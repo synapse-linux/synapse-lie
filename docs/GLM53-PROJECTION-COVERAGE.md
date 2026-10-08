@@ -59,7 +59,11 @@ failure. Commands and intermediate successful fixture results are retained.
 [Source hashes, commands and native receipt](../config/glm53-weight-bindings-qualification.json).
 This closes a host invocation-coverage gap. It establishes no GPU arithmetic,
 persistent device-state values, activation quality, original-model correctness,
-memory fit or rate. The latest actual measured GLM graph remains the partial
-head-only sample, PP8.885479445/TG3.775221353. Prepared optimized component
-comparisons and independent model acceptance remain required; further GPU
-admission remains held by the owner on every host.
+memory fit or rate. The latest canonical .157 graph remains the partial
+head-only sample, PP8.885479445/TG3.775221353. Subsequent full2048 components
+and one original-weight optimized2048→128 sequence pass on the owner-reserved
+.155. An actual unchanged-binary ROCm trace independently matches788 prefill
+and810 per-step projection invocations, while identifying the serial decode
+DSA selector as61.403% of decode kernel time. Kernel counts do not check tensor
+offsets or promote independent quality/long-context/.157 performance.
+[Actual runtime paths and costs](GLM53-RUNTIME-ATTRIBUTION.md).

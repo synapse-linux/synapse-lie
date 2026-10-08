@@ -1,0 +1,23 @@
+{
+  "initial_check_actual_exit_code": 2,
+  "causes": [
+    "Default csv writer CRLF",
+    "Matplotlib SVG path trailing spaces",
+    "Original retained output terminates with a literal space at generated token boundary"
+  ],
+  "derived_files_normalized": [
+    {
+      "path": "docs/figures/glm53-runtime-attribution-155-r1.csv",
+      "derived_only": true,
+      "semantic_tokens_unchanged": true
+    },
+    {
+      "path": "docs/figures/glm53-runtime-attribution-155-r1.svg",
+      "derived_only": true,
+      "semantic_tokens_unchanged": true
+    }
+  ],
+  "original_GPU_model_output_kept_byte_exact": true,
+  "scoped_source_check_excludes_raw_evidence": true,
+  "GPU_replayed": false
+}

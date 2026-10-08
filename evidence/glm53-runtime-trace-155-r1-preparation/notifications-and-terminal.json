@@ -1,0 +1,116 @@
+{
+  "start": {
+    "prompt": "GLM .155 owner-reserved notification ONLY/no ACK: new runtime-trace plan1251dc3f3ed61482f535c8b5566045c53a00ae97b1c5a1c715e34a608638ecb8. Same source26ab0ec5/exe7f72b1bf, unchanged lie-bench core physical2048/chunk2048/cap4096/C1greedy/TG128/warm0/rep1/cacheOFF/originalUSB Flash. Installed ROCm1.1 trace via child-only preload (kernel/HIP/memcpy/allocation), no counter collection/deps/build/new numerical code. Purpose: verify executed Qwen paths and attribute excessive PP/TG/setup cost; profiled times NOT performance qualification. Bound1200s CPU98; fresh boot/FS/global/resources/451hashes/model6stats/original52/110474256 EXNB, collect/hash/strong whole closure/release/final notices. Original full model previous run CLOSED0. Own other-host intents NONE; root16157e76ff8 NON-USE persists, no .157/.158/TB/DS4 touch. No confirmation requested.",
+    "res": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  },
+  "final": {
+    "prompt": "GLM .155 trace1251dc3f CLOSED0 (same binary7f72b1bf/source26ab0ec5, canonical physical2048/TG128). Installed ROCm tracing produced139MiB kernel/HIP/memcpy/allocation evidence; no new build/code/deps/services/tuning/cleanup. CPUpeak94.125C. Release14:19:22.881019Z SHA59a9baa073d56b3f6c4389a2aa7d9c22bbb154527726576075e8837cfdf56770; independent strong14:20:31.420438Z confirms own supervisor/child/group gone,KFDempty,original52/110474256free,all collected hashes and model6stats unchanged. No GPU handle/lease/window remains; .155 owner assignment persists, notification ONLY/no ACK. Runtime attribution being analyzed; profiled timings are NOT comparable performance. Own .157/.158/TB intents NONE; root16157e76ff8 NON-USE persists through whole closure.",
+    "res": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  },
+  "terminal": {
+    "chunk_id": "d7b559",
+    "wall_time_seconds": 1.59e-05,
+    "exit_code": 0,
+    "original_token_count": 94,
+    "output": "{\"event\": \"release\", \"run_id\": \"glm53-runtime-trace-155-r1\", \"at\": \"2026-10-08T14:19:22.881019+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"c98f56d37404ce8e24306c569f2a4bf72dc252977468d1877691f6dc300aa6d8\"}\n"
+  },
+  "live_handle": null
+}

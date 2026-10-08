@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3-Flash reuse acceptance audit
 
+Current evidence,2026-10-08: all16 full2048 component stages pass, and the
+complete original-weight optimized graph executes2048→128 with observed4096
+fit on the owner-reserved .155. The subsequent unchanged-binary ROCm trace
+confirms788 prefill/810-per-step projection calls and identical128 output IDs.
+It finds an unconnected decode optimization: the parallel DSA selector is
+prefill-only while the scalar selector costs61.403% of decode kernel time.
+Full independent state/quality, cancellation/fault retirement, long-context
+fit and canonical .157 performance remain open. The historical table below
+retains preceding source/qualification observations; its older owner hold and
+missing full-size geometry are superseded by these specific records.
+[Complete runtime attribution and corrective order](GLM53-RUNTIME-ATTRIBUTION.md),
+[full-size component coverage](GLM53-FULL-SHAPES.md),
+[actual complete-model receipt](../config/glm53-optimized-model-functional-qualification.json).
+
 This is the current requirement map for [GLM53-Q2-REUSE](GLM53-Q2-REUSE.md).
 The goal remains incomplete. A source connection, an unchanged numerical file,
 a host fixture or a prior vector result does not qualify the complete optimized

@@ -1,0 +1,36 @@
+[
+  {
+    "label": "configure-host-only",
+    "command": [
+      "cmake",
+      "-S",
+      "cmake/glm53",
+      "-B",
+      ".deps/glm53-mmq-host-sanitized",
+      "-DLIE_GLM53_HIP=OFF"
+    ],
+    "actual_exit_code": 0,
+    "started": "2026-10-08T14:37:45.543182+00:00",
+    "finished": "2026-10-08T14:37:45.726142+00:00",
+    "GPU_access": false,
+    "native_code_changed": false,
+    "Python_sanitized": false
+  },
+  {
+    "label": "new-ctest",
+    "command": [
+      "ctest",
+      "--test-dir",
+      ".deps/glm53-mmq-host-sanitized",
+      "-R",
+      "^glm53_runtime_trace_analysis$",
+      "--output-on-failure"
+    ],
+    "actual_exit_code": 0,
+    "started": "2026-10-08T14:37:45.726305+00:00",
+    "finished": "2026-10-08T14:37:45.780238+00:00",
+    "GPU_access": false,
+    "native_code_changed": false,
+    "Python_sanitized": false
+  }
+]

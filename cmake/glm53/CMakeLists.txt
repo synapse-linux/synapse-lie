@@ -117,6 +117,8 @@ endif()
 include(CTest)
 if(BUILD_TESTING)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME glm53_runtime_trace_analysis COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tests/glm53_runtime_trace_test.py")
   find_package(Threads REQUIRED)
   # Host-only C++ shim for the private numerical wrapper; no HIP runtime or
   # model arithmetic. Production executor/core remain C17.

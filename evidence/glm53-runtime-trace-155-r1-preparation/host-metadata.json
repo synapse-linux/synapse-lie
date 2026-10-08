@@ -1,0 +1,37 @@
+{
+  "at": "2026-10-08T14:17:19.298150+00:00",
+  "host": "192.168.5.155",
+  "local_IPs": [
+    "127.0.0.1",
+    "172.17.0.1",
+    "192.168.5.155"
+  ],
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "filesystem_UUID": "24ff5532-42ad-4d4e-87ca-fd7ea9f8192a",
+  "original_lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "registry_last": {
+    "event": "release",
+    "run_id": "glm53-optimized-model-functional-155-r1",
+    "at": "2026-10-08T13:48:42.705286+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "lease": {
+      "device": 52,
+      "inode": 110474256
+    },
+    "actual_exit_code": 0,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "collection_sha256": "36ed4229be36010abe496c29ed53e75ca2f7cd6e7b71c88ddac8ecad8997e3e3"
+  },
+  "registry_sha256": "013238d88b7df5541043dcddc5d6eff4c288f73228eefc271eb7d961ed9f36b4",
+  "source_count": 450,
+  "global_KFD": [],
+  "GPU_started": false,
+  "model_payload_access": false,
+  "dependencies_installed": false,
+  "peer_confirmation_required": false
+}

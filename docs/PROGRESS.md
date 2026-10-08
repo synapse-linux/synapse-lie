@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash complete optimized model and runtime attribution —2026-10-08.
+The retained executable7f72b1bf executes one original-weight2048→128 sequence
+on the owner-reserved .155, actual child/runner0, CPUpeak92.125°C. Observed fit
+is context4096 only; quality/all state/fault/cancel/long-context/.157 rates remain
+open. Unprofiled PP17.809818s/TG32.029700s, wall151.950779s and TTFT118.968188s
+remain functional diagnostics, not comparable model performance. A second run
+adds only installed ROCm tracing; all128 output IDs remain exact. The trace
+confirms788 prefill and810 projections per decode step. The one-thread DSA
+selector accounts for19.890510s/61.403% of decode kernel time: the parallel
+selector exists but is connected only to prefill. Prefill DSA attention4.031770s
+and routed IQ2/Q2 matrices5.740094s are the largest remaining kernel costs.
+An offline analyzer cross-checks every SDK statistic, sorts unordered raw rows,
+preserves overlaps/outliers and saves complete stage/resources/API attribution.
+No runtime/numerical/benchmark source change, model conversion, build/dependency,
+foreign process/tuning/cleanup or other-host use occurs. Trace actual0/CPU94.125°C,
+release14:19:22.881019/strong14:20:31.420438 verify all hashes, model6stats,
+retired owned groups,KFDempty and original52/110474256free. All4 final notices
+succeed without ACK requests. .155 owner assignment persists; no live GPU
+handle/lease/window or other-host intent. The earlier cold-admission remainder
+has no saved API breakdown and is not assigned to USB/KV cache by assumption.
+[Full analysis and prioritized corrections](GLM53-RUNTIME-ATTRIBUTION.md).
+
 Flash full 2048 operator geometry passes on .155 — 2026-10-08.
 All 16 new-only stages complete in 13.688869 seconds, including KDA 64 × 2048,
 full mHC/BF16 and 14 actual MMQ groups with distinct-input Q2 down. All actual

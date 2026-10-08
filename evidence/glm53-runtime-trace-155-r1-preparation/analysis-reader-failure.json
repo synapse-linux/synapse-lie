@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "command_kind": "offline intermediate summary only",
+  "error": "CSV rows were assumed timestamp-sorted; assertion rejected out-of-order runtime fill kernel",
+  "model_or_GPU_failure": false,
+  "GPU_replayed": false,
+  "corrected_analyzer_sorts_timestamps": true
+}

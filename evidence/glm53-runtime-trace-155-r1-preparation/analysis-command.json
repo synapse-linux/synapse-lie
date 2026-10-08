@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "tools/analyze-glm53-runtime-trace.py",
+    "--directory",
+    "evidence/glm53-runtime-trace-155-r1",
+    "--control",
+    "evidence/glm53-optimized-model-functional-155-r1/bench.jsonl",
+    "--output",
+    "config/glm53-runtime-attribution-155-r1.json"
+  ],
+  "started": "2026-10-08T14:27:20.044871+00:00",
+  "finished": "2026-10-08T14:27:24.116923+00:00",
+  "actual_exit_code": 0,
+  "GPU_access": false,
+  "model_access": false
+}

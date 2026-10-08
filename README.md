@@ -3,8 +3,17 @@
 Full 2048 geometry now passes all 16 new-only .155 GPU stages: KDA 64 heads,
 mHC/BF16 and the actual MMQ groups, including coupled IQ2/Q2 experts. The
 sequence completes in 13.688869 seconds; native catalog/bounds checks also pass
-with sanitizers. Complete-model state, quality, fit and new rates remain open.
+with sanitizers. The complete optimized graph also executes one original-weight
+2048→128 sequence on .155 with observed context4096 fit. Independent state,
+quality, long-context fit and canonical .157 rates remain open.
 [Actual full geometry coverage and limits](docs/GLM53-FULL-SHAPES.md).
+
+An unchanged-binary ROCm diagnostic confirms all788 prefill/810-per-step
+projection invocations. Decode still uses a one-thread DSA selector, accounting
+for61.403% of its kernel time; prefill is dominated by DSA attention and routed
+IQ2/Q2 matrices. The parallel selector exists but is not connected to decode.
+These .155 quantities identify costs, not comparative model rates.
+[Measured runtime audit and corrective order](docs/GLM53-RUNTIME-ATTRIBUTION.md).
 
 This branch integrates the original antirez GLM5.3-Flash model from the
 retained Q2 checkpoint. The owned C17 session generates a correct first response
@@ -73,7 +82,7 @@ independent full-model quality acceptance. The separate408-byte ROCr
 LeakSanitizer failure remains preserved and unsuppressed.
 [Original benchmark evidence and graphs](docs/GLM53-LIE-BENCH.md).
 
-Remaining gates are full-size2048 operator geometries, persistent mixed-phase
+Remaining gates are persistent mixed-phase
 GPU state and cancellation/fault retirement, independent original-model quality,
 fit and unchanged canonical performance after fresh admission. GLM HTTP/tools,
 constrained templates, prefix transfer, MTP, vision and multisequence serving

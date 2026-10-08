@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-08T13:45:54.875645+00:00",
+  "plan_sha256": "21c6ce468b375e5b300713110cb65b8946925f5850c71d000e8a4b5597edb0e1",
+  "GPU_run": false,
+  "model_payload_access": false,
+  "peer_confirmation_required": false,
+  "global_kfd_clients": [],
+  "MemAvailable_bytes": 112605032448,
+  "CPU_celsius": [
+    49.375
+  ],
+  "original_lease_free": true,
+  "source_files_verified": 446,
+  "model_stats_match": true,
+  "physical_prompt_tokens": 2048,
+  "all_checks_passed": true,
+  "actual_exit_code": 0,
+  "finished": "2026-10-08T13:45:54.911725+00:00"
+}
