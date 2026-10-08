@@ -38,6 +38,7 @@ bodies inspected. They do not certify every numerical operation or branch.
 | `decode.Engine.__init__/twin` | `cuda_qwen_serial_resources_contract.c`, `cuda_qwen_serial_resources.c`, `cuda_qwen_buffers.c`, `cuda_qwen_slots.c` | At least eight main rows; separate prompt/draft buffers; primary main expert arithmetic uses `moe_prefill=True`; independent twin State shares main/prompt scratch and has no draft buffer or graphs. |
 | `state.State` and original cache construction | `cuda_qwen_slots.c`, cache storage owner | Independent State arrays; decoder KV, index and pooled cache groups precede tail/history/MTP metadata. Main and twin caches remain independent. |
 | `experts.Plan` | `cuda_qwen_buffers_contract.c` | Item allocation keeps the original sixteen-pair plan geometry even when the selected expert kernel uses sixty-four-row tiles. |
+| Shared `qmm.prefill_matmul`, `qmm.cpp`, `qmm_prefill.cu` | `cuda_qmm_contract.c`, `kernels/cuda/qmm_prefill.cu` | Full group32 tile0..11 source dispatch and original padded-column copy bounds; selected default stays0. Native repeated attribute setup remains an explicit wrapper difference. |
 | `engine.FlashNextEngine.__init__` | `cuda_qwen_serial_engine.c`, `cuda_qwen_serial_prompt_warm.c` | Table reads retire before State; conditional locks follow State; graph warm precedes synthetic prefill/reset and request creation. |
 | `graphs.Graphs` | `cuda_qwen_serial_graphs.c`, `cuda_qwen_serial.c`, `cuda_graph_context.c` | Main keys include rows, recurrent parity and context bucket; MTP keys use rows/context; staging precedes capture; graph table maximum and explicit warm count remain distinct. |
 | `decode.warm` | `cuda_qwen_serial_prompt_warm.c` | Zero prompt of `min(prefill_rows+18+1, capacity)`, kept point one token before the end, greedy first sample, kept release and State reset. |
@@ -56,6 +57,8 @@ The whole numerical/launch audit is still open; reading constructor/request
 controls does not establish full algorithmic parity. Actual reference-version
 markers, TokenizerInfo and Triton cubins have not been prepared or installed by
 the artifact-loader checkpoint. Its input and consumer bindings are present.
+The [prefill launch audit](CUDA-QMM-PREFILL-V061.md) completes missing explicit
+variants in source and records the remaining one-time SDK configuration gap.
 
 The benchmark's physical-token-ID interface still relies on original external
 rendering/tokenization. It does not provide a native C text frontend or prove

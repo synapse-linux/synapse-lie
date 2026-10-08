@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+QMM ABI1 prefill `tile` now admits original values0..11; decode still requires0.
+Additive `LIE_CUDA_QMM_PREFILL_TILE_COUNT` names the bound. No structure/layout,
+function signature or lifetime change. Tile0 remains the selected model default.
+Source and adapted controls are uncompiled/unrun; checks remain postponed.
+[Numerical launch contract](CUDA-QMM-PREFILL-V061.md).
+
 The engine graph metadata plan now charges the same `max(8,depth+1)` table as
 actual native attachment, preserving the original `depth+1` warm count. No layout,
 function signature or persisted State change; larger correct HOST admission can

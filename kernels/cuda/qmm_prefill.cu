@@ -1,7 +1,10 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT AND Apache-2.0
 // Copyright (c) 2026 TensorFold contributors.
 // Selected numerical port from 191188075bca56a7c71074a79375eb4c1cb22e1c.
-// See third_party/TensorFold-LICENSE; C launch wrappers are LIE-owned.
+// Complete prefill tile dispatch/bounds from v0.6.1 at
+// 17c73e189f5e6a5304cda7ea37f086f9c49b4788; source-only, unqualified.
+// See third_party/TensorFold-LICENSE and third_party/tensorfold-v061-path/
+// LICENSE, LICENSES/MIT.txt and NOTICE. C launch wrappers are LIE-owned (MIT).
 // Prefill: w = bf16(fma(q, s, b)), one fp32 chain over K; chunk-invariant bits, not decode's (replies prefill again).
 
 #include "qmm_internal.cuh"
@@ -65,13 +68,14 @@ __global__ void __launch_bounds__(WM * WN * 32) prefill_kernel(
         for (int c = tid; c < T::W / 16; c += T::THREADS) {
             const int t = c / (TILE_BYTES / 16), off = c % (TILE_BYTES / 16);
             const size_t tile = static_cast<size_t>(n0 / 64 + t) * KG + g;
-            cp16(pw + c * 16, reinterpret_cast<const unsigned char*>(w) + tile * TILE_BYTES + off * 16);
+            if (n0 + t * 64 < npad)                       // original bound for 256-wide final blocks
+                cp16(pw + c * 16, reinterpret_cast<const unsigned char*>(w) + tile * TILE_BYTES + off * 16);
         }
         unsigned char* ps = pw + T::W;
         for (int c = tid; c < 2 * (T::S / 16); c += T::THREADS) {
             const int which = c / (T::S / 16), off = c % (T::S / 16);
             const __nv_bfloat16* src = (which ? biases : scales) + static_cast<size_t>(g) * npad + n0 + off * 8;
-            cp16(ps + which * T::S + off * 16, src);
+            if (n0 + off * 8 < npad) cp16(ps + which * T::S + off * 16, src);
         }
     };
 
@@ -174,6 +178,13 @@ cudaError_t dispatch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,cons
     case 1:return launch<64,128,1,4,4,F32,GUARDED>(a,s,guard);
     case 2:return launch<128,64,2,2,4,F32,GUARDED>(a,s,guard);
     case 3:return launch<64,64,1,4,4,F32,GUARDED>(a,s,guard);
+    case 5:return launch<128,128,2,2,3,F32,GUARDED>(a,s,guard);
+    case 6:return launch<128,128,2,2,4,F32,GUARDED>(a,s,guard);
+    case 7:return launch<128,256,2,4,3,F32,GUARDED>(a,s,guard);
+    case 8:return launch<64,256,1,4,4,F32,GUARDED>(a,s,guard);
+    case 9:return launch<128,128,2,2,2,F32,GUARDED>(a,s,guard);
+    case 10:return launch<64,128,1,2,2,F32,GUARDED>(a,s,guard);
+    case 11:return launch<128,256,2,4,2,F32,GUARDED>(a,s,guard);
     default:return launch<128,128,2,4,4,F32,GUARDED>(a,s,guard);
     }
 }

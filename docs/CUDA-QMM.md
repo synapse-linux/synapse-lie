@@ -1,5 +1,14 @@
 # CUDA affine32 operator slice
 
+Current source following `d4d50d28` admits original v0.6.1 prefill tile0..11,
+including the original padded-column copy bounds for 256-wide blocks. The model
+default remains tile0. New variants and adapted existing control sources are
+uncompiled/unrun; earlier five-variant evidence below keeps its original scope.
+No configuration, build or tests ran. [Current source/provenance and remaining
+wrapper difference](CUDA-QMM-PREFILL-V061.md).
+
+Earlier checkpoint descriptions below retain their historical evidence scope.
+
 The current C17 decode plan uses the original target160 heuristic for ordinary
 clusters, preserving PLE key/value split-K1/4. The `(2560,6144)` output shape
 retains its explicit split-K8 override. Ordinary clusters remain bounded at8;

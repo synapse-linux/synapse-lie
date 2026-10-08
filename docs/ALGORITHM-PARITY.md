@@ -130,6 +130,10 @@ the actual-client checklist above; they do not replace its acceptance gates.
   source selection in real serial/collective clients. Preparation is unexecuted.
 - [x] Engine graph metadata admission uses the actual `max(8,depth+1)` resource
   geometry, while explicit original startup warm stays at `depth+1`.
+- [x] Original group32 prefill tile0..11 source dispatch and padded-column copy
+  bounds, with unchanged selected tile0 and existing controls adapted but unrun.
+- [ ] Original QMM one-time dynamic shared-memory attribute setup; native
+  wrappers still configure each call. Cost and SDK semantics are unqualified.
 - [ ] Finish the selected-path numerical-operation and launch/source audit;
   constructor/storage/request review does not establish whole-engine parity.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
@@ -138,6 +142,7 @@ the actual-client checklist above; they do not replace its acceptance gates.
 
 [Original artifact ownership and exact remaining scope](ORIGINAL-ARTIFACTS.md).
 [Reviewed source correspondence and remaining audit](ORIGINAL-SERIAL-SOURCE-AUDIT.md).
+[Current original prefill variants](CUDA-QMM-PREFILL-V061.md).
 
 Grammar, probability capture, sampling/reduction and copy-drafting source
 ports are present in the shared implementation and selected request path;

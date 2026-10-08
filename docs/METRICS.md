@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+QMM source now admits original explicit prefill variants0..11, with no new
+counter, allocation accounting or default model launch change. The added
+variants are uncompiled/unrun; existing recorded five-variant results retain
+their original scope. [Source completion](CUDA-QMM-PREFILL-V061.md).
+
 The engine's known graph HOST metadata now uses actual `max(8,depth+1)` row
 geometry, rather than the smaller explicit startup warm count. This corrects
 reserved table bytes at depth below seven; no new metric, measured result or

@@ -40,7 +40,7 @@ int main(void) {
     b=a;b.stream=NULL;assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_INVALID);
     b=a;b.mode=LIE_CUDA_QMM_PREFILL;b.tile=4;b.sums=(lie_cuda_span){0};
     assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_OK && !s.sums_bytes && s.split_k==1);
-    b.tile=5;assert(lie_cuda_qmm_plan(&b,&s,&e)==LIE_INVALID);
+    b.tile=LIE_CUDA_QMM_PREFILL_TILE_COUNT;assert(lie_cuda_qmm_plan(&b,&s,&e)==LIE_INVALID);
     b=a;b.k=b.input_stride=10240;b.n=324;
     assert(lie_cuda_qmm_partials_validate(&b,32,&s,&e)==LIE_OK && s.split_k==32 && s.output_bytes==32*7*324*4);
     b.output.bytes=s.output_bytes-1;assert(lie_cuda_qmm_partials_validate(&b,32,&s,&e)==LIE_INVALID);

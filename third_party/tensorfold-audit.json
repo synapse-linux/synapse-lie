@@ -142,7 +142,8 @@
       "source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
       "source_path": "src/tensorfold/cuda/kernels/qmm_prefill.cu",
       "source_sha256": "9c0a57faeade06d0bf1c1f6f6313043feefb464534bd0c54898bd8c6566b7b87",
-      "scope": "Prefill numerical kernels retained; ATen includes/launcher replaced by raw C ABI launcher",
+      "scope": "Initial five-variant prefill numerical basis; current v0.6.1 tile/bounds extension has separate provenance",
+      "current_extension_provenance": "third_party/tensorfold-qmm-prefill-v061-audit.json",
       "notice": "third_party/TensorFold-LICENSE"
     },
     {

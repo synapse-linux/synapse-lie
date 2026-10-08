@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original group32 prefill variants source completion — 2026-10-08
+
+Following `d4d50d28`, original/native launch review found the numerical QMM port
+still admitted only five prefill variants from its earlier source basis. The
+shared operator now admits/dispatches all twelve original v0.6.1 variants with
+the original wide-final-block bounds for weight/scales/biases copies. Default
+model tile0, numerical chain, queue/resource ownership and ABI layouts stay.
+Original MIT/Apache notices and current derivation identity are recorded.
+
+Existing contract/GPU control sources are adapted to the expanded range but
+uncompiled/unrun. No configure/build/preparation/test/sanitizer/SDK/GPU/model/
+remote command was executed; tests remain postponed. This completes selected
+group32 explicit variants, not installed numerical or performance acceptance.
+The wrapper's repeated shared-memory attribute setup remains a known difference
+from the original one-time setup. [Exact source scope](CUDA-QMM-PREFILL-V061.md).
+
 ## Original serial source audit and graph envelope correction — 2026-10-08
 
 Following `af7f12ef`, source review found the engine's graph metadata plan used

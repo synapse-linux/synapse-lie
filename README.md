@@ -36,6 +36,9 @@ whole-engine numerical or performance acceptance is claimed.
 The current source audit corrects the engine graph-table estimate to the actual
 `max(8,depth+1)` rows; original startup warm still uses `depth+1`. Builds and
 tests remain postponed. [Reviewed correspondence and remaining work](docs/ORIGINAL-SERIAL-SOURCE-AUDIT.md).
+The shared group32 QMM source now admits all twelve original prefill variants
+and their padded-column copy bounds; selected model tile0 is preserved. Sources
+and adapted controls remain uncompiled/unrun. [Current numerical source scope](docs/CUDA-QMM-PREFILL-V061.md).
 
 The earlier qualified serial loader selected the original C17 O_DIRECT Reader for raw
 embedding upload: 64 MiB pieces, two pinned slots, alternating event reuse and

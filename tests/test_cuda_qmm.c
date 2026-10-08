@@ -67,7 +67,7 @@ static void run(unsigned m,unsigned n,unsigned k,cudaStream_t stream,unsigned *c
         .biases={(unsigned char *)weights.data+frag.biases_offset,frag.bytes-frag.biases_offset},.sums=sums,.output=dy};
     lie_cuda_span gate=device(4),uninit_weights=device(frag.bytes),uninit_x=device(input_bytes),uninit_sums=device(sums.bytes);
     CUDA(cudaMemset(gate.data,0,4));
-    for (unsigned mode=0;mode<2;++mode) for (unsigned tile=0;tile<(mode?5:1);++tile) {
+    for (unsigned mode=0;mode<2;++mode) for (unsigned tile=0;tile<(mode?LIE_CUDA_QMM_PREFILL_TILE_COUNT:1);++tile) {
         a.mode=mode;a.tile=tile;a.output_f32=1;
         lie_cuda_qmm_sizes sizes;CHECK(lie_cuda_qmm_plan(&a,&sizes,&error)==LIE_OK);
         CUDA(cudaMemset(dy.data,0xa5,dy.bytes));

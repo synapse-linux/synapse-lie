@@ -11,6 +11,9 @@ extern "C" {
  * One device owner keeps buffers/stream alive through an event or stream drain,
  * including on a failed/partially submitted call. No allocation or CPU fallback. */
 #define LIE_CUDA_QMM_ABI 1u
+/* Original v0.6.1 prefill launch variants 0..11; tile0 remains the default.
+ * Decode still requires tile0. This expands values, not structure layouts. */
+#define LIE_CUDA_QMM_PREFILL_TILE_COUNT 12u
 typedef enum { LIE_CUDA_QMM_DECODE=0, LIE_CUDA_QMM_PREFILL=1 } lie_cuda_qmm_mode;
 typedef struct { void *data; uint64_t bytes; } lie_cuda_span;
 typedef struct {

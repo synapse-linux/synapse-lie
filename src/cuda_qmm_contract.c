@@ -13,7 +13,7 @@ lie_status lie_cuda_qmm_plan(const lie_cuda_qmm_args *a, lie_cuda_qmm_sizes *out
     if (!a || !out || a->abi_version!=LIE_CUDA_QMM_ABI || a->struct_bytes!=sizeof(*a) ||
         !a->m || !a->n || !a->k || a->m>INT_MAX-127u || a->n>INT_MAX-127u || a->k>INT_MAX ||
         a->input_stride<a->k || a->input_stride>INT_MAX || a->input_stride%8 || a->k%32 ||
-        a->mode>LIE_CUDA_QMM_PREFILL || a->output_f32>1 || a->tile>4 ||
+        a->mode>LIE_CUDA_QMM_PREFILL || a->output_f32>1 || a->tile>=LIE_CUDA_QMM_PREFILL_TILE_COUNT ||
         (!a->mode && (a->tile || a->m>65535)))
         return invalid(e,"Invalid CUDA affine32 ABI, dimensions, stride or mode");
     uint32_t npad=((a->n+127)/128)*128, groups=a->k/32, sk=1, columns=(a->n+63)/64;
