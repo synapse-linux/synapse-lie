@@ -9,6 +9,9 @@ struct lie_cuda_qwen_serial_resources {
     lie_cuda_qwen_weights *weights;
     lie_cuda_memory *memory;
     void *stream;
+    /* Numerical enqueue override only while an exclusive graph records.
+     * The immutable resource/memory/completion queue remains stream. */
+    void *capture_stream;
     lie_cuda_qwen_serial_resource_layout layout;
     lie_cuda_qwen_slots *state;
     lie_cuda_qwen_slots_view state_view;

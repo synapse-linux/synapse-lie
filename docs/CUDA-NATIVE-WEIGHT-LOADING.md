@@ -144,8 +144,9 @@ preparation I/O, never additional model-forward threads or a reactive speedup.
 Automatic idle prompt workspace is connected in shared source and native serial
 resource/prefill wiring; its installed acceptance remains deferred.
 Independent GPU parameters and shared RoPE ownership are connected in source.
-SDK capture/private pools and installed tokenizer/Triton LSE/XGrammar artifacts
-remain. Retained numerical
+Original capture context/private-pool source is integrated separately; installed
+tokenizer/Triton LSE/XGrammar artifacts remain functional work. Installed capture
+and retained numerical
 packing/dequantization launch/intermediate equivalence still needs final SDK
 acceptance. Separate table-map/lock source is now connected; physical OS
 acceptance remains deferred. Source selection alone establishes no original-model identity,

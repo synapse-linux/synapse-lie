@@ -214,8 +214,10 @@ native serial context admission and table locking. Conservative all-read-run
 owner bounds remain separate diagnostics. Original automatic idle workspace is
 now selected in shared source and native serial resource/prefill wiring.
 Independent GPU frequency/parameter ownership is now connected in source.
-Remaining functional work includes SDK capture/private-pool behavior and
-installed tokenizer/Triton LSE/XGrammar artifacts. Physical table-lock and capacity acceptance
+Original capture/private-pool context is now wired in source. Creator retirement
+resolves each allocation's recorded origin, including transferred upload cuts.
+Remaining functional work is installed tokenizer/Triton LSE/XGrammar artifacts;
+SDK/capture, physical table-lock and capacity acceptance
 remain deferred. [Current original estimate scope](CUDA-CAPACITY.md).
 
 Then one grouped focused lifetime/parser/sanitizer and installed SDK campaign

@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Graph runtime ownership — unqualified source
+
+Graph context state reports successful device-barrier/capture/replay returns,
+its retained references, open/failed state and HOST bytes. Serial graph snapshots
+append that state. Its allocator view is parent-wide: admitted handles, graph
+references, active private scopes and actual retained private segment bytes.
+Default/private segments share total requested/allocated/reserved accounting;
+private bytes are a subset, never an added duplicate charge. Recording can
+retain deferred frees in allocated counters until insertion becomes legal;
+queue retirement counts include that concrete retained ownership.
+
+Three original outer/context device barriers occur per successful new capture,
+plus the original final graph-warm barrier. Replays add none. Counters are
+ownership/submission diagnostics, not GPU/model completion, physical-fit or
+performance evidence. Opaque SDK stream/graph/exec overhead remains excluded.
+No HTTP fields or new inference worker are introduced. Source is uncompiled/
+untested and acceptance is deferred. [Runtime field meanings](CUDA-GRAPH-CONTEXT.md).
+
 ## Native weight array ownership — unqualified source
 
 The additive weight array snapshot reports the native profile, admitted registry

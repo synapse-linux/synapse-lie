@@ -20,7 +20,7 @@ lie_status lie_cuda_qwen_serial_graph_plan(uint32_t capacity,uint32_t max_rows,u
         return fail(e,LIE_INVALID,"Invalid original serial graph key admission");
     uint32_t buckets=1;for(uint64_t bound=8192;bound<capacity;bound*=2)++buckets;
     uint32_t entries=buckets*max_rows*(2+mtp);
-    uint64_t metadata=sizeof(lie_qser_graphs)+(uint64_t)entries*sizeof(lie_qser_graph_entry);
+    uint64_t metadata=sizeof(lie_qser_graphs)+(uint64_t)entries*sizeof(lie_qser_graph_entry)+lie_cuda_graph_context_storage();
     if(metadata>SIZE_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Original serial graph key table exceeds HOST address space");
     *out=(lie_cuda_qwen_serial_graph_layout){capacity,max_rows,mtp,buckets,entries,metadata};return LIE_OK;
 }

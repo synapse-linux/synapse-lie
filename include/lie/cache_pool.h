@@ -69,8 +69,27 @@ lie_status lie_cache_pool_record_stream(lie_cache_pool *,lie_cache_buffer,uintpt
 lie_status lie_cache_pool_retire_queue(lie_cache_pool *,uintptr_t,lie_cache_buffer,lie_error *);
 typedef struct {uint32_t queues,worker_borrows,pending_events,retiring_loans;} lie_cache_pool_queue_status;
 lie_status lie_cache_pool_snapshot_queues(lie_cache_pool *,lie_cache_pool_queue_status *,lie_error *);
+/* Original graph-private small/large allocation domains. The finite metadata
+ * registry shares the parent byte/segment/block limits; it is not a second
+ * allocator or cudaMallocAsync pool. A scope routes only its actual queue.
+ * Begin retains one graph reference before capture; end removes routing but
+ * preserves that reference until the graph/executable are destroyed. */
+typedef struct {lie_cache_pool *owner;uint64_t generation;uint32_t slot;} lie_cache_pool_private_ticket;
+typedef struct {
+    uint32_t handles,graph_references,active_scopes,private_segments;
+    uint64_t private_reserved_bytes;
+} lie_cache_pool_private_state;
+lie_status lie_cache_pool_private_open(lie_cache_pool *,lie_cache_pool_private_ticket *,lie_error *);
+lie_status lie_cache_pool_private_begin(lie_cache_pool *,lie_cache_pool_private_ticket,uintptr_t queue,lie_error *);
+lie_status lie_cache_pool_private_end(lie_cache_pool *,lie_cache_pool_private_ticket,lie_error *);
+lie_status lie_cache_pool_private_release(lie_cache_pool *,lie_cache_pool_private_ticket,lie_error *);
+lie_status lie_cache_pool_private_close(lie_cache_pool *,lie_cache_pool_private_ticket *,lie_error *);
+lie_status lie_cache_pool_private_snapshot(lie_cache_pool *,lie_cache_pool_private_state *,lie_error *);
 lie_status lie_cache_pool_allocate(lie_cache_pool *,uint64_t,void **,lie_error *);
 lie_status lie_cache_pool_retire(lie_cache_pool *,lie_cache_buffer,lie_error *);
+/* Creator retirement follows the actual allocation queue recorded in the
+ * block, including transferred ReadAhead cuts and capture-private temporaries. */
+lie_status lie_cache_pool_retire_origin(lie_cache_pool *,lie_cache_buffer,lie_error *);
 /* Releases wholly idle large segments first, then small, in native
  * stream/size/segment-registration/address order.
  * Split segments with any live allocation stay reserved. No extra group wait

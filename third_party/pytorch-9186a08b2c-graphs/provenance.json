@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/pytorch/pytorch",
+  "pin": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "scope": "official graph context/private pool lifecycle reference only; no dependency build or installation",
+  "files": [
+    {
+      "upstream_path": "torch/cuda/graphs.py",
+      "local_path": "graphs.py",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/torch/cuda/graphs.py",
+      "bytes": 38171,
+      "sha256": "15b535903f0832cbfbf83070c663ed899a9fd87b5499befde5087b4c2962ed81"
+    },
+    {
+      "upstream_path": "aten/src/ATen/cuda/CUDAGraph.cpp",
+      "local_path": "CUDAGraph.cpp",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/CUDAGraph.cpp",
+      "bytes": 23407,
+      "sha256": "5e1e208498f4f0a7ee1499d21c2f05f70d17fe3d674c0ee15312982e5e3ee500"
+    },
+    {
+      "upstream_path": "LICENSE",
+      "local_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/LICENSE",
+      "bytes": 3464,
+      "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43"
+    }
+  ]
+}

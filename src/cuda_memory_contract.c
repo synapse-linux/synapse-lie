@@ -19,7 +19,7 @@ lie_status lie_cuda_memory_plan_queued(const lie_cuda_memory_options *o,uint32_t
         if(e)snprintf(e->message,sizeof(e->message),"Invalid shared queued CUDA memory options");
         return LIE_INVALID;
     }
-    uint64_t pool;lie_status r=lie_cache_pool_metadata_queued(&o->pool,2,events,&pool,e);if(r!=LIE_OK)return r;
+    uint64_t pool;lie_status r=lie_cache_pool_metadata_queued(&o->pool,3,events,&pool,e);if(r!=LIE_OK)return r;
     uint64_t bytes=sizeof(lie_cuda_memory)+pool+((uint64_t)events+1)*sizeof(lie_cuda_memory_event);
     if(bytes>o->metadata_budget_bytes || bytes>SIZE_MAX) {
         if(e)snprintf(e->message,sizeof(e->message),"Shared queued CUDA memory metadata exceeds budget");

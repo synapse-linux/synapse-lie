@@ -118,7 +118,10 @@ the actual-client checklist above; they do not replace its acceptance gates.
   stage acquisition/retirement and original router GPU cat.
 - [x] One global resident frequency array shared by decoder/MTP attention and
   actual serial/replay/graph/collective parameter-consumer source bindings.
-- [ ] Installed capture/private-pool semantics.
+- [x] Original outer/context capture barriers, shared graph-private cached
+  allocation domains, dedicated capture queue and main/MTP source selection,
+  original instantiate/raw-graph lifetime and final warm synchronization.
+- [ ] Installed capture/private-pool and allocation/launch acceptance.
 - [ ] Installed tokenizer, Triton LSE and XGrammar integration acceptance.
 - [ ] Grouped HOST/sanitizer/CUDA/model correctness and matched performance
   acceptance, explicitly deferred until functional integration is complete.

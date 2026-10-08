@@ -98,8 +98,10 @@ persistent-frequency counters become zero after successful transfer because
 the weight store now owns that allocation. Counts never prove GPU completion.
 These APIs add no HTTP metric and do not invent measured benchmark fields.
 
-Remaining functional conversion is installed SDK capture/private-pool behavior
-and installed tokenizer/Triton LSE/XGrammar artifact integration. Grouped
+Original capture/private-pool behavior is now integrated in separate shared
+source; creator retirement resolves allocation origin for transferred upload
+cuts. [Runtime source](CUDA-GRAPH-CONTEXT.md). Remaining functional conversion
+is installed tokenizer/Triton LSE/XGrammar artifact integration. Grouped
 lifetime/sanitizer, physical resource, numerical/intermediate/launch and matched
 long-context performance checks remain deferred; prior results qualify only
 their recorded sources. Vision remains with its separate fork.

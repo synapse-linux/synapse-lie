@@ -1,6 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Original graph context and private pools source — 2026-10-08
+
+Following `57c2bb25`, shared C17 graph context/private-domain ownership now
+selects the complete outer/runtime capture sequence. Official PyTorch graph
+references were independently fetched at the existing numerical pin with
+license/byte/hash provenance; they are references, not compiled dependencies.
+The actual serial main/MTP cache shares one private identity and lazy capture
+queue. Original outer/context pre-barriers, cache empty, thread-local capture,
+original instantiate flags, keep_graph=False raw destruction and post-barrier
+precede replay on the ordinary compute queue. Graph warm selects its final
+device barrier. Capturable bindings, including dedicated serial GDN, restore
+on failure; warm layer progression and its existing reactive frontier remain.
+
+Native cached allocation now isolates default/private queue/size domains under
+one finite parent budget. Graph references retain private high-water segments;
+capture defers event polling/free insertion and later retires prior stream uses.
+Creator retirement follows recorded origin, including transferred upload cuts.
+Failed capture/instantiation/destruction retains exact handles, references and
+parent pins. Source metadata plans and actual ownership snapshots include the
+new context/entries/queue registry; HTTP/persisted State formats are unchanged.
+
+No configure, compile, CTest, sanitizer, remote/GPU/model run or model hash was
+performed. Build/test deferral remains in force; source wiring is unqualified.
+Installed tokenizer/template, Triton LSE and XGrammar integration remain before
+grouped lifetime/SDK/numerical and matched long-context performance acceptance.
+[Runtime contract](CUDA-GRAPH-CONTEXT.md),
+[conversion checklist](ALGORITHM-PARITY.md#source-conversion-and-integration-checklist).
+
 ## Original resident array ownership source — 2026-10-08
 
 Following `b581f9c7`, native weight loading no longer allocates group GPU arenas.

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared CUDA memory and ordered compute queue
 
+Current unqualified source adds native graph-private domains and a lazy capture
+queue to the admitted compute/upload profile. Context/main/MTP wiring selects
+original barriers, cached routing and graph lifetime. Creator retirement now
+resolves actual allocation origin, including persistent transferred upload
+cuts; existing explicit queue APIs remain. No worker is added. Sources remain
+uncompiled/untested by the owner's instruction. [Current scope](CUDA-GRAPH-CONTEXT.md).
+
 The newer [available/live memory component](MEMORY-LIVE.md) now observes
 selected system availability plus this pool's reserved-minus-allocated bytes.
 Its HOST qualification and bench selection extend the resource work below;

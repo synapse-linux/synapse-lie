@@ -21,7 +21,8 @@ static lie_status build(lie_cuda_qwen_serial_resources *p,lie_cuda_qwen_serial_r
     if(li>=nl || state->cur[li]>1)return fail(e,LIE_INVALID,"Original serial GDN State bank is invalid");
     uint64_t rec=(uint64_t)c->value_heads*128*128*4;
     *a=(lie_cuda_gdn_args){.abi_version=1,.struct_bytes=sizeof(*a),.mode=replay?LIE_GDN_REPLAY:LIE_GDN_DECODE,
-        .rows=rows,.nk=c->key_heads,.nv=c->value_heads,.epsilon=(float)c->rms_epsilon,.launch=*launch,.stream=p->stream};
+        .rows=rows,.nk=c->key_heads,.nv=c->value_heads,.epsilon=(float)c->rms_epsilon,.launch=*launch,
+        .stream=p->capture_stream?p->capture_stream:p->stream};
     a->buffers[LIE_GDN_STATE_IN]=slice(state->rec,((uint64_t)state->cur[li]*nl+li)*rec,rec);
     a->buffers[LIE_GDN_STATE_OUT]=slice(state->rec,((uint64_t)(1-state->cur[li])*nl+li)*rec,rec);
     a->buffers[LIE_GDN_K]=state->scratch[li][0];a->buffers[LIE_GDN_V]=state->scratch[li][1];

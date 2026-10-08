@@ -261,19 +261,22 @@ lie_status lie_cuda_qwen_serial_graphs_enable(lie_cuda_qwen_serial *p,lie_error 
     p->graphs->layout=layout;p->graphs->phase=LIE_QGRAPH_FAILED;
     p->graphs->entries=calloc(layout.entries,sizeof(*p->graphs->entries));
     if(!p->graphs->entries)return poison(p,fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate the original serial graph key table"));
+    lie_status graph_status=lie_cuda_graph_context_create(p->compute.memory,lie_cuda_graph_context_storage(),&p->graphs->runtime,e);
+    if(graph_status!=LIE_OK)return poison(p,graph_status);
     p->graphs->phase=LIE_QGRAPH_IDLE;return LIE_OK;
 }
 lie_status lie_cuda_qwen_serial_graphs_snapshot(lie_cuda_qwen_serial *p,lie_cuda_qwen_serial_graph_status *out,lie_error *e) {
     TRY(owner(p,1,e));if(!destination(p,out,sizeof(*out),_Alignof(lie_cuda_qwen_serial_graph_status)))
         return fail(e,LIE_INVALID,"Invalid original serial graph status destination");
     lie_qser_graphs *g=p->graphs;
-    *out=(lie_cuda_qwen_serial_graph_status){.phase=g?g->phase:LIE_QGRAPH_DISABLED};
+    lie_cuda_qwen_serial_graph_status state={.phase=g?g->phase:LIE_QGRAPH_DISABLED};
     if(g) {
-        out->max_rows=g->layout.max_rows;out->buckets=g->layout.buckets;out->entries=g->layout.entries;
-        out->metadata_bytes=g->layout.metadata_bytes;out->captures=g->captures;out->replays=g->replays;out->eager_warmups=g->eager_warmups;
-        if(g->active) {out->active_rows=g->active->rows;out->active_context=g->active->context;out->active_mtp=g->active->mtp;}
+        state.max_rows=g->layout.max_rows;state.buckets=g->layout.buckets;state.entries=g->layout.entries;
+        state.metadata_bytes=g->layout.metadata_bytes;state.captures=g->captures;state.replays=g->replays;state.eager_warmups=g->eager_warmups;
+        if(g->runtime)TRY(lie_cuda_graph_context_snapshot(g->runtime,&state.runtime,e));
+        if(g->active) {state.active_rows=g->active->rows;state.active_context=g->active->context;state.active_mtp=g->active->mtp;}
     }
-    return LIE_OK;
+    *out=state;return LIE_OK;
 }
 static lie_status ngram(lie_cuda_qwen_serial *p,lie_qwen_ngram_info *ni,const lie_qwen_ngram **out,lie_error *e) {
     const lie_qwen_ple_weights *w=lie_qwen_model_weights_ple(p->compute.host,0);*out=lie_qwen_ple_weights_ngram(w);
@@ -880,6 +883,7 @@ static lie_status warm_progress(lie_cuda_qwen_serial *p,lie_error *e) {
     TRY(lie_cuda_completion_retire(p->compute.completion,p->warm_frontier,e));p->warm_frontier_owned=0;
     uint32_t status;memcpy(&status,p->compute.pinned.data,4);
     if(status)return fail(e,LIE_BACKEND_FAILED,"Original serial graph warmup numerical guard rejected queued compute");
+    TRY(lie_cuda_graph_context_synchronize(p->graphs->runtime,e));
     p->warm_captures=p->graphs->captures-p->warm_before;TRY(resource_retire(p,e));
     p->warm_phase=LIE_QSWARM_DONE;p->warm_active=0;p->phase=LIE_QSER_IDLE;p->drained=1;return LIE_OK;
 }

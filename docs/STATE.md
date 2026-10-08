@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+## Original graph context state — source only
+
+Main/MTP cache entries retain graph records and references to one shared private
+allocation identity. A pinned C17 context owns their lifecycle, borrowing the
+memory parent's lazy capture queue. Missing-key warmup remains reactive; actual
+capture records inside one creator call. Numerical enqueue overrides restore
+after end/failure, while the immutable resource/completion queue remains compute.
+Replay adds no new frontier or barrier. Initial/warm capture preserves original
+outer/context device barriers and final graph-warm synchronization.
+
+Default/private allocations cannot reuse each other's addresses. Referenced
+private segments survive cache empty and retired temporaries. Cross-queue frees
+and polling defer during capture; allocator origin retains transferred upload
+cuts independently of their source packet. Partial capture/end/instantiate/
+destruction preserves exact handles and parent references. Actual replay drains
+before exec/raw graph destruction and reference release; context then unpins.
+No persisted State changes. Uncompiled/untested, with checks explicitly deferred.
+[State and failure contract](CUDA-GRAPH-CONTEXT.md).
+
 ## Native persistent weight arrays — source only
 
 The complete native weight store retains independent GPU planes/parameters in

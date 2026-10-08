@@ -21,7 +21,14 @@ static lie_status check(lie_cuda_memory *m,uint32_t failed,lie_error *e) {
     return LIE_OK;
 }
 static lie_status allocate(void *ctx,uint64_t bytes,void **out,lie_error *e) {
-    lie_cuda_memory *m=ctx;cudaError_t code=cudaMalloc(out,(size_t)bytes);
+    lie_cuda_memory *m=ctx;cudaError_t code;
+    if(m->capture_active) {
+        cudaStreamCaptureMode mode=cudaStreamCaptureModeRelaxed;
+        code=cudaThreadExchangeStreamCaptureMode(&mode);if(code!=cudaSuccess)return result(m,code,e);
+        code=cudaMalloc(out,(size_t)bytes);
+        cudaError_t restored=cudaThreadExchangeStreamCaptureMode(&mode);
+        if(restored!=cudaSuccess)return result(m,restored,e);
+    } else code=cudaMalloc(out,(size_t)bytes);
     if(code==cudaErrorMemoryAllocation && !*out) {
         (void)cudaGetLastError();return fail(e,LIE_RESOURCE_LIMIT,"Shared CUDA segment allocation exhausted device memory");
     }
@@ -30,7 +37,8 @@ static lie_status allocate(void *ctx,uint64_t bytes,void **out,lie_error *e) {
 static lie_status release(void *ctx,lie_cache_buffer v,lie_error *e) { return result(ctx,cudaFree(v.data),e); }
 static lie_status drain(void *ctx,lie_error *e) {
     lie_cuda_memory *m=ctx;lie_status s=result(m,cudaStreamSynchronize(m->stream),e);if(s!=LIE_OK)return s;
-    return m->upload?result(m,cudaStreamSynchronize(m->upload),e):LIE_OK;
+    if(m->upload) {s=result(m,cudaStreamSynchronize(m->upload),e);if(s!=LIE_OK)return s;}
+    return m->capture?result(m,cudaStreamSynchronize(m->capture),e):LIE_OK;
 }
 static lie_cuda_memory_event *event_token(lie_cuda_memory *m,void *event) {
     uintptr_t base=(uintptr_t)m->events,p=(uintptr_t)event;
@@ -43,7 +51,7 @@ static lie_cuda_memory_event *event_token(lie_cuda_memory *m,void *event) {
  * per-device pool; raw CUDA event destruction belongs to checked final close. */
 static lie_status record_event(void *context,uintptr_t queue,void **out,lie_error *e) {
     lie_cuda_memory *m=context;
-    if(!out || (queue!=(uintptr_t)m->stream && queue!=(uintptr_t)m->upload))
+    if(!out || (queue!=(uintptr_t)m->stream && queue!=(uintptr_t)m->upload && queue!=(uintptr_t)m->capture))
         return fail(e,LIE_INVALID,"Unknown shared CUDA cache event queue");
     lie_cuda_memory_event *token=*out;
     if(token && !event_token(m,token))return fail(e,LIE_INVALID,"Unknown shared CUDA cache event loan");
@@ -92,7 +100,7 @@ static lie_status create(const lie_cuda_memory_options *o,uint32_t events,lie_cu
     lie_cache_pool_ops ops={1,sizeof(ops),allocate,release,drain};
     if(events) {
         lie_cache_pool_events callbacks={1,sizeof(callbacks),record_event,poll_event,wait_event,return_event};
-        r=lie_cache_pool_create_queued(&o->pool,&ops,m,&callbacks,(uintptr_t)m->stream,2,events,&m->pool,e);
+        r=lie_cache_pool_create_queued(&o->pool,&ops,m,&callbacks,(uintptr_t)m->stream,3,events,&m->pool,e);
     } else r=lie_cache_pool_create(&o->pool,&ops,m,&m->pool,e);
     if(r==LIE_OK)m->failed=0;return r;
 }
@@ -121,7 +129,7 @@ static lie_status stream_check(lie_cuda_memory *m,void *stream,uint32_t failed,l
     uint32_t creator=pthread_equal(m->owner,pthread_self());
     if(!creator && (!atomic_load(&m->upload_pins) || stream!=m->upload))
         return fail(e,LIE_WRONG_OWNER,"Foreign CUDA allocation requires its borrowed upload queue");
-    if(stream!=m->stream && stream!=m->upload)return fail(e,LIE_WRONG_OWNER,"Unknown shared CUDA allocation queue");
+    if(stream!=m->stream && stream!=m->upload && stream!=m->capture)return fail(e,LIE_WRONG_OWNER,"Unknown shared CUDA allocation queue");
     int device;lie_status s=result(m,cudaGetDevice(&device),e);if(s!=LIE_OK)return s;
     if(device!=m->device)return fail(e,LIE_WRONG_OWNER,"CUDA queue allocation belongs to another device");
     if(m->failed && !failed)return fail(e,LIE_BACKEND_FAILED,"Shared CUDA memory owner is poisoned");
@@ -154,10 +162,12 @@ lie_status lie_cuda_memory_unpin(lie_cuda_memory *m,lie_error *e) {
     --m->pins;return LIE_OK;
 }
 lie_status lie_cuda_memory_allocate(lie_cuda_memory *m,uint64_t bytes,void **out,lie_error *e) {
-    lie_status r=check(m,0,e);if(r!=LIE_OK)return r;return lie_cache_pool_allocate(m->pool,bytes,out,e);
+    lie_status r=check(m,0,e);if(r!=LIE_OK)return r;
+    return m->capture_active?lie_cache_pool_allocate_queue(m->pool,(uintptr_t)m->capture,bytes,out,e):
+        lie_cache_pool_allocate(m->pool,bytes,out,e);
 }
 lie_status lie_cuda_memory_retire(lie_cuda_memory *m,lie_cache_buffer v,lie_error *e) {
-    lie_status r=check(m,1,e);if(r!=LIE_OK)return r;return lie_cache_pool_retire(m->pool,v,e);
+    lie_status r=check(m,1,e);if(r!=LIE_OK)return r;return lie_cache_pool_retire_origin(m->pool,v,e);
 }
 lie_status lie_cuda_memory_empty(lie_cuda_memory *m,lie_error *e) {
     lie_status r=check(m,1,e);if(r!=LIE_OK)return r;r=lie_cache_pool_empty(m->pool,e);if(r!=LIE_OK)m->failed=1;return r;
@@ -171,12 +181,14 @@ lie_status lie_cuda_memory_snapshot(lie_cuda_memory *m,lie_cuda_memory_status *o
 lie_status lie_cuda_memory_close(lie_cuda_memory **handle,lie_error *e) {
     if(!handle)return fail(e,LIE_INVALID,"Missing shared CUDA memory handle");
     lie_cuda_memory *m=*handle;if(!m)return LIE_OK;lie_status r=check(m,1,e);if(r!=LIE_OK)return r;
-    if(m->pins || atomic_load(&m->upload_pins))return fail(e,LIE_INVALID,"Shared CUDA memory still has queue consumers");
+    if(m->pins || atomic_load(&m->upload_pins) || m->graph_contexts || m->capture_active)
+        return fail(e,LIE_INVALID,"Shared CUDA memory still has queue or graph consumers");
     if(m->pool) { r=lie_cache_pool_close(&m->pool,e);if(r!=LIE_OK)return r; }
     if(m->events)for(uint32_t i=1;i<=m->max_events;++i) {
         if(m->events[i].borrowed)return fail(e,LIE_INVALID,"Shared CUDA memory still has borrowed cache events");
         if(m->events[i].event) {r=result(m,cudaEventDestroy(m->events[i].event),e);if(r!=LIE_OK)return r;m->events[i].event=NULL;}
     }
+    if(m->capture) {r=result(m,cudaStreamDestroy(m->capture),e);if(r!=LIE_OK)return r;m->capture=NULL;}
     if(m->upload) {r=result(m,cudaStreamDestroy(m->upload),e);if(r!=LIE_OK)return r;m->upload=NULL;}
     if(m->stream) { r=result(m,cudaStreamDestroy(m->stream),e);if(r!=LIE_OK)return r;m->stream=NULL; }
     free(m->events);free(m);*handle=NULL;return LIE_OK;

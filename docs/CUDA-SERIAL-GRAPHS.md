@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Serial CUDA graph cache — source WIP
 
+The current source following `57c2bb25` selects the shared original runtime
+context: private cached domains, separate capture queue, outer/context device
+barriers, cache empty, original instantiate flags/keep_graph=False and final
+warm synchronization. Main/MTP consumers restore their ordinary bindings after
+capture, also on failure. Source is uncompiled/untested; historical differences
+below are superseded by this wiring, with installed acceptance still deferred.
+[Current context and private pool contract](CUDA-GRAPH-CONTEXT.md).
+
 The subsequent unqualified source increment adds actual primitive serial MTP
 dispatch and original both-parity/main/MTP graph warm. Full request, synthetic
 prompt warm/reset and client adoption remain.
@@ -59,13 +67,12 @@ After replay C17 publishes saved GDN-window eligibility, since CUDA graphs do
 not repeat HOST bookkeeping. This is submission, not completed State arithmetic.
 Original output/sampling retirement and accepted-prefix commit remain unchanged.
 
-Explicit SDK/runtime differences still require qualification: original Torch
-uses two device-wide synchronize calls, a graph pool and capture-stream context;
-C17 uses its exclusively borrowed queue and checked warmup completion. Static
-native compute allocates no tensors during capture, and recording executes no
-numerical operators, so no extra post-capture wait is inserted. This does not
-prove identical SDK/allocator behavior or speed. Actual SDK/capture/order/failure
-qualification must accept this boundary before a whole-path parity claim.
+The earlier source used its compute queue and warmup completion without the
+original context barriers/private pool. Current source now selects those
+runtime operations, including the additional synchronization inside Torch's
+context: two pre-barriers and the outer post-barrier per capture. Actual
+SDK/capture/allocation/order/failure acceptance remains deferred before any
+whole-path parity claim. Static native compute retains its existing arrays.
 
 Output/status destinations cannot alias the owner/table/retained family storage.
 Own warmup completion retires before teardown; another consumer's completion

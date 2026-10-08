@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+## Original graph context source extension — unqualified
+
+Additive `cuda_graph_context.h` exposes stable creator-owned opaque graph
+records and checked context/capture/end/replay/destruction APIs. No CUDA/Torch
+type enters C17 contracts. The generic cache allocator adds generation-checked
+private identities, reference-scoped routing and metadata snapshots under its
+existing budgets. CUDA queued metadata now admits the lazy capture queue as
+well as compute/upload; actual creator retirement resolves allocation origin.
+
+Serial graph snapshots append runtime state; enlarged entry/resource/context
+plans require all source consumers to rebuild. Numerical capture bindings are
+temporary overrides inside one exclusive creator call and restore afterward.
+Failed operations keep their exact handles/references/pins. Executor/HTTP and
+persisted prefix/cache layouts are unchanged. Source is uncompiled/untested;
+installed runtime/artifact and numerical/performance acceptance is deferred.
+[Graph context contract](CUDA-GRAPH-CONTEXT.md).
+
 ## Native resident array source extension — unqualified
 
 Native branch and PLE weights append a separate-parameter selector and actual

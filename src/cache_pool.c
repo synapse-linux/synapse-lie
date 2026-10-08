@@ -9,11 +9,13 @@
 #include <stdlib.h>
 #define MIB UINT64_C(1048576)
 #define NONE UINT32_MAX
+#define PRIVATE_LIMIT 16u
 typedef struct {
-    uint64_t offset,bytes,requested,uses;
-    uint32_t segment,previous,next,pending,retiring,first_event;
+    uint64_t offset,bytes,requested,uses,capture_uses;
+    uint32_t segment,previous,next,pending,retiring,first_event,deferred;
 } block;
-typedef struct {void *data;uint64_t bytes,registration;uint32_t small,queue;} segment;
+typedef struct {void *data;uint64_t bytes,registration;uint32_t small,queue,private_slot;} segment;
+typedef struct {uint64_t generation;uint32_t handle,references;} private_pool;
 typedef struct {uintptr_t key;uint32_t head,tail;} queue;
 typedef struct {void *event;uint32_t block,queue,next,recorded,ready,block_next;} pending_event;
 struct lie_cache_pool {
@@ -23,6 +25,9 @@ struct lie_cache_pool {
     lie_cache_pool_events events;queue *queues;pending_event *pending;
     uint32_t max_queues,max_events,queue_count,event_free,free_events,worker_borrows;
     uint64_t registration;
+    private_pool private_pools[PRIVATE_LIMIT];
+    uint64_t private_generation;
+    uint32_t private_active,private_queue;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",m);
@@ -42,6 +47,7 @@ static lie_status enter(lie_cache_pool *p,uint32_t workers,uint32_t failed,lie_e
     return LIE_OK;
 }
 static lie_status leave(lie_cache_pool *p,lie_status s) {pthread_mutex_unlock(&p->mutex);return s;}
+static lie_status retire_locked(lie_cache_pool *,uint32_t,lie_cache_buffer,lie_error *);
 static void *address(lie_cache_pool *p,const block *b) {
     return (void*)((uintptr_t)p->segments[b->segment].data+(uintptr_t)b->offset);
 }
@@ -85,6 +91,12 @@ static void free_block(lie_cache_pool *p,uint32_t found) {
     }
 }
 static lie_status process_events(lie_cache_pool *p,uint32_t wait,lie_error *e) {
+    if(p->private_active)return wait?fail(e,LIE_INVALID,"Cannot wait allocator events during graph capture"):LIE_OK;
+    for(uint32_t i=1;i<=p->options.max_blocks;++i)if(p->blocks[i].deferred) {
+        block *b=p->blocks+i;uint32_t qi=p->segments[b->segment].queue;
+        lie_cache_buffer v={address(p,b),b->requested};b->deferred=0;
+        lie_status s=retire_locked(p,qi,v,e);if(s!=LIE_OK) {b->deferred=1;return s;}
+    }
     if(!p->queues)return LIE_OK;
     for(uint32_t qi=0;qi<p->queue_count;++qi) {
         queue *q=p->queues+qi;
@@ -118,20 +130,37 @@ static lie_status process_events(lie_cache_pool *p,uint32_t wait,lie_error *e) {
     }
     return LIE_OK;
 }
-static lie_status empty_locked(lie_cache_pool *p,lie_error *e) {
-    lie_status r=process_events(p,1,e);if(r!=LIE_OK)return r;
-    for(uint32_t small=0;small<2;++small)for(;;) {
+static lie_status empty_domain(lie_cache_pool *p,uint32_t domain,uint32_t small,lie_error *e) {
+    for(;;) {
         uint32_t best=0;
         for(uint32_t i=1;i<=p->options.max_blocks;++i) {
             block *b=p->blocks+i;
             if(b->bytes && !busy(b) && !b->previous && !b->next &&
-               p->segments[b->segment].small==small && earlier(p,i,best))best=i;
+               p->segments[b->segment].small==small && p->segments[b->segment].private_slot==domain && earlier(p,i,best))best=i;
         }
         if(!best)break;
         block *b=p->blocks+best;segment *s=p->segments+b->segment;
-        r=p->ops.release(p->context,(lie_cache_buffer){s->data,s->bytes},e);
+        lie_status r=p->ops.release(p->context,(lie_cache_buffer){s->data,s->bytes},e);
         if(r!=LIE_OK) {p->status.failed=1;return r;}
         p->status.reserved_bytes-=s->bytes;--p->status.segments;--p->status.blocks;*s=(segment){0};*b=(block){0};
+    }
+    return LIE_OK;
+}
+static lie_status empty_locked(lie_cache_pool *p,lie_error *e) {
+    if(p->private_active)return fail(e,LIE_INVALID,"Cannot release cache segments during graph capture");
+    lie_status s=process_events(p,1,e);if(s!=LIE_OK)return s;
+    s=empty_domain(p,0,0,e);if(s!=LIE_OK)return s;
+    s=empty_domain(p,0,1,e);if(s!=LIE_OK)return s;
+    uint64_t last=0;
+    for(;;) {
+        uint32_t next=NONE;uint64_t generation=UINT64_MAX;
+        for(uint32_t i=0;i<PRIVATE_LIMIT;++i) {
+            private_pool *q=p->private_pools+i;
+            if(!q->references && q->generation>last && (next==NONE || q->generation<generation)) {next=i;generation=q->generation;}
+        }
+        if(next==NONE)break;
+        s=empty_domain(p,next+1,1,e);if(s!=LIE_OK)return s;
+        s=empty_domain(p,next+1,0,e);if(s!=LIE_OK)return s;last=generation;
     }
     return LIE_OK;
 }
@@ -194,9 +223,11 @@ static lie_status allocate_locked(lie_cache_pool *p,uint32_t qi,uint64_t bytes,v
         return fail(e,LIE_INVALID,"Invalid cache pool request");
     lie_status r=process_events(p,0,e);if(r!=LIE_OK)return r;
     uint64_t rounded=(bytes+511)&~UINT64_C(511);uint32_t small=rounded<=MIB,best=0;
+    uint32_t domain=p->private_active && qi==p->private_queue?p->private_active:0;
     for(uint32_t i=1;i<=p->options.max_blocks;++i) {
         block *b=p->blocks+i;segment *s=p->segments+b->segment;
-        if(b->bytes && !busy(b) && b->bytes>=rounded && s->small==small && s->queue==qi && earlier(p,i,best))best=i;
+        if(b->bytes && !busy(b) && b->bytes>=rounded && s->small==small && s->queue==qi &&
+           s->private_slot==domain && earlier(p,i,best))best=i;
     }
     if(!best) {
         if(p->registration==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Native cache registration counter exhausted");
@@ -208,6 +239,7 @@ static lie_status allocate_locked(lie_cache_pool *p,uint32_t qi,uint64_t bytes,v
         best=vacant(p);if(!sid || !best)return fail(e,LIE_RESOURCE_LIMIT,"Cache pool metadata capacity exhausted");
         void *data=NULL;r=p->ops.allocate(p->context,n,&data,e);
         if(r==LIE_RESOURCE_LIMIT && !data) {
+            if(p->private_active)return r;
             r=empty_locked(p,e);if(r!=LIE_OK)return r;
             r=p->ops.allocate(p->context,n,&data,e);
             if(r==LIE_RESOURCE_LIMIT && !data)return r;
@@ -215,7 +247,7 @@ static lie_status allocate_locked(lie_cache_pool *p,uint32_t qi,uint64_t bytes,v
             best=vacant(p);
         }
         if(data) {
-            p->segments[sid]=(segment){.data=data,.bytes=n,.registration=p->registration++,.small=small,.queue=qi};
+            p->segments[sid]=(segment){.data=data,.bytes=n,.registration=p->registration++,.small=small,.queue=qi,.private_slot=domain};
             p->blocks[best]=(block){.bytes=n,.segment=sid};
             p->status.reserved_bytes+=n;++p->status.segments;++p->status.blocks;
             if(p->status.reserved_bytes>p->status.peak_reserved_bytes)p->status.peak_reserved_bytes=p->status.reserved_bytes;
@@ -248,10 +280,14 @@ lie_status lie_cache_pool_record_stream(lie_cache_pool *p,lie_cache_buffer v,uin
     lie_status s=enter(p,1,0,e);if(s!=LIE_OK)return s;
     if(!p->queues)return leave(p,fail(e,LIE_UNSUPPORTED,"Cache pool has no queued profile"));
     uint32_t bi=find(p,v);
-    if(!bi || p->blocks[bi].retiring)return leave(p,fail(e,LIE_INVALID,"Invalid native cache record_stream loan"));
+    if(!bi || p->blocks[bi].retiring || p->blocks[bi].deferred)return leave(p,fail(e,LIE_INVALID,"Invalid native cache record_stream loan"));
     uint32_t qi=queue_index(p,key,1);
     if(qi==NONE)return leave(p,fail(e,LIE_RESOURCE_LIMIT,"Native cache record_stream queues exhausted"));
-    if(qi!=p->segments[p->blocks[bi].segment].queue)p->blocks[bi].uses|=UINT64_C(1)<<qi;
+    if(qi!=p->segments[p->blocks[bi].segment].queue) {
+        block *b=p->blocks+bi;uint64_t use=UINT64_C(1)<<qi;
+        if(p->private_active && !(b->uses&use))b->capture_uses|=use;
+        b->uses|=use;
+    }
     return leave(p,LIE_OK);
 }
 static lie_status retire_locked(lie_cache_pool *p,uint32_t qi,lie_cache_buffer v,lie_error *e) {
@@ -259,6 +295,8 @@ static lie_status retire_locked(lie_cache_pool *p,uint32_t qi,lie_cache_buffer v
     if(!bi || p->segments[p->blocks[bi].segment].queue!=qi)
         return fail(e,LIE_INVALID,"Invalid cache pool allocation loan or origin queue");
     block *b=p->blocks+bi;
+    if(b->deferred)return fail(e,LIE_INVALID,"Cache allocation already belongs to deferred retirement");
+    if(p->private_active && b->uses) {b->deferred=1;return LIE_OK;}
     if(b->uses && !b->retiring) {
         uint32_t count=0;for(uint32_t q=0;q<p->queue_count;++q)count+=(b->uses>>q)&1u;
         if(count>p->free_events)return fail(e,LIE_RESOURCE_LIMIT,"Native cache delayed-free event admission exhausted");
@@ -289,6 +327,11 @@ static lie_status retire_locked(lie_cache_pool *p,uint32_t qi,lie_cache_buffer v
 lie_status lie_cache_pool_retire(lie_cache_pool *p,lie_cache_buffer v,lie_error *e) {
     lie_status s=enter(p,0,1,e);if(s!=LIE_OK)return s;return leave(p,retire_locked(p,0,v,e));
 }
+lie_status lie_cache_pool_retire_origin(lie_cache_pool *p,lie_cache_buffer v,lie_error *e) {
+    lie_status s=enter(p,0,1,e);if(s!=LIE_OK)return s;
+    uint32_t bi=find(p,v);if(!bi)return leave(p,fail(e,LIE_INVALID,"Unknown cache allocation origin"));
+    return leave(p,retire_locked(p,p->segments[p->blocks[bi].segment].queue,v,e));
+}
 lie_status lie_cache_pool_retire_queue(lie_cache_pool *p,uintptr_t key,lie_cache_buffer v,lie_error *e) {
     lie_status s=enter(p,1,1,e);if(s!=LIE_OK)return s;uint32_t qi=queue_index(p,key,0);
     if(!p->queues || qi==NONE)return leave(p,fail(e,LIE_INVALID,"Unknown native cache retirement queue"));
@@ -297,6 +340,7 @@ lie_status lie_cache_pool_retire_queue(lie_cache_pool *p,uintptr_t key,lie_cache
 lie_status lie_cache_pool_pin_workers(lie_cache_pool *p,lie_error *e) {
     lie_status s=enter(p,0,0,e);if(s!=LIE_OK)return s;
     if(!p->queues)return leave(p,fail(e,LIE_UNSUPPORTED,"Cache pool has no worker-capable queued profile"));
+    if(p->private_active)return leave(p,fail(e,LIE_INVALID,"Graph capture excludes new preparation worker borrows"));
     if(p->worker_borrows==UINT32_MAX)return leave(p,fail(e,LIE_RESOURCE_LIMIT,"Cache pool worker borrows exhausted"));
     ++p->worker_borrows;return leave(p,LIE_OK);
 }
@@ -316,18 +360,88 @@ lie_status lie_cache_pool_snapshot(lie_cache_pool *p,lie_cache_pool_status *out,
 lie_status lie_cache_pool_snapshot_queues(lie_cache_pool *p,lie_cache_pool_queue_status *out,lie_error *e) {
     lie_status s=enter(p,0,1,e);if(s!=LIE_OK)return s;
     if(!out)return leave(p,fail(e,LIE_INVALID,"Missing native cache queue status"));
-    uint32_t retiring=0;for(uint32_t i=1;i<=p->options.max_blocks;++i)retiring+=p->blocks[i].retiring;
+    uint32_t retiring=0;for(uint32_t i=1;i<=p->options.max_blocks;++i)retiring+=p->blocks[i].retiring || p->blocks[i].deferred;
     *out=(lie_cache_pool_queue_status){p->queue_count,p->worker_borrows,p->max_events-p->free_events,retiring};
     return leave(p,LIE_OK);
 }
 lie_status lie_cache_pool_close(lie_cache_pool **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing cache pool handle");
     lie_cache_pool *p=*out;if(!p)return LIE_OK;lie_status s=enter(p,0,1,e);if(s!=LIE_OK)return s;
-    if(p->worker_borrows || p->status.allocated_bytes)
-        return leave(p,fail(e,LIE_INVALID,"Cache pool still has worker or allocation loans"));
+    if(p->private_active)return leave(p,fail(e,LIE_INVALID,"Cache pool still has an active graph capture"));
+    for(uint32_t i=0;i<PRIVATE_LIMIT;++i)if(p->private_pools[i].handle || p->private_pools[i].references)
+        return leave(p,fail(e,LIE_INVALID,"Cache pool still has graph-private consumers"));
+    if(p->worker_borrows)return leave(p,fail(e,LIE_INVALID,"Cache pool still has worker loans"));
+    for(uint32_t i=1;i<=p->options.max_blocks;++i)if(p->blocks[i].requested && !p->blocks[i].deferred)
+        return leave(p,fail(e,LIE_INVALID,"Cache pool still has public allocation loans"));
+    s=process_events(p,0,e);if(s!=LIE_OK)return leave(p,s);
     s=p->ops.drain(p->context,e);
     if(s!=LIE_OK) {p->status.failed=1;return leave(p,s);}
     s=empty_locked(p,e);if(s!=LIE_OK)return leave(p,s);
     pthread_mutex_unlock(&p->mutex);pthread_mutex_destroy(&p->mutex);
     free(p->pending);free(p->queues);free(p->blocks);free(p->segments);free(p);*out=NULL;return LIE_OK;
+}
+static private_pool *private_ticket(lie_cache_pool *p,lie_cache_pool_private_ticket ticket) {
+    if(ticket.owner!=p || ticket.slot>=PRIVATE_LIMIT || !ticket.generation)return NULL;
+    private_pool *q=p->private_pools+ticket.slot;
+    return q->handle && q->generation==ticket.generation?q:NULL;
+}
+lie_status lie_cache_pool_private_open(lie_cache_pool *p,lie_cache_pool_private_ticket *out,lie_error *e) {
+    lie_status s=enter(p,0,0,e);if(s!=LIE_OK)return s;
+    if(!out || out->owner || out->generation || out->slot || !p->queues || p->private_active || p->worker_borrows)
+        return leave(p,fail(e,LIE_INVALID,"Graph-private pool requires an empty output and idle queued creator"));
+    if(p->private_generation==UINT64_MAX)return leave(p,fail(e,LIE_RESOURCE_LIMIT,"Graph-private identity counter exhausted"));
+    for(uint32_t i=0;i<PRIVATE_LIMIT;++i) {
+        private_pool *q=p->private_pools+i;if(q->handle || q->references)continue;
+        uint32_t retained=0;
+        for(uint32_t j=1;j<=p->options.max_segments;++j)retained|=p->segments[j].data && p->segments[j].private_slot==i+1;
+        if(retained)continue;
+        *q=(private_pool){.generation=++p->private_generation,.handle=1};
+        *out=(lie_cache_pool_private_ticket){p,q->generation,i};return leave(p,LIE_OK);
+    }
+    return leave(p,fail(e,LIE_RESOURCE_LIMIT,"Graph-private metadata registry exhausted"));
+}
+lie_status lie_cache_pool_private_begin(lie_cache_pool *p,lie_cache_pool_private_ticket ticket,uintptr_t key,lie_error *e) {
+    lie_status s=enter(p,0,0,e);if(s!=LIE_OK)return s;private_pool *q=private_ticket(p,ticket);
+    if(!q || !key || p->private_active || p->worker_borrows)
+        return leave(p,fail(e,LIE_INVALID,"Invalid or overlapping graph-private allocation scope"));
+    if(q->references==UINT32_MAX)return leave(p,fail(e,LIE_RESOURCE_LIMIT,"Graph-private references exhausted"));
+    uint32_t qi=queue_index(p,key,1);if(qi==NONE)return leave(p,fail(e,LIE_RESOURCE_LIMIT,"Graph capture queue admission exhausted"));
+    ++q->references;p->private_active=ticket.slot+1;p->private_queue=qi;return leave(p,LIE_OK);
+}
+lie_status lie_cache_pool_private_end(lie_cache_pool *p,lie_cache_pool_private_ticket ticket,lie_error *e) {
+    lie_status s=enter(p,0,1,e);if(s!=LIE_OK)return s;
+    if(!private_ticket(p,ticket) || p->private_active!=ticket.slot+1)
+        return leave(p,fail(e,LIE_INVALID,"Graph-private scope does not belong to this capture"));
+    for(uint32_t i=1;i<=p->options.max_blocks;++i) {
+        block *b=p->blocks+i;b->uses&=~b->capture_uses;b->capture_uses=0;
+    }
+    p->private_active=0;p->private_queue=0;return leave(p,LIE_OK);
+}
+lie_status lie_cache_pool_private_release(lie_cache_pool *p,lie_cache_pool_private_ticket ticket,lie_error *e) {
+    lie_status s=enter(p,0,1,e);if(s!=LIE_OK)return s;private_pool *q=private_ticket(p,ticket);
+    if(!q || !q->references || p->private_active)
+        return leave(p,fail(e,LIE_INVALID,"Graph-private reference is absent or capture remains active"));
+    --q->references;return leave(p,LIE_OK);
+}
+lie_status lie_cache_pool_private_close(lie_cache_pool *p,lie_cache_pool_private_ticket *ticket,lie_error *e) {
+    lie_status s=enter(p,0,1,e);if(s!=LIE_OK)return s;
+    private_pool *q=ticket?private_ticket(p,*ticket):NULL;
+    if(!q || q->references || p->private_active)
+        return leave(p,fail(e,LIE_INVALID,"Graph-private handle retains captures or references"));
+    q->handle=0;*ticket=(lie_cache_pool_private_ticket){0};return leave(p,LIE_OK);
+}
+lie_status lie_cache_pool_private_snapshot(lie_cache_pool *p,lie_cache_pool_private_state *out,lie_error *e) {
+    lie_status s=enter(p,0,1,e);if(s!=LIE_OK)return s;
+    if(!out)return leave(p,fail(e,LIE_INVALID,"Missing graph-private pool snapshot"));
+    lie_cache_pool_private_state state={.active_scopes=p->private_active!=0};
+    for(uint32_t i=0;i<PRIVATE_LIMIT;++i) {
+        state.handles+=p->private_pools[i].handle;
+        if(p->private_pools[i].references>UINT32_MAX-state.graph_references)
+            return leave(p,fail(e,LIE_RESOURCE_LIMIT,"Graph-private reference accounting overflows"));
+        state.graph_references+=p->private_pools[i].references;
+    }
+    for(uint32_t i=1;i<=p->options.max_segments;++i)if(p->segments[i].data && p->segments[i].private_slot) {
+        ++state.private_segments;state.private_reserved_bytes+=p->segments[i].bytes;
+    }
+    *out=state;return leave(p,LIE_OK);
 }

@@ -3,13 +3,11 @@
  * Original attributed numerical operators and immutable vendor bytes remain
  * unchanged. No allocator/model arithmetic or staging belongs in capture. */
 #include "cuda_qwen_serial_internal.h"
-#include <cuda_runtime_api.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
 static lie_status fail(lie_error *e,lie_status r,const char *s) {if(e)snprintf(e->message,sizeof(e->message),"%s",s);return r;}
-static lie_status result(cudaError_t r,lie_error *e) {return r==cudaSuccess?LIE_OK:fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(r));}
 static lie_status key(lie_cuda_qwen_serial *p,uint32_t mtp,lie_qser_graph_entry **out,uint32_t *context,lie_error *e) {
     lie_qser_graphs *g=p->graphs;lie_cuda_qwen_collective *c=&p->compute;
     lie_qcol_batch *b=mtp?&c->mtp:c->batch;
@@ -35,8 +33,8 @@ static lie_status key(lie_cuda_qwen_serial *p,uint32_t mtp,lie_qser_graph_entry 
     uint64_t index=((uint64_t)(mtp?2:parity)*g->layout.buckets+bucket)*g->layout.max_rows+b->rows-1;
     if(index>=g->layout.entries)return fail(e,LIE_BACKEND_FAILED,"Original serial graph key differs from its admitted table");
     lie_qser_graph_entry *q=g->entries+index;
-    if(q->graph || q->executable) {
-        if(!q->graph || !q->executable || q->rows!=b->rows || q->parity!=parity || q->context!=*context || q->mtp!=mtp)
+    if(q->capture.owner || q->capture.graph || q->capture.executable) {
+        if(!q->capture.executable || !q->capture.finished || q->rows!=b->rows || q->parity!=parity || q->context!=*context || q->mtp!=mtp)
             return fail(e,LIE_BACKEND_FAILED,"Original serial graph retains an incomplete or different key");
     } else *q=(lie_qser_graph_entry){.rows=b->rows,.parity=parity,.context=*context,.mtp=mtp};
     *out=q;return LIE_OK;
@@ -60,7 +58,7 @@ static lie_status compute_step(lie_cuda_qwen_serial *p,uint32_t mtp,uint32_t *re
 static lie_status replay(lie_cuda_qwen_serial *p,lie_qser_graph_entry *q,lie_error *e) {
     lie_qser_graphs *g=p->graphs;lie_cuda_qwen_collective *c=&p->compute;
     if(g->replays==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Original serial graph replay counter exhausted");
-    TRY(result(cudaGraphLaunch((cudaGraphExec_t)q->executable,c->stream),e));++g->replays;
+    TRY(lie_cuda_graph_capture_launch(g->runtime,&q->capture,c->stream,e));++g->replays;
     if(!q->mtp) {
         /* Captured kernels do not execute their C17 launch bookkeeping again.
          * Publish only submitted saved-window eligibility, not GPU completion. */
@@ -78,25 +76,31 @@ static lie_status capture(lie_cuda_qwen_serial *p,lie_error *e) {
     if(g->captures==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Original serial graph capture counter exhausted");
     if(!q->mtp)main_reset(p);else {c->mtp.pending_active=0;c->mtp.pending=(lie_cuda_hc_writeback_args){0};}
     c->serial_graph_context=q->context;g->phase=LIE_QGRAPH_CAPTURING;
-    TRY(result(cudaStreamBeginCapture(c->stream,cudaStreamCaptureModeThreadLocal),e));g->capture_open=1;
-    /* A capture stays inside this owner call, never across reactor dispatch.
-     * No event, callback, allocation, stage, sampling or commit is captured. */
-    uint32_t ready=0;lie_status r=LIE_OK;
-    do {r=compute_step(p,q->mtp,&ready,e);} while(r==LIE_OK && !ready);
-    cudaGraph_t graph=NULL;cudaError_t ce=cudaStreamEndCapture(c->stream,&graph);
-    q->graph=graph;
-    if(ce==cudaSuccess)g->capture_open=0;
+    void *compute_queue=c->stream,*capture_queue=NULL;
+    lie_status r=lie_cuda_graph_capture_begin(g->runtime,&q->capture,&capture_queue,e);
+    g->capture_open=q->capture.capture_open;
     if(r!=LIE_OK) {g->phase=LIE_QGRAPH_FAILED;return r;}
-    TRY(result(ce,e));
-    if(!graph)return fail(e,LIE_BACKEND_FAILED,"Original serial capture returned no CUDA graph");
-    cudaGraphExec_t executable=NULL;ce=cudaGraphInstantiateWithFlags(&executable,graph,0);q->executable=executable;
-    TRY(result(ce,e));
-    if(!executable)return fail(e,LIE_BACKEND_FAILED,"Original serial capture returned no CUDA graph executable");
+    c->stream=capture_queue;p->resources->capture_stream=capture_queue;
+    for(uint32_t role=0;role<2;++role)if(c->batch[role].b.layout)c->batch[role].b.stream=capture_queue;
+    if(c->mtp.b.layout)c->mtp.b.stream=capture_queue;
+    for(uint32_t role=0;role<LIE_QWB_GROUP_COUNT;++role)if(c->view.buffers[role].layout)c->view.buffers[role].stream=capture_queue;
+    /* A capture stays inside this owner call, never across reactor dispatch.
+     * Native static compute adds no stage, sampling or commit inside it. */
+    uint32_t ready=0;r=LIE_OK;
+    do {r=compute_step(p,q->mtp,&ready,e);} while(r==LIE_OK && !ready);
+    lie_error body_error={0};if(r!=LIE_OK && e)body_error=*e;
+    lie_status ended=lie_cuda_graph_capture_end(g->runtime,&q->capture,e);
+    c->stream=compute_queue;p->resources->capture_stream=NULL;
+    for(uint32_t role=0;role<2;++role)if(c->batch[role].b.layout)c->batch[role].b.stream=compute_queue;
+    if(c->mtp.b.layout)c->mtp.b.stream=compute_queue;
+    for(uint32_t role=0;role<LIE_QWB_GROUP_COUNT;++role)if(c->view.buffers[role].layout)c->view.buffers[role].stream=compute_queue;
+    g->capture_open=q->capture.capture_open || ended!=LIE_OK;
+    if(r!=LIE_OK) {if(e)*e=body_error;g->phase=LIE_QGRAPH_FAILED;return r;}
+    if(ended!=LIE_OK) {g->phase=LIE_QGRAPH_FAILED;return ended;}
+    TRY(lie_cuda_graph_capture_finish(g->runtime,&q->capture,e));
     ++g->captures;
-    /* The eager warmup was actually retired before capture. Capture records
-     * operators without executing them; retained static tensors need no new
-     * post-capture GPU wait before same-queue replay. SDK queue-scope identity
-     * with Torch's global barriers/pool remains a qualification requirement. */
+    /* Original outer/context barriers, shared private pool and post-capture
+     * barrier are owned by the runtime. Replay returns to the compute queue. */
     return replay(p,q,e);
 }
 lie_status lie_qser_graph_step(lie_cuda_qwen_serial *p,uint32_t mtp,uint32_t *ready,lie_error *e) {
@@ -104,7 +108,7 @@ lie_status lie_qser_graph_step(lie_cuda_qwen_serial *p,uint32_t mtp,uint32_t *re
     lie_qser_graph_entry *q=NULL;uint32_t context=0;TRY(key(p,mtp,&q,&context,e));
     if(g->phase==LIE_QGRAPH_FAILED)return fail(e,LIE_BACKEND_FAILED,"Original serial graph cache is poisoned");
     if(g->phase==LIE_QGRAPH_IDLE) {
-        if(q->executable) {TRY(replay(p,q,e));*ready=1;return LIE_OK;}
+        if(q->capture.executable) {TRY(replay(p,q,e));*ready=1;return LIE_OK;}
         if(g->eager_warmups==UINT64_MAX)return fail(e,LIE_RESOURCE_LIMIT,"Original serial graph eager-warmup counter exhausted");
         g->active=q;g->phase=LIE_QGRAPH_WARMING;p->compute.serial_graph_context=context;
         if(!mtp)main_reset(p);
@@ -126,20 +130,7 @@ lie_status lie_qser_graph_step(lie_cuda_qwen_serial *p,uint32_t mtp,uint32_t *re
 }
 lie_status lie_qser_graph_abort(lie_cuda_qwen_serial *p,lie_error *e) {
     lie_qser_graphs *g=p->graphs;if(!g)return LIE_OK;
-    if(g->capture_open) {
-        cudaStreamCaptureStatus state;TRY(result(cudaStreamIsCapturing(p->compute.stream,&state),e));
-        if(state!=cudaStreamCaptureStatusNone) {
-            cudaGraph_t graph=NULL;cudaError_t ce=cudaStreamEndCapture(p->compute.stream,&graph);
-            if(graph) {
-                if(!g->active || g->active->graph)return fail(e,LIE_BACKEND_FAILED,"Original serial capture teardown cannot retain another graph");
-                g->active->graph=graph;
-            }
-            /* Invalidated capture may still have ended. Retain the owner and
-             * re-query on retry before any synchronize/destruction/free. */
-            TRY(result(ce,e));
-        }
-        g->capture_open=0;
-    }
+    if(g->runtime)TRY(lie_cuda_graph_context_abort(g->runtime,e));g->capture_open=0;
     if(g->frontier_owned) {
         lie_cuda_completion_state cs;TRY(lie_cuda_completion_snapshot(p->compute.completion,&cs,e));
         if(cs.phase!=LIE_CUDA_COMPLETION_FAILED) {
@@ -161,8 +152,8 @@ lie_status lie_qser_graph_close(lie_cuda_qwen_serial *p,lie_error *e) {
         return fail(e,LIE_INVALID,"Original serial graph cache retains queued numerical or capture consumers");
     if(g->entries)for(uint32_t i=0;i<g->layout.entries;++i) {
         lie_qser_graph_entry *q=g->entries+i;
-        if(q->executable) {TRY(result(cudaGraphExecDestroy((cudaGraphExec_t)q->executable),e));q->executable=NULL;}
-        if(q->graph) {TRY(result(cudaGraphDestroy((cudaGraph_t)q->graph),e));q->graph=NULL;}
+        if(g->runtime)TRY(lie_cuda_graph_capture_close(g->runtime,&q->capture,e));
     }
+    TRY(lie_cuda_graph_context_close(&g->runtime,e));
     free(g->entries);free(g);p->graphs=NULL;return LIE_OK;
 }
