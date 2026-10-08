@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The C17 ModelOpt single-rank text catalogue now selects pinned sources for
+embedding/head, mixer, every decoder HC/branch/MoE and configured PLE shards
+in the same model branch as TensorFold `weights.load`. It is metadata-only:
+the resident CUDA loader and forward still reject ModelOpt until the selected
+sources are loaded and executed. [Scope](docs/ALGORITHM-PARITY.md#modelopt-text-catalogue-source--2026-10-09).
+
 The ModelOpt routed MoE now has a complete pinned-tensor binding for its
 single-rank checkpoint triples and a C17 NVFP4 expert byte pack matching the
 original 144-word blocks. The resident CUDA loader and grouped forward have

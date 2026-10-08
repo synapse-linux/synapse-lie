@@ -76,7 +76,7 @@ lie_status lie_qwen_modelopt_moe_weights_open(const lie_weight_index *idx,const 
                                                lie_error *e) {
     if(!idx || !c || c->quant_kind!=LIE_QWEN_QUANT_MODELOPT || !stem || !*stem || !out || *out ||
        !c->experts || c->experts>1023 || !c->hidden || !c->moe_width || !c->shared_width ||
-       c->hidden%32 || c->moe_width%32 || c->shared_width%32 ||
+       c->hidden%32 || c->moe_width%32 ||
        strlen(stem)>LIE_WEIGHT_NAME_LIMIT)
         return fail(e,LIE_INVALID,"Invalid ModelOpt MoE binding request");
     lie_qwen_modelopt_moe_weights *w=calloc(1,sizeof(*w));

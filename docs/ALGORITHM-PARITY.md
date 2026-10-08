@@ -84,6 +84,26 @@ returns `LIE_UNSUPPORTED` for ModelOpt; grouped CUDA execution, shared-expert
 conversion, full loader and prompt/decode dispatch remain absent. MTP and
 vision belong to the other fork. No model/GPU benchmark was run.
 
+## ModelOpt text catalogue source — 2026-10-09
+
+`qwen_modelopt_text_weights.c` joins the isolated metadata blocks into one
+single-rank text-backbone catalogue, following the selected ModelOpt names in
+`weights.py::load`: BF16-cast embedding, block-FP8 or plain head, non-injecting
+global mixer, two injecting HC modules and one DeltaNet/attention face per
+decoder, routed/shared MoE, then the configured PLE sources. The original
+shared-expert gate dtype still controls its raw-BF16 versus FP8 `face` route.
+For PLE, flat/nested shard names and the `open_table` format priority are
+preserved; n-gram derived row count is checked without touching table payload.
+All returned descriptors borrow the pinned index and are revoked on close.
+
+This closes **source selection metadata only** for the ModelOpt text branch.
+It does not reproduce the original payload read-ahead timing or layer upload
+order, BF16 casts, fragment layouts, shared-expert FP4 conversion, MXFP8 and
+block-FP8 kernels, grouped NVFP4 GPU execution or `forward._mm/_embed/moe_block`
+dispatch. The main serving catalogue remains guarded by `LIE_UNSUPPORTED`.
+Those are implementation gaps, not benchmark questions. MTP and vision remain
+separately owned. No model, GPU or performance test ran for this increment.
+
 ## ModelOpt BF16 matmul source port — 2026-10-09
 
 The original `qwen4_exp/cuda/bf16.py` supplies the plain BF16 linear used by
@@ -284,7 +304,7 @@ HTTP/Jinja/tokenization are not inference conversion gaps.
 | G2 | `forward.read_ahead` calls only a table exposing `read_ahead`. Mapped `HostTable` exposes none, so RAM mode performs no future lookup. | Serial/collective/legacy-session future hashing and pipeline forecast admission now select SSD only. RAM current gathers retain asynchronous C17 completion; RAM `prefetch` is a no-op. | **Source wired, 2026-10-09; unbuilt/untested.** Existing bounded queues/owners remain intentional native resource work. No timing effect is inferred. |
 | G3 | `forward.stage` uploads token IDs first, then gathers/copies PLE rows separately for each stream segment. `stage_ple_rows` fills all three HOST planes before enqueueing the three DEVICE copies. | Collective staging uploads IDs before its first gather, advances one segment at a time, fills all HOST planes and then issues the three copies at that segment's offsets. Public forecasts also retain separate stream keys. | **Source wired, 2026-10-09; unbuilt/untested.** Read-ahead/current loans and pinned segment slices survive asynchronous failure/cancellation. Dedicated serial C1 staging already had this order. |
 | G4 | `open_table` also accepts BF16, FP8 and NVFP4 tables; `forward.ple_block/stage_ple_rows` selects BF16 rows (including host-dequantized formats) or EXL3 codec rows. | BF16, FP8 and NVFP4 selected-row table paths now bind metadata, map/gather physical shards, and stage BF16 rows through the same serial/collective ABI3 branch. FP8 LUT and NVFP4 unpack/scales are in the host owner. | **Partial source conversion, 2026-10-09; unbuilt/untested.** EXL3 codec remains absent; complete BF16/ModelOpt model linears and prefix dispatch remain G5. |
-| G5 | `weights.load` and `forward._mm/_embed/moe_block` dispatch ModelOpt NVFP4, BF16/MXFP8/block-FP8 linears and EXL3 packs as well as affine4/group32. Original loading also detects model key prefixes. | The C17 parser recognizes ModelOpt metadata but the catalogue rejects it until non-affine loading/forward exist. The original independent key-prefix probes feed MLX bindings and read-ahead. A standalone BF16 matmul source port exists without model wiring. Single-rank dense/face and routed NVFP4 MoE metadata binders represent their checkpoint tensors; the core has the routed expert's 144-word byte permutation. Nothing loads these objects to GPU or dispatches them from forward yet. | **Metadata and packing source only, 2026-10-09; model path unbuilt/untested. Alternative checkpoint paths remain unconverted.** These are not missing arithmetic in the installed MLX checkpoint and are not remedied by changing its GEMM library. |
+| G5 | `weights.load` and `forward._mm/_embed/moe_block` dispatch ModelOpt NVFP4, BF16/MXFP8/block-FP8 linears and EXL3 packs as well as affine4/group32. Original loading also detects model key prefixes. | C17 now selects the ModelOpt text checkpoint sources as one catalogue (embedding/head, HC, branches, MoE and PLE) and has the routed expert's 144-word byte permutation plus an unconnected BF16 matmul primitive. The serving catalogue still rejects ModelOpt. No resident loader or forward consumes those descriptors yet. | **ModelOpt source metadata and expert packing only, 2026-10-09; model path unbuilt/untested. Alternative checkpoint paths remain unconverted.** These are not missing arithmetic in the installed MLX checkpoint and are not remedied by changing its GEMM library. |
 | G6 | `engine.FlashNextEngine` has TP1/TP2 rank/communication branches; loading slices rank weights and `forward._gather` gathers ordered rank partials. Stage iterates attached PLE layers. | Actual serial admission requires at most one PLE layer and fixed attention geometry (24 query heads, 2 KV heads, head dimension 256, index 4x128/ratio4/budget2048). The collective contract is world1 and has no rank communicator. | **Narrower engine coverage.** Multi-request GPU batching exists; multi-GPU tensor parallelism and broader geometry are separate absent paths. The installed single-Spark geometry does not select them. |
 
 Source anchors: [original table selection and read-ahead](../third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py),

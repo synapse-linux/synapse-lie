@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt text catalogue source — 2026-10-09
+
+A new C17 metadata owner now selects the ModelOpt text-backbone sources across
+embedding and head, global mixer, every decoder's HC and DeltaNet/attention
+face, routed/shared MoE and configured PLE. The PLE owner resolves flat or
+nested shard keys, preserves the original affine4/BF16/FP8/NVFP4 format
+priority and validates derived row geometry. It owns only metadata allocations
+and borrowed pinned-index descriptors; partial failure closes all completed
+bindings. MTP and vision remain with the other fork.
+
+The existing serving catalogue still deliberately returns `LIE_UNSUPPORTED`
+for ModelOpt. This source increment has no resident GPU allocation, payload
+conversion, forward dispatch or performance claim. Strict local C17 syntax
+passed; model and CUDA checks remain deferred until the remaining source
+conversion is connected.
+[Parity scope](ALGORITHM-PARITY.md#modelopt-text-catalogue-source--2026-10-09).
+
 ## ModelOpt NVFP4 expert source — 2026-10-09
 
 The C17 core now packs routed NVFP4 expert codes `[N,K/2]` and E4M3
