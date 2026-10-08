@@ -19,7 +19,7 @@ implementation; they do not satisfy the requested optimized integration.
 |---|---|---|
 | Reuse LIE/Qwen's matching quantized numerical paths | BATCH_PREFILL schedules dense/routed and Q8 per-head MMQ; matching gate/up and Q/K share packed input | Qualify actual grouped/ragged and head-strided matrix arithmetic |
 | Efficient prefill | Candidate evaluates blocks up to2048 tokens layer-wise; BF16 mHC/indexer reuse grouped weights, mHC fusion/vector reuse and Gufo partial top512 selection are wired | Qualify actual arithmetic, causal selection and persistent state |
-| Routed expert execution | Candidate prepares device maps once per MoE layer for gate/up/down, with scoped epochs and ordered eight-slot sums | Review conservative routed grid and qualify prepared maps; vector decode still transfers host selection |
+| Routed expert execution | Prefill prepares device maps once per MoE layer; decode reuses original vectors over device IDs with shared gate/up preparation, distinct down rows and ordered sums | Qualify prefill maps and coupled decode grids/outputs/faults; unchanged scalar control remains separate |
 | Inference scheduling | Default path completes each wrapper; optional token and whole-block scopes queue the actual C17 adapted graph in FIFO dependency order | Qualify actual GPU dependencies/retirement; preserve completed public results and cancellation/error draining |
 | Flash-specific gaps, ordered references | KDA is not Qwen GDN; direct mHC and Q8 K128/F32 router adapt Qwen grouping with the owned F32 tree; mHC fusion and ordered top512 adapt Gufo/DeepSeek | Qualify the actual adapted operators and Flash state; kyuz0 remains only for recorded preceding-level gaps |
 | Preserve model quality | Original stored formats remain unchanged, but Q8_1 activation arithmetic differs from F32 and the128-token continuation differs | Keep the candidate opt-in; matching the newer control is not no-degradation acceptance |
@@ -54,6 +54,17 @@ The scalar score/control is unchanged. The existing fixture adds non-finite
 index queries/weights, for15 compiled and unrun full-state cases.
 Saved unchanged native host checks are hash-verified and reused.
 [Source, compiler observations and open gates](../config/glm53-index-scores-qualification.json).
+
+Decode now also reuses the selected original Qwen vectors directly over device
+expert IDs. Eight IQ2 gate/up channels share one packed input; eight Q2 down
+columns have distinct inputs and retain the decode-only four-row body.
+The existing router/clamp/ordered sums,44-buffer plan and phase contract remain.
+C17 drains and checks sticky faults and finite owned staging before publication.
+Focused candidate/default and native sanitizer2/2 pass; nine compiler kernel
+bodies/resources match the original numerical module. Coupled GPU numerical/
+state/quality and performance acceptance is open; the existing numerical
+fixture still needs a mode for this new path. No host is occupied.
+[Exact implementation and remaining acceptance](GLM53-DECODE-EXPERTS.md).
 
 The Q8_0 K_B/V_B projections in all11 DSA layers now reuse the same selected
 Qwen dense matrix arithmetic with head-channel strides. Actual weights remain

@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+The opt-in batch composition now also owns device-routed decode slot scheduling.
+Its original Qwen IQ2/Q2 vector bodies and Q8_1 encoding remain selected;
+gate/up share one packed input, down uses eight distinct inputs, and the original
+clamp/ordered epilogues remain. C17 requires actual rank3/type/shape bindings.
+Fifteen private GPU buffers are validated before mutation; a sanitized device
+ID copy protects bank reads while a sticky fault spans the token.
+The existing44-buffer layout and public ABI are unchanged. No route D2H occurs
+inside the candidate decode graph; one fault read follows completed scope drain.
+Owned staging, finite logits, payload identity and cancellation guard public
+output/frontier. Failure drains and poisons without caller-output mutation.
+Candidate/default and native sanitizer2/2 pass; these host controls establish
+no actual GPU outputs, state, quality or performance.
+[Decode contract and unqualified component gate](GLM53-DECODE-EXPERTS.md).
+
 The new default-OFF layer-wise prefill composition is described in
 [GLM53-BATCH-PREFILL](GLM53-BATCH-PREFILL.md). It owns43 bounded reusable device
 buffers at its initial7f733d47 checkpoint and publishes position/logits only

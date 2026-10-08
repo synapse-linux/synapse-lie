@@ -35,7 +35,8 @@ block reads one fault word; expert IDs/weights stay on device. Only the last
 token evaluates the vocabulary head. Logits download to owned staging.
 Public position and caller logits are published only after the whole suffix
 completes with valid fault/logits/payload identity. Partial failure poisons state
-and publishes no partial result. Decode retains the saved vector graph.
+and publishes no partial result. Decode retains the selected vector arithmetic
+and now uses the device-routed slot composition described below.
 
 ## Resources and host qualification
 
@@ -400,6 +401,17 @@ No new build tree, benchmark, GPU CTest entry, remote access or lease is created
 [Exact commands, source/compiler evidence and open acceptance](../config/glm53-index-scores-qualification.json).
 
 ## Remaining work before GPU trials
+
+The same opt-in composition now uses original Qwen vectors for device-selected
+decode experts. Shared IQ2 gate/up packing, distinct Q2 down inputs and original
+ordered epilogues reuse existing buffers. No route arrays are downloaded inside
+the candidate token graph. A sticky fault is checked after drain; finite owned
+staging, identity and cancellation precede public output/frontier.
+Candidate/default and native sanitizer2/2 pass; the nine numerical compiler
+bodies/resources match their original controls after verified type/ID naming.
+The coupled GPU path still needs its comparison mode in the existing numerical
+fixture, followed by actual state/quality/performance qualification.
+[Complete decode scope and limits](GLM53-DECODE-EXPERTS.md).
 
 - Finish mapping the complete Flash graph to its requirements and retained
   equations. KDA factor association is aligned and DSA causal/pooling state

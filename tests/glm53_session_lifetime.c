@@ -31,7 +31,12 @@ lie_status lie_glm53_gpu_scope_begin(lie_glm53_gpu *g,lie_error *e) {
     (void)g;(void)e;CHECK(!scope_active);++scope_begins;scope_active=1;return LIE_OK;
 }
 lie_status lie_glm53_gpu_scope_end(lie_glm53_gpu *g,lie_error *e) {
-    (void)e;CHECK(scope_active);++scope_ends;scope_active=0;g->routes_buffer=NULL;return LIE_OK;
+    (void)e;CHECK(scope_active);++scope_ends;scope_active=0;g->routes_buffer=NULL;
+#ifdef GLM_BATCH_RECORD
+    return graph_scope_status();
+#else
+    return LIE_OK;
+#endif
 }
 static lie_status handle(lie_glm53_gpu *g,lie_glm53_gpu_buffer **out) {
     *out=NULL;++allocations;if(fail_after && allocations==fail_after)return LIE_RESOURCE_LIMIT;
@@ -75,6 +80,8 @@ STUB(lie_glm53_gpu_kda,lie_glm53_gpu *g,lie_glm53_gpu_buffer *const *buffers,uin
 STUB(lie_glm53_gpu_read,lie_glm53_gpu *g,const lie_glm53_gpu_buffer *x,void *data,size_t n,lie_error *e)
 #endif
 #if LIE_GLM53_BATCH_PREFILL && !defined(GLM_BATCH_RECORD)
+STUB(lie_glm53_gpu_copy,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *x,size_t n,lie_error *e)
+STUB(lie_glm53_gpu_qwen_decode_experts,lie_glm53_gpu *g,lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *shared,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *ids,const lie_glm53_gpu_buffer *rw,const lie_glm53_gpu_buffer *const w[3],lie_error *e)
 STUB(lie_glm53_gpu_write,lie_glm53_gpu *g,lie_glm53_gpu_buffer *x,const void *data,size_t n,lie_error *e)
 STUB(lie_glm53_gpu_qwen_mmq,lie_glm53_gpu *g,const lie_glm53_mmq_plan *p,lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *ids,lie_error *e)
 STUB(lie_glm53_gpu_qwen_heads,lie_glm53_gpu *g,const lie_glm53_mmq_heads_plan *p,lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *w,const lie_glm53_gpu_buffer *x,lie_error *e)

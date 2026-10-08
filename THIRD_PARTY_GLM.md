@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM numerical ports
 
+The decode expert composition directly instantiates the same selected original
+MMVQ IQ2_XXS/Q2_K vector bodies and Q8_1 quantizer. No additional upstream source
+or numerical transformation is imported. First-party C17 shape/phase/publication
+policy and private HIP launch/guard policy bind eight device-selected slots,
+shared gate/up input and distinct down columns. Original uncapped Qwen gated
+epilogues are not instantiated; Flash retains its original clamp and ordered sum.
+The15 vector/6 matrix files, prefill graph and stored formats remain unchanged.
+Source and compiler controls record nine numerical bodies/resources with
+equivalent metadata/type names; actual coupled GPU/model quality remains open.
+[Provenance, source and host-only receipt](config/glm53-device-decode-qualification.json).
+
 The BF16/mHC batch slice reviews Qwen SmallGemm token grouping in the owned
 pinned Gufo kernels.hip.cpp and Gufo DeepSeek's HC scheduling at f783fedb.
 It adapts grouping/fusion/vector access while retaining LIE's original BF16/F32

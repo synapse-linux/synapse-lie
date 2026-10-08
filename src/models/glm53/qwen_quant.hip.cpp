@@ -12,6 +12,32 @@ namespace glm53_qwen {
 #include "vector.inc"
 #include "down_rows4.inc"
 }
+extern "C" int lie_glm53_qwen_pack_decode_down_launch(void *stream,
+    const float *x,void *packed) {
+    if(!stream || !x || !packed)return static_cast<int>(hipErrorInvalidValue);
+    hipLaunchKernelGGL(glm53_qwen::quantize_q8_1,dim3(8,8),dim3(256),0,
+        static_cast<hipStream_t>(stream),x,packed,2048,2048,16384,16384,
+        2048,8,glm53_qwen::init_fastdiv_values(1));
+    return static_cast<int>(hipGetLastError());
+}
+extern "C" int lie_glm53_qwen_decode_experts_launch(void *stream,
+    const void *weights,const void *packed,const int32_t *ids,float *out,int down) {
+    if(!stream || !weights || !packed || !ids || !out || (down!=0 && down!=1))
+        return static_cast<int>(hipErrorInvalidValue);
+    if(down) {
+        /* Slots are distinct input columns here, with one expert ID per column.
+         * The original four-output-row body is decode-only. */
+        hipLaunchKernelGGL((glm53_qwen::Q2DownRowsKernel<glm53_qwen::GGML_TYPE_Q2_K,4>),
+            dim3(1024,1,8),dim3(32),0,static_cast<hipStream_t>(stream),
+            weights,packed,ids,out,2048,4096,8,64,4096,32768,4096,8,1,nullptr);
+    } else {
+        /* All eight expert channels consume the same single packed input. */
+        hipLaunchKernelGGL((glm53_qwen::mul_mat_vec_q_moe<glm53_qwen::GGML_TYPE_IQ2_XXS,1>),
+            dim3(2048,8),dim3(32),0,static_cast<hipStream_t>(stream),
+            weights,packed,ids,out,4096,2048,16,128,2048,32768,2048,1,8,nullptr);
+    }
+    return static_cast<int>(hipGetLastError());
+}
 extern "C" int lie_glm53_qwen_pack_launch(void *stream,const float *x,
     void *packed,uint32_t columns) {
     if(!stream || !x || !packed || !columns || columns>16384 || columns%256)

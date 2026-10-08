@@ -143,6 +143,9 @@ static lie_status matrix_pair(lie_glm53_session *s,unsigned layer,
     return status==LIE_OK?matrix(s,layer,b,out_b,x,bank,e):status;
 }
 #define DO(call) do {lie_status result=(call);if(result!=LIE_OK)return result;} while(0)
+#if LIE_GLM53_BATCH_PREFILL
+#include "decode.inc"
+#endif
 static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,int ffn,lie_error *e) {
     DO(lie_glm53_gpu_rms(s->gpu,s->flat,residual,NULL,16384,1e-5f,e));
     DO(matrix(s,layer,ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN,s->mix,s->flat,0,e));
@@ -186,6 +189,9 @@ static lie_status feed_forward(lie_glm53_session *s,unsigned layer,lie_error *e)
     DO(lie_glm53_gpu_swiglu(s->gpu,s->ff_mid,s->ff_gate,s->ff_up,2048,10,e));DO(matrix(s,layer,LIE_GLM53_FFN_DOWN_SHEXP,s->ff_shared,s->ff_mid,0,e));
     DO(matrix(s,layer,LIE_GLM53_FFN_GATE_INP,s->route_logits,s->norm,0,e));
     DO(lie_glm53_gpu_route(s->gpu,s->route_ids,s->route_weights,s->route_logits,s->weights[layer][LIE_GLM53_EXP_PROBS_B_BIAS],e));
+#if LIE_GLM53_BATCH_PREFILL
+    if(s->phase==LIE_GLM53_DECODE)return decode_experts(s,layer,e);
+#endif
     int32_t ids[8];float weights[8];
     DO(lie_glm53_gpu_read(s->gpu,s->route_ids,ids,sizeof(ids),e));DO(lie_glm53_gpu_read(s->gpu,s->route_weights,weights,sizeof(weights),e));
     for(unsigned slot=0;slot<8;++slot) {
@@ -209,9 +215,17 @@ static lie_status step_token(lie_glm53_session *s,lie_glm53_phase phase,
     if(s->position>=s->context)return fail(e,LIE_RESOURCE_LIMIT,"GLM context is full");
     if(atomic_load_explicit(&s->cancelled,memory_order_acquire))return fail(e,LIE_CANCELLED,"GLM session cancelled");
     s->phase=phase;
+    int deferred_decode=0;
+#if LIE_GLM53_BATCH_PREFILL
+    deferred_decode=phase==LIE_GLM53_DECODE;
+#endif
     lie_status status=LIE_GLM53_GPU_SCOPES?lie_glm53_gpu_scope_begin(s->gpu,e):LIE_OK;
     int submitted_scope=LIE_GLM53_GPU_SCOPES && status==LIE_OK;
     if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
+#if LIE_GLM53_BATCH_PREFILL
+    if(status==LIE_OK && deferred_decode)
+        status=lie_glm53_gpu_copy(s->gpu,s->batch[GB_FAULT],s->zero,4,e);
+#endif
     if(status==LIE_OK)status=lie_glm53_gpu_embedding(s->gpu,s->collapsed,s->global[LIE_GLM53_TOKEN_EMBD],8,4096,154880,(uint32_t)token,e);
     if(status==LIE_OK)status=lie_glm53_gpu_hc_repeat(s->gpu,s->hc[0],s->collapsed,4096,e);
     for(unsigned layer=0;status==LIE_OK && layer<LIE_GLM53_TRUNK;++layer) {
@@ -231,12 +245,29 @@ static lie_status step_token(lie_glm53_session *s,lie_glm53_phase phase,
     if(status==LIE_OK && need_logits)status=lie_glm53_gpu_hc_collapse(s->gpu,s->collapsed,s->hc[0],NULL,4096,1,e);
     if(status==LIE_OK && need_logits)status=lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->global[LIE_GLM53_OUTPUT_NORM],4096,1e-5f,e);
     if(status==LIE_OK && need_logits)status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,s->logits,s->norm,0,e);
-    if(status==LIE_OK && need_logits)status=lie_glm53_gpu_read(s->gpu,s->logits,logits,154880*4,e);
-    if(status==LIE_OK && need_logits)for(unsigned i=0;i<154880;++i)if(!isfinite(logits[i])) {status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM logits");break;}
+    if(status==LIE_OK && need_logits && !deferred_decode)status=lie_glm53_gpu_read(s->gpu,s->logits,logits,154880*4,e);
+    if(status==LIE_OK && need_logits && !deferred_decode)for(unsigned i=0;i<154880;++i)if(!isfinite(logits[i])) {status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM logits");break;}
     if(submitted_scope) {
         lie_status drained=lie_glm53_gpu_scope_end(s->gpu,status==LIE_OK?e:NULL);
         if(status==LIE_OK)status=drained;
     }
+#if LIE_GLM53_BATCH_PREFILL
+    if(status==LIE_OK && deferred_decode) {
+        uint32_t fault=0;
+        status=lie_glm53_gpu_read(s->gpu,s->batch[GB_FAULT],&fault,sizeof(fault),e);
+        if(status==LIE_OK && fault)status=fail(e,LIE_BACKEND_FAILED,"Invalid GLM expert selection");
+        if(status==LIE_OK && need_logits)
+            status=lie_glm53_gpu_read(s->gpu,s->logits,s->pending_logits,154880*4,e);
+        if(status==LIE_OK && need_logits)for(unsigned i=0;i<154880;++i)
+            if(!isfinite(s->pending_logits[i])) {
+                status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM logits");break;
+            }
+        if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
+        if(status==LIE_OK && atomic_load_explicit(&s->cancelled,memory_order_acquire))
+            status=fail(e,LIE_CANCELLED,"GLM session cancelled before decode publication");
+        if(status==LIE_OK && need_logits)memcpy(logits,s->pending_logits,154880*4);
+    }
+#endif
     if(status==LIE_OK)++s->position;else s->failed=1;
     return status;
 }

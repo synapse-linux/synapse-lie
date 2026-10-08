@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash decode experts stay on device —2026-10-08.
+The existing default-OFF batch composition now also connects original Qwen
+IQ2 gate/up vectors over eight device expert channels, with one shared Q8_1
+input. Eight distinct down inputs are packed in one launch and use the original
+decode-only Q2 four-row body. Original router, clamp10 and ordered sum remain.
+Source packs16→2, projections24→3 per MoE layer and84 route-array downloads
+per token disappear; these are dispatch counts, not measured speed.
+C17 validates actual role/type/shape and reuses existing44-buffer storage.
+Safe device IDs guard bank reads; a sticky fault spans the token. Completed
+scope drain, fault/finite owned staging, payload identity and cancellation
+precede public output/frontier. Failures drain/poison without partial publication.
+Candidate/default existing CLI/numerical/DSA and candidate benchmark link offline.
+Focused candidate/default CTest2/2 and native ASan/UBSan/LSan2/2 pass with leak
+detection and no suppressions. The graph adds eight decode success/fault/
+transfer/drain/cancellation cases and reports1297368 checks; lifetime45.
+Nine isolated compiler kernel bodies/resources match after only metadata/
+attribute IDs and recursively verified HIP vector type naming.540672 tensor
+address checks cover bank287, shared/unique input and output/packing bounds.
+Six other native executable hashes retain saved receipts without rerun.
+The new coupled GPU path has no comparison mode yet; its operator/state/
+quality/fit/performance gates remain open. Three source-audit helper failures
+are retained; none is a numerical or kernel compilation rejection.
+No GPU/remote/model access or new build tree occurs. GLM OWN NONE on all hosts
+and the owner hold remain active.
+[Implementation and precise evidence](GLM53-DECODE-EXPERTS.md).
+
 Flash prefill index scores reuse pooled keys —2026-10-08.
 Eight waves share one original F16→F32 key while preserving each head's
 128-lane reduction through a32-lane mapping. Rounded products remain explicit;

@@ -101,6 +101,13 @@ static register use; no runtime gain or numerical acceptance is inferred.
 The existing fixture now prepares15 cases, adding non-finite index queries/weights.
 All GPU cases remain unrun under the owner hold.
 [Implementation and remaining gates](docs/GLM53-BATCH-PREFILL.md).
+The same opt-in composition now keeps decode expert IDs/weights on device.
+It reuses original Qwen vector bodies over eight slots, with shared gate/up
+preparation and distinct down inputs; it adds no quantization or workspace.
+C17 drains and checks faults/finite staging before publishing logits/frontier.
+Focused host and native sanitizers2/2 pass. Coupled GPU outputs/state/quality
+and speed remain unqualified; no remote test runs.
+[Decode implementation and limits](docs/GLM53-DECODE-EXPERTS.md).
 See the [graph integration](docs/GLM53-QWEN-PROJECTIONS.md), [reuse map and specific
 GLM operators](docs/GLM53-Q2-REUSE.md) and [source receipt](config/glm53-qwen-quant-port.json).
 
