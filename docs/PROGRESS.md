@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM long-context query reuse break-even audited — 2026-10-09 UTC
+
+The bounded WMMA refinement reads a full 4,096-element F32 query only for
+cutoff-passing rows. At a last-query 128K/256K launch, eager 16 KiB LDS
+staging in all 1,024 CTAs requests 16 MiB of query data per DSA layer,
+against 8 MiB at the rank-512 exact-row floor. It cannot reduce requested
+query bytes until passing rows exceed CTAs; caches, LDS and barriers can
+change actual cost. The previously described all-row F32 scorer has a
+different reuse opportunity. Original-model long-context passing-row
+counts are still needed before choosing an index-refinement rewrite.
+No GPU run or performance claim occurred.
+[Derivation and source boundary](GLM53-INDEX-WMMA-BOUND.md#how-much-could-a-tighter-threshold-remove).
+
 ## GLM MTP decode contract bounded offline — 2026-10-09 UTC
 
 The original catalog already contains the 2.120 GiB embedded layer-45 MTP

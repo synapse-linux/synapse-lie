@@ -477,6 +477,23 @@ determine whether dense candidate execution or the all-row WMMA producer
 deserves the next implementation effort.
 [Exact launch geometry and trace arithmetic](../config/glm53-index-refine-depth-geometry-audit.json).
 
+Query staging has a different break-even point in the **bounded WMMA
+refinement** than in the direct all-row F32 scorer. `index_refine_scores`
+reads all 4,096 F32 query values only for a row passing the cutoff, while
+the launch reserves one CTA for every eight rows up to a 1,024-CTA cap.
+At the last query of 128K or 256K, an unconditional 16 KiB query copy into
+LDS in each of 1,024 CTAs would request 16 MiB of query data per DSA layer.
+The present rank-512 scheme requires only 512 exact rows at its floor, or
+8 MiB of logical query reads. At the last query of 16K the corresponding
+figures are both 8 MiB (512 CTAs and 512 exact rows). Thus eager staging
+does not even reduce requested query bytes unless more rows pass than CTAs;
+it also adds LDS accesses and a barrier. These are source-level requested
+loads, not measured DRAM bytes: the cache may already serve repeated reads.
+The saved synthetic 16K fixture averages 622.36 passing rows per query,
+but it does not establish the count or CTA distribution on original 128K
+inputs. A conditional or row-compacted reuse design should follow measured
+passing-row counts; eager LDS staging is not the next long-context test.
+
 The current exact F32 prefill scorer also loads all 4,096 F32 query elements
 for each valid pool score. Across 11 DSA layers, that is 1.488 trillion
 logical query-element reads at 16K and 96.732 trillion at 128K. If none hit
@@ -487,6 +504,8 @@ same product, reduction tree and head accumulation order. It would reduce
 repeated global query loads but leave the 4,096 products and F32 score store
 per pool unchanged. LDS occupancy and synchronization may offset the saving,
 so kernel timing and full-logit identity are needed before any promotion.
+This candidate concerns the direct all-row F32 scorer; the bounded WMMA
+refinement above has sparse cutoff-dependent loads and a different threshold.
 [Exact source-only counts](../evidence/glm53-index-query-reuse-static-r1.json).
 
 The decode path has a different scaling boundary. It already uses the
