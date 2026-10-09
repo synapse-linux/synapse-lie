@@ -1,0 +1,21 @@
+{
+  "schema": "synapse-lie.glm53-index-query4-trial.v1",
+  "checkpoint": "467c6373",
+  "source_patch": "experiments/glm53-index-query4.patch",
+  "source_patch_sha256": "acc35e745b918aaf962888687dcf5646d1d4f1eecb680ff21eddc6879ea0772a",
+  "paired_run_id": "glm53-index-query4-paired-155-r1",
+  "paired_child_exit_code": 0,
+  "paired_runner_exit_code": 0,
+  "strong_closure": true,
+  "exact_scores": true,
+  "at_16k_shape": {
+    "old_ms_median": 97.4717407,
+    "query4_ms_median": 105.871262,
+    "slowdown_percent": 8.617391296880772
+  },
+  "original_model_run": false,
+  "promoted": false,
+  "numerical_format": "Original F16 pooled key, F32 query/weights and F32 score",
+  "reactive_changed": false,
+  "other_host_used": false
+}

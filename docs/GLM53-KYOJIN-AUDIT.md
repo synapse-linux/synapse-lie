@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The first query-row tile transfer is now measured against LIE's current
+indexer. Four queries share a key without changing F32 score arithmetic, and
+both test shapes match bit for bit; the original16K-shaped kernel is 8.62%
+slower. Kyojin's speed-relevant mechanism is the matrix dot over F16 query
+and key tiles, which this F32-preserving scalar trial did not transfer. The
+candidate was rejected and the active source restored. Further indexer work
+must address matrix arithmetic and score/top-k quality together; reactive
+scheduling is outside this path. [Exact trial](GLM53-INDEX-QUERY4.md).
+
 The block-16 KDA triangular-solve transfer is now measured. It lowers the
 isolated inverse6.2× at64 heads/2048 tokens, but one original16K run has no
 established complete-prefill gain and first differs from the saved parent at

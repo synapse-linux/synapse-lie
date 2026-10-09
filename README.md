@@ -1,12 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The Kyojin-inspired GLM DSA four-query tile passed exact score comparison
+but slowed the 16K-shaped kernel on .155; the active code is restored.
+[Measurement and source analysis](docs/GLM53-INDEX-QUERY4.md).
+
 The pinned Kyojin block-16 KDA inverse was ported and tested in isolation:
 3.312→0.532 ms at the original 64-head/2048-token shape on .155. In a single
 original16K GLM diagnostic, full prefill was 66.933 s versus the saved
 64.193/68.676 s parents, and generation first differed at token19. The
 candidate is retained as a patch; active source and benchmark binary are
-restored exactly. The next source target is the tiled Kyojin DSA indexer,
-subject to LIE's original F32 selection contract. Reactive work is deferred.
+restored exactly. Its follow-up DSA scalar query tile is measured above;
+the matrix arithmetic and original F32 selection contract remain open.
 [Measured transfer and limits](docs/GLM53-KDA-BLOCK16.md).
 
 The Qwen attention next-value prefetch was tested in GLM sparse PV and

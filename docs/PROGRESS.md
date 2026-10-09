@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash Kyojin DSA query-tile transfer —2026-10-09 UTC.
+Four query rows per CTA reuse one F16 pooled key while retaining original F32
+query/weight/score arithmetic. The .155 same-input component gives exact F32
+scores at the 2K boundary and original16K shape, but the large case slows
+97.472→105.871ms (+8.62%). It lacks Kyojin's matrix dot, while register use
+rises18→54. No model run or whole-request gain is claimed. Candidate patch and
+actual exits are retained; active source and benchmark binary return to the
+parent. GPU child/runner0, independent strong closure, KFDempty and lease free.
+Reactive and .157 were untouched; peer notice transport failed.
+[Source comparison and evidence](GLM53-INDEX-QUERY4.md).
+
 Flash KDA block-16 source transfer —2026-10-08 UTC.
 Pinned Kyojin's four 16-row triangular blocks were adapted to the original
 F32-lower/BF16-output KDA contract, with no reactive change. The gfx1151

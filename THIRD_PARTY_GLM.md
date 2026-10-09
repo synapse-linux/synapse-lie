@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The Kyojin DSA indexer was reviewed at the recorded source pin. LIE's
+first-party four-query adaptation copied no upstream code and was rejected
+after a slower exact-score .155 component result.
+[Trial and provenance](docs/GLM53-INDEX-QUERY4.md).
+
 The DSA score grouping patches are first-party HIP experiments based on the
 query/key tiling concept in pinned Kyojin `dsa_triton.py`. They preserve the
 original antirez F32 score path and are not active after the incomplete
