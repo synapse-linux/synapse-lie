@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Kyojin chunk/mHC transfer audit — 2026-10-09 UTC
+
+The pinned Kyojin 4096 outer prefill policy does not map to a single 4096-row
+LIE graph: LIE's session and operator plans cap rows at2048, while its final
+vocabulary projection already runs once per request. Kyojin's fused mHC
+apply/mix kernel reads a contiguous F16/F32 mixer; LIE uses a separate
+original-BF16 projection and F32 RMS. Neither is copied into the frozen
+grouped GLM binaries without a bounded operator/numerical port. This is
+source analysis only; no GPU/model/integration run or new rate result.
+[Audit and exact transfer boundary](GLM53-KYOJIN-CHUNK-HC-AUDIT.md).
+
 ## GLM final gate rebased after Q2 specialization — 2026-10-09 UTC
 
 The specialized Q2 F16 epilogue replaces only the all-imports r1 binary.
