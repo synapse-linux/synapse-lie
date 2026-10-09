@@ -65,16 +65,13 @@ The unchanged [Terminal Bench Core-19 smoke](docs/benchmarks/models/qwen3.8-flas
 passes 1/1 task on Strix Point. The stopped UD-Q4 run has seven passes and two
 agent timeouts among nine completed tasks; the Q2 first-task diagnostic finishes
 but fails its verifier. See the [failure analysis](docs/development/CORE19-FAILURES.md).
-This branch adds thinking/history, Chat/Responses reasoning and configurable
-output, default 16,384 tokens. CPU/sanitizers and the original-Q2 HTTP reasoning,
-tools and metrics controls pass. Full Q2 Core-19 is paused after repeated
-reasoning/truncation on its first task; no task score was produced. See the
-[failure analysis](docs/development/CORE19-FAILURES.md). Bounded replay with lower
-reasoning effort reaches an answer, but the original harness rejects its JSON.
-The shared-core fix for thought-only EOS passes CPU/sanitizers and the selected
-original-Q2 HTTP controls. Its unchanged first-task rerun now
-[passes the verifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#q2-core-19-first-task--october-9):
-reward 1, no exception. The other 18 tasks remain untested on this runtime.
+Chat/Responses support reasoning history and configurable output, default
+16,384 tokens. The latest original Mini Core-19 Q2 run passes its first two
+tasks; the owner stops it during the third, leaving the suite incomplete.
+Repeated reasoning and empty answers remain under
+[investigation](docs/development/CORE19-FAILURES.md). Shared-core
+[diagnostics](docs/guides/USAGE.md#token-loop-diagnostics) report exact repeated
+token periods, completion state and prefill call shapes.
 An optional shared-core [reasoning budget](docs/guides/USAGE.md#thinking-and-output-limits)
 now bounds the thought phase; its original-weight quality test is pending.
 

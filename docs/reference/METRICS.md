@@ -71,13 +71,38 @@ Snapshots retain these observations after retirement while the job is pinned.
 Requests explicitly stopped by this guard count as cancellations, not natural
 EOS or executor failures. These are repetition heuristics, not quality scores.
 
+## Completion observations
+
+`/actuator/llm.completions` and `--debug-completions` project
+`lie_core_completion_snapshot`. `last` contains one latest retired job,
+identified by the same job ID as the scheduler trace; it is null initially.
+Direct clients can retain each job and call `lie_job_completion_snapshot`.
+The snapshot describes physical retirement, before any later semantic
+validation. A tool marker is answer bytes at this layer. `terminal_token` is
+null when unavailable and is never added to generated-token usage.
+
+`empty_open`, `empty_closed` and `empty_no_reasoning` count natural STOPs
+without answer bytes, separating an unclosed thought, a seen closing marker,
+and disabled reasoning. Immediate EOS is included, even with zero output.
+`pending_close_bytes` identifies an incomplete closing marker.
+`stop_token_known`/`stop_token_unknown` classify native STOP observations;
+stop-string matches, length limits and cancellation are excluded. An unknown
+ID can mean an unsupported provider or a non-token provider stop such as a
+capacity boundary; it is not proof of a tokenizer failure.
+
+Prometheus exports these five counters as
+`llm_completion_observations_total{kind="empty_open"}` (and the other four
+names). Logs, API and metrics share the core snapshot. The log prints the
+latest record at each update, not a lossless per-request journal. No output
+text, sampling override or extra inference worker is introduced.
+
 ## Optional pipeline diagnostics
 
 `--diagnostics` enables the shared-core ledger without printing.
 `--debug-pipeline` enables the same ledger and readable stdout summaries,
 including normal `--debug-timings`. Both default off. Direct clients use
 `lie_core_diagnostics_enable` / `lie_core_diagnostics_snapshot` (diagnostics ABI
-1); changing mode requires no admitted or preparing jobs. Snapshots do not
+2); changing mode requires no admitted or preparing jobs. Snapshots do not
 reset counters. The mode can change only across job boundaries; incomplete
 owner turns/polls crossing a mode change are excluded.
 
@@ -87,7 +112,13 @@ observed zeroes; `valid` describes clock/counter validity. Completed `prefill`
 and `decode` calls reuse the canonical throughput timestamps. Prefill size
 buckets count **new tokens per call**: 1–32, 33–128, 129–512 and 513+. Each has
 calls, accepted tokens, durations and weighted rates. The last prefill also
-records prior context, reused tokens and the selected chunk limit.
+records prior context, reused tokens, job ID and the selected chunk limit.
+`prefill_shapes.full_chunk` and `.remainder` partition those same calls by
+whether new input equals the admitted chunk limit. Their token/duration sums
+equal the prefill ledger; a remainder does not identify why a boundary occurred.
+Prefill timing begins after metadata/trace publication and ends immediately
+after the executor returns. The earlier timer included the pre-call lock and
+trace; no numerical throughput improvement is implied by correcting that scope.
 
 `owner_other_ns` measures completed owner-turn wall time outside the separately
 timed PP/TG/restore/capture calls. It includes preparation, token rendering,
@@ -106,7 +137,9 @@ Prometheus exposes `llm_diagnostic_time_seconds_total{phase="..."}` for
 `owner.other`, `poll.active`, `poll.idle`, `decode.gap`, `gap.other_service`,
 `output.blocked`, `cache.restore`, `cache.capture`, and
 `llm_diagnostic_prefill_{calls,tokens,duration_seconds}_total{input_tokens="..."}`
-for each input-size bucket. Enable/validity are gauges. Counters accumulate only
+for each input-size bucket. The equivalent
+`llm_diagnostic_prefill_shape_{calls,tokens,duration_seconds}_total{shape="full_chunk"}`
+and `shape="remainder"` project the second partition. Enable/validity are gauges. Counters accumulate only
 observed enabled intervals; the owner never prints or performs network work.
 Measure enabled/disabled overhead separately; do not infer a scheduling
 slowdown from these counters without a matched workload.

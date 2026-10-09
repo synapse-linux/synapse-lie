@@ -7,6 +7,12 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Prefill timing excludes the metadata lock and trace publication before the
+  executor call. Optional diagnostics separate full chunks from shorter calls.
+- Shared-core completion snapshots retain the selected terminal token when
+  available, reasoning-close state and empty-answer classification. Management
+  API, Prometheus and `--debug-completions` use the same observations. CPU
+  fixtures pass; original-model qualification remains pending.
 - Shared C17 token-loop detection reports exact consecutive output-ID periods,
   repetitions, offsets and reasoning/answer phase through core snapshots,
   management API, Prometheus and readable `--debug-loops` output. Thresholds

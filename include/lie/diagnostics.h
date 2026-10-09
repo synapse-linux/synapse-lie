@@ -2,7 +2,7 @@
 #ifndef LIE_DIAGNOSTICS_H
 #define LIE_DIAGNOSTICS_H
 #include "lie/throughput.h"
-#define LIE_DIAGNOSTICS_ABI 1u
+#define LIE_DIAGNOSTICS_ABI 2u
 #define LIE_DIAGNOSTICS_PREFILL_BUCKETS 4u
 /* Opt-in owner observations, independent of HTTP. Completed calls use the same
  * clocks as throughput. Owner-other includes preparation, rendering and any
@@ -22,6 +22,10 @@ typedef struct {
     lie_phase_throughput prefill_sizes[LIE_DIAGNOSTICS_PREFILL_BUCKETS];
     uint32_t last_prefill_tokens, last_prefill_context, last_prefill_cached;
     uint32_t last_prefill_chunk;
+    /* Exact configured chunk size versus a shorter call, regardless of the
+     * reason for that boundary. Same completed-call ledger as prefill_sizes. */
+    lie_phase_throughput prefill_shapes[2]; /* full chunk, remainder */
+    uint64_t last_prefill_job;
 } lie_diagnostics_info;
 #ifdef __cplusplus
 extern "C" {

@@ -99,6 +99,19 @@ added as exclusive parts of elapsed time. These observations locate waiting
 and work boundaries; they do not identify individual GPU kernel costs. See
 the [diagnostic contract](../reference/METRICS.md#optional-pipeline-diagnostics).
 
+For empty replies, add `--debug-completions` (also enabled by
+`--debug-pipeline`). Its readable latest-completion line shows the job ID,
+physical finish, output/reasoning counts, open/closed reasoning marker, answer
+presence and actual terminal token when available. The same snapshot is
+`completions.last` in `/actuator/llm`; aggregate counters include every job,
+even when multiple retirements happen between log updates. Token IDs are
+model-specific; `unavailable` is not an inferred EOS. Prompt/output text is not
+logged. This observation does not repair an empty answer or alter generation.
+
+The prefill diagnostics also separate `full_chunk` from `remainder` calls.
+Compare their weighted rates before comparing an agent workload with a walk
+that always appends 2048 tokens. Restore/checkpoint durations remain separate.
+
 ## Token-loop diagnostics
 
 The shared core checks consecutive **generated token IDs** for exact periodic

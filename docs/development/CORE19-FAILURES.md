@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Core-19 failure analysis
 
+## Completion evidence and prefill timer correction — October 9
+
+The r6 suite is now closed at the owner's request after **two passes**. The
+third task was interrupted and sixteen were unstarted. The unchanged Q2 walk
+recheck reaches 1588.45/1515.70/1500.85/1487.92 PP token/s at 2K/4K/6K/8K,
+with identical outputs and phase-logit hashes to the previous optimized walk.
+This does not explain the agent's smaller, differently bounded prefill calls.
+
+Source review finds a timing-scope defect: core prefill started its clock before
+the metadata lock and begin-trace publication. The corrected interval starts
+immediately before the executor call, as decode already does. A synthetic-clock
+regression includes trace reads and requires PP to retain exactly two 1 ms
+executor calls. This fixes accounting; its effect on previous GPU rates is
+unknown and no numerical speedup is claimed. Full-chunk/remainder partitions
+now use the same completed-call ledger in core, API, stdout and Prometheus.
+
+The core also retains physical completion state: actual terminal ID when
+available, observed reasoning closure, pending marker bytes and answer presence.
+The transitional source variant records only the target stop predicates in
+prepare/verification; scalar, batch and MTP have separate scoped row identities.
+No EOS is inferred, added to usage or injected. This supplies the missing
+observation for distinguishing unclosed reasoning, closed-but-empty output and
+immediate EOS. It does **not** establish which case occurred in the old r6 run.
+Default generation and loop reporting remain unchanged. Sequence suppression,
+matched cold/restore diagnosis and C2 numerical parity remain open. See the
+[CPU receipt](validation/completion-prefill-host-2026-10-09.json).
+
 ## Original Mini r6: repeated thought-only replies — October 9
 
 The first task finishes at **18:05:17 UTC with reward 1 and no exception**;

@@ -7,6 +7,7 @@ void lie_diagnostics_info_init(lie_diagnostics_info *d) {
         .struct_bytes=sizeof(*d), .valid=true};
     d->prefill.valid=d->decode.valid=d->restore.valid=d->capture.valid=true;
     for (unsigned i=0;i<LIE_DIAGNOSTICS_PREFILL_BUCKETS;++i) d->prefill_sizes[i].valid=true;
+    for (unsigned i=0;i<2;++i)d->prefill_shapes[i].valid=true;
 }
 void lie_diagnostics_add(lie_diagnostics_info *d,uint64_t *to,uint64_t value) {
     if (value>UINT64_MAX-*to) { *to=UINT64_MAX; d->valid=false; }

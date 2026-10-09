@@ -168,6 +168,13 @@ int main(void) {
     total=throughput(w);assert(total.prefill.valid&&total.decode.valid);
     assert(!lie_throughput_rate(&total.prefill,false,&rate)&&!lie_throughput_rate(&total.decode,false,&rate));
     lie_job_release(a); stop(w);
-    puts("worker completed-call timing, EOS, queue/credit exclusion and invalid clock: PASS (NOT-INFERENCE)");
+    /* Trace reads consume synthetic time too: neither tracing nor its gate
+     * belongs inside the executor interval. This catches the old PP clock. */
+    w=start(NONE,1000000);
+    assert(lie_core_trace_enable(w,true,NULL)==LIE_OK);
+    a=submit(w,"normal",3);ai=consume(a,LIE_FLOW_COMPLETE);check_counts(ai,3,3);
+    total=throughput(w);assert(total.prefill.duration_ns==2000000&&total.decode.duration_ns==3000000);
+    lie_job_release(a);stop(w);
+    puts("worker completed-call timing, EOS, trace/queue/credit exclusion and invalid clock: PASS (NOT-INFERENCE)");
     return 0;
 }

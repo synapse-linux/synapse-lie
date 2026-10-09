@@ -21,6 +21,28 @@ This is a control extraction. Gufo still owns session storage, forward execution
 and numerical synchronization. No async completion, kernel change, C2 parity
 repair or GPU-performance improvement is claimed by these CPU checks.
 
+## Completion observation ABI 1
+
+`lie_job_completion_info` and `lie_completion_info` are additive tagged C17
+snapshots, initialized with their corresponding `_init` functions. Invalid
+destinations remain unchanged. The per-job snapshot is final at retirement;
+its lifetime follows the retained job, independently of provider destruction.
+The core retains one latest job and aggregate counters for all jobs. These
+describe physical retirement, not subsequent consumer-side validation.
+
+`lie_sequence_terminal_token` is an owner-only additive provider query. It
+returns the actually selected terminal ID, or -1 when none was observed.
+Unsupported providers refuse without modifying the destination. No existing
+executor result/AR/MTP/request layout changes. Terminal IDs remain outside
+accepted output and physical usage. The pinned transitional variant observes
+the target stop predicate in both prepare and verification paths; a bounded
+scoped mapping keeps scalar/batch/MTP rows separate without changing selection.
+Its header and exact edit recipe are part of provider build provenance.
+
+Completion observations and [prefill diagnostics ABI 2](METRICS.md#optional-pipeline-diagnostics)
+have CPU fixture/sanitizer coverage. Original-weight observation and overhead
+still require qualification; they are not repairs for Q2 numerical drift.
+
 ## Token-loop observation ABI 1
 
 `lie/token_loop.h` supplies a model-neutral C17 exact-period detector and tagged

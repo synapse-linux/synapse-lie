@@ -13,6 +13,7 @@
 #include "lie/mtp.h"
 #include "lie/sampling_observer.h"
 #include "lie/activation_observer.h"
+#include "gufo_terminal_observer.hpp"
 #include "lie/vision.h"
 #include "lie/state.h"
 #include "lie/store.h"
@@ -88,12 +89,25 @@ struct lie_sequence {
     bool stopped{false}, sampling_started{false};
     bool stop_at_eos{true};
     int32_t forced_token{-1};
+    int32_t terminal_token{-1};
     uint32_t prefill_chunk{}; /* Zero retains the immutable model reservation. */
     std::array<unsigned char,32> prefill_scope{};
     lie_steering_policy *steering{};
     ~lie_sequence(){if(steering)lie_steering_policy_release(&steering);}
 };
 namespace {
+class SequenceTerminalScope {
+    std::array<lie_gufo::TerminalSlot,LIE_DECODE_MAX_ROWS> slots_{};
+    static const lie_gufo::TerminalSlot *prepare(decltype(slots_)& slots,
+        lie_sequence *const *rows,size_t n) noexcept {
+        for(size_t i=0;i<n;++i)slots[i]={rows[i]->session.get(),&rows[i]->terminal_token};
+        return slots.data();
+    }
+    lie_gufo::TerminalScope scope_;
+public:
+    SequenceTerminalScope(lie_sequence *const *rows,size_t n) noexcept
+      :scope_(prepare(slots_,rows,n),n){}
+};
 lie_status error(lie_error *e, lie_status s, const char *message) noexcept {
     if (e) std::snprintf(e->message, sizeof(e->message), "%s", message);
     return s;
@@ -905,6 +919,15 @@ extern "C" lie_status lie_model_attention_dispatch_snapshot(lie_model *m,
     return lie_attention_dispatch_snapshot(&m->runtime->attention_dispatch,out)==LIE_DISPATCH_OK?
         LIE_OK:error(e,LIE_INVALID,"invalid attention dispatch observer");
 }
+extern "C" lie_status lie_sequence_terminal_token(lie_sequence *s,int32_t *out,lie_error *e) {
+    if(!s||!out)return error(e,LIE_INVALID,"invalid terminal token destination");
+    auto rc=owner(s->runtime,e);if(rc!=LIE_OK)return rc;
+#ifdef LIE_GUFO_STATE_ACCESS
+    *out=s->stopped?s->terminal_token:-1;return LIE_OK;
+#else
+    return error(e,LIE_UNSUPPORTED,"terminal observation requires verified source variant");
+#endif
+}
 extern "C" lie_status lie_sequence_decode(lie_sequence *s, lie_decode_result *out, lie_error *e) {
     if (!s || !out) return error(e, LIE_INVALID, "invalid decode output");
     *out = {};
@@ -918,6 +941,7 @@ extern "C" lie_status lie_sequence_decode(lie_sequence *s, lie_decode_result *ou
             std::vector<gufo::sampling::TokenId> history(tokens.begin(),tokens.end());
             s->sampler.ResetHistory(history); s->sampling_started=true; }
         SteeringStep steering;auto rc=steering.prepare(s,static_cast<uint64_t>(s->session->Position())+1,e);if(rc!=LIE_OK)return rc;
+        SequenceTerminalScope terminal(&s,1);
         qfn::Session::DecodeResult result; std::string message;
         if (!s->session->DecodeStep(1, s->sampler, &result, &message, s->stop_at_eos)) return failed(s->runtime, e, message);
         rc=steering.complete(s,e);if(rc!=LIE_OK)return rc;
@@ -942,6 +966,7 @@ extern "C" lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,li
     status=plan_decode(rows,limits.data(),n,r->width,1,&plan,e);
     if(status!=LIE_OK)return status;
     status=guarded(r,e,[&]{
+        SequenceTerminalScope terminal(rows,n);
         std::array<qfn::Session::DecodeResult,LIE_DECODE_MAX_ROWS> results;
         std::array<qfn::Session::BatchOutcome,LIE_DECODE_MAX_ROWS> outcomes;
         std::array<qfn::Session::DecodeRequest,LIE_DECODE_MAX_ROWS> requests;
@@ -990,6 +1015,7 @@ extern "C" lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const u
     status=plan_decode(rows,limits,n,r->width,r->drafts+1,&plan,e);
     if(status!=LIE_OK)return status;
     status=guarded(r,e,[&]{
+        SequenceTerminalScope terminal(rows,n);
         std::array<qfn::Session::DecodeResult,LIE_DECODE_MAX_ROWS> results;
         std::array<qfn::Session::BatchOutcome,LIE_DECODE_MAX_ROWS> outcomes;
         std::array<qfn::Session::DecodeRequest,LIE_DECODE_MAX_ROWS> requests;

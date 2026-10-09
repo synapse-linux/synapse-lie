@@ -702,6 +702,31 @@ static void loop_http(const char *api,const char *management,bool stop){
   require(strstr(prom,expected)!=NULL&&strstr(prom,"llm_loop_last_period 4\n"),"Prometheus and API share loop observations");
   free(prom);json_object_put(after);
 }
+static void completion_http(const char *api,const char *management){
+  json_object *before=json_transfer(management,"/actuator/llm","GET",NULL,200);
+  uint64_t prior=json_object_get_uint64(field(field(before,"completions"),"empty_closed"));
+  json_object_put(before);
+  json_object *reply=json_transfer(api,"/chat/completions","POST",
+    "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":\"user\",\"content\":\"REASONING-CLOSED-EMPTY\"}],\"reasoning_effort\":\"medium\",\"max_tokens\":128}",200);
+  json_object_put(reply);
+  json_object *after=json_transfer(management,"/actuator/llm","GET",NULL,200);
+  json_object *i=field(after,"completions"),*last=field(i,"last");
+  require(json_object_get_uint64(field(i,"empty_closed"))==prior+1,"closed empty answer counted separately");
+  require(json_object_get_boolean(field(last,"close_seen"))&&!json_object_get_boolean(field(last,"reasoning_open"))&&
+    !json_object_get_boolean(field(last,"has_answer")),"close marker observed without answer");
+  require(json_object_get_int(field(last,"terminal_token"))==2047,"selected fixture terminal ID");
+  json_object *diagnostic=field(after,"diagnostics"),*shapes=field(diagnostic,"prefill_shapes");
+  uint64_t full=json_object_get_uint64(field(field(shapes,"full_chunk"),"tokens"));
+  uint64_t tail=json_object_get_uint64(field(field(shapes,"remainder"),"tokens"));
+  require(json_object_get_boolean(field(diagnostic,"enabled"))&&full+tail==
+    json_object_get_uint64(field(field(diagnostic,"prefill"),"tokens")),"prefill shape API partitions the enabled ledger");
+  char expected[160];snprintf(expected,sizeof(expected),"llm_completion_observations_total{kind=\"empty_closed\"} %llu\n",(unsigned long long)(prior+1));
+  char *prom=transfer(management,"/actuator/prometheus","GET",NULL,200);
+  require(strstr(prom,expected)!=NULL,"Prometheus and completion API share counters");
+  snprintf(expected,sizeof(expected),"llm_diagnostic_prefill_shape_tokens_total{shape=\"remainder\"} %llu\n",(unsigned long long)tail);
+  require(strstr(prom,expected)!=NULL,"Prometheus and prefill shape API share token counts");
+  free(prom);json_object_put(after);
+}
 static size_t abandon_collect(char *p, size_t s, size_t n, void *arg) {
   size_t bytes = collect(p, s, n, arg);
   buffer *b = arg;
@@ -885,14 +910,14 @@ int main(int argc, char **argv) {
             ":wide-fixture:", "--model-id", "cpu-test-fixture", "--host",
             "127.0.0.1", "--port", aps, "--management-port", mps, "--context",
             "2048", "--prefill-chunk", "16", "--max-active", "8",
-            "--kv-cache-ram-mb", "0", (char *)NULL);
+            "--kv-cache-ram-mb", "0", "--diagnostics", (char *)NULL);
       _exit(127);
     }
     execl(argv[1], argv[1], "--model", ":fixture:", "--model-id",
           "cpu-test-fixture", "--host", "127.0.0.1", "--port", aps,
           "--management-port", mps, "--context", "2048", "--prefill-chunk",
           "16", "--max-active", "8", "--kv-cache-ram-mb", "0",
-          "--loop-detection",loop_stop?"stop":"report","--debug-loops",(char *)NULL);
+          "--loop-detection",loop_stop?"stop":"report","--debug-loops","--debug-completions","--diagnostics",(char *)NULL);
     _exit(127);
   }
   bool ready = false;
@@ -911,6 +936,7 @@ int main(int argc, char **argv) {
   snprintf(management, sizeof(management), "http://127.0.0.1:%u", mp);
   loop_http(api,management,loop_stop);
   if(loop_stop){cleanup();puts("PASS: explicit token loop cancellation and shared metrics (CPU fixture).");return 0;}
+  completion_http(api,management);
   budget_http(api, management);
   reasoning_http(api);
   thought_only_http(api);

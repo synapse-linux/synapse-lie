@@ -1,0 +1,268 @@
+{
+  "schema": "synapse-lie.completion-prefill-host.v1",
+  "recorded_at_utc": "2026-10-09T20:31:42.517133+00:00",
+  "base": "197ec8be7a3bc4c063b36e44999c8b0d8189cb87",
+  "scope": "CPU-only synthetic contracts, source composition and C++ syntax; no original weights/GPU/remote build",
+  "normal_tests": "8/8 pass",
+  "sanitized_tests": "8/8 pass",
+  "final_http_tests": "2/2 normal and sanitized, including prefill-shape API/Prometheus parity",
+  "sanitizers": "ASan/UBSan/LeakSanitizer, halt_on_error=1, detect_leaks=1, no suppressions",
+  "checks": [
+    {
+      "label": "build-asan",
+      "command": [
+        "cmake",
+        "--build",
+        "build/asan",
+        "-j",
+        "1",
+        "--target",
+        "test-completion",
+        "test-terminal-observer",
+        "test-core-scheduler",
+        "test-worker-timings",
+        "test-reasoning",
+        "test-synthetic-server",
+        "test-openai-http",
+        "synapse-lie-bench"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 71.5,
+      "elapsed_s": 8.008765176869929
+    },
+    {
+      "label": "build-http-final-asan",
+      "command": [
+        "cmake",
+        "--build",
+        "build/asan",
+        "-j",
+        "1",
+        "--target",
+        "test-openai-http"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 52.125,
+      "elapsed_s": 0.5007865056395531
+    },
+    {
+      "label": "build-http-final",
+      "command": [
+        "cmake",
+        "--build",
+        "build/host",
+        "-j",
+        "1",
+        "--target",
+        "test-openai-http"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 50.375,
+      "elapsed_s": 0.50075704138726
+    },
+    {
+      "label": "compose",
+      "command": [
+        "cmake",
+        "-P",
+        "evidence/completion-prefill-host/compose.cmake"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 82.375,
+      "elapsed_s": 4.004213695414364
+    },
+    {
+      "label": "configure-asan",
+      "command": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/asan"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 52.25,
+      "elapsed_s": 0.5007660016417503
+    },
+    {
+      "label": "ctest-asan",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/asan",
+        "--output-on-failure",
+        "-R",
+        "^(core-completion-observations|terminal-observer-scoped-contract|core-scheduler-mixed-arrival|worker-timing-contract|core-reasoning-channel-history|openai-generation-state-http|openai-generation-state-mtp-http|native-provider-verification)$"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 82.25,
+      "elapsed_s": 25.026475337333977
+    },
+    {
+      "label": "ctest-normal",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/host",
+        "--output-on-failure",
+        "-R",
+        "^(core-completion-observations|terminal-observer-scoped-contract|core-scheduler-mixed-arrival|worker-timing-contract|core-reasoning-channel-history|openai-generation-state-http|openai-generation-state-mtp-http|native-provider-verification)$"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 74.125,
+      "elapsed_s": 24.529240937903523
+    },
+    {
+      "label": "http-final-asan",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/asan",
+        "--output-on-failure",
+        "-R",
+        "^openai-generation-state(-mtp)?-http$"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 50.5,
+      "elapsed_s": 15.774416675791144
+    },
+    {
+      "label": "http-final",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/host",
+        "--output-on-failure",
+        "-R",
+        "^openai-generation-state(-mtp)?-http$"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 56.25,
+      "elapsed_s": 15.521304483525455
+    },
+    {
+      "label": "syntax-adapter",
+      "command": [
+        "c++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fsyntax-only",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_MTP=1",
+        "-DLIE_VISION=1",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-DLIE_GUFO_STATE_ACCESS=1",
+        "-DLIE_DS4_RUNTIME_CACHE=1",
+        "-DLIE_DIRECTIONAL_STEERING=1",
+        "-DLIE_C17_SAMPLING=1",
+        "-DLIE_C17_CHAT_TEMPLATE=1",
+        "-DLIE_ATTENTION_DISPATCH_STATS=1",
+        "-isystem",
+        "/opt/rocm/include",
+        "-Iinclude",
+        "-Iadapters",
+        "-I.deps/completion-syntax",
+        "-I../core-reasoning/.deps/gufo-state-access-q2-optimized-provider-r1",
+        "adapters/gufo.cpp"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 64.25,
+      "elapsed_s": 1.2514226408675313
+    },
+    {
+      "label": "syntax-engine",
+      "command": [
+        "c++",
+        "-std=c++20",
+        "-fsyntax-only",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_MTP=1",
+        "-DLIE_VISION=1",
+        "-DLIE_C17_SAMPLING=1",
+        "-DLIE_DIRECTIONAL_STEERING=1",
+        "-DLIE_ATTENTION_DISPATCH_STATS=1",
+        "-DLIE_LONG_CONTEXT_WMMA=1",
+        "-DLIE_QWEN_Q2_FORMATS=1",
+        "-isystem",
+        "/opt/rocm/include",
+        "-Iinclude",
+        "-Iadapters",
+        "-I.deps/completion-syntax",
+        "-I../core-reasoning/.deps/gufo-state-access-q2-optimized-provider-r1",
+        ".deps/completion-syntax/src/models/qwen38_flash_next/engine.cpp"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 59.625,
+      "elapsed_s": 1.2514626942574978
+    }
+  ],
+  "initial_failures": {
+    "initial-build.log": {
+      "actual_exit_code": 2,
+      "cause": "misleading-indentation warnings in new snapshot functions"
+    },
+    "build-r1.log": {
+      "actual_exit_code": 2,
+      "cause": "misleading-indentation warnings in new fixture"
+    },
+    "ctest-r1.log": {
+      "actual_exit_code": 8,
+      "cause": "6/7 passed; HTTP fixture socket creation refused by sandbox"
+    }
+  },
+  "engine_diff": {
+    "old_source": "900f5914 owned provider",
+    "only_three_observer_edits": true,
+    "engine_sha256": "7a10b0209c6a8368f43f26166c96096e099d0274878653a235c7838957d4acee",
+    "recipe_sha256": "c0e28ee5cc8a1c8773b4ce6a394787c3d8a41fe93df80547db92873bc1877670"
+  },
+  "peak_cpu_c": 82.375,
+  "source_sha256": {
+    "CMakeLists.txt": "6e31200350ab1e3bcfbb781ab44df618b0231ef46feebe28171112baeb64f204",
+    "adapters/gufo.cpp": "20b68dd3ace684840355a76841e6ae71b4b30955abf08417adfd6470171f1566",
+    "cmake/provider/Build.cmake": "4a9b2378bfdfeaf6290ee118dfb0dd15bf7870c8dea8a68eb815bb25896c1c68",
+    "cmake/provider/Source.cmake": "3da621a56399d44bc82d10c978b6c97bdc2710475f23e4d62557bd428c7b194b",
+    "cmake/provider/Verify.cmake": "8ffafc8b95bb86a43f72a86ac1724fe6de4f5b79547a7fabfbfaf7ac41d6f7fd",
+    "include/lie/core.h": "1617005fd3662cb46a7224db6498309eac4c083ea50bc2b902681bf919c64d50",
+    "include/lie/diagnostics.h": "482a73bd43c2485f392faaeba733ccda87334a9a9b051edb13295d403b9cd997",
+    "include/lie/executor.h": "70037735de2695f562ff10712dd4185b11b3655bc0cd269a5f13f0cbc6eca890",
+    "src/diagnostics.c": "58fc5f6e77df72d0e6edffe660a1b9e46c9ae96fc4ba4d0ccaf47efc8590c43c",
+    "src/executor_unavailable.c": "31bebf05f34e9ee8a95491168df4dbc9f622fbc27777213f208069bc986b5130",
+    "src/server.c": "9ad031cb4156548ff31d88046305c5a2132f0b964ea294b0e061c370bf3639cd",
+    "src/worker.c": "0dede6d7bc3ba766626fc629ed7f753fcdf8f12119b1c7fd6ef3a9b7e2be5dd1",
+    "tests/bench_executor.c": "bd8318168455f142ce38dfe04843a5afca5918d1583b34c9415814b624a8fafd",
+    "tests/fake_executor.c": "3608af873b4451ad8bebdd4757352a0a348101bbee389a62d53f6046d46e1c57",
+    "tests/provider_contract.cmake": "1f314b008ec62cecd78f12cc7a24bf6c4f4519a5af7910e072169f396bde8032",
+    "tests/test_openai_http.c": "d8d05691df3bd21a551597d4478f16623c87ae35037a6acb6b31ce7f36d87ffa",
+    "tests/test_worker_timings.c": "34ce5464abc131a5c7d4cc34de6249b559d6a37492ab74ea86ac7702ea024955",
+    "adapters/gufo-state/terminal-observer-edits.json": "c0e28ee5cc8a1c8773b4ce6a394787c3d8a41fe93df80547db92873bc1877670",
+    "adapters/gufo_terminal_observer.hpp": "fcefa0d8714206e5b94672ec38c3b1e2f4bbf456973684ce6ed9ff25ee1f16b7",
+    "tests/test_completion.c": "d7d7b2348328e3a73b6c87f45d4d4c3836a66591fc10b9e67964df7a23daa32d",
+    "tests/test_terminal_observer.cpp": "625728037c26583d3f7604490ba16d8c7b28730bdcc14d20624391bc8a454536"
+  },
+  "limits": [
+    "No original-model terminal observation, matched cold/restore numerical diagnosis, C2 repair or GPU overhead qualification.",
+    "Sampling and loop thresholds unchanged; no sequence suppression implemented.",
+    "Latest completion snapshot is bounded, not a complete per-request journal; totals retain all physical retirements.",
+    "The prefill timer fix excludes host gate/trace work; magnitude in past GPU runs is unknown."
+  ],
+  "archive": {
+    "path": "completion-prefill-host-2026-10-09.tar.gz",
+    "bytes": 58342,
+    "sha256": "fe6cecb01d300f875fb8dd2451c9c488930767cc57f0c81341bd6f63b74c6ee5"
+  }
+}

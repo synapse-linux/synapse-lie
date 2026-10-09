@@ -1,0 +1,21 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Observe selected target stop IDs in scalar/batched AR and all MTP verification paths; unchanged decisions and output accounting.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "#include \"gufo_sampling_observer.hpp\"",
+      "new": "#include \"gufo_sampling_observer.hpp\"\n#include \"gufo_terminal_observer.hpp\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "return stop_at_eos && model_->IsStopToken(token);",
+      "new": "const bool stop = stop_at_eos && model_->IsStopToken(token);\n    if (stop) lie_gufo::observe_terminal(this, token);\n    return stop;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "return request.stop_at_eos && model_->IsStopToken(token);",
+      "new": "const bool stop = request.stop_at_eos && model_->IsStopToken(token);\n    if (stop) lie_gufo::observe_terminal(this, token);\n    return stop;"
+    }
+  ]
+}

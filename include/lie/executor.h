@@ -34,6 +34,10 @@ typedef struct {
     uint64_t weights_bytes, session_bytes, deferred_workspace_bytes;
 } lie_model_info;
 typedef struct { int32_t token; uint32_t emitted, stop, position; } lie_decode_result;
+/* Additive owner-only observation. The selected terminal ID is excluded from
+ * emitted output/usage. Unknown is -1, never inferred from the last output ID.
+ * Unsupported providers return LIE_UNSUPPORTED without modifying *token. */
+lie_status lie_sequence_terminal_token(lie_sequence *, int32_t *token, lie_error *);
 /* EOS remains a sampled token in fixed-budget measurements; it is not masked.
  * The default stops at EOS. Select before prefill/restore/sampling, on the owner. */
 typedef enum { LIE_EOS_STOP = 0, LIE_EOS_IGNORE = 1 } lie_eos_policy;

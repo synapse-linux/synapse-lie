@@ -24,6 +24,7 @@ struct lie_sequence {
   lie_model *model;
   unsigned position, step, prefill_chunk;
   int mode;
+  bool terminal_selected;
   unsigned predictor_position;
   int32_t *prompt;
   unsigned char scope[32];
@@ -148,6 +149,7 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
     if(!strcmp(text,"TOOL-TWICE"))mode=108;
     if(!strcmp(text,"TOOL-JSON"))mode=109;
     if(!strcmp(text,"TOKEN-LOOP"))mode=114;
+    if(!strcmp(text,"REASONING-CLOSED-EMPTY"))mode=115;
     const char *reasoning_modes[] = {"REASONING", "REASONING-TOOL",
                                      "REASONING-UNCLOSED", "REASONING-PARTIAL"};
     for (unsigned i = 0; i < 4; ++i)
@@ -285,8 +287,8 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
       }
       return LIE_OK;
     }
-    if (s->mode >= 110 && s->mode <= 113) {
-      const char *text = reasoning_outputs[s->mode - 110];
+    if (s->mode >= 110 && s->mode <= 115) {
+      const char *text = s->mode==115?"Done.</think>":reasoning_outputs[s->mode - 110];
       bool done = s->step == strlen(text);
       *out = (lie_decode_result){.stop = done, .position = s->position};
       if (!done) {
@@ -348,12 +350,21 @@ lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *tokens,size_t cou
     return fixture_forward_finish(s,&u,rc,e);
 }
 lie_status lie_sequence_decode(lie_sequence *s,lie_decode_result *out,lie_error *e){
-    if(!s->steering_policy)return fixture_decode(s,out,e);
+    s->terminal_selected=false;
+    if(!s->steering_policy){
+      lie_status rc=fixture_decode(s,out,e);
+      s->terminal_selected=rc==LIE_OK&&out->stop==1;return rc;
+    }
     lie_steering_update *u=NULL;
     lie_status rc=lie_steering_forward_prepare(s->steering_policy,s->position,
         s->position<s->model->context?s->position+1:s->position,&u,e);
     if(rc==LIE_OK)rc=fixture_decode(s,out,e);
-    return fixture_forward_finish(s,&u,rc,e);
+    rc=fixture_forward_finish(s,&u,rc,e);
+    s->terminal_selected=rc==LIE_OK&&out->stop==1;return rc;
+}
+lie_status lie_sequence_terminal_token(lie_sequence *s,int32_t *out,lie_error *e){
+    (void)e;if(!s||!out)return LIE_INVALID;owner(s->model);
+    *out=s->terminal_selected?2047:-1;return LIE_OK;
 }
 lie_status lie_sequence_logits(lie_sequence *s, float *out, size_t capacity, size_t *required, lie_error *e) {
     (void)out; (void)capacity; (void)required; owner(s->model); return error(e,LIE_UNSUPPORTED,"fixture_has_no_logits");
