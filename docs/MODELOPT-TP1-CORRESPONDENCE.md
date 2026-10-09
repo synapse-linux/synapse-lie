@@ -24,7 +24,7 @@ is the source-matched default.
 | `forward.py::finish` | `cuda_modelopt_finish.c` | Last MoE writeback, prompt row/PSS selection, mixer and conditional head preserve source order. The CUDA gather/copy implementation differs from PyTorch's selection and needs numerical acceptance. |
 | `forward.py::commit` | `cuda_modelopt_commit.c` | Decode recurrent replay/flip, convolution tail, PLE history/tail and position update follow the same selected serial order. Prompt GDN commits inside its forward; the outer commit shifts the PLE tail and advances position. |
 | `decode.py::prefill_chunk/prefill` | `cuda_modelopt_prefill.c`, `cuda_modelopt_flow.c` | Chunk boundaries, read-ahead, kept point and final-row sampling are represented. Ordinary full-keep prompt chunks now enqueue after prior staging retires; the final completion observes their cumulative GPU fault and alone permits token publication. Kept/stopped/callback/controlled prompts retain per-chunk completion because they have intermediate host observers. CUDA execution remains unverified. |
-| `bf16.py::_b16mm/_reduce` | `qwen_bf16_mm.cu`, `cuda_qwen_bf16_mm_contract.c` | Shape, BM16/BM128, BN64, BK64 and split-K policy are mapped. The native kernel uses one shared-memory K64 tile and four ordered K16 WMMA steps per loop; the original uses one `tl.dot` over K64 with `num_stages=3`. Generated instruction sequence, pipeline overlap, numerical outputs and performance are **not** source-equivalent yet. The F32 split reduction follows the same slice order. |
+| `bf16.py::_b16mm/_reduce` | `qwen_bf16_mm.cu`, `cuda_qwen_bf16_mm_contract.c` | Shape, BM16/BM128, BN64, BK64 and split-K policy are mapped. Aligned input now queues up to three same-CTA K64 copies with `cp.async` before four ordered K16 WMMA steps; an unaligned stride or unavailable large shared-memory opt-in keeps the single-tile path. The original uses one `tl.dot` over K64 with `num_stages=3`. Generated instruction sequence, numerical outputs and performance remain unverified. The F32 split reduction follows the same slice order. |
 
 ## Weight construction decisions inspected in source
 
@@ -56,13 +56,14 @@ concrete branch mismatch in those source decisions. The next required source
 evidence is a lightweight inventory of the actual checkpoint's tensor
 headers to bind each row above to its selected dtype and shape.
 
-The BF16 matrix multiply is a concrete remaining **kernel implementation**
-gap, beyond weight selection: matching the Python shape/split policy does not
-reproduce Triton's three-stage load/compute pipeline or prove that WMMA
-accumulates a K64 `tl.dot` identically. This matters for the selected ModelOpt
-checkpoint because its non-expert linears use `bf16.matmul`. It must be
-resolved by a source-matched CUDA schedule and then full-output comparison;
-the fact that C17 launches the kernel cannot imply equal or higher throughput.
+The BF16 matrix multiply is a concrete **kernel qualification** gate, beyond
+weight selection. Its new CUDA source queues three K64 staging groups for
+aligned rows, as the pinned Triton call requests three stages, but `cp.async`
+and WMMA do not prove identical generated instructions or accumulation for a
+K64 `tl.dot`. This matters because the selected ModelOpt checkpoint's
+non-expert linears use `bf16.matmul`. The new source needs a CUDA build,
+intermediate/full-output comparison and matched PP/TG measurement before any
+equal or higher throughput claim.
 
 The ordinary prompt queue correction splits status collection into descriptor
 staging and same-stream reduction. It clears the device result at FIRST,
@@ -74,8 +75,9 @@ syntax pass; CUDA compilation, lifetime checks and original-weight equality
 remain open. Kept/stopped/callback/controlled prompt scheduling is still a
 source correspondence item because those paths have host observation points.
 
-The next source gate is the per-tensor weight/face dispatch ledger, followed
-by any concrete corrections it exposes. The grouped original/native test must
+The next source gate is the actual checkpoint header inventory and per-tensor
+weight/face dispatch comparison, followed by any concrete corrections it
+exposes. The grouped original/native test must
 then use identical checkpoint, prepared IDs, options and context, comparing
 generated IDs and intermediate State/logits at the first divergence. Only
 after that can BF16/INT8/INT4 KV, FP8 prompt and mapped/SSD PLE variants and
