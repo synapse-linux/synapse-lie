@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+ModelOpt now has C17 source for the original one-segment serial
+`forward.py::commit` order. Decode can replay a shorter accepted GDN prefix,
+flip each recurrent bank and shift the convolution windows; both modes shift
+PLE tail/history and advance DEVICE and HOST State position on the same queue.
+The new scalar U32 write is a shared CUDA primitive. The outer model owner
+must still drive the complete stage/compute/commit lifecycle and fault
+retirement. [Scope](docs/ALGORITHM-PARITY.md#modelopt-serial-accepted-prefix-commit-source--2026-10-09).
+
 The ModelOpt TP1 text path now has a C17 binder for the complete ordered
 single-segment decoder: resident HC and branch weights, attached PLE, original
 State GDN/attention loans, default NVFP4 MoE, embedding and final mixer/head.

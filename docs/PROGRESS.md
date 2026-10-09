@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt serial accepted-prefix commit source — 2026-10-09
+
+The C17 commit source now queues decode GDN replay for a short accepted
+prefix, bank flips and convolution shift, then the PLE tail shift and a
+shared GPU position write. It updates HOST n-gram history/position after
+successful submission. Prompt GDN is already committed layer by layer during
+compute. This source is not yet called by an outer ModelOpt model owner.
+The same owner must handle device fault retirement and poison partial
+submissions. A local C17 syntax error for a nonexistent State-capacity field
+was corrected; final strict syntax passes. No CUDA/model test or benchmark ran.
+
 ## ModelOpt ordered TP1 serial binding source — 2026-10-09
 
 A C17 constructor now binds the complete ordered text decoder array from

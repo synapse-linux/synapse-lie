@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_serial_commit_*` borrows one already-enqueued ModelOpt
+compute descriptor, its matching State/buffer views, mutable HOST State
+bank/history/position fields and a prepared window-shift launch. Validate
+preflights replay and window-shift descriptors; enqueue preserves original
+decode replay/flip/shift and PLE/position order. The model-independent
+`lie_cuda_scalar_u32_enqueue` queues the DEVICE position write. A success
+means queue submission and HOST metadata advancement, not GPU completion.
+The caller owns retained loans, final device fault checks and poisoning after
+partial enqueue failure. [Scope](ALGORITHM-PARITY.md#modelopt-serial-accepted-prefix-commit-source--2026-10-09).
+
 `lie_cuda_modelopt_bind_serial_compute` constructs one ordered TP1 text
 segment from a borrowed catalogue, resident model, shared buffer/ModelOpt
 scratch views and State/cache work. The caller retains the output layer

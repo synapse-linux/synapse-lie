@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt serial accepted-prefix commit source — 2026-10-09
+
+`lie_cuda_modelopt_serial_commit_enqueue` follows the pinned Python
+`forward.py::commit` for one already-submitted text segment. Decode replays
+each GDN layer only for a shorter accepted prefix, flips its recurrent bank,
+then submits the original all-layer convolution-window shift. Prompt GDN
+already shifted and flipped each layer during compute and requires full-chunk
+acceptance. Both modes shift PLE tail from the staged `ple_nrow` rows, update
+HOST n-gram history in the original ascending-copy order, and queue a shared
+GPU U32 State-position write. The physical State, compute and buffer loans
+are checked before any queue submission.
+
+This entry is not yet called by an outer ModelOpt owner. The caller must
+retain all loans, check every device fault and poison State if any enqueue
+step fails after prior submissions. Cache growth/publication, kept-point cuts,
+multi-segment windows, MTP/vision and request integration remain separate.
+Strict C17 syntax passed after one corrected State-capacity field error;
+the CUDA scalar kernel and ModelOpt target have not been built or run.
+
 ## ModelOpt ordered TP1 serial binding source — 2026-10-09
 
 `lie_cuda_modelopt_bind_serial_compute` now assembles every catalogue-ordered
