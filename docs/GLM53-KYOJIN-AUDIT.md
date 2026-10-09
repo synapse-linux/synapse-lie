@@ -17,6 +17,19 @@ The remaining large transfer needs a concrete reduction inside the current
 IQ2/Q2 numerical body or the sparse-PV value transpose; Kyojin's EXL3 weight
 decoder cannot consume the antirez GGUF blocks directly.
 
+The saved 16K trace narrows the IQ2/Q2 question. The original-format paired
+IQ2 kernel takes 11.523 s over 336 calls, with 104 VGPR per lane and a
+`32 × 611` CTA grid per call; scaled Q2 down takes 6.671 s over 336 calls,
+with 96 VGPR and `32 × 719` CTAs. `compact_bounds` constructs packed tasks on
+the device, but both launch capacities are host-side worst-case bounds and
+unused task slots return early. The trace gives the launched count, not the
+actual populated task count, so it cannot attribute those seconds to idle
+CTAs. A bounded next diagnostic should record the actual pair/down task
+counts and then compare the cost of the current launch against a persistent
+or compact task dispatcher on the same original-format kernel. This is a
+larger potential target than another sub-second KDA launch fusion, with no
+speedup claimed before a matched original-model measurement.
+
 The first query-row tile transfer is now measured against LIE's current
 indexer. Four queries share a key without changing F32 score arithmetic, and
 both test shapes match bit for bit; the original16K-shaped kernel is 8.62%
