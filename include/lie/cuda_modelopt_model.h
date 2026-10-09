@@ -8,10 +8,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_MODEL_ABI 7u
+#define LIE_CUDA_MODELOPT_MODEL_ABI 8u
 typedef struct lie_cuda_modelopt_model lie_cuda_modelopt_model;
 typedef enum {
     LIE_MODELOPT_MODEL_TABLES,LIE_MODELOPT_MODEL_INIT_GPU,
+    LIE_MODELOPT_MODEL_WARM,
     LIE_MODELOPT_MODEL_READY,LIE_MODELOPT_MODEL_FAILED
 } lie_cuda_modelopt_model_phase;
 typedef enum {
@@ -50,9 +51,9 @@ typedef struct {
 lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *,
     lie_cuda_memory *,lie_io *,lie_wake *,const lie_cuda_modelopt_model_options *,
     lie_cuda_modelopt_model **,lie_error *);
-/* Nonblocking table-page/GPU-init progress. Resource construction occurs once
- * after table reads retire; it may perform creator-owned cold setup but no
- * request forward. ready=1 only after queued State initialization completes. */
+/* Startup progresses table pages, GPU State init, both-parity decode graph
+ * warm and synthetic prompt/reset. A capture may synchronously cross its
+ * original CUDA barriers. ready=1 only after the final State reset retires. */
 lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *,
     uint32_t *ready,lie_error *);
 /* Original startup order: Graphs.warm on each row count and both recurrent

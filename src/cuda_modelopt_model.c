@@ -79,6 +79,7 @@ lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *
        !memory || !wake || !o || !out || *out ||
        o->abi_version!=LIE_CUDA_MODELOPT_MODEL_ABI || o->struct_bytes!=sizeof(*o) ||
        !o->metadata_budget_bytes || o->resources.depth>15 ||
+       !o->prefill.kept_device_budget_bytes ||
        !same_sampling(&o->prefill.sampling,&o->decode.sampling) ||
        o->lock_tables>1 ||
        (cfg->ple_count && (!direct || !o->table_startup_budget_bytes ||
@@ -202,7 +203,18 @@ lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *r,
             r->decode,&r->serial,e);
         if(s!=LIE_OK)return poison(r,s);
         r->serial_ready=1;r->phase=LIE_MODELOPT_MODEL_READY;
-        *ready=1;return LIE_OK;
+        s=lie_cuda_modelopt_model_warm_begin(r,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->phase=LIE_MODELOPT_MODEL_WARM;return LIE_OK;
+    }
+    if(r->phase==LIE_MODELOPT_MODEL_WARM) {
+        uint32_t done=0;
+        s=lie_cuda_modelopt_model_warm_advance(r,&done,e);
+        if(s!=LIE_OK)return poison(r,s);
+        if(!done)return LIE_OK;
+        s=lie_cuda_modelopt_model_warm_release(r,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->phase=LIE_MODELOPT_MODEL_READY;*ready=1;return LIE_OK;
     }
     if(r->phase==LIE_MODELOPT_MODEL_READY) {*ready=1;return LIE_OK;}
     return fail(e,LIE_INVALID,"ModelOpt model has an invalid phase");
@@ -258,7 +270,8 @@ lie_status lie_cuda_modelopt_model_warm_begin(lie_cuda_modelopt_model *r,
 lie_status lie_cuda_modelopt_model_warm_advance(lie_cuda_modelopt_model *r,
     uint32_t *ready,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
-    if(!ready || r->phase!=LIE_MODELOPT_MODEL_READY ||
+    if(!ready || (r->phase!=LIE_MODELOPT_MODEL_READY &&
+                  r->phase!=LIE_MODELOPT_MODEL_WARM) ||
        r->decode_borrowed || r->prefill_borrowed || r->serial_borrowed ||
        r->warm_phase==LIE_MODELOPT_WARM_IDLE)
         return fail(e,LIE_INVALID,"ModelOpt synthetic warm has no active frontier");

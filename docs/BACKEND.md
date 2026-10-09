@@ -18,12 +18,13 @@ resume in source, with exact token-prefix validation and completed stop-point
 callbacks. A shared cache-prefix copy primitive and ModelOpt resource wrapper
 are connected in source. Durable multi-point cache ownership and
 full OpenAI request control still remain open alongside MTP/vision,
-graph qualification and measured parity. Its on-demand synthetic warm follows the
+graph qualification and measured parity. Its startup synthetic warm follows the
 original zero-token/Cut/first-sample/reset sequence in source.
 Decode now routes the numerical forward through the shared CUDA graph context
 with original row/parity/context keys. Startup warms both recurrent parities
-and widths 1 through `depth+1` before the synthetic prompt; CUDA graph/eager
-equality remains a qualification gate.
+and widths 1 through `depth+1` before the synthetic prompt. Model readiness
+waits for the final State reset. CUDA graph/eager equality remains a
+qualification gate.
 
 The ModelOpt serial resource owner now allocates independent State, both
 Buffer modes, numerical scratch and retained fault collection on the shared

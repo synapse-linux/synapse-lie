@@ -13,6 +13,8 @@ That prompt resets the GPU State before any client loan. Warm covers the
 startup context bucket; higher context buckets retain their original
 first-use capture. Graph and eager numerical equality, SDK compilation and
 original-weight performance remain unverified.
+The model readiness frontier now runs this graph warm and the synthetic
+prompt automatically before exposing inference consumers.
 
 ## ModelOpt synthetic warm — source conversion, 2026-10-09
 
@@ -21,8 +23,8 @@ demand: `min(prefill_rows + 19, capacity)` zero tokens, a kept point at
 `max(1, length - 1)`, full first-token sampling, kept-point discard, and an
 ordered State reset. Completion of that reset is observed through the existing
 CUDA queue bridge before the owner admits a client. The warm controller holds
-no new thread or stream. Graph warm was added afterward. Automatic startup
-selection remains open, so this is not yet a performance qualification.
+no new thread or stream. Graph warm and automatic startup selection were
+added afterward; this is not yet a performance qualification.
 
 ## ModelOpt decode CUDA graphs — source conversion, 2026-10-09
 

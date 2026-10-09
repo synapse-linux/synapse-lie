@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt automatic startup warm — 2026-10-09
+
+The ModelOpt C17 model owner now withholds `ready=1` until the original
+ordered graph warm and synthetic prefill/reset complete. It requires retained
+point storage for the synthetic prompt, keeps consumers inaccessible during
+the warm phase, and reports ready only after the reset completion retires.
+Model ABI is 8. Local strict syntax passes; CUDA build, numerical equality
+and matched throughput remain open.
+
 ## ModelOpt graph warm source — 2026-10-09
 
 The model warm sequence now drives C17 decode graph warm across widths
