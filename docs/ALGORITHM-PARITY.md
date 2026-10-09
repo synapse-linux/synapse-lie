@@ -28,6 +28,10 @@ buffers once and reuses them across sequential linear layers. The serial
 binder takes those spans from scratch and borrows the mutable HOST State.cur
 for the original per-layer flip; it no longer needs a separate caller-defined
 GDN work array. The prepared shift launch remains caller-owned.
+The model-independent C17 collector owner now provides its pinned descriptor
+and result allocation plus DEVICE counterparts through the shared memory
+queue. It is reusable by other executors; it does not itself observe
+completion or publish a ModelOpt output.
 
 The PLE upstream guard is now bound to the previous layer's distinct MoE
 fault cell. At decoder layer zero, its standalone guard is reset on the

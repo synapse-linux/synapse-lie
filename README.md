@@ -9,6 +9,8 @@ exposing logits. [Scope](docs/ALGORITHM-PARITY.md#modelopt-completed-fault-bound
 The serial binder now obtains distinct PLE and attention status cells from
 budgeted ModelOpt scratch, so later layers cannot erase earlier faults.
 It also borrows prompt GDN's full-window work arrays from that scratch.
+The status reducer's pinned and device buffers have a reusable C17 owner on
+the shared memory queue; the model owner still needs to drive completion.
 
 ModelOpt scratch now retains a separate GPU MoE fault cell for every decoder
 layer. The expert numerical kernels and launch count are unchanged; the

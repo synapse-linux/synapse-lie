@@ -2,6 +2,7 @@
 #ifndef LIE_CUDA_STATUS_COLLECT_H
 #define LIE_CUDA_STATUS_COLLECT_H
 #include "lie/cuda_qmm.h"
+#include "lie/cuda_memory.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -29,6 +30,18 @@ typedef struct {
  * This is a separate diagnostic launch, not original model arithmetic. */
 lie_status lie_cuda_status_collect_validate(const lie_cuda_status_collect_args *,lie_error *);
 lie_status lie_cuda_status_collect_enqueue(const lie_cuda_status_collect_args *,lie_error *);
+/* Reusable C17 resource owner. Its device arrays use the shared memory queue;
+ * one pinned HOST allocation holds descriptors and the result word. Borrow
+ * only on the creator/current device, once prior work has retired. Close
+ * drains the queue before either allocation is released. */
+typedef struct lie_cuda_status_collector lie_cuda_status_collector;
+lie_status lie_cuda_status_collector_plan(uint32_t capacity,uint64_t *device_bytes,
+    uint64_t *pinned_bytes,lie_error *);
+lie_status lie_cuda_status_collector_create(lie_cuda_memory *,uint32_t capacity,
+    uint64_t device_budget_bytes,lie_cuda_status_collector **,lie_error *);
+lie_status lie_cuda_status_collector_borrow(lie_cuda_status_collector *,
+    lie_cuda_status_collect_args *,lie_error *);
+lie_status lie_cuda_status_collector_close(lie_cuda_status_collector **,lie_error *);
 #ifdef __cplusplus
 }
 #endif

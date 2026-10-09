@@ -3,8 +3,10 @@
 
 ModelOpt step ABI 2 requires a `lie_cuda_status_collect_args` workspace.
 `lie_cuda_modelopt_faults_capacity` gives an upper descriptor bound before
-binding; allocate that many pinned HOST and DEVICE descriptors plus separate
-DEVICE and pinned HOST U32 results. `lie_cuda_modelopt_faults_prepare` fills
+binding. The shared `lie_cuda_status_collector` owner budgets and allocates
+that many pinned HOST and DEVICE descriptors plus separate DEVICE and pinned
+HOST U32 results on the existing memory queue. Borrow its view only after the
+previous frontier retires. `lie_cuda_modelopt_faults_prepare` fills
 the pinned list and preflights all spans before staging. Producer status spans
 must be disjoint through completion, including across decoder layers; the
 previous MoE fault used as a PLE upstream guard is listed only once. The step queues the

@@ -13,7 +13,8 @@ completion bridge, reject nonzero diagnostics and poison/drain on partial
 errors. Scratch ABI 4 now budgets and owns distinct PLE/attention fault spans
 for every ordinal, and the serial binder borrows them directly, so a later
 layer cannot overwrite an earlier diagnostic. The collector's pinned/device
-descriptor workspace and completion bridge remain outer-owned. Strict C17
+descriptor workspace now has a generic C17 owner on the shared memory queue;
+the outer model still creates it and owns the completion bridge. Strict C17
 syntax passed locally; CUDA/model execution is deferred.
 The same budgeted scratch now supplies prompt GDN's full-row intermediate
 arrays, removing another external buffer hook from the serial binding path.
