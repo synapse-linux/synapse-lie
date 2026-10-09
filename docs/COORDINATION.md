@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Qwen3.6 has repeated its exact NON USE for GLM r3, including all eight
+commands and final notices. It is the same owner, so the peer count remains
+3/4. The repeated declaration is recorded without inventing a fourth peer
+or a sender thread ID. No GLM stage or admission has begun.
+
 The isolated Qwen3.6 quantization process has now declared exact NON USE for
 the same r3 plan and full closure scope. Its message did not include a thread
 ID, so the record keys it by owner role rather than guessing the sender ID.
