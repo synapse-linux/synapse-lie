@@ -9,6 +9,10 @@ HTTP. The existing AMD/Gufo build retains its existing CLI and report schema.
 The current CUDA benchmark selects the patched MLX collective `MultiDecoder`
 route by default. The eager-flow description below records the earlier client;
 select it explicitly with `--gdn-flow eager` when reproducing that scope.
+The actual five-slot C1 route now has one matched 8K/256 original/native
+diagnostic: 692 raw State/logit/pending fields and 256 IDs are byte-exact.
+The observer copies GPU values, so these timings are excluded from performance
+comparisons. [Exact receipt](benchmarks/2026-10-09/mlx-c1-collective-state-logits-r1.json).
 
 This is an experimental AR driver. Synthetic C1/C2 GPU execution and native
 CPU ownership/parser tests are qualified. The [first original-model AR smoke](benchmarks/2026-10-03/dgx-original-ar/verification.json)

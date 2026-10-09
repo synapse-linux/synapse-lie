@@ -38,16 +38,16 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   retains its own dispatch. The focused option test passes in regular and
   ASan/UBSan HOST builds (leak detection disabled under ptrace). This closes
   the default source route, not a model or performance gate.
-- [ ] Qualify the **actual patched recipe's C1 AR executor**. Its
-  `PathEngine` constructs `FlashNextEngine(..., streams=5)`; upstream selects
+- [x] Qualify the **actual patched recipe's C1 AR executor at physical
+  8K/256**. Its `PathEngine` constructs `FlashNextEngine(..., streams=5)`;
+  upstream selects
   `MultiDecoder`/`Scheduler` whenever `streams>1`, including one active request
   with `draft=False`. The matched-output native controls used
   `--gdn-flow serial`, which explicitly skips the collective scheduler and
   pending-tree Scratch. Upstream `multi.round` instead builds GDN tables,
   retains accepted rows between rounds and commits decode with
-  `states=False`. The existing equal output IDs therefore do not close this
-  whole-path source gate. Compare the now-default native collective C1 path
-  against the original five-stream path before claiming 1:1. The collective
+  `states=False`. The older serial-control output equality did not close this
+  source gate. The collective
   bench source now selects native GPU cold loading,
   deferred PLE startup and five-slot capacity admission. Its current client
   also retains one `make_room` decision across prompt-only fill passes and the
@@ -55,10 +55,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   slot limit (five for C1) from the single request held after a below-limit
   `NoRoom`: only the
   queued foreground request makes `_fill` yield after the current pass.
-  The latest caller correction has only regular and sanitizer HOST object
-  builds; earlier CPU-owner checks predate it. No current collective model
-  comparison is available.
-  [Source-bound diagnostic](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json).
+  The new current-source original/native run uses that five-slot executor on
+  both sides, SSD PLE, KV8, chunk2048 and the same prepared IDs/sampling.
+  All 256 generated IDs and 692 raw State/logit/pending fields match byte for
+  byte. This closes the C1 executor choice and the observed numerical case,
+  not all contexts, source branches or performance.
+  [Prior routing diagnostic](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json),
+  [current paired receipt](benchmarks/2026-10-09/mlx-c1-collective-state-logits-r1.json).
 - [x] Add a source-level C1 collective comparison observer for both sides of
   that gate. The new original capture explicitly constructs five slots and
   rejects a serial fallback; the native capture observes the collective
@@ -68,17 +71,22 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   BF16 logit rows, and the final kept GDN K/V/gate/beta row for each of 36
   linear layers. That pending row is separate from recurrent State until the
   next round. The planned paired field set has 692 files. Python parsing and
-  CLI help, plus strict C17 syntax against the HOST CUDA declarations pass.
-  Neither observer has been linked or run on the GPU, so this checks the
-  capture source, not numerical equality or recipe acceptance.
+  CLI help, plus strict C17 syntax against the HOST CUDA declarations pass;
+  the paired GPU execution is recorded in the next item.
   [Original capture](../tools/tensorfold-v061/capture-original-collective-state-logits.py),
   [native capture](../tests/cuda_collective_state_logits_capture.c).
-- [ ] Link the current native collective observer and run the original and
+- [x] Link the current native collective observer and run the original and
   native C1 arms on the same physical IDs, model revision, SSD PLE, KV8,
   chunk2048, 262144-token capacity and sampling options under a fresh `.158`
-  lease. Record the exact build/source identities, GPU faults, exits, all 692
-  field hashes and the first differing byte or value; only then resolve any
-  divergence and repeat the bounded comparison.
+  lease. The isolated current build/configure, C observer compile/link and
+  both model arms exit 0. The collector records all 692 paired field hashes;
+  none has a differing byte. The output IDs agree, no numerical fault or
+  thermal violation was observed, and an independent postflight confirms
+  no live process among 362 recorded own identities, three containers
+  removed, lease/GPU free, reference stopped and model/source/binary
+  identities unchanged.
+  Instrumentation makes the reported times unusable for performance.
+  [Evidence receipt](benchmarks/2026-10-09/mlx-c1-collective-state-logits-r1.json).
 - [x] Original source, default recipe patch, model identity and provenance are
   pinned. [Reference and actual original runs](TENSORFOLD-V061.md).
 - [x] The native C17 core owns weight/State/resource lifetimes, reactive
@@ -610,7 +618,10 @@ The marks below distinguish implemented source from an accepted 1:1 result:
 - [ ] Compare current-build intermediate State/logits and GPU faults on identical
   original/native prepared IDs and options. Current 8192/65536 full output IDs
   agree; the earlier scoped 131072 intermediate comparison applies only to its
-  recorded source/input case. The new
+  recorded source/input case. The actual five-stream C1 8K/256 comparison now
+  passes all 692 raw fields and 256 output IDs with no observed numerical
+  fault. Broader inputs/long contexts, fault injection and the distinct serial
+  component comparison remain open. The
   [current serial observer](../tests/cuda_current_state_logits_capture.c)
   follows the C17 serial commit/GDN/sampler entries; the
   [original partner](../tools/tensorfold-v061/capture-original-current-state-logits.py)
@@ -618,10 +629,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   component control, not the recipe's five-stream reference. Before that
   correction the new observer built and captured all 620 native fields at
   8K/256; the original arm exposed the mismatched five-stream path and no
-  values were compared. No run of the corrected partner has occurred. A
-  separate five-stream/collective observer is required for whole-path 1:1.
+  values were compared. No run of the corrected serial partner has occurred.
+  The new five-stream/collective observer covers the actual recipe for this
+  one bounded case, not every source branch or context.
   The historical 128K observer remains unchanged.
-  [Failed diagnostic receipt](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json).
+  [Prior failed diagnostic](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json),
+  [current collective result](benchmarks/2026-10-09/mlx-c1-collective-state-logits-r1.json).
 - [ ] After source and numerical gates, compare repeatable prefill and decode
   at physically occupied 8K, 16K, 32K, 64K, 128K and near-256K, plus
   applicable concurrency. The one-shot 131072/260095 runs above establish
@@ -631,10 +644,10 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   requires separate model-capacity evidence.
 
 No completion percentage can be inferred from source-file counts. The core
-MLX AR path exists, but the five-stream original and native serial executor
-are different selected algorithms even at C1. Whole-path algorithmic,
-intermediate numerical and repeatable matched performance acceptance remain
-open. ModelOpt work below is a separate
+MLX AR path exists, and its actual five-stream C1 8K/256 State, logits,
+pending GDN row and output IDs now match the patched original. Whole-path
+source correspondence, broader numerical/fault cases and repeatable matched
+performance acceptance remain open. ModelOpt work below is a separate
 optional model-family extension; no installed ModelOpt checkpoint is identified
 on `.158`, so it does not replace or qualify the confirmed MLX baseline.
 

@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX five-stream C1 numerical witness — 2026-10-09
+
+The first current-source comparison of the recipe's actual five-stream
+`MultiDecoder` against LIE's five-slot collective C1 executor passes on one
+physical 8192-token prompt with 256 outputs. Both use SSD PLE, KV8,
+chunk2048, context262144, depth0 and the same sampling options. Build and
+observer link, native and original arms exit 0; all 692 paired raw fields are
+byte-exact: 146 prompt State fields, 146 decode State fields, 144 pending GDN
+fields and 256 BF16 logit rows. All 256 sampled IDs agree. Twenty-six remote
+receipt files were collected with transport hashes checked. The independent
+postflight finds no live process among 362 recorded own identities, all three
+owned containers removed, GPU and lease free, reference stopped, and model,
+1070 compiled source files and both binaries unchanged. Telemetry reports no
+violation. [Exact receipt](benchmarks/2026-10-09/mlx-c1-collective-state-logits-r1.json).
+The observers synchronize and copy GPU state; their times cannot be used as
+prefill/decode performance evidence. Other inputs, long contexts, unobserved
+branches and the full source/throughput gates remain open.
+
 ## Five-stream C1 diagnostic launcher — 2026-10-09
 
 The C1 observer now discovers the actually admitted native slot and its GDN
