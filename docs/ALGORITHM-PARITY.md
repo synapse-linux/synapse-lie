@@ -59,6 +59,24 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   builds; earlier CPU-owner checks predate it. No current collective model
   comparison is available.
   [Source-bound diagnostic](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json).
+- [x] Add a source-level C1 collective comparison observer for both sides of
+  that gate. The new original capture explicitly constructs five slots and
+  rejects a serial fallback; the native capture observes the collective
+  owner. Both capture the prompt and decode visible State, all 256 selected
+  BF16 logit rows, and the final kept GDN K/V/gate/beta row for each of 36
+  linear layers. That pending row is separate from recurrent State until the
+  next round. The planned paired field set has 692 files. Python parsing and
+  CLI help, plus strict C17 syntax against the HOST CUDA declarations pass.
+  Neither observer has been linked or run on the GPU, so this checks the
+  capture source, not numerical equality or recipe acceptance.
+  [Original capture](../tools/tensorfold-v061/capture-original-collective-state-logits.py),
+  [native capture](../tests/cuda_collective_state_logits_capture.c).
+- [ ] Link the current native collective observer and run the original and
+  native C1 arms on the same physical IDs, model revision, SSD PLE, KV8,
+  chunk2048, 262144-token capacity and sampling options under a fresh `.158`
+  lease. Record the exact build/source identities, GPU faults, exits, all 692
+  field hashes and the first differing byte or value; only then resolve any
+  divergence and repeat the bounded comparison.
 - [x] Original source, default recipe patch, model identity and provenance are
   pinned. [Reference and actual original runs](TENSORFOLD-V061.md).
 - [x] The native C17 core owns weight/State/resource lifetimes, reactive

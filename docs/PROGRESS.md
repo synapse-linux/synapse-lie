@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Actual five-stream C1 comparison instrumentation — 2026-10-09
+
+The original patched MLX observer now selects `MultiDecoder` with five slots
+and one live AR request; the corresponding C17 observer attaches to the native
+collective benchmark. Both prepare raw prompt/decode State, all 256 BF16 logit
+rows and the final GDN kept row's K/V/gate/beta operands at every linear
+layer. The pending row is required because collective decode defers its fold
+until the next round. The planned paired set is 692 fields. Python source and
+CLI parsing, plus strict C17 HOST CUDA-declaration syntax pass. The observer
+has not been linked into a current CUDA binary or run against the model; the
+roadmap records that numerical acceptance separately.
+
 ## Empty collective round admission — 2026-10-09
 
 The patched `MultiDecoder.round` can return without a runnable window while an
