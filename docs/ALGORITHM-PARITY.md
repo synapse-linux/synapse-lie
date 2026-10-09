@@ -95,6 +95,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   vectors, as in the retained original PTX. The public four-byte norm fallback
   remains. Current CUDA compilation, values, faults and speed remain open.
   [Source receipt](benchmarks/2026-10-09/ple-conv-vector-bf16-source-r1.json).
+- [x] A read-only current/native versus retained-original SASS check finds two
+  packed BF16 residual additions in both selected convolution kernels. The
+  native convolution function is unchanged by the later gate-only edit.
+  Static FFMA/load/branch counts differ, including native guard and alignment
+  paths; this does not close dynamic instruction or numerical acceptance.
+  [Generated-code receipt](benchmarks/2026-10-09/mlx-ple-conv-generated-r1.json).
 - [x] Selected attention preparation's four-square local reduction now matches
   the original cached SM121 cubin's x1 FMUL followed by x0/x2/x3 FFMAs;
   native previously split the final x3 multiply/add. The same specialization's

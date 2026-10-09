@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected PLE convolution generated-code boundary — 2026-10-09
+
+Read-only disassembly of the hash-matched original cubin and current native
+object finds two packed BF16 residual additions in each selected convolution.
+The native convolution SASS is byte-identical to its predecessor before the
+gate-only correction. Static FFMA, load and branch counts differ substantially,
+but include native guard/alignment paths and cannot identify the executed path
+or prove a numerical discrepancy. Intermediate values and dynamic instruction
+cost remain open; no model or GPU kernel ran in this inspection.
+[Generated-code receipt](benchmarks/2026-10-09/mlx-ple-conv-generated-r1.json).
+
 ## PLE gate FP32 dot reduction order — 2026-10-09
 
 The selected PLE gate now adds its four rounded BF16 products in the retained
