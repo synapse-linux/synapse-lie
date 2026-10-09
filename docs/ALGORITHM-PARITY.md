@@ -62,6 +62,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   performance acceptance. The latest HC source compiles and links, without
   model execution.
   [Source receipt](benchmarks/2026-10-09/hc-selected-async-source.json).
+- [x] Selected HC up/mix now requests the original five GPI2 outer pairs
+  expanded per stream. The retained original C1 cubin has 80 static BF16
+  HMMAs, while the preceding native shared cubin had 16 inside a five-trip
+  loop forced by `#pragma unroll 1`. Down already has eight static HMMAs on
+  both sides and is unchanged. This is source scheduling correspondence;
+  current compilation, exact outputs and speed remain open.
+  [Cubin/source receipt](benchmarks/2026-10-09/hc-upmix-unroll-source.json).
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,
@@ -81,6 +88,8 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   it. The new binary lists only the selected shared HC instantiations; its
   build label remains stale because the configured tree was reused.
   [Build receipt](benchmarks/2026-10-09/hc-async-build.json).
+- [ ] Compile and inspect the subsequent HC up/mix unroll correction; the
+  `da3d64ee` executable predates it.
 - [ ] Run focused CTest plus ASan/UBSan for changed lifetime, parser and metrics
   boundaries after functional source closure. Old binaries and individual
   kernel results cannot qualify current source.

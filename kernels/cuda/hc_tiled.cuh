@@ -259,7 +259,9 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
         #pragma unroll
         for(unsigned position=0;position<Ring::ENTRIES;++position)prefetch(position);
         float acc[4]={};
-        #pragma unroll (SINGLE_ROW ? KG/GPI : 1)
+        // Original SM121 up/mix cubin expands all five GPI2 pairs per stream.
+        // The earlier shared path forced a five-trip device loop instead.
+        #pragma unroll (KG/GPI)
         for(unsigned i=0;i<KG/GPI;++i) {
             #pragma unroll
             for(unsigned jg=0;jg<GPI;++jg) {

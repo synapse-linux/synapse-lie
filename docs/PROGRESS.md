@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX HC up/mix outer-pair expansion — 2026-10-09
+
+Read-only SM121 cubin disassembly of the retained original C1 `_qmm_upmix`
+shows all four streams and five GPI2 pairs expanded: 80 static BF16 HMMA
+instructions. The compiled LIE shared-path up/mix has 16 HMMA instructions
+inside a five-trip loop because its outer loop explicitly forced unroll1.
+Both down cubins have eight static HMMA instructions in their loop. The native
+up/mix source now requests all five outer pairs unrolled, preserving the
+increasing group and stream arithmetic while restoring the original scheduling
+shape. This is a source correction; its new generated code, register footprint,
+numerical equality and performance still need verification. No model or
+benchmark ran. [Cubin/source receipt](benchmarks/2026-10-09/hc-upmix-unroll-source.json).
+
 ## One-row HC async source built on dedicated `.158` — 2026-10-09
 
 The corrected checkpoint `da3d64ee` synchronized nine changed tracked files

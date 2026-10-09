@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # HC paired raw-input prefetch
 
+The later [up/mix source correction](benchmarks/2026-10-09/hc-upmix-unroll-source.json)
+requests all five outer GPI2 pairs expanded per stream. Retained original
+SM121 C1 cubin has 80 static HMMAs; the preceding native shared kernel had
+16 in a five-trip loop. This changes the selected compiled scheduling target,
+without changing group order or arithmetic. New compiler resources, numerical
+equality and speed have not yet been measured.
+
 The later one-row dispatch correction also selects this paired asynchronous
 shared-memory body for rows=1 down and up/mix. Its former register-transport
 specialization remains in source but is no longer called by the tiled launch
