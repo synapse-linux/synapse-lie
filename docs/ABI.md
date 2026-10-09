@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_step_submit` borrows a cold-bound single-PLE pipeline,
+ready row result, accepted token window, complete serial binding resources,
+caller-owned layer array and commit State. It checks staging readiness without
+a blocking wait and returns `ready=0` without new submission if the pinned
+HOST copy is still active. On success it returns `ready=1` and a borrowed
+compute descriptor; neither means GPU completion or validated output.
+The outer owner retains every loan and poisons/drains after a partial error.
+[Scope](ALGORITHM-PARITY.md#modelopt-single-window-source-submission--2026-10-09).
+
 `lie_cuda_modelopt_serial_commit_*` borrows one already-enqueued ModelOpt
 compute descriptor, its matching State/buffer views, mutable HOST State
 bank/history/position fields and a prepared window-shift launch. Validate

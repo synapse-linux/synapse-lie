@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt serial text source now has one C17 submission entry joining
+ordered bind, nonblocking token/PLE staging, GPU compute and the accepted
+State commit on the same queue. It borrows an already-ready mapped PLE result
+and an admitted State/buffer window; success means queued work only. The
+remaining outer owner must allocate and retain those resources, drive table
+futures, inspect device faults and expose completed output to clients.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-single-window-source-submission--2026-10-09).
+
 ModelOpt now has C17 source for the original one-segment serial
 `forward.py::commit` order. Decode can replay a shorter accepted GDN prefix,
 flip each recurrent bank and shift the convolution windows; both modes shift

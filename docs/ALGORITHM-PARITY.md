@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt single-window source submission — 2026-10-09
+
+`lie_cuda_modelopt_step_submit` now joins the existing ModelOpt TP1 source
+for one admitted serial text window. It binds the ordered decoder without
+GPU work, checks the previous pinned staging event without waiting, copies
+the token IDs and the cold-bound ready PLE result, records the staging event,
+submits the complete CUDA numerical chain, then queues the known accepted
+State commit. It returns a borrowed compute descriptor for later fault and
+output retirement. Only the published single-PLE shape is admitted; the
+table binding must be the same ordinal owned by the mapped pipeline.
+
+This submission entry does not create State/buffer/scratch/cold owners, start
+reactive table gathers, decide speculative acceptance, inspect completed
+device statuses or serve OpenAI requests. The accepted prefix must be known
+before submission. `ready=0` means the previous pinned copy is still in
+flight and no new work was submitted. Any later failure may leave partial
+GPU work; the enclosing owner must poison and drain. Strict C17 syntax
+passed; CUDA compilation and original-weight parity are still deferred.
+
 ## ModelOpt serial accepted-prefix commit source — 2026-10-09
 
 `lie_cuda_modelopt_serial_commit_enqueue` follows the pinned Python

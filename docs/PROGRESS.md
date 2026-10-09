@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt single-window source submission — 2026-10-09
+
+A new C17 entry now connects ModelOpt ordered binding, nonblocking token and
+ready mapped-PLE staging, complete GPU compute and a known accepted-prefix
+commit on one queue. It returns a borrowed compute descriptor after submission.
+The outer model owner, reactive table-future admission, GPU fault retirement,
+speculative acceptance and client routing remain open. Strict local C17
+syntax passes; no CUDA build, original-weight model test or benchmark ran.
+
 ## ModelOpt serial accepted-prefix commit source — 2026-10-09
 
 The C17 commit source now queues decode GDN replay for a short accepted
