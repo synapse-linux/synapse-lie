@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The additive `lie_cuda_nvfp4_qmmf_*` C ABI borrows BF16 input, packed GPU
+weights/scales, output, optional F32 split-K partials and a creator-owned CUDA
+stream. Its version-1 plan selects the pinned shape-only split-K and SM90
+cluster policy; unsupported geometry or overlapping outputs fail before any
+launch. `lie_cuda_nvfp4_stage_fp8_*` exposes the separate FP4-to-FP8 prompt
+weight stage. These are uncalled numerical primitives until ModelOpt forward
+composition is connected. [Source scope](ALGORITHM-PARITY.md#nvfp4fp8-lane-matmul-source--2026-10-09).
+
 The additive `lie_qwen_ple_weights_table_kind` getter identifies stored
 affine4, BF16, FP8 or NVFP4 table rows. `table_bits=16` continues to mean
 **BF16 staged GPU input**, including rows converted from FP8/NVFP4 on host.

@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## NVFP4/FP8 lane matmul source — 2026-10-09
+
+The complete numerical `qmmf.cu` lane kernel and `stage_fp4_kernel` from the
+pinned TensorFold v0.6.1 source are now in LIE's CUDA target without Torch or
+ATen dependencies. A C17 C-ABI contract validates the original fragment
+weights, scale planes, BF16 input, shape-only split-K, SM90 cluster versus
+ordered F32 partial reduction, output precision and stream loans. The host
+launcher preserves the source kernel specializations and 4-stage pipeline;
+the numerical kernel bodies match the pinned source byte-for-byte in a local
+source comparison. This is an uncalled primitive: original prompt GEMM,
+grouped NVFP4 MoE forward, mixed-face `Concat` and outer ModelOpt model
+dispatch still remain. No SSH/GPU build or benchmark occurred.
+[Parity scope](ALGORITHM-PARITY.md#nvfp4fp8-lane-matmul-source--2026-10-09).
+
 ## ModelOpt mixed shared face source — 2026-10-09
 
 The pinned CUDA preparation owner now consumes the binder's consecutive

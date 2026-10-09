@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The pinned TensorFold NVFP4/FP8 lane matmul kernel is now present as a
+Torch-free CUDA source behind a checked C ABI. The numerical kernel and FP4-to-
+FP8 staging body match the original source byte-for-byte; the C17 contract
+selects the original shape-based split-K and cluster/reduction route. This is
+GPU numerical source, not yet model forward or CUDA-built evidence.
+[Scope](docs/ALGORITHM-PARITY.md#nvfp4fp8-lane-matmul-source--2026-10-09).
+
 The ModelOpt shared `face` source now preserves mixed block-FP8/BF16 runs as
 ordered per-format GPU weights. It also accepts pure MXFP8, block-FP8 and
 plain faces through one source contract; the eventual `Concat` forward still
