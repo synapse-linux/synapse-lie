@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM lossless import evidence reconciled — 2026-10-09 UTC
+
+The earlier IQ2 compact-prefetch and packed-PV documents stopped at their
+source-only phase. Their later grouped binary passed the `.155` original-model
+16K 129-frontier F32 comparison and measured 269.832→272.096 prefill tokens/s
+in one same-window `.157` C1 sample (+0.839% for both imports together).
+The next arm changed only `latent_pv` and reached 284.971 tokens/s, +4.732%
+versus the grouped arm. The `.157` run has no per-kernel trace, so neither
+individual import's rate is known. Preserve the completed gate; the next
+high-context diagnostic should time experts, PV and index/refinement on the
+same real input before another register-only IQ2 variant.
+[Exact reconciliation](../evidence/glm53-lossless-import-outcome-reconciliation-r1.json).
+
 ## GLM long-context bench capacity gate — 2026-10-09 UTC
 
 The shared core accepts capacity only through 266,240; the direct GLM

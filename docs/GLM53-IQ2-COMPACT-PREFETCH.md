@@ -54,13 +54,22 @@ One initial CMake configuration failed before compilation because the
 required GPU-scopes option was omitted; its exit 1 and log are preserved.
 The corrected configure and isolated routed-target build exit 0/0. No GPU
 kernel, numerical fixture, original model or integration test has run for
-this candidate. The import is intentionally kept separate from the prior
-index-WMMA option, whose 16K result is already recorded. When source import
-work is complete, run one grouped integration window: existing routed
-numerical fixture, full-F32 original-weight witness, then canonical paired
-16K PP/TG on the exact frozen physical IDs. Wider-context quality remains a
-separate gate before any default enablement.
+this candidate **at this source-only stage**. The later grouped final gate did
+run the composed `lossless-imports` binary, which contains this IQ2 import and
+the packed sparse-PV probability stores. On `.155`, all 129 original-model
+F32 frontiers and 128 generated IDs matched the saved index control byte for
+byte. One ordered same-window `.157` C1 16K sample measured 269.832→272.096
+prefill tokens/s (+0.839%) for the **combined** imports, with 11.896→11.902
+decode tokens/s. The frozen device-code audit confirms changes in both routed
+experts and sparse PV, and there is no per-kernel trace for this `.157` run.
+Consequently the sample cannot assign the 0.505-second prefill reduction to
+IQ2 compaction alone, nor establish repeatability or long-context quality.
+The import remains default OFF. Do not rerun the already completed grouped
+16K gate merely to repeat this source-only validation; the next useful
+measurement is a long-context stage trace and exact-output comparison on
+frozen real physical IDs.
 
 [Source and static receipt](../config/glm53-iq2-compact-prefetch-import.json),
 [generator](../tools/generate-glm53-iq2-half-grid.py),
-[derived table](../src/models/glm53/iq2_half_high.inc).
+[derived table](../src/models/glm53/iq2_half_high.inc),
+[grouped-result reconciliation](../evidence/glm53-lossless-import-outcome-reconciliation-r1.json).

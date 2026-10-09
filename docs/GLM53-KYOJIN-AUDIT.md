@@ -25,7 +25,7 @@ original-format decoder. This distinction governs the next trials:
 |---|---|---|
 | Group assignments by expert and reuse a weight tile across rows | Already connected in `qwen_routed.hip.cpp`, with 16-row bucket padding and paired gate/up IQ2 | Can a better task-to-CTA mapping reduce empty slots and short-tile work without a host count readback or worse occupancy? |
 | Choose GEMM work by actual shape | Original-I8 Q8 BK4 candidate compiles without spills; the older screen counted 96 wide K16384/M4096 calls, while the later R2 trace counts 88 calls and 0.979 s | Screen the **routed IQ2/Q2** shape policy before a complete-model wide-Q8 test; keep PREFILL and DECODE choices separate. |
-| Overlap weight fetch/decode with matrix work | Routed IQ2/Q2 already fetch one stage ahead; its per-block codebook, sign and affine decode still run inside the hot K loop | A [compact raw-prefetch import](GLM53-IQ2-COMPACT-PREFETCH.md) moves IQ2 expansion to LDS commit and lowers the active paired BN64 body from 102 to 96 VGPR without spill. It remains default OFF and has no GLM numerical or runtime result. The narrower [scale-reuse candidate](GLM53-IQ2-SCALE-REUSE.md) has a smaller estimated ceiling. |
+| Overlap weight fetch/decode with matrix work | Routed IQ2/Q2 already fetch one stage ahead; its per-block codebook, sign and affine decode still run inside the hot K loop | A [compact raw-prefetch import](GLM53-IQ2-COMPACT-PREFETCH.md) moves IQ2 expansion to LDS commit and lowers the active paired BN64 body from 102 to 96 VGPR without spill. The later grouped lossless-import arm is exact at 16K and measures +0.839% prefill in one `.157` sample, but also changes sparse PV; the IQ2-only contribution is unmeasured. The narrower [scale-reuse candidate](GLM53-IQ2-SCALE-REUSE.md) has a smaller estimated ceiling. |
 | Avoid redundant sparse-value movement | Two-pass QK/PV is connected; PV has 16-byte value loads but scatters eight scalar halves per load into transposed LDS | Test a different value-layout/transpose body only if the gfx1151 code object proves less work without spills; preserve selected-key order and F32 accumulation. |
 | Larger prefill chunks | Kyojin documents a 4096-token big-chunk policy; LIE's C17 batch and routed plan currently cap a chunk at 2048 | Treat 4096 as a separate end-to-end graph/state experiment after the kernel bottlenecks; a planner-only edit would not be valid. |
 
@@ -61,12 +61,15 @@ The strongest measured Kyojin-style candidate remains the default-OFF
 [input-scaled index WMMA scorer](GLM53-INDEX-WMMA-BOUND.md): a fresh matched
 `.157` 16K run measures 258.441→268.623 prefill tokens/s (+3.94%), with all
 129 original-weight F32 frontiers byte-identical. This single pair does not
-prove repeatability or quality at longer contexts. The next source import
-targets the larger routed-IQ2 body using the retained LIE/Qwen compact
-decoder and raw prefetch; its current [offline result](GLM53-IQ2-COMPACT-PREFETCH.md)
-is code-object/resource evidence only. The separate scale-reuse candidate
-remains deferred, and sparse PV still needs a stronger value-transpose
-design. Any later GPU run requires a fresh coordinated admission.
+prove repeatability or quality at longer contexts. The later grouped
+[lossless-import trial](GLM53-IQ2-COMPACT-PREFETCH.md) includes the routed-IQ2
+raw prefetch and packed PV stores. It passed the `.155` full-F32 16K witness
+and measured only a small combined +0.839% prefill in one `.157` sample.
+Head64 PV adds +4.732% versus that arm in the same window. This does not
+isolate IQ2 or prove repeatability; the next high-context diagnostic should
+time routed experts, PV and the growing index stage separately before another
+register-only IQ2 trial. Any later GPU run requires a fresh coordinated
+admission.
 
 A first task-mapping trial caps the resident expert worker grid at 384 and
 lets each CTA consume additional compact tasks at grid stride. It retains

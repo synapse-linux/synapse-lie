@@ -333,7 +333,10 @@ mechanism, such as fewer weight reads per useful expert assignment or an
 occupancy improvement, with the existing exact-output and full-model gates.
 [The compact raw-prefetch import](GLM53-IQ2-COMPACT-PREFETCH.md) lowers the
 active paired BN64 code object's VGPR 102→96 and code bytes 11,292→10,692,
-but has no GPU timing or original-model quality result yet.
+and has now entered a grouped model gate. Its `.155` full-F32 16K witness is
+byte-exact; the combined compact-IQ2 plus packed-PV arm measures only +0.839%
+prefill in one `.157` sample. There is no IQ2-only rate or per-kernel trace,
+so this sample does not validate a large expert-stage gain.
 [Qwen table trial](Q2-IQ2-TABLE-LDS.md),
 [Qwen F16-stage trial](Q2-IQ2-HALFSTAGE.md).
 
