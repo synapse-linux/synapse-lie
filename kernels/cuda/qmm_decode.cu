@@ -224,8 +224,9 @@ __global__ void __launch_bounds__(WM * WN * 32) qmm_kernel(
 }
 
 // The K slices' partial sums added in slice order, then rounded once.
-template <bool F32>
-__global__ void reduce_kernel(const float* __restrict__ part, void* __restrict__ out, long long total, int SK) {
+template <bool F32, bool GUARDED>
+__global__ void reduce_kernel(const float* __restrict__ part, void* __restrict__ out, long long total, int SK, const unsigned *guard) {
+    if constexpr (GUARDED) { if (*guard) return; }
     const long long i = static_cast<long long>(blockIdx.x) * blockDim.x + threadIdx.x;
     if (i >= total) return;
     float acc = part[i];
@@ -235,7 +236,7 @@ __global__ void reduce_kernel(const float* __restrict__ part, void* __restrict__
 }
 
 template <int BM, bool F32, bool CLUSTER, bool GUARDED=false>
-lie_status launch(const lie_cuda_qmm_args& a, const lie_cuda_qmm_sizes& s,lie_error *e,bool partials=false,const unsigned *guard=nullptr) {
+lie_status launch(const lie_cuda_qmm_args& a, const lie_cuda_qmm_sizes& s,lie_error *e,bool partials=false,const unsigned *guard=nullptr,bool buffered=false) {
     using T = LaneTile<32, BM, 64, 1, 4, 4>;
     auto kernel = qmm_kernel<32, BM, 64, 1, 4, 4, F32, CLUSTER, false, GUARDED>;
     lie_status result=lie_qmm_configure(a,reinterpret_cast<const void *>(kernel),T::SMEM,e);
@@ -257,17 +258,29 @@ lie_status launch(const lie_cuda_qmm_args& a, const lie_cuda_qmm_sizes& s,lie_er
     return lie_qmm_cuda_result(cudaLaunchKernelEx(&config,kernel,
         static_cast<const __nv_bfloat16*>(a.x.data),static_cast<const float*>(a.sums.data),
         static_cast<const uint32_t*>(a.words.data),static_cast<const __nv_bfloat16*>(a.scales.data),
-        static_cast<const __nv_bfloat16*>(a.biases.data),a.output.data,partials?static_cast<float*>(a.output.data):nullptr,
+        static_cast<const __nv_bfloat16*>(a.biases.data),a.output.data,
+        partials?static_cast<float*>(a.output.data):buffered?static_cast<float*>(a.partials.data):nullptr,
         M,N,K,SK,static_cast<int>(s.padded_n),static_cast<int>(a.input_stride),group,guard),e);
 }
 template <bool F32, bool CLUSTER, bool GUARDED=false>
-lie_status dispatch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,lie_error *e,const unsigned *guard=nullptr) {
-    if (s.row_tile==16) return launch<16,F32,CLUSTER,GUARDED>(a,s,e,false,guard);
-    if (s.row_tile==32) return launch<32,F32,CLUSTER,GUARDED>(a,s,e,false,guard);
-    return launch<64,F32,CLUSTER,GUARDED>(a,s,e,false,guard);
+lie_status dispatch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,lie_error *e,const unsigned *guard=nullptr,bool buffered=false) {
+    if (s.row_tile==16) return launch<16,F32,CLUSTER,GUARDED>(a,s,e,false,guard,buffered);
+    if (s.row_tile==32) return launch<32,F32,CLUSTER,GUARDED>(a,s,e,false,guard,buffered);
+    return launch<64,F32,CLUSTER,GUARDED>(a,s,e,false,guard,buffered);
+}
+template <bool F32, bool GUARDED>
+lie_status buffered_decode(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard,lie_error *e) {
+    lie_status st=dispatch<F32,false,GUARDED>(a,s,e,guard,true);
+    if (st!=LIE_OK) return st;
+    const long long total=static_cast<long long>(a.m)*a.n;
+    const int blocks=static_cast<int>((total+255)/256);
+    reduce_kernel<F32,GUARDED><<<blocks,256,0,static_cast<cudaStream_t>(a.stream)>>>(
+        static_cast<const float*>(a.partials.data),a.output.data,total,s.split_k,guard);
+    return lie_qmm_cuda_result(cudaGetLastError(),e);
 }
 } // namespace
 lie_status lie_qmm_decode_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,lie_error *e) {
+    if (s.split_k>8) return a.output_f32?buffered_decode<true,false>(a,s,nullptr,e):buffered_decode<false,false>(a,s,nullptr,e);
     if (a.output_f32) return s.split_k>1?dispatch<true,true>(a,s,e):dispatch<true,false>(a,s,e);
     return s.split_k>1?dispatch<false,true>(a,s,e):dispatch<false,false>(a,s,e);
 }
@@ -278,6 +291,7 @@ lie_status lie_qmm_partials_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm
 }
 
 lie_status lie_qmm_decode_guarded_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard,lie_error *e) {
+    if (s.split_k>8) return a.output_f32?buffered_decode<true,true>(a,s,guard,e):buffered_decode<false,true>(a,s,guard,e);
     if (a.output_f32) return s.split_k>1?dispatch<true,true,true>(a,s,e,guard):dispatch<true,false,true>(a,s,e,guard);
     return s.split_k>1?dispatch<false,true,true>(a,s,e,guard):dispatch<false,false,true>(a,s,e,guard);
 }

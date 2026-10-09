@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **22 checked, 21 open**. Two checks expose previously
+Current checklist: **23 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,11 +12,11 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update: selected affine4/group32 QMM packing coordinates and
-projection dispatch are now checked **at source level** against the pinned
-Python shape policy. Its input-sum/reduction values on the current build and
-the original 16/32-slice ordinary fallback for future shapes remain open.
-The preceding HC prefill source check is recorded in `64622a2d`.
+Latest checkbox update: the ordinary QMM 16/32-slice fallback now follows the
+pinned family shape policy and original buffered ordered reduction **at source
+level**. Its CUDA code and C buffer contract are not yet built or numerically
+qualified. The preceding selected packing/dispatch source check is recorded
+in `3f716757`.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -122,13 +122,21 @@ and the text frontend on their separate tracks.
   selected decode/prefill kernel numerical bodies and fragment helpers match
   the pinned source apart from the LIE guard. This marks source routing and
   packing coordinates, not installed packed bytes or current-build values.
+- [x] Restore the pinned ordinary group32 QMM 16/32-slice fallback at source
+  level for future shapes. Family `qmm.py::split_k` selects up to 32 with
+  target160. For split counts above8, original `qmm.cu` writes each F32 slice
+  to `[split_k,m,n]` and its 256-thread reduction adds slices in index order
+  before one BF16 conversion (or stores F32). Native C17 planning now loans
+  that partial extent; decode enqueues the retained non-cluster numerical
+  body and ordered reduction, including immutable upstream guard handling.
+  HC's explicit 32-slice consumer and selected <=8-slice dispatch retain
+  their prior routes. This is unbuilt/unrun source parity, not a numerical
+  acceptance claim.
 - [ ] Qualify QMM input group sums, K-slice reductions and projection values
   over additional selected prompt/decode rows on the current model build.
   Native warp group sums replace a Triton producer; the C1 witnesses do not
-  prove every input. Ordinary `cuda_qmm_contract.c` is bounded to 8 cluster
-  slices, while the Python shape fallback can select 16/32 for other shapes;
-  that general algorithmic branch remains to be implemented, without changing
-  the selected model's existing 32-slice HC partial path.
+  prove every input. The newly restored ordinary 16/32-slice branch also needs
+  its current-build numerical and buffer-lifetime qualification.
 - [x] Match selected router, top-k, grouped expert dispatch and MoE pending
   handoff at source level, including one mixed prompt/decode expert launch.
   Pinned `moe.router` uses BF16 rows and ordered K tiles to produce FP32

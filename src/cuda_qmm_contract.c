@@ -17,12 +17,11 @@ lie_status lie_cuda_qmm_plan(const lie_cuda_qmm_args *a, lie_cuda_qmm_sizes *out
         (!a->mode && (a->tile || a->m>65535)))
         return invalid(e,"Invalid CUDA affine32 ABI, dimensions, stride or mode");
     uint32_t npad=((a->n+127)/128)*128, groups=a->k/32, sk=1, columns=(a->n+63)/64;
-    /* Reference target160 fixes the PLE key/value reduction order (1/4).
-     * Ordinary decode uses hardware clusters of at most8 blocks. HC down
-     * projections request their reference32 slices through the explicit
-     * partial API instead. The output projection has a reference shape
-     * override: the generic target160 heuristic would incorrectly choose4. */
-    while (sk<8 && (uint64_t)columns*sk<160 && groups%(2*sk)==0 && groups/(2*sk)>=8) sk*=2;
+    /* Family qmm.py target160/sk32. Cluster shapes use at most8 blocks;
+     * larger ordinary shapes borrow a partial buffer and reduce in order.
+     * HC down instead consumes its explicit32 slices in the fused writeback.
+     * The output projection overrides the generic target160 choice of4. */
+    while (sk<32 && (uint64_t)columns*sk<160 && groups%(2*sk)==0 && groups/(2*sk)>=8) sk*=2;
     if (a->n==2560 && a->k==6144) sk=8;
     uint32_t tile=a->m<=16?16:a->m<=32?32:64;
     if ((uint64_t)((a->m+tile-1)/tile)*columns>INT_MAX)
@@ -30,7 +29,8 @@ lie_status lie_cuda_qmm_plan(const lie_cuda_qmm_args *a, lie_cuda_qmm_sizes *out
     *out=(lie_cuda_qmm_sizes){npad,a->mode?1:sk,tile,
         ((uint64_t)(a->m-1)*a->input_stride+a->k)*2,
         (uint64_t)npad*(a->k/2),(uint64_t)npad*groups*2,
-        a->mode?0:(uint64_t)a->m*groups*4,(uint64_t)a->m*a->n*(a->output_f32?4:2)};
+        a->mode?0:(uint64_t)a->m*groups*4,(uint64_t)a->m*a->n*(a->output_f32?4:2),
+        a->mode || sk<=8?0:(uint64_t)a->m*a->n*sk*4};
     return LIE_OK;
 }
 static int span(lie_cuda_span s, uint64_t size, unsigned alignment) {
@@ -45,17 +45,23 @@ static lie_status validate_spans(const lie_cuda_qmm_args *a,const lie_cuda_qmm_s
     if (!a->stream || !span(a->x,out->input_bytes,16) || !span(a->words,out->words_bytes,16) ||
         !span(a->scales,out->parameter_bytes,16) || !span(a->biases,out->parameter_bytes,16) ||
         !span(a->output,out->output_bytes,a->output_f32?4:2) ||
+        (out->partials_bytes && !span(a->partials,out->partials_bytes,4)) ||
         (out->sums_bytes && !span(a->sums,out->sums_bytes,4)))
         return invalid(e,"Invalid CUDA affine32 buffer capacity, alignment or stream");
     lie_cuda_span inputs[]={a->x,a->words,a->scales,a->biases};
     uint64_t lengths[]={out->input_bytes,out->words_bytes,out->parameter_bytes,out->parameter_bytes};
     for (unsigned i=0;i<4;++i) {
         if (overlap(a->output,out->output_bytes,inputs[i],lengths[i]) ||
-            (out->sums_bytes && overlap(a->sums,out->sums_bytes,inputs[i],lengths[i])))
+            (out->sums_bytes && overlap(a->sums,out->sums_bytes,inputs[i],lengths[i])) ||
+            (out->partials_bytes && overlap(a->partials,out->partials_bytes,inputs[i],lengths[i])))
             return invalid(e,"CUDA affine32 outputs overlap inputs");
     }
     if (out->sums_bytes && overlap(a->sums,out->sums_bytes,a->output,out->output_bytes))
         return invalid(e,"CUDA affine32 scratch overlaps output");
+    if (out->partials_bytes &&
+        (overlap(a->partials,out->partials_bytes,a->output,out->output_bytes) ||
+         overlap(a->partials,out->partials_bytes,a->sums,out->sums_bytes)))
+        return invalid(e,"CUDA affine32 partials overlap output or sums");
     return LIE_OK;
 }
 lie_status lie_cuda_qmm_validate(const lie_cuda_qmm_args *a,lie_cuda_qmm_sizes *out,lie_error *e) {
@@ -63,9 +69,9 @@ lie_status lie_cuda_qmm_validate(const lie_cuda_qmm_args *a,lie_cuda_qmm_sizes *
 }
 static lie_status guard_spans(const lie_cuda_qmm_args *a,const lie_cuda_qmm_sizes *s,lie_cuda_span guard,lie_error *e) {
     if (!span(guard,4,4)) return invalid(e,"Invalid CUDA affine32 upstream status");
-    const lie_cuda_span p[]={a->x,a->words,a->scales,a->biases,a->sums,a->output};
-    const uint64_t n[]={s->input_bytes,s->words_bytes,s->parameter_bytes,s->parameter_bytes,s->sums_bytes,s->output_bytes};
-    for (unsigned i=0;i<6;++i) if (overlap(guard,4,p[i],n[i])) return invalid(e,"CUDA affine32 upstream status overlaps operands");
+    const lie_cuda_span p[]={a->x,a->words,a->scales,a->biases,a->sums,a->output,a->partials};
+    const uint64_t n[]={s->input_bytes,s->words_bytes,s->parameter_bytes,s->parameter_bytes,s->sums_bytes,s->output_bytes,s->partials_bytes};
+    for (unsigned i=0;i<7;++i) if (overlap(guard,4,p[i],n[i])) return invalid(e,"CUDA affine32 upstream status overlaps operands");
     return LIE_OK;
 }
 lie_status lie_cuda_qmm_guard_validate(const lie_cuda_qmm_args *a,lie_cuda_span guard,lie_error *e) {
@@ -76,7 +82,7 @@ lie_status lie_cuda_qmm_partials_validate(const lie_cuda_qmm_args *a,uint32_t pa
     if (a->mode || !a->output_f32 || !parts || parts>32 || (parts&(parts-1)) || (a->k/32)%parts)
         return invalid(e,"Invalid CUDA affine32 partial-slice request");
     /* Decode m<=65535 and n<=INT_MAX-127 bound the product below UINT64_MAX. */
-    out->split_k=parts;out->output_bytes*=parts;
+    out->split_k=parts;out->output_bytes*=parts;out->partials_bytes=0;
     return validate_spans(a,out,e);
 }
 lie_status lie_cuda_qmm_partials_guard_validate(const lie_cuda_qmm_args *a,uint32_t parts,lie_cuda_span guard,lie_error *e) {

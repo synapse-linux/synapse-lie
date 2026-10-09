@@ -2026,6 +2026,12 @@ bounded buffer spans and an opaque caller-owned stream. `enqueue` success means
 submission, requiring an event or stream drain before buffer reuse. It does not
 change the executor's completed-call semantics. C17 validation is independently
 available without CUDA; CUDA/C++ types stay inside the selected numerical port.
+Its current ABI1 source appends `partials` to `lie_cuda_qmm_args` and
+`partials_bytes` to `lie_cuda_qmm_sizes`: ordinary decode shapes selecting
+16/32 K slices loan disjoint F32 `[split_k,m,n]` storage through completion.
+Explicit partials use their existing output span. The exact `struct_bytes`
+check requires a coherent rebuild of callers and the CUDA library; this
+source change has not yet been built or qualified on GPU.
 The additive [grouped-expert ABI 1](CUDA-EXPERTS.md) follows the same ownership
 rule, with explicit preparation on the current device, caller-owned picks and
 private plan scratch reused for gate/up and down. `counts[2]` is a device fault

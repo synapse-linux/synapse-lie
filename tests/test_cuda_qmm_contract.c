@@ -62,6 +62,15 @@ int main(void) {
     b=a;b.mode=LIE_CUDA_QMM_PREFILL;b.sums=(lie_cuda_span){0};assert(lie_cuda_qmm_guard_validate(&b,guard,&e)==LIE_OK);
     b=a;b.k=b.input_stride=10240;b.n=324;
     assert(lie_cuda_qmm_partials_guard_validate(&b,32,guard,&e)==LIE_OK);
+    assert(lie_cuda_qmm_plan(&b,&s,&e)==LIE_OK && s.split_k==32 && s.partials_bytes==32*7*324*4);
+    assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_INVALID); /* Ordinary reduction needs its own loan. */
+    b.partials=span(0x70000000);
+    assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_OK);
+    invalid=(lie_cuda_span){b.partials.data,4};
+    assert(lie_cuda_qmm_guard_validate(&b,invalid,&e)==LIE_INVALID);
+    b.partials.bytes=s.partials_bytes-1;
+    assert(lie_cuda_qmm_validate(&b,&s,&e)==LIE_INVALID);
+    b.partials=span(0x70000000);
     invalid=(lie_cuda_span){(char*)b.output.data+31*7*324*4,4};
     assert(lie_cuda_qmm_guard_validate(&b,invalid,&e)==LIE_OK);
     assert(lie_cuda_qmm_partials_guard_validate(&b,32,invalid,&e)==LIE_INVALID);

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX ordinary QMM 16/32-slice source path — 2026-10-10
+
+The [active 1:1 roadmap](ALGORITHM-PARITY.md) now checks the original family
+target160 split-K selection through32 for ordinary group32 decode shapes. The
+C17 QMM contract sizes and validates a caller-owned F32 partial loan only when
+the count exceeds8; the CUDA launcher uses the retained non-cluster numerical
+body and ordered 256-thread reduction, guarded when the upstream status is
+guarded. Explicit HC partials and selected cluster shapes keep their existing
+routes. This is source-only: no build, CTest, GPU run or benchmark was made.
+The existing contract fixture was adjusted for the new borrowed extent but
+was not executed; current-build values and lifetime remain open.
+
 ## Patched MLX selected QMM source gate — 2026-10-10
 
 The [active 1:1 roadmap](ALGORITHM-PARITY.md) now checks the selected

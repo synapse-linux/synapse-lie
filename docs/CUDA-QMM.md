@@ -12,6 +12,14 @@ every consumer needs a coherent rebuild. The original twelve prefill variants
 and source-only parent-scoped setup supersede the historical five-variant,
 per-call descriptions below. [Current setup contract](KERNEL-SETUP.md).
 
+Current source restores the original family target160 ordinary decode policy
+through32 slices. Shapes selecting16/32 borrow a distinct F32 partial buffer,
+launch the retained non-cluster numerical body, then use the original ordered
+256-thread reduction. ABI1 arguments and sizes append this optional loan and
+its required extent; all C/CUDA consumers must rebuild together. Explicit HC
+partials still write their own output and do not need that loan. This new path
+is unbuilt/unrun; earlier native receipts apply only to their recorded source.
+
 Current source following `d4d50d28` admits original v0.6.1 prefill tile0..11,
 including the original padded-column copy bounds for 256-wide blocks. The model
 default remains tile0. New variants and adapted existing control sources are
@@ -21,13 +29,11 @@ wrapper difference](CUDA-QMM-PREFILL-V061.md).
 
 Earlier checkpoint descriptions below retain their historical evidence scope.
 
-The current C17 decode plan uses the original target160 heuristic for ordinary
-clusters, preserving PLE key/value split-K1/4. The `(2560,6144)` output shape
-retains its explicit split-K8 override. Ordinary clusters remain bounded at8;
-HC down projections retain their existing explicit32-slice path. Prefill,
-kernel arithmetic, ABI layouts and asynchronous ownership remain unchanged.
-This corrects the preceding target192 policy; historical receipts below keep
-their original source identity and scope.
+The earlier C17 decode plan used the original target160 heuristic only through
+8 cluster slices, preserving PLE key/value split-K1/4 and the explicit
+`(2560,6144)` split-K8 override. HC down used its explicit32-slice path. The
+current source extends ordinary shapes to the original 16/32 buffered branch;
+historical receipts below retain their original source identity and scope.
 
 The first selected CUDA port is callable from C17 and passes **30/30 synthetic
 operator cases on native GB10**. It is not a CUDA model executor or performance

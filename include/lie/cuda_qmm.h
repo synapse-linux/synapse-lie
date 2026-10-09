@@ -26,14 +26,20 @@ typedef struct {
      * hits add no SDK setup call. NULL retains the standalone per-call setup.
      * Every source consumer must rebuild the extended ABI1 layout together. */
     lie_kernel_setup *kernel_setup;
+    /* Decode-only F32 [split_k,m,n] loan for ordinary 16/32-slice shapes.
+     * The caller owns it until the stream drains. Unused for prefill, cluster
+     * shapes and the explicit partial API (whose slices live in output). */
+    lie_cuda_span partials;
 } lie_cuda_qmm_args;
 typedef struct {
     uint32_t padded_n, split_k, row_tile;
     uint64_t input_bytes, words_bytes, parameter_bytes, sums_bytes, output_bytes;
+    uint64_t partials_bytes;
 } lie_cuda_qmm_sizes;
 /* C17 shape/buffer validation: no CUDA calls and no device dereference.
- * Decode uses group32 sums and the reference's shape-only split-K policy;
- * prefill uses BF16-rounded weights and its own arithmetic. */
+ * Decode uses group32 sums and the reference's shape-only split-K policy.
+ * 2/4/8 slices use clusters; 16/32 slices use the caller's partials loan and
+ * an ordered reduction. Prefill uses BF16-rounded weights and its own math. */
 lie_status lie_cuda_qmm_plan(const lie_cuda_qmm_args *, lie_cuda_qmm_sizes *, lie_error *);
 lie_status lie_cuda_qmm_validate(const lie_cuda_qmm_args *, lie_cuda_qmm_sizes *, lie_error *);
 lie_status lie_cuda_qmm_enqueue(const lie_cuda_qmm_args *, lie_error *);
