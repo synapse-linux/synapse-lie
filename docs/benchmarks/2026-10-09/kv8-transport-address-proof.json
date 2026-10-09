@@ -1,0 +1,16 @@
+{
+  "address_checks": 6144,
+  "inputs_sha256": {
+    "native_ptx": "c431b1adef33ef995e5b100da6f7a45ffe682afa086cb652af55ba722fdc3cb9",
+    "native_source": "c715d88f1aff1ec81a0622258d403379cce885db6d5bf0cb177eecd85f3dadf2",
+    "original_ptx": "23a1377df1c8f8ac72f97ef34e128913b5e838c9897da5686a6a895583cd06ff"
+  },
+  "k_writer_bytes_per_pass": 8192,
+  "k_writer_passes": 2,
+  "lanes": 128,
+  "result": "pass",
+  "scope": "selected TensorFold v0.6.1/LIE KV8 shared-address transport; no register-value or numerical claim",
+  "v_reader_bytes_once": 16384,
+  "v_writer_bytes_once": 16384,
+  "v_writer_reader_bytes_equal": true
+}

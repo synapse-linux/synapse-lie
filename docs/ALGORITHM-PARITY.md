@@ -246,6 +246,17 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   not establish numerical, injected-fault, current-original or performance
   acceptance. The reused build tree retains an older embedded build label.
   [Build and PTX receipt](benchmarks/2026-10-09/mlx-attention-build-4f63be95-r1.json).
+- [x] The selected original KV8 `_chunks` PTX and current
+  `chunks_storage<true,5,true,false>` source/PTX now have an exhaustive
+  shared-address transport check across all 128 lanes. K scale/code writer and
+  reader bases agree with the retained original formulas; each of the two K
+  raw-code passes covers the same 8192 shared bytes. V's raw-code writers and
+  readers each cover all 16384 tile bytes exactly once, with the original and
+  native per-lane addresses equal. This closes the selected raw shared-address
+  mapping only; emitted register contents/order, scale-matrix values, numerical
+  outputs and performance remain unverified for this build.
+  [Reproducer](../tools/verify_attention_kv8_transport.py),
+  [receipt](benchmarks/2026-10-09/kv8-transport-address-proof.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus

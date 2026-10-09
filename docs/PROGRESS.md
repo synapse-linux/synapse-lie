@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected KV8 shared-address transport proof — 2026-10-09
+
+The retained TensorFold `_chunks` PTX and current LIE KV8 attention
+source/PTX have matching K/V raw-code and scale shared-address formulas for
+all 128 lanes. The two K writer passes each cover the same 8192 bytes; V
+writers and readers each cover all 16384 bytes exactly once. A pinned,
+hash-checked reproducer exits 0 after 6144 address comparisons. This proves
+the selected shared-address transport only; register values, numerical parity
+and matched throughput still require separate evidence.
+[Reproducer](../tools/verify_attention_kv8_transport.py) and
+[receipt](benchmarks/2026-10-09/kv8-transport-address-proof.json).
+
 ## Current common attention CUDA build — 2026-10-09
 
 The `4f63be95` standalone/storage/multi attention source compiles on the

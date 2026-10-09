@@ -186,6 +186,16 @@ loads. Public four-byte-aligned loans keep their existing scalar fallback.
 
 ## KV8 raw producer and vector operands
 
+The selected `4f63be95` KV8 shared-address proof enumerates all 128 lanes
+against the retained original `_chunks` PTX and current source/PTX hashes.
+Both K raw-code passes use the same 8192-byte writer geometry; V raw-code
+writers and readers each touch every byte of their 16 KiB arena once, with
+matching per-lane addresses. K/V scale store/read address bases also agree.
+The proof is limited to addresses: matrix instruction register values, scale
+matrix contents, numerical results and dynamic instruction cost remain open.
+[Executable check](../tools/verify_attention_kv8_transport.py) and
+[JSON receipt](benchmarks/2026-10-09/kv8-transport-address-proof.json).
+
 K/V scales load four F16 values per lane from row `base+t/2`, groups
 `4*(t%2)..4*(t%2)+3`. K scale vectors convert through shared vector stores and
 loads. V scales use two x1 matrix-store exchanges and retain the final scale
