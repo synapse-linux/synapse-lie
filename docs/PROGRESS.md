@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected MLX cold-weight source mapping — 2026-10-09
+
+A hash-pinned review follows the patched original `weights.load`, `Reader`,
+`ReadAhead` and group32 Q4 packing through the C17 loader and CUDA weight
+preparation. The selected component order and fragment/tiled source-coordinate
+formulas agree. The native resource owner has different scheduling and failure
+machinery, so this source result does not qualify actual GPU weight bytes,
+I/O overlap, whole-model values or load/performance parity. No new build or
+model run was made for this review.
+[Source ledger](benchmarks/2026-10-09/mlx-cold-weight-source-ledger-r1.json).
+
 ## Grouped BF16 publication CUDA build and PTX — 2026-10-09
 
 The dedicated `.158` supervisor compiled the hash-pinned QSA pooling and

@@ -34,6 +34,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   order. The original SSD wrapper and native pipeline both retain depth two.
   This is source selection, not observed I/O overlap or throughput.
   [Caller ledger](MLX-AR-CALLER-LEDGER.md).
+- [x] Selected MLX cold-load source order and affine4/group32 packing
+  coordinates have a hash-pinned original/native review: norm calibration,
+  embedding, two-layer read-ahead, ordered HC/branch/MoE and attached PLE,
+  mixer/head/RoPE, plus fragment/tiled word and scale/bias mapping. C17 owns
+  resource admission and retirement. Actual generated weight bytes, scheduling
+  timing and whole-model numerical acceptance remain open.
+  [Source ledger](benchmarks/2026-10-09/mlx-cold-weight-source-ledger-r1.json).
 - [x] Selected PLE gate/convolution normalization is mapped through both
   source/PTX and the retained original cubin: PTXAS folds mean division plus
   epsilon into `FFMA` at all four relevant sites. Native source retains its

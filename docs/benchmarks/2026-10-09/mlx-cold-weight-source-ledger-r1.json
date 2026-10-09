@@ -1,0 +1,34 @@
+{
+  "schema": "synapse-lie.mlx-cold-weight-source-ledger.v1",
+  "date": "2026-10-09",
+  "scope": "Patched TensorFold v0.6.1 single-GPU MLX affine4/group32 text cold loading and weight preparation; source review only",
+  "reference_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "reference_sha256": {
+    "families/qwen4_exp/cuda/weights.py": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6",
+    "families/qwen4_exp/cuda/reader.py": "c06b340443e5aa862d6ffafedffe5282587e1f9d9ae08f5387ab34022af7e437",
+    "families/qwen4_exp/cuda/qmm.py": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11",
+    "cuda/kernels/qmm.py": "0f86c9abcfd1922d82b6481fa5001f415bbb2a9fe15415e0e4d5d2e24191eaf2",
+    "cuda/direct_read.py": "7cb34b2ca6be6a1467a0645291988f869467272cfcdc5e27867df5aa4450fd26"
+  },
+  "native_sha256": {
+    "src/cuda_qwen_weight_loading.c": "775ec097c228755822b3786b26672893952c6a50dbdee94c1d26fc6d921b74d5",
+    "src/cuda_qwen_weight_prepare.c": "dd25f2f2792693fcf228b073a45a78cf19f90c150672879d3fe8005bce906db5",
+    "src/models/qwen_weight_ahead.c": "94be1725087d2bc75d57f2e6d59584e63a27159c4f76c887ddbe1cdc56863019",
+    "src/weight_ahead.c": "b63b58a4d925c5cf75d184dbbcec04b235c3823e7be5d89c72a7bd13dea90492",
+    "src/weight_runs.c": "2bb5649f6121de3d103611af1c26430467adef573949594ea8c7013a734d691a",
+    "kernels/cuda/weight_pack.cu": "1fab42047c60f96bd57213e8e5f5dd9359afd04ec74ce8d23b9b4bcb27f5ecea"
+  },
+  "source_findings": [
+    "Norm convention calibration precedes the timed load; each selected attn HC norm is cast to FP32, reduced on the GPU, retired to a HOST scalar and classified with the original 0.9/0.1 and median bounds.",
+    "The MLX embedding is loaded before the decoder loop. Each decoder queues current and next layer names independently, records a completion event, drops unused current names, releases touched shard pages and empties the cache every eighth layer.",
+    "Each decoder prepares attention HC, MLP HC, GDN or attention, then MoE; an attached PLE follows. The selected SSD table is opened without whole-table prefetch, and the PLE scale precedes its conv/projection/norm preparation.",
+    "Final mixer, head, optional draft head, CPU-F64 to GPU-F32 RoPE and optional MTP are selected in the same cold-load order; MTP and drafted inference remain separate acceptance scopes.",
+    "For group32 fragment words, original and native flatten the same (tile, group, j, r, lane) coordinates: ((((tile*groups+group)*8+j)*8+r)*4+lane). Both extract source nibble at group*32+2*lane+OFFSETS[nib], with OFFSETS=(0,8,16,24,1,9,17,25), and pad output rows to 128.",
+    "For tiled HC words, both use (tile64, group32, row64, word4); scales and biases transpose from (row,group) to (group,row). Source plane stacking concatenates down then inject and Q/K/V/index projections in the original order."
+  ],
+  "intentional_native_differences": [
+    "C17 controls bounded reader credits, owned GPU arrays, failure retention and reactive completion instead of Python/Torch ownership.",
+    "The two-layer event and background read scheduling have analogous source decisions but are not claimed to have identical timing or allocation behavior."
+  ],
+  "limitations": "This is a source mapping of the selected MLX loading and affine4 packing path. It does not prove emitted CUDA instructions, produced GPU weight bytes, original/native intermediate values, model output or performance. It does not cover optional ModelOpt, EXL3, TP2, vision or drafted inference. No build, GPU/model run or benchmark was performed for this ledger."
+}

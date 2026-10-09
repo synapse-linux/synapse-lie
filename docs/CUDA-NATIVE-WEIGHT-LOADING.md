@@ -52,6 +52,12 @@ pin PyTorch9186a08b2c12b534aa935ca92e3f94834939c06a. Derived coordinator source
 identifies the original and retains MIT AND Apache-2.0 notices; upstream sources
 and prior qualified evidence are unchanged.
 
+The later [selected MLX cold-weight source ledger](benchmarks/2026-10-09/mlx-cold-weight-source-ledger-r1.json)
+pins the original/native files and maps the current single-GPU loading order
+and affine4/group32 fragment/tiled coordinates. It narrows the selected source
+audit without proving GPU-produced weight bytes, exact I/O scheduling or
+performance.
+
 ## API and actual source selection
 
 `lie_cuda_qwen_weights_create_native` exclusively borrows a mutable metadata
