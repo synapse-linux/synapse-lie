@@ -75,9 +75,9 @@ may also reduce scheduling flexibility.
 
 The local candidate and a composed lossless benchmark build both succeed
 with GPU visibility masked. The [r3 grouped gate](../config/glm53-source-import-final-gate-r3-plan.json)
-freezes this fourth arm and its same-window lossless comparator. No GPU
-numerical fixture, original model, integration or performance run has been
-made. The gate must
+froze this fourth arm and its same-window lossless comparator. At import time,
+no GPU numerical fixture, original-model integration or performance run had
+been made. The proposed gate would
 first compare the existing sparse-PV numerical fixture and all 129
 original-model F32 frontier arrays against the saved lossless control, then
 measure the unchanged physical 16K IDs, PP and TG in the same window. A
@@ -86,3 +86,13 @@ regression or quality mismatch leaves the option OFF.
 [Source and code-object receipt](../config/glm53-pv-head64-import.json),
 [local ownership and build evidence](../evidence/glm53-pv-head64-local-r1/mapping-check.json),
 [pinned two-pass Kyojin reference](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/attention_fn/dsa_triton.py#L462).
+
+The later canonical .157 single-sample 16K comparison measured 284.971
+prefill tokens/s for the lossless plus head64 arm versus 269.832 for the saved
+index control and 272.096 for lossless imports alone. That is +5.610%
+versus control and +4.732% versus imports on this physical input. Decode is
+11.889 versus 11.896 tokens/s for control; all 128 output IDs match. The
+window's collection hashes, independent review and five-lease strong closure
+pass. These rates do not establish repeatability or long-context gain, and
+the option remains default OFF pending those gates.
+[Rate result](../config/glm53-lossless-rate-157-r3-results.json).

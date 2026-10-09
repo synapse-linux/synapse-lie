@@ -1,10 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-GLM's saved-binary lossless 16K rate comparison has not run on .157. Its
-[r3 plan](config/glm53-lossless-rate-157-r3-plan.json) follows Q2 r4's
-verified strong closure and reuses the same three canonical physical-ID
-commands and five saved artifacts; fresh peer declarations and admission
-checks remain pending. The
+GLM's saved-binary [lossless 16K comparison](config/glm53-lossless-rate-157-r3-results.json)
+completed on .157 with the same physical IDs: prefill 269.83 tokens/s for
+the saved control, 272.10 for lossless imports and 284.97 for imports plus
+sparse-PV head64 (+5.61% versus control). Decode stays near 11.9 tokens/s
+and all 128 generated IDs match. These are single ordered samples; the
+whole-wall control has an unexplained 11.92-second residual outside measured
+prefill/decode, so its larger apparent wall gain is not attributed to the
+kernels. The window is strongly closed. The
 earlier eight-command gate was
 superseded after its F16 Q2 arm diverged in the .155 original-model check.
 An independent [four-row F32 prefill scorer](docs/GLM53-INDEX-ROW4.md) is

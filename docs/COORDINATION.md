@@ -1,14 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM lossless rate r3 is now strongly closed. Three same-window 16K physical-ID
+arms and the runner exited0. Independent review and a second closure scan
+verified owned processes/groups retired, empty KFD, unchanged model stats,
+verified collection hashes and five original leases free. The shared registry
+ends in this window's release. Exact final notices were queued successfully
+to Q2/main, Qwen3.6 and Strix Point. GLM has no `.157` job, FD, lease,
+waiter, reservation or future grant. A later window needs fresh admission.
+[Results](../config/glm53-lossless-rate-157-r3-results.json),
+[coordination record](../config/glm53-lossless-rate-157-r3-coordination.json),
+[raw evidence](../evidence/glm53-lossless-rate-157-r3-remote/collection.json).
+
+Before admission, the three exact NON USE requests for the GLM lossless rate r3 plan
+were queued successfully to Q2/main, Qwen3.6 and Strix Point. The initial
+requests included an unverified reply destination; immediate follow-ups
+corrected the routing instruction without changing the frozen plan or scope.
+Queue acceptance is not an owner declaration. Subsequent read-only inspection
+of each owner's session log found all three exact r3 replies, including plan
+SHA and the full closure scope. Remote admission then required current-boot
+registry, KFD, model-stat and original-five-lease checks, which passed.
+[Current request record](../config/glm53-lossless-rate-157-r3-coordination.json),
+[declarations](../evidence/glm53-lossless-rate-157-r3-peer-declarations.json).
+
 After Q2 r4's verified strong closure, GLM froze a fresh
 [lossless-only r3 rate plan](../config/glm53-lossless-rate-157-r3-plan.json).
 It reuses all five local SHA-pinned artifacts and the same three canonical
 physical-ID 16K C1 commands as r2; only the predecessor, run ID, registry
-anchor and remote stage path change. The new remote stage is absent and no
-GLM GPU job, FD, lease, waiter or reservation exists. Fresh exact NON USE
-declarations from Q2/main, Qwen3.6 and Strix Point are needed before stage,
-followed by same-boot registry, KFD, original five leases and model-stat
-checks at admission. DGX Spark remains excluded from new `.157` requests.
+anchor and remote stage path changed. At preparation, the remote stage was
+absent and GLM had no GPU job, FD, lease, waiter or reservation. Fresh exact
+NON USE declarations from Q2/main, Qwen3.6 and Strix Point were required
+before stage, followed by same-boot registry, KFD, original five leases and
+model-stat checks at admission. DGX Spark was excluded from `.157` requests.
 [Static/read-only evidence](../evidence/glm53-lossless-rate-157-r3-static-review.json).
 
 The Q2/main owner subsequently froze

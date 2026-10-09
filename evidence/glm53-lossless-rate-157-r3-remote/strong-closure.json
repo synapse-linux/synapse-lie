@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-09T16:31:25.785650+00:00",
+  "release_sha256": "4b0aeb16f8d1d12fa9cfbcb08c218b62f94e98f217714b8dc1b95b8f1bf1bf18",
+  "supervisor_retired": true,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "original_leases_free": true,
+  "artifacts_verified": true,
+  "model_stats_unchanged": true,
+  "command_exit_codes": {
+    "core-saved-index-control": 0,
+    "core-lossless-imports": 0,
+    "core-lossless-head64": 0
+  }
+}

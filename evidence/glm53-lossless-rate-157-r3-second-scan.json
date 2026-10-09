@@ -1,0 +1,16 @@
+{
+  "schema": "synapse-lie.glm53-lossless-rate-r3-second-closure-scan.v1",
+  "command_exit_code": 0,
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "owned_pid_start_live": [],
+  "owned_groups_live": [],
+  "kfd_clients": [],
+  "five_original_leases_free": true,
+  "model_stat_unchanged": true,
+  "registry_tail_event": "window_release",
+  "registry_tail_label": "glm53-lossless-rate-20261009-r3",
+  "release_sha256": "4b0aeb16f8d1d12fa9cfbcb08c218b62f94e98f217714b8dc1b95b8f1bf1bf18",
+  "strong_closure_sha256": "ab864d2390697f8e7174e729040628a81ef3a451fea4498d92aa42a07f5317b2",
+  "first_scan": "evidence/glm53-lossless-rate-157-r3-remote/strong-closure.json",
+  "remote_mutation": false
+}

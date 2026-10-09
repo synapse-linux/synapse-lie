@@ -1,5 +1,40 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM lossless 16K rate r3 completed — 2026-10-09 UTC
+
+The canonical same-window .157 comparison reused three SHA-pinned binaries,
+the original 16K physical IDs, context32K, chunk2048, TG128, cache off and
+one C1 sample per arm. Control, lossless imports and imports plus sparse-PV
+head64 each exit0. Prefill is 269.832, 272.096 and 284.971 tokens/s,
+respectively: +0.839% for imports and +5.610% for head64 versus control.
+Decode is 11.896, 11.902 and 11.889 tokens/s; all 128 generated IDs match.
+The control whole-wall residual outside prefill/decode is 11.920 s versus
+about 1.488 s for both candidates. Its apparent 13–16% wall improvement is
+therefore not assigned to these kernels. This one ordered sample does not
+establish repeatability or 128K/256K behavior.
+
+Runner, three arms, independent review and second closure scan exit0. The
+collection's 20 artifacts verify, the owned PID/start and groups are absent,
+KFD is empty, all five original lease identities are free, and original model
+stats are unchanged. Q2/main, Qwen3.6 and Strix Point final notices were
+queued exit0. No GLM `.157` job, lease, waiter or future grant remains.
+[Results](../config/glm53-lossless-rate-157-r3-results.json),
+[raw evidence](../evidence/glm53-lossless-rate-157-r3-remote/collection.json),
+[closure scan](../evidence/glm53-lossless-rate-157-r3-second-scan.json).
+
+## GLM lossless rate r3 peer requests queued — 2026-10-09 UTC
+
+The frozen r3 plan is committed as `789284db`. Exact NON USE requests were
+queued to Q2/main, Qwen3.6 and Strix Point for the three canonical 16K arms
+through three final notices. An immediate follow-up corrected an unverified
+reply destination in the initial messages. All six queue operations exited0;
+read-only owner-session logs then show all three exact declarations for this
+SHA through full closure. The remote stage remains absent and there is no GLM
+GPU admission, FD, lease, waiter or reservation. Fresh host preflight and
+five-original-lease admission remain necessary.
+[Request record](../config/glm53-lossless-rate-157-r3-coordination.json),
+[declarations](../evidence/glm53-lossless-rate-157-r3-peer-declarations.json).
+
 ## GLM lossless rate r3 prepared after Q2 closure — 2026-10-09 UTC
 
 The Q2 r4 strong-closure and five-FD release hashes match remote read-only

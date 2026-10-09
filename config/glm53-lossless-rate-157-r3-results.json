@@ -1,0 +1,97 @@
+{
+  "schema": "synapse-lie.glm53-lossless-rate-157-r3-results.v1",
+  "scope_plan_sha256": "2cde17932421fba1edba69028f242bf10ff704b6789391e3d56b8be49a44b4de",
+  "operational_plan_sha256": "cf2593f9cd6d0364a2d7aed9244c04e9ce13ec89981f430906c3bc3ad3af429e",
+  "raw_evidence": "evidence/glm53-lossless-rate-157-r3-remote",
+  "collection_sha256": "b49226d8624c238526aefe84a1254c1c4bf1333bfe2eade96b427f8e04ea4776",
+  "release_sha256": "4b0aeb16f8d1d12fa9cfbcb08c218b62f94e98f217714b8dc1b95b8f1bf1bf18",
+  "strong_closure_sha256": "ab864d2390697f8e7174e729040628a81ef3a451fea4498d92aa42a07f5317b2",
+  "collection_artifacts_verified": true,
+  "runner_exit_code": 0,
+  "independent_review_exit_code": 0,
+  "matched_contract": {
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "prompt_tokens": 16384,
+    "context_capacity": 32768,
+    "prefill_chunk": 2048,
+    "generated_tokens": 128,
+    "users": 1,
+    "warmups": 0,
+    "repetitions": 1,
+    "cache": "off",
+    "suite": "core",
+    "network": "none",
+    "original_model": true
+  },
+  "arms": {
+    "saved-index-control": {
+      "prefill_tokens": 16384,
+      "output_tokens": 128,
+      "prefill_ns": 60719195097,
+      "decode_ns": 10760232573,
+      "first_token_ns": 72400239498,
+      "total_ns": 83399839074,
+      "wall_ns": 83399839314,
+      "non_prefill_decode_ns": 11920411404,
+      "pp_tps": 269.832299,
+      "tg_tps": 11.895654,
+      "output_ids_sha256": "865801e404d9793cd5dadba250fa557bc4e69827a4bd51244689d416a0dcf06e",
+      "input_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "cache_hits": 0,
+      "command_exit_code": 0,
+      "bench_exit_code": 0,
+      "cpu_peak_celsius": 83.5
+    },
+    "lossless-imports": {
+      "prefill_tokens": 16384,
+      "output_tokens": 128,
+      "prefill_ns": 60213970496,
+      "decode_ns": 10754413169,
+      "first_token_ns": 61452658360,
+      "total_ns": 72455792132,
+      "wall_ns": 72455792362,
+      "non_prefill_decode_ns": 1487408467,
+      "pp_tps": 272.096324,
+      "tg_tps": 11.902091,
+      "output_ids_sha256": "865801e404d9793cd5dadba250fa557bc4e69827a4bd51244689d416a0dcf06e",
+      "input_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "cache_hits": 0,
+      "command_exit_code": 0,
+      "bench_exit_code": 0,
+      "cpu_peak_celsius": 85.5
+    },
+    "lossless-head64": {
+      "prefill_tokens": 16384,
+      "output_tokens": 128,
+      "prefill_ns": 57493530614,
+      "decode_ns": 10766658987,
+      "first_token_ns": 58741326802,
+      "total_ns": 69748437481,
+      "wall_ns": 69748437741,
+      "non_prefill_decode_ns": 1488247880,
+      "pp_tps": 284.971193,
+      "tg_tps": 11.888553,
+      "output_ids_sha256": "865801e404d9793cd5dadba250fa557bc4e69827a4bd51244689d416a0dcf06e",
+      "input_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "cache_hits": 0,
+      "command_exit_code": 0,
+      "bench_exit_code": 0,
+      "cpu_peak_celsius": 86.25
+    }
+  },
+  "versus_saved_index_control": {
+    "lossless-imports": {
+      "pp_tps_change_percent": 0.839049,
+      "tg_tps_change_percent": 0.054112,
+      "wall_ns_change_percent": -13.122384,
+      "output_ids_equal": true
+    },
+    "lossless-head64": {
+      "pp_tps_change_percent": 5.610483,
+      "tg_tps_change_percent": -0.059694,
+      "wall_ns_change_percent": -16.368619,
+      "output_ids_equal": true
+    }
+  },
+  "interpretation": "One same-window ordered sample per arm, with the control first. PP/TG use job prefill/decode durations. Generated IDs match on this one physical input. Whole wall includes a control-only 11.9204 s residual outside prefill/decode versus about 1.488 s in both candidates, so its apparent 13-16% change is not attributed to the imported kernels. Order and cold-start effects cannot be excluded. Neither statistical repeatability nor 128K/256K context performance is established."
+}
