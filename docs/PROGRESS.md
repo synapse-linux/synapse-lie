@@ -10,8 +10,11 @@ not qualify 1M serving or performance. The index-WMMA full-logit and
 canonical 16K comparison remains the first GPU gate. A fresh read-only
 `.157` observation still found Q2's `halo-eos-core19-q2-first-20261009-r1`
 window admitted with a live KFD client, so GLM did not stage or run.
+A separate read-only `.155` SSH preflight again exited 255 with connection
+refused before any stage, lease, model or GPU access.
 [Exact bytes and hashes](../evidence/glm53-index-long-context-layout-r1.json),
-[latest read-only ownership observation](../evidence/glm53-q2-eos-active-readonly-r2.json).
+[latest read-only ownership observation](../evidence/glm53-q2-eos-active-readonly-r2.json),
+[.155 exit code](../evidence/glm53-155-ssh-preflight-20261009-r2.json).
 
 ## GLM IQ2 scale-reuse priority reassessed — 2026-10-09 UTC
 
