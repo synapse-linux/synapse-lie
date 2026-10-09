@@ -29,6 +29,10 @@ At the first different output, the control selects ID 358 over 576 by 0.104092
 logit, while all-imports selects 576 over 358 by 0.152000. The small local
 argmax margin explains how this particular output flips, but does not make
 the broad prefill-logit difference harmless.
+The control-to-candidate softmax KL is 0.052732 nat at the prefill frontier
+and averages 0.006724 nat over the 20 same-state frontiers; later frontiers
+are excluded. These are measured differences without a GLM-specific quality
+threshold. [Aligned-logit calculation](../evidence/glm53-q2-half-logit-divergence-r1.json).
 
 A follow-up source-index audit independently composed the F32 wave-local
 epilogue and the F16 CTA-wide epilogue for the 48-row Q2 tile. All 6,144

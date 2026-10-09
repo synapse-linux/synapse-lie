@@ -10,6 +10,9 @@ chunk retains a 256 MiB allocation but the F16 candidate writes only its
 128 MiB prefix. No layout error was found in this static scope; numerical
 rounding or a runtime defect remains unresolved. The first symbolic receipt
 was tautological and has been superseded. No new GPU run or rate claim.
+Existing original-model logits give control-to-F16 KL 0.052732 nat at
+prefill and mean 0.006724 nat over the 20 aligned frontiers; no GLM-specific
+quality threshold is asserted.
 [Audit and limits](GLM53-FUNCTIONAL-155.md).
 
 ## GLM coordination after Q2 Core-19 r3 closure report — 2026-10-09 UTC
