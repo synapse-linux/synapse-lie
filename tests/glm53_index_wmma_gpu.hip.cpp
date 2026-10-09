@@ -124,9 +124,20 @@ static void run(unsigned position,unsigned tokens) {
         ++sampled;
     }
     int32_t *dp=device(preview);
-    float *dt=nullptr;check(hipMalloc(&dt,tokens*sizeof(float)),"threshold allocation");
+    float *dt=nullptr;check(hipMalloc(&dt,(tokens+1)*sizeof(float)),"threshold allocation");
+#if LIE_GLM53_INDEX_WMMA_BOUND
+    hipLaunchKernelGGL(index_refine_key_max,dim3(1),dim3(256),0,0,
+        dt+tokens,dk,pools);
+    hipLaunchKernelGGL(index_refine_threshold_bound,dim3(tokens),dim3(256),0,0,
+        dt,db,dp,dq,dw,dt+tokens,position,stride);
+#else
     hipLaunchKernelGGL(index_refine_threshold,dim3(tokens),dim3(1),0,0,
         dt,db,dp,position,stride);
+#endif
+    check(hipDeviceSynchronize(),"threshold wait");
+    std::vector<float> cuts(tokens);
+    check(hipMemcpy(cuts.data(),dt,tokens*sizeof(float),hipMemcpyDeviceToHost),
+        "threshold download");
     hipLaunchKernelGGL(index_refine_scores,
         dim3(std::min((pools+7)/8,1024u),tokens),dim3(256),0,0,
         db,dk,dq,dw,dt,position,stride);
@@ -137,11 +148,18 @@ static void run(unsigned position,unsigned tokens) {
     for(unsigned t=0;t<tokens;++t) {
         if(position+t+1<=2048)continue;
         unsigned n=(position+t+1)/4;
+#if !LIE_GLM53_INDEX_WMMA_BOUND
         float threshold=candidate[(size_t)t*stride+(unsigned)preview[(size_t)t*2051+511*4]/4];
+#endif
         std::vector<unsigned> a(n),b(n);
         std::iota(a.begin(),a.end(),0);std::iota(b.begin(),b.end(),0);
         for(unsigned row=0;row<n;++row) {
-            bool should_refine=candidate[(size_t)t*stride+row]>=threshold-1.0e-4f;
+        bool should_refine=
+#if LIE_GLM53_INDEX_WMMA_BOUND
+            candidate[(size_t)t*stride+row]>=cuts[t];
+#else
+            candidate[(size_t)t*stride+row]>=threshold-1.0e-4f;
+#endif
             gpu_refined_scores+=should_refine;
             if(should_refine && std::memcmp(&gpu_refined[(size_t)t*stride+row],
                                              &old[(size_t)t*stride+row],4)!=0) {
@@ -166,6 +184,7 @@ static void run(unsigned position,unsigned tokens) {
         "\"refined_topk_changed_rows\":[%u,%u,%u],"
         "\"refined_scores\":[%zu,%zu,%zu],\"refine_epsilon\":[1e-6,1e-5,1e-4],"
         "\"gpu_refined_topk_changed_rows\":%u,\"gpu_refined_scores\":%zu,"
+        "\"input_scaled_bound\":%s,"
         "\"old_ms_median\":%.9g,"
         "\"wmma_with_pack_ms_median\":%.9g,\"original_weights\":false}\n",
         position,tokens,pools,live,unequal,nonfinite,max_abs,max_rel,
@@ -174,6 +193,11 @@ static void run(unsigned position,unsigned tokens) {
         refined_changed_rows[0],refined_changed_rows[1],refined_changed_rows[2],
         refined_scores[0],refined_scores[1],refined_scores[2],
         gpu_refined_changed_rows,gpu_refined_scores,
+#if LIE_GLM53_INDEX_WMMA_BOUND
+        "true",
+#else
+        "false",
+#endif
         old_ms[1],new_ms[1]);
     if(nonfinite || gpu_refined_changed_rows)std::exit(1);
     check(hipEventDestroy(start),"destroy start");check(hipEventDestroy(stop),"destroy stop");

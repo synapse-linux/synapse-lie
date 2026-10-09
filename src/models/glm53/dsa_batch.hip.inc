@@ -177,10 +177,23 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
             s=index_select_batch_preview(g,b[GB_SELECTED],b[GB_SCORES],
                 position,capacity,tokens,e);
             if(s!=LIE_OK)return s;
+#if LIE_GLM53_INDEX_WMMA_BOUND
+            float *threshold=b[GB_ATTENDED]->data;
+            hipLaunchKernelGGL(index_refine_key_max,dim3(1),dim3(256),0,
+                g->stream,threshold+tokens,
+                reinterpret_cast<const __half *>(pool->data),(position+tokens)/4);
+            s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+            hipLaunchKernelGGL(index_refine_threshold_bound,dim3(tokens),dim3(256),0,
+                g->stream,threshold,b[GB_SCORES]->data,
+                reinterpret_cast<const int32_t *>(b[GB_SELECTED]->data),
+                b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,threshold+tokens,
+                position,(unsigned)rows);
+#else
             hipLaunchKernelGGL(index_refine_threshold,dim3(tokens),dim3(1),0,
                 g->stream,b[GB_ATTENDED]->data,b[GB_SCORES]->data,
                 reinterpret_cast<const int32_t *>(b[GB_SELECTED]->data),
                 position,(unsigned)rows);
+#endif
             s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
             hipLaunchKernelGGL(index_refine_scores,
                 dim3(std::min<unsigned>(((position+tokens)/4+7)/8,1024),tokens),

@@ -1,0 +1,230 @@
+diff --git a/cmake/glm53/CMakeLists.txt b/cmake/glm53/CMakeLists.txt
+index 22ea998c..8f2c60c1 100644
+--- a/cmake/glm53/CMakeLists.txt
++++ b/cmake/glm53/CMakeLists.txt
+@@ -15,6 +15,10 @@ option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not
+ option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
+ option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
+ option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
++option(LIE_GLM53_INDEX_PAIR2 "Experimental exact F32 paired-query DSA index scorer" OFF)
++if(LIE_GLM53_INDEX_PAIR2 AND (NOT LIE_GLM53_BATCH_PREFILL OR LIE_GLM53_INDEX_WMMA))
++  message(FATAL_ERROR "Paired DSA index scorer requires batched prefill and excludes matrix scorer")
++endif()
+ if(LIE_GLM53_INDEX_WMMA AND NOT LIE_GLM53_BATCH_PREFILL)
+   message(FATAL_ERROR "Matrix DSA index scorer requires explicit batched prefill")
+ endif()
+@@ -90,7 +94,14 @@ if(LIE_GLM53_HIP)
+   target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
+   target_compile_definitions(lie_glm53_gpu PRIVATE
+     LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>
+-    LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>)
++    LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>
++    LIE_GLM53_INDEX_PAIR2=$<BOOL:${LIE_GLM53_INDEX_PAIR2}>)
++  if(LIE_GLM53_INDEX_PAIR2)
++    set_source_files_properties("${LIE_ROOT}/tests/glm53_index_pair2_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
++    add_executable(test_glm53_index_pair2_gpu
++      "${LIE_ROOT}/tests/glm53_index_pair2_gpu.hip.cpp")
++    target_compile_definitions(test_glm53_index_pair2_gpu PRIVATE LIE_GLM53_INDEX_PAIR2=1)
++  endif()
+   if(LIE_GLM53_INDEX_WMMA)
+     set_source_files_properties("${LIE_ROOT}/tests/glm53_index_wmma_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
+     add_executable(test_glm53_index_wmma_gpu
+diff --git a/cmake/glm53/ExistingBench.cmake b/cmake/glm53/ExistingBench.cmake
+index fa3dc90e..73016412 100644
+--- a/cmake/glm53/ExistingBench.cmake
++++ b/cmake/glm53/ExistingBench.cmake
+@@ -42,6 +42,9 @@ endif()
+ if(LIE_GLM53_INDEX_WMMA)
+   set(LIE_BUILD_ID glm53-index-wmma16-prefill-candidate CACHE STRING "" FORCE)
+ endif()
++if(LIE_GLM53_INDEX_PAIR2)
++  set(LIE_BUILD_ID glm53-index-pair2-prefill-candidate CACHE STRING "" FORCE)
++endif()
+ set(glm_bench_saved_testing "${BUILD_TESTING}")
+ set(BUILD_TESTING OFF)
+ add_subdirectory("${glm_bench_core}" existing-core EXCLUDE_FROM_ALL)
+diff --git a/src/models/glm53/dsa_batch.hip.inc b/src/models/glm53/dsa_batch.hip.inc
+index 0149bd5d..ae72ea1d 100644
+--- a/src/models/glm53/dsa_batch.hip.inc
++++ b/src/models/glm53/dsa_batch.hip.inc
+@@ -168,9 +168,16 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
+                 b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows,tokens);
+         } else
+ #endif
++#if LIE_GLM53_INDEX_PAIR2
++        hipLaunchKernelGGL(index_scores_prefill_pair2,
++            dim3((position+tokens)/4,(tokens+1)/2),dim3(512),0,g->stream,
++            b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
++            b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows,tokens);
++#else
+         hipLaunchKernelGGL(index_scores_prefill,dim3((position+tokens)/4,tokens),dim3(256),0,g->stream,
+             b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
+             b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows);
++#endif
+         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+ #if LIE_GLM53_INDEX_WMMA
+         if(matrix_index) {
+diff --git a/src/models/glm53/index_scores_prefill.hip.inc b/src/models/glm53/index_scores_prefill.hip.inc
+index cf0c1f2e..d8589962 100644
+--- a/src/models/glm53/index_scores_prefill.hip.inc
++++ b/src/models/glm53/index_scores_prefill.hip.inc
+@@ -36,3 +36,49 @@ __global__ static void index_scores_prefill(float *scores,const __half *pool,
+         scores[row]=score;
+     }
+ }
++
++#if LIE_GLM53_INDEX_PAIR2
++/* Two independent eight-wave groups score adjacent queries against one pooled
++ * key. Each group keeps the original F32 product, reduction and head order;
++ * unlike the serial query4 trial, neither query extends the other's lifetime. */
++__launch_bounds__(512) __global__ static void index_scores_prefill_pair2(
++    float *scores,const __half *pool,const float *q,const float *weights,
++    unsigned position,unsigned score_stride,unsigned tokens) {
++    unsigned t=blockIdx.y*2+(threadIdx.x>>8),row=blockIdx.x;
++    unsigned last=blockIdx.y*2+1;
++    if(last>=tokens)last=tokens-1;
++    if(position+last+1<=2048 || row>=(position+last+1)/4)return;
++    unsigned lane=threadIdx.x&31,wave=(threadIdx.x>>5)&7;
++    unsigned pair=threadIdx.x>>8;
++    __shared__ float key[128],head_dot[2][32];
++    if(threadIdx.x<128)
++        key[threadIdx.x]=__half2float(pool[(size_t)row*128+threadIdx.x]);
++    __syncthreads();
++    bool active=t<tokens && position+t+1>2048 && row<(position+t+1)/4;
++    if(active) {
++        q+=(size_t)t*4096;weights+=(size_t)t*32;
++        for(unsigned h=wave;h<32;h+=8) {
++            float dot;
++            {
++#pragma clang fp contract(off)
++                float p0=q[h*128+lane]*key[lane];
++                float p64=q[h*128+lane+64]*key[lane+64];
++                float p32=q[h*128+lane+32]*key[lane+32];
++                float p96=q[h*128+lane+96]*key[lane+96];
++                dot=(p0+p64)+(p32+p96);
++            }
++            for(unsigned offset=16;offset;offset>>=1)
++                dot+=__shfl_down(dot,offset,32);
++            if(!lane)head_dot[pair][h]=dot;
++        }
++    }
++    /* Inactive groups must still reach this CTA-wide barrier. */
++    __syncthreads();
++    if(active && !(threadIdx.x&255)) {
++        float score=0;
++        for(unsigned h=0;h<32;++h)
++            score+=fmaxf(head_dot[pair][h]/64,0)*weights[h];
++        scores[(size_t)t*score_stride+row]=score;
++    }
++}
++#endif
+diff --git a/tools/run-glm53-gpu-155.py b/tools/run-glm53-gpu-155.py
+index 973aabc6..a319405f 100644
+--- a/tools/run-glm53-gpu-155.py
++++ b/tools/run-glm53-gpu-155.py
+@@ -43,7 +43,7 @@ def main():
+     pre=probe();save('preflight.json',pre);assert not pre['kfd_clients']
+     for name,h in p['source'].items():assert digest(ROOT/name)==h,name
+     command=p['command'];exe=(ROOT/command[0]).resolve()
+-    assert exe.is_relative_to(ROOT/'.deps') and exe.name in ('test_glm53_numeric_gpu','test_glm53_kda_gpu','synapse-lie-glm53','test_glm53_dsa_gpu','test_glm53_index_wmma_gpu','synapse-lie-bench')
++    assert exe.is_relative_to(ROOT/'.deps') and exe.name in ('test_glm53_numeric_gpu','test_glm53_kda_gpu','synapse-lie-glm53','test_glm53_dsa_gpu','test_glm53_index_wmma_gpu','test_glm53_index_pair2_gpu','synapse-lie-bench')
+     assert digest(exe)==p['executable_sha256'];command=[str(exe),*command[1:]]
+     for item in p.get('host_checks',[]):assert json.loads((ROOT/item).read_text())['exit_code']==0,item
+     models={}
+diff --git a/tests/glm53_index_pair2_gpu.hip.cpp b/tests/glm53_index_pair2_gpu.hip.cpp
+new file mode 100644
+index 00000000..fd40916c
+--- /dev/null
++++ b/tests/glm53_index_pair2_gpu.hip.cpp
+@@ -0,0 +1,91 @@
++/* SPDX-License-Identifier: MIT */
++/* Same-input, exact-score and paired HIP timing for original-format Flash
++ * index kernels. This has synthetic inputs, not original model weights. */
++#include <hip/hip_runtime.h>
++#include <hip/hip_fp16.h>
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <vector>
++#include "../src/models/glm53/index_scores_prefill.hip.inc"
++
++static void check(hipError_t code,const char *step) {
++    if(code==hipSuccess)return;
++    std::fprintf(stderr,"%s: %s\n",step,hipGetErrorString(code));
++    std::exit(2);
++}
++static void run(unsigned position,unsigned tokens) {
++    unsigned pools=(position+tokens)/4,stride=pools;
++    size_t count=(size_t)tokens*stride;
++    std::vector<__half> keys((size_t)pools*128);
++    std::vector<float> query((size_t)tokens*4096),weights((size_t)tokens*32);
++    std::vector<float> old(count,0),pair(count,0);
++    for(size_t i=0;i<keys.size();++i)
++        keys[i]=__float2half_rn(float(int((i*43+i/128)%509)-254)*0.002f);
++    for(size_t i=0;i<query.size();++i)
++        query[i]=float(int((i*37+i/128)%1021)-510)*0.0013f;
++    for(size_t i=0;i<weights.size();++i)
++        weights[i]=float(int((i*17+i/32)%211)-105)*0.004f;
++    __half *dk=nullptr;float *dq=nullptr,*dw=nullptr,*da=nullptr,*db=nullptr;
++    check(hipMalloc(&dk,keys.size()*sizeof(__half)),"allocate key");
++    check(hipMalloc(&dq,query.size()*sizeof(float)),"allocate query");
++    check(hipMalloc(&dw,weights.size()*sizeof(float)),"allocate weight");
++    check(hipMalloc(&da,count*sizeof(float)),"allocate old");
++    check(hipMalloc(&db,count*sizeof(float)),"allocate pair");
++    check(hipMemcpy(dk,keys.data(),keys.size()*sizeof(__half),hipMemcpyHostToDevice),"upload key");
++    check(hipMemcpy(dq,query.data(),query.size()*sizeof(float),hipMemcpyHostToDevice),"upload query");
++    check(hipMemcpy(dw,weights.data(),weights.size()*sizeof(float),hipMemcpyHostToDevice),"upload weight");
++    check(hipMemset(da,0,count*sizeof(float)),"clear old");
++    check(hipMemset(db,0,count*sizeof(float)),"clear pair");
++    hipEvent_t start,stop;check(hipEventCreate(&start),"create start");
++    check(hipEventCreate(&stop),"create stop");
++    auto old_launch=[&]() {
++        hipLaunchKernelGGL(index_scores_prefill,dim3(pools,tokens),dim3(256),0,0,
++            da,dk,dq,dw,position,stride);
++        check(hipGetLastError(),"launch old");
++    };
++    auto pair_launch=[&]() {
++        hipLaunchKernelGGL(index_scores_prefill_pair2,dim3(pools,(tokens+1)/2),
++            dim3(512),0,0,db,dk,dq,dw,position,stride,tokens);
++        check(hipGetLastError(),"launch pair");
++    };
++    old_launch();pair_launch();check(hipDeviceSynchronize(),"warmup");
++    float old_ms[5],pair_ms[5];
++    for(unsigned rep=0;rep<5;++rep) {
++        check(hipEventRecord(start),"old start");old_launch();
++        check(hipEventRecord(stop),"old stop");check(hipEventSynchronize(stop),"old wait");
++        check(hipEventElapsedTime(&old_ms[rep],start,stop),"old time");
++        check(hipEventRecord(start),"pair start");pair_launch();
++        check(hipEventRecord(stop),"pair stop");check(hipEventSynchronize(stop),"pair wait");
++        check(hipEventElapsedTime(&pair_ms[rep],start,stop),"pair time");
++    }
++    check(hipMemcpy(old.data(),da,count*sizeof(float),hipMemcpyDeviceToHost),"read old");
++    check(hipMemcpy(pair.data(),db,count*sizeof(float),hipMemcpyDeviceToHost),"read pair");
++    size_t unequal=0,nonfinite=0,live=0;double max_abs=0;
++    for(unsigned t=0;t<tokens;++t) {
++        if(position+t+1<=2048)continue;
++        unsigned n=(position+t+1)/4;
++        for(unsigned row=0;row<n;++row) {
++            size_t at=(size_t)t*stride+row;
++            ++live;unequal+=std::memcmp(&old[at],&pair[at],sizeof(float))!=0;
++            nonfinite+=!std::isfinite(old[at])||!std::isfinite(pair[at]);
++            max_abs=std::max(max_abs,std::fabs(double(old[at])-pair[at]));
++        }
++    }
++    std::sort(old_ms,old_ms+5);std::sort(pair_ms,pair_ms+5);
++    std::printf("{\"position\":%u,\"tokens\":%u,\"pools\":%u,"
++        "\"live_scores\":%zu,\"unequal_f32\":%zu,\"nonfinite\":%zu,"
++        "\"max_abs\":%.9g,\"old_ms_median\":%.9g,"
++        "\"pair2_ms_median\":%.9g,\"timing_pairs\":5,"
++        "\"original_weights\":false}\n",position,tokens,pools,live,unequal,
++        nonfinite,max_abs,old_ms[2],pair_ms[2]);
++    check(hipEventDestroy(start),"destroy start");check(hipEventDestroy(stop),"destroy stop");
++    check(hipFree(dk),"free key");check(hipFree(dq),"free query");
++    check(hipFree(dw),"free weight");check(hipFree(da),"free old");
++    check(hipFree(db),"free pair");
++    if(unequal||nonfinite)std::exit(1);
++}
++int main() {run(2044,9);run(14336,2048);return 0;}

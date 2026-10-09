@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM declares exact NON USE of .157 for
+`halo-develop-core19-q2-first-20261009-r1`, manifest
+`db50e91dd90e1a760cf76b2151410ee70f6f76b0ee5927c7f0e2764c6be364d0`,
+through stage/run/collection/independent review/whole-group and container
+strong closure/original five-FD release/four final notices. GLM has no .157
+job, FD, lease, waiter or reservation; this is no future grant. The exact
+thread reply was attempted but MCP transport failed, so delivery is not
+claimed. [.157 non-use record](../config/glm53-non-use-157-halo-develop-core19-q2-first-20261009-r1.json).
+
+GLM .155 WMMA input-scaled refinement scopes closed — 2026-10-09 UTC.
+The synthetic and original16K original-weight children/runners exit0; the
+offline model analyzer exits0. Independent closures at06:05:44 and06:11:32
+UTC verify original GGUF six-stat identity for the model run, artifacts,
+retired owned identities/groups, empty KFD and original52/110474256 lease
+free. CPU peaks68.5/94.875°C, below98°C. Four start/final notices were
+attempted per scope but MCP transport failed; delivery is not claimed. The
+candidate remains default OFF after no measured whole-prefill gain. No .157,
+foreign action or cleanup. [Measured outcome](GLM53-INDEX-WMMA-BOUND.md).
+
+GLM .155 parallel paired-index scope closed — 2026-10-09 UTC.
+The original-format synthetic index-score child/runner exit0 and independent
+strong closure passes at06:01:18 UTC, with artifact hashes verified, owned
+processes/groups retired, empty KFD and original52/110474256 lease free.
+The exact F32 candidate is 19.01% slower at the 16K-shaped component and was
+rejected; active source restored. No original model or .157 was used. Four
+start/final peer notices were attempted but MCP transport failed; delivery is
+not claimed. [Trial result](GLM53-INDEX-PAIR2.md).
+
 GLM .155 sparse-PV reciprocal scopes closed —2026-10-09 UTC.
 The synthetic and original16K model children/runners exit0 and independently
 strongly close at00:52:28 and00:55:26 UTC. The model's six stat fields are

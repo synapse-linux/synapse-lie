@@ -15,6 +15,10 @@ option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not
 option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
 option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
 option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
+option(LIE_GLM53_INDEX_WMMA_BOUND "Conservative input-scaled F32 refinement threshold" OFF)
+if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
+  message(FATAL_ERROR "Input-scaled index refinement requires matrix scorer")
+endif()
 if(LIE_GLM53_INDEX_WMMA AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Matrix DSA index scorer requires explicit batched prefill")
 endif()
@@ -90,11 +94,14 @@ if(LIE_GLM53_HIP)
   target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
   target_compile_definitions(lie_glm53_gpu PRIVATE
     LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>
-    LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>)
+    LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>
+    LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>)
   if(LIE_GLM53_INDEX_WMMA)
     set_source_files_properties("${LIE_ROOT}/tests/glm53_index_wmma_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
     add_executable(test_glm53_index_wmma_gpu
       "${LIE_ROOT}/tests/glm53_index_wmma_gpu.hip.cpp")
+    target_compile_definitions(test_glm53_index_wmma_gpu PRIVATE
+      LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>)
   endif()
   if(LIE_GLM53_QWEN_MMQ)
     set(glm_mmq_port "${LIE_ROOT}/.deps/glm53-qwen-mmq-kernels-v1")

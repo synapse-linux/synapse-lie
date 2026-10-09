@@ -1,0 +1,81 @@
+<!-- SPDX-License-Identifier: MIT -->
+# GLM Flash matrix indexer with input-scaled refinement
+
+The opt-in Kyojin-inspired WMMA index scorer previously used a fixed `1e-4`
+margin around the approximate rank-512 score. That margin restored the saved
+original-model output, but it was measured rather than derived from the input
+range. This experiment adds a second, default-OFF option,
+`LIE_GLM53_INDEX_WMMA_BOUND`, which requires the existing WMMA option. It
+measures the maximum absolute pooled F16 key and, for each query, the maximum
+absolute F32 query element and sum of absolute F32 head weights. The threshold
+is moved below approximate rank 512 by twice an input-scaled error envelope.
+Scores above the threshold are recomputed by the original F32 scorer before
+the final top-512 selection. Non-finite values and F32 queries outside the
+supported F16 split range trigger full exact rescoring. DECODE is unchanged.
+
+For finite operands, if every matrix score is within `E` of its original F32
+score, an approximate loser below `rank512 - 2E` cannot enter the original
+top 512. The code uses a deliberately generous F32 rounding envelope, plus
+downward rounding of the threshold. **The gfx1151 WMMA accumulation contract
+has not been independently proved against that envelope**, so this remains
+a numerical experiment rather than a certified selection guarantee.
+
+The direct same-input .155 fixture compares all live original F32 scores and
+full top-512 orders at the 2K boundary and original16K shape. At 16K, raw
+WMMA changes four of 2,048 query orderings and one selected set; input-scaled
+exact refinement restores all 2,048 orderings. It recomputes 1,274,598 of
+7,863,808 live scores (16.21%), versus 1,086,603 (13.82%) under the old
+fixed margin. The matrix scorer plus F32 query packing takes 7.059 ms median
+against 101.650 ms for scalar scoring on the same synthetic shape. Those
+times omit refinement and the rest of the model.
+
+One original antirez GLM5.3-Flash Q2 GGUF run used the unchanged 16,384
+physical IDs, eight 2,048-token chunks, context capacity 32,768, cache off,
+C1 greedy generation and 128 output tokens. The new candidate generated all
+128 IDs exactly as the saved scalar control. Its instrumented trace confirms
+77 launches each of matrix scoring, query packing, key maximum, bounded
+threshold and exact refinement, with no scalar PREFILL scorer and no DECODE
+leakage.
+
+| Original 16K/TG128 diagnostic | Scalar control | Fixed-margin WMMA | Input-scaled WMMA |
+|---|---:|---:|---:|
+| Complete prefill, seconds | 67.483 | 72.809 | 92.288 |
+| Complete prefill, tokens/s | 242.789 | 225.027 | 177.532 |
+| Complete decode, tokens/s | 8.489 | 9.613 | 4.660 |
+| GPU prefill idle gap, seconds | 0.152 | 5.249 | 15.063 |
+| IQ2 paired expert kernels, seconds | 10.550 | 12.383 | 20.021 |
+| Q2 scaled expert kernels, seconds | 6.807 | 6.827 | 10.674 |
+| Index scorer + packing + refinement + both selections, seconds | about 5.15 | 2.340 | 5.268 |
+| Generated IDs matching scalar | 128/128 | 128/128 | 128/128 |
+
+The new key-maximum and bounded-threshold kernels together cost 0.051 s.
+Exact refinement costs 4.731 s, including one 2.640 s call; other calls have
+a 27.2 ms median. One IQ2 expert call lasts 7.696 s and one Q2 call 3.912 s.
+The first prefill chunk alone contains 14.947 s of GPU idle intervals. These
+events remain in the reported 92.288 s; no outlier is removed or throughput
+recomputed. The one instrumented run establishes **no complete-prefill or
+decode speedup**. It cannot assign the isolated stalls to this edit, and is
+not canonical .157 performance evidence. The feature remains default OFF.
+
+Two production build attempts failed before GPU admission because unused
+symbols were rejected by `-Werror`; a later CMake-wired fixture build exposed
+one more unused variable. All three exit-code-2 records are retained. The
+corrected production and bound-fixture builds and five focused CTests pass;
+the offline trace analyzer passes 15 tests. Synthetic and original-model GPU children,
+runners and independent closures exit 0. The original model's six stat fields
+remain unchanged; owned processes/groups retire, KFD is empty and the
+original lease is free. Four start/final notices were attempted for both
+scopes but MCP transport failed, so delivery is not claimed. No .157, foreign
+process/service action, dependency installation, tuning or model conversion
+occurred. The active build is configured with both index options OFF and its
+benchmark executable is restored byte for byte to the saved scalar parent
+(`a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1`).
+The tested candidate executable remains under `run/glm53-index-wmma-bound-r1/candidate/`
+(`c9a4b6d70416401e335086029f3e97dc8bc8bc5787fb2c908f2be47ca289f12e`).
+
+- [Machine-readable outcome](../config/glm53-index-wmma-bound-trial.json),
+  [verified model trace](../config/glm53-index-wmma-bound-model16k-attribution.json)
+- [Synthetic result](../evidence/glm53-index-wmma-bound-paired-155-r1/command.stdout),
+  [model result](../evidence/glm53-index-wmma-bound-model16k-155-r1/bench.jsonl)
+- [Model source archive](../evidence/glm53-index-wmma-bound-model-source-r1/source.tar.gz),
+  [GPU closure](../evidence/glm53-index-wmma-bound-model16k-155-r1/strong-closure.json)

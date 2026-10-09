@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash matrix index input-scaled refinement —2026-10-09 UTC.
+The default-OFF WMMA extension replaces the empirical fixed top-512 margin
+with an input-scaled error envelope and exact F32 rescoring. On .155 the
+16K-shaped synthetic fixture restores every top-512 order, recomputing16.21%
+of live scores; the original antirez16K/TG128 run matches all128 scalar output
+IDs. The complete instrumented prefill is only177.532t/s, with15.063s GPU
+idle gaps and isolated multi-second expert/refinement calls; no whole-model
+or .157 performance gain is claimed. Two pre-GPU and one later fixture
+`-Werror` build failures are preserved; corrected builds, focused CTest5/5,
+trace tests15/15 and both
+independent GPU closures pass. The earlier exact pair2 scorer is19.01%
+slower in the direct16K-shaped test and rejected. KFD/lease free; no .157,
+reactive or foreign action. [Full trial](GLM53-INDEX-WMMA-BOUND.md),
+[pair2 result](GLM53-INDEX-PAIR2.md).
+
 Flash sparse-PV reciprocal trial —2026-10-09 UTC.
 Kyojin's one-denominator PV pattern suggests reusing a reciprocal across
 four outputs/head. The first-party HIP candidate changes only PV and lowers

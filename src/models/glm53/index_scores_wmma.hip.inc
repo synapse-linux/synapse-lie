@@ -5,6 +5,7 @@
  * query is represented as two F16 terms, with the F16 pooled key unchanged.
  * Changed dot association remains a numerical qualification requirement. */
 #include <hip/hip_fp16.h>
+#include <cfloat>
 using index_v16h = _Float16 __attribute__((ext_vector_type(16)));
 using index_v8f = float __attribute__((ext_vector_type(8)));
 
@@ -70,6 +71,7 @@ __launch_bounds__(32) __global__ static void index_scores_wmma16(
 /* The preview selector does not change scores. Snapshot its rank-512 score
  * before any exact scorer writes the score matrix. A non-finite preview uses
  * -Inf to request exact rescoring of every visible pool. */
+#if !LIE_GLM53_INDEX_WMMA_BOUND
 __global__ static void index_refine_threshold(float *threshold,
     const float *scores,const int32_t *selected,unsigned position,
     unsigned score_stride) {
@@ -79,6 +81,67 @@ __global__ static void index_refine_threshold(float *threshold,
     threshold[t]=selected_pool<0?-INFINITY:
         scores[(size_t)t*score_stride+(unsigned)selected_pool/4];
 }
+#endif
+
+#if LIE_GLM53_INDEX_WMMA_BOUND
+/* Maximum pooled-key magnitude for the visible chunk. One launch per DSA
+ * layer is cheaper than scanning all keys for every query. A non-finite key
+ * forces the exact scorer instead of trusting approximate matrix scores. */
+__launch_bounds__(256) __global__ static void index_refine_key_max(
+    float *out,const __half *pool,unsigned rows) {
+    unsigned lane=threadIdx.x;
+    float maximum=0;
+    for(size_t i=lane;i<(size_t)rows*128;i+=256) {
+        float x=__half2float(pool[i]);
+        maximum=isfinite(x)?fmaxf(maximum,fabsf(x)):INFINITY;
+    }
+    __shared__ float partial[256];partial[lane]=maximum;
+    __syncthreads();
+    for(unsigned step=128;step;step>>=1) {
+        if(lane<step)partial[lane]=fmaxf(partial[lane],partial[lane+step]);
+        __syncthreads();
+    }
+    if(!lane)out[0]=partial[0];
+}
+
+/* If every approximate score differs from the original by at most E, an
+ * approximate loser below rank512-2E cannot enter the original top512.
+ * The coefficient exceeds a γ256 F32 product/sum bound plus the F16 high/low
+ * representation residue for finite normal operands. This still needs device
+ * validation of the gfx1151 WMMA accumulation contract before qualification. */
+__launch_bounds__(256) __global__ static void index_refine_threshold_bound(
+    float *threshold,const float *scores,const int32_t *selected,
+    const float *query,const float *weights,const float *key_max,
+    unsigned position,unsigned score_stride) {
+    unsigned t=blockIdx.x,lane=threadIdx.x;
+    if(position+t+1<=2048)return;
+    float qmax=0;
+    for(unsigned i=lane;i<4096;i+=256) {
+        float x=query[(size_t)t*4096+i];
+        qmax=isfinite(x)?fmaxf(qmax,fabsf(x)):INFINITY;
+    }
+    __shared__ float partial[256];partial[lane]=qmax;
+    __syncthreads();
+    for(unsigned step=128;step;step>>=1) {
+        if(lane<step)partial[lane]=fmaxf(partial[lane],partial[lane+step]);
+        __syncthreads();
+    }
+    if(lane)return;
+    int32_t selected_pool=selected[(size_t)t*2051+511*4];
+    float rank=selected_pool<0?-INFINITY:
+        scores[(size_t)t*score_stride+(unsigned)selected_pool/4];
+    float kmax=key_max[0];
+    double wsum=0;
+    for(unsigned h=0;h<32;++h)wsum+=fabs((double)weights[(size_t)t*32+h]);
+    if(!isfinite(rank)||!isfinite(partial[0])||partial[0]>65500.0f||
+       !isfinite(kmax)||!isfinite(wsum)) {
+        threshold[t]=-INFINITY;return;
+    }
+    double error=2.0e-4*(double(partial[0])+0.002)*double(kmax)*wsum+1.0e-6;
+    double cut=(double)rank-2.0*error;
+    threshold[t]=cut<-FLT_MAX?-INFINITY:nextafterf((float)cut,-INFINITY);
+}
+#endif
 
 /* Eight independent original-order score reductions per CTA. The loose
  * threshold includes the approximate winners and nearby losers, then uses
@@ -89,7 +152,11 @@ __launch_bounds__(256) __global__ static void index_refine_scores(
     unsigned t=blockIdx.y,visible=position+t+1;
     if(visible<=2048)return;
     unsigned wave=threadIdx.x>>5,lane=threadIdx.x&31;
+#if LIE_GLM53_INDEX_WMMA_BOUND
+    const float cut=threshold[t];
+#else
     const float cut=threshold[t]-1.0e-4f;
+#endif
     const float *q=query+(size_t)t*4096,*w=weights+(size_t)t*32;
     float *out=scores+(size_t)t*score_stride;
     for(unsigned row=blockIdx.x*8+wave;row<visible/4;row+=gridDim.x*8) {

@@ -56,6 +56,27 @@ class TraceIntervals(unittest.TestCase):
         with self.assertRaises(AssertionError):
             MODULE.verify_index_wmma(phases, 8, True)
 
+    def test_input_scaled_index_bound_requires_its_own_kernels(self):
+        names = {'DSA index F32 query packing': 77,
+                 'DSA index WMMA scores': 77,
+                 'DSA index refinement key maximum': 77,
+                 'DSA index refinement bounded threshold': 77,
+                 'DSA index exact refinement': 77}
+        phases = {'prefill': {'stages': [dict(name=k, calls=v) for k, v in names.items()]},
+                  'decode': {'stages': []}}
+        self.assertEqual(MODULE.category('index_refine_key_max(...)'),
+                         'DSA index refinement key maximum')
+        self.assertEqual(MODULE.category('index_refine_threshold_bound(...)'),
+                         'DSA index refinement bounded threshold')
+        self.assertEqual(MODULE.verify_index_wmma(phases, 8, True, True)['bound_key_max_calls'],
+                         77)
+        with self.assertRaises(AssertionError):
+            MODULE.verify_index_wmma(phases, 8, True)
+        phases['decode']['stages'].append(
+            {'name': 'DSA index refinement bounded threshold', 'calls': 1})
+        with self.assertRaises(AssertionError):
+            MODULE.verify_index_wmma(phases, 8, True, True)
+
     def test_chunk_kda_requires_complete_prefill_only_sequence(self):
         names = ['prepare', 'gate_prefix', 'intra', 'kda_inter_off_kernel',
                  'inverse', 'transpose_state', 'kda_fused_h_o', 'finish', 'save_history']

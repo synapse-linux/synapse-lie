@@ -59,6 +59,10 @@ def category(name):
         return 'DSA index WMMA scores'
     if name.startswith('index_refine_threshold('):
         return 'DSA index refinement threshold'
+    if name.startswith('index_refine_key_max('):
+        return 'DSA index refinement key maximum'
+    if name.startswith('index_refine_threshold_bound('):
+        return 'DSA index refinement bounded threshold'
     if name.startswith('index_refine_scores('):
         return 'DSA index exact refinement'
     if name.startswith(('latent_attention(', 'latent_attention_pairs(')):
@@ -175,22 +179,29 @@ def verify_decode_selection(stages, selector, tokens):
     assert calls('DSA ' + other + ' selection') == 0
 
 
-def verify_index_wmma(phases, prefill_chunks, refinement=False):
+def verify_index_wmma(phases, prefill_chunks, refinement=False, bound=False):
     """Require every sparse layer to use the new score and pack path only."""
     assert prefill_chunks >= 2
+    assert not bound or refinement
     calls = lambda phase, name: sum(s['calls'] for s in phases[phase]['stages']
                                     if s['name'] == name)
     expected = 11 * (prefill_chunks - 1)
     assert calls('prefill', 'DSA index F32 query packing') == expected
     assert calls('prefill', 'DSA index WMMA scores') == expected
     assert calls('prefill', 'DSA prefill scores') == 0
-    for name in ('DSA index refinement threshold', 'DSA index exact refinement'):
-        assert calls('prefill', name) == (expected if refinement else 0)
+    for name, enabled in (
+        ('DSA index refinement threshold', refinement and not bound),
+        ('DSA index refinement key maximum', bound),
+        ('DSA index refinement bounded threshold', bound),
+        ('DSA index exact refinement', refinement),
+    ):
+        assert calls('prefill', name) == (expected if enabled else 0)
         assert calls('decode', name) == 0
     for name in ('DSA index F32 query packing', 'DSA index WMMA scores'):
         assert calls('decode', name) == 0
     return {'query_pack_calls': expected, 'matrix_score_calls': expected,
             'refinement_calls': expected if refinement else 0,
+            'bound_key_max_calls': expected if bound else 0,
             'scalar_prefill_score_calls': 0}
 
 
@@ -339,7 +350,8 @@ def verify_chunk_kda(phases, chunks):
 def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='serial',
             expert_prefill='mmq', dense_prefill='mmq', attention_prefill='latent',
             prompt_tokens=2048, hc_decode=False, kda_chunk=False, bf16_matrix=False,
-            router_matrix=False, index_wmma=False, index_refine=False):
+            router_matrix=False, index_wmma=False, index_refine=False,
+            index_refine_bound=False):
     def csv_rows(suffix):
         with (directory / (trace_prefix + '_' + suffix + '.csv')).open(newline='') as source:
             return list(csv.DictReader(source))
@@ -379,7 +391,9 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
     phases = {key: summarize(by_phase[key]) for key in ['setup', 'prefill', 'decode']}
     chunk_kda_invocations = verify_chunk_kda(phases, chunks) if kda_chunk else None
     assert not index_refine or index_wmma
-    index_wmma_invocations = verify_index_wmma(phases, chunks, index_refine) if index_wmma else None
+    assert not index_refine_bound or index_refine
+    index_wmma_invocations = verify_index_wmma(
+        phases, chunks, index_refine, index_refine_bound) if index_wmma else None
     projections = verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill,
                                                attention_prefill, chunks, hc_decode, bf16_matrix, router_matrix)
     chunk_stats = []
@@ -421,6 +435,7 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
             'hc_decode': hc_decode,
             'kda_chunk': kda_chunk, 'chunk_kda_invocations': chunk_kda_invocations,
             'index_wmma': index_wmma, 'index_refine': index_refine,
+            'index_refine_bound': index_refine_bound,
             'index_wmma_invocations': index_wmma_invocations,
             'bf16_matrix': bf16_matrix,
             'router_matrix': router_matrix,
@@ -458,11 +473,13 @@ def main():
     parser.add_argument('--router-matrix', action='store_true')
     parser.add_argument('--index-wmma', action='store_true')
     parser.add_argument('--index-refine', action='store_true')
+    parser.add_argument('--index-refine-bound', action='store_true')
     args = parser.parse_args()
     result = analyze(args.directory, args.control, args.trace_prefix, args.decode_selector,
                      args.expert_prefill, args.dense_prefill, args.attention_prefill,
                      args.prompt_tokens, args.hc_decode, args.kda_chunk, args.bf16_matrix,
-                     args.router_matrix, args.index_wmma, args.index_refine)
+                     args.router_matrix, args.index_wmma, args.index_refine,
+                     args.index_refine_bound)
     with args.output.open('x') as out:
         json.dump(result, out, indent=2, allow_nan=False)
         out.write('\n')

@@ -1,0 +1,122 @@
+{
+  "schema": "synapse-lie.glm53-index-wmma-bound-trial.v1",
+  "host": "192.168.5.155",
+  "model": "original antirez GLM5.3-Flash Q2 GGUF",
+  "point": {
+    "physical_prompt_tokens": 16384,
+    "prefill_chunks": 8,
+    "chunk_tokens": 2048,
+    "generated_tokens": 128,
+    "context_capacity": 32768,
+    "cache": "off",
+    "users": 1
+  },
+  "selection": {
+    "synthetic_checked_rows": 2048,
+    "changed_without_refinement": 4,
+    "changed_with_input_scaled_refinement": 0,
+    "exact_refined_scores": 1274598,
+    "live_scores": 7863808,
+    "refined_fraction": 0.16208406919395793,
+    "original_model_output_ids_equal_scalar": true,
+    "independent_quality_qualification": false
+  },
+  "profiled_model": {
+    "prefill_seconds": 92.287747014,
+    "prefill_tokens_per_second": 177.53169331909854,
+    "decode_seconds": 27.46684442,
+    "decode_tokens_per_second": 4.6601640160307864,
+    "prefill_gpu_gap_seconds": 15.062783779,
+    "index_wmma_seconds": 0.319505375,
+    "query_pack_seconds": 0.035310531,
+    "key_max_seconds": 0.032483919,
+    "bound_threshold_seconds": 0.01891052,
+    "exact_refinement_seconds": 4.731238513,
+    "both_selections_seconds": 0.130978162,
+    "iq2_experts_seconds": 20.021049375,
+    "q2_experts_seconds": 10.674099929
+  },
+  "gate": {
+    "default_off": true,
+    "whole_prefill_speedup_established": false,
+    "canonical_157_performance": false,
+    "wmma_error_bound_independently_certified": false,
+    "reason": "One profiled run has large isolated kernel stalls and idle gaps; input-scaled error envelope still needs gfx1151 WMMA contract proof."
+  },
+  "build": {
+    "pre_gpu_exit_codes": [
+      2,
+      2
+    ],
+    "final_exit_code": 0,
+    "focused_ctest": "5/5",
+    "trace_tests": "15/15",
+    "post_model_fixture_exit_codes": [
+      2,
+      0
+    ],
+    "final_default_off_configured": true
+  },
+  "gpu_scope": {
+    "synthetic_child_exit": 0,
+    "model_child_exit": 0,
+    "independent_strong_closures": 2,
+    "model_stat_identity_unchanged": true,
+    "kfd_empty": true,
+    "original_lease_free": true,
+    "peer_delivery_claimed": false,
+    "other_host_access": false
+  },
+  "artifacts": {
+    "synthetic_plan": {
+      "path": "config/glm53-index-wmma-bound-paired-155-r1-plan.json",
+      "sha256": "6a75f2a65b7deb977673ff0025cf927ede732ac9e7fc0e4b7f7682be4f090cd3"
+    },
+    "synthetic_output": {
+      "path": "evidence/glm53-index-wmma-bound-paired-155-r1/command.stdout",
+      "sha256": "2eafe3f324f598d9ccd5f883b561add2fe2df22a88d6abb65f5ae35f5911a7d0"
+    },
+    "synthetic_closure": {
+      "path": "evidence/glm53-index-wmma-bound-paired-155-r1/strong-closure.json",
+      "sha256": "7ea3a04d4205c39e3d6d9aab9ff9f9d20d91ad8dca4e9b3e73748b8c3e4a5ec9"
+    },
+    "model_plan": {
+      "path": "config/glm53-index-wmma-bound-model16k-155-r1-plan.json",
+      "sha256": "4387ad5077eb665501d6d5d7437b9db622cd2e84b79871bd470b2db5251638a4"
+    },
+    "model_bench": {
+      "path": "evidence/glm53-index-wmma-bound-model16k-155-r1/bench.jsonl",
+      "sha256": "79ae4e724a508f2a80fca105825662369dc84eb4926c1c83ac9dac69ea1d4717"
+    },
+    "model_attribution": {
+      "path": "config/glm53-index-wmma-bound-model16k-attribution.json",
+      "sha256": "c11a819dc7312537a94ce8c9c7397ff011bb0dc6d86fcbf4aa64a59976b7caae"
+    },
+    "model_closure": {
+      "path": "evidence/glm53-index-wmma-bound-model16k-155-r1/strong-closure.json",
+      "sha256": "5d003f5495b030a81708ac2e3f2126ffa734cd14847f37f75fd7ff0b6d50d38a"
+    },
+    "source_archive": {
+      "path": "evidence/glm53-index-wmma-bound-model-source-r1/source.tar.gz",
+      "sha256": "673ddbe50bc24d680c0d9e6ec8fe3bbeb24e45e54f202061feda2b56a4fe6034"
+    },
+    "candidate_binary": {
+      "path": "run/glm53-index-wmma-bound-r1/candidate/synapse-lie-bench",
+      "sha256": "c9a4b6d70416401e335086029f3e97dc8bc8bc5787fb2c908f2be47ca289f12e"
+    },
+    "parent_binary": {
+      "path": "run/glm53-index-wmma-bound-r1/parent/synapse-lie-bench",
+      "sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1"
+    }
+  },
+  "model_stat_fields": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791395604000000000
+    }
+  }
+}

@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The opt-in GLM matrix indexer now has an input-scaled exact-F32 refinement
+trial. On .155 it restores all 2,048 synthetic top-512 orders and all 128
+original-model output IDs, but the one instrumented 16K prefill is 177.532
+tokens/s with several isolated stalls. No whole-model speedup is established;
+the feature stays default OFF. A separate exact paired-query scalar trial is
+19.01% slower at the 16K-shaped component and was rejected.
+[Matrix trial and limits](docs/GLM53-INDEX-WMMA-BOUND.md),
+[paired-query rejection](docs/GLM53-INDEX-PAIR2.md).
+
 A GLM sparse-PV reciprocal trial cut 64 compiled full-division sequences to16,
 but its original16K model run had no steady PV gain, a 5.385s PV outlier and
 generated-ID divergence at token20. The candidate was rejected; active source
