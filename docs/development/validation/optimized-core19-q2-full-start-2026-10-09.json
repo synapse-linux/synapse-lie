@@ -1,0 +1,593 @@
+{
+  "schema": "synapse-lie.optimized-core19-q2-full-start.v1",
+  "manifest_sha256": "429ee344a7a2ea89146f3cda68c27a1a18fb2b94e6abbdef5da80b20e3d0a461",
+  "source_merge": "aa9686976572d07be588c803426ec1082cc4fcfd",
+  "compiled_runtime_source": "900f59141d30d58e49b80796a962d541beb93b95",
+  "binary": {
+    "synapse-lie-server": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-optimized-core19-q2-full-20261009-r3/synapse-lie-server",
+      "bytes": 51491968,
+      "sha256": "f7c4d148bb898a209de8d7861970f41e32db6a536d3065b248c58994dad5d755"
+    }
+  },
+  "scope": "Original Q2 only; full pinned Mini07034484 Core19, all19 tasks in frozen order, one attempt each, C1, stop before next task on first verifier nonpass/exception/infrastructure failure. Source900f5914 merged in developaa968697, host-built optimized provider. Native262144/chunk2048/RAM4096/greedyAR/thinkingON-xhigh/noMTP/SSDoff/output16384/reasoning-budget8192, explicit Terminus JSON schema, private patched Harbor0.20/LiteLLM1.103.2 recovery (max3calls/49152 received tokens/1800s per query), no transport retries. Agent3h per task, max60h window+review30min. Per-task API/Prometheus/canonical PP/TG, attempts, log error audit; human pipeline log and passive telemetry; CPU98/lowerSSD guard. Original tasks/grader/runner unchanged; external agent profile differs from historical run. No UD/benchmark sweep/remote build/modelhash/conversion/install/tuning/DS4 mutation. Five original FDs through collection/hash/review/strong closure, release and THREE final peer notices; DGX excluded by explicit owner instruction. No future grant.",
+  "profile": {
+    "temperature": 0,
+    "reasoning_effort": "xhigh",
+    "interleaved_thinking": false,
+    "llm_call_kwargs": {
+      "lie_recovery": {
+        "max_attempts": 3,
+        "max_output_tokens": 49152,
+        "timeout_seconds": 1800
+      },
+      "require_response_format": true,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "terminus_command_response",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "analysis": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "commands": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "keystrokes": {
+                      "type": "string"
+                    },
+                    "duration": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 60
+                    }
+                  },
+                  "required": [
+                    "keystrokes",
+                    "duration"
+                  ]
+                }
+              },
+              "task_complete": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "analysis",
+              "plan",
+              "commands",
+              "task_complete"
+            ]
+          }
+        }
+      },
+      "max_tokens": 16384,
+      "extra_body": {
+        "reasoning_budget": 8192,
+        "top_k": 0,
+        "min_p": 0
+      }
+    }
+  },
+  "evaluation": {
+    "suite": "core19",
+    "tasks_per_model": 19,
+    "concurrency": 1,
+    "attempts": 1,
+    "conditional_second_attempt": false,
+    "agent_timeout_seconds": 10800,
+    "harness": "Harbor0.20.0/Terminus-2v2.0.0",
+    "native_function_calls_exercised": false,
+    "max_output_tokens_server_cap": 16384,
+    "truncate_and_infrastructure_errors_preserved": true,
+    "diagnostic_subset_not_full_score": false,
+    "harness_interleaved_thinking": false,
+    "harness_history_policy_note": "Interleaved thinking stays false; private hash-bound Harbor recovery and explicit schema/budget profile differ from historical baseline; original tasks/grader/runner unchanged.",
+    "whole_window_seconds": 216000,
+    "selected_tasks": [
+      "break-filter-js-from-html",
+      "fix-ocaml-gc",
+      "pypi-server",
+      "nginx-request-logging",
+      "git-leak-recovery",
+      "fix-git",
+      "cobol-modernization",
+      "regex-log",
+      "headless-terminal",
+      "mailman",
+      "sqlite-with-gcov",
+      "sparql-university",
+      "llm-inference-batching-scheduler",
+      "configure-git-webserver",
+      "build-cython-ext",
+      "extract-elf",
+      "openssl-selfsigned-cert",
+      "overfull-hbox",
+      "mteb-retrieve"
+    ],
+    "stop_at_first_failure": true,
+    "order_note": "Previously failing first task, then fix-ocaml-gc, then the other17 pinned tasks; full19 re-run with one attempt.",
+    "jobs": [
+      {
+        "task": "break-filter-js-from-html",
+        "job_name": "lie-opt-q2-full-r1-01-break-filter-js-from-html"
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "job_name": "lie-opt-q2-full-r1-02-fix-ocaml-gc"
+      },
+      {
+        "task": "pypi-server",
+        "job_name": "lie-opt-q2-full-r1-03-pypi-server"
+      },
+      {
+        "task": "nginx-request-logging",
+        "job_name": "lie-opt-q2-full-r1-04-nginx-request-logging"
+      },
+      {
+        "task": "git-leak-recovery",
+        "job_name": "lie-opt-q2-full-r1-05-git-leak-recovery"
+      },
+      {
+        "task": "fix-git",
+        "job_name": "lie-opt-q2-full-r1-06-fix-git"
+      },
+      {
+        "task": "cobol-modernization",
+        "job_name": "lie-opt-q2-full-r1-07-cobol-modernization"
+      },
+      {
+        "task": "regex-log",
+        "job_name": "lie-opt-q2-full-r1-08-regex-log"
+      },
+      {
+        "task": "headless-terminal",
+        "job_name": "lie-opt-q2-full-r1-09-headless-terminal"
+      },
+      {
+        "task": "mailman",
+        "job_name": "lie-opt-q2-full-r1-10-mailman"
+      },
+      {
+        "task": "sqlite-with-gcov",
+        "job_name": "lie-opt-q2-full-r1-11-sqlite-with-gcov"
+      },
+      {
+        "task": "sparql-university",
+        "job_name": "lie-opt-q2-full-r1-12-sparql-university"
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "job_name": "lie-opt-q2-full-r1-13-llm-inference-batching-scheduler"
+      },
+      {
+        "task": "configure-git-webserver",
+        "job_name": "lie-opt-q2-full-r1-14-configure-git-webserver"
+      },
+      {
+        "task": "build-cython-ext",
+        "job_name": "lie-opt-q2-full-r1-15-build-cython-ext"
+      },
+      {
+        "task": "extract-elf",
+        "job_name": "lie-opt-q2-full-r1-16-extract-elf"
+      },
+      {
+        "task": "openssl-selfsigned-cert",
+        "job_name": "lie-opt-q2-full-r1-17-openssl-selfsigned-cert"
+      },
+      {
+        "task": "overfull-hbox",
+        "job_name": "lie-opt-q2-full-r1-18-overfull-hbox"
+      },
+      {
+        "task": "mteb-retrieve",
+        "job_name": "lie-opt-q2-full-r1-19-mteb-retrieve"
+      }
+    ],
+    "per_task_synchronous_audit": true
+  },
+  "admission": {
+    "state": "CORE19_ADMITTED",
+    "commands": [],
+    "manifest_sha256": "429ee344a7a2ea89146f3cda68c27a1a18fb2b94e6abbdef5da80b20e3d0a461",
+    "gpu_reserved": false,
+    "future_grant": false,
+    "admitted_at": "2026-10-09T15:05:42.208448+00:00",
+    "supervisor": {
+      "pid": 326958,
+      "state": "R",
+      "group": 326958,
+      "session": 326958,
+      "start_ticks": 11797439
+    },
+    "preflight": {
+      "memory": {
+        "MemTotal": "131001516 kB",
+        "MemAvailable": "127792288 kB"
+      },
+      "temperatures": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "value_c": 35.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "value_c": 46.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "value_c": 34.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp4_input",
+          "limit_c": 85.0,
+          "value_c": 35.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp6_input",
+          "limit_c": 85.0,
+          "value_c": 35.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp7_input",
+          "limit_c": 85.0,
+          "value_c": 34.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp8_input",
+          "limit_c": 85.0,
+          "value_c": 34.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp9_input",
+          "limit_c": 85.0,
+          "value_c": 35.85
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon2/temp1_input",
+          "limit_c": null,
+          "value_c": 37.0
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon3/temp1_input",
+          "limit_c": 98.0,
+          "value_c": 40.75
+        }
+      ]
+    },
+    "original_lease_fds": [
+      {
+        "fd": 3,
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+        "device": 53,
+        "inode": 4486194
+      },
+      {
+        "fd": 4,
+        "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+        "device": 53,
+        "inode": 3232146
+      },
+      {
+        "fd": 5,
+        "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+        "device": 53,
+        "inode": 3206482
+      },
+      {
+        "fd": 6,
+        "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+        "device": 53,
+        "inode": 3228451
+      },
+      {
+        "fd": 7,
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+        "device": 53,
+        "inode": 5078770
+      }
+    ]
+  },
+  "session_snapshot": {
+    "state": "RUNNER-01",
+    "variant": "q2",
+    "started_at": "2026-10-09T15:05:42.248011+00:00",
+    "commands": [
+      {
+        "name": "reasoning-probe",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-optimized-core19-q2-full-20261009-r3/probe.py"
+        ],
+        "started_at": "2026-10-09T15:05:52.280573+00:00",
+        "identity": {
+          "pid": 327020,
+          "state": "R",
+          "group": 326963,
+          "session": 326963,
+          "start_ticks": 11798510
+        },
+        "actual_exit_code": 0,
+        "ended_at": "2026-10-09T15:06:06.288951+00:00"
+      },
+      {
+        "name": "doctor",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-optimized-core19-q2-full-20261009-r3/runner-profile.py",
+          "doctor",
+          "--endpoint",
+          "http://127.0.0.1:8000/v1",
+          "--model",
+          "qwen3.8-flash-next",
+          "--suite",
+          "core19"
+        ],
+        "started_at": "2026-10-09T15:06:06.290843+00:00",
+        "identity": {
+          "pid": 327026,
+          "state": "R",
+          "group": 326963,
+          "session": 326963,
+          "start_ticks": 11799911
+        },
+        "actual_exit_code": 0,
+        "ended_at": "2026-10-09T15:06:07.294943+00:00"
+      },
+      {
+        "name": "runner-01",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-optimized-core19-q2-full-20261009-r3/runner-profile.py",
+          "run",
+          "--endpoint",
+          "http://127.0.0.1:8000/v1",
+          "--model",
+          "qwen3.8-flash-next",
+          "--suite",
+          "core19",
+          "--task",
+          "break-filter-js-from-html",
+          "--platform",
+          "strix-halo",
+          "--model-name",
+          "Qwen3.8-Flash-Next",
+          "--engine",
+          "synapse-lie",
+          "--engine-version",
+          "aa9686976572d07be588c803426ec1082cc4fcfd",
+          "--backend",
+          "rocm",
+          "--backend-version",
+          "7.2.4",
+          "--quant",
+          "Q2",
+          "--inference-profile",
+          "optimized-recovery-schema-budget8192-greedy-xhigh",
+          "--attempts",
+          "1",
+          "--concurrency",
+          "1",
+          "--agent-timeout",
+          "10800",
+          "--job-name",
+          "lie-opt-q2-full-r1-01-break-filter-js-from-html"
+        ],
+        "started_at": "2026-10-09T15:06:07.299376+00:00",
+        "identity": {
+          "pid": 327088,
+          "state": "R",
+          "group": 326963,
+          "session": 326963,
+          "start_ticks": 11800012
+        }
+      }
+    ],
+    "server": {
+      "pid": 326964,
+      "state": "R",
+      "group": 326963,
+      "session": 326963,
+      "start_ticks": 11797508
+    },
+    "scope": "Core-19 Q2 full suite, optimized numerical provider and explicit recovery profile, one attempt each; stop at first failure; no native OpenAI function coverage inferred",
+    "server_argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-optimized-core19-q2-full-20261009-r3/synapse-lie-server",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--model-id",
+      "qwen3.8-flash-next",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "8000",
+      "--management-host",
+      "127.0.0.1",
+      "--management-port",
+      "19880",
+      "--context",
+      "262144",
+      "--prefill-chunk",
+      "2048",
+      "--max-active",
+      "1",
+      "--kv-cache-ram-mb",
+      "4096",
+      "--request-timeout-ms",
+      "10800000",
+      "--thinking",
+      "on",
+      "--max-output-tokens",
+      "16384",
+      "--debug-pipeline",
+      "--reasoning-budget",
+      "8192"
+    ],
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "qwen3.8-flash-next",
+          "object": "model",
+          "owned_by": "gufo-embedded-f783fedb",
+          "context_length": 262144,
+          "max_output_tokens": 16384
+        }
+      ]
+    },
+    "ready_at": "2026-10-09T15:05:52.278964+00:00",
+    "task_results": []
+  },
+  "probe": {
+    "state": "ORIGINAL_Q2_REASONING_HTTP_PASS_NOT_PERFORMANCE",
+    "checks": [
+      {
+        "name": "metrics-before",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat-history",
+        "HTTP_status": 200
+      },
+      {
+        "name": "responses",
+        "HTTP_status": 200
+      },
+      {
+        "name": "responses-get",
+        "HTTP_status": 200
+      },
+      {
+        "name": "responses-delete",
+        "HTTP_status": 200
+      },
+      {
+        "name": "responses-sse",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat-tool",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat-tool-history",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat-off",
+        "HTTP_status": 200
+      },
+      {
+        "name": "metrics-after",
+        "HTTP_status": 200
+      },
+      {
+        "name": "prometheus-0",
+        "HTTP_status": 200
+      }
+    ],
+    "native_function_coverage_is_separate_from_Core19": true,
+    "canonical_usage_totals": {
+      "output": 313,
+      "reasoning": 265
+    },
+    "actual_exit_code": 0,
+    "ended_at": "2026-10-09T15:06:06.229591+00:00",
+    "thinking_ON_and_OFF": true,
+    "history_and_tools": true,
+    "Responses_JSON_SSE_and_storage": true
+  },
+  "watcher_launch": {
+    "pid": 3891160,
+    "start_ticks": 500007035,
+    "manifest_sha256": "429ee344a7a2ea89146f3cda68c27a1a18fb2b94e6abbdef5da80b20e3d0a461"
+  },
+  "task_result_at_snapshot": null,
+  "closure_pending": true,
+  "three_peers_DGX_excluded_by_owner": [
+    "01a0fb73-1367-7313-b771-6e721a4155bc",
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+    "01a1173b-a1f8-7012-a112-37039d798596"
+  ],
+  "raw_archive": {
+    "path": "optimized-core19-q2-full-start-2026-10-09.tar.gz",
+    "bytes": 292544,
+    "sha256": "f8cf2e59531f0a5a39082b38fd18a89cbf0e3069b68a3246dd87e06f920b949b",
+    "files": {
+      "admission-observation.json": "9dcbe750b3f00b4ba7f186b5401861a570c30c1d72e632bd09cf48cbcf4676ab",
+      "admit.py": "4c9032b94f353e811194368e10a06ce865e08f9dda3b13ce98b709066b2b23c6",
+      "close-remote.py": "bbae42b3683589af23986c8bc775fd276c17dd37b8a85272292b9f2d0f3de6e5",
+      "common.py": "5a867cfbe21d551e9922fa0716cf4531116e0bdcef16580b2d35775da6d27469",
+      "fresh-command.json": "693c1e545e0d7644b46d9a04c5285a52c3df81ad1ce41d411c6d0ac8b710fb06",
+      "fresh-stdout.json": "379faa35a095087511b57aeea4e9a3738a3e800c229ff18f422f8999143016b9",
+      "gate.py": "9bebadc61b73b62c3fb76dd1c911d00577dab2a9a574389d40ce3e8c29669b6a",
+      "glm-actual-nonuse.json": "c93c5274265e5e8f4ec50bfc8169c27d03d554a1e1b92fffdcf884c6a1ff59b5",
+      "harbor-entry.py": "f58085b932d4583b203e0dcb623b32eecea5e4e161ecf3bf4781772065c366b5",
+      "host-controls.json": "ec807e3bc363ac19f1f1cba4452d6682caaacbe0fd7045a78e462d5935b12b91",
+      "launch-command.json": "2a622336fdacd3894516025c46f337bf0c9e60f324aafe74f1cc3bf27c49f556",
+      "launch-stdout.json": "5ec22512fe52a458e8c03f29050e58b88b9604b35c0a3f1ac83885f018d5e541",
+      "manifest.json": "429ee344a7a2ea89146f3cda68c27a1a18fb2b94e6abbdef5da80b20e3d0a461",
+      "peer-declarations.json": "edd8a0eb78042ff66e734907d728c17b2408f9dd54c10b3ba15ac2fa0669989a",
+      "point-actual-nonuse.json": "efb7e5910a0ef8450e5b6a680beabbf27a5cd1ac6dff546affbe9f77259e5772",
+      "predecessor-command.json": "bd19620523b4387bbf69d8290c6ee7e3bead9e6e7b2fb240d8fc0b14919ce560",
+      "predecessor-summary.json": "d7f4dac6c2fb7efb629b7f2651fcae319b4df0da30126f60d69766821f299be8",
+      "predecessor.json": "6938ba6ca1ffd7e70ab11e6a7dc6a340b6ce4596514adba67295f281e72956b4",
+      "preparation-result.json": "eb92100d720831c6b8b3b02e70620fef593a672b3431611d645bc73f2599bdfa",
+      "prepare-r1-historical.py": "51f188fb80c8eef24efdf4507f21965ef22038a745ed420f6391ca799b4bfb28",
+      "probe-host-controls.json": "ca187a19b3e30a0d6962a21588e305961e0a4f80c8f6e7b1228e3976c5b31734",
+      "probe.py": "842a62655eb168903fdfd324dbd6cb4e327abd7468222e04575d47104414e6c0",
+      "q2-actual-nonuse.json": "9e98abe7c6f9112ed65f02802271aca5bed1925cc99874105e8d731ab3894ced",
+      "q2_process.py": "5180b36f052b8c836039ad203030efcf4f04939752b4b586214395796d408f65",
+      "read-predecessor.py": "a0fc82b89f523d17cd0d47526ac7a42864d162d1ea15ce76b15bb022785e116b",
+      "review-remote.py": "61f1ceac1fdbe94a50bf0d37903920530d78d8c28ea7ed43fc73e8724a588c8d",
+      "runner-profile.py": "82b6d84fbef01043a7f7e6399b42e755984480f3f06c8c8d29783ac84900d56f",
+      "session.py": "2c823c1c0ab3b9d8b0140b7d37f0a838698e5ed215e269e0a52d1bb72cf0c539",
+      "source-inventory.json": "2b9bfd67a381b34f644d34074eba97a54e6152b6d090b189a17aee92fd48eb5f",
+      "stage-profile-host-controls.json": "5aec0969f3dfd9aeebbcb7db2c837e32f3389b7b17b5b85877cd9b89e45e1e36",
+      "stage-remote.py": "6b8d2e54d60aae864606038290d043d5b5d2789b45571c5ec1781de7be074584",
+      "stage-result.json": "93b3c8e607ebf88f17095a01e95b15c7b3153438dabce60a6f3fa25d88c7571f",
+      "stage.py": "cd6be5516ef14efad12bbbfa229249972626ef34227bee773e308b7c004d7d8a",
+      "unpack-result.json": "a4c5bbbd6d4f12276186e0f660cd3c1fb9e5dd9a870c9fbc9fb6d2faf59128f7",
+      "unpack-stage.py": "e4adcb57078a45631e693863c326026f316110700ab0f610b3e41b7ce09c90de",
+      "upload-result.json": "bb3b64c0d5b6d534456d988c00a488e04b7fe2e0e05d28db27273803f995f430",
+      "watch.py": "500b9de6e3028f15385560173fd2d0ed3c75cfd87251326b67a3dbf556f80a25",
+      "watcher-identity.json": "17ef9481aac8197ef915ca9a1ba1823035a67815c19ba5e6744535fdce9fa033",
+      "watcher-launch.json": "1ae1fc5a38b6cd6373446105d1dcf23a0665ed6b5d09a7ba321e467a6685fd85",
+      "watcher-observation-command.json": "a5ebdcfcd2152701ab3fc55f3269de9f30e56a81228fee80cec515d9387ac30b",
+      "watcher-observation.json": "749efc06d5663d1f2ad72596a364de15fc1b8e7ab9b1ef747cf49616c884eb4d",
+      "watcher.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "window.py": "281257c1e301f060b8eb6b7681eeeff94f2560ab94f4fc5d5f251ddbf3e7141a"
+    }
+  }
+}

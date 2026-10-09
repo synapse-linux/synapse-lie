@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Optimized Core-19 full suite started — October 9, 2026
+
+The complete numerical provider and shared-core fixes merge into `develop` at
+`aa968697`, with the reviewed feature tree unchanged. No push occurs.
+The owner requests all 19 original-Q2 Core-19 tasks, one attempt/C1, stopping
+before the next task on the first failure. The new explicit private Harbor
+recovery/schema profile uses thinking xhigh, greedy AR, output16384 and
+reasoning8192. Original task, grader and pinned runner files are unchanged;
+this agent profile is distinct from the historical baseline.
+
+The `.157` r3 window starts at15:05:42 UTC; the bounded HTTP reasoning/tool/
+Responses/metrics probe and doctor pass. `break-filter-js-from-html` starts
+at15:06:07 UTC. Every finished task has a synchronous saved-data audit of its
+verdict, exceptions, main-chat attempts, log markers and separate canonical
+PP/TG deltas, including the Prometheus/core check. DGX is excluded from new
+notices by owner instruction; the other three peers and five leases remain.
+The [start receipt](development/validation/optimized-core19-q2-full-start-2026-10-09.json)
+is a live snapshot, not a task score or final closure.
+
 ## Complete retained Q2 provider — October 9, 2026
 
 The complete retained Q2 numerical source is now composed with the current
