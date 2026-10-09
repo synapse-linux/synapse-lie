@@ -28,6 +28,9 @@ struct lie_cuda_modelopt_model {
     lie_cuda_modelopt_prefill *prefill;
     lie_cuda_modelopt_serial *serial;
     lie_cuda_modelopt_model_phase phase;
+    lie_cuda_modelopt_warm_phase warm_phase;
+    int32_t *warm_tokens;
+    uint32_t warm_rows;
     uint32_t binding_count,tables_pinned,resource_setup_held;
     uint32_t table_reads_ready,resources_ready,decode_ready,prefill_ready,serial_ready;
     uint32_t decode_borrowed,prefill_borrowed,serial_borrowed,failed;
@@ -204,10 +207,104 @@ lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *r,
     if(r->phase==LIE_MODELOPT_MODEL_READY) {*ready=1;return LIE_OK;}
     return fail(e,LIE_INVALID,"ModelOpt model has an invalid phase");
 }
+lie_status lie_cuda_modelopt_model_warm_begin(lie_cuda_modelopt_model *r,
+    lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(r->phase!=LIE_MODELOPT_MODEL_READY ||
+       r->warm_phase!=LIE_MODELOPT_WARM_IDLE ||
+       r->decode_borrowed || r->prefill_borrowed || r->serial_borrowed ||
+       !r->prefill || !r->resources || !r->completion ||
+       !r->options.prefill.kept_device_budget_bytes)
+        return fail(e,LIE_INVALID,"ModelOpt synthetic warm needs idle retained-point resources");
+    uint64_t rows=(uint64_t)r->options.resources.prefill_rows+19;
+    if(rows>r->options.resources.capacity)rows=r->options.resources.capacity;
+    uint64_t metadata=sizeof(*r)+(uint64_t)r->binding_count*sizeof(*r->bindings);
+    if(!rows || rows>UINT32_MAX || rows>SIZE_MAX/sizeof(*r->warm_tokens) ||
+       metadata>r->options.metadata_budget_bytes ||
+       rows*sizeof(*r->warm_tokens)>r->options.metadata_budget_bytes-metadata)
+        return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt synthetic warm tokens exceed metadata budget");
+    r->warm_tokens=calloc((size_t)rows,sizeof(*r->warm_tokens));
+    if(!r->warm_tokens)
+        return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt synthetic warm tokens");
+    r->warm_rows=(uint32_t)rows;
+    uint32_t keep_at=r->warm_rows>1?r->warm_rows-1:1;
+    s=lie_cuda_modelopt_prefill_begin_kept(r->prefill,r->warm_tokens,
+        r->warm_rows,keep_at,e);
+    if(s!=LIE_OK) {
+        free(r->warm_tokens);r->warm_tokens=NULL;r->warm_rows=0;
+        lie_cuda_modelopt_prefill_state state;
+        if(lie_cuda_modelopt_prefill_snapshot(r->prefill,&state,NULL)==LIE_OK &&
+           state.failed)return poison(r,s);
+        return s;
+    }
+    r->warm_phase=LIE_MODELOPT_WARM_PREFILL;
+    return LIE_OK;
+}
+lie_status lie_cuda_modelopt_model_warm_advance(lie_cuda_modelopt_model *r,
+    uint32_t *ready,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(!ready || r->phase!=LIE_MODELOPT_MODEL_READY ||
+       r->decode_borrowed || r->prefill_borrowed || r->serial_borrowed ||
+       r->warm_phase==LIE_MODELOPT_WARM_IDLE)
+        return fail(e,LIE_INVALID,"ModelOpt synthetic warm has no active frontier");
+    *ready=0;
+    if(r->warm_phase==LIE_MODELOPT_WARM_PREFILL) {
+        uint32_t done=0;
+        s=lie_cuda_modelopt_prefill_advance(r->prefill,&done,e);
+        if(s!=LIE_OK)return poison(r,s);
+        if(!done)return LIE_OK;
+        int32_t first=0;
+        s=lie_cuda_modelopt_prefill_first(r->prefill,&first,e);
+        if(s!=LIE_OK)return poison(r,s);
+        s=lie_cuda_modelopt_prefill_release(r->prefill,e);
+        if(s!=LIE_OK)return poison(r,s);
+        s=lie_cuda_modelopt_prefill_kept_discard(r->prefill,e);
+        if(s!=LIE_OK)return poison(r,s);
+        lie_cuda_modelopt_resource_view view;
+        s=lie_cuda_modelopt_resources_borrow(r->resources,&view,
+            &r->resource_setup_ticket,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->resource_setup_held=1;
+        s=lie_cuda_modelopt_resources_reset(r->resources,
+            r->resource_setup_ticket,e);
+        if(s!=LIE_OK)return poison(r,s);
+        s=lie_cuda_modelopt_resources_retire(r->resources,
+            r->resource_setup_ticket,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->resource_setup_held=0;
+        s=lie_cuda_completion_arm(r->completion,&r->init_ticket,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->warm_phase=LIE_MODELOPT_WARM_RESET;
+        return LIE_OK;
+    }
+    if(r->warm_phase==LIE_MODELOPT_WARM_RESET) {
+        uint32_t done=0;
+        s=lie_cuda_completion_observe(r->completion,r->init_ticket,&done,e);
+        if(s!=LIE_OK)return poison(r,s);
+        if(!done)return LIE_OK;
+        s=lie_cuda_completion_retire(r->completion,r->init_ticket,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->init_ticket=(lie_cuda_completion_ticket){0};
+        free(r->warm_tokens);r->warm_tokens=NULL;
+        r->warm_phase=LIE_MODELOPT_WARM_DONE;
+        *ready=1;return LIE_OK;
+    }
+    if(r->warm_phase==LIE_MODELOPT_WARM_DONE) {*ready=1;return LIE_OK;}
+    return fail(e,LIE_INVALID,"ModelOpt synthetic warm has an invalid phase");
+}
+lie_status lie_cuda_modelopt_model_warm_release(lie_cuda_modelopt_model *r,
+    lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(r->warm_phase!=LIE_MODELOPT_WARM_DONE)
+        return fail(e,LIE_INVALID,"ModelOpt synthetic warm is not complete");
+    r->warm_rows=0;r->warm_phase=LIE_MODELOPT_WARM_IDLE;
+    return LIE_OK;
+}
 lie_status lie_cuda_modelopt_model_decode(lie_cuda_modelopt_model *r,
     lie_cuda_modelopt_decode **out,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(!out || *out || r->decode_borrowed || r->serial_borrowed ||
+       r->warm_phase!=LIE_MODELOPT_WARM_IDLE ||
        r->phase!=LIE_MODELOPT_MODEL_READY || !r->decode)
         return fail(e,LIE_INVALID,"ModelOpt model decode is not ready");
     *out=r->decode;r->decode_borrowed=1;return LIE_OK;
@@ -228,6 +325,7 @@ lie_status lie_cuda_modelopt_model_prefill(lie_cuda_modelopt_model *r,
     lie_cuda_modelopt_prefill **out,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(!out || *out || r->prefill_borrowed || r->serial_borrowed ||
+       r->warm_phase!=LIE_MODELOPT_WARM_IDLE ||
        r->phase!=LIE_MODELOPT_MODEL_READY || !r->prefill)
         return fail(e,LIE_INVALID,"ModelOpt model prefill is not ready");
     *out=r->prefill;r->prefill_borrowed=1;return LIE_OK;
@@ -248,6 +346,7 @@ lie_status lie_cuda_modelopt_model_serial(lie_cuda_modelopt_model *r,
     lie_cuda_modelopt_serial **out,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(!out || *out || r->serial_borrowed ||
+       r->warm_phase!=LIE_MODELOPT_WARM_IDLE ||
        r->decode_borrowed || r->prefill_borrowed ||
        r->phase!=LIE_MODELOPT_MODEL_READY || !r->serial)
         return fail(e,LIE_INVALID,"ModelOpt model serial request is not ready");
@@ -273,14 +372,17 @@ lie_status lie_cuda_modelopt_model_snapshot(lie_cuda_modelopt_model *r,
     *out=(lie_cuda_modelopt_model_state){r->phase,cfg?cfg->ple_count:0,
         r->table_reads_ready,r->resources_ready,r->decode_ready,
         r->prefill_ready,r->serial_ready,r->decode_borrowed,
-        r->prefill_borrowed,r->serial_borrowed,r->failed};
+        r->prefill_borrowed,r->serial_borrowed,r->failed,
+        r->warm_phase,r->warm_rows};
     return LIE_OK;
 }
 lie_status lie_cuda_modelopt_model_close(lie_cuda_modelopt_model **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt model close destination");
     lie_cuda_modelopt_model *r=*out;if(!r)return LIE_OK;
     lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
-    if(r->decode_borrowed || r->prefill_borrowed || r->serial_borrowed)
+    if(r->decode_borrowed || r->prefill_borrowed || r->serial_borrowed ||
+       (!r->failed && r->warm_phase!=LIE_MODELOPT_WARM_IDLE &&
+        r->warm_phase!=LIE_MODELOPT_WARM_DONE))
         return fail(e,LIE_INVALID,"ModelOpt model retains a borrowed inference consumer");
     s=lie_cuda_modelopt_serial_close(&r->serial,e);if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_prefill_close(&r->prefill,e);if(s!=LIE_OK)return s;
@@ -313,5 +415,5 @@ lie_status lie_cuda_modelopt_model_close(lie_cuda_modelopt_model **out,lie_error
     }
     s=lie_qwen_ple_pipeline_close(&r->tables,e);if(s!=LIE_OK)return s;
     for(uint32_t i=r->binding_count;i--;)lie_qwen_ple_weights_close(&r->bindings[i]);
-    free(r->bindings);free(r);*out=NULL;return LIE_OK;
+    free(r->warm_tokens);free(r->bindings);free(r);*out=NULL;return LIE_OK;
 }

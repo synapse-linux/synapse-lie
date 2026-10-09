@@ -8,12 +8,17 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_MODEL_ABI 4u
+#define LIE_CUDA_MODELOPT_MODEL_ABI 5u
 typedef struct lie_cuda_modelopt_model lie_cuda_modelopt_model;
 typedef enum {
     LIE_MODELOPT_MODEL_TABLES,LIE_MODELOPT_MODEL_INIT_GPU,
     LIE_MODELOPT_MODEL_READY,LIE_MODELOPT_MODEL_FAILED
 } lie_cuda_modelopt_model_phase;
+typedef enum {
+    LIE_MODELOPT_WARM_IDLE,LIE_MODELOPT_WARM_PREFILL,
+    LIE_MODELOPT_WARM_RESET,LIE_MODELOPT_WARM_DONE,
+    LIE_MODELOPT_WARM_FAILED
+} lie_cuda_modelopt_warm_phase;
 typedef struct {
     uint32_t abi_version,struct_bytes;
     lie_qwen_ple_pipeline_options tables;
@@ -31,6 +36,8 @@ typedef struct {
     lie_cuda_modelopt_model_phase phase;
     uint32_t tables,table_reads_ready,resources_ready,decode_ready,prefill_ready;
     uint32_t serial_ready,decode_borrowed,prefill_borrowed,serial_borrowed,failed;
+    lie_cuda_modelopt_warm_phase warm_phase;
+    uint32_t warm_rows;
 } lie_cuda_modelopt_model_state;
 /* C17 text-only TP1 startup owner. The client owns an independently opened
  * ModelOpt catalogue, queued CUDA memory, direct I/O queue and shared wake.
@@ -47,6 +54,15 @@ lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *
  * request forward. ready=1 only after queued State initialization completes. */
 lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *,
     uint32_t *ready,lie_error *);
+/* Original decode.py::warm synthetic prompt: zeros of length
+ * min(prefill_rows+19,capacity), keep_at=max(1,length-1), then discard the
+ * retained point and reset State. It uses the existing prefill and CUDA queue
+ * and owns no additional thread or stream. A kept-point budget is required.
+ * Caller must advance to DONE and release before requesting a consumer. */
+lie_status lie_cuda_modelopt_model_warm_begin(lie_cuda_modelopt_model *,lie_error *);
+lie_status lie_cuda_modelopt_model_warm_advance(lie_cuda_modelopt_model *,
+    uint32_t *ready,lie_error *);
+lie_status lie_cuda_modelopt_model_warm_release(lie_cuda_modelopt_model *,lie_error *);
 /* Checked consumer loans. A client may retain direct prefill and decode
  * handles together; their shared resource ticket admits one active window.
  * The serial request loan excludes direct consumer loans. Return every loan

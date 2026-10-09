@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt synthetic warm — source conversion, 2026-10-09
+
+The C17 model owner now runs the original `decode.py::warm` text prompt on
+demand: `min(prefill_rows + 19, capacity)` zero tokens, a kept point at
+`max(1, length - 1)`, full first-token sampling, kept-point discard, and an
+ordered State reset. Completion of that reset is observed through the existing
+CUDA queue bridge before the owner admits a client. The warm controller holds
+no new thread or stream. This is source-only; the CUDA graph capture/warm
+sequence and automatic startup selection are still open, so it is not yet a
+performance qualification.
+
 ## ModelOpt text kept point — source conversion, 2026-10-09
 
 The new ModelOpt kept-point path follows pinned
@@ -59,7 +70,7 @@ rows using the history that the current chunk will leave, commit all current
 rows, run the head only on the final chunk, and sample the first token at
 position `len(prompt)`. It borrows the same exclusive resource ticket that
 the decode owner now borrows per active window. The model owner creates both
-consumers after CUDA initialization; current Model ABI 4 exposes them with
+consumers after CUDA initialization; current Model ABI 5 exposes them with
 the serial request owner.
 
 This entry records the earlier fresh-prompt slice. Interior `Cut`, stop-point

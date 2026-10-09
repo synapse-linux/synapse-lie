@@ -3,6 +3,10 @@
 
 ## ModelOpt serial prompt source
 
+An on-demand synthetic warm now follows TensorFold's zero-token prompt,
+one-token-early kept point, first sample and State reset before client loans.
+The graph capture path and GPU parity tests remain open.
+
 The C17 ModelOpt model owner now exposes a separate serial prefill consumer.
 It resets the retained State on the shared CUDA queue, commits prompt chunks,
 issues the next chunk's n-gram read-ahead and samples the final row's first

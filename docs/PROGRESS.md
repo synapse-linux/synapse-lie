@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt synthetic warm — 2026-10-09
+
+The ModelOpt model owner now admits the original synthetic warm prompt when
+its consumers are idle: `min(prefill_rows + 19, capacity)` zero tokens,
+`keep_at=max(1,length-1)`, complete prefill/first-token sampling, retained
+point discard and State reset on the shared CUDA queue. It polls that reset
+through the existing completion bridge before making consumer loans available.
+Model ABI is 5. Source syntax passes locally; graph capture, original-weight
+CUDA execution, numerical parity and matched PP/TG remain unverified.
+
 ## ModelOpt text kept point and interior Cut — 2026-10-09
 
 The ModelOpt prefill now accepts one text `keep_at` point and retains a

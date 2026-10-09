@@ -18,7 +18,8 @@ resume in source, with exact token-prefix validation and completed stop-point
 callbacks. A shared cache-prefix copy primitive and ModelOpt resource wrapper
 are connected in source. Durable multi-point cache ownership and
 full OpenAI request control still remain open alongside MTP/vision,
-warm/graphs and measured parity.
+graph capture and measured parity. Its on-demand synthetic warm follows the
+original zero-token/Cut/first-sample/reset sequence in source.
 
 The ModelOpt serial resource owner now allocates independent State, both
 Buffer modes, numerical scratch and retained fault collection on the shared
