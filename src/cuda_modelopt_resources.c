@@ -330,6 +330,7 @@ lie_status lie_cuda_modelopt_resources_copy_prefix(
        destination->layout.options.kv_bits!=source->layout.options.kv_bits ||
        !point->position || point->position>source->position ||
        point->position>destination->layout.options.capacity ||
+       !source->faults.host_result || *source->faults.host_result ||
        !source->state_view.layout || !destination->state_view.layout ||
        !source->state_view.states || !destination->state_view.states)
         return fail(e,LIE_INVALID,"ModelOpt prefix copy needs distinct compatible active States");
