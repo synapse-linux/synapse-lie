@@ -12,7 +12,7 @@ original-format decoder. This distinction governs the next trials:
 | Kyojin idea | Current LIE position | Next original-weight question |
 |---|---|---|
 | Group assignments by expert and reuse a weight tile across rows | Already connected in `qwen_routed.hip.cpp`, with 16-row bucket padding and paired gate/up IQ2 | Can a better task-to-CTA mapping reduce empty slots and short-tile work without a host count readback or worse occupancy? |
-| Choose GEMM work by actual shape | Original-I8 Q8 BK4 candidate compiles without spills; the wide K16384/M4096 shape is only 96 calls in 16K | Screen the **routed IQ2/Q2** shape policy before a complete-model wide-Q8 test; keep PREFILL and DECODE choices separate. |
+| Choose GEMM work by actual shape | Original-I8 Q8 BK4 candidate compiles without spills; the older screen counted 96 wide K16384/M4096 calls, while the later R2 trace counts 88 calls and 0.979 s | Screen the **routed IQ2/Q2** shape policy before a complete-model wide-Q8 test; keep PREFILL and DECODE choices separate. |
 | Overlap weight fetch/decode with matrix work | Routed IQ2/Q2 already fetch one stage ahead; its per-block codebook, sign and affine decode still run inside the hot K loop | An [IQ2 superblock-scale reuse candidate](GLM53-IQ2-SCALE-REUSE.md) compiles without spills but has a small estimated whole-prefill ceiling and a negative related Qwen model result; defer its numerical/component screen until the index-WMMA gate. |
 | Avoid redundant sparse-value movement | Two-pass QK/PV is connected; PV has 16-byte value loads but scatters eight scalar halves per load into transposed LDS | Test a different value-layout/transpose body only if the gfx1151 code object proves less work without spills; preserve selected-key order and F32 accumulation. |
 | Larger prefill chunks | Kyojin documents a 4096-token big-chunk policy; LIE's C17 batch and routed plan currently cap a chunk at 2048 | Treat 4096 as a separate end-to-end graph/state experiment after the kernel bottlenecks; a planner-only edit would not be valid. |
@@ -32,11 +32,14 @@ numerical and decode-performance candidate after the indexer quality gate.
 
 The saved 16K trace charges 10.525 s to paired IQ2, 7.543 s to Q2 down,
 and 8.056 s to sparse PV out of 62.902 s of prefill GPU kernel time. These
-are stage costs, not recoverable savings. The complete mixed Q8 grid bucket
-containing the wide-shape candidate is only 2.548 s and includes other
-shapes; its 4.05% fraction is already a loose upper bound.
+are stage costs, not recoverable savings. The older complete mixed Q8 grid
+bucket containing the wide-shape candidate is 2.548 s and includes other
+shapes; its 4.05% fraction was a loose upper bound. The later R2 trace pairs
+quantizer and GEMM dispatches and isolates the actual wide shape at 0.979 s,
+with 88 calls.
 [Original trace](../evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_stats.csv),
-[wide-shape count](../evidence/glm53-q8-wide-i8-bk4-local-r1/shape-bound.json).
+[older wide-shape count](../evidence/glm53-q8-wide-i8-bk4-local-r1/shape-bound.json),
+[R2 shape pairing](../config/glm53-expert-q8-shape-audit.json).
 An additional source-led [paired expert SwiGLU candidate](GLM53-ROUTED-FAST-SWIGLU.md)
 adapted Kyojin's fast sigmoid exponential to the original IQ2 path. It
 removed 221 static BN64 instructions, but an original-weight .157 comparison

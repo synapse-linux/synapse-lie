@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM 16K spike locations audited offline — 2026-10-09 UTC
+
+Exact `batch_embeddings`/`embedding_vector` markers place the saved `.155`
+candidate trace's long prefill launches in chunks 1 (Q2 down, 0.820 s), 2
+(dense Q8, 1.548 s) and 7 (F32 router, 1.273 s), with another 0.108 s Q8
+launch in chunk 4. They are neither one repeated slow shape nor a single
+first-chunk warmup effect. Three different decode kernels have 1.402–1.744 s
+launches at tokens 3, 7 and 84, totaling 4.646 of its 17.685 decode seconds.
+Every launch remains in the original timers; the cause is unproven. Related
+Qwen IQ2 codebook/sign LDS and F16-weight staging trials reduced full-model
+prefill despite exact outputs, so GLM should not repeat those movements
+unchanged. This pass made no GPU run or numerical-source change.
+[Chronological audit and transfer limits](GLM53-LIE-KYOJIN-COMPARISON.md#packed-bits-versus-executed-work),
+[exact chunk/dispatch values](../config/glm53-expert-q8-shape-audit.json).
+
 ## GLM packed-bit and dense-shape trace audit — 2026-10-09 UTC
 
 The saved `.155` original-model 16K trace now separates 336 paired-IQ2

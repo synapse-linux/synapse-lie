@@ -58,5 +58,35 @@
       {"n": 2048, "k": 4096, "m": 1536, "calls": 88, "sum_seconds": 0.101637, "median_ms": 1.205, "max_ms": 1.301, "max_dispatch_id": 11084, "sum_excluding_max_seconds_diagnostic_only": 0.100336}
     ]
   },
+  "chronological_spike_audit": {
+    "method": "The eight batch_embeddings dispatches mark the starts of the eight prefill chunks; the first embedding_vector marks decode. Classify each kernel by the most recent marker, retaining every launch in its original phase and total.",
+    "prefill_chunk_start_dispatch_ids": [193, 2789, 6529, 10269, 14009, 17749, 21489, 25229],
+    "first_decode_dispatch_id": 28968,
+    "prefill_chunk_summary_ns": [
+      {"chunk": 1, "position": 0, "span": 6813583257, "iq2_pair": 1458448533, "q2_down": 1670214648, "dense_q8_i8": 767950776, "router_matrix": 94211967},
+      {"chunk": 2, "position": 2048, "span": 8936466281, "iq2_pair": 1296866254, "q2_down": 829554894, "dense_q8_i8": 2252078735, "router_matrix": 88863034},
+      {"chunk": 3, "position": 4096, "span": 7590547935, "iq2_pair": 1286722971, "q2_down": 844224294, "dense_q8_i8": 713570397, "router_matrix": 88938454},
+      {"chunk": 4, "position": 6144, "span": 7678610768, "iq2_pair": 1281077678, "q2_down": 837533639, "dense_q8_i8": 807051519, "router_matrix": 87993918},
+      {"chunk": 5, "position": 8192, "span": 7602423034, "iq2_pair": 1277782407, "q2_down": 832104920, "dense_q8_i8": 703350190, "router_matrix": 87108534},
+      {"chunk": 6, "position": 10240, "span": 7608618412, "iq2_pair": 1276885160, "q2_down": 826144603, "dense_q8_i8": 706410183, "router_matrix": 87446013},
+      {"chunk": 7, "position": 12288, "span": 9056600228, "iq2_pair": 1344792053, "q2_down": 851493406, "dense_q8_i8": 714856011, "router_matrix": 1360298891},
+      {"chunk": 8, "position": 14336, "span": 7754870713, "iq2_pair": 1302896178, "q2_down": 852226427, "dense_q8_i8": 708691626, "router_matrix": 89545837}
+    ],
+    "prefill_long_launches": [
+      {"dispatch_id": 438, "chunk": 1, "family": "Q2 down BN48", "duration_ns": 820401346, "hipLaunchKernel_api_ns": 2575},
+      {"dispatch_id": 2873, "chunk": 2, "family": "Q8 I8 K4096 M12288", "duration_ns": 1548089644, "hipLaunchKernel_api_ns": 5300},
+      {"dispatch_id": 10280, "chunk": 4, "family": "Q8 I8 K4096 M8192", "duration_ns": 107812350, "hipLaunchKernel_api_ns": 12904},
+      {"dispatch_id": 22102, "chunk": 7, "family": "F32 router matrix", "duration_ns": 1273147079, "hipLaunchKernel_api_ns": 4618}
+    ],
+    "decode_long_launches": [
+      {"dispatch_id": 34880, "decode_token": 3, "family": "latent_attention", "duration_ns": 1744234718, "hipLaunchKernel_api_ns": 3527},
+      {"dispatch_id": 44333, "decode_token": 7, "family": "Q8 MoE vector", "duration_ns": 1402567411, "hipLaunchKernel_api_ns": 7895},
+      {"dispatch_id": 240560, "decode_token": 84, "family": "route_top8", "duration_ns": 1499264928, "hipLaunchKernel_api_ns": 9247}
+    ],
+    "three_decode_long_launches_sum_ns": 4646067057,
+    "decode_ns_from_bench": 17684514647,
+    "decode_long_launches_share_of_decode_seconds": 0.26272,
+    "interpretation": "Long launches span different kernels and prefill chunks. Their correlated HIP launch API calls take 2.575-12.904 microseconds, so the seconds are in GPU kernel timestamps, not the launch API calls. The raw trace does not identify their cause. They remain included in every recorded phase/category total and benchmark rate. The .155 decode sample is unstable; do not infer ordinary kernel cost or a cleaned throughput from these spikes."
+  },
   "interpretation_limit": "Single instrumented .155 candidate trace, not a matched .157 control or Kyojin trace. No long launch is deleted from the benchmark; its cause is unknown. Summed kernel time is not an achievable savings estimate and does not isolate precision, memory-controller traffic or clock state."
 }

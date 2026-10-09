@@ -187,6 +187,41 @@ only: neither changes the recorded prefill seconds or tokens/s.
 [Trace, exact counts and derivation](../config/glm53-expert-q8-shape-audit.json).
 [Actual local command exits](../evidence/glm53-expert-q8-shape-audit-r1/command.json).
 
+The eight `batch_embeddings` dispatches give exact prefill-chunk boundaries
+in this same trace. The unusually long launches are **not confined to the
+first chunk**: Q2 down dispatch 438 takes 820.401 ms in chunk 1, dense Q8
+dispatch 2,873 takes 1,548.090 ms in chunk 2, and the F32 router dispatch
+22,102 takes 1,273.147 ms in chunk 7. A 107.812 ms dense-Q8 launch also
+appears in chunk 4. In ordinary chunks, the F32 router family totals
+87–94 ms across all 42 layers, whereas chunk 7 totals 1.360 s. Q2 down
+totals 0.826–0.852 s per chunk outside chunk 1; dense Q8 I8 totals
+0.703–0.807 s outside chunk 2. These are different kernel families at
+different positions, so a single slow shape or a one-time first-chunk
+warmup does not explain them. Their correlated HIP launch API calls last
+2.575–12.904 microseconds; the long durations are in GPU kernel timestamps,
+not in those CPU launch calls. The trace does not identify their cause.
+
+The same `.155` decode sample has three separate launches of 1.402–1.744 s
+at output tokens 3, 7 and 84, respectively in latent attention, a Q8 MoE
+vector kernel and `route_top8`. Together they occupy **4.646 s of the
+recorded 17.685 s decode phase** (26.3%). This quantifies why its 7.238
+tok/s cannot stand in for a stable plain-decode control. All these launches
+remain in the published timers and stage sums; neither the chunk table nor
+a median-adjusted rate is a new benchmark result.
+[Exact phase markers, chunk sums and launch durations](../config/glm53-expert-q8-shape-audit.json).
+
+Prior same-format Qwen experiments also narrow the next IQ2 hypothesis.
+Putting its 2 KiB codebook plus 1 KiB sign table in LDS gave exact model
+outputs but **1.63% lower complete prefill**; staging expanded F16 weights
+in LDS gave exact outputs but **2.11% lower complete prefill** in their
+respective Qwen trials. GLM has different shapes and these are not GLM
+performance measurements, yet repeating either data movement unchanged has
+weak evidence. The useful next GLM IQ2 test needs a distinct measured
+mechanism, such as fewer weight reads per useful expert assignment or an
+occupancy improvement, with the existing exact-output and full-model gates.
+[Qwen table trial](Q2-IQ2-TABLE-LDS.md),
+[Qwen F16-stage trial](Q2-IQ2-HALFSTAGE.md).
+
 The most obvious PV source cleanup was screened offline while the GPU was
 unavailable. An unapplied experimental patch explicitly hoists both per-head softmax
 statistics out of the 129-iteration value loop. Both gfx1151 builds exit 0,

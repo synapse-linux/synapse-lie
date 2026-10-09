@@ -23,6 +23,21 @@
       "purpose": "Check repository diff whitespace with git diff --check",
       "exit_code": 0,
       "result": "no whitespace errors"
+    },
+    {
+      "purpose": "Classify long kernel dispatches by saved batch_embeddings and embedding_vector phase markers",
+      "exit_code": 0,
+      "result": "prefill long launches in chunks 1, 2, 4, 7; decode long launches at tokens 3, 7, 84"
+    },
+    {
+      "purpose": "Cross-check every recorded chunk/category duration and long dispatch duration against the saved attribution and raw CSV",
+      "exit_code": 0,
+      "result": "chunk/dispatch/decode cross-check: OK"
+    },
+    {
+      "purpose": "Join seven long GPU dispatches to HIP runtime API calls by Correlation_Id and verify every launch duration",
+      "exit_code": 0,
+      "result": "API correlation cross-check: OK; launch API durations 2575-12904 ns"
     }
   ]
 }
