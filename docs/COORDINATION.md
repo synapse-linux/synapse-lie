@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+For Q2/main's `halo-original-core19-q2-full-20261009-r5` plan SHA256
+`e65d42eb686e3bef7c05435655fe15bcd632c9427adce4b76cda17bcab7a1f37`,
+GLM declared exact NON USE of `.157` from stage and original-container setup
+through run, collection/hash, independent review, owned process/group/container
+strong closure, release of the five original FDs and all three final notices.
+The Codex MCP transport failed; two `codex queue` attempts exited 0 and returned
+message IDs, but the target owner's receipt has not yet been observed. GLM has
+no `.157` job, FD, lease, waiter, reservation or future grant and continues
+offline source/trace analysis. [Exact declaration and delivery status](../config/glm53-non-use-157-halo-original-core19-r5.json).
+
 GLM lossless rate r3 is now strongly closed. Three same-window 16K physical-ID
 arms and the runner exited0. Independent review and a second closure scan
 verified owned processes/groups retired, empty KFD, unchanged model stats,

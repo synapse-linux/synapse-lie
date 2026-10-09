@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM 16K index-depth trace — 2026-10-09 UTC
+
+The saved original-model `.155` 16K trace was partitioned by actual 2K
+prefill depth with a new offline ROCm CSV reader. All 77 WMMA score, preview,
+bound, exact-refinement and final-selection calls and all 2,464 sparse QK/PV
+calls reconcile. The complete index family is 2.698 s: exact F32 refinement
+is 2.157 s (79.93%) and WMMA scoring is 0.322 s (11.94%). In the last
+2K chunk, refinement is 0.373 s versus WMMA scoring 0.073 s; PV is 1.147 s.
+The exact-refinement kernel scans every visible pool score but recomputes only
+entries passing its bound. Its selected top-512 alone implies at least
+80.74 million rescored cells over the 16K request and 726.66 million at
+128K, while its scan follows the 65x score-cell growth. The actual candidate
+count is absent from this trace. A long-context profile and candidate counter
+are needed before choosing a scorer tile or refinement rewrite. This `.155`
+trace is diagnostic, not `.157` performance qualification.
+[Depth trace](../evidence/glm53-index-depth-trace-16k-r1.json),
+[reader](../tools/glm53-index-depth-trace.py),
+[index analysis](GLM53-INDEX-WMMA-BOUND.md).
+
 ## GLM 16K timer and 128K work attribution — 2026-10-09 UTC
 
 Offline inspection of the completed r3 artifacts and the frozen C17 core

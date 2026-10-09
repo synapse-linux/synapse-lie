@@ -282,6 +282,34 @@ memory fit is claimed by this source calculation.
 
 [Exact static counts, formula and source hashes](../evidence/glm53-index-long-context-work-r1.json).
 
+The saved `.155` original-model 16K trace gives a more specific index
+priority than score-cell counts alone. Its 77 calls in each index stage
+reconcile exactly with seven sparse 2K chunks times 11 DSA layers:
+
+| Index stage | Complete 16K GPU kernel time | Share of index family |
+| --- | ---: | ---: |
+| Bounded WMMA score producer | 0.322 s | 11.94% |
+| Exact F32 refinement | 2.157 s | 79.93% |
+| Query pack, preview, bound and final top-k | 0.219 s | 8.13% |
+| Whole index family | 2.698 s | 100% |
+
+The last 2K chunk reaches 0.073 s of WMMA scoring and 0.373 s of exact
+refinement, compared with 0.020 s and 0.208 s in the first sparse chunk.
+Sparse PV remains near 1.15 s per chunk in this one trace. The refinement
+kernel reads every approximate score and performs the exact F32 dot only for
+scores above its bound. Its preview's top-512 winners alone imply at least
+`11 * 512 * (P - 2048)` exact scores in a prompt of `P` tokens: 80,740,352
+at 16K and 726,663,168 at 128K. The full scan still visits all valid score
+cells, which grow 65.01x from 16K to 128K. This trace has no counter for the
+actual number of passing candidates, so neither the 9x minimum rescore count
+nor the 65x scan count is a runtime projection. Measure both stage time and
+candidate count at the first canonical long-context point before selecting
+an enlarged WMMA tile or a refinement compaction. The host is `.155`, so
+these are diagnostic kernel durations rather than `.157` performance rates.
+[Reproducible depth table](../evidence/glm53-index-depth-trace-16k-r1.json),
+[offline reader](../tools/glm53-index-depth-trace.py),
+[original-model input and trace attribution](../config/glm53-index-wmma-bound-model16k-r2-attribution.json).
+
 The current exact F32 prefill scorer also loads all 4,096 F32 query elements
 for each valid pool score. Across 11 DSA layers, that is 1.488 trillion
 logical query-element reads at 16K and 96.732 trillion at 128K. If none hit

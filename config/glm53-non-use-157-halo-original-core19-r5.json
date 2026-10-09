@@ -1,0 +1,22 @@
+{
+  "schema": "synapse-lie.peer-non-use.v1",
+  "owner": "GLM-5.3-Flash antirez integration in feature/glm53-flash-antirez",
+  "target_owner": "Synapse LIE Qwen3.8 Q2/main",
+  "window": "halo-original-core19-q2-full-20261009-r5",
+  "plan_sha256": "e65d42eb686e3bef7c05435655fe15bcd632c9427adce4b76cda17bcab7a1f37",
+  "declaration": "EXACT NON USE .157 from isolated Synapse LIE GLM-5.3-Flash antirez owner for halo-original-core19-q2-full-20261009-r5 ONLY, frozen SHA256 e65d42eb686e3bef7c05435655fe15bcd632c9427adce4b76cda17bcab7a1f37. No .157 job, FD, lease, waiter, reservation or conflicting window. I will not stage, build, run or acquire .157 GPU/lease through original-container CPU setup, Q2 run, collection/hash, independent review, owned process/group/container closure, custody/release of five original FDs and all three final notices. GLM r3 strong closure ab864d2390697f8e7174e729040628a81ef3a451fea4498d92aa42a07f5317b2 and release 4b0aeb16f8d1d12fa9cfbcb08c218b62f94e98f217714b8dc1b95b8f1bf1bf18 acknowledged. No future grant. I continue offline GLM analysis.",
+  "delivery": {
+    "target_thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "mcp_attempt": "transport error; no delivery claimed",
+    "codex_queue_message_ids": [
+      "01a12191-8418-7bd3-9eb8-f5b84b8fcfa2",
+      "01a12193-7ae0-72e0-afac-9a5b2a37e79e"
+    ],
+    "codex_queue_exit_codes": [0, 0],
+    "owner_ack_observed": false
+  },
+  "remote_stage_started": false,
+  "gpu_job": false,
+  "fd_or_lease": false,
+  "future_grant": false
+}

@@ -134,6 +134,18 @@ head64 result alone cannot predict 128K throughput; a long-context stage
 trace should measure index scoring/refinement and PV before selecting the
 next kernel target. [Static counts and source hashes](../config/glm53-16k-timer-long-context-audit.json).
 
+The saved `.155` trace shows why scorer geometry alone is insufficient:
+of 2.698 seconds in the index family at 16K, exact F32 refinement accounts
+for 2.157 seconds (79.93%) and WMMA scoring for 0.322 seconds (11.94%).
+The last 2K chunk spends 0.373 seconds in refinement versus 0.073 in the
+WMMA scorer. Kyojin's pinned indexer defaults to F16 scores and a 64-query
+by 128-key tile; LIE's bounded original-format path writes F32 scores from a
+16-query by 16-key wave tile, then recomputes near-threshold candidates in
+exact F32 before final selection. Tile area and register use differ, but neither alone
+predicts a same-model speedup. First count how many rows actually pass the
+refinement bound at 128K; it scans all visible rows even when most skip the
+exact dot. [Saved-depth breakdown](../evidence/glm53-index-depth-trace-16k-r1.json).
+
 ### Executed-work geometry, not measured DRAM bandwidth
 
 The saved 16K trace has **2,464 sparse-PV calls**: 11 DSA layers x seven
