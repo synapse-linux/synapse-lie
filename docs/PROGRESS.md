@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt serial resource ownership — 2026-10-09
+
+The C17 `lie_cuda_modelopt_resources` owner now plans and allocates the
+original independent State, decode and prompt Buffers, both ModelOpt numerical
+scratch roles, and the retained fault collector on one shared CUDA queue.
+It admits device and pinned bytes before allocation, exposes one exclusive
+window ticket, and binds that window directly to the existing serial step.
+The public State loan now exposes mutable HOST bank/history fields to the
+commit without a const cast; its binary layout is unchanged. Cold weights,
+mapped tables, prepared numerical launches, completion and client admission
+still belong to the outer model. Strict local C17 source syntax passes; no
+original-weight CUDA run, numerical parity or benchmark has been claimed.
+
+
 ## ModelOpt reactive serial window control — 2026-10-09
 
 A C17 flow owner now admits one serial text window, observes the reactive

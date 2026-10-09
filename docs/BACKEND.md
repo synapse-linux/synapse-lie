@@ -7,6 +7,13 @@ conversion. The [source-bound parity gate](ALGORITHM-PARITY.md) records the
 remaining execution differences and the required algorithm, numerical and
 performance validation order. Shared C17 reactive ownership remains required.
 
+The ModelOpt serial resource owner now allocates independent State, both
+Buffer modes, numerical scratch and retained fault collection on the shared
+CUDA queue. Its exclusive window binder supplies the existing reactive
+single-window flow with owned descriptors. Cold model/table construction,
+prepared launch setup, client selection and multi-window policy remain the
+outer integration gate; source syntax alone does not satisfy GPU parity.
+
 The native cold-loading coordinator is now connected in source to the SDK
 serial benchmark. It owns Reader/ReadAhead, GPU calibration/preparation,
 two-layer event policy, original shard/cache retirement and deferred checked

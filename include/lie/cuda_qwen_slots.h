@@ -31,8 +31,10 @@ typedef struct {
 typedef struct {
     lie_cuda_span pos,rope_delta,conv,rec,scratch[LIE_QWEN_MLX_LAYERS][4],ple_tail,mtp_pos;
     lie_cuda_span cache[LIE_QWEN_MLX_LAYERS][6],head_cache[6];
-    const uint32_t *cur;
-    const int64_t *history;
+    /* HOST State fields are mutable under the exclusive State loan. The
+     * numerical commit advances them after submitting the same-queue work. */
+    uint32_t *cur;
+    int64_t *history;
 } lie_cuda_qwen_slot_view;
 typedef struct lie_cuda_qwen_slots lie_cuda_qwen_slots;
 typedef struct {

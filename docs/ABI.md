@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+ModelOpt serial resource ABI 1 binds one creator/current-device State and
+decode/prompt Buffer pair to a single CUDA memory queue. A window ticket is
+exclusive; its retirement is permitted only after row, completion and output
+borrowers finish. `lie_cuda_qwen_slot_view.cur/history` are mutable HOST
+pointers under that loan (their binary layout is unchanged). The step binder
+borrows the resulting descriptors; it does not own or copy token, launch,
+table or layer storage.
+
 `lie_cuda_modelopt_flow` borrows one ModelOpt step descriptor, mapped-table
 pipeline and CUDA completion bridge. `start` returns accepted=0 without an
 inference submission if the row pipeline refuses admission. `advance` polls

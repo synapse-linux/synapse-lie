@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt serial resource owner — 2026-10-09
+
+`lie_cuda_modelopt_resources` now owns the storage needed by one original
+serial TensorFold text State: decode Buffers with MoE prefill enabled, prompt
+Buffers with the original default MoE choice, independent State, separate
+mode-sized numerical scratch and one same-queue fault collector. Planning
+adds their admitted device and pinned bytes before any allocation. A checked
+exclusive ticket exposes the mutable HOST State bank/history and builds the
+exact serial bind/commit/step descriptors from the owned views. The caller
+still owns the cold weights, mapped-table pipeline, prepared CUDA numerical
+launches, completion bridge and tokens through actual retirement. No GPU
+model run has checked numerical or performance parity yet.
+
+
 ## ModelOpt reactive serial window control — 2026-10-09
 
 `lie_cuda_modelopt_flow` now connects one owned-table row future to the
