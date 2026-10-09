@@ -268,6 +268,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   FP32x2/BF16 arithmetic, faults and GPU numerical/performance parity are
   still open. [Reproducer](../tools/verify_attention_kv8_operands.py),
   [receipt](benchmarks/2026-10-09/kv8-mma-operand-coordinates.json).
+- [x] Selected KV8 Q/P shared producer and MMA A-reader addresses now agree
+  with the retained original `_chunks` PTX for all 128 lanes: 5,760 per-lane
+  address checks, full Q writer coverage once and full Q/P reader coverage.
+  The P `stmatrix.x4` row address also matches. This closes these address
+  formulas only; P register payload, generated values, arithmetic, faults and
+  throughput remain open. [Reproducer](../tools/verify_attention_kv8_qp_addresses.py),
+  [receipt](benchmarks/2026-10-09/kv8-qp-shared-address-proof.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus

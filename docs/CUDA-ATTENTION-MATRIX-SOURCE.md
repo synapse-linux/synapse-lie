@@ -228,6 +228,16 @@ the original even/odd K16 visits. P uses the original x4 matrix-store addresses
 and reuses raw space only after its final CTA retirement barrier. End-of-tile
 barriers retire P readers before the next raw producer writes.
 
+A hash-pinned exhaustive comparison of the retained original `_chunks` PTX
+register chains with current native source passes all 5,760 Q/P address
+comparisons over 128 lanes. It checks the four Q vector stores, all Q A-reader
+vectors, the P `stmatrix.x4` row address and all P A-reader vectors. Q stores
+cover its 8192 shared bytes exactly once; Q/P readers cover their respective
+8192/2048-byte tiles. It does not verify the values that `stmatrix` stores,
+generated register contents or arithmetic.
+[Reproducer](../tools/verify_attention_kv8_qp_addresses.py) and
+[receipt](benchmarks/2026-10-09/kv8-qp-shared-address-proof.json).
+
 The chosen FP32x2 instructions are documented for SM100+; that supports the
 selected SM121 source choice but does not establish installed SDK acceptance.
 [NVIDIA PTX instruction documentation](https://docs.nvidia.com/cuda/parallel-thread-execution/).

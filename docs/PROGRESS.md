@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected KV8 Q/P shared-address proof — 2026-10-09
+
+The retained original `_chunks` PTX and current native source agree on the
+Q producer, Q MMA A-reader, P `stmatrix.x4` row address and P MMA A-reader
+shared-address formulas for every lane. A hash-pinned static check passes
+5,760 address comparisons. Q writes cover all 8 KiB exactly once, and the
+Q/P readers cover their complete 8/2 KiB tiles. The current native PTX is
+pinned as an artifact, but its register values and `stmatrix` payload are not
+proved by this address check; GPU arithmetic, fault behavior and throughput
+remain open. [Reproducer](../tools/verify_attention_kv8_qp_addresses.py) and
+[receipt](benchmarks/2026-10-09/kv8-qp-shared-address-proof.json).
+
 ## Selected KV8 K/V MMA operand-coordinate proof — 2026-10-09
 
 The pinned Python dequantization geometry and selected native attention now
