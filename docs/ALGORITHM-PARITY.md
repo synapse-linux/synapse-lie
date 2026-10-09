@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt warm sampling and serial twin dispatch — source conversion, 2026-10-09
+
+Pinned `decode.py::warm` calls `prefill(..., sampling=None)` even when a later
+request uses a non-greedy profile. The C17 warm controller now selects that
+greedy profile before synthetic prefill and restores the model's default
+after the completed State reset. Pinned `Engine.twin()` shares weights and
+buffers but sets `graphs=None` for no-draft serial requests. The decode window
+now carries an eager/graph choice: the serial controller selects eager CUDA
+forward, while direct decode retains the original graph key path. ModelOpt
+decode window ABI is 5. This corrects dispatch decisions in source; it does
+not establish GPU graph/eager numerical equality or throughput parity.
+
 ## ModelOpt resumed reply controls — source conversion, 2026-10-09
 
 Pinned `decode.py::prefill` accepts `constraint` and `probabilities` together
@@ -73,6 +85,8 @@ formula before prefill: `capacity - prompt_tokens - depth - 1`. A prompt with
 no reply room is rejected, and a larger requested reply is capped to that
 room. The limit uses the resource owner's capacity and configured depth, so
 the reactive decode never starts a window beyond the admitted State.
+As in Python's `max(1, min(max_tokens, room))`, a zero requested token count
+still produces one token when room exists.
 
 ## ModelOpt decode graph warm — source conversion, 2026-10-09
 

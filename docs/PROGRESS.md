@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt original warm and serial twin dispatch — 2026-10-09
+
+The C17 synthetic warm now samples with the pinned Python `None` profile and
+restores the configured default afterward. ModelOpt serial requests now use
+eager decode, matching `Engine.twin().graphs=None`; direct decode may still
+use the graph owner and startup captures. Decode window ABI is 5. Strict local
+C17 syntax passes. The independent twin State and GPU numerical/performance
+qualification remain open.
+
 ## ModelOpt resumed reply controls — 2026-10-09
 
 The text prefill now accepts prepared grammar or probability controls on
@@ -56,6 +65,8 @@ The serial request owner now matches the original prompt/reply limit before
 starting prefill: it reserves `depth+1` positions and caps emitted tokens to
 the remaining room. Serial ABI is 2. Local strict C17 syntax passed; this is
 source conversion, not a CUDA/model capacity qualification.
+The later serial request path also preserves Python `_limit`'s one-token
+minimum when the requested count is zero.
 
 ## ModelOpt automatic startup warm — 2026-10-09
 

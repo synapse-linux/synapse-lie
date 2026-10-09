@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_DECODE_ABI 4u
+#define LIE_CUDA_MODELOPT_DECODE_ABI 5u
 typedef struct lie_cuda_modelopt_decode lie_cuda_modelopt_decode;
 typedef enum {
     LIE_MODELOPT_DECODE_IDLE,LIE_MODELOPT_DECODE_FORWARD,
@@ -28,6 +28,7 @@ typedef struct {
     uint32_t abi_version,struct_bytes,rows,remaining,stop_eos;
     const int32_t *tokens; /* pending, then the actual draft chain */
     const lie_cuda_modelopt_reply *reply; /* optional, rows=1 */
+    uint32_t disable_graphs; /* serial Engine.twin() uses eager decode */
 } lie_cuda_modelopt_decode_window;
 typedef struct {
     uint32_t rows,kept,emitted,start_position;
@@ -54,7 +55,9 @@ lie_status lie_cuda_modelopt_decode_create(lie_cuda_modelopt_resources *,
  * the owner is poisoned and can only be closed. */
 lie_status lie_cuda_modelopt_decode_set_sampling(lie_cuda_modelopt_decode *,
     const lie_draft_sampling *,lie_error *);
-/* Admit one decode window. Optional prepared reply controls are borrowed
+/* Admit one decode window. disable_graphs selects the pinned serial twin's
+ * eager forward even when direct decode graphs were warmed at startup.
+ * Optional prepared reply controls are borrowed
  * through release; the caller handles their abort on failure. A serial
  * request retains them itself. accepted=0 means the bounded table pipeline
  * declined it and no GPU work was submitted. Caller tokens are copied on

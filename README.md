@@ -20,7 +20,9 @@ text prefills, so prefix reuse does not silently bypass final-token masking
 or probability capture.
 
 The startup synthetic warm follows TensorFold's zero-token prompt,
-one-token-early kept point, first sample and State reset before client loans.
+one-token-early kept point, greedy first sample and State reset before client
+loans. Serial requests use the original twin's eager decode path; direct decode
+can still select CUDA graphs. An independent twin State remains to be wired.
 Graph capture qualification and GPU parity tests remain open.
 Decode graph capture is now connected in source by row/parity/context key,
 with eager warmup on a new key and replay on subsequent windows. Its CUDA

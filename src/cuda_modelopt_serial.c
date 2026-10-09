@@ -186,7 +186,7 @@ lie_status lie_cuda_modelopt_serial_begin(lie_cuda_modelopt_serial *r,
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(!a || r->phase!=LIE_MODELOPT_SERIAL_IDLE ||
        a->abi_version!=LIE_CUDA_MODELOPT_SERIAL_ABI ||
-       a->struct_bytes!=sizeof(*a) || !a->max_tokens || a->stop_eos>1 ||
+       a->struct_bytes!=sizeof(*a) || a->stop_eos>1 ||
        a->sampling_override>1 ||
        (a->sampling_override && !lie_modelopt_sampling_valid(&a->sampling)) ||
        !a->prompt || !a->prompt_count)
@@ -215,6 +215,7 @@ lie_status lie_cuda_modelopt_serial_begin(lie_cuda_modelopt_serial *r,
     else s=lie_cuda_modelopt_prefill_begin(r->prefill,a->prompt,a->prompt_count,e);
     if(s!=LIE_OK)return poison(r,s);
     r->max_tokens=a->max_tokens<room?a->max_tokens:room;
+    if(!r->max_tokens)r->max_tokens=1;
     r->emitted=0;r->stop_eos=a->stop_eos;
     r->phase=LIE_MODELOPT_SERIAL_PREFILL;return LIE_OK;
 }
@@ -243,6 +244,7 @@ lie_status lie_cuda_modelopt_serial_advance(lie_cuda_modelopt_serial *r,
                 .struct_bytes=sizeof(w),.rows=1,
                 .remaining=r->max_tokens-r->emitted,
                 .stop_eos=r->stop_eos,.tokens=&r->pending,
+                .disable_graphs=1,
                 .reply=(r->reply.grammar || r->reply.probabilities)?
                     &r->reply:NULL};
             uint32_t accepted=0;

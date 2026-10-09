@@ -174,7 +174,7 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
        r->phase!=LIE_MODELOPT_DECODE_IDLE ||
        w->abi_version!=LIE_CUDA_MODELOPT_DECODE_ABI || w->struct_bytes!=sizeof(*w) ||
        !w->rows || w->rows>r->view.layout->decode_rows || !w->remaining ||
-       w->stop_eos>1 || !w->tokens || !cfg ||
+       w->stop_eos>1 || w->disable_graphs>1 || !w->tokens || !cfg ||
        (w->reply && (((!!w->reply->grammar)!=(!!w->reply->mask)) ||
         ((!!w->reply->probabilities)!=(!!w->reply->capture)) ||
         (w->reply->grammar && w->rows!=1) ||
@@ -198,7 +198,7 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
     lie_cuda_modelopt_window window={.rows=w->rows,.logits=1,.tokens=r->tokens,
         .tables=r->tables,
         .layers=r->layers,.layer_capacity=cfg->layers};
-    if(r->graph) {
+    if(r->graph && !w->disable_graphs) {
         s=lie_cuda_modelopt_graph_bucket(r->view.layout->options.capacity,
             r->start_position+w->rows,&window.context,e);
         if(s!=LIE_OK)return poison(r,s);
@@ -206,7 +206,7 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
     s=lie_cuda_modelopt_resources_step(r->resources,r->resource_ticket,
         &window,&r->bind,&r->step,e);
     if(s!=LIE_OK)return poison(r,s);
-    r->step.graph=r->graph;
+    r->step.graph=w->disable_graphs?NULL:r->graph;
     s=lie_cuda_modelopt_flow_start(r->flow,&r->step,r->ids,
         (size_t)r->ids_capacity,accepted,e);
     if(s!=LIE_OK)return poison(r,s);

@@ -214,7 +214,12 @@ lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *r,
 }
 static lie_status warm_prefill_start(lie_cuda_modelopt_model *r,lie_error *e) {
     uint32_t keep_at=r->warm_rows>1?r->warm_rows-1:1;
-    lie_status s=lie_cuda_modelopt_prefill_begin_kept(r->prefill,r->warm_tokens,
+    /* decode.py::warm always samples with None, independently of a later
+     * per-request sampling profile. */
+    const lie_draft_sampling greedy={0};
+    lie_status s=lie_cuda_modelopt_prefill_set_sampling(r->prefill,&greedy,e);
+    if(s!=LIE_OK)return s;
+    s=lie_cuda_modelopt_prefill_begin_kept(r->prefill,r->warm_tokens,
         r->warm_rows,keep_at,e);
     if(s!=LIE_OK)return s;
     r->warm_phase=LIE_MODELOPT_WARM_PREFILL;
@@ -328,6 +333,9 @@ lie_status lie_cuda_modelopt_model_warm_release(lie_cuda_modelopt_model *r,
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(r->warm_phase!=LIE_MODELOPT_WARM_DONE)
         return fail(e,LIE_INVALID,"ModelOpt synthetic warm is not complete");
+    s=lie_cuda_modelopt_prefill_set_sampling(r->prefill,
+        &r->options.prefill.sampling,e);
+    if(s!=LIE_OK)return poison(r,s);
     r->warm_rows=0;r->warm_phase=LIE_MODELOPT_WARM_IDLE;
     return LIE_OK;
 }
