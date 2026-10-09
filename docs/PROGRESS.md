@@ -1,13 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
-## Current selected HC and RoPE generated-code inspection — 2026-10-09
+## Selected HC masked up/mix word zero-fill — 2026-10-09
+
+The original selected HC up/mix SASS includes 16 masked four-byte async
+word copies with `!PT` zero-fill, paired with 16 masked eight-byte ACT
+copies. The previous native source committed those word groups without a
+copy. Checkpoint `47728279` now submits a four-byte zero-fill copy using
+an admitted base pointer. A dedicated `.158` build links the selected
+binary; independent postflight finds the lease free, no owned process or
+GPU client, and zero telemetry violations. Final SASS matches the original
+56 four-byte and 56 eight-byte up/mix copies, 112 commits and 80 BF16 MMAs;
+down retains its matching 6/12 copies and eight MMAs. Generated
+shared/register transport, intermediate values and performance remain open.
+[Build/SASS receipt](benchmarks/2026-10-09/mlx-hc-upmix-zero-fill-47728279-r1.json).
+
+## Prior `a7a3a844` HC and current RoPE generated-code inspection — 2026-10-09
 
 Read-only inspection of the already-built `.158` objects anchors HC and
 attention-preparation PTX/SASS to their object hashes. HC down has the
 original 18 static async commits, `wait_group 6/0`, 12 eight-byte plus six
 four-byte copies, and eight BF16 MMAs; up/mix has 112 commits and 80 BF16
-MMAs. The current up/mix SASS has 16 fewer static four-byte copies and fewer
+MMAs. At that checkpoint, up/mix SASS had 16 fewer static four-byte copies and fewer
 `LDSM`/barrier instructions than the original, so dynamic transport and
 register values are still open. The selected preparation PTX now visibly
 uses packed F32x2 rotary multiply/FMA and BF16x2 conversion from the current
@@ -42,7 +56,7 @@ with its previous A/B/C counts and the original 12/8 prologue commits.
 The later build above compiles this source; emitted GPU scheduling,
 numerical equality and throughput remain
 open. [HC source mapping](CUDA-HC-DECODE-PAIRED-SOURCE.md),
-[current verifier receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates-current.json).
+[verifier receipt at that checkpoint](benchmarks/2026-10-09/hc-tiled-mma-coordinates-current.json).
 
 ## Selected greedy serial sampling source correspondence — 2026-10-09
 

@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` HC up/mix zero-fill build closed — 2026-10-09
+
+The `47728279` selected HC source compiled and linked `synapse-lie-bench`
+under the original `.158` nonblocking lease `66306/35395086`, with the GPU
+hidden and thermal/process supervision. Supervisor, child and build exit 0.
+Independent postflight matches both source hashes and the executable,
+reacquires the original free lease, and finds no owned live process or GPU
+compute client. Six telemetry samples have zero violations; collected log
+hashes match the remote artifacts. Read-only SASS inspection followed the
+closed build. No model or benchmark ran, and no future `.158` window is
+reserved. No `.157` action occurred.
+[Exact receipt](benchmarks/2026-10-09/mlx-hc-upmix-zero-fill-47728279-r1.json).
+
 ## Dedicated `.158` HC masked-tail build closed — 2026-10-09
 
 Checkpoint `a7a3a844` compiled and linked `synapse-lie-bench` under the

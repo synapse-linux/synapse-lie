@@ -16,7 +16,7 @@ SCALE 4-byte copies; up/mix words/ACT use 4/8-byte lane copies. The lane
 coordinates follow the original blocked layouts, and an exhaustive HOST
 enumeration confirms that the up/mix ACT shared-byte mapping is unchanged
 for all 1024 bytes. The hash-pinned
-[current MMA-coordinate receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates-current.json)
+[current MMA-coordinate receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates-47728279.json)
 also passes after the lane change, with the previous 20,480/40,960 A/B
 coordinate and 1,024/2,048 output counts intact. The retained down/up PTX SHA-256 values are
 `349a9264d1286261206413328af19895a2b8116745f7e05691522a2f3df7bb9c`
@@ -37,6 +37,20 @@ both have 56 eight-byte copies; native also has fewer `LDSM` and CTA
 barriers. The raw SASS counts include branch bodies and cannot prove which
 instructions execute. A separate dynamic-path/register-payload comparison
 is still required before accepting generated transport or numerical parity.
+
+Checkpoint `47728279` closes that concrete copy-class gap: the selected
+up/mix word producer now issues `cp.async` with source size zero into the
+admitted shared slot for masked positions 10–13. Its source pointer stays at
+the admitted weight base, so no out-of-loan address is formed. The first
+attempt also changed down SCALE/word masked copies, but produced two fewer
+static down eight-byte copies; that down edit was reverted. The final
+[build/SASS receipt](benchmarks/2026-10-09/mlx-hc-upmix-zero-fill-47728279-r1.json)
+shows original/current 56 four-byte and 56 eight-byte up/mix copies,
+including 16 `!PT` zero-fill copies of each width, with 112 commits and 80
+BF16 MMAs. Down retains its original 6/12 copy split, 18 commits and eight
+MMAs. Native still has fewer `LDSM` and CTA barriers due different
+shared/register transport; this correction does not certify dynamic values
+or throughput.
 
 The earlier [pair-wait correction](benchmarks/2026-10-09/hc-pair-wait-source.json)
 moves the native async wait to the beginning of each GPI2 outer iteration.
@@ -164,7 +178,7 @@ operand coordinates and all 20,480 down B coordinates agree; up/mix has 20,480
 A coordinates per stream geometry and 40,960 B coordinates across four streams.
 The C fragment publication covers exactly 1,024 down and 2,048 up/mix output
 coordinates without duplicates. The [initial receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates.json)
-and [current source-bound rerun](benchmarks/2026-10-09/hc-tiled-mma-coordinates-current.json)
+and [current source-bound rerun](benchmarks/2026-10-09/hc-tiled-mma-coordinates-47728279.json)
 agree on these numerical counts.
 
 This closes the *logical source/fragment coordinate selection* for the selected

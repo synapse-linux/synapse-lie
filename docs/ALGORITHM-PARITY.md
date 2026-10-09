@@ -116,11 +116,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   commits and constant pair waits, as in the original TTGIR/PTX. The later
   `.158` build and read-only disassembly confirm down's 18 static commits,
   wait6/0, 8/4-byte copies and eight BF16 MMAs. Up/mix has 80 static MMAs and
-  112 commits, but 16 fewer static four-byte copies and fewer shared matrix
-  loads/barriers than original. Dynamic scheduling and register values remain
-  unverified; no model run qualifies this change.
+  112 commits. The later `47728279` correction restores the 16 masked
+  four-byte zero-fill copies: original and current up/mix now each emit 56
+  four-byte and 56 eight-byte copies, including 16 `!PT` masked copies of
+  each width. Shared matrix loads/barriers still differ; dynamic scheduling
+  and register values remain unverified. No model run qualifies this change.
   [Source mapping](CUDA-HC-DECODE-PAIRED-SOURCE.md),
-  [generated receipt](benchmarks/2026-10-09/mlx-generated-hc-rope-a7a3a844-r1.json).
+  [final generated receipt](benchmarks/2026-10-09/mlx-hc-upmix-zero-fill-47728279-r1.json).
 - [x] Selected HC tiled down/up-mix A shared tiles and MMA A/B/C fragment
   coordinates now have a hash-pinned symbolic source/ISA check: complete
   512-BF16-cell A tiles, 20,480 down A/B coordinates, 20,480 up A coordinates
@@ -128,7 +130,7 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   1,024/2,048 output-coordinate coverage. Generated register contents, async
   scheduling, actual arithmetic and matched performance remain open.
   [Reproducer](../tools/verify_hc_tiled_mma_coordinates.py),
-  [current-source receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates-current.json).
+  [current-source receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates-47728279.json).
 - [x] The selected serial GDN chain now records the same final State, BF16
   output and FP32 group-sum nonfinite fields directly in its sticky guard,
   removing one separate scan launch per linear layer. This changes only LIE's
@@ -293,6 +295,16 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   and BF16x2 conversion, as the original selected PTX does. Exact SASS
   dataflow, values and performance stay open.
   [Generated-code receipt](benchmarks/2026-10-09/mlx-generated-hc-rope-a7a3a844-r1.json).
+- [x] Checkpoint `47728279` adds the original up/mix masked word zero-fill
+  copies with an admitted base pointer and zero source size. The dedicated
+  `.158` incremental build links successfully; independent postflight finds
+  the original lease free and no owned processes or GPU clients. Its selected
+  SASS now matches the original's 56 four-byte and 56 eight-byte static
+  copies, including 16 `!PT` zero-fill copies of each width, plus 112 async
+  commits and 80 BF16 MMAs. Down's original 6/12 copy split and eight MMAs
+  remain. Shared matrix-load/barrier counts, dynamic execution and numerical
+  results remain open. [Build/SASS receipt](benchmarks/2026-10-09/mlx-hc-upmix-zero-fill-47728279-r1.json),
+  [current coordinate receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates-47728279.json).
 - [x] The selected original KV8 `_chunks` PTX and current
   `chunks_storage<true,5,true,false>` source/PTX now have an exhaustive
   shared-address transport check across all 128 lanes. K scale/code writer and
@@ -2547,10 +2559,10 @@ numerical behavior or model execution.
   correspondence and current model acceptance remain postponed.
 - [ ] Finish original/native HC decode asynchronous and register-layout
   acceptance against the actual installed specialization. The current
-  disassembly establishes static commit/wait and copy classes for down and
-  MMA counts for down/upmix, but does not settle upmix's 16 fewer static
-  four-byte copies, dynamic paths, shared/register payloads or numerical
-  values. [Current receipt](benchmarks/2026-10-09/mlx-generated-hc-rope-a7a3a844-r1.json).
+  disassembly establishes matching static commit/wait and copy classes for
+  down/upmix, including masked up/mix zero-fill, plus matching MMA counts.
+  Dynamic paths, shared/register payloads and numerical values remain open.
+  [Current receipt](benchmarks/2026-10-09/mlx-hc-upmix-zero-fill-47728279-r1.json).
 - [x] The selected complete engine/benchmark target links at `a7a3a844` after
   the two HC headers changed from the previously linked `4f63be95` base.
   Original/native operation and dispatch correspondence still needs separate
