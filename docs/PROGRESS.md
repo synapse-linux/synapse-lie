@@ -10,7 +10,10 @@ prompt plus TG128 would need 1,048,704 and is unsupported. A saved real 16K
 input is rejected at capacity 16,384 and accepted at 16,512 by masked
 CPU-only validation, with no model opened. At 1M capacity the direct quality
 witness could accept at most 1,048,448 prompt tokens, but the shared core
-cannot run that length. No long-context performance or quality result follows.
+cannot run that length. The shared HTTP server also caps capacity at 266,240
+and request bodies at 8 MiB, while GLM's current chat renderer caps one user
+message at 1 MiB. Extending only the benchmark argument cannot establish 1M
+serving. No long-context performance or quality result follows.
 See the [benchmark contract](GLM53-LIE-BENCH.md).
 
 ## GLM retained-F32 long-context score tiling — 2026-10-09 UTC

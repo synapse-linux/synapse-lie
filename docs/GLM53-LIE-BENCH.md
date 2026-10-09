@@ -110,6 +110,20 @@ benchmark at those lengths. A masked CPU-only check with the saved real 16K
 input rejects capacity 16,384 (exit 2) and accepts 16,512 (exit 0), confirming
 the guard without opening a model. [Exact source hashes and validation](../evidence/glm53-long-context-bench-capacity-local-r1.json).
 
+The 1M gap spans three interfaces, not just the CLI check. The direct GLM
+executor accepts a 1,048,576-token capacity, while the copied, pinned C17
+core/worker and HTTP server all reject capacities above 266,240. The core
+benchmark reads at most 8 MiB from its prompt or token file; the HTTP server
+also limits request bodies to 8 MiB. Separately, the current GLM one-user
+chat renderer refuses a message exceeding 1 MiB. These are independent
+limits: raising the core capacity would not make an arbitrary 1M-token chat
+request admissible, and `glm-quality` bypasses the shared core but reports no
+canonical PP/TG. A real 1M performance point therefore needs a qualified
+first-party core capacity extension, a frozen real-token input that fits the
+chosen transport, and the ordinary memory/numerical gates. An HTTP chat
+point additionally needs an input/rendering contract for that length. The
+copied benchmark/core snapshot remains unchanged by this audit.
+
 The first native .157 baseline uses the current benchmark's project-note lead,
 district/team survey paragraphs and substantial-prose request. GLM's checked
 Low renderer and original tokenizer produce exactly 2048 physical tokens from
