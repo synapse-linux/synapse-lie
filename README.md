@@ -71,7 +71,9 @@ instruction or memory cost. Existing LIE expert grouping and two-pass
 attention, the large remaining GPU costs and a rejected offline PV source
 cleanup are recorded. The saved trace now distinguishes stable paired-IQ2
 cost from isolated long Q2 and dense-Q8 dispatches and resolves dense-Q8 time
-by actual GEMM shape. This review ran no GPU job or promoted option.
+by actual GEMM shape. A [decode dispatch audit](docs/GLM53-DECODE-STALLS.md)
+locates three isolated long calls without changing the recorded TG. These
+reviews ran no GPU job or promoted option.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
 was tested on the original antirez GLM Q2 model with the same 16K physical

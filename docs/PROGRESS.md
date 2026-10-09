@@ -1138,6 +1138,16 @@ output role includes one 1.402567 s launch at step 6/layer 3; the other
 the published TG; no cause, new GPU result or .157 action is claimed.
 [Role table and reproducible command](GLM53-DECODE-Q8-ROLES.md).
 
+GLM decode long-dispatch audit — 2026-10-09 UTC.
+The saved `.155` 16K/TG128 trace has exactly three decode GPU dispatches over
+10 ms: DSA attention 1.744 s, routing 1.499 s and Q8 DSA output 1.403 s in
+different steps. They total 4.646 s, 28.42% of the 16.348 s kernel sum, and
+remain in the recorded 17.685 s/128-token decode. The other 1,407 DSA
+attention calls sum 1.020 s. Source review identifies the existing two-head
+prefill kernel as a possible exact-order one-token candidate; halved CTA
+count may also lose parallelism. No numerical, rate or .157 result is
+claimed. [Full audit](GLM53-DECODE-STALLS.md).
+
 Flash index exact-refinement geometry —2026-10-09 UTC.
 An eight-wave-per-score CTA candidate preserves every F32 score against the
 retained one-wave refinement kernel. Five paired .155 measurements at the

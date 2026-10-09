@@ -121,6 +121,16 @@ Q8 costs are KDA output (0.812 s), KDA value (0.721 s) and shared gate/up
 (0.535 s). The outlier remains in the saved decode rate, and its cause is
 unmeasured. [Exact grid-to-role attribution](GLM53-DECODE-Q8-ROLES.md).
 
+The same trace has two further long GPU calls: 1.744 s in DSA decode
+attention and 1.499 s in expert routing, each far beyond its kernel median.
+Together with the Q8 call they consume 4.646 s, 28.42% of all decode GPU
+kernel time, at three different steps. The other DSA-attention calls sum to
+1.020 s in this trace, so its 2.764 s raw family sum is not a demonstrated
+per-call algorithmic cost. LIE's already-compiled two-head prefill kernel is
+a more numerically conservative one-token experiment than transplanting Kyojin's
+F16 split-key/online-softmax decoder, but neither has decode performance
+evidence. [Dispatch and source audit](GLM53-DECODE-STALLS.md).
+
 Sources: [saved stage trace](../config/glm53-index-wmma-bound-model16k-r2-attribution.json),
 [same-binary repeat and variance](GLM53-INDEX-WMMA-BOUND.md),
 [LIE routed implementation](../src/models/glm53/qwen_routed.hip.cpp),
