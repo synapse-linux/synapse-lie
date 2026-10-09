@@ -1,0 +1,82 @@
+{
+  "builds": {
+    "scalar_control_tile_off": {
+      "build_lie_glm53_gpu_exit_code": 0,
+      "configure_exit_code": 0
+    },
+    "scalar_row4_tile_on": {
+      "build_lie_glm53_gpu_exit_code": 0,
+      "configure_exit_code": 0
+    },
+    "scalar_tile_on": {
+      "build_lie_glm53_gpu_and_host_tests_exit_code": 0,
+      "configure_exit_code": 0
+    },
+    "wmma_bounded_tile_off": {
+      "rebuild_lie_glm53_gpu_exit_code": 0
+    },
+    "wmma_bounded_tile_on": {
+      "rebuild_lie_glm53_gpu_exit_code": 0
+    },
+    "wmma_unbounded_tile_on": {
+      "configure_exit_code": 1,
+      "expected_error": "Matrix score tiling requires bounded matrix refinement"
+    }
+  },
+  "extra_scalar_scorer_and_selector_launches_full_prompt": {
+    "1048576": 33726,
+    "131072": 4158,
+    "262144": 8382
+  },
+  "focused_host_ctest": {
+    "batch_layout": "pass",
+    "batch_layout_checks": 2974,
+    "count": "2/2",
+    "exit_code": 0,
+    "index_plan": "pass",
+    "index_plan_checks": 44841268
+  },
+  "focused_host_sanitized_ctest": {
+    "asan": true,
+    "batch_layout": "pass",
+    "count": "2/2",
+    "exit_code": 0,
+    "index_plan": "pass",
+    "leak_detection": "disabled because the earlier native LSan run under this environment failed due to ptrace; no device sanitizer coverage claimed",
+    "ubsan": true
+  },
+  "gpu_visibility_masked": true,
+  "historical_wmma_audit": "config/glm53-index-score-tiling-audit.json remains the frozen pre-scalar source audit; its hashes are not updated by this extension",
+  "one_million_score_backing_bytes": {
+    "full_chunk": 2147483648,
+    "saved": 1610612736,
+    "tile512": 536870912
+  },
+  "requirements_before_activation": [
+    "Compare all selected IDs and F32 output frontiers with the scalar full-score control, including ragged strategy-threshold crossings.",
+    "Measure 128K/256K canonical PP/TG, allocation peaks, cancellation/fault behavior and session lifetime on an admitted GPU window.",
+    "Only after fit at 128K/256K attempt an original-model 1M session-open and prefill check."
+  ],
+  "scalar_device_text": {
+    "byte_identical": true,
+    "candidate_sha256": "361c0482ee0934a8e0cbde9f5aaa993d44c1ef5437ca1a201125f015238d431d",
+    "control_sha256": "361c0482ee0934a8e0cbde9f5aaa993d44c1ef5437ca1a201125f015238d431d",
+    "section_bytes": 310728
+  },
+  "schema": "synapse-lie.glm53-index-score-tile512-scalar-local.v1",
+  "scope": "Original F32 scorer in default-OFF long-context tile orchestration; masked local gfx1151 compilation and C17 host geometry only; no GPU execution, original-model output, numerical equality, PP/TG or memory-fit claim",
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "53867a568a4b6dcf7e324db50cf80d7c39a15a90d33a6120a9d2afc73c83b0c7",
+    "src/models/glm53/batch_layout.c": "32c670ec7615acbd359c4d8d86f62e1739e6f4d3566087e5776276d123ed3de1",
+    "src/models/glm53/dsa_batch.hip.inc": "65491fc0a1657154c010fe42e55ab498262c88dcaf89306a248697dd57e34f4a",
+    "src/models/glm53/index_plan.c": "6ed2c26d0fdd36ad17d3274f8440b2ab2d9e5b215786aca7fdb66de37e146ab1",
+    "src/models/glm53/index_scores_prefill.hip.inc": "3e9942fe00866258a9c888631a4c68fb715b18387a863f494c8ebd0056d2bad6",
+    "src/models/glm53/index_select_batch.hip.inc": "0b3877a9d87603442b19565314e89b0c582ead893d25b871bc8b3939a073d542"
+  },
+  "wmma_device_text_after_refactor": {
+    "byte_identical": true,
+    "candidate_sha256": "596d9f2cefc528f3bd5d44941c08d1452c52ce868e9cd43ba17a7a755511a40c",
+    "control_sha256": "596d9f2cefc528f3bd5d44941c08d1452c52ce868e9cd43ba17a7a755511a40c",
+    "section_bytes": 319432
+  }
+}

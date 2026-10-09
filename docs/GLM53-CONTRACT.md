@@ -290,6 +290,12 @@ retains the original full-chunk selector policy and selected-ID extent; HIP
 reuses the score allocation in stream order. No public ABI, persistent state,
 metric definition or numerical device body changes. GPU equality, lifetime
 and long-context fit are still qualification gates.
+The same default-OFF tiling can now use the existing F32 scalar index scorer
+without WMMA. It rebases the original query and head-weight views, uses the
+unchanged capacity stride and whole-chunk selector strategy, then writes each
+tile's selected IDs into its full-chunk slot. WMMA tiling still requires the
+bounded refinement option. No public ABI or metric definition changes;
+scalar tiled output equality and long-context rate remain GPU gates.
 
 This is the first implemented integration slice, qualified on .157 on2026-10-07.
 It provides a reusable C17 static library and an inspection executable. There is

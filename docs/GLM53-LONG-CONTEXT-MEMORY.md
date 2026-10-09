@@ -37,8 +37,10 @@ while opening the unchanged model at the agreed 128K and 256K capacities.
 Only after those points fit should a 1M session-open probe be considered.
 An experimental default-OFF [query-tiled score backing](GLM53-INDEX-SCORE-TILING.md)
 now plans a 512 MiB score buffer at 1M while retaining the capacity stride
-and compiled numerical kernel bodies. C17 tile offsets and HIP orchestration
-keep the full-batch key maximum and selector strategy fixed. It still
+and compiled numerical kernel bodies. It can use either the retained F32
+scorer or the separate WMMA/bounded-refinement candidate. C17 tile offsets
+and HIP orchestration keep the full-batch selector strategy fixed; WMMA also
+keeps its full-batch key maximum. It still
 calculates every score cell and adds launches. The table above is the
 unchanged control envelope; no candidate full-model fit or rate is measured.
 Exact causal, numerical and lifetime GPU validation remains required.

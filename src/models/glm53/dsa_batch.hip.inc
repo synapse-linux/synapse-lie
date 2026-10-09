@@ -81,8 +81,9 @@ __global__ static void batch_pool_tail(float *tail,const float *raw,const float 
 #if LIE_GLM53_INDEX_SCORE_TILE512
 /* The score allocation holds only 512 query rows. Every tile keeps the
  * original capacity stride, absolute causal positions and full-chunk top-k
- * specialization. Views live on this stack; their backing allocations stay
- * owned by the enclosing submission scope until its final drain. */
+ * specialization. The F32 scorer can use these same views without narrowing
+ * queries or changing its reduction order. Views live on this stack; their
+ * backing allocations stay owned until the enclosing scope drains. */
 static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],
     const lie_glm53_gpu_buffer *pool,uint32_t position,uint32_t tokens,
@@ -90,8 +91,9 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
     lie_glm53_index_plan full;
     lie_status s=lie_glm53_index_plan_make(capacity,position,tokens,&full,e);
     if(s!=LIE_OK)return s;
-    float *threshold=b[GB_ATTENDED]->data;
     const unsigned key_rows=full.last_pools;
+#if LIE_GLM53_INDEX_WMMA
+    float *threshold=b[GB_ATTENDED]->data;
 #if LIE_GLM53_INDEX_KEYMAX_PARALLEL
     if(key_rows>=8192) {
         const unsigned key_ctas=std::min<unsigned>((key_rows*128u+4095u)/4096u,1024u);
@@ -110,15 +112,14 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
 
     const unsigned scorer_x=(key_rows+15)/16;
     const unsigned refine_x=std::min<unsigned>((key_rows+7)/8,1024);
+#endif
     for(unsigned offset=0;offset<tokens;offset+=512) {
         lie_glm53_index_score_tile tile;
         s=lie_glm53_index_score_tile_make(capacity,position,tokens,offset,&tile,e);
         if(s!=LIE_OK)return s;
         const unsigned count=tile.tokens;
         const unsigned origin=tile.position;
-        const size_t query_count=(size_t)count*4096;
-        if(b[GB_EXPERT]->bytes<tile.packed_query_bytes ||
-           b[GB_SCORES]->bytes<tile.score_bytes ||
+        if(b[GB_SCORES]->bytes<tile.score_bytes ||
            b[GB_SELECTED]->bytes<tile.selected_offset+tile.selected_bytes)
             return fail(e,LIE_RESOURCE_LIMIT,"Flash tiled index workspace is too small");
         lie_glm53_gpu_buffer selected=*b[GB_SELECTED];
@@ -132,6 +133,10 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
             reinterpret_cast<const unsigned char *>(b[GB_INDEX_Q]->data)+tile.query_f32_offset);
         const float *weights=reinterpret_cast<const float *>(
             reinterpret_cast<const unsigned char *>(b[GB_INDEX_WEIGHTS]->data)+tile.weights_f32_offset);
+#if LIE_GLM53_INDEX_WMMA
+        const size_t query_count=(size_t)count*4096;
+        if(b[GB_EXPERT]->bytes<tile.packed_query_bytes)
+            return fail(e,LIE_RESOURCE_LIMIT,"Flash tiled query workspace is too small");
         hipLaunchKernelGGL(index_pack_query_halves,dim3((query_count+255)/256),
             dim3(256),0,g->stream,query,
             reinterpret_cast<__half *>(b[GB_EXPERT]->data),query_count);
@@ -155,6 +160,19 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
             reinterpret_cast<const __half *>(pool->data),query,weights,
             threshold,origin,tile.score_stride);
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+#elif LIE_GLM53_INDEX_ROW4
+        hipLaunchKernelGGL(index_scores_prefill_row4,
+            dim3((key_rows+3)/4,count),dim3(256),0,g->stream,
+            b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
+            query,weights,origin,tile.score_stride);
+        s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+#else
+        hipLaunchKernelGGL(index_scores_prefill,dim3(key_rows,count),dim3(256),
+            0,g->stream,b[GB_SCORES]->data,
+            reinterpret_cast<const __half *>(pool->data),query,weights,
+            origin,tile.score_stride);
+        s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+#endif
         s=index_select_batch_checked(g,&selected,b[GB_SCORES],origin,capacity,
             count,false,false,static_cast<int>(tile.strategy),e);
         if(s!=LIE_OK)return s;

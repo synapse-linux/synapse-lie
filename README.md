@@ -98,8 +98,11 @@ fit remain unmeasured.
 For long contexts, a [query-tiled DSA score-backing audit](docs/GLM53-INDEX-SCORE-TILING.md)
 identifies a source-level route from a 2 GiB score buffer to 512 MiB at 1M
 while retaining the numerical kernels. The default-OFF source candidate now
-compiles with GPU masked and passes focused host geometry/sanitizer tests;
-it adds many index launches and has not run on the original model or GPU.
+supports both the existing F32 scorer and a separate WMMA/bounded-refinement
+route. The F32 tiled and untiled builds have byte-identical device code; the
+tiled build passes focused host geometry/sanitizer tests. Extra index launches
+remain;
+neither route has a long-context original-model GPU result or fit proof.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
 was tested on the original antirez GLM Q2 model with the same 16K physical
