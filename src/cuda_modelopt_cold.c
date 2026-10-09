@@ -189,6 +189,7 @@ lie_status lie_cuda_modelopt_cold_load(lie_cuda_modelopt_cold *r,lie_error *e) {
     s=lie_cuda_weight_window_finish(&r->window,e);if(s!=LIE_OK)goto failed;
     s=lie_cuda_direct_reader_close(&r->reader,e);if(s!=LIE_OK)goto failed;
     s=release_pages(r,e);if(s!=LIE_OK)goto failed;
+    s=lie_cuda_memory_empty(r->memory,e);if(s!=LIE_OK)goto failed;
     if(r->compute_pin) {
         s=lie_cuda_memory_unpin(r->memory,e);if(s!=LIE_OK)goto failed;
         r->compute_pin=0;
