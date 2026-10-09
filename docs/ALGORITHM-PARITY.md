@@ -3,9 +3,9 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **16 checked, 23 open**. Two checks expose previously
+Current checklist: **17 checked, 23 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
-the final-row staging and sampling-dispatch checks below are source reviews.
+the final-row, sampler and HC prompt-dispatch checks below are source reviews.
 These do not change whole-engine parity acceptance.
 
 This short list is the working gate for the pinned patched MLX model on one
@@ -71,6 +71,17 @@ and the text frontend on their separate tracks.
   native same-queue operand detachment/restoration is an additional ownership
   path; the ordinary source mapping and C1 witnesses do not qualify it.
 - [ ] Match HC prefill arithmetic, BF16 boundaries and selected row shapes.
+- [x] Match the selected HC prompt branch and packed-weight choice at source
+  level. Pinned `weights.hc` prepares both tiled decode and fragment prefill
+  faces. Pinned `forward._readout_plain` takes the fragment down projection,
+  BF16 activation, then either the tiled up/mix fuser for eligible R>=512 or
+  fragment up plus mix; `hc_block` optionally fuses writeback with norm for
+  R>16. Native `hc_args` selects the same faces, `readout` selects the prepared
+  write/norm branch, and `cuda_hc_prompt.c` selects fragment prefill QMM,
+  activation and the eligible tiled up/mix branch. The fragment prefill down
+  returns rounded BF16, with no decode split-K partials on this path. This
+  checks source selection and the boundary between kernels; generated MMA
+  transport, every row shape and current-build numerical equality stay open.
 - [ ] Match HC decode async shared/register payload, generated layout and
   actual selected specialization against the pinned original.
 - [ ] Match QMM input packing, reduction and projection dispatch for the
