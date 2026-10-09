@@ -2280,7 +2280,10 @@ numerical behavior or model execution.
   performance acceptance remain open.
 - [ ] Actual current serial compiler layout, generated instruction and numerical
   acceptance for the new PLE/attention source; historical component results do
-  not qualify this checkpoint.
+  not qualify this checkpoint. The [edited KV8 native 8K request](benchmarks/2026-10-09/kv8-attention-native-equality-d3a15261-r1.json)
+  now matches all 2048 retained original output IDs; this is one nominal
+  whole-request point, not intermediate tensor/fault/long-context or generated
+  resource/performance acceptance.
 - [x] Shared preparation/pooling RoPE numerical helper with the existing F32
   position/frequency multiply, signed partner multiply, FMA and caller-owned
   BF16 boundary. Native math binding and reactive/resource ownership stay.

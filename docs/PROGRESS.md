@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## KV8 attention edited-source whole-model equality — 2026-10-09
+
+The `d3a15261` executable completed one supervised native MLX AR request on
+the same physical 8192-token prompt used by the pinned-original matched-SSD
+comparison. All 2048 generated IDs equal the retained original sequence;
+the original JSONL file was checked against its SHA-256 before use. Native
+prefill was 2133 tokens/s and decode 27.73 tokens/s in this one run. Those
+times cannot establish an improvement or regression against different thermal
+and execution windows. Independent postflight confirms the lease free, own
+processes/containers absent, GPU free, original reference stopped and model
+file metadata unchanged. All 11 remote evidence files match their SHA-256
+manifest; 101 thermal observations have no violations, with a 61 C GPU peak.
+The fan reached level 7/12 in this run; 12 is its maximum step, not 12 C.
+Fault injection, intermediate State/logits, long contexts and balanced repeated
+performance remain open. [Exact equality receipt](benchmarks/2026-10-09/kv8-attention-native-equality-d3a15261-r1.json).
+
 ## KV8 attention one-file build and generated PTX — 2026-10-09
 
 Source `d3a15261` was applied after checking the `f61688ac` attention file hash

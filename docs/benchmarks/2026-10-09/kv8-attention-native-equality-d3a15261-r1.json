@@ -1,0 +1,103 @@
+{
+  "schema": "synapse-lie.kv8-attention-native-equality.v1",
+  "date": "2026-10-09",
+  "scope": "One supervised native 8K/2048 MLX AR model run at source d3a15261, compared with hash-verified original output IDs retained from the f61688ac matched-SSD run; correctness only, no new original performance arm",
+  "native_source_commit": "d3a152615a6a0919481434aaf4927a6596d7647c",
+  "native_attention_source_sha256": "3ac6465899b033eb27f1ee66c774e358405b68d008614247a2e0d8f707d6b3e1",
+  "native_binary_sha256": "86cfb890237b73fe8ffa8e2f614155c395c4ce6c2eb045a80571f4b273184cd5",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_retained_jsonl_sha256": "0dbb430bbfd3fbe753c7ee66f3f2c65ba61ceb207a98be885b318421fd071e14",
+  "input": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-c-entry-r3/inputs/context_8192_t0.tokens",
+    "tokens": 8192,
+    "packed_i32_le_sha256": "9781933013121cc0c81d11ed5c28bc5ee56c482eb8442ae3bc7cbf151c5f7f60",
+    "file_sha256": "19aea64c0714ecc60ee86d77620a3b3ae679403ee93134c919890f119e0f5374",
+    "rendered_sha256": "9bc67f03a29f180a1ab853d07191b1df09c9a231115c097d045c359cd760e4ff",
+    "name": "context_8192_t0"
+  },
+  "options": {
+    "logical_context": 262144,
+    "prefill_chunk": 2048,
+    "kv_bits": 8,
+    "ple_storage": "ssd",
+    "mode": "ar",
+    "mtp_depth": 0,
+    "vision": false,
+    "prefix_cache": "fresh",
+    "output_tokens": 2048,
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95,
+    "seed": 1234,
+    "warmups": 0,
+    "repetitions": 1
+  },
+  "result": {
+    "context": 8192,
+    "input": "context_8192_t0",
+    "native_outputs": 2048,
+    "original_outputs": 2048,
+    "all_ids_equal": true,
+    "first_mismatch": null,
+    "native_ids_sha256": "f638a8c2466923c76d5648c4dff4f941c8828e403e2d65a087186d32a49fee47",
+    "original_ids_sha256": "f638a8c2466923c76d5648c4dff4f941c8828e403e2d65a087186d32a49fee47",
+    "native_prefill_s": 3.8399117040000004,
+    "native_decode_s": 73.80941879800001,
+    "native_decode_tps": 27.73,
+    "historical_original_reference_sha256": "0dbb430bbfd3fbe753c7ee66f3f2c65ba61ceb207a98be885b318421fd071e14",
+    "native_prefill_tps": 2133.3823877946124
+  },
+  "command_exit_codes": {
+    "remote_controller": 0,
+    "transport": 0,
+    "native_arm": 0,
+    "container": 0,
+    "independent_postflight": 0,
+    "evidence_copy": 0,
+    "local_sha256_verification": 0
+  },
+  "thermal": {
+    "samples": 101,
+    "violations": 0,
+    "max_gpu_c": 61.0,
+    "max_platform_c": 68.3,
+    "max_fan_level": 7,
+    "fan_maximum_level": 12,
+    "fan_level_12_samples": 0,
+    "fan_hottest_sensor_c_max": 68.3
+  },
+  "postflight": {
+    "lease": {
+      "device": 66306,
+      "inode": 35395086,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock"
+    },
+    "owned_identities_absent": 1,
+    "containers_absent": true,
+    "gpu_free": true,
+    "reference_stopped": true,
+    "model_stats_unchanged": true,
+    "remote_files_verified": 11
+  },
+  "local_evidence_sha256": {
+    "evidence/attention-native-equality-d3a15261-r1/controller.log": "10d3dd1a547d0f356eb78c4e947b51b0436749244ca2a895db39ce2bb79bbab9",
+    "evidence/attention-native-equality-d3a15261-r1/controller.py": "3a77a823ca5629d9ef691be6796a3791965129e10af89bee8aa98d5d02eee2a7",
+    "evidence/attention-native-equality-d3a15261-r1/launch.py": "943e4b1b549c5095240c7af20d5d0b9011ffb1e78354e02db5a0d228bb0b87fb",
+    "evidence/attention-native-equality-d3a15261-r1/postflight.json": "9cd676cb6affca10a880164760df3e5541343bc15ffaeadcfe329ac784f9b7c4",
+    "evidence/attention-native-equality-d3a15261-r1/postflight.py": "05aa99f73c509f0f5dc4253c1053d23109c9f807fb344614dbe7c1dc7ce0f5bf",
+    "evidence/attention-native-equality-d3a15261-r1/remote/client-root/adapters/tensorfold/lie_tensorfold_path.py": "f1d459bbb5ed0719aa7da457ab711ff3080e23e70bf24e4f25a6ef061fa5f31e",
+    "evidence/attention-native-equality-d3a15261-r1/remote/client-root/adapters/tensorfold/profile-v061.json": "1180484a91b49a50c711f13041fe7e95142a483f70f013d0871c237a4659705e",
+    "evidence/attention-native-equality-d3a15261-r1/remote/comparison-run.json": "207c4b9a397a58d359768e5d4c4a1a2bb877c6ceb25bf3db89b0fc9b994ae511",
+    "evidence/attention-native-equality-d3a15261-r1/remote/context_8192_t0-native/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/attention-native-equality-d3a15261-r1/remote/context_8192_t0-native/observations.jsonl": "a98ee6445af8841c95c4810ea62904f05cabd5d5ff45a15260dd3c066b2cecd6",
+    "evidence/attention-native-equality-d3a15261-r1/remote/context_8192_t0-native/result.json": "7387d6722292a77b5e063f2e26c647e0e989f1c8236cd860875fd02e69162b86",
+    "evidence/attention-native-equality-d3a15261-r1/remote/context_8192_t0-native/start.json": "99ae8c3964349ae4cebd9b0fccd9fd29dc11b57a920f9aac3b76099cd91c7bb1",
+    "evidence/attention-native-equality-d3a15261-r1/remote/context_8192_t0-native.jsonl": "cad7ad53ad066612f058c62b9d22533e71f1b16ed990583aea50f21a0e2a2b67",
+    "evidence/attention-native-equality-d3a15261-r1/remote/model-stat-before.json": "b20dc40d5a24ea4cbeeb2594b65fb16d294fd18f3d2eaee2ed306793fd404f55",
+    "evidence/attention-native-equality-d3a15261-r1/remote/reference-after.json": "4e92aa283bb0edce32b17e0c18622bd046ae289d7ffb975bb2e45e504dfbe472",
+    "evidence/attention-native-equality-d3a15261-r1/remote/reference-before.json": "4e92aa283bb0edce32b17e0c18622bd046ae289d7ffb975bb2e45e504dfbe472",
+    "evidence/attention-native-equality-d3a15261-r1/transport-result.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+  },
+  "limitation": "Nominal complete-output equality at one physical 8K case; injected faults, exact intermediate tensors, long contexts and repeated balanced performance remain unverified for this source. Native timing versus historical original or prior native windows is not a causal comparison.",
+  "performance_parity_accepted": false
+}

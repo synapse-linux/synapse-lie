@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` edited KV8 native equality window closed — 2026-10-09
+
+One `d3a15261` native 8K/2048 MLX AR model arm used the original lease
+`66306/35395086` and matched every ID in the hash-verified retained original
+output. Controller, arm, container and transport exited 0. Independent
+postflight reacquired the lease free, found its owned identities and containers
+absent, GPU free, reference stopped and model file metadata unchanged. All 11
+remote files match the collected SHA-256 manifest. The 101 observations have
+no thermal violations; GPU maximum was 61 C. No `.157` action occurred; this
+closed window grants no future `.158` admission.
+[Exact receipt](benchmarks/2026-10-09/kv8-attention-native-equality-d3a15261-r1.json).
+
 ## Dedicated `.158` KV8 attention build and focused-test attempt closed — 2026-10-09
 
 The first leased build refused an incorrect source revision in its transfer

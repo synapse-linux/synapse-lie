@@ -8,8 +8,10 @@ fault/alignment/output work and generated memory/register layout remain distinct
 acceptance questions. A subsequent source edit combines K/V scale admission;
 the [one-file `d3a15261` build](benchmarks/2026-10-09/kv8-attention-build-d3a15261-r2.json)
 confirms one fewer selected KV8 fault reduction without changing those
-numerical instruction counts. Historical "uncompiled" statements below
-describe their original source checkpoints, not these later builds.
+numerical instruction counts. The [edited-source 8K model check](benchmarks/2026-10-09/kv8-attention-native-equality-d3a15261-r1.json)
+matches every one of 2048 retained original output IDs. Historical
+"uncompiled" statements below describe their original source checkpoints,
+not these later builds.
 
 The integrated 2026-10-08 whole-model comparison supersedes the compilation
 deferrals in the source chronology below. Its first forward divergence was
