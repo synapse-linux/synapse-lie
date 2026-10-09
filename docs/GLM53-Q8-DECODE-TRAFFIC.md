@@ -38,6 +38,20 @@ speedup on its four tested shapes; GLM's generic four-row template would put
 four row sums sequentially in one warp, so neither result justifies a blind
 dispatch switch.
 
+An offline gfx1151 codegen check resolves an apparent source ambiguity.
+`vendors/hip.h` defines both `RDNA3` and `RDNA3_5` for this target; the
+`RDNA3` branch in `ggml_hip_dp4a` therefore selects `sudot4`. In the
+available local scalar executable, the Q8 vector body contains two native
+`v_dot4_i32_i8` instructions in its inner loop, with 18 VGPR, no private
+spill and no allocated LDS. The inspected code object matches bundle 1 of
+the executable's ten embedded gfx1151 bundles byte for byte; bundle 0 is
+another translation unit. The Q8 kernel also uses a 64-bit weight-address
+multiply per loop; changing that arithmetic may affect addressing cost, but this disassembly
+does not establish a speed gain. The saved r1 source archive matches the
+current relevant source hashes. The exact r1/r2 candidate device image is
+not retained here, so the opcode claim is for the available scalar image,
+not a direct disassembly of that candidate.
+
 For GLM decode, measure a Q8 change against its unchanged one-row control
 on the large KDA output/value and DSA output shapes first, with exact output
 and full-model gates. Pursue a change that reduces repeated weight reads or
@@ -55,6 +69,8 @@ python3 tools/glm53-q8-logical-traffic.py \
 
 [Full roles, geometry, source hashes and limits](../config/glm53-q8-logical-traffic.json),
 [offline validation receipt](../evidence/glm53-q8-logical-traffic-validation.json),
+[gfx1151 source and codegen audit](../config/glm53-q8-gfx1151-codegen-audit.json),
+[gfx1151 codegen validation](../evidence/glm53-q8-gfx1151-codegen-validation.json),
 [Q8 role timing](GLM53-DECODE-Q8-ROLES.md),
 [paired same-binary timing](GLM53-PAIRED-STALLS.md),
 [Q2 four-row component result](Q2-DECODE-128K.md),

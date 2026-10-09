@@ -1177,6 +1177,15 @@ shared gate/up is only 0.535 s of the 17.685 s decode even at an impossible
 zero-cost deletion bound. No GPU, model or quality result is claimed.
 [Calculation and transfer limits](GLM53-Q8-DECODE-TRAFFIC.md).
 
+The saved GLM Q8 source has a potential-looking `RDNA3_5` branch gap, but
+gfx1151 preprocessing defines `RDNA3` too. The available restored scalar
+executable's embedded Q8 device image actually emits two native
+`v_dot4_i32_i8` operations per inner loop, with no spill or allocated LDS.
+The code object matches embedded gfx1151 bundle 1 byte for byte. This rules
+out the proposed scalar-dot fallback in that image; it does not measure the
+exact saved r1/r2 candidate binary or imply a performance improvement.
+[Codegen audit](../config/glm53-q8-gfx1151-codegen-audit.json).
+
 Flash index exact-refinement geometry —2026-10-09 UTC.
 An eight-wave-per-score CTA candidate preserves every F32 score against the
 retained one-wave refinement kernel. Five paired .155 measurements at the
