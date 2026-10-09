@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Grouped current MLX CUDA source build — 2026-10-09
+
+The selected attention gate, PLE and shared BF16 source edits through
+`72c3b0d8` now compile and link together in `synapse-lie-bench` on the
+dedicated `.158`. The supervised build ran with `CUDA_VISIBLE_DEVICES=-1`;
+supervisor, child and CMake each exited 0. An independent postflight matched
+the three updated source hashes and binary, found the original lease free,
+found no owned process or GPU client in two scans and found zero violations in
+771 thermal samples. The preceding preparation and QSA source hashes also
+match the local worktree. The reused CMake tree retains its older configured
+label; no model, numerical or performance test ran.
+[Build and collected hash receipt](benchmarks/2026-10-09/mlx-current-cuda-build-r1.json).
+
 ## Selected attention gate vector transport — 2026-10-09
 
 The gate now loads four input and projected BF16 channels as two-word vectors

@@ -1,0 +1,46 @@
+{
+  "run_id": "mlx-current-cuda-build-r1",
+  "host": "192.168.5.158",
+  "branch": "feature/dgx-spark",
+  "source_checkpoint": "72c3b0d8",
+  "purpose": "Compile and link the latest selected MLX AR CUDA source without GPU/model execution",
+  "scope": {
+    "changed_and_hash_pinned_sources": {
+      "kernels/cuda/attention.cu": "4bfdd8a216a2711ee57f7b424020564e392201bc24ca3d5ae9ed33c584eacf42",
+      "kernels/cuda/ple.cu": "286e07a58116d203cac22316d4f451eff8d10b7b04f2335552c4f99c4d950584",
+      "kernels/cuda/bf16_vector.cuh": "f2f0c42907e069ea09b84342ac3d54164350d0ada2f2d2b013c2a229b4eca9dc"
+    },
+    "previously_built_and_remote_local_hash_matched": {
+      "kernels/cuda/attn_prep.cu": "545bbb5da514e64230c0b58405696e2090963b9bf215288f03d308be6df76027",
+      "kernels/cuda/qsa_score.cu": "5978d5c520736e730b5c17e506b37b6b8a915f2c6985bd11b2dbce3d5c9ca148"
+    },
+    "target": "synapse-lie-bench",
+    "cuda_visible_devices": "-1",
+    "configured_build_label": "modelopt-c5a0f0dd",
+    "note": "The existing CMake tree retains its older configured label; this receipt pins the three updated source hashes, checks two previously built sources, and records the resulting binary hash. It is not a full tracked-tree hash proof."
+  },
+  "result": {
+    "supervisor_exit": 0,
+    "child_exit": 0,
+    "build_exit": 0,
+    "elapsed_seconds": 814.5171097629936,
+    "binary_sha256": "75f3f9f8906c0599a7cd965974e58ec2903a6d0e93f3ecf6fd930d23380675eb",
+    "thermal_samples": 771,
+    "thermal_violations": 0,
+    "lease_device_inode": [66306, 35395086],
+    "lease_free_after": true,
+    "owned_process_scans": [[], []],
+    "gpu_client_scans": [[], []],
+    "model_execution": false,
+    "numerical_or_performance_acceptance": false
+  },
+  "collected_sha256": {
+    "start.json": "f61a8d3caba5a24080f4d441047f178e39edb786418957efc482fd526e71eca3",
+    "result.json": "db571387225c8dd96bd942a34686da13b80fe2a85e30932684944a18034f01f8",
+    "command.log": "ffa379d5d74aa40c3f33212c37fafe82baf539e99012d2f7e2f7e700dcd5c296",
+    "observations.jsonl": "25fa3f8326585f1f9ddaeb07473fe7005ce583cfb3bcc3497d4d1b585ac658fc",
+    "build-receipt.json": "c9100f0a88cb454552346efe38181975a1b0ccf657ee080ce4cdc3d0d69a9249",
+    "postflight.json": "c2b4836f14adf4da500885e134abedc99af6e1fb62eaf2b45cc7a73514702a28"
+  },
+  "evidence_root": "evidence/mlx-current-cuda-build-r1"
+}

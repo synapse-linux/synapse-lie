@@ -280,6 +280,17 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   HC, attention, PLE, rotary and controller sections have source reviews below,
   but the remaining HC generated register/asynchronous layout, attention matrix/layout,
   rotary generated math and whole-engine handoffs are not signed off.
+- [x] The selected source edits through `72c3b0d8` now compile and link
+  together on dedicated `.158`: attention gate first-value sum and vector
+  transport, PLE gate BF16 pair product/vector transport, PLE convolution
+  packed normalization/residuals and embedding vector publication. The
+  latest `attn_prep.cu` and `qsa_score.cu` hashes also match their previously
+  built remote sources. The device-hidden grouped build exits 0; independent
+  postflight verifies its binary/source hashes and closure. The reused build
+  label is older, and generated-instruction, numerical, fault and performance
+  acceptance remain open. This supersedes the earlier “uncompiled” status
+  for these source edits.
+  [Build receipt](benchmarks/2026-10-09/mlx-current-cuda-build-r1.json).
 - [x] Checkpoint `1d890e6a` linked `synapse-lie-bench` on `.158` after all
   4,607 tracked file hashes were verified. This is build integration only; the
   reused tree retained an older configured build label.

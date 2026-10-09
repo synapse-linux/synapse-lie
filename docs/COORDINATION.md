@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` current MLX CUDA source build closed — 2026-10-09
+
+The three hash-pinned attention/PLE/BF16 updates through `72c3b0d8` compiled
+and linked `synapse-lie-bench` with the GPU hidden under the original `.158`
+nonblocking lease `66306/35395086`. Supervisor, child and build exited 0.
+Independent postflight matches source and binary hashes, reacquires the free
+lease, finds no owned process or GPU client in two scans and reports zero
+thermal violations in 771 samples. Six collected files match remote SHA-256.
+No model, GPU-value or benchmark run occurred, and this closed window grants
+no future `.158` admission. No `.157` action occurred.
+[Exact receipt](benchmarks/2026-10-09/mlx-current-cuda-build-r1.json).
+
 ## Dedicated `.158` HC up/mix zero-fill build closed — 2026-10-09
 
 The `47728279` selected HC source compiled and linked `synapse-lie-bench`
