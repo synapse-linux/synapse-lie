@@ -1,0 +1,219 @@
+{
+  "schema": "synapse-lie.prefill-recheck-and-core19-close.v1",
+  "recorded_at_utc": "2026-10-09T20:01:41.753937+00:00",
+  "core19": {
+    "window": "halo-original-core19-q2-full-20261009-r6",
+    "stopped_by_owner": true,
+    "completed_task_receipts": 2,
+    "reward1_count": 2,
+    "exceptions_in_completed_receipts": 0,
+    "third_task": "pypi-server",
+    "third_task_status": "owner interrupted; not a verifier failure or pass",
+    "unstarted_tasks": 16,
+    "session_exit_code": 1,
+    "review_exit_code": 0,
+    "strong_closure_sha256": "86cae13f4fbb5b384024025447f46fdc10a483a67b94363679dc9e379c599d28",
+    "release_sha256": "e8d28f8ef426978ac463f0320acdb4abbe70028ca74032ba4e11b546bca6d60d",
+    "final_notices": 3,
+    "tasks": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_info": null,
+        "started_at": "2026-10-09T17:07:39.615898Z",
+        "finished_at": "2026-10-09T18:05:17.665543Z",
+        "result_sha256": "161031c98b587dfad74b748e1f0d57ee76641cfc9d9240b80895f6fb2c5505c4",
+        "diagnostics": {
+          "task": "break-filter-js-from-html",
+          "canonical_phase_deltas": {
+            "prefill": {
+              "calls": 16,
+              "tokens": 5097,
+              "duration_ns": 7847579284,
+              "failed_calls": 0,
+              "tokens_per_second": 649.4996502159582
+            },
+            "decode": {
+              "calls": 87473,
+              "tokens": 87460,
+              "duration_ns": 3141854262872,
+              "failed_calls": 0,
+              "tokens_per_second": 27.83706457474318
+            }
+          },
+          "prometheus_matches_core": true,
+          "main_chat_attempts": 0,
+          "attempt_outcomes": {},
+          "summarization_count": 0,
+          "reported_agent_output_tokens": 71076,
+          "log_markers": {},
+          "warnings": [
+            "Original Harbor does not expose custom per-call metadata; use native trajectory and server metrics"
+          ],
+          "task_receipt_sha256": "161031c98b587dfad74b748e1f0d57ee76641cfc9d9240b80895f6fb2c5505c4",
+          "scope": "Main-chat accounting excludes upstream summarization/subagent calls; PP and TG use canonical core deltas separately."
+        }
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_info": null,
+        "started_at": "2026-10-09T18:05:22.521857Z",
+        "finished_at": "2026-10-09T19:46:00.560747Z",
+        "result_sha256": "8dff5beb1d2eb2610cde77ab89f629ae90ee276ce4ce605d90635f56db002709",
+        "diagnostics": {
+          "task": "fix-ocaml-gc",
+          "canonical_phase_deltas": {
+            "prefill": {
+              "calls": 83,
+              "tokens": 72629,
+              "duration_ns": 72889797274,
+              "failed_calls": 0,
+              "tokens_per_second": 996.4220332096735
+            },
+            "decode": {
+              "calls": 46553,
+              "tokens": 46495,
+              "duration_ns": 1680661444503,
+              "failed_calls": 0,
+              "tokens_per_second": 27.664703175093873
+            }
+          },
+          "prometheus_matches_core": true,
+          "main_chat_attempts": 0,
+          "attempt_outcomes": {},
+          "summarization_count": 0,
+          "reported_agent_output_tokens": 46495,
+          "log_markers": {},
+          "warnings": [
+            "Original Harbor does not expose custom per-call metadata; use native trajectory and server metrics"
+          ],
+          "task_receipt_sha256": "8dff5beb1d2eb2610cde77ab89f629ae90ee276ce4ce605d90635f56db002709",
+          "scope": "Main-chat accounting excludes upstream summarization/subagent calls; PP and TG use canonical core deltas separately."
+        }
+      }
+    ]
+  },
+  "prefill": {
+    "window": "halo-q2-prefill-recheck-20261009-r1",
+    "manifest_sha256": "7f159a80cba369bdfa6ec50a17b5f6fafc3d48beb40ff2c484c1e8201a175147",
+    "runtime_source": "900f59141d30d58e49b80796a962d541beb93b95",
+    "binary_sha256": "76ce1ea5bd150c6c2b0982fddafb580162ff5aa5d25d987cd7f30f032a146589",
+    "same_binary_and_profile_as_previous": true,
+    "previous_window": "halo-q2-corpus8k-optimized-20261009-r1",
+    "profile": {
+      "suite": "corpus-walk-v2",
+      "frontiers": [
+        2048,
+        4096,
+        6144,
+        8192
+      ],
+      "context_capacity": 133760,
+      "chunk": 2048,
+      "concurrency": 1,
+      "decode_tokens": 128,
+      "warmups": 0,
+      "repetitions": 1
+    },
+    "samples": [
+      {
+        "prompt_tokens": 2048,
+        "prefill_tokens_per_user": 2048,
+        "output_tokens": 128,
+        "prefill_ns": 1289307688,
+        "decode_ns": 4649889016,
+        "prefill_tps": 1588.449381835998,
+        "decode_tps": 27.527538734700844,
+        "prefill_above_1500": true,
+        "prefill_change_percent": -0.12748353362801446,
+        "output_ids_match_previous": true,
+        "prefill_logits_match_previous": true,
+        "decode_logits_match_previous": true
+      },
+      {
+        "prompt_tokens": 4096,
+        "prefill_tokens_per_user": 2048,
+        "output_tokens": 128,
+        "prefill_ns": 1351193342,
+        "decode_ns": 4576743263,
+        "prefill_tps": 1515.6972258082662,
+        "decode_tps": 27.96748531533262,
+        "prefill_above_1500": true,
+        "prefill_change_percent": 0.2104146691391806,
+        "output_ids_match_previous": true,
+        "prefill_logits_match_previous": true,
+        "decode_logits_match_previous": true
+      },
+      {
+        "prompt_tokens": 6144,
+        "prefill_tokens_per_user": 2048,
+        "output_tokens": 128,
+        "prefill_ns": 1364557169,
+        "decode_ns": 4574343293,
+        "prefill_tps": 1500.8532046340376,
+        "decode_tps": 27.982158705901043,
+        "prefill_above_1500": true,
+        "prefill_change_percent": -0.8091355386811161,
+        "output_ids_match_previous": true,
+        "prefill_logits_match_previous": true,
+        "decode_logits_match_previous": true
+      },
+      {
+        "prompt_tokens": 8192,
+        "prefill_tokens_per_user": 2048,
+        "output_tokens": 128,
+        "prefill_ns": 1376420678,
+        "decode_ns": 4577204306,
+        "prefill_tps": 1487.9171991050252,
+        "decode_tps": 27.96466826534529,
+        "prefill_above_1500": false,
+        "prefill_change_percent": -0.9773701612465935,
+        "output_ids_match_previous": true,
+        "prefill_logits_match_previous": true,
+        "decode_logits_match_previous": true
+      }
+    ],
+    "run_exit_code": 0,
+    "review_exit_code": 0,
+    "peak_c": {
+      "CPU": 80.5,
+      "GPU": 60.0,
+      "NVMe": 58.85
+    },
+    "strong_closure_sha256": "378aecfd508aeed24a1c5c1b71f8f61c0fab5f696c4c5dc727af29d70fd32a08",
+    "release_sha256": "34538bf74e11cc9390e14bc7ab45c46e17c1a1689c914584ccb6bdafec62ca25",
+    "final_notices": 3
+  },
+  "corrections": {
+    "feature_branch": "feature/reactive-sequence-policy",
+    "api_sequence_checkpoint": "03ffc4d3",
+    "token_loop_checkpoint": "471b6b6f",
+    "reviewed_source_unchanged_after_document_merge": true,
+    "normal_and_sanitized_receipts": [
+      "reactive-sequence-api-host-2026-10-09.json",
+      "token-loop-host-2026-10-09.json"
+    ],
+    "GPU_test_is_before_corrections": true,
+    "new_GPU_qualification": false,
+    "default_loop_mode": "report",
+    "sampling_sequence_prohibition_implemented": false
+  },
+  "limits": [
+    "One cold walk per arm, not a distribution of repeated performance runs.",
+    "The 8K point is 1487.917 t/s, below 1500; never round this up into a pass.",
+    "This is 2048-token appended prefill at each frontier. Terminal Bench has different inputs, context capacity, cache and chunk boundaries.",
+    "C2 parity, reasoning/empty-output root cause and consecutive-repeat token IDs remain open."
+  ],
+  "archive": {
+    "path": "q2-prefill-recheck-and-core19-close-2026-10-09.tar.gz",
+    "sha256": "3e7bdf3d73806a105dbff6df806f9db742aceda7f72627c5722bdf589ef84ffb",
+    "bytes": 53023
+  }
+}

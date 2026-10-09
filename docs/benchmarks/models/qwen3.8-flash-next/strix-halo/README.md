@@ -30,6 +30,25 @@ outside those intervals. The direct benchmark uses the reactive executor.
 | 6,144 | 496.986 | 1,513.096 | 3.045× | 21.854 | 27.648 |
 | 8,192 | 492.239 | 1,502.603 | 3.053× | 21.799 | 27.482 |
 
+An owner-requested recheck after stopping Core-19 uses the **same optimized
+binary, physical input and profile**, before applying the local corrections:
+
+| Context | Recheck PP token/s | Recheck TG token/s |
+| ---: | ---: | ---: |
+| 2,048 | 1,588.449 | 27.528 |
+| 4,096 | 1,515.697 | 27.967 |
+| 6,144 | 1,500.853 | 27.982 |
+| 8,192 | 1,487.917 | 27.965 |
+
+The 8K point is below 1,500 token/s. PP changes range from -0.98% to +0.21%
+against the earlier optimized walk; this is one walk per run, not an estimate
+of run-to-run variance. All output IDs and both phase-logit hashes match at
+every frontier. CPU/GPU/NVMe peaks are 80.5/60/58.85 C. The
+[recheck receipt and raw results](../../../../development/validation/q2-prefill-recheck-and-core19-close-2026-10-09.json)
+retain completed-call timestamps, review and released resources. These figures
+do not qualify the later API/sequence/loop changes or explain shorter cached
+prefill calls in Terminal Bench.
+
 Previous source `39d683f1`; optimized source `900f5914`. Native ROCm 7.2.4,
 gfx1151, one walk per arm and zero warmup. Decode improves by 25.9–26.5%.
 CPU peaks are 79.125°C before and 77.875°C after; GPU peaks 70/62°C and SSD

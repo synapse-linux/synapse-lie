@@ -1,6 +1,27 @@
 # DS4 / synapse-lie coordination
 
-## Original Mini Q2 r6 active after network recovery — October 9, 2026
+## Root windows closed after owner stop and prefill recheck — October 9, 2026
+
+The owner requests Terminal Bench termination, an unchanged Q2 prefill check,
+then local corrections. Original Mini r6 closes after two completed verifier
+passes; the third task is interrupted by the owner. Independent review exits 0;
+strong closure is `86cae13f4fbb5b384024025447f46fdc10a483a67b94363679dc9e379c599d28`,
+five-FD release is `e8d28f8ef426978ac463f0320acdb4abbe70028ca74032ba4e11b546bca6d60d`.
+All three final notices finish at 19:53:51 UTC.
+
+Fresh Point/Qwen/GLM declarations admit only
+`halo-q2-prefill-recheck-20261009-r1`, manifest
+`7f159a80cba369bdfa6ec50a17b5f6fafc3d48beb40ff2c484c1e8201a175147`.
+One unchanged source900f5914/bench76ce1ea5 C1 corpus walk through 8K exits 0.
+No task, server, rebuild, model hash/conversion or tuning runs. Independent
+review exits 0; strong closure is
+`378aecfd508aeed24a1c5c1b71f8f61c0fab5f696c4c5dc727af29d70fd32a08`.
+Two owned-process/group scans, empty KFD, unchanged model stats and five released
+original lease identities pass; three final notices finish at 19:59:09 UTC.
+Root owns no .157 job, FD, lease, waiter or reservation and claims no future grant.
+See the [combined receipt](development/validation/q2-prefill-recheck-and-core19-close-2026-10-09.json).
+
+## Original Mini Q2 r6 restart after network recovery — October 9, 2026
 
 R5 (`e65d42eb`) stops before model loading: the original task-container setup
 times out during the Debian index download. Collection/review, five original

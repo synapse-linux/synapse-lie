@@ -1,6 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core-19 stopped by owner; Q2 prefill rechecked — October 9, 2026
+
+The owner ends the original Mini r6 run after two verifier passes:
+`break-filter-js-from-html` and `fix-ocaml-gc`. The third task, `pypi-server`,
+is interrupted; sixteen tasks never start. This is two completed receipts,
+not a completed Core-19 suite. Session exit 1 records the requested interruption;
+independent review exits 0. Process groups, containers and all five lease FDs
+are retired, and three final notices finish at 19:53:51 UTC.
+
+The subsequent unchanged Q2 `lie-bench` recheck measures **1588.45, 1515.70,
+1500.85 and 1487.92 prefill token/s** at 2K/4K/6K/8K, with 2048 new tokens
+per point. The 8K point is below 1500. Decode measures 27.53–27.98 token/s.
+All four output sequences and prefill/decode logits hashes match the earlier
+optimized walk. CPU peaks at 80.5 C. Review, strong closure, five-FD release
+and three final notices finish at 19:59:09 UTC. No GPU window remains active.
+The [receipt and raw results](development/validation/q2-prefill-recheck-and-core19-close-2026-10-09.json)
+bind the two runs, original source/binary identities, timing and closure.
+
+The API rejected-field correction, shared C17 sequence admission and token-loop
+diagnostics are applied after that baseline. Their implementation is unchanged
+from the focused normal/sanitized CPU checks below. The GPU results qualify the
+baseline binary, not these later changes. Default loop mode remains REPORT;
+consecutive-sequence suppression during sampling is not implemented. Empty
+answers, exact terminal-token observation, C2 drift and the remaining agent
+prefill gap remain open. Earlier active-run observations below are historical.
+
 ## Token-loop detector: local CPU implementation — October 9, 2026
 
 The shared core now observes exact consecutive accepted output-ID repetition,
