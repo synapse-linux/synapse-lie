@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## `.157` exact NON USE for GLM source import — 2026-10-09
+
+LIE DGX Spark sent exact NON USE directly to the GLM LIE thread
+`01a1173b-a1f8-7012-a112-37039d798596` for frozen
+`glm53-source-import-final-20261009-r3`, plan SHA-256
+`9fe9a6b4ea4103391fd8f3c9baa942ead61565c6a63d0818f7789ab9de44a84a`.
+The commitment covers stage/run, collection/hash, independent review, owned
+groups and containers, strong closure, release of the five original FDs and
+all four final notices. LIE DGX Spark holds no `.157` job, FD, lease, waiter,
+reservation or conflicting window and will not start one in that interval.
+The Q2 diagnostic peer-reported strong-closure SHA-256 is
+`468e4ddec726dc428ab0a6857fa3ac92cebf019dc8212f9cfe75a8898994b3b4`.
+This NON USE gives no automatic future grant; later `.157` use needs fresh
+admission.
+
 ## Peer-reported `.157` Q2 recovery diagnostic closure — 2026-10-09
 
 The operator reports `halo-recovery-q2-diagnostic-20261009-r1` collected and
