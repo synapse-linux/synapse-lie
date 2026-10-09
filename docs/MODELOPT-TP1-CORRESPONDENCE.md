@@ -62,7 +62,7 @@ is the source-matched default.
 | `forward.py::attn_block` | `cuda_modelopt_attn.c`, `cuda_modelopt_bind_serial.c` | Projection, preparation, optional QSA pool/select, prompt attention tiles, gate and output projection follow the source sequence. QSA is selected above the same 2048-token cache budget; prompt tiles use 256 rows. Cache/selection values at long context remain unverified. |
 | `attention.py::_pool_block/_scores/_select/_select_tiles` | `qsa_score.cu`, `qsa_select.cu`, `cuda_qsa_contract.c`, `cuda_modelopt_attn.c` | The ModelOpt wrapper pools completed four-key blocks before scoring each prompt tile. Score launches cover 64 blocks per CTA and only blocks through the tile's current context. Selection takes 512 blocks above the 2048-token budget; it changes from a register row to tiled radix selection when the next power of two of the launched block count exceeds 32768, with the same 4096/8-warp or 8192/16-warp tile choice at 64 rows. This closes those source dispatch predicates, not equality of pooled keys, scores or selected IDs from the patched checkpoint. |
 | `nvfp4_moe.py::moe`, `cuda/nvfp4/experts.cu` | `cuda_nvfp4_moe.c`, `cuda_nvfp4_face_moe.c`, `nvfp4_experts.cu` | Router/select, routed gate/up, shared gate/up and activation, routed down and shared down follow source order. The decode buffer independently selects prompt-format MoE pairs. The routed-expert device body from `BLOCK4` through `nvfp4_expert_kernel` is byte-identical to the pinned source (5,730 bytes); C17 owns its plan and launch. Selected route/weight dispatch and GPU outputs remain unverified. |
-| `forward.py::finish` | `cuda_modelopt_finish.c` | Last MoE writeback, prompt row/PSS selection, mixer and conditional head preserve source order. The CUDA gather/copy implementation differs from PyTorch's selection and needs numerical acceptance. |
+| `forward.py::finish` | `cuda_modelopt_finish.c`, `cuda_modelopt_bind.c` | Last MoE writeback, prompt row/PSS selection, mixer and conditional head preserve source order. The no-injection mixer now binds with its loader-recorded `streams=0` metadata while the runtime supplies the configured stream count; attention/MLP HC still require injection and matching stream count. The CUDA gather/copy implementation differs from PyTorch's selection and needs numerical acceptance. |
 | `forward.py::commit` | `cuda_modelopt_commit.c` | Decode recurrent replay/flip, convolution tail, PLE history/tail and position update follow the same selected serial order. Prompt GDN commits inside its forward; the outer commit shifts the PLE tail and advances position. |
 | `decode.py::prefill_chunk/prefill` | `cuda_modelopt_prefill.c`, `cuda_modelopt_flow.c` | Chunk boundaries, read-ahead, kept point and final-row sampling are represented. Ordinary full-keep prompt chunks now enqueue after prior staging retires; the final completion observes their cumulative GPU fault and alone permits token publication. Kept/stopped/callback/controlled prompts retain per-chunk completion because they have intermediate host observers. CUDA execution remains unverified. |
 | `decode.py::serial_decode` | `cuda_modelopt_serial.c`, `cuda_modelopt_decode.c` | The serial twin selects eager one-row forward; the sampled token is pending until the next step. For each step, the native control uses absolute position `State.pos + 1`, masks logits before sampling, captures raw probability before State commit, advances grammar after commit and exposes the token afterward. The first prefill token and EOS/length stop order also match in source. Full sampler numerical equality and committed State bytes are still open. |
@@ -135,6 +135,16 @@ caller's private dtype check still excluded it. That check now uses the same
 raw-numeric width rule as the BF16 path, so HC, attention, PLE and GDN F32
 parameters can reach the cast selected by `raw(...).float()`. The latest CUDA
 binary predates this source correction.
+
+Pinned `weights.py::hc_nvfp4(..., inject=False)` constructs the final mixer
+without an injection matrix. The native loader accordingly records zero
+injection streams for that weight object, but the former common HC binder
+required every weight object to report the runtime stream count. That rejected
+the final mixer before `forward.py::finish` could run. The binder now checks
+the no-injection mixer and injection-bearing layer HCs by their respective
+source roles, while passing the configured stream count to the numerical HC
+operation in both cases. This is source correction only; the latest binary
+predates it and original-weight execution is still pending.
 
 The PLE table-format branch was checked directly against pinned
 `host_table.py::open_table`: `.scales` in the weight's shard file takes

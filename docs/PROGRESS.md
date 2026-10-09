@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt final mixer HC binding — 2026-10-09
+
+The pinned `hc_nvfp4` final mixer has no injection matrix. Native weight
+preparation records zero injection streams for it, but the common ModelOpt HC
+binder previously demanded the configured stream count from every weight
+object. That would reject the mixer before the final forward. The binder now
+accepts zero only for the no-injection mixer and requires injection plus the
+configured count for attention/MLP HCs; the CUDA numerical operation still
+receives the configured count. Strict local C17 syntax passes. No model,
+remote build, GPU run or benchmark was executed; the latest CUDA binary
+predates this correction and full 1:1 acceptance remains open.
+
 ## ModelOpt F32 parameter cast gate — 2026-10-09
 
 The pinned loader uses `raw(...).float()` for HC, attention, PLE and GDN

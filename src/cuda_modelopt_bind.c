@@ -72,8 +72,10 @@ lie_status lie_cuda_modelopt_bind_hc(const lie_cuda_qwen_buffers_view *b,
     lie_cuda_span pss,float epsilon,lie_cuda_modelopt_hc_args *out,lie_error *e) {
     if(!views(b,s,rows) || !w || !out || role>LIE_MODELOPT_HC_MIXER ||
        w->wide!=(uint64_t)b->layout->hidden*b->layout->streams ||
-       w->low!=b->layout->low || w->streams!=b->layout->streams ||
-       (role==LIE_MODELOPT_HC_MIXER && w->has_inject))
+       w->low!=b->layout->low ||
+       (role==LIE_MODELOPT_HC_MIXER?
+           (w->has_inject || w->streams):
+           (!w->has_inject || w->streams!=b->layout->streams)))
         return bad(e,"ModelOpt HC resources differ from resident weights");
     const lie_cuda_span *p=b->tensors,*q=s->span;
     lie_cuda_modelopt_hc_args a={.abi_version=1,.struct_bytes=sizeof(a),
