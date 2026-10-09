@@ -1,0 +1,66 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-dpp-fixture.v3",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Local source/shape/timing-output contract for position-balanced synthetic 128K-boundary component comparison; GPU fixture compiled but not executed",
+  "source": "tests/glm53_index_wmma_gpu.hip.cpp",
+  "source_sha256": "4a228138191d773e5d40f47da72bb5da8852e185a2c6bd705b702dfbfa4e73da",
+  "mode": "--refine-dpp-dump FINITE.bin FALLBACK.bin FLOOR.bin",
+  "physical_model_tokens": false,
+  "cases": [
+    {
+      "name": "finite",
+      "position": 131055,
+      "tokens": 17,
+      "score_stride": 32768,
+      "expected_dump_bytes": 2228224,
+      "passing_rows": "computed and printed by fixture; input-scaled finite thresholds plus nonfinite rows"
+    },
+    {
+      "name": "fallback",
+      "position": 131071,
+      "tokens": 1,
+      "score_stride": 32768,
+      "expected_passing_rows": 32768,
+      "expected_dump_bytes": 131072
+    },
+    {
+      "name": "floor",
+      "position": 131055,
+      "tokens": 17,
+      "score_stride": 32768,
+      "selection": "((row * 0x9e3779b1u) & 32767u) < 512u, with selected rows 0/20/81 replaced by NaN/+Inf/-Inf",
+      "passing_rows_per_query": 512,
+      "total_passing_rows": 8704,
+      "last_selected_row": 32707,
+      "active_cta_ids_cap1024": 362,
+      "active_cta_ids_cap256": 256,
+      "expected_dump_bytes": 2228224
+    }
+  ],
+  "binaries": [
+    {
+      "arm": "OFF",
+      "path": ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu",
+      "sha256": "394617be9b4adbee6590a369f708b0088ab39e2fadf2bc1a3fe7541aad20d55f",
+      "refinement_function_sha256": "e1a311efb188e658d884b631b1ef64aa8c709033bc84c9a71c9b16514da46921"
+    },
+    {
+      "arm": "ON",
+      "path": ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu_dpp",
+      "sha256": "e8229592328e4190d384bd7935db958814414ba3164971ec0cc01bf7c695439f",
+      "refinement_function_sha256": "43341438d06bbed0203bfbe3a1ff72c078a3257dc657db1f6445e0a9c30728f1"
+    }
+  ],
+  "numeric_gate": "After separate admitted GPU runs on the same host, require all eight binaries to exit zero; require all three raw F32 dump sizes and bytes equal across eight executions; retain complete JSONL including 144 positive finite timing samples.",
+  "limits": [
+    "Static fixture geometry does not establish GPU numerical parity, original-model quality or canonical PP/TG.",
+    "The distributed 512-row pattern is a component stress case, not a claim about original-model candidate placement."
+  ],
+  "timing_output": {
+    "per_case_cap_raw_samples": 3,
+    "per_case_cap_reported_median": true,
+    "total_run_count": 8,
+    "total_json_rows": 24,
+    "total_raw_samples": 144
+  }
+}

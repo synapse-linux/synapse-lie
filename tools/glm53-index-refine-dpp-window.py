@@ -17,10 +17,10 @@ import time
 
 
 ROOT = Path("/home/paperboy/workspace/projects/synapse-linux/synapse-lie")
-PLAN = "config/glm53-index-refine-dpp-157-r1-plan.json"
-PLAN_SHA = "2c3ddcff94c1d9e384722a9e507e19e67cbd8af36015331132936b4f52ab3ff5"
+PLAN = "config/glm53-index-refine-dpp-157-r2-plan.json"
+PLAN_SHA = "8f3c1a0b29cec59ccc72325d9a58b62d25900a370d951681c458672e3bb40e3e"
 BOOT = "be3e89fd-955b-47a4-a385-11c3ad98bb78"
-PREDECESSOR_RELEASE = "e0817c6bd8adabfda7242d26ebcdf11025e0094f1dad42d36f5093e37cc6a31c"
+PREDECESSOR_LABEL = "halo-original-core19-q2-full-20261010-r8"
 LEASES = (
     (ROOT / "run/root-terminal-bench-r16/client.lock", 53, 4486194),
     (Path("/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock"), 53, 3232146),
@@ -31,6 +31,84 @@ LEASES = (
 MODEL = Path("/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf")
 MODEL_WITNESS = (53, 786094, 96505816384, 1787989371366313995, 1787989421761133727)
 CASES = ("FINITE.bin", "FALLBACK.bin", "FLOOR.bin")
+REVIEW_SOURCE = '''# SPDX-License-Identifier: MIT
+import hashlib
+import json
+import math
+from pathlib import Path
+from statistics import median
+
+stage = Path.cwd()
+plan = json.loads((stage / "evidence/plan.json").read_text())
+order = plan["run_order"]
+assert order == ["OFF", "ON", "ON", "OFF", "ON", "OFF", "OFF", "ON"]
+expected_shapes = [(131055, 17, False, False),
+                   (131071, 1, True, False),
+                   (131055, 17, False, True)]
+names = ("FINITE.bin", "FALLBACK.bin", "FLOOR.bin")
+seen = {}
+runs = []
+for index, arm in enumerate(order, 1):
+    tag = f"{index:02d}-{arm.lower()}"
+    fixture = stage / arm.lower() / "fixture"
+    assert hashlib.sha256(fixture.read_bytes()).hexdigest() == plan["binaries"][arm]["sha256"]
+    result = json.loads((stage / "evidence" / f"{tag}.result.json").read_text())
+    assert result["exit_code"] == 0 and result["guard_error"] is None
+    rows = [json.loads(line) for line in (stage / "evidence" / f"{tag}.stdout").read_text().splitlines()]
+    assert len(rows) == 3
+    assert [(r["position"], r["tokens"], r["fallback"], r["floor"]) for r in rows] == expected_shapes
+    assert all(r["equal_f32_bytes"] and not r["original_weights"] for r in rows)
+    assert rows[1]["passing_rows"] == 32768 and rows[2]["passing_rows"] == 8704
+    for row in rows:
+        for cap in ("cap1024", "cap256"):
+            samples = row[f"{cap}_ms_raw"]
+            assert len(samples) == 3 and all(math.isfinite(v) and v > 0 for v in samples)
+            printed = row[f"{cap}_ms_median"]
+            assert math.isclose(median(samples), printed, rel_tol=1e-6, abs_tol=1e-7)
+    dumps = {}
+    for name in names:
+        filename = f"{Path(name).stem}-{index:02d}.bin"
+        data = (stage / arm.lower() / filename).read_bytes()
+        assert len(data) == plan["expected_dump_bytes"][name]
+        if name in seen:
+            assert data == seen[name], (tag, name, "raw F32 mismatch")
+        else:
+            seen[name] = data
+        dumps[name] = hashlib.sha256(data).hexdigest()
+    runs.append({"index": index, "arm": arm, "cycle": (index - 1) // 4 + 1,
+                 "position_in_cycle": (index - 1) % 4 + 1,
+                 "rows": rows, "dump_sha256": dumps})
+assert sum(len(run["rows"]) for run in runs) == plan["expected_json_rows"]
+assert sum(len(row[f"{cap}_ms_raw"]) for run in runs for row in run["rows"]
+           for cap in ("cap1024", "cap256")) == plan["expected_raw_timing_samples"]
+paired = []
+for cycle in (1, 2):
+    block = [r for r in runs if r["cycle"] == cycle]
+    for case_index, name in enumerate(names):
+        for cap in ("cap1024_ms_median", "cap256_ms_median"):
+            off = [float(r["rows"][case_index][cap]) for r in block if r["arm"] == "OFF"]
+            on = [float(r["rows"][case_index][cap]) for r in block if r["arm"] == "ON"]
+            assert len(off) == len(on) == 2 and min(off + on) > 0
+            paired.append({"cycle": cycle, "case": name, "cap": cap,
+                           "off_ms_median": median(off), "on_ms_median": median(on),
+                           "on_over_off": median(on) / median(off)})
+overall = []
+for case_index, name in enumerate(names):
+    for cap in ("cap1024_ms_median", "cap256_ms_median"):
+        off = [float(run["rows"][case_index][cap]) for run in runs if run["arm"] == "OFF"]
+        on = [float(run["rows"][case_index][cap]) for run in runs if run["arm"] == "ON"]
+        assert len(off) == len(on) == 4
+        overall.append({"case": name, "cap": cap, "off_ms_median": median(off),
+                        "on_ms_median": median(on), "on_over_off": median(on) / median(off)})
+report = {"pass": True, "raw_f32_equal_all_eight": True,
+          "timing_samples_per_case_cap_per_run": 3,
+          "case_sha256": {name: hashlib.sha256(data).hexdigest() for name, data in seen.items()},
+          "runs": runs, "paired_cycle_medians": paired, "overall_arm_medians": overall,
+          "model_performance": False}
+with (stage / "evidence/independent-review.json").open("x") as stream:
+    json.dump(report, stream, indent=2, sort_keys=True)
+    stream.write("\\n")
+'''
 
 
 def utc():
@@ -120,7 +198,7 @@ def remote():
     admitted = False
     stage = None
     registry = ROOT / "run/gpu-coordination/epochs" / BOOT / "runs.jsonl"
-    run_id = "glm53-index-refine-dpp-157-20261010-r1"
+    run_id = "glm53-index-refine-dpp-157-20261010-r2"
     result = {"run_id": run_id, "admitted": False, "passed": False, "error": None}
     try:
         # Acquire all original identities before reading binary payload or staging.
@@ -138,9 +216,8 @@ def remote():
         assert not before["kfd"], "KFD occupied"
         rows = [json.loads(x) for x in registry.read_text().splitlines()]
         tail = rows[-1]
-        assert tail["event"] == "window_release" and tail["label"] == "halo-original-core19-q2-full-20261009-r7"
-        assert tail["receipt_sha256"] == PREDECESSOR_RELEASE
-        assert sha(Path(tail["receipt"]).read_bytes()) == PREDECESSOR_RELEASE
+        assert tail["event"] == "window_release" and tail["label"] == PREDECESSOR_LABEL
+        assert sha(Path(tail["receipt"]).read_bytes()) == tail["receipt_sha256"]
         stage = ROOT / "run" / run_id
         stage.mkdir(exist_ok=False)
         evidence = stage / "evidence"
@@ -161,9 +238,12 @@ def remote():
         assert sha(plan_bytes) == PLAN_SHA
         plan = json.loads(plan_bytes)
         assert plan["run_id"] == run_id
+        assert plan["predecessor_expected_label"] == PREDECESSOR_LABEL
+        assert plan["run_order"] == ["OFF", "ON", "ON", "OFF", "ON", "OFF", "OFF", "ON"]
         (evidence / "plan.json").write_bytes(plan_bytes)
         put(evidence / "source-binding.json", {"runner_sha256": bundle["runner_sha256"],
-                                                "plan_sha256": PLAN_SHA})
+                                                "plan_sha256": PLAN_SHA,
+                                                "reviewer_sha256": sha(bundle["review_source"].encode())})
         for arm in ("OFF", "ON"):
             folder = stage / arm.lower()
             folder.mkdir()
@@ -172,10 +252,10 @@ def remote():
             path = folder / "fixture"
             path.write_bytes(data)
             path.chmod(0o700)
-        for arm in ("OFF", "ON"):
+        for index, arm in enumerate(plan["run_order"], 1):
             folder = stage / arm.lower()
             assert (folder / "fixture").is_file()
-            run_arm_staged(stage, plan, arm)
+            run_arm_staged(stage, plan, arm, index)
         reviewer_code = "import sys; exec(sys.stdin.read())"
         review_payload = bundle["review_source"]
         review = subprocess.run([sys.executable, "-c", reviewer_code], input=review_payload,
@@ -197,14 +277,12 @@ def remote():
                 for scan in (1, 2):
                     try:
                         owned = []
-                        for arm in ("OFF", "ON"):
-                            path = evidence / f"{arm.lower()}.child.json"
-                            if path.exists():
-                                child = json.loads(path.read_text())
-                                current = pid_identity(child["pid"])
-                                if current and current["start"] == child["start"]:
-                                    owned.append(current)
-                                owned += own_group_members(child["pid"])
+                        for path in evidence.glob("*.child.json"):
+                            child = json.loads(path.read_text())
+                            current = pid_identity(child["pid"])
+                            if current and current["start"] == child["start"]:
+                                owned.append(current)
+                            owned += own_group_members(child["pid"])
                         final_state = state(guard=False)
                         if owned:
                             closure_errors.append("owned process survives closure")
@@ -241,17 +319,19 @@ def remote():
     return 0 if result["passed"] else 1
 
 
-def run_arm_staged(stage, plan, arm):
-    # Reuse the monitored runner while keeping the stage-after-admission fixture.
+def run_arm_staged(stage, plan, arm, index):
+    # The order is balanced across two four-position cycles.
     folder = stage / arm.lower()
     evidence = stage / "evidence"
-    args = [str(folder / "fixture"), "--refine-dpp-dump", *CASES]
+    tag = f"{index:02d}-{arm.lower()}"
+    dumps = [f"{Path(name).stem}-{index:02d}.bin" for name in CASES]
+    args = [str(folder / "fixture"), "--refine-dpp-dump", *dumps]
     assert not state()["kfd"], "foreign KFD before command"
-    with (evidence / f"{arm.lower()}.stdout").open("xb") as stdout, (evidence / f"{arm.lower()}.stderr").open("xb") as stderr:
+    with (evidence / f"{tag}.stdout").open("xb") as stdout, (evidence / f"{tag}.stderr").open("xb") as stderr:
         child = subprocess.Popen(args, cwd=folder, stdout=stdout, stderr=stderr,
                                  start_new_session=True, env=os.environ | {"LC_ALL": "C", "TZ": "UTC"})
         ident = pid_identity(child.pid)
-        put(evidence / f"{arm.lower()}.child.json", ident)
+        put(evidence / f"{tag}.child.json", ident)
         started = time.monotonic()
         observations = []
         reason = None
@@ -264,19 +344,24 @@ def run_arm_staged(stage, plan, arm):
                 time.sleep(0.2)
         except BaseException as error:
             reason = repr(error)
-            if child.poll() is None and pid_identity(child.pid) == ident:
+            current = pid_identity(child.pid)
+            if (child.poll() is None and current and ident
+                    and current["start"] == ident["start"]
+                    and current["pgrp"] == ident["pgrp"]):
                 os.killpg(child.pid, signal.SIGTERM)
                 try:
                     child.wait(timeout=3)
                 except subprocess.TimeoutExpired:
-                    os.killpg(child.pid, signal.SIGKILL)
-        code = child.wait()
+                    current = pid_identity(child.pid)
+                    if current and current["start"] == ident["start"]:
+                        os.killpg(child.pid, signal.SIGKILL)
+        code = child.wait(timeout=3)
     post_kfd = []
     try:
         post_kfd = drain_owned_kfd(child.pid)
     except BaseException as error:
         reason = (reason + "; " if reason else "") + repr(error)
-    put(evidence / f"{arm.lower()}.result.json", {"command": args, "exit_code": code,
+    put(evidence / f"{tag}.result.json", {"command": args, "exit_code": code,
                                                    "guard_error": reason, "observations": observations,
                                                    "post_child_kfd": post_kfd})
     assert code == 0 and reason is None, (arm, code, reason)
@@ -296,23 +381,10 @@ def local():
         data = (worktree / plan["binaries"][arm]["path"]).read_bytes()
         assert sha(data) == plan["binaries"][arm]["sha256"]
         bundle[arm] = base64.b64encode(data).decode()
-    review_source = ("from pathlib import Path\n"
-                     "import json,hashlib\n"
-                     "p=json.loads(Path('evidence/plan.json').read_text())\n"
-                     "for arm in ('OFF','ON'):\n"
-                     " assert hashlib.sha256(Path(arm.lower()+'/fixture').read_bytes()).hexdigest()==p['binaries'][arm]['sha256']\n"
-                     " rows=[json.loads(x) for x in Path('evidence/'+arm.lower()+'.stdout').read_text().splitlines()]\n"
-                     " assert len(rows)==3 and all(x['equal_f32_bytes'] and not x['original_weights'] for x in rows)\n"
-                     " assert [(x['position'],x['tokens'],x['fallback'],x['floor']) for x in rows]==[(131055,17,False,False),(131071,1,True,False),(131055,17,False,True)]\n"
-                     " assert rows[1]['passing_rows']==32768 and rows[2]['passing_rows']==8704\n"
-                     "for name,size in p['expected_dump_bytes'].items():\n"
-                     " a=Path('off')/name; b=Path('on')/name\n"
-                     " assert a.stat().st_size==b.stat().st_size==size and a.read_bytes()==b.read_bytes(),name\n"
-                     "Path('evidence/independent-review.json').write_text(json.dumps({'pass':True,'cases':{n:hashlib.sha256((Path('off')/n).read_bytes()).hexdigest() for n in p['expected_dump_bytes']}})+'\\n')\n")
-    bundle["review_source"] = review_source
+    bundle["review_source"] = REVIEW_SOURCE
     command = ["ssh", "-F", "/dev/null", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
                "paperboy@192.168.5.157", "python3 -c " + shlex.quote(Path(__file__).read_text()) + " --remote"]
-    result = subprocess.run(command, input=json.dumps(bundle).encode(), capture_output=True, timeout=900)
+    result = subprocess.run(command, input=json.dumps(bundle).encode(), capture_output=True, timeout=3600)
     print(json.dumps({"ssh_exit_code": result.returncode, "stdout": result.stdout.decode(errors="replace"),
                       "stderr": result.stderr.decode(errors="replace")}, sort_keys=True))
     return result.returncode

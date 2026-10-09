@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM DPP comparison order balanced offline — 2026-10-10 UTC
+
+The unrun fixed-order r1 component plan is superseded by a local r2 plan:
+OFF/ON/ON/OFF then ON/OFF/OFF/ON. Eight fixture executions would retain 24
+complete raw F32 dumps and 144 per-kernel timing samples. The independent
+reviewer checks sample finiteness, printed medians and byte equality across
+all eight runs, and reports cycle-level and pooled arm medians. A CPU-only
+mock passes and rejects altered dumps or inconsistent timings. Both fixture
+binaries were rebuilt locally with GPU masked; their gfx1151 refinement
+function hashes remain unchanged. This is not a GPU or model-performance
+result. Q2 Core-19 r8 remains the last admitted `.157` window known to GLM;
+GLM maintains exact NON USE until its strong closure, release and notices.
+The r2 plan has no fresh peer handover and no GPU stage or lease.
+[Plan, local receipt and limits](GLM53-INDEX-REFINE-DPP.md).
+
 ## GLM exact-winner cutoff theorem, source-only — 2026-10-09 UTC
 
 A two-pass refinement candidate can compute the original-order exact scores

@@ -64,33 +64,46 @@ matrix for byte-for-byte comparison between DPP OFF and ON. The finite and
 floor files are each 2,228,224 bytes; the fallback file is 131,072 bytes.
 These are synthetic component inputs at the fixed 128K boundary, not
 substitutions for canonical physical model tokens.
-[Exact floor geometry, binary hashes and dump sizes](../config/glm53-index-refine-dpp-fixture-r2.json).
+[Exact floor geometry, current binary hashes and dump sizes](../config/glm53-index-refine-dpp-fixture-r3.json).
 This mode has **not run on a GPU**: `.155` still refuses SSH. After a fresh
 coordinated component admission, compare all three OFF/ON output files and
-the paired kernel times; a mismatch rejects the candidate. Only a
+the paired kernel times; a mismatch rejects the candidate. The fixture now
+prints all three raw timings for each case and CTA cap, alongside their
+median. The independent reviewer checks 24 result rows, 144 finite positive
+timings and the median arithmetic, then retains each raw timing and the
+complete F32 dumps. Recompiling this host-output change left both OFF and ON
+gfx1151 refinement-function hashes unchanged. Only a
 passing component should proceed to exact original-model selected IDs,
 whole output and canonical 128K PP/TG on `.157` under a separate admission.
-At 22:05 UTC the current `.157` registry ended in Q2 r7's release, whose
-receipt hash matches the owner report; KFD was empty. This is no standing
-admission. The [new frozen one-shot plan](../config/glm53-index-refine-dpp-157-r1-plan.json)
-hashes to `2c3ddcff94c1d9e384722a9e507e19e67cbd8af36015331132936b4f52ab3ff5`.
+The first local [r1 plan](../config/glm53-index-refine-dpp-157-r1-plan.json)
+was never run: its fixed OFF-then-ON order could confound a timing comparison
+with warm-up or host drift. The current
+[r2 plan](../config/glm53-index-refine-dpp-157-r2-plan.json) has SHA256
+`8f3c1a0b29cec59ccc72325d9a58b62d25900a370d951681c458672e3bb40e3e`.
+It uses OFF/ON/ON/OFF then ON/OFF/OFF/ON, so each arm appears once at every
+position across the two cycles. Four measurements per arm support both
+cycle-level and pooled medians, while the raw samples remain available for
+inspection. This reduces a known order bias but cannot by itself establish
+model PP/TG or a statistically qualified GPU speedup.
 The [window runner](../tools/glm53-index-refine-dpp-window.py) acquires the
 five original nonblocking leases and records admission before it reads or
 stages the two fixture binaries. It checks current-boot registry, predecessor
 receipt, KFD, CPU temperature, memory and model stat identity; collects all
-three dumps per arm and runs a separate Python reviewer that compares raw
-F32 bytes. It records command exit codes, two owned-process retirement scans,
+three dumps for each of the eight runs and invokes a separate Python reviewer
+that compares raw F32 bytes. It records command exit codes, two owned-process
+retirement scans,
 collection hashes and a release or abort event before releasing all FDs. After
 each child exits it waits up to 30 seconds for that child's KFD client to
 disappear; a foreign client or timeout is recorded as a failed command.
-The local mock window passed the stage-after-admission, review and release
-sequence without executing HIP. This is runner validation, not numerical
-evidence. Strix Point gave exact plan-specific NON USE; Q2/main and Qwen3.6
-requests were queued but remain unconfirmed. Q2/main subsequently proposed a
-new Core-19 r8 window. GLM declared exact NON USE for r8 and suspended this
-local-only DPP plan through its closure and final notices; there is no `.157`
-GLM stage, GPU process or reservation. A post-r8 GLM window needs fresh
-coordination. `.155` still refuses SSH. [Local receipt](../evidence/glm53-index-refine-dpp-window-local-r1/receipt.json),
+The r1 local mock window passed its admission, review and release sequence;
+the r2 CPU-only reviewer mock passes all eight balanced runs and rejects
+altered F32 or invalid timing. These are runner checks, not numerical GPU
+evidence. Q2/main's Core-19 r8 window took `.157` after GLM declared exact
+NON USE; there is no GLM stage, GPU process, lease or reservation. R2 has no
+peer declarations or standing admission. A post-r8 GLM window requires
+verified Q2 strong closure and FD release, followed by fresh exact peer
+handover. `.155` still refuses SSH. [R2 local receipt](../evidence/glm53-index-refine-dpp-window-local-r2/receipt.json),
+[r1 historical local receipt](../evidence/glm53-index-refine-dpp-window-local-r1/receipt.json),
 [r8 non-use declaration](../config/glm53-non-use-157-halo-original-core19-r8.json).
 
 [Static comparison and source hashes](../config/glm53-index-refine-dpp-local-isa-compare.json),

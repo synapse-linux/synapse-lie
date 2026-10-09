@@ -127,8 +127,9 @@ must not be used as performance results; no long-context GPU run is claimed.
 An [optional DPP exact-refinement candidate](docs/GLM53-INDEX-REFINE-DPP.md)
 reduces compiled permutes and registers while preserving the lane-zero
 addition tree; device output equality and throughput remain unmeasured. A
-frozen, locally checked `.157` component window can compare all three raw
-128K-boundary F32 dumps after fresh peer handover; no GPU run has started.
+frozen, locally checked `.157` component window can compare 24 raw
+128K-boundary F32 dumps and 144 kernel timings in a position-balanced
+OFF/ON order after fresh peer handover; no GPU run has started.
 The [128K source work budget](docs/GLM53-INDEX-128K-WORK-BUDGET.md) counts
 score-matrix traversals separately from exact-dot work, to guide the next
 original-model diagnostic.

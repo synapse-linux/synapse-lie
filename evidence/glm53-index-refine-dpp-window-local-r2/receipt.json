@@ -1,0 +1,136 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-dpp-window-local.v2",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Local-only r2 position-balanced synthetic 128K-boundary component comparison preparation",
+  "gpu_kernel_executed": false,
+  "original_weight_model_opened": false,
+  "remote_stage_or_lease": false,
+  "peer_handover_complete": false,
+  "predecessor_expected": "halo-original-core19-q2-full-20261010-r8",
+  "device_visibility": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1 CUDA_VISIBLE_DEVICES=-1 for both configure/build arms",
+  "build_steps": [
+    {
+      "name": "on-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/cmake/glm53",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-refine-dpp-local",
+        "-DLIE_GLM53_INDEX_REFINE_DPP=ON"
+      ],
+      "exit_code": 0,
+      "stdout_log": "on-configure.stdout",
+      "stderr_log": "on-configure.stderr"
+    },
+    {
+      "name": "on-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-refine-dpp-local",
+        "--target",
+        "test_glm53_index_wmma_gpu",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "on-build.stdout",
+      "stderr_log": "on-build.stderr"
+    },
+    {
+      "name": "off-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/cmake/glm53",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-refine-dpp-local",
+        "-DLIE_GLM53_INDEX_REFINE_DPP=OFF"
+      ],
+      "exit_code": 0,
+      "stdout_log": "off-configure.stdout",
+      "stderr_log": "off-configure.stderr"
+    },
+    {
+      "name": "off-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-refine-dpp-local",
+        "--target",
+        "test_glm53_index_wmma_gpu",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "off-build.stdout",
+      "stderr_log": "off-build.stderr"
+    }
+  ],
+  "local_checks": [
+    {
+      "name": "balanced reviewer, child retirement and local bundle CPU mock",
+      "argv": [
+        "python3",
+        "tests/glm53_index_refine_dpp_window_mock.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"ssh_exit_code\": 0, \"stderr\": \"\", \"stdout\": \"mock-local-bundle\"}\nDPP reviewer mock: 8 balanced runs pass; raw-F32 and timing faults rejected\n",
+      "stderr": ""
+    },
+    {
+      "name": "symbolic DPP reduction tree",
+      "argv": [
+        "python3",
+        "tests/glm53_index_refine_dpp_tree.py"
+      ],
+      "exit_code": 0,
+      "stdout": "DPP row shifts preserve the exact lane-zero 32-input addition tree\n",
+      "stderr": ""
+    },
+    {
+      "name": "runner and mock Python compilation",
+      "argv": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/glm53-index-refine-dpp-window.py",
+        "tests/glm53_index_refine_dpp_window_mock.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "git diff whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "hash_checks": {
+    "plan_hash_matches_runner": true,
+    "fixture_contract_hash": true,
+    "fixture_source_hash": true,
+    "off_binary_hash": true,
+    "on_binary_hash": true,
+    "off_function_unchanged": true,
+    "on_function_unchanged": true
+  },
+  "artifact_sha256": {
+    "tests/glm53_index_wmma_gpu.hip.cpp": "4a228138191d773e5d40f47da72bb5da8852e185a2c6bd705b702dfbfa4e73da",
+    "tests/glm53_index_refine_dpp_window_mock.py": "1fc4aa825ab013519f74be6f042a432fa428416612b6151ccb2b52ee0fabecd7",
+    "tools/glm53-index-refine-dpp-window.py": "6bad5f3477cdb4db2f5b983a9326c46bec7230714e3bd5eb8697656123bc8ded",
+    "config/glm53-index-refine-dpp-fixture-r3.json": "5da4b71f901501038e1aa30de2c59172df6b1b0b1fb9f27becb5eec344699506",
+    "config/glm53-index-refine-dpp-157-r2-plan.json": "8f3c1a0b29cec59ccc72325d9a58b62d25900a370d951681c458672e3bb40e3e",
+    ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu": "394617be9b4adbee6590a369f708b0088ab39e2fadf2bc1a3fe7541aad20d55f",
+    ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu_dpp": "e8229592328e4190d384bd7935db958814414ba3164971ec0cc01bf7c695439f",
+    "evidence/glm53-index-refine-dpp-window-local-r2/off-isa.json": "464346cb385b5e0fa2b6b739d18df97c980cc063c7a9b65c553eb2af84bfe870",
+    "evidence/glm53-index-refine-dpp-window-local-r2/on-isa.json": "aa536a94df22b7ed58f03b33cd90a2fa2d2955e5bc268ec09bf0ba304ad11a71"
+  },
+  "result": "OFF and ON gfx1151 refinement function bytes remain unchanged; balanced reviewer mock validates 24 rows and 144 raw timings, rejects altered F32/timing and retires an owned CPU child on guard failure. No GPU numeric or performance result."
+}

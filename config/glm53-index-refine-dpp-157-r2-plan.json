@@ -1,0 +1,75 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-dpp-157-plan.v2",
+  "SPDX-License-Identifier": "MIT",
+  "run_id": "glm53-index-refine-dpp-157-20261010-r2",
+  "scope": "One synthetic 128K-boundary HIP component comparison on .157: original exact-index refinement OFF versus DPP ON; three score patterns, eight measured fixture executions in a position-balanced two-cycle order. No original-weight inference or canonical PP/TG claim.",
+  "host": "192.168.5.157",
+  "source_worktree": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez",
+  "fixture_contract": "config/glm53-index-refine-dpp-fixture-r3.json",
+  "fixture_contract_sha256": "5da4b71f901501038e1aa30de2c59172df6b1b0b1fb9f27becb5eec344699506",
+  "binaries": {
+    "OFF": {
+      "path": ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu",
+      "sha256": "394617be9b4adbee6590a369f708b0088ab39e2fadf2bc1a3fe7541aad20d55f"
+    },
+    "ON": {
+      "path": ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu_dpp",
+      "sha256": "e8229592328e4190d384bd7935db958814414ba3164971ec0cc01bf7c695439f"
+    }
+  },
+  "command_argv_suffix": [
+    "--refine-dpp-dump",
+    "FINITE.bin",
+    "FALLBACK.bin",
+    "FLOOR.bin"
+  ],
+  "command_timeout_seconds_each": 300,
+  "expected_dump_bytes": {
+    "FINITE.bin": 2228224,
+    "FALLBACK.bin": 131072,
+    "FLOOR.bin": 2228224
+  },
+  "numeric_gate": "All eight fixture executions exit zero and independently pass their internal 1024/256-CTA comparison; every raw F32 dump has the expected length and identical bytes across all runs and both arms. Each of 144 reported kernel timings is positive and finite, with printed medians matching raw samples. A mismatch rejects DPP.",
+  "coordination": {
+    "fresh_exact_nonuse_required_from": [
+      "Qwen3.8 Q2/main owner",
+      "isolated Qwen3.6 quantization owner",
+      "Strix Point shared-host owner"
+    ],
+    "current_boot_registry_release_and_predecessor_receipt_required": true,
+    "no_remote_stage_before_all_five_original_fds_acquired": true,
+    "five_original_lease_identity_and_nonblocking_lock_required": true,
+    "global_kfd_empty_required": true,
+    "owned_pid_start_and_group_retirement_two_scans_required": true,
+    "cpu_stop_celsius": 98,
+    "independent_review_required": true,
+    "strong_closure_and_three_final_notices_required": true,
+    "no_future_grant": true
+  },
+  "forbidden_actions": [
+    "dependency installation",
+    "GPU tuning",
+    "service changes",
+    "model conversion",
+    "model payload read",
+    "foreign process termination",
+    "automatic future waiter"
+  ],
+  "run_order": [
+    "OFF",
+    "ON",
+    "ON",
+    "OFF",
+    "ON",
+    "OFF",
+    "OFF",
+    "ON"
+  ],
+  "run_order_method": "Two four-position cycles: OFF/ON/ON/OFF, then ON/OFF/OFF/ON. Each arm occupies each relative position once across cycles; retain all raw per-case/cap timings.",
+  "raw_timing_samples_per_case_cap_per_run": 3,
+  "expected_json_rows": 24,
+  "expected_raw_timing_samples": 144,
+  "performance_interpretation": "Report each of eight executions and per-cycle paired arm medians for each case/cap. Position balancing mitigates order bias but is not a model PP/TG result or a statistically qualified GPU speedup.",
+  "predecessor_expected_label": "halo-original-core19-q2-full-20261010-r8",
+  "predecessor_receipt_check": "At admission, current-boot registry tail must be this window release; hash its receipt and match the registry receipt_sha256. Require independently reported strong closure and five-FD release before seeking peer declarations."
+}

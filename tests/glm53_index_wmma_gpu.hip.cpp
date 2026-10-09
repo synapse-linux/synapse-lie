@@ -178,15 +178,22 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,RefinePattern 
             std::exit(2);
         }
     }
+    float raw_times[2][3];
+    std::memcpy(raw_times,times,sizeof(times));
     std::sort(times[0],times[0]+3);
     std::sort(times[1],times[1]+3);
     std::printf("{\"position\":%u,\"tokens\":%u,\"fallback\":%s,\"floor\":%s,"
         "\"passing_rows\":%llu,\"live_rows\":%llu,"
         "\"equal_f32_bytes\":true,\"cap1024_ms_median\":%.9g,"
-        "\"cap256_ms_median\":%.9g,\"original_weights\":false}\n",
+        "\"cap256_ms_median\":%.9g,"
+        "\"cap1024_ms_raw\":[%.9g,%.9g,%.9g],"
+        "\"cap256_ms_raw\":[%.9g,%.9g,%.9g],"
+        "\"original_weights\":false}\n",
         position,tokens,fallback?"true":"false",floor?"true":"false",
         (unsigned long long)passing,(unsigned long long)live,
-        times[0][1],times[1][1]);
+        times[0][1],times[1][1],
+        raw_times[0][0],raw_times[0][1],raw_times[0][2],
+        raw_times[1][0],raw_times[1][1],raw_times[1][2]);
     check(hipEventDestroy(start),"destroy refine cap start");
     check(hipEventDestroy(stop),"destroy refine cap stop");
     check(hipFree(dk),"free refine cap keys");
