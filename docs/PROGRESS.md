@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM bounded DSA score tiles compile offline — 2026-10-09 UTC
+
+A default-OFF 512-query candidate now bounds the score allocation at long
+context while C17 owns tile offsets and the full-batch selector policy. At
+1M it plans 512 MiB instead of 2 GiB for this one buffer. Normal and
+ASan/UBSan focused geometry tests pass, and the masked GPU control/candidate
+device `.text` is byte-identical. LeakSanitizer could not run under the local
+ptrace restriction; its failed exit is preserved. No original-weight GPU
+numerical, fit or PP/TG result exists. The complete selected-ID and F32
+frontier comparison must precede any rate claim.
+[Source, launch cost and gates](GLM53-INDEX-SCORE-TILING.md).
+
 ## GLM 1M score-backing query tiles audited offline — 2026-10-09 UTC
 
 A source and geometry audit found that 512-query reuse could reduce the
@@ -10,8 +22,8 @@ output. The WMMA query pack must be redone per tile because its high/low
 halves are stored in separate full-count planes. A full-capacity prefill
 would add about 101,178 pack/index launches;
 all score cells still execute. Canonical 2K chunks do not cross selector
-strategy thresholds internally, but ragged chunks can. This is a proposed
-default-OFF source path, not an implementation or speed/fit result. No model
+strategy thresholds internally, but ragged chunks can. This audit preceded
+the default-OFF source candidate above; neither is a speed/fit result. No model
 or GPU was accessed. [Feasibility and required gates](GLM53-INDEX-SCORE-TILING.md),
 [machine-readable geometry](../config/glm53-index-score-tiling-audit.json).
 

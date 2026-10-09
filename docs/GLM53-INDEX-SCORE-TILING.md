@@ -1,7 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
-# GLM long-context score backing: query-tile feasibility
+# GLM long-context score backing: default-OFF query-tile candidate
 
-The current C17 batch plan allocates `tokens * (context/4) * 4` bytes for
+# Source status and validation
+
+`LIE_GLM53_INDEX_SCORE_TILE512` now implements a default-OFF source candidate
+for sparse DSA chunks with more than 512 queries at capacities of at least
+128K. C17 owns the bounded score allocation and per-tile offsets/selector
+policy; HIP reuses the existing numerical kernel bodies. The candidate and
+control compile with GPU masked. Focused C17 geometry tests pass in normal
+and ASan/UBSan builds; the candidate/control device `.text` sections are
+byte-identical (319,432 bytes). This is **not** a GPU numerical, original-model
+fit, quality or performance result. The optional build requires the existing
+WMMA scorer and bounded F32 refinement. The local LeakSanitizer-enabled test
+run exited 8 because ptrace is unavailable; rerunning the same focused tests
+with leak detection disabled exited 0. The failed exit is retained in the
+[local receipt](../evidence/glm53-index-score-tile512-local-r1/receipt.json).
+
+The unchanged control C17 batch plan allocates `tokens * (context/4) * 4` bytes for
 `GB_SCORES`; a full 2,048-token chunk at 1M reserves exactly 2 GiB. The
 same capacity-based row stride is passed to the scalar or WMMA scorer,
 preview top-k, threshold, exact refinement and final top-k. All five stages
@@ -9,7 +24,7 @@ consume one query row independently; the full selected-ID output remains
 2,051 slots per query and is read later by sparse attention. The existing
 one-token decode score buffer is separate.
 
-A query-tiled prefill path can reuse a **512-row** score allocation while
+A query-tiled prefill path reuses a **512-row** score allocation while
 keeping that original capacity stride and every numerical kernel body. For
 each tile, it must rebase the query, head-weight and selected-ID views to the
 tile's original token offset, pass `position + offset` as the causal origin,
@@ -55,17 +70,13 @@ full-chunk strategy explicitly, rather than deriving it separately from
 each tile's final position. Source arithmetic does not prove GPU output or
 handle lifetime equivalence.
 
-A default-OFF 512-query candidate would change the C17 `GB_SCORES` plan and
-the owned `dsa_batch` orchestration together. The packed query tile is 8 MiB.
-It needs bounded, ephemeral buffer views whose backing allocation survives
-all queued kernels. The existing `lie_glm53_gpu_view` retains each handle
-until GPU close; using it for every tile/layer would accumulate thousands of
-handles over a 1M prompt. The candidate must avoid that handle growth and
-retain the existing submission scope so `complete()` does not synchronize
-after every tile. Cancellation and sticky-fault behavior must remain intact.
-Before any long-context rate
-claim, focused host and ASan/UBSan checks should cover ragged and threshold
-crossings; GPU comparison should require complete selected-ID arrays and
+A 512-query packed query tile is 8 MiB. The candidate uses stack-local
+selected-ID views backed by the enclosing scope, avoiding thousands of
+persistent `lie_glm53_gpu_view` handles at 1M. The normal submission scope
+preserves ordered GPU work; outside that scope, `complete()` can synchronize
+per tile. The C17 fixture covers ragged and selector-threshold crossings.
+Cancellation and sticky-fault behavior still need GPU qualification.
+Before any long-context rate claim, GPU comparison must require complete selected-ID arrays and
 F32 output frontiers against the unchanged control at 2K, 16K and 128K,
 followed by canonical PP/TG and allocation peaks at 128K/256K. Only after
 those fit should a 1M session-open and prefill check be attempted.

@@ -1,0 +1,107 @@
+{
+  "builds": {
+    "candidate_asan_host_exit": 0,
+    "candidate_masked_gpu_exit": 0,
+    "control_masked_gpu_exit": 0
+  },
+  "date_utc": "2026-10-09",
+  "device_images": {
+    "glm53-index-score-tile512-control": {
+      "device_text_bytes": 319432,
+      "device_text_sha256": "596d9f2cefc528f3bd5d44941c08d1452c52ce868e9cd43ba17a7a755511a40c",
+      "fatbin_bytes": 413536,
+      "object": ".deps/glm53-index-score-tile512-control/CMakeFiles/lie_glm53_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/gpu.hip.cpp.o"
+    },
+    "glm53-index-score-tile512-local": {
+      "device_text_bytes": 319432,
+      "device_text_sha256": "596d9f2cefc528f3bd5d44941c08d1452c52ce868e9cd43ba17a7a755511a40c",
+      "fatbin_bytes": 413536,
+      "object": ".deps/glm53-index-score-tile512-local/CMakeFiles/lie_glm53_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/gpu.hip.cpp.o"
+    }
+  },
+  "device_text_equal": true,
+  "limits": [
+    "ASan/UBSan passed only with LeakSanitizer disabled because ptrace blocks LSan in this environment",
+    "No HIP numerical equality or model quality/performance/fit measurement",
+    "512-row tiling adds launches and computes the same score cells"
+  ],
+  "option": "LIE_GLM53_INDEX_SCORE_TILE512=ON candidate, OFF control",
+  "run_id": "glm53-index-score-tile512-local-r1",
+  "scope": "local masked-GPU build and host geometry tests only; no original model or GPU execution",
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "67d54cd298d03872fb52264563dbe473ae98421580c118dc002dd79f739fae42",
+    "src/models/glm53/batch_layout.c": "32c670ec7615acbd359c4d8d86f62e1739e6f4d3566087e5776276d123ed3de1",
+    "src/models/glm53/dsa_batch.hip.inc": "9b0de944974f0c7b57e803d54ce3c869e1eb37e734a793893e50ec323a0a0fe5",
+    "src/models/glm53/index_plan.c": "6ed2c26d0fdd36ad17d3274f8440b2ab2d9e5b215786aca7fdb66de37e146ab1",
+    "src/models/glm53/index_plan.h": "659ebc9a66ced4092ab6989e9344108e0c3bff2bd2364bf826046acd9c09b75b",
+    "src/models/glm53/index_select_batch.hip.inc": "0b3877a9d87603442b19565314e89b0c582ead893d25b871bc8b3939a073d542",
+    "tests/glm53_batch_layout.c": "aa37f7c8aaf541e3d2ce6fca22d76f64d39aaee89aa8469c96b0f3b577c7d5b5",
+    "tests/glm53_index_plan.c": "09b4c68a38a152ecf62c43682cac1066a4ee392cab85519a43f7f47138b4ed67"
+  },
+  "tests": [
+    {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-index-score-tile512-local",
+        "-R",
+        "^glm53_(index_plan|batch_layout)$",
+        "--output-on-failure"
+      ],
+      "environment": {},
+      "exit_code": 0,
+      "log": "evidence/glm53-index-score-tile512-local-r1/normal.log",
+      "log_sha256": "2d78438dfc9cd386f376011ec01714d6c95cbfeafe3bd2949b49d44a1d027072",
+      "mode": "normal"
+    },
+    {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-index-score-tile512-asan-local",
+        "-R",
+        "^glm53_(index_plan|batch_layout)$",
+        "--output-on-failure"
+      ],
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1"
+      },
+      "exit_code": 8,
+      "log": "evidence/glm53-index-score-tile512-local-r1/asan_lsan.log",
+      "log_sha256": "f3591238aadbef9eb1b5a93c6d0fb12565acfff7bc172e347d7e8434585fd7f3",
+      "mode": "asan_lsan"
+    },
+    {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-index-score-tile512-asan-local",
+        "-R",
+        "^glm53_(index_plan|batch_layout)$",
+        "--output-on-failure"
+      ],
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0"
+      },
+      "exit_code": 0,
+      "log": "evidence/glm53-index-score-tile512-local-r1/asan_no_lsan.log",
+      "log_sha256": "30b99f9832b2a789516a032ce868e23e0ced4695a45e8adee31ad98e52cedc49",
+      "mode": "asan_no_lsan"
+    },
+    {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-index-score-tile512-control",
+        "-R",
+        "^glm53_(index_plan|batch_layout)$",
+        "--output-on-failure"
+      ],
+      "environment": {},
+      "exit_code": 0,
+      "log": "evidence/glm53-index-score-tile512-local-r1/control.log",
+      "log_sha256": "d9470dc032578e8f73aefc6228174b5bcdf2d798ae10be925f0891d6361ac63d",
+      "mode": "control"
+    }
+  ]
+}

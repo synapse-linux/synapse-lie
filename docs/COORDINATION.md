@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+For Q2/main's `halo-q2-prefill-recheck-20261009-r1` plan SHA256
+`7f159a80cba369bdfa6ec50a17b5f6fafc3d48beb40ff2c484c1e8201a175147`,
+GLM declared exact NON USE of `.157` from stage through collection/hash,
+independent review, strong closure, five original FD release and three final
+notices. The declaration file SHA256 is
+`dc524a2d4621416c2e113d153f52fe939916516f9830748c4e5f751f6b39ec86`.
+The first MCP transport and sandboxed queue attempts failed; the escalated
+queue attempt exited 0 with message
+`01a1223d-894d-77c0-afa9-0e176a346353`. The Q2 owner acknowledged reading
+and retaining the exact file and all three peer declarations. This is an
+acknowledged NON USE, not a GPU grant or final result. GLM has no `.157` job,
+FD, lease, waiter or reservation. [Exact declaration](../config/glm53-non-use-157-halo-q2-prefill-recheck-20261009-r1.json).
+
 For Q2/main's `halo-original-core19-q2-full-20261009-r6` plan SHA256
 `832d3e32b2ffb85de23a75b232cf53bd6f1c29b5e7282f8a59dac7ded1695548`,
 GLM sent exact NON USE of `.157` through original Mini/Harbor CPU setup,

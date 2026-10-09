@@ -21,3 +21,25 @@ lie_status lie_glm53_index_plan_make(uint32_t context,uint32_t position,
     p.selected_bytes=(size_t)tokens*2051*4;
     *out=p;return LIE_OK;
 }
+lie_status lie_glm53_index_score_tile_make(uint32_t context,uint32_t position,
+    uint32_t tokens,uint32_t offset,lie_glm53_index_score_tile *out,lie_error *e) {
+    if(!out || offset>=tokens || offset%512) {
+        if(e)snprintf(e->message,sizeof(e->message),"Invalid Flash score tile offset");
+        return LIE_INVALID;
+    }
+    lie_glm53_index_plan full;
+    lie_status status=lie_glm53_index_plan_make(context,position,tokens,&full,e);
+    if(status!=LIE_OK)return status;
+    lie_glm53_index_score_tile tile={0};
+    tile.offset=offset;tile.tokens=tokens-offset<512?tokens-offset:512;
+    tile.position=position+offset;tile.score_stride=full.score_stride;
+    tile.strategy=full.strategy;tile.full_key_rows=full.last_pools;
+    tile.query_f32_offset=(size_t)offset*4096*4;
+    tile.weights_f32_offset=(size_t)offset*32*4;
+    tile.selected_offset=(size_t)offset*2051*4;
+    tile.packed_query_bytes=(size_t)tile.tokens*4096*4;
+    tile.score_bytes=(size_t)tile.tokens*tile.score_stride*4;
+    tile.selected_bytes=(size_t)tile.tokens*2051*4;
+    tile.maximum_offset=(size_t)tokens*4;
+    *out=tile;return LIE_OK;
+}

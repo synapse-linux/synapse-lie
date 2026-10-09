@@ -96,8 +96,9 @@ unmeasured.
 
 For long contexts, a [query-tiled DSA score-backing audit](docs/GLM53-INDEX-SCORE-TILING.md)
 identifies a source-level route from a 2 GiB score buffer to 512 MiB at 1M
-while retaining the numerical kernels. It adds many index launches and has
-not been implemented or timed.
+while retaining the numerical kernels. The default-OFF source candidate now
+compiles with GPU masked and passes focused host geometry/sanitizer tests;
+it adds many index launches and has not run on the original model or GPU.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
 was tested on the original antirez GLM Q2 model with the same 16K physical

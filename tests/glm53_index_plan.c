@@ -80,8 +80,57 @@ static void half_boundaries(void) {
     CHECK(half_encode(NAN)&1023);
     CHECK(half_encode(-0.0f)==0x8000);
 }
+static void score_tiles(void) {
+    const struct {uint32_t cap,pos,tokens;} cases[]={
+        {131072,129024,2048},{1048576,1046528,2048},
+        {131072,32760,1000},{1048576,65530,513},
+        {1048576,131070,2048},{1048576,2040,513}};
+    lie_error e={{0}};
+    for(unsigned i=0;i<sizeof(cases)/sizeof(cases[0]);++i) {
+        lie_glm53_index_plan full;
+        CHECK(lie_glm53_index_plan_make(cases[i].cap,cases[i].pos,
+            cases[i].tokens,&full,&e)==LIE_OK);
+        uint32_t covered=0;
+        for(uint32_t offset=0;offset<cases[i].tokens;offset+=512) {
+            lie_glm53_index_score_tile tile;
+            CHECK(lie_glm53_index_score_tile_make(cases[i].cap,cases[i].pos,
+                cases[i].tokens,offset,&tile,&e)==LIE_OK);
+            CHECK(tile.offset==offset && tile.position==cases[i].pos+offset);
+            CHECK(tile.tokens==(cases[i].tokens-offset<512?cases[i].tokens-offset:512));
+            CHECK(tile.score_stride==full.score_stride && tile.strategy==full.strategy);
+            CHECK(tile.full_key_rows==full.last_pools);
+            CHECK(tile.query_f32_offset==(size_t)offset*4096*4);
+            CHECK(tile.weights_f32_offset==(size_t)offset*32*4);
+            CHECK(tile.selected_offset==(size_t)offset*2051*4);
+            CHECK(tile.packed_query_bytes==(size_t)tile.tokens*4096*4);
+            CHECK(tile.score_bytes==(size_t)tile.tokens*full.score_stride*4);
+            if(cases[i].cap==1048576 && cases[i].tokens==2048) {
+                CHECK(full.score_bytes==UINT64_C(2147483648));
+                if(tile.tokens==512)CHECK(tile.score_bytes==UINT64_C(536870912));
+            }
+            CHECK(tile.selected_bytes==(size_t)tile.tokens*2051*4);
+            CHECK(tile.selected_offset+tile.selected_bytes<=full.selected_bytes);
+            CHECK(tile.maximum_offset==(size_t)cases[i].tokens*4);
+            covered+=tile.tokens;
+        }
+        CHECK(covered==cases[i].tokens);
+    }
+    lie_glm53_index_score_tile tile,old;
+    const uint32_t bad_offsets[]={1,511,513,1024,UINT32_MAX};
+    for(unsigned i=0;i<sizeof(bad_offsets)/sizeof(bad_offsets[0]);++i) {
+        memset(&tile,0x5a,sizeof(tile));old=tile;
+        CHECK(lie_glm53_index_score_tile_make(131072,129024,1024,
+            bad_offsets[i],&tile,&e)==LIE_INVALID);
+        CHECK(!memcmp(&tile,&old,sizeof(tile)));
+    }
+    memset(&tile,0x5a,sizeof(tile));old=tile;
+    CHECK(lie_glm53_index_score_tile_make(131072,129024,2048,0,NULL,&e)==LIE_INVALID);
+    CHECK(lie_glm53_index_score_tile_make(131072,131071,2048,0,&tile,&e)==LIE_INVALID);
+    CHECK(!memcmp(&tile,&old,sizeof(tile)));
+}
 int main(void) {
     half_boundaries();
+    score_tiles();
     const uint32_t caps[]={1,3,4,2048,2049,2051,2052,32768,65536,131072,262144,1048576};
     const uint32_t sizes[]={1,3,7,17,2048};
     lie_glm53_index_plan p,old;lie_error e={{0}};

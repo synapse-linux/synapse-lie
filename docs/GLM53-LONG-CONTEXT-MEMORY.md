@@ -15,7 +15,7 @@ open. The state plan omits some smaller live buffers and host/runtime costs.
 | 256K | 3,291,685,888 B | 3,287,077,636 B | 96.005 GiB |
 | 1M | 12,706,849,792 B | 4,897,690,372 B | 106.274 GiB |
 
-At 1M, the score matrix alone is 2 GiB: the planner reserves a full
+With the default-OFF candidate disabled, at 1M the score matrix alone is 2 GiB: the planner reserves a full
 2,048-query by 262,144-pool F32 matrix before the first token. This equals
 the current per-buffer allocation limit. The index score and selection
 kernels use a capacity-based row stride, so reducing the allocation in
@@ -35,13 +35,13 @@ It does not prove that original-model 1M context fits or performs well.
 The next admitted GLM run should record peak host and device allocation
 while opening the unchanged model at the agreed 128K and 256K capacities.
 Only after those points fit should a 1M session-open probe be considered.
-If the score matrix is material, a [query-tiled score backing](GLM53-INDEX-SCORE-TILING.md)
-can reduce its allocation while retaining the current capacity stride and
-numerical kernel bodies. That requires a joint C17 planner and GPU
-orchestration change: all score/preview/threshold/refinement/selection stages
-must complete per tile, while the original full-batch key maximum and
-selector strategy remain fixed. It still calculates every score cell and
-adds launches. Exact causal, numerical and lifetime validation is required.
+An experimental default-OFF [query-tiled score backing](GLM53-INDEX-SCORE-TILING.md)
+now plans a 512 MiB score buffer at 1M while retaining the capacity stride
+and compiled numerical kernel bodies. C17 tile offsets and HIP orchestration
+keep the full-batch key maximum and selector strategy fixed. It still
+calculates every score cell and adds launches. The table above is the
+unchanged control envelope; no candidate full-model fit or rate is measured.
+Exact causal, numerical and lifetime GPU validation remains required.
 
 [Exact source hashes and arithmetic](../config/glm53-long-context-memory-budget-audit.json),
 [existing CPU workspace probe](../evidence/glm53-index-long-context-layout-r1.json),

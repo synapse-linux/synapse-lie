@@ -25,6 +25,7 @@ option(LIE_GLM53_ROUTED_FAST_SWIGLU "Experimental fast exponential in routed pai
 option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
 option(LIE_GLM53_INDEX_WMMA_BOUND "Conservative input-scaled F32 refinement threshold" OFF)
 option(LIE_GLM53_INDEX_KEYMAX_PARALLEL "Experimental parallel pooled-key maximum at deep context" OFF)
+option(LIE_GLM53_INDEX_SCORE_TILE512 "Experimental bounded long-context DSA score backing" OFF)
 option(LIE_GLM53_Q8_PLACEMENT_FIXTURE "Build original-weight Q8 placement component" OFF)
 option(LIE_GLM53_INDEX_ROW4 "Experimental exact-order F32 four-row DSA prefill scorer" OFF)
 option(LIE_GLM53_DECODE_INDEX_WAVE "Experimental exact-order wave index scorer for decode" OFF)
@@ -37,6 +38,9 @@ if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
 endif()
 if(LIE_GLM53_INDEX_KEYMAX_PARALLEL AND NOT LIE_GLM53_INDEX_WMMA_BOUND)
   message(FATAL_ERROR "Parallel pooled-key maximum requires bounded matrix refinement")
+endif()
+if(LIE_GLM53_INDEX_SCORE_TILE512 AND NOT LIE_GLM53_INDEX_WMMA_BOUND)
+  message(FATAL_ERROR "Bounded DSA score backing requires input-scaled matrix refinement")
 endif()
 if(LIE_GLM53_INDEX_WMMA AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Matrix DSA index scorer requires explicit batched prefill")
@@ -133,7 +137,8 @@ add_library(lie_glm53 STATIC
 target_include_directories(lie_glm53 PUBLIC "${LIE_ROOT}/include")
 target_compile_definitions(lie_glm53 PUBLIC
   LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
-  LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>)
+  LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>
+  LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>)
 target_link_libraries(lie_glm53 PUBLIC PkgConfig::PCRE2)
 add_executable(synapse-lie-glm53-inspect "${LIE_ROOT}/tools/glm53_inspect.c")
 target_link_libraries(synapse-lie-glm53-inspect PRIVATE lie_glm53)
@@ -178,6 +183,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>
     LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
     LIE_GLM53_INDEX_KEYMAX_PARALLEL=$<BOOL:${LIE_GLM53_INDEX_KEYMAX_PARALLEL}>
+    LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>
     LIE_GLM53_INDEX_ROW4=$<BOOL:${LIE_GLM53_INDEX_ROW4}>
     LIE_GLM53_DECODE_INDEX_WAVE=$<BOOL:${LIE_GLM53_DECODE_INDEX_WAVE}>)
   if(LIE_GLM53_INDEX_ROW4)

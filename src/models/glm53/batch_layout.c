@@ -6,6 +6,9 @@
 #include "latent_prefill_internal.h"
 #include <stdio.h>
 #include <string.h>
+#ifndef LIE_GLM53_INDEX_SCORE_TILE512
+#define LIE_GLM53_INDEX_SCORE_TILE512 0
+#endif
 lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
     lie_glm53_batch_plan *out,lie_error *e) {
     if(!out || !context || context>1048576 || !tokens || tokens>2048 || tokens>context) {
@@ -25,7 +28,11 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
         [GB_FF_UP]=16384,[GB_FF_MID]=16384,[GB_SHARED]=4096,[GB_EXPERT]=32768,
         [GB_ROUTE_LOGITS]=288,[GB_ROUTE_IDS]=8,[GB_ROUTE_WEIGHTS]=8,[GB_TOKENS]=1};
     for(unsigned i=0;i<GB_BUFFERS;++i)p.bytes[i]=(size_t)tokens*width[i]*4;
-    p.bytes[GB_SCORES]=(size_t)tokens*(context/4?context/4:1)*4;
+    uint32_t score_tokens=tokens;
+#if LIE_GLM53_INDEX_SCORE_TILE512
+    if(context>=131072 && score_tokens>512)score_tokens=512;
+#endif
+    p.bytes[GB_SCORES]=(size_t)score_tokens*(context/4?context/4:1)*4;
     p.bytes[GB_FAULT]=4;
     const uint32_t dense_geometry[][2]={{16384,4096},{2560,2048}};
     for(unsigned i=0;i<2;++i) {

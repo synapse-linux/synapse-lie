@@ -78,6 +78,90 @@ __global__ static void batch_pool_tail(float *tail,const float *raw,const float 
         }
     }
 }
+#if LIE_GLM53_INDEX_SCORE_TILE512
+/* The score allocation holds only 512 query rows. Every tile keeps the
+ * original capacity stride, absolute causal positions and full-chunk top-k
+ * specialization. Views live on this stack; their backing allocations stay
+ * owned by the enclosing submission scope until its final drain. */
+static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *const b[GB_BUFFERS],
+    const lie_glm53_gpu_buffer *pool,uint32_t position,uint32_t tokens,
+    uint32_t capacity,lie_error *e) {
+    lie_glm53_index_plan full;
+    lie_status s=lie_glm53_index_plan_make(capacity,position,tokens,&full,e);
+    if(s!=LIE_OK)return s;
+    float *threshold=b[GB_ATTENDED]->data;
+    const unsigned key_rows=full.last_pools;
+#if LIE_GLM53_INDEX_KEYMAX_PARALLEL
+    if(key_rows>=8192) {
+        const unsigned key_ctas=std::min<unsigned>((key_rows*128u+4095u)/4096u,1024u);
+        float *parts=threshold+tokens+1;
+        hipLaunchKernelGGL(index_refine_key_max_parts,dim3(key_ctas),dim3(256),0,
+            g->stream,parts,reinterpret_cast<const __half *>(pool->data),key_rows);
+        s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+        hipLaunchKernelGGL(index_refine_key_max_merge,dim3(1),dim3(256),0,
+            g->stream,threshold+tokens,parts,key_ctas);
+    } else
+#endif
+    hipLaunchKernelGGL(index_refine_key_max,dim3(1),dim3(256),0,
+        g->stream,threshold+tokens,
+        reinterpret_cast<const __half *>(pool->data),key_rows);
+    s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+
+    const unsigned scorer_x=(key_rows+15)/16;
+    const unsigned refine_x=std::min<unsigned>((key_rows+7)/8,1024);
+    for(unsigned offset=0;offset<tokens;offset+=512) {
+        lie_glm53_index_score_tile tile;
+        s=lie_glm53_index_score_tile_make(capacity,position,tokens,offset,&tile,e);
+        if(s!=LIE_OK)return s;
+        const unsigned count=tile.tokens;
+        const unsigned origin=tile.position;
+        const size_t query_count=(size_t)count*4096;
+        if(b[GB_EXPERT]->bytes<tile.packed_query_bytes ||
+           b[GB_SCORES]->bytes<tile.score_bytes ||
+           b[GB_SELECTED]->bytes<tile.selected_offset+tile.selected_bytes)
+            return fail(e,LIE_RESOURCE_LIMIT,"Flash tiled index workspace is too small");
+        lie_glm53_gpu_buffer selected=*b[GB_SELECTED];
+        selected.next=nullptr;
+        selected.kind=2;
+        selected.host=nullptr;
+        selected.data=reinterpret_cast<float *>(
+            reinterpret_cast<unsigned char *>(selected.data)+tile.selected_offset);
+        selected.bytes=tile.selected_bytes;
+        const float *query=reinterpret_cast<const float *>(
+            reinterpret_cast<const unsigned char *>(b[GB_INDEX_Q]->data)+tile.query_f32_offset);
+        const float *weights=reinterpret_cast<const float *>(
+            reinterpret_cast<const unsigned char *>(b[GB_INDEX_WEIGHTS]->data)+tile.weights_f32_offset);
+        hipLaunchKernelGGL(index_pack_query_halves,dim3((query_count+255)/256),
+            dim3(256),0,g->stream,query,
+            reinterpret_cast<__half *>(b[GB_EXPERT]->data),query_count);
+        s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+        hipLaunchKernelGGL(index_scores_wmma16,
+            dim3(scorer_x,(count+15)/16),dim3(32),0,g->stream,
+            b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
+            reinterpret_cast<const __half *>(b[GB_EXPERT]->data),weights,
+            origin,tile.score_stride,count);
+        s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+        s=index_select_batch_checked(g,&selected,b[GB_SCORES],origin,capacity,
+            count,false,true,static_cast<int>(tile.strategy),e);
+        if(s!=LIE_OK)return s;
+        hipLaunchKernelGGL(index_refine_threshold_bound,dim3(count),dim3(256),0,
+            g->stream,threshold,b[GB_SCORES]->data,
+            reinterpret_cast<const int32_t *>(selected.data),query,weights,
+            threshold+tile.maximum_offset/4,origin,tile.score_stride);
+        s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+        hipLaunchKernelGGL(index_refine_scores,dim3(refine_x,count),dim3(256),0,
+            g->stream,b[GB_SCORES]->data,
+            reinterpret_cast<const __half *>(pool->data),query,weights,
+            threshold,origin,tile.score_stride);
+        s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+        s=index_select_batch_checked(g,&selected,b[GB_SCORES],origin,capacity,
+            count,false,false,static_cast<int>(tile.strategy),e);
+        if(s!=LIE_OK)return s;
+    }
+    return LIE_OK;
+}
+#endif
 static lie_status dsa_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
     lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
@@ -106,11 +190,16 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
 #endif
     }
     const size_t rows=capacity/4?capacity/4:1;
+    size_t score_tokens=tokens;
+#if LIE_GLM53_INDEX_SCORE_TILE512
+    if((sparse || mha) && capacity>=131072 && score_tokens>512)
+        score_tokens=512;
+#endif
     const lie_glm53_gpu_buffer *all[]={latent,pool,tail,b[GB_SCORES],b[GB_SELECTED],b[GB_ATTENDED],
         b[GB_KV_NORM],b[GB_INDEX_RAW],b[GB_INDEX_GATE],b[GB_INDEX_Q],
         b[GB_INDEX_WEIGHTS],b[GB_Q_LOW],norm,bias,ape,
         b[sparse?GB_EXPERT:GB_DSA_Q],b[GB_HEADS],b[GB_EXPERT],wk,wv};
-    const size_t bytes[]={capacity*1024ull,rows*256,4096,rows*tokens*4,
+    const size_t bytes[]={capacity*1024ull,rows*256,4096,rows*score_tokens*4,
         tokens*2051ull*4,mha?p.cache_bytes:tokens*131072ull,tokens*2048ull,tokens*512ull,
         tokens*512ull,tokens*16384ull,tokens*128ull,mha?p.cache_bytes:tokens*131072ull,
         512,512,1024,sparse?sp.workspace_bytes:p.query_bytes,
@@ -147,6 +236,14 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
             b[GB_DSA_Q]->data,latent->data,wk->data,wv->data,b[GB_Q_LOW]->data,
             b[GB_ATTENDED]->data,b[GB_EXPERT]->data,b[GB_HEADS]->data)),e);
         return s==LIE_OK?complete(g,e):s;
+    }
+#endif
+#if LIE_GLM53_INDEX_SCORE_TILE512
+    if(sparse && capacity>=131072 && tokens>512) {
+        s=dsa_index_score_tiles(g,b,pool,position,tokens,capacity,e);
+        if(s!=LIE_OK)return s;
+        return lie_glm53_gpu_latent_prefill(g,b[GB_ATTENDED],b[GB_Q_LOW],
+            latent,b[GB_SELECTED],b[GB_EXPERT],position,tokens,capacity,e);
     }
 #endif
     if(position+tokens>2048) {

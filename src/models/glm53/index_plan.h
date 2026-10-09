@@ -22,8 +22,18 @@ typedef struct lie_glm53_index_plan {
     uint32_t strategy,threads;
     size_t score_bytes,selected_bytes;
 } lie_glm53_index_plan;
+/* One bounded score-buffer tile within an unchanged causal batch. The C17
+ * planner owns offsets and the full-batch selector strategy; HIP only binds
+ * the resulting views and launches the existing numerical bodies. */
+typedef struct lie_glm53_index_score_tile {
+    uint32_t offset,tokens,position,score_stride,strategy,full_key_rows;
+    size_t query_f32_offset,weights_f32_offset,selected_offset;
+    size_t packed_query_bytes,score_bytes,selected_bytes,maximum_offset;
+} lie_glm53_index_score_tile;
 lie_status lie_glm53_index_plan_make(uint32_t context,uint32_t position,
     uint32_t tokens,lie_glm53_index_plan *,lie_error *);
+lie_status lie_glm53_index_score_tile_make(uint32_t context,uint32_t position,
+    uint32_t tokens,uint32_t offset,lie_glm53_index_score_tile *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

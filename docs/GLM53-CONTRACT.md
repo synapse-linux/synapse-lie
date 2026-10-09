@@ -283,6 +283,13 @@ session_bytes retains its persistent-state estimate; deferred_workspace_bytes
 reports the batch workspace reserved at sequence creation. Host staging,
 registration and HIP overhead remain separate. Planning/host gates establish
 neither actual memory fit nor numerical/state correctness or performance.
+With the default-OFF `LIE_GLM53_INDEX_SCORE_TILE512` experiment, the C17
+workspace planner reserves at most 512 capacity-stride score rows for sparse
+chunks above 512 queries when capacity is at least 128K. The C17 tile plan
+retains the original full-chunk selector policy and selected-ID extent; HIP
+reuses the score allocation in stream order. No public ABI, persistent state,
+metric definition or numerical device body changes. GPU equality, lifetime
+and long-context fit are still qualification gates.
 
 This is the first implemented integration slice, qualified on .157 on2026-10-07.
 It provides a reusable C17 static library and an inspection executable. There is

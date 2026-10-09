@@ -205,10 +205,15 @@ __global__ static void partial_topk(int32_t *selected,float *scores,
 static lie_status index_select_batch_checked(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,
     uint32_t position,uint32_t capacity,uint32_t tokens,bool reference,
-    bool preview,lie_error *e) {
+    bool preview,int strategy_override,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
     lie_glm53_index_plan p;
     s=lie_glm53_index_plan_make(capacity,position,tokens,&p,e);if(s!=LIE_OK)return s;
+    if(strategy_override>=0) {
+        if(strategy_override>GLM_INDEX_RADIX_STREAM)
+            return fail(e,LIE_INVALID,"Invalid Flash selection strategy override");
+        p.strategy=static_cast<uint32_t>(strategy_override);
+    }
     if(!has(g,selected,p.selected_bytes,true) || !has(g,scores,p.score_bytes,true) ||
        overlaps(selected,scores) || (reinterpret_cast<uintptr_t>(selected->data)&3) ||
        (reinterpret_cast<uintptr_t>(scores->data)&3))
@@ -252,17 +257,17 @@ static lie_status index_select_batch_checked(lie_glm53_gpu *g,
 extern "C" lie_status lie_glm53_gpu_index_select_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,
     uint32_t position,uint32_t capacity,uint32_t tokens,lie_error *e) {
-    return index_select_batch_checked(g,selected,scores,position,capacity,tokens,false,false,e);
+    return index_select_batch_checked(g,selected,scores,position,capacity,tokens,false,false,-1,e);
 }
 extern "C" lie_status lie_glm53_gpu_index_select_batch_reference(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,
     uint32_t position,uint32_t capacity,uint32_t tokens,lie_error *e) {
-    return index_select_batch_checked(g,selected,scores,position,capacity,tokens,true,false,e);
+    return index_select_batch_checked(g,selected,scores,position,capacity,tokens,true,false,-1,e);
 }
 #if LIE_GLM53_INDEX_WMMA
 static lie_status index_select_batch_preview(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,
     uint32_t position,uint32_t capacity,uint32_t tokens,lie_error *e) {
-    return index_select_batch_checked(g,selected,scores,position,capacity,tokens,false,true,e);
+    return index_select_batch_checked(g,selected,scores,position,capacity,tokens,false,true,-1,e);
 }
 #endif

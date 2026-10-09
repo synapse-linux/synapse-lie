@@ -52,7 +52,11 @@ int main(void) {
             CHECK(lie_glm53_dense_plan_make(dense_shapes[d][0],dense_shapes[d][1],tokens[t],&dense,&e)==LIE_OK);
             CHECK(dense.scratch_bytes<=p.bytes[GB_SCRATCH]);
         }
-        CHECK(p.bytes[GB_SCORES]==(size_t)tokens[t]*(contexts[c]/4?contexts[c]/4:1)*4);
+        uint32_t score_tokens=tokens[t];
+#if LIE_GLM53_INDEX_SCORE_TILE512
+        if(contexts[c]>=131072 && score_tokens>512)score_tokens=512;
+#endif
+        CHECK(p.bytes[GB_SCORES]==(size_t)score_tokens*(contexts[c]/4?contexts[c]/4:1)*4);
         size_t total=0;for(unsigned i=0;i<GB_BUFFERS;++i) {
             CHECK(p.bytes[i]>0 && p.bytes[i]<=2147483648u);total+=p.bytes[i];
         }
