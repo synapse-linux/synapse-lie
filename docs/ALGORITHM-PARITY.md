@@ -12,6 +12,13 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
+Latest checkbox update: `ed18a9ad` checked **selected attention chunk inputs
+and merge at the operator boundary** using the existing direct original/native
+CUDA comparison (248 matching fields in 13 cases). No later checkbox has been
+closed. The separate mixed-request KV position/commit transition remains open.
+This status counts verified checklist items, not a percentage of whole-engine
+algorithmic parity.
+
 This short list is the working gate for the pinned patched MLX model on one
 Spark GPU, physical text IDs, five-stream collective AR, affine4/group32,
 SSD PLE, KV8 and no drafting. The detailed historical receipts below do not
