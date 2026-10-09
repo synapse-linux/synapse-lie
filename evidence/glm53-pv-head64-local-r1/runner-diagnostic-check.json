@@ -1,0 +1,47 @@
+{
+  "schema": "synapse-lie.glm53-runner-diagnostic-check.v1",
+  "exit_code": 0,
+  "cases": [
+    {
+      "name": "expected-fp64-only",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "numeric-pass",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "wrong-suite",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "wrong-case-count",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "original-model",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "malformed-count",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "missing-final",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "nonobject",
+      "actual": false,
+      "expected": false
+    }
+  ],
+  "gpu_visible": false
+}

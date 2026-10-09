@@ -21,6 +21,16 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def sparse_fp64_only(summary):
+    return (isinstance(summary, dict) and
+            summary.get("sparse_prefill") is True and
+            summary.get("cases") == 4 and
+            summary.get("original_model") is False and
+            type(summary.get("FP64_outside")) is int and
+            summary["FP64_outside"] > 0 and
+            summary.get("pass") is False)
+
+
 def save(path, value):
     with path.open("x") as stream:
         json.dump(value, stream, indent=2)
@@ -41,9 +51,10 @@ MODEL_FIELDS = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns", "st
 STAGE_NAMES = ("numeric", "control", "candidate", "numeric-control",
                "numeric-candidate", "quality-control", "quality-candidate",
                "saved-index-control", "lossless-imports", "all-imports",
+               "lossless-head64", "numeric-head64", "quality-lossless-head64",
                "quality-lossless-imports", "quality-all-imports",
                "core-saved-index-control", "core-lossless-imports",
-               "core-all-imports")
+               "core-all-imports", "core-lossless-head64")
 
 
 def model_stat(path):
@@ -139,6 +150,12 @@ def run_child(plan, stage, out, item):
                           summary.get("independent_preparation_differences") == 0 and
                           summary.get("FP64_outside", 0) > 0 and
                           summary.get("pass") is False)
+        except (IndexError, ValueError):
+            diagnostic = False
+    if not passed and code == 1 and reason is None and item.get("continue_on_sparse_fp64_outside"):
+        try:
+            summary = json.loads((out / f"{name}.stdout").read_text().splitlines()[-1])
+            diagnostic = sparse_fp64_only(summary)
         except (IndexError, ValueError):
             diagnostic = False
     return dict(exit_code=code, passed=passed, continue_after=passed or diagnostic,

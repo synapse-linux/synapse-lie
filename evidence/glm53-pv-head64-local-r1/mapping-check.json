@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.glm53-pv-head64-ownership.v1",
+  "output_cells": 32768,
+  "output_unique_exact": true,
+  "probability_cells": 1024,
+  "probability_unique_exact": true,
+  "value_cells": 8192,
+  "value_unique_exact": true,
+  "nominal_value_bytes_per_16_key_tile_candidate": 16384,
+  "nominal_value_bytes_per_16_key_tile_parent_two_ctas": 32768,
+  "gpu_run": false
+}

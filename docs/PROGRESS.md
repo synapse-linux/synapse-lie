@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM four-arm final source-import gate prepared — 2026-10-09 UTC
+
+The new [r3 grouped plan](../config/glm53-source-import-final-gate-r3-plan.json)
+keeps the three exact r2 binaries and adds a frozen lossless-plus-PV-head64
+bench build. The fourth arm isolates value sharing against the same-window
+lossless-imports control; its SHA256 is
+`039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66`.
+The eight fixed sparse-PV fixture/quality/core commands, physical ID hash,
+runner names and all five staged executable hashes pass offline checks.
+The new bench and fixture builds exit0 with GPU visibility masked. No remote
+stage, admission, model, numerical fixture
+or integration/performance run has occurred; fresh coordinated ownership is
+required before .157 use. The r2 plan was never staged and is superseded.
+
 ## GLM sparse-PV 64-head value-sharing import — 2026-10-09 UTC
 
 A default-OFF source option combines the two 32-head PV CTAs for each row

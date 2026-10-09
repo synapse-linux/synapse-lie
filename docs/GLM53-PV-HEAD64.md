@@ -40,8 +40,10 @@ in the `.155` trace; its recoverable fraction is unknown. A 512-thread CTA
 may also reduce scheduling flexibility.
 
 The local candidate and a composed lossless benchmark build both succeed
-with GPU visibility masked. No GPU numerical fixture, original model,
-integration or performance run has been made. The final grouped gate must
+with GPU visibility masked. The [r3 grouped gate](../config/glm53-source-import-final-gate-r3-plan.json)
+freezes this fourth arm and its same-window lossless comparator. No GPU
+numerical fixture, original model, integration or performance run has been
+made. The gate must
 first compare the existing sparse-PV numerical fixture and all 129
 original-model F32 frontier arrays against the saved lossless control, then
 measure the unchanged physical 16K IDs, PP and TG in the same window. A

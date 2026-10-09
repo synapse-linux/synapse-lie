@@ -1,0 +1,107 @@
+{
+  "schema": "synapse-lie.q2-native-device-code.v1",
+  "saved": {
+    "path": "evidence/glm53-pv-packed-probs-local-r1/candidate.o",
+    "sha256": "9aaa52e8d81e4256bf8958845e4530ef560ca6cc029df7817e093c95a8630c40",
+    "bundles": {
+      "0": {
+        "bytes": 23744,
+        "sha256": "808973376dcc74eaffcf1c564844b94d5a0afd26c97ba0d0075b72988217937a"
+      }
+    },
+    "compiler_comments": {
+      "0": "Linker: AMD LLD 22.0.0 (/startdir/rocm-llvm f58b06dce1f9c15707c5f808fd002e18c2accf7e)\u0000\u0000AMD clang version 22.0.0git (/startdir/rocm-llvm f58b06dce1f9c15707c5f808fd002e18c2accf7e)\u0000"
+    },
+    "functions": {
+      "_ZN17glm53_qwen_latent19narrow_scaled_queryEPKfP6__halfm": {
+        "sha256": "2ca3d38dd6d980f8634fcb6a2a19a1c7847401db0a812c1cb47a416020d348e2",
+        "bytes": 172,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 4,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_latent15latent_qk_statsEPK6__halfS2_PKiPfS5_jj": {
+        "sha256": "564ac3254e52db2fe2af9f3c78b27ffac6117a27899763a32b2cd83cad56fccb",
+        "bytes": 2536,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 104,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_latent9latent_pvEPK6__halfPKiPKfS6_Pfjj": {
+        "sha256": "c4344cfc32e41fda24c467090afd3134f1d6d5c2465a8eb6f0029983a664a041",
+        "bytes": 12060,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 136,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      }
+    },
+    "extraction_exit_code": 0
+  },
+  "candidate": {
+    "path": "evidence/glm53-pv-head64-local-r1/off-control.o",
+    "sha256": "65a682760b65367727849141da28a4262fbbf1a6a7bd65fe991dc2d21a7977f8",
+    "bundles": {
+      "0": {
+        "bytes": 23744,
+        "sha256": "8a3c4898e30f23d567c003daeffc9305eb10f20a3bc58a2018731f5a5e48d3dd"
+      }
+    },
+    "compiler_comments": {
+      "0": "Linker: AMD LLD 22.0.0 (/startdir/rocm-llvm f58b06dce1f9c15707c5f808fd002e18c2accf7e)\u0000\u0000AMD clang version 22.0.0git (/startdir/rocm-llvm f58b06dce1f9c15707c5f808fd002e18c2accf7e)\u0000"
+    },
+    "functions": {
+      "_ZN17glm53_qwen_latent19narrow_scaled_queryEPKfP6__halfm": {
+        "sha256": "2ca3d38dd6d980f8634fcb6a2a19a1c7847401db0a812c1cb47a416020d348e2",
+        "bytes": 172,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 4,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_latent15latent_qk_statsEPK6__halfS2_PKiPfS5_jj": {
+        "sha256": "564ac3254e52db2fe2af9f3c78b27ffac6117a27899763a32b2cd83cad56fccb",
+        "bytes": 2536,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 104,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_latent9latent_pvEPK6__halfPKiPKfS6_Pfjj": {
+        "sha256": "c4344cfc32e41fda24c467090afd3134f1d6d5c2465a8eb6f0029983a664a041",
+        "bytes": 12060,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 136,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      }
+    },
+    "extraction_exit_code": 0
+  },
+  "common_functions": 3,
+  "byte_exact_functions": 3,
+  "changed_functions": [],
+  "changed_function_sizes": [],
+  "changed_resources": [],
+  "added_functions": [],
+  "removed_functions": [],
+  "gpu_run": false,
+  "limits": [
+    "Raw function differences can include relocated address literals.",
+    "Exact function bytes alone do not prove runtime dispatch or performance."
+  ]
+}

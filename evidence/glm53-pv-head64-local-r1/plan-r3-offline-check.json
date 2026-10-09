@@ -1,0 +1,39 @@
+{
+  "schema": "synapse-lie.glm53-final-plan-offline-check.v1",
+  "exit_code": 0,
+  "gpu_visible": false,
+  "model_opened": false,
+  "commands": 8,
+  "binaries": {
+    "all-imports": {
+      "exists": true,
+      "sha256": "ccacfcf58610cd2f39bd1ca0da32c9f806f887fc4d114ab2171f59e70de7319c",
+      "matches": true
+    },
+    "lossless-head64": {
+      "exists": true,
+      "sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+      "matches": true
+    },
+    "lossless-imports": {
+      "exists": true,
+      "sha256": "a38202ac446cdf2e35154f3bacdb73caee58c2299d1614bb80c0c55d4a5decbd",
+      "matches": true
+    },
+    "numeric-head64": {
+      "exists": true,
+      "sha256": "b41cb22a17220b3fff967b55b8065ac819a8e317c8c37866cfea853d2ae511d9",
+      "matches": true
+    },
+    "saved-index-control": {
+      "exists": true,
+      "sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+      "matches": true
+    }
+  },
+  "physical_ids_sha256_matches": true,
+  "runner_sha256_matches": true,
+  "runner_syntax_valid": true,
+  "names_and_contract_valid": true,
+  "plan_sha256": "9fe9a6b4ea4103391fd8f3c9baa942ead61565c6a63d0818f7789ab9de44a84a"
+}

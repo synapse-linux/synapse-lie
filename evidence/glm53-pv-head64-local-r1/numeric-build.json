@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "cmake",
+    "--build",
+    ".deps/glm53-iq2-compact-prefetch-r1",
+    "--target",
+    "test_glm53_numeric_gpu",
+    "--parallel",
+    "2"
+  ],
+  "exit_code": 0,
+  "seconds": 1.341,
+  "gpu_visibility_masked": true
+}

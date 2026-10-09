@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "cmake",
+    "--build",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-iq2-compact-prefetch-r1",
+    "--target",
+    "synapse-lie-bench",
+    "--parallel",
+    "2"
+  ],
+  "exit_code": 0,
+  "seconds": 6.783,
+  "gpu_visibility_masked": true
+}

@@ -11,10 +11,11 @@ saved only 0.049 s of quantization per 16K and did not improve complete
 prefill; extrapolating the larger group gives about 0.147 s, so it is not
 added to the final integration gate. No new GPU rate is claimed.
 
-The [GLM source-import final gate](config/glm53-source-import-final-gate-r2-plan.json)
-freezes two composed benchmark binaries and the saved index-WMMA comparator
-on the original 16K IDs. Both composed builds pass offline with GPU masked;
-the grouped model/quality/performance window is prepared but has not run.
+The [GLM source-import final gate](config/glm53-source-import-final-gate-r3-plan.json)
+freezes the saved index-WMMA comparator, two existing composed builds and a
+fourth lossless PV-head64 arm on the original 16K IDs. The four benchmark
+binaries, one sparse-PV fixture and eight fixed commands pass offline checks with GPU
+masked; the grouped model/quality/performance window has not run.
 
 The [GLM routed Q2 F16-output import](docs/GLM53-Q2-HALF-OUTPUT.md) is default
 OFF. It adapts the retained LIE/Qwen storage path to the original antirez
