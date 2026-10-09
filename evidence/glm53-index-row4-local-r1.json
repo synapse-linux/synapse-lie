@@ -1,0 +1,36 @@
+{
+  "schema": "synapse-lie.glm53-index-row4-local.v1",
+  "scope": "default-OFF four-row F32 prefill scorer, local masked-GPU compile only",
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "9cbfe1efeeca51efa11572997e4ee24ee052eeb23f418afd13d53ba7ae244ba0",
+    "src/models/glm53/index_scores_prefill.hip.inc": "3e9942fe00866258a9c888631a4c68fb715b18387a863f494c8ebd0056d2bad6",
+    "src/models/glm53/dsa_batch.hip.inc": "500bbb5d41cf4330f377f345f8fa054a2f0198e83acf591c226541fbb22723d4"
+  },
+  "local_commands": [
+    {"kind": "CMake configure gfx1151 with batch prefill and row4 ON, GPU masked", "exit_code": 0},
+    {"kind": "First lie_glm53_gpu build", "exit_code": 2, "failure": "preprocessor directive inside HIP launch macro arguments"},
+    {"kind": "Second lie_glm53_gpu build", "exit_code": 2, "failure": "control scorer unused under row4 option with -Werror"},
+    {"kind": "Corrected lie_glm53_gpu build", "exit_code": 0},
+    {"kind": "Existing test_glm53_dsa_gpu fixture executable build", "exit_code": 0},
+    {"kind": "Control-option lie_glm53_gpu build after source change", "exit_code": 0}
+  ],
+  "build_directory": ".deps/glm53-index-row4-local-r1",
+  "build_size_mib_rounded": 12,
+  "library_sha256": "609f9b74ced3097ba30319203c25809648e03848c3ca3bb7acc423025e42c085",
+  "fixture_executable_sha256": "eea14d43933b3a5520518e8071d9259d90b4753135cc35a83e0347d8fecff0f1",
+  "device_assembly": {
+    "command_exit_code": 0,
+    "path": "run/glm53-index-row4-local-r1/gpu.s",
+    "sha256": "912c6645f6453507993580fb3eaadd12179b945455da45466b64932d6ae08126",
+    "row4_final": {"vgpr": 43, "sgpr": 40, "lds_bytes": 2560, "private_bytes": 0, "wavefront_size": 32},
+    "row4_unrolled_probe": {"path": "run/glm53-index-row4-local-r1/gpu-unrolled.s", "sha256": "ce33e86613121d86c393e1e7f7216a4e2496dedde5102c7d76f833db1523e004", "vgpr": 43, "sgpr": 52},
+    "original_one_row": {"vgpr": 18, "lds_bytes": 640},
+    "interpretation": "Four-row CTA has higher register and LDS demand; static resource counts cannot establish a performance gain."
+  },
+  "same_chunk_grid_upper_bound_16k_2048": {"control_ctas_per_layer": 8388608, "candidate_ctas_per_layer": 2097152},
+  "logical_f32_query_load_upper_bound_gib_per_layer": {"control": 128, "candidate": 32},
+  "host_155_reachability": {"exit_code": 255, "failure": "port 22 Connection refused"},
+  "gpu_numerical_run": false,
+  "original_model_run": false,
+  "performance_claim": false
+}

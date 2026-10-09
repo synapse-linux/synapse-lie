@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM four-row prefill scorer and Q2 r4 handover — 2026-10-09 UTC
+
+The default-OFF [four-row F32 candidate](GLM53-INDEX-ROW4.md) reuses a
+query/head traversal across four pooled-key rows while keeping the original
+reduction and selector. A local masked-GPU build of the library and existing
+batch-state fixture succeeds after two retained compile failures. It has no
+GPU numerical or performance result. The exact Q2 r4 NON USE declaration
+for plan SHA256 `02820b51e3048c2fabfb4d756c9c87fb5882d7b5fa8ea9ff5dd5c068187c63e5`
+was queued to its owner and saved locally. GLM has no .157 stage/job/lease;
+the lossless r2 rate comparison is suspended across the Q2 window. A
+read-only .157 check before r4 admission matched the r2 predecessor release,
+and another .155 SSH probe exited 255 with `Connection refused`.
+[Declaration](../config/glm53-non-use-157-halo-q2-core19-r4.json),
+[build evidence](../evidence/glm53-index-row4-local-r1.json),
+[readiness](../evidence/glm53-lossless-rate-r2-readiness-20261009.json).
+
 ## GLM rate gate after Q2 C2 stop — 2026-10-09 UTC
 
 Read-only `.157` receipts show Q2's intervening

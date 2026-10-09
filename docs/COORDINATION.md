@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The Q2/main owner subsequently froze
+`halo-optimized-core19-q2-full-20261009-r4` plan SHA256
+`02820b51e3048c2fabfb4d756c9c87fb5882d7b5fa8ea9ff5dd5c068187c63e5`.
+GLM has [declared exact non-use](../config/glm53-non-use-157-halo-q2-core19-r4.json)
+from stage through its three final notices; the declaration was queued
+successfully as message `01a1216a-6e6c-7c72-8d33-87a2424cc3a4` and a
+SHA-pinned local copy was sent to the owner. GLM's r2 plan remains local-only
+and cannot be admitted across any intervening Q2 registry event. No future
+GLM grant is inferred.
+
+Current GLM rate handover (2026-10-09): the frozen
+[lossless-only r2 plan](../config/glm53-lossless-rate-157-r2-plan.json)
+references the independently closed Q2
+`halo-q2-optimized-core-qual-20261009-r1` window. A fresh read-only check
+confirms the same boot and registry SHA256
+`1934cb54e229427fe28b629699636994f20594afec2db9812866c31da28c4163`,
+whose tail is that Q2 window's release. The r2 plan reuses the five saved,
+SHA-pinned local artifacts and the same three canonical 16K C1 commands;
+no GLM stage, GPU job or lease has started. Qwen3.6 and Strix Point have
+declared exact r2 non-use, while Q2/main's exact r2 reply remains unobserved.
+Queue acceptance is not a reply. The original five leases, model stats, KFD
+and registry must still be rechecked at actual admission. A read-only .155
+SSH retry exits 255 with `Connection refused`, so the optional decode-wave
+fixture remains unrun. [Readiness evidence](../evidence/glm53-lossless-rate-r2-readiness-20261009.json)
+and [peer state](../config/glm53-lossless-rate-157-r2-coordination.json).
+
 The superseded eight-command GLM r3 import gate is not eligible for admission:
 its F16 all-imports arm diverged on original-model output. The new
 [lossless-only rate plan](../config/glm53-lossless-rate-157-r1-plan.json) is

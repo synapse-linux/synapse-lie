@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM's [lossless 16K rate comparison](config/glm53-lossless-rate-157-r2-plan.json)
+is prepared from saved, SHA-pinned binaries but has not run on .157; Q2's
+r4 window currently takes precedence. The earlier eight-command gate was
+superseded after its F16 Q2 arm diverged in the .155 original-model check.
+An independent [four-row F32 prefill scorer](docs/GLM53-INDEX-ROW4.md) is
+default OFF and compiles locally with GPU masked. Its GPU numerical and
+performance gates remain open.
+
 The [GLM sparse-PV 64-head import](docs/GLM53-PV-HEAD64.md) is default OFF.
 It shares each selected value tile across all 64 heads in one CTA. An
 offline gfx1151 build keeps QK exact and PV at 136 VGPR with no spill;

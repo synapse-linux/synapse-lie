@@ -167,9 +167,15 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
                 b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows,tokens);
         } else
 #endif
+#if LIE_GLM53_INDEX_ROW4
+        hipLaunchKernelGGL(index_scores_prefill_row4,dim3(((position+tokens)/4+3)/4,tokens),dim3(256),0,g->stream,
+            b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
+            b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows);
+#else
         hipLaunchKernelGGL(index_scores_prefill,dim3((position+tokens)/4,tokens),dim3(256),0,g->stream,
             b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
             b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows);
+#endif
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
 #if LIE_GLM53_INDEX_WMMA
         if(matrix_index) {
