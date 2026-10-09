@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM key-maximum scan priority — 2026-10-09 UTC
+
+The bounded-WMMA indexer scans all visible pooled keys for one magnitude
+maximum using a single CTA. Its 77 saved original-model 16K calls cost
+0.033 s, only 1.529% of the 2.157 s exact-refinement kernel sum. Source
+geometry grows to 16 MiB inspected by that CTA per DSA layer in the final
+256K chunk. A two-stage reduction can reuse retired scratch without changing
+the maximum, but adds a launch. Keep the 16K path and first measure this
+stage at the agreed 256K point; no long-context GPU timing is inferred.
+[Trace and source audit](../config/glm53-index-key-maximum-depth-audit.json).
+
 ## GLM long-context memory envelope — 2026-10-09 UTC
 
 Source and the existing CPU planner probe put the full original GGUF mapping,

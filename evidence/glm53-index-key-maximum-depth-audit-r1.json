@@ -1,0 +1,23 @@
+{
+  "schema": "synapse-lie.glm53-index-key-maximum-depth-audit-check.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Local offline audit validation only; no GPU, model, remote build or performance run",
+  "audit": "config/glm53-index-key-maximum-depth-audit.json",
+  "checks": [
+    {
+      "name": "initial source hash and depth-arithmetic validation",
+      "exit_code": 1,
+      "failure": "The first hand-transcribed whole-prompt byte total at 128K was 2997506048, while the source formula gives 2997485568; the 256K and 1M totals were subsequently corrected from the same formula before commit"
+    },
+    {
+      "name": "corrected source hash, saved trace kernel-sum and four depth-geometry validation",
+      "exit_code": 0,
+      "output": "source hashes, saved trace kernel sums and four depth geometries: OK"
+    },
+    {
+      "name": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "result": "Four arithmetic rows and saved kernel sums now verify against the recorded source and trace. No long-context runtime result is claimed."
+}

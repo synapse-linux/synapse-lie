@@ -268,6 +268,20 @@ A [hierarchical exact-selection audit](GLM53-INDEX-HIERARCHICAL-SELECT.md)
 shows one way to replace streaming rereads without changing finite top-512
 order; its extra CTA and launch cost remain unmeasured.
 
+The input-scaled refinement also computes one pooled-key maximum with a
+single 256-thread CTA per DSA layer and sparse chunk. In the saved original
+16K trace, its 77 calls total 0.033 s, versus 2.157 s for exact refinement;
+the per-call median rises from 0.134 to 0.688 ms as the pooled prefix grows.
+At 256K the last chunk would ask that one CTA to inspect 16 MiB of F16 keys
+per layer, and the full prompt requests 11.085 GiB of key values across
+layers and chunks. These are source read counts, not measured device traffic
+or a runtime extrapolation. A two-stage maximum could reuse retired
+`GB_ATTENDED` scratch and preserve the current finite/nonfinite result, but
+would add one launch per layer. Measure this stage at 256K before changing
+the kernel; the 16K evidence makes exact refinement the more important
+current target. [Source and trace audit](../config/glm53-index-key-maximum-depth-audit.json).
+[Validation record](../evidence/glm53-index-key-maximum-depth-audit-r1.json).
+
 ### Cumulative index-score work in a full prompt
 
 The allocation table above describes *peak workspace*, not how many scores
