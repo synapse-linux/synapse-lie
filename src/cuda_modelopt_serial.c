@@ -104,8 +104,9 @@ static lie_status validate_reply(lie_cuda_modelopt_serial *r,
     const lie_cuda_modelopt_reply *reply,lie_error *e) {
     if(!reply)return LIE_OK;
     if((!!reply->grammar)!=(!!reply->mask) ||
-       (!!reply->probabilities)!=(!!reply->capture))
-        return fail(e,LIE_INVALID,"Incomplete ModelOpt serial reply controls");
+       (!!reply->probabilities)!=(!!reply->capture) ||
+       (reply->grammar && reply->probabilities))
+        return fail(e,LIE_INVALID,"Invalid ModelOpt serial reply controls");
     if(reply->grammar) {
         lie_grammar_status grammar;
         lie_status s=lie_grammar_snapshot(reply->grammar,&grammar,e);

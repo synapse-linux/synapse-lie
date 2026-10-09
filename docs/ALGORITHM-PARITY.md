@@ -16,6 +16,8 @@ abort active controls on a poisoned close. The API currently requires a
 caller-prepared mask/capture budget and text TP1 rows; it does not construct
 grammar from an HTTP request. C17 syntax is the only local check. GPU
 lifetime, masked logits/token/logprob equality and performance remain open.
+The serial request follows pinned `generate` in refusing a simultaneous
+structured constraint and logprob collector.
 
 ## ModelOpt request sampling profile — source conversion, 2026-10-09
 

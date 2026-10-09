@@ -12,6 +12,8 @@ controls on a poisoned close. Prefill ABI is 3 and decode ABI is 4. Strict
 C17 source syntax passed locally; CUDA build, numerical equality, lifetime
 qualification and performance are postponed until the source blocks finish.
 The caller must still prepare same-model controls with admitted budgets.
+The serial path refuses a grammar and logprob collector together, matching
+the pinned `generate` preflight.
 
 ## ModelOpt per-request sampling — 2026-10-09
 
