@@ -30,7 +30,8 @@ static lie_status bind_serial_gdn(const lie_cuda_qwen_buffers_view *b,
        cfg->layer_types[layer]!=LIE_QWEN_LINEAR || w->kind!=LIE_QWEN_LINEAR ||
        b->layout->options.prefill!=prefill ||
        scratch->layout->options.prefill!=prefill ||
-       !rows || rows>b->layout->options.rows || rows>layout->rows ||
+       !rows || rows>b->layout->options.rows ||
+       (!prefill && rows>layout->rows) ||
        rows>scratch->layout->options.rows ||
        layout->linear_layers!=b->layout->linear_layers ||
        cfg->hidden!=b->layout->hidden ||
@@ -62,10 +63,10 @@ static lie_status bind_serial_gdn(const lie_cuda_qwen_buffers_view *b,
     p[LIE_GDN_STATE_OUT]=slice(state->rec,
         ((uint64_t)(1-state->cur[linear])*layout->linear_layers+linear)*recurrent,
         recurrent);
-    p[LIE_GDN_K]=state->scratch[linear][0];
-    p[LIE_GDN_V]=state->scratch[linear][1];
-    p[LIE_GDN_G]=state->scratch[linear][2];
-    p[LIE_GDN_BETA]=state->scratch[linear][3];
+    p[LIE_GDN_K]=prefill?work->k:state->scratch[linear][0];
+    p[LIE_GDN_V]=prefill?work->v:state->scratch[linear][1];
+    p[LIE_GDN_G]=prefill?work->g:state->scratch[linear][2];
+    p[LIE_GDN_BETA]=prefill?work->beta:state->scratch[linear][3];
     p[LIE_GDN_PROJECTION]=slice(b->tensors[LIE_QWB_PROJ],
         (uint64_t)(prefill?0:linear)*b->layout->options.rows*projection,
         (uint64_t)rows*projection);

@@ -9,7 +9,9 @@ tensors, then joins them to the layer projection and resident ModelOpt
 weights. It constructs a checked descriptor without advancing `State.cur` or
 committing the convolution window. A no-cut prompt segment binds the same
 State banks through the original front/chain/back numerical path, with
-separate device Q, Y and candidate convolution-tail loans. Interior
+separate prompt-sized Q/K/V/gate/beta/Y and candidate convolution-tail loans.
+It does not impose the State's decode-scratch row limit on a prompt chunk.
+Interior
 kept-point cuts and accepted State commit remain with the outer owner.
 
 The serial text attention binder now maps the original State position and

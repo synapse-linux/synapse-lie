@@ -6,7 +6,8 @@ view and binds the current/alternate recurrent banks, per-linear scratch and
 convolution history for a decode GDN branch. The caller retains the State and
 launch through completion and owns State advancement.
 `lie_cuda_modelopt_bind_serial_prefill_gdn` binds a no-cut prompt segment
-with separate Q/Y and convolution-tail candidate loans; kept-point cuts and
+with separate prompt-sized Q/K/V/gate/beta/Y and convolution-tail candidate
+loans; kept-point cuts and
 accepted State commit remain with the outer owner. The ModelOpt attention
 contract admits the absent QSA score buffer at capacity <=2048 and validates
 the actual capacity-sized attention partials.
