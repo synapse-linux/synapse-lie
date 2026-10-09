@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Confirmed TensorFold model reference — 2026-10-09
+
+The owner confirmed the recipe's default
+`MODEL_ID=Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP` as the intended patched
+model; the prior ModelOpt identification was mistaken. The primary 1:1 target
+is now explicitly the pinned TensorFold v0.6.1 default-patched MLX text path.
+The [current completion checklist](ALGORITHM-PARITY.md#confirmed-patched-mlx-baseline-and-completion-checklist--2026-10-09)
+separates implemented source from current-build numerical and performance
+acceptance. The ModelOpt entries below remain historical optional-source
+work; their linked builds did not load or qualify a ModelOpt checkpoint.
+MTP and vision remain separately owned. No GPU work or benchmark ran for this
+reference correction.
+
 ## ModelOpt direct raw numeric cast source coverage — 2026-10-09
 
 Pinned `weights.py` uses direct `.to(torch.bfloat16)` and `.float()` for

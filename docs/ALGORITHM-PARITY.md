@@ -1,10 +1,64 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
-## Current ModelOpt TP1 text 1:1 closure
+## Confirmed patched MLX baseline and completion checklist — 2026-10-09
 
-Scope: the pinned TensorFold v0.6.1 ModelOpt checkpoint, one GPU, prepared
-physical token IDs, serial text AR. MTP and vision are owned by other forks.
+The comparison target is the complete TensorFold v0.6.1 source at
+`17c73e189f5e6a5304cda7ea37f086f9c49b4788`, with the default patch from
+recipe `4c0dea8ebe93a1d445d6a716b5a38995ff6e9362`, loading its default
+`MODEL_ID=Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP` (revision
+`dadefa8066e3be900a0d148d0f5a2f4eb1cf6534`). The owner confirmed this
+model ID after correcting the earlier ModelOpt assumption. For the first
+same-algorithm comparison, scope is prepared physical IDs, one Spark GPU,
+affine4/group32 text AR without drafting or vision. The recipe's SSD PLE,
+2048-row prompt pieces, int8 KV and 262144-token window must be selected
+explicitly in matched runs. MTP and vision integration belong to other forks.
+
+The marks below distinguish implemented source from an accepted 1:1 result:
+
+- [x] Original source, default recipe patch, model identity and provenance are
+  pinned. [Reference and actual original runs](TENSORFOLD-V061.md).
+- [x] The native C17 core owns weight/State/resource lifetimes, reactive
+  scheduling and the prepared-ID serial benchmark independently of HTTP.
+  The selected affine4 GPU path integrates embedding, HC, GDN, attention/QSA,
+  MoE, PLE, final head, prefill/commit and AR decode. It has executed the
+  installed model; this is implementation coverage, not a blanket source or
+  numerical-parity certificate. [Serial integration](CUDA-SERIAL-BENCH.md).
+- [x] SSD PLE row reads, RAM/SSD forecast selection and per-segment staging
+  (G1–G3) are wired in current source. The additional BF16/FP8/NVFP4/EXL3
+  table and ModelOpt linear branches are outside this affine4 baseline.
+- [ ] Close the end-to-end **selected-path source correspondence**: actual
+  caller and option selection, weight preparation, each numerical operation
+  and BF16/F32 boundary, launch/staging order, State and KV transitions,
+  graph/startup behavior, sampling and final publication. Selected QMM/expert,
+  HC, attention, PLE, rotary and controller sections have source reviews below,
+  but the remaining HC register/asynchronous layout, attention matrix/layout,
+  rotary generated math and whole-engine handoffs are not signed off.
+- [ ] Build the current source coherently and run focused CTest plus
+  ASan/UBSan for changed lifetime, parser and metrics boundaries. This grouped
+  validation remains postponed until functional source closure by owner request;
+  old binaries and individual kernel results cannot qualify current source.
+- [ ] Under a fresh `.158` lease, compare identical original/native prepared
+  IDs, options, intermediate State/logits, full output IDs and GPU faults. Prior
+  matched 8192/65536-input, 2048-output AR sequences and the scoped 131072
+  intermediate comparison qualify only their recorded source/input cases.
+- [ ] After source and numerical gates, compare repeatable prefill and decode
+  at physically occupied 8K, 16K, 32K, 64K, 128K and 256K, plus applicable
+  concurrency. A logical 256K window or 1M CLI ceiling is not an executed
+  long-context test; 1M requires separate model-capacity evidence.
+
+No completion percentage can be inferred from source-file counts. The core
+MLX AR path exists, while whole-path algorithmic, current-build numerical and
+matched performance acceptance remain open. ModelOpt work below is a separate
+optional model-family extension; no installed ModelOpt checkpoint is identified
+on `.158`, so it does not replace or qualify the confirmed MLX baseline.
+
+## Separate ModelOpt TP1 text source work
+
+Scope: TensorFold v0.6.1's ModelOpt source branches, one GPU, prepared
+physical token IDs, serial text AR. The corresponding checkpoint identity is
+not established; this is not the confirmed recipe baseline. MTP and vision
+are owned by other forks.
 
 - [x] C17 owner, complete CUDA text target and physical-token benchmark link.
 - [x] Source wiring for mapped/SSD PLE, KV BF16/INT8/INT4 and opt-in FP8
@@ -24,7 +78,7 @@ physical token IDs, serial text AR. MTP and vision are owned by other forks.
 - [ ] Then qualify optional precision/cache/storage branches and measure
   matched prefill/decode performance through the required long contexts.
 
-The current benchmark exposes greedy TP1 serial inference. Full TensorFold
+The optional ModelOpt benchmark exposes greedy TP1 serial inference. Full TensorFold
 API coverage, collective serving, grammar artifact construction, MTP and
 vision are separate from this baseline acceptance.
 
