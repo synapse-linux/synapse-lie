@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt attention branch forward source — 2026-10-09
+
+The new C17 ModelOpt attention composition submits the prepared dense input
+face, attention preparation, original QSA/attention sequence, gate and dense
+output face on one CUDA stream. Decode uses one score/select/attention step;
+prefill pools once and visits rows in the pinned `ATT_ROWS=256` windows, then
+the gate and output face. Contexts at or below the 2048 QSA threshold skip
+the QSA numerical launches and initialize only the LIE status buffers. The
+same prepared F32 q/k/index scales and global RoPE loan feed the existing
+attention kernels. This composition is for one sequence; the outer model
+must bind each segment/cache and seal every candidate status before commit.
+
+The existing attention numerical kernels are shared with the MLX route; the
+ModelOpt projections retain their native BF16/MXFP8/block-FP8 face dispatch.
+Strict local C17 syntax passes. CUDA build, numerical comparison and full
+model service remain unverified.
+
 ## ModelOpt GDN branch forward source — 2026-10-09
 
 The C17 `lie_cuda_modelopt_gdn_*` composition now submits a prepared

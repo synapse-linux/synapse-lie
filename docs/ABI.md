@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_attn_*` borrows prepared ModelOpt face weights and one
+sequence's attention/cache descriptors. It requires the pinned face widths,
+scale/stream identities and `min(rows,256)` prompt tile, then submits input
+face, prep, QSA when needed, attention, gate and output face. The outer owner
+must retire all spans and inspect completed stage statuses before publishing
+cache/output candidates. [Scope](ALGORITHM-PARITY.md#modelopt-attention-branch-forward-source--2026-10-09).
+
 `lie_cuda_modelopt_gdn_*` accepts one prepared ModelOpt GDN branch and its
 single-segment input face, DeltaNet and output face GPU arguments. The
 contract ties projection/state parameter loans to the resident branch,

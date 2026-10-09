@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt attention branch now has a source-level composition around the
+existing attention kernels. Prompt processing keeps the 256-row QSA/attention
+window order, and native ModelOpt face formats remain selected. The complete
+model owner and CUDA numerical qualification are still open.
+[Parity scope](docs/ALGORITHM-PARITY.md#modelopt-attention-branch-forward-source--2026-10-09).
+
 The ModelOpt GDN branch now has a source-level forward composition: its
 prepared dense faces surround the existing DeltaNet GPU numerical chain,
 with decode convolution commit kept at the original later boundary. It

@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt attention branch forward source — 2026-10-09
+
+A C17 single-sequence composition now connects prepared dense ModelOpt
+faces to the existing GPU attention prep, QSA, attention and gate stages.
+Prefill preserves one pool then 256-row windows; decode keeps its one-step
+sequence. The outer ModelOpt owner, segment/cache binding and completed
+status check are still open. Strict local C17 syntax passed; no CUDA build,
+numerical comparison or performance test ran.
+
 ## ModelOpt GDN branch forward source — 2026-10-09
 
 An additive C17 composition now connects prepared dense input/output faces
