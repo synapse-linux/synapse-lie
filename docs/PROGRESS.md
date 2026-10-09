@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q8 ROCm library contract screened — 2026-10-09 UTC
+
+The existing decode and prefill Q8 paths already emit native ROCm INT8 dot
+and WMMA instructions. hipBLASLt has gfx1151/INT8 support, but its ordinary
+GEMM result cannot reproduce original Q8_0/Q8_1 per-32-block F16/F32 scales
+after summing integer dots. Splitting K into 32-value GEMMs would create
+128/256 partials for the two frequent dense shapes; retaining the original
+mapped GGUF while unpacking all active Q8 to F16 would add 12.048 GiB. This
+is an offline interface/resource screen, not a library performance test. It
+directs the next Q8 trial to the fused W8A8 tile rather than an API swap.
+[Arithmetic, sources and limits](GLM53-Q8-DECODE-TRAFFIC.md#why-a-plain-hipblaslt-int8-gemm-is-not-the-original-q8-projection).
+
 ## GLM WMMA subnormal numerical gate prepared — 2026-10-09 UTC
 
 The bounded-WMMA cutoff covers normal inputs but has no established gfx1151

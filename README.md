@@ -96,6 +96,9 @@ IQ2 prefill as the leading consistent kernel costs. The recorded rates stay
 unchanged. A [Q8 packed-traffic and uniform-loop codegen audit](docs/GLM53-Q8-DECODE-TRAFFIC.md)
 maps the decode roles to original weights. These reviews ran no GPU job or
 promoted option.
+The same audit now checks hipBLASLt against the original Q8_0/Q8_1 blockwise
+scale contract: INT8 and gfx1151 support alone do not make a plain GEMM
+equivalent to LIE's fused native-WMMA projection.
 
 The [original-Q8 placement component](docs/GLM53-Q8-PLACEMENT-COMPONENT.md)
 measured 28 tensors in seven leading decode roles on .157 with the same native

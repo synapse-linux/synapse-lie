@@ -126,6 +126,47 @@ read count, not proof of a memory-bandwidth bottleneck.
 [AMD rocWMMA type/tile reference](https://rocm.docs.amd.com/projects/rocWMMA/en/docs-7.14.0/api-reference/data-type-support.html),
 [AMD supported GPU list](https://rocm.docs.amd.com/projects/rocWMMA/en/docs-7.14.0/install/source-build.html).
 
+### Why a plain hipBLASLt INT8 GEMM is not the original Q8 projection
+
+The separate hipBLASLt library has supported gfx1151 on Linux since ROCm
+6.4.2, and its type catalog includes INT8. That is a useful possibility for
+ordinary dense INT8 matrices, but it does not establish an available fast
+solution for this original GGUF format. The selected LIE prefill body already
+uses native `v_wmma_i32_16x16x16_iu8`. For each 32-value K block it computes
+an integer dot, multiplies by **both** the F16 Q8_0 weight scale for that
+output row and the F32 Q8_1 activation scale for that token, and only then
+adds the F32 result to the output. In symbols, its contract is
+`y[t,m] = sum_b (dW[m,b] * dX[t,b]) * dot32(qW[m,b], qX[t,b])`.
+
+A single ordinary INT8 matrix product sums the `dot32` terms before its
+output scale. For block scale products 1 and 2, partial integer dots
+`(1,0)` and `(0,1)` both sum to 1 but require final outputs 1 and 2.
+An output-only epilogue cannot recover which block contributed. hipBLASLt's
+documented 32-element block-scale mode is
+restricted to listed low-bit floating-point input types and UE8M0 scales;
+it is not a documented match for the original INT8 codes with independent
+F16/F32 per-block scales. This is an arithmetic and layout mismatch, not a
+claim that hipBLASLt or gfx1151 lacks INT8 support.
+[AMD hipBLASLt gfx1151 release note](https://rocm.docs.amd.com/en/docs-6.4.2/about/release-notes.html),
+[data types](https://rocm.docs.amd.com/projects/hipBLASLt/en/docs-7.2.4/reference/datatypes.html),
+[matmul and block-scale contract](https://rocm.docs.amd.com/projects/hipBLASLt/en/docs-7.2.4/reference/api-reference.html).
+
+Splitting the K dimension into ordinary 32-value GEMMs would require 128
+partials for the saved `N2048/K4096/M8192` shape and 256 for
+`N2048/K8192/M4096`. Materializing all INT32 partial output matrices would
+write 8 GiB per **single** projection of either shape, versus a 64 or 32 MiB
+final output. Streaming them instead avoids that peak but still requires
+128/256 library operations and a separate scaled accumulation. These are
+hypothetical source counts, not measured device traffic. Unpacking every
+active Q8 tensor to F16 would allocate 12.048 GiB in addition to the still
+mapped GGUF under the current session policy; F32 would allocate 24.096 GiB.
+Either route changes the numerical path and needs independent quality and
+memory-fit evidence. The next credible Q8 prefill experiment should therefore
+screen the **existing fused W8A8** tile/staging choices on the two frequent
+shapes above, then demand a measured whole-prefill gain. The higher-cost
+IQ2 pair, sparse PV and high-context index remain the primary priorities.
+[Reproducible geometry and limits](../config/glm53-q8-library-contract-audit.json).
+
 An offline gfx1151 codegen check resolves an apparent source ambiguity.
 `vendors/hip.h` defines both `RDNA3` and `RDNA3_5` for this target; the
 `RDNA3` branch in `ggml_hip_dp4a` therefore selects `sudot4`. In the

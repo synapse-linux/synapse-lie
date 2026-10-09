@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-10-09 21:33:25 UTC",
+  "scope": "Offline Q8_0/Q8_1 arithmetic comparison with ordinary hipBLASLt INT8 GEMM; no model read or GPU job",
+  "commands": [
+    {
+      "command": "ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=5 paperboy@192.168.5.155 'cat /proc/sys/kernel/random/boot_id'",
+      "exit_code": 255,
+      "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused"
+    },
+    {
+      "command": "python3 inline assertion of saved shape counts, K/32 partial geometry, active Q8 storage, source hashes and two-block scale counterexample",
+      "exit_code": 0,
+      "stdout": "Q8 library contract audit: source hashes, shape counts, scale order and counterexample pass"
+    },
+    {
+      "command": "python3 -m json.tool config/glm53-q8-library-contract-audit.json >/dev/null",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "gpu_run": false,
+  "model_run": false,
+  "hipblaslt_algorithm_probe": false,
+  "performance_result": null,
+  "quality_result": null
+}
