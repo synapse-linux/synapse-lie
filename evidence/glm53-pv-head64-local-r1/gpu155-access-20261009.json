@@ -1,0 +1,28 @@
+{
+  "schema": "synapse-lie.glm53-gpu155-access-check.v1",
+  "at_utc_approx": "2026-10-09 13:32 UTC",
+  "purpose": "Read-only reachability check before the bounded sparse-PV numerical fixture",
+  "attempts": [
+    {
+      "command": ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", "paperboy@192.168.5.155", "hostname"],
+      "exit_code": 255,
+      "stderr": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "command": ["ssh", "-F", "/dev/null", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", "paperboy@192.168.5.155", "hostname"],
+      "exit_code": 255,
+      "stderr": "socket: Operation not permitted; ssh: connect to host 192.168.5.155 port 22: failure",
+      "sandboxed": true
+    },
+    {
+      "command": ["ssh", "-F", "/dev/null", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", "paperboy@192.168.5.155", "hostname"],
+      "exit_code": 255,
+      "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused",
+      "sandbox_escalation_approved": true
+    }
+  ],
+  "remote_stage": false,
+  "gpu_run": false,
+  "lease_or_registry_access": false,
+  "fixture_result": null
+}

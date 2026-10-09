@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM .155 sparse-PV fixture reachability check — 2026-10-09 UTC
+
+The source-complete PV-head64 numerical fixture is frozen locally. A
+read-only SSH check to the owner-assigned `.155` host exits255 because port22
+refuses the connection after bypassing an invalid local SSH config and the
+network sandbox. No remote stage, lease, model or GPU action occurred; the
+fixture remains unrun. The final `.157` grouped gate is also unadmitted
+during the exact Q2 window.
+[All three actual access failures](../evidence/glm53-pv-head64-local-r1/gpu155-access-20261009.json).
+
 ## GLM four-arm final source-import gate prepared — 2026-10-09 UTC
 
 The new [r3 grouped plan](../config/glm53-source-import-final-gate-r3-plan.json)

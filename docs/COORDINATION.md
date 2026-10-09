@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+At approximately13:32 UTC, the read-only reachability check for the
+owner-assigned `.155` functional fixture exited255: after bypassing an
+invalid local SSH config and receiving sandbox network permission, TCP port22
+returned `Connection refused`. No remote stage, lease, registry, GPU or model
+access occurred. [Exact exits](../evidence/glm53-pv-head64-local-r1/gpu155-access-20261009.json).
+
 GLM's r3 grouped source-import gate is prepared locally with five frozen
 executables and eight commands, but it is not staged or admitted on `.157`.
 The source-only PV-head64 build and checks used a masked GPU locally. GLM
