@@ -27,10 +27,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
 - [x] SSD PLE row reads, RAM/SSD forecast selection and per-segment staging
   (G1–G3) are wired in current source. The additional BF16/FP8/NVFP4/EXL3
   table and ModelOpt linear branches are outside this affine4 baseline.
-- [x] Selected PLE gate/convolution inverse-RMS source now follows the
-  retained original PTX's separate F32 mean division and epsilon addition,
-  replacing the native fused mean at four call sites. This is source
-  correspondence only; current GPU values remain unverified.
+- [x] Selected PLE gate/convolution normalization is mapped through both
+  source/PTX and the retained original cubin: PTXAS folds mean division plus
+  epsilon into `FFMA` at all four relevant sites. Native source retains its
+  FMA; current native machine code and GPU values remain unverified.
+- [x] Selected PLE convolution tap accumulation now uses an explicit FP32
+  FMA in ascending tap order, matching the retained original cubin instead
+  of the previous native separate multiply/add. Current CUDA execution and
+  exact outputs remain unverified.
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,

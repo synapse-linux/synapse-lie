@@ -37,10 +37,14 @@ conversion before the sum stores. Arithmetic source order is mapped, while
 current generated instructions, exact output bytes and performance remain
 unaccepted. This does not change the historical artifact or claim a GPU run.
 
-The later [PLE normalization correction](PROGRESS.md#patched-mlx-ple-normalization-order--2026-10-09)
-also replaces the native fused mean in gate and convolution with the original
-PTX's separate FP32 division and epsilon addition. The historical gate/conv
-description below predates that numerical source change.
+The later [PLE normalization disassembly](PROGRESS.md#patched-mlx-ple-normalization-ptx-versus-executed-cubin--2026-10-09)
+shows that original PTX's separate division and epsilon addition are fused
+to `FFMA` in the retained original gate and convolution cubins. The native
+fused mean remains selected after that generated-code check.
+The same cubin also uses dependent `FFMA` instructions for ordered convolution
+tap accumulation. Current native source now contracts each tap explicitly;
+the historical separate-multiply/add wording below is superseded for the
+selected affine4 path.
 
 ## Source changes
 

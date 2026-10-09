@@ -61,20 +61,22 @@ native operations without selecting a different numerical policy:
 | HC normalization and RMS via `hc_reduce.cuh`, PLE gate/convolution | RN FMA of total and the original FP32 dimension reciprocal with epsilon, then `sqrt.approx.ftz.f32` |
 | Attention preparation and QSA pooling | `div.full.f32(total, dims)`, RN addition of epsilon, then `sqrt.approx.ftz.f32` |
 
-The PLE row in that historical extraction describes the native source at its
-checkpoint. A later comparison with the retained original `_ple_gate.ptx`
+The retained Python source and original `_ple_gate.ptx`
 (SHA-256 `023ccee3b483534c8b234894d6b118c9053347c49680e25b2b0b8a574a3d29a6`)
 and `_ple_conv.ptx`
 (SHA-256 `5e1823ee49c63f708eb965681e643494738797ba481a4b7cea2aa19aacd9b817`)
-shows that both original PLE operators divide by 2560 before adding epsilon;
-they do not fuse the mean with epsilon. The current native PLE gate and
-convolution now call `inverse_rms_divide` at all four normalization sites.
-The retained TensorFold v0.6.1 `glue.py` has the same operation order. The
-historical extraction receipt is unchanged; current CUDA compilation and
-numerical acceptance remain open.
+express separate mean division and epsilon addition. A subsequent read-only
+disassembly of the hash-verified original cubins shows that PTXAS folds these
+into `FFMA` with `0.00039062500582076609135` before `MUFU.SQRT` and
+`MUFU.RCP`. The native PLE gate and convolution therefore retain
+`inverse_rms_fma` at all four call sites. A temporary PTX-only source change
+in `7c8efc93` is reversed after checking the executed original instructions.
+The historical extraction receipt remains unchanged, and current native CUDA
+compilation and numerical acceptance remain open.
 
-Both finish with `div.full.f32(1, root)`. HC/RMS launchers still provide their
-existing reciprocal. Preparation
+The source helpers finish with `div.full.f32(1, root)`; PTXAS may lower this to
+the original cubin's reciprocal instruction. HC/RMS launchers still provide
+their existing reciprocal. Preparation
 retains dynamic head width128/256; pooling retains128. Their ordered square
 reductions, BF16 primary/partner boundaries and complete operand producers
 are unchanged. QSA means and final score divisions reuse the shared divide.

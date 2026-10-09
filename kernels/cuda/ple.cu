@@ -103,10 +103,10 @@ template<unsigned D,unsigned S> __global__ void gate(lie_cuda_ple_args a) {
             for(unsigned j=0;j<4;++j) { size_t at=base+s*dims+c*512+t*4+j;k[j]=load_bf(a,LIE_PLE_KEYS,at);h[j]=load_bf(a,LIE_PLE_H,at);invalid|=!isfinite(k[j])||!isfinite(h[j]); }
             kss=__fadd_rn(kss,block_sum(square4(k),scratch));qss=__fadd_rn(qss,block_sum(square4(h),scratch));
         }
-        // Original _ple_gate PTX uses div.full, add, sqrt.approx.ftz and
-        // div.full here, with no contraction of mean and epsilon.
-        float kr=lie_triton_f32::inverse_rms_divide(kss,(float)dims,a.epsilon);
-        float qr=lie_triton_f32::inverse_rms_divide(qss,(float)dims,a.epsilon);
+        // The captured compiler fuses (sum / D + epsilon) into FFMA with
+        // the rounded reciprocal of constant D. Preserve that boundary.
+        float kr=lie_triton_f32::inverse_rms_fma(kss,__fdiv_rn(1.f,(float)dims),a.epsilon);
+        float qr=lie_triton_f32::inverse_rms_fma(qss,__fdiv_rn(1.f,(float)dims),a.epsilon);
         invalid|=!isfinite(kss)||!isfinite(qss)||!isfinite(kr)||!isfinite(qr);
         float dot=0;
         for(unsigned c=0;c<dims/512;++c) {
@@ -152,18 +152,20 @@ template<unsigned D,unsigned S,unsigned TAPS,unsigned DIL> __global__ void conv(
         unsigned at=row+tap*dil;float inv=0;
         if(at>=nt) {
             float pss=load_f(a,LIE_PLE_PSS,(size_t)(at-nt)*streams+stream_index);
-            inv=lie_triton_f32::inverse_rms_divide(pss,(float)dims,a.epsilon);
+            inv=lie_triton_f32::inverse_rms_fma(pss,__fdiv_rn(1.f,(float)dims),a.epsilon);
         }
 #pragma unroll
         for(unsigned j=0;j<4;++j) {
             unsigned e=base+j;float x=at<nt?load_bf(a,LIE_PLE_TAIL,(size_t)at*wide+e):
                 bf(__fmul_rn(__fmul_rn(load_bf(a,LIE_PLE_GATED,(size_t)(at-nt)*wide+e),inv),n[j]));
             float w=load_bf(a,LIE_PLE_CW,(size_t)e*taps+tap);
-            invalid|=!isfinite(x)||!isfinite(w);acc[j]=__fadd_rn(acc[j],__fmul_rn(w,x));
+            // The retained original SM121 cubin contracts each ordered tap
+            // product/accumulation into FFMA, including the first zero seed.
+            invalid|=!isfinite(x)||!isfinite(w);acc[j]=__fmaf_rn(w,x,acc[j]);
         }
     }
     float pss=load_f(a,LIE_PLE_PSS,(size_t)row*streams+stream_index);
-    float own_inv=lie_triton_f32::inverse_rms_divide(pss,(float)dims,a.epsilon);
+    float own_inv=lie_triton_f32::inverse_rms_fma(pss,__fdiv_rn(1.f,(float)dims),a.epsilon);
 #pragma unroll
     for(unsigned j=0;j<4;++j) {
         unsigned e=base+j;float cv=bf(acc[j]),act=bf(div_full(cv,__fadd_rn(1.f,exp_approx(-cv))));

@@ -1,0 +1,49 @@
+{
+  "schema": "synapse-lie.ple-normalization-readonly.v1",
+  "date": "2026-10-09",
+  "host": "192.168.5.158",
+  "scope": "Read-only disassembly of two existing original TensorFold cubins; no GPU context, build, model I/O or lease was requested",
+  "source": {
+    "historical_original_capture_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+    "current_selected_tensorfold_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "shared_glue_source_sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+    "gate_ptx_sha256": "023ccee3b483534c8b234894d6b118c9053347c49680e25b2b0b8a574a3d29a6",
+    "conv_ptx_sha256": "5e1823ee49c63f708eb965681e643494738797ba481a4b7cea2aa19aacd9b817",
+    "gate_cubin_sha256_remote": "5e8ebfcb052c8e13f84830821b7a9f746264450f064297ebfee708976a1f4297",
+    "conv_cubin_sha256_remote": "66cf73fcfaa52f0091b38168d38a140bc9f84bd7b3068d95ea733c76159df547"
+  },
+  "observed_instructions": {
+    "gate": [
+      "/*1400*/ FFMA R2, R2, 0.00039062500582076609135, R23",
+      "/*1410*/ MUFU.SQRT R8, R2",
+      "/*14d0*/ MUFU.SQRT R9, R3",
+      "/*3ab0*/ FFMA R5, R5, 0.00039062500582076609135, R34",
+      "/*3ae0*/ MUFU.SQRT R9, R5"
+    ],
+    "conv": [
+      "/*03a0*/ FFMA R0, R0, 0.00039062500582076609135, R9",
+      "/*03b0*/ MUFU.SQRT R9, R0",
+      "/*0400*/ MUFU.RCP R9, R9",
+      "/*1460*/ FFMA R3, R3, R36, RZ",
+      "/*14d0*/ FFMA R9, R9, R36, R3.reuse",
+      "/*15d0*/ FFMA R3, R22, R10, R3",
+      "/*1680*/ FFMA R3, R24, R29, R3",
+      "/*1cd0*/ FFMA R0, R8, 0.00039062500582076609135, R11",
+      "/*1ce0*/ MUFU.SQRT R10, R0"
+    ]
+  },
+  "command_exits": [
+    {"operation": "local llvm-objdump on gate cubin", "exit_code": 1, "result": "No nvptx disassembler for ELF cubin"},
+    {"operation": "SSH with system configuration", "exit_code": 255, "result": "Bad owner or permissions on system SSH proxy configuration"},
+    {"operation": "SSH with /dev/null configuration inside network sandbox", "exit_code": 255, "result": "socket: Operation not permitted"},
+    {"operation": "SSH tool lookup with /dev/null configuration", "exit_code": 1, "result": "CUDA tools absent from remote PATH"},
+    {"operation": "SSH absolute CUDA tool stat", "exit_code": 0},
+    {"operation": "SSH nvdisasm gate instruction filter", "exit_code": 0},
+    {"operation": "SSH nvdisasm conv instruction filter", "exit_code": 0},
+    {"operation": "SSH nvdisasm conv bounded tap interval", "exit_code": 0},
+    {"operation": "SSH sha256sum of original gate and conv cubins", "exit_code": 0},
+    {"operation": "local git restore of the premature source change", "exit_code": 128, "result": "Git worktree index lock was read-only under the sandbox"},
+    {"operation": "escalated git restore of the two CUDA files", "exit_code": 0}
+  ],
+  "conclusion": "Original source/PTX division plus epsilon is folded by PTXAS into FFMA in these selected cubins. Native inverse_rms_fma source is retained. Original convolution tap accumulation also uses dependent FFMA instructions, motivating an explicit native __fmaf_rn per tap. Current native machine code, values and performance are not qualified."
+}

@@ -1,19 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
-## Patched MLX PLE normalization order — 2026-10-09
+## Patched MLX PLE normalization: PTX versus executed cubin — 2026-10-09
 
-The retained TensorFold `_ple_gate.ptx` and `_ple_conv.ptx` show separate
-`div.full.f32(total, 2560)`, F32 epsilon addition, `sqrt.approx.ftz.f32`,
-then `div.full.f32(1, root)` for the selected PLE normalization. The native
-gate and convolution had instead used an FMA with a rounded reciprocal of
-2560. All four PLE inverse-RMS call sites now use the existing shared
-`inverse_rms_divide` sequence, matching the original source and retained PTX
-operation boundaries. HC normalization still has its own fused path.
+The Python source and retained TensorFold `_ple_gate.ptx`/`_ple_conv.ptx`
+express a separate FP32 mean division and epsilon addition. A bounded,
+read-only disassembly of those exact original cubins on dedicated `.158`
+shows that PTXAS folds the selected normalization into `FFMA` with the rounded
+`1/2560` literal, followed by `MUFU.SQRT` and `MUFU.RCP` in both operators.
+The existing native `inverse_rms_fma` choice therefore matches the executed
+original instruction order more closely than a forced separate division.
+The four-call-site source-only change in `7c8efc93` is reverted in the next
+checkpoint; the discrepancy between source/PTX and cubin remains explicit.
 
-This is a source-level numerical correction, not a compiled or measured
-result. Current CUDA build, PLE intermediates, complete model output and
-matched performance remain in the postponed grouped campaign.
+The same original `_ple_conv` cubin also executes the four ordered tap
+products as dependent `FFMA` instructions. Native convolution had forced
+separate FP32 multiply and addition; it now uses explicit `__fmaf_rn` for each
+tap, including the zero-seeded first tap. The BF16 candidate boundaries and
+tap order are unchanged. This is the concrete numerical CUDA source change
+supported by the cubin inspection.
+
+This disassembly did not compile or run the current native source. Exact
+original/native values, complete model output and matched performance remain
+in the postponed grouped campaign. [Read-only receipt](../evidence/ple-normalization-disassembly-2026-10-09/receipt.json).
 
 ## Patched MLX affine4 PLE embedding reuse — 2026-10-09
 
