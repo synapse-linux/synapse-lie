@@ -1,0 +1,22 @@
+{
+  "schema": "synapse-lie.glm53-index-tiled-refinement-validation.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Local offline audit during the declared .157 Core-19 R6 window; no remote operation, GPU test, model read or new performance measurement.",
+  "audit": "config/glm53-index-tiled-refinement-audit.json",
+  "checks": [
+    {
+      "command": "python3 inline source-SHA256/stage-attribution/counterfactual/top-k witness verifier",
+      "exit_code": 0,
+      "result": "Six source hashes, six original-model stage durations, both exact arithmetic ceilings and both top-2/top-512 counterexamples matched."
+    },
+    {
+      "command": "python3 -m json.tool config/glm53-index-tiled-refinement-audit.json >/dev/null",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "qualification_limit": "The ceiling removes measured stage time with zero replacement work; it is neither a predicted speedup nor a 128K/256K GPU result. The two-pass construction is a source-level requirement, not implemented or numerically qualified."
+}

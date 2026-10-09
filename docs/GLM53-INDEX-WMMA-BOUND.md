@@ -375,6 +375,31 @@ F32 rank, causal and tie behavior checked before any performance claim.
 [Source hashes and exact grid arithmetic](../config/glm53-index-wmma-grid-depth-audit.json),
 [offline validation](../evidence/glm53-index-wmma-grid-depth-audit-r1.json).
 
+The saved same-binary 16K prefill took 63.044243293 s. Its WMMA score stage
+took 0.322103732 s and the complete index family 2.698000470 s. Removing
+either stage with **zero replacement cost** would raise that one run's
+throughput by at most 0.514% or 4.471%, respectively. This arithmetic gives
+no long-context bound: cumulative valid score cells grow 65.01x from 16K to
+128K while sparse query rows grow 9x. It does show that the scorer tile alone
+cannot close the observed 16K whole-model gap.
+
+Kyojin's tile-local top-k is exact for the *approximate* scores when each tile
+retains at least 512 candidates under one total order. Applying that discard
+before LIE's exact F32 refinement is unsafe. For a small top-2 example, one
+tile's approximate scores `[10, 9, 8]` retain IDs 0 and 1, whereas exact
+scores `[8, 7, 10]` select IDs 2 and 0. Every error is at most `E=2`; the
+analogous `rank2-2E` cutoff is 5, so discarded ID 2 must be refined. A bounded
+matrix design needs either the original full approximate matrix or a second
+tile pass: first merge approximate tile top-512 to find global rank 512, then
+regenerate each tile and exact-rescore every candidate at or above the
+downward-rounded bound before merging exact top-512. It must preserve LIE's
+lower-index tie order, non-finite/full-exact fallback and public selector's
+destructive score marking. The second scorer pass and tile merges cost time;
+smaller backing alone is not a speedup claim. The gfx1151 WMMA error envelope
+also remains unproved.
+[Timing arithmetic, counterexample and two-pass obligations](../config/glm53-index-tiled-refinement-audit.json),
+[offline validation](../evidence/glm53-index-tiled-refinement-audit-r1.json).
+
 The last 2K chunk reaches 0.073 s of WMMA scoring and 0.373 s of exact
 refinement, compared with 0.020 s and 0.208 s in the first sparse chunk.
 Sparse PV remains near 1.15 s per chunk in this one trace. Refinement sums

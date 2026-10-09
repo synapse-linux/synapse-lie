@@ -1117,6 +1117,17 @@ long-context stage rates and memory fit remain unmeasured. No .157 job was
 started during the Core-19 R6 window.
 [Source counts and limits](GLM53-INDEX-WMMA-BOUND.md).
 
+GLM tiled-score exactness screened offline — 2026-10-09 UTC.
+The saved same-binary 16K trace limits a hypothetical zero-cost scorer removal
+to +0.514% prefill throughput, or +4.471% for removing the whole index family.
+A three-score top-2 counterexample proves that discarding tile-local
+approximate losers before LIE's exact refinement changes selected IDs even
+when all approximation errors satisfy the assumed bound. A safe bounded
+score backing needs an approximate rank pass and a second tile-scoring/exact
+candidate pass, plus the current non-finite and tie behavior; its performance
+is unmeasured. No .157 job was started for this analysis.
+[Proof and source contract](GLM53-INDEX-WMMA-BOUND.md).
+
 Flash index exact-refinement geometry —2026-10-09 UTC.
 An eight-wave-per-score CTA candidate preserves every F32 score against the
 retained one-wave refinement kernel. Five paired .155 measurements at the

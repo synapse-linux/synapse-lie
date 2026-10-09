@@ -174,6 +174,14 @@ backing (16 MiB by default). LIE's capacity-based F32 backing is 512 MiB at
 backing policy requires all four stages to agree on tile-local strides and
 global exact order. [Grid and backing audit](GLM53-INDEX-WMMA-BOUND.md).
 
+In the saved 16K run, eliminating the entire LIE index family with no
+replacement work would change prefill throughput by only 4.471%; eliminating
+the scorer alone yields 0.514%. Kyojin's approximate tile-local top-k cannot
+be copied before LIE's exact refinement: a candidate outside its tile's
+approximate top-512 can still enter the exact top-512. A lossless bounded
+matrix path needs a second score pass or retained scores, plus the existing
+non-finite and tie rules. [Counterexample and timing bound](GLM53-INDEX-WMMA-BOUND.md).
+
 ### Executed-work geometry, not measured DRAM bandwidth
 
 The saved 16K trace has **2,464 sparse-PV calls**: 11 DSA layers x seven

@@ -1,0 +1,54 @@
+{
+  "schema": "synapse-lie.glm53-index-tiled-refinement-audit.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline same-binary 16K timing bound and source-level proof obligation for a bounded long-context score matrix. No GPU result or implementation is claimed.",
+  "sources_sha256": {
+    "src/models/glm53/index_scores_wmma.hip.inc": "de07f02c20594e3382f71cf823e519548bd04ba173c3001fe1d4dfff940bac38",
+    "src/models/glm53/index_select_batch.hip.inc": "7ce00b66d5fd3d92f0dd1465ad760eee69a6ac19fc177a06fc93fc8b352791ed",
+    "src/models/glm53/dsa_batch.hip.inc": "500bbb5d41cf4330f377f345f8fa054a2f0198e83acf591c226541fbb22723d4",
+    ".deps/kyojin-review-9b43d671640f/exllamav3/modules/mla_attn.py": "fa1cf02ac834ab4fb77d8b6d8e67ea08f822fee19a48628925069fb3f441e44d",
+    ".deps/kyojin-review-9b43d671640f/exllamav3/modules/attention_fn/dsa_triton.py": "08cd276eb0cda9d4dff1cb65cadcd7284f77f06f53f7f59581ca754c6c15570d",
+    "config/glm53-index-wmma-bound-model16k-r2-attribution.json": "a1fd220cc2b933a189d2a8805508e595b241de00eb99aa1a83a8c9a9d153c8cb"
+  },
+  "saved_original_model_16k_same_binary": {
+    "host": ".155",
+    "prefill_ns": 63044243293,
+    "wmma_score_ns": 322103732,
+    "index_family_ns": 2698000470,
+    "index_family_components_ns": {
+      "exact_refinement": 2156600865,
+      "wmma_score": 322103732,
+      "parallel_selection_preview_and_final": 131249939,
+      "f32_query_pack": 35892742,
+      "key_maximum": 32975305,
+      "bounded_threshold": 19177887
+    },
+    "remove_scorer_alone_tps_ceiling_pct": 0.513541,
+    "remove_entire_index_family_tps_ceiling_pct": 4.470867,
+    "interpretation": "Counterfactual arithmetic: divide unchanged prefill_ns by prefill_ns minus the observed component time. This assumes a component could disappear with zero replacement cost and no scheduling change, which no real implementation establishes. The single 16K run is not a long-context or .157 performance bound."
+  },
+  "counterexample_to_naive_tiled_approximate_topk_then_refine": {
+    "k": 2,
+    "same_tile_pool_ids": [0, 1, 2],
+    "approximate_f32_scores": [10, 9, 8],
+    "exact_f32_scores": [8, 7, 10],
+    "absolute_error_bound_E": 2,
+    "approximate_topk_ids": [0, 1],
+    "exact_topk_ids": [2, 0],
+    "rank_k_approximate": 9,
+    "current_bound_cutoff_rank_minus_2E": 5,
+    "lost_candidate_id": 2,
+    "lesson": "Per-tile approximate top-k preserves the global approximate top-k, but it cannot discard other tile entries before LIE's exact refinement. Candidate 2 is outside the local approximate top-k yet above the current conservative cutoff and enters the exact top-k. The same construction extends to k=512 by placing 513 candidates in one tile."
+  },
+  "lossless_two_pass_shape_if_error_bound_holds": [
+    "Pass A: produce F32 approximate scores tile by tile; retain each tile's top 512 under LIE's score/ascending-index total order, merge to the global approximate rank-512 score, and compute the existing query/key-dependent error bound.",
+    "Pass B: regenerate every causally valid approximate score tile; exact-rescore every entry at or above rank512-2E, including approximate winners, and merge exact per-tile top 512 under the same total order.",
+    "If any visible score is non-finite or the F16 query split is unsupported, use the current full exact fallback. Preserve +0/-0 normalization, lower-index ties, expanded pool4 IDs, tail IDs, and the destructive score-marking contract where the public selector exposes it."
+  ],
+  "qualification_limits": [
+    "The gfx1151 WMMA error envelope has not been independently proved; the two-pass construction inherits that unresolved numerical gate.",
+    "A second approximate pass can double scorer work and add tile selection/merge launches; no speedup follows from smaller score backing alone.",
+    "Kyojin's F16 scores and mixed-bpw weights do not establish equivalence with the original GGUF F32 selection path."
+  ],
+  "next_gate": "First collect separate scorer, preview, exact-refinement, final-selector and bound-passing candidate counts at an admitted canonical 128K/256K original-model point. If score-matrix memory or repeated full-score scans dominate, prototype the two-pass tile pipeline behind an opt-in path with exact F32 whole-output and selected-ID comparisons; keep the existing public selector contract."
+}
