@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt mapped n-gram table binding — 2026-10-09
+
+The ModelOpt PLE catalogue now binds to the shared C17 mapped table reader
+with checked shard components and borrowed n-gram geometry. This removes the
+MLX-only metadata assumption in the row reader. Cold-load map/prefetch and
+reactive sparse row staging still need to consume the binding. Strict local
+syntax passed; GPU and numerical qualification remain deferred.
+
 ## ModelOpt serial State GDN and dense attention — 2026-10-09
 
 The C17 binder now derives one decode GDN descriptor directly from the

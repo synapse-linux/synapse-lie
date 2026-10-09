@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt mapped n-gram table binding — 2026-10-09
+
+The ModelOpt PLE catalogue can now bind its exact checkpoint shard names,
+physical components and borrowed n-gram geometry to the shared C17 mapped
+HostTable reader. The binding preserves affine4/BF16/FP8/NVFP4 row formats,
+per-shard order and optional table scale indices. It owns only metadata and
+affine shard views; ModelOpt retains ownership of the catalogue and n-gram
+plan. The existing mapped reader performs the original component mapping,
+page-range construction and selected-row conversion after the shipped hash
+constants pass `check` or `check_views`.
+
+The ModelOpt cold owner and reactive row pipeline do not yet create or consume
+this binding; mapped table startup and sparse row staging remain an outer
+integration task. Strict local C17 syntax passes. No CUDA compilation,
+original-weight output or performance measurement is claimed.
+
 ## ModelOpt serial State GDN and dense attention — 2026-10-09
 
 The serial decode GDN binder now selects the original State's per-linear

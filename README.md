@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+ModelOpt n-gram shard metadata now binds to the shared C17 mapped HostTable
+reader for affine4, BF16, FP8 and NVFP4 tables. The binding does not yet wire
+the ModelOpt cold-load hooks or stage rows for inference.
+[Parity scope](docs/ALGORITHM-PARITY.md#modelopt-mapped-n-gram-table-binding--2026-10-09).
+
 The ModelOpt serial decode GDN now binds directly to the original State's
 recurrent banks, convolution history and per-linear scratch. ModelOpt dense
 attention also accepts the original absent QSA score buffer and short-cache

@@ -7,6 +7,7 @@
  * notices are retained in third_party/tensorfold-v061-path. C17 mapping,
  * admission and checked lifetime contracts are LIE-owned. */
 #include "lie/qwen_ple_weights.h"
+#include "lie/qwen_modelopt_text_weights.h"
 #include "lie/qwen_weight_sources.h"
 #include "lie/qwen_ple_host.h"
 #include "lie/row_read.h"
@@ -20,10 +21,11 @@
 #include <unistd.h>
 _Static_assert(sizeof(float)==4 && FLT_RADIX==2 && FLT_MANT_DIG==24,"IEEE binary32 required");
 struct lie_qwen_ple_weights {
-    const lie_weight_index *index;lie_qwen_ngram *ngram;
+    const lie_weight_index *index;const lie_qwen_ngram *ngram;
+    lie_qwen_ngram *owned_ngram;
     lie_affine4 *matrix[2],*table[4096];uint64_t ends[4096];
     size_t constant[3],parameter[4],table_scale,table_scale_2,bf16_table[4096],block_table[4096];
-    uint32_t wide,taps,shards,head_dim,checked,table_bits;
+    uint32_t wide,taps,shards,head_dim,checked,table_bits,table_only;
     lie_qwen_ple_table_kind table_kind;
     lie_qwen_ple_weight_layout layout;
 };
@@ -34,7 +36,7 @@ static unsigned scalar_bytes(lie_weight_dtype dtype) {
 }
 void lie_qwen_ple_weights_close(lie_qwen_ple_weights **p) {
     if(p && *p) { for(unsigned i=0;i<2;++i)lie_affine4_close(&(*p)->matrix[i]);for(unsigned i=0;i<(*p)->shards;++i)lie_affine4_close(&(*p)->table[i]);
-        lie_qwen_ngram_destroy(&(*p)->ngram);free(*p);*p=NULL; }
+        lie_qwen_ngram_destroy(&(*p)->owned_ngram);free(*p);*p=NULL; }
 }
 lie_status lie_qwen_ple_weights_open(const lie_weight_index *idx,const lie_qwen_mlx_config *c,uint32_t ordinal,lie_qwen_ple_weights **out,lie_error *e) {
     if(!idx || !c || !out || *out || !c->hidden || c->hidden>65536 || c->hidden%512 || !c->hc_streams || c->hc_streams>8 ||
@@ -43,7 +45,8 @@ lie_status lie_qwen_ple_weights_open(const lie_weight_index *idx,const lie_qwen_
        c->ple_layers[ordinal]>=c->layers || c->ple_layers[ordinal]>=LIE_QWEN_MLX_LAYERS) return fail(e,LIE_INVALID,"Invalid PLE configuration or handle");
     lie_qwen_ple_weights *w=calloc(1,sizeof(*w));if(!w)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate PLE weight binding");
     w->index=idx;w->wide=c->hidden*c->hc_streams;w->taps=c->ple_kernel;w->shards=c->ngram_shards;
-    lie_status s=lie_qwen_ngram_create(c,ordinal,&w->ngram,e);if(s!=LIE_OK)goto error;
+    lie_status s=lie_qwen_ngram_create(c,ordinal,&w->owned_ngram,e);if(s!=LIE_OK)goto error;
+    w->ngram=w->owned_ngram;
     lie_qwen_ngram_info ni;lie_qwen_ngram_get_info(w->ngram,&ni,e);w->head_dim=ni.head_dim;w->layout.table_rows=ni.rows;
     lie_qwen_weight_names key_names=lie_qwen_weight_names_select(idx);
     const char *names[]={"key_proj","value_proj"};char stem[160],name[240];snprintf(stem,sizeof(stem),"%slayers.%u.ple",key_names.model,c->ple_layers[ordinal]);
@@ -136,6 +139,126 @@ lie_status lie_qwen_ple_weights_open(const lie_weight_index *idx,const lie_qwen_
     w->layout.payload_bytes+=w->layout.key_raw.bytes+w->layout.value_raw.bytes;*out=w;return LIE_OK;
 error:lie_qwen_ple_weights_close(&w);return s;
 }
+/* ModelOpt catalogue carries the checkpoint shard spelling and format. Reuse
+ * the original mapped HostTable row engine without rebuilding an MLX projection
+ * binding or transferring any table payload into the model's GPU owner. */
+static lie_status modelopt_component_index(const lie_weight_index *idx,
+    const lie_weight_component *component,size_t *out,lie_error *e) {
+    if(!component || !component->info || !component->info->name || !out)
+        return fail(e,LIE_INVALID,"Missing ModelOpt table component");
+    size_t at=lie_weight_index_find(idx,component->info->name);
+    const lie_weight_info *info=lie_weight_index_at(idx,at);
+    lie_weight_source source;
+    lie_status s=lie_weight_index_source(idx,at,&source,e);
+    if(s!=LIE_OK)return s;
+    if(info!=component->info || source.file!=component->tensor.file ||
+       source.offset!=component->tensor.offset || source.bytes!=component->tensor.bytes)
+        return fail(e,LIE_INVALID,"ModelOpt table component differs from catalogue");
+    *out=at;return LIE_OK;
+}
+lie_status lie_qwen_ple_weights_open_modelopt(const lie_weight_index *idx,
+    const lie_qwen_modelopt_ple_view *view,lie_qwen_ple_weights **out,lie_error *e) {
+    if(!idx || !view || !view->ngram || !out || *out || !view->shards ||
+       view->shards>4096 || !view->table || !view->rows ||
+       view->kind>LIE_QWEN_PLE_NVFP4)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt mapped table binding");
+    lie_qwen_ngram_info ni;
+    lie_status s=lie_qwen_ngram_get_info(view->ngram,&ni,e);
+    if(s!=LIE_OK)return s;
+    if(ni.rows!=view->rows || !ni.head_dim || ni.head_dim%32)
+        return fail(e,LIE_INVALID,"ModelOpt table differs from n-gram geometry");
+    lie_qwen_ple_weights *w=calloc(1,sizeof(*w));
+    if(!w)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt table binding");
+    w->index=idx;w->ngram=view->ngram;w->shards=view->shards;w->table_only=1;
+    w->head_dim=ni.head_dim;w->table_kind=(lie_qwen_ple_table_kind)view->kind;
+    w->table_bits=view->kind==LIE_QWEN_PLE_AFFINE4?4:16;
+    w->layout.table_rows=view->rows;
+    w->table_scale=w->table_scale_2=SIZE_MAX;
+    if(view->table_scale.info) {
+        s=modelopt_component_index(idx,&view->table_scale,&w->table_scale,e);
+        if(s!=LIE_OK)goto error;
+    }
+    if(view->table_scale_2.info) {
+        s=modelopt_component_index(idx,&view->table_scale_2,&w->table_scale_2,e);
+        if(s!=LIE_OK)goto error;
+    }
+    for(uint32_t k=0;k<3;++k) {
+        s=modelopt_component_index(idx,&view->constant[k],w->constant+k,e);
+        if(s!=LIE_OK)goto error;
+    }
+    uint64_t rows=0;
+    for(uint32_t i=0;i<w->shards;++i) {
+        const lie_weight_component *part=view->table+i;
+        size_t at;
+        s=modelopt_component_index(idx,part,&at,e);if(s!=LIE_OK)goto error;
+        if(part->info->rank!=2 || !part->info->shape[0] ||
+           part->info->shape[0]>UINT32_MAX ||
+           rows>UINT64_MAX-part->info->shape[0]) {
+            s=fail(e,LIE_INVALID,"Invalid ModelOpt table shard rows");goto error;
+        }
+        rows+=part->info->shape[0];w->ends[i]=rows;
+        if(w->table_kind==LIE_QWEN_PLE_AFFINE4) {
+            if(!view->scale || !view->bias) {
+                s=fail(e,LIE_INVALID,"Missing ModelOpt affine table planes");goto error;
+            }
+            const char *name=part->info->name;
+            size_t length=strlen(name);
+            if(length<7 || strcmp(name+length-7,".weight")) {
+                s=fail(e,LIE_INVALID,"Invalid ModelOpt affine table name");goto error;
+            }
+            char stem[LIE_WEIGHT_NAME_LIMIT+1];
+            if(length-7>=sizeof(stem)) {s=fail(e,LIE_INVALID,"ModelOpt table name is too long");goto error;}
+            memcpy(stem,name,length-7);stem[length-7]=0;
+            s=lie_weight_index_affine4(idx,stem,&w->table[i],e);if(s!=LIE_OK)goto error;
+            if(lie_affine4_rows(w->table[i])!=part->info->shape[0] ||
+               lie_affine4_columns(w->table[i])!=w->head_dim) {
+                s=fail(e,LIE_INVALID,"ModelOpt affine table geometry differs");goto error;
+            }
+            lie_weight_source planes[3];
+            s=lie_affine4_sources(w->table[i],planes,e);if(s!=LIE_OK)goto error;
+            const lie_weight_component *catalogue[3]={part,view->scale+i,view->bias+i};
+            for(uint32_t k=0;k<3;++k) {
+                size_t plane;
+                s=modelopt_component_index(idx,catalogue[k],&plane,e);if(s!=LIE_OK)goto error;
+                if(planes[k].file!=catalogue[k]->tensor.file ||
+                   planes[k].offset!=catalogue[k]->tensor.offset ||
+                   planes[k].bytes!=catalogue[k]->tensor.bytes) {
+                    s=fail(e,LIE_INVALID,"ModelOpt affine plane differs from catalogue");goto error;
+                }
+            }
+        } else {
+            w->bf16_table[i]=at;
+            lie_weight_dtype dtype=w->table_kind==LIE_QWEN_PLE_BF16?LIE_WEIGHT_BF16:
+                w->table_kind==LIE_QWEN_PLE_FP8?LIE_WEIGHT_F8_E4M3:LIE_WEIGHT_U8;
+            uint32_t width=w->table_kind==LIE_QWEN_PLE_NVFP4?w->head_dim/2:w->head_dim;
+            if(part->info->dtype!=dtype || part->info->shape[1]!=width) {
+                s=fail(e,LIE_INVALID,"ModelOpt table format differs from catalogue");goto error;
+            }
+            if(w->table_kind==LIE_QWEN_PLE_NVFP4) {
+                if(!view->scale) {s=fail(e,LIE_INVALID,"Missing ModelOpt NVFP4 block scale");goto error;}
+                s=modelopt_component_index(idx,view->scale+i,w->block_table+i,e);
+                if(s!=LIE_OK)goto error;
+                const lie_weight_info *scale=view->scale[i].info;
+                if(scale->dtype!=LIE_WEIGHT_F8_E4M3 || scale->rank!=2 ||
+                   scale->shape[0]!=part->info->shape[0] ||
+                   scale->shape[1]!=w->head_dim/16 ||
+                   view->scale[i].tensor.file!=part->tensor.file) {
+                    s=fail(e,LIE_INVALID,"ModelOpt NVFP4 block scales differ");goto error;
+                }
+            }
+        }
+    }
+    if(rows!=view->rows) {s=fail(e,LIE_INVALID,"ModelOpt table row count differs");goto error;}
+    uint64_t width=w->table_kind==LIE_QWEN_PLE_AFFINE4?
+        (uint64_t)w->head_dim/2+w->head_dim/8:
+        w->table_kind==LIE_QWEN_PLE_BF16?(uint64_t)w->head_dim*2:
+        w->table_kind==LIE_QWEN_PLE_FP8?w->head_dim:
+        (uint64_t)w->head_dim/2+w->head_dim/16;
+    if(width>UINT64_MAX/rows) {s=fail(e,LIE_RESOURCE_LIMIT,"ModelOpt table bytes overflow");goto error;}
+    w->layout.table_bytes=rows*width;
+    *out=w;return LIE_OK;
+error:lie_qwen_ple_weights_close(&w);return s;
+}
 const lie_qwen_ngram *lie_qwen_ple_weights_ngram(const lie_qwen_ple_weights *w) { return w?w->ngram:NULL; }
 uint32_t lie_qwen_ple_weights_table_bits(const lie_qwen_ple_weights *w) {return w?w->table_bits:0;}
 lie_qwen_ple_table_kind lie_qwen_ple_weights_table_kind(const lie_qwen_ple_weights *w) {return w?w->table_kind:LIE_QWEN_PLE_AFFINE4;}
@@ -143,6 +266,7 @@ uint32_t lie_qwen_ple_weights_checked(const lie_qwen_ple_weights *w) {return w?w
 void lie_qwen_ple_weights_uncheck(lie_qwen_ple_weights *w) {if(w)w->checked=0;}
 lie_status lie_qwen_ple_weights_sources(const lie_qwen_ple_weights *w,lie_qwen_ple_sources *out,lie_error *e) {
     if(!w || !out)return fail(e,LIE_INVALID,"Invalid PLE source view request");
+    if(w->table_only)return fail(e,LIE_UNSUPPORTED,"ModelOpt binding supplies table rows only");
     lie_qwen_ple_sources v={.key=w->matrix[0],.value=w->matrix[1]};
     for(unsigned i=0;i<4;++i) {
         lie_status s=lie_weight_index_component(w->index,w->parameter[i],v.parameter+i,e);if(s!=LIE_OK)return s;
@@ -171,7 +295,8 @@ static lie_status read_scale_index(const lie_qwen_ple_weights *w,size_t index,fl
         unsigned exponent=(unsigned)(bits>>10)&31,mantissa=(unsigned)bits&1023;
         if(exponent==31)return fail(e,LIE_INVALID,"Nonfinite PLE table scale");
         v=exponent?ldexpf((float)(1024+mantissa),(int)exponent-25):ldexpf((float)mantissa,-24);
-        if(bits&32768)v=-v;break;
+        if(bits&32768)v=-v;
+        break;
     }
     case LIE_WEIGHT_F8_E4M3:v=e4m3_value((uint8_t)bits);break;
     case LIE_WEIGHT_F64: {double value;_Static_assert(sizeof(double)==8 && DBL_MANT_DIG==53,"IEEE binary64 required");memcpy(&value,&bits,8);v=(float)value;break;}
@@ -212,6 +337,7 @@ lie_status lie_qwen_ple_weights_check(lie_qwen_ple_weights *w,lie_error *e) {
 }
 lie_status lie_qwen_ple_weights_matrix(const lie_qwen_ple_weights *w,unsigned value,void *out,size_t bytes,lie_error *e) {
     if (!w || value>1)return fail(e,LIE_INVALID,"Invalid PLE projection selection");
+    if(w->table_only)return fail(e,LIE_UNSUPPORTED,"ModelOpt binding supplies table rows only");
     return lie_affine4_read_rows(w->matrix[value],0,lie_affine4_rows(w->matrix[value]),out,bytes,e);
 }
 lie_status lie_qwen_ple_weights_check_views(lie_qwen_ple_weights *w,const lie_qwen_ple_constant_views *views,lie_error *e) {
@@ -236,6 +362,7 @@ lie_status lie_qwen_ple_weights_check_views(lie_qwen_ple_weights *w,const lie_qw
     w->checked=1;return LIE_OK;
 }
 lie_status lie_qwen_ple_weights_parameters(const lie_qwen_ple_weights *w,lie_qwen_norm_mode mode,void *out,size_t bytes,lie_error *e) {
+    if(w && w->table_only)return fail(e,LIE_UNSUPPORTED,"ModelOpt binding supplies table rows only");
     if(!w || !out || (mode!=LIE_QWEN_NORM_SCALE && mode!=LIE_QWEN_NORM_DELTA) || w->layout.parameter_bytes>UINTPTR_MAX-(uintptr_t)out)return fail(e,LIE_INVALID,"Invalid PLE parameter destination or convention");
     if(bytes<w->layout.parameter_bytes)return fail(e,LIE_BUFFER_SMALL,"PLE parameter destination is too small");
     unsigned char raw[4096];

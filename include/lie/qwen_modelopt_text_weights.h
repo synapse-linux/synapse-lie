@@ -53,6 +53,12 @@ const lie_weight_index *lie_qwen_modelopt_text_weights_index(const lie_qwen_mode
 const lie_qwen_modelopt_global_view *lie_qwen_modelopt_text_weights_global(const lie_qwen_modelopt_text_weights *);
 const lie_qwen_modelopt_layer_view *lie_qwen_modelopt_text_weights_layer(const lie_qwen_modelopt_text_weights *,uint32_t);
 const lie_qwen_modelopt_ple_view *lie_qwen_modelopt_text_weights_ple(const lie_qwen_modelopt_text_weights *,uint32_t);
+/* Bind a verified ModelOpt shard catalogue to the shared C17 mapped HostTable
+ * reader. Borrows catalogue/ngram/index through close; owns only row metadata
+ * and affine shard views. Call lie_qwen_ple_weights_check or check_views before
+ * gather. This performs no table payload read, mmap or GPU work. */
+lie_status lie_qwen_ple_weights_open_modelopt(const lie_weight_index *,
+    const lie_qwen_modelopt_ple_view *,lie_qwen_ple_weights **,lie_error *);
 #ifdef __cplusplus
 }
 #endif

@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_qwen_ple_weights_open_modelopt` converts a borrowed ModelOpt PLE
+catalogue view into the shared C17 mapped HostTable binding. It owns affine
+shard views, borrows the index and n-gram plan, and checks that every physical
+component still matches the catalogue. Close the mapped host reader first,
+then the table binding, then the catalogue/index. The table must pass the
+shipped-constant check before gather. No mapping or payload read occurs in the
+binding call. [Scope](ALGORITHM-PARITY.md#modelopt-mapped-n-gram-table-binding--2026-10-09).
+
 `lie_cuda_modelopt_bind_serial_gdn` borrows the original State layout and
 view and binds the current/alternate recurrent banks, per-linear scratch and
 convolution history for a decode GDN branch. The caller retains the State and
