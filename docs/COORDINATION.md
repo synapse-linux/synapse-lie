@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated .158 ModelOpt source build — 2026-10-09
+
+This worktree synchronized only its tracked source into its dedicated `.158`
+checkout under the existing original lease inode 35395086 (device 66306).
+The first fresh source build exited 1 at configure because the host lacks
+Ninja. The second fresh leased build used Unix Makefiles, compiled and linked
+the complete `synapse-lie-bench` with exit 0, and retired its child. The
+successful job observed no GPU clients or thermal violations across 895
+samples; peak observed GPU and host temperatures were 43.0 C and 61.1 C.
+No model was loaded and no benchmark was executed. Both actual exits and
+logs are retained in local `evidence/modelopt-source-build-2026-10-09/`.
+The ended lease grants no future GPU/model activity; original-weight
+qualification still needs fresh coordinated admission.
+
 ## Native KV4 integration build — 2026-10-08
 
 Under the existing dedicated `.158` assignment, one device-hidden native build

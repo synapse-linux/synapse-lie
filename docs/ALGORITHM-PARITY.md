@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Complete ModelOpt CUDA build — 2026-10-09
+
+The dedicated `.158` Spark compiled and linked the full C17/CUDA
+`synapse-lie-bench` target from the tracked source snapshot through commit
+`c5a0f0dd`. The leased Makefiles job exited 0 and produced a 61,644,640-byte
+binary with remote-reported SHA-256
+`6a99d4439ea3a455f9dd2a602502e2d8ecf36f60737d62caf0de63f3b97a13b3`.
+The first fresh configure attempt exited 1 because Ninja is absent on the
+host; its failure log is retained. The successful job had 895 telemetry
+samples, no recorded violations or GPU clients, and retired its child.
+Both jobs' command logs, observations and actual exits are preserved under
+local `evidence/modelopt-source-build-2026-10-09/`. This is compilation and
+linkage evidence only: neither job loaded a model, executed inference, tested
+numerical equality or measured throughput.
+
 ## ModelOpt optional FP8 prompt numerical path — source conversion, 2026-10-09
 
 The precision selection also reaches shared MoE faces in decode windows.
@@ -27,8 +42,8 @@ plain BF16 runs and the original block-FP8 head `lane=True` stay on their
 existing paths. Cold loading allocates the group scales only when opt-in is
 selected, and the shared resource owner accounts for its GPU scratch. The
 benchmark exposes `--prefill-fp8` and charges optional resident/scratch bytes
-before context admission. This is a source conversion: the local host lacks a
-CUDA compiler, and CUDA numerical/performance parity is not yet established.
+before context admission. The dedicated Spark CUDA build now links this path;
+CUDA numerical/performance parity is not yet established.
 
 ## ModelOpt KV format admission — source conversion, 2026-10-09
 
@@ -77,9 +92,9 @@ The bench client's component budgets are conservative envelopes around the
 global queued allocator, not measured per-component peaks. Its current scope
 is TP1 text serial, greedy, mapped tables and eager request decode. Prepared
 grammar/probability request construction, MTP, vision, HTTP integration,
-CUDA compilation, original-weight numerical equality, resource fit and
-matched performance remain open. Source syntax is the local check at this
-checkpoint, as requested before grouped qualification.
+original-weight numerical equality, resource fit and matched performance
+remain open. The later complete CUDA build above supersedes this entry's
+original source-syntax-only evidence scope.
 
 ## ModelOpt shared client runtime — source conversion, 2026-10-09
 

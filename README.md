@@ -11,15 +11,17 @@ client's `--kv-bits 16|8|4` selects BF16, INT8 or INT4 cache storage and
 feeds the same mode into context admission and the CUDA State binding. The
 client connects the header-only one-GPU weight estimate, capacity search,
 mapped tables, cold loading, reactive I/O/GPU wake and independent serial
-State. This new path has passed local C17 source syntax only; CUDA build,
-original-weight numerical equality, memory fit and performance are pending.
+State. The complete CUDA benchmark executable now compiles and links on the
+dedicated `.158` Spark; original-weight numerical equality, memory fit and
+performance remain pending.
 MXFP8 faces now resolve the pinned prompt GEMM versus lane GEMM predicate on
 their resident scale bytes during cold preparation, before the warm prompt.
 The optional `--prefill-fp8` path now selects E4M3 row quantization and the
 original FP8 prompt GEMM for MXFP8/block-FP8 faces, with cold-prepared resident
 group scales. The original BF16 prompt path remains the default; the block-FP8
-head keeps its original lane matmul in either mode. CUDA build and numerical
-acceptance of the opt-in path are pending.
+head keeps its original lane matmul in either mode. Shared MoE faces retain
+this FP8 precision choice in decode windows too. The CUDA build passes;
+numerical acceptance of the opt-in path is pending.
 The ModelOpt owner also exposes its CUDA completion notice/watchdog descriptors
 for client-side `poll` alongside the existing shared I/O wake.
 The C17 ModelOpt runtime owns that I/O/CUDA/model composition and lends its

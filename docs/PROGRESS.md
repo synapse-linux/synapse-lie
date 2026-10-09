@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Complete ModelOpt CUDA link — 2026-10-09
+
+The dedicated `.158` Spark configured and linked the complete C17/CUDA
+`synapse-lie-bench` target from commit `c5a0f0dd` with exit 0. The first
+Ninja configure failed exit 1 because Ninja is unavailable; the corrected
+Unix Makefiles run completed exit 0 after 944.9 seconds. The successful job
+recorded no GPU clients or thermal violations and retired its child process.
+The 61,644,640-byte binary's remote-reported SHA-256 is
+`6a99d4439ea3a455f9dd2a602502e2d8ecf36f60737d62caf0de63f3b97a13b3`.
+Both attempts' logs/results/telemetry are retained under local
+`evidence/modelopt-source-build-2026-10-09/`. No model weights, GPU
+inference, numerical comparison or benchmark were run. The 1:1 algorithmic
+and performance acceptance remains open.
+
 ## ModelOpt optional FP8 prompt primitive — 2026-10-09
 
 The FP8 precision choice now also applies to shared MoE faces during decode,
@@ -16,7 +30,8 @@ group-scale materialization. The face dispatcher, cold resident-weight loader,
 scratch planner, shared ModelOpt resource owner and benchmark client now select
 the opt-in path end-to-end. The block-FP8 head retains the original `lane=True`
 exception. Strict local C17 syntax and exact numerical-body source comparison
-pass. No local CUDA compiler, GPU run or matched performance result is claimed.
+pass. The dedicated Spark CUDA build now links the full client; no GPU run or
+matched performance result is claimed.
 
 ## ModelOpt KV format client admission — 2026-10-09
 
