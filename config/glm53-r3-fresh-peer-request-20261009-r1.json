@@ -16,12 +16,6 @@
     "01a0fb73-1367-7313-b771-6e721a4155bc": "01a1210d-502e-75c2-896c-476213c7f4d8"
   },
   "exact_nonuse_replies_observed": {
-    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c": {
-      "owner": "Synapse LIE Qwen3.8 Q2",
-      "source": "user-relayed exact owner declaration",
-      "through_strong_closure_five_fd_release_four_final_notices": true,
-      "future_grant": false
-    },
     "01a0fb43-105f-7bc3-98b8-84d12528db0d": {
       "owner": "LIE DGX Spark",
       "source": "direct delegated thread message",
@@ -37,10 +31,20 @@
       "future_grant": false
     }
   },
-  "exact_nonuse_reply_count": 3,
+  "corrected_prior_claims": {
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c": {
+      "owner": "Synapse LIE Qwen3.8 Q2",
+      "prior_source": "user-relayed declaration recorded as exact",
+      "owner_correction": "No exact NON USE for GLM r3 and its plan SHA; prior information was not a grant",
+      "counted_for_current_gate": false
+    }
+  },
+  "exact_nonuse_reply_count": 2,
   "all_four_exact_nonuse_replies_observed": false,
   "new_q2_postmerge_8k_window_announced": true,
-  "new_q2_window_manifest_observed": false,
+  "new_q2_window_manifest_observed": true,
+  "new_q2_window_manifest_sha256": "1263ca4f6ceec2f1a76ea6a0a4062a3fe752274086717d785d46417dbfdecf8c",
+  "new_q2_window_glm_exact_nonuse_queue_message": "01a1211e-0786-7920-8ba4-5d1f691face1",
   "peer_revalidation_required_after_new_q2_window": true,
   "gpu_admitted": false,
   "remote_stage_started": false,

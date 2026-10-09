@@ -1,0 +1,17 @@
+{
+  "schema": "synapse-lie.gpu157-peer-nonuse.v1",
+  "owner": "GLM53 Synapse LIE",
+  "window": "halo-q2-corpus8k-optimized-20261009-r1",
+  "manifest_sha256": "1263ca4f6ceec2f1a76ea6a0a4062a3fe752274086717d785d46417dbfdecf8c",
+  "manifest_source": "Q2 owner interthread announcement; owner-local manifest not copied or independently hashed",
+  "exact_nonuse": true,
+  "scope": "No .157 stage, build, run, GPU or lease from Q2 stage/run through collection/hash, independent review, closure of owned processes/groups/containers, custody and release of all five original FDs, and delivery of all four final notices",
+  "no_job_fd_lease_waiter_reservation_or_conflicting_window": true,
+  "future_grant": false,
+  "glm_r3_stage_started": false,
+  "glm_r3_gpu_admitted": false,
+  "queue_thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "queue_message": "01a1211e-0786-7920-8ba4-5d1f691face1",
+  "queue_exit_code": 0,
+  "queue_acceptance_is_peer_ack": false
+}

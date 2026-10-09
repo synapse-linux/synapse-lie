@@ -1,25 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The Q2 owner has corrected the earlier user-relayed r3 NON USE attribution:
+its own message says it has made no exact NON USE for this plan SHA. That
+claim is retained as a corrected historical item, not counted for admission.
 Qwen3.6 has reaffirmed its exact NON USE for GLM r3 a third time, including
-all eight commands, closure and final notices. This is still one owner among
-three distinct observed declarations. The Q2 owner has separately announced
-a new post-merge 8K GPU window; its frozen manifest is pending. GLM has
-acknowledged no .157 admission or stage via queued message
+all eight commands, closure and final notices. Together with DGX Spark, this
+is now 2/4 distinct confirmed owners; Q2 and Strix Point remain outstanding.
+The Q2 owner has also announced `halo-q2-corpus8k-optimized-20261009-r1`,
+manifest SHA256 `1263ca4f6ceec2f1a76ea6a0a4062a3fe752274086717d785d46417dbfdecf8c`.
+GLM has queued exact NON USE for that window through final notices as
+`01a1211e-0786-7920-8ba4-5d1f691face1` (exit0), with no future grant.
+Its earlier no-stage acknowledgment was queued as
 `01a1211b-a47d-71b1-bf87-b7aacf467c6e` (exit0). Any GLM admission must
-wait for the new Q2 window's strong closure and fresh peer revalidation.
+wait for the Q2 window's strong closure and fresh peer revalidation.
+[Q2 NON USE record](../config/glm53-non-use-157-halo-q2-corpus8k-optimized-20261009-r1.json).
 [Current declaration state](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
 
 Qwen3.6 had repeated its exact NON USE for GLM r3, including all eight
-commands and final notices. It is the same owner, so the peer count remains
-3/4. The repeated declaration is recorded without inventing a fourth peer
-or a sender thread ID. No GLM stage or admission has begun.
+commands and final notices. It is the same owner, and its sender thread ID
+was not supplied. The former 3/4 count below has since been corrected by
+the Q2 owner's direct message. No GLM stage or admission has begun.
 
 The isolated Qwen3.6 quantization process has now declared exact NON USE for
 the same r3 plan and full closure scope. Its message did not include a thread
 ID, so the record keys it by owner role rather than guessing the sender ID.
-The three distinct declarations are Q2 owner, DGX Spark and Qwen3.6
-quantization. One peer remains; 3/4 is not admission, and GLM has not staged
-or acquired a lease. [Declaration state](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
+The earlier 3/4 count included a Q2 declaration attribution later corrected
+by the owner. GLM has not staged or acquired a lease.
+[Declaration state](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
 
 The Q2 owner and DGX Spark owner have now given exact NON USE declarations
 for GLM r3, matching plan SHA256 `9fe9a6b4ea4103391fd8f3c9baa942ead61565c6a63d0818f7789ab9de44a84a`

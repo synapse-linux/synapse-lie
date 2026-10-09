@@ -9,17 +9,22 @@ F16 Q2 output variant changes the prefill producer/combiner boundary, while
 single-token decode uses separate kernels. These are static deductions, not
 rate or quality results. [Route audit](GLM53-FINAL-GATE-STATIC-AUDIT.md).
 Qwen3.6 has reaffirmed exact GLM r3 NON USE a third time, still counting as
-one owner; three of four distinct declarations have been observed. The Q2
-owner has announced another post-merge 8K window, so GLM remains unstaged and
+one owner. The Q2 owner corrected the earlier declaration attribution: it
+has not issued exact NON USE for this r3 plan. DGX Spark and Qwen3.6 are the
+two confirmed owners; Q2 and Strix Point are outstanding. The Q2 owner has
+announced another post-merge 8K window and GLM has queued exact NON USE for
+its frozen manifest through final notices. GLM remains unstaged and
 unadmitted pending its strong closure and fresh peer revalidation.
-[Coordination record](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
+[Coordination record](../config/glm53-r3-fresh-peer-request-20261009-r1.json),
+[Q2 NON USE](../config/glm53-non-use-157-halo-q2-corpus8k-optimized-20261009-r1.json).
 
-## GLM r3 peer declarations: 3/4 — 2026-10-09 UTC
+## GLM r3 peer declarations: historical count corrected — 2026-10-09 UTC
 
 The isolated Qwen3.6 quantization process has supplied exact NON USE for the
 unchanged r3 plan and full closure scope. Its message has no thread ID, so it
 is recorded by owner role. Together with Q2 and DGX Spark, three distinct
-owners have declared; the fourth has not. No remote stage, GPU job, lease or
+owners were originally recorded, but the Q2 owner later corrected its
+attribution, leaving two confirmed owners. No remote stage, GPU job, lease or
 future grant follows. [Current peer record](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
 
 ## GLM r3 declarations in progress — 2026-10-09 UTC
