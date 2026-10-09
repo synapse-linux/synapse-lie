@@ -81,7 +81,8 @@ static void run_candidate_count_cases() {
 #if LIE_GLM53_INDEX_WMMA_BOUND
 /* Compare two launch grids on one untouched 128K-shaped score snapshot.
  * This is a component fixture, not an original-weight quality witness. */
-static void run_refine_cap_128k(unsigned position,unsigned tokens,bool fallback) {
+static void run_refine_cap_128k(unsigned position,unsigned tokens,bool fallback,
+    const char *dump_path=nullptr) {
     const unsigned stride=(position+tokens)/4;
     const size_t cells=(size_t)tokens*stride;
     std::vector<__half> keys((size_t)stride*128);
@@ -145,6 +146,19 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,bool fallback)
         std::fprintf(stderr,"128K refinement cap outputs differ: position=%u tokens=%u\n",
             position,tokens);
         std::exit(3);
+    }
+    if(dump_path) {
+        FILE *file=std::fopen(dump_path,"wb");
+        if(!file) {
+            std::fprintf(stderr,"Cannot open refinement output: %s\n",dump_path);
+            std::exit(2);
+        }
+        size_t written=std::fwrite(a.data(),sizeof(float),cells,file);
+        int close_status=std::fclose(file);
+        if(written!=cells || close_status) {
+            std::fprintf(stderr,"Cannot write complete refinement output: %s\n",dump_path);
+            std::exit(2);
+        }
     }
     std::sort(times[0],times[0]+3);
     std::sort(times[1],times[1]+3);
@@ -429,6 +443,11 @@ int main(int argc,char **argv) {
     if(argc==2 && !std::strcmp(argv[1],"--refine-cap-128k")) {
         run_refine_cap_128k(131055,17,false);
         run_refine_cap_128k(131071,1,true);
+        return 0;
+    }
+    if(argc==4 && !std::strcmp(argv[1],"--refine-dpp-dump")) {
+        run_refine_cap_128k(131055,17,false,argv[2]);
+        run_refine_cap_128k(131071,1,true,argv[3]);
         return 0;
     }
 #endif

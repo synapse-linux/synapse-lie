@@ -22,7 +22,8 @@ RESOURCES = ('group_segment_fixed_size', 'private_segment_fixed_size',
              'vgpr_spill_count', 'wavefront_size')
 OPCODES = ('global_load_b32', 'global_load_d16_b16',
            'global_load_d16_hi_b16', 'ds_bpermute_b32',
-           'v_add_f32_e32', 'v_dual_mul_f32', 'v_dual_add_f32')
+           'v_add_f32_e32', 'v_add_f32_dpp', 'v_mov_b32_dpp',
+           'v_dual_mul_f32', 'v_dual_add_f32')
 
 
 def run(*arguments):
@@ -64,6 +65,8 @@ def inspect(binary):
         if not opcodes:
             raise ValueError('Empty refinement disassembly')
         counts = {name: opcodes.count(name) for name in OPCODES}
+        dpp_shifts = {str(offset): len(re.findall(r'\brow_shl:' + str(offset) + r'\b', asm))
+                      for offset in (1, 2, 4, 8)}
         with bundle.open('rb') as stream:
             elf = ELFFile(stream)
             symtab = elf.get_section_by_name('.symtab')
@@ -86,6 +89,7 @@ def inspect(binary):
             'refinement_function_sha256': hashlib.sha256(body).hexdigest(),
             'resources': fields,
             'static_instruction_counts': counts,
+            'dpp_row_shift_controls': dpp_shifts,
             'static_instructions_total': len(opcodes),
         }
 

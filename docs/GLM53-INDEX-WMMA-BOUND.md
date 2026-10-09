@@ -357,6 +357,9 @@ comparison establishes neither occupancy nor a 128K speedup.
 [Exact three-image comparison](../config/glm53-index-refine-isa-three-image-compare.json),
 [reproducible audit tool](../tools/glm53-audit-index-refine-isa.py),
 [local command exits and hashes](../evidence/glm53-index-refine-isa-three-image-local-r1/receipt.json).
+An [optional DPP reduction candidate](GLM53-INDEX-REFINE-DPP.md) now removes
+most compiled cross-lane permutes while retaining the lane-zero addition tree;
+its device equality and rate remain unmeasured.
 
 The current WMMA producer launches one 32-thread CTA per 16-query by
 16-pooled-key tile. For complete aligned 2K chunks, its exact launch count

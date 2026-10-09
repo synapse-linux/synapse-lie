@@ -1,0 +1,87 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-dpp-local.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Default-OFF DPP exact-index refinement candidate; local CPU and gfx1151 GPU-masked compilation/ISA only",
+  "gpu_kernel_executed": false,
+  "original_weight_model_opened": false,
+  "remote_stage": false,
+  "dependency_installation": false,
+  "device_visibility": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1",
+  "commands": [
+    {
+      "name": "first minimal CMake configure",
+      "exit_code": 1,
+      "stderr": "Flash batched prefill requires explicit Qwen MMQ, projections and GPU scopes; configuration corrected before any build"
+    },
+    {
+      "name": "DPP ON CMake configure with required dependencies",
+      "exit_code": 0
+    },
+    {
+      "name": "DPP ON fixture build",
+      "exit_code": 0
+    },
+    {
+      "name": "DPP OFF CMake reconfigure",
+      "exit_code": 0
+    },
+    {
+      "name": "DPP OFF fixture build",
+      "exit_code": 0
+    },
+    {
+      "name": "DPP ON production lie_glm53_gpu build",
+      "exit_code": 0
+    },
+    {
+      "name": "DPP ON synapse-lie-bench build",
+      "exit_code": 0
+    },
+    {
+      "name": "three local ISA reports",
+      "exit_code": 0
+    },
+    {
+      "name": "symbolic 32-lane reduction-tree test",
+      "exit_code": 0,
+      "stdout": "DPP row shifts preserve the exact lane-zero 32-input addition tree"
+    },
+    {
+      "name": "binary/report/code-body/DPP-control/source-hash verification",
+      "exit_code": 0,
+      "stdout": "DPP audit: 3/3 binaries, reports, code bodies, DPP controls and source hashes verified"
+    },
+    {
+      "name": "CMake invalid DPP without bounded WMMA configure",
+      "exit_code": 1,
+      "expected_rejection": true,
+      "stderr": "DPP index refinement requires bounded matrix refinement"
+    },
+    {
+      "name": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "name": "JSON parse and fixture dump-mode presence",
+      "exit_code": 0
+    },
+    {
+      "name": "SSH read-only availability probe on .155",
+      "exit_code": 255,
+      "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused",
+      "lease_acquired": false
+    }
+  ],
+  "artifact_sha256": {
+    "cmake/glm53/CMakeLists.txt": "cf7cce506f629dda7206580a14c8074eb909bf722100e1eabbb82a1999128423",
+    "src/models/glm53/index_scores_wmma.hip.inc": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "775453a812a0f93b59658c877a07a5a363b1192ff57f1bb36c6e80b5ca6c3cb1",
+    "tests/glm53_index_refine_dpp_tree.py": "8bc0b51b8c747aadea8c3d91b227826c2859367c3e23bdc549090336bb44c442",
+    "tools/glm53-audit-index-refine-isa.py": "8e5c8391eddb6e87103c7baeb09654a11453e3a80580d798f50efcf4b650ca47",
+    "config/glm53-index-refine-dpp-off-isa-local.json": "9e0b0020121e3bb691a686c9b9ff0fda66e31a1035093405b489f7fcf7a79c57",
+    "config/glm53-index-refine-dpp-on-isa-local.json": "4c2fb226e478f896732af1dbf1c9d512b62c1be60a11e98663cb17ccf20d67d4",
+    "config/glm53-index-refine-dpp-bench-isa-local.json": "56bf60727551f2b63debd74a20ba295fddab253bb902bfa80ab480bf15217c38",
+    "config/glm53-index-refine-dpp-local-isa-compare.json": "972a15bbd8d04fc519a2df30e5aebd1e23b96c77c6b222ad837c0fa893517ca9"
+  },
+  "result": "Default-OFF refinement function bytes match saved original-model binaries; DPP fixture and synapse-lie-bench function bytes match each other, reducing 26 to 20 VGPR, 10 to 2 static ds_bpermute and 202 to 173 total static instructions. GPU numerical parity and performance remain unmeasured."
+}

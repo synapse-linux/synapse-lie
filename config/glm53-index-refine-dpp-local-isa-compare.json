@@ -1,0 +1,95 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-dpp-static-compare.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Default-OFF experimental DPP refinement, local gfx1151 GPU-masked build and offline ISA comparison only",
+  "gpu_run": false,
+  "source_sha256": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
+  "cmake_sha256": "cf7cce506f629dda7206580a14c8074eb909bf722100e1eabbb82a1999128423",
+  "rocm_row_shl_reference": "/opt/rocm/include/rocprim/device/detail/lookback_scan_state.hpp",
+  "rocm_row_shl_reference_sha256": "96ab8cdbcd6597fd758b1d200bc4b019ade34caf11021e746e5ef29f5c06e2ca",
+  "control": {
+    "report": "config/glm53-index-refine-dpp-off-isa-local.json",
+    "report_sha256": "9e0b0020121e3bb691a686c9b9ff0fda66e31a1035093405b489f7fcf7a79c57",
+    "binary_sha256": "b034ee8cc791b2ce1b3007a29ea4fe5b27e69b6e3f5f65c5db7e4b5f641932ee",
+    "function_sha256": "e1a311efb188e658d884b631b1ef64aa8c709033bc84c9a71c9b16514da46921",
+    "function_bytes": 1092,
+    "resources": {
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 23,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 26,
+      "vgpr_spill_count": 0,
+      "wavefront_size": 32
+    },
+    "static_instruction_counts": {
+      "global_load_b32": 11,
+      "global_load_d16_b16": 2,
+      "global_load_d16_hi_b16": 2,
+      "ds_bpermute_b32": 10,
+      "v_add_f32_e32": 13,
+      "v_add_f32_dpp": 0,
+      "v_mov_b32_dpp": 0,
+      "v_dual_mul_f32": 4,
+      "v_dual_add_f32": 1
+    },
+    "dpp_row_shift_controls": {
+      "1": 0,
+      "2": 0,
+      "4": 0,
+      "8": 0
+    },
+    "matches_retained_original_model_function_sha256": "e1a311efb188e658d884b631b1ef64aa8c709033bc84c9a71c9b16514da46921"
+  },
+  "candidate": {
+    "report": "config/glm53-index-refine-dpp-on-isa-local.json",
+    "report_sha256": "4c2fb226e478f896732af1dbf1c9d512b62c1be60a11e98663cb17ccf20d67d4",
+    "binary_sha256": "8951301fedd31934932889c2e5ca376796eb502c1414cdc6c4d3cacda5037153",
+    "function_sha256": "43341438d06bbed0203bfbe3a1ff72c078a3257dc657db1f6445e0a9c30728f1",
+    "function_bytes": 932,
+    "resources": {
+      "group_segment_fixed_size": 0,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 23,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 20,
+      "vgpr_spill_count": 0,
+      "wavefront_size": 32
+    },
+    "static_instruction_counts": {
+      "global_load_b32": 11,
+      "global_load_d16_b16": 2,
+      "global_load_d16_hi_b16": 2,
+      "ds_bpermute_b32": 2,
+      "v_add_f32_e32": 7,
+      "v_add_f32_dpp": 6,
+      "v_mov_b32_dpp": 2,
+      "v_dual_mul_f32": 4,
+      "v_dual_add_f32": 1
+    },
+    "dpp_row_shift_controls": {
+      "1": 2,
+      "2": 2,
+      "4": 2,
+      "8": 2
+    }
+  },
+  "static_delta_candidate_minus_control": {
+    "function_bytes": -160,
+    "vgpr_per_lane": -6,
+    "ds_bpermute_b32": -8,
+    "static_instructions_total": -29
+  },
+  "limits": [
+    "The host symbolic tree check proves lane-zero addition parenthesization if ROCm DPP row_shl has the disassembled semantics; it is not a GPU numerical result.",
+    "Static instruction and register changes do not establish C1 latency, 128K/256K throughput or model quality.",
+    "The original-model exact F32 output and selected-ID comparisons are pending a separately admitted GPU fixture and model run."
+  ],
+  "candidate_bench": {
+    "report": "config/glm53-index-refine-dpp-bench-isa-local.json",
+    "report_sha256": "56bf60727551f2b63debd74a20ba295fddab253bb902bfa80ab480bf15217c38",
+    "binary_sha256": "3f8c9e1c31eb4bd5e952f3028e708ff884f674949a7c1a22602afc6ddc501c7e",
+    "function_sha256": "43341438d06bbed0203bfbe3a1ff72c078a3257dc657db1f6445e0a9c30728f1",
+    "same_function_bytes_as_candidate_fixture": true
+  }
+}

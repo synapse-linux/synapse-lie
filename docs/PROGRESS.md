@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM exact-index DPP candidate compiled offline — 2026-10-09 UTC
+
+An optional, default-OFF DPP reduction preserves the lane-zero F32 addition
+tree symbolically. Its gfx1151 exact-refinement body has 20 rather than 26
+VGPR, 2 rather than 10 static `ds_bpermute` instructions, and 173 rather than 202
+static instructions; the production `synapse-lie-bench` and fixture contain
+identical candidate function bytes. The OFF build still matches both frozen
+original-model functions exactly. GPU visibility was masked for both builds;
+`.155` refuses SSH, so no device equality or timing has been measured. A
+128K-shaped complete-score dump is prepared for a later OFF/ON bytewise
+component comparison before original-model quality and canonical 128K PP/TG.
+[Scope and limits](GLM53-INDEX-REFINE-DPP.md).
+
 ## GLM exact-index refinement ISA checked offline — 2026-10-09 UTC
 
 The measured 16K index cost remains 2.157 s of exact F32 refinement versus

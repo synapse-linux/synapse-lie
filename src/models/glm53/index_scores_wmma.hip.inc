@@ -183,6 +183,17 @@ __launch_bounds__(256) __global__ static void index_refine_threshold_bound(
 /* Eight independent original-order score reductions per CTA. The loose
  * threshold includes the approximate winners and nearby losers, then uses
  * exactly the scalar prefill's F32 product/tree/head accumulation order. */
+#if LIE_GLM53_INDEX_REFINE_DPP
+template<unsigned shift> __device__ __forceinline__ float index_refine_row_shl(float value) {
+    static_assert(shift==1 || shift==2 || shift==4 || shift==8);
+    /* DPP row_shl reads lane+shift inside its 16-lane row. Only lane zero
+     * writes the result; every source lane it needs stays in the first row
+     * after the cross-row offset-16 shuffle. */
+    int bits=__builtin_bit_cast(int,value);
+    return __builtin_bit_cast(float,
+        __builtin_amdgcn_mov_dpp(bits,0x100+shift,0xf,0xf,true));
+}
+#endif
 __launch_bounds__(256) __global__ static void index_refine_scores(
     float *scores,const __half *pool,const float *query,const float *weights,
     const float *threshold,unsigned position,unsigned score_stride) {
@@ -211,8 +222,16 @@ __launch_bounds__(256) __global__ static void index_refine_scores(
                 float p96=q[h*128+lane+96]*__half2float(key[lane+96]);
                 dot=(p0+p64)+(p32+p96);
             }
+#if LIE_GLM53_INDEX_REFINE_DPP
+            dot+=__shfl_down(dot,16,32);
+            dot+=index_refine_row_shl<8>(dot);
+            dot+=index_refine_row_shl<4>(dot);
+            dot+=index_refine_row_shl<2>(dot);
+            dot+=index_refine_row_shl<1>(dot);
+#else
             for(unsigned offset=16;offset;offset>>=1)
                 dot+=__shfl_down(dot,offset,32);
+#endif
             if(!lane)score+=fmaxf(dot/64,0)*w[h];
         }
         if(!lane)out[row]=score;
