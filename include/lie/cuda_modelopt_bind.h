@@ -4,6 +4,7 @@
 #include "lie/cuda_modelopt_compute.h"
 #include "lie/cuda_modelopt_scratch.h"
 #include "lie/cuda_qwen_buffers.h"
+#include "lie/cuda_qwen_slots.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -61,6 +62,27 @@ lie_status lie_cuda_modelopt_bind_attention(const lie_cuda_qwen_buffers_view *,
     const lie_cuda_modelopt_scratch_view *,
     const lie_cuda_qwen_modelopt_branch_weights *,uint32_t rows,
     const lie_cuda_modelopt_attn_args *,lie_cuda_modelopt_attn_args *,lie_error *);
+/* Original serial State bank/linear-index mapping for one decode GDN layer.
+ * Consumes the borrowed State's recurrent/conv/scratch arrays and selects the
+ * unchanged current/alternate banks; it never flips State.cur or commits. */
+lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *,
+    const lie_cuda_modelopt_scratch_view *,const lie_qwen_mlx_config *,
+    const lie_cuda_qwen_slot_layout *,const lie_cuda_qwen_slot_view *,
+    const lie_cuda_qwen_modelopt_branch_weights *,uint32_t layer,uint32_t rows,
+    const lie_cuda_gdn_launch *,lie_cuda_modelopt_gdn_args *,lie_error *);
+/* One text-only State/cache segment. Caller supplies the original logical
+ * context bound and independent device fault words; this constructor neither
+ * advances the cache frontier nor waits for numerical completion. */
+typedef struct {
+    lie_cuda_span prep,pool,row,selection,plan,chunk,attention,gate,tile_control;
+} lie_cuda_modelopt_attn_work;
+lie_status lie_cuda_modelopt_bind_serial_text_attention(
+    const lie_cuda_qwen_buffers_view *,const lie_cuda_modelopt_scratch_view *,
+    const lie_qwen_mlx_config *,const lie_cuda_qwen_slot_layout *,
+    const lie_cuda_qwen_slot_view *,const lie_cuda_qwen_modelopt_branch_weights *,
+    lie_cuda_span inv_freq,uint32_t layer,uint32_t rows,uint32_t context,
+    uint32_t bits,const lie_cuda_modelopt_attn_work *,
+    lie_cuda_modelopt_attn_args *,lie_error *);
 /* h is the exact readout input: base h for a decoder HC, or the selected
  * final streams for the mixer. pss is the original state PSS buffer. */
 lie_status lie_cuda_modelopt_bind_hc(const lie_cuda_qwen_buffers_view *,

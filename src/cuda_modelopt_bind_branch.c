@@ -60,7 +60,8 @@ lie_status lie_cuda_modelopt_bind_attention(const lie_cuda_qwen_buffers_view *b,
        core->prep.projected.data!=b->tensors[LIE_QWB_PA].data ||
        core->prep.q.data!=b->tensors[LIE_QWB_Q].data ||
        core->prep.iq.data!=b->tensors[LIE_QWB_IQ].data ||
-       core->attention.out.data!=b->tensors[LIE_QWB_ATTN_OUT].data ||
+       core->attention.out.data!=b->tensors[b->layout->options.prefill?
+           LIE_QWB_ATTN_O:LIE_QWB_ATTN_OUT].data ||
        core->gate.out.data!=b->tensors[LIE_QWB_GATED].data ||
        core->prefill!=b->layout->options.prefill)
         return bad(e,"ModelOpt attention branch differs from the buffer window");

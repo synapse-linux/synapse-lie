@@ -11,6 +11,16 @@ static lie_status invalid(lie_error *e,const char *message) {
 static lie_cuda_span rows(lie_cuda_span source,uint32_t at,uint32_t count,uint64_t stride) {
     return (lie_cuda_span){(char*)source.data+(uint64_t)at*stride,(uint64_t)count*stride};
 }
+static lie_status dense_status(lie_cuda_span span,uint64_t bytes,lie_error *e) {
+    uintptr_t p=(uintptr_t)span.data;
+    if(!p || p%4 || span.bytes<bytes || bytes>UINTPTR_MAX-p)
+        return invalid(e,"Invalid ModelOpt dense attention status span");
+    return LIE_OK;
+}
+static int overlaps(lie_cuda_span a,uint64_t an,lie_cuda_span b,uint64_t bn) {
+    uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
+    return x<y+bn && y<x+an;
+}
 lie_status lie_cuda_modelopt_attn_validate(const lie_cuda_modelopt_attn_args *a,lie_error *e) {
     if(!a || a->abi_version!=LIE_CUDA_MODELOPT_ATTN_ABI ||
        a->struct_bytes!=sizeof(*a) || !a->weights ||
@@ -23,10 +33,36 @@ lie_status lie_cuda_modelopt_attn_validate(const lie_cuda_modelopt_attn_args *a,
     lie_cuda_attention_sizes attention;
     lie_cuda_attn_gate_sizes gate;
     lie_status s=lie_cuda_modelopt_face_validate(&a->input,&input,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_attn_prep_validate(&a->prep,&prep,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qsa_score_validate(&a->index,&index,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_qsa_select_validate(&a->selection,&selection,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_attention_validate(&a->attention,&attention,e);if(s!=LIE_OK)return s;
+    uint32_t cache_capacity=a->cache_capacity?a->cache_capacity:a->prep.capacity;
+    if(cache_capacity>a->prep.capacity || a->prep.context>cache_capacity)
+        return invalid(e,"ModelOpt attention cache is smaller than its logical context");
+    lie_cuda_attn_prep_args physical_prep=a->prep;
+    physical_prep.capacity=cache_capacity;
+    s=lie_cuda_attn_prep_validate(&physical_prep,&prep,e);if(s!=LIE_OK)return s;
+    const int qsa=a->prep.capacity>2048;
+    s=qsa?lie_cuda_qsa_score_storage_validate(&a->index,cache_capacity,&index,e):
+        lie_cuda_qsa_score_layout(&a->index,&index,e);if(s!=LIE_OK)return s;
+    s=qsa?lie_cuda_qsa_select_validate(&a->selection,&selection,e):
+        lie_cuda_qsa_select_layout(&a->selection,&selection,e);if(s!=LIE_OK)return s;
+    if(!qsa) {
+        /* TensorFold AttnScratch.scores is None below the QSA budget. The
+         * dense kernel still receives IDs/counts and the LIE fault words. */
+        if(a->index.scores.data || a->index.scores.bytes ||
+           a->selection.scores.data || a->selection.scores.bytes)
+            return invalid(e,"Dense ModelOpt attention must not borrow QSA scores");
+        s=dense_status(a->index.pool_status,4,e);if(s!=LIE_OK)return s;
+        s=dense_status(a->index.row_status,(uint64_t)a->index.rows*4,e);if(s!=LIE_OK)return s;
+        s=dense_status(a->selection.status,(uint64_t)a->selection.rows*4,e);if(s!=LIE_OK)return s;
+        if(overlaps(a->index.pool_status,4,a->index.row_status,(uint64_t)a->index.rows*4) ||
+           overlaps(a->index.pool_status,4,a->selection.status,(uint64_t)a->selection.rows*4) ||
+           overlaps(a->index.row_status,(uint64_t)a->index.rows*4,
+               a->selection.status,(uint64_t)a->selection.rows*4))
+            return invalid(e,"Dense ModelOpt attention status spans overlap");
+    }
+    /* Buffers.AttnScratch uses ceil(min(capacity,2051)/512) chunks. The
+     * legacy attention ABI reserves five even for a short dense cache. */
+    s=lie_cuda_attention_storage_validate(&a->attention,cache_capacity,
+        &attention,e);if(s!=LIE_OK)return s;
     s=lie_cuda_attn_gate_validate(&a->gate,&gate,e);if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_face_validate(&a->output,&output,e);if(s!=LIE_OK)return s;
     uint32_t tile=a->tile_rows?a->tile_rows:a->prep.rows;
@@ -96,7 +132,10 @@ lie_status lie_cuda_modelopt_attn_validate(const lie_cuda_modelopt_attn_args *a,
 lie_status lie_cuda_modelopt_attn_enqueue(const lie_cuda_modelopt_attn_args *a,lie_error *e) {
     lie_status s=lie_cuda_modelopt_attn_validate(a,e);if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_face_enqueue(&a->input,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_attn_prep_enqueue(&a->prep,e);if(s!=LIE_OK)return s;
+    uint32_t cache_capacity=a->cache_capacity?a->cache_capacity:a->prep.capacity;
+    lie_cuda_attn_prep_args physical_prep=a->prep;
+    physical_prep.capacity=cache_capacity;
+    s=lie_cuda_attn_prep_enqueue(&physical_prep,e);if(s!=LIE_OK)return s;
     const uint32_t qsa=a->prep.capacity>2048;
     if(a->tile_rows) {
         lie_cuda_attn_block_args control={.prep=a->prep,.index=a->index,.selection=a->selection,
@@ -107,7 +146,8 @@ lie_status lie_cuda_modelopt_attn_enqueue(const lie_cuda_modelopt_attn_args *a,l
             lie_cuda_qsa_score_args pool=a->index;
             pool.rows=a->prep.rows;pool.position=a->prep.position;
             pool.queries=pool.scores=pool.row_status=(lie_cuda_span){0};
-            s=lie_cuda_qsa_pool_guarded_enqueue(&pool,a->prep.status,e);
+            s=lie_cuda_qsa_pool_storage_guarded_enqueue(&pool,cache_capacity,
+                a->prep.status,e);
         } else s=lie_cuda_attn_prefill_dense_reset_enqueue(&control,e);
         if(s!=LIE_OK)return s;
         uint32_t previous=0;
@@ -124,16 +164,19 @@ lie_status lie_cuda_modelopt_attn_enqueue(const lie_cuda_modelopt_attn_args *a,l
             attention.q=rows(a->prep.q,at,n,6144*2);
             attention.out=rows(a->attention.out,at,n,6144*2);
             if(qsa) {
-                s=lie_cuda_qsa_rows_guarded_enqueue(&q,sticky,e);if(s!=LIE_OK)return s;
+                s=lie_cuda_qsa_rows_storage_guarded_enqueue(&q,cache_capacity,
+                    sticky,e);if(s!=LIE_OK)return s;
                 s=lie_cuda_qsa_select_guarded_enqueue(&selection,q.pool_status,q.row_status,e);if(s!=LIE_OK)return s;
             }
-            s=lie_cuda_attention_enqueue(&attention,e);if(s!=LIE_OK)return s;
+            s=lie_cuda_attention_storage_enqueue(&attention,cache_capacity,e);
+            if(s!=LIE_OK)return s;
             at+=n;previous=n;
         }
         s=lie_cuda_attn_tile_control(&control,a->prep.rows,previous,1,e);if(s!=LIE_OK)return s;
     } else {
         if(qsa) {
-            s=lie_cuda_qsa_score_guarded_enqueue(&a->index,a->prep.status,e);if(s!=LIE_OK)return s;
+            s=lie_cuda_qsa_score_storage_guarded_enqueue(&a->index,
+                cache_capacity,a->prep.status,e);if(s!=LIE_OK)return s;
             s=lie_cuda_qsa_select_guarded_enqueue(&a->selection,a->index.pool_status,
                 a->index.row_status,e);if(s!=LIE_OK)return s;
         } else {
@@ -141,7 +184,8 @@ lie_status lie_cuda_modelopt_attn_enqueue(const lie_cuda_modelopt_attn_args *a,l
                 .selection=a->selection};
             s=lie_cuda_attn_prefill_dense_reset_enqueue(&control,e);if(s!=LIE_OK)return s;
         }
-        s=lie_cuda_attention_enqueue(&a->attention,e);if(s!=LIE_OK)return s;
+        s=lie_cuda_attention_storage_enqueue(&a->attention,cache_capacity,e);
+        if(s!=LIE_OK)return s;
     }
     s=lie_cuda_attn_gate_enqueue(&a->gate,e);if(s!=LIE_OK)return s;
     return lie_cuda_modelopt_face_enqueue(&a->output,e);

@@ -1,6 +1,44 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt serial State GDN and dense attention — 2026-10-09
+
+The serial decode GDN binder now selects the original State's per-linear
+current/alternate recurrent banks, convolution history and four scratch
+tensors, then joins them to the layer projection and resident ModelOpt
+weights. It constructs a checked descriptor without advancing `State.cur` or
+committing the convolution window. Prompt GDN State/cut binding remains open.
+
+The serial text attention binder now maps the original State position and
+six cache planes to the resident ModelOpt scales and global RoPE, shared
+Buffers' Q/index/output arrays, and caller-owned device fault words. It
+checks the attention layer index and cache bit format. Prompt windows use
+the full-row output and tiled status control; decode uses the compact
+scratch output. The caller still owns cache growth, frontier, status
+allocation and completion. Image rotary history and multi-segment binding
+remain separate work.
+
+Attention ABI 2 separates the fixed `Buffers.AttnScratch` capacity from the
+current physical State cache extent. The binder derives the latter from the
+index-key cache plane; prep, QSA and attention use their existing storage
+entries so keys/values/pool loans match that extent while scores and
+partials retain fixed scratch strides. The logical context must fit the
+physical cache. This matches the original State's incremental growth
+contract without assuming the entire admitted window is allocated.
+
+The original `AttnScratch` allocates no QSA score array at capacities of
+2048 tokens or less and reserves only
+`ceil(min(capacity,2051)/512)` partial chunks. ModelOpt attention now accepts
+that absent score array, validates the dense status words and uses the
+capacity-sized attention storage entry. Prompt windows write into the full
+`Buffers.attn_o` result; decode borrows `AttnScratch.out`. It retains the original skip of
+pool/score/select numerical launches below the QSA threshold. Larger
+capacities keep the QSA path. This removes source-contract blockers; it does
+not yet establish numerical parity or a complete outer model owner.
+
+Strict local C17 syntax passed. CUDA compilation and original-weight
+inference remain deferred until the full path is bound.
+
 ## ModelOpt decode with BF16 MoE pairs — 2026-10-09
 
 Pinned TensorFold `decode.py` constructs its main decode `Buffers` with

@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_bind_serial_gdn` borrows the original State layout and
+view and binds the current/alternate recurrent banks, per-linear scratch and
+convolution history for a decode GDN branch. The caller retains the State and
+launch through completion and owns State advancement. The ModelOpt attention
+contract admits the absent QSA score buffer at capacity <=2048 and validates
+the actual capacity-sized attention partials.
+`lie_cuda_modelopt_bind_serial_text_attention` maps one State position/cache
+to the shared Buffers, resident scales and caller-owned fault words; it takes
+an explicit logical context and cache bit format and makes no cache commit.
+Attention ABI 2 records the physical `cache_capacity` separately from fixed
+scratch capacity; zero retains the fixed extent for existing constructors.
+The outer owner must supply and seal completed GPU faults.
+[Scope](ALGORITHM-PARITY.md#modelopt-serial-state-gdn-and-dense-attention--2026-10-09).
+
 `lie_cuda_modelopt_bind_*` converts borrowed shared Qwen buffer and ModelOpt
 scratch views into checked GPU arguments for embedding, BF16 HC, native
 faces, routed/shared MoE, PLE, GDN/attention branch faces and finish. The MoE

@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt serial State GDN and dense attention — 2026-10-09
+
+The C17 binder now derives one decode GDN descriptor directly from the
+original State's linear index, active/replacement recurrent banks,
+convolution history and scratch arrays. It leaves State commit with the
+outer owner. At capacities no greater than 2048, ModelOpt attention accepts
+the original absent QSA score buffer and uses the capacity-sized partial
+layout. Prompt attention binds the full-row result; decode binds the compact
+scratch result. A text-only single-segment attention binder maps the State
+position/cache planes, resident scales and caller-owned device fault words.
+Attention ABI 2 separates fixed scratch capacity from current physical
+State cache extent for incremental growth.
+Image/multi-segment attention, prompt GDN State binding, outer
+staging/completion and original-weight CUDA qualification remain open.
+Local strict syntax passed; no GPU/model benchmark ran.
+
 ## ModelOpt independent decode/MoE modes — 2026-10-09
 
 Corrected a concrete source-parity blocker: TensorFold main decode uses
