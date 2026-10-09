@@ -338,6 +338,29 @@ the original long-context diagnostic. If those counts remain near the floor,
 the more relevant target is the exact F32 dot path and its query reuse.
 [Source formulas and fixture arithmetic](../config/glm53-index-refine-bound-audit.json).
 
+The saved original-model 16K trace also separates the growth of two stages
+without requiring another GPU run. From the first to the last sparse 2K
+chunk, visible score cells rise exactly 5x (1,572,352 to 7,863,808 per
+layer); bounded exact-refinement kernel time rises 1.789x (208.273 to
+372.637 ms across 11 layers), and WMMA score time rises 3.659x (19.997 to
+73.164 ms). Actual passing-candidate counts are absent, so this is not a
+decomposition of refinement time into scanning and exact dots.
+
+At the final query of a 16K prompt the refinement grid has 512 CTAs, eight
+waves per CTA and one row check per wave; at 128K it caps at 1,024 CTAs and
+each wave checks four rows. The present rank-512 scheme forces at least
+12.5% of the 4,096 visible rows through exact scoring for that 16K query,
+but only 1.5625% of 32,768 rows at the 128K final query. Actual fractions
+can be higher, including 100% on a nonfinite fallback. Across complete
+prompts, the minimum exact-dot count rises 9x from 16K to 128K, while the
+full approximate-score scan rises 65.01x. These are source counts, not
+128K timing or DRAM measurements. A direct original-model long-context
+diagnostic needs the number of bound-passing rows by chunk and DSA layer
+alongside stage timing; run it separately from canonical PP/TG. Those counts
+determine whether dense candidate execution or the all-row WMMA producer
+deserves the next implementation effort.
+[Exact launch geometry and trace arithmetic](../config/glm53-index-refine-depth-geometry-audit.json).
+
 The current exact F32 prefill scorer also loads all 4,096 F32 query elements
 for each valid pool score. Across 11 DSA layers, that is 1.488 trillion
 logical query-element reads at 16K and 96.732 trillion at 128K. If none hit

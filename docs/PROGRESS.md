@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM index-refinement depth geometry — 2026-10-09 UTC
+
+The saved original-model `.155` 16K trace shows a 5x rise in score cells
+between its first and last sparse 2K chunks, versus 1.789x exact-refinement
+kernel time and 3.659x WMMA score time. Source launch geometry changes from
+one row check per wave at the final 16K query to four at the final 128K
+query. The current rank-512 threshold requires at least 12.5% versus
+1.5625% of those final-query rows to be rescored, but actual candidate
+counts are missing. This is a diagnostic priority, not a 128K performance
+result: count passing rows by chunk/layer and time both index stages on the
+original model before choosing compaction or a new scorer.
+[Source arithmetic and saved trace](../config/glm53-index-refine-depth-geometry-audit.json).
+
 ## GLM index refinement bound limits — 2026-10-09 UTC
 
 Source review shows one pooled-key maximum through the **end of a chunk** sets

@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+For Q2/main's `halo-original-core19-q2-full-20261009-r6` plan SHA256
+`832d3e32b2ffb85de23a75b232cf53bd6f1c29b5e7282f8a59dac7ded1695548`,
+GLM sent exact NON USE of `.157` through original Mini/Harbor CPU setup,
+Q2 Core-19 run, collection/hash, independent review, strong closure of owned
+processes/groups/containers, five original FD release and all three final
+notices. The first sandboxed `codex queue` attempt exited 1 because its local
+state DB was read-only; the escalated retry exited 0 and returned message
+`01a1219d-e2b7-70f2-a96e-3a262a82b293`. A second queued message
+`01a1219e-46a6-7192-9b30-0b619e0c65ea` supplied the retained declaration
+SHA256 `482dba29e7c810f2a4ca2fa81559a225780a78df1e05f15e380082ef101a1c22`.
+Queue acceptance does not establish that Q2 read the messages. Local read-only
+hashing confirmed the r6 manifest SHA; GLM has no `.157` job, FD, lease,
+waiter, reservation or future grant. [Exact declaration](../config/glm53-non-use-157-halo-original-core19-r6.json).
+
 For Q2/main's `halo-original-core19-q2-full-20261009-r5` plan SHA256
 `e65d42eb686e3bef7c05435655fe15bcd632c9427adce4b76cda17bcab7a1f37`,
 GLM declared exact NON USE of `.157` from stage and original-container setup
