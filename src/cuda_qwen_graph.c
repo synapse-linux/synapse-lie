@@ -284,6 +284,9 @@ lie_status lie_cuda_qwen_graph_step(lie_cuda_qwen_graph *g,const void *host,size
     } else {
         const lie_cuda_qwen_global_weights *w=lie_cuda_qwen_weights_global(g->weights);if(!w)return borrow_failed(g,e);
         uint64_t residual_bytes=(uint64_t)g->rows*g->c->hidden*g->c->hc_streams*2;
+        /* Pinned forward.py::finish first copies b.h to b.streams, then writes
+         * the final pending MoE branch into the copied streams. Keep this
+         * full-row copy before selecting the last prompt readout row. */
         r=lie_qwen_graph_copy_enqueue(g->h[0],g->h[1],residual_bytes,b.upstream,b.stream,e);if(r!=LIE_OK)goto failed;
         r=flush_pending(g,g->h[1],e);if(r!=LIE_OK)goto failed;b.input=g->h[1];
         if(g->head_mode==LIE_QWEN_HEAD_LAST || g->head_mode==LIE_QWEN_HEAD_NONE) {

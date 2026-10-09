@@ -48,6 +48,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   for one original specialization. The hash-matched original PTX confirms
   FP32-result mean additions with BF16 inputs, agreeing with pinned Python;
   native machine code and values remain open.
+- [x] Selected serial final-head handoff follows `forward.py::finish`: copy
+  the full residual streams, apply the pending MoE writeback, select the last
+  prompt row and its PSS, run the mixer readout, then project logits only when
+  requested. The source mapping includes the no-logits prompt piece; multiple
+  prompt ends and whole-model execution remain separate gates.
+  [Source receipt](benchmarks/2026-10-09/mlx-selected-finish-source.json).
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,

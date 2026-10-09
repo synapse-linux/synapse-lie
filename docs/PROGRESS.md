@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX selected final-head handoff — 2026-10-09
+
+The pinned TensorFold `forward.py::finish` copies the complete residual
+streams before applying the pending MoE writeback. The current C17 graph
+does the same, then selects the last prompt row and PSS for the mixer;
+readout still runs when the prompt piece requests no logits. An explicit
+source comment now protects that ordering from a premature copy removal.
+This closes a narrow source handoff review for serial text AR, not multiple
+prompt ends, current-build equality or throughput. No build or test ran.
+[Source receipt](benchmarks/2026-10-09/mlx-selected-finish-source.json).
+
 ## Patched MLX QSA pooling cubin correction — 2026-10-09
 
 Read-only disassembly of the already cached original SM121 `_pool` cubin shows

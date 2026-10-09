@@ -54,10 +54,13 @@ The established64-block/four-warp layout, eight rows per register group and
 eight channels per half-warp lane stay. This describes native source producer
 widths, not newly accepted original instruction widths or memory bandwidth.
 
-Existing reduction/FMA/division/sqrt chains, shared rotary math binding,
-BF16 boundaries, guards, MODE/BITS selection, kernel grids and shared arrays
-remain. Complete input/partner tiles can change register live ranges;
-registers, spills, occupancy and access cost remain unaccepted.
+Subsequent original-cubin inspection corrected the preparation and pool
+four-square FMA contractions and the pool's fused `1/128` mean/epsilon;
+the preparation mean retains its separate full division and epsilon add.
+The shared rotary math binding, BF16 boundaries, guards, MODE/BITS selection,
+kernel grids and shared arrays remain. Complete input/partner tiles can change
+register live ranges; registers, spills, occupancy and access cost remain
+unaccepted.
 
 ## Actual callers and remaining gates
 
