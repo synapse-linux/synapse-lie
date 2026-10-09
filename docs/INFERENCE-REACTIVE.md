@@ -157,6 +157,15 @@ under the existing policy. Full C++ source/toolchain removal is an additional
 required gate in [BACKEND.md](BACKEND.md#c17-milestone-and-complete-c-removal),
 and cannot be claimed from a C ABI or removal of the whole Gufo controller.
 
+The next local R2 slice extracts cumulative physical-prefix validation,
+scalar/batch admission, cancelled-row compaction and completed AR/MTP frontier
+checks into `lie_sequence_policy`, a C17 library shared with `lie_inference`.
+The adapter supplies copied neutral frontiers and retains the same numerical
+calls. C1/C2/C4/C8 control fixtures, reasoning/HTTP regressions and sanitizers
+pass without GPU use. Session storage and numerical operations still belong to
+the provider; this is not R2 completion or a repair of the optimized Q2 C2 drift.
+Original-weight checks are deferred while the frozen Core-19 runtime runs.
+
 ### Proposed completion and resource contract
 
 Names below describe semantics, not APIs or options already implemented.

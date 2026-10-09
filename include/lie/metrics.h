@@ -9,7 +9,7 @@ extern "C" {
 #define LIE_MAX_TAGS 4
 #define LIE_MAX_BUCKETS 12
 #define LIE_MAX_SERIES 128
-#define LIE_MAX_METERS 32
+#define LIE_MAX_METERS 64
 /* Copied at registration. No unregister: handles live until registry destruction.
  * Updates/snapshots are thread-safe. Destruction requires all users joined.
  * Callers supply a monotonic nanosecond clock; NULL selects CLOCK_MONOTONIC. */

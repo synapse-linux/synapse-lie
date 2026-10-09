@@ -128,6 +128,24 @@ static json_object *chat(const char *extra) {
   return j;
 }
 static void automatic_output_http(const char *api) {
+  /* Full names survive JSON escaping; field values never enter the error. */
+  char long_name[2049]; memset(long_name,'x',sizeof(long_name)-1);
+  long_name[sizeof(long_name)-1]=0;
+  const char *names[]={"lie_recovery","a\"b\\c\n","",long_name};
+  const char *error_paths[]={"/chat/completions","/responses"};
+  for(unsigned a=0;a<2;++a)for(size_t i=0;i<sizeof(names)/sizeof(*names);++i){
+    json_object *body=json_object_new_object();
+    json_object_object_add(body,"model",json_object_new_string("cpu-test-fixture"));
+    json_object_object_add(body,names[i],json_object_new_string("private-value-do-not-echo"));
+    json_object *reply=json_transfer(api,error_paths[a],"POST",
+      json_object_to_json_string_ext(body,JSON_C_TO_STRING_PLAIN),400);
+    json_object *error=field(reply,"error"), *parameter=field(error,"param");
+    require(json_object_is_type(parameter,json_type_string) &&
+      !strcmp(json_object_get_string(parameter),names[i]),"exact rejected parameter");
+    require(!strcmp(json_object_get_string(field(error,"code")),"unsupported_request_field"),"field refusal code");
+    require(strstr(json_object_to_json_string(reply),"private-value-do-not-echo")==NULL,"no rejected value disclosure");
+    json_object_put(reply);json_object_put(body);
+  }
   /* Synthetic non-EOS row proves the omitted budget exceeds the old128 cap. */
   const char *long_requests[] = {
       "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":\"user\",\"content\":\"LONG\"}]}",
@@ -661,6 +679,29 @@ static void budget_http(const char *api, const char *management) {
   }
   require(seen, "Prometheus and API share forced token ledger");
 }
+static void loop_http(const char *api,const char *management,bool stop){
+  json_object *before=json_transfer(management,"/actuator/llm","GET",NULL,200);
+  uint64_t prior=json_object_get_uint64(field(field(before,"token_loops"),"episodes"));
+  json_object_put(before);
+  for(unsigned reasoning=0;reasoning<2;++reasoning){
+    char body[512];snprintf(body,sizeof(body),
+      "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":\"user\",\"content\":\"TOKEN-LOOP\"}],\"reasoning_effort\":\"%s\",\"max_tokens\":320}",reasoning?"medium":"none");
+    json_object *response=json_transfer(api,"/chat/completions","POST",body,stop?503:200);
+    if(stop)require(lie_json_literal(field(field(response,"error"),"message"),"generation_loop_detected"),"loop stop has an explicit cancellation cause");
+    else require(json_object_get_uint64(field(field(response,"usage"),"completion_tokens"))==256,"report mode preserves generated output");
+    json_object_put(response);
+  }
+  json_object *after=json_transfer(management,"/actuator/llm","GET",NULL,200);
+  json_object *loops=field(after,"token_loops"),*last=field(loops,"last");
+  require(json_object_get_uint64(field(loops,"episodes"))==prior+2,"one loop episode per repeated run");
+  require(json_object_get_int(field(last,"period_tokens"))==4&&json_object_get_int(field(last,"detected_at"))==128,"physical period and exact first detection frontier");
+  require(lie_json_literal(field(last,"phase"),"reasoning")&&json_object_get_boolean(field(last,"stopped"))==stop,"core loop phase and stop action");
+  require(json_object_get_int(field(field(loops,"policy"),"max_period"))==256,"reported detector policy");
+  char expected[128];snprintf(expected,sizeof(expected),"llm_loop_episodes_total %llu\n",(unsigned long long)(prior+2));
+  char *prom=transfer(management,"/actuator/prometheus","GET",NULL,200);
+  require(strstr(prom,expected)!=NULL&&strstr(prom,"llm_loop_last_period 4\n"),"Prometheus and API share loop observations");
+  free(prom);json_object_put(after);
+}
 static size_t abandon_collect(char *p, size_t s, size_t n, void *arg) {
   size_t bytes = collect(p, s, n, arg);
   buffer *b = arg;
@@ -821,8 +862,9 @@ static uint64_t response_sequences(const char *text, int64_t after) {
   return last;
 }
 int main(int argc, char **argv) {
-  require(argc == 2 || (argc == 3 && !strcmp(argv[2], "mtp13")),
-          "server path and optional mtp13");
+  require(argc == 2 || (argc == 3 && (!strcmp(argv[2], "mtp13")||!strcmp(argv[2],"loop-stop"))),
+          "server path and optional mtp13 or loop-stop");
+  bool loop_stop=argc==3&&!strcmp(argv[2],"loop-stop");
   atexit(cleanup);
   int a, b;
   unsigned ap = reserve(&a), mp = reserve(&b);
@@ -838,7 +880,7 @@ int main(int argc, char **argv) {
   require(owned >= 0, "fork");
   if (!owned) {
     setenv("PATH", "/nonexistent-native-openai-test", 1);
-    if (argc == 3) {
+    if (argc == 3&&!loop_stop) {
       execl(argv[1], argv[1], "--model", ":fixture:", "--model-mtp",
             ":wide-fixture:", "--model-id", "cpu-test-fixture", "--host",
             "127.0.0.1", "--port", aps, "--management-port", mps, "--context",
@@ -849,7 +891,8 @@ int main(int argc, char **argv) {
     execl(argv[1], argv[1], "--model", ":fixture:", "--model-id",
           "cpu-test-fixture", "--host", "127.0.0.1", "--port", aps,
           "--management-port", mps, "--context", "2048", "--prefill-chunk",
-          "16", "--max-active", "8", "--kv-cache-ram-mb", "0", (char *)NULL);
+          "16", "--max-active", "8", "--kv-cache-ram-mb", "0",
+          "--loop-detection",loop_stop?"stop":"report","--debug-loops",(char *)NULL);
     _exit(127);
   }
   bool ready = false;
@@ -866,6 +909,8 @@ int main(int argc, char **argv) {
   require(ready, "readiness");
   char management[128];
   snprintf(management, sizeof(management), "http://127.0.0.1:%u", mp);
+  loop_http(api,management,loop_stop);
+  if(loop_stop){cleanup();puts("PASS: explicit token loop cancellation and shared metrics (CPU fixture).");return 0;}
   budget_http(api, management);
   reasoning_http(api);
   thought_only_http(api);

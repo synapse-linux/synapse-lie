@@ -7,6 +7,7 @@
 #error "Gufo adapter requires explicit opt-in; see docs/BACKEND.md"
 #endif
 #include "lie/executor.h"
+#include "lie/sequence_policy.h"
 #include "lie/prefill.h"
 #include "lie/qwen_chat.h"
 #include "lie/mtp.h"
@@ -115,6 +116,23 @@ template<class F> lie_status guarded(const std::shared_ptr<Runtime> &r, lie_erro
 }
 lie_status failed(const std::shared_ptr<Runtime> &r, lie_error *e, const std::string &message) noexcept {
     r->failed = true; lie_gufo_quiesce_or_exit(); return error(e, LIE_BACKEND_FAILED, message.c_str());
+}
+/* C17 owns frontier admission and confirmation. These borrowed snapshots do
+ * not transfer Gufo Session storage or numerical forward ownership. */
+static lie_sequence_frontier frontier(lie_sequence *s) noexcept {
+    return {s,s->runtime.get(),static_cast<uint32_t>(s->session->Position()),
+        static_cast<uint32_t>(s->session->ContextSize()),s->runtime->model->VocabSize(),
+        s->session->IsValid(),s->stopped,s->cancelled.load(),s->forced_token};
+}
+static lie_status plan_decode(lie_sequence *const *rows,const uint32_t *limits,
+    size_t n,uint32_t capacity,uint32_t burst,lie_sequence_decode_plan *plan,lie_error *e) {
+    std::array<lie_sequence_frontier,LIE_DECODE_MAX_ROWS> views{};
+    for(size_t i=0;i<n;++i) {
+        if(!rows[i]||rows[i]->runtime!=rows[0]->runtime)
+            return error(e,LIE_INVALID,"batch model mismatch");
+        views[i]=frontier(rows[i]);
+    }
+    return lie_sequence_plan_decode(views.data(),limits,n,capacity,burst,plan,e);
 }
 /* Only lifetime glue stays C++. C17 owns admission, reservations, history and
  * actual-frontier confirmation. Rejected target rows/predictor work are excluded. */
@@ -819,13 +837,11 @@ extern "C" lie_status lie_sequence_configure_prefill(lie_sequence *s,uint32_t ch
 extern "C" lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *prefix, size_t n, lie_error *e) {
     if (!s || !prefix || !n) return error(e, LIE_INVALID, "empty/invalid prefill");
     return guarded(s->runtime, e, [&] {
-        if (s->cancelled.load()) return error(e, LIE_CANCELLED, "cancelled before submission");
-        if (s->stopped || !s->session->IsValid()) return error(e, LIE_INVALID, "sequence cannot prefill");
         const auto prior = s->session->Tokens();
-        if (n < prior.size() || n > s->session->ContextSize() || n - prior.size() > (s->prefill_chunk?s->prefill_chunk:s->runtime->chunk) ||
-            !std::equal(prior.begin(), prior.end(), prefix)) return error(e, LIE_INVALID, "prefix frontier/chunk mismatch");
-        for (size_t i = 0; i < n; ++i) if (prefix[i] < 0 || static_cast<uint32_t>(prefix[i]) >= s->runtime->model->VocabSize())
-            return error(e, LIE_INVALID, "prefill token outside vocabulary");
+        const auto view = frontier(s);
+        auto admission=lie_sequence_check_prefill(&view,prior.data(),prior.size(),prefix,n,
+            s->prefill_chunk?s->prefill_chunk:s->runtime->chunk,e);
+        if(admission!=LIE_OK)return admission;
         std::string message;
         SteeringStep steering;auto rc=steering.prepare(s,n,e);if(rc!=LIE_OK)return rc;
         AttentionDispatchStep dispatch(&s->runtime->attention_dispatch,n>prior.size());
@@ -894,8 +910,10 @@ extern "C" lie_status lie_sequence_decode(lie_sequence *s, lie_decode_result *ou
     *out = {};
     return guarded(s->runtime, e, [&] {
         if (s->cancelled.load()) return error(e, LIE_CANCELLED, "cancelled before submission");
-        if (s->stopped || !s->session->Position() || s->session->Position() >= s->session->ContextSize())
-            return error(e, LIE_INVALID, "decode frontier unavailable/full/stopped");
+        const auto view=frontier(s);const uint32_t limit=1;
+        lie_sequence_decode_plan plan{};
+        auto admission=lie_sequence_plan_decode(&view,&limit,1,1,1,&plan,e);
+        if(admission!=LIE_OK)return admission;
         if (!s->sampling_started) { const auto tokens=s->session->Tokens();
             std::vector<gufo::sampling::TokenId> history(tokens.begin(),tokens.end());
             s->sampler.ResetHistory(history); s->sampling_started=true; }
@@ -904,7 +922,9 @@ extern "C" lie_status lie_sequence_decode(lie_sequence *s, lie_decode_result *ou
         if (!s->session->DecodeStep(1, s->sampler, &result, &message, s->stop_at_eos)) return failed(s->runtime, e, message);
         rc=steering.complete(s,e);if(rc!=LIE_OK)return rc;
         if (s->cancelled.load()) return error(e, LIE_CANCELLED, "cancelled after completed decode; output suppressed");
-        if (result.tokens.size() > 1) return failed(s->runtime, e, "unexpected AR result");
+        if(lie_sequence_check_decode(&view,1,result.tokens.data(),result.tokens.size(),
+            result.stop?1u:0u,s->session->Position(),e)!=LIE_OK)
+            return failed(s->runtime,e,"invalid_decode_frontier");
         s->stopped = result.stop;
         s->forced_token = -1;
         *out = {result.tokens.empty() ? -1 : result.tokens.front(), static_cast<uint32_t>(result.tokens.size()),
@@ -917,22 +937,19 @@ extern "C" lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,li
     for(size_t i=0;i<n;++i)out[i]={LIE_INVALID,{}};
     auto r=rows[0]->runtime;
     auto status=owner(r,e);if(status!=LIE_OK)return status;
-    if(n>r->width)return error(e,LIE_INVALID,"batch exceeds admitted capacity");
-    for(size_t i=0;i<n;++i){
-        if(!rows[i]||rows[i]->runtime!=r)return error(e,LIE_INVALID,"batch model mismatch");
-        for(size_t j=0;j<i;++j)if(rows[i]==rows[j])return error(e,LIE_INVALID,"duplicate batch sequence");
-        if(!rows[i]->cancelled.load()&&(rows[i]->stopped||!rows[i]->session->IsValid()||
-           !rows[i]->session->Position()||rows[i]->session->Position()>=rows[i]->session->ContextSize()))
-            return error(e,LIE_INVALID,"batch frontier unavailable/full/stopped");
-    }
+    std::array<uint32_t,LIE_DECODE_MAX_ROWS> limits{};limits.fill(1);
+    lie_sequence_decode_plan plan{};
+    status=plan_decode(rows,limits.data(),n,r->width,1,&plan,e);
+    if(status!=LIE_OK)return status;
     status=guarded(r,e,[&]{
         std::array<qfn::Session::DecodeResult,LIE_DECODE_MAX_ROWS> results;
         std::array<qfn::Session::BatchOutcome,LIE_DECODE_MAX_ROWS> outcomes;
         std::array<qfn::Session::DecodeRequest,LIE_DECODE_MAX_ROWS> requests;
         std::array<SteeringStep,LIE_DECODE_MAX_ROWS> steering;
         std::array<size_t,LIE_DECODE_MAX_ROWS> map{};size_t active=0;
-        for(size_t i=0;i<n;++i){
-            auto s=rows[i];out[i]={LIE_CANCELLED,{}};
+        for(size_t i=0;i<n;++i)out[i]={LIE_CANCELLED,{}};
+        for(size_t a=0;a<plan.active;++a){
+            size_t i=plan.indices[a];auto s=rows[i];
             if(s->cancelled.load())continue;
             auto rc=steering[active].prepare(s,static_cast<uint64_t>(s->session->Position())+1,e);if(rc!=LIE_OK)return rc;
             if(!s->sampling_started){auto ids=s->session->Tokens();
@@ -946,7 +963,10 @@ extern "C" lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,li
             outcomes[0].completed=true;
         }else if(active>1&&!qfn::Session::DecodeBatch({requests.data(),active},&message))return failed(r,e,message);
         for(size_t k=0;k<active;++k){auto i=map[k];auto s=rows[i];auto &d=results[k];
-            if(!outcomes[k].completed||d.tokens.size()>1)return failed(r,e,"unconfirmed batch outcome");
+            if(!outcomes[k].completed ||
+               lie_sequence_check_decode(&plan.rows[i],plan.limits[i],d.tokens.data(),
+                 d.tokens.size(),d.stop?1u:0u,s->session->Position(),e)!=LIE_OK)
+                return failed(r,e,"unconfirmed batch outcome");
             auto rc=steering[k].complete(s,e);if(rc!=LIE_OK)return rc;
             s->stopped=d.stop;
             s->forced_token=-1;
@@ -963,17 +983,12 @@ extern "C" lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const u
     for(size_t i=0;i<n;++i){out[i]={};out[i].status=LIE_INVALID;}
     auto r=rows[0]->runtime;
     auto status=owner(r,e);if(status!=LIE_OK)return status;
-    for(size_t i=0;i<n;++i)if(!limits[i]||limits[i]>r->drafts+1||limits[i]>LIE_MTP_MAX_OUTPUT||
-        (rows[i]&&rows[i]->forced_token>=0&&limits[i]!=1))return error(e,LIE_INVALID,"invalid verified-output reservation");
+    for(size_t i=0;i<n;++i)if(limits[i]>LIE_MTP_MAX_OUTPUT)
+        return error(e,LIE_INVALID,"invalid verified-output reservation");
     if(!r->model->HasMtp())return error(e,LIE_UNSUPPORTED,"predictor not admitted");
-    if(n>r->width)return error(e,LIE_INVALID,"batch exceeds admitted capacity");
-    for(size_t i=0;i<n;++i){
-        if(!rows[i]||rows[i]->runtime!=r)return error(e,LIE_INVALID,"batch model mismatch");
-        for(size_t j=0;j<i;++j)if(rows[i]==rows[j])return error(e,LIE_INVALID,"duplicate batch sequence");
-        if(!rows[i]->cancelled.load()&&(rows[i]->stopped||!rows[i]->session->IsValid()||
-           !rows[i]->session->Position()||rows[i]->session->Position()>=rows[i]->session->ContextSize()))
-            return error(e,LIE_INVALID,"batch frontier unavailable/full/stopped");
-    }
+    lie_sequence_decode_plan plan{};
+    status=plan_decode(rows,limits,n,r->width,r->drafts+1,&plan,e);
+    if(status!=LIE_OK)return status;
     status=guarded(r,e,[&]{
         std::array<qfn::Session::DecodeResult,LIE_DECODE_MAX_ROWS> results;
         std::array<qfn::Session::BatchOutcome,LIE_DECODE_MAX_ROWS> outcomes;
@@ -981,10 +996,11 @@ extern "C" lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const u
         std::array<qfn::Session::SpeculativeStats,LIE_DECODE_MAX_ROWS> before{};
         std::array<SteeringStep,LIE_DECODE_MAX_ROWS> steering;
         std::array<size_t,LIE_DECODE_MAX_ROWS> map{};size_t active=0;
-        for(size_t i=0;i<n;++i){
-            auto s=rows[i];out[i]={};out[i].status=LIE_CANCELLED;
+        for(size_t i=0;i<n;++i){out[i]={};out[i].status=LIE_CANCELLED;}
+        for(size_t a=0;a<plan.active;++a){
+            size_t i=plan.indices[a];auto s=rows[i];
             if(s->cancelled.load())continue;
-            const uint64_t maximum=std::min<uint64_t>(s->session->ContextSize(),static_cast<uint64_t>(s->session->Position())+limits[i]);
+            const uint64_t maximum=plan.maximum[i];
             auto rc=steering[active].prepare(s,maximum,e);if(rc!=LIE_OK)return rc;
             if(!s->sampling_started){auto ids=s->session->Tokens();
                 std::vector<gufo::sampling::TokenId> history(ids.begin(),ids.end());
@@ -998,7 +1014,10 @@ extern "C" lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const u
             outcomes[0].completed=true;
         }else if(active>1&&!qfn::Session::DecodeBatch({requests.data(),active},&message))return failed(r,e,message);
         for(size_t k=0;k<active;++k){auto i=map[k];auto s=rows[i];auto &d=results[k];
-            if(!outcomes[k].completed||d.tokens.size()>limits[i])return failed(r,e,"unconfirmed batch outcome");
+            if(!outcomes[k].completed ||
+               lie_sequence_check_decode(&plan.rows[i],plan.limits[i],d.tokens.data(),
+                 d.tokens.size(),d.stop?1u:0u,s->session->Position(),e)!=LIE_OK)
+                return failed(r,e,"unconfirmed batch outcome");
             auto rc=steering[k].complete(s,e);if(rc!=LIE_OK)return rc;
             s->stopped=d.stop;
             s->forced_token=-1;

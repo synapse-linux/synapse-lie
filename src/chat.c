@@ -24,8 +24,10 @@ static bool literal(json_object *j, const char *value) {
            (size_t)json_object_get_string_len(j) == strlen(value) &&
            !memcmp(json_object_get_string(j), value, strlen(value));
 }
-bool lie_chat_parse(const char *body, size_t bytes, const char *model_id,
-                    lie_chat_request *out, char error[256]) {
+bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_id,
+                    lie_chat_request *out, char error[256], char **parameter) {
+  if (parameter)
+    *parameter = NULL;
   if (!out || !error)
     return false;
   memset(out, 0, sizeof(*out));
@@ -62,8 +64,11 @@ bool lie_chat_parse(const char *body, size_t bytes, const char *model_id,
         strcmp(name, "user") && strcmp(name, "safety_identifier") &&
         strcmp(name, "service_tier") && strcmp(name, "reasoning_effort") &&
         strcmp(name, "reasoning_budget") &&
-        strcmp(name, "dir_steering_plan"))
+        strcmp(name, "dir_steering_plan")) {
+      if (parameter && !(*parameter = strdup(name)))
+        why = "allocation_failed";
       goto fail;
+    }
   }
   json_object *v;
   why = "unknown_model";
@@ -324,4 +329,8 @@ fail:
   lie_chat_free(out);
   snprintf(error, 256, "%s", why);
   return false;
+}
+bool lie_chat_parse(const char *body, size_t bytes, const char *model_id,
+                    lie_chat_request *out, char error[256]) {
+  return lie_chat_parse_detailed(body, bytes, model_id, out, error, NULL);
 }

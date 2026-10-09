@@ -1,0 +1,113 @@
+{
+  "collection": {
+    "at_utc": "2026-10-09T17:55:25.640394+00:00",
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-original-core19-q2-full-20261009-r6/q2/benchmark/jobs/lie-original-q2-r6-01-break-filter-js-from-html/break-filter-js-from-html__g5U2VJR/agent/trajectory.json",
+    "sha256": "5223179f62455d8b05c197ee630bfe27d1603c661ee41af5177f8039f90b7def",
+    "state": "RUNNER-01",
+    "task_results": []
+  },
+  "empty_agent_steps": [
+    {
+      "step": 3,
+      "timestamp": "2026-10-09T17:19:29.106716+00:00",
+      "metrics": {
+        "prompt_tokens": 2330,
+        "completion_tokens": 16039,
+        "cached_tokens": 919
+      },
+      "reasoning_bytes": 57540,
+      "close_markers_in_returned_reasoning": 0,
+      "largest_exact_paragraph_repetitions": 21
+    },
+    {
+      "step": 4,
+      "timestamp": "2026-10-09T17:23:19.816722+00:00",
+      "metrics": {
+        "prompt_tokens": 2382,
+        "completion_tokens": 6350,
+        "cached_tokens": 2330
+      },
+      "reasoning_bytes": 21926,
+      "close_markers_in_returned_reasoning": 0,
+      "largest_exact_paragraph_repetitions": 10
+    },
+    {
+      "step": 5,
+      "timestamp": "2026-10-09T17:29:35.874620+00:00",
+      "metrics": {
+        "prompt_tokens": 2434,
+        "completion_tokens": 10377,
+        "cached_tokens": 2382
+      },
+      "reasoning_bytes": 38563,
+      "close_markers_in_returned_reasoning": 0,
+      "largest_exact_paragraph_repetitions": 9
+    },
+    {
+      "step": 6,
+      "timestamp": "2026-10-09T17:31:35.965308+00:00",
+      "metrics": {
+        "prompt_tokens": 2486,
+        "completion_tokens": 3291,
+        "cached_tokens": 2434
+      },
+      "reasoning_bytes": 12185,
+      "close_markers_in_returned_reasoning": 0,
+      "largest_exact_paragraph_repetitions": 11
+    },
+    {
+      "step": 7,
+      "timestamp": "2026-10-09T17:33:47.773265+00:00",
+      "metrics": {
+        "prompt_tokens": 2538,
+        "completion_tokens": 3615,
+        "cached_tokens": 2486
+      },
+      "reasoning_bytes": 14389,
+      "close_markers_in_returned_reasoning": 0,
+      "largest_exact_paragraph_repetitions": 38
+    },
+    {
+      "step": 9,
+      "timestamp": "2026-10-09T17:43:08.525895+00:00",
+      "metrics": {
+        "prompt_tokens": 3486,
+        "completion_tokens": 14595,
+        "cached_tokens": 2590
+      },
+      "reasoning_bytes": 53380,
+      "close_markers_in_returned_reasoning": 0,
+      "largest_exact_paragraph_repetitions": 21
+    },
+    {
+      "step": 10,
+      "timestamp": "2026-10-09T17:49:10.413112+00:00",
+      "metrics": {
+        "prompt_tokens": 3538,
+        "completion_tokens": 10028,
+        "cached_tokens": 3486
+      },
+      "reasoning_bytes": 37215,
+      "close_markers_in_returned_reasoning": 0,
+      "largest_exact_paragraph_repetitions": 13
+    }
+  ],
+  "empty_step_completion_tokens": 64295,
+  "saved_steps": 11,
+  "limits": [
+    "ATIF normalized trajectory is not a raw HTTP request/response capture.",
+    "Paragraph repetition is evidence of repeated output, not a numerical-correctness diagnosis.",
+    "Absence of a close marker in the already-separated reasoning channel is not evidence that the raw model stream omitted it.",
+    "No raw wire request/response or sampled EOS token is retained by these artifacts.",
+    "No final task verdict at this observation; no new job or profile change."
+  ],
+  "schema": "synapse-lie.core19-empty-answer-observation.v1",
+  "runtime_manifest_sha256": "832d3e32b2ffb85de23a75b232cf53bd6f1c29b5e7282f8a59dac7ded1695548",
+  "next_controls": [
+    "Capture exact wire request, effective sampling, physical IDs and prefill frontiers; ATIF reconstruction must be labelled if raw wire is unavailable.",
+    "Use one identical physical input and schedule: cold uninterrupted, capture-only, and capture/restore at the same frontier. Compare full logits before sampling and fixed continuations.",
+    "Compare full-chunk cold prefill separately to isolate changed chunk geometry; text-prefix ON/OFF may change input IDs and must not be called a matched restore test when they differ.",
+    "Only after state/input parity, compare effective model preset and declared reasoning budget as separate profiles; leave the original benchmark unchanged."
+  ],
+  "gpu_status": "DEFERRED_NOT_ADMITTED"
+}

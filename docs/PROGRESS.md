@@ -1,6 +1,86 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core-19 stopped by owner; Q2 prefill rechecked — October 9, 2026
+
+The owner ends the original Mini r6 run after two verifier passes:
+`break-filter-js-from-html` and `fix-ocaml-gc`. The third task, `pypi-server`,
+is interrupted; sixteen tasks never start. This is two completed receipts,
+not a completed Core-19 suite. Session exit 1 records the requested interruption;
+independent review exits 0. Process groups, containers and all five lease FDs
+are retired, and three final notices finish at 19:53:51 UTC.
+
+The subsequent unchanged Q2 `lie-bench` recheck measures **1588.45, 1515.70,
+1500.85 and 1487.92 prefill token/s** at 2K/4K/6K/8K, with 2048 new tokens
+per point. The 8K point is below 1500. Decode measures 27.53–27.98 token/s.
+All four output sequences and prefill/decode logits hashes match the earlier
+optimized walk. CPU peaks at 80.5 C. Review, strong closure, five-FD release
+and three final notices finish at 19:59:09 UTC. No GPU window remains active.
+The [receipt and raw results](development/validation/q2-prefill-recheck-and-core19-close-2026-10-09.json)
+bind the two runs, original source/binary identities, timing and closure.
+
+The API rejected-field correction, shared C17 sequence admission and token-loop
+diagnostics are applied after that baseline. Their implementation is unchanged
+from the focused normal/sanitized CPU checks below. The GPU results qualify the
+baseline binary, not these later changes. Default loop mode remains REPORT;
+consecutive-sequence suppression during sampling is not implemented. Empty
+answers, exact terminal-token observation, C2 drift and the remaining agent
+prefill gap remain open. Earlier active-run observations below are historical.
+
+## Token-loop detector: local CPU implementation — October 9, 2026
+
+The shared core now observes exact consecutive accepted output-ID repetition,
+reporting period, repetitions, output offsets and reasoning/answer phase.
+Default REPORT preserves output; OFF skips the scan and explicit STOP cancels
+only the affected job after its completed AR/MTP burst. Existing request ABI,
+sampling and reasoning-budget behavior stay unchanged. API, Prometheus and
+`--debug-loops` read the same authoritative snapshots. The current GPU benchmark
+is unchanged and has no detector retrofitted into its frozen binary.
+
+Seven focused CTest cases pass normally and with ASan/UBSan/LeakSanitizer:
+period bounds and interruptions, unchanged report output, admission copies,
+peer isolation, AR/MTP usage, core reasoning, HTTP and metrics. Initial setup
+failure (new CMake target before regeneration) and HTTP startup failure (the
+new metric families exceeded the old 32-family bound) remain in the
+[host receipt](development/validation/token-loop-host-2026-10-09.json).
+The bounded registry now supports 64 families, with refusal-at-capacity tested.
+GPU overhead, diagnosis of the actual repeated period in r6 and model quality
+remain unqualified. Detection is a diagnostic heuristic, not an inference fix.
+
+## Original Mini empty-answer audit and local checkpoint — October 9, 2026
+
+The first r6 task subsequently **passes at 18:05:17 UTC**. The final audit
+matches seven empty replies to seven JSON warnings and seven core thought-only
+STOPs, plus one 16,384-token reasoning truncation. These replies consume
+80,679 of the core's 87,460 generated tokens (92.2%). No executor or semantic
+failure is recorded. Local sanitized replay passes 351 framing controls;
+core/HTTP fixtures pass as well, without demonstrating a lost answer in those
+layers. Numerical state/input parity and actual terminal-token observation
+remain open. The [final task audit](development/validation/core19-r6-first-task-final-audit-2026-10-09.json)
+observes task 2 running at 18:10:46 UTC; it is not a suite-completion receipt.
+
+At 17:55 UTC the frozen r6 original-Mini Q2 run remains on its first task,
+with 11 saved steps and no verifier result. Seven saved agent replies contain
+reasoning and no answer/commands, accounting for 64,295 completion tokens.
+Identical paragraphs repeat up to 38 times. The earlier 17:45 core snapshot
+records six thought-only stops and zero executor/semantic failures; later
+trajectory entries are not retroactively attributed to that earlier snapshot.
+Decode remains about 27.8 token/s. The [observation](development/validation/core19-r6-empty-answers-2026-10-09.json)
+retains timestamps, the collected trajectory hash, limits and matched-input
+controls. It does not identify a numerical or cache defect. Raw wire replies
+and the actual selected EOS IDs are missing; a normalized trajectory cannot
+replace them. GPU comparisons remain deferred; Mini/client/profile are unchanged.
+
+The separate local worktree also corrects unknown Chat/Responses field errors:
+`error.param` now names the rejected field without exposing its value. A C17
+sequence policy extracts prefix/batch admission and completed-frontier checks
+from the transitional adapter and shares them with inference. Five focused
+CPU controls pass normally and with unsuppressed ASan/UBSan/LeakSanitizer;
+base and state-enabled adapter syntax checks pass. Initial manual compiler
+setup failures are retained in the [host receipt](development/validation/reactive-sequence-api-host-2026-10-09.json).
+No GPU forward, C2 repair, async execution or performance acceptance is claimed.
+Further reactive work is parked while the owner prioritizes the empty replies.
+
 ## Core-19 restart uses the original client — October 9, 2026
 
 The owner requires unmodified Terminal Bench Mini and Harbor. The next Q2

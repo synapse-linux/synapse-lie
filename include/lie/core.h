@@ -10,6 +10,7 @@
 #include "lie/prefill.h"
 #include "lie/scheduler.h"
 #include "lie/diagnostics.h"
+#include "lie/token_loop.h"
 #include "lie/throughput.h"
 #include <stdbool.h>
 #include <stdint.h>
@@ -186,6 +187,15 @@ lie_status lie_core_trace_enable(lie_core *, bool, lie_error *);
  * retain earlier enabled intervals. Snapshots never enable/reset diagnostics. */
 lie_status lie_core_diagnostics_enable(lie_core *, bool, lie_error *);
 lie_status lie_core_diagnostics_snapshot(lie_core *, lie_diagnostics_info *, lie_error *);
+/* Admission-copied loop policy. Default REPORT observes exact output IDs only;
+ * STOP explicitly cancels that job after its completed decode burst, preserving
+ * physical usage and normal cancellation semantics. It never changes sampling,
+ * fabricates EOS/answers or poisons peer jobs. OFF performs no token scan.
+ * Snapshots use existing metadata gates and make no provider calls. Existing
+ * request/options/info layouts and ABI remain unchanged. */
+lie_status lie_core_set_loop_policy(lie_core *, const lie_loop_options *, lie_error *);
+lie_status lie_core_loop_snapshot(lie_core *, lie_loop_info *, lie_error *);
+lie_status lie_job_loop_snapshot(lie_job *, lie_loop_report *, lie_error *);
 /* 1 copied event, 0 empty, -1 invalid destination; no provider call/wait. */
 int lie_core_trace_next(lie_core *, lie_schedule_event *);
 /* Copied under the core gate in any state. Tagged output required; refusal

@@ -151,10 +151,15 @@ json_object *lie_chat_history_json(const lie_core_request *r) {
   }
   return messages;
 }
-bool lie_responses_parse_history(const char *body, size_t bytes,
+bool lie_responses_parse_history_detailed(const char *body, size_t bytes,
                                  const char *model,
                                  const lie_core_request *history,
-                                 lie_chat_request *out, char error[256]) {
+                                 lie_chat_request *out, char error[256],
+                                 char **parameter) {
+  if (parameter)
+    *parameter = NULL;
+  if (!out || !error)
+    return false;
   memset(out, 0, sizeof(*out));
   snprintf(error, 256, "invalid_responses_request");
   bool ok = false;
@@ -192,8 +197,20 @@ bool lie_responses_parse_history(const char *body, size_t bytes,
   json_object *chat = json_object_new_object(),
               *messages = json_object_new_array();
   json_object_object_add(chat, "messages", messages);
-  if (!ok || !fields(root, allowed, sizeof(allowed) / sizeof(*allowed)))
+  if (!ok || !json_object_is_type(root, json_type_object))
     goto fail;
+  json_object_object_foreach(root, name, value) {
+    (void)value;
+    bool found = false;
+    for (size_t i = 0; i < sizeof(allowed) / sizeof(*allowed); ++i)
+      if (!strcmp(name, allowed[i])) { found = true; break; }
+    if (!found) {
+      snprintf(error, 256, "unsupported_request_field");
+      if (parameter && !(*parameter = strdup(name)))
+        snprintf(error, 256, "allocation_failed");
+      goto fail;
+    }
+  }
   json_object *previous = get(root, "previous_response_id");
   if (previous && (!lie_json_text(previous) ||
                    !json_object_get_string_len(previous) || !history)) {
@@ -543,6 +560,12 @@ fail:
   json_object_put(root);
   json_object_put(chat);
   return false;
+}
+bool lie_responses_parse_history(const char *body, size_t bytes, const char *model,
+                                 const lie_core_request *history,
+                                 lie_chat_request *out, char error[256]) {
+  return lie_responses_parse_history_detailed(body, bytes, model, history,
+                                              out, error, NULL);
 }
 bool lie_responses_parse(const char *body, size_t bytes, const char *model,
                          lie_chat_request *out, char error[256]) {

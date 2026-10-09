@@ -15,6 +15,39 @@ static void rejects(const char *body) {
     assert(!lie_chat_parse(body,strlen(body),"m",&r,error));
     assert(error[0] && !r.count);
 }
+static void rejected_parameter(void) {
+    lie_chat_request *r = malloc(sizeof(*r));
+    assert(r);
+    char long_name[2049]; memset(long_name, 'x', sizeof(long_name)-1);
+    long_name[sizeof(long_name)-1] = 0;
+    const char *names[] = {"lie_recovery", "a\"b\\c\n", "", long_name};
+    for (unsigned api=0; api<2; ++api) {
+        for (size_t i=0; i<sizeof(names)/sizeof(*names); ++i) {
+            json_object *body=json_object_new_object();
+            json_object_object_add(body, "model", json_object_new_string("m"));
+            json_object_object_add(body, names[i], json_object_new_string("private-value"));
+            const char *text=json_object_to_json_string_ext(body,JSON_C_TO_STRING_PLAIN);
+            char error[256], *parameter=NULL;
+            bool ok=api ? lie_responses_parse_history_detailed(text,strlen(text),"m",NULL,r,error,&parameter)
+                        : lie_chat_parse_detailed(text,strlen(text),"m",r,error,&parameter);
+            assert(!ok && !r->count && !r->json_owner);
+            assert(!strcmp(error,"unsupported_request_field"));
+            json_object_put(body); /* Diagnostic outlives parser and input JSON. */
+            assert(parameter && !strcmp(parameter,names[i]));
+            free(parameter);
+        }
+        char error[256], *parameter=NULL;
+        assert(!(api ? lie_responses_parse_history_detailed("{",1,"m",NULL,r,error,&parameter)
+                     : lie_chat_parse_detailed("{",1,"m",r,error,&parameter)));
+        assert(!parameter && !r->json_owner);
+        const char *valid=api ? "{\"model\":\"m\",\"input\":\"x\"}"
+            : "{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}]}";
+        assert(api ? lie_responses_parse_history_detailed(valid,strlen(valid),"m",NULL,r,error,&parameter)
+                   : lie_chat_parse_detailed(valid,strlen(valid),"m",r,error,&parameter));
+        assert(!parameter && !error[0]); lie_chat_free(r);
+    }
+    free(r);
+}
 static void sampling_filters(void) {
     const char *prefixes[] = {
         "{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}]}",
@@ -177,6 +210,7 @@ static void reasoning_requests(void) {
           "],\"chat_template_kwargs\":{\"enable_thinking\":1}}");
 }
 int main(void) {
+    rejected_parameter();
   reasoning_requests();
   sampling_filters();
   seeded_generation_controls();

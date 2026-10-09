@@ -1,5 +1,48 @@
 # Experimental transitional execution ABI 5
 
+## C17 sequence admission and completed frontiers
+
+`lie/sequence_policy.h` adds an allocation-free, owner-only policy library.
+It accepts borrowed opaque model/sequence identities and copied scalar frontiers;
+it never dereferences device/provider objects. Prefill checks cumulative physical
+IDs, context, chunk size, validity and cancellation before submission. Batch
+admission verifies every row, duplicate handles, model identity, output budgets
+and forced-token reservations before atomically publishing the active row map.
+Cancelled rows retain their cohort identity but consume no dispatch slot.
+
+Completed AR/MTP output is checked for token range, reserved output, stop flags
+and exact position advancement before publication. Capacity arithmetic cannot
+wrap at the context boundary. Both `lie_inference_run` and the transitional
+provider use this same check. No existing executor structs/ABI versions change.
+Callers still pin handles and recheck cancellation before submission/after
+completion; a snapshot is not a cancellation latch or a device ticket.
+
+This is a control extraction. Gufo still owns session storage, forward execution
+and numerical synchronization. No async completion, kernel change, C2 parity
+repair or GPU-performance improvement is claimed by these CPU checks.
+
+## Token-loop observation ABI 1
+
+`lie/token_loop.h` supplies a model-neutral C17 exact-period detector and tagged
+policy/report/core-total structures. Core access uses `lie_core_set_loop_policy`,
+`lie_core_loop_snapshot` and `lie_job_loop_snapshot`. Existing request, options
+and info layouts are unchanged. Invalid tagged destinations remain unchanged.
+Policies are copied during admission; changing one never mutates queued jobs.
+
+The device owner feeds accepted output IDs after a completed decode operation.
+Prompts, restored prefixes and rejected MTP drafts are excluded. One fixed
+allocation at job admission holds two arrays of 512 entries plus metadata;
+feeding needs at most the configured period's exact comparisons per token.
+No model-specific type, provider call, token-time allocation or extra thread
+is introduced. Metadata snapshots use existing gates without nesting them.
+
+REPORT is the default and preserves generation; OFF allocates no detector.
+STOP is explicit cancellation after the completed burst, with all physical
+tokens counted, `LIE_FINISH_CANCEL` and `generation_loop_detected`. It does not
+poison peers or pretend the model selected EOS. Existing semantic cancellation
+and borrowed-event lifetimes apply. An already completed natural finish wins.
+Diagnostic replay cannot infer the original ID sequence from normalized text.
+
 ## Reasoning and generation policy
 
 Executor ABI **5**, core request ABI **10** and event ABI **3** require providers

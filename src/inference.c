@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/inference.h"
+#include "lie/sequence_policy.h"
 #include <stdio.h>
 #include <string.h>
 static lie_status failure(lie_error *e,const char *text) {
@@ -57,11 +58,12 @@ lie_status lie_inference_run(lie_inference_batch *batch,lie_error *e) {
         lie_inference_row *r=&batch->rows[i];r->burst=bursts[k++];
         const lie_mtp_outcome *d=&r->burst;
         if(d->status==LIE_OK){
-            if(d->emitted>r->reservation.tokens||d->emitted>LIE_MTP_MAX_OUTPUT||d->stop>1||(!d->emitted&&!d->stop)||
-               d->position!=(uint64_t)r->position+d->emitted||d->position>r->context||d->accepted>d->drafted)
+            const lie_sequence_frontier frontier={.position=r->position,
+                .context=r->context,.vocab=r->vocab};
+            if(d->emitted>LIE_MTP_MAX_OUTPUT || d->accepted>d->drafted ||
+               lie_sequence_check_decode(&frontier,(uint32_t)r->reservation.tokens,
+                 d->tokens,d->emitted,d->stop,d->position,e)!=LIE_OK)
                 rc=failure(e,"invalid_decode_frontier");
-            for(size_t t=0;t<d->emitted&&t<LIE_MTP_MAX_OUTPUT;++t)
-                if(d->tokens[t]<0||(uint32_t)d->tokens[t]>=r->vocab)rc=failure(e,"invalid_decode_frontier");
         }else if(d->status!=LIE_CANCELLED)rc=LIE_BACKEND_FAILED;
         r->outcome=(lie_decode_outcome){d->status,{d->emitted?d->tokens[0]:-1,d->emitted,d->stop,d->position}};
     }

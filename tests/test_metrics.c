@@ -104,6 +104,16 @@ int main(void) {
     CHECK(lie_metrics_register(r, &spec, NULL, 0, &gauge) == LIE_METRIC_CONFLICT);
     lie_metrics_destroy(r);
     r = lie_metrics_create(NULL, NULL); CHECK(r);
+    for(unsigned i=0;i<LIE_MAX_METERS;++i){
+        char name[32];snprintf(name,sizeof(name),"capacity.family.%u",i);
+        spec=(lie_metric_spec){name,"bounded families",NULL,LIE_COUNTER,NULL,0};
+        CHECK(lie_metrics_register(r,&spec,NULL,0,&counter)==LIE_METRIC_OK);
+    }
+    spec=(lie_metric_spec){"capacity.overflow","bounded families",NULL,LIE_COUNTER,NULL,0};
+    lie_meter unchanged=999;
+    CHECK(lie_metrics_register(r,&spec,NULL,0,&unchanged)==LIE_METRIC_FULL&&unchanged==999);
+    lie_metrics_destroy(r);
+    r = lie_metrics_create(NULL, NULL); CHECK(r);
     spec = (lie_metric_spec){"bounded", "bounded registration", NULL, LIE_COUNTER, NULL, 0};
     for (unsigned i = 0; i < LIE_MAX_SERIES; ++i) {
         char value[16]; snprintf(value, sizeof(value), "%u", i); lie_tag t = {"slot", value};

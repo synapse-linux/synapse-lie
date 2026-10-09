@@ -147,6 +147,7 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
     for (size_t i=0;i<sizeof(tool_modes)/sizeof(*tool_modes);++i) if (!strcmp(text,tool_modes[i])) mode=100+(int)i;
     if(!strcmp(text,"TOOL-TWICE"))mode=108;
     if(!strcmp(text,"TOOL-JSON"))mode=109;
+    if(!strcmp(text,"TOKEN-LOOP"))mode=114;
     const char *reasoning_modes[] = {"REASONING", "REASONING-TOOL",
                                      "REASONING-UNCLOSED", "REASONING-PARTIAL"};
     for (unsigned i = 0; i < 4; ++i)
@@ -272,6 +273,15 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
         s->prompt[s->position] = out->token;
         out->emitted = 1;
         out->position = ++s->position;
+      }
+      return LIE_OK;
+    }
+    if(s->mode==114){
+      bool done=s->step==256;
+      *out=(lie_decode_result){.stop=done,.position=s->position};
+      if(!done){
+        out->token=128+(unsigned char)"abc "[s->step++%4];
+        s->prompt[s->position]=out->token;out->emitted=1;out->position=++s->position;
       }
       return LIE_OK;
     }

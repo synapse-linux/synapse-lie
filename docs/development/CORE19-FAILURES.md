@@ -1,6 +1,66 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Core-19 failure analysis
 
+## Original Mini r6: repeated thought-only replies — October 9
+
+The first task finishes at **18:05:17 UTC with reward 1 and no exception**;
+the 18:10:46 collection observes the suite on `fix-ocaml-gc`. Its final audit
+reconciles all 14 core requests with 13 saved agent replies and one length
+warning. Seven empty replies consume **64,295 tokens** and match seven
+`No valid JSON object found` warnings and seven core thought-only STOPs.
+One additional response reaches the **16,384-token limit while reasoning**;
+its usage is absent from Harbor's final 71,076-token count. The core records
+87,460 generated tokens, of which 85,789 are reasoning. Together the empty
+and truncated replies consume **80,679 tokens (92.2%)**. Executor failures,
+semantic errors, cancellation and forced reasoning-close counters are zero.
+
+The saved empty reasoning contains no valid JSON object with the agent's
+command keys and none of the pinned Gufo tool markers. This does not establish
+the exact original bytes: ATIF normalizes responses. Local C17 framing replay
+of all 13 saved reasoning bodies passes **351 controls** with ASan/UBSan/LSan,
+including byte-at-a-time input and a synthetic close marker plus canary JSON.
+Shared-core reasoning and HTTP channel fixtures also pass. These checks do
+not reproduce a lost answer in the channel layer; they do not qualify logits,
+state restore or an actual sampled EOS. The
+[final first-task audit](validation/core19-r6-first-task-final-audit-2026-10-09.json)
+supersedes the incomplete result count below, while preserving that earlier
+observation. The running benchmark and its profile remain unchanged.
+
+The unmodified original Mini/Harbor run has passed container setup. At
+17:55:25 UTC it has 11 saved trajectory steps and no first-task verifier result.
+Steps 3–7, 9 and 10 contain empty answers and nonempty reasoning: **64,295
+completion tokens** in seven replies. Some reasoning paragraphs repeat verbatim
+38 times. These are not seven malformed nonempty JSON documents. Terminus has
+no answer to parse into commands. The core independently records thought-only
+stops before HTTP/client interpretation; its 17:45 snapshot has zero executor
+and semantic failures. Scope and exact times are in the
+[retained observation](validation/core19-r6-empty-answers-2026-10-09.json).
+
+The decode rate remains about 27.8 token/s. At a subsequent pipeline snapshot,
+2,336.269 seconds are completed decode, versus 2.338 seconds of other owner
+work, 0.234 seconds of overlapping decode gaps, 0.035 seconds of restore and
+0.441 seconds of capture. These cumulative diagnostic boundaries overlap and
+are not a per-turn decomposition, but they do not support attributing the long
+delay to host scheduling. The generated work itself dominates.
+
+The source still treats only tokenizer EOS/end-of-text as numerical stop tokens;
+`</think>` is handled by the channel decoder. Neither the adapter nor the
+saved trajectory retains the actually selected terminal token. Also, absence
+of `</think>` inside a separated reasoning field proves nothing about its
+presence in the original stream. Do not infer a new stop-token bug from that.
+The original Mini profile omits a temperature override; LIE's documented
+default is greedy. Gufo's model preset is a distinct control, not an assumed
+matching request. The earlier short preset experiment used a different runtime
+and an 8K output budget; it cannot qualify this optimized r6 continuation.
+
+Next compare byte-identical requests and physical IDs, recording the effective
+sampling and each prefill boundary. Separate cold uninterrupted, capture-only
+and capture/restore with identical chunk schedules before varying full-chunk
+prefill or text-prefix tokenization. Compare complete logits before sampling
+and fixed continuations. Request reconstruction from normalized ATIF must be
+labelled as reconstruction. All GPU work is deferred; no task, grader, client,
+generation setting or running binary is changed by this audit.
+
 ## Corrected launcher reaches container setup, then times out — October 9
 
 The r4 retry passes private-module verification, all three C1 RAM/state checks,

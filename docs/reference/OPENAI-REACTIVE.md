@@ -32,6 +32,10 @@ owner. It never executes model forward on the HTTP loop or on a CPU fallback.
 
 Unknown or unsupported fields are errors. These are local model-serving APIs;
 this server does not implement the complete OpenAI cloud platform.
+Unknown top-level fields on Chat and Responses return HTTP 400 with
+`code: "unsupported_request_field"` and the full rejected name in `error.param`.
+Values are never copied into this diagnostic. Errors without a field diagnosis
+retain `param: null`; supported fields and generation behavior are unchanged.
 
 The C17 core owns stop matching, output validation, choice admission, records,
 history, credits and cancellation. Constrained token selection uses the verified

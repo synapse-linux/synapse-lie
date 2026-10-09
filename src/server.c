@@ -136,6 +136,9 @@ struct server {
   lie_meter diagnostic_time[8], diagnostic_bucket[4][3];
   lie_meter diagnostic_enabled, diagnostic_valid;
   lie_diagnostics_info diagnostics_seen;
+  bool debug_loops;
+  lie_loop_info loops_seen;
+  lie_meter loop_counters[6],loop_last[3];
 };
 struct stored_request {
   server *owner;
@@ -182,6 +185,7 @@ static char *decorate_wire(connection *, char *, bool);
 static void closed(uv_handle_t *h);
 static void update_throughput(server *, bool);
 static void publish_diagnostics(server *, const lie_diagnostics_info *, bool);
+static void publish_loops(server *,const lie_loop_info *);
 static char *json_text(json_object *j) {
     char *s = strdup(json_object_to_json_string_ext(j, JSON_C_TO_STRING_PLAIN));
     json_object_put(j); return s;
@@ -306,14 +310,18 @@ static void respond(connection *c, int code, const char *type,
   record_response(c, code);
   queue_write(c, response, (size_t)h + length, WRITE_FINAL);
 }
-static void error_detail(connection *c, int code, const char *key, const char *message) {
+static void error_parameter(connection *c, int code, const char *key,
+                            const char *message, const char *parameter) {
     json_object *j=json_object_new_object(), *e=json_object_new_object();
     json_object_object_add(e,"type",json_object_new_string(code>=500?"server_error":"invalid_request_error"));
-    json_object_object_add(e,"param",NULL);
+    json_object_object_add(e,"param",parameter?json_object_new_string(parameter):NULL);
     json_object_object_add(e,"code",json_object_new_string(key));
     json_object_object_add(e,"message",json_object_new_string(message));
     json_object_object_add(j,"error",e);
     char *body=json_text(j); respond(c,code,"application/json",body); free(body);
+}
+static void error_detail(connection *c, int code, const char *key, const char *message) {
+    error_parameter(c,code,key,message,NULL);
 }
 static void error_response(connection *c, int code, const char *key) { error_detail(c,code,key,reason(code)); }
 static json_object *record_calls(lie_record_view *v) {
@@ -1525,18 +1533,24 @@ static void submit_chat(connection *c) {
   }
   lie_chat_request request;
   char error[256];
+  char *parameter = NULL;
   bool parsed =
       c->responses
-          ? lie_responses_parse_history(c->body, c->body_size, s->model_id,
+          ? lie_responses_parse_history_detailed(c->body, c->body_size, s->model_id,
                                         history_storage ? &history : NULL,
-                                        &request, error)
-          : lie_chat_parse(c->body, c->body_size, s->model_id, &request, error);
+                                        &request, error, &parameter)
+          : lie_chat_parse_detailed(c->body, c->body_size, s->model_id,
+                                    &request, error, &parameter);
   free(history_storage);
   if (!parsed) {
     lie_counter_add(s->metrics, s->rejected_invalid, 1);
-    error_response(c, 400, error);
+    int code = !strcmp(error, "allocation_failed") ? 500 : 400;
+    error_parameter(c, code, error, parameter ?
+      "Unsupported request field; see error.param." : reason(code), parameter);
+    free(parameter);
     return;
   }
+  free(parameter);
   lie_steering_step steering_steps[LIE_STEERING_SCHEDULE_MAX]={0};
   lie_steering_schedule steering_plan={0};
   if(!steering_plan_parse(c,request.json_owner,steering_steps,&steering_plan)){
@@ -1982,6 +1996,8 @@ static bool read_throughput(server *s,lie_throughput_info *info){
 static void update_throughput(server *s,bool force){
     lie_throughput_info info;
     if(read_throughput(s,&info))publish_throughput(s,&info,force);
+    lie_loop_info loops;lie_loop_info_init(&loops);
+    if(s->worker&&lie_core_loop_snapshot(s->worker,&loops,NULL)==LIE_OK)publish_loops(s,&loops);
     if(s->diagnostics_enabled&&s->worker){
         lie_diagnostics_info diagnostics;lie_diagnostics_info_init(&diagnostics);
         if(lie_core_diagnostics_snapshot(s->worker,&diagnostics,NULL)==LIE_OK)
@@ -2014,6 +2030,59 @@ static json_object *throughput_json(const lie_throughput_info *info){
 static const char *const pipeline_phase_names[]={"owner.other", "poll.active", "poll.idle",
     "decode.gap", "gap.other_service", "output.blocked", "cache.restore", "cache.capture"};
 static const char *const diagnostic_buckets[]={"1-32", "33-128", "129-512", "513+"};
+static const char *loop_mode_name(lie_loop_mode mode){
+    return mode==LIE_LOOP_OFF?"off":mode==LIE_LOOP_STOP?"stop":"report";
+}
+static void loop_values(const lie_loop_info *i,uint64_t v[6]){
+    v[0]=i->observed_tokens;v[1]=i->detected_jobs;v[2]=i->episodes;
+    v[3]=i->stopped_jobs;v[4]=i->reasoning_episodes;v[5]=i->answer_episodes;
+}
+static void publish_loops(server *s,const lie_loop_info *i){
+    uint64_t v[6],old[6];loop_values(i,v);loop_values(&s->loops_seen,old);
+    for(unsigned k=0;k<6;++k)if(v[k]>old[k])
+        (void)lie_counter_add(s->metrics,s->loop_counters[k],(double)(v[k]-old[k]));
+    uint64_t last[]={i->last.period_tokens,i->last.repetitions,i->last.end_offset-i->last.start_offset};
+    for(unsigned k=0;k<3;++k){
+        if(i->episodes)(void)lie_gauge_set(s->metrics,s->loop_last[k],(double)last[k]);
+        else (void)lie_gauge_unset(s->metrics,s->loop_last[k]);
+    }
+    if(s->debug_loops&&(i->episodes!=s->loops_seen.episodes||i->stopped_jobs!=s->loops_seen.stopped_jobs)){
+        printf("LIE token loop: job %llu | %s | period %u tokens | repetitions %u | span %llu tokens | output offsets %llu..%llu | detected at %llu | action %s | total episodes %llu; exact repetition, not a correctness verdict\n",
+            (unsigned long long)i->last_job_id,i->last.reasoning?"reasoning":"answer",
+            i->last.period_tokens,i->last.repetitions,(unsigned long long)last[2],
+            (unsigned long long)i->last.start_offset,(unsigned long long)i->last.end_offset,
+            (unsigned long long)i->last.detected_at,i->last.stopped?"cancelled":loop_mode_name(i->last_mode),
+            (unsigned long long)i->episodes);
+        fflush(stdout);
+    }
+    s->loops_seen=*i;
+}
+static json_object *loops_json(const lie_loop_info *i){
+    json_object *j=json_object_new_object(),*policy=json_object_new_object(),*last=NULL;
+    json_object_object_add(j,"scope",json_object_new_string("exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict"));
+    json_object_object_add(policy,"mode",json_object_new_string(loop_mode_name(i->policy.mode)));
+    json_object_object_add(policy,"max_period",json_object_new_int64(i->policy.max_period));
+    json_object_object_add(policy,"min_repetitions",json_object_new_int64(i->policy.min_repetitions));
+    json_object_object_add(policy,"min_tokens",json_object_new_int64(i->policy.min_tokens));
+    json_object_object_add(j,"policy",policy);
+#define LOOP_FIELD(name) json_object_object_add(j,#name,json_object_new_uint64(i->name))
+    LOOP_FIELD(observed_tokens);LOOP_FIELD(detected_jobs);LOOP_FIELD(episodes);
+    LOOP_FIELD(stopped_jobs);LOOP_FIELD(reasoning_episodes);LOOP_FIELD(answer_episodes);
+#undef LOOP_FIELD
+    if(i->episodes){
+        last=json_object_new_object();
+        json_object_object_add(last,"job_id",json_object_new_uint64(i->last_job_id));
+        json_object_object_add(last,"mode",json_object_new_string(loop_mode_name(i->last_mode)));
+        json_object_object_add(last,"phase",json_object_new_string(i->last.reasoning?"reasoning":"answer"));
+#define LOOP_LAST(name) json_object_object_add(last,#name,json_object_new_uint64(i->last.name))
+        LOOP_LAST(start_offset);LOOP_LAST(detected_at);LOOP_LAST(end_offset);
+        LOOP_LAST(period_tokens);LOOP_LAST(repetitions);
+#undef LOOP_LAST
+        json_object_object_add(last,"active_suffix",json_object_new_boolean(i->last.active));
+        json_object_object_add(last,"stopped",json_object_new_boolean(i->last.stopped));
+    }
+    json_object_object_add(j,"last",last);return j;
+}
 static void diagnostic_times(const lie_diagnostics_info *d,uint64_t values[8]){
     values[0]=d->owner_other_ns;values[1]=d->poll_active_ns;values[2]=d->poll_idle_ns;
     values[3]=d->decode_gap_ns;values[4]=d->gap_other_service_ns;values[5]=d->blocked_ns;
@@ -2109,6 +2178,10 @@ static char *llm_json(server *s) {
         publish_diagnostics(s,&diagnostics,false);
         json_object_object_add(j,"diagnostics",diagnostics_json(&diagnostics));
     }else json_object_object_add(j,"diagnostics",NULL);
+    lie_loop_info loops;lie_loop_info_init(&loops);
+    if(s->worker&&lie_core_loop_snapshot(s->worker,&loops,NULL)==LIE_OK){
+        publish_loops(s,&loops);json_object_object_add(j,"token_loops",loops_json(&loops));
+    }else json_object_object_add(j,"token_loops",NULL);
     const char *unknown[]={"memory","speculation","latency"};
     for (size_t i=0;i<sizeof(unknown)/sizeof(*unknown);++i) json_object_object_add(j,unknown[i],NULL);
     return json_text(j);
@@ -2789,6 +2862,18 @@ static bool init_metrics(server *s) {
       spec = (lie_metric_spec){diagnostic_names[i], diagnostic_help[i], NULL, LIE_COUNTER, NULL, 0};
       if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->reasoning_diagnostics[i])) return false;
     }
+    const char *loop_names[]={"llm.loop.tokens","llm.loop.jobs","llm.loop.episodes","llm.loop.stopped","llm.loop.reasoning","llm.loop.answer"};
+    const char *loop_help[]={"Accepted output IDs observed for exact repetition","Jobs with a suspected token loop","Distinct consecutive repetition episodes","Jobs cancelled by explicit loop stop policy","Episodes detected during reasoning","Episodes detected during answer"};
+    for(unsigned i=0;i<6;++i){
+      spec=(lie_metric_spec){loop_names[i],loop_help[i],NULL,LIE_COUNTER,NULL,0};
+      if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->loop_counters[i]))return false;
+    }
+    const char *loop_gauges[]={"llm.loop.last.period","llm.loop.last.repetitions","llm.loop.last.tokens"};
+    for(unsigned i=0;i<3;++i){
+      spec=(lie_metric_spec){loop_gauges[i],"Latest detected exact repetition; absent before first hit",NULL,LIE_GAUGE,NULL,0};
+      if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->loop_last[i])||
+         lie_gauge_unset(s->metrics,s->loop_last[i]))return false;
+    }
     for(unsigned n=0;n<2;++n){
         const char *phase=n?"decode":"prefill";
         const char *suffix[]={"tokens","duration","throughput","throughput.instant"};
@@ -2846,7 +2931,8 @@ int main(int argc, char **argv) {
   int port = 19879, management_port = 19880;
   const char *host = "127.0.0.1", *management_host = "127.0.0.1";
   bool debug_timings=false;
-  bool diagnostics=false,debug_pipeline=false;
+  bool diagnostics=false,debug_pipeline=false,debug_loops=false;
+  lie_loop_options loop_options;lie_loop_options_init(&loop_options);
   const char *model_id =
       lie_backend_is_synthetic() ? "cpu-test-fixture" : "qwen3.8-flash-next";
   lie_worker_options options;
@@ -2885,7 +2971,9 @@ int main(int argc, char **argv) {
           "128..1048576] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
           "[--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms "
-          "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--response-store-ram-mb 256] "
+          "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] "
+          "[--loop-detection off|report|stop] [--loop-max-period 256] "
+          "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
           "[--kv-cache-ram-mb 4096] "
           "[--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] "
@@ -2923,17 +3011,35 @@ int main(int argc, char **argv) {
           "in API/Prometheus. --debug-pipeline also prints readable summaries, "
           "including prefill input sizes, executor gaps, output-credit waits "
           "and cache work. Both are off by default; compare enabled/disabled "
-          "runs to measure observation cost. Gaps and blocking can overlap.");
+          "runs to measure observation cost. Gaps and blocking can overlap.\n"
+          "Token-loop detection defaults to report: exact consecutive output "
+          "IDs, periods 1..256 (maximum 512), at least 4 copies and 128 tokens. "
+          "--debug-loops or --debug-pipeline prints the shared core observations. "
+          "Explicit stop cancels the affected job after a completed decode burst; "
+          "it never fabricates an answer or EOS. Repetitions can be legitimate.");
       return 0;
     }
     if(!strcmp(key,"--debug-timings")){debug_timings=true;continue;}
+    if(!strcmp(key,"--debug-loops")){debug_loops=true;continue;}
     if(!strcmp(key,"--diagnostics")){diagnostics=true;continue;}
     if(!strcmp(key,"--debug-pipeline")){diagnostics=true;debug_pipeline=true;debug_timings=true;continue;}
     if (i + 1 == argc) {
       fputs("Missing option value\n", stderr);
       return 2;
     }
-    if (!strcmp(key, "--port"))
+    if(!strcmp(key,"--loop-detection")){
+      const char *mode=argv[++i];
+      if(!strcmp(mode,"off"))loop_options.mode=LIE_LOOP_OFF;
+      else if(!strcmp(mode,"report"))loop_options.mode=LIE_LOOP_REPORT;
+      else if(!strcmp(mode,"stop"))loop_options.mode=LIE_LOOP_STOP;
+      else return 2;
+    }else if(!strcmp(key,"--loop-max-period")||!strcmp(key,"--loop-min-repeats")||!strcmp(key,"--loop-min-tokens")){
+      int limit=!strcmp(key,"--loop-max-period")?LIE_TOKEN_LOOP_MAX_PERIOD:!strcmp(key,"--loop-min-repeats")?65536:1048576;
+      int value=number(argv[++i],limit);if(value<1)return 2;
+      if(!strcmp(key,"--loop-max-period"))loop_options.max_period=(uint32_t)value;
+      else if(!strcmp(key,"--loop-min-repeats"))loop_options.min_repetitions=(uint32_t)value;
+      else loop_options.min_tokens=(uint32_t)value;
+    }else if (!strcmp(key, "--port"))
       port = port_number(argv[++i]);
     else if (!strcmp(key, "--management-port"))
       management_port = port_number(argv[++i]);
@@ -3057,7 +3163,7 @@ int main(int argc, char **argv) {
     fputs("Invalid listener configuration\n", stderr);
     return 2;
   }
-  if (options.context < 128 || options.context > LIE_WORKER_MAX_CONTEXT ||
+  if (!lie_loop_options_valid(&loop_options)||options.context < 128 || options.context > LIE_WORKER_MAX_CONTEXT ||
       options.chunk < 1 || options.chunk > LIE_PREFILL_MAX_CHUNK ||
       (prefill.capacity_tokens && options.chunk > prefill.capacity_tokens) || options.max_active < 1 ||
       options.max_active > LIE_DECODE_MAX_ROWS || timeout_ms < 100 ||
@@ -3091,6 +3197,7 @@ int main(int argc, char **argv) {
   s.max_active = options.max_active;
   s.debug_timings=debug_timings;
   s.debug_pipeline=debug_pipeline;
+  s.debug_loops=debug_loops||debug_pipeline;
   s.diagnostics_enabled=diagnostics;
   s.inference_timeout_ns = (uint64_t)timeout_ms * 1000000;
   snprintf(s.instance, sizeof(s.instance), "%ld-%llu", (long)getpid(),
@@ -3133,6 +3240,7 @@ int main(int argc, char **argv) {
   if (options.model_path) {
     s.steering_enabled=steering.file!=NULL;
     s.worker = lie_core_create_prefill(&options,&prefill,steering.file?&steering:NULL);
+    if(s.worker&&lie_core_set_loop_policy(s.worker,&loop_options,NULL)!=LIE_OK)lie_worker_stop(s.worker);
     if(s.worker&&diagnostics&&lie_core_diagnostics_enable(s.worker,true,NULL)!=LIE_OK)
       lie_worker_stop(s.worker);
     if (s.worker && lie_core_set_generation_policy(s.worker, &generation_policy,
