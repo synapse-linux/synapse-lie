@@ -63,8 +63,9 @@ passes 1/1 task on Strix Point. The stopped UD-Q4 run has seven passes and two
 agent timeouts among nine completed tasks; the Q2 first-task diagnostic finishes
 but fails its verifier. See the [failure analysis](docs/development/CORE19-FAILURES.md).
 This branch adds thinking/history, Chat/Responses reasoning and configurable
-output, default 16,384 tokens. CPU/sanitizer checks pass; fresh Q2 Core-19 is
-being prepared. Older GPU gates do not qualify this new source.
+output, default 16,384 tokens. CPU/sanitizers and the original-Q2 HTTP reasoning,
+tools and metrics controls pass. A fresh full Q2 Core-19 run is in progress;
+its final quality score is pending. See the [validation receipt](docs/development/validation/core-reasoning-halo-2026-10-09.json).
 
 [Build](docs/guides/BUILD.md) · [Usage](docs/guides/USAGE.md) ·
 [Benchmarks and graphs](docs/benchmarks/README.md) · [Changelog](CHANGELOG.md)

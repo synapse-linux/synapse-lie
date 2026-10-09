@@ -4,7 +4,7 @@
 
 Job `reasoning_tokens`, Chat `usage.completion_tokens_details.reasoning_tokens`,
 Responses `usage.output_tokens_details.reasoning_tokens` and aggregate
-`llm.tokens.reasoning` / Prometheus `llm_tokens_reasoning` use the shared accepted-
+`llm.tokens.reasoning` / Prometheus `llm_tokens_reasoning_total` use the shared accepted-
 token ledger. `/actuator/llm.scheduler.reasoning_tokens` exposes its lifetime sum.
 These tokens are a subset of output, never added again to throughput. Closing
 markers and tokens spanning the close belong to the channel active at token

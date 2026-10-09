@@ -1,5 +1,33 @@
 # DS4 / synapse-lie coordination
 
+## Reasoning Q2 Core-19 admitted — 2026-10-09
+
+The `581c6d8b` HIP build finishes with exit 0, independently collected/reviewed while
+the original five descriptors remain held. Its release is `17ecdb78`, strong
+closure `6d69eb11`; all four final notices are delivered before a new proposal.
+
+Four actual exact declarations cover `halo-reasoning-core19-q2-20261009-r1`,
+manifest `206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671`.
+GLM's authored fallback is read directly because its outgoing transport fails.
+Fresh global and repeated in-lease observations admit the scope at
+08:26:48.635752 UTC. Supervisor 305413/start9404091 holds original FD3..7;
+session 305422/start9404146 and GPU server 305423/start9404151 are recorded.
+All four peers receive actual admission. No UD or other host window is admitted.
+
+The original-Q2 reasoning/API/tool/metrics probe and unchanged doctor finish with exit 0.
+The full unchanged Core-19 runner starts at 08:27:17 UTC, all nineteen tasks,
+one attempt, C1, native context 262,144, prefill chunk 2,048, RAM cache 4,096 MiB,
+greedy AR, thinking ON/xhigh, output limit 16,384 and MTP/SSD off. Agent timeout
+is 3 h; the workload window is 12 h followed by at most 30 min for independent
+collection/review. A bounded local watcher handles
+collection/hash, independent saved-artifact review, whole-group/container
+closure, original five-FD release and four final notices for this window only.
+Those obligations are pending; no final reward or release is claimed. There is
+no automatic GPU retry or future grant. The original harness retains omitted
+reasoning history; the separate probe tests preservation when supplied.
+The [portable receipt](development/validation/core-reasoning-halo-2026-10-09.json)
+binds the build and this live admission snapshot.
+
 ## Core-19 closed; reasoning preparation — 2026-10-09
 
 UD-Q4 and `halo-develop-core19-q2-first-20261009-r1` are collected and strongly

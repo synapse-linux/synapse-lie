@@ -12,14 +12,17 @@ stable release is declared. Detailed validation history is in
   output, default 16,384. Accepted-token accounting drives usage and metrics.
   Executor/request/event ABIs become 4/9/3; rebuild clients/providers. Responses
   retention defaults to 256 MiB. CPU/sanitizers and 11,028 pristine renderer
-  cases pass; original-weight reasoning and quality remain pending.
+  cases pass. Original-Q2 HTTP checks pass for reasoning ON/OFF, history, tools,
+  Responses JSON/SSE/storage and exact API/core reasoning-token accounting.
+  Full Core-19 quality and comparative performance remain pending.
 
 - Shared-core prefill/decode counters, current service-chunk rates and weighted
   lifetime means in `/actuator/llm`, metrics and Prometheus. Optional
   `--debug-timings` prints human-readable stdout lines from the same core snapshot
   and rate function. Cached prefixes stay outside executed prefill counts and
   shared decode batch time is counted once. Host/sanitizer checks pass;
-  original-weight qualification of this increment remains pending.
+  a bounded original-Q2 check also confirms API/core token equality and the
+  Prometheus reasoning counter. Comparative performance remains pending.
   The native monitor recognizes phase counters and explicitly unavailable
   throughput gauges; HTTP tests check exact API/Prometheus rate equality.
 

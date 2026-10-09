@@ -15,8 +15,24 @@ pass normally and with explicit unsuppressed ASan/UBSan/leak detection; addition
 cancellation, captured-policy, choices/tool and logprob checks pass normally and
 with unsuppressed sanitizers. The
 [CPU receipt](development/validation/core-reasoning-host-2026-10-09.json) binds
-source, actual exits and portable raw evidence. These are NOT-INFERENCE. No new GPU
-window is admitted. The owner requests unchanged full Q2 Core-19 before UD;
+source, actual exits and portable raw evidence. These are NOT-INFERENCE.
+
+The current HIP build of `581c6d8b` passes all three compiler/link commands on
+Strix Halo `.157`; independent collection/review and strong closure finish before
+the separately admitted original-Q2 window. Its HTTP probe passes thinking
+ON/OFF, supplied reasoning history, strict tools, Responses JSON/SSE/storage and
+metrics. API totals (282 generated, 234 reasoning) match the core ledger exactly;
+the Prometheus reasoning counter agrees. These are selected functional controls,
+not numerical or performance qualification.
+
+Unchanged full Core-19 starts at 08:27:17 UTC with Q2, native context 262,144,
+prefill chunk 2,048, RAM cache 4,096 MiB, C1, greedy AR, thinking ON/xhigh,
+output limit 16,384 and MTP/SSD off.
+The first task is running; no final score or closure is claimed. The original
+Terminus client keeps `interleaved_thinking=false`; core history preservation
+is tested separately in the probe. The [HIP/probe/start receipt](development/validation/core-reasoning-halo-2026-10-09.json)
+preserves source/binary identities, actual commands and bounded raw evidence.
+UD has not started. The owner requests unchanged full Q2 Core-19 before UD;
 [historical failures](development/CORE19-FAILURES.md) remain preserved.
 
 ## Prometheus endpoint and native monitor — October 9, 2026
