@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM sparse-PV pair-layout static screen — 2026-10-09 UTC
+
+An isolated 64-head PV value-layout experiment compiles for gfx1151 and
+preserves all 8,192 tile-value bit locations in a host enumeration. It cuts
+LDS by 8 KiB and VGPR 136→132, but both remain in the same 144-register
+allocation class, so the two-CTA/WGP register ceiling does not change.
+Static LDS load opcodes rise 12→24 and total PV mnemonics 2,453→2,729,
+while the eight WMMA and 37 global-load opcodes remain. Keep the active
+head64 source; the patch is rejected before GPU use. The trace reader's
+kernel-dispatch count is also confirmed independent of the one/two-CTA
+head layout; its historical 16K fixture still passes.
+[PV analysis](GLM53-PV-HEAD64.md),
+[compile and mapping receipt](../evidence/glm53-pv-pair-layout-static-r1.json).
+
 ## GLM Q8 halfword-to-word static screen — 2026-10-09 UTC
 
 An isolated, default-unapplied Q8_0 word-load patch compiles for gfx1151 but

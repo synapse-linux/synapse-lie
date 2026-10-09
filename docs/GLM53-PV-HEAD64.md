@@ -59,6 +59,21 @@ These hints provide no separate candidate or evidence of higher residency.
 The grouped model gate already isolates the 64-head arm from its lossless
 control; additional speculative rate arms would obscure that comparison.
 
+An isolated follow-up tested a pair-interleaved value LDS layout. It writes
+two adjacent F16 dimensions in one 32-bit store and reconstructs the same
+16-key WMMA fragment; a host enumeration checks all 8,192 values in one
+tile. Both masked gfx1151 builds pass. The candidate lowers LDS allocation
+27,648→19,456 bytes and VGPR 136→132, with no spill and unchanged QK,
+global-load and WMMA opcode counts. But its PV body grows 2,453→2,729
+static instruction mnemonics, and static LDS load opcodes rise 12→24 as
+stores fall 9→3. Both VGPR counts still round to 144, so the register
+ceiling remains two 512-thread CTAs per WGP. The smaller LDS footprint does
+not unlock another resident CTA under that bound. This screen does not prove
+the candidate slower, but it offers no grounded throughput advantage and
+adds substantial load work; it remains unapplied and will not consume a GPU
+window. [Patch](../experiments/glm53-pv-pair-layout.patch),
+[source, codegen and command receipt](../evidence/glm53-pv-pair-layout-static-r1.json).
+
 This resource model follows the [LLVM gfx1151 VGPR allocation rules](https://www.llvm.org/docs/doxygen/AMDGPUTargetParser_8cpp_source.html),
 [LLVM WGP workgroup/LDS limits](https://llvm.org/docs/doxygen/AMDGPUBaseInfo_8cpp_source.html),
 [AMD's WGP topology](https://rocm.docs.amd.com/projects/rocprofiler-compute/en/7.13.0-preview/conceptual/rdna/wgp.html),
