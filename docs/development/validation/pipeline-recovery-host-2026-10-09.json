@@ -1,0 +1,1673 @@
+{
+  "schema": "synapse-lie.pipeline-recovery-host.v1",
+  "base_commit": "8cf8177bb3b4913f6771f1d9cd25945312e1bed5",
+  "scope": "Local normal/ASan/UBSan/LSan CPU fixtures, GPU-masked local linking; remote CPU-only installed-SDK loopback on .157 after previous window closure. No original-model qualification.",
+  "source_files": {
+    "compat/harbor-recovery/harbor-0.20.0.patch": {
+      "bytes": 17283,
+      "sha256": "db898b94dafac11ad8dffdad500df78200145ed998d3fd5ae54b3d1726d98186"
+    },
+    "compat/harbor-recovery/prepare.py": {
+      "bytes": 9053,
+      "sha256": "f9f6582b80f15a733a068ace2604410e54e9d833f8b00f8bb52da3f3eb4150a9"
+    },
+    "compat/harbor-recovery/test_transport.py": {
+      "bytes": 6908,
+      "sha256": "99a3fc4e558f23dfe70b04a8532b4893b43e6d8e5f0d395298191883ffb45442"
+    },
+    "include/lie/core.h": {
+      "bytes": 16037,
+      "sha256": "fc5f88e7a9c5063ca80ee0cbed25d82a1d99aea316bbb9f2c2f981ee58972ea1"
+    },
+    "include/lie/diagnostics.h": {
+      "bytes": 1420,
+      "sha256": "0cdb3cc64b6ea2d16542aac1b2d2cf8069e19960de8857a6cb1635a4d5fa4b6b"
+    },
+    "include/lie/records.h": {
+      "bytes": 2849,
+      "sha256": "a650a2b2bbaf0b626f6b737fcf3a01349a4257896daefd1eec2612a7c60b1fc0"
+    },
+    "src/diagnostics.c": {
+      "bytes": 1333,
+      "sha256": "3b15c8a8c5d9e4e535e2457dc5d54724d067f4cd825ef7b72da19dabebc8ac82"
+    },
+    "src/diagnostics.h": {
+      "bytes": 348,
+      "sha256": "1f6419ae4c913cd2d0b313b24ca4c8142d6440914b8c77def0612328f0b7d78a"
+    },
+    "src/monitor.c": {
+      "bytes": 16744,
+      "sha256": "4f964ac3d38feddaadbe8166f016126bc3fb759053528e0b358404d000aee5cf"
+    },
+    "src/records.c": {
+      "bytes": 16329,
+      "sha256": "831eb33aecd21f448affc0b98b18481b063fa252c85f42b1e83485e5534d242b"
+    },
+    "src/server.c": {
+      "bytes": 141289,
+      "sha256": "7cddfb8963c502ec789f532ce99d650c1289383c9d0aedd12d9a51a60ef8815f"
+    },
+    "src/worker.c": {
+      "bytes": 108546,
+      "sha256": "e9955ca16363a359b22d4247250026dced934c554f99e22d6ada1643da16bc64"
+    },
+    "tests/fake_executor.c": {
+      "bytes": 41724,
+      "sha256": "70c16fb84fcd81e3430a4955646447b6369c239d5b1fa0015713a8d9a7fab723"
+    },
+    "tests/fake_executor.h": {
+      "bytes": 1214,
+      "sha256": "757d6adfd455879b7f8abf5e88c774faed60868ceea4a9177f8d7b3d5bed2858"
+    },
+    "tests/test_core_scheduler.c": {
+      "bytes": 11059,
+      "sha256": "53e381e5b08fb4b7065affc9c9eed0d84138676a592902f80a79d98f204277ed"
+    },
+    "tests/test_native_bench.c": {
+      "bytes": 79775,
+      "sha256": "1b9cd219deb1f272b31df4f4a306fe09a4e9944f973696062a9ee175e1cda9b5"
+    },
+    "tests/test_openai_core.c": {
+      "bytes": 18359,
+      "sha256": "0940c3c0da6c849f6e3047c234df2a511b16446928c50ca906c78efc547dac4f"
+    },
+    "tests/test_prefill_http.c": {
+      "bytes": 16165,
+      "sha256": "85254a48fae2bd171c7bf916fc649a2f84b1e20a565d5451390c20488b6062c1"
+    },
+    "tools/core-bench.c": {
+      "bytes": 70681,
+      "sha256": "7b5c43c813bbe1ee04e580e46c144142ec8c9b9e36e88f35eeeca6026cf4f8c8"
+    },
+    "tools/native/report.c": {
+      "bytes": 74514,
+      "sha256": "a057ba67210d8518ed5e7059f466a14b175200201889a69d26fa5b3350e0373d"
+    }
+  },
+  "command_results": {
+    "build-asan-r1": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-asan",
+        "--parallel",
+        "1",
+        "--target",
+        "test-openai-core",
+        "test-core-scheduler",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "test-openai-http",
+        "synapse-lie-monitor",
+        "test-synthetic-lie-bench",
+        "test-native-bench",
+        "test-ssd-http-server",
+        "test-steered-lie-bench"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 73.875
+      },
+      "elapsed_s": 9.14557783305645
+    },
+    "build-asan-r2": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-asan",
+        "--parallel",
+        "1",
+        "--target",
+        "test-synthetic-lie-bench",
+        "test-steered-lie-bench",
+        "test-prefill-bench"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 64.125
+      },
+      "elapsed_s": 2.1471768422052264
+    },
+    "build-linked-r1": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/eos-linked-host-r2",
+        "--parallel",
+        "1",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "lie-sampling-capture"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 82.375
+      },
+      "elapsed_s": 9.415657486766577
+    },
+    "build-r1": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-openai-core",
+        "test-core-scheduler",
+        "test-openai-http",
+        "test-fixture-server"
+      ],
+      "child_exit_code": 2,
+      "exit_code": 2,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.5
+      },
+      "elapsed_s": 1.0238293437287211
+    },
+    "build-r2": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-openai-core",
+        "test-core-scheduler",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "test-openai-http",
+        "synapse-lie-monitor"
+      ],
+      "child_exit_code": 2,
+      "exit_code": 2,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 59.25
+      },
+      "elapsed_s": 1.0216974951326847
+    },
+    "build-r3": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-openai-core",
+        "test-core-scheduler",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "test-openai-http",
+        "synapse-lie-monitor"
+      ],
+      "child_exit_code": 2,
+      "exit_code": 2,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.75
+      },
+      "elapsed_s": 1.0689822603017092
+    },
+    "build-r4": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-openai-core",
+        "test-core-scheduler",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "test-openai-http",
+        "synapse-lie-monitor"
+      ],
+      "child_exit_code": 2,
+      "exit_code": 2,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.25
+      },
+      "elapsed_s": 2.063644734211266
+    },
+    "build-r5": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-openai-core",
+        "test-core-scheduler",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "test-openai-http",
+        "synapse-lie-monitor"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 59.5
+      },
+      "elapsed_s": 2.10391303896904
+    },
+    "build-r6": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-openai-core",
+        "test-core-scheduler",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "test-openai-http",
+        "synapse-lie-monitor",
+        "test-synthetic-lie-bench"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 64.375
+      },
+      "elapsed_s": 2.0640089884400368
+    },
+    "build-r7": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-openai-core",
+        "test-core-scheduler",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "test-openai-http",
+        "synapse-lie-monitor",
+        "test-synthetic-lie-bench",
+        "test-native-bench",
+        "test-ssd-http-server",
+        "test-steered-lie-bench"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 59.875
+      },
+      "elapsed_s": 4.0766846453770995
+    },
+    "build-r8": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-openai-core",
+        "test-core-scheduler",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "test-openai-http",
+        "synapse-lie-monitor",
+        "test-synthetic-lie-bench",
+        "test-native-bench",
+        "test-ssd-http-server",
+        "test-steered-lie-bench"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 68.75
+      },
+      "elapsed_s": 3.034516552463174
+    },
+    "build-r9": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-synthetic-lie-bench",
+        "test-steered-lie-bench",
+        "test-prefill-bench"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 64.125
+      },
+      "elapsed_s": 1.1024833507835865
+    },
+    "test-asan-r1": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-asan",
+        "--output-on-failure",
+        "-R",
+        "^(openai-headless-controls-state|core-scheduler-mixed-arrival|prefill-http-runtime|openai-generation-state-http|openai-generation-state-mtp-http|native-benchmark-contract)$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 54.875
+      },
+      "elapsed_s": 16.320034539327025
+    },
+    "test-asan-r2": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-asan",
+        "--output-on-failure",
+        "-R",
+        "^(native-benchmark-contract|prefill-native-probe-contract)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.25
+      },
+      "elapsed_s": 22.936135335825384
+    },
+    "test-r1": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "--output-on-failure",
+        "-R",
+        "^(openai-headless-controls-state|core-scheduler-mixed-arrival|prefill-http-runtime|openai-generation-state-http|openai-generation-state-mtp-http)$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 60.875
+      },
+      "elapsed_s": 44.70560193806887
+    },
+    "test-r2": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "--output-on-failure",
+        "-R",
+        "^(openai-headless-controls-state|core-scheduler-mixed-arrival|prefill-http-runtime|openai-generation-state-http|openai-generation-state-mtp-http)$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 68.75
+      },
+      "elapsed_s": 44.81706285942346
+    },
+    "test-r3": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "--output-on-failure",
+        "-R",
+        "^(openai-headless-controls-state|core-scheduler-mixed-arrival|prefill-http-runtime|openai-generation-state-http|openai-generation-state-mtp-http|native-benchmark-contract)$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 54.875
+      },
+      "elapsed_s": 15.288136441260576
+    },
+    "test-r4": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "--output-on-failure",
+        "-R",
+        "^(native-benchmark-contract|prefill-native-probe-contract)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.0
+      },
+      "elapsed_s": 22.006692800670862
+    }
+  },
+  "focused_tests_per_configuration": 7,
+  "configurations": [
+    "normal",
+    "ASan/UBSan/LSan"
+  ],
+  "installed_sdk_controls": 6,
+  "installed_sdk_receipt": {
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/harbor-recovery-transport-20261009-r1/thermal-run.py",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/harbor-recovery-transport-20261009-r1/guard",
+      "--limit-c",
+      "98",
+      "--timeout",
+      "90",
+      "--",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/harbor-recovery-transport-20261009-r1/test_transport.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/harbor-recovery-transport-20261009-r1"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "{\"argv\": [\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python\", \"-B\", \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/harbor-recovery-transport-20261009-r1/test_transport.py\", \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/harbor-recovery-transport-20261009-r1\"], \"child_exit_code\": 0, \"exit_code\": 0, \"reason\": null, \"peak_c\": {\"/sys/class/hwmon/hwmon1/temp1_input\": 34.85, \"/sys/class/hwmon/hwmon1/temp2_input\": 45.85, \"/sys/class/hwmon/hwmon1/temp3_input\": 34.85, \"/sys/class/hwmon/hwmon1/temp4_input\": 34.85, \"/sys/class/hwmon/hwmon1/temp6_input\": 34.85, \"/sys/class/hwmon/hwmon1/temp7_input\": 33.85, \"/sys/class/hwmon/hwmon1/temp8_input\": 34.85, \"/sys/class/hwmon/hwmon1/temp9_input\": 34.85, \"/sys/class/hwmon/hwmon2/temp1_input\": 36.0, \"/sys/class/hwmon/hwmon3/temp1_input\": 48.5}, \"elapsed_s\": 4.040498476999346}\n",
+    "stderr": "",
+    "scope": "Masked CPU-only loopback installed SDK verification; private Harbor copy; original packages unchanged; no GPU/model/build/task",
+    "command_log": "PASS: six installed Harbor/LiteLLM loopback transport/recovery controls; NOT INFERENCE\n",
+    "transport-result.json": {
+      "actual_exit_code": 0,
+      "scope": "Real Harbor/LiteLLM loopback HTTP fixtures; no GPU, model, terminal or full task",
+      "checks": [
+        {
+          "name": "length-empty-answer",
+          "attempts": [
+            {
+              "attempt": 1,
+              "request_id": "chatcmpl-fixture",
+              "outcome": "length",
+              "elapsed_ms": 381.7866169993067,
+              "content": "",
+              "reasoning_content": "Synthetic reasoning",
+              "extra": null,
+              "usage": {
+                "prompt_tokens": 23,
+                "completion_tokens": 17,
+                "cache_tokens": 5,
+                "cost_usd": 0.0
+              }
+            },
+            {
+              "attempt": 2,
+              "request_id": null,
+              "outcome": "thought_only_stop",
+              "elapsed_ms": 5.446434995974414,
+              "content": "",
+              "reasoning_content": "Synthetic reasoning",
+              "extra": null,
+              "usage": {
+                "prompt_tokens": 23,
+                "completion_tokens": 17,
+                "cache_tokens": 5,
+                "cost_usd": 0.0
+              }
+            },
+            {
+              "attempt": 3,
+              "request_id": null,
+              "outcome": "completed",
+              "elapsed_ms": 4.385595995699987,
+              "content": "{\"analysis\": \"CPU fixture\", \"plan\": \"none\", \"commands\": [], \"task_complete\": false}",
+              "reasoning_content": "Synthetic reasoning",
+              "extra": null,
+              "usage": {
+                "prompt_tokens": 23,
+                "completion_tokens": 17,
+                "cache_tokens": 5,
+                "cost_usd": 0.0
+              }
+            }
+          ],
+          "requests": [
+            {
+              "path": "/v1/chat/completions",
+              "body": {
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "Task fixture"
+                  }
+                ],
+                "model": "qwen3.8-flash-next",
+                "reasoning_effort": "xhigh",
+                "response_format": {
+                  "type": "json_schema",
+                  "json_schema": {
+                    "name": "terminus_command_response",
+                    "strict": true,
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "analysis": {
+                          "type": "string"
+                        },
+                        "plan": {
+                          "type": "string"
+                        },
+                        "commands": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "keystrokes": {
+                                "type": "string"
+                              },
+                              "duration": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 60
+                              }
+                            },
+                            "required": [
+                              "keystrokes",
+                              "duration"
+                            ]
+                          }
+                        },
+                        "task_complete": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "analysis",
+                        "plan",
+                        "commands",
+                        "task_complete"
+                      ]
+                    }
+                  }
+                },
+                "temperature": 0,
+                "reasoning_budget": 2048
+              }
+            },
+            {
+              "path": "/v1/chat/completions",
+              "body": {
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "Task fixture"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "",
+                    "reasoning_content": "Synthetic reasoning"
+                  },
+                  {
+                    "role": "user",
+                    "content": "ERROR!! NONE of the actions you just requested were performed because you exceeded 16384 tokens. Your outputs must be less than 16384 tokens. Re-issue this request, breaking it into chunks each of which is less than 16384 tokens.\n\nParser warnings from your truncated response:\n- No valid JSON object found"
+                  }
+                ],
+                "model": "qwen3.8-flash-next",
+                "reasoning_effort": "xhigh",
+                "response_format": {
+                  "type": "json_schema",
+                  "json_schema": {
+                    "name": "terminus_command_response",
+                    "strict": true,
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "analysis": {
+                          "type": "string"
+                        },
+                        "plan": {
+                          "type": "string"
+                        },
+                        "commands": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "keystrokes": {
+                                "type": "string"
+                              },
+                              "duration": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 60
+                              }
+                            },
+                            "required": [
+                              "keystrokes",
+                              "duration"
+                            ]
+                          }
+                        },
+                        "task_complete": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "analysis",
+                        "plan",
+                        "commands",
+                        "task_complete"
+                      ]
+                    }
+                  }
+                },
+                "temperature": 0,
+                "reasoning_budget": 2048
+              }
+            },
+            {
+              "path": "/v1/chat/completions",
+              "body": {
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "Task fixture"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "",
+                    "reasoning_content": "Synthetic reasoning"
+                  },
+                  {
+                    "role": "user",
+                    "content": "ERROR!! NONE of the actions you just requested were performed because you exceeded 16384 tokens. Your outputs must be less than 16384 tokens. Re-issue this request, breaking it into chunks each of which is less than 16384 tokens.\n\nParser warnings from your truncated response:\n- No valid JSON object found"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "",
+                    "reasoning_content": "Synthetic reasoning"
+                  },
+                  {
+                    "role": "user",
+                    "content": "No final answer or commands were returned. Return the requested response with a final answer."
+                  }
+                ],
+                "model": "qwen3.8-flash-next",
+                "reasoning_effort": "xhigh",
+                "response_format": {
+                  "type": "json_schema",
+                  "json_schema": {
+                    "name": "terminus_command_response",
+                    "strict": true,
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "analysis": {
+                          "type": "string"
+                        },
+                        "plan": {
+                          "type": "string"
+                        },
+                        "commands": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "keystrokes": {
+                                "type": "string"
+                              },
+                              "duration": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 60
+                              }
+                            },
+                            "required": [
+                              "keystrokes",
+                              "duration"
+                            ]
+                          }
+                        },
+                        "task_complete": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "analysis",
+                        "plan",
+                        "commands",
+                        "task_complete"
+                      ]
+                    }
+                  }
+                },
+                "temperature": 0,
+                "reasoning_budget": 2048
+              }
+            }
+          ]
+        },
+        {
+          "name": "normal",
+          "attempts": [
+            {
+              "attempt": 1,
+              "request_id": null,
+              "outcome": "completed",
+              "elapsed_ms": 4.209389997413382,
+              "content": "{\"analysis\": \"CPU fixture\", \"plan\": \"none\", \"commands\": [], \"task_complete\": false}",
+              "reasoning_content": "Synthetic reasoning",
+              "extra": null,
+              "usage": {
+                "prompt_tokens": 23,
+                "completion_tokens": 17,
+                "cache_tokens": 5,
+                "cost_usd": 0.0
+              }
+            }
+          ],
+          "requests": [
+            {
+              "path": "/v1/chat/completions",
+              "body": {
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "Task fixture"
+                  }
+                ],
+                "model": "qwen3.8-flash-next",
+                "reasoning_effort": "xhigh",
+                "response_format": {
+                  "type": "json_schema",
+                  "json_schema": {
+                    "name": "terminus_command_response",
+                    "strict": true,
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "analysis": {
+                          "type": "string"
+                        },
+                        "plan": {
+                          "type": "string"
+                        },
+                        "commands": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "keystrokes": {
+                                "type": "string"
+                              },
+                              "duration": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 60
+                              }
+                            },
+                            "required": [
+                              "keystrokes",
+                              "duration"
+                            ]
+                          }
+                        },
+                        "task_complete": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "analysis",
+                        "plan",
+                        "commands",
+                        "task_complete"
+                      ]
+                    }
+                  }
+                },
+                "temperature": 0,
+                "reasoning_budget": 2048
+              }
+            }
+          ]
+        },
+        {
+          "name": "bound-length",
+          "attempts": [
+            {
+              "attempt": 1,
+              "request_id": "chatcmpl-fixture",
+              "outcome": "length",
+              "elapsed_ms": 3.8852899888297543,
+              "content": "",
+              "reasoning_content": "Synthetic reasoning",
+              "extra": null,
+              "usage": {
+                "prompt_tokens": 23,
+                "completion_tokens": 17,
+                "cache_tokens": 5,
+                "cost_usd": 0.0
+              }
+            },
+            {
+              "attempt": 2,
+              "request_id": "chatcmpl-fixture",
+              "outcome": "length",
+              "elapsed_ms": 3.699355002027005,
+              "content": "",
+              "reasoning_content": "Synthetic reasoning",
+              "extra": null,
+              "usage": {
+                "prompt_tokens": 23,
+                "completion_tokens": 17,
+                "cache_tokens": 5,
+                "cost_usd": 0.0
+              }
+            },
+            {
+              "attempt": 3,
+              "request_id": "chatcmpl-fixture",
+              "outcome": "length",
+              "elapsed_ms": 4.344736997154541,
+              "content": "",
+              "reasoning_content": "Synthetic reasoning",
+              "extra": null,
+              "usage": {
+                "prompt_tokens": 23,
+                "completion_tokens": 17,
+                "cache_tokens": 5,
+                "cost_usd": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "name": "bound-stop",
+          "attempts": [
+            {
+              "attempt": 1,
+              "request_id": null,
+              "outcome": "thought_only_stop",
+              "elapsed_ms": 4.1579419921617955,
+              "content": "",
+              "reasoning_content": "Synthetic reasoning",
+              "extra": null,
+              "usage": {
+                "prompt_tokens": 23,
+                "completion_tokens": 17,
+                "cache_tokens": 5,
+                "cost_usd": 0.0
+              }
+            },
+            {
+              "attempt": 2,
+              "request_id": null,
+              "outcome": "thought_only_stop",
+              "elapsed_ms": 4.318127001170069,
+              "content": "",
+              "reasoning_content": "Synthetic reasoning",
+              "extra": null,
+              "usage": {
+                "prompt_tokens": 23,
+                "completion_tokens": 17,
+                "cache_tokens": 5,
+                "cost_usd": 0.0
+              }
+            },
+            {
+              "attempt": 3,
+              "request_id": null,
+              "outcome": "thought_only_stop",
+              "elapsed_ms": 3.8558810047106817,
+              "content": "",
+              "reasoning_content": "Synthetic reasoning",
+              "extra": null,
+              "usage": {
+                "prompt_tokens": 23,
+                "completion_tokens": 17,
+                "cache_tokens": 5,
+                "cost_usd": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "name": "catalog-fallback-schema-on-wire",
+          "requests": [
+            {
+              "path": "/v1/chat/completions",
+              "body": {
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "Task fixture"
+                  }
+                ],
+                "model": "qwen3.8-flash-next",
+                "reasoning_effort": "xhigh",
+                "response_format": {
+                  "type": "json_schema",
+                  "json_schema": {
+                    "name": "terminus_command_response",
+                    "strict": true,
+                    "schema": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "analysis": {
+                          "type": "string"
+                        },
+                        "plan": {
+                          "type": "string"
+                        },
+                        "commands": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "keystrokes": {
+                                "type": "string"
+                              },
+                              "duration": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 60
+                              }
+                            },
+                            "required": [
+                              "keystrokes",
+                              "duration"
+                            ]
+                          }
+                        },
+                        "task_complete": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "analysis",
+                        "plan",
+                        "commands",
+                        "task_complete"
+                      ]
+                    }
+                  }
+                },
+                "temperature": 0,
+                "reasoning_budget": 2048
+              }
+            }
+          ]
+        },
+        {
+          "name": "deadline-cancellation",
+          "attempts": [
+            {
+              "attempt": 1,
+              "request_id": null,
+              "outcome": "cancelled",
+              "elapsed_ms": 51.94176599616185,
+              "content": null,
+              "reasoning_content": null,
+              "extra": null,
+              "usage": null
+            }
+          ]
+        }
+      ],
+      "external_connections": []
+    },
+    "guard/result.json": {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/harbor-recovery-transport-20261009-r1/test_transport.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/harbor-recovery-transport-20261009-r1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon1/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon1/temp2_input": 45.85,
+        "/sys/class/hwmon/hwmon1/temp3_input": 34.85,
+        "/sys/class/hwmon/hwmon1/temp4_input": 34.85,
+        "/sys/class/hwmon/hwmon1/temp6_input": 34.85,
+        "/sys/class/hwmon/hwmon1/temp7_input": 33.85,
+        "/sys/class/hwmon/hwmon1/temp8_input": 34.85,
+        "/sys/class/hwmon/hwmon1/temp9_input": 34.85,
+        "/sys/class/hwmon/hwmon2/temp1_input": 36.0,
+        "/sys/class/hwmon/hwmon3/temp1_input": 48.5
+      },
+      "elapsed_s": 4.040498476999346
+    },
+    "guard/plan.json": {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/harbor-recovery-transport-20261009-r1/test_transport.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/harbor-recovery-transport-20261009-r1"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/harbor-recovery-transport-20261009-r1",
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp4_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp6_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp7_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp8_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp9_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon2/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon3/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ],
+      "timeout_s": 90.0,
+      "pid": 325329,
+      "scope": "Owned child process group only; no power/fan/clock changes"
+    },
+    "temperature_rows": [
+      {
+        "wall_time_ns": 1791553818069861000,
+        "elapsed_s": 5.304900696501136e-05,
+        "temperatures": [
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp1_input",
+            "limit_c": 82.85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp2_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 44.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp3_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp4_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp6_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp7_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp8_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp9_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "amdgpu",
+            "path": "/sys/class/hwmon/hwmon2/temp1_input",
+            "limit_c": null,
+            "policy": "observe-only",
+            "value_c": 35.0
+          },
+          {
+            "name": "k10temp",
+            "path": "/sys/class/hwmon/hwmon3/temp1_input",
+            "limit_c": 98.0,
+            "policy": "operating-ceiling",
+            "value_c": 37.25
+          }
+        ]
+      },
+      {
+        "wall_time_ns": 1791553818076633908,
+        "elapsed_s": 0.006825797012425028,
+        "temperatures": [
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp1_input",
+            "limit_c": 82.85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp2_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 44.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp3_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp4_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp6_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp7_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp8_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp9_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "amdgpu",
+            "path": "/sys/class/hwmon/hwmon2/temp1_input",
+            "limit_c": null,
+            "policy": "observe-only",
+            "value_c": 36.0
+          },
+          {
+            "name": "k10temp",
+            "path": "/sys/class/hwmon/hwmon3/temp1_input",
+            "limit_c": 98.0,
+            "policy": "operating-ceiling",
+            "value_c": 37.25
+          }
+        ]
+      },
+      {
+        "wall_time_ns": 1791553819082651251,
+        "elapsed_s": 1.0128441700071562,
+        "temperatures": [
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp1_input",
+            "limit_c": 82.85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp2_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 44.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp3_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 32.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp4_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp6_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp7_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp8_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp9_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "amdgpu",
+            "path": "/sys/class/hwmon/hwmon2/temp1_input",
+            "limit_c": null,
+            "policy": "observe-only",
+            "value_c": 36.0
+          },
+          {
+            "name": "k10temp",
+            "path": "/sys/class/hwmon/hwmon3/temp1_input",
+            "limit_c": 98.0,
+            "policy": "operating-ceiling",
+            "value_c": 44.0
+          }
+        ]
+      },
+      {
+        "wall_time_ns": 1791553820088861161,
+        "elapsed_s": 2.0190549100079807,
+        "temperatures": [
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp1_input",
+            "limit_c": 82.85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp2_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 45.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp3_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp4_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp6_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp7_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp8_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp9_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "amdgpu",
+            "path": "/sys/class/hwmon/hwmon2/temp1_input",
+            "limit_c": null,
+            "policy": "observe-only",
+            "value_c": 36.0
+          },
+          {
+            "name": "k10temp",
+            "path": "/sys/class/hwmon/hwmon3/temp1_input",
+            "limit_c": 98.0,
+            "policy": "operating-ceiling",
+            "value_c": 48.5
+          }
+        ]
+      },
+      {
+        "wall_time_ns": 1791553821095314995,
+        "elapsed_s": 3.0255084939999506,
+        "temperatures": [
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp1_input",
+            "limit_c": 82.85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp2_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 44.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp3_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp4_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp6_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp7_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp8_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp9_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "amdgpu",
+            "path": "/sys/class/hwmon/hwmon2/temp1_input",
+            "limit_c": null,
+            "policy": "observe-only",
+            "value_c": 36.0
+          },
+          {
+            "name": "k10temp",
+            "path": "/sys/class/hwmon/hwmon3/temp1_input",
+            "limit_c": 98.0,
+            "policy": "operating-ceiling",
+            "value_c": 44.375
+          }
+        ]
+      },
+      {
+        "wall_time_ns": 1791553822101767840,
+        "elapsed_s": 4.0319632590108085,
+        "temperatures": [
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp1_input",
+            "limit_c": 82.85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp2_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 44.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp3_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp4_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp6_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp7_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp8_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp9_input",
+            "limit_c": 85,
+            "policy": "operating-ceiling",
+            "value_c": 34.85
+          },
+          {
+            "name": "amdgpu",
+            "path": "/sys/class/hwmon/hwmon2/temp1_input",
+            "limit_c": null,
+            "policy": "observe-only",
+            "value_c": 36.0
+          },
+          {
+            "name": "k10temp",
+            "path": "/sys/class/hwmon/hwmon3/temp1_input",
+            "limit_c": 98.0,
+            "policy": "operating-ceiling",
+            "value_c": 41.75
+          }
+        ]
+      }
+    ],
+    "original_harbor_hashes_unchanged": true
+  },
+  "synthetic_method_controls": 12,
+  "retained_failures": [
+    "Initial strict compiler failures in diagnostic fixtures/format/naming",
+    "Initial long-output fixture timeout corrected by removing fixture-only artificial sleep for this case",
+    "Native core benchmark stack overflow reproduced in normal and ASan; output witnesses moved to bounded heap allocations"
+  ],
+  "limits": [
+    "No original-Q2 speed attribution or improvement established.",
+    "Reasoning-budget, structured-agent profile and complete patched-client task quality still need original-weight qualification.",
+    "The full Responses SDK/history path has only synthetic method qualification."
+  ],
+  "archive": {
+    "path": "docs/development/validation/pipeline-recovery-host-2026-10-09.tar.gz",
+    "bytes": 180381,
+    "sha256": "2b136c6ca9fcf5f6b41907776699dd1480670ffb28cbdb1de6ef9a1eb271b84b"
+  }
+}

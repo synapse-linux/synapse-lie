@@ -9,6 +9,7 @@
 #include "lie/store.h"
 #include "lie/prefill.h"
 #include "lie/scheduler.h"
+#include "lie/diagnostics.h"
 #include "lie/throughput.h"
 #include <stdbool.h>
 #include <stdint.h>
@@ -181,6 +182,10 @@ lie_status lie_core_schedule_snapshot(lie_core *, lie_schedule_info *, lie_error
  * Does not reset intervals, synchronize devices or sum overlapping job timers. */
 lie_status lie_core_throughput_snapshot(lie_core *, lie_throughput_info *, lie_error *);
 lie_status lie_core_trace_enable(lie_core *, bool, lie_error *);
+/* Disabled by default; change only with no admitted/preparing jobs. Totals
+ * retain earlier enabled intervals. Snapshots never enable/reset diagnostics. */
+lie_status lie_core_diagnostics_enable(lie_core *, bool, lie_error *);
+lie_status lie_core_diagnostics_snapshot(lie_core *, lie_diagnostics_info *, lie_error *);
 /* 1 copied event, 0 empty, -1 invalid destination; no provider call/wait. */
 int lie_core_trace_next(lie_core *, lie_schedule_event *);
 /* Copied under the core gate in any state. Tagged output required; refusal
@@ -284,4 +289,8 @@ void lie_job_release(lie_job *);
 lie_status lie_job_logprob(lie_job *,size_t index,lie_token_logprobs *);
 void lie_job_retain(lie_job *); /* Caller already owns a live reference. */
 size_t lie_job_retention_bytes(lie_job *); /* Conservative, excludes model/KV cache. */
+/* Immutable admission-time output reservation, including AUTO policy/context
+ * resolution. Available before preparation; the final prompt may lower the
+ * actual output_token_limit. Later policy changes cannot change this bound. */
+unsigned lie_job_output_capacity(lie_job *);
 #endif

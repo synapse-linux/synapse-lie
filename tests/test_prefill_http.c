@@ -119,7 +119,7 @@ static void start(const char *exe,bool model,bool debug,unsigned *ap,unsigned *m
         if(model)execl(exe,exe,"--model",":fixture:","--model-id","cpu-test-fixture",
             "--host","127.0.0.1","--port",api,"--management-port",mgmt,
             "--context","128","--prefill-chunk","4","--prefill-capacity","16",
-            "--kv-cache-ram-mb","0",debug?"--debug-timings":NULL,(char *)NULL);
+            "--kv-cache-ram-mb","0",debug?"--debug-pipeline":NULL,(char *)NULL);
         else execl(exe,exe,"--host","127.0.0.1","--port",api,"--management-port",mgmt,(char *)NULL);
         _exit(127);
     }
@@ -217,9 +217,33 @@ static void stdout_rates(bool debug,double rate[2][2]){
             require(strstr(log,expected)!=NULL,"human stdout matches the idle API snapshot to display precision");
         }
         require(strstr(log,"executor time; avg since core creation")!=NULL,"human timing scope");
+        require(strstr(log,"LIE pipeline:")&&strstr(log,"LIE prefill detail:")&&strstr(log,"gaps/blocking overlap"),"readable optional pipeline diagnostics");
         require(strstr(log,"{\"prefill") == NULL,"timing output is human text");
     }else require(!strstr(log,"LIE prefill:")&&!strstr(log,"LIE decode:"),"debug output is opt-in");
     fclose(output);output=NULL;
+}
+static void diagnostics(unsigned p,bool enabled){
+    json_object *j=exchange(p,"/actuator/llm","GET",NULL,200);
+    json_object *d=nb_get(j,"diagnostics"),*t=nb_get(j,"throughput");
+    require(d&&json_object_get_boolean(nb_get(d,"enabled"))==enabled,"optional diagnostic mode");
+    require(json_object_get_boolean(nb_get(d,"valid")),"diagnostic clocks remain valid");
+    const char *phases[]={"prefill","decode"};
+    for(unsigned i=0;i<2;++i){
+        json_object *a=nb_get(d,phases[i]),*b=nb_get(t,phases[i]);
+        require(nb_number(a,"tokens")== (enabled?nb_number(b,"tokens"):0),"diagnostics use canonical accepted tokens");
+        require(nb_number(a,"duration_ns")== (enabled?nb_number(b,"duration_ns"):0),"diagnostics use canonical executor clocks");
+    }
+    if(enabled){
+        json_object *bucket=nb_get(nb_get(d,"prefill_sizes"),"1-32");
+        require(nb_number(bucket,"tokens")==nb_number(nb_get(t,"prefill"),"tokens"),"small prefill attribution");
+        buffer b={0};transfer(p,"/actuator/prometheus","GET",NULL,200,&b);
+        char expected[256];
+        snprintf(expected,sizeof(expected),"llm_diagnostic_prefill_tokens_total{input_tokens=\"1-32\"} %.17g\n",(double)nb_number(bucket,"tokens"));
+        require(strstr(b.data,expected)!=NULL,"diagnostic Prometheus/API token parity");
+        snprintf(expected,sizeof(expected),"llm_diagnostic_prefill_duration_seconds_total{input_tokens=\"1-32\"} %.17g\n",nb_number(bucket,"duration_ns")/1e9);
+        require(strstr(b.data,expected)!=NULL,"diagnostic Prometheus/API time parity");
+    }
+    json_object_put(j);
 }
 int main(int argc,char **argv) {
     require(argc==3,"server and monitor arguments");atexit(cleanup);
@@ -246,8 +270,8 @@ int main(int argc,char **argv) {
     discard(mp,"/actuator/llm/prefill","POST",large,400);config(mp,2,16,2);
     discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":16}",200);
     config(mp,16,16,3);inference(ap,1);rates(mp,3,4,rate);prometheus(mp,true,rate,3);monitor(argv[2],mp);
-    stop();stdout_rates(true,rate);
-    start(argv[1],true,false,&ap,&mp);inference(ap,1);rates(mp,1,1,rate);stop();stdout_rates(false,rate);
+    diagnostics(mp,true);stop();stdout_rates(true,rate);
+    start(argv[1],true,false,&ap,&mp);inference(ap,1);rates(mp,1,1,rate);diagnostics(mp,false);stop();stdout_rates(false,rate);
     start(argv[1],false,false,&ap,&mp);unavailable(mp,false);prometheus(mp,false,rate,0);monitor(argv[2],mp);
     discard(mp,"/actuator/llm/prefill","GET",NULL,503);
     discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":4}",503);stop();stdout_rates(false,rate);

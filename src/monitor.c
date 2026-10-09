@@ -133,6 +133,11 @@ static bool verify(json_object *bundle, lie_scrape *scrape, char *error, size_t 
         bool phase_counter=!strcmp(name,"llm.prefill.tokens")||!strcmp(name,"llm.decode.tokens")||
             !strcmp(name,"llm.prefill.duration")||!strcmp(name,"llm.decode.duration");
         bool timer = !strcmp(name, "http.server.requests"), counter = phase_counter || !strcmp(name, "llm.tokens.generated") || !strcmp(name, "llm.requests.rejected") || !strcmp(name, "llm.responses.tool_errors");
+        const char *additional_counters[]={"llm.tokens.reasoning","llm.tokens.reasoning_forced",
+            "llm.responses.reasoning_only","llm.responses.length_reasoning","llm.responses.length_answer",
+            "llm.diagnostic.time","llm.diagnostic.prefill.calls","llm.diagnostic.prefill.tokens","llm.diagnostic.prefill.duration"};
+        for(size_t k=0;k<sizeof(additional_counters)/sizeof(*additional_counters);++k)
+            if(!strcmp(name,additional_counters[k]))counter=true;
         if (count != (timer ? 3U : 1U)) goto fail;
         const char *statistics[] = {timer || counter ? "COUNT" : "VALUE", "TOTAL_TIME", "MAX"};
         for (size_t k = 0; k < count; ++k) {

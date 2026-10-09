@@ -148,8 +148,9 @@ lie_record *lie_records_insert(lie_records *s, const char *id, int64_t created,
     free(r);
     return NULL;
   }
-  size_t max_tokens =
-      input->max_tokens ? input->max_tokens : LIE_CORE_DEFAULT_OUTPUT;
+  /* AUTO has no policy-independent bound. Reserve its output atomically when
+   * attaching the actual admitted job, never from the compile-time default. */
+  size_t max_tokens = input->max_tokens;
   r->text_budget = max_tokens * LIE_CORE_TOKEN_BYTES * 3 + 8;
   r->event_capacity =
       2u * max_tokens + 3u * LIE_CHAT_MAX_CALLS + 4;
@@ -194,11 +195,31 @@ bool lie_record_charge(lie_record *r, size_t n) {
 bool lie_record_attach(lie_record *r, lie_job *j) {
   if (!r || !j || r->job)
     return false;
-  size_t charge = lie_job_retention_bytes(j);
-  if (charge > r->owner->options.max_bytes - r->owner->bytes)
+  size_t tokens = lie_job_output_capacity(j);
+  if (!tokens || tokens > LIE_CORE_MAX_OUTPUT)
     return false;
-  r->owner->bytes += charge;
-  r->allocated += charge;
+  size_t text_budget = tokens * LIE_CORE_TOKEN_BYTES * 3 + 8;
+  size_t capacity = 2u * tokens + 3u * LIE_CHAT_MAX_CALLS + 4;
+  size_t old_output = 2 * r->text_budget + r->event_capacity * sizeof(*r->events);
+  size_t output = 2 * text_budget + capacity * sizeof(*r->events);
+  size_t charge = lie_job_retention_bytes(j);
+  /* The store owns no consumer loan yet. Refusal leaves the existing record,
+   * its quota and the caller's job reference intact, including on shrink. */
+  size_t available = r->owner->options.max_bytes - r->owner->bytes + old_output;
+  if (output > available || charge > available - output)
+    return false;
+  retained_event *events = r->events;
+  if (capacity != r->event_capacity) {
+    events = calloc(capacity, sizeof(*events));
+    if (!events)
+      return false;
+  }
+  r->owner->bytes = r->owner->bytes - old_output + output + charge;
+  r->allocated = r->allocated - old_output + output + charge;
+  if (events != r->events) free(r->events);
+  r->events = events;
+  r->event_capacity = capacity;
+  r->text_budget = text_budget;
   r->job = j;
   return true;
 }

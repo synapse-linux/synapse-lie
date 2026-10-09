@@ -2,6 +2,7 @@
 /* Real core + synthetic provider; no model/GPU execution. NOT-INFERENCE. */
 #include "lie/core.h"
 #include "fake_executor.h"
+#include "../src/diagnostics.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
@@ -133,8 +134,12 @@ static void invalid_frontier_trace(void){
 }
 static void batch_trace(void){
     lie_core *c=start(LIE_SCHEDULE_FAIR);assert(lie_core_trace_enable(c,true,NULL)==LIE_OK);
+    lie_diagnostics_info diagnostics;lie_diagnostics_info_init(&diagnostics);
+    assert(lie_core_diagnostics_snapshot(c,&diagnostics,NULL)==LIE_OK&&!diagnostics.enabled&&!diagnostics.decode.calls);
+    assert(lie_core_diagnostics_enable(c,true,NULL)==LIE_OK);
     fake_barrier_arm_phase(FAKE_PREFILL);lie_job *a=submit(c,2,16);fake_barrier_wait();
     lie_job *b=submit(c,2,16);fake_barrier_release();
+    assert(lie_core_diagnostics_enable(c,false,NULL)==LIE_RESOURCE_LIMIT);
     for(unsigned k=0;k<5000;++k){lie_core_info info;lie_core_snapshot(c,&info);
         if(info.output_blocked==2)break;
         pause_short();}
@@ -162,11 +167,29 @@ static void batch_trace(void){
     assert(lie_core_throughput_snapshot(c,&throughput,NULL)==LIE_OK);
     assert(throughput.decode.valid&&throughput.decode.calls==decode_calls);
     assert(throughput.decode.tokens==decode_tokens&&decode_tokens==16&&throughput.decode.duration_ns==decode_ns);
+    assert(lie_core_diagnostics_snapshot(c,&diagnostics,NULL)==LIE_OK&&diagnostics.enabled&&diagnostics.valid);
+    assert(diagnostics.decode.tokens==decode_tokens&&diagnostics.decode.duration_ns==decode_ns);
+    assert(diagnostics.prefill.tokens==throughput.prefill.tokens&&diagnostics.prefill.duration_ns==throughput.prefill.duration_ns);
+    assert(diagnostics.prefill_sizes[0].tokens==4&&diagnostics.decode_gaps>=12);
+    assert(diagnostics.owner_ns>=diagnostics.owner_other_ns&&diagnostics.owner_other_ns>0);
     lie_job_info ai,bi;lie_job_snapshot(a,&ai);lie_job_snapshot(b,&bi);
     assert(ai.decode_ns+bi.decode_ns>decode_ns); /* Shared batch time counted once. */
     lie_job_cancel(a);lie_job_cancel(b);retired(a);retired(b);
+    assert(lie_core_diagnostics_snapshot(c,&diagnostics,NULL)==LIE_OK&&diagnostics.valid);
+    assert(diagnostics.blocked_intervals==2&&diagnostics.blocked_ns>0);
+    lie_diagnostics_info bad=diagnostics;bad.abi_version++;
+    lie_diagnostics_info saved=bad;
+    assert(lie_core_diagnostics_snapshot(c,&bad,NULL)==LIE_INVALID&&!memcmp(&bad,&saved,sizeof(bad)));
     lie_job_release(a);lie_job_release(b);stop(c);
 }
-int main(void){order(LIE_SCHEDULE_FAIR);order(LIE_SCHEDULE_SWEEP);
+int main(void){
+    lie_diagnostics_info d;lie_diagnostics_info_init(&d);
+    d.prefill.duration_ns=30;d.decode.duration_ns=50;
+    lie_diagnostics_turn(&d,100,0,true);
+    assert(d.valid&&d.owner_ns==100&&d.owner_other_ns==20);
+    lie_diagnostics_turn(&d,10,0,true);assert(!d.valid); /* Never underflow a residual. */
+    lie_diagnostics_info_init(&d);d.blocked_ns=UINT64_MAX;
+    lie_diagnostics_add(&d,&d.blocked_ns,1);assert(!d.valid&&d.blocked_ns==UINT64_MAX);
+    order(LIE_SCHEDULE_FAIR);order(LIE_SCHEDULE_SWEEP);
     cancel_trace(FAKE_PREFILL);cancel_trace(FAKE_DECODE);invalid_frontier_trace();batch_trace();
     puts("Mixed arrivals, live controls, cancelled/faulted frontiers and batch trace: PASS (NOT-INFERENCE)");}

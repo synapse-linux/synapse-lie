@@ -186,6 +186,8 @@ concurrency, RAM/SSD cache settings and troubleshooting.
 Add [`--debug-timings`](docs/guides/USAGE.md#prefill-and-decode-rates) to print
 readable prefill/decode speeds and weighted lifetime means on stdout. The
 management API exposes those same shared-core measurements.
+Use `--debug-pipeline` for prefill call sizes, cache work and waits, or
+`--diagnostics` for API counters without additional stdout logging.
 
 `--prefill-chunk N` selects up to 32,768 prompt tokens per call. Reserve a larger
 `--prefill-capacity N` at startup to change the chunk live through the shared

@@ -87,11 +87,13 @@ fake_calls fake_calls_snapshot(void) {
     return (fake_calls){atomic_load(&prefill_calls),atomic_load(&decode_calls),atomic_load(&text_calls),
                        atomic_load(&create_calls),atomic_load(&close_calls),atomic_load(&batch_calls),atomic_load(&capture_calls),atomic_load(&restore_calls)};
 }
+static unsigned decode_delay_ns=1000000;
+void fake_decode_delay_ns(unsigned delay) { assert(delay<1000000000);decode_delay_ns=delay; }
 static void barrier(fake_phase phase) {
     pthread_mutex_lock(&gate);
     if (held && held_phase==phase) { entered=true; pthread_cond_broadcast(&condition); while (held) pthread_cond_wait(&condition,&gate); }
     pthread_mutex_unlock(&gate);
-    if (phase==FAKE_DECODE) { struct timespec delay={0,1000000}; nanosleep(&delay,NULL); }
+    if (phase==FAKE_DECODE && decode_delay_ns) { struct timespec delay={0,(long)decode_delay_ns}; nanosleep(&delay,NULL); }
 }
 static void owner(lie_model *m) { assert(m && pthread_equal(m->owner,pthread_self())); }
 static lie_status error(lie_error *e, lie_status code, const char *message) {

@@ -7,13 +7,15 @@
  import hashlib
  import json
  from pathlib import Path
-@@ -280,12 +283,15 @@
+@@ -280,12 +283,17 @@
          logging_path: Path | None = None,
          **kwargs,
      ) -> LLMResponse:
 +        require_format = kwargs.pop("require_response_format", False)
 +        if require_format and response_format is None:
 +            raise ValueError("require_response_format needs an explicit schema")
++        if require_format:
++            kwargs["drop_params"] = False
          if self._use_responses_api:
              return await self._call_responses(
                  prompt, message_history, response_format, logging_path, **kwargs
@@ -24,7 +26,7 @@
              if isinstance(response_format, dict):
                  schema = json.dumps(response_format, indent=2)
              else:
-@@ -427,18 +433,7 @@
+@@ -427,18 +435,7 @@
          content = message.get("content") or ""
          reasoning_content = message.get("reasoning_content")
  
@@ -44,7 +46,7 @@
              content=content,
              reasoning_content=reasoning_content,
              model_name=response.get("model"),
-@@ -448,6 +443,21 @@
+@@ -448,6 +445,21 @@
              logprobs=logprobs,
              extra=extra,
          )
@@ -66,7 +68,7 @@
  
      def _extract_token_ids(self, response) -> tuple[list[int] | None, list[int] | None]:
          """Extract token IDs from a response.
-@@ -741,7 +751,7 @@
+@@ -741,7 +753,7 @@
  
          # Extract text content from response.output
          content = ""
@@ -75,7 +77,7 @@
          for output_item in response.output:
              if getattr(output_item, "type", None) == "message":
                  for content_part in getattr(output_item, "content", []):
-@@ -750,6 +760,17 @@
+@@ -750,6 +762,17 @@
  
          # Extract usage information
          usage_info = self._extract_responses_usage_info(response)
@@ -93,7 +95,7 @@
  
          # Check for truncation via response status
          response_status = getattr(response, "status", None)
-@@ -761,18 +782,12 @@
+@@ -761,18 +784,12 @@
                  else "unknown"
              )
              if reason == "max_output_tokens":

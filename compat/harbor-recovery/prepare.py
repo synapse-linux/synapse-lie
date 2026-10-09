@@ -31,6 +31,8 @@ change(llm, '        if self._use_responses_api:\n',
        '        require_format = kwargs.pop("require_response_format", False)\n'
        '        if require_format and response_format is None:\n'
        '            raise ValueError("require_response_format needs an explicit schema")\n'
+       '        if require_format:\n'
+       '            kwargs["drop_params"] = False\n'
        '        if self._use_responses_api:\n')
 change(llm, 'if response_format is not None and not self._supports_response_format:',
        'if response_format is not None and not self._supports_response_format and not require_format:')

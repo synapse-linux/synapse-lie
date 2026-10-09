@@ -149,11 +149,41 @@ integration is unqualified. The historical run and benchmark profile are intact.
 For the throughput concern, the October 8 [current-provider receipt](validation/develop-q2-halo-functional-2026-10-08.json)
 contains Q2 walk-auto **21.460–21.787 t/s**, replay **21.925–21.944 t/s** and
 sampler-OFF control **21.898–21.927 t/s**. The Core-19 Q2 value **21.727 t/s**
-falls in this observed range. The 26–26.65 t/s headline measurements use UD-Q4
-and different profiles. These Q2 controls have only one sample per frontier;
+falls in this observed range. These Q2 controls have only one sample per frontier;
 they do not establish an additional HTTP slowdown or exclude provider and
 clock differences. Why this Q2 configuration occupies the slower band remains
 unresolved without a matched component/clock comparison.
+
+The prefill ledger contains **21 individual completed calls**, each 52–1,129
+new tokens, totaling 9,504 in 20.857 s (**455.67 t/s**). Seven 33–128-token
+calls account for 470 tokens/2.038 s; six 129–512-token calls account for
+1,824/4.158 s; eight larger calls account for 7,210/14.661 s (**491.77 t/s**).
+All consecutive boundaries are retained; durations inherit stdout millisecond
+rounding. Small tails therefore do not explain the whole observation. The
+direct Q2 controls above process 2,048 new tokens per call at about 628–660 t/s.
+Input shape, context capacity, runtime identity and clocks are not matched to
+the agent trial, so the difference is a diagnostic target, not an established
+HTTP/reactive penalty. Cache restoration/capture is outside both PP timers.
+
+**The owner's approximately 1,600 t/s Q2 reference is real.** The retained
+[counting diagnostic](../Q2-COUNTING-FULL-PREFILL.md) measures full 2,048-token
+prefill with chunk 2,048 at **1,569.83–1,577.63 t/s**, and full PP8192 with
+the same chunk at **1,540.27–1,544.15 t/s**. Its full TG128 spans **27.42–27.55
+t/s**. The [original Q2 corpus walk](../Q2-MAIN-HANDOFF.md#closed-gates-and-limits)
+also reports **1,598.535459 PP / 27.877890 TG** at 2K, then 1,485.978589 PP /
+27.964465 TG at 8K. The later 628–660 PP / 21–22 TG functional checks are
+not a replacement performance target. The selected original-format transfer
+and the historical optimized numerical provider have different source/build
+lineages. No matched operator/clock comparison yet attributes the gap, and
+historical quality failures do not prove a defect in the current provider.
+Recover both runtime recipes and compare matching physical inputs and timing
+boundaries; do not dismiss the gap as quantization or reactive-loop overhead.
+
+Optional shared-core pipeline diagnostics now expose these boundaries in
+server/API/Prometheus and the native core client. CPU/sanitizer checks pass;
+they have not yet measured this original-Q2 discrepancy. The remaining-task
+window was deliberately interrupted to prioritize corrected-client validation,
+with no new graded receipt and complete collection/review/release.
 
 The timing boundaries also differ. The core/server ledger sums completed
 `lie_inference_run` calls; its C1 per-job and aggregate decode durations agree.

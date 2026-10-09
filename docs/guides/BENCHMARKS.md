@@ -247,6 +247,13 @@ repeated prompt reuse. The file is raw text, without a chat template. The core
 exports executed prefill and cache counters so hits remain distinguishable from
 recomputation. KV disk options match those in the [server guide](USAGE.md#kv-cache-in-ram-and-on-disk).
 
+Add `--diagnostics` to this `core` suite for the same optional pipeline ledger
+used by the server. Each sample records cumulative counters, including warmups,
+with executor/cache time, owner work, decode gaps, output blocking and prefill
+call-size buckets. Gaps and blocking overlap. The default is off; matched
+reports reject comparisons that change this observation setting. This is a
+diagnostic option for the shared core, separate from the primary corpus walk.
+
 The `core` suite accepts the same [initial steering controls](USAGE.md#directional-steering)
 as the server. JSONL records requested scales and actual READY bank hashes and
 host/device vector bytes. Matched reports require the same bank identity and

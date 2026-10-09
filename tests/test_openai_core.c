@@ -157,7 +157,79 @@ static void nested_tools(void) {
          !turn.count);
   lie_output_turn_clear(&turn);
 }
+static void admitted_record_budget(void) {
+  fake_decode_delay_ns(0);
+  lie_core_options o; lie_core_options_init(&o);
+  o.model_path = ":fixture:"; o.context = 65536; o.chunk = 32;
+  o.prefix_cache_bytes = 0;
+  lie_core *core = lie_core_create(&o); assert(core); state(core, LIE_READY);
+  for (unsigned mode = 0; mode < 4; ++mode) {
+    unsigned limit = mode < 2 ? 40000 : 128;
+    lie_generation_policy policy; lie_generation_policy_init(&policy);
+    policy.max_output_tokens = mode < 2 ? 128 : 40000;
+    assert(lie_core_set_generation_policy(core, &policy, NULL) == LIE_OK);
+    lie_records_options ro = {1, mode < 2 ? 256u * 1048576u : 2u * 1048576u, 10};
+    lie_records *store = lie_records_create(&ro); assert(store);
+    lie_chat_message m; lie_core_request r = request("LONG", &m); r.max_tokens = 0;
+    lie_record *record = lie_records_insert(store, "auto", 100, &r, 0, mode & 1);
+    assert(record); /* A small policy must not reserve the default 16K. */
+    policy.max_output_tokens = limit;
+    assert(lie_core_set_generation_policy(core, &policy, NULL) == LIE_OK);
+    lie_job *job = NULL; assert(!lie_core_submit(core, &r, &job));
+    assert(lie_job_output_capacity(job) == limit);
+    policy.max_output_tokens = limit == 40000 ? 128 : 40000;
+    assert(lie_core_set_generation_policy(core, &policy, NULL) == LIE_OK);
+    assert(lie_record_attach(record, job));
+    lie_record_view view = {0};
+    for (unsigned n = 0; n < 200000 && !view.done; ++n) {
+      bool pending=true;
+      if (mode & 1) assert(lie_record_pump(record));
+      else {
+        lie_event e; lie_flow_status rc = lie_record_next(record, &e);
+        assert(rc == LIE_FLOW_OK || rc == LIE_FLOW_WOULD_BLOCK || rc == LIE_FLOW_CLOSED);
+        pending=rc!=LIE_FLOW_OK;
+        if (rc == LIE_FLOW_OK && e.kind != LIE_EVENT_TURN_END) {
+          assert(lie_job_event_release(job, e.ticket) == LIE_FLOW_OK);
+          if (e.tokens) { rc = lie_job_event_request(job, e.tokens);
+            assert(rc == LIE_FLOW_OK || rc == LIE_FLOW_CLOSED); }
+        }
+      }
+      lie_record_snapshot(record, &view);
+      if (!view.done && pending) {
+        struct pollfd fd = {lie_job_event_fd(job), POLLIN, 0};
+        assert(poll(&fd, 1, 1) >= 0); lie_job_event_drain(job);
+      }
+    }
+    assert(view.done && view.info.finish == LIE_FINISH_LENGTH && view.info.output_tokens == limit);
+    size_t tokens = 0, bytes = 0;
+    for (size_t n = 0; n < lie_record_event_count(record); ++n) {
+      lie_event e; assert(lie_record_replay(record, n, &e));
+      tokens += e.tokens; bytes += e.bytes;
+    }
+    assert(tokens == limit && bytes == view.bytes);
+    assert(lie_records_delete(store, "auto")); lie_record_release(record); lie_records_destroy(store);
+  }
+  /* A refused large attachment leaves enough quota and the same record to
+   * attach a later small job. The rejected job still belongs to the caller. */
+  lie_records_options ro = {1, 2u * 1048576u, 10};
+  lie_records *store = lie_records_create(&ro); assert(store);
+  lie_chat_message m; lie_core_request r = request("LONG", &m); r.max_tokens = 0;
+  lie_record *record = lie_records_insert(store, "retry", 100, &r, 0, true); assert(record);
+  lie_generation_policy p; lie_generation_policy_init(&p); p.max_output_tokens = 40000;
+  assert(lie_core_set_generation_policy(core, &p, NULL) == LIE_OK);
+  lie_job *job = NULL; assert(!lie_core_submit(core, &r, &job));
+  assert(!lie_record_attach(record, job) && !lie_record_job(record));
+  lie_job_cancel(job); char text[1024]; (void)consume(job, text, sizeof(text)); lie_job_release(job);
+  p.max_output_tokens = 128; assert(lie_core_set_generation_policy(core, &p, NULL) == LIE_OK);
+  job = NULL; assert(!lie_core_submit(core, &r, &job) && lie_record_attach(record, job));
+  pump(record); lie_record_view view; lie_record_snapshot(record, &view);
+  assert(view.done && view.info.output_tokens == 128);
+  assert(lie_records_delete(store, "retry")); lie_record_release(record); lie_records_destroy(store);
+  lie_core_stop(core); state(core, LIE_STOPPED); lie_core_destroy(core);
+  fake_decode_delay_ns(1000000);
+}
 int main(void) {
+  admitted_record_budget();
   nested_tools();
   lie_core_options o;
   lie_core_options_init(&o);

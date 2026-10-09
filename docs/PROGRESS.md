@@ -1,6 +1,44 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Pipeline diagnostics and recovery transport checks — October 9, 2026
+
+The shared core gains optional pipeline observations, exposed through the same
+server/API/Prometheus ledger and the direct core benchmark. Prefill call-size
+buckets separate small tails from large calls; cache work, owner work, poll
+waits and overlapping per-job decode gaps remain distinct. The new CLI controls
+are `--diagnostics` and human-readable `--debug-pipeline`, both default off.
+The AUTO response journal now reserves the admitted job's output bound atomically.
+Native monitor counter types and the core benchmark's nested multi-megabyte
+stack allocations are corrected. Seven focused controls pass in normal and
+unsuppressed ASan/UBSan/LSan builds; GPU-masked local linking passes. These are
+CPU checks, not original-weight performance evidence. The
+[receipt](development/validation/pipeline-recovery-host-2026-10-09.json)
+preserves initial failures, final exits and source hashes.
+
+Six real Harbor 0.20.0/LiteLLM 1.103.2 loopback controls pass in a private package
+copy on `.157`, with GPU visibility masked and no installed-package changes.
+The wire contains the explicit Terminus schema and reasoning budget; truncated
+usage, thought-only recovery, attempt limits and deadline cancellation pass.
+Requested schema forwarding now disables silent SDK parameter dropping.
+The twelve synthetic method checks also pass. Full original-model recovery
+and task quality remain pending.
+
+The 18-task continuation was admitted at 13:42:24 UTC and deliberately
+interrupted to prioritize the fixes. Probe and doctor passed; `fix-ocaml-gc`
+was cancelled before a graded receipt. Session/window exits 1 are retained.
+Collection verifies 170 files, independent review passes and strong closure
+finishes at 13:46:18 UTC; all five original descriptors are released and four
+notices delivered. No new score: the corrected runtime remains 1 selected
+task passed, 18 pending. The
+[closure receipt](development/validation/core19-remaining-interruption-2026-10-09.json)
+is retained separately.
+
+The historical original-Q2 2K reference is **1,570–1,578 PP / 27.4–27.6 TG**,
+and its corpus walk reaches **1,598.5 PP / 27.88 TG**. The later 628–660 PP /
+21–22 TG functional checks do not replace that performance target. Different
+provider lineages, workloads and clocks require matched diagnosis.
+
 ## Reasoning recovery implementation and timing reconciliation — October 9, 2026
 
 The shared C17 core now supports an explicit reasoning budget, default zero,
@@ -21,7 +59,8 @@ The [timing reconciliation](development/validation/q2-first-task-timing-2026-10-
 assigns 45m22s of the 66m20s first task to empty/truncated response decode,
 21s to prefill and 4m18s to agent work outside executor calls. Requested terminal
 waits total 175.6s. Q2's 21.73 t/s lies within the October 8 direct-Q2 observations
-of 21.46–21.94 t/s; the higher UD-Q4 figures are a different comparison.
+of 21.46–21.94 t/s. The higher historical Q2 reference is retained above and
+in the failure analysis; this functional range does not explain that gap.
 
 The owner now requests the remaining Core-19 tasks in order, stopping at the
 first failure. A new `.157` admission is being prepared; no new GPU job is

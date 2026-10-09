@@ -7,6 +7,17 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Retained AUTO responses now reserve the admitted job's output capacity instead
+  of the compile-time default, preserving policy changes and atomic quota refusal.
+- Optional core pipeline diagnostics in server/API/Prometheus and the direct
+  core benchmark separate executor time, cache operations, owner work and
+  overlapping per-job gaps/credit waits. Prefill counters group calls by new
+  input size. Use `--debug-pipeline` for readable server output or `--diagnostics`
+  for counters only; both default off. Benchmark comparisons check this setting.
+- The native monitor recognizes reasoning and diagnostic counters as counters.
+- The shared-core benchmark allocates output witnesses by the requested budget
+  on the heap, fixing a stack overflow caused by nested maximum-size buffers.
+
 - Optional shared-core reasoning budget, exposed by `--reasoning-budget` and
   Chat/Responses `reasoning_budget`. Closing tokens follow actual inference;
   zero preserves the uncapped path. Core API, Prometheus and readable debug

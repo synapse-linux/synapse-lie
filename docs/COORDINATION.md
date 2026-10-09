@@ -1,5 +1,33 @@
 # DS4 / synapse-lie coordination
 
+## Remaining-task window interrupted and strongly closed — 2026-10-09
+
+`halo-eos-core19-q2-remaining-20261009-r1`, manifest
+`96316c31fd8361654a967f6084860fdef9d5dc9b0529e492e7d5f22d25441179`,
+received four actual specific non-use declarations and passed fresh global and
+in-lease checks before admission at 13:42:24 UTC. The unchanged EOS-qualified
+runtime passed the HTTP probe and doctor, then began `fix-ocaml-gc`. Root
+deliberately cancelled its own pinned session to prioritize the user's
+empty-answer/recovery corrections. No remaining task produced a graded receipt.
+The session/window exit 1 and runner exit 130 are retained, not scored as task
+failure or success. The original first task's reward 1 remains unchanged.
+
+Independent collection verifies 170 files and review exits 0 before the five
+original FDs release at 13:46:11 UTC. Release SHA is
+`74369bbf9790def6d675caec2b21f23e0f60c1ff4495d8ddde88961f7105a2ad`;
+strong closure at 13:46:18 UTC is
+`3d9409f1227d20e18d196c30cf6b368b2b31cc8f025c18a402bee506a7d94653`.
+Two process scans, retired owned groups/container, empty KFD, free ports,
+unchanged model stats and five free original leases verify closure. Four final
+notices are delivered. The [receipt](development/validation/core19-remaining-interruption-2026-10-09.json)
+retains the interruption and closure. No future window is admitted by it.
+
+A subsequent four-second CPU-only check uses a private Harbor copy and existing
+SDK dependencies on `.157`, with GPU visibility masked, private loopback HTTP,
+CPU/SSD guards and external transport refused. Six controls pass; original
+Harbor source hashes remain unchanged. This is neither a GPU job nor an
+installation, task run or model-quality result.
+
 ## Corrected EOS Q2 first-task window strongly closed — 2026-10-09
 
 The exact window below completes its single original-Q2 task with reward 1

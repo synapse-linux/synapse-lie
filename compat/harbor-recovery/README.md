@@ -44,7 +44,8 @@ import-time hook or installer. A GPU run requires its own admission/profile.
 fragment for the agent's `llm_call_kwargs`, not a whole benchmark configuration.
 It constrains analysis, plan, commands and completion fields.
 `require_response_format=true` forwards the explicit schema even if the model
-catalog lacks capability information; provider refusal remains an error.
+catalog lacks capability information and disables LiteLLM's parameter dropping;
+provider refusal remains an error.
 Verify actual outgoing HTTP before claiming installed schema coverage.
 This fragment changes neither sampling nor reasoning budget. An explicit LIE
 `reasoning_budget` is a separate generation intervention needing quality tests.
@@ -62,8 +63,14 @@ Preparation refuses changed source hashes and writes local copies only. Twelve
 synthetic controls execute patched methods: usage/history, attempt/output/time
 bounds, cancellation, transport error, schema forwarding and complete/incomplete
 Responses reasoning. They do not import installed Harbor dependencies or run
-network, terminal or model jobs. Actual LiteLLM decorators/transport and full
-installed Harbor integration remain unqualified.
+network, terminal or model jobs. Six additional controls now use a private copy
+of the installed Harbor 0.20.0 and LiteLLM 1.103.2 against an owned ephemeral
+loopback HTTP fixture. They cover real constructors/decorators/serialization,
+schema and reasoning-budget forwarding, length/empty recovery, exact usage,
+attempt limits, deadline cancellation and the actual Terminus JSON parser.
+External connections are denied; original package hashes remain unchanged.
+These are CPU transport controls, not model or complete-task qualification.
+The full Responses SDK/history path remains a separate gate.
 
 Harbor's [v0.20.0 Apache-2.0 license](https://github.com/laude-institute/harbor/blob/v0.20.0/LICENSE)
 is retained as [harbor-LICENSE](harbor-LICENSE). Upstream patch context/removed

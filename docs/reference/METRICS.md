@@ -33,6 +33,46 @@ Prometheus's periodic projection and human `--debug-timings` lines read the
 same core counters; samples at different times can differ. Chat `lie_timings`
 also exposes per-job `reasoning_token_limit` and `forced_reasoning_tokens`.
 
+## Optional pipeline diagnostics
+
+`--diagnostics` enables the shared-core ledger without printing.
+`--debug-pipeline` enables the same ledger and readable stdout summaries,
+including normal `--debug-timings`. Both default off. Direct clients use
+`lie_core_diagnostics_enable` / `lie_core_diagnostics_snapshot` (diagnostics ABI
+1); changing mode requires no admitted or preparing jobs. Snapshots do not
+reset counters. The mode can change only across job boundaries; incomplete
+owner turns/polls crossing a mode change are excluded.
+
+`/actuator/llm.diagnostics` publishes the exact ledger used by stdout and the
+periodic Prometheus projection. `enabled` distinguishes unmeasured zeroes from
+observed zeroes; `valid` describes clock/counter validity. Completed `prefill`
+and `decode` calls reuse the canonical throughput timestamps. Prefill size
+buckets count **new tokens per call**: 1–32, 33–128, 129–512 and 513+. Each has
+calls, accepted tokens, durations and weighted rates. The last prefill also
+records prior context, reused tokens and the selected chunk limit.
+
+`owner_other_ns` measures completed owner-turn wall time outside the separately
+timed PP/TG/restore/capture calls. It includes preparation, token rendering,
+validation and other unclassified owner work, potentially provider work: it is
+not a pure scheduler or CPU-only cost. Active and idle owner polls are separate.
+`decode_gap_ns` sums each job's previous decode end to next decode start;
+`gap_other_service_ns` identifies intervening timed executor/cache work from
+other dispatches. `blocked_ns` records completed output-credit/slot stalls.
+Per-job gaps and blocked intervals overlap at concurrency and with each other;
+they are **not additive wall-time partitions**. Ongoing blocked intervals are
+not yet charged. These are host observations, not GPU event or kernel timings.
+RAM capture/restore and SSD owner upload are separate from PP/TG; asynchronous
+SSD file reading remains in the existing store counters.
+
+Prometheus exposes `llm_diagnostic_time_seconds_total{phase="..."}` for
+`owner.other`, `poll.active`, `poll.idle`, `decode.gap`, `gap.other_service`,
+`output.blocked`, `cache.restore`, `cache.capture`, and
+`llm_diagnostic_prefill_{calls,tokens,duration_seconds}_total{input_tokens="..."}`
+for each input-size bucket. Enable/validity are gauges. Counters accumulate only
+observed enabled intervals; the owner never prints or performs network work.
+Measure enabled/disabled overhead separately; do not infer a scheduling
+slowdown from these counters without a matched workload.
+
 ## Shared core throughput
 
 `lie_core_throughput_snapshot` copies one C17 ledger used by direct clients,

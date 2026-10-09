@@ -86,6 +86,19 @@ the means, with `_instant` appended for the current intervals. The native
 `synapse-lie-monitor check --url http://127.0.0.1:19880` also verifies unavailable
 gauges before any generation. Run loopback commands on the server machine.
 
+For a slowdown investigation, add `--debug-pipeline`. It enables readable
+timing output plus shared-core diagnostics. Use `--diagnostics` instead for
+counters without extra stdout output. Both default off. The same ledger is
+available as `diagnostics` in `/actuator/llm` and through Prometheus.
+
+The diagnostics show prefill call sizes (1–32, 33–128, 129–512 and 513+ new
+tokens), the last call's preceding context and selected chunk, cache restore
+and checkpoint time, owner work outside executor/cache calls, and gaps between
+decode calls. Output-credit waits and per-job gaps overlap; they cannot be
+added as exclusive parts of elapsed time. These observations locate waiting
+and work boundaries; they do not identify individual GPU kernel costs. See
+the [diagnostic contract](../reference/METRICS.md#optional-pipeline-diagnostics).
+
 ## Chat template
 
 Chat requests use the model's native prompt format. The current Qwen3.8 provider

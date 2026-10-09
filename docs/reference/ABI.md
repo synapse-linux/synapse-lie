@@ -48,6 +48,23 @@ still ends the response; budgeting does not guarantee a valid answer.
 DS4KVC framing and persisted model state do not change. CPU fixtures and masked
 adapter compilation do not qualify original-weight AR/MTP/cache quality.
 
+## Diagnostic ABI 1 and retained output capacity
+
+`lie/diagnostics.h` defines an additive tagged snapshot, independent of the
+executor/request ABIs. `lie_core_diagnostics_enable` is default-off and refuses
+mode changes with admitted/preparing jobs. `lie_core_diagnostics_snapshot` never
+resets it. See [timing scopes](METRICS.md#optional-pipeline-diagnostics), including
+overlap and partial-interval rules. No extra worker or model-specific contract
+is introduced; source consumers must link the new core implementation.
+
+`lie_job_output_capacity` returns the immutable admission-time output reservation
+before prompt preparation. It includes AUTO policy/context resolution; later
+policy changes cannot change it, while the prepared actual output limit may be
+lower. AUTO records defer output reservation until `lie_record_attach`, which
+charges the actual admitted job and journal atomically. Failure leaves the
+record, quota and caller's job reference intact. HTTP's earlier explicit budget
+resolution remains supported. Stored request AUTO semantics are preserved.
+
 ## Throughput ABI 1
 
 `lie/throughput.h` is an additive C17 observation contract. Initialize

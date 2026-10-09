@@ -130,6 +130,11 @@ struct server {
   lie_throughput_info throughput_seen;
   uint64_t debug_calls[2], debug_last_ns, settled_seen;
   bool debug_timings;
+  bool debug_pipeline;
+  uint64_t pipeline_last_ns, pipeline_calls;
+  lie_meter diagnostic_time[8], diagnostic_bucket[4][3];
+  lie_meter diagnostic_enabled, diagnostic_valid;
+  lie_diagnostics_info diagnostics_seen;
 };
 struct stored_request {
   server *owner;
@@ -1999,6 +2004,62 @@ static json_object *throughput_json(const lie_throughput_info *info){
     json_object_object_add(j,"cache_count_valid",json_object_new_boolean(info->cache_count_valid));
     return j;
 }
+static const char *const pipeline_phase_names[]={"owner.other", "poll.active", "poll.idle",
+    "decode.gap", "gap.other_service", "output.blocked", "cache.restore", "cache.capture"};
+static const char *const diagnostic_buckets[]={"1-32", "33-128", "129-512", "513+"};
+static void diagnostic_times(const lie_diagnostics_info *d,uint64_t values[8]){
+    values[0]=d->owner_other_ns;values[1]=d->poll_active_ns;values[2]=d->poll_idle_ns;
+    values[3]=d->decode_gap_ns;values[4]=d->gap_other_service_ns;values[5]=d->blocked_ns;
+    values[6]=d->restore.duration_ns;values[7]=d->capture.duration_ns;
+}
+static void publish_diagnostics(server *s,const lie_diagnostics_info *d){
+    uint64_t values[8],seen[8];diagnostic_times(d,values);diagnostic_times(&s->diagnostics_seen,seen);
+    (void)lie_gauge_set(s->metrics,s->diagnostic_enabled,d->enabled?1:0);
+    (void)lie_gauge_set(s->metrics,s->diagnostic_valid,d->valid?1:0);
+    for(unsigned i=0;i<8;++i)if(values[i]>seen[i])
+        (void)lie_counter_add(s->metrics,s->diagnostic_time[i],(double)(values[i]-seen[i])/1e9);
+    for(unsigned i=0;i<4;++i){
+        const lie_phase_throughput *p=&d->prefill_sizes[i],*old=&s->diagnostics_seen.prefill_sizes[i];
+        uint64_t v[]={p->calls,p->tokens,p->duration_ns},o[]={old->calls,old->tokens,old->duration_ns};
+        for(unsigned k=0;k<3;++k)if(v[k]>o[k])
+            (void)lie_counter_add(s->metrics,s->diagnostic_bucket[i][k],(double)(v[k]-o[k])/(k==2?1e9:1));
+    }
+    uint64_t now=s->debug_pipeline?lie_monotonic_ns():0,calls=d->prefill.calls+d->decode.calls;
+    if(s->debug_pipeline&&d->enabled&&calls!=s->pipeline_calls&&
+       (!s->pipeline_last_ns||now-s->pipeline_last_ns>=UINT64_C(1000000000))){
+        printf("LIE pipeline: owner other %.6f s | active wait %.6f s | decode gaps %.6f s (other executor %.6f s) | output blocked %.6f s | restore %.6f s | checkpoint %.6f s | %s; gaps/blocking overlap\n",
+            (double)values[0]/1e9,(double)values[1]/1e9,(double)values[3]/1e9,
+            (double)values[4]/1e9,(double)values[5]/1e9,(double)values[6]/1e9,(double)values[7]/1e9,d->valid?"enabled-interval totals":"INVALID timing");
+        printf("LIE prefill detail: last %u new tokens after %u context tokens | reused %u | selected chunk %u\n",
+            d->last_prefill_tokens,d->last_prefill_context,d->last_prefill_cached,d->last_prefill_chunk);
+        for(unsigned i=0;i<4;++i){const lie_phase_throughput *p=&d->prefill_sizes[i];double rate=0;
+            if(lie_throughput_rate(p,false,&rate))printf("LIE prefill size %s: %llu calls | %llu tokens | %.6f s | avg %.2f t/s\n",
+                diagnostic_buckets[i],(unsigned long long)p->calls,(unsigned long long)p->tokens,(double)p->duration_ns/1e9,rate);}
+        s->pipeline_last_ns=now;s->pipeline_calls=calls;fflush(stdout);
+    }
+    s->diagnostics_seen=*d;
+}
+static json_object *diagnostics_json(const lie_diagnostics_info *d){
+    json_object *j=json_object_new_object();
+    json_object_object_add(j,"scope",json_object_new_string("enabled_intervals; completed calls and owner turns; per-job gaps and blocked intervals overlap"));
+    json_object_object_add(j,"enabled",json_object_new_boolean(d->enabled));
+    json_object_object_add(j,"valid",json_object_new_boolean(d->valid));
+#define DIAG_FIELD(name) json_object_object_add(j,#name,json_object_new_uint64(d->name))
+    DIAG_FIELD(owner_turns);DIAG_FIELD(owner_ns);DIAG_FIELD(owner_other_ns);
+    DIAG_FIELD(poll_active_ns);DIAG_FIELD(poll_idle_ns);
+    DIAG_FIELD(decode_gaps);DIAG_FIELD(decode_gap_ns);DIAG_FIELD(gap_other_service_ns);
+    DIAG_FIELD(blocked_intervals);DIAG_FIELD(blocked_ns);
+    DIAG_FIELD(last_prefill_tokens);DIAG_FIELD(last_prefill_context);
+    DIAG_FIELD(last_prefill_cached);DIAG_FIELD(last_prefill_chunk);
+#undef DIAG_FIELD
+    json_object_object_add(j,"prefill",phase_throughput_json(&d->prefill));
+    json_object_object_add(j,"decode",phase_throughput_json(&d->decode));
+    json_object_object_add(j,"restore",phase_throughput_json(&d->restore));
+    json_object_object_add(j,"capture",phase_throughput_json(&d->capture));
+    json_object *sizes=json_object_new_object();
+    for(unsigned i=0;i<4;++i)json_object_object_add(sizes,diagnostic_buckets[i],phase_throughput_json(&d->prefill_sizes[i]));
+    json_object_object_add(j,"prefill_sizes",sizes);return j;
+}
 static char *llm_json(server *s) {
     json_object *j=json_object_new_object();
     json_object_object_add(j,"schema",json_object_new_string("synapse-lie.llm.v1"));
@@ -2036,6 +2097,11 @@ static char *llm_json(server *s) {
         publish_throughput(s,&throughput,false);
         json_object_object_add(j,"throughput",throughput_json(&throughput));
     }else json_object_object_add(j,"throughput",NULL);
+    lie_diagnostics_info diagnostics;lie_diagnostics_info_init(&diagnostics);
+    if(s->worker&&lie_core_diagnostics_snapshot(s->worker,&diagnostics,NULL)==LIE_OK){
+        publish_diagnostics(s,&diagnostics);
+        json_object_object_add(j,"diagnostics",diagnostics_json(&diagnostics));
+    }else json_object_object_add(j,"diagnostics",NULL);
     const char *unknown[]={"memory","speculation","latency"};
     for (size_t i=0;i<sizeof(unknown)/sizeof(*unknown);++i) json_object_object_add(j,unknown[i],NULL);
     return json_text(j);
@@ -2364,6 +2430,9 @@ static void route(connection *c) {
   char *body = NULL;
   if (!strncmp(c->url, "/actuator/metrics/", 18)) {
     update_throughput(s,false);
+    lie_diagnostics_info diagnostics;lie_diagnostics_info_init(&diagnostics);
+    if(lie_core_diagnostics_snapshot(s->worker,&diagnostics,NULL)==LIE_OK)
+      publish_diagnostics(s,&diagnostics);
     lie_tag filters[LIE_MAX_TAGS];
     size_t count;
     if (!decode_component(c->url + 18) || !query_tags(query, filters, &count)) {
@@ -2732,6 +2801,20 @@ static bool init_metrics(server *s) {
             if(k>=2&&lie_gauge_unset(s->metrics,*meter[k]))return false;
         }
     }
+    spec=(lie_metric_spec){"llm.diagnostic.enabled","Optional shared core diagnostics enabled","",LIE_GAUGE,NULL,0};
+    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->diagnostic_enabled))return false;
+    spec=(lie_metric_spec){"llm.diagnostic.valid","Shared diagnostic clocks and counters remain exact","",LIE_GAUGE,NULL,0};
+    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->diagnostic_valid))return false;
+    for(unsigned i=0;i<8;++i){
+        spec=(lie_metric_spec){"llm.diagnostic.time","Completed enabled intervals; per-job gaps and blocking overlap","seconds",LIE_COUNTER,NULL,0};
+        lie_tag phase={"phase",pipeline_phase_names[i]};
+        if(lie_metrics_register(s->metrics,&spec,&phase,1,&s->diagnostic_time[i]))return false;}
+    for(unsigned i=0;i<4;++i)for(unsigned k=0;k<3;++k){
+        const char *names[]={"llm.diagnostic.prefill.calls","llm.diagnostic.prefill.tokens","llm.diagnostic.prefill.duration"};
+        spec=(lie_metric_spec){names[k],"Prefill grouped by new input size per executor call",k==2?"seconds":k==1?"tokens":"calls",LIE_COUNTER,NULL,0};
+        lie_tag tag={"input_tokens",diagnostic_buckets[i]};
+        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->diagnostic_bucket[i][k]))return false;
+    }
     double buckets[] = {.001, .01, .1, 1, 5};
     spec = (lie_metric_spec){"http.server.requests", "Connection acceptance to response enqueue; not write completion", "seconds", LIE_TIMER, buckets, 5};
     const char *methods[] = {"GET", "POST", "OTHER"}, *statuses[] = {"2xx", "4xx", "5xx"};
@@ -2759,6 +2842,7 @@ int main(int argc, char **argv) {
   int port = 19879, management_port = 19880;
   const char *host = "127.0.0.1", *management_host = "127.0.0.1";
   bool debug_timings=false;
+  bool diagnostics=false,debug_pipeline=false;
   const char *model_id =
       lie_backend_is_synthetic() ? "cpu-test-fixture" : "qwen3.8-flash-next";
   lie_worker_options options;
@@ -2797,7 +2881,7 @@ int main(int argc, char **argv) {
           "128..1048576] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
           "[--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms "
-          "N] [--debug-timings] [--response-store-ram-mb 256] "
+          "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
           "[--kv-cache-ram-mb 4096] "
           "[--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] "
@@ -2831,10 +2915,16 @@ int main(int argc, char **argv) {
           "from the same core snapshot and rate function as the management "
           "API. "
           "Chunk and lifetime mean use completed executor time, excluding "
-          "waits.");
+          "waits.\n--diagnostics enables optional shared-core pipeline counters "
+          "in API/Prometheus. --debug-pipeline also prints readable summaries, "
+          "including prefill input sizes, executor gaps, output-credit waits "
+          "and cache work. Both are off by default; compare enabled/disabled "
+          "runs to measure observation cost. Gaps and blocking can overlap.");
       return 0;
     }
     if(!strcmp(key,"--debug-timings")){debug_timings=true;continue;}
+    if(!strcmp(key,"--diagnostics")){diagnostics=true;continue;}
+    if(!strcmp(key,"--debug-pipeline")){diagnostics=true;debug_pipeline=true;debug_timings=true;continue;}
     if (i + 1 == argc) {
       fputs("Missing option value\n", stderr);
       return 2;
@@ -2996,6 +3086,7 @@ int main(int argc, char **argv) {
   s.model_id = model_id;
   s.max_active = options.max_active;
   s.debug_timings=debug_timings;
+  s.debug_pipeline=debug_pipeline;
   s.inference_timeout_ns = (uint64_t)timeout_ms * 1000000;
   snprintf(s.instance, sizeof(s.instance), "%ld-%llu", (long)getpid(),
            (unsigned long long)s.started);
@@ -3037,6 +3128,8 @@ int main(int argc, char **argv) {
   if (options.model_path) {
     s.steering_enabled=steering.file!=NULL;
     s.worker = lie_core_create_prefill(&options,&prefill,steering.file?&steering:NULL);
+    if(s.worker&&diagnostics&&lie_core_diagnostics_enable(s.worker,true,NULL)!=LIE_OK)
+      lie_worker_stop(s.worker);
     if (s.worker && lie_core_set_generation_policy(s.worker, &generation_policy,
                                                    NULL) != LIE_OK) {
       lie_worker_stop(s.worker);

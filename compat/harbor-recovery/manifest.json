@@ -6,7 +6,7 @@
   "files": {
     "harbor/llms/lite_llm.py": {
       "before_sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
-      "after_sha256": "ae4cf44f5ed8e5a186a2d22bf75cec08a2911fde30c07144725d8cbb092a3c08"
+      "after_sha256": "7661a0fa76dc83efee1e528c9ce962d0668ed5557d90a0fa0a81fe6eba17c94f"
     },
     "harbor/llms/chat.py": {
       "before_sha256": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
