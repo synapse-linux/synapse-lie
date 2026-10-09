@@ -1,10 +1,13 @@
 {
   "calculation_exit_code": 0,
-  "method": "For each position p in [2048,prompt_tokens), valid scored pool rows=floor((p+1)/4); sum over 11 DSA layers. A full 2048-row batch plan allocates 2048*(context_capacity/4)*4 score bytes.",
+  "method": "For each position p in [2048,prompt_tokens), valid scored pool rows=floor((p+1)/4); sum over 11 DSA layers. A full 2048-row batch plan allocates 2048*(context_capacity/4)*4 score bytes. At a decode step with visible prefix V>2048, each of 11 DSA layers scores floor(V/4) rows with 32 logical 128-element dots per row.",
   "rows": [
     {
       "context_capacity": 32768,
       "cumulative_valid_f32_score_writes_bytes": 1453168640,
+      "decode_f32_score_store_bytes_at_visible_prefix": 180224,
+      "decode_logical_128_element_dot_product_multiplications_at_visible_prefix": 184549376,
+      "decode_valid_score_cells_at_visible_prefix": 45056,
       "dsa_layers": 11,
       "logical_128_element_dot_product_multiplications": 1488044687360,
       "logical_128_element_dot_products": 11625349120,
@@ -15,6 +18,9 @@
     {
       "context_capacity": 32768,
       "cumulative_valid_f32_score_writes_bytes": 5882173440,
+      "decode_f32_score_store_bytes_at_visible_prefix": 360448,
+      "decode_logical_128_element_dot_product_multiplications_at_visible_prefix": 369098752,
+      "decode_valid_score_cells_at_visible_prefix": 90112,
       "dsa_layers": 11,
       "logical_128_element_dot_product_multiplications": 6023345602560,
       "logical_128_element_dot_products": 47057387520,
@@ -25,6 +31,9 @@
     {
       "context_capacity": 131072,
       "cumulative_valid_f32_score_writes_bytes": 94464792576,
+      "decode_f32_score_store_bytes_at_visible_prefix": 1441792,
+      "decode_logical_128_element_dot_product_multiplications_at_visible_prefix": 1476395008,
+      "decode_valid_score_cells_at_visible_prefix": 360448,
       "dsa_layers": 11,
       "logical_128_element_dot_product_multiplications": 96731947597824,
       "logical_128_element_dot_products": 755718340608,
@@ -35,6 +44,9 @@
     {
       "context_capacity": 262144,
       "cumulative_valid_f32_score_writes_bytes": 377931192320,
+      "decode_f32_score_store_bytes_at_visible_prefix": 2883584,
+      "decode_logical_128_element_dot_product_multiplications_at_visible_prefix": 2952790016,
+      "decode_valid_score_cells_at_visible_prefix": 720896,
       "dsa_layers": 11,
       "logical_128_element_dot_product_multiplications": 387001540935680,
       "logical_128_element_dot_products": 3023449538560,
@@ -45,6 +57,9 @@
     {
       "context_capacity": 1048576,
       "cumulative_valid_f32_score_writes_bytes": 6047279372288,
+      "decode_f32_score_store_bytes_at_visible_prefix": 11534336,
+      "decode_logical_128_element_dot_product_multiplications_at_visible_prefix": 11811160064,
+      "decode_valid_score_cells_at_visible_prefix": 2883584,
       "dsa_layers": 11,
       "logical_128_element_dot_product_multiplications": 6192414077222912,
       "logical_128_element_dot_products": 48378234978304,
@@ -54,13 +69,15 @@
     }
   ],
   "schema": "synapse-lie.glm53-index-work-static.v1",
-  "scope": "Source arithmetic only: counts logical score cells and minimum F32 score stores, not measured GPU traffic, FLOPs, rate, or 1M model fit.",
+  "scope": "Source arithmetic only: counts logical prefill/decode score cells and minimum F32 score stores, not measured GPU traffic, FLOPs, rate, or 1M model fit.",
   "source_sha256": {
     "src/models/glm53/batch_layout.c": "fdc45fd4483e1a040d79239e5c5b0e185551f6ddc92418610f2e6193524b63a7",
+    "src/models/glm53/dsa.hip.inc": "1c7a48db294a160a69d9e4a76b8c900866cf93bc52dc9b979b27b2eded35498d",
     "src/models/glm53/dsa_batch.hip.inc": "da718d7c38c2b7b18827883c2122626ab078ccee4ad8718bcbeeebb0e7b2d72d",
     "src/models/glm53/index_scores_prefill.hip.inc": "6856d164789dfc2a9117740788505f4a64769279a0910247b7f04cd0087a1b71",
     "src/models/glm53/index_scores_wmma.hip.inc": "de07f02c20594e3382f71cf823e519548bd04ba173c3001fe1d4dfff940bac38",
     "src/models/glm53/index_select_batch.hip.inc": "7ce00b66d5fd3d92f0dd1465ad760eee69a6ac19fc177a06fc93fc8b352791ed",
-    "src/models/glm53/prefill.inc": "2b0d46794dbcc4fa5e82f0e2ffe33674bbe9590663df339e0fde43cbadb8e563"
+    "src/models/glm53/prefill.inc": "2b0d46794dbcc4fa5e82f0e2ffe33674bbe9590663df339e0fde43cbadb8e563",
+    "src/models/glm53/session.c": "bbe43f1ce4053a7ca68fca32fa0929e671ed2d63535d94a8d107f4e1c7f64f4b"
   }
 }

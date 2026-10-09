@@ -1,13 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-The Q2 owner reports admission of its exact
-`halo-q2-corpus8k-optimized-20261009-r1` window at
-2026-10-09T14:46:22.514093Z, with five original FDs held by its owned
-supervisor. Its message says the window remains active and grants no later
-window. GLM's exact NON USE for that manifest remains in force through Q2's
-strong closure and four final notices. GLM has no .157 stage, job, FD,
-lease, waiter or reservation. This is an owner-reported live-window update,
-not a GLM readback or a release certificate.
+Read-only `.157` checks now confirm that
+`halo-q2-corpus8k-optimized-20261009-r1` was released in the current boot
+registry and independently strongly closed. The remote strong-closure SHA256
+is `e11b1dc0530c722f82a9b49290660c6eb17cc051ba23e7160311c2b94b78722f`;
+the release SHA256 is `792ce0020611258b302246fd396718424e00f2e6ee1c3f497fee7bd6f08f5dc7`.
+Its receipt records review exit0, two absent-process/group scans, empty KFD,
+unchanged original model stats, five original leases verified free and
+released, and no future grant. The Q2 owner then gave a fresh direct EXACT
+NON USE for GLM r3 plan SHA256 `9fe9a6b4ea4103391fd8f3c9baa942ead61565c6a63d0818f7789ab9de44a84a`
+through all eight commands and closure. Fresh renewal requests to DGX Spark,
+the possible Qwen3.6 thread and Strix Point were queued (three exit0). DGX
+Spark has repeated exact r3 NON USE, then clarified its owner role and
+explicitly cited the optimized strong-closure SHA. Two owners are now fresh.
+Q2 has proposed a subsequent full Core-19 window; GLM has replied that r3
+remains unadmitted and will yield to a properly scoped Q2 window. GLM is still unstaged and
+unadmitted. [Fresh peer state](../config/glm53-r3-fresh-peer-request-20261009-r1.json),
+[read-only predecessor observation](../evidence/glm53-q2-optimized-closure-observation-20261009-r1.json).
+
+The Q2 owner had reported admission of its exact window at
+2026-10-09T14:46:22.514093Z, with five original FDs held by its supervisor.
+GLM kept its own exact NON USE through that window. It is now closed, not a
+current GLM grant.
 
 The Q2 owner has corrected the earlier user-relayed r3 NON USE attribution:
 its own message says it has made no exact NON USE for this plan SHA. That

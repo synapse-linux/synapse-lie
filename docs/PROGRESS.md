@@ -1,15 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM coordination after Q2 optimized release — 2026-10-09 UTC
+
+Read-only `.157` registry and remote SHA checks confirm Q2's optimized 8K
+release and independent strong closure. The Q2 owner has now issued a fresh
+direct GLM r3 EXACT NON USE. Renewal requests to DGX Spark, Qwen3.6 and Strix
+Point are queued; DGX Spark has replied with exact r3 NON USE. Two of four
+post-closure replies are confirmed. Q2 has proposed a subsequent Core-19
+window; GLM has no competing admission. GLM has
+no stage, GPU admission or lease. [Current peer record](../config/glm53-r3-fresh-peer-request-20261009-r1.json),
+[coordination details](COORDINATION.md).
+
 ## GLM long-context scorer cost — 2026-10-09 UTC
 
 While GLM yields `.157` to the separately announced Q2 window, a source-only
 count of the current full-prompt indexer found 1.35 GiB of valid F32 score
 stores at 16K/32K capacity, 87.98 GiB at 128K, and 351.98 GiB at 256K.
-The Q2 owner reports admission at14:46:22 UTC; GLM has no remote stage or
-lease during its active window.
+The Q2 owner reported admission at14:46:22 UTC; GLM had no remote stage or
+lease during that window, which was subsequently strongly closed.
 The 256K path has 260.07 times the 16K score cells, although the prompt is
 only 16 times longer. Both scalar and WMMA prefill scorers write all visible
 pool scores before top-k; the streaming selector does not remove this work.
+Decode's parallel selector also retains a linear-in-prefix score kernel:
+at 256K, one emitted token represents 720,896 valid scores across 11 DSA
+layers. This has not been timed on the original model.
 This is a lower bound on score-matrix traffic, not measured bandwidth or
 prefill time. The next long-context profile should attribute index scoring
 separately after the frozen 16K import gate. [Calculation and source hashes](../evidence/glm53-index-long-context-work-r1.json),

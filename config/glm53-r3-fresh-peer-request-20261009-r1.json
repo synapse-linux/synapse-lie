@@ -16,9 +16,15 @@
     "01a0fb73-1367-7313-b771-6e721a4155bc": "01a1210d-502e-75c2-896c-476213c7f4d8"
   },
   "exact_nonuse_replies_observed": {
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c": {
+      "owner": "Synapse LIE Qwen3.8 Q2",
+      "source": "fresh direct owner declaration after Q2 optimized strong closure",
+      "through_strong_closure_five_fd_release_four_final_notices": true,
+      "future_grant": false
+    },
     "01a0fb43-105f-7bc3-98b8-84d12528db0d": {
       "owner": "LIE DGX Spark",
-      "source": "direct delegated thread message",
+      "source": "fresh direct delegated thread message after Q2 optimized release, explicitly citing its strong-closure SHA",
       "through_strong_closure_five_fd_release_four_final_notices": true,
       "future_grant": false
     },
@@ -36,15 +42,27 @@
       "owner": "Synapse LIE Qwen3.8 Q2",
       "prior_source": "user-relayed declaration recorded as exact",
       "owner_correction": "No exact NON USE for GLM r3 and its plan SHA; prior information was not a grant",
-      "counted_for_current_gate": false
+      "counted_for_current_gate": false,
+      "fresh_direct_reply_after_q2_optimized_closure_recorded_separately": true
     }
   },
-  "exact_nonuse_reply_count": 2,
+  "exact_nonuse_reply_count": 3,
   "all_four_exact_nonuse_replies_observed": false,
   "new_q2_postmerge_8k_window_announced": true,
   "new_q2_window_manifest_observed": true,
   "new_q2_window_manifest_sha256": "1263ca4f6ceec2f1a76ea6a0a4062a3fe752274086717d785d46417dbfdecf8c",
   "new_q2_window_glm_exact_nonuse_queue_message": "01a1211e-0786-7920-8ba4-5d1f691face1",
+  "new_q2_window_strong_closure_sha256": "e11b1dc0530c722f82a9b49290660c6eb17cc051ba23e7160311c2b94b78722f",
+  "new_q2_window_release_sha256": "792ce0020611258b302246fd396718424e00f2e6ee1c3f497fee7bd6f08f5dc7",
+  "fresh_peer_revalidation_after_new_q2_window": {
+    "root_q2_exact_reply_observed": true,
+    "dgx_spark_queue_message": "01a12123-371f-7703-aceb-df8f23149fc7",
+    "dgx_spark_exact_reply_observed": true,
+    "qwen36_candidate_thread_queue_message": "01a12123-56f7-7310-b1ab-08e492c0406f",
+    "strix_point_queue_message": "01a12123-6fd9-77c1-9189-d3485c817a1e",
+    "fresh_distinct_reply_count": 2,
+    "all_four_fresh_replies_observed": false
+  },
   "peer_revalidation_required_after_new_q2_window": true,
   "gpu_admitted": false,
   "remote_stage_started": false,

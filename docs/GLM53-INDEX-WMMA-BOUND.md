@@ -238,8 +238,9 @@ The 1M score buffer reaches the planner's single-buffer 2 GiB limit exactly.
 The complete workspace excludes model weights, persistent state and other
 allocations. This establishes resource geometry only: it does not prove
 that the original model fits, serves or performs well at 1M. The indexer
-switches to its streaming top-k path beyond 128K capacity, which needs
-separate quality and performance measurement. A future score-buffer change
+switches to its streaming top-k path when the *visible prefix* exceeds 128K,
+regardless of preallocated context capacity. That path needs separate quality
+and performance measurement. A future score-buffer change
 must update the C17 plan and both scalar and WMMA score/selector strides;
 changing only the allocation would leave GPU indexing invalid.
 [Probe outputs and source hashes](../evidence/glm53-index-long-context-layout-r1.json).
@@ -280,3 +281,17 @@ not evidence that it stays small at long context. No long-context rate or
 memory fit is claimed by this source calculation.
 
 [Exact static counts, formula and source hashes](../evidence/glm53-index-long-context-work-r1.json).
+
+The decode path has a different scaling boundary. It already uses the
+parallel selector, but `lie_glm53_gpu_index_decode` still launches the
+original score kernel over `floor(visible/4)` pools in each of 11 DSA layers.
+Sparse latent attention then reads at most 2051 selected positions; its
+selected-key span does not grow with the context. At a 256K visible prefix,
+one emitted token requires 720,896 valid index scores across those layers,
+at least 2.75 MiB of F32 score stores and about 2.95 billion logical
+128-element dot-product multiplications. The corresponding 16K count is
+45,056 scores, exactly 16 times smaller. These are source counts, not a
+measured decode rate. A reactive scheduler can improve overlap among
+independent sequences, but it cannot remove this one-sequence score work;
+any C1 decode improvement must change the numerical kernel or selection
+algorithm and pass the existing quality gate.
