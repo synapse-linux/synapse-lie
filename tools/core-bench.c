@@ -812,6 +812,7 @@ int lie_core_bench_main(int argc,char **argv) {
         message=(lie_chat_message){LIE_CHAT_USER,data,bytes};image.text_offset=bytes;
         request.kind=LIE_INPUT_MESSAGES;request.text=NULL;request.text_bytes=0;
         request.chat.messages=&message;request.chat.count=1;request.images=&image;request.image_count=1;
+        request.chat.reasoning.mode=LIE_THINKING_OFF;
     }
     if(!emit(f,identity))goto done;
     uint64_t started=now();lie_core_options options;lie_core_options_init(&options);options.model_path=model;options.context=context;options.vision_model_path=encoder;options.mtp_model_path=mtp;options.mtp_draft_tokens=mtp_drafts;

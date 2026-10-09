@@ -174,6 +174,10 @@
     "tools/sampling-capture.c": {
       "bytes": 20125,
       "sha256": "c0fd899f1330886187d04f9c9de2c04796eaf7912f4e6a4c9daf7177f1c93405"
+    },
+    "tools/core-bench.c": {
+      "bytes": 68020,
+      "sha256": "771886ccf50ae0e21425ac6275def8cbcb75bfd4361deea89da9c4f0fae75b4c"
     }
   },
   "actual_commands": {
@@ -456,12 +460,28 @@
         "bytes": 544,
         "sha256": "4040d5b166179833dd413e45a557c11ab523c0eecfc03a59f1fa159795308d30"
       }
+    },
+    "build-bench-off-control": {
+      "actual_exit_code": 2,
+      "log": {
+        "path": "evidence/core-reasoning-20261009/build-bench-off-control.log",
+        "bytes": 59,
+        "sha256": "32d56da4769c870f0d1e41564b2008548398ee694dfb0a4d3e627a5178fc9c84"
+      }
+    },
+    "build-bench-off-control-second": {
+      "actual_exit_code": 0,
+      "log": {
+        "path": "evidence/core-reasoning-20261009/build-bench-off-control-second.log",
+        "bytes": 1560,
+        "sha256": "30bf5a32c61dc36843a4ffae60ab9dc204d622b637088f198879ac5143783215"
+      }
     }
   },
   "raw": {
     "path": "raw/core-reasoning-host-2026-10-09.tar.gz",
-    "bytes": 16946,
-    "sha256": "ed32cef83ff9ffebad56074c2cab07dadd48978481921e1abf903cfc2372c7d2",
+    "bytes": 17268,
+    "sha256": "cea3d7a6f325c8bc827e6bde7ff4adfbde532c693219de872df04bbd73ef09a7",
     "files": {
       "build-asan.exit": {
         "bytes": 2,
@@ -470,6 +490,22 @@
       "build-asan.log": {
         "bytes": 17941,
         "sha256": "fd80638eaf79f382dd685b9855ed4e5bda17c141dc39c9474d58db2128683a20"
+      },
+      "build-bench-off-control-second.exit": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "build-bench-off-control-second.log": {
+        "bytes": 1560,
+        "sha256": "30bf5a32c61dc36843a4ffae60ab9dc204d622b637088f198879ac5143783215"
+      },
+      "build-bench-off-control.exit": {
+        "bytes": 2,
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      "build-bench-off-control.log": {
+        "bytes": 59,
+        "sha256": "32d56da4769c870f0d1e41564b2008548398ee694dfb0a4d3e627a5178fc9c84"
       },
       "build-consumers-second.exit": {
         "bytes": 2,
@@ -768,5 +804,6 @@
     "remote_build": false,
     "push_or_merge_develop": false
   },
-  "remaining": "Coordinated .157 HIP compilation, original Q2 reasoning/HTTP qualification and unchanged full Core-19, then UD and matched cost/numerical controls."
+  "remaining": "Coordinated .157 HIP compilation, original Q2 reasoning/HTTP qualification and unchanged full Core-19, then UD and matched cost/numerical controls.",
+  "native_benchmark_control": "Image-bearing core bench explicitly selects thinking OFF; ordinary corpus/raw-token workloads already stay OFF. Both native fixture consumers compile0; the first wrong target refusal2 is retained."
 }
