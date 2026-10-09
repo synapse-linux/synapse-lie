@@ -80,13 +80,15 @@ lie_status lie_cuda_nvfp4_moe_pairs_validate(const lie_cuda_nvfp4_moe_args *a,li
                 return bad(e,"NVFP4 shared temporaries overlap");
     }
     uintptr_t shared_x=(uintptr_t)r->act.data+(uint64_t)(r->plan.slots-1)*r->width*2;
+    uint64_t shared_offset=(uint64_t)(r->plan.slots-1)*r->width*2;
     if(su->m!=r->plan.rows || su->n!=r->width*2 || su->k!=r->dims ||
        su->x_stride!=r->input_stride || su->packed || su->f32 ||
        su->stream!=r->plan.stream || !same(su->x,r->x) ||
        sd->m!=r->plan.rows || sd->n!=r->dims || sd->k!=r->width ||
        sd->x_stride!=r->plan.slots*r->width || sd->packed ||
        sd->f32!=!r->plan.prefill || sd->stream!=r->plan.stream ||
-       (uintptr_t)sd->x.data!=shared_x)
+       (uintptr_t)sd->x.data!=shared_x ||
+       shared_offset>r->act.bytes || sd->x.bytes>r->act.bytes-shared_offset)
         return bad(e,"NVFP4 shared expert stages differ from the route plan");
     s=lie_cuda_nvfp4_shared_act_validate(&a->shared_activation,e);if(s!=LIE_OK)return s;
     if(a->shared_activation.rows!=r->plan.rows ||

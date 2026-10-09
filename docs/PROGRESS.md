@@ -71,6 +71,11 @@ and no CUDA build, model test or performance comparison has run.
 
 ## NVFP4/FP8 lane matmul source — 2026-10-09
 
+The later ModelOpt face audit corrected this contract's split-K choice to
+the actual `cuda/kernels/qmm.py` rule used by `nvfp4/linear.py`: 64-input
+groups, target 192 and at most eight slices. The earlier group-32/target-160
+rule belonged to a different Qwen affine4 path. Numerical parity is pending.
+
 The complete numerical `qmmf.cu` lane kernel and `stage_fp4_kernel` from the
 pinned TensorFold v0.6.1 source are now in LIE's CUDA target without Torch or
 ATen dependencies. A C17 C-ABI contract validates the original fragment

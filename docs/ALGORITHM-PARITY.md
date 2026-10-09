@@ -133,6 +133,12 @@ remain unverified.
 
 ## NVFP4/FP8 lane matmul source — 2026-10-09
 
+The ModelOpt face audit corrected this target's C17 split-K policy:
+`nvfp4/linear.py::_matmul` imports `cuda/kernels/qmm.py::split_k`
+(64-input groups, target 192, at most eight slices). The earlier
+group-32/target-160 rule belonged to a different Qwen affine4 path and could
+change slice boundaries and F32 output. CUDA numerical parity remains open.
+
 The numerical body of pinned `cuda/nvfp4/qmmf.cu` now lives in
 `kernels/cuda/nvfp4_qmmf.cu` without its Torch/ATen launcher. Its BF16x2 FP4
 and E4M3 reconstruction, 4-stage `cp.async` pipeline, 16-wide tensor-core
@@ -140,7 +146,7 @@ MMAs, per-16/per-32/per-64 scale application, cluster slice accumulation and
 ordered noncluster F32 reduction are unchanged source. The
 `stage_fp4_kernel` used by opt-in FP8 prefill is also unchanged source. A
 local byte comparison found both numerical regions identical to the frozen
-upstream pin. The C17 contract selects `qmm.py::split_k` from N/K, the
+upstream pin. The C17 contract selects `cuda/kernels/qmm.py::split_k` from N/K, the
 effective row bucket of the original launch, the SM90 cluster path for at
 most eight K slices, and explicit F32 partial storage/reduction otherwise.
 The C ABI borrows creator-owned GPU spans and one CUDA stream.

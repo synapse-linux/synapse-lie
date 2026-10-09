@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* Shape policy follows pinned TensorFold qwen4_exp/cuda/qmm.py::split_k/bucket
+/* Shape policy follows pinned TensorFold cuda/kernels/qmm.py::split_k/bucket
  * and cuda/nvfp4/qmmf.cu. No payload reads or GPU work. */
 #include "lie/cuda_nvfp4_qmmf.h"
 #include <limits.h>
@@ -25,9 +25,9 @@ lie_status lie_cuda_nvfp4_qmmf_plan(const lie_cuda_nvfp4_qmmf_args *a,lie_cuda_n
        a->x_stride<a->k || a->x_stride>INT32_MAX ||
        a->compute_major<8 || a->f32>1)
         return fail(e,LIE_INVALID,"Invalid NVFP4 lane matmul geometry");
-    uint64_t groups=a->k/32,tiles=((uint64_t)a->n+63)/64;
+    uint64_t groups=a->k/64,tiles=((uint64_t)a->n+63)/64;
     uint32_t sk=1;
-    while(sk<32 && tiles*sk<160 && groups%(sk*2)==0 && groups/(sk*2)>=8)sk*=2;
+    while(sk<8 && tiles*sk<192 && groups%(sk*2)==0 && groups/(sk*2)>=8)sk*=2;
     uint32_t bucket=a->m<=16?16:a->m<=32?32:64;
     uint32_t cluster=sk>1 && sk<=8 && a->compute_major>=9;
     uint64_t x=((uint64_t)(a->m-1)*a->x_stride+a->k)*2;
