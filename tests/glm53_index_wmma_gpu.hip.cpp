@@ -234,7 +234,8 @@ static void run(unsigned position,unsigned tokens) {
     check(hipMemcpy(cuts.data(),dt,tokens*sizeof(float),hipMemcpyDeviceToHost),
         "threshold download");
     hipLaunchKernelGGL(index_refine_scores,
-        dim3(std::min((pools+7)/8,1024u),tokens),dim3(256),0,0,
+        dim3(std::min((pools+7)/8,
+            (unsigned)LIE_GLM53_INDEX_REFINE_CTA_CAP),tokens),dim3(256),0,0,
         db,dk,dq,dw,dt,position,stride);
     check(hipDeviceSynchronize(),"refine wait");
     std::vector<float> gpu_refined(count);

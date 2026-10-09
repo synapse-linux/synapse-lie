@@ -168,6 +168,12 @@ retained one-wave kernel on the same WMMA scores and threshold. It is 25.89%
 slower at the 16K-shaped point and was rejected before a model run.
 [Paired result](docs/GLM53-INDEX-REFINE-CTA.md).
 
+An isolated bounded-WMMA refinement cap of 256 CTAs/query is now compiled
+for source-level long-context screening. At 128K it schedules 72.43% fewer
+refinement CTAs than the unchanged 1024 default, with identical row ownership
+and F32 operations; GPU speed and model quality are still unmeasured.
+[Geometry and test gates](docs/GLM53-INDEX-REFINE-CAP.md).
+
 The opt-in GLM matrix indexer now has an input-scaled exact-F32 refinement
 trial. On .155 it restores all 2,048 synthetic top-512 orders and all 128
 original-model output IDs, but the one instrumented 16K prefill is 177.532

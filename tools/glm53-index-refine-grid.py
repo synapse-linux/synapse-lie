@@ -22,17 +22,22 @@ def source_sha(path):
 def check_source():
     batch = (ROOT / "src/models/glm53/dsa_batch.hip.inc").read_text()
     kernel = (ROOT / "src/models/glm53/index_scores_wmma.hip.inc").read_text()
+    cmake = (ROOT / "cmake/glm53/CMakeLists.txt").read_text()
     required = (
-        r"const unsigned refine_x=std::min<unsigned>\(\(key_rows\+7\)/8,1024\);",
+        r"const unsigned refine_x=std::min<unsigned>\(\(key_rows\+7\)/8,\s*LIE_GLM53_INDEX_REFINE_CTA_CAP\);",
         r"dim3\(refine_x,count\),dim3\(256\)",
-        r"dim3\(std::min<unsigned>\(\(\(position\+tokens\)/4\+7\)/8,1024\),tokens\)",
+        r"dim3\(std::min<unsigned>\(\(\(position\+tokens\)/4\+7\)/8,\s*LIE_GLM53_INDEX_REFINE_CTA_CAP\),tokens\)",
         r"dim3\(scorer_x,\(count\+15\)/16\),dim3\(32\)",
     )
     if any(re.search(pattern, batch) is None for pattern in required):
         raise RuntimeError("GLM WMMA launch geometry changed; revise this audit")
+    if "set(LIE_GLM53_INDEX_REFINE_CTA_CAP 1024 CACHE STRING" not in cmake or \
+       "^(256|512|1024)$" not in cmake:
+        raise RuntimeError("GLM WMMA refinement cap contract changed; revise this audit")
     if "row=blockIdx.x*8+wave;row<visible/4;row+=gridDim.x*8" not in kernel:
         raise RuntimeError("GLM refinement row ownership changed; revise this audit")
     return {
+        "cmake/glm53/CMakeLists.txt": source_sha(ROOT / "cmake/glm53/CMakeLists.txt"),
         "src/models/glm53/dsa_batch.hip.inc": source_sha(ROOT / "src/models/glm53/dsa_batch.hip.inc"),
         "src/models/glm53/index_scores_wmma.hip.inc": source_sha(ROOT / "src/models/glm53/index_scores_wmma.hip.inc"),
     }
@@ -63,7 +68,7 @@ def count(prompt, cap):
 
 
 def check_ownership():
-    for rows in (1, 8, 9, 512, 4096, 8192, 32768):
+    for rows in (1, 8, 9, 512, 4096, 8192, 32768, 65536, 262144):
         for cap in CAPS:
             gx = grid(rows, cap)
             covered = bytearray(rows)
@@ -83,7 +88,8 @@ def main():
         "scope": "Source launch counts for 2K-aligned WMMA sparse prefill and 11 DSA layers; no GPU execution, candidate count, DRAM traffic, or speed claim",
         "source_sha256": hashes,
         "current_cap": 1024,
-        "alternative_caps_are_analytical_only": list(CAPS),
+        "selectable_caps_are_unmeasured": [256, 512, 1024],
+        "analytical_only_caps": [2048, 4096],
         "prompts": {},
     }
     for prompt in PROMPTS:

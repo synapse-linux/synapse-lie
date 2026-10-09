@@ -25,6 +25,8 @@ option(LIE_GLM53_ROUTED_FAST_SWIGLU "Experimental fast exponential in routed pai
 option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
 option(LIE_GLM53_INDEX_WMMA_BOUND "Conservative input-scaled F32 refinement threshold" OFF)
 option(LIE_GLM53_INDEX_CANDIDATE_DIAG "Count bound-passing DSA index rows; diagnostic timing only" OFF)
+set(LIE_GLM53_INDEX_REFINE_CTA_CAP 1024 CACHE STRING "Maximum CTAs per query for exact DSA index refinement (256, 512 or 1024)")
+set_property(CACHE LIE_GLM53_INDEX_REFINE_CTA_CAP PROPERTY STRINGS 256 512 1024)
 option(LIE_GLM53_INDEX_KEYMAX_PARALLEL "Experimental parallel pooled-key maximum at deep context" OFF)
 option(LIE_GLM53_INDEX_SCORE_TILE512 "Experimental bounded long-context DSA score backing" OFF)
 option(LIE_GLM53_Q8_PLACEMENT_FIXTURE "Build original-weight Q8 placement component" OFF)
@@ -39,6 +41,12 @@ if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
 endif()
 if(LIE_GLM53_INDEX_CANDIDATE_DIAG AND NOT LIE_GLM53_INDEX_WMMA_BOUND)
   message(FATAL_ERROR "Index candidate diagnosis requires bounded matrix refinement")
+endif()
+if(NOT LIE_GLM53_INDEX_REFINE_CTA_CAP MATCHES "^(256|512|1024)$")
+  message(FATAL_ERROR "Index refinement CTA cap must be 256, 512 or 1024")
+endif()
+if(NOT LIE_GLM53_INDEX_REFINE_CTA_CAP STREQUAL "1024" AND NOT LIE_GLM53_INDEX_WMMA_BOUND)
+  message(FATAL_ERROR "Reduced index refinement CTA cap requires bounded matrix refinement")
 endif()
 if(LIE_GLM53_INDEX_KEYMAX_PARALLEL AND NOT LIE_GLM53_INDEX_WMMA_BOUND)
   message(FATAL_ERROR "Parallel pooled-key maximum requires bounded matrix refinement")
@@ -191,6 +199,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>
     LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
     LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
+    LIE_GLM53_INDEX_REFINE_CTA_CAP=${LIE_GLM53_INDEX_REFINE_CTA_CAP}
     LIE_GLM53_INDEX_KEYMAX_PARALLEL=$<BOOL:${LIE_GLM53_INDEX_KEYMAX_PARALLEL}>
     LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>
     LIE_GLM53_INDEX_ROW4=$<BOOL:${LIE_GLM53_INDEX_ROW4}>
@@ -208,6 +217,7 @@ if(LIE_GLM53_HIP)
     target_compile_definitions(test_glm53_index_wmma_gpu PRIVATE
       LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
       LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
+      LIE_GLM53_INDEX_REFINE_CTA_CAP=${LIE_GLM53_INDEX_REFINE_CTA_CAP}
       LIE_GLM53_INDEX_KEYMAX_PARALLEL=$<BOOL:${LIE_GLM53_INDEX_KEYMAX_PARALLEL}>)
   endif()
   if(LIE_GLM53_QWEN_MMQ)

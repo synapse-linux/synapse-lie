@@ -2,14 +2,17 @@
   "schema": "synapse-lie.glm53-index-refine-grid-audit.v1",
   "scope": "Source launch counts for 2K-aligned WMMA sparse prefill and 11 DSA layers; no GPU execution, candidate count, DRAM traffic, or speed claim",
   "source_sha256": {
-    "src/models/glm53/dsa_batch.hip.inc": "65491fc0a1657154c010fe42e55ab498262c88dcaf89306a248697dd57e34f4a",
-    "src/models/glm53/index_scores_wmma.hip.inc": "b320fde5a75de0c1f5194adc83d72bc3255c17ec7f6a65838aebb238716dd95c"
+    "cmake/glm53/CMakeLists.txt": "bacd21647588d475596b4ddd6ea941ca0742eb165d69a04934c69b11e6ec6716",
+    "src/models/glm53/dsa_batch.hip.inc": "33ebb8bad6ef05e06304313805700ccbe64912441a80beb292efd2afe4afd880",
+    "src/models/glm53/index_scores_wmma.hip.inc": "18cef572bc8bafa097a9693144156e6e101b378688205d7ebd9aa32cac8ea603"
   },
   "current_cap": 1024,
-  "alternative_caps_are_analytical_only": [
+  "selectable_caps_are_unmeasured": [
     256,
     512,
-    1024,
+    1024
+  ],
+  "analytical_only_caps": [
     2048,
     4096
   ],

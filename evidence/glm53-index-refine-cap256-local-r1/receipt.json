@@ -1,0 +1,72 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-cap256-local.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline gfx1151 compilation with GPU hidden; source geometry/CPU checks; no original weights, remote stage, GPU run or performance claim",
+  "configuration": {
+    "LIE_GLM53_INDEX_REFINE_CTA_CAP": 256,
+    "LIE_GLM53_INDEX_WMMA": true,
+    "LIE_GLM53_INDEX_WMMA_BOUND": true,
+    "LIE_GLM53_INDEX_SCORE_TILE512": true,
+    "LIE_GLM53_INDEX_CANDIDATE_DIAG": false,
+    "BUILD_TESTING": true
+  },
+  "commands": [
+    {
+      "phase": "configure initial",
+      "command": "cmake -S cmake/glm53 -B .deps/glm53-index-refine-cap256-local -DCMAKE_BUILD_TYPE=Release -DCMAKE_HIP_ARCHITECTURES=gfx1151 -DLIE_GLM53_HIP=ON -DLIE_GLM53_BENCH=ON -DLIE_GLM53_QWEN_MMQ=ON -DLIE_GLM53_QWEN_PROJECTIONS=ON -DLIE_GLM53_GPU_SCOPES=ON -DLIE_GLM53_BATCH_PREFILL=ON -DLIE_GLM53_INDEX_WMMA=ON -DLIE_GLM53_INDEX_WMMA_BOUND=ON -DLIE_GLM53_INDEX_SCORE_TILE512=ON -DLIE_GLM53_INDEX_REFINE_CTA_CAP=256",
+      "exit_code": 0
+    },
+    {
+      "phase": "compile GPU fixture and bench with GPU hidden",
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-index-refine-cap256-local --target test_glm53_index_wmma_gpu synapse-lie-bench -j 8",
+      "exit_code": 0
+    },
+    {
+      "phase": "initial host fixture target request before BUILD_TESTING enabled",
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-index-refine-cap256-local --target test_glm53_index_plan test_glm53_batch_layout -j 8",
+      "exit_code": 2,
+      "stderr": "make: *** No rule to make target test_glm53_index_plan. Stop."
+    },
+    {
+      "phase": "enable host tests",
+      "command": "cmake -S cmake/glm53 -B .deps/glm53-index-refine-cap256-local -DBUILD_TESTING=ON",
+      "exit_code": 0
+    },
+    {
+      "phase": "compile host fixtures",
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-index-refine-cap256-local --target test_glm53_index_plan test_glm53_batch_layout -j 8",
+      "exit_code": 0
+    },
+    {
+      "phase": "focused CPU CTest",
+      "command": "ctest --test-dir .deps/glm53-index-refine-cap256-local --output-on-failure -R '^(glm53_index_plan|glm53_batch_layout)$'",
+      "exit_code": 0,
+      "passed": 2
+    },
+    {
+      "phase": "source geometry and exact row ownership",
+      "command": "python3 tools/glm53-index-refine-grid.py > config/glm53-index-refine-grid-audit.json",
+      "exit_code": 0
+    },
+    {
+      "phase": "read-only .155 availability probe",
+      "command": "ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=5 paperboy@192.168.5.155 [read-only boot/lease/KFD probe]",
+      "exit_code": 255,
+      "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused",
+      "lease_acquired": false
+    }
+  ],
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "bacd21647588d475596b4ddd6ea941ca0742eb165d69a04934c69b11e6ec6716",
+    "src/models/glm53/dsa_batch.hip.inc": "33ebb8bad6ef05e06304313805700ccbe64912441a80beb292efd2afe4afd880",
+    "src/models/glm53/index_scores_wmma.hip.inc": "18cef572bc8bafa097a9693144156e6e101b378688205d7ebd9aa32cac8ea603",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "ca6deccb091d376a78cb29c784523375843eabf23e2d3e3353017991d9a16870",
+    "tools/glm53-index-refine-grid.py": "86ef80e3003e7ec1d92d9cf3125eb73e5eeadbf446a4628cc4eebf3a2639a4cd",
+    "config/glm53-index-refine-grid-audit.json": "adcf4ca6e11f23bf356bf1cd3a64b38132fa123300e5d6d6e35005ffad686c1c"
+  },
+  "binary_sha256": {
+    ".deps/glm53-index-refine-cap256-local/test_glm53_index_wmma_gpu": "0b40eedf889080625628a13dc66eaac4b02db135782a8f63b9ac3ff6303d3ce7",
+    ".deps/glm53-index-refine-cap256-local/synapse-lie-bench": "ae952c599f95b40ad2384fd2a98239e8651b31ddb3478a235288f74122dff97e"
+  },
+  "result": "Compiled and CPU-checked; component numerical parity and GPU timing unmeasured"
+}

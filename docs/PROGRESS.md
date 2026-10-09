@@ -8290,3 +8290,16 @@ The [compact IQ2 table reuse experiment](Q2-IQ2-TABLE-LDS.md) stages3KiB once pe
 workgroup. BN128 adds19VGPR; model1562.063292 PP regresses1.626699%.
 All113 operator pairs and21 parent files are exact; keep fixed-bound1587.893545.
 The fixed UD target and all saved comparisons remain unchanged.
+
+## GLM bounded-index refinement cap prepared — 2026-10-09 UTC
+
+The [GLM refinement cap candidate](GLM53-INDEX-REFINE-CAP.md) keeps the
+existing 1024-CTA/query default and adds an isolated 256/512 option to the
+bounded WMMA prefill indexer. Source-level row ownership remains exact;
+the 256 cap schedules 72.43% fewer refinement CTAs over a complete 128K
+prompt, at the cost of longer per-wave row loops. The gfx1151 fixture and
+existing `synapse-lie-bench` compiled with GPU visibility masked; two focused
+CPU tests and the source arithmetic passed. No GPU numerical or performance
+result is claimed. The `.155` SSH endpoint refused the read-only availability
+probe; no remote stage or lease was taken. The Q2 r7 `.157` non-use declaration
+still applies until its strong closure and new admission.

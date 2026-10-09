@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: MIT -->
+# GLM index refinement CTA cap
+
+The bounded WMMA sparse indexer launches one 256-thread CTA for eight pooled
+rows. Every wave checks one approximate score and recomputes a passing row in
+the original F32 product, tree and head order. At long context, the current
+1,024-CTA cap launches many CTAs even when their rows fail the threshold. The
+saved 16K synthetic fixture recomputed 16.21% of live rows; that fraction
+cannot be extrapolated to 128K. The default-OFF candidate-count diagnostic
+will measure the actual long-context fraction.
+
+`LIE_GLM53_INDEX_REFINE_CTA_CAP` now permits 256, 512 or 1024. Its default is
+1024, preserving the existing launch geometry. A reduced cap requires the
+input-scaled bounded WMMA path. Both tiled and untiled launches, and the
+existing GPU fixture, use the same value. The kernel's row stride is
+`gridDim.x*8`: changing the cap changes only which CTA owns a row, not its
+predicate, exact arithmetic, or output address. The source-level ownership
+check covers every row exactly once for all three selectable caps.
+
+| Complete 2K-chunk prompt | Default 1024 CTA/query | Candidate 256 CTA/query | Launch reduction | Maximum rows per wave in last query |
+| ---: | ---: | ---: | ---: | ---: |
+| 16K | 50,462,720 | 36,044,800 | 28.57% | 2 |
+| 128K | 1,301,938,176 | 359,006,208 | 72.43% | 16 |
+| 256K | 2,778,333,184 | 728,104,960 | 73.79% | 32 |
+
+These are scheduled CTA counts across 11 sparse DSA layers, not measured GPU
+time or DRAM traffic. Every visible score is still read, and the reduced grid
+makes each wave visit more rows serially. It may win when most rows fail the
+bound or lose when many pass it; occupancy and launch overhead remain unknown.
+The 256-cap gfx1151 fixture and `synapse-lie-bench` compiled locally with GPU
+visibility masked. The source arithmetic and two focused host CTests pass.
+There has been no GPU execution or original-model quality/performance result
+for this cap. The `.155` SSH endpoint refused the read-only availability
+probe, so no lease was taken and no remote stage occurred.
+
+The next admitted GPU component comparison should run 1024 and 256 on the
+same approximate score snapshot and threshold, check the entire refined F32
+score buffer byte for byte, and time the refinement alone. Only if that
+component wins should an original-model run compare complete F32 frontiers
+and canonical 128K prefill/decode using frozen physical IDs and an
+uninstrumented binary. The candidate-count diagnostic runs separately;
+its extra scan and synchronization invalidate its PP/TG for performance.
+
+[Launch arithmetic and source hashes](../config/glm53-index-refine-grid-audit.json),
+[local build and test receipt](../evidence/glm53-index-refine-cap256-local-r1/receipt.json),
+[candidate-count diagnostic](GLM53-INDEX-CANDIDATES.md).

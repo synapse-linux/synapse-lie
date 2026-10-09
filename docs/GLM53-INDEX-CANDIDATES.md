@@ -53,3 +53,7 @@ model outputs separately from a canonical uninstrumented PP/TG run.
 [Offline command results](../evidence/glm53-index-candidate-diag-local-r1/receipt.json),
 [source-level launch screen](../config/glm53-index-refine-grid-audit.json),
 [normal 16K bounded-index result](GLM53-INDEX-WMMA-BOUND.md).
+
+The separate [256-CTA scheduling candidate](GLM53-INDEX-REFINE-CAP.md)
+reduces the source-level long-context launch grid while retaining this
+diagnostic's threshold and exact-score predicate. Its GPU speed is unmeasured.
