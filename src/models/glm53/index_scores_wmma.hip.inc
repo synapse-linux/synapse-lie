@@ -241,6 +241,8 @@ __launch_bounds__(256) __global__ static void index_count_candidates(
         if(threadIdx.x<step)partial[threadIdx.x]+=partial[threadIdx.x+step];
         __syncthreads();
     }
-    if(!threadIdx.x)counts[t]=partial[0];
+    /* At most 262144 pooled rows fit in the supported 1M context. Preserve
+     * the count in the low bits and mark the all-rescore -Inf threshold. */
+    if(!threadIdx.x)counts[t]=partial[0] | (cut==-INFINITY?0x80000000u:0u);
 }
 #endif

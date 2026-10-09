@@ -245,7 +245,8 @@ lie_status lie_glm53_gpu_read(lie_glm53_gpu *g,const lie_glm53_gpu_buffer *x,
         CHECK(x==diagnostic_head && data &&
               n==block_tokens*sizeof(uint32_t) && n<=x->bytes);
         uint32_t *counts=data;
-        for(unsigned i=0;i<block_tokens;++i)counts[i]=512;
+        for(unsigned i=0;i<block_tokens;++i)
+            counts[i]=i==0?((expected_position+i+1)/4)|0x80000000u:512u;
         diagnostic_head=NULL;
         return LIE_OK;
     }

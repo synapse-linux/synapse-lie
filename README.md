@@ -173,6 +173,10 @@ for source-level long-context screening. At 128K it schedules 72.43% fewer
 refinement CTAs than the unchanged 1024 default, with identical row ownership
 and F32 operations; GPU speed and model quality are still unmeasured.
 [Geometry and test gates](docs/GLM53-INDEX-REFINE-CAP.md).
+The separate default-OFF candidate diagnostic now distinguishes a `-Inf`
+threshold from finite thresholds that still accept every score row; this
+helps decide whether the smaller grid or a tighter error bound is worth a
+model trial. [Diagnostic contract](docs/GLM53-INDEX-CANDIDATES.md).
 
 The opt-in GLM matrix indexer now has an input-scaled exact-F32 refinement
 trial. On .155 it restores all 2,048 synthetic top-512 orders and all 128

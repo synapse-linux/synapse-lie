@@ -8310,3 +8310,12 @@ byte-for-byte F32 output comparison, sparse and full-refinement fallback
 cases, and kernel-only timing. Its gfx1151 compile exits 0 with GPU hidden;
 the mode remains unrun because `.155` still refuses SSH. No `.157` work was
 admitted.
+
+The default-OFF GLM candidate-count diagnostic now packs a `-Inf` cutoff
+flag into each bounded row count and emits v2 per-layer records with both
+negative-infinity and all-passing query totals. A source audit finds that
+the prefix-wide pooled-key maximum can keep the refinement margin broad
+after an outlier; per-block bounds are a conditional future candidate, not
+an implemented or measured gain. Diagnostic-ON and default-OFF gfx1151
+builds pass with GPU hidden, as do four focused CPU and three ASan/UBSan host
+tests. The GPU kernel and original 128K model distribution remain unrun.

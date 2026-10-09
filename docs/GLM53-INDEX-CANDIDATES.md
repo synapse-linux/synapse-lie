@@ -14,11 +14,35 @@ The 512-query score-tile path writes each tile into its own query offset.
 C17 reads the counts inside its explicit submission scope and emits one JSON
 line per sparse DSA layer and chunk to stderr. Each line gives `position`,
 `tokens`, `layer`, `passing_rows`, `live_rows`, and the per-query minimum and
-maximum. C17 checks that no count exceeds the causal visible-row count. The
+maximum. Schema v2 also reports `neg_inf_cut_queries` and
+`all_passing_queries`. The first counts queries whose `-Inf` cutoff forces
+every visible row through exact F32 refinement; the second counts all-pass
+queries even if their cutoff is finite. The kernel packs the cutoff flag in
+the high bit of its per-query count, which is safe because the model's 1M
+context has at most 262,144 pooled rows. C17 masks that bit before checking
+counts against each causal visible-row count. The
 GPU shim checks the diagnostic output's ownership, extent and aliasing before
 the first cache/state mutation. The default-OFF build has neither the extra
 kernel nor the per-layer read. No new persistent allocation, public ABI,
-state, metric, quantization or model-forward path is introduced.
+model state, Prometheus metric, quantization or model-forward path is introduced.
+
+The current bound uses the maximum absolute F16 pooled key over the whole
+visible prefix. That maximum is nondecreasing as a sequence appends pools;
+one large key can therefore keep the error allowance broad in later chunks.
+The new counters distinguish a `-Inf` fallback from a finite cutoff that
+still accepts every row. A low passing fraction supports testing the smaller
+refinement grid; a high fraction makes its longer per-wave loop more likely
+to matter. Neither counter alone measures GPU time.
+
+A possible later tightening has a precise conditional rule. If each score
+has a proven error bound `E_i`, let `S` be the 512 approximate winners and
+`L = min(a_j - E_j)` over `j` in `S`. All 512 exact scores in `S` are at least
+`L`, so a row with `a_i + E_i < L` cannot enter exact top-512; equality must
+remain eligible because lower pool IDs win ties. Block-local pooled-key
+maxima could supply smaller `E_i` than the current global maximum, but the
+gfx1151 WMMA error envelope itself is not independently proved and the
+block-local scheme is unimplemented. It needs real 128K passing counts and
+separate numerical qualification before a performance trial.
 
 The diagnostic read synchronizes once per sparse DSA layer and the extra
 kernel scans the scores again. **Its PP/TG times are invalid as performance
@@ -43,7 +67,8 @@ but its fixture counts of 512 per query are not model evidence.
 The existing `test_glm53_index_wmma_gpu --candidate-count-only` now has a
 separate 26-query component gate. It checks the CPU predicate against the
 device count at the 2K boundary and a 17-query 128K shape, including NaN,
-infinities, signed zero, threshold fallback and output sentinels. Both
+infinities, signed zero, threshold fallback, the packed `-Inf` cutoff flag
+and output sentinels. Both
 diagnostic-ON and default-OFF fixture binaries compile with GPU masked; the
 new mode is present only in the ON binary and remains **unrun**. An admitted
 `.155` non-performance fixture run should precede any original-model 128K
@@ -57,3 +82,10 @@ model outputs separately from a canonical uninstrumented PP/TG run.
 The separate [256-CTA scheduling candidate](GLM53-INDEX-REFINE-CAP.md)
 reduces the source-level long-context launch grid while retaining this
 diagnostic's threshold and exact-score predicate. Its GPU speed is unmeasured.
+
+The v2 diagnostic and its GPU fixture compile with GPU visibility masked.
+The host graph fixture emits 56 parsed v2 records, including a mocked
+negative-infinity cutoff; four focused CPU tests and three ASan/UBSan host
+tests pass. Leak detection remains disabled in the local ptrace environment.
+These are synthetic graph checks, not model candidate counts.
+[Updated offline receipt](../evidence/glm53-index-candidate-diag-local-r2/receipt.json).

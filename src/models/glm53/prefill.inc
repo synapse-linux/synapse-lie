@@ -186,18 +186,21 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
 #if LIE_GLM53_INDEX_CANDIDATE_DIAG
         if(lie_glm53_latent_prefill_eligible(position,n)) {
             uint32_t counts[2048];uint64_t passing=0,live=0;
-            uint32_t low=UINT32_MAX,high=0;
+            uint32_t low=UINT32_MAX,high=0,neg_inf_cut=0,all_passing=0;
             BD(lie_glm53_gpu_read(s->gpu,b[GB_HEADS],counts,(size_t)n*sizeof(*counts),e));
             for(uint32_t t=0;t<n;++t) {
                 uint32_t rows=(position+t+1)/4;
-                if(counts[t]>rows)return fail(e,LIE_BACKEND_FAILED,"Invalid Flash index diagnostic count");
-                passing+=counts[t];live+=rows;
-                if(counts[t]<low)low=counts[t];
-                if(counts[t]>high)high=counts[t];
+                uint32_t count=counts[t]&0x7fffffffu;
+                if(count>rows)return fail(e,LIE_BACKEND_FAILED,"Invalid Flash index diagnostic count");
+                neg_inf_cut+=counts[t]>>31;
+                all_passing+=count==rows;
+                passing+=count;live+=rows;
+                if(count<low)low=count;
+                if(count>high)high=count;
             }
-            if(fprintf(stderr,"{\"schema\":\"synapse-lie.glm53-index-candidates.v1\",\"position\":%u,\"tokens\":%u,\"layer\":%u,\"passing_rows\":%llu,\"live_rows\":%llu,\"min_per_query\":%u,\"max_per_query\":%u}\n",
+            if(fprintf(stderr,"{\"schema\":\"synapse-lie.glm53-index-candidates.v2\",\"position\":%u,\"tokens\":%u,\"layer\":%u,\"passing_rows\":%llu,\"live_rows\":%llu,\"min_per_query\":%u,\"max_per_query\":%u,\"neg_inf_cut_queries\":%u,\"all_passing_queries\":%u}\n",
                 position,n,layer,(unsigned long long)passing,
-                (unsigned long long)live,low,high)<0)
+                (unsigned long long)live,low,high,neg_inf_cut,all_passing)<0)
                 return fail(e,LIE_BACKEND_FAILED,"Cannot write Flash index diagnostic");
         }
 #endif
