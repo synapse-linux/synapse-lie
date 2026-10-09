@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Affine4 PLE embedding vector publication — 2026-10-09
+
+The affine4 embedding now keeps the eight rounded BF16 outputs of each lane
+and publishes them as one 16-byte vector, matching the retained original
+unit-scale PTX's store shape. The current optional nonunit table-scale branch
+keeps both original BF16 boundaries before the same store. Its independently
+dequantized 32-lane group-sum face is unchanged. This is a source correction;
+native compilation, values and throughput remain deferred.
+[Source receipt](benchmarks/2026-10-09/ple-embed-vector-publication-r1.json).
+
 ## Selected PLE convolution packed residual path — 2026-10-09
 
 The selected convolution now follows the retained original PTX's BF16 vector

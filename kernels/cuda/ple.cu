@@ -41,16 +41,19 @@ template<unsigned HEADS,unsigned DH,bool SCALED> __global__ void embed(lie_cuda_
     __syncwarp();
     float scale=g0<groups?load_bf(a,LIE_PLE_SCALES,row*groups+g0):0;
     float bias=g0<groups?load_bf(a,LIE_PLE_BIASES,row*groups+g0):0;
-    float vector[8];bool bad=!isfinite(scale)||!isfinite(bias);
+    __nv_bfloat16 rounded[8];bool bad=!isfinite(scale)||!isfinite(bias);
 #pragma unroll
     for(unsigned j=0;j<8;++j) {
-        vector[j]=bf(__fmaf_rn((float)((word>>(j*4))&15),scale,bias));
-        if constexpr(SCALED)vector[j]=bf(__fmul_rn(vector[j],a.embedding_scale));
-        bad|=!isfinite(vector[j]);
+        rounded[j]=__float2bfloat16_rn(__fmaf_rn((float)((word>>(j*4))&15),scale,bias));
+        if constexpr(SCALED)rounded[j]=__float2bfloat16_rn(__fmul_rn(__bfloat162float(rounded[j]),a.embedding_scale));
+        bad|=!isfinite(__bfloat162float(rounded[j]));
     }
     if(__any_sync(0xffffffffu,bad)) { fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_EMBED);return; }
-#pragma unroll
-    for(unsigned j=0;j<8;++j)if(g0<groups)put(a,LIE_PLE_X,row*dh+lane*8+j,vector[j]);
+    if(g0<groups)lie_bf16_vector::store8((__nv_bfloat16*)a.buffers[LIE_PLE_X].data+row*dh+lane*8,
+        make_uint4(lie_bf16_vector::pack2(rounded[0],rounded[1]),
+                   lie_bf16_vector::pack2(rounded[2],rounded[3]),
+                   lie_bf16_vector::pack2(rounded[4],rounded[5]),
+                   lie_bf16_vector::pack2(rounded[6],rounded[7])));
     // The original transposed face assigns one channel of every group to
     // each lane, then reduces all 32 channels with XOR 16,8,4,2,1.
     bool sum_bad=false;

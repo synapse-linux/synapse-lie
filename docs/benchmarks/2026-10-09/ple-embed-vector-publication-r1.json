@@ -1,0 +1,16 @@
+{
+  "scope": "affine4/group32 MLX text AR PLE embedding eight-BF16 output publication",
+  "result": "source correction; no current CUDA build or model run",
+  "original_reference": "historical TensorFold _ple_embed unit-scale SM121 PTX st.global.v4.b32 after BF16 rounding",
+  "native_before": "eight scalar BF16 stores per valid lane",
+  "native_after": "store8 of four packed BF16 words per valid lane; independent group-sum dequantization unchanged",
+  "selected_alignment": "PLE X base is 16-byte aligned by contract; DH is a multiple of 32 and each lane publishes eight BF16 channels, keeping the store address 16-byte aligned",
+  "sha256": {
+    "historical_original_embed_ptx": "f06d6468d919446ac5a115f048381664b6bca1a1986c5a9ddd80c5f5da1eccb",
+    "native_ple_before": "d7972748f3f66465008b14c17c0c1d0a5eb5fea3d8b4c3d86a4707293f7379b6",
+    "native_ple_after": "286e07a58116d203cac22316d4f451eff8d10b7b04f2335552c4f99c4d950584",
+    "native_ple_contract": "94cf32059ecef8ed6a92f35a7d60891962d6696960ef16ff2830bcba2bb2d235"
+  },
+  "local_evidence": "evidence/dgx-ple-r1/references/J4Q6RONPHO34VHV6VZ2GV5EIRTAJB5XCG2OGGPJ7MDPZ6YQO6L7Q/_ple_embed.ptx",
+  "limitation": "Historical original PTX is unit-scale. Current pinned source adds optional nonunit scaling before the same output store; native generated instructions, exact values and performance are unverified."
+}

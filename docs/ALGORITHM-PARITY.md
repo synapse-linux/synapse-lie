@@ -67,6 +67,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   used a different FP32 addition tree. Corrected CUDA source compiles and links;
   its values remain unverified.
   [Source mapping](benchmarks/2026-10-09/ple-embed-transpose-source.json).
+- [x] The affine4 PLE embedding now retains its eight output BF16 words and
+  publishes them with the retained original PTX's 16-byte vector store per
+  lane, after the same FMA/BF16 and optional scale/BF16 boundaries. The
+  independent dequantization and group-sum face is unchanged. The retained
+  PTX covers the historical unit-scale specialization; current nonunit-scale
+  generated code and model values remain unverified.
+  [Source receipt](benchmarks/2026-10-09/ple-embed-vector-publication-r1.json).
 - [x] Selected PLE convolution tap accumulation now uses an explicit FP32
   FMA in ascending tap order, matching the retained original cubin instead
   of the previous native separate multiply/add. Current CUDA execution and
