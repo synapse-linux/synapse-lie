@@ -12,6 +12,8 @@ CTest exit8; it was corrected and the failure remains preserved. No GPU model
 run, quality acceptance or throughput gain is claimed. GLM continues exact
 NON USE `.157` during the Q2 effort window pending its full release and fresh
 admission. [Contract and saved binary hashes](GLM53-QUALITY-BENCH.md).
+The attempted read-only `.155` preflight exits255 with SSH connection
+refused, before staging, model access, lease or GPU use.
 
 ## GLM paired-IQ2 fast-division static screen — 2026-10-09 UTC
 

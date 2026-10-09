@@ -61,3 +61,7 @@ encoded a non-greedy token, so its original CTest exit 8 is retained; the
 corrected fixture passes. No original-weight GPU run of the new mode has yet
 occurred. Full-model numerical and independent task-quality acceptance remain
 open, as does GPU performance of the fast-SwiGLU candidate.
+An initial read-only `.155` reachability preflight was refused on SSH port22
+after bypassing the local SSH configuration problem; it acquired no lease,
+staged no file and started no GPU job.
+[Exact preflight exits](../evidence/glm53-quality-155-preflight-r1.json).
