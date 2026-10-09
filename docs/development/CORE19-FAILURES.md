@@ -25,6 +25,63 @@ The final server counts come from canonical debug stdout; no final API snapshot
 was captured. The original harness totals are preserved, and the harness remains
 unmodified. See the [queued corrections](../BACKEND.md#collateral-fixes-queued--october-9-2026).
 
+## Recovery analysis and proposed corrections — October 9
+
+The [offline recovery audit](validation/q2-recovery-analysis-2026-10-09.json)
+executes retained client method bodies with synthetic transport and the retained
+parser against the four failed saved answers. It starts no model, terminal
+command or remote job and changes neither LIE nor the installed harness.
+
+**The four JSON warnings are empty answers, not four malformed JSON documents.**
+ATIF steps 3/4/8/9 contain reasoning but no answer or commands, and account for
+42,755 completion tokens: 55.3% of the trial's 77,336 physical output tokens.
+Terminus feeds only `LLMResponse.content` to its JSON parser, so all four produce
+the same `No valid JSON found in response` error. The first mixed-content reply
+is recovered by that parser; its original wire text was not saved, so its exact
+format cannot be reconstructed from the normalized ATIF record.
+
+| Boundary | Code finding | Proposed correction and verification |
+| --- | --- | --- |
+| Truncated usage | Harbor `LiteLLM.call` extracts usage, then raises with only `truncated_response=content`; `Chat.chat` never reaches accumulation. `_call_responses` has the same usage loss. | Attach the complete response, usage and request identity to truncation; record each received attempt exactly once before retry. Preserve the original harness score and separately report reconciled engine work. Verify empty/partial length responses, repeated retries, Responses incomplete, cancellation, cost and no double counting. |
+| Retry termination | Terminus `_query_llm` handles length internally and recursively calls itself. The outer episode counter does not advance. Five synthetic length responses followed by STOP produce six calls within one query, but only one request duration and one call's usage. | Use an iterative recovery policy with explicit attempt, cumulative output and deadline bounds. Record every attempt, including exhausted ones; never execute partial JSON commands. The three-attempt exception decorator does not bound internally handled length results. |
+| Empty answer | `_handle_llm_interaction` parses only `content`; `Chat` defaults to omitting reasoning from later history. Even enabling `interleaved_thinking` cannot recover truncated reasoning already discarded by the length exception. | Classify thought-only STOP separately from malformed nonempty JSON. Retain both channels as evidence and apply the bounded recovery policy. Test history preservation as an explicit profile; do not copy reasoning into executable commands or fabricate an answer. |
+| JSON contract | `src/worker.c` installs constraints only for requested JSON/schema output or strict tools. This run config supplies neither; the agent requests JSON in prose. | For a separately named structured-output profile, send the Terminus schema through `llm_call_kwargs.response_format`, then verify the actual HTTP body. The retained client can silently replace this with prompt instructions when its capability lookup says unsupported; the offline audit proves both branches, not the installed lookup result. |
+| Reasoning length | `lie_reasoning_options` has mode/effort/history flags, but no token budget. Qwen's low/medium/xhigh mapping changes template instructions. The worker enforces only total output; Harbor's `max_thinking_tokens` forwarding applies to Anthropic/Claude names, not this Qwen endpoint. | If bounded reasoning is desired, implement a shared-core policy with model-declared closing-token support and an answer allowance. Count actual accepted tokens, process the closing tokens through inference, preserve context/KV state and expose the policy in all clients. Qualify AR/MTP, batching, cancellation, cache restoration, JSON constraints and output-limit interactions before a model run. |
+
+The JSON/schema path already has reasoning-aware grammar composition. For a
+plain JSON/schema answer it permits EOS only after the reasoning-close marker
+and a complete answer. This can prevent a thought-only STOP when explicitly
+requested, but it does **not** force a timely close: reasoning can still consume
+the entire total-output budget. `json_object` alone also does not enforce the
+Terminus fields (`analysis`, `plan`, `commands`); that requires a schema.
+The source path is `adapters/gufo.cpp:lie_sequence_constrain`, the existing C17
+composition/vocabulary implementation and its independently pinned upstream
+reference. No new constrained-Q2 performance or quality result is claimed.
+
+Implementation order: first repair attempt accounting and diagnostics without
+changing generated requests; then qualify bounded recovery and a schema profile
+separately; add a model-neutral reasoning budget only as an explicit, tested
+generation policy. Increasing the total cap alone can extend repeated reasoning.
+Changing effort alone already failed the recorded bounded diagnostic controls.
+All generation-changing profiles need separately admitted quality runs; the
+existing first-task result and its original configuration remain unchanged.
+
+For LIE diagnostics, a finalized-job counter for thought-only STOP and a length
+split by active reasoning/answer phase would make the problem visible without
+inventing a backend failure. Update these once in the shared core and expose the
+same counters through API, Prometheus and human debug output. This is a proposed
+observability addition, not an implemented metric or a remedy for model quality.
+
+A separate source finding is queued for the unused Harbor Responses route:
+`_call_responses` initializes `reasoning_content=None` and collects only message
+`output_text`, omitting reasoning output items. It is not involved in this Chat
+run. Its repair must preserve typed reasoning items rather than assuming they
+all contain a plain string.
+
+The matched physical-input cold/restore check remains open. These client-side
+findings explain lost evidence and repeated work; they do not prove that the
+current Q2 numerical execution is correct or identify why it emits long thoughts.
+
 ## Reasoning-enabled Q2: interrupted first task
 
 The October 9 `581c6d8b` run passes the selected original-Q2 HTTP reasoning,

@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Post-run recovery analysis — October 9, 2026
+
+The [source and offline audit](development/CORE19-FAILURES.md#recovery-analysis-and-proposed-corrections--october-9)
+maps all four JSON errors to empty answers with retained reasoning, totaling
+42,755 completion tokens. Five CPU transport controls confirm lost truncated
+usage/history, recovery recursion beyond one episode and both schema-capability
+branches. No terminal commands or model inference execute.
+
+Corrections are specified for attempt accounting, bounded recovery and typed
+empty-answer diagnostics. LIE's requested JSON/schema constraints already exist;
+the unchanged benchmark does not request them. A separate reasoning token budget
+is absent and proposed for the shared core, with model-specific closing tokens
+and explicit quality gates. These are plans, not runtime changes or new scores.
+Queued AUD-04 covers recursive recovery; AUD-05 records the unused Harbor
+Responses route's omission of reasoning items. No GPU window is opened.
+
 ## Corrected Q2 first task passes and closes — October 9, 2026
 
 `break-filter-js-from-html` passes the original verifier at 11:47:29 UTC:
