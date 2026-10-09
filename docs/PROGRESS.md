@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM exact-index query reuse opportunity — 2026-10-09 UTC
+
+While the next `.157` window belongs to Q2, a source-only count found that
+the exact F32 prefill scorer logically reloads all 4,096 query elements for
+every pool score: 1.488 trillion element reads at 16K and 96.732 trillion at
+128K across the 11 DSA layers. A row-tiled kernel could share the unchanged
+F32 query while preserving the current reduction order. Caches may already
+hide much of the global traffic; no GPU timing, quality result or speedup is
+claimed. [Analysis](GLM53-INDEX-WMMA-BOUND.md),
+[counts](../evidence/glm53-index-query-reuse-static-r1.json).
+
 ## GLM lossless-only canonical rate gate prepared — 2026-10-09 UTC
 
 The rejected F16 `all-imports` arm has been removed from the next `.157`

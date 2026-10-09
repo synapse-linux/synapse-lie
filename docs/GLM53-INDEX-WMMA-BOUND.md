@@ -282,6 +282,18 @@ memory fit is claimed by this source calculation.
 
 [Exact static counts, formula and source hashes](../evidence/glm53-index-long-context-work-r1.json).
 
+The current exact F32 prefill scorer also loads all 4,096 F32 query elements
+for each valid pool score. Across 11 DSA layers, that is 1.488 trillion
+logical query-element reads at 16K and 96.732 trillion at 128K. If none hit
+cache, these reads would represent 5.41 TiB and 351.91 TiB respectively;
+those are **not measured DRAM bytes**. A quality-preserving candidate is to
+stage one F32 query per CTA and score several pool rows while retaining the
+same product, reduction tree and head accumulation order. It would reduce
+repeated global query loads but leave the 4,096 products and F32 score store
+per pool unchanged. LDS occupancy and synchronization may offset the saving,
+so kernel timing and full-logit identity are needed before any promotion.
+[Exact source-only counts](../evidence/glm53-index-query-reuse-static-r1.json).
+
 The decode path has a different scaling boundary. It already uses the
 parallel selector, but `lie_glm53_gpu_index_decode` still launches the
 original score kernel over `floor(visible/4)` pools in each of 11 DSA layers.
