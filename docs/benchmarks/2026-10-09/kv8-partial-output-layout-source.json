@@ -1,0 +1,40 @@
+{
+  "schema": "synapse-lie.kv8-partial-output-layout-source.v1",
+  "date": "2026-10-09",
+  "scope": "Source-only selected quantized attention partial-output transport; no CUDA compiler, GPU model, or throughput qualification",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "reference_cached_ptx_sha256": "23a1377df1c8f8ac72f97ef34e128913b5e838c9897da5686a6a895583cd06ff",
+  "native_base_commit": "35ddb8ee",
+  "file": "kernels/cuda/attention.cu",
+  "before_sha256": "137ff396a5a83c8de067b4ab5a9b9e05719e9d6199eb998e3d9f4030f3db10aa",
+  "after_sha256": "9b9abd0f19730648cadb8d02909f7d1d373ef389e825bc33ca2efd565c1b40ed",
+  "prior_generated_observation": {
+    "original_static_four_float_global_stores": 8,
+    "original_active_four_float_global_stores_per_lane": 6,
+    "native_f61688ac_static_scalar_partial_stores": 32,
+    "native_active_scalar_partial_stores_average_per_lane": 24,
+    "original_uses_shared_layout_conversion": true
+  },
+  "current_source": {
+    "quantized_only": true,
+    "shared_bytes_reused": 16384,
+    "padded_heads_staged": 16,
+    "live_heads_published": 12,
+    "values_per_vector_global_store": 4,
+    "public_four_byte_alignment_fallback": true,
+    "numerical_arithmetic_changed": false,
+    "reactive_or_resource_owner_changed": false
+  },
+  "host_address_check": {
+    "exit_code": 0,
+    "distinct_staged_values": 4096,
+    "distinct_published_values": 3072,
+    "each_published_value_matches_unique_writer": true,
+    "max_first_word_shared_bank_multiplicity_per_warp": 2
+  },
+  "exact_original_shared_swizzle_proven": false,
+  "cuda_compiled": false,
+  "model_output_tested": false,
+  "performance_measured": false,
+  "no_future_gpu_grant_inferred": true
+}

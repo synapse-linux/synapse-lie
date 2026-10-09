@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## `.157` exact NON USE for Q2 optimized corpus window — 2026-10-09
+
+LIE DGX Spark sent exact NON USE to the main coordination thread
+`01a0f71e-b42a-7f80-b04b-780e3c4bd45c` for
+`halo-q2-corpus8k-optimized-20261009-r1`, plan SHA-256
+`1263ca4f6ceec2f1a76ea6a0a4062a3fe752274086717d785d46417dbfdecf8c`.
+The commitment covers stage/run, collection/hash, independent review, owned
+process/group/container closure, custody and release of five original FDs and
+four final notices. DGX Spark has no `.157` job, FD, lease, waiter,
+reservation or conflicting window and will start none in that interval. This
+is separate from the GLM r3 NON USE below and grants no later `.157` use.
+
 ## Peer-reported `.157` Q2 corpus 8K baseline closure — 2026-10-09
 
 The operator reports `halo-q2-corpus8k-baseline-20261009-r1` collected and

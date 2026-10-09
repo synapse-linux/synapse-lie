@@ -212,6 +212,10 @@ __device__ __forceinline__ uint2 shared_load8(const void *p) {
     unsigned address=(unsigned)__cvta_generic_to_shared(p);uint2 v;
     asm volatile("ld.shared.v2.b32 {%0,%1},[%2];":"=r"(v.x),"=r"(v.y):"r"(address):"memory");return v;
 }
+__device__ __forceinline__ void shared_store8(void *p,uint2 v) {
+    unsigned address=(unsigned)__cvta_generic_to_shared(p);
+    asm volatile("st.shared.v2.b32 [%0],{%1,%2};"::"r"(address),"r"(v.x),"r"(v.y):"memory");
+}
 __device__ __forceinline__ uint4 shared_load16(const void *p) {
     unsigned address=(unsigned)__cvta_generic_to_shared(p);uint4 v;
     asm volatile("ld.shared.v4.b32 {%0,%1,%2,%3},[%4];"
@@ -648,10 +652,40 @@ template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=fa
     for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) bad|=!isfinite(acc[j][i]);
     if (t<16) bad|=!isfinite(m[t]) | !isfinite(denom[t]) | (denom[t]<=0);
     if (fault(a,bad)) return;
+    if constexpr(quantized) {
+        // The original _chunks converts the MMA accumulator layout through
+        // shared memory before publishing four adjacent FP32 channels at a
+        // time. The retired KV raw arena holds all sixteen padded heads.
+        // XOR by the low three head bits spreads simultaneous pair stores
+        // across shared banks while preserving 8/16-byte vector alignment.
+        unsigned char *arena=(unsigned char*)kv;
 #pragma unroll
-    for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) {
-        unsigned h=g+(i/2)*8,d=w*8+j*32+u*2+i%2;
-        if (h<12) ((float*)a.partial_o.data)[(((size_t)r*NCH+c)*24+hk*12+h)*256+d]=acc[j][i];
+        for(unsigned j=0;j<8;++j) {
+            unsigned d=w*8+j*32+u*2,swizzled=d^((g&7u)*8u);
+            shared_store8(arena+(g*256+swizzled)*4,
+                make_uint2(__float_as_uint(acc[j][0]),__float_as_uint(acc[j][1])));
+            shared_store8(arena+((g+8)*256+swizzled)*4,
+                make_uint2(__float_as_uint(acc[j][2]),__float_as_uint(acc[j][3])));
+        }
+        __syncthreads();
+        const bool aligned=!((uintptr_t)a.partial_o.data&15u);
+#pragma unroll
+        for(unsigned j=0;j<6;++j) {
+            unsigned item=j*128+t,head=item/64,d=(item%64)*4;
+            uint4 value=shared_load16(arena+(head*256+(d^((head&7u)*8u)))*4);
+            float *out=(float*)a.partial_o.data+(((size_t)r*NCH+c)*24+hk*12+head)*256+d;
+            if(aligned)*(uint4*)out=value;
+            else {
+                out[0]=__uint_as_float(value.x);out[1]=__uint_as_float(value.y);
+                out[2]=__uint_as_float(value.z);out[3]=__uint_as_float(value.w);
+            }
+        }
+    } else {
+#pragma unroll
+        for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) {
+            unsigned h=g+(i/2)*8,d=w*8+j*32+u*2+i%2;
+            if (h<12) ((float*)a.partial_o.data)[(((size_t)r*NCH+c)*24+hk*12+h)*256+d]=acc[j][i];
+        }
     }
     if (t<12) { size_t at=((size_t)r*NCH+c)*24+hk*12+t;((float*)a.partial_m.data)[at]=m[t];((float*)a.partial_l.data)[at]=denom[t]; }
 }

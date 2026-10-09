@@ -178,6 +178,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   BF16/legacy dispatch. It is uncompiled and unrun; its generated instruction,
   injected-fault, output and performance effects remain open.
   [Source receipt](benchmarks/2026-10-09/kv8-query-scale-fault-source.json).
+- [x] Selected quantized attention now converts its accumulator to a
+  four-FP32 global-store layout through shared memory, as the original PTX
+  does. A HOST-only address check covers every staged/live value; a swizzled
+  shared layout and aligned-store fallback are LIE translations, not a claim
+  of identical generated addresses. The new CUDA source is uncompiled and
+  unrun; numerical and throughput acceptance remain open.
+  [Source receipt](benchmarks/2026-10-09/kv8-partial-output-layout-source.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus

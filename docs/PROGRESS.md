@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## KV8 attention partial-output layout source — 2026-10-09
+
+The selected original `_chunks` PTX transposes its accumulator through shared
+memory and has six active four-FP32 global stores per lane (two further static
+stores are predicated false for the padded heads). The preceding native KV8
+PTX used 24 active scalar stores per lane on average for the same partial
+values. Native quantized attention now stages all 16 padded heads in the
+retired 16 KiB KV raw arena, applies a bank-spreading XOR swizzle, then
+requests aligned four-FP32 stores for the 12 live heads. A four-byte-aligned
+output loan retains a scalar fallback. A HOST-only exhaustive address check
+found 4096 unique staged values and 3072 unique live output values, each read
+from its writer.
+The original compiler's exact swizzle is still an open generated-layout item.
+CUDA compilation, GPU outputs, fault equivalence and throughput for this edit
+remain unverified. [Source receipt](benchmarks/2026-10-09/kv8-partial-output-layout-source.json).
+
 ## KV8 attention Q/scale fault admission source — 2026-10-09
 
 The selected quantized attention chunk now carries its Q nonfinite flag into

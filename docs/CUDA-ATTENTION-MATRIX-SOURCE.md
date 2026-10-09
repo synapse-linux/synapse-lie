@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Attention matrix input source conversion
 
+The subsequent selected quantized chunk source restores the original PTX's
+shared accumulator-layout conversion before partial output publication. Its
+row-wise XOR swizzle keeps two-/four-float shared access aligned and the
+16 KiB lower KV arena holds all padded heads after the final tile retires.
+The source requests six aligned four-FP32 global stores per lane instead of an
+average of 24 active scalar stores; four-byte-aligned public output loans
+retain scalar stores. This is source-level dispatch and an exhaustive HOST
+address mapping, not current generated-code, numerical or performance acceptance.
+[Source receipt](benchmarks/2026-10-09/kv8-partial-output-layout-source.json).
+
 The later `f61688ac` build has a
 [current QSA/KV8 original/native PTX audit](benchmarks/2026-10-09/kv8-attention-ptx-f61688ac-r1.json).
 Its selected MMA and packed-conversion instruction counts agree. The native
