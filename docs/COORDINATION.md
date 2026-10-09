@@ -23,16 +23,25 @@ state DB was read-only; the escalated retry exited 0 and returned message
 `01a1219d-e2b7-70f2-a96e-3a262a82b293`. A second queued message
 `01a1219e-46a6-7192-9b30-0b619e0c65ea` supplied the retained declaration
 SHA256 `482dba29e7c810f2a4ca2fa81559a225780a78df1e05f15e380082ef101a1c22`.
-Queue acceptance does not establish that Q2 read the messages. Local read-only
+Queue acceptance alone did not establish that Q2 read the messages. Local read-only
 hashing confirmed the r6 manifest SHA; GLM has no `.157` job, FD, lease,
 waiter, reservation or future grant. [Exact declaration](../config/glm53-non-use-157-halo-original-core19-r6.json).
 Read-only inspection of Q2's r6 admission evidence later found the exact
 GLM declaration copied as `glm-actual-nonuse.json` with the same SHA and
 included in the three specific peer proofs. The owner reported admission at
 17:06:11 UTC with supervisor PID 333948/start 12520342 and five original
-FDs held; original Mini/Harbor CPU setup preceded any model load. This is a
-start receipt, not a final test or release. GLM's NON USE continues through
-the r6 closure and notices.
+FDs held; original Mini/Harbor CPU setup preceded any model load. The later
+r6 result records run exit 1, 2/19 task receipts, reward-1 count 2 and zero
+exceptions; independent review exited 0 and the watcher sent three final
+notices. Read-only local hashes of its retained `manifest.json`,
+`strong-closure.json` and `release.json` match respectively
+`832d3e32b2ffb85de23a75b232cf53bd6f1c29b5e7282f8a59dac7ded1695548`,
+`86cae13f4fbb5b384024025447f46fdc10a483a67b94363679dc9e379c599d28`
+and `e8d28f8ef426978ac463f0320acdb4abbe70028ca74032ba4e11b546bca6d60d`.
+Its closure reports owned processes/groups/containers retired, KFD empty,
+ports 8000/19880 free, unchanged model stats and all five original leases
+released. This closes r6 only; the separate Q2 prefill recheck window above
+has its own NON USE declaration and no automatic GLM GPU grant follows.
 
 For Q2/main's `halo-original-core19-q2-full-20261009-r5` plan SHA256
 `e65d42eb686e3bef7c05435655fe15bcd632c9427adce4b76cda17bcab7a1f37`,
