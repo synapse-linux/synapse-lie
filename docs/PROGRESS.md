@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Paired preparation and pooling normalization source — 2026-10-09
+
+The pinned TensorFold `_prep_row` and `_pool_block` normalize primary and
+independently loaded partner channels by multiplying by the shared inverse RMS,
+then the channel weight, then rounding once to BF16. The current CUDA source now
+expresses those two ordered FP32 multiplications and the BF16 boundary in
+adjacent pairs. The shared `bf16_vector` helper uses `mul.f32x2` twice and
+`cvt.rn.bf16x2.f32` on SM100+, with ordered scalar FP32 operations on older
+targets. Both attention preparation and QSA pooling use it for primary and
+partner producers. No cache, State, scheduling or public contract changes.
+
+This is source transport correspondence, not evidence that the original
+selected compiler specialization generated the same pair layout. Local CUDA
+compilation, generated instructions, original-weight values and performance
+remain unverified; the earlier GPU receipts predate this change.
+[Producer source map](CUDA-ROTARY-PRODUCERS-SOURCE.md).
+
 ## Paired SM121 rotary arithmetic and BF16 source — 2026-10-09
 
 The retained original attention-preparation PTX uses packed FP32x2 multiply

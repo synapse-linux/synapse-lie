@@ -73,9 +73,14 @@ __device__ __forceinline__ void pool_mean(float (&x)[4],const bf16 *keys,
 __device__ __forceinline__ void pool_norm(float (&n)[4],float (&x)[4],
         const float *scale,unsigned column,float inv,bool &bad) {
 #pragma unroll
-    for(unsigned i=0;i<4;++i) {
-        float w=scale[column+i];bad|=!isfinite(w);
-        n[i]=bf(__fmul_rn(__fmul_rn(x[i],inv),w));bad|=!isfinite(n[i]);
+    for(unsigned pair=0;pair<2;++pair) {
+        unsigned i=2*pair;
+        float w0=scale[column+i],w1=scale[column+i+1];
+        bad|=!isfinite(w0) || !isfinite(w1);
+        unsigned bits=lie_bf16_vector::scale_round_pair(x[i],x[i+1],inv,w0,w1);
+        n[i]=__bfloat162float(lie_bf16_vector::element(bits,0));
+        n[i+1]=__bfloat162float(lie_bf16_vector::element(bits,1));
+        bad|=!isfinite(n[i]) || !isfinite(n[i+1]);
     }
 }
 __device__ __forceinline__ void store4(bf16 *p,float (&v)[4]) {

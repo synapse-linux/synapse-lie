@@ -38,9 +38,15 @@ __device__ __forceinline__ void projected4(float (&x)[4],const bf16 *p,bool live
 __device__ __forceinline__ void normalize4(float (&n)[4],float (&x)[4],
         const float *weights,unsigned column,unsigned width,float inv,bool &bad) {
 #pragma unroll
-    for(unsigned i=0;i<4;++i) {
-        float weight=column+i<width?weights[column+i]:0;bad|=!isfinite(weight);
-        n[i]=bf(__fmul_rn(__fmul_rn(x[i],inv),weight));bad|=!isfinite(n[i]);
+    for(unsigned pair=0;pair<2;++pair) {
+        unsigned i=2*pair;
+        float w0=column+i<width?weights[column+i]:0;
+        float w1=column+i+1<width?weights[column+i+1]:0;
+        bad|=!isfinite(w0) || !isfinite(w1);
+        unsigned bits=lie_bf16_vector::scale_round_pair(x[i],x[i+1],inv,w0,w1);
+        n[i]=__bfloat162float(lie_bf16_vector::element(bits,0));
+        n[i+1]=__bfloat162float(lie_bf16_vector::element(bits,1));
+        bad|=!isfinite(n[i]) || !isfinite(n[i+1]);
     }
 }
 template<unsigned BITS,unsigned MODE>

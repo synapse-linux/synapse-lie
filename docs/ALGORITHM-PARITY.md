@@ -54,6 +54,11 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   RoPE expression is the same; its generated-code correspondence remains open.
   Older CUDA targets retain scalar FP32 arithmetic. This source is uncompiled;
   actual PTX, outputs and performance remain unverified.
+- [x] Preparation and QSA pooling now use the same paired CUDA source for both
+  independently loaded primary and partner normalization: inverse RMS multiply,
+  channel-weight multiply, then BF16 round. The selected original Python source
+  has these same operations and boundaries. Its generated pair layout, current
+  native PTX and numerical results remain unverified.
 - [x] Selected QSA pooling now uses the inspected original SM121 cubin's
   local `FMUL` plus three dependent `FFMA` square contraction pattern and
   fused `1/128` mean plus epsilon before the RMS root. Native previously split

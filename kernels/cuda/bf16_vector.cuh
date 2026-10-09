@@ -72,6 +72,22 @@ __device__ __forceinline__ float component(float4 v,unsigned i) {return i==0?v.x
 __device__ __forceinline__ unsigned pack_pair(float a,float b) {
     unsigned v;asm("cvt.rn.bf16x2.f32 %0,%2,%1;":"=r"(v):"f"(a),"f"(b));return v;
 }
+// Preserve the source's two F32 multiplies before its BF16 boundary. SM100+
+// carries adjacent channels in one register; earlier targets keep the same
+// ordered scalar operations and paired final conversion.
+__device__ __forceinline__ unsigned scale_round_pair(float a,float b,float inv,float wa,float wb) {
+#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 1000
+    unsigned packed;
+    asm volatile("{.reg .b64 x,w,s; .reg .b32 lo,hi; mov.b64 x,{%1,%2};\n"
+        "mov.b64 w,{%4,%5}; mov.b64 s,{%3,%3}; mul.f32x2 x,x,s;\n"
+        "mul.f32x2 x,x,w; mov.b64 {lo,hi},x; cvt.rn.bf16x2.f32 %0,hi,lo;}"
+        :"=r"(packed):"f"(a),"f"(b),"f"(inv),"f"(wa),"f"(wb));
+    return packed;
+#else
+    return pack_pair(__fmul_rn(__fmul_rn(a,inv),wa),
+                     __fmul_rn(__fmul_rn(b,inv),wb));
+#endif
+}
 __device__ __forceinline__ uint2 pack4(const float (&v)[4]) {
     return make_uint2(pack_pair(v[0],v[1]),pack_pair(v[2],v[3]));
 }

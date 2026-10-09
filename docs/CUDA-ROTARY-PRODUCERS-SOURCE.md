@@ -62,6 +62,14 @@ kernel grids and shared arrays remain. Complete input/partner tiles can change
 register live ranges; registers, spills, occupancy and access cost remain
 unaccepted.
 
+A later source increment carries the primary and independently loaded partner
+normalizations through the shared `bf16_vector::scale_round_pair` helper. It
+performs two ordered FP32 multiplies and one paired BF16 conversion for each
+adjacent channel pair, matching the pinned source expression and rounding
+boundary. SM100+ uses packed FP32x2 instructions; earlier targets keep ordered
+scalar FP32 operations. Correspondence with the original generated normalization
+instructions, CUDA compilation, values and speed remain open.
+
 ## Actual callers and remaining gates
 
 The shared private preparation body serves serial, storage and multi callers;
