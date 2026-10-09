@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Peer-reported GLM `.157` Q2 corpus handover withdrawal — 2026-10-09
+
+GLM LIE reports withdrawal of its pending `.157` r3-gate handover request for
+`halo-q2-corpus8k-baseline-20261009-r1`, manifest SHA-256
+`9d7765b025ac2a5b6a72504655c6402594fd79db41950a7f7064f7e5e78db093`.
+GLM declares exact NON USE from stage/run through collection/hash, independent
+review, closure of its owned groups and containers, release of five original
+FDs and four final notices. GLM reports no `.157` job, FD, lease, waiter,
+reservation or future grant. This peer report is not independent LIE
+qualification or an admission for either project. A later GLM gate requires
+fresh coordination; the distinct DGX Spark NON USE for the GLM source-import
+window below retains its own scope.
+
 ## `.157` exact NON USE for GLM source import — 2026-10-09
 
 LIE DGX Spark sent exact NON USE directly to the GLM LIE thread
