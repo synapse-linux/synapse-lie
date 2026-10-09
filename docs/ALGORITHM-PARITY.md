@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **21 checked, 21 open**. Two checks expose previously
+Current checklist: **22 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,10 +12,11 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update: the selected HC prefill arithmetic and BF16 boundaries
-are now checked **at source level** against the pinned Python branches. The
-separate current-build HC row-shape/numerical qualification remains open.
-The preceding operator-level attention check is recorded in `ed18a9ad`.
+Latest checkbox update: selected affine4/group32 QMM packing coordinates and
+projection dispatch are now checked **at source level** against the pinned
+Python shape policy. Its input-sum/reduction values on the current build and
+the original 16/32-slice ordinary fallback for future shapes remain open.
+The preceding HC prefill source check is recorded in `64622a2d`.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -110,8 +111,24 @@ and the text frontend on their separate tracks.
   transport, every row shape and current-build numerical equality stay open.
 - [ ] Match HC decode async shared/register payload, generated layout and
   actual selected specialization against the pinned original.
-- [ ] Match QMM input packing, reduction and projection dispatch for the
-  selected model and prompt/decode row shapes.
+- [x] Match selected affine4/group32 QMM packing coordinates and projection
+  dispatch at source level. Pinned `make_q4` selects fragment packing for
+  ordinary projections, tiled packing for eligible HC decode/upmix, and the
+  shared prefill tile0 for fragment prompt rows. Native weight preparation
+  retains those two faces; `hc_args`, `cuda_hc_contract.c` and
+  `cuda_qmm_contract.c` choose the same selected down/up, PLE key/value,
+  GDN/attention output and head slice counts. HC down uses its explicit
+  32-slice consumer; PLE key/value use 1/4 and `(2560,6144)` uses 8. The
+  selected decode/prefill kernel numerical bodies and fragment helpers match
+  the pinned source apart from the LIE guard. This marks source routing and
+  packing coordinates, not installed packed bytes or current-build values.
+- [ ] Qualify QMM input group sums, K-slice reductions and projection values
+  over additional selected prompt/decode rows on the current model build.
+  Native warp group sums replace a Triton producer; the C1 witnesses do not
+  prove every input. Ordinary `cuda_qmm_contract.c` is bounded to 8 cluster
+  slices, while the Python shape fallback can select 16/32 for other shapes;
+  that general algorithmic branch remains to be implemented, without changing
+  the selected model's existing 32-slice HC partial path.
 - [x] Match selected router, top-k, grouped expert dispatch and MoE pending
   handoff at source level, including one mixed prompt/decode expert launch.
   Pinned `moe.router` uses BF16 rows and ordered K tiles to produce FP32

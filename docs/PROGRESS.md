@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX selected QMM source gate — 2026-10-10
+
+The [active 1:1 roadmap](ALGORITHM-PARITY.md) now checks the selected
+affine4/group32 packing coordinates and prompt/decode projection dispatch at
+source level. The audited selected shapes retain HC explicit 32 slices, PLE
+key/value 1/4, the output projection 8 and prefill tile0. Existing pinned
+QMM numerical bodies remain unchanged. Input group-sum values, current-build
+row shapes, installed packed bytes and the ordinary 16/32-slice fallback for
+other shapes remain open. No code edit, build, GPU run or benchmark occurred.
+
 ## Patched MLX HC prefill source gate — 2026-10-10
 
 The [active 1:1 roadmap](ALGORITHM-PARITY.md) now checks the selected HC
