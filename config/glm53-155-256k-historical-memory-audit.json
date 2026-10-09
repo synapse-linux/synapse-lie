@@ -1,0 +1,194 @@
+{
+  "schema": "synapse-lie.glm53-155-256k-historical-memory-audit.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Historical .155 MemAvailable observations versus source-level exact-capacity GLM allocation envelope; no current host observation, GPU run, model fit or rate",
+  "historical_host": "192.168.5.155",
+  "historical_boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "historical_sample_count": 21,
+  "first_utc": "2026-10-08T15:01:21.630108+00:00",
+  "last_utc": "2026-10-08T22:04:46.307173+00:00",
+  "minimum_available": {
+    "at_utc": "2026-10-08T19:09:32.226720+00:00",
+    "available_bytes": 112799375360,
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "path": "evidence/glm53-latent-prefill-r1-preparation/global-preflight.json",
+    "sha256": "2f5ae24f8cc75b918f452450ad064fad8b41b808564eabbac5d00ca6dca4f30c"
+  },
+  "maximum_available": {
+    "at_utc": "2026-10-08T21:47:01.002568+00:00",
+    "available_bytes": 114071670784,
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "path": "evidence/glm53-bf16-matrix-r2-preparation/global-preflight.json",
+    "sha256": "fb52fe523f624bcaab0ae4b651e796c1bffb69248445849696354f6d9ee79e8b"
+  },
+  "source_sha256": {
+    "evidence/glm53-original-catalog-256k-capacity-r1/receipt.json": "0b5c0e9947796ec094ef9bcf34bb8b0d6fb899d8710bd837175574e08112c2c4",
+    "evidence/glm53-155-256k-memory-audit-r1/receipt.json": "bc66fc3e7f94cb51fef18630b546553d4fe022fb7ec6f7ab0104c4866240f3d7",
+    "tests/glm53_batch_layout.c": "0971d5aed2c48b485a32bec1e84f0aa140fcf86ca085ed99f50c6268b66b0058",
+    "src/models/glm53/batch_layout.c": "32c670ec7615acbd359c4d8d86f62e1739e6f4d3566087e5776276d123ed3de1"
+  },
+  "exact_256k_point": {
+    "physical_prompt_tokens": 262144,
+    "output_tokens": 128,
+    "context_capacity": 262272,
+    "original_gguf_file_bytes": 96505816384,
+    "persistent_state_plan_bytes": 3293218304,
+    "batch_workspace_plan_bytes": 3287339780,
+    "nominal_sum_bytes": 103086374468,
+    "nominal_sum_gib": 96.00666767731309,
+    "minimum_historical_available_minus_nominal_bytes": 9713000892,
+    "maximum_historical_available_minus_nominal_bytes": 10985296316
+  },
+  "interpretation": "Arithmetic comparison only. The full-file mapped registration may not charge like a fresh allocation; MemAvailable includes reclaimable cache. Driver/runtime, page locking, other live buffers and new-boot workload are unknown. This cannot prove 256K fit or set a safe admission threshold.",
+  "next_measurement": "Fresh .155 boot, model stats, KFD/lease/registry and MemAvailable; 128K original-model admission first, record actual peak allocation and PP/TG; then separately admit 256K.",
+  "historical_samples": [
+    {
+      "at_utc": "2026-10-08T15:01:21.630108+00:00",
+      "available_bytes": 112835256320,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-decode-index-r1-preparation/global-preflight.json",
+      "sha256": "1b186451414ff8a1c70b9af44f73a68e4f977418dd72b22d771959f5386355dc"
+    },
+    {
+      "at_utc": "2026-10-08T15:05:39.803644+00:00",
+      "available_bytes": 113064890368,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-decode-index-model-155-r1-preparation/global-preflight.json",
+      "sha256": "3bbc9c23bec1b35433fd3db2adc376daff40511348a843b3a725d2de7c29cd66"
+    },
+    {
+      "at_utc": "2026-10-08T15:34:32.884464+00:00",
+      "available_bytes": 113130848256,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-mmq-grid-r1-preparation/global-preflight.json",
+      "sha256": "36cb9ed2784a6ac3032ab265977a5b9e6db7b15971c4df30e6788e1159c00d3e"
+    },
+    {
+      "at_utc": "2026-10-08T15:39:14.074630+00:00",
+      "available_bytes": 113842597888,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-mmq-grid-model-155-r1-preparation/global-preflight.json",
+      "sha256": "9184523c06fa3c1defe84a47c9311bd4287babb97885b0406008d3d4cec020a5"
+    },
+    {
+      "at_utc": "2026-10-08T16:10:55.297528+00:00",
+      "available_bytes": 113332375552,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-qwen-routed-r1-preparation/global-preflight.json",
+      "sha256": "f451081817478c7c1178dc5b2e17b219b5f6c618560f763263b89f6e3b510bdb"
+    },
+    {
+      "at_utc": "2026-10-08T16:22:50.007903+00:00",
+      "available_bytes": 113259167744,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-qwen-routed-r2-preparation/global-preflight.json",
+      "sha256": "37e4337546fc18d91cf2a610436578b385e98ee8705fb1bace0c81ec48df3841"
+    },
+    {
+      "at_utc": "2026-10-08T16:26:55.201668+00:00",
+      "available_bytes": 113228099584,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-qwen-routed-r3-preparation/global-preflight.json",
+      "sha256": "ed03de20c3b81bca639fa8baae5d45d2b01360ab00cac0c8da881d19dae9e0e3"
+    },
+    {
+      "at_utc": "2026-10-08T16:41:04.704368+00:00",
+      "available_bytes": 113459355648,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-qwen-routed-model-155-r1-preparation/global-preflight.json",
+      "sha256": "27968fa2aab1dd931ee879ea71164f153f461d4ed904819611cd4ec6aa24decb"
+    },
+    {
+      "at_utc": "2026-10-08T17:31:45.023963+00:00",
+      "available_bytes": 113424883712,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-qwen-dense-r1-preparation/global-preflight.json",
+      "sha256": "b5920d9d95304b68ccf7268bac04ea79304c195719065c8ee0d6ee11546e6be6"
+    },
+    {
+      "at_utc": "2026-10-08T17:36:26.527690+00:00",
+      "available_bytes": 113359085568,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-qwen-dense-model-155-r1-preparation/global-preflight.json",
+      "sha256": "24c8ce0f76f50688d477c084d1d706d1edc065d68953dac3edcea8030fdcd6ed"
+    },
+    {
+      "at_utc": "2026-10-08T18:31:48.795625+00:00",
+      "available_bytes": 112928735232,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-qwen-mha-r1-preparation/global-preflight.json",
+      "sha256": "49262a0c33f31301b8455d4f6a977c58d7691ee0ef79a16674e51eb41f060f25"
+    },
+    {
+      "at_utc": "2026-10-08T18:36:55.865089+00:00",
+      "available_bytes": 113338023936,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-qwen-mha-model-155-r1-preparation/global-preflight.json",
+      "sha256": "a0ad95cd18c2be6976ecc05cc5be4c0651e62dd002b69d5edee323b21b60485e"
+    },
+    {
+      "at_utc": "2026-10-08T19:09:32.226720+00:00",
+      "available_bytes": 112799375360,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-latent-prefill-r1-preparation/global-preflight.json",
+      "sha256": "2f5ae24f8cc75b918f452450ad064fad8b41b808564eabbac5d00ca6dca4f30c"
+    },
+    {
+      "at_utc": "2026-10-08T19:33:01.499379+00:00",
+      "available_bytes": 112991264768,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-latent-prefill-model-16k-reference-155-r1-preparation/global-preflight.json",
+      "sha256": "5039108fc071adc5a4c5380641a20fb8360f273f989788b30be8bc43be214dc7"
+    },
+    {
+      "at_utc": "2026-10-08T19:37:38.138808+00:00",
+      "available_bytes": 112939626496,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-latent-prefill-model-16k-candidate-155-r1-preparation/global-preflight.json",
+      "sha256": "1f78626277f82e035712138b8e09446633c2af3968e31fdc76a37513c7686c24"
+    },
+    {
+      "at_utc": "2026-10-08T20:27:23.820088+00:00",
+      "available_bytes": 113920925696,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-hc-decode-r1-preparation/global-preflight.json",
+      "sha256": "7ece30dfa633e71eba1d88860fe73a4f9cfef594ebeb388400759330cb5344b6"
+    },
+    {
+      "at_utc": "2026-10-08T21:02:45.618765+00:00",
+      "available_bytes": 113768550400,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-kda-chunk-r1-preparation/global-preflight.json",
+      "sha256": "311bd8326167569d0bffc4acf8c94a9916e985c9bfdd3ef43f40c68d5ea44729"
+    },
+    {
+      "at_utc": "2026-10-08T21:09:35.681739+00:00",
+      "available_bytes": 113827397632,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-kda-chunk-r2-preparation/global-preflight.json",
+      "sha256": "443f8df33c85d4c832f6ecfdf9d0f8143f646940b0726d4930befdf2b043b66a"
+    },
+    {
+      "at_utc": "2026-10-08T21:44:57.658146+00:00",
+      "available_bytes": 113943142400,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-bf16-matrix-r1-preparation/global-preflight.json",
+      "sha256": "2e69d8c990bb5ca85545d04e1bd4999f4121318a0671a12d97652eaaf98bd50d"
+    },
+    {
+      "at_utc": "2026-10-08T21:47:01.002568+00:00",
+      "available_bytes": 114071670784,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-bf16-matrix-r2-preparation/global-preflight.json",
+      "sha256": "fb52fe523f624bcaab0ae4b651e796c1bffb69248445849696354f6d9ee79e8b"
+    },
+    {
+      "at_utc": "2026-10-08T22:04:46.307173+00:00",
+      "available_bytes": 113874796544,
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "path": "evidence/glm53-router-matrix-r1-preparation/global-preflight.json",
+      "sha256": "f9aa28bb052ac706d71aacbb939529050febe0559e345530b01a05696bd21daf"
+    }
+  ],
+  "workspace_fixture_exit_code": 0
+}

@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM .155 historical memory headroom audited — 2026-10-09 UTC
+
+Twenty-one saved preflight snapshots from the prior `.155` boot show
+112.799–114.072 GB `MemAvailable` before GLM. The original GGUF file size,
+original-catalog state plan and exercised C17 2K workspace planner sum to
+103.086 GB at the exact 262,272 capacity needed for a 256K/TG128 request.
+The arithmetic difference is 9.713–10.985 GB, but cannot prove model fit:
+mapped-file residency, runtime allocations and the current boot are unknown.
+The next useful GPU observation remains 128K first, with actual allocation
+and PP/TG, then 256K under its own admission. No GPU was used for this audit.
+[Pinned historical observations](../config/glm53-155-256k-historical-memory-audit.json),
+[CPU workspace fixture](../evidence/glm53-155-256k-memory-audit-r1/receipt.json).
+The host answers ICMP (1/1), while SSH port 22 still returns exit 255
+`Connection refused`; no remote boot or current memory snapshot is available.
+[Read-only connectivity result](../evidence/glm53-155-connectivity-20261010-r6.json).
+
 ## GLM canonical rate review prepared offline — 2026-10-09 UTC
 
 An independent core-JSONL reviewer now checks the exact physical input,

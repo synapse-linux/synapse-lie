@@ -29,6 +29,17 @@ memory-fit or throughput result.
 [Original-catalog state receipt](../evidence/glm53-original-catalog-256k-capacity-r1/receipt.json),
 [exact-capacity planner fixture](../evidence/glm53-256k-capacity-local-r2/receipt.json).
 
+Twenty-one retained `.155` preflight snapshots from its earlier boot reported
+`MemAvailable` between **112,799,375,360** and **114,071,670,784 bytes**
+before their GLM windows. The exact 256K benchmark envelope above sums to
+**103,086,374,468 bytes**, 9.713–10.985 GB below those historical values by
+simple subtraction. This is not allocatable GPU headroom: the snapshots are
+from an earlier boot, `MemAvailable` includes reclaimable cache, the file
+mapping and registration may be charged differently, and HIP/runtime and
+other buffers are excluded. A fresh `.155` admission must observe current
+memory and then measure the actual 128K session before attempting 256K.
+[All 21 pinned snapshots and arithmetic](../config/glm53-155-256k-historical-memory-audit.json).
+
 With the default-OFF candidate disabled, at 1M the score matrix alone is 2 GiB: the planner reserves a full
 2,048-query by 262,144-pool F32 matrix before the first token. This equals
 the current per-buffer allocation limit. The index score and selection

@@ -1,0 +1,20 @@
+{
+  "schema": "synapse-lie.glm53-155-connectivity.v1",
+  "SPDX-License-Identifier": "MIT",
+  "observed_at_utc": "2026-10-09T23:37:40Z",
+  "host": "192.168.5.155",
+  "scope": "Read-only reachability checks only; no GPU, service change, or remote stage",
+  "ping": {
+    "command": ["ping", "-c", "1", "-W", "2", "192.168.5.155"],
+    "exit_code": 0,
+    "received": 1,
+    "sent": 1,
+    "round_trip_ms": 0.035
+  },
+  "ssh": {
+    "command": ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", "192.168.5.155", "hostname; date -u"],
+    "exit_code": 255,
+    "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused"
+  },
+  "interpretation": "The host answered ICMP, but the configured SSH endpoint is unavailable. This does not identify whether sshd, a firewall, or a different SSH port is responsible."
+}
