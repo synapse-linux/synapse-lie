@@ -1,11 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-The owned C17/CUDA patched MLX text AR path has a scoped original-weight
-comparison on dedicated `.158`: identical 2048-token outputs at physical 8K
-and 64K against pinned TensorFold v0.6.1. One run per point shows native
-decode about 14% slower; intermediate numerical and repeatable performance
-parity remain open. [Exact comparison](docs/benchmarks/2026-10-09/mlx-current-original-group-464292c4.json)
+The owned C17/CUDA patched MLX text AR path has scoped original-weight
+comparisons on dedicated `.158`: identical 2048-token outputs at physical 8K,
+64K, 128K and 260095-token prompts against pinned TensorFold v0.6.1. At 128K
+native/original prefill is 2138/2312 tokens/s and decode 26.91/30.97; at
+260095 it is 1740/2034 and 25.92/29.40. These are single observations on
+different prompts; intermediate numerical and repeatable performance parity
+remain open. [Long-context receipt](docs/benchmarks/2026-10-09/mlx-current-original-long-464292c4.json),
+[8K/64K receipt](docs/benchmarks/2026-10-09/mlx-current-original-group-464292c4.json)
 and [remaining gates](docs/ALGORITHM-PARITY.md).
 
 The CUDA build now includes `synapse-lie-bench --backend modelopt --model DIR

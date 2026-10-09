@@ -1,6 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current patched MLX physical 128K/near-256K comparison — 2026-10-09
+
+A CPU-only first-party generator now turns the pinned public TensorFold prose
+and installed tokenizer into exact physical 131072- and 260095-token inputs,
+with chat suffix and SHA-256 manifests. The 260095-token prompt leaves room
+for 2048 outputs under the original engine's 262144-token `_limit` rule. No
+model weights or GPU inference are used while preparing the inputs.
+
+The source-verified `464292c4` LIE binary and pinned original each generated
+2048 identical IDs at both physical lengths, with serial AR, INT8 KV, 2048-row
+prefill, no MTP/vision, fresh prefix and EOS ignored in both test clients.
+
+| Physical input | LIE prefill | Original prefill | LIE decode | Original decode |
+| ---: | ---: | ---: | ---: | ---: |
+| 131,072 | 2,138 tokens/s | 2,312 tokens/s | 26.91 tokens/s | 30.97 tokens/s |
+| 260,095 | 1,740 tokens/s | 2,034 tokens/s | 25.92 tokens/s | 29.40 tokens/s |
+
+The first original 260095-token arm stopped at its 5 C GPU firmware-margin
+supervisor guard (exit 125), after fan step 12/12; GPU max was 80 C and ACPI
+max was 89.8 C. A cooled, original-only retry changed the supervisor stop
+guard to 3 C and exited 0; its observed minimum margin was 10 C, fan reached
+step 12/12 and no thermal violation occurred. The original engine and model
+were unchanged. Both campaign closures independently reacquired the free
+lease, found owned processes/containers absent, GPU free, reference stopped
+and model stats unchanged. All 26 plus 13 collected remote files match their
+SHA-256 manifests. These are one-shot results; public prose differs from the
+earlier 8K/64K prompts, and intermediate State/logits, source-wide 1:1,
+variance and concurrency remain open.
+[Full parameters, exits and evidence hashes](benchmarks/2026-10-09/mlx-current-original-long-464292c4.json).
+
 ## Current patched MLX original/native C1 comparison — 2026-10-09
 
 One dedicated `.158` campaign ran the source-verified `464292c4` native binary
@@ -26,9 +56,9 @@ host-language conversion alone does not make GPU arithmetic faster. Source
 inspection finds two standalone `lie_qcol_sticky` propagation launches per
 selected serial attention layer, after attention and gate. Their contribution
 to the measured gap is unmeasured; changing fault order without a trace would
-weaken an existing safety contract. Next qualification needs current-build
-intermediate comparison, a decode launch/resource diagnosis, and physically
-occupied 128K/256K inputs.
+weaken an existing safety contract. Subsequent physical 128K/near-256K
+one-shot results are recorded above; current-build intermediate comparison,
+a decode launch/resource diagnosis and repeatability remain open.
 [Exact result, parameters, raw-file hashes and limitations](benchmarks/2026-10-09/mlx-current-original-group-464292c4.json).
 
 ## Q2 EOS coordination report and MLX parity status — 2026-10-09

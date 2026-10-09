@@ -132,6 +132,16 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   establish scoped output parity and identify a decode gap, not intermediate
   numerical equality or repeatable performance.
   [Full receipt](benchmarks/2026-10-09/mlx-current-original-group-464292c4.json).
+- [x] A public-prose generator using the pinned recipe, chat template and
+  installed tokenizer prepared physical 131072 and 260095 IDs. Current-source
+  LIE and pinned original generated 2048 identical IDs at each length. At
+  128K, native/original prefill is 2138/2312 and decode 26.91/30.97 tokens/s;
+  at 260095 it is 1740/2034 and 25.92/29.40. The first original near-256K
+  arm exited 125 at the thermal supervisor's 5 C margin guard; a cooled retry
+  exited 0 with 10 C minimum observed margin and full output equality. These
+  are one-shot selected-path results, not intermediate numerical or repeatable
+  throughput acceptance.
+  [Long-context receipt](benchmarks/2026-10-09/mlx-current-original-long-464292c4.json).
 - [ ] Run focused CTest plus ASan/UBSan for changed lifetime, parser and metrics
   boundaries after functional source closure. Old binaries and individual
   kernel results cannot qualify current source.
@@ -140,9 +150,10 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   agree; the earlier scoped 131072 intermediate comparison applies only to its
   recorded source/input case.
 - [ ] After source and numerical gates, compare repeatable prefill and decode
-  at physically occupied 8K, 16K, 32K, 64K, 128K and 256K, plus applicable
-  concurrency. A logical 256K window or 1M CLI ceiling is not an executed
-  long-context test; 1M requires separate model-capacity evidence.
+  at physically occupied 8K, 16K, 32K, 64K, 128K and near-256K, plus
+  applicable concurrency. The one-shot 131072/260095 runs above establish
+  actual long-context execution but not variance or the missing 16K/32K
+  points. A 1M CLI ceiling still requires separate model-capacity evidence.
 
 No completion percentage can be inferred from source-file counts. The core
 MLX AR path exists, while whole-path algorithmic, intermediate numerical and

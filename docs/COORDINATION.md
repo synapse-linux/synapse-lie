@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` physical 128K/near-256K campaign closed — 2026-10-09
+
+The current-source native/original campaign used fresh original lease
+`66306/35395086` for physical 131072 and 260095 public-prose IDs. Three arms
+exited 0. The first original 260095 arm stopped at the GPU firmware-margin
+guard (arm/controller/transport exit 125); its owned container retired. A
+separate fresh leased, cooled original-only retry exited 0, matching all 2048
+native output IDs. Its test-only stop guard was 3 C instead of 5 C, but the
+observed minimum margin was 10 C; fan status reached step 12/12. The original
+engine/model and platform tuning were unchanged. Independent postflights for
+both windows reacquired the same lease free, found 13 and 6 recorded own
+identities absent, own containers absent, GPU free, reference stopped and model
+stats unchanged. The local persistent copies match all 26 and 13 remote file
+SHA-256 hashes. No `.157` action occurred; neither closed `.158` window grants
+future admission. [Exact receipt](benchmarks/2026-10-09/mlx-current-original-long-464292c4.json).
+
 ## Dedicated `.158` patched MLX original/native campaign closed — 2026-10-09
 
 One supervised campaign compared native source checkpoint `464292c4` with
