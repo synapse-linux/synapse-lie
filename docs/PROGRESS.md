@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt ordinary prompt queue source correction — 2026-10-09
+
+The C17 serial prefill now submits successive ordinary full-keep prompt chunks
+after the prior pinned token/PLE/fault-descriptor staging event, matching the
+pinned TensorFold queue order. One same-stream sticky OR retains GPU faults
+across the queued chunks; the LAST completion checks it before publishing the
+first token. The flow drains queued work before releasing borrowed resources
+on close. Kept/stopped/callback/controlled prompts still complete each chunk
+at their host observation points. Strict local C17 syntax and `git diff --check`
+pass. CUDA compilation, focused lifetime/sanitizer checks and original-weight
+numerical comparison have not run for this change, so no parity or throughput
+gain is claimed. [Source ledger](MODELOPT-TP1-CORRESPONDENCE.md).
+
 ## ModelOpt TP1 forward/commit source correspondence — 2026-10-09
 
 The new [source ledger](MODELOPT-TP1-CORRESPONDENCE.md) maps the pinned

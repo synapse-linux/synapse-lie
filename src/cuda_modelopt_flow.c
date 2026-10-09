@@ -18,7 +18,8 @@ struct lie_cuda_modelopt_flow {
     lie_qwen_ple_pipeline_result row_result;
     lie_cuda_completion_ticket gpu_ticket;
     lie_cuda_modelopt_flow_phase phase;
-    uint32_t row_held,output_held,gpu_armed,failed;
+    uint32_t row_held,output_held,gpu_armed,failed,queued_count;
+    void *queued_stream;
     uint64_t submissions,completed;
 };
 static lie_status fail(lie_error *e,lie_status code,const char *message) {
@@ -69,6 +70,10 @@ lie_status lie_cuda_modelopt_flow_start(lie_cuda_modelopt_flow *r,
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(step->catalogue);
     if(!cfg || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT ||
        cfg->ple_count>1 || step->ple_count!=cfg->ple_count ||
+       (r->queued_count && step->fault_series!=LIE_MODELOPT_FAULT_MIDDLE &&
+           step->fault_series!=LIE_MODELOPT_FAULT_LAST) ||
+       (!r->queued_count && (step->fault_series==LIE_MODELOPT_FAULT_MIDDLE ||
+           step->fault_series==LIE_MODELOPT_FAULT_LAST)) ||
        !step->resources->buffers->layout ||
        (!step->commit.keep && step->resources->buffers->layout->options.prefill) ||
        (cfg->ple_count && (!r->tables || !ids)))
@@ -79,7 +84,8 @@ lie_status lie_cuda_modelopt_flow_start(lie_cuda_modelopt_flow *r,
     s=lie_cuda_completion_snapshot(r->completion,&cs,e);if(s!=LIE_OK)return s;
     if(cs.phase!=LIE_CUDA_COMPLETION_IDLE ||
        stream!=step->resources->buffers->stream ||
-       stream!=step->faults->stream)
+       stream!=step->faults->stream ||
+       (r->queued_count && stream!=r->queued_stream))
         return fail(e,LIE_INVALID,"ModelOpt flow requires the idle compute completion queue");
     if(cfg->ple_count) {
         s=lie_cuda_modelopt_rows_gather(r->tables,step->catalogue,
@@ -116,9 +122,17 @@ lie_status lie_cuda_modelopt_flow_advance(lie_cuda_modelopt_flow *r,
         if(s!=LIE_OK)return poison(r,s);
         if(!submitted)return LIE_OK;
         ++r->submissions;
-        s=lie_cuda_completion_arm(r->completion,&r->gpu_ticket,e);
-        if(s!=LIE_OK)return poison(r,s);
-        r->gpu_armed=1;r->phase=LIE_MODELOPT_FLOW_GPU;
+        if(r->step.fault_series==LIE_MODELOPT_FAULT_FIRST ||
+           r->step.fault_series==LIE_MODELOPT_FAULT_MIDDLE) {
+            ++r->queued_count;
+            r->queued_stream=r->step.resources->buffers->stream;
+            r->phase=LIE_MODELOPT_FLOW_OUTPUT;
+            *ready=1;
+        } else {
+            s=lie_cuda_completion_arm(r->completion,&r->gpu_ticket,e);
+            if(s!=LIE_OK)return poison(r,s);
+            r->gpu_armed=1;r->phase=LIE_MODELOPT_FLOW_GPU;
+        }
         if(r->row_held) {
             s=lie_qwen_ple_pipeline_release(r->tables,r->row_ticket,e);
             if(s!=LIE_OK)return poison(r,s);
@@ -136,7 +150,9 @@ lie_status lie_cuda_modelopt_flow_advance(lie_cuda_modelopt_flow *r,
         r->gpu_armed=0;
         if(*r->step.faults->host_result)
             return poison(r,fail(e,LIE_BACKEND_FAILED,"ModelOpt GPU fault rejected the completed window"));
-        ++r->completed;r->phase=LIE_MODELOPT_FLOW_OUTPUT;
+        r->completed+=(uint64_t)r->queued_count+1;
+        r->queued_count=0;r->queued_stream=NULL;
+        r->phase=LIE_MODELOPT_FLOW_OUTPUT;
         *ready=1;return LIE_OK;
     }
     if(r->phase==LIE_MODELOPT_FLOW_COMMIT_GPU) {
@@ -224,9 +240,15 @@ lie_status lie_cuda_modelopt_flow_close(lie_cuda_modelopt_flow **out,lie_error *
         } else r->failed=1;
         r->gpu_armed=0;
     }
-    if(r->failed && r->step.resources && r->step.resources->buffers) {
-        cudaError_t code=cudaStreamSynchronize((cudaStream_t)r->step.resources->buffers->stream);
+    void *drain_stream=r->queued_count?r->queued_stream:
+        r->failed && r->step.resources && r->step.resources->buffers?
+            r->step.resources->buffers->stream:NULL;
+    if(r->queued_count && !drain_stream)
+        return fail(e,LIE_INVALID,"ModelOpt queued prompt lost its CUDA stream");
+    if(drain_stream) {
+        cudaError_t code=cudaStreamSynchronize((cudaStream_t)drain_stream);
         if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,"ModelOpt failed queue did not drain");
+        r->queued_count=0;r->queued_stream=NULL;
     }
     if(r->row_held) {
         if(!r->row_result.ready) {

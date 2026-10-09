@@ -15,7 +15,9 @@ physical token IDs, serial text AR. MTP and vision are owned by other forks.
   difference are recorded in [the TP1 ledger](MODELOPT-TP1-CORRESPONDENCE.md).
   The presence of code or a successful link does not close this item.
 - [ ] Correct any remaining concrete mismatches found by that ledger. The
-  current source review does not prove that no such mismatches remain.
+  ordinary full-keep prefill queue difference has a source correction with
+  sticky GPU-fault validation, but CUDA compilation/execution is pending and
+  the current review does not prove that no other mismatches remain.
 - [ ] Run one grouped original/native comparison with identical prepared IDs,
   options and context: generated IDs plus intermediate State/logits at the
   first divergence. This has been postponed until the functional ledger closes.

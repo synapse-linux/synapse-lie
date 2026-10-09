@@ -112,12 +112,18 @@ not an original-weight GPU or performance qualification.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-serial-resource-owner--2026-10-09).
 
 ModelOpt now has a C17 serial flow that waits reactively for n-gram table rows
-and GPU completion around the same stage/compute/commit path. It exposes an
-output only after the completed GPU diagnostic is zero. The caller still has
-to connect prompt/request policy and clients.
+and GPU completion around the same stage/compute/commit path. It exposes
+completed, fault-checked logits for decode and the last prompt chunk;
+intermediate ordinary prompt chunks expose only a same-stream queue descriptor.
+The caller still has to connect prompt/request policy and clients.
 Decode can now expose logits before the original accepted-prefix commit; the
 flow observes that commit separately after sampling.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-reactive-serial-window-control--2026-10-09).
+
+For ordinary full-keep prompts, the ModelOpt flow now queues the next chunk
+after its pinned staging copies retire. The final CUDA completion checks a
+sticky fault result covering the entire prompt before token publication.
+This source correction still needs CUDA and original-weight qualification.
 
 The ModelOpt single-window path now collects all GPU status words, including
 each layer's retained MoE fault and prompt attention's sticky tile fault, into

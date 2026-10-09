@@ -41,7 +41,7 @@ struct lie_cuda_modelopt_prefill {
     uint64_t sample_position;
     int32_t starts[2],first;
     uint32_t slot,total,committed,rows;
-    uint32_t held,flow_active,output_held,prefetched,failed;
+    uint32_t held,flow_active,output_held,prefetched,failed,series_started;
     uint32_t keep_at,kept_allocated,kept_valid,stop_scratch_allocated;
     const uint32_t *stops;size_t stop_count;
     lie_cuda_modelopt_prefill_keep_fn keep;
@@ -231,6 +231,7 @@ static lie_status begin(lie_cuda_modelopt_prefill *r,
     if(keep_at)
         memcpy(r->kept_tokens,tokens,(size_t)keep_at*sizeof(*tokens));
     r->tokens=tokens;r->total=count;r->committed=0;r->prefetched=0;
+    r->series_started=0;
     r->keep_at=keep_at;r->kept_valid=0;
     r->stops=stops;r->stop_count=stop_count;
     r->keep=keep;r->keep_context=context;
@@ -311,7 +312,7 @@ static lie_status begin_resume(lie_cuda_modelopt_prefill *r,
     s=lie_cuda_modelopt_resources_restore(r->resources,r->ticket,&r->kept,e);
     if(s!=LIE_OK)return poison(r,s);
     r->tokens=tokens;r->total=count;r->committed=r->kept.position;
-    r->prefetched=0;r->keep_at=0;
+    r->prefetched=0;r->keep_at=0;r->series_started=0;
     r->stops=stops;r->stop_count=stop_count;
     r->keep=keep;r->keep_context=context;
     r->active_kept=NULL;r->active_point=0;
@@ -398,6 +399,15 @@ static lie_status next_window(lie_cuda_modelopt_prefill *r,lie_error *e) {
         &w,&r->bind,&r->step,e);
     if(s!=LIE_OK)return s;
     if(r->active_kept)r->step.kept=r->active_kept;
+    /* The ordinary serial prompt has no intermediate HOST observer. As in
+     * TensorFold, its chunks can be queued on one stream after the previous
+     * pinned staging copies retire. The final completion observes the sticky
+     * OR of every chunk's GPU fault words before any token is published. */
+    if(!r->keep_at && !r->stop_count && !r->keep &&
+       !r->reply.grammar && !r->reply.probabilities &&
+       (after<r->total || r->series_started))
+        r->step.fault_series=after==r->total?LIE_MODELOPT_FAULT_LAST:
+            r->series_started?LIE_MODELOPT_FAULT_MIDDLE:LIE_MODELOPT_FAULT_FIRST;
     uint32_t accepted=0;
     s=lie_cuda_modelopt_flow_start(r->flow,&r->step,r->ids,
         r->ids_capacity,&accepted,e);
@@ -462,13 +472,15 @@ next_chunk:
             if(s!=LIE_OK)return poison(r,s);
         }
         if(after<r->total) {
+            if(r->step.fault_series==LIE_MODELOPT_FAULT_FIRST ||
+               r->step.fault_series==LIE_MODELOPT_FAULT_MIDDLE)
+                r->series_started=1;
             s=lie_cuda_modelopt_flow_output_retire(r->flow,e);
             if(s!=LIE_OK)return poison(r,s);
             r->output_held=0;r->flow_active=0;
             r->committed=after;r->prefetched=0;
-            /* No asynchronous frontier remains between prompt chunks.
-             * Admit the next one now instead of making the reactor wait for
-             * a notice that this HOST-only transition cannot produce. */
+            /* For the plain prompt this retires a queued output descriptor,
+             * not the GPU work; the same-stream final frontier owns it. */
             goto next_chunk;
         }
         r->committed=after;

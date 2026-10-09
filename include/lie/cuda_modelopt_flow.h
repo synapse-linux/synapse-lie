@@ -24,7 +24,10 @@ typedef struct {
  * descriptor and token span until output_retire/checked close. start launches
  * only a bounded HOST row future. advance polls its result and the staging
  * event, submits stage/compute and an optional known-prefix commit, arms the
- * existing CUDA completion, then validates the pinned diagnostic. Decode
+ * existing CUDA completion, then validates the pinned diagnostic. FIRST and
+ * MIDDLE full-keep prompt chunks expose queue-only output so the next chunk
+ * can be submitted after pinned staging retires; LAST validates the sticky
+ * GPU fault result and completes the entire same-stream series. Decode
  * with commit.keep=0 exposes logits before the Python-order sampling choice;
  * output_retire then requires commit(keep) or discard before another window.
  * No extra inference thread or blocking wait is introduced. On failure the
@@ -36,9 +39,10 @@ lie_status lie_cuda_modelopt_flow_start(lie_cuda_modelopt_flow *,
     uint32_t *accepted,lie_error *);
 lie_status lie_cuda_modelopt_flow_advance(lie_cuda_modelopt_flow *,
     uint32_t *ready,lie_error *);
-/* Only a completed zero-fault forward is visible. The returned descriptor is
- * borrowed until output_retire; all GPU consumers must be queued on the same
- * stream before that retirement. */
+/* SINGLE/LAST expose completed zero-fault forwards. FIRST/MIDDLE expose only
+ * queued descriptors: callers must not read/publish their GPU data or release
+ * the underlying State/buffers before LAST completes. The descriptor is
+ * borrowed until output_retire; GPU consumers must share its stream. */
 lie_status lie_cuda_modelopt_flow_output(lie_cuda_modelopt_flow *,
     lie_cuda_modelopt_compute_args *,lie_error *);
 lie_status lie_cuda_modelopt_flow_output_retire(lie_cuda_modelopt_flow *,lie_error *);

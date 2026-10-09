@@ -10,7 +10,13 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_STEP_ABI 4u
+#define LIE_CUDA_MODELOPT_STEP_ABI 5u
+typedef enum {
+    LIE_MODELOPT_FAULT_SINGLE=0,
+    LIE_MODELOPT_FAULT_FIRST=1,
+    LIE_MODELOPT_FAULT_MIDDLE=2,
+    LIE_MODELOPT_FAULT_LAST=3
+} lie_cuda_modelopt_fault_series;
 /* One admitted TP1 text window. PLE result ordinals match the cold-bound
  * mapped pipeline. The caller retains all State, table, buffer, scratch and
  * status loans until actual device completion. `ready=0` means the prior
@@ -39,6 +45,7 @@ typedef struct {
     lie_cuda_modelopt_kept_point *kept; /* optional prompt kept point */
     lie_cuda_modelopt_graph *graph; /* optional decode-only numerical graph */
     lie_cuda_status_collect_args *faults;
+    uint32_t fault_series; /* FIRST/MIDDLE/LAST: same-stream full-keep prompt */
 } lie_cuda_modelopt_step_args;
 /* Original NGram.ids(history,tokens) followed by the shared bounded reactive
  * mapped-row gather or read-ahead. `ids` is caller-owned U64[rows,heads]

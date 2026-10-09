@@ -62,6 +62,10 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
        !a->resources || !a->resources->buffers ||
        !a->resources->buffers->layout || !a->tokens ||
        !a->layers || !a->faults || !out || !ready ||
+       a->fault_series>LIE_MODELOPT_FAULT_LAST ||
+       (a->fault_series!=LIE_MODELOPT_FAULT_SINGLE &&
+           (!a->resources->buffers->layout->options.prefill || a->graph ||
+            a->commit.keep!=a->resources->rows)) ||
        cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT ||
        cfg->ple_count>1 || a->ple_count!=cfg->ple_count ||
        (a->graph && (a->resources->buffers->layout->options.prefill ||
@@ -88,8 +92,6 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
         lie_cuda_modelopt_bind_serial_compute(a->catalogue,a->weights,
             a->resources,a->layers,a->layer_capacity,&compute,e);
     if(s!=LIE_OK)return s;
-    s=lie_cuda_modelopt_faults_prepare(&compute,a->faults,e);
-    if(s!=LIE_OK)return s;
     if(a->kept) {
         s=lie_cuda_modelopt_kept_validate(&a->commit,&compute,a->kept,e);
         if(s!=LIE_OK)return s;
@@ -110,6 +112,10 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
     s=lie_cuda_modelopt_stage_ready(a->resources->buffers,ready,e);
     if(s!=LIE_OK || !*ready)return s;
     *ready=0;
+    /* This event also covers the previous pinned status-descriptor copy.
+     * Only now may faults_prepare rewrite host_sources for the next chunk. */
+    s=lie_cuda_modelopt_faults_prepare(&compute,a->faults,e);
+    if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_stage_tokens(a->resources->buffers,a->tokens,
         a->resources->rows,e);
     if(s!=LIE_OK)return s;
@@ -122,6 +128,10 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
             0,a->resources->rows*ng.heads,e);
         if(s!=LIE_OK)return s;
     }
+    s=lie_cuda_status_collect_stage_enqueue(a->faults,
+        a->fault_series==LIE_MODELOPT_FAULT_SINGLE ||
+        a->fault_series==LIE_MODELOPT_FAULT_FIRST,e);
+    if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_stage_finish(a->resources->buffers,e);
     if(s!=LIE_OK)return s;
     s=a->graph?lie_cuda_modelopt_graph_forward(a->graph,a->catalogue,
@@ -142,7 +152,9 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
             if(s!=LIE_OK)return s;
         }
     }
-    s=lie_cuda_status_collect_enqueue(a->faults,e);
+    s=lie_cuda_status_collect_finish_enqueue(a->faults,
+        a->fault_series==LIE_MODELOPT_FAULT_SINGLE ||
+        a->fault_series==LIE_MODELOPT_FAULT_LAST,e);
     if(s!=LIE_OK)return s;
     *out=compute;*ready=1;
     return LIE_OK;

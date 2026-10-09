@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+ModelOpt step ABI 5 (2026-10-09) adds `fault_series` for ordinary full-keep
+prompt chunks. `SINGLE` keeps the one-window completion contract. `FIRST` and
+`MIDDLE` return queue-only descriptors after their work is submitted on the
+same CUDA stream; `LAST` observes the complete series and permits output
+publication only when the sticky GPU fault OR is zero. Status descriptors are
+copied to DEVICE before the reusable staging event, and cannot be rewritten
+until that event reports ready. The flow retains the stream and drains queued
+work on checked close before the owner releases State, buffers or collector.
+Kept/stopped/callback/controlled prompts continue to use `SINGLE` and a
+per-chunk completion. CUDA build and original-weight qualification are pending.
+
 ModelOpt FP8 prompt source update (2026-10-09): face ABI 2 adds an explicit
 opt-in FP8 dispatch and borrowed E4M3 row/scale scratch. Scratch ABI 5 and
 resource ABI 3 account for those arrays only in prompt mode. Cold ABI 2

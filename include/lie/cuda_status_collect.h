@@ -30,6 +30,15 @@ typedef struct {
  * This is a separate diagnostic launch, not original model arithmetic. */
 lie_status lie_cuda_status_collect_validate(const lie_cuda_status_collect_args *,lie_error *);
 lie_status lie_cuda_status_collect_enqueue(const lie_cuda_status_collect_args *,lie_error *);
+/* A same-stream series can retain the OR across windows. Stage copies the
+ * pinned descriptors before the caller records its reusable staging event;
+ * finish reduces produced statuses and optionally reports once at the final
+ * completion. reset=1 starts a series; report=1 copies the aggregate to HOST.
+ * Neither function waits for CUDA execution. */
+lie_status lie_cuda_status_collect_stage_enqueue(const lie_cuda_status_collect_args *,
+    uint32_t reset,lie_error *);
+lie_status lie_cuda_status_collect_finish_enqueue(const lie_cuda_status_collect_args *,
+    uint32_t report,lie_error *);
 /* Reusable C17 resource owner. Its device arrays use the shared memory queue;
  * one pinned HOST allocation holds descriptors and the result word. Borrow
  * only on the creator/current device, once prior work has retired. Close
