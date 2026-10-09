@@ -17,14 +17,23 @@ ROOT = Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spa
 CAP = ROOT/'capsules/native-integrated-ecf60aaf-r1'
 BASE = ROOT/'capsules/801f56ba21ff5eba'
 PRIOR = ROOT/'evidence/mlx-current-correctness-67cbe72f-r1'
-INPUT = ROOT/'evidence/tensorfold-v061-c-entry-r3/inputs/context_8192_t0.tokens'
+PROMPTS = {
+    8192: ('evidence/tensorfold-v061-c-entry-r3/inputs/context_8192_t0.tokens',
+           '19aea64c0714ecc60ee86d77620a3b3ae679403ee93134c919890f119e0f5374'),
+    65536: ('evidence/tensorfold-v061-c-entry-r3/inputs/context_65536_t0.tokens',
+            '557ecc3f757d20c7bc82831d9f9fc65fcead63255faa41121b6acced75cb811b'),
+}
+REUSE_SOURCE = ROOT/'capsules/mlx-collective-c1-r1-source'
+REUSE_BUILD = ROOT/'build/mlx-collective-c1-r1'
+REUSE_OUT = ROOT/'evidence/mlx-collective-state-logits-8k-r1'
+REUSE_MANIFEST_SHA = '7ff4205a12291bf0011089cdb8403e4bb7fb7340337aeb16846b101d23ca1646'
+REUSE_BINARY_SHA = 'bbe16a2260d26b38af468e455f0afb1c11279c9630d3b4e62af611abcde57d14'
 MODEL = Path('/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534')
 CACHE = ROOT/'cache/tensorfold-v061-baseline-r1'
 LOCK = ROOT/'coordination/gpu.lock'
 OUT = None
 SOURCE = None
 BUILD = None
-INPUT_SHA = '19aea64c0714ecc60ee86d77620a3b3ae679403ee93134c919890f119e0f5374'
 OVERLAY = {'CMakeLists.txt','src/cuda_qwen_collective.c','tools/cuda-bench.c',
            'tools/cuda-bench-original.h','tools/cuda-bench-collective.h'}
 
@@ -109,21 +118,48 @@ def stage_source(payload):
             'overlay_sha256':payload['overlay_sha256']}
 
 
+def reuse_source(payload):
+    if not REUSE_SOURCE.is_dir() or not REUSE_BUILD.is_dir() or not REUSE_OUT.is_dir():
+        raise RuntimeError('Pinned C1 source/build/evidence is missing')
+    prior=json.loads((REUSE_OUT/'run.json').read_text())
+    if prior['exit_code']!=0 or prior['compiled_source']['manifest_sha256']!=REUSE_MANIFEST_SHA or \
+       prior['native_binary_sha256']!=REUSE_BINARY_SHA or prior['source_commit']!=payload['engine_source_commit']:
+        raise RuntimeError('Pinned C1 model build provenance differs')
+    manifest_file=REUSE_OUT/'compiled-source-manifest.json'
+    if digest(manifest_file)!=REUSE_MANIFEST_SHA or digest(REUSE_BUILD/'synapse-lie-bench')!=REUSE_BINARY_SHA:
+        raise RuntimeError('Pinned C1 source manifest or binary differs')
+    manifest=json.loads(manifest_file.read_text())
+    if len(manifest)!=1070 or set(payload['overlay_sha256'])!=OVERLAY:
+        raise RuntimeError('Pinned C1 compiled-source inventory differs')
+    for name,sha in manifest.items():
+        if digest(REUSE_SOURCE/name)!=sha:
+            raise RuntimeError('Pinned C1 source changed: '+name)
+    for name,sha in payload['overlay_sha256'].items():
+        if manifest[name]!=sha:
+            raise RuntimeError('Current local overlay differs from pinned C1 build: '+name)
+    (OUT/'compiled-source-manifest.json').write_bytes(manifest_file.read_bytes())
+    return {'files':len(manifest),'manifest_sha256':REUSE_MANIFEST_SHA,
+            'overlay_sha256':payload['overlay_sha256'],'reused_build_sha256':REUSE_BINARY_SHA}
+
+
 BUILD_SCRIPT = r'''
 from pathlib import Path
 import json,os,shlex,subprocess,sys
 root=Path(os.environ['LIE_CAPTURE_BUILD_ROOT'])
 build=Path(os.environ['LIE_CAPTURE_BUILD_TREE'])
 out=Path(os.environ['LIE_CAPTURE_BUILD_OUT'])
-commands=[['cmake','-S',str(root),'-B',str(build),'-DLIE_CORE_ONLY=ON',
+reuse=os.environ.get('LIE_CAPTURE_REUSE')=='1'
+commands=([['cmake','-S',str(root),'-B',str(build),'-DLIE_CORE_ONLY=ON',
            '-DLIE_TARGET_PLATFORM=dgx-spark','-DLIE_CUDA_KERNELS=ON',
            '-DCMAKE_CUDA_ARCHITECTURES=121','-DBUILD_TESTING=OFF','-DCMAKE_BUILD_TYPE=Release'],
-          ['cmake','--build',str(build),'--parallel','2','--target','synapse-lie-bench'],
-          ['cc','-O1','-g','-Wall','-Wextra','-Werror','-std=gnu17','-UNDEBUG',
+          ['cmake','--build',str(build),'--parallel','2','--target','synapse-lie-bench']] if not reuse else [])
+commands.append(['cc','-O1','-g','-Wall','-Wextra','-Werror','-std=gnu17','-UNDEBUG',
+           '-DLIE_CAPTURE_PROMPT='+os.environ['LIE_CAPTURE_PROMPT'],
            '-I'+str(root/'include'),'-I'+str(root/'src'),'-I/usr/local/cuda/include',
-           '-c',str(out/'observer.c'),'-o',str(out/'observer.o')]]
+           '-c',str(out/'observer.c'),'-o',str(out/'observer.o')])
 results=[]
-for stage,argv in zip(('configure','model-build','observer-compile'),commands):
+stages=('observer-compile',) if reuse else ('configure','model-build','observer-compile')
+for stage,argv in zip(stages,commands):
     code=subprocess.run(argv,cwd=build).returncode
     results.append({'stage':stage,'command':argv,'exit_code':code})
     (out/'build-commands.json').write_text(json.dumps(results,indent=2)+'\n')
@@ -167,9 +203,14 @@ def main():
     attempt = payload.get('attempt')
     if not isinstance(attempt,str) or not re.fullmatch(r'r[1-9][0-9]*',attempt):
         raise RuntimeError('Invalid diagnostic attempt')
-    OUT = ROOT/'evidence'/('mlx-collective-state-logits-8k-'+attempt)
-    SOURCE = ROOT/'capsules'/('mlx-collective-c1-'+attempt+'-source')
-    BUILD = ROOT/'build'/('mlx-collective-c1-'+attempt)
+    prompt = payload.get('prompt_tokens')
+    if type(prompt)!=int or prompt not in PROMPTS:
+        raise RuntimeError('Prompt is outside pinned diagnostic inputs')
+    input_path,input_sha=PROMPTS[prompt]
+    reuse=prompt!=8192
+    OUT = ROOT/'evidence'/('mlx-collective-state-logits-'+str(prompt//1024)+'k-'+attempt)
+    SOURCE = REUSE_SOURCE if reuse else ROOT/'capsules'/('mlx-collective-c1-'+attempt+'-source')
+    BUILD = REUSE_BUILD if reuse else ROOT/'build'/('mlx-collective-c1-'+attempt)
     if hashlib.sha256(payload['observer_c'].encode()).hexdigest() != payload['observer_sha256'] or \
        hashlib.sha256(payload['original_capture_py'].encode()).hexdigest() != payload['original_capture_sha256']:
         raise RuntimeError('Diagnostic payload hash differs from reviewed source')
@@ -177,7 +218,7 @@ def main():
     r = module('current_mlx_container', CAP/'tools/spark-container.py')
     record = {'schema':'synapse-lie.collective-state-logits-diagnostic.v1',
               'started_ns':time.time_ns(), 'supervisor':o.identity(os.getpid()),
-              'scope':'Physical 8192, output 256, patched upstream streams=5/depth=0 MultiDecoder versus LIE collective five slots, SSD PLE, KV8, chunk2048; raw State/logit/pending equality only, timings unusable',
+              'scope':f'Physical {prompt}, output 256, patched upstream streams=5/depth=0 MultiDecoder versus LIE collective five slots, SSD PLE, KV8, chunk2048; raw State/logit/pending equality only, timings unusable',
               'exit_code':125, 'arms':[], 'errors':[], 'observer_sha256':payload['observer_sha256'],
               'original_capture_sha256':payload['original_capture_sha256'],
               'source_commit':payload['source_commit']}
@@ -196,7 +237,8 @@ def main():
             raise RuntimeError('Diagnostic evidence directory already exists')
         OUT.mkdir()
         admitted = True
-        if digest(INPUT) != INPUT_SHA or len(INPUT.read_text().split()) != 8192:
+        input_file=ROOT/input_path
+        if digest(input_file) != input_sha or len(input_file.read_text().split()) != prompt:
             raise RuntimeError('Physical prompt identity differs')
         client = PRIOR/'client-root'
         if digest(client/'adapters/tensorfold/profile-v061.json') != '1180484a91b49a50c711f13041fe7e95142a483f70f013d0871c237a4659705e' or \
@@ -211,16 +253,16 @@ def main():
             raise RuntimeError('GPU compute client already active')
         stats=model_stats()
         save('model-stat-before.json',stats)
-        record['compiled_source']=stage_source(payload)
+        record['compiled_source']=reuse_source(payload) if reuse else stage_source(payload)
         (OUT/'observer.c').write_text(payload['observer_c'])
         (OUT/'capture-original.py').write_text(payload['original_capture_py'])
-        (OUT/'prompt.tokens').write_bytes(INPUT.read_bytes())
+        (OUT/'prompt.tokens').write_bytes(input_file.read_bytes())
         for kind in ('native','original'):(OUT/(kind+'-activations')).mkdir()
-        record.update(prompt_sha256=INPUT_SHA,physical_prompt_tokens=8192,output_tokens=256)
+        record.update(prompt_sha256=input_sha,physical_prompt_tokens=prompt,output_tokens=256)
         save('run.json',record)
         mounts=[(str(path),str(path),False) for path in
                 (CAP,BASE,SOURCE,client,MODEL.parents[1])]
-        mounts.extend([(str(BUILD),str(BUILD),True),(str(OUT),str(OUT),True),
+        mounts.extend([(str(BUILD),str(BUILD),not reuse),(str(OUT),str(OUT),True),
                        (str(CACHE),str(CACHE),True)])
         env={'LC_ALL':'C','PYTHONDONTWRITEBYTECODE':'1','HF_HUB_OFFLINE':'1',
              'TRANSFORMERS_OFFLINE':'1','TOKENIZERS_PARALLELISM':'false',
@@ -246,7 +288,8 @@ def main():
 
         arm('observer-build',['python3','-B','-c',BUILD_SCRIPT],False,4096,3600,
             {'CUDA_VISIBLE_DEVICES':'-1','LIE_CAPTURE_BUILD_ROOT':str(SOURCE),
-             'LIE_CAPTURE_BUILD_TREE':str(BUILD),'LIE_CAPTURE_BUILD_OUT':str(OUT)})
+             'LIE_CAPTURE_BUILD_TREE':str(BUILD),'LIE_CAPTURE_BUILD_OUT':str(OUT),
+             'LIE_CAPTURE_PROMPT':str(prompt),'LIE_CAPTURE_REUSE':'1' if reuse else '0'})
         observed=OUT/'observed-bench'
         record['native_binary_sha256']=digest(BUILD/'synapse-lie-bench')
         record['observed_binary_sha256']=digest(observed)
@@ -263,7 +306,7 @@ def main():
             {'LIE_STATE_LOGITS_CAPTURE_DIR':str(OUT/'native-activations')})
         original=['python3','-B',str(OUT/'capture-original.py'),'--adapter-root',str(client),
                   '--source-root',str(BASE),'--model',str(MODEL),'--output',str(OUT),
-                  '--prompt-tokens','8192','--output-tokens','256','--prefill-rows','2048',
+                  '--prompt-tokens',str(prompt),'--output-tokens','256','--prefill-rows','2048',
                   '--temperature','1','--top-k','20','--top-p','.95','--seed','1234']
         arm('original',original,True,112640,2400)
 
