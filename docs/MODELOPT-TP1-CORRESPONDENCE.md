@@ -16,7 +16,9 @@ different patched checkpoint requested for this ledger; its exact `MODEL_ID`
 or directory is still needed to bind the selected branches. A read-only
 top-level inventory of `.158`'s standard Hugging Face hub cache on 2026-10-09
 found only the Vontra MLX Qwen Flash Next directory; it did not inspect other
-model paths or payloads. The native CUDA
+model paths or payloads. A bounded name search found no other matching model
+directory, and the recipe's expected `.env` file is absent; neither observation
+identifies every possible mount or checkpoint path. The native CUDA
 launch wrappers use host-thread-local attribute flags because LIE can call
 them from concurrent C workers; this changes no numerical device body.
 
