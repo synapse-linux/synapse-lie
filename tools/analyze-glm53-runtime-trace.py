@@ -53,6 +53,10 @@ def category(name):
         return 'DSA scalar scores'
     if name.startswith('index_scores_prefill('):
         return 'DSA prefill scores'
+    if name.startswith('index_pack_query_halves('):
+        return 'DSA index F32 query packing'
+    if name.startswith('index_scores_wmma16('):
+        return 'DSA index WMMA scores'
     if name.startswith(('latent_attention(', 'latent_attention_pairs(')):
         return 'DSA attention'
     if 'glm53_qwen_routed::RoutedF16GEMMKernel<' in name:
@@ -165,6 +169,21 @@ def verify_decode_selection(stages, selector, tokens):
     assert calls('DSA ' + selector + ' selection') == 11 * tokens
     other = 'parallel' if selector == 'serial' else 'serial'
     assert calls('DSA ' + other + ' selection') == 0
+
+
+def verify_index_wmma(phases, prefill_chunks):
+    """Require every sparse layer to use the new score and pack path only."""
+    assert prefill_chunks >= 2
+    calls = lambda phase, name: sum(s['calls'] for s in phases[phase]['stages']
+                                    if s['name'] == name)
+    expected = 11 * (prefill_chunks - 1)
+    assert calls('prefill', 'DSA index F32 query packing') == expected
+    assert calls('prefill', 'DSA index WMMA scores') == expected
+    assert calls('prefill', 'DSA prefill scores') == 0
+    for name in ('DSA index F32 query packing', 'DSA index WMMA scores'):
+        assert calls('decode', name) == 0
+    return {'query_pack_calls': expected, 'matrix_score_calls': expected,
+            'scalar_prefill_score_calls': 0}
 
 
 def verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill='mmq',
@@ -312,7 +331,7 @@ def verify_chunk_kda(phases, chunks):
 def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='serial',
             expert_prefill='mmq', dense_prefill='mmq', attention_prefill='latent',
             prompt_tokens=2048, hc_decode=False, kda_chunk=False, bf16_matrix=False,
-            router_matrix=False):
+            router_matrix=False, index_wmma=False):
     def csv_rows(suffix):
         with (directory / (trace_prefix + '_' + suffix + '.csv')).open(newline='') as source:
             return list(csv.DictReader(source))
@@ -351,6 +370,7 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
         assert observed[row['Name']] == [int(row['Calls']), int(row['TotalDurationNs'])]
     phases = {key: summarize(by_phase[key]) for key in ['setup', 'prefill', 'decode']}
     chunk_kda_invocations = verify_chunk_kda(phases, chunks) if kda_chunk else None
+    index_wmma_invocations = verify_index_wmma(phases, chunks) if index_wmma else None
     projections = verify_projection_inventory(phases, expert_prefill, tokens, dense_prefill,
                                                attention_prefill, chunks, hc_decode, bf16_matrix, router_matrix)
     chunk_stats = []
@@ -385,12 +405,13 @@ def analyze(directory, control, trace_prefix='glm53-trace', decode_selector='ser
         assert digest(directory / name) == value
     return {'schema': 'synapse-lie.glm53-runtime-attribution.v1', 'host': '192.168.5.155',
             'performance_qualification': False,
-            'numerical_code_changed': expert_prefill == 'compact' or dense_prefill == 'wmma',
+            'numerical_code_changed': expert_prefill == 'compact' or dense_prefill == 'wmma' or index_wmma,
             'decode_selector': decode_selector, 'expert_prefill': expert_prefill,
             'dense_prefill': dense_prefill,
             'attention_prefill': attention_prefill,
             'hc_decode': hc_decode,
             'kda_chunk': kda_chunk, 'chunk_kda_invocations': chunk_kda_invocations,
+            'index_wmma': index_wmma, 'index_wmma_invocations': index_wmma_invocations,
             'bf16_matrix': bf16_matrix,
             'router_matrix': router_matrix,
             'matched_contract': contract,
@@ -425,11 +446,12 @@ def main():
     parser.add_argument('--kda-chunk', action='store_true')
     parser.add_argument('--bf16-matrix', action='store_true')
     parser.add_argument('--router-matrix', action='store_true')
+    parser.add_argument('--index-wmma', action='store_true')
     args = parser.parse_args()
     result = analyze(args.directory, args.control, args.trace_prefix, args.decode_selector,
                      args.expert_prefill, args.dense_prefill, args.attention_prefill,
                      args.prompt_tokens, args.hc_decode, args.kda_chunk, args.bf16_matrix,
-                     args.router_matrix)
+                     args.router_matrix, args.index_wmma)
     with args.output.open('x') as out:
         json.dump(result, out, indent=2, allow_nan=False)
         out.write('\n')

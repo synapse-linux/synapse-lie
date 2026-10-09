@@ -5,6 +5,9 @@
  * visibility to position+t+1, even though the suffix has already been stored. */
 #include "dsa_attention_batch.hip.inc"
 #include "index_scores_prefill.hip.inc"
+#if LIE_GLM53_INDEX_WMMA
+#include "index_scores_wmma.hip.inc"
+#endif
 extern "C" lie_status lie_glm53_gpu_latent_prefill(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *query,
     const lie_glm53_gpu_buffer *latent,const lie_glm53_gpu_buffer *selected,
@@ -148,6 +151,22 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
     }
 #endif
     if(position+tokens>2048) {
+#if LIE_GLM53_INDEX_WMMA
+        if(sparse) {
+            const size_t query_count=(size_t)tokens*4096;
+            if(sp.workspace_bytes<query_count*4)
+                return fail(e,LIE_RESOURCE_LIMIT,"Flash index query workspace is too small");
+            hipLaunchKernelGGL(index_pack_query_halves,dim3((query_count+255)/256),
+                dim3(256),0,g->stream,b[GB_INDEX_Q]->data,
+                reinterpret_cast<__half *>(b[GB_EXPERT]->data),query_count);
+            s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+            hipLaunchKernelGGL(index_scores_wmma16,
+                dim3(((position+tokens)/4+15)/16,(tokens+15)/16),dim3(32),0,g->stream,
+                b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
+                reinterpret_cast<const __half *>(b[GB_EXPERT]->data),
+                b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows,tokens);
+        } else
+#endif
         hipLaunchKernelGGL(index_scores_prefill,dim3((position+tokens)/4,tokens),dim3(256),0,g->stream,
             b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
             b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows);

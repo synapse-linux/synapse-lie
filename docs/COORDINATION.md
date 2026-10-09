@@ -5313,3 +5313,17 @@ verify supervisor2528343/start484977464 and child2528350/start484977469/group
 retired, KFDempty, original lease52/110474256 free, artifact hashes and unchanged
 six-field USB model identity. No pass, reset, suppression or .157 admission is
 inferred. Peers receive exact closure and GLM current all-host non-use.
+
+At 2026-10-09 UTC, the GLM owner admitted four new-only .155 DSA WMMA
+diagnostics under the existing boot epoch and original lease52/110474256:
+`glm53-index-wmma-paired-155-r1`, `glm53-index-wmma-model16k-155-r1`,
+`glm53-index-wmma-paired-155-r2` and `glm53-index-wmma-paired-155-r3`.
+Each frozen plan verified empty KFD, exact executable/source hashes, the
+current released registry and CPU<=98C before launch. The model scope also
+verified the unchanged six-field original GGUF stat identity. All children
+and runners exit0, releases collect/hash artifacts, and independent strong
+closures verify retired supervisors/children/groups, empty KFD and the free
+original lease. Model scoring accelerates but top-k/output differs, so the
+candidate remains default OFF. Peer start/final notifications were attempted;
+the MCP transport failed, so delivery is not claimed. No .157 access or
+foreign process/service/dependency/tuning action followed.

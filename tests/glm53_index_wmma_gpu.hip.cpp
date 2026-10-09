@@ -1,0 +1,123 @@
+/* SPDX-License-Identifier: MIT */
+/* Direct old/new original-format DSA index-score comparison. Synthetic inputs
+ * reveal score error, sampled top-k changes and kernel+packing time; they do
+ * not qualify original model quality or whole-request performance. */
+#include <hip/hip_runtime.h>
+#include <hip/hip_fp16.h>
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <numeric>
+#include <vector>
+#include "../src/models/glm53/index_scores_prefill.hip.inc"
+#include "../src/models/glm53/index_scores_wmma.hip.inc"
+
+static void check(hipError_t err,const char *where) {
+    if(err==hipSuccess)return;
+    std::fprintf(stderr,"%s: %s\n",where,hipGetErrorString(err));std::exit(2);
+}
+template<class T> static T *device(const std::vector<T> &host) {
+    T *p=nullptr;check(hipMalloc(&p,host.size()*sizeof(T)),"allocate");
+    check(hipMemcpy(p,host.data(),host.size()*sizeof(T),hipMemcpyHostToDevice),"upload");
+    return p;
+}
+static void run(unsigned position,unsigned tokens) {
+    const unsigned pools=(position+tokens)/4,stride=pools;
+    const size_t count=(size_t)tokens*stride,qcount=(size_t)tokens*4096;
+    std::vector<__half> keys((size_t)pools*128);
+    std::vector<float> query(qcount),weights((size_t)tokens*32);
+    std::vector<float> old(count,0),candidate(count,0);
+    for(size_t i=0;i<keys.size();++i)
+        keys[i]=__float2half_rn(float(int((i*43+i/128)%509)-254)*0.002f);
+    for(size_t i=0;i<query.size();++i)
+        query[i]=float(int((i*37+i/128)%1021)-510)*0.0013f;
+    for(size_t i=0;i<weights.size();++i)
+        weights[i]=float(int((i*17+i/32)%211)-105)*0.004f;
+    __half *dk=device(keys),*packed=nullptr;
+    float *dq=device(query),*dw=device(weights),*da=device(old),*db=device(candidate);
+    check(hipMalloc(&packed,qcount*2*sizeof(__half)),"allocate packed query");
+    hipEvent_t start,stop;check(hipEventCreate(&start),"start event");
+    check(hipEventCreate(&stop),"stop event");
+    auto old_launch=[&]() {
+        hipLaunchKernelGGL(index_scores_prefill,dim3(pools,tokens),dim3(256),0,0,
+            da,dk,dq,dw,position,stride);
+    };
+    auto new_launch=[&]() {
+        hipLaunchKernelGGL(index_pack_query_halves,dim3((qcount+255)/256),dim3(256),
+            0,0,dq,packed,qcount);
+        hipLaunchKernelGGL(index_scores_wmma16,
+            dim3((pools+15)/16,(tokens+15)/16),dim3(32),0,0,
+            db,dk,packed,dw,position,stride,tokens);
+    };
+    old_launch();new_launch();check(hipDeviceSynchronize(),"warmup");
+    float old_ms[3],new_ms[3];
+    for(unsigned rep=0;rep<3;++rep) {
+        check(hipEventRecord(start),"old start");old_launch();
+        check(hipEventRecord(stop),"old stop");check(hipEventSynchronize(stop),"old wait");
+        check(hipEventElapsedTime(&old_ms[rep],start,stop),"old time");
+        check(hipEventRecord(start),"new start");new_launch();
+        check(hipEventRecord(stop),"new stop");check(hipEventSynchronize(stop),"new wait");
+        check(hipEventElapsedTime(&new_ms[rep],start,stop),"new time");
+    }
+    check(hipMemcpy(old.data(),da,count*4,hipMemcpyDeviceToHost),"old download");
+    check(hipMemcpy(candidate.data(),db,count*4,hipMemcpyDeviceToHost),"new download");
+    size_t unequal=0,nonfinite=0,live=0;double max_abs=0,max_rel=0;
+    for(unsigned t=0;t<tokens;++t) {
+        unsigned n=(position+t+1)/4;
+        if(position+t+1<=2048)continue;
+        for(unsigned row=0;row<n;++row) {
+            size_t at=(size_t)t*stride+row;
+            float x=old[at],y=candidate[at];
+            ++live;unequal+=std::memcmp(&x,&y,4)!=0;
+            nonfinite+=!std::isfinite(x)||!std::isfinite(y);
+            double delta=std::fabs(double(x)-y);
+            max_abs=std::max(max_abs,delta);
+            max_rel=std::max(max_rel,delta/std::max(1.0e-5,std::fabs(double(x))));
+        }
+    }
+    unsigned sampled=0,topk_changed_rows=0,topk_set_changed_rows=0;
+    size_t topk_differences=0,topk_set_differences=0;
+    for(unsigned t=0;t<tokens;++t) {
+        if(position+t+1<=2048)continue;
+        unsigned n=(position+t+1)/4;
+        std::vector<unsigned> a(n),b(n);
+        std::iota(a.begin(),a.end(),0);std::iota(b.begin(),b.end(),0);
+        auto greater=[&](unsigned x,unsigned y,const std::vector<float>& scores) {
+            float vx=scores[(size_t)t*stride+x],vy=scores[(size_t)t*stride+y];
+            return vx>vy || (vx==vy && x<y);
+        };
+        std::sort(a.begin(),a.end(),[&](unsigned x,unsigned y){return greater(x,y,old);});
+        std::sort(b.begin(),b.end(),[&](unsigned x,unsigned y){return greater(x,y,candidate);});
+        unsigned changed=0;
+        for(unsigned i=0;i<std::min(512u,n);++i)changed+=a[i]!=b[i];
+        topk_differences+=changed;
+        topk_changed_rows+=changed!=0;
+        a.resize(std::min(512u,n));b.resize(std::min(512u,n));
+        std::sort(a.begin(),a.end());std::sort(b.begin(),b.end());
+        unsigned set_changed=0;
+        for(size_t i=0;i<a.size();++i)set_changed+=a[i]!=b[i];
+        topk_set_differences+=set_changed;
+        topk_set_changed_rows+=set_changed!=0;
+        ++sampled;
+    }
+    std::sort(old_ms,old_ms+3);std::sort(new_ms,new_ms+3);
+    std::printf("{\"position\":%u,\"tokens\":%u,\"pools\":%u,"
+        "\"live_scores\":%zu,\"unequal_f32\":%zu,\"nonfinite\":%zu,"
+        "\"max_abs\":%.9g,\"max_rel\":%.9g,\"checked_topk_rows\":%u,"
+        "\"topk_changed_rows\":%u,\"topk_order_differences\":%zu,"
+        "\"topk_set_changed_rows\":%u,\"topk_set_differences\":%zu,"
+        "\"old_ms_median\":%.9g,"
+        "\"wmma_with_pack_ms_median\":%.9g,\"original_weights\":false}\n",
+        position,tokens,pools,live,unequal,nonfinite,max_abs,max_rel,
+        sampled,topk_changed_rows,topk_differences,
+        topk_set_changed_rows,topk_set_differences,old_ms[1],new_ms[1]);
+    if(nonfinite)std::exit(1);
+    check(hipEventDestroy(start),"destroy start");check(hipEventDestroy(stop),"destroy stop");
+    check(hipFree(dk),"free keys");check(hipFree(dq),"free query");
+    check(hipFree(dw),"free weights");check(hipFree(da),"free old");
+    check(hipFree(db),"free new");check(hipFree(packed),"free pack");
+}
+int main() {run(2044,9);run(14336,2048);return 0;}

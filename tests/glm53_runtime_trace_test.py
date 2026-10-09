@@ -23,6 +23,25 @@ def row(start, end, grid=256):
 
 
 class TraceIntervals(unittest.TestCase):
+    def test_index_wmma_requires_new_prefill_path_only(self):
+        names = {'DSA index F32 query packing': 77,
+                 'DSA index WMMA scores': 77,
+                 'DSA prefill scores': 0}
+        phases = {'prefill': {'stages': [dict(name=k, calls=v) for k, v in names.items()]},
+                  'decode': {'stages': []}}
+        self.assertEqual(MODULE.category('index_scores_wmma16(...)'),
+                         'DSA index WMMA scores')
+        self.assertEqual(MODULE.category('index_pack_query_halves(...)'),
+                         'DSA index F32 query packing')
+        self.assertEqual(MODULE.verify_index_wmma(phases, 8)['matrix_score_calls'], 77)
+        phases['prefill']['stages'][1]['calls'] -= 1
+        with self.assertRaises(AssertionError):
+            MODULE.verify_index_wmma(phases, 8)
+        phases['prefill']['stages'][1]['calls'] += 1
+        phases['decode']['stages'].append({'name': 'DSA index WMMA scores', 'calls': 1})
+        with self.assertRaises(AssertionError):
+            MODULE.verify_index_wmma(phases, 8)
+
     def test_chunk_kda_requires_complete_prefill_only_sequence(self):
         names = ['prepare', 'gate_prefix', 'intra', 'kda_inter_off_kernel',
                  'inverse', 'transpose_state', 'kda_fused_h_o', 'finish', 'save_history']

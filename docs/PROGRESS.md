@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash matrix DSA index-score transfer —2026-10-09 UTC.
+The pinned Kyojin query/key GEMM design is adapted to original antirez Q2 as
+an opt-in, default-OFF 16×16 WMMA scorer with F32 query high/low F16 terms,
+original F16 key and F32 head weights/scores. On .155, 2048-query synthetic
+score+pack falls102.470→7.304ms; full top-k order changes on4 queries and
+membership on1. One original16K/TG128 model trace cuts77 score calls
+4.928–5.070→0.317s plus0.035s packing, but PP240.980t/s remains within
+the238.569–255.230 controls and generated IDs first differ at index50.
+Quality and whole-model speed are not qualified. The source is retained for
+exact near-tie refinement, while active benchmark binary is restored to the
+parent. All GPU scopes strongly close on.155; host ASan/UBSan/LSan3/3 passes
+after the retained sandbox ptrace failure. Reactive/.157/DS4 untouched.
+[Complete source and measurements](GLM53-INDEX-WMMA.md).
+
 Flash Kyojin DSA query-tile transfer —2026-10-09 UTC.
 Four query rows per CTA reuse one F16 pooled key while retaining original F32
 query/weight/score arithmetic. The .155 same-input component gives exact F32

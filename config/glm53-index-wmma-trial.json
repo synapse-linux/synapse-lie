@@ -1,0 +1,81 @@
+{
+  "schema": "synapse-lie.glm53-index-wmma-trial.v1",
+  "source_pin": {
+    "kyojin": "9b43d671640f227277dad68002679f9857aba336",
+    "algorithm": "GEMM-shaped DSA index score with per-head ReLU epilogue",
+    "code_copied": false
+  },
+  "original_weight_format": "antirez GLM5.3-Flash Q2 GGUF",
+  "default_enabled": false,
+  "phase": "sparse PREFILL only",
+  "reactive_changed": false,
+  "gpu_host": "192.168.5.155",
+  "performance_qualification": false,
+  "plans": [
+    "config/glm53-index-wmma-paired-155-r1-plan.json",
+    "config/glm53-index-wmma-paired-155-r2-plan.json",
+    "config/glm53-index-wmma-paired-155-r3-plan.json",
+    "config/glm53-index-wmma-model16k-155-r1-plan.json"
+  ],
+  "paired_synthetic": {
+    "position": 14336,
+    "tokens": 2048,
+    "pools": 4096,
+    "live_scores": 7863808,
+    "unequal_f32": 7498700,
+    "nonfinite": 0,
+    "max_abs": 2.98023224e-08,
+    "max_rel": 0.00146590082,
+    "checked_topk_rows": 2048,
+    "topk_changed_rows": 4,
+    "topk_order_differences": 51,
+    "topk_set_changed_rows": 1,
+    "topk_set_differences": 240,
+    "old_ms_median": 102.470253,
+    "wmma_with_pack_ms_median": 7.30358887,
+    "original_weights": false
+  },
+  "original_model": {
+    "run_id": "glm53-index-wmma-model16k-155-r1",
+    "prompt_tokens": 16384,
+    "output_tokens": 128,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "prefill_tps": 240.98004971015388,
+    "prefill_seconds": 67.989030709,
+    "decode_tps": 8.658591515805357,
+    "decode_seconds": 14.783004807,
+    "first_output_difference_zero_based": 50,
+    "unchanged_output_ids": false,
+    "index_wmma_score_seconds": 0.317338817,
+    "index_query_pack_seconds": 0.035052617,
+    "query_pack_and_score_calls": 77,
+    "whole_model_gain_established": false,
+    "independent_quality_qualified": false
+  },
+  "saved_controls": [
+    {
+      "run_id": "glm53-qk-vector-model16k-155-r1",
+      "prefill_tps": 255.22980271510318,
+      "prefill_seconds": 64.19313037,
+      "decode_tps": 7.227724437874121,
+      "index_score_seconds": 4.927954369
+    },
+    {
+      "run_id": "glm53-qk-vector-model16k-155-r2",
+      "prefill_tps": 238.56896061831978,
+      "prefill_seconds": 68.676159537,
+      "decode_tps": 4.3122504538415605,
+      "index_score_seconds": 5.069808782
+    }
+  ],
+  "model_evidence_sha256": "2aa843e0df58dc710de9e87b3ea0cf87c5c1e56ccae2b550dba0534db1b985bf",
+  "model_strong_closure_sha256": "3de2c2c537a3db0a0211e4ef842130bff2c024374b6ce3f003e052c27588a363",
+  "decision": "retain source as default-OFF opt-in numerical experiment; active benchmark binary restored to saved parent",
+  "limits": [
+    "one instrumented original-weight model run on .155",
+    "synthetic all-query top-k set changed for one query and order for four queries",
+    "generated IDs differ at zero-based output index 50",
+    "complete prefill is within saved parent variation; no .157 canonical rate",
+    "nonfinite/extreme F32 query range not qualified"
+  ]
+}

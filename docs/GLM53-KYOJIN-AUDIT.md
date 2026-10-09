@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The matrix-shaped DSA indexer transfer is now connected as a default-OFF
+experiment using LIE's original Q2 model and F32 score contract. At the
+original16K shape it cuts isolated score+pack time about14×, and the model
+trace confirms77 sparse-layer dispatches. Complete prefill remains inside the
+saved control interval, while one synthetic query changes top-k membership
+and original-model output first diverges at generated index50. Exact
+near-boundary rescoring is the next numerical requirement; the faster kernel
+is not promoted. [Source and measured limits](GLM53-INDEX-WMMA.md).
+
 The first query-row tile transfer is now measured against LIE's current
 indexer. Four queries share a key without changing F32 score arithmetic, and
 both test shapes match bit for bit; the original16K-shaped kernel is 8.62%

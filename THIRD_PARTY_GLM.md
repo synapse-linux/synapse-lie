@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The default-OFF DSA WMMA scorer follows the matrix-tile design of pinned
+Kyojin `dsa_triton.py`, with first-party HIP arithmetic for original antirez
+F32 queries and weights. No Kyojin numerical source is copied.
+[Port, measurements and limits](docs/GLM53-INDEX-WMMA.md).
+
 The Kyojin DSA indexer was reviewed at the recorded source pin. LIE's
 first-party four-query adaptation copied no upstream code and was rejected
 after a slower exact-score .155 component result.

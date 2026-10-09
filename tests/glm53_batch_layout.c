@@ -33,6 +33,9 @@ int main(void) {
                 CHECK(lie_glm53_latent_prefill_plan_make(contexts[c]-tokens[t],
                     tokens[t],contexts[c],&sparse,&e)==LIE_OK);
                 CHECK(sparse.workspace_bytes<=p.bytes[GB_EXPERT]);
+                /* Index WMMA stages two F16 query planes here before sparse
+                 * attention reuses the same scratch allocation. */
+                CHECK(sparse.workspace_bytes>=(size_t)tokens[t]*4096*4);
                 CHECK(sparse.slice_tokens<=64 && sparse.score_stride==2112);
                 CHECK(sparse.workspace_bytes<=38830080u);
                 CHECK(sparse.score_offset==(size_t)sparse.slice_tokens*64*512*2);
