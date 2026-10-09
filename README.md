@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-GLM's saved-binary lossless 16K rate comparison has not run on .157; its
-[r2 plan](config/glm53-lossless-rate-157-r2-plan.json) was superseded when
-Q2's r4 window was admitted. The next plan awaits Q2 strong closure. The
+GLM's saved-binary lossless 16K rate comparison has not run on .157. Its
+[r3 plan](config/glm53-lossless-rate-157-r3-plan.json) follows Q2 r4's
+verified strong closure and reuses the same three canonical physical-ID
+commands and five saved artifacts; fresh peer declarations and admission
+checks remain pending. The
 earlier eight-command gate was
 superseded after its F16 Q2 arm diverged in the .155 original-model check.
 An independent [four-row F32 prefill scorer](docs/GLM53-INDEX-ROW4.md) is

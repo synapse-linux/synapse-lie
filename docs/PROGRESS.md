@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM lossless rate r3 prepared after Q2 closure — 2026-10-09 UTC
+
+The Q2 r4 strong-closure and five-FD release hashes match remote read-only
+files. The `.157` registry ends in Q2's release on the same boot and KFD is
+empty. A new local GLM rate plan keeps the same three 16K physical-ID C1
+commands and five saved artifact hashes as r2; only its predecessor and
+remote stage change. The new stage does not yet exist, and no GLM GPU
+admission or rate is claimed. Fresh peer declarations and full five-lease
+admission are next. [Frozen plan](../config/glm53-lossless-rate-157-r3-plan.json),
+[static review](../evidence/glm53-lossless-rate-157-r3-static-review.json).
+
 ## GLM row4 direct component gate prepared — 2026-10-09 UTC
 
 The existing GLM CMake tree now builds a GPU-only direct scorer fixture for

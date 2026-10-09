@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+After Q2 r4's verified strong closure, GLM froze a fresh
+[lossless-only r3 rate plan](../config/glm53-lossless-rate-157-r3-plan.json).
+It reuses all five local SHA-pinned artifacts and the same three canonical
+physical-ID 16K C1 commands as r2; only the predecessor, run ID, registry
+anchor and remote stage path change. The new remote stage is absent and no
+GLM GPU job, FD, lease, waiter or reservation exists. Fresh exact NON USE
+declarations from Q2/main, Qwen3.6 and Strix Point are needed before stage,
+followed by same-boot registry, KFD, original five leases and model-stat
+checks at admission. DGX Spark remains excluded from new `.157` requests.
+[Static/read-only evidence](../evidence/glm53-lossless-rate-157-r3-static-review.json).
+
 The Q2/main owner subsequently froze
 `halo-optimized-core19-q2-full-20261009-r4` plan SHA256
 `02820b51e3048c2fabfb4d756c9c87fb5882d7b5fa8ea9ff5dd5c068187c63e5`.
