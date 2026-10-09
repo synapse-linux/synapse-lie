@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The shared ModelOpt expert's original Triton `_fp4mm` arithmetic has a CUDA
+source translation and a C17 GPU-loan ABI, including the ordered split-K
+reduction and intermediate BF16 SiLU round. The ModelOpt forward still needs
+composition and the target has not been CUDA-built or numerically qualified.
+[Scope](docs/ALGORITHM-PARITY.md#shared-fp4-triton-arithmetic-translated-to-cuda--2026-10-09).
+
 The pinned TensorFold grouped NVFP4 expert CUDA numerical body is now present
 behind a checked C ABI. Its prefill route uses the original tile of 16. The
 model forward has not yet called this GPU target, and CUDA/numerical parity

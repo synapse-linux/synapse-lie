@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The additive `lie_cuda_nvfp4_shared_*` C ABI describes the original
+shared-expert FP4 matrix operands as borrowed GPU spans. `packed=1` uses FP4
+code bytes, E4M3 block scales and F32 row factors; `packed=0` uses BF16
+pattern tiles and F32 block scales. Split-K partials are explicitly supplied
+when the source shape policy selects more than one slice. The separate
+`shared_act` entry takes contiguous BF16 gate/up and writes contiguous BF16
+activation, retaining the original intermediate SiLU rounding. Both enqueue
+on a creator-owned stream and require retention until completion.
+[Scope](ALGORITHM-PARITY.md#shared-fp4-triton-arithmetic-translated-to-cuda--2026-10-09).
+
 The additive `lie_cuda_nvfp4_expert_*` ABI borrows the existing GPU grouped
 route plan, BF16 activations, packed NVFP4 expert weights, F32 expert scales
 and BF16/F32 output on the plan's stream. Its prepared launch descriptor is

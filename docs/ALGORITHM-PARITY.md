@@ -23,7 +23,27 @@ The shared expert follows a different original path:
 The CUDA `qmmf` and `prompt` ports serve `cuda/nvfp4/linear.py` and are not a
 drop-in algorithmic replacement for this shared-expert path. That Triton
 kernel and the outer ModelOpt dispatch still need conversion before 1:1
-source closure can be claimed.
+source closure can be claimed. The added CUDA shared-FP4 block below now
+narrows that gap, but does not complete the forward.
+
+## Shared FP4 Triton arithmetic translated to CUDA — 2026-10-09
+
+The original `nvfp4.py::_fp4mm` consumes `[N/64,K/64,32,64]` packed
+FP4 codes or `[N/64,K/64,64,64]` BF16 patterns. A CUDA translation now
+preserves its BF16 dot over each 16-input block, FP32 block scale application,
+shape-only split-K (including the three `SHAPES16` overrides), ordered F32
+slice reduction and final BF16/F32 output. It also provides the shared
+gate/up activation's intermediate BF16 SiLU rounding before multiplication.
+The C17 contract describes GPU-resident loans and selects the original row
+bucket, GPI, warp count and stage count. All matrix arithmetic remains on the
+GPU. The translation uses CUDA shared-memory barriers rather than Triton's
+asynchronous staging; this is a scheduling/performance difference, and the
+numeric MMA/rounding correspondence requires a CUDA build and output check.
+
+This target is not yet wired into the ModelOpt MoE/outer forward. The
+creator-owned shared slot copies, router/select/combine orchestration and
+ModelOpt model dispatch remain open. Local strict C17 syntax passes; there
+is no CUDA compiler on this machine and no GPU test was run.
 
 **Current source status:** the engine is not wholly 1:1. The
 [remaining implementation gaps](#current-remaining-implementation-gaps--2026-10-08)

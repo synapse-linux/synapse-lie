@@ -1,0 +1,82 @@
+/* SPDX-License-Identifier: MIT */
+/* Shape policy follows pinned TensorFold qwen4_exp/cuda/nvfp4.py::matmul. */
+#include "lie/cuda_nvfp4_shared.h"
+#include <stdint.h>
+#include <stdio.h>
+static lie_status fail(lie_error *e,lie_status s,const char *message) {
+    if(e)snprintf(e->message,sizeof(e->message),"%s",message);
+    return s;
+}
+static int span(lie_cuda_span s,uint64_t n,uint32_t align) {
+    uintptr_t p=(uintptr_t)s.data;
+    return p && !(p%align) && n<=s.bytes && n<=SIZE_MAX && n<=UINTPTR_MAX-p;
+}
+static int overlap(lie_cuda_span a,uint64_t an,lie_cuda_span b,uint64_t bn) {
+    uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
+    return x<=y?y-x<an:x-y<bn;
+}
+lie_status lie_cuda_nvfp4_shared_plan(const lie_cuda_nvfp4_shared_args *a,
+                                      lie_cuda_nvfp4_shared_sizes *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
+       !a->m || !a->n || !a->k || a->n%64 || a->k%64 ||
+       a->m>1048576 || a->n>1048576 || a->k>1048576 ||
+       a->x_stride<a->k || a->x_stride>1048576 || a->packed>1 || a->f32>1)
+        return fail(e,LIE_INVALID,"Invalid shared FP4 matmul geometry");
+    uint32_t bm=a->m<=16?16:a->m<=32?32:a->m<=64?64:128;
+    uint32_t sk=1;
+    /* Original SHAPES16 override precedes the generic split_for policy. */
+    if(bm==16 && a->n==2560 && a->k==640)sk=8;
+    else if(!(bm==16 && a->k==2560 && (a->n==640 || a->n==1280))) {
+        uint32_t tiles=a->n/64,blocks=a->k/16;
+        while(sk<32 && tiles*sk<160 && blocks%(sk*2)==0 && blocks/(sk*2)>=4)sk*=2;
+    }
+    uint32_t per=(a->k/16)/sk;
+    uint32_t want=bm==16?4:bm==128?1:2;
+    uint32_t gpi=1;
+    for(uint32_t g=want;g>=1;g/=2)if(per%g==0){gpi=g;break;}
+    uint64_t x=((uint64_t)(a->m-1)*a->x_stride+a->k)*2;
+    uint64_t weight=(uint64_t)a->n*a->k*(a->packed?1:4)/2;
+    uint64_t scale=(uint64_t)(a->k/16)*a->n*(a->packed?1:4);
+    uint64_t scale2=(uint64_t)a->n*4,cells=(uint64_t)a->m*a->n;
+    uint64_t output=cells*(a->f32?4:2),partials=sk>1?cells*sk*4:0;
+    uint64_t grid=((uint64_t)a->m+bm-1)/bm*(a->n/64)*sk;
+    if(x>SIZE_MAX || weight>SIZE_MAX || scale>SIZE_MAX || scale2>SIZE_MAX ||
+       output>SIZE_MAX || partials>SIZE_MAX || grid>UINT32_MAX || cells>UINT32_MAX*256ull)
+        return fail(e,LIE_RESOURCE_LIMIT,"Shared FP4 matmul exceeds address space or CUDA grid");
+    *out=(lie_cuda_nvfp4_shared_sizes){sk,bm,gpi,bm==128?8:4,bm<=32?3:2,
+        x,weight,scale,scale2,output,partials};
+    return LIE_OK;
+}
+lie_status lie_cuda_nvfp4_shared_validate(const lie_cuda_nvfp4_shared_args *a,
+                                          lie_cuda_nvfp4_shared_sizes *out,lie_error *e) {
+    lie_cuda_nvfp4_shared_sizes z;
+    lie_status s=lie_cuda_nvfp4_shared_plan(a,&z,e);if(s!=LIE_OK)return s;
+    if(!out || !a->stream || !span(a->x,z.x_bytes,2) ||
+       !span(a->weight,z.weight_bytes,a->packed?1:2) ||
+       !span(a->scale,z.scale_bytes,a->packed?1:4) ||
+       !span(a->scale2,z.scale2_bytes,4) ||
+       !span(a->output,z.output_bytes,a->f32?4:2) ||
+       (z.partial_bytes && !span(a->partials,z.partial_bytes,4)))
+        return fail(e,LIE_INVALID,"Invalid shared FP4 GPU spans or stream");
+    const lie_cuda_span input[]={a->x,a->weight,a->scale,a->scale2};
+    const uint64_t bytes[]={z.x_bytes,z.weight_bytes,z.scale_bytes,z.scale2_bytes};
+    for(unsigned i=0;i<4;++i) {
+        if(overlap(input[i],bytes[i],a->output,z.output_bytes) ||
+           (z.partial_bytes && overlap(input[i],bytes[i],a->partials,z.partial_bytes)))
+            return fail(e,LIE_INVALID,"Shared FP4 output overlaps input");
+    }
+    if(z.partial_bytes && overlap(a->partials,z.partial_bytes,a->output,z.output_bytes))
+        return fail(e,LIE_INVALID,"Shared FP4 partials overlap output");
+    *out=z;return LIE_OK;
+}
+lie_status lie_cuda_nvfp4_shared_act_validate(const lie_cuda_nvfp4_shared_act_args *a,lie_error *e) {
+    if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
+       !a->rows || !a->width || a->rows>1048576 || a->width>1048576 ||
+       (uint64_t)a->rows*a->width>UINT32_MAX*256ull || !a->stream)
+        return fail(e,LIE_INVALID,"Invalid shared expert activation geometry or stream");
+    uint64_t input=(uint64_t)a->rows*a->width*4,output=input/2;
+    if(!span(a->gate_up,input,2) || !span(a->activation,output,2) ||
+       overlap(a->gate_up,input,a->activation,output))
+        return fail(e,LIE_INVALID,"Invalid shared expert activation GPU spans");
+    return LIE_OK;
+}

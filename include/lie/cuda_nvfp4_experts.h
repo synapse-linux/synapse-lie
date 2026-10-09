@@ -13,7 +13,8 @@ typedef struct {
 /* The pinned NVFP4 expert kernel consumes the shared route plan. Gate/up has
  * BF16 X [rows,k], slots=plan.slots and BF16 output [pairs,n]; down has BF16
  * X [pairs,k], slots=0 and F32/BF16 output [pairs,n]. Packed weights are
- * [experts,n/32,k/32,M,144] U32; scale is [experts,M] F32. All spans are
+ * [routed,n/32,k/32,M,144] U32 when skip is the last plan expert;
+ * scale is [routed,M] F32. All spans are
  * borrowed GPU storage, retained through completion on plan.stream. */
 typedef struct {
     lie_cuda_expert_plan plan;

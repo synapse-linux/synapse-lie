@@ -22,7 +22,7 @@ lie_status lie_cuda_nvfp4_expert_plan(const lie_cuda_nvfp4_expert_args *a,
     if(!a || !out)return fail(e,"Missing NVFP4 expert arguments");
     lie_cuda_expert_plan_sizes p;
     lie_status s=lie_cuda_expert_plan_layout(&a->plan,&p,e);if(s!=LIE_OK)return s;
-    if((a->plan.prefill && a->plan.route_tile!=16) ||
+    if(a->plan.experts<2 || (a->plan.prefill && a->plan.route_tile!=16) ||
        !a->n || a->n%32 || !a->k || a->k%32 ||
        a->n>1048576 || a->k>1048576 || a->input_stride<a->k ||
        a->input_stride>INT_MAX || a->input_stride%8 ||
@@ -37,9 +37,13 @@ lie_status lie_cuda_nvfp4_expert_plan(const lie_cuda_nvfp4_expert_args *a,
         return fail(e,"Invalid NVFP4 expert shape, route tile or launch preparation");
     uint32_t rows=a->epilogue==2?a->plan.rows:p.pairs;
     uint32_t matrices=a->epilogue==2?2:1;
+    /* The last plan entry is the shared expert, skipped before W/scale reads.
+     * The original Experts4 arrays contain only the routed entries. */
+    uint32_t resident_experts=a->skip==(int32_t)a->plan.experts-1?
+        a->plan.experts-1:a->plan.experts;
     uint64_t x=((uint64_t)(rows-1)*a->input_stride+a->k)*2;
-    uint64_t weights=(uint64_t)a->plan.experts*(a->n/32)*(a->k/32)*matrices*144*4;
-    uint64_t scale=(uint64_t)a->plan.experts*matrices*4;
+    uint64_t weights=(uint64_t)resident_experts*(a->n/32)*(a->k/32)*matrices*144*4;
+    uint64_t scale=(uint64_t)resident_experts*matrices*4;
     uint64_t output=(uint64_t)p.pairs*a->n*(a->epilogue?2:4);
     if(x>SIZE_MAX || weights>SIZE_MAX || scale>SIZE_MAX || output>SIZE_MAX)
         return fail(e,"NVFP4 expert span exceeds address space");

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared FP4 numerical translation — 2026-10-09
+
+The original shared-expert Triton `_fp4mm` arithmetic now has a CUDA source
+translation with the same FP4/BF16 table indexing, 16-input BF16 dot, per-block
+F32 scaling, shape-only split-K and ordered reduction. Its separate activation
+keeps the intermediate BF16 SiLU round. C17 shape/loan syntax passes locally.
+The CUDA translation still needs build and numerical parity checks, and its
+shared-memory staging is not yet the original asynchronous pipeline. ModelOpt
+MoE composition and model dispatch are not wired, so this is not yet an
+inference or performance result.
+[Parity scope](ALGORITHM-PARITY.md#shared-fp4-triton-arithmetic-translated-to-cuda--2026-10-09).
+
 ## NVFP4 grouped expert numerical source — 2026-10-09
 
 The complete pinned CUDA numerical body for grouped NVFP4 gate/up and down
