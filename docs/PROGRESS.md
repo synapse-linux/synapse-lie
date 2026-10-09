@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX QSA score BF16 accumulation source correction — 2026-10-09
+
+The selected native block-score dot used to convert all eight BF16 operands
+to FP32 and issue FP32 FMAs. The retained historical TensorFold `_scores` PTX
+multiplies local channel 1 in FP32, then applies seven `fma.rn.f32.bf16`
+instructions to channels 0 and 2..7 with an FP32 accumulator. Native source
+now carries the raw BF16 bits and that operation order on the SM121 target;
+the existing nonfinite guard reads the BF16 exponent directly. This narrows a
+real instruction/operand-format gap, without claiming the current-pin compiler
+output, identical scores or a speedup. No CUDA build, model execution or
+benchmark ran. [Source receipt](benchmarks/2026-10-09/qsa-score-bf16-fma-source.json).
+
 ## Patched MLX QSA score local-dot source correction — 2026-10-09
 
 The selected native QSA score previously formed each eight-channel local dot

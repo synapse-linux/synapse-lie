@@ -37,9 +37,22 @@ __device__ __forceinline__ float component(uint2 v,unsigned i) {
     unsigned word=i<2?v.x:v.y;
     return __bfloat162float(__ushort_as_bfloat16((unsigned short)(word>>((i&1u)*16))));
 }
-__device__ __forceinline__ float component(uint4 v,unsigned i) {
+__device__ __forceinline__ unsigned short component_bits(uint4 v,unsigned i) {
     unsigned word=i<2?v.x:i<4?v.y:i<6?v.z:v.w;
-    return __bfloat162float(__ushort_as_bfloat16((unsigned short)(word>>((i&1u)*16))));
+    return (unsigned short)(word>>((i&1u)*16));
+}
+__device__ __forceinline__ bool finite_bits(unsigned short bits) {
+    return (bits&0x7f80u)!=0x7f80u;
+}
+__device__ __forceinline__ float score_fma(unsigned short key,unsigned short query,float sum) {
+#if __CUDA_ARCH__ >= 800
+    float out;
+    asm volatile("fma.rn.f32.bf16 %0, %1, %2, %3;" : "=f"(out) : "h"(key),"h"(query),"f"(sum));
+    return out;
+#else
+    return __fmaf_rn(__bfloat162float(__ushort_as_bfloat16(key)),
+                    __bfloat162float(__ushort_as_bfloat16(query)),sum);
+#endif
 }
 __device__ __forceinline__ void pool_mean(float (&x)[4],const bf16 *keys,
         unsigned first,unsigned column,bool &bad) {
@@ -179,30 +192,32 @@ __global__ void scores(lie_cuda_qsa_score_args a,unsigned stride,const unsigned 
     unsigned t=threadIdx.x,b=blockIdx.y*64+t/16,lane=t%16;
     if (blockIdx.y*64>=complete) return;
     unsigned mask=(t%32<16)?0x0000ffffu:0xffff0000u;
-    float key[8][8],total[8]={0};bool bad[8]={false};
+    unsigned short key[8][8];float total[8]={0};bool bad[8]={false};
 #pragma unroll
     for (unsigned r=0;r<8;++r) {
         unsigned block=b+r*8;
         uint4 input=block<complete?load8((const bf16*)a.pooled.data+(size_t)block*128+lane*8):make_uint4(0,0,0,0);
 #pragma unroll
         for (unsigned i=0;i<8;++i) {
-            key[r][i]=component(input,i);
-            bad[r]|=!isfinite(key[r][i]);
+            key[r][i]=component_bits(input,i);
+            bad[r]|=!finite_bits(key[r][i]);
         }
     }
 #pragma unroll
     for (unsigned h=0;h<4;++h) {
         uint4 input=load8((const bf16*)a.queries.data+((size_t)row*4+h)*128+lane*8);
-        float query[8];bool query_bad=false;
+        unsigned short query[8];bool query_bad=false;
 #pragma unroll
-        for (unsigned i=0;i<8;++i) { query[i]=component(input,i);query_bad|=!isfinite(query[i]); }
+        for (unsigned i=0;i<8;++i) { query[i]=component_bits(input,i);query_bad|=!finite_bits(query[i]); }
 #pragma unroll
         for (unsigned r=0;r<8;++r) {
-            // Retained historical TensorFold _scores PTX starts the local
-            // eight-channel reduction with FMUL, then uses seven FMAs.
-            float dot=__fmul_rn(key[r][0],query[0]);bad[r]|=query_bad;
+            // Retained historical TensorFold _scores PTX starts with channel 1's FP32
+            // multiply, then contracts BF16 channels 0 and 2..7 into FP32.
+            float dot=__fmul_rn(__bfloat162float(__ushort_as_bfloat16(key[r][1])),
+                                __bfloat162float(__ushort_as_bfloat16(query[1])));
+            dot=score_fma(key[r][0],query[0],dot);bad[r]|=query_bad;
 #pragma unroll
-            for (unsigned i=1;i<8;++i) dot=__fmaf_rn(key[r][i],query[i],dot);
+            for (unsigned i=2;i<8;++i) dot=score_fma(key[r][i],query[i],dot);
             for (unsigned d=8;d;d/=2) dot=__fadd_rn(dot,__shfl_xor_sync(mask,dot,d,16));
             bad[r]|=!isfinite(dot);total[r]=__fadd_rn(total[r],fmaxf(dot,0.0f));
         }

@@ -57,9 +57,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
 - [x] The selected QSA block-score local dot now starts with an FP32 multiply
   and accumulates the other seven BF16 products with FMA, matching the
   instruction shape of retained historical TensorFold PTX for the same source
-  expression. The historical lane order, current-pin specialization and exact
-  score/ranking values remain unverified.
-  [Source receipt](benchmarks/2026-10-09/qsa-score-dot-source.json).
+  expression. The selected native source now retains raw BF16 operands for
+  `fma.rn.f32.bf16`, with the historical 1,0,2..7 local channel order and an
+  FP32 accumulator. The current-pin specialization and exact score/ranking
+  values remain unverified.
+  [Operation-shape receipt](benchmarks/2026-10-09/qsa-score-dot-source.json);
+  [BF16 accumulation receipt](benchmarks/2026-10-09/qsa-score-bf16-fma-source.json).
 - [x] Selected one-row tiled HC down and up/mix now use the existing paired
   asynchronous shared-memory path. The retained current-pin SM121 TTGIR uses
   four raw slots and five ordered outer group pairs; the preceding native
