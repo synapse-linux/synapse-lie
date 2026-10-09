@@ -1,0 +1,139 @@
+{
+  "schema": "synapse-lie.glm53-gpu157-window.v1",
+  "run_id": "glm53-q8-wide-f16-20261009-r1",
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-wide-f16-20261009-r1",
+  "host": "192.168.5.157",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "previous_registry_sha256": "0a0eaeea301db92bfe2b9d913ba6399c7aa969170e51a35177bd4ffc83016a58",
+  "leases": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+      "identity": [
+        53,
+        4486194
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+      "identity": [
+        53,
+        3232146
+      ]
+    },
+    {
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+      "identity": [
+        53,
+        3206482
+      ]
+    },
+    {
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+      "identity": [
+        53,
+        3228451
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+      "identity": [
+        53,
+        5078770
+      ]
+    }
+  ],
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": {
+    "st_dev": 53,
+    "st_ino": 786094,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1787989371366313995,
+    "st_ctime_ns": 1787989421761133727,
+    "st_atime_ns": 1787939182094821252
+  },
+  "cpu_limit_celsius": 98,
+  "minimum_available_memory_bytes": 17179869184,
+  "files": {
+    "numeric": "ed56918e782a68f8cc8009a6b4f7a391b5aad913235935713d32cb0c3fa251b7",
+    "control": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
+    "candidate": "7f51c89ab5d12b8aae6a59494964554b3bf1669814b15ab8fb710ef27abb8b52",
+    "physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd"
+  },
+  "commands": [
+    {
+      "name": "numeric",
+      "executable": "numeric",
+      "args": [
+        "--dense-wide-only"
+      ],
+      "timeout_seconds": 600
+    },
+    {
+      "name": "control",
+      "executable": "control",
+      "args": [
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1100000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control.jsonl"
+      ],
+      "timeout_seconds": 1200
+    },
+    {
+      "name": "candidate",
+      "executable": "candidate",
+      "args": [
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1100000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate.jsonl"
+      ],
+      "timeout_seconds": 1200
+    }
+  ],
+  "scope": "Numerical original-Q8 wide projection fixture, then same-host original-model 16K/TG128 control and opt-in candidate with unchanged physical IDs; no remote build, model conversion, tuning, services, dependency installation or DS4 file mutation",
+  "source_commit": "b265dbc9",
+  "source_change": "opt-in K16384/M4096 Q8 F16 prefill planner; other shapes and decode unchanged",
+  "performance_qualification": false
+}

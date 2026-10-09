@@ -34,6 +34,13 @@ but its original16K model run had no steady PV gain, a 5.385s PV outlier and
 generated-ID divergence at token20. The candidate was rejected; active source
 and benchmark are restored exactly. [Measured trial](docs/GLM53-PV-RECIPROCAL.md).
 
+The next Kyojin shape-policy experiment routes only the original-Q8
+K16384/M4096 prefill projection through LIE's existing F16 WMMA body. It is
+default OFF. The first .157 numerical fixture reports 42/136 FP64 tolerance
+flags, and a fixture cleanup bug was corrected afterward; the original-model
+benchmark did not start. There is no performance or quality claim yet.
+[Trial and retained evidence](docs/GLM53-Q8-WIDE-F16.md).
+
 GLM's compact original-format IQ2/Q2 expert task lists now use a tighter C17
 capacity bound. At the original16K/TG128 .155 diagnostic, paired IQ2 kernel
 time falls 11.207–11.523→10.550s, while complete prefill remains within the

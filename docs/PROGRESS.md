@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM wide-Q8 shape-policy trial stopped at numerical gate — 2026-10-09 UTC
+
+The default-OFF Kyojin-inspired K16384/M4096 prefill dispatch reuses LIE's
+original-Q8 F16 WMMA body. Host Release and ASan/UBSan focused checks each
+pass4/4; gfx1151 binaries compile. The first .157 numerical arm exits1:
+preparation and grouped/single output agree, but42/136 sampled FP64 dots
+exceed the existing tolerance. An added fixture-only cleanup bug also caused
+an invalid `munmap`; it is fixed and compiled locally. The runner correctly
+skipped both original-model benchmark arms. Release and independent strong
+closure verify KFD empty, all five leases free, owned processes retired,
+artifacts hashed and model stats unchanged. No PP/TG improvement or quality
+neutrality is claimed; GLM yields .157 to the next core window.
+[Complete scope and evidence](GLM53-Q8-WIDE-F16.md).
+
 ## GLM same-binary bound-WMMA repeat finds a fast 16K prefill — 2026-10-09 UTC
 
 The saved input-scaled index-WMMA binary was rerun once on .155 with unchanged

@@ -16,13 +16,16 @@ static int dense_layout(void) {
         {128,8192,LIE_GLM53_DENSE_F16},{1536,16384,LIE_GLM53_DENSE_F16},
         {2560,2048,LIE_GLM53_DENSE_F16},{2592,2048,LIE_GLM53_DENSE_I8},
         {2560,2044,LIE_GLM53_DENSE_I8},{4096,128,LIE_GLM53_DENSE_I8},
-        {16384,4096,LIE_GLM53_DENSE_I8},{4096,154880,LIE_GLM53_DENSE_I8}};
+        {16384,4096,LIE_GLM53_DENSE_I8},
+        {4096,154880,LIE_GLM53_DENSE_I8}};
     const unsigned ts[]={1,15,16,17,95,96,97,2048};
     for(unsigned i=0;i<sizeof(shapes)/sizeof(shapes[0]);++i)
         for(unsigned j=0;j<sizeof(ts)/sizeof(ts[0]);++j) {
             lie_glm53_dense_plan p;unsigned k=shapes[i][0],m=shapes[i][1],t=ts[j];
             CHECK(lie_glm53_dense_plan_make(k,m,t,&p,NULL)==LIE_OK);
-            CHECK(p.mode==shapes[i][2] && p.columns==k && p.rows==m && p.tokens==t);
+            unsigned mode=(LIE_GLM53_Q8_WIDE_F16 && k==16384 && m==4096 && t>=96)?
+                LIE_GLM53_DENSE_F16:shapes[i][2];
+            CHECK(p.mode==mode && p.columns==k && p.rows==m && p.tokens==t);
             CHECK(p.input_bytes==(size_t)k*t*4 && p.output_bytes==(size_t)m*t*4);
             CHECK(p.weight_bytes==(size_t)m*(k/32)*34 && p.scratch_bytes%256==0);
             size_t last=p.mode==LIE_GLM53_DENSE_F16?(size_t)t*k*2:

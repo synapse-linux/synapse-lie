@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The newest transfer tests Kyojin's per-shape GEMM policy on the original Q8
+K16384/M4096 attention-output projection by selecting LIE's existing F16
+WMMA body. The first .157 numerical arm has 42/136 FP64 tolerance flags;
+the unchanged-input original-model comparison was not started. The option
+remains default OFF pending a corrected fixture run and measured same-host
+PP/TG/quality comparison. [Exact trial and closure](GLM53-Q8-WIDE-F16.md).
+The mechanism in the pinned `hgemm.cu` is specifically a per-shape ROCm
+solution search and cached selection for dense F16 GEMM, with decode-sized
+matrices excluded. Its published 20–35% kernel gain cannot be assigned to
+LIE's Q8 kernel. Shape-sensitive selection and an explicit performance gate
+are transferable without changing the stored GGUF weights; a future
+original-I8 tile variant should be screened against the same model shape and
+arithmetic before any conversion or cached F16 mirror is considered.
+
 The proposed PV denominator reuse now has a bounded original-format test.
 It removes three quarters of the compiled full-division sequences but leaves
 steady PV call time unchanged; one long call contaminates the complete model

@@ -1,0 +1,23 @@
+{
+  "schema": "synapse-lie.glm53-gpu157-handover.v1",
+  "host": "192.168.5.157",
+  "run_id": "glm53-q8-wide-f16-20261009-r1",
+  "plan_sha256": "a7a23d44f9c04f6fa7ddf77b5dbed4246988a2dd31f599ece67c44294363f03d",
+  "release_path": "run/glm53-q8-wide-f16-20261009-r1/evidence/release.json",
+  "release_sha256": "b34feeab49f835cc0437d6c55a15cd859436e4cbe77214097fd926f800cf0d61",
+  "strong_closure_path": "run/glm53-q8-wide-f16-20261009-r1/evidence/strong-closure.json",
+  "strong_closure_sha256": "f1fb345358d3a80ef72360bbac6234b68bdeefc5c17c3d4ff390e1944de74f11",
+  "numeric_child_exit_code": 1,
+  "model_arms_started": false,
+  "owned_supervisor_child_group_retired": true,
+  "kfd_empty": true,
+  "original_five_leases_free": true,
+  "model_stats_unchanged": true,
+  "artifact_hashes_verified": true,
+  "glm_has_157_job_fd_lease_waiter_reservation_or_restart": false,
+  "non_use_during_next_core_halo_reasoning_build_window_through_strong_closure_and_final_notices": true,
+  "future_gpu_grant": false,
+  "peer_final_notice_attempts": 4,
+  "peer_final_notice_delivered": false,
+  "note": "Outgoing Codex thread messages fail at MCP transport. A precise non-use record for the new core r2 manifest can be added after that manifest is frozen; no GLM GPU work will be admitted during this handover."
+}

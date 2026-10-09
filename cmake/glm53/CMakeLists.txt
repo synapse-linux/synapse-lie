@@ -14,6 +14,7 @@ option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill ca
 option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
 option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
 option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
+option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
 option(LIE_GLM53_INDEX_WMMA_BOUND "Conservative input-scaled F32 refinement threshold" OFF)
 if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
@@ -24,6 +25,9 @@ if(LIE_GLM53_INDEX_WMMA AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_ROUTER_MATRIX AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "F32 router matrix candidate requires explicit batched prefill")
+endif()
+if(LIE_GLM53_Q8_WIDE_F16 AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "Wide Q8 F16 candidate requires explicit batched prefill")
 endif()
 if(LIE_GLM53_BF16_MATRIX AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "BF16 matrix candidate requires explicit batched prefill")
@@ -60,6 +64,8 @@ add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/models/glm53/batch_layout.c"
   "${LIE_ROOT}/src/state_layout.c")
 target_include_directories(lie_glm53 PUBLIC "${LIE_ROOT}/include")
+target_compile_definitions(lie_glm53 PUBLIC
+  LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>)
 target_link_libraries(lie_glm53 PUBLIC PkgConfig::PCRE2)
 add_executable(synapse-lie-glm53-inspect "${LIE_ROOT}/tools/glm53_inspect.c")
 target_link_libraries(synapse-lie-glm53-inspect PRIVATE lie_glm53)
@@ -325,6 +331,7 @@ if(BUILD_TESTING)
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
+    LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>)
   add_test(NAME glm53_executor_contract COMMAND test_glm53_executor_contract)

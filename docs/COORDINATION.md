@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM `.157` original-Q8 wide-projection window
+`glm53-q8-wide-f16-20261009-r1` ended at07:42:28 UTC after its numerical
+child exited1; no model benchmark started. Release SHA b34feeab49f8 and
+independent strong closure at07:44:11 UTC SHA f1fb345358d3 confirm all five
+original leases free, KFD empty, owned process identities/groups retired,
+artifacts verified and model metadata unchanged. GLM has no .157 job, FD,
+waiter, reservation or restart. Four final peer notices were attempted but
+MCP transport failed. The exact non-use declaration for core
+`halo-reasoning-build-20261009-r2` / manifest
+`0222591685890d9c30aea03035ca35d0edb1bae57745413e0d97b3b0624ad22a`
+is [recorded](../config/glm53-non-use-157-halo-reasoning-build-20261009-r2.json)
+through its stage, compilation, collection, independent review, strong
+closure, five-FD release and four final notices. No future grant follows.
+[GLM result and full hashes](GLM53-Q8-WIDE-F16.md).
+
 GLM .155 saved index-WMMA bound repeat closed — 2026-10-09 UTC. One new-only
 original antirez GLM 16K/TG128 run reused the exact saved candidate binary
 and physical IDs after fresh registry/KFD/original52/110474256 lease checks;

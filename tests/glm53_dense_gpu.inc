@@ -144,3 +144,6 @@ static void dense_comparisons(void) {
     dense_case(128,8192,2048);  /* Actual low-rank F16 geometry. */
     dense_case(1536,16384,2048);/* Actual DSA query F16 geometry. */
 }
+static void dense_wide_comparison(void) {
+    dense_case(16384,4096,2048);/* Original Q8 attention output projection. */
+}
