@@ -1,0 +1,18 @@
+{
+  "schema": "synapse-lie.glm53-gpu157-window-intent.v1",
+  "run_id": "glm53-kyojin-fast-swiglu-20261009-r2",
+  "plan_sha256": "6f727def2ca01e60c491e93efc12cd8630d5b5fe089c2a228b4e8b65a72644c9",
+  "scope": "Four original GLM Q2 16K/128 runs using frozen matched binaries and unchanged physical IDs: full-frontier quality control/candidate, then canonical core PP/TG control/candidate. No numerical fixture rerun and no remote build.",
+  "previous_glm_window": "glm53-kyojin-fast-swiglu-20261009-r1",
+  "previous_release_sha256": "93f792ac4c6ffa5c4e38fdc070aba838cf496c1fa57d7c57354549de137c8089",
+  "previous_strong_closure_sha256": "9e0e885f4390bde352477371b1a84f16ebf7a6d37026fe34cb1c024462c3e2fe",
+  "previous_numeric": {"exit_code": 1, "fusion_outside": 0, "legacy_FP64_outside": 478},
+  "historical_original_fixture_legacy_FP64_outside": 478,
+  "q2_other_window_pre_notice_received": "Q2 EOS 1ce36d29 / Gufo f783fedb proposal; Q2 reported no stage, job, FD, lease, waiter or reservation at notice time",
+  "glm_reply_attempted_to": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "glm_reply_delivery_claimed": false,
+  "glm_reply_failure": "Codex TUI MCP transport send error http://127.0.0.1:35765/mcp",
+  "ordering_request": "GLM r2 is imminent; Q2 should stage/admit its new scope after GLM r2 release and independent closure, unless the owner gives a contrary priority instruction before GLM r2 admission.",
+  "shared_registry_and_five_original_EX_NB_leases_required": true,
+  "future_grant": false
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-kyojin-fast-swiglu-20261009-r1/numeric",
+    "--compact-experts-fast-exp"
+  ],
+  "exit_code": 1,
+  "guard_reason": null,
+  "started": "2026-10-09T10:15:52.237249+00:00",
+  "finished": "2026-10-09T10:15:56.245239+00:00",
+  "cpu_peak": 46.75
+}

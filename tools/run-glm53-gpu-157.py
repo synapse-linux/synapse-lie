@@ -75,8 +75,10 @@ def run_child(plan, stage, out, item):
     executable = stage / item["executable"]
     args = [str(executable), *item["args"]]
     name = item["name"]
-    assert name in ("numeric", "control", "candidate", "numeric-control", "numeric-candidate")
-    assert item["executable"] in ("numeric", "control", "candidate", "numeric-control", "numeric-candidate")
+    allowed = ("numeric", "control", "candidate", "numeric-control", "numeric-candidate",
+               "quality-control", "quality-candidate")
+    assert name in allowed
+    assert item["executable"] in allowed
     before = probe(plan)
     assert not before["kfd_clients"], "GPU became occupied"
     reason = None
@@ -161,7 +163,8 @@ def main():
         assert model_stat(Path(plan["model_path"])) == plan["model_stat"]
         for name, expected in plan["files"].items():
             assert name in ("numeric", "control", "candidate", "numeric-control",
-                            "numeric-candidate", "physical-ids.json", "runner.py")
+                            "numeric-candidate", "quality-control", "quality-candidate",
+                            "physical-ids.json", "runner.py")
             assert digest(stage / name) == expected, f"Staged file changed: {name}"
         registry = Path(plan["epoch"]) / "runs.jsonl"
         for entry in plan["leases"]:

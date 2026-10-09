@@ -1,17 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-The GLM bench has an [exact-physical-ID full-logit quality diagnostic](docs/GLM53-QUALITY-BENCH.md)
-alongside the unchanged canonical core PP/TG suite. Its matched binaries and
-CPU/sanitizer checks are ready; original-model GPU qualification remains open.
-
-The default-OFF GLM paired-IQ2 SwiGLU candidate uses a faster device
-exponential after the original clamp. Matched gfx1151 compilation removes
-221 static instructions from the active BN64 expert kernel without increasing
-registers or spills. A full-array/FP64 numerical diagnostic is built but has
-not run on a GPU. Matched control/candidate `synapse-lie-bench` binaries are
-frozen for the unchanged physical 16K input; no quality or performance gain
-is claimed.
-[Code-object screen and qualification gate](docs/GLM53-ROUTED-FAST-SWIGLU.md).
+The [GLM exact-ID full-logit witness](docs/GLM53-QUALITY-BENCH.md) and
+unchanged canonical core suite have now run the original antirez
+GLM-5.3-Flash Q2 weights on `.157` at fixed 16K/TG128. A default-OFF
+paired-IQ2 fast-exponential candidate reduces the compiled BN64 expert body
+by 221 static instructions, but changes the first greedy token (785→7984).
+Its one-shot prefill result is 262.600→263.199 tok/s (+0.228%) and decode
+11.819→11.813 tok/s. It is rejected for quality-preserving promotion and
+remains disabled. Both GPU windows closed with verified releases; no future
+GPU admission is implied.
+[Raw comparison and decision](docs/GLM53-ROUTED-FAST-SWIGLU.md).
 
 A default-OFF GLM routed PREFILL candidate skips activation LDS writes for
 complete 16-row expert tail tiles that the existing kernel already excludes

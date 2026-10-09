@@ -1,6 +1,6 @@
 {
   "schema": "synapse-lie.glm53-kyojin-preparation.v1",
-  "status": "local_artifacts_ready_not_gpu_admitted",
+  "status": "fast_exp_rejected_other_local_artifacts_pending_qualification",
   "source_branch": "feature/glm53-flash-antirez",
   "source_checkpoint": "0c0a721b",
   "performance_host": "192.168.5.157",
@@ -52,9 +52,11 @@
     "saved_scalar_bench": "run/glm53-index-wmma-bound-r1/parent/synapse-lie-bench",
     "saved_scalar_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
     "gate": "Run the saved full selected-order numerical fixture first. After fresh GPU admission, compare the saved scalar and candidate binaries on the same original 16384 physical IDs with synapse-lie-bench --suite core, context 32768, chunk 2048, users 1, tg 128, warmups 0, repetitions 1 and kv-cache-ram-mb 0. Compare confirmed IDs and complete PP/TG; preserve the prior 177.532 and 259.881 candidate PP observations. This does not qualify full logits, state or task quality.",
-    "full_logits_gate": "The added --suite glm-quality path in the existing synapse-lie-bench saves F32 prefill and emitted-decode frontiers on the exact fixed physical IDs. The matched binaries and CPU-only parser/analyzer checks are ready, but no original-weight quality run has occurred. GLM lie_backend_prefix_state_supported() still returns 0, so recurrent state and independent task quality remain open."
+    "full_logits_gate": "The --suite glm-quality path in the existing synapse-lie-bench saved F32 prefill and emitted-decode frontiers for the separate fast-exp trial. It has not yet qualified the matrix-index WMMA candidate. GLM lie_backend_prefix_state_supported() still returns 0, so recurrent state and independent task quality remain open."
   },
   "priority_2_routed_fast_swiglu": {
+    "status": "rejected_for_quality_preserving_promotion_default_off",
+    "trial_record": "config/glm53-kyojin-fast-swiglu-trial.json",
     "source_option": "LIE_GLM53_ROUTED_FAST_SWIGLU=ON",
     "source_path": "src/models/glm53/qwen_routed_body.hip.inc",
     "numerical_fixture": "run/glm53-routed-fast-swiglu-r1/numeric-ready/test_glm53_numeric_gpu",
@@ -71,7 +73,7 @@
     "quality_candidate_bench": "run/glm53-quality-r1/bench-ready/candidate",
     "quality_candidate_sha256": "4b80c11b1414a65354eca04cf1c29137f30461de45f8ebda061a73d759700e2f",
     "quality_contract": "docs/GLM53-QUALITY-BENCH.md",
-    "gate": "Check full fused-versus-original middle arrays at the existing tolerance and the independent FP64 dots first. The fast-exp path is not expected to be bit-exact. The saved matched core pair then compares paired IQ2 kernel time, complete PP/TG and output IDs on unchanged physical 16384 IDs after fresh GPU admission. The separate saved glm-quality pair captures full F32 prefill and emitted-decode frontiers on the same IDs, with prefix-aligned comparison. Neither pair has yet run original weights; independent task quality and recurrent state remain open."
+    "result": "The r1 numerical fixture exited 1 with 478 pre-existing legacy FP64 flags; all fast-exp fused changes passed the existing middle-output bound. In r2 all four original-weight commands exited 0, but exact-ID prefill argmax changed 785 to 7984. One-shot core PP was +0.228% and TG -0.050%. The option remains default OFF; do not promote. Independent task quality and recurrent state remain open."
   },
   "priority_3_sparse_pv_sum": {
     "source_option": "LIE_GLM53_PV_SUM_IN_PV=ON",

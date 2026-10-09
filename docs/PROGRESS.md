@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-weight fast-SwiGLU qualification — 2026-10-09 UTC
+
+Two admitted `.157` windows tested the default-OFF, PREFILL-only paired-IQ2
+fast-exponential candidate against its matched control. The numerical fixture
+exited1: all 1,938,132 changed fused outputs remained inside the unchanged
+middle-array tolerance, but 478 independent FP64 flags matched the saved
+original-kernel baseline exactly. The runner correctly skipped model tests
+in that first window. A second window ran the exact same original 16K
+physical IDs through full-F32-frontier quality and canonical core PP/TG;
+all four child commands exited0. Control/candidate prefill was
+262.600/263.199 tok/s (+0.228% one-shot), decode 11.819/11.813 tok/s
+(−0.050%). The first output token changed 785→7984, and prefill logits
+had maximum absolute difference 1.8174. The fast-exp option stays default
+OFF and is rejected for quality-preserving promotion. Both windows have
+hash-verified collection, actual exits, release and independent strong
+closure; the full F32 files remain in persistent `run/` storage and the
+compact raw evidence is tracked. No GLM job, lease, FD, waiter or future
+grant remains on `.157`. The outgoing Codex queue transport failed; shared
+fallback coordination records delivery as false.
+[Trial record](../config/glm53-kyojin-fast-swiglu-trial.json) and
+[quality witness](GLM53-QUALITY-BENCH.md).
+
 ## GLM exact-ID quality witness prepared — 2026-10-09 UTC
 
 The existing `synapse-lie-bench` now offers a GLM-only full-frontier witness
@@ -9,7 +31,8 @@ matching generated prefixes. Both matched control/candidate CPU input checks
 pass; focused CTest passes 2/2 for each Release arm and 2/2 under ASan/UBSan.
 An initial synthetic fixture had an invalid non-greedy token and failed with
 CTest exit8; it was corrected and the failure remains preserved. No GPU model
-run, quality acceptance or throughput gain is claimed. GLM continues exact
+run, quality acceptance or throughput gain was claimed at this preparation
+point. GLM continued exact
 NON USE `.157` during the Q2 effort window pending its full release and fresh
 admission. [Contract and saved binary hashes](GLM53-QUALITY-BENCH.md).
 The attempted read-only `.155` preflight exits255 with SSH connection
@@ -48,7 +71,8 @@ physical IDs. Thus neither alone establishes full original-model quality.
 Matched existing `synapse-lie-bench` control/candidate binaries are now
 frozen for the same source/options except fast SwiGLU OFF/ON. Local builds
 and no-model CLI checks pass; code-object hashes match the static screen.
-No original-weight run or GPU numerical acceptance is inferred.
+No original-weight run or GPU numerical acceptance was inferred at this
+preparation point; the later result is recorded above.
 [Exact binary hashes](GLM53-ROUTED-FAST-SWIGLU.md).
 
 Source review found an accuracy-oriented `expf` in the hot paired-IQ2 SwiGLU

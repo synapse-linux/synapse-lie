@@ -42,8 +42,16 @@ fixture's numerical contract; full model logits/state, continuation quality
 and throughput would remain open. The CMake-wired fixture builds offline and
 is frozen at `run/glm53-routed-fast-swiglu-r1/numeric-ready/test_glm53_numeric_gpu`,
 SHA256 `c6077330b91984984c6cc0d442e2a184600ce516bb8e0036ee3c7a99025c4935`.
-Focused host compact/batch layout CTest passes 2/2. **No GPU numerical or
-model run has occurred for this candidate.**
+Focused host compact/batch layout CTest passes 2/2. The `.157` GPU fixture
+ran in admitted window `glm53-kyojin-fast-swiglu-20261009-r1` and exited **1**:
+six cases and 652,500,330 checks found 1,938,132 changed fused outputs, all
+inside the existing fused-versus-original tolerance, with maximum absolute
+difference `3.814697265625e-6`. Its independent legacy FP64 threshold had
+478 failures (48 at eight tokens and 430 at 65 tokens). The saved original
+exact-kernel baseline records the same 478 FP64 failures, so that diagnostic
+does not isolate a new fast-exp error, but its exit is still a failure and
+was never waived as a pass. The r1 runner skipped all model commands.
+[Actual r1 exits and raw fixture output](../evidence/glm53-kyojin-fast-swiglu-20261009-r1/release.json).
 
 The matched `synapse-lie-bench` control and candidate now build from this
 same source snapshot and CMake configuration, differing only in
@@ -54,24 +62,38 @@ and `run/glm53-routed-fast-swiglu-r1/bench-ready/candidate`
 (SHA256 `35ec0d31b9b6788b61a2ce3f7e319e7edac6029834de84729356925f36ff23e1`).
 Both local configure/build and no-model `--help`/`--build-info` exit 0;
 the routed object hashes match the static screen above. These executables
-have **not** run original weights. The saved physical 16K IDs retain SHA256
+then ran the original antirez GLM-5.3-Flash Q2 weights in a fresh admitted
+window `glm53-kyojin-fast-swiglu-20261009-r2`. The saved physical 16K IDs retain SHA256
 `86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd`.
 [Bench build record](../evidence/glm53-routed-fast-swiglu-local-r1/bench-ready.json).
 
-Run the saved diagnostic first in a fresh admitted functional GPU window.
-Only if its full-array and FP64 limits pass should the unchanged physical
-16,384 IDs and saved control be used for a same-host paired-expert component
-and complete PP/TG comparison. A separate original-model quality check is
-required before enabling the option by default. The exact-ID `--suite core`
-comparison reports IDs and timings, but no logits. The direct benchmark path
-can hash the full prefill and final-decode logits; it generates its own prompt
-and cannot consume the fixed physical IDs. The new
-[`--suite glm-quality` witness](GLM53-QUALITY-BENCH.md) uses those exact IDs and
-captures every emitted frontier, but remains unrun on original weights. The
-saved `--suite core` pair remains the canonical 16K performance comparison;
-the quality witness does not inspect recurrent state or replace task tests.
+The r2 original-model comparison kept 16,384 physical IDs, 32K context,
+2,048-token chunks, TG128, one user, no warmup, one repetition and RAM KV
+cache disabled. All four quality/core child commands exited 0. The canonical
+core pair produced these one-shot numbers:
 
-GLM maintains exact NON USE on `.157` for
-`halo-q2-reasoning-effort-20261009-r1` through strong closure, release of the
-five original FDs and four final notices. The [fallback declaration](../evidence/q2-reasoning-effort-nonuse-r1.json)
-does not imply future GPU admission.
+| Variant | Prefill | Decode | First output ID |
+| --- | ---: | ---: | ---: |
+| Control | 262.600 tok/s | 11.819 tok/s | 785 |
+| Fast exp | 263.199 tok/s | 11.813 tok/s | 7984 |
+
+The nominal prefill change is +0.228%, decode −0.050%; one pair does not
+establish a repeatable speedup. The [exact-ID full-logit witness](GLM53-QUALITY-BENCH.md)
+also changes the **first greedy output token**. Its prefill logits differ by
+up to 1.8174 F32 units (RMSE 0.3609), and the control argmax margin is
+0.6173. Only this first frontier is comparable: later frontiers condition on
+different output tokens. The candidate is **rejected for quality-preserving
+promotion** and remains default OFF. This is an original-weight model result;
+it does not establish task-quality scores or a general accuracy threshold.
+[Machine-readable decision and full window hashes](../config/glm53-kyojin-fast-swiglu-trial.json).
+The two 76.2 MiB F32 witness files remain in persistent `run/` storage locally
+and on `.157`; the compact report, JSONL, actual command exits and closure
+receipts are retained in `evidence/`.
+
+Both GLM windows have independent strong closure, empty KFD, retired owned
+processes/groups, unchanged model metadata and five original leases free.
+The r2 [release](../evidence/glm53-kyojin-fast-swiglu-20261009-r2/release.json)
+and [strong closure](../evidence/glm53-kyojin-fast-swiglu-20261009-r2/strong-closure.json)
+grant no future `.157` admission. Outgoing Codex queue notices failed at the
+local MCP transport; the shared coordination fallback records their delivery
+as false.

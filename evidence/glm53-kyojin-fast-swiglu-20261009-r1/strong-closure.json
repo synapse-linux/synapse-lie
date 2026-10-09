@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-09T10:16:22.561596+00:00",
+  "release_sha256": "93f792ac4c6ffa5c4e38fdc070aba838cf496c1fa57d7c57354549de137c8089",
+  "supervisor_retired": true,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "original_leases_free": true,
+  "artifacts_verified": true,
+  "model_stats_unchanged": true,
+  "command_exit_codes": {
+    "numeric": 1
+  }
+}

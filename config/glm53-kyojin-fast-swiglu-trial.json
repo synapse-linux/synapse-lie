@@ -1,0 +1,123 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-fast-swiglu-trial.v1",
+  "date_utc": "2026-10-09",
+  "host": "192.168.5.157",
+  "decision": "reject_fast_exp_for_quality_preservation",
+  "source_option": "LIE_GLM53_ROUTED_FAST_SWIGLU=ON",
+  "source_option_default": false,
+  "plan_sha256": {
+    "r1": "59b6b56fa681806473c2eebcc797a34a20dfa61691fd452da3a97b5b2371ff03",
+    "r2": "6f727def2ca01e60c491e93efc12cd8630d5b5fe089c2a228b4e8b65a72644c9"
+  },
+  "window_evidence": {
+    "r1": {
+      "collection_sha256": "1e50ce4d95f4be1deb292dc719965d244938ceebd41ad190fa254a263d938292",
+      "release_sha256": "93f792ac4c6ffa5c4e38fdc070aba838cf496c1fa57d7c57354549de137c8089",
+      "strong_closure_sha256": "9e0e885f4390bde352477371b1a84f16ebf7a6d37026fe34cb1c024462c3e2fe",
+      "artifact_count": 7,
+      "copied_small_files": 10
+    },
+    "r2": {
+      "collection_sha256": "1163ad1589f90b8da4b3e63046aa43f86994a81a4c6b29c1171cb9634805a622",
+      "release_sha256": "3b370f334150dfb2eb163380a9b9093282dda3b343383a3267d88c0976902685",
+      "strong_closure_sha256": "9624ba9395a1a0aef3c6f8f03dc420b85968651fcf5f7be31ddc32dfff260995",
+      "artifact_count": 28,
+      "copied_small_files": 29
+    }
+  },
+  "physical_ids_json_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "physical_ids_le_u32_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "context_capacity": 32768,
+  "prompt_tokens": 16384,
+  "prefill_chunk": 2048,
+  "decode_limit": 128,
+  "users": 1,
+  "warmups": 0,
+  "repetitions": 1,
+  "kv_cache_ram_mb": 0,
+  "r1_numeric": {
+    "exit_code": 1,
+    "checks": 652500330,
+    "cases": 6,
+    "fusion_differences": 1938132,
+    "fusion_outside": 0,
+    "fusion_max_abs": 3.814697265625e-06,
+    "legacy_FP64_outside": 478,
+    "historical_original_baseline_legacy_FP64_outside": 478,
+    "historical_baseline_evidence": "config/glm53-routed-down64-qualification.json",
+    "interpretation": "The independent FP64 threshold fails in the unchanged original baseline too; this is not a numerical pass."
+  },
+  "r2_exit_codes": {
+    "quality-control": 0,
+    "quality-candidate": 0,
+    "control": 0,
+    "candidate": 0
+  },
+  "r2_core": {
+    "control": {
+      "prefill_ns": 62391498383,
+      "prefill_tps": 262.599880185987,
+      "decode_ns": 10830198075,
+      "decode_tps": 11.818805077579341,
+      "first_six_output_ids": [
+        785,
+        1196,
+        6801,
+        264,
+        11676,
+        6358
+      ],
+      "prompt_tokens": 16384,
+      "output_tokens": 128
+    },
+    "candidate": {
+      "prefill_ns": 62249540883,
+      "prefill_tps": 263.198728337519,
+      "decode_ns": 10835630500,
+      "decode_tps": 11.812879739669972,
+      "first_six_output_ids": [
+        7984,
+        6358,
+        488,
+        43333,
+        19185,
+        11
+      ],
+      "prompt_tokens": 16384,
+      "output_tokens": 128
+    },
+    "quality-control": {
+      "prefill_argmax_id": 785,
+      "argmax_margin": 0.617279052734375,
+      "frontiers": 129,
+      "run_complete": true
+    },
+    "quality-candidate": {
+      "prefill_argmax_id": 7984,
+      "argmax_margin": 0.10233688354492188,
+      "frontiers": 129,
+      "run_complete": true
+    }
+  },
+  "r2_quality": {
+    "classification": "output_divergence",
+    "same_output_ids": false,
+    "first_different_output_index": 0,
+    "aligned_frontiers": 1,
+    "excluded_after_prefix_divergence": 256,
+    "prefill_max_abs_logit_error": 1.8173866271972656,
+    "prefill_rmse": 0.36092390145050046,
+    "quality_threshold_applied": false,
+    "comparison_sha256": "48b751a7a8933d147207e0b9f935b7dc1191fc5a73a38acee212cfb9cf0b4730",
+    "full_f32_witnesses_retained_under_run_and_remote_not_committed": {
+      "quality-control": "b125dd04479e6746d764a7be85f73a4002ccb6d845a244444ffa5d66bc35fa47",
+      "quality-candidate": "584ab91acfa9d376ba8cfa28c988d15f4360eebb2c91804ded8c77e1d8e0b3dd"
+    }
+  },
+  "prefill_tps_change_percent": 0.22804585863021032,
+  "decode_tps_change_percent": -0.05013483064044699,
+  "one_pair_is_not_a_statistical_speedup": true,
+  "independent_task_quality_established": false,
+  "r2_strong_closure_verified": true,
+  "future_gpu_grant": false
+}

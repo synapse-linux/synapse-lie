@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-09T10:25:33.371593+00:00",
+  "release_sha256": "3b370f334150dfb2eb163380a9b9093282dda3b343383a3267d88c0976902685",
+  "supervisor_retired": true,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "original_leases_free": true,
+  "artifacts_verified": true,
+  "model_stats_unchanged": true,
+  "command_exit_codes": {
+    "quality-control": 0,
+    "quality-candidate": 0,
+    "control": 0,
+    "candidate": 0
+  }
+}

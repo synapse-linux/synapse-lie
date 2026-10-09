@@ -58,9 +58,28 @@ is byte-identical; both saved binaries validate the fixed IDs without model
 or GPU access; focused normal CTest passes 2/2 in each arm and ASan/UBSan CTest
 passes 2/2 outside ptrace. The first synthetic comparison test incorrectly
 encoded a non-greedy token, so its original CTest exit 8 is retained; the
-corrected fixture passes. No original-weight GPU run of the new mode has yet
-occurred. Full-model numerical and independent task-quality acceptance remain
-open, as does GPU performance of the fast-SwiGLU candidate.
+corrected fixture passes. The mode then ran original antirez
+GLM-5.3-Flash Q2 weights on `.157`, with the exact saved physical IDs, in
+admitted window `glm53-kyojin-fast-swiglu-20261009-r2`. Both quality commands
+exited 0, emitted 129 complete frontiers (prefill plus 128 decode) and passed
+the analyzer's binary hash, offset, argmax and greedy-ID checks. The full
+F32 files each have SHA256 recorded in
+[the trial record](../config/glm53-kyojin-fast-swiglu-trial.json) and remain
+in persistent local `run/glm53-kyojin-fast-swiglu-20261009-r2/evidence-remote/`
+and the matching remote `run/` directory. Only their compact JSONL and
+[comparison](../evidence/glm53-kyojin-fast-swiglu-20261009-r2/quality-comparison.json)
+are tracked in Git.
+
+The matched prefill frontier differs: control argmax ID 785, candidate 7984;
+maximum absolute logit difference `1.8173866271972656`, RMSE
+`0.36092390145050046`. The control argmax margin is `0.617279052734375`.
+The output diverges at generated token zero, so 256 later frontiers are
+excluded from cross-arm numerical comparison: they depend on different
+generated prefixes. The independent canonical core run reproduced the same
+first-token difference. This is enough to reject fast-exp promotion under
+the quality-preservation requirement, without inventing a logit threshold.
+Task-quality scoring and recurrent-state comparison remain open.
+
 An initial read-only `.155` reachability preflight was refused on SSH port22
 after bypassing the local SSH configuration problem; it acquired no lease,
 staged no file and started no GPU job.
