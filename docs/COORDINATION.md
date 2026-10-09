@@ -27,6 +27,13 @@ and reported three of three peer declarations before staging. Read-only local
 hash checks confirm both this file and the r5 manifest SHA. GLM has
 no `.157` job, FD, lease, waiter, reservation or future grant and continues
 offline source/trace analysis. [Exact declaration and delivery status](../config/glm53-non-use-157-halo-original-core19-r5.json).
+The Q2 owner later reported r5 run exit 1, zero of 19 task receipts, reward-1
+count zero and zero exceptions. Its watcher exited 0 after collection,
+independent review, strong closure and three notices. Read-only hashes of the
+retained `strong-closure.json` and `release.json` match the reported SHA256
+`af233628a5fb76d4d6ec1321b8ab02d56c5e1369ed285f02588cff0a24095271`
+and `d308bb76e781383dfc01ff6f5695869b90ccfc45ac3550a4acec748ffdcaa8aa`.
+This r5 outcome is separate from the fresh r6 window above.
 
 GLM lossless rate r3 is now strongly closed. Three same-window 16K physical-ID
 arms and the runner exited0. Independent review and a second closure scan
