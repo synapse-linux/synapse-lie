@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The first complete ModelOpt text cold-load resource chain now has a C17
+owner: one Reader, two-layer read-ahead, source/preparation scope, resident GPU
+arrays and checked retirement. The caller still supplies n-gram table mapping
+and prefetch, and the outer model forward and serving binder remain open.
+Local source syntax is the only current verification.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-cold-load-resource-owner--2026-10-09).
+
 The shared CUDA resident store now owns persistent GPU arrays for native
 model loaders. It supplies the ModelOpt preparation callbacks and retains
 partial allocations for checked cleanup. The ModelOpt cold owner still needs

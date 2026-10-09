@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_cold_*` owns a one-shot ModelOpt text loading chain over
+the shared queued CUDA memory parent. The caller gives explicit Reader,
+read-ahead, source, resident and HOST metadata budgets, plus PLE table hooks.
+`weights()` returns a borrowed pointer only after successful cold submission;
+the caller must retire all model/table borrowers before checked close.
+`snapshot()` separates layer submissions from GPU completion.
+[Scope](ALGORITHM-PARITY.md#modelopt-cold-load-resource-owner--2026-10-09).
+
 `lie_cuda_resident_store_*` is a creator-owned, budgeted array registry over
 the shared CUDA memory queue. It supplies the `allocate`, `take` and `adopt`
 callbacks of `lie_cuda_qwen_weight_resident`. A successful transfer owns the

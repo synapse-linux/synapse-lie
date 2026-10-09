@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt cold-load resource owner — 2026-10-09
+
+A C17 owner now connects Reader, two-layer ReadAhead, GPU weight source,
+persistent arrays, the complete text preparation call order and checked
+retirement. PLE table map/prefetch stays an external hook. Outer forward,
+serving admission and CUDA qualification are still open; this is local source
+conversion, not a successful original-weight inference run.
+
 ## Shared CUDA resident array owner — 2026-10-09
 
 A generic C17 persistent GPU array store now supplies the ModelOpt

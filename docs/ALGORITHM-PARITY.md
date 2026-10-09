@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt cold-load resource owner — 2026-10-09
+
+`lie_cuda_modelopt_cold` now owns the existing CUDA direct Reader, original
+two-layer ReadAhead queue, creator/source pins, persistent GPU array store,
+preparation scope and layer event window for the entire text load. It queues
+current and next decoder groups separately, marks source shards for page
+release, drops unused current results after layer submission, and admits
+ModelOpt PLE table map/prefetch through required external hooks. Checked close
+retires preparation loans before joining readers and retiring resident GPU
+arrays. The owner exposes completed source metadata only after a successful
+load. No outer ModelOpt forward/serving binder uses it yet, table mapping is
+still caller supplied, and CUDA/numerical/performance parity is unverified.
+
 ## Shared CUDA resident array owner — 2026-10-09
 
 The new C17 store binds the existing CUDA memory queue to persistent model
