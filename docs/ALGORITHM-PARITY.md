@@ -1,6 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Current ModelOpt TP1 text 1:1 closure
+
+Scope: the pinned TensorFold v0.6.1 ModelOpt checkpoint, one GPU, prepared
+physical token IDs, serial text AR. MTP and vision are owned by other forks.
+
+- [x] C17 owner, complete CUDA text target and physical-token benchmark link.
+- [x] Source wiring for mapped/SSD PLE, KV BF16/INT8/INT4 and opt-in FP8
+  prompt/shared-MoE precision; ordinary serial decode selects eager forward.
+- [ ] Finish a source-by-source correspondence ledger for the checkpoint's
+  selected weight preparation, numerical dispatch and forward/commit/sampling
+  order. The presence of code or a successful link does not close this item.
+- [ ] Correct any remaining concrete mismatches found by that ledger. The
+  current source review does not prove that no such mismatches remain.
+- [ ] Run one grouped original/native comparison with identical prepared IDs,
+  options and context: generated IDs plus intermediate State/logits at the
+  first divergence. This has been postponed until the functional ledger closes.
+- [ ] Then qualify optional precision/cache/storage branches and measure
+  matched prefill/decode performance through the required long contexts.
+
+The current benchmark exposes greedy TP1 serial inference. Full TensorFold
+API coverage, collective serving, grammar artifact construction, MTP and
+vision are separate from this baseline acceptance.
+
 ## ModelOpt SSD PLE selection in the actual client — source conversion, 2026-10-09
 
 The pinned TensorFold engine selects sparse SSD n-gram reads with
