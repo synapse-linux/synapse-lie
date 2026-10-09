@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX PLE normalization order — 2026-10-09
+
+The retained TensorFold `_ple_gate.ptx` and `_ple_conv.ptx` show separate
+`div.full.f32(total, 2560)`, F32 epsilon addition, `sqrt.approx.ftz.f32`,
+then `div.full.f32(1, root)` for the selected PLE normalization. The native
+gate and convolution had instead used an FMA with a rounded reciprocal of
+2560. All four PLE inverse-RMS call sites now use the existing shared
+`inverse_rms_divide` sequence, matching the original source and retained PTX
+operation boundaries. HC normalization still has its own fused path.
+
+This is a source-level numerical correction, not a compiled or measured
+result. Current CUDA build, PLE intermediates, complete model output and
+matched performance remain in the postponed grouped campaign.
+
 ## Patched MLX affine4 PLE embedding reuse — 2026-10-09
 
 Pinned `glue.py::_ple_embed` dequantizes each selected n-gram value once,

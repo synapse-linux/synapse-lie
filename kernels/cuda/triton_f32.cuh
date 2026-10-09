@@ -26,9 +26,10 @@ __device__ __forceinline__ float sqrt_approx_ftz(float x) {
     asm("sqrt.approx.ftz.f32 %0,%1;" : "=f"(out) : "f"(x));
     return out;
 }
-// Preserve the existing normalization bindings explicitly. HC/RMS and PLE
-// use the fused mean; preparation/pooling use separate division and addition.
-// Source extraction does not prove these bindings match every installed kernel.
+// Keep both normalization sequences explicit. HC/RMS uses the existing fused
+// mean; PLE gate/convolution and attention preparation/pooling use the
+// original separate division and epsilon addition. Selected generated-kernel
+// correspondence remains an independent acceptance gate.
 __device__ __forceinline__ float inverse_rms_fma(float total,float reciprocal_dims,float epsilon) {
     return divide(1.f,sqrt_approx_ftz(__fmaf_rn(total,reciprocal_dims,epsilon)));
 }

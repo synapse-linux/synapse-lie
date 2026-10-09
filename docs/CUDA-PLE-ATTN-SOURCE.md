@@ -37,6 +37,11 @@ conversion before the sum stores. Arithmetic source order is mapped, while
 current generated instructions, exact output bytes and performance remain
 unaccepted. This does not change the historical artifact or claim a GPU run.
 
+The later [PLE normalization correction](PROGRESS.md#patched-mlx-ple-normalization-order--2026-10-09)
+also replaces the native fused mean in gate and convolution with the original
+PTX's separate FP32 division and epsilon addition. The historical gate/conv
+description below predates that numerical source change.
+
 ## Source changes
 
 | Operator | Selected source change | Preserved scope |
