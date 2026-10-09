@@ -12,6 +12,9 @@ prefill consumers. The GPU remains the executor for these calculations. The
 ModelOpt outer forward still does not call this target. Local C17 syntax passes;
 CUDA build, numerical parity and performance are deferred until source closure
 and coordinated GPU access.
+The original shared expert uses the separate Triton `_fp4mm` block-FP4 path;
+neither the new routed kernel nor `qmmf` replaces it. Its conversion and
+the ModelOpt dispatch remain open source work.
 [Parity scope](ALGORITHM-PARITY.md#nvfp4-grouped-expert-numerical-source--2026-10-09).
 
 ## NVFP4/FP8 prompt GEMM source — 2026-10-09

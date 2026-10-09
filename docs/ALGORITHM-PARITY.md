@@ -17,6 +17,13 @@ and scheduling.
 The source comparison and strict C17 syntax check pass locally. The kernel is
 not yet called by the ModelOpt model forward. CUDA compilation, output parity
 and performance remain unverified; the local machine has no CUDA compiler.
+The shared expert follows a different original path:
+`families/qwen4_exp/cuda/nvfp4.py::_fp4mm` is a Triton BF16 dot over each
+16-input FP4 block, followed by its block scale and ordered split-K reduction.
+The CUDA `qmmf` and `prompt` ports serve `cuda/nvfp4/linear.py` and are not a
+drop-in algorithmic replacement for this shared-expert path. That Triton
+kernel and the outer ModelOpt dispatch still need conversion before 1:1
+source closure can be claimed.
 
 **Current source status:** the engine is not wholly 1:1. The
 [remaining implementation gaps](#current-remaining-implementation-gaps--2026-10-08)
