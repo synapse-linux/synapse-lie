@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **20 checked, 21 open**. Two checks expose previously
+Current checklist: **21 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,10 +12,10 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update: `ed18a9ad` checked **selected attention chunk inputs
-and merge at the operator boundary** using the existing direct original/native
-CUDA comparison (248 matching fields in 13 cases). No later checkbox has been
-closed. The separate mixed-request KV position/commit transition remains open.
+Latest checkbox update: the selected HC prefill arithmetic and BF16 boundaries
+are now checked **at source level** against the pinned Python branches. The
+separate current-build HC row-shape/numerical qualification remains open.
+The preceding operator-level attention check is recorded in `ed18a9ad`.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -81,7 +81,22 @@ and the text frontend on their separate tracks.
   prefix acceptance and request retirement in mixed concurrent rounds. The
   native same-queue operand detachment/restoration is an additional ownership
   path; the ordinary source mapping and C1 witnesses do not qualify it.
-- [ ] Match HC prefill arithmetic, BF16 boundaries and selected row shapes.
+- [x] Match selected HC prefill arithmetic and BF16 boundaries at source level.
+  Pinned `forward.hc_block/_readout_plain` selects a write/norm fuser only for
+  prompt rows >16 after its byte-exact device check, then fragment down QMM,
+  rounded BF16 activation/inject, and either tiled up/mix for eligible rows
+  >=512 after its own check or fragment up QMM plus mix. Native
+  `cuda_qwen_collective_forward.c`, `cuda_hc_prompt.c` and the two HC self-check
+  owners keep these gates and their fallback. Pinned `hc_fused.py`, `glue.py`
+  and `hc_upmix.py` have the same ordered partial/stream/group reductions,
+  BF16 writeback, activation, projection and mix boundaries as native
+  `hc_write_norm.cu`, `hc.cu` and `hc_prefill_upmix.cu`; the selected fragment
+  group32 prefill QMM numerical body retains the pinned source. This is a
+  source/operand review, not current-build machine-code or numerical evidence.
+- [ ] Qualify HC prefill generated arithmetic and output values at the selected
+  row shapes, including ordinary, write/norm and >=512 tiled up/mix branches.
+  The source mapping above does not establish emitted register bits, async
+  staging, current-build equality or throughput.
 - [x] Match the selected HC prompt branch and packed-weight choice at source
   level. Pinned `weights.hc` prepares both tiled decode and fragment prefill
   faces. Pinned `forward._readout_plain` takes the fragment down projection,

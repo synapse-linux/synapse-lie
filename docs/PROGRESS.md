@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX HC prefill source gate — 2026-10-10
+
+The [active 1:1 roadmap](ALGORITHM-PARITY.md) now checks the selected HC
+prefill arithmetic and BF16 boundaries at source level. The reviewed path
+includes the guarded write/norm selection, fragment group32 down/up, BF16
+activation and injection, eligible tiled up/mix, ordered stream reductions
+and both self-check fallbacks. Current-build row-shape values, generated
+instructions and performance remain a separate open item. This review made
+no numerical source edit and ran no build, GPU command or benchmark.
+
 ## Patched MLX prefix-fork failure rollback — 2026-10-10
 
 The selected C17 prefix-reuse path now follows `prefixes.slot_for` when a
