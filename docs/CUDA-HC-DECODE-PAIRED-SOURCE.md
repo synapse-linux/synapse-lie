@@ -5,15 +5,19 @@ The later one-row dispatch correction also selects this paired asynchronous
 shared-memory body for rows=1 down and up/mix. Its former register-transport
 specialization remains in source but is no longer called by the tiled launch
 wrappers. Retained current-pin SM121 TTGIR confirms four raw shared slots and
-five outer pairs in the original C1 case. This later edit is unbuilt and unrun;
-the resource figures for the preceding binary and exact evidence are in the
-[source receipt](benchmarks/2026-10-09/hc-selected-async-source.json).
+five outer pairs in the original C1 case. This later edit compiled and linked
+under the dedicated `.158` lease but has not run the model. The new binary
+lists only shared HC instantiations; source and build evidence are in the
+[source receipt](benchmarks/2026-10-09/hc-selected-async-source.json) and
+[build receipt](benchmarks/2026-10-09/hc-async-build.json).
 
 Following `6a21b77d`, selected original affine4 text decode now uses the
 paired raw-input HC executor in `kernels/cuda/hc_tiled.cuh`. Actual existing
 guarded and unguarded C17 norm/down and up/mix launch wrappers select it for
 tiled weights. There is no new client or HTTP-specific inference route.
-Source is uncompiled/unrun; all builds, preparation and tests remain postponed.
+This initial source increment was uncompiled at its own checkpoint. Later
+builds culminated in the linked `da3d64ee` correction above; model execution,
+numerical qualification and performance tests remain postponed.
 
 ## Original source and direct-load policy
 

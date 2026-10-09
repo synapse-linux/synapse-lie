@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## One-row HC async source built on dedicated `.158` — 2026-10-09
+
+The corrected checkpoint `da3d64ee` synchronized nine changed tracked files
+after the previous 4,609-file manifest, verified all 4,611 current tracked
+hashes, compiled `hc_fused.cu` and linked `synapse-lie-bench` under the
+dedicated lease. Supervisor and child exited 0, six thermal/resource samples
+have zero violations, and an independent nonblocking postflight reacquired
+the lease and matched the executable SHA-256. The current resource dump lists
+only the shared HC instantiations for tiled down/upmix: down uses 56 registers
+and 10,880 shared bytes, up/mix 55 registers and 7,168 shared bytes. The former
+one-row register instantiations are absent. This proves compilation and selected
+binary transport, not exact original layout, numerical equality or speed.
+No model, GPU kernel, test or benchmark was run; the reused build tree still
+has an older configured `LIE_BUILD_ID`.
+[Build and resource receipt](benchmarks/2026-10-09/hc-async-build.json).
+
 ## Patched MLX one-row HC selects the original async layout — 2026-10-09
 
 The retained current-pin SM121 TensorFold `_qmm_hcdown` and `_qmm_upmix`
@@ -11,9 +27,9 @@ through the existing paired shared pipeline for both HC down and up/mix;
 multirow dispatch and C17 ownership stay as before. The previous executable
 used 127 registers/0 shared bytes for one-row down, compared with the
 original's 80 registers/12,800 shared bytes; its selected native resource
-figures do not describe this new source. The latest HC edit is not yet built or
-run. Exact values, generated layout, and performance remain open in the
-postponed grouped campaign.
+figures do not describe this new source. The edit now compiles and links under
+the dedicated lease, without model execution. Exact values, generated layout,
+and performance remain open in the postponed grouped campaign.
 [Source and resource receipt](benchmarks/2026-10-09/hc-selected-async-source.json).
 
 ## Patched MLX PLE embedding transpose restored — 2026-10-09

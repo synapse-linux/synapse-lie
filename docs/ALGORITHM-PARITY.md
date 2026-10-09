@@ -59,7 +59,8 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   four raw slots and five ordered outer group pairs; the preceding native
   one-row register specialization bypassed that transport. This closes the
   selected source dispatch difference, not generated-layout, numerical or
-  performance acceptance. The latest HC source is unbuilt.
+  performance acceptance. The latest HC source compiles and links, without
+  model execution.
   [Source receipt](benchmarks/2026-10-09/hc-selected-async-source.json).
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
@@ -75,8 +76,11 @@ The marks below distinguish implemented source from an accepted 1:1 result:
 - [x] Checkpoint `18d03bbf` compiled the corrected PLE CUDA object and linked
   `synapse-lie-bench` under the dedicated `.158` lease, without running it.
   [Build receipt](benchmarks/2026-10-09/ple-embed-build.json).
-- [ ] Build the subsequent HC one-row dispatch correction after functional
-  source closure; the previous linked binary predates it.
+- [x] Checkpoint `da3d64ee` compiled the HC one-row dispatch correction and
+  linked `synapse-lie-bench` under the dedicated `.158` lease, without running
+  it. The new binary lists only the selected shared HC instantiations; its
+  build label remains stale because the configured tree was reused.
+  [Build receipt](benchmarks/2026-10-09/hc-async-build.json).
 - [ ] Run focused CTest plus ASan/UBSan for changed lifetime, parser and metrics
   boundaries after functional source closure. Old binaries and individual
   kernel results cannot qualify current source.

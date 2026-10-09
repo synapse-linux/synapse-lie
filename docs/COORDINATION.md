@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` HC async build closed — 2026-10-09
+
+The one incremental device-hidden build of source checkpoint `da3d64ee`
+verified the previous and current full tracked manifests, compiled
+`hc_fused.cu` and linked `synapse-lie-bench`. Supervisor and child exited 0;
+six monitor samples had no violations. The owned child retired, and an
+independent nonblocking postflight reacquired the same lease
+`66306/35395086` and confirmed the executable hash. Read-only resource
+inspection found no selected one-row register HC instantiations. One SCP and
+one read-only inspection timed out, then succeeded on retry; the unsuccessful
+exits are retained locally. No model, test, benchmark or `.157` action
+occurred; no standing admission follows.
+[Exact receipt](benchmarks/2026-10-09/hc-async-build.json).
+
 ## Dedicated `.158` PLE correction build closed — 2026-10-09
 
 The single device-hidden incremental build of checkpoint `18d03bbf` verified
