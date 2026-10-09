@@ -40,11 +40,13 @@ separate from subsequent integration results.
 [Implementation mapping](ALGORITHM-PARITY.md#ple-table-scale-source-conversion).
 
 The coordinator source increment follows `82badd35`; the separate table mapping
-and forward-lock extension follows `93e40168`. The SDK-built serial
-`synapse-lie-bench` source selects the C17 coordinator through
-`LIE_CUDA_NATIVE_WEIGHT_LOADING`; no binary has been rebuilt or tested.
-The owner's explicit instruction postpones configure/build/HOST/sanitizer/SDK
-and GPU campaigns until the remaining functional conversion is complete.
+and forward-lock extension follows `93e40168`. The production
+`synapse-lie-bench` source now selects the C17 coordinator through
+`LIE_CUDA_NATIVE_WEIGHT_LOADING` for both serial and five-slot collective
+clients. The collective connection has only local HOST compilation and focused
+CPU-owner checks. No CUDA binary has been rebuilt and no original-weight run
+has qualified the new route. GPU campaigns remain postponed until the
+remaining functional conversion is complete.
 
 The original flow is TensorFold 17c73e189f5e6a5304cda7ea37f086f9c49b4788,
 recipe 4c0dea8ebe93a1d445d6a716b5a38995ff6e9362 and numerical extraction

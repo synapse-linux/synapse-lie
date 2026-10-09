@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX collective cold-load source connection — 2026-10-09
+
+The five-slot `--gdn-flow collective` client now selects the same native GPU
+cold-weight loader and deferred PLE table startup as the serial client. Its
+capacity geometry uses five slots even for one active request, matching the
+patched recipe's `streams=5` startup; the default prompt-row selection now
+comes from `TENSORFOLD_PREFILL_ROWS` on both paths. This closes one source
+selection gap in the actual C1 route, not the complete `MultiDecoder` algorithm
+gate. The host collective client compiles with native loading enabled; focused
+CPU owner CTest passes in the regular and ASan/UBSan builds. The initial
+sanitizer CTest exited 8 because LeakSanitizer could not run under the current
+ptrace environment; a second run with leak detection disabled passed. No CUDA
+build, original-weight run, State/logit comparison or performance test was
+performed. The previously estimated 70% source conversion is unchanged and
+is not a measured acceptance percentage.
+
 ## Corrected patched MLX C1 executor selection — 2026-10-09
 
 The pinned original recipe client starts TensorFold with five streams. Its

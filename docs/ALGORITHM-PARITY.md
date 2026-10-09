@@ -26,7 +26,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   `states=False`. The existing equal output IDs therefore do not close this
   whole-path source gate. Qualify the native collective C1 path against the
   original five-stream path, or change and disclose the reference scope before
-  claiming 1:1. [Source-bound diagnostic](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json).
+  claiming 1:1. The collective bench source now selects native GPU cold loading,
+  deferred PLE startup and five-slot capacity admission, but has only local
+  compile and CPU-owner checks. [Source-bound diagnostic](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json).
 - [x] Original source, default recipe patch, model identity and provenance are
   pinned. [Reference and actual original runs](TENSORFOLD-V061.md).
 - [x] The native C17 core owns weight/State/resource lifetimes, reactive
