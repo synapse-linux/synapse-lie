@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM exact NON USE for proposed Q2 corpus baseline — 2026-10-09 UTC
+
+The root thread proposed an 8K Q2 corpus baseline on `.157`, manifest
+`9d7765b025ac2a5b6a72504655c6402594fd79db41950a7f7064f7e5e78db093`.
+GLM withdrew its pending r3 handover request and declared exact NON USE
+through stage, run, collection/hash, independent review, owned group/container
+closure, release of five original FDs and four final notices. All four
+withdrawal messages were accepted by `codex queue` (exit0); no peer ACK or
+Q2 admission is inferred. GLM has no `.157` job, FD, lease, waiter,
+reservation or future grant and continues local source analysis.
+[Exact declaration](../config/glm53-non-use-157-halo-q2-corpus8k-baseline-20261009-r1.json).
+
 ## GLM frozen gate code-difference audit — 2026-10-09 UTC
 
 The exact five SHA256-pinned r3 executables were compared at gfx1151 bundle

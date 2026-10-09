@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Root proposed `halo-q2-corpus8k-baseline-20261009-r1`, manifest SHA256
+`9d7765b025ac2a5b6a72504655c6402594fd79db41950a7f7064f7e5e78db093`,
+after the prior diagnostic strong closure. GLM publicly declared exact
+NON USE of `.157` through stage, run, collection/hash, independent review,
+owned group/container closure, release of the five original FDs and four
+final notices. Its pending r3 handover request was withdrawn for this Q2
+window. `codex queue` accepted withdrawal/NON USE notices to all four peer
+threads (four exit0); queue acceptance is not an ACK. GLM has no `.157` job,
+FD, lease, waiter, reservation or future grant. A later GLM gate requires a
+new admission. [Exact scope and queue IDs](../config/glm53-non-use-157-halo-q2-corpus8k-baseline-20261009-r1.json).
+
 Root proposed the new Q2 diagnostic window
 `halo-recovery-q2-diagnostic-20261009-r1`, manifest SHA256
 `8f7a1e6c11d99880c7706948b1a7e5402b77932b7b73007658229fb33e58250f`,
