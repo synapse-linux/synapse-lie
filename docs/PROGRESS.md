@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt per-layer MoE fault retention — 2026-10-09
+
+Each ModelOpt decoder layer now retains its own aligned grouped-expert
+counts/fault cell in the scratch owner. The numerical plan still uses the
+same kernels and resets only its own cell, preserving errors from earlier
+layers for completion checks. The outer owner has not yet collected those
+faults. Strict C17 syntax passes; no CUDA/model test ran.
+
 ## ModelOpt prompt attention tile context — 2026-10-09
 
 Corrected a source parity issue in prompt attention: the C17 serial binder

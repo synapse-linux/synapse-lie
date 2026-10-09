@@ -3,11 +3,19 @@
  * 17c73e189f5e6a5304cda7ea37f086f9c49b4788. LICENSE/NOTICE retained.
  * Descriptor/resource ownership is LIE C17; numerical kernels stay on CUDA. */
 #include "lie/cuda_modelopt_bind.h"
+#include <stdint.h>
 #include <stdio.h>
 
 static lie_status bad(lie_error *e,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
     return LIE_INVALID;
+}
+static lie_cuda_span counts_cell(lie_cuda_span owner,uint32_t layer) {
+    uint64_t at=(uint64_t)layer*16;
+    if(!owner.data || at>owner.bytes || 16>owner.bytes-at ||
+       at>UINTPTR_MAX-(uintptr_t)owner.data)
+        return (lie_cuda_span){0};
+    return (lie_cuda_span){(char*)owner.data+at,16};
 }
 lie_status lie_cuda_modelopt_bind_serial_compute(
     const lie_qwen_modelopt_text_weights *catalogue,
@@ -90,11 +98,13 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
             ++attn;
         } else return bad(e,"ModelOpt serial decoder has an unsupported branch");
         if(s!=LIE_OK)return s;
+        lie_cuda_span counts=counts_cell(scratch->span[LIE_MODELOPT_SCRATCH_MOE_COUNTS],i);
+        if(!counts.data)return bad(e,"ModelOpt layer has no persistent MoE fault cell");
         if(a.weights->shared_face)
             s=lie_cuda_modelopt_bind_face_moe(b,scratch,&a.weights->moe.face,
-                resources->rows,0.f,resources->moe_launches,&a.face_moe,e);
+                resources->rows,0.f,counts,resources->moe_launches,&a.face_moe,e);
         else s=lie_cuda_modelopt_bind_plain_moe(b,scratch,&a.weights->moe.plain,
-                resources->rows,0.f,resources->moe_launches,&a.plain_moe,e);
+                resources->rows,0.f,counts,resources->moe_launches,&a.plain_moe,e);
         if(s!=LIE_OK)return s;
         layers[i]=a;
     }

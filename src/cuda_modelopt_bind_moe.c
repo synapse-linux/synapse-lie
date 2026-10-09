@@ -20,7 +20,7 @@ static int views(const lie_cuda_qwen_buffers_view *b,
         s->layout->options.abi_version==LIE_CUDA_MODELOPT_SCRATCH_ABI;
 }
 static lie_cuda_moe_args route(const lie_cuda_qwen_buffers_view *b,
-    lie_cuda_span router,uint32_t rows,float limit,
+    lie_cuda_span router,uint32_t rows,float limit,lie_cuda_span counts,
     const lie_cuda_modelopt_moe_launches *launches) {
     const lie_cuda_span *p=b->tensors;
     lie_cuda_moe_args r={.abi_version=LIE_CUDA_MOE_ABI,.struct_bytes=sizeof(r),
@@ -34,7 +34,7 @@ static lie_cuda_moe_args route(const lie_cuda_qwen_buffers_view *b,
         .experts=b->layout->experts,.prefill=b->layout->options.moe_prefill,
         .route_tile=16,.stream=b->stream,.picks=p[LIE_QWB_MOE_PICK],
         .members=p[LIE_QWB_MOE_MEMBERS],.items=p[LIE_QWB_MOE_ITEMS],
-        .counts=b->moe_counts_backing,.rank=p[LIE_QWB_MOE_RANK],
+        .counts=counts,.rank=p[LIE_QWB_MOE_RANK],
         .hist=p[LIE_QWB_MOE_HIST]};
     return r;
 }
@@ -77,12 +77,13 @@ static lie_cuda_nvfp4_slot_copy_args copy(const lie_cuda_moe_args *r,
 lie_status lie_cuda_modelopt_bind_plain_moe(const lie_cuda_qwen_buffers_view *b,
     const lie_cuda_modelopt_scratch_view *s,
     const lie_cuda_qwen_modelopt_plain_moe_weights *w,uint32_t rows,float limit,
+    lie_cuda_span counts,
     const lie_cuda_modelopt_moe_launches *launches,
     lie_cuda_nvfp4_moe_args *out,lie_error *e) {
     if(!views(b,s,rows) || !w || !launches || !out)
         return bad(e,"ModelOpt plain MoE resources differ from the buffer window");
     lie_cuda_nvfp4_moe_args a={.abi_version=1,.struct_bytes=sizeof(a)};
-    a.route=route(b,w->plain.router,rows,limit,launches);
+    a.route=route(b,w->plain.router,rows,limit,counts,launches);
     routed(&a.route,&w->routed,launches->numerical,
         &a.routed_gate_up,&a.routed_down);
     const lie_cuda_moe_args *r=&a.route;
@@ -112,12 +113,13 @@ lie_status lie_cuda_modelopt_bind_plain_moe(const lie_cuda_qwen_buffers_view *b,
 lie_status lie_cuda_modelopt_bind_face_moe(const lie_cuda_qwen_buffers_view *b,
     const lie_cuda_modelopt_scratch_view *s,
     const lie_cuda_qwen_modelopt_face_moe_weights *w,uint32_t rows,float limit,
+    lie_cuda_span counts,
     const lie_cuda_modelopt_moe_launches *launches,
     lie_cuda_nvfp4_face_moe_args *out,lie_error *e) {
     if(!views(b,s,rows) || !w || !launches || !out)
         return bad(e,"ModelOpt face MoE resources differ from the buffer window");
     lie_cuda_nvfp4_face_moe_args a={.abi_version=1,.struct_bytes=sizeof(a)};
-    a.route=route(b,w->shared.router,rows,limit,launches);
+    a.route=route(b,w->shared.router,rows,limit,counts,launches);
     routed(&a.route,&w->routed,launches->numerical,
         &a.routed_gate_up,&a.routed_down);
     const lie_cuda_moe_args *r=&a.route;

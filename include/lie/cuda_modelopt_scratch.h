@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_SCRATCH_ABI 2u
+#define LIE_CUDA_MODELOPT_SCRATCH_ABI 3u
 typedef enum {
     LIE_MODELOPT_SCRATCH_DOWN_F32,
     LIE_MODELOPT_SCRATCH_HC_DOWN_PARTIALS,
@@ -23,6 +23,7 @@ typedef enum {
     LIE_MODELOPT_SCRATCH_SELECTED_PSS,
     LIE_MODELOPT_SCRATCH_GATHER_STATUS,
     LIE_MODELOPT_SCRATCH_EMBEDDING_STATUS,
+    LIE_MODELOPT_SCRATCH_MOE_COUNTS,
     LIE_MODELOPT_SCRATCH_COUNT
 } lie_cuda_modelopt_scratch_id;
 typedef struct {
@@ -45,6 +46,8 @@ typedef struct {
  * disjoint for one MoE's gate/up and down descriptors. Three further arrays
  * hold shared gate/up, activation and down results; PLE key/value use the face
  * bank partials at their earlier stage. Sequential layers reuse the arrays.
+ * One 16-byte-aligned counts cell per decoder layer retains each routed
+ * expert fault until completion, despite the numerical plan's per-call reset.
  * moe_prefill=2 follows prefill; 0/1 selects the original independent MoE
  * pair format. The serial decode Buffer uses prefill=0, moe_prefill=1.
  * MXFP8 prompt runs conservatively plan their lane fallback if

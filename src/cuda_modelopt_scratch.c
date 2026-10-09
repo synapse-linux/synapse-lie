@@ -136,6 +136,7 @@ lie_status lie_cuda_modelopt_scratch_plan(const lie_qwen_modelopt_text_weights *
     l.bytes[LIE_MODELOPT_SCRATCH_SELECTED_PSS]=(uint64_t)o->max_ends*(cfg->hidden/256)*cfg->hc_streams*4;
     l.bytes[LIE_MODELOPT_SCRATCH_GATHER_STATUS]=4;
     l.bytes[LIE_MODELOPT_SCRATCH_EMBEDDING_STATUS]=4;
+    l.bytes[LIE_MODELOPT_SCRATCH_MOE_COUNTS]=(uint64_t)cfg->layers*16;
     for(uint32_t i=0;i<LIE_MODELOPT_SCRATCH_COUNT;++i) {
         if(l.bytes[i]>UINT64_MAX-l.total_bytes)
             return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt scratch total bytes overflow");

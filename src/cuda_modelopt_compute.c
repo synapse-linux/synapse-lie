@@ -4,6 +4,7 @@
  * State, staging and fault publication remain outside this numerical chain. */
 #include "lie/cuda_modelopt_compute.h"
 #include <cuda_runtime_api.h>
+#include <stdint.h>
 #include <stdio.h>
 static lie_status invalid(lie_error *e,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
@@ -16,6 +17,10 @@ static lie_cuda_modelopt_pending pending_from(const lie_cuda_modelopt_layer_args
         .y=r->pair_output,.weights=r->weights,.inject=a->mlp_hc.inject,
         .fault={(char*)r->plan.counts.data+8,4}};
     return p;
+}
+static lie_cuda_span moe_counts(const lie_cuda_modelopt_layer_args *a) {
+    return a->weights->shared_face?a->face_moe.route.plan.counts:
+        a->plain_moe.route.plan.counts;
 }
 lie_status lie_cuda_modelopt_compute_validate(const lie_cuda_modelopt_compute_args *a,lie_error *e) {
     const lie_qwen_mlx_config *cfg=a?lie_qwen_modelopt_text_weights_config(a->catalogue):NULL;
@@ -65,6 +70,13 @@ lie_status lie_cuda_modelopt_compute_validate(const lie_cuda_modelopt_compute_ar
             ++ple;
         }
         s=lie_cuda_modelopt_layer_forward_validate(layer,e);if(s!=LIE_OK)return s;
+        lie_cuda_span counts=moe_counts(layer);
+        uintptr_t at=(uintptr_t)counts.data;
+        for(uint32_t j=0;j<i;++j) {
+            uintptr_t prior=(uintptr_t)moe_counts(a->layer+j).data;
+            if(at<prior+12 && prior<at+12)
+                return invalid(e,"ModelOpt layers must retain distinct MoE fault cells");
+        }
     }
     if(ple!=cfg->ple_count)return invalid(e,"ModelOpt compute omitted a configured PLE");
     lie_cuda_modelopt_finish_args finish=a->finish;

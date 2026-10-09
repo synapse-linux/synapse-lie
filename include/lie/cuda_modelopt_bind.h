@@ -37,10 +37,12 @@ lie_status lie_cuda_modelopt_bind_face(const lie_cuda_qwen_buffers_view *,
 lie_status lie_cuda_modelopt_bind_plain_moe(const lie_cuda_qwen_buffers_view *,
     const lie_cuda_modelopt_scratch_view *,
     const lie_cuda_qwen_modelopt_plain_moe_weights *,uint32_t rows,float limit,
+    lie_cuda_span counts,
     const lie_cuda_modelopt_moe_launches *,lie_cuda_nvfp4_moe_args *,lie_error *);
 lie_status lie_cuda_modelopt_bind_face_moe(const lie_cuda_qwen_buffers_view *,
     const lie_cuda_modelopt_scratch_view *,
     const lie_cuda_qwen_modelopt_face_moe_weights *,uint32_t rows,float limit,
+    lie_cuda_span counts,
     const lie_cuda_modelopt_moe_launches *,lie_cuda_nvfp4_face_moe_args *,lie_error *);
 /* The caller stages original n-gram table rows and owns one state tail and
  * four distinct device U32 status words (upstream, embed, gate, final).

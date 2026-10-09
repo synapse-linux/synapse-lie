@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+ModelOpt scratch ABI 3 reserves 16 aligned DEVICE bytes per decoder layer
+for the grouped-expert plan's 12-byte counts/fault cell. The serial binder
+passes one distinct cell to each layer's unchanged NVFP4 numerical path;
+whole-chain validation rejects overlap. The outer owner reads all cells
+after completion before publishing output or reusing scratch.
+[Scope](ALGORITHM-PARITY.md#modelopt-per-layer-moe-fault-retention--2026-10-09).
+
 `lie_cuda_modelopt_serial_bind.position` is the State's HOST position at the
 start of the text segment. The binder uses `position+rows` for prompt
 attention, matching each tile's actual key end in TensorFold. Decode may use

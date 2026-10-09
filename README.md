@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+ModelOpt scratch now retains a separate GPU MoE fault cell for every decoder
+layer. The expert kernels and launch count are unchanged; the outer owner
+still has to check every cell after completion.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-per-layer-moe-fault-retention--2026-10-09).
+
 The ModelOpt prompt attention binder now uses the State's actual HOST
 position when setting each CUDA tile's cache end, matching the pinned Python
 forward. Decode retains an optional context bucket. This is a source parity

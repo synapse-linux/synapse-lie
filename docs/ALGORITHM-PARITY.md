@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt per-layer MoE fault retention — 2026-10-09
+
+The original grouped-expert plan resets its 12-byte counts/status cell on
+each MoE call. A single shared cell would therefore lose an earlier layer's
+fault before the outer owner could inspect the completed forward. ModelOpt
+scratch ABI 3 now admits a 16-byte-aligned cell per decoder layer; both plain
+and mixed-face MoE binders pass that layer's cell to the unchanged numerical
+launches. Whole-chain validation rejects overlapping cells. This changes
+only status storage, not expert arithmetic, launch count or Python layer
+order. The outer owner still must collect and check every cell after GPU
+completion. Strict local C17 syntax passes; CUDA behavior is unqualified.
+
 ## ModelOpt prompt attention tile context — 2026-10-09
 
 Pinned `forward.py::attn_block` ignores the optional decode graph context for
