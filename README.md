@@ -1127,6 +1127,9 @@ changes no reported GPU rates. [Loading receipt](docs/benchmarks/2026-10-06/mtp-
 executor over the original buffer/GDN/State group. It composes collective
 decode, segmented prefill, joined MoE, sparse PLE read-ahead, dynamic caches
 and asynchronous full-window acceptance outside the HTTP/client layer.
+The production CUDA benchmark now selects this route by default for the patched
+MLX model, including C1 AR; explicit eager and serial controls remain. Matched
+recipe runs still set the context and workload options explicitly.
 The current benchmark caller distinguishes a queued foreground request at the
 configured slot limit (five for C1) from a request held after `NoRoom`,
 matching the original
@@ -1467,8 +1470,9 @@ AR decode token/s. The original control was rerun cold with 30-second idle
 between requests after a retained thermal stop; histories differ. These rates
 do not establish performance parity or a reactive speedup.
 [Every value, CSV and plots](docs/benchmarks/2026-10-05/model-cycle/performance/README.md).
-The default remains the previously qualified eager path while performance
-acceptance and model-level fault/replay qualification remain open.
+At that historical checkpoint, the benchmark default was eager. The current
+CUDA benchmark default is collective as described above; neither historical
+timings nor model-level fault/replay qualification transfer to that new route.
 [Integration, current evidence and limitations](docs/CUDA-QWEN-CYCLE.md).
 
 Standalone ordinary, memcheck, initcheck, racecheck and synccheck each pass all

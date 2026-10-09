@@ -16,7 +16,13 @@ in matched runs. MTP and vision integration belong to other forks.
 
 The marks below distinguish implemented source from an accepted 1:1 result:
 
-- [ ] Match the **actual patched recipe's C1 AR executor selection**. Its
+- [x] Select the patched MLX recipe's collective executor by default in the
+  production CUDA benchmark, including C1 AR. Explicit `--gdn-flow eager` and
+  `--gdn-flow serial` remain comparison controls; the separate ModelOpt client
+  retains its own dispatch. The focused option test passes in regular and
+  ASan/UBSan HOST builds (leak detection disabled under ptrace). This closes
+  the default source route, not a model or performance gate.
+- [ ] Qualify the **actual patched recipe's C1 AR executor**. Its
   `PathEngine` constructs `FlashNextEngine(..., streams=5)`; upstream selects
   `MultiDecoder`/`Scheduler` whenever `streams>1`, including one active request
   with `draft=False`. The matched-output native controls used
@@ -24,9 +30,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   pending-tree Scratch. Upstream `multi.round` instead builds GDN tables,
   retains accepted rows between rounds and commits decode with
   `states=False`. The existing equal output IDs therefore do not close this
-  whole-path source gate. Qualify the native collective C1 path against the
-  original five-stream path, or change and disclose the reference scope before
-  claiming 1:1. The collective bench source now selects native GPU cold loading,
+  whole-path source gate. Compare the now-default native collective C1 path
+  against the original five-stream path before claiming 1:1. The collective
+  bench source now selects native GPU cold loading,
   deferred PLE startup and five-slot capacity admission. Its current client
   also retains one `make_room` decision across prompt-only fill passes and the
   first joined decode. It now distinguishes a request queued at the configured

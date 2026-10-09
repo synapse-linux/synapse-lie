@@ -95,7 +95,11 @@ static int real(const char *s,double *out) {
     *out=n;return 1;
 }
 static int options(int argc,char **argv,struct bench_options *out) {
-    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.confidence=.7,.sampling={1234,1,.95,20},.grammar_think_end=-1,.mtp_depth=6,.graphs=1};
+    struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.confidence=.7,.sampling={1234,1,.95,20},.grammar_think_end=-1,.mtp_depth=6,.graphs=1
+#ifdef LIE_CUDA_COLLECTIVE
+        ,.original_gdn=2 /* The patched MLX recipe selects MultiDecoder at C1. */
+#endif
+    };
     const char *copy_environment=getenv("TENSORFOLD_MTP_COPY");o.mtp_copy=copy_environment && !strcmp(copy_environment,"1");
     uint32_t share_requested=0,grammar_think_requested=0,draft_vocab_requested=0,serial_requested=0,ple_storage_explicit=0;
     for(int i=1;i<argc;++i) {
@@ -971,9 +975,10 @@ static void usage(void) {
           "  --mtp-depth N         Original chain depth 0..15 (default 6); 0 omits MTP weights\n"
           "  --draft-vocab default|all|N  Original subset or existing main-head vocabulary\n"
           "  --draft-vocab-file FILE     Original sorted/unique integer-table IDs (bounded ASCII)\n"
-          "  --gdn-flow eager|original  Original retained pending decode (qualification opt-in)\n"
+          "  --gdn-flow eager       Legacy eager comparison flow\n"
+          "  --gdn-flow original    Retained-pending comparison flow\n"
 #ifdef LIE_CUDA_COLLECTIVE
-          "  --gdn-flow collective  Shared five-State mixed decode/prefill path (qualification opt-in)\n"
+          "  --gdn-flow collective  Patched MLX MultiDecoder path (default; five slots at C1)\n"
           "  --gdn-flow serial      Original complete serial C17 engine startup/request path (qualification opt-in, C1/device)\n"
           "  --graphs 0|1          Original serial graphs (default 1)\n"
           "  --prefix-cache fresh|reuse  Serial kept-prefix policy (default fresh; attention KV remains enabled)\n"

@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX collective benchmark default — 2026-10-09
+
+The production CUDA `synapse-lie-bench` now selects `--gdn-flow collective`
+when the caller omits `--gdn-flow`, matching the patched TensorFold recipe's
+five-stream `MultiDecoder` even for one AR request. Explicit eager and serial
+controls remain available; ModelOpt dispatch is separate. Matched recipe runs
+still set the physical context, token counts and other workload options
+explicitly. A focused HOST option test passes in regular CTest and
+ASan/UBSan CTest, and the collective client
+object compiles in both configurations. LeakSanitizer itself cannot run under
+the current ptrace environment: its failed CTest exit 8 and the subsequent
+ASan/UBSan pass with `detect_leaks=0` are retained under local
+`evidence/collective-default-host-r1/`. This is default-path source selection;
+the current CUDA binary, State/logit equality and PP/TG are still unverified.
+
 ## Collective C1 queued-versus-held admission — 2026-10-09
 
 The collective benchmark client now distinguishes a foreground request still
@@ -6549,8 +6564,8 @@ service activation, MTP or vision change is introduced by this diagnostic fix.
 State/session/execution/graph and the shared generator now connect the actual
 original multi decode path, including a second asynchronous acceptance frontier.
 Nine focused CPU tests pass in GCC Debug, Clang Release and ASan/UBSan/LSan.
-The original path is explicit in bench (`--gdn-flow original`); the eager default
-remains until complete numerical/performance gates pass. R1 build retains its
+At this historical checkpoint the original path was explicit in bench
+(`--gdn-flow original`) and the default was eager. R1 build retains its
 missing-tree-source failure; the complete persistent SM121 R2 build and its
 nine ARM64 tests finish0. The current copied-fixture ARM64 campaign passes nine
 Release and nine ASan/UBSan/LSan tests, preserving all89 numerical SDK artifacts.
