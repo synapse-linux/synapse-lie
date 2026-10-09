@@ -3,12 +3,16 @@
 ## GLM retained-F32 long-context score tiling — 2026-10-09 UTC
 
 The default-OFF 512-query score-buffer path now also accepts the retained
-F32 scorer, without the unqualified WMMA arithmetic. The scalar control and
+F32 scorer, retaining its original arithmetic. The scalar control and
 candidate compile locally with GPU masked; their 310,728-byte device `.text`
 sections are byte-identical. Focused C17 geometry CTests pass 2/2 in Release
-and ASan/UBSan builds; an optional row4 build also compiles. GPU selected-ID
-equality, memory fit and PP/TG at
-128K/256K remain open. See the [tiling contract](GLM53-INDEX-SCORE-TILING.md).
+and ASan/UBSan builds; an optional row4 build also compiles. At full-capacity
+128K/256K/1M chunks, its one-row scorer launches 256 times as many workgroups
+as the WMMA scorer; four 512-query tiles do not reduce that total. This is a
+memory/numerical control, not a measured rate improvement. WMMA has a separate
+exact 16K original-model witness, but GPU selected-ID equality, memory fit
+and PP/TG at 128K/256K remain open. See the
+[tiling contract](GLM53-INDEX-SCORE-TILING.md).
 
 ## GLM Q8 full-graph cost boundary — 2026-10-09 UTC
 

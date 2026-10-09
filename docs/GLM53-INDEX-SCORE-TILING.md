@@ -62,7 +62,23 @@ index stages per tile, minus their current once-per-chunk launches. They
 exclude one whole-chunk key maximum and sparse attention. The exact F32
 512-query route adds only the scorer and final-selector launches: 4,158 at
 128K, 8,382 at 256K, and 33,726 at 1M. It does not add WMMA packing or
-refinement, but its scalar scorer may be slower than WMMA at deep context.
+refinement. The one-row F32 scorer launches one workgroup per pooled row and
+query; WMMA launches one per 16 pooled rows and 16 queries. At the end of a
+full 2,048-query chunk, the grids are:
+
+| Context capacity | F32 workgroups per DSA layer | WMMA workgroups per DSA layer |
+| ---: | ---: | ---: |
+| 128K | 67,108,864 | 262,144 |
+| 256K | 134,217,728 | 524,288 |
+| 1M | 536,870,912 | 2,097,152 |
+
+Four 512-query tiles leave these totals unchanged and add launches. The
+256-fold workgroup count does not imply a 256-fold time difference: each WMMA
+workgroup handles a larger tile and the bounded path performs packing,
+selection and F32 refinement. It does make the F32 route a memory/numerical
+control rather than a demonstrated high-context throughput solution. The
+WMMA path has a separate exact original-model full-logit witness at 16K and
+one matched PP/TG pair; its 128K/256K quality and rate remain unqualified.
 The 16K table row is hypothetical: the option does not tile that path.
 At 1M the 512-query option removes 1.5 GiB from the nominal score allocation,
 but it does **not** reduce the number of score cells calculated or prove that

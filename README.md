@@ -101,7 +101,8 @@ while retaining the numerical kernels. The default-OFF source candidate now
 supports both the existing F32 scorer and a separate WMMA/bounded-refinement
 route. The F32 tiled and untiled builds have byte-identical device code; the
 tiled build passes focused host geometry/sanitizer tests. Extra index launches
-remain;
+remain. At 128K/256K/1M, its one-row F32 scorer has 256 times the WMMA
+workgroups per full chunk, so this path is a memory control pending GPU rate;
 neither route has a long-context original-model GPU result or fit proof.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)

@@ -45,8 +45,36 @@
     "leak_detection": "disabled because the earlier native LSan run under this environment failed due to ptrace; no device sanitizer coverage claimed",
     "ubsan": true
   },
+  "full_capacity_scorer_launch_geometry": [
+    {
+      "context": 131072,
+      "pool_rows_at_full_capacity": 32768,
+      "scalar_to_wmma_workgroup_ratio": 256,
+      "untiled_or_four_tile_scalar_workgroups_per_full_chunk_per_dsa_layer": 67108864,
+      "untiled_or_four_tile_wmma_workgroups_per_full_chunk_per_dsa_layer": 262144
+    },
+    {
+      "context": 262144,
+      "pool_rows_at_full_capacity": 65536,
+      "scalar_to_wmma_workgroup_ratio": 256,
+      "untiled_or_four_tile_scalar_workgroups_per_full_chunk_per_dsa_layer": 134217728,
+      "untiled_or_four_tile_wmma_workgroups_per_full_chunk_per_dsa_layer": 524288
+    },
+    {
+      "context": 1048576,
+      "pool_rows_at_full_capacity": 262144,
+      "scalar_to_wmma_workgroup_ratio": 256,
+      "untiled_or_four_tile_scalar_workgroups_per_full_chunk_per_dsa_layer": 536870912,
+      "untiled_or_four_tile_wmma_workgroups_per_full_chunk_per_dsa_layer": 2097152
+    }
+  ],
   "gpu_visibility_masked": true,
   "historical_wmma_audit": "config/glm53-index-score-tiling-audit.json remains the frozen pre-scalar source audit; its hashes are not updated by this extension",
+  "limitations": [
+    "The F32 tile route preserves the original scorer device code but splits its work; selected IDs and complete frontiers have not been compared on GPU.",
+    "At 128K/256K/1M the one-row scalar scorer uses 256 times the WMMA workgroups for a full 2048-query chunk. Tiling preserves the total workgroups. It is a numerical/memory control, not a proven throughput solution.",
+    "The original-model WMMA scorer has a separate exact 16K full-logit witness; long-context quality and performance remain unqualified."
+  ],
   "one_million_score_backing_bytes": {
     "full_chunk": 2147483648,
     "saved": 1610612736,
