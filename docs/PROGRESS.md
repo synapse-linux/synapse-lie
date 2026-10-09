@@ -10,6 +10,8 @@ arm and no fallback variation. The five staged local files and all command
 arguments passed static hash/contract review. A read-only `.157` check saw
 the Q2 Core-19 r3 release as the registry tail, empty KFD, unchanged model
 stat tuple and sufficient available RAM; this does not grant admission.
+The five original lease path identities match the earlier GLM plan; none was
+acquired in this preparatory check.
 The plan has not been copied to `.157`, run, or assigned a lease. Fresh exact
 shared-host peer declarations and the current-boot five-lease admission are
 required before remote staging. No PP/TG gain is claimed yet.
@@ -18,6 +20,7 @@ Qwen3.6 and Strix Point (three exit 0); queue acceptance is not an owner
 declaration or GPU grant. DGX Spark was not contacted.
 [Frozen plan](../config/glm53-lossless-rate-157-r1-plan.json),
 [static review](../evidence/glm53-lossless-rate-157-r1-static-review.json),
+[read-only host receipt](../evidence/glm53-lossless-rate-157-r1-remote-prep.json),
 [peer request state](../config/glm53-lossless-rate-157-r1-coordination.json).
 
 ## GLM Q2/F16 source-index audit — 2026-10-09 UTC

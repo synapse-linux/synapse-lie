@@ -1,0 +1,59 @@
+{
+  "schema": "synapse-lie.glm53-lossless-rate-remote-prep.v1",
+  "host": "192.168.5.157",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "registry_sha256": "b6063d2a349487ec316dba58944d53cb5ba1078e8228f7514908871d1775dfbb",
+  "registry_tail": {
+    "event": "window_release",
+    "owner": "synapse-lie-root",
+    "label": "halo-optimized-core19-q2-full-20261009-r3",
+    "at": "2026-10-09T15:09:36.661407+00:00",
+    "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-optimized-core19-q2-full-20261009-r3/release.json",
+    "receipt_sha256": "d26c92b4ec61382a71561b951498715c96c981ed1f242bda92258a104dbae4ca"
+  },
+  "kfd_clients": [],
+  "leases": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+      "device": 53,
+      "inode": 4486194,
+      "matches_prior": true
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+      "device": 53,
+      "inode": 3232146,
+      "matches_prior": true
+    },
+    {
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+      "device": 53,
+      "inode": 3206482,
+      "matches_prior": true
+    },
+    {
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+      "device": 53,
+      "inode": 3228451,
+      "matches_prior": true
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+      "device": 53,
+      "inode": 5078770,
+      "matches_prior": true
+    }
+  ],
+  "model_stat": {
+    "st_dev": 53,
+    "st_ino": 786094,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1787989371366313995,
+    "st_ctime_ns": 1787989421761133727,
+    "st_atime_ns": 1787939182094821252
+  },
+  "mem_available_bytes": 130461106176,
+  "scope": "read-only preparation; no lock acquired, remote stage, GPU job or admission"
+}
