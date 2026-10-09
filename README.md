@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The shared CUDA resident store now owns persistent GPU arrays for native
+model loaders. It supplies the ModelOpt preparation callbacks and retains
+partial allocations for checked cleanup. The ModelOpt cold owner still needs
+to bind it with Reader, read-ahead and table mapping; no GPU run has qualified
+this path. [Scope](docs/ALGORITHM-PARITY.md#shared-cuda-resident-array-owner--2026-10-09).
+
 The CUDA direct Reader backend is now available independently of the MLX
 weight store for the coming ModelOpt cold owner. It retains the original
 two-slot event/copy sequence on the shared memory queue; GPU behavior is

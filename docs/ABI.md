@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_resident_store_*` is a creator-owned, budgeted array registry over
+the shared CUDA memory queue. It supplies the `allocate`, `take` and `adopt`
+callbacks of `lie_cuda_qwen_weight_resident`. A successful transfer owns the
+exact original device array; a failed call may poison the store and retain a
+partial array for checked close. The model borrower must close first.
+[Scope](ALGORITHM-PARITY.md#shared-cuda-resident-array-owner--2026-10-09).
+
 `lie_cuda_direct_reader_*` exposes one borrowed original Reader over the
 shared CUDA memory queue. The wrapper owns two upload events and the queue
 pin; source/ReadAhead borrowers must close before it. Failure retains the

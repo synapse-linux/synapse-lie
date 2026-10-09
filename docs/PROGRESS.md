@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared CUDA resident array owner — 2026-10-09
+
+A generic C17 persistent GPU array store now supplies the ModelOpt
+preparation callbacks and tracks partial allocation ownership through checked
+close. It is not yet connected to the full ModelOpt cold owner. Local source
+checks only; no CUDA build or inference test ran.
+
 ## Shared CUDA direct Reader backend — 2026-10-09
 
 The original two-slot Reader has a model-independent CUDA backend bound to

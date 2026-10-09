@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Shared CUDA resident array owner — 2026-10-09
+
+The new C17 store binds the existing CUDA memory queue to persistent model
+weight arrays. Its allocate, original-loan take and temporary adopt callbacks
+match the preparation contract without copying through HOST. A failed
+allocation retains any published device pointer; checked close synchronizes,
+retires every retained array and synchronizes again before unpinning. The
+ModelOpt cold owner must still install the callbacks and bind Reader,
+read-ahead and table maps. This is local source conversion, not a GPU or
+numerical result.
+
 ## Shared CUDA direct Reader backend — 2026-10-09
 
 A model-independent C17 owner now binds the existing original two-slot
