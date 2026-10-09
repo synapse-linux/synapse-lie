@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated .158 ModelOpt SSD PLE link — 2026-10-09
+
+The source-only SSD PLE client selection at commit `0d506d2e` was sent to
+the dedicated `.158` checkout under the original lease inode 35395086
+(device 66306). Archive extraction invalidated many object timestamps.
+The first leased incremental build timed out after 600.7 seconds (exit 125,
+child exit -15, owned child absent); the retry on the retained build tree
+completed the `synapse-lie-bench` link in 805.8 seconds (exit 0, child exit 0,
+no remaining owned identities). Remote-reported executable SHA-256 is
+`7b13422c528274ca0c39fec484ce7f1fa90798b02f30446ec5fd3b63c9eb8647`.
+Both attempts' results, command logs and telemetry were collected under
+local `evidence/modelopt-source-build-2026-10-09/`. Both leases ended.
+No model load, inference or benchmark occurred; no future GPU admission is
+implied by these receipts.
+
 ## Dedicated .158 ModelOpt source build — 2026-10-09
 
 This worktree synchronized only its tracked source into its dedicated `.158`

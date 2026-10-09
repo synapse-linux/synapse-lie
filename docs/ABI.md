@@ -9,7 +9,8 @@ model ABI 10 requires the cold/resource precision choices to match, and runtime
 ABI 2 carries the model options. The default is BF16. ModelOpt's block-FP8
 head retains `lane=True`, even when opt-in is active. The borrowed scale and
 scratch lifetimes are held by the existing resident store and resource ticket.
-These ABI versions are source declarations pending CUDA build/qualification.
+The ModelOpt ABI 10 client and engine link on the dedicated `.158` Spark;
+original-weight CUDA behavior remains unqualified.
 
 ModelOpt model ABI 10 also adds `table_storage` to startup options. Zero
 keeps mapped RAM; opt-in SSD selects the shared sparse PLE reader, allows a

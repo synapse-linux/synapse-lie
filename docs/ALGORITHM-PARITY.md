@@ -12,9 +12,16 @@ selected path uses sixteen gather workers, omits mapped table pages from the
 indexed capacity estimate, skips whole-table startup reads and page locks,
 and leaves SSD off by default. The existing ModelOpt table APIs retain their
 mapped default; new storage-selected variants and Model ABI 10 carry the
-opt-in through the shared inference core. This is source wiring with local
-strict C17 syntax only; neither the previous `.158` linked binary nor any
-original-weight run qualifies this branch.
+opt-in through the shared inference core. Strict local C17 syntax passed.
+The dedicated `.158` incremental C17/CUDA link from commit `0d506d2e`
+eventually exited 0 and produced remote-reported SHA-256
+`7b13422c528274ca0c39fec484ce7f1fa90798b02f30446ec5fd3b63c9eb8647`.
+The first leased attempt exited 125 after its 600-second timeout: archive
+extraction invalidated many build timestamps and it stopped while compiling
+an unchanged CUDA kernel. The second leased attempt resumed the object build
+and exited 0 in 805.8 seconds; both actual results and logs are retained in
+`evidence/modelopt-source-build-2026-10-09/`. No model was loaded or run, so
+numerical and performance parity remain unqualified.
 
 ## Complete ModelOpt CUDA build — 2026-10-09
 
