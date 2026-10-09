@@ -11,6 +11,12 @@ active. Kept interior cuts/resume, MTP, vision, grammar/probability capture,
 CUDA execution validation and performance parity remain open; source syntax
 alone is not model-serving evidence.
 
+The model owner also exposes a C17 serial autoregressive request controller.
+It joins fresh prefill to one-row sampled decode, emits each token only after
+its CUDA completion, and waits for the client to take that token before
+submitting the next window. This is a text-only, no-MTP path; cancellation,
+grammar, probabilities and complete OpenAI request semantics remain open.
+
 ModelOpt text startup now has a C17 owner from cold weight and mapped-table
 loading through serial CUDA resource initialization to prompt and sampled
 decode consumers. The platform supplies the catalogue, CUDA memory and direct

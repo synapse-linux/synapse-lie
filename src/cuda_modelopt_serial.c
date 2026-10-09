@@ -1,0 +1,168 @@
+/* SPDX-License-Identifier: MIT AND Apache-2.0 */
+/* TensorFold qwen4_exp/cuda/decode.py::serial_decode at
+ * 17c73e189f5e6a5304cda7ea37f086f9c49b4788; LICENSE/NOTICE retained.
+ * LIE C17 owns client-demand scheduling on the shared inference queue. */
+#include "lie/cuda_modelopt_serial.h"
+#include <cuda_runtime_api.h>
+#include <pthread.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+struct lie_cuda_modelopt_serial {
+    pthread_t owner;int device;
+    const lie_qwen_mlx_config *cfg;
+    lie_cuda_modelopt_prefill *prefill;
+    lie_cuda_modelopt_decode *decode;
+    lie_cuda_modelopt_serial_phase phase;
+    uint32_t max_tokens,emitted,stop_eos,decode_active,failed;
+    int32_t pending;
+};
+static lie_status fail(lie_error *e,lie_status s,const char *message) {
+    if(e)snprintf(e->message,sizeof(e->message),"%s",message);
+    return s;
+}
+static lie_status check(lie_cuda_modelopt_serial *r,uint32_t allow_failed,lie_error *e) {
+    if(!r)return fail(e,LIE_INVALID,"Missing ModelOpt serial request owner");
+    if(!pthread_equal(r->owner,pthread_self()))
+        return fail(e,LIE_WRONG_OWNER,"ModelOpt serial request belongs to another thread");
+    int device;
+    if(cudaGetDevice(&device)!=cudaSuccess) {
+        r->failed=1;r->phase=LIE_MODELOPT_SERIAL_FAILED;
+        return fail(e,LIE_BACKEND_FAILED,"Cannot inspect ModelOpt serial CUDA device");
+    }
+    if(device!=r->device)
+        return fail(e,LIE_WRONG_OWNER,"ModelOpt serial request belongs to another CUDA device");
+    if(!allow_failed && r->failed)
+        return fail(e,LIE_BACKEND_FAILED,"ModelOpt serial request is poisoned");
+    return LIE_OK;
+}
+static lie_status poison(lie_cuda_modelopt_serial *r,lie_status s) {
+    r->failed=1;r->phase=LIE_MODELOPT_SERIAL_FAILED;return s;
+}
+static int eos(const lie_cuda_modelopt_serial *r,int32_t token) {
+    for(uint32_t i=0;i<r->cfg->eos_count;++i)
+        if(token>=0 && (uint32_t)token==r->cfg->eos[i])return 1;
+    return 0;
+}
+lie_status lie_cuda_modelopt_serial_create(lie_cuda_modelopt_resources *resources,
+    lie_cuda_modelopt_prefill *prefill,lie_cuda_modelopt_decode *decode,
+    lie_cuda_modelopt_serial **out,lie_error *e) {
+    if(!resources || !prefill || !decode || !out || *out)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt serial request dependencies");
+    int device;
+    if(cudaGetDevice(&device)!=cudaSuccess)
+        return fail(e,LIE_BACKEND_FAILED,"Cannot inspect ModelOpt serial CUDA device");
+    lie_cuda_modelopt_resource_view view;
+    lie_cuda_modelopt_resource_ticket ticket;
+    lie_status s=lie_cuda_modelopt_resources_borrow(resources,&view,&ticket,e);
+    if(s!=LIE_OK)return s;
+    const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(view.catalogue);
+    s=lie_cuda_modelopt_resources_retire(resources,ticket,e);
+    if(s!=LIE_OK)return s;
+    if(!cfg || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT || !cfg->vocab)
+        return fail(e,LIE_INVALID,"ModelOpt serial request lacks a text model");
+    lie_cuda_modelopt_serial *r=calloc(1,sizeof(*r));
+    if(!r)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt serial request owner");
+    r->owner=pthread_self();r->device=device;r->cfg=cfg;
+    r->prefill=prefill;r->decode=decode;r->phase=LIE_MODELOPT_SERIAL_IDLE;
+    *out=r;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_serial_begin(lie_cuda_modelopt_serial *r,
+    const lie_cuda_modelopt_serial_request *a,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(!a || r->phase!=LIE_MODELOPT_SERIAL_IDLE ||
+       a->abi_version!=LIE_CUDA_MODELOPT_SERIAL_ABI ||
+       a->struct_bytes!=sizeof(*a) || !a->max_tokens || a->stop_eos>1 ||
+       !a->prompt || !a->prompt_count)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt serial request");
+    s=lie_cuda_modelopt_prefill_begin(r->prefill,a->prompt,a->prompt_count,e);
+    if(s!=LIE_OK)return s;
+    r->max_tokens=a->max_tokens;r->emitted=0;r->stop_eos=a->stop_eos;
+    r->phase=LIE_MODELOPT_SERIAL_PREFILL;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_serial_advance(lie_cuda_modelopt_serial *r,
+    uint32_t *ready,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(!ready || r->phase==LIE_MODELOPT_SERIAL_IDLE ||
+       r->phase==LIE_MODELOPT_SERIAL_DONE)
+        return fail(e,LIE_INVALID,"ModelOpt serial request has no active frontier");
+    *ready=0;
+    if(r->phase==LIE_MODELOPT_SERIAL_PREFILL) {
+        uint32_t done=0;
+        s=lie_cuda_modelopt_prefill_advance(r->prefill,&done,e);
+        if(s!=LIE_OK)return poison(r,s);
+        if(!done)return LIE_OK;
+        s=lie_cuda_modelopt_prefill_first(r->prefill,&r->pending,e);
+        if(s!=LIE_OK)return poison(r,s);
+        s=lie_cuda_modelopt_prefill_release(r->prefill,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->phase=LIE_MODELOPT_SERIAL_EMIT;*ready=1;return LIE_OK;
+    }
+    if(r->phase==LIE_MODELOPT_SERIAL_DECODE) {
+        if(!r->decode_active) {
+            lie_cuda_modelopt_decode_window w={
+                .abi_version=LIE_CUDA_MODELOPT_DECODE_ABI,
+                .struct_bytes=sizeof(w),.rows=1,
+                .remaining=r->max_tokens-r->emitted,
+                .stop_eos=r->stop_eos,.tokens=&r->pending};
+            uint32_t accepted=0;
+            s=lie_cuda_modelopt_decode_begin(r->decode,&w,&accepted,e);
+            if(s!=LIE_OK)return poison(r,s);
+            if(!accepted)return LIE_OK;
+            r->decode_active=1;
+        }
+        uint32_t done=0;
+        s=lie_cuda_modelopt_decode_advance(r->decode,&done,e);
+        if(s!=LIE_OK)return poison(r,s);
+        if(!done)return LIE_OK;
+        lie_cuda_modelopt_decode_result result;
+        s=lie_cuda_modelopt_decode_result_get(r->decode,&result,e);
+        if(s!=LIE_OK)return poison(r,s);
+        uint32_t valid=result.rows==1 && result.kept==1 &&
+            result.emitted==1 && result.picks!=NULL;
+        if(valid)r->pending=result.picks[0];
+        s=lie_cuda_modelopt_decode_release(r->decode,e);
+        if(s!=LIE_OK)return poison(r,s);
+        if(!valid)return poison(r,fail(e,LIE_BACKEND_FAILED,
+            "ModelOpt serial decode result has wrong width"));
+        r->decode_active=0;r->phase=LIE_MODELOPT_SERIAL_EMIT;
+        *ready=1;return LIE_OK;
+    }
+    if(r->phase==LIE_MODELOPT_SERIAL_EMIT) {*ready=1;return LIE_OK;}
+    return fail(e,LIE_INVALID,"ModelOpt serial request has an invalid phase");
+}
+lie_status lie_cuda_modelopt_serial_take(lie_cuda_modelopt_serial *r,
+    int32_t *token,uint32_t *done,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(!token || !done || r->phase!=LIE_MODELOPT_SERIAL_EMIT)
+        return fail(e,LIE_INVALID,"ModelOpt serial token is not ready");
+    *token=r->pending;++r->emitted;
+    *done=r->emitted>=r->max_tokens || (r->stop_eos && eos(r,r->pending));
+    r->phase=*done?LIE_MODELOPT_SERIAL_DONE:LIE_MODELOPT_SERIAL_DECODE;
+    return LIE_OK;
+}
+lie_status lie_cuda_modelopt_serial_release(lie_cuda_modelopt_serial *r,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(r->phase!=LIE_MODELOPT_SERIAL_DONE)
+        return fail(e,LIE_INVALID,"ModelOpt serial request is not complete");
+    r->max_tokens=0;r->emitted=0;r->stop_eos=0;
+    r->phase=LIE_MODELOPT_SERIAL_IDLE;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_serial_snapshot(lie_cuda_modelopt_serial *r,
+    lie_cuda_modelopt_serial_state *out,lie_error *e) {
+    lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
+    if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt serial snapshot destination");
+    *out=(lie_cuda_modelopt_serial_state){r->phase,r->emitted,
+        r->max_tokens,r->stop_eos,r->failed};return LIE_OK;
+}
+lie_status lie_cuda_modelopt_serial_close(lie_cuda_modelopt_serial **out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt serial close destination");
+    lie_cuda_modelopt_serial *r=*out;if(!r)return LIE_OK;
+    lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
+    if(r->phase!=LIE_MODELOPT_SERIAL_IDLE &&
+       r->phase!=LIE_MODELOPT_SERIAL_DONE &&
+       r->phase!=LIE_MODELOPT_SERIAL_FAILED)
+        return fail(e,LIE_INVALID,"ModelOpt serial request is still active");
+    free(r);*out=NULL;return LIE_OK;
+}

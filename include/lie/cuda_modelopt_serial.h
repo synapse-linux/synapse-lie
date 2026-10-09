@@ -1,0 +1,46 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_MODELOPT_SERIAL_H
+#define LIE_CUDA_MODELOPT_SERIAL_H
+#include "lie/cuda_modelopt_prefill.h"
+#include "lie/cuda_modelopt_decode.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+#define LIE_CUDA_MODELOPT_SERIAL_ABI 1u
+typedef struct lie_cuda_modelopt_serial lie_cuda_modelopt_serial;
+typedef enum {
+    LIE_MODELOPT_SERIAL_IDLE,LIE_MODELOPT_SERIAL_PREFILL,
+    LIE_MODELOPT_SERIAL_DECODE,LIE_MODELOPT_SERIAL_EMIT,
+    LIE_MODELOPT_SERIAL_DONE,LIE_MODELOPT_SERIAL_FAILED
+} lie_cuda_modelopt_serial_phase;
+typedef struct {
+    uint32_t abi_version,struct_bytes,max_tokens,stop_eos;
+    const int32_t *prompt;
+    uint32_t prompt_count;
+} lie_cuda_modelopt_serial_request;
+typedef struct {
+    lie_cuda_modelopt_serial_phase phase;
+    uint32_t emitted,max_tokens,stop_eos,failed;
+} lie_cuda_modelopt_serial_state;
+/* Nonblocking TP1 autoregressive request control, independent of HTTP and
+ * benchmarks. It borrows the two model-owned consumers and copies each sampled
+ * token before their result loans retire. Each token waits for take() before
+ * the next CUDA window, so client demand drives inference work. Callback,
+ * grammar/probabilities, MTP and kept-prefix policies are separate layers. */
+lie_status lie_cuda_modelopt_serial_create(lie_cuda_modelopt_resources *,
+    lie_cuda_modelopt_prefill *,lie_cuda_modelopt_decode *,
+    lie_cuda_modelopt_serial **,lie_error *);
+lie_status lie_cuda_modelopt_serial_begin(lie_cuda_modelopt_serial *,
+    const lie_cuda_modelopt_serial_request *,lie_error *);
+lie_status lie_cuda_modelopt_serial_advance(lie_cuda_modelopt_serial *,
+    uint32_t *ready,lie_error *);
+lie_status lie_cuda_modelopt_serial_take(lie_cuda_modelopt_serial *,
+    int32_t *token,uint32_t *done,lie_error *);
+lie_status lie_cuda_modelopt_serial_release(lie_cuda_modelopt_serial *,lie_error *);
+lie_status lie_cuda_modelopt_serial_snapshot(lie_cuda_modelopt_serial *,
+    lie_cuda_modelopt_serial_state *,lie_error *);
+lie_status lie_cuda_modelopt_serial_close(lie_cuda_modelopt_serial **,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

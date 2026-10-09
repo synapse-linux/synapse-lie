@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt serial autoregressive request control — 2026-10-09
+
+The C17 model owner now also creates a text-only serial request controller.
+It composes fresh prefill with the sampled one-row decode consumer, applies
+the original count/EOS termination rule, and releases one token at a time
+only when the client takes the prior token. It submits no extra GPU work while
+the client holds an emitted token. Direct prefill/decode loans and the
+composite request loan are mutually exclusive. Model ABI is now 3. This source covers the
+unconstrained `serial_decode` loop; MTP, grammar/probabilities, cancellation,
+kept prefixes, OpenAI rendering and numerical parity remain unimplemented.
+Strict C17 syntax passes locally; original-weight tests remain deferred.
+
 ## ModelOpt fresh serial prefill — 2026-10-09
 
 The C17 model owner now creates a serial prompt consumer alongside decode.
@@ -10,7 +22,8 @@ while retaining old attention cache allocations exactly as TensorFold's
 through the same reactive table/compute/completion flow, requests mapped
 n-gram read-ahead for the next chunk and samples the last chunk's final row at
 the absolute prompt length. The decode consumer now borrows the resource ticket
-per active window so prompt and decode can alternate. Model ABI is 2.
+per active window so prompt and decode can alternate. Model ABI was 2 at this
+checkpoint and is now 3 with the serial request consumer.
 
 This covers only a fresh text prompt. Interior `Cut` snapshots, resume,
 stops/keep, MTP tail absorption, vision rows, grammar and probability capture

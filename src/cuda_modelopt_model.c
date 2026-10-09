@@ -26,10 +26,11 @@ struct lie_cuda_modelopt_model {
     lie_cuda_completion_ticket init_ticket;
     lie_cuda_modelopt_decode *decode;
     lie_cuda_modelopt_prefill *prefill;
+    lie_cuda_modelopt_serial *serial;
     lie_cuda_modelopt_model_phase phase;
     uint32_t binding_count,tables_pinned,resource_setup_held;
-    uint32_t table_reads_ready,resources_ready,decode_ready,prefill_ready;
-    uint32_t decode_borrowed,prefill_borrowed,failed;
+    uint32_t table_reads_ready,resources_ready,decode_ready,prefill_ready,serial_ready;
+    uint32_t decode_borrowed,prefill_borrowed,serial_borrowed,failed;
 };
 static lie_status fail(lie_error *e,lie_status status,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
@@ -184,7 +185,11 @@ lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *r,
         s=lie_cuda_modelopt_prefill_create(r->resources,r->memory,
             r->completion,r->tables,&r->options.prefill,&r->prefill,e);
         if(s!=LIE_OK)return poison(r,s);
-        r->prefill_ready=1;r->phase=LIE_MODELOPT_MODEL_READY;
+        r->prefill_ready=1;
+        s=lie_cuda_modelopt_serial_create(r->resources,r->prefill,
+            r->decode,&r->serial,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->serial_ready=1;r->phase=LIE_MODELOPT_MODEL_READY;
         *ready=1;return LIE_OK;
     }
     if(r->phase==LIE_MODELOPT_MODEL_READY) {*ready=1;return LIE_OK;}
@@ -193,7 +198,7 @@ lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *r,
 lie_status lie_cuda_modelopt_model_decode(lie_cuda_modelopt_model *r,
     lie_cuda_modelopt_decode **out,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
-    if(!out || *out || r->decode_borrowed ||
+    if(!out || *out || r->decode_borrowed || r->serial_borrowed ||
        r->phase!=LIE_MODELOPT_MODEL_READY || !r->decode)
         return fail(e,LIE_INVALID,"ModelOpt model decode is not ready");
     *out=r->decode;r->decode_borrowed=1;return LIE_OK;
@@ -203,12 +208,17 @@ lie_status lie_cuda_modelopt_model_decode_release(lie_cuda_modelopt_model *r,
     lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
     if(!r->decode_borrowed)
         return fail(e,LIE_INVALID,"ModelOpt model has no borrowed decoder");
+    lie_cuda_modelopt_decode_state state;
+    s=lie_cuda_modelopt_decode_snapshot(r->decode,&state,e);if(s!=LIE_OK)return s;
+    if(state.phase!=LIE_MODELOPT_DECODE_IDLE &&
+       state.phase!=LIE_MODELOPT_DECODE_FAILED)
+        return fail(e,LIE_INVALID,"ModelOpt decoder still owns a window or result");
     r->decode_borrowed=0;return LIE_OK;
 }
 lie_status lie_cuda_modelopt_model_prefill(lie_cuda_modelopt_model *r,
     lie_cuda_modelopt_prefill **out,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
-    if(!out || *out || r->prefill_borrowed ||
+    if(!out || *out || r->prefill_borrowed || r->serial_borrowed ||
        r->phase!=LIE_MODELOPT_MODEL_READY || !r->prefill)
         return fail(e,LIE_INVALID,"ModelOpt model prefill is not ready");
     *out=r->prefill;r->prefill_borrowed=1;return LIE_OK;
@@ -218,7 +228,33 @@ lie_status lie_cuda_modelopt_model_prefill_release(lie_cuda_modelopt_model *r,
     lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
     if(!r->prefill_borrowed)
         return fail(e,LIE_INVALID,"ModelOpt model has no borrowed prefill");
+    lie_cuda_modelopt_prefill_state state;
+    s=lie_cuda_modelopt_prefill_snapshot(r->prefill,&state,e);if(s!=LIE_OK)return s;
+    if(state.phase!=LIE_MODELOPT_PREFILL_IDLE &&
+       state.phase!=LIE_MODELOPT_PREFILL_FAILED)
+        return fail(e,LIE_INVALID,"ModelOpt prefill still owns a prompt or result");
     r->prefill_borrowed=0;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_model_serial(lie_cuda_modelopt_model *r,
+    lie_cuda_modelopt_serial **out,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(!out || *out || r->serial_borrowed ||
+       r->decode_borrowed || r->prefill_borrowed ||
+       r->phase!=LIE_MODELOPT_MODEL_READY || !r->serial)
+        return fail(e,LIE_INVALID,"ModelOpt model serial request is not ready");
+    *out=r->serial;r->serial_borrowed=1;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_model_serial_release(lie_cuda_modelopt_model *r,
+    lie_error *e) {
+    lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
+    if(!r->serial_borrowed)
+        return fail(e,LIE_INVALID,"ModelOpt model has no borrowed serial request");
+    lie_cuda_modelopt_serial_state state;
+    s=lie_cuda_modelopt_serial_snapshot(r->serial,&state,e);if(s!=LIE_OK)return s;
+    if(state.phase!=LIE_MODELOPT_SERIAL_IDLE &&
+       state.phase!=LIE_MODELOPT_SERIAL_FAILED)
+        return fail(e,LIE_INVALID,"ModelOpt serial request still owns a token or frontier");
+    r->serial_borrowed=0;return LIE_OK;
 }
 lie_status lie_cuda_modelopt_model_snapshot(lie_cuda_modelopt_model *r,
     lie_cuda_modelopt_model_state *out,lie_error *e) {
@@ -227,15 +263,17 @@ lie_status lie_cuda_modelopt_model_snapshot(lie_cuda_modelopt_model *r,
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->catalogue);
     *out=(lie_cuda_modelopt_model_state){r->phase,cfg?cfg->ple_count:0,
         r->table_reads_ready,r->resources_ready,r->decode_ready,
-        r->prefill_ready,r->decode_borrowed,r->prefill_borrowed,r->failed};
+        r->prefill_ready,r->serial_ready,r->decode_borrowed,
+        r->prefill_borrowed,r->serial_borrowed,r->failed};
     return LIE_OK;
 }
 lie_status lie_cuda_modelopt_model_close(lie_cuda_modelopt_model **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt model close destination");
     lie_cuda_modelopt_model *r=*out;if(!r)return LIE_OK;
     lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
-    if(r->decode_borrowed || r->prefill_borrowed)
-        return fail(e,LIE_INVALID,"ModelOpt model retains a borrowed prompt or decoder");
+    if(r->decode_borrowed || r->prefill_borrowed || r->serial_borrowed)
+        return fail(e,LIE_INVALID,"ModelOpt model retains a borrowed inference consumer");
+    s=lie_cuda_modelopt_serial_close(&r->serial,e);if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_prefill_close(&r->prefill,e);if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_decode_close(&r->decode,e);if(s!=LIE_OK)return s;
     if(r->init_ticket.owner && r->completion) {
