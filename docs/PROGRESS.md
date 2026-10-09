@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected serial GDN fault check in its compute kernel — 2026-10-09
+
+The selected native AR decode previously launched a separate full-field
+`finite_check` kernel after every GDN chain. The guarded chain now checks the
+same final recurrent FP32 State, every BF16 output row and every stored FP32
+group sum while those values are already in registers. An atomic OR records
+the same sticky nonfinite bit before the next queued kernel; the entry reads
+that word atomically because other value-head blocks can set it. The original
+DeltaNet update and output arithmetic are unchanged. The serial caller no
+longer launches its redundant scan; the other GDN callers retain their scans.
+This removes one launch per linear layer in the selected decode source, but
+CUDA compilation, injected-fault equivalence, model values and net throughput
+remain unverified. No GPU work or benchmark ran for this change.
+
 ## Patched MLX QSA score BF16 accumulation source correction — 2026-10-09
 
 The selected native block-score dot used to convert all eight BF16 operands

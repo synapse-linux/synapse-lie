@@ -56,6 +56,9 @@ lie_status lie_cuda_gdn_serial_layout(const lie_cuda_gdn_args *,lie_cuda_gdn_siz
 lie_status lie_cuda_gdn_serial_validate(const lie_cuda_gdn_args *,lie_cuda_gdn_sizes *,lie_error *);
 lie_status lie_cuda_gdn_serial_guard_validate(const lie_cuda_gdn_args *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_gdn_serial_enqueue(const lie_cuda_gdn_args *,lie_error *);
+/* Unlike the generic immutable upstream guard below, the serial DECODE guard
+ * is a sticky status word: the chain also ORs its final State/output/sum
+ * nonfinite bit into it. REPLAY only reads the word. */
 lie_status lie_cuda_gdn_serial_guard_enqueue(const lie_cuda_gdn_args *,lie_cuda_span,lie_error *);
 /* Original prompt _prefill_chain front/chain/back. The caller subsequently
  * shifts State.conv from the projected rows; no candidate tail is produced.

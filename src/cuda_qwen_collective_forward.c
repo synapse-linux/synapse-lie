@@ -191,11 +191,8 @@ static lie_status linear(lie_cuda_qwen_collective *p,lie_qcol_batch *b,const lie
         if(!b->serial || b->count!=1 || b->segments[0].slot || b->segments[0].at ||
            b->segments[0].rows!=b->rows)return LIE_INVALID;
         TRY(lie_cuda_qwen_serial_resources_gdn_chain(p->serial_resources,p->serial_ticket,p->layer,b->rows,&p->gdn_launch,guard(b),e));
-        const lie_cuda_qwen_slot_view *st=p->view.states;
-        uint64_t rec=(uint64_t)nv*128*128*4;
-        const lie_cuda_span checked[]={sub(st->rec,((uint64_t)(1-st->cur[p->linear])*p->view.layout->state.linear_layers+p->linear)*rec,rec),
-            sub(tensor(b,LIE_QWB_GOUT),0,(uint64_t)b->rows*nv*256),sub(tensor(b,LIE_QWB_GXS),0,(uint64_t)b->rows*nv*16)};
-        const uint32_t types[]={0,1,0};TRY(lie_qcol_finite(checked,types,3,guard(b),p->stream,e));
+        /* The guarded serial chain records nonfinite final State, BF16 output
+         * and FP32 sums in this same sticky guard before the next GPU launch. */
     }
     else {
         lie_cuda_gdn_round_args round;TRY(lie_cuda_gdn_cycle_layer(p->view.gdn.cycle,p->ticket,p->linear,&weights,&round,e));

@@ -113,7 +113,7 @@ static lie_status enqueue(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_err
     lie_cuda_gdn_sizes sizes;lie_status s=guard.data?lie_cuda_gdn_guard_validate(a,guard,e):lie_cuda_gdn_validate(a,&sizes,e);
     if (s!=LIE_OK) return s;
     s=lie_cuda_gdn_device(a,e);if (s!=LIE_OK) return s;
-    if (a->mode==LIE_GDN_DECODE) s=lie_cuda_gdn_decode(a,guard,e);
+    if (a->mode==LIE_GDN_DECODE) s=lie_cuda_gdn_decode(a,guard,0,e);
     else if (a->mode==LIE_GDN_REPLAY) s=lie_cuda_gdn_replay(a,guard,e);
     else {
         s=lie_cuda_gdn_front(a,guard,e);if (s!=LIE_OK) return s;
@@ -140,7 +140,7 @@ static lie_status serial_enqueue(const lie_cuda_gdn_args *a,lie_cuda_span guard,
     r=lie_cuda_gdn_device(a,e);if(r!=LIE_OK)return r;
     /* Original gdn.chain and gdn.replay have no convolution-tail kernel;
      * forward.commit owns the later shift after its accepted prefix. */
-    return a->mode==LIE_GDN_DECODE?lie_cuda_gdn_decode(a,guard,e):lie_cuda_gdn_replay(a,guard,e);
+    return a->mode==LIE_GDN_DECODE?lie_cuda_gdn_decode(a,guard,guard.data!=NULL,e):lie_cuda_gdn_replay(a,guard,e);
 }
 lie_status lie_cuda_gdn_serial_enqueue(const lie_cuda_gdn_args *a,lie_error *e) {return serial_enqueue(a,(lie_cuda_span){0},e);}
 lie_status lie_cuda_gdn_serial_guard_enqueue(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {

@@ -50,7 +50,7 @@ __device__ __forceinline__ void update(float (&s)[4][4], const float (&kk)[4], c
     }
 }
 
-template <int NK, int NV,bool GUARDED>
+template <int NK, int NV,bool GUARDED,bool STICKY>
 __global__ void __launch_bounds__(1024) chain_kernel(
         const __nv_bfloat16* __restrict__ P, const __nv_bfloat16* __restrict__ cs,
         const __nv_bfloat16* __restrict__ cw, const float* __restrict__ state_in,
@@ -58,8 +58,11 @@ __global__ void __launch_bounds__(1024) chain_kernel(
         const __nv_bfloat16* __restrict__ norm_w, float eps, int rows,
         __nv_bfloat16* __restrict__ out, float* __restrict__ xs, float* __restrict__ state_out,
         float* __restrict__ k_save, __nv_bfloat16* __restrict__ v_save, float* __restrict__ g_save,
-        float* __restrict__ b_save,const unsigned *guard) {
-    if constexpr(GUARDED) { if(*guard)return; }
+        float* __restrict__ b_save,const unsigned *guard,unsigned *status) {
+    /* Only the serial variant writes its status. Other value-head CTAs can
+     * write it in this launch, so its entry read must also be atomic. */
+    if constexpr(STICKY) { if(atomicOr(status,0u))return; }
+    else if constexpr(GUARDED) { if(*guard)return; }
     constexpr int C = 2 * NK * DK + NV * DV;          // conv channels: q | k | v
     constexpr int PW = C + NV * DV + 2 * NV;          // projection row: qkv | z | b | a
     const int hv = blockIdx.x, hk = hv / (NV / NK);
@@ -71,6 +74,7 @@ __global__ void __launch_bounds__(1024) chain_kernel(
     else if (t < 2 * DK) c = NK * DK + hk * DK + (t - DK);
     else if (t < 2 * DK + DV) c = 2 * NK * DK + hv * DV + (t - 2 * DK);
     float s[4][4];
+    bool nonfinite = false;
     const size_t sbase = (size_t)hv * DV * DK;
 #pragma unroll
     for (int j = 0; j < 4; ++j)
@@ -145,6 +149,10 @@ __global__ void __launch_bounds__(1024) chain_kernel(
             out[(size_t)r * NV * DV + hv * DV + t] = __float2bfloat16_rn(o);
             const float gs = warp_sum(o);
             if (lane == 0) xs[(size_t)r * (NV * DV / 32) + hv * (DV / 32) + warp] = gs;
+            if constexpr(STICKY) {
+                nonfinite |= !isfinite(o);
+                if (lane == 0) nonfinite |= !isfinite(gs);
+            }
         }
         __syncthreads();
     }
@@ -152,8 +160,15 @@ __global__ void __launch_bounds__(1024) chain_kernel(
 #pragma unroll
         for (int j = 0; j < 4; ++j)
 #pragma unroll
-            for (int i = 0; i < 4; ++i) state_out[sbase + (size_t)(warp * 4 + j) * DK + lane * 4 + i] = s[j][i];
+            for (int i = 0; i < 4; ++i) {
+                state_out[sbase + (size_t)(warp * 4 + j) * DK + lane * 4 + i] = s[j][i];
+                if constexpr(STICKY) nonfinite |= !isfinite(s[j][i]);
+            }
     }
+    /* The serial caller needs the same final State, BF16 output and FP32 sum
+     * check as its former separate scan. One sticky status write is enough;
+     * no numerical value or instruction in the original update is changed. */
+    if constexpr(STICKY) { if(nonfinite) atomicOr(status,0x80000000u); }
 }
 
 template <int NK, int NV,bool GUARDED>
@@ -188,16 +203,18 @@ __global__ void __launch_bounds__(1024) replay_kernel(
 
 }  // namespace
 
-extern "C" lie_status lie_cuda_gdn_decode(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+extern "C" lie_status lie_cuda_gdn_decode(const lie_cuda_gdn_args *a,lie_cuda_span guard,uint32_t sticky,lie_error *e) {
     auto launch=[&](auto kernel) {
         kernel<<<a->nv,1024,0,gs(a)>>>(gp<__nv_bfloat16>(a,LIE_GDN_PROJECTION),gp<__nv_bfloat16>(a,LIE_GDN_CONV_IN),
             gp<__nv_bfloat16>(a,LIE_GDN_CONV_WEIGHT),gp<float>(a,LIE_GDN_STATE_IN),gp<float>(a,LIE_GDN_A_LOG),
             gp<float>(a,LIE_GDN_DT_BIAS),gp<__nv_bfloat16>(a,LIE_GDN_NORM),a->epsilon,a->rows,
             gp<__nv_bfloat16>(a,LIE_GDN_OUTPUT),gp<float>(a,LIE_GDN_SUMS),gp<float>(a,LIE_GDN_STATE_OUT),
-            gp<float>(a,LIE_GDN_K),gp<__nv_bfloat16>(a,LIE_GDN_V),gp<float>(a,LIE_GDN_G),gp<float>(a,LIE_GDN_BETA),(const unsigned*)guard.data);
+            gp<float>(a,LIE_GDN_K),gp<__nv_bfloat16>(a,LIE_GDN_V),gp<float>(a,LIE_GDN_G),gp<float>(a,LIE_GDN_BETA),
+            (const unsigned*)guard.data,sticky?(unsigned*)guard.data:nullptr);
     };
-    if(guard.data) { if(a->nv==48)launch(chain_kernel<16,48,true>);else launch(chain_kernel<8,24,true>); }
-    else { if(a->nv==48)launch(chain_kernel<16,48,false>);else launch(chain_kernel<8,24,false>); }
+    if(sticky) { if(a->nv==48)launch(chain_kernel<16,48,true,true>);else launch(chain_kernel<8,24,true,true>); }
+    else if(guard.data) { if(a->nv==48)launch(chain_kernel<16,48,true,false>);else launch(chain_kernel<8,24,true,false>); }
+    else { if(a->nv==48)launch(chain_kernel<16,48,false,false>);else launch(chain_kernel<8,24,false,false>); }
     return gr(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_gdn_replay(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {

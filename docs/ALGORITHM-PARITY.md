@@ -85,6 +85,11 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   tail waits still drain actual commits. This is a source scheduling correction,
   not compiled-code, numerical or throughput acceptance.
   [Pair-wait receipt](benchmarks/2026-10-09/hc-pair-wait-source.json).
+- [x] The selected serial GDN chain now records the same final State, BF16
+  output and FP32 group-sum nonfinite fields directly in its sticky guard,
+  removing one separate scan launch per linear layer. This changes only LIE's
+  fault observation, not the original DeltaNet arithmetic. CUDA compilation,
+  injected-fault equivalence and net performance remain unverified.
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,
