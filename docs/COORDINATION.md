@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+At 2026-10-09 12:57 UTC, after the operator stated `.157` is free, a new
+read-only probe found the same boot, empty KFD and the previous GLM window
+release still at the registry tail. The Codex thread list and exact fresh
+peer coordination message both failed at the local MCP transport. The frozen
+GLM r2 final gate remains unadmitted: no stage, model open, GPU job, lease,
+waiter or future grant. [Actual read-only result](../evidence/glm53-import-final-preflight-local-r2/receipt.json).
+
+
 GLM source-import final gate is prepared, not staged or admitted. Read-only
 `.157` preflight on2026-10-09 at12:45UTC reports boot
 `be3e89fd-955b-47a4-a385-11c3ad98bb78`, empty global KFD and the saved

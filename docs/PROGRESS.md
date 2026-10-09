@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM final gate current .157 preflight — 2026-10-09 UTC
+
+The operator reports `.157` free. A fresh read-only probe confirms same boot,
+empty KFD and the previous GLM release at the registry tail. Fresh peer
+NON-USE could not be delivered because the local Codex MCP transport still
+fails. The source-complete r2 grouped gate remains prepared but unadmitted;
+no integration, model or GPU performance run occurred.
+[Preflight exit and limits](../evidence/glm53-import-final-preflight-local-r2/receipt.json).
+
+
 ## GLM Kyojin chunk/mHC transfer audit — 2026-10-09 UTC
 
 The pinned Kyojin 4096 outer prefill policy does not map to a single 4096-row
