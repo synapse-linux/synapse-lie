@@ -86,6 +86,7 @@ def main():
         pairs = {(r['round'], r['order']): r for r in samples}
         require(len(pairs) == 18, 'Repeated placement sample: ' + role)
         kept = {'mapped': [], 'copied': []}
+        same_order = {order: {'mapped': [], 'copied': []} for order in range(2)}
         for round_ in range(9):
             for order in range(2):
                 row = pairs[(round_, order)]
@@ -99,18 +100,40 @@ def main():
                         'Invalid paired placement timing: ' + role)
                 if round_ >= 2:
                     kept[arm].append(elapsed)
+                    same_order[order][arm].append(elapsed)
         mapped = statistics.median(kept['mapped'])
         copied = statistics.median(kept['copied'])
+        strata = {}
+        for order, arms in same_order.items():
+            require(sorted(map(len, arms.values())) == [3, 4],
+                    'Unexpected retained arm/order balance: ' + role)
+            same_mapped = statistics.median(arms['mapped'])
+            same_copied = statistics.median(arms['copied'])
+            strata[str(order)] = {
+                'mapped_median_ms': same_mapped,
+                'copied_median_ms': same_copied,
+                'copied_over_mapped_ratio': same_copied / same_mapped,
+                'mapped_samples': len(arms['mapped']),
+                'copied_samples': len(arms['copied']),
+            }
+        first = statistics.median(row['elapsed_ms'] for row in samples
+                                  if row['round'] >= 2 and row['order'] == 0)
+        second = statistics.median(row['elapsed_ms'] for row in samples
+                                   if row['round'] >= 2 and row['order'] == 1)
         summaries[role] = {
             'mapped_ms': kept['mapped'], 'copied_ms': kept['copied'],
             'mapped_median_ms': mapped, 'copied_median_ms': copied,
-            'copied_over_mapped_ratio': copied / mapped,
+            'unstratified_copied_over_mapped_ratio': copied / mapped,
+            'same_order': strata,
+            'second_over_first_ratio': second / first,
+            'unstratified_ratio_order_confounded': second / first > 1.1 or
+                                                  second / first < 0.9,
             'allocation_and_copy_ms': setup['allocation_and_copy_ms'],
             'weight_bytes_per_arm': len(layers) * expected,
         }
     binary_hash = hashlib.sha256(args.binary.read_bytes()).hexdigest()
     report = {
-        'schema': 'synapse-lie.glm53-q8-placement-component.v1',
+        'schema': 'synapse-lie.glm53-q8-placement-component.v2',
         'scope': 'Original-weight Q8 vector component only; no full-model PP/TG or memory-fit claim',
         'raw_log_sha256': hashlib.sha256(raw).hexdigest(),
         'binary_sha256': binary_hash,
@@ -123,6 +146,7 @@ def main():
         'limitations': [
             'HIP event time excludes activation packing, registration, allocation and weight copy.',
             'Mapped and copied tensor pages may have different residency and cache behavior.',
+            'Seven retained alternating rounds give each arm unequal first/second counts. Compare same-order strata before interpreting the unstratified ratio.',
             'A component ratio cannot replace canonical model PP/TG or establish 1M memory fit.',
         ],
     }

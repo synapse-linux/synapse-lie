@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q8 placement report corrected offline — 2026-10-09 UTC
+
+The report tool now emits explicit same-order ratios and labels its old
+seven-round arm median as unstratified. Its v2 replay reproduces all seven
+historical strata, flags the three shared-expert order effects, and rejects
+an incomplete log with exit 1. The frozen .157 v1 report and original raw
+samples remain unchanged. No GPU or model was accessed for this correction.
+[Contract and replay receipt](GLM53-Q8-PLACEMENT-RESULTS.md).
+
 ## GLM original-Q8 placement measured on .157 — 2026-10-09 UTC
 
 The same-kernel, original-weight Q8 mapped-versus-copied component completes

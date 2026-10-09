@@ -41,6 +41,13 @@ model speedup.
 Each same-order arm median contains only three or four observations. One
 mapped DSA-output timing is **265.030243 ms** while that arm's median is
 1.389314 ms; the outlier remains in the raw log and the original report.
+The report tool now emits a v2 schema for future runs: it labels the old
+arm-wide ratio as **unstratified**, includes both same-order ratios and sample
+counts, and flags a first/second median difference above 10%. Replaying v2
+against these unchanged raw samples reproduces all seven rows of the
+independent order review exactly; a truncated log still exits 1.
+The frozen v1 report and its source hash remain unchanged in the original
+window evidence. [Offline v2 replay and checks](../evidence/glm53-q8-placement-report-v2-offline-r1/receipt.json).
 The registered 96.5 GB mapping took 20.901 s in this run; HIP-event kernel
 timings exclude it, activation packing and the listed allocation/copy cost.
 The largest copied weight set was 674,037,760 bytes. Peak observed CPU

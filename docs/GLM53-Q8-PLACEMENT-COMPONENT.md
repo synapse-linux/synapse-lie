@@ -7,6 +7,10 @@ no consistent copied-weight gain; the apparent 31–34% shared-expert copy
 regression in the primary arm medians is confounded by measurement order.
 See the [complete result and same-order table](GLM53-Q8-PLACEMENT-RESULTS.md).
 The preparation and static gate below remain historical context.
+The post-run report tool uses schema v2 for future windows, exposing
+same-order medians and the unstratified ratio separately. The r1 window's
+frozen v1 report is preserved byte for byte; see the
+[v2 replay receipt](../evidence/glm53-q8-placement-report-v2-offline-r1/receipt.json).
 
 The saved decode trace establishes substantial time in native ROCm Q8_0
 vector kernels, but it cannot separate arithmetic from delivery of packed
