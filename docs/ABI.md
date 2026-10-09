@@ -415,10 +415,12 @@ code bytes, E4M3 block scales and F32 row factors; `packed=0` uses BF16
 pattern tiles and F32 block scales. Split-K partials are explicitly supplied
 when the source shape policy selects more than one slice. The `split_for`
 shape overrides apply for every row bucket; only the source's
-GPI/warp/stage tuning override is limited to the 16-row bucket. The separate
-`shared_act` entry takes contiguous BF16 gate/up and writes contiguous BF16
-activation, retaining the original intermediate SiLU rounding. Both enqueue
-on a creator-owned stream and require retention until completion.
+GPI/warp/stage tuning override is limited to the 16-row bucket. The split-K
+reduction uses the pinned 1,024-cell/four-warp launch geometry and ordered F32
+slice sums. The separate `shared_act` entry takes contiguous BF16 gate/up and
+writes contiguous BF16 activation, retaining the original intermediate SiLU
+rounding. Both enqueue on a creator-owned stream and require retention until
+completion.
 [Scope](ALGORITHM-PARITY.md#shared-fp4-triton-arithmetic-translated-to-cuda--2026-10-09).
 
 The additive `lie_cuda_nvfp4_expert_*` ABI borrows the existing GPU grouped

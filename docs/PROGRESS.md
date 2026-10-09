@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt shared FP4 split reduction geometry — 2026-10-09
+
+Pinned `nvfp4.py::_reduce` launches a 1,024-cell tile with four warps after
+split-K FP4 matmul. The native shared-FP4 reduction previously launched one
+256-thread block per 256 cells, a different grid that can affect throughput
+even though each cell's F32 slice-add order was the same. It now launches
+128 threads per 1,024-cell tile, each lane processing eight independent cells
+and visiting slices in the original order. This is a CUDA source correction;
+the changed kernel is not compiled or GPU-qualified here. No model run or
+benchmark was started.
+
 ## ModelOpt native numerical-body correspondence — 2026-10-09
 
 Static comparison against pinned TensorFold finds byte-identical device bodies

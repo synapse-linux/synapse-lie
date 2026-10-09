@@ -41,6 +41,8 @@ throughput are still unverified.
 Its C17 shape planner now applies TensorFold's three `split_for` shape
 overrides at every row bucket, preserving the original FP4 slice count and
 reduction order for prompt rows above 16.
+The shared FP4 split-K reduction now also uses the original 1,024-cell,
+four-warp launch geometry; numerical and throughput qualification are pending.
 `tools/inspect-safetensors.py --tensor-headers MODEL_DIR` reads only bounded
 checkpoint metadata and lists each tensor's dtype and shape, including FP8,
 for the pending ModelOpt weight-dispatch audit.

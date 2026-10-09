@@ -11,6 +11,7 @@
 
 namespace {
 constexpr int PATTERN_STAGES=3;
+constexpr int REDUCE_TILE=1024,REDUCE_THREADS=128;
 
 __device__ __forceinline__ void copy16(void *to,const void *from,int bytes) {
     const uint32_t shared=static_cast<uint32_t>(__cvta_generic_to_shared(to));
@@ -189,12 +190,16 @@ __global__ void __launch_bounds__(WM*WN*32) fp4mm(
 template <bool F32>
 __global__ void reduce(const float *__restrict__ part,void *__restrict__ output,
                        size_t cells,int SK) {
-    const size_t at=static_cast<size_t>(blockIdx.x)*blockDim.x+threadIdx.x;
-    if(at>=cells)return;
-    float v=part[at];
-    for(int s=1;s<SK;++s)v=v+part[static_cast<size_t>(s)*cells+at];
-    if constexpr(F32)static_cast<float*>(output)[at]=v;
-    else static_cast<__nv_bfloat16*>(output)[at]=__float2bfloat16_rn(v);
+    // Pinned _reduce uses a 1024-cell tile with num_warps=4. Each lane
+    // owns eight independent cells and visits K slices in source order.
+    for(int lane=threadIdx.x;lane<REDUCE_TILE;lane+=REDUCE_THREADS) {
+        const size_t at=static_cast<size_t>(blockIdx.x)*REDUCE_TILE+lane;
+        if(at>=cells)continue;
+        float v=part[at];
+        for(int s=1;s<SK;++s)v=v+part[static_cast<size_t>(s)*cells+at];
+        if constexpr(F32)static_cast<float*>(output)[at]=v;
+        else static_cast<__nv_bfloat16*>(output)[at]=__float2bfloat16_rn(v);
+    }
 }
 
 __global__ void shared_act(const __nv_bfloat16 *__restrict__ gu,
@@ -267,10 +272,10 @@ extern "C" lie_status lie_cuda_nvfp4_shared_enqueue(const lie_cuda_nvfp4_shared_
     if(r!=cudaSuccess)return result(r,e);
     if(z.split_k>1) {
         const uint64_t cells=static_cast<uint64_t>(a->m)*a->n;
-        const uint32_t blocks=static_cast<uint32_t>((cells+255)/256);
-        if(a->f32)reduce<true><<<blocks,256,0,static_cast<cudaStream_t>(a->stream)>>>(
+        const uint32_t blocks=static_cast<uint32_t>((cells+REDUCE_TILE-1)/REDUCE_TILE);
+        if(a->f32)reduce<true><<<blocks,REDUCE_THREADS,0,static_cast<cudaStream_t>(a->stream)>>>(
             static_cast<const float*>(a->partials.data),a->output.data,cells,z.split_k);
-        else reduce<false><<<blocks,256,0,static_cast<cudaStream_t>(a->stream)>>>(
+        else reduce<false><<<blocks,REDUCE_THREADS,0,static_cast<cudaStream_t>(a->stream)>>>(
             static_cast<const float*>(a->partials.data),a->output.data,cells,z.split_k);
         return result(cudaGetLastError(),e);
     }
