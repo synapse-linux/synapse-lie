@@ -438,6 +438,7 @@ lie_status lie_cuda_modelopt_prefill_advance(lie_cuda_modelopt_prefill *r,
         return fail(e,LIE_INVALID,"ModelOpt prefill has no active prompt");
     *ready=0;
     if(r->phase==LIE_MODELOPT_PREFILL_WINDOW) {
+next_chunk:
         if(!r->flow_active) {
             s=next_window(r,e);if(s!=LIE_OK)return poison(r,s);
             if(!r->flow_active)return LIE_OK;
@@ -464,7 +465,11 @@ lie_status lie_cuda_modelopt_prefill_advance(lie_cuda_modelopt_prefill *r,
             s=lie_cuda_modelopt_flow_output_retire(r->flow,e);
             if(s!=LIE_OK)return poison(r,s);
             r->output_held=0;r->flow_active=0;
-            r->committed=after;r->prefetched=0;return LIE_OK;
+            r->committed=after;r->prefetched=0;
+            /* No asynchronous frontier remains between prompt chunks.
+             * Admit the next one now instead of making the reactor wait for
+             * a notice that this HOST-only transition cannot produce. */
+            goto next_chunk;
         }
         r->committed=after;
         if(r->reply.grammar) {

@@ -208,8 +208,12 @@ lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *r,
         r->serial_ready=1;r->phase=LIE_MODELOPT_MODEL_READY;
         s=lie_cuda_modelopt_model_warm_begin(r,e);
         if(s!=LIE_OK)return poison(r,s);
-        r->phase=LIE_MODELOPT_MODEL_WARM;return LIE_OK;
+        r->phase=LIE_MODELOPT_MODEL_WARM;
+        /* Startup changed owner phase but has no additional event to wake
+         * the reactor. Advance the newly started warm frontier now. */
+        goto advance_warm;
     }
+advance_warm:
     if(r->phase==LIE_MODELOPT_MODEL_WARM) {
         uint32_t done=0;
         s=lie_cuda_modelopt_model_warm_advance(r,&done,e);
@@ -297,7 +301,9 @@ lie_status lie_cuda_modelopt_model_warm_advance(lie_cuda_modelopt_model *r,
         s=lie_cuda_modelopt_decode_graph_warm_release(r->decode,e);
         if(s!=LIE_OK)return poison(r,s);
         s=warm_prefill_start(r,e);
-        return s==LIE_OK?LIE_OK:poison(r,s);
+        if(s!=LIE_OK)return poison(r,s);
+        /* The graph-to-prompt handoff is host-only; start prompt work in
+         * this advance rather than waiting for an unrelated watchdog. */
     }
     if(r->warm_phase==LIE_MODELOPT_WARM_PREFILL) {
         uint32_t done=0;

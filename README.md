@@ -1,15 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
-The ModelOpt text catalogue can now feed the same header-only one-GPU weight,
-staging and mapped-table capacity estimate as the pinned TensorFold serial
-recipe. The client admission and original-weight GPU comparison are still
-pending.
+The CUDA build now includes `synapse-lie-bench --backend modelopt --model DIR
+--tokens FILE`: a physical-token, text-only, TP1, greedy serial client of the
+shared C17 ModelOpt runtime. It reports planned context/memory and each
+trial's prefill, decode and generated tokens as JSONL. `--context` admits a
+requested window up to the checkpoint's native limit when memory fits;
+`--chunk` or `TENSORFOLD_PREFILL_ROWS` selects 256..16384 prompt rows. The
+client connects the header-only one-GPU weight estimate, capacity search,
+mapped tables, cold loading, reactive I/O/GPU wake and independent serial
+State. This new path has passed local C17 source syntax only; CUDA build,
+original-weight numerical equality, memory fit and performance are pending.
 The ModelOpt owner also exposes its CUDA completion notice/watchdog descriptors
 for client-side `poll` alongside the existing shared I/O wake.
-The C17 ModelOpt runtime now owns that I/O/CUDA/model composition and lends its
-serial consumer to future benchmark and server clients; configuration and
-original-weight qualification remain open.
+The C17 ModelOpt runtime owns that I/O/CUDA/model composition and lends its
+serial consumer to the benchmark and future server clients. Server integration
+and original-weight qualification remain open.
 
 ## ModelOpt serial prompt source
 
@@ -53,10 +59,9 @@ prefix/suffix, retained State snapshot and same-State resume with exact
 prefix-token validation. Stop-point callbacks follow the original chunk
 boundaries; callers own any durable copies of callback snapshots. A shared
 CUDA cache-prefix primitive also copies accepted rows to a distinct State.
-MTP,
-vision, grammar/probability capture, CUDA execution validation
-and performance parity remain open; source syntax alone is not model-serving
-evidence.
+MTP, vision, caller construction of grammar/probability controls, CUDA
+execution validation and performance parity remain open; source syntax alone
+is not model-serving evidence.
 
 The model owner also exposes a C17 serial autoregressive request controller.
 It joins fresh prefill to one-row sampled decode, emits each token only after

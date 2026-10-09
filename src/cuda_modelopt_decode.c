@@ -256,6 +256,7 @@ lie_status lie_cuda_modelopt_decode_graph_warm_advance(lie_cuda_modelopt_decode 
     if(!ready || (!r->warm_active && !r->warm_done))
         return fail(e,LIE_INVALID,"ModelOpt graph warm has no active frontier");
     *ready=0;if(r->warm_done) {*ready=1;return LIE_OK;}
+next_graph:
     if(!r->warm_issued) {
         const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->view.catalogue);
         const lie_cuda_qwen_slot_layout *layout=r->view.state_layout;
@@ -280,7 +281,7 @@ lie_status lie_cuda_modelopt_decode_graph_warm_advance(lie_cuda_modelopt_decode 
             (size_t)r->ids_capacity,&accepted,e);
         if(s!=LIE_OK)return poison(r,s);
         if(!accepted)return LIE_OK;
-        r->warm_issued=1;return LIE_OK;
+        r->warm_issued=1;
     }
     uint32_t complete=0;
     s=lie_cuda_modelopt_flow_advance(r->flow,&complete,e);
@@ -298,8 +299,8 @@ lie_status lie_cuda_modelopt_decode_graph_warm_advance(lie_cuda_modelopt_decode 
     s=lie_cuda_modelopt_flow_discard(r->flow,e);
     if(s!=LIE_OK)return poison(r,s);
     r->warm_issued=0;
-    if(++r->warm_next<=r->warm_rows)return LIE_OK;
-    if(!r->warm_parity) {r->warm_parity=1;r->warm_next=1;return LIE_OK;}
+    if(++r->warm_next<=r->warm_rows)goto next_graph;
+    if(!r->warm_parity) {r->warm_parity=1;r->warm_next=1;goto next_graph;}
     const lie_cuda_qwen_slot_layout *layout=r->view.state_layout;
     for(uint32_t i=0;i<layout->linear_layers;++i)
         r->view.state->cur[i]=r->warm_cur[i];

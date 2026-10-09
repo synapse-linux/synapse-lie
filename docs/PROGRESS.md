@@ -1,14 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt benchmark client source wiring — 2026-10-09
+
+`synapse-lie-bench --backend modelopt` now connects the header-only TP1 text
+weight/context estimate to cold loading, the shared C17 ModelOpt runtime and
+its reactive serial inference consumer. It accepts physical token IDs and
+emits JSONL plan, prefill/decode timings and exact output tokens. It honors
+explicit `--chunk` or `TENSORFOLD_PREFILL_ROWS`; the automatic path uses the
+pinned idle prompt choice. Host-only chunk, graph-warm and startup handoffs
+advance immediately, while real I/O and CUDA frontiers still wait for their
+notices. Local strict C17 source syntax and `git diff --check` pass; CUDA
+build, model execution and performance tests remain postponed until the
+source-block comparison is complete. The client covers greedy TP1 text serial,
+not the full MTP/vision/OpenAI serving surface. Resource component budgets
+are conservative envelopes; memory fit and numerical parity are unproven.
+
 ## ModelOpt C17 runtime composition — 2026-10-09
 
 The new `lie_cuda_modelopt_runtime` owns one notified I/O queue, queued CUDA
 memory and the ModelOpt model, and exposes its serial consumer to any client.
 Its wait path polls both I/O and GPU completion descriptors with a bounded
 timeout; the caller still drives model/serial advances. This provides the
-source-side bridge that the bench and future HTTP client can share. ModelOpt
-options/client admission and original-weight execution are still missing.
+source-side bridge that the bench and future HTTP client can share. The
+benchmark client above now supplies options/admission; original-weight
+execution qualification and HTTP integration remain open.
 
 ## ModelOpt completion wake exposure — 2026-10-09
 
@@ -16,16 +32,16 @@ The C17 ModelOpt model owner now exposes the CUDA completion bridge's borrowed
 notice and watchdog descriptors. A client can wait on those plus the existing
 caller-owned I/O wake while startup, prefill and decode frontiers advance;
 `observe` drains the GPU bridge itself. This closes a source-level polling
-gap, but no ModelOpt bench/HTTP client yet uses the interface and no GPU
-reactivity or throughput result is claimed.
+gap; the benchmark client above uses the interface, while no GPU reactivity
+or throughput result is claimed.
 
 ## ModelOpt weight-capacity source — 2026-10-09
 
 The C17 header-only capacity planner now accepts the ModelOpt text catalogue
 and applies the pinned one-GPU, draft-off, mapped-table weight estimate to the
 verified shard index. This supplies weight, staging and mapped-page inputs to
-the existing indexed geometry and shared admission search. The ModelOpt client
-must still connect this planner to actual cold startup; memory fit and GPU
+the existing indexed geometry and shared admission search. The benchmark
+client above connects this planner to cold startup; memory fit and GPU
 performance remain unverified.
 
 ## ModelOpt independent serial State — 2026-10-09

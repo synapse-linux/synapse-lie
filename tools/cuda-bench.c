@@ -37,6 +37,9 @@
 #define BENCH_OUTPUT 4096u
 #define BENCH_TRIALS 128u
 #define MIB UINT64_C(1048576)
+#ifdef LIE_MODELOPT_BENCH
+int lie_modelopt_bench_main(int argc,char **argv);
+#endif
 static volatile sig_atomic_t interrupted;
 static void stop(int sig) { (void)sig; interrupted=1; }
 static uint64_t now_ns(void) {
@@ -931,6 +934,9 @@ cleanup:
 }
 static void usage(void) {
     fputs("Usage: synapse-lie-bench --model DIR --tokens FILE [--plan-only]\n"
+#ifdef LIE_MODELOPT_BENCH
+          "  --backend modelopt    C17 ModelOpt text serial path; use with --help for its options\n"
+#endif
           "  --memory-budget-mib N  Declared resource ceiling, required for execution\n"
           "  --output FILE         Exclusive JSONL file, or - for stdout\n"
           "  --context N --chunk N --output-tokens N --concurrency N --kv-bits 4|8|16\n"
@@ -973,6 +979,11 @@ static void usage(void) {
           "Input: whitespace-separated physical token IDs. CUDA text AR or collective MTP; no tokenizer or vision.\n",stdout);
 }
 int main(int argc,char **argv) {
+#ifdef LIE_MODELOPT_BENCH
+    for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--backend") &&
+        !strcmp(argv[i+1],"modelopt"))
+        return lie_modelopt_bench_main(argc,argv);
+#endif
     if(argc==2 && !strcmp(argv[1],"--help")) { usage();return 0; }
     struct bench_options o;if(!options(argc,argv,&o)) { usage();return 2; }
     struct sigaction action={0};action.sa_handler=stop;sigemptyset(&action.sa_mask);

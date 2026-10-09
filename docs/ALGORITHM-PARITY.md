@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt C17 benchmark client and reactive handoffs — source conversion, 2026-10-09
+
+The CUDA benchmark executable now has `--backend modelopt`, a C17 client of
+the shared ModelOpt runtime. It admits the pinned TP1 text weight estimate,
+context geometry and optional idle prompt rows before borrowing the serial
+consumer. It reads bounded physical token IDs, runs greedy text-only trials,
+and emits JSONL plan, prefill, decode and exact output tokens. Its `--context`
+path can request up to the checkpoint's native window when the estimate and
+budget fit; it is not evidence that 256K or 1M fits or runs on the target.
+
+The prefill chunk and decode graph warm controllers now cross host-only
+handoffs in the same `advance()` call, instead of waiting for a nonexistent
+completion notice. Startup similarly moves directly from graph capture to
+synthetic prefill. Actual GPU frontiers still wait through the runtime's I/O
+and CUDA completion descriptors. This corrects source-level reactive control;
+no claim of GPU throughput improvement follows from it.
+
+The bench client's component budgets are conservative envelopes around the
+global queued allocator, not measured per-component peaks. Its current scope
+is TP1 text serial, greedy, mapped tables and eager request decode. Prepared
+grammar/probability request construction, MTP, vision, HTTP integration,
+CUDA compilation, original-weight numerical equality, resource fit and
+matched performance remain open. Source syntax is the local check at this
+checkpoint, as requested before grouped qualification.
+
 ## ModelOpt shared client runtime — source conversion, 2026-10-09
 
 The new C17 runtime owner composes a caller-admitted notified I/O queue,
@@ -9,9 +34,9 @@ benchmark types. After a non-ready startup or request transition, a client
 can `poll` the I/O notice/watchdog and the model's CUDA completion
 notice/watchdog, drain the I/O wake and advance the same inference state
 machine. The CUDA bridge drains its own wake in `observe`. Ownership and
-checked reverse teardown are shared with future clients; an executable still
-needs to supply the ModelOpt options and call this runtime. No SDK or GPU
-execution is asserted by this source block.
+checked reverse teardown are shared with future clients. The benchmark client
+above now supplies options and calls this runtime. No SDK or GPU execution is
+asserted by this source block.
 
 ## ModelOpt header-only weight admission — source conversion, 2026-10-09
 
@@ -21,8 +46,8 @@ mapped_tables=True)` transform to its safetensors headers. It drops vision and
 draft tensors, charges n-gram table bytes as mapped pages, applies the original
 F32 casts and integer-code padding, and computes the same largest/layer-group
 threefold staging estimate. The existing indexed geometry and shared binary
-search can consume this result; the actual ModelOpt client still has to make
-that admission before cold load. No payload, SDK or GPU measurement is used.
+search feed the benchmark client's admission before cold load. No payload,
+SDK or GPU measurement is used for the estimate.
 
 ## ModelOpt independent serial State — source conversion, 2026-10-09
 
