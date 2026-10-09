@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Prepared ModelOpt shared faces now have a C17/CUDA forward source path for
+BF16, MXFP8 and mixed block-FP8/BF16 runs, including ordered `Concat`
+column placement. This is not yet wired into the outer model forward or
+CUDA-qualified. [Scope](docs/ALGORITHM-PARITY.md#modelopt-mixed-shared-face-forward-source--2026-10-09).
+
 The plain ModelOpt NVFP4 MoE stages now have a C17 source composition that
 queues their numerical kernels on a CUDA stream and returns pair outputs plus
 weights for HC. It is not yet selected by the outer ModelOpt model forward,

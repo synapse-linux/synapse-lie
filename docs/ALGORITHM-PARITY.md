@@ -62,6 +62,22 @@ by the ModelOpt model loader or outer forward, and does not handle mixed
 MXFP8/block-FP8 faces. The shared FP4 CUDA translation still needs a build,
 numerical check and staging-performance comparison before parity is claimed.
 
+## ModelOpt mixed shared-face forward source — 2026-10-09
+
+`lie_cuda_modelopt_face_enqueue` now consumes the prepared ordered `face`
+runs. A plain BF16 run uses the existing original BF16 matmul; a pure MXFP8
+run uses the pinned lane kernel's MXFP8 mode; a block-FP8 run uses its FP8G
+mode with F32 per-64-input scales. When `Concat` has multiple runs, each
+contiguous BF16 result is copied into its original output-column offset
+before the next run. A single run writes directly to the final output. The
+C17 contract checks run order, packed extents, workspaces and GPU loans;
+all arithmetic and copies enqueue on the creator's CUDA stream.
+
+This is the default precision path. The explicit opt-in FP8 prompt staging
+path (`prefill8`) remains separate. ModelOpt outer dispatch still does not
+call this target. Local strict C17 syntax passes; CUDA build, numerical
+equality and performance are unverified.
+
 **Current source status:** the engine is not wholly 1:1. The
 [remaining implementation gaps](#current-remaining-implementation-gaps--2026-10-08)
 below distinguish actual missing/different paths from deferred validation and

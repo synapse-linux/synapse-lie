@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt mixed shared-face forward — 2026-10-09
+
+The C17 core now consumes prepared plain BF16, MXFP8 and block-FP8 face
+runs. It dispatches each original numerical kernel in run order and places
+mixed-run BF16 results into their final columns on the same GPU stream. Source
+contract syntax passes. The model-level loader/forward does not call it yet;
+CUDA build, numerical parity and performance remain open.
+[Parity scope](ALGORITHM-PARITY.md#modelopt-mixed-shared-face-forward-source--2026-10-09).
+
 ## Plain ModelOpt NVFP4 MoE composition — 2026-10-09
 
 The C17 core now queues the original router/select/route, routed NVFP4

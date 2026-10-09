@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The additive `lie_cuda_modelopt_face_*` ABI accepts ordered prepared ModelOpt
+face runs, BF16 input and BF16 output, one reusable run temporary for mixed
+faces and a reusable F32 split-K partial loan. Plain runs select the BF16
+matmul; MXFP8 and block-FP8 runs select the original lane-kernel modes. The
+`column_copy` primitive reproduces `Concat`'s ordered output assignment on
+the same GPU stream. This selects default precision, not opt-in FP8 prompt
+staging. The outer model has not yet selected the ABI.
+[Scope](ALGORITHM-PARITY.md#modelopt-mixed-shared-face-forward-source--2026-10-09).
+
 The additive `lie_cuda_nvfp4_moe_pairs_*` C ABI composes the plain ModelOpt
 MoE on a single borrowed GPU stream. Its router/select entries reuse the
 existing CUDA MoE primitives, then the NVFP4 routed and shared expert entries
