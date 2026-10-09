@@ -1,15 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
-## Optimized Q2 Core-19 r4 running — October 9, 2026
+## Optimized Q2 Core-19 r4: container setup timeout, closed — October 9, 2026
 
-The owner requests Terminal Bench while C2 is investigated separately. The
-new `.157` window passes the corrected Harbor startup check, C1 RAM cache
-reuse, RAM/seeded full-logit and generated-prefix restores, HTTP probe and
-doctor. The first task starts at 16:12:07 UTC; all 19 are selected with one
-attempt each, C1, stop at the first failure and per-task error/metrics review.
-The [start snapshot](development/validation/optimized-core19-q2-r4-start-2026-10-09.json)
-is explicitly non-final. No task score or closure is inferred from admission.
+The requested single-agent suite passes the corrected Harbor startup check,
+C1 RAM cache reuse, RAM/seeded full-logit and generated-prefix restores, HTTP
+probe and doctor. Its first task then stops during container setup after
+156.587 seconds: installing `tmux`/`asciinema` via `apt-get` reaches Harbor's
+120-second command timeout. Docker wraps the timeout as `RuntimeError`, which
+the outer best-effort tools handler does not catch. The precise package/network
+stall is unknown because the failed command's output is not retained.
+
+Canonical task deltas are zero prefill and decode calls/tokens; the agent makes
+no model request. There is one setup exception, no verifier score, and 18 tasks
+never start. The [final receipt](development/validation/optimized-core19-q2-r4-closed-2026-10-09.json)
+supersedes the start snapshot. Independent review passes, all five FDs release
+at 16:15:08 UTC, and strong closure/three notices complete at 16:15:12 UTC.
+No automatic retry starts. Container prerequisites need a separate preflight
+before another GPU window; this failure is separate from LIE inference/C2.
 
 ## Optimized Q2: C1 passes, C2 diverges — October 9, 2026
 

@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Core-19 failure analysis
 
+## Corrected launcher reaches container setup, then times out — October 9
+
+The r4 retry passes private-module verification, all three C1 RAM/state checks,
+the HTTP reasoning/API probe and doctor. The first trial lasts **156.587 seconds**
+and fails while installing `tmux`/`asciinema` in its container. Harbor gives the
+combined `apt-get update && apt-get install` command 120 seconds. Its Docker
+transport converts the expiry to `RuntimeError`; `_attempt_tmux_installation`
+only catches `asyncio.TimeoutError`, so its documented best-effort fallback
+does not handle this path. The command's partial output is discarded, leaving
+the underlying package/network stall undetermined.
+
+No main-chat attempt, task prefill/decode or verifier runs. This is **one setup
+exception, no task score**; 18 tasks remain unstarted. The
+[final r4 receipt](validation/optimized-core19-q2-r4-closed-2026-10-09.json)
+preserves diagnostics, source hashes, independent review and strong closure.
+No automatic retry starts. Before the next inference run, qualify the pinned
+container's tools/session setup without loading a model and retain stdout/stderr
+on timeout. Catching the exception alone would not supply the missing `tmux`.
+Host packages, original tasks and verifier files remain unchanged.
+
 ## Optimized full-suite launcher failure — October 9
 
 The optimized Q2 run stops on its first trial after **94.93 seconds**, as
