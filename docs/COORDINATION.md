@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` HC unroll build closed — 2026-10-09
+
+The one device-hidden incremental build of source checkpoint `06dded32`
+verified previous/current tracked manifests, compiled `hc_fused.cu` and
+linked `synapse-lie-bench` with supervisor/child exit 0. Seven monitor samples
+had no violations, the child retired, and independent nonblocking postflight
+reacquired lease `66306/35395086` and confirmed the executable hash. Read-only
+SASS inspection found 80 static up/mix HMMAs. No model, test, benchmark or
+`.157` action occurred; no standing admission follows.
+[Exact build receipt](benchmarks/2026-10-09/hc-upmix-unroll-build.json).
+
 ## Dedicated `.158` HC async build closed — 2026-10-09
 
 The one incremental device-hidden build of source checkpoint `da3d64ee`

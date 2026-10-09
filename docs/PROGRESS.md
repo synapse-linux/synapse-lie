@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## HC up/mix pair expansion compiled — 2026-10-09
+
+The dedicated `.158` incremental build of source checkpoint `06dded32`
+compiled `hc_fused.cu` and linked `synapse-lie-bench` under its original lease.
+The selected up/mix SASS now has 80 static BF16 HMMAs, matching the retained
+TensorFold C1 cubin count; the preceding native binary had 16 in a five-trip
+loop. Native register use is 54 with 7,168 shared bytes and no reported
+stack/local storage; original cubin reports 108 registers plus 1,024 static
+shared bytes and its cache metadata declares 8,192 shared bytes. These
+different footprints and instruction schedules still need numerical and
+performance acceptance. Supervisor/child exit 0, seven samples have zero
+violations, and independent postflight reacquired the free lease and confirmed
+the executable hash. No GPU model, test or benchmark ran. The reused build
+tree's configured `LIE_BUILD_ID` remains older than this source.
+[Build and SASS receipt](benchmarks/2026-10-09/hc-upmix-unroll-build.json).
+
 ## Patched MLX HC up/mix outer-pair expansion — 2026-10-09
 
 Read-only SM121 cubin disassembly of the retained original C1 `_qmm_upmix`
@@ -10,9 +26,9 @@ inside a five-trip loop because its outer loop explicitly forced unroll1.
 Both down cubins have eight static HMMA instructions in their loop. The native
 up/mix source now requests all five outer pairs unrolled, preserving the
 increasing group and stream arithmetic while restoring the original scheduling
-shape. This is a source correction; its new generated code, register footprint,
-numerical equality and performance still need verification. No model or
-benchmark ran. [Cubin/source receipt](benchmarks/2026-10-09/hc-upmix-unroll-source.json).
+shape. A subsequent build confirms the 80 static native HMMAs, while exact
+values and performance still need verification. No model or benchmark ran.
+[Cubin/source receipt](benchmarks/2026-10-09/hc-upmix-unroll-source.json).
 
 ## One-row HC async source built on dedicated `.158` — 2026-10-09
 
