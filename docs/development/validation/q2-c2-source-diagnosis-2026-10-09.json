@@ -1,0 +1,30 @@
+{
+  "schema": "synapse-lie.q2-c2-source-diagnosis.v1",
+  "basis": "Read-only composed provider source900f5914 and reviewed original-weight C2 failure; no additional model/GPU work.",
+  "files": {
+    "kernels.hip.cpp": "89f79ae384e9003ce6baeb309da1061c1ea50edbbd46034e7ec0d44abfcf6ae5",
+    "batch.cpp": "29cee9786c2f707a9fa15b333c01da699c827432be488feffe7936f9bca394b5",
+    "executor.cpp": "2511279800b4b0dc04a1bf7cfe80f3f29c0e0579c1eec6d309fae501fe977287",
+    "q2_hc_scalar_up_mix.inc": "232c4e2e421296d1e6b9b724ceb4dac0136d7cd0f7ec28eab6c81e42111a01f0",
+    "q2_decode_down_rows.hip": "edff269ef57ac3e0616be202eda47e0d490d49f5549108f5b3a858236c550c8a"
+  },
+  "confirmed_source_facts": [
+    "Optimized SmallGemm selects HcDownF16VecKernel only for F16 m320/k10240 and n_tokens=1. It uses 16 waves for each weight row, then a shared-memory reduction.",
+    "HcMixBatch calls DenseBatch for the down projection. With 2..8 rows DenseBatch calls Dense/SmallGemm; the specialized one-token condition is false, so SmallGemmKernel uses one wave per weight row and a different accumulation tree.",
+    "The n_tokens=1 HC dispatch is added by the complete optimized recipe, not by the prior format-only recipe.",
+    "HcMix uses fused HcScalarUpMix for one decode row, while HcMixBatch uses separate DenseBatch up plus HcMixEpilogue.",
+    "Experts selects Q2DecodeDownRows4 for one token only; multirow decode uses the regular MMQ vector route.",
+    "Core C2 requests can switch between single and batched calls as their prefill/completion boundaries differ; per-request identical inputs do not ensure identical numerical execution paths."
+  ],
+  "not_proven": [
+    "First divergent floating-point operation has not been captured.",
+    "No evidence yet of a bad pointer, row mixing, broken reactive scheduler or quantization-file defect.",
+    "A source-level reduction difference alone does not quantify quality or prove which branch causes the observed token23 divergence."
+  ],
+  "correction_plan": [
+    "Retain one-token kernels and their build flags as the qualified C1 reference.",
+    "Implement a batched HC projection using the same per-row reduction tree; rows remain independent GPU work, no extra CPU worker or serial inference fallback.",
+    "Capture matched same-step scalar versus batch intermediate/logit witnesses before extending the change to other projections.",
+    "Qualify C1 output/performance, C2/C4 row order/cancellation and cache state on a fresh coordinated GPU window; current Core19 C1 continues unchanged."
+  ]
+}
