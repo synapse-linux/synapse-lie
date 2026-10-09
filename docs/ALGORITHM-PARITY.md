@@ -71,8 +71,20 @@ and the text frontend on their separate tracks.
 - [ ] Match QSA pool, score/select and window-end context choice.
 - [ ] Match attention chunk matrix inputs, merge and KV-cache position/commit
   transitions at the selected contexts.
-- [ ] Match SSD PLE lookup deduplication, forecast, read/staging order and
-  asynchronous read lifetime.
+- [x] Match selected SSD PLE lookup and forecast order at source level.
+  `SSDTable.gather/_reads` and `row_read.c` use sorted unique physical rows,
+  component-major adjacent runs capped at 1 MiB, up to 16 striped readers and
+  inverse copies after the reads finish. In a mixed round both paths stage the
+  decode window before forecasting the next prompt piece, then stage current
+  prompt segments; a prompt-only pass forecasts before its current stage.
+  The native stage uploads IDs first, fills all three HOST planes per segment,
+  then enqueues their DEVICE copies. The existing G1–G3 source/caller ledger
+  and 16 original-body forecast cases below cover these selected decisions;
+  this mark makes no new runtime or throughput claim.
+- [ ] Qualify SSD PLE physical read overlap, short-read/failure retirement,
+  cancellation and per-segment pinned-buffer lifetime on the current build.
+  Source order and HOST byte fixtures do not prove asynchronous GPU/I/O timing
+  or complete error-path ownership.
 - [ ] Match PLE embedding, gate, convolution and tail/history commit.
 - [ ] Match final mixer/head and greedy/stochastic sampling boundaries.
 - [ ] Match grammar masking, logprob capture and final token/logit publication

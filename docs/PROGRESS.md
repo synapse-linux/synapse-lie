@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX SSD PLE selected-source boundary — 2026-10-10
+
+The active [1:1 roadmap](ALGORITHM-PARITY.md) now marks the selected SSD PLE
+lookup/forecast/staging order as source-matched and keeps physical read overlap,
+failure/cancellation retirement and pinned-buffer GPU lifetime open. The
+existing G1–G3 ledger maps `SSDTable.gather/_reads`, `MultiDecoder._read_ahead`
+and `forward.stage` to the shared C17 row reader and collective caller. A
+fresh source review confirms mixed rounds stage decode before forecast, then
+prompt, while prompt-only passes forecast before current staging. The earlier
+16 unchanged-original forecast cases remain the HOST evidence; no new build,
+test, GPU run or benchmark was performed in this review.
+
 ## Patched MLX GDN collective source boundary — 2026-10-10
 
 The active [1:1 roadmap](ALGORITHM-PARITY.md) now distinguishes the ordinary
