@@ -16,6 +16,10 @@
 struct lie_model { unsigned context,runs,width,chunk; uint64_t domain; uint32_t drafts; int mode; bool mtp; unsigned vision; };
 struct lie_sequence { lie_model *m; unsigned position,step,prefill_chunk; int32_t *prompt; unsigned char scope[32]; atomic_bool cancelled; lie_eos_policy eos_policy; };
 static atomic_uint_fast64_t domain_counter=1;
+#ifdef LIE_BENCH_REFERENCE
+/* Reference CLI tests exercise C1 only; this fixture performs no inference. */
+void lie_bench_reference_width(unsigned width) { (void)width; }
+#endif
 /* This accounting-only fixture does not implement steering. The separate
  * shared-core steering fixture exercises bank/policy/cache/client lifetimes. */
 lie_status lie_backend_open_steered(const char *p,const lie_model_options *o,uint32_t width,const char *d,uint32_t n,

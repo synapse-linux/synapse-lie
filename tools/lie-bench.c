@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* Simplified Gufo-style workloads over completed GPU executor calls. */
+/* Direct corpus walk and explicit diagnostics over completed executor calls. */
 #include "lie/executor.h"
 #include "lie/prefill.h"
 #include "native/bench_native.h"
@@ -42,6 +42,19 @@ static bool emit(FILE *f,json_object *j) {bool ok=fputs(json_object_to_json_stri
 static bool hash(const void *p,size_t n,char out[65]) {unsigned char digest[32];unsigned count=0;if(!EVP_Digest(p,n,digest,&count,EVP_sha256(),NULL)||count!=32)return false;for(unsigned i=0;i<32;++i)snprintf(out+2*i,3,"%02x",digest[i]);return true;}
 static json_object *ids_json(const int32_t *ids,size_t n) {json_object *a=json_object_new_array();for(size_t i=0;i<n;++i)json_object_array_add(a,json_object_new_int(ids[i]));return a;}
 static bool integer(const char *s,unsigned maximum,unsigned *out) {char *end;errno=0;unsigned long n=strtoul(s,&end,10);if(errno||!*s||*end||*s=='-'||n>maximum)return false;*out=(unsigned)n;return true;}
+static bool factor(const char *s,double *out) {
+    double value=0.0,scale=1.0;bool digit=false,dot=false;
+    for(const unsigned char *p=(const unsigned char *)s;*p;++p){
+        if(*p=='.'&&!dot){dot=true;continue;}
+        if(*p<'0'||*p>'9')return false;
+        digit=true;unsigned d=*p-'0';
+        if(dot){scale*=0.1;value+=(double)d*scale;}
+        else value=value*10.0+(double)d;
+        if(!isfinite(value)||value>(double)LIE_CONTEXT_LIMIT)return false;
+    }
+    if(!digit||value<1.0)return false;
+    *out=value;return true;
+}
 static bool list(const char *s,unsigned maximum,unsigned *values,unsigned *count) {
     char *copy=strdup(s);if(!copy)return false;char *save=NULL;*count=0;bool ok=true;
     if(!*s||s[strlen(s)-1]==','||strstr(s,",,"))ok=false;
@@ -52,14 +65,15 @@ static bool list(const char *s,unsigned maximum,unsigned *values,unsigned *count
     }
     free(copy);return ok&&*count>0;
 }
-struct config {const char *model,*output,*suite,*graphs,*compare,*execution,*corpus,*restore;unsigned chunk,pp,tg,repetitions,warmups,depths[MAX_POINTS],depth_count,users[MAX_POINTS],user_count,sizes[MAX_POINTS],size_count,context,walk_context;lie_rope_profile rope;bool sizes_given,walk_options,users_given,depths_given,warmups_given;};
+struct config {const char *model,*output,*csv,*suite,*graphs,*compare,*execution,*corpus,*restore;unsigned chunk,pp,tg,repetitions,warmups,depths[MAX_POINTS],depth_count,users[MAX_POINTS],user_count,sizes[MAX_POINTS],size_count,context,walk_context,ctx_start,ctx_max,step_incr,concurrency;double step_mul;lie_rope_profile rope;bool sizes_given,walk_options,users_given,depths_given,warmups_given,geometry_given,context_given,old_geometry_given;};
 static json_object *identity(const struct config *c) {
     json_object *j=event("identity");str(j,"schema","synapse-lie.bench.v1");str(j,"program","synapse-lie-bench");str(j,"build_id",LIE_BUILD_ID);
     str(j,"engine",lie_backend_name());str(j,"source_pin",lie_backend_source_pin());str(j,"ownership",lie_backend_ownership());
     str(j,"dense_sampling",lie_backend_dense_sampling());
     json_object_object_add(j,"synthetic",json_object_new_boolean(lie_backend_is_synthetic()));
-    str(j,"suite",c->suite);str(j,"mode","ar");num(j,"pp_target",c->pp);num(j,"output_limit",c->tg);num(j,"repetitions",c->repetitions);num(j,"warmups",c->warmups);
-    str(j,"measurement_contract",!strcmp(c->suite,"ds4-walk")?"ds4-walk-v1":!strcmp(c->suite,"fresh")?"full-prefill-v1":"legacy-incremental-v1");
+    str(j,"suite",c->suite);str(j,"mode","ar");num(j,"pp_target",!strcmp(c->suite,"corpus-walk")?(c->step_mul==1.0?c->step_incr:0):c->pp);num(j,"output_limit",c->tg);num(j,"repetitions",c->repetitions);num(j,"warmups",c->warmups);
+    str(j,"measurement_contract",!strcmp(c->suite,"corpus-walk")?"corpus-walk-v2":!strcmp(c->suite,"ds4-walk")?"ds4-walk-v1":!strcmp(c->suite,"fresh")?"full-prefill-v1":"legacy-incremental-v1");
+    if(!strcmp(c->suite,"corpus-walk"))str(j,"eos_policy","ignore");
     str(j,"scope",!strcmp(c->suite,"fresh")?"full prompt from empty sequence; completed chunked prefill; no prefix cache":"simplified direct executor; physical-prefix reuse, not HTTP conversation/cache restore or independent kernels");
     num(j,"prefill_chunk",c->chunk);
     num(j,"prefill_capacity",c->chunk);
@@ -152,9 +166,9 @@ static bool reactive_step(lie_sequence **seq,lie_flow **flows,unsigned users,uns
 }
 #endif
 struct witness {char pp[65],tg[65];int32_t *ids;unsigned count,stop;bool set;};
-/* Captured before TG; consumed outside both timed intervals on a pristine
- * sequence. One logical C1 walk; the direct reference always replays. */
-struct walk_checkpoint {lie_sequence *sequence;lie_state *state;bool capture;};
+/* Captured before TG; restored outside both timed intervals. C>1 keeps
+ * independent pristine sequences and may share one immutable checkpoint. */
+struct walk_checkpoint {lie_sequence *sequence[MAX_USERS];lie_state *state;bool capture;};
 static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned users,unsigned point,unsigned rep,bool warmup,const struct config *c,unsigned vocab,struct witness *w,struct walk_checkpoint *walk,FILE *f,lie_error *e) {
     lie_sequence *seq[MAX_USERS]={0};unsigned handles=users;
 #ifndef LIE_BENCH_REFERENCE
@@ -171,7 +185,7 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
     if(!sample_begin||!wall_begin){snprintf(e->message,sizeof(e->message),"benchmark clock unavailable");goto done;}
     json_object *begin=event("sample_begin");num(begin,"point",point);num(begin,"rep",rep);num(begin,"depth",depth);num(begin,"users",users);num(begin,"warmup",warmup);
     num(begin,"monotonic_ns",(int64_t)sample_begin);num(begin,"wall_time_ns",(int64_t)wall_begin);if(!emit(f,begin))goto done;
-    if(walk){seq[0]=walk->sequence;walk->sequence=NULL;if(users!=1||!seq[0])goto done;}
+    if(walk){for(unsigned i=0;i<handles;++i){seq[i]=walk->sequence[i];walk->sequence[i]=NULL;if(!seq[i])goto done;}}
     else for(unsigned i=0;i<handles;++i)if(lie_sequence_create(m,&seq[i],e)!=LIE_OK||!prefill(seq[i],p,0,depth,c->chunk,e))goto done;
     uint64_t pp_begin=ns();
     for(unsigned i=0;i<handles;++i)if(!prefill(seq[i],p,depth,p->n,c->chunk,e))goto done;
@@ -179,6 +193,9 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
     if(!pp_begin||pp_end<=pp_begin){snprintf(e->message,sizeof(e->message),"invalid prefill clock interval");goto done;}
     uint64_t pp_ns=pp_end-pp_begin;
     if(!frontier(seq[0],logits,vocab,pp_hash,e))goto done;
+    for(unsigned i=1;i<handles;++i){char peer[65];
+        if(!frontier(seq[i],logits,vocab,peer,e)||strcmp(peer,pp_hash)){
+            snprintf(e->message,sizeof(e->message),"prefill peer frontier differs");goto done;}}
     uint64_t capture_begin=0,capture_end=0,capture_bytes=0;
     const char *capture_method="none";
     if(walk&&walk->capture){
@@ -221,6 +238,12 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
     uint64_t tg_end=ns();
     if(!tg_begin||tg_end<=tg_begin){snprintf(e->message,sizeof(e->message),"invalid decode clock interval");goto done;}
     uint64_t tg_ns=tg_end-tg_begin;
+    if(!strcmp(c->suite,"corpus-walk"))for(unsigned i=0;i<users;++i){
+        if(counts[i]!=c->tg||stopped[i]){
+            snprintf(e->message,sizeof(e->message),"corpus-walk-v2 requires the full decode budget without an EOS stop");
+            goto done;
+        }
+    }
     if(!frontier(seq[0],logits,vocab,tg_hash,e))goto done;
     for(unsigned i=1;i<handles;++i){char other[65];if(counts[i]!=counts[0]||stopped[i]!=stopped[0]||memcmp(output+(size_t)i*c->tg,output,counts[0]*sizeof(*output))||!frontier(seq[i],logits,vocab,other,e)||strcmp(other,tg_hash)){snprintf(e->message,sizeof(e->message),"identical-input peer mismatch");goto done;}}
     if(w->set){if(strcmp(w->pp,pp_hash)||strcmp(w->tg,tg_hash)||w->count!=counts[0]||w->stop!=stopped[0]||memcmp(w->ids,output,counts[0]*sizeof(*output))){snprintf(e->message,sizeof(e->message),"repeatability mismatch");goto done;}}
@@ -256,46 +279,61 @@ int main(int argc,char **argv) {
 #endif
     for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")){
         if(!strcmp(argv[i+1],"http"))return nb_http_main(argc,argv);
-        if(!strcmp(argv[i+1],"http-multi"))return nb_http_multi_main(argc,argv);
-        if(!strcmp(argv[i+1],"http-curve"))return nb_http_curve_main(argc,argv);
+        if(!strcmp(argv[i+1],"http-multi")){fputs("warning: http-multi is a legacy diagnostic\n",stderr);return nb_http_multi_main(argc,argv);}
+        if(!strcmp(argv[i+1],"http-curve")){fputs("warning: http-curve is a legacy diagnostic\n",stderr);return nb_http_curve_main(argc,argv);}
         if(!strcmp(argv[i+1],"http-ssd")||!strcmp(argv[i+1],"http-kv-disk"))return nb_ssd_main(argc,argv);
         if(!strcmp(argv[i+1],"report"))return nb_report_main(argc,argv);
     }
     _Static_assert(sizeof(float)==4&&FLT_RADIX==2&&FLT_MANT_DIG==24,"float32 required");
-    struct config c={.chunk=LIE_PREFILL_DEFAULT_CHUNK,.suite="single",.execution="reactive",.pp=2048,.tg=128,.repetitions=1,.warmups=1,.depths={0,4096,8192,12288,16384,32768,65536,131072},.depth_count=8,.users={1,2,4,6,8},.user_count=5,.sizes={1500,8000,8192,32768,131072,258794},.size_count=6};
+    struct config c={.chunk=LIE_PREFILL_DEFAULT_CHUNK,.suite="corpus-walk",.execution="reactive",.pp=2048,.tg=128,.repetitions=1,.warmups=1,.ctx_start=2048,.ctx_max=131072,.step_incr=2048,.step_mul=1.0,.concurrency=1,.depths={0,4096,8192,12288,16384,32768,65536,131072},.depth_count=8,.users={1,2,4,6,8},.user_count=5,.sizes={1500,8000,8192,32768,131072,258794},.size_count=6};
+#ifdef LIE_BENCH_REFERENCE
+    c.suite="ds4-walk";
+#endif
+    char derived_output[4096];
     c.restore="auto";c.walk_context=MAX_CONTEXT;
     for(int i=1;i<argc;++i){
-        if(!strcmp(argv[i],"--help")) {
-            puts("Usage: synapse-lie-bench --model FIRST-SHARD --output NEW-JSONL "
-                 "[--suite single|multi|loading|memory|fresh|ds4-walk]\n"
-                 "  [--depths 0,4096,8192,12288,16384,32768,65536,131072]\n"
-                 "  [--sizes 1500,8000,8192,32768,131072,258794] [--users 1,2,4,6,8]\n"
-                 "  [--prefill-chunk 1..32768] [--pp 2048] [--tg 128] [--warmups 1] [--repetitions 1]\n"
-                 "  [--execution reactive|serial] [--graphs DIRECTORY] [--compare REFERENCE-JSONL]\n"
-                 "DS4 walk: --suite ds4-walk --corpus UTF8-FILE [--sizes 2048,4096,...,131072]\n"
-                 "  [--context 262144] [--rope-scaling native|yarn2|yarn4] [--restore auto|replay]\n"
-                 "C1 only; contiguous frontiers at --pp increments. Raw corpus tokenized once; no chat template.\n"
-                 "Checkpoint/replay excluded from PP/TG and recorded separately. Natural EOS remains visible.\n"
-                 "--build-info opens no model. Direct suites: AR, greedy, thinking off; MTP unavailable.\n"
-                 "Direct GPU executor timings; no HTTP, cold-file claim or exact allocation peak.\n"
-                 "Shared GPU requires coordinated leases. Synthetic builds are NOT-INFERENCE.\n"
-                 "Core: --suite core --help (shared C engine).\n"
-                 "HTTP: --suite http --help (native client, long-context throughput and recall).\n"
-                 "Canonical Gufo curve: --suite http-curve --help (cached conversation through 128K).\n"
-                 "Prepared cohorts: --suite http-multi --help (C1/2/4/6/8).\n"
-                 "KV disk HTTP: --suite http-kv-disk --help (restart and concurrent consumers).\n"
-                 "Reports: --suite report --help (native CSV/JSON/SVG/PNG; no Python).");
+        if(!strcmp(argv[i],"--help")||!strcmp(argv[i],"-h")) {
+#ifdef LIE_BENCH_REFERENCE
+            puts("Usage: synapse-lie-bench-gufo-reference -m FIRST-SHARD --prompt-file UTF8-FILE\n"
+                 "  --output NEW-JSONL [--pp 2048] [--sizes PP,2PP,...] [--tg 128]\n"
+                 "  [--ctx-alloc 262144] [--prefill-chunk 2048] [--restore auto|replay]\n"
+                 "  [--warmups 0] [--repetitions 1] [--graphs DIRECTORY]\n"
+                 "Default ds4-walk-v1: C1, natural EOS, raw UTF-8 without chat framing.\n"
+                 "corpus-walk-v2 is not implemented in this Gufo reference.\n"
+                 "Its v1 evidence cannot be used as a matched v2 comparison.\n"
+                 "Legacy diagnostics remain explicit --suite choices.\n"
+                 "--build-info opens no model. GPU runs require coordinated leases; fixtures are NOT-INFERENCE.");
+#else
+            puts("Usage: synapse-lie-bench -m FIRST-SHARD --prompt-file UTF8-FILE\n"
+                 "  [--csv NEW-CSV] [--output NEW-JSONL] (at least one required)\n"
+                 "  [--ctx-start 2048] [--ctx-max 131072] [--step-incr 2048] [--step-mul F]\n"
+                 "  [--gen-tokens 128] [--concurrency 1..8] [--ctx-alloc TOKENS]\n"
+                 "  [--prefill-chunk 2048] [--warmups 0] [--repetitions 1]\n"
+                 "  [--graphs DIRECTORY] [--compare REFERENCE-JSONL]\n"
+                 "Default corpus-walk: serial prefill, reactive batched decode. Raw UTF-8, no chat template.\n"
+                 "Without --output, --csv NEW-CSV preserves raw evidence as NEW-CSV.jsonl.\n"
+                 "Advanced: --restore auto|replay, --rope-scaling native|yarn2|yarn4.\n"
+                 "Legacy ds4-walk (C1, natural EOS) and other diagnostics remain explicit --suite choices.\n"
+                 "Use --suite core|state|http|report --help for their separate controls.\n"
+                 "--build-info opens no model. GPU runs require coordinated leases; fixtures are NOT-INFERENCE.");
+#endif
             return 0;
         }
         if(!strcmp(argv[i],"--build-info"))return emit(stdout,identity(&c))?0:1;
         if(i+1==argc)goto usage;
         const char *key=argv[i],*value=argv[++i];
-        if(!strcmp(key,"--model"))c.model=value;else if(!strcmp(key,"--output"))c.output=value;else if(!strcmp(key,"--suite"))c.suite=value;
-        else if(!strcmp(key,"--corpus")){c.corpus=value;c.walk_options=true;}
+        if(!strcmp(key,"--model")||!strcmp(key,"-m"))c.model=value;else if(!strcmp(key,"--output"))c.output=value;else if(!strcmp(key,"--suite"))c.suite=value;
+        else if(!strcmp(key,"--corpus")||!strcmp(key,"--prompt-file")){c.corpus=value;c.walk_options=true;}
+        else if(!strcmp(key,"--ctx-start")){if(!integer(value,LIE_CONTEXT_LIMIT,&c.ctx_start)||!c.ctx_start)goto usage;c.geometry_given=true;}
+        else if(!strcmp(key,"--ctx-max")){if(!integer(value,LIE_CONTEXT_LIMIT,&c.ctx_max)||!c.ctx_max)goto usage;c.geometry_given=true;}
+        else if(!strcmp(key,"--step-incr")){if(!integer(value,LIE_CONTEXT_LIMIT,&c.step_incr))goto usage;c.geometry_given=true;}
+        else if(!strcmp(key,"--step-mul")){if(!factor(value,&c.step_mul))goto usage;c.geometry_given=true;}
+        else if(!strcmp(key,"--gen-tokens")){if(!integer(value,MAX_OUTPUT,&c.tg)||!c.tg)goto usage;c.geometry_given=true;}
+        else if(!strcmp(key,"--concurrency")){if(!integer(value,MAX_USERS,&c.concurrency)||!c.concurrency)goto usage;c.geometry_given=true;}
         else if(!strcmp(key,"--restore")){c.restore=value;c.walk_options=true;}
-        else if(!strcmp(key,"--context")){if(!integer(value,LIE_CONTEXT_LIMIT,&c.walk_context)||c.walk_context<128)goto usage;c.walk_options=true;}
+        else if(!strcmp(key,"--context")||!strcmp(key,"--ctx-alloc")){if(!integer(value,LIE_CONTEXT_LIMIT,&c.walk_context)||c.walk_context<128)goto usage;c.walk_options=true;c.context_given=true;}
         else if(!strcmp(key,"--rope-scaling")){if(!lie_rope_profile_parse(value,&c.rope))goto usage;c.walk_options=true;}
-        else if(!strcmp(key,"--graphs"))c.graphs=value;else if(!strcmp(key,"--compare"))c.compare=value;
+        else if(!strcmp(key,"--graphs"))c.graphs=value;else if(!strcmp(key,"--csv"))c.csv=value;else if(!strcmp(key,"--compare"))c.compare=value;
         else if(!strcmp(key,"--execution")){
 #ifdef LIE_BENCH_REFERENCE
             goto usage;
@@ -304,21 +342,26 @@ int main(int argc,char **argv) {
 #endif
         }
         else if(!strcmp(key,"--depths")){if(!list(value,131072,c.depths,&c.depth_count))goto usage;c.depths_given=true;}
-        else if(!strcmp(key,"--sizes")){if(!list(value,LIE_CONTEXT_LIMIT,c.sizes,&c.size_count))goto usage;for(unsigned k=0;k<c.size_count;++k)if(c.sizes[k]<128)goto usage;c.sizes_given=true;}
+        else if(!strcmp(key,"--sizes")){if(!list(value,LIE_CONTEXT_LIMIT,c.sizes,&c.size_count))goto usage;for(unsigned k=0;k<c.size_count;++k)if(c.sizes[k]<128)goto usage;c.sizes_given=true;c.old_geometry_given=true;}
         else if(!strcmp(key,"--users")){if(!list(value,MAX_USERS,c.users,&c.user_count))goto usage;for(unsigned k=0;k<c.user_count;++k)if(!c.users[k])goto usage;c.users_given=true;}
         else if(!strcmp(key,"--prefill-chunk")||!strcmp(key,"--chunk")){if(!integer(value,LIE_PREFILL_MAX_CHUNK,&c.chunk)||!c.chunk)goto usage;}
-        else if(!strcmp(key,"--pp")){if(!integer(value,8192,&c.pp)||!c.pp)goto usage;}
-        else if(!strcmp(key,"--tg")){if(!integer(value,MAX_OUTPUT,&c.tg)||!c.tg)goto usage;}
+        else if(!strcmp(key,"--pp")){if(!integer(value,8192,&c.pp)||!c.pp)goto usage;c.old_geometry_given=true;}
+        else if(!strcmp(key,"--tg")){if(!integer(value,MAX_OUTPUT,&c.tg)||!c.tg)goto usage;c.old_geometry_given=true;}
         else if(!strcmp(key,"--warmups")){if(!integer(value,10,&c.warmups))goto usage;c.warmups_given=true;}
         else if(!strcmp(key,"--repetitions")){if(!integer(value,100,&c.repetitions)||!c.repetitions)goto usage;}
         else goto usage;
     }
-    bool iswalk=!strcmp(c.suite,"ds4-walk");
-    if((strcmp(c.execution,"reactive")&&strcmp(c.execution,"serial"))||!c.model||!*c.model||!c.output||!*c.output||(c.compare&&!c.graphs)||(strcmp(c.suite,"single")&&strcmp(c.suite,"multi")&&strcmp(c.suite,"loading")&&strcmp(c.suite,"memory")&&strcmp(c.suite,"fresh")&&!iswalk)||(!iswalk&&c.walk_options))goto usage;
+    bool iswalk=!strcmp(c.suite,"ds4-walk")||!strcmp(c.suite,"corpus-walk");
+    if(!c.output&&c.csv&&!strcmp(c.suite,"corpus-walk")){
+        if(snprintf(derived_output,sizeof(derived_output),"%s.jsonl",c.csv)>=(int)sizeof(derived_output))goto usage;
+        c.output=derived_output;
+    }
+    if((strcmp(c.execution,"reactive")&&strcmp(c.execution,"serial"))||!c.model||!*c.model||!c.output||!*c.output||(c.csv&&(!*c.csv||strcmp(c.suite,"corpus-walk")||!strcmp(c.csv,c.output)))||(c.compare&&!c.graphs&&!c.csv)||(strcmp(c.suite,"single")&&strcmp(c.suite,"multi")&&strcmp(c.suite,"loading")&&strcmp(c.suite,"memory")&&strcmp(c.suite,"fresh")&&!iswalk)||(!iswalk&&(c.walk_options||c.geometry_given))||(!strcmp(c.suite,"ds4-walk")&&c.geometry_given)||(!strcmp(c.suite,"corpus-walk")&&(strcmp(c.execution,"reactive")||c.old_geometry_given)))goto usage;
     if(!iswalk&&(c.size_count>MAX_LEGACY_POINTS||c.depth_count>MAX_LEGACY_POINTS||c.user_count>MAX_LEGACY_POINTS))goto usage;
     if(!strcmp(c.suite,"fresh"))for(unsigned k=0;k<c.size_count;++k)if((uint64_t)c.sizes[k]+c.tg>MAX_CONTEXT)goto usage;
     struct sigaction sa={0};sa.sa_handler=stop;sigemptyset(&sa.sa_mask);if(sigaction(SIGINT,&sa,NULL)||sigaction(SIGTERM,&sa,NULL))return 1;
-    if(iswalk)return walk_main(&c);
+    if(iswalk){if(!strcmp(c.suite,"ds4-walk"))fputs("warning: ds4-walk is deprecated; use the default corpus-walk\n",stderr);return walk_main(&c);}
+    if(!strcmp(c.suite,"fresh"))fputs("warning: fresh is a legacy diagnostic\n",stderr);
     int fd=open(c.output,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC|O_NOFOLLOW,0600);if(fd<0){perror("exclusive output");return 1;}FILE *f=fdopen(fd,"w");if(!f){close(fd);return 1;}
     lie_model *m=NULL;lie_model_info info={0};lie_error e={{0}};int code=1;
     if(!emit(f,identity(&c)))goto done;

@@ -25,7 +25,7 @@ class SimplifiedBenchmark(unittest.TestCase):
             return result,[json.loads(x) for x in out.read_text().splitlines()]
 
     def test_depth_is_reused_not_pp_numerator(self):
-        result,rows=self.run_case('--depths','0,4096,131072','--repetitions','2')
+        result,rows=self.run_case('--suite','single','--depths','0,4096,131072','--repetitions','2')
         self.assertEqual(len(result['configurations']),3)
         for r in [x for x in rows if x['event']=='sample']:
             self.assertLessEqual(abs(r['prefill_tokens_per_user']-2048),32)
@@ -79,11 +79,11 @@ class SimplifiedBenchmark(unittest.TestCase):
     def test_existing_output_preserved(self):
         with tempfile.TemporaryDirectory(prefix='lie-bench-exclusive-') as tmp:
             out=Path(tmp)/'rows.jsonl';out.write_text('preserve\n')
-            p=subprocess.run([BINARY,'--model',':fixture:','--output',str(out)],capture_output=True,text=True,timeout=5)
+            p=subprocess.run([BINARY,'--model',':fixture:','--suite','single','--output',str(out)],capture_output=True,text=True,timeout=5)
             self.assertEqual(p.returncode,1);self.assertEqual(out.read_text(),'preserve\n')
 
     def test_report_rejects_incomplete_or_corrupt_counts(self):
-        result,rows=self.run_case('--depths','0')
+        result,rows=self.run_case('--suite','single','--depths','0')
         with tempfile.TemporaryDirectory(prefix='lie-report-invalid-') as tmp:
             path=Path(tmp)/'bad.jsonl'
             for change in ['incomplete','count','time']:
@@ -96,7 +96,7 @@ class SimplifiedBenchmark(unittest.TestCase):
                 with self.assertRaises(ValueError):REPORT['read_result'](path)
 
     def test_mismatched_comparison_refused(self):
-        result,_=self.run_case('--depths','0');other=copy.deepcopy(result)
+        result,_=self.run_case('--suite','single','--depths','0');other=copy.deepcopy(result)
         other['configurations'][0]['physical_ids_sha256']='different'
         with self.assertRaises(ValueError):REPORT['compare'](result,other)
 
@@ -104,7 +104,7 @@ class SimplifiedBenchmark(unittest.TestCase):
     def test_cli_graph_export_with_space_in_path(self):
         with tempfile.TemporaryDirectory(prefix='lie-graphs-') as tmp:
             out=Path(tmp)/'rows.jsonl';graphs=Path(tmp)/'graphs with spaces'
-            p=subprocess.run([BINARY,'--model',':fixture:','--output',str(out),'--depths','0','--graphs',str(graphs)],capture_output=True,text=True,timeout=15)
+            p=subprocess.run([BINARY,'--model',':fixture:','--output',str(out),'--suite','single','--depths','0','--graphs',str(graphs)],capture_output=True,text=True,timeout=15)
             self.assertEqual(p.returncode,0,p.stderr)
             for name in ['summary.json','summary.csv','benchmark.svg','benchmark.png']:
                 self.assertGreater((graphs/name).stat().st_size,0)

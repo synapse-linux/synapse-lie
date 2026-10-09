@@ -58,9 +58,42 @@ static void walk_state_dispose(struct walk_checkpoint *walk) {
 }
 
 static int walk_main(struct config *c) {
-    if(c->depths_given||(c->users_given&&(c->user_count!=1||c->users[0]!=1)))return 2;
+    bool modern=!strcmp(c->suite,"corpus-walk");
+    unsigned users=modern?c->concurrency:1;
+#ifdef LIE_BENCH_REFERENCE
+    if(modern||users>1){
+        fputs("Gufo reference supports ds4-walk-v1 with natural EOS; corpus-walk-v2 is not implemented.\n",stderr);
+        return 2;
+    }
+#endif
+    if(c->depths_given||(c->users_given&&(c->user_count!=1||c->users[0]!=1))||
+       (modern&&c->sizes_given))return 2;
     if(!c->warmups_given)c->warmups=0;
-    if(!c->sizes_given){
+    if(modern){
+        if(!c->ctx_start||c->ctx_start>c->ctx_max||
+           (c->step_mul==1.0&&!c->step_incr))return 2;
+        c->size_count=0;
+        unsigned frontier=c->ctx_start;
+        for(;;){
+            if(c->size_count==MAX_POINTS)return 2;
+            c->sizes[c->size_count++]=frontier;
+            if(frontier==c->ctx_max)break;
+            unsigned next;
+            if(c->step_mul==1.0){
+                next=c->ctx_max-frontier<c->step_incr?c->ctx_max:frontier+c->step_incr;
+            }else{
+                double scaled=ceil((double)frontier*c->step_mul);
+                next=scaled>=(double)c->ctx_max?c->ctx_max:(unsigned)scaled;
+                if(next<=frontier)next=frontier+1;
+            }
+            frontier=next;
+        }
+        if(!c->context_given){
+            uint64_t capacity=(uint64_t)c->ctx_max+c->tg+1;
+            if(capacity>LIE_CONTEXT_LIMIT)return 2;
+            c->walk_context=capacity<128?128:(unsigned)capacity;
+        }
+    }else if(!c->sizes_given){
         c->size_count=131072u/c->pp;
         if(!c->size_count||c->size_count>MAX_POINTS)return 2;
         for(unsigned i=0;i<c->size_count;++i)c->sizes[i]=(i+1)*c->pp;
@@ -68,7 +101,7 @@ static int walk_main(struct config *c) {
     if(!c->corpus||!*c->corpus||!c->restore||
        (strcmp(c->restore,"auto")&&strcmp(c->restore,"replay"))||
        (uint64_t)c->sizes[c->size_count-1]+c->tg>c->walk_context)return 2;
-    for(unsigned i=0;i<c->size_count;++i)
+    if(!modern)for(unsigned i=0;i<c->size_count;++i)
         if(c->sizes[i]!=(i+1)*c->pp)return 2;
     c->context=c->walk_context;
     int fd=open(c->output,O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600);
@@ -78,51 +111,68 @@ static int walk_main(struct config *c) {
     struct walk_checkpoint walk={0};struct witness *w=calloc(c->size_count,sizeof(*w));
     float *logits=NULL;int code=1;EVP_MD_CTX *prefix=NULL,*digest_ctx=NULL;
     json_object *id=identity(c);
-    str(id,"scope","one raw corpus; advancing C1 logical prefix; PP times appended tokens only; checkpoint/replay excluded and separately recorded");
+    str(id,"scope",modern?"one raw corpus; independent advancing prefixes; serial PP and reactive cohort TG; checkpoint/replay excluded":"one raw corpus; advancing C1 logical prefix; PP times appended tokens only; checkpoint/replay excluded and separately recorded");
     num(id,"context_capacity",c->context);str(id,"rope_scaling",lie_rope_profile_name(c->rope));
     str(id,"restore_policy",c->restore);num(id,"snapshot_budget_bytes",1073741824);
-    num(id,"frontier_count",c->size_count);
-    if(!emit(f,id)||!w||!open_model(c,c->context,1,&m,&info,f,&e)||
+    num(id,"frontier_count",c->size_count);num(id,"concurrency",users);
+    if(modern){num(id,"ctx_start",c->ctx_start);num(id,"ctx_max",c->ctx_max);
+        num(id,"step_incr",c->step_incr);json_object_object_add(id,"step_mul",json_object_new_double(c->step_mul));}
+    if(!emit(f,id)||!w||!open_model(c,c->context,users,&m,&info,f,&e)||
        !walk_corpus(m,c,info.vocab_tokens,&corpus,f,&e))goto done;
     logits=malloc((size_t)info.vocab_tokens*sizeof(*logits));if(!logits)goto done;
     prefix=EVP_MD_CTX_new();digest_ctx=EVP_MD_CTX_new();
     if(!prefix||!digest_ctx||!EVP_DigestInit_ex(prefix,EVP_sha256(),NULL))goto done;
     for(unsigned point=0;point<c->size_count;++point){
         w[point].ids=calloc(c->tg,sizeof(*w[point].ids));if(!w[point].ids)goto done;
-        unsigned depth=point*c->pp,n=c->sizes[point];char digest[65];
+        unsigned depth=point?c->sizes[point-1]:0,n=c->sizes[point];char digest[65];
         unsigned char bytes[32];unsigned used=0;
-        if(!EVP_DigestUpdate(prefix,corpus.ids+depth,(size_t)c->pp*sizeof(*corpus.ids))||
+        if(!EVP_DigestUpdate(prefix,corpus.ids+depth,(size_t)(n-depth)*sizeof(*corpus.ids))||
            !EVP_MD_CTX_copy_ex(digest_ctx,prefix)||
            !EVP_DigestFinal_ex(digest_ctx,bytes,&used)||used!=32)goto done;
         for(unsigned k=0;k<32;++k)snprintf(digest+2*k,3,"%02x",bytes[k]);
-        json_object *input=event("input");num(input,"point",point);num(input,"depth",depth);num(input,"users",1);
+        json_object *input=event("input");num(input,"point",point);num(input,"depth",depth);num(input,"users",users);
         num(input,"context_capacity",c->context);num(input,"target_prompt_tokens",n);num(input,"prompt_tokens",n);
         str(input,"physical_ids_sha256",digest);str(input,"physical_ids_source","corpus-prefix");
         if(!emit(f,input))goto done;
     }
     for(unsigned rep=0;rep<c->warmups+c->repetitions;++rep){
-        if(lie_sequence_create(m,&walk.sequence,&e)!=LIE_OK)goto done;
+        for(unsigned i=0;i<users;++i){
+            if(lie_sequence_create(m,&walk.sequence[i],&e)!=LIE_OK)goto done;
+#ifndef LIE_BENCH_REFERENCE
+            if(modern&&lie_sequence_set_eos_policy(walk.sequence[i],LIE_EOS_IGNORE,&e)!=LIE_OK)goto done;
+#endif
+        }
         for(unsigned point=0;point<c->size_count;++point){
-            struct prompt p={corpus.ids,c->sizes[point]};unsigned depth=point*c->pp;
+            struct prompt p={corpus.ids,c->sizes[point]};unsigned depth=point?c->sizes[point-1]:0;
             walk.capture=point+1<c->size_count;
-            if(!sample(m,&p,depth,1,point,rep,rep<c->warmups,c,info.vocab_tokens,
+            if(!sample(m,&p,depth,users,point,rep,rep<c->warmups,c,info.vocab_tokens,
                        &w[point],&walk,f,&e))goto done;
             if(!walk.capture)continue;
             uint64_t begin=ns(),retained=0;const char *method="replay";
-            if(!begin||lie_sequence_create(m,&walk.sequence,&e)!=LIE_OK)goto done;
+            if(!begin)goto done;
+            for(unsigned i=0;i<users;++i){
+                if(lie_sequence_create(m,&walk.sequence[i],&e)!=LIE_OK)goto done;
+#ifndef LIE_BENCH_REFERENCE
+                if(modern&&lie_sequence_set_eos_policy(walk.sequence[i],LIE_EOS_IGNORE,&e)!=LIE_OK)goto done;
+#endif
+            }
 #ifndef LIE_BENCH_REFERENCE
             if(walk.state){
                 retained=lie_state_bytes(walk.state);method="snapshot";
-                if(lie_state_restore(walk.sequence,walk.state,&e)!=LIE_OK)goto done;
+                for(unsigned i=0;i<users;++i)
+                    if(lie_state_restore(walk.sequence[i],walk.state,&e)!=LIE_OK)goto done;
             }else
 #endif
-            if(!prefill(walk.sequence,&p,0,p.n,c->chunk,&e))goto done;
+            for(unsigned i=0;i<users;++i)if(!prefill(walk.sequence[i],&p,0,p.n,c->chunk,&e))goto done;
             char restored[65];
-            if(!frontier(walk.sequence,logits,info.vocab_tokens,restored,&e)||
+            if(!frontier(walk.sequence[0],logits,info.vocab_tokens,restored,&e)||
                strcmp(restored,w[point].pp)){snprintf(e.message,sizeof(e.message),"restored/replayed prefix frontier differs");goto done;}
+            for(unsigned i=1;i<users;++i){char peer[65];
+                if(!frontier(walk.sequence[i],logits,info.vocab_tokens,peer,&e)||strcmp(peer,restored)){
+                    snprintf(e.message,sizeof(e.message),"replayed peer prefix frontier differs");goto done;}}
             walk_state_dispose(&walk);uint64_t end=ns();if(end<=begin)goto done;
             json_object *row=event("walk_restore");num(row,"rep",rep);num(row,"point",point+1);
-            num(row,"tokens",p.n);str(row,"method",method);num(row,"retained_bytes",retained);
+            num(row,"tokens",p.n);num(row,"users",users);str(row,"method",method);num(row,"retained_bytes",retained);
             str(row,"prefill_logits_sha256",restored);num(row,"begin_monotonic_ns",begin);num(row,"end_monotonic_ns",end);
             num(row,"elapsed_ns",end-begin);
             if(!emit(f,row))goto done;
@@ -130,7 +180,7 @@ static int walk_main(struct config *c) {
     }
     code=0;
 done:
-    if(walk.sequence&&lie_sequence_close(&walk.sequence,&e)!=LIE_OK)code=1;
+    for(unsigned i=0;i<users;++i)if(walk.sequence[i]&&lie_sequence_close(&walk.sequence[i],&e)!=LIE_OK)code=1;
     walk_state_dispose(&walk);
     if(m&&lie_model_close(&m,&e)!=LIE_OK)code=1;
     if(w){for(unsigned i=0;i<c->size_count;++i)free(w[i].ids);free(w);}
@@ -138,6 +188,7 @@ done:
     free(logits);free(corpus.ids);
     json_object *last=event(code?"failed":"complete");num(last,"exit_code",code);if(code)str(last,"error",e.message);
     bool written=emit(f,last);if(fclose(f)||!written)code=1;
+    if(!code&&c->csv)code=lie_bench_csv(c->output,c->csv,c->compare);
     if(!code&&c->graphs)code=lie_bench_graphs(c->output,c->graphs,c->compare);
     return code;
 }

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Accounting/lifetime tests with synthetic ABI children only. No inference. */
 #include "bench_native.h"
+#include "lie/executor.h"
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -107,11 +108,155 @@ static void clean(const char *p){
   closedir(d);require(!rmdir(p),"cleanup root");
 }
 int main(int argc,char **argv){
-  require(argc==4,"arguments: fixture bench, reporter, private temp template");
+  require(argc==5,"arguments: fixture bench, reporter, private temp template, reference CLI fixture");
   require(strlen(argv[3])<sizeof(root),"template bound");strcpy(root,argv[3]);require(mkdtemp(root)!=NULL,"private directory");
   char corpus[2600],auto_out[2600],replay_out[2600],eos_out[2600],failed[2600];
   path(corpus,"corpus.txt");path(auto_out,"auto.jsonl");path(replay_out,"replay.jsonl");path(eos_out,"eos.jsonl");path(failed,"failure.jsonl");
   char text[2048];memset(text,'x',sizeof(text));save("corpus.txt",text,sizeof(text));
+  char modern_c1[2600],modern_c2[2600],modern_c4[2600],modern_mul[2600];
+  path(modern_c1,"corpus-c1.jsonl");path(modern_c2,"corpus-c2.jsonl");
+  path(modern_c4,"corpus-c4.jsonl");path(modern_mul,"corpus-mul.jsonl");
+  char *c1[]={argv[1],"-m",":fixture:","--prompt-file",corpus,
+    "--ctx-start","128","--ctx-max","384","--step-incr","128",
+    "--gen-tokens","16","--ctx-alloc","512","--output",modern_c1,NULL};
+  run(c1,0);
+  char *c2[]={argv[1],"-m",":fixture:","--prompt-file",corpus,
+    "--ctx-start","128","--ctx-max","384","--step-incr","128",
+    "--gen-tokens","16","--ctx-alloc","512","--concurrency","2",
+    "--output",modern_c2,NULL};
+  run(c2,0);
+  json_object *m1=load(modern_c1),*m2=load(modern_c2);
+  require(!strcmp(nb_string(json_object_array_get_idx(m1,0),"suite"),"corpus-walk")&&
+          !strcmp(nb_string(json_object_array_get_idx(m2,0),"measurement_contract"),"corpus-walk-v2")&&
+          count(m2,"sample")==3&&count(m2,"walk_restore")==2,"default corpus walk and C2 work");
+  for(size_t i=0;i<3;++i){
+    json_object *one=nth(m1,"sample",i),*two=nth(m2,"sample",i);
+    require(nb_number(two,"users")==2&&nb_number(two,"prefill_tokens_per_user")==128&&
+            nb_number(two,"decode_batches")==16&&nb_number(two,"decode_batch_rows")==32&&
+            nb_same(one,two,"output_ids")&&nb_same(one,two,"prefill_logits_sha256"),
+            "real C2 ready batches and matching per-user frontiers");
+  }
+  report(argv[2],modern_c1,"corpus-c1-report",0,NULL);
+  report(argv[2],modern_c2,"corpus-c2-report",0,NULL);
+  char explicit_c1[2600];path(explicit_c1,"corpus-explicit-c1.jsonl");
+  char *explicit_args[]={argv[1],"-m",":fixture:","--prompt-file",corpus,
+    "--ctx-start","128","--ctx-max","384","--step-incr","128",
+    "--gen-tokens","16","--ctx-alloc","512","--suite","corpus-walk","--output",explicit_c1,NULL};
+  run(explicit_args,0);report(argv[2],explicit_c1,"corpus-explicit-c1-report",0,modern_c1);
+  char csv[2600],csv_jsonl[2700];path(csv,"corpus-direct.csv");
+  require(snprintf(csv_jsonl,sizeof(csv_jsonl),"%s.jsonl",csv)<(int)sizeof(csv_jsonl),"derived JSONL path");
+  char *csv_only[]={argv[1],"-m",":fixture:","--prompt-file",corpus,
+    "--ctx-start","128","--ctx-max","256","--step-incr","128",
+    "--gen-tokens","16","--ctx-alloc","384","--csv",csv,NULL};
+  run(csv_only,0);
+  json_object *csv_rows=load(csv_jsonl);
+  require(contains("corpus-direct.csv","corpus-walk-v2")&&
+          count(csv_rows,"sample")==2,"DS4-style direct CSV and raw sidecar");
+  json_object_put(csv_rows);
+  run(csv_only,1); /* The sidecar is exclusive; existing evidence is preserved. */
+  c2[16]="4";c2[18]=modern_c4;run(c2,0);
+  json_object *m4=load(modern_c4);
+  require(nb_number(nth(m4,"sample",1),"decode_batches")==16&&
+          nb_number(nth(m4,"sample",1),"decode_batch_rows")==64&&
+          nb_same(nth(m4,"sample",1),nth(m2,"sample",1),"output_ids"),
+          "real C4 ready batches and matching output");
+  report(argv[2],modern_c4,"corpus-c4-report",0,NULL);
+  json_object_put(m4);c2[16]="2";
+  char modern_eos[2600];path(modern_eos,"corpus-c2-eos.jsonl");
+  c2[2]=":eos:";c2[18]=modern_eos;run(c2,0);c2[2]=":fixture:";
+  json_object *eos_fixed=load(modern_eos);
+  require(nb_number(nth(eos_fixed,"sample",0),"output_tokens_per_user")==16&&
+          json_object_get_boolean(nb_get(nth(eos_fixed,"sample",0),"full_output_budget"))&&
+          !nb_number(nth(eos_fixed,"sample",0),"stop"),"non-EOS fixed decode budget");
+  report(argv[2],modern_eos,"corpus-c2-eos-report",0,NULL);
+  json_object_put(eos_fixed);
+  char policy_fault[2600];path(policy_fault,"corpus-c1-policy-fault.jsonl");
+  c1[2]=":eos-policy-fault:";c1[16]=policy_fault;run(c1,1);
+  json_object *fault=load(policy_fault);
+  require(count(fault,"sample")==0&&count(fault,"complete")==0&&count(fault,"failed")==1,
+          "C1 refuses an early provider stop before accepting a sample");
+  json_object_put(fault);
+  path(policy_fault,"corpus-c2-policy-fault.jsonl");
+  c2[2]=":eos-policy-fault:";c2[18]=policy_fault;run(c2,1);c2[2]=":fixture:";
+  fault=load(policy_fault);
+  require(count(fault,"sample")==0&&count(fault,"complete")==0&&count(fault,"failed")==1,
+          "C2 refuses an early provider stop without CSV or graphs");
+  json_object_put(fault);
+  char *mul[]={argv[1],"-m",":fixture:","--prompt-file",corpus,
+    "--ctx-start","128","--ctx-max","512","--step-mul","2",
+    "--gen-tokens","16","--ctx-alloc","640","--output",modern_mul,NULL};
+  run(mul,0);json_object *mm=load(modern_mul);
+  require(nb_number(nth(mm,"input",0),"prompt_tokens")==128&&
+          nb_number(nth(mm,"input",1),"prompt_tokens")==256&&
+          nb_number(nth(mm,"input",2),"prompt_tokens")==512&&
+          nb_number(nth(mm,"sample",2),"prefill_tokens_per_user")==256,
+          "multiplicative frontiers and actual incremental tokens");
+  report(argv[2],modern_mul,"corpus-mul-report",0,NULL);
+  char clamped[2600];path(clamped,"corpus-clamped.jsonl");
+  mul[8]="400";mul[10]="1.5";mul[16]=clamped;run(mul,0);
+  json_object *clamp_rows=load(clamped);
+  require(count(clamp_rows,"input")==4&&
+          nb_number(nth(clamp_rows,"input",1),"prompt_tokens")==192&&
+          nb_number(nth(clamp_rows,"input",2),"prompt_tokens")==288&&
+          nb_number(nth(clamp_rows,"sample",3),"prefill_tokens_per_user")==112,
+          "fractional spacing and clamped final incremental prefill");
+  report(argv[2],clamped,"corpus-clamped-report",0,NULL);json_object_put(clamp_rows);
+  const char *invalid_factors[]={"string","boolean","above-limit"};
+  for(size_t i=0;i<3;++i){
+    json_object *bad=nb_copy(i==1?m2:mm),*id=json_object_array_get_idx(bad,0);
+    if(i==0)nb_str(id,"step_mul","2");
+    else if(i==1)json_object_object_add(id,"step_mul",json_object_new_boolean(true));
+    else nb_real(id,"step_mul",(double)LIE_CONTEXT_LIMIT+1.0);
+    char file[2600],name[80];snprintf(name,sizeof(name),"corpus-factor-%s.jsonl",invalid_factors[i]);
+    path(file,name);write_rows(file,bad);
+    snprintf(name,sizeof(name),"corpus-factor-%s-report",invalid_factors[i]);
+    report(argv[2],file,name,1,NULL);json_object_put(bad);
+  }
+  char tiny[2600];path(tiny,"corpus-tiny.jsonl");
+  char *tiny_args[]={argv[1],"-m",":fixture:","--prompt-file",corpus,
+    "--ctx-start","1","--ctx-max","1","--gen-tokens","16","--output",tiny,NULL};
+  run(tiny_args,0);report(argv[2],tiny,"corpus-tiny-report",0,NULL);
+  char ref_out[2600];path(ref_out,"reference-v1.jsonl");
+  char *ref_args[]={argv[4],"-m",":fixture:","--prompt-file",corpus,
+    "--pp","128","--sizes","128,256,384","--tg","16","--ctx-alloc","512",
+    "--output",ref_out,NULL};
+  run(ref_args,0);json_object *ref_rows=load(ref_out);
+  require(!strcmp(nb_string(json_object_array_get_idx(ref_rows,0),"measurement_contract"),"ds4-walk-v1"),
+          "unported reference defaults to its supported v1 contract");
+  report(argv[2],ref_out,"reference-v1-report",0,NULL);json_object_put(ref_rows);
+  char *ref_modern[]={argv[4],"-m",":fixture:","--prompt-file",corpus,
+    "--suite","corpus-walk","--output",ref_out,NULL};run(ref_modern,2);
+  require(access(ref_out,F_OK)==0,"unsupported reference request preserves existing evidence");
+  char child[80];snprintf(child,sizeof(child),"child-%u.log",runs);
+  char *ref_info[]={argv[4],"--build-info",NULL};run(ref_info,0);
+  require(contains(child,"ds4-walk-v1")&&!contains(child,"corpus-walk-v2"),
+          "reference build-info advertises only its implemented default");
+  snprintf(child,sizeof(child),"child-%u.log",runs);
+  char *ref_help[]={argv[4],"--help",NULL};run(ref_help,0);
+  require(contains(child,"natural EOS")&&contains(child,"v2 is not implemented"),
+          "reference help states EOS and pending v2 support");
+  json_object *tampered=nb_copy(m2);nb_num(nth(tampered,"input",1),"users",1);
+  char mutated[2600];path(mutated,"corpus-c2-mutated.jsonl");write_rows(mutated,tampered);
+  report(argv[2],mutated,"corpus-c2-mutated-report",1,NULL);
+  json_object_put(tampered);
+  tampered=nb_copy(m2);nb_str(json_object_array_get_idx(tampered,0),"eos_policy","stop");
+  path(mutated,"corpus-c2-eos-mutated.jsonl");write_rows(mutated,tampered);
+  report(argv[2],mutated,"corpus-c2-eos-mutated-report",1,NULL);
+  json_object_put(tampered);
+  tampered=nb_copy(m2);nb_num(nth(tampered,"sample",0),"decode_batch_rows",1);
+  path(mutated,"corpus-c2-batch-mutated.jsonl");write_rows(mutated,tampered);
+  report(argv[2],mutated,"corpus-c2-batch-mutated-report",1,NULL);
+  char invalid_new[2600];path(invalid_new,"invalid-corpus.jsonl");
+  char *bad_geometry[]={argv[1],"-m",":fixture:","--prompt-file",corpus,
+    "--ctx-start","384","--ctx-max","128","--output",invalid_new,NULL};
+  run(bad_geometry,2);
+  bad_geometry[6]="128";bad_geometry[8]="4096";
+  bad_geometry[5]="--step-mul";bad_geometry[6]="1,5";run(bad_geometry,2);
+  char *mixed[]={argv[1],"-m",":fixture:","--prompt-file",corpus,
+    "--pp","128","--output",invalid_new,NULL};run(mixed,2);
+  char *too_many[]={argv[1],"-m",":fixture:","--prompt-file",corpus,
+    "--concurrency","9","--output",invalid_new,NULL};run(too_many,2);
+  json_object_put(tampered);json_object_put(mm);json_object_put(m2);json_object_put(m1);
   char *args[]={argv[1],"--model",":fixture:","--suite","ds4-walk","--corpus",corpus,
     "--output",auto_out,"--pp","128","--sizes","128,256,384","--context","512",
     "--tg","16","--warmups","1","--repetitions","2","--restore","auto",NULL};
@@ -126,6 +271,7 @@ int main(int argc,char **argv){
     if(i%3<2)require(!strcmp(nb_string(x,"checkpoint_method"),"snapshot")&&!strcmp(nb_string(y,"checkpoint_method"),"replay"),"snapshot and forced replay");
   }
   report(argv[2],auto_out,"auto-report",0,replay_out);
+  report(argv[2],modern_c1,"mixed-v1-v2-report",1,auto_out);
   char summary_path[2600];path(summary_path,"auto-report/summary.json");nb_error e={0};
   json_object *summary=nb_read(summary_path,false,&e);require(summary!=NULL,e.message);
   json_object *config=nb_get(nb_get(summary,"primary"),"configurations");
@@ -182,5 +328,5 @@ int main(int argc,char **argv){
   require(!nb_get(nth(big,"input",510),"physical_ids"),"no quadratic prefix copies");
   report(argv[2],large_out,"large-report",0,NULL);json_object_put(big);
   json_object_put(a);json_object_put(b);clean(root);
-  puts("DS4 walk contract passed; synthetic accounting only, NOT-INFERENCE");return 0;
+  puts("Corpus walk v2 and legacy v1 contracts passed; synthetic accounting only, NOT-INFERENCE");return 0;
 }
