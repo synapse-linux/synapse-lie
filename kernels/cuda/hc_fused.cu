@@ -305,13 +305,10 @@ lie_status down_launch(const lie_cuda_hc_args &a,unsigned parts,const unsigned *
     const bool tiled=a.weight_layout==LIE_HC_WEIGHT_TILED;
     dim3 grid(tiled?1:tiles,tiled?tiles:1,parts);cudaStream_t stream=(cudaStream_t)a.stream;
     if(a.weight_layout==LIE_HC_WEIGHT_TILED) {
-        if(a.rows==1) {
-            if(a.has_inject)lie_hc_tiled::down<GUARDED,true,true><<<grid,THREADS,0,stream>>>(a,guard);
-            else lie_hc_tiled::down<GUARDED,false,true><<<grid,THREADS,0,stream>>>(a,guard);
-        } else {
+        // Original C1 HC also uses the two-pair asynchronous shared pipeline.
+        // Keep the same selected path for every admitted row count.
         if(a.has_inject)lie_hc_tiled::down<GUARDED,true><<<grid,THREADS,0,stream>>>(a,guard);
         else lie_hc_tiled::down<GUARDED,false><<<grid,THREADS,0,stream>>>(a,guard);
-        }
     }else if(a.dims==2560 && a.streams==4 && a.low==320 && parts==32) {
         if(a.has_inject)fused_down<GUARDED,false,4,2560,320,32,1><<<grid,THREADS,0,stream>>>(a,parts,1.f/2560.f,guard);
         else fused_down<GUARDED,false,4,2560,320,32,0><<<grid,THREADS,0,stream>>>(a,parts,1.f/2560.f,guard);
@@ -322,8 +319,7 @@ template<bool GUARDED>
 lie_status up_launch(const lie_cuda_hc_args &a,const unsigned *guard,lie_error *e) {
     cudaStream_t stream=(cudaStream_t)a.stream;
     if(a.weight_layout==LIE_HC_WEIGHT_TILED) {
-        if(a.rows==1)lie_hc_tiled::upmix<GUARDED,true><<<dim3(1,a.dims/32),THREADS,0,stream>>>(a,guard);
-        else lie_hc_tiled::upmix<GUARDED><<<dim3(1,a.dims/32),THREADS,0,stream>>>(a,guard);
+        lie_hc_tiled::upmix<GUARDED><<<dim3(1,a.dims/32),THREADS,0,stream>>>(a,guard);
     }
     else if(a.dims==2560 && a.streams==4 && a.low==320)
         fused_upmix<GUARDED,false,4,2560,320><<<a.dims/32,THREADS,0,stream>>>(a,guard);

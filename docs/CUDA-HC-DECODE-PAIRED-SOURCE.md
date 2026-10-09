@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # HC paired raw-input prefetch
 
+The later one-row dispatch correction also selects this paired asynchronous
+shared-memory body for rows=1 down and up/mix. Its former register-transport
+specialization remains in source but is no longer called by the tiled launch
+wrappers. Retained current-pin SM121 TTGIR confirms four raw shared slots and
+five outer pairs in the original C1 case. This later edit is unbuilt and unrun;
+the resource figures for the preceding binary and exact evidence are in the
+[source receipt](benchmarks/2026-10-09/hc-selected-async-source.json).
+
 Following `6a21b77d`, selected original affine4 text decode now uses the
 paired raw-input HC executor in `kernels/cuda/hc_tiled.cuh`. Actual existing
 guarded and unguarded C17 norm/down and up/mix launch wrappers select it for

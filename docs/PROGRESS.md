@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX one-row HC selects the original async layout — 2026-10-09
+
+The retained current-pin SM121 TensorFold `_qmm_hcdown` and `_qmm_upmix`
+TTGIR contain four raw shared slots, asynchronous global-to-local copies and
+five ordered outer pairs even for one-row decode. The prior LIE dispatch
+selected its register-transport specialization for that case. It is now routed
+through the existing paired shared pipeline for both HC down and up/mix;
+multirow dispatch and C17 ownership stay as before. The previous executable
+used 127 registers/0 shared bytes for one-row down, compared with the
+original's 80 registers/12,800 shared bytes; its selected native resource
+figures do not describe this new source. The latest HC edit is not yet built or
+run. Exact values, generated layout, and performance remain open in the
+postponed grouped campaign.
+[Source and resource receipt](benchmarks/2026-10-09/hc-selected-async-source.json).
+
 ## Patched MLX PLE embedding transpose restored — 2026-10-09
 
 The retained earlier-pin SM121 `_ple_embed.ptx` writes 32 affine4 word slots

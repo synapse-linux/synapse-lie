@@ -3,7 +3,8 @@
 // 17c73e189f5e6a5304cda7ea37f086f9c49b4788. Copyright (c) 2026
 // TensorFold contributors; retain capsule LICENSE/NOTICE and TensorFold-LICENSE.
 // Native paired direct-load pipeline and C17 loan integration: Synapse (MIT).
-// One-row register transport retains the original group order and rounding.
+// The one-row register experiment remains unselected; tiled dispatch uses the
+// paired asynchronous shared pipeline for every admitted row count.
 #pragma once
 #include "cuda_hc_internal.h"
 #include "hc_reduce.cuh"

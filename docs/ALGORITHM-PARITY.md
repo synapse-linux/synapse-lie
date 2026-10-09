@@ -54,12 +54,19 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   for one original specialization. The hash-matched original PTX confirms
   FP32-result mean additions with BF16 inputs, agreeing with pinned Python;
   native machine code and values remain open.
+- [x] Selected one-row tiled HC down and up/mix now use the existing paired
+  asynchronous shared-memory path. The retained current-pin SM121 TTGIR uses
+  four raw slots and five ordered outer group pairs; the preceding native
+  one-row register specialization bypassed that transport. This closes the
+  selected source dispatch difference, not generated-layout, numerical or
+  performance acceptance. The latest HC source is unbuilt.
+  [Source receipt](benchmarks/2026-10-09/hc-selected-async-source.json).
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,
   graph/startup behavior, sampling and final publication. Selected QMM/expert,
   HC, attention, PLE, rotary and controller sections have source reviews below,
-  but the remaining HC register/asynchronous layout, attention matrix/layout,
+  but the remaining HC generated register/asynchronous layout, attention matrix/layout,
   rotary generated math and whole-engine handoffs are not signed off.
 - [x] Checkpoint `1d890e6a` linked `synapse-lie-bench` on `.158` after all
   4,607 tracked file hashes were verified. This is build integration only; the
@@ -68,6 +75,8 @@ The marks below distinguish implemented source from an accepted 1:1 result:
 - [x] Checkpoint `18d03bbf` compiled the corrected PLE CUDA object and linked
   `synapse-lie-bench` under the dedicated `.158` lease, without running it.
   [Build receipt](benchmarks/2026-10-09/ple-embed-build.json).
+- [ ] Build the subsequent HC one-row dispatch correction after functional
+  source closure; the previous linked binary predates it.
 - [ ] Run focused CTest plus ASan/UBSan for changed lifetime, parser and metrics
   boundaries after functional source closure. Old binaries and individual
   kernel results cannot qualify current source.
@@ -2231,7 +2240,8 @@ numerical behavior or model execution.
 - [x] Selected HC direct-load ring now retains two original outer GPI2 pairs:
   four raw groups, consumption-time down H/SCALE normalization, explicit whole
   B/A register loans before slot reuse, g+4 prefetch and decreasing tail waits.
-  Guarded/unguarded actual tiled launch wrappers select the paired executor.
+  Guarded/unguarded actual tiled launch wrappers select the paired executor,
+  including one-row down and up/mix after the current source correction.
 - [x] Shared Triton-derived FP32 exp/full-div/sigmoid/SiLU source. Actual
   separate/fused/tiled HC uses the pinned lowering with original caller BF16
   boundaries; attention/PLE/router reuse the same helper. Original CUDA
