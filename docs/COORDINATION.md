@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## PLE storage correction — 2026-10-09
+
+The closed `464292c4` native/original 8K, 64K, 128K and 260095 campaigns
+matched physical IDs and full output sequences but not PLE storage: native
+JSONL plans say mapped RAM; original logs say SSD. Their timings remain
+historical cross-storage observations. No new GPU run or lease is implied by
+the correction. The current MLX bench source defaults to SSD PLE on original,
+collective and serial flows; a fresh build and storage-matched qualification
+must use a new `.158` admission.
+
 ## Dedicated `.158` physical 128K/near-256K campaign closed — 2026-10-09
 
 The current-source native/original campaign used fresh original lease

@@ -1,7 +1,7 @@
 {
   "schema": "synapse-lie.mlx-current-original-long.v1",
   "date": "2026-10-09",
-  "scope": "Matched one-shot original/native serial text AR on physical 131072 and 260095 public prose IDs, 2048 outputs each. 260095 is the largest physical prompt allowed by pinned original _limit with a 262144 logical window and 2048 outputs. Original 260095 arm first stopped at the 5C GPU firmware-margin supervisor guard and succeeded on a separate cooled retry with a 3C guard; its observed minimum margin was 10C. Neither intermediate numerical equality nor performance variance is established.",
+  "scope": "One-shot original/native serial text AR on physical 131072 and 260095 public prose IDs, 2048 outputs each. Native PLE used mapped RAM and original PLE used SSD, so rates are not a storage-matched comparison. 260095 is the largest physical prompt allowed by pinned original _limit with a 262144 logical window and 2048 outputs. Original 260095 arm first stopped at the 5C GPU firmware-margin supervisor guard and succeeded on a separate cooled retry with a 3C guard; its observed minimum margin was 10C. Neither intermediate numerical equality nor performance variance is established.",
   "native_source_commit": "464292c454b57753fb46e8858ba9280257945bb0",
   "native_binary_sha256": "d480b2f3f7e2960d3938bc9f0c13e993cc4da1baa89cdde169f1f1cf4678aaa8",
   "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
@@ -148,6 +148,8 @@
     "logical_context": 262144,
     "prefill_chunk": 2048,
     "kv_bits": 8,
+    "ple_storage_native": "mapped-ram",
+    "ple_storage_original": "ssd",
     "slots": 1,
     "mtp_depth": 0,
     "mode": "ar",
@@ -386,6 +388,7 @@
     }
   },
   "limits": [
+    "PLE storage differs: native plan requested mapped RAM and original logs report SSD; rate differences cannot be attributed solely to engine execution.",
     "One run per accepted context; no repeatability estimate.",
     "Full sampled output IDs match, but intermediate State/logits and all source branches are not proven 1:1.",
     "The public prose prompt differs from the earlier 8K/64K inputs, so cross-context trends should not be attributed only to length.",

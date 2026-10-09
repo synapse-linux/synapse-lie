@@ -11,8 +11,8 @@ recipe `4c0dea8ebe93a1d445d6a716b5a38995ff6e9362`, loading its default
 model ID after correcting the earlier ModelOpt assumption. For the first
 same-algorithm comparison, scope is prepared physical IDs, one Spark GPU,
 affine4/group32 text AR without drafting or vision. The recipe's SSD PLE,
-2048-row prompt pieces, int8 KV and 262144-token window must be selected
-explicitly in matched runs. MTP and vision integration belong to other forks.
+2048-row prompt pieces, int8 KV and 262144-token window must be verified
+in matched runs. MTP and vision integration belong to other forks.
 
 The marks below distinguish implemented source from an accepted 1:1 result:
 
@@ -136,8 +136,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus
   original 2227 tokens/s; at 64K it was 2349 versus 2487. Native decode was
-  28.00/27.11 versus original 32.74/31.52 tokens/s. These single observations
-  establish scoped output parity and identify a decode gap, not intermediate
+  28.00/27.11 versus original 32.74/31.52 tokens/s. Native PLE was mapped RAM,
+  original PLE was SSD. These single observations establish scoped output
+  parity, but cannot qualify a storage-matched decode gap, intermediate
   numerical equality or repeatable performance.
   [Full receipt](benchmarks/2026-10-09/mlx-current-original-group-464292c4.json).
 - [x] A public-prose generator using the pinned recipe, chat template and
@@ -147,8 +148,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   at 260095 it is 1740/2034 and 25.92/29.40. The first original near-256K
   arm exited 125 at the thermal supervisor's 5 C margin guard; a cooled retry
   exited 0 with 10 C minimum observed margin and full output equality. These
-  are one-shot selected-path results, not intermediate numerical or repeatable
-  throughput acceptance.
+  are one-shot selected-path results with native mapped-RAM versus original SSD
+  PLE, not storage-matched, intermediate numerical or repeatable throughput
+  acceptance.
   [Long-context receipt](benchmarks/2026-10-09/mlx-current-original-long-464292c4.json).
 - [ ] Run focused CTest plus ASan/UBSan for changed lifetime, parser and metrics
   boundaries after functional source closure. Old binaries and individual
@@ -1846,11 +1848,12 @@ Partial SSD construction remains reachable by checked close. File identity
 checks and bounded storage are native safeguards, separately identified from
 the original byte algorithm. No CUDA numerical body changes in this increment.
 
-The bench flag `--ple-on-ssd` selects the path through planning/loading/run.
-It requires `--io-workers 16`; existing constructors and default CLI behavior
-select mapped RAM. The recipe wrapper defaults to SSD and explicitly fixes
-`TENSORFOLD_PREFILL_ROWS=2048`; a future matching native run must select both
-`--ple-on-ssd --chunk 2048`. Storage does not implicitly change chunk, sampling,
+The MLX benchmark now selects SSD PLE by default in original, collective and
+serial flows; `--ple-on-ssd` keeps that choice explicit and `--ple-on-ram`
+selects mapped RAM. SSD requires `--io-workers 16`; legacy eager flow retains
+mapped RAM. The recipe wrapper defaults to SSD and explicitly fixes
+`TENSORFOLD_PREFILL_ROWS=2048`; a future matching native run must verify SSD
+storage in the JSONL plan and select `--chunk 2048`. Storage does not implicitly change chunk, sampling,
 graphs, MTP, context or KV policy. JSON/reporting identifies the chosen storage,
 forecast schedule and byte-accounting scope.
 

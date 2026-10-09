@@ -50,6 +50,14 @@ static void parsers(const char *path) {
     assert(options(11,ssd,&o) && o.ple_on_ssd && o.io_workers==16);
     ssd[10]="4";assert(!options(11,ssd,&o));ssd[10]="16";
     ssd[8]="eager";assert(!options(11,ssd,&o));
+    char *original[]={"bench","--model","model","--tokens","tokens","--plan-only","--gdn-flow","original",NULL};
+    assert(options(8,original,&o) && o.ple_on_ssd && o.io_workers==16);
+    char *ram[]={"bench","--model","model","--tokens","tokens","--plan-only","--gdn-flow","original","--ple-on-ram",NULL};
+    assert(options(9,ram,&o) && !o.ple_on_ssd);
+    char *conflict[]={"bench","--model","model","--tokens","tokens","--plan-only","--gdn-flow","original","--ple-on-ram","--ple-on-ssd",NULL};
+    assert(!options(10,conflict,&o));
+    char *wrong_workers[]={"bench","--model","model","--tokens","tokens","--plan-only","--gdn-flow","original","--io-workers","4",NULL};
+    assert(!options(10,wrong_workers,&o));
     char *kv[]={"bench","--model","model","--tokens","tokens","--plan-only","--kv-bits","4",NULL};
     assert(options(8,kv,&o) && o.kv_bits==4);
     kv[7]="8";assert(options(8,kv,&o) && o.kv_bits==8);

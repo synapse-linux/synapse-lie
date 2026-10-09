@@ -97,13 +97,14 @@ static int real(const char *s,double *out) {
 static int options(int argc,char **argv,struct bench_options *out) {
     struct bench_options o={.output="-",.context=8192,.chunk=256,.outputs=32,.users=1,.kv_bits=8,.timeout=600,.io_workers=16,.repetitions=1,.confidence=.7,.sampling={1234,1,.95,20},.grammar_think_end=-1,.mtp_depth=6,.graphs=1};
     const char *copy_environment=getenv("TENSORFOLD_MTP_COPY");o.mtp_copy=copy_environment && !strcmp(copy_environment,"1");
-    uint32_t share_requested=0,grammar_think_requested=0,draft_vocab_requested=0,serial_requested=0;
+    uint32_t share_requested=0,grammar_think_requested=0,draft_vocab_requested=0,serial_requested=0,ple_storage_explicit=0;
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];
         if(!strcmp(key,"--prefill-heads")) { o.keep_prefill_logits=1;continue; }
         if(!strcmp(key,"--plan-only")) { o.plan_only=1;continue; }
         if(!strcmp(key,"--ignore-eos")) { o.ignore_eos=1;continue; }
-        if(!strcmp(key,"--ple-on-ssd")) { o.ple_on_ssd=1;continue; }
+        if(!strcmp(key,"--ple-on-ssd")) { if(ple_storage_explicit && !o.ple_on_ssd)return 0;o.ple_on_ssd=1;ple_storage_explicit=1;continue; }
+        if(!strcmp(key,"--ple-on-ram")) { if(ple_storage_explicit && o.ple_on_ssd)return 0;o.ple_on_ssd=0;ple_storage_explicit=1;continue; }
         if(++i==argc)return 0;
         const char *v=argv[i];uint64_t n;
         if(!strcmp(key,"--model"))o.model=v;
@@ -173,6 +174,8 @@ static int options(int argc,char **argv,struct bench_options *out) {
             else return 0;
         }
     }
+    /* Match the patched MLX recipe for every original-flow PLE table. */
+    if(!ple_storage_explicit && o.original_gdn)o.ple_on_ssd=1;
     uint32_t chunk_limit=o.context;
 #ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
     if(o.original_gdn==3) {
@@ -948,8 +951,9 @@ static void usage(void) {
 #endif
           "  --seed N --temperature N --top-k N --top-p N --ignore-eos --timeout SECONDS\n"
           "  --io-workers N        Fixed I/O workers, 1..64 (default 16); one inference owner\n"
-          "  --ple-on-ssd          Original SSD n-gram tables (default mapped RAM); requires 16 I/O workers\n"
-          "                        Select original, collective or serial flow; KV storage and --chunk are independent\n"
+          "  --ple-on-ssd          SSD n-gram tables (default in original/collective/serial flows)\n"
+          "  --ple-on-ram          Select mapped RAM n-gram tables instead\n"
+          "                        SSD requires 16 PLE I/O workers; KV storage and --chunk are independent\n"
           "  --sampling device|host  Device default; host is an explicit comparison control\n"
           "  --mtp-depth N         Original chain depth 0..15 (default 6); 0 omits MTP weights\n"
           "  --draft-vocab default|all|N  Original subset or existing main-head vocabulary\n"

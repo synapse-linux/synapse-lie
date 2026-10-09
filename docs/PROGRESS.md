@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## PLE storage correction for the current MLX comparisons — 2026-10-09
+
+The native `464292c4` JSONL plans for physical 8K, 64K, 128K and 260095
+all report `ple_storage=mapped-ram`, `ple_on_ssd_requested=false` and no
+future lookup schedule. The pinned original logs report n-gram tables read
+from SSD, following the patched recipe. The 2048 output IDs at each point
+still match, but the prefill/decode rate differences cannot be assigned to
+the inference implementation at matched storage. The receipts retain the
+actual rates and now label this confound explicitly.
+
+The current MLX benchmark source selects SSD PLE by default for original,
+collective and serial flows, with `--ple-on-ram` as an explicit comparison
+control. The legacy eager flow keeps mapped RAM. This does not change KV
+storage or the distinct ModelOpt client, whose original NVFP4 PLE branch
+rejects SSD. The CLI change is source-only until a fresh CUDA build and
+storage-matched run under a new `.158` lease. Focused parser/owner CTest passes
+in the local CPU build and with ASan/UBSan. LeakSanitizer cannot run in this
+environment because `ptrace` is unavailable; the initial exit 8 and the
+successful sanitizer rerun with leak detection disabled are retained in
+`evidence/ple-storage-correction-r1/verification.json`.
+
 ## Selected serial attention fault propagation in the gate — 2026-10-09
 
 The current native serial AR decode runs a standalone sticky kernel after
@@ -31,6 +52,8 @@ model weights or GPU inference are used while preparing the inputs.
 The source-verified `464292c4` LIE binary and pinned original each generated
 2048 identical IDs at both physical lengths, with serial AR, INT8 KV, 2048-row
 prefill, no MTP/vision, fresh prefix and EOS ignored in both test clients.
+Native PLE used mapped RAM and original PLE used SSD; the rates below are
+cross-storage observations, not a matched throughput comparison.
 
 | Physical input | LIE prefill | Original prefill | LIE decode | Original decode |
 | ---: | ---: | ---: | ---: | ---: |
@@ -60,6 +83,8 @@ INT8 KV, 2048-row prefill, one AR sequence, no MTP and a fresh prefix. All
 independent postflight reacquired the original lease, found the GPU free,
 reference stopped, own processes/containers absent and model stats unchanged.
 All 26 remote evidence files match the collected SHA-256 manifest.
+Native PLE used mapped RAM and original PLE used SSD. The rates below are
+cross-storage observations, not a matched throughput comparison.
 
 | Physical input | Native prefill | Original prefill | Native decode | Original decode |
 | ---: | ---: | ---: | ---: | ---: |
@@ -68,7 +93,8 @@ All 26 remote evidence files match the collected SHA-256 manifest.
 
 This is one run per point, not a repeatability claim. Equal sampled sequences
 do not prove every intermediate State/logit or all branches equal. The decode
-gap is about 14% at both points; the 64K prefill is about 5.6% lower. Current
+gap is about 14% at both points; the 64K prefill is about 5.6% lower under
+different PLE storage. Current
 source has eager AR twins even though primary startup graphs were enabled.
 The C host launches CUDA kernels and retains extra LIE fault propagation;
 host-language conversion alone does not make GPU arithmetic faster. Source

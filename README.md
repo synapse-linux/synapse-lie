@@ -5,9 +5,10 @@ The owned C17/CUDA patched MLX text AR path has scoped original-weight
 comparisons on dedicated `.158`: identical 2048-token outputs at physical 8K,
 64K, 128K and 260095-token prompts against pinned TensorFold v0.6.1. At 128K
 native/original prefill is 2138/2312 tokens/s and decode 26.91/30.97; at
-260095 it is 1740/2034 and 25.92/29.40. These are single observations on
-different prompts; intermediate numerical and repeatable performance parity
-remain open. [Long-context receipt](docs/benchmarks/2026-10-09/mlx-current-original-long-464292c4.json),
+260095 it is 1740/2034 and 25.92/29.40. The native runs used mapped RAM PLE
+while the original used SSD PLE, so these are cross-storage observations, not
+matched performance measurements. Intermediate numerical and repeatable
+performance parity remain open. [Long-context receipt](docs/benchmarks/2026-10-09/mlx-current-original-long-464292c4.json),
 [8K/64K receipt](docs/benchmarks/2026-10-09/mlx-current-original-group-464292c4.json)
 and [remaining gates](docs/ALGORITHM-PARITY.md).
 
@@ -484,7 +485,8 @@ correspondence remain open. [Source mapping](docs/ALGORITHM-PARITY.md#bf16-ple-s
 
 The [current source gap matrix](docs/ALGORITHM-PARITY.md#current-remaining-implementation-gaps--2026-10-08)
 now records source corrections for PLE RAM/SSD dispatch and concurrent staging.
-`--ple-on-ssd` selects the original unique-row/1 MiB/16-worker read path, with
+Original/collective/serial MLX bench flows now default to SSD PLE; `--ple-on-ram`
+selects mapped tables. SSD uses the original unique-row/1 MiB/16-worker read path, with
 no whole-table warmup; mapped RAM retains current asynchronous gathers and
 omits future lookups. Collective staging preserves individual stream segments,
 IDs-first upload and all HOST planes before DEVICE copies. The shared C17

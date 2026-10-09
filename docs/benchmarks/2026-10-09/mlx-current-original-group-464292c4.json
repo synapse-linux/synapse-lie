@@ -1,7 +1,7 @@
 {
   "schema": "synapse-lie.mlx-current-original-group.v1",
   "date": "2026-10-09",
-  "scope": "One matched original/native AR C1 campaign at physically occupied 8K and 64K, each with 2048 output tokens; first current-source original-weight result, not complete 1:1 or repeatable performance acceptance.",
+  "scope": "One original/native AR C1 campaign at physically occupied 8K and 64K, each with 2048 output tokens. Physical inputs and output IDs match, but native PLE used mapped RAM and original PLE used SSD, so rates are not a storage-matched comparison.",
   "native_source_commit": "464292c454b57753fb46e8858ba9280257945bb0",
   "native_binary_sha256": "d480b2f3f7e2960d3938bc9f0c13e993cc4da1baa89cdde169f1f1cf4678aaa8",
   "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
@@ -30,6 +30,8 @@
     "logical_context": 262144,
     "prefill_chunk": 2048,
     "kv_bits": 8,
+    "ple_storage_native": "mapped-ram",
+    "ple_storage_original": "ssd",
     "slots": 1,
     "mtp_depth": 0,
     "mode": "ar",
@@ -174,6 +176,7 @@
     "client-root/adapters/tensorfold/profile-v061.json": "1180484a91b49a50c711f13041fe7e95142a483f70f013d0871c237a4659705e"
   },
   "limits": [
+    "PLE storage differs: native plan requested mapped RAM and original logs report SSD; rate differences cannot be attributed solely to engine execution.",
     "One run per context; no variance estimate or sustained performance claim.",
     "Full sampled IDs agree, but intermediate State/logits and numerical error bounds were not compared at this current checkpoint.",
     "The reused configured build tree has a stale embedded LIE_BUILD_ID; source manifest and binary SHA identify the build.",

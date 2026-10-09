@@ -27,6 +27,7 @@ struct lie_cuda_qwen_state {
 struct lie_cuda_qwen_graph { lie_cuda_qwen_weights *weights;lie_cuda_qwen_state *state;unsigned step,head,original,cache_capacity,dynamic;uint16_t logits[129];lie_cuda_memory *memory;void *stream; };
 typedef struct { void *dst;const void *src;size_t bytes;lie_cuda_qwen_state *marker; } shared_command;
 typedef struct shared_queue { shared_command commands[256];uint64_t issued,completed;struct shared_queue *next; } shared_queue;
+typedef struct { shared_queue *queue;uint64_t target; } shared_event;
 static shared_queue *queues;
 struct lie_cuda_completion { lie_cuda_qwen_state *state;lie_cuda_completion_state status;lie_wake *wake;unsigned polls;shared_queue *queue;uint64_t target; };
 static shared_queue *queue(void *stream) { for(shared_queue *q=queues;q;q=q->next)if(q==stream)return q;return NULL; }
@@ -75,6 +76,22 @@ cudaError_t cudaMemcpyAsync(void *d,const void *p,size_t n,int kind,cudaStream_t
     return cudaSuccess;
 }
 cudaError_t cudaStreamSynchronize(cudaStream_t p) { if(reject(DRAIN))return cudaErrorUnknown;shared_queue *q=queue(p);if(q)complete_queue(q,q->issued);else complete(p);return cudaSuccess; }
+cudaError_t cudaThreadExchangeStreamCaptureMode(enum cudaStreamCaptureMode *mode) {
+    assert(mode && *mode==cudaStreamCaptureModeRelaxed);return cudaSuccess;
+}
+cudaError_t cudaEventCreateWithFlags(cudaEvent_t *out,unsigned flags) {
+    assert(out && flags==cudaEventDisableTiming);*out=allocate(sizeof(shared_event));return cudaSuccess;
+}
+cudaError_t cudaEventRecord(cudaEvent_t event,cudaStream_t stream) {
+    shared_event *e=event;shared_queue *q=queue(stream);assert(e && q);e->queue=q;e->target=q->issued;return cudaSuccess;
+}
+cudaError_t cudaEventQuery(cudaEvent_t event) {
+    shared_event *e=event;assert(e && e->queue);return e->queue->completed>=e->target?cudaSuccess:cudaErrorNotReady;
+}
+cudaError_t cudaEventSynchronize(cudaEvent_t event) {
+    shared_event *e=event;assert(e && e->queue);complete_queue(e->queue,e->target);return cudaSuccess;
+}
+cudaError_t cudaEventDestroy(cudaEvent_t event) { assert(event);destroy(event);return cudaSuccess; }
 lie_status lie_cuda_qwen_weights_create(const lie_qwen_model_weights *h,const lie_cuda_qwen_weight_options *o,lie_cuda_qwen_weights **out,lie_error *e) { (void)o;(void)e;++session_test_weight_creates;*out=allocate(sizeof(**out));(*out)->host=h;return LIE_OK; }
 lie_status lie_cuda_qwen_weights_create_shared(const lie_qwen_model_weights *h,const lie_cuda_qwen_weight_options *o,lie_cuda_memory *m,lie_cuda_qwen_weights **out,lie_error *e) {
     void *stream=NULL;lie_status r=lie_cuda_memory_pin(m,&stream,e);if(r!=LIE_OK)return r;
