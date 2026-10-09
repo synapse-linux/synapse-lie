@@ -68,8 +68,8 @@ tools and metrics controls pass. Full Q2 Core-19 is paused after repeated
 reasoning/truncation on its first task; no task score was produced. See the
 [failure analysis](docs/development/CORE19-FAILURES.md). Bounded replay with lower
 reasoning effort reaches an answer, but the original harness rejects its JSON.
-The shared-core fix for thought-only EOS passes CPU/sanitizer checks; GPU
-qualification of that correction remains pending.
+The shared-core fix for thought-only EOS passes CPU/sanitizers and the selected
+original-Q2 HTTP controls; its first-task Core-19 rerun is in progress.
 
 [Build](docs/guides/BUILD.md) · [Usage](docs/guides/USAGE.md) ·
 [Benchmarks and graphs](docs/benchmarks/README.md) · [Changelog](CHANGELOG.md)

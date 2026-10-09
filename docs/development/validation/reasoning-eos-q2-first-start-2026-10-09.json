@@ -1,0 +1,580 @@
+{
+  "schema": "synapse-lie.reasoning-eos-q2-first-start.v1",
+  "snapshot_only": true,
+  "source_commit": "1ce36d2926e082c555a87fc39d888e743bea4e3b",
+  "binary": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-eos-core19-q2-first-20261009-r1/synapse-lie-server",
+    "bytes": 49582296,
+    "sha256": "02912d5d48a6c889bd4f45b80eec62b476a8f1ac64484b55eb6519283b87e442"
+  },
+  "label": "halo-eos-core19-q2-first-20261009-r1",
+  "manifest_sha256": "e4afb81c2b19cff6829e1aa3469f7280ba2f5cbf0dbd85f3bf0c894cabfe3237",
+  "scope": "Original Q2 only: reasoning/API/metrics probe then unchanged pinned Core-19 break-filter-js-from-html only, one attempt C1. Source1ce36d29/server02912d5d; native262144/chunk2048/RAM4096/greedy/AR/thinkingON-xhigh/output16384/noMTP/SSDoff. Agent3h/window4h+review30min. Five original FDs through collection/hash, independent review and owned group/container closure, then release and four notices. No Gufo standalone build, remote build, model hash/conversion, UD, performance, installation or tuning. No future grant.",
+  "admission": {
+    "state": "CORE19_ADMITTED",
+    "commands": [],
+    "manifest_sha256": "e4afb81c2b19cff6829e1aa3469f7280ba2f5cbf0dbd85f3bf0c894cabfe3237",
+    "gpu_reserved": false,
+    "future_grant": false,
+    "admitted_at": "2026-10-09T10:40:33.844008+00:00",
+    "supervisor": {
+      "pid": 312015,
+      "state": "R",
+      "group": 312015,
+      "session": 312015,
+      "start_ticks": 10206594
+    },
+    "preflight": {
+      "memory": {
+        "MemTotal": "131001516 kB",
+        "MemAvailable": "127439024 kB"
+      },
+      "temperatures": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "value_c": 34.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "value_c": 44.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "value_c": 33.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp4_input",
+          "limit_c": 85.0,
+          "value_c": 34.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp6_input",
+          "limit_c": 85.0,
+          "value_c": 34.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp7_input",
+          "limit_c": 85.0,
+          "value_c": 33.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp8_input",
+          "limit_c": 85.0,
+          "value_c": 34.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp9_input",
+          "limit_c": 85.0,
+          "value_c": 34.85
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon2/temp1_input",
+          "limit_c": null,
+          "value_c": 37.0
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon3/temp1_input",
+          "limit_c": 98.0,
+          "value_c": 39.25
+        }
+      ]
+    },
+    "original_lease_fds": [
+      {
+        "fd": 3,
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+        "device": 53,
+        "inode": 4486194
+      },
+      {
+        "fd": 4,
+        "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+        "device": 53,
+        "inode": 3232146
+      },
+      {
+        "fd": 5,
+        "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+        "device": 53,
+        "inode": 3206482
+      },
+      {
+        "fd": 6,
+        "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+        "device": 53,
+        "inode": 3228451
+      },
+      {
+        "fd": 7,
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+        "device": 53,
+        "inode": 5078770
+      }
+    ]
+  },
+  "session_start": {
+    "state": "RUNNER",
+    "variant": "q2",
+    "started_at": "2026-10-09T10:40:33.882278+00:00",
+    "commands": [
+      {
+        "name": "reasoning-probe",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-eos-core19-q2-first-20261009-r1/probe.py"
+        ],
+        "started_at": "2026-10-09T10:40:44.913893+00:00",
+        "identity": {
+          "pid": 312101,
+          "state": "R",
+          "group": 312019,
+          "session": 312019,
+          "start_ticks": 10207773
+        },
+        "actual_exit_code": 0,
+        "ended_at": "2026-10-09T10:41:02.919402+00:00"
+      },
+      {
+        "name": "doctor",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-eos-core19-q2-first-20261009-r1/q2/benchmark/terminal_bench.py",
+          "doctor",
+          "--endpoint",
+          "http://127.0.0.1:8000/v1",
+          "--model",
+          "qwen3.8-flash-next",
+          "--suite",
+          "core19"
+        ],
+        "started_at": "2026-10-09T10:41:02.921451+00:00",
+        "identity": {
+          "pid": 312111,
+          "state": "R",
+          "group": 312019,
+          "session": 312019,
+          "start_ticks": 10209574
+        },
+        "actual_exit_code": 0,
+        "ended_at": "2026-10-09T10:41:03.925326+00:00"
+      },
+      {
+        "name": "runner",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-eos-core19-q2-first-20261009-r1/q2/benchmark/terminal_bench.py",
+          "run",
+          "--endpoint",
+          "http://127.0.0.1:8000/v1",
+          "--model",
+          "qwen3.8-flash-next",
+          "--suite",
+          "core19",
+          "--task",
+          "break-filter-js-from-html",
+          "--platform",
+          "strix-halo",
+          "--model-name",
+          "Qwen3.8-Flash-Next",
+          "--engine",
+          "synapse-lie",
+          "--engine-version",
+          "1ce36d2926e082c555a87fc39d888e743bea4e3b",
+          "--backend",
+          "rocm",
+          "--backend-version",
+          "7.2.4",
+          "--quant",
+          "Q2",
+          "--inference-profile",
+          "ar-greedy-thinking-on-xhigh-client-history-off-ram4096-native256k-chunk2048-output16384",
+          "--attempts",
+          "1",
+          "--concurrency",
+          "1",
+          "--agent-timeout",
+          "10800",
+          "--job-name",
+          "lie-eos-halo-core19-q2-first-20261009-r1"
+        ],
+        "started_at": "2026-10-09T10:41:03.927133+00:00",
+        "identity": {
+          "pid": 312177,
+          "state": "R",
+          "group": 312019,
+          "session": 312019,
+          "start_ticks": 10209675
+        }
+      }
+    ],
+    "server": {
+      "pid": 312020,
+      "state": "R",
+      "group": 312019,
+      "session": 312019,
+      "start_ticks": 10206671
+    },
+    "scope": "Unchanged Core-19 Q2 first task only, one attempt; subset has no full-suite score; no native OpenAI function coverage inferred",
+    "server_argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-eos-core19-q2-first-20261009-r1/synapse-lie-server",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--model-id",
+      "qwen3.8-flash-next",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "8000",
+      "--management-host",
+      "127.0.0.1",
+      "--management-port",
+      "19880",
+      "--context",
+      "262144",
+      "--prefill-chunk",
+      "2048",
+      "--max-active",
+      "1",
+      "--kv-cache-ram-mb",
+      "4096",
+      "--request-timeout-ms",
+      "10800000",
+      "--thinking",
+      "on",
+      "--max-output-tokens",
+      "16384",
+      "--debug-timings"
+    ],
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "qwen3.8-flash-next",
+          "object": "model",
+          "owned_by": "gufo-embedded-f783fedb",
+          "context_length": 262144,
+          "max_output_tokens": 16384
+        }
+      ]
+    },
+    "ready_at": "2026-10-09T10:40:44.912445+00:00"
+  },
+  "probe": {
+    "state": "ORIGINAL_Q2_REASONING_HTTP_PASS_NOT_PERFORMANCE",
+    "checks": [
+      {
+        "name": "metrics-before",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat-history",
+        "HTTP_status": 200
+      },
+      {
+        "name": "responses",
+        "HTTP_status": 200
+      },
+      {
+        "name": "responses-get",
+        "HTTP_status": 200
+      },
+      {
+        "name": "responses-delete",
+        "HTTP_status": 200
+      },
+      {
+        "name": "responses-sse",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat-tool",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat-tool-history",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat-off",
+        "HTTP_status": 200
+      },
+      {
+        "name": "metrics-after",
+        "HTTP_status": 200
+      },
+      {
+        "name": "prometheus-0",
+        "HTTP_status": 200
+      }
+    ],
+    "native_function_coverage_is_separate_from_Core19": true,
+    "canonical_usage_totals": {
+      "output": 282,
+      "reasoning": 234
+    },
+    "actual_exit_code": 0,
+    "ended_at": "2026-10-09T10:41:02.874697+00:00",
+    "thinking_ON_and_OFF": true,
+    "history_and_tools": true,
+    "Responses_JSON_SSE_and_storage": true
+  },
+  "five_original_FDs_independently_verified": 5,
+  "benchmark_verdict": null,
+  "full_core19_score": null,
+  "review_and_strong_closure": "pending at snapshot; bounded watcher owns completion",
+  "raw_archive": {
+    "path": "docs/development/validation/raw/reasoning-eos-q2-first-start-2026-10-09.tar.gz",
+    "bytes": 234700,
+    "sha256": "4e6127b414b8101ee474fb8e0c64e4f827b92a894078e792ef0674be24d1b60c"
+  },
+  "raw_files": {
+    "admit.py": {
+      "bytes": 1408,
+      "sha256": "4c9032b94f353e811194368e10a06ce865e08f9dda3b13ce98b709066b2b23c6"
+    },
+    "close-remote.py": {
+      "bytes": 2760,
+      "sha256": "bbae42b3683589af23986c8bc775fd276c17dd37b8a85272292b9f2d0f3de6e5"
+    },
+    "common.py": {
+      "bytes": 6908,
+      "sha256": "84672da44429e49c2bf74bf5784bc7461537600fb9d73b832de75083a0ec92ca"
+    },
+    "dgx-actual-nonuse.json": {
+      "bytes": 595,
+      "sha256": "f7eeb47f1c33d64ed52c4b0b03c35a8f352ecb3f9fb9a1bd07f49151f4fc4ea1"
+    },
+    "fresh-command.json": {
+      "bytes": 335,
+      "sha256": "a8388af2791627beca1b87c17373b9891fff839d3a8c7ff1699d6072d8ea3f2a"
+    },
+    "fresh-stdout.json": {
+      "bytes": 56057,
+      "sha256": "b44f0cf5f65f90378089c003a1db1e438e9ec8fd9450adec9fd28235505d20f0"
+    },
+    "glm-actual-nonuse.json": {
+      "bytes": 976,
+      "sha256": "ef9a2f658449e0d01a075989bb13c12e5990f4c6b527e39484780bda865afdb9"
+    },
+    "launch-command.json": {
+      "bytes": 336,
+      "sha256": "c6905ad423e9e0589b0c837ff39bfc73b911b74b03bdf9b0f1aa121de62bf145"
+    },
+    "launch-stdout.json": {
+      "bytes": 294,
+      "sha256": "759983df795c0870184b6ec753658d68241e35da4ece3819aef042e1a69d0e78"
+    },
+    "live-runner-start-command.json": {
+      "bytes": 44,
+      "sha256": "b86b8c1fb42d6786c8299ce58192a2e55244f695cc8733cd09944e221a08ac9e"
+    },
+    "live-runner-start.json": {
+      "bytes": 23183,
+      "sha256": "224b6aecacee1d959be0231db51d6b680f244cbdb8574c06f8466096b9e6def0"
+    },
+    "live-startup-command.json": {
+      "bytes": 44,
+      "sha256": "b86b8c1fb42d6786c8299ce58192a2e55244f695cc8733cd09944e221a08ac9e"
+    },
+    "live-startup.json": {
+      "bytes": 12666,
+      "sha256": "7dd3e05bfc5870650dde7f99e29e912768023b86d322344d6117f19535cead59"
+    },
+    "manifest.json": {
+      "bytes": 39220,
+      "sha256": "e4afb81c2b19cff6829e1aa3469f7280ba2f5cbf0dbd85f3bf0c894cabfe3237"
+    },
+    "notify-milestones.py": {
+      "bytes": 4224,
+      "sha256": "2125b2ee6eb5069f12d457f7f5765c305e44b930e4b4ea0a20628423964bd8b9"
+    },
+    "observe.py": {
+      "bytes": 2854,
+      "sha256": "9c858a44876fff1570353ba566ead27beb08bdb7acbd824c32d22a95e2d6027f"
+    },
+    "peer-declarations.json": {
+      "bytes": 5062,
+      "sha256": "4dad0675a8c338a1c72c78f0aacbe7a1e5eccd7576bde20c3d5d95cf60a6a47f"
+    },
+    "point-actual-nonuse.json": {
+      "bytes": 755,
+      "sha256": "cdfc8231344fd84a6495acd3012499d76f9385fe5b9bfa777379fe243e59b019"
+    },
+    "predecessor-command.json": {
+      "bytes": 213,
+      "sha256": "bd19620523b4387bbf69d8290c6ee7e3bead9e6e7b2fb240d8fc0b14919ce560"
+    },
+    "predecessor.json": {
+      "bytes": 4570,
+      "sha256": "4ca5f36b7da85f49717724b8a31c583f0e78c29ed06e9f3e4873a3f7e0ec5e14"
+    },
+    "preparation-result.json": {
+      "bytes": 1146,
+      "sha256": "9c7b853ed697d55c77501cad4a63d7415e7c7d4d630cfed154cdc33a4c6e9cab"
+    },
+    "prepare.py": {
+      "bytes": 9296,
+      "sha256": "ea501795da00d881cf7f1c6c32238318705aead73b68d5ef4aae9d0105a07c86"
+    },
+    "probe-snapshot-runner-start/chat-history.request.json": {
+      "bytes": 454,
+      "sha256": "6dc0675fd45255dd546916198c4cf582621c26b4710be9f3d75c09bb845b5009"
+    },
+    "probe-snapshot-runner-start/chat-history.wire": {
+      "bytes": 1076,
+      "sha256": "c468533c70d727f0ab9fb533fcf7382face9dc35d2e3c01748a68ccc4661eb7c"
+    },
+    "probe-snapshot-runner-start/chat-off.request.json": {
+      "bytes": 171,
+      "sha256": "0ce9c21930f7c37715253fae86ead31decf155a153a37e8f9d596734836e80b5"
+    },
+    "probe-snapshot-runner-start/chat-off.wire": {
+      "bytes": 980,
+      "sha256": "ed60f262b38f9f40ccaf5896c0c5e01afc136e644d2885177462797eafcb38f3"
+    },
+    "probe-snapshot-runner-start/chat-tool-history.request.json": {
+      "bytes": 888,
+      "sha256": "686a4a52d839cf4d9e9c6a2043b9e8ab51063ba12758e8acecddc91081ef2bad"
+    },
+    "probe-snapshot-runner-start/chat-tool-history.wire": {
+      "bytes": 1307,
+      "sha256": "059e298f2327bfc56046c95fe29cdee6ee409c525eab6f1ebba5008f68c99dee"
+    },
+    "probe-snapshot-runner-start/chat-tool.request.json": {
+      "bytes": 481,
+      "sha256": "18e3bc7c2b7605e1054099138bdb4bf61e9c79c864845cd3bf2bba789798bfa1"
+    },
+    "probe-snapshot-runner-start/chat-tool.wire": {
+      "bytes": 1237,
+      "sha256": "827b8fcc2e9b716ccf0fdd6218403433e3fea859bd36bc21fe7aae9acd5bfb78"
+    },
+    "probe-snapshot-runner-start/chat.request.json": {
+      "bytes": 190,
+      "sha256": "9d1b2d4dda548aabcbb11cb9449a65207c20bfbed960d10378b2e36534f593e6"
+    },
+    "probe-snapshot-runner-start/chat.wire": {
+      "bytes": 1105,
+      "sha256": "26c9b4b2cad23f060cbcf0762f3468a840b14f90da6ca51fbd106cf985f83cc8"
+    },
+    "probe-snapshot-runner-start/metrics-after.wire": {
+      "bytes": 3488,
+      "sha256": "9d3ce057b9f8b01ff653e484c520e285238ff17133beedcaa88596cd5014649a"
+    },
+    "probe-snapshot-runner-start/metrics-before.wire": {
+      "bytes": 3377,
+      "sha256": "759803fddc3572eeb3601509bed2a950ca4296c31f029c1bb4252d5e546f1a1d"
+    },
+    "probe-snapshot-runner-start/prometheus-0.wire": {
+      "bytes": 8878,
+      "sha256": "1ea0f97b90939359c8d3872b3e97708f157d952f5832a095c1b237e1b2c6e16e"
+    },
+    "probe-snapshot-runner-start/responses-delete.wire": {
+      "bytes": 81,
+      "sha256": "1f6631759f6b28f424465e6f3762be710830f2a9fe9a4b4ad73d25ac6d193c6c"
+    },
+    "probe-snapshot-runner-start/responses-get.wire": {
+      "bytes": 938,
+      "sha256": "03c52ffd8c89711ee087fda69a5aff40344ff6729a6528af446d85369f409ff4"
+    },
+    "probe-snapshot-runner-start/responses-sse.request.json": {
+      "bytes": 188,
+      "sha256": "0e4d8731f5ce5a60b014157f103fde75355407c22f57ff782567407878a8ac61"
+    },
+    "probe-snapshot-runner-start/responses-sse.wire": {
+      "bytes": 12259,
+      "sha256": "13cf5b205bd62db8c94580c25979fbf8b3e1faf471e4cf701491c8c7c2ff61cc"
+    },
+    "probe-snapshot-runner-start/responses.request.json": {
+      "bytes": 160,
+      "sha256": "79a672bb92f44da816bc3b3e497ab537cfc6e7791d902d05399a60df9f7824a0"
+    },
+    "probe-snapshot-runner-start/responses.wire": {
+      "bytes": 938,
+      "sha256": "03c52ffd8c89711ee087fda69a5aff40344ff6729a6528af446d85369f409ff4"
+    },
+    "probe-snapshot-runner-start/result.json": {
+      "bytes": 1207,
+      "sha256": "8ede87adf0d4e9f3a9affe39b8e1b428fe60fc086e2bb08caa0a261f8e97deb9"
+    },
+    "probe.py": {
+      "bytes": 6447,
+      "sha256": "eb844fb66ecf2e3ea05736bfacd6aa364a6574fb65257a7b9ccf9fb84d26a564"
+    },
+    "q2-actual-nonuse.json": {
+      "bytes": 1057,
+      "sha256": "9d9cff60dd2144bba65325fe82876c05e2961a5142f37a3cfed554180126fc3d"
+    },
+    "q2_process.py": {
+      "bytes": 5451,
+      "sha256": "5180b36f052b8c836039ad203030efcf4f04939752b4b586214395796d408f65"
+    },
+    "read-predecessor.py": {
+      "bytes": 1537,
+      "sha256": "52c9ba48cc11ca58f12e5deb008ca02a78380cc99df954bd655271f421661307"
+    },
+    "review-remote.py": {
+      "bytes": 3946,
+      "sha256": "61f1ceac1fdbe94a50bf0d37903920530d78d8c28ea7ed43fc73e8724a588c8d"
+    },
+    "session.py": {
+      "bytes": 7542,
+      "sha256": "fa2a6713b88200a26596900c7af882d6da560b389b8cd33686741734116df6a5"
+    },
+    "source-inventory.json": {
+      "bytes": 549746,
+      "sha256": "648946466f00c5db30312b9ef07609d6f3b88513a159a7b6309ff11874f0fe0f"
+    },
+    "stage-remote.py": {
+      "bytes": 1207,
+      "sha256": "b187f241b4a79d8e901f5f1671f8a3ba0e09cd9bf7fa1d4c5278ef9dcbe5c4ed"
+    },
+    "stage-result.json": {
+      "bytes": 260,
+      "sha256": "55c1697b6827eee5a291d358bff2757b52503d47746f661f766577839f98c59d"
+    },
+    "stage.py": {
+      "bytes": 1995,
+      "sha256": "c4558831f8641a2a16c65d88858ff5a451b710f4f897fd41ea405feff13af8cf"
+    },
+    "unpack-result.json": {
+      "bytes": 154,
+      "sha256": "7dcf913626dbafd45102940e1ad6886d043440ce4dfa578681b40c449d47dd11"
+    },
+    "unpack-stage.py": {
+      "bytes": 1582,
+      "sha256": "cdab2b2bce1701a38f00fba57f686a9da6fe4f4c64dfa7d038b6750a6f4fbed1"
+    },
+    "upload-result.json": {
+      "bytes": 392,
+      "sha256": "d982ea95872f530116d5e35d0f843393afdf5219b4e13204667fe1ce6a5b1d4e"
+    },
+    "watch.py": {
+      "bytes": 9174,
+      "sha256": "f6719854b8947065973566f3e2387b470461a8c84dbdf13a909159d464202647"
+    },
+    "window.py": {
+      "bytes": 9099,
+      "sha256": "a423adccd9d1c68798bd7751b04269bef565521aa7b8de562854f4e4f4beff1e"
+    }
+  }
+}

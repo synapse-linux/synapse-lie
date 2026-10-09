@@ -84,17 +84,52 @@ Six focused normal and unsuppressed ASan/UBSan fixtures pass. The
 [CPU receipt](validation/reasoning-eos-host-2026-10-09.json) binds the source,
 upstream behavioral reference and actual commands. Initial test assertions
 incorrectly excluded the existing empty Responses message envelope; their
-failures are retained. This correction is not yet built or tested on the GPU.
+failures are retained. The corrected runtime builds locally for gfx1151 with
+GPU visibility masked and passes the selected original-Q2 HTTP controls. Its
+unchanged first-task rerun is in progress; task recovery remains unproven.
 It cannot itself stop excessive reasoning or repair malformed answer JSON, and
 the old four errors cannot be attributed to it without their missing raw replies.
 
-The remaining diagnostic gate is a matched independent Gufo/Q2 replay with
-identical physical prompt, model, sampling, effort and output budget, then
-accepted-token/logit and state-restore comparison if outputs diverge. The older
-direct reference bench shares numerical components and lacks this multi-turn
-reasoning contract, so it is not that independent oracle. Only after a usable
-unchanged agent continuation is demonstrated should full Core-19 restart.
-Tasks, instructions, grader and defaults remain unchanged.
+The next gate is the corrected LIE runtime on the same original-Q2 first task,
+with the original harness and the previous inference settings. A separate Gufo
+build is not required for this gate. Only after a usable unchanged agent
+continuation is demonstrated should full Core-19 restart. Tasks, instructions,
+grader and defaults remain unchanged.
+
+The corrected first-task run starts at 10:41:03 UTC. Its first action batch
+executes; at the 10:44 UTC observation only that one agent step is saved and
+the next response is still generating. There is no verifier result or output
+validation error yet. The initial prompt has 919 tokens versus 917 in the old
+run because the fresh container changes the terminal banner. This is the same
+evaluation profile, not a bit-identical prompt replay.
+
+### Model-handling audit
+
+The current evidence does not attribute the failure to weight quantization.
+Successful short inference does not establish complete model integration either.
+The audit separates confirmed integration behavior from unqualified numerical
+paths:
+
+| Boundary | Established behavior | Remaining check |
+| --- | --- | --- |
+| EOS and answer channel | LIE rejected plain thought-only EOS; the shared-core fix preserves it. | Run the corrected binary on the original task. This fix does not end repetitive reasoning. |
+| Conversation history | Installed Terminus defaults to `interleaved_thinking=false`; `Chat.chat` omits the returned reasoning from subsequent messages. LIE preserves reasoning when supplied. | Measure supplied versus omitted history separately, without silently changing the reference harness. |
+| Output exhaustion | `LiteLLM.call` throws on `finish_reason=length`, carrying only visible `content`. Terminus appends that truncated answer and recursively requests another response. Thought-only output therefore becomes an empty assistant history item. | Capture the exact request/response sequence before attributing repeated work to the engine or the model. The agent deadline still bounds these retries. |
+| JSON commands | The original harness requests JSON in its instructions but sends neither `response_format` nor strict function tools. LIE activates constrained decoding only when requested, as does the pinned upstream path. | A malformed reply here does not demonstrate that the JSON/schema implementation is missing. A structured-output intervention would be a separate test profile. |
+| Prefix restoration | The binding copies tokens, logits, recurrent and convolution state, PLE history, K/V, compressed block keys and index state. Ngram history is rebuilt from the physical token suffix and validated. | Compare cold prefill against restoration on the failing conversation. The previous 512-token match compared two cached paths. Source inspection alone does not prove numerical parity. |
+| Prefill boundaries | Checkpoint frontiers may shorten a configured chunk. Model execution can use different batch boundaries after a prefix restore. | Compare accepted tokens and logits at matched frontiers; distinguish rounding differences from missing state. |
+| Template and sampling | Native rendering passes 11,028 pinned upstream cases; it uses the same tokenizer. Pinned Gufo also defaults to xhigh reasoning. The model sampling preset alone did not resolve the replay. | Do not treat the text fixture as GPU numerical evidence, or changing effort as proof that integration is complete. |
+
+Source anchors are `src/core_events.c`, `src/models/qwen_chat.c`,
+`src/worker.c`, `adapters/gufo.cpp`, `adapters/gufo-state/access.hpp` and
+`src/models/kvc_qwen_state.c`. The installed harness witnesses are retained in
+`evidence/halo-reasoning-core19-q2-20261009-r1/installed-harbor-reference/`;
+their `llms/chat.py`, `llms/lite_llm.py` and
+`agents/terminus_2/terminus_2.py` explain the history and retry behavior.
+These findings do not justify changing Q2 weights, hiding output-limit errors,
+inventing missing reasoning history or forcing JSON on ordinary text requests.
+The harness behavior can amplify a bad continuation, but by itself does not
+explain a difference between servers using that same harness.
 
 ## Source corrections
 

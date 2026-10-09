@@ -1,5 +1,32 @@
 # DS4 / synapse-lie coordination
 
+## Corrected EOS Q2 first-task window admitted — 2026-10-09
+
+`halo-eos-core19-q2-first-20261009-r1`, manifest
+`e4afb81c2b19cff6829e1aa3469f7280ba2f5cbf0dbd85f3bf0c894cabfe3237`, is
+admitted at 10:40:33.844008 UTC after four actual exact non-use declarations,
+fresh global checks and repeated checks while holding the original five leases.
+Predecessor GLM `glm53-kyojin-fast-swiglu-20261009-r2` release `3b370f33` and
+strong closure `9624ba93` are independently read and hashed. The new sources and
+host-compiled binaries are staged under a new persistent directory; no remote
+compilation, model hash/conversion or standalone Gufo build occurs.
+
+Source `1ce36d29`, server `02912d5d`, original Q2 only. Supervisor
+312015/start10206594 holds the five original descriptors. The reasoning/API/tool/
+metrics probe and doctor exit 0; the original runner starts at 10:41:03 UTC for
+`break-filter-js-from-html` only, pinned Mini07034484, one attempt/C1.
+The profile stays native262144/chunk2048/RAM4096/greedy/AR/thinkingON-xhigh/
+output16384/noMTP/SSDoff, agent3h/window4h plus review30min. CPU98 and the lower
+exposed SSD bounds apply; GPU temperature is observed. All four peers receive
+actual admission. At this start snapshot no task verdict exists.
+
+The bounded local watcher owns collection/hash, independent saved-artifact
+review, whole-child-group/container closure, original-five-FD release and four
+final notices. These are still pending at the snapshot. The first-task notifier
+only reads this job and reports its verifier result. Neither monitor can launch
+another GPU workload, acquire a lease or retry the task. No future grant.
+Live artifacts are under `evidence/halo-eos-core19-q2-first-20261009-r1/`.
+
 ## Q2 sampling and effort diagnostics strongly closed — 2026-10-09
 
 Two independent windows use the unchanged `581c6d8b`/`04c7e2ed` runtime and

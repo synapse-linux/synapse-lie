@@ -1,6 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Corrected Q2 first task running — October 9, 2026
+
+The EOS correction at `1ce36d29` builds locally with one compiler and GPU
+visibility masked. All three build/link commands exit 0; CPU peaks at 88 C.
+The [host build receipt](development/validation/reasoning-eos-host-build-2026-10-09.json)
+binds the provider inputs and the `02912d5d` server. The earlier preparation is
+interrupted when the owner selects LIE-first validation; no standalone Gufo
+build is performed.
+
+After GLM r2 closes and four specific declarations are received, the new
+`halo-eos-core19-q2-first-20261009-r1` window is admitted on `.157` at
+10:40:33 UTC. The corrected runtime passes twelve HTTP controls/seven generations:
+thinking ON/OFF, supplied history, strict tools, Responses JSON/SSE/storage and
+API/core/Prometheus accounting. Totals remain 282 output/234 reasoning tokens.
+Doctor exits 0; the original first-task runner starts at 10:41:03 UTC. The
+[start receipt](development/validation/reasoning-eos-q2-first-start-2026-10-09.json)
+preserves the exact admission and raw HTTP controls.
+Only `break-filter-js-from-html` runs, one attempt/C1, with unchanged tasks,
+harness, grader and the prior inference profile. This is not a full-suite score.
+
+At this start snapshot no verifier result exists. The exact-window watcher
+handles collection/review/closure while the remote supervisor retains the five
+original descriptors; a separate read-only notifier reports the first-task
+verifier result. No automatic
+retry or future GPU grant is admitted. The [handling audit](development/CORE19-FAILURES.md#model-handling-audit)
+records the confirmed client history/truncation behavior and the still-unqualified
+cold-versus-restored path. Neither is evidence that Q2 quantization causes failure.
+
 ## Thought-only EOS correction and Q2 diagnosis — October 9, 2026
 
 The shared C17 event layer no longer turns natural EOS inside plain reasoning
@@ -28,8 +56,8 @@ responses were not retained. Full Core-19 stays paused with zero graded tasks
 in the reasoning-enabled run. Both diagnostic windows finish collection,
 independent review, whole-group closure, five-FD release and four final notices;
 the latest strong closure is at 09:53:37 UTC. There is no active root GPU job or
-future grant. See the [failure analysis](development/CORE19-FAILURES.md) for the
-remaining matched-reference gate.
+future grant at that closure. The corrected-runtime first-task window is
+recorded above; see the [failure analysis](development/CORE19-FAILURES.md).
 
 ## Shared reasoning and output policy — October 9, 2026
 

@@ -10,7 +10,8 @@ stable release is declared. Detailed validation history is in
 - Plain text responses ending during reasoning now preserve their reasoning and
   usage instead of failing with `unclosed_model_reasoning`. Required tools and
   structured answers retain validation. Chat/Responses JSON/SSE and shared-core
-  CPU/sanitizer checks pass; GPU qualification of this correction remains pending.
+  CPU/sanitizer checks and selected original-Q2 HTTP controls pass; the first-task
+  Core-19 rerun is in progress.
 
 - Shared thinking/history with Chat/Responses reasoning JSON/SSE and stored
   replay. `--thinking off` retains the control; `--max-output-tokens` configures
