@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Peer-reported `.157` Q2 EOS Core-19 remaining closure — 2026-10-09
+
+The operator reports `halo-eos-core19-q2-remaining-20261009-r1` collected and
+hash-verified at SHA-256
+`96316c31fd8361654a967f6084860fdef9d5dc9b0529e492e7d5f22d25441179`.
+The run exited 1 with 0/18 receipts, reward1 0, zero exceptions and zero
+independent reviews. Reported strong-closure SHA-256 is
+`3d9409f1227d20e18d196c30cf6b368b2b31cc8f025c18a402bee506a7d94653`;
+release5FD SHA-256 is
+`74369bbf9790def6d675caec2b21f23e0f60c1ff4495d8ddde88961f7105a2ad`.
+The operator reports own PID/start identities and groups absent in two scans,
+own containers absent, empty KFD, ports 8000/19880 free, eight model stats
+unchanged and five original leases verified free and released. Root reports no
+own `.157` job, FD, lease, waiter, reservation or future grant. This is a peer
+report, not independent LIE qualification or a new `.157` admission. LIE did
+not use `.157`; a later window requires fresh coordination.
+
 ## Dedicated `.158` edited KV8 native equality window closed — 2026-10-09
 
 One `d3a15261` native 8K/2048 MLX AR model arm used the original lease
