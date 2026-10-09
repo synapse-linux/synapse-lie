@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX affine4 PLE embedding reuse — 2026-10-09
+
+Pinned `glue.py::_ple_embed` dequantizes each selected n-gram value once,
+rounds it to BF16, stores it and sums those same rounded values by group of
+32. The selected native `ple.cu::embed` previously recomputed each group's
+dequantization in a second loop solely for its sum. It now reuses the first
+loop's rounded values. The reduction preserves the prior native XOR order
+16, 8, 4, 2, 1 across the four physical word lanes and eight values per lane;
+masked groups still participate in the warp shuffles and publish nothing.
+One warp vote carries nonfinite sums from any valid group to the existing
+thread-0 fault word.
+The extra shared word copy, repeated scale/bias loads and second dequantization
+are removed from source. This narrows one concrete execution difference in
+the confirmed Vontra MLX path. Current CUDA compilation, exact original/native
+group-sum equality and any throughput effect remain unverified; the owner's
+grouped test campaign is still postponed.
+
 ## Confirmed TensorFold model reference — 2026-10-09
 
 The owner confirmed the recipe's default
