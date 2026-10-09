@@ -61,7 +61,7 @@ typedef struct { uint64_t input,projected,upstream_status,out,sums,status; } lie
 /* Gate BF16 attention with projected BF16[rows,13952] Q/gate channels;
  * out BF16[rows,6144], sums F32[rows,192] of consecutive 32 output values.
  * Reads only gate channels in projected. All spans aligned4/disjoint.
- * Same lifetime/completion contract; upstream is attention's scalar status. */
+ * Same lifetime/completion contract; upstream is a scalar fault guard. */
 lie_status lie_cuda_attn_gate_layout(const lie_cuda_attn_gate_args *,lie_cuda_attn_gate_sizes *,lie_error *);
 lie_status lie_cuda_attn_gate_validate(const lie_cuda_attn_gate_args *,lie_cuda_attn_gate_sizes *,lie_error *);
 lie_status lie_cuda_attn_gate_enqueue(const lie_cuda_attn_gate_args *,lie_error *);
