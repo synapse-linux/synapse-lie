@@ -1,0 +1,64 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-dpp-157-plan.v1",
+  "SPDX-License-Identifier": "MIT",
+  "run_id": "glm53-index-refine-dpp-157-20261010-r1",
+  "scope": "One synthetic 128K-boundary HIP component comparison on .157: original exact-index refinement OFF versus DPP ON; finite, fallback and exact-512-row floor cases. No original-weight inference or canonical PP/TG claim.",
+  "host": "192.168.5.157",
+  "source_worktree": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez",
+  "fixture_contract": "config/glm53-index-refine-dpp-fixture-r2.json",
+  "fixture_contract_sha256": "864038c4a72d0564aefcfb9179463d5a2757d86747527fbc43213f1c8c14b304",
+  "binaries": {
+    "OFF": {
+      "path": ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu",
+      "sha256": "6832601f8c616fad3feea470f60a2137cdb492cfa5bd87bc7c5ea19a45014b8e"
+    },
+    "ON": {
+      "path": ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu_dpp",
+      "sha256": "45f1770de372f0a7c541457a63627a690c71887face9ec34167aa5e86fcf2201"
+    }
+  },
+  "command_argv_suffix": [
+    "--refine-dpp-dump",
+    "FINITE.bin",
+    "FALLBACK.bin",
+    "FLOOR.bin"
+  ],
+  "command_timeout_seconds_each": 300,
+  "expected_dump_bytes": {
+    "FINITE.bin": 2228224,
+    "FALLBACK.bin": 131072,
+    "FLOOR.bin": 2228224
+  },
+  "numeric_gate": "Both binaries exit zero; within each binary its 1024/256 CTA outputs match; all three OFF/ON raw F32 dumps match byte-for-byte and have expected lengths. Report paired component medians separately from model performance.",
+  "coordination": {
+    "fresh_exact_nonuse_required_from": [
+      "Qwen3.8 Q2/main owner",
+      "isolated Qwen3.6 quantization owner",
+      "Strix Point shared-host owner"
+    ],
+    "current_boot_registry_release_and_predecessor_receipt_required": true,
+    "no_remote_stage_before_all_five_original_fds_acquired": true,
+    "five_original_lease_identity_and_nonblocking_lock_required": true,
+    "global_kfd_empty_required": true,
+    "owned_pid_start_and_group_retirement_two_scans_required": true,
+    "cpu_stop_celsius": 98,
+    "independent_review_required": true,
+    "strong_closure_and_three_final_notices_required": true,
+    "no_future_grant": true
+  },
+  "predecessor_owner_report": {
+    "window": "halo-original-core19-q2-full-20261009-r7",
+    "manifest_sha256": "4f0d9eec63bcb2267e6de4530f4570f3e4def9104519a9c995aa6fade9a20b8d",
+    "strong_closure_sha256": "a92f503de4795221e7d8b1eaac0bad8609ae28ac01c801fd0175d6a8a146257a",
+    "five_fd_release_sha256": "e0817c6bd8adabfda7242d26ebcdf11025e0094f1dad42d36f5093e37cc6a31c"
+  },
+  "forbidden_actions": [
+    "dependency installation",
+    "GPU tuning",
+    "service changes",
+    "model conversion",
+    "model payload read",
+    "foreign process termination",
+    "automatic future waiter"
+  ]
+}

@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM DPP comparison staged locally, waiting for exact peer handover — 2026-10-09 UTC
+
+Q2 r7 has released its `.157` window; the same-boot registry tail and release
+receipt hash were verified read-only at 22:05 UTC, with empty KFD. A new
+SHA-frozen one-shot GLM component plan and runner are prepared locally. The
+runner acquires all five original leases and records admission before remote
+binary stage, correcting the ordering flaw in the earlier Q8 placement window.
+An isolated mock window passed stage-after-admission, independent byte-review
+and release, without HIP execution. Strix Point replied with exact plan-specific
+NON USE; Q2/main and Qwen3.6 requests remain queued without replies. Therefore
+no new `.157` GLM stage or GPU run has started. `.155` still refuses SSH.
+[Plan, runner, scope and evidence](GLM53-INDEX-REFINE-DPP.md).
+
 ## GLM DPP floor fixture extended offline — 2026-10-09 UTC
 
 The 128K-shaped OFF/ON component fixture now adds 17 queries with exactly

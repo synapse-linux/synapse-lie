@@ -1,0 +1,66 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-dpp-window-local.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Local runner/source checks and read-only .157 handover; no GLM GPU run or remote stage",
+  "plan_sha256": "2c3ddcff94c1d9e384722a9e507e19e67cbd8af36015331132936b4f52ab3ff5",
+  "runner_sha256": "95bd4bd54456de304b42396da6f567661fd23101f0194bac6a89f6825233480c",
+  "fixture_sha256": "864038c4a72d0564aefcfb9179463d5a2757d86747527fbc43213f1c8c14b304",
+  "local_checks": [
+    {
+      "command": "python3 -m py_compile tools/glm53-index-refine-dpp-window.py",
+      "exit_code": 0
+    },
+    {
+      "command": "mock remote window with fake five lock inodes, fake KFD, real SHA-pinned fixture bytes and independent subprocess reviewer",
+      "exit_code": 0,
+      "result": "window_admit then window_release; review pass; payload read only after admission"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "actual generated independent reviewer on synthetic equal dumps",
+      "exit_code": 0,
+      "result": "three exact sizes and bytes accepted"
+    }
+  ],
+  "host_observation": {
+    "host": "192.168.5.157",
+    "observed_utc": "2026-10-09T22:05:53Z",
+    "ssh_exit_code": 0,
+    "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "registry_tail_event": "window_release",
+    "registry_tail_label": "halo-original-core19-q2-full-20261009-r7",
+    "release_receipt_expected_and_actual_sha256": "e0817c6bd8adabfda7242d26ebcdf11025e0094f1dad42d36f5093e37cc6a31c",
+    "kfd_clients": [],
+    "registry_sha256": "96df6b04f7f9ce28a47be29e1c43e8cd7a88743a40c0fd22c5c98deba378aedd"
+  },
+  "peer_requests": {
+    "q2_main": {
+      "queue_exit_code": 0,
+      "message_id": "01a122b4-b50a-7eb2-b083-88cbca85ad87",
+      "exact_nonuse_observed": false
+    },
+    "qwen36": {
+      "queue_exit_code": 0,
+      "message_id": "01a122b4-b216-7e02-8ac3-8c39456fdc86",
+      "exact_nonuse_observed": false
+    },
+    "strix_point": {
+      "queue_exit_code": 0,
+      "message_id": "01a122b4-b81f-7fc3-98b3-166f203f055e",
+      "exact_nonuse_observed": true,
+      "reply_message_id": "msg_0f592e27abe2f96a016ac96591d09c87d28f89a79e0af5f993"
+    }
+  },
+  "secondary_host": {
+    "host": "192.168.5.155",
+    "ssh_exit_code": 255,
+    "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused"
+  },
+  "gpu_admitted": false,
+  "remote_stage_started": false,
+  "own_job_fd_lease_waiter_reservation": false,
+  "next_gate": "Exact plan-specific Q2/main and Qwen3.6 NON USE replies, then fresh read-only current-boot preflight and nonblocking five-FD admission."
+}

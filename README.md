@@ -126,7 +126,9 @@ on the original model. Its per-layer read changes timing, so its PP/TG values
 must not be used as performance results; no long-context GPU run is claimed.
 An [optional DPP exact-refinement candidate](docs/GLM53-INDEX-REFINE-DPP.md)
 reduces compiled permutes and registers while preserving the lane-zero
-addition tree; device output equality and throughput remain unmeasured.
+addition tree; device output equality and throughput remain unmeasured. A
+frozen, locally checked `.157` component window can compare all three raw
+128K-boundary F32 dumps after fresh peer handover; no GPU run has started.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
 was tested on the original antirez GLM Q2 model with the same 16K physical

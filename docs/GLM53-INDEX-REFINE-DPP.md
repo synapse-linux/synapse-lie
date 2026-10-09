@@ -66,13 +66,26 @@ These are synthetic component inputs at the fixed 128K boundary, not
 substitutions for canonical physical model tokens.
 [Exact floor geometry, binary hashes and dump sizes](../config/glm53-index-refine-dpp-fixture-r2.json).
 This mode has **not run on a GPU**: `.155` still refuses SSH. After a fresh
-coordinated `.155` component admission, compare both output files for each
-case and the paired kernel times; a mismatch rejects the candidate. Only a
+coordinated component admission, compare all three OFF/ON output files and
+the paired kernel times; a mismatch rejects the candidate. Only a
 passing component should proceed to exact original-model selected IDs,
 whole output and canonical 128K PP/TG on `.157` under a separate admission.
-At 21:56 UTC the current `.157` registry still ended in the Q2 r7 admission
-and its supervisor had the admitted PID/start; GLM kept its exact NON USE.
-[Read-only observation](../evidence/glm53-q2-r7-live-observation-20261009.json).
+At 22:05 UTC the current `.157` registry ended in Q2 r7's release, whose
+receipt hash matches the owner report; KFD was empty. This is no standing
+admission. The [new frozen one-shot plan](../config/glm53-index-refine-dpp-157-r1-plan.json)
+hashes to `2c3ddcff94c1d9e384722a9e507e19e67cbd8af36015331132936b4f52ab3ff5`.
+The [window runner](../tools/glm53-index-refine-dpp-window.py) acquires the
+five original nonblocking leases and records admission before it reads or
+stages the two fixture binaries. It checks current-boot registry, predecessor
+receipt, KFD, CPU temperature, memory and model stat identity; collects all
+three dumps per arm and runs a separate Python reviewer that compares raw
+F32 bytes. It records command exit codes, two owned-process retirement scans,
+collection hashes and a release or abort event before releasing all FDs.
+The local mock window passed the stage-after-admission, review and release
+sequence without executing HIP. This is runner validation, not numerical
+evidence. Strix Point gave exact plan-specific NON USE; Q2/main and Qwen3.6
+requests are queued but unconfirmed, so no `.157` stage or GPU process has
+started. `.155` still refuses SSH. [Local receipt](../evidence/glm53-index-refine-dpp-window-local-r1/receipt.json).
 
 [Static comparison and source hashes](../config/glm53-index-refine-dpp-local-isa-compare.json),
 [ISA audit](../tools/glm53-audit-index-refine-isa.py),
