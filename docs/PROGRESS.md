@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt native numerical-body correspondence — 2026-10-09
+
+Static comparison against pinned TensorFold finds byte-identical device bodies
+for `qmmf_kernel`/`reduce_kernel` (11,981 bytes) and `prefill8_kernel`
+(10,902 bytes). Their ATen wrappers have been replaced by the LIE C17
+contracts and CUDA launch ownership; selected shape/argument dispatch is a
+separate correspondence item. BF16 and shared FP4 are independent CUDA
+translations, so this evidence does not qualify their arithmetic or imply
+whole-model parity. No model, GPU job or benchmark was run.
+
 ## ModelOpt FP4 split-for source parity correction — 2026-10-09
 
 Differentially comparing the compiled C17 `lie_cuda_nvfp4_shared_plan` against
