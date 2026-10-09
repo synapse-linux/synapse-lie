@@ -1,0 +1,57 @@
+{
+  "schema": "synapse-lie.glm53-local-source-screen.v1",
+  "date_utc": "2026-10-09",
+  "branch": "feature/glm53-flash-antirez",
+  "candidate": "Four original-Q8 KDA projections reuse one unchanged input preparation",
+  "patch": "experiments/glm53-kda-shared-q8-four.patch",
+  "patch_sha256": "252bcb6af4c233fb96d7147dd8c2602737d1d83c7e931fd8d4926da9319ccacf",
+  "candidate_check_results_observed": [
+    {
+      "check": "masked gfx1151 configure and focused graph/lifetime target build",
+      "exit_code": 0
+    },
+    {
+      "check": "initial focused Release CTest with stale mock projection order",
+      "exit_code": 8,
+      "failure": "Mock inventory expected the original order; candidate intentionally grouped projections"
+    },
+    {
+      "check": "corrected focused Release CTest",
+      "exit_code": 0,
+      "tests_passed": 2
+    },
+    {
+      "check": "host ASan/UBSan configure and focused target build",
+      "exit_code": 0
+    },
+    {
+      "check": "first host ASan/UBSan/LSan CTest under ptrace-restricted sandbox",
+      "exit_code": 8,
+      "failure": "LeakSanitizer could not run under local ptrace restriction"
+    },
+    {
+      "check": "focused host ASan/UBSan/LSan CTest with required local access and GPU masked",
+      "exit_code": 0,
+      "tests_passed": 2
+    },
+    {
+      "check": "git diff --check before saving patch",
+      "exit_code": 0
+    },
+    {
+      "check": "git apply --check -R and reverse application of candidate patch",
+      "exit_code": 0
+    }
+  ],
+  "raw_logs_available": false,
+  "raw_log_limitation": "The interactive local checks returned status/output but no persistent stdout/stderr files; this receipt records their observed exits and does not pretend to contain raw logs.",
+  "gpu_visible": false,
+  "model_opened": false,
+  "numerical_or_performance_result": false,
+  "decision": "Leave as unapplied patch; do not add a fourth arm to the frozen r2 grouped integration gate",
+  "frozen_r2_binary_sha256_after_restore": {
+    "lossless_imports": "a38202ac446cdf2e35154f3bacdb73caee58c2299d1614bb80c0c55d4a5decbd",
+    "all_imports": "ccacfcf58610cd2f39bd1ca0da32c9f806f887fc4d114ab2171f59e70de7319c",
+    "saved_index_control": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414"
+  }
+}

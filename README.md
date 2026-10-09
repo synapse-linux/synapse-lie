@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+A [four-projection KDA shared-Q8 source screen](docs/GLM53-KDA-SHARED-Q8-FOUR.md)
+is retained as an unapplied patch. The earlier original-model F_A/G_A trial
+saved only 0.049 s of quantization per 16K and did not improve complete
+prefill; extrapolating the larger group gives about 0.147 s, so it is not
+added to the final integration gate. No new GPU rate is claimed.
+
 The [GLM source-import final gate](config/glm53-source-import-final-gate-r2-plan.json)
 freezes two composed benchmark binaries and the saved index-WMMA comparator
 on the original 16K IDs. Both composed builds pass offline with GPU masked;

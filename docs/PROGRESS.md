@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM KDA shared-Q8 four-way screen rejected before GPU — 2026-10-09 UTC
+
+A local opt-in graph grouped V, F_A, G_A and beta around one unchanged Q8_0
+input preparation. Masked host build and focused Release/ASan/UBSan checks
+passed after correcting the mock call order and rerunning LeakSanitizer with
+the required local access. The earlier original-model two-way trial saved
+0.049 s for 272 eliminated preparations without a complete-prefill gain;
+the four-way 816-call saving projects to about 0.147 s, or 0.23% of the
+saved 16K GPU kernel sum. This is an extrapolation, not a new runtime result.
+The patch and failed/pass test exits remain local evidence; active source and
+all three frozen r2 gate binary hashes are restored and unchanged. No new
+GPU/model/integration test was run.
+[Source screen and decision](GLM53-KDA-SHARED-Q8-FOUR.md).
+
 ## GLM final gate current .157 preflight — 2026-10-09 UTC
 
 The operator reports `.157` free. A fresh read-only probe confirms same boot,
