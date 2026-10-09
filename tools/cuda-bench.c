@@ -200,7 +200,8 @@ static int options(int argc,char **argv,struct bench_options *out) {
        (o.kv_bits!=4 && o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
        (share_requested && o.original_gdn!=2) || ((o.draft || o.logprobs || o.grammar_enabled) && ((o.original_gdn!=2 && o.original_gdn!=3) || o.host_sampling)) ||
        (o.mtp_copy && (o.original_gdn!=2 || o.host_sampling)) || (serial_requested && o.original_gdn!=3) ||
-       (o.original_gdn==3 && (o.users!=1 || o.host_sampling || o.keep_prefill_logits || (o.grammar_enabled && o.logprobs))) ||
+       (o.grammar_enabled && o.logprobs) ||
+       (o.original_gdn==3 && (o.users!=1 || o.host_sampling || o.keep_prefill_logits)) ||
        (o.marker_openers_file && !*o.marker_openers_file) || (o.marker_assistant_file && !*o.marker_assistant_file) ||
        (o.original_artifacts_directory && (!*o.original_artifacts_directory || (o.original_gdn!=2 && o.original_gdn!=3) ||
         o.marker_openers_file || o.marker_assistant_file || o.grammar_tokenizer_info || (o.original_gdn==2 && !o.grammar_enabled && !o.logprobs))) ||

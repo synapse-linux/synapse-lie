@@ -70,6 +70,7 @@ lie_status lie_cuda_qwen_requests_grammar_bind(lie_cuda_qwen_collective *p,uint3
     if(request.phase!=LIE_CACHE_SLOT_RESERVED &&
        !(request.phase==LIE_CACHE_SLOT_FILLING && p->positions[slot]==p->cached[slot]))
         return fail(e,LIE_INVALID,"Original grammar binding requires an admitted unused request");
+    if(p->probabilities[slot])return fail(e,LIE_INVALID,"Original structured output cannot be combined with logprobs");
     if(p->grammars[slot] || p->grammar_masks[slot])return fail(e,LIE_INVALID,"Original grammar binding requires explicit unbind before replacement");
     lie_grammar_status gs;lie_stream_status ss;TRY(lie_grammar_snapshot(g,&gs,e));TRY(lie_stream_snapshot(stream,&ss,e));
     if(gs.failed || gs.vocabulary!=p->c->vocab || gs.maximum_rows<p->options.depth+1 || gs.windows || gs.advanced_tokens ||

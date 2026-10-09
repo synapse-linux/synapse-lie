@@ -33,6 +33,7 @@ lie_status lie_cuda_qwen_requests_probabilities_bind(lie_cuda_qwen_collective *p
        !(state.phase==LIE_CACHE_SLOT_FILLING && p->positions[slot]==p->cached[slot]))
         return fail(e,LIE_INVALID,"Original probability binding requires an unused physical slot");
     if(!collector){if(bundle)return fail(e,LIE_INVALID,"Unbound probabilities cannot retain a kernel bundle");return lie_qcol_logprob_unbind(p,slot,e);}
+    if(p->grammars[slot])return fail(e,LIE_INVALID,"Original logprobs cannot be combined with structured output");
     if(!bundle || bundle->columns!=p->c->vocab)return fail(e,LIE_INVALID,"Original probability bundle differs from model vocabulary");
     lie_probabilities_status s;uint32_t V;TRY(lie_probabilities_snapshot(collector,&s,e));TRY(lie_probabilities_vocabulary(collector,&V,e));
     if(V!=p->c->vocab)return fail(e,LIE_INVALID,"Original probability collector differs from model vocabulary");

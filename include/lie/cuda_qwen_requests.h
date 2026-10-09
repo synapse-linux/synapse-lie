@@ -39,6 +39,8 @@ lie_status lie_cuda_qwen_requests_copy_configure(lie_cuda_qwen_collective *,uint
  * count against the collective's SAME finite budgets. No HTTP/bench policy,
  * hidden event/worker or runtime Python. Bind before Stream admission/prefill;
  * reset/forget unbind completed slots before another collector is attached.
+ * As in the original generate preflight, logprobs and a structured grammar
+ * cannot be bound to the same physical request.
  * A bound concrete collector cannot coexist with legacy request.capture.
  * No collector means no capture owner/module/device allocation by default. */
 lie_status lie_cuda_qwen_requests_probabilities_bind(lie_cuda_qwen_collective *,uint32_t slot,lie_probabilities *,
@@ -54,7 +56,8 @@ lie_status lie_cuda_qwen_requests_logprob_resources(lie_cuda_qwen_collective *,l
  * unbinds (stream must be null). No binding means no mask allocation/operation.
  * Core owns the bounded CUDA storage on its existing queue/completion. The
  * external matcher/compiler storage is reported separately, never as exact fit.
- * Bind after Stream creation and before prefill; no live replacement. */
+ * Bind after Stream creation and before prefill; no live replacement. A slot
+ * with a probability collector is refused by the original generate policy. */
 lie_status lie_cuda_qwen_requests_grammar_bind(lie_cuda_qwen_collective *,uint32_t slot,lie_stream *,lie_grammar *,lie_error *);
 /* Configure this model's exact serialized original TokenizerInfo once, before
  * its first structured reply. Copies the counted artifact within the same

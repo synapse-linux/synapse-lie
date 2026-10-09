@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original decode request completion in the shared core
 
+Current source also binds the concrete grammar and raw-logprob owners in the
+collective request controller and uses it from `cuda-bench-original.h` for
+selected text requests. Both binder orders and the collective benchmark now
+refuse a structured grammar together with logprobs, matching pinned
+`FlashNextEngine.generate`. This source correction is unbuilt/unrun; the
+historical qualification and unfinished-work section below retain their
+recorded checkpoint scope. [Active roadmap](ALGORITHM-PARITY.md).
+
 `lie/cuda_qwen_requests.h` now connects original completed main sampling to
 request bookkeeping, chosen-logit capture, partial State acceptance, grammar
 advance, chained MTP and emission in shared C17 source. The controller uses the

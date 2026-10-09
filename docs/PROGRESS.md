@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX text reply source-order review — 2026-10-10
+
+The [active 1:1 roadmap](ALGORITHM-PARITY.md) now checks the selected grammar,
+raw-logprob and token-publication caller order at source level. Pinned
+`multi._joined` and `multi.round` were compared with the concrete C17 request,
+grammar, sampling and Stream owners called by `cuda-bench-original.h`. The
+first-token and decode mask/capture/advance/emit boundaries agree; capture
+copies its HOST token/position/row metadata at admission and keeps the GPU
+logits loan through completion. The C17 grammar/probability binders and
+collective benchmark preflight now reject their simultaneous use, as pinned
+`FlashNextEngine.generate` does. Current-build masked values, captured scores,
+mixed-request error retirement and performance remain open. No build, CTest,
+GPU run or benchmark occurred.
+
 ## Patched MLX ordinary QMM 16/32-slice source path — 2026-10-10
 
 The [active 1:1 roadmap](ALGORITHM-PARITY.md) now checks the original family

@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **23 checked, 21 open**. Two checks expose previously
+Current checklist: **24 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,11 +12,12 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update: the ordinary QMM 16/32-slice fallback now follows the
-pinned family shape policy and original buffered ordered reduction **at source
-level**. Its CUDA code and C buffer contract are not yet built or numerically
-qualified. The preceding selected packing/dispatch source check is recorded
-in `3f716757`.
+Latest checkbox update: selected grammar masking, accepted-row logprob capture
+and token publication now have a direct **source-level** caller-order review.
+The core and collective benchmark also refuse simultaneous structured grammar
+and logprobs, as pinned `FlashNextEngine.generate` does.
+Current-build masked values, captures and concurrent request retirement stay
+open. The preceding ordinary QMM 16/32-slice source change is `4f686207`.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -250,12 +251,29 @@ and the text frontend on their separate tracks.
   binds the shared `cuda_sampling_streams.c` producer to the request controller;
   `cuda-bench-original.h` selects that path by default. Exact current-build
   CUDA token values and whole-request outcomes remain in the open item above.
-- [ ] Match grammar masking, logprob capture and final token/logit publication
-  for the selected text request path.
+- [x] Match selected text grammar, logprob and token-publication order at source
+  level. Pinned `multi._joined` masks the first head row, samples, captures its
+  raw target probability, advances the constraint, then calls `Stream.take`
+  before drafting. Pinned `multi.round` builds per-stream grammar windows,
+  masks the decode logits before `sample_streams`, captures only accepted
+  path rows before State commit, advances after commit, drafts all eligible
+  streams and then emits. Native `cuda_qwen_grammar.c`,
+  `cuda_qwen_collective_sample.c`, `cuda_qwen_requests.c` and `stream.c` retain
+  that order; `cuda-bench-original.h` calls the concrete controller. The C17
+  logprob owner copies token/position/row metadata synchronously at capture
+  admission and retains logits through its completion frontier. Both core
+  binding orders and the benchmark preflight reject simultaneous grammar and
+  logprobs, matching pinned `FlashNextEngine.generate`. This mark is
+  caller/owner source correspondence, not a current-build GPU value or
+  concurrent-lifetime qualification.
+- [ ] Qualify current-build grammar-masked tokens, accepted raw logprobs and
+  final emitted rows/termination across prompt join, mixed decode and
+  concurrent failure/retirement. The source-order review above cannot prove
+  numerical values or all asynchronous owner lifetimes.
 - [x] Retain a sampled terminal EOS in the simplified collective comparison
   client's output before retiring its stream, as patched `Stream.take` does
-  (`f686b78e`). Grammar, logprobs and the production request controller remain
-  in the open item above.
+  (`f686b78e`). Current-build grammar, logprob and production-request
+  qualification remains in the open item above.
 - [x] Match the five-stream C1 graph/eager dispatch at source level. The
   patched `MultiDecoder._slot` sets `graphs=None`; its `round` calls eager
   `compute`/`compute_mixed`. The native collective selects those forwards
