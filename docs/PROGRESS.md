@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt serial context reserve — 2026-10-09
+
+The serial request owner now matches the original prompt/reply limit before
+starting prefill: it reserves `depth+1` positions and caps emitted tokens to
+the remaining room. Serial ABI is 2. Local strict C17 syntax passed; this is
+source conversion, not a CUDA/model capacity qualification.
+
 ## ModelOpt automatic startup warm — 2026-10-09
 
 The ModelOpt C17 model owner now withholds `ready=1` until the original

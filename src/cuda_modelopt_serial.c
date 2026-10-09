@@ -15,7 +15,7 @@ struct lie_cuda_modelopt_serial {
     lie_cuda_modelopt_prefill *prefill;
     lie_cuda_modelopt_decode *decode;
     lie_cuda_modelopt_serial_phase phase;
-    uint32_t max_tokens,emitted,stop_eos,decode_active,failed;
+    uint32_t capacity,depth,max_tokens,emitted,stop_eos,decode_active,failed;
     int32_t pending;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *message) {
@@ -58,13 +58,17 @@ lie_status lie_cuda_modelopt_serial_create(lie_cuda_modelopt_resources *resource
     lie_status s=lie_cuda_modelopt_resources_borrow(resources,&view,&ticket,e);
     if(s!=LIE_OK)return s;
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(view.catalogue);
+    uint32_t capacity=view.layout?view.layout->options.capacity:0;
+    uint32_t depth=view.layout?view.layout->options.depth:0;
     s=lie_cuda_modelopt_resources_retire(resources,ticket,e);
     if(s!=LIE_OK)return s;
-    if(!cfg || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT || !cfg->vocab)
+    if(!cfg || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT ||
+       !cfg->vocab || !capacity || depth>=capacity)
         return fail(e,LIE_INVALID,"ModelOpt serial request lacks a text model");
     lie_cuda_modelopt_serial *r=calloc(1,sizeof(*r));
     if(!r)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt serial request owner");
     r->owner=pthread_self();r->device=device;r->cfg=cfg;
+    r->capacity=capacity;r->depth=depth;
     r->prefill=prefill;r->decode=decode;r->phase=LIE_MODELOPT_SERIAL_IDLE;
     *out=r;return LIE_OK;
 }
@@ -76,9 +80,15 @@ lie_status lie_cuda_modelopt_serial_begin(lie_cuda_modelopt_serial *r,
        a->struct_bytes!=sizeof(*a) || !a->max_tokens || a->stop_eos>1 ||
        !a->prompt || !a->prompt_count)
         return fail(e,LIE_INVALID,"Invalid ModelOpt serial request");
+    uint32_t reserved=r->depth+1;
+    if(r->capacity<=reserved ||
+       a->prompt_count>=r->capacity-reserved)
+        return fail(e,LIE_INVALID,"ModelOpt prompt leaves no reply context room");
+    uint32_t room=r->capacity-reserved-a->prompt_count;
     s=lie_cuda_modelopt_prefill_begin(r->prefill,a->prompt,a->prompt_count,e);
     if(s!=LIE_OK)return s;
-    r->max_tokens=a->max_tokens;r->emitted=0;r->stop_eos=a->stop_eos;
+    r->max_tokens=a->max_tokens<room?a->max_tokens:room;
+    r->emitted=0;r->stop_eos=a->stop_eos;
     r->phase=LIE_MODELOPT_SERIAL_PREFILL;return LIE_OK;
 }
 lie_status lie_cuda_modelopt_serial_advance(lie_cuda_modelopt_serial *r,

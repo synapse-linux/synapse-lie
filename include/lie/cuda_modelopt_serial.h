@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_SERIAL_ABI 1u
+#define LIE_CUDA_MODELOPT_SERIAL_ABI 2u
 typedef struct lie_cuda_modelopt_serial lie_cuda_modelopt_serial;
 typedef enum {
     LIE_MODELOPT_SERIAL_IDLE,LIE_MODELOPT_SERIAL_PREFILL,
@@ -26,7 +26,9 @@ typedef struct {
  * benchmarks. It borrows the two model-owned consumers and copies each sampled
  * token before their result loans retire. Each token waits for take() before
  * the next CUDA window, so client demand drives inference work. Callback,
- * grammar/probabilities, MTP and kept-prefix policies are separate layers. */
+ * The requested reply is capped by the original capacity-depth-1 prompt
+ * reserve before prefill starts. Grammar/probabilities, MTP and kept-prefix
+ * policies are separate layers. */
 lie_status lie_cuda_modelopt_serial_create(lie_cuda_modelopt_resources *,
     lie_cuda_modelopt_prefill *,lie_cuda_modelopt_decode *,
     lie_cuda_modelopt_serial **,lie_error *);

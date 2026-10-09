@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt serial context limit — source conversion, 2026-10-09
+
+The text serial request now applies the pinned `FlashNextEngine._limit` room
+formula before prefill: `capacity - prompt_tokens - depth - 1`. A prompt with
+no reply room is rejected, and a larger requested reply is capped to that
+room. The limit uses the resource owner's capacity and configured depth, so
+the reactive decode never starts a window beyond the admitted State.
+
 ## ModelOpt decode graph warm — source conversion, 2026-10-09
 
 The C17 startup warm now follows pinned `Graphs.warm`: for each recurrent
