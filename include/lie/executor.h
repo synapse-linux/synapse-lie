@@ -11,7 +11,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_EXECUTOR_ABI 4u
+#define LIE_EXECUTOR_ABI 5u
 typedef struct lie_model lie_model;
 typedef struct lie_sequence lie_sequence;
 typedef enum {
@@ -71,7 +71,18 @@ typedef struct {
   lie_thinking_mode mode;
   lie_reasoning_effort effort;
   uint32_t discard_history; /* Zero preserves assistant reasoning. */
+  uint32_t budget_tokens; /* Includes closing tokens; zero disables the cap. */
+  uint32_t budget_set; /* Request override; zero inherits the core policy. */
 } lie_reasoning_options;
+/* Model-declared close sequence, never guessed by the scheduler. Read-only on
+ * the device owner; unsupported models must refuse. No numerical forward. */
+#define LIE_REASONING_CLOSE_MAX 32u
+lie_status lie_model_reasoning_close_tokens(lie_model *, int32_t *, size_t,
+                                             size_t *, lie_error *);
+/* Override the next accepted token on the existing decode path. The next call
+ * must have a one-token budget. Grammar, history and numerical state advance
+ * normally; output/usage are published only after completed inference. */
+lie_status lie_sequence_force_next_token(lie_sequence *, int32_t, lie_error *);
 typedef struct {
     const char *tool_call_id, *name;
     const lie_tool_call *calls;

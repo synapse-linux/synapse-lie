@@ -124,6 +124,8 @@ struct server {
   unsigned max_active;
   bool steering_enabled;
   lie_meter rejected_capacity, rejected_invalid, tool_errors, reasoning_tokens;
+  lie_meter reasoning_diagnostics[4];
+  uint64_t reasoning_diagnostics_seen[4];
   lie_meter phase_tokens[2], phase_duration[2], phase_mean[2], phase_chunk[2];
   lie_throughput_info throughput_seen;
   uint64_t debug_calls[2], debug_last_ns, settled_seen;
@@ -618,7 +620,7 @@ static json_object *stored_options(lie_chat_request *request, bool responses) {
                         "service_tier",
                         "reasoning",
                         "chat_template_kwargs",
-                        "reasoning_effort"};
+                        "reasoning_effort", "reasoning_budget"};
   for (size_t i = 0; i < sizeof(keys) / sizeof(*keys); ++i) {
     if (!responses && strcmp(keys[i], "metadata") && strcmp(keys[i], "user") &&
         strcmp(keys[i], "service_tier"))
@@ -2022,6 +2024,10 @@ static char *llm_json(server *s) {
         json_object_object_add(scheduler,"cancelled",json_object_new_uint64(info.cancelled_requests));
         json_object_object_add(scheduler,"failed",json_object_new_uint64(info.failed_requests));
         json_object_object_add(scheduler,"output_validation_errors",json_object_new_uint64(info.output_validation_errors));
+#define REASONING_FIELD(name) json_object_object_add(scheduler,#name,json_object_new_uint64(info.name))
+        REASONING_FIELD(reasoning_only_stops); REASONING_FIELD(length_in_reasoning);
+        REASONING_FIELD(length_in_answer); REASONING_FIELD(forced_reasoning_tokens);
+#undef REASONING_FIELD
     }
     json_object_object_add(j,"scheduler",scheduler);
     if(!s->worker)json_object_object_add(j,"cache",NULL);
@@ -2580,6 +2586,20 @@ static void tick(uv_timer_t *timer) {
           (double)(info.generated_reasoning_tokens - s->reasoning_seen));
       s->reasoning_seen = info.generated_reasoning_tokens;
     }
+    const uint64_t values[] = {info.reasoning_only_stops, info.length_in_reasoning,
+                               info.length_in_answer, info.forced_reasoning_tokens};
+    bool changed = false;
+    for (unsigned i = 0; i < 4; ++i) if (values[i] > s->reasoning_diagnostics_seen[i]) {
+      (void)lie_counter_add(s->metrics, s->reasoning_diagnostics[i],
+                           (double)(values[i] - s->reasoning_diagnostics_seen[i]));
+      s->reasoning_diagnostics_seen[i] = values[i]; changed = true;
+    }
+    if (changed && s->debug_timings) {
+      printf("LIE reasoning: thought-only stops %llu | length in reasoning %llu | length in answer %llu | forced close tokens %llu | totals since core creation\n",
+        (unsigned long long)values[0], (unsigned long long)values[1],
+        (unsigned long long)values[2], (unsigned long long)values[3]);
+      fflush(stdout);
+    }
   }
   for (connection *c = s->connections; c; c = c->next)
     if (now_ns - c->started >= ((c->job || c->await_cancel || c->replay)
@@ -2687,6 +2707,15 @@ static bool init_metrics(server *s) {
         0};
     if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->reasoning_tokens))
       return false;
+    const char *diagnostic_names[] = {"llm.responses.reasoning_only", "llm.responses.length_reasoning",
+        "llm.responses.length_answer", "llm.tokens.reasoning_forced"};
+    const char *diagnostic_help[] = {"Natural stops with reasoning but no answer bytes",
+        "Output limits reached during reasoning", "Output limits reached during answer",
+        "Confirmed forced reasoning-close tokens, included in generated tokens"};
+    for (unsigned i = 0; i < 4; ++i) {
+      spec = (lie_metric_spec){diagnostic_names[i], diagnostic_help[i], NULL, LIE_COUNTER, NULL, 0};
+      if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->reasoning_diagnostics[i])) return false;
+    }
     for(unsigned n=0;n<2;++n){
         const char *phase=n?"decode":"prefill";
         const char *suffix[]={"tokens","duration","throughput","throughput.instant"};
@@ -2767,7 +2796,7 @@ int main(int argc, char **argv) {
           "N] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
           "128..1048576] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
-          "[--max-output-tokens N] [--thinking on|off] [--request-timeout-ms "
+          "[--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms "
           "N] [--debug-timings] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
           "[--kv-cache-ram-mb 4096] "
@@ -2823,6 +2852,12 @@ int main(int argc, char **argv) {
       if (value < 1)
         return 2;
       generation_policy.max_output_tokens = (uint32_t)value;
+    } else if (!strcmp(key, "--reasoning-budget")) {
+      const char *value = argv[++i];
+      int budget = !strcmp(value, "0") ? 0 : number(value, LIE_CORE_MAX_OUTPUT);
+      if (budget < 0) return 2;
+      generation_policy.reasoning.budget_tokens = (uint32_t)budget;
+      generation_policy.reasoning.budget_set = 1;
     } else if (!strcmp(key, "--thinking")) {
       const char *value = argv[++i];
       if (!strcmp(value, "on"))

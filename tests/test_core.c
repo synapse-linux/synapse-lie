@@ -187,7 +187,7 @@ int main(void) {
                             &tool,
                             1,
                             0,
-                            {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+                            {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
     r.max_tokens = 3;
     r.eos_policy=LIE_EOS_IGNORE;assert(lie_core_submit(c,&r,&j)==3&&!j);
     r.eos_policy=LIE_EOS_STOP;

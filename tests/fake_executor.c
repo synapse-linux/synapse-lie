@@ -8,6 +8,7 @@
 #include "lie/steering_state.h"
 #include "fake_executor.h"
 #include <assert.h>
+#include <math.h>
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdbool.h>
@@ -30,6 +31,8 @@ struct lie_sequence {
   atomic_bool cancelled;
   lie_eos_policy eos_policy;
   const char *constrained_output;
+  bool forced;
+  int32_t forced_token;
   float bias[2048];
 };
 static pthread_mutex_t gate=PTHREAD_MUTEX_INITIALIZER;
@@ -246,6 +249,18 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
     if (s->mode==DECODE_REFUSAL) return error(e,LIE_INVALID,"synthetic_decode_refusal");
     if (s->mode==2) { s->model->failed=true; return error(e,LIE_BACKEND_FAILED,"synthetic_mutating_failure"); }
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
+    if (s->forced) {
+      s->forced = false;
+      s->prompt[s->position++] = s->forced_token;
+      *out = (lie_decode_result){s->forced_token, 1, 0, s->position};
+      /* Synthetic model continuation after a real accepted close marker. */
+      if (s->forced_token == 128 + '>') {
+        s->constrained_output = s->constrained_output && strstr(s->constrained_output, "{\"ok\":true}")
+            ? "{\"ok\":true}" : "Budget answer.";
+        s->step = 0;
+      }
+      return LIE_OK;
+    }
     if (s->constrained_output) {
       const char *text = s->constrained_output;
       bool done = s->step == strlen(text);
@@ -372,6 +387,19 @@ lie_status lie_sequence_constrain(lie_sequence *s,
   }
   return LIE_OK;
 }
+lie_status lie_model_reasoning_close_tokens(lie_model *m, int32_t *p,
+    size_t capacity, size_t *required, lie_error *e) {
+  owner(m); *required = 8;
+  if (capacity < 8) return error(e, LIE_BUFFER_SMALL, "fixture close capacity");
+  for (size_t i = 0; i < 8; ++i) p[i] = 128 + "</think>"[i];
+  return LIE_OK;
+}
+lie_status lie_sequence_force_next_token(lie_sequence *s, int32_t token, lie_error *e) {
+  owner(s->model);
+  if (!s->position || s->forced || token < 128 || token >= 384)
+    return error(e, LIE_INVALID, "invalid fixture forced token");
+  s->forced = true; s->forced_token = token; return LIE_OK;
+}
 lie_status lie_sequence_sampling_logits(lie_sequence *s, float *row,
                                         size_t capacity, size_t *required,
                                         lie_error *e) {
@@ -380,6 +408,10 @@ lie_status lie_sequence_sampling_logits(lie_sequence *s, float *row,
   *required = 2048;
   if (capacity < 2048)
     return LIE_BUFFER_SMALL;
+  if (s->forced) {
+    for (size_t i = 0; i < 2048; ++i) row[i] = -INFINITY;
+    row[s->forced_token] = 0; return LIE_OK;
+  }
   for (size_t i = 0; i < 2048; ++i)
     row[i] = -10 + s->bias[i];
   row[s->step % 8] = 2 + s->bias[s->step % 8];

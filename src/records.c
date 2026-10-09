@@ -468,7 +468,7 @@ bool lie_record_history(lie_record *r, lie_core_request *out, void **storage) {
                           NULL,
                           0,
                           0,
-                          {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+                          {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
   request.images = image_count ? images : NULL;
   request.image_count = image_count;
   if (ok)

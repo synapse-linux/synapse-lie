@@ -27,6 +27,53 @@ unmodified. See the [queued corrections](../BACKEND.md#collateral-fixes-queued--
 
 ## Recovery analysis and proposed corrections — October 9
 
+### Where the successful first task spent its time
+
+The [retained timing reconciliation](validation/q2-first-task-timing-2026-10-09.json)
+compares **66m20s** for the corrected LIE Q2 trial with **17m24s** for the
+historical Gufo first-task pass (3.81 times longer). Most elapsed time is extra
+generation, not prefill:
+
+| Exclusive part of the LIE trial | Time | Evidence |
+| --- | ---: | --- |
+| Decode of four thought-only final responses | 32m47s | 42,755 accepted tokens; ATIF steps 3, 4, 8, 9 |
+| Decode of one truncated response | 12m34s | 16,384 accepted tokens omitted from harness usage and request durations |
+| Decode of the other responses | 13m58s | 18,197 accepted tokens |
+| Actual prefill execution | 21s | 9,504 tokens; reused tokens excluded |
+| Agent time outside those executor calls | 4m18s | Terminal/client/cache/transport/other gaps; not separately instrumented |
+| Setup, verification and other time outside the agent | 2m22s | Trial and agent timestamps |
+
+The four empty responses and the truncated response consume **45m22s of
+decode**, 76.5% of generated tokens. Their ordinary decode rates remain near
+21.7 t/s; the available evidence does not show a throughput collapse during
+these long turns. Task-wide prefill averages 455.7 executed t/s and decode
+21.73 t/s. These use the canonical executor ledger, subtracting the initial
+probe; final stdout durations are rounded to milliseconds.
+
+The recorded command requests include **175.6 seconds of minimum waits**,
+including 30-second waits for attempts that report a missing `pytest` module
+or a wrong `/tests/filter.py` path. Terminus passes these durations as
+`min_timeout_sec` even with `block=False`; ATIF timestamps are recorded after
+command execution. These are requested waits, not separately measured command
+runtimes. They explain much of the smaller non-inference remainder, but cannot
+explain the 45-minute generation cost. Do not change task files or the grader
+to hide these agent mistakes. The final independent verifier passes.
+
+The client lists only 47m07s of HTTP requests: the omitted length call contains
+another 12m34s of executor decode alone. Treating the difference as idle server
+time would therefore be wrong. The accounting repair must retain failed-attempt
+duration as well as usage and both output channels.
+
+The Gufo reference reports 16,415 completion tokens over 11 saved agent turns,
+versus LIE's physical 77,336 over 17 received responses (16 saved). However,
+Gufo used **UD-Q4, ROCm 10 and MTP7**, while this LIE run used **Q2, ROCm 7.2.4
+and AR**. Gufo's effective sampling overrides and a matched executor PP/TG
+ledger are not retained. This comparison identifies wasted work; it cannot
+quantify an engine speed gap or establish a quantization cause. Removing that
+work arithmetically is not a prediction for a corrected run: generation policy
+and recovery change the subsequent trajectory. Matched cold/restore numerical
+controls and effective sampler/stop/grammar parity remain open.
+
 The [offline recovery audit](validation/q2-recovery-analysis-2026-10-09.json)
 executes retained client method bodies with synthetic transport and the retained
 parser against the four failed saved answers. It starts no model, terminal
@@ -81,6 +128,43 @@ all contain a plain string.
 The matched physical-input cold/restore check remains open. These client-side
 findings explain lost evidence and repeated work; they do not prove that the
 current Q2 numerical execution is correct or identify why it emits long thoughts.
+
+### Implemented locally after this audit
+
+The shared core now has an explicit, default-disabled reasoning token budget,
+with model-declared closing IDs processed through actual inference, AR/MTP burst
+boundaries and normal reactive credits. Chat/Responses expose the same policy.
+Core/API/Prometheus/human debug share thought-only STOP, length-phase and forced
+token counters. See the [ABI contract](../reference/ABI.md#reasoning-budget-and-generation-policy-abi-2).
+CPU tests cover forced-ID/logprob accounting, disabled/default override behavior,
+structured output, cancellation, a stalled C2 consumer and restored prefixes.
+Original-weight quality and performance with forced closure remain pending.
+
+The [optional Harbor patch](../../compat/harbor-recovery/README.md) implements
+attempt accounting, bounded recovery, thought-only classification, typed
+Responses reasoning and explicit schema forwarding. Twelve synthetic patched-
+method controls pass. It is not installed on `.157`, and full LiteLLM/Harbor
+integration is unqualified. The historical run and benchmark profile are intact.
+
+For the throughput concern, the October 8 [current-provider receipt](validation/develop-q2-halo-functional-2026-10-08.json)
+contains Q2 walk-auto **21.460–21.787 t/s**, replay **21.925–21.944 t/s** and
+sampler-OFF control **21.898–21.927 t/s**. The Core-19 Q2 value **21.727 t/s**
+falls in this observed range. The 26–26.65 t/s headline measurements use UD-Q4
+and different profiles. These Q2 controls have only one sample per frontier;
+they do not establish an additional HTTP slowdown or exclude provider and
+clock differences. Why this Q2 configuration occupies the slower band remains
+unresolved without a matched component/clock comparison.
+
+The timing boundaries also differ. The core/server ledger sums completed
+`lie_inference_run` calls; its C1 per-job and aggregate decode durations agree.
+The direct corpus walk times its decode loop, including flow/dispatch and token
+validation between calls. Both exclude prefill, but only the latter includes
+that outer control work. Therefore the lower server number cannot be explained
+by assuming that it includes more loop overhead. A matched comparison must use
+the same Q2 weights, prompts, generated-token budget, sampler, context/cache
+profile and observed clocks, and distinguish executor time from the intervals
+between calls. Reactive scheduling alone proves neither asynchronous device
+completion nor a single-stream speedup.
 
 ## Reasoning-enabled Q2: interrupted first task
 

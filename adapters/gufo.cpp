@@ -86,6 +86,7 @@ struct lie_sequence {
     std::atomic<bool> cancelled{false};
     bool stopped{false}, sampling_started{false};
     bool stop_at_eos{true};
+    int32_t forced_token{-1};
     uint32_t prefill_chunk{}; /* Zero retains the immutable model reservation. */
     std::array<unsigned char,32> prefill_scope{};
     lie_steering_policy *steering{};
@@ -462,7 +463,7 @@ extern "C" lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message
       nullptr,
       0,
       0,
-      {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+      {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
   return lie_model_chat_tokens_ex(m, &input, out, capacity, required, e);
 }
 extern "C" lie_status lie_model_token_is_stop(lie_model *m, int32_t token,
@@ -726,6 +727,14 @@ extern "C" lie_status lie_sequence_sampling_logits(lie_sequence *s, float *out,
       s->sampler.ResetHistory(history);
       s->sampling_started = true;
     }
+    if (s->forced_token >= 0) {
+      *required = s->runtime->model->VocabSize();
+      if (*required > capacity)
+        return error(e, LIE_BUFFER_SMALL, "reporting destination too small");
+      std::fill_n(out, *required, -std::numeric_limits<float>::infinity());
+      out[s->forced_token] = 0;
+      return LIE_OK;
+    }
     const auto row = s->sampler.ReportingLogits(s->session->Logits());
     *required = row.size();
     if (row.size() > capacity)
@@ -738,6 +747,52 @@ extern "C" lie_status lie_sequence_sampling_logits(lie_sequence *s, float *out,
   return error(e, LIE_UNSUPPORTED,
                "logprobs require verified sampling variant");
 #endif
+}
+extern "C" lie_status lie_model_reasoning_close_tokens(lie_model *m,
+    int32_t *out, size_t capacity, size_t *required, lie_error *e) {
+  if (!m || !required || (!out && capacity))
+    return error(e, LIE_INVALID, "invalid reasoning close destination");
+  return guarded(m->runtime, e, [&] {
+    auto tokens = m->runtime->model->Tokenize("</think>");
+    std::string text;
+    for (auto token : tokens) {
+      if (m->runtime->model->IsStopToken(token))
+        return error(e, LIE_UNSUPPORTED, "reasoning close is a stop token");
+      text += m->runtime->model->TokenText(token);
+    }
+    if (text != "</think>" || tokens.empty() || tokens.size() > LIE_REASONING_CLOSE_MAX)
+      return error(e, LIE_UNSUPPORTED, "model has no supported reasoning close sequence");
+    *required = tokens.size();
+    if (capacity < tokens.size()) return error(e, LIE_BUFFER_SMALL, "reasoning close destination too small");
+    std::copy(tokens.begin(), tokens.end(), out);
+    return LIE_OK;
+  });
+}
+extern "C" lie_status lie_sequence_force_next_token(lie_sequence *s,
+    int32_t token, lie_error *e) {
+  if (!s || token < 0) return error(e, LIE_INVALID, "invalid forced token");
+  return guarded(s->runtime, e, [&] {
+    if (static_cast<uint32_t>(token) >= s->runtime->model->VocabSize() ||
+        s->runtime->model->IsStopToken(token) || s->forced_token >= 0 ||
+        s->stopped || !s->session->IsValid() || !s->session->Position() ||
+        s->session->Position() >= s->session->ContextSize())
+      return error(e, LIE_INVALID, "forced token frontier unavailable");
+    // Cancellation is consumed by decode; queueing this owner-only control
+    // performs no numerical work and must not poison a cancelled row's peers.
+    if (!s->sampling_started) {
+      const auto ids = s->session->Tokens();
+      std::vector<gufo::sampling::TokenId> history(ids.begin(), ids.end());
+      s->sampler.ResetHistory(history);
+      s->sampling_started = true;
+    }
+    // Replace a speculative residual draw, preserving RNG and committed history.
+    // Sample checks the active grammar; DecodeStep performs the real forward.
+    auto draw = s->sampler.SaveDrawState();
+    draw.pending = static_cast<gufo::sampling::TokenId>(token);
+    s->sampler.RestoreDrawState(draw);
+    s->forced_token = token;
+    return LIE_OK;
+  });
 }
 extern "C" lie_status lie_sequence_close(lie_sequence **s, lie_error *e) {
     if (!s || !*s) return error(e, LIE_INVALID, "invalid sequence handle");
@@ -846,6 +901,7 @@ extern "C" lie_status lie_sequence_decode(lie_sequence *s, lie_decode_result *ou
         if (s->cancelled.load()) return error(e, LIE_CANCELLED, "cancelled after completed decode; output suppressed");
         if (result.tokens.size() > 1) return failed(s->runtime, e, "unexpected AR result");
         s->stopped = result.stop;
+        s->forced_token = -1;
         *out = {result.tokens.empty() ? -1 : result.tokens.front(), static_cast<uint32_t>(result.tokens.size()),
                 result.stop ? 1u : 0u, s->session->Position()};
         return LIE_OK;
@@ -888,6 +944,7 @@ extern "C" lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,li
             if(!outcomes[k].completed||d.tokens.size()>1)return failed(r,e,"unconfirmed batch outcome");
             auto rc=steering[k].complete(s,e);if(rc!=LIE_OK)return rc;
             s->stopped=d.stop;
+            s->forced_token=-1;
             if(s->cancelled.load())continue;
             out[i]={LIE_OK,{d.tokens.empty()?-1:d.tokens.front(),static_cast<uint32_t>(d.tokens.size()),d.stop?1u:0u,s->session->Position()}};
         }
@@ -901,7 +958,8 @@ extern "C" lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const u
     for(size_t i=0;i<n;++i){out[i]={};out[i].status=LIE_INVALID;}
     auto r=rows[0]->runtime;
     auto status=owner(r,e);if(status!=LIE_OK)return status;
-    for(size_t i=0;i<n;++i)if(!limits[i]||limits[i]>r->drafts+1||limits[i]>LIE_MTP_MAX_OUTPUT)return error(e,LIE_INVALID,"invalid verified-output reservation");
+    for(size_t i=0;i<n;++i)if(!limits[i]||limits[i]>r->drafts+1||limits[i]>LIE_MTP_MAX_OUTPUT||
+        (rows[i]&&rows[i]->forced_token>=0&&limits[i]!=1))return error(e,LIE_INVALID,"invalid verified-output reservation");
     if(!r->model->HasMtp())return error(e,LIE_UNSUPPORTED,"predictor not admitted");
     if(n>r->width)return error(e,LIE_INVALID,"batch exceeds admitted capacity");
     for(size_t i=0;i<n;++i){
@@ -938,6 +996,7 @@ extern "C" lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const u
             if(!outcomes[k].completed||d.tokens.size()>limits[i])return failed(r,e,"unconfirmed batch outcome");
             auto rc=steering[k].complete(s,e);if(rc!=LIE_OK)return rc;
             s->stopped=d.stop;
+            s->forced_token=-1;
             if(s->cancelled.load())continue;
             auto after=s->session->Statistics();
             if(after.drafted<before[k].drafted||after.accepted<before[k].accepted)return failed(r,e,"MTP counters went backwards");

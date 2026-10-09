@@ -20,7 +20,7 @@
 #define LIE_CORE_DEFAULT_OUTPUT 16384u
 #define LIE_CORE_TOKEN_BYTES 256u
 #define LIE_CORE_INPUT_BYTES (32u * 1024u * 1024u)
-#define LIE_CORE_REQUEST_ABI 9u
+#define LIE_CORE_REQUEST_ABI 10u
 #define LIE_STOP_MAX 4u
 #define LIE_STOP_BYTES 256u
 #define LIE_PREFIX_CACHE_DEFAULT_BYTES (UINT64_C(4) * 1024u * 1024u * 1024u)
@@ -86,7 +86,7 @@ typedef struct {
 } lie_core_options;
 /* RAM enabled by default; independent SSD persistence is opt-in. */
 void lie_core_options_init(lie_core_options *);
-#define LIE_GENERATION_POLICY_ABI 1u
+#define LIE_GENERATION_POLICY_ABI 2u
 typedef struct {
   uint32_t abi_version, struct_bytes, max_output_tokens;
   lie_reasoning_options reasoning;
@@ -113,6 +113,8 @@ typedef struct {
     uint64_t
         generated_reasoning_tokens; /* Subset of confirmed generated_tokens. */
     uint64_t output_validation_errors; /* Semantic output; executor counts stay physical. */
+    uint64_t reasoning_only_stops, length_in_reasoning, length_in_answer;
+    uint64_t forced_reasoning_tokens; /* Included in generated/reasoning totals. */
     uint64_t mtp_drafted, mtp_accepted;
     lie_prefix_cache_info cache;
     lie_cache_policy cache_policy;
@@ -129,6 +131,7 @@ typedef struct {
                                     close-marker token. */
     unsigned output_token_limit; /* Zero before preparation; then the resolved
                                  * exact generation budget, including auto. */
+    unsigned reasoning_token_limit, forced_reasoning_tokens;
     lie_job_finish finish;
     bool prepared, retired;
     bool semantic_checked, output_invalid;

@@ -589,6 +589,78 @@ static void reasoning_http(const char *api) {
     json_object_put(saved);
   }
 }
+static void budget_http(const char *api, const char *management) {
+  json_object *before = json_transfer(management, "/actuator/llm", "GET", NULL, 200);
+  int64_t start = json_object_get_int64(field(field(before, "scheduler"), "forced_reasoning_tokens"));
+  json_object_put(before);
+  for (unsigned responses = 0; responses < 2; ++responses) {
+    const char *path = responses ? "/responses" : "/chat/completions";
+    const char *base = responses
+        ? "{\"model\":\"cpu-test-fixture\",\"input\":\"REASONING\",\"reasoning\":{\"effort\":\"high\"},\"max_output_tokens\":128}"
+        : "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":\"user\",\"content\":\"REASONING\"}],\"reasoning_effort\":\"high\",\"max_tokens\":128}";
+    json_object *body = json_tokener_parse(base);
+    json_object_object_add(body, "reasoning_budget", json_object_new_int(12));
+    for (unsigned stream = 0; stream < 2; ++stream) {
+      json_object_object_add(body, "stream", json_object_new_boolean(stream));
+      char *wire = transfer(api, path, "POST", json_object_to_json_string(body), 200);
+      char text[256] = {0}; size_t bytes = 0;
+      if (!stream) {
+        json_object *j = json_tokener_parse(wire), *usage = field(j, "usage");
+        require(json_object_get_int64(field(field(usage, responses ? "output_tokens_details" : "completion_tokens_details"), "reasoning_tokens")) == 12,
+                "forced close tokens counted in physical reasoning usage");
+        const char *answer = responses
+            ? json_object_get_string(field(json_object_array_get_idx(field(json_object_array_get_idx(field(j, "output"), 1), "content"), 0), "text"))
+            : json_object_get_string(field(field(json_object_array_get_idx(field(j, "choices"), 0), "message"), "content"));
+        require(answer && !strcmp(answer, "Budget answer."), "budget leaves answer phase");
+        json_object_put(j);
+      } else {
+        const char *p = wire;
+        while ((p = strstr(p, "data: "))) {
+          p += 6; const char *end = strstr(p, "\n\n");
+          require(end != NULL, "budget SSE boundary");
+          char *line = strndup(p, (size_t)(end - p));
+          json_object *j = json_tokener_parse(line); free(line);
+          if (j) {
+            json_object *part = NULL;
+            if (responses && lie_json_literal(field(j, "type"), "response.output_text.delta"))
+              part = field(j, "delta");
+            else if (!responses && json_object_array_length(field(j, "choices")))
+              part = field(field(json_object_array_get_idx(field(j, "choices"), 0), "delta"), "content");
+            if (part) {
+              size_t n = (size_t)json_object_get_string_len(part);
+              require(n < sizeof(text) - bytes, "bounded SSE text");
+              memcpy(text + bytes, json_object_get_string(part), n); bytes += n;
+            }
+            json_object_put(j);
+          }
+          p = end + 2;
+        }
+        require(!strcmp(text, "Budget answer."), "SSE budget answer parity");
+      }
+      free(wire);
+    }
+    json_object_object_add(body, "stream", json_object_new_boolean(false));
+    const char *invalid[] = {"null", "-1", "1.5", "true", "\"12\"", "1048577", "7", "128"};
+    for (unsigned i = 0; i < sizeof(invalid) / sizeof(*invalid); ++i) {
+      json_object_object_add(body, "reasoning_budget", json_tokener_parse(invalid[i]));
+      free(transfer(api, path, "POST", json_object_to_json_string(body), 400));
+    }
+    json_object_put(body);
+  }
+  json_object *after = json_transfer(management, "/actuator/llm", "GET", NULL, 200);
+  int64_t finish = json_object_get_int64(field(field(after, "scheduler"), "forced_reasoning_tokens"));
+  require(finish - start == 32, "core API counts four completed real fixture closes");
+  json_object_put(after);
+  /* The periodic publisher uses the same ledger; allow one service tick. */
+  char expected[128]; snprintf(expected, sizeof(expected), "llm_tokens_reasoning_forced_total %lld", (long long)finish);
+  bool seen = false;
+  for (unsigned i = 0; i < 200 && !seen; ++i) {
+    char *metrics = transfer(management, "/actuator/prometheus", "GET", NULL, 200);
+    seen = strstr(metrics, expected) != NULL; free(metrics);
+    if (!seen) pause_ms();
+  }
+  require(seen, "Prometheus and API share forced token ledger");
+}
 static size_t abandon_collect(char *p, size_t s, size_t n, void *arg) {
   size_t bytes = collect(p, s, n, arg);
   buffer *b = arg;
@@ -792,6 +864,9 @@ int main(int argc, char **argv) {
     pause_ms();
   }
   require(ready, "readiness");
+  char management[128];
+  snprintf(management, sizeof(management), "http://127.0.0.1:%u", mp);
+  budget_http(api, management);
   reasoning_http(api);
   thought_only_http(api);
   automatic_output_http(api);

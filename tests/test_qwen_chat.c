@@ -13,7 +13,7 @@ static void simple(void){
                               NULL,
                               0,
                               0,
-                              {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+                              {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
     lie_qwen_chat_options o;
     lie_qwen_chat_options_init(&o);
     char out[512],saved[512];memset(out,0x31,sizeof(out));memcpy(saved,out,sizeof(out));size_t bytes=999;
@@ -41,7 +41,7 @@ static void tools(void){
                               &tool,
                               1,
                               1,
-                              {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+                              {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
     size_t bytes = 0;
     assert(lie_qwen_chat_render(&chat,&o,NULL,0,&bytes,NULL)==LIE_BUFFER_SMALL);
     char *out=malloc(bytes+1),*saved=malloc(bytes+1);assert(out&&saved);
@@ -67,7 +67,7 @@ static void refused_order_and_bound(void){
                               NULL,
                               0,
                               0,
-                              {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+                              {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
     char out[32], saved[32];
     memset(out, 9, sizeof(out));
     memcpy(saved, out, sizeof(out));

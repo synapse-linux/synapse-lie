@@ -61,6 +61,7 @@ bool lie_chat_parse(const char *body, size_t bytes, const char *model_id,
         strcmp(name, "response_format") && strcmp(name, "metadata") &&
         strcmp(name, "user") && strcmp(name, "safety_identifier") &&
         strcmp(name, "service_tier") && strcmp(name, "reasoning_effort") &&
+        strcmp(name, "reasoning_budget") &&
         strcmp(name, "dir_steering_plan"))
       goto fail;
   }
@@ -301,6 +302,15 @@ bool lie_chat_parse(const char *body, size_t bytes, const char *model_id,
     }
     if (json_object_object_get_ex(v, "preserve_thinking", &flag))
       out->reasoning.discard_history = !json_object_get_boolean(flag);
+  }
+  why = "invalid_reasoning_budget";
+  if (json_object_object_get_ex(root, "reasoning_budget", &v)) {
+    if (!v || !json_object_is_type(v, json_type_int) ||
+        json_object_get_int64(v) < 0 || json_object_get_int64(v) > LIE_CORE_MAX_OUTPUT ||
+        (out->reasoning.mode == LIE_THINKING_OFF && json_object_get_int64(v)))
+      goto fail;
+    out->reasoning.budget_tokens = (uint32_t)json_object_get_int64(v);
+    out->reasoning.budget_set = 1;
   }
   if (!lie_chat_tools_parse(root, out, &why) ||
       !lie_chat_messages_parse(root, out, &why))

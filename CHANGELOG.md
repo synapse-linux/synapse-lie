@@ -7,6 +7,17 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Optional shared-core reasoning budget, exposed by `--reasoning-budget` and
+  Chat/Responses `reasoning_budget`. Closing tokens follow actual inference;
+  zero preserves the uncapped path. Core API, Prometheus and readable debug
+  output now count thought-only stops, length phase and forced closing tokens.
+  Executor/request/generation-policy ABIs become 5/10/2; rebuild clients and
+  providers. GPU quality/performance with forced closure remains pending.
+- Optional, separately staged Harbor compatibility patch preserves truncated
+  usage/reasoning/durations and bounds recovery. No installed harness changes
+  or Python dependency in LIE. The first-task timing audit identifies 45m22s
+  of decode in empty/truncated answers within the 66m20s trial.
+
 - Plain text responses ending during reasoning now preserve their reasoning and
   usage instead of failing with `unclosed_model_reasoning`. Required tools and
   structured answers retain validation. Chat/Responses JSON/SSE and shared-core

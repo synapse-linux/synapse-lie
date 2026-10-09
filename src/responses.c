@@ -187,6 +187,7 @@ bool lie_responses_parse_history(const char *body, size_t bytes,
                                  "truncation",
                                  "dir_steering_plan",
                                  "reasoning",
+                                 "reasoning_budget",
                                  "chat_template_kwargs"};
   json_object *chat = json_object_new_object(),
               *messages = json_object_new_array();
@@ -221,6 +222,7 @@ bool lie_responses_parse_history(const char *body, size_t bytes,
                         "safety_identifier",
                         "service_tier",
                         "dir_steering_plan",
+                        "reasoning_budget",
                         "chat_template_kwargs"};
   for (size_t i = 0; i < sizeof(keys) / sizeof(*keys); ++i)
     /* Candidate filters, seeds and penalties use the chat contract's types;
@@ -229,7 +231,7 @@ bool lie_responses_parse_history(const char *body, size_t bytes,
         (v || !strcmp(keys[i], "top_k") || !strcmp(keys[i], "min_p") ||
          !strcmp(keys[i], "seed") || !strcmp(keys[i], "frequency_penalty") ||
          !strcmp(keys[i], "presence_penalty") ||
-         !strcmp(keys[i], "dir_steering_plan")))
+         !strcmp(keys[i], "dir_steering_plan") || !strcmp(keys[i], "reasoning_budget")))
       json_object_object_add(chat, keys[i], json_object_get(v));
   if ((v = get(root, "reasoning"))) {
     const char *const keys2[] = {"effort", "summary", "preserve_thinking"};

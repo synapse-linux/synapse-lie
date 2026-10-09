@@ -1,6 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Reasoning recovery implementation and timing reconciliation — October 9, 2026
+
+The shared C17 core now supports an explicit reasoning budget, default zero,
+with provider-declared closing tokens processed by normal inference. The
+reactive owner, cancellation, accepted-token ledger, grammar and KV/history
+contracts remain shared by direct and HTTP clients. Chat/Responses and the
+server CLI expose the option; API/Prometheus/readable debug classify thought-only
+stops, length phase and forced tokens. Executor/request/policy ABIs are 5/10/2.
+
+Seven focused host and unsuppressed sanitizer tests pass; the
+[host receipt](development/validation/reasoning-recovery-host-2026-10-09.json)
+retains actual commands, failures and source hashes. Local GPU-masked compilation links
+server/bench/probe consumers. None of this is original-weight forced-closure
+qualification. The optional hash-bound Harbor patch passes twelve synthetic
+method controls and remains uninstalled; LIE gains no Python dependency.
+
+The [timing reconciliation](development/validation/q2-first-task-timing-2026-10-09.json)
+assigns 45m22s of the 66m20s first task to empty/truncated response decode,
+21s to prefill and 4m18s to agent work outside executor calls. Requested terminal
+waits total 175.6s. Q2's 21.73 t/s lies within the October 8 direct-Q2 observations
+of 21.46–21.94 t/s; the higher UD-Q4 figures are a different comparison.
+
+The owner now requests the remaining Core-19 tasks in order, stopping at the
+first failure. A new `.157` admission is being prepared; no new GPU job is
+authorized by the earlier closed window. The first passing task stays recorded.
+
 ## Post-run recovery analysis — October 9, 2026
 
 The [source and offline audit](development/CORE19-FAILURES.md#recovery-analysis-and-proposed-corrections--october-9)

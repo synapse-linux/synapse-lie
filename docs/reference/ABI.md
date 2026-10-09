@@ -1,8 +1,8 @@
-# Experimental transitional execution ABI 4
+# Experimental transitional execution ABI 5
 
 ## Reasoning and generation policy
 
-Executor ABI **4**, core request ABI **9** and event ABI **3** require providers
+Executor ABI **5**, core request ABI **10** and event ABI **3** require providers
 and clients to be recompiled together. `lie_chat_template.reasoning` contains
 thinking mode, effort and history policy; assistant-only
 `lie_chat_details.reasoning_content` is copied at admission. Core/job snapshots
@@ -21,6 +21,32 @@ requests above policy refuse before executor work. AUTO resolves min(remaining
 prepared context, captured ceiling), with bounded resource admission. This does
 not qualify context fit or force fixed TG. [Semantic events](EVENTS.md) keep
 reasoning separate from final answers/tools and credit accounting.
+
+## Reasoning budget and generation policy ABI 2
+
+Generation policy ABI **2** adds `reasoning.budget_tokens` and `budget_set`.
+Zero disables forced closure. Requests inherit the captured core budget unless
+`budget_set=1` explicitly selects their value, including zero. Positive budgets
+require thinking ON and a chat request; they are counted in accepted tokens,
+including closing tokens. Existing jobs retain their admitted policy.
+
+The provider declares closing token IDs through `lie_model_reasoning_close_tokens`.
+Preparation refuses a budget smaller than the close sequence or leaving no
+answer token under the resolved total/context limit. Unsupported models refuse;
+there is no HTTP-specific marker injection. On the existing reactive owner,
+`lie_sequence_force_next_token` replaces only the next draw. A forced dispatch
+has a one-token budget and advances actual inference, grammar, sampler history
+and KV/state. The core verifies the accepted ID before publication. MTP bursts
+are bounded before the close and resume after it. Cancellation and consumer
+credits retain their normal contracts; no extra worker is created.
+
+Forced tokens count once within output/reasoning and throughput, and additionally
+in `forced_reasoning_tokens`. Their constrained logprob is zero. Job
+`reasoning_token_limit` reports the resolved cap, zero when disabled.
+The disabled path makes neither provider call. Natural EOS before the cap
+still ends the response; budgeting does not guarantee a valid answer.
+DS4KVC framing and persisted model state do not change. CPU fixtures and masked
+adapter compilation do not qualify original-weight AR/MTP/cache quality.
 
 ## Throughput ABI 1
 

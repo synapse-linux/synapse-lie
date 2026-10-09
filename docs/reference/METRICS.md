@@ -12,6 +12,27 @@ start. Byte length is not token count; MTP counts accepted target tokens only.
 Answer logprob arrays exclude reasoning. API/stdout prefill/decode still use
 one canonical throughput snapshot including all confirmed output.
 
+## Reasoning completion diagnostics
+
+Four additional core-lifetime counters classify retired physical jobs and
+confirmed forced tokens. API fields live in `/actuator/llm.scheduler`:
+
+| API / core field | Prometheus counter |
+| --- | --- |
+| `reasoning_only_stops` | `llm_responses_reasoning_only_total` |
+| `length_in_reasoning` | `llm_responses_length_reasoning_total` |
+| `length_in_answer` | `llm_responses_length_answer_total` |
+| `forced_reasoning_tokens` | `llm_tokens_reasoning_forced_total` |
+
+Thought-only means STOP with reasoning tokens and no answer bytes passing the
+stop filter. LENGTH is classified by whether the reasoning frame remains open.
+These physical retirement counts precede final semantic tool/schema validation;
+they are not quality scores or replacements for `output_validation_errors`.
+Forced-close tokens are a subset of existing output/reasoning counts. API,
+Prometheus's periodic projection and human `--debug-timings` lines read the
+same core counters; samples at different times can differ. Chat `lie_timings`
+also exposes per-job `reasoning_token_limit` and `forced_reasoning_tokens`.
+
 ## Shared core throughput
 
 `lie_core_throughput_snapshot` copies one C17 ledger used by direct clients,

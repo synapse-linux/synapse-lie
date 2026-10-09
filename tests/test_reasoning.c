@@ -241,6 +241,126 @@ static void collected(lie_core *core, bool mtp) {
   lie_records_destroy(records);
   (void)mtp;
 }
+static lie_job_info budget_result(lie_core *core, unsigned budget, unsigned output,
+                                  bool json, bool override, const char *expected) {
+  lie_chat_message message;
+  lie_core_request r = request("REASONING", &message, output);
+  r.chat.reasoning.budget_tokens = budget;
+  r.chat.reasoning.budget_set = override;
+  r.generation.logprobs = !json;
+  if (json) r.format = LIE_FORMAT_JSON_OBJECT;
+  lie_job *job = NULL;
+  assert(!lie_core_submit(core, &r, &job));
+  char answer[256] = {0}; size_t bytes = 0;
+  for (;;) {
+    lie_event event = next_event(job);
+    if (event.kind == LIE_EVENT_TURN_END) break;
+    if (event.kind == LIE_EVENT_TEXT) {
+      assert(event.bytes < sizeof(answer) - bytes);
+      memcpy(answer + bytes, event.text, event.bytes); bytes += event.bytes;
+    }
+    if (event.tokens) {
+      lie_flow_status credit = lie_job_event_request(job, event.tokens);
+      assert(credit == LIE_FLOW_OK || credit == LIE_FLOW_CLOSED);
+    }
+    assert(lie_job_event_release(job, event.ticket) == LIE_FLOW_OK);
+  }
+  lie_job_info info; lie_job_snapshot(job, &info);
+  if (expected) {
+    assert(info.finish == LIE_FINISH_STOP && !strcmp(answer, expected));
+    if (info.forced_reasoning_tokens) {
+      assert(info.forced_reasoning_tokens == 8 && info.reasoning_tokens == info.reasoning_token_limit);
+      int32_t ids[512]; size_t count = 0;
+      assert(lie_job_output_tokens(job, ids, 512, &count) == LIE_OK);
+      assert(count == info.output_tokens);
+      for (size_t i = 0; i < 8; ++i) {
+        unsigned at = info.reasoning_token_limit - 8 + (unsigned)i;
+        assert(ids[at] == 128 + "</think>"[i]);
+        if (!json) { lie_token_logprobs lp; assert(lie_job_logprob(job, at, &lp) == LIE_OK);
+          assert(lp.reasoning && lp.token.logprob == 0); }
+      }
+    }
+  } else {
+    assert(info.finish == LIE_FINISH_INVALID && !info.output_tokens);
+    assert(!strcmp(info.error, "reasoning_budget_requires_close_and_answer_room"));
+  }
+  lie_job_release(job); return info;
+}
+static void budgets(lie_core *core) {
+  lie_job_info info = budget_result(core, 12, 128, false, true, "Budget answer.");
+  assert(info.forced_reasoning_tokens == 8 && info.reasoning_tokens == 12);
+  info = budget_result(core, 8, 128, true, true, "{\"ok\":true}");
+  assert(info.forced_reasoning_tokens == 8 && info.reasoning_tokens == 8);
+  info = budget_result(core, 120, 128, false, true, "Final answer.");
+  assert(!info.forced_reasoning_tokens);
+  (void)budget_result(core, 7, 128, false, true, NULL);
+  (void)budget_result(core, 128, 128, false, true, NULL);
+  lie_generation_policy p; lie_generation_policy_init(&p);
+  p.reasoning.mode = LIE_THINKING_ON; p.reasoning.budget_tokens = 12;
+  assert(lie_core_set_generation_policy(core, &p, NULL) == LIE_OK);
+  info = budget_result(core, 0, 128, true, false, "{\"ok\":true}");
+  assert(info.reasoning_token_limit == 12 && info.forced_reasoning_tokens == 8);
+  info = budget_result(core, 0, 128, false, true, "Final answer.");
+  assert(!info.reasoning_token_limit && !info.forced_reasoning_tokens);
+  lie_core_info total; lie_core_snapshot(core, &total);
+  assert(total.forced_reasoning_tokens == 24);
+  assert(total.reasoning_only_stops >= 2 && total.length_in_reasoning >= 1);
+}
+static void budget_lifetimes(lie_core *core) {
+  lie_chat_message message;
+  lie_core_request r = request("REASONING", &message, 128);
+  r.chat.reasoning.budget_tokens = 8;
+  r.chat.reasoning.budget_set = 1;
+  lie_job *job = NULL;
+  fake_barrier_arm();
+  assert(!lie_core_submit(core, &r, &job));
+  fake_barrier_wait(); /* First forced closing token is inside decode. */
+  lie_job_cancel(job);
+  fake_barrier_release();
+  for (;;) {
+    lie_event e = next_event(job);
+    if (e.kind == LIE_EVENT_TURN_END) {
+      assert(e.reason == LIE_TURN_CANCELLED);
+      break;
+    }
+    assert(lie_job_event_release(job, e.ticket) == LIE_FLOW_OK);
+  }
+  lie_job_release(job);
+  (void)budget_result(core, 8, 128, true, true, "{\"ok\":true}");
+
+  /* A stalled consumer holds its reasoning bytes while another slot runs.
+   * Changing the core policy must not change this already admitted job. */
+  r.chat.reasoning.budget_tokens = 12;
+  job = NULL;
+  assert(!lie_core_submit(core, &r, &job));
+  lie_event held;
+  do {
+    held = next_event(job);
+    assert(held.kind != LIE_EVENT_TURN_END);
+    if (held.kind != LIE_EVENT_REASONING)
+      assert(lie_job_event_release(job, held.ticket) == LIE_FLOW_OK);
+  } while (held.kind != LIE_EVENT_REASONING);
+  char copy[256]; assert(held.bytes <= sizeof(copy));
+  memcpy(copy, held.text, held.bytes);
+  lie_generation_policy p; lie_generation_policy_init(&p);
+  p.reasoning.mode = LIE_THINKING_ON;
+  p.reasoning.budget_tokens = 20;
+  assert(lie_core_set_generation_policy(core, &p, NULL) == LIE_OK);
+  (void)budget_result(core, 8, 128, true, true, "{\"ok\":true}");
+  assert(!memcmp(copy, held.text, held.bytes));
+  assert(lie_job_event_release(job, held.ticket) == LIE_FLOW_OK);
+  assert(lie_job_event_request(job, 128) == LIE_FLOW_OK);
+  for (;;) {
+    lie_event e = next_event(job);
+    if (e.kind == LIE_EVENT_TURN_END) {
+      assert(e.reason == LIE_TURN_STOP && e.info.reasoning_token_limit == 12);
+      assert(e.info.reasoning_tokens == 12 && e.info.forced_reasoning_tokens == 8);
+      break;
+    }
+    assert(lie_job_event_release(job, e.ticket) == LIE_FLOW_OK);
+  }
+  lie_job_release(job);
+}
 int main(void) {
   framing();
   for (unsigned mtp = 0; mtp < 2; ++mtp) {
@@ -254,6 +374,7 @@ int main(void) {
     options.context = 4096;
     options.chunk = 64;
     options.prefix_cache_bytes = 0;
+    options.max_active = 2;
     if (mtp) {
       options.mtp_model_path = ":wide-fixture:";
       options.mtp_draft_tokens = 12;
@@ -263,6 +384,22 @@ int main(void) {
     wait_state(core, LIE_READY);
     cancelled_reasoning(core);
     collected(core, mtp != 0);
+    budgets(core);
+    budget_lifetimes(core);
+    lie_core_stop(core);
+    wait_state(core, LIE_STOPPED);
+    lie_core_destroy(core);
+    /* Reusing a prepared prefix must retain the same forced output IDs and
+     * accepted-token accounting. Synthetic state only, not numerical parity. */
+    options.prefix_cache_bytes = 1048576;
+    options.cache_policy.min_tokens = 1;
+    core = lie_core_create(&options);
+    assert(core);
+    wait_state(core, LIE_READY);
+    lie_job_info cold = budget_result(core, 12, 128, false, true, "Budget answer.");
+    lie_job_info hot = budget_result(core, 12, 128, false, true, "Budget answer.");
+    assert(!cold.cached_tokens && hot.cached_tokens);
+    assert(cold.output_tokens == hot.output_tokens && cold.reasoning_tokens == hot.reasoning_tokens);
     lie_core_stop(core);
     wait_state(core, LIE_STOPPED);
     lie_core_destroy(core);

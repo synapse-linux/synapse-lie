@@ -35,7 +35,11 @@ stored replay. Executor/request/event ABIs become 4/9/3. CPU/sanitizer and 11,02
 pristine renderer cases pass. The corrected `1ce36d29` runtime also passes the
 original-Q2 HTTP controls and the first unchanged Core-19 task with reward 1
 and no exception ([completion receipt](development/validation/reasoning-eos-q2-first-complete-2026-10-09.json)).
-The remaining 18 tasks are pending. No forward or reactive speedup is claimed.
+The remaining 18 tasks are pending. A subsequent local implementation adds an
+explicit reasoning budget and shared completion diagnostics, with executor/
+request/policy ABIs 5/10/2. Focused CPU and sanitizer checks pass; original-weight
+forced-closure quality remains unqualified. No forward or reactive speedup is
+claimed.
 
 ### Collateral fixes queued — October 9, 2026
 
@@ -47,10 +51,10 @@ retains reproductions, source identities and actual exits.
 | ID / priority | Confirmed issue and impact | Correction and acceptance gate | Status |
 | --- | --- | --- | --- |
 | AUD-01 / P1 | Shared `lie_records_insert` sizes an automatic-output record from `LIE_CORE_DEFAULT_OUTPUT`, independently of the core's current generation policy. At policy 40,000/context 65,536 a native client exhausts the journal at 32,820 events and cancels the job; explicitly resolving the record budget allows all 40,000 tokens. HTTP already compensates before insertion. | Resolve and charge the admitted job's output bound in the shared record contract; check raised/lowered policy, admission-time policy changes, atomic budget refusal, foreground/background collection and replay. Keep existing HTTP compensation until the shared path is qualified. | **Open; no runtime patch.** Unrelated to the current Chat benchmark at 16,384. |
-| AUD-02 / P1 | Retained Harbor `LiteLLM.call` raises on `finish_reason=length` before returning usage to `Chat.chat`. Truncated calls disappear from the harness's token/cache/cost totals; core/API totals still count them. The exception construction also omits reasoning. | Preserve usage and raw response evidence for failed/truncated attempts in evaluation accounting. Report original harness totals separately; reconcile with per-trial server deltas after the active request retires. Qualify length, error, cancellation and retry cases without rewriting historical scores or silently changing the reference harness. | **Open; no harness patch.** CPU transport replay reproduces the omission. |
-| AUD-03 / P2 | README and Usage still describe a 4,096-token output ceiling, contradicting this branch's 16,384 default and configurable generation policy. | Reconcile current prose with the runtime default, configurable cap and `/v1/models`; preserve historical benchmark configurations. | **Open; documentation correction queued.** |
-| AUD-04 / P1 | Harbor/Terminus handles length results by recursive `_query_llm` calls inside one agent episode, with no dedicated recovery bound. The offline fixture admits five truncations plus STOP in one query; only the successful request duration is retained. | Bound iterative recovery by attempts, cumulative tokens and deadline; record every received attempt and preserve cancellation. Verify that episode/retry limits cannot be bypassed by internal recovery. | **Open; no harness patch.** Exact retained bodies with synthetic transport; retry decorators and the outer agent loop are not exercised. |
-| AUD-05 / P2 | The retained Harbor Responses path reads only message `output_text` and leaves `reasoning_content=None`, dropping reasoning items from its returned response. | Preserve typed reasoning outputs, usage and incomplete status; verify supported item forms and history round trips. | **Open; source finding.** Not used by the completed Chat benchmark. |
+| AUD-02 / P1 | Retained Harbor `LiteLLM.call` raises on `finish_reason=length` before returning usage to `Chat.chat`. Truncated calls disappear from the harness's token/cache/cost totals; core/API totals still count them. The exception construction also omits reasoning. | Preserve usage and raw response evidence for failed/truncated attempts in evaluation accounting. Report original harness totals separately; reconcile with per-trial server deltas after the active request retires. Qualify length, error, cancellation and retry cases without rewriting historical scores or silently changing the reference harness. | **Optional local patch; synthetic checks pass.** Not installed; complete Harbor/LiteLLM integration remains open. |
+| AUD-03 / P2 | README and Usage described a 4,096-token output ceiling, contradicting this branch's 16,384 default and configurable generation policy. | Reconcile current prose with the runtime default, configurable cap and `/v1/models`; preserve historical benchmark configurations. | **Documentation corrected.** Historical profiles remain unchanged. |
+| AUD-04 / P1 | Harbor/Terminus handles length results by recursive `_query_llm` calls inside one agent episode, with no dedicated recovery bound. The offline fixture admits five truncations plus STOP in one query; only the successful request duration is retained. | Bound iterative recovery by attempts, cumulative tokens and deadline; record every received attempt and preserve cancellation. Verify that episode/retry limits cannot be bypassed by internal recovery. | **Optional local iterative patch; synthetic bounds/cancellation checks pass.** Not installed; full agent/transport integration remains open. |
+| AUD-05 / P2 | The retained Harbor Responses path reads only message `output_text` and leaves `reasoning_content=None`, dropping reasoning items from its returned response. | Preserve typed reasoning outputs, usage and incomplete status; verify supported item forms and history round trips. | **Optional local typed-item patch; synthetic complete/incomplete checks pass.** Full SDK/history integration remains open; the completed benchmark uses Chat. |
 
 The text-prefix tokenization difference remains a separate diagnostic variable,
 not a confirmed Q2 numerical bug. Its matched physical-input comparison is
@@ -59,11 +63,14 @@ described in the [failure analysis](development/CORE19-FAILURES.md#model-handlin
 The completed first task also confirms AUD-02 with real counters: the harness
 omits exactly 16,384 output, 2,159 input and 919 cached tokens from its single
 length-exhausted call. The completion receipt reconciles canonical server totals
-with the original harness totals; no harness correction has been applied.
+with the original harness totals; the installed harness remains unchanged.
 The [recovery analysis](development/CORE19-FAILURES.md#recovery-analysis-and-proposed-corrections--october-9)
 separates these client corrections from the optional structured-output profile
-and the proposed shared-core reasoning budget. Those generation changes are
-unimplemented and have no new GPU qualification.
+and the now locally implemented shared-core reasoning budget. The
+[optional Harbor patch](../compat/harbor-recovery/README.md) is hash-bound to the
+retained source and passes twelve synthetic controls. Both changes remain
+separate from the unchanged Core-19 continuation and have no new GPU quality
+qualification.
 
 ### Recorded qualification history
 

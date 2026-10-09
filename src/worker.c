@@ -37,6 +37,9 @@ struct lie_job {
   float *reporting_logits;
   lie_stop_state stop;
   lie_reasoning_decoder reasoning;
+  int32_t reasoning_close[LIE_REASONING_CLOSE_MAX];
+  size_t reasoning_close_count, reasoning_close_offset;
+  bool forcing_reasoning, has_answer;
   lie_flow *flow;
   lie_event_stream *events;
   unsigned
@@ -520,6 +523,12 @@ static void finish_job(lie_core *w, size_t index, lie_job_finish finish,
     ++w->info.cancelled_requests;
   else
     ++w->info.failed_requests;
+  if (finish == LIE_FINISH_STOP && j->info.reasoning_tokens && !j->has_answer)
+    ++w->info.reasoning_only_stops;
+  if (finish == LIE_FINISH_LENGTH) {
+    if (j->reasoning.active) ++w->info.length_in_reasoning;
+    else ++w->info.length_in_answer;
+  }
   pthread_mutex_unlock(&w->gate);
   signal_fd(w->notice);
   job_drop(j); /* No access to j after retiring the worker reference. */
@@ -889,6 +898,26 @@ static bool step(lie_core *w, size_t index) {
     }
     if (j->automatic_output && j->output_limit > w->options.context - j->tokens)
       j->output_limit = (unsigned)(w->options.context - j->tokens);
+    if (r->chat.reasoning.budget_tokens &&
+        r->chat.reasoning.mode == LIE_THINKING_ON) {
+      unsigned budget = r->chat.reasoning.budget_tokens;
+      rc = lie_model_reasoning_close_tokens(w->model, j->reasoning_close,
+          LIE_REASONING_CLOSE_MAX, &j->reasoning_close_count, &error);
+      if (rc != LIE_OK || !j->reasoning_close_count ||
+          j->reasoning_close_count > LIE_REASONING_CLOSE_MAX ||
+          budget < j->reasoning_close_count || budget >= j->output_limit) {
+        if (vision) (void)lie_vision_prompt_close(&vision, NULL);
+        if (rc == LIE_BACKEND_FAILED) poison(w, &error);
+        finish_job(w, index, rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND
+                                                     : LIE_FINISH_INVALID,
+                   rc == LIE_OK ? "reasoning_budget_requires_close_and_answer_room"
+                                : error.message);
+        return true;
+      }
+      pthread_mutex_lock(&j->gate);
+      j->info.reasoning_token_limit = budget;
+      pthread_mutex_unlock(&j->gate);
+    }
     if(j->schedule&&j->schedule->steps[j->schedule->count-1].position>=j->tokens+j->output_limit){
       if(vision)(void)lie_vision_prompt_close(&vision,NULL);
       finish_job(w,index,LIE_FINISH_INVALID,"steering_schedule_outside_generation");return true;
@@ -1147,6 +1176,7 @@ static bool step(lie_core *w, size_t index) {
 }
 static bool decode_ready(lie_core *w) {
   lie_inference_row rows[LIE_CORE_JOBS] = {0};
+  bool forced_rows[LIE_CORE_JOBS] = {0};
   size_t indices[LIE_CORE_JOBS], n = 0;
   lie_core_info wi;
   lie_core_snapshot(w, &wi);
@@ -1177,6 +1207,15 @@ static bool decode_ready(lie_core *w) {
                   : 1};
       uint64_t boundary=steering_boundary(j);
       if(boundary-j->position<rows[n].step_tokens)rows[n].step_tokens=(uint32_t)(boundary-j->position);
+      if (j->reasoning_close_count && j->reasoning.active) {
+        unsigned close_at = j->request.chat.reasoning.budget_tokens -
+                            (unsigned)j->reasoning_close_count;
+        if (j->info.reasoning_tokens >= close_at) {
+          j->forcing_reasoning = true;
+          rows[n].step_tokens = 1;
+        } else if (rows[n].step_tokens > close_at - j->info.reasoning_tokens)
+          rows[n].step_tokens = close_at - j->info.reasoning_tokens;
+      }
       ++n;
     }
   }
@@ -1192,6 +1231,16 @@ static bool decode_ready(lie_core *w) {
     for (size_t i = 0; i < n && rc == LIE_OK; ++i) {
       if (rows[i].selected) {
         lie_job *j = w->jobs[indices[i]];
+        if (j->forcing_reasoning && j->reasoning.active) {
+          if (j->reasoning_close_offset >= j->reasoning_close_count) {
+            rc = LIE_BACKEND_FAILED;
+            snprintf(error.message, sizeof(error.message), "reasoning_close_did_not_close_frame");
+          } else
+            rc = lie_sequence_force_next_token(j->sequence,
+                j->reasoning_close[j->reasoning_close_offset], &error);
+          if (rc != LIE_OK) break;
+          forced_rows[i] = true;
+        }
         if (j->request.generation.logprobs) {
           size_t needed = 0;
           rc = lie_sequence_sampling_logits(j->sequence, j->reporting_logits,
@@ -1241,7 +1290,7 @@ static bool decode_ready(lie_core *w) {
         if (!a || !b || ended < started ||
             ended - started > UINT64_MAX - j->info.decode_ns)
           j->info.timing_valid = false;
-        else
+          else
           j->info.decode_ns += ended - started;
         pthread_mutex_unlock(&j->gate);
       }
@@ -1310,6 +1359,13 @@ static bool decode_ready(lie_core *w) {
     if (rows[i].selected && rows[i].outcome.status == LIE_OK) {
       lie_job *j = w->jobs[indices[i]];
       lie_decode_result *d = &rows[i].outcome.result;
+      if (forced_rows[i] &&
+          (d->emitted != 1 || d->stop ||
+           d->token != j->reasoning_close[j->reasoning_close_offset])) {
+        rc = LIE_BACKEND_FAILED;
+        snprintf(error.message, sizeof(error.message), "executor_violated_forced_token");
+        break;
+      }
       if (j->request.eos_policy == LIE_EOS_IGNORE && d->stop) {
         rc = LIE_BACKEND_FAILED;
         snprintf(error.message, sizeof(error.message), "executor_violated_eos_policy");
@@ -1348,6 +1404,7 @@ static bool decode_ready(lie_core *w) {
         snprintf(error.message, sizeof(error.message), "stop_filter_capacity");
       }
       bytes[i] = prefix + visible;
+      answer_bytes[i] = visible;
       if (j->stop.matched)
         d->stop = 1;
     }
@@ -1391,6 +1448,12 @@ static bool decode_ready(lie_core *w) {
     j->info.mtp_accepted += r->burst.accepted;
     j->info.output_tokens += d.emitted;
     j->info.reasoning_tokens += reasoning_tokens[i];
+    bool forced = forced_rows[i];
+    if (forced) {
+      ++j->reasoning_close_offset;
+      ++j->info.forced_reasoning_tokens;
+    }
+    j->has_answer |= answer_bytes[i] != 0;
     bool end = d.stop || j->info.output_tokens >= j->output_limit;
     if (end)
       j->info.finish = d.stop ? LIE_FINISH_STOP : LIE_FINISH_LENGTH;
@@ -1398,6 +1461,7 @@ static bool decode_ready(lie_core *w) {
     pthread_mutex_lock(&w->gate);
     w->info.generated_tokens += d.emitted;
     w->info.generated_reasoning_tokens += reasoning_tokens[i];
+    w->info.forced_reasoning_tokens += forced;
     w->info.mtp_drafted += r->burst.drafted;
     w->info.mtp_accepted += r->burst.accepted;
     pthread_mutex_unlock(&w->gate);
@@ -1614,7 +1678,7 @@ void lie_generation_policy_init(lie_generation_policy *p) {
         sizeof(*p),
         LIE_CORE_DEFAULT_OUTPUT,
         {lie_backend_is_synthetic() ? LIE_THINKING_OFF : LIE_THINKING_ON,
-         LIE_REASONING_XHIGH, 0}};
+         LIE_REASONING_XHIGH, 0, 0, 0}};
 }
 lie_status lie_core_set_generation_policy(lie_core *w,
                                           const lie_generation_policy *p,
@@ -1625,7 +1689,9 @@ lie_status lie_core_set_generation_policy(lie_core *w,
       (p->reasoning.mode != LIE_THINKING_ON &&
        p->reasoning.mode != LIE_THINKING_OFF) ||
       p->reasoning.effort > LIE_REASONING_XHIGH ||
-      p->reasoning.discard_history > 1) {
+      p->reasoning.discard_history > 1 || p->reasoning.budget_set > 1 ||
+      p->reasoning.budget_tokens >= p->max_output_tokens ||
+      (p->reasoning.mode == LIE_THINKING_OFF && p->reasoning.budget_tokens)) {
     if (e)
       snprintf(e->message, sizeof(e->message), "invalid generation policy");
     return LIE_INVALID;
@@ -1875,6 +1941,14 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
     }
     if (j->request.chat.reasoning.effort == LIE_REASONING_DEFAULT)
       j->request.chat.reasoning.effort = policy.reasoning.effort;
+    if (j->request.chat.reasoning.mode == LIE_THINKING_ON &&
+        !j->request.chat.reasoning.budget_set &&
+        !j->request.chat.reasoning.budget_tokens)
+      j->request.chat.reasoning.budget_tokens = policy.reasoning.budget_tokens;
+    j->request.chat.reasoning.budget_set = 1;
+    if (j->request.chat.reasoning.budget_tokens &&
+        j->request.chat.reasoning.mode != LIE_THINKING_ON)
+      goto prepare_failed;
   }
   lie_reasoning_decoder_init(
       &j->reasoning, j->request.kind == LIE_INPUT_MESSAGES &&

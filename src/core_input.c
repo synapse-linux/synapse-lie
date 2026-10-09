@@ -233,6 +233,9 @@ bool lie_core_input_copy_sized(const lie_core_request *r, lie_core_request *out,
         r->chat.reasoning.mode > LIE_THINKING_ON ||
         r->chat.reasoning.effort > LIE_REASONING_XHIGH ||
         r->chat.reasoning.discard_history > 1 ||
+        r->chat.reasoning.budget_set > 1 ||
+        r->chat.reasoning.budget_tokens > LIE_CORE_MAX_OUTPUT ||
+        (r->chat.reasoning.mode == LIE_THINKING_OFF && r->chat.reasoning.budget_tokens) ||
         (r->chat.require_tool_call &&
          (!r->chat.tool_count || r->tool_choice == LIE_TOOLS_NONE)) ||
         (r->tool_choice >= LIE_TOOLS_REQUIRED && !r->chat.tool_count) ||
@@ -242,7 +245,8 @@ bool lie_core_input_copy_sized(const lie_core_request *r, lie_core_request *out,
     if (r->chat.messages || r->chat.details || r->chat.count || r->chat.tools ||
         r->chat.tool_count || r->chat.require_tool_call ||
         r->chat.reasoning.mode || r->chat.reasoning.effort ||
-        r->chat.reasoning.discard_history || r->tool_choice != LIE_TOOLS_AUTO ||
+        r->chat.reasoning.discard_history || r->chat.reasoning.budget_tokens ||
+        r->chat.reasoning.budget_set || r->tool_choice != LIE_TOOLS_AUTO ||
         r->named_tool)
       return false;
     if (r->kind == LIE_INPUT_TOKENS &&

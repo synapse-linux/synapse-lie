@@ -39,7 +39,7 @@ int main() {
                             nullptr,
                             0,
                             0,
-                            {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+                            {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
     chat=lie_gufo::translate_chat(plain); assert(chat);
     assert(lie_gufo::order_tool_results(*chat,plain));
     assert(lie_gufo::guide_constrained_tools(*chat));
@@ -103,7 +103,7 @@ int main() {
         nullptr,
         0,
         0,
-        {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+        {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
     auto incoming=lie_gufo::translate_chat(reversed);assert(incoming);
     auto old_incoming=gufo::tokenization::QwenChatTemplate::Render(incoming->messages,options,&why);assert(old_incoming);
     lie_chat_details changed_details[5];std::memcpy(changed_details,details,sizeof(details));
@@ -114,7 +114,7 @@ int main() {
                               nullptr,
                               0,
                               0,
-                              {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+                              {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
     auto different=lie_gufo::translate_chat(changed);assert(different);
     assert(old_incoming==gufo::tokenization::QwenChatTemplate::Render(different->messages,options,&why));
     // Images already attached at original user indices keep their storage,
@@ -139,7 +139,7 @@ int main() {
                               nullptr,
                               0,
                               0,
-                              {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+                              {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
     auto same=lie_gufo::translate_chat(ordered);assert(same);
     auto old_ordered=gufo::tokenization::QwenChatTemplate::Render(same->messages,options,&why);
     assert(lie_gufo::order_tool_results(*same,ordered));

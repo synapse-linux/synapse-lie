@@ -240,6 +240,17 @@ engine ceiling. Per-request limits may be smaller; an omitted limit uses
 remaining prepared context up to the ceiling, including reasoning and answer.
 Small limits can finish before any answer is produced.
 
+For an explicit reasoning cap, add `--reasoning-budget 4096` to the server or
+top-level `"reasoning_budget":4096` to a Chat/Responses request. The default is
+zero (disabled); explicit request zero overrides a server cap. The cap includes
+the model's closing tokens and must leave at least one token under the resolved
+total-output limit. Too-small caps and thinking-OFF combinations are refused.
+The shared core evaluates the closing tokens through inference before moving
+to the answer. This does not guarantee a complete/valid answer or prevent an
+earlier natural EOS. CPU contracts are checked; model quality/performance with
+this option still needs GPU qualification. `reasoning_effort` remains a separate
+template control, not a numeric cap.
+
 Chat accepts `reasoning_effort` (`none`, `minimal`, `low`, `medium`, `high`,
 `xhigh`) and boolean `chat_template_kwargs.enable_thinking` and
 `.preserve_thinking`. `none` selects OFF. Include returned assistant
@@ -263,7 +274,8 @@ not a separately generated summary. Encrypted reasoning items are unsupported.
 The Responses store defaults to 256 MiB; `--response-store-ram-mb` changes its
 memory budget. Outputs remain subject to context and resource admission.
 Native benchmark profiles retain explicit greedy/thinking OFF controls.
-This increment is CPU-qualified; original-weight Q2 verification is pending.
+Basic reasoning/EOS passes the selected original-Q2 first task. Forced reasoning
+closure remains CPU-qualified only; the other 18 Core-19 tasks are pending.
 
 ## MTP with images
 

@@ -304,7 +304,7 @@ int main(int argc, char **argv) {
         &tool,
         1,
         1,
-        {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+        {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
     if (!emit(file, identity(budget, tools, mtp, drafts)) || interrupted ||
         (mtp ? lie_backend_open_mtp(argv[2], &options, 1, mtp, drafts, &model, &error) :
             lie_backend_open(argv[2], &options, &model, &error)) != LIE_OK ||
