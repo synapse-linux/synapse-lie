@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q2/F16 source-index audit — 2026-10-09 UTC
+
+The `.155` all-imports divergence prompted an independent source-index check
+of the Q2 down-output epilogues. For the 48-row tile, F32 and F16 paths map
+all 6,144 accumulator elements to the same distinct output addresses; 16-
+and 32-row tiles share the wave-local epilogue branch. A 2,048-token/top-8
+chunk retains a 256 MiB allocation but the F16 candidate writes only its
+128 MiB prefix. No layout error was found in this static scope; numerical
+rounding or a runtime defect remains unresolved. The first symbolic receipt
+was tautological and has been superseded. No new GPU run or rate claim.
+[Audit and limits](GLM53-FUNCTIONAL-155.md).
+
 ## GLM coordination after Q2 Core-19 r3 closure report — 2026-10-09 UTC
 
 The Q2 owner reports that `halo-optimized-core19-q2-full-20261009-r3`

@@ -30,6 +30,19 @@ logit, while all-imports selects 576 over 358 by 0.152000. The small local
 argmax margin explains how this particular output flips, but does not make
 the broad prefill-logit difference harmless.
 
+A follow-up source-index audit independently composed the F32 wave-local
+epilogue and the F16 CTA-wide epilogue for the 48-row Q2 tile. All 6,144
+accumulator elements map to the same distinct output coordinates, including
+three masked-edge cases. The 16- and 32-row tiles use the same wave-local
+epilogue branch in both builds. Thus this source review found no token/slot
+permutation in the changed Q2 output path; it does not prove the GPU's
+numerical result. For a full 2,048-token chunk, F16 writes 128 MiB of the
+256 MiB output allocation, saving at most 128 MiB of producer writes without
+reducing the allocation. The first draft of the symbolic check compared an
+index expression to itself and is superseded by the independent v2 audit.
+[Executable audit](../tools/audit_glm53_q2_half_layout.py),
+[v2 receipt](../evidence/glm53-q2-half-layout-audit-r2.json).
+
 The first numeric attempt ran inside a sandbox that hid `/dev/kfd`; it exited
 1 with `no ROCm-capable device is detected` and is retained. ROCm outside that
 sandbox identified the gfx1151 GPU, and the numeric fixture passed in a new
