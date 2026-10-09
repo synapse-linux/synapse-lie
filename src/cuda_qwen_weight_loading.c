@@ -33,11 +33,25 @@ static uint64_t clock_ns(void) {
     return (uint64_t)t.tv_sec*UINT64_C(1000000000)+(uint64_t)t.tv_nsec;
 }
 static int starts(const char *name,const char *prefix) {return !strncmp(name,prefix,strlen(prefix));}
-static int source_selected(const char *name,uint32_t mtp,lie_qwen_weight_names names) {
+static int selected_layer(const char *name,uint32_t layers) {
+    if(!starts(name,"layers."))return 0;
+    const char *p=name+7;uint32_t index=0;
+    if(*p<'0' || *p>'9')return 0;
+    do {
+        uint32_t digit=(uint32_t)(*p-'0');
+        if(index>(UINT32_MAX-digit)/10)return 0;
+        index=index*10+digit;++p;
+    } while(*p>='0' && *p<='9');
+    /* _Reader.layer_names constructs canonical "layers.{i}." keys for the
+     * selected indices, so an extra or zero-padded checkpoint name is not
+     * queued by the original two-layer read-ahead. */
+    return *p=='.' && index<layers && (p==name+8 || name[7]!='0');
+}
+static int source_selected(const char *name,uint32_t layers,uint32_t mtp,lie_qwen_weight_names names) {
     if(strstr(name,".ngram_embedding."))return 0;
     if(starts(name,names.model)) {
         const char *suffix=name+strlen(names.model);
-        if(starts(suffix,"layers.") || starts(suffix,"hyper_connection_mixer."))return 1;
+        if(selected_layer(suffix,layers) || starts(suffix,"hyper_connection_mixer."))return 1;
     }
     if(starts(name,names.outer)) {
         const char *suffix=name+strlen(names.outer);
@@ -84,7 +98,7 @@ lie_status lie_cuda_qwen_weight_loading_plan(const lie_qwen_model_weights *host,
     lie_qwen_weight_names names=lie_qwen_weight_names_select(index);
     for(uint32_t i=0;i<stats.tensors;++i) {
         const lie_weight_info *tensor=lie_weight_index_at(index,i);
-        if(tensor && source_selected(tensor->name,c->mtp_layers!=0,names) && tensor->bytes>p.reader.fallback_bytes)
+        if(tensor && source_selected(tensor->name,c->layers,c->mtp_layers!=0,names) && tensor->bytes>p.reader.fallback_bytes)
             p.reader.fallback_bytes=tensor->bytes;
     }
     p.reader.total_bytes=p.reader.reader.total_bytes;

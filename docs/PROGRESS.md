@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX cold-loader selected-layer admission — 2026-10-10
+
+The native direct-reader fallback plan now considers only canonical
+`layers.{i}.` names for indices selected by the pinned Python
+`_Reader.layer_names`. Previously the plan counted every `layers.*` tensor,
+including extra or zero-padded names that the original read-ahead never
+queued. Actual tensor preparation, the eight Reader workers and GPU kernels
+are unchanged. The active cold-load roadmap item remains open for installed
+weight bytes, scheduling and startup memory peak. No build, CTest, GPU run or
+benchmark occurred; the owner's grouped-test deferral still applies.
+
 ## Patched MLX text reply source-order review — 2026-10-10
 
 The [active 1:1 roadmap](ALGORITHM-PARITY.md) now checks the selected grammar,

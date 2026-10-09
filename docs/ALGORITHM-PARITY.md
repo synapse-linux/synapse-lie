@@ -38,7 +38,11 @@ and the text frontend on their separate tracks.
 - [ ] Compare installed affine4 packed weight bytes and parameter offsets with
   the pinned cold loader; the current ledger covers source coordinates only.
 - [ ] Match cold-load calibration, two-layer read-ahead and layer preparation
-  order, including resident HC parameters and startup memory peak.
+  order, including resident HC parameters and startup memory peak. The native
+  direct-reader fallback plan now limits `layers.{i}.` names to the same
+  canonical selected layer indices as `_Reader.layer_names`; this removes
+  over-reservation for unrelated checkpoint layers. Installed packed bytes,
+  scheduling and peak allocation still require qualification.
 - [ ] Match C1 prompt ordering, admission, fill guard, pass length, end-row
   limit and read-ahead decisions across more than the observed request.
 - [x] Preserve one C1 admission/`make_room` decision across consecutive
