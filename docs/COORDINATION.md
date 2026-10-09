@@ -13,6 +13,12 @@ at SHA256 `909374880efef9865f4551f3ddfe79730d976e72c4454b947c2b07657c65a4ac`
 and stated three NON USE replies were received before fresh preflight and
 five-FD acquisition. This r7 declaration confers no later GPU grant; GLM
 continues offline analysis without a `.157` job, FD, lease or waiter.
+A read-only check at 2026-10-09T21:56:01 UTC found this r7 admission still at
+the current-boot registry tail; its receipt hash matched the event and the
+supervisor PID 391591 retained start tick 13841380. This establishes the
+window was active at that instant, not that it remains active indefinitely.
+GLM made no `.157` admission or stage.
+[Observation](../evidence/glm53-q2-r7-live-observation-20261009.json).
 
 The GLM Q8 placement r1 component has a frozen local plan SHA256
 `15898cec4c01c46a42f103ad6d577d9b870f44726c2a6c49551dba4463430f2b`.

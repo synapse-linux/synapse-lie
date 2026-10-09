@@ -29,6 +29,22 @@ surface, metrics or persistent allocation.
 | Static DPP row-shift controls | 0 | 8 |
 | All static instructions | 202 | 173 |
 
+For this bounded-refinement algorithm, each sparse query recomputes at least
+the approximate top 512. Across 11 DSA layers, a complete 128K prompt
+therefore has a floor of 726,663,168 exact rows. Each row runs 32 heads and
+the candidate replaces four row-local reduction steps per head: **93.013
+billion source-level reduction steps** at that floor. The corresponding 16K
+floor is 10.335 billion. These are opportunities for changed instructions,
+not measured instruction counters or a runtime prediction. In the saved 16K
+original-model run, even removing the entire 2.156601 s refinement at zero
+cost could improve whole-prefill throughput by at most 3.542%; the DPP edit
+can remove only part of that work. At 128K the true candidate count, cache
+behavior and stage time remain unknown. This arithmetic supports testing DPP
+even if the candidate count is near its floor, while retaining the separate
+scan/compaction diagnostic.
+[Formula, source guards and original job duration](../config/glm53-index-refine-dpp-opportunity.json).
+[Read-only host and arithmetic command exits](../evidence/glm53-index-refine-dpp-opportunity-local-r1/receipt.json).
+
 The default-OFF function bytes match the two retained original-model binaries
 exactly. The DPP function bytes in the fixture and the linked
 `synapse-lie-bench` are also identical. Both the fixture and production HIP
@@ -46,6 +62,9 @@ coordinated `.155` component admission, compare both output files for each
 case and the paired kernel times; a mismatch rejects the candidate. Only a
 passing component should proceed to exact original-model selected IDs,
 whole output and canonical 128K PP/TG on `.157` under a separate admission.
+At 21:56 UTC the current `.157` registry still ended in the Q2 r7 admission
+and its supervisor had the admitted PID/start; GLM kept its exact NON USE.
+[Read-only observation](../evidence/glm53-q2-r7-live-observation-20261009.json).
 
 [Static comparison and source hashes](../config/glm53-index-refine-dpp-local-isa-compare.json),
 [ISA audit](../tools/glm53-audit-index-refine-isa.py),

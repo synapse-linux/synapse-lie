@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM DPP high-context work floor and current host — 2026-10-09 UTC
+
+The current bounded-refinement algorithm must rescore at least 726,663,168
+rows across a complete 128K prompt and 11 DSA layers. Four changed row-local
+wave steps × 32 heads make 93.013 billion source-level opportunities for the
+default-OFF DPP candidate even at that floor. This is not a GPU instruction
+counter or throughput estimate; the saved 16K run permits at most 3.542%
+whole-prefill gain from impossible zero-cost removal of all refinement.
+At 21:56 UTC the `.157` registry still ended in Q2 r7 admission with the
+admitted supervisor alive; `.155` again refused SSH. No GLM GPU job started.
+[Arithmetic and limits](GLM53-INDEX-REFINE-DPP.md).
+
 ## GLM exact-index DPP candidate compiled offline — 2026-10-09 UTC
 
 An optional, default-OFF DPP reduction preserves the lane-zero F32 addition
