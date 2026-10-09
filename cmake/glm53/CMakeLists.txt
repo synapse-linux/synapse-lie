@@ -23,6 +23,7 @@ option(LIE_GLM53_ROUTED_SKIP_PADDED_ACT "Experimental omission of unused routed 
 option(LIE_GLM53_ROUTED_FAST_SWIGLU "Experimental fast exponential in routed paired SwiGLU" OFF)
 option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
 option(LIE_GLM53_INDEX_WMMA_BOUND "Conservative input-scaled F32 refinement threshold" OFF)
+option(LIE_GLM53_DECODE_INDEX_WAVE "Experimental exact-order wave index scorer for decode" OFF)
 option(LIE_GLM53_PV_SUM_IN_PV "Experimental sparse attention PV normalization reuse" OFF)
 option(LIE_GLM53_PV_PACKED_PROBS "Experimental paired F16 sparse PV probability stores" OFF)
 option(LIE_GLM53_PV_HEAD64 "Experimental shared-value sparse PV for all 64 heads" OFF)
@@ -147,7 +148,8 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>
     LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
     LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>
-    LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>)
+    LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
+    LIE_GLM53_DECODE_INDEX_WAVE=$<BOOL:${LIE_GLM53_DECODE_INDEX_WAVE}>)
   if(LIE_GLM53_INDEX_WMMA)
     set_source_files_properties("${LIE_ROOT}/tests/glm53_index_wmma_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
     add_executable(test_glm53_index_wmma_gpu

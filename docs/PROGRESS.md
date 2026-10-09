@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM decode index-score wave candidate — 2026-10-09 UTC
+
+During Q2's new `.157` window preparation, an opt-in default-OFF decode
+candidate was wired to LIE's existing exact-order F32 wave scorer. Its source
+tree reproduces the original 128-product reduction grouping and ascending
+head accumulation; local masked-GPU HIP syntax checks pass with the option
+ON and OFF, and the ON CMake library plus existing decode fixture build pass.
+gfx1151 assembly exposes two candidate versus nine original static barrier
+sites, with higher candidate threads/LDS/VGPR; this is not a speed result.
+The `.155` read-only SSH probe exited 255 (`Connection refused`), so no GPU
+fixture ran. Device byte equality, original-model quality and decode speed are
+still untested. The existing full-score/full-ID synthetic decode fixture is
+the first GPU gate, not a new integration loop. GLM declares exact NON USE
+for Q2's frozen window `halo-q2-optimized-core-qual-20261009-r1` SHA256
+`08be602ef99b132c9829a14f9a5f17616e0cf0e4e423b6c8dc4ef1495b3072ea`;
+its queue reply exited 0. GLM has no `.157` stage, job, FD or lease.
+[Candidate and limits](GLM53-DECODE-INDEX-WAVE.md),
+[local receipt](../evidence/glm53-decode-index-wave-local-r1.json).
+
 ## GLM exact-index query reuse opportunity — 2026-10-09 UTC
 
 While Q2 prepares a new `.157` window, a source-only count found that

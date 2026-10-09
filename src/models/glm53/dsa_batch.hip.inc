@@ -4,7 +4,6 @@
  * after every group has consumed it. Queries restrict both pooled and latent
  * visibility to position+t+1, even though the suffix has already been stored. */
 #include "dsa_attention_batch.hip.inc"
-#include "index_scores_prefill.hip.inc"
 #if LIE_GLM53_INDEX_WMMA
 #include "index_scores_wmma.hip.inc"
 #endif

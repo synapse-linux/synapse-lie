@@ -100,9 +100,18 @@ extern "C" lie_status lie_glm53_gpu_index_decode(lie_glm53_gpu *g,
             return fail(e,LIE_INVALID,"Aliased GLM decode index buffers");
     }
     if(visible>2048) {
+#if LIE_GLM53_DECODE_INDEX_WAVE
+        /* The prefill wave tree groups the same four F32 products that the
+         * original 128-lane reduction joins at strides 64 and 32, then
+         * reduces at 16..1 and accumulates heads in ascending order. */
+        hipLaunchKernelGGL(index_scores_prefill,dim3(visible/4,1),dim3(256),0,g->stream,
+            scores->data,reinterpret_cast<const __half *>(pool->data),
+            q->data,weights->data,visible-1,(unsigned)rows);
+#else
         hipLaunchKernelGGL(index_scores,dim3(visible/4),dim3(128),0,g->stream,
             scores->data,reinterpret_cast<const __half *>(pool->data),
             q->data,weights->data,0,0);
+#endif
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
     }
     return lie_glm53_gpu_index_select_batch(g,selected,scores,visible-1,cap,1,e);

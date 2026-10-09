@@ -192,6 +192,7 @@ extern "C" lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,
 #include "qwen_routed_wrapper.hip.inc"
 #include "qwen_dense_wrapper.hip.inc"
 
+#include "index_scores_prefill.hip.inc"
 #include "dsa.hip.inc"
 #include "index_select_batch.hip.inc"
 #include "batch.hip.inc"
