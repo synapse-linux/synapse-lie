@@ -68,8 +68,11 @@ gfx1151 device ASan is unsupported, and its initial rejected compile exit2 is
 preserved. The earlier fully unoptimized GPU generation hit1200s, actual-15;
 it is a timeout, not a sanitizer pass or demonstrated numerical failure.
 
-An actual run requires [fresh coordination](COORDINATION.md). Performance stays
-on .157; .155 is only for functional/correctness work. Existing core-suite syntax:
+An actual run requires [fresh coordination](COORDINATION.md). Earlier GLM
+performance qualification ran on .157 and functional checks ran on .155. The
+owner has since directed new work to .155 while .157 is occupied; any .155
+performance comparison needs same-host matched control and optimized arms.
+Existing core-suite syntax:
 
 ```sh
 synapse-lie-bench --suite core --model ORIGINAL-GLM-Q2.gguf \
@@ -119,6 +122,13 @@ CPU-only checks. The 1M input/capacity gap remains.
 [Frozen 256K input and probes](../evidence/glm53-existing-bench-input-262144-r1/input.json),
 [independent retokenization](../evidence/glm53-existing-bench-input-262144-r1/validation.json),
 [focused checks](../evidence/glm53-tokenizer-file-input-local-r3/receipt.json).
+The original tokenizer, invoked separately on the three parts used by the
+one-user Low renderer, produces 10 prefix,
+262,132 user and 2 suffix IDs. Their concatenation equals all 262,144 IDs
+in the frozen rendered-file benchmark input, including both boundaries.
+This removes a possible chat-template token mismatch for this exact prompt;
+it does not exercise an HTTP request or tool-call conversation.
+[Segmented tokenizer witness](../evidence/glm53-256k-renderer-segmentation-r1.json).
 
 The unchanged core benchmark parser was also exercised with that complete
 262,144-ID JSON file and TG128. Capacity **262,271** fails argument validation

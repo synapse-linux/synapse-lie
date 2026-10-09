@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM 256K chat-template IDs reconciled — 2026-10-10 UTC
+
+The original tokenizer independently processed the checked Low renderer's
+prefix, 1.39 MB user text and suffix. Its 10 + 262,132 + 2 physical IDs match
+the complete 262,144-ID rendered-file benchmark input byte for byte. This
+confirms the exact C1 prompt can be represented by the one-user chat path
+without a boundary-token change; no HTTP request, model forward, GPU run or
+tool-call test occurred. The .155 SSH refusal remains the last remote result.
+[Segmented witness and model stat identity](../evidence/glm53-256k-renderer-segmentation-r1.json).
+
 ## GLM 256K benchmark boundary exercised offline — 2026-10-10 UTC
 
 The unchanged C core benchmark now parses the frozen 262,144-ID file at

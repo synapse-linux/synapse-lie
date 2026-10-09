@@ -1,0 +1,79 @@
+{
+  "schema": "synapse-lie.glm53-256k-segmented-renderer.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Original GLM tokenizer prefix/user/suffix boundary equivalence for the frozen 256K physical prompt; CPU metadata only",
+  "segments": [
+    {
+      "label": "prefix",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench/synapse-lie-glm53-tokenize",
+        "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+        "--special",
+        "[gMASK]<sop><|system|>Reasoning Effort: Low<|user|>"
+      ],
+      "exit_code": 0,
+      "physical_tokens": 10,
+      "stdout_sha256": "d071ef23d072e4adf5f49510b44229a57151b39f77cfbf4daf200b54f8107502",
+      "stderr": ""
+    },
+    {
+      "label": "user",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench/synapse-lie-glm53-tokenize",
+        "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+        "--file",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-existing-bench-input-262144-r1/user.txt"
+      ],
+      "exit_code": 0,
+      "physical_tokens": 262132,
+      "stdout_sha256": "e2ff2bb7f243f3edffe9c252005d1088d574c1d961c52a89ec18cb4809e7576f",
+      "stderr": ""
+    },
+    {
+      "label": "suffix",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench/synapse-lie-glm53-tokenize",
+        "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+        "--special",
+        "<|assistant|><think>"
+      ],
+      "exit_code": 0,
+      "physical_tokens": 2,
+      "stdout_sha256": "c6148608596ec19a111553ab4f27f0bbc3332e267292e51f45a9d7c85b426c68",
+      "stderr": ""
+    }
+  ],
+  "whole_prompt_tokens": 262144,
+  "segmented_equals_whole_ids": true,
+  "ids_little_endian_sha256": "93cd3bf44d6a3ad2200f60d6980b12d99658095fdcd634d9200af46e645c80ac",
+  "model_stats_before": {
+    "st_dev": 2051,
+    "st_ino": 219741,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1788618853720000000,
+    "st_ctime_ns": 1788618853720000000,
+    "st_atime_ns": 1791395604000000000
+  },
+  "model_stats_after": {
+    "st_dev": 2051,
+    "st_ino": 219741,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1788618853720000000,
+    "st_ctime_ns": 1788618853720000000,
+    "st_atime_ns": 1791395604000000000
+  },
+  "model_identity_unchanged": true,
+  "source_sha256": {
+    "src/models/glm53/executor.c": "b756cb02e12ca24ddaa558c0d5134f041f74392fa99cebbc1b721597a1d9b76a",
+    "tools/prepare-glm53-input-128k.py": "03f0f315e628ceb2bb06c61e76232b90565e7daa01d9d649b2a2980b9932b5bf",
+    "tools/glm53_tokenize.c": "673fc36991ea0021528656e1f24b89c33d974348ec3b049fab7aec1399e63325"
+  },
+  "input_sha256": {
+    "physical-ids.json": "857b7d22cb0630597d2def243434ae2191acea8576d87bea323d3a73a7a9a4df",
+    "user.txt": "47b21662a03859cc2446b540625f8b410a6732999913c79371dfb9c7fe24b65b",
+    "rendered.txt": "4bdeb19964d09169ca4e958225b3ae5c4ab8c154c49edd134508e73e33b2e274"
+  },
+  "gpu_run": false,
+  "model_forward": false,
+  "http_request_executed": false
+}
