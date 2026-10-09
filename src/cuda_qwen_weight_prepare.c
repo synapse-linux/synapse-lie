@@ -8,6 +8,7 @@
 #include "lie/cuda_cat.h"
 #include "lie/cuda_reduce.h"
 #include "lie/cuda_logprob_pointwise.h"
+#include "lie/cuda_modelopt_face.h"
 #include <cuda_runtime_api.h>
 #include <float.h>
 #include <math.h>
@@ -575,6 +576,19 @@ static lie_status modelopt_face(lie_cuda_qwen_weight_prepare *p,const lie_qwen_d
             s=modelopt_mx_face(p,&slice,&v,e);if(s!=LIE_OK)return s;
             run->weight=v.weight;run->scale=v.scale;run->rows=v.rows;
             run->columns=v.columns;run->padded_rows=v.padded_rows;
+            /* Mx8Linear.prefill tests every byte of its packed E8M0 scale
+             * before selecting the prompt GEMM. The prepared run is already
+             * on this stream; resolve the same GPU predicate once, before
+             * any forward can bind an otherwise unknown dispatch. */
+            lie_cuda_span scratch={0};
+            s=allocate(p,4,&scratch,e);if(s!=LIE_OK)return s;
+            lie_cuda_modelopt_mx_fold_args fold={.abi_version=1,
+                .struct_bytes=sizeof(fold),.stream=p->stream,
+                .scale=run->scale,.scratch=scratch,
+                .scale_bytes=(uint64_t)run->padded_rows*run->columns/32};
+            s=lie_cuda_modelopt_mx_fold(&fold,&run->mx_prompt_fold,e);
+            if(s!=LIE_OK)return s;
+            s=release_temporary(p,scratch,e);if(s!=LIE_OK)return s;
         } else if(kind==LIE_QWEN_DENSE_FP8_BLOCK) {
             lie_cuda_qwen_modelopt_block_face_weights v={0};
             s=modelopt_block_face(p,&slice,&v,e);if(s!=LIE_OK)return s;

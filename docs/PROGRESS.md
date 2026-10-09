@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt MXFP8 prefill source dispatch — 2026-10-09
+
+The selected text loader had an unresolved MXFP8 `mx_prompt_fold`: the
+forward required 1 or 2, but preparation only stored 0. Each resident MXFP8
+face now runs the pinned all-scale-byte GPU predicate during cold preparation
+and retains its prompt-GEMM/lane-GEMM choice before synthetic warm. This
+closes a real selected-path source gap without changing the GPU arithmetic.
+The C timing of the one-time decision is at cold load, while Python resolves
+it at first warm prefill. Local strict C17 syntax and whitespace checks pass;
+CUDA compilation, numerical equality and performance remain deferred.
+
 ## ModelOpt benchmark client source wiring — 2026-10-09
 
 `synapse-lie-bench --backend modelopt` now connects the header-only TP1 text

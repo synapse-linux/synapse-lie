@@ -175,8 +175,9 @@ lie_status lie_cuda_qwen_modelopt_block_moe_prepare(lie_cuda_qwen_weight_prepare
 typedef struct {
     lie_qwen_dense_kind kind;
     uint32_t row_offset,rows,columns,padded_rows;
-    /* MXFP8 prefill: 0=predicate not read, 1=all E8M0 bytes in [3,134],
-     * 2=predicate false. The original reads this lazily on first prompt. */
+    /* MXFP8 prefill: 0=not yet prepared, 1=all tiled E8M0 bytes in [3,134],
+     * 2=predicate false. Preparation resolves the original GPU predicate
+     * before publishing the run to a prompt consumer. */
     uint32_t mx_prompt_fold;
     lie_cuda_span weight,scale;
 } lie_cuda_qwen_modelopt_face_run;
@@ -186,7 +187,8 @@ typedef struct {
 } lie_cuda_qwen_modelopt_face_weights;
 /* The same pinned dense/face loader serves ordinary GDN, attention and head
  * projections as well as shared experts. Each ordered run owns resident GPU
- * arrays, and the first MXFP8 prompt predicate stays unresolved until use. */
+ * arrays. The first MXFP8 prompt predicate is resolved on the preparation
+ * stream so the prompt can select the pinned lane/GEMM branch. */
 lie_status lie_cuda_qwen_modelopt_dense_face_prepare(lie_cuda_qwen_weight_prepare *,
     const lie_qwen_dense_face *,lie_cuda_qwen_modelopt_face_weights *,lie_error *);
 /* weights.py::gdn_nvfp4 and attention_nvfp4 load order, single rank.

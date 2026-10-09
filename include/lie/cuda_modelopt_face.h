@@ -27,7 +27,9 @@ lie_status lie_cuda_modelopt_face_enqueue(const lie_cuda_modelopt_face_args *,li
 /* Original Mx8Linear.prefill lazy fold predicate over the complete tiled E8M0
  * scale buffer. Caller owns four-byte device scratch and a creator stream;
  * this deliberately synchronizes once to publish the host choice (1 or 2).
- * Run only on first prefill, then retain the result in mx_prompt_fold. */
+ * Run once for each prepared MXFP8 face, then retain the result in
+ * mx_prompt_fold. Python does this lazily at first prefill; the C cold
+ * preparation resolves it before publishing a face to the warm prompt. */
 typedef struct {
     uint32_t abi_version,struct_bytes;
     void *stream;

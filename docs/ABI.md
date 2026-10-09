@@ -347,8 +347,11 @@ BF16 down result into the F32 decode slot. A face's MXFP8 prompt run requires
 the one-time exponent predicate, represented by `mx_prompt_fold` (0 unknown,
 1 prompt kernel, 2 lane kernel). `lie_cuda_modelopt_mx_fold` reads the tiled
 E8M0 scales on the creator stream and synchronizes once to publish that
-choice. The outer model owner must call it before first prompt use and retain
-the result. [Scope](ALGORITHM-PARITY.md#modelopt-mixed-face-moe-and-mxfp8-prefill-dispatch--2026-10-09).
+choice. ModelOpt face preparation now invokes it after packing each MXFP8
+run, before the cold owner publishes the weights to prompt consumers. The
+result stays in that resident run. This moves Python's lazy first-prompt
+decision into cold preparation but keeps the predicate and selected GPU
+forward path. [Scope](ALGORITHM-PARITY.md#modelopt-mixed-face-moe-and-mxfp8-prefill-dispatch--2026-10-09).
 
 The additive `lie_cuda_modelopt_embedding_*` ABI borrows a device I32 token
 array, one BF16 `[vocab,dims]` table and BF16 `[rows,copies,dims]` output.

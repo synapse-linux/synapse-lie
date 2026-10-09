@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt MXFP8 prompt dispatch closure — source conversion, 2026-10-09
+
+The complete ModelOpt text loader previously left every MXFP8 face's
+`mx_prompt_fold` at zero, while prompt validation required a resolved value.
+The cold weight-preparation owner now invokes the already ported GPU predicate
+on each resident padded E8M0 scale array after packing it. The predicate
+checks the same inclusive byte interval `[3,134]` as pinned
+`Mx8Linear.prefill` and stores choice 1 (prompt GEMM) or 2 (lane GEMM) in the
+face run before publishing the model. The temporary four-byte GPU result is
+retired on the same queue. Python resolves this on first prefill; C resolves
+it during cold preparation, before synthetic warm, so the numerical branch
+and subsequent request path agree while startup timing differs. Strict C17
+source syntax passes locally. CUDA build, output equality and matched
+performance remain unverified.
+
 ## ModelOpt C17 benchmark client and reactive handoffs — source conversion, 2026-10-09
 
 The CUDA benchmark executable now has `--backend modelopt`, a C17 client of
@@ -911,13 +926,13 @@ E8M0 exponent byte in its padded scale array is in `[3,134]`; otherwise it
 uses the lane GEMM. The C17 face dispatch now expresses that branch and
 rejects prompt execution while the predicate is unresolved. A CUDA one-time
 predicate reads the original tiled scale array on the creator stream and
-publishes the choice after completion. The outer ModelOpt owner still needs to
-invoke it lazily before each face's first prompt and retain that choice. The
-plain BF16 face path and block-FP8 face path keep their existing dispatch.
+publishes the choice after completion. The complete text loader now invokes
+it during face preparation and retains that choice in the resident run, as
+described above. The plain BF16 and block-FP8 face paths keep their dispatch.
 
-These blocks are not yet called by a complete ModelOpt model loader/forward.
-The local strict C17 syntax and whitespace checks passed; no CUDA compiler or
-leased GPU was used, so numerical and performance parity remain unverified.
+These blocks are called by the complete ModelOpt text loader/forward source.
+No CUDA compiler or leased GPU was used for this correction, so numerical
+and performance parity remain unverified.
 
 ## NVFP4 grouped expert numerical source — 2026-10-09
 

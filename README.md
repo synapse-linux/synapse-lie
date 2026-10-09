@@ -11,6 +11,8 @@ client connects the header-only one-GPU weight estimate, capacity search,
 mapped tables, cold loading, reactive I/O/GPU wake and independent serial
 State. This new path has passed local C17 source syntax only; CUDA build,
 original-weight numerical equality, memory fit and performance are pending.
+MXFP8 faces now resolve the pinned prompt GEMM versus lane GEMM predicate on
+their resident scale bytes during cold preparation, before the warm prompt.
 The ModelOpt owner also exposes its CUDA completion notice/watchdog descriptors
 for client-side `poll` alongside the existing shared I/O wake.
 The C17 ModelOpt runtime owns that I/O/CUDA/model composition and lends its
