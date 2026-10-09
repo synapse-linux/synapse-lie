@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt text backbone now has one C17 source-level `compute` entry from
+staged GPU token IDs through embedding, every TP1 decoder layer and the final
+mixer/head. It consumes the existing cold-loaded resident weights and caller
+owned State/buffer bindings. This is still not a served model: State allocation,
+PLE staging and completed numerical fault checks remain to be connected.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-text-compute-source--2026-10-09).
+
 The ModelOpt final text step now has a C17/CUDA source path for deferred MoE
 writeback, prompt end-row selection, BF16 mixer and the native-format head.
 Multiple prompt ends use a shared GPU row gather; the caller still owns

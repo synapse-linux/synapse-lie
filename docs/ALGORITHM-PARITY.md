@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt text compute source — 2026-10-09
+
+`lie_cuda_modelopt_compute_enqueue` submits the pinned TP1 text order for
+one already-staged segment: BF16 token embedding, each catalogue-ordered
+decoder with its attached PLE, then final writeback/mixer/head. The previous
+MoE pair output is borrowed into the next layer's writeback; the last pair
+feeds `finish`. Resident layer, PLE, embedding and tail pointers are checked
+against the same cold-loaded catalogue. The embedding status is reset on the
+creator's CUDA queue immediately before lookup. The caller must retain and
+check all GPU status words after completion before publishing logits.
+
+This composition does not yet own State/cache buffers, stage token/PLE rows,
+bind serving requests, or handle image features and MTP. It is source-only:
+strict local C17 syntax passed, while the CUDA targets and original-weight
+outputs are unqualified.
+
 ## ModelOpt final mixer and head source — 2026-10-09
 
 `lie_cuda_modelopt_finish_enqueue` copies the final residual streams, applies

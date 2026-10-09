@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_compute_*` is the C17 one-segment TP1 text numerical
+chain. It borrows cold-loaded ModelOpt weights and caller-staged GPU IDs,
+PLE rows and per-layer State/buffer descriptors. A NULL caller `previous`
+is replaced with each preceding layer's deferred GPU MoE result. Success is
+queue submission; the caller checks embedding, attention, MoE and gather
+faults after completion before exposing model output.
+[Scope](ALGORITHM-PARITY.md#modelopt-text-compute-source--2026-10-09).
+
 `lie_cuda_row_gather_*` is a model-independent first-dimension GPU copy for
 contiguous BF16/F32 rows, with DEVICE I64 indices and a cumulative U32 fault.
 `lie_cuda_modelopt_finish_*` binds the deferred MoE result, selected prompt

@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt text compute source — 2026-10-09
+
+The source now has one C17 call from staged token IDs through BF16 embedding,
+catalogue-ordered decoder/PLE layers and final mixer/head, using the native
+ModelOpt resident weight catalogue. State/cache allocation, PLE staging,
+completion checks and serving admission are still missing. Local strict C17
+syntax passes; no CUDA/model/performance result is claimed.
+
 ## ModelOpt final mixer and head source — 2026-10-09
 
 The pinned final writeback, prompt end-row selection, BF16 mixer and
