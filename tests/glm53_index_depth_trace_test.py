@@ -27,12 +27,24 @@ INDEX_NAMES = (
 )
 
 
+def names_for_depth(depth):
+    pools = depth // 4
+    rows = next((r for r in (8192, 16384, 32768) if pools <= r), 0)
+    threads = 512 if rows in (0, 32768) else 256
+    resident = "false" if rows == 0 else "true"
+    names = list(INDEX_NAMES)
+    names[2] = f"glm53_index::partial_topk<{rows}u, {threads}u, {resident}, true>"
+    names[6] = f"glm53_index::partial_topk<{rows}u, {threads}u, {resident}, false>"
+    return names
+
+
 class IndexDepthTraceTest(unittest.TestCase):
     def write_trace(self, path, decode_name, prompt_tokens=4096, layers=1):
         names = []
-        for _ in range(prompt_tokens // 2048 - 1):
+        for chunk_index in range(prompt_tokens // 2048 - 1):
+            depth = (chunk_index + 2) * 2048
             for _ in range(layers):
-                names.extend(INDEX_NAMES)
+                names.extend(names_for_depth(depth))
                 names.extend(["glm53_qwen_latent::latent_qk_stats(float*)"] * 32)
                 names.extend(["glm53_qwen_latent::latent_pv(float*)"] * 32)
         names.append(decode_name)
@@ -68,11 +80,36 @@ class IndexDepthTraceTest(unittest.TestCase):
                                    side_effect=AssertionError("whole-file read")):
                 result = MODULE.analyze(path, 262144, 2048, 1)
             self.assertEqual(result["decode_boundary_timestamp_ns"], boundary)
+            self.assertEqual(result["schema"], "synapse-lie.glm53-index-depth-trace.v2")
             self.assertEqual(len(result["by_prompt_depth"]), 127)
             self.assertEqual(result["by_prompt_depth"][-1]["prompt_depth_tokens"],
                              262144)
             self.assertEqual(result["expected_calls"]["exact_refine"], 127)
             self.assertEqual(result["expected_calls"]["sparse_pv"], 4064)
+            self.assertEqual(result["by_prompt_depth"][62]["selector_mode"],
+                             "resident-32768")
+            self.assertEqual(result["by_prompt_depth"][63]["selector_mode"],
+                             "streaming")
+            self.assertEqual(result["by_selector_mode"]["streaming"]["preview_topk_calls"],
+                             64)
+            self.assertEqual(result["by_selector_mode"]["streaming"]["final_topk_calls"],
+                             64)
+            self.assertEqual({mode: row["preview_topk_calls"]
+                              for mode, row in result["by_selector_mode"].items()},
+                             {"resident-8192": 15, "resident-16384": 16,
+                              "resident-32768": 32, "streaming": 64})
+
+    def test_rejects_wrong_selector_mode_at_256k(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "trace.csv"
+            self.write_trace(path, "index_scores_prefill(float*)",
+                             prompt_tokens=262144, layers=1)
+            text = path.read_text()
+            text = text.replace("partial_topk<0u, 512u, false, true>",
+                                "partial_topk<32768u, 512u, true, true>", 1)
+            path.write_text(text)
+            with self.assertRaisesRegex(ValueError, "expected 1 streaming calls"):
+                MODULE.analyze(path, 262144, 2048, 1)
 
     def test_hash_streams_multiple_blocks(self):
         with tempfile.TemporaryDirectory() as root:

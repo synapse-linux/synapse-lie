@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM long-context trace reader distinguishes selection modes — 2026-10-09 UTC
+
+The offline DSA depth-trace reader now checks the actual top-k specialization
+against each 2K chunk's ending pool count and reports preview/final time for
+resident-8K, resident-16K, resident-32K and streaming modes separately.
+Its 256K synthetic fixture passes the expected 15/16/32/64 sparse-chunk
+split and rejects a mismatched streaming dispatch. Replaying the retained
+84 MiB original-model 16K ROCm trace keeps all previous stage and layer
+durations unchanged and confirms 77 preview and 77 final resident-8K calls.
+No new GPU sample was made: .155 still refuses SSH on port 22, and .157 was
+not used. [Reader and replay](GLM53-INDEX-HIERARCHICAL-SELECT.md),
+[retained .155 refusal](../evidence/glm53-155-connectivity-20261010-r5.json).
+
 ## GLM long-context measurement boundary checked — 2026-10-09 UTC
 
 The exact optimized binary accepts both frozen original-vocabulary inputs:

@@ -89,6 +89,18 @@ marked scores across finite ties, signed zero, causal tails and nonfinite
 cases before any complete-model trial. This does not change the canonical
 token sequence or add a replacement benchmark point.
 
+The offline [depth-trace reader](../tools/glm53-index-depth-trace.py) now
+classifies the compiled preview/final specialization for every 2K chunk,
+rejects a kernel mode inconsistent with that chunk's ending pooled-row count,
+and reports their calls and durations separately for resident 8K/16K/32K
+and streaming selection. Its synthetic 256K trace verifies the expected
+15/16/32/64 sparse-chunk split. Replaying the saved original-model 16K
+trace preserves every earlier stage and layer duration and confirms 77
+preview plus 77 final calls in resident-8K mode. This prepares attribution
+of a later 256K profiler trace; it does not measure 256K or count actual
+radix iterations. [Replay and focused tests](../evidence/glm53-index-depth-trace-v2-local-r1/receipt.json),
+[new 16K report](../config/glm53-index-depth-trace-16k-v2.json).
+
 [Arithmetic, source hashes and workspace limits](../config/glm53-index-hierarchical-selector-audit.json),
 [current dual-selector bound](GLM53-INDEX-WMMA-BOUND.md),
 [saved selector component evidence](../evidence/glm53-index-topk-boundary-static-r1.json).
