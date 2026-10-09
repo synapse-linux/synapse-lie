@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt final text step now has a C17/CUDA source path for deferred MoE
+writeback, prompt end-row selection, BF16 mixer and the native-format head.
+Multiple prompt ends use a shared GPU row gather; the caller still owns
+State/buffer binding and numerical fault checks after completion.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-final-mixer-and-head-source--2026-10-09).
+
 The ModelOpt TP1 decoder now has a C17 source composition for one sequence:
 previous deferred MoE writeback, attached PLE, attention HC, GDN or attention,
 MLP HC, and routed plus shared NVFP4 MoE. It preserves the Python call order

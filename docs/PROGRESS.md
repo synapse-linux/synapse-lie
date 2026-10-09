@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt final mixer and head source — 2026-10-09
+
+The pinned final writeback, prompt end-row selection, BF16 mixer and
+native-format head have a C17/CUDA source composition. A generic GPU row
+gather preserves BF16/F32 bits for multiple prompt ends and reports invalid
+indices after completion. The outer State/buffer binder is still missing;
+this has local C17 syntax only, no CUDA build or inference result.
+
 ## ModelOpt single-segment decoder order — 2026-10-09
 
 The C17 ModelOpt decoder now composes previous deferred MoE writeback,

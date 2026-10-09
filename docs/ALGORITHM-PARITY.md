@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt final mixer and head source — 2026-10-09
+
+`lie_cuda_modelopt_finish_enqueue` copies the final residual streams, applies
+the deferred guarded MoE writeback, selects the prompt's requested end rows,
+runs the BF16 mixer readout and submits the prepared ModelOpt head face. Decode
+uses all rows; a single prompt end follows the original row slice and PSS
+copy; multiple ends use a reusable DEVICE I64 row gather for BF16 streams and
+F32 PSS, then copy selected PSS into the leading rows. The gather preserves
+raw element bits and leaves an invalid-index flag for the owner's completed
+status check. `logits=0` still runs the mixer. No HOST row-by-row copy or
+CPU neural arithmetic is introduced.
+
+This remains unbound source: the complete outer State/buffer owner and PLE
+table staging are absent. The new CUDA gather has not been compiled on the
+target or compared numerically with TensorFold.
+
 ## ModelOpt single-segment decoder order — 2026-10-09
 
 `lie_cuda_modelopt_layer_pre_moe_enqueue` now follows the pinned

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_row_gather_*` is a model-independent first-dimension GPU copy for
+contiguous BF16/F32 rows, with DEVICE I64 indices and a cumulative U32 fault.
+`lie_cuda_modelopt_finish_*` binds the deferred MoE result, selected prompt
+rows, BF16 mixer and native head face. The caller must retain and check the
+gather/MoE fault words after actual stream completion before publishing logits.
+[Scope](ALGORITHM-PARITY.md#modelopt-final-mixer-and-head-source--2026-10-09).
+
 `lie_cuda_modelopt_layer_*` accepts prepared ModelOpt resident weights and
 caller-owned GPU buffer/cache arguments for a single segment. It validates
 the selected branch and MoE weight binding before enqueuing the original
