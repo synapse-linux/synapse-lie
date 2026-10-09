@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM index-selector resident/streaming ISA screen — 2026-10-09 UTC
+
+The frozen `.157` control contains both preview and final top-512 selector
+variants. Offline gfx1151 metadata shows 115/167/169 VGPR per thread for
+8K/16K/32K resident pool specializations and 55 for streaming. All eight
+bodies report zero spills/private segment. At 128K the planner still chooses
+the 169-VGPR resident body; just beyond 128K it switches to streaming and
+may reread scores across radix passes. This rules out a *known spill* as the
+reason to force streaming earlier. An 8K-partition hierarchy could lower
+local register demand through 256K, but adds CTAs and candidate traffic;
+at 1M its full-chunk candidate keys alone consume the 256 MiB minimum
+workspace. No selector latency or original-model context rate is inferred.
+[Resource receipt](../evidence/glm53-index-selector-frozen157-isa-r1.json),
+[design and next measurement](GLM53-INDEX-HIERARCHICAL-SELECT.md).
+
 ## GLM Q8 frozen benchmark ISA audit — 2026-10-09 UTC
 
 The retained `.157` r3 benchmark executables match their frozen plan hashes.

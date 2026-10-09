@@ -9,6 +9,27 @@ score up to 68 times across those two selectors if all radix digits are
 visited. The actual digit count, cache traffic and selector time at 256K
 have not been measured.
 
+The retained `.157` r3 control executable exposes the cost of that dispatch
+choice more precisely. Its gfx1151 code object reports 115 VGPR/thread for
+the 8,192-pool resident selector, 167 for 16,384 pools, 169 for 32,768 pools,
+and 55 for the streaming selector. Preview and final bodies have the same
+VGPR count at each size. All four specializations report zero VGPR/SGPR
+spills and zero private segment; resident 32,768 and streaming each use
+25,960 bytes of LDS. Thus the 128K-resident path has high register demand,
+but **there is no observed spill** to eliminate by switching early. The
+streaming body has fewer registers because it reloads scores instead of
+holding packed keys; fewer registers alone cannot establish a win. The
+[frozen-image resource receipt](../evidence/glm53-index-selector-frozen157-isa-r1.json)
+pins the executable, source and eight preview/final function bodies. It can
+be regenerated without a model read or GPU run:
+
+```sh
+python3 tools/glm53-audit-index-selector-isa.py \
+  --plan run/glm53-lossless-rate-157-r1/bench-ready/plan.json \
+  --binary run/glm53-lossless-rate-157-r1/bench-ready/saved-index-control \
+  --output evidence/glm53-index-selector-frozen157-isa-r1.json
+```
+
 A possible exact replacement partitions the visible score row into blocks
 of 16,384 pools. One CTA per query and partition finds its local top-512
 using the existing finite signed-score/lower-ID order. A second CTA merges
@@ -19,6 +40,15 @@ element omitted from its partition's top-512 has 512 elements ranked ahead
 of it in that partition; it therefore cannot enter the global top-512.
 This argument includes equal finite scores because the packed key uses the
 original pool ID to break ties. The merge must retain that global ID.
+
+The 16,384-pool local body would still have the saved 167-VGPR resource
+profile. An 8,192-pool local body would use the saved 115-VGPR profile, but
+double the local CTA count and candidate-key traffic. At a full 2K chunk it
+would need 32 MiB of candidate keys at 128K, 64 MiB at 256K, and exactly
+256 MiB at 1M; the final case leaves no room for per-partition flags in the
+current 256 MiB minimum workspace. This makes an 8K partition a bounded
+128K/256K experiment, not an unconditional replacement for the 1M design.
+Neither local variant has been timed on the GLM selector workload.
 
 The existing nonfinite fallback is a separate requirement. Each local CTA
 must write a partition flag; the merge CTA ORs those flags per query.
@@ -52,7 +82,7 @@ may be expensive despite fewer global score rereads.
 
 The next admitted original-model long-context diagnostic should first time
 preview, exact refinement and final selection separately at the agreed
-256K point and count actual radix iterations. If selection is material,
+128K and 256K points and count actual radix iterations. If selection is material,
 compare a standalone same-input hierarchical component against the existing
 streaming selector, requiring byte-identical selected IDs and destructively
 marked scores across finite ties, signed zero, causal tails and nonfinite
