@@ -3,10 +3,10 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **15 checked, 23 open**. Two checks expose previously
+Current checklist: **16 checked, 23 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
-the final-row staging check below is a source review. These do not change
-whole-engine parity acceptance.
+the final-row staging and sampling-dispatch checks below are source reviews.
+These do not change whole-engine parity acceptance.
 
 This short list is the working gate for the pinned patched MLX model on one
 Spark GPU, physical text IDs, five-stream collective AR, affine4/group32,
@@ -142,6 +142,14 @@ and the text frontend on their separate tracks.
   not every HC generated instruction or sampler outcome.
 - [ ] Match final mixer/head numerical boundaries and greedy/stochastic
   sampling outcomes beyond the C1 numerical witnesses.
+- [x] Match selected decode/prompt sampler dispatch at source level. The
+  collective takes BF16 head logits, groups decode windows by the original
+  `sample_streams` candidate count and absolute State positions, runs nucleus
+  streams before grouped launches, and passes prompt endings serially through
+  the original `sample_rows` readback order. `cuda_qwen_collective_sample.c`
+  binds the shared `cuda_sampling_streams.c` producer to the request controller;
+  `cuda-bench-original.h` selects that path by default. Exact current-build
+  CUDA token values and whole-request outcomes remain in the open item above.
 - [ ] Match grammar masking, logprob capture and final token/logit publication
   for the selected text request path.
 - [x] Retain a sampled terminal EOS in the simplified collective comparison
