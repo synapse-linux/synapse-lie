@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM 16K timer and 128K work attribution — 2026-10-09 UTC
+
+Offline inspection of the completed r3 artifacts and the frozen C17 core
+shows the control's 11.920-second client residual outside timed executor
+prefill/decode versus about 1.488 seconds in the two later arms. The
+control's first-token-minus-prefill interval is also about 10.43 seconds
+longer, but it includes the first decode call, which has no separate timer. Sequence
+creation, GGUF mapping, HIP registration and scratch allocation occur before
+the prefill timer and could contribute; no saved phase timer attributes the
+extra time to one of them. Whole-wall differences are therefore
+not valid estimates of kernel gain. The newer source count finds 128K/16K growth of 9.0x for
+sparse PV query rows versus 65.0x for valid index scores, a 7.22x change
+in their work ratio. This is not measured GPU time. The next long-context
+diagnostic should measure index/refinement and PV together on real GLM
+physical IDs before choosing a kernel to promote.
+[Source and timer audit](../config/glm53-16k-timer-long-context-audit.json),
+[updated Kyojin comparison](GLM53-LIE-KYOJIN-COMPARISON.md).
+
 ## GLM lossless 16K rate r3 completed — 2026-10-09 UTC
 
 The canonical same-window .157 comparison reused three SHA-pinned binaries,

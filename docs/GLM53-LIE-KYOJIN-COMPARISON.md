@@ -23,11 +23,11 @@ different operations despite both using ordinary word-sized registers.
 
 | Item | LIE saved original-weight run | Kyojin published GLM |
 |---|---|---|
-| Prefill | `.157` canonical control: **262.600 tok/s** for exactly 16,384 physical IDs, one cold C1 run, 8 x 2,048 chunks, 32,768 capacity, cache off | **634 tok/s at 8K**, **637 at 32K**, then 613/589/567 at 64K/128K/256K; cold prompts after one discarded 8K request and engine-reported steady-state rates |
-| Decode | **11.819 tok/s** for 128 greedy autoregressive tokens, same control; LIE has no GLM MTP inference | **30–32 tok/s by context**, speculative MTP enabled, 256 tokens and server counters |
-| Weights and code | Original antirez GGUF; both LIE runs use the **same** 16,384-ID JSON file, SHA256 `86372469…`; its little-endian token-array SHA256 is `5fea86e2…` | Published mixed-bpw EXL3 pack; figures name source commit `39dc956`, whereas this source review pins `9b43d671640f227277dad68002679f9857aba336` |
+| Prefill | Latest `.157` same-window C1: **269.832 tok/s** saved control, **284.971 tok/s** lossless plus PV head64; exactly 16,384 physical IDs, one ordered sample per arm, 8 x 2,048 chunks, 32,768 capacity, cache off | **634 tok/s at 8K**, **637 at 32K**, then 613/589/567 at 64K/128K/256K; cold prompts after one discarded 8K request and engine-reported steady-state rates |
+| Decode | **11.896** control and **11.889 tok/s** head64 for 128 greedy autoregressive tokens; LIE has no GLM MTP inference | **30–32 tok/s by context**, speculative MTP enabled, 256 tokens and server counters |
+| Weights and code | Original antirez GGUF; all three latest LIE arms use the **same** 16,384-ID JSON file, SHA256 `86372469…`; its little-endian token-array SHA256 is `5fea86e2…` | Published mixed-bpw EXL3 pack; figures name source commit `39dc956`, whereas this source review pins `9b43d671640f227277dad68002679f9857aba336` |
 
-The 634–637 versus 262.600 numbers are a roughly 2.41–2.43x **indicative
+The 634–637 versus 284.971 numbers are a roughly 2.22–2.24x **indicative
 reported-rate difference**, not a controlled speedup measurement. Kyojin has
 no published 16K point for this series, and Kyojin prompt IDs, pack, machine
 state, source revision, warmup and measurement phase are not paired with LIE.
@@ -44,7 +44,8 @@ cannot supply a missing plain-decode GLM baseline.
 Sources: [Kyojin benchmark and method](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/doc/benchmarks.md),
 [Kyojin figure revision](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/doc/figures.json),
 [Kyojin Qwen-only decode sweep](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/README.strix-halo.md#cost-of-verify-width--and-why-single-stream-stops-near-47),
-[LIE .157 control](GLM53-ROUTED-FAST-SWIGLU.md),
+[LIE .157 current comparison](../config/glm53-lossless-rate-157-r3-results.json),
+[earlier .157 control](GLM53-ROUTED-FAST-SWIGLU.md),
 [source/archive pin and hashes](../config/glm53-kyojin-audit.json),
 [LIE .157 input plan](../config/glm53-kyojin-fast-swiglu-20261009-r2-plan.json),
 [LIE .155 input plan](../config/glm53-index-wmma-bound-model16k-155-r2-plan.json).
@@ -63,9 +64,9 @@ share of the measured gap.
 
 ## Where LIE spends the time
 
-The only saved detailed 16K stage trace for the current WMMA-index candidate
-is from `.155`, not the `.157` canonical control. It uses the same physical
-16K IDs as its own `.155` scalar comparator **and the `.157` control**, with
+The only saved detailed 16K stage trace for the WMMA-index candidate
+is from `.155`, not the latest `.157` three-arm comparison. It uses the same physical
+16K IDs as its own `.155` scalar comparator **and the `.157` arms**, with
 the 8 x 2,048/TG128/cache-off contract, but an experimental scorer and a
 different host. Its same-binary repeat gives 259.881 prefill tok/s, with
 62.902 seconds of GPU kernel activity in a 63.042-second GPU span; measured
@@ -86,16 +87,17 @@ this C1 run. These are **costs**, not removable savings.
 
 The first four families take 40.031 seconds, 63.6% of measured GPU kernel
 time. Even deleting the entire **experimental** index stage would leave over
-60 seconds of kernel work in this trace. Conversely, obtaining a Kyojin-like
-reported 16K rate would require roughly 25.7–25.8 seconds for 16,384 tokens;
-the ~36.5–36.7-second gap to LIE's `.157` control is only a scale indicator,
-because Kyojin did not publish a matched 16K run. No single small index or
-launch optimization can plausibly account for it.
+60 seconds of kernel work in this trace. The newer `.157` head64 arm measures
+57.493 seconds of executor prefill but has no matching stage trace; its
+5.610% gain cannot be assigned wholly to PV. A Kyojin-like reported
+634–637 tok/s at exactly 16K would imply about 25.7–25.8 seconds, but Kyojin
+has no matched 16K point. The gap is an indicative scale, not a kernel
+attribution.
 
 For decode in the `.155` candidate, 16.348 of 17.685 GPU-span seconds are
 kernel activity. Q8 vectors cost 5.655 s, DSA attention 2.764 s, routing
 2.188 s and IQ2 vectors 1.535 s over 128 emitted tokens. Its 7.238 tok/s is
-unstable and not a substitute for the `.157` 11.819 tok/s control. MTP changes
+unstable and not a substitute for the latest `.157` 11.896 tok/s control. MTP changes
 the number and width of trunk forwards; kernel-by-kernel optimization and MTP
 acceptance must be measured separately.
 
@@ -103,6 +105,34 @@ Sources: [saved stage trace](../config/glm53-index-wmma-bound-model16k-r2-attrib
 [same-binary repeat and variance](GLM53-INDEX-WMMA-BOUND.md),
 [LIE routed implementation](../src/models/glm53/qwen_routed.hip.cpp),
 [original IQ2/Q2 unpack](../src/models/glm53/qwen_routed_body.hip.inc).
+
+The latest three-arm result also separates executor time from client time.
+The control's 83.400-second total includes 11.920 seconds outside its measured
+60.719-second prefill and 10.760-second decode. The two later arms each have
+about 1.488 seconds outside those calls. The control's first-token-minus-prefill
+interval is also about 10.43 seconds longer, but that interval includes the
+first decode call. Subtracting all decode time from the post-first interval
+would double-count that call; the saved record cannot split its duration
+from other pre-first-token work. In the frozen C17
+core, sequence creation occurs before the prefill timer and opens the GGUF
+payload, registers the mapped weights with HIP, creates views and allocates
+scratch. Those steps are plausible cold-start contributors, but this run has
+no timer around them, so their exact share is unknown. The 13–16% apparent
+client-wall gain cannot be credited in full to the imported kernels. The measured
+prefill gain remains a one-sample observation with control-first order.
+[Timer and source audit](../config/glm53-16k-timer-long-context-audit.json).
+
+At 128K, source work shifts relative to the 16K trace. Sparse PV visits at
+most 2,051 selected keys per query after the first 2K tokens, so the number
+of sparse query rows and PV calls grows **9.0x** from 16K to 128K. The
+index scorer still produces every valid pooled-key score: its cells grow
+**65.0x** over the same range, and its minimum F32 score stores grow from
+1.35 to 87.98 GiB across the 11 DSA layers. The ratio of index cells to
+sparse PV query rows therefore grows **7.22x**. These are exact source
+counts, not GPU time or measured DRAM traffic. They explain why the 16K
+head64 result alone cannot predict 128K throughput; a long-context stage
+trace should measure index scoring/refinement and PV before selecting the
+next kernel target. [Static counts and source hashes](../config/glm53-16k-timer-long-context-audit.json).
 
 ### Executed-work geometry, not measured DRAM bandwidth
 
@@ -248,7 +278,7 @@ register live range, not this already optimized statistic load.
 | Dense GEMM choice | rocBLAS solutions are screened on live operands per shape; a winner must beat the default by 3%, is cached by arch/version, and rows <256 are excluded. | Fixed original-Q8 I8 tile path. The 7.374 s dense-Q8 family is a relevant tuning target, but Kyojin's F16 GEMM solution cannot be called on packed Q8 bytes. In this saved trace, K16384/M4096 is 88 calls and 0.979 s, not the whole mixed 2.548 s profiler bucket used in an earlier screen. A wider I8 tile already spilled 36 VGPR per lane; bit width did not prevent a performance risk. |
 | Routed experts | Expert-grouped prefill reuses an expert weight load across up to 16 rows; small MTP verify batches can enter this path. | Grouping, GPU compaction, paired gate/up, staged original IQ2/Q2 decode and 16-row buckets are **already present**. Empty bounded slots remain but their removal alone has not yielded whole-model gain. Focus on measured weight-read reuse, K-loop instructions and register occupancy, not on adding grouping again. Kyojin's visible grouped-prefill binding caps rows at 2,048, so its 4,096 outer chunk does **not** prove a 4,096-row expert kernel. |
 | Prefill chunking | Outer big-chunk policy defaults to 4,096 while preserving recurrent tail checkpoints. | Batch/routed planners currently cap at 2,048. Raising only the API-side chunk limit leaves two 2,048-row internal graphs, and LIE already skips intermediate vocabulary projections. A real port spans C17 layouts, HIP extents, KDA checkpoints, DSA causality and expert subchunking. There is no measured LIE 4,096 gain yet; see the [source audit](GLM53-KYOJIN-CHUNK-HC-AUDIT.md). |
-| DSA | Tiled matrix index scorer/top-k and two-pass sparse QK/PV with bounded score backing. | LIE already has two-pass sparse WMMA and an experimental WMMA indexer. Its scorer stage is only 4.3% of this trace. Sparse PV remains 8.056 s; the previous output split and next-value prefetch regressed. A new PV layout must show fewer transpose/fragment instructions without spills and pass exact selection/state checks. |
+| DSA | Tiled matrix index scorer/top-k and two-pass sparse QK/PV with bounded score backing. | LIE already has two-pass sparse WMMA and a WMMA indexer. The saved 16K trace assigns 4.3% to the index stage and 8.056 s to PV. The newer default-OFF head64 arm measures +5.610% complete prefill on one original-model input with unchanged output IDs, but has no stage trace. At 128K the index score count grows much faster than sparse PV rows; measure both before extrapolating this gain. |
 | KDA | Fused gate+cumsum and optional fused state/output paths; source claims +2.0% on its own 4K prefill for gate+cumsum. | LIE already ports the native fused recurrence/output and off-diagonal intra kernel, while prepare/gate-prefix/inverse/state transpose and original Q8/Q4 projections remain separate. KDA-family 6.533 s excludes those projections; a fusion estimate must count all affected families. Prior native KDA whole-model output diverged, so independent quality is a gate. |
 | Decode acceleration | MTP verification batches, grouped expert reads and small-row fused projection paths. | LIE's original catalog includes MTP weights but has no MTP execution. The original Q8_0 `G_B` projection cannot enter Kyojin's contiguous-F16 small-row gate directly. First optimize/qualify plain trunk decode, then implement state-correct MTP and measure accepted tokens per forward. |
 
@@ -263,22 +293,24 @@ Primary source: [Kyojin GEMM tuner](https://github.com/Yamz-Labs/kyojin/blob/9b4
 
 ## Decision and measurement gate
 
-1. The frozen WMMA-index full-F32-frontier quality and same-host `.157` core
-   PP/TG pair now pass on the original 16K input: all 129 frontiers are byte
-   exact and the one matched pair improves prefill by 3.94%. Repeat the
-   canonical pair with reversed order before claiming a stable whole-model
-   gain, and qualify longer-context logits before enabling the option by
-   default. The WMMA error envelope for arbitrary inputs remains unproved.
-   Do not repeat the already qualified synthetic 2K/16K index fixture.
+1. The earlier WMMA-index full-F32-frontier quality and same-host `.157` core
+   PP/TG pair pass on the original 16K input: all 129 frontiers are byte
+   exact and that matched pair improves prefill by 3.94%. The newer lossless
+   plus head64 arm measures +5.610% versus its saved WMMA-index control in
+   one ordered sample, with identical generated IDs. Neither result proves
+   repeatability or longer-context logits. Keep these options opt-in until
+   those gates pass; do not rerun the qualified synthetic 2K/16K fixture.
 2. For a larger prefill contribution, inspect the **actual 18.068 s expert
-   path** and 8.056 s PV path at compiled-ISA level. Prototype one
+   path** and the index/PV paths at compiled-ISA level. Prototype one
    original-format change at a time, with same-bit operands/accumulation and
    register/LDS/spill comparison before a component run. A fixed register
    width is not sufficient evidence of an equal kernel cost.
-3. Evaluate 4,096-token outer chunks only as an end-to-end graph/state change;
-   retain a 2,048-token expert subpath if Kyojin's same internal boundary is
-   needed. Measure 2K, 16K and then the longer context curve after exact
-   state/output and the diagnostic point pass.
+3. Before a full long-context curve, profile a canonical original-model
+   128K point with real tokenizer-calibrated IDs and exact state/output
+   checks. The index-to-PV source work ratio is 7.22x its 16K value there.
+   Evaluate 4,096-token outer chunks only as an end-to-end graph/state
+   change; retain a 2,048-token expert subpath if Kyojin's internal
+   boundary is needed.
 4. A definitive cross-project rate attribution needs the **same host**, prompt
    token stream, context capacity, cache/cold-state rule, power profile,
    prefill timer boundary and warmed/untuned state, plus profiler traces for
@@ -288,6 +320,6 @@ Primary source: [Kyojin GEMM tuner](https://github.com/Yamz-Labs/kyojin/blob/9b4
    one of its mechanisms here.
 
 These steps preserve the current original GGUF weights and the existing
-quality contract. No GPU job or model conversion was performed for this
-analysis. Any future GPU run follows the repository's five-lease coordination
-protocol.
+quality contract. This timer/scaling audit added no GPU job or model
+conversion. Any future GPU run follows the repository's five-lease
+coordination protocol.

@@ -57,15 +57,15 @@ launch macro straddled a preprocessor branch; the second exited 2 because the
 control kernel became unused under the new option. Both source defects were
 fixed before the successful build. No GPU numerical fixture, original-model
 quality run or PP/TG benchmark has run for this candidate. The .155 host
-continues to refuse SSH on port 22. Q2's r4 window owns the .157 handover;
-GLM declared exact non-use and will not stage this candidate there.
+refused SSH on port 22 during preparation. Q2's r4 window then owned the
+.157 handover; GLM declared exact non-use and did not stage this candidate.
 
 The initial numerical gate is the existing DSA batch fixture on an admitted
 nonperformance GPU. Next compare the one-row and row4 score kernels directly
 on identical 16K-shaped inputs before considering an original-model C1
 comparison; a 128K-shaped component can then test the scaling hypothesis.
-The saved lossless three-arm rate plan uses older SHA-pinned binaries and is
-unaffected.
+The later [lossless three-arm rate plan](../config/glm53-lossless-rate-157-r3-results.json)
+used older SHA-pinned binaries and completed without this row4 option.
 
 The component gate is now an existing-build-tree GPU test target,
 `test_glm53_index_row4_gpu`, with 2K-boundary and 16K-shaped cases by default
@@ -77,6 +77,16 @@ replace `synapse-lie-bench`. Local CMake configure and masked-GPU compilation
 pass; **the GPU test has not run**. The first direct build command exited 2
 because the preexisting build tree had not been regenerated to add the new
 target; configure and rebuild then exited 0. [Fixture preparation](../evidence/glm53-index-row4-component-ready-r1.json).
+
+The fixture compares row4 with the one-row **scalar F32** scorer. The current
+canonical 16K control uses a bounded WMMA scorer plus exact refinement, so
+winning this component pair would not by itself beat the actual control.
+At 128K the index produces 65.0x as many valid score cells as at 16K while
+sparse PV query rows grow 9.0x. A canonical long-context stage profile must
+first show whether index work dominates enough to justify testing this exact
+F32 fallback against the WMMA path; no extra row4 GPU window is scheduled
+from the scalar-only component preparation.
+[Timer and scaling audit](../config/glm53-16k-timer-long-context-audit.json).
 
 [Local build and source receipt](../evidence/glm53-index-row4-local-r1.json),
 [coordination declaration](../config/glm53-non-use-157-halo-q2-core19-r4.json).

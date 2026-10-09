@@ -96,3 +96,10 @@ window's collection hashes, independent review and five-lease strong closure
 pass. These rates do not establish repeatability or long-context gain, and
 the option remains default OFF pending those gates.
 [Rate result](../config/glm53-lossless-rate-157-r3-results.json).
+
+The sparse PV loop caps selected keys at 2,051 after 2K, so its 128K/16K
+query-row count grows 9.0x. The index scorer's complete score cells grow
+65.0x over the same prompt depths. The 16K head64 gain therefore cannot be
+assumed to persist as the same percentage at 128K; stage timing on the
+original model is the next useful long-context diagnostic.
+[Source-count audit](../config/glm53-16k-timer-long-context-audit.json).

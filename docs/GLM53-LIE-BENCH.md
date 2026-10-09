@@ -26,6 +26,19 @@ builds the benchmark, not a new HTTP server or complete OpenAI GLM provider.
 The generic CLI's Qwen-era “thinking off” help does not change GLM's actual Low
 template. Catalog `ar_ready=0` still describes catalog-only admission.
 
+The core suite records client total/first-token time from submission and
+separate executor-call durations. Sequence creation happens before the first
+timed prefill call; for GLM it maps the original GGUF, registers the mapping
+with HIP, creates weight views and allocates state scratch. The latest 16K
+control-first run has 11.920 seconds outside measured prefill/decode versus
+about 1.488 seconds in two later arms. The control also has about 10.43
+seconds more first-token-minus-prefill time; that interval includes the
+first decode call, which was not timed separately. The saved events cannot
+attribute the difference to sequence registration. Compare PP/TG from the
+executor durations and do not infer a
+kernel gain from the larger client-wall difference.
+[Timer audit](../config/glm53-16k-timer-long-context-audit.json).
+
 ```sh
 python tools/prepare-glm53-lie-bench.py EXISTING-QUALIFIED-LIE-SOURCE
 python tools/prepare-glm53-qwen-kernels.py EXISTING-QUALIFIED-QWEN-SOURCE

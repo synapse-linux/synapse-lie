@@ -6,8 +6,11 @@ the saved control, 272.10 for lossless imports and 284.97 for imports plus
 sparse-PV head64 (+5.61% versus control). Decode stays near 11.9 tokens/s
 and all 128 generated IDs match. These are single ordered samples; the
 whole-wall control has an unexplained 11.92-second residual outside measured
-prefill/decode, so its larger apparent wall gain is not attributed to the
-kernels. The window is strongly closed. The
+prefill/decode, so its larger apparent wall gain is not a kernel-gain
+estimate. [Timer and long-context source analysis](config/glm53-16k-timer-long-context-audit.json)
+finds a longer first-token delay without attributing its cause and counts 65×
+more index score cells but 9× more sparse-PV query rows at 128K than at 16K;
+these counts are not 128K rates. The window is strongly closed. The
 earlier eight-command gate was
 superseded after its F16 Q2 arm diverged in the .155 original-model check.
 An independent [four-row F32 prefill scorer](docs/GLM53-INDEX-ROW4.md) is
