@@ -63,17 +63,18 @@ calls it yet; local C17 syntax passed, while CUDA output parity is unverified.
 
 The existing `weights.py::face` GPU preparation is now exposed for every
 ordinary ModelOpt projection, rather than only MoE shared experts. A C17
-branch preparation follows the pinned single-rank loading order: GDN input
-face, convolution BF16, A_log F32, dt_bias F32, norm BF16, output face;
+branch preparation follows the pinned single-rank loading order: GDN GPU
+channels, input face, convolution BF16/index_select, A_log F32, dt_bias F32,
+norm BF16, output face;
 attention input face, output face, then q/k/index-q/index-k F32 `cscale`.
 BF16/F16/F32 checkpoint parameters convert on the GPU. The prepared face
 runs retain MXFP8, block-FP8 and BF16 storage instead of dequantizing all
 linears to a common format.
 
 The original GDN `conv.index_select` and its GPU channel construction are
-not yet invoked by this ModelOpt branch preparation. For the currently
-supported one-rank model, those indices are the identity, so the resident
-values are the same, but the cold-load operation graph is not fully 1:1.
+now invoked by this ModelOpt branch preparation. The single-rank indices are
+the identity, but the original GPU arange/add/cat/select operations still run
+in the pinned cold-load order. The final convolution values are unchanged.
 The outer ModelOpt model loader/forward still does not call this path. Local
 strict C17 syntax passed with a declaration-only CUDA runtime stub; CUDA
 compilation and model numerical/performance comparison remain unverified.

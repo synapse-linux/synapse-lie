@@ -16,7 +16,8 @@ read-out and the mixed MXFP8/block-FP8/BF16 shared-expert MoE path on CUDA.
 The BF16 HC resident weight path now converts its down/up matrices and F32
 norm in the pinned loading order, including F16/F32 source norms.
 The same face loader now prepares ordinary GDN and attention projections
-in their original storage formats and read order. The outer ModelOpt model
+in their original storage formats and read order, including GDN's explicit
+GPU channel selection. The outer ModelOpt model
 owner and numerical branch forward remain to be connected.
 The original per-layer GPU norm means and host scale/delta classification
 also have a ModelOpt source path; the outer loader still must invoke it.

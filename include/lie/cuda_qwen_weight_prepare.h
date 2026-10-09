@@ -190,7 +190,9 @@ typedef struct {
 lie_status lie_cuda_qwen_modelopt_dense_face_prepare(lie_cuda_qwen_weight_prepare *,
     const lie_qwen_dense_face *,lie_cuda_qwen_modelopt_face_weights *,lie_error *);
 /* weights.py::gdn_nvfp4 and attention_nvfp4 load order, single rank.
- * GDN parameters: conv BF16, A_log F32, dt_bias F32, norm BF16.
+ * GDN first constructs q/k/v I64 channel indices on GPU, then selects the
+ * BF16 conv rows on GPU after input-face loading, even when TP1 is identity.
+ * Other parameters: A_log F32, dt_bias F32, norm BF16.
  * Attention parameters: q/k/index-q/index-k F32 cscale. */
 typedef struct {
     lie_cuda_qwen_modelopt_face_weights input,output;

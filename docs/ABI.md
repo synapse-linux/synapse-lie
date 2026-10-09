@@ -37,8 +37,8 @@ face, and `lie_cuda_qwen_modelopt_branch_prepare` groups GDN or attention
 faces with their typed resident parameter arrays. Both borrow the existing
 creator-owned preparation scope and persistent allocation callbacks. The
 branch ABI carries element counts and kind, without HTTP or benchmark state.
-Its GDN one-rank identity channel copy is still distinct from TensorFold's
-explicit GPU `index_select` cold-load operation.
+Its GDN path now builds I64 q/k/v channels and runs GPU convolution
+`index_select` even for the one-rank identity mapping.
 `lie_cuda_qwen_modelopt_layer_prepare` composes the two HC preparations,
 selected branch and MoE within the same pinned scope, and reports which
 plain or shared-face resident union member is live. Attached PLE and the

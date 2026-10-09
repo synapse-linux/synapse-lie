@@ -651,6 +651,32 @@ static lie_status modelopt_direct_bf16(lie_cuda_qwen_weight_prepare *p,
     }
     return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt BF16 source loan slots exhausted");
 }
+static lie_status gdn_channels(lie_cuda_qwen_weight_prepare *,const lie_qwen_branch_sources *,
+    lie_cuda_span *,lie_cuda_span *,lie_error *);
+static lie_status take_component(lie_cuda_qwen_weight_prepare *,const lie_weight_component *,
+    lie_cuda_span *,lie_error *);
+static lie_status select_rows(lie_cuda_qwen_weight_prepare *,lie_cuda_span,uint32_t,uint32_t,
+    uint32_t,lie_cuda_span,lie_cuda_span,lie_cuda_span,lie_error *);
+static lie_status modelopt_conv_select(lie_cuda_qwen_weight_prepare *p,
+    const lie_weight_component *component,uint32_t rows,uint32_t taps,
+    lie_cuda_span channels,lie_cuda_span guard,lie_cuda_span *out,lie_error *e) {
+    uint32_t count;
+    lie_status s=modelopt_value_count(component,&count,e);if(s!=LIE_OK)return s;
+    if(count!=(uint64_t)rows*taps)
+        return fail(e,LIE_INVALID,"ModelOpt GDN convolution shape differs from selected channels");
+    lie_cuda_span source={0};
+    if(component->info->dtype==LIE_WEIGHT_BF16) {
+        s=take_component(p,component,&source,e);if(s!=LIE_OK)return s;
+    } else {
+        s=modelopt_bf16(p,component,count,&source,e);if(s!=LIE_OK)return s;
+    }
+    s=resident(p,(uint64_t)count*2,out,e);if(s!=LIE_OK)return s;
+    s=select_rows(p,source,rows,taps,2,channels,*out,guard,e);if(s!=LIE_OK)return s;
+    if(component->info->dtype!=LIE_WEIGHT_BF16) {
+        s=release_temporary(p,source,e);if(s!=LIE_OK)return s;
+    }
+    return retire_loans(p,e);
+}
 lie_status lie_cuda_qwen_modelopt_branch_prepare(lie_cuda_qwen_weight_prepare *p,
     const lie_qwen_modelopt_branch_view *host,uint32_t kind,lie_qwen_norm_mode mode,
     lie_cuda_qwen_modelopt_branch_weights *out,lie_error *e) {
@@ -658,6 +684,26 @@ lie_status lie_cuda_qwen_modelopt_branch_prepare(lie_cuda_qwen_weight_prepare *p
     if(!host || !out || (kind!=LIE_QWEN_LINEAR && kind!=LIE_QWEN_ATTENTION) ||
        (mode!=LIE_QWEN_NORM_SCALE && mode!=LIE_QWEN_NORM_DELTA))
         return fail(e,LIE_INVALID,"Invalid ModelOpt branch preparation request");
+    lie_cuda_span channels={0},guard={0};
+    uint32_t conv_rows=0,conv_taps=0;
+    if(kind==LIE_QWEN_LINEAR) {
+        if(host->input.parts!=4 || !host->input.part[0].rows ||
+           !host->input.part[1].rows ||
+           host->input.part[1].rows>=host->input.part[0].rows ||
+           (host->input.part[0].rows-host->input.part[1].rows)%2) {
+            s=fail(e,LIE_INVALID,"Invalid ModelOpt GDN QKV channel partition");goto failed;
+        }
+        conv_rows=host->input.part[0].rows;
+        uint32_t key_rows=(conv_rows-host->input.part[1].rows)/2;
+        lie_qwen_branch_sources geometry={.key_rows=key_rows,
+            .value_rows=host->input.part[1].rows,.conv_rows=conv_rows};
+        s=gdn_channels(p,&geometry,&channels,&guard,e);if(s!=LIE_OK)goto failed;
+        uint32_t count;s=modelopt_value_count(&host->parameter[0],&count,e);if(s!=LIE_OK)goto failed;
+        if(!conv_rows || count%conv_rows || !count/conv_rows || count/conv_rows>32) {
+            s=fail(e,LIE_INVALID,"Invalid ModelOpt GDN convolution taps");goto failed;
+        }
+        conv_taps=count/conv_rows;
+    }
     s=modelopt_face(p,&host->input,&out->input,e);if(s!=LIE_OK)goto failed;
     if(kind==LIE_QWEN_ATTENTION) {
         /* attention_nvfp4 constructs both faces before its cscale calls. */
@@ -671,7 +717,9 @@ lie_status lie_cuda_qwen_modelopt_branch_prepare(lie_cuda_qwen_weight_prepare *p
         /* gdn_nvfp4 reads conv, A_log, dt_bias and norm before its output face. */
         for(uint32_t i=0;i<4;++i) {
             s=modelopt_value_count(&host->parameter[i],&out->parameter_count[i],e);if(s!=LIE_OK)goto failed;
-            s=(i==0 || i==3)?modelopt_resident_bf16(p,&host->parameter[i],
+            s=i==0?modelopt_conv_select(p,&host->parameter[i],conv_rows,conv_taps,
+                channels,guard,&out->parameter[i],e):
+                i==3?modelopt_resident_bf16(p,&host->parameter[i],
                 out->parameter_count[i],&out->parameter[i],e):
                 modelopt_plain_norm(p,&host->parameter[i],out->parameter_count[i],
                 LIE_QWEN_NORM_SCALE,&out->parameter[i],e);
