@@ -218,6 +218,16 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   numerical guard and reactive retirement remain additional control work.
   This closes source selection for greedy sampling, not current GPU numerical
   or timing acceptance. [Caller ledger](MLX-AR-CALLER-LEDGER.md).
+- [x] Selected MLX router source/ISA coordinates now have a hash-pinned
+  symbolic check for all four original BM/BN/BK and warp-grid shapes. Every
+  native `cp.async` shared tile cell is written once; all A/B `ldmatrix.x4`
+  provider sectors and MMAv2 operand coordinates cover their logical matrices;
+  every output cell has one owner. The final 513th expert tile has one live
+  row and masked zero-fill for the rest. This closes logical source-coordinate
+  selection, not emitted register bits, dynamic async scheduling, numerical
+  equality or throughput.
+  [Reproducer](../tools/verify_router_mma_coordinates.py),
+  [receipt](benchmarks/2026-10-09/router-mma-coordinate-source-r1.json).
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,
@@ -2471,7 +2481,9 @@ numerical behavior or model execution.
   waits and instruction correspondence; grouped projection setup/dispatch
   installed acceptance. Cached original SM121 TTGIR/PTX now confirms the four
   selected shapes, warp grids, swizzle, x4 matrix-load type, wait-group constants
-  and shared-byte declarations; current native generated output is still open.
+  and shared-byte declarations. A [source/ISA coordinate proof](benchmarks/2026-10-09/router-mma-coordinate-source-r1.json)
+  covers native logical A/B operands and output cells; current native generated
+  registers, addresses and async execution are still open.
 - [x] Selected router D2560/NE513 compile-time parameters, compiler-inferred
   vec8/perPhase1/maxPhase8 shared swizzle and complete A/B x4 matrix-load source,
   with original operand register/MMA K order

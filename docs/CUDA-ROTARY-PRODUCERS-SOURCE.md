@@ -76,9 +76,10 @@ quantized K promotes it for KV4/KV8 coding; BF16-cache Q/K and index queries
 store the already rounded words without a promotion. LIE checks each final
 BF16 exponent directly before publication, equivalent to the previous
 promotion plus `isfinite` for every BF16 encoding. The quantized branch keeps
-its required BF16-to-FP32 boundary and numerical operations. This edit has
-not been compiled or run; generated instruction and fault correspondence
-remain open.
+its required BF16-to-FP32 boundary and numerical operations. The later
+[grouped CUDA build](benchmarks/2026-10-09/mlx-bf16-guard-build-r1.json)
+compiles and links this edit; generated instruction, model-value and fault
+correspondence remain open.
 
 ## Actual callers and remaining gates
 

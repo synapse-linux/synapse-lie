@@ -124,8 +124,10 @@ A later source edit keeps the same two packed words and replaces the final
 LIE-only `BF16 -> FP32 -> isfinite` guard with an exponent-bit test. BF16 to
 FP32 conversion preserves whether the eight exponent bits are all ones, so
 the guard decision is identical for all 65,536 BF16 encodings. The source
-retains the same output words and single BF16 rounding. This edit has no
-current CUDA build, fault injection or performance evidence.
+retains the same output words and single BF16 rounding. The later
+[grouped CUDA build](benchmarks/2026-10-09/mlx-bf16-guard-build-r1.json)
+compiles and links this edit; it has no fault-injection, model-value or
+performance evidence.
 
 ## Deferred acceptance
 

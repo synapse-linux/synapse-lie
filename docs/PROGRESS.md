@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected MLX router MMA coordinates — 2026-10-09
+
+A hash-pinned source/ISA verifier checks all four selected router shapes
+against the retained original generated-shape receipt. Native `cp.async`
+staging covers each shared BF16 cell once; `ldmatrix.x4` A/B coordinates and
+the final MMAv2 output owner cover the original logical `tl.dot` matrices.
+It also checks the masked final tile for the shared gate's 513th expert row.
+This narrows the router gap to actual generated addresses/register bits,
+asynchronous execution, numerical results and performance. It runs locally
+without a CUDA compiler, GPU or model.
+[Reproducer](../tools/verify_router_mma_coordinates.py) and
+[receipt](benchmarks/2026-10-09/router-mma-coordinate-source-r1.json).
+
 ## Preparation final BF16 promotion follows original consumers — 2026-10-09
 
 The selected attention preparation source now promotes rounded Q/K BF16 to
