@@ -1,6 +1,41 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Core-19 failure analysis
 
+## Reasoning-enabled Q2: interrupted first task
+
+The October9 `581c6d8b` run passes the selected original-Q2 HTTP reasoning,
+tools and metrics controls, then stalls after its first terminal action batch.
+It is deliberately stopped for diagnosis with zero graded tasks. This is not a
+timeout result or a 0/19 score. All owned processes are closed and leases released.
+The [interruption receipt](validation/core19-reasoning-interruption-2026-10-09.json)
+preserves the complete collected evidence, actual failures and closure.
+
+The server accounts for53,567 generated tokens,53,323 reasoning tokens and four
+semantic validation errors, including the initial control probe. Only one agent
+step reaches the saved trajectory. The installed Harbor client raises on a
+`length` finish, discards the separate thought from the truncated continuation,
+and recursively retries. Failed replies do not become saved agent steps.
+The whole-agent deadline bounds this repeated work. An EOS inside an unclosed
+thought produces a distinct semantic error; reaching the length cap alone does
+not. The old logs cannot identify all four validation failures because those
+raw responses were not retained.
+
+The admitted profile is greedy. The independently pinned Gufo `f783fedb`
+model preset for Qwen with thinking is temperature1, top_p0.95, top_k20 when
+the client does not override them. That difference is established in source;
+its causal effect is not yet measured. The successful historical Gufo19/19 run
+uses UD-Q4 and unknown effective sampling overrides, so it is not a matched Q2
+comparison. The native template already passes11,028 upstream oracle cases.
+The short prompt also fits the RAM checkpoint budget with no eviction; cache
+saturation cannot explain this stall, while numerical restore parity remains open.
+
+Next: retain raw SSE and exact requests for a bounded deterministic first-turn
+replay, compare first/repeated second-prompt execution, then greedy versus the
+pinned model preset at equal output budgets. The original first assistant JSON
+was normalized by ATIF, so even a successful deterministic replay must be labeled
+a reconstruction, not a recovered original HTTP body. No task or grader changes
+are part of this diagnostic. Full Core-19 resumes after the cause is addressed.
+
 ## Source corrections
 
 The gaps below describe the frozen failing runtime. `feature/core-reasoning`

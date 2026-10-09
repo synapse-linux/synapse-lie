@@ -1,6 +1,22 @@
 # DS4 / synapse-lie coordination
 
-## Reasoning Q2 Core-19 admitted — 2026-10-09
+## Reasoning Q2 Core-19 interrupted and strongly closed — 2026-10-09
+
+The admission below is historical. Root interrupts the stalled first task for
+diagnosis, retaining the session/window exits1 and zero graded task receipts.
+Independent collection verifies159 files; review exits0. The original five
+FDs close at09:13:19.031204 UTC, release
+`0f881ab704e8656bf89cad5ffcad26b9e377f0f575cce4063a3591b9700070a8`;
+strong closure is
+`003103aba0a37be9903e93cb110c832c3fec3bc7d94f89cd79376d03f1295e2d`.
+Two full process scans, empty KFD, free ports8000/19880, absent owned containers,
+unchanged eight model stats and all five original leases verified free establish
+closure. All four final notices are delivered. A first collection port-bind
+failure is retained; the later collection/review succeeds. Root has no job,
+FD, lease, waiter or reservation on `.157`; no later diagnostic is admitted.
+See the [closure receipt](development/validation/core19-reasoning-interruption-2026-10-09.json).
+
+### Historical admission
 
 The `581c6d8b` HIP build finishes with exit 0, independently collected/reviewed while
 the original five descriptors remain held. Its release is `17ecdb78`, strong
@@ -22,7 +38,7 @@ is 3 h; the workload window is 12 h followed by at most 30 min for independent
 collection/review. A bounded local watcher handles
 collection/hash, independent saved-artifact review, whole-group/container
 closure, original five-FD release and four final notices for this window only.
-Those obligations are pending; no final reward or release is claimed. There is
+Those obligations were pending at this start snapshot and are now closed above. There is
 no automatic GPU retry or future grant. The original harness retains omitted
 reasoning history; the separate probe tests preservation when supplied.
 The [portable receipt](development/validation/core-reasoning-halo-2026-10-09.json)

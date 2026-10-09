@@ -28,7 +28,15 @@ not numerical or performance qualification.
 Unchanged full Core-19 starts at 08:27:17 UTC with Q2, native context 262,144,
 prefill chunk 2,048, RAM cache 4,096 MiB, C1, greedy AR, thinking ON/xhigh,
 output limit 16,384 and MTP/SSD off.
-The first task is running; no final score or closure is claimed. The original
+The run is intentionally interrupted before the first task finishes: one agent
+step, 53,567 generated tokens including 53,323 reasoning tokens, and four
+semantic validation errors. These counts include the initial HTTP controls.
+There are zero graded tasks; this is not a 0/19 score. Collection, independent
+review and strong closure finish at 09:13 UTC; all five original leases are
+released and four peers notified. The [interruption receipt](development/validation/core19-reasoning-interruption-2026-10-09.json)
+preserves actual exits and raw evidence. A short separately admitted sampling
+and prefix-restore diagnostic is being prepared; no new GPU run is admitted.
+The original
 Terminus client keeps `interleaved_thinking=false`; core history preservation
 is tested separately in the probe. The [HIP/probe/start receipt](development/validation/core-reasoning-halo-2026-10-09.json)
 preserves source/binary identities, actual commands and bounded raw evidence.

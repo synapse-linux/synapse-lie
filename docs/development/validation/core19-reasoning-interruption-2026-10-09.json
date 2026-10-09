@@ -1,0 +1,779 @@
+{
+  "schema": "synapse-lie.core19-reasoning-interruption.v1",
+  "recorded_at": "2026-10-09T09:21:15.308621+00:00",
+  "state": "INTENTIONALLY_INTERRUPTED_UNSCORED_COLLECTED_REVIEWED_STRONGLY_CLOSED",
+  "source_commit": "581c6d8bd78029cb7fb106f4bfeda00a0439c641",
+  "manifest_sha256": "206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671",
+  "completed_tasks": 0,
+  "task_score": null,
+  "first_task": "break-filter-js-from-html",
+  "completed_agent_steps": 1,
+  "generated_tokens": 53567,
+  "reasoning_tokens": 53323,
+  "output_validation_errors": 4,
+  "interruption": {
+    "at_utc": "2026-10-09T09:09:36.777290+00:00",
+    "manifest_sha256": "206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671",
+    "reason": "Stop owned full suite for diagnosis after first task remains at one completed agent step with reasoning truncation and output-validation errors. Preserve incomplete trial; no reward or full-suite score inferred. No workload/profile mutation or GPU restart.",
+    "target": {
+      "name": "q2",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-core19-q2-20261009-r1/session.py",
+        "q2"
+      ],
+      "started_at": "2026-10-09T08:26:48.637898+00:00",
+      "pid": 305422,
+      "start_ticks": 9404146
+    },
+    "signal": "SIGTERM to pinned session controller; existing owned cleanup remains responsible",
+    "pre_stop_metrics": {
+      "schema": "synapse-lie.llm.v1",
+      "ready": true,
+      "backend": {
+        "engine": "gufo-embedded-f783fedb",
+        "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+        "build_id": "halo-reasoning-linked-r2",
+        "ownership": "delegated",
+        "dense_sampling": "lie-c17-dense",
+        "state": "READY",
+        "model": "qwen3.8-flash-next",
+        "synthetic": false,
+        "hardware_qualified": false,
+        "native_batching": false,
+        "native_batch_capacity": 1,
+        "tools": true,
+        "tool_streaming": "buffered-complete-turn",
+        "context_tokens": 262144,
+        "rope_scaling": "native",
+        "max_output_tokens": 16384,
+        "max_request_bytes": 8388608,
+        "max_messages": 1024,
+        "vision": false,
+        "max_images": 0,
+        "mtp": false,
+        "max_decode_output_tokens": 1,
+        "snapshot_restore": false,
+        "prefix_state": true,
+        "state_format": "ds4-kvc-payload",
+        "steering": {
+          "admitted": false,
+          "ffn": 0.0,
+          "attention": 0.0,
+          "host_vector_bytes": 0,
+          "device_vector_bytes": 0,
+          "bank_file_sha256": "",
+          "bank_scope_sha256": "",
+          "prefix_state_supported": true,
+          "scope": "model_admission_vector_data_excludes_allocator_overhead_and_workspaces"
+        },
+        "error": null
+      },
+      "cache": {
+        "kind": "ram-prefix-checkpoints",
+        "enabled": true,
+        "ssd_enabled": false,
+        "retention_policy": "ds4-time-token-byte-utility-v1",
+        "checkpoint_compression": true,
+        "checkpoint_codec": "byte-plane4-zstd1-v1",
+        "checkpoint_policy": {
+          "kind": "ds4",
+          "text_prefix": true,
+          "capture_finish": true,
+          "min_tokens": 512,
+          "cold_max_tokens": 30000,
+          "continued_interval_tokens": 10000,
+          "boundary_trim_tokens": 32,
+          "boundary_align_tokens": 2048
+        },
+        "ssd": {
+          "enabled": false,
+          "retention_policy": "lru",
+          "checkpoint_compression": false,
+          "checkpoint_codec": "byte-plane4-zstd1-v1",
+          "quota_bytes": 0,
+          "disk_bytes": 0,
+          "allocated_bytes": 0,
+          "staging_budget_bytes": 0,
+          "index_bytes": 0,
+          "index_budget_bytes": 0,
+          "staging_bytes": 0,
+          "peak_staging_bytes": 0,
+          "entries": 0,
+          "pending": 0,
+          "lookups": 0,
+          "hits": 0,
+          "misses": 0,
+          "writes": 0,
+          "evictions": 0,
+          "skipped": 0,
+          "errors": 0,
+          "cancelled": 0,
+          "read_bytes": 0,
+          "written_bytes": 0,
+          "read_ns": 0,
+          "write_ns": 0
+        },
+        "accounting": "payload, descriptors and metadata; index separately bounded; excludes allocator/driver overhead",
+        "budget_bytes": 4294967296,
+        "retained_bytes": 2928678752,
+        "peak_retained_bytes": 2928678752,
+        "index_bytes": 1664,
+        "index_budget_bytes": 16777216,
+        "lookups": 14,
+        "hits": 6,
+        "misses": 8,
+        "reused_tokens": 12837,
+        "captures": 9,
+        "evictions": 0,
+        "skipped": 0,
+        "entries": 9,
+        "expanded_bytes": 2928678752,
+        "compression_attempts": 9,
+        "compressed_captures": 0
+      },
+      "scheduler": {
+        "mode": "single-owner-reactive-ready-batch",
+        "queued": 0,
+        "active": 1,
+        "output_blocked": 0,
+        "executor": {
+          "scope": "owner_dispatch_intervals",
+          "phase": "decode",
+          "prefill_started": 11,
+          "prefill_returned": 11,
+          "decode_started": 53580,
+          "decode_returned": 53579,
+          "mtp_drafted_tokens": 0,
+          "mtp_accepted_tokens": 0,
+          "decode_batches": 0,
+          "decode_batch_rows": 0,
+          "decode_single_calls": 53580,
+          "cancel_during_prefill": 0,
+          "cancel_during_decode": 0
+        },
+        "max_active": 1,
+        "admission_capacity": 8,
+        "generated_tokens": 53567,
+        "reasoning_tokens": 53323,
+        "completed": 13,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 4
+      },
+      "throughput": {
+        "scope": "completed_executor_calls",
+        "mean_scope": "core_lifetime",
+        "instant_scope": "current_one_second_service_chunk",
+        "prefill": {
+          "calls": 11,
+          "tokens": 3280,
+          "duration_ns": 7513124559,
+          "failed_calls": 0,
+          "chunk_calls": 2,
+          "chunk_tokens": 352,
+          "chunk_ns": 1027947321,
+          "valid": true,
+          "instant_tokens_per_second": 342.4299989006927,
+          "mean_tokens_per_second": 436.56936261902854
+        },
+        "decode": {
+          "calls": 53579,
+          "tokens": 53567,
+          "duration_ns": 2443328735656,
+          "failed_calls": 0,
+          "chunk_calls": 13,
+          "chunk_tokens": 13,
+          "chunk_ns": 592294778,
+          "valid": true,
+          "instant_tokens_per_second": 21.948530500128772,
+          "mean_tokens_per_second": 21.923779317242793
+        },
+        "cached_tokens": 12837,
+        "cache_count_valid": true
+      },
+      "memory": null,
+      "speculation": null,
+      "latency": null
+    },
+    "pre_stop_session": {
+      "state": "RUNNER",
+      "variant": "q2",
+      "started_at": "2026-10-09T08:26:48.676511+00:00",
+      "commands": [
+        {
+          "name": "reasoning-probe",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-core19-q2-20261009-r1/probe.py"
+          ],
+          "started_at": "2026-10-09T08:26:59.709605+00:00",
+          "identity": {
+            "pid": 305478,
+            "state": "R",
+            "group": 305422,
+            "session": 305422,
+            "start_ticks": 9405253
+          },
+          "actual_exit_code": 0,
+          "ended_at": "2026-10-09T08:27:16.715281+00:00"
+        },
+        {
+          "name": "doctor",
+          "argv": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-core19-q2-20261009-r1/q2/benchmark/terminal_bench.py",
+            "doctor",
+            "--endpoint",
+            "http://127.0.0.1:8000/v1",
+            "--model",
+            "qwen3.8-flash-next",
+            "--suite",
+            "core19"
+          ],
+          "started_at": "2026-10-09T08:27:16.717401+00:00",
+          "identity": {
+            "pid": 305487,
+            "state": "R",
+            "group": 305422,
+            "session": 305422,
+            "start_ticks": 9406954
+          },
+          "actual_exit_code": 0,
+          "ended_at": "2026-10-09T08:27:17.721364+00:00"
+        },
+        {
+          "name": "runner",
+          "argv": [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-core19-q2-20261009-r1/q2/benchmark/terminal_bench.py",
+            "run",
+            "--endpoint",
+            "http://127.0.0.1:8000/v1",
+            "--model",
+            "qwen3.8-flash-next",
+            "--suite",
+            "core19",
+            "--platform",
+            "strix-halo",
+            "--model-name",
+            "Qwen3.8-Flash-Next",
+            "--engine",
+            "synapse-lie",
+            "--engine-version",
+            "581c6d8bd78029cb7fb106f4bfeda00a0439c641",
+            "--backend",
+            "rocm",
+            "--backend-version",
+            "7.2.4",
+            "--quant",
+            "Q2",
+            "--inference-profile",
+            "ar-greedy-thinking-on-xhigh-client-history-off-ram4096-native256k-chunk2048-output16384",
+            "--attempts",
+            "1",
+            "--concurrency",
+            "1",
+            "--agent-timeout",
+            "10800",
+            "--job-name",
+            "lie-reasoning-halo-core19-q2-20261009-r1"
+          ],
+          "started_at": "2026-10-09T08:27:17.722821+00:00",
+          "identity": {
+            "pid": 305561,
+            "state": "R",
+            "group": 305422,
+            "session": 305422,
+            "start_ticks": 9407054
+          }
+        }
+      ],
+      "server": {
+        "pid": 305423,
+        "state": "R",
+        "group": 305422,
+        "session": 305422,
+        "start_ticks": 9404151
+      },
+      "scope": "Unchanged full Core-19 Q2, one attempt; no native OpenAI function coverage inferred",
+      "server_argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-build-20261009-r2/source/build/halo-reasoning-linked-r2/synapse-lie-server",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+        "--model-id",
+        "qwen3.8-flash-next",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--management-host",
+        "127.0.0.1",
+        "--management-port",
+        "19880",
+        "--context",
+        "262144",
+        "--prefill-chunk",
+        "2048",
+        "--max-active",
+        "1",
+        "--kv-cache-ram-mb",
+        "4096",
+        "--request-timeout-ms",
+        "10800000",
+        "--thinking",
+        "on",
+        "--max-output-tokens",
+        "16384",
+        "--debug-timings"
+      ],
+      "models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "qwen3.8-flash-next",
+            "object": "model",
+            "owned_by": "gufo-embedded-f783fedb",
+            "context_length": 262144,
+            "max_output_tokens": 16384
+          }
+        ]
+      },
+      "ready_at": "2026-10-09T08:26:59.708141+00:00"
+    },
+    "future_grant": false
+  },
+  "independent_review": {
+    "schema": "synapse-lie.core19-q2-independent-review.v1",
+    "at_utc": "2026-10-09T09:13:16.903924+00:00",
+    "manifest_sha256": "206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671",
+    "collection_and_review_complete": true,
+    "review_actual_exit_code": 0,
+    "runner_window_passed": false,
+    "window_actual_exit_code": 1,
+    "session_actual_exit_code": 1,
+    "reasoning_probe": {
+      "state": "ORIGINAL_Q2_REASONING_HTTP_PASS_NOT_PERFORMANCE",
+      "checks": [
+        {
+          "name": "metrics-before",
+          "HTTP_status": 200
+        },
+        {
+          "name": "chat",
+          "HTTP_status": 200
+        },
+        {
+          "name": "chat-history",
+          "HTTP_status": 200
+        },
+        {
+          "name": "responses",
+          "HTTP_status": 200
+        },
+        {
+          "name": "responses-get",
+          "HTTP_status": 200
+        },
+        {
+          "name": "responses-delete",
+          "HTTP_status": 200
+        },
+        {
+          "name": "responses-sse",
+          "HTTP_status": 200
+        },
+        {
+          "name": "chat-tool",
+          "HTTP_status": 200
+        },
+        {
+          "name": "chat-tool-history",
+          "HTTP_status": 200
+        },
+        {
+          "name": "chat-off",
+          "HTTP_status": 200
+        },
+        {
+          "name": "metrics-after",
+          "HTTP_status": 200
+        },
+        {
+          "name": "prometheus-0",
+          "HTTP_status": 200
+        }
+      ],
+      "native_function_coverage_is_separate_from_Core19": true,
+      "canonical_usage_totals": {
+        "output": 282,
+        "reasoning": 234
+      },
+      "actual_exit_code": 0,
+      "ended_at": "2026-10-09T08:27:16.580926+00:00",
+      "thinking_ON_and_OFF": true,
+      "history_and_tools": true,
+      "Responses_JSON_SSE_and_storage": true
+    },
+    "trials": [],
+    "completed_trial_receipts": 0,
+    "reward_pass_count": 0,
+    "exception_count": 0,
+    "files_verified": 159,
+    "archive_sha256": "033ba66710f41815ce7324852980e28bd6a742a6284d455e3993b17e7533bc59",
+    "collection_sha256": "2f99556f938615caab25e824dfe38e805d7fac99388b0e8f8e37aa5206d8f6ba",
+    "tasks_harness_grader_unchanged": true,
+    "future_grant": false
+  },
+  "closure": {
+    "strong": {
+      "state": "Q2_CORE19_COLLECTED_REVIEWED_STRONGLY_CLOSED",
+      "at_utc": "2026-10-09T09:13:22.643923+00:00",
+      "manifest_sha256": "206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671",
+      "release_sha256": "0f881ab704e8656bf89cad5ffcad26b9e377f0f575cce4063a3591b9700070a8",
+      "collection_sha256": "2f99556f938615caab25e824dfe38e805d7fac99388b0e8f8e37aa5206d8f6ba",
+      "independent_review": {
+        "manifest_sha256": "206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671",
+        "collection_and_review_complete": true,
+        "review_receipt_sha256": "ae4f29910ec7069ab7479648075b54d8a159ab7d56aa70ca1b34618e8305fb07",
+        "collection_sha256": "2f99556f938615caab25e824dfe38e805d7fac99388b0e8f8e37aa5206d8f6ba",
+        "runner_window_passed": false,
+        "review_actual_exit_code": 0
+      },
+      "retired_identities": [
+        {
+          "pid": 305413,
+          "state": "R",
+          "group": 305413,
+          "session": 305413,
+          "start_ticks": 9404091
+        },
+        {
+          "pid": 305422,
+          "start_ticks": 9404146
+        },
+        {
+          "pid": 305423,
+          "state": "S",
+          "group": 305422,
+          "session": 305422,
+          "start_ticks": 9404151
+        },
+        {
+          "pid": 305423,
+          "state": "R",
+          "group": 305422,
+          "session": 305422,
+          "start_ticks": 9404151
+        },
+        {
+          "pid": 305478,
+          "state": "R",
+          "group": 305422,
+          "session": 305422,
+          "start_ticks": 9405253
+        },
+        {
+          "pid": 305487,
+          "state": "R",
+          "group": 305422,
+          "session": 305422,
+          "start_ticks": 9406954
+        },
+        {
+          "pid": 305561,
+          "state": "R",
+          "group": 305422,
+          "session": 305422,
+          "start_ticks": 9407054
+        },
+        {
+          "pid": 305422,
+          "start_ticks": 9404146
+        }
+      ],
+      "retired_groups": [
+        305413,
+        305422
+      ],
+      "two_process_scans": [
+        {
+          "pass": 0,
+          "processes_checked": 454,
+          "exact_identities_absent": true,
+          "whole_groups_absent": true
+        },
+        {
+          "pass": 1,
+          "processes_checked": 454,
+          "exact_identities_absent": true,
+          "whole_groups_absent": true
+        }
+      ],
+      "KFD_empty": true,
+      "all_original_model_stats_unchanged": true,
+      "original_five_leases_verified_free_and_released": [
+        {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+          "device": 53,
+          "inode": 4486194
+        },
+        {
+          "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+          "device": 53,
+          "inode": 3232146
+        },
+        {
+          "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+          "device": 53,
+          "inode": 3206482
+        },
+        {
+          "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+          "device": 53,
+          "inode": 3228451
+        },
+        {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+          "device": 53,
+          "inode": 5078770
+        }
+      ],
+      "owned_containers_absent": true,
+      "ports_free": [
+        8000,
+        19880
+      ],
+      "runner_window_actual_exit_code": 1,
+      "future_grant": false
+    },
+    "strong_sha256": "003103aba0a37be9903e93cb110c832c3fec3bc7d94f89cd79376d03f1295e2d",
+    "release": {
+      "state": "CORE19_FAILED_RETAINED",
+      "commands": [
+        {
+          "name": "q2",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-core19-q2-20261009-r1/session.py",
+            "q2"
+          ],
+          "started_at": "2026-10-09T08:26:48.637898+00:00",
+          "pid": 305422,
+          "start_ticks": 9404146,
+          "lingering_descendants": [
+            {
+              "pid": 309698,
+              "state": "R",
+              "group": 305422,
+              "session": 305422,
+              "start_ticks": 9661972
+            }
+          ],
+          "exit_code": 1
+        }
+      ],
+      "manifest_sha256": "206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671",
+      "gpu_reserved": false,
+      "future_grant": false,
+      "admitted_at": "2026-10-09T08:26:48.635752+00:00",
+      "supervisor": {
+        "pid": 305413,
+        "state": "R",
+        "group": 305413,
+        "session": 305413,
+        "start_ticks": 9404091
+      },
+      "preflight": {
+        "memory": {
+          "MemTotal": "131001516 kB",
+          "MemAvailable": "127336976 kB"
+        },
+        "temperatures": [
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp1_input",
+            "limit_c": 82.85,
+            "value_c": 36.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp2_input",
+            "limit_c": 85.0,
+            "value_c": 46.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp3_input",
+            "limit_c": 85.0,
+            "value_c": 35.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp4_input",
+            "limit_c": 85.0,
+            "value_c": 36.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp6_input",
+            "limit_c": 85.0,
+            "value_c": 35.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp7_input",
+            "limit_c": 85.0,
+            "value_c": 35.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp8_input",
+            "limit_c": 85.0,
+            "value_c": 35.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp9_input",
+            "limit_c": 85.0,
+            "value_c": 36.85
+          },
+          {
+            "name": "amdgpu",
+            "path": "/sys/class/hwmon/hwmon2/temp1_input",
+            "limit_c": null,
+            "value_c": 37.0
+          },
+          {
+            "name": "k10temp",
+            "path": "/sys/class/hwmon/hwmon3/temp1_input",
+            "limit_c": 98.0,
+            "value_c": 39.625
+          }
+        ]
+      },
+      "original_lease_fds": [
+        {
+          "fd": 3,
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+          "device": 53,
+          "inode": 4486194
+        },
+        {
+          "fd": 4,
+          "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+          "device": 53,
+          "inode": 3232146
+        },
+        {
+          "fd": 5,
+          "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+          "device": 53,
+          "inode": 3206482
+        },
+        {
+          "fd": 6,
+          "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+          "device": 53,
+          "inode": 3228451
+        },
+        {
+          "fd": 7,
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+          "device": 53,
+          "inode": 5078770
+        }
+      ],
+      "actual_exit_code": 1,
+      "error": "RuntimeError('Owned wrapper exited with live descendants')",
+      "model_stats_unchanged": true,
+      "observed_gpu_identities": [
+        {
+          "pid": 305423,
+          "state": "S",
+          "group": 305422,
+          "session": 305422,
+          "start_ticks": 9404151
+        }
+      ],
+      "peak_C_by_sensor": {
+        "/sys/class/hwmon/hwmon1/temp1_input": 44.85,
+        "/sys/class/hwmon/hwmon1/temp2_input": 57.85,
+        "/sys/class/hwmon/hwmon1/temp3_input": 44.85,
+        "/sys/class/hwmon/hwmon1/temp4_input": 43.85,
+        "/sys/class/hwmon/hwmon1/temp6_input": 43.85,
+        "/sys/class/hwmon/hwmon1/temp7_input": 44.85,
+        "/sys/class/hwmon/hwmon1/temp8_input": 44.85,
+        "/sys/class/hwmon/hwmon1/temp9_input": 43.85,
+        "/sys/class/hwmon/hwmon2/temp1_input": 64.0,
+        "/sys/class/hwmon/hwmon3/temp1_input": 88.125
+      },
+      "retired_identities": [
+        {
+          "pid": 305413,
+          "state": "R",
+          "group": 305413,
+          "session": 305413,
+          "start_ticks": 9404091
+        },
+        {
+          "pid": 305422,
+          "start_ticks": 9404146
+        },
+        {
+          "pid": 305423,
+          "state": "S",
+          "group": 305422,
+          "session": 305422,
+          "start_ticks": 9404151
+        }
+      ],
+      "retired_groups": [
+        305413,
+        305422
+      ],
+      "review_pending": false,
+      "independent_review": {
+        "manifest_sha256": "206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671",
+        "collection_and_review_complete": true,
+        "review_receipt_sha256": "ae4f29910ec7069ab7479648075b54d8a159ab7d56aa70ca1b34618e8305fb07",
+        "collection_sha256": "2f99556f938615caab25e824dfe38e805d7fac99388b0e8f8e37aa5206d8f6ba",
+        "runner_window_passed": false,
+        "review_actual_exit_code": 0
+      },
+      "lease_released_at": "2026-10-09T09:13:19.027251+00:00"
+    },
+    "registry_last_event": {
+      "event": "window_release",
+      "owner": "synapse-lie-root",
+      "label": "halo-reasoning-core19-q2-20261009-r1",
+      "at": "2026-10-09T09:13:19.031204+00:00",
+      "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-core19-q2-20261009-r1/release.json",
+      "receipt_sha256": "0f881ab704e8656bf89cad5ffcad26b9e377f0f575cce4063a3591b9700070a8"
+    }
+  },
+  "four_final_notices_delivered": true,
+  "gpu_job_or_future_grant": false,
+  "diagnosis": [
+    "Installed Harbor retries length failures and retains successful agent steps only; failed raw responses were not saved.",
+    "Current pinned Gufo thinking model preset is temperature1/top_p0.95/top_k20, whereas this admitted run uses greedy. Historical Gufo19/19 sampling overrides are unknown and its model is UD-Q4, not Q2.",
+    "An unclosed thought at EOS causes a semantic validation error; a length finish in thought alone does not. Exact four error causes require raw-response capture.",
+    "RAM prefix checkpoints occupy less than4GiB with no eviction; saturation cannot explain this short-prefix stall. Numerical restore parity is still untested."
+  ],
+  "retained_failures": [
+    "Intentional session interruption exits1; parent reports live owned descendants, then retires them.",
+    "First collection exits1 on temporary port-bind failure; retained as collection-first-command.json. Later independent collection/review/strong closure passes."
+  ],
+  "raw_evidence": {
+    "path": "docs/development/validation/raw/core19-reasoning-interruption-2026-10-09.tar.gz",
+    "bytes": 499447,
+    "sha256": "fbd969f9fcde1aac3c0a489db9c752ea0ca1c37e5e99565f76b1a2e86a3e6e99",
+    "files_verified": 293
+  }
+}
