@@ -14,7 +14,7 @@
 #include <string.h>
 #include <time.h>
 struct lie_model { unsigned context,runs,width,chunk; uint64_t domain; uint32_t drafts; int mode; bool mtp; unsigned vision; };
-struct lie_sequence { lie_model *m; unsigned position,step,prefill_chunk; int32_t *prompt; unsigned char scope[32]; atomic_bool cancelled; lie_eos_policy eos_policy; };
+struct lie_sequence { lie_model *m; unsigned position,step,prefill_chunk,serial; int32_t *prompt; unsigned char scope[32]; atomic_bool cancelled; lie_eos_policy eos_policy; };
 static atomic_uint_fast64_t domain_counter=1;
 #ifdef LIE_BENCH_REFERENCE
 /* Reference CLI tests exercise C1 only; this fixture performs no inference. */
@@ -61,7 +61,7 @@ lie_status lie_backend_open(const char *p,const lie_model_options *o,lie_model *
     if(!strcmp(p,":load-failure:")){snprintf(e->message,sizeof(e->message),"synthetic model allocation failure");return LIE_BACKEND_FAILED;}
     (void)e; *m=calloc(1,sizeof(**m)); if (!*m) return LIE_BACKEND_FAILED;
     (*m)->context=o->context_tokens;(*m)->width=1;(*m)->chunk=o->prefill_chunk_tokens;(*m)->domain=atomic_fetch_add(&domain_counter,1);
-    const char *names[]={":fixture:",":eos:",":nan:",":drift:",":failure:",":frontier:",":render-bound:",":sampling:",":progress-fixture:",":progress-failure:",":progress-timeout:",":eos-policy-fault:",":snapshot-limit:",":capture-failure:",":restore-failure:"};
+    const char *names[]={":fixture:",":eos:",":nan:",":drift:",":failure:",":frontier:",":render-bound:",":sampling:",":progress-fixture:",":progress-failure:",":progress-timeout:",":eos-policy-fault:",":snapshot-limit:",":capture-failure:",":restore-failure:",":output-drift:",":output-short:",":output-long:"};
     for (unsigned i=0;i<sizeof(names)/sizeof(*names);++i) if (!strcmp(p,names[i])) { (*m)->mode=(int)i; return LIE_OK; }
     free(*m); *m=NULL; return LIE_INVALID;
 }
@@ -90,7 +90,7 @@ lie_status lie_model_chat_tokens(lie_model *m,const lie_chat_message *msg,size_t
 lie_status lie_sequence_create(lie_model *m,lie_sequence **s,lie_error *e) {
     (void)e; *s=calloc(1,sizeof(**s)); if (!*s) return LIE_BACKEND_FAILED;
     (*s)->prompt=calloc(m->context,sizeof(int32_t));if(!(*s)->prompt){free(*s);*s=NULL;return LIE_BACKEND_FAILED;}
-    (*s)->m=m;atomic_init(&(*s)->cancelled,0); ++m->runs; return LIE_OK;
+    (*s)->m=m;atomic_init(&(*s)->cancelled,0); (*s)->serial=++m->runs; return LIE_OK;
 }
 lie_status lie_sequence_close(lie_sequence **s,lie_error *e) { (void)e; free((*s)->prompt);free(*s); *s=NULL; return LIE_OK; }
 lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *p,size_t n,lie_error *e) {
@@ -111,7 +111,11 @@ lie_status lie_sequence_decode(lie_sequence *s,lie_decode_result *d,lie_error *e
     /* Mode 11 deliberately violates the admitted policy to exercise the
      * benchmark's completion refusal, not an inference error recovery. */
     if (s->step==7 && ((s->m->mode==1 && s->eos_policy==LIE_EOS_STOP)||s->m->mode==11)) { *d=(lie_decode_result){.token=-1,.stop=1,.position=s->position}; return LIE_OK; }
+    /* Distinct sequence witnesses exercise diagnostics without neural math. */
+    if(s->step==7 && ((s->m->mode==16 && s->serial==2)||(s->m->mode==17 && s->serial==1))){
+        *d=(lie_decode_result){.token=-1,.stop=1,.position=s->position};return LIE_OK;}
     *d=(lie_decode_result){.token=s->m->mode==1&&s->step==7?255:(int32_t)(s->step%256),.emitted=1,.position=++s->position}; ++s->step;
+    if(s->m->mode==15 && s->serial==2 && s->step==8)d->token=71;
     s->prompt[s->position-1]=d->token;
     if (s->m->mode==5) ++d->position;
     return LIE_OK;
