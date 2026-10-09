@@ -8,7 +8,9 @@ little-endian-array hashes. The Kyojin pack mixes 2.05/3.05 bpw by layer;
 similar stored pack sizes and 32-bit register width do not imply equal
 instruction or memory cost. Existing LIE expert grouping and two-pass
 attention, the large remaining GPU costs and a rejected offline PV source
-cleanup are recorded. This review ran no GPU job or promoted option.
+cleanup are recorded. The saved trace now distinguishes stable paired-IQ2
+cost from isolated long Q2 and dense-Q8 dispatches and resolves dense-Q8 time
+by actual GEMM shape. This review ran no GPU job or promoted option.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#exact-id-quality-witness-prepared-locally)
 now has a frozen exact-ID full-logit candidate beside its saved scalar

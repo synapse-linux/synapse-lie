@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM packed-bit and dense-shape trace audit — 2026-10-09 UTC
+
+The saved `.155` original-model 16K trace now separates 336 paired-IQ2
+launches (10.525 s, 31.157 ms median) from 336 scaled-Q2-down launches
+(7.543 s, 20.287 ms median with one 820.401 ms call). Both use 32-bit
+register allocation, but execute different unpack/scale/lookups before the
+same F16 WMMA class; fixed register width does not imply equal work or
+occupancy. All 1,464 main dense-Q8 GEMMs were paired with their preceding
+quantizer and resolved into seven actual `(N,K,M)` shapes. A lone 1.548 s
+K4096/M12288 launch accounts for most of that shape's measured sum; it
+remains in the result. The K16384/M4096 wide-tile idea reaches only 0.979 s
+of this trace. This is offline attribution only, with no GPU run or promoted
+numerical change. [Shape derivation and limits](GLM53-LIE-KYOJIN-COMPARISON.md#packed-bits-versus-executed-work),
+[trace audit](../config/glm53-expert-q8-shape-audit.json).
+
 ## GLM comparison input and traffic audit — 2026-10-09 UTC
 
 The `.155` detailed trace and `.157` canonical control both load the same

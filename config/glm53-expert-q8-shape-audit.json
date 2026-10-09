@@ -1,0 +1,62 @@
+{
+  "schema": "synapse-lie.glm53-expert-q8-shape-audit.v1",
+  "SPDX-License-Identifier": "MIT",
+  "kind": "saved-original-model-trace-analysis",
+  "gpu_run_performed_for_this_audit": false,
+  "source_host": ".155",
+  "trace": {
+    "path": "evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_trace.csv",
+    "sha256": "ffc8d07b303fb22ea6f0b1dbb59ce988520c589a88d767f19ac8cfc6130bafee",
+    "physical_prompt_tokens": 16384,
+    "chunk_tokens": 2048,
+    "analysis_exit_code": 0,
+    "timestamp_unit": "ns"
+  },
+  "method": {
+    "kernel_duration": "End_Timestamp - Start_Timestamp",
+    "dense_main_kernel": "glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 2, 4, 2, false>",
+    "quantizer": "glm53_qwen_dense::QuantizeQ8TiledVec4Kernel",
+    "pairing": "Use the immediately preceding quantizer dispatch; all 1464 dense main GEMMs have dispatch gap 1 or 2, with no unmatched call",
+    "dense_shape_derivation": "N = GEMM Grid_Size_X/2; M = GEMM Grid_Size_Y*128; K = 4*quantizer Grid_Size_X/N. The ROCm trace expands the X workgroup dimension to workitems; the source launches GEMM with 128-column tiles, 256 workitems and quantizer with 256 workitems.",
+    "median": "Median of individual GPU kernel durations for the group; diagnostic only"
+  },
+  "prefill_routed_experts": [
+    {
+      "kernel": "RoutedF16GEMMKernel<WeightType::kIQ2_XXS,128,64,2,true>",
+      "calls": 336,
+      "sum_seconds": 10.525471,
+      "median_ms": 31.157,
+      "max_ms": 37.033,
+      "max_dispatch_id": 376,
+      "sum_excluding_max_seconds_diagnostic_only": 10.488438,
+      "vgpr_per_thread": 104,
+      "scratch_bytes": 0
+    },
+    {
+      "kernel": "RoutedF16GEMMKernel<WeightType::kQ2_K,128,48,2,false,false,true>",
+      "calls": 336,
+      "sum_seconds": 7.543497,
+      "median_ms": 20.287,
+      "max_ms": 820.401,
+      "max_dispatch_id": 438,
+      "sum_excluding_max_seconds_diagnostic_only": 6.723095,
+      "vgpr_per_thread": 96,
+      "scratch_bytes": 0
+    }
+  ],
+  "dense_main_gemm": {
+    "calls": 1464,
+    "sum_seconds": 7.222634,
+    "quantizer_dispatch_gap_counts": {"1": 1104, "2": 360},
+    "shapes": [
+      {"n": 2048, "k": 4096, "m": 12288, "calls": 48, "sum_seconds": 1.945135, "median_ms": 8.188, "max_ms": 1548.090, "max_dispatch_id": 2873, "sum_excluding_max_seconds_diagnostic_only": 0.397046},
+      {"n": 2048, "k": 4096, "m": 8192, "calls": 272, "sum_seconds": 1.738336, "median_ms": 6.011, "max_ms": 107.812, "max_dispatch_id": 10280, "sum_excluding_max_seconds_diagnostic_only": 1.630523},
+      {"n": 2048, "k": 8192, "m": 4096, "calls": 272, "sum_seconds": 1.365877, "median_ms": 5.001, "max_ms": 5.867, "max_dispatch_id": 314, "sum_excluding_max_seconds_diagnostic_only": 1.360010},
+      {"n": 2048, "k": 16384, "m": 4096, "calls": 88, "sum_seconds": 0.978661, "median_ms": 10.819, "max_ms": 13.611, "max_dispatch_id": 352, "sum_excluding_max_seconds_diagnostic_only": 0.965050},
+      {"n": 2048, "k": 4096, "m": 2048, "calls": 672, "sum_seconds": 0.889198, "median_ms": 1.343, "max_ms": 1.481, "max_dispatch_id": 420, "sum_excluding_max_seconds_diagnostic_only": 0.887717},
+      {"n": 2048, "k": 12288, "m": 4096, "calls": 24, "sum_seconds": 0.203790, "median_ms": 8.308, "max_ms": 9.797, "max_dispatch_id": 281, "sum_excluding_max_seconds_diagnostic_only": 0.193992},
+      {"n": 2048, "k": 4096, "m": 1536, "calls": 88, "sum_seconds": 0.101637, "median_ms": 1.205, "max_ms": 1.301, "max_dispatch_id": 11084, "sum_excluding_max_seconds_diagnostic_only": 0.100336}
+    ]
+  },
+  "interpretation_limit": "Single instrumented .155 candidate trace, not a matched .157 control or Kyojin trace. No long launch is deleted from the benchmark; its cause is unknown. Summed kernel time is not an achievable savings estimate and does not isolate precision, memory-controller traffic or clock state."
+}

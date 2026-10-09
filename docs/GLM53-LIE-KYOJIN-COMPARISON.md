@@ -133,6 +133,60 @@ It does show why changing a few scalar bit shifts cannot by itself explain
 the 18.068-second combined expert kernel sum. Tile reuse, gather locality,
 dequantization and WMMA occupancy have to be measured together.
 
+### Packed bits versus executed work
+
+The user-visible bit width is not the device-register allocation unit. Both
+packed IQ2 and Q2 use ordinary word-sized registers; the compiler allocates
+registers for **all simultaneously live operands and temporaries**, not one
+register per quantized weight. This trace reports 104 VGPR/thread for paired
+IQ2 gate/up and 96 for scaled Q2 down, with zero scratch bytes in both.
+IQ2_XXS decodes 66-byte/256-value superblocks through
+grid-index and sign lookups, then scales and converts the result for F16 WMMA.
+Q2_K reads 84-byte/256-value superblocks, extracts two-bit codes and affine
+scale/min metadata; its active scaled path already builds an exact four-value
+F32-to-F16 palette per 16-element group and selects the half bits by permute.
+The WMMA input precision and F32 accumulation remain the same. Thus a
+two-versus-three-bit label predicts neither a threefold rate change nor
+unchanged kernel speed; bytes fetched, extraction, temporary live ranges,
+occupancy, grouping and weight reuse matter independently.
+
+The saved trace makes the priority sharper. Across 336 calls each, paired
+IQ2 costs **10.525471 s** with a 31.157 ms median and 37.033 ms maximum;
+Q2 down costs **7.543497 s** with a 20.287 ms median but one 820.401 ms
+call. Removing that one call only as a diagnostic leaves 6.723095 s of Q2
+work. All recorded times remain in the benchmark. The more stable large
+target is therefore the IQ2 pair, followed by Q2 down and sparse PV.
+Changing the Q2 down token tile from 48 to 64 already cut its kernel time
+about 9.3% in two separate original-model runs, yet **slowed both complete
+prefills**; same-width quantized values did not protect register occupancy
+or the other stages. [Trial and complete results](GLM53-ROUTED-DOWN64.md).
+
+The dense-Q8 category also needs shape-level attribution before choosing a
+kernel to tune. Each of its 1,464 main I8 GEMMs immediately follows its
+activation quantizer (dispatch gap one or two). The quantizer grid and GEMM
+grid recover all seven `(N,K,M)` shapes at N=2,048:
+
+| K, M | Calls | GPU sum (s) | Median (ms) | Maximum (ms) |
+|---|---:|---:|---:|---:|
+| 4,096, 12,288 | 48 | 1.945135 | 8.188 | **1,548.090** |
+| 4,096, 8,192 | 272 | 1.738336 | 6.011 | 107.812 |
+| 8,192, 4,096 | 272 | 1.365877 | 5.001 | 5.867 |
+| 16,384, 4,096 | 88 | 0.978661 | 10.819 | 13.611 |
+| 4,096, 2,048 | 672 | 0.889198 | 1.343 | 1.481 |
+| 12,288, 4,096 | 24 | 0.203790 | 8.308 | 9.797 |
+| 4,096, 1,536 | 88 | 0.101637 | 1.205 | 1.301 |
+
+The 1,548.090 ms launch is 79.6% of its own shape's 1.945135 s total;
+the other 47 launches total 0.397046 s. Its cause is not established by
+this trace. The K=16,384/M=4,096 wide-tile proposal touches only 0.979 s
+of the current main-GEMM trace, whereas steady K=4,096/M=8,192 and
+K=8,192/M=4,096 are larger tuning surfaces. The seven shapes sum to
+7.222634 s; smaller dense-Q8 launches make up the remainder of the
+7.374 s family. Shape medians and single-launch exclusions are diagnostic
+only: neither changes the recorded prefill seconds or tokens/s.
+[Trace, exact counts and derivation](../config/glm53-expert-q8-shape-audit.json).
+[Actual local command exits](../evidence/glm53-expert-q8-shape-audit-r1/command.json).
+
 The most obvious PV source cleanup was screened offline while the GPU was
 unavailable. An unapplied experimental patch explicitly hoists both per-head softmax
 statistics out of the 129-iteration value loop. Both gfx1151 builds exit 0,
@@ -153,7 +207,7 @@ register live range, not this already optimized statistic load.
 
 | Mechanism | Kyojin at pinned source | LIE today and implication |
 |---|---|---|
-| Dense GEMM choice | rocBLAS solutions are screened on live operands per shape; a winner must beat the default by 3%, is cached by arch/version, and rows <256 are excluded. | Fixed original-Q8 I8 tile path. The 7.374 s dense-Q8 family is a relevant tuning target, but Kyojin's F16 GEMM solution cannot be called on packed Q8 bytes. LIE's wide K16384/M4096 shape is only 96 calls; its **entire mixed profiler bucket** is 2.548 s, so tuning that shape alone has a smaller ceiling. A wider I8 tile already spilled 36 VGPR per lane; bit width did not prevent a performance risk. |
+| Dense GEMM choice | rocBLAS solutions are screened on live operands per shape; a winner must beat the default by 3%, is cached by arch/version, and rows <256 are excluded. | Fixed original-Q8 I8 tile path. The 7.374 s dense-Q8 family is a relevant tuning target, but Kyojin's F16 GEMM solution cannot be called on packed Q8 bytes. In this saved trace, K16384/M4096 is 88 calls and 0.979 s, not the whole mixed 2.548 s profiler bucket used in an earlier screen. A wider I8 tile already spilled 36 VGPR per lane; bit width did not prevent a performance risk. |
 | Routed experts | Expert-grouped prefill reuses an expert weight load across up to 16 rows; small MTP verify batches can enter this path. | Grouping, GPU compaction, paired gate/up, staged original IQ2/Q2 decode and 16-row buckets are **already present**. Empty bounded slots remain but their removal alone has not yielded whole-model gain. Focus on measured weight-read reuse, K-loop instructions and register occupancy, not on adding grouping again. Kyojin's visible grouped-prefill binding caps rows at 2,048, so its 4,096 outer chunk does **not** prove a 4,096-row expert kernel. |
 | Prefill chunking | Outer big-chunk policy defaults to 4,096 while preserving recurrent tail checkpoints. | Batch/routed planners currently cap at 2,048. This can affect repeated graph work and cross-layer reuse, but a safe port spans C17 layouts, HIP extents, KDA checkpoints, DSA causality and expert subchunking. There is no measured LIE 4,096 gain yet. |
 | DSA | Tiled matrix index scorer/top-k and two-pass sparse QK/PV with bounded score backing. | LIE already has two-pass sparse WMMA and an experimental WMMA indexer. Its scorer stage is only 4.3% of this trace. Sparse PV remains 8.056 s; the previous output split and next-value prefetch regressed. A new PV layout must show fewer transpose/fragment instructions without spills and pass exact selection/state checks. |
