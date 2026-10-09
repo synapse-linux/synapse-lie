@@ -41,6 +41,11 @@ flags, and a fixture cleanup bug was corrected afterward; the original-model
 benchmark did not start. There is no performance or quality claim yet.
 [Trial and retained evidence](docs/GLM53-Q8-WIDE-F16.md).
 
+A second shape-policy candidate retains the original Q8/I8 calculation and
+stages four K blocks for the wide prefill projection. Its gfx1151 code object
+has no spills; numerical and same-host performance tests remain pending.
+[Static screen and exact scope](docs/GLM53-Q8-WIDE-I8-BK4.md).
+
 GLM's compact original-format IQ2/Q2 expert task lists now use a tighter C17
 capacity bound. At the original16K/TG128 .155 diagnostic, paired IQ2 kernel
 time falls 11.207–11.523→10.550s, while complete prefill remains within the

@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-I8 Kyojin shape screen prepared — 2026-10-09 UTC
+
+An offline 256-row wide-Q8 tile was rejected before GPU use because the
+gfx1151 code object spills36 VGPR per lane. A second default-OFF candidate
+keeps original Q8/I8 arithmetic and stages four K blocks instead of two only
+for K16384/M4096 prefill. It compiles with203 VGPR and no spills, but doubles
+LDS to36,864 bytes. No numerical or performance benefit is claimed while
+core owns the next .157 window. [Screen and next matched test](GLM53-Q8-WIDE-I8-BK4.md).
+
 ## GLM wide-Q8 shape-policy trial stopped at numerical gate — 2026-10-09 UTC
 
 The default-OFF Kyojin-inspired K16384/M4096 prefill dispatch reuses LIE's

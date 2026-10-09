@@ -45,7 +45,14 @@ static hipError_t project(hipStream_t stream,const lie_glm53_dense_plan &p,
                 dim3((n+127)/128,(m+255)/256),dim3(256),0,stream,w,x,out,n,m,k);
         else hipLaunchKernelGGL((DenseF16GEMMKernel<128,64,4,4,2>),
                 dim3((n+63)/64,(m+127)/128),dim3(256),0,stream,w,x,out,n,m,k);
-    } else if(m<=512 && n>=96) {
+    }
+#if LIE_GLM53_Q8_WIDE_I8_BK4
+    else if(n>=96 && k==16384 && m==4096) {
+        hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,4,2>),
+            dim3((n+127)/128,(m+127)/128),dim3(256),0,stream,w,scratch,out,n,m,k);
+    }
+#endif
+    else if(m<=512 && n>=96) {
         hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<64,128,4,2,4>),
             dim3((n+127)/128,(m+63)/64),dim3(256),0,stream,w,scratch,out,n,m,k);
     } else if(n>=96) {

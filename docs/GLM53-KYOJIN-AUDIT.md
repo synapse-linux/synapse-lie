@@ -14,6 +14,10 @@ LIE's Q8 kernel. Shape-sensitive selection and an explicit performance gate
 are transferable without changing the stored GGUF weights; a future
 original-I8 tile variant should be screened against the same model shape and
 arithmetic before any conversion or cached F16 mirror is considered.
+An offline original-I8 screen rejects a 256-row tile because it spills36
+VGPR/lane; a four-K-block stage retains zero spills but needs twice the LDS.
+It is default OFF pending same-host original-model results.
+[Code-object comparison](GLM53-Q8-WIDE-I8-BK4.md).
 
 The proposed PV denominator reuse now has a bounded original-format test.
 It removes three quarters of the compiled full-division sequences but leaves
