@@ -132,6 +132,25 @@ typedef struct {
 } lie_cuda_qwen_modelopt_mx_moe_weights;
 lie_status lie_cuda_qwen_modelopt_mx_moe_prepare(lie_cuda_qwen_weight_prepare *,
     const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_mx_moe_weights *,lie_error *);
+/* Pure FP8_PB_WO shared face: scale_inv is expanded from 128x128 checkpoint
+ * blocks to F32 [N,K/64] separately for each projection, concatenated with
+ * its weight rows, then packed to Fp8BlockLinear's fragment/F32 tile order. */
+typedef struct {
+    lie_cuda_span weight,scale;
+    uint32_t rows,columns,padded_rows;
+} lie_cuda_qwen_modelopt_block_face_weights;
+typedef struct {
+    lie_cuda_span router;
+    lie_cuda_qwen_modelopt_block_face_weights gate_up,down;
+} lie_cuda_qwen_modelopt_block_shared_weights;
+lie_status lie_cuda_qwen_modelopt_block_shared_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_block_shared_weights *,lie_error *);
+typedef struct {
+    lie_cuda_qwen_modelopt_block_shared_weights shared;
+    lie_cuda_qwen_modelopt_routed_weights routed;
+} lie_cuda_qwen_modelopt_block_moe_weights;
+lie_status lie_cuda_qwen_modelopt_block_moe_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_block_moe_weights *,lie_error *);
 /* Original three GPU -> CPU I64 checks; each concrete copy retires before the
  * existing C17 token/hash metadata check. This HOST synchronization belongs
  * specifically to original cold validation, never serving/inference. */

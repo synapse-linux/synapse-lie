@@ -228,6 +228,59 @@ lie_status lie_cuda_mxfp8_face_validate(const lie_cuda_mxfp8_face_args *a,
         return fail(e,LIE_INVALID,"MXFP8 face output planes overlap");
     *out=z;return LIE_OK;
 }
+lie_status lie_cuda_fp8_block_expand_plan(const lie_cuda_fp8_block_expand_args *a,
+                                          lie_cuda_fp8_block_expand_sizes *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->rows ||
+       !a->columns || a->columns%128 ||
+       (a->dtype!=LIE_WEIGHT_F32 && a->dtype!=LIE_WEIGHT_F16 && a->dtype!=LIE_WEIGHT_BF16))
+        return fail(e,LIE_INVALID,"Invalid FP8 block scale expansion geometry or dtype");
+    uint64_t blocks=((uint64_t)a->rows+127)/128*(a->columns/128);
+    uint64_t rows=(uint64_t)a->rows*(a->columns/64);
+    uint64_t source=blocks*(a->dtype==LIE_WEIGHT_F32?4:2),target=rows*4;
+    if(source>SIZE_MAX || target>SIZE_MAX || rows>UINT64_C(2147483647)*256)
+        return fail(e,LIE_RESOURCE_LIMIT,"FP8 block scale expansion exceeds address space or grid");
+    *out=(lie_cuda_fp8_block_expand_sizes){.scale_inv=source,.row_scales=target};return LIE_OK;
+}
+lie_status lie_cuda_fp8_block_expand_validate(const lie_cuda_fp8_block_expand_args *a,
+                                              lie_cuda_fp8_block_expand_sizes *out,lie_error *e) {
+    lie_cuda_fp8_block_expand_sizes z;
+    lie_status s=lie_cuda_fp8_block_expand_plan(a,&z,e);if(s!=LIE_OK)return s;
+    if(!out || !a->stream || !span(a->scale_inv,z.scale_inv,a->dtype==LIE_WEIGHT_F32?4:2) ||
+       !span(a->row_scales,z.row_scales,4) || overlap(a->scale_inv,z.scale_inv,a->row_scales,z.row_scales))
+        return fail(e,LIE_INVALID,"Invalid FP8 block scale expansion spans or stream");
+    *out=z;return LIE_OK;
+}
+lie_status lie_cuda_fp8_block_face_plan(const lie_cuda_fp8_block_face_args *a,
+                                        lie_cuda_fp8_block_face_sizes *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
+       !a->rows || a->rows>UINT32_MAX-127 || !a->columns || a->columns%64)
+        return fail(e,LIE_INVALID,"Invalid FP8 block face geometry");
+    uint32_t padded=(a->rows+127u)&~127u;
+    uint64_t input=(uint64_t)a->rows*a->columns,packed=(uint64_t)padded*a->columns;
+    if(input>SIZE_MAX || packed>SIZE_MAX || packed>UINT64_C(2147483647)*256 ||
+       packed/64>SIZE_MAX/4)
+        return fail(e,LIE_RESOURCE_LIMIT,"FP8 block face exceeds address space or CUDA grid");
+    *out=(lie_cuda_fp8_block_face_sizes){.padded_rows=padded,.weight=input,
+        .row_scales=input/64*4,.out_weight=packed,.out_scale=packed/64*4};
+    return LIE_OK;
+}
+lie_status lie_cuda_fp8_block_face_validate(const lie_cuda_fp8_block_face_args *a,
+                                            lie_cuda_fp8_block_face_sizes *out,lie_error *e) {
+    lie_cuda_fp8_block_face_sizes z;
+    lie_status s=lie_cuda_fp8_block_face_plan(a,&z,e);if(s!=LIE_OK)return s;
+    if(!out || !a->stream || !span(a->weight,z.weight,1) ||
+       !span(a->row_scales,z.row_scales,4) ||
+       !span(a->out_weight,z.out_weight,1) || !span(a->out_scale,z.out_scale,4))
+        return fail(e,LIE_INVALID,"Invalid FP8 block face spans or stream");
+    const lie_cuda_span inputs[]={a->weight,a->row_scales},outputs[]={a->out_weight,a->out_scale};
+    const uint64_t in_bytes[]={z.weight,z.row_scales},out_bytes[]={z.out_weight,z.out_scale};
+    for(unsigned i=0;i<2;++i)for(unsigned j=0;j<2;++j)
+        if(overlap(inputs[i],in_bytes[i],outputs[j],out_bytes[j]))
+            return fail(e,LIE_INVALID,"FP8 block face output overlaps source");
+    if(overlap(outputs[0],out_bytes[0],outputs[1],out_bytes[1]))
+        return fail(e,LIE_INVALID,"FP8 block face output planes overlap");
+    *out=z;return LIE_OK;
+}
 lie_status lie_cuda_weight_norm_validate(const lie_cuda_weight_norm_args *a,lie_error *e) {
     if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->stream ||
        !a->count || a->count>1048576 || a->add_one>1)

@@ -137,6 +137,27 @@ typedef struct {uint32_t padded_rows;uint64_t weight,scale,out_weight,out_scale;
 lie_status lie_cuda_mxfp8_face_plan(const lie_cuda_mxfp8_face_args *,lie_cuda_mxfp8_face_sizes *,lie_error *);
 lie_status lie_cuda_mxfp8_face_validate(const lie_cuda_mxfp8_face_args *,lie_cuda_mxfp8_face_sizes *,lie_error *);
 lie_status lie_cuda_mxfp8_face_enqueue(const lie_cuda_mxfp8_face_args *,lie_error *);
+/* Fp8BlockLinear.column_scales: scale_inv [ceil(N/128),K/128] is converted
+ * to F32, repeated for 128 output rows and two 64-input groups, producing
+ * [N,K/64]. Exact source payload is retained until the enqueue drains. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,rows,columns,dtype;void *stream;
+    lie_cuda_span scale_inv,row_scales;
+} lie_cuda_fp8_block_expand_args;
+typedef struct {uint64_t scale_inv,row_scales;} lie_cuda_fp8_block_expand_sizes;
+lie_status lie_cuda_fp8_block_expand_plan(const lie_cuda_fp8_block_expand_args *,lie_cuda_fp8_block_expand_sizes *,lie_error *);
+lie_status lie_cuda_fp8_block_expand_validate(const lie_cuda_fp8_block_expand_args *,lie_cuda_fp8_block_expand_sizes *,lie_error *);
+lie_status lie_cuda_fp8_block_expand_enqueue(const lie_cuda_fp8_block_expand_args *,lie_error *);
+/* Fp8BlockLinear.from_rows: E4M3 fragment order plus padded/tiled F32
+ * column scales [Npad/64,K/64,64], padded values 1.0 exactly. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,rows,columns;void *stream;
+    lie_cuda_span weight,row_scales,out_weight,out_scale;
+} lie_cuda_fp8_block_face_args;
+typedef struct {uint32_t padded_rows;uint64_t weight,row_scales,out_weight,out_scale;} lie_cuda_fp8_block_face_sizes;
+lie_status lie_cuda_fp8_block_face_plan(const lie_cuda_fp8_block_face_args *,lie_cuda_fp8_block_face_sizes *,lie_error *);
+lie_status lie_cuda_fp8_block_face_validate(const lie_cuda_fp8_block_face_args *,lie_cuda_fp8_block_face_sizes *,lie_error *);
+lie_status lie_cuda_fp8_block_face_enqueue(const lie_cuda_fp8_block_face_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

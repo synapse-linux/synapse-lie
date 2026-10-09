@@ -24,6 +24,25 @@ checklists below retain their earlier chronology; current build/run evidence
 supersedes compilation deferrals without inheriting unrun qualification gates.
 [Current progress](PROGRESS.md#matched-nativeoriginal-ar-at-64k--2026-10-08).
 
+## ModelOpt block-FP8 shared face source — 2026-10-09
+
+For each shared projection with `weight_scale_inv`, the original `dense`
+calls `Fp8BlockLinear.column_scales`: it casts `[ceil(N/128),K/128]` to F32,
+repeats each output block 128 times, and repeats each input block twice into
+64-input column scales. `face` concatenates those expanded rows beside the
+E4M3 weight rows. `Fp8BlockLinear.from_rows` pads to 128 rows, permutes
+weight bytes to the same fragment order as MXFP8, then tiles the F32 scales
+to `[Npad/64,K/64,64]`, filling padded rows with exactly 1.0. The C-ABI
+source now implements these two ordered stages for pure block-FP8 shared
+gate/up and down faces on the pinned queue. Projection scale expansion happens
+before the next projection is read, preserving the original `got` list order.
+
+This does not yet handle a `Concat` of block-FP8 and BF16 runs, nor connect
+the block-FP8 lane matmul, outer ModelOpt loader or grouped forward. Scale
+payload conversion currently admits F32/F16/BF16 checkpoint tensors; other
+`Tensor.float()` source dtypes still require a matching device cast. Local
+C17 syntax passed; no CUDA compiler, model run or benchmark qualified it.
+
 ## ModelOpt MXFP8 shared face source — 2026-10-09
 
 The original `face` branch reads each shared gate/up projection's E4M3
@@ -37,8 +56,8 @@ The composed MXFP8 MoE weight route prepares router, shared face and routed
 NVFP4 expert arrays in source order. No numeric dequantization or BF16
 substitution is introduced in this route.
 
-The original block-scaled FP8 shared face remains a separate missing
-implementation. These arrays are not yet consumed by an outer ModelOpt loader
+The subsequent source increment above covers pure block-scaled FP8 shared
+faces. These arrays are not yet consumed by an outer ModelOpt loader
 or the original MXFP8 lane matmul and grouped forward. C17 source syntax
 passed locally; there was no CUDA build, model run or performance comparison.
 
@@ -166,7 +185,7 @@ copies each projection into expert-leading GPU arrays, packs gate and up
 separately, interlaces their blocks, then packs down and publishes separate
 F32 global-scale arrays. The later source increment above corrected the
 checkpoint read order and added the router/plain shared route. No outer
-ModelOpt cold loader calls this preparation yet; block-FP8 shared expert, other
+ModelOpt cold loader calls this preparation yet; mixed block/BF16 shared runs, other
 weight groups and grouped forward remain absent. C17 contract syntax passed
 locally. The local compiler lacks CUDA
 headers; a declaration-only API stub checked C syntax, not CUDA semantics.
@@ -372,7 +391,7 @@ HTTP/Jinja/tokenization are not inference conversion gaps.
 | G2 | `forward.read_ahead` calls only a table exposing `read_ahead`. Mapped `HostTable` exposes none, so RAM mode performs no future lookup. | Serial/collective/legacy-session future hashing and pipeline forecast admission now select SSD only. RAM current gathers retain asynchronous C17 completion; RAM `prefetch` is a no-op. | **Source wired, 2026-10-09; unbuilt/untested.** Existing bounded queues/owners remain intentional native resource work. No timing effect is inferred. |
 | G3 | `forward.stage` uploads token IDs first, then gathers/copies PLE rows separately for each stream segment. `stage_ple_rows` fills all three HOST planes before enqueueing the three DEVICE copies. | Collective staging uploads IDs before its first gather, advances one segment at a time, fills all HOST planes and then issues the three copies at that segment's offsets. Public forecasts also retain separate stream keys. | **Source wired, 2026-10-09; unbuilt/untested.** Read-ahead/current loans and pinned segment slices survive asynchronous failure/cancellation. Dedicated serial C1 staging already had this order. |
 | G4 | `open_table` also accepts BF16, FP8 and NVFP4 tables; `forward.ple_block/stage_ple_rows` selects BF16 rows (including host-dequantized formats) or EXL3 codec rows. | BF16, FP8 and NVFP4 selected-row table paths now bind metadata, map/gather physical shards, and stage BF16 rows through the same serial/collective ABI3 branch. FP8 LUT and NVFP4 unpack/scales are in the host owner. | **Partial source conversion, 2026-10-09; unbuilt/untested.** EXL3 codec remains absent; complete BF16/ModelOpt model linears and prefix dispatch remain G5. |
-| G5 | `weights.load` and `forward._mm/_embed/moe_block` dispatch ModelOpt NVFP4, BF16/MXFP8/block-FP8 linears and EXL3 packs as well as affine4/group32. Original loading also detects model key prefixes. | C17 selects ModelOpt text checkpoint sources as one catalogue (embedding/head, HC, branches, MoE and PLE). Routed NVFP4 and plain/MXFP8 shared MoE have source-only resident GPU preparation in original source order; BF16 matmul remains an unconnected primitive. The serving catalogue still rejects ModelOpt. No outer resident loader or forward consumes those descriptors yet. | **ModelOpt source metadata and partial preparation only, 2026-10-09; model path unbuilt/untested.** Block-FP8 shared faces, other linears and EXL3 remain unconverted. These are not missing arithmetic in the installed MLX checkpoint. |
+| G5 | `weights.load` and `forward._mm/_embed/moe_block` dispatch ModelOpt NVFP4, BF16/MXFP8/block-FP8 linears and EXL3 packs as well as affine4/group32. Original loading also detects model key prefixes. | C17 selects ModelOpt text checkpoint sources as one catalogue (embedding/head, HC, branches, MoE and PLE). Routed NVFP4 and plain/MXFP8/pure-block-FP8 shared MoE have source-only resident GPU preparation in original source order; BF16 matmul remains an unconnected primitive. The serving catalogue still rejects ModelOpt. No outer resident loader or forward consumes those descriptors yet. | **ModelOpt source metadata and partial preparation only, 2026-10-09; model path unbuilt/untested.** Mixed block-FP8/BF16 faces, other linears and EXL3 remain unconverted. These are not missing arithmetic in the installed MLX checkpoint. |
 | G6 | `engine.FlashNextEngine` has TP1/TP2 rank/communication branches; loading slices rank weights and `forward._gather` gathers ordered rank partials. Stage iterates attached PLE layers. | Actual serial admission requires at most one PLE layer and fixed attention geometry (24 query heads, 2 KV heads, head dimension 256, index 4x128/ratio4/budget2048). The collective contract is world1 and has no rank communicator. | **Narrower engine coverage.** Multi-request GPU batching exists; multi-GPU tensor parallelism and broader geometry are separate absent paths. The installed single-Spark geometry does not select them. |
 
 Source anchors: [original table selection and read-ahead](../third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py),

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
 // qmm.pack/tile_words, original experts_pack.cu, cuda/nvfp4/{experts.py::_pack,nvfp4.py::_tile_bits}
-// and cuda/nvfp4/linear.py::{_fragment_order,Mx8Linear.from_checkpoint} at TensorFold
+// and cuda/nvfp4/linear.py::{_fragment_order,Mx8Linear.from_checkpoint,Fp8BlockLinear} at TensorFold
 // 17c73e189f5e6a5304cda7ea37f086f9c49b4788; frozen LICENSE/NOTICE retained.
 // C ABI/checked composition is first-party MIT. No CPU model forward.
 #include "lie/cuda_weight_pack.h"
@@ -257,6 +257,45 @@ extern "C" lie_status lie_cuda_mxfp8_face_enqueue(const lie_cuda_mxfp8_face_args
     s=result(cudaGetLastError(),e);if(s!=LIE_OK)return s;
     mxfp8_scale_tile<<<(z.out_scale+255)/256,256,0,stream>>>(
         (const uint8_t*)a->scale.data,(uint8_t*)a->out_scale.data,a->rows,a->columns,z.out_scale);
+    return result(cudaGetLastError(),e);
+}
+namespace {
+__global__ void fp8_block_expand(const void *src,float *dst,uint32_t rows,uint32_t k,uint32_t dtype) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;
+    uint64_t count=(uint64_t)rows*(k/64);if(i>=count)return;
+    uint32_t group=i%(k/64),row=i/(k/64);
+    uint64_t at=(uint64_t)(row/128)*(k/128)+group/2;
+    float value=dtype==LIE_WEIGHT_F32?((const float*)src)[at]:
+        dtype==LIE_WEIGHT_F16?__half2float(((const __half*)src)[at]):
+        __bfloat162float(((const __nv_bfloat16*)src)[at]);
+    dst[i]=value;
+}
+__global__ void fp8_block_scale_tile(const float *src,float *out,uint32_t n,uint32_t k,uint64_t count) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;
+    uint32_t row=i%64;uint64_t t=i/64;
+    uint32_t kg=t%(k/64);uint64_t nb=t/(k/64);
+    uint64_t source_row=nb*64+row;
+    out[i]=source_row<n?src[source_row*(k/64)+kg]:1.0f;
+}
+}
+extern "C" lie_status lie_cuda_fp8_block_expand_enqueue(const lie_cuda_fp8_block_expand_args *a,lie_error *e) {
+    lie_cuda_fp8_block_expand_sizes z;
+    lie_status s=lie_cuda_fp8_block_expand_validate(a,&z,e);if(s!=LIE_OK)return s;
+    uint64_t count=z.row_scales/4;
+    fp8_block_expand<<<(count+255)/256,256,0,(cudaStream_t)a->stream>>>(
+        a->scale_inv.data,(float*)a->row_scales.data,a->rows,a->columns,a->dtype);
+    return result(cudaGetLastError(),e);
+}
+extern "C" lie_status lie_cuda_fp8_block_face_enqueue(const lie_cuda_fp8_block_face_args *a,lie_error *e) {
+    lie_cuda_fp8_block_face_sizes z;
+    lie_status s=lie_cuda_fp8_block_face_validate(a,&z,e);if(s!=LIE_OK)return s;
+    cudaStream_t stream=(cudaStream_t)a->stream;
+    mxfp8_fragment<<<(z.out_weight+255)/256,256,0,stream>>>(
+        (const uint8_t*)a->weight.data,(uint8_t*)a->out_weight.data,a->rows,a->columns,z.out_weight);
+    s=result(cudaGetLastError(),e);if(s!=LIE_OK)return s;
+    uint64_t count=z.out_scale/4;
+    fp8_block_scale_tile<<<(count+255)/256,256,0,stream>>>(
+        (const float*)a->row_scales.data,(float*)a->out_scale.data,a->rows,a->columns,count);
     return result(cudaGetLastError(),e);
 }
 namespace {

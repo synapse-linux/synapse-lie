@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt block-FP8 shared face source — 2026-10-09
+
+The resident CUDA source now follows `Fp8BlockLinear.column_scales` and
+`from_rows` for a pure block-FP8 shared face. Each projection's checkpoint
+scale-inverse grid `[ceil(N/128),K/128]` is converted to F32 and repeated
+into `[N,K/64]`; its weight and expanded scales are concatenated with the
+other projection in original row order. The final pack uses the same E4M3
+fragment byte mapping as MXFP8 and F32 scale tiles
+`[Npad/64,K/64,64]`, with unit scales in padded rows. The router and routed
+NVFP4 phases remain composed in original order. Mixed block-FP8/BF16 faces,
+their forward kernels and the outer ModelOpt loader still remain. C17 syntax
+and diff checks passed locally; CUDA/model/performance checks remain deferred.
+[Parity scope](ALGORITHM-PARITY.md#modelopt-block-fp8-shared-face-source--2026-10-09).
+
 ## ModelOpt MXFP8 shared face source — 2026-10-09
 
 The C-ABI CUDA weight path now mirrors `linear.py::_fragment_order` and
@@ -9,8 +23,8 @@ fragment order; E8M0 per-32-input scales are tiled with exponent 127 in padded
 rows. The pinned source preparation loads the shared gate/up face parts in
 checkpoint order, concatenates their weight and scale rows, then packs the
 result. The one-part down face follows. Router/shared-before-routed composition
-is provided for both plain-BF16 and pure-MXFP8 shared MoE. A block-FP8 face
-still refuses explicitly. No outer ModelOpt loader or forward calls this
+is provided for plain-BF16, pure-MXFP8 and pure-block-FP8 shared MoE. A mixed
+block-FP8/BF16 face still refuses explicitly. No outer ModelOpt loader or forward calls this
 preparation; numerical equivalence and performance are unverified. Strict
 local C17 syntax and diff checks passed; no SSH or CUDA build occurred.
 [Parity scope](ALGORITHM-PARITY.md#modelopt-mxfp8-shared-face-source--2026-10-09).
