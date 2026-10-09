@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt GDN branch now has a source-level forward composition: its
+prepared dense faces surround the existing DeltaNet GPU numerical chain,
+with decode convolution commit kept at the original later boundary. It
+still needs outer-model segment dispatch and CUDA qualification.
+[Parity scope](docs/ALGORITHM-PARITY.md#modelopt-gdn-branch-forward-source--2026-10-09).
+
 ModelOpt PLE now has a source-level BF16 forward composition alongside its
 GPU weight preparation. The outer owner still needs to stage table rows and
 invoke it; CUDA numerical and performance parity are unverified.

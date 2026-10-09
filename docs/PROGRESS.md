@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt GDN branch forward source — 2026-10-09
+
+An additive C17 composition now connects prepared dense input/output faces
+around the pinned GPU GDN numerical chain for one segment. It keeps decode
+convolution commit separate and prefill tail update in chain order. The outer
+ModelOpt owner and full forward remain open. Local strict C17 syntax passed;
+CUDA compilation, model output and benchmarks remain deferred.
+
 ## ModelOpt BF16 PLE forward source — 2026-10-09
 
 The PLE forward composition now submits selected-row embed, two BF16

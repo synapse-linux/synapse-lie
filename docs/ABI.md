@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_gdn_*` accepts one prepared ModelOpt GDN branch and its
+single-segment input face, DeltaNet and output face GPU arguments. The
+contract ties projection/state parameter loans to the resident branch,
+checks dimensions/stream identity and submits them in TensorFold order.
+Decode uses the serial chain without a premature convolution-tail shift;
+prefill includes the original tail update. Candidate state publication and
+segment ownership stay with the outer engine.
+[Scope](ALGORITHM-PARITY.md#modelopt-gdn-branch-forward-source--2026-10-09).
+
 `lie_cuda_modelopt_ple_*` borrows the canonical PLE GPU buffers and two
 independent BF16 matmul weight/split-K loans. Validation checks their exact
 connections and all cross-stage overlaps; enqueue submits embed, BF16 key,

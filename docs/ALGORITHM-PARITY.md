@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt GDN branch forward source — 2026-10-09
+
+The C17 `lie_cuda_modelopt_gdn_*` composition now submits a prepared
+ModelOpt dense input face, the existing pinned DeltaNet GPU chain, then its
+prepared output face for one segment. Its contract checks face widths,
+parameter loans, stream and projection buffer identities. Decode uses the
+serial GDN chain and leaves convolution-history shift to the later accepted
+prefix commit; prefill submits the tail update after the chain, preserving
+`forward.py::gdn_block/_prefill_chain` order. Mixed MXFP8/block-FP8/BF16
+faces retain their native numerical dispatch rather than a common BF16
+dequantization.
+
+The outer ModelOpt owner must still split and schedule segments, bind state
+and call this composition. Strict C17 syntax passes, but the CUDA target and
+numerical model output have not been compiled or qualified.
+
 ## ModelOpt PLE cold GPU source — 2026-10-09
 
 The pinned `weights.py::ple_nvfp4` first checks three n-gram I64 vectors on
