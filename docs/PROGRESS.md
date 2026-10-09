@@ -18,6 +18,11 @@ for Q2's frozen window `halo-q2-optimized-core-qual-20261009-r1` SHA256
 its queue reply exited 0. GLM has no `.157` stage, job, FD or lease.
 [Candidate and limits](GLM53-DECODE-INDEX-WAVE.md),
 [local receipt](../evidence/glm53-decode-index-wave-local-r1.json).
+The selector switches at 131,076 visible tokens from resident radix to
+streaming radix; compiled VGPR use falls from 169 to 55, while finite-path
+score rereads can grow to 34 passes in the worst case. This is a component
+boundary for diagnosis, not a replacement for canonical 128K/256K model
+benchmarks. [Static bound](../evidence/glm53-index-topk-boundary-static-r1.json).
 
 ## GLM exact-index query reuse opportunity — 2026-10-09 UTC
 

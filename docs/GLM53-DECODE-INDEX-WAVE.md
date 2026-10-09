@@ -48,4 +48,17 @@ The fixture was therefore neither staged nor run; no GPU lease or model was
 opened. The local fixture executable and assembly remain under the persistent
 ignored `.deps/` and `run/` trees for the next coordinated functional window.
 
+For long-context decode, the selector has a separate boundary: at 131,076
+visible tokens it switches from resident 32,768-key radix selection to a
+streaming radix kernel. The latter reduces compiled VGPR demand from 169 to
+55, but its finite path can read the score array up to 34 times if all 16
+four-bit radix digits are visited. At that first streaming frontier the
+source bound is 4.25 MiB of score reads per DSA layer; just below it, the
+resident path keeps packed keys for a 0.125 MiB score array in registers
+across radix passes. These are source bounds, not measured
+traffic or rate. The existing 131,076-token synthetic fixture is appropriate
+to check byte identity across the dispatch boundary. Canonical model-rate
+comparisons must still use their agreed physical token sequence and context
+points. [Boundary arithmetic and assembly resources](../evidence/glm53-index-topk-boundary-static-r1.json).
+
 [Source hashes and actual local exits](../evidence/glm53-decode-index-wave-local-r1.json).
