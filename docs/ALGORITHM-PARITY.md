@@ -164,6 +164,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   checks current whole-output behavior at one physical context; intermediate
   State/logits, source-wide algorithm identity and repeatable performance
   remain open. [Correctness receipt](benchmarks/2026-10-09/mlx-correctness-f61688ac-r1.json).
+- [x] The later `d3a15261` KV8 attention source compiles and links, with the
+  selected PTX retaining the original matrix and packed-arithmetic counts and
+  one fewer native fault reduction. Its native-only 8K/2048 request matches
+  the hash-verified original output sequence exactly. The focused synthetic
+  target is absent from this benchmark build tree; injected GPU faults,
+  intermediate tensors, longer contexts and balanced performance remain open.
+  [Build/PTX](benchmarks/2026-10-09/kv8-attention-build-d3a15261-r2.json),
+  [whole-model equality](benchmarks/2026-10-09/kv8-attention-native-equality-d3a15261-r1.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus
