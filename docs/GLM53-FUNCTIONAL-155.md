@@ -25,6 +25,11 @@ F16-reading ordered combiner pair; the present run does not distinguish
 intended F16 rounding from a defect inside that pair. `LIE_GLM53_Q2_HALF_OUTPUT`
 remains opt-in and defaults to OFF.
 
+At the first different output, the control selects ID 358 over 576 by 0.104092
+logit, while all-imports selects 576 over 358 by 0.152000. The small local
+argmax margin explains how this particular output flips, but does not make
+the broad prefill-logit difference harmless.
+
 The first numeric attempt ran inside a sandbox that hid `/dev/kfd`; it exited
 1 with `no ROCm-capable device is detected` and is retained. ROCm outside that
 sandbox identified the gfx1151 GPU, and the numeric fixture passed in a new
