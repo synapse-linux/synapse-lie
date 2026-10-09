@@ -26,9 +26,10 @@ group scales. The original BF16 prompt path remains the default; the block-FP8
 head keeps its original lane matmul in either mode. Shared MoE faces retain
 this FP8 precision choice in decode windows too. The CUDA build passes;
 numerical acceptance of the opt-in path is pending.
-The ModelOpt lane NVFP4/FP8 and FP8 prompt device bodies match the pinned CUDA
-sources byte for byte; their LIE launch/dispatch wrappers and the translated
-BF16/shared-FP4 kernels still require full source and GPU correspondence.
+The ModelOpt lane NVFP4/FP8, routed NVFP4 expert and FP8 prompt device bodies
+match the pinned CUDA sources byte for byte; their LIE launch/dispatch wrappers
+and the translated BF16/shared-FP4 kernels still require full source and GPU
+correspondence.
 The default BF16 ModelOpt matmul now queues three K64 staging groups for
 aligned rows before its ordered WMMA steps, following the pinned Triton
 `num_stages=3` source choice. CUDA compilation, numerical equality and any

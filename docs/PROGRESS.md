@@ -5,7 +5,8 @@
 
 Static comparison against pinned TensorFold finds byte-identical device bodies
 for `qmmf_kernel`/`reduce_kernel` (11,981 bytes) and `prefill8_kernel`
-(10,902 bytes). Their ATen wrappers have been replaced by the LIE C17
+(10,902 bytes), plus the routed NVFP4 expert device body (5,730 bytes).
+Their ATen wrappers have been replaced by the LIE C17
 contracts and CUDA launch ownership; selected shape/argument dispatch is a
 separate correspondence item. BF16 and shared FP4 are independent CUDA
 translations, so this evidence does not qualify their arithmetic or imply
