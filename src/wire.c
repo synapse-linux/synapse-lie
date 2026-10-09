@@ -21,6 +21,10 @@ static json_object *usage(const lie_job_info *i) {
         json_object_object_add(details,"cached_tokens",json_object_new_int64(i->cached_tokens));
         json_object_object_add(u,"prompt_tokens_details",details);}
 
+    json_object *completion_details = json_object_new_object();
+    json_object_object_add(completion_details, "reasoning_tokens",
+                           json_object_new_int64(i->reasoning_tokens));
+    json_object_object_add(u, "completion_tokens_details", completion_details);
     json_object_object_add(u,"completion_tokens",json_object_new_int64(i->output_tokens));
     json_object_object_add(u,"total_tokens",json_object_new_int64((uint64_t)i->prompt_tokens+i->output_tokens));
     return u;
@@ -81,6 +85,15 @@ char *lie_wire_chunk(const char *id, const char *model, int64_t created,
     if (role) json_object_object_add(d,"role",json_object_new_string("assistant"));
     json_object_object_add(d,"content",json_object_new_string_len(content,(int)bytes));
     choice(o,"delta",d,NULL); return serialize(o,true);
+}
+char *lie_wire_reasoning_chunk(const char *id, const char *model,
+                               int64_t created, const char *text, size_t n) {
+  json_object *o = base(id, model, created, true),
+              *d = json_object_new_object();
+  json_object_object_add(d, "reasoning_content",
+                         json_object_new_string_len(text, (int)n));
+  choice(o, "delta", d, NULL);
+  return serialize(o, true);
 }
 char *lie_wire_tool_event(const char *id,const char *model,int64_t created,
                           const lie_output_call *call,bool start) {

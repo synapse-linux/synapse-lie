@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Shared reasoning and output policy — October 9, 2026
+
+`feature/core-reasoning` integrates the reactive C17 scheduling/throughput
+checkpoint and adds thinking/history to the engine. Chat/Responses expose
+reasoning separately in JSON/SSE, retained replay and continuation. Only answer
+bytes enter stop/tool/schema validation. Reasoning usage/metrics and logprobs
+share accepted-token accounting in AR/MTP. Policy defaults to thinking ON,
+history preserved and output16,384; setters affect later admissions only.
+
+The renderer passes 11,028 pristine byte/refusal cases. Fourteen focused fixtures
+pass normally and with explicit unsuppressed ASan/UBSan/leak detection; additional
+cancellation, captured-policy, choices/tool and logprob checks pass normally and
+with unsuppressed sanitizers. The
+[CPU receipt](development/validation/core-reasoning-host-2026-10-09.json) binds
+source, actual exits and portable raw evidence. These are NOT-INFERENCE. No new GPU
+window is admitted. The owner requests unchanged full Q2 Core-19 before UD;
+[historical failures](development/CORE19-FAILURES.md) remain preserved.
+
 ## Prometheus endpoint and native monitor — October 9, 2026
 
 The new rates/counters now have direct HTTP/Prometheus equality checks. The

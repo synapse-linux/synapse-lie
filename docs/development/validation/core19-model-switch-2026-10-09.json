@@ -1,0 +1,455 @@
+{
+  "schema": "synapse-lie.core19-model-switch.v1",
+  "snapshot_at_utc": "2026-10-09T06:23:32.402937+00:00",
+  "source_change": false,
+  "publication": false,
+  "scope": "Owner-requested UD-Q4 interruption and original Q2 first-task diagnostic; not a completed Core-19 comparison.",
+  "stopped_ud_q4": {
+    "state": "INDEPENDENT_PARTIAL_REVIEW_PASS",
+    "actual_exit_code": 0,
+    "completed": 9,
+    "passes": 7,
+    "agent_timeouts": 2,
+    "interrupted_task": "llm-inference-batching-scheduler",
+    "interrupted_is_not_scored_failure": true,
+    "remaining_unstarted_tasks": 9,
+    "q2_started": false,
+    "full_core19_score": null,
+    "window_actual_exit_code": 1,
+    "runner_actual_exit_code": 130,
+    "server_actual_exit_code": 0,
+    "manifest_sha256": "fec2bf27f80753ae732a347ccf61e7c40b5f9109dbe016635235a118012355a2",
+    "release_sha256": "32bc23e00da9b5f596d9b7b134e37953ce16cd33a4744ea267fbc9ac2dcf64f8",
+    "strong_sha256": "4d93b6cf8633f080f1d29bc52955acfc0ef984cc7030ce56c3a552bd4cf2deb6",
+    "trial_results": [
+      {
+        "task": "break-filter-js-from-html",
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": "AgentTimeoutError"
+      },
+      {
+        "task": "build-cython-ext",
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null
+      },
+      {
+        "task": "cobol-modernization",
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null
+      },
+      {
+        "task": "configure-git-webserver",
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null
+      },
+      {
+        "task": "extract-elf",
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null
+      },
+      {
+        "task": "fix-git",
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": "AgentTimeoutError"
+      },
+      {
+        "task": "git-leak-recovery",
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null
+      },
+      {
+        "task": "headless-terminal",
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null
+      }
+    ]
+  },
+  "strong_closure": {
+    "at_utc": "2026-10-09T06:15:40.410102+00:00",
+    "state": "OWNER_STOP_COLLECTED_STRONGLY_CLOSED",
+    "retired_identities": [
+      {
+        "pid": 19696,
+        "state": "R",
+        "group": 19696,
+        "session": 19696,
+        "start_ticks": 5547893
+      },
+      {
+        "pid": 19700,
+        "start_ticks": 5547943
+      },
+      {
+        "pid": 19701,
+        "state": "S",
+        "group": 19700,
+        "session": 19700,
+        "start_ticks": 5547949
+      },
+      {
+        "pid": 19772,
+        "state": "R",
+        "group": 19700,
+        "session": 19700,
+        "start_ticks": 5550153
+      },
+      {
+        "pid": 19835,
+        "state": "R",
+        "group": 19700,
+        "session": 19700,
+        "start_ticks": 5550254
+      }
+    ],
+    "retired_groups": [
+      19696,
+      19700
+    ],
+    "two_process_scans": [
+      {
+        "pass": 0,
+        "processes_checked": 443,
+        "exact_identities_absent": true,
+        "whole_groups_absent": true
+      },
+      {
+        "pass": 1,
+        "processes_checked": 443,
+        "exact_identities_absent": true,
+        "whole_groups_absent": true
+      }
+    ],
+    "original_lease_fds_verified_free_and_released": [
+      {
+        "fd": 3,
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+        "device": 53,
+        "inode": 4486194,
+        "acquired_ex_nb": true
+      },
+      {
+        "fd": 4,
+        "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+        "device": 53,
+        "inode": 3232146,
+        "acquired_ex_nb": true
+      },
+      {
+        "fd": 5,
+        "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+        "device": 53,
+        "inode": 3206482,
+        "acquired_ex_nb": true
+      },
+      {
+        "fd": 6,
+        "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+        "device": 53,
+        "inode": 3228451,
+        "acquired_ex_nb": true
+      },
+      {
+        "fd": 7,
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+        "device": 53,
+        "inode": 5078770,
+        "acquired_ex_nb": true
+      }
+    ],
+    "model_stats_unchanged": true,
+    "owned_containers_remaining": [],
+    "ports_free": [
+      8000,
+      19880
+    ],
+    "registry_event": {
+      "event": "window_release",
+      "owner": "synapse-lie-root",
+      "label": "halo-develop-core19-20261008-r2",
+      "at": "2026-10-09T06:08:21.895904+00:00",
+      "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-develop-core19-20261008-r2/release.json",
+      "receipt_sha256": "32bc23e00da9b5f596d9b7b134e37953ce16cd33a4744ea267fbc9ac2dcf64f8"
+    },
+    "future_grant": false
+  },
+  "collection": {
+    "artifacts": 115,
+    "archive_sha256": "fd1601ca0b467d62a890a22ceebe345557128016d974c7224e80cbc99e1a6418",
+    "initial_private_helper_failure_actual_exit_code": 1,
+    "corrected_collection_actual_exit_code": 0,
+    "independent_review_actual_exit_code": 0
+  },
+  "q2_first_task": {
+    "manifest_sha256": "db50e91dd90e1a760cf76b2151410ee70f6f76b0ee5927c7f0e2764c6be364d0",
+    "binary_sha256": "732f14b283a58f4bb1c564b459967149ad57ba6b6a4e4844ac80210a7fada915",
+    "qualified_source_commit": "9e793a64d725394ee5763b03dd1f143a4a2d8a6c",
+    "compiled_source_commit": "f902ad45",
+    "runtime_source": "9e95e4c49e1aa71e71f50003760ac14d96a3232e",
+    "backend": "native ROCm7.2.4/gfx1151",
+    "state_at_snapshot": "RUNNER",
+    "server_arguments_equal_except_model": true,
+    "server_argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-develop-q2-build-20261008-r1/source/build/halo-develop-q2-linked-r1/synapse-lie-server",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--model-id",
+      "qwen3.8-flash-next",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "8000",
+      "--management-host",
+      "127.0.0.1",
+      "--management-port",
+      "19880",
+      "--context",
+      "262144",
+      "--prefill-chunk",
+      "2048",
+      "--max-active",
+      "1",
+      "--kv-cache-ram-mb",
+      "4096",
+      "--request-timeout-ms",
+      "10800000"
+    ],
+    "supervisor": {
+      "pid": 297021,
+      "start_ticks": 8643282,
+      "group": 297021,
+      "state": "S"
+    },
+    "session": {
+      "name": "q2",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-develop-core19-q2-first-20261009-r1/session.py",
+        "q2"
+      ],
+      "started_at": "2026-10-09T06:20:00.461669+00:00",
+      "pid": 297025,
+      "start_ticks": 8643328
+    },
+    "server": {
+      "pid": 297026,
+      "start_ticks": 8643334,
+      "group": 297025,
+      "state": "S"
+    },
+    "admitted_at": "2026-10-09T06:20:00.459609+00:00",
+    "ready_at": "2026-10-09T06:20:11.540907+00:00",
+    "original_lease_fds": [
+      {
+        "fd": 3,
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+        "device": 53,
+        "inode": 4486194
+      },
+      {
+        "fd": 4,
+        "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+        "device": 53,
+        "inode": 3232146
+      },
+      {
+        "fd": 5,
+        "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+        "device": 53,
+        "inode": 3206482
+      },
+      {
+        "fd": 6,
+        "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+        "device": 53,
+        "inode": 3228451
+      },
+      {
+        "fd": 7,
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+        "device": 53,
+        "inode": 5078770
+      }
+    ],
+    "evaluation": {
+      "suite": "core19",
+      "tasks_per_model": 1,
+      "concurrency": 1,
+      "attempts": 1,
+      "conditional_second_attempt": false,
+      "agent_timeout_seconds": 10800,
+      "harness": "Harbor0.20.0/Terminus-2v2.0.0",
+      "native_function_calls_exercised": false,
+      "max_output_tokens_server_cap": 4096,
+      "truncate_and_infrastructure_errors_preserved": true,
+      "selected_task": "break-filter-js-from-html",
+      "diagnostic_subset_not_full_score": true
+    },
+    "inference_profile": "ar-thinking-off-ram4096-native256k-chunk2048-output4096",
+    "actual_requested_tasks": [
+      "break-filter-js-from-html"
+    ],
+    "doctor_actual_exit_code": 0,
+    "runner_actual_exit_code": 0,
+    "task_result": {
+      "reward": 0,
+      "exception": null,
+      "agent_steps": 9,
+      "agent_seconds": 274.629652,
+      "trial_seconds": 420.75293,
+      "ud_loop_or_timeout_reproduced": false
+    },
+    "owned_running_containers": [
+      "a93831a43a1e3005c3b469b7a873f00b275e99cfa39852eb1b46c948f95c2dfd\tbreak-filter-js-from-html__dsaft32__env-main-1\tbreak-filter-js-from-html__dsaft32__env"
+    ],
+    "native_openai_function_calls_exercised": false,
+    "metrics_snapshot_has_inference": true,
+    "latest_reactive_and_corpus_changes_deployed": false,
+    "all_four_specific_declarations_received": true,
+    "all_four_admission_notices_delivered": true,
+    "future_grant": false,
+    "first_inference_observation": {
+      "at_utc": "2026-10-09T06:23:32.402937+00:00",
+      "completed_requests": 4,
+      "active_requests": 1,
+      "backend_error": null,
+      "failed_requests": 0,
+      "agent_steps": 4,
+      "most_repeated_agent_message_count": 1,
+      "trajectory_steps": 5,
+      "trajectory_cumulative_tokens": {
+        "total_prompt_tokens": 10214,
+        "total_completion_tokens": 1962,
+        "total_cached_tokens": 7974
+      },
+      "task_result": null,
+      "same_loop_reproduced": null,
+      "scope": "Early progress only; four different assistant messages do not establish a final pass or absence of later repetition."
+    },
+    "state_at_final_review": "COMPLETED_TASK_FAILED_VERIFIER_OWN_WINDOW_RELEASED",
+    "final_review": {
+      "schema": "synapse-lie.core19-q2-first-independent-review.v1",
+      "at_utc": "2026-10-09T06:35:22.805633+00:00",
+      "state": "INDEPENDENT_RESULT_AND_CLOSURE_REVIEW_PASS",
+      "review_actual_exit_code": 0,
+      "task": "break-filter-js-from-html",
+      "task_reward": 0,
+      "task_exception": null,
+      "same_ud_timeout_or_repetitive_loop_reproduced": false,
+      "agent_steps": 9,
+      "most_repeated_agent_message_count": 1,
+      "agent_seconds": 274.629652,
+      "trial_seconds": 420.75293,
+      "cumulative_tokens": {
+        "total_prompt_tokens": 38262,
+        "total_completion_tokens": 3246,
+        "total_cached_tokens": 34971
+      },
+      "api_request_seconds": 159.09516382217407,
+      "verifier_failure": "No alert detected after filtering; test_out_html_bypasses_filter assertion fails.",
+      "agent_false_success_claim": "Agent treats direct python test_outputs.py exit0 as a passing test, then marks task complete.",
+      "runner_actual_exit_code": 0,
+      "server_actual_exit_code": 0,
+      "window_actual_exit_code": 0,
+      "release_sha256": "4edad7a349c388494dbe8f49dd150d55c67126ec89225b675b97ee385f5d0185",
+      "strong_sha256": "b3fab4915f49f47f657a34e3b62ff0b0c99cfc50c01998f42a4380f8c115a6f8",
+      "collected_artifacts": 45,
+      "future_grant": false,
+      "full_core19_score": null
+    },
+    "final_closure": {
+      "at_utc": "2026-10-09T06:34:00.832047+00:00",
+      "strong_sha256": "b3fab4915f49f47f657a34e3b62ff0b0c99cfc50c01998f42a4380f8c115a6f8",
+      "release_sha256": "4edad7a349c388494dbe8f49dd150d55c67126ec89225b675b97ee385f5d0185",
+      "two_process_scans": [
+        {
+          "pass": 0,
+          "processes_checked": 444,
+          "exact_identities_absent": true,
+          "whole_groups_absent": true
+        },
+        {
+          "pass": 1,
+          "processes_checked": 444,
+          "exact_identities_absent": true,
+          "whole_groups_absent": true
+        }
+      ],
+      "original_lease_fds_verified_free_and_released": [
+        {
+          "fd": 3,
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+          "device": 53,
+          "inode": 4486194,
+          "acquired_ex_nb": true
+        },
+        {
+          "fd": 4,
+          "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+          "device": 53,
+          "inode": 3232146,
+          "acquired_ex_nb": true
+        },
+        {
+          "fd": 5,
+          "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+          "device": 53,
+          "inode": 3206482,
+          "acquired_ex_nb": true
+        },
+        {
+          "fd": 6,
+          "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+          "device": 53,
+          "inode": 3228451,
+          "acquired_ex_nb": true
+        },
+        {
+          "fd": 7,
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+          "device": 53,
+          "inode": 5078770,
+          "acquired_ex_nb": true
+        }
+      ],
+      "owned_containers_remaining": [],
+      "kfd_clients": [],
+      "ports_free": [
+        8000,
+        19880
+      ],
+      "artifacts": 45,
+      "all_four_final_release_notices_delivered": true
+    }
+  },
+  "pending": [
+    "Implement and qualify reasoning/thinking/history and configurable output budget",
+    "Paired original-weight controls and complete unchanged Core-19 after the gaps are addressed"
+  ],
+  "owned_job_gpu_lease_waiter_reservation_on_any_host": false,
+  "final_outcome_at_utc": "2026-10-09T06:35:22.805633+00:00"
+}

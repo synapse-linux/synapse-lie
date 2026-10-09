@@ -16,10 +16,11 @@
 #define LIE_CORE_JOBS 8
 #define LIE_OUTPUT_SLOTS 8
 #define LIE_CORE_MAX_CONTEXT LIE_CONTEXT_LIMIT
-#define LIE_CORE_MAX_OUTPUT 4096u
+#define LIE_CORE_MAX_OUTPUT LIE_CORE_MAX_CONTEXT
+#define LIE_CORE_DEFAULT_OUTPUT 16384u
 #define LIE_CORE_TOKEN_BYTES 256u
 #define LIE_CORE_INPUT_BYTES (32u * 1024u * 1024u)
-#define LIE_CORE_REQUEST_ABI 8u
+#define LIE_CORE_REQUEST_ABI 9u
 #define LIE_STOP_MAX 4u
 #define LIE_STOP_BYTES 256u
 #define LIE_PREFIX_CACHE_DEFAULT_BYTES (UINT64_C(4) * 1024u * 1024u * 1024u)
@@ -48,9 +49,10 @@ typedef struct {
     size_t token_count;
     const char *text;
     size_t text_bytes;
-    unsigned max_tokens; /* Zero: min(remaining context, LIE_CORE_MAX_OUTPUT),
-                          * resolved after prompt preparation on the owner.
-                          * Nonzero: exact caller budget, never silently capped. */
+    unsigned
+        max_tokens; /* Zero: min(remaining context, captured core generation
+                     * policy), resolved after prompt preparation on the owner.
+                     * Nonzero: exact caller budget, never silently capped. */
     lie_generation_options generation;
     lie_output_format format;
     const char *schema_json;
@@ -84,6 +86,21 @@ typedef struct {
 } lie_core_options;
 /* RAM enabled by default; independent SSD persistence is opt-in. */
 void lie_core_options_init(lie_core_options *);
+#define LIE_GENERATION_POLICY_ABI 1u
+typedef struct {
+  uint32_t abi_version, struct_bytes, max_output_tokens;
+  lie_reasoning_options reasoning;
+} lie_generation_policy;
+void lie_generation_policy_init(lie_generation_policy *);
+/* Captured for subsequently admitted jobs, including queued jobs. No provider
+ * work, allocation or added thread. Explicit request limits exceeding policy
+ * are refused; AUTO is bounded again after actual prompt preparation. */
+lie_status lie_core_set_generation_policy(lie_core *,
+                                          const lie_generation_policy *,
+                                          lie_error *);
+lie_status lie_core_generation_policy_snapshot(lie_core *,
+                                               lie_generation_policy *,
+                                               lie_error *);
 typedef struct {
     lie_core_state state;
     unsigned queued, active, output_blocked;
@@ -93,6 +110,8 @@ typedef struct {
     uint64_t cancel_during_prefill, cancel_during_decode;
     /* Completed model output, not client delivery. */
     uint64_t generated_tokens, completed_requests, cancelled_requests, failed_requests;
+    uint64_t
+        generated_reasoning_tokens; /* Subset of confirmed generated_tokens. */
     uint64_t output_validation_errors; /* Semantic output; executor counts stay physical. */
     uint64_t mtp_drafted, mtp_accepted;
     lie_prefix_cache_info cache;
@@ -106,6 +125,8 @@ typedef struct {
 } lie_core_info;
 typedef struct {
     unsigned prompt_tokens, output_tokens;
+    unsigned reasoning_tokens;   /* Subset of confirmed output, including the
+                                    close-marker token. */
     unsigned output_token_limit; /* Zero before preparation; then the resolved
                                  * exact generation budget, including auto. */
     lie_job_finish finish;

@@ -15,6 +15,8 @@ typedef struct {
   bool done, background;
   int64_t created;
   lie_job_info info;
+  const char *reasoning_content;
+  size_t reasoning_bytes;
 } lie_record_view;
 /* One owning client reactor, no HTTP types or additional threads. Retained
  * records and active jobs have separate lifetimes. All returned views are

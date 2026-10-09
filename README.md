@@ -59,8 +59,12 @@ Each run also passes five baseline controls. Wider quality and performance
 qualification remain pending.
 
 The unchanged [Terminal Bench Core-19 smoke](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md#terminal-bench-core-19)
-passes 1/1 task on Strix Point. The full 19-task evaluation is deferred until
-the functional modifications are finished.
+passes 1/1 task on Strix Point. The stopped UD-Q4 run has seven passes and two
+agent timeouts among nine completed tasks; the Q2 first-task diagnostic finishes
+but fails its verifier. See the [failure analysis](docs/development/CORE19-FAILURES.md).
+This branch adds thinking/history, Chat/Responses reasoning and configurable
+output, default 16,384 tokens. CPU/sanitizer checks pass; fresh Q2 Core-19 is
+being prepared. Older GPU gates do not qualify this new source.
 
 [Build](docs/guides/BUILD.md) · [Usage](docs/guides/USAGE.md) ·
 [Benchmarks and graphs](docs/benchmarks/README.md) · [Changelog](CHANGELOG.md)

@@ -154,6 +154,9 @@ static bool layout(const lie_core_request *r, lie_core_request *out, arena *a) {
     m.content = span(a, m.content, m.bytes);
     d.tool_call_id = string(a, d.tool_call_id, false);
     d.name = string(a, d.name, false);
+    if (d.reasoning_content && m.role != LIE_CHAT_ASSISTANT)
+      return false;
+    d.reasoning_content = string(a, d.reasoning_content, false);
     lie_tool_call *calls = reserve(a, d.call_count * sizeof(*calls));
     const lie_tool_call *src = t->details ? t->details[i].calls : NULL;
     for (size_t k = 0; k < d.call_count && a->valid; ++k) {
@@ -227,6 +230,9 @@ bool lie_core_input_copy_sized(const lie_core_request *r, lie_core_request *out,
         r->chat.tool_count > LIE_CHAT_MAX_TOOLS ||
         (r->chat.tool_count && !r->chat.tools) ||
         r->chat.require_tool_call > 1 ||
+        r->chat.reasoning.mode > LIE_THINKING_ON ||
+        r->chat.reasoning.effort > LIE_REASONING_XHIGH ||
+        r->chat.reasoning.discard_history > 1 ||
         (r->chat.require_tool_call &&
          (!r->chat.tool_count || r->tool_choice == LIE_TOOLS_NONE)) ||
         (r->tool_choice >= LIE_TOOLS_REQUIRED && !r->chat.tool_count) ||
@@ -235,7 +241,9 @@ bool lie_core_input_copy_sized(const lie_core_request *r, lie_core_request *out,
   } else {
     if (r->chat.messages || r->chat.details || r->chat.count || r->chat.tools ||
         r->chat.tool_count || r->chat.require_tool_call ||
-        r->tool_choice != LIE_TOOLS_AUTO || r->named_tool)
+        r->chat.reasoning.mode || r->chat.reasoning.effort ||
+        r->chat.reasoning.discard_history || r->tool_choice != LIE_TOOLS_AUTO ||
+        r->named_tool)
       return false;
     if (r->kind == LIE_INPUT_TOKENS &&
         (!r->tokens || !r->token_count ||

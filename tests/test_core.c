@@ -90,11 +90,36 @@ static void automatic_output_budget(void) {
     lie_job_release(j);j=NULL;r.max_tokens=0;r.abi_version=7;
     assert(lie_core_submit(c,&r,&j)==3&&!j);
     stopped(c);
-    /* Existing advertised engine ceiling is retained; no new output cap. */
+    /* Runtime output policy supports >4096 and refuses explicit overflow. */
     o.context=8192;c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);
-    lie_core_request_init(&r);r.kind=LIE_INPUT_TOKENS;r.tokens=prompt;r.token_count=4;r.max_tokens=0;
-    assert(!lie_core_submit(c,&r,&j));assert(consume(j)==LIE_CORE_MAX_OUTPUT);
-    lie_job_snapshot(j,&info);assert(info.output_token_limit==LIE_CORE_MAX_OUTPUT);
+    lie_generation_policy policy;
+    lie_generation_policy_init(&policy);
+    policy.max_output_tokens = 6000;
+    assert(lie_core_set_generation_policy(c, &policy, NULL) == LIE_OK);
+    lie_core_request_init(&r);
+    r.kind = LIE_INPUT_TOKENS;
+    r.tokens = prompt;
+    r.token_count = 4;
+    r.max_tokens = 6001;
+    assert(lie_core_submit(c, &r, &j) == 3 && !j);
+    r.max_tokens = 0;
+    fake_barrier_arm_phase(FAKE_PREFILL);
+    assert(!lie_core_submit(c, &r, &j));
+    fake_barrier_wait();
+    policy.max_output_tokens = 7;
+    assert(lie_core_set_generation_policy(c, &policy, NULL) == LIE_OK);
+    lie_generation_policy captured;
+    lie_generation_policy_init(&captured);
+    assert(lie_core_generation_policy_snapshot(c, &captured, NULL) == LIE_OK &&
+           captured.max_output_tokens == 7);
+    fake_barrier_release();
+    assert(consume(j) == 6000);
+    lie_job_snapshot(j, &info);
+    assert(info.output_token_limit == 6000);
+    lie_job_release(j);
+    j = NULL;
+    assert(!lie_core_submit(c, &r, &j));
+    assert(consume(j) == 7);
     lie_job_release(j);stopped(c);
 #if LIE_MTP
     /* The final speculative burst cannot exceed the remaining three tokens. */
@@ -154,7 +179,16 @@ int main(void) {
         {LIE_CHAT_ASSISTANT,"",0},{LIE_CHAT_TOOL,"result",6}};
     lie_chat_details details[3]={{0},{.calls=&call,.call_count=1},{.tool_call_id=id,.name=name}};
     lie_chat_tool tool={name,description,params,definition};
-    lie_core_request_init(&r);r.chat=(lie_chat_template){messages,details,3,&tool,1,0};r.max_tokens=3;
+    lie_core_request_init(&r);
+    r.chat =
+        (lie_chat_template){messages,
+                            details,
+                            3,
+                            &tool,
+                            1,
+                            0,
+                            {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+    r.max_tokens = 3;
     r.eos_policy=LIE_EOS_IGNORE;assert(lie_core_submit(c,&r,&j)==3&&!j);
     r.eos_policy=LIE_EOS_STOP;
     /* Occupy the owner before admission, so no input can be read prematurely. */

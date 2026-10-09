@@ -26,6 +26,7 @@ owner. It never executes model forward on the HTTP loop or on a CPU fallback.
 | Responses | Text/function/image input, instructions, JSON/SSE, stored retrieval/deletion, `previous_response_id`, background polling/cancellation, paginated input items, automatic truncation and stream replay | Named Conversations and compaction services are not implemented |
 | Function output | Shared C extraction/validation and stable call IDs; strict arguments constrained during target sampling | Provisional argument deltas stream before completion; clients execute only validated successful turns |
 | Structured output | JSON object and JSON schema constraints, including strict schemas | The transitional provider compiles the supported schema subset; unsupported schemas are refused |
+| Reasoning | Thinking ON/OFF, effort, assistant thought history, separate Chat/Responses JSON/SSE and saved replay; configurable output ceiling, default 16,384 | CPU/sanitizer-qualified; original-weight reasoning/quality pending. Actual thought is returned, not an independently generated summary |
 | Images | Explicit projector admission and owned image inputs; recorded AR/MTP image/cache functional gates pass | Broader image quality, fault and replicated performance qualification remain pending |
 | Other APIs | Documented capability gaps | Audio/video generation, embeddings, hosted tools, vector stores and cloud administration require separate executors/services |
 
@@ -36,9 +37,9 @@ The C17 core owns stop matching, output validation, choice admission, records,
 history, credits and cancellation. Constrained token selection uses the verified
 Gufo sampler through neutral C controls; its C++ types remain inside the adapter.
 This is transitional delegation, not an autonomous C grammar executor. Token
-probability normalization is owned C code. Executor ABI 3 includes explicit
-context profiles; request ABI 6, generation ABI 3 and event ABI 2 describe the
-controls and incremental function events. DS4 payload framing is unchanged.
+probability normalization is owned C code. Executor ABI 4 includes reasoning/history and explicit
+context profiles; request ABI 9, generation ABI 3 and event ABI 3 describe the
+controls and incremental reasoning/function events. DS4 payload framing is unchanged.
 
 Stop sequences are removed before publication, including matches split across
 tokens. There are at most four sequences, each bounded to 256 UTF-8 bytes.
@@ -48,7 +49,7 @@ ordinary requests retain their admitted MTP burst width and native batching.
 No performance benefit or parity is inferred from the fixture results.
 
 Responses default to `store=true`; Chat defaults to `store=false`. Retention is
-local RAM: 128 records, a conservative 64 MiB quota and a one-hour TTL by default.
+local RAM: 128 records, a conservative 256 MiB quota and a one-hour TTL by default.
 Use `--response-store-records`, `--response-store-ram-mb` and
 `--response-store-ttl-seconds` to change these bounds. The quota includes owned
 history, reserved output, retained job witnesses and retained client projections;

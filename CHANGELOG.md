@@ -7,6 +7,13 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Shared thinking/history with Chat/Responses reasoning JSON/SSE and stored
+  replay. `--thinking off` retains the control; `--max-output-tokens` configures
+  output, default 16,384. Accepted-token accounting drives usage and metrics.
+  Executor/request/event ABIs become 4/9/3; rebuild clients/providers. Responses
+  retention defaults to 256 MiB. CPU/sanitizers and 11,028 pristine renderer
+  cases pass; original-weight reasoning and quality remain pending.
+
 - Shared-core prefill/decode counters, current service-chunk rates and weighted
   lifetime means in `/actuator/llm`, metrics and Prometheus. Optional
   `--debug-timings` prints human-readable stdout lines from the same core snapshot

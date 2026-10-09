@@ -32,7 +32,14 @@
 #define MAX_CONNECTIONS 64
 #define TIMEOUT_NS UINT64_C(5000000000)
 #define INFERENCE_TIMEOUT_NS UINT64_C(600000000000)
-#define MAX_TEXT (LIE_CHAT_MAX_OUTPUT * LIE_CHAT_TOKEN_BYTES * 3 + 8)
+#define MAX_TEXT                                                               \
+  MAX_RESPONSE /* Independent byte bound; storage grows on demand. */
+
+static bool is_output_text(json_object *part) {
+  json_object *type = NULL;
+  return json_object_object_get_ex(part, "type", &type) &&
+         lie_json_literal(type, "output_text");
+}
 
 typedef struct server server;
 typedef struct connection connection;
@@ -41,8 +48,8 @@ typedef struct {
   uv_poll_t poll;
   connection *parent;
   bool initialized, done, semantic_streamed;
-  char *text;
-  size_t bytes;
+  char *text, *reasoning;
+  size_t bytes, capacity, reasoning_bytes, reasoning_capacity;
   uint64_t logprob_cursor;
   json_object *calls, *completion;
   lie_job_info info;
@@ -61,8 +68,10 @@ struct connection {
   char url[2048];
   size_t url_size, headers_size, body_size, wire_size;
   uint64_t started;
-  char *response, *body, *text;
-  size_t body_capacity, text_bytes;
+  char *response, *body, *text, *reasoning;
+  size_t body_capacity, text_bytes, text_capacity, reasoning_bytes,
+      reasoning_capacity;
+  bool response_reasoning_started;
   bool management, responded, input_done, closing, writing, streaming,
       include_usage;
   unsigned handles;
@@ -110,10 +119,11 @@ struct server {
   stored_request *stored;
   uv_poll_t worker_poll;
   bool worker_poll_initialized;
-  uint64_t request_counter, generated_seen, inference_timeout_ns;
+  uint64_t request_counter, generated_seen, reasoning_seen,
+      inference_timeout_ns;
   unsigned max_active;
   bool steering_enabled;
-  lie_meter rejected_capacity, rejected_invalid, tool_errors;
+  lie_meter rejected_capacity, rejected_invalid, tool_errors, reasoning_tokens;
   lie_meter phase_tokens[2], phase_duration[2], phase_mean[2], phase_chunk[2];
   lie_throughput_info throughput_seen;
   uint64_t debug_calls[2], debug_last_ns, settled_seen;
@@ -132,6 +142,29 @@ struct stored_request {
   unsigned choices;
   lie_job *steering_choices[LIE_CORE_JOBS]; /* Retained extra choices; record owns 0. */
 };
+static bool output_append(char **p, size_t *capacity, size_t *used,
+                          const char *text, size_t bytes) {
+  if (bytes > MAX_TEXT - *used)
+    return false;
+  size_t want = *used + bytes + 1;
+  if (want > *capacity) {
+    size_t next = *capacity ? *capacity : 4096;
+    while (next < want)
+      next *= 2;
+    if (next > MAX_TEXT + 1)
+      next = MAX_TEXT + 1;
+    char *q = realloc(*p, next);
+    if (!q)
+      return false;
+    *p = q;
+    *capacity = next;
+  }
+  if (bytes)
+    memcpy(*p + *used, text, bytes);
+  *used += bytes;
+  (*p)[*used] = 0;
+  return true;
+}
 static void close_connection(connection *c);
 static void pump_job(connection *c);
 static void pump_choices(connection *c);
@@ -299,11 +332,18 @@ static json_object *stored_object(stored_request *r) {
   lie_record_view v;
   lie_record_snapshot(r->record, &v);
   json_object *calls = record_calls(&v), *object = NULL;
-  if (r->responses)
+  if (r->responses) {
     object = lie_response_object(v.id, r->owner->model_id, v.created, v.text,
                                  v.bytes, calls, v.done ? &v.info : NULL);
-  else if (v.done && (v.info.finish == LIE_FINISH_STOP ||
-                      v.info.finish == LIE_FINISH_LENGTH)) {
+    if (v.done &&
+        (v.info.finish == LIE_FINISH_STOP ||
+         v.info.finish == LIE_FINISH_LENGTH) &&
+        (v.reasoning_bytes || v.info.reasoning_tokens))
+      lie_response_add_reasoning(
+          object, v.id, v.reasoning_content, v.reasoning_bytes,
+          v.info.finish == LIE_FINISH_LENGTH ? "incomplete" : "completed");
+  } else if (v.done && (v.info.finish == LIE_FINISH_STOP ||
+                        v.info.finish == LIE_FINISH_LENGTH)) {
     json_object *message = json_object_new_object();
     json_object_object_add(message, "role",
                            json_object_new_string("assistant"));
@@ -311,6 +351,10 @@ static json_object *stored_object(stored_request *r) {
         message, "content",
         v.bytes || !calls ? json_object_new_string_len(v.text, (int)v.bytes)
                           : NULL);
+    if (v.reasoning_bytes)
+      json_object_object_add(message, "reasoning_content",
+                             json_object_new_string_len(
+                                 v.reasoning_content, (int)v.reasoning_bytes));
     if (calls)
       json_object_object_add(message, "tool_calls", json_object_get(calls));
     char *text = lie_wire_message(v.id, r->owner->model_id, v.created, message,
@@ -332,10 +376,11 @@ static json_object *stored_object(stored_request *r) {
         if (json_object_object_get_ex(json_object_array_get_idx(output, i),
                                       "content", &parts))
           for (size_t k = 0; k < json_object_array_length(parts); ++k)
-            json_object_object_add(json_object_array_get_idx(parts, k),
-                                   "logprobs",
-                                   lie_wire_logprobs(lie_record_job(r->record),
-                                                     0, v.info.output_tokens));
+            if (is_output_text(json_object_array_get_idx(parts, k)))
+              json_object_object_add(
+                  json_object_array_get_idx(parts, k), "logprobs",
+                  lie_wire_logprobs(lie_record_job(r->record), 0,
+                                    v.info.output_tokens));
       }
     } else if (!r->responses && !calls &&
                json_object_object_get_ex(object, "choices", &output)) {
@@ -553,13 +598,27 @@ static json_object *stored_options(lie_chat_request *request, bool responses) {
     json_object_object_get_ex(root, "lie_response", &source);
     root = source;
   }
-  const char *keys[] = {
-      "instructions", "previous_response_id", "metadata", "temperature",
-      "top_k",        "min_p",
-      "seed",         "frequency_penalty",   "presence_penalty",
-      "top_p",        "max_output_tokens",    "text",     "tools",
-      "tool_choice",  "parallel_tool_calls",  "user",     "safety_identifier",
-      "service_tier"};
+  const char *keys[] = {"instructions",
+                        "previous_response_id",
+                        "metadata",
+                        "temperature",
+                        "top_k",
+                        "min_p",
+                        "seed",
+                        "frequency_penalty",
+                        "presence_penalty",
+                        "top_p",
+                        "max_output_tokens",
+                        "text",
+                        "tools",
+                        "tool_choice",
+                        "parallel_tool_calls",
+                        "user",
+                        "safety_identifier",
+                        "service_tier",
+                        "reasoning",
+                        "chat_template_kwargs",
+                        "reasoning_effort"};
   for (size_t i = 0; i < sizeof(keys) / sizeof(*keys); ++i) {
     if (!responses && strcmp(keys[i], "metadata") && strcmp(keys[i], "user") &&
         strcmp(keys[i], "service_tier"))
@@ -598,7 +657,7 @@ static char *decorate_wire(connection *c, char *owned, bool stream) {
   if (c->responses && stream && !c->logprobs &&
       !strncmp(owned, "event: response.output_text.delta\n", 34))
     return owned;
-  if (!c->logprobs && !c->stored && !c->wire_options)
+  if (!c->reasoning_bytes && !c->logprobs && !c->stored && !c->wire_options)
     return owned;
   size_t capacity = strlen(owned) + 4096, length = 0;
   char *out = malloc(capacity);
@@ -629,6 +688,27 @@ static char *decorate_wire(connection *c, char *owned, bool stream) {
         project_options(c, response);
       else if (!stream || json_object_object_get_ex(o, "choices", &choices))
         project_options(c, o);
+      if (c->reasoning_bytes && !stream) {
+        if (c->responses) {
+          json_object *status = NULL;
+          json_object_object_get_ex(o, "status", &status);
+          lie_response_add_reasoning(
+              o, c->request_id, c->reasoning, c->reasoning_bytes,
+              lie_json_literal(status, "incomplete") ? "incomplete"
+                                                     : "completed");
+        } else if (json_object_object_get_ex(o, "choices", &choices) &&
+                   !c->choices)
+          for (size_t i = 0; i < json_object_array_length(choices); ++i) {
+            json_object *message = NULL;
+            json_object_object_get_ex(json_object_array_get_idx(choices, i),
+                                      "message", &message);
+            if (message)
+              json_object_object_add(
+                  message, "reasoning_content",
+                  json_object_new_string_len(c->reasoning,
+                                             (int)c->reasoning_bytes));
+          }
+      }
       if (c->logprobs && c->job) {
         lie_job_info info;
         lie_job_snapshot(c->job, &info);
@@ -676,9 +756,10 @@ static char *decorate_wire(connection *c, char *owned, bool stream) {
                           *parts = NULL;
               if (json_object_object_get_ex(item, "content", &parts))
                 for (size_t k = 0; k < json_object_array_length(parts); ++k)
-                  json_object_object_add(
-                      json_object_array_get_idx(parts, k), "logprobs",
-                      lie_wire_logprobs(c->job, 0, info.output_tokens));
+                  if (is_output_text(json_object_array_get_idx(parts, k)))
+                    json_object_object_add(
+                        json_object_array_get_idx(parts, k), "logprobs",
+                        lie_wire_logprobs(c->job, 0, info.output_tokens));
             }
         }
       }
@@ -753,7 +834,7 @@ static void choice_event(uv_poll_t *poll, int status, int events) {
 }
 static json_object *choices_completion(connection *c) {
   json_object *out = NULL, *choices = json_object_new_array();
-  uint64_t tokens = 0;
+  uint64_t tokens = 0, reasoning_tokens = 0;
   unsigned prompt = 0;
   for (unsigned i = 0; i < c->choice_count; ++i) {
     json_object *child = c->choice[i].completion, *list = NULL;
@@ -769,6 +850,7 @@ static json_object *choices_completion(connection *c) {
     json_object_array_add(choices,
                           json_object_get(json_object_array_get_idx(list, 0)));
     tokens += c->choice[i].info.output_tokens;
+    reasoning_tokens += c->choice[i].info.reasoning_tokens;
     prompt = c->choice[i].info.prompt_tokens;
   }
   json_object_object_add(out, "choices", choices);
@@ -778,6 +860,10 @@ static json_object *choices_completion(connection *c) {
                          json_object_new_uint64(tokens));
   json_object_object_add(usage, "total_tokens",
                          json_object_new_uint64(prompt + tokens));
+  json_object *details = json_object_new_object();
+  json_object_object_add(details, "reasoning_tokens",
+                         json_object_new_uint64(reasoning_tokens));
+  json_object_object_add(usage, "completion_tokens_details", details);
   json_object_object_add(out, "usage", usage);
   json_object_object_del(out, "lie_timings");
   return out;
@@ -859,14 +945,34 @@ static void pump_choices(connection *c) {
         release_loan(c);
         continue;
       }
-      if (c->event.bytes > MAX_TEXT - row->bytes) {
+      if (c->event.kind == LIE_EVENT_REASONING) {
+        if (!output_append(&row->reasoning, &row->reasoning_capacity,
+                           &row->reasoning_bytes, c->event.text,
+                           c->event.bytes)) {
+          close_connection(c);
+          release_loan(c);
+          return;
+        }
+        if (c->streaming && c->event.bytes) {
+          char *chunk =
+              lie_wire_reindex(lie_wire_reasoning_chunk(
+                                   c->request_id, c->owner->model_id,
+                                   c->created, c->event.text, c->event.bytes),
+                               i, false);
+          row->semantic_streamed = true;
+          c->choice_cursor = (i + 1) % c->choice_count;
+          queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
+          return;
+        }
+        release_loan(c);
+        continue;
+      }
+      if (!output_append(&row->text, &row->capacity, &row->bytes, c->event.text,
+                         c->event.bytes)) {
         close_connection(c);
         release_loan(c);
         return;
       }
-      if (c->event.bytes)
-        memcpy(row->text + row->bytes, c->event.text, c->event.bytes);
-      row->bytes += c->event.bytes;
       if (!terminal) {
         if (c->streaming && c->event.bytes) {
           row->semantic_streamed=true;
@@ -906,6 +1012,10 @@ static void pump_choices(connection *c) {
           row->bytes || !row->calls
               ? json_object_new_string_len(row->text, (int)row->bytes)
               : NULL);
+      if (row->reasoning_bytes)
+        json_object_object_add(message, "reasoning_content",
+                               json_object_new_string_len(
+                                   row->reasoning, (int)row->reasoning_bytes));
       if (row->calls)
         json_object_object_add(message, "tool_calls",
                                json_object_get(row->calls));
@@ -1005,6 +1115,13 @@ static void job_error(connection *c, const lie_job_info *info) {
     error_detail(c,invalid?400:503,invalid?"invalid_request":"inference_failed",
                  info->error[0]?info->error:"inference_failed");
 }
+static uint32_t output_policy_limit(server *s) {
+  lie_generation_policy p;
+  lie_generation_policy_init(&p);
+  if (s->worker)
+    (void)lie_core_generation_policy_snapshot(s->worker, &p, NULL);
+  return p.max_output_tokens;
+}
 static bool backend_ready(server *s) {
     if (!s->worker || s->stopping) return false;
     lie_worker_info info; lie_worker_snapshot(s->worker,&info);
@@ -1030,30 +1147,41 @@ static void pump_replay(connection *c) {
     if (!c->replay_started) {
       c->replay_started = true;
       part = lie_response_begin(v.id, c->owner->model_id, v.created,
-                                &c->response_sequence, !c->buffer_tool_turn);
-      c->response_text_started=!c->buffer_tool_turn;
+                                &c->response_sequence, false);
+      c->response_text_started = false;
     } else if (c->replay_index < lie_record_event_count(c->record)) {
       if (!lie_record_replay(c->record, c->replay_index++, &c->event)) {
         close_connection(c);
         return;
       }
-      if(c->event.kind==LIE_EVENT_TOOL_START || c->event.kind==LIE_EVENT_TOOL_ARGUMENT_DELTA) {
+      if (c->event.kind == LIE_EVENT_REASONING && c->event.bytes) {
+        part = lie_response_reasoning_event(v.id, c->event.text, c->event.bytes,
+                                            &c->response_sequence,
+                                            &c->response_reasoning_started);
+      } else if (c->event.kind == LIE_EVENT_TOOL_START ||
+                 c->event.kind == LIE_EVENT_TOOL_ARGUMENT_DELTA) {
         bool start=c->event.kind==LIE_EVENT_TOOL_START;
-        part=lie_response_tool_event(v.id,c->event.call,start,
-            c->event.call->index+(c->response_text_started?1:0),&c->response_sequence);
+        part = lie_response_tool_event(
+            v.id, c->event.call, start,
+            c->event.call->index + (c->response_text_started ? 1 : 0) +
+                (c->response_reasoning_started ? 1 : 0),
+            &c->response_sequence);
         if(start)c->tool_start_count=c->event.call->index+1;
-      } else if(c->event.kind==LIE_EVENT_TEXT && c->event.bytes)
-        part=lie_response_text_event(v.id,c->event.text,c->event.bytes,
-                                    &c->response_sequence,&c->response_text_started);
+      } else if (c->event.kind == LIE_EVENT_TEXT && c->event.bytes)
+        part = lie_response_text_event_at(
+            v.id, c->event.text, c->event.bytes, &c->response_sequence,
+            &c->response_text_started, c->response_reasoning_started ? 1 : 0);
       else continue;
     } else if (v.done) {
       json_object *calls = record_calls(&v);
       bool valid = v.info.finish == LIE_FINISH_STOP ||
                    v.info.finish == LIE_FINISH_LENGTH;
-      part = lie_response_end_streamed(v.id, c->owner->model_id, v.created,
-                              valid ? v.text : "", valid ? v.bytes : 0,
-                              valid ? calls : NULL, &v.info,
-                              &c->response_sequence, c->response_text_started,c->tool_start_count);
+      part = lie_response_end_reasoning(
+          v.id, c->owner->model_id, v.created, valid ? v.text : "",
+          valid ? v.bytes : 0, valid ? calls : NULL, &v.info,
+          &c->response_sequence, c->response_text_started, c->tool_start_count,
+          v.reasoning_content, v.reasoning_bytes,
+          c->response_reasoning_started);
       json_object_put(calls);
       terminal = true;
     } else
@@ -1128,10 +1256,10 @@ static void pump_job(connection *c) {
     char *intro =
         c->responses
             ? lie_response_begin(c->request_id, c->owner->model_id, c->created,
-                                 &c->response_sequence, !c->buffer_tool_turn)
+                                 &c->response_sequence, false)
             : lie_wire_chunk(c->request_id, c->owner->model_id, c->created, "",
                              0, true);
-    c->response_text_started=c->responses && !c->buffer_tool_turn;
+    c->response_text_started = false;
     intro = decorate_wire(c, intro, true);
     if (!intro) {
       close_connection(c);
@@ -1165,13 +1293,41 @@ static void pump_job(connection *c) {
       release_loan(c);
       continue;
     }
+    if (c->event.kind == LIE_EVENT_REASONING) {
+      if (!output_append(&c->reasoning, &c->reasoning_capacity,
+                         &c->reasoning_bytes, c->event.text, c->event.bytes)) {
+        close_connection(c);
+        release_loan(c);
+        return;
+      }
+      if (c->streaming && c->event.bytes) {
+        char *chunk =
+            c->responses
+                ? lie_response_reasoning_event(
+                      c->request_id, c->event.text, c->event.bytes,
+                      &c->response_sequence, &c->response_reasoning_started)
+                : lie_wire_reasoning_chunk(c->request_id, c->owner->model_id,
+                                           c->created, c->event.text,
+                                           c->event.bytes);
+        queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
+        return;
+      }
+      release_loan(c);
+      continue;
+    }
     if(c->event.kind==LIE_EVENT_TOOL_START || c->event.kind==LIE_EVENT_TOOL_ARGUMENT_DELTA) {
       if(c->streaming) {
         bool start=c->event.kind==LIE_EVENT_TOOL_START;
-        char *chunk=c->responses
-            ? lie_response_tool_event(c->request_id,c->event.call,start,
-                c->event.call->index+(c->text_bytes?1:0),&c->response_sequence)
-            : lie_wire_tool_event(c->request_id,c->owner->model_id,c->created,c->event.call,start);
+        char *chunk =
+            c->responses
+                ? lie_response_tool_event(
+                      c->request_id, c->event.call, start,
+                      c->event.call->index +
+                          (c->response_text_started ? 1 : 0) +
+                          (c->response_reasoning_started ? 1 : 0),
+                      &c->response_sequence)
+                : lie_wire_tool_event(c->request_id, c->owner->model_id,
+                                      c->created, c->event.call, start);
         c->semantic_streamed=true;
         if(start) c->tool_start_count=c->event.call->index+1;
         queue_write(c,chunk,chunk?strlen(chunk):0,WRITE_STREAM);return;
@@ -1197,20 +1353,22 @@ static void pump_job(connection *c) {
     if (terminal)
       info = c->event.info;
     if (!c->streaming || c->buffer_tool_turn || c->responses) {
-      if (bytes > MAX_TEXT - c->text_bytes) {
+      if (!output_append(&c->text, &c->text_capacity, &c->text_bytes, text,
+                         bytes)) {
         close_connection(c);
         release_loan(c);
         return;
       }
-      if (bytes)
-        memcpy(c->text + c->text_bytes, text, bytes);
-      c->text_bytes += bytes;
       if (!terminal) {
         if (c->streaming && bytes) {
-          char *chunk = c->responses
-              ? lie_response_text_event(c->request_id,text,bytes,
-                    &c->response_sequence,&c->response_text_started)
-              : lie_wire_chunk(c->request_id,c->owner->model_id,c->created,text,bytes,false);
+          char *chunk =
+              c->responses
+                  ? lie_response_text_event_at(
+                        c->request_id, text, bytes, &c->response_sequence,
+                        &c->response_text_started,
+                        c->response_reasoning_started ? 1 : 0)
+                  : lie_wire_chunk(c->request_id, c->owner->model_id,
+                                   c->created, text, bytes, false);
           c->semantic_streamed=true;
           queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
           return;
@@ -1252,22 +1410,30 @@ static void pump_job(connection *c) {
             c->text_bytes || !c->calls
                 ? json_object_new_string_len(c->text, (int)c->text_bytes)
                 : NULL);
+        if (c->reasoning_bytes)
+          json_object_object_add(message, "reasoning_content",
+                                 json_object_new_string_len(
+                                     c->reasoning, (int)c->reasoning_bytes));
         if (c->calls)
           json_object_object_add(message, "tool_calls",
                                  json_object_get(c->calls));
         char *response =
             c->responses
                 ? (c->streaming
-                       ? lie_response_end_streamed(c->request_id, c->owner->model_id,
-                                          c->created, c->text, c->text_bytes,
-                                          c->calls, &info,
-                                          &c->response_sequence, c->response_text_started,c->tool_start_count)
+                       ? lie_response_end_reasoning(
+                             c->request_id, c->owner->model_id, c->created,
+                             c->text, c->text_bytes, c->calls, &info,
+                             &c->response_sequence, c->response_text_started,
+                             c->tool_start_count,
+                             c->reasoning ? c->reasoning : "",
+                             c->reasoning_bytes, c->response_reasoning_started)
                        : json_text(lie_response_object(
                              c->request_id, c->owner->model_id, c->created,
                              c->text, c->text_bytes, c->calls, &info)))
-                : c->streaming && c->semantic_streamed
-                    ? lie_wire_end(c->request_id,c->owner->model_id,c->created,&info,c->include_usage)
-                    : lie_wire_message(c->request_id, c->owner->model_id,
+            : c->streaming && c->semantic_streamed
+                ? lie_wire_end(c->request_id, c->owner->model_id, c->created,
+                               &info, c->include_usage)
+                : lie_wire_message(c->request_id, c->owner->model_id,
                                    c->created, message, &info, c->streaming,
                                    c->include_usage);
         json_object_put(message);
@@ -1281,9 +1447,11 @@ static void pump_job(connection *c) {
         return;
       }
       if (c->responses && c->streaming) {
-        char *end = lie_response_end(c->request_id, c->owner->model_id,
-                                     c->created, c->text, c->text_bytes, NULL,
-                                     &info, &c->response_sequence, true);
+        char *end = lie_response_end_reasoning(
+            c->request_id, c->owner->model_id, c->created, c->text,
+            c->text_bytes, NULL, &info, &c->response_sequence,
+            c->response_text_started, 0, c->reasoning ? c->reasoning : "",
+            c->reasoning_bytes, c->response_reasoning_started);
         queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
         return;
       }
@@ -1379,7 +1547,8 @@ static void submit_chat(connection *c) {
                         (c->logprobs && request.stop_count);
   c->choice_count = request.choices;
   if (!c->streaming || c->buffer_tool_turn || c->responses) {
-    c->text = malloc(MAX_TEXT);
+    c->text = calloc(1, 1);
+    c->text_capacity = 1;
     if (!c->text) {
       lie_chat_free(&request);
       error_response(c, 500, "allocation_failed");
@@ -1393,6 +1562,19 @@ static void submit_chat(connection *c) {
   lie_core_request input;
   lie_chat_core_request(&request, &input);
   stored_request *stored = NULL;
+  lie_generation_policy generation_policy;
+  lie_generation_policy_init(&generation_policy);
+  if (lie_core_generation_policy_snapshot(s->worker, &generation_policy,
+                                          NULL) != LIE_OK) {
+    lie_chat_free(&request);
+    error_response(c, 503, "backend_unavailable");
+    return;
+  }
+  if (request.max_tokens > generation_policy.max_output_tokens) {
+    lie_chat_free(&request);
+    error_response(c, 400, "max_output_tokens_exceeds_policy");
+    return;
+  }
   if (request.store || request.background) {
     stored = calloc(1, sizeof(*stored));
     json_object *source = NULL, *instructions = NULL;
@@ -1400,11 +1582,21 @@ static void submit_chat(connection *c) {
       json_object_object_get_ex(request.json_owner, "lie_response", &source);
       json_object_object_get_ex(source, "instructions", &instructions);
     }
+    unsigned auto_limit = input.max_tokens;
+    if (!input.max_tokens) {
+      lie_core_info core_info;
+      lie_core_snapshot(s->worker, &core_info);
+      input.max_tokens = core_info.model.context_tokens - 1 <
+                                 generation_policy.max_output_tokens
+                             ? core_info.model.context_tokens - 1
+                             : generation_policy.max_output_tokens;
+    }
     lie_record *record =
         stored
             ? lie_records_insert(s->records, c->request_id, c->created, &input,
                                  instructions ? 1 : 0, request.background)
             : NULL;
+    input.max_tokens = auto_limit;
     if (!record) {
       free(stored);
       lie_chat_free(&request);
@@ -1503,11 +1695,15 @@ static void submit_chat(connection *c) {
   }
   if (c->choices) {
     free(c->text);
+    free(c->reasoning);
     c->text = NULL;
+    c->reasoning = NULL;
+    c->text_capacity = c->reasoning_capacity = 0;
     for (unsigned i = 0; i < c->choice_count; ++i) {
       choice_output *row = &c->choice[i];
       row->parent = c;
-      row->text = malloc(MAX_TEXT);
+      row->text = calloc(1, 1);
+      row->capacity = 1;
       if (!row->text ||
           uv_poll_init(&s->loop, &row->poll,
                        lie_job_event_fd(lie_choices_job(c->choices, i)))) {
@@ -1642,7 +1838,8 @@ static json_object *backend_json(server *s) {
     json_object_object_add(b,"tool_streaming",json_object_new_string("buffered-complete-turn"));
     json_object_object_add(b,"context_tokens",json_object_new_int64(info.model.context_tokens));
     json_object_object_add(b,"rope_scaling",json_object_new_string(lie_rope_profile_name(info.rope_profile)));
-    json_object_object_add(b,"max_output_tokens",json_object_new_int64(LIE_CHAT_MAX_OUTPUT));
+    json_object_object_add(b, "max_output_tokens",
+                           json_object_new_int64(output_policy_limit(s)));
     json_object_object_add(b,"max_request_bytes",json_object_new_int64(LIE_CHAT_BODY_BYTES));
     json_object_object_add(b,"max_messages",json_object_new_int64(LIE_CHAT_MAX_MESSAGES));
     json_object_object_add(b,"vision",json_object_new_boolean(info.vision.max_images!=0));
@@ -1818,6 +2015,9 @@ static char *llm_json(server *s) {
         json_object_object_add(scheduler,"max_active",json_object_new_int(s->max_active));
         json_object_object_add(scheduler,"admission_capacity",json_object_new_int(LIE_WORKER_JOBS));
         json_object_object_add(scheduler,"generated_tokens",json_object_new_uint64(info.generated_tokens));
+        json_object_object_add(
+            scheduler, "reasoning_tokens",
+            json_object_new_uint64(info.generated_reasoning_tokens));
         json_object_object_add(scheduler,"completed",json_object_new_uint64(info.completed_requests));
         json_object_object_add(scheduler,"cancelled",json_object_new_uint64(info.cancelled_requests));
         json_object_object_add(scheduler,"failed",json_object_new_uint64(info.failed_requests));
@@ -1891,8 +2091,9 @@ static void route(connection *c) {
         lie_core_snapshot(s->worker, &info);
         json_object_object_add(m, "context_length",
                                json_object_new_uint64(info.model.context_tokens));
-        json_object_object_add(m, "max_output_tokens",
-                               json_object_new_uint64(LIE_CHAT_MAX_OUTPUT));
+        json_object_object_add(
+            m, "max_output_tokens",
+            json_object_new_uint64(output_policy_limit(c->owner)));
         json_object_array_add(data, m);
       }
       json_object_object_add(j, "data", data);
@@ -2135,8 +2336,9 @@ static void route(connection *c) {
       lie_core_snapshot(s->worker, &info);
       json_object_object_add(m, "context_length",
                              json_object_new_uint64(info.model.context_tokens));
-      json_object_object_add(m, "max_output_tokens",
-                             json_object_new_uint64(LIE_CHAT_MAX_OUTPUT));
+      json_object_object_add(
+          m, "max_output_tokens",
+          json_object_new_uint64(output_policy_limit(c->owner)));
       char *body = json_text(m);
       respond(c, 200, "application/json", body);
       free(body);
@@ -2310,11 +2512,13 @@ static void closed(uv_handle_t *h) {
   json_object_put(c->wire_options);
   for (unsigned i = 0; i < c->choice_count; ++i) {
     free(c->choice[i].text);
+    free(c->choice[i].reasoning);
     json_object_put(c->choice[i].calls);
     json_object_put(c->choice[i].completion);
   }
   free(c->body);
   free(c->text);
+  free(c->reasoning);
   free(c);
 }
 static void close_connection(connection *c) {
@@ -2369,6 +2573,12 @@ static void tick(uv_timer_t *timer) {
           s->metrics, s->tokens,
           (double)(info.generated_tokens - s->generated_seen));
       s->generated_seen = info.generated_tokens;
+    }
+    if (info.generated_reasoning_tokens > s->reasoning_seen) {
+      (void)lie_counter_add(
+          s->metrics, s->reasoning_tokens,
+          (double)(info.generated_reasoning_tokens - s->reasoning_seen));
+      s->reasoning_seen = info.generated_reasoning_tokens;
     }
   }
   for (connection *c = s->connections; c; c = c->next)
@@ -2468,6 +2678,15 @@ static bool init_metrics(server *s) {
     if (lie_metrics_register(s->metrics,&spec,NULL,0,&s->tool_errors)) return false;
     spec = (lie_metric_spec){"llm.tokens.generated", "Confirmed generated tokens", "tokens", LIE_COUNTER, NULL, 0};
     if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->tokens)) return false;
+    spec = (lie_metric_spec){
+        "llm.tokens.reasoning",
+        "Confirmed generated tokens selected in reasoning frames",
+        "tokens",
+        LIE_COUNTER,
+        NULL,
+        0};
+    if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->reasoning_tokens))
+      return false;
     for(unsigned n=0;n<2;++n){
         const char *phase=n?"decode":"prefill";
         const char *suffix[]={"tokens","duration","throughput","throughput.instant"};
@@ -2515,12 +2734,14 @@ int main(int argc, char **argv) {
       lie_backend_is_synthetic() ? "cpu-test-fixture" : "qwen3.8-flash-next";
   lie_worker_options options;
   lie_core_options_init(&options);
+  lie_generation_policy generation_policy;
+  lie_generation_policy_init(&generation_policy);
   lie_prefill_options prefill;
   lie_prefill_options_init(&prefill);
   lie_steering_model_options steering;
   lie_steering_model_options_init(&steering);
   unsigned steering_seen=0;
-  lie_records_options record_options = {128, 64u * 1024u * 1024u, 3600};
+  lie_records_options record_options = {128, 256u * 1024u * 1024u, 3600};
   int timeout_ms = (int)(INFERENCE_TIMEOUT_NS / 1000000);
   for (int i = 1; i < argc; ++i) {
     const char *key = lie_cache_option_name(argv[i]);
@@ -2539,41 +2760,49 @@ int main(int argc, char **argv) {
       return 0;
     }
     if (!strcmp(key, "--help")) {
-      puts("Usage: synapse-lie-server [--host IPv4] [--port N] "
-           "[--management-host IPv4] [--management-port N]\n  [--model "
-           "FIRST-SHARD.gguf] [--model-mtp PREDICTOR.gguf --mtp-draft-tokens "
-           "N] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
-           "128..1048576] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk 1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
-           "[--request-timeout-ms N] [--debug-timings] [--response-store-ram-mb 64] "
-           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
-           "[--kv-cache-ram-mb 4096] "
-           "[--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] "
-           "[--kv-cache-cold-max-tokens 30000] "
-           "[--kv-cache-continued-interval-tokens 10000]\n  "
-           "[--kv-cache-boundary-trim-tokens 32] "
-           "[--kv-cache-boundary-align-tokens 2048] [--kv-cache-text-prefix "
-           "on|off] [--kv-cache-capture-finish on|off]\n  [--kv-disk-dir "
-           "ABSOLUTE-DIRECTORY --kv-disk-space-mb N --kv-disk-staging-mb "
-           "N]\n  [--dir-steering-file LAYER-MAJOR.f32 "
-           "--dir-steering-ffn -100..100 --dir-steering-attn -100..100]\n"
-           "Steering uses fixed initial model-wide scales (defaults FFN 1, attention 0), "
-           "a bounded 16 MiB vector bank and shared RAM/SSD semantic identity. "
-           "Live scale changes and numerical GPU qualification remain pending.\n"
-           "Without --model: management only. Embedded Gufo requires an "
-           "opt-in HIP build.\nAR, explicit MTP and vision (also combined) "
-           "with per-sequence sampling, thinking disabled. OpenAI function "
-           "tools (execution by client). Credit-driven native decode batching. "
-           "RAM prefix cache is on by default; zero disables it. KV disk "
-           "persistence is opt-in. MTP requires an explicit predictor; KV "
-           "reuse requires complete admitted predictor state. Prefix restore "
-           "uses fresh request sampling; no exact-session resume.\nCache "
-           "budget MB units are binary MiB (1048576 bytes). Legacy --prefix-* "
-           "and --cache-* aliases remain accepted.\nModel execution on shared "
-           "hardware requires the coordination lease.\n--build-info reports "
-           "the compiled provider without opening a model.\n"
-           "--debug-timings prints human-readable prefill/decode rates to stdout "
-           "from the same core snapshot and rate function as the management API. "
-           "Chunk and lifetime mean use completed executor time, excluding waits.");
+      puts(
+          "Usage: synapse-lie-server [--host IPv4] [--port N] "
+          "[--management-host IPv4] [--management-port N]\n  [--model "
+          "FIRST-SHARD.gguf] [--model-mtp PREDICTOR.gguf --mtp-draft-tokens "
+          "N] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
+          "128..1048576] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
+          "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
+          "[--max-output-tokens N] [--thinking on|off] [--request-timeout-ms "
+          "N] [--debug-timings] [--response-store-ram-mb 256] "
+          "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
+          "[--kv-cache-ram-mb 4096] "
+          "[--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] "
+          "[--kv-cache-cold-max-tokens 30000] "
+          "[--kv-cache-continued-interval-tokens 10000]\n  "
+          "[--kv-cache-boundary-trim-tokens 32] "
+          "[--kv-cache-boundary-align-tokens 2048] [--kv-cache-text-prefix "
+          "on|off] [--kv-cache-capture-finish on|off]\n  [--kv-disk-dir "
+          "ABSOLUTE-DIRECTORY --kv-disk-space-mb N --kv-disk-staging-mb "
+          "N]\n  [--dir-steering-file LAYER-MAJOR.f32 "
+          "--dir-steering-ffn -100..100 --dir-steering-attn -100..100]\n"
+          "Steering uses fixed initial model-wide scales (defaults FFN 1, "
+          "attention 0), "
+          "a bounded 16 MiB vector bank and shared RAM/SSD semantic identity. "
+          "Live scale changes and numerical GPU qualification remain pending.\n"
+          "Without --model: management only. Embedded Gufo requires an "
+          "opt-in HIP build.\nAR, explicit MTP and vision (also combined) "
+          "with per-sequence sampling and configurable reasoning. OpenAI "
+          "function "
+          "tools (execution by client). Credit-driven native decode batching. "
+          "RAM prefix cache is on by default; zero disables it. KV disk "
+          "persistence is opt-in. MTP requires an explicit predictor; KV "
+          "reuse requires complete admitted predictor state. Prefix restore "
+          "uses fresh request sampling; no exact-session resume.\nCache "
+          "budget MB units are binary MiB (1048576 bytes). Legacy --prefix-* "
+          "and --cache-* aliases remain accepted.\nModel execution on shared "
+          "hardware requires the coordination lease.\n--build-info reports "
+          "the compiled provider without opening a model.\n"
+          "--debug-timings prints human-readable prefill/decode rates to "
+          "stdout "
+          "from the same core snapshot and rate function as the management "
+          "API. "
+          "Chunk and lifetime mean use completed executor time, excluding "
+          "waits.");
       return 0;
     }
     if(!strcmp(key,"--debug-timings")){debug_timings=true;continue;}
@@ -2589,7 +2818,20 @@ int main(int argc, char **argv) {
       host = argv[++i];
     else if (!strcmp(key, "--management-host"))
       management_host = argv[++i];
-    else if (!strcmp(key, "--model"))
+    else if (!strcmp(key, "--max-output-tokens")) {
+      int value = number(argv[++i], LIE_CORE_MAX_OUTPUT);
+      if (value < 1)
+        return 2;
+      generation_policy.max_output_tokens = (uint32_t)value;
+    } else if (!strcmp(key, "--thinking")) {
+      const char *value = argv[++i];
+      if (!strcmp(value, "on"))
+        generation_policy.reasoning.mode = LIE_THINKING_ON;
+      else if (!strcmp(value, "off"))
+        generation_policy.reasoning.mode = LIE_THINKING_OFF;
+      else
+        return 2;
+    } else if (!strcmp(key, "--model"))
       options.model_path = argv[++i];
     else if (!strcmp(key, "--model-vision"))
       options.vision_model_path = argv[++i];
@@ -2760,6 +3002,10 @@ int main(int argc, char **argv) {
   if (options.model_path) {
     s.steering_enabled=steering.file!=NULL;
     s.worker = lie_core_create_prefill(&options,&prefill,steering.file?&steering:NULL);
+    if (s.worker && lie_core_set_generation_policy(s.worker, &generation_policy,
+                                                   NULL) != LIE_OK) {
+      lie_worker_stop(s.worker);
+    }
     rc = s.worker
              ? uv_poll_init(&s.loop, &s.worker_poll, lie_worker_fd(s.worker))
              : UV_ENOMEM;

@@ -214,7 +214,9 @@ bool lie_chat_messages_parse(json_object *root, lie_chat_request *r, const char 
     const char *seen[LIE_CHAT_MAX_MESSAGES]; bool saw_user=false;
     for (size_t i=0;i<count;++i) {
         json_object *msg=json_object_array_get_idx(messages,i), *role=field(msg,"role"), *calls=field(msg,"tool_calls");
-        const char *const allowed[]={"role","content","tool_calls","tool_call_id","name",NULL};
+        const char *const allowed[] = {
+            "role", "content",           "tool_calls", "tool_call_id",
+            "name", "reasoning_content", NULL};
         if (!keys(msg,allowed)) return false;
         lie_chat_message *m=&r->messages[i]; lie_chat_details *d=&r->details[i];
         r->count=i+1; /* All partial allocations have one common cleanup path. */
@@ -225,6 +227,12 @@ bool lie_chat_messages_parse(json_object *root, lie_chat_request *r, const char 
         else if (lie_json_literal(role,"tool")) { m->role=LIE_CHAT_TOOL; }
         else return false;
         if (m->role!=LIE_CHAT_TOOL && pending_count) { *why="missing_tool_results"; return false; }
+        json_object *reasoning = field(msg, "reasoning_content");
+        if (reasoning) {
+          if (m->role != LIE_CHAT_ASSISTANT || !lie_json_text(reasoning))
+            return false;
+          d->reasoning_content = json_object_get_string(reasoning);
+        }
         if (calls && (m->role!=LIE_CHAT_ASSISTANT || !parse_calls(calls,d))) return false;
         if (!copy_content(field(msg,"content"),d->call_count>0,m,r,i)) return false;
         json_object *name=field(msg,"name"), *call_id=field(msg,"tool_call_id");

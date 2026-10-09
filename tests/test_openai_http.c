@@ -171,6 +171,276 @@ static void automatic_output_http(const char *api) {
       "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":\"user\",\"content\":\"FIXTURE-TOKENS:2045\\n\"}],\"max_tokens\":4}",400);
   json_object_put(j);
 }
+static void reasoning_http(const char *api) {
+  const char *expected =
+      "Check STOP and <tool_call>bad</tool_call> carefully 🙂.";
+  char stored_id[128] = {0};
+  for (unsigned responses = 0; responses < 2; ++responses) {
+    for (unsigned stream = 0; stream < 2; ++stream) {
+      char body[1024];
+      snprintf(
+          body, sizeof(body),
+          responses
+              ? "{\"model\":\"cpu-test-fixture\",\"input\":\"REASONING\","
+                "\"reasoning\":{\"effort\":\"xhigh\"},\"max_output_tokens\":"
+                "128,\"stream\":%s}"
+              : "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":"
+                "\"user\",\"content\":\"REASONING\"}],\"reasoning_effort\":"
+                "\"xhigh\",\"stop\":\"STOP\",\"max_completion_tokens\":128,"
+                "\"stream_options\":{\"include_usage\":true},\"stream\":%s}",
+          stream ? "true" : "false");
+      json_object *request = json_tokener_parse(body);
+      if (!responses && !stream)
+        json_object_object_del(request, "stream_options");
+      char *wire = transfer(
+          api, responses ? "/responses" : "/chat/completions", "POST",
+          json_object_to_json_string_ext(request, JSON_C_TO_STRING_PLAIN), 200);
+      json_object_put(request);
+      if (!stream) {
+        json_object *response = json_tokener_parse(wire);
+        require(response != NULL, "reasoning JSON");
+        if (responses) {
+          json_object *output = field(response, "output"),
+                      *thought = json_object_array_get_idx(output, 0),
+                      *answer = json_object_array_get_idx(output, 1);
+          require(lie_json_literal(field(thought, "type"), "reasoning") &&
+                      json_object_array_length(output) == 2,
+                  "reasoning precedes message");
+          require(lie_json_literal(field(json_object_array_get_idx(
+                                             field(thought, "content"), 0),
+                                         "text"),
+                                   expected),
+                  "Responses thought equality");
+          require(lie_json_literal(field(json_object_array_get_idx(
+                                             field(answer, "content"), 0),
+                                         "text"),
+                                   "Final answer."),
+                  "Responses final answer equality");
+          snprintf(stored_id, sizeof(stored_id), "%s",
+                   json_object_get_string(field(response, "id")));
+        } else {
+          json_object *message =
+              field(json_object_array_get_idx(field(response, "choices"), 0),
+                    "message");
+          require(
+              lie_json_literal(field(message, "reasoning_content"), expected),
+              "Chat thought equality");
+          require(lie_json_literal(field(message, "content"), "Final answer."),
+                  "stop string in thought does not stop final answer");
+        }
+        json_object *usage = field(response, "usage"),
+                    *details =
+                        field(usage, responses ? "output_tokens_details"
+                                               : "completion_tokens_details");
+        require(json_object_get_int64(field(details, "reasoning_tokens")) ==
+                    (int64_t)strlen(expected) + 8,
+                "canonical physical reasoning token count");
+        json_object_put(response);
+      } else {
+        char thought[1024] = {0}, answer[1024] = {0};
+        size_t tn = 0, an = 0;
+        uint64_t last = 0;
+        bool first = true, completed = false;
+        const char *cursor = wire;
+        while ((cursor = strstr(cursor, "data: "))) {
+          cursor += 6;
+          const char *end = strstr(cursor, "\n\n");
+          require(end != NULL, "reasoning SSE boundary");
+          if (!strncmp(cursor, "[DONE]", 6)) {
+            cursor = end + 2;
+            continue;
+          }
+          char *raw = strndup(cursor, (size_t)(end - cursor));
+          json_object *event = json_tokener_parse(raw);
+          free(raw);
+          require(event != NULL, "reasoning SSE JSON");
+          json_object *delta = NULL;
+          if (responses) {
+            uint64_t sequence =
+                json_object_get_uint64(field(event, "sequence_number"));
+            require(first || sequence == last + 1,
+                    "reasoning SSE sequence continuity");
+            last = sequence;
+            first = false;
+            if (lie_json_literal(field(event, "type"),
+                                 "response.reasoning_text.delta")) {
+              require(json_object_get_int(field(event, "output_index")) == 0,
+                      "reasoning item index");
+              delta = field(event, "delta");
+              size_t n = (size_t)json_object_get_string_len(delta);
+              require(n < sizeof(thought) - tn, "thought bound");
+              memcpy(thought + tn, json_object_get_string(delta), n);
+              tn += n;
+            } else if (lie_json_literal(field(event, "type"),
+                                        "response.output_text.delta")) {
+              require(json_object_get_int(field(event, "output_index")) == 1,
+                      "answer item follows reasoning");
+              delta = field(event, "delta");
+              size_t n = (size_t)json_object_get_string_len(delta);
+              require(n < sizeof(answer) - an, "answer bound");
+              memcpy(answer + an, json_object_get_string(delta), n);
+              an += n;
+            } else if (lie_json_literal(field(event, "type"),
+                                        "response.completed")) {
+              completed = true;
+              require(json_object_array_length(
+                          field(field(event, "response"), "output")) == 2,
+                      "completed SSE contains reasoning and answer");
+            }
+          } else {
+            json_object *choice =
+                json_object_array_get_idx(field(event, "choices"), 0);
+            delta = field(choice, "delta");
+            json_object *text = field(delta, "reasoning_content");
+            if (text) {
+              size_t n = (size_t)json_object_get_string_len(text);
+              require(n < sizeof(thought) - tn, "Chat thought bound");
+              memcpy(thought + tn, json_object_get_string(text), n);
+              tn += n;
+            }
+            text = field(delta, "content");
+            if (text) {
+              size_t n = (size_t)json_object_get_string_len(text);
+              require(n < sizeof(answer) - an, "Chat answer bound");
+              memcpy(answer + an, json_object_get_string(text), n);
+              an += n;
+            }
+          }
+          json_object_put(event);
+          cursor = end + 2;
+        }
+        require(!strcmp(thought, expected) && !strcmp(answer, "Final answer."),
+                "SSE reasoning/content equality");
+        require(!responses || completed, "Responses reasoning completion");
+      }
+      free(wire);
+    }
+  }
+  char path[256];
+  snprintf(path, sizeof(path), "/responses/%s", stored_id);
+  json_object *saved = json_transfer(api, path, "GET", NULL, 200);
+  require(
+      lie_json_literal(
+          field(json_object_array_get_idx(field(saved, "output"), 0), "type"),
+          "reasoning"),
+      "retrieved reasoning item");
+  json_object_put(saved);
+  char replay[300];
+  snprintf(replay, sizeof(replay), "%s?stream=true", path);
+  char *events = transfer(api, replay, "GET", NULL, 200);
+  require(strstr(events, "response.reasoning_text.delta") &&
+              strstr(events, "response.reasoning_text.done"),
+          "retained reasoning replay");
+  free(events);
+  char follow[1024];
+  snprintf(follow, sizeof(follow),
+           "{\"model\":\"cpu-test-fixture\",\"previous_response_id\":\"%s\","
+           "\"input\":\"REASONING\",\"reasoning\":{\"effort\":\"high\"},\"max_"
+           "output_tokens\":128,\"store\":false}",
+           stored_id);
+  saved = json_transfer(api, "/responses", "POST", follow, 200);
+  json_object_put(saved);
+  saved = json_transfer(api, path, "DELETE", NULL, 200);
+  json_object_put(saved);
+  /* A length stop while thinking produces an incomplete reasoning item, with
+   * an empty final answer and no fabricated tool call. */
+  saved = json_transfer(
+      api, "/responses", "POST",
+      "{\"model\":\"cpu-test-fixture\",\"input\":\"REASONING\",\"reasoning\":{"
+      "\"effort\":\"xhigh\"},\"max_output_tokens\":4,\"store\":false}",
+      200);
+  require(lie_json_literal(field(saved, "status"), "incomplete") &&
+              lie_json_literal(
+                  field(json_object_array_get_idx(field(saved, "output"), 0),
+                        "status"),
+                  "incomplete"),
+          "reasoning truncation remains incomplete");
+  json_object_put(saved);
+  /* Reasoning stays out of answer logprobs, including saved Responses. */
+  saved = json_transfer(
+      api, "/responses", "POST",
+      "{\"model\":\"cpu-test-fixture\",\"input\":\"REASONING\",\"reasoning\":{"
+      "\"effort\":\"xhigh\"},\"top_logprobs\":2,\"max_output_tokens\":128}",
+      200);
+  snprintf(path, sizeof(path), "/responses/%s",
+           json_object_get_string(field(saved, "id")));
+  for (unsigned stored = 0; stored < 2; ++stored) {
+    if (stored) {
+      json_object_put(saved);
+      saved = json_transfer(api, path, "GET", NULL, 200);
+    }
+    json_object *output = field(saved, "output");
+    json_object *thought = json_object_array_get_idx(
+        field(json_object_array_get_idx(output, 0), "content"), 0);
+    json_object *answer = json_object_array_get_idx(
+        field(json_object_array_get_idx(output, 1), "content"), 0);
+    require(!field(thought, "logprobs"), "reasoning has no answer logprobs");
+    require(json_object_array_length(field(answer, "logprobs")) ==
+                strlen("Final answer."),
+            "answer-only logprobs");
+  }
+  json_object_put(saved);
+  saved = json_transfer(api, path, "DELETE", NULL, 200);
+  json_object_put(saved);
+  saved =
+      json_transfer(api, "/chat/completions", "POST",
+                    "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":"
+                    "\"user\",\"content\":\"REASONING\"}],\"reasoning_effort\":"
+                    "\"xhigh\",\"max_tokens\":128,\"n\":2}",
+                    200);
+  require(json_object_array_length(field(saved, "choices")) == 2,
+          "two reasoning choices");
+  for (unsigned i = 0; i < 2; ++i) {
+    json_object *message =
+        field(json_object_array_get_idx(field(saved, "choices"), i), "message");
+    require(lie_json_literal(field(message, "reasoning_content"), expected) &&
+                lie_json_literal(field(message, "content"), "Final answer."),
+            "per-choice reasoning is independent");
+  }
+  require(json_object_get_int64(
+              field(field(field(saved, "usage"), "completion_tokens_details"),
+                    "reasoning_tokens")) == 2 * ((int64_t)strlen(expected) + 8),
+          "choices reasoning usage aggregates physical counts");
+  json_object_put(saved);
+  for (unsigned responses = 0; responses < 2; ++responses) {
+    char body[2048];
+    snprintf(
+        body, sizeof(body),
+        responses
+            ? "{\"model\":\"cpu-test-fixture\",\"input\":\"REASONING-TOOL\","
+              "\"reasoning\":{\"effort\":\"xhigh\"},\"max_output_tokens\":512,"
+              "\"store\":false,\"tools\":[{\"type\":\"function\",\"name\":"
+              "\"read\",\"parameters\":{\"type\":\"object\",\"properties\":{"
+              "\"path\":{\"type\":\"string\"}},\"required\":[\"path\"]}}]}"
+            : "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":"
+              "\"user\",\"content\":\"REASONING-TOOL\"}],\"reasoning_effort\":"
+              "\"xhigh\",\"max_tokens\":512,\"tools\":[{\"type\":\"function\","
+              "\"function\":{\"name\":\"read\",\"parameters\":{\"type\":"
+              "\"object\",\"properties\":{\"path\":{\"type\":\"string\"}},"
+              "\"required\":[\"path\"]}}}]}");
+    saved = json_transfer(api, responses ? "/responses" : "/chat/completions",
+                          "POST", body, 200);
+    if (responses) {
+      json_object *output = field(saved, "output");
+      require(json_object_array_length(output) == 2,
+              "reasoning then one callable function");
+      require(
+          lie_json_literal(field(json_object_array_get_idx(output, 0), "type"),
+                           "reasoning"),
+          "tool turn preserves reasoning item");
+      require(lie_json_literal(
+                  field(json_object_array_get_idx(output, 1), "name"), "read"),
+              "only validated answer tool is callable");
+    } else {
+      json_object *message = field(
+          json_object_array_get_idx(field(saved, "choices"), 0), "message");
+      require(field(message, "reasoning_content") &&
+                  json_object_array_length(field(message, "tool_calls")) == 1,
+              "reasoning tool frame never creates a call");
+    }
+    json_object_put(saved);
+  }
+}
 static size_t abandon_collect(char *p, size_t s, size_t n, void *arg) {
   size_t bytes = collect(p, s, n, arg);
   buffer *b = arg;
@@ -374,19 +644,22 @@ int main(int argc, char **argv) {
     pause_ms();
   }
   require(ready, "readiness");
+  reasoning_http(api);
   automatic_output_http(api);
   sampling_filters_http(api);
   json_object *j =
       json_transfer(api, "/models/cpu-test-fixture", "GET", NULL, 200);
   require(lie_json_literal(field(j, "object"), "model"), "model detail");
-  require(json_object_get_int(field(j,"context_length"))==2048&&
-              json_object_get_int(field(j,"max_output_tokens"))==LIE_CORE_MAX_OUTPUT,
+  require(json_object_get_int(field(j, "context_length")) == 2048 &&
+              json_object_get_int(field(j, "max_output_tokens")) ==
+                  LIE_CORE_DEFAULT_OUTPUT,
           "model detail advertises actual context and output ceiling");
   json_object_put(j);
   j=json_transfer(api,"/models","GET",NULL,200);
   json_object *listed=json_object_array_get_idx(field(j,"data"),0);
-  require(json_object_get_int(field(listed,"context_length"))==2048&&
-              json_object_get_int(field(listed,"max_output_tokens"))==LIE_CORE_MAX_OUTPUT,
+  require(json_object_get_int(field(listed, "context_length")) == 2048 &&
+              json_object_get_int(field(listed, "max_output_tokens")) ==
+                  LIE_CORE_DEFAULT_OUTPUT,
           "model list supports automatic client discovery");
   json_object_put(j);
   char *abandoned_id = abandon_background_stream(api), abandoned_path[256];

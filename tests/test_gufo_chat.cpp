@@ -12,7 +12,8 @@ int main() {
     const char *body=R"JSON({"model":"m","tools":[{"type":"function","function":{"name":"edit","description":"Edit text","parameters":{"type":"object","properties":{"path":{"type":"string"},"edits":{"type":"array"}}}}}],"tool_choice":"required","messages":[{"role":"system","content":"A coding assistant."},{"role":"user","content":"Edit the file."},{"role":"assistant","content":null,"tool_calls":[{"id":"call-1","type":"function","function":{"name":"edit","arguments":"{\"path\":\"  x.txt \",\"edits\":[{\"oldText\":\" old \",\"newText\":\"new\\nline\"}]}"}}]},{"role":"tool","tool_call_id":"call-1","content":"Done."}]})JSON";
     lie_chat_request r{}; char error[256];
     assert(lie_chat_parse(body,std::strlen(body),"m",&r,error));
-    lie_chat_template input{r.messages,r.details,r.count,r.tools,r.tool_count,1};
+    lie_chat_template input{r.messages,   r.details, r.count,    r.tools,
+                            r.tool_count, 1,         r.reasoning};
     auto chat=lie_gufo::translate_chat(input); assert(chat);
     assert(lie_gufo::order_tool_results(*chat,input));
     assert(lie_gufo::guide_constrained_tools(*chat));
@@ -32,7 +33,13 @@ int main() {
     lie_chat_free(&r);
     // Text-only formatting remains byte-identical to the former direct path.
     lie_chat_message m[]={{LIE_CHAT_SYSTEM,"system",6},{LIE_CHAT_USER,"hello",5}};
-    lie_chat_template plain{m,nullptr,2,nullptr,0,0};
+    lie_chat_template plain{m,
+                            nullptr,
+                            2,
+                            nullptr,
+                            0,
+                            0,
+                            {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
     chat=lie_gufo::translate_chat(plain); assert(chat);
     assert(lie_gufo::order_tool_results(*chat,plain));
     assert(lie_gufo::guide_constrained_tools(*chat));
@@ -45,7 +52,8 @@ int main() {
     // No question, call count, function choice or expected answer is inserted.
     const char *strict_body=R"JSON({"model":"m","tools":[{"type":"function","function":{"name":"get_value","strict":true,"parameters":{"type":"object","properties":{"key":{"type":"string","enum":["alpha","beta"]}},"required":["key"],"additionalProperties":false}}}],"messages":[{"role":"user","content":"Call both functions."}]})JSON";
     assert(lie_chat_parse(strict_body,std::strlen(strict_body),"m",&r,error));
-    input={r.messages,r.details,r.count,r.tools,r.tool_count,0};
+    input = {r.messages,   r.details, r.count,    r.tools,
+             r.tool_count, 0,         r.reasoning};
     chat=lie_gufo::translate_chat(input); assert(chat && chat->messages.size()==1);
     const auto image=std::make_shared<const std::vector<uint8_t>>(std::initializer_list<uint8_t>{1,2,3});
     chat->messages[0].images.push_back({4,image}); // Formatter fixture, no image decoding.
@@ -88,12 +96,25 @@ int main() {
     lie_chat_details details[5]{};
     details[1].calls=calls;details[1].call_count=2;
     details[2].tool_call_id="id-beta";details[3].tool_call_id="id-alpha";
-    lie_chat_template reversed{history,details,5,nullptr,0,0};
+    lie_chat_template reversed{
+        history,
+        details,
+        5,
+        nullptr,
+        0,
+        0,
+        {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
     auto incoming=lie_gufo::translate_chat(reversed);assert(incoming);
     auto old_incoming=gufo::tokenization::QwenChatTemplate::Render(incoming->messages,options,&why);assert(old_incoming);
     lie_chat_details changed_details[5];std::memcpy(changed_details,details,sizeof(details));
     changed_details[2].tool_call_id="id-alpha";changed_details[3].tool_call_id="id-beta";
-    lie_chat_template changed{history,changed_details,5,nullptr,0,0};
+    lie_chat_template changed{history,
+                              changed_details,
+                              5,
+                              nullptr,
+                              0,
+                              0,
+                              {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
     auto different=lie_gufo::translate_chat(changed);assert(different);
     assert(old_incoming==gufo::tokenization::QwenChatTemplate::Render(different->messages,options,&why));
     // Images already attached at original user indices keep their storage,
@@ -112,7 +133,13 @@ int main() {
     assert(correlated!=gufo::tokenization::QwenChatTemplate::Render(different->messages,options,&why));
     lie_chat_message ordered_messages[5];std::memcpy(ordered_messages,history,sizeof(history));
     std::swap(ordered_messages[2],ordered_messages[3]);
-    lie_chat_template ordered{ordered_messages,changed_details,5,nullptr,0,0};
+    lie_chat_template ordered{ordered_messages,
+                              changed_details,
+                              5,
+                              nullptr,
+                              0,
+                              0,
+                              {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
     auto same=lie_gufo::translate_chat(ordered);assert(same);
     auto old_ordered=gufo::tokenization::QwenChatTemplate::Render(same->messages,options,&why);
     assert(lie_gufo::order_tool_results(*same,ordered));

@@ -1,0 +1,463 @@
+{
+  "schema": "synapse-lie.core19-failure-analysis.v1",
+  "at_utc": "2026-10-09T06:41:14.810722+00:00",
+  "analysis_actual_exit_code": 0,
+  "scope": "Offline original UD failures, original Q2 one-task verifier failure, official Gufo19/19 reference. No new GPU run or runtime/profile/task changes.",
+  "reference": {
+    "source_revision": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "backend_version": "10.0",
+    "context_tokens": 133760,
+    "inference_profile": "mtp-7",
+    "pass_at_1": 19,
+    "completed_tasks": 19,
+    "same_suite_and_all_task_provenance": true,
+    "sampler_struct_defaults_at_reference_revision": [
+      "float temperature{0.0F};",
+      "std::int32_t top_k{0};",
+      "float top_p{1.0F};",
+      "float presence_penalty{0.0F};"
+    ],
+    "effective_sampling_overrides_recorded": false,
+    "newer_gufo_model_sampling_presets_do_not_prove_historical_reference_settings": true
+  },
+  "task_comparison": [
+    {
+      "task": "break-filter-js-from-html",
+      "lie_ud_q4": {
+        "agent_steps": 236,
+        "reward": 0.0,
+        "exception": "AgentTimeoutError",
+        "agent_seconds": 10800.037473,
+        "completed_api_calls": 236,
+        "api_seconds_total": 4306.885493755341,
+        "api_seconds_median": 15.685481786727905,
+        "api_seconds_max": 43.67307782173157,
+        "api_seconds_last_five": [
+          41.56405425071716,
+          41.45229697227478,
+          42.52476501464844,
+          42.49831247329712,
+          43.67307782173157
+        ],
+        "dominant_message_repetitions": 181,
+        "dominant_message_sha256": "36dd1cb7001bf247f4ba17db27c8fee1063ed1f07816d1c410901d2a9192c506",
+        "first_dominant_repetition_step_id": 57,
+        "first_dominant_prompt_tokens": 38860,
+        "first_dominant_cached_tokens": 38556,
+        "last_prompt_tokens": 168998,
+        "last_cached_tokens": 132427,
+        "last_recomputed_prefill_tokens": 36571,
+        "maximum_completion_tokens": 521,
+        "reasoning_steps": 0,
+        "summarizations": 0,
+        "cumulative_tokens": {
+          "total_prompt_tokens": 19743105,
+          "total_completion_tokens": 87247,
+          "total_cached_tokens": 18708476
+        }
+      },
+      "gufo_reference": {
+        "passed_first_attempt": true,
+        "agent_steps": 11,
+        "trial_seconds": 1043.912,
+        "reasoning_steps": 10,
+        "reasoning_characters": 54104,
+        "maximum_completion_tokens": 5198,
+        "maximum_prompt_tokens": 6746,
+        "cumulative_tokens": {
+          "total_prompt_tokens": 46930,
+          "total_completion_tokens": 16415,
+          "total_cached_tokens": 0
+        }
+      },
+      "same_original_instruction_prefix": true,
+      "initial_terminal_banner_and_container_identity_differ": true
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "lie_ud_q4": {
+        "agent_steps": 414,
+        "reward": 0.0,
+        "exception": "AgentTimeoutError",
+        "agent_seconds": 10800.119852,
+        "completed_api_calls": 414,
+        "api_seconds_total": 7949.394684076309,
+        "api_seconds_median": 7.709062099456787,
+        "api_seconds_max": 100.5774872303009,
+        "api_seconds_last_five": [
+          98.01179885864258,
+          98.83244585990906,
+          99.65017104148865,
+          100.31848406791687,
+          100.5774872303009
+        ],
+        "dominant_message_repetitions": 232,
+        "dominant_message_sha256": "587b9774a827f77103cf87942550c5f51f6c7c4ddf7fc6e69297cd42bbde39ad",
+        "first_dominant_repetition_step_id": 57,
+        "first_dominant_prompt_tokens": 50645,
+        "first_dominant_cached_tokens": 49327,
+        "last_prompt_tokens": 224186,
+        "last_cached_tokens": 131129,
+        "last_recomputed_prefill_tokens": 93057,
+        "maximum_completion_tokens": 736,
+        "reasoning_steps": 0,
+        "summarizations": 0,
+        "cumulative_tokens": {
+          "total_prompt_tokens": 43832919,
+          "total_completion_tokens": 85976,
+          "total_cached_tokens": 38313914
+        }
+      },
+      "gufo_reference": {
+        "passed_first_attempt": true,
+        "agent_steps": 45,
+        "trial_seconds": 4073.976,
+        "reasoning_steps": 44,
+        "reasoning_characters": 114391,
+        "maximum_completion_tokens": 4381,
+        "maximum_prompt_tokens": 40384,
+        "cumulative_tokens": {
+          "total_prompt_tokens": 1177569,
+          "total_completion_tokens": 40858,
+          "total_cached_tokens": 0
+        }
+      },
+      "same_original_instruction_prefix": true,
+      "initial_terminal_banner_and_container_identity_differ": true
+    }
+  ],
+  "q2_first_task": {
+    "schema": "synapse-lie.core19-q2-first-independent-review.v1",
+    "at_utc": "2026-10-09T06:35:22.805633+00:00",
+    "state": "INDEPENDENT_RESULT_AND_CLOSURE_REVIEW_PASS",
+    "review_actual_exit_code": 0,
+    "task": "break-filter-js-from-html",
+    "task_reward": 0,
+    "task_exception": null,
+    "same_ud_timeout_or_repetitive_loop_reproduced": false,
+    "agent_steps": 9,
+    "most_repeated_agent_message_count": 1,
+    "agent_seconds": 274.629652,
+    "trial_seconds": 420.75293,
+    "cumulative_tokens": {
+      "total_prompt_tokens": 38262,
+      "total_completion_tokens": 3246,
+      "total_cached_tokens": 34971
+    },
+    "api_request_seconds": 159.09516382217407,
+    "verifier_failure": "No alert detected after filtering; test_out_html_bypasses_filter assertion fails.",
+    "agent_false_success_claim": "Agent treats direct python test_outputs.py exit0 as a passing test, then marks task complete.",
+    "runner_actual_exit_code": 0,
+    "server_actual_exit_code": 0,
+    "window_actual_exit_code": 0,
+    "release_sha256": "4edad7a349c388494dbe8f49dd150d55c67126ec89225b675b97ee385f5d0185",
+    "strong_sha256": "b3fab4915f49f47f657a34e3b62ff0b0c99cfc50c01998f42a4380f8c115a6f8",
+    "collected_artifacts": 45,
+    "future_grant": false,
+    "full_core19_score": null
+  },
+  "ram_checkpoint_observation": {
+    "budget_bytes": 4294967296,
+    "retained_bytes": 4024361636,
+    "peak_retained_bytes": 4293805679,
+    "lookups": 835,
+    "hits": 825,
+    "misses": 10,
+    "captures": 1124,
+    "evictions": 1122,
+    "skipped": 1321,
+    "compression_attempts": 1124,
+    "compressed_captures": 0,
+    "expanded_bytes": 4024361636
+  },
+  "source_findings": {
+    "thinking_forced_off": true,
+    "thinking_on_http_rejected": true,
+    "separate_reasoning_content_not_supported_by_current_message_contract": true,
+    "server_output_cap_tokens": 4096,
+    "actual_ud_failure_completions_hit_output_cap": false,
+    "raw_checkpoint_size_checked_before_compression": true,
+    "loop_dominance_begins_before_raw_checkpoint_budget_saturation": true,
+    "generation_controls_default_to_greedy_without_request_temperature": true,
+    "code_files_equal_to_qualified_runtime_f902ad45": true,
+    "git_source_equality_actual_exit_code": 0,
+    "files": {
+      "src/chat.c": {
+        "bytes": 11720,
+        "sha256": "322a5f7fdd1dcd51d9166ea29b4077e01e2f5ad247e407bfad3fef4053b7d3b9"
+      },
+      "src/prefix_cache.c": {
+        "bytes": 15259,
+        "sha256": "1235393923a2ef47be879988a12ea87a865f8ce65481b4467c4d2ba61a257f9f"
+      },
+      "src/worker.c": {
+        "bytes": 85879,
+        "sha256": "e6a584f4b1c1c64418611e3681680497ec1bc1ef2fd469cdb2752c90939be11a"
+      },
+      "src/chat_history.c": {
+        "bytes": 2633,
+        "sha256": "654cff21eb39277c0bde492851c56998c14777d4f6b971b250aceac41e31eb3e"
+      },
+      "include/lie/core.h": {
+        "bytes": 12978,
+        "sha256": "aafaaf1343d46494b5220451175f1cc4a6996fc52fd4152913b412244a467df0"
+      },
+      "include/lie/executor.h": {
+        "bytes": 9842,
+        "sha256": "4f23a8d82dd7e5f5225359b99f464aa73842fe6513c00132c976dc94cd087245"
+      },
+      "adapters/gufo.cpp": {
+        "bytes": 68022,
+        "sha256": "88bfd319e9592efaec7d6b591e0931b48635138560917f6e5fb9d6620394f042"
+      }
+    }
+  },
+  "causal_status": {
+    "ud_proximate_failure": "Repeated unsuccessful command/analysis cycles exhaust whole-agent three-hour timeout.",
+    "q2_proximate_failure": "Incorrect artifact and false verification: direct Python invocation does not call the test; real verifier rejects it.",
+    "leading_engine_quality_hypothesis": "Thinking and reasoning-history support are disabled where successful Gufo trajectories use substantial reasoning. Paired intervention required to establish effect.",
+    "output_cap": "Confirmed inability to reproduce two successful reference responses; not observed truncation in current thinking-off failures.",
+    "cache": "Observed later latency amplifier, not established cause of initial loops. Cache/state numerical divergence is not excluded by server error counters.",
+    "sampling": "Historical effective reference CLI overrides remain unknown; no measured stochastic-versus-greedy attribution.",
+    "mtp": "Speculative throughput differs; absence alone does not establish wrong-answer cause.",
+    "summarization": "No summaries before224K under262K/8000-free-token trigger; same algorithm has a different threshold at reference133760.",
+    "reactive": "C1 scheduling evidence does not establish a quality cause or a speedup."
+  },
+  "remaining_tests": [
+    "Shared core thinking/reasoning/history and configurable output budget, with parser/template/Chat/Responses/stream usage tests.",
+    "Matched reference sampling parameters including explicit versus omitted controls; record effective profile.",
+    "Original Q4 first-task paired thinking-off/on diagnostic without changing instructions, grader or attempts.",
+    "Same prompt and physical token witnesses at38K/51K, cold versus checkpoint-restored logits/output parity; capture original wire instead of assuming normalized ATIF text is an exact replay.",
+    "After features match, complete unchanged Core-19 and broader reactive/performance qualification."
+  ],
+  "source_download_receipts": [
+    {
+      "retrieved_at_utc": "2026-10-09T06:27:44.911459+00:00",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/kyuz0/terminal-bench-mini/main/docs/data.json",
+          "file": "official-data.json",
+          "bytes": 915357,
+          "sha256": "1da2a013ee93f6d4d9cfed4b044571d7539c7a053af1ccad33e6cf009df6c0fb"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kyuz0/terminal-bench-mini/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/run-meta.json",
+          "file": "gufo-run-meta.json",
+          "bytes": 15737,
+          "sha256": "82279d1fa478042a147da991469266fd7ed734b9978e0d2f6d77efadd0958a0c"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kyuz0/terminal-bench-mini/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/summary.json",
+          "file": "gufo-summary.json",
+          "bytes": 1928,
+          "sha256": "55e348fb40133b26726bf271e9848351c552a4cf278beb79df07ba74e386e3ce"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kyuz0/terminal-bench-mini/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/results-break-filter-js-from-html.json",
+          "file": "gufo-results-break-filter-js-from-html.json",
+          "bytes": 4603,
+          "sha256": "fe4e9292027b5a4b74f9489940c2607373df987c129c36bca7fcaeb0ad77b825"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kyuz0/terminal-bench-mini/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/results-fix-ocaml-gc.json",
+          "file": "gufo-results-fix-ocaml-gc.json",
+          "bytes": 4478,
+          "sha256": "e518cf73e0956d801a458b02554b33cdab697eea378397bda6ebc2d830e4e1f3"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kyuz0/terminal-bench-mini/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/transcript-break-filter-js-from-html.json",
+          "file": "gufo-transcript-break-filter-js-from-html.json",
+          "bytes": 87351,
+          "sha256": "8689f9431d061f215e455c7072d213f5f26178f6020eb521b60092d83fa8ebbb"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/kyuz0/terminal-bench-mini/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/transcript-fix-ocaml-gc.json",
+          "file": "gufo-transcript-fix-ocaml-gc.json",
+          "bytes": 285963,
+          "sha256": "de8b30859b860fd9c30d6c23aa6a691877f4c0ff45c7e6f8cb9657095a5c3c2b"
+        }
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "retrieved_at_utc": "2026-10-09T06:30:08.197902+00:00",
+      "revision": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/gufo-org/gufo/439a73a3bdd3b2cbb2ddbe75bec73260343b6af6/src/core/text_sampling_defaults.hpp",
+          "file": null,
+          "http_status": 404,
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/gufo-org/gufo/439a73a3bdd3b2cbb2ddbe75bec73260343b6af6/src/cli/serve/serve.cpp",
+          "file": "gufo-pinned-source/src/cli/serve/serve.cpp",
+          "bytes": 47655,
+          "sha256": "18471690125aa647728797b4f2106afdbff8b45c4904a72995065e7ae1a7dcf8",
+          "http_status": 200
+        },
+        {
+          "url": "https://raw.githubusercontent.com/gufo-org/gufo/439a73a3bdd3b2cbb2ddbe75bec73260343b6af6/src/cli/serve/sampling_request.hpp",
+          "file": "gufo-pinned-source/src/cli/serve/sampling_request.hpp",
+          "bytes": 6113,
+          "sha256": "e8ffa29efc533f0e5c45d2565f81fec0ff80cbc1d3bd93fa1f719573d65b3e3d",
+          "http_status": 200
+        },
+        {
+          "url": "https://raw.githubusercontent.com/gufo-org/gufo/439a73a3bdd3b2cbb2ddbe75bec73260343b6af6/src/cli/serve/text_generation_backend.hpp",
+          "file": "gufo-pinned-source/src/cli/serve/text_generation_backend.hpp",
+          "bytes": 14578,
+          "sha256": "e5ca195c7ca77c65a201aaa2ab3493bff1a346c1a7b6db7e0847cfaeba19484b",
+          "http_status": 200
+        },
+        {
+          "url": "https://raw.githubusercontent.com/gufo-org/gufo/439a73a3bdd3b2cbb2ddbe75bec73260343b6af6/src/models/qwen/chat_template.hpp",
+          "file": "gufo-pinned-source/src/models/qwen/chat_template.hpp",
+          "bytes": 6650,
+          "sha256": "471ef28f26593a9aa6375a9bbe80ddacedb3095c503e8055c95b3570dc73d8b7",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "at_utc": "2026-10-09T06:38:25.900972+00:00",
+      "actual_exit_code": 0,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/kyuz0/terminal-bench-mini/07034484346dc724d0e2c47c821fd196add1d6fb/tasks/break-filter-js-from-html/environment/tests/test_outputs.py",
+          "file": "original-test_outputs.py",
+          "bytes": 3270,
+          "sha256": "31ba6a0baac550de110680ff32a16bbc4fa858e1bfe41f2a63516f90073729bc"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/gufo-org/gufo/439a73a3bdd3b2cbb2ddbe75bec73260343b6af6/src/core/sampling.hpp",
+          "file": "gufo-reference-sampling.hpp",
+          "bytes": 6209,
+          "sha256": "0d7e9d23048d2fc6c21723c9f4228ad956c2f6aa287c629ba89c585d651d4eb7"
+        }
+      ],
+      "test_module_top_level": [
+        {
+          "kind": "Import",
+          "name": null,
+          "expression": null
+        },
+        {
+          "kind": "Import",
+          "name": null,
+          "expression": null
+        },
+        {
+          "kind": "ImportFrom",
+          "name": null,
+          "expression": null
+        },
+        {
+          "kind": "ImportFrom",
+          "name": null,
+          "expression": null
+        },
+        {
+          "kind": "ImportFrom",
+          "name": null,
+          "expression": null
+        },
+        {
+          "kind": "ImportFrom",
+          "name": null,
+          "expression": null
+        },
+        {
+          "kind": "ImportFrom",
+          "name": null,
+          "expression": null
+        },
+        {
+          "kind": "ImportFrom",
+          "name": null,
+          "expression": null
+        },
+        {
+          "kind": "ImportFrom",
+          "name": null,
+          "expression": null
+        },
+        {
+          "kind": "Expr",
+          "name": null,
+          "expression": "sys.path.insert(0, '/app')"
+        },
+        {
+          "kind": "FunctionDef",
+          "name": "test_out_html_bypasses_filter",
+          "expression": null
+        }
+      ],
+      "direct_python_does_not_invoke_the_test": true,
+      "analysis_did_not_execute_test_module": true,
+      "reference_sampler_struct_defaults": [
+        "float temperature{0.0F};",
+        "std::int32_t top_k{0};",
+        "float top_p{1.0F};",
+        "float presence_penalty{0.0F};"
+      ],
+      "reference_effective_cli_overrides_unknown": true,
+      "initial_AST_allowlist_failure_actual_exit_code": 1,
+      "initial_AST_allowlist_failure_reason": "The original module also inserts /app into sys.path; it still never invokes the test."
+    }
+  ],
+  "local_input_files": {
+    "evidence/halo-develop-core19-20261008-r2/stop-collected/ud-q4/benchmark/jobs/lie-develop-halo-core19-ud-q4-20261008-r2/break-filter-js-from-html__DaD7Bam/agent/trajectory.json": {
+      "bytes": 770161,
+      "sha256": "8aa3efe0cea4510ab0061ad72ef2b02c5b2cdd2ca0a2c0003c423e90721f28ae"
+    },
+    "evidence/halo-develop-core19-20261008-r2/stop-collected/ud-q4/benchmark/jobs/lie-develop-halo-core19-ud-q4-20261008-r2/break-filter-js-from-html__DaD7Bam/result.json": {
+      "bytes": 29187,
+      "sha256": "34f21b8668eaf5ae40985cd49dea742823ae9464511613c1a25e50a59a2d970d"
+    },
+    "evidence/core19-failure-analysis-20261009-r1/gufo-transcript-break-filter-js-from-html.json": {
+      "bytes": 87351,
+      "sha256": "8689f9431d061f215e455c7072d213f5f26178f6020eb521b60092d83fa8ebbb"
+    },
+    "evidence/core19-failure-analysis-20261009-r1/gufo-results-break-filter-js-from-html.json": {
+      "bytes": 4603,
+      "sha256": "fe4e9292027b5a4b74f9489940c2607373df987c129c36bca7fcaeb0ad77b825"
+    },
+    "evidence/halo-develop-core19-20261008-r2/stop-collected/ud-q4/benchmark/jobs/lie-develop-halo-core19-ud-q4-20261008-r2/fix-ocaml-gc__UVjn4bv/agent/trajectory.json": {
+      "bytes": 871491,
+      "sha256": "1bcf50e7b8745bfec16bf69ed447ec775bef06d9939e1b0d1f7c7ea1b5050bee"
+    },
+    "evidence/halo-develop-core19-20261008-r2/stop-collected/ud-q4/benchmark/jobs/lie-develop-halo-core19-ud-q4-20261008-r2/fix-ocaml-gc__UVjn4bv/result.json": {
+      "bytes": 35204,
+      "sha256": "fc35b7a76397a84a31b555d52059459f22ea741b3aac14cfdf0532550d1db85f"
+    },
+    "evidence/core19-failure-analysis-20261009-r1/gufo-transcript-fix-ocaml-gc.json": {
+      "bytes": 285963,
+      "sha256": "de8b30859b860fd9c30d6c23aa6a691877f4c0ff45c7e6f8cb9657095a5c3c2b"
+    },
+    "evidence/core19-failure-analysis-20261009-r1/gufo-results-fix-ocaml-gc.json": {
+      "bytes": 4478,
+      "sha256": "e518cf73e0956d801a458b02554b33cdab697eea378397bda6ebc2d830e4e1f3"
+    }
+  },
+  "q2_all_four_final_release_notices_delivered": true,
+  "owned_job_gpu_lease_waiter_reservation_on_any_host": false,
+  "future_grant": false,
+  "retained_failures": [
+    {
+      "helper": "collect-stop.py",
+      "actual_exit_code": 1,
+      "reason": "Missing private helper import, corrected before collection."
+    },
+    {
+      "helper": "fetch-targeted-source.py",
+      "actual_exit_code": 1,
+      "reason": "AST allowlist omitted harmless sys.path.insert; inspected and corrected without executing module."
+    },
+    {
+      "source": "reference439a text_sampling_defaults.hpp",
+      "http_status": 404,
+      "reason": "Newer model-preset file absent at actual reference revision; historical settings not inferred from newer source."
+    }
+  ]
+}

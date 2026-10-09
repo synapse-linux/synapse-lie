@@ -45,6 +45,14 @@ static atomic_bool merge_tokenizer;
 void fake_tokenizer_merge(bool enabled){atomic_store(&merge_tokenizer,enabled);}
 void fake_state_padding(unsigned bytes){atomic_store(&state_padding,bytes);}
 void fake_state_fault(unsigned value){atomic_store(&state_fault,value);}
+static const char *reasoning_outputs[] = {
+    "Check STOP and <tool_call>bad</tool_call> carefully 🙂.</think>Final "
+    "answer.",
+    "Check <tool_call>bad</tool_call> carefully "
+    "🙂.</"
+    "think><tool_call>{\"name\":\"read\",\"arguments\":{\"path\":\"fixture."
+    "txt\"}}</tool_call>",
+    "Unclosed thought 🙂.", "🙂</thi"};
 static const char *tool_outputs[]={
     "Reading.\n<tool_call>\n<function=read>\n<parameter=path>\n  caffè 🙂.txt  \n</parameter>\n<parameter=offset>\n3\n</parameter>\n<parameter=options>\n{\"raw\":true}\n</parameter>\n</function>\n</tool_call>",
     "<tool_call>\n<function=read>\n<parameter=path>\nincomplete",
@@ -134,6 +142,11 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
     for (size_t i=0;i<sizeof(tool_modes)/sizeof(*tool_modes);++i) if (!strcmp(text,tool_modes[i])) mode=100+(int)i;
     if(!strcmp(text,"TOOL-TWICE"))mode=108;
     if(!strcmp(text,"TOOL-JSON"))mode=109;
+    const char *reasoning_modes[] = {"REASONING", "REASONING-TOOL",
+                                     "REASONING-UNCLOSED", "REASONING-PARTIAL"};
+    for (unsigned i = 0; i < 4; ++i)
+      if (!strcmp(text, reasoning_modes[i]))
+        mode = 110 + (int)i;
     *required=!strcmp(text,"OVERSIZED")?(size_t)m->context+1:4;
     /* Synthetic physical-token count for HTTP admission/chunk boundaries.
      * This does not tokenize text or perform model computation. */
@@ -241,6 +254,18 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
       }
       return LIE_OK;
     }
+    if (s->mode >= 110 && s->mode <= 113) {
+      const char *text = reasoning_outputs[s->mode - 110];
+      bool done = s->step == strlen(text);
+      *out = (lie_decode_result){.stop = done, .position = s->position};
+      if (!done) {
+        out->token = 128 + (unsigned char)text[s->step++];
+        s->prompt[s->position] = out->token;
+        out->emitted = 1;
+        out->position = ++s->position;
+      }
+      return LIE_OK;
+    }
     if (s->mode>=100 && s->mode<=109) {
         const char *text=tool_outputs[s->mode-100];
         bool done=s->step==strlen(text);
@@ -333,6 +358,14 @@ lie_status lie_sequence_constrain(lie_sequence *s,
   if (o->tool_count)
     s->constrained_output = "<tool_call>{\"name\":\"read\",\"arguments\":{"
                             "\"path\":\"fixture.txt\"}}</tool_call>";
+  if (o->thinking && s->constrained_output) {
+    s->constrained_output =
+        o->tool_count ? "Check "
+                        "constraints.</"
+                        "think><tool_call>{\"name\":\"read\",\"arguments\":{"
+                        "\"path\":\"fixture.txt\"}}</tool_call>"
+                      : "Check constraints.</think>{\"ok\":true}";
+  }
   return LIE_OK;
 }
 lie_status lie_sequence_sampling_logits(lie_sequence *s, float *row,

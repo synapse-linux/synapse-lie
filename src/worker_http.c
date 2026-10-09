@@ -2,8 +2,15 @@
 #include "lie/worker.h"
 void lie_chat_core_request(const lie_chat_request *r, lie_core_request *input) {
   lie_core_request_init(input);
-  input->chat = (lie_chat_template){r->messages, r->details,    r->count,
-                                    r->tools,    r->tool_count, 0};
+  input->chat =
+      (lie_chat_template){r->messages,
+                          r->details,
+                          r->count,
+                          r->tools,
+                          r->tool_count,
+                          0,
+                          {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+  input->chat.reasoning = r->reasoning;
   input->images = r->image_count ? r->images : NULL;
   input->image_count = r->image_count;
   input->max_tokens = r->max_tokens;

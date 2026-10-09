@@ -1,5 +1,16 @@
 # C17 prefix state, RAM cache and optional SSD
 
+## Reasoning prompt identity
+
+Thinking mode, effort and retained assistant reasoning affect rendered prompt
+tokens and therefore normal RAM/SSD prefix identity. This source also advances
+the provider semantic identity to `reasoning-rendered-prefix-v1`; previously
+frozen runtime states are not silently reused across the transition. Preserved
+assistant thought is copied in shared-core history and retained Responses.
+Generation output policy changes subsequent admission/budget only. Persisted
+DS4KVC tensor/payload framing remains unchanged. CPU history and continuation
+fixtures do not qualify original-weight restored numerical equivalence.
+
 The core throughput ledger is observation state, outside model checkpoints and
 RAM/SSD identities. It starts at core creation and is not restored from cache.
 Successful RAM and SSD restores add reused tokens separately; neither restore

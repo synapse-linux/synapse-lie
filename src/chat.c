@@ -53,14 +53,15 @@ bool lie_chat_parse(const char *body, size_t bytes, const char *model_id,
         strcmp(name, "chat_template_kwargs") && strcmp(name, "tools") &&
         strcmp(name, "tool_choice") && strcmp(name, "parallel_tool_calls") &&
         strcmp(name, "max_completion_tokens") && strcmp(name, "store") &&
-        strcmp(name, "top_p") && strcmp(name, "top_k") && strcmp(name, "min_p") &&
-        strcmp(name, "frequency_penalty") &&
+        strcmp(name, "top_p") && strcmp(name, "top_k") &&
+        strcmp(name, "min_p") && strcmp(name, "frequency_penalty") &&
         strcmp(name, "presence_penalty") && strcmp(name, "stop") &&
         strcmp(name, "n") && strcmp(name, "logit_bias") &&
         strcmp(name, "logprobs") && strcmp(name, "top_logprobs") &&
         strcmp(name, "response_format") && strcmp(name, "metadata") &&
         strcmp(name, "user") && strcmp(name, "safety_identifier") &&
-        strcmp(name, "service_tier") && strcmp(name, "dir_steering_plan"))
+        strcmp(name, "service_tier") && strcmp(name, "reasoning_effort") &&
+        strcmp(name, "dir_steering_plan"))
       goto fail;
   }
   json_object *v;
@@ -268,15 +269,38 @@ bool lie_chat_parse(const char *body, size_t bytes, const char *model_id,
       goto fail;
     out->include_usage = json_object_get_boolean(flag);
   }
-  why = "thinking_not_supported";
+  why = "invalid_reasoning_effort";
+  if (json_object_object_get_ex(root, "reasoning_effort", &v) && v) {
+    const char *efforts[] = {"none",   "minimal", "low",
+                             "medium", "high",    "xhigh"};
+    size_t i = 0;
+    while (i < 6 && !literal(v, efforts[i]))
+      ++i;
+    if (i == 6)
+      goto fail;
+    out->reasoning.mode = i ? LIE_THINKING_ON : LIE_THINKING_OFF;
+    out->reasoning.effort = (lie_reasoning_effort)i;
+  }
+  why = "invalid_chat_template_kwargs";
   if (json_object_object_get_ex(root, "chat_template_kwargs", &v)) {
     json_object *flag;
-    if (!json_object_is_type(v, json_type_object) ||
-        json_object_object_length(v) != 1 ||
-        !json_object_object_get_ex(v, "enable_thinking", &flag) ||
-        !json_object_is_type(flag, json_type_boolean) ||
-        json_object_get_boolean(flag))
+    if (!json_object_is_type(v, json_type_object))
       goto fail;
+    json_object_object_foreach(v, key, value) {
+      if (strcmp(key, "enable_thinking") && strcmp(key, "preserve_thinking"))
+        goto fail;
+      if (!json_object_is_type(value, json_type_boolean))
+        goto fail;
+    }
+    if (json_object_object_get_ex(v, "enable_thinking", &flag)) {
+      lie_thinking_mode mode =
+          json_object_get_boolean(flag) ? LIE_THINKING_ON : LIE_THINKING_OFF;
+      if (out->reasoning.mode && out->reasoning.mode != mode)
+        goto fail;
+      out->reasoning.mode = mode;
+    }
+    if (json_object_object_get_ex(v, "preserve_thinking", &flag))
+      out->reasoning.discard_history = !json_object_get_boolean(flag);
   }
   if (!lie_chat_tools_parse(root, out, &why) ||
       !lie_chat_messages_parse(root, out, &why))

@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## Core-19 closed; reasoning preparation — 2026-10-09
+
+UD-Q4 and `halo-develop-core19-q2-first-20261009-r1` are collected and strongly
+closed. Q2 release SHA is
+`4edad7a349c388494dbe8f49dd150d55c67126ec89225b675b97ee385f5d0185`;
+strong closure SHA is
+`b3fab4915f49f47f657a34e3b62ff0b0c99cfc50c01998f42a4380f8c115a6f8`.
+The [model-switch receipt](development/validation/core19-model-switch-2026-10-09.json)
+preserves actual exits/rewards. Five original leases are free, four final notices
+delivered, no future grant. Thinking/history changes have only CPU qualification.
+The owner requests corrections then full Q2 first. New build/evaluation requires
+an exact manifest, four specific declarations, fresh global/in-lease checks and
+five original leases. Root owns no remote job, FD, waiter or reservation.
+
 ## Current Q2/walk functional window verified and released — 2026-10-08
 
 Four actual specific declarations cover

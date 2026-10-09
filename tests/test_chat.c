@@ -1,7 +1,9 @@
 /* SPDX-License-Identifier: MIT */
+#include "../src/core_input.h"
 #include "lie/chat.h"
 #include "lie/responses.h"
 #include "lie/wire.h"
+#include "lie/worker.h"
 #include <assert.h>
 #include <json-c/json.h>
 #include <stdio.h>
@@ -112,8 +114,9 @@ static void automatic_output_limits(void) {
         "{\"model\":\"m\",\"input\":\"x\""
     };
     const char *keys[] = {"max_tokens", "max_output_tokens"};
-    const char *values[] = {NULL,"null","1","4096","0","-1","4097","true","1.5"};
-    const unsigned limits[] = {0,0,1,4096};
+    const char *values[] = {NULL, "null", "1",       "4096", "16384", "1048576",
+                            "0",  "-1",   "1048577", "true", "1.5"};
+    const unsigned limits[] = {0, 0, 1, 4096, 16384, 1048576};
     for (unsigned api=0;api<2;++api) {
         bool (*parse)(const char *,size_t,const char *,lie_chat_request *,char *) =
             api ? lie_responses_parse : lie_chat_parse;
@@ -132,44 +135,120 @@ static void automatic_output_limits(void) {
     lie_chat_free(&r);
     rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}],\"max_tokens\":null,\"max_completion_tokens\":null}");
 }
+static void reasoning_requests(void) {
+  const char *body = "{\"model\":\"m\",\"messages\":[{\"role\":\"user\","
+                     "\"content\":\"query\"},{\"role\":\"assistant\","
+                     "\"content\":\"answer\",\"reasoning_content\":\"check "
+                     "🙂\"},{\"role\":\"user\",\"content\":\"continue\"}],"
+                     "\"reasoning_effort\":\"xhigh\",\"chat_template_kwargs\":{"
+                     "\"preserve_thinking\":true}}";
+  lie_chat_request r;
+  char error[256];
+  assert(lie_chat_parse(body, strlen(body), "m", &r, error));
+  assert(r.reasoning.mode == LIE_THINKING_ON &&
+         r.reasoning.effort == LIE_REASONING_XHIGH &&
+         !r.reasoning.discard_history);
+  assert(r.generation.temperature == 0 && r.generation.top_p == 1);
+  lie_core_request input, owned;
+  void *storage = NULL;
+  lie_chat_core_request(&r, &input);
+  assert(lie_core_input_copy(&input, &owned, &storage));
+  lie_chat_free(&r);
+  assert(!strcmp(owned.chat.details[1].reasoning_content, "check 🙂"));
+  free(storage);
+  const char *responses =
+      "{\"model\":\"m\",\"reasoning\":{\"effort\":\"high\",\"preserve_"
+      "thinking\":false},\"input\":[{\"role\":\"user\",\"content\":\"query\"},{"
+      "\"type\":\"reasoning\",\"id\":\"rs_one\",\"summary\":[],\"content\":[{"
+      "\"type\":\"reasoning_text\",\"text\":\"Check.\"}]},{\"type\":"
+      "\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_"
+      "text\",\"text\":\"Answer.\"}]},{\"role\":\"user\",\"content\":"
+      "\"continue\"}]}";
+  assert(lie_responses_parse(responses, strlen(responses), "m", &r, error));
+  assert(r.reasoning.mode == LIE_THINKING_ON && r.reasoning.discard_history &&
+         r.count == 3 && !strcmp(r.details[1].reasoning_content, "Check."));
+  lie_chat_free(&r);
+  rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\","
+          "\"reasoning_content\":\"bad role\"}]}");
+  rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}"
+          "],\"reasoning_effort\":\"none\",\"chat_template_kwargs\":{\"enable_"
+          "thinking\":true}}");
+  rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}"
+          "],\"chat_template_kwargs\":{\"enable_thinking\":1}}");
+}
 int main(void) {
-    sampling_filters();
-    seeded_generation_controls();
-    automatic_output_limits();
-    lie_chat_request r; char error[256];
-    const char *sampling="{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}],\"temperature\":0.7,\"top_p\":0.8,\"frequency_penalty\":-1,\"presence_penalty\":1.5,\"seed\":42}";
-    lie_chat_request controls; char controls_error[256];
-    assert(lie_chat_parse(sampling,strlen(sampling),"m",&controls,controls_error));
-    assert(controls.generation.temperature==0.7 && controls.generation.top_p==0.8 && controls.generation.seed==42);
-    assert(controls.generation.frequency_penalty==-1 && controls.generation.presence_penalty==1.5);
-    lie_chat_free(&controls);
-    const char *valid="{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"hello €\"}],\"temperature\":0,\"seed\":3,\"stream\":true,\"stream_options\":{\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":false}}";
-    assert(lie_chat_parse(valid,strlen(valid),"m",&r,error));
-    assert(r.count==1 && r.max_tokens==0 && r.stream && r.include_usage);
-    assert(r.messages[0].bytes==strlen("hello €") && !strcmp(r.messages[0].content,"hello €")); lie_chat_free(&r);
-    rejects("{}"); rejects("{\"model\":\"m\",\"messages\":[]}"); rejects("[]"); rejects("null");
-    rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"tool\",\"content\":\"x\"}]}");
-    rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"\\u0000\"}]}");
-    rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":[]}]}");
-    const char *empty_tools="{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}],\"tools\":[]}";
-    assert(lie_chat_parse(empty_tools,strlen(empty_tools),"m",&r,error)); lie_chat_free(&r);
-    rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}],\"temperature\":2.1}");
-    rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}],\"stream\":1}");
-    rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}],\"max_tokens\":4097}");
-    rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}],\"max_tokens\":0}");
-    rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}]}{} ");
-    rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"\xff\"}]}");
-    assert(!lie_utf8_valid("\xc0\x80",2,true)); assert(!lie_utf8_valid("\xed\xa0\x80",3,true));
-    assert(!lie_utf8_valid("\xf4\x90\x80\x80",4,true)); assert(!lie_utf8_valid("x\0y",3,false));
-    assert(lie_utf8_valid("x\0y",3,true)); assert(lie_utf8_valid("€🙂",7,true));
-    const char raw[]="A\xf0\x9f\x99\x82\xffZ\xe2";
-    const char expected[]="A🙂�Z�";
-    for (size_t split=0;split<sizeof(raw);++split) {
-        lie_utf8_decoder d={0}; char out[128]; size_t a=0,b=0;
-        assert(lie_utf8_feed(&d,raw,split,false,out,sizeof(out),&a));
-        assert(lie_utf8_feed(&d,raw+split,sizeof(raw)-1-split,true,out+a,sizeof(out)-a,&b));
-        assert(a+b==strlen(expected) && !memcmp(out,expected,a+b));
-    }
+  reasoning_requests();
+  sampling_filters();
+  seeded_generation_controls();
+  automatic_output_limits();
+  lie_chat_request r;
+  char error[256];
+  const char *sampling =
+      "{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}],"
+      "\"temperature\":0.7,\"top_p\":0.8,\"frequency_penalty\":-1,\"presence_"
+      "penalty\":1.5,\"seed\":42}";
+  lie_chat_request controls;
+  char controls_error[256];
+  assert(lie_chat_parse(sampling, strlen(sampling), "m", &controls,
+                        controls_error));
+  assert(controls.generation.temperature == 0.7 &&
+         controls.generation.top_p == 0.8 && controls.generation.seed == 42);
+  assert(controls.generation.frequency_penalty == -1 &&
+         controls.generation.presence_penalty == 1.5);
+  lie_chat_free(&controls);
+  const char *valid =
+      "{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"hello "
+      "€\"}],\"temperature\":0,\"seed\":3,\"stream\":true,\"stream_options\":{"
+      "\"include_usage\":true},\"chat_template_kwargs\":{\"enable_thinking\":"
+      "false}}";
+  assert(lie_chat_parse(valid, strlen(valid), "m", &r, error));
+  assert(r.count == 1 && r.max_tokens == 0 && r.stream && r.include_usage);
+  assert(r.messages[0].bytes == strlen("hello €") &&
+         !strcmp(r.messages[0].content, "hello €"));
+  lie_chat_free(&r);
+  rejects("{}");
+  rejects("{\"model\":\"m\",\"messages\":[]}");
+  rejects("[]");
+  rejects("null");
+  rejects(
+      "{\"model\":\"m\",\"messages\":[{\"role\":\"tool\",\"content\":\"x\"}]}");
+  rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":"
+          "\"\\u0000\"}]}");
+  rejects(
+      "{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":[]}]}");
+  const char *empty_tools = "{\"model\":\"m\",\"messages\":[{\"role\":\"user\","
+                            "\"content\":\"x\"}],\"tools\":[]}";
+  assert(lie_chat_parse(empty_tools, strlen(empty_tools), "m", &r, error));
+  lie_chat_free(&r);
+  rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}"
+          "],\"temperature\":2.1}");
+  rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}"
+          "],\"stream\":1}");
+  rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}"
+          "],\"max_tokens\":1048577}");
+  rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}"
+          "],\"max_tokens\":0}");
+  rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}"
+          "]}{} ");
+  rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":"
+          "\"\xff\"}]}");
+  assert(!lie_utf8_valid("\xc0\x80", 2, true));
+  assert(!lie_utf8_valid("\xed\xa0\x80", 3, true));
+  assert(!lie_utf8_valid("\xf4\x90\x80\x80", 4, true));
+  assert(!lie_utf8_valid("x\0y", 3, false));
+  assert(lie_utf8_valid("x\0y", 3, true));
+  assert(lie_utf8_valid("€🙂", 7, true));
+  const char raw[] = "A\xf0\x9f\x99\x82\xffZ\xe2";
+  const char expected[] = "A🙂�Z�";
+  for (size_t split = 0; split < sizeof(raw); ++split) {
+    lie_utf8_decoder d = {0};
+    char out[128];
+    size_t a = 0, b = 0;
+    assert(lie_utf8_feed(&d, raw, split, false, out, sizeof(out), &a));
+    assert(lie_utf8_feed(&d, raw + split, sizeof(raw) - 1 - split, true,
+                         out + a, sizeof(out) - a, &b));
+    assert(a + b == strlen(expected) && !memcmp(out, expected, a + b));
+  }
     lie_job_info info={.prompt_tokens=9,.output_tokens=8,.finish=LIE_FINISH_STOP,
         .timing_valid=true,.prefill_tokens=9,.prefill_calls=2,.decode_calls=9,
         .prefill_ns=2000000,.decode_ns=4000000};

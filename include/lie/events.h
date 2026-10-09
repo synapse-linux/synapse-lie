@@ -2,14 +2,15 @@
 #ifndef LIE_EVENTS_H
 #define LIE_EVENTS_H
 #include "lie/core.h"
-#define LIE_EVENT_ABI 2u
+#define LIE_EVENT_ABI 3u
 typedef enum {
   LIE_EVENT_PROGRESS,
   LIE_EVENT_TEXT,
   LIE_EVENT_TOOL_CALL,
   LIE_EVENT_TURN_END,
   LIE_EVENT_TOOL_START,
-  LIE_EVENT_TOOL_ARGUMENT_DELTA
+  LIE_EVENT_TOOL_ARGUMENT_DELTA,
+  LIE_EVENT_REASONING
 } lie_event_kind;
 typedef enum {
   LIE_TURN_STOP,
@@ -40,8 +41,9 @@ typedef struct {
 } lie_event;
 /* Exactly one consumer. Choose semantic events OR the legacy raw flow for a
  * job; mixing them is refused. No HTTP/JSON-library/provider types here.
- * TEXT is incremental valid UTF-8. A tool-enabled turn emits credit-bearing
- * PROGRESS, provisional TEXT/TOOL_START/TOOL_ARGUMENT_DELTA, then validated
+ * TEXT and REASONING are incremental valid UTF-8 on separate channels. A
+ * reasoning-enabled or tool-enabled turn emits credit-bearing PROGRESS,
+ * provisional REASONING/TEXT/TOOL_START/TOOL_ARGUMENT_DELTA, then validated
  * whole TOOL_CALL events. Delta arguments may be incomplete JSON; append by
  * call index and never execute before TOOL_CALL validation and successful turn
  * completion. A malformed or cancelled turn discards all provisional calls.

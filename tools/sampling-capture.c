@@ -297,7 +297,14 @@ int main(int argc, char **argv) {
     lie_model_info info = {0}; int32_t prompt[CAPTURE_CONTEXT]; size_t count = 0;
     const char *question = tools ? LIE_CAPTURE_TOOL_PROMPT : "Explain how a stack works. Give short numbered steps, repeat the word stack in every step, and continue with examples. Do not add an introduction.";
     lie_chat_message message = {LIE_CHAT_USER, question, strlen(question)}; lie_chat_tool tool = tool_definition();
-    const lie_chat_template input = {&message, NULL, 1, &tool, 1, 1};
+    const lie_chat_template input = {
+        &message,
+        NULL,
+        1,
+        &tool,
+        1,
+        1,
+        {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
     if (!emit(file, identity(budget, tools, mtp, drafts)) || interrupted ||
         (mtp ? lie_backend_open_mtp(argv[2], &options, 1, mtp, drafts, &model, &error) :
             lie_backend_open(argv[2], &options, &model, &error)) != LIE_OK ||

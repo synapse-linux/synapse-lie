@@ -264,7 +264,7 @@ int main(void) {
     assert(info.finish == LIE_FINISH_STOP);
   }
   lie_choices_release(choices);
-  lie_records_options tiny_limits = {1, 128 * 1024, 10};
+  lie_records_options tiny_limits = {1, 256 * 1024, 10};
   lie_records *tiny = lie_records_create(&tiny_limits);
   assert(tiny);
   r = request("ok", &m);

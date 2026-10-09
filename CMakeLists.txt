@@ -245,7 +245,7 @@ if(BUILD_TESTING)
     set_tests_properties(c17-qwen-chat-pristine-oracle PROPERTIES TIMEOUT 30)
   endif()
 endif()
-add_library(lie_core STATIC src/worker.c src/throughput.c src/core_input.c src/core_events.c src/generation.c src/records.c src/choices.c
+add_library(lie_core STATIC src/worker.c src/throughput.c src/core_input.c src/core_events.c src/models/qwen_reasoning.c src/generation.c src/records.c src/choices.c
   src/output_json.c src/output_schema.c src/models/qwen_output.c src/prefix_cache.c)
 target_include_directories(lie_core PUBLIC include)
 target_compile_definitions(lie_core PUBLIC LIE_DS4_CACHE_POLICY=$<BOOL:${LIE_DS4_CACHE_POLICY}>)
@@ -518,6 +518,10 @@ if(BUILD_TESTING)
   add_test(NAME hip-provider-target-verification COMMAND ${CMAKE_COMMAND}
     -DTEST_DIR=${CMAKE_CURRENT_BINARY_DIR}/provider-target-test
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/provider_target_contract.cmake)
+  add_executable(test-reasoning tests/test_reasoning.c tests/fake_executor.c)
+  target_link_libraries(test-reasoning PRIVATE lie_core)
+  add_test(NAME core-reasoning-channel-history COMMAND test-reasoning)
+  set_tests_properties(core-reasoning-channel-history PROPERTIES TIMEOUT 30)
   add_executable(test-core-events tests/test_core_events.c tests/fake_executor.c)
   add_executable(test-output-schema tests/test_output_schema.c)
   target_link_libraries(test-output-schema PRIVATE lie_core)

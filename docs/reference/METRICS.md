@@ -1,5 +1,17 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Reasoning token accounting
+
+Job `reasoning_tokens`, Chat `usage.completion_tokens_details.reasoning_tokens`,
+Responses `usage.output_tokens_details.reasoning_tokens` and aggregate
+`llm.tokens.reasoning` / Prometheus `llm_tokens_reasoning` use the shared accepted-
+token ledger. `/actuator/llm.scheduler.reasoning_tokens` exposes its lifetime sum.
+These tokens are a subset of output, never added again to throughput. Closing
+markers and tokens spanning the close belong to the channel active at token
+start. Byte length is not token count; MTP counts accepted target tokens only.
+Answer logprob arrays exclude reasoning. API/stdout prefill/decode still use
+one canonical throughput snapshot including all confirmed output.
+
 ## Shared core throughput
 
 `lie_core_throughput_snapshot` copies one C17 ledger used by direct clients,
@@ -441,7 +453,7 @@ pending. Direct-core and HTTP results must label these different timing scopes.
 `lie_job_info.output_token_limit` records the generation budget resolved after
 full prompt preparation; zero means the job is not prepared yet. A direct
 `max_tokens=0` or omitted/null HTTP limit selects min(remaining context, the
-existing 4096-token engine ceiling). Explicit limits remain exact. This is a
+captured runtime ceiling, default 16,384). Explicit limits remain exact. This is a
 budget, not an executed-token count; EOS, stop and cancellation may end earlier.
 Chat projects it as `lie_timings.output_token_limit`; completed Responses and
 stored replay use `max_output_tokens`. Model list/detail metadata advertise

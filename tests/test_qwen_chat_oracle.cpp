@@ -8,34 +8,67 @@
 #include <string>
 #include <vector>
 static unsigned cases=0;
-static void compare(const lie_chat_template &input,uint32_t context=4096){
-    auto reference=lie_gufo::translate_chat(input);
-    std::optional<std::string> expected;
-    std::string why;
-    if(reference&&lie_gufo::order_tool_results(*reference,input)&&lie_gufo::guide_constrained_tools(*reference)){
-        gufo::tokenization::ChatTemplateOptions options;
-        options.enable_thinking=false;options.require_tool_call=input.require_tool_call!=0;
-        options.max_output_bytes=gufo::tokenization::RenderedPromptBoundBytes(context);
-        expected=gufo::tokenization::QwenChatTemplate::Render(reference->messages,reference->tools,options,&why);
+static void compare_one(const lie_chat_template &input, uint32_t context) {
+  auto reference = lie_gufo::translate_chat(input);
+  std::optional<std::string> expected;
+  std::string why;
+  if (reference && lie_gufo::order_tool_results(*reference, input) &&
+      lie_gufo::guide_constrained_tools(*reference)) {
+    gufo::tokenization::ChatTemplateOptions options;
+    lie_gufo::reasoning_options(options, input);
+    options.require_tool_call = input.require_tool_call != 0;
+    options.max_output_bytes =
+        gufo::tokenization::RenderedPromptBoundBytes(context);
+    expected = gufo::tokenization::QwenChatTemplate::Render(
+        reference->messages, reference->tools, options, &why);
+  }
+  lie_qwen_chat_options native;
+  lie_qwen_chat_options_init(&native);
+  native.context_tokens = context;
+  size_t bytes = 987;
+  lie_error error{};
+  lie_status rc =
+      lie_qwen_chat_render(&input, &native, nullptr, 0, &bytes, &error);
+  if (!expected) {
+    if (rc != LIE_INVALID) {
+      std::cerr << "Refusal mismatch in case " << cases << ": " << error.message
+                << " vs " << why << '\n';
+      std::abort();
     }
-    lie_qwen_chat_options native;lie_qwen_chat_options_init(&native);native.context_tokens=context;
-    size_t bytes=987;lie_error error{};
-    lie_status rc=lie_qwen_chat_render(&input,&native,nullptr,0,&bytes,&error);
-    if(!expected){
-        if(rc!=LIE_INVALID){std::cerr<<"Refusal mismatch in case "<<cases<<": "<<error.message<<" vs "<<why<<'\n';std::abort();}
-        assert(bytes==987);
-    }else{
-        if(rc!=LIE_BUFFER_SMALL||bytes!=expected->size()){
-            std::cerr<<"Size mismatch in case "<<cases<<": "<<bytes<<" vs "<<expected->size()<<", "<<error.message<<'\n';std::abort();}
-        std::vector<char> output(bytes+1,'!');
-        assert(lie_qwen_chat_render(&input,&native,output.data(),output.size(),&bytes,&error)==LIE_OK);
-        std::string actual(output.data(),bytes);
-        if(actual!=*expected){
-            size_t offset=0;while(offset<actual.size()&&offset<expected->size()&&actual[offset]==(*expected)[offset])++offset;
-            std::cerr<<"Byte mismatch in case "<<cases<<" at "<<offset<<"\nC17: "<<actual.substr(offset,300)<<"\nPristine: "<<expected->substr(offset,300)<<'\n';std::abort();}
-        assert(output[bytes]==0);
+    assert(bytes == 987);
+  } else {
+    if (rc != LIE_BUFFER_SMALL || bytes != expected->size()) {
+      std::cerr << "Size mismatch in case " << cases << ": " << bytes << " vs "
+                << expected->size() << ", " << error.message << '\n';
+      std::abort();
     }
-    ++cases;
+    std::vector<char> output(bytes + 1, '!');
+    assert(lie_qwen_chat_render(&input, &native, output.data(), output.size(),
+                                &bytes, &error) == LIE_OK);
+    std::string actual(output.data(), bytes);
+    if (actual != *expected) {
+      size_t offset = 0;
+      while (offset < actual.size() && offset < expected->size() &&
+             actual[offset] == (*expected)[offset])
+        ++offset;
+      std::cerr << "Byte mismatch in case " << cases << " at " << offset
+                << "\nC17: " << actual.substr(offset, 300)
+                << "\nPristine: " << expected->substr(offset, 300) << '\n';
+      std::abort();
+    }
+    assert(output[bytes] == 0);
+  }
+  ++cases;
+}
+static void compare(const lie_chat_template &source, uint32_t context = 4096) {
+  for (auto mode : {LIE_THINKING_OFF, LIE_THINKING_ON})
+    for (auto effort :
+         {LIE_REASONING_LOW, LIE_REASONING_MEDIUM, LIE_REASONING_XHIGH})
+      for (unsigned discard : {0u, 1u}) {
+        auto input = source;
+        input.reasoning = {mode, effort, discard};
+        compare_one(input, context);
+      }
 }
 static void plain(){
     const char *whitespace[]={""," ","\t\r\n","\x1c\x1d\x1e\x1f","\xc2\x85","\xc2\xa0","\xe1\x9a\x80",
@@ -46,18 +79,21 @@ static void plain(){
     for(const char *a:whitespace)for(const char *b:whitespace){
         std::string content=std::string(a)+"hello cafè 🙂"+b;
         lie_chat_message m{LIE_CHAT_USER,content.data(),content.size()};
-        compare({&m,nullptr,1,nullptr,0,0});
+        compare({&m, nullptr, 1, nullptr, 0, 0, {}});
     }
     const char content[]={' ','x',0,'y',' '};lie_chat_message m{LIE_CHAT_USER,content,sizeof(content)};
-    compare({&m,nullptr,1,nullptr,0,0});
-    m={LIE_CHAT_USER,"",0};compare({&m,nullptr,1,nullptr,0,0});
+    compare({&m, nullptr, 1, nullptr, 0, 0, {}});
+    m = {LIE_CHAT_USER, "", 0};
+    compare({&m, nullptr, 1, nullptr, 0, 0, {}});
     m={LIE_CHAT_USER,"<tool_response>ok</tool_response>",sizeof("<tool_response>ok</tool_response>")-1};
-    compare({&m,nullptr,1,nullptr,0,0});
-    lie_chat_message no_user{LIE_CHAT_ASSISTANT,"answer",6};compare({&no_user,nullptr,1,nullptr,0,0});
+    compare({&m, nullptr, 1, nullptr, 0, 0, {}});
+    lie_chat_message no_user{LIE_CHAT_ASSISTANT, "answer", 6};
+    compare({&no_user, nullptr, 1, nullptr, 0, 0, {}});
     lie_chat_message late[]={{LIE_CHAT_USER,"query",5},{LIE_CHAT_SYSTEM,"late",4}};
-    compare({late,nullptr,2,nullptr,0,0});
+    compare({late, nullptr, 2, nullptr, 0, 0, {}});
     std::string large(1024*1024,'x');m={LIE_CHAT_USER,large.data(),large.size()};
-    compare({&m,nullptr,1,nullptr,0,0});compare({&m,nullptr,1,nullptr,0,0},262144);
+    compare({&m, nullptr, 1, nullptr, 0, 0, {}});
+    compare({&m, nullptr, 1, nullptr, 0, 0, {}}, 262144);
 }
 static void tools(){
     const char *system[]={"","  ","  policy \t ","\xc2\xa0policy\xe3\x80\x80"};
@@ -70,12 +106,15 @@ static void tools(){
             {LIE_CHAT_TOOL," 137 ",5},{LIE_CHAT_USER,"continue",8}};
         lie_tool_argument a[]={{"key","alpha",1},{"key","beta",1},{"nested","{\"x\":1,\"s\":\"a:b,c\"}",0}};
         lie_tool_call calls[]={{"id-a","read",a,1},{"id-b","read",a+1,2}};
-        lie_chat_details details[7]{};details[3].calls=calls;details[3].call_count=2;
+        lie_chat_details details[7]{};
+        details[3].reasoning_content = "  Check café 🙂 carefully.\n  ";
+        details[3].calls = calls;
+        details[3].call_count = 2;
         details[4].tool_call_id="id-b";details[5].tool_call_id="id-a";
         lie_chat_tool tool{"read","quote \" newline\n", "{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"string\"}}}",d};
-        compare({messages,details,7,&tool,1,required});
+        compare({messages, details, 7, &tool, 1, required, {}});
         // Strict guidance inserts a virtual system when the first message is user.
-        compare({messages+2,details+2,5,&tool,1,required});
+        compare({messages + 2, details + 2, 5, &tool, 1, required, {}});
     }
 }
 int main(){plain();tools();std::cout<<"Pristine Qwen/C17 byte and refusal parity: "<<cases<<" cases PASS (NOT-INFERENCE)\n";}

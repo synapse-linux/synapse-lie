@@ -29,8 +29,11 @@ the first model-family ownership slice extracts Qwen text rendering into C17,
 with 919 byte/refusal cases against the pristine renderer. Tokenization,
 multimodal rendering, model/session and forward control, true async numerical
 execution and whole-engine Gufo retirement remain open.
-Existing Core-19 execution continues on
-its separately frozen runtime. No new forward or reactive speedup is claimed.
+Earlier Core-19 windows are closed. `feature/core-reasoning` adds model-neutral
+thinking/history and output policy in the C17 core, Chat/Responses channels and
+stored replay. Executor/request/event ABIs become 4/9/3. CPU/sanitizer and 11,028
+pristine renderer cases pass; new GPU qualification and full Q2 Core-19 are
+pending. No forward or reactive speedup is claimed.
 
 The frozen `90a88455`/r68 runtime passes the complete unchanged AR and MTP
 workloads: 71 tool-transition checks and five baseline controls in each mode.

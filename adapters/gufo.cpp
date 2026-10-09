@@ -379,8 +379,11 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
         // Target then predictor descriptors are hashed in that order. Draft
         // bounds/concurrency affect the adaptive controller, never alias AR.
         if(m->runtime->drafts)std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1",m->runtime->drafts);
-        int n=std::snprintf(policy,sizeof(policy),"gufo-f783fedb/state-access-v1/%s/thinking-off/context-growth-v1/chunk=%u/width=%u%s/%s",format,
-            m->runtime->chunk,m->runtime->width,mtp_policy,device);
+        int n = std::snprintf(
+            policy, sizeof(policy),
+            "gufo-f783fedb/state-access-v1/%s/reasoning-rendered-prefix-v1/"
+            "context-growth-v1/chunk=%u/width=%u%s/%s",
+            format, m->runtime->chunk, m->runtime->width, mtp_policy, device);
         if(n<0||static_cast<size_t>(n)>=sizeof(policy))return error(e,LIE_INVALID,"SSD policy identity overflow");
         if(m->runtime->rope.profile!=LIE_ROPE_NATIVE) {
             const auto at=static_cast<size_t>(n);
@@ -452,8 +455,15 @@ extern "C" lie_status lie_model_token_text(lie_model *m, int32_t token, char *ou
 }
 extern "C" lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages, size_t count,
     int32_t *out, size_t capacity, size_t *required, lie_error *e) {
-    const lie_chat_template input{messages,nullptr,count,nullptr,0,0};
-    return lie_model_chat_tokens_ex(m,&input,out,capacity,required,e);
+  const lie_chat_template input{
+      messages,
+      nullptr,
+      count,
+      nullptr,
+      0,
+      0,
+      {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0}};
+  return lie_model_chat_tokens_ex(m, &input, out, capacity, required, e);
 }
 extern "C" lie_status lie_model_token_is_stop(lie_model *m, int32_t token,
     uint32_t *out, lie_error *e) {
@@ -492,7 +502,7 @@ extern "C" lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_temp
         if (!lie_gufo::guide_constrained_tools(*chat))
             return error(e,LIE_INVALID,"invalid constrained tool definition");
         gufo::tokenization::ChatTemplateOptions options;
-        options.enable_thinking = false;
+        lie_gufo::reasoning_options(options, *input);
         options.require_tool_call = input->require_tool_call!=0;
         options.max_output_bytes = gufo::tokenization::RenderedPromptBoundBytes(m->runtime->model->MaxContext());
         std::string message;
@@ -679,6 +689,8 @@ lie_sequence_constrain(lie_sequence *s, const lie_generation_constraints *o,
                                         o->required != 0, o->parallel != 0);
     if (!grammar)
       return LIE_OK;
+    if (o->thinking)
+      grammar = JsonConstraint::WithReasoning(std::move(grammar));
     if (!s->runtime->vocabulary) {
       auto model = s->runtime->model;
       s->runtime->vocabulary =
@@ -1118,7 +1130,9 @@ extern "C" lie_status lie_model_prepare_vision(lie_model *m,const lie_chat_templ
                 return error(e,LIE_INVALID,"invalid tool-result correlation");
             if (!lie_gufo::guide_constrained_tools(*chat))
                 return error(e,LIE_INVALID,"invalid constrained tool definition");
-            gufo::tokenization::ChatTemplateOptions opts;opts.enable_thinking=false;opts.require_tool_call=input->require_tool_call!=0;
+            gufo::tokenization::ChatTemplateOptions opts;
+            lie_gufo::reasoning_options(opts, *input);
+            opts.require_tool_call = input->require_tool_call != 0;
             opts.max_output_bytes=gufo::tokenization::RenderedPromptBoundBytes(m->runtime->model->MaxContext());
             auto prompt=std::make_shared<gufo::models::qwen::vision::Prompt>(gufo::models::qwen::vision::Prepare(
                 m->runtime->model->tokenizer(),chat->messages,chat->tools,opts,encoder->identity(),m->runtime->model->MaxContext()));

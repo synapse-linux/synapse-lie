@@ -1,4 +1,26 @@
-# Experimental transitional execution ABI 3
+# Experimental transitional execution ABI 4
+
+## Reasoning and generation policy
+
+Executor ABI **4**, core request ABI **9** and event ABI **3** require providers
+and clients to be recompiled together. `lie_chat_template.reasoning` contains
+thinking mode, effort and history policy; assistant-only
+`lie_chat_details.reasoning_content` is copied at admission. Core/job snapshots
+append physical reasoning-token counters, a subset of confirmed output tokens.
+`lie_token_logprobs.reasoning` tags that same accepted-token stream. Persisted
+DS4KVC framing is unchanged; the provider semantic cache identity advances and
+rendered prompt tokens distinguish actual policies and history.
+
+Initialize `lie_generation_policy` before set/snapshot. LOADING/READY accept
+changes; failed/stopping cores refuse. The core gate captures policy at admission,
+so changes affect later jobs only, with no provider call or extra thread.
+Model serving defaults to thinking ON, effort xhigh and preserved history;
+synthetic core fixtures default OFF. Request controls override captured defaults.
+Output policy defaults to **16,384**, configurable from 1 to 1,048,576. Explicit
+requests above policy refuse before executor work. AUTO resolves min(remaining
+prepared context, captured ceiling), with bounded resource admission. This does
+not qualify context fit or force fixed TG. [Semantic events](EVENTS.md) keep
+reasoning separate from final answers/tools and credit accounting.
 
 ## Throughput ABI 1
 
@@ -24,7 +46,7 @@ See [measurement semantics](METRICS.md#shared-core-throughput).
 Initialize `lie_qwen_chat_options` with its initializer; the tagged layout and
 configured context (1 through 1,048,576 tokens) must be valid. The renderer
 borrows immutable normalized messages/tools and applies the existing C17
-tool-result correlation. It preserves the current thinking-off Qwen format,
+tool-result correlation. It preserves Qwen thinking ON/OFF, effort and assistant history,
 Unicode stripping, strict-function JSON guidance and generation prefix.
 It is a native family renderer, not a general Jinja interpreter or tokenizer.
 
@@ -42,7 +64,8 @@ The adapter selects this text path with default-ON `LIE_C17_CHAT_TEMPLATE`; OFF
 retains the original control. GGUF recognition, tokenization, image rendering,
 model/session state and numerical execution remain provider responsibilities.
 The CPU pristine-reference check qualifies bytes/refusals only. Existing
-executor, request, core-info and persisted cache layouts do not change.
+renderer options ABI remains 1. The reasoning increment above changes executor,
+request and snapshot layouts; persisted DS4KVC framing remains unchanged.
 
 ## Scheduling and trace ABI 1
 

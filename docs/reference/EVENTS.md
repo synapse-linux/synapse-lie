@@ -4,21 +4,30 @@
 HTTP, Responses and `synapse-lie-bench --suite core` consume the same C17 event
 contract in [`lie/events.h`](../../include/lie/events.h). Direct clients need no
 HTTP service, libuv, llhttp or json-c. Initialize requests with
-`lie_core_request_init`; request ABI **5** includes `parallel_tool_calls`, defaulting
-to true. Event ABI **2** identifies its version and structure size in each event.
+`lie_core_request_init`; request ABI **9** includes reasoning/history and `parallel_tool_calls`, defaulting
+to true. Event ABI **3** identifies its version and size in each event.
 
 ## Events and order
 
 | Event | Payload | Credits |
 | --- | --- | --- |
 | `LIE_EVENT_TEXT` | A valid UTF-8 fragment; split sequences are held and malformed bytes become U+FFFD. | Confirmed tokens represented by this chunk; a final UTF-8 flush may have zero. |
-| `LIE_EVENT_PROGRESS` | No visible text or callable function. Used while a tool-enabled turn is parsed. | Confirmed tokens, allowing the client to replenish demand without publishing an unvalidated call. |
+| `LIE_EVENT_REASONING` | Valid UTF-8 thought fragments, separate from answer/tool parsing. | Zero; confirmed tokens belong to PROGRESS. |
+| `LIE_EVENT_PROGRESS` | No visible text or callable function. Used while reasoning/tool output is parsed. | Confirmed tokens, allowing the client to replenish demand without publishing an unvalidated call. |
 | `LIE_EVENT_TOOL_START` | Provisional core-owned ID, function name and zero-based index. | Zero: confirmed tokens already belong to progress events. |
 | `LIE_EVENT_TOOL_ARGUMENT_DELTA` | Provisional append-only arguments fragment for that call; it may be incomplete JSON. | Zero. |
 | `LIE_EVENT_TOOL_CALL` | Core-owned ID, function name, validated complete arguments JSON and zero-based index. | Zero: these tokens were already counted in progress events. |
 | `LIE_EVENT_TURN_END` | Final job metadata, error and typed reason: stop, length, tool calls, cancelled or error. | Zero; no loan. |
 
-Ordinary output emits text followed by one terminal. A tool-enabled turn emits
+Thinking-OFF output emits text followed by one terminal. Thinking ON emits
+credit-bearing progress before zero-credit reasoning/answer fragments. The Qwen
+binding consumes the first `</think>` across byte splits; only subsequent bytes
+enter stop/tool/schema validation. Length exhaustion during thought yields
+LENGTH; EOS without closure yields invalid `unclosed_model_reasoning`. Cancelled
+borrowed fragments still require release. Reasoning counts include delimiter
+tokens and are counted once in the accepted-token ledger.
+
+A tool-enabled turn emits
 progress, provisional prose/call starts/argument fragments, validated complete
 calls and one terminal. IDs and indices stay fixed. Provisional fragments allow
 streaming clients to assemble arguments before generation finishes; they do not
