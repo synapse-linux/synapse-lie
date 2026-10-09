@@ -18,7 +18,12 @@ lie_status lie_glm53_routed_plan_make(uint32_t t,uint32_t h,uint32_t f,
     p.tokens=t;p.hidden=h;p.ff=f;p.experts=e;p.slots=s;p.assignments=t*s;
     p.compact_rows=p.assignments+15*e;
     p.down_tile=p.assignments>=16*e?48:16;
-    p.pair_tile=t>=1024 && p.down_tile==48?64:p.down_tile;
+#if LIE_GLM53_IQ2_PAIR80
+    const uint32_t wide_pair_tile=80;
+#else
+    const uint32_t wide_pair_tile=64;
+#endif
+    p.pair_tile=t>=1024 && p.down_tile==48?wide_pair_tile:p.down_tile;
     /* Every tile is a multiple of the 16-row bucket padding, so a bucket
      * needs ceil(live_rows / tile) tasks. If P buckets are nonempty, each
      * consumes one assignment for its first task; every additional task

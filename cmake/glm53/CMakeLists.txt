@@ -18,6 +18,7 @@ option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill 
 option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock scale reuse" OFF)
 option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half bytes and raw prefetch" OFF)
+option(LIE_GLM53_IQ2_PAIR80 "Experimental 80-token paired IQ2 expert tile" OFF)
 option(LIE_GLM53_Q2_HALF_OUTPUT "Experimental F16 routed Q2 output and ordered combine" OFF)
 option(LIE_GLM53_ROUTED_SKIP_PADDED_ACT "Experimental omission of unused routed activation LDS stores" OFF)
 option(LIE_GLM53_ROUTED_FAST_SWIGLU "Experimental fast exponential in routed paired SwiGLU" OFF)
@@ -60,6 +61,9 @@ if(LIE_GLM53_IQ2_COMPACT_PREFETCH AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_IQ2_COMPACT_PREFETCH AND LIE_GLM53_IQ2_SCALE_REUSE)
   message(FATAL_ERROR "Choose one IQ2 superblock fetch experiment")
+endif()
+if(LIE_GLM53_IQ2_PAIR80 AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "IQ2 paired tile 80 requires explicit batched prefill")
 endif()
 if(LIE_GLM53_Q2_HALF_OUTPUT AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Routed Q2 F16 output requires explicit batched prefill")
@@ -118,7 +122,8 @@ add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/state_layout.c")
 target_include_directories(lie_glm53 PUBLIC "${LIE_ROOT}/include")
 target_compile_definitions(lie_glm53 PUBLIC
-  LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>)
+  LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
+  LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>)
 target_link_libraries(lie_glm53 PUBLIC PkgConfig::PCRE2)
 add_executable(synapse-lie-glm53-inspect "${LIE_ROOT}/tools/glm53_inspect.c")
 target_link_libraries(synapse-lie-glm53-inspect PRIVATE lie_glm53)
@@ -209,6 +214,7 @@ if(LIE_GLM53_HIP)
     target_compile_definitions(lie_glm53_qwen_routed PRIVATE
       LIE_GLM53_IQ2_SCALE_REUSE=$<BOOL:${LIE_GLM53_IQ2_SCALE_REUSE}>
       LIE_GLM53_IQ2_COMPACT_PREFETCH=$<BOOL:${LIE_GLM53_IQ2_COMPACT_PREFETCH}>
+      LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>
       LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
       LIE_GLM53_ROUTED_SKIP_PADDED_ACT=$<BOOL:${LIE_GLM53_ROUTED_SKIP_PADDED_ACT}>
       LIE_GLM53_ROUTED_FAST_SWIGLU=$<BOOL:${LIE_GLM53_ROUTED_FAST_SWIGLU}>)

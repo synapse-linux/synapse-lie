@@ -59,7 +59,11 @@ static int compact_layout(void) {
         CHECK(p.down_bytes==(size_t)es[j]*4096*8*84);
         CHECK(p.mid_bytes==(size_t)p.assignments*2048*4);
         if(ts[i]==2048 && es[j]==288) {
+#if LIE_GLM53_IQ2_PAIR80
+            CHECK(p.pair_tile==80 && p.pair_capacity==489);
+#else
             CHECK(p.pair_tile==64 && p.pair_capacity==539);
+#endif
             CHECK(p.down_tile==48 && p.down_capacity==623);
         }
         CHECK(p.scratch_bytes<=(size_t)p.tokens*4096*2+(size_t)p.assignments*2048*2+300000);

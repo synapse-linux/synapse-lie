@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM IQ2 paired BN80 source screen — 2026-10-09 UTC
+
+An opt-in 80-token paired IQ2 prefill tile is connected through the C17
+capacity plan and HIP dispatch, default OFF. Its full-chunk grid bound falls
+539→489 tasks, while the saved 64-token count probe lacks per-expert buckets
+needed to infer the actual 80-token live count. Masked gfx1151 compilation
+gives 117 VGPR and 19,584 LDS bytes without spill, versus 102/17,536 for the
+active BN64; both are in the same 120-VGPR allocation class. BN96 reaches
+125 VGPR/144 allocation and is not connected. Composing BN80 with compact
+prefetch raises its allocation class from 96 to 120. Focused host capacity
+tests pass in both option states; numerical, original-model and PP/TG gates
+remain open. [Source-led screen](GLM53-IQ2-PAIR80.md),
+[command/resource receipt](../evidence/glm53-iq2-pair80-local-r1/receipt.json).
+
 ## GLM sparse-PV pair-layout static screen — 2026-10-09 UTC
 
 An isolated 64-head PV value-layout experiment compiles for gfx1151 and

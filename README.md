@@ -61,6 +61,11 @@ original antirez weights; offline gfx1151 compilation and resource inspection
 pass. Its model-quality and performance integration tests are deferred until
 the source import is complete.
 
+An independent [80-token paired IQ2 prefill tile](docs/GLM53-IQ2-PAIR80.md)
+is also default OFF. It reduces the C17 full-chunk task bound from 539 to 489
+without spilling the paired kernel in an offline gfx1151 build. Actual live
+task reduction, numerical results and PP/TG remain unmeasured.
+
 The [source-led GLM comparison](docs/GLM53-LIE-KYOJIN-COMPARISON.md)
 separates LIE's original-weight 16K trace from Kyojin's published steady-state
 EXL3 and speculative-decode figures. A follow-up checks that LIE's `.155` and

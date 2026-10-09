@@ -125,6 +125,9 @@ extern "C" int lie_glm53_qwen_routed_projections_launch(void *opaque,
     for(unsigned i=0;i<2;++i) {
         if(p.pair_tile==16)separate<16>(stream,p,w[i],prepared,out[i]);
         else if(p.pair_tile==48)separate<48>(stream,p,w[i],prepared,out[i]);
+#if LIE_GLM53_IQ2_PAIR80
+        else if(p.pair_tile==80)separate<80>(stream,p,w[i],prepared,out[i]);
+#endif
         else separate<64>(stream,p,w[i],prepared,out[i]);
         hipError_t rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
     }
@@ -156,6 +159,9 @@ extern "C" int lie_glm53_qwen_routed_launch(void *opaque,const lie_glm53_routed_
     if(rc!=hipSuccess)return int(rc);
     if(p.pair_tile==16)pair<16>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
     else if(p.pair_tile==48)pair<48>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+#if LIE_GLM53_IQ2_PAIR80
+    else if(p.pair_tile==80)pair<80>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+#endif
     else pair<64>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
     rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
     hipLaunchKernelGGL(PackQ2ScaledRowsKernel,dim3(p.assignments),dim3(256),0,stream,
