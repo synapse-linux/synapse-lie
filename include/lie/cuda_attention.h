@@ -65,6 +65,12 @@ typedef struct { uint64_t input,projected,upstream_status,out,sums,status; } lie
 lie_status lie_cuda_attn_gate_layout(const lie_cuda_attn_gate_args *,lie_cuda_attn_gate_sizes *,lie_error *);
 lie_status lie_cuda_attn_gate_validate(const lie_cuda_attn_gate_args *,lie_cuda_attn_gate_sizes *,lie_error *);
 lie_status lie_cuda_attn_gate_enqueue(const lie_cuda_attn_gate_args *,lie_error *);
+/* Serial AR: consume the completed attention scalar in the gate's existing
+ * upstream check. OR its exact bits and GATE_UPSTREAM into gate status; the
+ * caller's existing post-gate sticky launch then publishes both to its
+ * session guard. This removes only the pre-gate sticky launch. */
+lie_status lie_cuda_attn_gate_serial_attention_validate(const lie_cuda_attn_gate_args *,lie_cuda_span attention_status,lie_cuda_attn_gate_sizes *,lie_error *);
+lie_status lie_cuda_attn_gate_serial_attention_enqueue(const lie_cuda_attn_gate_args *,lie_cuda_span attention_status,lie_error *);
 #ifdef __cplusplus
 }
 #endif

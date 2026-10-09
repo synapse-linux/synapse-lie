@@ -1022,9 +1022,14 @@ template<bool quantized,bool PACKED4=false> cudaError_t storage_dispatch(const l
         default:return storage_kernels<quantized,5,PACKED4>(a,chunks,stream);
     }
 }
-__global__ void gate(lie_cuda_attn_gate_args a) {
+template<bool SERIAL_ATTENTION> __global__ void gate(lie_cuda_attn_gate_args a,const unsigned *attention_status) {
     unsigned r=blockIdx.x,h=blockIdx.y,t=threadIdx.x;
-    if (*(const unsigned*)a.upstream_status.data) { if (!t) atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTN_GATE_UPSTREAM);return; }
+    unsigned attention_fault=0;
+    if constexpr(SERIAL_ATTENTION) attention_fault=*attention_status;
+    if (*(const unsigned*)a.upstream_status.data || attention_fault) {
+        if (!t) atomicOr((unsigned*)a.status.data,attention_fault|(unsigned)LIE_ATTN_GATE_UPSTREAM);
+        return;
+    }
     bf16 out[4];float sum=0;bool bad=false;
 #pragma unroll
     for (unsigned i=0;i<4;++i) {
@@ -1101,5 +1106,13 @@ extern "C" lie_status lie_cuda_attention_multi_storage_enqueue(const lie_cuda_at
 extern "C" lie_status lie_cuda_attn_gate_enqueue(const lie_cuda_attn_gate_args *a,lie_error *e) {
     lie_cuda_attn_gate_sizes s;lie_status st=lie_cuda_attn_gate_validate(a,&s,e);if (st!=LIE_OK) return st;cudaStream_t stream=(cudaStream_t)a->stream;
     cudaError_t c=cudaMemsetAsync(a->status.data,0,4,stream);if (c!=cudaSuccess) return result(c,e);
-    gate<<<dim3(a->rows,24),64,0,stream>>>(*a);return result(cudaGetLastError(),e);
+    gate<false><<<dim3(a->rows,24),64,0,stream>>>(*a,nullptr);return result(cudaGetLastError(),e);
+}
+extern "C" lie_status lie_cuda_attn_gate_serial_attention_enqueue(const lie_cuda_attn_gate_args *a,lie_cuda_span attention_status,lie_error *e) {
+    lie_cuda_attn_gate_sizes s;lie_status st=lie_cuda_attn_gate_serial_attention_validate(a,attention_status,&s,e);
+    if(st!=LIE_OK)return st;
+    cudaStream_t stream=(cudaStream_t)a->stream;
+    cudaError_t c=cudaMemsetAsync(a->status.data,0,4,stream);if(c!=cudaSuccess)return result(c,e);
+    gate<true><<<dim3(1,24),64,0,stream>>>(*a,(const unsigned*)attention_status.data);
+    return result(cudaGetLastError(),e);
 }

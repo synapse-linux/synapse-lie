@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected serial attention fault propagation in the gate — 2026-10-09
+
+The current native serial AR decode runs a standalone sticky kernel after
+attention and another after its gate for every attention layer. The first
+launch only transfers the completed attention status into the session guard
+before the gate reads it. The selected one-row text path now passes that
+status directly to a gate specialization. On an attention fault the gate ORs
+the same attention bits and its upstream bit into its status; the unchanged
+second sticky launch publishes both to the session guard before projection.
+The gate's numerical calculation and original TensorFold operator sequence
+are untouched, and the session guard remains read-only during the gate launch.
+Prompt, multi-client and MTP paths still use their prior launch sequence.
+
+This is source-only progress toward eliminating LIE control overhead in the
+measured AR decode gap. The new C17 span contract passes strict local syntax;
+the selected CUDA code and caller have not been compiled on `.158` because
+the local host has no CUDA SDK. Fault injection, output parity and launch/time
+measurements remain required before claiming a speedup.
+
 ## Current patched MLX physical 128K/near-256K comparison — 2026-10-09
 
 A CPU-only first-party generator now turns the pinned public TensorFold prose

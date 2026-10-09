@@ -300,7 +300,9 @@ static lie_status attention_serial(lie_cuda_qwen_collective *p,lie_qcol_batch *b
         TRY(lie_cuda_qsa_select_guarded_enqueue(&a->selection,a->index.pool_status,a->index.row_status,e));
     } else TRY(lie_cuda_attn_prefill_dense_reset_enqueue(a,e));
     TRY(lie_cuda_attention_storage_enqueue(&a->attention,cap,e));
-    return sticky(p,b,a->attention.status,1,e);
+    /* The serial text gate consumes this completed status directly, then its
+     * existing post-gate sticky publishes the same attention and gate bits. */
+    return b->mtp?sticky(p,b,a->attention.status,1,e):LIE_OK;
 }
 static lie_status attention(lie_cuda_qwen_collective *p,lie_qcol_batch *b,const lie_cuda_qwen_layer_weights *w,lie_error *e) {
     lie_cuda_attn_block_args a;TRY(attention_args(p,b,w,&a,e));
@@ -315,7 +317,10 @@ static lie_status attention(lie_cuda_qwen_collective *p,lie_qcol_batch *b,const 
         lie_cuda_attn_multi_storage s={1,sizeof(s),&m,{b->mtp?p->mtp_capacities:p->attn_capacities,(uint64_t)b->count*4},b->mtp?p->mtp_caps:p->attn_caps};
         TRY(lie_cuda_attn_multi_storage_guard_enqueue(&s,guard(b),e));TRY(sticky(p,b,a.attention.status,1,e));
     }
-    TRY(lie_cuda_attn_gate_enqueue(&a.gate,e));TRY(sticky(p,b,a.gate.status,1,e));
+    if(!b->mtp && !b->b.layout->options.prefill && b->serial)
+        TRY(lie_cuda_attn_gate_serial_attention_enqueue(&a.gate,a.attention.status,e));
+    else TRY(lie_cuda_attn_gate_enqueue(&a.gate,e));
+    TRY(sticky(p,b,a.gate.status,1,e));
     return out_projection(p,b,&w->branch.output,6144,a.gate.out,a.gate.sums,e);
 }
 static lie_status ple(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error *e) {

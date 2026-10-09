@@ -46,3 +46,10 @@ lie_status lie_cuda_attn_gate_validate(const lie_cuda_attn_gate_args *a,lie_cuda
     const lie_cuda_span p[]={a->input,a->projected,a->upstream_status,a->out,a->sums,a->status};
     const uint64_t n[]={s->input,s->projected,s->upstream_status,s->out,s->sums,s->status};return spans(p,n,6,e);
 }
+lie_status lie_cuda_attn_gate_serial_attention_validate(const lie_cuda_attn_gate_args *a,lie_cuda_span attention_status,lie_cuda_attn_gate_sizes *s,lie_error *e) {
+    lie_status st=lie_cuda_attn_gate_layout(a,s,e);if(st!=LIE_OK)return st;
+    if(a->rows!=1 || !a->stream)return bad(e,"Serial attention gate requires one row and stream");
+    const lie_cuda_span p[]={a->input,a->projected,a->upstream_status,a->out,a->sums,a->status,attention_status};
+    const uint64_t n[]={s->input,s->projected,s->upstream_status,s->out,s->sums,s->status,4};
+    return spans(p,n,7,e);
+}

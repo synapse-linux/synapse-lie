@@ -90,6 +90,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   removing one separate scan launch per linear layer. This changes only LIE's
   fault observation, not the original DeltaNet arithmetic. CUDA compilation,
   injected-fault equivalence and net performance remain unverified.
+- [x] The selected one-row serial text attention gate now consumes the
+  completed attention status in its existing upstream check. The gate records
+  the exact attention bits plus its upstream bit, and the unchanged post-gate
+  sticky launch publishes both to the session guard. This removes the separate
+  pre-gate sticky launch per attention layer in AR decode. Prompt, concurrent
+  and MTP paths retain their original guards. The TensorFold numerical body is
+  unchanged; current CUDA compilation, injected-fault equivalence and a
+  measured decode effect remain open.
 - [x] Selected `draft=False`/`--mode ar` graph dispatch corresponds at source:
   both original and LIE create a lazy State-only twin without a graph cache;
   its prefill and decode are eager even if primary startup graphs are enabled.
