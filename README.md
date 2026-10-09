@@ -3,10 +3,11 @@
 
 ModelOpt now has C17 binders from the shared Qwen GPU buffers and its
 numerical scratch to the BF16 embedding, HC readout, native face,
-routed/shared MoE and final mixer/head.
+routed/shared MoE, PLE, GDN/attention branch faces and final mixer/head.
 They require one CUDA queue, check the original row window and reject a
-head output that exceeds the logits allocation. Decoder branch/MoE, PLE and
-State/cache binding remain open; this is source-level work, not a served or
+head output that exceeds the logits allocation. Branch wrappers still need
+caller-owned State/cache numerical descriptors and PLE needs staged n-gram
+rows; this is source-level work, not a served or
 benchmarked model.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-shared-buffer-binding-source--2026-10-09).
 
@@ -18,6 +19,8 @@ outputs. It uses the shared CUDA memory queue and retains partial allocations
 for checked close. It is not yet bound to a serving State.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-numerical-scratch-owner--2026-10-09).
 
+The PLE binder consumes caller-staged n-gram rows, State tail and device
+status words; it uses separate BF16 key/value projection partial banks.
 The ModelOpt text backbone now has one C17 source-level `compute` entry from
 staged GPU token IDs through embedding, every TP1 decoder layer and the final
 mixer/head. It consumes the existing cold-loaded resident weights and caller

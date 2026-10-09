@@ -41,6 +41,26 @@ lie_status lie_cuda_modelopt_bind_face_moe(const lie_cuda_qwen_buffers_view *,
     const lie_cuda_modelopt_scratch_view *,
     const lie_cuda_qwen_modelopt_face_moe_weights *,uint32_t rows,float limit,
     const lie_cuda_modelopt_moe_launches *,lie_cuda_nvfp4_face_moe_args *,lie_error *);
+/* The caller stages original n-gram table rows and owns one state tail and
+ * four distinct device U32 status words (upstream, embed, gate, final).
+ * The upstream word remains immutable while the GPU consumes it. */
+lie_status lie_cuda_modelopt_bind_ple(const lie_cuda_qwen_buffers_view *,
+    const lie_cuda_modelopt_scratch_view *,const lie_qwen_mlx_config *,
+    const lie_qwen_modelopt_ple_view *,
+    const lie_cuda_qwen_modelopt_ple_weights *,uint32_t rows,float embedding_scale,
+    lie_cuda_span tail,const lie_cuda_span status[4],
+    lie_cuda_modelopt_ple_args *,lie_error *);
+/* Wrap caller-owned State/cache numerical descriptors with the original
+ * ModelOpt branch faces. The caller supplies GDN or attention cache frontier,
+ * candidate, positions and fault words; both faces reuse bank 0 in order. */
+lie_status lie_cuda_modelopt_bind_gdn(const lie_cuda_qwen_buffers_view *,
+    const lie_cuda_modelopt_scratch_view *,
+    const lie_cuda_qwen_modelopt_branch_weights *,uint32_t rows,
+    const lie_cuda_gdn_args *,lie_cuda_modelopt_gdn_args *,lie_error *);
+lie_status lie_cuda_modelopt_bind_attention(const lie_cuda_qwen_buffers_view *,
+    const lie_cuda_modelopt_scratch_view *,
+    const lie_cuda_qwen_modelopt_branch_weights *,uint32_t rows,
+    const lie_cuda_modelopt_attn_args *,lie_cuda_modelopt_attn_args *,lie_error *);
 /* h is the exact readout input: base h for a decoder HC, or the selected
  * final streams for the mixer. pss is the original state PSS buffer. */
 lie_status lie_cuda_modelopt_bind_hc(const lie_cuda_qwen_buffers_view *,

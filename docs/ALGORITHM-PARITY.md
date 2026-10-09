@@ -9,7 +9,11 @@ validated BF16 embedding and HC arguments from the original tensor slots,
 resident weights and F32 down/partial workspaces. Native faces borrow one
 of two distinct scratch banks. Plain FP4 and mixed-face MoE binders join
 the routed experts, shared gate/up, shared activation, shared down and
-deferred pair output with prepared device launches. The final step selects
+deferred pair output with prepared device launches. PLE binds the staged
+affine4 or 16-bit table rows, resident BF16 key/value matrices, norms,
+caller-owned State tail and distinct fault words. GDN and attention wrappers
+join native input/output faces to supplied State/cache numerical descriptors
+and the original shared projection/output slots. The final step selects
 default, single or multiple prompt end rows, checks head output capacity,
 and binds the final mixer and native face. It preserves the original
 `finish` contract in which the last MoE pending writeback is supplied by the
@@ -18,8 +22,8 @@ window, max end count and compute major so callers cannot silently mix
 incompatible resources. Mixed MXFP8 first-prompt folding must be resolved
 before a face can validate.
 
-This does not yet connect decoder GDN/attention and PLE arguments to the shared
-State/cache owner, stage IDs or n-gram rows, check completed GPU faults or
+This does not yet construct decoder GDN/attention State/cache descriptors,
+stage IDs or n-gram rows, check completed GPU faults or
 serve original-weight requests. Strict local C17 syntax passed; no CUDA
 compilation, numerical comparison or performance result is claimed.
 

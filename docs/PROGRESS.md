@@ -5,10 +5,12 @@
 
 The C17 ModelOpt binder now connects shared Qwen buffer views and the
 numerical scratch owner to embedding, BF16 HC, native faces, both shared MoE
-forms and final mixer/head on the same CUDA queue. The MoE plan now owns
+forms, PLE, GDN/attention branch faces and final mixer/head on the same CUDA
+queue. The MoE plan now owns
 three distinct shared output arrays absent from the previous scratch layout.
-It validates row limits and prompt head capacity. Decoder GDN/attention,
-PLE, State/cache ownership and completed fault handling
+It validates row limits and prompt head capacity. PLE still requires the
+caller to stage table rows and supply State tail/status words. Decoder
+GDN/attention State/cache descriptors and completed fault handling
 are still unbound. Strict local C17 syntax passes; no CUDA build, original
 model output or benchmark has been qualified.
 

@@ -3,9 +3,13 @@
 
 `lie_cuda_modelopt_bind_*` converts borrowed shared Qwen buffer and ModelOpt
 scratch views into checked GPU arguments for embedding, BF16 HC, native
-faces, routed/shared MoE and finish. The MoE binders require previously
+faces, routed/shared MoE, PLE, GDN/attention branch faces and finish. The MoE binders require previously
 prepared launch descriptors and reserve three independent shared output
-arrays; they return deferred pairs, never a combined model output.
+arrays; they return deferred pairs, never a combined model output. PLE binds
+the original staged affine4 or BF16 table rows, key/value projections and
+resident norms, while the caller owns its State tail and four device status
+words. Branch binders wrap caller-owned GDN/attention State/cache descriptors
+and check their original shared buffer slots before composing native faces.
 The scratch layout retains its admitted rows, max ends, mode and compute
 major; its view exposes the pinned creator queue. Both views must use that
 same queue. Finish returns `pending=NULL` for the complete compute chain,
