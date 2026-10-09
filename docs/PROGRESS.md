@@ -5,7 +5,9 @@
 
 A new C17 entry now connects ModelOpt ordered binding, nonblocking token and
 ready mapped-PLE staging, complete GPU compute and a known accepted-prefix
-commit on one queue. It returns a borrowed compute descriptor after submission.
+commit on one queue. C17 row helpers preserve the original n-gram IDs and
+submit shared reactive gather/prefetch futures. The entry returns a borrowed
+compute descriptor after submission.
 The outer model owner, reactive table-future admission, GPU fault retirement,
 speculative acceptance and client routing remain open. Strict local C17
 syntax passes; no CUDA build, original-weight model test or benchmark ran.

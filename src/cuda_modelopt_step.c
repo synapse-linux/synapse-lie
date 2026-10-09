@@ -10,6 +10,50 @@ static lie_status bad(lie_error *e,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
     return LIE_INVALID;
 }
+static lie_status ngram_ids(lie_qwen_ple_pipeline *pipeline,
+    const lie_qwen_modelopt_text_weights *catalogue,const int64_t *history,
+    const int32_t *tokens,uint32_t rows,uint64_t *ids,size_t capacity,
+    uint32_t *count,lie_error *e) {
+    const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(catalogue);
+    const lie_qwen_modelopt_ple_view *view=lie_qwen_modelopt_text_weights_ple(catalogue,0);
+    const lie_qwen_ple_weights *table=lie_qwen_ple_pipeline_table_binding(pipeline,0);
+    if(!cfg || cfg->ple_count!=1 || !view || !table ||
+       view->ngram!=lie_qwen_ple_weights_ngram(table) ||
+       !history || !tokens || !rows || !ids || !count)
+        return bad(e,"Invalid ModelOpt mapped n-gram request");
+    lie_qwen_ngram_info ng;
+    lie_status s=lie_qwen_ngram_get_info(view->ngram,&ng,e);if(s!=LIE_OK)return s;
+    if(!ng.n || ng.n>LIE_QWEN_NGRAM_MAX || !ng.heads ||
+       rows>UINT32_MAX/ng.heads || capacity<(size_t)rows*ng.heads)
+        return bad(e,"ModelOpt n-gram rows exceed caller index storage");
+    int32_t h[LIE_QWEN_NGRAM_MAX];
+    for(uint32_t i=0;i<ng.n-1;++i) {
+        if(history[i]<0 || history[i]>=ng.vocab)
+            return bad(e,"ModelOpt n-gram history has an invalid token");
+        h[i]=(int32_t)history[i];
+    }
+    s=lie_qwen_ngram_ids(view->ngram,h,tokens,rows,ids,capacity,e);
+    if(s==LIE_OK)*count=rows*ng.heads;
+    return s;
+}
+lie_status lie_cuda_modelopt_rows_gather(lie_qwen_ple_pipeline *pipeline,
+    const lie_qwen_modelopt_text_weights *catalogue,const int64_t *history,
+    const int32_t *tokens,uint32_t rows,uint64_t *ids,size_t capacity,
+    lie_qwen_ple_pipeline_ticket *ticket,uint32_t *accepted,lie_error *e) {
+    if(!ticket || !accepted)return bad(e,"Missing ModelOpt row-gather result");
+    uint32_t count=0;
+    lie_status s=ngram_ids(pipeline,catalogue,history,tokens,rows,ids,capacity,&count,e);
+    return s==LIE_OK?lie_qwen_ple_pipeline_gather(pipeline,0,ids,count,ticket,accepted,e):s;
+}
+lie_status lie_cuda_modelopt_rows_prefetch(lie_qwen_ple_pipeline *pipeline,
+    const lie_qwen_modelopt_text_weights *catalogue,const int64_t *history,
+    const int32_t *tokens,uint32_t rows,uint64_t *ids,size_t capacity,
+    uint32_t *accepted,lie_error *e) {
+    if(!accepted)return bad(e,"Missing ModelOpt row-prefetch result");
+    uint32_t count=0;
+    lie_status s=ngram_ids(pipeline,catalogue,history,tokens,rows,ids,capacity,&count,e);
+    return s==LIE_OK?lie_qwen_ple_pipeline_prefetch(pipeline,0,ids,count,accepted,e):s;
+}
 lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
     lie_cuda_modelopt_compute_args *out,uint32_t *ready,lie_error *e) {
     const lie_qwen_mlx_config *cfg=a?lie_qwen_modelopt_text_weights_config(a->catalogue):NULL;
@@ -33,7 +77,9 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
     if(cfg->ple_count) {
         const lie_qwen_ple_weights *table=lie_qwen_ple_pipeline_table_binding(a->tables,0);
         lie_qwen_ngram_info ng;
-        if(!table)return bad(e,"ModelOpt staged PLE table is not cold-bound");
+        const lie_qwen_modelopt_ple_view *view=lie_qwen_modelopt_text_weights_ple(a->catalogue,0);
+        if(!table || !view || lie_qwen_ple_weights_ngram(table)!=view->ngram)
+            return bad(e,"ModelOpt staged PLE table is not cold-bound");
         s=lie_qwen_ngram_get_info(lie_qwen_ple_weights_ngram(table),&ng,e);
         if(s!=LIE_OK)return s;
         if(!ng.heads || a->resources->rows>UINT32_MAX/ng.heads ||

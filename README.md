@@ -3,10 +3,12 @@
 
 The ModelOpt serial text source now has one C17 submission entry joining
 ordered bind, nonblocking token/PLE staging, GPU compute and the accepted
-State commit on the same queue. It borrows an already-ready mapped PLE result
-and an admitted State/buffer window; success means queued work only. The
-remaining outer owner must allocate and retain those resources, drive table
-futures, inspect device faults and expose completed output to clients.
+State commit on the same queue. C17 helpers also derive the original n-gram
+IDs from State history and tokens before starting the shared reactive mapped
+gather or prefetch. The entry borrows an already-ready row result and an
+admitted State/buffer window; success means queued work only. The remaining
+outer owner must allocate and retain those resources, drive table futures,
+inspect device faults and expose completed output to clients.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-single-window-source-submission--2026-10-09).
 
 ModelOpt now has C17 source for the original one-segment serial

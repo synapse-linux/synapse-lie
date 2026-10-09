@@ -11,9 +11,13 @@ submits the complete CUDA numerical chain, then queues the known accepted
 State commit. It returns a borrowed compute descriptor for later fault and
 output retirement. Only the published single-PLE shape is admitted; the
 table binding must be the same ordinal owned by the mapped pipeline.
+`lie_cuda_modelopt_rows_gather/prefetch` derive the same n-gram IDs from the
+State's I64 HOST history and the new I32 tokens, then submit those IDs to the
+shared bounded table pipeline. The caller retains the ticket and observes its
+result before step submission.
 
-This submission entry does not create State/buffer/scratch/cold owners, start
-reactive table gathers, decide speculative acceptance, inspect completed
+This submission entry does not create State/buffer/scratch/cold owners, drive
+or observe reactive table tickets, decide speculative acceptance, inspect completed
 device statuses or serve OpenAI requests. The accepted prefix must be known
 before submission. `ready=0` means the previous pinned copy is still in
 flight and no new work was submitted. Any later failure may leave partial

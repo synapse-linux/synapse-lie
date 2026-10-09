@@ -7,6 +7,9 @@ caller-owned layer array and commit State. It checks staging readiness without
 a blocking wait and returns `ready=0` without new submission if the pinned
 HOST copy is still active. On success it returns `ready=1` and a borrowed
 compute descriptor; neither means GPU completion or validated output.
+`lie_cuda_modelopt_rows_gather/prefetch` use the catalogue's n-gram plan and
+the State's I64 history to submit copied row IDs to that same reactive
+pipeline. The caller owns the ticket, result observation and release.
 The outer owner retains every loan and poisons/drains after a partial error.
 [Scope](ALGORITHM-PARITY.md#modelopt-single-window-source-submission--2026-10-09).
 

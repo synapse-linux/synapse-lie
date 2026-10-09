@@ -27,6 +27,19 @@ typedef struct {
     uint32_t layer_capacity;
     lie_cuda_modelopt_commit_args commit;
 } lie_cuda_modelopt_step_args;
+/* Original NGram.ids(history,tokens) followed by the shared bounded reactive
+ * mapped-row gather or read-ahead. `ids` is caller-owned U64[rows,heads]
+ * scratch; it can be reused after the pipeline accepts the copied keys.
+ * history is the State's I64 HOST n-gram history. A refused request returns
+ * accepted=0 without issuing I/O. */
+lie_status lie_cuda_modelopt_rows_gather(lie_qwen_ple_pipeline *,
+    const lie_qwen_modelopt_text_weights *,const int64_t *history,
+    const int32_t *tokens,uint32_t rows,uint64_t *ids,size_t capacity,
+    lie_qwen_ple_pipeline_ticket *,uint32_t *accepted,lie_error *);
+lie_status lie_cuda_modelopt_rows_prefetch(lie_qwen_ple_pipeline *,
+    const lie_qwen_modelopt_text_weights *,const int64_t *history,
+    const int32_t *tokens,uint32_t rows,uint64_t *ids,size_t capacity,
+    uint32_t *accepted,lie_error *);
 lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *,
     lie_cuda_modelopt_compute_args *,uint32_t *ready,lie_error *);
 #ifdef __cplusplus
