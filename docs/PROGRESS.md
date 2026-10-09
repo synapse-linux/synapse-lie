@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Five-slot MLX pressure policy source account — 2026-10-10
+
+The active [1:1 roadmap](ALGORITHM-PARITY.md) now separates source/metadata
+pressure decisions from actual GPU request retirement. The current collective
+binds the shared C17 MemoryGate/cache policy after its initial buffers and
+slots, using live-memory, cache geometry, resize/reset, prefix-eviction and
+ended-mask callbacks. Both original-profile benchmark clients observe ended
+slots and retire them. The policy and gate source still match the hash-pinned
+HOST comparison against original `MultiDecoder` and `MemoryGate`: 447 policy
+records and 6144 gate operations. No new test or GPU run was made for this
+source account. Current-build GPU pressure, waiting-stream resume, error
+publication and full request-consumer retirement remain open.
+
 ## Patched MLX five-stream C1 64K numerical witness — 2026-10-09
 
 The actual recipe's five-stream `MultiDecoder` and LIE's collective C1

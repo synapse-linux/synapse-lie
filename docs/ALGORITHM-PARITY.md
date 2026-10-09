@@ -69,7 +69,21 @@ and the text frontend on their separate tracks.
   the interior cut in the partial second piece at the normal 2048-row size.
   This checks implementation order only; a fresh source-bound GPU warm run,
   failure/lifetime qualification and MTP/vision remain separate.
-- [ ] Match pressure, eviction, waiting-stream and failed-request retirement.
+- [x] Match the selected five-slot cache-pressure decisions at source level:
+  `MultiDecoder._grow/_evict_kept/_make_room` and `MemoryGate` use the same
+  8192-row growth, one-layer resize allowance, oldest idle kept eviction,
+  alone bypass, oldest-first waits and newest-stream termination as
+  `cache_policy.c`/`memory_gate.c`. The pinned-original HOST comparison covers
+  447 policy records and 6144 gate operations; those core source files still
+  match its receipt. The current collective binds live memory, cache resize,
+  prefix eviction and ended-mask callbacks, and the original-profile bench
+  observes that mask and retires ended slots. This is source/metadata parity,
+  not a current GPU pressure or full request-lifetime qualification.
+  [HOST receipt](benchmarks/2026-10-06/read-ahead/cache-policy-host-qualified.json),
+  [core contract](CACHE-POLICY.md).
+- [ ] Qualify actual GPU pressure, waiting-stream resume, newest-request error
+  publication and complete sampler/grammar/Stream retirement in the current
+  model/client path; the HOST metadata comparison cannot establish these.
 - [ ] Match interior kept-point snapshot, prefix reuse and resume transitions.
 - [ ] Build the entire current source coherently, then run focused CTest and
   ASan/UBSan for changed lifetime, parser and metrics boundaries.

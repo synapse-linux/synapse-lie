@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared C17 memory admission gate
 
-The newer [original capacity/live memory observation](MEMORY-LIVE.md) supplies
-integrated MemAvailable/discrete availability plus shared idle pool bytes.
-It is selected for bench startup/diagnostics and HOST-qualified. Attaching it
-to the original collective round and initial buffer/slot room remains open.
+The [capacity/live memory observation](MEMORY-LIVE.md) supplies integrated
+MemAvailable/discrete availability plus shared idle pool bytes. The current
+five-slot MLX collective owner captures initial room after buffer/slot
+construction and binds the live query to this gate. Actual GPU pressure and
+request-lifetime qualification remain open.
 
 `lie_memory_gate` is a model/platform-neutral core component, linked publicly
 through `lie_core`. It owns the original admission arithmetic and counters;
@@ -71,17 +72,16 @@ The additive retired text slot reset/recycle/rebind now separately passes
 its HOST controls and is selected by resident original-profile bench trials.
 [Exact reusable scope](REUSABLE-SLOTS.md).
 
-The newer shared C17 [cache resource policy](CACHE-POLICY.md) now separately
-qualifies kept eviction, alone growth, resize/failure accounting, empty ordering,
-newest-stream termination, finish and output clipping on HOST. Its current
-campaigns also rerun the modified gate source in three modes:6144 unchanged-
-original gate operations. These extend the HOST policy boundary; neither
-component is yet selected by the global CUDA model runtime. The earlier gate
-receipt remains bound to its frozen source.
+The shared C17 [cache resource policy](CACHE-POLICY.md) separately qualifies
+kept eviction, alone growth, resize/failure accounting, empty ordering,
+newest-stream termination, finish and output clipping on HOST. Its campaigns
+also reran the gate source in three modes:6144 unchanged-original operations.
+The current collective selects both components; the HOST receipt alone does
+not qualify model/GPU memory pressure. The earlier gate receipt remains bound
+to its frozen source.
 
-The original-profile bench now selects a separate C17 [global native allocator
-and ordered queue](CUDA-MEMORY.md). Shared state cache byte geometry and
-explicit retired resize are available for callbacks. This resource increment
-is HOST-qualified; global live calculation, initial room and whole-cohort
-MemoryGate/cache-policy selection remain open. There is no new GPU or matched
-performance qualification.
+The original-profile bench selects a C17 [global native allocator and ordered
+queue](CUDA-MEMORY.md). Shared State cache byte geometry, retired resize,
+live-memory calculation and whole-cohort MemoryGate/cache-policy callbacks
+are connected in the current source. This source selection does not establish
+actual GPU pressure, resource retirement or matched performance.

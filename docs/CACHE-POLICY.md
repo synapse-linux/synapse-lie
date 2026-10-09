@@ -6,7 +6,9 @@ C17 core. Model and platform owners provide byte geometry, allocation, reset
 and available-memory callbacks. There is no HTTP dependency, Python/Torch
 dependency, inference worker, wait, polling loop or numerical model forward.
 The same contract is available to inference, bench and future clients through
-`lie_core`; actual CUDA model selection remains open.
+`lie_core`. The current five-slot MLX collective owner selects it through
+`cuda_qwen_collective_policy.c`; actual GPU pressure and request-lifetime
+qualification remain open.
 
 The resource reference is unchanged TensorFold `qwen4_exp/cuda/multi.py` at
 official pin `17c73e189f5e6a5304cda7ea37f086f9c49b4788`, with the complete
@@ -110,14 +112,12 @@ real State buffers, CUDA allocator or memory fit. The first completed HOST
 campaign is retained separately with its frozen source snapshot; it is not
 substituted for the newer fault-qualified source.
 
-The original-profile bench now selects [source available/live observation](MEMORY-LIVE.md)
-and a [global native allocator and ordered
-queue](CUDA-MEMORY.md) for weights, graphs, state/cache, pending scratch and
-sampling, with separately qualified HOST ownership controls. Actual policy
-selection still requires attaching global live-memory observation to the
-collective round owner, initial room after
-every original buffer/slot, model prefix and request callbacks, retired cohort
-integration and output clipping selection. Original shared35/7/2083
-buffers, bank counts/transfers, five-slot scheduling/converged batching and
-startup warmup remain open. The selected CUDA SDK is still the older source;
-there is no fresh GPU, whole-algorithm or matched PP/TG qualification here.
+The original-profile bench selects [live memory observation](MEMORY-LIVE.md)
+and a [global native allocator and ordered queue](CUDA-MEMORY.md) for weights,
+graphs, state/cache, pending scratch and sampling. The current collective
+captures initial live room after its buffers and slots, binds the cache policy
+to model cache geometry, actual resize/reset, prefix eviction and ended-mask
+callbacks, and the bench retires slots reported as ended. The source/metadata
+decisions now correspond to the original five-stream policy. GPU pressure,
+waiting-stream resumption, complete request-consumer retirement and matched
+PP/TG remain separate current-build acceptance gates.
