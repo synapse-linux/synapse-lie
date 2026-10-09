@@ -136,6 +136,10 @@ prefill and decode dispatch ID and GPU launch geometry matches. Isolated long
 calls and one 5.407-second decode GPU idle interval explain nearly all of the
 observed **between-run** timing difference; the cause of those intervals
 remains unmeasured. [Paired trace calculation](GLM53-PAIRED-STALLS.md).
+Its per-family check makes the active Q8 vectors the largest consistent decode
+kernel cost (4.260/4.252 s below the diagnostic 10 ms cutoff), ahead of IQ2
+vectors and DSA attention. Prefill still centers on paired IQ2, sparse PV and
+Q2 down. These diagnostic partitions do not change the published PP/TG.
 
 Sources: [saved stage trace](../config/glm53-index-wmma-bound-model16k-r2-attribution.json),
 [same-binary repeat and variance](GLM53-INDEX-WMMA-BOUND.md),

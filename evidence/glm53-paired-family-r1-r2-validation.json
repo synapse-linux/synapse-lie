@@ -1,0 +1,39 @@
+{
+  "schema": "synapse-lie.glm53-paired-family-validation.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline saved .155 same-binary family attribution; no model access, GPU run, .157 operation, changed output ID or adjusted PP/TG.",
+  "tool_sha256": "75da55ef9f5b899e33856077a5dadf5c140c16a72fdb5114617e8066d38683f4",
+  "classifier_sha256": "e9b43ca5f355eca1005bb193777f375a61b4a79dfd1f414343bd93d6f2513194",
+  "family_result_sha256": "848daa12c05ae6a93e57fb389bbc2620b16ac3d297a01b900025305a92015b0e",
+  "unchanged_paired_stall_result_sha256": "1c007a1dda1d8e27972eb81373fac419b26153f344b0dcd98374b8f71b5110fa",
+  "commands": [
+    {
+      "command": "python3 tools/glm53-paired-stalls.py --left-profile config/glm53-index-wmma-bound-model16k-attribution.json --left-trace evidence/glm53-index-wmma-bound-model16k-155-r1/glm53-index-wmma-bound-model16k-r1-trace_kernel_trace.csv --right-profile config/glm53-index-wmma-bound-model16k-r2-attribution.json --right-trace evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_trace.csv --output config/glm53-paired-stall-r1-r2.json --family-output config/glm53-paired-family-r1-r2.json",
+      "exit_code": 0,
+      "result": "Every family count and duration in both phases matched the original saved profiler attributions."
+    },
+    {
+      "command": "python3 inline family invariant check, first transcription",
+      "exit_code": 1,
+      "failure": "Two manually typed expected nanosecond constants differed from the generated exact values; the generated result was unchanged."
+    },
+    {
+      "command": "python3 inline family invariant check, corrected exact constants",
+      "exit_code": 0,
+      "result": "All family counts sum to 28,775/324,095; below-threshold plus long calls equal raw family sums; priority values match exact saved nanoseconds."
+    },
+    {
+      "command": "python3 -m json.tool config/glm53-paired-family-r1-r2.json >/dev/null",
+      "exit_code": 0
+    },
+    {
+      "command": "Python ast.parse tools/glm53-paired-stalls.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "limits": "Two saved runs and thresholded partitions identify consistent GPU work, not a new rate or proof of achievable speedup. Page residency and the cause of long stalls remain unobserved."
+}

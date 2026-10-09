@@ -1159,6 +1159,13 @@ and a 14.913 s idle interval. Original PP/TG and output IDs remain untouched;
 none of this diagnoses the underlying fault or qualifies a `.157` rate.
 [Paired trace and command](GLM53-PAIRED-STALLS.md).
 
+The same paired trace classifier verifies every saved family count and sum.
+Below the diagnostic 10 ms decode cutoff, Q8 vectors total 4.260/4.252 s
+in r1/r2, versus IQ2 vectors 1.554/1.535 s and DSA attention 1.033/1.020 s.
+Below the 500 ms prefill cutoff, paired IQ2 totals 10.688/10.525 s, followed
+by sparse PV 8.275/8.056 s and Q2 down 6.762/6.723 s. No corrected rate or
+numerical improvement is claimed. [Full family comparison](GLM53-PAIRED-STALLS.md#consistent-numerical-work-in-the-two-saved-traces).
+
 Flash index exact-refinement geometry —2026-10-09 UTC.
 An eight-wave-per-score CTA candidate preserves every F32 score against the
 retained one-wave refinement kernel. Five paired .155 measurements at the

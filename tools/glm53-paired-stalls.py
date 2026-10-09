@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
+import runpy
 from collections import Counter
 from pathlib import Path
 
@@ -16,6 +17,7 @@ META = (
     "Workgroup_Size_Z", "Grid_Size_X", "Grid_Size_Y", "Grid_Size_Z",
 )
 THRESHOLD_NS = {"prefill": 500_000_000, "decode": 10_000_000}
+CATEGORY_SOURCE = Path(__file__).with_name("analyze-glm53-runtime-trace.py")
 
 
 def sha256(path):
@@ -180,14 +182,68 @@ def compare(left, right):
     return result
 
 
+def compare_families(left, right):
+    category = runpy.run_path(str(CATEGORY_SOURCE))["category"]
+    result = {
+        "schema": "synapse-lie.glm53-paired-stall-families.v1",
+        "scope": "Diagnostic per-family partitions of two saved same-binary .155 traces; original PP/TG unchanged.",
+        "classifier_sha256": sha256(CATEGORY_SOURCE),
+        "input_sha256": {"left": left["sha256"], "right": right["sha256"]},
+        "phases": {},
+    }
+    for phase in ("prefill", "decode"):
+        by_arm = []
+        for arm in (left, right):
+            families = {}
+            for row in arm["rows"][phase].values():
+                name = category(row["metadata"][0])
+                record = families.setdefault(name, {"calls": 0, "kernel_sum_ns": 0,
+                                                    "long_calls": 0, "long_sum_ns": 0})
+                duration = row["end_ns"] - row["start_ns"]
+                record["calls"] += 1
+                record["kernel_sum_ns"] += duration
+                if duration > THRESHOLD_NS[phase]:
+                    record["long_calls"] += 1
+                    record["long_sum_ns"] += duration
+            expected = {s["name"]: (s["calls"], s["duration_ns"])
+                        for s in arm["profile"]["phases"][phase]["stages"]}
+            actual = {name: (v["calls"], v["kernel_sum_ns"])
+                      for name, v in families.items()}
+            if actual != expected:
+                raise ValueError(f"{phase} family attribution differs from saved profile")
+            for record in families.values():
+                record["below_threshold_sum_ns"] = (
+                    record["kernel_sum_ns"] - record["long_sum_ns"])
+            by_arm.append(families)
+        a, b = by_arm
+        if a.keys() != b.keys() or any(a[name]["calls"] != b[name]["calls"] for name in a):
+            raise ValueError(f"{phase} family call counts differ between runs")
+        result["phases"][phase] = {
+            "long_threshold_ns": THRESHOLD_NS[phase],
+            "families": {
+                name: {"left": a[name], "right": b[name],
+                       "below_threshold_left_minus_right_ns":
+                           a[name]["below_threshold_sum_ns"] -
+                           b[name]["below_threshold_sum_ns"]}
+                for name in sorted(a, key=lambda key: -b[key]["below_threshold_sum_ns"])
+            },
+        }
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("left-profile", "left-trace", "right-profile", "right-trace", "output"):
         parser.add_argument(f"--{name}", required=True, type=Path)
+    parser.add_argument("--family-output", type=Path)
     args = parser.parse_args()
-    result = compare(load_arm(args.left_profile, args.left_trace),
-                     load_arm(args.right_profile, args.right_trace))
+    left = load_arm(args.left_profile, args.left_trace)
+    right = load_arm(args.right_profile, args.right_trace)
+    result = compare(left, right)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
+    if args.family_output:
+        args.family_output.write_text(json.dumps(compare_families(left, right),
+                                                indent=2) + "\n")
 
 
 if __name__ == "__main__":
