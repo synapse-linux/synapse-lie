@@ -48,6 +48,63 @@ For context above the model's native limit, select an explicit
 [YaRN profile](CONTEXT.md). The configured ceiling is 1,048,576 tokens;
 actual original-weight capacity depends on memory and GPU qualification.
 
+## Prefill and decode rates
+
+Add `--debug-timings` to the server command to print readable timing lines to
+stdout. It is off by default. Each phase reports `chunk` speed, `avg` speed,
+confirmed token count, executor call count and accumulated executor time.
+Prefill also shows reused `cached` tokens separately. Values are in tokens per
+second; `n/a` means no valid measurement, rather than a speed of zero.
+
+`chunk` uses the current interval of completed executor calls. Once it reaches
+at least one second of that phase's service time, the next completed call starts
+a new interval. `avg` is total confirmed tokens divided by total executor time
+since core creation, including all requests. It is a weighted mean. Output is
+throttled to about once per wall second, with a final update at retirement.
+Printing is diagnostic work; disable it for matched performance comparisons.
+
+Read the same measurements through the loopback management API:
+
+```sh
+curl --fail http://127.0.0.1:19880/actuator/llm
+curl --fail http://127.0.0.1:19880/actuator/metrics/llm.prefill.throughput
+curl --fail http://127.0.0.1:19880/actuator/metrics/llm.decode.throughput
+curl --fail http://127.0.0.1:19880/actuator/prometheus
+```
+
+The `.throughput` gauges expose `avg`; append `.instant` for `chunk`. API and
+stdout use the same C17 core snapshot and rate function. Cached tokens do not
+inflate prefill speed; shared decode batch time contributes once. These are
+completed host executor-call rates, excluding queue, client, output-credit and
+cache-transfer waits. They describe executed work, including output that may
+later be discarded, rather than end-to-end delivered throughput. Empty,
+invalid or zero-duration intervals have JSON `null` rates. Complete definitions
+are in the [metrics contract](../reference/METRICS.md#shared-core-throughput).
+The active Core-19 campaign retains its earlier frozen binary.
+Prometheus names are `llm_prefill_throughput` and `llm_decode_throughput` for
+the means, with `_instant` appended for the current intervals. The native
+`synapse-lie-monitor check --url http://127.0.0.1:19880` also verifies unavailable
+gauges before any generation. Run loopback commands on the server machine.
+
+## Chat template
+
+Chat requests use the model's native prompt format. The current Qwen3.8 provider
+requires a recognized `tokenizer.chat_template` in the GGUF; missing or unknown
+templates refuse model readiness. Its native renderer formats messages and tools,
+with thinking disabled in the current LIE chat path. This is not a general Jinja
+interpreter, and there is currently no arbitrary-template override.
+
+The shared C17 core normalizes message/tool history and correlates tool results
+before rendering. HTTP and direct clients use that same contract. The native
+text renderer is now an owned C17 model component (`lie/qwen_chat.h`), selected
+by default with `LIE_C17_CHAT_TEMPLATE=ON`; OFF retains the previous renderer
+as a comparison control. Strict functions keep their JSON syntax guidance.
+The tokenizer, GGUF template recognition, image-prompt renderer and model
+execution remain in the transitional provider. The new text path passes exact
+byte/refusal comparison against the pinned renderer on CPU; original-weight
+token, cache, continuation and performance gates remain pending. Existing
+recorded GPU results and the active Core-19 run use their separately frozen binaries.
+
 ## Directional steering
 
 Experimental steering uses DS4-compatible layer-major `.f32` directions:

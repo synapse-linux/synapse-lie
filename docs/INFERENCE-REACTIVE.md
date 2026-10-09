@@ -37,6 +37,248 @@ nor blames the C17 flow for the shared high-context decline. The separate
 measures C1–C8 serving throughput and must not be conflated with this C1
 prefill curve.
 
+## Completion plan — source audit of develop, October 9, 2026
+
+This plan audits `develop` at `9e793a64`. It changes documentation only, on
+`feature/reactive-completion-plan`; it does not replace the runtime executing
+Core-19. The [source receipt](development/validation/reactive-source-audit-2026-10-09.json)
+records the audited files and verifies five consulted pristine Gufo files
+against the independently pinned source inventory. Source inspection identifies
+dependencies and candidate changes; it does not measure GPU idle time or prove
+that a synchronization is redundant.
+
+**Present boundary:** reactive demand and ready-row scheduling reach the shared
+C core and native AR/MTP batch dispatch. GPU forwards, prefix transfers and
+model preparation still complete synchronously on the device owner. The owner
+clarifies that the destination is **one owned LIE C17 engine for both the models
+currently run through Gufo and the models from the Antirez paths**. Gufo's
+Model/Session/Executor must disappear from the final product execution path.
+The next architecture work extracts that control into LIE, then completes its
+dependency, completion and resource ownership. Building a permanently reactive
+wrapper around Gufo would not satisfy this requirement.
+
+### One engine, model families and numerical devices
+
+| Boundary | Final responsibility |
+|---|---|
+| Shared C17 core | One request/session lifecycle, readiness scheduler, execution-plan runner, demand, batching policy, resource reservations, prefix-cache policy, RAM/SSD lifecycle, sampling/constraints, MTP/vision scheduling and metrics. HTTP, bench, chat and eval all use this core. |
+| Owned C17 model-family module | Weight/layout binding, tokenizer/template semantics, layer topology, attention/recurrent state layout, RoPE and model-specific MTP/vision/math. It describes operations to the shared executor; it does not introduce another scheduler, cache policy or serving engine. |
+| Narrow numerical device interface | Allocate/copy/execute/complete GPU operations, with opaque C handles and owned tensor descriptors. ROCm/CUDA details and any transitional HIP/C++ kernels remain behind this boundary. Model control does not depend on Gufo classes or headers. |
+| Client adapters | HTTP JSON/SSE or direct client presentation. They submit normalized core requests and consume core events; they do not own inference policy. |
+
+Gufo and Antirez identify implementation origins, not two selectable final engines.
+Resolve the actual architecture/weight format to an owned model-family module
+and the hardware to a numerical device. Share a family module only when its
+semantics match; distinct attention or recurrent equations require distinct
+model operations. Model-neutral state/cache contracts retain family-specific
+layouts and complete continuation state rather than forcing every model into
+Qwen's layout. DS4 source and the other owners' branches remain untouched.
+Permitted upstream numerical ports retain their provenance/licenses and move
+into selected device components; copying or renaming a whole C++ executor is
+not the C17 ownership transition.
+
+### Observed gaps and their consequences
+
+| Source boundary | Current behavior | Consequence to address |
+|---|---|---|
+| `src/server.c`, `src/flow.c`, `src/core_events.c` | Write callbacks return loans and credits; terminal events wait for retirement | Preserve this ownership and ordering when device completion becomes asynchronous. Semantic tool events already exist; the older full-turn tool buffer is historical, not the current general contract. |
+| `src/worker.c`: `work`, `step`, `decode_ready` | A sweep executes up to one synchronous prefill chunk for every active job before collecting decode rows | With several long prompts, ready decode can wait for several chunks. Scan order is not a latency or fairness guarantee. |
+| `src/worker.c`: preparation in `step` | Template rendering, tokenization, constraints and vision preparation run on the device owner | CPU-only preparation can delay dispatch. Vision preparation may also execute the GPU projector, so the whole operation cannot move to a CPU pool unchanged. |
+| `src/inference.c`: `lie_inference_run` | Reserves confirmed-output capacity, then waits for scalar/native AR or MTP completion | Backpressured rows do not consume decode work, but the owner cannot react to another device completion during the call. |
+| `include/lie/executor.h`, `adapters/gufo.cpp` | Owner-thread ABI; successful return means completed work, including sampling/frontier confirmation | A future or callback around `DecodeStep` would preserve a blocking forward. Real async execution needs an additive contract and a split inside the provider. |
+| `src/prefix_cache.c`, `src/worker.c`: `cache_step`, `ssd_collect` | RAM capture/restore and compression run on the owner; SSD file I/O already has one independent bounded worker | File I/O is asynchronous; GPU state transfer and host packing can still delay peers. Preserve the DS4 payload and cache identity. |
+| Pinned Gufo executor/batch | Compute stream, scratch, pinned staging, mutable selected-logit views and batch descriptors are shared | Independent sequences do not automatically permit overlapping forwards. Completion must protect every shared buffer and host view. |
+
+Two upstream details constrain the implementation. The
+[MoE route path](https://github.com/gufo-org/gufo/blob/f783fedb9bea2ec7de941f6da4e02f4a4596b29e/src/models/qwen38_flash_next/kernels/rocm/executor.cpp#L1519)
+already queues shared-expert work after downloading routing counts and waits on
+a precise event before CPU dispatch preparation. The
+[batch path](https://github.com/gufo-org/gufo/blob/f783fedb9bea2ec7de941f6da4e02f4a4596b29e/src/models/qwen38_flash_next/kernels/rocm/batch.cpp#L949)
+drains its stream before updating positions or reusing descriptors. Its
+[resource declarations](https://github.com/gufo-org/gufo/blob/f783fedb9bea2ec7de941f6da4e02f4a4596b29e/src/models/qwen38_flash_next/kernels/rocm/executor.hpp#L488)
+make this sharing explicit. The same executor already captures/replays some
+decode graphs and splits a PLE prefix/suffix to defer an existing wait.
+Additional events, graphs or streams must target a demonstrated remaining gap.
+
+### Ordered implementation slices
+
+Each slice is a separate reviewable change from `develop`. All policy and
+contracts belong to C17 `lie_core`, used by server, bench and future clients;
+HIP/provider types stay behind the device adapter. Ownership of model control
+precedes the complete internal async implementation. The synchronous qualified
+path remains an explicit migration control and independent upstream reference;
+it is not the destination architecture. A failed operation poisons the instance
+and must never silently retry through another engine.
+
+| Slice | Implementation | Completion gate |
+|---|---|---|
+| R0 — observe completed work | Add bounded, opt-in owner traces for queue/ready time, preparation, prefill, decode, state transfers, submission/completion, output-credit stalls and resource retention. Record batch membership and thread roles. | Existing outputs and counters remain unchanged. Trace overflow is explicit; disabled tracing has no per-token allocation. Separate profiled diagnosis from unprofiled timing. |
+| R1 — schedule prefill and decode fairly | Extract an explicit ready-work policy from the fixed sweep. Dispatch existing ready decode immediately, admit at most one prefill chunk before reconsidering it, rotate prefill jobs and guarantee prefill service under sustained decode. Bound cache/preparation work at safe frontiers too. | Deterministic order, no starvation or lost wakeup; C1 has no peer-collection delay. Mixed short/long arrivals improve the selected latency objective without hiding throughput cost. |
+| R2 — own model/session execution in C17 | Introduce owned model/session descriptors, weight binding, family execution plans and a shared C17 runner over narrow GPU operations. Port the current Qwen path incrementally: preparation/binding, state/frontiers, forward/layer control, scalar/native batch, then extended state. Reuse existing C17 sampling, grammar, state/cache and numerical ports. Initially keep completed synchronous execution. | Each slice passes original-weight frontiers and continuation. The admitted owned path no longer calls Gufo Model/Session/Executor; no whole-engine Gufo archive is required for it. No CPU model forward. |
+| R3 — add real async execution to the owned runner | Add device capability discovery and a C submit/collect/retire ticket contract with bounded retained resources. Split numerical submission from owner confirmation for AR and prefill and qualify event-to-owner wakeups. Preserve the existing completed-return ABI for migration clients; start with one compute batch in flight. | CPU pending/delayed/stale-ticket, cancellation, partial-failure and drain checks pass under CTest/ASan/UBSan. Original-weight logits, IDs, state/restore and continuation match the declared control. The owner processes other ready messages while compute is in flight. A future around a blocking forward does not pass. |
+| R4 — pipeline preparation and cache work | Define a thread-safe immutable CPU preparation context; move only CPU work to a small bounded pool. Separate completed GPU capture/restore from CPU packing and existing SSD I/O. Preserve cache formats and semantic scope. | No provider entry from an unqualified thread, mutable-session race or uncapped staging. Slow I/O/cancellation cannot corrupt a held loan or block an unrelated ready row indefinitely. |
+| R5 — complete model-neutral region readiness | Expose coarse execution regions and their read/write dependencies: staging, attention/recurrent update, MoE routing/shared/routed branches, residual joins and final logits. Reuse fused kernels and graph replay where valid. Complete MTP verification/rollback, vision and steering in the owned runner. Exercise an Antirez-origin family through the same core contracts with its owner's implementation. | Every region has explicit liveness/completion. No premature state/scratch/descriptor reuse. Both model paths use the same scheduler, resource accounting and cache lifecycle. AR/MTP/vision and supported combinations pass before overlap is enabled. |
+| R6 — qualify and retire the Gufo engine dependency | Compare identical completed work using serial scalar, native batching without the new policy, and the owned reactive runner. Isolate internal async changes, then remove the transitional whole-engine adapter and its canonical build dependency after feature/state/performance parity. | Publish C1, concurrency, serving, memory and thread costs separately. The final product builds/runs without Gufo engine source, headers or archives; upstream is an independent comparator only. Select additional overlap where measured benefit justifies overhead. |
+
+R0/R1 and the R2 C17 contracts/fixtures can be developed while Core-19 runs. Hardware
+profiling, remote compilation and GPU gates require a subsequent independently
+admitted window. R4's pure CPU contract can be developed alongside R2, but its
+GPU lifetime changes depend on R3. Multi-stream overlap depends on R5 resource
+isolation and device evidence; it is not required to complete R1/R3. No extra
+async controller is built into Gufo as the long-term implementation.
+
+The `feature/reactive-core-inference` implementation begins **R0 plus R1** with
+the shared C17 scheduler policy and bounded opt-in traces. FAIR reconsiders
+ready decode between rotated active owner actions; queued admission remains
+FIFO, and full cache restores trigger readiness reconsideration. SWEEP retains the historical
+control. Deterministic fixtures distinguish mixed-arrival order and exercise
+batch records, cancellation and failed frontiers. Preparation/cache remain
+synchronous and can share an action; ready-time/resource/GPU-event observation
+and matched original-weight latency/cost acceptance remain open. This addresses
+an observed ordering limit without rewriting numerical kernels.
+Prefill native batching is a separate provider capability and experiment; R1
+does not pretend interleaved scalar chunks are a fused prefill batch.
+
+R2 needs explicit replacement boundaries, not one large undifferentiated port:
+owned tensor/model metadata and binding; owned sequence/frontier and complete
+state; owned layer-plan runner; owned scalar/native-batch finalization; owned
+MTP/vision/steering continuation. For each boundary, record what still invokes
+upstream and remove that dependency only after its replacement gate passes.
+The first model-family slice extracts Qwen text rendering into C17. Exact
+bytes/refusals pass 919 cases against independently pinned pristine source,
+normally and under unsuppressed sanitizers. The adapter binding compiles as
+CPU-only objects in both ON and OFF configurations. This does not yet own
+tokenization, multimodal rendering, model/session state or layer control, and
+does not establish original-weight numerical or performance parity. The
+[slice receipt](development/validation/c17-qwen-chat-host-2026-10-09.json)
+records these boundaries and actual commands.
+Selected numerical kernels can remain a narrow disclosed transitional component
+under the existing policy. Full C++ source/toolchain removal is an additional
+required gate in [BACKEND.md](BACKEND.md#c17-milestone-and-complete-c-removal),
+and cannot be claimed from a C ABI or removal of the whole Gufo controller.
+
+### Proposed completion and resource contract
+
+Names below describe semantics, not APIs or options already implemented.
+
+```mermaid
+flowchart LR
+  Input[Copied core request] --> Prepare[Bounded preparation]
+  Prepare --> Ready[Ready policy in C17]
+  Credit[Output demand and capacity] --> Ready
+  Budget[State and workspace budget] --> Ready
+  Ready --> Submit[Device submission ticket]
+  Submit --> Device[GPU execution regions]
+  Device --> Complete[Completion message]
+  Complete --> Confirm[Validate frontier and confirm state]
+  Confirm --> Publish[Commit confirmed output loan]
+  Publish --> Client[HTTP or direct core client]
+  Client --> Credit
+  Confirm --> Retire[Retire operation resources]
+  Retire --> Budget
+```
+
+Ticket states are `reserved -> submitted -> completed -> confirmed -> retired`;
+publication or suppression occurs after confirmation. Cancellation before
+submission prevents device work; cancellation after submission suppresses output
+and retains resources until completion and retirement. It does not preempt a
+running kernel. Physical work completed after cancellation remains observable.
+
+Tickets bind instance epoch, sequence generation, batch membership, starting
+frontier, expected limits and all operation references. Collection is exactly
+once. Partial or malformed results publish no unconfirmed row and poison the
+affected shared executor, preserving its actual failure. Completion and borrowed
+output loans are separate lifetimes; closing a sequence waits for both to retire.
+MTP publishes only verified target tokens and preserves RNG/history, grammar,
+accepted-frontier and rejected-draft rollback semantics.
+
+Begin with one compute stream and one outstanding shared-scratch operation.
+This permits host/control overlap, not simultaneous independent GPU forwards.
+The device owner alone submits and mutates model/session state. First evaluate
+a single completion waiter allowed to wait on retained provider events only;
+it posts immutable results and never runs model forward, restores state or frees
+the event. This thread-role exception must be explicit in the new contract.
+HIP provides recorded-event completion and stream dependencies; an event must
+be recorded before its completion result is meaningful, and reused only after
+its ticket retires. [HIP event documentation](https://rocm.docs.amd.com/projects/HIP/en/latest/reference/hip_runtime_api/modules/event_management.html).
+
+A host callback is an alternative to qualify, not an automatic improvement:
+HIP stream callbacks delay later work in their stream until the callback returns.
+Use notification only, without inference, blocking I/O or application callbacks.
+For independent GPU regions, use event dependencies rather than replacing every
+wait with a global barrier. [HIP stream documentation](https://rocm.docs.amd.com/projects/HIP/en/latest/reference/hip_runtime_api/modules/stream_management.html).
+The queue is authoritative and wakeups may coalesce. libuv already documents
+coalesced async notifications; the HTTP loop remains a consumer of core events,
+not the device scheduler. [libuv async documentation](https://docs.libuv.org/en/v1.x/async.html).
+
+Budget retained weights, session/recurrent/KV state, speculative rollback,
+workspace, mapped descriptors, CPU preparation, cache payloads, transfer staging
+and output loans. Shared-memory host/device aliases represent one physical
+allocation. Admission needs provider estimates validated against measured peaks;
+free RAM or GTT aperture alone does not establish fit. Refuse new work before
+mutation if its resource reservation cannot be acquired.
+
+Keep `--prefill-chunk` as the existing engine option, bounded by reserved
+capacity. Its current setter applies to newly admitted jobs; queued/in-flight
+jobs retain their recorded configuration and cache scope. A future adaptive
+slice policy must explicitly version any change in physical partitioning and
+cache compatibility. A time budget can reconsider work only after completion;
+it cannot promise to interrupt an oversized chunk or running kernel.
+
+### Qualification and performance acceptance
+
+**Preserving the performance of both model paths is mandatory.** Qualify every
+ported slice against each model's current qualified implementation, on the same
+platform; one model's gain cannot offset another model's regression. Preserve
+weights/quantization, mathematical work, kernel precision and existing fast
+paths, including native batching, graph replay and greedy selection where
+supported. Model loading and state-cache restore need their own matched timing,
+in addition to PP/TG, concurrency and serving latency. Do not conceal transfer,
+preparation or cache overhead by moving it outside the selected total boundary.
+
+C17 is the ownership/language requirement; a source-language change is not
+performance evidence. Target measured avoidable allocations, copies, host
+dispatch overhead and dependency stalls. Keep efficient numerical paths until
+their replacements pass both correctness and matched performance. An optional
+overlap optimization can be rejected independently while the owned C17 engine
+continues toward full feature/performance parity.
+
+| Gate | Required workload and evidence |
+|---|---|
+| CPU contract | Zero credit, held output, coalesced wakeups, full queues, malformed/duplicate completions, cancel before/after submission, poisoned batches, delayed cache I/O, fairness under repeated arrivals and close with retained tickets. Focused CTest and ASan/UBSan; synthetic checks remain labeled NOT-INFERENCE. |
+| GPU correctness | Original Q2 and UD-Q4 AR first, then supported MTP and vision combinations. Full finite logits, physical input/output IDs, positions, recurrent/KV state, sampling/RNG/grammar state, chunk tails, capture/restore and continuation. Scheduling-only changes require the declared exact control; numerical changes need a separate predeclared tolerance. |
+| Isolate batching | C1/C2/C4/C8 with identical prompts and a fixed-membership native-batch control. Serial versus batched throughput alone cannot identify the contribution of reactive scheduling. |
+| Serving fairness | Long prefill arriving during short decode; sustained decoders plus a new prompt; short jobs behind long arrivals; one held-credit consumer while a peer completes; cancellation/deadline during every owner phase. Test direct core and HTTP with the same requests. |
+| Context scaling | Cold physical PP at 8K/32K/128K/near-256K, then 512K/768K/near-1M only where the frozen model/platform configuration passes fit and correctness. Test cache hits separately. Existing recall results do not qualify a new async executor. |
+| Cost and latency | Completed PP/TG and common-window output throughput; queue/ready delay, p50/p95/p99 TTFT and inter-token gaps, prefill starvation, batch occupancy, credit stalls, submit/completion delay and peak retained/staging bytes. Include CPU, GPU and SSD temperature observations plus established guards. |
+
+Freeze settings, run order, repetitions, warmup, EOS/output budgets and timing
+boundaries before admission. Use paired/interleaved unprofiled measurements and
+report variability, all failures and actual completed work. Measure baseline
+variability before fixing per-model non-regression bounds and a fairness
+objective. Require parity within those declared measurement bounds; a material
+regression blocks replacement. The old 5% C1 gate is historical and is not
+permission to accept a 5% slowdown in either model's owned replacement.
+If a latency target is missed because one nonpreemptible chunk is too long,
+report it and evaluate smaller chunks with their real throughput/cache costs.
+Keep the previous path when the evidence fails the selected gate.
+
+Thread count is reported by role: direct caller or core device owner, HTTP loop,
+optional preparation workers, optional completion waiter, SSD worker and runtime
+threads. More threads are neither a requirement of reactive scheduling nor proof
+of a speedup. Reducing host stalls may improve C1 only when they are on the
+critical path; on shared-memory GPUs, extra overlap can also increase bandwidth
+contention. Nothing in this plan promises constant fresh prefill through 1M.
+
+Completion of this plan requires **the owned shared C17 model executor and
+removal of the Gufo engine from the canonical product path**, explicit device
+outcomes, resource-safe retirement, measured fairness and original-weight
+qualification on each admitted model/platform path. Optional overlap is accepted
+per measurement. Report controller ownership, reactive lifecycle and numerical
+performance as separate gates; all must pass, and none substitutes for another.
+CUDA/DGX and GLM implementations remain on their owners' branches; this root
+plan defines reusable contracts without taking their tasks.
+
 ## Three different questions
 
 The owned sparse-prefill recipe now has a separate 8,192-word WMMA workspace

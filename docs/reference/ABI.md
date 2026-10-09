@@ -1,5 +1,88 @@
 # Experimental transitional execution ABI 3
 
+## Throughput ABI 1
+
+`lie/throughput.h` is an additive C17 observation contract. Initialize
+`lie_throughput_info` before `lie_core_throughput_snapshot`; invalid tags, sizes
+or pointers refuse without changing output. The borrowed core must remain alive
+through the call. Its existing gate serializes completed updates and snapshot
+copying; a snapshot never waits for or includes an in-flight executor result.
+No existing core/job, executor or checkpoint layout changes.
+
+`lie_throughput_rate` is the shared API/stdout arithmetic: `chunk=false` selects
+the core-lifetime weighted mean, `true` selects the current service interval.
+Unavailable rates return false and leave the output double unchanged. The
+ledger reads no additional inference clock, allocates no per-token storage and
+creates no thread. Counters saturate; validity identifies overflow, invalid
+clocks or unknown work from failed calls. A failed/unknown interval permanently
+invalidates that phase's rates for this core instance. Raw counts remain visible.
+See [measurement semantics](METRICS.md#shared-core-throughput).
+
+## Qwen text rendering ABI 1
+
+`lie/qwen_chat.h` is an additive, transport-independent C17 model component.
+Initialize `lie_qwen_chat_options` with its initializer; the tagged layout and
+configured context (1 through 1,048,576 tokens) must be valid. The renderer
+borrows immutable normalized messages/tools and applies the existing C17
+tool-result correlation. It preserves the current thinking-off Qwen format,
+Unicode stripping, strict-function JSON guidance and generation prefix.
+It is a native family renderer, not a general Jinja interpreter or tokenizer.
+
+`lie_qwen_chat_render` measures before writing. `LIE_BUFFER_SMALL` reports the
+required byte count without changing the output; other refusals preserve both
+output and required count. Success writes exact bytes and a trailing NUL,
+excluded from the count. Borrowed inputs must remain immutable for both passes,
+and output storage must not alias inputs or the required/error destinations.
+Message, tool, call and argument counts use the existing bounded chat contract;
+aggregate input is limited to 32 MiB. The existing conservative estimated-prompt
+bound is retained: the larger of 1 MiB and 128 bytes per configured context token.
+Strict-definition validation uses the shared C17 JSON value parser.
+
+The adapter selects this text path with default-ON `LIE_C17_CHAT_TEMPLATE`; OFF
+retains the original control. GGUF recognition, tokenization, image rendering,
+model/session state and numerical execution remain provider responsibilities.
+The CPU pristine-reference check qualifies bytes/refusals only. Existing
+executor, request, core-info and persisted cache layouts do not change.
+
+## Scheduling and trace ABI 1
+
+The additive `lie/scheduler.h` contract leaves existing executor, request and
+core/job-info layouts unchanged. Initialize `lie_schedule_info` and
+`lie_schedule_event` before snapshots or reads; invalid tags refuse without
+changing the output. Calls borrow the core, whose lifetime must cover the call.
+The existing core gate serializes configuration, snapshots and trace reads.
+
+`lie_core_set_schedule_mode` selects `LIE_SCHEDULE_FAIR` (default) or the
+historical `LIE_SCHEDULE_SWEEP`. A change applies at the next owner turn and
+does not preempt an in-flight operation. LOADING/READY accept changes; stopping
+and failed instances refuse. Revision starts at one, increments for changes,
+and is stable for idempotent setters; exhaustion refuses. No new thread,
+allocation, numerical call or peer-collection delay enters the setter.
+
+FAIR checks decode, admits the oldest queued request when capacity permits,
+and rotates active preparation/prefill jobs. It permits one progressing owner
+action before reconsidering decode. A full cache restore reports readiness
+progress even without a prefill call, so the owner does not await an unrelated
+wakeup. An action
+can still include synchronous preparation or cache work; this first slice
+bounds prefill to one chunk per turn, not the cost of every owner operation.
+SWEEP retains the previous live-slot scan followed by decode. Both use the
+existing ready-row AR/MTP dispatcher and completed-return executor ABI.
+
+`lie_core_trace_enable` enables the preallocated 128-record ring, disabled by
+default. Enabling/disabling neither clears pending records nor changes model
+state. `lie_core_trace_next` returns one for a copied record, zero for empty,
+or minus one for invalid arguments/tags. Reads allocate nothing and never lend
+internal storage. Records bind stable per-admission job IDs, completed-return
+prefill/decode calls, batch membership, output stalls, cache calls and retirement.
+On numerical failure, reported frontiers remain last confirmed; zero confirmed
+tokens does not prove that no device work occurred. Failed reporting preparation
+before decode creates no numerical-call record. Saturating counters and explicit
+overflow prevent a partial trace from masquerading as complete evidence.
+
+This is a shared C17 policy/observation interface. It does not add asynchronous
+GPU submission, owned model execution or an HTTP management endpoint.
+
 Activation-observer ABI 1 (`lie/activation_observer.h`) adds owner-only model
 geometry and `lie_sequence_prefill_observed`. The observer configuration is
 copied for one ordinary cumulative-prefix prefill call. It borrows completed

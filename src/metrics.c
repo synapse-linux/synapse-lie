@@ -29,6 +29,7 @@ typedef struct {
     size_t family;
     tag tags[LIE_MAX_TAGS];
     double value, count, total, buckets[LIE_MAX_BUCKETS];
+    bool available;
     uint64_t epochs[WINDOWS];
     double maxima[WINDOWS];
 } series;
@@ -132,7 +133,7 @@ static bool conflict(const family *a, const family *b) {
 }
 lie_metric_status lie_metrics_register(lie_metrics *r, const lie_metric_spec *s,
                                       const lie_tag *tags, size_t n, lie_meter *out) {
-    family f = {0}; series v = {0};
+    family f = {0}; series v = {.available=true};
     if (!r || !s || !out || !identifier(s->name, true) ||
         s->type < LIE_COUNTER || s->type > LIE_TIMER ||
         !copy(f.name, sizeof(f.name), s->name) ||
@@ -186,7 +187,7 @@ static lie_metric_status update(lie_metrics *r, lie_meter h, double x, lie_metri
     if (h > r->state.ns) goto done;
     series *s = &r->state.values[h - 1]; const family *f = &r->state.families[s->family];
     if (f->type != type) goto done;
-    if (type == LIE_GAUGE) s->value = x;
+    if (type == LIE_GAUGE) { s->value = x; s->available=true; }
     else if (type == LIE_COUNTER) {
         if (!isfinite(s->value + x) || s->value + x > MAX_EXACT) goto done;
         s->value += x;
@@ -206,6 +207,16 @@ done:
 }
 lie_metric_status lie_counter_add(lie_metrics *r, lie_meter h, double x) { return update(r, h, x, LIE_COUNTER); }
 lie_metric_status lie_gauge_set(lie_metrics *r, lie_meter h, double x) { return update(r, h, x, LIE_GAUGE); }
+lie_metric_status lie_gauge_unset(lie_metrics *r,lie_meter h) {
+    if(!r||!h)return LIE_METRIC_INVALID;
+    lie_metric_status rc=LIE_METRIC_INVALID;
+    pthread_mutex_lock(&r->mutex);
+    if(h<=r->state.ns){
+        series *s=&r->state.values[h-1];
+        if(r->state.families[s->family].type==LIE_GAUGE){s->available=false;rc=LIE_METRIC_OK;}
+    }
+    pthread_mutex_unlock(&r->mutex);return rc;
+}
 lie_metric_status lie_timer_record(lie_metrics *r, lie_meter h, double x) { return update(r, h, x, LIE_TIMER); }
 static view *snapshot(lie_metrics *r) {
     if (!r) return NULL;
@@ -258,11 +269,13 @@ lie_metric_status lie_metrics_detail(lie_metrics *r, const char *name, const lie
     }
     bool selected[LIE_MAX_SERIES] = {0}; size_t matched = 0;
     double count = 0, total = 0, mx = 0, value = 0;
+    bool known=true;
     for (size_t i = 0; i < v->ns; ++i) {
         series *s = &v->values[i];
         if (s->family != fi || !filtered(s, f->tags, ft, n)) continue;
         selected[i] = true; ++matched;
         count += s->count; total += s->total; value += s->value;
+        known&=s->available;
         double m = maximum(v, s); if (m > mx) mx = m;
     }
     if (!matched) { free(v); return LIE_METRIC_NOT_FOUND; }
@@ -272,7 +285,11 @@ lie_metric_status lie_metrics_detail(lie_metrics *r, const char *name, const lie
     json_object_object_add(j, "description", json_object_new_string(f->description));
     json_object_object_add(j, "baseUnit", *f->unit ? json_object_new_string(f->unit) : NULL);
     if (f->type == LIE_TIMER) { measurement(a, "COUNT", count); measurement(a, "TOTAL_TIME", total); measurement(a, "MAX", mx); }
-    else measurement(a, f->type == LIE_GAUGE ? "VALUE" : "COUNT", value);
+    else if(f->type==LIE_GAUGE&&!known){
+        json_object *m=json_object_new_object();
+        json_object_object_add(m,"statistic",json_object_new_string("VALUE"));
+        json_object_object_add(m,"value",NULL);json_object_array_add(a,m);
+    }else measurement(a, f->type == LIE_GAUGE ? "VALUE" : "COUNT", value);
     json_object_object_add(j, "measurements", a);
     for (size_t k = 0; k < f->tags; ++k) {
         bool fixed = false;
@@ -323,7 +340,9 @@ char *lie_metrics_prometheus(lie_metrics *r) {
                 f->type == LIE_COUNTER ? "counter" : f->type == LIE_GAUGE ? "gauge" : f->buckets ? "histogram" : "summary");
         for (size_t i = 0; i < v->ns; ++i) {
             const series *s = &v->values[i]; if (s->family != fi) continue;
-            if (f->type != LIE_TIMER) sample(out, f, s, suffix, NULL, s->value);
+            if(f->type==LIE_GAUGE&&!s->available){
+                fprintf(out,"%s",f->prom);labels(out,f,s,NULL);fputs(" NaN\n",out);
+            }else if (f->type != LIE_TIMER) sample(out, f, s, suffix, NULL, s->value);
             else {
                 for (size_t k = 0; k < f->buckets; ++k) {
                     char bound[32]; snprintf(bound, sizeof(bound), "%.17g", f->bounds[k]);

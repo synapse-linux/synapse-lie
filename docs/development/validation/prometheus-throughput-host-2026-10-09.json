@@ -1,0 +1,863 @@
+{
+  "schema": "synapse-lie.prometheus-throughput-host.v1",
+  "license": "MIT",
+  "observed_at_utc": "2026-10-09T00:53:18.957975+00:00",
+  "scope": "HOST_ENDPOINT_PARSER_AND_READ_ONLY_FROZEN_RUNTIME_OBSERVATION_NOT_GPU_QUALIFICATION",
+  "branch": "feature/reactive-core-inference",
+  "implementation_parent": "7608aa5579da7043134c43469e2074c7ee4b5ffe",
+  "source_files_sha256": {
+    "CMakeLists.txt": "3d4f69b109f9b43f46ba8e35ba37d1b391674f1fc8140ae56e0accccb71377b5",
+    "include/lie/prometheus.h": "7ee32035b623bd0ef6b464ffa05accc4f53cc180dac24b10e372b438061e81e5",
+    "src/prometheus.c": "ff2f1486ac443da56527270db55937e0544a78e8f527b6f7316431eba3782bdd",
+    "src/monitor.c": "2b92655abe1eb911e57063cd5618297205c7b954f29ca6ec8520656c5bdd7ea0",
+    "tests/test_prometheus.c": "a3f7012903e3bbf00f5c502f076e392c13a43ef71368501aefda22380ebf3cee",
+    "tests/test_prefill_http.c": "1809e884f2edec79d147ba474a8e77757023c9ed449f96e4a065bf9bbb91eb62",
+    "src/server.c": "05f6ce41896dea51c07e4d11236a4fff5aad9d823acf172bff9e3e91e44ed062",
+    "src/metrics.c": "3c527a3d06b36964fc0239c9fd9b4bab6371e96b4bc20ad774e3fce57a1c25c6",
+    "src/worker.c": "6e1133175b7f10b57724bf241523071a7271b39fab8c8ba5b4dd5007bcff9555",
+    "src/throughput.c": "67bc8deb6106e1e981402c219a6a12e9b7cba0a35e40fe574d07ecd1a35a9c43",
+    "include/lie/throughput.h": "501fd492c3b705d183fc2a8ce8b5a14d4412a729b163737b8472e6d9a58762b1"
+  },
+  "checks": {
+    "normal-test-r2": {
+      "tests_passed": 3,
+      "names": [
+        "metrics",
+        "monitor-parser",
+        "prefill-http-runtime"
+      ],
+      "suppressions": false
+    },
+    "asan-test-r2": {
+      "tests_passed": 3,
+      "names": [
+        "metrics",
+        "monitor-parser",
+        "prefill-http-runtime"
+      ],
+      "suppressions": false
+    },
+    "live-bundle-check-normal-r2": {
+      "actual_exit_code": 0,
+      "native_monitor_contract_ok": true
+    },
+    "live-bundle-check-asan-r2": {
+      "actual_exit_code": 0,
+      "native_monitor_contract_ok": true
+    }
+  },
+  "commands": [
+    {
+      "phase": "asan-build-r1",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-asan",
+        "--parallel",
+        "2",
+        "--target",
+        "test-metrics",
+        "test-prometheus",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "synapse-lie-monitor"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1105174589902163,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.75
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ]
+    },
+    {
+      "phase": "asan-build-r2",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-asan",
+        "--parallel",
+        "2",
+        "--target",
+        "test-prometheus",
+        "test-prefill-http",
+        "synapse-lie-monitor"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.0662109246477485,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.875
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ]
+    },
+    {
+      "phase": "asan-config-r1",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/reactive-asan"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.065631047822535,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.5
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ]
+    },
+    {
+      "phase": "asan-test-r1",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-asan",
+        "--output-on-failure",
+        "-R",
+        "^(metrics|monitor-parser|prefill-http-runtime)$"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.0601620869711041,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 50.75
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ],
+      "runtime_options": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "LSAN_OPTIONS": ""
+      }
+    },
+    {
+      "phase": "asan-test-r2",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-asan",
+        "--output-on-failure",
+        "-R",
+        "^(metrics|monitor-parser|prefill-http-runtime)$"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.0748961018398404,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 50.125
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ],
+      "runtime_options": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "LSAN_OPTIONS": ""
+      }
+    },
+    {
+      "phase": "live-bundle-check-asan",
+      "argv": [
+        "build/reactive-asan/synapse-lie-monitor",
+        "check",
+        "--file",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/terminal-bench-lite/evidence/halo-develop-core19-20261008-r2/prometheus-bundle-readonly-20261009-r1.json",
+        "--require-ready"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1676985677331686,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 52.0
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ],
+      "runtime_options": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "LSAN_OPTIONS": ""
+      }
+    },
+    {
+      "phase": "live-bundle-check-asan-r2",
+      "argv": [
+        "build/reactive-asan/synapse-lie-monitor",
+        "check",
+        "--file",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/terminal-bench-lite/evidence/halo-develop-core19-20261008-r2/prometheus-bundle-readonly-20261009-r1.json",
+        "--require-ready"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.0827656732872128,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 48.75
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ],
+      "runtime_options": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "LSAN_OPTIONS": ""
+      }
+    },
+    {
+      "phase": "live-bundle-check-normal",
+      "argv": [
+        "build/reactive-host/synapse-lie-monitor",
+        "check",
+        "--file",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/terminal-bench-lite/evidence/halo-develop-core19-20261008-r2/prometheus-bundle-readonly-20261009-r1.json",
+        "--require-ready"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.0862946109846234,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.0
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ]
+    },
+    {
+      "phase": "live-bundle-check-normal-r2",
+      "argv": [
+        "build/reactive-host/synapse-lie-monitor",
+        "check",
+        "--file",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/terminal-bench-lite/evidence/halo-develop-core19-20261008-r2/prometheus-bundle-readonly-20261009-r1.json",
+        "--require-ready"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1277319770306349,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.375
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ]
+    },
+    {
+      "phase": "normal-build-r1",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-host",
+        "--parallel",
+        "2",
+        "--target",
+        "test-metrics",
+        "test-prometheus",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "synapse-lie-monitor"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.112621451728046,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.75
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ]
+    },
+    {
+      "phase": "normal-build-r2",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-host",
+        "--parallel",
+        "2",
+        "--target",
+        "test-prometheus",
+        "test-prefill-http",
+        "synapse-lie-monitor"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.0693010790273547,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.875
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ]
+    },
+    {
+      "phase": "normal-config-r1",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/reactive-host"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.0598550727590919,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.5
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ]
+    },
+    {
+      "phase": "normal-test-r1",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-host",
+        "--output-on-failure",
+        "-R",
+        "^(metrics|monitor-parser|prefill-http-runtime)$"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.0565482024103403,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 50.75
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ]
+    },
+    {
+      "phase": "normal-test-r2",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-host",
+        "--output-on-failure",
+        "-R",
+        "^(metrics|monitor-parser|prefill-http-runtime)$"
+      ],
+      "actual_exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.117621349170804,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 50.125
+      },
+      "sensors": [
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp1_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon6/temp2_input",
+          "limit_c": 85,
+          "policy": "operating-ceiling"
+        },
+        {
+          "name": "amdgpu",
+          "path": "/sys/class/hwmon/hwmon7/temp1_input",
+          "limit_c": null,
+          "policy": "observe-only"
+        },
+        {
+          "name": "k10temp",
+          "path": "/sys/class/hwmon/hwmon8/temp1_input",
+          "limit_c": 98.0,
+          "policy": "operating-ceiling"
+        }
+      ]
+    }
+  ],
+  "private_artifacts_sha256": {
+    "evidence/reactive-prometheus/asan-build-r1/plan.json": "26e14cc7f55b313702eab26aac30eb6a74d9bcdbbfd35c0131ef563a19571d8a",
+    "evidence/reactive-prometheus/asan-build-r1/temperatures.jsonl": "f376b46fc69136b85bdcf5a826d53b8c48ff0b2fa762447200ce9f2497cb1e7d",
+    "evidence/reactive-prometheus/asan-build-r1/command.log": "43bb04a9444ca67d2dc6d0b36e743e144e8064294625eb043e08abe5a474c345",
+    "evidence/reactive-prometheus/asan-build-r1/result.json": "b728aa1b6ee1fb7f6d5190ea0d99abcb80786e1ddf25d80236c28965efa20001",
+    "evidence/reactive-prometheus/asan-build-r2/plan.json": "2e8db804d97edaa7f71c9ef02218c10f42ae5125f0f453822323f43344044387",
+    "evidence/reactive-prometheus/asan-build-r2/temperatures.jsonl": "845622ddd366e63fd610b042bd28248c6e3c10234a5d640008bb749e84352a4d",
+    "evidence/reactive-prometheus/asan-build-r2/command.log": "813a0923db32c0d3dc9127e01723b202e1b390a062eb10b189170b1c6cfc650a",
+    "evidence/reactive-prometheus/asan-build-r2/result.json": "51a3e64aa44a598a69c4c3c42f40d50e735fe89c23593a171f532ab3daa2c230",
+    "evidence/reactive-prometheus/asan-config-r1/plan.json": "cc5907d1d6a0cf36b318c2d07afcf33cfc2f09eaa5dde8fc062d3cfbb57e3a0d",
+    "evidence/reactive-prometheus/asan-config-r1/temperatures.jsonl": "c8983c160e50dcfcd7e8e490664257626f0d6343cd4ce70a39489975888d982d",
+    "evidence/reactive-prometheus/asan-config-r1/command.log": "52cb67f2d871e4721d2c582752960ee5a8af9100814c2b8f56212c9d9e6c3b66",
+    "evidence/reactive-prometheus/asan-config-r1/result.json": "218849ad2e126385b7067b47672d12bd41838782d0641653fbc9ca561047c45e",
+    "evidence/reactive-prometheus/asan-test-r1/plan.json": "6a48ef8a3a217898cbbdf97c40bc7af597bb308cf9d32c61a706ea7c5f7c61e2",
+    "evidence/reactive-prometheus/asan-test-r1/temperatures.jsonl": "c96175cf415b36a6f55f0ead6850967f41183e75c5ca2b773c6753eebd1e413b",
+    "evidence/reactive-prometheus/asan-test-r1/command.log": "1b58512036cd4c18011b760113f735e143fb3fa6b1ee7f7ea9e1de60573245c0",
+    "evidence/reactive-prometheus/asan-test-r1/result.json": "1696038f4ae119cf71314242c1dea9f076efea032f841e50055633e53f4fb944",
+    "evidence/reactive-prometheus/asan-test-r2/plan.json": "eaf4ab34e9ef558df043219bab6568cedeff0558e1aa56cc07e192feb2622ab7",
+    "evidence/reactive-prometheus/asan-test-r2/temperatures.jsonl": "2643ca936705d5a7cc91c0034bfaf0f58c098d3e2a8ac317ca2350bcd01bda18",
+    "evidence/reactive-prometheus/asan-test-r2/command.log": "1b58512036cd4c18011b760113f735e143fb3fa6b1ee7f7ea9e1de60573245c0",
+    "evidence/reactive-prometheus/asan-test-r2/result.json": "b245e3e4f2536a093d94e0fc5beccb84050c2d817a8a8e255768bff9c8bb2997",
+    "evidence/reactive-prometheus/live-bundle-check-asan/plan.json": "1ef05323c5d0709e67664869b996916fbe8a04db2fa7e9ce5e41abb58ec4c672",
+    "evidence/reactive-prometheus/live-bundle-check-asan/temperatures.jsonl": "6c7934d7c2c265fe5181ff517e1a987ad8fa4486c9e15305dd30baf0273fe01d",
+    "evidence/reactive-prometheus/live-bundle-check-asan/command.log": "e7dab1486f5190d203c10a601e04a6db227dbcbffe972a12ede7fb07445d22a6",
+    "evidence/reactive-prometheus/live-bundle-check-asan/result.json": "9cc36febf40c6e9569dd67846764eae33c5417af24c4868e82058137672e5617",
+    "evidence/reactive-prometheus/live-bundle-check-asan-r2/plan.json": "e8b30ee3e369beaab457e223fe6223c98b9e49d92bb42e2bd1086352b8832fbc",
+    "evidence/reactive-prometheus/live-bundle-check-asan-r2/temperatures.jsonl": "86e11d64cce135e3a65ee606a48eaf4f748f30a95264106d61570884de6090a2",
+    "evidence/reactive-prometheus/live-bundle-check-asan-r2/command.log": "e7dab1486f5190d203c10a601e04a6db227dbcbffe972a12ede7fb07445d22a6",
+    "evidence/reactive-prometheus/live-bundle-check-asan-r2/result.json": "19b8f719149e1016ff78699df33ec109a303d56c6aeac51a4fd4e97decbb6620",
+    "evidence/reactive-prometheus/live-bundle-check-normal/plan.json": "a6ca8b42e8685ae7b786abc12323822902fcc6ec9261444ff346e8c37ecb22fd",
+    "evidence/reactive-prometheus/live-bundle-check-normal/temperatures.jsonl": "88a16352619003c5c694e258e389b30e7937389080d6203d4034a86ba7b0b166",
+    "evidence/reactive-prometheus/live-bundle-check-normal/command.log": "e7dab1486f5190d203c10a601e04a6db227dbcbffe972a12ede7fb07445d22a6",
+    "evidence/reactive-prometheus/live-bundle-check-normal/result.json": "5812c8391cde5923cfd442653bd555610c3392d23f3adbf808fa52879f072ee0",
+    "evidence/reactive-prometheus/live-bundle-check-normal-r2/plan.json": "a6ca8b42e8685ae7b786abc12323822902fcc6ec9261444ff346e8c37ecb22fd",
+    "evidence/reactive-prometheus/live-bundle-check-normal-r2/temperatures.jsonl": "6f4b2a445d7fff5d684f17ba6694847604a09235f884b9c00e717614ae95078e",
+    "evidence/reactive-prometheus/live-bundle-check-normal-r2/command.log": "e7dab1486f5190d203c10a601e04a6db227dbcbffe972a12ede7fb07445d22a6",
+    "evidence/reactive-prometheus/live-bundle-check-normal-r2/result.json": "ef1ab84ec820116386e5b11dfc82f36e68dc9b598cd432246a6ac88f9b0e12c1",
+    "evidence/reactive-prometheus/normal-build-r1/plan.json": "ff1da129956995d12822de5afea46e3ab2966ae1288bcb87a07ac5e38c9b1e97",
+    "evidence/reactive-prometheus/normal-build-r1/temperatures.jsonl": "eee5f12d863fc44388136325945cad3cb63ed8314483c3397c11b0c28c818d98",
+    "evidence/reactive-prometheus/normal-build-r1/command.log": "5fb7b69c8392fa99b0cebd58d413e8904b74c7f6800ed8e969f7589e4896f78e",
+    "evidence/reactive-prometheus/normal-build-r1/result.json": "195588779e404262332db553c596c3c2be964b473c63d29d73176fcb4c2d1a2c",
+    "evidence/reactive-prometheus/normal-build-r2/plan.json": "57191c0f340980e88ee30e385615b7cdd36bff773f9dbb3fb7b5ea5368dc65d5",
+    "evidence/reactive-prometheus/normal-build-r2/temperatures.jsonl": "812c8d13ab53b5a6c30c9807aad1eb88b6d32f14fba5e628c77c69379ce88406",
+    "evidence/reactive-prometheus/normal-build-r2/command.log": "4478b67710127a1750b283f25f89063fb0a994941f77a4e57ac36c590720fd80",
+    "evidence/reactive-prometheus/normal-build-r2/result.json": "4277e8669ec789199e2412211ef191132e5ade88e5d727a00834d9f126328e1e",
+    "evidence/reactive-prometheus/normal-config-r1/plan.json": "888330571f60f388622d79d9aa669cf4853453590a9971102277de5c92a447e7",
+    "evidence/reactive-prometheus/normal-config-r1/temperatures.jsonl": "229a79d68b2617a496a70f645d1fba51cc7dde3374aa5430898010b02ae215b0",
+    "evidence/reactive-prometheus/normal-config-r1/command.log": "922705973e45f4da47d59b52c3bd66c3969eaeb464c394efa7a9a32e117ff8d4",
+    "evidence/reactive-prometheus/normal-config-r1/result.json": "46db61353a5ed4965f2bd1e00f10659f361dd8deb54aa7a271c2a0d705c7df68",
+    "evidence/reactive-prometheus/normal-test-r1/plan.json": "b5bb306a3b5c53ffcd22992c4a0838165d171b6aa079430ddf2977a9fef5a931",
+    "evidence/reactive-prometheus/normal-test-r1/temperatures.jsonl": "44277f73190e9d81584943e1cf8c16f19e962d2338501564e2779a0906d0f763",
+    "evidence/reactive-prometheus/normal-test-r1/command.log": "b1be9a7317e78a6f239e416e82b75995fd738ec59b1e35dcde43c92a5cc4b065",
+    "evidence/reactive-prometheus/normal-test-r1/result.json": "fdae4e2238c2a5207aa1395faf4853b32d0d2d885daf0a6fb77062229ebf848a",
+    "evidence/reactive-prometheus/normal-test-r2/plan.json": "193a1876465a413afb86994b224244708596c7f12b2b809ecba4d9ed55bd6971",
+    "evidence/reactive-prometheus/normal-test-r2/temperatures.jsonl": "284f31ee536480cf41ac1e44b9957380545c9da7d8fa0abb99fa2802c9134a21",
+    "evidence/reactive-prometheus/normal-test-r2/command.log": "b1be9a7317e78a6f239e416e82b75995fd738ec59b1e35dcde43c92a5cc4b065",
+    "evidence/reactive-prometheus/normal-test-r2/result.json": "fc67f9930917e02eaa83db441ea6dad4c1a50750451842d1d0e2be8149f15231",
+    "build/reactive-host/test-metrics": "d0e7a842e8f34714b4a635378fab9add4e7d3ba0767e2822d2528174e49eb2ca",
+    "build/reactive-host/test-prometheus": "d0f14efc2503f73544244253042fbb7a9e282b1213fdcaad0e6478307d1aecf7",
+    "build/reactive-host/test-prefill-http": "d18dcb8407d00ffbba747156572facead71245d7a031ed9d3ee52bd33b10b02d",
+    "build/reactive-host/synapse-lie-monitor": "3322ace824884e0e34f3727ccb0895b8b47748761e5f6b57751a445d5a05d318",
+    "build/reactive-host/test-synthetic-server": "5649ad17ea15520a26185470e0bb4dd3455e36e446c93404ed4c840ccae40961",
+    "build/reactive-host/Testing/Temporary/LastTest.log": "66560a749ef47c48c435cda96c9893ed0d82daee5036f09863ae2198c8639273",
+    "build/reactive-asan/test-metrics": "da1d4dfbd2feb41a4a23e7dd2261bcf24979c90ad984136955365ff8e9d9c920",
+    "build/reactive-asan/test-prometheus": "66782b4c8a852650ce5033c96d413ad069078f461dae492d98f4ac27443dfc15",
+    "build/reactive-asan/test-prefill-http": "aed2d9bf768f4526cd2f0ec5a826078ed7ea3798c6c711a35f25fed584e03b22",
+    "build/reactive-asan/synapse-lie-monitor": "a3a9c2954a3bdc05dcc18dedee4eaab6e659d23c793913f9cd6721ec5cd2310a",
+    "build/reactive-asan/test-synthetic-server": "26ead568ebf44344c8eb6f97aba1a76fc8ba5b827dbf2dc7d8af9289b4a3d7bf",
+    "build/reactive-asan/Testing/Temporary/LastTest.log": "b05f0c75a811fad4292b30f3f98f2bce9b4d294a70e102407f04b5ca4cc98942",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/terminal-bench-lite/evidence/halo-develop-core19-20261008-r2/prometheus-readonly-20261009-r1-result.json": "51fed5d01e9935d5d31ac4a75a91871151c8bac787756b88e5f40b89dcb352f2",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/terminal-bench-lite/evidence/halo-develop-core19-20261008-r2/prometheus-readonly-20261009-r1.json": "9100462d0454fdfb86de413e28d97796ccba19f2c7b05bc939b7b36a508a8ab1",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/terminal-bench-lite/evidence/halo-develop-core19-20261008-r2/prometheus-bundle-readonly-20261009-r1-result.json": "b86b8c1fb42d6786c8299ce58192a2e55244f695cc8733cd09944e221a08ac9e",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/terminal-bench-lite/evidence/halo-develop-core19-20261008-r2/prometheus-bundle-readonly-20261009-r1.json": "edd500e11a5627ebde515e3522cb7b467f98987ab58edc732c27906478f8b305"
+  },
+  "coverage": [
+    "Exact HTTP API/Prometheus phase rate equality at an idle frontier",
+    "Human stdout equality at display precision remains checked",
+    "Explicit unavailable gauges in loaded-idle and no-model states",
+    "Native monitor checks all 15 families in idle, measured and no-model states",
+    "Native monitor checks the real frozen 7-family .157 bundle offline",
+    "NaN-to-finite preserves layout identity; counter/readiness/histogram finite requirements",
+    "Incorrect type, missing gauge declaration, infinities, negative rates, noncanonical/payload NaNs refused"
+  ],
+  "inspection_fixes": [
+    "Monitor JSON verifier recognizes four new phase counters",
+    "Monitor JSON and Prometheus readers accept only the explicitly unavailable throughput gauges"
+  ],
+  "remote_observation": {
+    "host": "192.168.5.157",
+    "window": "halo-develop-core19-20261008-r2",
+    "manifest_sha256": "fec2bf27f80753ae732a347ccf61e7c40b5f9109dbe016635235a118012355a2",
+    "server_pid": 19701,
+    "server_start_ticks": 5547949,
+    "observed_at_utc": "2026-10-09T00:49:03.562855+00:00",
+    "metric_families": 7,
+    "prometheus_http_status": 200,
+    "native_monitor_contract_ok": true,
+    "new_throughput_gauges_present": false,
+    "read_only": true,
+    "live_runtime_changed": false
+  },
+  "thermal": {
+    "peak_c": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+      "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+      "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+      "/sys/class/hwmon/hwmon8/temp1_input": 57.75
+    },
+    "cpu_ceiling_c": 98,
+    "ssd_ceiling_c": 85,
+    "gpu_policy": "observe-only; execution masked",
+    "guard_trips": 0
+  },
+  "boundaries": {
+    "gpu_runs": 0,
+    "inference_requests_on_remote": 0,
+    "remote_builds": 0,
+    "model_payload_hashes": 0,
+    "extra_inference_workers": 0,
+    "performance_qualified": false,
+    "deployment": false,
+    "merged": false,
+    "published": false
+  }
+}

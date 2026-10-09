@@ -1,0 +1,348 @@
+{
+  "schema": "synapse-lie.host-validation.v1",
+  "state": "HOST_PASS_NOT_INFERENCE_QUALIFIED",
+  "date_utc": "2026-10-09",
+  "integration_revision": "21f72557",
+  "final_source_revision": "0bd90586b21a1d8c2c6f4c8e159e095e6132a77a",
+  "source_binding": "Eight integration contracts pass at 21f72557. After a conditional reference CLI warning and its test change, the final corpus contract passes again in both host and strict sanitizer builds. No src/include/adapter change from d22265e9.",
+  "scope": [
+    "Reviewed default corpus benchmark combined with existing C17 reactive inference, throughput and API/Prometheus controls",
+    "Default/explicit corpus, C1/C2/C4 ready rows, geometry, producer policy refusal, legacy v1 and reference CLI",
+    "Native benchmark, inference-reactive-contract, reactive-flow, core-throughput-contract, metrics, monitor-parser and prefill-http-runtime",
+    "Only synthetic CPU fixtures and private loopback children; no original-weight GPU numerical or performance evidence"
+  ],
+  "ctest": {
+    "debug": {
+      "passed": 8,
+      "total": 8
+    },
+    "asan_ubsan_lsan": {
+      "passed": 8,
+      "total": 8,
+      "leak_detection": true,
+      "suppressions": false
+    },
+    "final_corpus_after_cli_followup": {
+      "debug": "1/1",
+      "asan_ubsan_lsan": "1/1"
+    }
+  },
+  "source_files_sha256": {
+    "CMakeLists.txt": "cc382f6e972da595ac9c19fbdd3e5bede189e5d0f389e72adb6e295ac59c1cd6",
+    "tools/lie-bench.c": "b7e06b79414468ba26721a9fcf49eed8a25d8419a37b1a7d5bf188b97677e865",
+    "tools/walk-bench.inc": "2ecfa3eec22ba3bab02b01f46daeb634877fa6d5a1d2371b10bb53af028b027c",
+    "tools/native/report.c": "41d8754980d459cbcbec03ddd06166896004da64513349851720ff69832ef589",
+    "tools/native/report_walk.inc": "2bab3f545abbe837441739fa794e057469c036bd752e6b015b27758aa2c22d39",
+    "tests/test_walk_bench.c": "6e8bb83c73dcd3bbe40159029465da186c90c9a9dfb035155aa25ac289c1f562",
+    "tests/bench_executor.c": "1ca78cf69c9bfc27df1693388213cfd9386f8c05629f9cf6d782706b51ceac30",
+    "src/inference.c": "b7ca89f39e5e2f489cdf6bef9c139bc0f902d4fc6d41e7519ee7041e4537175a",
+    "src/worker.c": "6e1133175b7f10b57724bf241523071a7271b39fab8c8ba5b4dd5007bcff9555",
+    "src/throughput.c": "67bc8deb6106e1e981402c219a6a12e9b7cba0a35e40fe574d07ecd1a35a9c43",
+    "src/metrics.c": "3c527a3d06b36964fc0239c9fd9b4bab6371e96b4bc20ad774e3fce57a1c25c6",
+    "src/prometheus.c": "ff2f1486ac443da56527270db55937e0544a78e8f527b6f7316431eba3782bdd",
+    "include/lie/throughput.h": "501fd492c3b705d183fc2a8ce8b5a14d4412a729b163737b8472e6d9a58762b1"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/reactive-host"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 50.125
+      },
+      "elapsed_s": 1.0615528235211968,
+      "label": "host-configure"
+    },
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/reactive-asan"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 50.125
+      },
+      "elapsed_s": 1.0653996793553233,
+      "label": "asan-configure"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-host",
+        "--parallel",
+        "2",
+        "--target",
+        "test-synthetic-lie-bench",
+        "test-synthetic-gufo-bench-reference",
+        "test-walk-bench",
+        "synapse-lie-bench-report",
+        "test-native-bench",
+        "test-steered-lie-bench",
+        "test-ssd-http-server",
+        "test-inference",
+        "test-flow",
+        "test-throughput",
+        "test-metrics",
+        "test-prometheus",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "synapse-lie-monitor"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 71.875
+      },
+      "elapsed_s": 3.1368039716035128,
+      "label": "host-build"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-asan",
+        "--parallel",
+        "2",
+        "--target",
+        "test-synthetic-lie-bench",
+        "test-synthetic-gufo-bench-reference",
+        "test-walk-bench",
+        "synapse-lie-bench-report",
+        "test-native-bench",
+        "test-steered-lie-bench",
+        "test-ssd-http-server",
+        "test-inference",
+        "test-flow",
+        "test-throughput",
+        "test-metrics",
+        "test-prometheus",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "synapse-lie-monitor"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 71.875
+      },
+      "elapsed_s": 5.183190658688545,
+      "label": "asan-build"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-host",
+        "-R",
+        "^(corpus-walk-native-contract|native-benchmark-contract|inference-reactive-contract|reactive-flow|core-throughput-contract|metrics|monitor-parser|prefill-http-runtime)$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.125
+      },
+      "elapsed_s": 14.785144549794495,
+      "label": "host-test"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-asan",
+        "-R",
+        "^(corpus-walk-native-contract|native-benchmark-contract|inference-reactive-contract|reactive-flow|core-throughput-contract|metrics|monitor-parser|prefill-http-runtime)$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.125
+      },
+      "elapsed_s": 17.954848763532937,
+      "label": "asan-test",
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "LSAN_OPTIONS": ""
+      }
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-host",
+        "--parallel",
+        "2",
+        "--target",
+        "test-synthetic-lie-bench",
+        "test-synthetic-gufo-bench-reference",
+        "test-walk-bench"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 58.125
+      },
+      "elapsed_s": 1.066009733825922,
+      "label": "host-final-walk-build"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-asan",
+        "--parallel",
+        "2",
+        "--target",
+        "test-synthetic-lie-bench",
+        "test-synthetic-gufo-bench-reference",
+        "test-walk-bench"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 58.125
+      },
+      "elapsed_s": 1.06527348048985,
+      "label": "asan-final-walk-build"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-host",
+        "-R",
+        "^corpus-walk-native-contract$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 55.75
+      },
+      "elapsed_s": 1.1289740623906255,
+      "label": "host-final-walk-test"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-asan",
+        "-R",
+        "^corpus-walk-native-contract$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 61.5
+      },
+      "elapsed_s": 3.1851078728213906,
+      "label": "asan-final-walk-test",
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "LSAN_OPTIONS": ""
+      }
+    }
+  ],
+  "artifacts_sha256": {
+    "host-configure/command.log": "922705973e45f4da47d59b52c3bd66c3969eaeb464c394efa7a9a32e117ff8d4",
+    "host-configure/plan.json": "6bc62fb6143e45b7446d6aa9545336db9aa26a4be4f843a7960dc0835fc83952",
+    "host-configure/result.json": "3658584f5ab8b98785442a86adf1bfa2b5c5184e62d0d02cba5754d4a5e31178",
+    "host-configure/temperatures.jsonl": "45e6fcfb0d403f0de253509cac8181a79da345e4c3e3899da950392873cf691e",
+    "asan-configure/command.log": "52cb67f2d871e4721d2c582752960ee5a8af9100814c2b8f56212c9d9e6c3b66",
+    "asan-configure/plan.json": "3628854343f436080e91881a23a26f5f4955d8a939e0054cf4722c7ef94914bb",
+    "asan-configure/result.json": "68405760cd21f9a7a7effaea5cbeb1b4c283cbc4948bae1e35b6d5042cdffb8a",
+    "asan-configure/temperatures.jsonl": "65886db40e8e57b7fb9669c426a2c89928d1249f9611cfac1a546e8098d15c4f",
+    "host-build/command.log": "dd645fd2eeaada2cef5816eabc0171bf00f4f87cc6437e9157f766d234f72be6",
+    "host-build/plan.json": "372c17b17fba9a826b1e910544addc40a75d1ab2fbaee0bb8674924d61fad42b",
+    "host-build/result.json": "3c8cdcbde8fce8913465895e8e79e0e46d6f5934e6ba211d46bcb0ab38b89980",
+    "host-build/temperatures.jsonl": "1b45ab3982133681b46ab0e16977549725d9c2274eed399a65c4d4441f88271a",
+    "asan-build/command.log": "505ac69d91f2f428a9a96fb4db31d867ccdd32d4cf22a38376c57a4a2c495985",
+    "asan-build/plan.json": "03ea28b16cc2190170d5474b015d82eab73c247b8293684f2e4510c698bda5e4",
+    "asan-build/result.json": "037d294326a6af0efe2d0d1f5141d4b44666e03066989634d2f9df225f6291f2",
+    "asan-build/temperatures.jsonl": "9c112a663cec98e1e874f42fcf59ff8db2493fbb844b18a3a0a16768e85d35b7",
+    "host-test/command.log": "3fd0e59d25325b957240ffbc69dbcf4b74c61d0e5f4eca9dd9a3e93f6d919a1f",
+    "host-test/plan.json": "4b1f056316aca502dd44aefae64d5e7fe51461d72dac7f4e017bbd2c0d414266",
+    "host-test/result.json": "6b2209ea7d1422c188074bd402f36e895eadf5f2401cdc6e193a3263324ff164",
+    "host-test/temperatures.jsonl": "a1de6091c41f15bdbc3c9d097f6818b8edffc8baf282aa9d3ec7c21798a6f8e6",
+    "asan-test/command.log": "64f7d5fd3f83bffdf9a6d185181b5ceb10debcf52be4e2b930876f0e636d57f2",
+    "asan-test/plan.json": "841897f7eff7c315e13e24749e61bb604c0145e9f1453440d397c0d8d3d6e409",
+    "asan-test/result.json": "154b7f365d616e54a978f23ee0eb0ac3e7c78d7750221f17404412f8dd30f370",
+    "asan-test/temperatures.jsonl": "dcf165a9e770f9bd5a05aa23be70d52b7a989b182fa54271f618f20113d5dadb",
+    "host-final-walk-build/command.log": "c1cfe38c74ed8188a9ba0ab368fc6aad8cbd97c7d11fdf98e4474205003e8c97",
+    "host-final-walk-build/plan.json": "01b2b2b6019485960d1af2484a2613300f70d7061860b2dda8ddf3cd5897ec9d",
+    "host-final-walk-build/result.json": "998705578376bc74c3899e4fd0b97b0c9390a63eb6586725e9fc8a02e02f88f7",
+    "host-final-walk-build/temperatures.jsonl": "70e06474c8783d890fbd1df087ed2a8d66003e61d50af637bd1d98944ee8fea1",
+    "asan-final-walk-build/command.log": "b79389447062f04d74f5542324707a0eb98cdd5b7c148e681df2cbd84a391988",
+    "asan-final-walk-build/plan.json": "d591b0d8d2eefe02d33c5223af3f8ca733f29523866c386a2b765b4f3caf7b89",
+    "asan-final-walk-build/result.json": "9ae318c06d3c66f4bf56952b7240b69ba56a625a8585582f8db273d302c29e69",
+    "asan-final-walk-build/temperatures.jsonl": "0969a1b88e8471f95cf5c33c89cafcf001ed4b98158ed4285c4740a289f3ee62",
+    "host-final-walk-test/command.log": "84fddf837c0878cbeab046523b301f51c6b0f2242c9f9d5f57ff30f5444b9523",
+    "host-final-walk-test/plan.json": "aa180e0e592979436b2790c66c28ff88561ba5e5e54cf538a54b2d47e9e7fe3e",
+    "host-final-walk-test/result.json": "a7a515f5cd63deafbd4274c2160486d821ad37e3d5b4baddac84c6bda12abf49",
+    "host-final-walk-test/temperatures.jsonl": "e81329df01d7ba8a83903d192d7b618d386c24591cd314a90b6c49b53793a1a1",
+    "asan-final-walk-test/command.log": "9ffa6d64515ec2f960d4ff3e07bc90f1567d4761c072b22dfdd9517827c37346",
+    "asan-final-walk-test/plan.json": "819c57f77f50fada689883bb9ff5b6057b0641223c86f24cdaed14b70e185a51",
+    "asan-final-walk-test/result.json": "d1e66aad05a5f26a79bc406687db9d5e986f72e481bae748286569f6975c0817",
+    "asan-final-walk-test/temperatures.jsonl": "1166f486e50302bb67ae026d60eb5b6d9276840d2762397dbf90a0de36f9ea87"
+  },
+  "publication": "Local commits/merges only; develop owns corpus feature, reactive feature remains separate. No push, deployment or gh-pages change.",
+  "pending": [
+    "Direct Gufo reference v2 EOS contract",
+    "Coordinated original-weight GPU qualification and matched performance"
+  ]
+}

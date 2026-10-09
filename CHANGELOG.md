@@ -7,6 +7,28 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Shared-core prefill/decode counters, current service-chunk rates and weighted
+  lifetime means in `/actuator/llm`, metrics and Prometheus. Optional
+  `--debug-timings` prints human-readable stdout lines from the same core snapshot
+  and rate function. Cached prefixes stay outside executed prefill counts and
+  shared decode batch time is counted once. Host/sanitizer checks pass;
+  original-weight qualification of this increment remains pending.
+  The native monitor recognizes phase counters and explicitly unavailable
+  throughput gauges; HTTP tests check exact API/Prometheus rate equality.
+
+- Native C17 Qwen text prompt rendering, shared by HTTP and direct engine clients,
+  preserves tool-result correlation and strict-function guidance. The default-ON
+  `LIE_C17_CHAT_TEMPLATE` option retains the previous renderer as an OFF control.
+  Byte/refusal parity passes 919 pristine-reference CPU cases; tokenizer,
+  multimodal rendering and model execution remain transitional. Original-weight
+  token/cache/output and performance qualification of this slice remain pending.
+
+- Shared C17 FAIR/SWEEP scheduler controls and bounded opt-in traces for direct
+  engine clients. FAIR reconsiders decode between prefill chunks, preserves
+  queued admission order and resumes decode after full cache restoration.
+  The historical sweep remains a comparison control. GPU latency/throughput
+  qualification and asynchronous model execution remain pending.
+
 - `synapse-lie-bench` defaults to `corpus-walk`, with DS4-style context flags,
   independent sequences and reactive decode at `--concurrency 1..8`.
   Prefill measures only appended corpus tokens; decode requires a fixed,

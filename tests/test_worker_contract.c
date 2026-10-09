@@ -104,7 +104,11 @@ int main(void) {
     }
     /* One malformed batch peer suppresses both outputs. Terminal metadata must
      * already be visible when abort releases the in-flight flow reservation. */
-    lie_worker *w=start_width(2);fake_barrier_arm_phase(FAKE_PREFILL);
+    /* This fixture relies on the historical sweep to collect both rows before
+     * a decode. Immediate ready-row dispatch has independent scalar guards. */
+    lie_worker *w=start_width(2);
+    assert(lie_core_set_schedule_mode(w,LIE_SCHEDULE_SWEEP,NULL)==LIE_OK);
+    fake_barrier_arm_phase(FAKE_PREFILL);
     lie_job *a=submit(w,"normal",1);fake_barrier_wait();
     lie_job *b=submit(w,"BAD-POSITION",1);fake_barrier_release();
     lie_job_info ai=terminal(a,LIE_FLOW_ERROR),bi=terminal(b,LIE_FLOW_ERROR);

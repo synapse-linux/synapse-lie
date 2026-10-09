@@ -1,6 +1,100 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Prometheus endpoint and native monitor — October 9, 2026
+
+The new rates/counters now have direct HTTP/Prometheus equality checks. The
+native monitor correctly recognizes per-phase counters and optional null/NaN
+gauges before generation, while keeping required measurements finite. Focused
+normal and unsuppressed sanitizer controls pass for the registry, parser and
+live native monitor in idle, measured and no-model states. An independently
+collected read-only bundle from the frozen `.157` server also passes native
+checking normally and with sanitizers. That earlier binary exports seven metric
+families and still lacks the new PP/TG gauges. The
+[receipt](development/validation/prometheus-throughput-host-2026-10-09.json)
+binds code, actual commands and saved bundle; no deployment or GPU run occurs.
+
+## Shared core throughput and human stdout — October 9, 2026
+
+`feature/reactive-core-inference` now exposes a tagged C17 throughput snapshot,
+using the existing completed executor-call clocks. It separates restored RAM/SSD
+tokens from executed prefill and counts shared decode batch duration once.
+API, metrics/Prometheus and optional `--debug-timings` human stdout use the same
+ledger and rate helper. Current service-chunk speed and weighted core-lifetime
+mean are explicit; invalid or missing measurements remain unavailable.
+
+All ten focused fixtures pass normally and with explicit, unsuppressed
+ASan/UBSan/LeakSanitizer. Coverage includes weighted means, clock/overflow
+refusal, in-flight/credit exclusion, shared batches, RAM/SSD and MTP restores,
+unavailable gauges and exact API/stdout parity at display precision. The
+[source and command receipt](development/validation/core-throughput-host-2026-10-09.json)
+preserves two earlier build-target mistakes, the sandbox loopback restriction,
+an integer-reading mistake in the HTTP test and every actual exit. CPU peaks
+at 71.875 C; no guard trips. These are NOT-INFERENCE checks. Original-weight
+overhead and numerical qualification remain open; the live `.157` Core-19
+campaign continues with its unchanged frozen runtime. No Gufo/DS4 model source,
+numerical kernel or extra inference worker is introduced by this increment.
+
+## Native C17 Qwen text renderer — October 9, 2026
+
+The separate `feature/reactive-core-inference` branch starts the model-family
+ownership work with `lie/qwen_chat.h` and `src/models/qwen_chat.c`. HTTP and direct
+engine clients use the same native text path by default; OFF retains the previous
+adapter control. The formatter preserves current thinking-off prompts, Unicode
+stripping, strict-function guidance, reversed tool-result correlation and bounded
+refusals. GGUF template recognition, tokenizer, image rendering, model/session
+ownership and forward execution remain in the transitional provider.
+
+Both focused CPU tests pass normally and with explicit leak detection and
+halt-on-error ASan/UBSan/LeakSanitizer, without suppressions. The pristine
+reference comparison passes all 919 byte/refusal cases. ON and OFF adapter
+bindings also compile as CPU-only objects. The
+[source and command receipt](development/validation/c17-qwen-chat-host-2026-10-09.json)
+records actual exits and thermal telemetry. These are NOT-INFERENCE checks;
+original-weight token/cache/continuation and performance qualification remain
+pending. The active `.157` Core-19 campaign keeps its unchanged frozen runtime.
+
+## C17 scheduler implementation — October 9, 2026
+
+The separate `feature/reactive-core-inference` branch begins R0/R1 with a shared
+FAIR/SWEEP policy and a bounded, disabled-by-default 128-record trace ring.
+FAIR preserves queued admission order, rotates active work and reconsiders
+decode between prefill chunks, including after full RAM-cache restoration.
+The previous sweep remains an explicit comparison control. No extra scheduler
+thread, numerical kernel, state/cache format or existing public layout changes.
+
+Twenty focused CPU fixtures pass normally and with unsuppressed
+ASan/UBSan/LeakSanitizer. Five repetitions of mixed-arrival, prefix-cache and
+timing checks also pass. The [source and command receipt](development/validation/reactive-scheduler-host-2026-10-09.json)
+retains the earlier lifetime-helper failure, historical sweep assumptions,
+cache-ready sleep and queued-order failures, plus the sandbox's LeakSanitizer
+restriction and all actual exits. These are NOT-INFERENCE checks; GPU numerical,
+latency/throughput and complete R0/R1 resource/preparation gates remain open.
+The full owned model controller, true asynchronous numerical completions and
+whole-engine Gufo retirement remain subsequent implementation work. The active
+Core-19 window uses its unchanged separately frozen runtime.
+
+## Reactive completion source audit — October 9, 2026
+
+The separate `feature/reactive-completion-plan` branch audits the integrated
+`9e793a64` sources and five verified pristine Gufo files. The
+[completion plan](INFERENCE-REACTIVE.md#completion-plan--source-audit-of-develop-october-9-2026)
+records the implemented credit/loan and native ready-batch path, the fixed
+prefill-before-decode sweep, blocking executor ABI, shared numerical scratch
+and already asynchronous SSD file worker. It proposes ordered changes and
+correctness/latency/resource gates, starting with observability and scheduler
+fairness, then owned C17 model control before complete async execution. The
+owner's clarified destination is one LIE executor for both model origins;
+removing the whole Gufo engine from the product path is a completion gate.
+Each model's matched performance must be preserved independently. Gains are
+measured outcomes, not inferred from the move to C17.
+No product source, ABI, kernel, model or active runtime changes.
+
+This is documentation/source analysis while the separately frozen `.157`
+Core-19 campaign runs; it launches no additional GPU or remote build. The
+historical statements below retain their original windows and qualification
+scope. A planning receipt does not qualify future asynchronous execution.
+
 The current r70 `.161` recall ladder passes both cold turns through near-1M
 physical inputs with YaRN4 and seed 77. Original 100-pair FFN learning also
 passes complete capture, independent bank reconstruction and strong closure.
@@ -7686,3 +7780,16 @@ Follow-up `7262b380` also removes the reference v1 runtime warning that suggeste
 the unimplemented v2 default. Its corpus contract passes both host and strict
 ASan/UBSan/LeakSanitizer runs. The receipt appends the follow-up's source hashes,
 commands and exits while retaining the original source/archive bindings.
+
+## 2026-10-09: corpus benchmark combined with the reactive feature
+
+Local `develop` integrates the reviewed corpus feature through `ee11c97c`.
+`feature/reactive-core-inference` incorporates that base through `0bd90586`;
+its engine changes remain separate from `develop`. Eight combined contracts
+pass in both Debug and unsuppressed ASan/UBSan/LeakSanitizer builds. After the
+final reference-warning correction, the corpus contract passes again in both.
+The [integration receipt](development/validation/corpus-reactive-host-2026-10-09.json)
+records the exact revisions, source hashes, commands and exits. Core/adapter
+sources are unchanged from `d22265e9`; CPU peak is 71.875 C with no guard trip.
+These checks use synthetic fixtures and private loopback children only. No
+GPU window, runtime replacement, push or gh-pages publication is performed.

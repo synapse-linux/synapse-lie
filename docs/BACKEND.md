@@ -13,6 +13,25 @@ learning from real workloads; do not let the prototype define the final limits.
 
 ## Current roadmap — 2026-10-08 UTC
 
+The October 9 [reactive completion plan](INFERENCE-REACTIVE.md#completion-plan--source-audit-of-develop-october-9-2026)
+turns the internal-forward investigation into ordered slices: completion
+observability, prefill/decode fairness, owned C17 model/session execution,
+an additive asynchronous device contract, preparation/cache pipelines and
+model-region dependencies. One shared LIE executor must serve the Gufo-origin
+and Antirez-origin model paths; retiring the whole Gufo engine dependency is a
+completion gate, rather than retaining it behind a permanent reactive wrapper.
+Each model/platform path must preserve its current qualified performance;
+one model's improvement cannot compensate for another model's regression.
+It audits `develop` at `9e793a64`. The separate `feature/reactive-core-inference`
+branch now begins R0/R1 with shared C17 FAIR/SWEEP scheduling and bounded
+completed-return traces. CPU fixture and hardware acceptance are separate;
+the first model-family ownership slice extracts Qwen text rendering into C17,
+with 919 byte/refusal cases against the pristine renderer. Tokenization,
+multimodal rendering, model/session and forward control, true async numerical
+execution and whole-engine Gufo retirement remain open.
+Existing Core-19 execution continues on
+its separately frozen runtime. No new forward or reactive speedup is claimed.
+
 The frozen `90a88455`/r68 runtime passes the complete unchanged AR and MTP
 workloads: 71 tool-transition checks and five baseline controls in each mode.
 All three sampling

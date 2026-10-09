@@ -1,0 +1,1261 @@
+{
+  "schema": "synapse-lie.reactive-scheduler-host.v1",
+  "license": "MIT",
+  "observed_at_utc": "2026-10-08T23:48:24.467075+00:00",
+  "scope": "CPU_C17_SCHEDULER_FIXTURES_NOT_INFERENCE",
+  "branch": "feature/reactive-core-inference",
+  "implementation_parent": "58a94a4d7cd6dc64988de42d134bb692499e4a7d",
+  "audited_develop": "9e793a64d725394ee5763b03dd1f143a4a2d8a6c",
+  "source_files_sha256": {
+    "CMakeLists.txt": "32dcc7fad4f76faffd4ba047681d6d2a6623692e87377ce4a9b205348edb49fc",
+    "include/lie/core.h": "dc1b84efd856d6c2a6ca29f2d3cf71d396b118f9f0d5dfc073959e2711f75fe5",
+    "include/lie/scheduler.h": "922334a104138065f68077b544fa09b8f8e8596b13b159ef9901d4b669b8be73",
+    "src/scheduler.h": "533a42bae870f377f50774bb589011e504ef6f45d0d91774777b42fd340aa530",
+    "src/scheduler.c": "e0ac0906a4fec9d5f30948ee182ee2928b726117aad312e449764172f14fa96c",
+    "src/worker.c": "9d0bb20c42a5209c6ca7758659698825f2255db288d3c0507d18a73a81ff8530",
+    "tests/test_scheduler.c": "319307ab930a4abcfe07c5b9c124ceb219fdc2d3fa722b1cad3affb42facff84",
+    "tests/test_core_scheduler.c": "e43497508fd904c6535cfe4589f6fcdf40c5658ebd6bfee2c0856fa7dc56dd49",
+    "tests/test_worker.c": "4a164bac3ebfea6c3998019e61eb40bc22df93fed481fa27abc79209435d9732",
+    "tests/test_worker_contract.c": "047b40bb4d927df14c84409683685a68b62e462684ff9a594073ee0db195e4ad"
+  },
+  "checks": [
+    {
+      "phase": "ctest-final-host",
+      "tests_passed": 20,
+      "tests": [
+        "core-semantic-events",
+        "core-ssd-reactive",
+        "core-kvc-ssd-reactive",
+        "mtp-model-neutral-reactive",
+        "mtp-ssd-prefix-reactive",
+        "core-headless-lifecycle",
+        "core-scheduler-bounded-contract",
+        "core-scheduler-mixed-arrival",
+        "core-prefill-runtime",
+        "core-prefill-kvc-runtime",
+        "core-prefix-cache",
+        "inference-reactive-contract",
+        "worker-synthetic",
+        "worker-timing-contract",
+        "core-attention-dispatch-publication",
+        "worker-executor-contract",
+        "mtp-http-contract",
+        "mtp-vision-http-contract",
+        "mtp-vision-reactive",
+        "mtp-vision-semantic-cache"
+      ],
+      "sanitizers": false,
+      "leak_suppressions": false,
+      "scope": "CPU_FIXTURES_NOT_INFERENCE"
+    },
+    {
+      "phase": "ctest-final-sanitizers-host",
+      "tests_passed": 20,
+      "tests": [
+        "core-semantic-events",
+        "core-ssd-reactive",
+        "core-kvc-ssd-reactive",
+        "mtp-model-neutral-reactive",
+        "mtp-ssd-prefix-reactive",
+        "core-headless-lifecycle",
+        "core-scheduler-bounded-contract",
+        "core-scheduler-mixed-arrival",
+        "core-prefill-runtime",
+        "core-prefill-kvc-runtime",
+        "core-prefix-cache",
+        "inference-reactive-contract",
+        "worker-synthetic",
+        "worker-timing-contract",
+        "core-attention-dispatch-publication",
+        "worker-executor-contract",
+        "mtp-http-contract",
+        "mtp-vision-http-contract",
+        "mtp-vision-reactive",
+        "mtp-vision-semantic-cache"
+      ],
+      "sanitizers": true,
+      "leak_suppressions": false,
+      "scope": "CPU_FIXTURES_NOT_INFERENCE"
+    }
+  ],
+  "repeated_liveness_checks": {
+    "phase": "ctest-liveness-r3",
+    "checks": [
+      "core-prefix-cache",
+      "worker-timing-contract",
+      "core-scheduler-mixed-arrival"
+    ],
+    "repetitions_each": 5,
+    "actual_exit_code": 0
+  },
+  "command_evidence": [
+    {
+      "phase": "build-core",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-host",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 54.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 74.75
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 22698,
+          "sha256": "10b0b69937f4e5c4585c8164e233bf3097bc262992fed447d762e6cb8d422530"
+        },
+        "plan.json": {
+          "bytes": 919,
+          "sha256": "d559d32713145612da2a5e692b463d688a6ad518740e16d21ecd71216073fad1"
+        },
+        "result.json": {
+          "bytes": 412,
+          "sha256": "ad8857354472258ae95904a8bd795ba0f89b95f524dc79e8a67e40fca40ecc57"
+        },
+        "temperatures.jsonl": {
+          "bytes": 4868,
+          "sha256": "42e5fb27a00aaa0b4b708b4a36c461e32da242900994191f041bf23a8f1cd270"
+        }
+      }
+    },
+    {
+      "phase": "build-core-r2",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-host",
+        "--target",
+        "test-core-scheduler",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 54.25
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 740,
+          "sha256": "e98bbdded516829700eaeec2a00af7199ac2d1b0d1c3479f181ccd6b142e4e40"
+        },
+        "plan.json": {
+          "bytes": 961,
+          "sha256": "ac723e3e9d198b2f51e876f5f667eb965783860880f3bf2101c64c44c8b88fd5"
+        },
+        "result.json": {
+          "bytes": 456,
+          "sha256": "611f315dc4285c8ff64970a5f97839e0990e2889dc682f875961fce71a8114d4"
+        },
+        "temperatures.jsonl": {
+          "bytes": 1827,
+          "sha256": "9151dc8cdc1d8b0dd47b2c011683f6b8ca3c35c8b6d0be74ad350081f3c4273a"
+        }
+      }
+    },
+    {
+      "phase": "build-final-host",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-host",
+        "--target",
+        "test-worker",
+        "test-worker-contract",
+        "test-worker-timings",
+        "test-core-scheduler",
+        "test-core",
+        "test-core-events",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-mtp",
+        "test-mtp-ssd",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-prefix-cache",
+        "test-core-dispatch",
+        "test-mtp-vision-reactive",
+        "test-mtp-vision-cache",
+        "test-synthetic-server",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 68.5
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 11329,
+          "sha256": "953ccfb967c567d6a76e695b42a57f88b22fe0234ad9913965ef63ba1675ed46"
+        },
+        "plan.json": {
+          "bytes": 1353,
+          "sha256": "bbc4c0588ab3f1f28ad629d259a88a962565aabe99fa76a796d2793c290af77a"
+        },
+        "result.json": {
+          "bytes": 846,
+          "sha256": "3dde9c455e2ac55ad1ba5d9d5ddc6de2fd453b2937c0cc56515956130f682d85"
+        },
+        "temperatures.jsonl": {
+          "bytes": 3654,
+          "sha256": "1b9782211f0e9b766d58a55670a539d577f72300fe2b6a0bf19b1c37ffc8e919"
+        }
+      }
+    },
+    {
+      "phase": "build-final-sanitizers",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-asan",
+        "--target",
+        "test-worker",
+        "test-worker-contract",
+        "test-worker-timings",
+        "test-core-scheduler",
+        "test-core",
+        "test-core-events",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-mtp",
+        "test-mtp-ssd",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-prefix-cache",
+        "test-core-dispatch",
+        "test-mtp-vision-reactive",
+        "test-mtp-vision-cache",
+        "test-synthetic-server",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 68.5
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 11380,
+          "sha256": "036c31c9c52011f42a748feea5081384526ca37b98933e324216ebfd26e78ab3"
+        },
+        "plan.json": {
+          "bytes": 1353,
+          "sha256": "8040f8740fb17308d70362a4b9991936374040e707ad19fbec546b435dbdc6aa"
+        },
+        "result.json": {
+          "bytes": 847,
+          "sha256": "3f656cae8ec0ea2c1a0186261d6fa9bcb908889170c3dce11d6eb9086aa80ebd"
+        },
+        "temperatures.jsonl": {
+          "bytes": 3652,
+          "sha256": "84791106d744f4069d06937c00d775653d21a1810b035c012fd060ddac1ba3ce"
+        }
+      }
+    },
+    {
+      "phase": "build-http-fixtures",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-host",
+        "--target",
+        "test-mtp-http",
+        "test-mtp-vision-http",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 90.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 94.0
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 1449,
+          "sha256": "e15cc15824d1ea8fe52472edb5aa55c9ed12ba3612d5d926c1f4fe2003db13da"
+        },
+        "plan.json": {
+          "bytes": 983,
+          "sha256": "0c053cc696968d57a747c6dae72101d8d77994ab48054831342d4208bba2fceb"
+        },
+        "result.json": {
+          "bytes": 477,
+          "sha256": "5bbc76ae2dd7e0945ed5e79780383632330e894e9cb3e01b2f32a76ebce78889"
+        },
+        "temperatures.jsonl": {
+          "bytes": 1829,
+          "sha256": "d6e410548584d5141efb3c743a18e92738ec061c5f4b448357d30e124e50cbc8"
+        }
+      }
+    },
+    {
+      "phase": "build-protocol",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-host",
+        "--target",
+        "test-core-scheduler",
+        "test-scheduler",
+        "test-worker",
+        "test-worker-contract",
+        "test-worker-timings",
+        "test-inference",
+        "test-core-dispatch",
+        "test-core-events",
+        "test-core",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-mtp",
+        "test-mtp-ssd",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-prefix-cache",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 63.0
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 12593,
+          "sha256": "94d517f59386a91216b4ca2be993631aaec321b89cf45db4a9dd9713f755cf06"
+        },
+        "plan.json": {
+          "bytes": 1307,
+          "sha256": "2f3f0736a120a51cc4fc01189b7add69d8f62306d3455ee3d85e5eddfb2e8067"
+        },
+        "result.json": {
+          "bytes": 800,
+          "sha256": "40e88d541e18419f2517fd5276ff8a2284a379fb6df4832d19f088238b8c6ed3"
+        },
+        "temperatures.jsonl": {
+          "bytes": 3654,
+          "sha256": "6608fbee86176ab201ee4bd0b92d9ee0cdd0c627120d84e66d448688f0c3a7d3"
+        }
+      }
+    },
+    {
+      "phase": "build-protocol-r2",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-host",
+        "--target",
+        "test-worker",
+        "test-synthetic-server",
+        "test-mtp-vision-reactive",
+        "test-mtp-vision-cache",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 88.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 89.0
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 6406,
+          "sha256": "df159e4316d234a4e502de7b0b0bbe19656342a9abc0c0cf91193a2257c95c77"
+        },
+        "plan.json": {
+          "bytes": 1043,
+          "sha256": "d9c6e907469217fdf67ed1664a741186b025848a57653074be59512b6afce499"
+        },
+        "result.json": {
+          "bytes": 536,
+          "sha256": "64b47d2f90aeacdcdd89719240a3a9981f1691b6941d854220121b1a334ee462"
+        },
+        "temperatures.jsonl": {
+          "bytes": 4262,
+          "sha256": "f0a19c69248d3b70a401ded969dda9e5b82d1bc017ac55a873258e092ffa2647"
+        }
+      }
+    },
+    {
+      "phase": "build-protocol-r3",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-host",
+        "--target",
+        "test-worker",
+        "test-worker-contract",
+        "test-worker-timings",
+        "test-core-scheduler",
+        "test-core",
+        "test-core-events",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-mtp",
+        "test-mtp-ssd",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-prefix-cache",
+        "test-core-dispatch",
+        "test-mtp-vision-reactive",
+        "test-mtp-vision-cache",
+        "test-synthetic-server",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 63.0
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 11329,
+          "sha256": "199959aec3f52e77ca8558ab74a2ebfdf8de7d566bbec9a87e258c07aef49bea"
+        },
+        "plan.json": {
+          "bytes": 1353,
+          "sha256": "bbc4c0588ab3f1f28ad629d259a88a962565aabe99fa76a796d2793c290af77a"
+        },
+        "result.json": {
+          "bytes": 847,
+          "sha256": "9997206d088c4cda7817297e151db544a81728a2b438bdb452c7f727cf601f1e"
+        },
+        "temperatures.jsonl": {
+          "bytes": 3649,
+          "sha256": "90be817e4a7bc5ed2d672df4bb55dffacff96d6fd5a4e7ee8a6e3a0c85abbb79"
+        }
+      }
+    },
+    {
+      "phase": "build-sanitizer-http-fixtures",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-asan",
+        "--target",
+        "test-mtp-http",
+        "test-mtp-vision-http",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 92.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 94.0
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 1500,
+          "sha256": "6ab5655b70705eff7edf0fad2cd2d5f1e202162aca0843be1cd5bdb5d8ed7147"
+        },
+        "plan.json": {
+          "bytes": 983,
+          "sha256": "1c541fc9043f6fc366c8d4771d4ef9e57d42c5c4a76337024c9031d4476e1db2"
+        },
+        "result.json": {
+          "bytes": 477,
+          "sha256": "966bb6c9b9ea95607c11c14f4999b8affe184b2e408cf147d17baa96c7d91bae"
+        },
+        "temperatures.jsonl": {
+          "bytes": 1827,
+          "sha256": "70f46701b183335d2762c3635b413304ce46adc7aef4ed783314e57e16765901"
+        }
+      }
+    },
+    {
+      "phase": "build-sanitizer-protocol",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-asan",
+        "--target",
+        "test-core-scheduler",
+        "test-scheduler",
+        "test-worker",
+        "test-worker-contract",
+        "test-worker-timings",
+        "test-inference",
+        "test-core-dispatch",
+        "test-core-events",
+        "test-core",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-mtp",
+        "test-mtp-ssd",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-prefix-cache",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 68.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 92.75
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 12593,
+          "sha256": "a34dcbc8f7f97ba55c10a485710609f8c4036485f4a04b4e5821a91217b92cb6"
+        },
+        "plan.json": {
+          "bytes": 1307,
+          "sha256": "72f001d9d6d6757225c9b59795b6ad81e7dcef5fcfe1dd0de410052e9e2668c3"
+        },
+        "result.json": {
+          "bytes": 801,
+          "sha256": "cfc48c68932fffa7ef2ff595a2e59b06e244874bf8786c6808ba95fc7b7556a7"
+        },
+        "temperatures.jsonl": {
+          "bytes": 4865,
+          "sha256": "623d2fcdef0bc5de7e09f754cefd8d23349179bef68eaf459bce2f0be00caa72"
+        }
+      }
+    },
+    {
+      "phase": "build-sanitizer-protocol-r2",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-asan",
+        "--target",
+        "test-worker",
+        "test-synthetic-server",
+        "test-mtp-vision-reactive",
+        "test-mtp-vision-cache",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 85.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 94.5
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 6406,
+          "sha256": "8f2834f55e31d08625bee4439f98f812ccf0a635d43dbd3f175e6de398c5a0a3"
+        },
+        "plan.json": {
+          "bytes": 1043,
+          "sha256": "ed7a9675301e6ca2b4b54931fe7670190aee7655ca1c07746480fa267a5475d4"
+        },
+        "result.json": {
+          "bytes": 536,
+          "sha256": "7917ec818c82e50b68868103c6bf5456c37a93533b7a9d79166846990b3e5b78"
+        },
+        "temperatures.jsonl": {
+          "bytes": 3656,
+          "sha256": "ea9de9106bea94c10e79274d8aa1476404538ed47aa755395553141e9c3bda8e"
+        }
+      }
+    },
+    {
+      "phase": "build-sanitizers",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-asan",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 77.625
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 22698,
+          "sha256": "b4379fef9b6f90bcdb0799e54e83fbfb3e439e67ae1c306e0026f20a116b1bb6"
+        },
+        "plan.json": {
+          "bytes": 918,
+          "sha256": "38dabd91d69f26cb5328ccf1fe50c3bc371721659cdb2c7a59463dfc8e245dd9"
+        },
+        "result.json": {
+          "bytes": 414,
+          "sha256": "9b9d2d31b12182e272fd12a3337e99b39cc83e6b4b262981ed1b9f04a8b49f98"
+        },
+        "temperatures.jsonl": {
+          "bytes": 7299,
+          "sha256": "12bbd54d4e37071f09005ef5a0486d8782eb7c6f8b89ab1360f10d8ead64c09a"
+        }
+      }
+    },
+    {
+      "phase": "build-sanitizers-r3",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reactive-asan",
+        "--target",
+        "test-worker",
+        "test-worker-contract",
+        "test-worker-timings",
+        "test-core-scheduler",
+        "test-core",
+        "test-core-events",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-mtp",
+        "test-mtp-ssd",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-prefix-cache",
+        "test-core-dispatch",
+        "test-mtp-vision-reactive",
+        "test-mtp-vision-cache",
+        "test-synthetic-server",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 64.75
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 11329,
+          "sha256": "a2d6f9982cdfa9c3288d6373e56ad24fe10a8d979a62929c8584f9ba9a8e96a1"
+        },
+        "plan.json": {
+          "bytes": 1353,
+          "sha256": "8040f8740fb17308d70362a4b9991936374040e707ad19fbec546b435dbdc6aa"
+        },
+        "result.json": {
+          "bytes": 846,
+          "sha256": "f67b3c15588cc826bd515a5dbf0d496c4bf10f32c6975cffd3cdbad5eb922f1a"
+        },
+        "temperatures.jsonl": {
+          "bytes": 3647,
+          "sha256": "8c6f662bdfcf37bcbf75c9b12f38011f3f4d5e3e73861f80641adfcb27002dec"
+        }
+      }
+    },
+    {
+      "phase": "configure-core",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/reactive-host",
+        "-DLIE_CORE_ONLY=ON",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GUFO_HEADER_CHECK=OFF",
+        "-DLIE_LEGACY_PYTHON_TESTS=OFF",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_BUILD_ID=reactive-core-r1"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 59.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 83.25
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 730,
+          "sha256": "e044065c90d86eb5797dd6b1d7a0fb06b31ff7b61538eef43f9d804c8be8e891"
+        },
+        "plan.json": {
+          "bytes": 1130,
+          "sha256": "0e6adc2795fad0a094413a3f94b9a2cf08603df82138e3bb60ccc6567afba26b"
+        },
+        "result.json": {
+          "bytes": 625,
+          "sha256": "781d8ae2c118212060963cc01f14562dbb60b0593c29610964bcb8a5c1fc9985"
+        },
+        "temperatures.jsonl": {
+          "bytes": 1830,
+          "sha256": "1c7768aaf446fe5f64217ce7b7ea67c1c5554c7c5dd21f78ce84fb85b9b7799d"
+        }
+      }
+    },
+    {
+      "phase": "configure-protocol",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/reactive-host",
+        "-DLIE_CORE_ONLY=OFF",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GUFO_HEADER_CHECK=OFF",
+        "-DLIE_LEGACY_PYTHON_TESTS=OFF",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_BUILD_ID=reactive-core-r1"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 58.5
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 2870,
+          "sha256": "490c3b4d721a84c25d84dd42a1027775b09ebbebc81fee06b65bf567e01671ae"
+        },
+        "plan.json": {
+          "bytes": 1131,
+          "sha256": "e100b4116deb2861075b73b25995a5c689cfff5e55dde9435a649e1125210fb5"
+        },
+        "result.json": {
+          "bytes": 625,
+          "sha256": "334608d6de29e7cb94bd4a20cc35e852c58a6e807893e4087d6841167740220b"
+        },
+        "temperatures.jsonl": {
+          "bytes": 1830,
+          "sha256": "e0817114c6045c6d448b25de60863ee4ce55363c91bdc7b5973ce6f0ab36fbf8"
+        }
+      }
+    },
+    {
+      "phase": "configure-sanitizer-protocol",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/reactive-asan",
+        "-DLIE_CORE_ONLY=OFF",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GUFO_HEADER_CHECK=OFF",
+        "-DLIE_LEGACY_PYTHON_TESTS=OFF",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=ON",
+        "-DLIE_BUILD_ID=reactive-core-r1-asan"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 68.25
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 2870,
+          "sha256": "b622abcebaabf5dea3912622774ae250e806272a45cdf8d06cca03b223eba1e2"
+        },
+        "plan.json": {
+          "bytes": 1163,
+          "sha256": "8d1c155b65fd307a45f40bd59b83caa2c1b9bc258a7665f54d884be1b1e5f8da"
+        },
+        "result.json": {
+          "bytes": 657,
+          "sha256": "4d45e4759472e8e1c0cb39765161cf2a76f2d298cb253871106645b06e459424"
+        },
+        "temperatures.jsonl": {
+          "bytes": 1828,
+          "sha256": "c4bdc345b01fbcd4155b1ad0064b60d4658a5cb5cff0bf460c7623713da9b137"
+        }
+      }
+    },
+    {
+      "phase": "configure-sanitizers",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/reactive-asan",
+        "-DLIE_CORE_ONLY=ON",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GUFO_HEADER_CHECK=OFF",
+        "-DLIE_LEGACY_PYTHON_TESTS=OFF",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=ON",
+        "-DLIE_BUILD_ID=reactive-core-r1-asan"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 52.0
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 730,
+          "sha256": "62b4e6c749addbbc2b7c2661dc7717af1f29c4887adffff4a91d9512f851dae8"
+        },
+        "plan.json": {
+          "bytes": 1162,
+          "sha256": "95a35364d5c627a275fea581e20860777e1641595390e42dd2c5a0393dc197c1"
+        },
+        "result.json": {
+          "bytes": 656,
+          "sha256": "50eb2a82918f29bbdcb62f46e1abc8883d2a70862a05fca2ac4b881488fd9ed8"
+        },
+        "temperatures.jsonl": {
+          "bytes": 1829,
+          "sha256": "aeda41d13610ad4e49351befa2c15f3118122a9e928acf1dde336fd629bb4446"
+        }
+      }
+    },
+    {
+      "phase": "ctest-core",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-host",
+        "--output-on-failure",
+        "-R",
+        "^(core-scheduler-|core-headless-lifecycle$|core-semantic-events$|core-prefill-|core-prefix-cache$|core-ssd-reactive$|core-kvc-ssd-reactive$|mtp-)"
+      ],
+      "actual_exit_code": 8,
+      "actual_child_exit_code": 8,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 65.625
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 1584,
+          "sha256": "9dc63623c8e177dc71ddd8aeda3644e10024db4b3b41111e06934fc66ae2e4fd"
+        },
+        "plan.json": {
+          "bytes": 1084,
+          "sha256": "447614c84af89a93d67557b4019d255ba053c95a979b9753f275e808eeda8ed4"
+        },
+        "result.json": {
+          "bytes": 580,
+          "sha256": "03d14031852bc51f804bff7ae27f51facc973cbc6cd69b811b10385cee491cc2"
+        },
+        "temperatures.jsonl": {
+          "bytes": 7901,
+          "sha256": "4b3e2248768c74ea9de0ba7403b5610b831b5200d8264cd76fabf9b5e23a39f4"
+        }
+      }
+    },
+    {
+      "phase": "ctest-final-host",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-host",
+        "--output-on-failure",
+        "-R",
+        "^(core-scheduler-|core-headless-lifecycle$|core-semantic-events$|core-prefill-|core-prefix-cache$|core-ssd-reactive$|core-kvc-ssd-reactive$|mtp-|worker-synthetic$|worker-timing-contract$|worker-executor-contract$|inference-reactive-contract$|core-attention-dispatch-publication$)"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.75
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 2573,
+          "sha256": "71fd770c8fe5e1410faa909d179e9f1ba2cb3a3c0494f4bdfe2219ad5cfafd67"
+        },
+        "plan.json": {
+          "bytes": 1224,
+          "sha256": "72ae261d58b2f53267cdb35bf115b2eeeb26c4a8cbb860a816c944707bb6f008"
+        },
+        "result.json": {
+          "bytes": 713,
+          "sha256": "ae333e193860cc8a80ef5fdf0920f906935040ee0f222343040db1b1d211e444"
+        },
+        "temperatures.jsonl": {
+          "bytes": 8511,
+          "sha256": "35995e21b8f6f97907056fd9694d0a2afd7bde1b19f00959f06edf6106464781"
+        }
+      }
+    },
+    {
+      "phase": "ctest-final-sanitizers-host",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-asan",
+        "--output-on-failure",
+        "-R",
+        "^(core-scheduler-|core-headless-lifecycle$|core-semantic-events$|core-prefill-|core-prefix-cache$|core-ssd-reactive$|core-kvc-ssd-reactive$|mtp-|worker-synthetic$|worker-timing-contract$|worker-executor-contract$|inference-reactive-contract$|core-attention-dispatch-publication$)"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 52.375
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 2573,
+          "sha256": "e0fdb8f84c5354ec30572fbdfbf05594e9e989bce7745c8eed315db6aa56b5fe"
+        },
+        "plan.json": {
+          "bytes": 1224,
+          "sha256": "bfa2339e8da3a13ce2e4e64b674c4d4cb9e2fee5fd73a375dd886fbf30229fc9"
+        },
+        "result.json": {
+          "bytes": 714,
+          "sha256": "b2bd63f09ebbf79561c85fb18971ace7eaaefeac85b7a95c2df23ffaf8b273c6"
+        },
+        "temperatures.jsonl": {
+          "bytes": 9119,
+          "sha256": "23d037ccd271e3181d23ecdee4fcdcda25092792dfff5d0baac3d03d8eda5d68"
+        }
+      }
+    },
+    {
+      "phase": "ctest-liveness-r3",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-host",
+        "--output-on-failure",
+        "-R",
+        "^(core-prefix-cache$|worker-timing-contract$|core-scheduler-mixed-arrival$)",
+        "--repeat",
+        "until-fail:5"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 63.5
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 1803,
+          "sha256": "f096fb40a47f3182532b452eb0ea2ccfbddc0fb2f6b641dcd68e0969aa6adbc2"
+        },
+        "plan.json": {
+          "bytes": 1050,
+          "sha256": "9255c748cf85784e95a402826f118572c22862275fb649139038262e46584258"
+        },
+        "result.json": {
+          "bytes": 544,
+          "sha256": "d85783ddeb6175303bc57da0cb51103da33aad78c931b0ec52be17f1f47a5380"
+        },
+        "temperatures.jsonl": {
+          "bytes": 3044,
+          "sha256": "1b33e6f2c876f785abb4e014bfe47a0b57d6b3eecb46a17149b23c9419bbe36b"
+        }
+      }
+    },
+    {
+      "phase": "ctest-protocol",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-host",
+        "--output-on-failure",
+        "-R",
+        "^(core-scheduler-|core-headless-lifecycle$|core-semantic-events$|core-prefill-|core-prefix-cache$|core-ssd-reactive$|core-kvc-ssd-reactive$|mtp-|worker-synthetic$|worker-timing-contract$|worker-executor-contract$|inference-reactive-contract$|core-attention-dispatch-publication$)"
+      ],
+      "actual_exit_code": 8,
+      "actual_child_exit_code": 8,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 69.375
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 20657,
+          "sha256": "1136a4c725ea31d67c97087fdfcdd0e6e81ca26592633ea382c4f0cd67c5158c"
+        },
+        "plan.json": {
+          "bytes": 1218,
+          "sha256": "0ad7a0675aafacd8da5d10fc6aafaf6570599b82c5865c57e35b9a02d1179ce5"
+        },
+        "result.json": {
+          "bytes": 714,
+          "sha256": "55858e36e600a93ce00ab6e8bb6fea9aab1bcc095f6f899f30d27ff33fa8cf8a"
+        },
+        "temperatures.jsonl": {
+          "bytes": 8516,
+          "sha256": "934602de958292c8dbc08882145efd07e012b000f9f730d32c01b1a67189b214"
+        }
+      }
+    },
+    {
+      "phase": "ctest-protocol-r2-host",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-host",
+        "--output-on-failure",
+        "-R",
+        "^(core-scheduler-|core-headless-lifecycle$|core-semantic-events$|core-prefill-|core-prefix-cache$|core-ssd-reactive$|core-kvc-ssd-reactive$|mtp-|worker-synthetic$|worker-timing-contract$|worker-executor-contract$|inference-reactive-contract$|core-attention-dispatch-publication$)"
+      ],
+      "actual_exit_code": 8,
+      "actual_child_exit_code": 8,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 61.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 84.875
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 3193,
+          "sha256": "6d1de0cb15ba0451fba437ca143536b05d79dda972a4276ce7d2e065fbfb24a9"
+        },
+        "plan.json": {
+          "bytes": 1224,
+          "sha256": "b59e0c8ffc8d07bca04bd34fe81a350f384b79ffad9527be635c0a8679187f53"
+        },
+        "result.json": {
+          "bytes": 713,
+          "sha256": "1838424b83c61b47c47d5886837a5844d1e0ba391691f731c5014ee243095eb5"
+        },
+        "temperatures.jsonl": {
+          "bytes": 13373,
+          "sha256": "d4fd9502a8f44b4b7d519908c6a60ed076d8204212f6787537bebac1321240b5"
+        }
+      }
+    },
+    {
+      "phase": "ctest-sanitizers",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-asan",
+        "--output-on-failure",
+        "-R",
+        "^(core-scheduler-|core-headless-lifecycle$|core-semantic-events$|core-prefill-|core-prefix-cache$|core-ssd-reactive$|core-kvc-ssd-reactive$|mtp-)"
+      ],
+      "actual_exit_code": 8,
+      "actual_child_exit_code": 8,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 58.5
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 5199,
+          "sha256": "d19078826a7aa4e3a27dd6f9bd86ab30ca8b0a4f713891697ee0b1214e0dd617"
+        },
+        "plan.json": {
+          "bytes": 1084,
+          "sha256": "36bf87bb6226a82022bb23188de797307cf24cbf38eda48829ac042d35f76df2"
+        },
+        "result.json": {
+          "bytes": 578,
+          "sha256": "9b10ac1cbb539ea18d2714a37c5414c5a1bdfa09cc62cf263b559c66a917c5d5"
+        },
+        "temperatures.jsonl": {
+          "bytes": 7909,
+          "sha256": "cdf0418ab209b496392c54d82bdb6368445ccffc7ebeb6ad06333fe569abbfd8"
+        }
+      }
+    },
+    {
+      "phase": "ctest-sanitizers-host",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-asan",
+        "--output-on-failure",
+        "-R",
+        "^(core-scheduler-|core-headless-lifecycle$|core-semantic-events$|core-prefill-|core-prefix-cache$|core-ssd-reactive$|core-kvc-ssd-reactive$|mtp-|worker-synthetic$|worker-timing-contract$|worker-executor-contract$|inference-reactive-contract$|core-attention-dispatch-publication$)"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 95.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 94.75
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 2573,
+          "sha256": "9cbca8f56551f9b1888fa2ec76395f6d7d04311400107116dc74b98556a1586d"
+        },
+        "plan.json": {
+          "bytes": 1224,
+          "sha256": "9f19895fb16bdf2e6ad60bb58e0f1b5e69e51edd29f05f7d5b211109cfd9a63e"
+        },
+        "result.json": {
+          "bytes": 713,
+          "sha256": "9ddeba921384e7f146992b86111916a6aec3bc4f19f9fd933cc9e4831022fb7d"
+        },
+        "temperatures.jsonl": {
+          "bytes": 9118,
+          "sha256": "be9da33c639267d12d913bf62fa9183339582432bdfbae77c100f7e5fc9a5dd6"
+        }
+      }
+    },
+    {
+      "phase": "ctest-scheduler-r2",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reactive-host",
+        "--output-on-failure",
+        "-R",
+        "^core-scheduler-"
+      ],
+      "actual_exit_code": 0,
+      "actual_child_exit_code": 0,
+      "guard_reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 51.125
+      },
+      "artifacts": {
+        "command.log": {
+          "bytes": 424,
+          "sha256": "2f0573beae075c04e5755257a4de85b9a553f559ef3ac082444ac38721b6fda3"
+        },
+        "plan.json": {
+          "bytes": 954,
+          "sha256": "19acd5bc82fdfe9a8dd6d6fd13e0473981ce06e1e1a69a83db1f5ea731659e97"
+        },
+        "result.json": {
+          "bytes": 451,
+          "sha256": "92933ae751691cc9b940590e346b86da29b991bcf358b975a09fe27f6e670436"
+        },
+        "temperatures.jsonl": {
+          "bytes": 1830,
+          "sha256": "4088367d669cb0525eedfcce3189da7100f63ec88e8e7ed0851fb55babe8f107"
+        }
+      }
+    }
+  ],
+  "failure_notes": {
+    "ctest-core": "First mixed-arrival fixture called destroy before STOPPED; helper corrected.",
+    "ctest-sanitizers": "Sandbox LeakSanitizer ptrace restriction; retained, then host rerun without sanitizer suppressions.",
+    "ctest-protocol": "Eight-row historical sweep assertion and four fixture binaries not built; both policies now covered and missing targets built.",
+    "ctest-protocol-r2-host": "Full cache restoration could fail to reconsider ready decode; rotating admission could reverse a C1 queue. Both corrected; repeated focused checks and final suites pass."
+  },
+  "upstream_source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "chat_template_source_inspection": {
+    "src/models/qwen/chat_template.cpp": {
+      "sha256": "13939881240e9231611ce9d12e9047ec439b4202aab689ebf31fecac33e7a29b",
+      "matches_pinned_inventory": true
+    },
+    "src/models/qwen/chat_template.hpp": {
+      "sha256": "051fc21499d96eef752f31d07d959049d85fd3c5cb97a2bf6b5ae8f8d20eef0e",
+      "matches_pinned_inventory": true
+    }
+  },
+  "boundaries": {
+    "shared_core_policy_implemented": true,
+    "default_policy": "FAIR",
+    "historical_sweep_control": true,
+    "trace_capacity": 128,
+    "trace_default_enabled": false,
+    "queued_admission_fifo": true,
+    "actual_gpu_execution": false,
+    "model_payload_read": false,
+    "remote_gpu_build": false,
+    "cpu_model_forward": false,
+    "owned_model_executor_complete": false,
+    "asynchronous_gpu_completions_complete": false,
+    "gufo_dependency_removed": false,
+    "gpu_speedup_qualified": false,
+    "active_core19_runtime_changed": false
+  },
+  "remaining_gates": [
+    "Complete preparation/cache/ready-time/resource observation and bounded owner phases.",
+    "Original-weight functional and matched latency/throughput/resource qualification for both model formats.",
+    "Owned C17 model/session/layer execution and tokenizer/template migration.",
+    "Real bounded numerical submit/completion/retirement and region dependencies.",
+    "Retire whole Gufo engine only after feature/state/performance parity."
+  ]
+}

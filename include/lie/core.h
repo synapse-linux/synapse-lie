@@ -8,6 +8,8 @@
 #include "lie/flow.h"
 #include "lie/store.h"
 #include "lie/prefill.h"
+#include "lie/scheduler.h"
+#include "lie/throughput.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -144,6 +146,19 @@ lie_core *lie_core_create_prefill(const lie_core_options *,
  * Values must be 1..LIE_PREFILL_MAX_CHUNK and fit the reserved capacity.
  * No worker, allocation, model reload or provider call is added. */
 lie_status lie_core_set_prefill_chunk(lie_core *, uint32_t tokens, lie_error *);
+/* Additive scheduling/trace inspection, independent of HTTP. A mode change is
+ * copied at the next owner turn; it cannot preempt a running call. Trace storage
+ * is a fixed preallocated ring, disabled by default. Overflow counts dropped
+ * records; it never blocks inference. Existing request/info layouts unchanged. */
+lie_status lie_core_set_schedule_mode(lie_core *, lie_schedule_mode, lie_error *);
+lie_status lie_core_schedule_snapshot(lie_core *, lie_schedule_info *, lie_error *);
+/* Completed phase counters and current/total rates share the existing executor
+ * clocks. Copied under the core gate, in any state; invalid tags preserve output.
+ * Does not reset intervals, synchronize devices or sum overlapping job timers. */
+lie_status lie_core_throughput_snapshot(lie_core *, lie_throughput_info *, lie_error *);
+lie_status lie_core_trace_enable(lie_core *, bool, lie_error *);
+/* 1 copied event, 0 empty, -1 invalid destination; no provider call/wait. */
+int lie_core_trace_next(lie_core *, lie_schedule_event *);
 /* Copied under the core gate in any state. Tagged output required; refusal
  * leaves it unchanged. Capacity is a reserved upper bound; actual calls are
  * also bounded by context and the provider's advertised capacity. */

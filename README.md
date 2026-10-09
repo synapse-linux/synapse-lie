@@ -4,8 +4,12 @@
 Synapse LIE is a local GPU inference engine with an OpenAI-compatible HTTP API
 and a command-line benchmark tool. Its shared C17 core manages reactive
 scheduling, concurrent requests, cancellation, metrics and prompt caching.
+The core now reconsiders ready decode between prefill chunks; the
+[scheduler contract](docs/reference/ABI.md#scheduling-and-trace-abi-1) also exposes
+the previous sweep policy and bounded diagnostic traces to direct clients.
 The current numerical backend is an embedded Gufo adapter using C++ and HIP,
-with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md).
+with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md)
+and a [native C17 Qwen text renderer](docs/guides/USAGE.md#chat-template).
 Gufo still owns model execution and controller state. The current
 [backend roadmap](docs/BACKEND.md#current-roadmap--2026-10-08-utc) covers the
 sampler integration and qualification; full executor ownership is the
@@ -165,6 +169,10 @@ curl http://127.0.0.1:8000/v1/chat/completions \
 
 Use the [usage guide](docs/guides/USAGE.md) for streaming, Responses, Pi,
 concurrency, RAM/SSD cache settings and troubleshooting.
+
+Add [`--debug-timings`](docs/guides/USAGE.md#prefill-and-decode-rates) to print
+readable prefill/decode speeds and weighted lifetime means on stdout. The
+management API exposes those same shared-core measurements.
 
 `--prefill-chunk N` selects up to 32,768 prompt tokens per call. Reserve a larger
 `--prefill-capacity N` at startup to change the chunk live through the shared

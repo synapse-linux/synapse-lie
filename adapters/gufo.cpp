@@ -8,6 +8,7 @@
 #endif
 #include "lie/executor.h"
 #include "lie/prefill.h"
+#include "lie/qwen_chat.h"
 #include "lie/mtp.h"
 #include "lie/sampling_observer.h"
 #include "lie/activation_observer.h"
@@ -470,6 +471,20 @@ extern "C" lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_temp
     if (!m || !input || !required || (!out && capacity))
         return error(e,LIE_INVALID,"invalid chat template/output");
     return guarded(m->runtime,e,[&] {
+#if LIE_C17_CHAT_TEMPLATE
+        lie_qwen_chat_options native;lie_qwen_chat_options_init(&native);
+        native.context_tokens=m->runtime->model->MaxContext();
+        size_t bytes=0;
+        auto rc=lie_qwen_chat_render(input,&native,nullptr,0,&bytes,e);
+        if(rc!=LIE_BUFFER_SMALL)return rc;
+        std::string rendered(bytes,char{});
+        rc=lie_qwen_chat_render(input,&native,rendered.data(),rendered.size()+1,&bytes,e);
+        if(rc!=LIE_OK)return rc;
+        gufo::tokenization::TokenizerOptions tok_options;
+        tok_options.add_bos=false;tok_options.add_eos=false;tok_options.parse_special_tokens=true;
+        auto tokens=std::make_optional(m->runtime->model->tokenizer().Encode(rendered,tok_options));
+        std::string message;
+#else
         auto chat=lie_gufo::translate_chat(*input);
         if (!chat) return error(e,LIE_INVALID,"invalid/bounded chat template");
         if (!lie_gufo::order_tool_results(*chat,*input))
@@ -483,6 +498,7 @@ extern "C" lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_temp
         std::string message;
         auto tokens = gufo::tokenization::QwenChatTemplate::RenderAndTokenize(
             m->runtime->model->tokenizer(), chat->messages, chat->tools, options, &message);
+#endif
         if (!tokens) return error(e, LIE_INVALID, message.c_str());
         *required = tokens->size();
         if (tokens->size() > capacity) return error(e, LIE_BUFFER_SMALL, "chat token buffer too small");

@@ -168,6 +168,8 @@ cmake --build build/core -j2
 | `LIE_GUFO_STATE_ACCESS` | `OFF` | Enable the verified provider state-access variant. |
 | `LIE_UNICODE_ICU` | `ON` | Build `lie_grammar_unicode`, using public ICU C APIs. OFF omits it for a minimal core; C17 provider sampling requires ON. ICU remains a third-party dependency. |
 | `LIE_C17_SAMPLING` | `ON` | Use owned C selection/history, speculative probabilities, grammar runtimes, regex syntax/assertion/expression/derivative/DFA construction and Unicode-set/input handling; OFF selects the provider control. Provider and application builds must agree. |
+| `LIE_C17_CHAT_TEMPLATE` | `ON` | Select the shared C17 Qwen text renderer in the adapter. OFF retains the previous text-rendering control. Tokenization and multimodal rendering stay in the provider; this consumer option does not alter numerical provider archives. |
+| `LIE_CHAT_TEMPLATE_ORACLE` | `OFF` | Development-only CPU byte/refusal comparison against verified pristine Gufo text-renderer sources under `GUFO_SOURCE`; requires C++20 and ICU `uc`, and opens no model or GPU. |
 | `LIE_VISION_WEIGHT_DECODE` | `ON` | Decode F16/Q8_0 projector weights once for the BF16 GPU encoder. OFF accepts BF16 dense weights only; provider and application builds must agree. |
 | `LIE_DIRECTIONAL_STEERING` | `ON` | Build experimental activation operators; requires the verified state-access provider variant and matching archive selection. Public controls/GPU qualification remain pending. |
 | `LIE_LONG_CONTEXT_WMMA` | `ON` | Enable a separate sparse-WMMA workspace through 1M visible tokens. Requires the owned source variant and matching provider/application selection. OFF retains the 262k WMMA limit and scalar fallback. Long-depth GPU qualification remains pending. |
