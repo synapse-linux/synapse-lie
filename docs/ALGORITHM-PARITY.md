@@ -68,7 +68,20 @@ and the text frontend on their separate tracks.
 - [ ] Match router scores, top-k ordering, grouped expert dispatch and MoE
   reduction, including one mixed prompt/decode expert launch.
 - [ ] Match attention preparation, RoPE and KV8 quantization boundaries.
-- [ ] Match QSA pool, score/select and window-end context choice.
+- [x] Match selected QSA pool, score/select and window-end context choice at
+  source level. The pinned `_pool_block` completes ratio-four blocks before
+  scoring; `_scores` orders four indexer heads, and `_select`/`_select_tiles`
+  choose the largest 512 blocks with lower block IDs winning ties. Native
+  `qsa_score.cu` and `qsa_select.cu` retain those operands and the original
+  32768-block switch, four radix passes, 4096/8 versus 8192/16 long tiles,
+  sparse tail and 2051-key maximum. Prompt callers score each 256-row window
+  at its own end after pooling the complete piece; concurrent decode uses
+  each stream's own end. Existing source/PTX receipts below and this direct
+  caller review support this narrow mark, not current-build numerical or
+  timing acceptance.
+- [ ] Qualify QSA generated register/reduction behavior, selected IDs and
+  sparse attention values across additional inputs and high-context mixed
+  streams on the current original-weight GPU build.
 - [ ] Match attention chunk matrix inputs, merge and KV-cache position/commit
   transitions at the selected contexts.
 - [x] Match selected SSD PLE lookup and forecast order at source level.

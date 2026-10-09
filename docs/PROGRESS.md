@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX QSA selected-source boundary — 2026-10-10
+
+The active [1:1 roadmap](ALGORITHM-PARITY.md) now records source-level
+correspondence for QSA pool, score, block selection and context-end dispatch.
+The pinned source and native callers select complete ratio-four pools,
+four-head scores, the 32768-block small/long policy, ordered radix/tie
+selection, 4096/8 or 8192/16 long tiles, and each prompt tile's end after
+whole-piece pooling. The native attention merge consumes those selected key
+counts in chunk order. Current-build sparse IDs/values, generated reductions,
+faults and matched high-context timing remain open. No code edit, build or GPU
+run occurred in this source review.
+
 ## Patched MLX PLE history/tail source boundary — 2026-10-10
 
 The active [1:1 roadmap](ALGORITHM-PARITY.md) now records selected PLE
