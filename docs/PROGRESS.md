@@ -1105,6 +1105,18 @@ and scalar executable restored. Direct run and failed attempt independently
 strongly close with KFD empty and original lease free. No .157 action.
 [Evidence, limitations and next kernel priorities](GLM53-PINNED-LOGITS.md).
 
+GLM long-context WMMA grid and backing audit — 2026-10-09 UTC.
+Offline source arithmetic counts 1.577M/93.671M/371.937M/5.917B scorer
+CTAs at complete 16K/128K/256K/1M prompts. Only 0.745% of CTAs return at
+the coarse causal guard by 256K. Pinned Kyojin uses 64x128 prefill tiles and
+defaults to a 16 MiB F16 score backing, while LIE's capacity-based F32 matrix
+is 512 MiB at 256K and 2 GiB at 1M. Kyojin's tiled top-k does not preserve
+LIE's exact refinement automatically. The saved original-model 16K trace
+still makes refinement the larger index cost (2.157 vs 0.322 s scorer);
+long-context stage rates and memory fit remain unmeasured. No .157 job was
+started during the Core-19 R6 window.
+[Source counts and limits](GLM53-INDEX-WMMA-BOUND.md).
+
 Flash index exact-refinement geometry —2026-10-09 UTC.
 An eight-wave-per-score CTA candidate preserves every F32 score against the
 retained one-wave refinement kernel. Five paired .155 measurements at the

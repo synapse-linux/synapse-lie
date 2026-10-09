@@ -342,6 +342,39 @@ timing before optimizing the smaller 16K key-maximum cost.
 [Source counts, saved trace and scenario limits](../config/glm53-index-refinement-depth-budget-audit.json),
 [arithmetic validation](../evidence/glm53-index-refinement-depth-budget-r1.json).
 
+The current WMMA producer launches one 32-thread CTA per 16-query by
+16-pooled-key tile. For complete aligned 2K chunks, its exact launch count
+over all 11 DSA layers grows as follows; the second count excludes only CTAs
+that take the kernel's coarse causal early return:
+
+| Prompt | Launched CTAs | CTAs past early return |
+| ---: | ---: | ---: |
+| 16K | 1,576,960 | 1,424,192 |
+| 128K | 93,671,424 | 92,296,512 |
+| 256K | 371,937,280 | 369,165,632 |
+| 1M | 5,917,069,312 | 5,905,917,248 |
+
+At 256K fewer than 0.75% of these CTAs return early, so improving that guard
+cannot address the long-context work. Pinned Kyojin source uses a 64-query by
+128-key Triton prefill tile with eight warps, 256-query row slabs and default
+32,768-key score tiles. Each output tile covers 32 times as many cells, but
+Kyojin writes F16 scores and uses tiled top-k merging; LIE writes F32 scores
+and scans them again for exact F32 refinement. CTA ratio is geometry, not a
+performance multiplier or matched benchmark. In LIE's saved 16K trace the
+producer is only 0.322 s of the 2.698 s index family, versus 2.157 s of exact
+refinement. A wider tile is therefore a measured hypothesis for long context,
+not the first whole-model fix justified by the 16K trace.
+
+Kyojin's default row-slab/score-tile backing is 16 MiB for its paged pooled
+path when page entries divide 32,768. LIE's capacity-based F32 backing reaches
+512 MiB at 256K and 2 GiB at 1M; the saved 16K run had a 32K capacity and a
+64 MiB backing. LIE's preview, exact-refinement and final selector all address
+that same capacity-based score matrix. Bounding it as Kyojin does requires a
+coordinated C17 planner and scorer/selector/refinement change, with original
+F32 rank, causal and tie behavior checked before any performance claim.
+[Source hashes and exact grid arithmetic](../config/glm53-index-wmma-grid-depth-audit.json),
+[offline validation](../evidence/glm53-index-wmma-grid-depth-audit-r1.json).
+
 The last 2K chunk reaches 0.073 s of WMMA scoring and 0.373 s of exact
 refinement, compared with 0.020 s and 0.208 s in the first sparse chunk.
 Sparse PV remains near 1.15 s per chunk in this one trace. Refinement sums

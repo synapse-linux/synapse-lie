@@ -164,6 +164,16 @@ predicts a same-model speedup. First count how many rows actually pass the
 refinement bound at 128K; it scans all visible rows even when most skip the
 exact dot. [Saved-depth breakdown](../evidence/glm53-index-depth-trace-16k-r1.json).
 
+An offline launch audit counts 371.94 million LIE scorer CTAs across the full
+256K prompt, with 369.17 million passing its coarse causal guard. Kyojin's
+64x128 tile covers 32 times the output area of LIE's 16x16 tile, but its
+eight-warp/F16-score implementation and tiled selection have different work.
+The transferable memory policy is its bounded 256-row by 32,768-key score
+backing (16 MiB by default). LIE's capacity-based F32 backing is 512 MiB at
+256K and feeds two selection passes plus exact refinement. Porting the
+backing policy requires all four stages to agree on tile-local strides and
+global exact order. [Grid and backing audit](GLM53-INDEX-WMMA-BOUND.md).
+
 ### Executed-work geometry, not measured DRAM bandwidth
 
 The saved 16K trace has **2,464 sparse-PV calls**: 11 DSA layers x seven
