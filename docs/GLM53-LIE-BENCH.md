@@ -197,6 +197,21 @@ so no new GPU run, rate or memory-fit result exists. The selected benchmark
 can be profiled in a separate diagnostic window after canonical PP/TG, using
 the depth-trace reader to split resident and streaming selector costs.
 
+Review a completed `core` JSONL with `tools/glm53-core-rate-review.py` against
+its frozen physical-ID file, prompt length and capacity. It requires exactly
+one complete C1 sample, uncached 2K prefill, 128 actual one-token decode
+steps, `finish=length`, matching input IDs and positive executor timers. It
+rejects an early natural stop rather than labeling a shorter generation
+TG128. PP/TG are recomputed from the job's `prefill_ns` and `decode_ns`;
+output-ID SHA256 uses the same compact-JSON convention as the saved 16K
+comparison. The reviewer does not prove model/binary identity or command exit
+on its own: join it to the runner's admission, source hashes, model stat,
+command result and collection receipt. A replay of the retained 16K JSONL
+reproduces 284.971193 PP / 11.888553 TG and the saved output-ID hash. The
+same reviewer independently reproduces the control and imports rates and
+hashes from their raw JSONLs as well.
+[Three-arm replay](../evidence/glm53-core-rate-review-local-r1/comparison.json).
+
 For long-context comparisons, **physical prompt length and context capacity
 are different quantities**. Both the shared `core` suite and the GLM
 `glm-quality` suite require `prompt_tokens <= context_capacity - tg`. With

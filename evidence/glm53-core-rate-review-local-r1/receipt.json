@@ -1,0 +1,21 @@
+{
+  "schema": "synapse-lie.glm53-core-rate-review-local.v1",
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-09T23:34:05.433690+00:00",
+  "scope": "CPU-only replay and rejection tests on retained 16K original-model JSONL; no new GPU/model run",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "tests/glm53_core_rate_review_test.py"
+  ],
+  "exit_code": 0,
+  "review_command_exit_code": 0,
+  "review_json_sha256": "38f3aade6c7227530c773717be2d3606649328461b50797d2ec50492c1e4b331",
+  "reviewer_sha256": "ef880edfcf7f673b360daf28f6816f9263d465cfe953efacc7c5161407d8a2a6",
+  "test_sha256": "3736f482d257fe2793f84bf1b4fff2abbb371675e457fcb3a55a2a05178b2c16",
+  "test_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test_stderr_sha256": "41919cc1849a5baca889b145de1b4eb93cc6286c4e6b996e80ebf7981eee9f1c",
+  "three_arm_comparison_sha256": "e04fec7a4d8f8f1fef1f8c8dfac49056766dbcf2ed64d963a79766406a3b2445",
+  "three_arm_comparison_exit_code": 0
+}

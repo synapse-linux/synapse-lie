@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM canonical rate review prepared offline — 2026-10-09 UTC
+
+An independent core-JSONL reviewer now checks the exact physical input,
+one uncached C1 2K-chunk prefill, 128 completed greedy decode steps and
+positive executor timers before reporting PP/TG. It rejects an early stop,
+changed prompt, cache hit or invalid timer in focused tests. Replaying the
+three retained original-model 16K JSONLs reproduces all saved PP/TG values,
+raw timer durations and identical output-ID hashes; the best remains
+284.971193 PP / 11.888553 TG. This validates the reviewer,
+not long-context inference; `.155` must still become reachable and pass a
+fresh GPU admission. [Three-arm replay](../evidence/glm53-core-rate-review-local-r1/comparison.json),
+[benchmark contract](GLM53-LIE-BENCH.md).
+
 ## GLM .155 long-context window prepared offline — 2026-10-09 UTC
 
 The existing one-command .155 runner now has a separate long-context plan
