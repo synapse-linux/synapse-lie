@@ -30,6 +30,7 @@ struct lie_cuda_qwen_weight_prepare {
     float calibration_value,table_scale_value,rope_host[32];
     lie_cuda_span rope;
     uint32_t rope_ready;
+    const lie_qwen_modelopt_ple_view *verified_modelopt_ple;
     lie_cuda_qwen_weight_resident resident;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
@@ -616,6 +617,40 @@ static lie_status modelopt_resident_bf16(lie_cuda_qwen_weight_prepare *p,
     if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
     return release_temporary(p,converted,e);
 }
+static lie_status modelopt_direct_bf16(lie_cuda_qwen_weight_prepare *p,
+    const lie_weight_component *c,uint32_t count,lie_cuda_span *out,lie_error *e) {
+    if(!c || !c->info || !out || !count ||
+       (c->info->dtype!=LIE_WEIGHT_BF16 && c->info->dtype!=LIE_WEIGHT_F16 &&
+        c->info->dtype!=LIE_WEIGHT_F32) ||
+       c->info->bytes!=(uint64_t)count*(c->info->dtype==LIE_WEIGHT_F32?4:2))
+        return fail(e,LIE_UNSUPPORTED,"Unsupported ModelOpt direct BF16 source");
+    for(unsigned i=0;i<MAX_LOANS;++i)if(!p->loans[i]) {
+        lie_status s=lie_cuda_weight_source_component(p->source,c,p->loans+i,e);
+        if(s!=LIE_OK)return s;
+        if(c->info->dtype==LIE_WEIGHT_BF16 && p->resident.take && !out->data && !out->bytes) {
+            s=p->resident.take(p->resident.context,p->loans+i,out,e);
+            if(s!=LIE_OK)return s;
+            return valid_span(*out,(uint64_t)count*2,2)?LIE_OK:
+                fail(e,LIE_INVALID,"Detached ModelOpt BF16 tensor has invalid extent");
+        }
+        s=resident(p,(uint64_t)count*2,out,e);if(s!=LIE_OK)return s;
+        lie_cuda_span input=lie_cuda_weight_tensor_span(p->loans[i]);
+        if(span_overlap(*out,(uint64_t)count*2,input,c->info->bytes))
+            return fail(e,LIE_INVALID,"ModelOpt BF16 output overlaps source loan");
+        if(c->info->dtype==LIE_WEIGHT_BF16) {
+            cudaError_t code=cudaMemcpyAsync(out->data,input.data,(size_t)count*2,
+                cudaMemcpyDeviceToDevice,(cudaStream_t)p->stream);
+            if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+        } else {
+            lie_cuda_weight_bf16_cast_args cast={.abi_version=1,.struct_bytes=sizeof(cast),
+                .count=count,.dtype=c->info->dtype,.stream=p->stream,
+                .input=input,.output=*out};
+            s=lie_cuda_weight_bf16_cast_enqueue(&cast,e);if(s!=LIE_OK)return s;
+        }
+        return lie_cuda_weight_tensor_retire(p->loans+i,e);
+    }
+    return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt BF16 source loan slots exhausted");
+}
 lie_status lie_cuda_qwen_modelopt_branch_prepare(lie_cuda_qwen_weight_prepare *p,
     const lie_qwen_modelopt_branch_view *host,uint32_t kind,lie_qwen_norm_mode mode,
     lie_cuda_qwen_modelopt_branch_weights *out,lie_error *e) {
@@ -1194,6 +1229,38 @@ static lie_status moe_prepare(lie_cuda_qwen_weight_prepare *p,const lie_qwen_moe
 failed:
     p->failed=1;return s;
 }
+lie_status lie_cuda_qwen_modelopt_ple_check(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_ple_view *host,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !host->ngram)return fail(e,LIE_INVALID,"Missing ModelOpt PLE hash view");
+    p->verified_modelopt_ple=NULL;
+    lie_qwen_ngram_info ni;s=lie_qwen_ngram_get_info(host->ngram,&ni,e);if(s!=LIE_OK)return s;
+    const uint64_t *expected[]={ni.multipliers,ni.offsets,ni.sizes};
+    for(unsigned i=0;i<3;++i) {
+        const lie_weight_component *c=host->constant+i;
+        uint32_t count=i?ni.heads:ni.n;
+        if(!c->info || c->info->dtype!=LIE_WEIGHT_I64 ||
+           c->info->bytes!=(uint64_t)count*8 ||
+           c->info->bytes>sizeof(p->constant_bytes[i]))
+            return fail(e,LIE_INVALID,"Invalid ModelOpt PLE I64 hash source");
+        lie_cuda_span device;s=take_component(p,c,&device,e);if(s!=LIE_OK)goto failed;
+        p->host_pending=1;
+        cudaError_t code=cudaMemcpyAsync(p->constant_bytes[i],device.data,(size_t)c->info->bytes,
+            cudaMemcpyDeviceToHost,(cudaStream_t)p->stream);
+        if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+        code=cudaStreamSynchronize((cudaStream_t)p->stream);
+        if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+        p->host_pending=0;
+        for(uint32_t j=0;j<count;++j) {
+            uint64_t value=0;
+            for(unsigned k=0;k<8;++k)value|=(uint64_t)p->constant_bytes[i][(size_t)j*8+k]<<(k*8);
+            if(value!=expected[i][j]) {s=fail(e,LIE_INVALID,"ModelOpt PLE hash constants differ from derived values");goto failed;}
+        }
+    }
+    s=retire_all(p,e);if(s!=LIE_OK)goto failed;
+    p->verified_modelopt_ple=host;return LIE_OK;
+failed:p->failed=1;return s;
+}
 lie_status lie_cuda_qwen_ple_check(lie_cuda_qwen_weight_prepare *p,const lie_qwen_model_weights *model,uint32_t ordinal,lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
     const lie_qwen_ple_weights *host=lie_qwen_model_weights_ple(model,ordinal);
@@ -1219,18 +1286,16 @@ lie_status lie_cuda_qwen_ple_check(lie_cuda_qwen_weight_prepare *p,const lie_qwe
 failed:
     p->failed=1;return s;
 }
-lie_status lie_cuda_qwen_ple_scale(lie_cuda_qwen_weight_prepare *p,const lie_qwen_ple_weights *host,float *out,lie_error *e) {
-    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
-    if(!host || !out || !lie_qwen_ple_weights_checked(host))return fail(e,LIE_INVALID,"Original PLE scale requires verified constants and a destination");
-    lie_qwen_ple_sources sources;s=lie_qwen_ple_weights_sources(host,&sources,e);if(s!=LIE_OK)return s;
-    if(!sources.table_scale.info) {*out=1.f;return LIE_OK;}
+static lie_status ple_scale_component(lie_cuda_qwen_weight_prepare *p,
+    const lie_weight_component *component,float *out,lie_error *e) {
+    if(!component->info) {*out=1.f;return LIE_OK;}
     const uint32_t casts[]={0,LIE_LPOINT_BOOL_F32,LIE_LPOINT_U8_F32,LIE_LPOINT_I8_F32,
         LIE_LPOINT_U16_F32,LIE_LPOINT_I16_F32,LIE_LPOINT_F16_F32,LIE_LPOINT_BF16_F32,
         LIE_LPOINT_U32_F32,LIE_LPOINT_I32_F32,0,LIE_LPOINT_U64_F32,LIE_LPOINT_I64_F32,LIE_LPOINT_F64_F32,
         LIE_LPOINT_F8_E4M3_F32};
-    lie_weight_dtype dtype=sources.table_scale.info->dtype;
+    lie_weight_dtype dtype=component->info->dtype;
     if(dtype<LIE_WEIGHT_BOOL || dtype>LIE_WEIGHT_F8_E4M3)return fail(e,LIE_INVALID,"Unsupported PLE table scale dtype");
-    lie_cuda_span input;s=take_component(p,&sources.table_scale,&input,e);if(s!=LIE_OK)goto failed;
+    lie_cuda_span input;lie_status s=take_component(p,component,&input,e);if(s!=LIE_OK)goto failed;
     lie_cuda_span value=input;
     if(dtype!=LIE_WEIGHT_F32) {
         lie_cuda_span guard;s=allocate(p,4,&guard,e);if(s!=LIE_OK)goto failed;
@@ -1250,6 +1315,59 @@ lie_status lie_cuda_qwen_ple_scale(lie_cuda_qwen_weight_prepare *p,const lie_qwe
     if(!isfinite(p->table_scale_value)) {s=fail(e,LIE_INVALID,"Nonfinite PLE table scale");goto failed;}
     s=retire_all(p,e);if(s!=LIE_OK)goto failed;
     *out=p->table_scale_value;return LIE_OK;
+failed:p->failed=1;return s;
+}
+lie_status lie_cuda_qwen_ple_scale(lie_cuda_qwen_weight_prepare *p,const lie_qwen_ple_weights *host,float *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !out || !lie_qwen_ple_weights_checked(host))return fail(e,LIE_INVALID,"Original PLE scale requires verified constants and a destination");
+    lie_qwen_ple_sources sources;s=lie_qwen_ple_weights_sources(host,&sources,e);if(s!=LIE_OK)return s;
+    return ple_scale_component(p,&sources.table_scale,out,e);
+}
+lie_status lie_cuda_qwen_modelopt_ple_scale(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_ple_view *host,uint32_t which,float *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !out || host!=p->verified_modelopt_ple || which>1 ||
+       (which==1 && host->kind!=LIE_QWEN_PLE_NVFP4))
+        return fail(e,LIE_INVALID,"ModelOpt PLE scale requires checked view and valid scalar selection");
+    return ple_scale_component(p,which?&host->table_scale_2:&host->table_scale,out,e);
+}
+lie_status lie_cuda_qwen_modelopt_ple_prepare(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_ple_view *host,lie_qwen_norm_mode mode,
+    lie_cuda_qwen_modelopt_ple_weights *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !out || host!=p->verified_modelopt_ple ||
+       (mode!=LIE_QWEN_NORM_SCALE && mode!=LIE_QWEN_NORM_DELTA) ||
+       !host->key.info || !host->value.info ||
+       host->key.info->rank!=2 || host->value.info->rank!=2 ||
+       host->key.info->shape[1]!=host->value.info->shape[1] ||
+       host->key.info->shape[0]>UINT32_MAX || host->value.info->shape[0]>UINT32_MAX ||
+       host->key.info->shape[1]>UINT32_MAX)
+        return fail(e,LIE_INVALID,"Invalid checked ModelOpt PLE projection geometry");
+    const uint32_t key_rows=(uint32_t)host->key.info->shape[0];
+    const uint32_t value_rows=(uint32_t)host->value.info->shape[0];
+    const uint32_t columns=(uint32_t)host->key.info->shape[1];
+    uint32_t conv_count;
+    s=modelopt_value_count(&host->parameter[3],&conv_count,e);if(s!=LIE_OK)return s;
+    if(!key_rows || !value_rows || !columns ||
+       (uint64_t)key_rows*columns>UINT32_MAX ||
+       (uint64_t)value_rows*columns>UINT32_MAX ||
+       conv_count%key_rows || conv_count/key_rows>32 ||
+       conv_count/key_rows==0)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt PLE projection or convolution extent");
+    const uint32_t taps=conv_count/key_rows;
+    s=modelopt_direct_bf16(p,&host->parameter[3],conv_count,&out->conv,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_direct_bf16(p,&host->key,key_rows*columns,&out->key,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_direct_bf16(p,&host->value,value_rows*columns,&out->value,e);if(s!=LIE_OK)goto failed;
+    lie_cuda_span *norms[]={&out->norm_key,&out->norm_query,&out->norm_conv};
+    for(unsigned i=0;i<3;++i) {
+        uint32_t count;s=modelopt_value_count(&host->parameter[i],&count,e);if(s!=LIE_OK)goto failed;
+        if(count!=key_rows) {s=fail(e,LIE_INVALID,"ModelOpt PLE norm width differs from stream width");goto failed;}
+        s=modelopt_plain_norm(p,&host->parameter[i],count,mode,norms[i],e);
+        if(s!=LIE_OK)goto failed;
+    }
+    s=retire_all(p,e);if(s!=LIE_OK)goto failed;
+    out->key_rows=key_rows;out->value_rows=value_rows;
+    out->columns=columns;out->conv_taps=taps;return LIE_OK;
 failed:p->failed=1;return s;
 }
 lie_status lie_cuda_qwen_moe_prepare(lie_cuda_qwen_weight_prepare *p,const lie_qwen_moe_weights *host,

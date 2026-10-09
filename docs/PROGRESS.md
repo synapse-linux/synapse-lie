@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt PLE cold GPU source — 2026-10-09
+
+The preparation scope now checks ModelOpt n-gram hash vectors through the
+original three GPU-to-HOST retirements, reads both optional table scale
+scalars, and prepares BF16 convolution/key/value plus F32 norms in the
+original source order. The same checked PLE view is required throughout.
+The table mapping/staging, BF16 PLE forward and outer ModelOpt model owner
+remain open. Strict local C17 syntax passes with a declaration-only CUDA
+stub; no GPU qualification or benchmark ran.
+
 ## ModelOpt global embedding/mixer/head source — 2026-10-09
 
 The native preparation scope now supports the original BF16 embedding

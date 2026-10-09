@@ -246,6 +246,25 @@ typedef struct {
 lie_status lie_cuda_qwen_modelopt_tail_prepare(lie_cuda_qwen_weight_prepare *,
     const lie_qwen_modelopt_global_view *,lie_qwen_norm_mode,
     lie_cuda_qwen_modelopt_tail_weights *,lie_error *);
+/* ModelOpt ple_nvfp4: verify the three GPU I64 hash vectors before opening
+ * mapped table shards. Each copy has its original HOST synchronization. The
+ * same checked view must then supply scale and resident projection loading. */
+lie_status lie_cuda_qwen_modelopt_ple_check(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_ple_view *,lie_error *);
+/* Original per-table scalar read; which=0 is weight_scale and which=1 is
+ * weight_scale_2 for NVFP4 tables. Absent scalars resolve to 1. */
+lie_status lie_cuda_qwen_modelopt_ple_scale(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_ple_view *,uint32_t which,float *,lie_error *);
+typedef struct {
+    lie_cuda_span key,value,norm_key,norm_query,norm_conv,conv;
+    uint32_t key_rows,value_rows,columns,conv_taps;
+} lie_cuda_qwen_modelopt_ple_weights;
+/* Invoke after check, mapping/scale and table prefetch. GPU read order is
+ * conv, key, value, then the three F32 cscale norms. BF16 source ownership
+ * transfers directly when the persistent owner permits it. */
+lie_status lie_cuda_qwen_modelopt_ple_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_ple_view *,lie_qwen_norm_mode,
+    lie_cuda_qwen_modelopt_ple_weights *,lie_error *);
 /* Original three GPU -> CPU I64 checks; each concrete copy retires before the
  * existing C17 token/hash metadata check. This HOST synchronization belongs
  * specifically to original cold validation, never serving/inference. */

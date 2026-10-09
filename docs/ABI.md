@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_qwen_modelopt_ple_check` pins one borrowed catalogue PLE view to a
+creator-owned preparation scope after three exact GPU I64 hash checks. The
+same view supplies `lie_cuda_qwen_modelopt_ple_scale` (two optional scalar
+selectors) and `lie_cuda_qwen_modelopt_ple_prepare` (resident BF16 conv,
+key/value and F32 norms). The caller owns table mapping/prefetch and must
+retain the catalogue until the scope closes. These entries submit or retire
+GPU work on the same stream; they do not publish a served model.
+[Scope](ALGORITHM-PARITY.md#modelopt-ple-cold-gpu-source--2026-10-09).
+
 The additive ModelOpt global preparation entries publish a resident BF16
 embedding loan and a final mixer/head pair. A complete BF16 source can be
 transferred through the existing persistent `take` callback; other plain

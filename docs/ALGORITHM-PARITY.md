@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt PLE cold GPU source — 2026-10-09
+
+The pinned `weights.py::ple_nvfp4` first checks three n-gram I64 vectors on
+the GPU and compares each retired HOST copy with derived C17 hash metadata.
+The new ModelOpt preparation entries perform that exact check before a table
+owner may map shards. After table scalar reads and prefetch, they prepare the
+convolution BF16 tensor, BF16 key/value matrices, and three F32 `cscale`
+norms in original order. BF16 source tensors can transfer directly into the
+persistent owner; F16/F32 conversion remains GPU work. Both optional n-gram
+table scales have a GPU-to-HOST scalar path, with 1.0 for absent entries.
+
+The outer ModelOpt owner must still map and stage the selected table rows,
+call these entries in order, and bind a BF16 PLE forward. This block is
+source-only: strict local C17 syntax passes with a declaration-only CUDA
+stub, while CUDA compilation, numerical output and throughput remain open.
+
 ## ModelOpt global text weight phases — 2026-10-09
 
 The C17 ModelOpt preparation scope now handles the global embedding before

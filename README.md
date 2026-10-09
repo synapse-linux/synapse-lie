@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt PLE cold-load source now verifies the original n-gram constants
+on GPU and prepares its BF16 convolution/projections and F32 norms in pinned
+order. Table mapping/staging, BF16 PLE forward and the outer model owner are
+still to be connected. [Parity scope](docs/ALGORITHM-PARITY.md#modelopt-ple-cold-gpu-source--2026-10-09).
+
 The ModelOpt source conversion now also composes the BF16 hyper-connection
 read-out and the mixed MXFP8/block-FP8/BF16 shared-expert MoE path on CUDA.
 The BF16 HC resident weight path now converts its down/up matrices and F32
