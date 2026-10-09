@@ -309,6 +309,15 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   retained original MODE2 PTX fixture has `slots9`, so it does not qualify the
   selected `slots11` generated layout or numerical result. That comparison
   remains open. [Exact source/build boundary](benchmarks/2026-10-09/mlx-qsa-hc-current-source-r1.json).
+- [x] The `67cbe72f` build, including the corrected PLE gate dot order,
+  generates the same 2048 output IDs as pinned TensorFold for one physical
+  8192-token AR input. Both arms use SSD PLE, KV8, 2048-row prompt pieces and
+  the 262144-token logical window; both exit 0. The independent postflight
+  verifies the original lease free, own processes/containers absent, GPU free
+  and 16 collected evidence hashes. This is a current-build output control,
+  not intermediate numerical or performance acceptance. In this single run,
+  native/original decode is 27.58/32.8 tokens/s; the gap remains open.
+  [Exact receipt](benchmarks/2026-10-09/mlx-current-correctness-67cbe72f-r1.json).
 - [x] The selected source edits through `72c3b0d8` now compile and link
   together on dedicated `.158`: attention gate first-value sum and vector
   transport, PLE gate BF16 pair product/vector transport, PLE convolution

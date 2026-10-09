@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current patched MLX 8K output control — 2026-10-09
+
+The `67cbe72f` binary with the corrected PLE gate reduction completed one
+matched-SSD original/native AR control at physical 8192 tokens, 2048 generated
+tokens, KV8, chunk2048 and context262144. Both arms exited0 and all2048 IDs
+matched. Independent postflight verified the original `.158` lease free, own
+processes and containers absent, GPU free, reference stopped, model metadata
+unchanged and all16 collected file hashes. The single native/original decode
+rates were27.58/32.8 tokens/s; intermediate State/logits, fault behavior and
+repeatable performance remain open. No .157 work occurred.
+[Exact receipt](benchmarks/2026-10-09/mlx-current-correctness-67cbe72f-r1.json).
+
 ## Selected PLE convolution generated-code boundary — 2026-10-09
 
 Read-only disassembly of the hash-matched original cubin and current native

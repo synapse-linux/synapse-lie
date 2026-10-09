@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` current MLX output-control window closed — 2026-10-09
+
+The `67cbe72f` native binary and pinned original each completed one
+matched-SSD 8K/2048 text AR arm under the original nonblocking `.158` lease
+`66306/35395086`. Both arms and controller exited0; all2048 output IDs
+matched. Independent postflight reacquired the free lease, found owned
+processes/containers absent and GPU free, and verified the reference stopped
+and model metadata unchanged. The16 remote evidence files were collected to
+the persistent worktree and independently SHA-256 checked. Native/original
+decode in this single control was27.58/32.8 tokens/s; no performance parity
+or future GPU admission follows. No `.157` action occurred.
+[Exact receipt](benchmarks/2026-10-09/mlx-current-correctness-67cbe72f-r1.json).
+
 ## Dedicated `.158` PLE gate dot-order build closed — 2026-10-09
 
 The single hash-pinned `ple.cu` correction compiled and linked under the

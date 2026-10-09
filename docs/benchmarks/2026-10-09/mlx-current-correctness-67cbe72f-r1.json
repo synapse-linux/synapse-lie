@@ -1,0 +1,80 @@
+{
+  "schema": "synapse-lie.mlx-current-correctness.v1",
+  "date": "2026-10-09",
+  "scope": "One matched-SSD original/native patched MLX text AR correctness control on the current PLE gate dot-order build; no intermediate-tensor or repeatable-performance claim",
+  "native_source_commit": "67cbe72fc1d330686fdb5848c91ebf3bcd29e588",
+  "native_binary_sha256": "343ab50809e206fdf7d13e99ba5c53a4e5b959462312ceacc138281d66633052",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "model_id": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+  "model_revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "input": {
+    "physical_tokens": 8192,
+    "name": "context_8192_t0",
+    "file_sha256": "19aea64c0714ecc60ee86d77620a3b3ae679403ee93134c919890f119e0f5374",
+    "packed_i32_le_sha256": "9781933013121cc0c81d11ed5c28bc5ee56c482eb8442ae3bc7cbf151c5f7f60"
+  },
+  "options": {
+    "logical_context": 262144,
+    "prefill_chunk": 2048,
+    "kv_bits": 8,
+    "ple_storage_native": "ssd",
+    "ple_storage_original": "ssd",
+    "serial_ar": true,
+    "mtp_depth": 0,
+    "vision": false,
+    "output_tokens": 2048,
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95,
+    "seed": 1234,
+    "warmups": 0,
+    "repetitions": 1
+  },
+  "result": {
+    "controller_exit": 0,
+    "transport_exit": 0,
+    "native_arm_exit": 0,
+    "original_arm_exit": 0,
+    "output_ids_equal": 2048,
+    "output_ids_sha256": "f638a8c2466923c76d5648c4dff4f941c8828e403e2d65a087186d32a49fee47",
+    "native_prefill_tps": 2154.090804725482,
+    "original_prefill_tps": 2254.0171692714066,
+    "native_decode_tps": 27.58,
+    "original_decode_tps": 32.8,
+    "thermal": {
+      "native_samples": 102,
+      "original_samples": 73,
+      "native_max_gpu_c": 61,
+      "original_max_gpu_c": 64,
+      "violations": 0
+    }
+  },
+  "independent_postflight": {
+    "exit": 0,
+    "original_lease_device_inode": [66306, 35395086],
+    "owned_identities_absent": 2,
+    "owned_containers_absent": true,
+    "gpu_free": true,
+    "reference_stopped": true,
+    "model_stats_unchanged": true,
+    "remote_files_collected_and_sha256_verified": 16
+  },
+  "evidence_root": "evidence/mlx-current-correctness-67cbe72f-r1",
+  "evidence_sha256": {
+    "controller.py": "98cfa0176b67eafdd57d3dc9648b377d028dff9b01f2a37074e0630e3685d4e6",
+    "launch.py": "943e4b1b549c5095240c7af20d5d0b9011ffb1e78354e02db5a0d228bb0b87fb",
+    "postflight.py": "4308d3bbb6b472a83ac05ed3851e6fd25538916bb8ad00928251412a19a9bfbe",
+    "postflight.json": "826335488de606449115b6cf180dd2147e9ba7c5ba84dca9bc7776d5aeeb0c99",
+    "remote/comparison-run.json": "e88a4b1ec96f43259e8a0521569f4a16cf35b879147ab40cf2d61bcad28f8dd4",
+    "remote/context_8192_t0-native.jsonl": "10ded0b8e7fa65dd90e471182853db57b8389af5a2c5315002ba27aa2071f113",
+    "remote/context_8192_t0-original.jsonl": "4f61f4cc3bfe08d389e0ab94e6e20de5c4bde34c2ad6e99f845e8e00252c048c"
+  },
+  "acceptance": {
+    "current_build_output_id_control": true,
+    "whole_algorithm_parity": false,
+    "intermediate_state_and_logit_parity": false,
+    "gpu_fault_parity": false,
+    "repeatable_performance_parity": false
+  }
+}
