@@ -61,6 +61,22 @@ is the source-matched default.
 | `bf16.py::_b16mm/_reduce` | `qwen_bf16_mm.cu`, `cuda_qwen_bf16_mm_contract.c` | Shape, BM16/BM128, BN64, BK64 and split-K policy are mapped. Aligned input now queues up to three same-CTA K64 copies with `cp.async` before four ordered K16 WMMA steps; an unaligned stride or unavailable large shared-memory opt-in keeps the single-tile path. The original uses one `tl.dot` over K64 with `num_stages=3`. Generated instruction sequence, numerical outputs and performance remain unverified. The F32 split reduction follows the same slice order. |
 | `nvfp4.py::_fp4mm/_reduce` | `nvfp4_shared.cu`, `cuda_nvfp4_shared_contract.c` | Pattern-BF16 shared expert weights queue up to three K16 tiles with `cp.async` on aligned inputs; the packed-code path and unaligned fallback keep scalar staging. The shape-only `split_for` overrides now apply in every row bucket as the pinned source does, preserving K slice count and ordered reduction. A 1,060-case source differential found 27 mismatches before this correction and none afterward. Split-K reduction now launches a 1,024-cell tile with four warps, matching the pinned `BLOCK=1024, num_warps=4` call and retaining ordered F32 addition per cell. Triton's actual stage schedule is compiler-selected for the default call; numerical output and throughput are unverified. |
 
+For ModelOpt PLE, pinned `host_table.py::BF16Table` gathers BF16 bits and
+`glue.py::_ple_embed_bf16` applies its optional table scale in the GPU embed.
+Pinned `FP8Table` and `NVFP4Table` instead convert only selected rows to BF16
+on the host, including their own table scale, so the GPU embed uses scale one.
+The native `qwen_ple_weights.c` mapped gather and `cuda_modelopt_bind_ple.c`
+select the same two branches; `ple.cu::embed_bf16` keeps BF16 rounding before
+its F32 group sums. This is source correspondence, not row-byte or projection
+output equality for the unidentified checkpoint.
+
+Pinned `nvfp4_moe.py::moe` uses BF16 expert slots for prompt and F32 slots for
+decode. Its shared down projection requests F32 from a pattern-FP4 table, but
+an MXFP8/block-FP8 face returns BF16 and PyTorch casts that slot to F32.
+`cuda_nvfp4_moe.c` follows the first route; `cuda_nvfp4_face_moe.c` follows
+the second through its BF16-to-F32 slot copy. The selected shared dtype and
+actual GPU slot values still need checkpoint-bound comparison.
+
 ## Weight construction decisions inspected in source
 
 The following checks compare the pinned `weights.py::load` ModelOpt branch
