@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX attention operator boundary — 2026-10-10
+
+The active [1:1 roadmap](ALGORITHM-PARITY.md) now separates already qualified
+attention chunk/merge arithmetic from open full-model KV transitions. The
+existing direct original/native equal-input CUDA comparison matches 248 fields
+over 13 dense/sparse, BF16/KV8 and one-to-three-stream cases through a 1M
+operator capacity. The current 8K/64K model witnesses are only C1. This source
+review did not change inference code or run a new test; mixed/high-context
+model acceptance and performance remain open.
+
 ## Patched MLX terminal EOS in collective comparison — 2026-10-10
 
 The simplified collective comparison client now includes a terminal EOS in

@@ -3,10 +3,13 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **19 checked, 21 open**. Two checks expose previously
+Current checklist: **20 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
-attention-preparation checks below are source reviews.
+attention-preparation checks below are source reviews. The attention
+chunk/merge check uses an earlier direct original/native CUDA operator
+comparison as well as source correspondence; it does not qualify the full
+model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
 This short list is the working gate for the pinned patched MLX model on one
@@ -128,8 +131,22 @@ and the text frontend on their separate tracks.
 - [ ] Qualify QSA generated register/reduction behavior, selected IDs and
   sparse attention values across additional inputs and high-context mixed
   streams on the current original-weight GPU build.
-- [ ] Match attention chunk matrix inputs, merge and KV-cache position/commit
-  transitions at the selected contexts.
+- [x] Match selected attention chunk inputs and merge at the operator boundary.
+  Pinned `attention._chunk/_merge_row` are shared by standalone and
+  `attn_multi` wrappers; the native `attention.cu` uses the common BF16/KV8
+  chunk and merge bodies with the same dense/sparse row lengths, five-chunk
+  scratch stride and per-stream cache table selection. The existing direct
+  equal-input CUDA qualification compares 248 complete fields over 13 cases,
+  including 1–3 streams, BF16/KV8, dense/sparse rows and capacities through
+  1048576; all fields match byte for byte. The current 8K/64K original-weight
+  C1 State/logit witnesses cover a narrower model route. This mark concerns
+  the implemented operator, not whole-model concurrent/high-context acceptance.
+  [Direct operator qualification](CUDA-ATTN-MULTI.md#current-qualification),
+  [matrix source mapping](CUDA-ATTENTION-MATRIX-SOURCE.md).
+- [ ] Match KV-cache position/commit transitions across mixed concurrent
+  requests and the selected long contexts in the current original-weight
+  build. The direct attention operator comparison supplies cache inputs and
+  does not prove that the complete engine produces/commits those inputs.
 - [x] Match selected SSD PLE lookup and forecast order at source level.
   `SSDTable.gather/_reads` and `row_read.c` use sorted unique physical rows,
   component-major adjacent runs capped at 1 MiB, up to 16 striped readers and
