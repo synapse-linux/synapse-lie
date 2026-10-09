@@ -36,6 +36,11 @@ GLM candidate's throughput.
 The frozen final-gate executables confirm this register change in the
 *composed* active paired BN64 kernel: saved index control uses 102 VGPR and
 lossless imports uses 96, both with 17,536 LDS bytes and zero private bytes.
+The C17 planner selects BN64 for each full 2048-token/top-8 chunk: 16,384
+assignments exceed its 4,608-assignment down-tile threshold, and the chunk
+meets the 1024-token paired-tile threshold. Thus this is the relevant paired
+kernel for the eight full chunks of the frozen 16K comparison. This is a
+source dispatch check, not a measured per-kernel rate.
 gfx1151 allocates wave32 VGPRs in 24-register blocks, so this crosses the
 120-to-96 allocation threshold. With a four-SIMD WGP and 256-thread CTA,
 register capacity alone rises from six to eight CTAs per WGP. A 512- or

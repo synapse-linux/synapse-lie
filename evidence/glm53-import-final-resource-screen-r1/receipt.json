@@ -4,6 +4,17 @@
   "gpu_run": false,
   "binaries_unchanged": true,
   "method": "llvm-objdump --offloading then llvm-readelf --notes; select actual paired IQ2 BN64 and scaled Q2 BN48 instantiations from routed device bundle",
+  "canonical_full_chunk_dispatch": {
+    "source": "src/models/glm53/qwen_routed_layout.c",
+    "tokens": 2048,
+    "slots": 8,
+    "experts": 288,
+    "assignments": 16384,
+    "sixteen_times_experts": 4608,
+    "pair_tile": 64,
+    "down_tile": 48,
+    "scope": "Source-planner result for every full 2048-token chunk; not a measured dispatch trace or GPU result."
+  },
   "resource_model": {
     "vgpr_per_simd32": 1536,
     "vgpr_allocation_granule": 24,

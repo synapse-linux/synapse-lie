@@ -40,6 +40,8 @@ both composed imports; on gfx1151 this crosses a 24-register allocation
 boundary and raises the register/LDS-only CTA ceiling from six to seven.
 The Q2 BN48 F16 specialization moves 96→97 VGPR, but its 18,560-byte LDS
 footprint already caps both variants at six CTAs under the same model.
+The C17 planner selects exactly BN64 IQ2 and BN48 Q2 for every full
+2048-token/top-8 chunk, including the frozen eight-chunk 16K contract.
 These are potential-residency calculations, not measured occupancy or PP/TG.
 No frozen binary, plan, model or GPU job changed.
 [Exact code-object receipt](../evidence/glm53-import-final-resource-screen-r1/receipt.json).

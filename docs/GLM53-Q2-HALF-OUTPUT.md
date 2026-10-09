@@ -47,8 +47,10 @@ unknown gain. [Specialization audit](../evidence/glm53-q2-half-specialization-lo
 
 The frozen final-gate binaries retain that BN48 crossing: lossless imports
 use 96 VGPR and the all-imports F16 specialization uses 97. gfx1151 allocates
-these as 96 and 120 registers per wave. For this 256-thread/18,560-LDS-byte
-CTA, however, a 512- or 1,024-byte LDS allocation granule permits six CTAs
+these as 96 and 120 registers per wave. The C17 planner selects BN48 for
+every full 2048-token/top-8 chunk because 16,384 assignments exceed its
+4,608-assignment threshold. For this 256-thread/18,560-LDS-byte CTA, however,
+a 512- or 1,024-byte LDS allocation granule permits six CTAs
 per WGP; the register bounds are eight and six respectively. Thus the
 simple register/LDS model permits six CTAs in *both* arms. This is not a
 runtime occupancy measurement, and it does not settle the benefit of the
