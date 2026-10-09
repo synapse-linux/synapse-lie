@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## KV8 attention one-file build and generated PTX — 2026-10-09
+
+Source `d3a15261` was applied after checking the `f61688ac` attention file hash
+and compiled on the dedicated `.158` under its original lease. Only
+`attention.cu` recompiled; `synapse-lie-bench` linked. The successful supervisor,
+child and build exited 0 in 13.9 seconds. Independent postflight confirms the
+source and binary hashes, free lease, no own live process and zero thermal
+violations in 15 observations. The selected QSA/KV8 PTX keeps the same 64 MMA,
+256 FP32x2 multiplies and 132 BF16 pair conversions, while collective fault
+reductions decrease 5→4 and static conditional branches 115→98. These are
+generated-code counts, not measured throughput.
+
+The first transfer script had an incorrect base revision; its supervised build
+refused the source before mutation and exited 1. The corrected build and both
+postflights are preserved. A focused synthetic test build exited 2 because this
+benchmark build tree does not contain the `test-cuda-attention` target; no test
+kernel ran. The full model, numerical fault and performance gates remain open.
+[Build, failure and PTX receipt](benchmarks/2026-10-09/kv8-attention-build-d3a15261-r2.json).
+
 ## Current KV8 attention generated-code audit — 2026-10-09
 
 The cached TensorFold v0.6.1 QSA/KV8 `_chunks` PTX from the matched-SSD
@@ -12,11 +31,9 @@ The native entry also contains fault reductions, status atomics, alignment
 fallbacks and scalar partial stores. The different compiler versions and static
 PTX counts do not assign a share of the measured decode gap to any one cause.
 
-The next source change validates K/V scales at one collective boundary and
-uses non-short-circuit finite predicates in the selected KV8 path. These
-checks still reject invalid values; their output and performance on GPU remain
-unverified because this edited source has not been compiled. The original and
-native cached PTX and exact static counts are in the
+The subsequent source change validates K/V scales at one collective boundary
+and uses non-short-circuit finite predicates in the selected KV8 path. The
+original and base-native cached PTX and exact static counts are in the
 [audit receipt](benchmarks/2026-10-09/kv8-attention-ptx-f61688ac-r1.json).
 
 ## Current patched MLX matched-SSD 8K correctness — 2026-10-09

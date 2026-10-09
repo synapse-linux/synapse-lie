@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` KV8 attention build and focused-test attempt closed — 2026-10-09
+
+The first leased build refused an incorrect source revision in its transfer
+script before mutation (supervisor/child exit 1); an independent check found
+the prior source intact, both owned identities absent and the original lease
+free. The corrected one-file `d3a15261` device-hidden build completed with
+supervisor/child/build exit 0. Independent postflight verified source/binary
+hashes, no own live processes, the original lease `66306/35395086` free and
+zero thermal violations. The selected PTX was read without a GPU job. A new
+leased synthetic-test window exited 2 before GPU execution because the
+benchmark build tree lacks `test-cuda-attention`; its independent postflight
+found no own identities or GPU clients and a free lease. All outcomes remain in
+[the exact receipt](benchmarks/2026-10-09/kv8-attention-build-d3a15261-r2.json).
+No `.157` action occurred. These closed windows grant no future `.158` admission.
+
 ## Dedicated `.158` matched-SSD correctness window closed — 2026-10-09
 
 One `f61688ac` native and one pinned-original TensorFold AR arm used the
