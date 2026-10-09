@@ -1,0 +1,187 @@
+{
+  "schema": "synapse-lie.core19-empty-answer-final-audit.v1",
+  "collected_at_utc": "2026-10-09T18:10:46.357094+00:00",
+  "window": "halo-original-core19-q2-full-20261009-r6",
+  "manifest_sha256": "832d3e32b2ffb85de23a75b232cf53bd6f1c29b5e7282f8a59dac7ded1695548",
+  "task": "break-filter-js-from-html",
+  "task_passed": true,
+  "task_result_sha256": "161031c98b587dfad74b748e1f0d57ee76641cfc9d9240b80895f6fb2c5505c4",
+  "trajectory_sha256": "0dbbf9cdb6eefc352e3704903df37add1eb21969c2ba5bdcb5c86d91ae48812c",
+  "suite_state_at_collection": "RUNNER-02",
+  "core_task_deltas": {
+    "completed": 14,
+    "failed": 0,
+    "cancelled": 0,
+    "generated_tokens": 87460,
+    "reasoning_tokens": 85789,
+    "reasoning_only_stops": 7,
+    "length_in_reasoning": 1,
+    "length_in_answer": 0,
+    "output_validation_errors": 0,
+    "forced_reasoning_tokens": 0
+  },
+  "empty_replies": [
+    {
+      "step": 3,
+      "completion_tokens": 16039,
+      "reasoning_bytes": 57540
+    },
+    {
+      "step": 4,
+      "completion_tokens": 6350,
+      "reasoning_bytes": 21926
+    },
+    {
+      "step": 5,
+      "completion_tokens": 10377,
+      "reasoning_bytes": 38563
+    },
+    {
+      "step": 6,
+      "completion_tokens": 3291,
+      "reasoning_bytes": 12185
+    },
+    {
+      "step": 7,
+      "completion_tokens": 3615,
+      "reasoning_bytes": 14389
+    },
+    {
+      "step": 9,
+      "completion_tokens": 14595,
+      "reasoning_bytes": 53380
+    },
+    {
+      "step": 10,
+      "completion_tokens": 10028,
+      "reasoning_bytes": 37215
+    }
+  ],
+  "json_parser_warnings": 7,
+  "output_length_warnings": 1,
+  "recorded_agent_responses": 13,
+  "empty_completion_tokens": 64295,
+  "client_reported_completion_tokens": 71076,
+  "unreported_completion_tokens": 16384,
+  "empty_plus_truncated_tokens": 80679,
+  "empty_plus_truncated_share": 0.9224674136748228,
+  "channel_scan": {
+    "valid_reasoning_json_objects_with_command_keys": 0,
+    "tool_markers_in_empty_reasoning": 0,
+    "scope": "Saved normalized ATIF reasoning, not raw HTTP or generated token stream."
+  },
+  "offline_controls": {
+    "source_checkpoint": "03ffc4d3",
+    "reasoning_source_sha256": "3a99bed43b41e41418ebe1aa8716d95bb906957d37dfde2a1a19678536752d59",
+    "replay_source_sha256": "5a7591ad846b4b0f3cbf4f9653f55ba5dd50ff95b11789fa4143ceae91d5c26e",
+    "checks": [
+      {
+        "argv": [
+          "./evidence/core19-r6-final-diagnosis/replay",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-10.txt",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-11.txt",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-12.txt",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-13.txt",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-14.txt",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-2.txt",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-3.txt",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-4.txt",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-5.txt",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-6.txt",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-7.txt",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-8.txt",
+          "evidence/core19-r6-final-diagnosis/reasoning-replay/step-9.txt"
+        ],
+        "exit_code": 0,
+        "stdout": "PASS: 351 offline framing cases; 13 saved reasoning bodies.\nSynthetic closing marker/answer; no raw-response or numerical parity claim.\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/asan",
+          "--output-on-failure",
+          "-R",
+          "^(core-reasoning-channel-history|openai-generation-state-http)$"
+        ],
+        "exit_code": 0,
+        "stdout": "Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/reactive-sequence-policy/build/asan\n    Start  68: core-reasoning-channel-history\n1/2 Test  #68: core-reasoning-channel-history ...   Passed    1.76 sec\n    Start 110: openai-generation-state-http\n2/2 Test #110: openai-generation-state-http .....   Passed    7.28 sec\n\n100% tests passed out of 2\n\nTotal Test time (real) =   9.05 sec\n",
+        "stderr": ""
+      }
+    ],
+    "sanitizers": "ASan, UBSan, LeakSanitizer; no suppressions",
+    "framing_cases": 351,
+    "saved_reasoning_bodies": 13,
+    "synthetic_additions": "Closing marker and canary JSON for positive controls; originals replayed without a close marker as negative controls. This is not reconstruction of the raw response.",
+    "archive": {
+      "path": "core19-r6-first-task-offline-checks-2026-10-09.tar.gz",
+      "sha256": "41011db6a37fc52312caa0ceb603d4c4b964bae5010244c8c2634297988be9e4",
+      "scope": "Source, commands, exits and source-artifact hashes; raw benchmark response text remains in local evidence."
+    }
+  },
+  "conclusions": [
+    "Seven normalized empty replies match seven JSON parser warnings and seven independent core thought-only STOPs. No malformed nonempty command JSON is demonstrated by these warnings.",
+    "One length warning and one core length-in-reasoning event reconcile the 16384-token client undercount.",
+    "No core executor/semantic error, cancellation or forced reasoning close during this task.",
+    "No lost answer was reproduced in 351 local framing controls or the shared-core/HTTP fixtures. This does not prove numerical inference or cache parity."
+  ],
+  "open_controls": [
+    "Exact physical input and chunk schedule: cold uninterrupted versus capture-only versus capture/restore; full-logit witness before sampling.",
+    "Record the actual selected terminal token and raw channel boundary in a future qualified run.",
+    "Sampling preset comparison only as a declared separate control, after input/state parity."
+  ],
+  "gpu_status": "NO_NEW_JOB; GPU-dependent diagnosis deferred; active original suite unchanged",
+  "evidence_files": [
+    {
+      "path": "q2/session.json",
+      "sha256": "a092f51d9ad8d0764e77f3c89be60a5086123dd5660e8a0164a53c37da2b7155",
+      "bytes": 9092
+    },
+    {
+      "path": "q2/benchmark/jobs/lie-original-q2-r6-01-break-filter-js-from-html/break-filter-js-from-html__g5U2VJR/result.json",
+      "sha256": "161031c98b587dfad74b748e1f0d57ee76641cfc9d9240b80895f6fb2c5505c4",
+      "bytes": 5215
+    },
+    {
+      "path": "q2/benchmark/jobs/lie-original-q2-r6-01-break-filter-js-from-html/break-filter-js-from-html__g5U2VJR/agent/trajectory.json",
+      "sha256": "0dbbf9cdb6eefc352e3704903df37add1eb21969c2ba5bdcb5c86d91ae48812c",
+      "bytes": 292015
+    },
+    {
+      "path": "q2/benchmark/jobs/lie-original-q2-r6-01-break-filter-js-from-html/break-filter-js-from-html__g5U2VJR/trial.log",
+      "sha256": "7db0c0214ab4b1001866decc74a9d9b52658a187479b38ef414355d3c362c530",
+      "bytes": 2245
+    },
+    {
+      "path": "q2/task-metrics/break-filter-js-from-html-server-log-before.json",
+      "sha256": "aee0d400b38324f467d973a36f36f4f6f08a50dad93136819b93856c01ef2e08",
+      "bytes": 16
+    },
+    {
+      "path": "q2/task-metrics/break-filter-js-from-html-before-api.wire",
+      "sha256": "b4510b990e2346fca96042baa3958110816d12df25e7d6e04214098d67e43f00",
+      "bytes": 5815
+    },
+    {
+      "path": "q2/task-metrics/break-filter-js-from-html-before-prometheus.wire",
+      "sha256": "5e098153be0fd6081c60b7a534e147fd9049f50c05cb5b3bdb3b818aaede4389",
+      "bytes": 11827
+    },
+    {
+      "path": "q2/task-metrics/break-filter-js-from-html-after-api.wire",
+      "sha256": "b495b3bd6e800c18064c826461ab6d3e7b42878f897f35f03f4bed66c4021037",
+      "bytes": 6036
+    },
+    {
+      "path": "q2/task-metrics/break-filter-js-from-html-after-prometheus.wire",
+      "sha256": "965d65affc655a20ebd6dd5930db49bbd9a384cdcf658e1a1cc2663049028d51",
+      "bytes": 11898
+    },
+    {
+      "path": "q2/task-metrics/break-filter-js-from-html-audit.json",
+      "sha256": "d778d579375f6987a25508c6cf5d4b2770a079dd991b2322a840cf11efa3ad38",
+      "bytes": 946
+    }
+  ]
+}

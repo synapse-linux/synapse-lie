@@ -3,6 +3,29 @@
 
 ## Original Mini r6: repeated thought-only replies — October 9
 
+The first task finishes at **18:05:17 UTC with reward 1 and no exception**;
+the 18:10:46 collection observes the suite on `fix-ocaml-gc`. Its final audit
+reconciles all 14 core requests with 13 saved agent replies and one length
+warning. Seven empty replies consume **64,295 tokens** and match seven
+`No valid JSON object found` warnings and seven core thought-only STOPs.
+One additional response reaches the **16,384-token limit while reasoning**;
+its usage is absent from Harbor's final 71,076-token count. The core records
+87,460 generated tokens, of which 85,789 are reasoning. Together the empty
+and truncated replies consume **80,679 tokens (92.2%)**. Executor failures,
+semantic errors, cancellation and forced reasoning-close counters are zero.
+
+The saved empty reasoning contains no valid JSON object with the agent's
+command keys and none of the pinned Gufo tool markers. This does not establish
+the exact original bytes: ATIF normalizes responses. Local C17 framing replay
+of all 13 saved reasoning bodies passes **351 controls** with ASan/UBSan/LSan,
+including byte-at-a-time input and a synthetic close marker plus canary JSON.
+Shared-core reasoning and HTTP channel fixtures also pass. These checks do
+not reproduce a lost answer in the channel layer; they do not qualify logits,
+state restore or an actual sampled EOS. The
+[final first-task audit](validation/core19-r6-first-task-final-audit-2026-10-09.json)
+supersedes the incomplete result count below, while preserving that earlier
+observation. The running benchmark and its profile remain unchanged.
+
 The unmodified original Mini/Harbor run has passed container setup. At
 17:55:25 UTC it has 11 saved trajectory steps and no first-task verifier result.
 Steps 3–7, 9 and 10 contain empty answers and nonempty reasoning: **64,295

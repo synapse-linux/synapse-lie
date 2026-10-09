@@ -3,6 +3,16 @@
 
 ## Original Mini empty-answer audit and local checkpoint — October 9, 2026
 
+The first r6 task subsequently **passes at 18:05:17 UTC**. The final audit
+matches seven empty replies to seven JSON warnings and seven core thought-only
+STOPs, plus one 16,384-token reasoning truncation. These replies consume
+80,679 of the core's 87,460 generated tokens (92.2%). No executor or semantic
+failure is recorded. Local sanitized replay passes 351 framing controls;
+core/HTTP fixtures pass as well, without demonstrating a lost answer in those
+layers. Numerical state/input parity and actual terminal-token observation
+remain open. The [final task audit](development/validation/core19-r6-first-task-final-audit-2026-10-09.json)
+observes task 2 running at 18:10:46 UTC; it is not a suite-completion receipt.
+
 At 17:55 UTC the frozen r6 original-Mini Q2 run remains on its first task,
 with 11 saved steps and no verifier result. Seven saved agent replies contain
 reasoning and no answer/commands, accounting for 64,295 completion tokens.
