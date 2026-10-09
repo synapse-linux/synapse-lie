@@ -9,6 +9,9 @@ Graph capture qualification and GPU parity tests remain open.
 Decode graph capture is now connected in source by row/parity/context key,
 with eager warmup on a new key and replay on subsequent windows. Its CUDA
 build, eager/graph equality and performance remain unverified.
+The startup warm sequence now first captures decode widths at both recurrent
+bank parities, then runs the synthetic prompt and resets State. Higher context
+buckets can still capture on first use.
 
 The C17 ModelOpt model owner now exposes a separate serial prefill consumer.
 It resets the retained State on the shared CUDA queue, commits prompt chunks,

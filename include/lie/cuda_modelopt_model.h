@@ -8,14 +8,15 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_MODEL_ABI 6u
+#define LIE_CUDA_MODELOPT_MODEL_ABI 7u
 typedef struct lie_cuda_modelopt_model lie_cuda_modelopt_model;
 typedef enum {
     LIE_MODELOPT_MODEL_TABLES,LIE_MODELOPT_MODEL_INIT_GPU,
     LIE_MODELOPT_MODEL_READY,LIE_MODELOPT_MODEL_FAILED
 } lie_cuda_modelopt_model_phase;
 typedef enum {
-    LIE_MODELOPT_WARM_IDLE,LIE_MODELOPT_WARM_PREFILL,
+    LIE_MODELOPT_WARM_IDLE,LIE_MODELOPT_WARM_GRAPH,
+    LIE_MODELOPT_WARM_PREFILL,
     LIE_MODELOPT_WARM_RESET,LIE_MODELOPT_WARM_DONE,
     LIE_MODELOPT_WARM_FAILED
 } lie_cuda_modelopt_warm_phase;
@@ -45,7 +46,7 @@ typedef struct {
  * pipeline, runs the original cold weight order, and then admits serial
  * State/Buffers, prefill, decode and serial request control on that queue. Its source uses no HTTP
  * types, Python model forward or CPU neural fallback. Original MTP/vision
- * modules, capacity selection, graph warm and client policy remain separate. */
+ * modules, capacity selection and client policy remain separate. */
 lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *,
     lie_cuda_memory *,lie_io *,lie_wake *,const lie_cuda_modelopt_model_options *,
     lie_cuda_modelopt_model **,lie_error *);
@@ -54,7 +55,9 @@ lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *
  * request forward. ready=1 only after queued State initialization completes. */
 lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *,
     uint32_t *ready,lie_error *);
-/* Original decode.py::warm synthetic prompt: zeros of length
+/* Original startup order: Graphs.warm on each row count and both recurrent
+ * parities when graphs are enabled, then decode.py::warm synthetic prompt:
+ * zeros of length
  * min(prefill_rows+19,capacity), keep_at=max(1,length-1), then discard the
  * retained point and reset State. It uses the existing prefill and CUDA queue
  * and owns no additional thread or stream. A kept-point budget is required.

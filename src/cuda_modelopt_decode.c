@@ -31,6 +31,8 @@ struct lie_cuda_modelopt_decode {
     int32_t starts[2];uint32_t slot;
     uint32_t rows,remaining,stop_eos,kept,emitted,start_position;
     uint32_t resource_held,output_held,borrowed,failed;
+    uint32_t warm_active,warm_done,warm_rows,warm_next,warm_parity,warm_issued;
+    uint32_t warm_cur[LIE_QWEN_MLX_LAYERS];
     uint64_t rounds,ids_capacity;
     lie_cuda_modelopt_decode_phase phase;
 };
@@ -144,7 +146,8 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
     const lie_cuda_modelopt_decode_window *w,uint32_t *accepted,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->view.catalogue);
-    if(!w || !accepted || r->phase!=LIE_MODELOPT_DECODE_IDLE ||
+    if(!w || !accepted || r->warm_active || r->warm_done ||
+       r->phase!=LIE_MODELOPT_DECODE_IDLE ||
        w->abi_version!=LIE_CUDA_MODELOPT_DECODE_ABI || w->struct_bytes!=sizeof(*w) ||
        !w->rows || w->rows>r->view.layout->decode_rows || !w->remaining ||
        w->stop_eos>1 || !w->tokens || !cfg ||
@@ -184,6 +187,96 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
         if(s!=LIE_OK)return poison(r,s);
         r->resource_held=0;
     }
+    return LIE_OK;
+}
+lie_status lie_cuda_modelopt_decode_graph_warm_begin(lie_cuda_modelopt_decode *r,
+    uint32_t rows,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    const lie_cuda_qwen_slot_layout *layout=r->view.state_layout;
+    if(!r->graph || !layout || !r->view.state || !r->view.state->cur ||
+       !r->view.position || *r->view.position ||
+       layout->linear_layers>LIE_QWEN_MLX_LAYERS ||
+       r->phase!=LIE_MODELOPT_DECODE_IDLE || r->warm_active || r->warm_done ||
+       r->resource_held || r->output_held || r->borrowed)
+        return fail(e,LIE_INVALID,"ModelOpt graph warm requires an idle fresh State");
+    if(!rows)rows=r->view.layout->decode_rows;
+    if(!rows || rows>r->view.layout->decode_rows ||
+       rows>r->view.layout->options.capacity)
+        return fail(e,LIE_INVALID,"ModelOpt graph warm rows exceed decode capacity");
+    s=lie_cuda_modelopt_resources_borrow(r->resources,&r->view,
+        &r->resource_ticket,e);
+    if(s!=LIE_OK)return s;
+    r->resource_held=1;
+    for(uint32_t i=0;i<layout->linear_layers;++i)
+        r->warm_cur[i]=r->view.state->cur[i];
+    r->warm_rows=rows;r->warm_next=1;r->warm_parity=0;
+    r->warm_issued=0;r->warm_active=1;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_decode_graph_warm_advance(lie_cuda_modelopt_decode *r,
+    uint32_t *ready,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(!ready || (!r->warm_active && !r->warm_done))
+        return fail(e,LIE_INVALID,"ModelOpt graph warm has no active frontier");
+    *ready=0;if(r->warm_done) {*ready=1;return LIE_OK;}
+    if(!r->warm_issued) {
+        const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->view.catalogue);
+        const lie_cuda_qwen_slot_layout *layout=r->view.state_layout;
+        if(!cfg || !layout || !r->view.state ||
+           !r->view.state->cur || *r->view.position)
+            return poison(r,fail(e,LIE_BACKEND_FAILED,"ModelOpt graph warm State changed"));
+        for(uint32_t i=0;i<layout->linear_layers;++i)
+            r->view.state->cur[i]=r->warm_parity;
+        memset(r->tokens,0,(size_t)r->warm_next*sizeof(*r->tokens));
+        lie_cuda_modelopt_window window={.rows=r->warm_next,.logits=1,
+            .tokens=r->tokens,.tables=r->tables,.layers=r->layers,
+            .layer_capacity=cfg->layers};
+        s=lie_cuda_modelopt_graph_bucket(r->view.layout->options.capacity,
+            r->warm_next,&window.context,e);
+        if(s!=LIE_OK)return poison(r,s);
+        s=lie_cuda_modelopt_resources_step(r->resources,r->resource_ticket,
+            &window,&r->bind,&r->step,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->step.graph=r->graph;
+        uint32_t accepted=0;
+        s=lie_cuda_modelopt_flow_start(r->flow,&r->step,r->ids,
+            (size_t)r->ids_capacity,&accepted,e);
+        if(s!=LIE_OK)return poison(r,s);
+        if(!accepted)return LIE_OK;
+        r->warm_issued=1;return LIE_OK;
+    }
+    uint32_t complete=0;
+    s=lie_cuda_modelopt_flow_advance(r->flow,&complete,e);
+    if(s!=LIE_OK)return poison(r,s);
+    if(!complete)return LIE_OK;
+    lie_cuda_modelopt_compute_args output;
+    s=lie_cuda_modelopt_flow_output(r->flow,&output,e);
+    if(s!=LIE_OK)return poison(r,s);
+    r->output_held=1;
+    if(output.rows!=r->warm_next || !output.finish.logits)
+        return poison(r,fail(e,LIE_BACKEND_FAILED,"ModelOpt graph warm output differs from window"));
+    s=lie_cuda_modelopt_flow_output_retire(r->flow,e);
+    if(s!=LIE_OK)return poison(r,s);
+    r->output_held=0;
+    s=lie_cuda_modelopt_flow_discard(r->flow,e);
+    if(s!=LIE_OK)return poison(r,s);
+    r->warm_issued=0;
+    if(++r->warm_next<=r->warm_rows)return LIE_OK;
+    if(!r->warm_parity) {r->warm_parity=1;r->warm_next=1;return LIE_OK;}
+    const lie_cuda_qwen_slot_layout *layout=r->view.state_layout;
+    for(uint32_t i=0;i<layout->linear_layers;++i)
+        r->view.state->cur[i]=r->warm_cur[i];
+    s=lie_cuda_modelopt_resources_retire(r->resources,r->resource_ticket,e);
+    if(s!=LIE_OK)return poison(r,s);
+    r->resource_held=0;
+    r->warm_active=0;r->warm_done=1;*ready=1;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_decode_graph_warm_release(lie_cuda_modelopt_decode *r,
+    lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(!r->warm_done || r->warm_active || r->resource_held ||
+       r->phase!=LIE_MODELOPT_DECODE_IDLE)
+        return fail(e,LIE_INVALID,"ModelOpt graph warm is not complete");
+    r->warm_done=0;r->warm_rows=r->warm_next=r->warm_parity=0;
     return LIE_OK;
 }
 lie_status lie_cuda_modelopt_decode_advance(lie_cuda_modelopt_decode *r,
@@ -283,14 +376,17 @@ lie_status lie_cuda_modelopt_decode_snapshot(lie_cuda_modelopt_decode *r,
         .kept=r->kept,.emitted=r->emitted,.borrowed=r->borrowed,
         .failed=r->failed,.rounds=r->rounds,.graphs=r->graph!=NULL,
         .captures=graph.captures,.graph_warmups=graph.eager_warmups,
-        .graph_replays=graph.replays};
+        .graph_replays=graph.replays,.warm_active=r->warm_active,
+        .warm_done=r->warm_done,.warm_rows=r->warm_rows,
+        .warm_next=r->warm_next,.warm_parity=r->warm_parity};
     return LIE_OK;
 }
 lie_status lie_cuda_modelopt_decode_close(lie_cuda_modelopt_decode **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt decode close destination");
     lie_cuda_modelopt_decode *r=*out;if(!r)return LIE_OK;
     lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
-    if(r->borrowed || (!r->failed && r->phase!=LIE_MODELOPT_DECODE_IDLE))
+    if(r->borrowed || (!r->failed &&
+       (r->phase!=LIE_MODELOPT_DECODE_IDLE || r->warm_active)))
         return fail(e,LIE_INVALID,"ModelOpt decode retains an active result or window");
     if(r->failed && r->sampler) {
         s=lie_cuda_sampling_streams_abort(r->sampler,e);if(s!=LIE_OK)return s;

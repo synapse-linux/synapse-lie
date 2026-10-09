@@ -207,13 +207,21 @@ lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *r,
     if(r->phase==LIE_MODELOPT_MODEL_READY) {*ready=1;return LIE_OK;}
     return fail(e,LIE_INVALID,"ModelOpt model has an invalid phase");
 }
+static lie_status warm_prefill_start(lie_cuda_modelopt_model *r,lie_error *e) {
+    uint32_t keep_at=r->warm_rows>1?r->warm_rows-1:1;
+    lie_status s=lie_cuda_modelopt_prefill_begin_kept(r->prefill,r->warm_tokens,
+        r->warm_rows,keep_at,e);
+    if(s!=LIE_OK)return s;
+    r->warm_phase=LIE_MODELOPT_WARM_PREFILL;
+    return LIE_OK;
+}
 lie_status lie_cuda_modelopt_model_warm_begin(lie_cuda_modelopt_model *r,
     lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_MODELOPT_MODEL_READY ||
        r->warm_phase!=LIE_MODELOPT_WARM_IDLE ||
        r->decode_borrowed || r->prefill_borrowed || r->serial_borrowed ||
-       !r->prefill || !r->resources || !r->completion ||
+       !r->decode || !r->prefill || !r->resources || !r->completion ||
        !r->options.prefill.kept_device_budget_bytes)
         return fail(e,LIE_INVALID,"ModelOpt synthetic warm needs idle retained-point resources");
     uint64_t rows=(uint64_t)r->options.resources.prefill_rows+19;
@@ -227,17 +235,24 @@ lie_status lie_cuda_modelopt_model_warm_begin(lie_cuda_modelopt_model *r,
     if(!r->warm_tokens)
         return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt synthetic warm tokens");
     r->warm_rows=(uint32_t)rows;
-    uint32_t keep_at=r->warm_rows>1?r->warm_rows-1:1;
-    s=lie_cuda_modelopt_prefill_begin_kept(r->prefill,r->warm_tokens,
-        r->warm_rows,keep_at,e);
+    if(!r->options.decode.disable_graphs) {
+        uint32_t graph_rows=r->options.resources.depth+1;
+        s=lie_cuda_modelopt_decode_graph_warm_begin(r->decode,graph_rows,e);
+        if(s==LIE_OK) {
+            r->warm_phase=LIE_MODELOPT_WARM_GRAPH;
+            return LIE_OK;
+        }
+    } else s=warm_prefill_start(r,e);
     if(s!=LIE_OK) {
         free(r->warm_tokens);r->warm_tokens=NULL;r->warm_rows=0;
         lie_cuda_modelopt_prefill_state state;
+        lie_cuda_modelopt_decode_state decode;
+        if(lie_cuda_modelopt_decode_snapshot(r->decode,&decode,NULL)==LIE_OK &&
+           decode.failed)return poison(r,s);
         if(lie_cuda_modelopt_prefill_snapshot(r->prefill,&state,NULL)==LIE_OK &&
            state.failed)return poison(r,s);
         return s;
     }
-    r->warm_phase=LIE_MODELOPT_WARM_PREFILL;
     return LIE_OK;
 }
 lie_status lie_cuda_modelopt_model_warm_advance(lie_cuda_modelopt_model *r,
@@ -248,6 +263,16 @@ lie_status lie_cuda_modelopt_model_warm_advance(lie_cuda_modelopt_model *r,
        r->warm_phase==LIE_MODELOPT_WARM_IDLE)
         return fail(e,LIE_INVALID,"ModelOpt synthetic warm has no active frontier");
     *ready=0;
+    if(r->warm_phase==LIE_MODELOPT_WARM_GRAPH) {
+        uint32_t done=0;
+        s=lie_cuda_modelopt_decode_graph_warm_advance(r->decode,&done,e);
+        if(s!=LIE_OK)return poison(r,s);
+        if(!done)return LIE_OK;
+        s=lie_cuda_modelopt_decode_graph_warm_release(r->decode,e);
+        if(s!=LIE_OK)return poison(r,s);
+        s=warm_prefill_start(r,e);
+        return s==LIE_OK?LIE_OK:poison(r,s);
+    }
     if(r->warm_phase==LIE_MODELOPT_WARM_PREFILL) {
         uint32_t done=0;
         s=lie_cuda_modelopt_prefill_advance(r->prefill,&done,e);

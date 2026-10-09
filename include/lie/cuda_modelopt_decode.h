@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_DECODE_ABI 2u
+#define LIE_CUDA_MODELOPT_DECODE_ABI 3u
 typedef struct lie_cuda_modelopt_decode lie_cuda_modelopt_decode;
 typedef enum {
     LIE_MODELOPT_DECODE_IDLE,LIE_MODELOPT_DECODE_FORWARD,
@@ -36,6 +36,7 @@ typedef struct {
     uint64_t rounds;
     uint32_t graphs;
     uint64_t captures,graph_warmups,graph_replays;
+    uint32_t warm_active,warm_done,warm_rows,warm_next,warm_parity;
 } lie_cuda_modelopt_decode_state;
 /* One serial text State, one ordered CUDA queue and the original single-stream
  * sample_rows profile. The resource ticket is held only for an active window,
@@ -57,6 +58,16 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *,
  * before ready=1. The caller may poll the shared table/CUDA wake FDs. */
 lie_status lie_cuda_modelopt_decode_advance(lie_cuda_modelopt_decode *,
     uint32_t *ready,lie_error *);
+/* Original Graphs.warm text path: forward zero windows 1..rows at each GDN
+ * parity without sampling or committing State. This dirties GPU State; run
+ * the synthetic prompt/reset before any client request. One bounded flow
+ * transition is advanced per call and ready=1 only after all windows retire. */
+lie_status lie_cuda_modelopt_decode_graph_warm_begin(lie_cuda_modelopt_decode *,
+    uint32_t rows,lie_error *);
+lie_status lie_cuda_modelopt_decode_graph_warm_advance(lie_cuda_modelopt_decode *,
+    uint32_t *ready,lie_error *);
+lie_status lie_cuda_modelopt_decode_graph_warm_release(lie_cuda_modelopt_decode *,
+    lie_error *);
 lie_status lie_cuda_modelopt_decode_result_get(lie_cuda_modelopt_decode *,
     lie_cuda_modelopt_decode_result *,lie_error *);
 /* Retire a borrowed result or deliberately drop an unread DONE result. */

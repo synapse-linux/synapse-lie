@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt graph warm source — 2026-10-09
+
+The model warm sequence now drives C17 decode graph warm across widths
+`1..depth+1` at both recurrent parities, observes each forward/fault
+completion, discards it without a State commit, restores HOST bank values,
+then runs the existing synthetic prefill/reset. Graph warm uses the same
+reactive flow and bounded PLE table admission; no thread or stream was added.
+Decode ABI is 3 and model ABI is 7. Strict local C17 syntax passed; SDK
+compilation, original-weight numerical equality and performance remain open.
+Startup captures only the initial context bucket.
+
 ## ModelOpt synthetic warm — 2026-10-09
 
 The ModelOpt model owner now admits the original synthetic warm prompt when

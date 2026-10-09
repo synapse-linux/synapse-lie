@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt decode graph warm — source conversion, 2026-10-09
+
+The C17 startup warm now follows pinned `Graphs.warm`: for each recurrent
+bank parity it stages zero-token decode windows from one row through the
+configured maximum and runs the ordinary graph forward without sampling or
+committing. Each completed window retires its flow frontier; one exclusive
+State/resource ticket spans the full warm and retires after the original
+HOST bank values are restored, before the synthetic prompt begins.
+That prompt resets the GPU State before any client loan. Warm covers the
+startup context bucket; higher context buckets retain their original
+first-use capture. Graph and eager numerical equality, SDK compilation and
+original-weight performance remain unverified.
+
 ## ModelOpt synthetic warm — source conversion, 2026-10-09
 
 The C17 model owner now runs the original `decode.py::warm` text prompt on
@@ -8,9 +21,8 @@ demand: `min(prefill_rows + 19, capacity)` zero tokens, a kept point at
 `max(1, length - 1)`, full first-token sampling, kept-point discard, and an
 ordered State reset. Completion of that reset is observed through the existing
 CUDA queue bridge before the owner admits a client. The warm controller holds
-no new thread or stream. This is source-only; the CUDA graph capture/warm
-sequence and automatic startup selection are still open, so it is not yet a
-performance qualification.
+no new thread or stream. Graph warm was added afterward. Automatic startup
+selection remains open, so this is not yet a performance qualification.
 
 ## ModelOpt decode CUDA graphs — source conversion, 2026-10-09
 
@@ -24,7 +36,7 @@ commit and fault collection stay outside the graph. Graphs are enabled unless
 the decode option explicitly disables them; graph metadata is charged before
 the sampler is constructed. The source has no CUDA SDK compile, original-weight
 execution or graph/eager numerical equality evidence yet. First-use capture
-still has the original blocking barrier; proactive graph warm is open.
+still has the original blocking barrier for keys outside the startup warm set.
 
 ## ModelOpt text kept point — source conversion, 2026-10-09
 
