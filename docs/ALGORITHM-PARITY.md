@@ -129,7 +129,10 @@ and the text frontend on their separate tracks.
   cancellation or buffer lifetime.
 - [ ] Match final mixer/head and greedy/stochastic sampling boundaries.
 - [ ] Match grammar masking, logprob capture and final token/logit publication
-  for the selected text request path.
+  for the selected text request path. The simplified collective comparison
+  client now records a sampled terminal EOS before retiring its stream, as
+  patched `Stream.take` does. This client correction does not qualify grammar,
+  logprobs or the production request controller.
 - [x] Match the five-stream C1 graph/eager dispatch at source level. The
   patched `MultiDecoder._slot` sets `graphs=None`; its `round` calls eager
   `compute`/`compute_mixed`. The native collective selects those forwards

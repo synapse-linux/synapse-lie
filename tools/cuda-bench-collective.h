@@ -172,7 +172,11 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
             if(!counts[i])prefill_ns[i]=published;
             uint32_t eos=0;
             if(!o->ignore_eos)for(uint32_t k=0;k<c->eos_count;++k)eos|=token==(int32_t)c->eos[k];
-            if(!eos) {outputs[(size_t)i*o->outputs+counts[i]]=token;times[(size_t)i*o->outputs+counts[i]]=published;next[i]=token;++counts[i];}
+            /* Stream.take appends and emits the terminal EOS before it marks
+             * the request done. Keep that physical ID in comparison output. */
+            outputs[(size_t)i*o->outputs+counts[i]]=token;
+            times[(size_t)i*o->outputs+counts[i]]=published;
+            next[i]=token;++counts[i];
             positions[i]=snapshot.positions[slot[i]];
             if(counts[i]==limits[i] || eos) {done[i]=1;finish[i]=eos?1:2;end_ns[i]=published;++finished;COLLECT(lie_cuda_qwen_collective_reset(*owner,slot[i],&error),"completed slot retirement");}
         }

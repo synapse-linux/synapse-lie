@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX terminal EOS in collective comparison — 2026-10-10
+
+The simplified collective comparison client now includes a terminal EOS in
+its emitted physical IDs and token timestamps before retiring the stream.
+Pinned `Stream.take` appends and emits that token before setting `done`; the
+other original-profile client already uses the shared C17 Stream contract.
+This fixes a comparison-output discrepancy, while grammar, logprob and full
+request publication acceptance remain open. No GPU run or benchmark claim was
+made for this change.
+
 ## Patched MLX collective comparison fill-round control — 2026-10-10
 
 The comparison client in `tools/cuda-bench-collective.h` now retains one
