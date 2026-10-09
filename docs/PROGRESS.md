@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM source-import functional gate on .155 — 2026-10-09 UTC
+
+The owner-reserved `.155` GPU completed a same-host original-weight quality
+control and three frozen import variants at 16K physical IDs, 32K capacity,
+2048 chunk and 128 generated IDs. The sparse-PV head64 fixture passed four
+cases with zero of 600 FP64 comparisons outside tolerance. Lossless imports
+and lossless imports plus head64 match the control byte for byte across all
+129 full F32 logit frontiers and all 128 generated IDs. The all-imports arm,
+which adds F16 Q2 routed output and its ordered combiner, differs already at
+the prefill frontier and generates a different 20th token. It is not quality
+qualified. All successful windows exited 0 and released the original `.155`
+lease; independent collection/identity/model-stat review exited 0. The first
+sandboxed numeric attempt exited 1 because `/dev/kfd` was hidden and remains
+in evidence. No `.157` GLM window or canonical PP/TG measurement occurred.
+[Full comparison and limits](GLM53-FUNCTIONAL-155.md),
+[review receipt](../evidence/glm53-functional-155-review-r1.json).
+
 ## GLM coordination after Q2 optimized release — 2026-10-09 UTC
 
 Read-only `.157` registry and remote SHA checks confirm Q2's optimized 8K

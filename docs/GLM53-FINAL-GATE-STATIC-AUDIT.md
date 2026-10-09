@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM final source-import gate: frozen-binary scope
 
+The later [same-host .155 functional gate](GLM53-FUNCTIONAL-155.md) found both
+lossless arms byte-exact and the F16 Q2 all-imports arm divergent. The audit
+below records the earlier static state of the frozen binaries.
+
 The five executables in the [r3 grouped gate](../config/glm53-source-import-final-gate-r3-plan.json)
 were checked by SHA256 before extracting their gfx1151 device bundles. The
 checks ran locally without GPU visibility, model access, remote stage or

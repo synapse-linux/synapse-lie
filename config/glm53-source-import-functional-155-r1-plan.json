@@ -1,0 +1,159 @@
+{
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "commands": [
+    {
+      "command": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-source-import-functional-155-r1/numeric-head64/test_glm53_numeric_gpu",
+        "--latent-prefill-only"
+      ],
+      "executable_sha256": "b41cb22a17220b3fff967b55b8065ac819a8e317c8c37866cfea853d2ae511d9",
+      "model_access": false,
+      "name": "numeric-head64",
+      "run_id": "glm53-functional-155-numeric-head64-r1",
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-source-import-functional-155-r1/quality-control/synapse-lie-bench",
+        "--suite",
+        "glm-quality",
+        "--model",
+        "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-source-import-functional-155-r1/physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--output",
+        "evidence/glm53-functional-155-quality-control-r1/quality.jsonl",
+        "--logits-file",
+        "evidence/glm53-functional-155-quality-control-r1/quality.bin"
+      ],
+      "executable_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+      "model_access": true,
+      "name": "quality-control",
+      "run_id": "glm53-functional-155-quality-control-r1",
+      "timeout_seconds": 900
+    },
+    {
+      "command": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-source-import-functional-155-r1/quality-lossless-imports/synapse-lie-bench",
+        "--suite",
+        "glm-quality",
+        "--model",
+        "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-source-import-functional-155-r1/physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--output",
+        "evidence/glm53-functional-155-quality-lossless-imports-r1/quality.jsonl",
+        "--logits-file",
+        "evidence/glm53-functional-155-quality-lossless-imports-r1/quality.bin"
+      ],
+      "executable_sha256": "a38202ac446cdf2e35154f3bacdb73caee58c2299d1614bb80c0c55d4a5decbd",
+      "model_access": true,
+      "name": "quality-lossless-imports",
+      "run_id": "glm53-functional-155-quality-lossless-imports-r1",
+      "timeout_seconds": 900
+    },
+    {
+      "command": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-source-import-functional-155-r1/quality-lossless-head64/synapse-lie-bench",
+        "--suite",
+        "glm-quality",
+        "--model",
+        "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-source-import-functional-155-r1/physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--output",
+        "evidence/glm53-functional-155-quality-lossless-head64-r1/quality.jsonl",
+        "--logits-file",
+        "evidence/glm53-functional-155-quality-lossless-head64-r1/quality.bin"
+      ],
+      "executable_sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+      "model_access": true,
+      "name": "quality-lossless-head64",
+      "run_id": "glm53-functional-155-quality-lossless-head64-r1",
+      "timeout_seconds": 900
+    },
+    {
+      "command": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-source-import-functional-155-r1/quality-all-imports/synapse-lie-bench",
+        "--suite",
+        "glm-quality",
+        "--model",
+        "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-source-import-functional-155-r1/physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--output",
+        "evidence/glm53-functional-155-quality-all-imports-r1/quality.jsonl",
+        "--logits-file",
+        "evidence/glm53-functional-155-quality-all-imports-r1/quality.bin"
+      ],
+      "executable_sha256": "ccacfcf58610cd2f39bd1ca0da32c9f806f887fc4d114ab2171f59e70de7319c",
+      "model_access": true,
+      "name": "quality-all-imports",
+      "run_id": "glm53-functional-155-quality-all-imports-r1",
+      "timeout_seconds": 900
+    }
+  ],
+  "cpu_limit_celsius": 98,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "host": "192.168.5.155",
+  "host_is_current_local_machine": true,
+  "input_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "minimum_available_memory_bytes": 107374182400,
+  "model_path": "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": {
+    "st_atime_ns": 1791395604000000000,
+    "st_ctime_ns": 1788618853720000000,
+    "st_dev": 2051,
+    "st_ino": 219741,
+    "st_mtime_ns": 1788618853720000000,
+    "st_size": 96505816384
+  },
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "previous_registry_sha256_at_preparation": "07e7f9bf5fcba75951fc262e4097f1a3d5d6d355d816c91a164611cbca116e38",
+  "qualification": "functional and full-F32 quality only; no canonical performance rate",
+  "root_filesystem_uuid": "24ff5532-42ad-4d4e-87ca-fd7ea9f8192a",
+  "runner": "tools/run-glm53-gpu-155.py",
+  "runner_sha256": "e892b6bbbe747b825518f940bb2bfe06ce9b583244127c97f28f6d1283618466",
+  "schema": "synapse-lie.glm53-source-import-functional-155-plan.v1",
+  "scope": "Five frozen commands on local owner-reserved .155. Same 16K physical IDs, USB original antirez Q2 GGUF, context32K/chunk2048/TG128. No conversion, model hash, service/tuning or .157 use.",
+  "source_sha256": {
+    "src/models/glm53/batch.hip.inc": "638ce0f77a30ce471e7a3aa9488f36a5e14d546c2e3d5a9adaa9049543f8d2aa",
+    "src/models/glm53/prefill.inc": "2b0d46794dbcc4fa5e82f0e2ffe33674bbe9590663df339e0fde43cbadb8e563",
+    "src/models/glm53/qwen_latent_prefill.hip.cpp": "befea37e9744de7539d927281eaed419ded41fbac816af2ae9bb413b941997cd",
+    "src/models/glm53/qwen_routed.hip.cpp": "13ecd08c843e455e4c04809dcbd9afb6d368b0522af5fcfdc1be5021761bf332",
+    "src/models/glm53/qwen_routed_body.hip.inc": "bf47cb344250dac76b0d08ec48362efd7dbf9375936946d61ac70eb0c2115ac4",
+    "tools/run-glm53-gpu-155.py": "e892b6bbbe747b825518f940bb2bfe06ce9b583244127c97f28f6d1283618466"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-source-import-functional-155-r1",
+  "status": "prepared_not_admitted",
+  "stop_policy": "Stop on first structural failure; numeric-head64 FP64_outside diagnostic may continue without promotion; do not rerun any command implicitly.",
+  "usb_filesystem_uuid": "2E69-DDE5"
+}
