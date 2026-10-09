@@ -214,6 +214,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   removed. This is source parity only; CUDA compilation, numerical/fault
   equality and throughput for the standalone path remain open.
   [Source receipt](benchmarks/2026-10-09/all-attention-merge-source.json).
+- [x] Standalone BF16 attention chunks now instantiate the same `_chunk`
+  translation as storage and multi: the original vector Q/K/V staging,
+  kWidth2 BF16 matrix path, transposed V loads and common partial publication.
+  The superseded standalone packed-kWidth4 branch is removed. Python standalone
+  `_chunks` and `attn_multi._chunks_multi` both call the same pinned `_chunk`.
+  This source correction remains uncompiled/unrun; direct standalone BF16
+  numerical, fault and performance acceptance are open.
+  [Source receipt](benchmarks/2026-10-09/all-attention-chunk-source.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus

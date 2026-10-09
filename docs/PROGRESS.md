@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Common original BF16 attention chunk for all entries — 2026-10-09
+
+The standalone BF16 attention entry now instantiates the same translated
+TensorFold `_chunk` as serial storage and multi. The pinned Python standalone
+and multi wrappers both call `_chunk`; the native entry had retained an older
+packed-kWidth4 staging route. Removing that route makes the Q/K/V vector
+producers, kWidth2 MMA operands, transposed V reads and final FP32 partial
+publication common across BF16 entries. KV8/KV4 and public ABI are unchanged.
+This edit is source-only and remains uncompiled/unrun; standalone numerical,
+fault and throughput acceptance remain open.
+[Source receipt](benchmarks/2026-10-09/all-attention-chunk-source.json).
+
 ## Common original attention merge for standalone, storage and multi — 2026-10-09
 
 The standalone BF16/KV8/KV4 merge now calls the same translated TensorFold

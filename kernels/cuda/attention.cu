@@ -22,24 +22,14 @@ __device__ __forceinline__ float exponential(float x) {
     return lie_triton_f32::exp(x);
 }
 __device__ __forceinline__ float divide(float x,float y) { return lie_triton_f32::divide(x,y); }
-__device__ __forceinline__ unsigned pair(bf16 a,bf16 b) { return (unsigned)__bfloat16_as_ushort(a)|((unsigned)__bfloat16_as_ushort(b)<<16); }
 __device__ __forceinline__ unsigned probability_pair(float lo,float hi) {
     unsigned v;asm("cvt.rn.bf16x2.f32 %0,%2,%1;":"=r"(v):"f"(lo),"f"(hi));return v;
 }
-// Legacy BF16 packs even/odd K pairs in its kWidth4 MMA order, then
-// distribute rows across shared-memory banks. Folding row bit 3 also spreads
-// the transposed V reads (four key rows per lane group). This is a bijection
-// within each row. Current BF16 uses the plain branch; KV8 uses kv8_index.
-template<unsigned width,bool plain=false> __device__ __forceinline__ unsigned tile_index(unsigned row,unsigned col) {
-    if constexpr(plain)return row*width+(col^((row&7u)<<3));
-    unsigned packed=(col&~31u)|((col&28u)>>1)|((col&2u)<<3)|(col&1u);
-    return row*width+(packed^(((row^(row>>3))&7u)<<3));
+// BF16 uses the original plain shared mapping; KV8 uses kv8_index.
+template<unsigned width> __device__ __forceinline__ unsigned tile_index(unsigned row,unsigned col) {
+    return row*width+(col^((row&7u)<<3));
 }
-template<unsigned width,bool plain=false> __device__ __forceinline__ unsigned tile_pair(const bf16 *tile,unsigned row,unsigned col) {
-    return *(const unsigned *)(tile+tile_index<width,plain>(row,col));
-}
-// Original matrix loads. The plain BF16 storage/multi layout is vec8,
-// perPhase1/maxPhase8; legacy BF16 retains its packed kWidth4 sector order.
+// Original matrix loads. BF16 uses vec8, perPhase1/maxPhase8;
 // KV8 uses its original vec16 shared layout and vector A reads below.
 __device__ __forceinline__ uint4 matrix_load(const bf16 *p) {
     unsigned address=(unsigned)__cvta_generic_to_shared(p);uint4 v;
@@ -47,16 +37,15 @@ __device__ __forceinline__ uint4 matrix_load(const bf16 *p) {
         :"=r"(v.x),"=r"(v.y),"=r"(v.z),"=r"(v.w):"r"(address):"memory");
     return v;
 }
-template<unsigned width,bool plain>
+template<unsigned width>
 __device__ __forceinline__ uint4 matrix_a(const bf16 *p,unsigned step) {
     unsigned lane=threadIdx.x&31u;
-    unsigned k=plain?step:(step/32)*32+(step%32)/8;
-    unsigned col=k+(lane/16)*(plain?8:16);
-    return matrix_load(p+tile_index<width,plain>(lane%16,col));
+    unsigned col=step+(lane/16)*8;
+    return matrix_load(p+tile_index<width>(lane%16,col));
 }
 __device__ __forceinline__ uint4 matrix_v(const bf16 *p,unsigned step,unsigned col) {
     unsigned lane=threadIdx.x&31u,address=(unsigned)__cvta_generic_to_shared(
-        p+tile_index<256,true>(step+lane,col));uint4 v;
+        p+tile_index<256>(step+lane,col));uint4 v;
     asm volatile("ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%0,%1,%2,%3},[%4];"
         :"=r"(v.x),"=r"(v.y),"=r"(v.z),"=r"(v.w):"r"(address):"memory");
     return v;
@@ -64,7 +53,7 @@ __device__ __forceinline__ uint4 matrix_v(const bf16 *p,unsigned step,unsigned c
 __device__ __forceinline__ void matrix_p(bf16 *p,float (&s)[2][4]) {
     unsigned lane=threadIdx.x&31u,warp=threadIdx.x/32;
     unsigned address=(unsigned)__cvta_generic_to_shared(
-        p+tile_index<64,true>(lane%16,warp*8+(lane/16)*32));
+        p+tile_index<64>(lane%16,warp*8+(lane/16)*32));
     unsigned a=probability_pair(s[0][0],s[0][1]);
     unsigned b=probability_pair(s[0][2],s[0][3]);
     unsigned c=probability_pair(s[1][0],s[1][1]);
@@ -148,7 +137,7 @@ __device__ __forceinline__ void bf16_cache_shared(bf16 *tile,uint4 (&v)[16]) {
 #pragma unroll
         for(unsigned row=0;row<8;++row) {
             unsigned i=row*2+sector;
-            shared_store16(tile+tile_index<256,true>(warp+i*4,lane*8),v[i]);
+            shared_store16(tile+tile_index<256>(warp+i*4,lane*8),v[i]);
         }
 }
 // BF16 convert_layout lowers to two N32 shared exchanges and eight x4 loads
@@ -411,33 +400,9 @@ template<unsigned width> __device__ __forceinline__ void kv8_a_fragments(const b
         out[group*2]=make_uint4(a.x,b.x,c.x,d.x);out[group*2+1]=make_uint4(a.y,b.y,c.y,d.y);
     }
 }
-__device__ __forceinline__ void legacy_cache_tile(
-        bf16 *tile,lie_cuda_span data,const int *ids,
-        unsigned hk,unsigned base,unsigned n,bool sparse,bool &bad) {
-    // Historical standalone BF16 staging; actual current BF16 and KV8
-    // storage/multi producers are above.
-    for (unsigned group=threadIdx.x;group<64*16;group+=128) {
-        unsigned row=group/16,d=(group%16)*16,ki=base+row;
-        unsigned values[8]={};
-        if (ki<n) {
-            unsigned token=sparse?ids[ki]:ki;
-            size_t at=((size_t)token*2+hk)*256+d;
-            uint4 lo=load16((const bf16*)data.data+at),hi=load16((const bf16*)data.data+at+8);
-            values[0]=lo.x;values[1]=lo.y;values[2]=lo.z;values[3]=lo.w;
-            values[4]=hi.x;values[5]=hi.y;values[6]=hi.z;values[7]=hi.w;
-#pragma unroll
-            for (unsigned j=0;j<8;++j) {
-                bad|=!isfinite(__bfloat162float(__ushort_as_bfloat16((unsigned short)values[j]))) ||
-                      !isfinite(__bfloat162float(__ushort_as_bfloat16((unsigned short)(values[j]>>16))));
-            }
-        }
-#pragma unroll
-        for (unsigned j=0;j<8;++j) *(unsigned *)(tile+tile_index<256>(row,d+j*2))=values[j];
-    }
-}
-template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=false> __device__ __forceinline__ void chunk_row(lie_cuda_attention_args a,unsigned n,bool sparse) {
+template<bool quantized,unsigned NCH,bool PACKED4=false> __device__ __forceinline__ void chunk_row(lie_cuda_attention_args a,unsigned n,bool sparse) {
     static_assert(!PACKED4 || quantized);
-    constexpr bool plain=current_original && !quantized;
+    constexpr bool plain=!quantized;
     unsigned r=blockIdx.x,hk=blockIdx.y,c=blockIdx.z,t=threadIdx.x,w=t/32,lane=t%32,g=lane/4,u=lane%4;
     unsigned start=c*512;if (start>=n) return;
     // KV8: raw codes/scales/P at byte0, persistent Q at byte16384. All raw
@@ -446,7 +411,7 @@ template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=fa
     bf16 *kv=shared,*q=shared+(quantized?8192:16384),*prob=quantized?shared:shared+20480;
     __shared__ float reduce[4*16],m[16],denom[16],alpha[16];
     bool bad=false;
-    if constexpr(plain || quantized) {
+    {
         uint4 inputs[4];
 #pragma unroll
         for(unsigned i=0;i<4;++i) {
@@ -464,18 +429,13 @@ template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=fa
 #pragma unroll
                 for(unsigned row=0;row<2;++row) {
                     unsigned i=row*2+sector;
-                    shared_store16(q+tile_index<256,true>(w+i*4,lane*8),inputs[i]);
+                    shared_store16(q+tile_index<256>(w+i*4,lane*8),inputs[i]);
                 }
-        }
-    } else {
-        for (unsigned i=t;i<16*256;i+=128) {
-            bf16 b=i/256<12?((const bf16*)a.q.data)[((size_t)r*24+hk*12)*256+i]:__float2bfloat16_rn(0);
-            q[tile_index<256>(i/256,i%256)]=b;bad|=!isfinite(__bfloat162float(b));
         }
     }
     if (t<16) { m[t]=-CUDART_INF_F;denom[t]=0; }
     // The first KV8 tile checks Q together with both scale planes before it
-    // consumes Q. Keep the separate early Q gate for BF16/legacy storage.
+    // consumes Q. Keep the separate early Q gate for BF16.
     const bool query_bad=bad;
     if constexpr(!quantized)if (fault(a,bad)) return;
     float acc[8][4]={};
@@ -496,46 +456,18 @@ template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=fa
             __syncthreads();
         } else if constexpr(quantized) {
             if(quantized_operands<PACKED4>(a,kv,hk,base,n,sparse,tile==0 && query_bad,k_frag,v_packed))return;
-        } else {
-            legacy_cache_tile(kv,a.k,(const int*)a.ids.data+(size_t)r*2052,hk,base,n,sparse,bad);
-            if (fault(a,bad)) return;
-#pragma unroll
-            for(unsigned step=0;step<256;step+=16) {
-                unsigned k=(step/32)*32+(step%32)/8+u*4;
-#pragma unroll
-                for(unsigned j=0;j<2;++j) {
-                    unsigned col=w*8+j*32+g;
-                    k_frag[step/16][j]=make_uint2(tile_pair<256>(kv,col,k),tile_pair<256>(kv,col,k+16));
-                }
-            }
-            // Legacy BF16 retains its preceding staging and kWidth4 mapping.
-            __syncthreads();bad=false;
-            legacy_cache_tile(kv,a.v,(const int*)a.ids.data+(size_t)r*2052,hk,base,n,sparse,bad);
-            if(fault(a,bad))return;
-#pragma unroll
-            for(unsigned step=0;step<64;step+=16) {
-                unsigned k=(step/32)*32+(step%32)/8+u*4;
-#pragma unroll
-                for(unsigned j=0;j<8;++j) {
-                    unsigned col=w*8+j*32+g;
-                    v_packed[step/16][j]=make_uint2(
-                        pair(kv[tile_index<256>(k,col)],kv[tile_index<256>(k+1,col)]),
-                        pair(kv[tile_index<256>(k+16,col)],kv[tile_index<256>(k+17,col)]));
-                }
-            }
         }
         float s[2][4]={};
         uint4 q_frag[16];
         if constexpr(quantized)kv8_a_fragments<256>(q,q_frag);
         else {
 #pragma unroll
-            for(unsigned step=0;step<256;step+=16)q_frag[step/16]=matrix_a<256,plain>(q,step);
+            for(unsigned step=0;step<256;step+=16)q_frag[step/16]=matrix_a<256>(q,step);
         }
         // Four warps span N, as in the reference: columns w*8 and w*8+32.
 #pragma unroll
         for (unsigned step=0;step<256;step+=16) {
-            // Current original storage/multi share _chunk: BF16 kWidth2,
-            // KV8 kWidth4. The legacy standalone entry keeps its old order.
+            // Original _chunk uses BF16 kWidth2 and KV8 kWidth4.
             uint4 qa=q_frag[step/16];
 #pragma unroll
             for (unsigned j=0;j<2;++j) {
@@ -578,18 +510,13 @@ template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=fa
             asm volatile("stmatrix.sync.aligned.m8n8.x4.shared.b16 [%0],{%1,%2,%3,%4};"
                 ::"r"(address),"r"(a0),"r"(a1),"r"(a2),"r"(a3):"memory");
         }
-        else {
-#pragma unroll
-            for(unsigned j=0;j<2;++j)for(unsigned i=0;i<4;++i)
-                prob[tile_index<64>(g+(i/2)*8,w*8+j*32+u*2+i%2)]=__float2bfloat16_rn(s[j][i]);
-        }
         __syncthreads();
         // V was prepared before QK, as in the original input sequence.
         uint4 p_frag[4];
         if constexpr(quantized)kv8_a_fragments<64>(prob,p_frag);
         else {
 #pragma unroll
-            for(unsigned step=0;step<64;step+=16)p_frag[step/16]=matrix_a<64,plain>(prob,step);
+            for(unsigned step=0;step<64;step+=16)p_frag[step/16]=matrix_a<64>(prob,step);
         }
         if constexpr(plain) {
             uint4 v_frag[2][8];
@@ -677,7 +604,7 @@ template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=fa
 }
 template<bool quantized,bool PACKED4=false> __global__ __launch_bounds__(128) void chunks(lie_cuda_attention_args a) {
     unsigned r=blockIdx.x;if(((const unsigned*)a.plan_status.data)[r])return;
-    chunk_row<quantized,5,false,PACKED4>(a,((const int*)a.counts.data)[r],((const int*)a.sparse.data)[r]!=0);
+    chunk_row<quantized,5,PACKED4>(a,((const int*)a.counts.data)[r],((const int*)a.sparse.data)[r]!=0);
 }
 // Table dispatch follows unchanged attn_multi, with explicit LIE fault work.
 __global__ void plan_multi(lie_cuda_attention_args a,lie_attn_multi_device m) {
@@ -745,7 +672,7 @@ template<bool quantized,unsigned NCH,bool PACKED4=false> __global__ __launch_bou
     if(sparse)n=((const int*)a.counts.data)[r];
     a.k.data=lie_attn_cache(m,s,0);a.v.data=lie_attn_cache(m,s,1);
     a.k_scales.data=lie_attn_cache(m,s,2);a.v_scales.data=lie_attn_cache(m,s,3);
-    chunk_row<quantized,NCH,true,PACKED4>(a,n,sparse);
+    chunk_row<quantized,NCH,PACKED4>(a,n,sparse);
 }
 // Current original merge: warp+4*j heads, eight contiguous channels per
 // lane; metadata keeps its independent lane%16 layout. KV8 H32 uses the
@@ -1003,7 +930,7 @@ template<bool quantized,unsigned NCH,bool QSA,bool PACKED4=false> __global__ __l
     unsigned r=blockIdx.x;if(((const unsigned*)a.plan_status.data)[r])return;
     unsigned n=(unsigned)*(const int*)a.position.data+r+1;bool sparse=false;
     if constexpr(QSA) { sparse=n/4>512;if(sparse)n=((const int*)a.counts.data)[r]; }
-    chunk_row<quantized,NCH,true,PACKED4>(a,n,sparse);
+    chunk_row<quantized,NCH,PACKED4>(a,n,sparse);
 }
 template<bool quantized,unsigned NCH,bool QSA> __global__ __launch_bounds__(128) void merge_storage(lie_cuda_attention_args a) {
     unsigned r=blockIdx.x;
