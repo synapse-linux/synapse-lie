@@ -28,6 +28,16 @@ compiled and linked this source with the GPU hidden. It has not run the model.
 Installed generated scheduling, numerical values and speed remain separate
 acceptance questions.
 
+A subsequent [read-only PTX/SASS inspection](benchmarks/2026-10-09/mlx-generated-hc-rope-a7a3a844-r1.json)
+of the newly compiled selected object confirms the down kernel's 18 static
+commits, `wait_group 6/0`, 12 eight-byte and six four-byte async copies, and
+eight BF16 MMAs. Up/mix retains 112 static commits and 80 BF16 MMAs. Its
+static SASS has 40 four-byte word copies versus 56 in the original, while
+both have 56 eight-byte copies; native also has fewer `LDSM` and CTA
+barriers. The raw SASS counts include branch bodies and cannot prove which
+instructions execute. A separate dynamic-path/register-payload comparison
+is still required before accepting generated transport or numerical parity.
+
 The earlier [pair-wait correction](benchmarks/2026-10-09/hc-pair-wait-source.json)
 moves the native async wait to the beginning of each GPI2 outer iteration.
 The original selected down/up TTGIR also waits once for both groups in a pair.

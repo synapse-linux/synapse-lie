@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current selected HC and RoPE generated-code inspection — 2026-10-09
+
+Read-only inspection of the already-built `.158` objects anchors HC and
+attention-preparation PTX/SASS to their object hashes. HC down has the
+original 18 static async commits, `wait_group 6/0`, 12 eight-byte plus six
+four-byte copies, and eight BF16 MMAs; up/mix has 112 commits and 80 BF16
+MMAs. The current up/mix SASS has 16 fewer static four-byte copies and fewer
+`LDSM`/barrier instructions than the original, so dynamic transport and
+register values are still open. The selected preparation PTX now visibly
+uses packed F32x2 rotary multiply/FMA and BF16x2 conversion from the current
+source. No kernel, model or benchmark ran in this inspection.
+[Exact receipt](benchmarks/2026-10-09/mlx-generated-hc-rope-a7a3a844-r1.json).
+
 ## Selected HC masked-tail CUDA build — 2026-10-09
 
 The `a7a3a844` HC async input-class and masked-tail correction compiles and

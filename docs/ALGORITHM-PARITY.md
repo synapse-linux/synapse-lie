@@ -113,9 +113,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   the original per-lane 8/4-byte copy widths and blocked producer coordinates.
   An exhaustive HOST check confirms unchanged up/mix ACT shared bytes. Native
   now submits masked groups 10–13 with admitted base pointers, empty/zero-fill
-  commits and constant pair waits, as in the original TTGIR/PTX. Generated
-  scheduling remains unverified. The later `.158` CUDA build links this source;
-  no model run qualifies it. [Source mapping](CUDA-HC-DECODE-PAIRED-SOURCE.md).
+  commits and constant pair waits, as in the original TTGIR/PTX. The later
+  `.158` build and read-only disassembly confirm down's 18 static commits,
+  wait6/0, 8/4-byte copies and eight BF16 MMAs. Up/mix has 80 static MMAs and
+  112 commits, but 16 fewer static four-byte copies and fewer shared matrix
+  loads/barriers than original. Dynamic scheduling and register values remain
+  unverified; no model run qualifies this change.
+  [Source mapping](CUDA-HC-DECODE-PAIRED-SOURCE.md),
+  [generated receipt](benchmarks/2026-10-09/mlx-generated-hc-rope-a7a3a844-r1.json).
 - [x] Selected HC tiled down/up-mix A shared tiles and MMA A/B/C fragment
   coordinates now have a hash-pinned symbolic source/ISA check: complete
   512-BF16-cell A tiles, 20,480 down A/B coordinates, 20,480 up A coordinates
@@ -279,6 +284,15 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   processes and no GPU compute client. The reused build label is stale. No
   current HC model run, generated-layout proof or benchmark follows from this
   build. [Build receipt](benchmarks/2026-10-09/mlx-hc-tail-build-a7a3a844-r1.json).
+- [x] Read-only PTX/SASS inspection of that built HC object confirms down's
+  original static async commit/wait and copy widths plus down/upmix BF16 MMA
+  counts. It also exposes different static shared-register transport, with
+  fewer upmix four-byte copies and fewer matrix loads/barriers. Those counts
+  alone do not identify the dynamic path or prove a value mismatch. The
+  current selected RoPE preparation object emits packed F32x2 multiply/FMA
+  and BF16x2 conversion, as the original selected PTX does. Exact SASS
+  dataflow, values and performance stay open.
+  [Generated-code receipt](benchmarks/2026-10-09/mlx-generated-hc-rope-a7a3a844-r1.json).
 - [x] The selected original KV8 `_chunks` PTX and current
   `chunks_storage<true,5,true,false>` source/PTX now have an exhaustive
   shared-address transport check across all 128 lanes. K scale/code writer and
@@ -2531,10 +2545,12 @@ numerical behavior or model execution.
   binding and original reciprocal/BF16 positions remain
   explicit. Extraction adds no new operation/launch policy; generated-math
   correspondence and current model acceptance remain postponed.
-- [ ] Deferred validation: original/native HC decode asynchronous staging and implicit
-  register-layout acceptance against the actual installed specialization:
-  eligible loads/first-use distances, optimized commits/waits, copy widths,
-  shared conversions and generated resources are not proven by source policy.
+- [ ] Finish original/native HC decode asynchronous and register-layout
+  acceptance against the actual installed specialization. The current
+  disassembly establishes static commit/wait and copy classes for down and
+  MMA counts for down/upmix, but does not settle upmix's 16 fewer static
+  four-byte copies, dynamic paths, shared/register payloads or numerical
+  values. [Current receipt](benchmarks/2026-10-09/mlx-generated-hc-rope-a7a3a844-r1.json).
 - [x] The selected complete engine/benchmark target links at `a7a3a844` after
   the two HC headers changed from the previously linked `4f63be95` base.
   Original/native operation and dispatch correspondence still needs separate

@@ -93,17 +93,23 @@ for the rotary result's `cvt.rn.bf16x2.f32` boundary. The selected original
 attention-preparation PTX contains this instruction sequence. The original
 pooling source has the same RoPE expression, but its selected generated-code
 sequence has not been verified here. Earlier CUDA targets retain scalar FP32
-arithmetic, while the BF16 boundary remains paired. The current object has not
-been compiled, and its generated instructions, values and performance are not
-yet qualified.
+arithmetic, while the BF16 boundary remains paired. The later `a7a3a844`
+linked tree contains the current source hashes and its selected
+`prep<8,0,true>` PTX has packed `mul.f32x2`, `fma.rn.f32x2` and
+`cvt.rn.bf16x2.f32`, with no direct `sin.approx` or `cos.approx`.
+All six recorded libdevice trigonometric coefficient counts match the
+selected original PTX.
+This verifies the packed instruction family for this preparation
+specialization. [Read-only generated receipt](benchmarks/2026-10-09/mlx-generated-hc-rope-a7a3a844-r1.json).
+SASS dataflow, values and performance are not yet qualified.
 
 ## Deferred acceptance
 
-All configuration, builds, preparation, tests, sanitizers, SDK, GPU, model and
-remote execution remain postponed by explicit owner instruction. This helper
-is uncompiled and unrun. Historical RoPE/operator/model results retain their
-original source scope. Final acceptance must compare actual original/native
-trig instructions, range/FTZ behavior, full rotary values and model outputs,
+The selected helper has compiled in the dedicated `.158` build above; no GPU
+kernel or model test ran in the generated-code inspection. Historical
+RoPE/operator/model results retain their original source scope. Final
+acceptance must compare original/native SASS trig dataflow, range/FTZ
+behavior, full rotary values and model outputs,
 followed by matched performance measurements. This source work proves no gain.
 
 [Source derivation](../third_party/tensorfold-rope-source-audit.json),
