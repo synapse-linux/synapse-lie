@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_SERIAL_ABI 2u
+#define LIE_CUDA_MODELOPT_SERIAL_ABI 3u
 typedef struct lie_cuda_modelopt_serial lie_cuda_modelopt_serial;
 typedef enum {
     LIE_MODELOPT_SERIAL_IDLE,LIE_MODELOPT_SERIAL_PREFILL,
@@ -17,6 +17,8 @@ typedef struct {
     uint32_t abi_version,struct_bytes,max_tokens,stop_eos;
     const int32_t *prompt;
     uint32_t prompt_count;
+    uint32_t sampling_override; /* 0 uses the model default */
+    lie_draft_sampling sampling;
 } lie_cuda_modelopt_serial_request;
 typedef struct {
     lie_cuda_modelopt_serial_phase phase;
@@ -25,12 +27,15 @@ typedef struct {
 /* Nonblocking TP1 autoregressive request control, independent of HTTP and
  * benchmarks. It borrows the two model-owned consumers and copies each sampled
  * token before their result loans retire. Each token waits for take() before
- * the next CUDA window, so client demand drives inference work. Callback,
+ * the next CUDA window, so client demand drives inference work.
  * The requested reply is capped by the original capacity-depth-1 prompt
- * reserve before prefill starts. Grammar/probabilities, MTP and kept-prefix
+ * reserve before prefill starts. The request can override sampling before
+ * prefill; a changed profile rebuilds both idle sampler owners. Grammar/
+ * probabilities, MTP and kept-prefix
  * policies are separate layers. */
 lie_status lie_cuda_modelopt_serial_create(lie_cuda_modelopt_resources *,
     lie_cuda_modelopt_prefill *,lie_cuda_modelopt_decode *,
+    const lie_draft_sampling *default_sampling,
     lie_cuda_modelopt_serial **,lie_error *);
 lie_status lie_cuda_modelopt_serial_begin(lie_cuda_modelopt_serial *,
     const lie_cuda_modelopt_serial_request *,lie_error *);

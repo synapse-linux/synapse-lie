@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt per-request sampling — 2026-10-09
+
+The pinned Python serial path receives one sampling profile per request.
+ModelOpt serial ABI 3 now accepts a request override or its model default and
+sets both prefill/decode consumers before starting the prompt. Matching
+profiles retain the existing GPU sampler; profile changes rebuild only the
+idle sampler allocations under their original resource budgets. Strict C17
+syntax passed locally. CUDA execution, stochastic token equality, allocator
+lifetime and switch latency remain unqualified; full conversion still needs
+grammar and raw-logprob capture in this ModelOpt path.
+
 ## ModelOpt graph replay descriptor cache — 2026-10-09
 
 The C17 ModelOpt graph owner now retains the last context-bucket numerical

@@ -43,6 +43,10 @@ typedef lie_status (*lie_cuda_modelopt_prefill_keep_fn)(uint32_t position,
 lie_status lie_cuda_modelopt_prefill_create(lie_cuda_modelopt_resources *,
     lie_cuda_memory *,lie_cuda_completion *,lie_qwen_ple_pipeline *,
     const lie_cuda_modelopt_prefill_options *,lie_cuda_modelopt_prefill **,lie_error *);
+/* Rebuilds only when the idle sampler profile changes. On a rebuild failure
+ * the owner is poisoned and can only be closed. */
+lie_status lie_cuda_modelopt_prefill_set_sampling(lie_cuda_modelopt_prefill *,
+    const lie_draft_sampling *,lie_error *);
 lie_status lie_cuda_modelopt_prefill_begin(lie_cuda_modelopt_prefill *,
     const int32_t *tokens,uint32_t count,lie_error *);
 /* keep_at is a token count in [1,count]. The retained snapshot becomes valid

@@ -3,6 +3,7 @@
  * 17c73e189f5e6a5304cda7ea37f086f9c49b4788; LICENSE/NOTICE retained.
  * The shared memory, I/O and reactive ownership contracts are LIE C17. */
 #include "lie/cuda_modelopt_model.h"
+#include "cuda_modelopt_sampling_internal.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdint.h>
@@ -58,14 +59,6 @@ static lie_status check(lie_cuda_modelopt_model *r,uint32_t allow_failed,lie_err
 static lie_status poison(lie_cuda_modelopt_model *r,lie_status status) {
     r->failed=1;r->phase=LIE_MODELOPT_MODEL_FAILED;return status;
 }
-static int same_sampling(const lie_draft_sampling *a,const lie_draft_sampling *b) {
-    if(a->present!=b->present)return 0;
-    if(!a->present)return 1;
-    return a->options.seed==b->options.seed &&
-        a->options.temperature==b->options.temperature &&
-        a->options.top_p==b->options.top_p &&
-        a->options.top_k==b->options.top_k && a->min_p==b->min_p;
-}
 lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *catalogue,
     lie_cuda_memory *memory,lie_io *direct,lie_wake *wake,
     const lie_cuda_modelopt_model_options *o,lie_cuda_modelopt_model **out,
@@ -80,7 +73,7 @@ lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *
        o->abi_version!=LIE_CUDA_MODELOPT_MODEL_ABI || o->struct_bytes!=sizeof(*o) ||
        !o->metadata_budget_bytes || o->resources.depth>15 ||
        !o->prefill.kept_device_budget_bytes ||
-       !same_sampling(&o->prefill.sampling,&o->decode.sampling) ||
+       !lie_modelopt_sampling_equal(&o->prefill.sampling,&o->decode.sampling) ||
        o->lock_tables>1 ||
        (cfg->ple_count && (!direct || !o->table_startup_budget_bytes ||
            o->tables.max_rows<max_rows || !o->tables.slots)) ||
@@ -200,7 +193,7 @@ lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *r,
         if(s!=LIE_OK)return poison(r,s);
         r->prefill_ready=1;
         s=lie_cuda_modelopt_serial_create(r->resources,r->prefill,
-            r->decode,&r->serial,e);
+            r->decode,&r->options.prefill.sampling,&r->serial,e);
         if(s!=LIE_OK)return poison(r,s);
         r->serial_ready=1;r->phase=LIE_MODELOPT_MODEL_READY;
         s=lie_cuda_modelopt_model_warm_begin(r,e);

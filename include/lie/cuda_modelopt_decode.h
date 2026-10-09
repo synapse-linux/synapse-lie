@@ -47,6 +47,10 @@ typedef struct {
 lie_status lie_cuda_modelopt_decode_create(lie_cuda_modelopt_resources *,
     lie_cuda_memory *,lie_cuda_completion *,lie_qwen_ple_pipeline *,
     const lie_cuda_modelopt_decode_options *,lie_cuda_modelopt_decode **,lie_error *);
+/* Rebuilds only when the idle sampler profile changes. On a rebuild failure
+ * the owner is poisoned and can only be closed. */
+lie_status lie_cuda_modelopt_decode_set_sampling(lie_cuda_modelopt_decode *,
+    const lie_draft_sampling *,lie_error *);
 /* Admit one decode window. accepted=0 means the bounded table pipeline
  * declined it and no GPU work was submitted. Caller tokens are copied on
  * acceptance, so the model uses stable HOST storage through completion. */

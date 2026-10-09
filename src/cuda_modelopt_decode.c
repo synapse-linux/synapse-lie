@@ -3,6 +3,7 @@
  * at 17c73e189f5e6a5304cda7ea37f086f9c49b4788; LICENSE/NOTICE retained.
  * LIE owns the C17 reactive frontier and the shared CUDA sampler. */
 #include "lie/cuda_modelopt_decode.h"
+#include "cuda_modelopt_sampling_internal.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdint.h>
@@ -14,12 +15,15 @@ struct lie_cuda_modelopt_decode {
     pthread_t owner;
     int device;
     lie_cuda_modelopt_resources *resources;
+    lie_cuda_memory *memory;
+    lie_cuda_completion *completion;
     lie_qwen_ple_pipeline *tables;
     lie_cuda_modelopt_resource_view view;
     lie_cuda_modelopt_resource_ticket resource_ticket;
     lie_cuda_modelopt_flow *flow;
     lie_cuda_modelopt_graph *graph;
     lie_cuda_sampling_streams *sampler;
+    lie_cuda_sampling_streams_options sample_options;
     lie_cuda_sampling_streams_ticket sample_ticket;
     lie_cuda_modelopt_serial_bind bind;
     lie_cuda_modelopt_step_args step;
@@ -79,6 +83,7 @@ lie_status lie_cuda_modelopt_decode_create(lie_cuda_modelopt_resources *resource
     lie_cuda_modelopt_decode *r=calloc(1,sizeof(*r));
     if(!r)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt decode owner");
     *out=r;r->owner=pthread_self();r->device=device;r->resources=resources;
+    r->memory=memory;r->completion=completion;
     r->tables=tables;
     r->sampling=o->sampling;r->failed=1;r->phase=LIE_MODELOPT_DECODE_FAILED;
     lie_status s=lie_cuda_modelopt_resources_borrow(resources,&r->view,
@@ -126,14 +131,15 @@ lie_status lie_cuda_modelopt_decode_create(lie_cuda_modelopt_resources *resource
         if(s!=LIE_OK)return s;
         graph_metadata=state.metadata_bytes;
     }
-    lie_cuda_sampling_streams_options sample={
-        .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,.struct_bytes=sizeof(sample),
+    r->sample_options=(lie_cuda_sampling_streams_options){
+        .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,
+        .struct_bytes=sizeof(r->sample_options),
         .slots=1,.max_stream_rows=(uint32_t)rows,.max_rows=(uint32_t)rows,
         .vocabulary=cfg->vocab,.sampling=&r->sampling,
         .device_budget_bytes=o->device_budget_bytes,
         .pinned_budget_bytes=o->pinned_budget_bytes,
         .metadata_budget_bytes=o->metadata_budget_bytes-own-graph_metadata};
-    s=lie_cuda_sampling_streams_create(memory,completion,&sample,&r->sampler,e);
+    s=lie_cuda_sampling_streams_create(memory,completion,&r->sample_options,&r->sampler,e);
     if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_flow_create(tables,completion,&r->flow,e);
     if(s!=LIE_OK)return s;
@@ -141,6 +147,22 @@ lie_status lie_cuda_modelopt_decode_create(lie_cuda_modelopt_resources *resource
     if(s!=LIE_OK)return s;
     r->resource_held=0;
     r->failed=0;r->phase=LIE_MODELOPT_DECODE_IDLE;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_decode_set_sampling(lie_cuda_modelopt_decode *r,
+    const lie_draft_sampling *sampling,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(r->phase!=LIE_MODELOPT_DECODE_IDLE || r->warm_active || r->warm_done ||
+       r->resource_held || r->output_held || r->borrowed ||
+       !lie_modelopt_sampling_valid(sampling))
+        return fail(e,LIE_INVALID,"ModelOpt decode sampling requires an idle valid profile");
+    if(lie_modelopt_sampling_equal(&r->sampling,sampling))return LIE_OK;
+    s=lie_cuda_sampling_streams_close(&r->sampler,e);
+    if(s!=LIE_OK)return poison(r,s);
+    r->sampling=*sampling;
+    s=lie_cuda_sampling_streams_create(r->memory,r->completion,
+        &r->sample_options,&r->sampler,e);
+    if(s!=LIE_OK)return poison(r,s);
+    return LIE_OK;
 }
 lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
     const lie_cuda_modelopt_decode_window *w,uint32_t *accepted,lie_error *e) {

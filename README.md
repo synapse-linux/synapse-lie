@@ -3,6 +3,12 @@
 
 ## ModelOpt serial prompt source
 
+The C17 serial request now accepts a per-request sampling override. Its
+prefill and decode samplers share that profile; unchanged profiles reuse their
+GPU allocations, while a changed profile rebuilds only the idle sampler
+owners before the prompt starts. This source path has not yet been qualified
+against original-weight CUDA inference or matched throughput.
+
 The startup synthetic warm follows TensorFold's zero-token prompt,
 one-token-early kept point, first sample and State reset before client loans.
 Graph capture qualification and GPU parity tests remain open.

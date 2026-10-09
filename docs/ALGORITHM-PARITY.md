@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt request sampling profile — source conversion, 2026-10-09
+
+Pinned `FlashNextEngine.generate` passes a sampling profile into both
+`prefill` and `serial_decode` for each request. The C17 serial request ABI 3
+now accepts the same per-request choice (or the model default), validates it
+before GPU work, and reconfigures both idle sampler owners before prefill.
+Each sampler retains its original dimensions and admitted resource budgets;
+the unchanged-profile path keeps its existing allocations. A changed profile
+closes the old sampler before creating the new one and poisons the consumer
+if that rebuild fails. This closes a source-level control gap; it does not
+qualify stochastic token equality, GPU lifetime, switch overhead or matched
+throughput. Grammar and raw-logprob capture remain to be attached to the
+ModelOpt request path.
+
 ## ModelOpt graph replay binding — source conversion, 2026-10-09
 
 The pinned Python `Graphs.forward` replays a captured key without rebuilding
@@ -110,11 +124,11 @@ with repeated one-row `serial_decode` windows. It uses the original pending
 token, count bound and EOS check; each sampled token is copied out before its
 decode result loan retires. A client `take` is required before the next window
 is admitted, preserving LIE's inference backpressure. The original Python
-sampling profile is the same across prompt and decode; model admission rejects
-different profiles before startup. The original Python
-implementation synchronizes around wall-clock measurement; this C17 source
-does not provide that benchmark timer. Grammar masks, probability capture,
-callbacks, cancellation and speculative MTP remain outside this path.
+sampling profile is the same across prompt and decode; request ABI 3 now
+selects it before each prompt. The original Python implementation synchronizes
+around wall-clock measurement; this C17 source does not provide that benchmark
+timer. Grammar masks, probability capture, in-flight cancellation and
+speculative MTP remain outside this path.
 Numerical and performance parity are unqualified.
 
 ## ModelOpt fresh prompt control — 2026-10-09

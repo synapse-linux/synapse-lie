@@ -3,6 +3,7 @@
  * 17c73e189f5e6a5304cda7ea37f086f9c49b4788; LICENSE/NOTICE retained.
  * LIE C17 owns client-demand scheduling on the shared inference queue. */
 #include "lie/cuda_modelopt_serial.h"
+#include "cuda_modelopt_sampling_internal.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdint.h>
@@ -14,6 +15,7 @@ struct lie_cuda_modelopt_serial {
     const lie_qwen_mlx_config *cfg;
     lie_cuda_modelopt_prefill *prefill;
     lie_cuda_modelopt_decode *decode;
+    lie_draft_sampling default_sampling;
     lie_cuda_modelopt_serial_phase phase;
     uint32_t capacity,depth,max_tokens,emitted,stop_eos,decode_active,failed;
     int32_t pending;
@@ -47,8 +49,10 @@ static int eos(const lie_cuda_modelopt_serial *r,int32_t token) {
 }
 lie_status lie_cuda_modelopt_serial_create(lie_cuda_modelopt_resources *resources,
     lie_cuda_modelopt_prefill *prefill,lie_cuda_modelopt_decode *decode,
+    const lie_draft_sampling *default_sampling,
     lie_cuda_modelopt_serial **out,lie_error *e) {
-    if(!resources || !prefill || !decode || !out || *out)
+    if(!resources || !prefill || !decode || !out || *out ||
+       !lie_modelopt_sampling_valid(default_sampling))
         return fail(e,LIE_INVALID,"Invalid ModelOpt serial request dependencies");
     int device;
     if(cudaGetDevice(&device)!=cudaSuccess)
@@ -69,6 +73,7 @@ lie_status lie_cuda_modelopt_serial_create(lie_cuda_modelopt_resources *resource
     if(!r)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt serial request owner");
     r->owner=pthread_self();r->device=device;r->cfg=cfg;
     r->capacity=capacity;r->depth=depth;
+    r->default_sampling=*default_sampling;
     r->prefill=prefill;r->decode=decode;r->phase=LIE_MODELOPT_SERIAL_IDLE;
     *out=r;return LIE_OK;
 }
@@ -78,6 +83,8 @@ lie_status lie_cuda_modelopt_serial_begin(lie_cuda_modelopt_serial *r,
     if(!a || r->phase!=LIE_MODELOPT_SERIAL_IDLE ||
        a->abi_version!=LIE_CUDA_MODELOPT_SERIAL_ABI ||
        a->struct_bytes!=sizeof(*a) || !a->max_tokens || a->stop_eos>1 ||
+       a->sampling_override>1 ||
+       (a->sampling_override && !lie_modelopt_sampling_valid(&a->sampling)) ||
        !a->prompt || !a->prompt_count)
         return fail(e,LIE_INVALID,"Invalid ModelOpt serial request");
     uint32_t reserved=r->depth+1;
@@ -85,6 +92,12 @@ lie_status lie_cuda_modelopt_serial_begin(lie_cuda_modelopt_serial *r,
        a->prompt_count>=r->capacity-reserved)
         return fail(e,LIE_INVALID,"ModelOpt prompt leaves no reply context room");
     uint32_t room=r->capacity-reserved-a->prompt_count;
+    const lie_draft_sampling *sampling=a->sampling_override?
+        &a->sampling:&r->default_sampling;
+    s=lie_cuda_modelopt_prefill_set_sampling(r->prefill,sampling,e);
+    if(s!=LIE_OK)return poison(r,s);
+    s=lie_cuda_modelopt_decode_set_sampling(r->decode,sampling,e);
+    if(s!=LIE_OK)return poison(r,s);
     s=lie_cuda_modelopt_prefill_begin(r->prefill,a->prompt,a->prompt_count,e);
     if(s!=LIE_OK)return s;
     r->max_tokens=a->max_tokens<room?a->max_tokens:room;
