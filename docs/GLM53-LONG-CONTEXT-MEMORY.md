@@ -15,6 +15,20 @@ open. The state plan omits some smaller live buffers and host/runtime costs.
 | 256K | 3,291,685,888 B | 3,287,077,636 B | 96.005 GiB |
 | 1M | 12,706,849,792 B | 4,897,690,372 B | 106.274 GiB |
 
+The table's 256K row means **capacity 262,144**, which cannot hold a full
+262,144-token prompt plus TG128. At the benchmark's required capacity
+**262,272**, the original GGUF catalog directly reports 3,293,218,304 bytes
+of planned persistent AR state. The tested C17 batch planner reports
+3,287,339,780 bytes of 2K-chunk workspace, including 537,133,056 bytes
+(512.25 MiB) of index scores. The unchanged 96,505,816,384-byte GGUF plus
+these two plans totals about **96.007 GiB** nominally; registration,
+allocator/runtime overhead, other live buffers and copies remain excluded.
+The model stat identity was unchanged by both catalog-only probes, and no
+payload or GPU access occurred. This row is resource geometry, not a
+memory-fit or throughput result.
+[Original-catalog state receipt](../evidence/glm53-original-catalog-256k-capacity-r1/receipt.json),
+[exact-capacity planner fixture](../evidence/glm53-256k-capacity-local-r2/receipt.json).
+
 With the default-OFF candidate disabled, at 1M the score matrix alone is 2 GiB: the planner reserves a full
 2,048-query by 262,144-pool F32 matrix before the first token. This equals
 the current per-buffer allocation limit. The index score and selection

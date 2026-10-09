@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM exact 256K memory geometry checked against original catalog — 2026-10-10 UTC
+
+The original USB GGUF's metadata-only inspector now confirms 3,293,218,304
+bytes of persistent AR state at capacity 262,272 for a 262,144-token prompt
+plus TG128. The C17 2K-chunk planner independently reports 3,287,339,780
+bytes of workspace, including 512.25 MiB of index scores. The earlier
+"256K capacity" table row had no TG headroom and must not stand in for this
+benchmark point. Model stat identity is unchanged; neither original-weight
+payload nor GPU was touched. Memory fit and PP/TG remain unmeasured.
+[Exact-capacity memory note](GLM53-LONG-CONTEXT-MEMORY.md).
+
 ## GLM measured binary passes 256K input preflight — 2026-10-10 UTC
 
 The previous 256K parser check used a generic build with key performance
