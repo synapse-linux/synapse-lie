@@ -447,6 +447,10 @@ restored to each independent sequence. The native reporter validates the
 frontier geometry, physical prefix hashes, concurrency, EOS budget, dispatch
 counts and phase ordering before CSV/graphs. Historical `ds4-walk-v1` retains
 its fixed-step C1 natural-EOS interpretation and is never relabeled v2.
+The producer refuses incomplete v2 output even when only raw JSONL is requested;
+it writes a failed terminal event without accepting the partial sample.
+Geometry factors must be finite JSON numbers in the CLI's accepted range;
+coercible strings and booleans are refused.
 
 At admission: accepted/rejected counters, active/queued gauges, input tokens.
 On worker start: queue duration. TTFT starts at full HTTP request admission,

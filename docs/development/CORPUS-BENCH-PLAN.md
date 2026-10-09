@@ -85,3 +85,26 @@ a v1 receipt as v2.
   the historical v1 alias; it has not been ported to the v2 EOS contract.
   Real GPU performance and provider state restore require the repository lease
   protocol and remain a separate acceptance gate.
+
+## Integration review — 2026-10-09
+
+The reviewed source checkpoint `33a34237` passes four focused host CTests and
+the same four contracts with ASan/UBSan and unsuppressed LeakSanitizer outside
+the ptrace sandbox. The earlier handoff failures and leak-disabled run remain
+historical evidence; the new review does not replace them.
+
+Review fixes make the producer refuse early provider stops even for raw-only
+output, require numeric geometry factors, and keep small valid frontiers within
+the minimum context allocation. The separate reference CLI now defaults to its
+implemented v1 contract and declares natural EOS in help/build identity. A C17
+accounting-only fixture compiles that CLI branch, exercises v1 and refuses v2
+before output/model admission. It is not numerical Gufo reference validation.
+
+The renamed `corpus-walk-native-contract` covers default/explicit equivalence,
+C1/C2/C4, clamped multiplicative geometry, malformed factors, raw-only policy
+failure, native exports and v1/v2 comparison refusal. The native benchmark,
+live/cache prefill and state-component regressions also pass. Actual exits,
+failed fixtures, source hashes and the local evidence archive are bound in the
+[host receipt](validation/corpus-walk-host-2026-10-09.json).
+The user authorized local `develop` integration; publication and GPU v2
+qualification remain separate transitions.

@@ -7655,3 +7655,29 @@ the local ptrace sandbox (CTest exit 8); the re-run with
 `evidence/corpus-walk-cpu-20261009/`. Provider snapshot reuse and performance
 at long context await a coordinated GPU window. The branch has not been merged
 or published.
+
+## 2026-10-09: corpus-walk review and local integration gate passed
+
+The user authorizes reviewing and integrating `1e5fef5d` into local `develop`.
+Reviewed source `33a34237` corrects raw-only v2 completion: an early provider
+stop is terminal, with no accepted partial sample. Report geometry factors must
+be numeric and within the CLI range. Small valid frontiers reserve at least
+128 context tokens. The Gufo reference CLI defaults to its supported C1,
+natural-EOS v1 contract and explicitly refuses v2 before opening output/model.
+
+Four focused Debug host CTests pass. The same four contracts pass with ASan,
+UBSan and unsuppressed LeakSanitizer outside the ptrace sandbox. Final corpus
+tests include default/explicit equivalence, C1/C2/C4 batch rows, fractional
+spacing/clamping, raw-only early-stop refusals and v1/v2 comparison rejection.
+Native benchmark, live/cache prefill and state-component regressions pass.
+A native C4 export confirms identical direct and graph CSV. The
+[receipt](development/validation/corpus-walk-host-2026-10-09.json) binds actual
+exits, including the reproduced early-stop bug and missing fixture build,
+source hashes and a 188-member local evidence archive. CPU peak is 68.625 C;
+no guard trips. These are synthetic accounting fixtures, **NOT-INFERENCE**.
+
+The local source integration includes the default corpus walk, its review
+fixes and documentation. No remote build, GPU run, active runtime replacement,
+push or gh-pages publication is performed. The direct Gufo v2 EOS contract and
+matched original-weight GPU qualification remain open. The separately
+published gh-pages snapshot `13b78db2` is unchanged by this source integration.

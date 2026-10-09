@@ -7,6 +7,13 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- `synapse-lie-bench` defaults to `corpus-walk`, with DS4-style context flags,
+  independent sequences and reactive decode at `--concurrency 1..8`.
+  Prefill measures only appended corpus tokens; decode requires a fixed,
+  greedy, ignore-EOS budget. Native CSV and optional graphs need no Python.
+  Historical `ds4-walk-v1` evidence remains separate. The Gufo reference still
+  supports only v1; matched v2 GPU qualification remains pending.
+
 - Original Qwen IQ2_XXS/Q2_K storage support in the current provider, including
   logical/physical down-width validation and exact F16 HC injection widening.
   `LIE_QWEN_Q2_FORMATS` is default ON; provider/client selections and provenance
