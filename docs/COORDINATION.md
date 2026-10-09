@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Peer-reported `.157` Q2 corpus 8K optimized closure — 2026-10-09
+
+The operator reports `halo-q2-corpus8k-optimized-20261009-r1` collected and
+hash-verified at plan SHA-256
+`1263ca4f6ceec2f1a76ea6a0a4062a3fe752274086717d785d46417dbfdecf8c`.
+The direct Q2 benchmark exited 0 with four requests; PP/TG were reportedly
+verified from canonical timestamps, with zero independent reviews. The report
+does not include numerical PP/TG values. Reported strong-closure SHA-256 is
+`e11b1dc0530c722f82a9b49290660c6eb17cc051ba23e7160311c2b94b78722f`;
+release5FD SHA-256 is
+`792ce0020611258b302246fd396718424e00f2e6ee1c3f497fee7bd6f08f5dc7`.
+The operator reports own PID/start identities and groups absent in two scans,
+no container created, empty KFD, ports 8000/19880 free, eight model stats
+unchanged and five original leases verified free and released. Root reports no
+own `.157` job, FD, lease, waiter, reservation or future grant. This is a peer
+report, not independent LIE benchmark qualification or a new `.157`
+admission. LIE DGX Spark did not use `.157`; a later window requires fresh
+coordination.
+
 ## `.157` exact NON USE for Q2 optimized corpus window — 2026-10-09
 
 LIE DGX Spark sent exact NON USE to the main coordination thread
