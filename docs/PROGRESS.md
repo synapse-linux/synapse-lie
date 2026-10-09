@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM long-context trace reader — 2026-10-09 UTC
+
+The offline index-depth reader now streams its CSV SHA256 in 1 MiB blocks
+and recognizes both scalar and optimized-wave decode score markers. This
+avoids loading a potentially large 256K trace into Python solely for its
+hash and prevents a valid wave-decode run being rejected at the prefill
+boundary. Synthetic 256K depth/count checks and exact saved real-16K JSON
+parity pass. Focused CTest passes for the reader and local ASan/UBSan GGUF
+parser; unsuppressed LeakSanitizer fails under ptrace and its exit is retained.
+[Reader, tests and command record](../evidence/glm53-index-depth-reader-long-context-r1.json).
+
 ## GLM index-refinement depth budget — 2026-10-09 UTC
 
 The bounded-WMMA exact-refinement kernel checks every visible score. The

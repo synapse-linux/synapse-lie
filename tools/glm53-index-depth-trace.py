@@ -21,6 +21,15 @@ PHASES = (
 )
 INDEX_PHASES = PHASES[:7]
 TOPK = re.compile(r"glm53_index::partial_topk<[^>]*,\s*(true|false)>")
+DECODE_SCORE_PREFIXES = ("index_scores(", "index_scores_prefill(")
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def classify(name):
@@ -62,7 +71,10 @@ def analyze(path, prompt_tokens, chunk, layers):
             end = int(row["End_Timestamp"])
             if end < start:
                 raise ValueError("Negative kernel duration")
-            if name.startswith("index_scores("):
+            # Decode may use the original scalar score kernel or the
+            # phase-specific F32 wave port. The bounded-WMMA prefill analyzed
+            # here uses index_scores_wmma16 for every sparse chunk.
+            if name.startswith(DECODE_SCORE_PREFIXES):
                 decode_start = start if decode_start is None else min(decode_start, start)
             phase = classify(name)
             if phase:
@@ -109,7 +121,7 @@ def analyze(path, prompt_tokens, chunk, layers):
         "schema": "synapse-lie.glm53-index-depth-trace.v1",
         "scope": "Saved C1 ROCm trace only; dispatch counts checked, model/token identity require a separate parent receipt, no new GPU run or high-context rate inference",
         "trace": str(path),
-        "trace_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "trace_sha256": sha256_file(path),
         "prompt_tokens": prompt_tokens,
         "chunk_tokens": chunk,
         "dsa_layers": layers,

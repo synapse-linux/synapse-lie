@@ -361,6 +361,15 @@ these are diagnostic kernel durations rather than `.157` performance rates.
 [offline reader](../tools/glm53-index-depth-trace.py),
 [original-model input and trace attribution](../config/glm53-index-wmma-bound-model16k-r2-attribution.json).
 
+The offline reader now hashes the ROCm CSV in 1 MiB blocks, so a long trace
+does not require one whole-file Python allocation. It also accepts the
+`index_scores_prefill` decode marker used by the opt-in F32 wave decode path,
+while the bounded-WMMA prefill still uses `index_scores_wmma16`. A synthetic
+256K/2K-chunk trace passes its dispatch and depth checks. Reanalysis of the
+saved real 16K CSV reproduces the existing JSON data and SHA256 exactly.
+This prepares attribution, not a 256K performance result.
+[Focused test and preserved command exits](../evidence/glm53-index-depth-reader-long-context-r1.json).
+
 ### How much could a tighter threshold remove?
 
 The current error envelope multiplies each query's maximum F32 magnitude by

@@ -340,6 +340,8 @@ if(BUILD_TESTING)
   set_tests_properties(glm53_quality_compare_cpu PROPERTIES TIMEOUT 30)
   add_test(NAME glm53_runtime_trace_analysis COMMAND "${Python3_EXECUTABLE}"
     "${LIE_ROOT}/tests/glm53_runtime_trace_test.py")
+  add_test(NAME glm53_index_depth_trace_analysis COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tests/glm53_index_depth_trace_test.py")
   find_package(Threads REQUIRED)
   # Host-only C++ shim for the private numerical wrapper; no HIP runtime or
   # model arithmetic. Production executor/core remain C17.

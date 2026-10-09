@@ -1,0 +1,21 @@
+{
+  "schema": "synapse-lie.glm53-index-depth-reader-long-context-check.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline Python trace-reader update and local C17 sanitizer check; no GPU, model, remote build or performance run",
+  "source_sha256": {
+    "tools/glm53-index-depth-trace.py": "66123ba95a5f2812c252bd51ae8d13a8ce44db9f69b4261e35911c2f2bf2575a",
+    "tests/glm53_index_depth_trace_test.py": "defee6b1fb8f1dc2ecf5590153ee19ef28921401143555dedb2e71ca0a1788e5",
+    "cmake/glm53/CMakeLists.txt": "1f1355052b7c5ea2e5cb0edd2c3a7cf343ff4162a3e0a7019ae853f28e42a06d"
+  },
+  "checks": [
+    {"name": "Python unit suite: scalar/wave decode markers, multi-block streaming SHA256 and synthetic 256K depth", "exit_code": 0, "tests_passed": 3},
+    {"name": "Saved original-model 16K ROCm CSV reanalysis compared with existing JSON data", "exit_code": 0, "result": "identical JSON data including trace SHA256 ffc8d07b303fb22ea6f0b1dbb59ce988520c589a88d767f19ac8cfc6130bafee"},
+    {"name": "CMake reconfigure of existing local sanitized C17 build", "exit_code": 0},
+    {"name": "Initial focused CTest before test_gguf target was built", "exit_code": 8, "result": "new Python test passed; pre-existing GGUF test was Not Run because its executable was absent"},
+    {"name": "Build only the local C17 test_gguf target under ASan/UBSan", "exit_code": 0},
+    {"name": "Focused CTest with LeakSanitizer enabled", "exit_code": 8, "result": "new Python test passed; LeakSanitizer fatal error under ptrace for test_gguf"},
+    {"name": "Focused CTest with ASAN_OPTIONS=detect_leaks=0", "exit_code": 0, "tests_passed": 2, "result": "new Python analysis and C17 GGUF parser both pass with ASan/UBSan; LeakSanitizer check was disabled after the ptrace failure"},
+    {"name": "git diff --check", "exit_code": 0}
+  ],
+  "limits": "Synthetic 256K CSV checks reader depth/count logic, not an original-model long-context trace. This change does not produce any 256K PP/TG value or qualify the optimized decode path numerically."
+}
