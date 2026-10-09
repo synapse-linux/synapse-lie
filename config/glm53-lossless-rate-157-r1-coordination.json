@@ -19,6 +19,16 @@
   "q2_main_correction": "Root reports the operator corrected the host assignment: GLM was not using .157 and the host is free. Root prepares a new Q2 window and explicitly has not granted exact NON USE for this new GLM plan.",
   "q2_main_correction_reply_queue_id": "01a12152-89e6-7730-add4-e20fce0ff499",
   "q2_main_correction_reply_exit_code": 0,
+  "intervening_q2_window": {
+    "label": "halo-q2-optimized-core-qual-20261009-r1",
+    "plan_sha256": "08be602ef99b132c9829a14f9a5f17616e0cf0e4e423b6c8dc4ef1495b3072ea",
+    "release_sha256": "1ac70f8c40a36297019396aad93421cdd374d02fcbb21df0dcc1b424f42cacf0",
+    "strong_closure_sha256": "33d9627970f0bc16eeb7158a350c3b186e5b18ab87e564df2326150c24e5ea26",
+    "independent_review_exit_code": 0,
+    "runner_exit_code": 1,
+    "strongly_closed": true,
+    "observed_read_only": true
+  },
   "dgx_spark_contacted": false,
   "exact_nonuse_replies_observed": {
     "qwen36": {
@@ -44,5 +54,6 @@
   "gpu_admitted": false,
   "remote_stage_started": false,
   "future_grant": false,
-  "note": "Qwen3.6 and Strix owner declarations observed in their session logs. Root subsequently corrected its broad non-use and is preparing a new Q2 window; Q2/main does not grant this GLM plan. GLM remains unstaged and unadmitted. Current five-lease admission remains required after any Q2 strong closure."
+  "status": "superseded_for_admission_by_intervening_q2_window",
+  "note": "Qwen3.6 and Strix owner declarations were specific to this old predecessor. Intervening Q2 window is now independently strongly closed; GLM r1 remains unstaged and unadmitted. A new predecessor-bound plan and fresh declarations are required before any GLM GPU admission."
 }

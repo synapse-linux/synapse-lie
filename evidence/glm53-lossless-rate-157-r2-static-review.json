@@ -1,0 +1,16 @@
+{
+  "schema": "synapse-lie.glm53-lossless-rate-static-review.v2",
+  "plan_path": "config/glm53-lossless-rate-157-r2-plan.json",
+  "plan_sha256": "53548b840dc58eca20cd7922b2b90ac5ca6299a2d28ceef5b7c71343e57f144f",
+  "predecessor_strong_closure_sha256": "33d9627970f0bc16eeb7158a350c3b186e5b18ab87e564df2326150c24e5ea26",
+  "prior_rate_plan_sha256": "67b41893f46af9fe0269d49c211621d5e36f18dca83ab8e2add197ddb63a3166",
+  "same_three_command_arrays": true,
+  "same_five_artifact_hashes_rechecked": true,
+  "same_physical_ids_and_model_stat_contract": true,
+  "local_stage_reused_without_rebuild_or_copy": true,
+  "new_remote_stage_only": "glm53-lossless-rate-20261009-r2",
+  "remote_stage_started": false,
+  "gpu_admitted": false,
+  "performance_claim": false,
+  "note": "The Q2 intervening window changed the required predecessor and peer declarations. Only the predecessor, run ID, remote stage and coordination text differ from the r1 rate plan; commands and binaries are byte-identical."
+}

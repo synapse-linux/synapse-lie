@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM rate gate after Q2 C2 stop — 2026-10-09 UTC
+
+Read-only `.157` receipts show Q2's intervening
+`halo-q2-optimized-core-qual-20261009-r1` window released and independently
+strongly closed (review exit 0, runner exit 1, owned groups absent in two
+scans, KFD empty and five original leases free). The Q2 owner reports a C2
+reproducible-output drift and stopped before Core-19. GLM's earlier lossless
+rate plan was never staged or admitted; its predecessor and peer declarations
+are now stale for any later GLM window. No new GLM `.157` admission is claimed.
+A revised local plan pins that Q2 closure while reusing all five saved file
+hashes and all three unchanged command arrays; no binary rebuild or local
+duplicate was made. Its new remote stage is still absent and fresh peer
+declarations are required. [Revised plan](../config/glm53-lossless-rate-157-r2-plan.json),
+[static review](../evidence/glm53-lossless-rate-157-r2-static-review.json),
+[prior coordination state](../config/glm53-lossless-rate-157-r1-coordination.json).
+
 ## GLM decode index-score wave candidate — 2026-10-09 UTC
 
 During Q2's new `.157` window preparation, an opt-in default-OFF decode
