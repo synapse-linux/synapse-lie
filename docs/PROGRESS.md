@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core-19 restart uses the original client — October 9, 2026
+
+The owner requires unmodified Terminal Bench Mini and Harbor. The next Q2
+run uses the pinned Mini `07034484` runner directly and its default agent
+configuration. Private Harbor recovery/schema patches and launcher overrides
+are excluded. The 232 suite files and the installed upstream Harbor source
+hashes match the retained originals. Historical patched-client results remain
+separate evidence; their profile is not the reference benchmark.
+
+The r4 setup timeout still has no established network/package cause. Its exact
+`apt-get` command previously succeeded in both the passed first task and r3.
+A bounded diagnostic of that same command in the original disposable task
+image precedes model loading. No host package installation, task/grader change
+or custom client recovery is introduced. Core-19 remains 19 sequential tasks,
+one attempt each, with stop on first failure and separate canonical PP/TG
+metrics. The new r5 window is prepared locally; GPU admission is not yet claimed.
+
 ## Optimized Q2 Core-19 r4: container setup timeout, closed — October 9, 2026
 
 The requested single-agent suite passes the corrected Harbor startup check,
