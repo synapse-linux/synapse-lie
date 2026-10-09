@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt text weight source composition — 2026-10-09
+
+The complete text weight call order now exists as one C17 composition:
+GPU norm calibration, embedding, every decoder and attached PLE, final
+mixer/head, draft hook and RoPE. Mandatory callbacks delimit two-layer
+read-ahead, post-layer release and PLE map/startup. The actual ModelOpt
+Reader/resident store and serving binder remain open; source syntax passes,
+but this is not a GPU or model-serving result.
+
 ## ModelOpt attention branch forward source — 2026-10-09
 
 A C17 single-sequence composition now connects prepared dense ModelOpt

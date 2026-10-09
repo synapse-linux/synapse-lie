@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_text_load` groups the existing ModelOpt preparation
+entries into the original text-backbone cold order on one borrowed creator
+scope. The caller supplies resident arrays and mandatory callbacks for
+two-layer read-ahead, post-layer release, PLE mapping/prefetch and any draft
+head. Partial spans and counters survive failure for checked retirement;
+`submitted` is source submission, not GPU completion or model readiness.
+[Scope](ALGORITHM-PARITY.md#modelopt-complete-text-weight-call-order--2026-10-09).
+
 `lie_cuda_modelopt_attn_*` borrows prepared ModelOpt face weights and one
 sequence's attention/cache descriptors. It requires the pinned face widths,
 scale/stream identities and `min(rows,256)` prompt tile, then submits input

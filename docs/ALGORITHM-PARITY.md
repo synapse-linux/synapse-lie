@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt complete text weight call order — 2026-10-09
+
+The new `lie_cuda_modelopt_text_load` composition calls GPU norm
+classification, embedding, each full decoder layer and attached PLE,
+final mixer/head, optional draft hook and global RoPE in the pinned
+`weights.py::load` order. PLE checks precede table mapping; optional table
+scale reads precede prefetch; convolution/key/value/norm preparation follows.
+Mandatory layer callbacks expose the original two-layer read-ahead boundary
+and post-layer event/drop/release point to the owner that will supply the
+actual Reader and persistent allocations. The composition records partial
+progress for checked failure retirement and never claims that enqueued GPU
+work is completed.
+
+The actual ModelOpt cold resource owner is still missing: no caller yet binds
+these callbacks to Reader/ReadAhead, table mapping or persistent GPU storage,
+and the serving catalogue still rejects ModelOpt. This is a coherent source
+call graph, not a runnable whole model. Local strict C17 syntax passed; no
+CUDA/model/performance qualification was run.
+
 ## ModelOpt attention branch forward source — 2026-10-09
 
 The new C17 ModelOpt attention composition submits the prepared dense input

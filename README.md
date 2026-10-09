@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+ModelOpt text weights now have a single C17 call order spanning calibration,
+embedding, decoder/PLE layers, mixer/head and RoPE. The native Reader and
+persistent owner still need to drive its required read-ahead/table callbacks;
+it is not yet a loadable or served ModelOpt model.
+[Parity scope](docs/ALGORITHM-PARITY.md#modelopt-complete-text-weight-call-order--2026-10-09).
+
 The ModelOpt attention branch now has a source-level composition around the
 existing attention kernels. Prompt processing keeps the 256-row QSA/attention
 window order, and native ModelOpt face formats remain selected. The complete
