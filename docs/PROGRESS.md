@@ -12,6 +12,10 @@ with no spill. Offline CMake-wired HIP numerical fixture builds0, host
 layout CTest passes1/1. The fixture is frozen but has **not** run on a GPU.
 No original-model quality or PP/TG gain is claimed, and GLM retains exact
 non-use of `.157` during Core-19's current build window.
+A subsequent CPU-only screen over244 deterministic score vectors finds the
+new denominator's worst relative error5.81e-7 against a double-precision
+sum, versus2.33e-7 for the old reduction; gfx1151 `__expf` and full attention
+remain untested. `.155` still refuses SSH, so no GPU fixture was launched.
 [Implementation, static evidence and numerical gate](GLM53-PV-SUM-IN-PV.md).
 
 ## GLM WMMA quality gate clarified during .157 non-use — 2026-10-09 UTC

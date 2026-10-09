@@ -48,6 +48,9 @@
     "numerical_fixture_args": ["--latent-prefill-only"],
     "static_evidence": "evidence/glm53-pv-sum-in-pv-local-r1/static.json",
     "static_evidence_sha256": "8ff6b6a9310d7242c98956649d31a2a7ef76c8151d77a01e48743319f9272f9b",
+    "cpu_denominator_screen": "evidence/glm53-pv-sum-in-pv-local-r1/denominator-oracle.json",
+    "cpu_denominator_screen_sha256": "d596e313f6d7da28260bb89b212d5ac182e2ebcbfea62dc371b5a995076d0ad2",
+    "cpu_screen_is_not_gpu_numerical_qualification": true,
     "gate": "Four existing sparse numerical geometries and unchanged FP64 tolerances first. If they pass, build/freeze the original-model bench and compare exact 16384 physical IDs, PP/TG and output on a fresh admitted GPU window. No model/performance result exists yet."
   },
   "priority_3_iq2_scale_reuse": {

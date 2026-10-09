@@ -1,0 +1,108 @@
+{
+  "schema": "synapse-lie.glm53-pv-sum-in-pv-static.v1",
+  "scope": "Local CPU-only gfx1151 compilation and disassembly; no GPU run, numerical equivalence or performance result",
+  "source_sha256": "ce328fc711d88fea861552fd09c49c26ee5c303ca9c8c95aa8d458008fa60ceb",
+  "original_source_sha256": "02e0cabe253d728258eda0db47c24d46dd3746191c41508ec71956d9ddd2ccf7",
+  "device_object_sha256": {
+    "original": "217fc867fecfb3c1312c5f4675bf561d137ca0b37e2c3bed70971636b27178ba",
+    "baseline": "bad3ae36ba656d416c0736788c23fdd82420d2afe7a5b1fce65a525e434f3779",
+    "candidate": "6e9c3109cc44e98667aaf398fe3e794c4ad69aca32123bb37d1a1cb30779c324"
+  },
+  "direct_hip_compile_exit_codes": {
+    "original": 0,
+    "baseline": 0,
+    "candidate": 0
+  },
+  "cmake_gfx1151_configure_exit_code": 0,
+  "cmake_gfx1151_latent_target_build_exit_code": 0,
+  "host_configure_build_ctest_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "disabled_kernel_instruction_stream_identical_to_original": true,
+  "original": {
+    "latent_qk_stats": {
+      "vgpr": 104,
+      "sgpr": 24,
+      "lds_bytes": 23296,
+      "private_bytes": 0,
+      "vgpr_spills": 0,
+      "static_instructions": 423,
+      "static_v_exp_f32": 9,
+      "static_ds_bpermute": 6,
+      "static_s_barrier": 5
+    },
+    "latent_pv": {
+      "vgpr": 136,
+      "sgpr": 25,
+      "lds_bytes": 26112,
+      "private_bytes": 0,
+      "vgpr_spills": 0,
+      "static_instructions": 2212,
+      "static_v_exp_f32": 1,
+      "static_ds_bpermute": 0,
+      "static_s_barrier": 2
+    }
+  },
+  "disabled": {
+    "latent_qk_stats": {
+      "vgpr": 104,
+      "sgpr": 24,
+      "lds_bytes": 23296,
+      "private_bytes": 0,
+      "vgpr_spills": 0,
+      "static_instructions": 423,
+      "static_v_exp_f32": 9,
+      "static_ds_bpermute": 6,
+      "static_s_barrier": 5
+    },
+    "latent_pv": {
+      "vgpr": 136,
+      "sgpr": 25,
+      "lds_bytes": 26112,
+      "private_bytes": 0,
+      "vgpr_spills": 0,
+      "static_instructions": 2212,
+      "static_v_exp_f32": 1,
+      "static_ds_bpermute": 0,
+      "static_s_barrier": 2
+    }
+  },
+  "candidate": {
+    "latent_qk_stats": {
+      "vgpr": 103,
+      "sgpr": 24,
+      "lds_bytes": 23296,
+      "private_bytes": 0,
+      "vgpr_spills": 0,
+      "static_instructions": 402,
+      "static_v_exp_f32": 0,
+      "static_ds_bpermute": 3,
+      "static_s_barrier": 5
+    },
+    "latent_pv": {
+      "vgpr": 141,
+      "sgpr": 27,
+      "lds_bytes": 26240,
+      "private_bytes": 0,
+      "vgpr_spills": 0,
+      "static_instructions": 2265,
+      "static_v_exp_f32": 1,
+      "static_ds_bpermute": 4,
+      "static_s_barrier": 3
+    }
+  },
+  "GPU_numerical_result": null,
+  "original_model_result": null,
+  "remote_GPU_used": false,
+  "cmake_gfx1151_numeric_fixture_build_exit_code": 0,
+  "prepared_numeric_fixture": {
+    "path": "run/glm53-pv-sum-in-pv-r1/numeric-ready/test_glm53_numeric_gpu",
+    "sha256": "319d8f4cad6fa7beef24c1206bd6270b3128ddf3726a259c40241fa168ef06d8",
+    "gpu_execution": false,
+    "planned_arguments": [
+      "--latent-prefill-only"
+    ]
+  }
+}

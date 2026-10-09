@@ -45,5 +45,15 @@ and tolerances. Only after that passes would a matched original-model
 16K/TG128 PP/TG test be useful. `.157` remains unavailable to GLM for the
 exact Core-19 build window; the frozen fixture is not a GPU admission.
 
+A separate CPU reduction-order screen uses 244 deterministic score cases,
+including lengths 2048/2051, ties and large score ranges. Against a
+double-precision sum its largest relative denominator errors are
+`2.33e-7` for the previous online QK reduction and `5.81e-7` for the PV
+variant. This checks the proposed grouping, not gfx1151 `__expf`, attention
+outputs or model quality. A read-only SSH check of `.155` returned connection
+refused, so the GPU fixture remains unexecuted there.
+
 [Local static evidence](../evidence/glm53-pv-sum-in-pv-local-r1/static.json),
+[CPU screen](../evidence/glm53-pv-sum-in-pv-local-r1/denominator-oracle.json),
+[.155 connectivity record](../evidence/glm53-pv-sum-in-pv-local-r1/remote-155-check.json),
 [next-window contract](../config/glm53-kyojin-next-window-preparation.json).
