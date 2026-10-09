@@ -39,7 +39,18 @@
     "gate": "Run the saved full selected-order numerical fixture first. After fresh GPU admission, compare the saved scalar and candidate binaries on the same original 16384 physical IDs with synapse-lie-bench --suite core, context 32768, chunk 2048, users 1, tg 128, warmups 0, repetitions 1 and kv-cache-ram-mb 0. Compare confirmed IDs and complete PP/TG; preserve the prior 177.532 and 259.881 candidate PP observations. This does not qualify full logits, state or task quality.",
     "full_logits_gate": "Open: GLM lie_backend_prefix_state_supported() returns 0, so the existing --suite state cannot run; --suite core emits IDs and timing but no logits. Extend the existing benchmark to accept the fixed tokens and export frontiers, or complete GLM state support, before claiming full-logit/state equivalence."
   },
-  "priority_2_iq2_scale_reuse": {
+  "priority_2_sparse_pv_sum": {
+    "source_option": "LIE_GLM53_PV_SUM_IN_PV=ON",
+    "source_path": "src/models/glm53/qwen_latent_prefill.hip.cpp",
+    "source_sha256": "ce328fc711d88fea861552fd09c49c26ee5c303ca9c8c95aa8d458008fa60ceb",
+    "numerical_fixture": "run/glm53-pv-sum-in-pv-r1/numeric-ready/test_glm53_numeric_gpu",
+    "numerical_fixture_sha256": "319d8f4cad6fa7beef24c1206bd6270b3128ddf3726a259c40241fa168ef06d8",
+    "numerical_fixture_args": ["--latent-prefill-only"],
+    "static_evidence": "evidence/glm53-pv-sum-in-pv-local-r1/static.json",
+    "static_evidence_sha256": "8ff6b6a9310d7242c98956649d31a2a7ef76c8151d77a01e48743319f9272f9b",
+    "gate": "Four existing sparse numerical geometries and unchanged FP64 tolerances first. If they pass, build/freeze the original-model bench and compare exact 16384 physical IDs, PP/TG and output on a fresh admitted GPU window. No model/performance result exists yet."
+  },
+  "priority_3_iq2_scale_reuse": {
     "numerical_fixture": "run/glm53-iq2-scale-reuse-r1/candidate/test_glm53_numeric_gpu",
     "numerical_fixture_sha256": "974ae8360c8176c7e6be7fbea7047034b58566bf0ea821cf342353a97935b85a",
     "numerical_fixture_args": ["--compact-experts-only"],

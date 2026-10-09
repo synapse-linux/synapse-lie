@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+An opt-in GLM sparse-PV experiment moves the softmax denominator calculation
+from QK into PV, which already evaluates the score exponentials. The disabled
+gfx1151 kernels remain instruction-identical; the candidate compiles without
+spills and has a frozen numerical fixture, but has not run on a GPU or model.
+[Local screen and next gate](docs/GLM53-PV-SUM-IN-PV.md).
+
 A repeat of the exact saved GLM index-WMMA candidate binary reaches 259.881
 prefill tokens/s at original 16K/TG128, versus 242.789 for the scalar parent,
 with 128/128 greedy IDs equal. Its first run was 177.532 tokens/s with a

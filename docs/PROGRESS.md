@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM sparse PV denominator reuse prepared locally — 2026-10-09 UTC
+
+A default-OFF, PREFILL-only two-pass attention candidate removes QK's
+exponential denominator work and sums PV's existing F32 exponentials in
+16-key groups. The saved 16K trace places QK at 3.169s and PV at 8.056s;
+the actual tradeoff is unmeasured. Original/disabled gfx1151 instruction
+streams match. The candidate QK has 21 fewer static instructions and no
+`v_exp_f32`; PV adds 53 static instructions, five VGPRs and 128 LDS bytes,
+with no spill. Offline CMake-wired HIP numerical fixture builds0, host
+layout CTest passes1/1. The fixture is frozen but has **not** run on a GPU.
+No original-model quality or PP/TG gain is claimed, and GLM retains exact
+non-use of `.157` during Core-19's current build window.
+[Implementation, static evidence and numerical gate](GLM53-PV-SUM-IN-PV.md).
+
 ## GLM WMMA quality gate clarified during .157 non-use — 2026-10-09 UTC
 
 GLM confirms exact non-use of `.157` for Core-19

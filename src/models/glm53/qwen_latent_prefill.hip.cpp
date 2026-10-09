@@ -34,7 +34,10 @@ __launch_bounds__(256,2) __global__ void latent_qk_stats(
     __shared__ __attribute__((aligned(16))) __half qtile[32][72],ktile[64][72];
     __shared__ float tile[32][72];
     __shared__ int32_t ids[64];
-    float maximum=-INFINITY,total=0;
+    float maximum=-INFINITY;
+#if !LIE_GLM53_PV_SUM_IN_PV
+    float total=0;
+#endif
     const unsigned head=tid/8,segment=tid%8;
     for(unsigned start=0;start<stride;start+=64) {
         if(tid<64) {
@@ -71,35 +74,54 @@ __launch_bounds__(256,2) __global__ void latent_qk_stats(
         for(unsigned i=0;i<8;++i)
             tile[rb*16+2*i+half][kb*16+sub]=acc[i];
         __syncthreads();
-        float values[8],local_max=-INFINITY;
+        float local_max=-INFINITY;
+#if !LIE_GLM53_PV_SUM_IN_PV
+        float values[8];
+#endif
 #pragma unroll
         for(unsigned i=0;i<8;++i) {
             unsigned key=segment*8+i;
-            values[i]=ids[key]>=0?tile[head][key]:-INFINITY;
-            scores[((size_t)row*64+h0+head)*stride+start+key]=values[i];
-            local_max=fmaxf(local_max,values[i]);
+            float value=ids[key]>=0?tile[head][key]:-INFINITY;
+            scores[((size_t)row*64+h0+head)*stride+start+key]=value;
+            local_max=fmaxf(local_max,value);
+#if !LIE_GLM53_PV_SUM_IN_PV
+            values[i]=value;
+#endif
         }
 #pragma unroll
         for(unsigned offset=1;offset<8;offset<<=1)
             local_max=fmaxf(local_max,__shfl_xor(local_max,offset));
-        float next=fmaxf(maximum,local_max),sum=0;
+        float next=fmaxf(maximum,local_max);
+#if LIE_GLM53_PV_SUM_IN_PV
+        maximum=next;
+#else
+        float sum=0;
 #pragma unroll
         for(unsigned i=0;i<8;++i)
             sum+=isfinite(values[i])?__expf(values[i]-next):0;
 #pragma unroll
         for(unsigned offset=1;offset<8;offset<<=1)sum+=__shfl_xor(sum,offset);
         total=total*(isfinite(maximum)?__expf(maximum-next):0)+sum;maximum=next;
+#endif
         __syncthreads();
     }
     if(segment==0) {
         size_t at=((size_t)row*64+h0+head)*2;
-        stats[at]=maximum;stats[at+1]=total;
+        stats[at]=maximum;
+#if LIE_GLM53_PV_SUM_IN_PV
+        stats[at+1]=0;
+#else
+        stats[at+1]=total;
+#endif
     }
 }
 
 /* Separate PV avoids repeatedly rescaling a512-wide output accumulator.
  * Only16 gathered values are staged at once. Both operands use the selected
- * Qwen half fragments and F32 WMMA accumulation; final latent output is F32. */
+ * Qwen half fragments and F32 WMMA accumulation; final latent output is F32.
+ * The opt-in denominator variant sums the same F32 exponentials already
+ * produced here and removes their duplicate QK evaluation. Its reduction
+ * order differs from the default and requires independent GPU qualification. */
 __launch_bounds__(256,2) __global__ void latent_pv(
     const __half *latent,const int32_t *selected,const float *scores,
     const float *stats,float *out,unsigned position,unsigned stride) {
@@ -108,14 +130,31 @@ __launch_bounds__(256,2) __global__ void latent_pv(
     const unsigned count=visible<=2048?visible:2051;
     selected+=(size_t)row*2051;
     __shared__ __half probabilities[32][24],values[512][24];
+#if LIE_GLM53_PV_SUM_IN_PV
+    __shared__ float denominators[32];
+    if(tid<32)denominators[tid]=0;
+    __syncthreads();
+#endif
     v8f acc[2][4]={};
     for(unsigned start=0;start<count;start+=16) {
         for(unsigned i=tid;i<32*16;i+=256) {
             unsigned head=i/16,key=i%16;size_t at=((size_t)row*64+h0+head);
-            float maximum=stats[at*2],sum=stats[at*2+1];
+            float maximum=stats[at*2];
             float score=scores[at*stride+start+key];
-            probabilities[head][key]=__float2half_rn(
-                isfinite(maximum) && sum>0 && isfinite(score)?__expf(score-maximum):0);
+#if LIE_GLM53_PV_SUM_IN_PV
+            float probability=isfinite(maximum) && isfinite(score)?
+                __expf(score-maximum):0;
+            float subtotal=probability;
+#pragma unroll
+            for(unsigned offset=8;offset;offset>>=1)
+                subtotal+=__shfl_down(subtotal,offset,16);
+            if(!key)denominators[head]+=subtotal;
+#else
+            float sum=stats[at*2+1];
+            float probability=isfinite(maximum) && sum>0 && isfinite(score)?
+                __expf(score-maximum):0;
+#endif
+            probabilities[head][key]=__float2half_rn(probability);
         }
         /* 16-byte global loads are contiguous within each latent row;
          * the padded LDS transpose feeds the B fragments directly. */
@@ -144,7 +183,12 @@ __launch_bounds__(256,2) __global__ void latent_pv(
 #pragma unroll
         for(unsigned i=0;i<8;++i) {
             unsigned head=h0+rb*16+2*i+half;
-            size_t at=(size_t)row*64+head;float maximum=stats[at*2],sum=stats[at*2+1];
+            size_t at=(size_t)row*64+head;float maximum=stats[at*2];
+#if LIE_GLM53_PV_SUM_IN_PV
+            float sum=denominators[rb*16+2*i+half];
+#else
+            float sum=stats[at*2+1];
+#endif
 #pragma unroll
             for(unsigned t=0;t<4;++t)
                 out[at*512+(wave+t*8)*16+sub]=isfinite(maximum) && sum>0?acc[rb][t][i]/sum:0;
