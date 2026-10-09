@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM index-WMMA original-model window prepared — 2026-10-09 UTC
+
+The next `.157` plan freezes six file roles and four exact 16K commands:
+full-F32 quality control/candidate followed by canonical core PP/TG
+control/candidate. All local hashes and command geometries verify. The
+separate EOS/Q2 process `312020` remains live in KFD, so GLM has no remote
+stage, lease or job. The plan requires EOS strong closure and a fresh
+five-lease admission before use.
+[Frozen plan](../config/glm53-index-wmma-20261009-r1-prepared.json).
+
 ## GLM long-context index workspace checked — 2026-10-09 UTC
 
 The compiled C17 planner accepts 2,048-token chunks through 1M context,

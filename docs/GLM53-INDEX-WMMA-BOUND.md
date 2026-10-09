@@ -165,6 +165,13 @@ nor its paired control has run original weights as this comparison. The
 feature remains default OFF.
 [Exact build commands, exits, flags and hashes](../evidence/glm53-index-wmma-quality-local-r1/qualification.json).
 
+The [prepared .157 comparison](../config/glm53-index-wmma-20261009-r1-prepared.json)
+now freezes all six staged file roles and four commands: full-F32 quality
+control/candidate first, then unchanged 16K core PP/TG control/candidate.
+Local validation rehashed every frozen file and checked the same model path,
+physical IDs, context, chunk and output limit in all four commands. This is
+only a local plan; it has no remote stage, job, lease or future GPU grant.
+
 ## Long-context workspace boundary
 
 A CPU-only C17 probe of the compiled batch planner confirms that the same
