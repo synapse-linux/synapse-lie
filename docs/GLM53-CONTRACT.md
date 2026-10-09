@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+`LIE_GLM53_PV_PACKED_PROBS` is a default-OFF sparse PREFILL numerical
+variant. It changes only paired F16 probability stores in the existing PV
+kernel; score rows, maximum/denominator, selected IDs, WMMA order, F32
+output and C17 phase/fault publication stay the same. It is exclusive with
+the PV-denominator experiment. No allocation, 44-buffer plan, persistent
+state, ABI, metric or decode change is introduced. GPU numerical and model
+qualification are deferred to the final grouped gate.
+[Source and static limits](GLM53-PV-PACKED-PROBS.md).
+
 `LIE_GLM53_ROUTER_MATRIX` is a separate default-OFF PREFILL>=32 candidate
 requiring explicit batch prefill. C17 admits only original F32
 FFN_GATE_INP/K4096/M288, while smaller PREFILL tails and DECODE retain the

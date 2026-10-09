@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM sparse-PV paired probability import — 2026-10-09 UTC
+
+A default-OFF first-party HIP variant groups adjacent PV probabilities into
+one aligned F16x2 LDS store. The 512 head/key mapping is complete; masked
+gfx1151 control/candidate builds pass. QK code is byte-identical; PV stays at
+136 VGPR, 26,112 LDS bytes and zero spill while its body shrinks by 132 bytes.
+No GPU, model, integration or throughput test ran. The option joins the
+compact-IQ2 candidate for one grouped final qualification window.
+[Source proof and limits](GLM53-PV-PACKED-PROBS.md).
+
 ## GLM IQ2 compact-prefetch source import — 2026-10-09 UTC
 
 An opt-in original-GGUF paired-IQ2 path now combines the retained LIE/Qwen

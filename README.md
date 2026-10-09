@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The [GLM sparse-PV paired-probability import](docs/GLM53-PV-PACKED-PROBS.md)
+is default OFF. Offline gfx1151 compilation confirms an aligned F16 pair
+store with unchanged QK body and no extra registers or spill. Numerical,
+model and performance integration waits for the final grouped test window.
+
 The [GLM original-IQ2 compact-prefetch import](docs/GLM53-IQ2-COMPACT-PREFETCH.md)
 is default OFF. It ports two retained LIE/Qwen loader optimizations to the
 original antirez weights; offline gfx1151 compilation and resource inspection

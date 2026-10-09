@@ -137,6 +137,23 @@ __launch_bounds__(256,2) __global__ void latent_pv(
 #endif
     v8f acc[2][4]={};
     for(unsigned start=0;start<count;start+=16) {
+#if LIE_GLM53_PV_PACKED_PROBS
+        /* Two adjacent keys share a head and one aligned 32-bit LDS store.
+         * The QK pass has already filled invalid score slots with -inf. */
+        {
+            unsigned head=tid/8,key=(tid&7)*2;
+            size_t at=(size_t)row*64+h0+head;
+            float maximum=stats[at*2],sum=stats[at*2+1];
+            float score0=scores[at*stride+start+key];
+            float score1=scores[at*stride+start+key+1];
+            float probability0=isfinite(maximum) && sum>0 && isfinite(score0)?
+                __expf(score0-maximum):0;
+            float probability1=isfinite(maximum) && sum>0 && isfinite(score1)?
+                __expf(score1-maximum):0;
+            *reinterpret_cast<__half2 *>(&probabilities[head][key])=
+                __floats2half2_rn(probability0,probability1);
+        }
+#else
         for(unsigned i=tid;i<32*16;i+=256) {
             unsigned head=i/16,key=i%16;size_t at=((size_t)row*64+h0+head);
             float maximum=stats[at*2];
@@ -156,6 +173,7 @@ __launch_bounds__(256,2) __global__ void latent_pv(
 #endif
             probabilities[head][key]=__float2half_rn(probability);
         }
+#endif
         /* 16-byte global loads are contiguous within each latent row;
          * the padded LDS transpose feeds the B fragments directly. */
         for(unsigned i=tid;i<16*64;i+=256) {

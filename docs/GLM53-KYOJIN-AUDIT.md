@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The source-only sparse-PV follow-up now packs two adjacent F16 probabilities
+into one aligned LDS store in LIE's existing two-pass HIP path. The masked
+gfx1151 screen changes the PV body but not QK or resource allocation;
+numerical and model tests remain grouped at the end of import work.
+[Exact scope](GLM53-PV-PACKED-PROBS.md).
+
 ## Transfer the algorithm, adapt the weight reader
 
 The original antirez GGUF representation constrains the load/decode portion
