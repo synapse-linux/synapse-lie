@@ -102,6 +102,10 @@ static void check_counts(lie_job_info i, unsigned tokens, unsigned calls) {
     assert(i.output_tokens==tokens && i.decode_calls==calls);
     assert(i.prefill_ns==2000000 && i.decode_ns==(uint64_t)calls*1000000);
 }
+static lie_throughput_info throughput(lie_worker *w){
+    lie_throughput_info info;lie_throughput_info_init(&info);
+    assert(lie_core_throughput_snapshot(w,&info,NULL)==LIE_OK);return info;
+}
 int main(void) {
     lie_worker *w=start(NONE,1000000);
     const char *texts[]={"normal","normal","EMPTY"}; unsigned budgets[]={128,3,128};
@@ -111,6 +115,13 @@ int main(void) {
         lie_job_info i=consume(j,LIE_FLOW_COMPLETE); check_counts(i,tokens[k],calls[k]);
         wire_timing(&i,true,false); lie_job_release(j);
     }
+    lie_throughput_info total=throughput(w);double rate=0;
+    assert(total.prefill.valid&&total.prefill.calls==6&&total.prefill.tokens==12&&total.prefill.duration_ns==6000000);
+    assert(total.decode.valid&&total.decode.calls==13&&total.decode.tokens==11&&total.decode.duration_ns==13000000);
+    assert(lie_throughput_rate(&total.prefill,false,&rate)&&rate==2000);
+    assert(lie_throughput_rate(&total.decode,false,&rate)&&rate==11e9/13e6);
+    total.abi_version=0;lie_throughput_info invalid=total;
+    assert(lie_core_throughput_snapshot(w,&total,NULL)==LIE_INVALID&&!memcmp(&total,&invalid,sizeof(total)));
     /* Stalled credit/consumer time and queue time must not become executor time. */
     lie_job *a=submit(w,"LONG",16), *b=submit(w,"normal",3);
     lie_job_info ai={0}, bi={0};
@@ -120,30 +131,42 @@ int main(void) {
     check_counts(ai,8,8);
     lie_job_snapshot(b,&bi); assert(!bi.prepared && !bi.prefill_calls && !bi.decode_calls);
     unsigned before=atomic_load(&reads); atomic_fetch_add(&ticks,10000000000ULL);
+    lie_throughput_info stalled=throughput(w);
     for (unsigned n=0;n<20;++n) pause_short();
     assert(atomic_load(&reads)==before); lie_job_snapshot(a,&ai); check_counts(ai,8,8);
+    total=throughput(w);assert(!memcmp(&stalled,&total,sizeof(total)));
     ai=consume(a,LIE_FLOW_COMPLETE); check_counts(ai,16,16); lie_job_release(a);
     bi=consume(b,LIE_FLOW_COMPLETE); check_counts(bi,3,3); lie_job_release(b);
     /* In-flight calls have not yet completed and cannot be timed/counted early. */
     fake_barrier_arm(); a=submit(w,"LONG",128); fake_barrier_wait();
+    stalled=throughput(w);
     lie_job_snapshot(a,&ai); assert(ai.prefill_calls==2 && ai.decode_calls==0 && ai.decode_ns==0);
     lie_job_cancel(a); fake_barrier_release(); ai=consume(a,LIE_FLOW_CANCELLED);
     check_counts(ai,0,1); assert(ai.finish==LIE_FINISH_CANCEL); lie_job_release(a);
+    total=throughput(w);assert(total.decode.calls==stalled.decode.calls+1);
+    assert(total.decode.duration_ns==stalled.decode.duration_ns+1000000);
+    assert(!total.decode.valid&&!lie_throughput_rate(&total.decode,false,&rate));
     a=submit(w,"FAULT",128); ai=consume(a,LIE_FLOW_ERROR);
     check_counts(ai,0,1); assert(ai.finish==LIE_FINISH_BACKEND); lie_job_release(a); stop(w);
     w=start(NONE,1000000); a=submit(w,"PREFILL-FAULT",128); ai=consume(a,LIE_FLOW_ERROR);
     assert(ai.finish==LIE_FINISH_BACKEND && ai.prompt_tokens==4 && ai.prefill_tokens==2);
     assert(ai.prefill_calls==2 && ai.prefill_ns==2000000 && !ai.decode_calls && !ai.output_tokens);
+    total=throughput(w);assert(total.prefill.calls==2&&total.prefill.tokens==2&&total.prefill.duration_ns==2000000);
+    assert(total.prefill.failed_calls==1&&!total.prefill.valid&&!total.decode.calls);
     char *terminal=lie_wire_end("id","fixture",1,&ai,true);
     assert(terminal && !strstr(terminal,"lie_timings") && !strstr(terminal,"\"usage\"")); free(terminal);
     lie_job_release(a); stop(w);
     for (enum clock_fault f=START_ERROR;f<=SUM_OVERFLOW;++f) {
         w=start(f,1000000); a=submit(w,"normal",3); ai=consume(a,LIE_FLOW_COMPLETE);
         assert(!ai.timing_valid && ai.prefill_tokens==4 && ai.prefill_calls==2 && ai.decode_calls==3);
-        wire_timing(&ai,false,false); lie_job_release(a); stop(w);
+        wire_timing(&ai,false,false);total=throughput(w);
+        assert(!total.prefill.valid&&total.prefill.tokens==4&&total.decode.tokens==3);
+        assert(!lie_throughput_rate(&total.prefill,false,&rate));lie_job_release(a);stop(w);
     }
     w=start(NONE,0); a=submit(w,"normal",3); ai=consume(a,LIE_FLOW_COMPLETE);
     assert(ai.timing_valid && !ai.prefill_ns && !ai.decode_ns); wire_timing(&ai,true,true);
+    total=throughput(w);assert(total.prefill.valid&&total.decode.valid);
+    assert(!lie_throughput_rate(&total.prefill,false,&rate)&&!lie_throughput_rate(&total.decode,false,&rate));
     lie_job_release(a); stop(w);
     puts("worker completed-call timing, EOS, queue/credit exclusion and invalid clock: PASS (NOT-INFERENCE)");
     return 0;

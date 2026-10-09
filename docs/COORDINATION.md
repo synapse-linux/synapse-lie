@@ -1,5 +1,199 @@
 # DS4 / synapse-lie coordination
 
+## Matched Q2 corpus walks through 8K closed — 2026-10-09
+
+The format-only baseline `halo-q2-corpus8k-baseline-20261009-r1` (manifest
+`9d7765b025ac2a5b6a72504655c6402594fd79db41950a7f7064f7e5e78db093`)
+and complete optimized `halo-q2-corpus8k-optimized-20261009-r1` (manifest
+`1263ca4f6ceec2f1a76ea6a0a4062a3fe752274086717d785d46417dbfdecf8c`)
+each pass four-peer exact non-use, fresh global and in-lease checks, original
+Q2 inference, independent collection/review and strong closure. All workload
+and review exits are 0; no task/HTTP/container or remote compilation occurs.
+Both use the same native corpus-walk-v2 profile through 8K, C1 AR/TG128,
+chunk2048/context133760, zero warmup and one walk. The CPU/SSD guards do not trip.
+
+Baseline release is `ac101f1c770d90e4c1856a25410f73d5bc9ab1d6179bd6b85a73ea7539d2352c`,
+strong closure `e8def69738ec137dd11c211658ec40bc2b0aa363db986b79545dba6a28a7c632`.
+Optimized release at 14:47:27 UTC is
+`792ce0020611258b302246fd396718424e00f2e6ee1c3f497fee7bd6f08f5dc7`,
+strong closure `e11b1dc0530c722f82a9b49290660c6eb17cc051ba23e7160311c2b94b78722f`.
+Both verify two process/group scans, empty KFD, unchanged original model stats,
+free ports and all five original leases released; four final notices per window
+are delivered. Root has no job, FD, lease, waiter or reservation on `.157`.
+The [portable receipt](development/validation/q2-optimized-corpus8k-2026-10-09.json)
+retains both raw walks and all closure evidence; it grants no future window.
+
+After closure root explicitly declares non-use only for peer GLM r3 manifest
+`9fe9a6b4ea4103391fd8f3c9baa942ead61565c6a63d0818f7789ab9de44a84a`,
+through staging, its eight commands, collection/hash/review, process/group/container
+closure, original-five-FD release and four notices. GLM still owns its fresh
+admission checks against the optimized-Q2 predecessor; this is not admission.
+
+## Remaining-task window interrupted and strongly closed — 2026-10-09
+
+`halo-eos-core19-q2-remaining-20261009-r1`, manifest
+`96316c31fd8361654a967f6084860fdef9d5dc9b0529e492e7d5f22d25441179`,
+received four actual specific non-use declarations and passed fresh global and
+in-lease checks before admission at 13:42:24 UTC. The unchanged EOS-qualified
+runtime passed the HTTP probe and doctor, then began `fix-ocaml-gc`. Root
+deliberately cancelled its own pinned session to prioritize the user's
+empty-answer/recovery corrections. No remaining task produced a graded receipt.
+The session/window exit 1 and runner exit 130 are retained, not scored as task
+failure or success. The original first task's reward 1 remains unchanged.
+
+Independent collection verifies 170 files and review exits 0 before the five
+original FDs release at 13:46:11 UTC. Release SHA is
+`74369bbf9790def6d675caec2b21f23e0f60c1ff4495d8ddde88961f7105a2ad`;
+strong closure at 13:46:18 UTC is
+`3d9409f1227d20e18d196c30cf6b368b2b31cc8f025c18a402bee506a7d94653`.
+Two process scans, retired owned groups/container, empty KFD, free ports,
+unchanged model stats and five free original leases verify closure. Four final
+notices are delivered. The [receipt](development/validation/core19-remaining-interruption-2026-10-09.json)
+retains the interruption and closure. No future window is admitted by it.
+
+A subsequent four-second CPU-only check uses a private Harbor copy and existing
+SDK dependencies on `.157`, with GPU visibility masked, private loopback HTTP,
+CPU/SSD guards and external transport refused. Six controls pass; original
+Harbor source hashes remain unchanged. This is neither a GPU job nor an
+installation, task run or model-quality result.
+
+## Corrected EOS Q2 first-task window strongly closed — 2026-10-09
+
+The exact window below completes its single original-Q2 task with reward 1
+and no exception. Collection verifies 174 files; independent review exits 0
+before the original five descriptors release at 11:47:45.788529 UTC. Release
+SHA `4acb378d36860541c6671e8886eaeb907400b1d606bbf44ea6b956ad384107fe`;
+strong closure at 11:47:50.515542 UTC is
+`84a8795674f5360d713dae977c368e89107e4b5fdab88753ab951515da78487d`.
+Two complete process scans find the owned identities/groups absent. Owned
+containers are absent, KFD is empty, ports 8000/19880 are free, all eight model
+stats are unchanged and all five original leases verify free. Four final notices
+are delivered; both local monitors exit. Root retains no GPU job, FD, lease,
+waiter or reservation. No new workload, restart or future window is admitted.
+The [portable completion receipt](development/validation/reasoning-eos-q2-first-complete-2026-10-09.json)
+includes the original result, review, closure and notices.
+
+### Historical admission
+
+`halo-eos-core19-q2-first-20261009-r1`, manifest
+`e4afb81c2b19cff6829e1aa3469f7280ba2f5cbf0dbd85f3bf0c894cabfe3237`, is
+admitted at 10:40:33.844008 UTC after four actual exact non-use declarations,
+fresh global checks and repeated checks while holding the original five leases.
+Predecessor GLM `glm53-kyojin-fast-swiglu-20261009-r2` release `3b370f33` and
+strong closure `9624ba93` are independently read and hashed. The new sources and
+host-compiled binaries are staged under a new persistent directory; no remote
+compilation, model hash/conversion or standalone Gufo build occurs.
+
+Source `1ce36d29`, server `02912d5d`, original Q2 only. Supervisor
+312015/start10206594 holds the five original descriptors. The reasoning/API/tool/
+metrics probe and doctor exit 0; the original runner starts at 10:41:03 UTC for
+`break-filter-js-from-html` only, pinned Mini07034484, one attempt/C1.
+The profile stays native262144/chunk2048/RAM4096/greedy/AR/thinkingON-xhigh/
+output16384/noMTP/SSDoff, agent3h/window4h plus review30min. CPU98 and the lower
+exposed SSD bounds apply; GPU temperature is observed. All four peers receive
+actual admission. At this start snapshot no task verdict exists.
+
+The bounded local watcher owns collection/hash, independent saved-artifact
+review, whole-child-group/container closure, original-five-FD release and four
+final notices. These are still pending at the snapshot. The first-task notifier
+only reads this job and reports its verifier result. Neither monitor can launch
+another GPU workload, acquire a lease or retry the task. No future grant.
+Live artifacts are under `evidence/halo-eos-core19-q2-first-20261009-r1/`.
+
+## Q2 sampling and effort diagnostics strongly closed — 2026-10-09
+
+Two independent windows use the unchanged `581c6d8b`/`04c7e2ed` runtime and
+original Q2 weights. Each has four actual exact non-use declarations, fresh
+global/in-lease checks and the five original descriptors held through workload,
+collection and independent review. No task commands, containers, model hashes,
+conversions, builds, installations or tuning occur.
+
+- `halo-q2-reasoning-diagnosis-20261009-r1`, manifest
+  `aa3af722c4a6507809fc6d7141fb55bb245f6cf2341645f35528f716043ac927`:
+  five serial requests covering first-turn replay, 512-token prefix reuse and
+  greedy/preset 8,192-token controls. Five FDs release at 09:40:09.285697 UTC,
+  receipt `636d6578ddbf5e71a586f5915ca4ae53e906d25fb8fa6e4d7d8d26ca90e2776a`;
+  strong closure at 09:40:13.071515 UTC,
+  `8fd2e21a76262813ad68d26c3c092c338c05d3e9c5f3b15b0477e0121d1937e7`.
+  CPU/GPU/NVMe peaks are 88.625/65/55.85 C.
+- `halo-q2-reasoning-effort-20261009-r1`, manifest
+  `c9bce69840aac66f41fd721b7f78167dcc980e5b675fa7c07a9517909e4a2bc6`:
+  two serial medium/low requests, same reconstructed prompt and preset,
+  8,192-token cap. Five FDs release at 09:53:34.180850 UTC,
+  receipt `6c3c380758bff4e566e46380d0207a141308174dd7d44324f512ea2692573c05`;
+  strong closure at 09:53:37.689790 UTC,
+  `386051281e9f0817d2d36b24d777dfe1b97b30503e263b47f93329b3f5b2e5a8`.
+  CPU/GPU/NVMe peaks are 83.375/71/60.85 C.
+
+Both windows and independent reviews exit 0; this records completed diagnostics,
+not task success. Both closures verify retired identities and whole groups in
+two scans, empty KFD, free ports, unchanged eight model stats and all five
+original leases free. Four final notices are delivered for each window. The
+[sampling receipt](development/validation/q2-reasoning-diagnosis-2026-10-09.json)
+and [effort receipt](development/validation/q2-reasoning-effort-2026-10-09.json)
+retain raw responses and complete witnesses. Root owns no job, FD, lease, waiter
+or reservation. No further window is admitted; the local EOS correction has
+only CPU qualification and was not present in either GPU diagnostic.
+
+## Reasoning Q2 Core-19 interrupted and strongly closed — 2026-10-09
+
+The admission below is historical. Root interrupts the stalled first task for
+diagnosis, retaining the session/window exits 1 and zero graded task receipts.
+Independent collection verifies 159 files; review exits 0. The original five
+FDs close at 09:13:19.031204 UTC, release
+`0f881ab704e8656bf89cad5ffcad26b9e377f0f575cce4063a3591b9700070a8`;
+strong closure is
+`003103aba0a37be9903e93cb110c832c3fec3bc7d94f89cd79376d03f1295e2d`.
+Two full process scans, empty KFD, free ports 8000/19880, absent owned containers,
+unchanged eight model stats and all five original leases verified free establish
+closure. All four final notices are delivered. A first collection port-bind
+failure is retained; the later collection/review succeeds. Root has no job,
+FD, lease, waiter or reservation on `.157` at this closure. Later diagnostics
+have separate admissions and closures recorded above.
+See the [closure receipt](development/validation/core19-reasoning-interruption-2026-10-09.json).
+
+### Historical admission
+
+The `581c6d8b` HIP build finishes with exit 0, independently collected/reviewed while
+the original five descriptors remain held. Its release is `17ecdb78`, strong
+closure `6d69eb11`; all four final notices are delivered before a new proposal.
+
+Four actual exact declarations cover `halo-reasoning-core19-q2-20261009-r1`,
+manifest `206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671`.
+GLM's authored fallback is read directly because its outgoing transport fails.
+Fresh global and repeated in-lease observations admit the scope at
+08:26:48.635752 UTC. Supervisor 305413/start9404091 holds original FD3..7;
+session 305422/start9404146 and GPU server 305423/start9404151 are recorded.
+All four peers receive actual admission. No UD or other host window is admitted.
+
+The original-Q2 reasoning/API/tool/metrics probe and unchanged doctor finish with exit 0.
+The full unchanged Core-19 runner starts at 08:27:17 UTC, all nineteen tasks,
+one attempt, C1, native context 262,144, prefill chunk 2,048, RAM cache 4,096 MiB,
+greedy AR, thinking ON/xhigh, output limit 16,384 and MTP/SSD off. Agent timeout
+is 3 h; the workload window is 12 h followed by at most 30 min for independent
+collection/review. A bounded local watcher handles
+collection/hash, independent saved-artifact review, whole-group/container
+closure, original five-FD release and four final notices for this window only.
+Those obligations were pending at this start snapshot and are now closed above. There is
+no automatic GPU retry or future grant. The original harness retains omitted
+reasoning history; the separate probe tests preservation when supplied.
+The [portable receipt](development/validation/core-reasoning-halo-2026-10-09.json)
+binds the build and this live admission snapshot.
+
+## Core-19 closed; reasoning preparation — 2026-10-09
+
+UD-Q4 and `halo-develop-core19-q2-first-20261009-r1` are collected and strongly
+closed. Q2 release SHA is
+`4edad7a349c388494dbe8f49dd150d55c67126ec89225b675b97ee385f5d0185`;
+strong closure SHA is
+`b3fab4915f49f47f657a34e3b62ff0b0c99cfc50c01998f42a4380f8c115a6f8`.
+The [model-switch receipt](development/validation/core19-model-switch-2026-10-09.json)
+preserves actual exits/rewards. Five original leases are free, four final notices
+delivered, no future grant. Thinking/history changes have only CPU qualification.
+The owner requests corrections then full Q2 first. New build/evaluation requires
+an exact manifest, four specific declarations, fresh global/in-lease checks and
+five original leases. Root owns no remote job, FD, waiter or reservation.
+
 ## Current Q2/walk functional window verified and released — 2026-10-08
 
 Four actual specific declarations cover

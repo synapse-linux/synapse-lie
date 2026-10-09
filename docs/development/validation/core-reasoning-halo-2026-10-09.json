@@ -1,0 +1,299 @@
+{
+  "schema": "synapse-lie.core-reasoning-halo.v1",
+  "recorded_at_utc": "2026-10-09T08:29:58.169961+00:00",
+  "state": "HIP_BUILD_CLOSED_Q2_HTTP_PROBE_PASSED_CORE19_RUNNING",
+  "branch": "feature/core-reasoning",
+  "source_commit": "581c6d8bd78029cb7fb106f4bfeda00a0439c641",
+  "upstream_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "host": "192.168.5.157",
+  "sdk": "native-ROCm-7.2.4",
+  "hip_architecture": "gfx1151",
+  "build": {
+    "label": "halo-reasoning-build-20261009-r2",
+    "manifest_sha256": "0222591685890d9c30aea03035ca35d0edb1bae57745413e0d97b3b0624ad22a",
+    "actual_commands": [
+      {
+        "name": "halo-reasoning-provider-r2",
+        "argv": [
+          "cmake",
+          "-DLABEL=halo-reasoning-provider-r2",
+          "-DLIE_HIP_ARCHITECTURE=gfx1151",
+          "-DLIE_GUFO_STATE_ACCESS=ON",
+          "-DLIE_DS4_RUNTIME_CACHE=ON",
+          "-DLIE_C17_SAMPLING=ON",
+          "-DLIE_VISION_WEIGHT_DECODE=ON",
+          "-DLIE_DIRECTIONAL_STEERING=ON",
+          "-DLIE_ATTENTION_DISPATCH_STATS=ON",
+          "-DLIE_LONG_CONTEXT_WMMA=ON",
+          "-DLIE_QWEN_Q2_FORMATS=ON",
+          "-P",
+          "cmake/provider/Build.cmake"
+        ],
+        "started_at": "2026-10-09T08:07:55.046211+00:00",
+        "actual_exit_code": 0,
+        "ended_at": "2026-10-09T08:10:46.427870+00:00"
+      },
+      {
+        "name": "configure-products",
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/halo-reasoning-linked-r2",
+          "-G",
+          "Ninja",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_TESTING=OFF",
+          "-DLIE_GUFO_RUNTIME=ON",
+          "-DLIE_Q2_QUALIFICATION_ONLY=OFF",
+          "-DLIE_LEGACY_PYTHON_TESTS=OFF",
+          "-DCMAKE_DISABLE_FIND_PACKAGE_Python3=ON",
+          "-DLIE_GUFO_STATE_ACCESS=ON",
+          "-DLIE_DS4_RUNTIME_CACHE=ON",
+          "-DLIE_HIP_ARCHITECTURE=gfx1151",
+          "-DLIE_C17_SAMPLING=ON",
+          "-DLIE_ATTENTION_DISPATCH_STATS=ON",
+          "-DLIE_LONG_CONTEXT_WMMA=ON",
+          "-DLIE_QWEN_Q2_FORMATS=ON",
+          "-DLIE_BUILD_ID=halo-reasoning-linked-r2",
+          "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-build-20261009-r2/source/.deps/gufo-state-access-halo-reasoning-provider-r2",
+          "-DGUFO_BUILD=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-build-20261009-r2/source/build/halo-reasoning-provider-r2",
+          "-DLIE_GUFO_REFERENCE_BENCH=OFF"
+        ],
+        "started_at": "2026-10-09T08:10:46.428264+00:00",
+        "actual_exit_code": 0,
+        "ended_at": "2026-10-09T08:10:51.539677+00:00"
+      },
+      {
+        "name": "link-products",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/halo-reasoning-linked-r2",
+          "--parallel",
+          "1",
+          "--target",
+          "synapse-lie-server",
+          "synapse-lie-bench",
+          "lie-hip-probe"
+        ],
+        "started_at": "2026-10-09T08:10:51.539901+00:00",
+        "actual_exit_code": 0,
+        "ended_at": "2026-10-09T08:11:12.379438+00:00"
+      }
+    ],
+    "controller_actual_exit_code": 0,
+    "independent_review_actual_exit_code": 0,
+    "source_files_verified": 3031,
+    "source_inventory_sha256": "caf4aa4edcd1f8407a45327bd65c4090fd8f565017c0b0b62f8031f0de7b9621",
+    "binaries": {
+      "synapse-lie-server": {
+        "bytes": 49585912,
+        "sha256": "04c7e2ed58410916785067531e48bb086881225dc4a6470db3454e5dc7ace079"
+      },
+      "synapse-lie-bench": {
+        "bytes": 49509072,
+        "sha256": "3103ceb67a945a6e30e384c4b1041da41839353537ae3f9c6938cacdffdeddc1"
+      },
+      "lie-hip-probe": {
+        "bytes": 18064,
+        "sha256": "dbaa9e0f96580b3d23f271a4e7a97c6123c53c9f90d5d6182df68e6bbbe91667"
+      }
+    },
+    "provider_archives": {
+      "libgufo_core.a": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-build-20261009-r2/source/build/halo-reasoning-provider-r2/libgufo_core.a",
+        "bytes": 26702008,
+        "sha256": "ee97a3c1af2071340fd5b4d483af8dca8a18b70a904fdc4d751578d7d8a9ecd4"
+      },
+      "src/models/qwen38_flash_next/libgufo_qwen38_flash_next.a": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-build-20261009-r2/source/build/halo-reasoning-provider-r2/src/models/qwen38_flash_next/libgufo_qwen38_flash_next.a",
+        "bytes": 14934482,
+        "sha256": "1e1b165c64cef5fff134831be3a4506fa0d67460bb7ce4d19484d5265f457d7a"
+      },
+      "src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-build-20261009-r2/source/build/halo-reasoning-provider-r2/src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a",
+        "bytes": 22375414,
+        "sha256": "da1e11fa53b81fc882a2f524e02334fce62e3dfa1584d03c0badac08bbb8e2ff"
+      }
+    },
+    "release_sha256": "17ecdb78289a37d739782d44f35d951dc048afdf335a358a71fe09950a89fd6e",
+    "strong_sha256": "6d69eb11d114e21963dfa6697363029835b8f0c0fb05c0a20f169760cf6662a5",
+    "release_at": "2026-10-09T08:13:39.796556+00:00",
+    "sampled_peak_C_by_sensor": {},
+    "four_final_notices_accepted": true,
+    "gpu_execution": false
+  },
+  "original_Q2_HTTP_probe": {
+    "state": "ORIGINAL_Q2_REASONING_HTTP_PASS_NOT_PERFORMANCE",
+    "checks": [
+      {
+        "name": "metrics-before",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat-history",
+        "HTTP_status": 200
+      },
+      {
+        "name": "responses",
+        "HTTP_status": 200
+      },
+      {
+        "name": "responses-get",
+        "HTTP_status": 200
+      },
+      {
+        "name": "responses-delete",
+        "HTTP_status": 200
+      },
+      {
+        "name": "responses-sse",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat-tool",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat-tool-history",
+        "HTTP_status": 200
+      },
+      {
+        "name": "chat-off",
+        "HTTP_status": 200
+      },
+      {
+        "name": "metrics-after",
+        "HTTP_status": 200
+      },
+      {
+        "name": "prometheus-0",
+        "HTTP_status": 200
+      }
+    ],
+    "native_function_coverage_is_separate_from_Core19": true,
+    "canonical_usage_totals": {
+      "output": 282,
+      "reasoning": 234
+    },
+    "actual_exit_code": 0,
+    "ended_at": "2026-10-09T08:27:16.580926+00:00",
+    "thinking_ON_and_OFF": true,
+    "history_and_tools": true,
+    "Responses_JSON_SSE_and_storage": true
+  },
+  "live_core19_snapshot": {
+    "label": "halo-reasoning-core19-q2-20261009-r1",
+    "manifest_sha256": "206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671",
+    "at_admission": "2026-10-09T08:26:48.635752+00:00",
+    "supervisor": {
+      "pid": 305413,
+      "state": "R",
+      "group": 305413,
+      "session": 305413,
+      "start_ticks": 9404091
+    },
+    "original_five_FDs_verified": 5,
+    "server": {
+      "pid": 305423,
+      "state": "R",
+      "group": 305422,
+      "session": 305422,
+      "start_ticks": 9404151
+    },
+    "runner": {
+      "name": "runner",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-reasoning-core19-q2-20261009-r1/q2/benchmark/terminal_bench.py",
+        "run",
+        "--endpoint",
+        "http://127.0.0.1:8000/v1",
+        "--model",
+        "qwen3.8-flash-next",
+        "--suite",
+        "core19",
+        "--platform",
+        "strix-halo",
+        "--model-name",
+        "Qwen3.8-Flash-Next",
+        "--engine",
+        "synapse-lie",
+        "--engine-version",
+        "581c6d8bd78029cb7fb106f4bfeda00a0439c641",
+        "--backend",
+        "rocm",
+        "--backend-version",
+        "7.2.4",
+        "--quant",
+        "Q2",
+        "--inference-profile",
+        "ar-greedy-thinking-on-xhigh-client-history-off-ram4096-native256k-chunk2048-output16384",
+        "--attempts",
+        "1",
+        "--concurrency",
+        "1",
+        "--agent-timeout",
+        "10800",
+        "--job-name",
+        "lie-reasoning-halo-core19-q2-20261009-r1"
+      ],
+      "started_at": "2026-10-09T08:27:17.722821+00:00",
+      "identity": {
+        "pid": 305561,
+        "state": "R",
+        "group": 305422,
+        "session": 305422,
+        "start_ticks": 9407054
+      }
+    },
+    "tasks": 19,
+    "completed_tasks": 0,
+    "quality_score": null,
+    "status": "RUNNING_BREAK_FILTER_JS_FROM_HTML",
+    "endpoint": "http://192.168.5.157:8000/v1",
+    "profile": "ar-greedy-thinking-on-xhigh-client-history-off-ram4096-native256k-chunk2048-output16384",
+    "context": 262144,
+    "max_output_tokens": 16384,
+    "concurrency": 1,
+    "attempts": 1,
+    "suite": "Core-19 1.0.0",
+    "suite_hash": "8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7",
+    "mini_pin": "07034484346dc724d0e2c47c821fd196add1d6fb",
+    "harness_interleaved_thinking": false,
+    "harness_tasks_grader_unchanged": true,
+    "native_function_coverage_in_Core19": false,
+    "collection_review_closure_pending": true,
+    "local_bounded_watcher": {
+      "pid": 3609368,
+      "start_ticks": 497613681,
+      "manifest_sha256": "206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671"
+    },
+    "UD_started": false,
+    "future_grant": false
+  },
+  "scope_limits": [
+    "The build receipt qualifies compilation and linkage only.",
+    "The original-Q2 probe verifies selected HTTP/reasoning/tool/history/storage/metrics contracts, not numerical parity, model quality or performance.",
+    "Core-19 is running; no final quality, timeout or closure result is claimed.",
+    "The unchanged Terminus client omits reasoning history; preservation is exercised separately by the probe."
+  ],
+  "retained_failures": [
+    "Build r1 proposal retired before staging/admission when GLM used a separate window.",
+    "Observer invocation with a nonnumeric argument exits1.",
+    "First numeric observer retains stale expected manifest and exits1; corrected read-only observations pass."
+  ],
+  "raw_evidence": {
+    "path": "docs/development/validation/raw/core-reasoning-halo-2026-10-09.tar.gz",
+    "bytes": 438835,
+    "sha256": "f5d0a8399fbed6039ef688360188154c6d3f6f209be8b0cad01eabe5cc340f85",
+    "files": 86
+  }
+}

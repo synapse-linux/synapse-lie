@@ -45,6 +45,49 @@ static void clean(const char *path){
     while((e=readdir(d)))if(strcmp(e->d_name,".")&&strcmp(e->d_name,".."))assert(!unlinkat(dirfd(d),e->d_name,0));
     closedir(d);assert(!rmdir(path));
 }
+static void assert_prompt(lie_job *job,const int32_t *expected,size_t count){
+    int32_t tokens[16];size_t needed=0;
+    assert(count<=sizeof(tokens)/sizeof(tokens[0]));
+    assert(lie_job_prompt_tokens(job,tokens,sizeof(tokens)/sizeof(tokens[0]),&needed)==LIE_OK);
+    assert(needed==count&&!memcmp(tokens,expected,count*sizeof(*expected)));
+}
+static void text_prefix_physical_control(void){
+    /* Identical rendered bytes need not be identical physical model input.
+     * OFF controls must compare token IDs, not only text or usage counters. */
+    static const int32_t cold[]={500,227,228,248};
+    static const int32_t retained[]={225,226,227,228,248};
+    fake_tokenizer_merge(true);
+    for(unsigned mode=0;mode<3;++mode){
+        lie_core_options o;lie_core_options_init(&o);
+        o.model_path=":fixture:";o.context=128;o.chunk=4;
+        o.prefix_cache_bytes=mode?1024u*1024u:0;
+        o.cache_policy=(lie_cache_policy){.enabled=true,.text_prefix=mode!=1,
+            .min_tokens=4,.cold_max_tokens=4};
+        lie_core *core=lie_core_create(&o);assert(core);wait_core(core,LIE_READY);
+        for(unsigned index=mode?0:1;index<2;++index){
+            lie_core_request request;lie_core_request_init(&request);
+            request.kind=LIE_INPUT_TEXT;request.text=index?"abcdx":"abcd";
+            request.text_bytes=strlen(request.text);request.max_tokens=4;
+            lie_job *job=NULL;assert(!lie_core_submit(core,&request,&job));drain(job);
+            if(index){
+                lie_job_info info;lie_job_snapshot(job,&info);
+                bool reused=mode==2;
+                assert_prompt(job,reused?retained:cold,reused?5:4);
+                assert(info.prompt_tokens==(reused?5u:4u));
+                assert(info.cached_tokens==(reused?4u:0u));
+                assert(info.prefill_tokens==(reused?1u:4u)&&!info.ssd_cached_tokens);
+                printf("Physical prompt control (NOT-INFERENCE): %s, tokens=",
+                    mode==0?"retention OFF":mode==1?"RAM ON/text-prefix OFF":"RAM ON/text-prefix ON");
+                const int32_t *ids=reused?retained:cold;size_t count=reused?5:4;
+                for(size_t i=0;i<count;++i)printf("%s%d",i?",":"",(int)ids[i]);
+                printf(", cached=%u\n",reused?4u:0u);
+            }
+            lie_job_release(job);
+        }
+        lie_core_stop(core);wait_core(core,LIE_STOPPED);lie_core_destroy(core);
+    }
+    fake_tokenizer_merge(false);
+}
 int main(void){
     lie_cache_policy policy;lie_cache_policy_init(&policy);
     assert(policy.min_tokens==512&&lie_cache_continued_step(&policy)==10240);
@@ -117,6 +160,7 @@ int main(void){
     assert(lie_model_close(&m,&error)==LIE_OK);
 
     if(LIE_DS4_CACHE_POLICY){
+        text_prefix_physical_control();
         lie_core_options o;lie_core_options_init(&o);o.model_path=":fixture:";o.context=128;o.chunk=4;
         o.cache_policy=(lie_cache_policy){.enabled=true,.capture_finish=true,.min_tokens=4,.cold_max_tokens=8,
             .continued_interval_tokens=4,.boundary_align_tokens=4};
@@ -159,6 +203,7 @@ int main(void){
                 job=NULL;assert(!lie_core_submit(core,&request,&job));drain(job);
                 lie_job_info ji;lie_job_snapshot(job,&ji);
                 if(request_index){assert(ji.cached_tokens==(process?5u:4u)&&ji.prefill_tokens==(process?0u:1u)&&ji.prompt_tokens==5);
+                    const int32_t physical[]={225,226,227,228,248};assert_prompt(job,physical,5);
                     assert(ji.ssd_cached_tokens==(process?5u:0u));
                     lie_cache_metadata got={0};assert(lie_job_cache_metadata(job,&got));
                     assert(got.flags==LIE_CACHE_TOOL_MAP&&got.trailer_bytes==sizeof(trailer)&&!memcmp(got.trailer,trailer,sizeof(trailer)));

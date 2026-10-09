@@ -73,6 +73,19 @@ inline bool guide_constrained_tools(Chat &chat) {
     }
     return true;
 }
+inline void reasoning_options(gufo::tokenization::ChatTemplateOptions &options,
+                              const lie_chat_template &input) {
+  using gufo::tokenization::QwenReasoningEffort;
+  options.enable_thinking = input.reasoning.mode == LIE_THINKING_ON;
+  options.preserve_thinking = !input.reasoning.discard_history;
+  options.reasoning_effort =
+      input.reasoning.effort == LIE_REASONING_MEDIUM
+          ? QwenReasoningEffort::kMedium
+      : input.reasoning.effort == LIE_REASONING_LOW ||
+              input.reasoning.effort == LIE_REASONING_MINIMAL
+          ? QwenReasoningEffort::kLow
+          : QwenReasoningEffort::kXHigh;
+}
 // Pure translation of LIE-owned data. No HTTP parsing, scheduling or model work.
 inline std::optional<Chat> translate_chat(const lie_chat_template &input) {
     using namespace gufo::tokenization;
@@ -98,6 +111,12 @@ inline std::optional<Chat> translate_chat(const lie_chat_template &input) {
         if (input.details) {
             const auto &d=input.details[i];
             if (d.call_count>LIE_CHAT_MAX_CALLS || (d.call_count && (!d.calls || msg.role!=LIE_CHAT_ASSISTANT))) return std::nullopt;
+            if (d.reasoning_content) {
+              if (msg.role != LIE_CHAT_ASSISTANT ||
+                  !string_ok(d.reasoning_content))
+                return std::nullopt;
+              m.thought = d.reasoning_content;
+            }
             if (d.name) { if (!string_ok(d.name)) return std::nullopt; m.name=d.name; }
             if (d.tool_call_id) { if (!string_ok(d.tool_call_id)) return std::nullopt; m.tool_call_id=d.tool_call_id; }
             for (size_t k=0;k<d.call_count;++k) {

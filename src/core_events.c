@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "core_events.h"
 #include "lie/output.h"
+#include "lie/reasoning.h"
 #include "lie/text.h"
 #include "output_json.h"
 #include <errno.h>
@@ -17,7 +18,10 @@ struct lie_event_stream {
   const char *schema_json;
   char identity[64];
   lie_utf8_decoder utf8;
-  char *scratch, *buffer;
+  char *scratch, *buffer, *decoded, *thought;
+  lie_reasoning_decoder reasoning;
+  size_t thought_bytes, answer_bytes;
+  bool thinking;
   size_t capacity, bytes, buffer_capacity, limit;
   lie_output_turn turn;
   lie_output_turn preview;
@@ -43,8 +47,16 @@ lie_event_stream *lie_event_stream_create(lie_job *job, lie_flow *flow,
   s->flow = flow;
   s->capacity =
       ((size_t)burst * LIE_CORE_TOKEN_BYTES + LIE_STOP_BYTES + 1) * 3 + 8;
+  s->thinking = r->kind == LIE_INPUT_MESSAGES &&
+                r->chat.reasoning.mode == LIE_THINKING_ON;
+  lie_reasoning_decoder_init(&s->reasoning, s->thinking);
   s->scratch = malloc(s->capacity);
-  if (!s->scratch) {
+  s->decoded = malloc(s->capacity);
+  s->thought = malloc(s->capacity);
+  if (!s->scratch || !s->decoded || !s->thought) {
+    free(s->scratch);
+    free(s->decoded);
+    free(s->thought);
     free(s);
     return NULL;
   }
@@ -71,6 +83,8 @@ void lie_event_stream_destroy(lie_event_stream *s) {
   if (s->raw_loan && lie_flow_release(s->flow, s->raw.ticket) != LIE_FLOW_OK)
     abort();
   free(s->scratch);
+  free(s->decoded);
+  free(s->thought);
   free(s->buffer);
   lie_output_turn_clear(&s->turn);
   lie_output_turn_clear(&s->preview);
@@ -112,6 +126,8 @@ static void loan(lie_event_stream *s, lie_event *e) {
   e->ticket = (lie_event_ticket){s->job, ++s->generation};
 }
 static bool pending(const lie_event_stream *s) {
+  if (s->thought_bytes || s->answer_bytes)
+    return true;
   if (s->preview.count && s->sent_text < s->preview.bytes)
     return true;
   for (size_t i = 0; i < s->preview.count; ++i)
@@ -184,12 +200,29 @@ lie_flow_status lie_event_stream_next(lie_event_stream *s, lie_event *e) {
                    .token_offset = s->offset};
   if (pending(s) && lie_job_semantic_cancelled(s->job)) {
     lie_output_turn_clear(&s->preview);
+    s->thought_bytes = s->answer_bytes = 0;
     if (s->raw_loan) {
       lie_flow_status rc = lie_flow_release(s->flow, s->raw.ticket);
       if (rc != LIE_FLOW_OK)
         return rc;
       s->raw_loan = false;
     }
+  }
+  if (s->thought_bytes) {
+    e->kind = LIE_EVENT_REASONING;
+    e->text = s->thought;
+    e->bytes = s->thought_bytes;
+    s->thought_bytes = 0;
+    loan(s, e);
+    return LIE_FLOW_OK;
+  }
+  if (s->answer_bytes) {
+    e->kind = LIE_EVENT_TEXT;
+    e->text = s->scratch;
+    e->bytes = s->answer_bytes;
+    s->answer_bytes = 0;
+    loan(s, e);
+    return LIE_FLOW_OK;
   }
   if (s->preview.count && s->sent_text < s->preview.bytes) {
     e->kind = LIE_EVENT_TEXT;
@@ -230,8 +263,14 @@ lie_flow_status lie_event_stream_next(lie_event_stream *s, lie_event *e) {
       s->raw_loan = true;
       size_t n = 0;
       if (!lie_utf8_feed(&s->utf8, (const char *)s->raw.data, s->raw.bytes,
-                         false, s->scratch, s->capacity, &n))
+                         false, s->decoded, s->capacity - 8, &n))
         abort();
+      size_t thought = 0, answer = 0;
+      if (!lie_reasoning_feed(&s->reasoning, s->decoded, n, false, s->thought,
+                              s->scratch, s->capacity, &thought, &answer))
+        abort();
+      n = answer;
+      s->thought_bytes = thought;
       e->tokens = s->raw.tokens;
       e->token_offset = s->raw.token_offset;
       s->offset = s->raw.token_offset + s->raw.tokens;
@@ -245,8 +284,10 @@ lie_flow_status lie_event_stream_next(lie_event_stream *s, lie_event *e) {
         s->failure = "invalid_tool_argument_prefix";
         lie_job_cancel(s->job);
       }
-      e->kind = s->tools ? LIE_EVENT_PROGRESS : LIE_EVENT_TEXT;
-      if (!s->tools) {
+      e->kind = s->tools || s->thinking ? LIE_EVENT_PROGRESS : LIE_EVENT_TEXT;
+      if (s->thinking && !s->tools)
+        s->answer_bytes = n;
+      if (!s->tools && !s->thinking) {
         e->text = s->scratch;
         e->bytes = n;
       }
@@ -271,9 +312,29 @@ lie_flow_status lie_event_stream_next(lie_event_stream *s, lie_event *e) {
     } else if (s->final.finish == LIE_FINISH_STOP ||
                s->final.finish == LIE_FINISH_LENGTH) {
       size_t n = 0;
-      if (!lie_utf8_feed(&s->utf8, "", 0, true, s->scratch, s->capacity, &n))
+      if (!lie_utf8_feed(&s->utf8, "", 0, true, s->decoded, s->capacity - 8,
+                         &n))
         abort();
-      if (s->tools) {
+      size_t thought = 0, answer = 0;
+      if (!lie_reasoning_feed(&s->reasoning, s->decoded, n, true, s->thought,
+                              s->scratch, s->capacity, &thought, &answer))
+        abort();
+      n = answer;
+      s->thought_bytes = thought;
+      if (s->thinking && s->reasoning.active) {
+        /* EOS may end a thought-only textual response. Preserve its channel
+         * and physical usage; do not turn model output into a client error or
+         * invent an answer. Required tools/structured answers still validate. */
+        const char *failure = NULL;
+        if (s->final.finish == LIE_FINISH_STOP) {
+          if (s->policy.choice >= LIE_TOOLS_REQUIRED)
+            failure = "required_tool_call_missing";
+          else if (s->format != LIE_FORMAT_TEXT)
+            failure = "invalid_structured_output";
+        }
+        lie_job_semantic_result(s->job, 0, failure);
+        lie_job_snapshot(s->job, &s->final);
+      } else if (s->tools) {
         char error[256] = {0};
         bool valid = append(s, s->scratch, n) &&
                      lie_output_parse(&s->policy, s->buffer, s->bytes,
@@ -315,13 +376,22 @@ lie_flow_status lie_event_stream_next(lie_event_stream *s, lie_event *e) {
         }
         lie_job_semantic_result(s->job, 0, failure);
         lie_job_snapshot(s->job, &s->final);
-        if (n) {
+        s->answer_bytes = n;
+      }
+      if (s->thought_bytes || s->answer_bytes) {
+        if (s->thought_bytes) {
+          e->kind = LIE_EVENT_REASONING;
+          e->text = s->thought;
+          e->bytes = s->thought_bytes;
+          s->thought_bytes = 0;
+        } else {
           e->kind = LIE_EVENT_TEXT;
           e->text = s->scratch;
-          e->bytes = n;
-          loan(s, e);
-          return LIE_FLOW_OK;
+          e->bytes = s->answer_bytes;
+          s->answer_bytes = 0;
         }
+        loan(s, e);
+        return LIE_FLOW_OK;
       }
     }
   }

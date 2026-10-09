@@ -1,5 +1,43 @@
 # C17 prefix state, RAM cache and optional SSD
 
+## Numerical provider identity
+
+SSD identity includes `numerical=q2-format-only-v1` or `q2-optimized-<recipe-sha256>`.
+Switching to the retained optimized provider, or changing its composition recipe,
+cannot reuse a prefix calculated by a different numerical implementation. RAM
+checkpoints remain confined to the loaded model's state domain. DS4KVC framing
+and tensor layout do not change.
+
+## Reasoning prompt identity
+
+Thinking mode, effort and retained assistant reasoning affect rendered prompt
+tokens and therefore normal RAM/SSD prefix identity. This source also advances
+the provider semantic identity to `reasoning-rendered-prefix-v1`; previously
+frozen runtime states are not silently reused across the transition. Preserved
+assistant thought is copied in shared-core history and retained Responses.
+Generation output policy changes subsequent admission/budget only. Persisted
+DS4KVC tensor/payload framing remains unchanged. CPU history and continuation
+fixtures do not qualify original-weight restored numerical equivalence.
+
+The core throughput ledger is observation state, outside model checkpoints and
+RAM/SSD identities. It starts at core creation and is not restored from cache.
+Successful RAM and SSD restores add reused tokens separately; neither restore
+time nor restored tokens enters executed prefill throughput. Cancellation,
+client delivery and later protocol rejection do not erase confirmed executor
+work. It changes no DS4 payload or persisted framing.
+
+The native C17 text renderer introduces no checkpoint fields or cache format.
+Its CPU gate preserves the previous Qwen prompt bytes and refusal behavior.
+Tokenization stays in the provider; original-weight token/cache/continuation
+acceptance of the new binding remains pending. Rendering selection alone does
+not authorize cache reuse across different model/template identities.
+
+Scheduler policy, revision, trace identities and observation counters are
+core-local control/diagnostic state, outside numerical checkpoints and cache
+identity. Changing FAIR/SWEEP does not change the DS4 payload, invalidate a
+prefix, preempt a call, or authorize reuse of incomplete state. Numerical
+failure still poisons the instance; cancellation waits for safe owner retirement.
+
 The model's immutable reserved prefill capacity remains part of its provider
 state/cache identity. The captured descriptor's `prefill_chunk` records the job's
 selected chunk. The core additionally binds each admitted job's selected

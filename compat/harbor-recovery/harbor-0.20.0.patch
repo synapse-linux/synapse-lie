@@ -1,0 +1,425 @@
+--- a/harbor/llms/lite_llm.py
++++ b/harbor/llms/lite_llm.py
+@@ -1,3 +1,6 @@
++from harbor.llms.recovery import reasoning_items
++# Modified by Synapse LIE: bounded recovery/accounting compatibility.
++# Upstream Apache-2.0; additions MIT. See compatibility bundle notices.
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -280,12 +283,17 @@
+         logging_path: Path | None = None,
+         **kwargs,
+     ) -> LLMResponse:
++        require_format = kwargs.pop("require_response_format", False)
++        if require_format and response_format is None:
++            raise ValueError("require_response_format needs an explicit schema")
++        if require_format:
++            kwargs["drop_params"] = False
+         if self._use_responses_api:
+             return await self._call_responses(
+                 prompt, message_history, response_format, logging_path, **kwargs
+             )
+ 
+-        if response_format is not None and not self._supports_response_format:
++        if response_format is not None and not self._supports_response_format and not require_format:
+             if isinstance(response_format, dict):
+                 schema = json.dumps(response_format, indent=2)
+             else:
+@@ -427,18 +435,7 @@
+         content = message.get("content") or ""
+         reasoning_content = message.get("reasoning_content")
+ 
+-        # Sometimes the LLM returns a response with a finish reason of "length"
+-        # This typically means we hit the max_tokens limit, not the context window
+-        if choice.get("finish_reason") == "length":
+-            # Create exception with truncated response attached
+-            exc = OutputLengthExceededError(
+-                f"Model {self._model_name} hit max_tokens limit. "
+-                f"Response was truncated. Consider increasing max_tokens if possible.",
+-                truncated_response=content,
+-            )
+-            raise exc
+-
+-        return LLMResponse(
++        reply = LLMResponse(
+             content=content,
+             reasoning_content=reasoning_content,
+             model_name=response.get("model"),
+@@ -448,6 +445,21 @@
+             logprobs=logprobs,
+             extra=extra,
+         )
++
++        # Sometimes the LLM returns a response with a finish reason of "length"
++        # This typically means we hit the max_tokens limit, not the context window
++        if choice.get("finish_reason") == "length":
++            # Create exception with truncated response attached
++            exc = OutputLengthExceededError(
++                f"Model {self._model_name} hit max_tokens limit. "
++                f"Response was truncated. Consider increasing max_tokens if possible.",
++                truncated_response=content,
++            )
++            exc.llm_response = reply
++            exc.request_id = response.get("id")
++            raise exc
++
++        return reply
+ 
+     def _extract_token_ids(self, response) -> tuple[list[int] | None, list[int] | None]:
+         """Extract token IDs from a response.
+@@ -741,7 +753,7 @@
+ 
+         # Extract text content from response.output
+         content = ""
+-        reasoning_content = None
++        typed_reasoning, reasoning_content = reasoning_items(response)
+         for output_item in response.output:
+             if getattr(output_item, "type", None) == "message":
+                 for content_part in getattr(output_item, "content", []):
+@@ -750,6 +762,17 @@
+ 
+         # Extract usage information
+         usage_info = self._extract_responses_usage_info(response)
++
++        response_id = getattr(response, "id", None)
++
++        reply = LLMResponse(
++            content=content,
++            reasoning_content=reasoning_content,
++            model_name=getattr(response, "model", None),
++            usage=usage_info,
++            response_id=response_id,
++            extra={"reasoning_items": typed_reasoning},
++        )
+ 
+         # Check for truncation via response status
+         response_status = getattr(response, "status", None)
+@@ -761,18 +784,12 @@
+                 else "unknown"
+             )
+             if reason == "max_output_tokens":
+-                raise OutputLengthExceededError(
++                exc = OutputLengthExceededError(
+                     f"Model {self._model_name} hit max_tokens limit. "
+                     f"Response was truncated.",
+                     truncated_response=content,
+                 )
+-
+-        response_id = getattr(response, "id", None)
+-
+-        return LLMResponse(
+-            content=content,
+-            reasoning_content=reasoning_content,
+-            model_name=getattr(response, "model", None),
+-            usage=usage_info,
+-            response_id=response_id,
+-        )
++                exc.llm_response = reply
++                exc.request_id = response_id
++                raise exc
++        return reply
+--- a/harbor/llms/chat.py
++++ b/harbor/llms/chat.py
+@@ -1,3 +1,9 @@
++import asyncio
++import time
++from harbor.llms.base import OutputLengthExceededError
++from harbor.llms.recovery import record_attempt
++# Modified by Synapse LIE: bounded recovery/accounting compatibility.
++# Upstream Apache-2.0; additions MIT. See compatibility bundle notices.
+ from pathlib import Path
+ from typing import Any
+ 
+@@ -8,6 +14,7 @@
+ class Chat:
+     def __init__(self, model: BaseLLM, interleaved_thinking: bool = False):
+         self._model = model
++        self.attempts = []
+         self._messages = []
+         self._cumulative_input_tokens = 0
+         self._cumulative_output_tokens = 0
+@@ -86,28 +93,29 @@
+         logging_path: Path | None = None,
+         **kwargs,
+     ) -> LLMResponse:
+-        llm_response: LLMResponse = await self._model.call(
+-            prompt=prompt,
+-            message_history=self._messages,
+-            logging_path=logging_path,
+-            previous_response_id=self._last_response_id,
+-            **kwargs,
+-        )
++        start = time.monotonic()
++        try:
++            llm_response: LLMResponse = await self._model.call(
++                prompt=prompt,
++                message_history=self._messages,
++                logging_path=logging_path,
++                previous_response_id=self._last_response_id,
++                **kwargs,
++            )
++
++        except OutputLengthExceededError as exc:
++            reply = getattr(exc, "llm_response", None)
++            record_attempt(self, reply, time.monotonic()-start, "length", getattr(exc, "request_id", None))
++            raise
++        except BaseException as exc:
++            record_attempt(self, None, time.monotonic()-start, "cancelled" if isinstance(exc, asyncio.CancelledError) else "error")
++            raise
++        outcome = "thought_only_stop" if not llm_response.content.strip() and llm_response.reasoning_content else "completed"
++        record_attempt(self, llm_response, time.monotonic()-start, outcome, llm_response.response_id)
+ 
+         # Track response chain for Responses API
+         if llm_response.response_id is not None:
+             self._last_response_id = llm_response.response_id
+-
+-        # Get token usage and cost from the LLM response
+-        usage = llm_response.usage
+-        if usage is not None:
+-            self._cumulative_input_tokens += usage.prompt_tokens
+-            self._cumulative_output_tokens += usage.completion_tokens
+-            self._cumulative_cache_tokens += usage.cache_tokens
+-            self._cumulative_cost += usage.cost_usd
+-
+-        # Accumulate rollout details from the response
+-        self._accumulate_rollout_details(llm_response)
+ 
+         # Build assistant message with optional reasoning content
+         assistant_message = {"role": "assistant", "content": llm_response.content}
+--- a/harbor/agents/terminus_2/terminus_2.py
++++ b/harbor/agents/terminus_2/terminus_2.py
+@@ -1,3 +1,6 @@
++from harbor.llms.recovery import RetryPrompt, bounded_query, timed_chat
++# Modified by Synapse LIE: bounded recovery/accounting compatibility.
++# Upstream Apache-2.0; additions MIT. See compatibility bundle notices.
+ import copy
+ import shlex
+ import time
+@@ -980,18 +983,6 @@
+ 
+         return None
+ 
+-    @retry(
+-        stop=stop_after_attempt(3),
+-        # Do not retry since it is only raised when summarization is OFF, and we will
+-        # likely hit the context length limit again despite retrying.
+-        retry=(
+-            retry_if_not_exception_type(ContextLengthExceededError)
+-            # To avoid asyncio.CancelledError retries which inherits from BaseException
+-            # rather than Exception
+-            & retry_if_exception_type(Exception)
+-        ),
+-        reraise=True,
+-    )
+     async def _query_llm(
+         self,
+         chat: Chat,
+@@ -999,15 +990,18 @@
+         original_instruction: str = "",
+         session: TmuxSession | None = None,
+     ) -> LLMResponse:
++        return await bounded_query(self, self._query_llm_once, chat, prompt, original_instruction, session)
++
++    async def _query_llm_once(
++        self,
++        chat: Chat,
++        prompt: str,
++        original_instruction: str = "",
++        session: TmuxSession | None = None,
++    ) -> LLMResponse:
++        call_kwargs = {k: v for k, v in self._llm_call_kwargs.items() if k != "lie_recovery"}
+         try:
+-            start_time = time.time()
+-            llm_response = await chat.chat(
+-                prompt,
+-                **self._llm_call_kwargs,
+-            )
+-            end_time = time.time()
+-            request_time_ms = (end_time - start_time) * 1000
+-            self._api_request_times.append(request_time_ms)
++            llm_response = await timed_chat(self, chat, prompt, call_kwargs)
+ 
+             return llm_response
+ 
+@@ -1050,7 +1044,7 @@
+ 
+                     short_llm_response: LLMResponse = await self._llm.call(
+                         prompt=short_prompt,
+-                        **self._llm_call_kwargs,
++                        **call_kwargs,
+                     )
+                     summary_prompt = f"{original_instruction}\n\nSummary: {short_llm_response.content}"
+                     self.logger.debug("SUMMARIZATION: Short summary succeeded")
+@@ -1067,14 +1061,7 @@
+                 )
+ 
+             try:
+-                start_time = time.time()
+-                llm_response = await chat.chat(
+-                    summary_prompt,
+-                    **self._llm_call_kwargs,
+-                )
+-                end_time = time.time()
+-                request_time_ms = (end_time - start_time) * 1000
+-                self._api_request_times.append(request_time_ms)
++                llm_response = await timed_chat(self, chat, summary_prompt, call_kwargs)
+ 
+             except Exception as e:
+                 self.logger.error(f"Even fallback chat failed: {e}")
+@@ -1090,24 +1077,6 @@
+             truncated_response = getattr(
+                 e, "truncated_response", "[TRUNCATED RESPONSE NOT AVAILABLE]"
+             )
+-
+-            # Try to salvage a valid response from the truncated output
+-            # Only available for XML parser
+-            salvaged_response = None
+-            has_multiple_blocks = False
+-
+-            if hasattr(self._parser, "salvage_truncated_response"):
+-                salvaged_response, has_multiple_blocks = (
+-                    self._parser.salvage_truncated_response(truncated_response)
+-                )
+-
+-            if salvaged_response:
+-                self.logger.debug(
+-                    "Output exceeded length but found valid response. "
+-                    "Using truncated version."
+-                )
+-
+-                return salvaged_response
+ 
+             # If we get here, we couldn't salvage a valid response
+             # Try to parse the truncated response to get warnings
+@@ -1140,15 +1109,14 @@
+                 error_msg += warnings_text
+ 
+             chat.messages.append({"role": "user", "content": prompt})
+-            chat.messages.append({"role": "assistant", "content": truncated_response})
++            partial = {"role": "assistant", "content": truncated_response}
++            reply = getattr(e, "llm_response", None)
++            if chat._interleaved_thinking and reply and reply.reasoning_content:
++                partial["reasoning_content"] = reply.reasoning_content
++            chat.messages.append(partial)
+             chat.reset_response_chain()
+ 
+-            return await self._query_llm(
+-                chat=chat,
+-                prompt=error_msg,
+-                original_instruction=original_instruction,
+-                session=session,
+-            )
++            return RetryPrompt(error_msg)
+ 
+         except Exception as e:
+             self.logger.error(f"Unknown Error in LLM interaction: {e}")
+@@ -1634,6 +1602,7 @@
+             context.metadata = {
+                 "n_episodes": self._n_episodes,
+                 "api_request_times_msec": self._api_request_times,
++                "llm_attempts": self._chat.attempts,
+                 "summarization_count": self._summarization_count,
+             }
+             if self._store_all_messages:
+--- /dev/null
++++ b/harbor/llms/recovery.py
+@@ -0,0 +1,98 @@
++# SPDX-License-Identifier: MIT
++"""Optional Harbor compatibility helper; never imported by LIE binaries."""
++import asyncio
++import math
++import time
++from dataclasses import dataclass
++
++
++class RecoveryLimitError(RuntimeError):
++    pass
++
++
++@dataclass
++class RetryPrompt:
++    prompt: str
++
++
++def record_attempt(chat, reply, elapsed, outcome, request_id=None):
++    usage = reply.usage if reply else None
++    if usage is not None:
++        chat._cumulative_input_tokens += usage.prompt_tokens
++        chat._cumulative_output_tokens += usage.completion_tokens
++        chat._cumulative_cache_tokens += usage.cache_tokens
++        chat._cumulative_cost += usage.cost_usd
++    if reply:
++        chat._accumulate_rollout_details(reply)
++    chat.attempts.append({
++        "attempt": len(chat.attempts) + 1,
++        "request_id": request_id,
++        "outcome": outcome,
++        "elapsed_ms": elapsed * 1000,
++        "content": reply.content if reply else None,
++        "reasoning_content": reply.reasoning_content if reply else None,
++        "extra": reply.extra if reply else None,
++        "usage": None if usage is None else {
++            "prompt_tokens": usage.prompt_tokens,
++            "completion_tokens": usage.completion_tokens,
++            "cache_tokens": usage.cache_tokens,
++            "cost_usd": usage.cost_usd,
++        },
++    })
++
++
++async def timed_chat(agent, chat, prompt, kwargs):
++    start = time.monotonic()
++    try:
++        return await chat.chat(prompt, **kwargs)
++    finally:
++        agent._api_request_times.append((time.monotonic() - start) * 1000)
++
++
++async def bounded_query(agent, once, chat, prompt, instruction, session):
++    """Bounds logical recovery calls; underlying provider transport is external."""
++    policy = agent._llm_call_kwargs.get("lie_recovery", {})
++    if not isinstance(policy, dict) or set(policy) - {"max_attempts", "max_output_tokens", "timeout_seconds"}:
++        raise ValueError("invalid lie_recovery policy")
++    attempts = policy.get("max_attempts", 3)
++    tokens = policy.get("max_output_tokens", 49152)
++    seconds = policy.get("timeout_seconds", 1800)
++    if (type(attempts) is not int or attempts < 1 or attempts > 100 or
++            type(tokens) is not int or tokens < 1 or
++            type(seconds) not in (int, float) or not math.isfinite(seconds) or seconds <= 0):
++        raise ValueError("invalid lie_recovery bounds")
++    deadline = time.monotonic() + seconds
++    initial_output = chat.total_output_tokens
++    for _ in range(attempts):
++        remaining = deadline - time.monotonic()
++        if remaining <= 0 or chat.total_output_tokens - initial_output >= tokens:
++            raise RecoveryLimitError("recovery time/output budget exhausted")
++        try:
++            async with asyncio.timeout(remaining):
++                reply = await once(chat, prompt, instruction, session)
++        except TimeoutError as exc:
++            raise RecoveryLimitError("recovery deadline exceeded") from exc
++        if chat.total_output_tokens - initial_output > tokens:
++            raise RecoveryLimitError("recovery output budget exceeded")
++        if isinstance(reply, RetryPrompt):
++            prompt = reply.prompt
++        elif not reply.content.strip() and reply.reasoning_content:
++            agent.logger.debug("Thought-only STOP: no final answer or commands")
++            prompt = "No final answer or commands were returned. Return the requested response with a final answer."
++        else:
++            return reply
++    raise RecoveryLimitError("recovery attempt budget exhausted")
++
++
++def reasoning_items(response):
++    """Keep typed reasoning records; summaries are not full reasoning text."""
++    items, text = [], []
++    for item in response.output:
++        raw = item if isinstance(item, dict) else item.model_dump(mode="json")
++        if raw.get("type") != "reasoning":
++            continue
++        items.append(raw)
++        for part in raw.get("content") or []:
++            if part.get("type") == "reasoning_text" and isinstance(part.get("text"), str):
++                text.append(part["text"])
++    return items, "".join(text) or None

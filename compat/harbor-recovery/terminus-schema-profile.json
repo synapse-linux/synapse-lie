@@ -1,0 +1,57 @@
+{
+  "lie_recovery": {
+    "max_attempts": 3,
+    "max_output_tokens": 49152,
+    "timeout_seconds": 1800
+  },
+  "require_response_format": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "terminus_command_response",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "analysis": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "string"
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "keystrokes": {
+                  "type": "string"
+                },
+                "duration": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 60
+                }
+              },
+              "required": [
+                "keystrokes",
+                "duration"
+              ]
+            }
+          },
+          "task_complete": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "analysis",
+          "plan",
+          "commands",
+          "task_complete"
+        ]
+      }
+    }
+  }
+}

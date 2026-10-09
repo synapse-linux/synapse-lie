@@ -13,6 +13,68 @@ learning from real workloads; do not let the prototype define the final limits.
 
 ## Current roadmap — 2026-10-08 UTC
 
+The October 9 [reactive completion plan](INFERENCE-REACTIVE.md#completion-plan--source-audit-of-develop-october-9-2026)
+turns the internal-forward investigation into ordered slices: completion
+observability, prefill/decode fairness, owned C17 model/session execution,
+an additive asynchronous device contract, preparation/cache pipelines and
+model-region dependencies. One shared LIE executor must serve the Gufo-origin
+and Antirez-origin model paths; retiring the whole Gufo engine dependency is a
+completion gate, rather than retaining it behind a permanent reactive wrapper.
+Each model/platform path must preserve its current qualified performance;
+one model's improvement cannot compensate for another model's regression.
+It audits `develop` at `9e793a64`. The separate `feature/reactive-core-inference`
+branch now begins R0/R1 with shared C17 FAIR/SWEEP scheduling and bounded
+completed-return traces. CPU fixture and hardware acceptance are separate;
+the first model-family ownership slice extracts Qwen text rendering into C17,
+with 919 byte/refusal cases against the pristine renderer. Tokenization,
+multimodal rendering, model/session and forward control, true async numerical
+execution and whole-engine Gufo retirement remain open.
+Earlier Core-19 windows are closed. `feature/core-reasoning` adds model-neutral
+thinking/history and output policy in the C17 core, Chat/Responses channels and
+stored replay. Executor/request/event ABIs become 4/9/3. CPU/sanitizer and 11,028
+pristine renderer cases pass. The corrected `1ce36d29` runtime also passes the
+original-Q2 HTTP controls and the first unchanged Core-19 task with reward 1
+and no exception ([completion receipt](development/validation/reasoning-eos-q2-first-complete-2026-10-09.json)).
+The remaining 18 tasks are pending. A subsequent local implementation adds an
+explicit reasoning budget and shared completion diagnostics, with executor/
+request/policy ABIs 5/10/2. Focused CPU and sanitizer checks pass; original-weight
+forced-closure quality remains unqualified. No forward or reactive speedup is
+claimed.
+
+### Collateral fixes queued — October 9, 2026
+
+These findings are recorded for correction, as requested by the owner. They
+did not change the completed Q2 first-task profile or its original harness. The
+[secondary audit](development/validation/q2-secondary-audit-2026-10-09.json)
+retains reproductions, source identities and actual exits.
+
+| ID / priority | Confirmed issue and impact | Correction and acceptance gate | Status |
+| --- | --- | --- | --- |
+| AUD-01 / P1 | Shared `lie_records_insert` sizes an automatic-output record from `LIE_CORE_DEFAULT_OUTPUT`, independently of the core's current generation policy. At policy 40,000/context 65,536 a native client exhausts the journal at 32,820 events and cancels the job; explicitly resolving the record budget allows all 40,000 tokens. HTTP already compensates before insertion. | Resolve and charge the admitted job's output bound in the shared record contract; check raised/lowered policy, admission-time policy changes, atomic budget refusal, foreground/background collection and replay. Keep existing HTTP compensation until the shared path is qualified. | **Fixed locally; normal and sanitizer controls pass.** Atomic attach uses the admitted job bound. Unrelated to the current Chat benchmark at 16,384. |
+| AUD-02 / P1 | Retained Harbor `LiteLLM.call` raises on `finish_reason=length` before returning usage to `Chat.chat`. Truncated calls disappear from the harness's token/cache/cost totals; core/API totals still count them. The exception construction also omits reasoning. | Preserve usage and raw response evidence for failed/truncated attempts in evaluation accounting. Report original harness totals separately; reconcile with per-trial server deltas after the active request retires. Qualify length, error, cancellation and retry cases without rewriting historical scores or silently changing the reference harness. | **Optional private-copy patch; synthetic and installed-SDK loopback checks pass.** Complete original-model agent qualification remains open. |
+| AUD-03 / P2 | README and Usage described a 4,096-token output ceiling, contradicting this branch's 16,384 default and configurable generation policy. | Reconcile current prose with the runtime default, configurable cap and `/v1/models`; preserve historical benchmark configurations. | **Documentation corrected.** Historical profiles remain unchanged. |
+| AUD-04 / P1 | Harbor/Terminus handles length results by recursive `_query_llm` calls inside one agent episode, with no dedicated recovery bound. The offline fixture admits five truncations plus STOP in one query; only the successful request duration is retained. | Bound iterative recovery by attempts, cumulative tokens and deadline; record every received attempt and preserve cancellation. Verify that episode/retry limits cannot be bypassed by internal recovery. | **Optional private-copy iterative patch; synthetic and installed-SDK loopback bounds/cancellation checks pass.** Full original-model task qualification remains open. |
+| AUD-05 / P2 | The retained Harbor Responses path reads only message `output_text` and leaves `reasoning_content=None`, dropping reasoning items from its returned response. | Preserve typed reasoning outputs, usage and incomplete status; verify supported item forms and history round trips. | **Optional local typed-item patch; synthetic complete/incomplete checks pass.** Full SDK/history integration remains open; the completed benchmark uses Chat. |
+
+The text-prefix tokenization difference remains a separate diagnostic variable,
+not a confirmed Q2 numerical bug. Its matched physical-input comparison is
+described in the [failure analysis](development/CORE19-FAILURES.md#model-handling-audit).
+
+The completed first task also confirms AUD-02 with real counters: the harness
+omits exactly 16,384 output, 2,159 input and 919 cached tokens from its single
+length-exhausted call. The completion receipt reconciles canonical server totals
+with the original harness totals; the installed harness remains unchanged.
+The [recovery analysis](development/CORE19-FAILURES.md#recovery-analysis-and-proposed-corrections--october-9)
+separates these client corrections from the optional structured-output profile
+and the now locally implemented shared-core reasoning budget. The
+[optional Harbor patch](../compat/harbor-recovery/README.md) is hash-bound to the
+retained source and passes twelve synthetic controls plus six installed-SDK
+loopback controls. The remaining Core-19 run was deliberately interrupted before
+a graded receipt to prioritize corrected recovery. Both changes still need
+original-model quality qualification.
+
+### Recorded qualification history
+
 The frozen `90a88455`/r68 runtime passes the complete unchanged AR and MTP
 workloads: 71 tool-transition checks and five baseline controls in each mode.
 All three sampling
@@ -118,10 +180,12 @@ long-context or task quality. No matched performance gain is inferred.
 Strix Point integration entered `develop` at `30598a3`. The source consolidation
 at `78e5833e` also includes the complete OpenAI/reactive, million-context,
 C17 sampling, native Gufo-curve and selected Q2 branch heads.
-Documentation conflicts retain current deadlines and qualifications;
-historical Q2 experiments stay outside canonical product inputs. These final
-history merges change no production source compared with the selected-format
-checkpoint `f902ad45`.
+Documentation conflicts retain current deadlines and qualifications. Those
+history merges changed no production source compared with the selected-format
+checkpoint `f902ad45`. The October 9 integration subsequently brings the complete
+retained numerical provider into the current composition, enabled by
+`LIE_QWEN_Q2_OPTIMIZED`; rejected experiments remain outside its build inputs.
+See the [full numerical source boundary and validation](Q2-MAIN-HANDOFF.md).
 Recorded GPU results belong to their stated source and binary identities. They do not
 automatically qualify a later runtime or another model/platform.
 

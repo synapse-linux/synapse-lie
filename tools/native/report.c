@@ -446,6 +446,10 @@ static json_object *core(json_object *rows, nb_error *e) {
                          (eqs(id, "eos_policy", "stop") || eqs(id, "eos_policy", "ignore"))),
         "Invalid core EOS policy");
   bool ignore_eos = eos_declared && eqs(id, "eos_policy", "ignore");
+  json_object *diagnostics_value=NULL;
+  bool diagnostics_declared=json_object_object_get_ex(id,"diagnostics_enabled",&diagnostics_value);
+  CHECK(!diagnostics_declared||json_object_is_type(diagnostics_value,json_type_boolean),
+        "Invalid core diagnostics declaration");
   CHECK(!nb_get(id,"progress_interval_ms") ||
             (nb_count(id,"progress_interval_ms",0,60000,NULL) &&
              (!nb_number(id,"progress_interval_ms") || nb_number(id,"progress_interval_ms")>=100)),
@@ -650,6 +654,7 @@ static json_object *core(json_object *rows, nb_error *e) {
          "state_format ssd_quota_bytes ssd_staging_bytes");
   nb_str(point, "cache_policy", cache);
   nb_num(point, "progress_interval_ms", nb_number(id,"progress_interval_ms"));
+  json_object_object_add(point,"diagnostics_enabled",json_object_new_boolean(diagnostics_declared&&json_object_get_boolean(diagnostics_value)));
   nb_str(point, "rope_scaling", nb_get(id, "rope_scaling") ? nb_string(id, "rope_scaling") : "native");
   nb_num(point, "prefix_cache_bytes", nb_number(id, "prefix_cache_bytes"));
   nb_num(point, "ssd_quota_bytes", nb_number(id, "ssd_quota_bytes"));
@@ -1017,7 +1022,7 @@ static json_object *comparison(json_object *a, json_object *b, bool cache_build,
                               "prefill_chunk",   "prefill_capacity", "input_kind",
                               "output_limit",    "physical_ids_sha256",
                               "cache_policy",    "prefix_cache_bytes",
-                              "ssd_quota_bytes", "ssd_staging_bytes", "image_sha256", "vision_model", "generation", "steering", "rope_scaling", "progress_interval_ms", "eos_policy"};
+                              "ssd_quota_bytes", "ssd_staging_bytes", "image_sha256", "vision_model", "generation", "steering", "rope_scaling", "progress_interval_ms", "eos_policy", "diagnostics_enabled"};
     if (iscore) {
       for (size_t k = 0; k < sizeof(samecore) / sizeof(*samecore); k++)
         CHECK(nb_same(p, q, samecore[k]),

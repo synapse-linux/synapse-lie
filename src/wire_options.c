@@ -31,7 +31,8 @@ json_object *lie_wire_logprobs(lie_job *job, size_t offset, size_t count) {
       json_object_put(array);
       return NULL;
     }
-    if(!score.token.bytes)continue;
+    if (!score.token.bytes || score.reasoning)
+      continue;
     json_object *token = probability(&score.token),
                 *top = json_object_new_array();
     if (!token) {

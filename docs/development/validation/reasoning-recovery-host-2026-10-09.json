@@ -1,0 +1,531 @@
+{
+  "schema": "synapse-lie.reasoning-recovery-host.v1",
+  "date": "2026-10-09",
+  "scope": "Local CPU synthetic fixtures and GPU-masked HIP linking only; optional Harbor patch uninstalled. No original-weight inference, GPU test, remote build, deployment, merge or push.",
+  "base_commit": "d98de7afa1fbbcc03163251df9ec792cea5fc521",
+  "source_files": {
+    "adapters/gufo.cpp": {
+      "bytes": 71960,
+      "sha256": "152a7db4747056bf292d57c944d14b2ca9cd0a5106f217f385e799d17a2ccc81"
+    },
+    "include/lie/core.h": {
+      "bytes": 15409,
+      "sha256": "ef32bba9804145a15801eaa3836f909a2b55623ee6136189751cf1cdfb63de1a"
+    },
+    "include/lie/executor.h": {
+      "bytes": 11375,
+      "sha256": "1d9528b04b671bf86f761eefb93707da473bb513958dfe9c29c052240f58c07a"
+    },
+    "src/chat.c": {
+      "bytes": 13171,
+      "sha256": "146eab0503a88fb8ab354e74a6549c823e18f3d18fd58a9cd467ae5624173c2a"
+    },
+    "src/core_input.c": {
+      "bytes": 11696,
+      "sha256": "91de0af8ef5e669d77671c2cef0d4e408de711c943c789ea2fcbdf97e2178715"
+    },
+    "src/executor_unavailable.c": {
+      "bytes": 8881,
+      "sha256": "e2922b0796662810b75fc10bf8ad43d8d1b55cc1c5f1949bb1511bdce0c8660d"
+    },
+    "src/records.c": {
+      "bytes": 15234,
+      "sha256": "0f9ec090eeb2cc00b0fd9f7a39e50f7a105c4d92be4dc23a29fa501b15fdc30c"
+    },
+    "src/responses.c": {
+      "bytes": 46506,
+      "sha256": "23c5017d1aef8b506c7550dea393b32d6c26987c85fa28490d76cfd446d52c58"
+    },
+    "src/server.c": {
+      "bytes": 134158,
+      "sha256": "e62039d2f6f7fd547f604ea7521ddb68c5fac8934745234139d6ba9a646a256f"
+    },
+    "src/wire.c": {
+      "bytes": 10874,
+      "sha256": "7ec702c0e48a82dd07e4072d1f8f4fc2d8c87d83d9844dc33ce8783d56a2f245"
+    },
+    "src/worker.c": {
+      "bytes": 102606,
+      "sha256": "3e046bd3b44b08dd6a7a8d2783c68de5a5b031f6a9aafa602ac68b9b7f73d1a6"
+    },
+    "src/worker_http.c": {
+      "bytes": 1446,
+      "sha256": "aa39e64bd2896dafaca7796b0b34e2a76a7e0866a04021f1036ac4d23c03415f"
+    },
+    "tests/bench_executor.c": {
+      "bytes": 18089,
+      "sha256": "07c5ae4a3cd810d5b394e68ad783fe05c51aa98a22cc3e8ca8bc3d683e214710"
+    },
+    "tests/fake_executor.c": {
+      "bytes": 41556,
+      "sha256": "5ff1122133da0a081dd35ca016b4a3b34ca34175c55a74541321d11398ef88e7"
+    },
+    "tests/sampling_capture_executor.c": {
+      "bytes": 18693,
+      "sha256": "a677301222fa4658bcde1558c07d0bc73b90cf1d58b57e26b0d747f92697d103"
+    },
+    "tests/test_core.c": {
+      "bytes": 13392,
+      "sha256": "eb211120e696d1e9830234c955695d9e732542e75bcbcfc60610053b13dd9dc2"
+    },
+    "tests/test_core_events.c": {
+      "bytes": 16422,
+      "sha256": "60bf5d4e9671337f7529c46bfc20c85090908d91010d8ef92313212e4f182bea"
+    },
+    "tests/test_gufo_chat.cpp": {
+      "bytes": 11298,
+      "sha256": "3cc067eb6681d8fb499da6cf1d573b78bfc441ca78c08cda94f164628d1d21bb"
+    },
+    "tests/test_openai_http.c": {
+      "bytes": 54480,
+      "sha256": "61b0678f6c9ecc47d6bc0ec76921fe46c9f8b5c99c24f673eb1154b407008532"
+    },
+    "tests/test_qwen_chat.c": {
+      "bytes": 4972,
+      "sha256": "c2c77d599a9e3d438d46cb731aa80f279f523ca3d2014b4c50e487c28a1030d3"
+    },
+    "tests/test_reasoning.c": {
+      "bytes": 15864,
+      "sha256": "93b5447e46095804b3ce6c66cdfedaf7671ddb715d3a4185e2d0a510c4f5720e"
+    },
+    "tools/sampling-capture.c": {
+      "bytes": 20131,
+      "sha256": "00ba9f1c32b4823d6ba93839de0164dff01938c8f869ac244bf0a5eac5aba1d5"
+    },
+    "compat/harbor-recovery/README.md": {
+      "bytes": 3759,
+      "sha256": "6ec9f0fafd57afbd98fafe7772a32d2a203e789d358c56ff401f267f808e8d40"
+    },
+    "compat/harbor-recovery/harbor-0.20.0.patch": {
+      "bytes": 17212,
+      "sha256": "2617f39b19cae6725140c2ea2e9523d1781b2db530651d2d253d5772d8b4335f"
+    },
+    "compat/harbor-recovery/harbor-LICENSE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "compat/harbor-recovery/manifest.json": {
+      "bytes": 1011,
+      "sha256": "2131482957996d511b8e5bfe097c2a2ae71a689feef2214620b73d35913a9bc8"
+    },
+    "compat/harbor-recovery/prepare.py": {
+      "bytes": 8962,
+      "sha256": "091891b039ae403b6fa27be5c93d7b952df8ac97580c799f1f4f70a2fb6ccccc"
+    },
+    "compat/harbor-recovery/recovery.py": {
+      "bytes": 4070,
+      "sha256": "8b443f2388cefbcdf160e4fda51cc7f129d1d680d339e972143a123e0777b741"
+    },
+    "compat/harbor-recovery/terminus-schema-profile.json": {
+      "bytes": 1300,
+      "sha256": "c612211ef573a4dc300b57b127f6cf982d5d3f44d04c20174fb49819b4c440d6"
+    },
+    "compat/harbor-recovery/test_patch.py": {
+      "bytes": 7742,
+      "sha256": "9b9d13f1b3c52143c5a5aa045ecf672339c10f3cf515edcc3671abec4a1b1ba5"
+    }
+  },
+  "command_results": {
+    "build-asan-r1": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-asan",
+        "--parallel",
+        "1",
+        "--target",
+        "test-reasoning",
+        "test-synthetic-server",
+        "test-openai-http",
+        "test-core",
+        "test-core-events",
+        "test-qwen-chat",
+        "test-chat"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 71.0
+      },
+      "elapsed_s": 7.207000380381942
+    },
+    "build-asan-r2": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-asan",
+        "--parallel",
+        "1",
+        "--target",
+        "test-reasoning",
+        "test-synthetic-server",
+        "test-openai-http",
+        "test-core",
+        "test-core-events",
+        "test-qwen-chat",
+        "test-chat"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.25
+      },
+      "elapsed_s": 2.0642319275066257
+    },
+    "build-host-r3": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-reasoning",
+        "test-synthetic-server",
+        "test-openai-http"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.25
+      },
+      "elapsed_s": 1.1239726189523935
+    },
+    "build-host-r4": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-reasoning",
+        "test-synthetic-server",
+        "test-openai-http"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 54.875
+      },
+      "elapsed_s": 2.099474687129259
+    },
+    "build-host-r5": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-reasoning",
+        "test-synthetic-server",
+        "test-openai-http"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.125
+      },
+      "elapsed_s": 2.138334662653506
+    },
+    "build-host-r6": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "1",
+        "--target",
+        "test-reasoning",
+        "test-synthetic-server",
+        "test-openai-http",
+        "test-core",
+        "test-core-events",
+        "test-qwen-chat",
+        "test-chat"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.0
+      },
+      "elapsed_s": 3.104300838895142
+    },
+    "build-linked-r1": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/eos-linked-host-r2",
+        "--parallel",
+        "1",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "lie-sampling-capture"
+      ],
+      "child_exit_code": 1,
+      "exit_code": 1,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 70.875
+      },
+      "elapsed_s": 10.304919647984207
+    },
+    "build-linked-r2": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/eos-linked-host-r2",
+        "--parallel",
+        "1",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "lie-sampling-capture"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 60.25
+      },
+      "elapsed_s": 1.1186393918469548
+    },
+    "build-linked-r3": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/eos-linked-host-r2",
+        "--parallel",
+        "1",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "lie-sampling-capture"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 51.625
+      },
+      "elapsed_s": 1.0578860193490982
+    },
+    "test-asan-r1": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-asan",
+        "--output-on-failure",
+        "-R",
+        "^(core-reasoning-channel-history|openai-generation-state-http|openai-generation-state-mtp-http|core-headless-lifecycle|core-semantic-events|chat-parser-wire|c17-qwen-chat-rendering)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.125
+      },
+      "elapsed_s": 29.447712403722107
+    },
+    "test-asan-r2": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-asan",
+        "--output-on-failure",
+        "-R",
+        "^(core-reasoning-channel-history|openai-generation-state-http|openai-generation-state-mtp-http|core-headless-lifecycle|core-semantic-events|chat-parser-wire|c17-qwen-chat-rendering)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.125
+      },
+      "elapsed_s": 29.376369676552713
+    },
+    "test-host-r1": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "--output-on-failure",
+        "-R",
+        "^(core-reasoning-channel-history|openai-generation-state-http|openai-generation-state-mtp-http)$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 74.75
+      },
+      "elapsed_s": 11.566225376911461
+    },
+    "test-host-r2": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "--output-on-failure",
+        "-R",
+        "^(core-reasoning-channel-history|openai-generation-state-http|openai-generation-state-mtp-http)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.0
+      },
+      "elapsed_s": 15.757720275782049
+    },
+    "test-host-r3": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "--output-on-failure",
+        "-R",
+        "^(core-reasoning-channel-history|openai-generation-state-http|openai-generation-state-mtp-http)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 54.125
+      },
+      "elapsed_s": 16.91865693870932
+    },
+    "test-host-r4": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "--output-on-failure",
+        "-R",
+        "^(core-reasoning-channel-history|openai-generation-state-http|openai-generation-state-mtp-http|core-headless-lifecycle|core-semantic-events|chat-parser-wire|c17-qwen-chat-rendering)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.5
+      },
+      "elapsed_s": 29.42038104403764
+    }
+  },
+  "compatibility_commands": [
+    {
+      "label": "patch-dry-run",
+      "argv": [
+        "patch",
+        "--dry-run",
+        "--fuzz=0",
+        "-p1",
+        "-i",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/core-reasoning/compat/harbor-recovery/harbor-0.20.0.patch"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/core-reasoning/evidence/reasoning-budget-host/patch-application",
+      "actual_exit_code": 0,
+      "stdout": "checking file harbor/llms/lite_llm.py\nchecking file harbor/llms/chat.py\nchecking file harbor/agents/terminus_2/terminus_2.py\nchecking file harbor/llms/recovery.py\n",
+      "stderr": ""
+    },
+    {
+      "label": "patch-apply",
+      "argv": [
+        "patch",
+        "--fuzz=0",
+        "-p1",
+        "-i",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/core-reasoning/compat/harbor-recovery/harbor-0.20.0.patch"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/core-reasoning/evidence/reasoning-budget-host/patch-application",
+      "actual_exit_code": 0,
+      "stdout": "patching file harbor/llms/lite_llm.py\npatching file harbor/llms/chat.py\npatching file harbor/agents/terminus_2/terminus_2.py\npatching file harbor/llms/recovery.py\n",
+      "stderr": ""
+    },
+    {
+      "label": "synthetic-methods",
+      "argv": [
+        "python3",
+        "-B",
+        "compat/harbor-recovery/test_patch.py"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/core-reasoning",
+      "actual_exit_code": 0,
+      "stdout": "{\"scope\": \"patched Harbor method bodies; synthetic transport, no installed harness/network/GPU\", \"passed\": 12, \"failed\": 0}\n",
+      "stderr": ""
+    }
+  ],
+  "compatibility_output_hashes_verified": true,
+  "focused_tests_per_configuration": 7,
+  "synthetic_harbor_controls": 12,
+  "retained_failures": [
+    "build-host-r1: reasoning initializer required expansion",
+    "test-host-r1: fixture failed to replenish credits and sandbox denied private sockets",
+    "build-linked-r1: sampling-capture initializer required expansion"
+  ],
+  "limits": [
+    "Forced-closure quality/performance on original weights is pending.",
+    "Harbor tests execute patched method bodies, not installed SDK decorators or a full agent run.",
+    "Cold versus restored physical-input Q2 numerical control remains open.",
+    "Existing Core-19 profile and scores are unchanged."
+  ],
+  "evidence_archive": {
+    "path": "docs/development/validation/reasoning-recovery-host-2026-10-09.tar.gz",
+    "bytes": 260234,
+    "sha256": "4e81ff6219b56d05120744d80b992ba5e7ecad6d77217d3161725dcf3668121e"
+  }
+}

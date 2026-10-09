@@ -650,7 +650,7 @@ static void core_progress_contract(char *bench) {
                 "--tokens-file",input,"--output",output,"--context","128",
                 "--chunk","4","--users","2","--tg","8","--warmups","0",
                 "--repetitions","1","--kv-cache-ram-mb","0",
-                "--progress-ms","100","--graphs",graphs,NULL};
+                "--progress-ms","100","--diagnostics","--graphs",graphs,NULL};
   run(args,0);
   nb_error error={0};json_object *progress=nb_read(logpath,true,&error);
   require(progress&&json_object_array_length(progress)>=3,"missing native progress observations");
@@ -684,6 +684,23 @@ static void core_progress_contract(char *bench) {
   json_object_put(progress);graph_files("progress-core-graphs");
   json_object *result=read_json("progress-core.jsonl",true),*identity=json_object_array_get_idx(result,0);
   require(nb_number(identity,"progress_interval_ms")==100,"missing progress timing declaration");
+  require(json_object_get_boolean(nb_get(identity,"diagnostics_enabled")),"missing diagnostic declaration");
+  bool diagnostic_sample=false;
+  for(size_t i=0;i<json_object_array_length(result);++i){
+    json_object *d=nb_get(json_object_array_get_idx(result,i),"diagnostics");if(!d)continue;
+    require(json_object_get_boolean(nb_get(d,"valid"))&&nb_number(d,"prefill_ns")>0&&nb_number(d,"decode_ns")>0,
+            "native diagnostic completed executor times");
+    require(nb_number(json_object_array_get_idx(nb_get(d,"prefill_sizes"),0),"tokens")==32,
+            "native diagnostic bucket preserves physical input count");diagnostic_sample=true;
+  }
+  require(diagnostic_sample,"missing native pipeline diagnostics");
+  json_object_object_add(identity,"diagnostics_enabled",json_object_new_boolean(false));
+  save_rows("diagnostics-disabled.jsonl",result);
+  char diagnostic_disabled[2400],diagnostic_graphs[2400];
+  path(diagnostic_disabled,"diagnostics-disabled.jsonl");path(diagnostic_graphs,"diagnostics-mismatch");
+  require(nb_report(output,diagnostic_graphs,"enabled",diagnostic_disabled,"disabled",false,&error)==1&&strstr(error.message,"settings mismatch"),
+          "diagnostic overhead must not be silently treated as matched settings");
+  json_object_object_add(identity,"diagnostics_enabled",json_object_new_boolean(true));
   /* The default native client remains silent; progress policy must be matched
    * when comparing wall latency. A missing historical field means disabled. */
   json_object_object_add(identity,"progress_interval_ms",json_object_new_int(0));
@@ -700,7 +717,7 @@ static void core_progress_contract(char *bench) {
   char *cached[]={bench,"--suite","core","--model",":progress-fixture:",
                   "--tokens-file",input,"--output",output,"--context","128","--chunk","4",
                   "--tg","8","--warmups","1","--repetitions","1","--kv-cache-ram-mb","1",
-                  "--kv-cache-policy","legacy","--progress-ms","100",NULL};
+                  "--kv-cache-policy","legacy","--progress-ms","100","--diagnostics",NULL};
   run(cached,0);progress=nb_read(logpath,true,&error);require(progress,"cached progress lost");
   unsigned finals=0;
   for(size_t i=0;i<json_object_array_length(progress);++i){
@@ -716,6 +733,13 @@ static void core_progress_contract(char *bench) {
     ++finals;
   }
   require(finals==2,"missing cache warmup/measured final observations");json_object_put(progress);
+  json_object *cached_rows=read_json("progress-cached.jsonl",true),*cached_d=NULL;
+  for(size_t i=0;i<json_object_array_length(cached_rows);++i){
+    json_object *d=nb_get(json_object_array_get_idx(cached_rows,i),"diagnostics");if(d)cached_d=d;}
+  require(cached_d&&json_object_get_boolean(nb_get(cached_d,"valid"))&&nb_number(cached_d,"restore_ns")>0&&nb_number(cached_d,"capture_ns")>0,
+          "cache diagnostics preserve separate measured restore/capture intervals");
+  require(nb_number(json_object_array_get_idx(nb_get(cached_d,"prefill_sizes"),0),"tokens")==16,
+          "cache restore must not inflate measured prefill tokens");json_object_put(cached_rows);
   path(output,"progress-quiet.jsonl");
   char *quiet[]={bench,"--suite","core","--model",":fixture:","--tokens-file",input,
                  "--output",output,"--context","128","--chunk","4","--tg","8",

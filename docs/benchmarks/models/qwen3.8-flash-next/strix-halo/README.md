@@ -3,13 +3,85 @@
 
 [All benchmarks](../../../README.md) · [Run these workloads](../../../../guides/BENCHMARKS.md)
 
-**Latest performance measurements: October 4, 2026.** The seeded shared-core comparison
-below is the latest run; the existing context/concurrency tables retain their
-recorded builds. PP means prefill throughput; TG means
+**Latest performance measurements: October 9, 2026.** The Q2 corpus comparison
+below measures the complete optimized integration against the format-only build.
+The existing context/concurrency tables retain their recorded builds.
+PP means prefill throughput; TG means
 confirmed generation throughput, both in tokens per second. Tables include PP
 wait time. Charts use separate PP/TG scales beginning at zero; bars show observed
 minimum/maximum around the median. Duration columns in downloaded CSVs are
 seconds; throughput columns are tokens per second.
+
+## Q2 optimized corpus walk through 8K — October 9
+
+The full retained numerical implementation restores Q2 prefill throughput to
+about 1,500–1,590 token/s on `.157`. Both arms use the same original Q2 model,
+raw Promessi corpus and exact physical token IDs, native context allocation
+133,760, chunk 2,048, C1 greedy AR and 128 decode tokens per frontier. The
+`corpus-walk-v2` contract ignores EOS; each point measures **2,048 newly appended
+prefill tokens**, not the whole accumulated context. Prefill and decode have
+separate completed-call timers; loading, tokenization and snapshot/restore are
+outside those intervals. The direct benchmark uses the reactive executor.
+
+| Context | Previous PP token/s | Optimized PP token/s | PP speedup | Previous TG token/s | Optimized TG token/s |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 480.683 | 1,590.477 | 3.309× | 21.774 | 27.422 |
+| 4,096 | 484.307 | 1,512.515 | 3.123× | 21.799 | 27.515 |
+| 6,144 | 496.986 | 1,513.096 | 3.045× | 21.854 | 27.648 |
+| 8,192 | 492.239 | 1,502.603 | 3.053× | 21.799 | 27.482 |
+
+Previous source `39d683f1`; optimized source `900f5914`. Native ROCm 7.2.4,
+gfx1151, one walk per arm and zero warmup. Decode improves by 25.9–26.5%.
+CPU peaks are 79.125°C before and 77.875°C after; GPU peaks 70/62°C and SSD
+peaks 56.85/58.85°C. These short runs do not establish sustained thermal behavior.
+Both benchmarks and independent reviews exit 0; all five leases are released.
+
+The optimized arithmetic changes the logits and generated IDs at all four
+frontiers compared with the format-only provider. This is a performance result,
+not a task-quality equivalence result. Optimized C1/C2 parity, UD regression and
+the remaining Terminal Bench checks still need qualification. Historical
+numerical limits remain in [the Q2 handoff](../../../../Q2-MAIN-HANDOFF.md).
+
+Reproduce the optimized arm after `make strix-halo` with its default
+`LIE_QWEN_Q2_OPTIMIZED=ON`:
+
+```sh
+mkdir -p results
+build/strix-halo/synapse-lie-bench \
+  -m /path/to/Qwen3.8-Flash-Next-Q2.gguf \
+  --prompt-file data/bench/promessi_sposi.txt \
+  --ctx-start 2048 --ctx-max 8192 --step-incr 2048 \
+  --ctx-alloc 133760 --prefill-chunk 2048 \
+  --gen-tokens 128 --concurrency 1 \
+  --output results/q2-8k.jsonl --csv results/q2-8k.csv
+```
+
+[Exact durations, verified comparison and build identities](../../../../development/validation/q2-optimized-corpus8k-2026-10-09.json)
+and [raw CSV/JSONL, commands, telemetry and closure receipts](../../../../development/validation/q2-optimized-corpus8k-2026-10-09.tar.gz)
+are retained together. The format-only control requires the OFF selection in
+both provider and consumer builds, as described in the [build guide](../../../../guides/BUILD.md).
+
+## Q2 Core-19 first task — October 9
+
+The corrected LIE runtime passes the first task of Terminal Bench Mini Core-19
+on `.157`, using original Q2 weights and the unchanged pinned `07034484` harness
+and grader.
+
+| Task | Attempts | Verifier reward | Exceptions | Trial duration |
+| --- | ---: | ---: | ---: | ---: |
+| `break-filter-js-from-html` | 1 | **1.0** | 0 | 66 min 20 s |
+
+Source `1ce36d29`, native ROCm 7.2.4/gfx1151, context 262,144, prefill chunk
+2,048, RAM cache 4,096 MiB, C1, greedy AR, thinking xhigh, output limit 16,384,
+MTP off and SSD cache off. The agent completes 12 command batches containing
+17 terminal commands. CPU/GPU/NVMe peaks are 84/69/55.85 C.
+
+This is **1/1 selected task, not 19/19**; the remaining 18 have not run on this
+runtime. The preceding HTTP probe separately checks native function calls;
+Terminus issues JSON terminal command batches. Collection, independent review
+and process/container closure pass, and all five leases are released.
+[Result, token-accounting reconciliation and complete raw evidence](../../../../development/validation/reasoning-eos-q2-first-complete-2026-10-09.json).
+This functional run is not a comparative performance measurement.
 
 ## Current Q2 and native walk qualification — October 8
 

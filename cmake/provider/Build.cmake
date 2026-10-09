@@ -21,6 +21,7 @@ if(NOT DEFINED LIE_QWEN_Q2_FORMATS)
   set(LIE_QWEN_Q2_FORMATS ON)
 endif()
 lie_qwen_q2_selection("${LIE_GUFO_STATE_ACCESS}" q2_formats)
+lie_qwen_q2_optimized_selection("${LIE_GUFO_STATE_ACCESS}" q2_optimized)
 if(NOT DEFINED LIE_VISION_WEIGHT_DECODE)
   set(LIE_VISION_WEIGHT_DECODE ON)
 endif()
@@ -156,6 +157,7 @@ run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}/cmake/gufo-runt
   "-DLIE_ATTENTION_DISPATCH_STATS=${LIE_ATTENTION_DISPATCH_STATS}"
   "-DLIE_LONG_CONTEXT_WMMA=${LIE_LONG_CONTEXT_WMMA}"
   "-DLIE_QWEN_Q2_FORMATS=${q2_formats}"
+  "-DLIE_QWEN_Q2_OPTIMIZED=${q2_optimized}"
   "-DCMAKE_CXX_FLAGS=-include chrono" "-DCMAKE_HIP_FLAGS=-include chrono" "-DGUFO_REVISION=${LIE_GUFO_PIN}")
 run_recorded(build "${CMAKE_COMMAND}" --build "${build}" --target gufo_qwen38_flash_next --parallel 1)
 lie_verify_files("${source}" "${files}")
@@ -219,6 +221,20 @@ if(q2_formats)
   string(JSON receipt SET "${receipt}" qwen_q2_patch_sha256 "\"${hash}\"")
 else()
   string(JSON receipt SET "${receipt}" qwen_q2_formats false)
+endif()
+if(q2_optimized)
+  string(JSON receipt SET "${receipt}" qwen_q2_optimized true)
+  foreach(pair IN ITEMS "qwen_q2_optimized_edits_sha256|adapters/gufo-state/qwen-q2-optimized-edits.json"
+                        "qwen_q2_optimized_patch_sha256|patches/gufo-q2-optimized.patch"
+                        "qwen_q2_retained_manifest_sha256|config/q2-prefill-chunks-source.json")
+    string(REPLACE "|" ";" parts "${pair}")
+    list(GET parts 0 field)
+    list(GET parts 1 name)
+    file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
+    string(JSON receipt SET "${receipt}" "${field}" "\"${hash}\"")
+  endforeach()
+else()
+  string(JSON receipt SET "${receipt}" qwen_q2_optimized false)
 endif()
 set(owned_dispatch "{}")
 foreach(name IN ITEMS src/dispatch.c include/lie/dispatch.h)

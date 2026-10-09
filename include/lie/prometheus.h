@@ -2,8 +2,9 @@
 #ifndef LIE_PROMETHEUS_H
 #define LIE_PROMETHEUS_H
 #include <stddef.h>
-/* Strict validator for OUR finite-valued 0.0.4 subset, not a PromQL engine or
- * substitute for promtool. Independently implemented from the exporter. */
+/* Strict validator for OUR 0.0.4 subset: finite values except explicit NaN
+ * in the four optional throughput gauges with TYPE gauge metadata. Not a
+ * PromQL engine or substitute for promtool; independent of the exporter. */
 typedef struct {
     double generated_tokens, uptime_seconds, ready;
     size_t samples, histograms;

@@ -8,16 +8,20 @@
 #include "lie/flow.h"
 #include "lie/store.h"
 #include "lie/prefill.h"
+#include "lie/scheduler.h"
+#include "lie/diagnostics.h"
+#include "lie/throughput.h"
 #include <stdbool.h>
 #include <stdint.h>
 
 #define LIE_CORE_JOBS 8
 #define LIE_OUTPUT_SLOTS 8
 #define LIE_CORE_MAX_CONTEXT LIE_CONTEXT_LIMIT
-#define LIE_CORE_MAX_OUTPUT 4096u
+#define LIE_CORE_MAX_OUTPUT LIE_CORE_MAX_CONTEXT
+#define LIE_CORE_DEFAULT_OUTPUT 16384u
 #define LIE_CORE_TOKEN_BYTES 256u
 #define LIE_CORE_INPUT_BYTES (32u * 1024u * 1024u)
-#define LIE_CORE_REQUEST_ABI 8u
+#define LIE_CORE_REQUEST_ABI 10u
 #define LIE_STOP_MAX 4u
 #define LIE_STOP_BYTES 256u
 #define LIE_PREFIX_CACHE_DEFAULT_BYTES (UINT64_C(4) * 1024u * 1024u * 1024u)
@@ -46,9 +50,10 @@ typedef struct {
     size_t token_count;
     const char *text;
     size_t text_bytes;
-    unsigned max_tokens; /* Zero: min(remaining context, LIE_CORE_MAX_OUTPUT),
-                          * resolved after prompt preparation on the owner.
-                          * Nonzero: exact caller budget, never silently capped. */
+    unsigned
+        max_tokens; /* Zero: min(remaining context, captured core generation
+                     * policy), resolved after prompt preparation on the owner.
+                     * Nonzero: exact caller budget, never silently capped. */
     lie_generation_options generation;
     lie_output_format format;
     const char *schema_json;
@@ -82,6 +87,21 @@ typedef struct {
 } lie_core_options;
 /* RAM enabled by default; independent SSD persistence is opt-in. */
 void lie_core_options_init(lie_core_options *);
+#define LIE_GENERATION_POLICY_ABI 2u
+typedef struct {
+  uint32_t abi_version, struct_bytes, max_output_tokens;
+  lie_reasoning_options reasoning;
+} lie_generation_policy;
+void lie_generation_policy_init(lie_generation_policy *);
+/* Captured for subsequently admitted jobs, including queued jobs. No provider
+ * work, allocation or added thread. Explicit request limits exceeding policy
+ * are refused; AUTO is bounded again after actual prompt preparation. */
+lie_status lie_core_set_generation_policy(lie_core *,
+                                          const lie_generation_policy *,
+                                          lie_error *);
+lie_status lie_core_generation_policy_snapshot(lie_core *,
+                                               lie_generation_policy *,
+                                               lie_error *);
 typedef struct {
     lie_core_state state;
     unsigned queued, active, output_blocked;
@@ -91,7 +111,11 @@ typedef struct {
     uint64_t cancel_during_prefill, cancel_during_decode;
     /* Completed model output, not client delivery. */
     uint64_t generated_tokens, completed_requests, cancelled_requests, failed_requests;
+    uint64_t
+        generated_reasoning_tokens; /* Subset of confirmed generated_tokens. */
     uint64_t output_validation_errors; /* Semantic output; executor counts stay physical. */
+    uint64_t reasoning_only_stops, length_in_reasoning, length_in_answer;
+    uint64_t forced_reasoning_tokens; /* Included in generated/reasoning totals. */
     uint64_t mtp_drafted, mtp_accepted;
     lie_prefix_cache_info cache;
     lie_cache_policy cache_policy;
@@ -104,8 +128,11 @@ typedef struct {
 } lie_core_info;
 typedef struct {
     unsigned prompt_tokens, output_tokens;
+    unsigned reasoning_tokens;   /* Subset of confirmed output, including the
+                                    close-marker token. */
     unsigned output_token_limit; /* Zero before preparation; then the resolved
                                  * exact generation budget, including auto. */
+    unsigned reasoning_token_limit, forced_reasoning_tokens;
     lie_job_finish finish;
     bool prepared, retired;
     bool semantic_checked, output_invalid;
@@ -144,6 +171,23 @@ lie_core *lie_core_create_prefill(const lie_core_options *,
  * Values must be 1..LIE_PREFILL_MAX_CHUNK and fit the reserved capacity.
  * No worker, allocation, model reload or provider call is added. */
 lie_status lie_core_set_prefill_chunk(lie_core *, uint32_t tokens, lie_error *);
+/* Additive scheduling/trace inspection, independent of HTTP. A mode change is
+ * copied at the next owner turn; it cannot preempt a running call. Trace storage
+ * is a fixed preallocated ring, disabled by default. Overflow counts dropped
+ * records; it never blocks inference. Existing request/info layouts unchanged. */
+lie_status lie_core_set_schedule_mode(lie_core *, lie_schedule_mode, lie_error *);
+lie_status lie_core_schedule_snapshot(lie_core *, lie_schedule_info *, lie_error *);
+/* Completed phase counters and current/total rates share the existing executor
+ * clocks. Copied under the core gate, in any state; invalid tags preserve output.
+ * Does not reset intervals, synchronize devices or sum overlapping job timers. */
+lie_status lie_core_throughput_snapshot(lie_core *, lie_throughput_info *, lie_error *);
+lie_status lie_core_trace_enable(lie_core *, bool, lie_error *);
+/* Disabled by default; change only with no admitted/preparing jobs. Totals
+ * retain earlier enabled intervals. Snapshots never enable/reset diagnostics. */
+lie_status lie_core_diagnostics_enable(lie_core *, bool, lie_error *);
+lie_status lie_core_diagnostics_snapshot(lie_core *, lie_diagnostics_info *, lie_error *);
+/* 1 copied event, 0 empty, -1 invalid destination; no provider call/wait. */
+int lie_core_trace_next(lie_core *, lie_schedule_event *);
 /* Copied under the core gate in any state. Tagged output required; refusal
  * leaves it unchanged. Capacity is a reserved upper bound; actual calls are
  * also bounded by context and the provider's advertised capacity. */
@@ -245,4 +289,8 @@ void lie_job_release(lie_job *);
 lie_status lie_job_logprob(lie_job *,size_t index,lie_token_logprobs *);
 void lie_job_retain(lie_job *); /* Caller already owns a live reference. */
 size_t lie_job_retention_bytes(lie_job *); /* Conservative, excludes model/KV cache. */
+/* Immutable admission-time output reservation, including AUTO policy/context
+ * resolution. Available before preparation; the final prompt may lower the
+ * actual output_token_limit. Later policy changes cannot change this bound. */
+unsigned lie_job_output_capacity(lie_job *);
 #endif

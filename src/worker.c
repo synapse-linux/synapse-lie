@@ -6,10 +6,15 @@
 #include "lie/inference.h"
 #include "output_json.h"
 #include "prefix_cache.h"
+#include "scheduler.h"
+#include "throughput.h"
+#include "diagnostics.h"
+_Static_assert(LIE_CORE_JOBS==LIE_SCHEDULER_ROWS,"scheduler row capacity must match the core");
+#include "lie/reasoning.h"
 #include <errno.h>
 #include <math.h>
-#include <openssl/rand.h>
 #include <openssl/evp.h>
+#include <openssl/rand.h>
 #include <poll.h>
 #include <pthread.h>
 #include <stdatomic.h>
@@ -32,6 +37,10 @@ struct lie_job {
   size_t *score_offsets, visible_bytes, scored_bytes;
   float *reporting_logits;
   lie_stop_state stop;
+  lie_reasoning_decoder reasoning;
+  int32_t reasoning_close[LIE_REASONING_CLOSE_MAX];
+  size_t reasoning_close_count, reasoning_close_offset;
+  bool forcing_reasoning, has_answer;
   lie_flow *flow;
   lie_event_stream *events;
   unsigned
@@ -62,8 +71,10 @@ struct lie_job {
   bool ssd_checked;
   uint64_t ssd_ticket;
   uint32_t position;   /* Last validated completed frontier; worker only. */
+  uint64_t trace_id;   /* Immutable admission identity, independent of slot reuse. */
   bool executing;      /* Protected by owner gate; cancellation observation. */
   bool output_blocked; /* Worker-owned, aggregate snapshot under owner gate. */
+  uint64_t diagnostic_decode_end, diagnostic_service_end, diagnostic_blocked;
 };
 struct lie_core {
   pthread_t thread;
@@ -72,6 +83,7 @@ struct lie_core {
   lie_core_info info;
   lie_attention_dispatch_info attention_dispatch;
   lie_core_options options;
+  lie_generation_policy generation_policy;
   lie_prefill_info prefill; /* Configuration protected by the core gate. */
   char *path;
   char output_namespace[33]; /* Independent of HTTP; unique across core
@@ -88,13 +100,35 @@ struct lie_core {
   lie_store *store;
   char *ssd_path;
   lie_job *dispatch; /* Pinned worker job, protected by owner gate. */
+  lie_scheduler scheduler; /* State/trace protected by the core gate. */
+  lie_throughput_info throughput; /* Same completed-call clocks; core gate. */
+  lie_diagnostics_info diagnostics; /* Optional, core gate; no extra owner. */
+  uint64_t diagnostics_revision;
 };
+static bool clock_ns(uint64_t *);
+static void trace_job_locked(lie_core *,lie_job *,lie_trace_kind,lie_status,
+                              uint32_t,uint32_t,uint64_t,bool);
 static void set_output_blocked(lie_core *w, lie_job *j, bool value) {
     if (j->output_blocked==value) return;
     j->output_blocked=value;
     pthread_mutex_lock(&w->gate);
     if (value) ++w->info.output_blocked;
     else --w->info.output_blocked;
+    if (w->diagnostics.enabled) {
+        uint64_t now=0; bool valid=clock_ns(&now);
+        if (!valid) w->diagnostics.valid=false;
+        if (value) j->diagnostic_blocked=valid?now:0;
+        else if (j->diagnostic_blocked) {
+            if (!valid || now<j->diagnostic_blocked) w->diagnostics.valid=false;
+            else {
+                lie_diagnostics_add(&w->diagnostics,&w->diagnostics.blocked_intervals,1);
+                lie_diagnostics_add(&w->diagnostics,&w->diagnostics.blocked_ns,now-j->diagnostic_blocked);
+            }
+            j->diagnostic_blocked=0;
+        }
+    }
+    trace_job_locked(w,j,value?LIE_TRACE_OUTPUT_BLOCKED:LIE_TRACE_OUTPUT_RESUMED,
+                       LIE_OK,j->position,0,0,true);
     pthread_mutex_unlock(&w->gate);
 }
 static void begin_call(lie_core *w, lie_job *j, bool prefill) {
@@ -113,8 +147,38 @@ static bool clock_ns(uint64_t *out) {
         return false;
     *out=(uint64_t)t.tv_sec*1000000000+(uint64_t)t.tv_nsec; return true;
 }
+static void trace_job_locked(lie_core *w,lie_job *j,lie_trace_kind kind,
+                              lie_status status,uint32_t position,uint32_t tokens,
+                              uint64_t duration,bool valid) {
+    if(!w->scheduler.info.trace_enabled)return;
+    lie_schedule_event event;lie_schedule_event_init(&event);
+    event.kind=kind;event.status=status;event.rows=1;
+    event.clock_valid=clock_ns(&event.timestamp_ns)&&valid;
+    event.duration_ns=duration;event.jobs[0]=j->trace_id;
+    event.positions[0]=position;event.tokens[0]=tokens;event.outcomes[0]=status;
+    lie_scheduler_record(&w->scheduler,&event);
+}
+static void trace_batch_locked(lie_core *w,const lie_inference_row *rows,
+                                const size_t *indices,size_t n,lie_trace_kind kind,
+                                lie_status status,uint64_t duration,bool valid) {
+    if(!w->scheduler.info.trace_enabled)return;
+    lie_schedule_event event;lie_schedule_event_init(&event);
+    event.kind=kind;event.status=status;event.duration_ns=duration;
+    event.clock_valid=clock_ns(&event.timestamp_ns)&&valid;
+    for(size_t i=0;i<n;++i)if(rows[i].selected){
+        unsigned k=event.rows++;event.jobs[k]=w->jobs[indices[i]]->trace_id;
+        bool completed=kind==LIE_TRACE_DECODE_END;
+        event.outcomes[k]=completed?(status==LIE_OK?rows[i].outcome.status:status):LIE_OK;
+        bool confirmed=completed&&status==LIE_OK&&rows[i].outcome.status==LIE_OK;
+        event.positions[k]=confirmed?
+            rows[i].outcome.result.position:rows[i].position;
+        event.tokens[k]=completed?(confirmed?
+            rows[i].outcome.result.emitted:0):(uint32_t)rows[i].reservation.tokens;
+    }
+    lie_scheduler_record(&w->scheduler,&event);
+}
 static void record_call(lie_job *j, bool prefill, bool started_ok, uint64_t started,
-                        unsigned completed_input) {
+                        unsigned requested_input,unsigned completed_input,lie_status status) {
     /* Read before taking the metadata gate: gate, token rendering, flow credit
      * stalls and other sessions are not part of these executor-call durations. */
     uint64_t ended=0; bool ended_ok=clock_ns(&ended);
@@ -131,6 +195,28 @@ static void record_call(lie_job *j, bool prefill, bool started_ok, uint64_t star
     if (w->dispatch!=j) abort();
     if (prefill) ++w->info.prefill_returned;
     else ++w->info.decode_returned;
+    lie_throughput_record(prefill?&w->throughput.prefill:&w->throughput.decode,
+                          completed_input,
+                          started_ok&&ended_ok&&ended>=started?ended-started:0,
+                          started_ok&&ended_ok&&ended>=started,status!=LIE_OK);
+    if (w->diagnostics.enabled && prefill) {
+        lie_diagnostics_info *d=&w->diagnostics;
+        bool valid=started_ok&&ended_ok&&ended>=started;
+        uint64_t duration=valid?ended-started:0;
+        /* Completed_input is authoritative on success; failed calls retain
+         * duration with zero accepted tokens in their intended size bucket. */
+        unsigned count=requested_input;
+        unsigned bucket=count<=32?0:count<=128?1:count<=512?2:3;
+        lie_throughput_record(&d->prefill,completed_input,duration,valid,status!=LIE_OK);
+        lie_throughput_record(&d->prefill_sizes[bucket],completed_input,duration,valid,status!=LIE_OK);
+        d->last_prefill_tokens=count;d->last_prefill_context=(uint32_t)j->fed;
+        d->last_prefill_cached=j->info.cached_tokens;d->last_prefill_chunk=j->prefill.chunk_tokens;
+        if(!valid)d->valid=false;
+    }
+    trace_job_locked(w,j,prefill?LIE_TRACE_PREFILL_END:LIE_TRACE_DECODE_END,status,
+                      j->position+completed_input,completed_input,
+                      started_ok&&ended_ok&&ended>=started?ended-started:0,
+                      started_ok&&ended_ok&&ended>=started);
     w->dispatch=NULL; j->executing=false; w->info.executor_phase=LIE_EXECUTOR_IDLE;
     pthread_mutex_unlock(&w->gate);
 }
@@ -231,6 +317,9 @@ static lie_status steering_refresh(lie_job *j,lie_error *e){
 void lie_job_retain(lie_job *j) {
   if (j)
     atomic_fetch_add(&j->refs, 1);
+}
+unsigned lie_job_output_capacity(lie_job *j) {
+  return j ? j->request.max_tokens : 0;
 }
 size_t lie_job_retention_bytes(lie_job *j) {
   if (!j)
@@ -458,6 +547,10 @@ static void finish_job(lie_core *w, size_t index, lie_job_finish finish,
    * wait for retired metadata and must be woken after numerical retirement. */
   signal_fd(lie_flow_fd(j->flow, LIE_FLOW_OUTPUT_READY));
   pthread_mutex_lock(&w->gate);
+  trace_job_locked(w,j,LIE_TRACE_RETIRED,
+      finish==LIE_FINISH_CANCEL?LIE_CANCELLED:
+      finish==LIE_FINISH_BACKEND?LIE_BACKEND_FAILED:
+      finish==LIE_FINISH_INVALID?LIE_INVALID:LIE_OK,j->position,0,0,true);
   w->jobs[index] = NULL;
   if (finish == LIE_FINISH_STOP || finish == LIE_FINISH_LENGTH)
     ++w->info.completed_requests;
@@ -465,6 +558,12 @@ static void finish_job(lie_core *w, size_t index, lie_job_finish finish,
     ++w->info.cancelled_requests;
   else
     ++w->info.failed_requests;
+  if (finish == LIE_FINISH_STOP && j->info.reasoning_tokens && !j->has_answer)
+    ++w->info.reasoning_only_stops;
+  if (finish == LIE_FINISH_LENGTH) {
+    if (j->reasoning.active) ++w->info.length_in_reasoning;
+    else ++w->info.length_in_answer;
+  }
   pthread_mutex_unlock(&w->gate);
   signal_fd(w->notice);
   job_drop(j); /* No access to j after retiring the worker reference. */
@@ -547,6 +646,8 @@ static lie_status cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_reaso
     pthread_mutex_lock(&w->gate);
     w->dispatch=j;j->executing=true;
     w->info.executor_phase=restore?LIE_EXECUTOR_RESTORE:LIE_EXECUTOR_CAPTURE;
+    trace_job_locked(w,j,restore?LIE_TRACE_RESTORE_BEGIN:LIE_TRACE_CAPTURE_BEGIN,
+                       LIE_OK,j->position,0,0,true);
     pthread_mutex_unlock(&w->gate);
     uint64_t start=0,end=0;bool a=clock_ns(&start);unsigned reused=0;
     lie_status rc=restore?lie_prefix_cache_restore_scope(&w->cache,j->sequence,j->prompt,steering_restore_limit(j),w->options.cache_policy.enabled?1:j->prefill.chunk_tokens,j->request.cache.flags,j->cache_scope,&reused,error):
@@ -583,9 +684,20 @@ static lie_status cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_reaso
         if(m){lie_cache_metadata_clear(&j->restored_metadata);(void)lie_cache_metadata_copy(&j->restored_metadata,m);}
     }
     pthread_mutex_unlock(&j->gate);
-    if(restore&&rc==LIE_OK)rc=steering_refresh(j,error);
+    bool restored=restore&&rc==LIE_OK;
+    if(restored)rc=steering_refresh(j,error);
     pthread_mutex_lock(&w->gate);
     w->info.cache=w->cache.info;w->info.executor_phase=LIE_EXECUTOR_IDLE;
+    if(restored)lie_throughput_cache(&w->throughput,reused);
+    if(w->diagnostics.enabled){
+        bool valid=a&&b&&end>=start;
+        lie_throughput_record(restore?&w->diagnostics.restore:&w->diagnostics.capture,
+            restore&&rc==LIE_OK?reused:0,valid?end-start:0,valid,rc!=LIE_OK);
+        if(!valid)w->diagnostics.valid=false;
+    }
+    trace_job_locked(w,j,restore?LIE_TRACE_RESTORE_END:LIE_TRACE_CAPTURE_END,
+                      rc,j->position,restore?reused:0,a&&b&&end>=start?end-start:0,
+                      a&&b&&end>=start);
     j->executing=false;w->dispatch=NULL;
     pthread_mutex_unlock(&w->gate);
     if(!restore&&rc==LIE_OK)j->last_capture=frontier;
@@ -626,8 +738,15 @@ static bool ssd_collect(lie_core *w){
                 lie_cache_metadata_clear(&j->restored_metadata);(void)lie_cache_metadata_copy(&j->restored_metadata,&result.metadata);
                 if(j->fed>=j->checkpoint)j->capture_checked=true;}
             pthread_mutex_unlock(&j->gate);
-            if(rc==LIE_OK)rc=steering_refresh(j,&error);
-            pthread_mutex_lock(&w->gate);w->dispatch=NULL;j->executing=false;w->info.executor_phase=LIE_EXECUTOR_IDLE;pthread_mutex_unlock(&w->gate);
+            bool restored=rc==LIE_OK;
+            if(restored)rc=steering_refresh(j,&error);
+            pthread_mutex_lock(&w->gate);
+            if(restored)lie_throughput_cache(&w->throughput,layout->token_count);
+            if(w->diagnostics.enabled){bool valid=a&&b&&end>=start;
+                lie_throughput_record(&w->diagnostics.restore,restored?layout->token_count:0,
+                    valid?end-start:0,valid,rc!=LIE_OK);
+                if(!valid)w->diagnostics.valid=false;}
+            w->dispatch=NULL;j->executing=false;w->info.executor_phase=LIE_EXECUTOR_IDLE;pthread_mutex_unlock(&w->gate);
             if(rc==LIE_OK){lie_prefix_cache_insert(&w->cache,result.state);
                 (void)lie_prefix_cache_metadata(&w->cache,result.state,&result.metadata);}
             else if(rc!=LIE_CANCELLED)poison(w,&error);
@@ -681,6 +800,7 @@ static bool step(lie_core *w, size_t index) {
   lie_job *j = w->jobs[index];
   if (!j)
     return false;
+  bool changed=false;
   lie_error error = {0};
   lie_core_info wi;
   lie_core_snapshot(w, &wi);
@@ -783,7 +903,8 @@ static bool step(lie_core *w, size_t index) {
                                          tools,
                                          tool_count,
                                          r->tool_choice >= LIE_TOOLS_REQUIRED ||
-                                             r->chat.require_tool_call};
+                                             r->chat.require_tool_call,
+                                         r->chat.reasoning};
         rc = r->image_count
                  ? lie_model_prepare_vision(
                        w->model, &input, r->images, r->image_count, j->prompt,
@@ -822,6 +943,26 @@ static bool step(lie_core *w, size_t index) {
     }
     if (j->automatic_output && j->output_limit > w->options.context - j->tokens)
       j->output_limit = (unsigned)(w->options.context - j->tokens);
+    if (r->chat.reasoning.budget_tokens &&
+        r->chat.reasoning.mode == LIE_THINKING_ON) {
+      unsigned budget = r->chat.reasoning.budget_tokens;
+      rc = lie_model_reasoning_close_tokens(w->model, j->reasoning_close,
+          LIE_REASONING_CLOSE_MAX, &j->reasoning_close_count, &error);
+      if (rc != LIE_OK || !j->reasoning_close_count ||
+          j->reasoning_close_count > LIE_REASONING_CLOSE_MAX ||
+          budget < j->reasoning_close_count || budget >= j->output_limit) {
+        if (vision) (void)lie_vision_prompt_close(&vision, NULL);
+        if (rc == LIE_BACKEND_FAILED) poison(w, &error);
+        finish_job(w, index, rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND
+                                                     : LIE_FINISH_INVALID,
+                   rc == LIE_OK ? "reasoning_budget_requires_close_and_answer_room"
+                                : error.message);
+        return true;
+      }
+      pthread_mutex_lock(&j->gate);
+      j->info.reasoning_token_limit = budget;
+      pthread_mutex_unlock(&j->gate);
+    }
     if(j->schedule&&j->schedule->steps[j->schedule->count-1].position>=j->tokens+j->output_limit){
       if(vision)(void)lie_vision_prompt_close(&vision,NULL);
       finish_job(w,index,LIE_FINISH_INVALID,"steering_schedule_outside_generation");return true;
@@ -883,7 +1024,9 @@ static bool step(lie_core *w, size_t index) {
           .strict = r->strict,
           .required =
               r->tool_choice >= LIE_TOOLS_REQUIRED || r->chat.require_tool_call,
-          .parallel = r->parallel_tool_calls};
+          .parallel = r->parallel_tool_calls,
+          .thinking = r->kind == LIE_INPUT_MESSAGES &&
+                      r->chat.reasoning.mode == LIE_THINKING_ON};
       bool constrained = false;
       for (size_t t = 0; t < tool_count; ++t) {
         oj_node *def = oj_parse(tools[t].definition_json,
@@ -931,6 +1074,7 @@ static bool step(lie_core *w, size_t index) {
     j->info.prompt_tokens = (unsigned)j->tokens;
     j->info.output_token_limit = j->output_limit;
     j->info.prepared = true;
+    changed=true;
     checkpoint_targets(w, j);
     pthread_mutex_unlock(&j->gate);
     rc=steering_schedule_apply(j,&error);
@@ -955,6 +1099,7 @@ static bool step(lie_core *w, size_t index) {
   }
   if (w->options.prefix_cache_bytes && !j->cache_checked) {
     j->cache_checked = true;
+    changed=true;
     lie_status rc = cache_step(w, j, true, LIE_CACHE_UNKNOWN, &error);
     if (rc != LIE_OK) {
       if (rc != LIE_CANCELLED)
@@ -988,7 +1133,7 @@ static bool step(lie_core *w, size_t index) {
     lie_store_info store;
     lie_store_snapshot(w->store, &store);
     if (store.pending)
-      return false;        /* Other rows may still prefill/decode. */
+      return changed;      /* Other rows may still prefill/decode. */
     j->ssd_checked = true; /* Allocation/budget refusal before any mutation. */
   }
   if(steering_apply(j,&error)!=LIE_OK){
@@ -1014,9 +1159,13 @@ static bool step(lie_core *w, size_t index) {
     begin_call(w, j, true);
     uint64_t started = 0;
     bool started_ok = clock_ns(&started);
+    pthread_mutex_lock(&w->gate);
+    trace_job_locked(w,j,LIE_TRACE_PREFILL_BEGIN,LIE_OK,j->position,
+                       (uint32_t)add,0,started_ok);
+    pthread_mutex_unlock(&w->gate);
     lie_status rc =
         lie_sequence_prefill(j->sequence, j->prompt, j->fed + add, &error);
-    record_call(j, true, started_ok, started, rc == LIE_OK ? (unsigned)add : 0);
+    record_call(j, true, started_ok, started, (unsigned)add,rc == LIE_OK ? (unsigned)add : 0,rc);
     publish_attention_dispatch(w);
     if (rc != LIE_OK) {
       if (rc != LIE_CANCELLED) {
@@ -1066,11 +1215,13 @@ static bool step(lie_core *w, size_t index) {
     }
     return true;
   }
-  return false; /* Prefilled rows enter the shared inference dispatcher below.
-                 */
+  /* A full cache restore can make a new row decode-ready without a prefill
+   * call. Reconsider readiness before sleeping even if no flow signal arrives. */
+  return changed;
 }
 static bool decode_ready(lie_core *w) {
   lie_inference_row rows[LIE_CORE_JOBS] = {0};
+  bool forced_rows[LIE_CORE_JOBS] = {0};
   size_t indices[LIE_CORE_JOBS], n = 0;
   lie_core_info wi;
   lie_core_snapshot(w, &wi);
@@ -1101,6 +1252,15 @@ static bool decode_ready(lie_core *w) {
                   : 1};
       uint64_t boundary=steering_boundary(j);
       if(boundary-j->position<rows[n].step_tokens)rows[n].step_tokens=(uint32_t)(boundary-j->position);
+      if (j->reasoning_close_count && j->reasoning.active) {
+        unsigned close_at = j->request.chat.reasoning.budget_tokens -
+                            (unsigned)j->reasoning_close_count;
+        if (j->info.reasoning_tokens >= close_at) {
+          j->forcing_reasoning = true;
+          rows[n].step_tokens = 1;
+        } else if (rows[n].step_tokens > close_at - j->info.reasoning_tokens)
+          rows[n].step_tokens = close_at - j->info.reasoning_tokens;
+      }
       ++n;
     }
   }
@@ -1116,6 +1276,16 @@ static bool decode_ready(lie_core *w) {
     for (size_t i = 0; i < n && rc == LIE_OK; ++i) {
       if (rows[i].selected) {
         lie_job *j = w->jobs[indices[i]];
+        if (j->forcing_reasoning && j->reasoning.active) {
+          if (j->reasoning_close_offset >= j->reasoning_close_count) {
+            rc = LIE_BACKEND_FAILED;
+            snprintf(error.message, sizeof(error.message), "reasoning_close_did_not_close_frame");
+          } else
+            rc = lie_sequence_force_next_token(j->sequence,
+                j->reasoning_close[j->reasoning_close_offset], &error);
+          if (rc != LIE_OK) break;
+          forced_rows[i] = true;
+        }
         if (j->request.generation.logprobs) {
           size_t needed = 0;
           rc = lie_sequence_sampling_logits(j->sequence, j->reporting_logits,
@@ -1133,6 +1303,7 @@ static bool decode_ready(lie_core *w) {
         }
       }
     }
+    bool dispatched=rc==LIE_OK;
     pthread_mutex_lock(&w->gate);
     w->info.executor_phase = LIE_EXECUTOR_DECODE;
     ++w->info.decode_started;
@@ -1144,6 +1315,10 @@ static bool decode_ready(lie_core *w) {
     for (size_t i = 0; i < n; ++i)
       if (rows[i].selected)
         w->jobs[indices[i]]->executing = true;
+    if(dispatched){
+      lie_scheduler_count(&w->scheduler,&w->scheduler.info.decode_dispatches);
+      trace_batch_locked(w,rows,indices,n,LIE_TRACE_DECODE_BEGIN,LIE_OK,0,true);
+    }
     pthread_mutex_unlock(&w->gate);
     uint64_t started = 0, ended = 0;
     bool a = clock_ns(&started);
@@ -1160,12 +1335,48 @@ static bool decode_ready(lie_core *w) {
         if (!a || !b || ended < started ||
             ended - started > UINT64_MAX - j->info.decode_ns)
           j->info.timing_valid = false;
-        else
+          else
           j->info.decode_ns += ended - started;
         pthread_mutex_unlock(&j->gate);
       }
     pthread_mutex_lock(&w->gate);
     ++w->info.decode_returned;
+    if(dispatched){
+      uint64_t tokens=0;bool failed=rc!=LIE_OK;
+      for(size_t i=0;i<n;++i)if(rows[i].selected){
+        if(rc==LIE_OK&&rows[i].outcome.status==LIE_OK)
+          tokens+=rows[i].outcome.result.emitted;
+        else failed=true;
+      }
+      lie_throughput_record(&w->throughput.decode,tokens,
+                           a&&b&&ended>=started?ended-started:0,
+                           a&&b&&ended>=started,failed);
+      if(w->diagnostics.enabled){
+        lie_diagnostics_info *d=&w->diagnostics;
+        bool valid=a&&b&&ended>=started;
+        uint64_t service=lie_diagnostics_service(d);
+        for(size_t i=0;i<n;++i)if(rows[i].selected){
+          lie_job *j=w->jobs[indices[i]];
+          if(j->diagnostic_decode_end){
+            if(!valid||started<j->diagnostic_decode_end||service<j->diagnostic_service_end)d->valid=false;
+            else {
+              lie_diagnostics_add(d,&d->decode_gaps,1);
+              lie_diagnostics_add(d,&d->decode_gap_ns,started-j->diagnostic_decode_end);
+              lie_diagnostics_add(d,&d->gap_other_service_ns,service-j->diagnostic_service_end);
+            }
+          }
+        }
+        lie_throughput_record(&d->decode,tokens,valid?ended-started:0,valid,failed);
+        service=lie_diagnostics_service(d);
+        for(size_t i=0;i<n;++i)if(rows[i].selected){
+          lie_job *j=w->jobs[indices[i]];
+          j->diagnostic_decode_end=valid?ended:0;j->diagnostic_service_end=service;
+        }
+        if(!valid)d->valid=false;
+      }
+    }
+    if(dispatched)trace_batch_locked(w,rows,indices,n,LIE_TRACE_DECODE_END,rc,
+                                      a&&b&&ended>=started?ended-started:0,a&&b&&ended>=started);
     w->info.executor_phase = LIE_EXECUTOR_IDLE;
     for (size_t i = 0; i < n; ++i)
       if (rows[i].selected)
@@ -1173,6 +1384,8 @@ static bool decode_ready(lie_core *w) {
     pthread_mutex_unlock(&w->gate);
   }
   size_t bytes[LIE_CORE_JOBS] = {0}, original_bytes[LIE_CORE_JOBS] = {0};
+  unsigned reasoning_tokens[LIE_CORE_JOBS] = {0};
+  size_t answer_bytes[LIE_CORE_JOBS] = {0};
   char original[LIE_CORE_JOBS][LIE_CORE_TOKEN_BYTES];
   for(size_t i=0;w->steering_path&&i<n&&rc==LIE_OK;++i)if(rows[i].selected&&rows[i].outcome.status==LIE_OK){
     lie_job *j=w->jobs[indices[i]];j->position=rows[i].outcome.result.position;
@@ -1195,14 +1408,32 @@ static bool decode_ready(lie_core *w) {
                    "invalid_token_text_size");
           rc = LIE_BACKEND_FAILED;
         }
-        if (rc == LIE_OK)
+        if (rc == LIE_OK) {
+          lie_job *j = w->jobs[indices[i]];
+          bool active = j->reasoning.active;
+          size_t thought = 0, answer = 0;
+          if (!lie_reasoning_feed(
+                  &j->reasoning, (char *)r->reservation.data + bytes[i], part,
+                  false, NULL, NULL, part + 8, &thought, &answer))
+            abort();
+          if (active)
+            ++reasoning_tokens[i];
+          answer_bytes[i] += answer;
           bytes[i] += part;
+        }
       }
     }
   for (size_t i = 0; i < n && rc == LIE_OK; ++i)
     if (rows[i].selected && rows[i].outcome.status == LIE_OK) {
       lie_job *j = w->jobs[indices[i]];
       lie_decode_result *d = &rows[i].outcome.result;
+      if (forced_rows[i] &&
+          (d->emitted != 1 || d->stop ||
+           d->token != j->reasoning_close[j->reasoning_close_offset])) {
+        rc = LIE_BACKEND_FAILED;
+        snprintf(error.message, sizeof(error.message), "executor_violated_forced_token");
+        break;
+      }
       if (j->request.eos_policy == LIE_EOS_IGNORE && d->stop) {
         rc = LIE_BACKEND_FAILED;
         snprintf(error.message, sizeof(error.message), "executor_violated_eos_policy");
@@ -1210,6 +1441,7 @@ static bool decode_ready(lie_core *w) {
       }
       if (j->scores && d->emitted) {
         lie_token_logprobs *score = j->scores + j->info.output_tokens;
+        score->reasoning = reasoning_tokens[i] != 0;
         score->token.token = d->token;
         score->token.logprob =
             isfinite(j->reporting_logits[d->token])
@@ -1230,13 +1462,17 @@ static bool decode_ready(lie_core *w) {
         memcpy(original[i], rows[i].reservation.data, bytes[i]);
       bool end = d->stop ||
                  j->info.output_tokens + d->emitted >= j->output_limit;
+      size_t prefix = bytes[i] - answer_bytes[i], visible = answer_bytes[i];
       if (rc == LIE_OK &&
           !lie_stop_feed(&j->stop, &j->request,
-                         (char *)rows[i].reservation.data, &bytes[i],
-                         rows[i].reservation.capacity, end)) {
+                         (char *)rows[i].reservation.data + prefix, &visible,
+                         rows[i].reservation.capacity - prefix,
+                         end && !j->reasoning.active)) {
         rc = LIE_BACKEND_FAILED;
         snprintf(error.message, sizeof(error.message), "stop_filter_capacity");
       }
+      bytes[i] = prefix + visible;
+      answer_bytes[i] = visible;
       if (j->stop.matched)
         d->stop = 1;
     }
@@ -1279,12 +1515,21 @@ static bool decode_ready(lie_core *w) {
     j->info.mtp_drafted += r->burst.drafted;
     j->info.mtp_accepted += r->burst.accepted;
     j->info.output_tokens += d.emitted;
+    j->info.reasoning_tokens += reasoning_tokens[i];
+    bool forced = forced_rows[i];
+    if (forced) {
+      ++j->reasoning_close_offset;
+      ++j->info.forced_reasoning_tokens;
+    }
+    j->has_answer |= answer_bytes[i] != 0;
     bool end = d.stop || j->info.output_tokens >= j->output_limit;
     if (end)
       j->info.finish = d.stop ? LIE_FINISH_STOP : LIE_FINISH_LENGTH;
     pthread_mutex_unlock(&j->gate);
     pthread_mutex_lock(&w->gate);
     w->info.generated_tokens += d.emitted;
+    w->info.generated_reasoning_tokens += reasoning_tokens[i];
+    w->info.forced_reasoning_tokens += forced;
     w->info.mtp_drafted += r->burst.drafted;
     w->info.mtp_accepted += r->burst.accepted;
     pthread_mutex_unlock(&w->gate);
@@ -1415,26 +1660,93 @@ static void *work(void *arg) {
     if (rc!=LIE_OK) snprintf(w->info.error,sizeof(w->info.error),"%s",error.message);
     pthread_mutex_unlock(&w->gate); signal_fd(w->notice);
     for (;;) {
+        pthread_mutex_lock(&w->gate);
+        bool profile=w->diagnostics.enabled;
+        uint64_t profile_revision=w->diagnostics_revision;
+        uint64_t turn_start=0,service_before=0;
+        bool turn_clock=profile&&clock_ns(&turn_start);
+        if(profile)service_before=lie_diagnostics_service(&w->diagnostics);
+        lie_schedule_mode mode=w->scheduler.info.mode;
+        lie_scheduler_count(&w->scheduler,&w->scheduler.info.turns);
+        pthread_mutex_unlock(&w->gate);
         bool progress=ssd_collect(w); size_t present=0;
-        for (size_t i=0;i<LIE_CORE_JOBS;++i) {
-            /* Only the worker removes slots; producer publication is under gate. */
-            pthread_mutex_lock(&w->gate); bool has=w->jobs[i]!=NULL; pthread_mutex_unlock(&w->gate);
-            if (has) { ++present; progress=step(w,i) || progress; }
+        if(mode==LIE_SCHEDULE_SWEEP){
+            /* Preserve the original live slot sweep for a matched control. */
+            for(size_t i=0;i<LIE_CORE_JOBS;++i){
+                pthread_mutex_lock(&w->gate);bool has=w->jobs[i]!=NULL;pthread_mutex_unlock(&w->gate);
+                if(!has)continue;
+                ++present;
+                if(!step(w,i))continue;
+                progress=true;
+                pthread_mutex_lock(&w->gate);
+                lie_scheduler_count(&w->scheduler,&w->scheduler.info.owner_actions);
+                pthread_mutex_unlock(&w->gate);
+            }
+            progress=decode_ready(w)||progress;
+        }else{
+            progress=decode_ready(w)||progress;
+            uint32_t candidates=0,queued=0;unsigned oldest=LIE_CORE_JOBS;
+            uint64_t oldest_id=UINT64_MAX;
+            pthread_mutex_lock(&w->gate);
+            for(size_t i=0;i<LIE_CORE_JOBS;++i)if(w->jobs[i]){
+                ++present;
+                if(w->jobs[i]->sequence)candidates|=UINT32_C(1)<<i;
+                else {
+                    queued|=UINT32_C(1)<<i;
+                    if(w->jobs[i]->trace_id<oldest_id){oldest_id=w->jobs[i]->trace_id;oldest=(unsigned)i;}
+                }
+            }
+            bool retire=atomic_load(&w->stop)||w->info.state==LIE_FAILED;
+            bool admit=w->info.active<w->options.max_active;
+            pthread_mutex_unlock(&w->gate);
+            if(retire){candidates|=queued;oldest=LIE_CORE_JOBS;}
+            else if(admit&&oldest<LIE_CORE_JOBS)candidates|=UINT32_C(1)<<oldest;
+            else oldest=LIE_CORE_JOBS;
+            while(candidates){
+                /* Admission stays FIFO; rotate already active work. This
+                 * prevents slot reuse/cursor state from reversing C1 queues. */
+                unsigned index=oldest<LIE_CORE_JOBS?oldest:lie_scheduler_pick(candidates,w->scheduler.cursor);
+                oldest=LIE_CORE_JOBS;
+                candidates&=~(UINT32_C(1)<<index);
+                if(!step(w,index))continue;
+                progress=true;
+                pthread_mutex_lock(&w->gate);
+                lie_scheduler_count(&w->scheduler,&w->scheduler.info.owner_actions);
+                w->scheduler.cursor=(index+1)%LIE_CORE_JOBS;
+                pthread_mutex_unlock(&w->gate);
+                break;
+            }
         }
-        progress=decode_ready(w) || progress;
         lie_store_info store;lie_store_snapshot(w->store,&store);
         pthread_mutex_lock(&w->gate);w->info.ssd=store;w->info.cache=w->cache.info;pthread_mutex_unlock(&w->gate);
+        if(profile){
+            uint64_t end=0;bool valid=clock_ns(&end)&&turn_clock&&end>=turn_start;
+            pthread_mutex_lock(&w->gate);
+            if(w->diagnostics.enabled&&profile_revision==w->diagnostics_revision)
+                lie_diagnostics_turn(&w->diagnostics,valid?end-turn_start:0,service_before,valid);
+            pthread_mutex_unlock(&w->gate);
+        }
         if (atomic_load(&w->stop) && !present && !store.pending) break;
         if (progress) continue;
         struct pollfd fds[LIE_CORE_JOBS+2]; size_t count=1;
         fds[0]=(struct pollfd){w->wake,POLLIN,0};
         if(w->store)fds[count++]=(struct pollfd){lie_store_fd(w->store),POLLIN,0};
         pthread_mutex_lock(&w->gate);
+        bool poll_active=w->info.active||w->info.queued;
         for (size_t i=0;i<LIE_CORE_JOBS;++i) if (w->jobs[i]) {
             fds[count++]=(struct pollfd){lie_flow_fd(w->jobs[i]->flow,LIE_FLOW_WORK_READY),POLLIN,0};
         }
         pthread_mutex_unlock(&w->gate);
+        uint64_t poll_start=0,poll_end=0;bool poll_clock=profile&&clock_ns(&poll_start);
         int result; do { result=poll(fds,count,-1); } while (result<0 && errno==EINTR);
+        if(profile){bool valid=clock_ns(&poll_end)&&poll_clock&&poll_end>=poll_start;
+            pthread_mutex_lock(&w->gate);
+            if(w->diagnostics.enabled&&profile_revision==w->diagnostics_revision){
+                if(valid)lie_diagnostics_add(&w->diagnostics,poll_active?&w->diagnostics.poll_active_ns:&w->diagnostics.poll_idle_ns,poll_end-poll_start);
+                else w->diagnostics.valid=false;
+            }
+            pthread_mutex_unlock(&w->gate);
+        }
         if (result<0) abort();
         for (size_t i=0;i<count;++i) if ((fds[i].revents&POLLIN)&&fds[i].fd!=lie_store_fd(w->store)) drain_fd(fds[i].fd);
     }
@@ -1449,11 +1761,119 @@ void lie_core_options_init(lie_core_options *o){
     if(o){*o=(lie_core_options){.context=4096,.chunk=LIE_PREFILL_DEFAULT_CHUNK,.max_active=1,.mtp_draft_tokens=0,.prefix_cache_bytes=LIE_PREFIX_CACHE_DEFAULT_BYTES};
         lie_cache_policy_init(&o->cache_policy);o->cache_policy.enabled=LIE_DS4_CACHE_POLICY!=0;}
 }
+void lie_generation_policy_init(lie_generation_policy *p) {
+  if (p)
+    *p = (lie_generation_policy){
+        LIE_GENERATION_POLICY_ABI,
+        sizeof(*p),
+        LIE_CORE_DEFAULT_OUTPUT,
+        {lie_backend_is_synthetic() ? LIE_THINKING_OFF : LIE_THINKING_ON,
+         LIE_REASONING_XHIGH, 0, 0, 0}};
+}
+lie_status lie_core_set_generation_policy(lie_core *w,
+                                          const lie_generation_policy *p,
+                                          lie_error *e) {
+  if (!w || !p || p->abi_version != LIE_GENERATION_POLICY_ABI ||
+      p->struct_bytes != sizeof(*p) || !p->max_output_tokens ||
+      p->max_output_tokens > LIE_CORE_MAX_OUTPUT ||
+      (p->reasoning.mode != LIE_THINKING_ON &&
+       p->reasoning.mode != LIE_THINKING_OFF) ||
+      p->reasoning.effort > LIE_REASONING_XHIGH ||
+      p->reasoning.discard_history > 1 || p->reasoning.budget_set > 1 ||
+      p->reasoning.budget_tokens >= p->max_output_tokens ||
+      (p->reasoning.mode == LIE_THINKING_OFF && p->reasoning.budget_tokens)) {
+    if (e)
+      snprintf(e->message, sizeof(e->message), "invalid generation policy");
+    return LIE_INVALID;
+  }
+  pthread_mutex_lock(&w->gate);
+  lie_status rc = atomic_load(&w->stop)         ? LIE_CANCELLED
+                  : w->info.state == LIE_FAILED ? LIE_BACKEND_FAILED
+                                                : LIE_OK;
+  if (rc == LIE_OK)
+    w->generation_policy = *p;
+  pthread_mutex_unlock(&w->gate);
+  return rc;
+}
+lie_status lie_core_generation_policy_snapshot(lie_core *w,
+                                               lie_generation_policy *p,
+                                               lie_error *e) {
+  if (!w || !p || p->abi_version != LIE_GENERATION_POLICY_ABI ||
+      p->struct_bytes != sizeof(*p)) {
+    if (e)
+      snprintf(e->message, sizeof(e->message),
+               "invalid generation policy snapshot");
+    return LIE_INVALID;
+  }
+  pthread_mutex_lock(&w->gate);
+  *p = w->generation_policy;
+  pthread_mutex_unlock(&w->gate);
+  return LIE_OK;
+}
 void lie_prefill_options_init(lie_prefill_options *o){
     if(o)*o=(lie_prefill_options){.abi_version=LIE_PREFILL_ABI,.struct_bytes=sizeof(*o)};
 }
 void lie_prefill_info_init(lie_prefill_info *o){
     if(o)*o=(lie_prefill_info){.abi_version=LIE_PREFILL_ABI,.struct_bytes=sizeof(*o)};
+}
+lie_status lie_core_set_schedule_mode(lie_core *w,lie_schedule_mode mode,lie_error *e){
+    if(!w||(mode!=LIE_SCHEDULE_FAIR&&mode!=LIE_SCHEDULE_SWEEP))return LIE_INVALID;
+    pthread_mutex_lock(&w->gate);
+    lie_status rc=atomic_load(&w->stop)?LIE_CANCELLED:w->info.state==LIE_FAILED?LIE_BACKEND_FAILED:LIE_OK;
+    if(rc==LIE_OK&&mode!=w->scheduler.info.mode){
+        if(w->scheduler.info.revision==UINT64_MAX)rc=LIE_RESOURCE_LIMIT;
+        else {w->scheduler.info.mode=mode;++w->scheduler.info.revision;}
+    }
+    pthread_mutex_unlock(&w->gate);
+    if(rc==LIE_OK)signal_fd(w->wake);
+    else if(e)snprintf(e->message,sizeof(e->message),"schedule mode change refused");
+    return rc;
+}
+lie_status lie_core_schedule_snapshot(lie_core *w,lie_schedule_info *out,lie_error *e){
+    if(!w||!out||out->abi_version!=LIE_SCHEDULER_ABI||out->struct_bytes!=sizeof(*out)){
+        if(e)snprintf(e->message,sizeof(e->message),"invalid scheduling snapshot");
+        return LIE_INVALID;
+    }
+    pthread_mutex_lock(&w->gate);*out=w->scheduler.info;pthread_mutex_unlock(&w->gate);return LIE_OK;
+}
+lie_status lie_core_throughput_snapshot(lie_core *w,lie_throughput_info *out,lie_error *e){
+    if(!w||!out||out->abi_version!=LIE_THROUGHPUT_ABI||out->struct_bytes!=sizeof(*out)){
+        if(e)snprintf(e->message,sizeof(e->message),"invalid throughput snapshot");
+        return LIE_INVALID;
+    }
+    pthread_mutex_lock(&w->gate);*out=w->throughput;pthread_mutex_unlock(&w->gate);
+    return LIE_OK;
+}
+lie_status lie_core_trace_enable(lie_core *w,bool enabled,lie_error *e){
+    if(!w)return LIE_INVALID;
+    pthread_mutex_lock(&w->gate);w->scheduler.info.trace_enabled=enabled;pthread_mutex_unlock(&w->gate);
+    if(e)e->message[0]=0;
+    return LIE_OK;
+}
+lie_status lie_core_diagnostics_enable(lie_core *w,bool enabled,lie_error *e){
+    if(!w)return LIE_INVALID;
+    pthread_mutex_lock(&w->gate);
+    lie_status rc=atomic_load(&w->stop)?LIE_CANCELLED:w->info.state==LIE_FAILED?LIE_BACKEND_FAILED:
+        w->info.active||w->info.queued||w->preparing?LIE_RESOURCE_LIMIT:LIE_OK;
+    if(rc==LIE_OK&&w->diagnostics.enabled!=enabled){
+        if(w->diagnostics_revision==UINT64_MAX)rc=LIE_RESOURCE_LIMIT;
+        else {w->diagnostics.enabled=enabled;++w->diagnostics_revision;}
+    }
+    pthread_mutex_unlock(&w->gate);
+    if(rc==LIE_OK)signal_fd(w->wake);
+    else if(e)snprintf(e->message,sizeof(e->message),"diagnostic mode requires no admitted jobs");
+    return rc;
+}
+lie_status lie_core_diagnostics_snapshot(lie_core *w,lie_diagnostics_info *out,lie_error *e){
+    if(!w||!out||out->abi_version!=LIE_DIAGNOSTICS_ABI||out->struct_bytes!=sizeof(*out)){
+        if(e)snprintf(e->message,sizeof(e->message),"invalid diagnostic snapshot");
+        return LIE_INVALID;
+    }
+    pthread_mutex_lock(&w->gate);*out=w->diagnostics;pthread_mutex_unlock(&w->gate);return LIE_OK;
+}
+int lie_core_trace_next(lie_core *w,lie_schedule_event *out){
+    if(!w)return -1;
+    pthread_mutex_lock(&w->gate);int rc=lie_scheduler_next(&w->scheduler,out);pthread_mutex_unlock(&w->gate);return rc;
 }
 lie_status lie_core_set_prefill_chunk(lie_core *w,uint32_t tokens,lie_error *e){
     if(!w||!tokens||tokens>LIE_PREFILL_MAX_CHUNK){
@@ -1512,6 +1932,10 @@ lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_op
        !isfinite(steering->defaults.ffn)||fabsf(steering->defaults.ffn)>100||
        !isfinite(steering->defaults.attention)||fabsf(steering->defaults.attention)>100))return NULL;
     lie_core *w=calloc(1,sizeof(*w)); if (!w) return NULL;
+    lie_generation_policy_init(&w->generation_policy);
+    lie_scheduler_init(&w->scheduler);
+    lie_throughput_info_init(&w->throughput);
+    lie_diagnostics_info_init(&w->diagnostics);
     lie_attention_dispatch_info_init(&w->attention_dispatch);
     w->info.rope_profile=o->rope_profile;
     w->wake=w->notice=-1; w->options=*o; w->path=strdup(o->model_path);
@@ -1593,6 +2017,9 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
   if (!result && request->image_count &&
       (!w->vision_path || request->image_count > w->info.vision.max_images))
     result = 3;
+  lie_generation_policy policy = w->generation_policy;
+  if (!result && request->max_tokens > policy.max_output_tokens)
+    result = 3;
   if (!result)
     ++w->preparing;
   pthread_mutex_unlock(&w->gate);
@@ -1617,11 +2044,32 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
       if(j->schedule->steps[i].settings.attention==0)j->schedule->steps[i].settings.attention=0;
     }
   }
+  if (j->request.kind == LIE_INPUT_MESSAGES) {
+    if (j->request.chat.reasoning.mode == LIE_THINKING_DEFAULT) {
+      j->request.chat.reasoning.mode = policy.reasoning.mode;
+      if (!j->request.chat.reasoning.discard_history)
+        j->request.chat.reasoning.discard_history =
+            policy.reasoning.discard_history;
+    }
+    if (j->request.chat.reasoning.effort == LIE_REASONING_DEFAULT)
+      j->request.chat.reasoning.effort = policy.reasoning.effort;
+    if (j->request.chat.reasoning.mode == LIE_THINKING_ON &&
+        !j->request.chat.reasoning.budget_set &&
+        !j->request.chat.reasoning.budget_tokens)
+      j->request.chat.reasoning.budget_tokens = policy.reasoning.budget_tokens;
+    j->request.chat.reasoning.budget_set = 1;
+    if (j->request.chat.reasoning.budget_tokens &&
+        j->request.chat.reasoning.mode != LIE_THINKING_ON)
+      goto prepare_failed;
+  }
+  lie_reasoning_decoder_init(
+      &j->reasoning, j->request.kind == LIE_INPUT_MESSAGES &&
+                         j->request.chat.reasoning.mode == LIE_THINKING_ON);
   j->automatic_output = !j->request.max_tokens;
   if (j->automatic_output)
-    j->request.max_tokens = w->options.context - 1 < LIE_CORE_MAX_OUTPUT
-                               ? w->options.context - 1
-                               : LIE_CORE_MAX_OUTPUT;
+    j->request.max_tokens = w->options.context - 1 < policy.max_output_tokens
+                                ? w->options.context - 1
+                                : policy.max_output_tokens;
   j->output_limit = j->request.max_tokens;
   if (
       !(j->output_ids =
@@ -1642,9 +2090,10 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
   j->steering.abi_version=LIE_JOB_STEERING_ABI;
   j->steering.struct_bytes=sizeof(j->steering);
   static atomic_uint_fast64_t output_serial = 1;
+  j->trace_id=(uint64_t)atomic_fetch_add(&output_serial,1);
   snprintf(j->output_identity, sizeof(j->output_identity), "lie-%s-%llu",
            w->output_namespace,
-           (unsigned long long)atomic_fetch_add(&output_serial, 1));
+           (unsigned long long)j->trace_id);
   j->info.timing_valid = true;
   j->info.max_decode_output_tokens =
       w->mtp_path && !request->stop_count && !request->generation.logprobs &&
@@ -1668,6 +2117,7 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
     w->jobs[index] = j;
     ++w->info.queued;
     *out = j;
+    trace_job_locked(w,j,LIE_TRACE_ADMITTED,LIE_OK,0,0,0,true);
   }
   pthread_mutex_unlock(&w->gate);
   if (result) {

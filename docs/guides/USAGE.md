@@ -48,6 +48,78 @@ For context above the model's native limit, select an explicit
 [YaRN profile](CONTEXT.md). The configured ceiling is 1,048,576 tokens;
 actual original-weight capacity depends on memory and GPU qualification.
 
+## Prefill and decode rates
+
+Add `--debug-timings` to the server command to print readable timing lines to
+stdout. It is off by default. Each phase reports `chunk` speed, `avg` speed,
+confirmed token count, executor call count and accumulated executor time.
+Prefill also shows reused `cached` tokens separately. Values are in tokens per
+second; `n/a` means no valid measurement, rather than a speed of zero.
+
+`chunk` uses the current interval of completed executor calls. Once it reaches
+at least one second of that phase's service time, the next completed call starts
+a new interval. `avg` is total confirmed tokens divided by total executor time
+since core creation, including all requests. It is a weighted mean. Output is
+throttled to about once per wall second, with a final update at retirement.
+Printing is diagnostic work; disable it for matched performance comparisons.
+
+Read the same measurements through the loopback management API:
+
+```sh
+curl --fail http://127.0.0.1:19880/actuator/llm
+curl --fail http://127.0.0.1:19880/actuator/metrics/llm.prefill.throughput
+curl --fail http://127.0.0.1:19880/actuator/metrics/llm.decode.throughput
+curl --fail http://127.0.0.1:19880/actuator/prometheus
+```
+
+The `.throughput` gauges expose `avg`; append `.instant` for `chunk`. API and
+stdout use the same C17 core snapshot and rate function. Cached tokens do not
+inflate prefill speed; shared decode batch time contributes once. These are
+completed host executor-call rates, excluding queue, client, output-credit and
+cache-transfer waits. They describe executed work, including output that may
+later be discarded, rather than end-to-end delivered throughput. Empty,
+invalid or zero-duration intervals have JSON `null` rates. Complete definitions
+are in the [metrics contract](../reference/METRICS.md#shared-core-throughput).
+Earlier Core-19 windows used their separately frozen binaries and are closed.
+Prometheus names are `llm_prefill_throughput` and `llm_decode_throughput` for
+the means, with `_instant` appended for the current intervals. The native
+`synapse-lie-monitor check --url http://127.0.0.1:19880` also verifies unavailable
+gauges before any generation. Run loopback commands on the server machine.
+
+For a slowdown investigation, add `--debug-pipeline`. It enables readable
+timing output plus shared-core diagnostics. Use `--diagnostics` instead for
+counters without extra stdout output. Both default off. The same ledger is
+available as `diagnostics` in `/actuator/llm` and through Prometheus.
+
+The diagnostics show prefill call sizes (1–32, 33–128, 129–512 and 513+ new
+tokens), the last call's preceding context and selected chunk, cache restore
+and checkpoint time, owner work outside executor/cache calls, and gaps between
+decode calls. Output-credit waits and per-job gaps overlap; they cannot be
+added as exclusive parts of elapsed time. These observations locate waiting
+and work boundaries; they do not identify individual GPU kernel costs. See
+the [diagnostic contract](../reference/METRICS.md#optional-pipeline-diagnostics).
+
+## Chat template
+
+Chat requests use the model's native prompt format. The current Qwen3.8 provider
+requires a recognized `tokenizer.chat_template` in the GGUF; missing or unknown
+templates refuse model readiness. Its native renderer formats messages and tools,
+with thinking enabled by default for model serving. This is not a general Jinja
+interpreter, and there is currently no arbitrary-template override.
+
+The shared C17 core normalizes message/tool history and correlates tool results
+before rendering. HTTP and direct clients use that same contract. The native
+text renderer is now an owned C17 model component (`lie/qwen_chat.h`), selected
+by default with `LIE_C17_CHAT_TEMPLATE=ON`; OFF retains the previous renderer
+as a comparison control. Strict functions keep their JSON syntax guidance.
+The tokenizer, GGUF template recognition, image-prompt renderer and model
+execution remain in the transitional provider. The new text path passes exact
+byte/refusal comparison against the pinned renderer on CPU; original-weight
+token, cache, continuation and performance gates remain pending. Existing
+recorded GPU results use their separately frozen binaries. Current thinking
+passes 11,028 pristine CPU byte/refusal cases; real-model quality and cost remain
+pending.
+
 ## Directional steering
 
 Experimental steering uses DS4-compatible layer-major `.f32` directions:
@@ -168,10 +240,55 @@ curl --fail http://127.0.0.1:8000/v1/responses \
 Clients execute function tools and submit correlated tool results in the next
 request. Tool-enabled SSE publishes provisional starts and argument fragments;
 clients execute only after successful final validation. See the
-[agent and tool guide](AGENT-CLIENTS.md). Thinking is disabled. Inline PNG/JPEG image
+[agent and tool guide](AGENT-CLIENTS.md). See thinking controls below. Inline PNG/JPEG image
 parts are available with explicit vision admission; see the
 [vision guide](../development/VISION.md#use). The
 [API reference](../reference/OPENAI-REACTIVE.md) lists supported fields and error behavior.
+
+## Thinking and output limits
+
+Model serving defaults to thinking ON, effort xhigh and preserved assistant
+history. `--thinking off` selects OFF. `--max-output-tokens 16384` sets the shared
+engine ceiling. Per-request limits may be smaller; an omitted limit uses
+remaining prepared context up to the ceiling, including reasoning and answer.
+Small limits can finish before any answer is produced.
+
+For an explicit reasoning cap, add `--reasoning-budget 4096` to the server or
+top-level `"reasoning_budget":4096` to a Chat/Responses request. The default is
+zero (disabled); explicit request zero overrides a server cap. The cap includes
+the model's closing tokens and must leave at least one token under the resolved
+total-output limit. Too-small caps and thinking-OFF combinations are refused.
+The shared core evaluates the closing tokens through inference before moving
+to the answer. This does not guarantee a complete/valid answer or prevent an
+earlier natural EOS. CPU contracts are checked; model quality/performance with
+this option still needs GPU qualification. `reasoning_effort` remains a separate
+template control, not a numeric cap.
+
+Chat accepts `reasoning_effort` (`none`, `minimal`, `low`, `medium`, `high`,
+`xhigh`) and boolean `chat_template_kwargs.enable_thinking` and
+`.preserve_thinking`. `none` selects OFF. Include returned assistant
+`reasoning_content` beside content/tool calls in subsequent history. Streaming
+publishes `delta.reasoning_content`.
+
+```sh
+curl --fail http://127.0.0.1:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"qwen3.8-flash-next","messages":[{"role":"user","content":"Explain a KV cache."}],"reasoning_effort":"xhigh","max_completion_tokens":16384,"temperature":0}'
+```
+
+Responses accepts `reasoning:{"effort":"xhigh"}`. Output begins with a reasoning
+item containing `reasoning_text`, followed by answer/function items. SSE uses
+`response.reasoning_text.delta` and `.done`. Stored GET, replay and
+`previous_response_id` retain the same thought bytes. Manually replayed reasoning
+items must immediately precede their associated assistant/function item.
+`reasoning.summary` is an accepted hint; returned content is actual model thought,
+not a separately generated summary. Encrypted reasoning items are unsupported.
+
+The Responses store defaults to 256 MiB; `--response-store-ram-mb` changes its
+memory budget. Outputs remain subject to context and resource admission.
+Native benchmark profiles retain explicit greedy/thinking OFF controls.
+Basic reasoning/EOS passes the selected original-Q2 first task. Forced reasoning
+closure remains CPU-qualified only; the other 18 Core-19 tasks are pending.
 
 ## MTP with images
 

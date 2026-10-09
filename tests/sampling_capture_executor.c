@@ -95,6 +95,12 @@ lie_status lie_sequence_set_eos_policy(lie_sequence *sequence, lie_eos_policy po
     if (sequence->position || (policy != LIE_EOS_IGNORE && policy != LIE_EOS_STOP)) return LIE_INVALID;
     sequence->stop_at_eos = policy == LIE_EOS_STOP; return LIE_OK;
 }
+lie_status lie_model_reasoning_close_tokens(lie_model *m, int32_t *p, size_t c, size_t *n, lie_error *e) {
+    (void)m; (void)p; (void)c; (void)n; (void)e; return LIE_UNSUPPORTED;
+}
+lie_status lie_sequence_force_next_token(lie_sequence *s, int32_t t, lie_error *e) {
+    (void)s; (void)t; (void)e; return LIE_UNSUPPORTED;
+}
 lie_status lie_sequence_constrain(lie_sequence *sequence, const lie_generation_constraints *c, lie_error *error) {
     (void)error;
     if (!c || !sequence->model->tools || !sequence->stop_at_eos || sequence->position ||

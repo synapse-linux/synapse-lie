@@ -1,0 +1,177 @@
+{
+  "schema": "synapse-lie.q2-recovery-analysis.v1",
+  "source_checkpoint": "a6be380c02a233477b0ea0aff9d42713bbcc86d4",
+  "scope": "Offline retained-body and parser audit; NOT-INFERENCE. No network, model, GPU, terminal command or package mutation.",
+  "runtime_changed": false,
+  "harness_changed": false,
+  "new_GPU_job": false,
+  "command": {
+    "argv": [
+      "python3",
+      "-B",
+      "evidence/q2-recovery-analysis/recovery-audit.py"
+    ],
+    "actual_exit_code": 0
+  },
+  "reproduction": {
+    "scope": "Offline retained-body and parser audit; NOT-INFERENCE. No network, model, GPU, terminal command or package mutation.",
+    "sources": {
+      "evidence/halo-reasoning-core19-q2-20261009-r1/installed-harbor-reference/llms/lite_llm.py": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+      "evidence/halo-reasoning-core19-q2-20261009-r1/installed-harbor-reference/llms/chat.py": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+      "evidence/halo-reasoning-core19-q2-20261009-r1/installed-harbor-reference/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+      "evidence/halo-q2-reasoning-effort-20261009-r1/installed-json-parser.py": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+      "evidence/halo-eos-core19-q2-first-20261009-r1/collected/q2/benchmark/jobs/lie-eos-halo-core19-q2-first-20261009-r1/break-filter-js-from-html__6Reh4pz/agent/trajectory.json": "3618beda82fd5f6014087ad607b781923f9596e505a09deae5e20ca3044db8d7",
+      "evidence/halo-eos-core19-q2-first-20261009-r1/collected/q2/benchmark/jobs/lie-eos-halo-core19-q2-first-20261009-r1/break-filter-js-from-html__6Reh4pz/trial.log": "796461f5deb67759a692b4c0e977373e66a89adadf217b48758b40878ad6807c",
+      "evidence/halo-eos-core19-q2-first-20261009-r1/collected/q2/benchmark/jobs/lie-eos-halo-core19-q2-first-20261009-r1/config.json": "bc972f2538bfd34c0d85896711f4ef2de08478cf35eaf26bfbeb8057e2a4e86a"
+    },
+    "cases": [
+      {
+        "case": "length-recovery",
+        "length_calls": 1,
+        "interleaved_thinking": false,
+        "calls_in_one_query": 2,
+        "declared_episode_limit": 1,
+        "counted_output_tokens": 17,
+        "transport_output_tokens": 34,
+        "recorded_request_durations": 1,
+        "truncated_assistants_empty_without_reasoning": true,
+        "wire_response_format": null
+      },
+      {
+        "case": "length-recovery",
+        "length_calls": 1,
+        "interleaved_thinking": true,
+        "calls_in_one_query": 2,
+        "declared_episode_limit": 1,
+        "counted_output_tokens": 17,
+        "transport_output_tokens": 34,
+        "recorded_request_durations": 1,
+        "truncated_assistants_empty_without_reasoning": true,
+        "wire_response_format": null
+      },
+      {
+        "case": "length-recovery",
+        "length_calls": 5,
+        "interleaved_thinking": false,
+        "calls_in_one_query": 6,
+        "declared_episode_limit": 1,
+        "counted_output_tokens": 17,
+        "transport_output_tokens": 102,
+        "recorded_request_durations": 1,
+        "truncated_assistants_empty_without_reasoning": true,
+        "wire_response_format": null
+      },
+      {
+        "case": "format-capability",
+        "supported": true,
+        "wire_response_format": {
+          "type": "json_object"
+        },
+        "fallback_is_prompt_only": false
+      },
+      {
+        "case": "format-capability",
+        "supported": false,
+        "wire_response_format": null,
+        "fallback_is_prompt_only": true
+      }
+    ],
+    "real_empty_answer_steps": [
+      {
+        "step_id": 3,
+        "completion_tokens": 11240,
+        "answer_bytes": 0,
+        "reasoning_bytes": 44557,
+        "parser_error": "No valid JSON found in response"
+      },
+      {
+        "step_id": 4,
+        "completion_tokens": 13382,
+        "answer_bytes": 0,
+        "reasoning_bytes": 48004,
+        "parser_error": "No valid JSON found in response"
+      },
+      {
+        "step_id": 8,
+        "completion_tokens": 4534,
+        "answer_bytes": 0,
+        "reasoning_bytes": 17159,
+        "parser_error": "No valid JSON found in response"
+      },
+      {
+        "step_id": 9,
+        "completion_tokens": 13599,
+        "answer_bytes": 0,
+        "reasoning_bytes": 51642,
+        "parser_error": "No valid JSON found in response"
+      }
+    ],
+    "empty_answer_completion_tokens": 42755,
+    "limits": [
+      "Network, exception/response classes, model metadata and usage extractor are fixtures.",
+      "Retry decorators are omitted; the exact internal recursive recovery body is exercised, not the installed Tenacity runtime.",
+      "The AST query method is called once; the outer agent loop and task commands are never executed.",
+      "ATIF normalizes valid replies, so the first mixed-content raw reply cannot be reconstructed exactly.",
+      "Schema forwarding controls prove both capability branches; the actual installed LiteLLM capability lookup remains to verify."
+    ],
+    "result": "PASS"
+  },
+  "LIE_source_sha256": {
+    "include/lie/executor.h": "6b0edef94ee9e73b49ba91113d0186b302190db877d8b95324c27e69683071ce",
+    "src/worker.c": "191ebd615bef2e2c2cc8aba03e66e13e26ad66e962bd4964ed6a4a4a82f549c4",
+    "src/core_events.c": "a3fdcc88b5d041b0774482f025d647399dad5e8c36ed49ff6ac987c685605cb3",
+    "src/models/qwen_chat.c": "b7a2ef46d7b50f6df22e1ae60fe30889d9414a47f88ed6b9e60829a7bd13dc8a",
+    "src/chat.c": "e579b27cca1557bf4e30a0203c3ba8d881bc5b3fadda6c9a2f38c15dc1153d45",
+    "adapters/gufo.cpp": "d99827c26ce80dc4f6eb82998e19fbb84f9d258f8697309594679fcad4803527",
+    "src/grammar_composition.c": "0c753809cb46935c1e1f67736e4d8d915ef9213b00acb3e8b89c09d827005bc2",
+    "src/grammar_vocabulary.c": "c06c8711ad7a1d5916a5b983b1e7d433a0a9c3e97748a870fed3308da1970e9b"
+  },
+  "observed_completion_tokens": {
+    "physical_trial_total": 77336,
+    "four_saved_reasoning_only_answers": 42755,
+    "percentage": 55.28473156098065,
+    "length_response_omitted_by_harness": 16384
+  },
+  "correction_status": "ANALYZED_AND_QUEUED_NOT_IMPLEMENTED",
+  "proposals": [
+    "Record complete responses and usage once before propagating truncation.",
+    "Bound iterative client recovery and keep per-attempt evidence.",
+    "Classify empty answer with reasoning separately from malformed JSON.",
+    "Qualify explicitly requested Terminus JSON schema and verify actual request capability forwarding.",
+    "Optional shared-core reasoning token budget with real model closing tokens and answer allowance; generation-changing, not yet implemented."
+  ],
+  "unresolved": [
+    "Cause of long reasoning in the current numerical Q2 path.",
+    "Matched physical-input cold/restore GPU control.",
+    "Independent original Q2 teacher parity.",
+    "Quality and performance effects of changing generation policy or client history."
+  ],
+  "raw_archive": {
+    "path": "docs/development/validation/q2-recovery-analysis-2026-10-09.raw.tar.gz",
+    "bytes": 4287,
+    "sha256": "35d3e29af44dca1f22b1ef6821fbd3f3ba1a7ac390d4ea44447094ef1a2f358e",
+    "members": [
+      {
+        "path": "recovery-audit.py",
+        "bytes": 8600,
+        "sha256": "cf723efb6cd861792316341fc4aa93e382c7ce21aee7516b550ec2ea92345b2e"
+      },
+      {
+        "path": "recovery-result.json",
+        "bytes": 4378,
+        "sha256": "05c407508b67663118abc3f8b25d79f89ad9a543550b803d0073abd27fce572d"
+      },
+      {
+        "path": "recovery.log",
+        "bytes": 110,
+        "sha256": "785fb23c0446440d762fc7ccc9ba0cfe6b2f1b3c4d6821b8ad2813b108a03f88"
+      },
+      {
+        "path": "recovery.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    ],
+    "scope": "Contains only this offline probe, its result and actual exit. Retained inputs are referenced by source hash; real trial inputs are preserved in the existing completion archive."
+  }
+}

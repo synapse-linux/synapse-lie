@@ -1,0 +1,317 @@
+/* SPDX-License-Identifier: MIT */
+/* Qwen text rendering port from independently pinned official Gufo
+ * f783fedb9bea2ec7de941f6da4e02f4a4596b29e, src/models/qwen/chat_template.cpp.
+ * Retained notices: third_party/gufo-NOTICE and third_party/gufo-LICENSE.
+ * LIE owns bounded formatting, correlation and strict-tool guidance in C17. */
+#include "lie/qwen_chat.h"
+#include "lie/chat_history.h"
+#include "lie/json_value.h"
+#include <limits.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <string.h>
+
+static const char guide[]=
+    "For constrained function calls, use the JSON form "
+    "<tool_call>{\"name\":\"function_name\",\"arguments\":{...}}</tool_call>. "
+    "This replaces the XML function and parameter blocks described above. "
+    "Arguments must satisfy the selected function's schema.";
+static const char low_reasoning_instruction[] =
+    "Reasoning effort is set to low. Keep your thinking brief and focused, "
+    "moving directly to the conclusion without unnecessary elaboration.";
+static const char longest_reasoning_instruction[]=
+    "Reasoning effort is set to xhigh. Please think carefully through the "
+    "task, validate key assumptions, consider plausible alternatives, and "
+    "prioritize correctness, consistency, and clarity in the final answer.";
+static const char tool_suffix[]=
+    "\n</tools>\n\nIf you choose to call a function ONLY reply in the "
+    "following format with NO suffix:\n\n<tool_call>\n"
+    "<function=example_function_name>\n<parameter=example_parameter_1>\n"
+    "value_1\n</parameter>\n<parameter=example_parameter_2>\n"
+    "This is the value for the second parameter\nthat can span\nmultiple "
+    "lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\n"
+    "Reminder:\n- Function calls MUST follow the specified format: an inner "
+    "<function=...></function> block must be nested within "
+    "<tool_call></tool_call> XML tags\n- Required parameters MUST be "
+    "specified\n- You may provide optional reasoning for your function call "
+    "in natural language BEFORE the function call, but NOT after\n- If "
+    "there is no function call available, answer the question like normal "
+    "with your current knowledge and do not tell the user about function "
+    "calls\n</IMPORTANT>";
+/* Current ICU/Python whitespace semantics, including ASCII information
+ * separators. Compare exact UTF-8 encodings; malformed bytes remain unchanged. */
+static const char *const wide_space[]={
+    "\xc2\x85","\xc2\xa0","\xe1\x9a\x80",
+    "\xe2\x80\x80","\xe2\x80\x81","\xe2\x80\x82",
+    "\xe2\x80\x83","\xe2\x80\x84","\xe2\x80\x85",
+    "\xe2\x80\x86","\xe2\x80\x87","\xe2\x80\x88",
+    "\xe2\x80\x89","\xe2\x80\x8a","\xe2\x80\xa8",
+    "\xe2\x80\xa9","\xe2\x80\xaf","\xe2\x81\x9f","\xe3\x80\x80"
+};
+typedef struct {const char *p;size_t n;} span;
+typedef struct {char *p;size_t n,limit;bool valid;} sink;
+static bool ascii_space(unsigned char c){return (c>=9&&c<=13)||(c>=0x1c&&c<=0x20);}
+static span strip(span s){
+    for(;;){
+        size_t n=0;
+        if(s.n&&ascii_space((unsigned char)*s.p))n=1;
+        else for(size_t i=0;i<sizeof(wide_space)/sizeof(*wide_space);++i){
+            size_t k=strlen(wide_space[i]);
+            if(k<=s.n&&!memcmp(s.p,wide_space[i],k)){n=k;break;}
+        }
+        if(!n)break;
+        s.p+=n;s.n-=n;
+    }
+    for(;;){
+        size_t n=0;
+        if(s.n&&ascii_space((unsigned char)s.p[s.n-1]))n=1;
+        else for(size_t i=0;i<sizeof(wide_space)/sizeof(*wide_space);++i){
+            size_t k=strlen(wide_space[i]);
+            if(k<=s.n&&!memcmp(s.p+s.n-k,wide_space[i],k)){n=k;break;}
+        }
+        if(!n)break;
+        s.n-=n;
+    }
+    return s;
+}
+static void put(sink *s,const char *p,size_t n){
+    if(!s->valid)return;
+    if(n>s->limit-s->n){s->valid=false;return;}
+    if(s->p&&n)memcpy(s->p+s->n,p,n);
+    s->n+=n;
+}
+static void text(sink *s,const char *p){put(s,p,strlen(p));}
+static void spacing(sink *s,const char *p){
+    bool quoted=false,escaped=false;
+    for(;*p;++p){put(s,p,1);
+        if(quoted){if(escaped)escaped=false;else if(*p=='\\')escaped=true;else if(*p=='"')quoted=false;}
+        else if(*p=='"')quoted=true;
+        else if(*p==':'||*p==',')text(s," ");
+    }
+}
+static void json_string(sink *s,const char *p){
+    text(s,"\"");
+    for(;*p;++p){const char *replacement=NULL;
+        switch(*p){case '"':replacement="\\\"";break;case '\\':replacement="\\\\";break;
+        case '\b':replacement="\\b";break;case '\f':replacement="\\f";break;
+        case '\n':replacement="\\n";break;case '\r':replacement="\\r";break;
+        case '\t':replacement="\\t";break;default:break;}
+        if(replacement)text(s,replacement);else put(s,p,1);
+    }
+    text(s,"\"");
+}
+static bool string_bound(const char *p,size_t *total){
+    const size_t bound=4u*LIE_CHAT_BODY_BYTES;
+    if(!p)return false;
+    size_t n=strnlen(p,bound+1);
+    if(n>bound-*total)return false;
+    *total+=n;return true;
+}
+static lie_status refuse(lie_error *e,lie_status rc,const char *message){
+    if(e)snprintf(e->message,sizeof(e->message),"%s",message);
+    return rc;
+}
+static lie_status validate(const lie_chat_template *in,size_t order[LIE_CHAT_MAX_MESSAGES],
+                            bool *guided,size_t *estimate,lie_error *e){
+  if (!in || !in->messages || !in->count || in->count > LIE_CHAT_MAX_MESSAGES ||
+      in->tool_count > LIE_CHAT_MAX_TOOLS || (in->tool_count && !in->tools) ||
+      in->reasoning.mode > LIE_THINKING_ON ||
+      in->reasoning.effort > LIE_REASONING_XHIGH ||
+      in->reasoning.discard_history > 1 || in->require_tool_call > 1 ||
+      (in->require_tool_call && !in->tool_count))
+    return refuse(e, LIE_INVALID, "invalid/bounded chat template");
+  size_t total = 0;
+  *estimate = 64 + 64 + sizeof(longest_reasoning_instruction) - 1;
+  *guided = false;
+  for (size_t i = 0; i < in->count; ++i) {
+    const lie_chat_message *m = &in->messages[i];
+    if (!m->content || m->bytes > 4u * LIE_CHAT_BODY_BYTES - total ||
+        m->role < LIE_CHAT_SYSTEM || m->role > LIE_CHAT_TOOL)
+      return refuse(e, LIE_INVALID, "invalid/bounded chat message");
+    total += m->bytes;
+    *estimate += m->bytes + 32;
+    if (in->details) {
+      const lie_chat_details *d = &in->details[i];
+      if (d->call_count > LIE_CHAT_MAX_CALLS ||
+          (d->call_count && (!d->calls || m->role != LIE_CHAT_ASSISTANT)) ||
+          (d->reasoning_content &&
+           (m->role != LIE_CHAT_ASSISTANT ||
+            !string_bound(d->reasoning_content, &total))) ||
+          (d->name && !string_bound(d->name, &total)) ||
+          (d->tool_call_id && !string_bound(d->tool_call_id, &total)))
+        return refuse(e, LIE_INVALID, "invalid/bounded chat details");
+      if (d->reasoning_content)
+        *estimate += strlen(d->reasoning_content);
+      for (size_t k = 0; k < d->call_count; ++k) {
+        const lie_tool_call *c = &d->calls[k];
+        if (!string_bound(c->id, &total) || !string_bound(c->name, &total) ||
+            c->argument_count > LIE_CHAT_MAX_ARGUMENTS ||
+            (c->argument_count && !c->arguments))
+          return refuse(e, LIE_INVALID, "invalid/bounded tool call");
+        *estimate += strlen(c->name) + 64;
+        for (size_t a = 0; a < c->argument_count; ++a) {
+          const lie_tool_argument *arg = &c->arguments[a];
+          if (!string_bound(arg->name, &total) ||
+              !string_bound(arg->value, &total) || arg->is_string > 1)
+            return refuse(e, LIE_INVALID, "invalid/bounded tool argument");
+          *estimate += strlen(arg->name) + strlen(arg->value) + 40;
+        }
+      }
+    }
+    if (m->role == LIE_CHAT_TOOL &&
+        (!in->details || !in->details[i].tool_call_id ||
+         !*in->details[i].tool_call_id))
+      return refuse(e, LIE_INVALID, "invalid tool-result correlation");
+  }
+    if(!lie_chat_tool_result_order(in,order,LIE_CHAT_MAX_MESSAGES))
+        return refuse(e,LIE_INVALID,"invalid tool-result correlation");
+    for(size_t i=0;i<in->tool_count;++i){const lie_chat_tool *t=&in->tools[i];
+        if(!string_bound(t->name,&total)||!string_bound(t->description,&total)||
+           !string_bound(t->parameters_json,&total)||!string_bound(t->definition_json,&total))
+            return refuse(e,LIE_INVALID,"invalid/bounded tool definition");
+        *estimate+=strlen(t->name)+strlen(t->description)+strlen(t->parameters_json)+2*strlen(t->definition_json)+96;
+        if(*t->definition_json){
+            lie_json_value *v=NULL;
+            lie_json_value_status rc=lie_json_value_parse(t->definition_json,strlen(t->definition_json),NULL,NULL,&v,NULL,NULL);
+            if(rc!=LIE_JSON_VALUE_OK)return refuse(e,rc==LIE_JSON_VALUE_RESOURCE?LIE_RESOURCE_LIMIT:LIE_INVALID,"invalid constrained tool definition");
+            const lie_json_value *function=lie_json_value_find(v,"function",8);
+            const lie_json_value *strict=lie_json_value_find(function,"strict",6);
+            bool invalid=strict&&lie_json_value_type(strict)!=LIE_JSON_VALUE_NULL&&lie_json_value_type(strict)!=LIE_JSON_VALUE_BOOL;
+            if(strict&&lie_json_value_type(strict)==LIE_JSON_VALUE_BOOL)*guided|=lie_json_value_boolean(strict,false);
+            lie_json_value_release(v);
+            if(invalid)return refuse(e,LIE_INVALID,"invalid constrained tool definition");
+        }
+    }
+    if(*guided)*estimate+=sizeof(guide)-1+(in->messages[0].role==LIE_CHAT_SYSTEM?2:32);
+    return LIE_OK;
+}
+static void tools(sink *s,const lie_chat_template *in){
+    if(!in->tool_count)return;
+    text(s,"# Tools\n\nYou have access to the following functions:\n\n<tools>");
+    for(size_t i=0;i<in->tool_count;++i){const lie_chat_tool *t=&in->tools[i];
+        text(s,"\n");
+        if(*t->definition_json){spacing(s,t->definition_json);continue;}
+        text(s,"{\"type\": \"function\", \"function\": {\"name\": ");json_string(s,t->name);
+        text(s,", \"description\": ");json_string(s,t->description);
+        text(s,", \"parameters\": ");spacing(s,*t->parameters_json?t->parameters_json:"{}");text(s,"}}");
+    }
+    text(s,tool_suffix);
+    if(in->require_tool_call)text(s,"\n\nYou must call at least one available function. Do not answer the user directly.");
+}
+static void calls(sink *s,const lie_chat_details *d){
+    if(!d)return;
+    for(size_t i=0;i<d->call_count;++i){const lie_tool_call *c=&d->calls[i];
+        if(i)text(s,"\n");
+        text(s,"<tool_call>\n<function=");text(s,c->name);text(s,">\n");
+        for(size_t k=0;k<c->argument_count;++k){const lie_tool_argument *a=&c->arguments[k];
+            text(s,"<parameter=");text(s,a->name);text(s,">\n");text(s,a->value);text(s,"\n</parameter>\n");}
+        text(s,"</function>\n</tool_call>");
+    }
+}
+static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool guided){
+    size_t first=0,last_user=in->count;
+    while(first<in->count&&in->messages[order[first]].role==LIE_CHAT_SYSTEM)++first;
+    for(size_t i=in->count;i>0;--i)if(in->messages[order[i-1]].role==LIE_CHAT_USER){
+        const lie_chat_message *m=&in->messages[order[i-1]];span c=strip((span){m->content,m->bytes});
+        if(c.n>=sizeof("<tool_response>")-1+sizeof("</tool_response>")-1&&
+           !memcmp(c.p,"<tool_response>",15)&&!memcmp(c.p+c.n-16,"</tool_response>",16))continue;
+        last_user=i-1;break;
+    }
+    if(last_user==in->count)return false;
+    bool thinking = in->reasoning.mode == LIE_THINKING_ON;
+    const char *instruction =
+        !thinking || in->reasoning.effort == LIE_REASONING_MEDIUM ? ""
+        : in->reasoning.effort == LIE_REASONING_LOW ||
+                in->reasoning.effort == LIE_REASONING_MINIMAL
+            ? low_reasoning_instruction
+            : longest_reasoning_instruction;
+    bool system = in->tool_count || guided || *instruction;
+    for(size_t i=0;i<first;++i){const lie_chat_message *m=&in->messages[order[i]];
+        system|=strip((span){m->content,m->bytes}).n!=0;}
+    if (system) {
+      text(s, "<|im_start|>system\n");
+      text(s, instruction);
+      if (*instruction && in->tool_count)
+        text(s, "\n\n");
+      tools(s, in);
+      bool content = false;
+      if (guided && first == 0) {
+        if (in->tool_count || *instruction)
+          text(s, "\n\n");
+        text(s, guide);
+        content = true;
+      }
+      for (size_t i = 0; i < first; ++i) {
+        const lie_chat_message *m = &in->messages[order[i]];
+        span c = strip((span){m->content, m->bytes});
+        if (!c.n && !(guided && i == 0))
+          continue;
+        if (content)
+          text(s, "\n");
+        else if (in->tool_count || *instruction)
+          text(s, "\n\n");
+        if (guided && i == 0) {
+          /* Appending guidance keeps the first system's trailing space
+           * inside the prompt; only its original leading space strips. */
+          span head = strip((span){m->content, m->bytes});
+          if (head.n)
+            put(s, head.p, m->bytes - (size_t)(head.p - m->content));
+          if (head.n)
+            text(s, "\n\n");
+          text(s, guide);
+        } else
+          put(s, c.p, c.n);
+        content = true;
+      }
+      text(s, "<|im_end|>\n");
+    }
+    for(size_t i=first;i<in->count;++i){const lie_chat_message *m=&in->messages[order[i]];
+        span c=strip((span){m->content,m->bytes});
+        if(m->role==LIE_CHAT_SYSTEM)return false;
+        if(m->role==LIE_CHAT_TOOL){text(s,"<|im_start|>user\n");
+            do {m=&in->messages[order[i]];c=strip((span){m->content,m->bytes});
+                text(s,"<tool_response>\n");put(s,c.p,c.n);text(s,"\n</tool_response>");++i;
+                if(i<in->count&&in->messages[order[i]].role==LIE_CHAT_TOOL)text(s,"\n");
+            }while(i<in->count&&in->messages[order[i]].role==LIE_CHAT_TOOL);
+            --i;text(s,"<|im_end|>\n");continue;
+        }
+        text(s, m->role == LIE_CHAT_USER ? "<|im_start|>user\n"
+                                         : "<|im_start|>assistant\n");
+        const lie_chat_details *d=in->details?&in->details[order[i]]:NULL;
+        if (m->role == LIE_CHAT_ASSISTANT &&
+            (!in->reasoning.discard_history || i > last_user)) {
+          text(s, "<think>\n");
+          if (d && d->reasoning_content) {
+            span thought = strip(
+                (span){d->reasoning_content, strlen(d->reasoning_content)});
+            put(s, thought.p, thought.n);
+          }
+          text(s, "\n</think>\n\n");
+        }
+        put(s, c.p, c.n);
+        if(m->role==LIE_CHAT_ASSISTANT&&d&&d->call_count){if(c.n)text(s,"\n\n");calls(s,d);}
+        text(s,"<|im_end|>\n");
+    }
+    text(s, thinking ? "<|im_start|>assistant\n<think>\n"
+                     : "<|im_start|>assistant\n<think>\n\n</think>\n\n");
+    return s->valid;
+}
+void lie_qwen_chat_options_init(lie_qwen_chat_options *o){
+    if(o)*o=(lie_qwen_chat_options){LIE_QWEN_CHAT_ABI,sizeof(*o),4096};
+}
+lie_status lie_qwen_chat_render(const lie_chat_template *in,const lie_qwen_chat_options *o,
+    char *output,size_t capacity,size_t *required,lie_error *e){
+    if(!o||o->abi_version!=LIE_QWEN_CHAT_ABI||o->struct_bytes!=sizeof(*o)||!o->context_tokens||
+       o->context_tokens>LIE_CONTEXT_LIMIT||!required||(!output&&capacity))
+        return refuse(e,LIE_INVALID,"invalid Qwen rendering configuration/output");
+    size_t order[LIE_CHAT_MAX_MESSAGES],estimate=0;bool guided=false;
+    lie_status rc=validate(in,order,&guided,&estimate,e);if(rc!=LIE_OK)return rc;
+    size_t bound=(size_t)o->context_tokens*128u;if(bound<1024u*1024u)bound=1024u*1024u;
+    if(estimate>bound||estimate>INT32_MAX)return refuse(e,LIE_INVALID,"rendered prompt estimated length exceeds maximum bound");
+    sink measure={NULL,0,bound,true};
+    if(!render(&measure,in,order,guided))return refuse(e,LIE_INVALID,"invalid Qwen message order or rendered prompt bound");
+    if(measure.n>=capacity){*required=measure.n;return refuse(e,LIE_BUFFER_SMALL,"chat rendering buffer too small");}
+    sink write={output,0,measure.n,true};
+    if(!render(&write,in,order,guided)||write.n!=measure.n)return refuse(e,LIE_INVALID,"chat inputs changed during rendering");
+    output[write.n]=0;*required=write.n;if(e)e->message[0]=0;return LIE_OK;
+}

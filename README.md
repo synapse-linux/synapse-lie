@@ -4,8 +4,12 @@
 Synapse LIE is a local GPU inference engine with an OpenAI-compatible HTTP API
 and a command-line benchmark tool. Its shared C17 core manages reactive
 scheduling, concurrent requests, cancellation, metrics and prompt caching.
+The core now reconsiders ready decode between prefill chunks; the
+[scheduler contract](docs/reference/ABI.md#scheduling-and-trace-abi-1) also exposes
+the previous sweep policy and bounded diagnostic traces to direct clients.
 The current numerical backend is an embedded Gufo adapter using C++ and HIP,
-with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md).
+with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md)
+and a [native C17 Qwen text renderer](docs/guides/USAGE.md#chat-template).
 Gufo still owns model execution and controller state. The current
 [backend roadmap](docs/BACKEND.md#current-roadmap--2026-10-08-utc) covers the
 sampler integration and qualification; full executor ownership is the
@@ -16,6 +20,9 @@ architectural destination.
 Original Q2/IQ2 weights also pass the current Strix Halo
 [functional checks](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#current-q2-and-native-walk-qualification--october-8),
 including incremental prefill, state restoration and two-user batch output parity.
+The complete retained Q2 optimizations are now enabled by default; their
+[integration and measured comparison](docs/Q2-MAIN-HANDOFF.md) distinguish the
+new runtime from the earlier format-only qualification.
 The HTTP server supports native contexts up to 262,144 tokens and up to eight
 active sequences.
 Explicit [YaRN profiles](docs/guides/CONTEXT.md) extend the configured limit to
@@ -55,8 +62,21 @@ Each run also passes five baseline controls. Wider quality and performance
 qualification remain pending.
 
 The unchanged [Terminal Bench Core-19 smoke](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md#terminal-bench-core-19)
-passes 1/1 task on Strix Point. The full 19-task evaluation is deferred until
-the functional modifications are finished.
+passes 1/1 task on Strix Point. The stopped UD-Q4 run has seven passes and two
+agent timeouts among nine completed tasks; the Q2 first-task diagnostic finishes
+but fails its verifier. See the [failure analysis](docs/development/CORE19-FAILURES.md).
+This branch adds thinking/history, Chat/Responses reasoning and configurable
+output, default 16,384 tokens. CPU/sanitizers and the original-Q2 HTTP reasoning,
+tools and metrics controls pass. Full Q2 Core-19 is paused after repeated
+reasoning/truncation on its first task; no task score was produced. See the
+[failure analysis](docs/development/CORE19-FAILURES.md). Bounded replay with lower
+reasoning effort reaches an answer, but the original harness rejects its JSON.
+The shared-core fix for thought-only EOS passes CPU/sanitizers and the selected
+original-Q2 HTTP controls. Its unchanged first-task rerun now
+[passes the verifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#q2-core-19-first-task--october-9):
+reward 1, no exception. The other 18 tasks remain untested on this runtime.
+An optional shared-core [reasoning budget](docs/guides/USAGE.md#thinking-and-output-limits)
+now bounds the thought phase; its original-weight quality test is pending.
 
 [Build](docs/guides/BUILD.md) · [Usage](docs/guides/USAGE.md) ·
 [Benchmarks and graphs](docs/benchmarks/README.md) · [Changelog](CHANGELOG.md)
@@ -165,6 +185,12 @@ curl http://127.0.0.1:8000/v1/chat/completions \
 
 Use the [usage guide](docs/guides/USAGE.md) for streaming, Responses, Pi,
 concurrency, RAM/SSD cache settings and troubleshooting.
+
+Add [`--debug-timings`](docs/guides/USAGE.md#prefill-and-decode-rates) to print
+readable prefill/decode speeds and weighted lifetime means on stdout. The
+management API exposes those same shared-core measurements.
+Use `--debug-pipeline` for prefill call sizes, cache work and waits, or
+`--diagnostics` for API counters without additional stdout logging.
 
 `--prefill-chunk N` selects up to 32,768 prompt tokens per call. Reserve a larger
 `--prefill-capacity N` at startup to change the chunk live through the shared

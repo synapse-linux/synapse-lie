@@ -61,7 +61,13 @@ static lie_job *submit_policy(lie_core *c, const char *input, bool tools,
       "\"required\":[\"path\"],\"additionalProperties\":false}",
       "{}"};
   r.chat =
-      (lie_chat_template){&m, NULL, 1, tools ? &t : NULL, tools ? 1 : 0, 0};
+      (lie_chat_template){&m,
+                          NULL,
+                          1,
+                          tools ? &t : NULL,
+                          tools ? 1 : 0,
+                          0,
+                          {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
   r.tool_choice = choice;
   r.parallel_tool_calls = parallel;
   r.max_tokens = budget;

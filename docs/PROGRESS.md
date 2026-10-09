@@ -1,6 +1,350 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Complete retained Q2 provider — October 9, 2026
+
+The complete retained Q2 numerical source is now composed with the current
+core, replacing the previous format-only selection by default. The explicit
+OFF build remains available. Source hashes cover all 21 numeric files and
+the current features; GPU-masked provider and server/bench builds pass locally.
+The matched `.157` corpus walks through 8K improve from 481–497 to
+1,503–1,590 PP token/s and from 21.77–21.85 to 27.42–27.65 TG token/s.
+Both use identical physical inputs/profile, one walk and zero warmup. This
+isolates the slowdown outside HTTP/Harbor and recovers the retained numerical
+path. Output IDs/logits differ between implementations; task quality, optimized
+C1/C2 parity and other-model regressions remain open. Both windows pass review
+and strong closure, with five original FDs released and four notices delivered.
+See the [complete table and reproduction command](benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#q2-optimized-corpus-walk-through-8k--october-9).
+
+Pipeline diagnostics now publish on normal ticks and completion, including
+standalone Prometheus; the new regression fails on the prior server and passes
+after correction in normal and ASan/UBSan builds. SSD identities include the
+numerical recipe so an optimized executor cannot restore format-only state.
+
+## Pipeline diagnostics and recovery transport checks — October 9, 2026
+
+The shared core gains optional pipeline observations, exposed through the same
+server/API/Prometheus ledger and the direct core benchmark. Prefill call-size
+buckets separate small tails from large calls; cache work, owner work, poll
+waits and overlapping per-job decode gaps remain distinct. The new CLI controls
+are `--diagnostics` and human-readable `--debug-pipeline`, both default off.
+The AUTO response journal now reserves the admitted job's output bound atomically.
+Native monitor counter types and the core benchmark's nested multi-megabyte
+stack allocations are corrected. Seven focused controls pass in normal and
+unsuppressed ASan/UBSan/LSan builds; GPU-masked local linking passes. These are
+CPU checks, not original-weight performance evidence. The
+[receipt](development/validation/pipeline-recovery-host-2026-10-09.json)
+preserves initial failures, final exits and source hashes.
+
+Six real Harbor 0.20.0/LiteLLM 1.103.2 loopback controls pass in a private package
+copy on `.157`, with GPU visibility masked and no installed-package changes.
+The wire contains the explicit Terminus schema and reasoning budget; truncated
+usage, thought-only recovery, attempt limits and deadline cancellation pass.
+Requested schema forwarding now disables silent SDK parameter dropping.
+The twelve synthetic method checks also pass. Full original-model recovery
+and task quality remain pending.
+
+The 18-task continuation was admitted at 13:42:24 UTC and deliberately
+interrupted to prioritize the fixes. Probe and doctor passed; `fix-ocaml-gc`
+was cancelled before a graded receipt. Session/window exits 1 are retained.
+Collection verifies 170 files, independent review passes and strong closure
+finishes at 13:46:18 UTC; all five original descriptors are released and four
+notices delivered. No new score: the corrected runtime remains 1 selected
+task passed, 18 pending. The
+[closure receipt](development/validation/core19-remaining-interruption-2026-10-09.json)
+is retained separately.
+
+The historical original-Q2 2K reference is **1,570–1,578 PP / 27.4–27.6 TG**,
+and its corpus walk reaches **1,598.5 PP / 27.88 TG**. The later 628–660 PP /
+21–22 TG functional checks do not replace that performance target. Different
+provider lineages, workloads and clocks require matched diagnosis.
+
+## Reasoning recovery implementation and timing reconciliation — October 9, 2026
+
+The shared C17 core now supports an explicit reasoning budget, default zero,
+with provider-declared closing tokens processed by normal inference. The
+reactive owner, cancellation, accepted-token ledger, grammar and KV/history
+contracts remain shared by direct and HTTP clients. Chat/Responses and the
+server CLI expose the option; API/Prometheus/readable debug classify thought-only
+stops, length phase and forced tokens. Executor/request/policy ABIs are 5/10/2.
+
+Seven focused host and unsuppressed sanitizer tests pass; the
+[host receipt](development/validation/reasoning-recovery-host-2026-10-09.json)
+retains actual commands, failures and source hashes. Local GPU-masked compilation links
+server/bench/probe consumers. None of this is original-weight forced-closure
+qualification. The optional hash-bound Harbor patch passes twelve synthetic
+method controls and remains uninstalled; LIE gains no Python dependency.
+
+The [timing reconciliation](development/validation/q2-first-task-timing-2026-10-09.json)
+assigns 45m22s of the 66m20s first task to empty/truncated response decode,
+21s to prefill and 4m18s to agent work outside executor calls. Requested terminal
+waits total 175.6s. Q2's 21.73 t/s lies within the October 8 direct-Q2 observations
+of 21.46–21.94 t/s. The higher historical Q2 reference is retained above and
+in the failure analysis; this functional range does not explain that gap.
+
+The owner now requests the remaining Core-19 tasks in order, stopping at the
+first failure. A new `.157` admission is being prepared; no new GPU job is
+authorized by the earlier closed window. The first passing task stays recorded.
+
+## Post-run recovery analysis — October 9, 2026
+
+The [source and offline audit](development/CORE19-FAILURES.md#recovery-analysis-and-proposed-corrections--october-9)
+maps all four JSON errors to empty answers with retained reasoning, totaling
+42,755 completion tokens. Five CPU transport controls confirm lost truncated
+usage/history, recovery recursion beyond one episode and both schema-capability
+branches. No terminal commands or model inference execute.
+
+Corrections are specified for attempt accounting, bounded recovery and typed
+empty-answer diagnostics. LIE's requested JSON/schema constraints already exist;
+the unchanged benchmark does not request them. A separate reasoning token budget
+is absent and proposed for the shared core, with model-specific closing tokens
+and explicit quality gates. These are plans, not runtime changes or new scores.
+Queued AUD-04 covers recursive recovery; AUD-05 records the unused Harbor
+Responses route's omission of reasoning items. No GPU window is opened.
+
+## Corrected Q2 first task passes and closes — October 9, 2026
+
+`break-filter-js-from-html` passes the original verifier at 11:47:29 UTC:
+reward 1, no exception, one attempt. Source `1ce36d29`/server `02912d5d`,
+original Q2 weights and the admitted inference/task/harness/grader profile are
+unchanged. The [completion receipt](development/validation/reasoning-eos-q2-first-complete-2026-10-09.json)
+retains the task result, 174 checked collected files and complete closure.
+The trial lasts 66 min 20 s, including 63 min 58 s of agent execution. Its
+16 recorded agent responses contain 12 command batches and 17 commands.
+This is 1/1 selected task, not a 19-task score or a matched performance result.
+
+Final accounting also reproduces queued issue AUD-02 with real evidence:
+Harbor reports 60,952 completion tokens, while the canonical server counters
+minus the HTTP probe give 77,336. The omitted 16,384 tokens exactly match the
+single length-exhausted response; the missing input/cache counts are 2,159/919.
+Original harness totals remain intact. CPU/GPU/NVMe peaks are 84/69/55.85 C.
+
+Independent review passes before the five original FDs release at 11:47:45 UTC.
+Two process scans, absent owned groups/containers, empty KFD, free ports and
+unchanged model stats establish strong closure at 11:47:50 UTC; four final
+notices are delivered. Root has no remaining job, lease, waiter or reservation
+on `.157`. No subsequent workload is admitted. Cold-versus-restore causality,
+the remaining Core-19 tasks and the queued collateral fixes stay open.
+
+### Earlier admission and live snapshots
+
+The EOS correction at `1ce36d29` builds locally with one compiler and GPU
+visibility masked. All three build/link commands exit 0; CPU peaks at 88 C.
+The [host build receipt](development/validation/reasoning-eos-host-build-2026-10-09.json)
+binds the provider inputs and the `02912d5d` server. The earlier preparation is
+interrupted when the owner selects LIE-first validation; no standalone Gufo
+build is performed.
+
+After GLM r2 closes and four specific declarations are received, the new
+`halo-eos-core19-q2-first-20261009-r1` window is admitted on `.157` at
+10:40:33 UTC. The corrected runtime passes twelve HTTP controls/seven generations:
+thinking ON/OFF, supplied history, strict tools, Responses JSON/SSE/storage and
+API/core/Prometheus accounting. Totals remain 282 output/234 reasoning tokens.
+Doctor exits 0; the original first-task runner starts at 10:41:03 UTC. The
+[start receipt](development/validation/reasoning-eos-q2-first-start-2026-10-09.json)
+preserves the exact admission and raw HTTP controls.
+Only `break-filter-js-from-html` runs, one attempt/C1, with unchanged tasks,
+harness, grader and the prior inference profile. This is not a full-suite score.
+
+At this start snapshot no verifier result exists. The exact-window watcher
+handles collection/review/closure while the remote supervisor retains the five
+original descriptors; a separate read-only notifier reports the first-task
+verifier result. No automatic
+retry or future GPU grant is admitted. The [handling audit](development/CORE19-FAILURES.md#model-handling-audit)
+records the confirmed client history/truncation behavior and the still-unqualified
+cold-versus-restored path. Neither is evidence that Q2 quantization causes failure.
+The [offline cache audit](development/validation/q2-cache-control-audit-2026-10-09.json)
+confirms medium/low are cold misses with different rendered prompts, not matched
+xhigh controls. A subsequent [physical-input audit](development/validation/q2-physical-cache-audit-2026-10-09.json)
+confirms with CPU fixtures that byte-prefix reuse can change token IDs despite
+identical request text. Normal and unsuppressed sanitizer checks pass. The local
+comparison plan now has five arms, including text-prefix reuse off with RAM
+still enabled; full physical witnesses remain a prerequisite. No runtime policy,
+active GPU profile or admission changes.
+
+At 11:07:24 UTC the corrected first-task run still has only one saved agent
+step and no verifier result. The client has logged output exhaustion and a
+reply without valid JSON; core output-validation errors remain zero. This live
+snapshot does not establish task recovery or a final task failure.
+
+The 11:24:17 UTC snapshot records five agent responses, including three command
+batches and two thought-only replies; commands resume after the earlier stall.
+No verifier result exists at that snapshot. A further
+[audit](development/validation/q2-secondary-audit-2026-10-09.json) reproduces a
+shared retained-record budget mismatch at raised automatic output limits and
+the external harness's omission of usage on length-exhausted calls. Both are
+queued with the contradictory output-limit documentation in the
+[collateral fix list](BACKEND.md#collateral-fixes-queued--october-9-2026), as requested;
+no runtime or harness correction is deployed. Four sampler contracts pass in
+normal and unsuppressed sanitizer builds. Original-Q2 restore causality remains
+unqualified.
+
+## Thought-only EOS correction and Q2 diagnosis — October 9, 2026
+
+The shared C17 event layer no longer turns natural EOS inside plain reasoning
+into a client error. It preserves the thought, physical usage and an empty
+answer. Required/named tools and structured output still validate. Six focused
+CPU fixtures pass normally and with unsuppressed ASan/UBSan/leak detection,
+covering core/history and Chat/Responses JSON/SSE in AR/MTP. The
+[source-bound receipt](development/validation/reasoning-eos-host-2026-10-09.json)
+retains the initial incorrect HTTP test expectations and their exit codes.
+There is no ABI change or GPU deployment of this correction.
+
+Two separately admitted Q2 replay windows use the unchanged `581c6d8b` runtime.
+The [first diagnostic](development/validation/q2-reasoning-diagnosis-2026-10-09.json)
+matches the saved first-turn observables and a 512-token prefix-restore control.
+Both greedy and the pinned model sampling preset consume 8,192 tokens entirely
+in reasoning at xhigh. The [effort control](development/validation/q2-reasoning-effort-2026-10-09.json)
+also exhausts that budget at medium. Low returns an answer after 5,393 output
+tokens, including 5,033 reasoning tokens, but its JSON is malformed: the exact
+installed Harbor parser returns `No valid JSON found in response` and no commands.
+This is not a recovered task or benchmark pass. No generated commands execute.
+
+Raw SSE reassembly and API/core usage agree on all seven diagnostic requests.
+The original four semantic errors remain causally unresolved because their raw
+responses were not retained. Full Core-19 stays paused with zero graded tasks
+in the reasoning-enabled run. Both diagnostic windows finish collection,
+independent review, whole-group closure, five-FD release and four final notices;
+the latest strong closure is at 09:53:37 UTC. There is no active root GPU job or
+future grant at that closure. The corrected-runtime first-task window is
+recorded above; see the [failure analysis](development/CORE19-FAILURES.md).
+
+## Shared reasoning and output policy — October 9, 2026
+
+`feature/core-reasoning` integrates the reactive C17 scheduling/throughput
+checkpoint and adds thinking/history to the engine. Chat/Responses expose
+reasoning separately in JSON/SSE, retained replay and continuation. Only answer
+bytes enter stop/tool/schema validation. Reasoning usage/metrics and logprobs
+share accepted-token accounting in AR/MTP. Policy defaults to thinking ON,
+history preserved and output16,384; setters affect later admissions only.
+
+The renderer passes 11,028 pristine byte/refusal cases. Fourteen focused fixtures
+pass normally and with explicit unsuppressed ASan/UBSan/leak detection; additional
+cancellation, captured-policy, choices/tool and logprob checks pass normally and
+with unsuppressed sanitizers. The
+[CPU receipt](development/validation/core-reasoning-host-2026-10-09.json) binds
+source, actual exits and portable raw evidence. These are NOT-INFERENCE.
+
+The current HIP build of `581c6d8b` passes all three compiler/link commands on
+Strix Halo `.157`; independent collection/review and strong closure finish before
+the separately admitted original-Q2 window. Its HTTP probe passes thinking
+ON/OFF, supplied reasoning history, strict tools, Responses JSON/SSE/storage and
+metrics. API totals (282 generated, 234 reasoning) match the core ledger exactly;
+the Prometheus reasoning counter agrees. These are selected functional controls,
+not numerical or performance qualification.
+
+Unchanged full Core-19 starts at 08:27:17 UTC with Q2, native context 262,144,
+prefill chunk 2,048, RAM cache 4,096 MiB, C1, greedy AR, thinking ON/xhigh,
+output limit 16,384 and MTP/SSD off.
+The run is intentionally interrupted before the first task finishes: one agent
+step, 53,567 generated tokens including 53,323 reasoning tokens, and four
+semantic validation errors. These counts include the initial HTTP controls.
+There are zero graded tasks; this is not a 0/19 score. Collection, independent
+review and strong closure finish at 09:13 UTC; all five original leases are
+released and four peers notified. The [interruption receipt](development/validation/core19-reasoning-interruption-2026-10-09.json)
+preserves actual exits and raw evidence. The subsequent sampling, prefix-restore
+and effort diagnostics are collected and closed as recorded above.
+The original
+Terminus client keeps `interleaved_thinking=false`; core history preservation
+is tested separately in the probe. The [HIP/probe/start receipt](development/validation/core-reasoning-halo-2026-10-09.json)
+preserves source/binary identities, actual commands and bounded raw evidence.
+UD has not started. The owner requests unchanged full Q2 Core-19 before UD;
+[historical failures](development/CORE19-FAILURES.md) remain preserved.
+
+## Prometheus endpoint and native monitor — October 9, 2026
+
+The new rates/counters now have direct HTTP/Prometheus equality checks. The
+native monitor correctly recognizes per-phase counters and optional null/NaN
+gauges before generation, while keeping required measurements finite. Focused
+normal and unsuppressed sanitizer controls pass for the registry, parser and
+live native monitor in idle, measured and no-model states. An independently
+collected read-only bundle from the frozen `.157` server also passes native
+checking normally and with sanitizers. That earlier binary exports seven metric
+families and still lacks the new PP/TG gauges. The
+[receipt](development/validation/prometheus-throughput-host-2026-10-09.json)
+binds code, actual commands and saved bundle; no deployment or GPU run occurs.
+
+## Shared core throughput and human stdout — October 9, 2026
+
+`feature/reactive-core-inference` now exposes a tagged C17 throughput snapshot,
+using the existing completed executor-call clocks. It separates restored RAM/SSD
+tokens from executed prefill and counts shared decode batch duration once.
+API, metrics/Prometheus and optional `--debug-timings` human stdout use the same
+ledger and rate helper. Current service-chunk speed and weighted core-lifetime
+mean are explicit; invalid or missing measurements remain unavailable.
+
+All ten focused fixtures pass normally and with explicit, unsuppressed
+ASan/UBSan/LeakSanitizer. Coverage includes weighted means, clock/overflow
+refusal, in-flight/credit exclusion, shared batches, RAM/SSD and MTP restores,
+unavailable gauges and exact API/stdout parity at display precision. The
+[source and command receipt](development/validation/core-throughput-host-2026-10-09.json)
+preserves two earlier build-target mistakes, the sandbox loopback restriction,
+an integer-reading mistake in the HTTP test and every actual exit. CPU peaks
+at 71.875 C; no guard trips. These are NOT-INFERENCE checks. Original-weight
+overhead and numerical qualification remain open; the live `.157` Core-19
+campaign continues with its unchanged frozen runtime. No Gufo/DS4 model source,
+numerical kernel or extra inference worker is introduced by this increment.
+
+## Native C17 Qwen text renderer — October 9, 2026
+
+The separate `feature/reactive-core-inference` branch starts the model-family
+ownership work with `lie/qwen_chat.h` and `src/models/qwen_chat.c`. HTTP and direct
+engine clients use the same native text path by default; OFF retains the previous
+adapter control. The formatter preserves current thinking-off prompts, Unicode
+stripping, strict-function guidance, reversed tool-result correlation and bounded
+refusals. GGUF template recognition, tokenizer, image rendering, model/session
+ownership and forward execution remain in the transitional provider.
+
+Both focused CPU tests pass normally and with explicit leak detection and
+halt-on-error ASan/UBSan/LeakSanitizer, without suppressions. The pristine
+reference comparison passes all 919 byte/refusal cases. ON and OFF adapter
+bindings also compile as CPU-only objects. The
+[source and command receipt](development/validation/c17-qwen-chat-host-2026-10-09.json)
+records actual exits and thermal telemetry. These are NOT-INFERENCE checks;
+original-weight token/cache/continuation and performance qualification remain
+pending. The active `.157` Core-19 campaign keeps its unchanged frozen runtime.
+
+## C17 scheduler implementation — October 9, 2026
+
+The separate `feature/reactive-core-inference` branch begins R0/R1 with a shared
+FAIR/SWEEP policy and a bounded, disabled-by-default 128-record trace ring.
+FAIR preserves queued admission order, rotates active work and reconsiders
+decode between prefill chunks, including after full RAM-cache restoration.
+The previous sweep remains an explicit comparison control. No extra scheduler
+thread, numerical kernel, state/cache format or existing public layout changes.
+
+Twenty focused CPU fixtures pass normally and with unsuppressed
+ASan/UBSan/LeakSanitizer. Five repetitions of mixed-arrival, prefix-cache and
+timing checks also pass. The [source and command receipt](development/validation/reactive-scheduler-host-2026-10-09.json)
+retains the earlier lifetime-helper failure, historical sweep assumptions,
+cache-ready sleep and queued-order failures, plus the sandbox's LeakSanitizer
+restriction and all actual exits. These are NOT-INFERENCE checks; GPU numerical,
+latency/throughput and complete R0/R1 resource/preparation gates remain open.
+The full owned model controller, true asynchronous numerical completions and
+whole-engine Gufo retirement remain subsequent implementation work. The active
+Core-19 window uses its unchanged separately frozen runtime.
+
+## Reactive completion source audit — October 9, 2026
+
+The separate `feature/reactive-completion-plan` branch audits the integrated
+`9e793a64` sources and five verified pristine Gufo files. The
+[completion plan](INFERENCE-REACTIVE.md#completion-plan--source-audit-of-develop-october-9-2026)
+records the implemented credit/loan and native ready-batch path, the fixed
+prefill-before-decode sweep, blocking executor ABI, shared numerical scratch
+and already asynchronous SSD file worker. It proposes ordered changes and
+correctness/latency/resource gates, starting with observability and scheduler
+fairness, then owned C17 model control before complete async execution. The
+owner's clarified destination is one LIE executor for both model origins;
+removing the whole Gufo engine from the product path is a completion gate.
+Each model's matched performance must be preserved independently. Gains are
+measured outcomes, not inferred from the move to C17.
+No product source, ABI, kernel, model or active runtime changes.
+
+This is documentation/source analysis while the separately frozen `.157`
+Core-19 campaign runs; it launches no additional GPU or remote build. The
+historical statements below retain their original windows and qualification
+scope. A planning receipt does not qualify future asynchronous execution.
+
 The current r70 `.161` recall ladder passes both cold turns through near-1M
 physical inputs with YaRN4 and seed 77. Original 100-pair FFN learning also
 passes complete capture, independent bank reconstruction and strong closure.
@@ -7686,3 +8030,16 @@ Follow-up `7262b380` also removes the reference v1 runtime warning that suggeste
 the unimplemented v2 default. Its corpus contract passes both host and strict
 ASan/UBSan/LeakSanitizer runs. The receipt appends the follow-up's source hashes,
 commands and exits while retaining the original source/archive bindings.
+
+## 2026-10-09: corpus benchmark combined with the reactive feature
+
+Local `develop` integrates the reviewed corpus feature through `ee11c97c`.
+`feature/reactive-core-inference` incorporates that base through `0bd90586`;
+its engine changes remain separate from `develop`. Eight combined contracts
+pass in both Debug and unsuppressed ASan/UBSan/LeakSanitizer builds. After the
+final reference-warning correction, the corpus contract passes again in both.
+The [integration receipt](development/validation/corpus-reactive-host-2026-10-09.json)
+records the exact revisions, source hashes, commands and exits. Core/adapter
+sources are unchanged from `d22265e9`; CPU peak is 71.875 C with no guard trip.
+These checks use synthetic fixtures and private loopback children only. No
+GPU window, runtime replacement, push or gh-pages publication is performed.

@@ -11,7 +11,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_EXECUTOR_ABI 3u
+#define LIE_EXECUTOR_ABI 5u
 typedef struct lie_model lie_model;
 typedef struct lie_sequence lie_sequence;
 typedef enum {
@@ -54,10 +54,40 @@ typedef struct {
     const lie_tool_argument *arguments;
     size_t argument_count;
 } lie_tool_call;
+typedef enum {
+  LIE_THINKING_DEFAULT,
+  LIE_THINKING_OFF,
+  LIE_THINKING_ON
+} lie_thinking_mode;
+typedef enum {
+  LIE_REASONING_DEFAULT,
+  LIE_REASONING_MINIMAL,
+  LIE_REASONING_LOW,
+  LIE_REASONING_MEDIUM,
+  LIE_REASONING_HIGH,
+  LIE_REASONING_XHIGH
+} lie_reasoning_effort;
+typedef struct {
+  lie_thinking_mode mode;
+  lie_reasoning_effort effort;
+  uint32_t discard_history; /* Zero preserves assistant reasoning. */
+  uint32_t budget_tokens; /* Includes closing tokens; zero disables the cap. */
+  uint32_t budget_set; /* Request override; zero inherits the core policy. */
+} lie_reasoning_options;
+/* Model-declared close sequence, never guessed by the scheduler. Read-only on
+ * the device owner; unsupported models must refuse. No numerical forward. */
+#define LIE_REASONING_CLOSE_MAX 32u
+lie_status lie_model_reasoning_close_tokens(lie_model *, int32_t *, size_t,
+                                             size_t *, lie_error *);
+/* Override the next accepted token on the existing decode path. The next call
+ * must have a one-token budget. Grammar, history and numerical state advance
+ * normally; output/usage are published only after completed inference. */
+lie_status lie_sequence_force_next_token(lie_sequence *, int32_t, lie_error *);
 typedef struct {
     const char *tool_call_id, *name;
     const lie_tool_call *calls;
     size_t call_count;
+    const char *reasoning_content; /* Assistant only; copied on admission. */
 } lie_chat_details;
 typedef struct {
     const char *name, *description, *parameters_json, *definition_json;
@@ -69,6 +99,7 @@ typedef struct {
     const lie_chat_tool *tools;
     size_t tool_count;
     uint32_t require_tool_call;
+    lie_reasoning_options reasoning;
 } lie_chat_template;
 /* Additive generation controls; default initialization is greedy. The caller
  * supplies ABI/version size; configuration occurs before any prefill/dispatch. */
@@ -107,6 +138,8 @@ typedef struct {
   const lie_chat_tool *tools;
   size_t tool_count;
   uint32_t required, parallel;
+  uint32_t
+      thinking; /* Answer grammar follows the model reasoning close marker. */
 } lie_generation_constraints;
 lie_status lie_sequence_constrain(lie_sequence *,
                                   const lie_generation_constraints *,
@@ -121,6 +154,8 @@ typedef struct {
   lie_token_probability token;
   lie_token_probability top[LIE_TOP_LOGPROBS_MAX];
   uint32_t top_count;
+  uint32_t
+      reasoning; /* Token selected while the model reasoning frame was open. */
 } lie_token_logprobs;
 /* Link-time selected provider, never an automatic failure fallback. */
 const char *lie_backend_name(void);
@@ -156,8 +191,9 @@ lie_status lie_model_token_text(lie_model *, int32_t token, char *out, size_t ca
 /* Owner-only vocabulary metadata; no model forward or sampler mutation.
  * Success copies exactly 0 or 1. Invalid tokens/destinations refuse. */
 lie_status lie_model_token_is_stop(lie_model *, int32_t token, uint32_t *out, lie_error *);
-/* Bounded text-only Qwen rendering, thinking disabled; caller owns token buffer.
- * BUFFER_SMALL reports required physical tokens without creating/mutating a session. */
+/* Bounded text-only Qwen rendering; caller owns token buffer.
+ * BUFFER_SMALL reports required physical tokens without creating/mutating a
+ * session. */
 lie_status lie_model_chat_tokens(lie_model *, const lie_chat_message *, size_t count,
                                  int32_t *out, size_t capacity, size_t *required, lie_error *);
 lie_status lie_model_chat_tokens_ex(lie_model *, const lie_chat_template *,

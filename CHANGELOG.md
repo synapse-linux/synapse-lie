@@ -7,6 +7,74 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Integrate the complete retained Q2 numerical provider with the current core,
+  including optimized IQ2/Q2 prefill, HC/SSM kernels and scalar decode.
+  `LIE_QWEN_Q2_OPTIMIZED` defaults to ON; OFF retains the format-only path.
+  SSD prefix identities distinguish the two numerical implementations.
+- Pipeline stdout and Prometheus now update without a prior management JSON
+  request; request completion flushes the final diagnostic summary.
+
+- Retained AUTO responses now reserve the admitted job's output capacity instead
+  of the compile-time default, preserving policy changes and atomic quota refusal.
+- Optional core pipeline diagnostics in server/API/Prometheus and the direct
+  core benchmark separate executor time, cache operations, owner work and
+  overlapping per-job gaps/credit waits. Prefill counters group calls by new
+  input size. Use `--debug-pipeline` for readable server output or `--diagnostics`
+  for counters only; both default off. Benchmark comparisons check this setting.
+- The native monitor recognizes reasoning and diagnostic counters as counters.
+- The shared-core benchmark allocates output witnesses by the requested budget
+  on the heap, fixing a stack overflow caused by nested maximum-size buffers.
+
+- Optional shared-core reasoning budget, exposed by `--reasoning-budget` and
+  Chat/Responses `reasoning_budget`. Closing tokens follow actual inference;
+  zero preserves the uncapped path. Core API, Prometheus and readable debug
+  output now count thought-only stops, length phase and forced closing tokens.
+  Executor/request/generation-policy ABIs become 5/10/2; rebuild clients and
+  providers. GPU quality/performance with forced closure remains pending.
+- Optional, separately staged Harbor compatibility patch preserves truncated
+  usage/reasoning/durations and bounds recovery. No installed harness changes
+  or Python dependency in LIE. The first-task timing audit identifies 45m22s
+  of decode in empty/truncated answers within the 66m20s trial.
+
+- Plain text responses ending during reasoning now preserve their reasoning and
+  usage instead of failing with `unclosed_model_reasoning`. Required tools and
+  structured answers retain validation. Chat/Responses JSON/SSE and shared-core
+  CPU/sanitizer checks and selected original-Q2 HTTP controls pass. The unchanged
+  first-task Core-19 rerun passes its verifier on original Q2; full-suite quality
+  remains unqualified.
+
+- Shared thinking/history with Chat/Responses reasoning JSON/SSE and stored
+  replay. `--thinking off` retains the control; `--max-output-tokens` configures
+  output, default 16,384. Accepted-token accounting drives usage and metrics.
+  Executor/request/event ABIs become 4/9/3; rebuild clients/providers. Responses
+  retention defaults to 256 MiB. CPU/sanitizers and 11,028 pristine renderer
+  cases pass. Original-Q2 HTTP checks pass for reasoning ON/OFF, history, tools,
+  Responses JSON/SSE/storage and exact API/core reasoning-token accounting.
+  Full Core-19 quality and comparative performance remain pending.
+
+- Shared-core prefill/decode counters, current service-chunk rates and weighted
+  lifetime means in `/actuator/llm`, metrics and Prometheus. Optional
+  `--debug-timings` prints human-readable stdout lines from the same core snapshot
+  and rate function. Cached prefixes stay outside executed prefill counts and
+  shared decode batch time is counted once. Host/sanitizer checks pass;
+  a bounded original-Q2 check also confirms API/core token equality and the
+  Prometheus reasoning counter. Comparative performance remains pending.
+  The native monitor recognizes phase counters and explicitly unavailable
+  throughput gauges; HTTP tests check exact API/Prometheus rate equality.
+
+- Native C17 Qwen text prompt rendering, shared by HTTP and direct engine clients,
+  preserves tool-result correlation and strict-function guidance. The default-ON
+  `LIE_C17_CHAT_TEMPLATE` option retains the previous renderer as an OFF control.
+  Byte/refusal parity passes 919 pristine-reference CPU cases; tokenizer,
+  multimodal rendering and model execution remain transitional. Original-weight
+  token/cache/output and performance qualification of this slice remain pending.
+
+- Shared C17 FAIR/SWEEP scheduler controls and bounded opt-in traces for direct
+  engine clients. FAIR reconsiders decode between prefill chunks, preserves
+  queued admission order and resumes decode after full cache restoration.
+  The historical sweep remains a comparison control. GPU latency/throughput
+  qualification and asynchronous model execution remain pending.
+
 - `synapse-lie-bench` defaults to `corpus-walk`, with DS4-style context flags,
   independent sequences and reactive decode at `--concurrency 1..8`.
   Prefill measures only appended corpus tokens; decode requires a fixed,

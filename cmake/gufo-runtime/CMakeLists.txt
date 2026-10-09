@@ -16,6 +16,7 @@ option(LIE_DIRECTIONAL_STEERING "Build owned directional activation operators" O
 option(LIE_ATTENTION_DISPATCH_STATS "Record completed prefill attention dispatch" ON)
 option(LIE_LONG_CONTEXT_WMMA "Enable sparse WMMA workspace through 1M tokens" ON)
 option(LIE_QWEN_Q2_FORMATS "Enable original IQ2/Q2 Qwen storage support" ON)
+option(LIE_QWEN_Q2_OPTIMIZED "Integrate the complete retained Q2 numerical provider" ON)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -89,6 +90,7 @@ target_compile_definitions(gufo_core PUBLIC LIE_DIRECTIONAL_STEERING=$<BOOL:${LI
 target_compile_definitions(gufo_core PUBLIC LIE_ATTENTION_DISPATCH_STATS=$<BOOL:${LIE_ATTENTION_DISPATCH_STATS}>)
 target_compile_definitions(gufo_core PUBLIC LIE_LONG_CONTEXT_WMMA=$<BOOL:${LIE_LONG_CONTEXT_WMMA}>)
 target_compile_definitions(gufo_core PUBLIC LIE_QWEN_Q2_FORMATS=$<BOOL:${LIE_QWEN_Q2_FORMATS}>)
+target_compile_definitions(gufo_core PUBLIC LIE_QWEN_Q2_OPTIMIZED=$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>)
 target_link_libraries(gufo_core PUBLIC ICU::uc ICU::i18n OpenSSL::Crypto PNG::PNG JPEG::JPEG CURL::libcurl
   Threads::Threads hip::host roc::hipblas roc::hipblaslt roc::rocblas m)
 # Retain the upstream model target, file dialects, wave sizes and numerical flags.

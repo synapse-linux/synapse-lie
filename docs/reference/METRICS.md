@@ -1,5 +1,159 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Pipeline diagnostics are published on regular server ticks and completed jobs.
+`--debug-pipeline` and standalone Prometheus scrapes do not require a preceding
+management JSON request. Job completion flushes the last human summary even
+within the one-second output interval. Time counters sum the same canonical
+nanosecond deltas converted to seconds; floating addition may differ from the
+JSON integer total divided once by a rounding unit.
+
+## Reasoning token accounting
+
+Job `reasoning_tokens`, Chat `usage.completion_tokens_details.reasoning_tokens`,
+Responses `usage.output_tokens_details.reasoning_tokens` and aggregate
+`llm.tokens.reasoning` / Prometheus `llm_tokens_reasoning_total` use the shared accepted-
+token ledger. `/actuator/llm.scheduler.reasoning_tokens` exposes its lifetime sum.
+These tokens are a subset of output, never added again to throughput. Closing
+markers and tokens spanning the close belong to the channel active at token
+start. Byte length is not token count; MTP counts accepted target tokens only.
+Answer logprob arrays exclude reasoning. API/stdout prefill/decode still use
+one canonical throughput snapshot including all confirmed output.
+
+## Reasoning completion diagnostics
+
+Four additional core-lifetime counters classify retired physical jobs and
+confirmed forced tokens. API fields live in `/actuator/llm.scheduler`:
+
+| API / core field | Prometheus counter |
+| --- | --- |
+| `reasoning_only_stops` | `llm_responses_reasoning_only_total` |
+| `length_in_reasoning` | `llm_responses_length_reasoning_total` |
+| `length_in_answer` | `llm_responses_length_answer_total` |
+| `forced_reasoning_tokens` | `llm_tokens_reasoning_forced_total` |
+
+Thought-only means STOP with reasoning tokens and no answer bytes passing the
+stop filter. LENGTH is classified by whether the reasoning frame remains open.
+These physical retirement counts precede final semantic tool/schema validation;
+they are not quality scores or replacements for `output_validation_errors`.
+Forced-close tokens are a subset of existing output/reasoning counts. API,
+Prometheus's periodic projection and human `--debug-timings` lines read the
+same core counters; samples at different times can differ. Chat `lie_timings`
+also exposes per-job `reasoning_token_limit` and `forced_reasoning_tokens`.
+
+## Optional pipeline diagnostics
+
+`--diagnostics` enables the shared-core ledger without printing.
+`--debug-pipeline` enables the same ledger and readable stdout summaries,
+including normal `--debug-timings`. Both default off. Direct clients use
+`lie_core_diagnostics_enable` / `lie_core_diagnostics_snapshot` (diagnostics ABI
+1); changing mode requires no admitted or preparing jobs. Snapshots do not
+reset counters. The mode can change only across job boundaries; incomplete
+owner turns/polls crossing a mode change are excluded.
+
+`/actuator/llm.diagnostics` publishes the exact ledger used by stdout and the
+periodic Prometheus projection. `enabled` distinguishes unmeasured zeroes from
+observed zeroes; `valid` describes clock/counter validity. Completed `prefill`
+and `decode` calls reuse the canonical throughput timestamps. Prefill size
+buckets count **new tokens per call**: 1–32, 33–128, 129–512 and 513+. Each has
+calls, accepted tokens, durations and weighted rates. The last prefill also
+records prior context, reused tokens and the selected chunk limit.
+
+`owner_other_ns` measures completed owner-turn wall time outside the separately
+timed PP/TG/restore/capture calls. It includes preparation, token rendering,
+validation and other unclassified owner work, potentially provider work: it is
+not a pure scheduler or CPU-only cost. Active and idle owner polls are separate.
+`decode_gap_ns` sums each job's previous decode end to next decode start;
+`gap_other_service_ns` identifies intervening timed executor/cache work from
+other dispatches. `blocked_ns` records completed output-credit/slot stalls.
+Per-job gaps and blocked intervals overlap at concurrency and with each other;
+they are **not additive wall-time partitions**. Ongoing blocked intervals are
+not yet charged. These are host observations, not GPU event or kernel timings.
+RAM capture/restore and SSD owner upload are separate from PP/TG; asynchronous
+SSD file reading remains in the existing store counters.
+
+Prometheus exposes `llm_diagnostic_time_seconds_total{phase="..."}` for
+`owner.other`, `poll.active`, `poll.idle`, `decode.gap`, `gap.other_service`,
+`output.blocked`, `cache.restore`, `cache.capture`, and
+`llm_diagnostic_prefill_{calls,tokens,duration_seconds}_total{input_tokens="..."}`
+for each input-size bucket. Enable/validity are gauges. Counters accumulate only
+observed enabled intervals; the owner never prints or performs network work.
+Measure enabled/disabled overhead separately; do not infer a scheduling
+slowdown from these counters without a matched workload.
+
+## Shared core throughput
+
+`lie_core_throughput_snapshot` copies one C17 ledger used by direct clients,
+HTTP, metrics and optional `--debug-timings` stdout. `lie_throughput_rate` alone
+calculates both rates; the HTTP layer formats and publishes them. Scraping does
+not reset an interval. The same snapshot feeds registry projection and stdout;
+separate HTTP requests can naturally observe different completed work.
+
+The `throughput` object in `/actuator/llm` has `scope=completed_executor_calls`,
+`mean_scope=core_lifetime` and
+`instant_scope=current_one_second_service_chunk`. Each `prefill`/`decode` object
+contains `calls`, `tokens`, `duration_ns`, `failed_calls`, `chunk_calls`,
+`chunk_tokens`, `chunk_ns`, `valid`, `instant_tokens_per_second` and
+`mean_tokens_per_second`. `cached_tokens` and `cache_count_valid` are separate.
+No configured core means a null throughput object; a loaded but idle core has
+zero completed counts and null rates.
+
+Prefill counts only newly confirmed input tokens. RAM and SSD restoration add
+to `cached_tokens`, never to prefill tokens or time. Decode sums confirmed
+emitted tokens from valid selected rows, including accepted MTP output, and
+counts each actual shared executor call's duration **once**. Rejected draft
+tokens and non-emitted EOS do not count. Confirmed work may later be discarded
+by stop handling, cancellation, token-text/protocol validation or transport;
+these are executor-work rates, distinct from delivered-output rates and the
+existing `llm.tokens.generated` counter.
+
+The clock is the existing monotonic host completed-call timer. No extra
+inference clock, thread or per-token allocation is introduced. Queueing,
+preparation, client/credit waits, cache transfers, token rendering and network
+writes are excluded. These are not device-event kernel times. The mean is total
+tokens divided by total phase service time since core creation. The current
+interval accumulates completed calls until reaching at least one second of
+phase service; the next completed call starts a new interval. A single prefill
+call may itself exceed one second. Idle wall time changes neither rate.
+
+Empty, zero-time or invalid intervals render JSON `null`, Prometheus `NaN` and
+stdout `n/a`, never an invented zero. Counters saturate; overflow, invalid clock
+or a failed/uncertain executor call invalidates that phase's rates for the rest
+of this core instance. Known confirmed counts and valid elapsed portions remain
+visible. The ledger resets only with a new core. A full cache hit adds no PP
+measurement; it leaves any previous aggregate PP measurement intact.
+
+DS4's [server progress logging](https://github.com/antirez/ds4/blob/main/ds4_server.c)
+uses delta tokens/delta time for its interval rate and accumulated tokens/time
+for its mean. LIE uses the same ratios and readable presentation, with the
+explicit executor-service/core-lifetime scope above; DS4's per-request wall
+elapsed scope is different. No upstream logging code is copied.
+
+The [host receipt](../development/validation/core-throughput-host-2026-10-09.json)
+checks raw core counts, weighted arithmetic, shared batch duration, queue/credit
+exclusion, RAM/SSD reuse, invalid clocks/overflow, unavailable gauges and
+API/stdout parity. These fixtures are NOT-INFERENCE. Original-weight cost and
+numerical qualification remain pending; Core-19 uses its frozen earlier binary.
+
+## Scheduler observations
+
+The initialized `lie_core_schedule_snapshot` exposes policy/revision, owner
+turns, progressing preparation/prefill actions and actual decode dispatches.
+These describe scheduling, not throughput or device utilization. Counters
+saturate rather than wrap; `counters_exact=false` identifies saturation.
+Trace counters include attempted records, pending records and dropped records.
+A nonzero drop count or invalid clock prevents a complete timing interpretation.
+
+Opt-in scheduling traces use monotonic nanoseconds and per-admission identities,
+including every selected row of a decode batch. Begin records describe intended
+work; end records describe validated completed frontiers/tokens and per-row
+status. Call durations retain the existing host completed-return meaning, not
+GPU event elapsed time. Batch durations overlap across participating rows and
+must not be summed. Tracing adds clock/metadata work when enabled and belongs
+to diagnostic runs, separately from unprofiled performance comparisons.
+The ring retains 128 records and drops excess records without blocking the
+device owner. Disabled tracing performs no additional trace clock read or
+per-token allocation. No HTTP/Actuator projection is added by this slice.
+
 ## Prefill configuration
 
 `lie_core_prefill_snapshot()` and `lie_job_prefill_snapshot()` expose selected
@@ -252,7 +406,7 @@ are accepted. The result contains `name`, `description`, `baseUnit` (null if
 unset), `measurements` and `availableTags`. Filtered keys are omitted from
 availableTags; remaining values come only from matching series.
 
-- Gauge: `VALUE`, sum of selected series.
+- Gauge: `VALUE`, sum of selected series; null if any selected series is explicitly unavailable.
 - Counter: `COUNT`, sum of selected series.
 - Timer: `COUNT` and `TOTAL_TIME` summed; `MAX` is the maximum of selected maxima,
   not their sum. Timer baseUnit is `seconds`.
@@ -273,6 +427,14 @@ Examples:
 | Logical name/type | Prometheus series |
 |---|---|
 | llm.tokens.generated / Counter | llm_tokens_generated_total |
+| llm.prefill.tokens / Counter | llm_prefill_tokens_total |
+| llm.decode.tokens / Counter | llm_decode_tokens_total |
+| llm.prefill.duration / Counter | llm_prefill_duration_seconds_total |
+| llm.decode.duration / Counter | llm_decode_duration_seconds_total |
+| llm.prefill.throughput / Gauge | llm_prefill_throughput |
+| llm.decode.throughput / Gauge | llm_decode_throughput |
+| llm.prefill.throughput.instant / Gauge | llm_prefill_throughput_instant |
+| llm.decode.throughput.instant / Gauge | llm_decode_throughput_instant |
 | llm.requests.active / Gauge (future) | llm_requests_active |
 | llm.request.duration / Timer (future) | llm_request_duration_seconds_count, _sum, _max, _bucket |
 
@@ -282,6 +444,15 @@ separate TYPE gauge `_max`. Without bounds it uses TYPE summary for count/sum
 (no quantiles) and a separate max gauge. Labels escape `\\`, quote and newline;
 HELP text escapes backslash/newline. No exemplar/timestamp/OpenMetrics claim.
 Content-Type is exactly `text/plain; version=0.0.4; charset=utf-8`.
+Explicitly unavailable gauges emit `NaN`; finite updates make them available
+again. Counters/timers retain their existing finite-value requirements.
+The native monitor accepts canonical `NaN` only in these four optional
+throughput series with `TYPE gauge` metadata, and JSON null only in their VALUE
+measurements. Required readiness, uptime, counters and histograms remain finite;
+negative rates, infinities, payload NaNs and incorrect types refuse. The new
+phase token/duration meters are recognized as counters. NaN-to-finite changes
+retain the series layout identity. Both formats and the complete live native
+monitor path have [focused host/sanitizer coverage](../development/validation/prometheus-throughput-host-2026-10-09.json).
 
 ## Instrumentation actually wired now
 
@@ -294,6 +465,15 @@ Content-Type is exactly `text/plain; version=0.0.4; charset=utf-8`.
 | llm.requests.rejected | Counter/requests | reason=backend_unavailable,queue_full,invalid_request | framed request refused at HTTP admission |
 | llm.tokens.generated | Counter/tokens | none | worker's successful bounded decode/text results, sampled into registry on the 250ms loop tick; zero without model |
 | llm.responses.tool_errors | Counter/responses | none | completed generation rejected by C17 tool-output validation; no request/tool-name labels |
+| llm.prefill.tokens / llm.decode.tokens | Counter/tokens | none | confirmed executor tokens from the shared core ledger |
+| llm.prefill.duration / llm.decode.duration | Counter/seconds | none | completed executor time from that same ledger, counting shared batch time once |
+| llm.prefill.throughput / llm.decode.throughput | Gauge/tokens_per_second | none | shared-core weighted lifetime mean; null before valid measurement |
+| llm.prefill.throughput.instant / llm.decode.throughput.instant | Gauge/tokens_per_second | none | shared-core current service interval; null before valid measurement |
+
+Throughput projection refreshes on worker notifications, the 250ms loop tick,
+and before metric-detail or Prometheus reads. `/actuator/llm` serializes and
+projects one copied throughput snapshot. Stdout reads that same copy. Registry
+duration units are seconds; the source ledger retains integer nanoseconds.
 
 A scrape's own HTTP timer is updated after its snapshot; different endpoint
 responses are not a cross-request atomic transaction. Incomplete/time-expired
@@ -341,7 +521,7 @@ pending. Direct-core and HTTP results must label these different timing scopes.
 `lie_job_info.output_token_limit` records the generation budget resolved after
 full prompt preparation; zero means the job is not prepared yet. A direct
 `max_tokens=0` or omitted/null HTTP limit selects min(remaining context, the
-existing 4096-token engine ceiling). Explicit limits remain exact. This is a
+captured runtime ceiling, default 16,384). Explicit limits remain exact. This is a
 budget, not an executed-token count; EOS, stop and cancellation may end earlier.
 Chat projects it as `lie_timings.output_token_limit`; completed Responses and
 stored replay use `max_output_tokens`. Model list/detail metadata advertise

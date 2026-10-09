@@ -6,6 +6,8 @@ Implementation planning and validation, separate from user benchmarks.
 [Backend roadmap](../BACKEND.md) · [Coordination](../COORDINATION.md) ·
 [Progress](../PROGRESS.md) · [Reactive inference](../INFERENCE-REACTIVE.md)
 
+- [Reactive completion plan: source gaps, ordered slices and acceptance gates](../INFERENCE-REACTIVE.md#completion-plan--source-audit-of-develop-october-9-2026).
+
 - [MTP development: usage, shared-core contract and remaining gates](MTP.md).
 - [VISION development: usage, shared-core contract and remaining gates](VISION.md).
 - [Environment and baseline admission](BASELINE.md).

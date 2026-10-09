@@ -16,7 +16,8 @@ struct lie_record {
   lie_record *next;
   unsigned refs;
   bool visible, background, done;
-  char *id, *text;
+  char *id, *text, *reasoning;
+  size_t reasoning_bytes, reasoning_capacity;
   size_t bytes, capacity, allocated, instructions, text_budget;
   int64_t created;
   lie_core_request input;
@@ -63,6 +64,7 @@ static void drop(lie_record *r) {
   }
   free(r->id);
   free(r->text);
+  free(r->reasoning);
   for (size_t i = 0; i < r->event_count; ++i) {
     if (r->events[i].kind == LIE_EVENT_TOOL_START ||
         r->events[i].kind == LIE_EVENT_TOOL_ARGUMENT_DELTA) {
@@ -146,11 +148,13 @@ lie_record *lie_records_insert(lie_records *s, const char *id, int64_t created,
     free(r);
     return NULL;
   }
-  size_t max_tokens = input->max_tokens ? input->max_tokens : LIE_CORE_MAX_OUTPUT;
+  /* AUTO has no policy-independent bound. Reserve its output atomically when
+   * attaching the actual admitted job, never from the compile-time default. */
+  size_t max_tokens = input->max_tokens;
   r->text_budget = max_tokens * LIE_CORE_TOKEN_BYTES * 3 + 8;
   r->event_capacity =
       2u * max_tokens + 3u * LIE_CHAT_MAX_CALLS + 4;
-  r->allocated = sizeof(*r) + size + strlen(id) + 1 + r->text_budget +
+  r->allocated = sizeof(*r) + size + strlen(id) + 1 + 2 * r->text_budget +
                  r->event_capacity * sizeof(*r->events);
   if (r->allocated > s->options.max_bytes - s->bytes) {
     free(r->id);
@@ -191,11 +195,31 @@ bool lie_record_charge(lie_record *r, size_t n) {
 bool lie_record_attach(lie_record *r, lie_job *j) {
   if (!r || !j || r->job)
     return false;
-  size_t charge = lie_job_retention_bytes(j);
-  if (charge > r->owner->options.max_bytes - r->owner->bytes)
+  size_t tokens = lie_job_output_capacity(j);
+  if (!tokens || tokens > LIE_CORE_MAX_OUTPUT)
     return false;
-  r->owner->bytes += charge;
-  r->allocated += charge;
+  size_t text_budget = tokens * LIE_CORE_TOKEN_BYTES * 3 + 8;
+  size_t capacity = 2u * tokens + 3u * LIE_CHAT_MAX_CALLS + 4;
+  size_t old_output = 2 * r->text_budget + r->event_capacity * sizeof(*r->events);
+  size_t output = 2 * text_budget + capacity * sizeof(*r->events);
+  size_t charge = lie_job_retention_bytes(j);
+  /* The store owns no consumer loan yet. Refusal leaves the existing record,
+   * its quota and the caller's job reference intact, including on shrink. */
+  size_t available = r->owner->options.max_bytes - r->owner->bytes + old_output;
+  if (output > available || charge > available - output)
+    return false;
+  retained_event *events = r->events;
+  if (capacity != r->event_capacity) {
+    events = calloc(capacity, sizeof(*events));
+    if (!events)
+      return false;
+  }
+  r->owner->bytes = r->owner->bytes - old_output + output + charge;
+  r->allocated = r->allocated - old_output + output + charge;
+  if (events != r->events) free(r->events);
+  r->events = events;
+  r->event_capacity = capacity;
+  r->text_budget = text_budget;
   r->job = j;
   return true;
 }
@@ -209,9 +233,17 @@ void lie_record_snapshot(lie_record *r, lie_record_view *out) {
   lie_job_info info = r->info;
   if (r->job && !r->done)
     lie_job_snapshot(r->job, &info);
-  *out = (lie_record_view){
-      r->id,   r->text ? r->text : "", r->bytes,   r->call_count, r->calls,
-      r->done, r->background,          r->created, info};
+  *out = (lie_record_view){r->id,
+                           r->text ? r->text : "",
+                           r->bytes,
+                           r->call_count,
+                           r->calls,
+                           r->done,
+                           r->background,
+                           r->created,
+                           info,
+                           r->reasoning ? r->reasoning : "",
+                           r->reasoning_bytes};
 }
 static bool reserve(lie_record *r, size_t n) {
   if (n <= r->capacity)
@@ -239,8 +271,32 @@ lie_flow_status lie_record_next(lie_record *r, lie_event *e) {
   bool ok = true;
   size_t offset = r->bytes, call = r->call_count;
   lie_output_call fragment = {0};
+  if (e->kind == LIE_EVENT_REASONING) {
+    offset = r->reasoning_bytes;
+    size_t want = r->reasoning_bytes + e->bytes + 1;
+    ok = e->bytes <= r->text_budget - r->bytes - r->reasoning_bytes - 1;
+    if (ok && want > r->reasoning_capacity) {
+      size_t next = r->reasoning_capacity ? r->reasoning_capacity : 4096;
+      while (next < want)
+        next *= 2;
+      if (next > r->text_budget)
+        next = r->text_budget;
+      char *p = realloc(r->reasoning, next);
+      ok = p != NULL;
+      if (ok) {
+        r->reasoning = p;
+        r->reasoning_capacity = next;
+      }
+    }
+    if (ok) {
+      memcpy(r->reasoning + r->reasoning_bytes, e->text, e->bytes);
+      r->reasoning_bytes += e->bytes;
+      r->reasoning[r->reasoning_bytes] = 0;
+    }
+  }
   if (e->kind == LIE_EVENT_TEXT) {
-    ok = reserve(r, r->bytes + e->bytes + 1);
+    ok = e->bytes <= r->text_budget - r->bytes - r->reasoning_bytes - 1 &&
+         reserve(r, r->bytes + e->bytes + 1);
     if (ok) {
       memcpy(r->text + r->bytes, e->text, e->bytes);
       r->bytes += e->bytes;
@@ -296,8 +352,8 @@ lie_flow_status lie_record_next(lie_record *r, lie_event *e) {
       }
     }
   }
-  if (ok && (e->kind == LIE_EVENT_TEXT || e->kind == LIE_EVENT_TOOL_CALL ||
-             provisional)) {
+  if (ok && (e->kind == LIE_EVENT_TEXT || e->kind == LIE_EVENT_REASONING ||
+             e->kind == LIE_EVENT_TOOL_CALL || provisional)) {
     ok = r->event_count < r->event_capacity;
     if (ok)
       r->events[r->event_count++] =
@@ -350,7 +406,10 @@ bool lie_record_replay(lie_record *r, size_t index, lie_event *e) {
       .abi_version = LIE_EVENT_ABI,
       .struct_bytes = sizeof(*e),
       .kind = saved->kind,
-      .text = saved->kind == LIE_EVENT_TEXT ? r->text + saved->offset : NULL,
+      .text = saved->kind == LIE_EVENT_TEXT ? r->text + saved->offset
+              : saved->kind == LIE_EVENT_REASONING
+                  ? r->reasoning + saved->offset
+                  : NULL,
       .bytes = saved->bytes,
       .tokens = saved->tokens,
       .token_offset = saved->token_offset,
@@ -411,8 +470,9 @@ bool lie_record_history(lie_record *r, lie_core_request *out, void **storage) {
   }
   messages[count] =
       (lie_chat_message){LIE_CHAT_ASSISTANT, r->text ? r->text : "", r->bytes};
-  details[count] =
-      (lie_chat_details){.calls = calls, .call_count = r->call_count};
+  details[count] = (lie_chat_details){.calls = calls,
+                                      .call_count = r->call_count,
+                                      .reasoning_content = r->reasoning};
   lie_image_input images[LIE_VISION_MAX_IMAGES];
   size_t image_count = 0;
   for (size_t i = 0; i < r->input.image_count; ++i)
@@ -422,7 +482,14 @@ bool lie_record_history(lie_record *r, lie_core_request *out, void **storage) {
     }
   lie_core_request request;
   lie_core_request_init(&request);
-  request.chat = (lie_chat_template){messages, details, count + 1, NULL, 0, 0};
+  request.chat =
+      (lie_chat_template){messages,
+                          details,
+                          count + 1,
+                          NULL,
+                          0,
+                          0,
+                          {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
   request.images = image_count ? images : NULL;
   request.image_count = image_count;
   if (ok)

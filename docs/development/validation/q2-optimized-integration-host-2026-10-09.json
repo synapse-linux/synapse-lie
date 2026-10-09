@@ -1,0 +1,222 @@
+{
+  "schema": "synapse-lie.q2-optimized-integration-host.v1",
+  "base_commit": "39d683f1a6b8b5d7c1c909047e2995b8a8e67ccb",
+  "scope": "Full retained numerical provider composition and host GPU-masked build; baseline is original Q2 GPU inference; optimized original-model gates pending.",
+  "source_files": {
+    "CMakeLists.txt": "ac87de4916f08dcc95d1cddad62aea36662ae0b9c0c9828f7addfa30d5269f12",
+    "adapters/gufo-state/qwen-q2-optimized-edits.json": "1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+    "adapters/gufo.cpp": "b2294ab1b5fa4922cfc7a0a8db6b7492502963663adb4e206ffc5a3158207c42",
+    "cmake/BuildTarget.cmake": "f01c068eab6d51b2bcc7b77027c0758b14f4bacb53ef18360bccba803c9e939c",
+    "cmake/gufo-runtime/CMakeLists.txt": "8c7dc41fdf3c63c02f26a74cb7d3c8cc031c255d6743c5e139c1b219d6a92d70",
+    "cmake/provider/Build.cmake": "8508a6a0080b579a31aa4784d1283610ce4e7ef72934324a7708ad734f2cf249",
+    "cmake/provider/Source.cmake": "f4a0ce83805293ca86b517ceaedc7d64b5caf6f56c88fad146103731d3df525a",
+    "cmake/provider/Verify.cmake": "448e1e212c0d433e261b5a797c3ba6f68f676bd6ab7fb8403acc7b78f99aa696",
+    "patches/gufo-q2-optimized.patch": "9379eecee9276677400ef86cec3d2ad70fc44b23d32c8eccd7cbc1f142f6b3db",
+    "src/server.c": "af458c783dc4a5fd09f890ca1b66953df7e62c8454ae551b665760100296939e",
+    "tests/provider_contract.cmake": "7b36f185ae29559f1325371b1a2b70cf53a7d4c0bf7906ac4eacc2e2c0c63319",
+    "tests/qwen_format_recipe.cmake": "747e009d41c0218c4e929b9dc00d6d4bcaa339e8ba238b4df862143e560c6b9e",
+    "tests/qwen_optimized_recipe.cmake": "701f0e2091a6cdb591cb927e39c96129853f126d61977e796bbdee8f8dbe5520",
+    "tests/test_prefill_http.c": "0dcb755e743f077454c68f556cf49b8b1f9a40790c40c81cd152dd6e04297d44"
+  },
+  "retained_source_manifest_sha256": "e813f6f7937cb4c0fa01e9dcfcc1dca081e6a60273c6d93d7a6ecacce8f3c666",
+  "retained_numerical_files": 21,
+  "added_numerical_files": 13,
+  "provider_build": {
+    "argv": [
+      "cmake",
+      "-DLABEL=q2-optimized-provider-r1",
+      "-P",
+      "cmake/provider/Build.cmake"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+      "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+      "/sys/class/hwmon/hwmon7/temp1_input": 51.0,
+      "/sys/class/hwmon/hwmon8/temp1_input": 89.125
+    },
+    "elapsed_s": 196.02800738438964
+  },
+  "linked_build": {
+    "argv": [
+      "cmake",
+      "--build",
+      "build/q2-optimized-linked-r1",
+      "--parallel",
+      "1",
+      "--target",
+      "synapse-lie-server",
+      "synapse-lie-bench",
+      "lie-sampling-capture"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+      "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+      "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+      "/sys/class/hwmon/hwmon8/temp1_input": 73.75
+    },
+    "elapsed_s": 21.885987309738994
+  },
+  "checks": {
+    "source-contracts-r1": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "-R",
+        "^(qwen-q2-(format|optimized)-source-contract|native-provider-verification|native-provider-source-paths)$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 89.375
+      },
+      "elapsed_s": 32.26090582460165
+    },
+    "host-tests-r2": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "-R",
+        "^(prefill-http-runtime|qwen-q2-(format|optimized)-source-contract|native-provider-verification|native-provider-source-paths|native-benchmark-contract)$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 87.875
+      },
+      "elapsed_s": 45.824015095829964
+    },
+    "debug-regression-before": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "-R",
+        "^prefill-http-runtime$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 74.875
+      },
+      "elapsed_s": 2.1791295260190964
+    },
+    "debug-regression-after": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "-R",
+        "^prefill-http-runtime$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 50.25
+      },
+      "elapsed_s": 1.1231860583648086
+    },
+    "asan-tests-r1": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-asan",
+        "-R",
+        "^(prefill-http-runtime|qwen-q2-format-source-contract)$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 88.125
+      },
+      "elapsed_s": 14.544634480960667
+    },
+    "asan-tests-r2": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-asan",
+        "-R",
+        "^prefill-http-runtime$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 50.0
+      },
+      "elapsed_s": 1.127109314315021
+    },
+    "build-entry-test": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "-R",
+        "^native-build-entry$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 37.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 37.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 52.125
+      },
+      "elapsed_s": 1.0322469668462873
+    }
+  },
+  "baseline_window": {
+    "state": "COLLECTED_REVIEWED_STRONGLY_CLOSED_FOUR_NOTICES_SENT",
+    "actual_exit_code": 0,
+    "at_utc": "2026-10-09T14:18:55.891785+00:00",
+    "manifest_sha256": "9d7765b025ac2a5b6a72504655c6402594fd79db41950a7f7064f7e5e78db093",
+    "strong_sha256": "e8def69738ec137dd11c211658ec40bc2b0aa363db986b79545dba6a28a7c632"
+  },
+  "archive": {
+    "file": "q2-optimized-integration-host-2026-10-09.tar.gz",
+    "sha256": "02e39365c10996055c5d2f592a19153e86009c13291e0b74b21bbd2015c31a65",
+    "bytes": 73513
+  },
+  "optimized_GPU_run": false,
+  "task_quality_qualified": false,
+  "push": false
+}

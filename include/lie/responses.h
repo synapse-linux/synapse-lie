@@ -24,4 +24,19 @@ char *lie_response_end_streamed(const char *,const char *,int64_t,const char *,s
 char *lie_response_tool_event(const char *,const lie_output_call *,bool start,
                               size_t index,uint64_t *);
 char *lie_response_text_event(const char *,const char *,size_t,uint64_t *,bool *started);
+/* Local-model reasoning is exposed as reasoning_text, not a synthesized
+ * summary. Indices include the preceding reasoning item; legacy text-only calls
+ * stay ABI-stable. */
+json_object *lie_response_reasoning_item(const char *, const char *, size_t,
+                                         const char *);
+void lie_response_add_reasoning(json_object *, const char *, const char *,
+                                size_t, const char *);
+char *lie_response_reasoning_event(const char *, const char *, size_t,
+                                   uint64_t *, bool *);
+char *lie_response_text_event_at(const char *, const char *, size_t, uint64_t *,
+                                 bool *, size_t);
+char *lie_response_end_reasoning(const char *, const char *, int64_t,
+                                 const char *, size_t, json_object *,
+                                 const lie_job_info *, uint64_t *, bool, size_t,
+                                 const char *, size_t, bool);
 #endif

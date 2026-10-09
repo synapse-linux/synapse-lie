@@ -1,0 +1,78 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Optional Harbor recovery compatibility
+
+This patch targets the retained **Harbor 0.20.0 / LiteLLM 1.103.2** client.
+It is outside the LIE build/runtime: server, core and bench gain **no Python
+dependency**. No installed package, task, grader or historical score is changed.
+
+Each main-chat response is counted once, including truncation, with usage,
+cost, reasoning, answer, available request identity and monotonic duration.
+Final Harbor metadata retains `llm_attempts`. Failed/cancelled calls report
+unknown usage rather than inventing zero server work. Typed Responses reasoning
+items are preserved; summaries are not substituted for full reasoning.
+
+Length and thought-only responses use iterative recovery. The optional patched
+profile defaults to three logical calls, 49,152 received output tokens and a
+1,800-second deadline per query. No partial JSON/XML commands are executed.
+`llm_call_kwargs.lie_recovery` configures `max_attempts`, `max_output_tokens` and
+`timeout_seconds`; these client controls never go to LIE. Token bounds are
+checked between/after nonstreaming calls: one response may cross the bound,
+but it is accounted and refused before command execution. The deadline covers
+the entire query. The original outer generic-error retry decorator is removed;
+LiteLLM's internal transport retries remain external. This is a distinct
+benchmark profile, not a silent replacement of the historical run.
+
+Reasoning replay retains Harbor's explicit `interleaved_thinking` setting.
+Attempt evidence preserves both channels regardless. Context summarization and
+subagent accounting retain upstream behavior and need separate qualification.
+
+## Separate diagnostic environment
+
+The [manifest](manifest.json) pins all input/output hashes; package version
+alone is insufficient. Verify input hashes in a separate copy of Harbor, then
+from the directory containing its `harbor/` package:
+
+```sh
+patch --dry-run --fuzz=0 -p1 < /path/to/harbor-0.20.0.patch
+patch --fuzz=0 -p1 < /path/to/harbor-0.20.0.patch
+```
+
+Verify output hashes, including new `harbor/llms/recovery.py`. There is no
+import-time hook or installer. A GPU run requires its own admission/profile.
+
+[terminus-schema-profile.json](terminus-schema-profile.json) is an optional
+fragment for the agent's `llm_call_kwargs`, not a whole benchmark configuration.
+It constrains analysis, plan, commands and completion fields.
+`require_response_format=true` forwards the explicit schema even if the model
+catalog lacks capability information and disables LiteLLM's parameter dropping;
+provider refusal remains an error.
+Verify actual outgoing HTTP before claiming installed schema coverage.
+This fragment changes neither sampling nor reasoning budget. An explicit LIE
+`reasoning_budget` is a separate generation intervention needing quality tests.
+
+## Offline checks and provenance
+
+In the LIE worktree with retained evidence:
+
+```sh
+python3 compat/harbor-recovery/prepare.py
+python3 compat/harbor-recovery/test_patch.py
+```
+
+Preparation refuses changed source hashes and writes local copies only. Twelve
+synthetic controls execute patched methods: usage/history, attempt/output/time
+bounds, cancellation, transport error, schema forwarding and complete/incomplete
+Responses reasoning. They do not import installed Harbor dependencies or run
+network, terminal or model jobs. Six additional controls now use a private copy
+of the installed Harbor 0.20.0 and LiteLLM 1.103.2 against an owned ephemeral
+loopback HTTP fixture. They cover real constructors/decorators/serialization,
+schema and reasoning-budget forwarding, length/empty recovery, exact usage,
+attempt limits, deadline cancellation and the actual Terminus JSON parser.
+External connections are denied; original package hashes remain unchanged.
+These are CPU transport controls, not model or complete-task qualification.
+The full Responses SDK/history path remains a separate gate.
+
+Harbor's [v0.20.0 Apache-2.0 license](https://github.com/laude-institute/harbor/blob/v0.20.0/LICENSE)
+is retained as [harbor-LICENSE](harbor-LICENSE). Upstream patch context/removed
+lines retain that license. Synapse additions, helper and tests are MIT;
+modified files carry a change notice. Upstream code is not relabeled as MIT.

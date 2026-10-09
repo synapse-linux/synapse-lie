@@ -18,6 +18,8 @@ char *lie_wire_completion(const char *id, const char *model, int64_t created,
                           const char *content, size_t bytes, const lie_job_info *);
 char *lie_wire_chunk(const char *id, const char *model, int64_t created,
                      const char *content, size_t bytes, bool role);
+char *lie_wire_reasoning_chunk(const char *, const char *, int64_t,
+                               const char *, size_t);
 char *lie_wire_end(const char *id, const char *model, int64_t created,
                    const lie_job_info *, bool usage);
 char *lie_wire_tool_event(const char *,const char *,int64_t,

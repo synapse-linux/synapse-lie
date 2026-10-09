@@ -1,0 +1,235 @@
+{
+  "schema": "synapse-lie.reasoning-eos-host.v1",
+  "scope": "CPU synthetic fixtures NOT-INFERENCE; no GPU deployment or original-weight qualification of this correction.",
+  "source_base_commit": "1aa42c6a",
+  "source_sha256": {
+    "src/core_events.c": "a3fdcc88b5d041b0774482f025d647399dad5e8c36ed49ff6ac987c685605cb3",
+    "tests/fake_executor.c": "e8069ceb2623a77f984a91b29affb5df1492227817c8a6f3d20b614a17d3d46d",
+    "tests/test_reasoning.c": "da6b0fb87e738ee3e7909a925da4dad05a1553ebe8bc8b7445dea8478cbc8f1d",
+    "tests/test_openai_http.c": "30b9b4c8b004589e7f837333f7fae2f53308d8953b25bea5ddb60578ac6b9cfc",
+    "docs/reference/EVENTS.md": "a5d85d30e3b6d81ea0bdd05d8fc4c150e4256cc3521931a7a1db549302b9db66"
+  },
+  "behavior": "Natural EOS in plain thought-only output preserves reasoning/usage and completes STOP. Required/named tools and structured output still validate; LENGTH remains LENGTH. No fabricated answer or callable tool.",
+  "upstream_behavior_reference": {
+    "repository": "https://github.com/gufo-org/gufo",
+    "commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "path": "src/cli/serve/openai_chat.cpp",
+    "sha256": "90d5fcbfc1786d09c8710a864535e497f5426d59e15d1600d602b84a1dcab72f",
+    "functions": [
+      "ParseGeneration",
+      "NonStreamingResponse",
+      "StreamingTextFilter"
+    ],
+    "source_copied_into_LIE": false
+  },
+  "normal_and_unsuppressed_ASan_UBSan_passed_tests": [
+    "core-reasoning-channel-history",
+    "core-semantic-events",
+    "openai-generation-state-http",
+    "openai-generation-state-mtp-http",
+    "semantic-http-contract",
+    "semantic-mtp-http-contract"
+  ],
+  "coverage": [
+    "AR/MTP core and HTTP JSON/SSE",
+    "Chat/Responses thought-only and partial delimiter EOS",
+    "history/replay and physical token accounting",
+    "required/named tools and JSON object/schema failure",
+    "optional/disabled tools, length and existing cancellation controls"
+  ],
+  "commands": {
+    "build-asan.json": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-asan",
+        "--parallel",
+        "2",
+        "--target",
+        "test-reasoning",
+        "test-core-events",
+        "test-openai-http",
+        "test-synthetic-server",
+        "test-event-http",
+        "test-event-mtp-http"
+      ],
+      "actual_exit_code": 0
+    },
+    "build-host.json": {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/reasoning-host",
+        "--parallel",
+        "2",
+        "--target",
+        "test-reasoning",
+        "test-core-events",
+        "test-openai-http",
+        "test-synthetic-server",
+        "test-event-http",
+        "test-event-mtp-http"
+      ],
+      "actual_exit_code": 0
+    },
+    "retry-asan.json": {
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "build/reasoning-asan",
+            "--parallel",
+            "2",
+            "--target",
+            "test-openai-http"
+          ],
+          "actual_exit_code": 0
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/reasoning-asan",
+            "--output-on-failure",
+            "-R",
+            "^openai-generation-state(-mtp)?-http$"
+          ],
+          "actual_exit_code": 8
+        }
+      ],
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:abort_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+      "LSAN_OPTIONS": "exitcode=23"
+    },
+    "retry-host.json": {
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "build/reasoning-host",
+            "--parallel",
+            "2",
+            "--target",
+            "test-openai-http"
+          ],
+          "actual_exit_code": 0
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/reasoning-host",
+            "--output-on-failure",
+            "-R",
+            "^openai-generation-state(-mtp)?-http$"
+          ],
+          "actual_exit_code": 8
+        }
+      ],
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:abort_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+      "LSAN_OPTIONS": "exitcode=23"
+    },
+    "retry2-asan.json": {
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "build/reasoning-asan",
+            "--parallel",
+            "2",
+            "--target",
+            "test-openai-http"
+          ],
+          "actual_exit_code": 0
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/reasoning-asan",
+            "--output-on-failure",
+            "-R",
+            "^openai-generation-state(-mtp)?-http$"
+          ],
+          "actual_exit_code": 0
+        }
+      ],
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:abort_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+      "LSAN_OPTIONS": "exitcode=23"
+    },
+    "retry2-host.json": {
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "build/reasoning-host",
+            "--parallel",
+            "2",
+            "--target",
+            "test-openai-http"
+          ],
+          "actual_exit_code": 0
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/reasoning-host",
+            "--output-on-failure",
+            "-R",
+            "^openai-generation-state(-mtp)?-http$"
+          ],
+          "actual_exit_code": 0
+        }
+      ],
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:abort_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+      "LSAN_OPTIONS": "exitcode=23"
+    },
+    "test-asan-1.json": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-asan",
+        "--output-on-failure",
+        "-R",
+        "^(core-reasoning-channel-history|core-semantic-events|openai-generation-state(-mtp)?-http|semantic(-mtp)?-http-contract)$"
+      ],
+      "actual_exit_code": 8,
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:abort_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+      "LSAN_OPTIONS": "exitcode=23",
+      "scope": "CPU fixtures; no GPU or model inference"
+    },
+    "test-host-1.json": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/reasoning-host",
+        "--output-on-failure",
+        "-R",
+        "^(core-reasoning-channel-history|core-semantic-events|openai-generation-state(-mtp)?-http|semantic(-mtp)?-http-contract)$"
+      ],
+      "actual_exit_code": 8,
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:abort_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+      "LSAN_OPTIONS": "exitcode=23",
+      "scope": "CPU fixtures; no GPU or model inference"
+    }
+  },
+  "retained_failures": "Initial HTTP assertions incorrectly expected one Responses item, then forbade empty output_text.delta. Existing empty message envelope retained; tests corrected to require zero answer bytes. Initial/retry exit 8 records preserved. Final HTTP tests pass in both builds.",
+  "ABI_changes": false,
+  "causal_limits": "No proof that this defect caused the original four semantic errors; their raw replies were not retained. Does not fix repeated reasoning or malformed answer JSON.",
+  "raw_evidence": {
+    "path": "docs/development/validation/raw/reasoning-eos-host-2026-10-09.tar.gz",
+    "sha256": "e26540a8a717f42c15ed0b3bf37668c1632c2dff548f2484ed839d4c18af63ff",
+    "bytes": 35256,
+    "files_verified": 26
+  }
+}

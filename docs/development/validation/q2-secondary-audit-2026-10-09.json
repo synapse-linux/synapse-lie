@@ -1,0 +1,509 @@
+{
+  "schema": "synapse-lie.q2-secondary-audit.v1",
+  "scope": "Source audit and local CPU diagnostics only; NOT-INFERENCE. Read-only observation of the existing admitted Q2 task.",
+  "parent_commit": "239c4d4513d72ab2af724be32093a853ae714abf",
+  "runtime_patch": false,
+  "remote_workload_changed": false,
+  "new_GPU_run": false,
+  "source_sha256": {
+    "src/records.c": "dd6a70064df70adf6bd9aeafcbbf19dc40fcb44f1f4e93f2a423f1aaa7d8fbd8",
+    "src/worker.c": "191ebd615bef2e2c2cc8aba03e66e13e26ad66e962bd4964ed6a4a4a82f549c4",
+    "src/server.c": "b497054a74ed9517b91cf67c13b6efad8743e41b27db6f3d5cef270d1ceace0b",
+    "include/lie/core.h": "2d541e496cffd5ce1068ac384a6941c387f79e0201e49cc55606e4af10c2a531",
+    "include/lie/records.h": "bdd70da05927051adb0d250535aa8c599b3fb2541aa9d2d5d58ceedfb57d2444",
+    "src/sampling.c": "f2faac79a00fb7b74217283ae3782041c46af9fcce4d64f796b5015f6e0b1439",
+    "src/sampling_history.c": "e66e74c690d274804e17b3127ddb0bf5837c7f3403a76e2980b99e1a13578398",
+    "src/sampling_distribution.c": "9e459e1c14dc20c44a132a57401e84120a70495c28b963b33667d57f9ec0592b",
+    "src/sampling_storage.c": "97cc0eacf33b28f50f8e7a839e8dd5984182c1ea3b3f4f4b3eba4e5df84e3eb0",
+    "adapters/gufo.cpp": "d99827c26ce80dc4f6eb82998e19fbb84f9d258f8697309594679fcad4803527",
+    "adapters/gufo_sampling.hpp": "87e637cadcf94059ca4059dcf54b99c91594f02138d4b64bb790dc8edf563346",
+    "adapters/gufo_history.hpp": "01010ad8767be8a687915e2a6f5060649826cb7ab87366edd6ce68992bf5b93f",
+    "adapters/gufo-state/access.hpp": "a3f9b8f8fabd74cdd1b31622eda6ac7bdf97ff1c70d047827103010aaa088c3e",
+    "tests/fake_executor.c": "e8069ceb2623a77f984a91b29affb5df1492227817c8a6f3d20b614a17d3d46d",
+    "tests/test_sampling.c": "e16bc769d6be32526afa203f00b09432077b968f3eff439df0b1246baa6f6c77",
+    "tests/test_sampling_history.c": "99f28e2b25173760a2c9319c6143078605bbfc5339e15b0e4f3f0fc496f0e6c8",
+    "tests/test_sampling_distribution.c": "40c72a4ce28dd17c2cfbdc3b4af23180e23b438771a94e30ae88b1b02b4820c3",
+    "tests/test_sampling_storage.c": "262b5277ce23d1771419e6daf7a45ddf6c203c4ba3a1296883db0bcd7b902d92",
+    ".deps/gufo-f783fedb/src/core/sampling.cpp": "16fd66465127d137240eb5b5ab984cbacab0788909000adc99926d40dae89248",
+    "README.md": "3be3f2cbc911b2dc13e6e915aaaabafe6a8cdd747ab3dfc0e5a939b865045e3f",
+    "docs/guides/USAGE.md": "b41e614d8cd44dfd3f826719643d1669288ed28b7975bc350f53855cf72be2bc"
+  },
+  "collateral_fixes": [
+    {
+      "id": "AUD-01",
+      "priority": "P1",
+      "state": "OPEN_NOT_PATCHED",
+      "owner_boundary": "LIE shared retained-record core",
+      "trigger": "Native caller inserts a max_tokens=0 record, then attaches a job admitted with policy max_output_tokens=40000 and context65536.",
+      "observed": "Default record journal refuses after32820 events and cancels the job, with32821 generated tokens. Identical core request with record reservation resolved to40000 completes all40000 tokens and retires normally.",
+      "normal": {
+        "argv": [
+          "evidence/q2-secondary-audit/record-policy-probe"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 58.625
+        },
+        "elapsed_s": 77.39706780575216
+      },
+      "sanitizers": {
+        "argv": [
+          "evidence/q2-secondary-audit/record-policy-probe-asan"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 56.125
+        },
+        "elapsed_s": 77.27908520493656
+      },
+      "normal_witness": "record_budget=default policy=40000 request_max=0 collector_failed=1 journal_events=32820 terminal_record=0 generated=32821 finish=3\nrecord_budget=resolved policy=40000 request_max=0 collector_failed=0 journal_events=40000 terminal_record=1 generated=40000 finish=2\nRETAINED_RECORD_POLICY_MISMATCH_REPRODUCED_NOT_INFERENCE\n",
+      "sanitizer_witness": "record_budget=default policy=40000 request_max=0 collector_failed=1 journal_events=32820 terminal_record=0 generated=32821 finish=3\nrecord_budget=resolved policy=40000 request_max=0 collector_failed=0 journal_events=40000 terminal_record=1 generated=40000 finish=2\nRETAINED_RECORD_POLICY_MISMATCH_REPRODUCED_NOT_INFERENCE\n",
+      "initial_attempt": {
+        "result": {
+          "argv": [
+            "evidence/q2-secondary-audit/record-policy-probe"
+          ],
+          "child_exit_code": -6,
+          "exit_code": -6,
+          "reason": null,
+          "peak_c": {
+            "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+            "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+            "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+            "/sys/class/hwmon/hwmon8/temp1_input": 49.625
+          },
+          "elapsed_s": 10.491279289126396
+        },
+        "shell_exit_code": 250,
+        "cause": "Diagnostic loop limited to20000 consumer polls; assertion abort before completing the long synthetic request. Retained v1 source and log; raised to200000 polls without changing production code."
+      },
+      "current_Q2_cause": false,
+      "reason": "Current task uses Chat at16384. HTTP already resolves the reservation bound before record insertion.",
+      "next": "Resolve and account for the admitted output bound in the shared record contract; qualify lower/higher policies, admission races, budget refusal, cancellation and replay before removing HTTP compensation."
+    },
+    {
+      "id": "AUD-02",
+      "priority": "P1",
+      "state": "OPEN_NOT_PATCHED",
+      "owner_boundary": "External Harbor client/evaluation accounting",
+      "trigger": "finish_reason=length throws before Chat.chat receives the usage.",
+      "CPU_reproduction": {
+        "scope": "CPU transport fixture executing exact retained method bodies; NOT-INFERENCE",
+        "sources": {
+          "evidence/halo-reasoning-core19-q2-20261009-r1/installed-harbor-reference/llms/lite_llm.py": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+          "evidence/halo-reasoning-core19-q2-20261009-r1/installed-harbor-reference/llms/chat.py": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1"
+        },
+        "limitation": "No real LiteLLM network stack, retry decorators, model or Terminus task execution. The exception type is a fixture with the constructor used by the retained method.",
+        "cases": [
+          {
+            "finish_reason": "length",
+            "content": "",
+            "provider_usage": {
+              "prompt_tokens": 23,
+              "completion_tokens": 17,
+              "cache_tokens": 5,
+              "cost_usd": 0.125
+            },
+            "chat_usage": {
+              "input": 0,
+              "output": 0,
+              "cached": 0,
+              "cost": 0.0
+            },
+            "exception": "OutputLengthExceededError",
+            "exception_retains_usage": false,
+            "exception_retains_reasoning": false,
+            "chat_messages": []
+          },
+          {
+            "finish_reason": "length",
+            "content": "{\"partial\":",
+            "provider_usage": {
+              "prompt_tokens": 23,
+              "completion_tokens": 17,
+              "cache_tokens": 5,
+              "cost_usd": 0.125
+            },
+            "chat_usage": {
+              "input": 0,
+              "output": 0,
+              "cached": 0,
+              "cost": 0.0
+            },
+            "exception": "OutputLengthExceededError",
+            "exception_retains_usage": false,
+            "exception_retains_reasoning": false,
+            "chat_messages": []
+          },
+          {
+            "finish_reason": "stop",
+            "content": "{\"ok\":true}",
+            "provider_usage": {
+              "prompt_tokens": 23,
+              "completion_tokens": 17,
+              "cache_tokens": 5,
+              "cost_usd": 0.125
+            },
+            "chat_usage": {
+              "input": 23,
+              "output": 17,
+              "cached": 5,
+              "cost": 0.125
+            },
+            "exception": null,
+            "exception_retains_usage": false,
+            "exception_retains_reasoning": false,
+            "chat_messages": [
+              {
+                "role": "user",
+                "content": "fixture prompt"
+              },
+              {
+                "role": "assistant",
+                "content": "{\"ok\":true}"
+              }
+            ]
+          }
+        ],
+        "result": "PASS"
+      },
+      "next": "Retain every attempt usage and raw response; preserve original harness totals separately and reconcile finalized per-trial core deltas. Do not change a running or historical reference task."
+    },
+    {
+      "id": "AUD-03",
+      "priority": "P2",
+      "state": "OPEN_NOT_PATCHED",
+      "owner_boundary": "LIE documentation",
+      "observed": "README and Usage still state a4096-token ceiling while LIE_CORE_DEFAULT_OUTPUT is16384 and runtime policy is configurable.",
+      "next": "Align current prose with configured output policy and model metadata; retain historical profile values."
+    }
+  ],
+  "sampling_checks": {
+    "commands": [
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/reasoning-host",
+          "--parallel",
+          "1",
+          "--target",
+          "test-sampling",
+          "test-sampling-history",
+          "test-sampling-storage",
+          "test-sampling-distribution"
+        ],
+        "actual_exit_code": 0,
+        "elapsed_s": 0.27137312665581703
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/reasoning-host",
+          "-V",
+          "-R",
+          "^c17-(dense-sampling-contract|sampling-history-contract|sampling-storage-ownership|sampling-distribution-contract)$"
+        ],
+        "actual_exit_code": 0,
+        "elapsed_s": 0.1111075235530734
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/reasoning-asan",
+          "--parallel",
+          "1",
+          "--target",
+          "test-sampling",
+          "test-sampling-history",
+          "test-sampling-storage",
+          "test-sampling-distribution"
+        ],
+        "actual_exit_code": 0,
+        "elapsed_s": 0.6569682285189629
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/reasoning-asan",
+          "-V",
+          "-R",
+          "^c17-(dense-sampling-contract|sampling-history-contract|sampling-storage-ownership|sampling-distribution-contract)$"
+        ],
+        "actual_exit_code": 0,
+        "elapsed_s": 0.25455570686608553
+      }
+    ],
+    "scope": "CPU only; NOT-INFERENCE",
+    "sanitizer_environment": {
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:abort_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+      "LSAN_OPTIONS": "exitcode=23"
+    }
+  },
+  "sampling_scope": "Four CPU contracts in normal and sanitizer builds: dense sampling, history, storage, distributions. Source inspection finds no missing per-request sampler reset; plain greedy finite-value and tie ordering follows the pinned reference. No new original-Q2 logit parity is established.",
+  "trajectory_snapshot": {
+    "source": "evidence/halo-eos-core19-q2-first-20261009-r1/trajectory-audit.json",
+    "agent_responses": 5,
+    "command_batches": 3,
+    "commands": 6,
+    "reported_completion_tokens": 30196,
+    "reasoning_only_completion_tokens": [
+      11240,
+      13382
+    ],
+    "task_pass": null,
+    "interpretation": "Agent resumes commands after two recorded thought-only responses and an earlier dropped length response. This does not isolate EOS correction causality or prove a verifier pass."
+  },
+  "latest_read_only_status": {
+    "utc": "2026-10-09T11:35:16Z",
+    "session": "RUNNER",
+    "agent_responses": 6,
+    "task_result": null,
+    "scheduler": {
+      "mode": "single-owner-reactive-ready-batch",
+      "queued": 0,
+      "active": 1,
+      "output_blocked": 0,
+      "executor": {
+        "scope": "owner_dispatch_intervals",
+        "phase": "decode",
+        "prefill_started": 18,
+        "prefill_returned": 18,
+        "decode_started": 68432,
+        "decode_returned": 68431,
+        "mtp_drafted_tokens": 0,
+        "mtp_accepted_tokens": 0,
+        "decode_batches": 0,
+        "decode_batch_rows": 0,
+        "decode_single_calls": 68432,
+        "cancel_during_prefill": 0,
+        "cancel_during_decode": 0
+      },
+      "max_active": 1,
+      "admission_capacity": 8,
+      "generated_tokens": 68417,
+      "reasoning_tokens": 66986,
+      "completed": 15,
+      "cancelled": 0,
+      "failed": 0,
+      "output_validation_errors": 0
+    }
+  },
+  "remaining_causal_gate": "Matched original-Q2 physical input and prefill frontiers for cold-versus-restored state. The prepared cache v2 plan remains unadmitted; no quantization cause established.",
+  "raw_archive": {
+    "path": "docs/development/validation/q2-secondary-audit-2026-10-09.raw.tar.gz",
+    "bytes": 66024,
+    "sha256": "08c986132a9996c5f8419a31b059070c027cb8ca790a4792824d8ff9e1836518",
+    "members": [
+      {
+        "path": "evidence/halo-eos-core19-q2-first-20261009-r1/task-status-followup-audit.json",
+        "bytes": 35694,
+        "sha256": "e5a2fff33ee767e6dadfc38a960d756442c31d7a49d28ec0a0e009e698681812"
+      },
+      {
+        "path": "evidence/halo-eos-core19-q2-first-20261009-r1/task-status-secondary-audit-final-command.json",
+        "bytes": 44,
+        "sha256": "b86b8c1fb42d6786c8299ce58192a2e55244f695cc8733cd09944e221a08ac9e"
+      },
+      {
+        "path": "evidence/halo-eos-core19-q2-first-20261009-r1/task-status-secondary-audit-final.json",
+        "bytes": 58850,
+        "sha256": "2eb1d6316bdaae723719e19fcd8a9d91cee623c5a00a6efb69fea2ad78274971"
+      },
+      {
+        "path": "evidence/halo-eos-core19-q2-first-20261009-r1/trajectory-audit-command.json",
+        "bytes": 44,
+        "sha256": "b86b8c1fb42d6786c8299ce58192a2e55244f695cc8733cd09944e221a08ac9e"
+      },
+      {
+        "path": "evidence/halo-eos-core19-q2-first-20261009-r1/trajectory-audit.json",
+        "bytes": 133538,
+        "sha256": "21bbb0538a2c271dd1ced228f44f436e2dedea543b5c82cbaa59d99f32d28364"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/asan-sampling-0.log",
+        "bytes": 1024,
+        "sha256": "e32e70b6b014c39fdfb0ee2e11b27c9b3afaf37d31d39c2b84ea2d7160e11026"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/asan-sampling-1.log",
+        "bytes": 2961,
+        "sha256": "c632e18e42e5fd83726cc54f22d4ef4644af65cf599b7a284969904e9fc84fd0"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/harbor-length-audit.py",
+        "bytes": 4832,
+        "sha256": "3468f3640f692d7c4679486fa95ee53294cd8719d93c956bca84e79216dce1fb"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/harbor-length-result.json",
+        "bytes": 2308,
+        "sha256": "34b4c750ae6b3ff7b7fe407bbbdc01670d8785a1a3bd73a754386cea9d9668ce"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/harbor-length.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/harbor-length.log",
+        "bytes": 92,
+        "sha256": "2153359a769d30b7f2ad9f66d095e773be462e9b81f6ba01f8c6cef64500bc53"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/host-sampling-0.log",
+        "bytes": 457,
+        "sha256": "516123baa15b41263c12a3e013a4aa1688b2268450484944bfde420467de9fbb"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/host-sampling-1.log",
+        "bytes": 2961,
+        "sha256": "0a3a226a8a418c175b323a2d3e126475eb154253cafe42df2979d90f446b0b5c"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-asan-build.json",
+        "bytes": 1068,
+        "sha256": "bdc19a998ec8e99a9b2d4e4eb8ff9bf43f0ba09d74f07b7555e6b5d3e011f8ed"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-asan-build.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-asan-thermal/command.log",
+        "bytes": 322,
+        "sha256": "c15060c7ffd9c8c228eea3c48e74994028c00412d43beec096c58f773af84084"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-asan-thermal/plan.json",
+        "bytes": 892,
+        "sha256": "26b7e17f1617ef5043c19d3705efce604c411b6293d72dc78f0de82b4521979f"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-asan-thermal/result.json",
+        "bytes": 391,
+        "sha256": "6a18208bf87d7f44c00b692c00261698d5157151a92591afa7fbe98fecb1b50a"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-asan-thermal/temperatures.jsonl",
+        "bytes": 46174,
+        "sha256": "c501745c64acf4312c37677a2983f9ef82d8cd78fbf6f86e8c106bf7c1dfabc8"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-build-r2.json",
+        "bytes": 1026,
+        "sha256": "0fa8024d6cd7a7042e259609f3c74818f4ecb02b7dd22ff815187859a3e6f557"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-build-r2.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-build.json",
+        "bytes": 1026,
+        "sha256": "0fa8024d6cd7a7042e259609f3c74818f4ecb02b7dd22ff815187859a3e6f557"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-build.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-probe-v1.c",
+        "bytes": 2557,
+        "sha256": "6831fea7ba0a2ef6b6c6f9e3e6bc604a539b6b2d3a1b7f53190853a46d94d3bd"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-probe.c",
+        "bytes": 2592,
+        "sha256": "eb60cb9b76ff50ca5844e9f8334ddd660d87ad8362c115eaa2ff7e66203c0c8e"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-thermal/command.log",
+        "bytes": 119,
+        "sha256": "861ed1f19a1f7738e513b7620b72a09bd2b352722e48ad9b4dc278796ff8c3bd"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-thermal/plan.json",
+        "bytes": 880,
+        "sha256": "f27c9017355dac029e3fa181158aa52811544a93fa1bbc8cd9619ca8e5332911"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-thermal/result.json",
+        "bytes": 389,
+        "sha256": "2527b7fa6a07762249b5edf48b24464ee59837a231a19ddd378e1e535c4ac8e2"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-thermal/temperatures.jsonl",
+        "bytes": 7291,
+        "sha256": "9ac0f6186792177b02cfcd95b5b32e9220fb5ac138b3fcdc94d64988c302057c"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-thermal-r2/command.log",
+        "bytes": 322,
+        "sha256": "c15060c7ffd9c8c228eea3c48e74994028c00412d43beec096c58f773af84084"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-thermal-r2/plan.json",
+        "bytes": 881,
+        "sha256": "2142da1578143da724737db6d6cf0881e8ec580b63870f60bc64709976239b90"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-thermal-r2/result.json",
+        "bytes": 386,
+        "sha256": "b24038c50400a7eccd7a00d01bc7826a30e2742162da5e1fdb98fefb8480c639"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/record-policy-thermal-r2/temperatures.jsonl",
+        "bytes": 46184,
+        "sha256": "d868803b289dd7218e34cd58b71df75f6a0dec99691fab5537162cf6a82a9a9e"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/run-sampling.py",
+        "bytes": 1395,
+        "sha256": "67b9c6bd6a527b9b1a380fc0d86cd904ec5eabdcc2c95047c77915bd709d2e4f"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/sampling-commands.json",
+        "bytes": 1633,
+        "sha256": "0de0db3313e36af6c3459be98b569d3ff362f9f317ae02a9331bb4d40d7884ec"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/sampling-thermal/command.log",
+        "bytes": 970,
+        "sha256": "21f4107365785140cb8cb15212995066639ea52c1824f951c4cc0cad57957f8f"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/sampling-thermal/plan.json",
+        "bytes": 908,
+        "sha256": "dd87e485cadaea2e1c74c327a26a21c47c2c5cbfca66b989e3ebace464102d6a"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/sampling-thermal/result.json",
+        "bytes": 407,
+        "sha256": "b3bb25eda137fde38fd1f606bda068b21199ead06d38259fadfb2b467f2d7d8b"
+      },
+      {
+        "path": "evidence/q2-secondary-audit/sampling-thermal/temperatures.jsonl",
+        "bytes": 2435,
+        "sha256": "34a2a120e845f56f01c4bde271e2162c3013ea5c33e7b381b3e2145e05729ad3"
+      }
+    ]
+  }
+}

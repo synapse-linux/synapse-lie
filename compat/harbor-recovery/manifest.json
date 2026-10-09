@@ -1,0 +1,24 @@
+{
+  "schema": "synapse-lie.harbor-compat.v1",
+  "harbor": "0.20.0",
+  "litellm": "1.103.2",
+  "source": "retained installed reference, not a new upstream version",
+  "files": {
+    "harbor/llms/lite_llm.py": {
+      "before_sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+      "after_sha256": "7661a0fa76dc83efee1e528c9ce962d0668ed5557d90a0fa0a81fe6eba17c94f"
+    },
+    "harbor/llms/chat.py": {
+      "before_sha256": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+      "after_sha256": "92d8394b5cbff712626413589bd8e061583949c4fbcf16aca81f4b0e1f6e5cda"
+    },
+    "harbor/agents/terminus_2/terminus_2.py": {
+      "before_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+      "after_sha256": "408b74f4b92b4b7a278628a723862801655a07513c8778d2cdcf5393762547cf"
+    },
+    "harbor/llms/recovery.py": {
+      "before_sha256": null,
+      "after_sha256": "8b443f2388cefbcdf160e4fda51cc7f129d1d680d339e972143a123e0777b741"
+    }
+  }
+}

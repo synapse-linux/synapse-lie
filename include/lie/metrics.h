@@ -34,6 +34,9 @@ lie_metric_status lie_metrics_register(lie_metrics *, const lie_metric_spec *,
                                       const lie_tag *, size_t, lie_meter *);
 lie_metric_status lie_counter_add(lie_metrics *, lie_meter, double increment);
 lie_metric_status lie_gauge_set(lie_metrics *, lie_meter, double value);
+/* Explicit unavailable state: JSON null and Prometheus NaN. A later finite
+ * gauge_set restores availability. Never substitutes a fabricated zero rate. */
+lie_metric_status lie_gauge_unset(lie_metrics *, lie_meter);
 lie_metric_status lie_timer_record(lie_metrics *, lie_meter, double seconds);
 /* All returned strings are caller-owned (free). One coherent registry snapshot
  * per export, copied under a short mutex; serialization happens after unlock. */

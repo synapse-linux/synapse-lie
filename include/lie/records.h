@@ -15,6 +15,8 @@ typedef struct {
   bool done, background;
   int64_t created;
   lie_job_info info;
+  const char *reasoning_content;
+  size_t reasoning_bytes;
 } lie_record_view;
 /* One owning client reactor, no HTTP types or additional threads. Retained
  * records and active jobs have separate lifetimes. All returned views are
@@ -29,7 +31,10 @@ lie_record *lie_records_get(lie_records *, const char *id, int64_t now);
 bool lie_records_delete(lie_records *, const char *id);
 void lie_record_release(lie_record *);
 bool lie_record_charge(lie_record *,size_t bytes); /* Additional retained client projection. */
-/* Transfers the consumer's job reference; that job has one semantic consumer.
+/* Atomically reserves the admitted job's output capacity and retained storage,
+ * then transfers the consumer's job reference. AUTO records defer their output
+ * reservation until this call; no compile-time or current-policy guess is used.
+ * A refusal leaves record/quota/job ownership unchanged. The job has one semantic consumer.
  */
 bool lie_record_attach(lie_record *, lie_job *);
 lie_job *lie_record_job(lie_record *);
