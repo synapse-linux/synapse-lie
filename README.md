@@ -132,6 +132,9 @@ frozen, locally checked `.157` component window can compare all three raw
 The [128K source work budget](docs/GLM53-INDEX-128K-WORK-BUDGET.md) counts
 score-matrix traversals separately from exact-dot work, to guide the next
 original-model diagnostic.
+A [conditional exact-winner cutoff](docs/GLM53-EXACT-WINNER-BOUND.md) is
+proved and toy-checked offline as a possible way to reduce over-refinement;
+its extra pass and actual model benefit remain unmeasured.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
 was tested on the original antirez GLM Q2 model with the same 16K physical

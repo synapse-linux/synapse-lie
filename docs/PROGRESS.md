@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM exact-winner cutoff theorem, source-only — 2026-10-09 UTC
+
+A two-pass refinement candidate can compute the original-order exact scores
+of the 512 approximate winners before scanning losers. Under the same global
+error allowance already used by the current bounded indexer, the exact
+winner minimum gives a candidate set that cannot be larger than the current
+rank-minus-2E set and cannot omit a true exact top-512 row. A deterministic
+59,049-case finite toy enumeration checked inclusion and tie behavior; 25,380
+toy cases retained fewer candidates. The first coarse-grid run exited 1 only
+because it had no strict-reduction example; both exits are preserved. This
+is conditional mathematics, not proof of gfx1151's error envelope, original
+GLM candidate density or GPU speed. The first pass needs a winner mask or
+equivalent scratch to avoid duplicate dot work; implementation waits for
+original-model 128K candidate counts. Q2 Core-19 r8 is admitted on `.157`,
+and GLM maintains exact NON USE. [Proof, cost and limits](GLM53-EXACT-WINNER-BOUND.md).
+
 ## GLM DPP .157 hold for Q2 Core-19 r8 — 2026-10-09 UTC
 
 Q2/main proposed a new `.157` Core-19 r8 window with frozen plan SHA256
