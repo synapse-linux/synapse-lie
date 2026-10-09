@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## KV8 attention original shared exchange source — 2026-10-09
+
+The selected quantized chunk now uses the retained original `_chunks` PTX's
+exact shared-memory writer and reader address formulas for its final
+MMA-to-blocked conversion. It requests eight four-FP32 shared stores and
+eight four-FP32 shared loads per lane, then six four-FP32 global stores for
+the 12 live heads when the output loan is aligned. A HOST-only exhaustive
+mapping check found 4096 unique shared words in 16 KiB and 3072 unique,
+correctly mapped live output words for each tested chunk/KV-group pair.
+Global head indexing follows the original Python and TTGIR addition; the
+cached PTX's first two head addresses use `or.b32`, whose runtime effect
+requires separate generated-code validation. This source has no CUDA compile,
+GPU output, fault or throughput qualification.
+[Source receipt](benchmarks/2026-10-09/kv8-partial-output-original-layout-source.json).
+
 ## KV8 attention partial-output layout source — 2026-10-09
 
 The selected original `_chunks` PTX transposes its accumulator through shared
@@ -13,9 +28,10 @@ requests aligned four-FP32 stores for the 12 live heads. A four-byte-aligned
 output loan retains a scalar fallback. A HOST-only exhaustive address check
 found 4096 unique staged values and 3072 unique live output values, each read
 from its writer.
-The original compiler's exact swizzle is still an open generated-layout item.
-CUDA compilation, GPU outputs, fault equivalence and throughput for this edit
-remain unverified. [Source receipt](benchmarks/2026-10-09/kv8-partial-output-layout-source.json).
+This earlier derived swizzle has since been replaced by the exact cached
+original shared writer/reader formulas above. CUDA compilation, GPU outputs,
+fault equivalence and throughput for both source edits remain unverified.
+[Earlier source receipt](benchmarks/2026-10-09/kv8-partial-output-layout-source.json).
 
 ## KV8 attention Q/scale fault admission source — 2026-10-09
 

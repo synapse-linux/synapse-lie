@@ -185,6 +185,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   of identical generated addresses. The new CUDA source is uncompiled and
   unrun; numerical and throughput acceptance remain open.
   [Source receipt](benchmarks/2026-10-09/kv8-partial-output-layout-source.json).
+- [x] The later selected KV8/KV4 source replaces that derived swizzle with the
+  cached original `_chunks` PTX's exact shared writer/reader layout. A HOST
+  mapping check covers 4096 unique staged and 3072 unique live output words
+  per tested chunk/KV-group pair. Native global head addresses retain the
+  additive original Python/TTGIR semantics; cached PTX uses `or.b32` on its
+  first two head addresses, so generated-code and numerical acceptance are
+  still open. This latest source is uncompiled and unrun.
+  [Source receipt](benchmarks/2026-10-09/kv8-partial-output-original-layout-source.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus
