@@ -5,17 +5,19 @@
   "source_checkpoint": "0c0a721b",
   "performance_host": "192.168.5.157",
   "non_use_during": {
-    "label": "halo-reasoning-core19-q2-20261009-r1",
-    "manifest_sha256": "206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671",
+    "label": "halo-reasoning-build-20261009-r2",
+    "manifest_sha256": "0222591685890d9c30aea03035ca35d0edb1bae57745413e0d97b3b0624ad22a",
     "through": [
       "stage",
-      "run",
+      "masked_gpu_compile",
       "collection_and_hash",
       "independent_review",
       "whole_group_and_container_strong_closure",
       "original_five_fd_release",
       "four_final_notices"
-    ]
+    ],
+    "exact_declaration": "config/glm53-non-use-157-halo-reasoning-build-20261009-r2.json",
+    "codex_queue_delivery_claimed": false
   },
   "admission_required_after_non_use": true,
   "fixed_input": {
@@ -34,7 +36,8 @@
     "saved_candidate_sha256": "c9a4b6d70416401e335086029f3e97dc8bc8bc5787fb2c908f2be47ca289f12e",
     "saved_scalar_bench": "run/glm53-index-wmma-bound-r1/parent/synapse-lie-bench",
     "saved_scalar_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
-    "gate": "Full selected-order and numerical fixture first; then matched original-model control/candidate rates and independent logits/state/quality. Preserve both earlier 177.532 and 259.881 candidate PP observations."
+    "gate": "Run the saved full selected-order numerical fixture first. After fresh GPU admission, compare the saved scalar and candidate binaries on the same original 16384 physical IDs with synapse-lie-bench --suite core, context 32768, chunk 2048, users 1, tg 128, warmups 0, repetitions 1 and kv-cache-ram-mb 0. Compare confirmed IDs and complete PP/TG; preserve the prior 177.532 and 259.881 candidate PP observations. This does not qualify full logits, state or task quality.",
+    "full_logits_gate": "Open: GLM lie_backend_prefix_state_supported() returns 0, so the existing --suite state cannot run; --suite core emits IDs and timing but no logits. Extend the existing benchmark to accept the fixed tokens and export frontiers, or complete GLM state support, before claiming full-logit/state equivalence."
   },
   "priority_2_iq2_scale_reuse": {
     "numerical_fixture": "run/glm53-iq2-scale-reuse-r1/candidate/test_glm53_numeric_gpu",

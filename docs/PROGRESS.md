@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM WMMA quality gate clarified during .157 non-use — 2026-10-09 UTC
+
+GLM confirms exact non-use of `.157` for Core-19
+`halo-reasoning-build-20261009-r2`, manifest SHA256 `0222591685890d9c30aea03035ca35d0edb1bae57745413e0d97b3b0624ad22a`,
+through masked GPU compilation, collection/hash, independent review, strong
+closure, release of five original FDs and four final notices. The declaration
+is already persisted in the shared coordination record. A direct Codex queue
+reply was attempted, but the local MCP transport failed; delivery is not
+claimed. No GLM `.157` activity or future grant follows.
+
+CPU inspection confirms that both saved scalar and matrix-index WMMA bench
+binaries contain `--suite state`, but GLM advertises no prefix-state support,
+so that suite cannot run on this model. The existing `--suite core` accepts
+the exact 16,384 physical IDs and reports PP/TG and output IDs, but no full
+logits. The next gate remains the saved numerical top-512-order fixture,
+followed by a matched original-model comparison after fresh admission. Full
+logit/state and task quality remain open; 128 identical greedy IDs do not
+establish them. [Exact preparation](../config/glm53-kyojin-next-window-preparation.json).
+
 ## GLM expert grid-stride scheduler rejected offline — 2026-10-09 UTC
 
 An original-weight expert task-loop candidate reduces the 2048-token IQ2/Q2
