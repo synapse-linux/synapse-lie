@@ -347,6 +347,14 @@ Examples:
 | Logical name/type | Prometheus series |
 |---|---|
 | llm.tokens.generated / Counter | llm_tokens_generated_total |
+| llm.prefill.tokens / Counter | llm_prefill_tokens_total |
+| llm.decode.tokens / Counter | llm_decode_tokens_total |
+| llm.prefill.duration / Counter | llm_prefill_duration_seconds_total |
+| llm.decode.duration / Counter | llm_decode_duration_seconds_total |
+| llm.prefill.throughput / Gauge | llm_prefill_throughput |
+| llm.decode.throughput / Gauge | llm_decode_throughput |
+| llm.prefill.throughput.instant / Gauge | llm_prefill_throughput_instant |
+| llm.decode.throughput.instant / Gauge | llm_decode_throughput_instant |
 | llm.requests.active / Gauge (future) | llm_requests_active |
 | llm.request.duration / Timer (future) | llm_request_duration_seconds_count, _sum, _max, _bucket |
 
@@ -358,6 +366,13 @@ HELP text escapes backslash/newline. No exemplar/timestamp/OpenMetrics claim.
 Content-Type is exactly `text/plain; version=0.0.4; charset=utf-8`.
 Explicitly unavailable gauges emit `NaN`; finite updates make them available
 again. Counters/timers retain their existing finite-value requirements.
+The native monitor accepts canonical `NaN` only in these four optional
+throughput series with `TYPE gauge` metadata, and JSON null only in their VALUE
+measurements. Required readiness, uptime, counters and histograms remain finite;
+negative rates, infinities, payload NaNs and incorrect types refuse. The new
+phase token/duration meters are recognized as counters. NaN-to-finite changes
+retain the series layout identity. Both formats and the complete live native
+monitor path have [focused host/sanitizer coverage](../development/validation/prometheus-throughput-host-2026-10-09.json).
 
 ## Instrumentation actually wired now
 

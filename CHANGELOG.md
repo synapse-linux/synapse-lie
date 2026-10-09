@@ -13,6 +13,8 @@ stable release is declared. Detailed validation history is in
   and rate function. Cached prefixes stay outside executed prefill counts and
   shared decode batch time is counted once. Host/sanitizer checks pass;
   original-weight qualification of this increment remains pending.
+  The native monitor recognizes phase counters and explicitly unavailable
+  throughput gauges; HTTP tests check exact API/Prometheus rate equality.
 
 - Native C17 Qwen text prompt rendering, shared by HTTP and direct engine clients,
   preserves tool-result correlation and strict-function guidance. The default-ON

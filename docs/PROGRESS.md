@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Prometheus endpoint and native monitor — October 9, 2026
+
+The new rates/counters now have direct HTTP/Prometheus equality checks. The
+native monitor correctly recognizes per-phase counters and optional null/NaN
+gauges before generation, while keeping required measurements finite. Focused
+normal and unsuppressed sanitizer controls pass for the registry, parser and
+live native monitor in idle, measured and no-model states. An independently
+collected read-only bundle from the frozen `.157` server also passes native
+checking normally and with sanitizers. That earlier binary exports seven metric
+families and still lacks the new PP/TG gauges. The
+[receipt](development/validation/prometheus-throughput-host-2026-10-09.json)
+binds code, actual commands and saved bundle; no deployment or GPU run occurs.
+
 ## Shared core throughput and human stdout — October 9, 2026
 
 `feature/reactive-core-inference` now exposes a tagged C17 throughput snapshot,

@@ -69,6 +69,7 @@ Read the same measurements through the loopback management API:
 curl --fail http://127.0.0.1:19880/actuator/llm
 curl --fail http://127.0.0.1:19880/actuator/metrics/llm.prefill.throughput
 curl --fail http://127.0.0.1:19880/actuator/metrics/llm.decode.throughput
+curl --fail http://127.0.0.1:19880/actuator/prometheus
 ```
 
 The `.throughput` gauges expose `avg`; append `.instant` for `chunk`. API and
@@ -80,6 +81,10 @@ later be discarded, rather than end-to-end delivered throughput. Empty,
 invalid or zero-duration intervals have JSON `null` rates. Complete definitions
 are in the [metrics contract](../reference/METRICS.md#shared-core-throughput).
 The active Core-19 campaign retains its earlier frozen binary.
+Prometheus names are `llm_prefill_throughput` and `llm_decode_throughput` for
+the means, with `_instant` appended for the current intervals. The native
+`synapse-lie-monitor check --url http://127.0.0.1:19880` also verifies unavailable
+gauges before any generation. Run loopback commands on the server machine.
 
 ## Chat template
 

@@ -27,6 +27,23 @@ int main(void) {
     b = a; b.uptime_seconds = 0; CHECK(!lie_scrape_token_rate(&a, &b, 1, 1, &rate));
     b = a; b.layout_hash++; CHECK(!lie_scrape_token_rate(&a, &b, 1, 1, &rate));
     b = a; CHECK(lie_scrape_token_rate(&a, &b, 1, 1, &rate) && rate == 0);
+    char extended[4096];
+    snprintf(extended,sizeof(extended),"%s# TYPE llm_prefill_throughput gauge\nllm_prefill_throughput NaN\n",valid);
+    CHECK(!lie_prometheus_check(extended,&a,error,sizeof(error)));
+    snprintf(extended,sizeof(extended),"%s# TYPE llm_prefill_throughput gauge\nllm_prefill_throughput 1000\n",valid);
+    CHECK(!lie_prometheus_check(extended,&b,error,sizeof(error)));
+    CHECK(a.layout_hash==b.layout_hash&&lie_scrape_token_rate(&a,&b,1,1,&rate));
+    const char *unavailable_bad[]={"llm_prefill_throughput NaN\n",
+        "# TYPE llm_prefill_throughput counter\nllm_prefill_throughput NaN\n",
+        "# TYPE other gauge\nother NaN\n",
+        "# TYPE llm_prefill_throughput gauge\nllm_prefill_throughput +Inf\n",
+        "# TYPE llm_prefill_throughput gauge\nllm_prefill_throughput -1\n",
+        "# TYPE llm_prefill_throughput gauge\nllm_prefill_throughput nan\n",
+        "# TYPE llm_prefill_throughput gauge\nllm_prefill_throughput NaN(payload)\n"};
+    for(unsigned k=0;k<sizeof(unavailable_bad)/sizeof(*unavailable_bad);++k){
+        snprintf(extended,sizeof(extended),"%s%s",valid,unavailable_bad[k]);
+        CHECK(lie_prometheus_check(extended,&a,error,sizeof(error)));
+    }
     const char *bad[] = {
         "runtime_ready 0\n", "runtime_ready{a=\"unfinished\\\"} 0\n",
         "runtime_ready{a=\"x\",a=\"y\"} 0\n", "# TYPE x nonsense\n",

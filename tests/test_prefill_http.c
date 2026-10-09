@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Native management configuration fixture. Private ports; NOT-INFERENCE. */
 #include "bench_native.h"
+#include "lie/prometheus.h"
 #include <curl/curl.h>
 #include <arpa/inet.h>
 #include <errno.h>
@@ -50,26 +51,53 @@ static size_t collect(char *data,size_t size,size_t count,void *arg) {
     if(n>=sizeof(b->data)-b->bytes)return 0;
     memcpy(b->data+b->bytes,data,n);b->bytes+=n;b->data[b->bytes]=0;return n;
 }
-static json_object *exchange(unsigned port,const char *path,const char *method,
-                             const char *raw,long expected) {
+static void transfer(unsigned port,const char *path,const char *method,
+                     const char *raw,long expected,buffer *b) {
     char url[256];snprintf(url,sizeof(url),"http://127.0.0.1:%u%s",port,path);
     CURL *curl=curl_easy_init();require(curl!=NULL,"curl init");
     struct curl_slist *headers=curl_slist_append(NULL,"Content-Type: application/json");
-    require(headers!=NULL,"headers");buffer b={0};long code=0;
+    require(headers!=NULL,"headers");long code=0;
     curl_easy_setopt(curl,CURLOPT_URL,url);
     curl_easy_setopt(curl,CURLOPT_HTTPHEADER,headers);
     if(raw)curl_easy_setopt(curl,CURLOPT_POSTFIELDS,raw);
     curl_easy_setopt(curl,CURLOPT_CUSTOMREQUEST,method);
     curl_easy_setopt(curl,CURLOPT_TIMEOUT_MS,3000L);
     curl_easy_setopt(curl,CURLOPT_WRITEFUNCTION,collect);
-    curl_easy_setopt(curl,CURLOPT_WRITEDATA,&b);
+    curl_easy_setopt(curl,CURLOPT_WRITEDATA,b);
     require(curl_easy_perform(curl)==CURLE_OK,"HTTP transfer");
     curl_easy_getinfo(curl,CURLINFO_RESPONSE_CODE,&code);
     curl_slist_free_all(headers);curl_easy_cleanup(curl);
-    if(code!=expected)fprintf(stderr,"%s %s: expected %ld, received %ld: %s\n",method,path,expected,code,b.data);
+    if(code!=expected)fprintf(stderr,"%s %s: expected %ld, received %ld: %s\n",method,path,expected,code,b->data);
     require(code==expected,"HTTP status");
+}
+static json_object *exchange(unsigned port,const char *path,const char *method,
+                             const char *raw,long expected) {
+    buffer b={0};transfer(port,path,method,raw,expected,&b);
     nb_error e={0};json_object *j=nb_parse(b.data,b.bytes,&e);
     require(j!=NULL,e.message);return j;
+}
+static void prometheus(unsigned port,bool measured,double rate[2][2],unsigned requests){
+    buffer b={0};transfer(port,"/actuator/prometheus","GET",NULL,200,&b);
+    lie_scrape scrape;char error[256];
+    require(!lie_prometheus_check(b.data,&scrape,error,sizeof(error)),error);
+    const char *phase[]={"prefill","decode"};
+    for(unsigned k=0;k<2;++k){
+        for(unsigned n=0;n<2;++n){
+            char expected[256];
+            if(measured)snprintf(expected,sizeof(expected),"llm_%s_throughput%s %.17g\n",phase[k],n?"_instant":"",rate[k][n]);
+            else snprintf(expected,sizeof(expected),"llm_%s_throughput%s NaN\n",phase[k],n?"_instant":"");
+            require(strstr(b.data,expected)!=NULL,"Prometheus rate equals the same idle core/API snapshot");
+        }
+        char expected[128];snprintf(expected,sizeof(expected),"llm_%s_tokens_total %u\n",phase[k],requests*(k?2:4));
+        require(strstr(b.data,expected)!=NULL,"Prometheus confirmed token counter");
+    }
+}
+static void monitor(const char *exe,unsigned port){
+    char url[128];snprintf(url,sizeof(url),"http://127.0.0.1:%u",port);
+    pid_t child=fork();require(child>=0,"monitor fork");
+    if(!child){setenv("PATH","/nonexistent-native-monitor-test",1);execl(exe,exe,"check","--url",url,(char *)NULL);_exit(127);}
+    int status=0;while(waitpid(child,&status,0)<0)require(errno==EINTR,"monitor wait");
+    require(WIFEXITED(status)&&!WEXITSTATUS(status),"native monitor verifies live JSON/Prometheus, including unavailable gauges");
 }
 static void discard(unsigned p,const char *path,const char *method,const char *body,long status) {
     json_object_put(exchange(p,path,method,body,status));
@@ -194,9 +222,10 @@ static void stdout_rates(bool debug,double rate[2][2]){
     fclose(output);output=NULL;
 }
 int main(int argc,char **argv) {
-    require(argc==2,"server argument");atexit(cleanup);
+    require(argc==3,"server and monitor arguments");atexit(cleanup);
     require(curl_global_init(CURL_GLOBAL_DEFAULT)==CURLE_OK,"curl global init");
-    unsigned ap,mp;double rate[2][2];start(argv[1],true,true,&ap,&mp);unavailable(mp,true);
+    unsigned ap,mp;double rate[2][2]={{0}};start(argv[1],true,true,&ap,&mp);unavailable(mp,true);
+    prometheus(mp,false,rate,0);monitor(argv[2],mp);
     config(mp,4,16,1);inference(ap,1);
     discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":2}",200);
     config(mp,2,16,2);inference(ap,2);
@@ -216,9 +245,10 @@ int main(int argc,char **argv) {
     char large[1100];memset(large,' ',sizeof(large)-1);large[sizeof(large)-1]=0;
     discard(mp,"/actuator/llm/prefill","POST",large,400);config(mp,2,16,2);
     discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":16}",200);
-    config(mp,16,16,3);inference(ap,1);rates(mp,3,4,rate);stop();stdout_rates(true,rate);
+    config(mp,16,16,3);inference(ap,1);rates(mp,3,4,rate);prometheus(mp,true,rate,3);monitor(argv[2],mp);
+    stop();stdout_rates(true,rate);
     start(argv[1],true,false,&ap,&mp);inference(ap,1);rates(mp,1,1,rate);stop();stdout_rates(false,rate);
-    start(argv[1],false,false,&ap,&mp);unavailable(mp,false);
+    start(argv[1],false,false,&ap,&mp);unavailable(mp,false);prometheus(mp,false,rate,0);monitor(argv[2],mp);
     discard(mp,"/actuator/llm/prefill","GET",NULL,503);
     discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":4}",503);stop();stdout_rates(false,rate);
     curl_global_cleanup();
