@@ -38,6 +38,7 @@ typedef struct {
 } lie_cuda_modelopt_window;
 typedef struct {
     const lie_cuda_modelopt_resource_layout *layout;
+    const lie_qwen_modelopt_text_weights *catalogue;
     const lie_cuda_qwen_slot_layout *state_layout;
     const lie_cuda_qwen_slot_view *state;
     lie_cuda_qwen_buffers_view buffers[2]; /* index 0 decode, 1 prefill */

@@ -1,0 +1,67 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_MODELOPT_DECODE_H
+#define LIE_CUDA_MODELOPT_DECODE_H
+#include "lie/cuda_modelopt_resources.h"
+#include "lie/cuda_modelopt_flow.h"
+#include "lie/cuda_sampling_streams.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+#define LIE_CUDA_MODELOPT_DECODE_ABI 1u
+typedef struct lie_cuda_modelopt_decode lie_cuda_modelopt_decode;
+typedef enum {
+    LIE_MODELOPT_DECODE_IDLE,LIE_MODELOPT_DECODE_FORWARD,
+    LIE_MODELOPT_DECODE_SAMPLE,LIE_MODELOPT_DECODE_COMMIT,
+    LIE_MODELOPT_DECODE_DONE,LIE_MODELOPT_DECODE_FAILED
+} lie_cuda_modelopt_decode_phase;
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    lie_draft_sampling sampling;
+    /* Private sampler and HOST descriptors; excludes already-owned model,
+     * State, Buffers, scratch, table pipeline and shared CUDA memory. */
+    uint64_t device_budget_bytes,pinned_budget_bytes,metadata_budget_bytes;
+} lie_cuda_modelopt_decode_options;
+typedef struct {
+    uint32_t abi_version,struct_bytes,rows,remaining,stop_eos;
+    const int32_t *tokens; /* pending, then the actual draft chain */
+} lie_cuda_modelopt_decode_window;
+typedef struct {
+    uint32_t rows,kept,emitted,start_position;
+    const int32_t *picks; /* HOST picks[:rows], borrowed until release */
+} lie_cuda_modelopt_decode_result;
+typedef struct {
+    lie_cuda_modelopt_decode_phase phase;
+    uint32_t rows,kept,emitted,borrowed,failed;
+    uint64_t rounds;
+} lie_cuda_modelopt_decode_state;
+/* One serial text State, one ordered CUDA queue and the original single-stream
+ * sample_rows profile. The caller keeps cold weights, mapped tables, memory,
+ * completion and resource owner alive. This is a core inference consumer,
+ * independent of HTTP and benchmark clients; no worker or extra stream. */
+lie_status lie_cuda_modelopt_decode_create(lie_cuda_modelopt_resources *,
+    lie_cuda_memory *,lie_cuda_completion *,lie_qwen_ple_pipeline *,
+    const lie_cuda_modelopt_decode_options *,lie_cuda_modelopt_decode **,lie_error *);
+/* Admit one decode window. accepted=0 means the bounded table pipeline
+ * declined it and no GPU work was submitted. Caller tokens are copied on
+ * acceptance, so the model uses stable HOST storage through completion. */
+lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *,
+    const lie_cuda_modelopt_decode_window *,uint32_t *accepted,lie_error *);
+/* One nonblocking transition. After forward, sample_rows runs on the same
+ * CUDA queue using the completed fault seal. The first mismatched draft (or
+ * EOS when requested) decides the accepted prefix, then commit is observed
+ * before ready=1. The caller may poll the shared table/CUDA wake FDs. */
+lie_status lie_cuda_modelopt_decode_advance(lie_cuda_modelopt_decode *,
+    uint32_t *ready,lie_error *);
+lie_status lie_cuda_modelopt_decode_result_get(lie_cuda_modelopt_decode *,
+    lie_cuda_modelopt_decode_result *,lie_error *);
+/* Retire a borrowed result or deliberately drop an unread DONE result. */
+lie_status lie_cuda_modelopt_decode_release(lie_cuda_modelopt_decode *,lie_error *);
+lie_status lie_cuda_modelopt_decode_snapshot(lie_cuda_modelopt_decode *,
+    lie_cuda_modelopt_decode_state *,lie_error *);
+/* Checked teardown. An unfinished normal window is refused. A failed owner
+ * cancels only its own sampler/table/CUDA frontiers before resource release. */
+lie_status lie_cuda_modelopt_decode_close(lie_cuda_modelopt_decode **,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

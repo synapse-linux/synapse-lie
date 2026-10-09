@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+ModelOpt decode ABI 1 owns one shared-sampler profile and borrows one
+exclusive resource ticket for its lifetime. `begin` copies a pending token
+and optional draft chain; `advance` progresses table, CUDA forward, sampling
+and commit frontiers without blocking. A DONE result loans HOST picks through
+`release`. Failed teardown aborts only its own sampler and flow before
+retiring the resource ticket. The caller keeps model, tables, memory and
+completion alive through checked close.
+
+
 ModelOpt step ABI 2 accepts `commit.keep=0` only for decode. It submits
 stage/compute/status without changing HOST State position/history/bank. Flow
 ABI 1 then requires completed output retirement followed by `commit(keep)`

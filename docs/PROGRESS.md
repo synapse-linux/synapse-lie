@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt serial sampled window consumer — 2026-10-09
+
+A new C17 core consumer connects owned ModelOpt State/Buffers, the reactive
+CUDA forward, shared original `sample_rows` selection and accepted-prefix
+commit for one serial text window. It uses the original per-row positions,
+first-mismatch draft verification and EOS stop rule, with no HTTP dependency
+or additional inference worker. The MTP draft producer, first-token prompt
+sampling, grammar/probability consumers and full request loop remain open.
+Strict local C17 source syntax passes. GPU numerical and throughput tests
+remain deferred under the owner's source-first instruction.
+
+
 ## ModelOpt deferred sampled decode commit — 2026-10-09
 
 The C17 serial flow now has the original decode boundary: a zero-keep decode

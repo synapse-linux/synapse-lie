@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt serial sampled window consumer — 2026-10-09
+
+`lie_cuda_modelopt_decode` now joins the owned serial resources, reactive
+forward flow and shared CUDA `sample_rows` profile for one text window. It
+copies the pending token plus optional actual draft chain into stable HOST
+storage, submits the CUDA forward with deferred commit, waits for its fault
+seal, samples every row at `State.pos + 1 + row`, and keeps the root plus each
+matching draft until the first mismatch or requested EOS stop. It then commits
+that prefix and exposes the sampled tokens only after the second CUDA
+completion. This follows the pinned `decode.py::serial_decode/mtp_decode`
+ordering without a Python model forward or CPU neural calculation. The MTP
+draft producer, grammar mask, log-prob capture, prompt first-token sampling,
+client request loop and graph capture remain separate. The extra observed
+commit frontier may affect latency versus the Python queueing schedule; no
+performance parity is claimed before GPU measurement.
+
+
 ## ModelOpt sampled decode before State commit — 2026-10-09
 
 Pinned `decode.py::serial_decode` calls `forward`, samples its logits, then

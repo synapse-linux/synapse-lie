@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt text path now has a C17 serial decode window consumer using the
+shared CUDA sampler: forward logits are sampled at the original positions,
+the first mismatched draft determines the accepted prefix, and State commits
+on the same queue. Full model startup and request integration remain open.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-serial-sampled-window-consumer--2026-10-09).
+
+
 ModelOpt serial inference now has a C17 resource owner for one original
 independent State, decode/prompt Buffers, numerical scratch and GPU fault
 collector on a shared CUDA queue. Its checked window binding feeds the

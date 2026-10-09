@@ -185,6 +185,7 @@ lie_status lie_cuda_modelopt_resources_borrow(lie_cuda_modelopt_resources *r,
        r->state_view.stream!=r->stream || !r->faults.host_result)
         return fail(e,LIE_INVALID,"ModelOpt resources already borrowed or incomplete");
     *out=(lie_cuda_modelopt_resource_view){.layout=&r->layout,
+        .catalogue=r->catalogue,
         .state_layout=&r->state_view.layout->state,
         .state=r->state_view.states,.buffers={r->buffer_view[0],r->buffer_view[1]},
         .scratch={r->scratch_view[0],r->scratch_view[1]},
