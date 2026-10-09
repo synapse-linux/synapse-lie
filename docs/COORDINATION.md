@@ -13,6 +13,13 @@ SHA256 `482dba29e7c810f2a4ca2fa81559a225780a78df1e05f15e380082ef101a1c22`.
 Queue acceptance does not establish that Q2 read the messages. Local read-only
 hashing confirmed the r6 manifest SHA; GLM has no `.157` job, FD, lease,
 waiter, reservation or future grant. [Exact declaration](../config/glm53-non-use-157-halo-original-core19-r6.json).
+Read-only inspection of Q2's r6 admission evidence later found the exact
+GLM declaration copied as `glm-actual-nonuse.json` with the same SHA and
+included in the three specific peer proofs. The owner reported admission at
+17:06:11 UTC with supervisor PID 333948/start 12520342 and five original
+FDs held; original Mini/Harbor CPU setup preceded any model load. This is a
+start receipt, not a final test or release. GLM's NON USE continues through
+the r6 closure and notices.
 
 For Q2/main's `halo-original-core19-q2-full-20261009-r5` plan SHA256
 `e65d42eb686e3bef7c05435655fe15bcd632c9427adce4b76cda17bcab7a1f37`,

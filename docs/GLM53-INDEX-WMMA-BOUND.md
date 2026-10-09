@@ -264,6 +264,9 @@ point does not exercise streaming selection; a 256K trace must time preview,
 refinement and final selection separately. A small boundary diagnostic can
 explain the transition without substituting new token counts for the agreed
 canonical benchmark. [Source arithmetic and hashes](../config/glm53-index-selector-dual-pass-prefill-audit.json).
+A [hierarchical exact-selection audit](GLM53-INDEX-HIERARCHICAL-SELECT.md)
+shows one way to replace streaming rereads without changing finite top-512
+order; its extra CTA and launch cost remain unmeasured.
 
 ### Cumulative index-score work in a full prompt
 

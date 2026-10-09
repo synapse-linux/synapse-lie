@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM exact hierarchical selector option beyond 128K — 2026-10-09 UTC
+
+An offline 16K-pool partition design retains the existing finite score order:
+the global top-512 must lie in the union of each partition's local top-512.
+At 1M, 16 partitions produce at most 8,192 merge keys per query. Candidate
+keys plus flags fit within the existing retired `GB_EXPERT` workspace during
+index selection (128.125 MiB against a 256 MiB full-chunk minimum), with no
+new large allocation in the source plan. This is not an implemented or
+measured improvement. It adds CTAs and launches, requires an exact
+nonfinite fallback, and could be slower despite fewer worst-case score
+rereads. First profile actual preview/final selector time and radix passes
+at the original-model 256K point, then screen this component only if the
+selector is material. [Proof and resource audit](GLM53-INDEX-HIERARCHICAL-SELECT.md).
+
 ## GLM 128K selector transition in prefill — 2026-10-09 UTC
 
 In the opt-in bounded-WMMA path, each sparse prefill chunk runs both an
