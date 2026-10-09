@@ -1,0 +1,22 @@
+{
+  "schema": "synapse-lie.glm53-lossless-rate-157-coordination.v1",
+  "run_id": "glm53-lossless-rate-20261009-r1",
+  "plan_sha256": "67b41893f46af9fe0269d49c211621d5e36f18dca83ab8e2add197ddb63a3166",
+  "predecessor_strong_closure_sha256": "72181c72e4c0685141be42c7ab505819af37f5c65628534400723c2c7c6e0b22",
+  "request_queue_ids": {
+    "q2_main": "01a12148-e362-7b50-940d-941aebd62737",
+    "qwen36": "01a12148-d0af-7aa3-ab9c-3618177dec3c",
+    "strix": "01a12148-d587-7dc2-a6d1-542d439fff89"
+  },
+  "request_exit_codes": {
+    "q2_main": 0,
+    "qwen36": 0,
+    "strix": 0
+  },
+  "dgx_spark_contacted": false,
+  "exact_nonuse_replies_observed": {},
+  "gpu_admitted": false,
+  "remote_stage_started": false,
+  "future_grant": false,
+  "note": "Queue acceptance is delivery to a thread, not owner ACK. Fresh exact declarations and current five-lease admission remain required."
+}

@@ -13,8 +13,12 @@ stat tuple and sufficient available RAM; this does not grant admission.
 The plan has not been copied to `.157`, run, or assigned a lease. Fresh exact
 shared-host peer declarations and the current-boot five-lease admission are
 required before remote staging. No PP/TG gain is claimed yet.
+Requests with the new plan SHA were accepted by `codex queue` for Q2/main,
+Qwen3.6 and Strix Point (three exit 0); queue acceptance is not an owner
+declaration or GPU grant. DGX Spark was not contacted.
 [Frozen plan](../config/glm53-lossless-rate-157-r1-plan.json),
-[static review](../evidence/glm53-lossless-rate-157-r1-static-review.json).
+[static review](../evidence/glm53-lossless-rate-157-r1-static-review.json),
+[peer request state](../config/glm53-lossless-rate-157-r1-coordination.json).
 
 ## GLM Q2/F16 source-index audit — 2026-10-09 UTC
 

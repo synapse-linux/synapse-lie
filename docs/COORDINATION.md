@@ -11,6 +11,9 @@ required from the three shared-host owners. DGX Spark is excluded from new
 `.157` requests and notifications under the user's instruction. The original
 five leases, current boot, KFD and model stat require fresh checks at actual
 admission; no earlier NON USE transfers to the new plan.
+Exact new-plan requests were queued to Q2/main, Qwen3.6 and Strix Point;
+their [message IDs](../config/glm53-lossless-rate-157-r1-coordination.json)
+are recorded, but no reply is inferred from queue acceptance.
 
 Read-only `.157` checks now confirm that
 `halo-q2-corpus8k-optimized-20261009-r1` was released in the current boot
