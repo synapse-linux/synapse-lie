@@ -198,9 +198,11 @@ __global__ void scores(lie_cuda_qsa_score_args a,unsigned stride,const unsigned 
         for (unsigned i=0;i<8;++i) { query[i]=component(input,i);query_bad|=!isfinite(query[i]); }
 #pragma unroll
         for (unsigned r=0;r<8;++r) {
-            float dot=0;bad[r]|=query_bad;
+            // Retained historical TensorFold _scores PTX starts the local
+            // eight-channel reduction with FMUL, then uses seven FMAs.
+            float dot=__fmul_rn(key[r][0],query[0]);bad[r]|=query_bad;
 #pragma unroll
-            for (unsigned i=0;i<8;++i) dot=__fmaf_rn(key[r][i],query[i],dot);
+            for (unsigned i=1;i<8;++i) dot=__fmaf_rn(key[r][i],query[i],dot);
             for (unsigned d=8;d;d/=2) dot=__fadd_rn(dot,__shfl_xor_sync(mask,dot,d,16));
             bad[r]|=!isfinite(dot);total[r]=__fadd_rn(total[r],fmaxf(dot,0.0f));
         }

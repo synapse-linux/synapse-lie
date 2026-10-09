@@ -54,6 +54,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   for one original specialization. The hash-matched original PTX confirms
   FP32-result mean additions with BF16 inputs, agreeing with pinned Python;
   native machine code and values remain open.
+- [x] The selected QSA block-score local dot now starts with an FP32 multiply
+  and accumulates the other seven BF16 products with FMA, matching the
+  instruction shape of retained historical TensorFold PTX for the same source
+  expression. The historical lane order, current-pin specialization and exact
+  score/ranking values remain unverified.
+  [Source receipt](benchmarks/2026-10-09/qsa-score-dot-source.json).
 - [x] Selected one-row tiled HC down and up/mix now use the existing paired
   asynchronous shared-memory path. The retained current-pin SM121 TTGIR uses
   four raw slots and five ordered outer group pairs; the preceding native

@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX QSA score local-dot source correction — 2026-10-09
+
+The selected native QSA score previously formed each eight-channel local dot
+with eight FP32 FMAs from zero. Retained historical TensorFold `_scores` PTX
+starts with one FP32 multiply and contracts the remaining seven products with
+FMA; the pinned v0.6.1 source retains the same `tl.sum(k * q)` expression.
+Native source now spells that operation boundary explicitly. The historical
+PTX's lane permutation and the current-pin specialization still need
+generated-code acceptance. No CUDA build, model execution or benchmark
+ran for this change. [Source receipt](benchmarks/2026-10-09/qsa-score-dot-source.json).
+
 ## Patched MLX HC pair-wait source correction — 2026-10-09
 
 The retained SM121 down/up TTGIR waits once for both GPI2 groups at each

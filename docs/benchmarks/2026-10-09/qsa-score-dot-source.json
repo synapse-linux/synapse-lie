@@ -1,0 +1,33 @@
+{
+  "schema": "synapse-lie.qsa-score-dot-source.v1",
+  "date": "2026-10-09",
+  "scope": "Selected MLX affine4 text QSA block-score local eight-channel dot, source only",
+  "native_parent_commit": "6b5e6e284d2a65568e349751ae73350bc9cb0a8a",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "current_original_source": {
+    "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+    "sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
+    "expression": "_scores: tl.sum(k * q, axis=1), then ReLU, ordered head sum and divide by sqrt(DI)"
+  },
+  "historical_generated_reference": {
+    "path": "evidence/dgx-qsa-score-r1/reference-codegen.json",
+    "ptx_entry": "_scores.ptx",
+    "ptx_sha256": "bb47348b9143b9996eb71ba8776ad1863cc5b405023005dee8b43e99e4887c2f",
+    "observation": "For each local score lane, one mul.f32 is followed by seven fma.rn.f32.bf16 instructions before the warp reduction.",
+    "scope_limit": "Historical generated specialization. Its lane permutation is not established in native source; it does not qualify the current pinned original cubin, native machine code or numerical outputs."
+  },
+  "native_source": {
+    "path": "kernels/cuda/qsa_score.cu",
+    "before": "dot=0; eight ordered __fmaf_rn operations",
+    "after": "one __fmul_rn followed by seven ordered __fmaf_rn operations",
+    "unchanged": ["QSA pool", "block/key/head traversal", "warp reduction", "ReLU", "division", "score storage", "C17 reactive owner", "public ABI"]
+  },
+  "validation": {
+    "source_and_historical_ptx_read_exit_code": 0,
+    "build_or_tests_run": false,
+    "model_or_gpu_execution": false,
+    "current_generated_code_accepted": false,
+    "numerical_parity_accepted": false,
+    "performance_parity_accepted": false
+  }
+}
