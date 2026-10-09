@@ -1,14 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt BF16 PLE forward source — 2026-10-09
+
+The PLE forward composition now submits selected-row embed, two BF16
+matmuls, gate and convolution on one GPU stream, using the existing PLE and
+BF16 numerical kernels. Its C17 contract checks split-K scratch and buffer
+lifetimes, including in-place residual semantics. The outer model owner,
+table staging and segment dispatch still need wiring; this is source-only,
+with strict local C17 syntax and no CUDA build or GPU benchmark.
+
 ## ModelOpt PLE cold GPU source — 2026-10-09
 
 The preparation scope now checks ModelOpt n-gram hash vectors through the
 original three GPU-to-HOST retirements, reads both optional table scale
 scalars, and prepares BF16 convolution/key/value plus F32 norms in the
 original source order. The same checked PLE view is required throughout.
-The table mapping/staging, BF16 PLE forward and outer ModelOpt model owner
-remain open. Strict local C17 syntax passes with a declaration-only CUDA
+The table mapping/staging and outer ModelOpt model owner remain open; the
+separate BF16 PLE forward source exists but is not bound. Strict local C17 syntax passes with a declaration-only CUDA
 stub; no GPU qualification or benchmark ran.
 
 ## ModelOpt global embedding/mixer/head source — 2026-10-09

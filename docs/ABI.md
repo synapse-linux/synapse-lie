@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_ple_*` borrows the canonical PLE GPU buffers and two
+independent BF16 matmul weight/split-K loans. Validation checks their exact
+connections and all cross-stage overlaps; enqueue submits embed, BF16 key,
+BF16 value, gate and conv in one stream. The old Q4 PLE ABI stays unchanged.
+The outer model owns selected table-row staging, segment tail binding and the
+completion boundary. [Scope](ALGORITHM-PARITY.md#modelopt-bf16-ple-forward-composition--2026-10-09).
+
 `lie_cuda_qwen_modelopt_ple_check` pins one borrowed catalogue PLE view to a
 creator-owned preparation scope after three exact GPU I64 hash checks. The
 same view supplies `lie_cuda_qwen_modelopt_ple_scale` (two optional scalar

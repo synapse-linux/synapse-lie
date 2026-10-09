@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+ModelOpt PLE now has a source-level BF16 forward composition alongside its
+GPU weight preparation. The outer owner still needs to stage table rows and
+invoke it; CUDA numerical and performance parity are unverified.
+[Parity scope](docs/ALGORITHM-PARITY.md#modelopt-bf16-ple-forward-composition--2026-10-09).
+
 The ModelOpt PLE cold-load source now verifies the original n-gram constants
 on GPU and prepares its BF16 convolution/projections and F32 norms in pinned
 order. Table mapping/staging, BF16 PLE forward and the outer model owner are
