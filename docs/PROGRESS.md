@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM head64 sparse-value traffic at long context — 2026-10-09 UTC
+
+Source geometry counts 616.451/5,548.061/11,184.186 GiB of logical sparse-PV
+value requests for complete 16K/128K/256K prompts in the two-CTA control;
+the head64 CTA halves each count by sharing the selected value tile. These
+are requested loads, not measured DRAM traffic or saved time. A prior `.155`
+component fixture includes a 17-query 128K boundary, but no original-model
+128K/256K rate or full-output witness exists. The index score/refinement
+stage grows differently, so measure both stages in the next admitted
+long-context diagnostic. [Exact arithmetic](GLM53-PV-HEAD64.md).
+
 ## GLM lossless import evidence reconciled — 2026-10-09 UTC
 
 The earlier IQ2 compact-prefetch and packed-PV documents stopped at their

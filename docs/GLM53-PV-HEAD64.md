@@ -88,6 +88,29 @@ or a speedup estimate. The previous 32-head PV kernel took 8.056 seconds
 in the `.155` trace; its recoverable fraction is unknown. A 512-thread CTA
 may also reduce scheduling flexibility.
 
+The same selected-value source geometry can be counted through the full
+prompt, using 2,048 selected pool IDs plus `visible % 4` causal tail IDs per
+sparse query, 512 F16 values per selected ID and eleven DSA layers. The
+control launches two head CTAs that each request the value tile; head64
+launches one:
+
+| Physical prompt | Sparse query rows, all DSA layers | Control logical value requests | Head64 logical value requests |
+| ---: | ---: | ---: | ---: |
+| 16K | 157,696 | 616.451 GiB | 308.226 GiB |
+| 128K | 1,419,264 | 5,548.061 GiB | 2,774.030 GiB |
+| 256K | 2,861,056 | 11,184.186 GiB | 5,592.093 GiB |
+| 1M | 11,511,808 | 45,000.936 GiB | 22,500.468 GiB |
+
+These are logical load requests under valid selected IDs, **not measured
+DRAM bytes**; cache reuse and memory transactions are unknown. The 1M row is
+source arithmetic, not an admitted prompt-plus-TG128 benchmark or fit proof.
+Head64 removes half these source requests at every depth, but its share of
+whole-model time can shrink as all-row index work grows. The `.155` sparse-PV
+fixture includes a 128K boundary case of 17 queries, which is component
+numerical evidence; it is not a full original-model 128K curve.
+[Reproducible source/hash audit](../config/glm53-pv-head64-depth-traffic.json)
+and [generator](../tools/glm53-pv-head64-traffic.py).
+
 The local candidate and a composed lossless benchmark build both succeed
 with GPU visibility masked. The [r3 grouped gate](../config/glm53-source-import-final-gate-r3-plan.json)
 froze this fourth arm and its same-window lossless comparator. At import time,

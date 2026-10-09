@@ -1,0 +1,58 @@
+{
+  "geometry": {
+    "causal_tail_ids": "visible % 4, at most 3",
+    "control_ctas_per_query": 2,
+    "dsa_layers": 11,
+    "f16_value_width": 512,
+    "head64_ctas_per_query": 1,
+    "selected_pool_ids_per_query": 2048,
+    "sparse_start": 2048,
+    "value_bytes_per_selected_id": 1024
+  },
+  "limitations": [
+    "This is the maximum valid-ID path: invalid or nonfinite selection entries reduce actual global load requests.",
+    "Repeated requests may hit GPU caches; the count is neither measured DRAM traffic nor a throughput forecast.",
+    "Sparse-PV work grows with query rows, while index score/refinement and selector work have different context scaling; whole-model rate needs a long-context stage trace."
+  ],
+  "rows": [
+    {
+      "control_two_head_ctas_value_request_bytes": 661909405696,
+      "head64_one_cta_value_request_bytes": 330954702848,
+      "maximum_valid_selected_value_uses": 323197952,
+      "nominal_request_bytes_removed": 330954702848,
+      "prompt_tokens": 16384,
+      "sparse_query_rows_all_dsa_layers": 157696
+    },
+    {
+      "control_two_head_ctas_value_request_bytes": 5957184651264,
+      "head64_one_cta_value_request_bytes": 2978592325632,
+      "maximum_valid_selected_value_uses": 2908781568,
+      "nominal_request_bytes_removed": 2978592325632,
+      "prompt_tokens": 131072,
+      "sparse_query_rows_all_dsa_layers": 1419264
+    },
+    {
+      "control_two_head_ctas_value_request_bytes": 12008927789056,
+      "head64_one_cta_value_request_bytes": 6004463894528,
+      "maximum_valid_selected_value_uses": 5863734272,
+      "nominal_request_bytes_removed": 6004463894528,
+      "prompt_tokens": 262144,
+      "sparse_query_rows_all_dsa_layers": 2861056
+    },
+    {
+      "control_two_head_ctas_value_request_bytes": 48319386615808,
+      "head64_one_cta_value_request_bytes": 24159693307904,
+      "maximum_valid_selected_value_uses": 23593450496,
+      "nominal_request_bytes_removed": 24159693307904,
+      "prompt_tokens": 1048576,
+      "sparse_query_rows_all_dsa_layers": 11511808
+    }
+  ],
+  "schema": "synapse-lie.glm53-pv-head64-source-traffic.v1",
+  "scope": "Static source-requested value loads for complete aligned prompts; no GPU timing, DRAM measurement, cache-hit or model-quality claim",
+  "source_sha256": {
+    "src/models/glm53/index_select_batch.hip.inc": "0b3877a9d87603442b19565314e89b0c582ead893d25b871bc8b3939a073d542",
+    "src/models/glm53/latent_prefill_layout.c": "b0c22353822211f11a7c1401076a127b40f5935c5d2a6043aeb857d0d03cef59",
+    "src/models/glm53/qwen_latent_prefill.hip.cpp": "dc3faa640086100e1df0a608eb2ddba3e1f1c2d618077706e2b0c438cf4774a2"
+  }
+}
