@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM index-refinement depth budget — 2026-10-09 UTC
+
+The bounded-WMMA exact-refinement kernel checks every visible score. The
+saved `.155` 16K trace checks 363.29 million source cells in 2.157 s;
+the same score-cell formula grows 65.006x at 128K and 260.074x at 256K.
+A fixed-16K-effective-rate sensitivity calculation gives 140.192/560.876 s
+for that stage, **not** measured or predicted long-context timing. The
+next original-model 256K diagnostic must time refinement and both selectors
+separately and count bound-passing rows, preserving the agreed token IDs.
+[Exact arithmetic and limits](../config/glm53-index-refinement-depth-budget-audit.json).
+
 ## GLM routed preparation ceiling — 2026-10-09 UTC
 
 In the saved `.155` original-model 16K stage trace, IQ2 gate/up plus Q2

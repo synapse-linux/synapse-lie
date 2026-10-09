@@ -330,6 +330,18 @@ reconcile exactly with seven sparse 2K chunks times 11 DSA layers:
 | Query pack, preview, bound and final top-k | 0.219 s | 8.13% |
 | Whole index family | 2.698 s | 100% |
 
+The refinement kernel checks every visible F32 score before deciding which
+exact dots to recompute. The saved 16K trace thus checks 363.29 million
+source score cells in 2.157 s, an effective 168.46 million cells/s **including**
+all candidate-dependent dot work. Source cells grow 65.006x by 128K and
+260.074x by 256K. Holding that effective 16K rate fixed gives a diagnostic
+140.192 s and 560.876 s for refinement alone; these are not predicted GPU
+times because candidate density, memory and launch behavior change with
+depth. They show why the exact-refinement stage needs explicit long-context
+timing before optimizing the smaller 16K key-maximum cost.
+[Source counts, saved trace and scenario limits](../config/glm53-index-refinement-depth-budget-audit.json),
+[arithmetic validation](../evidence/glm53-index-refinement-depth-budget-r1.json).
+
 The last 2K chunk reaches 0.073 s of WMMA scoring and 0.373 s of exact
 refinement, compared with 0.020 s and 0.208 s in the first sparse chunk.
 Sparse PV remains near 1.15 s per chunk in this one trace. Refinement sums
