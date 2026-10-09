@@ -9,6 +9,26 @@ notices. The five original lease descriptors, exact manifests, fresh global and
 in-lease checks, independent review and strong closure remain unchanged.
 Historical four-peer receipts below retain their original requirements.
 
+## Optimized Q2 Core-19 r4 active — October 9, 2026
+
+At the owner's request, root starts the single-agent suite while investigating
+C2 locally. Window `halo-optimized-core19-q2-full-20261009-r4`, manifest
+`02820b51e3048c2fabfb4d756c9c87fb5882d7b5fa8ea9ff5dd5c068187c63e5`,
+receives three fresh exact NON USE declarations and passes global/in-lease
+checks. Admission is at 16:09:53 UTC. The original five FDs remain with its
+supervisor; this is an active window, not a release or a future grant.
+
+The corrected private Harbor entry, C1 RAM-cache reuse, RAM/seeded full-logit
+restore, generated-prefix restore, HTTP probe and doctor pass. The first of
+19 tasks starts at 16:12:07 UTC. Tasks run sequentially, with one attempt and
+synchronous result/error/metrics review; the next task is refused after any
+failure. Source900f5914 server/bench binaries are unchanged during this run.
+See the [explicit start snapshot](development/validation/optimized-core19-q2-r4-start-2026-10-09.json).
+Final receipts belong under `evidence/halo-optimized-core19-q2-full-20261009-r4/`;
+the snapshot does not claim any completed task score or strong closure.
+
+## Optimized Q2 Core-19 r3 closed — October 9, 2026
+
 The owner requests the complete original-Q2 Core-19 suite on the optimized
 runtime, stopping at the first failure and auditing after each task. Local
 `halo-optimized-core19-q2-full-20261009-r3`, manifest

@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Optimized Q2 Core-19 r4 running — October 9, 2026
+
+The owner requests Terminal Bench while C2 is investigated separately. The
+new `.157` window passes the corrected Harbor startup check, C1 RAM cache
+reuse, RAM/seeded full-logit and generated-prefix restores, HTTP probe and
+doctor. The first task starts at 16:12:07 UTC; all 19 are selected with one
+attempt each, C1, stop at the first failure and per-task error/metrics review.
+The [start snapshot](development/validation/optimized-core19-q2-r4-start-2026-10-09.json)
+is explicitly non-final. No task score or closure is inferred from admission.
+
 ## Optimized Q2: C1 passes, C2 diverges — October 9, 2026
 
 The original-Q2 shared-core gate on `.157` reproduces the optimized 8K walk's
@@ -20,6 +30,13 @@ fixtures cover token changes and shorter/longer output; normal and ASan/UBSan
 [checks pass](development/validation/core-bench-drift-diagnostics-host-2026-10-09.json).
 This instrumentation does not change model inference or weaken
 the parity gate. The complete optimized provider still needs C2 qualification.
+
+The [source audit](development/validation/q2-c2-source-diagnosis-2026-10-09.json)
+identifies a concrete arithmetic-path difference: the optimized one-row F16 HC
+down projection reduces across 16 waves, whereas C2 uses the generic one-wave
+projection. Scalar HC fusion and Q2 expert down dispatch also differ. The
+first divergent operation still needs a matched numerical witness; none of
+these observations alone proves a pointer/state defect or the task-failure cause.
 
 ## Optimized Core-19 stopped at first launcher failure — October 9, 2026
 
