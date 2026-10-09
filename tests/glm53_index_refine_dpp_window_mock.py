@@ -39,6 +39,7 @@ def prepare(stage):
         rows = []
         for position, tokens, fallback, floor, passing in shapes:
             rows.append({"position": position, "tokens": tokens,
+                         "score_stride": plan["score_stride"],
                          "fallback": fallback, "floor": floor,
                          "passing_rows": passing, "equal_f32_bytes": True,
                          "original_weights": False,

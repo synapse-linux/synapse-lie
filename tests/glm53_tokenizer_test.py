@@ -64,6 +64,37 @@ def main():
         data=json.loads(r.stdout)
         assert bytes.fromhex(data['decoded_hex'])==text.encode(),(text,data)
         journal.append(dict(case='roundtrip',text=text,exit_code=r.returncode,tokens=data['tokens']))
+    input_file=directory/'input.txt'
+    for text in ('abc abab abbc', '<stop> abc <stop>'):
+        input_file.write_text(text)
+        for special in (False,True):
+            args=[str(cli.resolve()),str(path)] + (['--special'] if special else [])
+            positional=subprocess.run(args+[text],capture_output=True,text=True,check=True)
+            from_file=subprocess.run(args+['--file',str(input_file)],capture_output=True,text=True,check=True)
+            assert json.loads(from_file.stdout)==json.loads(positional.stdout)
+            journal.append(dict(case='file-equals-positional',special=special,exit_code=from_file.returncode))
+    long_text=('In district 12, team 3 reviews plans.\n'*5000)
+    assert len(long_text)>128*1024
+    input_file.write_text(long_text)
+    result=subprocess.run([str(cli.resolve()),str(path),'--file',str(input_file)],
+                          capture_output=True,text=True,timeout=30,check=True)
+    data=json.loads(result.stdout)
+    assert bytes.fromhex(data['decoded_hex'])==long_text.encode()
+    journal.append(dict(case='file-beyond-argv-limit',input_bytes=len(long_text),
+                        tokens=len(data['tokens']),exit_code=result.returncode))
+    alias=directory/'input-link.txt'
+    if alias.is_symlink(): alias.unlink()
+    elif alias.exists(): raise AssertionError('Unexpected non-symlink fixture path')
+    alias.symlink_to(input_file)
+    result=subprocess.run([str(cli.resolve()),str(path),'--file',str(alias)],
+                          capture_output=True,text=True)
+    assert result.returncode!=0 and not result.stdout
+    journal.append(dict(case='symlink-rejected',exit_code=result.returncode))
+    input_file.write_bytes(b'a'*(1024*1024+1))
+    result=subprocess.run([str(cli.resolve()),str(path),'--file',str(input_file)],
+                          capture_output=True,text=True)
+    assert result.returncode!=0 and 'exceeds 1 MiB' in result.stderr and not result.stdout
+    journal.append(dict(case='oversize-rejected',exit_code=result.returncode))
     (directory/'results.json').write_text(json.dumps(journal,ensure_ascii=True,indent=2)+'\n')
     print(f'{len(journal)} tokenizer fixture cases pass')
 

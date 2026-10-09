@@ -17,8 +17,8 @@ import time
 
 
 ROOT = Path("/home/paperboy/workspace/projects/synapse-linux/synapse-lie")
-PLAN = "config/glm53-index-refine-dpp-157-r2-plan.json"
-PLAN_SHA = "8f3c1a0b29cec59ccc72325d9a58b62d25900a370d951681c458672e3bb40e3e"
+PLAN = "config/glm53-index-refine-dpp-157-r3-plan.json"
+PLAN_SHA = "44d1b025343afeb29ba01c577ded88aebc0cf278e18904178fd466def0b764bc"
 BOOT = "be3e89fd-955b-47a4-a385-11c3ad98bb78"
 PREDECESSOR_LABEL = "halo-original-core19-q2-full-20261010-r8"
 LEASES = (
@@ -57,6 +57,7 @@ for index, arm in enumerate(order, 1):
     rows = [json.loads(line) for line in (stage / "evidence" / f"{tag}.stdout").read_text().splitlines()]
     assert len(rows) == 3
     assert [(r["position"], r["tokens"], r["fallback"], r["floor"]) for r in rows] == expected_shapes
+    assert all(r["score_stride"] == plan["score_stride"] == 32800 for r in rows)
     assert all(r["equal_f32_bytes"] and not r["original_weights"] for r in rows)
     assert rows[1]["passing_rows"] == 32768 and rows[2]["passing_rows"] == 8704
     for row in rows:
@@ -198,7 +199,7 @@ def remote():
     admitted = False
     stage = None
     registry = ROOT / "run/gpu-coordination/epochs" / BOOT / "runs.jsonl"
-    run_id = "glm53-index-refine-dpp-157-20261010-r2"
+    run_id = "glm53-index-refine-dpp-157-20261010-r3"
     result = {"run_id": run_id, "admitted": False, "passed": False, "error": None}
     try:
         # Acquire all original identities before reading binary payload or staging.
@@ -240,6 +241,7 @@ def remote():
         assert plan["run_id"] == run_id
         assert plan["predecessor_expected_label"] == PREDECESSOR_LABEL
         assert plan["run_order"] == ["OFF", "ON", "ON", "OFF", "ON", "OFF", "OFF", "ON"]
+        assert (plan["context_capacity"], plan["score_stride"], plan["last_visible_pools"]) == (131200, 32800, 32768)
         (evidence / "plan.json").write_bytes(plan_bytes)
         put(evidence / "source-binding.json", {"runner_sha256": bundle["runner_sha256"],
                                                 "plan_sha256": PLAN_SHA,

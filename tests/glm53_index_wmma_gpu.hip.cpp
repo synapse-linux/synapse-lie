@@ -86,9 +86,11 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,RefinePattern 
     const char *dump_path=nullptr) {
     const bool fallback=pattern==RefinePattern::Fallback;
     const bool floor=pattern==RefinePattern::Floor;
-    const unsigned stride=(position+tokens)/4;
+    /* Physical prompt 131072 plus TG128 uses context 131200. The production
+     * score stride is context/4, not the last visible pooled-row count. */
+    const unsigned stride=131200/4,key_rows=(position+tokens)/4;
     const size_t cells=(size_t)tokens*stride;
-    std::vector<__half> keys((size_t)stride*128);
+    std::vector<__half> keys((size_t)key_rows*128);
     std::vector<float> query((size_t)tokens*4096),weights((size_t)tokens*32);
     std::vector<float> scores(cells),cuts(tokens);
     for(size_t i=0;i<keys.size();++i)
@@ -137,7 +139,7 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,RefinePattern 
         unsigned cap=arm?256:1024;
         float *out=arm?db:da;
         hipLaunchKernelGGL(index_refine_scores,
-            dim3(std::min((stride+7)/8,cap),tokens),dim3(256),0,0,
+            dim3(std::min((key_rows+7)/8,cap),tokens),dim3(256),0,0,
             out,dk,dq,dw,dt,position,stride);
         check(hipGetLastError(),"refine cap warmup launch");
     }
@@ -151,7 +153,7 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,RefinePattern 
             "restore approximate scores");
         check(hipEventRecord(start),"refine cap record start");
         hipLaunchKernelGGL(index_refine_scores,
-            dim3(std::min((stride+7)/8,cap),tokens),dim3(256),0,0,
+            dim3(std::min((key_rows+7)/8,cap),tokens),dim3(256),0,0,
             out,dk,dq,dw,dt,position,stride);
         check(hipGetLastError(),"refine cap launch");
         check(hipEventRecord(stop),"refine cap record stop");
@@ -182,14 +184,14 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,RefinePattern 
     std::memcpy(raw_times,times,sizeof(times));
     std::sort(times[0],times[0]+3);
     std::sort(times[1],times[1]+3);
-    std::printf("{\"position\":%u,\"tokens\":%u,\"fallback\":%s,\"floor\":%s,"
+    std::printf("{\"position\":%u,\"tokens\":%u,\"score_stride\":%u,\"fallback\":%s,\"floor\":%s,"
         "\"passing_rows\":%llu,\"live_rows\":%llu,"
         "\"equal_f32_bytes\":true,\"cap1024_ms_median\":%.9g,"
         "\"cap256_ms_median\":%.9g,"
         "\"cap1024_ms_raw\":[%.9g,%.9g,%.9g],"
         "\"cap256_ms_raw\":[%.9g,%.9g,%.9g],"
         "\"original_weights\":false}\n",
-        position,tokens,fallback?"true":"false",floor?"true":"false",
+        position,tokens,stride,fallback?"true":"false",floor?"true":"false",
         (unsigned long long)passing,(unsigned long long)live,
         times[0][1],times[1][1],
         raw_times[0][0],raw_times[0][1],raw_times[0][2],

@@ -53,8 +53,9 @@ is spending its work on bound-passing exact dots or on the all-row scan. Use
 an uninstrumented binary for matched PP/TG and stage timing. A 128K prompt
 with 2K chunks produces 63 sparse chunks × 11 layers = 693 records; the
 physical token IDs and output headroom must be frozen before an original-model
-run. No original-model candidate counts or long-context quality result exist
-yet for this option.
+run. The [exact 131,072-token original-vocabulary input](../evidence/glm53-existing-bench-input-131072-r1/input.json)
+is now frozen; TG128 requires capacity at least 131,200. No original-model
+candidate counts or long-context quality result exist yet for this option.
 
 Both diagnostic-ON and default-OFF gfx1151 executables compile locally with
 GPU visibility masked. Four focused host CTests pass in the ON build. Three

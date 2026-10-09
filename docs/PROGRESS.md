@@ -1,5 +1,38 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM DPP fixture aligned to real 128K capacity — 2026-10-10 UTC
+
+The newly frozen 131,072-token input exposed a component-fixture mismatch:
+TG128 requires context capacity 131,200, so the production score stride is
+32,800; the unrun r2 synthetic fixture used 32,768. The current r3 fixture
+and eight-run balanced plan use 32,800 stride and retain 32,768 visible
+pooled rows. Both GPU-masked fixture builds, ISA checks and the CPU reviewer
+mock pass. Focused Release and ASan/UBSan C17 index-plan assertions pass at
+both exact boundary shapes. The OFF and ON device refinement functions retain
+their earlier hashes; no GPU component or original-model test has run. R1 and
+r2 remain historical, unrun plans. Q2 r8 still held `.157` at the last read-only
+process/KFD check, so GLM has no stage or lease.
+[Current plan and evidence](GLM53-INDEX-REFINE-DPP.md).
+
+## GLM 128K input transport prepared offline — 2026-10-10 UTC
+
+The existing GLM tokenizer CLI now accepts a bounded `--file` input, avoiding
+Linux's per-argument limit for long real text. It retains the original
+tokenizer and emits the same IDs and byte witness as positional input. The
+fixture compares both modes, tokenizes 190 KB through the file path, and
+rejects symlinks and inputs above 1 MiB. GPU-masked local builds and focused
+CPU-only Release and ASan/UBSan tokenizer CTests pass. Although `.155`
+refuses SSH, its original USB GGUF is locally mounted with the saved stat
+identity. The bounded metadata-only tokenizer produced exactly 131,072
+physical IDs from 702,509 bytes of the benchmark's real project-note prompt.
+Retokenizing both this input and the retained 16K control reproduced their
+saved IDs and complete byte witnesses. This freezes input, not a GPU quality
+or performance result. `.157` has Q2 Core-19 r8 active with supervisor
+PID/start 406367/14483184 and KFD client 407066.
+The first repeated fixture runs exited 8 on a stale symlink owned by that
+fixture; the cleanup is restricted to that symlink, and both reruns pass.
+[Long-context input contract](GLM53-LIE-BENCH.md).
+
 ## GLM DPP comparison order balanced offline — 2026-10-10 UTC
 
 The unrun fixed-order r1 component plan is superseded by a local r2 plan:

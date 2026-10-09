@@ -120,6 +120,10 @@ The [benchmark capacity contract](docs/GLM53-LIE-BENCH.md) also distinguishes
 prompt length from output headroom: a 1M physical prompt plus TG128 exceeds
 the GLM provider's current 1M capacity, while the shared core caps capacity
 at 266,240.
+The existing GLM tokenizer CLI can now read a rendered prompt from a bounded
+file, allowing real 128K physical IDs to be prepared for `synapse-lie-bench`
+without an oversized shell argument. Exactly 131,072 physical IDs from the
+original GLM tokenizer are now frozen; no 128K GPU result is claimed.
 An [opt-in candidate-count diagnostic](docs/GLM53-INDEX-CANDIDATES.md) is
 prepared to measure how many approximate index rows need exact F32 refinement
 on the original model. Its per-layer read changes timing, so its PP/TG values
@@ -129,7 +133,8 @@ reduces compiled permutes and registers while preserving the lane-zero
 addition tree; device output equality and throughput remain unmeasured. A
 frozen, locally checked `.157` component window can compare 24 raw
 128K-boundary F32 dumps and 144 kernel timings in a position-balanced
-OFF/ON order after fresh peer handover; no GPU run has started.
+OFF/ON order after fresh peer handover. Its score stride now matches the
+131,200-capacity physical 128K+TG128 benchmark; no GPU run has started.
 The [128K source work budget](docs/GLM53-INDEX-128K-WORK-BUDGET.md) counts
 score-matrix traversals separately from exact-dot work, to guide the next
 original-model diagnostic.

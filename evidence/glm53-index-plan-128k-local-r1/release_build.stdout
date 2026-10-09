@@ -1,0 +1,4 @@
+[ 91%] Built target lie_glm53
+[100%] Building C object CMakeFiles/test_glm53_index_plan.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_index_plan.c.o
+[100%] Linking C executable test_glm53_index_plan
+[100%] Built target test_glm53_index_plan

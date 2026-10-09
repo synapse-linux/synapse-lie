@@ -84,7 +84,28 @@ padding, forced stop suppression or retry changes are added. For the baseline,
 require exactly2048 physical prompt tokens and report actual confirmed output;
 an early original stop cannot be described as TG128. The older direct-suite
 prompt calibration allows a shortfall; it is not used to silently replace the
-owner's exact2048 reference. Do not change or rerun qualified Q2/UD controls.
+owner’s exact2048 reference. Do not change or rerun qualified Q2/UD controls.
+
+For a long prompt, `synapse-lie-glm53-tokenize MODEL --special --file
+RENDERED-TEXT` reads the exact rendered UTF-8 input from a regular file and
+emits the same token IDs and decoded-byte witness as the positional-text mode.
+It rejects symlinks, a changing file and inputs above the tokenizer's 1 MiB
+limit. This avoids the Linux per-argument size limit while preparing a real
+128K physical-token input for the existing `--tokens-file` benchmark path.
+The original USB GGUF is locally mounted despite `.155` refusing SSH. The
+bounded catalog parser reads only its metadata, so the existing GLM tokenizer
+calibrated the unchanged project-note corpus to **exactly 131,072 physical
+tokens**: 702,174 body-prefix bytes and 702,509 rendered bytes. The final
+rendered text round-trips through the tokenizer; a separate rerun reproduced
+both the retained 16K control and the new 128K IDs byte for byte. The model's
+stat identity was unchanged and no weights or GPU forward were used.
+[Frozen input, probes and ID hash](../evidence/glm53-existing-bench-input-131072-r1/input.json),
+[independent retokenization](../evidence/glm53-existing-bench-input-131072-r1/validation.json),
+[physical IDs for the existing bench](../evidence/glm53-existing-bench-input-131072-r1/physical-ids.json).
+This input is ready for a later admitted 128K numerical and PP/TG run with
+context capacity at least 131,200 for TG128; neither has run. The 256K and 1M
+text-preparation limits remain separate work.
+[Focused local CLI checks and retained repeat-test failure](../evidence/glm53-tokenizer-file-input-local-r1/receipt.json).
 
 For long-context comparisons, **physical prompt length and context capacity
 are different quantities**. Both the shared `core` suite and the GLM

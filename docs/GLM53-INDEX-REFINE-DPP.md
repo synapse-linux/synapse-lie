@@ -60,11 +60,17 @@ row-ID permutation selects no row in the final four pooled positions, so all
 17 causal query lengths retain that exact floor; selected NaN, +Inf and -Inf
 scores also exercise the nonfinite predicate. Each binary checks its own
 1,024/256-CTA output equality and writes the complete refined F32 score
-matrix for byte-for-byte comparison between DPP OFF and ON. The finite and
-floor files are each 2,228,224 bytes; the fallback file is 131,072 bytes.
-These are synthetic component inputs at the fixed 128K boundary, not
+matrix for byte-for-byte comparison between DPP OFF and ON. A physical
+131,072-token prompt plus TG128 needs context capacity 131,200. The fixture
+now uses that capacity's 32,800-row score stride while keeping 32,768
+visible pooled rows at the boundary. The finite and floor files are each
+2,230,400 bytes; the fallback file is 131,200 bytes. These are synthetic
+component inputs at the fixed 128K boundary, not
 substitutions for canonical physical model tokens.
-[Exact floor geometry, current binary hashes and dump sizes](../config/glm53-index-refine-dpp-fixture-r3.json).
+A focused C17 index-plan assertion checks both boundary shapes against the
+production score stride and visible rows; Release and ASan/UBSan CTests pass.
+[Host geometry receipt](../evidence/glm53-index-plan-128k-local-r1/receipt.json).
+[Exact floor geometry, current binary hashes and dump sizes](../config/glm53-index-refine-dpp-fixture-r4.json).
 This mode has **not run on a GPU**: `.155` still refuses SSH. After a fresh
 coordinated component admission, compare all three OFF/ON output files and
 the paired kernel times; a mismatch rejects the candidate. The fixture now
@@ -74,12 +80,16 @@ timings and the median arithmetic, then retains each raw timing and the
 complete F32 dumps. Recompiling this host-output change left both OFF and ON
 gfx1151 refinement-function hashes unchanged. Only a
 passing component should proceed to exact original-model selected IDs,
-whole output and canonical 128K PP/TG on `.157` under a separate admission.
+whole output and canonical 128K PP/TG on `.157` under a separate admission,
+using the [frozen original-vocabulary physical IDs](../evidence/glm53-existing-bench-input-131072-r1/physical-ids.json).
 The first local [r1 plan](../config/glm53-index-refine-dpp-157-r1-plan.json)
 was never run: its fixed OFF-then-ON order could confound a timing comparison
-with warm-up or host drift. The current
-[r2 plan](../config/glm53-index-refine-dpp-157-r2-plan.json) has SHA256
-`8f3c1a0b29cec59ccc72325d9a58b62d25900a370d951681c458672e3bb40e3e`.
+with warm-up or host drift. The likewise unrun
+[r2 plan](../config/glm53-index-refine-dpp-157-r2-plan.json) balanced order
+but used score stride 32,768, which matched the final visible pools rather
+than the real 131,200-capacity benchmark stride. The current
+[r3 plan](../config/glm53-index-refine-dpp-157-r3-plan.json) has SHA256
+`44d1b025343afeb29ba01c577ded88aebc0cf278e18904178fd466def0b764bc`.
 It uses OFF/ON/ON/OFF then ON/OFF/OFF/ON, so each arm appears once at every
 position across the two cycles. Four measurements per arm support both
 cycle-level and pooled medians, while the raw samples remain available for
@@ -91,18 +101,19 @@ stages the two fixture binaries. It checks current-boot registry, predecessor
 receipt, KFD, CPU temperature, memory and model stat identity; collects all
 three dumps for each of the eight runs and invokes a separate Python reviewer
 that compares raw F32 bytes. It records command exit codes, two owned-process
-retirement scans,
-collection hashes and a release or abort event before releasing all FDs. After
+retirement scans, collection hashes and a release or abort event before
+releasing all FDs. After
 each child exits it waits up to 30 seconds for that child's KFD client to
 disappear; a foreign client or timeout is recorded as a failed command.
 The r1 local mock window passed its admission, review and release sequence;
-the r2 CPU-only reviewer mock passes all eight balanced runs and rejects
+the r3 CPU-only reviewer mock passes all eight balanced runs and rejects
 altered F32 or invalid timing. These are runner checks, not numerical GPU
 evidence. Q2/main's Core-19 r8 window took `.157` after GLM declared exact
-NON USE; there is no GLM stage, GPU process, lease or reservation. R2 has no
+NON USE; there is no GLM stage, GPU process, lease or reservation. R3 has no
 peer declarations or standing admission. A post-r8 GLM window requires
 verified Q2 strong closure and FD release, followed by fresh exact peer
-handover. `.155` still refuses SSH. [R2 local receipt](../evidence/glm53-index-refine-dpp-window-local-r2/receipt.json),
+handover. `.155` still refuses SSH. [R3 local receipt](../evidence/glm53-index-refine-dpp-window-local-r3/receipt.json),
+[r2 historical local receipt](../evidence/glm53-index-refine-dpp-window-local-r2/receipt.json),
 [r1 historical local receipt](../evidence/glm53-index-refine-dpp-window-local-r1/receipt.json),
 [r8 non-use declaration](../config/glm53-non-use-157-halo-original-core19-r8.json).
 

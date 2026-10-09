@@ -128,9 +128,24 @@ static void score_tiles(void) {
     CHECK(lie_glm53_index_score_tile_make(131072,131071,2048,0,&tile,&e)==LIE_INVALID);
     CHECK(!memcmp(&tile,&old,sizeof(tile)));
 }
+static void frozen_128k_geometry(void) {
+    /* The original 131072-token prompt reserves 128 decode slots.  Its score
+     * stride comes from capacity, while valid key rows come from visibility. */
+    lie_glm53_index_plan p;
+    lie_error e={{0}};
+    CHECK(lie_glm53_index_plan_make(131200,131055,17,&p,&e)==LIE_OK);
+    CHECK(p.score_stride==32800 && p.last_pools==32768);
+    CHECK(p.score_bytes==UINT64_C(2230400));
+    CHECK(p.strategy==GLM_INDEX_RADIX_32768 && p.threads==512);
+    CHECK(lie_glm53_index_plan_make(131200,131071,1,&p,&e)==LIE_OK);
+    CHECK(p.score_stride==32800 && p.last_pools==32768);
+    CHECK(p.score_bytes==UINT64_C(131200));
+    CHECK(p.strategy==GLM_INDEX_RADIX_32768);
+}
 int main(void) {
     half_boundaries();
     score_tiles();
+    frozen_128k_geometry();
     const uint32_t caps[]={1,3,4,2048,2049,2051,2052,32768,65536,131072,262144,1048576};
     const uint32_t sizes[]={1,3,7,17,2048};
     lie_glm53_index_plan p,old;lie_error e={{0}};
