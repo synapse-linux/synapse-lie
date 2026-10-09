@@ -80,6 +80,10 @@ static void run(unsigned position,unsigned tokens) {
     }
     unsigned sampled=0,topk_changed_rows=0,topk_set_changed_rows=0;
     size_t topk_differences=0,topk_set_differences=0;
+    const float epsilon[3]={1.0e-6f,1.0e-5f,1.0e-4f};
+    unsigned refined_changed_rows[3]={};
+    size_t refined_scores[3]={};
+    std::vector<int32_t> preview((size_t)tokens*2051);
     for(unsigned t=0;t<tokens;++t) {
         if(position+t+1<=2048)continue;
         unsigned n=(position+t+1)/4;
@@ -91,6 +95,22 @@ static void run(unsigned position,unsigned tokens) {
         };
         std::sort(a.begin(),a.end(),[&](unsigned x,unsigned y){return greater(x,y,old);});
         std::sort(b.begin(),b.end(),[&](unsigned x,unsigned y){return greater(x,y,candidate);});
+        preview[(size_t)t*2051+511*4]=static_cast<int32_t>(b[511]*4);
+        float threshold=candidate[(size_t)t*stride+b[511]];
+        for(unsigned e=0;e<3;++e) {
+            std::vector<float> fixed(candidate.begin()+(size_t)t*stride,
+                                     candidate.begin()+(size_t)t*stride+n);
+            for(unsigned row=0;row<n;++row)if(fixed[row]>=threshold-epsilon[e]) {
+                fixed[row]=old[(size_t)t*stride+row];++refined_scores[e];
+            }
+            std::vector<unsigned> c(n);std::iota(c.begin(),c.end(),0);
+            std::sort(c.begin(),c.end(),[&](unsigned x,unsigned y) {
+                return fixed[x]>fixed[y] || (fixed[x]==fixed[y] && x<y);
+            });
+            unsigned changed=0;
+            for(unsigned i=0;i<512;++i)changed+=a[i]!=c[i];
+            refined_changed_rows[e]+=changed!=0;
+        }
         unsigned changed=0;
         for(unsigned i=0;i<std::min(512u,n);++i)changed+=a[i]!=b[i];
         topk_differences+=changed;
@@ -103,21 +123,63 @@ static void run(unsigned position,unsigned tokens) {
         topk_set_changed_rows+=set_changed!=0;
         ++sampled;
     }
+    int32_t *dp=device(preview);
+    float *dt=nullptr;check(hipMalloc(&dt,tokens*sizeof(float)),"threshold allocation");
+    hipLaunchKernelGGL(index_refine_threshold,dim3(tokens),dim3(1),0,0,
+        dt,db,dp,position,stride);
+    hipLaunchKernelGGL(index_refine_scores,
+        dim3(std::min((pools+7)/8,1024u),tokens),dim3(256),0,0,
+        db,dk,dq,dw,dt,position,stride);
+    check(hipDeviceSynchronize(),"refine wait");
+    std::vector<float> gpu_refined(count);
+    check(hipMemcpy(gpu_refined.data(),db,count*4,hipMemcpyDeviceToHost),"refined download");
+    unsigned gpu_refined_changed_rows=0;size_t gpu_refined_scores=0;
+    for(unsigned t=0;t<tokens;++t) {
+        if(position+t+1<=2048)continue;
+        unsigned n=(position+t+1)/4;
+        float threshold=candidate[(size_t)t*stride+(unsigned)preview[(size_t)t*2051+511*4]/4];
+        std::vector<unsigned> a(n),b(n);
+        std::iota(a.begin(),a.end(),0);std::iota(b.begin(),b.end(),0);
+        for(unsigned row=0;row<n;++row) {
+            bool should_refine=candidate[(size_t)t*stride+row]>=threshold-1.0e-4f;
+            gpu_refined_scores+=should_refine;
+            if(should_refine && std::memcmp(&gpu_refined[(size_t)t*stride+row],
+                                             &old[(size_t)t*stride+row],4)!=0) {
+                std::fprintf(stderr,"GPU F32 refinement differs at token %u pool %u\n",t,row);
+                std::exit(3);
+            }
+        }
+        auto ordered=[&](unsigned x,unsigned y,const std::vector<float>& values) {
+            float vx=values[(size_t)t*stride+x],vy=values[(size_t)t*stride+y];
+            return vx>vy || (vx==vy && x<y);
+        };
+        std::sort(a.begin(),a.end(),[&](unsigned x,unsigned y){return ordered(x,y,old);});
+        std::sort(b.begin(),b.end(),[&](unsigned x,unsigned y){return ordered(x,y,gpu_refined);});
+        gpu_refined_changed_rows+=!std::equal(a.begin(),a.begin()+512,b.begin());
+    }
     std::sort(old_ms,old_ms+3);std::sort(new_ms,new_ms+3);
     std::printf("{\"position\":%u,\"tokens\":%u,\"pools\":%u,"
         "\"live_scores\":%zu,\"unequal_f32\":%zu,\"nonfinite\":%zu,"
         "\"max_abs\":%.9g,\"max_rel\":%.9g,\"checked_topk_rows\":%u,"
         "\"topk_changed_rows\":%u,\"topk_order_differences\":%zu,"
         "\"topk_set_changed_rows\":%u,\"topk_set_differences\":%zu,"
+        "\"refined_topk_changed_rows\":[%u,%u,%u],"
+        "\"refined_scores\":[%zu,%zu,%zu],\"refine_epsilon\":[1e-6,1e-5,1e-4],"
+        "\"gpu_refined_topk_changed_rows\":%u,\"gpu_refined_scores\":%zu,"
         "\"old_ms_median\":%.9g,"
         "\"wmma_with_pack_ms_median\":%.9g,\"original_weights\":false}\n",
         position,tokens,pools,live,unequal,nonfinite,max_abs,max_rel,
         sampled,topk_changed_rows,topk_differences,
-        topk_set_changed_rows,topk_set_differences,old_ms[1],new_ms[1]);
-    if(nonfinite)std::exit(1);
+        topk_set_changed_rows,topk_set_differences,
+        refined_changed_rows[0],refined_changed_rows[1],refined_changed_rows[2],
+        refined_scores[0],refined_scores[1],refined_scores[2],
+        gpu_refined_changed_rows,gpu_refined_scores,
+        old_ms[1],new_ms[1]);
+    if(nonfinite || gpu_refined_changed_rows)std::exit(1);
     check(hipEventDestroy(start),"destroy start");check(hipEventDestroy(stop),"destroy stop");
     check(hipFree(dk),"free keys");check(hipFree(dq),"free query");
     check(hipFree(dw),"free weights");check(hipFree(da),"free old");
     check(hipFree(db),"free new");check(hipFree(packed),"free pack");
+    check(hipFree(dp),"free preview");check(hipFree(dt),"free threshold");
 }
 int main() {run(2044,9);run(14336,2048);return 0;}

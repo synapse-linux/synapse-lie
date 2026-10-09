@@ -1,0 +1,161 @@
+{
+  "schema": "synapse-lie.glm53-index-wmma-refinement-trial.v1",
+  "host": "192.168.5.155",
+  "performance_qualification": false,
+  "default_enabled": false,
+  "original_model": "GLM-5.3-Flash-Q2.gguf",
+  "source_pin": "Kyojin 9b43d671640f227277dad68002679f9857aba336; first-party adaptation",
+  "synthetic_direct_gpu": [
+    {
+      "position": 2044,
+      "tokens": 9,
+      "pools": 513,
+      "live_scores": 2562,
+      "unequal_f32": 2446,
+      "nonfinite": 0,
+      "max_abs": 1.76951289e-08,
+      "max_rel": 0.000175236929,
+      "checked_topk_rows": 5,
+      "topk_changed_rows": 0,
+      "topk_order_differences": 0,
+      "topk_set_changed_rows": 0,
+      "topk_set_differences": 0,
+      "refined_topk_changed_rows": [
+        0,
+        0,
+        0
+      ],
+      "refined_scores": [
+        2560,
+        2560,
+        2561
+      ],
+      "refine_epsilon": [
+        1e-06,
+        1e-05,
+        0.0001
+      ],
+      "gpu_refined_topk_changed_rows": 0,
+      "gpu_refined_scores": 2561,
+      "old_ms_median": 0.0640399978,
+      "wmma_with_pack_ms_median": 0.0290939994,
+      "original_weights": false
+    },
+    {
+      "position": 14336,
+      "tokens": 2048,
+      "pools": 4096,
+      "live_scores": 7863808,
+      "unequal_f32": 7498700,
+      "nonfinite": 0,
+      "max_abs": 2.98023224e-08,
+      "max_rel": 0.00146590082,
+      "checked_topk_rows": 2048,
+      "topk_changed_rows": 4,
+      "topk_order_differences": 51,
+      "topk_set_changed_rows": 1,
+      "topk_set_differences": 240,
+      "refined_topk_changed_rows": [
+        0,
+        0,
+        0
+      ],
+      "refined_scores": [
+        1055602,
+        1058346,
+        1086603
+      ],
+      "refine_epsilon": [
+        1e-06,
+        1e-05,
+        0.0001
+      ],
+      "gpu_refined_topk_changed_rows": 0,
+      "gpu_refined_scores": 1086603,
+      "old_ms_median": 96.8714142,
+      "wmma_with_pack_ms_median": 6.90278816,
+      "original_weights": false
+    }
+  ],
+  "model_runs": {
+    "glm53-qk-vector-model16k-155-r1": {
+      "prefill_tps": 255.23,
+      "decode_tps": 7.228,
+      "prefill_s": 64.193,
+      "decode_s": 17.71,
+      "all_128_ids_equal_control": true,
+      "first_changed_id_zero_based": null
+    },
+    "glm53-qk-vector-model16k-155-r2": {
+      "prefill_tps": 238.569,
+      "decode_tps": 4.312,
+      "prefill_s": 68.676,
+      "decode_s": 29.683,
+      "all_128_ids_equal_control": true,
+      "first_changed_id_zero_based": null
+    },
+    "glm53-index-wmma-model16k-155-r1": {
+      "prefill_tps": 240.98,
+      "decode_tps": 8.659,
+      "prefill_s": 67.989,
+      "decode_s": 14.783,
+      "all_128_ids_equal_control": false,
+      "first_changed_id_zero_based": 50
+    },
+    "glm53-index-wmma-refine-model16k-155-r1": {
+      "prefill_tps": 225.027,
+      "decode_tps": 9.613,
+      "prefill_s": 72.809,
+      "decode_s": 13.316,
+      "all_128_ids_equal_control": true,
+      "first_changed_id_zero_based": null
+    }
+  },
+  "prefill_kernel_stage": {
+    "Routed IQ2 paired F16": {
+      "calls": 336,
+      "duration_s": 12.383
+    },
+    "Flash Kyojin chunk KDA": {
+      "calls": 2720,
+      "duration_s": 8.816
+    },
+    "Expert routing": {
+      "calls": 2352,
+      "duration_s": 3.654
+    },
+    "Compensated BF16 matrix": {
+      "calls": 1050,
+      "duration_s": 3.39
+    },
+    "DSA index exact refinement": {
+      "calls": 77,
+      "duration_s": 1.853
+    },
+    "DSA index WMMA scores": {
+      "calls": 77,
+      "duration_s": 0.32
+    },
+    "DSA parallel selection": {
+      "calls": 154,
+      "duration_s": 0.129
+    },
+    "DSA index F32 query packing": {
+      "calls": 77,
+      "duration_s": 0.037
+    },
+    "DSA index refinement threshold": {
+      "calls": 77,
+      "duration_s": 0.001
+    }
+  },
+  "decision": "retain default-OFF experimental source; exact 128-ID continuation but no observed whole-prefill gain; numerical guarantee beyond measured inputs and .157 performance remain open",
+  "post_model_source_change": "Non-finite preview sentinel corrected after model run; unexercised model non-finite branch requires validation before activation",
+  "links": {
+    "direct_plan": "config/glm53-index-wmma-refine-gpu-155-r1-plan.json",
+    "model_plan": "config/glm53-index-wmma-refine-model16k-155-r1-plan.json",
+    "attribution": "config/glm53-index-wmma-refine-model16k-attribution.json",
+    "direct_closure": "evidence/glm53-index-wmma-refine-gpu-155-r1/strong-closure.json",
+    "model_closure": "evidence/glm53-index-wmma-refine-model16k-155-r1/strong-closure.json"
+  }
+}

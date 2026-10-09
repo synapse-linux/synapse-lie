@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-The Kyojin-inspired GLM DSA WMMA indexer is connected as a default-OFF
-experiment. It accelerates the isolated 16K-shaped score kernel about14×,
-but the original-model output diverges and whole prefill has no established
-gain. [Measured result and quality limits](docs/GLM53-INDEX-WMMA.md).
+The Kyojin-inspired GLM DSA WMMA indexer remains default OFF. Selective
+original-F32 rescoring restores all 128 generated IDs in an original-model
+16K diagnostic, but measured whole prefill is slower than the saved controls.
+[Measured result and quality limits](docs/GLM53-INDEX-WMMA.md).
 
 The Kyojin-inspired GLM DSA four-query tile passed exact score comparison
 but slowed the 16K-shaped kernel on .155; the active code is restored.

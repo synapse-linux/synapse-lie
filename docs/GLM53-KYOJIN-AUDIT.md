@@ -1,14 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
-The matrix-shaped DSA indexer transfer is now connected as a default-OFF
-experiment using LIE's original Q2 model and F32 score contract. At the
-original16K shape it cuts isolated score+pack time about14×, and the model
-trace confirms77 sparse-layer dispatches. Complete prefill remains inside the
-saved control interval, while one synthetic query changes top-k membership
-and original-model output first diverges at generated index50. Exact
-near-boundary rescoring is the next numerical requirement; the faster kernel
-is not promoted. [Source and measured limits](GLM53-INDEX-WMMA.md).
+The matrix-shaped DSA indexer transfer remains default OFF. A follow-up
+original-F32 refinement restores all2048 synthetic top-k orders and all128
+original-model output IDs, but its16K complete prefill is225.027t/s versus
+238.569–255.230 saved scalar controls. The score stage itself falls from
+about5s to2.340s including both selections; unrelated long kernel calls
+appear in the same run. This is no whole-prefill win or certified numerical
+bound. [Source and measured limits](GLM53-INDEX-WMMA.md).
+
+Kyojin's grouped expert prefill sorts assignments by expert and reuses one
+weight read across up to16 rows. LIE already groups expert assignments in
+`qwen_routed.hip.cpp` and tiles its original GGUF IQ2/Q2 kernels over those
+rows. Porting the same grouping policy again would duplicate existing work.
+The remaining large transfer needs a concrete reduction inside the current
+IQ2/Q2 numerical body or the sparse-PV value transpose; Kyojin's EXL3 weight
+decoder cannot consume the antirez GGUF blocks directly.
 
 The first query-row tile transfer is now measured against LIE's current
 indexer. Four queries share a key without changing F32 score arithmetic, and

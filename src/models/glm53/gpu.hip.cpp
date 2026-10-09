@@ -5,6 +5,7 @@
 #include <hipcub/hipcub.hpp>
 #include <hip/hip_runtime.h>
 #include <hip/hip_fp16.h>
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <pthread.h>

@@ -152,6 +152,7 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
 #endif
     if(position+tokens>2048) {
 #if LIE_GLM53_INDEX_WMMA
+        bool matrix_index=sparse;
         if(sparse) {
             const size_t query_count=(size_t)tokens*4096;
             if(sp.workspace_bytes<query_count*4)
@@ -171,6 +172,25 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
             b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
             b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows);
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+#if LIE_GLM53_INDEX_WMMA
+        if(matrix_index) {
+            s=index_select_batch_preview(g,b[GB_SELECTED],b[GB_SCORES],
+                position,capacity,tokens,e);
+            if(s!=LIE_OK)return s;
+            hipLaunchKernelGGL(index_refine_threshold,dim3(tokens),dim3(1),0,
+                g->stream,b[GB_ATTENDED]->data,b[GB_SCORES]->data,
+                reinterpret_cast<const int32_t *>(b[GB_SELECTED]->data),
+                position,(unsigned)rows);
+            s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+            hipLaunchKernelGGL(index_refine_scores,
+                dim3(std::min<unsigned>(((position+tokens)/4+7)/8,1024),tokens),
+                dim3(256),0,g->stream,b[GB_SCORES]->data,
+                reinterpret_cast<const __half *>(pool->data),b[GB_INDEX_Q]->data,
+                b[GB_INDEX_WEIGHTS]->data,b[GB_ATTENDED]->data,
+                position,(unsigned)rows);
+            s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+        }
+#endif
     }
     s=lie_glm53_gpu_index_select_batch(g,b[GB_SELECTED],b[GB_SCORES],
         position,capacity,tokens,e);

@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 matrix-index F32-refinement scopes closed —2026-10-09 UTC.
+The direct score scope exits child/runner0 and independently strongly closes
+at00:27:26 UTC; the original16K/TG128 GGUF scope exits child/runner/analyzer0
+and strongly closes at00:30:36 UTC. Both verify artifact hashes, retired
+owned identities/groups, empty KFD and free original52/110474256 lease;
+the original model's six stat fields remain unchanged. Peer start notices
+were attempted for both scopes, but MCP transport failed and delivery is not
+claimed. Final notices are attempted separately. No own GPU job or lease
+remains. No .157, foreign process/service/dependency/tuning, conversion or
+cleanup action. [Results](GLM53-INDEX-WMMA.md).
+
 GLM .155 KDA block-16 scopes closed —2026-10-08 UTC.
 The first functional child exits1 before GPU device open due to an incorrect
 test CLI; its release and strong closure pass. The corrected complete KDA

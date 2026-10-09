@@ -57,7 +57,7 @@ __device__ static void scalar_nonfinite(int32_t *selected,float *scores,
     for(unsigned j=0;j<3;++j)selected[2048+j]=j<visible%4?static_cast<int32_t>(visible-visible%4+j):-1;
 }
 
-template<uint32_t MAX_N,uint32_t THREADS,bool RESIDENT>
+template<uint32_t MAX_N,uint32_t THREADS,bool RESIDENT,bool PREVIEW=false>
 __global__ static void partial_topk(int32_t *selected,float *scores,
     uint32_t position,uint32_t score_stride) {
   constexpr uint32_t threads=THREADS,waves=threads/32,cap=1024;
@@ -94,7 +94,10 @@ __global__ static void partial_topk(int32_t *selected,float *scores,
   if(local_nonfinite)atomicOr(&nonfinite,1u);
   __syncthreads();
   if(nonfinite) {
-    if(tid==0)scalar_nonfinite(selected,scores,visible);
+    if(tid==0) {
+      if constexpr(PREVIEW)selected[511*4]=-1;
+      else scalar_nonfinite(selected,scores,visible);
+    }
     return;
   }
   for(int shift=60;shift>=0;shift-=4) {
@@ -192,7 +195,7 @@ __global__ static void partial_topk(int32_t *selected,float *scores,
     if(index<512) {
       const uint32_t pool_id=0xffffffffu-uint32_t(keys[j]);
       for(uint32_t r=0;r<4;++r)selected[index*4+r]=static_cast<int32_t>(pool_id*4+r);
-      scores[pool_id]=-INFINITY;
+      if constexpr(!PREVIEW)scores[pool_id]=-INFINITY;
     }
   }
   if(tid<3)selected[2048+tid]=tid<visible%4?static_cast<int32_t>(visible-visible%4+tid):-1;
@@ -201,7 +204,8 @@ __global__ static void partial_topk(int32_t *selected,float *scores,
 
 static lie_status index_select_batch_checked(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,
-    uint32_t position,uint32_t capacity,uint32_t tokens,bool reference,lie_error *e) {
+    uint32_t position,uint32_t capacity,uint32_t tokens,bool reference,
+    bool preview,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
     lie_glm53_index_plan p;
     s=lie_glm53_index_plan_make(capacity,position,tokens,&p,e);if(s!=LIE_OK)return s;
@@ -214,19 +218,31 @@ static lie_status index_select_batch_checked(lie_glm53_gpu *g,
             reinterpret_cast<int32_t *>(selected->data),scores->data,position,p.score_stride);
     else switch(p.strategy) {
     case GLM_INDEX_RADIX_8192:
-        hipLaunchKernelGGL((glm53_index::partial_topk<8192,256,true>),
+        if(preview)hipLaunchKernelGGL((glm53_index::partial_topk<8192,256,true,true>),
+            dim3(tokens),dim3(256),0,g->stream,reinterpret_cast<int32_t *>(selected->data),
+            scores->data,position,p.score_stride);
+        else hipLaunchKernelGGL((glm53_index::partial_topk<8192,256,true>),
             dim3(tokens),dim3(256),0,g->stream,reinterpret_cast<int32_t *>(selected->data),
             scores->data,position,p.score_stride);break;
     case GLM_INDEX_RADIX_16384:
-        hipLaunchKernelGGL((glm53_index::partial_topk<16384,256,true>),
+        if(preview)hipLaunchKernelGGL((glm53_index::partial_topk<16384,256,true,true>),
+            dim3(tokens),dim3(256),0,g->stream,reinterpret_cast<int32_t *>(selected->data),
+            scores->data,position,p.score_stride);
+        else hipLaunchKernelGGL((glm53_index::partial_topk<16384,256,true>),
             dim3(tokens),dim3(256),0,g->stream,reinterpret_cast<int32_t *>(selected->data),
             scores->data,position,p.score_stride);break;
     case GLM_INDEX_RADIX_32768:
-        hipLaunchKernelGGL((glm53_index::partial_topk<32768,512,true>),
+        if(preview)hipLaunchKernelGGL((glm53_index::partial_topk<32768,512,true,true>),
+            dim3(tokens),dim3(512),0,g->stream,reinterpret_cast<int32_t *>(selected->data),
+            scores->data,position,p.score_stride);
+        else hipLaunchKernelGGL((glm53_index::partial_topk<32768,512,true>),
             dim3(tokens),dim3(512),0,g->stream,reinterpret_cast<int32_t *>(selected->data),
             scores->data,position,p.score_stride);break;
     case GLM_INDEX_RADIX_STREAM:
-        hipLaunchKernelGGL((glm53_index::partial_topk<0,512,false>),
+        if(preview)hipLaunchKernelGGL((glm53_index::partial_topk<0,512,false,true>),
+            dim3(tokens),dim3(512),0,g->stream,reinterpret_cast<int32_t *>(selected->data),
+            scores->data,position,p.score_stride);
+        else hipLaunchKernelGGL((glm53_index::partial_topk<0,512,false>),
             dim3(tokens),dim3(512),0,g->stream,reinterpret_cast<int32_t *>(selected->data),
             scores->data,position,p.score_stride);break;
     default:return fail(e,LIE_INVALID,"Invalid Flash selection strategy");
@@ -236,10 +252,17 @@ static lie_status index_select_batch_checked(lie_glm53_gpu *g,
 extern "C" lie_status lie_glm53_gpu_index_select_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,
     uint32_t position,uint32_t capacity,uint32_t tokens,lie_error *e) {
-    return index_select_batch_checked(g,selected,scores,position,capacity,tokens,false,e);
+    return index_select_batch_checked(g,selected,scores,position,capacity,tokens,false,false,e);
 }
 extern "C" lie_status lie_glm53_gpu_index_select_batch_reference(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,
     uint32_t position,uint32_t capacity,uint32_t tokens,lie_error *e) {
-    return index_select_batch_checked(g,selected,scores,position,capacity,tokens,true,e);
+    return index_select_batch_checked(g,selected,scores,position,capacity,tokens,true,false,e);
 }
+#if LIE_GLM53_INDEX_WMMA
+static lie_status index_select_batch_preview(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,
+    uint32_t position,uint32_t capacity,uint32_t tokens,lie_error *e) {
+    return index_select_batch_checked(g,selected,scores,position,capacity,tokens,false,true,e);
+}
+#endif

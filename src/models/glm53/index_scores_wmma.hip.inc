@@ -66,3 +66,51 @@ __launch_bounds__(32) __global__ static void index_scores_wmma16(
             scores[(size_t)t*score_stride+row]=score[i];
     }
 }
+
+/* The preview selector does not change scores. Snapshot its rank-512 score
+ * before any exact scorer writes the score matrix. A non-finite preview uses
+ * -Inf to request exact rescoring of every visible pool. */
+__global__ static void index_refine_threshold(float *threshold,
+    const float *scores,const int32_t *selected,unsigned position,
+    unsigned score_stride) {
+    unsigned t=blockIdx.x;
+    if(position+t+1<=2048)return;
+    int32_t selected_pool=selected[(size_t)t*2051+511*4];
+    threshold[t]=selected_pool<0?-INFINITY:
+        scores[(size_t)t*score_stride+(unsigned)selected_pool/4];
+}
+
+/* Eight independent original-order score reductions per CTA. The loose
+ * threshold includes the approximate winners and nearby losers, then uses
+ * exactly the scalar prefill's F32 product/tree/head accumulation order. */
+__launch_bounds__(256) __global__ static void index_refine_scores(
+    float *scores,const __half *pool,const float *query,const float *weights,
+    const float *threshold,unsigned position,unsigned score_stride) {
+    unsigned t=blockIdx.y,visible=position+t+1;
+    if(visible<=2048)return;
+    unsigned wave=threadIdx.x>>5,lane=threadIdx.x&31;
+    const float cut=threshold[t]-1.0e-4f;
+    const float *q=query+(size_t)t*4096,*w=weights+(size_t)t*32;
+    float *out=scores+(size_t)t*score_stride;
+    for(unsigned row=blockIdx.x*8+wave;row<visible/4;row+=gridDim.x*8) {
+        float approx=out[row];
+        if(approx<cut && isfinite(approx))continue;
+        const __half *key=pool+(size_t)row*128;
+        float score=0;
+        for(unsigned h=0;h<32;++h) {
+            float dot;
+            {
+#pragma clang fp contract(off)
+                float p0=q[h*128+lane]*__half2float(key[lane]);
+                float p64=q[h*128+lane+64]*__half2float(key[lane+64]);
+                float p32=q[h*128+lane+32]*__half2float(key[lane+32]);
+                float p96=q[h*128+lane+96]*__half2float(key[lane+96]);
+                dot=(p0+p64)+(p32+p96);
+            }
+            for(unsigned offset=16;offset;offset>>=1)
+                dot+=__shfl_down(dot,offset,32);
+            if(!lane)score+=fmaxf(dot/64,0)*w[h];
+        }
+        if(!lane)out[row]=score;
+    }
+}

@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash matrix DSA selective-F32 refinement —2026-10-09 UTC.
+An opt-in preview/refinement variant restores every synthetic 16K top-k and
+all128 original-model output IDs. The direct GPU test recomputes13.8% of
+scores in the original F32 order. In the saved 16K/TG128 model contract,
+score+packing+refinement+selection takes2.340s versus about5s scalar, but
+whole prefill is225.027t/s against238.569–255.230 controls. Unchanged
+kernel spikes contaminate attribution; no full-prefill gain is established.
+The numerical margin is empirical and the later non-finite fallback fix has
+not had a device test. The feature remains default OFF, DECODE and reactive
+untouched. Both GPU scopes strongly closed on .155; focused CTest4/4,
+trace analyzer14/14 and native ASan/UBSan lifetime1/1 pass.
+[Full trial and evidence](GLM53-INDEX-WMMA.md).
+
 Flash matrix DSA index-score transfer —2026-10-09 UTC.
 The pinned Kyojin query/key GEMM design is adapted to original antirez Q2 as
 an opt-in, default-OFF 16×16 WMMA scorer with F32 query high/low F16 terms,
