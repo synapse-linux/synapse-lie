@@ -14,7 +14,9 @@ hashes and all three unchanged command arrays; no binary rebuild or local
 duplicate was made. Its new remote stage is still absent and fresh peer
 declarations are required. Exact requests for the new plan were queued to
 Q2/main, Qwen3.6 and Strix Point (three exit 0); no reply or GPU grant is
-inferred. [Revised plan](../config/glm53-lossless-rate-157-r2-plan.json),
+inferred from queue acceptance. Read-only owner session logs subsequently
+show exact r2 NON USE from Qwen3.6 and Strix Point; Q2/main is still
+unobserved. [Revised plan](../config/glm53-lossless-rate-157-r2-plan.json),
 [static review](../evidence/glm53-lossless-rate-157-r2-static-review.json),
 [new peer state](../config/glm53-lossless-rate-157-r2-coordination.json),
 [prior coordination state](../config/glm53-lossless-rate-157-r1-coordination.json).
