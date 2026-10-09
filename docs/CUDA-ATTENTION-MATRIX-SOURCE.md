@@ -196,6 +196,16 @@ matrix contents, numerical results and dynamic instruction cost remain open.
 [Executable check](../tools/verify_attention_kv8_transport.py) and
 [JSON receipt](benchmarks/2026-10-09/kv8-transport-address-proof.json).
 
+An additional symbolic check follows each K/V code and F16 scale label from
+its global `(key, dimension/group)` coordinate through these shared layouts
+and the selected MMA B-register pairs. It covers 16,384 code coordinates on
+each side plus 2,048 K and 16,384 V scale coordinates, all without mismatch.
+The `ldmatrix.x4` row/address distribution and `stmatrix.x1` 8x8 B16
+fragment distribution use the [NVIDIA PTX ISA](https://docs.nvidia.com/cuda/parallel-thread-execution/)
+definitions. This proves source-level operand selection, not compiled GPU
+values or numerical throughput. [Executable operand check](../tools/verify_attention_kv8_operands.py)
+and [receipt](benchmarks/2026-10-09/kv8-mma-operand-coordinates.json).
+
 K/V scales load four F16 values per lane from row `base+t/2`, groups
 `4*(t%2)..4*(t%2)+3`. K scale vectors convert through shared vector stores and
 loads. V scales use two x1 matrix-store exchanges and retain the final scale

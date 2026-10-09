@@ -1,0 +1,18 @@
+{
+  "coordinate_checks": {
+    "k_code_coordinates": 16384,
+    "k_scale_coordinates": 2048,
+    "v_code_coordinates": 16384,
+    "v_scale_coordinates": 16384
+  },
+  "input_sha256": {
+    "attention_py": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
+    "kvquant_py": "b893b9841117629f3e6f37eb9e3c3994242bf8d3476657f7cc6885d3bb6c8123",
+    "native_ptx": "c431b1adef33ef995e5b100da6f7a45ffe682afa086cb652af55ba722fdc3cb9",
+    "native_source": "c715d88f1aff1ec81a0622258d403379cce885db6d5bf0cb177eecd85f3dadf2",
+    "original_ptx": "23a1377df1c8f8ac72f97ef34e128913b5e838c9897da5686a6a895583cd06ff"
+  },
+  "limitations": "Pinned source/PTX geometry and NVIDIA PTX fragment semantics; no compiled-register-value, GPU arithmetic, fault, or performance claim",
+  "result": "pass",
+  "scope": "selected KV8 MMA B inputs: symbolic code/scale coordinates across all 128 lanes"
+}

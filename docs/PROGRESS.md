@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected KV8 K/V MMA operand-coordinate proof — 2026-10-09
+
+The pinned Python dequantization geometry and selected native attention now
+agree on every symbolically propagated K/V code and F16 scale coordinate in
+the 128-lane KV8 tile: 16,384 K codes, 2,048 K scales, 16,384 V codes and
+16,384 V scales. The check includes the PTX matrix load/store fragment
+distribution and exits 0. It narrows the open attention gap to generated
+register values and arithmetic, GPU numerical/fault behavior, and measured
+performance; it does not replace those gates.
+[Reproducer](../tools/verify_attention_kv8_operands.py) and
+[receipt](benchmarks/2026-10-09/kv8-mma-operand-coordinates.json).
+
 ## Selected KV8 shared-address transport proof — 2026-10-09
 
 The retained TensorFold `_chunks` PTX and current LIE KV8 attention

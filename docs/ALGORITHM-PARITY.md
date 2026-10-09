@@ -257,6 +257,17 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   outputs and performance remain unverified for this build.
   [Reproducer](../tools/verify_attention_kv8_transport.py),
   [receipt](benchmarks/2026-10-09/kv8-transport-address-proof.json).
+- [x] Selected KV8 K/V MMA B inputs now have an exhaustive symbolic
+  code-and-scale coordinate proof across the 128-lane tile. It propagates
+  pinned Python `(key, dimension/group)` labels through both original-derived
+  shared transports and the PTX `ldmatrix`/`stmatrix` fragment layouts into
+  the native dequantization register pairs. All 16,384 K code, 2,048 K scale,
+  16,384 V code and 16,384 V scale coordinates agree with the selected
+  `dequant_group_8`/`_chunk` input geometry. This closes the source-level
+  operand selection for that KV8 specialization; generated register values,
+  FP32x2/BF16 arithmetic, faults and GPU numerical/performance parity are
+  still open. [Reproducer](../tools/verify_attention_kv8_operands.py),
+  [receipt](benchmarks/2026-10-09/kv8-mma-operand-coordinates.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus
