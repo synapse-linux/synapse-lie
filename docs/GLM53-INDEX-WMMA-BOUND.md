@@ -164,3 +164,27 @@ remaining original-model quality question. Neither the new quality candidate
 nor its paired control has run original weights as this comparison. The
 feature remains default OFF.
 [Exact build commands, exits, flags and hashes](../evidence/glm53-index-wmma-quality-local-r1/qualification.json).
+
+## Long-context workspace boundary
+
+A CPU-only C17 probe of the compiled batch planner confirms that the same
+2,048-token chunk is accepted with context capacity up to 1,048,576 tokens.
+The planner preallocates the F32 index-score matrix for the full capacity,
+even when the current chunk is early in the sequence:
+
+| Context capacity | Index scores | Complete batch workspace |
+|---:|---:|---:|
+| 32K | 64 MiB | 2.62 GiB |
+| 128K | 256 MiB | 2.81 GiB |
+| 256K | 512 MiB | 3.06 GiB |
+| 1M | 2 GiB | 4.56 GiB |
+
+The 1M score buffer reaches the planner's single-buffer 2 GiB limit exactly.
+The complete workspace excludes model weights, persistent state and other
+allocations. This establishes resource geometry only: it does not prove
+that the original model fits, serves or performs well at 1M. The indexer
+switches to its streaming top-k path beyond 128K capacity, which needs
+separate quality and performance measurement. A future score-buffer change
+must update the C17 plan and both scalar and WMMA score/selector strides;
+changing only the allocation would leave GPU indexing invalid.
+[Probe outputs and source hashes](../evidence/glm53-index-long-context-layout-r1.json).

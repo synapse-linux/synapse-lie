@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM long-context index workspace checked — 2026-10-09 UTC
+
+The compiled C17 planner accepts 2,048-token chunks through 1M context,
+but its full-capacity F32 score matrix grows from 256 MiB at 128K to 2 GiB
+at 1M. Complete planned batch workspace grows from 2.81 to 4.56 GiB,
+excluding weights and persistent state. This CPU-only geometry check does
+not qualify 1M serving or performance. The index-WMMA full-logit and
+canonical 16K comparison remains the first GPU gate. A fresh read-only
+`.157` observation still found Q2's `halo-eos-core19-q2-first-20261009-r1`
+window admitted with a live KFD client, so GLM did not stage or run.
+[Exact bytes and hashes](../evidence/glm53-index-long-context-layout-r1.json),
+[latest read-only ownership observation](../evidence/glm53-q2-eos-active-readonly-r2.json).
+
 ## GLM IQ2 scale-reuse priority reassessed — 2026-10-09 UTC
 
 The saved GLM paired-IQ2 kernel accounts for 10.525/62.902 seconds of the

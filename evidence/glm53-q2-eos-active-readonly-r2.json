@@ -1,0 +1,14 @@
+{
+  "schema": "synapse-lie.gpu-ownership-observation.v1",
+  "at_utc": "2026-10-09T10:51:17.398437+00:00",
+  "host": "192.168.5.157",
+  "ssh_exit_code": 0,
+  "access": "read-only registry and KFD observation",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "registry_sha256": "120d077eda3c1bc3a5279dcfec8adca84a3c235ee842739a3aa44b0fae7305d2",
+  "last_event": "window_admit",
+  "last_label": "halo-eos-core19-q2-first-20261009-r1",
+  "kfd_clients": [312020],
+  "glm_gpu_job_or_lease": false,
+  "interpretation": "The separate halo-q2-reasoning-effort closure does not release this later EOS/Core-19 window. GLM remains in exact non-use until this window strongly closes and a fresh admission passes."
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.glm53-index-layout-review.v1",
+  "date_utc": "2026-10-09",
+  "scope": "CPU-only C17 batch workspace plan; no GPU, model load, numerical forward or performance run",
+  "source_branch": "feature/glm53-flash-antirez",
+  "source_files": {
+    "src/models/glm53/batch_layout.c": "fdc45fd4483e1a040d79239e5c5b0e185551f6ddc92418610f2e6193524b63a7",
+    "src/models/glm53/index_plan.c": "9bd4556f170798a9edf159ee17a608fa4f3fbb7e08f650186e8979ea9ce3be39"
+  },
+  "compiled_library_sha256": "8ec4908be74ce30e3233d7c7285456a92177d0877baf82eb9a9640d59",
+  "probe_source": "tools/probe-glm53-batch-layout.c",
+  "probe_source_sha256": "1f334ec1906750473165408467e1952386e68e0cffa24cad90c778a2b4cb3bb5",
+  "probe_binary": "run/glm53-index-long-context-layout-r1/probe",
+  "probe_binary_sha256": "901be9fb218a950ee01f9644d68eb9b1be68eb1c499dc6af4297131d8a81cf5c",
+  "probe_stdout": "run/glm53-index-long-context-layout-r1/stdout.txt",
+  "probe_stdout_sha256": "55ca19bf9f39b766aea1f85f338ecb03e16d53a86e00739ac495477d1d77856d",
+  "compile_command": "cc -std=c17 -Isrc/models/glm53 -Iinclude tools/probe-glm53-batch-layout.c .deps/glm53-index-wmma-quality-r1/liblie_glm53.a -lm -o run/glm53-index-long-context-layout-r1/probe",
+  "compile_exit_code": 0,
+  "probe_exit_code": 0,
+  "tokens_per_chunk": 2048,
+  "rows": [
+    {"context": 2048, "status": 0, "workspace_bytes": 2754401028, "score_bytes": 4194304},
+    {"context": 16384, "status": 0, "workspace_bytes": 2783761156, "score_bytes": 33554432},
+    {"context": 32768, "status": 0, "workspace_bytes": 2817315588, "score_bytes": 67108864},
+    {"context": 65536, "status": 0, "workspace_bytes": 2884424452, "score_bytes": 134217728},
+    {"context": 131072, "status": 0, "workspace_bytes": 3018642180, "score_bytes": 268435456},
+    {"context": 262144, "status": 0, "workspace_bytes": 3287077636, "score_bytes": 536870912},
+    {"context": 524288, "status": 0, "workspace_bytes": 3823948548, "score_bytes": 1073741824},
+    {"context": 1048576, "status": 0, "workspace_bytes": 4897690372, "score_bytes": 2147483648}
+  ],
+  "constant_workspace_bytes_excluding_scores": 2750206724,
+  "largest_constant_buffers_bytes": {
+    "expert": 268435456,
+    "scratch": 75508992,
+    "selected": 16801792
+  },
+  "interpretation": "The plan accepts 1M context with 2048-token chunks, but preallocates a full-capacity F32 score matrix: 2 GiB at 1M. Total batch workspace is 4.56 GiB before model, persistent state and other allocations. This is resource geometry, not a serving or performance qualification."
+}
