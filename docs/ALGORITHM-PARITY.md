@@ -275,6 +275,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   formulas only; P register payload, generated values, arithmetic, faults and
   throughput remain open. [Reproducer](../tools/verify_attention_kv8_qp_addresses.py),
   [receipt](benchmarks/2026-10-09/kv8-qp-shared-address-proof.json).
+- [x] Selected KV8 Q/P MMA A-input coordinates now have a symbolic
+  source/fragment check across all 128 lanes: 16,384 Q and 4,096 P register
+  coordinates match the original logical matrices, including masked Q zeros.
+  All 1,024 P BF16 cells are written exactly once through the documented
+  `stmatrix.x4` distribution. The A K visits agree with the independently
+  checked K/V B positions. GPU register bits, arithmetic, faults and
+  performance remain open. [Reproducer](../tools/verify_attention_kv8_a_operands.py),
+  [receipt](benchmarks/2026-10-09/kv8-mma-a-operand-coordinates.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus

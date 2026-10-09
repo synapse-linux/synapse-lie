@@ -238,6 +238,18 @@ generated register contents or arithmetic.
 [Reproducer](../tools/verify_attention_kv8_qp_addresses.py) and
 [receipt](benchmarks/2026-10-09/kv8-qp-shared-address-proof.json).
 
+A further symbolic check follows the source Q vector values and packed P
+probabilities through the shared tile and the documented `stmatrix.x4` fragment
+distribution into all selected MMA A registers. All 16,384 Q and 4,096 P
+coordinate comparisons pass, including the 4,096 Q positions masked to zero;
+the P producer covers each of its 1,024 BF16 cells once. The K positions in
+these A registers agree with the independently checked K/V B-register
+positions. This narrows the selected KV8 gap to actual generated register
+values, numerical arithmetic/fault behavior and measured throughput. It does
+not establish those results. [Reproducer](../tools/verify_attention_kv8_a_operands.py),
+[receipt](benchmarks/2026-10-09/kv8-mma-a-operand-coordinates.json),
+[NVIDIA PTX fragment semantics](https://docs.nvidia.com/cuda/parallel-thread-execution/).
+
 The chosen FP32x2 instructions are documented for SM100+; that supports the
 selected SM121 source choice but does not establish installed SDK acceptance.
 [NVIDIA PTX instruction documentation](https://docs.nvidia.com/cuda/parallel-thread-execution/).

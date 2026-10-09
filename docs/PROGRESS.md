@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected KV8 Q/P MMA A-coordinate proof — 2026-10-09
+
+The pinned original source and PTX, current attention source, and documented
+PTX `stmatrix.x4` lane distribution yield the same Q/P MMA A-input coordinates.
+A hash-pinned symbolic check follows all 16,384 Q and 4,096 P lane/register
+coordinates, including 4,096 masked Q zeros, and shows every one of the 1,024
+P BF16 cells has one writer. These K visits agree with the previously checked
+K/V B-operand coordinates. This is source/fragment selection only; it does not
+prove compiled GPU register bits, FP32/BF16 arithmetic, fault behavior or
+performance. [Reproducer](../tools/verify_attention_kv8_a_operands.py) and
+[receipt](benchmarks/2026-10-09/kv8-mma-a-operand-coordinates.json).
+
 ## Selected KV8 Q/P shared-address proof — 2026-10-09
 
 The retained original `_chunks` PTX and current native source agree on the
