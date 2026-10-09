@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM MTP decode contract bounded offline — 2026-10-09 UTC
+
+The original catalog already contains the 2.120 GiB embedded layer-45 MTP
+weights, while the GLM provider explicitly returns unsupported for MTP. The
+current batch prefill reads only final logits and commits the full suffix;
+it cannot verify several drafts then retain only an accepted prefix. A naive
+snapshot of explicitly allocated KDA recurrence/convolution, DSA tail and
+mHC scratch totals 145.793 MiB, before predictor/verification resources.
+At the saved 11.889 plain TG, matching 30–32 speculative TG would
+conditionally require at least 2.523–2.691 verified tokens per target pass
+if that pass costs the same and drafting were free. This is a feasibility
+bound, not acceptance/performance evidence. No GPU or model run occurred.
+[Inventory, state boundary and separate benchmark contract](GLM53-MTP-DECODE-BOUND.md).
+
 ## GLM Q8 ROCm path and weight placement audited — 2026-10-09 UTC
 
 The frozen `.157` Q8 binaries already emit native integer dot and WMMA

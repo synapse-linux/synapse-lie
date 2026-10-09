@@ -40,6 +40,10 @@ divided into a trunk-kernel speedup because LIE is one-token autoregressive
 and Kyojin verifies multiple MTP draft tokens per trunk forward. Kyojin's
 separate 24.6-to-47.3 tok/s width sweep concerns **Qwen3.8**, not GLM, and
 cannot supply a missing plain-decode GLM baseline.
+[The GLM MTP boundary audit](GLM53-MTP-DECODE-BOUND.md) inventories its
+embedded layer, shows why the current final-logit prefill cannot verify a
+partial accepted burst, and bounds the conditional accepted-token count
+needed to approach 30–32 tokens/s.
 
 Sources: [Kyojin benchmark and method](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/doc/benchmarks.md),
 [Kyojin figure revision](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/doc/figures.json),
