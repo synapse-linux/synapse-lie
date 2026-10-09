@@ -1,0 +1,655 @@
+{
+  "schema": "synapse-lie.host-validation.v1",
+  "state": "HOST_PASS_NOT_INFERENCE_QUALIFIED",
+  "date_utc": "2026-10-09",
+  "handoff_revision": "1e5fef5d",
+  "validated_revision": "33a34237a4f41aaa39a5f01e344312052aa06701",
+  "source_binding": "Exact source hashes at the reviewed feature checkpoint. Native CPU fixtures only; no HIP link, model load, GPU kernel, remote changes or publication.",
+  "host": {
+    "architecture": "x86_64",
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S"
+  },
+  "scope": [
+    "Default and explicit corpus-walk-v2, DS4-style additive/multiplicative geometry and exact clamped frontiers",
+    "Independent C1/C2/C4 sequence state and actual C17 ready-row decode dispatch; synthetic counters only",
+    "Producer refuses provider early stops for raw-only C1/C2; parser refuses coercible string/boolean factors and v1/v2 comparisons",
+    "Gufo reference CLI compiled with an accounting-only C fixture: supported v1 default/help/build-info, explicit v2 refusal; not GPU reference execution",
+    "Native CSV/SVG/PNG export with no interpreter in PATH; C4 CSV matches graph CSV byte for byte",
+    "Existing native benchmark, live/cache prefill and state-component host regressions"
+  ],
+  "ctest": {
+    "debug": {
+      "passed": 4,
+      "total": 4,
+      "walk_after_final_test_changes": "host-walk-r2"
+    },
+    "asan_ubsan_lsan": {
+      "passed": 4,
+      "total": 4,
+      "selected": [
+        "fixed-asan: state-components, prefill-native-probe-contract",
+        "asan-native-r2: native-benchmark-contract",
+        "asan-walk-r2: corpus-walk-native-contract"
+      ],
+      "leak_detection": true,
+      "suppressions": false
+    }
+  },
+  "preserved_failures": [
+    {
+      "label": "reproduce-build",
+      "exit_code": 2,
+      "reason": "Initial Make invocation regenerated CMake while loading its old target list; new reference fixture target was unavailable until the next invocation."
+    },
+    {
+      "label": "reproduce-test",
+      "exit_code": 8,
+      "reason": "C1 provider early EOS returned benchmark exit 0 with short v2 samples; producer corrected and C1/C2 refusal tests pass."
+    },
+    {
+      "label": "fixed-asan",
+      "exit_code": 8,
+      "reason": "Three focused tests passed; native benchmark failed because the steered fixture executable had not been built. The support build and native rerun pass."
+    }
+  ],
+  "source_files_sha256": {
+    "CMakeLists.txt": "88e8761413a309a1696d6b5de75521a2d3e449ee578c7d517ac86edc99af3ba4",
+    "tools/lie-bench.c": "6b8e69f56975ca842dd0bafdf0b0e832fb86dd12126178b45d1acce3023de8cd",
+    "tools/walk-bench.inc": "2ecfa3eec22ba3bab02b01f46daeb634877fa6d5a1d2371b10bb53af028b027c",
+    "tools/native/bench_native.h": "fe369dcf7bfceae6ac802c0c9ef9a1581530d4420eaf510fcc8823fff18d46b7",
+    "tools/native/report.c": "41d8754980d459cbcbec03ddd06166896004da64513349851720ff69832ef589",
+    "tools/native/report_walk.inc": "2bab3f545abbe837441739fa794e057469c036bd752e6b015b27758aa2c22d39",
+    "tests/test_walk_bench.c": "919a2063770235a5555a6e0e9d6a7891e91a5b3c1c6cab5aef69bfcef6420634",
+    "tests/bench_executor.c": "1ca78cf69c9bfc27df1693388213cfd9386f8c05629f9cf6d782706b51ceac30",
+    "src/inference.c": "b7ca89f39e5e2f489cdf6bef9c139bc0f902d4fc6d41e7519ee7041e4537175a",
+    "src/state.c": "e6e2029dc8ca0041af22786a7a9151b4e20f2c8f8c95837758043f7e42719d10",
+    "include/lie/executor.h": "4f23a8d82dd7e5f5225359b99f464aa73842fe6513c00132c976dc94cd087245",
+    "include/lie/inference.h": "4b39938f35e9b54cfbeba97851a5cc10c9e115e4a57b9e6925beb03fc03b77f8",
+    "include/lie/flow.h": "1cd547bf3d553d2b4ecf4edb428728fc0f68661506a8609253ae0154ece4afc5"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/bench-fixture",
+        "--parallel",
+        "2",
+        "--target",
+        "test-synthetic-lie-bench",
+        "test-synthetic-gufo-bench-reference",
+        "test-walk-bench",
+        "synapse-lie-bench-report"
+      ],
+      "child_exit_code": 2,
+      "exit_code": 2,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 54.125
+      },
+      "elapsed_s": 1.0601481022313237,
+      "label": "reproduce-build"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/bench-fixture",
+        "--parallel",
+        "2",
+        "--target",
+        "test-synthetic-gufo-bench-reference",
+        "test-walk-bench",
+        "synapse-lie-bench-report"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 56.5
+      },
+      "elapsed_s": 1.1240790905430913,
+      "label": "reproduce-build-r2"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/bench-fixture",
+        "-R",
+        "^corpus-walk-native-contract$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 48.625
+      },
+      "elapsed_s": 1.0573560539633036,
+      "label": "reproduce-test",
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "LSAN_OPTIONS": ""
+      }
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/bench-fixture",
+        "--parallel",
+        "2",
+        "--target",
+        "test-synthetic-lie-bench",
+        "test-synthetic-gufo-bench-reference",
+        "test-walk-bench",
+        "synapse-lie-bench-report",
+        "test-native-bench",
+        "test-prefill-bench",
+        "test-state"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 64.875
+      },
+      "elapsed_s": 3.1104555390775204,
+      "label": "fixed-build"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/bench-fixture",
+        "-R",
+        "^(corpus-walk-native-contract|native-benchmark-contract|prefill-native-probe-contract|state-components)$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 64.125
+      },
+      "elapsed_s": 15.65048024058342,
+      "label": "fixed-asan",
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "LSAN_OPTIONS": ""
+      }
+    },
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/bench-host",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=OFF",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GUFO_HEADER_CHECK=OFF",
+        "-DLIE_GUFO_REFERENCE_BENCH=OFF",
+        "-DLIE_LEGACY_PYTHON_TESTS=OFF",
+        "-DLIE_BUILD_ID=corpus-walk-review-host"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 58.0
+      },
+      "elapsed_s": 1.0917519200593233,
+      "label": "host-configure"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/bench-fixture",
+        "--parallel",
+        "2",
+        "--target",
+        "test-steered-lie-bench",
+        "test-ssd-http-server"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 68.625
+      },
+      "elapsed_s": 3.171497601084411,
+      "label": "asan-support-build"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/bench-host",
+        "--parallel",
+        "2",
+        "--target",
+        "test-synthetic-lie-bench",
+        "test-synthetic-gufo-bench-reference",
+        "test-walk-bench",
+        "synapse-lie-bench-report",
+        "test-native-bench",
+        "test-prefill-bench",
+        "test-state",
+        "test-steered-lie-bench",
+        "test-ssd-http-server"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 68.375
+      },
+      "elapsed_s": 5.214909623377025,
+      "label": "host-build"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/bench-fixture",
+        "-R",
+        "^native-benchmark-contract$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 68.375
+      },
+      "elapsed_s": 14.693759651854634,
+      "label": "asan-native-r2",
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "LSAN_OPTIONS": ""
+      }
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/bench-host",
+        "-R",
+        "^(corpus-walk-native-contract|native-benchmark-contract|prefill-native-probe-contract|state-components)$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.5
+      },
+      "elapsed_s": 22.968234356492758,
+      "label": "host-test"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/bench-host",
+        "--parallel",
+        "2",
+        "--target",
+        "test-walk-bench"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.875
+      },
+      "elapsed_s": 1.0713701685890555,
+      "label": "host-walk-build-r2"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build/bench-fixture",
+        "--parallel",
+        "2",
+        "--target",
+        "test-walk-bench"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.875
+      },
+      "elapsed_s": 1.0671105636283755,
+      "label": "asan-walk-build-r2"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/bench-host",
+        "-R",
+        "^corpus-walk-native-contract$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 59.875
+      },
+      "elapsed_s": 1.12601562961936,
+      "label": "host-walk-r2"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/bench-fixture",
+        "-R",
+        "^corpus-walk-native-contract$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 64.5
+      },
+      "elapsed_s": 3.2143632480874658,
+      "label": "asan-walk-r2",
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+        "LSAN_OPTIONS": ""
+      }
+    },
+    {
+      "argv": [
+        "build/bench-host/test-synthetic-lie-bench",
+        "-m",
+        ":fixture:",
+        "--prompt-file",
+        "evidence/corpus-walk-review-20261009/corpus.txt",
+        "--ctx-start",
+        "128",
+        "--ctx-max",
+        "384",
+        "--step-incr",
+        "128",
+        "--gen-tokens",
+        "16",
+        "--concurrency",
+        "4",
+        "--ctx-alloc",
+        "512",
+        "--csv",
+        "evidence/corpus-walk-review-20261009/corpus-c4.csv",
+        "--graphs",
+        "evidence/corpus-walk-review-20261009/corpus-c4-graphs"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 46.875
+      },
+      "elapsed_s": 1.0867122551426291,
+      "label": "host-c4-export"
+    }
+  ],
+  "artifacts_sha256": {
+    "asan-native-r2/command.log": "884b8335170f734b44085f61a12d147321250da349afc5f1a54086bee9d3f5a1",
+    "asan-native-r2/plan.json": "37d79ec699f90f2afce265d58fba1351aa15a8505f748146970b638d0299af12",
+    "asan-native-r2/result.json": "3de0053bf20c244f87c3eef453054d72f16db8621f4dacbc990884c24ee2cb63",
+    "asan-native-r2/temperatures.jsonl": "2512247d38de7e46d62e03c9b98b8ea66446d36cd25e797857c2d6124fab7984",
+    "asan-support-build/command.log": "a70723c0fab8f9c32d44863d66e1608ff68a84ffc414afac9b25dad13f0a3099",
+    "asan-support-build/plan.json": "7c9099a8fb1574c4e3987c383ae09c9e08f87a2f66d409dfdb5c9d39e01b9a3b",
+    "asan-support-build/result.json": "b539544655032b991d002a1674ae79a114168f171edbe6325dd12629393d0004",
+    "asan-support-build/temperatures.jsonl": "5e0f93e9411902c2202358e20c969bb7bb327907e6973348deb5b03bcc193aca",
+    "asan-walk-build-r2/command.log": "754fc3c5141918a466a8b7121e13fb96fccab112201d9351660688fac33db1c5",
+    "asan-walk-build-r2/plan.json": "c5f84d682badfa2f4d4af79ebd52d50cb2235b1d7bbeda4b2e976c80eac3ea14",
+    "asan-walk-build-r2/result.json": "bc6ae2c661ebdf20e2b93339837d93ed4654c358d7aefb836aa404148e2b2a43",
+    "asan-walk-build-r2/temperatures.jsonl": "bacf01d943d68096105d89073353294c97fc4871f7efb3ccae7d433a5a850f98",
+    "asan-walk-r2/command.log": "85f7562b54ef2661b208341a73bdde91f75a4059b2f300ceaa0a2451460ae53b",
+    "asan-walk-r2/plan.json": "dc1da9b462e4c5740b2cefb78478946b3ba024a0721af67f19bf8b3b54a0cbf1",
+    "asan-walk-r2/result.json": "af698a1e1bdc68d5cad1a1f13663def9c11cbad5137787b63f07af5587ddda4e",
+    "asan-walk-r2/temperatures.jsonl": "29f1aa03b9a89e606973ce292aa894d3c20170b1ba0b11361b4dfd9b47814615",
+    "corpus-c4-graphs/benchmark.png": "95ed7610f29d14db7fd41e023cd3ae117f704b691e98752f8728e6ba6c5f5f69",
+    "corpus-c4-graphs/benchmark.svg": "8eb8c3d488e1812023b5f6f08d8b2ea6ff9677d6d106962cb861ce52bb12b923",
+    "corpus-c4-graphs/summary.csv": "d1c3780a720a8bd7b54b3ac2eb161824e45c251716edfb931a92798dc05c6878",
+    "corpus-c4-graphs/summary.json": "0c459797271792a159abd7a20fdcc03756368e32537526308133926ddc0d418d",
+    "corpus-c4.csv": "d1c3780a720a8bd7b54b3ac2eb161824e45c251716edfb931a92798dc05c6878",
+    "corpus-c4.csv.jsonl": "4b547211a5cfea2913d04fa4fdddcc7517cea6a20a54cbb5eb157292a4945513",
+    "corpus.txt": "1d1801f753ccd9fa57966c46f360585caf83337a394a5f238d4e4e7d6005788d",
+    "fixed-asan/command.log": "fae8d0236d8bf5f20c70f43cdb2464dbf243aa9703dcfe660ec2d7a834cb6d47",
+    "fixed-asan/plan.json": "624e7487011b94a28a4a422a23adb05f1a7178b7df725352f00de60fc06dcf19",
+    "fixed-asan/result.json": "5786125f5003d02ec5258a4a556d7fef0246eec2a464beb5287f25c7f4601c76",
+    "fixed-asan/temperatures.jsonl": "ba290dbc6f2d02721d39ded933734a0ffcb2f7e16c53164054ac8a5153e3df43",
+    "fixed-build/command.log": "c0635df7df479aba897c658fd8c5b26c07a5ccd773bdec37609351edde287952",
+    "fixed-build/plan.json": "82188a926f7984b80286865120403f9caf607aec434ddeb31f8ec5de318d8ecd",
+    "fixed-build/result.json": "c63ed2773447f676cd704932eb0d1a4723f30f98ab60d1c280b2aff9d1da0ea6",
+    "fixed-build/temperatures.jsonl": "ec58bd8ef866093d067862a08200982066132e1c9c3147898badf5f1ecdf2b5e",
+    "host-build/command.log": "bca34157500235313be022e90535da3ff033dc14e1503d671a8eac84fc53004e",
+    "host-build/plan.json": "6cb271a75e4c300c7b5c0ea5429eaa5b70ca3711d7f9e0bfa68f9f10dc266213",
+    "host-build/result.json": "0dde4a146b3f95a64605b01729f1bd9171e1fcb985804bf30c185ad551f9d9ea",
+    "host-build/temperatures.jsonl": "4dc683ed1235813e3ea6f819d6ec3a3a198338442cd5c69e1e1e6af3682ab15a",
+    "host-c4-export/command.log": "6b9506bf9aa8983485ed78707b95d7e328216e6bbd7da0fa3e8ce804d6a4dc59",
+    "host-c4-export/plan.json": "80f41bad5075aff30f09c2703d02f1af0d93d939a4d36d7f8b3850576f434f21",
+    "host-c4-export/result.json": "f5519a66a849c3469c5548db196bba67e8ff67324a6bf97c577411b6827c2536",
+    "host-c4-export/temperatures.jsonl": "82801b69db28230014e6f23f1bae17849ba37d9b780de8ecfedf5ce84e03b205",
+    "host-configure/command.log": "69a11b761ee1711629c11df968d0ca56322c8444687708eb3dfc971ea362d5d6",
+    "host-configure/plan.json": "4200e51ac0d7190bc2bc4caeb1400d806bb9f418070b4006cea2bea812709d93",
+    "host-configure/result.json": "90bf0cc435aabaf0c5a55aac6805c63a602a3871c9915cac0a4a12a497112d05",
+    "host-configure/temperatures.jsonl": "724139dd89657c9ed7438404a701d9f5599e7840d3b2a90d716622ae8442bf3f",
+    "host-test/command.log": "a6e02bb8e50c7d4cde9ab1d7186d9b2702f8a51f249751a0a7c9b21e74000585",
+    "host-test/plan.json": "65f115ce641764450bd8f8a9d2945af953d202f7c8248f504f90bce91261ae11",
+    "host-test/result.json": "27bcffd475844e30ab7120942d09448ba6e55272e552d5ecbee8482bfc24ec15",
+    "host-test/temperatures.jsonl": "a55b847bbc1ec1a5653d43da3a77385dc1f66a16d3acbffb334f2a51d0d26697",
+    "host-walk-build-r2/command.log": "2927c598f35af44cd6e9665991bda14187242abd9c82434e833eafc314f76713",
+    "host-walk-build-r2/plan.json": "f3e55866497b7a86334d8ad8c29d04d0df16757ffa102fe4ca49806b4de7d08a",
+    "host-walk-build-r2/result.json": "c98398dfca680893248b2ce356c0feb65790a5361627cbb0d29f80331ad32cca",
+    "host-walk-build-r2/temperatures.jsonl": "6782da8302187a58fec2896049251e365abf0e56b30f8c17872ca6f967b1e123",
+    "host-walk-r2/command.log": "3852a13668b2d05475724a9cd67892bd7efc5d7ac8e4e32b9cd074e09e3052c1",
+    "host-walk-r2/plan.json": "9ef33eb77d9dda69633b99e4a49ffc5136700b9c8816d834086297dd50d7a122",
+    "host-walk-r2/result.json": "6d0b1613a6a06e43b6cbbf1e48f984ac05fc2fac78bce353d8528c264b04eacc",
+    "host-walk-r2/temperatures.jsonl": "d90f295885bc6f7afb785b39887db5a8a4eb8212494aad50e80f21712531a9ba",
+    "reproduce-build/command.log": "c0858ee58af7f9d41078dfe6c3ed0a98f9e2387f257b6cc81ab7ff0192e90278",
+    "reproduce-build/plan.json": "c83ea7209b45ed4afd9454ef297acf9ba59ec0c32e49ef7dd3212dbbbb8b5ed6",
+    "reproduce-build/result.json": "818d162b61b1e2617ffc9353161af2415a3514c8e0de89ebde497c23a2bc400c",
+    "reproduce-build/temperatures.jsonl": "9403866b2eb432405b70dc140f3d9254c8cd559b544cf35eafa676c1e5e94a72",
+    "reproduce-build-r2/command.log": "c372487d4829fb5ad395a601cad53d6e0db0123704a236bdb09d010f9ac86712",
+    "reproduce-build-r2/plan.json": "6d72a353f6b6ec09d11f1777bfaa43a98bead313b1a899b095556c4bdc0b119f",
+    "reproduce-build-r2/result.json": "2691b655339f5c691b8fdac81640a65ca3514a302d410631efc4f436c0bbb60d",
+    "reproduce-build-r2/temperatures.jsonl": "481cd0b87b577391ec7166a6ca9a048301aec325783cc04851b65832a23068a9",
+    "reproduce-test/command.log": "c1c08b88e28f1fea3792d37ef91c7efe48dc79fdaebd1833c8d47db01e8baf3f",
+    "reproduce-test/plan.json": "b92e9ad95bcf59b9827354a0dc0e674bfe29f921d09221075b5cad933a938db9",
+    "reproduce-test/result.json": "429d3aae4698a9e5592704f6d5ced1be67bbc681e99bc0ca95f1ec1be45648fb",
+    "reproduce-test/temperatures.jsonl": "4bee449785f9f7639c1d71828222310deab1d15b98a8444a110fcbd7b6cffb52",
+    "reproduced-incomplete-output/child-0.log": "1cc2695e1956a454f7c57a6d1fa342d94b65d38d72bf756c3dee743ba1596b6b",
+    "reproduced-incomplete-output/child-1.log": "dc4d4b4c5b8e3d5effd2ac1a408a7069208c5c11506fac02e7e400a328c22e74",
+    "reproduced-incomplete-output/child-10.log": "53bb59af55f17c330c6b7c79f46016a70febb976dc85d95242d931fe7771be66",
+    "reproduced-incomplete-output/child-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reproduced-incomplete-output/child-3.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reproduced-incomplete-output/child-4.log": "2fc6bbef4740cbb688853b744f75fc146591a41e8c46da461cf655083cfa1ab0",
+    "reproduced-incomplete-output/child-5.log": "e7ca0d1ebbf199f62c4c3fdcb3b2d3745e1de791ad3ec6aee2d74311d4df38c1",
+    "reproduced-incomplete-output/child-6.log": "6b9506bf9aa8983485ed78707b95d7e328216e6bbd7da0fa3e8ce804d6a4dc59",
+    "reproduced-incomplete-output/child-7.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reproduced-incomplete-output/child-8.log": "dc4d4b4c5b8e3d5effd2ac1a408a7069208c5c11506fac02e7e400a328c22e74",
+    "reproduced-incomplete-output/child-9.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reproduced-incomplete-output/corpus-c1-policy-fault.jsonl": "3b940ad96d3f085ab3465af5874f58f57fd1de3ee0ad199cac8370768dcd9d8c",
+    "reproduced-incomplete-output/corpus-c1-report/benchmark.png": "b30ce9289550ed69d5e94731f17dd453cc8bf6d96acf49c097c655e97e587108",
+    "reproduced-incomplete-output/corpus-c1-report/benchmark.svg": "106921f6a065fcaafecb5835865395e7990acdcb27f7470a5bb1cba761c0e76b",
+    "reproduced-incomplete-output/corpus-c1-report/summary.csv": "c3a2a5527fed4bce4bdc4cfd4c717ad52585a8ee018da1a6425bc9f2c38d1e8a",
+    "reproduced-incomplete-output/corpus-c1-report/summary.json": "ef31447ed3a33f8ddfc526beb10dd221173acea06371cf7cd2585da85b1bd3a4",
+    "reproduced-incomplete-output/corpus-c1.jsonl": "e288522ea3e8205a62f0c3225cf18250f98cc8d01df7a69dc8ee9cc2aed7c219",
+    "reproduced-incomplete-output/corpus-c2-eos-report/benchmark.png": "7f8ec6fd1dc3e6bb702697f67aeec408e8b7ae58668be8ec7d776101af73d60a",
+    "reproduced-incomplete-output/corpus-c2-eos-report/benchmark.svg": "e0aeeab448eeb9fa44f739fce803106cc96fa6d9dec91328dd5ae02b6522bf0d",
+    "reproduced-incomplete-output/corpus-c2-eos-report/summary.csv": "3772d3fac769f1d15088cd4d87642406e8551bed13627c7e1a5e433d7444e9bb",
+    "reproduced-incomplete-output/corpus-c2-eos-report/summary.json": "db0bf0c8e478f31665045312ae8a77962f3ae8c55220eb7f306952734ad8cb07",
+    "reproduced-incomplete-output/corpus-c2-eos.jsonl": "c0a3ef98fd51fa4d24461d79d84f5448ac8bbaa7ee4f11e7f2b86a8cd34d9269",
+    "reproduced-incomplete-output/corpus-c2-report/benchmark.png": "a00dbb9cd6665051e72d0809ca7838355702e4f6d175b69ec903f00f30b49836",
+    "reproduced-incomplete-output/corpus-c2-report/benchmark.svg": "4509839f935ac5f3f8dfb2eb85417c241bb87754bd39bb817ab6450b0e68f92e",
+    "reproduced-incomplete-output/corpus-c2-report/summary.csv": "e7e26c3540f998bbc188aff4268ce79145f84bc01e6a79c01887ca21837dc3bb",
+    "reproduced-incomplete-output/corpus-c2-report/summary.json": "6cb5f987584abf46917f3b3f2c9a04f971f57e8186c6a73a54fce43457d31279",
+    "reproduced-incomplete-output/corpus-c2.jsonl": "1ac85a8e7257127b4d9f44d2eb2b355a326d6f1f27f5b27f906bae4695e9ff62",
+    "reproduced-incomplete-output/corpus-c4-report/benchmark.png": "2fca2a52ee95c11e4d9ed359a5534c2ad2ef03b3389982f0cb9853e8b6ae9ed3",
+    "reproduced-incomplete-output/corpus-c4-report/benchmark.svg": "43e161779b6415c61feac8b1c919abb379f7d547228cf0a2abec93f4f707553c",
+    "reproduced-incomplete-output/corpus-c4-report/summary.csv": "5f05326025d77fbdda394642978b04bde32332e78842b8ca50a7fe125b3db8e8",
+    "reproduced-incomplete-output/corpus-c4-report/summary.json": "5e065d8aba4e4677a65e66eb9c667e0dcb47c8d474e7e76cd5e4492ada102466",
+    "reproduced-incomplete-output/corpus-c4.jsonl": "7940c347ed21ebbf6551caa94dbbf794ad650f0a33cb139798a750657fc66cd8",
+    "reproduced-incomplete-output/corpus-direct.csv": "0af5148a0074077eea1be7520458d2ce1cd55ab33e2f4dbd48f17fd49cd00adf",
+    "reproduced-incomplete-output/corpus-direct.csv.jsonl": "71a9d328b5b94bdfce1c6bd4f85254e45fe49b27d3ddb39faac75da244072f44",
+    "reproduced-incomplete-output/corpus.txt": "1d1801f753ccd9fa57966c46f360585caf83337a394a5f238d4e4e7d6005788d",
+    "reproduced-missing-fixture/child.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reproduced-missing-fixture/core-clock-0.jsonl": "547124ab6d8a7a24873938a5829da4f44abebae7672c7a2bee6a92094d311793",
+    "reproduced-missing-fixture/core-clock-1.jsonl": "2fa56e44265ffffe67a41f38dc338a785f0f5825a1519f7206c6813d41e50602",
+    "reproduced-missing-fixture/core-clock-2.jsonl": "724cef84a99e204e79e22d9359091761b4d7b4e310565ac48bd2fcf10d141f33",
+    "reproduced-missing-fixture/core-clock-3.jsonl": "f2feb36666f7821169715dcdf71e4d5e964ead518a73287369b5ac6736f36272",
+    "reproduced-missing-fixture/core-clock-4.jsonl": "d0377aa018bcfd02396702089af6c9d8ccd4a8fc37074c248606c91f6c596ef8",
+    "reproduced-missing-fixture/core-clock-5.jsonl": "56ef5e28a21df38df21179c2f900abea23bbdab2090c28e59f4fe7ff49001d1d",
+    "reproduced-missing-fixture/core-clock-6.jsonl": "44c02534b2a7bce0924bc33bbed2aec94eed44a552f89e8d9b7718ad966d5636",
+    "reproduced-missing-fixture/core-clock-7.jsonl": "a086e64a58cd899a2d9935cdaf7c9042973c5cc8f0aafd9365db7150c282e457",
+    "reproduced-missing-fixture/core-graphs/benchmark.png": "dacdc40cfbf3459f376d81649eaffe9d19c8dc063a85a40f305ede9355c16917",
+    "reproduced-missing-fixture/core-graphs/benchmark.svg": "d962e10078b02291423684ee21026f6ce8151f474653697b603c236671898ae4",
+    "reproduced-missing-fixture/core-graphs/summary.csv": "d98a77cdd09d0935dee737df75fa02baee990dae4f882962130ae6b983699f93",
+    "reproduced-missing-fixture/core-graphs/summary.json": "d0b2c6329b4e7aed87179455407da4d052bd65710b206d9e6ad9d25e93e60f11",
+    "reproduced-missing-fixture/core.jsonl": "b04467c0f0e3098859f71509cac31229540d441cbedd192f7f5d0433404f58a1",
+    "reproduced-missing-fixture/fixed-eos-core-graphs/benchmark.png": "4b25842e08be23d6698bbe79ef1f3ef4e36f80c0e55e9b2db23e506800ee1438",
+    "reproduced-missing-fixture/fixed-eos-core-graphs/benchmark.svg": "f7545e1edd7eb788f79e8fa42717a5655f7e8e4738c20bb68e58adcdc0061e51",
+    "reproduced-missing-fixture/fixed-eos-core-graphs/summary.csv": "953942af5ea4e2150d69fb7294f2939d17854ffd4461ffa08e90f12094b77610",
+    "reproduced-missing-fixture/fixed-eos-core-graphs/summary.json": "03a387124afa9352060e611294acc5f63d1fea282d5e8fc305a2a1925dbb9447",
+    "reproduced-missing-fixture/fixed-eos-core.jsonl": "18988cb292fd2ab93b118d985441cf4621b2ffd91602ed573035682d6497066c",
+    "reproduced-missing-fixture/fixed-eos-mtp.jsonl": "2655586aa0e11fd179320d69451225af18ad07d48487273faafc51deb492422c",
+    "reproduced-missing-fixture/fixed-eos-provider-fault.jsonl": "e0e6fd0c3f055e05c73ce86ae919acb1896aa81d9b35cb8c78864058b34d71cc",
+    "reproduced-missing-fixture/historical-eos-policy-graphs/benchmark.png": "650cfd08a9bd89d6e3dd60facc074dbd669a1f3809a3875f279692f8132fd3b9",
+    "reproduced-missing-fixture/historical-eos-policy-graphs/benchmark.svg": "11751c36aac5ea19a7d330791cbcf399a734a9990e5054ad1feedd47698ac535",
+    "reproduced-missing-fixture/historical-eos-policy-graphs/summary.csv": "a8962394af202b81bb7bfd9ba51d9c73d59ce80f4f952f9e3985186a2bc2a8e9",
+    "reproduced-missing-fixture/historical-eos-policy-graphs/summary.json": "8020dce558e6e95852afc347092dd5a8d42f30bd2fe44292178592e97918616d",
+    "reproduced-missing-fixture/historical-eos-policy.jsonl": "83cfa3046bdd934a543a1b9bd49e3e6a7c195b5041fa6959ecae79fc2be1ebb4",
+    "reproduced-missing-fixture/historical-five-control-core-graphs/benchmark.png": "6bef3736e19e54b19a3f2e028367d27594917464c25f6172c107a8b0cc388fcd",
+    "reproduced-missing-fixture/historical-five-control-core-graphs/benchmark.svg": "40d83264ca9d4f747bf11034bd14b7eadaed67e4bd30097f723eeffa56a0e0c1",
+    "reproduced-missing-fixture/historical-five-control-core-graphs/summary.csv": "781594a4fbcf7dcba3697d259378519da87885ef4bc479ee0fb670c15ead8bc1",
+    "reproduced-missing-fixture/historical-five-control-core-graphs/summary.json": "a39a67a3c996cdf5c6404993524a518d1e1f114138217dd8d0c03e6f583b175e",
+    "reproduced-missing-fixture/historical-five-control-core.jsonl": "1ba3c4e6c83ffe707fffaeea6409fbe9e47b8193efeaa4db091ba4bfa2f6b8ec",
+    "reproduced-missing-fixture/historical-greedy-core-graphs/benchmark.png": "6bef3736e19e54b19a3f2e028367d27594917464c25f6172c107a8b0cc388fcd",
+    "reproduced-missing-fixture/historical-greedy-core-graphs/benchmark.svg": "40d83264ca9d4f747bf11034bd14b7eadaed67e4bd30097f723eeffa56a0e0c1",
+    "reproduced-missing-fixture/historical-greedy-core-graphs/summary.csv": "781594a4fbcf7dcba3697d259378519da87885ef4bc479ee0fb670c15ead8bc1",
+    "reproduced-missing-fixture/historical-greedy-core-graphs/summary.json": "9cf3fe70c995062599feb8f00c142170f1ef916a161cd5b719b36fa7989e94b1",
+    "reproduced-missing-fixture/historical-greedy-core.jsonl": "3201162516aff5019313f74a8482aa08fe427434709ab827b40c75cd96a61bbc",
+    "reproduced-missing-fixture/incomplete-fixed-eos-core.jsonl": "f1d7574d1a1012b857b2861624980152816f6072d4a17cf960d5edcfa63b3995",
+    "reproduced-missing-fixture/invalid-eos-policy-0.jsonl": "4d95724d7e9b52a8560bb868ae66a2714d89278375e8a8b6f0a8e6e96ac640f5",
+    "reproduced-missing-fixture/invalid-eos-policy-1.jsonl": "b8d82b80d7dab17bb2d97af14ce71ce9daca53dcea869a874f90c9078114667f",
+    "reproduced-missing-fixture/invalid-eos-policy-2.jsonl": "f75d7641017118cea833c088f5ed47b2f27fd1aae022caf3caf9f2519c72eb4f",
+    "reproduced-missing-fixture/invalid-eos-policy-3.jsonl": "127dd53f925e02f19765af9ef65cb6d1e7c89eb70c9b797b8486bbaa498ca56d",
+    "reproduced-missing-fixture/natural-eos-core.jsonl": "f56742604d87f371cb810a1b9ff4f9ae9b4c1598d27b40661ae827a63757c52f",
+    "reproduced-missing-fixture/other-eos-policy.jsonl": "078474879ec5f68842e7fbde3a7446774730854015def632af89139469b55140",
+    "reproduced-missing-fixture/prefill-core-graphs/benchmark.png": "d0c4310214c3ba0329c9e11a2e8b12dcd7a347c1fd6ab5ac4622a64fa72aaeae",
+    "reproduced-missing-fixture/prefill-core-graphs/benchmark.svg": "347c8720b835d700136486565c4b27ea978e74af8f3611ac5ebc4e189e8f8f0e",
+    "reproduced-missing-fixture/prefill-core-graphs/summary.csv": "21b8252553ac04a75f3137217f10d8f8391121ef5c5ab4bc9a71972bc3194106",
+    "reproduced-missing-fixture/prefill-core-graphs/summary.json": "71526404bc658e17c4165b5407e751cdbbf6593e2e4f350778a3d20fd8016ff7",
+    "reproduced-missing-fixture/prefill-core.jsonl": "2453abd78185fb3314250cb4821a06b7d2b1a96c38d9d9c45b96515c00b18eb8",
+    "reproduced-missing-fixture/prefill-direct-graphs/benchmark.png": "8381c0da00b830dcacc283e9a52b78a84d24a4ebd6315d0142fa9d42cbb767ab",
+    "reproduced-missing-fixture/prefill-direct-graphs/benchmark.svg": "815a31dcdf12b7ad494acc25ec4cbd2002e5e9af42474479680b0afca4d8bcef",
+    "reproduced-missing-fixture/prefill-direct-graphs/summary.csv": "ed5c14af54e1bd715a29deafb19e5fcc2305abc08e24eab2b44656ff26d02a09",
+    "reproduced-missing-fixture/prefill-direct-graphs/summary.json": "cac5e3883c20a11bffbd822c3739cafcfba077355e8cab444ff08a882cd3632b",
+    "reproduced-missing-fixture/prefill-direct.jsonl": "df1f66cdcfafebb544394854152c2571bca3268119e63dbe58960fd4ee592a97",
+    "reproduced-missing-fixture/prefill-mismatch.jsonl": "7854ca00aceb3ae6d3187dfdd36d1406907521e179ac94ccccd062f492b71e51",
+    "reproduced-missing-fixture/progress-cached.jsonl": "573bb0ca6b861b4fc6cc0d34725aeb4581ee2987771dbf9cdb17b34a9cf40c49",
+    "reproduced-missing-fixture/progress-compatible/benchmark.png": "cd5a49d966c2f26fb7cd27051def7a6cdab38bf6be97e4a5b4adae5d61990bbc",
+    "reproduced-missing-fixture/progress-compatible/benchmark.svg": "9686324a99a8c426ea597136ecea3dec6bf42bb92a26ab97a721f7d45a3a4770",
+    "reproduced-missing-fixture/progress-compatible/summary.csv": "af70470ef44d009d3c77ca5c786b09bf438f6833db64938a9f6b3bc7e62ba279",
+    "reproduced-missing-fixture/progress-compatible/summary.json": "265c032a9f7db57c528cdba53d86aa465661db4fdd66df0433b65dc385fda99d",
+    "reproduced-missing-fixture/progress-core-graphs/benchmark.png": "cd5c9cf770874a49e64571926835c4c84b25e4abbca734117dc4cc1b9d976822",
+    "reproduced-missing-fixture/progress-core-graphs/benchmark.svg": "97ec8119267acee28a5777caab3b3c1a66bd848d154e4f1af2162d1617de2eac",
+    "reproduced-missing-fixture/progress-core-graphs/summary.csv": "26dcdd6a7a91e0605ba6bae9e71b641a36b0b4b8896635b25aa202b5e2a4fb1d",
+    "reproduced-missing-fixture/progress-core-graphs/summary.json": "9ac4114b05aaa4ae3983a8eba10b6d375369686af782b002d669e7e224893f17",
+    "reproduced-missing-fixture/progress-core.jsonl": "414d5e3df384f17d2df501a88b9edc06784fe2f3c6589cdbad3f0976b108df86",
+    "reproduced-missing-fixture/progress-disabled.jsonl": "d7f467406dccf68f11d264895aeda2af3a76e43730ced0e7ea51041291e65696",
+    "reproduced-missing-fixture/progress-failure.jsonl": "03a9f7eeaaeb1b1987ec03b4bc04ac07b2554f51c6e7d9cbc61566eac4f54db9",
+    "reproduced-missing-fixture/progress-historical.jsonl": "a857a13d318f2ca8080d01d75dd36c45da09238dc981bc8092cdcfd7825fbf48",
+    "reproduced-missing-fixture/progress-input.json": "871939d4568ebc93cf656befca96aa74b4cca6b8519112b11aca7e41ef04a7a0",
+    "reproduced-missing-fixture/progress-quiet.jsonl": "d5bf9d452fad275be7f0bc862b3b898a42b6dbbed260efc57088dd93ce51f698",
+    "reproduced-missing-fixture/progress-timeout.jsonl": "72261afcaa5276a892ebce0303c5da18f81e30ca632358171bb8c0b941b27a0d",
+    "reproduced-missing-fixture/progress-write-failure.jsonl": "42e000d6cd7fcd8c19f0e8a2352cebf5f4fcdc0cfe0a541854c065e03c9a0dc7",
+    "reproduced-missing-fixture/sampled-core-graphs/benchmark.png": "ec6726afa92dcef62339f171bd70a66de90a849abb35b7e7bf096ddc1031a141",
+    "reproduced-missing-fixture/sampled-core-graphs/benchmark.svg": "e1a68a59fe8edb6b4e2ec06b3fab911169eb42ee875fb035292a915d81cd961e",
+    "reproduced-missing-fixture/sampled-core-graphs/summary.csv": "79d848004ab23077223c41fed7df245ca7db4bbd576de8939c1be1bc3d08e359",
+    "reproduced-missing-fixture/sampled-core-graphs/summary.json": "916617bf61cd8df8c5a15f564bea752dd83034db8bc18a6299db6f1ba49f82b1",
+    "reproduced-missing-fixture/sampled-core.jsonl": "200fd57b803ed15dde84d5c3b34b2e527735345a3f25ff525c6d454e6955a751",
+    "reproduced-missing-fixture/sampled-invalid-filter-0.jsonl": "e0def9987f4ddbf2693cea7a65e2aa121e96cb809cb697e60da96787b517bde2",
+    "reproduced-missing-fixture/sampled-invalid-filter-1.jsonl": "ef9029a1eaabfd7dc7bd5feee832730c7077572324e213b757b4cf16aab36860",
+    "reproduced-missing-fixture/sampled-invalid-filter-2.jsonl": "1145b92d1056852886fe0c82c9b05401337fd3bd15805e2b3666226a7c5fe80d",
+    "reproduced-missing-fixture/sampled-invalid-filter-3.jsonl": "3a0b2800677d782b1c8ab48604ec0e8431842346be7625421965d9d333e2e098",
+    "reproduced-missing-fixture/sampled-other-min_p.jsonl": "d8afed9d87574ec6435dd7c5a961f5cc717776ee96c2b1a36141a381e76aff65",
+    "reproduced-missing-fixture/sampled-other-rope.jsonl": "b4b29a343701070794bddfe6fb9952ad1650bd1e9244a7785c069175f41def9d",
+    "reproduced-missing-fixture/sampled-other-seed.jsonl": "1be61d85a9b8df8770faaf96af37f693d08f6222af1fb2cc329eb3b35507f743",
+    "reproduced-missing-fixture/sampled-other-top_k.jsonl": "d3dcc8f933e60c94d0058225b9c8ff0dc5100953e53af1b647ce4f61ba5527a3",
+    "reproduced-missing-fixture/sampled-seed-overflow.jsonl": "7c1910363e80158e42a0e4ec9a32bc3fb3f0dc0ec8cf43a34ec57e3fb1fc7367",
+    "reproduced-missing-fixture/tokens.json": "4deebf97125560eeb61a52ca1179a80fd6a6c2d466f2cdabeb18b7b982c55400"
+  },
+  "portable_archive": {
+    "path": "evidence/corpus-walk-review-20261009/host-evidence.tar.gz",
+    "bytes": 225651,
+    "sha256": "ac7c173cd762ea66591d5f5a458f25c9d5f7c6b32560f1b8cb9bc3519c0dfad5",
+    "members": 188
+  },
+  "pending": [
+    "Direct Gufo reference corpus-walk-v2 greedy ignore-EOS contract",
+    "Original-weight GPU state-restore and C1/C2/C4 decode parity/performance under coordinated lease"
+  ]
+}

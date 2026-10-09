@@ -99,11 +99,15 @@ and the core report's prefill-dispatch fields.
   Text-prefix reuse preserves saved token boundaries in both RAM and SSD.
   [SSD text-restart checks](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md#ssd-text-reconstruction-across-processes)
   cover original-weight AR/MTP histories longer than fresh tokenization.
-- `synapse-lie-bench` for prefill, generation, context-depth and concurrency
-  measurements, including separate prefill/decode durations, with CSV, JSON,
-  SVG and PNG exports, an [incremental raw-corpus walk](docs/guides/BENCHMARKS.md#incremental-raw-corpus-walk),
-  reproducible shared-core sampling controls and optional
-  live prefill progress on stderr. Its native
+- `synapse-lie-bench` defaults to an [advancing raw-corpus walk](docs/guides/BENCHMARKS.md#corpus-walk-prefill-and-decode-through-context):
+  DS4-style context flags, serial prefill and native reactive decode at
+  `--concurrency 1..8`. It records separate prefill/decode durations and
+  writes validated CSV with `--csv` and exports JSON, CSV, SVG and PNG with
+  `--graphs`. The
+  legacy `ds4-walk` alias retains its historical C1/natural-EOS contract;
+  synthetic C1/C2 fixture results are not GPU performance evidence. Separate
+  shared-core sampling controls and optional live prefill progress remain
+  available. Its native
   [long-context recall preset](docs/guides/BENCHMARKS.md#long-context-recall-and-continuation)
   records exact retrieval and continuation results.
 

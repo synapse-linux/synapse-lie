@@ -904,15 +904,19 @@ if(BUILD_TESTING)
   add_executable(test-synthetic-lie-bench tools/lie-bench.c tools/core-bench.c tools/state-bench.c tests/bench_executor.c)
   target_include_directories(test-synthetic-lie-bench PRIVATE include)
   target_link_libraries(test-synthetic-lie-bench PRIVATE lie_core lie_bench_native PkgConfig::JSON OpenSSL::Crypto m)
+  # Compile the separate reference CLI contract without a model or GPU provider.
+  add_executable(test-synthetic-gufo-bench-reference tools/lie-bench.c tests/bench_executor.c)
+  target_compile_definitions(test-synthetic-gufo-bench-reference PRIVATE LIE_BENCH_REFERENCE=1)
+  target_link_libraries(test-synthetic-gufo-bench-reference PRIVATE lie_core lie_bench_native PkgConfig::JSON OpenSSL::Crypto m)
   add_executable(test-steered-lie-bench tools/lie-bench.c tools/core-bench.c tools/state-bench.c tests/fake_executor.c)
   target_compile_definitions(test-steered-lie-bench PRIVATE LIE_TEST_KVC_STATE=1)
   target_link_libraries(test-steered-lie-bench PRIVATE lie_core lie_bench_native PkgConfig::JSON OpenSSL::Crypto m)
   add_executable(test-walk-bench tests/test_walk_bench.c)
   target_link_libraries(test-walk-bench PRIVATE lie_bench_native)
-  add_test(NAME ds4-walk-native-contract COMMAND test-walk-bench
+  add_test(NAME corpus-walk-native-contract COMMAND test-walk-bench
     $<TARGET_FILE:test-synthetic-lie-bench> $<TARGET_FILE:synapse-lie-bench-report>
-    "${CMAKE_CURRENT_BINARY_DIR}/walk-CPU-XXXXXX")
-  set_tests_properties(ds4-walk-native-contract PROPERTIES TIMEOUT 90)
+    "${CMAKE_CURRENT_BINARY_DIR}/walk-CPU-XXXXXX" $<TARGET_FILE:test-synthetic-gufo-bench-reference>)
+  set_tests_properties(corpus-walk-native-contract PROPERTIES TIMEOUT 90)
   add_executable(test-prefill-bench tests/test_prefill_bench.c)
   target_link_libraries(test-prefill-bench PRIVATE lie_bench_native)
   add_test(NAME prefill-native-probe-contract COMMAND test-prefill-bench
