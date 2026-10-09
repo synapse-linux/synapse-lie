@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt F32 parameter cast gate — 2026-10-09
+
+The pinned loader uses `raw(...).float()` for HC, attention, PLE and GDN
+parameters. A private native caller check still rejected raw E4M3 even though
+the shared CUDA F32 cast accepted it. The ModelOpt parameter caller now uses
+the shared raw-numeric byte rule. Strict C17 syntax with the private
+CUDA-declaration stub and `git diff --check` pass. No model load or GPU work
+ran; the selected checkpoint's dtype inventory and cast values remain open.
+
 ## ModelOpt raw E4M3 conversion source correction — 2026-10-09
 
 The pinned loader's direct `raw(...).to(torch.bfloat16)` and

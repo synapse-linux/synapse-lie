@@ -130,6 +130,12 @@ gate is plain. It does not loosen `dense()`'s separate rejection of an
 unscaled E4M3 linear. The patched checkpoint's actual selection and cast
 bytes still require qualification.
 
+The generic F32 cast already admitted E4M3, but the ModelOpt parameter
+caller's private dtype check still excluded it. That check now uses the same
+raw-numeric width rule as the BF16 path, so HC, attention, PLE and GDN F32
+parameters can reach the cast selected by `raw(...).float()`. The latest CUDA
+binary predates this source correction.
+
 The PLE table-format branch was checked directly against pinned
 `host_table.py::open_table`: `.scales` in the weight's shard file takes
 priority, then an E4M3 weight, then `.weight_scale` in that shard file,

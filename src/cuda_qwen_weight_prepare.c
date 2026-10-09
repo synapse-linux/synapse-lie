@@ -257,11 +257,9 @@ static lie_status modelopt_cat_rows(lie_cuda_qwen_weight_prepare *p,lie_cuda_spa
 }
 static lie_status modelopt_plain_norm(lie_cuda_qwen_weight_prepare *p,const lie_weight_component *c,
     uint32_t count,lie_qwen_norm_mode mode,lie_cuda_span *out,lie_error *e) {
-    if(!c || !c->info || !count || count>1048576 ||
-       (c->info->dtype!=LIE_WEIGHT_BF16 && c->info->dtype!=LIE_WEIGHT_F16 &&
-        c->info->dtype!=LIE_WEIGHT_F32) ||
-       c->info->bytes!=(uint64_t)count*(c->info->dtype==LIE_WEIGHT_F32?4:2))
-        return fail(e,LIE_UNSUPPORTED,"Unsupported ModelOpt hyper-connection norm source");
+    uint32_t scalar=c && c->info?modelopt_raw_numeric_bytes(c->info->dtype):0;
+    if(!scalar || !count || count>1048576 || c->info->bytes!=(uint64_t)count*scalar)
+        return fail(e,LIE_UNSUPPORTED,"Unsupported ModelOpt F32 parameter source");
     lie_cuda_span intermediate={0},*target=out;
     lie_status s;
     if(mode==LIE_QWEN_NORM_DELTA) {
