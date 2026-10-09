@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt BF16 hyper-connection forward source — 2026-10-09
+
+The C17 `lie_cuda_modelopt_hc_enqueue` composes the pinned
+`forward.py::_readout_b16` operations in order: HC normalization, BF16 down
+matmul with F32 output and ordered split-K reduction, HC activation/injection,
+BF16 up matmul, and HC mix. It reuses the existing GPU glue kernels and the
+separately translated BF16 matmul; no model arithmetic is moved to CPU. The
+original BF16 down result stays F32 for both prefill and decode. The pending
+branch writeback remains the existing separate HC operation.
+
+This is a checked forward composition, not ModelOpt model admission. Resident
+HC weight loading, outer layer dispatch and GPU numerical comparison remain
+open. Local strict C17 syntax passes; CUDA compilation was unavailable.
+
 ## ModelOpt mixed-face MoE and MXFP8 prefill dispatch — 2026-10-09
 
 The C17 ModelOpt face MoE composition now follows the pinned

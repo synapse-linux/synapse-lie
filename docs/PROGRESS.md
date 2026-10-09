@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt BF16 HC forward source — 2026-10-09
+
+The C17 forward now composes the entire ModelOpt BF16 hyper-connection
+read-out using GPU norm, F32-output BF16 down matmul, activation, BF16 up
+matmul and mix in the original order. The ModelOpt resident HC loader and
+outer model dispatcher remain open. This source passed strict C17 syntax,
+without a CUDA build or GPU qualification.
+
 ## ModelOpt mixed-face MoE source — 2026-10-09
 
 The native CUDA composition now covers shared MXFP8 and mixed block-FP8/BF16

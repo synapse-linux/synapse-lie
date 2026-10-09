@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The additive `lie_cuda_modelopt_hc_*` ABI borrows independent GPU spans for
+the ModelOpt BF16 HC weights, glue buffers and split-K partials. It validates
+the two BF16 GEMM plans and all cross-stage buffer lifetimes, then enqueues
+normalization, F32 down, activation, BF16 up and mix on one creator stream.
+Submission is not completion; all loans survive through the stream drain.
+[Scope](ALGORITHM-PARITY.md#modelopt-bf16-hyper-connection-forward-source--2026-10-09).
+
+The `lie_cuda_nvfp4_face_moe_pairs_*` ABI extends the plain routed-FP4 MoE
+composition to shared ModelOpt faces. It accepts prepared MXFP8 or ordered
+mixed block-FP8/BF16 runs, writes BF16 prompt slots, and widens the shared
+BF16 down result into the F32 decode slot. A face's MXFP8 prompt run requires
+the one-time exponent predicate, represented by `mx_prompt_fold` (0 unknown,
+1 prompt kernel, 2 lane kernel). `lie_cuda_modelopt_mx_fold` reads the tiled
+E8M0 scales on the creator stream and synchronizes once to publish that
+choice. The outer model owner must call it before first prompt use and retain
+the result. [Scope](ALGORITHM-PARITY.md#modelopt-mixed-face-moe-and-mxfp8-prefill-dispatch--2026-10-09).
+
 The additive `lie_cuda_modelopt_embedding_*` ABI borrows a device I32 token
 array, one BF16 `[vocab,dims]` table and BF16 `[rows,copies,dims]` output.
 The creator zeroes the device U32 status before enqueue, retains all loans
@@ -11,7 +28,9 @@ is not yet wired. [Scope](ALGORITHM-PARITY.md#modelopt-bf16-embedding-source--20
 The additive `lie_cuda_modelopt_face_*` ABI accepts ordered prepared ModelOpt
 face runs, BF16 input and BF16 output, one reusable run temporary for mixed
 faces and a reusable F32 split-K partial loan. Plain runs select the BF16
-matmul; MXFP8 and block-FP8 runs select the original lane-kernel modes. The
+matmul; block-FP8 runs select the original lane-kernel mode. MXFP8 runs use
+the lane kernel for decode, and on prefill use the prompt kernel only when
+the original exponent predicate is true. The
 `column_copy` primitive reproduces `Concat`'s ordered output assignment on
 the same GPU stream. This selects default precision, not opt-in FP8 prompt
 staging. The outer model has not yet selected the ABI.
