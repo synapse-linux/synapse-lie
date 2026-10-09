@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared ModelOpt FP4 pattern tile queue source — 2026-10-09
+
+`nvfp4_shared.cu` now queues up to three K16 activation and pattern-BF16
+weight tiles with `cp.async` for aligned plain shared experts. The packed
+NVFP4 and unaligned paths retain scalar staging. The existing per-K16 dot,
+scale/F32 accumulation and split-K reduction order are unchanged. A local
+address-index check covers representative row buckets and K slices, but does
+not execute the CUDA kernel.
+Pinned `nvfp4.py` leaves the default Triton stage count to its compiler, so
+this queue depth does not establish identical generated scheduling. CUDA
+compilation, original-weight numerical equality and measured throughput
+remain pending; no GPU run was started.
+
 ## ModelOpt FP8 checkpoint header inventory support — 2026-10-09
 
 The bounded Safetensors metadata inspector now recognizes FP8 E4M3/E5M2

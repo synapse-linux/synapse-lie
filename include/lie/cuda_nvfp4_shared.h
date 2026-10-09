@@ -15,6 +15,9 @@ typedef struct {
     void *stream;
     lie_cuda_span x,weight,scale,scale2,output,partials;
 } lie_cuda_nvfp4_shared_args;
+/* stages records the pinned CONFIG hint. The default Python launch passes
+ * num_stages=None, and the CUDA kernel's actual staging also depends on
+ * packed format and input alignment; this field is not a measured pipeline. */
 typedef struct {
     uint32_t split_k,bucket,gpi,warps,stages;
     uint64_t x_bytes,weight_bytes,scale_bytes,scale2_bytes,output_bytes,partial_bytes;

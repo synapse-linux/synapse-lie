@@ -10,6 +10,37 @@
 #include <cstdio>
 
 namespace {
+constexpr int PATTERN_STAGES=3;
+
+__device__ __forceinline__ void copy16(void *to,const void *from,int bytes) {
+    const uint32_t shared=static_cast<uint32_t>(__cvta_generic_to_shared(to));
+    asm volatile("cp.async.ca.shared.global [%0], [%1], 16, %2;\n" ::
+        "r"(shared),"l"(from),"r"(bytes) : "memory");
+}
+
+template<int BM>
+__device__ __forceinline__ void queue_pattern_tile(
+        const uint16_t *x,const uint16_t *w,uint16_t *ax,uint16_t *bw,
+        int M,int K,int x_stride,int m0,int n_tile,int b,int stage,int tid,int threads) {
+    uint16_t *x_tile=ax+static_cast<size_t>(stage)*BM*16;
+    uint16_t *w_tile=bw+static_cast<size_t>(stage)*16*64;
+    for(int at=tid;at<BM*16/8;at+=threads) {
+        const int row=m0+at/2,col=b*16+(at%2)*8;
+        const uint16_t *source=row<M?x+static_cast<size_t>(row)*x_stride+col:x;
+        copy16(x_tile+static_cast<size_t>(at)*8,source,row<M?16:0);
+    }
+    const uint16_t *source=w+
+        ((static_cast<size_t>(n_tile)*(K/64)+b/4)*64+(b%4)*16)*64;
+    for(int at=tid;at<16*64/8;at+=threads)
+        copy16(w_tile+static_cast<size_t>(at)*8,source+static_cast<size_t>(at)*8,16);
+    asm volatile("cp.async.commit_group;\n" ::: "memory");
+}
+
+__device__ __forceinline__ void wait_pattern_tile(int queued) {
+    if(queued>=3)asm volatile("cp.async.wait_group 2;\n" ::: "memory");
+    else if(queued==2)asm volatile("cp.async.wait_group 1;\n" ::: "memory");
+    else asm volatile("cp.async.wait_group 0;\n" ::: "memory");
+}
 
 __device__ __forceinline__ uint16_t e2m1_pattern(uint8_t code) {
     const uint32_t m=code&7u;
@@ -24,15 +55,17 @@ __device__ __forceinline__ void ldmatrix2_trans(uint32_t (&r)[2],const void *p) 
         : "=r"(r[0]),"=r"(r[1]):"r"(qmm_frag::smem(p)));
 }
 
-template <int BM,int WM,int WN,int GPI,bool PACKED,bool F32>
+template <int BM,int WM,int WN,int GPI,bool PACKED,bool F32,bool PIPELINED>
 __global__ void __launch_bounds__(WM*WN*32) fp4mm(
         const uint16_t *__restrict__ X,const void *__restrict__ W,
         const void *__restrict__ S,const float *__restrict__ S2,
         void *__restrict__ OUT,float *__restrict__ PART,
         int M,int N,int K,int x_stride,int SK) {
+    static_assert(!PIPELINED || !PACKED,"Only pattern-BF16 weights use async staging");
     constexpr int THREADS=WM*WN*32,MT=BM/WM/16,NT=64/WN/8;
-    __shared__ __align__(16) uint16_t ax[BM*16];
-    __shared__ __align__(16) uint16_t bw[16*64];
+    extern __shared__ __align__(16) unsigned char tile_bytes[];
+    uint16_t *ax=reinterpret_cast<uint16_t*>(tile_bytes);
+    uint16_t *bw=ax+(PIPELINED?PATTERN_STAGES:1)*BM*16;
     const int tid=threadIdx.x,lane=tid&31,warp=tid>>5;
     const int wm=warp/WN,wn=warp%WN;
     const int m0=blockIdx.x*BM,n0=blockIdx.y*64,PER=(K/16)/SK;
@@ -44,30 +77,49 @@ __global__ void __launch_bounds__(WM*WN*32) fp4mm(
         for(int j=0;j<NT;++j)
 #pragma unroll
             for(int q=0;q<4;++q)acc[i][j][q]=0.0f;
+    [[maybe_unused]] int next=0,queued=0;
+    if constexpr(PIPELINED) {
+        while(next<PER && queued<PATTERN_STAGES) {
+            queue_pattern_tile<BM>(X,static_cast<const uint16_t*>(W),ax,bw,
+                M,K,x_stride,m0,static_cast<int>(blockIdx.y),slice*PER+next,
+                next%PATTERN_STAGES,tid,THREADS);
+            ++next;++queued;
+        }
+    }
     for(int group=0;group<PER/GPI;++group) {
 #pragma unroll
         for(int inner=0;inner<GPI;++inner) {
             const int b=slice*PER+group*GPI+inner;
-            for(int at=tid;at<BM*16;at+=THREADS) {
-                const int row=m0+at/16;
-                ax[at]=row<M?X[static_cast<size_t>(row)*x_stride+b*16+at%16]:0;
-            }
-            for(int at=tid;at<16*64;at+=THREADS) {
-                const int ki=at/64,col=at%64;
-                if constexpr(PACKED) {
-                    const uint8_t *w=static_cast<const uint8_t*>(W);
-                    const size_t off=(((static_cast<size_t>(blockIdx.y)*(K/64)+b/4)*32+
-                        (b%4)*8+ki/2)*64+col);
-                    const uint8_t code=(w[off]>>((ki&1)*4))&15u;
-                    bw[at]=e2m1_pattern(code);
-                } else {
-                    const uint16_t *w=static_cast<const uint16_t*>(W);
-                    const size_t off=(((static_cast<size_t>(blockIdx.y)*(K/64)+b/4)*64+
-                        (b%4)*16+ki)*64+col);
-                    bw[at]=w[off];
+            const uint16_t *x_tile,*w_tile;
+            if constexpr(PIPELINED) {
+                wait_pattern_tile(queued);
+                __syncthreads();
+                const int stage=(group*GPI+inner)%PATTERN_STAGES;
+                x_tile=ax+static_cast<size_t>(stage)*BM*16;
+                w_tile=bw+static_cast<size_t>(stage)*16*64;
+            } else {
+                for(int at=tid;at<BM*16;at+=THREADS) {
+                    const int row=m0+at/16;
+                    ax[at]=row<M?X[static_cast<size_t>(row)*x_stride+b*16+at%16]:0;
                 }
+                for(int at=tid;at<16*64;at+=THREADS) {
+                    const int ki=at/64,col=at%64;
+                    if constexpr(PACKED) {
+                        const uint8_t *w=static_cast<const uint8_t*>(W);
+                        const size_t off=(((static_cast<size_t>(blockIdx.y)*(K/64)+b/4)*32+
+                            (b%4)*8+ki/2)*64+col);
+                        const uint8_t code=(w[off]>>((ki&1)*4))&15u;
+                        bw[at]=e2m1_pattern(code);
+                    } else {
+                        const uint16_t *w=static_cast<const uint16_t*>(W);
+                        const size_t off=(((static_cast<size_t>(blockIdx.y)*(K/64)+b/4)*64+
+                            (b%4)*16+ki)*64+col);
+                        bw[at]=w[off];
+                    }
+                }
+                __syncthreads();
+                x_tile=ax;w_tile=bw;
             }
-            __syncthreads();
 #pragma unroll
             for(int j=0;j<NT;++j) {
                 const int col=n0+wn*(64/WN)+j*8+(lane&3)*2;
@@ -83,13 +135,13 @@ __global__ void __launch_bounds__(WM*WN*32) fp4mm(
                 }
                 const int bcol=wn*(64/WN)+j*8;
                 uint32_t bf[2];
-                ldmatrix2_trans(bf,bw+(lane&15)*64+bcol);
+                ldmatrix2_trans(bf,w_tile+(lane&15)*64+bcol);
 #pragma unroll
                 for(int i=0;i<MT;++i) {
                     const int row=wm*(BM/WM)+i*16+(lane&7)+((lane>>3)&1)*8;
                     const int ka=(lane>>4)*8;
                     uint32_t af[4];float p[4];
-                    qmm_frag::ldmatrix4(af,ax+row*16+ka);
+                    qmm_frag::ldmatrix4(af,x_tile+row*16+ka);
                     qmm_frag::mma0(p,af,bf[0],bf[1]);
                     acc[i][j][0]=__fmaf_rn(p[0],s0,acc[i][j][0]);
                     acc[i][j][1]=__fmaf_rn(p[1],s1,acc[i][j][1]);
@@ -98,6 +150,15 @@ __global__ void __launch_bounds__(WM*WN*32) fp4mm(
                 }
             }
             __syncthreads();
+            if constexpr(PIPELINED) {
+                --queued;
+                if(next<PER) {
+                    queue_pattern_tile<BM>(X,static_cast<const uint16_t*>(W),ax,bw,
+                        M,K,x_stride,m0,static_cast<int>(blockIdx.y),slice*PER+next,
+                        next%PATTERN_STAGES,tid,THREADS);
+                    ++next;++queued;
+                }
+            }
         }
     }
 #pragma unroll
@@ -168,28 +229,29 @@ lie_status result(cudaError_t r,lie_error *e) {
     if(e)std::snprintf(e->message,sizeof(e->message),"Shared FP4 CUDA matmul failed: %s; drain stream",cudaGetErrorString(r));
     return LIE_BACKEND_FAILED;
 }
-template <int BM,int WM,int WN,int GPI,bool PACKED,bool F32>
+template <int BM,int WM,int WN,int GPI,bool PACKED,bool F32,bool PIPELINED>
 cudaError_t launch(const lie_cuda_nvfp4_shared_args *a,const lie_cuda_nvfp4_shared_sizes *z) {
     dim3 grid((a->m+BM-1)/BM,a->n/64,z->split_k);
-    fp4mm<BM,WM,WN,GPI,PACKED,F32><<<grid,WM*WN*32,0,
+    constexpr size_t shared=(PIPELINED?PATTERN_STAGES:1)*(BM*16+16*64)*sizeof(uint16_t);
+    fp4mm<BM,WM,WN,GPI,PACKED,F32,PIPELINED><<<grid,WM*WN*32,shared,
         static_cast<cudaStream_t>(a->stream)>>>(
         static_cast<const uint16_t*>(a->x.data),a->weight.data,a->scale.data,
         static_cast<const float*>(a->scale2.data),a->output.data,
         static_cast<float*>(a->partials.data),a->m,a->n,a->k,a->x_stride,z->split_k);
     return cudaGetLastError();
 }
-template <int BM,int WM,int WN,bool PACKED,bool F32>
+template <int BM,int WM,int WN,bool PACKED,bool F32,bool PIPELINED>
 cudaError_t by_gpi(const lie_cuda_nvfp4_shared_args *a,const lie_cuda_nvfp4_shared_sizes *z) {
-    if(z->gpi==4)return launch<BM,WM,WN,4,PACKED,F32>(a,z);
-    if(z->gpi==2)return launch<BM,WM,WN,2,PACKED,F32>(a,z);
-    return launch<BM,WM,WN,1,PACKED,F32>(a,z);
+    if(z->gpi==4)return launch<BM,WM,WN,4,PACKED,F32,PIPELINED>(a,z);
+    if(z->gpi==2)return launch<BM,WM,WN,2,PACKED,F32,PIPELINED>(a,z);
+    return launch<BM,WM,WN,1,PACKED,F32,PIPELINED>(a,z);
 }
-template <bool PACKED,bool F32>
+template <bool PACKED,bool F32,bool PIPELINED>
 cudaError_t by_bucket(const lie_cuda_nvfp4_shared_args *a,const lie_cuda_nvfp4_shared_sizes *z) {
-    if(z->bucket==16)return by_gpi<16,1,4,PACKED,F32>(a,z);
-    if(z->bucket==32)return by_gpi<32,2,2,PACKED,F32>(a,z);
-    if(z->bucket==64)return by_gpi<64,2,2,PACKED,F32>(a,z);
-    return by_gpi<128,4,2,PACKED,F32>(a,z);
+    if(z->bucket==16)return by_gpi<16,1,4,PACKED,F32,PIPELINED>(a,z);
+    if(z->bucket==32)return by_gpi<32,2,2,PACKED,F32,PIPELINED>(a,z);
+    if(z->bucket==64)return by_gpi<64,2,2,PACKED,F32,PIPELINED>(a,z);
+    return by_gpi<128,4,2,PACKED,F32,PIPELINED>(a,z);
 }
 } // namespace
 
@@ -197,8 +259,11 @@ extern "C" lie_status lie_cuda_nvfp4_shared_enqueue(const lie_cuda_nvfp4_shared_
     lie_cuda_nvfp4_shared_sizes z;
     lie_status s=lie_cuda_nvfp4_shared_validate(a,&z,e);if(s!=LIE_OK)return s;
     cudaError_t r;
-    if(a->packed)r=a->f32?by_bucket<true,true>(a,&z):by_bucket<true,false>(a,&z);
-    else r=a->f32?by_bucket<false,true>(a,&z):by_bucket<false,false>(a,&z);
+    const bool pipeline=!a->packed && !(a->x_stride%8) &&
+        !((uintptr_t)a->x.data%16) && !((uintptr_t)a->weight.data%16);
+    if(a->packed)r=a->f32?by_bucket<true,true,false>(a,&z):by_bucket<true,false,false>(a,&z);
+    else if(pipeline)r=a->f32?by_bucket<false,true,true>(a,&z):by_bucket<false,false,true>(a,&z);
+    else r=a->f32?by_bucket<false,true,false>(a,&z):by_bucket<false,false,false>(a,&z);
     if(r!=cudaSuccess)return result(r,e);
     if(z.split_k>1) {
         const uint64_t cells=static_cast<uint64_t>(a->m)*a->n;

@@ -30,6 +30,10 @@ The default BF16 ModelOpt matmul now queues three K64 staging groups for
 aligned rows before its ordered WMMA steps, following the pinned Triton
 `num_stages=3` source choice. CUDA compilation, numerical equality and any
 throughput benefit of this change remain unverified.
+The pattern-BF16 shared FP4 matmul now queues three K16 activation/weight
+tiles on aligned inputs while retaining the original dot and split-K order.
+Its packed-code path is unchanged; CUDA compilation, numerical equality and
+throughput are still unverified.
 `tools/inspect-safetensors.py --tensor-headers MODEL_DIR` reads only bounded
 checkpoint metadata and lists each tensor's dtype and shape, including FP8,
 for the pending ModelOpt weight-dispatch audit.
