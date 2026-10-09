@@ -15,7 +15,7 @@ static int views(const lie_cuda_qwen_buffers_view *b,
         rows<=s->layout->options.rows &&
         b->layout->options.world==1 &&
         b->layout->options.prefill==s->layout->options.prefill &&
-        b->layout->options.moe_prefill==b->layout->options.prefill &&
+        b->layout->options.moe_prefill==s->layout->options.moe_prefill &&
         b->layout->options.abi_version==LIE_CUDA_QWEN_BUFFERS_ABI &&
         s->layout->options.abi_version==LIE_CUDA_MODELOPT_SCRATCH_ABI;
 }
@@ -31,7 +31,7 @@ static lie_cuda_moe_args route(const lie_cuda_qwen_buffers_view *b,
         .act=p[LIE_QWB_MOE_ACT],.pair_output=p[LIE_QWB_MOE_Y]};
     r.plan=(lie_cuda_expert_plan){.abi_version=LIE_CUDA_EXPERT_ABI,
         .struct_bytes=sizeof(r.plan),.rows=rows,.slots=b->layout->slots,
-        .experts=b->layout->experts,.prefill=b->layout->options.prefill,
+        .experts=b->layout->experts,.prefill=b->layout->options.moe_prefill,
         .route_tile=16,.stream=b->stream,.picks=p[LIE_QWB_MOE_PICK],
         .members=p[LIE_QWB_MOE_MEMBERS],.items=p[LIE_QWB_MOE_ITEMS],
         .counts=b->moe_counts_backing,.rank=p[LIE_QWB_MOE_RANK],
@@ -123,13 +123,13 @@ lie_status lie_cuda_modelopt_bind_face_moe(const lie_cuda_qwen_buffers_view *b,
     const lie_cuda_moe_args *r=&a.route;
     lie_status status=lie_cuda_modelopt_bind_face(b,s,&w->shared.gate_up,
         rows,r->input_stride,r->x,
-        s->span[LIE_MODELOPT_SCRATCH_SHARED_GATE_UP],0,&a.shared_gate_up,e);
+        s->span[LIE_MODELOPT_SCRATCH_SHARED_GATE_UP],r->plan.prefill,0,&a.shared_gate_up,e);
     if(status!=LIE_OK)return status;
     a.shared_activation=activation(r,s);
     a.copy_activation=copy(r,a.shared_activation.activation,r->act,r->width,2);
     status=lie_cuda_modelopt_bind_face(b,s,&w->shared.down,rows,
         r->plan.slots*r->width,shared_slot(*r),
-        s->span[LIE_MODELOPT_SCRATCH_SHARED_DOWN],1,&a.shared_down,e);
+        s->span[LIE_MODELOPT_SCRATCH_SHARED_DOWN],r->plan.prefill,1,&a.shared_down,e);
     if(status!=LIE_OK)return status;
     if(r->plan.prefill)
         a.copy_down_prompt=copy(r,a.shared_down.output,r->pair_output,r->dims,2);

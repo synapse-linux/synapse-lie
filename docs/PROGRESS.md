@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt independent decode/MoE modes — 2026-10-09
+
+Corrected a concrete source-parity blocker: TensorFold main decode uses
+`moe_prefill=True`, retaining BF16 routed/shared pair outputs. Native ModelOpt
+had incorrectly tied MoE pair dtype to decode/prefill and refused that path.
+Scratch, face binders, MoE routing and deferred HC writeback now track the
+independent original choice. Local strict C17 syntax passes; CUDA/numerical
+qualification remains deferred until the full path is bound.
+
 ## ModelOpt shared buffer binding source — 2026-10-09
 
 The C17 ModelOpt binder now connects shared Qwen buffer views and the

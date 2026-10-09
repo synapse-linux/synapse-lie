@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt decode with BF16 MoE pairs — 2026-10-09
+
+Pinned TensorFold `decode.py` constructs its main decode `Buffers` with
+`moe_prefill=True`. In `state.py` this selects BF16 MoE pair storage while
+the surrounding GDN/attention and final head remain decode. The native
+ModelOpt source previously required both modes to match, so it would reject
+the original serial path. Scratch ABI 2 now records the independent effective
+MoE mode, plans shared-output and face workspaces for that mode, and the MoE
+binders use the buffer's `moe_prefill` for routed/shared launch and output
+dtype. The deferred pending object records BF16 versus F32 pairs, and HC
+writeback derives `y_f32` from that field rather than from the enclosing
+forward mode. The next layer and final mixer permit the original decode
+plus BF16-pairs combination.
+
+This is source correspondence, not numerical or performance qualification.
+Strict local C17 syntax passed; no model/GPU run was made.
+
 ## ModelOpt shared buffer binding source — 2026-10-09
 
 The C17 binding source joins the already owned Qwen GPU buffer window and

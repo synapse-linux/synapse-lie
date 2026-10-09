@@ -12,9 +12,11 @@ extern "C" {
 #define LIE_CUDA_MODELOPT_LAYER_ABI 1u
 /* GPU-only deferred MoE output from one decoder layer. It remains borrowed
  * from the caller's pair buffers until the next layer or final mixer writes
- * it back. `fault` is the checked device counts[2] word, not HOST completion. */
+ * it back. `bf16_pairs` describes its Y dtype, independently of whether
+ * the enclosing forward is prefill. Serial decode uses BF16 pairs. `fault`
+ * is the checked device counts[2] word, not HOST completion. */
 typedef struct {
-    uint32_t rows,slots,prefill;
+    uint32_t rows,slots,bf16_pairs;
     void *stream;
     lie_cuda_span y,weights,inject,fault;
 } lie_cuda_modelopt_pending;

@@ -4,6 +4,9 @@
 ModelOpt now has C17 binders from the shared Qwen GPU buffers and its
 numerical scratch to the BF16 embedding, HC readout, native face,
 routed/shared MoE, PLE, GDN/attention branch faces and final mixer/head.
+The original serial decode keeps BF16 MoE pairs (`moe_prefill=1`) even though
+the GDN/attention and head steps are decode; the native binder and scratch
+now preserve that independent choice through the deferred HC writeback.
 They require one CUDA queue, check the original row window and reject a
 head output that exceeds the logits allocation. Branch wrappers still need
 caller-owned State/cache numerical descriptors and PLE needs staged n-gram

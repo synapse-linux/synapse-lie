@@ -26,14 +26,16 @@ static lie_cuda_span optional(lie_cuda_span span,uint64_t bytes) {
 lie_status lie_cuda_modelopt_bind_face(const lie_cuda_qwen_buffers_view *b,
     const lie_cuda_modelopt_scratch_view *s,
     const lie_cuda_qwen_modelopt_face_weights *w,uint32_t rows,uint32_t x_stride,
-    lie_cuda_span x,lie_cuda_span output,uint32_t bank,
+    lie_cuda_span x,lie_cuda_span output,uint32_t prefill,uint32_t bank,
     lie_cuda_modelopt_face_args *out,lie_error *e) {
-    if(!views(b,s,rows) || !w || !out || bank>1)
+    if(!views(b,s,rows) || !w || !out || bank>1 || prefill>1 ||
+       (prefill!=b->layout->options.prefill &&
+        prefill!=b->layout->options.moe_prefill))
         return bad(e,"ModelOpt face resources differ from the buffer window");
     lie_cuda_modelopt_face_args a={.abi_version=1,.struct_bytes=sizeof(a),
         .m=rows,.x_stride=x_stride,
         .compute_major=s->layout->options.compute_major,
-        .prefill=b->layout->options.prefill,.face=w,.stream=b->stream,
+        .prefill=prefill,.face=w,.stream=b->stream,
         .x=x,.output=output,
         .temporary=s->span[bank?LIE_MODELOPT_SCRATCH_FACE_TEMPORARY_B:
                               LIE_MODELOPT_SCRATCH_FACE_TEMPORARY_A],
@@ -136,7 +138,7 @@ lie_status lie_cuda_modelopt_bind_finish(const lie_cuda_qwen_buffers_view *b,
     if(logits) {
         status=lie_cuda_modelopt_bind_face(b,s,&w->head,selected,
             b->layout->hidden,b->tensors[LIE_QWB_MIXED],
-            b->tensors[LIE_QWB_LOGITS],0,&a.head,e);
+            b->tensors[LIE_QWB_LOGITS],a.prefill,0,&a.head,e);
         if(status!=LIE_OK)return status;
     }
     *out=a;

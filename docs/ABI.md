@@ -25,7 +25,9 @@ separately staged DEVICE I64 indices. No binder submits GPU work.
 `lie_cuda_modelopt_scratch_*` supplies ModelOpt-only numerical arrays beside
 the existing Qwen State/Buffers owner. Its C17 plan derives maximum BF16 HC,
 face, PLE and plain shared-FP4 scratch from cold-loaded resident weights and
-one window geometry. A borrowed view contains two disjoint face banks and
+one window geometry. Scratch ABI 2 records the normalized independent
+`moe_prefill` mode: 2 means follow `prefill`, while 0/1 choose the MoE pair
+dtype explicitly. A borrowed view contains two disjoint face banks and
 status/row-selection arrays; the caller keeps it alive through actual GPU
 completion. Partial create/close uses the shared resident-store contract.
 [Scope](ALGORITHM-PARITY.md#modelopt-numerical-scratch-owner--2026-10-09).

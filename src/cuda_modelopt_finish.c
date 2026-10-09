@@ -45,7 +45,7 @@ static lie_cuda_hc_writeback_args writeback(const lie_cuda_modelopt_finish_args 
     const lie_cuda_modelopt_pending *p=a->pending;
     lie_cuda_hc_writeback_args w={.abi_version=LIE_CUDA_HC_ABI,.struct_bytes=sizeof(w),
         .rows=a->rows,.dims=a->mixer.dims,.streams=a->mixer.streams,
-        .mode=2,.slots=p->slots,.y_f32=!p->prefill,.stream=a->mixer.stream,
+        .mode=2,.slots=p->slots,.y_f32=!p->bf16_pairs,.stream=a->mixer.stream,
         .h=a->streams,.hout=a->streams,.pss=a->pss,
         .y=p->y,.weights=p->weights,.inject=p->inject};
     return w;
@@ -57,7 +57,7 @@ lie_status lie_cuda_modelopt_finish_validate(const lie_cuda_modelopt_finish_args
        (a->prefill && a->end_count>a->rows) ||
        (!a->prefill && a->end_count) ||
        (a->prefill && a->end_count==1 && a->last>=a->rows) ||
-       a->pending->rows!=a->rows || a->pending->prefill!=a->prefill ||
+       a->pending->rows!=a->rows || a->pending->bf16_pairs>1 ||
        a->pending->stream!=a->mixer.stream || !a->pending->fault.data ||
        a->pending->fault.bytes<4 || !a->mixer.stream ||
        a->mixer.rows!=selected(a) || !a->mixer.dims ||

@@ -29,7 +29,7 @@ lie_status lie_cuda_modelopt_bind_embedding(const lie_cuda_qwen_buffers_view *,
 lie_status lie_cuda_modelopt_bind_face(const lie_cuda_qwen_buffers_view *,
     const lie_cuda_modelopt_scratch_view *,
     const lie_cuda_qwen_modelopt_face_weights *,uint32_t rows,uint32_t x_stride,
-    lie_cuda_span x,lie_cuda_span output,uint32_t bank,
+    lie_cuda_span x,lie_cuda_span output,uint32_t prefill,uint32_t bank,
     lie_cuda_modelopt_face_args *,lie_error *);
 /* Complete deferred routed/shared MoE operands. Prepared launch descriptors
  * belong to the creator's current CUDA device; the caller owns their setup. */

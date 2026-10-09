@@ -22,7 +22,7 @@ static lie_cuda_hc_writeback_args writeback(const lie_cuda_modelopt_hc_args *hc,
         .rows=hc->rows,.dims=hc->dims,.streams=hc->streams,
         .stream=hc->stream,.h=hc->h,.hout=hc->h,.pss=hc->pss};
     if(pending) {
-        a.mode=2;a.slots=pending->slots;a.y_f32=!pending->prefill;
+        a.mode=2;a.slots=pending->slots;a.y_f32=!pending->bf16_pairs;
         a.y=pending->y;a.weights=pending->weights;a.inject=pending->inject;
     }
     return a;
@@ -43,7 +43,7 @@ static lie_status prior_check(const lie_cuda_modelopt_layer_args *a,lie_error *e
     const lie_cuda_modelopt_pending *p=a->previous;
     if(!p)return LIE_OK;
     if(!p->rows || p->rows!=a->attn_hc.rows || !p->slots ||
-       p->prefill>1 || p->stream!=a->attn_hc.stream ||
+       p->bf16_pairs>1 || p->stream!=a->attn_hc.stream ||
        !p->y.data || !p->weights.data || !p->inject.data ||
        !p->fault.data || p->fault.bytes<4)
         return invalid(e,"ModelOpt previous MoE writeback is not bound to this segment");
@@ -92,7 +92,6 @@ static lie_status pre_moe(const lie_cuda_modelopt_layer_args *a,lie_error *e) {
         s=lie_cuda_modelopt_ple_validate(&a->ple,&ps,e);if(s!=LIE_OK)return s;
     }
     lie_cuda_span branch;
-    uint32_t prefill;
     if(a->weights->kind==LIE_QWEN_LINEAR) {
         s=lie_cuda_modelopt_gdn_validate(&a->gdn,e);if(s!=LIE_OK)return s;
         if(a->gdn.weights!=&a->weights->branch ||
@@ -101,7 +100,6 @@ static lie_status pre_moe(const lie_cuda_modelopt_layer_args *a,lie_error *e) {
            a->gdn.input.stream!=a->attn_hc.stream)
             return invalid(e,"ModelOpt GDN is not bound to the attention HC output");
         branch=a->gdn.output.output;
-        prefill=a->gdn.gdn.mode==LIE_GDN_PREFILL;
     } else if(a->weights->kind==LIE_QWEN_ATTENTION) {
         s=lie_cuda_modelopt_attn_validate(&a->attn,e);if(s!=LIE_OK)return s;
         if(a->attn.weights!=&a->weights->branch ||
@@ -110,10 +108,7 @@ static lie_status pre_moe(const lie_cuda_modelopt_layer_args *a,lie_error *e) {
            a->attn.input.stream!=a->attn_hc.stream)
             return invalid(e,"ModelOpt attention is not bound to the attention HC output");
         branch=a->attn.output.output;
-        prefill=a->attn.prefill;
     } else return invalid(e,"Unsupported ModelOpt decoder branch kind");
-    if(a->previous && a->previous->prefill!=prefill)
-        return invalid(e,"ModelOpt deferred MoE belongs to another execution mode");
     w=branch_writeback(a,branch);
     s=lie_cuda_hc_writeback_validate(&w,&wb,e);if(s!=LIE_OK)return s;
     if(!same(a->attn_hc.inject,w.inject))
@@ -126,10 +121,8 @@ lie_status lie_cuda_modelopt_layer_pre_moe_validate(const lie_cuda_modelopt_laye
 lie_status lie_cuda_modelopt_layer_forward_validate(const lie_cuda_modelopt_layer_args *a,lie_error *e) {
     lie_status s=pre_moe(a,e);if(s!=LIE_OK)return s;
     const lie_cuda_moe_args *r=route(a);
-    uint32_t prefill=a->weights->kind==LIE_QWEN_LINEAR?
-        a->gdn.gdn.mode==LIE_GDN_PREFILL:a->attn.prefill;
     if(!same(r->x,a->mlp_hc.mixed) || r->plan.rows!=a->mlp_hc.rows ||
-       r->plan.stream!=a->mlp_hc.stream || r->plan.prefill!=prefill ||
+       r->plan.stream!=a->mlp_hc.stream ||
        r->dims!=a->mlp_hc.dims || r->input_stride!=r->dims)
         return invalid(e,"ModelOpt MoE is not bound to the MLP HC output");
     if(a->weights->shared_face) {
@@ -194,7 +187,9 @@ lie_status lie_cuda_modelopt_layer_forward_enqueue(const lie_cuda_modelopt_layer
         lie_cuda_nvfp4_moe_pairs_enqueue(&a->plain_moe,e);
     if(s!=LIE_OK)return s;
     const lie_cuda_moe_args *r=route(a);
-    *out=(lie_cuda_modelopt_pending){r->plan.rows,r->plan.slots,r->plan.prefill,
-        r->plan.stream,r->pair_output,r->weights,a->mlp_hc.inject,fault(r->plan.counts)};
+    *out=(lie_cuda_modelopt_pending){.rows=r->plan.rows,.slots=r->plan.slots,
+        .bf16_pairs=r->plan.prefill,.stream=r->plan.stream,
+        .y=r->pair_output,.weights=r->weights,.inject=a->mlp_hc.inject,
+        .fault=fault(r->plan.counts)};
     return LIE_OK;
 }

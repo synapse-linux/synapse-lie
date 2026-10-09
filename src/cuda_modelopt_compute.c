@@ -11,9 +11,10 @@ static lie_status invalid(lie_error *e,const char *message) {
 }
 static lie_cuda_modelopt_pending pending_from(const lie_cuda_modelopt_layer_args *a) {
     const lie_cuda_moe_args *r=a->weights->shared_face?&a->face_moe.route:&a->plain_moe.route;
-    lie_cuda_modelopt_pending p={r->plan.rows,r->plan.slots,r->plan.prefill,r->plan.stream,
-        r->pair_output,r->weights,a->mlp_hc.inject,
-        {(char*)r->plan.counts.data+8,4}};
+    lie_cuda_modelopt_pending p={.rows=r->plan.rows,.slots=r->plan.slots,
+        .bf16_pairs=r->plan.prefill,.stream=r->plan.stream,
+        .y=r->pair_output,.weights=r->weights,.inject=a->mlp_hc.inject,
+        .fault={(char*)r->plan.counts.data+8,4}};
     return p;
 }
 lie_status lie_cuda_modelopt_compute_validate(const lie_cuda_modelopt_compute_args *a,lie_error *e) {

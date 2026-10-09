@@ -90,7 +90,8 @@ lie_status lie_cuda_modelopt_scratch_plan(const lie_qwen_modelopt_text_weights *
        !w || !out || !o ||
        o->abi_version!=LIE_CUDA_MODELOPT_SCRATCH_ABI || o->struct_bytes!=sizeof(*o) ||
        !o->rows || o->rows>65535 || !o->max_ends || o->max_ends>o->rows ||
-       o->prefill>1 || o->compute_major<8 || !o->device_budget_bytes ||
+       o->prefill>1 || o->moe_prefill>2 ||
+       o->compute_major<8 || !o->device_budget_bytes ||
        cfg->moe_width>UINT32_MAX/2 ||
        ((uint64_t)cfg->top_k+1)*cfg->moe_width>UINT32_MAX ||
        !w->submitted || w->failed || w->loaded_layers!=cfg->layers ||
@@ -99,6 +100,7 @@ lie_status lie_cuda_modelopt_scratch_plan(const lie_qwen_modelopt_text_weights *
        (cfg->ple_count && !w->ple))
         return fail(e,LIE_INVALID,"Invalid ModelOpt scratch model or envelope");
     lie_cuda_modelopt_scratch_layout l={.options=*o};lie_status s;
+    l.options.moe_prefill=o->moe_prefill==2?o->prefill:o->moe_prefill;
     for(uint32_t i=0;i<cfg->layers;++i) {
         const lie_cuda_qwen_modelopt_layer_weights *layer=w->layer+i;
         for(uint32_t j=0;j<2;++j) {
@@ -109,16 +111,16 @@ lie_status lie_cuda_modelopt_scratch_plan(const lie_qwen_modelopt_text_weights *
         s=face(&layer->branch.output,o->rows,o->prefill,o->compute_major,0,&l,e);
         if(s!=LIE_OK)return s;
         if(layer->shared_face) {
-            s=face(&layer->moe.face.shared.gate_up,o->rows,o->prefill,o->compute_major,0,&l,e);
+            s=face(&layer->moe.face.shared.gate_up,o->rows,l.options.moe_prefill,o->compute_major,0,&l,e);
             if(s!=LIE_OK)return s;
             maximum(&l.bytes[LIE_MODELOPT_SCRATCH_SHARED_GATE_UP],
                 (uint64_t)o->rows*layer->moe.face.shared.gate_up.rows*2);
-            s=face(&layer->moe.face.shared.down,o->rows,o->prefill,o->compute_major,1,&l,e);
+            s=face(&layer->moe.face.shared.down,o->rows,l.options.moe_prefill,o->compute_major,1,&l,e);
             if(s!=LIE_OK)return s;
             maximum(&l.bytes[LIE_MODELOPT_SCRATCH_SHARED_DOWN],
                 (uint64_t)o->rows*layer->moe.face.shared.down.rows*2);
         } else {
-            s=plain_shared(cfg,o->rows,o->prefill,&l,e);if(s!=LIE_OK)return s;
+            s=plain_shared(cfg,o->rows,l.options.moe_prefill,&l,e);if(s!=LIE_OK)return s;
         }
     }
     l.bytes[LIE_MODELOPT_SCRATCH_SHARED_ACTIVATION]=

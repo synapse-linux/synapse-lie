@@ -39,11 +39,11 @@ lie_status lie_cuda_modelopt_bind_gdn(const lie_cuda_qwen_buffers_view *b,
         .struct_bytes=sizeof(a),.weights=w,.gdn=*core};
     lie_status result=lie_cuda_modelopt_bind_face(b,s,&w->input,rows,
         b->layout->hidden,b->tensors[LIE_QWB_MIXED],
-        core->buffers[LIE_GDN_PROJECTION],0,&a.input,e);
+        core->buffers[LIE_GDN_PROJECTION],b->layout->options.prefill,0,&a.input,e);
     if(result!=LIE_OK)return result;
     result=lie_cuda_modelopt_bind_face(b,s,&w->output,rows,
         w->output.columns,core->buffers[LIE_GDN_OUTPUT],
-        b->tensors[LIE_QWB_BRANCH],0,&a.output,e);
+        b->tensors[LIE_QWB_BRANCH],b->layout->options.prefill,0,&a.output,e);
     if(result!=LIE_OK)return result;
     result=lie_cuda_modelopt_gdn_validate(&a,e);
     if(result==LIE_OK)*out=a;
@@ -70,11 +70,11 @@ lie_status lie_cuda_modelopt_bind_attention(const lie_cuda_qwen_buffers_view *b,
     a.weights=w;
     lie_status result=lie_cuda_modelopt_bind_face(b,s,&w->input,rows,
         b->layout->hidden,b->tensors[LIE_QWB_MIXED],
-        a.prep.projected,0,&a.input,e);
+        a.prep.projected,b->layout->options.prefill,0,&a.input,e);
     if(result!=LIE_OK)return result;
     result=lie_cuda_modelopt_bind_face(b,s,&w->output,rows,
         w->output.columns,a.gate.out,
-        b->tensors[LIE_QWB_BRANCH],0,&a.output,e);
+        b->tensors[LIE_QWB_BRANCH],b->layout->options.prefill,0,&a.output,e);
     if(result!=LIE_OK)return result;
     result=lie_cuda_modelopt_attn_validate(&a,e);
     if(result==LIE_OK)*out=a;
