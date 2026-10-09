@@ -77,6 +77,93 @@ static void run_candidate_count_cases() {
     std::printf("{\"candidate_count_queries\":%u,\"original_weights\":false}\n",checked);
 }
 #endif
+#if LIE_GLM53_INDEX_WMMA_BOUND
+/* Compare two launch grids on one untouched 128K-shaped score snapshot.
+ * This is a component fixture, not an original-weight quality witness. */
+static void run_refine_cap_128k(unsigned position,unsigned tokens,bool fallback) {
+    const unsigned stride=(position+tokens)/4;
+    const size_t cells=(size_t)tokens*stride;
+    std::vector<__half> keys((size_t)stride*128);
+    std::vector<float> query((size_t)tokens*4096),weights((size_t)tokens*32);
+    std::vector<float> scores(cells),cuts(tokens);
+    for(size_t i=0;i<keys.size();++i)
+        keys[i]=__float2half_rn(float(int((i*43+i/128)%509)-254)*0.002f);
+    for(size_t i=0;i<query.size();++i)
+        query[i]=float(int((i*37+i/128)%1021)-510)*0.0013f;
+    for(size_t i=0;i<weights.size();++i)
+        weights[i]=float(int((i*17+i/32)%211)-105)*0.004f;
+    uint64_t passing=0,live=0;
+    for(unsigned t=0;t<tokens;++t) {
+        cuts[t]=fallback?-INFINITY:(t%4==0?0.33f:0.49f);
+        unsigned rows=(position+t+1)/4;
+        live+=rows;
+        for(unsigned row=0;row<stride;++row) {
+            float score=float(int((row*37+t*13)%101)-50)*0.01f;
+            if(row==0)score=NAN;
+            if(row==1)score=INFINITY;
+            if(row==2)score=-INFINITY;
+            scores[(size_t)t*stride+row]=score;
+            if(row<rows)passing+=!(score<cuts[t] && std::isfinite(score));
+        }
+    }
+    __half *dk=device(keys);
+    float *dq=device(query),*dw=device(weights),*dt=device(cuts);
+    float *da=device(scores),*db=device(scores);
+    std::vector<float> a(cells),b(cells);
+    hipEvent_t start,stop;
+    check(hipEventCreate(&start),"refine cap start event");
+    check(hipEventCreate(&stop),"refine cap stop event");
+    for(unsigned arm=0;arm<2;++arm) {
+        unsigned cap=arm?256:1024;
+        float *out=arm?db:da;
+        hipLaunchKernelGGL(index_refine_scores,
+            dim3(std::min((stride+7)/8,cap),tokens),dim3(256),0,0,
+            out,dk,dq,dw,dt,position,stride);
+        check(hipGetLastError(),"refine cap warmup launch");
+    }
+    check(hipDeviceSynchronize(),"refine cap warmup wait");
+    float times[2][3]={};
+    for(unsigned rep=0;rep<3;++rep)for(unsigned order=0;order<2;++order) {
+        unsigned arm=(rep+order)&1;
+        unsigned cap=arm?256:1024;
+        float *out=arm?db:da;
+        check(hipMemcpy(out,scores.data(),cells*sizeof(float),hipMemcpyHostToDevice),
+            "restore approximate scores");
+        check(hipEventRecord(start),"refine cap record start");
+        hipLaunchKernelGGL(index_refine_scores,
+            dim3(std::min((stride+7)/8,cap),tokens),dim3(256),0,0,
+            out,dk,dq,dw,dt,position,stride);
+        check(hipGetLastError(),"refine cap launch");
+        check(hipEventRecord(stop),"refine cap record stop");
+        check(hipEventSynchronize(stop),"refine cap wait");
+        check(hipEventElapsedTime(&times[arm][rep],start,stop),"refine cap time");
+        if(rep==0)check(hipMemcpy((arm?b:a).data(),out,cells*sizeof(float),
+            hipMemcpyDeviceToHost),"download refined scores");
+    }
+    if(std::memcmp(a.data(),b.data(),cells*sizeof(float))) {
+        std::fprintf(stderr,"128K refinement cap outputs differ: position=%u tokens=%u\n",
+            position,tokens);
+        std::exit(3);
+    }
+    std::sort(times[0],times[0]+3);
+    std::sort(times[1],times[1]+3);
+    std::printf("{\"position\":%u,\"tokens\":%u,\"fallback\":%s,"
+        "\"passing_rows\":%llu,\"live_rows\":%llu,"
+        "\"equal_f32_bytes\":true,\"cap1024_ms_median\":%.9g,"
+        "\"cap256_ms_median\":%.9g,\"original_weights\":false}\n",
+        position,tokens,fallback?"true":"false",
+        (unsigned long long)passing,(unsigned long long)live,
+        times[0][1],times[1][1]);
+    check(hipEventDestroy(start),"destroy refine cap start");
+    check(hipEventDestroy(stop),"destroy refine cap stop");
+    check(hipFree(dk),"free refine cap keys");
+    check(hipFree(dq),"free refine cap query");
+    check(hipFree(dw),"free refine cap weights");
+    check(hipFree(dt),"free refine cap cuts");
+    check(hipFree(da),"free cap1024 scores");
+    check(hipFree(db),"free cap256 scores");
+}
+#endif
 #if LIE_GLM53_INDEX_KEYMAX_PARALLEL
 static void run_keymax_parity() {
     unsigned checked=0;
@@ -304,6 +391,13 @@ static void run(unsigned position,unsigned tokens) {
 }
 int main(int argc,char **argv) {
     (void)argv;
+#if LIE_GLM53_INDEX_WMMA_BOUND
+    if(argc==2 && !std::strcmp(argv[1],"--refine-cap-128k")) {
+        run_refine_cap_128k(131055,17,false);
+        run_refine_cap_128k(131071,1,true);
+        return 0;
+    }
+#endif
 #if LIE_GLM53_INDEX_CANDIDATE_DIAG
     if(argc==2 && !std::strcmp(argv[1],"--candidate-count-only")) {
         run_candidate_count_cases();return 0;

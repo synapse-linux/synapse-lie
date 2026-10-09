@@ -1,0 +1,45 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-cap256-local.v2",
+  "date_utc": "2026-10-09",
+  "parent_commit": "9f73ea5a",
+  "scope": "Prepare 128K-shaped paired cap1024/cap256 component GPU fixture; local gfx1151 compilation only, GPU masked, no original-weight inference or remote stage",
+  "fixture_mode": "--refine-cap-128k",
+  "fixture_cases": [
+    {
+      "position": 131055,
+      "tokens": 17,
+      "kind": "mixed sparse finite thresholds plus nonfinite scores"
+    },
+    {
+      "position": 131071,
+      "tokens": 1,
+      "kind": "full exact-refinement fallback"
+    }
+  ],
+  "checks": [
+    {
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-index-refine-cap256-local --target test_glm53_index_wmma_gpu -j 8",
+      "exit_code": 0
+    },
+    {
+      "command": "ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=5 paperboy@192.168.5.155 cat /proc/sys/kernel/random/boot_id",
+      "exit_code": 255,
+      "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused",
+      "lease_acquired": false
+    }
+  ],
+  "source_sha256": {
+    "tests/glm53_index_wmma_gpu.hip.cpp": "109ea7ba59ff0a141d331cb20122b64d91c65c419015bc23a7e6173295abcb2b",
+    "src/models/glm53/index_scores_wmma.hip.inc": "18cef572bc8bafa097a9693144156e6e101b378688205d7ebd9aa32cac8ea603",
+    "src/models/glm53/dsa_batch.hip.inc": "33ebb8bad6ef05e06304313805700ccbe64912441a80beb292efd2afe4afd880",
+    "cmake/glm53/CMakeLists.txt": "bacd21647588d475596b4ddd6ea941ca0742eb165d69a04934c69b11e6ec6716",
+    "config/glm53-index-refine-grid-audit.json": "adcf4ca6e11f23bf356bf1cd3a64b38132fa123300e5d6d6e35005ffad686c1c"
+  },
+  "binary_sha256": {
+    ".deps/glm53-index-refine-cap256-local/test_glm53_index_wmma_gpu": "90de5b7fbd399807296d1135e3d126fb245d8be5ba40ca1f68aab45dc3ccc861",
+    ".deps/glm53-index-refine-cap256-local/synapse-lie-bench": "ae952c599f95b40ad2384fd2a98239e8651b31ddb3478a235288f74122dff97e"
+  },
+  "gpu_fixture_status": "COMPILED_UNRUN",
+  "performance_status": "UNMEASURED",
+  "prior_receipt": "evidence/glm53-index-refine-cap256-local-r1/receipt.json"
+}

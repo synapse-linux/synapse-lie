@@ -29,9 +29,14 @@ makes each wave visit more rows serially. It may win when most rows fail the
 bound or lose when many pass it; occupancy and launch overhead remain unknown.
 The 256-cap gfx1151 fixture and `synapse-lie-bench` compiled locally with GPU
 visibility masked. The source arithmetic and two focused host CTests pass.
-There has been no GPU execution or original-model quality/performance result
-for this cap. The `.155` SSH endpoint refused the read-only availability
-probe, so no lease was taken and no remote stage occurred.
+The fixture's new `--refine-cap-128k` mode runs a 17-query sparse case ending
+at 128K and a one-query full-refinement fallback at that boundary. It restores
+the same approximate score matrix before each arm, alternates launch order,
+checks every resulting F32 score byte, and reports paired kernel-only medians.
+This mode also compiled with GPU visibility masked, but has **not run**. There
+is no GPU or original-model quality/performance result for this cap. The
+`.155` SSH endpoint refused two read-only availability probes, so no lease
+was taken and no remote stage occurred.
 
 The next admitted GPU component comparison should run 1024 and 256 on the
 same approximate score snapshot and threshold, check the entire refined F32
@@ -42,5 +47,5 @@ uninstrumented binary. The candidate-count diagnostic runs separately;
 its extra scan and synchronization invalidate its PP/TG for performance.
 
 [Launch arithmetic and source hashes](../config/glm53-index-refine-grid-audit.json),
-[local build and test receipt](../evidence/glm53-index-refine-cap256-local-r1/receipt.json),
+[local build and test receipt](../evidence/glm53-index-refine-cap256-local-r2/receipt.json),
 [candidate-count diagnostic](GLM53-INDEX-CANDIDATES.md).

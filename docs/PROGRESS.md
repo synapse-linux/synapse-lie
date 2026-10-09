@@ -8303,3 +8303,10 @@ CPU tests and the source arithmetic passed. No GPU numerical or performance
 result is claimed. The `.155` SSH endpoint refused the read-only availability
 probe; no remote stage or lease was taken. The Q2 r7 `.157` non-use declaration
 still applies until its strong closure and new admission.
+
+The existing WMMA GPU fixture now has a prepared `--refine-cap-128k` mode:
+paired 1024/256-CTA launches on identical 128K-shaped approximate scores,
+byte-for-byte F32 output comparison, sparse and full-refinement fallback
+cases, and kernel-only timing. Its gfx1151 compile exits 0 with GPU hidden;
+the mode remains unrun because `.155` still refuses SSH. No `.157` work was
+admitted.
