@@ -38,10 +38,15 @@ LIE DGX Spark sent exact NON USE directly to the GLM LIE thread
 `01a1173b-a1f8-7012-a112-37039d798596` for frozen
 `glm53-source-import-final-20261009-r3`, plan SHA-256
 `9fe9a6b4ea4103391fd8f3c9baa942ead61565c6a63d0818f7789ab9de44a84a`.
-The commitment covers stage/run, collection/hash, independent review, owned
-groups and containers, strong closure, release of the five original FDs and
-all four final notices. LIE DGX Spark holds no `.157` job, FD, lease, waiter,
-reservation or conflicting window and will not start one in that interval.
+After the Q2 corpus closure reported above, LIE DGX Spark renewed the exact
+NON USE directly to that thread for GLM stage, all eight commands,
+collection/hash, independent review, owned process/group/container closure,
+release of the five original FDs and all four final notices. LIE DGX Spark
+holds no `.157` job, FD, lease, waiter, reservation or conflicting window and
+will not start one in that interval. The renewed request describes the Q2
+corpus strong closure at SHA-256
+`e8def69738ec137dd11c211658ec40bc2b0aa363db986b79545dba6a28a7c632`
+as independently closed; that report is not an LIE admission.
 The Q2 diagnostic peer-reported strong-closure SHA-256 is
 `468e4ddec726dc428ab0a6857fa3ac92cebf019dc8212f9cfe75a8898994b3b4`.
 This NON USE gives no automatic future grant; later `.157` use needs fresh
