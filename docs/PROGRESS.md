@@ -42,6 +42,18 @@ step and no verifier result. The client has logged output exhaustion and a
 reply without valid JSON; core output-validation errors remain zero. This live
 snapshot does not establish task recovery or a final task failure.
 
+The 11:24:17 UTC snapshot records five agent responses, including three command
+batches and two thought-only replies; commands resume after the earlier stall.
+No verifier result exists at that snapshot. A further
+[audit](development/validation/q2-secondary-audit-2026-10-09.json) reproduces a
+shared retained-record budget mismatch at raised automatic output limits and
+the external harness's omission of usage on length-exhausted calls. Both are
+queued with the contradictory output-limit documentation in the
+[collateral fix list](BACKEND.md#collateral-fixes-queued--october-9-2026), as requested;
+no runtime or harness correction is deployed. Four sampler contracts pass in
+normal and unsuppressed sanitizer builds. Original-Q2 restore causality remains
+unqualified.
+
 ## Thought-only EOS correction and Q2 diagnosis — October 9, 2026
 
 The shared C17 event layer no longer turns natural EOS inside plain reasoning

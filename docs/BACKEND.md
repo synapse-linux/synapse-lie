@@ -35,6 +35,25 @@ stored replay. Executor/request/event ABIs become 4/9/3. CPU/sanitizer and 11,02
 pristine renderer cases pass; new GPU qualification and full Q2 Core-19 are
 pending. No forward or reactive speedup is claimed.
 
+### Collateral fixes queued — October 9, 2026
+
+These findings are recorded for correction, as requested by the owner. They do
+not change the running Q2 first-task profile or its original harness. The
+[secondary audit](development/validation/q2-secondary-audit-2026-10-09.json)
+retains reproductions, source identities and actual exits.
+
+| ID / priority | Confirmed issue and impact | Correction and acceptance gate | Status |
+| --- | --- | --- | --- |
+| AUD-01 / P1 | Shared `lie_records_insert` sizes an automatic-output record from `LIE_CORE_DEFAULT_OUTPUT`, independently of the core's current generation policy. At policy 40,000/context 65,536 a native client exhausts the journal at 32,820 events and cancels the job; explicitly resolving the record budget allows all 40,000 tokens. HTTP already compensates before insertion. | Resolve and charge the admitted job's output bound in the shared record contract; check raised/lowered policy, admission-time policy changes, atomic budget refusal, foreground/background collection and replay. Keep existing HTTP compensation until the shared path is qualified. | **Open; no runtime patch.** Unrelated to the current Chat benchmark at 16,384. |
+| AUD-02 / P1 | Retained Harbor `LiteLLM.call` raises on `finish_reason=length` before returning usage to `Chat.chat`. Truncated calls disappear from the harness's token/cache/cost totals; core/API totals still count them. The exception construction also omits reasoning. | Preserve usage and raw response evidence for failed/truncated attempts in evaluation accounting. Report original harness totals separately; reconcile with per-trial server deltas after the active request retires. Qualify length, error, cancellation and retry cases without rewriting historical scores or silently changing the reference harness. | **Open; no harness patch.** CPU transport replay reproduces the omission. |
+| AUD-03 / P2 | README and Usage still describe a 4,096-token output ceiling, contradicting this branch's 16,384 default and configurable generation policy. | Reconcile current prose with the runtime default, configurable cap and `/v1/models`; preserve historical benchmark configurations. | **Open; documentation correction queued.** |
+
+The text-prefix tokenization difference remains a separate diagnostic variable,
+not a confirmed Q2 numerical bug. Its matched physical-input comparison is
+described in the [failure analysis](development/CORE19-FAILURES.md#model-handling-audit).
+
+### Recorded qualification history
+
 The frozen `90a88455`/r68 runtime passes the complete unchanged AR and MTP
 workloads: 71 tool-transition checks and five baseline controls in each mode.
 All three sampling

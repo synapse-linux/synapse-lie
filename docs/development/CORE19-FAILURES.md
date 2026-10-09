@@ -110,6 +110,26 @@ validation error yet. The initial prompt has 919 tokens versus 917 in the old
 run because the fresh container changes the terminal banner. This is the same
 evaluation profile, not a bit-identical prompt replay.
 
+At 11:24:17 UTC the same run has five recorded agent responses: three batches
+containing six terminal commands, and two responses containing reasoning only.
+The latter have 11,240 and 13,382 completion tokens and no callable commands.
+The agent resumes commands at 11:14:29 UTC. This clears the earlier single-step
+stall, but neither establishes a verifier pass nor isolates the EOS change as
+the sole cause. There is still no task verdict at that observation.
+
+The trajectory totals 30,196 completion tokens across those five responses.
+The client also logs a length-exhausted call that is absent from these totals.
+Do not equate that sum with all model work: retained `LiteLLM.call` extracts
+usage, then raises on `length` before `Chat.chat` can accumulate it. An offline
+transport fixture executes those exact retained method bodies and confirms
+that a 17-token length response contributes zero input/output/cache/cost, while
+the otherwise identical normal response contributes its usage. Core counters
+remain authoritative for total engine work; live totals also include the probe
+and the currently active response, so they cannot simply be subtracted from
+the trajectory as a finalized per-trial discrepancy. See the
+[secondary audit](validation/q2-secondary-audit-2026-10-09.json) and queued
+[collateral corrections](../BACKEND.md#collateral-fixes-queued--october-9-2026).
+
 ### Model-handling audit
 
 The current evidence does not attribute the failure to weight quantization.
@@ -174,6 +194,14 @@ Neither source inspection nor short text parity qualifies numerical restoration.
 The local `evidence/q2-matched-cache-plan/plan-v2.json` supersedes the preserved
 v1 plan and adds the fifth control. It is not admitted and starts no workload;
 the active first-task window must close before a separately coordinated test.
+
+The follow-up sampler audit passes four focused CPU contracts normally and
+under unsuppressed ASan/UBSan/LeakSanitizer: dense selection/filtering, history,
+owned storage and distributions. The AR adapter resets request history from
+the complete restored session tokens before its first sample; it starts a fresh
+sampler per request. Its plain greedy tie/finite-value handling follows the
+pinned reference. No additional sampler defect is established by these checks.
+They do not supply the missing original-Q2 cold-versus-restore logits.
 
 Current Q2 format qualification uses the same provider at 2K/4K/6K/8K and C2;
 it is not an independent Q2 numerical oracle. Historical optimized-branch KL,
