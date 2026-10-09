@@ -383,15 +383,22 @@ requests per 16-query × 16-key CTA. For complete aligned prompts, the query
 requests sum to 0.679 TiB at 16K, 44.010 TiB at 128K and 176.032 TiB at
 256K across 11 DSA layers. These are operand requests in the HIP source,
 **not** observed memory transactions or DRAM bytes; repeated addresses can
-be coalesced or served by cache, and the compiler's final load stream has
-not been attributed. A 32-key CTA that reused each query fragment for two
-key tiles could halve the query requests if it did not reload them, while
-increasing live keys, score accumulators and register pressure. The saved
-16K scorer is only 0.322 s, so no wider tile is promoted from this count.
+be coalesced or served by cache. A 32-key CTA that reused each query
+fragment for two key tiles could halve the query requests if it did not
+reload them, while increasing live keys and score accumulators. An offline
+extraction of the local gfx1151 fixture's current scorer shows **247 VGPR
+per lane, zero spills**, 48 static `global_load_b128` instructions and 16
+static F16 WMMA instructions. This is already substantial register pressure;
+blindly holding a second key tile live is a poor first candidate. The ISA
+counts confirm a compiled vector-load body but do not measure dynamic loads,
+cache misses, occupancy or model time. The saved 16K scorer is only 0.322 s,
+so no wider tile is promoted from these counts.
 First obtain canonical 128K scorer/refinement/selector times and candidate
-counts; then compare code-object resources before any component speed test.
+counts. If the scorer is material, try register-aware reuse that keeps live
+state bounded, compare code-object spill/resources, then measure the component.
 [Reproducible source geometry](../config/glm53-index-wmma-query-traffic.json),
-[audit script](../tools/glm53-index-wmma-query-traffic.py).
+[audit script](../tools/glm53-index-wmma-query-traffic.py),
+[compiled ISA receipt](../config/glm53-index-wmma-isa-local.json).
 
 The saved same-binary 16K prefill took 63.044243293 s. Its WMMA score stage
 took 0.322103732 s and the complete index family 2.698000470 s. Removing
