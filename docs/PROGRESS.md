@@ -11,6 +11,17 @@ through the existing completion bridge before making consumer loans available.
 Model ABI is 5. Source syntax passes locally; graph capture, original-weight
 CUDA execution, numerical parity and matched PP/TG remain unverified.
 
+## ModelOpt decode graph source — 2026-10-09
+
+The C17 ModelOpt decode owner now uses the shared CUDA graph context by
+default. It keys captures by row count, uniform recurrent-bank parity and the
+original context bucket. New keys eager-warm the full GPU forward, capture
+that numerical body on the thread-local/private-pool stream, then replay on
+the compute queue; prior keys replay without fresh CUDA layer launches.
+Staging, fault collection, sampling and commit remain outside capture. Decode
+ABI is 2, step ABI is 4 and model ABI is 6. Local C17 syntax only has passed;
+SDK build, graph/eager equality, warm-all-keys and GPU performance remain open.
+
 ## ModelOpt text kept point and interior Cut — 2026-10-09
 
 The ModelOpt prefill now accepts one text `keep_at` point and retains a

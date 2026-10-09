@@ -5,7 +5,10 @@
 
 An on-demand synthetic warm now follows TensorFold's zero-token prompt,
 one-token-early kept point, first sample and State reset before client loans.
-The graph capture path and GPU parity tests remain open.
+Graph capture qualification and GPU parity tests remain open.
+Decode graph capture is now connected in source by row/parity/context key,
+with eager warmup on a new key and replay on subsequent windows. Its CUDA
+build, eager/graph equality and performance remain unverified.
 
 The C17 ModelOpt model owner now exposes a separate serial prefill consumer.
 It resets the retained State on the shared CUDA queue, commits prompt chunks,

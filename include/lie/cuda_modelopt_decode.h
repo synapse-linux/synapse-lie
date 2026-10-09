@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_DECODE_ABI 1u
+#define LIE_CUDA_MODELOPT_DECODE_ABI 2u
 typedef struct lie_cuda_modelopt_decode lie_cuda_modelopt_decode;
 typedef enum {
     LIE_MODELOPT_DECODE_IDLE,LIE_MODELOPT_DECODE_FORWARD,
@@ -20,6 +20,7 @@ typedef struct {
     /* Private sampler and HOST descriptors; excludes already-owned model,
      * State, Buffers, scratch, table pipeline and shared CUDA memory. */
     uint64_t device_budget_bytes,pinned_budget_bytes,metadata_budget_bytes;
+    uint32_t disable_graphs; /* 0 follows the original graph-enabled recipe */
 } lie_cuda_modelopt_decode_options;
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,remaining,stop_eos;
@@ -33,6 +34,8 @@ typedef struct {
     lie_cuda_modelopt_decode_phase phase;
     uint32_t rows,kept,emitted,borrowed,failed;
     uint64_t rounds;
+    uint32_t graphs;
+    uint64_t captures,graph_warmups,graph_replays;
 } lie_cuda_modelopt_decode_state;
 /* One serial text State, one ordered CUDA queue and the original single-stream
  * sample_rows profile. The resource ticket is held only for an active window,

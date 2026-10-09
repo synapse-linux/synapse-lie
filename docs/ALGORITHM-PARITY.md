@@ -12,6 +12,20 @@ no new thread or stream. This is source-only; the CUDA graph capture/warm
 sequence and automatic startup selection are still open, so it is not yet a
 performance qualification.
 
+## ModelOpt decode CUDA graphs — source conversion, 2026-10-09
+
+The decode-only ModelOpt path now selects the pinned `Graphs.forward` key
+`(rows, uniform GDN bank parity, min(capacity,max(8192,pow2(end))))`.
+Staging stays on the shared compute queue. A new key runs the complete forward
+eagerly, synchronizes through the existing graph context, captures only the
+same numerical compute with the original thread-local/private-pool lifecycle,
+then replays it. Existing keys replay directly. Sampling, accepted-prefix
+commit and fault collection stay outside the graph. Graphs are enabled unless
+the decode option explicitly disables them; graph metadata is charged before
+the sampler is constructed. The source has no CUDA SDK compile, original-weight
+execution or graph/eager numerical equality evidence yet. First-use capture
+still has the original blocking barrier; proactive graph warm is open.
+
 ## ModelOpt text kept point — source conversion, 2026-10-09
 
 The new ModelOpt kept-point path follows pinned

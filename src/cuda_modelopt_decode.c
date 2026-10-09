@@ -18,6 +18,7 @@ struct lie_cuda_modelopt_decode {
     lie_cuda_modelopt_resource_view view;
     lie_cuda_modelopt_resource_ticket resource_ticket;
     lie_cuda_modelopt_flow *flow;
+    lie_cuda_modelopt_graph *graph;
     lie_cuda_sampling_streams *sampler;
     lie_cuda_sampling_streams_ticket sample_ticket;
     lie_cuda_modelopt_serial_bind bind;
@@ -67,7 +68,8 @@ lie_status lie_cuda_modelopt_decode_create(lie_cuda_modelopt_resources *resource
     lie_cuda_modelopt_decode **out,lie_error *e) {
     if(!resources || !memory || !completion || !o || !out || *out ||
        o->abi_version!=LIE_CUDA_MODELOPT_DECODE_ABI || o->struct_bytes!=sizeof(*o) ||
-       !o->device_budget_bytes || !o->pinned_budget_bytes || !o->metadata_budget_bytes)
+       !o->device_budget_bytes || !o->pinned_budget_bytes ||
+       !o->metadata_budget_bytes || o->disable_graphs>1)
         return fail(e,LIE_INVALID,"Invalid ModelOpt decode dependencies or budget");
     int device;
     if(cudaGetDevice(&device)!=cudaSuccess)
@@ -108,13 +110,27 @@ lie_status lie_cuda_modelopt_decode_create(lie_cuda_modelopt_resources *resource
     r->picks=calloc((size_t)rows,sizeof(*r->picks));
     if(!r->layers || !r->ids || !r->positions || !r->tokens || !r->picks)
         return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt decode metadata");
+    uint64_t graph_metadata=0;
+    if(!o->disable_graphs) {
+        lie_cuda_modelopt_graph_options graph={
+            .max_rows=(uint32_t)rows,
+            .capacity=r->view.layout->options.capacity,
+            .layers=cfg->layers,
+            .metadata_budget_bytes=o->metadata_budget_bytes-own};
+        s=lie_cuda_modelopt_graph_create(memory,&graph,&r->graph,e);
+        if(s!=LIE_OK)return s;
+        lie_cuda_modelopt_graph_state state;
+        s=lie_cuda_modelopt_graph_snapshot(r->graph,&state,e);
+        if(s!=LIE_OK)return s;
+        graph_metadata=state.metadata_bytes;
+    }
     lie_cuda_sampling_streams_options sample={
         .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,.struct_bytes=sizeof(sample),
         .slots=1,.max_stream_rows=(uint32_t)rows,.max_rows=(uint32_t)rows,
         .vocabulary=cfg->vocab,.sampling=&r->sampling,
         .device_budget_bytes=o->device_budget_bytes,
         .pinned_budget_bytes=o->pinned_budget_bytes,
-        .metadata_budget_bytes=o->metadata_budget_bytes-own};
+        .metadata_budget_bytes=o->metadata_budget_bytes-own-graph_metadata};
     s=lie_cuda_sampling_streams_create(memory,completion,&sample,&r->sampler,e);
     if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_flow_create(tables,completion,&r->flow,e);
@@ -150,9 +166,15 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
     lie_cuda_modelopt_window window={.rows=w->rows,.logits=1,.tokens=r->tokens,
         .tables=r->tables,
         .layers=r->layers,.layer_capacity=cfg->layers};
+    if(r->graph) {
+        s=lie_cuda_modelopt_graph_bucket(r->view.layout->options.capacity,
+            r->start_position+w->rows,&window.context,e);
+        if(s!=LIE_OK)return poison(r,s);
+    }
     s=lie_cuda_modelopt_resources_step(r->resources,r->resource_ticket,
         &window,&r->bind,&r->step,e);
     if(s!=LIE_OK)return poison(r,s);
+    r->step.graph=r->graph;
     s=lie_cuda_modelopt_flow_start(r->flow,&r->step,r->ids,
         (size_t)r->ids_capacity,accepted,e);
     if(s!=LIE_OK)return poison(r,s);
@@ -252,8 +274,17 @@ lie_status lie_cuda_modelopt_decode_snapshot(lie_cuda_modelopt_decode *r,
     lie_cuda_modelopt_decode_state *out,lie_error *e) {
     lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
     if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt decode snapshot destination");
-    *out=(lie_cuda_modelopt_decode_state){r->phase,r->rows,r->kept,
-        r->emitted,r->borrowed,r->failed,r->rounds};return LIE_OK;
+    lie_cuda_modelopt_graph_state graph={0};
+    if(r->graph) {
+        s=lie_cuda_modelopt_graph_snapshot(r->graph,&graph,e);
+        if(s!=LIE_OK)return s;
+    }
+    *out=(lie_cuda_modelopt_decode_state){.phase=r->phase,.rows=r->rows,
+        .kept=r->kept,.emitted=r->emitted,.borrowed=r->borrowed,
+        .failed=r->failed,.rounds=r->rounds,.graphs=r->graph!=NULL,
+        .captures=graph.captures,.graph_warmups=graph.eager_warmups,
+        .graph_replays=graph.replays};
+    return LIE_OK;
 }
 lie_status lie_cuda_modelopt_decode_close(lie_cuda_modelopt_decode **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt decode close destination");
@@ -277,6 +308,7 @@ lie_status lie_cuda_modelopt_decode_close(lie_cuda_modelopt_decode **out,lie_err
     }
     s=lie_cuda_sampling_streams_close(&r->sampler,e);if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_flow_close(&r->flow,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_modelopt_graph_close(&r->graph,e);if(s!=LIE_OK)return s;
     if(r->resource_held) {
         s=lie_cuda_modelopt_resources_retire(r->resources,r->resource_ticket,e);
         if(s!=LIE_OK)return s;

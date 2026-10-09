@@ -64,6 +64,8 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
        !a->layers || !a->faults || !out || !ready ||
        cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT ||
        cfg->ple_count>1 || a->ple_count!=cfg->ple_count ||
+       (a->graph && (a->resources->buffers->layout->options.prefill ||
+                     a->commit.keep || a->kept)) ||
        (cfg->ple_count && (!a->tables || !a->ple)) ||
        a->commit.buffers!=a->resources->buffers ||
        a->commit.layout!=a->resources->state_layout ||
@@ -119,7 +121,9 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
     }
     s=lie_cuda_modelopt_stage_finish(a->resources->buffers,e);
     if(s!=LIE_OK)return s;
-    s=lie_cuda_modelopt_compute_enqueue(&compute,e);
+    s=a->graph?lie_cuda_modelopt_graph_forward(a->graph,a->catalogue,
+        a->weights,a->resources,&compute,e):
+        lie_cuda_modelopt_compute_enqueue(&compute,e);
     if(s!=LIE_OK)return s;
     if(a->kept && a->kept->row<a->resources->rows) {
         s=lie_cuda_modelopt_kept_interior_enqueue(&a->commit,&compute,a->kept,e);
