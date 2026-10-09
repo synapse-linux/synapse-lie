@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_scratch_*` supplies ModelOpt-only numerical arrays beside
+the existing Qwen State/Buffers owner. Its C17 plan derives maximum BF16 HC,
+face, PLE and plain shared-FP4 scratch from cold-loaded resident weights and
+one window geometry. A borrowed view contains two disjoint face banks and
+status/row-selection arrays; the caller keeps it alive through actual GPU
+completion. Partial create/close uses the shared resident-store contract.
+[Scope](ALGORITHM-PARITY.md#modelopt-numerical-scratch-owner--2026-10-09).
+
 `lie_cuda_modelopt_compute_*` is the C17 one-segment TP1 text numerical
 chain. It borrows cold-loaded ModelOpt weights and caller-staged GPU IDs,
 PLE rows and per-layer State/buffer descriptors. A NULL caller `previous`

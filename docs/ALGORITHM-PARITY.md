@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt numerical scratch owner — 2026-10-09
+
+The existing Qwen `Buffers` and `State` constructors do not reject ModelOpt
+metadata, but their BF16 `dn` tensor cannot hold the original ModelOpt BF16
+HC's F32 down result. A new C17 ModelOpt supplement plans and owns that
+result, separate down/up split-K partials, two disjoint shared-face banks,
+device I64 prompt ends, selected BF16/F32 rows and embedding/gather status.
+The two face banks satisfy the existing whole-MoE overlap checks for shared
+gate/up and down; earlier PLE key/value projections use separate bank partials.
+The original ModelOpt NVFP4 shared width follows `moe_width`, as in pinned
+`weights.py::moe_nvfp4`, not the MLX `shared_width` field. Mixed MXFP8 faces
+reserve the lane fallback when the first-prompt exponent predicate is unknown.
+
+The C17 size plan admits all requests before GPU allocation and returns
+explicit bytes. The GPU owner uses the shared CUDA resident store for checked
+cleanup. This is not yet a whole State/buffer binding or CUDA-qualified memory
+fit; physical CUDA pool/context overhead is additional.
+
 ## ModelOpt text compute source — 2026-10-09
 
 `lie_cuda_modelopt_compute_enqueue` submits the pinned TP1 text order for

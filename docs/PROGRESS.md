@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt numerical scratch owner — 2026-10-09
+
+A C17 planner and checked CUDA owner now account for the extra BF16 HC F32
+down output, split-K and separate MoE face/PLE partial banks, prompt end-row
+selection and device fault words. It complements the existing Qwen
+State/Buffers; the actual ModelOpt binder is still open. Local strict source
+syntax passes, without a target CUDA build or model run.
+
 ## ModelOpt text compute source — 2026-10-09
 
 The source now has one C17 call from staged token IDs through BF16 embedding,

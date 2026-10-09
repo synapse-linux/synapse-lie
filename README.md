@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+ModelOpt now has a separate C17 plan/owner for the GPU temporaries missing
+from the shared Qwen State/Buffers layout: BF16 HC F32 down results and
+partials, two disjoint MoE face banks, and prompt end-row/status buffers.
+The owner uses the shared CUDA memory queue and retains partial allocations
+for checked close. It is not yet bound to a serving State.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-numerical-scratch-owner--2026-10-09).
+
 The ModelOpt text backbone now has one C17 source-level `compute` entry from
 staged GPU token IDs through embedding, every TP1 decoder layer and the final
 mixer/head. It consumes the existing cold-loaded resident weights and caller
