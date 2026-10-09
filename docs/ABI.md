@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The additive `lie_cuda_modelopt_embedding_*` ABI borrows a device I32 token
+array, one BF16 `[vocab,dims]` table and BF16 `[rows,copies,dims]` output.
+The creator zeroes the device U32 status before enqueue, retains all loans
+through stream completion and checks status before publication. It follows
+the pinned single-table embedding selected by ModelOpt's outer forward, which
+is not yet wired. [Scope](ALGORITHM-PARITY.md#modelopt-bf16-embedding-source--2026-10-09).
+
 The additive `lie_cuda_modelopt_face_*` ABI accepts ordered prepared ModelOpt
 face runs, BF16 input and BF16 output, one reusable run temporary for mixed
 faces and a reusable F32 split-K partial loan. Plain runs select the BF16

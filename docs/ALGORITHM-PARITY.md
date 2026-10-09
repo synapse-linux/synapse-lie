@@ -78,6 +78,19 @@ path (`prefill8`) remains separate. ModelOpt outer dispatch still does not
 call this target. Local strict C17 syntax passes; CUDA build, numerical
 equality and performance are unverified.
 
+## ModelOpt BF16 embedding source — 2026-10-09
+
+The original `forward._embed` selects `exl3_mm.py::_embed` when the ModelOpt
+embedding is one BF16 table. A CUDA translation now reads one device I32 token
+ID per row, copies its BF16 table row and repeats it for each HC stream in
+the same `[row,stream,dimension]` order. The C17 loan contract checks the
+table/output extents. Invalid IDs set a device fault flag rather than
+reading outside the table; the owner must zero and inspect that flag before
+publishing output. The original valid-ID arithmetic is only a BF16 bit copy.
+
+This primitive is not yet called by the outer ModelOpt forward. Local C17
+syntax passes; CUDA build and model execution remain pending.
+
 **Current source status:** the engine is not wholly 1:1. The
 [remaining implementation gaps](#current-remaining-implementation-gaps--2026-10-08)
 below distinguish actual missing/different paths from deferred validation and

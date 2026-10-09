@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt BF16 embedding copy has a CUDA source path with a checked C17
+GPU-loan contract. It has not been connected to the outer model forward or
+CUDA-qualified. [Scope](docs/ALGORITHM-PARITY.md#modelopt-bf16-embedding-source--2026-10-09).
+
 Prepared ModelOpt shared faces now have a C17/CUDA forward source path for
 BF16, MXFP8 and mixed block-FP8/BF16 runs, including ordered `Concat`
 column placement. This is not yet wired into the outer model forward or

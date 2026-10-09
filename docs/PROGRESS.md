@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt BF16 embedding source — 2026-10-09
+
+The original one-table BF16 embedding path now has a C17/CUDA primitive that
+copies a selected GPU row into each HC stream. It keeps a checked device
+fault flag for invalid token IDs. Source syntax passes; the outer ModelOpt
+forward has not selected it, and CUDA/model/performance checks remain open.
+[Parity scope](ALGORITHM-PARITY.md#modelopt-bf16-embedding-source--2026-10-09).
+
 ## ModelOpt mixed shared-face forward — 2026-10-09
 
 The C17 core now consumes prepared plain BF16, MXFP8 and block-FP8 face
