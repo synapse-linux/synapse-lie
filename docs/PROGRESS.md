@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected attention gate vector transport — 2026-10-09
+
+The gate now loads four input and projected BF16 channels as two-word vectors
+and publishes the four already rounded BF16 results the same way. The retained
+original `_attn_gate` PTX has those load/store shapes, and its Python function
+AST equals the current pinned function. The public four-byte span contract
+retains alignment fallbacks. The gate's numerical operations, local sum and
+fault guards are unchanged; compilation, model values and speed are deferred.
+[Source receipt](benchmarks/2026-10-09/attn-gate-vector-source-r1.json).
+
 ## Affine4 PLE embedding vector publication — 2026-10-09
 
 The affine4 embedding now keeps the eight rounded BF16 outputs of each lane

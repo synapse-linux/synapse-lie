@@ -1,0 +1,16 @@
+{
+  "scope": "selected affine4/group32 MLX text AR attention gate four-channel input/output transport",
+  "result": "source correction; no current CUDA build or model run",
+  "historical_function_ast_equals_current_pin": true,
+  "original_ptx_sequence": "two ld.global.v2.b32 four-BF16 inputs, one st.global.v2.b32 four-BF16 output, then one FP32 group-sum store",
+  "native_after": "load4 input/projected gate, unchanged scalar arithmetic and four-value reduction, store4 already rounded BF16 output",
+  "alignment": "Public attention gate spans admit four-byte alignment; load4/store4 take the two-word path at eight-byte aligned addresses and retain the four-byte-aligned fallback",
+  "sha256": {
+    "historical_original_gate_ptx": "04fa69cddb5eeb1492434f05f61e6e924fc1a3181a44b99c04dcb126fb7402a7",
+    "native_attention_before": "a5914c233e44ec6df0bb0a1421a444e0888ab500599b410b03b9e67ae788f1f9",
+    "native_attention_after": "4bfdd8a216a2711ee57f7b424020564e392201bc24ca3d5ae9ed33c584eacf42",
+    "native_gate_contract": "c793293027ebc906acb466e1d8b8c81efeea29c32e7c24b192125a1f32a9a7e2"
+  },
+  "local_evidence": "evidence/mlx-attn-gate-source-r1/original/_attn_gate.ptx",
+  "limitation": "Original historical gate has an AST-identical function body at the current pin; native emitted PTX/SASS, numerical values, injected faults and throughput are not yet accepted."
+}

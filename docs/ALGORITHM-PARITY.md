@@ -238,6 +238,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   Python function AST equals the current pinned function AST. This is a source
   correction; current native code generation, values and timing remain open.
   [Source receipt](benchmarks/2026-10-09/attn-gate-first-lane-source-r1.json).
+- [x] The selected attention gate now loads each four-channel BF16 input and
+  projected gate as two words and stores its already rounded four-channel
+  output as two words, following the retained original PTX. Public four-byte
+  aligned spans use the existing scalar/word fallbacks; aligned selected model
+  buffers take the vector path. Arithmetic, local reduction and fault guards
+  are unchanged. Native compilation, numerical values and timing remain open.
+  [Source receipt](benchmarks/2026-10-09/attn-gate-vector-source-r1.json).
 - [x] Selected `draft=False`/`--mode ar` graph dispatch corresponds at source:
   both original and LIE create a lazy State-only twin without a graph cache;
   its prefill and decode are eager even if primary startup graphs are enabled.

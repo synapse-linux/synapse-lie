@@ -11,6 +11,7 @@
 // exact scope and deferred SDK/numerical/resource acceptance.
 #include "lie/cuda_attention.h"
 #include "attn_multi_tables.cuh"
+#include "bf16_vector.cuh"
 #include "kv_math.cuh"
 #include "triton_f32.cuh"
 #include <cuda_bf16.h>
@@ -963,11 +964,15 @@ template<bool SERIAL_ATTENTION> __global__ void gate(lie_cuda_attn_gate_args a,c
         if (!t) atomicOr((unsigned*)a.status.data,attention_fault|(unsigned)LIE_ATTN_GATE_UPSTREAM);
         return;
     }
+    size_t output_at=((size_t)r*24+h)*256+t*4;
+    size_t gate_at=(size_t)r*13952+h*512+256+t*4;
+    uint2 input_words=lie_bf16_vector::load4((const bf16*)a.input.data+output_at);
+    uint2 gate_words=lie_bf16_vector::load4((const bf16*)a.projected.data+gate_at);
     bf16 out[4];float sum=0;bool bad=false;
 #pragma unroll
     for (unsigned i=0;i<4;++i) {
-        float x=__bfloat162float(((const bf16*)a.input.data)[((size_t)r*24+h)*256+t*4+i]);
-        float g=__bfloat162float(((const bf16*)a.projected.data)[(size_t)r*13952+h*512+256+t*4+i]);bad|=!isfinite(x) || !isfinite(g);
+        float x=lie_bf16_vector::component(input_words,i);
+        float g=lie_bf16_vector::component(gate_words,i);bad|=!isfinite(x) || !isfinite(g);
         out[i]=__float2bfloat16_rn(divide(x,__fadd_rn(1.0f,exponential(-g))));float f=__bfloat162float(out[i]);bad|=!isfinite(f);
         // Original _attn_gate starts the four-value reduction at out[0],
         // then adds out[1..3]; an initial +0 changes signed-zero results.
@@ -976,8 +981,7 @@ template<bool SERIAL_ATTENTION> __global__ void gate(lie_cuda_attn_gate_args a,c
     for (unsigned bit=4;bit;bit/=2) sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,bit,8));
     bad|=!isfinite(sum);
     if (__syncthreads_or(bad)) { if (!t) atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTN_GATE_NUMERIC);return; }
-#pragma unroll
-    for (unsigned i=0;i<4;++i) ((bf16*)a.out.data)[((size_t)r*24+h)*256+t*4+i]=out[i];
+    lie_bf16_vector::store4((bf16*)a.out.data+output_at,lie_bf16_vector::pack4(out));
     if (!(t%8)) ((float*)a.sums.data)[(size_t)r*192+h*8+t/8]=sum;
 }
 lie_status result(cudaError_t c,lie_error *e) { if (c==cudaSuccess) return LIE_OK;if (e) std::snprintf(e->message,sizeof(e->message),"CUDA attention: %s; drain stream",cudaGetErrorString(c));return LIE_BACKEND_FAILED; }
