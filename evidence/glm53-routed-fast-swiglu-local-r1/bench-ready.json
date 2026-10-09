@@ -1,0 +1,50 @@
+{
+  "schema": "synapse-lie.glm53-routed-fast-swiglu-bench-ready.v1",
+  "host": "local CPU and offline gfx1151 HIP compiler",
+  "source_branch": "feature/glm53-flash-antirez",
+  "source_checkpoint_before_bench_build": "88a4af26",
+  "model_executed": false,
+  "gpu_executed": false,
+  "remote_gpu_build": false,
+  "configure_exit_codes": {"control": 0, "candidate": 0},
+  "bench_build_exit_codes": {"control": 0, "candidate": 0},
+  "no_model_help_exit_codes": {"control": 0, "candidate": 0},
+  "no_model_build_info_exit_codes": {"control": 0, "candidate": 0},
+  "no_model_candidate_core_help_exit_code": 0,
+  "cmake_option_difference_excluding_generated_build_paths": {
+    "LIE_GLM53_ROUTED_FAST_SWIGLU": ["OFF", "ON"]
+  },
+  "same_source_and_other_cmake_options": true,
+  "saved_physical_ids": {
+    "path": "run/glm53-latent-prefill-perf-157-r2/payload/inputs/16384-physical-ids.json",
+    "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd"
+  },
+  "control": {
+    "path": "run/glm53-routed-fast-swiglu-r1/bench-ready/control",
+    "sha256": "fea93aefdf40f8f50f4b9d323f29041d4b02f7e701e3a37eca45f2d6af52c7a4",
+    "routed_object_sha256": "cb3895281a40b892d967e540a5271149051b16ee6cb2e53178659e33b9539f8d"
+  },
+  "candidate": {
+    "path": "run/glm53-routed-fast-swiglu-r1/bench-ready/candidate",
+    "sha256": "35ec0d31b9b6788b61a2ce3f7e319e7edac6029834de84729356925f36ff23e1",
+    "routed_object_sha256": "b59b0c21d82c37c6a0b0a9bcf11f7b1d960abea466f4dca89276fcdd91ded543"
+  },
+  "numeric_gate": {
+    "path": "run/glm53-routed-fast-swiglu-r1/numeric-ready/test_glm53_numeric_gpu",
+    "sha256": "c6077330b91984984c6cc0d442e2a184600ce516bb8e0036ee3c7a99025c4935",
+    "args": ["--compact-experts-fast-exp"],
+    "gpu_result_available": false
+  },
+  "logs": [
+    "base-bench-configure.log",
+    "candidate-bench-configure.log",
+    "base-bench-build.log",
+    "candidate-bench-build.log",
+    "base-bench-help.log",
+    "candidate-bench-help.log",
+    "base-bench-build-info.log",
+    "candidate-bench-build-info.log",
+    "candidate-core-help.log"
+  ],
+  "qualification": "Only build readiness. No numerical acceptance or throughput claim."
+}

@@ -2,6 +2,12 @@
 
 ## GLM paired expert fast-SwiGLU candidate prepared locally — 2026-10-09 UTC
 
+Matched existing `synapse-lie-bench` control/candidate binaries are now
+frozen for the same source/options except fast SwiGLU OFF/ON. Local builds
+and no-model CLI checks pass; code-object hashes match the static screen.
+No original-weight run or GPU numerical acceptance is inferred.
+[Exact binary hashes](GLM53-ROUTED-FAST-SWIGLU.md).
+
 Source review found an accuracy-oriented `expf` in the hot paired-IQ2 SwiGLU
 epilogue, while Kyojin uses device `__expf` in analogous sigmoid paths. A
 default-OFF PREFILL option changes only that exponential. Matched gfx1151

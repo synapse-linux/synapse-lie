@@ -53,6 +53,10 @@
     "numerical_fixture_sha256": "c6077330b91984984c6cc0d442e2a184600ce516bb8e0036ee3c7a99025c4935",
     "numerical_fixture_args": ["--compact-experts-fast-exp"],
     "unchanged_exact_fixture_args": ["--compact-experts-only"],
+    "saved_control_bench": "run/glm53-routed-fast-swiglu-r1/bench-ready/control",
+    "saved_control_sha256": "fea93aefdf40f8f50f4b9d323f29041d4b02f7e701e3a37eca45f2d6af52c7a4",
+    "saved_candidate_bench": "run/glm53-routed-fast-swiglu-r1/bench-ready/candidate",
+    "saved_candidate_sha256": "35ec0d31b9b6788b61a2ce3f7e319e7edac6029834de84729356925f36ff23e1",
     "static_evidence": "evidence/glm53-routed-fast-swiglu-local-r1/static.json",
     "gate": "Check full fused-versus-original middle arrays at the existing tolerance and the independent FP64 dots first. The fast-exp path is not expected to be bit-exact. Only a passing component justifies building a model bench and comparing paired IQ2 kernel time plus complete PP/TG on the unchanged physical 16384 IDs after fresh GPU admission. Full-model quality remains open."
   },

@@ -38,6 +38,19 @@ SHA256 `c6077330b91984984c6cc0d442e2a184600ce516bb8e0036ee3c7a99025c4935`.
 Focused host compact/batch layout CTest passes 2/2. **No GPU numerical or
 model run has occurred for this candidate.**
 
+The matched `synapse-lie-bench` control and candidate now build from this
+same source snapshot and CMake configuration, differing only in
+`LIE_GLM53_ROUTED_FAST_SWIGLU=OFF/ON` (aside from generated build paths).
+Their saved executables are `run/glm53-routed-fast-swiglu-r1/bench-ready/control`
+(SHA256 `fea93aefdf40f8f50f4b9d323f29041d4b02f7e701e3a37eca45f2d6af52c7a4`)
+and `run/glm53-routed-fast-swiglu-r1/bench-ready/candidate`
+(SHA256 `35ec0d31b9b6788b61a2ce3f7e319e7edac6029834de84729356925f36ff23e1`).
+Both local configure/build and no-model `--help`/`--build-info` exit 0;
+the routed object hashes match the static screen above. These executables
+have **not** run original weights. The saved physical 16K IDs retain SHA256
+`86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd`.
+[Bench build record](../evidence/glm53-routed-fast-swiglu-local-r1/bench-ready.json).
+
 Run the saved diagnostic first in a fresh admitted functional GPU window.
 Only if its full-array and FP64 limits pass should the unchanged physical
 16,384 IDs and saved control be used for a same-host paired-expert component
