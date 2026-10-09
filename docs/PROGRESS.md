@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-IQ2 superblock reuse screened offline — 2026-10-09 UTC
+
+The Kyojin transfer audit now separates format-specific weight decoding from
+format-independent scheduling and staging. A default-OFF GLM candidate
+adapts the previously measured Qwen IQ2 superblock-scale reuse to the
+original antirez bytes. Baseline/candidate gfx1151 compiles exit0/0; the
+actual BN64 paired kernel has102→103 VGPR, zero private bytes, unchanged
+17,536-byte LDS and1,866 static instructions in both arms. Q2 down assembly
+is identical. Host option configure/build and focused layout tests pass2/2;
+the CMake gfx1151 routed target builds offline with the option enabled.
+No GLM GPU numerical or performance run occurred; the exact Core-19 `.157`
+window has GLM non-use through strong closure. A matched numerical/component
+screen gates any whole-model test. [Scope and evidence](GLM53-IQ2-SCALE-REUSE.md),
+[source-led transfer map](GLM53-KYOJIN-AUDIT.md).
+
 ## GLM original-I8 Kyojin shape screen prepared — 2026-10-09 UTC
 
 An offline 256-row wide-Q8 tile was rejected before GPU use because the
@@ -7,7 +22,10 @@ gfx1151 code object spills36 VGPR per lane. A second default-OFF candidate
 keeps original Q8/I8 arithmetic and stages four K blocks instead of two only
 for K16384/M4096 prefill. It compiles with203 VGPR and no spills, but doubles
 LDS to36,864 bytes. No numerical or performance benefit is claimed while
-core owns the next .157 window. [Screen and next matched test](GLM53-Q8-WIDE-I8-BK4.md).
+core owns the next .157 window. A catalog/trace audit then shows only96
+wide-shape calls in16K; even the mixed grid bucket is just2.548/62.902s, so
+the larger routed-expert/PV stages take priority over a full BK4 model run.
+[Screen and bound](GLM53-Q8-WIDE-I8-BK4.md).
 
 ## GLM wide-Q8 shape-policy trial stopped at numerical gate — 2026-10-09 UTC
 

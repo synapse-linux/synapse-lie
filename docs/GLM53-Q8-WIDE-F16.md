@@ -5,8 +5,11 @@ Kyojin selects a GEMM strategy for each matrix shape rather than treating all
 projections alike. Its pinned [`hgemm.cu`](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hgemm.cu)
 is the algorithmic reference; no EXL3 decoder or weight artifact was copied.
 The latest LIE original-model 16K trace assigns 7.373959 s of 62.902 s GPU
-kernel time to 2,368 Q8 dense calls, so this is a bounded hypothesis rather
-than a promise to recover the entire dense sum.
+kernel time to all 2,368 Q8 dense calls. Only 12 original tensors have this
+wide shape, yielding 96 expected calls across eight chunks. Their mixed
+profiler grid bucket totals 2.548 s including other K widths, so the actual
+recoverable time is below that already modest 4.05% ceiling.
+[Shape bound](GLM53-Q8-WIDE-I8-BK4.md).
 
 `LIE_GLM53_Q8_WIDE_F16=ON` changes only the C17 dense planner's
 K16384/M4096 geometry for batches of at least 96 tokens, the original Q8

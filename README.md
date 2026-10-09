@@ -41,9 +41,17 @@ flags, and a fixture cleanup bug was corrected afterward; the original-model
 benchmark did not start. There is no performance or quality claim yet.
 [Trial and retained evidence](docs/GLM53-Q8-WIDE-F16.md).
 
+A format-preserving IQ2 scale-reuse candidate is now default OFF: it caches
+the original superblock's scale across four prefill stages. Matched gfx1151
+compilation has no spills and leaves Q2 down assembly unchanged; numerical
+GPU and model performance checks remain pending.
+[Static screen and exact scope](docs/GLM53-IQ2-SCALE-REUSE.md).
+
 A second shape-policy candidate retains the original Q8/I8 calculation and
 stages four K blocks for the wide prefill projection. Its gfx1151 code object
-has no spills; numerical and same-host performance tests remain pending.
+has no spills; catalog and trace analysis put an upper bound of 4.05% on the
+mixed kernel bucket containing this shape, so larger expert and sparse-PV
+stages take priority. Numerical and same-host performance tests remain pending.
 [Static screen and exact scope](docs/GLM53-Q8-WIDE-I8-BK4.md).
 
 GLM's compact original-format IQ2/Q2 expert task lists now use a tighter C17

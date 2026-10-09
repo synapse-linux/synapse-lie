@@ -5,8 +5,13 @@ Kyojin's pinned ROCm [`hgemm.cu`](https://github.com/Yamz-Labs/kyojin/blob/9b43d
 screens GEMM solutions by shape and excludes decode-sized matrices from its
 prefill tuning. LIE can apply that policy to its original GGUF Q8_0 kernel
 without adopting EXL3 weights or Kyojin's F16 GEMM. The saved 16K LIE trace
-attributes 7.374 s of GPU kernel time to Q8 dense projections, which bounds
-the possible whole-prefill contribution of this experiment.
+attributes 7.374 s to all Q8 dense projections, but this exact K16384/M4096
+shape appears in only 12 model tensors, hence 96 expected calls over eight
+chunks. The profiler's 384-call grid bucket containing those calls sums
+2.548 s of 62.902 s prefill kernel time and also contains other K widths.
+Thus even eliminating the entire mixed bucket would save at most 4.05% of
+kernel time; this candidate's actual ceiling is lower.
+[Catalog and trace calculation](../evidence/glm53-q8-wide-i8-bk4-local-r1/shape-bound.json).
 
 The first offline variant doubled output rows per CTA from128 to256 for only
 the K16384/M4096/T>=96 projection. Although the gfx1151 binary compiled,
@@ -33,9 +38,10 @@ exists yet. The frozen local benchmark is SHA256
 `9cdd74527ff961f2cef12dedf64b3d4b79d2deea2fa89063843dfc8faee77cd2`.
 [All static fields](../evidence/glm53-q8-wide-i8-bk4-local-r1/static.json).
 
-The next admitted GPU window should compare this candidate against the saved
-I8 benchmark on the same 16K physical IDs and original GLM model, and run the
-corrected K16384/M4096 numerical fixtures. The first GPU check must establish
-full-array agreement or quantify divergence before any quality claim. A
-complete benchmark must report PP, TG and Q8 dense kernel time together. The
-source is an isolated opt-in until those measurements pass.
+The next GPU priority is a larger stage, particularly the 18.069 s routed
+IQ2/Q2 expert sum or 8.056 s sparse PV sum. This BK4 candidate remains
+available for a bounded component screen; only a worthwhile component gain
+would justify a same-host 16K/TG128 original-model control/candidate pair.
+That pair must establish full-array numerical behavior, PP, TG and Q8 dense
+kernel attribution before a quality or performance claim. The source remains
+an isolated opt-in until then.

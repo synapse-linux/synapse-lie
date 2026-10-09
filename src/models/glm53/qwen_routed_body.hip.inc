@@ -204,6 +204,10 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   // (scale, bias) pair is derived from the raw header word only when the
   // stage is committed, so nothing waits on the loads before the compute.
   uint4 f_codes[kWaveRowTiles];
+#if LIE_GLM53_IQ2_SCALE_REUSE
+  // IQ2's F16 superblock scale is unchanged across four BK=2 stages.
+  float iq2_block_scale[kWaveRowTiles] = {};
+#endif
   // Paired gate/up tiles reuse the full quantized block over four stages.
   // Keep its remaining codes in registers alongside the cached header.
   uint4 code_cache[kWaveRowTiles][4];
@@ -260,9 +264,17 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
         const int sb32 = kb0 + f_c;
         const auto* block = f_ptr[u] + (sb32 / 8) * 66;
         uint2 group;
-        __half d;
         __builtin_memcpy(&group, block + 2 + (sb32 % 8) * 8, 8);
+#if LIE_GLM53_IQ2_SCALE_REUSE
+        if (kb0 % 8 == 0) {
+          __half d;
+          __builtin_memcpy(&d, block, 2);
+          iq2_block_scale[u] = __half2float(d);
+        }
+#else
+        __half d;
         __builtin_memcpy(&d, block, 2);
+#endif
         // One packed group: four grid indices, four parity-completed sign
         // masks and a four-bit scale. All codebook magnitudes are 8/25/43;
         // packed xor-plus-one negation therefore cannot carry across bytes.
@@ -283,7 +295,12 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
         f_codes_hi[u] = make_uint4(signed_codes[2].x, signed_codes[2].y,
                                    signed_codes[3].x, signed_codes[3].y);
         const float scale =
-            __half2float(d) * float(2 * (group.y >> 28) + 1) * 0.125F;
+#if LIE_GLM53_IQ2_SCALE_REUSE
+            iq2_block_scale[u]
+#else
+            __half2float(d)
+#endif
+            * float(2 * (group.y >> 28) + 1) * 0.125F;
         f_dm[u] = __builtin_bit_cast(std::uint16_t, __float2half_rn(scale));
       } else if constexpr (kQ2) {
         // Each Q2_K superblock stores 256 codes with independent affine
