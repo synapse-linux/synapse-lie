@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Peer-reported `.157` Q2 recovery diagnostic closure — 2026-10-09
+
+The operator reports `halo-recovery-q2-diagnostic-20261009-r1` collected and
+hash-verified at SHA-256
+`8f7a1e6c11d99880c7706948b1a7e5402b77932b7b73007658229fb33e58250f`.
+Raw HTTP JSON and counters were reportedly verified. The run exited 1 after
+two requests and had zero independent reviews. Reported strong-closure SHA-256
+is `468e4ddec726dc428ab0a6857fa3ac92cebf019dc8212f9cfe75a8898994b3b4`;
+release5FD SHA-256 is
+`5bc6b0a13c9f1a42cf16ec1873e2ae6471458fda7e4dca67ed8ff306bb313498`.
+The operator reports own PID/start identities and groups absent in two scans,
+no container created, empty KFD, ports 8000/19880 free, eight model stats
+unchanged and five original leases verified free and released. Root reports no
+own `.157` job, FD, lease, waiter, reservation or future grant. This is a peer
+report, not independent LIE qualification or a new `.157` admission. LIE did
+not use `.157`; a later window requires fresh coordination.
+
 ## Peer-reported `.157` Q2 EOS Core-19 remaining closure — 2026-10-09
 
 The operator reports `halo-eos-core19-q2-remaining-20261009-r1` collected and
