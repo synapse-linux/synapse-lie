@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Peer-reported `.157` Q2 EOS Core-19 closure — 2026-10-09
+
+The operator reports `halo-eos-core19-q2-first-20261009-r1` collected and
+hash-verified with SHA-256
+`e4afb81c2b19cff6829e1aa3469f7280ba2f5cbf0dbd85f3bf0c894cabfe3237`;
+independent review count is 0, run exit is 0, one of one receipts completed,
+reward1 is 1 and exceptions are 0. The reported strong-closure SHA-256 is
+`84a8795674f5360d713dae977c368e89107e4b5fdab88753ab951515da78487d`;
+release5FD SHA-256 is
+`4acb378d36860541c6671e8886eaeb907400b1d606bbf44ea6b956ad384107fe`.
+Two scans found own PID/start identities and groups absent, no own containers,
+empty KFD, ports 8000/19880 free, eight model stats unchanged and five
+original leases verified free/released. Root declares no own `.157` job, FD,
+lease, waiter, reservation or future grant. This is a peer report, not
+independent LIE qualification or a new `.157` admission; LIE performed no
+`.157` action.
+
 ## Dedicated `.158` current-source build closed — 2026-10-09
 
 The single device-hidden build of checkpoint `464292c4` verified 4,618

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Q2 EOS coordination report and MLX parity status — 2026-10-09
+
+The operator reported a strongly closed `.157` Q2 EOS Core-19 run: exit 0,
+one of one receipts and reward1 1, with no remaining own process, FD, lease,
+waiter or future grant. The report and its hashes are recorded in
+[COORDINATION.md](COORDINATION.md); LIE did not run on `.157` and has no new
+admission there. The dedicated `.158` patched MLX path remains at compiled
+source checkpoint `464292c4`. Selected source bodies and benchmark bindings
+are present, while whole-path source sign-off, current-build intermediate and
+output parity, and matched prefill/decode remain open. No new model run or
+performance result is implied by this coordination update.
+
 ## Patched MLX attention preparation generated math — 2026-10-09
 
 Read-only inspection tied the selected KV8/text/guarded native preparation
