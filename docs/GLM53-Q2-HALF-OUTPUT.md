@@ -45,6 +45,17 @@ eliminating both entire stages would affect only 12.83% of those kernel
 seconds; the actual F16 transfer preserves most computation and has a lower
 unknown gain. [Specialization audit](../evidence/glm53-q2-half-specialization-local-r1/static-audit.json).
 
+The frozen final-gate binaries retain that BN48 crossing: lossless imports
+use 96 VGPR and the all-imports F16 specialization uses 97. gfx1151 allocates
+these as 96 and 120 registers per wave. For this 256-thread/18,560-LDS-byte
+CTA, however, a 512- or 1,024-byte LDS allocation granule permits six CTAs
+per WGP; the register bounds are eight and six respectively. Thus the
+simple register/LDS model permits six CTAs in *both* arms. This is not a
+runtime occupancy measurement, and it does not settle the benefit of the
+smaller F16 output or its numerical impact. The existing all-imports versus
+lossless-imports gate remains the decisive comparison.
+[Frozen-binary resource receipt](../evidence/glm53-import-final-resource-screen-r1/receipt.json).
+
 After source import ends, use one coordinated integration window for the
 existing routed numerical fixture, F16-rounding witness, full-F32
 original-model logits/continuation, and matched fixed-16K PP/TG. Keep the

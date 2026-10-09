@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM composed expert resource audit — 2026-10-09 UTC
+
+The three frozen r3-gate comparator executables were inspected directly.
+Their active paired IQ2 BN64 body is 102 VGPR in saved control and 96 in
+both composed imports; on gfx1151 this crosses a 24-register allocation
+boundary and raises the register/LDS-only CTA ceiling from six to seven.
+The Q2 BN48 F16 specialization moves 96→97 VGPR, but its 18,560-byte LDS
+footprint already caps both variants at six CTAs under the same model.
+These are potential-residency calculations, not measured occupancy or PP/TG.
+No frozen binary, plan, model or GPU job changed.
+[Exact code-object receipt](../evidence/glm53-import-final-resource-screen-r1/receipt.json).
+
 ## GLM final gate host status — 2026-10-09 13:45 UTC
 
 Fresh read-only `.157` access finds root's Q2 remaining window admitted in

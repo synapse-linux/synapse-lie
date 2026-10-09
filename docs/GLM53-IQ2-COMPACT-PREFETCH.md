@@ -33,6 +33,18 @@ gain, and its [deferred expansion](Q2-IQ2-RAW-PREFETCH.md) gained 0.424% over
 that parent on a different model and point. Neither result predicts this
 GLM candidate's throughput.
 
+The frozen final-gate executables confirm this register change in the
+*composed* active paired BN64 kernel: saved index control uses 102 VGPR and
+lossless imports uses 96, both with 17,536 LDS bytes and zero private bytes.
+gfx1151 allocates wave32 VGPRs in 24-register blocks, so this crosses the
+120-to-96 allocation threshold. With a four-SIMD WGP and 256-thread CTA,
+register capacity alone rises from six to eight CTAs per WGP. A 512- or
+1,024-byte LDS allocation granule bounds this shape to seven CTAs, yielding
+a *resource-model ceiling* of six versus seven. Other residency limits and
+the actual dispatched-wave count are not measured; fewer code bytes and a
+higher ceiling do not establish an end-to-end gain.
+[Exact frozen-binary metadata and arithmetic](../evidence/glm53-import-final-resource-screen-r1/receipt.json).
+
 One initial CMake configuration failed before compilation because the
 required GPU-scopes option was omitted; its exit 1 and log are preserved.
 The corrected configure and isolated routed-target build exit 0/0. No GPU

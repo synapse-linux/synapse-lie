@@ -18,6 +18,10 @@ freezes the saved index-WMMA comparator, two existing composed builds and a
 fourth lossless PV-head64 arm on the original 16K IDs. The four benchmark
 binaries, one sparse-PV fixture and eight fixed commands pass offline checks with GPU
 masked; the grouped model/quality/performance window has not run.
+Direct inspection of those frozen executables shows the compact-IQ2 import
+crosses a gfx1151 VGPR allocation threshold (102→96); the Q2 F16 output
+crosses 96→97 but remains under the same register/LDS CTA ceiling in the
+static model. [Resource receipt](evidence/glm53-import-final-resource-screen-r1/receipt.json).
 
 The [GLM routed Q2 F16-output import](docs/GLM53-Q2-HALF-OUTPUT.md) is default
 OFF. It adapts the retained LIE/Qwen storage path to the original antirez
