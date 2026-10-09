@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt checkpoint identity boundary — 2026-10-09
+
+A read-only metadata lookup on dedicated `.158` found only the Vontra MLX
+Qwen Flash Next directory at the top level of its standard Hugging Face hub
+cache. The patched ModelOpt checkpoint may be elsewhere; neither its ID nor
+its tensor headers are bound yet. No model payload, GPU job or remote build
+was touched. The observed command exits, including two SSH setup failures,
+are retained under local `evidence/modelopt-checkpoint-cache-2026-10-09.json`.
+
+
 ## ModelOpt BF16 HC rounding order — 2026-10-09
 
 Source comparison found a numerical divergence in the BF16 hyper-connection
