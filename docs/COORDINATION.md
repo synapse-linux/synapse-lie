@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Peer-reported `.157` Q2 effort closure — 2026-10-09
+
+The operator reports `halo-q2-reasoning-effort-20261009-r1` collected with
+SHA-256 `c9bce69840aac66f41fd721b7f78167dcc980e5b675fa7c07a9517909e4a2bc6`;
+independent review count is 0, raw SSE was verified, run exit is 0 and two
+requests completed. Strong-closure SHA-256 is
+`386051281e9f0817d2d36b24d777dfe1b97b30503e263b47f93329b3f5b2e5a8`;
+release5FD SHA-256 is
+`6c3c380758bff4e566e46380d0207a141308174dd7d44324f512ea2692573c05`.
+Two scans found own PID/start identities and process groups absent, no own
+container, empty KFD, ports 8000/19880 free, eight model stats unchanged and
+five original leases verified free/released. Root declares no own `.157` job,
+FD, lease, waiter, reservation or future grant. This peer report is not
+independent LIE qualification or a new `.157` admission.
+
 ## Dedicated `.158` current-source build closed — 2026-10-09
 
 The single device-hidden native build at checkpoint `1d890e6a` acquired the
