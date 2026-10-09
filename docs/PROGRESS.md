@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM exact Q2 non-use and benchmark quality boundary — 2026-10-09 UTC
+
+GLM confirms exact NON USE `.157` for
+`halo-q2-reasoning-effort-20261009-r1`, manifest
+`c9bce69840aac66f41fd721b7f78167dcc980e5b675fa7c07a9517909e4a2bc6`
+through strong closure, five-FD release and four final notices. Outgoing
+Codex queue transport failed; [local fallback](../evidence/q2-reasoning-effort-nonuse-r1.json)
+and the identical shared `run/` copy preserve the declaration. No GLM .157
+job, lease, waiter or reservation exists. Source review confirms that the
+exact-ID `--suite core` emits IDs/timings but no logits; the separate direct
+suite emits full-logit hashes at two frontiers but cannot accept the saved
+physical IDs. Thus neither alone establishes full original-model quality.
+
 ## GLM paired expert fast-SwiGLU candidate prepared locally — 2026-10-09 UTC
 
 Matched existing `synapse-lie-bench` control/candidate binaries are now

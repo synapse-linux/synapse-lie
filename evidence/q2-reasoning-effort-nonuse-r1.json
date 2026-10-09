@@ -1,0 +1,23 @@
+{
+  "schema": "synapse-lie.glm53-exact-non-use.v1",
+  "declared_utc": "2026-10-09 09:41:42 UTC",
+  "host": "192.168.5.157",
+  "run_id": "halo-q2-reasoning-effort-20261009-r1",
+  "manifest_sha256": "c9bce69840aac66f41fd721b7f78167dcc980e5b675fa7c07a9517909e4a2bc6",
+  "non_use_through": [
+    "stage",
+    "run",
+    "collection_and_hash",
+    "independent_review",
+    "whole_group_strong_closure",
+    "custody_of_original_five_fd",
+    "release_of_original_five_fd",
+    "four_final_notices"
+  ],
+  "glm_current_157_job_fd_lease_waiter_or_reservation": false,
+  "glm_remote_activity_started_for_this_run": false,
+  "future_gpu_grant": false,
+  "codex_queue_delivery_claimed": false,
+  "codex_queue_error": "HTTP request failed for http://127.0.0.1:35765/mcp",
+  "note": "GLM performs only local CPU preparation. The prior Q2 diagnosis closure does not admit GLM to the next Q2 effort window."
+}

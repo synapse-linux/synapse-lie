@@ -36,8 +36,9 @@ was much slower and its quality envelope is not yet proved. Thus its next
 eligible GPU test is numerical/state qualification on the **same saved
 binary**, then a canonical matched `.157` rate. The new IQ2-scale candidate
 follows with a bounded component screen; sparse PV needs a stronger static
-transpose design first. No `.157` GLM test can start before the current
-Core-19 window strongly closes and a fresh coordinated window is admitted.
+transpose design first. No `.157` GLM test can start during the current Q2
+reasoning-effort window; its strong closure, original five-FD release and four
+final notices precede a fresh GLM admission.
 [Frozen local artifacts and ordered gates](../config/glm53-kyojin-next-window-preparation.json).
 
 A first task-mapping trial caps the resident expert worker grid at 384 and

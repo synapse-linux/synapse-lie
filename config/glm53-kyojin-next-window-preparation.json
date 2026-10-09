@@ -26,6 +26,13 @@
     "exact_fallback_declaration": "evidence/q2-reasoning-diagnosis-nonuse-r1.json",
     "codex_queue_delivery_claimed": false
   },
+  "latest_non_use_during": {
+    "label": "halo-q2-reasoning-effort-20261009-r1",
+    "manifest_sha256": "c9bce69840aac66f41fd721b7f78167dcc980e5b675fa7c07a9517909e4a2bc6",
+    "through": ["stage", "run", "collection_and_hash", "independent_review", "whole_group_strong_closure", "custody_of_original_five_fd", "release_of_original_five_fd", "four_final_notices"],
+    "exact_fallback_declaration": "evidence/q2-reasoning-effort-nonuse-r1.json",
+    "codex_queue_delivery_claimed": false
+  },
   "admission_required_after_non_use": true,
   "fixed_input": {
     "path": "run/glm53-latent-prefill-perf-157-r2/payload/inputs/16384-physical-ids.json",
@@ -58,7 +65,7 @@
     "saved_candidate_bench": "run/glm53-routed-fast-swiglu-r1/bench-ready/candidate",
     "saved_candidate_sha256": "35ec0d31b9b6788b61a2ce3f7e319e7edac6029834de84729356925f36ff23e1",
     "static_evidence": "evidence/glm53-routed-fast-swiglu-local-r1/static.json",
-    "gate": "Check full fused-versus-original middle arrays at the existing tolerance and the independent FP64 dots first. The fast-exp path is not expected to be bit-exact. Only a passing component justifies building a model bench and comparing paired IQ2 kernel time plus complete PP/TG on the unchanged physical 16384 IDs after fresh GPU admission. Full-model quality remains open."
+    "gate": "Check full fused-versus-original middle arrays at the existing tolerance and the independent FP64 dots first. The fast-exp path is not expected to be bit-exact. The saved matched control/candidate bench pair can then compare paired IQ2 kernel time, complete PP/TG and output IDs on the unchanged physical 16384 IDs after fresh GPU admission. The --suite core path does not emit logits; direct --suite fresh emits prefill/final full-logit hashes but cannot accept the same physical IDs. Full-model quality remains open if the IDs alone match."
   },
   "priority_3_sparse_pv_sum": {
     "source_option": "LIE_GLM53_PV_SUM_IN_PV=ON",

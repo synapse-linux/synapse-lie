@@ -55,7 +55,14 @@ Run the saved diagnostic first in a fresh admitted functional GPU window.
 Only if its full-array and FP64 limits pass should the unchanged physical
 16,384 IDs and saved control be used for a same-host paired-expert component
 and complete PP/TG comparison. A separate original-model quality check is
-required before enabling the option by default. GLM maintains exact NON USE
-on `.157` for the new Q2 reasoning-diagnosis window through release of the
-five original FDs and four final notices. The [fallback declaration](../evidence/q2-reasoning-diagnosis-nonuse-r1.json)
+required before enabling the option by default. The exact-ID `--suite core`
+comparison reports IDs and timings, but no logits. The direct benchmark path
+can hash the full prefill and final-decode logits; it generates its own prompt
+and cannot consume the fixed physical IDs, so it is a separate quality
+diagnostic, not the canonical 16K performance comparison. Neither path
+checks every intermediate frontier or recurrent state.
+
+GLM maintains exact NON USE on `.157` for
+`halo-q2-reasoning-effort-20261009-r1` through strong closure, release of the
+five original FDs and four final notices. The [fallback declaration](../evidence/q2-reasoning-effort-nonuse-r1.json)
 does not imply future GPU admission.
