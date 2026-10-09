@@ -1,0 +1,53 @@
+{
+  "schema": "synapse-lie.glm53-long-128k-155-preflight.v1",
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-09T23:41:21.683272+00:00",
+  "exit_code": 0,
+  "scope": "Read-only exact-host preflight; no GPU run/model payload hash or model forward",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "root_filesystem_uuid": "24ff5532-42ad-4d4e-87ca-fd7ea9f8192a",
+  "original_lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "original_lease_free": true,
+  "registry_sha256": "4925148458d71d2d3ed1bf15e11dd8a6fcad2d7e50846f31bd89c070d96d56a6",
+  "registry_tail": {
+    "event": "release",
+    "run_id": "glm53-functional-155-quality-all-imports-r1",
+    "at": "2026-10-09T15:13:14.303858+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "lease": {
+      "device": 52,
+      "inode": 110474256
+    },
+    "actual_exit_code": 0,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "collection_sha256": "f017b6376037d4867028be375d2d212c67d00d67a7d5cc5dcc1be842abb754d6"
+  },
+  "previous_strong_closure_sha256": "2feccaeb1660d4e3817ec439f7a3298d63c0c2fdb9d46ac2db684e470d104a07",
+  "kfd_clients": [],
+  "cpu_celsius": [
+    47.5
+  ],
+  "mem_available_bytes": 113609744384,
+  "model_path": "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": {
+    "st_dev": 2051,
+    "st_ino": 219741,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1788618853720000000,
+    "st_ctime_ns": 1788618853720000000,
+    "st_atime_ns": 1791587598000000000
+  },
+  "model_filesystem_uuid": "2E69-DDE5",
+  "binary_path": "run/glm53-lossless-rate-157-r1/bench-ready/lossless-head64",
+  "binary_sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+  "input_path": "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+  "input_sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+  "runner_sha256": "3e540d7400c56723f67f86ee874b27957d6621e7b5a605b30f5f1b1076ebc00f"
+}

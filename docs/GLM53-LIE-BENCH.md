@@ -191,11 +191,22 @@ historic short-window schema retains its `.deps` executable and 1,200-second
 limit; its earlier SHA-frozen plans are historical evidence, not reruns under
 the changed runner source.
 The long plan still needs a fresh `.155` boot/lease/registry/model-stat
-snapshot and a staged copy of the already measured binary before admission;
-none is inferred from the old `.157` window. The host currently refuses SSH,
-so no new GPU run, rate or memory-fit result exists. The selected benchmark
+snapshot before admission; none is inferred from the old `.157` window. At
+the first preparation, SSH port 22 refused connections and no GPU run, rate
+or memory-fit result existed. The selected benchmark
 can be profiled in a separate diagnostic window after canonical PP/TG, using
 the depth-trace reader to split resident and streaming selector costs.
+
+The local workspace is itself on `.155`: `ip` reports 192.168.5.155 and its
+boot ID matches the original `.155` epoch. SSH port 22 is unavailable, but
+the original KFD device is visible outside the command sandbox. The exact
+`lossless-head64` executable already passed a `.155` original-model 16K
+functional window with the same SHA256, so no rebuild or copy is needed.
+The fresh 128K plan freezes the current boot, original lease, latest released
+registry, USB model stat and physical-ID/binary hashes. A separate runner
+admission still must recheck those facts before any model execution.
+[128K plan](../config/glm53-long-128k-155-20261010-r1-plan.json),
+[read-only preflight](../evidence/glm53-long-128k-155-preflight-r1.json).
 
 Review a completed `core` JSONL with `tools/glm53-core-rate-review.py` against
 its frozen physical-ID file, prompt length and capacity. It requires exactly

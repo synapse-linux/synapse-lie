@@ -1,8 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM .155 local admission discovered — 2026-10-09 UTC
+
+The current workspace is on `.155` itself: outside the command sandbox,
+`ip` reports 192.168.5.155, KFD is visible, and the boot matches the retained
+`.155` epoch. SSH port 22 was a misleading access blocker, not an absent host.
+The latest `.155` release now has an independent strong closure: prior
+supervisor/child/group retired, collection hashes verified, KFD empty and
+original lease EX|NB/free. A new read-only preflight pins the original USB
+model stat, 128K physical IDs, the exact binary previously exercised on
+`.155` at 16K, memory/CPU, registry and original lease. The 128K/TG128 C1
+plan is frozen; no GPU job has yet started under this plan and the runner
+will revalidate at admission. [Plan](../config/glm53-long-128k-155-20261010-r1-plan.json),
+[preflight](../evidence/glm53-long-128k-155-preflight-r1.json),
+[previous strong closure](../evidence/glm53-functional-155-quality-all-imports-r1/strong-closure.json).
+
 ## GLM .155 historical memory headroom audited — 2026-10-09 UTC
 
-Twenty-one saved preflight snapshots from the prior `.155` boot show
+Twenty-one saved preflight snapshots from earlier in this `.155` boot show
 112.799–114.072 GB `MemAvailable` before GLM. The original GGUF file size,
 original-catalog state plan and exercised C17 2K workspace planner sum to
 103.086 GB at the exact 262,272 capacity needed for a 256K/TG128 request.
