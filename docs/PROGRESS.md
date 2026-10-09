@@ -11,6 +11,9 @@ uses the fused-mean helper. The prior separate mean division/addition was a
 source-only assumption that the executed cubin disproves for this
 specialization. No build, GPU/model run or test occurred. Current native SASS,
 exact values and model/performance parity remain open.
+The hash-matched original PTX confirms FP32-result mean additions with BF16
+input operands, resolving the apparent BF16-accumulator concern raised by the
+cubin's `FHADD.BF16` mnemonic.
 [Read-only receipt](benchmarks/2026-10-09/qsa-pool-cubin-readonly.json).
 
 ## Patched MLX attention preparation normalization PTX — 2026-10-09

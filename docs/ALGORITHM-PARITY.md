@@ -45,8 +45,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   local `FMUL` plus three dependent `FFMA` square contraction pattern and
   fused `1/128` mean plus epsilon before the RMS root. Native previously split
   the last square and mean division/addition. This is source correspondence
-  for one original specialization; cubin BF16 mean additions versus pinned
-  Python FP32 casts, native machine code and values remain open.
+  for one original specialization. The hash-matched original PTX confirms
+  FP32-result mean additions with BF16 inputs, agreeing with pinned Python;
+  native machine code and values remain open.
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,

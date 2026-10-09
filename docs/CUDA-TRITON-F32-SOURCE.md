@@ -126,10 +126,12 @@ The original reduced sum enters `FFMA(sum, 0.0078125, epsilon)` at `0x24e0`,
 immediately followed by `MUFU.SQRT` and a later reciprocal. The native pool
 therefore selects `inverse_rms_fma` with the exact FP32 `1/128` constant. This
 is a correction to the previous source-only assumption that pooling shared
-preparation's separate division/addition. Current native SASS and values are
-unverified. The cubin mean producer also contains BF16 `FHADD` instructions,
-while pinned Python casts each input to FP32 before summing; exact
-source-to-compiler and native numerical correspondence remains open.
+preparation's separate division/addition. The hash-matched original `_pool`
+PTX spells the mean additions as `add.rn.f32.bf16`, with an FP32 result and
+a BF16 source operand, followed by `div.full.f32` and one BF16 round. The
+original cubin's `FHADD.BF16` mnemonic alone did not prove a BF16 accumulator;
+the pinned Python/compiled-PTX mean types now agree. Current native SASS and
+exact values remain unverified.
 [Original-cubin receipt](benchmarks/2026-10-09/qsa-pool-cubin-readonly.json).
 
 ## Contracts and provenance
