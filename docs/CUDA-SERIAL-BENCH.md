@@ -89,6 +89,13 @@ prefill trials; the engine's normal four-prefix reuse stays available. Fresh
 policy drops kept prefixes and does not disable attention KV State. SSD KV
 storage remains a separate policy and is not selected by these flags.
 
+For the selected `--mode ar` comparison, the original `draft=False` request
+creates `Engine.twin()` with `graphs=None`; LIE's no-draft fallback likewise
+creates a twin whose graph cache is absent. Both prefill and decode on that
+twin run eagerly. The existing plan/run JSON `graphs` field records whether
+the **primary** has startup/warm graphs enabled; it must not be read as AR
+decode-graph use. [Pinned source dispatch receipt](benchmarks/2026-10-09/ar-twin-graph-source.json).
+
 Native SDK serial `--chunk` fixes prefill rows explicitly. When omitted,
 `TENSORFOLD_PREFILL_ROWS` supplies the original explicit 256..16384 override;
 otherwise the shared original automatic plan starts at 2048 and can select 4096

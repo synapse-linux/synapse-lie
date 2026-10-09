@@ -90,10 +90,15 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   removing one separate scan launch per linear layer. This changes only LIE's
   fault observation, not the original DeltaNet arithmetic. CUDA compilation,
   injected-fault equivalence and net performance remain unverified.
+- [x] Selected `draft=False`/`--mode ar` graph dispatch corresponds at source:
+  both original and LIE create a lazy State-only twin without a graph cache;
+  its prefill and decode are eager even if primary startup graphs are enabled.
+  The benchmark's current `graphs` field is the primary startup option, not
+  AR decode-graph use. [Pinned source receipt](benchmarks/2026-10-09/ar-twin-graph-source.json).
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,
-  graph/startup behavior, sampling and final publication. Selected QMM/expert,
+  primary graph/startup behavior, sampling and final publication. Selected QMM/expert,
   HC, attention, PLE, rotary and controller sections have source reviews below,
   but the remaining HC generated register/asynchronous layout, attention matrix/layout,
   rotary generated math and whole-engine handoffs are not signed off.

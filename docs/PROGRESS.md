@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX AR twin graph selection source review — 2026-10-09
+
+The original no-draft request creates a lazy `Engine.twin()` with
+`graphs=None`; LIE's matching fallback creates a State-only twin with no
+graph cache. The selected AR twin uses eager prefill and decode on both sides.
+The benchmark's existing `graphs` field reflects the primary startup option,
+so a `true` value does not mean that AR decode replayed a graph. This closes
+the selected-path graph dispatch question at source level only; primary warmup,
+current CUDA values and performance remain open. No build, model run or
+benchmark was performed. [Source receipt](benchmarks/2026-10-09/ar-twin-graph-source.json).
+
 ## Selected serial GDN fault check in its compute kernel — 2026-10-09
 
 The selected native AR decode previously launched a separate full-field
