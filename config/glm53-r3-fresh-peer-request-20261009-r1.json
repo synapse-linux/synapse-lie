@@ -15,6 +15,21 @@
     "01a0fb43-105f-7bc3-98b8-84d12528db0d": "01a1210d-3919-72e0-80eb-5b1cdf41f9a1",
     "01a0fb73-1367-7313-b771-6e721a4155bc": "01a1210d-502e-75c2-896c-476213c7f4d8"
   },
+  "exact_nonuse_replies_observed": {
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c": {
+      "owner": "Synapse LIE Qwen3.8 Q2",
+      "source": "user-relayed exact owner declaration",
+      "through_strong_closure_five_fd_release_four_final_notices": true,
+      "future_grant": false
+    },
+    "01a0fb43-105f-7bc3-98b8-84d12528db0d": {
+      "owner": "LIE DGX Spark",
+      "source": "direct delegated thread message",
+      "through_strong_closure_five_fd_release_four_final_notices": true,
+      "future_grant": false
+    }
+  },
+  "exact_nonuse_reply_count": 2,
   "all_four_exact_nonuse_replies_observed": false,
   "gpu_admitted": false,
   "remote_stage_started": false,

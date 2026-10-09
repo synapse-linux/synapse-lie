@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The Q2 owner and DGX Spark owner have now given exact NON USE declarations
+for GLM r3, matching plan SHA256 `9fe9a6b4ea4103391fd8f3c9baa942ead61565c6a63d0818f7789ab9de44a84a`
+through final notices. This is 2/4 peers, with no admission or future grant.
+A fresh read-only `.157` check still finds boot `be3e89fd-955b-47a4-a385-11c3ad98bb78`,
+the Q2 corpus `window_release` as registry tail, and empty KFD. GLM has not
+staged or acquired a lease. [Exact peer state](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
+
 After the verified Q2 corpus strong closure, GLM has queued exact r3-window
 NON USE requests to all four peer threads; each `codex queue` call exited0.
 These are requests, with no reply/ACK observed yet. The .157 registry still

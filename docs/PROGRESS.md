@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM r3 declarations in progress — 2026-10-09 UTC
+
+The Q2 owner and DGX Spark owner have supplied exact NON USE declarations
+for the unchanged r3 plan through strong closure, five-FD release and four
+final notices. Two other peer replies remain unobserved; 2/4 is not a GPU
+grant. Read-only `.157` boot/registry/KFD checks show no intervening window.
+GLM still has no remote stage, GPU job or lease. [Peer state](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
+
 ## GLM final gate peer coordination — 2026-10-09 UTC
 
 The Q2 corpus strong closure and latest registry release are verified. Exact
