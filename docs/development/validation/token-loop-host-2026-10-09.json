@@ -1,0 +1,398 @@
+{
+  "schema": "synapse-lie.token-loop-host-validation.v1",
+  "created_at_utc": "2026-10-09T18:38:15.320014+00:00",
+  "scope": "Local CPU fixtures only; original Core19 r6 runtime/task/client/profile unchanged; no new GPU/model work.",
+  "source_parent": "ff0172ec",
+  "contract": {
+    "abi": 1,
+    "default_mode": "report",
+    "max_period_default": 256,
+    "max_period_bound": 512,
+    "min_repetitions_default": 4,
+    "min_tokens_default": 128,
+    "stop": "Explicit per-job cancellation after a completed decode burst; existing natural finish takes precedence.",
+    "sampling_changes": false,
+    "new_threads": 0,
+    "per_token_allocations": 0,
+    "metrics_family_bound": 64,
+    "metrics_series_bound": 128
+  },
+  "validation": {
+    "focused_normal_tests": "7/7 pass",
+    "focused_sanitized_tests": "7/7 pass",
+    "final_HTTP_tests": "3/3 normal and sanitized after final unavailable-gauge initialization",
+    "sanitizers": "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1; no suppressions",
+    "covered": [
+      "Exact periods 1/2/3/17/128/256/512, minimum span/copy thresholds, harmonic de-duplication, interruptions, nonperiodic input, invalid options/snapshots and OFF.",
+      "Core report output IDs identical to OFF; policy changes preserve admitted jobs; STOP retires only the looping row and keeps peer/model ready.",
+      "AR/MTP physical usage, reasoning phase, core/HTTP semantics, shared JSON/Prometheus observations, explicit cancellation.",
+      "Bounded metrics registry refuses extra families without changing caller handle."
+    ],
+    "limitations": [
+      "No actual Q2 loop period inferred from text or synthetic fixtures.",
+      "No original-weight numerical/quality or GPU overhead qualification.",
+      "Exact consecutive IDs only, no semantic/paraphrase or beyond-bound detection."
+    ],
+    "initial_failures": [
+      "Build requested new target before CMake regeneration; retained exit2.",
+      "First HTTP fixtures could not start after new metric families exceeded the old 32-family registry. Registry extended to 64, bounded-capacity contract and HTTP tests now pass."
+    ]
+  },
+  "checks": [
+    {
+      "check": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/host",
+        "-j",
+        "1",
+        "--target",
+        "test-token-loop",
+        "test-core-token-loop",
+        "test-reasoning",
+        "test-synthetic-server",
+        "test-openai-http"
+      ],
+      "child_exit_code": 2,
+      "exit_code": 2,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 64.875
+      },
+      "elapsed_s": 1.0571676651015878
+    },
+    {
+      "check": "build-asan",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/asan",
+        "-j",
+        "1",
+        "--target",
+        "test-token-loop",
+        "test-core-token-loop",
+        "test-reasoning",
+        "test-synthetic-server",
+        "test-openai-http",
+        "test-metrics"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 71.375
+      },
+      "elapsed_s": 5.271577191539109
+    },
+    {
+      "check": "build-final",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/host",
+        "-j",
+        "1",
+        "--target",
+        "test-synthetic-server"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 54.125
+      },
+      "elapsed_s": 1.0579669009894133
+    },
+    {
+      "check": "build-final-asan",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/asan",
+        "-j",
+        "1",
+        "--target",
+        "test-synthetic-server"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 60.0
+      },
+      "elapsed_s": 1.1620044009760022
+    },
+    {
+      "check": "build-metrics",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/host",
+        "-j",
+        "1",
+        "--target",
+        "test-metrics"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 50.75
+      },
+      "elapsed_s": 1.0711587071418762
+    },
+    {
+      "check": "build-metrics-asan",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/asan",
+        "-j",
+        "1",
+        "--target",
+        "test-metrics"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 51.625
+      },
+      "elapsed_s": 1.1237731529399753
+    },
+    {
+      "check": "build-r2",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/host",
+        "-j",
+        "1",
+        "--target",
+        "test-token-loop",
+        "test-core-token-loop",
+        "test-reasoning",
+        "test-synthetic-server",
+        "test-openai-http"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 59.25
+      },
+      "elapsed_s": 3.1779331052675843
+    },
+    {
+      "check": "build-r3",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/host",
+        "-j",
+        "1",
+        "--target",
+        "test-synthetic-server",
+        "test-openai-http",
+        "test-metrics"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 54.75
+      },
+      "elapsed_s": 1.07971912343055
+    },
+    {
+      "check": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/host"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 52.625
+      },
+      "elapsed_s": 1.0811811443418264
+    },
+    {
+      "check": "configure-asan",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/asan"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 52.75
+      },
+      "elapsed_s": 1.0933050019666553
+    },
+    {
+      "check": "ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/host",
+        "--output-on-failure",
+        "-R",
+        "^(token-loop-exact-periods|core-token-loop-lifecycle|token-loop-stop-http|core-reasoning-channel-history|openai-generation-state-http|openai-generation-state-mtp-http)$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 51.125
+      },
+      "elapsed_s": 18.906691842712462
+    },
+    {
+      "check": "ctest-asan",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/asan",
+        "--output-on-failure",
+        "-R",
+        "^(token-loop-exact-periods|core-token-loop-lifecycle|token-loop-stop-http|core-reasoning-channel-history|openai-generation-state-http|openai-generation-state-mtp-http|metrics)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 55.375
+      },
+      "elapsed_s": 20.002396035939455
+    },
+    {
+      "check": "ctest-r2",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/host",
+        "--output-on-failure",
+        "-R",
+        "^(token-loop-exact-periods|core-token-loop-lifecycle|token-loop-stop-http|core-reasoning-channel-history|openai-generation-state-http|openai-generation-state-mtp-http|metrics)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 55.625
+      },
+      "elapsed_s": 19.923775386065245
+    },
+    {
+      "check": "http-final",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/host",
+        "--output-on-failure",
+        "-R",
+        "^(token-loop-stop-http|openai-generation-state-http|openai-generation-state-mtp-http)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 60.125
+      },
+      "elapsed_s": 16.30396995227784
+    },
+    {
+      "check": "http-final-asan",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/asan",
+        "--output-on-failure",
+        "-R",
+        "^(token-loop-stop-http|openai-generation-state-http|openai-generation-state-mtp-http)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 59.625
+      },
+      "elapsed_s": 16.274895762093365
+    }
+  ],
+  "source_sha256": {
+    "include/lie/token_loop.h": "006bc6f0c6f1e1ac060e85f9846b540561d1eb1a9951bd3165c20d49a6e0cb4e",
+    "src/token_loop.c": "d5c35a74ff178ab79c4f9782dfa9c77cbce95293ee0f8fc37b2987f0ebec49ce",
+    "include/lie/core.h": "9df1d77af0ae2b406510c08cfc11ad63cf8bc996e5e91ee8c4a0265ca5c9dea6",
+    "include/lie/metrics.h": "ce637ab06501d12d7b2d61ffea5b28ea57656e32db9270f1c115965a7c768909",
+    "src/worker.c": "9077f4c4f0c589fbcc5b68517b579e571bfacdf83452efadcbb3565a3f722542",
+    "src/server.c": "526bfa23873b4ed53a0bbdb0dd812b709ad74d165c85ee27c962b4eace5c4271",
+    "CMakeLists.txt": "b5f0a6ffa1955016f7a3b784bcf3d47dbf86669cbaf5338ea4ef9027845c25c6",
+    "tests/test_token_loop.c": "5af6d41164700c07ac3ba7cad8f7728f31ea0397174548882ccecde66c0071ad",
+    "tests/test_core_token_loop.c": "f1004a58d754d4b1f6063a53a8adefef949b9def13b965a51dce849790b44669",
+    "tests/test_openai_http.c": "012a964bd05fb31b845fae7df7482a4f99155cbd1bf84f09df97f8276bdf25a7",
+    "tests/fake_executor.c": "22a837c0d05600999c3753fdf615a75409cc667dee0e7d31d0c5be0d2292c030",
+    "tests/test_metrics.c": "a071bb7c82c0337cb826e52bd914f134f73d8542206a9c8dd8cec53d9041f298"
+  },
+  "archive": {
+    "path": "token-loop-host-2026-10-09.tar.gz",
+    "sha256": "873f25c6084d35e717c6dd5fe699dbbcdf3037317634827d55292958b56cc07a",
+    "bytes": 10509
+  }
+}

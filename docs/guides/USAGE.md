@@ -99,6 +99,40 @@ added as exclusive parts of elapsed time. These observations locate waiting
 and work boundaries; they do not identify individual GPU kernel costs. See
 the [diagnostic contract](../reference/METRICS.md#optional-pipeline-diagnostics).
 
+## Token-loop diagnostics
+
+The shared core checks consecutive **generated token IDs** for exact periodic
+repetition. Detection defaults to `report`: it observes output without changing
+sampling, emitting extra tokens or stopping a request. Add these server options:
+
+```sh
+--debug-loops --loop-detection report \
+  --loop-max-period 256 --loop-min-repeats 4 --loop-min-tokens 128
+```
+
+These are the default thresholds: a period of 1–256 tokens, at least four
+copies and at least 128 consecutive tokens in the repeated span. The maximum
+configurable period is 512. A log line shows job ID, reasoning/answer phase,
+period, repetitions, span, output offsets and action. `--debug-pipeline` also
+prints these observations. `/actuator/llm.token_loops` and Prometheus use the
+same core data. Output offsets are zero-based; end/detection positions are
+exclusive. A continuing run produces one episode, not an alert for every token
+or multiple alerts for harmonic periods. The latest span can grow after detection.
+
+`--loop-detection off` disables the scan. Explicit `stop` cancels only the
+affected job after its completed decode burst; all accepted MTP tokens remain
+counted. It uses the existing cancellation protocol with the cause
+`generation_loop_detected` (nonstreaming Chat reports HTTP 503; streaming Chat
+reports a cancellation error). It does not synthesize a final answer or EOS.
+A natural finish reached in the same burst takes precedence over cancellation.
+Repetitive code/data can be legitimate, so automatic stop is opt-in. This
+detector does not recognize paraphrases, changing loops or periods above its
+configured bound. GPU observation cost and behavior remain unqualified.
+
+Direct core clients use `lie_core_set_loop_policy`, `lie_core_loop_snapshot`
+and `lie_job_loop_snapshot`; admitted jobs retain their copied policy. No HTTP
+dependency, background thread or per-token allocation is required.
+
 ## Chat template
 
 Chat requests use the model's native prompt format. The current Qwen3.8 provider

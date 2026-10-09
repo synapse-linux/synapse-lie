@@ -1,0 +1,103 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/token_loop.h"
+#include <stddef.h>
+#include <stdlib.h>
+#include <string.h>
+struct lie_loop_detector {
+  lie_loop_options options;
+  lie_loop_report report;
+  uint64_t epoch;
+  int32_t ring[LIE_TOKEN_LOOP_MAX_PERIOD];
+  uint32_t matches[LIE_TOKEN_LOOP_MAX_PERIOD];
+};
+void lie_loop_options_init(lie_loop_options *o) {
+  if (o)
+    *o = (lie_loop_options){
+        LIE_TOKEN_LOOP_ABI, sizeof(*o), LIE_LOOP_REPORT, 256, 4, 128};
+}
+void lie_loop_report_init(lie_loop_report *r) {
+  if (r)
+    *r = (lie_loop_report){.abi_version = LIE_TOKEN_LOOP_ABI,
+                           .struct_bytes = sizeof(*r)};
+}
+void lie_loop_info_init(lie_loop_info *i) {
+  if (!i)
+    return;
+  *i = (lie_loop_info){.abi_version = LIE_TOKEN_LOOP_ABI,
+                       .struct_bytes = sizeof(*i)};
+  lie_loop_options_init(&i->policy);
+  lie_loop_report_init(&i->last);
+}
+bool lie_loop_options_valid(const lie_loop_options *o) {
+  return o && o->abi_version == LIE_TOKEN_LOOP_ABI &&
+         o->struct_bytes == sizeof(*o) && o->mode >= LIE_LOOP_OFF &&
+         o->mode <= LIE_LOOP_STOP && o->max_period >= 1 &&
+         o->max_period <= LIE_TOKEN_LOOP_MAX_PERIOD &&
+         o->min_repetitions >= 2 && o->min_repetitions <= 65536 &&
+         o->min_tokens >= 2 && o->min_tokens <= 1048576;
+}
+lie_loop_detector *lie_loop_detector_create(const lie_loop_options *o) {
+  if (!lie_loop_options_valid(o))
+    return NULL;
+  lie_loop_detector *d = calloc(1, sizeof(*d));
+  if (d) {
+    d->options = *o;
+    lie_loop_report_init(&d->report);
+  }
+  return d;
+}
+void lie_loop_detector_destroy(lie_loop_detector *d) { free(d); }
+bool lie_loop_detector_feed(lie_loop_detector *d, int32_t token,
+                            bool reasoning) {
+  if (!d || d->options.mode == LIE_LOOP_OFF || token < 0 ||
+      d->report.observed_tokens == UINT64_MAX)
+    return false;
+  lie_loop_report *r = &d->report;
+  const uint64_t at = r->observed_tokens++;
+  const uint32_t cap = d->options.max_period;
+  if (r->active) {
+    if (d->ring[(at - r->period_tokens) % cap] == token) {
+      r->end_offset = at + 1;
+      uint64_t count = (r->end_offset - r->start_offset) / r->period_tokens;
+      r->repetitions = count > UINT32_MAX ? UINT32_MAX : (uint32_t)count;
+      d->ring[at % cap] = token;
+      return false;
+    }
+    r->active = false;
+    d->epoch = at;
+    memset(d->matches, 0, sizeof(d->matches));
+  }
+  bool hit = false;
+  for (uint32_t period = 1; period <= cap && period <= at - d->epoch;
+       ++period) {
+    uint32_t *m = &d->matches[period - 1];
+    if (d->ring[(at - period) % cap] == token) {
+      if (*m < UINT32_MAX)
+        ++*m;
+    } else
+      *m = 0;
+    const uint64_t span = (uint64_t)*m + period;
+    if (span >= (uint64_t)period * d->options.min_repetitions &&
+        span >= d->options.min_tokens) {
+      ++r->episodes;
+      r->start_offset = at + 1 - span;
+      r->detected_at = r->end_offset = at + 1;
+      r->period_tokens = period;
+      r->repetitions = (uint32_t)(span / period);
+      r->active = true;
+      r->reasoning = reasoning;
+      hit = true;
+      break;
+    }
+  }
+  d->ring[at % cap] = token;
+  return hit;
+}
+bool lie_loop_detector_snapshot(const lie_loop_detector *d,
+                                lie_loop_report *r) {
+  if (!d || !r || r->abi_version != LIE_TOKEN_LOOP_ABI ||
+      r->struct_bytes != sizeof(*r))
+    return false;
+  *r = d->report;
+  return true;
+}

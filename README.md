@@ -190,6 +190,10 @@ concurrency, RAM/SSD cache settings and troubleshooting.
 Add [`--debug-timings`](docs/guides/USAGE.md#prefill-and-decode-rates) to print
 readable prefill/decode speeds and weighted lifetime means on stdout. The
 management API exposes those same shared-core measurements.
+Use [`--debug-loops`](docs/guides/USAGE.md#token-loop-diagnostics) to show the
+period and extent of exact token repetitions. Detection reports by default;
+automatic cancellation requires explicit `--loop-detection stop`.
+
 Use `--debug-pipeline` for prefill call sizes, cache work and waits, or
 `--diagnostics` for API counters without additional stdout logging.
 

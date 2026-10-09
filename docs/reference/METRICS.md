@@ -40,6 +40,37 @@ Prometheus's periodic projection and human `--debug-timings` lines read the
 same core counters; samples at different times can differ. Chat `lie_timings`
 also exposes per-job `reasoning_token_limit` and `forced_reasoning_tokens`.
 
+## Exact token repetition
+
+`/actuator/llm.token_loops` projects `lie_core_loop_snapshot`. Its current
+`policy` applies to new admissions; an existing job retains its earlier copy.
+The counters are lifetime totals of accepted output IDs only, excluding prompt
+tokens, restored prefixes and rejected drafts. They are independent of the
+optional pipeline clock ledger. Default mode is `report`; `off` skips scanning.
+
+| API field | Prometheus |
+| --- | --- |
+| `observed_tokens` | `llm_loop_tokens_total` |
+| `detected_jobs` | `llm_loop_jobs_total` |
+| `episodes` | `llm_loop_episodes_total` |
+| `stopped_jobs` | `llm_loop_stopped_total` |
+| `reasoning_episodes` | `llm_loop_reasoning_total` |
+| `answer_episodes` | `llm_loop_answer_total` |
+| `last.period_tokens` | `llm_loop_last_period` |
+| `last.repetitions` | `llm_loop_last_repetitions` |
+| `last.end_offset - last.start_offset` | `llm_loop_last_tokens` |
+
+`last` is null and latest-value gauges are unavailable before the first hit.
+It is a bounded latest observation, not a per-request event archive. It names
+the core job ID, captured mode, phase at detection, zero-based start and
+exclusive detection/end offsets. `active_suffix` describes the last generated
+suffix; it does not imply the job is still running. One continuing run counts
+once; after a mismatch the next run must independently meet the thresholds.
+Snapshots retain these observations after retirement while the job is pinned.
+`--debug-loops` prints the same core snapshot without logging prompt/output text.
+Requests explicitly stopped by this guard count as cancellations, not natural
+EOS or executor failures. These are repetition heuristics, not quality scores.
+
 ## Optional pipeline diagnostics
 
 `--diagnostics` enables the shared-core ledger without printing.
@@ -372,7 +403,7 @@ Types: Counter (nonnegative increments), Gauge (explicit sampled value), Timer
 underscores/dots; labels use lower-case letters/digits/underscores. `le` and
 `__*` are reserved. Descriptions, units and tags are copied and owned. Values
 are controlled at instrumentation sites, never prompt/request/conversation IDs.
-Capacity is 32 metric families / 128 series / 4 tags / 12 finite histogram
+Capacity is 64 metric families / 128 series / 4 tags / 12 finite histogram
 bounds, explicit compile-time safety limits, not inference concurrency limits.
 
 A metric name fixes its type, description, unit, tag-key set and histogram

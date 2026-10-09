@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Token-loop detector: local CPU implementation — October 9, 2026
+
+The shared core now observes exact consecutive accepted output-ID repetition,
+reporting period, repetitions, output offsets and reasoning/answer phase.
+Default REPORT preserves output; OFF skips the scan and explicit STOP cancels
+only the affected job after its completed AR/MTP burst. Existing request ABI,
+sampling and reasoning-budget behavior stay unchanged. API, Prometheus and
+`--debug-loops` read the same authoritative snapshots. The current GPU benchmark
+is unchanged and has no detector retrofitted into its frozen binary.
+
+Seven focused CTest cases pass normally and with ASan/UBSan/LeakSanitizer:
+period bounds and interruptions, unchanged report output, admission copies,
+peer isolation, AR/MTP usage, core reasoning, HTTP and metrics. Initial setup
+failure (new CMake target before regeneration) and HTTP startup failure (the
+new metric families exceeded the old 32-family bound) remain in the
+[host receipt](development/validation/token-loop-host-2026-10-09.json).
+The bounded registry now supports 64 families, with refusal-at-capacity tested.
+GPU overhead, diagnosis of the actual repeated period in r6 and model quality
+remain unqualified. Detection is a diagnostic heuristic, not an inference fix.
+
 ## Original Mini empty-answer audit and local checkpoint — October 9, 2026
 
 The first r6 task subsequently **passes at 18:05:17 UTC**. The final audit

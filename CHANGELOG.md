@@ -7,6 +7,12 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Shared C17 token-loop detection reports exact consecutive output-ID periods,
+  repetitions, offsets and reasoning/answer phase through core snapshots,
+  management API, Prometheus and readable `--debug-loops` output. Thresholds
+  are configurable; default reporting preserves generation. Explicit stop
+  cancels the affected job at a completed decode boundary. GPU cost/quality
+  qualification remains pending.
 - Chat and Responses errors identify rejected top-level fields in `error.param`,
   preserving full names and JSON escaping without disclosing request values.
 - Extract model-neutral prefill/decode admission and completed-frontier checks
