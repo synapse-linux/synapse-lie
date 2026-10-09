@@ -131,13 +131,13 @@ FP8 header dtypes and emits every name/dtype/shape without reading payloads;
 the installed checkpoint has not yet been inspected.
 
 The source's direct `raw(...).to(torch.bfloat16)` and `raw(...).float()` calls
-also accept finite E4M3 tensors without a scale. The native shared ModelOpt
-BF16/F32 casts previously rejected this raw dtype; they now decode E4M3 on
-the GPU before the same BF16 boundary or F32 mean. This applies to source
+accept the catalogue's numeric tensor dtypes. The native shared ModelOpt
+BF16/F32 casts now decode those dtypes on the GPU, including E4M3, integer
+and F64 inputs, before the BF16 or F32 boundary. This applies to source
 branches such as embedding, HC, convolution, norms and a shared expert whose
 gate is plain. It does not loosen `dense()`'s separate rejection of an
 unscaled E4M3 linear. The patched checkpoint's actual selection and cast
-bytes still require qualification.
+bytes, especially wide integer/F64 rounding, still require qualification.
 
 The generic F32 cast already admitted E4M3, but the ModelOpt parameter
 caller's private dtype check still excluded it. That check now uses the same

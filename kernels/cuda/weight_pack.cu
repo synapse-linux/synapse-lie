@@ -215,16 +215,32 @@ extern "C" lie_status lie_cuda_bf16_fp4_table_enqueue(const lie_cuda_bf16_fp4_ta
     return result(cudaGetLastError(),e);
 }
 namespace {
+__device__ float modelopt_numeric_float(const void *src,uint64_t at,uint32_t dtype) {
+    // PyTorch's raw tensor .float() conversion, shared by source parameter
+    // casts and Fp8BlockLinear.column_scales before its scale repeat.
+    switch(dtype) {
+    case LIE_WEIGHT_BOOL:return ((const uint8_t*)src)[at]?1.0f:0.0f;
+    case LIE_WEIGHT_U8:return (float)((const uint8_t*)src)[at];
+    case LIE_WEIGHT_I8:return (float)((const int8_t*)src)[at];
+    case LIE_WEIGHT_U16:return (float)((const uint16_t*)src)[at];
+    case LIE_WEIGHT_I16:return (float)((const int16_t*)src)[at];
+    case LIE_WEIGHT_F16:return __half2float(((const __half*)src)[at]);
+    case LIE_WEIGHT_BF16:return __bfloat162float(((const __nv_bfloat16*)src)[at]);
+    case LIE_WEIGHT_U32:return (float)((const uint32_t*)src)[at];
+    case LIE_WEIGHT_I32:return (float)((const int32_t*)src)[at];
+    case LIE_WEIGHT_F32:return ((const float*)src)[at];
+    case LIE_WEIGHT_U64:return (float)((const uint64_t*)src)[at];
+    case LIE_WEIGHT_I64:return (float)((const int64_t*)src)[at];
+    case LIE_WEIGHT_F64:return (float)((const double*)src)[at];
+    case LIE_WEIGHT_F8_E4M3:return __half2float(__half(__nv_cvt_fp8_to_halfraw(
+        ((const uint8_t*)src)[at],__NV_E4M3)));
+    default:return 0.0f; // Every caller's C17 plan rejects other dtypes.
+    }
+}
 __global__ void weight_to_bf16(const void *src,uint16_t *dst,uint32_t count,uint32_t dtype) {
     uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;
     if(dtype==LIE_WEIGHT_BF16)dst[i]=((const uint16_t*)src)[i];
-    else {
-        float x=dtype==LIE_WEIGHT_F16?__half2float(((const __half*)src)[i]):
-            dtype==LIE_WEIGHT_F8_E4M3?
-                __half2float(__half(__nv_cvt_fp8_to_halfraw(
-                    ((const uint8_t*)src)[i],__NV_E4M3))):((const float*)src)[i];
-        ((__nv_bfloat16*)dst)[i]=__float2bfloat16_rn(x);
-    }
+    else ((__nv_bfloat16*)dst)[i]=__float2bfloat16_rn(modelopt_numeric_float(src,i,dtype));
 }
 }
 extern "C" lie_status lie_cuda_weight_bf16_cast_enqueue(const lie_cuda_weight_bf16_cast_args *a,lie_error *e) {
@@ -236,12 +252,7 @@ extern "C" lie_status lie_cuda_weight_bf16_cast_enqueue(const lie_cuda_weight_bf
 namespace {
 __global__ void weight_to_plain_f32(const void *src,float *dst,uint32_t count,uint32_t dtype) {
     uint32_t i=blockIdx.x*256+threadIdx.x;if(i>=count)return;
-    if(dtype==LIE_WEIGHT_F32)dst[i]=((const float*)src)[i];
-    else if(dtype==LIE_WEIGHT_F16)dst[i]=__half2float(((const __half*)src)[i]);
-    else if(dtype==LIE_WEIGHT_F8_E4M3)
-        dst[i]=__half2float(__half(__nv_cvt_fp8_to_halfraw(
-            ((const uint8_t*)src)[i],__NV_E4M3)));
-    else dst[i]=__bfloat162float(((const __nv_bfloat16*)src)[i]);
+    dst[i]=modelopt_numeric_float(src,i,dtype);
 }
 }
 extern "C" lie_status lie_cuda_weight_plain_f32_enqueue(const lie_cuda_weight_plain_f32_args *a,lie_error *e) {
@@ -281,34 +292,12 @@ extern "C" lie_status lie_cuda_mxfp8_face_enqueue(const lie_cuda_mxfp8_face_args
     return result(cudaGetLastError(),e);
 }
 namespace {
-__device__ float fp8_block_scale_float(const void *src,uint64_t at,uint32_t dtype) {
-    // Fp8BlockLinear.column_scales calls scale_inv.float() before repeating
-    // the 128x128 checkpoint block over rows and 64-input groups.
-    switch(dtype) {
-    case LIE_WEIGHT_BOOL:return ((const uint8_t*)src)[at]?1.0f:0.0f;
-    case LIE_WEIGHT_U8:return (float)((const uint8_t*)src)[at];
-    case LIE_WEIGHT_I8:return (float)((const int8_t*)src)[at];
-    case LIE_WEIGHT_U16:return (float)((const uint16_t*)src)[at];
-    case LIE_WEIGHT_I16:return (float)((const int16_t*)src)[at];
-    case LIE_WEIGHT_F16:return __half2float(((const __half*)src)[at]);
-    case LIE_WEIGHT_BF16:return __bfloat162float(((const __nv_bfloat16*)src)[at]);
-    case LIE_WEIGHT_U32:return (float)((const uint32_t*)src)[at];
-    case LIE_WEIGHT_I32:return (float)((const int32_t*)src)[at];
-    case LIE_WEIGHT_F32:return ((const float*)src)[at];
-    case LIE_WEIGHT_U64:return (float)((const uint64_t*)src)[at];
-    case LIE_WEIGHT_I64:return (float)((const int64_t*)src)[at];
-    case LIE_WEIGHT_F64:return (float)((const double*)src)[at];
-    case LIE_WEIGHT_F8_E4M3:return __half2float(__half(__nv_cvt_fp8_to_halfraw(
-        ((const uint8_t*)src)[at],__NV_E4M3)));
-    default:return 0.0f; // The C17 plan rejects every other dtype.
-    }
-}
 __global__ void fp8_block_expand(const void *src,float *dst,uint32_t rows,uint32_t k,uint32_t dtype) {
     uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;
     uint64_t count=(uint64_t)rows*(k/64);if(i>=count)return;
     uint32_t group=i%(k/64),row=i/(k/64);
     uint64_t at=(uint64_t)(row/128)*(k/128)+group/2;
-    dst[i]=fp8_block_scale_float(src,at,dtype);
+    dst[i]=modelopt_numeric_float(src,at,dtype);
 }
 __global__ void fp8_block_scale_tile(const float *src,float *out,uint32_t n,uint32_t k,uint64_t count) {
     uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;

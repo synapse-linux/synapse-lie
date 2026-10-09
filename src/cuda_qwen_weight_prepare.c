@@ -227,9 +227,15 @@ static lie_status modelopt_copy(lie_cuda_qwen_weight_prepare *p,const lie_weight
     return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt source loan slots exhausted");
 }
 static uint32_t modelopt_raw_numeric_bytes(lie_weight_dtype dtype) {
-    if(dtype==LIE_WEIGHT_F8_E4M3)return 1;
-    if(dtype==LIE_WEIGHT_BF16 || dtype==LIE_WEIGHT_F16)return 2;
-    return dtype==LIE_WEIGHT_F32?4:0;
+    switch(dtype) {
+    case LIE_WEIGHT_BOOL:case LIE_WEIGHT_U8:case LIE_WEIGHT_I8:
+    case LIE_WEIGHT_F8_E4M3:return 1;
+    case LIE_WEIGHT_U16:case LIE_WEIGHT_I16:case LIE_WEIGHT_F16:
+    case LIE_WEIGHT_BF16:return 2;
+    case LIE_WEIGHT_U32:case LIE_WEIGHT_I32:case LIE_WEIGHT_F32:return 4;
+    case LIE_WEIGHT_U64:case LIE_WEIGHT_I64:case LIE_WEIGHT_F64:return 8;
+    default:return 0;
+    }
 }
 static lie_status modelopt_bf16(lie_cuda_qwen_weight_prepare *p,const lie_weight_component *c,
                                 uint64_t count,lie_cuda_span *out,lie_error *e) {

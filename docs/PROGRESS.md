@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt direct raw numeric cast source coverage — 2026-10-09
+
+Pinned `weights.py` uses direct `.to(torch.bfloat16)` and `.float()` for
+embedding, HC, PLE, GDN, norms and shared expert inputs. Their native C17/CUDA
+cast contracts previously admitted only BF16, F16, F32 and E4M3. The shared
+CUDA conversion now admits every numeric dtype exposed by the safetensors
+catalogue, with one typed conversion used by the direct casts and the block-FP8
+scale expander. `dense()` retains its separate source restriction on unscaled
+linears. Strict local C17 syntax for the packing contract passes; current CUDA
+source is not yet compiled and wide-integer/F64 rounding remains numerically
+unverified. The patched checkpoint is unidentified, so no selected dtype or
+whole-model 1:1 claim follows; no GPU run or benchmark occurred.
+
 ## ModelOpt FP8 block scale dtype source correction — 2026-10-09
 
 Pinned `Fp8BlockLinear.column_scales` converts a checkpoint's 128×128
