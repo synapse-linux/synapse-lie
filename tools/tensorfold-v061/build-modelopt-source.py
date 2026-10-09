@@ -24,7 +24,7 @@ def main() -> int:
     if build.exists():
         parser.error(f"fresh build directory already exists: {build}")
     configure = [
-        "cmake", "-S", str(root), "-B", str(build), "-G", "Ninja",
+        "cmake", "-S", str(root), "-B", str(build), "-G", "Unix Makefiles",
         "-DCMAKE_BUILD_TYPE=Release",
         "-DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc",
         "-DLIE_TARGET_PLATFORM=dgx-spark",
