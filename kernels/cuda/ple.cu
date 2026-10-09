@@ -104,8 +104,14 @@ template<unsigned D,unsigned S> __global__ void gate(lie_cuda_ple_args a) {
         float kss=0,qss=0;bool invalid=false;
         for(unsigned c=0;c<dims/512;++c) {
             float k[4],h[4];
+            size_t at=base+s*dims+c*512+t*4;
+            uint2 keys=lie_bf16_vector::load4((const __nv_bfloat16*)a.buffers[LIE_PLE_KEYS].data+at);
+            uint2 hidden=lie_bf16_vector::load4((const __nv_bfloat16*)a.buffers[LIE_PLE_H].data+at);
 #pragma unroll
-            for(unsigned j=0;j<4;++j) { size_t at=base+s*dims+c*512+t*4+j;k[j]=load_bf(a,LIE_PLE_KEYS,at);h[j]=load_bf(a,LIE_PLE_H,at);invalid|=!isfinite(k[j])||!isfinite(h[j]); }
+            for(unsigned j=0;j<4;++j) {
+                k[j]=lie_bf16_vector::component(keys,j);h[j]=lie_bf16_vector::component(hidden,j);
+                invalid|=!isfinite(k[j])||!isfinite(h[j]);
+            }
             kss=__fadd_rn(kss,block_sum(square4(k),scratch));qss=__fadd_rn(qss,block_sum(square4(h),scratch));
         }
         // The captured compiler fuses (sum / D + epsilon) into FFMA with
@@ -116,13 +122,17 @@ template<unsigned D,unsigned S> __global__ void gate(lie_cuda_ple_args a) {
         float dot=0;
         for(unsigned c=0;c<dims/512;++c) {
             float v[4];
+            unsigned e=s*dims+c*512+t*4;size_t at=base+e;
+            uint2 key_words=lie_bf16_vector::load4((const __nv_bfloat16*)a.buffers[LIE_PLE_KEYS].data+at);
+            uint2 hidden_words=lie_bf16_vector::load4((const __nv_bfloat16*)a.buffers[LIE_PLE_H].data+at);
+            float4 norm_keys=lie_bf16_vector::load_float4((const float*)a.buffers[LIE_PLE_NK].data+e);
+            float4 norm_queries=lie_bf16_vector::load_float4((const float*)a.buffers[LIE_PLE_NQ].data+e);
 #pragma unroll
             for(unsigned j=0;j<4;j+=2) {
-                unsigned e=s*dims+c*512+t*4+j;size_t at=base+e;
-                float nk0=load_f(a,LIE_PLE_NK,e),nk1=load_f(a,LIE_PLE_NK,e+1);
-                float nq0=load_f(a,LIE_PLE_NQ,e),nq1=load_f(a,LIE_PLE_NQ,e+1);
-                float k0=load_bf(a,LIE_PLE_KEYS,at),k1=load_bf(a,LIE_PLE_KEYS,at+1);
-                float h0=load_bf(a,LIE_PLE_H,at),h1=load_bf(a,LIE_PLE_H,at+1);
+                float nk0=lie_bf16_vector::component(norm_keys,j),nk1=lie_bf16_vector::component(norm_keys,j+1);
+                float nq0=lie_bf16_vector::component(norm_queries,j),nq1=lie_bf16_vector::component(norm_queries,j+1);
+                float k0=lie_bf16_vector::component(key_words,j),k1=lie_bf16_vector::component(key_words,j+1);
+                float h0=lie_bf16_vector::component(hidden_words,j),h1=lie_bf16_vector::component(hidden_words,j+1);
                 unsigned keys=lie_bf16_vector::scale_round_pair(k0,k1,kr,nk0,nk1);
                 unsigned queries=lie_bf16_vector::scale_round_pair(h0,h1,qr,nq0,nq1);
                 unsigned products=lie_bf16_vector::multiply_pair(keys,queries);
@@ -141,11 +151,23 @@ template<unsigned D,unsigned S> __global__ void gate(lie_cuda_ple_args a) {
         g=bf(g>0?mag:g<0?-mag:0);float sg=bf(div_full(1.f,__fadd_rn(1.f,exp_approx(-g))));
         invalid|=!isfinite(dot)||!isfinite(g)||!isfinite(sg);
         if(__syncthreads_or(invalid)) { fault(a,LIE_PLE_GATE_STATUS,LIE_PLE_GATE);return; }
+        unsigned sg_bits=__bfloat16_as_ushort(__float2bfloat16_rn(sg));
+        unsigned sg_pair=sg_bits|(sg_bits<<16);
         float gss=0;
         for(unsigned c=0;c<dims/512;++c) {
             float v[4];
+            unsigned d=c*512+t*4;size_t at=(size_t)row*dims+d;
+            uint2 values=lie_bf16_vector::load4((const __nv_bfloat16*)a.buffers[LIE_PLE_VALUES].data+at);
+            uint2 rounded=make_uint2(lie_bf16_vector::multiply_pair(values.x,sg_pair),
+                                     lie_bf16_vector::multiply_pair(values.y,sg_pair));
 #pragma unroll
-            for(unsigned j=0;j<4;++j) { unsigned d=c*512+t*4+j;float source=load_bf(a,LIE_PLE_VALUES,(size_t)row*dims+d);v[j]=bf(__fmul_rn(sg,source));invalid|=!isfinite(source)||!isfinite(v[j]);put(a,LIE_PLE_GATED,base+s*dims+d,v[j]); }
+            for(unsigned j=0;j<4;++j) {
+                float source=lie_bf16_vector::component(values,j);
+                v[j]=lie_bf16_vector::component(rounded,j);
+                invalid|=!isfinite(source)||!isfinite(v[j]);
+            }
+            lie_bf16_vector::store4((__nv_bfloat16*)a.buffers[LIE_PLE_GATED].data+base+s*dims+d,
+                                    rounded);
             gss=__fadd_rn(gss,block_sum(square4(v),scratch));
         }
         if(__syncthreads_or(invalid||!isfinite(gss))) { fault(a,LIE_PLE_GATE_STATUS,LIE_PLE_GATE);return; }

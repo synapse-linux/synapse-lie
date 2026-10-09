@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected PLE gate vector transport — 2026-10-09
+
+The gate's four-channel key/hidden/value loads and gated output now use the
+same two-word BF16 vector shape visible in the retained original PTX. Norms
+use a four-FP32 vector when the borrowed pointer is 16-byte aligned, with the
+existing scalar fallback for the public four-byte alignment contract. Each
+gated product is a BF16 multiply, packed two per instruction on SM121. The
+dot and reduction order from the preceding correction are unchanged. Source
+and span checks pass; generated instructions, model values, faults and speed
+remain deferred. [Source receipt](benchmarks/2026-10-09/ple-gate-vector-source-r1.json).
+
 ## Selected PLE gate packed BF16 product — 2026-10-09
 
 The PLE gate dot now uses the original pair sequence: two FP32x2 normalization

@@ -53,6 +53,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   This is source correspondence only; current CUDA code generation, values and
   speed remain unverified.
   [Source receipt](benchmarks/2026-10-09/ple-gate-bf16-pair-source-r1.json).
+- [x] The selected PLE gate now loads complete four-channel key, hidden and
+  projected-value BF16 groups through the original two-word vector shape;
+  four FP32 norm entries use a conditional four-word vector load. It publishes
+  the four gated BF16 values as two words. The gated product uses the original
+  BF16-by-BF16 operation on each channel, implemented with two packed pairs.
+  Public norm spans retain their four-byte-aligned scalar fallback. Current
+  compilation, values and timing remain open.
+  [Source receipt](benchmarks/2026-10-09/ple-gate-vector-source-r1.json).
 - [x] Selected affine4 PLE embedding now restores the retained original PTX's
   128-byte raw-word transpose, independent output/sum dequantization and
   five-step 32-lane group sum. The prior four-lane/local-register reduction
