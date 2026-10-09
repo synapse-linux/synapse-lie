@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM r3 Qwen3.6 declaration and gate disposition — 2026-10-09 UTC
+
+The isolated Qwen3.6 antirez quantization owner has now supplied its thread ID
+and a fresh exact NON USE for the frozen GLM r3 SHA after the Q2 optimized
+strong closure. This is the third distinct fresh owner reply in the recorded
+four-owner set; Strix Point remains unconfirmed. The declaration is specific
+to r3 and grants no `.157` window. Separately, the `.155` original-weight
+functional gate found the r3 `all-imports` arm changes the 20th generated
+token. The frozen eight-command r3 plan therefore must not be admitted as a
+final quality/performance gate without replanning; the two byte-exact arms
+remain available for a narrower later rate comparison. No `.157` GLM stage,
+GPU job or lease is implied. [Peer record](../config/glm53-r3-fresh-peer-request-20261009-r1.json),
+[functional comparison](GLM53-FUNCTIONAL-155.md).
+
 ## GLM source-import functional gate on .155 — 2026-10-09 UTC
 
 The owner-reserved `.155` GPU completed a same-host original-weight quality

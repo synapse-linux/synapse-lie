@@ -28,13 +28,14 @@
       "through_strong_closure_five_fd_release_four_final_notices": true,
       "future_grant": false
     },
-    "qwen3.6-quantization-process": {
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3": {
       "owner": "isolated Synapse LIE Qwen3.6 quantization process",
-      "source": "three user-relayed exact owner declarations; source thread ID not supplied",
-      "exact_declarations_observed": 3,
-      "thread_id": null,
+      "source": "latest user-relayed exact owner declaration after Q2 optimized strong closure; explicitly identifies isolated Qwen3.6 role and thread",
+      "exact_declarations_observed": 4,
+      "thread_id": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
       "through_strong_closure_five_fd_release_four_final_notices": true,
-      "future_grant": false
+      "future_grant": false,
+      "acknowledged_q2_optimized_strong_closure_sha256": "e11b1dc0530c722f82a9b49290660c6eb17cc051ba23e7160311c2b94b78722f"
     }
   },
   "corrected_prior_claims": {
@@ -60,11 +61,19 @@
     "dgx_spark_exact_reply_observed": true,
     "qwen36_candidate_thread_queue_message": "01a12123-56f7-7310-b1ab-08e492c0406f",
     "strix_point_queue_message": "01a12123-6fd9-77c1-9189-d3485c817a1e",
-    "fresh_distinct_reply_count": 2,
-    "all_four_fresh_replies_observed": false
+    "fresh_distinct_reply_count": 3,
+    "all_four_fresh_replies_observed": false,
+    "qwen36_exact_reply_observed": true,
+    "qwen36_owner_role": "isolated Synapse LIE Qwen3.6 antirez quantization process on .155, not Qwen3.8 Q2/main"
   },
   "peer_revalidation_required_after_new_q2_window": true,
   "gpu_admitted": false,
   "remote_stage_started": false,
-  "future_grant": false
+  "future_grant": false,
+  "r3_quality_gate_superseded_by_155_result": {
+    "review_sha256": "168433bfcb85a93288d8b361b5ab38db30fc5dc51eeab7c5f0556552c837237a",
+    "all_imports_first_different_output_index_zero_based": 19,
+    "status": "do_not_admit_frozen_eight_command_gate_without_replanning",
+    "reason": "all-imports output divergence on same-host original-weight full-F32 comparison"
+  }
 }
