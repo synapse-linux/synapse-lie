@@ -22,6 +22,15 @@ lie_status lie_cuda_modelopt_graph_bucket(uint32_t capacity,uint32_t end,
  * graph pool. It never captures staging, sampling or State commit. */
 lie_status lie_cuda_modelopt_graph_create(lie_cuda_memory *,
     const lie_cuda_modelopt_graph_options *,lie_cuda_modelopt_graph **,lie_error *);
+/* Reuse the previously bound numerical operands for a captured row/parity
+ * at the current context bucket. A new bucket binds once; all descriptor
+ * storage is admitted at create and remains owned until graph close. */
+lie_status lie_cuda_modelopt_graph_bind(lie_cuda_modelopt_graph *,
+    const lie_qwen_modelopt_text_weights *,
+    const lie_cuda_modelopt_text_weights *,
+    const lie_cuda_modelopt_serial_bind *,
+    lie_cuda_modelopt_layer_args *,uint32_t,
+    lie_cuda_modelopt_compute_args *,lie_error *);
 /* Original first-key order: eager compute, completed device barrier,
  * thread-local capture on the shared private pool, completed barrier, replay.
  * Later matching keys only replay. A first key may block the creator during

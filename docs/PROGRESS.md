@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt graph replay descriptor cache — 2026-10-09
+
+The C17 ModelOpt graph owner now retains the last context-bucket numerical
+binding for each row/parity pair and reuses it on matching graph replays.
+Changing bucket or operand owner rebinds once. All binding metadata is
+reserved and charged at graph construction. Strict C17 syntax passes locally;
+CUDA graph/eager equality and measured performance remain open.
+
 ## ModelOpt serial callback stop — 2026-10-09
 
 The C17 serial request owner now accepts an early client stop after `take`

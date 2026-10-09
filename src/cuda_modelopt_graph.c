@@ -14,6 +14,16 @@ typedef struct {
     lie_cuda_graph_capture capture;
     uint32_t rows,parity,context;
 } graph_entry;
+typedef struct {
+    uint32_t valid,context;
+    const lie_qwen_modelopt_text_weights *catalogue;
+    const lie_cuda_modelopt_text_weights *weights;
+    const lie_cuda_qwen_slot_view *state;
+    const lie_cuda_qwen_buffers_view *buffers;
+    const lie_cuda_modelopt_scratch_view *scratch;
+    lie_cuda_modelopt_compute_args compute;
+    lie_cuda_modelopt_layer_args *layers;
+} graph_binding;
 struct lie_cuda_modelopt_graph {
     pthread_t owner;int device;
     lie_cuda_modelopt_graph_options options;
@@ -21,6 +31,8 @@ struct lie_cuda_modelopt_graph {
     lie_cuda_graph_context *context;
     graph_entry *entries;
     lie_cuda_modelopt_layer_args *layers;
+    graph_binding *bindings;
+    lie_cuda_modelopt_layer_args *binding_layers;
     uint32_t entry_count,buckets,failed;
     uint64_t captures,eager_warmups,replays,metadata_bytes;
 };
@@ -63,8 +75,12 @@ lie_status lie_cuda_modelopt_graph_create(lie_cuda_memory *memory,
     uint32_t buckets=1;
     for(uint64_t bound=8192;bound<o->capacity;bound*=2)++buckets;
     uint64_t count=(uint64_t)2*buckets*o->max_rows;
+    uint64_t binding_count=(uint64_t)2*o->max_rows;
+    uint64_t descriptors=binding_count*o->layers;
     uint64_t bytes=sizeof(lie_cuda_modelopt_graph)+
         count*sizeof(graph_entry)+(uint64_t)o->layers*sizeof(lie_cuda_modelopt_layer_args)+
+        binding_count*sizeof(graph_binding)+
+        descriptors*sizeof(lie_cuda_modelopt_layer_args)+
         lie_cuda_graph_context_storage();
     if(count>UINT32_MAX || bytes>SIZE_MAX || bytes>o->metadata_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt graph metadata exceeds budget");
@@ -78,8 +94,12 @@ lie_status lie_cuda_modelopt_graph_create(lie_cuda_memory *memory,
     g->metadata_bytes=bytes;g->failed=1;
     g->entries=calloc((size_t)count,sizeof(*g->entries));
     g->layers=calloc(o->layers,sizeof(*g->layers));
-    if(!g->entries || !g->layers)
+    g->bindings=calloc((size_t)binding_count,sizeof(*g->bindings));
+    g->binding_layers=calloc((size_t)descriptors,sizeof(*g->binding_layers));
+    if(!g->entries || !g->layers || !g->bindings || !g->binding_layers)
         return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt graph key table");
+    for(uint32_t i=0;i<(uint32_t)binding_count;++i)
+        g->bindings[i].layers=g->binding_layers+(size_t)i*o->layers;
     lie_status s=lie_cuda_graph_context_create(memory,
         lie_cuda_graph_context_storage(),&g->context,e);
     if(s!=LIE_OK)return s;
@@ -122,6 +142,30 @@ static lie_status entry(lie_cuda_modelopt_graph *g,
             return fail(e,LIE_BACKEND_FAILED,"ModelOpt graph key retains an incomplete capture");
     } else {q->rows=bind->rows;q->parity=parity;q->context=context;}
     *out=q;return LIE_OK;
+}
+static graph_binding *binding(lie_cuda_modelopt_graph *g,
+    const graph_entry *q) {
+    return g->bindings+(size_t)q->parity*g->options.max_rows+q->rows-1;
+}
+lie_status lie_cuda_modelopt_graph_bind(lie_cuda_modelopt_graph *g,
+    const lie_qwen_modelopt_text_weights *catalogue,
+    const lie_cuda_modelopt_text_weights *weights,
+    const lie_cuda_modelopt_serial_bind *bind,
+    lie_cuda_modelopt_layer_args *layers,uint32_t layer_capacity,
+    lie_cuda_modelopt_compute_args *out,lie_error *e) {
+    lie_status s=check(g,0,e);if(s!=LIE_OK)return s;
+    if(!catalogue || !weights || !bind || !layers || !out)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt graph binding operands");
+    graph_entry *q=NULL;s=entry(g,bind,&q,e);if(s!=LIE_OK)return s;
+    graph_binding *b=binding(g,q);
+    if(q->capture.finished && b->valid && b->context==q->context &&
+       b->catalogue==catalogue && b->weights==weights &&
+       b->state==bind->state && b->buffers==bind->buffers &&
+       b->scratch==bind->scratch) {
+        *out=b->compute;return LIE_OK;
+    }
+    return lie_cuda_modelopt_bind_serial_compute(catalogue,weights,bind,
+        layers,layer_capacity,out,e);
 }
 lie_status lie_cuda_modelopt_graph_forward(lie_cuda_modelopt_graph *g,
     const lie_qwen_modelopt_text_weights *catalogue,
@@ -168,9 +212,20 @@ lie_status lie_cuda_modelopt_graph_forward(lie_cuda_modelopt_graph *g,
     }
     if(g->replays==UINT64_MAX)
         return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt graph replay counter exhausted");
+    if(compute->layer_count!=g->options.layers || !compute->layer)
+        return fail(e,LIE_INVALID,
+            "ModelOpt graph received an incomplete layer binding");
     s=lie_cuda_graph_capture_launch(g->context,&q->capture,
         bind->buffers->stream,e);
     if(s!=LIE_OK) {g->failed=1;return s;}
+    graph_binding *b=binding(g,q);
+    if(compute->layer!=b->layers)
+        memcpy(b->layers,compute->layer,
+            (size_t)g->options.layers*sizeof(*b->layers));
+    b->compute=*compute;b->compute.layer=b->layers;
+    b->catalogue=catalogue;b->weights=weights;
+    b->state=bind->state;b->buffers=bind->buffers;
+    b->scratch=bind->scratch;b->context=q->context;b->valid=1;
     ++g->replays;return LIE_OK;
 }
 lie_status lie_cuda_modelopt_graph_snapshot(lie_cuda_modelopt_graph *g,
@@ -194,6 +249,7 @@ lie_status lie_cuda_modelopt_graph_close(lie_cuda_modelopt_graph **out,
         }
         s=lie_cuda_graph_context_close(&g->context,e);if(s!=LIE_OK)return s;
     }
+    free(g->binding_layers);free(g->bindings);
     free(g->layers);free(g->entries);free(g);*out=NULL;
     return LIE_OK;
 }

@@ -9,6 +9,8 @@ Graph capture qualification and GPU parity tests remain open.
 Decode graph capture is now connected in source by row/parity/context key,
 with eager warmup on a new key and replay on subsequent windows. Its CUDA
 build, eager/graph equality and performance remain unverified.
+Captured decode rows also retain their C17 layer bindings for the active
+context bucket, avoiding a full host-side rebinding on each graph replay.
 The model owner now runs startup warm before reporting ready: it captures
 decode widths at both recurrent bank parities, then runs the synthetic prompt
 and resets State. Higher context buckets can still capture on first use.

@@ -82,8 +82,11 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
         return bad(e,"Invalid ModelOpt serial stage/compute/commit window");
     *ready=0;
     lie_cuda_modelopt_compute_args compute;
-    lie_status s=lie_cuda_modelopt_bind_serial_compute(a->catalogue,a->weights,
-        a->resources,a->layers,a->layer_capacity,&compute,e);
+    lie_status s=a->graph?
+        lie_cuda_modelopt_graph_bind(a->graph,a->catalogue,a->weights,
+            a->resources,a->layers,a->layer_capacity,&compute,e):
+        lie_cuda_modelopt_bind_serial_compute(a->catalogue,a->weights,
+            a->resources,a->layers,a->layer_capacity,&compute,e);
     if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_faults_prepare(&compute,a->faults,e);
     if(s!=LIE_OK)return s;

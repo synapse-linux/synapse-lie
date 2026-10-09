@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt graph replay binding — source conversion, 2026-10-09
+
+The pinned Python `Graphs.forward` replays a captured key without rebuilding
+the numerical layer descriptors. The C17 graph owner now retains bounded
+bindings by `(rows, GDN parity)` for the active context bucket. A bucket
+change binds once; subsequent matching replays reuse the original operand
+descriptors while staging, fault sealing, sampling and commit remain outside
+the graph. The binding storage is charged at graph creation. This removes one
+known host-side O(layers) rebinding cost; C17 still validates the completed
+fault/commit descriptors each round. No throughput gain or numerical equality
+is claimed until the postponed CUDA qualification.
+
 ## ModelOpt serial callback stop — source conversion, 2026-10-09
 
 The serial request can now stop immediately after the client takes a completed
