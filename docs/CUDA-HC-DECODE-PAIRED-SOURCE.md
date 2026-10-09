@@ -52,6 +52,24 @@ MMAs. Native still has fewer `LDSM` and CTA barriers due different
 shared/register transport; this correction does not certify dynamic values
 or throughput.
 
+The selected original PTX makes one transport difference concrete. In down,
+the first dequantized B tile is converted with `cvt.rn.bf16.u32`, written with
+`st.shared.b16`, then read with `ldmatrix` before the four ordered MMAs
+(`_qmm_hcdown.ptx`, lines 698–786). Up/mix uses the same convert/store/load
+sequence before its two MMAs (`_qmm_upmix.ptx`, lines 295–341). Native
+`qmm_tiled_operand::pairs` extracts the same 4-bit integers and forms B
+registers with `sub.rn.bf16x2` of `128 + q` and `128`, then feeds those
+registers directly to the same BF16 MMA operands. Every q in 0..15 and the
+subtraction result are exactly representable in BF16. Native still loads A
+through `ldmatrix`; it does not need the original's B shared publication and
+reload barrier. This accounts for an identifiable class of the extra original
+matrix loads/barriers; the static count difference is not an omitted dot or
+precision conversion. The original PTX hashes are recorded above; inspected
+native PTX SHA-256 is
+`7e25cfd1c64263d3940f674e8e27ca50327be8ec6317acff448a59529ca9d074`.
+This is a source/PTX operand-path classification, not proof of emitted runtime
+register contents, async safety or numerical parity.
+
 The earlier [pair-wait correction](benchmarks/2026-10-09/hc-pair-wait-source.json)
 moves the native async wait to the beginning of each GPI2 outer iteration.
 The original selected down/up TTGIR also waits once for both groups in a pair.

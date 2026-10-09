@@ -156,8 +156,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   112 commits. The later `47728279` correction restores the 16 masked
   four-byte zero-fill copies: original and current up/mix now each emit 56
   four-byte and 56 eight-byte copies, including 16 `!PT` masked copies of
-  each width. Shared matrix loads/barriers still differ; dynamic scheduling
-  and register values remain unverified. No model run qualifies this change.
+  each width. Shared matrix loads/barriers still differ: selected original
+  PTX publishes exact BF16 nibble values to shared B storage and reloads
+  them with `ldmatrix`, whereas native forms the same 0..15 B values in
+  registers and feeds them directly to MMA. This identifies a transport
+  difference, not a missing numerical operation. Dynamic scheduling and
+  register values remain unverified. No model run qualifies this change.
   [Source mapping](CUDA-HC-DECODE-PAIRED-SOURCE.md),
   [final generated receipt](benchmarks/2026-10-09/mlx-hc-upmix-zero-fill-47728279-r1.json).
 - [x] Selected HC tiled down/up-mix A shared tiles and MMA A/B/C fragment
@@ -339,8 +343,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   SASS now matches the original's 56 four-byte and 56 eight-byte static
   copies, including 16 `!PT` zero-fill copies of each width, plus 112 async
   commits and 80 BF16 MMAs. Down's original 6/12 copy split and eight MMAs
-  remain. Shared matrix-load/barrier counts, dynamic execution and numerical
-  results remain open. [Build/SASS receipt](benchmarks/2026-10-09/mlx-hc-upmix-zero-fill-47728279-r1.json),
+  remain. The original's extra B shared-store/`ldmatrix` path explains an
+  identifiable class of matrix-load/barrier differences; dynamic execution
+  and numerical results remain open. [Build/SASS receipt](benchmarks/2026-10-09/mlx-hc-upmix-zero-fill-47728279-r1.json),
   [current coordinate receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates-47728279.json).
 - [x] The selected original KV8 `_chunks` PTX and current
   `chunks_storage<true,5,true,false>` source/PTX now have an exhaustive
