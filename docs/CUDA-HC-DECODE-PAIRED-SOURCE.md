@@ -22,9 +22,11 @@ coordinate and 1,024/2,048 output counts intact. The retained down/up PTX SHA-25
 `349a9264d1286261206413328af19895a2b8116745f7e05691522a2f3df7bb9c`
 and `ade1d473c0fa3fa4c487ede9f12eacb3a1af1d5e27b8cfc8756c3aebcc4e920b`.
 No mathematical operation, result layout,
-C17 reactive owner or public ABI changes. This source has not been compiled
-or run. Installed generated scheduling, numerical values and speed remain
-separate acceptance questions.
+C17 reactive owner or public ABI changes. The later
+[dedicated `.158` build](benchmarks/2026-10-09/mlx-hc-tail-build-a7a3a844-r1.json)
+compiled and linked this source with the GPU hidden. It has not run the model.
+Installed generated scheduling, numerical values and speed remain separate
+acceptance questions.
 
 The earlier [pair-wait correction](benchmarks/2026-10-09/hc-pair-wait-source.json)
 moves the native async wait to the beginning of each GPI2 outer iteration.

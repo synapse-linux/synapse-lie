@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected HC masked-tail CUDA build — 2026-10-09
+
+The `a7a3a844` HC async input-class and masked-tail correction compiles and
+links `synapse-lie-bench` on dedicated `.158` with the GPU hidden. The
+supervisor, child and build exit 0. Independent postflight confirms both
+source hashes and the binary hash, the original lease free, no owned live
+process and no GPU compute client. Six thermal samples report zero violations.
+The reused build tree still embeds an older build label. No model run,
+generated HC scheduling analysis, numerical acceptance or performance result
+is implied. [Exact receipt](benchmarks/2026-10-09/mlx-hc-tail-build-a7a3a844-r1.json).
+
 ## Selected HC async input-class commits and pair refill — 2026-10-09
 
 The selected affine4 HC shared down/up-mix now follows the retained original
@@ -15,7 +26,7 @@ groups refill after the current GPI2 pair's ordered dot/scale/bias consumers,
 as in the original TTGIR. The C17 owner, arithmetic and public ABI are
 unchanged. The source-bound HC MMA-coordinate and async-pair verifier exits 0
 with its previous A/B/C counts and the original 12/8 prologue commits.
-This is uncompiled source correspondence; emitted GPU scheduling,
+The later build above compiles this source; emitted GPU scheduling,
 numerical equality and throughput remain
 open. [HC source mapping](CUDA-HC-DECODE-PAIRED-SOURCE.md),
 [current verifier receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates-current.json).

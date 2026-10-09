@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` HC masked-tail build closed — 2026-10-09
+
+Checkpoint `a7a3a844` compiled and linked `synapse-lie-bench` under the
+original `.158` lease `66306/35395086` with `CUDA_VISIBLE_DEVICES=-1`.
+Supervisor, child and build exit 0. Independent postflight matches source
+and binary hashes, reacquires the same free lease, and finds no owned live
+process or GPU compute client. Six telemetry samples have zero violations.
+The evidence is collected locally and hash checked. No model or benchmark
+ran, this window is closed and it grants no future `.158` admission. No
+`.157` action occurred.
+[Exact receipt](benchmarks/2026-10-09/mlx-hc-tail-build-a7a3a844-r1.json).
+
 ## Dedicated `.158` common-attention source build closed — 2026-10-09
 
 The `4f63be95` one-file CUDA attention update compiled and linked

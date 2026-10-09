@@ -114,8 +114,8 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   An exhaustive HOST check confirms unchanged up/mix ACT shared bytes. Native
   now submits masked groups 10–13 with admitted base pointers, empty/zero-fill
   commits and constant pair waits, as in the original TTGIR/PTX. Generated
-  scheduling remains unverified. No CUDA build or model run
-  qualifies this change. [Source mapping](CUDA-HC-DECODE-PAIRED-SOURCE.md).
+  scheduling remains unverified. The later `.158` CUDA build links this source;
+  no model run qualifies it. [Source mapping](CUDA-HC-DECODE-PAIRED-SOURCE.md).
 - [x] Selected HC tiled down/up-mix A shared tiles and MMA A/B/C fragment
   coordinates now have a hash-pinned symbolic source/ISA check: complete
   512-BF16-cell A tiles, 20,480 down A/B coordinates, 20,480 up A coordinates
@@ -272,6 +272,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   not establish numerical, injected-fault, current-original or performance
   acceptance. The reused build tree retains an older embedded build label.
   [Build and PTX receipt](benchmarks/2026-10-09/mlx-attention-build-4f63be95-r1.json).
+- [x] Checkpoint `a7a3a844` compiles and links the selected HC input-class
+  commits, original copy widths and masked async tail on dedicated `.158`.
+  Supervisor, build and child exit 0; independent postflight matches both
+  source hashes and the binary, finds the original lease free, no owned
+  processes and no GPU compute client. The reused build label is stale. No
+  current HC model run, generated-layout proof or benchmark follows from this
+  build. [Build receipt](benchmarks/2026-10-09/mlx-hc-tail-build-a7a3a844-r1.json).
 - [x] The selected original KV8 `_chunks` PTX and current
   `chunks_storage<true,5,true,false>` source/PTX now have an exhaustive
   shared-address transport check across all 128 lanes. K scale/code writer and
@@ -2510,7 +2517,9 @@ numerical behavior or model execution.
   four raw groups, consumption-time down H/SCALE normalization, explicit whole
   B/A register loans before slot reuse, g+4 prefetch and decreasing tail waits.
   Guarded/unguarded actual tiled launch wrappers select the paired executor,
-  including one-row down and up/mix after the current source correction.
+  including one-row down and up/mix after the current source correction. The
+  later input-class commits use constant original pair waits and masked tail
+  commits rather than the earlier decreasing tail allowance.
 - [x] Shared Triton-derived FP32 exp/full-div/sigmoid/SiLU source. Actual
   separate/fused/tiled HC uses the pinned lowering with original caller BF16
   boundaries; attention/PLE/router reuse the same helper. Original CUDA
@@ -2526,10 +2535,12 @@ numerical behavior or model execution.
   register-layout acceptance against the actual installed specialization:
   eligible loads/first-use distances, optimized commits/waits, copy widths,
   shared conversions and generated resources are not proven by source policy.
-- [ ] Close the complete engine/benchmark integration build, then validate
-  original/native operation/dispatch correspondence. Fix concrete missing bodies
-  or bindings when found rather than repeat audits of already compared regions.
-  Current checks do not certify every shape or generated instruction.
+- [x] The selected complete engine/benchmark target links at `a7a3a844` after
+  the two HC headers changed from the previously linked `4f63be95` base.
+  Original/native operation and dispatch correspondence still needs separate
+  acceptance. Fix concrete missing bodies or bindings when found rather than
+  repeat audits of already compared regions. Current checks do not certify
+  every shape or generated instruction.
 
 ### Separate native text frontend work
 
