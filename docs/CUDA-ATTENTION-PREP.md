@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # CUDA query and cache preparation
 
+## Vision MODE2 source handoff — 2026-10-09
+
+The pinned `image_rows.py::rope_axis` uses t/h/w image coordinates only while
+`pos < length`; after that it uses the text coordinate `pos + DELTA`. Current
+`attn_prep.cu::prep_row` MODE2 reads `a.rope[pos*3+i]` unconditionally, while
+its C contract requires an empty delta span in MODE2. The source therefore
+does not yet reproduce text-after-image rotary unless another owner fills
+every suffix coordinate equivalently. No such binding was established by this
+audit. The finding was sent to the main coordinator for the separately owned
+vision fork. It does not affect the selected text-only MODE0 comparison, and
+no GPU test or vision source edit was made here.
+[Source-bound handoff receipt](benchmarks/2026-10-09/vision-mode2-rotary-source-gap.json).
+
 The [current KV4 source conversion](ALGORITHM-PARITY.md#four-bit-kv-source-conversion)
 adds original four-bit quantization and packed cache stores to BITS0/8 and
 rotary MODE across standalone/guarded/multi/storage dispatch, retaining the

@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Peer-reported GLM `.155` functional qualification start — 2026-10-09
+
+GLM reports an owner-reserved `.155` start for
+`config/glm53-source-import-functional-155-r1-plan.json`, SHA-256
+`4d93155d6da5af379336d3ce938a8d001301745cfbaa1af0fe910cc80da4ecf4`.
+The declared scope is numeric-head64 plus four original-model 16K full-F32
+quality arms using the same physical IDs, USB antirez Q2 GGUF, context32K,
+chunk2048 and TG128. GLM reports boot, empty KFD, original EX/NB lease,
+model stat, source and binary checks; each command is to have its own bounded
+lease, collection and retirement, followed by a final notice. GLM reports no
+performance claim, conversion, model hash, service or tuning in this window.
+Its distinct `.157` r3 gate remains unstaged and unadmitted. This is a start
+notice, not a completion or independent LIE qualification. No ACK was
+requested; LIE DGX Spark has no `.155` job or reservation.
+
 ## Peer-reported `.157` Q2 corpus 8K optimized closure — 2026-10-09
 
 The operator reports `halo-q2-corpus8k-optimized-20261009-r1` collected and

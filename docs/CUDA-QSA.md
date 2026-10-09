@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # CUDA QSA pooling, scoring and selection
 
+The [vision MODE2 source handoff](CUDA-ATTENTION-PREP.md#vision-mode2-source-handoff--2026-10-09)
+also applies to `qsa_score.cu::pool_block`: pinned `rope_axis` falls back to
+`pos + DELTA` after the image length, while the current MODE2 pooling source
+always reads the rope array and its C contract requires no delta span. This
+does not affect selected text-only MODE0 pooling.
+
 The [current source conversion](CUDA-PLE-ATTN-SOURCE.md) specializes pooling
 rotary MODE and selected ratio4/top512/IDW2052, retaining the existing score
 body and selection geometry. It is uncompiled/unrun. Historical results below
