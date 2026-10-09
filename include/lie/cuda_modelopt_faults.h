@@ -11,6 +11,10 @@ extern "C" {
  * It includes embedding, every PLE, attention branch and per-layer MoE cell,
  * plus the optional multi-end gather. Prompt tiles use their sticky U32,
  * which retains errors from earlier tiles after row scratch is reused.
+ * Retained producer status spans must be disjoint across decoder layers;
+ * row/plan scratch cannot be reused between layers without a retained final
+ * status. The PLE upstream alias of the preceding MoE cell is read through
+ * that MoE entry only.
  * Caller allocates/retains the collector's pinned and device workspaces. */
 /* Upper bound for descriptor arrays before a compute descriptor exists.
  * Includes one embedding, one optional gather, all PLE and decoder faults,

@@ -13,6 +13,21 @@ core kernel ORs those device status arrays, then copies one U32 to pinned
 HOST storage. The owner must arm/observe a completion frontier and require
 zero before publishing logits or State. Failure after any submission still
 requires poison and drain. This diagnostic launch changes no model arithmetic.
+The preflight rejects overlapping producer statuses: a later attention or
+PLE layer cannot reset an earlier layer's fault before the final reduction.
+The deliberate PLE upstream alias is represented by the previous MoE cell.
+ModelOpt scratch ABI 4 now allocates one persistent status region for all PLE
+and attention ordinals. The serial binder carves disjoint cells directly from
+that region; the caller no longer needs to supply an unverified array of
+fault spans. This resource is budgeted with numerical scratch and remains
+borrowed through completion. Its rows are sized for the admitted window;
+prompt attention reuses row scratch only within a single layer, where the
+tile-control sticky cell retains faults from earlier tiles.
+The same scratch owner now budgets full-window prompt GDN Q/K/V/gate/beta/Y
+buffers once and reuses them across sequential linear layers. The serial
+binder takes those spans from scratch and borrows the mutable HOST State.cur
+for the original per-layer flip; it no longer needs a separate caller-defined
+GDN work array. The prepared shift launch remains caller-owned.
 
 The PLE upstream guard is now bound to the previous layer's distinct MoE
 fault cell. At decoder layer zero, its standalone guard is reset on the
@@ -27,7 +42,8 @@ original-weight numerical parity and performance remain unqualified.
 The original grouped-expert plan resets its 12-byte counts/status cell on
 each MoE call. A single shared cell would therefore lose an earlier layer's
 fault before the outer owner could inspect the completed forward. ModelOpt
-scratch ABI 3 now admits a 16-byte-aligned cell per decoder layer; both plain
+scratch ABI 3 introduced a 16-byte-aligned cell per decoder layer, retained
+in current ABI 4; both plain
 and mixed-face MoE binders pass that layer's cell to the unchanged numerical
 launches. Whole-chain validation rejects overlapping cells. This changes
 only status storage, not expert arithmetic, launch count or Python layer

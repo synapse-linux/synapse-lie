@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_SCRATCH_ABI 3u
+#define LIE_CUDA_MODELOPT_SCRATCH_ABI 4u
 typedef enum {
     LIE_MODELOPT_SCRATCH_DOWN_F32,
     LIE_MODELOPT_SCRATCH_HC_DOWN_PARTIALS,
@@ -24,6 +24,13 @@ typedef enum {
     LIE_MODELOPT_SCRATCH_GATHER_STATUS,
     LIE_MODELOPT_SCRATCH_EMBEDDING_STATUS,
     LIE_MODELOPT_SCRATCH_MOE_COUNTS,
+    LIE_MODELOPT_SCRATCH_FAULT_WORK,
+    LIE_MODELOPT_SCRATCH_GDN_Q,
+    LIE_MODELOPT_SCRATCH_GDN_K,
+    LIE_MODELOPT_SCRATCH_GDN_V,
+    LIE_MODELOPT_SCRATCH_GDN_G,
+    LIE_MODELOPT_SCRATCH_GDN_BETA,
+    LIE_MODELOPT_SCRATCH_GDN_Y,
     LIE_MODELOPT_SCRATCH_COUNT
 } lie_cuda_modelopt_scratch_id;
 typedef struct {
@@ -48,6 +55,10 @@ typedef struct {
  * bank partials at their earlier stage. Sequential layers reuse the arrays.
  * One 16-byte-aligned counts cell per decoder layer retains each routed
  * expert fault until completion, despite the numerical plan's per-call reset.
+ * A separate status region retains PLE and attention faults per ordinal;
+ * decoder layers cannot overwrite each other's diagnostics before sealing.
+ * Prompt GDN Q/K/V/gate/beta/Y work is allocated once for the row window
+ * and reused sequentially across its linear decoder layers.
  * moe_prefill=2 follows prefill; 0/1 selects the original independent MoE
  * pair format. The serial decode Buffer uses prefill=0, moe_prefill=1.
  * MXFP8 prompt runs conservatively plan their lane fallback if

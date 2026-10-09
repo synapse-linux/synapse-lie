@@ -77,8 +77,8 @@ lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *,
 /* A no-cut prompt segment uses the original front/chain/back numerical path.
  * The original front allocates Q/K/V/gate/beta for the prompt chunk, rather
  * than borrowing the State's decode-sized GDNScratch. Numerical Y is a
- * separate device loan too. The caller lends a
- * mutable State.cur array for the original per-layer bank flip after the
+ * separate device loan too. The scratch owner supplies these work arrays;
+ * mutable State.cur tracks the original per-layer bank flip after the
  * shift is queued. This source path is not graph-capture safe yet. */
 typedef struct {
     lie_cuda_span q,k,v,g,beta,y;
@@ -127,9 +127,9 @@ lie_status lie_cuda_modelopt_bind_compute(const lie_qwen_modelopt_text_weights *
     uint32_t rows,uint32_t end_count,uint32_t last,uint32_t logits,float epsilon,
     lie_cuda_modelopt_compute_args *,lie_error *);
 /* Assemble every text decoder layer in catalogue order for one TP1 serial
- * segment. `attention` is indexed by attention ordinal; `ple_status` holds
- * four device U32 words per PLE ordinal. Their capacities are checked before
- * indexing. `position` is the State's HOST position at segment start. Prompt
+ * segment. Per-ordinal attention and PLE fault work is carved from the
+ * scratch owner's durable status allocation. `position` is the State's HOST
+ * position at segment start. Prompt
  * attention uses position+rows for exact tile ends; decode uses `context` as
  * an optional graph bucket (zero means position+rows). The resident model
  * supplies the one shared RoPE array. GDN
@@ -140,15 +140,12 @@ lie_status lie_cuda_modelopt_bind_compute(const lie_qwen_modelopt_text_weights *
 typedef struct {
     const lie_cuda_qwen_slot_layout *state_layout;
     const lie_cuda_qwen_slot_view *state;
+    uint32_t *cur; /* mutable HOST State.cur, same address as state->cur */
     const lie_cuda_qwen_buffers_view *buffers;
     const lie_cuda_modelopt_scratch_view *scratch;
     const lie_cuda_gdn_launch *gdn_launch;
     const lie_cuda_window_shift_launch *shift_launch;
-    const lie_cuda_modelopt_gdn_prefill_work *gdn_prefill;
-    const lie_cuda_modelopt_attn_work *attention;
     const lie_cuda_modelopt_moe_launches *moe_launches;
-    const lie_cuda_span *ple_status;
-    uint32_t attention_capacity,ple_status_capacity;
     uint32_t rows,position,context,kv_bits,end_count,last,logits;
 } lie_cuda_modelopt_serial_bind;
 lie_status lie_cuda_modelopt_bind_serial_compute(

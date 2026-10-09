@@ -5,7 +5,9 @@ ModelOpt step ABI 2 requires a `lie_cuda_status_collect_args` workspace.
 `lie_cuda_modelopt_faults_capacity` gives an upper descriptor bound before
 binding; allocate that many pinned HOST and DEVICE descriptors plus separate
 DEVICE and pinned HOST U32 results. `lie_cuda_modelopt_faults_prepare` fills
-the pinned list and preflights all spans before staging. The step queues the
+the pinned list and preflights all spans before staging. Producer status spans
+must be disjoint through completion, including across decoder layers; the
+previous MoE fault used as a PLE upstream guard is listed only once. The step queues the
 generic reducer and one D2H result copy after compute/commit. The caller
 arms `lie_cuda_completion` after submission, retains every loan until it
 reports ready, then rejects a nonzero `host_result` before publishing any
@@ -14,7 +16,19 @@ queue error poisons the outer owner. PLE upstream guards alias the previous
 layer's MoE fault cell; the first layer's independent guard is reset before
 embedding. [Scope](ALGORITHM-PARITY.md#modelopt-completed-fault-boundary--2026-10-09).
 
-ModelOpt scratch ABI 3 reserves 16 aligned DEVICE bytes per decoder layer
+ModelOpt scratch ABI 4 budgets a durable DEVICE status region for each PLE
+and attention ordinal. `lie_cuda_modelopt_status_work_borrow` carves four PLE
+U32 cells and the attention scalar/row/tile cells from this region without
+GPU work. The serial binder invokes it directly; its resource descriptor no
+longer accepts external fault-span arrays. All cells remain live through the
+step's completed diagnostic. Prompt row scratch is reused across tiles only
+within its own layer, with the sticky tile cell preserving earlier failures.
+The owner also budgets prompt GDN Q/K/V/gate/beta/Y for the admitted row
+window. The serial binder borrows these spans and requires a mutable HOST
+State.cur pointer identical to the held State view. Its prepared window-shift
+launch remains an external device-owner resource.
+
+ModelOpt scratch ABI 4 reserves 16 aligned DEVICE bytes per decoder layer
 for the grouped-expert plan's 12-byte counts/fault cell. The serial binder
 passes one distinct cell to each layer's unchanged NVFP4 numerical path;
 whole-chain validation rejects overlap. The step's status collector reads all
@@ -54,9 +68,9 @@ partial enqueue failure. [Scope](ALGORITHM-PARITY.md#modelopt-serial-accepted-pr
 `lie_cuda_modelopt_bind_serial_compute` constructs one ordered TP1 text
 segment from a borrowed catalogue, resident model, shared buffer/ModelOpt
 scratch views and State/cache work. The caller retains the output layer
-array, attention work array, four device U32 words per PLE, State and all
-other loans through actual completion. Array capacities are explicit and
-checked before indexing. RoPE is bound from the resident model. A failed
+array, State and all other loans through actual completion. Distinct
+attention/PLE status cells are carved from the scratch owner. RoPE is bound
+from the resident model. A failed
 bind leaves the output layer array undefined; no GPU work is submitted.
 Serial prompt GDN shifts each State convolution window before the projection
 workspace is reused, then flips its bound State bank. The caller must rebind

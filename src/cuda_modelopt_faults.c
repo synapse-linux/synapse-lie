@@ -3,6 +3,7 @@
 #include "lie/cuda_modelopt_faults.h"
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 static lie_status bad(lie_error *e,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
     return LIE_INVALID;
@@ -16,6 +17,11 @@ static lie_status add(lie_cuda_status_collect_args *out,lie_cuda_span span,
         return bad(e,"ModelOpt fault descriptor capacity or status span is invalid");
     out->host_sources[out->count++]=(lie_cuda_status_source){(const uint32_t*)span.data,count};
     return LIE_OK;
+}
+static int by_address(const void *left,const void *right) {
+    uintptr_t a=(uintptr_t)((const lie_cuda_status_source*)left)->words;
+    uintptr_t b=(uintptr_t)((const lie_cuda_status_source*)right)->words;
+    return (a>b)-(a<b);
 }
 lie_status lie_cuda_modelopt_faults_capacity(const lie_qwen_modelopt_text_weights *catalogue,
     uint32_t *out,lie_error *e) {
@@ -43,7 +49,8 @@ lie_status lie_cuda_modelopt_faults_prepare(const lie_cuda_modelopt_compute_args
         const lie_cuda_modelopt_layer_args *layer=compute->layer+i;
         if(layer->has_ple) {
             const lie_cuda_span *p=layer->ple.ple.buffers;
-            ADD(p[LIE_PLE_UPSTREAM_STATUS],1);
+            /* At layer zero the upstream word is reset to zero. Later it is
+             * the previous layer's MoE cell, already listed below. */
             ADD(p[LIE_PLE_EMBED_STATUS],1);
             ADD(p[LIE_PLE_GATE_STATUS],1);
             ADD(p[LIE_PLE_STATUS],1);
@@ -70,5 +77,16 @@ lie_status lie_cuda_modelopt_faults_prepare(const lie_cuda_modelopt_compute_args
     if(compute->finish.prefill && compute->finish.end_count>1)
         ADD(compute->finish.gather_status,1);
 #undef ADD
+    /* These are retained producer statuses, not scratch that can be reused
+     * across decoder layers. Otherwise a later reset could erase an earlier
+     * failure before the final collector reads it. The one intentional PLE
+     * upstream alias was omitted above. */
+    qsort(out->host_sources,out->count,sizeof(*out->host_sources),by_address);
+    for(uint32_t i=1;i<out->count;++i) {
+        uintptr_t prior=(uintptr_t)out->host_sources[i-1].words;
+        uintptr_t next=(uintptr_t)out->host_sources[i].words;
+        if(next-prior<(uint64_t)out->host_sources[i-1].count*4)
+            return bad(e,"ModelOpt decoder status cells overlap or are reused");
+    }
     return lie_cuda_status_collect_validate(out,e);
 }

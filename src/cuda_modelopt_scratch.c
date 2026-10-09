@@ -4,6 +4,7 @@
 #include "lie/cuda_modelopt_face.h"
 #include "lie/cuda_modelopt_hc.h"
 #include "lie/cuda_nvfp4_shared.h"
+#include "lie/cuda_gdn.h"
 #include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -137,6 +138,26 @@ lie_status lie_cuda_modelopt_scratch_plan(const lie_qwen_modelopt_text_weights *
     l.bytes[LIE_MODELOPT_SCRATCH_GATHER_STATUS]=4;
     l.bytes[LIE_MODELOPT_SCRATCH_EMBEDDING_STATUS]=4;
     l.bytes[LIE_MODELOPT_SCRATCH_MOE_COUNTS]=(uint64_t)cfg->layers*16;
+    uint64_t tile=o->prefill?(o->rows<256?o->rows:256):o->rows;
+    uint32_t attention=0;
+    for(uint32_t i=0;i<cfg->layers;++i)
+        attention+=cfg->layer_types[i]==LIE_QWEN_ATTENTION;
+    l.bytes[LIE_MODELOPT_SCRATCH_FAULT_WORK]=(uint64_t)cfg->ple_count*16+
+        (uint64_t)attention*(24+16*tile);
+    if(o->prefill && attention<cfg->layers) {
+        lie_cuda_gdn_args g={.abi_version=LIE_CUDA_GDN_ABI,
+            .struct_bytes=sizeof(g),.mode=LIE_GDN_PREFILL,
+            .rows=o->rows,.nk=cfg->key_heads,.nv=cfg->value_heads,
+            .epsilon=(float)cfg->rms_epsilon};
+        lie_cuda_gdn_sizes gz;
+        s=lie_cuda_gdn_layout(&g,&gz,e);if(s!=LIE_OK)return s;
+        l.bytes[LIE_MODELOPT_SCRATCH_GDN_Q]=gz.bytes[LIE_GDN_Q];
+        l.bytes[LIE_MODELOPT_SCRATCH_GDN_K]=gz.bytes[LIE_GDN_K];
+        l.bytes[LIE_MODELOPT_SCRATCH_GDN_V]=gz.bytes[LIE_GDN_V];
+        l.bytes[LIE_MODELOPT_SCRATCH_GDN_G]=gz.bytes[LIE_GDN_G];
+        l.bytes[LIE_MODELOPT_SCRATCH_GDN_BETA]=gz.bytes[LIE_GDN_BETA];
+        l.bytes[LIE_MODELOPT_SCRATCH_GDN_Y]=gz.bytes[LIE_GDN_Y];
+    }
     for(uint32_t i=0;i<LIE_MODELOPT_SCRATCH_COUNT;++i) {
         if(l.bytes[i]>UINT64_MAX-l.total_bytes)
             return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt scratch total bytes overflow");

@@ -3,6 +3,7 @@
  * 17c73e189f5e6a5304cda7ea37f086f9c49b4788. LICENSE/NOTICE retained.
  * Descriptor/resource ownership is LIE C17; numerical kernels stay on CUDA. */
 #include "lie/cuda_modelopt_bind.h"
+#include "lie/cuda_modelopt_status_work.h"
 #include <stdint.h>
 #include <stdio.h>
 
@@ -35,13 +36,12 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
        resources->rows>resources->buffers->layout->options.capacity-resources->position ||
        (!resources->buffers->layout->options.prefill && resources->context &&
            resources->context<resources->position+resources->rows) ||
-       (cfg->ple_count && !resources->ple_status) ||
-       (uint64_t)resources->ple_status_capacity<4ull*cfg->ple_count ||
        (resources->state_layout->linear_layers &&
            resources->buffers->layout->options.prefill &&
-           (!resources->gdn_prefill || !resources->shift_launch)) ||
-       (resources->state_layout->attention_layers && !resources->attention) ||
-       resources->attention_capacity<resources->state_layout->attention_layers)
+           (!resources->shift_launch || !resources->cur ||
+            resources->cur!=resources->state->cur)) ||
+       resources->state_layout->attention_layers>cfg->layers ||
+       cfg->ple_count>cfg->layers)
         return bad(e,"Incomplete ModelOpt serial compute resources");
     const lie_cuda_qwen_buffers_view *b=resources->buffers;
     const lie_cuda_modelopt_scratch_view *scratch=resources->scratch;
@@ -53,6 +53,19 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
        !weights->inv_freq.data)
         return bad(e,"ModelOpt serial compute geometry differs from resources");
     lie_cuda_span h=b->tensors[LIE_QWB_H],pss=b->tensors[LIE_QWB_PSS];
+    lie_cuda_modelopt_attn_work attention[LIE_QWEN_MLX_LAYERS];
+    lie_cuda_span ple_status[4*LIE_QWEN_MLX_LAYERS];
+    lie_cuda_modelopt_gdn_prefill_work gdn_prefill={
+        .q=scratch->span[LIE_MODELOPT_SCRATCH_GDN_Q],
+        .k=scratch->span[LIE_MODELOPT_SCRATCH_GDN_K],
+        .v=scratch->span[LIE_MODELOPT_SCRATCH_GDN_V],
+        .g=scratch->span[LIE_MODELOPT_SCRATCH_GDN_G],
+        .beta=scratch->span[LIE_MODELOPT_SCRATCH_GDN_BETA],
+        .y=scratch->span[LIE_MODELOPT_SCRATCH_GDN_Y],
+        .cur=resources->cur};
+    lie_status status=lie_cuda_modelopt_status_work_borrow(catalogue,scratch,
+        attention,LIE_QWEN_MLX_LAYERS,ple_status,4*LIE_QWEN_MLX_LAYERS,e);
+    if(status!=LIE_OK)return status;
     uint32_t ple=0,attn=0;
     float epsilon=(float)cfg->rms_epsilon;
     for(uint32_t i=0;i<cfg->layers;++i) {
@@ -75,7 +88,7 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
             const lie_qwen_modelopt_ple_view *view=lie_qwen_modelopt_text_weights_ple(catalogue,ple);
             a.has_ple=1;a.ple_weights=weights->ple+ple;
             lie_cuda_span status[4];
-            for(uint32_t j=0;j<4;++j)status[j]=resources->ple_status[4*ple+j];
+            for(uint32_t j=0;j<4;++j)status[j]=ple_status[4*ple+j];
             if(i) {
                 const lie_cuda_moe_args *prior=layers[i-1].weights->shared_face?
                     &layers[i-1].face_moe.route:&layers[i-1].plain_moe.route;
@@ -92,7 +105,7 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
                 lie_cuda_modelopt_bind_serial_prefill_gdn(b,scratch,cfg,
                     resources->state_layout,resources->state,&a.weights->branch,
                     i,resources->rows,resources->gdn_launch,resources->shift_launch,
-                    resources->gdn_prefill,
+                    &gdn_prefill,
                     &a.gdn,e):
                 lie_cuda_modelopt_bind_serial_gdn(b,scratch,cfg,
                     resources->state_layout,resources->state,&a.weights->branch,
@@ -101,7 +114,7 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
             s=lie_cuda_modelopt_bind_serial_text_attention(b,scratch,cfg,
                 resources->state_layout,resources->state,&a.weights->branch,
                 weights->inv_freq,i,resources->rows,attention_context,
-                resources->kv_bits,resources->attention+attn,&a.attn,e);
+                resources->kv_bits,attention+attn,&a.attn,e);
             ++attn;
         } else return bad(e,"ModelOpt serial decoder has an unsupported branch");
         if(s!=LIE_OK)return s;

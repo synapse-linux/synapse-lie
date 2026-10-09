@@ -6,6 +6,9 @@ each layer's retained MoE fault and prompt attention's sticky tile fault, into
 one pinned result after the forward and accepted-prefix commit. Its outer
 owner still has to observe GPU completion and reject a nonzero result before
 exposing logits. [Scope](docs/ALGORITHM-PARITY.md#modelopt-completed-fault-boundary--2026-10-09).
+The serial binder now obtains distinct PLE and attention status cells from
+budgeted ModelOpt scratch, so later layers cannot erase earlier faults.
+It also borrows prompt GDN's full-window work arrays from that scratch.
 
 ModelOpt scratch now retains a separate GPU MoE fault cell for every decoder
 layer. The expert numerical kernels and launch count are unchanged; the
