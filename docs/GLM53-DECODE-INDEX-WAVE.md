@@ -42,7 +42,8 @@ block uses 256 rather than 128 threads, 640 rather than 512 bytes of LDS,
 and 18 rather than 9 VGPRs. Occupancy, shuffles, selector cost and memory
 traffic still determine the measured result.
 
-A read-only SSH probe to `.155` exited 255 with port 22 `Connection refused`.
+A read-only SSH probe to `.155` and its later retry both exited 255 with port
+22 `Connection refused`.
 The fixture was therefore neither staged nor run; no GPU lease or model was
 opened. The local fixture executable and assembly remain under the persistent
 ignored `.deps/` and `run/` trees for the next coordinated functional window.
