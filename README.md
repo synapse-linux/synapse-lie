@@ -34,6 +34,9 @@ The pattern-BF16 shared FP4 matmul now queues three K16 activation/weight
 tiles on aligned inputs while retaining the original dot and split-K order.
 Its packed-code path is unchanged; CUDA compilation, numerical equality and
 throughput are still unverified.
+Its C17 shape planner now applies TensorFold's three `split_for` shape
+overrides at every row bucket, preserving the original FP4 slice count and
+reduction order for prompt rows above 16.
 `tools/inspect-safetensors.py --tensor-headers MODEL_DIR` reads only bounded
 checkpoint metadata and lists each tensor's dtype and shape, including FP8,
 for the pending ModelOpt weight-dispatch audit.

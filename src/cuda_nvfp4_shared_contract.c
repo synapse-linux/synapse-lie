@@ -24,9 +24,10 @@ lie_status lie_cuda_nvfp4_shared_plan(const lie_cuda_nvfp4_shared_args *a,
         return fail(e,LIE_INVALID,"Invalid shared FP4 matmul geometry");
     uint32_t bm=a->m<=16?16:a->m<=32?32:a->m<=64?64:128;
     uint32_t sk=1;
-    /* Original SHAPES16 override precedes the generic split_for policy. */
-    if(bm==16 && a->n==2560 && a->k==640)sk=8;
-    else if(!(bm==16 && a->k==2560 && (a->n==640 || a->n==1280))) {
+    /* split_for applies SHAPES16's split choice for every row bucket.
+     * Its GPI/warp/stage overrides apply only when bucket(m)==16. */
+    if(a->n==2560 && a->k==640)sk=8;
+    else if(!(a->k==2560 && (a->n==640 || a->n==1280))) {
         uint32_t tiles=a->n/64,blocks=a->k/16;
         while(sk<32 && tiles*sk<160 && blocks%(sk*2)==0 && blocks/(sk*2)>=4)sk*=2;
     }

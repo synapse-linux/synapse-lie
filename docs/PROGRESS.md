@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt FP4 split-for source parity correction — 2026-10-09
+
+Differentially comparing the compiled C17 `lie_cuda_nvfp4_shared_plan` against
+the pinned `nvfp4.py::bucket/split_for/gpi_for` found 27 differences among
+1,060 row/weight shapes: the C planner limited `SHAPES16` split-K overrides
+to the 16-row bucket, although Python's `split_for` applies them to all row
+buckets. The C planner now applies the three shape overrides for every M;
+the source differential exits 0 with zero mismatches. This corrects slice
+count, F32 partial allocation and reduction order for larger prompt windows
+on the affected shapes. It does not yet prove CUDA arithmetic, model output
+or throughput. A read-only .155 gateway reachability check exited 255 with
+connection refused, so no remote build or GPU run occurred.
+
 ## Shared ModelOpt FP4 pattern tile queue source — 2026-10-09
 
 `nvfp4_shared.cu` now queues up to three K16 activation and pattern-BF16
