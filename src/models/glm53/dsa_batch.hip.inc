@@ -184,6 +184,18 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
             if(s!=LIE_OK)return s;
 #if LIE_GLM53_INDEX_WMMA_BOUND
             float *threshold=b[GB_ATTENDED]->data;
+#if LIE_GLM53_INDEX_KEYMAX_PARALLEL
+            const unsigned key_rows=(position+tokens)/4;
+            if(key_rows>=8192) {
+                const unsigned key_ctas=std::min<unsigned>((key_rows*128u+4095u)/4096u,1024u);
+                float *parts=threshold+tokens+1;
+                hipLaunchKernelGGL(index_refine_key_max_parts,dim3(key_ctas),dim3(256),0,
+                    g->stream,parts,reinterpret_cast<const __half *>(pool->data),key_rows);
+                s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+                hipLaunchKernelGGL(index_refine_key_max_merge,dim3(1),dim3(256),0,
+                    g->stream,threshold+tokens,parts,key_ctas);
+            } else
+#endif
             hipLaunchKernelGGL(index_refine_key_max,dim3(1),dim3(256),0,
                 g->stream,threshold+tokens,
                 reinterpret_cast<const __half *>(pool->data),(position+tokens)/4);

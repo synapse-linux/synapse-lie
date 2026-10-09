@@ -24,6 +24,48 @@ template<class T> static T *device(const std::vector<T> &host) {
     check(hipMemcpy(p,host.data(),host.size()*sizeof(T),hipMemcpyHostToDevice),"upload");
     return p;
 }
+#if LIE_GLM53_INDEX_KEYMAX_PARALLEL
+static void run_keymax_parity() {
+    unsigned checked=0;
+    for(unsigned rows: {8192u,32768u,65536u}) {
+        std::vector<__half> keys((size_t)rows*128);
+        for(size_t i=0;i<keys.size();++i)
+            keys[i]=__float2half_rn(float(int((i*43)%509)-254)*0.002f);
+        __half *pool=device(keys);
+        float *original=nullptr,*candidate=nullptr;
+        const unsigned ctas=std::min((rows*128u+4095u)/4096u,1024u);
+        check(hipMalloc(&original,sizeof(float)),"allocate original maximum");
+        check(hipMalloc(&candidate,(ctas+1)*sizeof(float)),"allocate parallel maximum");
+        for(unsigned special=0;special<4;++special) {
+            keys[17]=__float2half_rn(special==1?INFINITY:
+                special==2?-INFINITY:special==3?NAN:-0.0f);
+            check(hipMemcpy(pool+17,keys.data()+17,sizeof(__half),hipMemcpyHostToDevice),
+                "upload maximum special case");
+            hipLaunchKernelGGL(index_refine_key_max,dim3(1),dim3(256),0,0,
+                original,pool,rows);
+            hipLaunchKernelGGL(index_refine_key_max_parts,dim3(ctas),dim3(256),0,0,
+                candidate+1,pool,rows);
+            hipLaunchKernelGGL(index_refine_key_max_merge,dim3(1),dim3(256),0,0,
+                candidate,candidate+1,ctas);
+            check(hipDeviceSynchronize(),"maximum comparison wait");
+            float a=0,b=0;
+            check(hipMemcpy(&a,original,sizeof(float),hipMemcpyDeviceToHost),
+                "download original maximum");
+            check(hipMemcpy(&b,candidate,sizeof(float),hipMemcpyDeviceToHost),
+                "download parallel maximum");
+            if(std::memcmp(&a,&b,sizeof(float))) {
+                std::fprintf(stderr,"Key maximum mismatch: rows=%u special=%u\n",rows,special);
+                std::exit(3);
+            }
+            ++checked;
+        }
+        check(hipFree(pool),"free maximum pool");
+        check(hipFree(original),"free original maximum");
+        check(hipFree(candidate),"free parallel maximum");
+    }
+    std::printf("{\"keymax_parallel_equal_cases\":%u,\"original_weights\":false}\n",checked);
+}
+#endif
 static void run(unsigned position,unsigned tokens) {
     const unsigned pools=(position+tokens)/4,stride=pools;
     const size_t count=(size_t)tokens*stride,qcount=(size_t)tokens*4096;
@@ -206,4 +248,10 @@ static void run(unsigned position,unsigned tokens) {
     check(hipFree(db),"free new");check(hipFree(packed),"free pack");
     check(hipFree(dp),"free preview");check(hipFree(dt),"free threshold");
 }
-int main() {run(2044,9);run(14336,2048);return 0;}
+int main() {
+    run(2044,9);run(14336,2048);
+#if LIE_GLM53_INDEX_KEYMAX_PARALLEL
+    run_keymax_parity();
+#endif
+    return 0;
+}

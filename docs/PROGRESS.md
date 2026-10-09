@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM parallel key-maximum candidate staged offline — 2026-10-09 UTC
+
+The bounded WMMA indexer's one-CTA full-pool maximum has a default-OFF
+two-stage alternative above 8,192 pooled rows. It keeps the finite/nonfinite
+maximum result and existing threshold input, uses retired attention scratch,
+and leaves the 16K path unchanged. Masked gfx1151 provider/fixture builds
+and two focused host tests pass. The 12-case HIP maximum-comparison fixture
+compiles but has not run; the initial fixture warning exit 2 is retained.
+There is no GPU numerical or long-context timing evidence, so
+promotion depends on a measured key-maximum share at 128K/256K.
+[Source, resource screen and test boundary](GLM53-INDEX-KEYMAX-PARALLEL.md).
+
 ## GLM long-context query reuse break-even audited — 2026-10-09 UTC
 
 The bounded WMMA refinement reads a full 4,096-element F32 query only for

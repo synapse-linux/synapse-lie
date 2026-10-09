@@ -24,6 +24,7 @@ option(LIE_GLM53_ROUTED_SKIP_PADDED_ACT "Experimental omission of unused routed 
 option(LIE_GLM53_ROUTED_FAST_SWIGLU "Experimental fast exponential in routed paired SwiGLU" OFF)
 option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
 option(LIE_GLM53_INDEX_WMMA_BOUND "Conservative input-scaled F32 refinement threshold" OFF)
+option(LIE_GLM53_INDEX_KEYMAX_PARALLEL "Experimental parallel pooled-key maximum at deep context" OFF)
 option(LIE_GLM53_INDEX_ROW4 "Experimental exact-order F32 four-row DSA prefill scorer" OFF)
 option(LIE_GLM53_DECODE_INDEX_WAVE "Experimental exact-order wave index scorer for decode" OFF)
 option(LIE_GLM53_PV_SUM_IN_PV "Experimental sparse attention PV normalization reuse" OFF)
@@ -32,6 +33,9 @@ option(LIE_GLM53_PV_HEAD64 "Experimental shared-value sparse PV for all 64 heads
 option(LIE_GLM53_PV_LDS_DOUBLE "Experimental double-buffered sparse PV LDS staging" OFF)
 if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
   message(FATAL_ERROR "Input-scaled index refinement requires matrix scorer")
+endif()
+if(LIE_GLM53_INDEX_KEYMAX_PARALLEL AND NOT LIE_GLM53_INDEX_WMMA_BOUND)
+  message(FATAL_ERROR "Parallel pooled-key maximum requires bounded matrix refinement")
 endif()
 if(LIE_GLM53_INDEX_WMMA AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Matrix DSA index scorer requires explicit batched prefill")
@@ -166,6 +170,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
     LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>
     LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
+    LIE_GLM53_INDEX_KEYMAX_PARALLEL=$<BOOL:${LIE_GLM53_INDEX_KEYMAX_PARALLEL}>
     LIE_GLM53_INDEX_ROW4=$<BOOL:${LIE_GLM53_INDEX_ROW4}>
     LIE_GLM53_DECODE_INDEX_WAVE=$<BOOL:${LIE_GLM53_DECODE_INDEX_WAVE}>)
   if(LIE_GLM53_INDEX_ROW4)
@@ -179,7 +184,8 @@ if(LIE_GLM53_HIP)
     add_executable(test_glm53_index_wmma_gpu
       "${LIE_ROOT}/tests/glm53_index_wmma_gpu.hip.cpp")
     target_compile_definitions(test_glm53_index_wmma_gpu PRIVATE
-      LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>)
+      LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
+      LIE_GLM53_INDEX_KEYMAX_PARALLEL=$<BOOL:${LIE_GLM53_INDEX_KEYMAX_PARALLEL}>)
   endif()
   if(LIE_GLM53_QWEN_MMQ)
     set(glm_mmq_port "${LIE_ROOT}/.deps/glm53-qwen-mmq-kernels-v1")

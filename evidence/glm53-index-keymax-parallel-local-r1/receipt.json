@@ -1,0 +1,86 @@
+{
+  "schema": "synapse-lie.glm53-index-keymax-parallel-local.v1",
+  "scope": "Local masked gfx1151 compilation and source-level maximum equivalence screen; no GPU or original model run",
+  "sources_sha256": {
+    "cmake/glm53/CMakeLists.txt": "2ac1e83fc3a9e7ccd96af70c3c29a8e00dfde80c4428310365b7380b6ea4672e",
+    "src/models/glm53/dsa_batch.hip.inc": "5cebe965c1eaa00798a5125d37b0c6f3ea8f369c516bb0685c38d13f09d21281",
+    "src/models/glm53/index_scores_wmma.hip.inc": "b320fde5a75de0c1f5194adc83d72bc3255c17ec7f6a65838aebb238716dd95c",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "d635cf2921593e0e5c449e06c3e1a97d15bbe1b8a2fbc0ffdea85fbb832afa71"
+  },
+  "build": {
+    "configuration": "Release; gfx1151; HIP/Qwen MMQ/BATCH_PREFILL/INDEX_WMMA/INDEX_WMMA_BOUND/INDEX_KEYMAX_PARALLEL ON; GPU visibility masked",
+    "gpu_object_sha256": "b3dc06f72c73d0c2bdd5ef9cf6bdd8e35a355a28e896fd2658e818c2b96bdd21",
+    "device_bundle_sha256": "c7db9d5fa7a23c1c02360b9e5437a2e4fc5ec3f6528f41dd308eca56fce1e2f2",
+    "functions": {
+      "original": {
+        "symbol": "_ZL20index_refine_key_maxPfPK6__halfj",
+        "resources": {
+          "group_segment_fixed_size": 1024,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 12,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 8,
+          "vgpr_spill_count": 0,
+          "wavefront_size": 32
+        }
+      },
+      "parts": {
+        "symbol": "_ZL26index_refine_key_max_partsPfPK6__halfj",
+        "resources": {
+          "group_segment_fixed_size": 1024,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 18,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 8,
+          "vgpr_spill_count": 0,
+          "wavefront_size": 32
+        }
+      },
+      "merge": {
+        "symbol": "_ZL26index_refine_key_max_mergePfPKfj",
+        "resources": {
+          "group_segment_fixed_size": 1024,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 9,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 6,
+          "vgpr_spill_count": 0,
+          "wavefront_size": 32
+        }
+      }
+    }
+  },
+  "geometry": {
+    "parallel_threshold_pooled_rows": 8192,
+    "maximum_first_stage_ctas": 1024,
+    "maximum_scratch_bytes_for_2048_queries": 12292,
+    "smallest_sparse_attended_allocation_bytes": 131072,
+    "last_query_ctas": {
+      "128K": 1024,
+      "256K": 1024,
+      "1M": 1024
+    }
+  },
+  "validation": {
+    "configure_exit_code": 0,
+    "initial_masked_build_exit_code": 2,
+    "initial_failure": "GPU fixture treated the two newly included but uncalled kernels as unused functions under -Werror",
+    "fix": "Annotate the two new fixture-visible kernels with [[maybe_unused]]",
+    "final_masked_provider_and_fixture_build_exit_code": 0,
+    "focused_ctest_exit_code": 0,
+    "focused_ctest_passed": 2,
+    "offload_extraction_exit_code": 0,
+    "readelf_notes_exit_code": 0,
+    "gpu_run": false,
+    "original_model_read": false,
+    "performance_measured": false,
+    "prepared_gpu_maximum_comparison_cases": 12,
+    "fixture_rebuild_after_comparison_cases_exit_code": 0,
+    "fixture_comparison_executed": false
+  },
+  "limits": [
+    "Static resource metadata and max associativity do not prove runtime GPU numerical behavior or speed.",
+    "The candidate still rereads the entire visible pool each chunk and adds one launch per layer/chunk.",
+    "The 16K path stays on the original single-CTA kernel; 128K/256K stage attribution is required before promotion."
+  ]
+}

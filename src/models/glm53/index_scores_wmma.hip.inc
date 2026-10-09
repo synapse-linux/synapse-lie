@@ -104,6 +104,43 @@ __launch_bounds__(256) __global__ static void index_refine_key_max(
     if(!lane)out[0]=partial[0];
 }
 
+#if LIE_GLM53_INDEX_KEYMAX_PARALLEL
+/* An exact maximum of nonnegative F32 values: F16 converts exactly, absf
+ * makes either zero positive, and every nonfinite operand becomes +Inf.
+ * The block/merge order therefore cannot change the returned value. */
+[[maybe_unused]] __launch_bounds__(256) __global__ static void index_refine_key_max_parts(
+    float *parts,const __half *pool,unsigned rows) {
+    unsigned lane=threadIdx.x;
+    float maximum=0;
+    for(size_t i=(size_t)blockIdx.x*256+lane;i<(size_t)rows*128;
+        i+=(size_t)gridDim.x*256) {
+        float x=__half2float(pool[i]);
+        maximum=isfinite(x)?fmaxf(maximum,fabsf(x)):INFINITY;
+    }
+    __shared__ float partial[256];partial[lane]=maximum;
+    __syncthreads();
+    for(unsigned step=128;step;step>>=1) {
+        if(lane<step)partial[lane]=fmaxf(partial[lane],partial[lane+step]);
+        __syncthreads();
+    }
+    if(!lane)parts[blockIdx.x]=partial[0];
+}
+
+[[maybe_unused]] __launch_bounds__(256) __global__ static void index_refine_key_max_merge(
+    float *out,const float *parts,unsigned count) {
+    unsigned lane=threadIdx.x;
+    float maximum=0;
+    for(unsigned i=lane;i<count;i+=256)maximum=fmaxf(maximum,parts[i]);
+    __shared__ float partial[256];partial[lane]=maximum;
+    __syncthreads();
+    for(unsigned step=128;step;step>>=1) {
+        if(lane<step)partial[lane]=fmaxf(partial[lane],partial[lane+step]);
+        __syncthreads();
+    }
+    if(!lane)out[0]=partial[0];
+}
+#endif
+
 /* If every approximate score differs from the original by at most E, an
  * approximate loser below rank512-2E cannot enter the original top512.
  * The coefficient exceeds a γ256 F32 product/sum bound plus the F16 high/low
