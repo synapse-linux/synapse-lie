@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX current source compiles on dedicated `.158` — 2026-10-09
+
+The owned, device-hidden build of checkpoint `464292c4` verified all 4,618
+tracked source hashes and linked `synapse-lie-bench`. Changed QSA, GDN and HC
+CUDA objects compiled. Supervisor and child exited 0; 15 resource samples had
+no violations. Independent postflight reacquired the same free lease and
+confirmed the executable hash. This is build integration only: the reused
+configuration embeds an older build label, and no model, fault or performance
+test ran. [Exact receipt](benchmarks/2026-10-09/mlx-current-source-build-464292c4.json).
+
 ## Patched MLX AR twin graph selection source review — 2026-10-09
 
 The original no-draft request creates a lazy `Engine.twin()` with

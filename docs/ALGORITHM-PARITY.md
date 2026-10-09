@@ -119,6 +119,11 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   native stack/local allocation; original/native register and shared footprints
   differ. No model or benchmark ran; the configured build label remains older.
   [Build receipt](benchmarks/2026-10-09/hc-upmix-unroll-build.json).
+- [x] Checkpoint `464292c4` compiles and links `synapse-lie-bench` on `.158`
+  after all 4,618 tracked source hashes agree. This includes the selected QSA
+  score, GDN guard and HC pair-wait CUDA edits. The configured build label is
+  still older; no original-weight model, fault injection, numerical comparison
+  or benchmark ran. [Build receipt](benchmarks/2026-10-09/mlx-current-source-build-464292c4.json).
 - [ ] Run focused CTest plus ASan/UBSan for changed lifetime, parser and metrics
   boundaries after functional source closure. Old binaries and individual
   kernel results cannot qualify current source.

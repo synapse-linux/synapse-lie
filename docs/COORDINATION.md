@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` current-source build closed — 2026-10-09
+
+The single device-hidden build of checkpoint `464292c4` verified 4,618
+tracked hashes, compiled the changed QSA/GDN/HC CUDA objects and linked
+`synapse-lie-bench`; supervisor and child exited 0. All 15 monitor samples
+had zero violations. Independent postflight reacquired free lease
+`66306/35395086`, found no remaining owned identities and confirmed the
+executable hash. One initial evidence-copy path exited 1 and its corrected
+copy exited 0; both codes are retained. No model, test, benchmark or `.157`
+action occurred; this closure grants no future `.158` admission.
+[Exact receipt](benchmarks/2026-10-09/mlx-current-source-build-464292c4.json).
+
 ## Dedicated `.158` HC unroll build closed — 2026-10-09
 
 The one device-hidden incremental build of source checkpoint `06dded32`
