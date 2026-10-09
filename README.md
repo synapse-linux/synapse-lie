@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The [GLM sparse-PV 64-head import](docs/GLM53-PV-HEAD64.md) is default OFF.
+It shares each selected value tile across all 64 heads in one CTA. An
+offline gfx1151 build keeps QK exact and PV at 136 VGPR with no spill;
+the nominal value requests halve, but GPU quality and PP/TG have not run.
+
 A [four-projection KDA shared-Q8 source screen](docs/GLM53-KDA-SHARED-Q8-FOUR.md)
 is retained as an unapplied patch. The earlier original-model F_A/G_A trial
 saved only 0.049 s of quantization per 16K and did not improve complete

@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM sparse-PV 64-head value-sharing import — 2026-10-09 UTC
+
+A default-OFF source option combines the two 32-head PV CTAs for each row
+into one 512-thread CTA. The same selected 16-key value tile is staged once
+for 64 heads, while each lane retains eight F32 WMMA accumulator vectors.
+Offline gfx1151 builds and exhaustive host index ownership pass with GPU
+masked. The disabled option reproduces all three saved device bodies byte
+for byte; when enabled, only PV changes. PV uses 136 VGPR, zero private
+bytes and 27,648 LDS bytes versus 26,112 before. The nominal value request
+is halved, but cache effects, CTA occupancy, original-model quality and
+runtime gain are unmeasured. No GPU/model/integration test ran.
+[Static proof, resources and gate](GLM53-PV-HEAD64.md).
+
 ## GLM KDA shared-Q8 four-way screen rejected before GPU — 2026-10-09 UTC
 
 A local opt-in graph grouped V, F_A, G_A and beta around one unchanged Q8_0

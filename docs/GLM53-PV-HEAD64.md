@@ -1,0 +1,52 @@
+<!-- SPDX-License-Identifier: MIT -->
+# GLM sparse-PV 64-head value-sharing source import
+
+`LIE_GLM53_PV_HEAD64` is a default-OFF original-weight PREFILL candidate.
+The existing two-pass DSA path computes QK/statistics for two 32-head
+blocks, then launches two PV CTAs for each query row. Both PV CTAs gather
+the same selected 16-key × 512-half value tile; their probabilities and
+accumulators differ by head. The candidate uses one 512-thread CTA for all
+64 heads, stages each selected value tile once, and retains separate
+per-head F32 accumulation and the original output layout. QK, selection,
+scores, statistics, source values and decode are unchanged. This is a
+first-party layout of the existing LIE/Qwen WMMA numerical path; no Kyojin
+weight reader, executor or model state was copied.
+
+Two changes balance the larger CTA: 16 waves replace eight, so each wave
+handles two 16-column value tiles instead of four; each lane still owns
+eight F32 WMMA accumulator vectors. The probability LDS plane doubles from
+32 to 64 rows. The value LDS plane and its aligned 16-byte global loads
+remain unchanged. The candidate can be composed with the earlier paired
+probability-store option; the static build here enables both.
+
+An exhaustive host ownership enumeration covers all 32,768 output cells,
+1,024 head/key probabilities and 8,192 staged value cells for one 16-key
+tile exactly once. It proves index coverage, not numerical equivalence.
+With GPU visibility masked, the gfx1151 build succeeds. The control built
+from the new source with this option OFF has all three device functions
+byte-identical to the saved paired-probability control. With the option ON,
+only PV changes; QK and query narrowing are byte-identical. PV grows from
+12,060 to 14,712 code bytes, keeps 136 VGPR/thread and zero private bytes,
+and uses 27,648 instead of 26,112 LDS bytes. The workgroup changes from
+256 to 512 threads. Code size and resource fields do not establish
+occupancy or runtime throughput.
+
+At the saved 16K point, the source requests about 616 GiB of sparse value
+payload across both head CTAs. Sharing those requests would halve the
+*nominal* payload to about 308 GiB. This is a source traffic calculation;
+the repeated reads can hit GPU cache, so it is not a measured DRAM saving
+or a speedup estimate. The previous 32-head PV kernel took 8.056 seconds
+in the `.155` trace; its recoverable fraction is unknown. A 512-thread CTA
+may also reduce scheduling flexibility.
+
+The local candidate and a composed lossless benchmark build both succeed
+with GPU visibility masked. No GPU numerical fixture, original model,
+integration or performance run has been made. The final grouped gate must
+first compare the existing sparse-PV numerical fixture and all 129
+original-model F32 frontier arrays against the saved lossless control, then
+measure the unchanged physical 16K IDs, PP and TG in the same window. A
+regression or quality mismatch leaves the option OFF.
+
+[Source and code-object receipt](../config/glm53-pv-head64-import.json),
+[local ownership and build evidence](../evidence/glm53-pv-head64-local-r1/mapping-check.json),
+[pinned two-pass Kyojin reference](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/attention_fn/dsa_triton.py#L462).

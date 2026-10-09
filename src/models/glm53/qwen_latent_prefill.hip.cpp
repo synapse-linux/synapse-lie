@@ -11,6 +11,15 @@
 namespace glm53_qwen_latent {
 #include "f16-fragments.inc"
 #include "f16-load.inc"
+#if LIE_GLM53_PV_HEAD64
+static constexpr unsigned kPvHeads=64,kPvThreads=512;
+#else
+static constexpr unsigned kPvHeads=32,kPvThreads=256;
+#endif
+static constexpr unsigned kPvWaves=kPvThreads/32;
+static constexpr unsigned kPvHeadBlocks=kPvHeads/16;
+static constexpr unsigned kPvDimTiles=32/kPvWaves;
+static_assert(kPvHeadBlocks*kPvDimTiles==8);
 
 /* QK reuses each query across all 64-key blocks. Match the original scaled
  * F32-to-F16 rounding once per slice, before the key loop. */
@@ -122,20 +131,28 @@ __launch_bounds__(256,2) __global__ void latent_qk_stats(
  * The opt-in denominator variant sums the same F32 exponentials already
  * produced here and removes their duplicate QK evaluation. Its reduction
  * order differs from the default and requires independent GPU qualification. */
-__launch_bounds__(256,2) __global__ void latent_pv(
+#if LIE_GLM53_PV_HEAD64
+__launch_bounds__(512,1)
+#else
+__launch_bounds__(256,2)
+#endif
+__global__ void latent_pv(
     const __half *latent,const int32_t *selected,const float *scores,
     const float *stats,float *out,unsigned position,unsigned stride) {
     const unsigned tid=threadIdx.x,lane=tid&31,sub=lane&15,half=lane>>4,wave=tid>>5;
-    const unsigned row=blockIdx.x,h0=blockIdx.y*32,visible=position+row+1;
+    const unsigned row=blockIdx.x,h0=blockIdx.y*kPvHeads,visible=position+row+1;
     const unsigned count=visible<=2048?visible:2051;
     selected+=(size_t)row*2051;
-    __shared__ __half probabilities[32][24],values[512][24];
+    __shared__ __half probabilities[kPvHeads][24],values[512][24];
 #if LIE_GLM53_PV_SUM_IN_PV
-    __shared__ float denominators[32];
-    if(tid<32)denominators[tid]=0;
+    __shared__ float denominators[kPvHeads];
+    if(tid<kPvHeads)denominators[tid]=0;
     __syncthreads();
 #endif
-    v8f acc[2][4]={};
+    /* Both head halves use the same gathered value tile. Doubling waves
+     * halves the dimension tiles per lane, so accumulator vectors per lane
+     * remain eight in either launch geometry. */
+    v8f acc[kPvHeadBlocks][kPvDimTiles]={};
     for(unsigned start=0;start<count;start+=16) {
 #if LIE_GLM53_PV_PACKED_PROBS
         /* Two adjacent keys share a head and one aligned 32-bit LDS store.
@@ -154,7 +171,7 @@ __launch_bounds__(256,2) __global__ void latent_pv(
                 __floats2half2_rn(probability0,probability1);
         }
 #else
-        for(unsigned i=tid;i<32*16;i+=256) {
+        for(unsigned i=tid;i<kPvHeads*16;i+=kPvThreads) {
             unsigned head=i/16,key=i%16;size_t at=((size_t)row*64+h0+head);
             float maximum=stats[at*2];
             float score=scores[at*stride+start+key];
@@ -176,7 +193,7 @@ __launch_bounds__(256,2) __global__ void latent_pv(
 #endif
         /* 16-byte global loads are contiguous within each latent row;
          * the padded LDS transpose feeds the B fragments directly. */
-        for(unsigned i=tid;i<16*64;i+=256) {
+        for(unsigned i=tid;i<16*64;i+=kPvThreads) {
             unsigned key=i/64,d=(i%64)*8;
             int32_t id=start+key<count?selected[start+key]:-1;
             uint4 packed=make_uint4(0,0,0,0);
@@ -188,16 +205,16 @@ __launch_bounds__(256,2) __global__ void latent_pv(
         }
         __syncthreads();
 #pragma unroll
-        for(unsigned t=0;t<4;++t) {
-            v16h v=LoadFrag(&values[(wave+t*8)*16+sub][0]);
+        for(unsigned t=0;t<kPvDimTiles;++t) {
+            v16h v=LoadFrag(&values[(wave+t*kPvWaves)*16+sub][0]);
 #pragma unroll
-            for(unsigned rb=0;rb<2;++rb)
+            for(unsigned rb=0;rb<kPvHeadBlocks;++rb)
                 acc[rb][t]=Wmma(LoadFrag(&probabilities[rb*16+sub][0]),v,acc[rb][t]);
         }
         __syncthreads();
     }
 #pragma unroll
-    for(unsigned rb=0;rb<2;++rb) {
+    for(unsigned rb=0;rb<kPvHeadBlocks;++rb) {
 #pragma unroll
         for(unsigned i=0;i<8;++i) {
             unsigned head=h0+rb*16+2*i+half;
@@ -208,8 +225,8 @@ __launch_bounds__(256,2) __global__ void latent_pv(
             float sum=stats[at*2+1];
 #endif
 #pragma unroll
-            for(unsigned t=0;t<4;++t)
-                out[at*512+(wave+t*8)*16+sub]=isfinite(maximum) && sum>0?acc[rb][t][i]/sum:0;
+            for(unsigned t=0;t<kPvDimTiles;++t)
+                out[at*512+(wave+t*kPvWaves)*16+sub]=isfinite(maximum) && sum>0?acc[rb][t][i]/sum:0;
         }
     }
 }
@@ -235,7 +252,9 @@ extern "C" int lie_glm53_qwen_latent_prefill_launch(void *opaque,
             narrowed,static_cast<const __half *>(latent),selected+(size_t)offset*2051,
             scores,stats,p.position+offset,p.score_stride);
         rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
-        hipLaunchKernelGGL(glm53_qwen_latent::latent_pv,dim3(n,2),dim3(256),0,stream,
+        hipLaunchKernelGGL(glm53_qwen_latent::latent_pv,
+            dim3(n,64/glm53_qwen_latent::kPvHeads),
+            dim3(glm53_qwen_latent::kPvThreads),0,stream,
             static_cast<const __half *>(latent),selected+(size_t)offset*2051,scores,stats,
             out+(size_t)offset*64*512,p.position+offset,p.score_stride);
         rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
