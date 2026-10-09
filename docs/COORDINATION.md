@@ -14,6 +14,11 @@ No model was loaded and no benchmark was executed. Both actual exits and
 logs are retained in local `evidence/modelopt-source-build-2026-10-09/`.
 The ended lease grants no future GPU/model activity; original-weight
 qualification still needs fresh coordinated admission.
+An incremental build of the FP8 capacity correction `aba4f540` later
+reacquired the same original lease, exited 0 in 4.35 seconds and retired its
+child. Its result and telemetry were copied to local
+`evidence/modelopt-source-build-2026-10-09/modelopt-incremental-build-aba4f540/`.
+This closed build grants no standing admission or numerical evidence.
 
 ## Native KV4 integration build — 2026-10-08
 

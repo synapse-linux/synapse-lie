@@ -30,6 +30,8 @@ The capacity helper now charges both independent FP8 scratch allocations:
 the admitted prompt chunk and the decode MoE rows. An FP8 opt-in with no FP8
 faces adds no scratch. These are conservative source estimates, not measured
 GPU memory fit.
+The updated planner and client linked incrementally on `.158` from commit
+`aba4f540` with exit 0; the job retired its child without running inference.
 
 The pinned `qmm_prefill8w` CUDA device body is retained without numerical
 edits behind a checked C17 ABI. A CUDA translation of `qmm.py::_quantize_rows`

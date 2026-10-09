@@ -25,6 +25,10 @@ after the first FP8 integration checkpoint. CUDA numerical qualification is
 still pending.
 The opt-in capacity estimate now adds both prompt and decode-MoE scratch,
 matching those separate allocations; it adds none when no FP8 face exists.
+The dedicated `.158` incremental CUDA link from commit `aba4f540` exited 0;
+its command log and actual exit are retained under local
+`evidence/modelopt-source-build-2026-10-09/modelopt-incremental-build-aba4f540/`.
+No model or numerical benchmark was executed.
 
 The original `qmm_prefill8w` device body is available behind a C17 GPU-loan
 contract, with CUDA source for E4M3 row quantization and MXFP8/block-FP8 BF16
