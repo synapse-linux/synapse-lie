@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Five-stream C1 diagnostic launcher — 2026-10-09
+
+The C1 observer now discovers the actually admitted native slot and its GDN
+pending-row identity. A new bounded `.158` controller checks the 732-file
+remote source baseline, stages only five changed production files into an
+isolated source tree, builds the current collective client under the existing
+host-local lease, and prepares paired original/native 692-field captures.
+The controller and build script parse locally; the C observer passes strict
+C17 syntax against HOST CUDA declarations. This is preparation only: no
+current CUDA build or original-weight comparison has run yet. The roadmap's
+execution and numerical gate remains open.
+
 ## Actual five-stream C1 comparison instrumentation — 2026-10-09
 
 The original patched MLX observer now selects `MultiDecoder` with five slots

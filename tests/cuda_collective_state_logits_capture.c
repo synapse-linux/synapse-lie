@@ -19,6 +19,7 @@ enum { PROMPT=LIE_CAPTURE_PROMPT, OUTPUTS=LIE_CAPTURE_OUTPUTS,
 _Static_assert(PROMPT>0 && OUTPUTS>1,
                "Collective State/logits capture requires prompt and decode");
 static unsigned sampling_calls,prefill_captures,decode_captures,pending_captures;
+static unsigned captured_slot=UINT32_MAX;
 #define check(ok) do { \
     if(!(ok)) { \
         fprintf(stderr,"State/logits capture contract failed at line %d: %s " \
@@ -43,12 +44,12 @@ static void region(const char *kind,unsigned layer,const char *field,lie_cuda_sp
     char name[128];int n=snprintf(name,sizeof(name),"%s-layer-%02u-%s",kind,layer,field);
     check(n>0 && (size_t)n<sizeof(name));snapshot(name,(const char*)span.data+first,bytes,stream);
 }
-static void capture_state(lie_cuda_qwen_collective *p,const char *kind,unsigned position) {
+static void capture_state(lie_cuda_qwen_collective *p,unsigned slot,const char *kind,unsigned position) {
     const lie_qwen_mlx_config *c=p->c;
     const lie_cuda_qwen_slot_layout *layout=&p->view.layout->state;
-    const lie_cuda_qwen_slot_view *v=p->view.states;
+    const lie_cuda_qwen_slot_view *v=p->view.states+slot;
     /* One physical reserve row is part of the selected collective cache. */
-    check(c && v && c->layers==48 && c->ple_count==1 && p->options.capacity==262145 &&
+    check(c && v && slot<p->options.slots && c->layers==48 && c->ple_count==1 && p->options.capacity==262145 &&
           p->options.kv_bits==8 && c->index_ratio==4 && layout->linear_layers==LINEAR);
     unsigned first=!strcmp(kind,"prefill")?0:PROMPT;
     for(unsigned i=0;i<c->layers;++i) {
@@ -86,9 +87,9 @@ static void capture_state(lie_cuda_qwen_collective *p,const char *kind,unsigned 
     check(fwrite(history,8,history_tokens,f)==history_tokens);check(fclose(f)==0);
 }
 
-static void capture_pending(lie_cuda_qwen_collective *p) {
+static void capture_pending(lie_cuda_qwen_collective *p,unsigned slot) {
     lie_pending_rows_replay replay;
-    check(lie_pending_rows_replay_info(p->view.gdn.core,1,&replay,NULL)==LIE_OK);
+    check(lie_pending_rows_replay_info(p->view.gdn.core,slot+1,&replay,NULL)==LIE_OK);
     check(!replay.detached && replay.count==1 && replay.bank<=1);
     const unsigned fields[]={LIE_GDN_CYCLE_K,LIE_GDN_CYCLE_V,LIE_GDN_CYCLE_G,LIE_GDN_CYCLE_BETA};
     const char *names[]={"k","v","g","beta"};
@@ -113,12 +114,18 @@ lie_status __real_lie_cuda_qwen_collective_step(lie_cuda_qwen_collective *,lie_e
 lie_status __wrap_lie_cuda_qwen_collective_step(lie_cuda_qwen_collective *p,lie_error *e) {
     lie_status r=__real_lie_cuda_qwen_collective_step(p,e);
     if(r!=LIE_OK || p->phase!=LIE_QCOL_IDLE || p->options.slots!=5)return r;
-    uint32_t position=p->positions[0];
+    unsigned slot=UINT32_MAX;
+    for(unsigned i=0;i<p->options.slots;++i)if(p->prompt_rows[i]==PROMPT) {
+        check(slot==UINT32_MAX);slot=i;
+    }
+    if(slot==UINT32_MAX)return r;
+    check(captured_slot==UINT32_MAX || captured_slot==slot);
+    uint32_t position=p->positions[slot];
     if(position==PROMPT && !prefill_captures) {
-        capture_state(p,"prefill",position);++prefill_captures;
+        captured_slot=slot;capture_state(p,slot,"prefill",position);++prefill_captures;
     }
     if(position==LAST && !decode_captures) {
-        capture_state(p,"decode",position);capture_pending(p);++decode_captures;
+        capture_state(p,slot,"decode",position);capture_pending(p,slot);++decode_captures;
     }
     return r;
 }
@@ -131,6 +138,7 @@ lie_status __wrap_lie_cuda_sampling_streams_begin(lie_cuda_sampling_streams *p,
     check(ordinal<OUTPUTS && p && a && p->options.vocabulary==248320 &&
           a->streams==1 && a->source_rows==1 && a->single==(ordinal==0) &&
           a->starts && a->starts[0]==0 && a->starts[1]==1 &&
+          a->slots && a->slots[0]==captured_slot &&
           a->positions && a->positions[0]==PROMPT+ordinal);
     char name[128];int n=snprintf(name,sizeof(name),"logits-%03u",ordinal);check(n>0 && (size_t)n<sizeof(name));
     snapshot(name,a->logits.data,(size_t)p->options.vocabulary*2,p->stream);

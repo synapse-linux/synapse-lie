@@ -62,7 +62,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
 - [x] Add a source-level C1 collective comparison observer for both sides of
   that gate. The new original capture explicitly constructs five slots and
   rejects a serial fallback; the native capture observes the collective
-  owner. Both capture the prompt and decode visible State, all 256 selected
+  owner and resolves its actually admitted slot (the initial free-list pop is
+  the last slot), including that slot's pending-row identity. Both capture
+  the prompt and decode visible State, all 256 selected
   BF16 logit rows, and the final kept GDN K/V/gate/beta row for each of 36
   linear layers. That pending row is separate from recurrent State until the
   next round. The planned paired field set has 692 files. Python parsing and
