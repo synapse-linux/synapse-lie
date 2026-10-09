@@ -17,6 +17,19 @@ original-format decoder. This distinction governs the next trials:
 | Avoid redundant sparse-value movement | Two-pass QK/PV is connected; PV has 16-byte value loads but scatters eight scalar halves per load into transposed LDS | Test a different value-layout/transpose body only if the gfx1151 code object proves less work without spills; preserve selected-key order and F32 accumulation. |
 | Larger prefill chunks | Kyojin documents a 4096-token big-chunk policy; LIE's C17 batch and routed plan currently cap a chunk at 2048 | Treat 4096 as a separate end-to-end graph/state experiment after the kernel bottlenecks; a planner-only edit would not be valid. |
 
+The pinned Kyojin decode path can fold its FP16 `g_b` low-rank projection
+into gated normalization. That path is reached through `_kda_dec_cat`, whose
+eligibility checks require contiguous FP16 projection weights and small
+decode batches. LIE already folds the KDA output RMS normalization and
+sigmoid into its decode recurrence kernel, but its original antirez `G_B`
+projection is Q8_0 and is still computed separately. Moving `G_B` into the
+recurrence would require the same Q8 input quantization, integer dot and
+rounding as LIE's current matrix path; simply copying Kyojin's FP16 fusion
+would change both representation and arithmetic. This is a separate
+numerical and decode-performance candidate after the indexer quality gate.
+[Kyojin decode gate dispatch](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/gated_delta_net.py#L1152),
+[LIE fused KDA epilogue](../src/models/glm53/kda_kernel.hip.inc).
+
 The saved 16K trace charges 10.525 s to paired IQ2, 7.543 s to Q2 down,
 and 8.056 s to sparse PV out of 62.902 s of prefill GPU kernel time. These
 are stage costs, not recoverable savings. The complete mixed Q8 grid bucket
