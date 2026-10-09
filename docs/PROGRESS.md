@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected greedy serial sampling source correspondence — 2026-10-09
+
+The pinned `Engine.sample` world-one text path calls `sample_rows`; greedy
+sampling takes BF16 `argmax`, with the first physical ID winning finite ties.
+The current C17 planner selects the same greedy group and its CUDA reduction
+uses the retained PyTorch `ArgMaxOps<float>` body before reactive I64 readback.
+The model guard remains LIE control work. This closes the selected sampler's
+source rule, while current GPU values, end-to-end internal State/logits and
+decode latency remain unqualified. [Caller ledger](MLX-AR-CALLER-LEDGER.md).
+
 ## Selected HC tiled MMA operand coordinates — 2026-10-09
 
 A hash-pinned source/ISA reproducer now checks the TensorFold affine4/group32

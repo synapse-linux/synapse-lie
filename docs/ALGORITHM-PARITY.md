@@ -137,6 +137,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   reuse; this review does not establish GPU overlap, intermediate values or
   numerical-kernel correspondence.
   [Caller ledger](MLX-AR-CALLER-LEDGER.md).
+- [x] The selected world-one greedy text sampler takes the same BF16 argmax
+  branch as pinned `Engine.sample`/`sample_rows`. The C group planner selects
+  candidates zero and the CUDA reduction retains PyTorch's float-accumulator,
+  lowest-ID tie rule; the C completion bridge reads its I64 result. LIE's
+  numerical guard and reactive retirement remain additional control work.
+  This closes source selection for greedy sampling, not current GPU numerical
+  or timing acceptance. [Caller ledger](MLX-AR-CALLER-LEDGER.md).
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,
