@@ -75,7 +75,9 @@ by actual GEMM shape. A [decode dispatch audit](docs/GLM53-DECODE-STALLS.md)
 locates three isolated long calls; a [same-binary comparison](docs/GLM53-PAIRED-STALLS.md)
 isolates the large timing variation and ranks Q8 decode vectors and paired
 IQ2 prefill as the leading consistent kernel costs. The recorded rates stay
-unchanged. These reviews ran no GPU job or promoted option.
+unchanged. A [Q8 packed-traffic audit](docs/GLM53-Q8-DECODE-TRAFFIC.md)
+maps the decode roles to original weights. These reviews ran no GPU job or
+promoted option.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
 was tested on the original antirez GLM Q2 model with the same 16K physical

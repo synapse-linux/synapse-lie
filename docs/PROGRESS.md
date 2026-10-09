@@ -1166,6 +1166,17 @@ Below the 500 ms prefill cutoff, paired IQ2 totals 10.688/10.525 s, followed
 by sparse PV 8.275/8.056 s and Q2 down 6.762/6.723 s. No corrected rate or
 numerical improvement is claimed. [Full family comparison](GLM53-PAIRED-STALLS.md#consistent-numerical-work-in-the-two-saved-traces).
 
+GLM decode Q8 packed-footprint audit — 2026-10-09 UTC.
+The source-level original Q8_0 row rule and saved Q8 role inventory imply
+793.390 GB of packed tensor footprint addressed over 128 decode tokens,
+6.198 GB per token. KDA output/value and DSA output dominate; after the
+single diagnostic long-call exclusion their logical byte/time quotients are
+191.0/215.3/196.3 GB/s, respectively. These are not DRAM counters.
+The active Qwen vector kernel already uses integer dot instructions; paired
+shared gate/up is only 0.535 s of the 17.685 s decode even at an impossible
+zero-cost deletion bound. No GPU, model or quality result is claimed.
+[Calculation and transfer limits](GLM53-Q8-DECODE-TRAFFIC.md).
+
 Flash index exact-refinement geometry —2026-10-09 UTC.
 An eight-wave-per-score CTA candidate preserves every F32 score against the
 retained one-wave refinement kernel. Five paired .155 measurements at the

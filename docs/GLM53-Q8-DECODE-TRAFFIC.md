@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: MIT -->
+# GLM decode Q8 packed-weight traffic audit
+
+The original GLM Q8_0 decode path is the retained Qwen vector kernel:
+`mul_mat_vec_q_moe<Q8_0,1>` launches one 32-lane block per output row,
+forms Q8_1 activations, uses the ROCm integer dot primitive, and performs a
+warp reduction. The 16K/TG128 saved `.155` trace records 56,320 such Q8
+calls. This audit joins their exact role counts with the original antirez
+GGUF tensor geometries and the active `34 bytes / 32 weights` Q8_0 row rule.
+It counts the **packed tensor footprint addressed once per call**, not the
+device's measured DRAM traffic. Repeated header loads, cache hits, memory
+transactions and occupancy are not in these traces.
+
+| Q8 role | Logical packed bytes over 128 tokens | Diagnostic GPU kernel time | Logical bytes / time |
+| --- | ---: | ---: | ---: |
+| KDA output | 155.156 GB | 0.812 s | 191.0 GB/s |
+| KDA value | 155.156 GB | 0.721 s | 215.3 GB/s |
+| DSA output, other 1,407 calls | 100.324 GB | 0.511 s | 196.3 GB/s |
+| Vocabulary head | 86.277 GB | 0.379 s | 227.5 GB/s |
+| Shared expert gate + up | 95.832 GB | 0.535 s | 179.0 GB/s combined |
+
+Across every Q8 role, the addressed packed footprint is **793.390 GB** over
+128 tokens, or **6.198 GB per token**. Excluding the one 1.403-second DSA
+output call *only for diagnosis* leaves 793.319 GB over 4.252 s of Q8 kernel
+time, a 186.6 GB/s logical quotient. The outlier and all original PP/TG
+measurements remain unchanged. The large roles have similar quotients,
+consistent with weight reads being important; these numbers alone cannot
+prove a DRAM-bandwidth limit or predict a speedup from code changes.
+
+The source already uses the integer dot path, so replacing scalar multiplies
+is not an untried fix. Kyojin's multi-projection GEMV is conceptually
+transferable, but LIE already launches both original-weight projections
+after one shared input pack. Shared expert gate plus up totals only 0.535 s:
+even deleting both kernels at zero cost would remove just
+3.03% of the saved 17.685-second decode. A real fused kernel must still read
+both weight matrices. The earlier Q2 four-row Q8 component gave no general
+speedup on its four tested shapes; GLM's generic four-row template would put
+four row sums sequentially in one warp, so neither result justifies a blind
+dispatch switch.
+
+For GLM decode, measure a Q8 change against its unchanged one-row control
+on the large KDA output/value and DSA output shapes first, with exact output
+and full-model gates. Pursue a change that reduces repeated weight reads or
+improves memory transactions without altering the original Q8_0 values;
+simple launch fusion and bit-operation rearrangement have narrower evidence.
+No GPU run, model read or new benchmark is part of this audit.
+
+Reproduce the source calculation:
+
+```sh
+python3 tools/glm53-q8-logical-traffic.py \
+  --roles config/glm53-decode-q8-role-attribution.json \
+  --output config/glm53-q8-logical-traffic.json
+```
+
+[Full roles, geometry, source hashes and limits](../config/glm53-q8-logical-traffic.json),
+[offline validation receipt](../evidence/glm53-q8-logical-traffic-validation.json),
+[Q8 role timing](GLM53-DECODE-Q8-ROLES.md),
+[paired same-binary timing](GLM53-PAIRED-STALLS.md),
+[Q2 four-row component result](Q2-DECODE-128K.md),
+[Qwen port provenance](../config/glm53-qwen-quant-port.json).

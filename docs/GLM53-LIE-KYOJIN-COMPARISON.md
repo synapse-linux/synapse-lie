@@ -140,6 +140,9 @@ Its per-family check makes the active Q8 vectors the largest consistent decode
 kernel cost (4.260/4.252 s below the diagnostic 10 ms cutoff), ahead of IQ2
 vectors and DSA attention. Prefill still centers on paired IQ2, sparse PV and
 Q2 down. These diagnostic partitions do not change the published PP/TG.
+[The original Q8_0 tensor-footprint audit](GLM53-Q8-DECODE-TRAFFIC.md)
+calculates 6.198 GB of packed weights addressed per decode token and shows
+why shared gate/up fusion has a small ceiling in the current GLM graph.
 
 Sources: [saved stage trace](../config/glm53-index-wmma-bound-model16k-r2-attribution.json),
 [same-binary repeat and variance](GLM53-INDEX-WMMA-BOUND.md),
