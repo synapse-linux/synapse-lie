@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM final gate rebased after Q2 specialization — 2026-10-09 UTC
+
+The specialized Q2 F16 epilogue replaces only the all-imports r1 binary.
+The lossless-imports benchmark binary remains SHA256-identical after rebuild;
+the [r2 grouped plan](../config/glm53-source-import-final-gate-r2-plan.json)
+freezes the new all-imports hash and supersedes the never-staged r1 plan.
+Both r2 masked builds exit0. No GPU, model or integration test has run.
+
 ## GLM Q2 F16 specialization — 2026-10-09 UTC
 
 The opt-in Q2 F16 output path now omits its unreachable F32 epilogue at
@@ -16,7 +24,7 @@ The saved index-WMMA comparator and two local benchmark builds are frozen
 against the exact original16K physical IDs. One candidate composes index WMMA,
 compact IQ2 and paired PV probabilities; the other adds Q2 F16 output. Both
 masked gfx1151 builds exit0, with persistent local executables and hashes.
-The [single grouped final gate](../config/glm53-source-import-final-gate-plan.json)
+The [single grouped final gate](../config/glm53-source-import-final-gate-r2-plan.json)
 specifies two original-weight full-logit runs and three same-window canonical
 PP/TG arms. It is prepared only: no remote stage, GPU admission, inference,
 integration test or new throughput result has occurred. The prior 268.623

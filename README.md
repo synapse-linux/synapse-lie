@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-The [GLM source-import final gate](config/glm53-source-import-final-gate-plan.json)
+The [GLM source-import final gate](config/glm53-source-import-final-gate-r2-plan.json)
 freezes two composed benchmark binaries and the saved index-WMMA comparator
 on the original 16K IDs. Both composed builds pass offline with GPU masked;
 the grouped model/quality/performance window is prepared but has not run.

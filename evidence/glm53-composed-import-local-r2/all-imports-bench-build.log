@@ -1,0 +1,5 @@
+[1/5] Building HIP object CMakeFiles/lie_glm53_qwen_routed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed.hip.cpp.o
+[2/5] Linking HIP static library liblie_glm53_qwen_routed.a
+[3/5] Building HIP object CMakeFiles/lie_glm53_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/gpu.hip.cpp.o
+[4/5] Linking HIP static library liblie_glm53_gpu.a
+[5/5] Linking HIP executable synapse-lie-bench
