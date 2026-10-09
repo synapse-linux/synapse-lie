@@ -1,0 +1,97 @@
+{
+  "schema": "synapse-lie.glm53-pv-expert-traffic-audit.v1",
+  "SPDX-License-Identifier": "MIT",
+  "kind": "offline-source-and-saved-trace-analysis",
+  "gpu_run_performed": false,
+  "original_model_input": {
+    "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+    "physical_tokens": 16384,
+    "json_file_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "u32_le_token_array_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "same_file_in_155_count_trace_and_157_control": true,
+    "proof": [
+      "config/glm53-routed-count-model16k-155-r1-plan.json",
+      "config/glm53-index-wmma-bound-model16k-155-r2-plan.json",
+      "config/glm53-kyojin-fast-swiglu-20261009-r2-plan.json"
+    ]
+  },
+  "source_sha256": {
+    "src/models/glm53/qwen_latent_prefill.hip.cpp": "ce328fc711d88fea861552fd09c49c26ee5c303ca9c8c95aa8d458008fa60ceb",
+    "src/models/glm53/qwen_routed_body.hip.inc": "e9c531898551c52ef20c9ed51f662cbc6eab4170f904477c2bc994c89358f9b1",
+    "src/models/glm53/latent_prefill_layout.c": "b0c22353822211f11a7c1401076a127b40f5935c5d2a6043aeb857d0d03cef59",
+    "src/models/glm53.c": "18c70e0ce5e9e11caa4020961702469da42a3b30fd0aea6c2cacf88b86eedf41",
+    "config/glm53-index-wmma-bound-model16k-r2-attribution.json": "a1fd220cc2b933a189d2a8805508e595b241de00eb99aa1a83a8c9a9d153c8cb"
+  },
+  "prefill_sparse_pv": {
+    "dsa_layers": 11,
+    "sparse_chunks": 7,
+    "tokens_per_chunk": 2048,
+    "slice_tokens": 64,
+    "expected_and_observed_kernel_calls": 2464,
+    "kernel_sum_seconds": 8.056,
+    "head_ctas_per_row": 2,
+    "value_width_halves": 512,
+    "selected_live_id_range": [2048, 2051],
+    "nominal_requested_value_payload_bytes_range": [661424963584, 662393847808],
+    "nominal_requested_value_payload_gib_range": [616.0, 616.90234375],
+    "nominal_payload_gb_per_second_range": [82.1034, 82.2237],
+    "formula": "11*7*2048*valid_selected_ids*512*2_bytes_per_half*2_head_CTA_requests",
+    "interpretation_limit": "Source-level conditional global payload requests, not measured DRAM bytes; repeated head blocks may hit cache, actual selected validity varies, and gather transaction counters were not collected."
+  },
+  "prefill_routed_experts": {
+    "moe_layers": 42,
+    "chunks": 8,
+    "expected_and_observed_kernel_calls_per_family": 336,
+    "iq2_paired_live_tasks_mean_rounded": 423.86,
+    "q2_down_live_tasks_mean_rounded": 505.09,
+    "iq2_paired_full_expert_packed_bytes": 4325376,
+    "q2_down_full_expert_packed_bytes": 2752512,
+    "nominal_iq2_pair_bytes_approx": 616006900777,
+    "nominal_q2_down_bytes_approx": 467129472123,
+    "nominal_combined_bytes_approx": 1083136372900,
+    "kernel_sum_seconds": 18.068,
+    "nominal_combined_gb_per_second_approx": 59.948,
+    "formula": "336*(423.86*2*4096*2048/256*66 + 505.09*2048*4096/256*84)",
+    "interpretation_limit": "Rounded live-task means and packed tensor sizes yield a task-reader volume, not actual DRAM bytes. Scale/header rereads, coalescing and cache effects are not measured."
+  },
+  "pv_stats_hoist_static_screen": {
+    "patch": "experiments/glm53-pv-stats-hoist.patch",
+    "patch_sha256": "d190703b1b6020fd2864127a22d3f19579926519864466dab41737029005c5f0",
+    "compiler": "ROCm HIP 7.2.53211, AMD clang 22.0.0git, gfx1151",
+    "gpu_visibility_masked": true,
+    "parent_compile_exit": 0,
+    "candidate_compile_exit": 0,
+    "patch_check_exit": 0,
+    "parent_device_elf_sha256": "9a218bedffd20095aea0eb200e5a744d26597ce0294011b78819b3695c64b655",
+    "candidate_device_elf_sha256": "070e1ed021b6eb101535c637436d2023523cffad21c09acc3f61fc2c9ff6f6a8",
+    "parent": {
+      "static_instructions": 2212,
+      "vgpr": 136,
+      "private_segment_bytes": 0,
+      "global_load_b64_static": 17,
+      "global_load_b64_in_repeating_value_loop": 16,
+      "wmma_static": 8,
+      "half_lds_store_static": 9,
+      "barrier_static": 2
+    },
+    "candidate": {
+      "static_instructions": 2221,
+      "vgpr": 139,
+      "private_segment_bytes": 0,
+      "global_load_b64_static": 18,
+      "global_load_b64_in_repeating_value_loop": 16,
+      "wmma_static": 8,
+      "half_lds_store_static": 9,
+      "barrier_static": 2
+    },
+    "decision": "reject_without_gpu_run: the original device code already places the statistic load before the repeating value-key loop; the explicit hoist raises register and static instruction counts without reducing loop loads",
+    "local_device_outputs": ".deps/glm53-pv-stats-hoist-local-r1/"
+  },
+  "external_source_note": {
+    "model_card": "https://huggingface.co/yamz-labs/GLM-5.3-Flash-EXL3-Yamz",
+    "pack": "2.05-bpw base with expert layers 29-44 from 3.05-bpw pack",
+    "pack_card_served_series": "580/584 tok/s at 3.5K/14K, development builds; card says published MoE prefill and quantizer files differed",
+    "benchmark_page_series": "634/637 tok/s at 8K/32K; page claims public code at doc/figures.json commit 39dc956",
+    "provenance_rule": "Do not transfer the model-card build warning to the separate benchmark-page series or attribute either series to the locally reviewed 9b43 source pin without a matched run."
+  }
+}

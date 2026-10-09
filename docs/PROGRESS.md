@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM comparison input and traffic audit — 2026-10-09 UTC
+
+The `.155` detailed trace and `.157` canonical control both load the same
+16,384-ID JSON file. Its file SHA256 `86372469…` and little-endian u32 token
+array SHA256 `5fea86e2…` are different representations, not different
+prompts; the earlier comparison note is corrected. The official Kyojin GLM
+pack card describes 2.05 bpw plus 3.05-bpw expert layers 29–44 and warns
+that its separate 580/584 served series used development builds differing in
+MoE prefill/quantizer files. The separate 634/637 benchmark page claims a public
+figure commit, so the two provenance statements are kept distinct.
+
+At the saved LIE 16K point, source geometry gives 616.0–616.9 GiB nominal
+sparse-PV value requests and about 1.083 TB nominal routed expert packed
+reader volume; neither is a DRAM counter. An offline PV statistic-hoist patch
+compiles on gfx1151 with GPU hidden, but adds 3 VGPR and 9 static instructions,
+retains all 16 value-loop 64-bit loads and is rejected without a GPU run.
+The active numerical source is untouched. [Calculations and comparison](GLM53-LIE-KYOJIN-COMPARISON.md),
+[machine-readable audit](../config/glm53-pv-expert-traffic-audit.json).
+
 ## GLM LIE/Kyojin execution gap reviewed — 2026-10-09 UTC
 
 A pinned Kyojin source review and existing original-weight LIE trace now

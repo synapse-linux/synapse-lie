@@ -4,9 +4,13 @@
 This is a source and saved-trace comparison, not a matched Kyojin-versus-LIE
 benchmark. LIE serves the original antirez GGUF (96,505,816,384 stored bytes)
 through its C17 session and original-format HIP kernels. Kyojin publishes an
-EXL3 GLM pack of 99.73 GB. The stored sizes differ by only about 3.34%; they
+EXL3 GLM pack of 99.73 GB. Its [official model card](https://huggingface.co/yamz-labs/GLM-5.3-Flash-EXL3-Yamz)
+describes a 2.05-bpw base with expert layers 29–44 taken from a 3.05-bpw
+pack, not a uniform three-bit model. The stored sizes differ by only about 3.34%; they
 do **not** establish equal memory traffic, arithmetic, quality, warmup or GPU
-residency. A change from two to three bits does not multiply execution time by
+residency. Sixteen Kyojin expert layers have a different bit allocation from
+the 2.05-bpw base; no same-size GGUF quality comparison is published on its
+model card. A change from two to three bits does not multiply execution time by
 three. A packed value can fit in a 32-bit register in either representation;
 throughput still depends on extraction and sign/scale instructions, the
 dequantized WMMA operand type, register pressure and spills, tiling, occupancy,
@@ -21,12 +25,13 @@ different operations despite both using ordinary word-sized registers.
 |---|---|---|
 | Prefill | `.157` canonical control: **262.600 tok/s** for exactly 16,384 physical IDs, one cold C1 run, 8 x 2,048 chunks, 32,768 capacity, cache off | **634 tok/s at 8K**, **637 at 32K**, then 613/589/567 at 64K/128K/256K; cold prompts after one discarded 8K request and engine-reported steady-state rates |
 | Decode | **11.819 tok/s** for 128 greedy autoregressive tokens, same control; LIE has no GLM MTP inference | **30–32 tok/s by context**, speculative MTP enabled, 256 tokens and server counters |
-| Weights and code | Original antirez GGUF; `.157` control IDs SHA256 `86372469…`, `.155` trace IDs SHA256 `5fea86e2…` | Published EXL3 pack; figures name source commit `39dc956`, whereas this source review pins `9b43d671640f227277dad68002679f9857aba336` |
+| Weights and code | Original antirez GGUF; both LIE runs use the **same** 16,384-ID JSON file, SHA256 `86372469…`; its little-endian token-array SHA256 is `5fea86e2…` | Published mixed-bpw EXL3 pack; figures name source commit `39dc956`, whereas this source review pins `9b43d671640f227277dad68002679f9857aba336` |
 
 The 634–637 versus 262.600 numbers are a roughly 2.41–2.43x **indicative
 reported-rate difference**, not a controlled speedup measurement. Kyojin has
-no published 16K point for this series, and prompt IDs, pack, machine state,
-source revision, warmup and measurement phase are not paired. Its own notes
+no published 16K point for this series, and Kyojin prompt IDs, pack, machine
+state, source revision, warmup and measurement phase are not paired with LIE.
+Its own notes
 say first-launch GLM prefill is 200–240 tok/s while dense GEMM solutions are
 being tuned and later reaches the published rates. That first-launch timer
 includes one-time solution selection; it is not an untuned steady-kernel
@@ -40,15 +45,29 @@ Sources: [Kyojin benchmark and method](https://github.com/Yamz-Labs/kyojin/blob/
 [Kyojin figure revision](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/doc/figures.json),
 [Kyojin Qwen-only decode sweep](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/README.strix-halo.md#cost-of-verify-width--and-why-single-stream-stops-near-47),
 [LIE .157 control](GLM53-ROUTED-FAST-SWIGLU.md),
-[source/archive pin and hashes](../config/glm53-kyojin-audit.json).
+[source/archive pin and hashes](../config/glm53-kyojin-audit.json),
+[LIE .157 input plan](../config/glm53-kyojin-fast-swiglu-20261009-r2-plan.json),
+[LIE .155 input plan](../config/glm53-index-wmma-bound-model16k-155-r2-plan.json).
+
+There is a provenance limit between Kyojin sources and measurements. Its
+[benchmark page](https://github.com/Yamz-Labs/kyojin/blob/main/doc/benchmarks.md)
+says the current 634/637 series was measured from public code at the figure
+commit. The [official pack card](https://huggingface.co/yamz-labs/GLM-5.3-Flash-EXL3-Yamz)
+describes its separate 580/584 served series as development builds and says
+the published tree differed in the MoE prefill kernel and quantizer files.
+These statements concern different published series; the card's warning
+cannot be silently transferred to the 634/637 series, but neither series
+identifies the pinned `9b43…` source reviewed here as its measured binary.
+Thus a Kyojin source feature is a test hypothesis for LIE, not an established
+share of the measured gap.
 
 ## Where LIE spends the time
 
 The only saved detailed 16K stage trace for the current WMMA-index candidate
 is from `.155`, not the `.157` canonical control. It uses the same physical
-16K IDs as its own `.155` scalar comparator and the 8 x 2,048/TG128/cache-off
-contract, but **different IDs from the `.157` control**, an experimental scorer
-and a different host. Its same-binary repeat gives 259.881 prefill tok/s, with
+16K IDs as its own `.155` scalar comparator **and the `.157` control**, with
+the 8 x 2,048/TG128/cache-off contract, but an experimental scorer and a
+different host. Its same-binary repeat gives 259.881 prefill tok/s, with
 62.902 seconds of GPU kernel activity in a 63.042-second GPU span; measured
 gap is 0.140 seconds. The 28,775 prefill GPU calls are real, but host-side
 reactive scheduling or HTTP changes cannot remove the occupied GPU time in
@@ -84,6 +103,51 @@ Sources: [saved stage trace](../config/glm53-index-wmma-bound-model16k-r2-attrib
 [same-binary repeat and variance](GLM53-INDEX-WMMA-BOUND.md),
 [LIE routed implementation](../src/models/glm53/qwen_routed.hip.cpp),
 [original IQ2/Q2 unpack](../src/models/glm53/qwen_routed_body.hip.inc).
+
+### Executed-work geometry, not measured DRAM bandwidth
+
+The saved 16K trace has **2,464 sparse-PV calls**: 11 DSA layers x seven
+sparse 2,048-token chunks x 32 slices of 64 rows. The first 2K chunk uses
+the dense MHA path. Each PV row launches two 32-head CTAs. In each CTA the
+16-key loop gathers a 512-half-value row for every valid selected key, while
+the other CTA gathers that same value row for its different head block.
+With 2,048–2,051 valid selected IDs, the source therefore requests about
+**616.0–616.9 GiB** of 16-byte value payloads across the 16K prefill,
+counting both CTA requests. Dividing by its 8.056-second PV kernel sum gives
+an **82.1–82.2 GB/s nominal payload rate**, not measured DRAM bandwidth:
+the repeated head-block values can hit cache, invalid IDs are skipped and
+gather transaction/coalescing counters were not captured. Each 16-byte
+value load is currently scattered as eight half stores into transposed LDS
+before WMMA. Kyojin also uses a 32-head/16-key two-pass PV shape in the
+pinned source; the duplicated value request alone is not proof of its gap.
+
+The routed count probe on the same LIE input observes mean **423.86 paired
+IQ2 tasks** and **505.09 Q2-down tasks** in each of 336 MoE calls (42
+layers x eight chunks). At the actual tensor shapes, one complete paired
+expert contains 4,325,376 packed IQ2 bytes and one down expert contains
+2,752,512 packed Q2_K bytes. Traversing each full matrix once per live task
+is about **616 GB paired + 467 GB down = 1.083 TB nominal packed bytes**
+over the request. This is a task/format calculation, not a memory-controller
+counter: superblock headers may be reread and cache may serve later accesses.
+It does show why changing a few scalar bit shifts cannot by itself explain
+the 18.068-second combined expert kernel sum. Tile reuse, gather locality,
+dequantization and WMMA occupancy have to be measured together.
+
+The most obvious PV source cleanup was screened offline while the GPU was
+unavailable. An unapplied experimental patch explicitly hoists both per-head softmax
+statistics out of the 129-iteration value loop. Both gfx1151 builds exit 0,
+but the candidate's PV code object has **139 versus 136 VGPR**, **2,221
+versus 2,212 static instructions**, and **18 versus 17 static 64-bit global
+loads**, with zero private spill in both. Disassembly places the parent's
+statistic load before the backward branch over the value-key loop; both arms
+retain 16 static 64-bit loads inside that loop. The original compiler already
+hoists this statistic access, so the source edit is rejected before a GPU run.
+The eight WMMA opcodes, nine half-LDS stores and two barriers are unchanged.
+A useful next PV candidate must attack the gather/transpose work or measured
+register live range, not this already optimized statistic load.
+[Offline patch](../experiments/glm53-pv-stats-hoist.patch),
+[calculations, code-object fields and hashes](../config/glm53-pv-expert-traffic-audit.json),
+[actual local command exits](../evidence/glm53-pv-stats-hoist-local-r1/command.json).
 
 ## Mechanism-by-mechanism comparison
 

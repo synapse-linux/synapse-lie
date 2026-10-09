@@ -1,0 +1,42 @@
+{
+  "schema": "synapse-lie.local-command-evidence.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "offline gfx1151 PV statistic-hoist static screen; no model or GPU device access",
+  "gpu_visibility": {
+    "HIP_VISIBLE_DEVICES": "-1",
+    "ROCR_VISIBLE_DEVICES": "-1"
+  },
+  "commands": [
+    {
+      "arm": "parent",
+      "command": "/opt/rocm/bin/hipcc -O3 -std=c++17 --offload-arch=gfx1151 -DLIE_GLM53_PV_SUM_IN_PV=0 -Isrc/models/glm53 -I.deps/glm53-qwen-mha-kernels-v1 -Iinclude -save-temps=obj -c .deps/glm53-pv-stats-hoist-local-r1/parent.hip.cpp -o .deps/glm53-pv-stats-hoist-local-r1/parent.o",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arm": "candidate",
+      "command": "/opt/rocm/bin/hipcc -O3 -std=c++17 --offload-arch=gfx1151 -DLIE_GLM53_PV_SUM_IN_PV=0 -Isrc/models/glm53 -I.deps/glm53-qwen-mha-kernels-v1 -Iinclude -save-temps=obj -c .deps/glm53-pv-stats-hoist-local-r1/candidate.hip.cpp -o .deps/glm53-pv-stats-hoist-local-r1/candidate.o",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arm": "patch-check",
+      "command": "git apply --check experiments/glm53-pv-stats-hoist.patch",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "device_isa_command": "/opt/rocm/llvm/bin/llvm-objdump -t and --no-show-raw-insn --disassemble-symbols=_ZN17glm53_qwen_latent9latent_pvEPK6__halfPKiPKfS6_Pfjj on each saved device ELF",
+  "device_isa_exit_codes": [0, 0],
+  "measured_fields": "config/glm53-pv-expert-traffic-audit.json",
+  "remote_attempt": {
+    "command": "curl -fsSL --max-time 15 https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/block_sparse_mlp.py -o .deps/kyojin-review-9b43d671640f/exllamav3/modules/block_sparse_mlp.py",
+    "exit_code": 6,
+    "stderr": "curl: (6) Could not resolve host: raw.githubusercontent.com",
+    "file_created": false,
+    "consequence": "No additional upstream source or performance claim was used; official public model card and retained pinned selection remain the source evidence."
+  }
+}

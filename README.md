@@ -2,11 +2,13 @@
 
 The [source-led GLM comparison](docs/GLM53-LIE-KYOJIN-COMPARISON.md)
 separates LIE's original-weight 16K trace from Kyojin's published steady-state
-EXL3 and speculative-decode figures. Similar stored pack sizes and 32-bit
-register width do not imply equal instruction or memory cost. Existing LIE
-expert grouping and two-pass attention are identified, with the remaining
-large GPU costs and a matched-benchmark gate recorded. This review ran no GPU
-job and promotes no experimental option.
+EXL3 and speculative-decode figures. A follow-up checks that LIE's `.155` and
+`.157` plans use identical physical IDs despite different JSON-file and
+little-endian-array hashes. The Kyojin pack mixes 2.05/3.05 bpw by layer;
+similar stored pack sizes and 32-bit register width do not imply equal
+instruction or memory cost. Existing LIE expert grouping and two-pass
+attention, the large remaining GPU costs and a rejected offline PV source
+cleanup are recorded. This review ran no GPU job or promoted option.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#exact-id-quality-witness-prepared-locally)
 now has a frozen exact-ID full-logit candidate beside its saved scalar
