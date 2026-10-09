@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## NVFP4/FP8 prompt GEMM source — 2026-10-09
+
+The original `cuda/nvfp4/prompt.cu` numerical kernel is now a Torch-free CUDA
+target with a C17 ABI. It keeps BF16 operand staging, complete ordered K
+accumulation, the original six prompt tiles and FP4/FP8/MXFP8 scale handling.
+A local source comparison found its numerical region byte-identical to the
+frozen TensorFold pin. The ABI checks GPU spans and launch geometry before
+enqueue. This is a CUDA source block; the model forward has not selected it,
+and no CUDA build, model test or performance comparison has run.
+[Parity scope](ALGORITHM-PARITY.md#nvfp4fp8-prompt-gemm-source--2026-10-09).
+
 ## NVFP4/FP8 lane matmul source — 2026-10-09
 
 The complete numerical `qmmf.cu` lane kernel and `stage_fp4_kernel` from the
@@ -10,8 +21,8 @@ weights, scale planes, BF16 input, shape-only split-K, SM90 cluster versus
 ordered F32 partial reduction, output precision and stream loans. The host
 launcher preserves the source kernel specializations and 4-stage pipeline;
 the numerical kernel bodies match the pinned source byte-for-byte in a local
-source comparison. This is an uncalled primitive: original prompt GEMM,
-grouped NVFP4 MoE forward, mixed-face `Concat` and outer ModelOpt model
+source comparison. This is an uncalled primitive: the separate original prompt
+GEMM is now source-ported above, while grouped NVFP4 MoE forward, mixed-face `Concat` and outer ModelOpt model
 dispatch still remain. No SSH/GPU build or benchmark occurred.
 [Parity scope](ALGORITHM-PARITY.md#nvfp4fp8-lane-matmul-source--2026-10-09).
 

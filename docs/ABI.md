@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The additive `lie_cuda_nvfp4_prompt_*` ABI borrows aligned BF16 prompt rows,
+the packed FP4/FP8/MXFP8 GPU weight planes and a creator-owned stream. It
+checks the original prompt tile, padding and mode-specific scale geometry
+before launch. The target remains uncalled by the model forward.
+[Scope](ALGORITHM-PARITY.md#nvfp4fp8-prompt-gemm-source--2026-10-09).
+
 The additive `lie_cuda_nvfp4_qmmf_*` C ABI borrows BF16 input, packed GPU
 weights/scales, output, optional F32 split-K partials and a creator-owned CUDA
 stream. Its version-1 plan selects the pinned shape-only split-K and SM90

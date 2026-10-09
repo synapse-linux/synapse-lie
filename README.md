@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The original CUDA prompt GEMM for NVFP4/FP8/MXFP8 is also present without
+Torch, with all six original tile choices and an independent C ABI. Its
+numerical kernel matches the pinned source byte-for-byte; the model does not
+call it yet. [Scope](docs/ALGORITHM-PARITY.md#nvfp4fp8-prompt-gemm-source--2026-10-09).
+
 The pinned TensorFold NVFP4/FP8 lane matmul kernel is now present as a
 Torch-free CUDA source behind a checked C ABI. The numerical kernel and FP4-to-
 FP8 staging body match the original source byte-for-byte; the C17 contract

@@ -21,13 +21,10 @@ lie_status lie_cuda_nvfp4_qmmf_plan(const lie_cuda_nvfp4_qmmf_args *a,lie_cuda_n
     if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
        a->mode>LIE_CUDA_QMMF_FP8G || !a->m || a->m>INT32_MAX ||
        !a->n || a->n>INT32_MAX-127 || !a->k || a->k>INT32_MAX || a->k%64 ||
-       !a->npad ||
-       a->x_stride<a->k || a->x_stride>INT32_MAX || a->x_stride%8 ||
+       !a->npad || a->npad>INT32_MAX || a->npad<a->n || a->npad%64 ||
+       a->x_stride<a->k || a->x_stride>INT32_MAX ||
        a->compute_major<8 || a->f32>1)
         return fail(e,LIE_INVALID,"Invalid NVFP4 lane matmul geometry");
-    uint32_t row_pad=a->mode==LIE_CUDA_QMMF_FP4?64:128;
-    if(a->npad!=(((uint64_t)a->n+row_pad-1)/row_pad)*row_pad)
-        return fail(e,LIE_INVALID,"Invalid NVFP4 lane matmul output-row padding");
     uint64_t groups=a->k/32,tiles=((uint64_t)a->n+63)/64;
     uint32_t sk=1;
     while(sk<32 && tiles*sk<160 && groups%(sk*2)==0 && groups/(sk*2)>=8)sk*=2;

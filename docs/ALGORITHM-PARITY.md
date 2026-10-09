@@ -24,6 +24,23 @@ checklists below retain their earlier chronology; current build/run evidence
 supersedes compilation deferrals without inheriting unrun qualification gates.
 [Current progress](PROGRESS.md#matched-nativeoriginal-ar-at-64k--2026-10-08).
 
+## NVFP4/FP8 prompt GEMM source — 2026-10-09
+
+The original `cuda/nvfp4/prompt.cu::prompt_kernel` handles BF16 prompt rows
+against FP4, FP8 and MXFP8 weights, accumulates all K groups in one FP32
+chain, and applies the tensor scale last. It has six original tile variants;
+the selected `linear.py::_prompt` uses tile 4 by default. LIE now includes
+that numerical kernel byte-for-byte, with a C17 shape/loan contract and a
+Torch-free launch on the creator-owned stream. The contract retains the
+original 128-row padded prompt-weight extent, BF16 row alignment and the
+mode-specific block-scale bytes. The source-to-source comparison is exact for
+the numerical region, while the wrapper has been replaced deliberately.
+
+No model forward calls this target yet. `Fp8BlockLinear.prefill8` and the
+opt-in FP8 prompt-glue path use additional `qmm_prefill8w` operations outside
+this target. CUDA compilation, model numerical parity and matched performance
+remain unverified.
+
 ## NVFP4/FP8 lane matmul source — 2026-10-09
 
 The numerical body of pinned `cuda/nvfp4/qmmf.cu` now lives in
@@ -39,7 +56,7 @@ most eight K slices, and explicit F32 partial storage/reduction otherwise.
 The C ABI borrows creator-owned GPU spans and one CUDA stream.
 
 This does not yet wire the lane kernel into `forward._mm`, the shared expert,
-or grouped MoE. The original separate prompt GEMM, opt-in FP8 prompt glue,
+or grouped MoE. The separate prompt GEMM is now source-ported above; opt-in FP8 prompt glue,
 full loader and model dispatch remain. The local machine lacks a CUDA
 compiler, so source identity and C17 syntax do not prove a CUDA build,
 numerical equivalence or performance.
@@ -433,7 +450,7 @@ HTTP/Jinja/tokenization are not inference conversion gaps.
 | G2 | `forward.read_ahead` calls only a table exposing `read_ahead`. Mapped `HostTable` exposes none, so RAM mode performs no future lookup. | Serial/collective/legacy-session future hashing and pipeline forecast admission now select SSD only. RAM current gathers retain asynchronous C17 completion; RAM `prefetch` is a no-op. | **Source wired, 2026-10-09; unbuilt/untested.** Existing bounded queues/owners remain intentional native resource work. No timing effect is inferred. |
 | G3 | `forward.stage` uploads token IDs first, then gathers/copies PLE rows separately for each stream segment. `stage_ple_rows` fills all three HOST planes before enqueueing the three DEVICE copies. | Collective staging uploads IDs before its first gather, advances one segment at a time, fills all HOST planes and then issues the three copies at that segment's offsets. Public forecasts also retain separate stream keys. | **Source wired, 2026-10-09; unbuilt/untested.** Read-ahead/current loans and pinned segment slices survive asynchronous failure/cancellation. Dedicated serial C1 staging already had this order. |
 | G4 | `open_table` also accepts BF16, FP8 and NVFP4 tables; `forward.ple_block/stage_ple_rows` selects BF16 rows (including host-dequantized formats) or EXL3 codec rows. | BF16, FP8 and NVFP4 selected-row table paths now bind metadata, map/gather physical shards, and stage BF16 rows through the same serial/collective ABI3 branch. FP8 LUT and NVFP4 unpack/scales are in the host owner. | **Partial source conversion, 2026-10-09; unbuilt/untested.** EXL3 codec remains absent; complete BF16/ModelOpt model linears and prefix dispatch remain G5. |
-| G5 | `weights.load` and `forward._mm/_embed/moe_block` dispatch ModelOpt NVFP4, BF16/MXFP8/block-FP8 linears and EXL3 packs as well as affine4/group32. Original loading also detects model key prefixes. | C17 selects ModelOpt text checkpoint sources as one catalogue (embedding/head, HC, branches, MoE and PLE). Routed NVFP4 and shared plain/MXFP8/block-FP8/mixed faces have source-only resident GPU preparation. The pinned NVFP4/FP8 lane matmul and a BF16 matmul are unconnected CUDA primitives. The serving catalogue still rejects ModelOpt. | **ModelOpt source metadata, preparation and lane arithmetic only, 2026-10-09; model path unbuilt/untested.** Prompt/forward composition, other linears and EXL3 remain unconverted. These are not missing arithmetic in the installed MLX checkpoint. |
+| G5 | `weights.load` and `forward._mm/_embed/moe_block` dispatch ModelOpt NVFP4, BF16/MXFP8/block-FP8 linears and EXL3 packs as well as affine4/group32. Original loading also detects model key prefixes. | C17 selects ModelOpt text checkpoint sources as one catalogue (embedding/head, HC, branches, MoE and PLE). Routed NVFP4 and shared plain/MXFP8/block-FP8/mixed faces have source-only resident GPU preparation. The pinned NVFP4/FP8 lane and prompt matmuls and a BF16 matmul are unconnected CUDA primitives. The serving catalogue still rejects ModelOpt. | **ModelOpt source metadata, preparation and numerical primitives only, 2026-10-09; model path unbuilt/untested.** Forward composition, other linears and EXL3 remain unconverted. These are not missing arithmetic in the installed MLX checkpoint. |
 | G6 | `engine.FlashNextEngine` has TP1/TP2 rank/communication branches; loading slices rank weights and `forward._gather` gathers ordered rank partials. Stage iterates attached PLE layers. | Actual serial admission requires at most one PLE layer and fixed attention geometry (24 query heads, 2 KV heads, head dimension 256, index 4x128/ratio4/budget2048). The collective contract is world1 and has no rank communicator. | **Narrower engine coverage.** Multi-request GPU batching exists; multi-GPU tensor parallelism and broader geometry are separate absent paths. The installed single-Spark geometry does not select them. |
 
 Source anchors: [original table selection and read-ahead](../third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py),
