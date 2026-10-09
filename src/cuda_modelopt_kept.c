@@ -187,3 +187,42 @@ lie_status lie_cuda_modelopt_kept_boundary_enqueue(
     point->position=*commit->position;
     return LIE_OK;
 }
+lie_status lie_cuda_modelopt_kept_clone_enqueue(
+    const lie_cuda_modelopt_kept_point *source,
+    lie_cuda_modelopt_kept_point *destination,void *stream,lie_error *e) {
+    if(!source || !destination || !stream || source==destination ||
+       source->abi_version!=LIE_CUDA_MODELOPT_KEPT_ABI ||
+       destination->abi_version!=LIE_CUDA_MODELOPT_KEPT_ABI ||
+       source->struct_bytes!=sizeof(*source) ||
+       destination->struct_bytes!=sizeof(*destination) ||
+       !source->row || !source->position ||
+       source->history_rows!=destination->history_rows ||
+       source->history_capacity<source->history_rows ||
+       destination->history_capacity<source->history_rows ||
+       (source->history_rows && (!source->history || !destination->history ||
+                                source->history==destination->history)))
+        return fail(e,LIE_INVALID,"Invalid ModelOpt kept point clone descriptors");
+    lie_cuda_span src[]={source->recurrent,source->convolution,
+        source->ple_tail};
+    lie_cuda_span dst[]={destination->recurrent,destination->convolution,
+        destination->ple_tail};
+    for(unsigned i=0;i<3;++i) {
+        if(src[i].bytes>dst[i].bytes ||
+           (src[i].bytes && (!src[i].data || !dst[i].data)))
+            return fail(e,LIE_INVALID,"ModelOpt kept point clone exceeds destination");
+        for(unsigned j=0;j<3;++j)if(overlap(dst[i],src[j]))
+            return fail(e,LIE_INVALID,"ModelOpt kept point clone aliases its source");
+        for(unsigned j=0;j<i;++j)if(overlap(dst[i],dst[j]))
+            return fail(e,LIE_INVALID,"ModelOpt kept point clone destinations overlap");
+    }
+    for(unsigned i=0;i<3;++i) {
+        lie_status s=copy(stream,dst[i],src[i],src[i].bytes,e);
+        if(s!=LIE_OK)return s;
+    }
+    if(source->history_rows)
+        memcpy(destination->history,source->history,
+            (size_t)source->history_rows*sizeof(*source->history));
+    destination->row=source->row;
+    destination->position=source->position;
+    return LIE_OK;
+}

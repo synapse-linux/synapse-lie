@@ -25,6 +25,9 @@ the keeper only after each stopped chunk has completed. An optional stable
 `keep_at` snapshot and a separate callback scratch preserve both lifetimes;
 the callback must enqueue any durable copy on the same CUDA queue. A resumed
 branch can schedule later stops without overwriting its original kept point.
+The CUDA kept-point module now offers an explicit clone into caller-owned
+device spans and HOST history on the same queue; KV cache-prefix rows are
+still separate and are not cloned by this helper.
 
 This is source integration, not proven 1:1 numerical parity. Durable multi-point
 cache ownership, MTP tail length/absorption, cross-State KV-prefix

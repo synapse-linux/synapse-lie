@@ -29,8 +29,9 @@ typedef struct {
     uint64_t device_bytes;
 } lie_cuda_modelopt_prefill_kept_state;
 /* Called after the stopped chunk has completed, before its snapshot storage
- * can be reused. A consumer that retains the point enqueues its own copy on
- * stream before returning. The callback must not reenter this prefill owner. */
+ * can be reused. A consumer that retains the point calls
+ * lie_cuda_modelopt_kept_clone_enqueue on stream before returning. The
+ * callback must not reenter this prefill owner. */
 typedef lie_status (*lie_cuda_modelopt_prefill_keep_fn)(uint32_t position,
     const lie_cuda_modelopt_kept_point *point,void *stream,void *context,
     lie_error *);
