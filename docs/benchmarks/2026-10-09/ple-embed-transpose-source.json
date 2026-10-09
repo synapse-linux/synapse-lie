@@ -1,0 +1,34 @@
+{
+  "schema": "synapse-lie.ple-embed-transpose-source.v1",
+  "date": "2026-10-09",
+  "scope": "Source-only correction for the selected affine4 PLE embedding group sums; no build, test, model or performance run",
+  "native_parent_commit": "173fbe8492dc70ec6cb25e286a3a9a8bb397e0b0",
+  "current_upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "current_glue_py_sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+  "earlier_compiled_reference": {
+    "upstream_pin": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+    "ptx_path": "evidence/dgx-ple-r1/references/J4Q6RONPHO34VHV6VZ2GV5EIRTAJB5XCG2OGGPJ7MDPZ6YQO6L7Q/_ple_embed.ptx",
+    "ptx_sha256": "f06d6468d919446ac5a115f048381664b6b6ca1a1986c5a9ddd80c5f5da1eccb",
+    "ptx_source_lines": "The unscaled _ple_embed function at the current pin preserves the earlier pin's words[8,4], BF16 output and 32-value F32 group sum; the current pin adds only the optional SCALE branch and its BF16 round",
+    "shared_write_byte_offset": "32*(lane&3) + 4*(lane/4)",
+    "shared_read_word_and_nibble": "word=lane/8, nibble=lane&7; each lane reads one channel from every group",
+    "group_reduction_shuffle_distances": [16, 8, 4, 2, 1],
+    "separate_dequant_faces": "Original PTX performs one affine4 FMA/BF16 conversion for contiguous output values and another after the raw-word shared transpose for group sums"
+  },
+  "native_correction": {
+    "file": "kernels/cuda/ple.cu",
+    "prior_difference": "Each group was reduced over four physical word lanes at distances 2,1, then eight local registers; this changes the FP32 addition tree",
+    "current_source": "A 128-byte shared raw-word transpose feeds a separate dequantization and 32-lane XOR 16,8,4,2,1 sum; contiguous output dequantization and optional scale rounding stay separate",
+    "scope_limit": "This maps source arithmetic and data layout, not current NVCC instructions, exact GPU values, complete model parity or throughput"
+  },
+  "command_exit_codes": {
+    "read_only_original_ptx_hash": 0,
+    "current_vs_earlier_glue_excerpt_diff": 1,
+    "current_vs_earlier_glue_excerpt_diff_reason": "The current function adds optional SCALE and its BF16 round; the affine4 word layout and group reduction remain",
+    "current_source_diff_check": 0
+  },
+  "tests_run": false,
+  "gpu_execution": false,
+  "algorithmic_parity_accepted": false,
+  "performance_parity_accepted": false
+}

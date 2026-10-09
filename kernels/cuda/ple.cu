@@ -32,9 +32,12 @@ template<unsigned HEADS,unsigned DH,bool SCALED> __global__ void embed(lie_cuda_
     if(flag(a,LIE_PLE_UPSTREAM_STATUS)) { fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_UPSTREAM);return; }
     const unsigned heads=HEADS?HEADS:a.heads,dh=DH?DH:a.head_dim;
     size_t row=(size_t)blockIdx.x*heads+blockIdx.y;unsigned lane=threadIdx.x,groups=dh/32,g0=lane/4;
-    // Original words[8,4] layout: four lanes hold a group's 32 values.
-    // Reuse the rounded values for tl.sum instead of dequantizing them again.
+    // Original _ple_embed stores the four words of each group in a 128-byte
+    // shared transpose. Its output and group-sum faces dequantize separately.
+    __shared__ unsigned transposed_words[4][8];
     unsigned word=g0<groups?((const unsigned*)a.buffers[LIE_PLE_WORDS].data)[row*(dh/8)+lane]:0;
+    transposed_words[lane&3u][g0]=word;
+    __syncwarp();
     float scale=g0<groups?load_bf(a,LIE_PLE_SCALES,row*groups+g0):0;
     float bias=g0<groups?load_bf(a,LIE_PLE_BIASES,row*groups+g0):0;
     float vector[8];bool bad=!isfinite(scale)||!isfinite(bias);
@@ -47,21 +50,22 @@ template<unsigned HEADS,unsigned DH,bool SCALED> __global__ void embed(lie_cuda_
     if(__any_sync(0xffffffffu,bad)) { fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_EMBED);return; }
 #pragma unroll
     for(unsigned j=0;j<8;++j)if(g0<groups)put(a,LIE_PLE_X,row*dh+lane*8+j,vector[j]);
-    // The previous warp reduction used virtual lanes 0..31 and XOR distances
-    // 16,8,4,2,1. In the original four-word layout, the first two distances
-    // cross physical lanes (2,1); the last three stay in each lane's 8 values.
-    // Every lane participates in both shuffles, including masked groups.
-#pragma unroll
-    for(unsigned j=0;j<8;++j)vector[j]=__fadd_rn(vector[j],__shfl_xor_sync(0xffffffffu,vector[j],2));
-#pragma unroll
-    for(unsigned j=0;j<8;++j)vector[j]=__fadd_rn(vector[j],__shfl_xor_sync(0xffffffffu,vector[j],1));
+    // The original transposed face assigns one channel of every group to
+    // each lane, then reduces all 32 channels with XOR 16,8,4,2,1.
     bool sum_bad=false;
-    if(!(lane&3) && g0<groups) {
-        float z0=__fadd_rn(vector[0],vector[4]),z1=__fadd_rn(vector[1],vector[5]);
-        float z2=__fadd_rn(vector[2],vector[6]),z3=__fadd_rn(vector[3],vector[7]);
-        float sum=__fadd_rn(__fadd_rn(z0,z2),__fadd_rn(z1,z3));
-        ((float*)a.buffers[LIE_PLE_XS].data)[row*groups+g0]=sum;
-        sum_bad=!isfinite(sum);
+    unsigned sum_word=lane/8,nibble=(lane&7u)*4;
+#pragma unroll
+    for(unsigned g=0;g<groups;++g) {
+        unsigned code=(transposed_words[sum_word][g]>>nibble)&15u;
+        float group_scale=load_bf(a,LIE_PLE_SCALES,row*groups+g);
+        float group_bias=load_bf(a,LIE_PLE_BIASES,row*groups+g);
+        float value=bf(__fmaf_rn((float)code,group_scale,group_bias));
+        if constexpr(SCALED)value=bf(__fmul_rn(value,a.embedding_scale));
+        float sum=warp_sum(value);
+        if(!lane) {
+            ((float*)a.buffers[LIE_PLE_XS].data)[row*groups+g]=sum;
+            sum_bad|=!isfinite(sum);
+        }
     }
     if(__any_sync(0xffffffffu,sum_bad))fault(a,LIE_PLE_EMBED_STATUS,LIE_PLE_EMBED);
 }

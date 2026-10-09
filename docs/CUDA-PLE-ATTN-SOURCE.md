@@ -23,19 +23,21 @@ now supplies the optional nonunit affine4 branch omitted from this historical
 slice. It preserves both BF16 rounding points and actual source/caller wiring;
 its build and numerical checks remain deferred.
 
-The selected affine4 embedding has a later [rounded-value reuse correction](PROGRESS.md#patched-mlx-affine4-ple-embedding-reuse--2026-10-09).
-The earlier shared-word and second-dequantization description in the table
-below is historical. The retained original SM121
+The selected affine4 embedding later removed its second dequantization, but
+inspection of the retained original PTX found that this did not preserve the
+original reduction layout. The current source restores the raw-word shared
+transpose and independently dequantizes the output and group-sum faces, as
+the original does. The retained earlier-pin SM121
 [`_ple_embed.ptx`](../evidence/dgx-ple-r1/references/J4Q6RONPHO34VHV6VZ2GV5EIRTAJB5XCG2OGGPJ7MDPZ6YQO6L7Q/_ple_embed.ptx)
 (SHA-256 `f06d6468d919446ac5a115f048381664b6b6ca1a1986c5a9ddd80c5f5da1eccb`)
 shows F32 butterfly additions at distances 16, 8, 4, 2, 1 for each of eight
 logical groups, with only the five valid groups stored for DH160. Current
-native source applies that reduction tree to its once-dequantized BF16 values
-through four physical word lanes and eight values per lane. It writes sums
-directly from group leaders; the original PTX uses a shared-memory layout
-conversion before the sum stores. Arithmetic source order is mapped, while
+native source maps each word lane to the same 128-byte raw transpose before
+applying that five-step tree to 32 physical lanes per group. It writes sums
+directly from lane zero after the transpose. Arithmetic source order is mapped, while
 current generated instructions, exact output bytes and performance remain
 unaccepted. This does not change the historical artifact or claim a GPU run.
+[Source correction receipt](benchmarks/2026-10-09/ple-embed-transpose-source.json).
 
 The later [PLE normalization disassembly](PROGRESS.md#patched-mlx-ple-normalization-ptx-versus-executed-cubin--2026-10-09)
 shows that original PTX's separate division and epsilon addition are fused

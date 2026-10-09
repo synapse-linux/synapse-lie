@@ -1,7 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
-## Current MLX source benchmark build linked — 2026-10-09
+## Patched MLX PLE embedding transpose restored — 2026-10-09
+
+The retained earlier-pin SM121 `_ple_embed.ptx` writes 32 affine4 word slots
+(20 valid for DH160) to a 128-byte shared transpose. It separately dequantizes
+the contiguous output and the sum input, assigning each of 32 lanes one channel per group
+before XOR reductions at distances 16, 8, 4, 2 and 1. The preceding native
+reuse change kept the rounded values but reduced each group across four word
+lanes and eight local registers; its FP32 addition tree differed. Native source
+now restores the raw transpose, both dequantization faces and the original
+32-lane reduction order. The current v0.6.1 source retains that layout and
+adds an optional table-scale BF16 round. C17 ownership, reactive scheduling
+and output layouts are unchanged. This source correction is uncompiled and
+unrun; exact model values and performance remain for the postponed grouped
+campaign.
+[Source and PTX mapping](benchmarks/2026-10-09/ple-embed-transpose-source.json).
+
+## Prior MLX source benchmark build linked — 2026-10-09
 
 On dedicated `.158`, the incremental Release build linked the complete
 `synapse-lie-bench` from checkpoint `1d890e6a` with exit 0. Before compiling,
