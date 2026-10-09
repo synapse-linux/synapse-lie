@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared CUDA direct Reader backend — 2026-10-09
+
+The original two-slot Reader has a model-independent CUDA backend bound to
+the shared memory stream, with event retirement and checked close. It is
+ready for the ModelOpt cold owner, which is still unimplemented. Local C17
+syntax passed against declaration-only CUDA headers; no GPU upload ran.
+
 ## ModelOpt text weight source composition — 2026-10-09
 
 The complete text weight call order now exists as one C17 composition:

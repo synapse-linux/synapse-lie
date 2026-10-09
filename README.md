@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The CUDA direct Reader backend is now available independently of the MLX
+weight store for the coming ModelOpt cold owner. It retains the original
+two-slot event/copy sequence on the shared memory queue; GPU behavior is
+not yet qualified. [Scope](docs/ALGORITHM-PARITY.md#shared-cuda-direct-reader-backend--2026-10-09).
+
 ModelOpt text weights now have a single C17 call order spanning calibration,
 embedding, decoder/PLE layers, mixer/head and RoPE. The native Reader and
 persistent owner still need to drive its required read-ahead/table callbacks;

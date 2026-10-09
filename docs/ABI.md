@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_direct_reader_*` exposes one borrowed original Reader over the
+shared CUDA memory queue. The wrapper owns two upload events and the queue
+pin; source/ReadAhead borrowers must close before it. Failure retains the
+wrapper until checked reader drain, event destruction and memory unpin.
+[Scope](ALGORITHM-PARITY.md#shared-cuda-direct-reader-backend--2026-10-09).
+
 `lie_cuda_modelopt_text_load` groups the existing ModelOpt preparation
 entries into the original text-backbone cold order on one borrowed creator
 scope. The caller supplies resident arrays and mandatory callbacks for

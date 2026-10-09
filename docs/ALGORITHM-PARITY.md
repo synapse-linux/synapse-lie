@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Shared CUDA direct Reader backend — 2026-10-09
+
+A model-independent C17 owner now binds the existing original two-slot
+`lie_direct_reader` algorithm to the creator's shared CUDA memory queue. It
+retains per-slot CUDA events, pinned HOST allocations, blocking fallback
+copies and checked drain/close semantics. This is the resource backend the
+ModelOpt cold owner can use without borrowing the MLX weight store. The MLX
+store still has its older private callbacks; replacement and CUDA parity
+qualification are separate. Local syntax used declaration-only CUDA headers,
+so no GPU upload or performance conclusion follows.
+
 ## ModelOpt complete text weight call order — 2026-10-09
 
 The new `lie_cuda_modelopt_text_load` composition calls GPU norm
