@@ -1,0 +1,53 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-preparation.v1",
+  "status": "local_artifacts_ready_not_gpu_admitted",
+  "source_branch": "feature/glm53-flash-antirez",
+  "source_checkpoint": "0c0a721b",
+  "performance_host": "192.168.5.157",
+  "non_use_during": {
+    "label": "halo-reasoning-core19-q2-20261009-r1",
+    "manifest_sha256": "206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671",
+    "through": [
+      "stage",
+      "run",
+      "collection_and_hash",
+      "independent_review",
+      "whole_group_and_container_strong_closure",
+      "original_five_fd_release",
+      "four_final_notices"
+    ]
+  },
+  "admission_required_after_non_use": true,
+  "fixed_input": {
+    "path": "run/glm53-latent-prefill-perf-157-r2/payload/inputs/16384-physical-ids.json",
+    "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "physical_tokens": 16384,
+    "chunk_tokens": 2048,
+    "context_capacity": 32768,
+    "greedy_output_tokens": 128,
+    "kv_cache_ram_mb": 0
+  },
+  "priority_1_matrix_index": {
+    "numerical_fixture": "run/glm53-index-wmma-bound-r1/numeric-ready/test_glm53_index_wmma_gpu",
+    "numerical_fixture_sha256": "2a75cd758b15f6d60ec3d1bab4e210b5481f82ce3862bc79ff63c0862a544625",
+    "saved_candidate_bench": "run/glm53-index-wmma-bound-r1/candidate/synapse-lie-bench",
+    "saved_candidate_sha256": "c9a4b6d70416401e335086029f3e97dc8bc8bc5787fb2c908f2be47ca289f12e",
+    "saved_scalar_bench": "run/glm53-index-wmma-bound-r1/parent/synapse-lie-bench",
+    "saved_scalar_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
+    "gate": "Full selected-order and numerical fixture first; then matched original-model control/candidate rates and independent logits/state/quality. Preserve both earlier 177.532 and 259.881 candidate PP observations."
+  },
+  "priority_2_iq2_scale_reuse": {
+    "numerical_fixture": "run/glm53-iq2-scale-reuse-r1/candidate/test_glm53_numeric_gpu",
+    "numerical_fixture_sha256": "974ae8360c8176c7e6be7fbea7047034b58566bf0ea821cf342353a97935b85a",
+    "numerical_fixture_args": ["--compact-experts-only"],
+    "saved_candidate_bench": "run/glm53-iq2-scale-reuse-r1/candidate/synapse-lie-bench",
+    "saved_candidate_sha256": "d964bae7e999f774a8080ccf20efb3de79f872c7d1ccdbc107079770c603de15",
+    "saved_scalar_bench": "run/glm53-index-wmma-bound-r1/parent/synapse-lie-bench",
+    "saved_scalar_bench_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
+    "gate": "Compare full original-format component arrays and existing FP64 diagnostics before timing. A whole-model pair follows only if the component improves without numerical regression."
+  },
+  "not_an_admission_or_reservation": true,
+  "remote_gpu_build": false,
+  "model_conversion": false,
+  "dependency_installation": false
+}

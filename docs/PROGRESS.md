@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM expert grid-stride scheduler rejected offline — 2026-10-09 UTC
+
+An original-weight expert task-loop candidate reduces the 2048-token IQ2/Q2
+grid Y dimension from539/623 to384, with each CTA taking further tasks at
+grid stride. The default arm's eight routed GPU bodies remain instruction-
+identical to the saved default; both corrected gfx1151 compiles exit0. The
+candidate raises paired IQ2 BN64 VGPR102→121 and Q2 BN48 VGPR96→133, with
+zero spill. A first compile exits1 because directives were embedded in HIP
+launch macro arguments; the corrected source is preserved in local evidence.
+The register cost makes this implementation a poor GPU-window candidate,
+so the active source is restored. No GPU, model or throughput claim.
+[Static decision](GLM53-KYOJIN-AUDIT.md#transfer-the-algorithm-adapt-the-weight-reader).
+
+The next performance window now prioritizes the already-saved matrix index
+WMMA candidate because its same-binary repeat saved2.453s in the index stages
+and produced one fast full prefill, while quality and repeatability remain
+open. The IQ2-scale candidate follows as a numerical/component screen; its
+bench and fixture binaries are built and frozen locally. `.155` SSH currently
+refuses connections, and GLM maintains exact NON USE on `.157` for Core-19.
+[Next-window artifact and gate record](../config/glm53-kyojin-next-window-preparation.json).
+
 ## GLM original-IQ2 superblock reuse screened offline — 2026-10-09 UTC
 
 The Kyojin transfer audit now separates format-specific weight decoding from

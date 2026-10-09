@@ -24,9 +24,31 @@ containing the wide-shape candidate is only 2.548 s and includes other
 shapes; its 4.05% fraction is already a loose upper bound.
 [Original trace](../evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_stats.csv),
 [wide-shape count](../evidence/glm53-q8-wide-i8-bk4-local-r1/shape-bound.json).
-The next GPU test belongs to an original-format routed or PV candidate only
-after the current `.157` core window strongly closes and a new coordinated
-window is admitted. No gain follows from this source comparison alone.
+The strongest already measured Kyojin-style candidate is the saved
+[input-scaled index WMMA scorer](GLM53-INDEX-WMMA-BOUND.md): one same-binary
+repeat reduces its index stages 5.151→2.698 s and completes 16K prefill at
+259.881 versus the saved 242.789 tokens/s scalar parent, but its first run
+was much slower and its quality envelope is not yet proved. Thus its next
+eligible GPU test is numerical/state qualification on the **same saved
+binary**, then a canonical matched `.157` rate. The new IQ2-scale candidate
+follows with a bounded component screen; sparse PV needs a stronger static
+transpose design first. No `.157` GLM test can start before the current
+Core-19 window strongly closes and a fresh coordinated window is admitted.
+[Frozen local artifacts and ordered gates](../config/glm53-kyojin-next-window-preparation.json).
+
+A first task-mapping trial caps the resident expert worker grid at 384 and
+lets each CTA consume additional compact tasks at grid stride. It retains
+the original GGUF reader and requires no host count readback. Matched
+gfx1151 compilation leaves the default kernel assembly unchanged, but the
+candidate raises the actual paired IQ2 BN64 register count 102→121 and
+Q2 down BN48 96→133 VGPR. Neither spills, yet the larger register demand
+could reduce occupancy enough to erase savings from skipped empty CTAs.
+This implementation is rejected before GPU use and the active source is
+restored; the source patch, both successful code objects and the initial
+HIP macro error remain local [static evidence](../evidence/glm53-expert-grid-stride-local-r1/static.json).
+The failure narrows the next dispatcher design: keep the compact task list,
+but avoid extending the entire numerical K loop's register live range across
+multiple tasks in one CTA.
 
 The newest transfer tests Kyojin's per-shape GEMM policy on the original Q8
 K16384/M4096 attention-output projection by selecting LIE's existing F16

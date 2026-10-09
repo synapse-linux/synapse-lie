@@ -44,3 +44,14 @@ saved unchanged control. A whole-model 16K/TG128 comparison is justified
 only if the component gain survives that screen. The `.157` Core-19 window
 has explicit GLM non-use through strong closure and five-FD release; no GLM
 GPU run, model load or performance claim was made for this candidate.
+
+The existing `synapse-lie-bench` and numerical fixture now also build offline
+with this option and are frozen at
+`run/glm53-iq2-scale-reuse-r1/candidate/` in the GLM worktree. Their SHA256
+values are `d964bae7e999f774a8080ccf20efb3de79f872c7d1ccdbc107079770c603de15`
+and `974ae8360c8176c7e6be7fbea7047034b58566bf0ea821cf342353a97935b85a`,
+respectively. The saved default reference benchmark is
+`a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1`;
+no reference binary was rebuilt for this preparation. The first priority
+remains qualifying the [saved matrix index candidate](GLM53-INDEX-WMMA-BOUND.md),
+which has a larger measured component opportunity.
