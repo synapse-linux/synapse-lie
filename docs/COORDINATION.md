@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` PLE gate dot-order build closed — 2026-10-09
+
+The single hash-pinned `ple.cu` correction compiled and linked under the
+original `.158` nonblocking lease `66306/35395086` with the GPU hidden.
+Supervisor, child and build exited 0. Independent postflight matches source
+and binary hashes, reacquires the free lease, finds no owned process or GPU
+client in two scans and finds zero violations in five thermal samples. Six
+collected files match remote SHA-256. Generated PTX was inspected read-only
+after closure; no model, GPU-value or benchmark run occurred. This window
+grants no future `.158` admission; no `.157` action occurred.
+[Exact receipt](benchmarks/2026-10-09/mlx-ple-gate-dot-order-r1.json).
+
 ## Dedicated `.158` current MLX CUDA source build closed — 2026-10-09
 
 The three hash-pinned attention/PLE/BF16 updates through `72c3b0d8` compiled

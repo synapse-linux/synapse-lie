@@ -148,7 +148,13 @@ template<unsigned D,unsigned S> __global__ void gate(lie_cuda_ple_args a) {
                          !isfinite(lie_bf16_vector::component(queries,1))||
                          !isfinite(v[j])||!isfinite(v[j+1]);
             }
-            dot=__fadd_rn(dot,block_sum(__fadd_rn(__fadd_rn(__fadd_rn(v[0],v[1]),v[2]),v[3]),scratch));
+            // Retained _ple_gate PTX first adds the packed trailing BF16
+            // products, then adds the first two products in order. This
+            // FP32 tree matters for cancellation before the warp reduction.
+            float local=__fadd_rn(v[2],v[3]);
+            local=__fadd_rn(local,v[0]);
+            local=__fadd_rn(local,v[1]);
+            dot=__fadd_rn(dot,block_sum(local,scratch));
         }
         float g=bf(div_full(dot,sqrtf((float)dims))),mag=root(fmaxf(fabsf(g),1.e-6f));
         g=bf(g>0?mag:g<0?-mag:0);float sg=bf(div_full(1.f,__fadd_rn(1.f,exp_approx(-g))));

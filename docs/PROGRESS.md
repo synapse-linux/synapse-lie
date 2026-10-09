@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## PLE gate FP32 dot reduction order — 2026-10-09
+
+The selected PLE gate now adds its four rounded BF16 products in the retained
+TensorFold PTX order `(v2+v3)+v0+v1`, before the existing warp/block reduction.
+The preceding native order was `(v0+v1)+v2+v3`; a BF16-representable
+cancellation witness yields FP32 results 0 and 2 respectively. The new source
+compiled and linked on dedicated `.158`, and its generated PTX has the intended
+three-add chain in the selected specialization. Independent postflight matches
+the source/binary hashes, finds the original lease free and no owned process
+or GPU client in two scans. No model, fault or performance test ran.
+[Source/PTX/build receipt](benchmarks/2026-10-09/mlx-ple-gate-dot-order-r1.json).
+
 ## Grouped current MLX CUDA source build — 2026-10-09
 
 The selected attention gate, PLE and shared BF16 source edits through

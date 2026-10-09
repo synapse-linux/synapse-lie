@@ -1,0 +1,53 @@
+{
+  "run_id": "mlx-ple-gate-dot-order-build-r1",
+  "scope": "Selected affine4/group32 MLX text AR PLE gate local FP32 reduction",
+  "source_checkpoint_before": "c1533d45",
+  "original": {
+    "pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "function": "families/qwen4_exp/cuda/glue.py::_ple_gate",
+    "historical_generated_function_ast_equals_current_pin": true,
+    "retained_ptx_sha256": "023ccee3b483534c8b234894d6b118c9053347c49680e25b2b0b8a574a3d29a6",
+    "ptx_observation": "Each of four stream bodies adds the trailing BF16 product pair with add.f32x2, then adds the first and second BF16 products with two add.rn.f32.bf16 instructions. First stream: retained PTX lines 385, 387, 388.",
+    "local_reduction_order": "((v2 + v3) + v0) + v1"
+  },
+  "native": {
+    "ple_source_sha256_before": "286e07a58116d203cac22316d4f451eff8d10b7b04f2335552c4f99c4d950584",
+    "ple_source_sha256_after": "88b31b720a058210f13044f230cd998ad29d8d84c5ed66c6047c45e75b784cad",
+    "ptx_sha256_before": "6a344cf1ea326aa1b52a35d93d7acd5e2b8b6621b3b13f40dadf53b3c2550025",
+    "ptx_sha256_after": "0793e2f4cf69862365cc0f88a6ea6f82d9fc7cefdfd1feac31f6b2da470de710",
+    "before": "Three scalar add.rn.f32 instructions formed ((v0 + v1) + v2) + v3; old PTX lines 5022-5024.",
+    "after": "Three scalar add.rn.f32 instructions form ((v2 + v3) + v0) + v1; new PTX lines 5022-5024. BF16-to-FP32 promotion is exact, and the selected low lane of original add.f32x2 uses the same FP32 rounding as scalar add.rn.f32.",
+    "host_rounding_witness": {
+      "bf16_representable_products": [33554432, -33554432, 1, 1],
+      "old_fp32_result": 2,
+      "original_order_fp32_result": 0
+    },
+    "binary_sha256_after": "343ab50809e206fdf7d13e99ba5c53a4e5b959462312ceacc138281d66633052"
+  },
+  "build_and_closure": {
+    "host": "192.168.5.158",
+    "cuda_visible_devices": "-1",
+    "supervisor_exit": 0,
+    "child_exit": 0,
+    "build_exit": 0,
+    "elapsed_seconds": 3.3066061150166206,
+    "independent_lease_free": true,
+    "lease_device_inode": [66306, 35395086],
+    "owned_process_scans": [[], []],
+    "gpu_client_scans": [[], []],
+    "thermal_samples": 5,
+    "thermal_violations": 0,
+    "model_execution": false,
+    "numerical_or_performance_acceptance": false
+  },
+  "collected_sha256": {
+    "start.json": "3a0dc5370bbcafb9cefd107194e90b95cac09388b3e53f8c3df4b66d06b02634",
+    "result.json": "e25b48008639d2705745ad516e994d82978ce218636df1df8ec7bf829442004d",
+    "command.log": "7d4922089bf8b1eabb0affdfbb3ac7ea7e36fa07c01c08a02c0be3fe5da2e5cb",
+    "observations.jsonl": "05ca73abbac12bc24e49ac7ad3980cd412654f7d10edc39241475333ccc617b1",
+    "build-receipt.json": "11d03301c30b158f5b3c074dddbc805493c894a057f1ef3d39ebe351f9878b29",
+    "postflight.json": "136935817b13d99ae89764ae7195796d9aadb1e70203733071038b895ec2b369"
+  },
+  "evidence_root": "evidence/mlx-ple-gate-dot-order-build-r1",
+  "limitations": "The retained original PTX is a historical generated specialization of an AST-identical function. Current generated local arithmetic now follows it, but model values, fault injection, whole-engine equality and performance are untested for this edit."
+}

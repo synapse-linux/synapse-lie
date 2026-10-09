@@ -50,6 +50,14 @@ tap accumulation. Current native source now contracts each tap explicitly;
 the historical separate-multiply/add wording below is superseded for the
 selected affine4 path.
 
+The later [PLE gate dot-order correction](benchmarks/2026-10-09/mlx-ple-gate-dot-order-r1.json)
+closes a separate numerical mismatch in the four-product local sum. The
+retained original `_ple_gate` PTX adds the trailing pair first, then the first
+two products: `(v2+v3)+v0+v1`. Native previously used `(v0+v1)+v2+v3`.
+Current source and selected generated PTX use the original FP32 order;
+warp/block reductions and the BF16 product boundary are unchanged. This
+build/source result still needs actual model-value and performance acceptance.
+
 ## Source changes
 
 | Operator | Selected source change | Preserved scope |

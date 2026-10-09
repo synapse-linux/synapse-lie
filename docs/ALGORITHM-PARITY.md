@@ -49,7 +49,8 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   with packed FP32x2 operations and one BF16 round, then multiply the packed
   BF16 pairs before the FP32 reduction, as the retained original PTX does.
   The former native body multiplied scalar FP32 values and rounded each result
-  afterwards. The local four-value and warp reduction order is unchanged.
+  afterwards. The warp reduction order is unchanged; a later correction below
+  restores the original four-value local sum order.
   This is source correspondence only; current CUDA code generation, values and
   speed remain unverified.
   [Source receipt](benchmarks/2026-10-09/ple-gate-bf16-pair-source-r1.json).
@@ -61,6 +62,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   Public norm spans retain their four-byte-aligned scalar fallback. Current
   compilation, values and timing remain open.
   [Source receipt](benchmarks/2026-10-09/ple-gate-vector-source-r1.json).
+- [x] Selected PLE gate dot products now sum their four rounded BF16 products
+  in the retained original PTX order: `(v2+v3)+v0+v1`, before the unchanged
+  warp/block reductions. The previous native order was `(v0+v1)+v2+v3`;
+  BF16-representable products can yield distinct FP32 sums under cancellation.
+  The corrected source compiles and its selected PTX emits the three ordered
+  FP32 additions; the `.158` lease and processes are independently closed.
+  Current model values, faults and throughput remain unverified.
+  [Source/PTX/build receipt](benchmarks/2026-10-09/mlx-ple-gate-dot-order-r1.json).
 - [x] Selected affine4 PLE embedding now restores the retained original PTX's
   128-byte raw-word transpose, independent output/sum dequantization and
   five-step 32-lane group sum. The prior four-lane/local-register reduction
