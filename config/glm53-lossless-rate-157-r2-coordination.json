@@ -1,0 +1,18 @@
+{
+  "schema": "synapse-lie.glm53-lossless-rate-157-coordination.v2",
+  "run_id": "glm53-lossless-rate-20261009-r2",
+  "plan_sha256": "53548b840dc58eca20cd7922b2b90ac5ca6299a2d28ceef5b7c71343e57f144f",
+  "predecessor_strong_closure_sha256": "33d9627970f0bc16eeb7158a350c3b186e5b18ab87e564df2326150c24e5ea26",
+  "request_queue_ids": {
+    "q2_main": "01a12163-295a-7653-a159-68a55e815471",
+    "qwen36": "01a12163-3d7d-7ed0-9ea4-1c84e53365c9",
+    "strix": "01a12163-4f65-7282-83be-d45c99b5c5c2"
+  },
+  "request_exit_codes": {"q2_main": 0, "qwen36": 0, "strix": 0},
+  "exact_nonuse_replies_observed": {},
+  "dgx_spark_contacted": false,
+  "gpu_admitted": false,
+  "remote_stage_started": false,
+  "future_grant": false,
+  "note": "All three queue calls exited 0, which confirms only delivery. Fresh exact owner declarations plus current-boot KFD, registry, model-stat and five-original-lease checks remain required before GLM remote staging."
+}

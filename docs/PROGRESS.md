@@ -12,8 +12,11 @@ are now stale for any later GLM window. No new GLM `.157` admission is claimed.
 A revised local plan pins that Q2 closure while reusing all five saved file
 hashes and all three unchanged command arrays; no binary rebuild or local
 duplicate was made. Its new remote stage is still absent and fresh peer
-declarations are required. [Revised plan](../config/glm53-lossless-rate-157-r2-plan.json),
+declarations are required. Exact requests for the new plan were queued to
+Q2/main, Qwen3.6 and Strix Point (three exit 0); no reply or GPU grant is
+inferred. [Revised plan](../config/glm53-lossless-rate-157-r2-plan.json),
 [static review](../evidence/glm53-lossless-rate-157-r2-static-review.json),
+[new peer state](../config/glm53-lossless-rate-157-r2-coordination.json),
 [prior coordination state](../config/glm53-lossless-rate-157-r1-coordination.json).
 
 ## GLM decode index-score wave candidate — 2026-10-09 UTC
