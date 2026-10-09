@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM final gate peer coordination — 2026-10-09 UTC
+
+The Q2 corpus strong closure and latest registry release are verified. Exact
+NON USE requests for the frozen r3 GLM window have been queued to all four
+peers (four CLI exit0), but no reply or admission has been observed. The
+eight-command gate remains local and unstaged; no GPU or original model work
+has started. [Request identities and state](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
+
 ## GLM coordination after Q2 corpus closure — 2026-10-09 UTC
 
 The operator reports strong closure of the preceding Q2 recovery diagnostic;

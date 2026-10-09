@@ -1,0 +1,22 @@
+{
+  "schema": "synapse-lie.glm53-peer-request.v1",
+  "window": "glm53-source-import-final-20261009-r3",
+  "plan_sha256": "9fe9a6b4ea4103391fd8f3c9baa942ead61565c6a63d0818f7789ab9de44a84a",
+  "prior_strong_closure_sha256": "e8def69738ec137dd11c211658ec40bc2b0aa363db986b79545dba6a28a7c632",
+  "queue_request_exit_codes": {
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c": 0,
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3": 0,
+    "01a0fb43-105f-7bc3-98b8-84d12528db0d": 0,
+    "01a0fb73-1367-7313-b771-6e721a4155bc": 0
+  },
+  "queue_request_ids": {
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c": "01a1210d-8588-7552-b999-5db2cc78e5e8",
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3": "01a1210d-21ed-7a22-9214-86ee68ddf85c",
+    "01a0fb43-105f-7bc3-98b8-84d12528db0d": "01a1210d-3919-72e0-80eb-5b1cdf41f9a1",
+    "01a0fb73-1367-7313-b771-6e721a4155bc": "01a1210d-502e-75c2-896c-476213c7f4d8"
+  },
+  "all_four_exact_nonuse_replies_observed": false,
+  "gpu_admitted": false,
+  "remote_stage_started": false,
+  "future_grant": false
+}

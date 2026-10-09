@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+After the verified Q2 corpus strong closure, GLM has queued exact r3-window
+NON USE requests to all four peer threads; each `codex queue` call exited0.
+These are requests, with no reply/ACK observed yet. The .157 registry still
+ends in Q2's `window_release` at the read-only check. No remote stage, GPU
+admission, job, FD, lease, waiter or reservation has started for GLM, and
+there is no future grant. [Four queue IDs and exact scope](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
+
 Read-only `.157` inspection observes root's Q2 corpus window
 `halo-q2-corpus8k-baseline-20261009-r1` released and independently strongly
 closed at14:18:55 UTC. The certificate SHA256 is
