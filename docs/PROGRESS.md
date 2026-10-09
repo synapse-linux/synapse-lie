@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM .155 long-context window prepared offline — 2026-10-09 UTC
+
+The existing one-command .155 runner now has a separate long-context plan
+schema for the exact 128K and 256K physical-ID prompts, their TG128 capacity,
+the already measured `lossless-head64` binary, 2K chunks, C1, cache off and a
+one-hour client timeout. Its supervisor can allow at most 3,900 seconds. The
+short-window validation retains its 1,200-second limit; old source-hash-pinned
+plans are not rerun with the changed runner.
+Focused contract tests pass for both long points, reject substituted inputs,
+capacity and timeout, and still accept a saved short-window plan. This is
+CPU-only plan validation: the remote boot, original lease, registry, model
+stat and staged binary have not been checked. `.155` again refused SSH on
+port 22 (exit 255); .157 was not used. The latest actual rate remains the
+single .157 16K result, 284.971 PP / 11.889 TG. [Benchmark boundary](GLM53-LIE-BENCH.md),
+[local validation and pinned hashes](../evidence/glm53-long-155-runner-local-r1/receipt.json).
+
 ## GLM long-context trace reader distinguishes selection modes — 2026-10-09 UTC
 
 The offline DSA depth-trace reader now checks the actual top-k specialization

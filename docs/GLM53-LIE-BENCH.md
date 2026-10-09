@@ -180,6 +180,23 @@ actual exits if it exceeds that bound.
 [Retained parser exits and hashes](../evidence/glm53-long-context-timeout-preflight-r1/receipt.json),
 [selector regime](GLM53-INDEX-128K-WORK-BUDGET.md).
 
+The `.155` GPU runner now accepts a separate long-window plan schema for
+these **two frozen points only**. It pins `synapse-lie-bench --suite core`, the
+original USB GGUF path, each exact physical-ID file and capacity, 2K chunks,
+C1, TG128, cache off, no warmup, one repetition, a 3,600,000 ms client timeout
+and a supervisor limit of at most 3,900 seconds. The executable must be the
+SHA-checked `lossless-head64` staged under this repository's `run/`, and the
+physical-ID file and runner must be included in the plan's source hashes. The
+historic short-window schema retains its `.deps` executable and 1,200-second
+limit; its earlier SHA-frozen plans are historical evidence, not reruns under
+the changed runner source.
+The long plan still needs a fresh `.155` boot/lease/registry/model-stat
+snapshot and a staged copy of the already measured binary before admission;
+none is inferred from the old `.157` window. The host currently refuses SSH,
+so no new GPU run, rate or memory-fit result exists. The selected benchmark
+can be profiled in a separate diagnostic window after canonical PP/TG, using
+the depth-trace reader to split resident and streaming selector costs.
+
 For long-context comparisons, **physical prompt length and context capacity
 are different quantities**. Both the shared `core` suite and the GLM
 `glm-quality` suite require `prompt_tokens <= context_capacity - tg`. With

@@ -12,6 +12,16 @@ import signal
 import subprocess
 import time
 ROOT=Path(__file__).resolve().parents[1]
+LONG_SCHEMA='synapse-lie.glm53-gpu155-long-window.v1'
+LONG_MODEL='/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf'
+LONG_BINARY_SHA256='039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66'
+MODEL_FIELDS=('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns','st_atime_ns')
+LONG_POINTS={
+    131072: (131200,'evidence/glm53-existing-bench-input-131072-r1/physical-ids.json',
+             'c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39'),
+    262144: (262272,'evidence/glm53-existing-bench-input-262144-r1/physical-ids.json',
+             '857b7d22cb0630597d2def243434ae2191acea8576d87bea323d3a73a7a9a4df'),
+}
 
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -21,11 +31,43 @@ def identity(pid):
         return dict(pid=pid,start=int(s[19]),group=int(s[2]),state=s[0])
     except FileNotFoundError:return None
 
+def validate_command(p):
+    """Keep the historic short-window contract; pin the new long C1 workload."""
+    assert p['host']=='192.168.5.155'
+    command=p['command'];exe=(ROOT/command[0]).resolve()
+    if p['schema']==LONG_SCHEMA:
+        assert 1<=p['timeout_seconds']<=3900
+        assert p['run_id'] and '/' not in p['run_id'] and p['run_id'] not in ('.','..')
+        assert exe.is_relative_to(ROOT/'run') and exe.name=='lossless-head64'
+        point=p['prompt_tokens'];assert point in LONG_POINTS
+        capacity,tokens_file,tokens_sha256=LONG_POINTS[point]
+        assert p['models']=={LONG_MODEL:p['models'][LONG_MODEL]}
+        assert set(p['models'][LONG_MODEL])==set(MODEL_FIELDS)
+        assert all(type(p['models'][LONG_MODEL][field]) is int for field in MODEL_FIELDS)
+        assert p['source'][tokens_file]==tokens_sha256
+        assert p['source']['tools/run-glm53-gpu-155.py']
+        assert p['executable_sha256']==LONG_BINARY_SHA256
+        assert 0<p['cpu_limit_celsius']<=98
+        expected=[command[0],'--suite','core','--model',LONG_MODEL,
+                  '--tokens-file',tokens_file,'--context',str(capacity),
+                  '--chunk','2048','--users','1','--tg','128',
+                  '--warmups','0','--repetitions','1','--timeout-ms','3600000',
+                  '--kv-cache-ram-mb','0','--output',
+                  f"evidence/{p['run_id']}/bench.jsonl"]
+        assert command==expected,'Long-context command differs from frozen C1 contract'
+        assert p.get('environment',{})=={},'No environment overrides in long-context run'
+    else:
+        assert p['schema']=='synapse-lie.glm53-gpu155-window.v1'
+        assert p['timeout_seconds']<=1200
+        assert exe.is_relative_to(ROOT/'.deps') and exe.name in (
+            'test_glm53_numeric_gpu','test_glm53_kda_gpu','synapse-lie-glm53',
+            'test_glm53_dsa_gpu','test_glm53_index_wmma_gpu','synapse-lie-bench')
+    return exe
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--plan',required=True);a=parser.parse_args()
     plan_path=Path(a.plan).resolve();p=json.loads(plan_path.read_text())
-    assert p['schema']=='synapse-lie.glm53-gpu155-window.v1'
-    assert p['host']=='192.168.5.155' and p['timeout_seconds']<=1200
+    exe=validate_command(p)
     out=ROOT/'evidence'/p['run_id'];assert not out.exists(),'Evidence already exists'
     out.mkdir(parents=True)
     def save(name,obj):
@@ -42,12 +84,11 @@ def main():
         return dict(at=now(),boot=boot,kfd_clients=owners,cpu_celsius=temps)
     pre=probe();save('preflight.json',pre);assert not pre['kfd_clients']
     for name,h in p['source'].items():assert digest(ROOT/name)==h,name
-    command=p['command'];exe=(ROOT/command[0]).resolve()
-    assert exe.is_relative_to(ROOT/'.deps') and exe.name in ('test_glm53_numeric_gpu','test_glm53_kda_gpu','synapse-lie-glm53','test_glm53_dsa_gpu','test_glm53_index_wmma_gpu','synapse-lie-bench')
+    command=p['command']
     assert digest(exe)==p['executable_sha256'];command=[str(exe),*command[1:]]
     for item in p.get('host_checks',[]):assert json.loads((ROOT/item).read_text())['exit_code']==0,item
     models={}
-    fields=['st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns','st_atime_ns']
+    fields=MODEL_FIELDS
     for name,expected in p.get('models',{}).items():
         st=os.stat(name);actual={f:getattr(st,f) for f in fields};assert actual==expected;models[name]=actual
     epoch=Path(p['epoch']);lock=epoch/'gpu.lock';registry=epoch/'runs.jsonl'
