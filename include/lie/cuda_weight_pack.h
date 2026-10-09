@@ -145,9 +145,10 @@ typedef struct {uint32_t padded_rows;uint64_t weight,scale,out_weight,out_scale;
 lie_status lie_cuda_mxfp8_face_plan(const lie_cuda_mxfp8_face_args *,lie_cuda_mxfp8_face_sizes *,lie_error *);
 lie_status lie_cuda_mxfp8_face_validate(const lie_cuda_mxfp8_face_args *,lie_cuda_mxfp8_face_sizes *,lie_error *);
 lie_status lie_cuda_mxfp8_face_enqueue(const lie_cuda_mxfp8_face_args *,lie_error *);
-/* Fp8BlockLinear.column_scales: scale_inv [ceil(N/128),K/128] is converted
- * to F32, repeated for 128 output rows and two 64-input groups, producing
- * [N,K/64]. Exact source payload is retained until the enqueue drains. */
+/* Fp8BlockLinear.column_scales: numeric scale_inv [ceil(N/128),K/128] is
+ * converted by tensor.float() to F32, repeated for 128 output rows and two
+ * 64-input groups, producing [N,K/64]. Exact source payload is retained
+ * until the enqueue drains. */
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,columns,dtype;void *stream;
     lie_cuda_span scale_inv,row_scales;

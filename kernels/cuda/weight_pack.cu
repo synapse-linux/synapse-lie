@@ -281,15 +281,34 @@ extern "C" lie_status lie_cuda_mxfp8_face_enqueue(const lie_cuda_mxfp8_face_args
     return result(cudaGetLastError(),e);
 }
 namespace {
+__device__ float fp8_block_scale_float(const void *src,uint64_t at,uint32_t dtype) {
+    // Fp8BlockLinear.column_scales calls scale_inv.float() before repeating
+    // the 128x128 checkpoint block over rows and 64-input groups.
+    switch(dtype) {
+    case LIE_WEIGHT_BOOL:return ((const uint8_t*)src)[at]?1.0f:0.0f;
+    case LIE_WEIGHT_U8:return (float)((const uint8_t*)src)[at];
+    case LIE_WEIGHT_I8:return (float)((const int8_t*)src)[at];
+    case LIE_WEIGHT_U16:return (float)((const uint16_t*)src)[at];
+    case LIE_WEIGHT_I16:return (float)((const int16_t*)src)[at];
+    case LIE_WEIGHT_F16:return __half2float(((const __half*)src)[at]);
+    case LIE_WEIGHT_BF16:return __bfloat162float(((const __nv_bfloat16*)src)[at]);
+    case LIE_WEIGHT_U32:return (float)((const uint32_t*)src)[at];
+    case LIE_WEIGHT_I32:return (float)((const int32_t*)src)[at];
+    case LIE_WEIGHT_F32:return ((const float*)src)[at];
+    case LIE_WEIGHT_U64:return (float)((const uint64_t*)src)[at];
+    case LIE_WEIGHT_I64:return (float)((const int64_t*)src)[at];
+    case LIE_WEIGHT_F64:return (float)((const double*)src)[at];
+    case LIE_WEIGHT_F8_E4M3:return __half2float(__half(__nv_cvt_fp8_to_halfraw(
+        ((const uint8_t*)src)[at],__NV_E4M3)));
+    default:return 0.0f; // The C17 plan rejects every other dtype.
+    }
+}
 __global__ void fp8_block_expand(const void *src,float *dst,uint32_t rows,uint32_t k,uint32_t dtype) {
     uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;
     uint64_t count=(uint64_t)rows*(k/64);if(i>=count)return;
     uint32_t group=i%(k/64),row=i/(k/64);
     uint64_t at=(uint64_t)(row/128)*(k/128)+group/2;
-    float value=dtype==LIE_WEIGHT_F32?((const float*)src)[at]:
-        dtype==LIE_WEIGHT_F16?__half2float(((const __half*)src)[at]):
-        __bfloat162float(((const __nv_bfloat16*)src)[at]);
-    dst[i]=value;
+    dst[i]=fp8_block_scale_float(src,at,dtype);
 }
 __global__ void fp8_block_scale_tile(const float *src,float *out,uint32_t n,uint32_t k,uint64_t count) {
     uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;

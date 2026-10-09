@@ -107,6 +107,15 @@ actual dtype inventory or equal GPU output bytes.
 | MoE | BF16 router plus shared gate; each routed gate/up/down reads U8 NVFP4 codes, E4M3 block scales and one global factor; gate/up pack before down. Shared BF16 weights become unit-scale FP4-style tables, while FP8 shared faces use their own path. | Same metadata groups and gate/up/down stack order; shared plain or face path follows gate dtype. | Per-expert packed bytes, scale order and selected shared dtype. |
 | Tail | Mixer then head; plain head casts to BF16, block-FP8 head keeps stored bytes with `lane=True`. | Same mixer/head order and head branch; block head sets `force_lane`. | Actual head format and packed bytes. |
 
+`Fp8BlockLinear.column_scales` calls `scale_inv.float()` before repeating
+each 128×128 scale across output rows and the two 64-input groups. The native
+expansion now accepts every numeric safetensors dtype in the weight catalogue,
+including E4M3 and F64, and performs that conversion on CUDA before the same
+repeat/pad layout. The former native contract accepted only F32, F16 and BF16
+scale tensors. Selected checkpoint dtype and expanded scale bytes still need
+the checkpoint-bound comparison; the new CUDA conversion is not yet compiled
+on Spark.
+
 `dense/face` dispatch itself agrees in source: plain rows cast to BF16;
 all-MXFP8 parts concatenate E4M3 weights and U8 scales before packing;
 block-FP8 and plain parts form adjacent same-kind runs; an MXFP8 mix with

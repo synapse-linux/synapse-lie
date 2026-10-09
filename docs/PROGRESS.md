@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt FP8 block scale dtype source correction — 2026-10-09
+
+Pinned `Fp8BlockLinear.column_scales` converts a checkpoint's 128×128
+`weight_scale_inv` tensor with `tensor.float()` before repeating each value
+over rows and 64-input groups. The native block expander previously accepted
+only F32, F16 and BF16 tensors even though the catalogue bound other numeric
+dtypes. Its C17 plan and CUDA conversion now accept all catalogue numeric
+dtypes, including E4M3 and F64, before the unchanged expansion layout.
+Strict local C17 syntax passes. The selected patched checkpoint dtype is still
+unknown, and current CUDA source remains uncompiled and numerically unverified;
+no GPU work or benchmark ran.
+
 ## ModelOpt final mixer HC binding — 2026-10-09
 
 The pinned `hc_nvfp4` final mixer has no injection matrix. Native weight

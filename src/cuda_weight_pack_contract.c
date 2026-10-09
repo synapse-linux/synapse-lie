@@ -247,15 +247,25 @@ lie_status lie_cuda_mxfp8_face_validate(const lie_cuda_mxfp8_face_args *a,
         return fail(e,LIE_INVALID,"MXFP8 face output planes overlap");
     *out=z;return LIE_OK;
 }
+static uint32_t fp8_block_scale_bytes(uint32_t dtype) {
+    switch(dtype) {
+    case LIE_WEIGHT_BOOL:case LIE_WEIGHT_U8:case LIE_WEIGHT_I8:
+    case LIE_WEIGHT_F8_E4M3:return 1;
+    case LIE_WEIGHT_U16:case LIE_WEIGHT_I16:case LIE_WEIGHT_F16:
+    case LIE_WEIGHT_BF16:return 2;
+    case LIE_WEIGHT_U32:case LIE_WEIGHT_I32:case LIE_WEIGHT_F32:return 4;
+    case LIE_WEIGHT_U64:case LIE_WEIGHT_I64:case LIE_WEIGHT_F64:return 8;
+    default:return 0;
+    }
+}
 lie_status lie_cuda_fp8_block_expand_plan(const lie_cuda_fp8_block_expand_args *a,
                                           lie_cuda_fp8_block_expand_sizes *out,lie_error *e) {
     if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->rows ||
-       !a->columns || a->columns%128 ||
-       (a->dtype!=LIE_WEIGHT_F32 && a->dtype!=LIE_WEIGHT_F16 && a->dtype!=LIE_WEIGHT_BF16))
+       !a->columns || a->columns%128 || !fp8_block_scale_bytes(a->dtype))
         return fail(e,LIE_INVALID,"Invalid FP8 block scale expansion geometry or dtype");
     uint64_t blocks=((uint64_t)a->rows+127)/128*(a->columns/128);
     uint64_t rows=(uint64_t)a->rows*(a->columns/64);
-    uint64_t source=blocks*(a->dtype==LIE_WEIGHT_F32?4:2),target=rows*4;
+    uint64_t source=blocks*fp8_block_scale_bytes(a->dtype),target=rows*4;
     if(source>SIZE_MAX || target>SIZE_MAX || rows>UINT64_C(2147483647)*256)
         return fail(e,LIE_RESOURCE_LIMIT,"FP8 block scale expansion exceeds address space or grid");
     *out=(lie_cuda_fp8_block_expand_sizes){.scale_inv=source,.row_scales=target};return LIE_OK;
@@ -264,7 +274,7 @@ lie_status lie_cuda_fp8_block_expand_validate(const lie_cuda_fp8_block_expand_ar
                                               lie_cuda_fp8_block_expand_sizes *out,lie_error *e) {
     lie_cuda_fp8_block_expand_sizes z;
     lie_status s=lie_cuda_fp8_block_expand_plan(a,&z,e);if(s!=LIE_OK)return s;
-    if(!out || !a->stream || !span(a->scale_inv,z.scale_inv,a->dtype==LIE_WEIGHT_F32?4:2) ||
+    if(!out || !a->stream || !span(a->scale_inv,z.scale_inv,fp8_block_scale_bytes(a->dtype)) ||
        !span(a->row_scales,z.row_scales,4) || overlap(a->scale_inv,z.scale_inv,a->row_scales,z.row_scales))
         return fail(e,LIE_INVALID,"Invalid FP8 block scale expansion spans or stream");
     *out=z;return LIE_OK;
