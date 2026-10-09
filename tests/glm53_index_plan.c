@@ -142,11 +142,26 @@ static void frozen_128k_geometry(void) {
     CHECK(p.score_bytes==UINT64_C(131200));
     CHECK(p.strategy==GLM_INDEX_RADIX_32768);
 }
+static void frozen_256k_geometry(void) {
+    /* The 262144-token prompt reserves 128 decode slots. The last prefill
+     * query still sees only 65536 pools, with a 65568-row capacity stride. */
+    lie_glm53_index_plan p;
+    lie_error e={{0}};
+    CHECK(lie_glm53_index_plan_make(262272,262127,17,&p,&e)==LIE_OK);
+    CHECK(p.score_stride==65568 && p.last_pools==65536);
+    CHECK(p.score_bytes==UINT64_C(4458624));
+    CHECK(p.strategy==GLM_INDEX_RADIX_STREAM && p.threads==512);
+    CHECK(lie_glm53_index_plan_make(262272,262143,1,&p,&e)==LIE_OK);
+    CHECK(p.score_stride==65568 && p.last_pools==65536);
+    CHECK(p.score_bytes==UINT64_C(262272));
+    CHECK(p.strategy==GLM_INDEX_RADIX_STREAM);
+}
 int main(void) {
     half_boundaries();
     score_tiles();
     frozen_128k_geometry();
-    const uint32_t caps[]={1,3,4,2048,2049,2051,2052,32768,65536,131072,262144,1048576};
+    frozen_256k_geometry();
+    const uint32_t caps[]={1,3,4,2048,2049,2051,2052,32768,65536,131072,262144,262272,1048576};
     const uint32_t sizes[]={1,3,7,17,2048};
     lie_glm53_index_plan p,old;lie_error e={{0}};
     for(unsigned c=0;c<sizeof(caps)/sizeof(caps[0]);++c)

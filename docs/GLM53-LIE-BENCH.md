@@ -120,6 +120,31 @@ CPU-only checks. The 1M input/capacity gap remains.
 [independent retokenization](../evidence/glm53-existing-bench-input-262144-r1/validation.json),
 [focused checks](../evidence/glm53-tokenizer-file-input-local-r3/receipt.json).
 
+The unchanged core benchmark parser was also exercised with that complete
+262,144-ID JSON file and TG128. Capacity **262,271** fails argument validation
+(exit 2, no output); **262,272** accepts the file and writes an identity record
+before its deliberately nonexistent model path fails readiness (exit 1). This
+tests the real parser and output headroom, not a model launch. Focused C17
+index/batch-planner checks at capacity 262,272 pass in Release and ASan/UBSan.
+They compute a 65,568-row score stride, 65,536 visible pools at the final
+prefill query, a 512.25 MiB full-chunk score buffer and 3,287,339,780 bytes
+of complete 2K-chunk workspace in the current untiled build. The source-level
+persistent AR state estimate is another 3,293,218,304 bytes; neither figure
+includes the original weights, HIP/runtime overhead or memory copies, so
+this is not a fit result.
+[Executed parser boundary and retained exits](../evidence/glm53-256k-capacity-local-r1/core-input-guard.json),
+[planner tests and hashes](../evidence/glm53-256k-capacity-local-r2/receipt.json).
+
+The shared core benchmark defaults to a 600,000 ms timeout and currently
+accepts at most 3,600,000 ms. Holding the measured **16K** prefill rate
+284.971 tok/s fixed merely as arithmetic would make a 262,144-token prompt
+take 919.9 s before decode; it is **not** a long-context rate prediction.
+The default ten-minute timeout would require more than 436.9 tok/s average
+prefill before any decode or loading overhead. A later admitted 256K run
+therefore needs an explicit timeout, while retaining the exact frozen IDs,
+262,272 capacity, 2K chunks, TG128, C1 and cache off. First establish
+original-model numerical equality and actual memory fit at the long point.
+
 For long-context comparisons, **physical prompt length and context capacity
 are different quantities**. Both the shared `core` suite and the GLM
 `glm-quality` suite require `prompt_tokens <= context_capacity - tg`. With

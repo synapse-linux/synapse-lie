@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM 256K benchmark boundary exercised offline — 2026-10-10 UTC
+
+The unchanged C core benchmark now parses the frozen 262,144-ID file at
+capacity 262,272 with TG128; capacity 262,271 returns exit 2, while exact
+capacity reaches the expected missing-model readiness failure at exit 1.
+The model was deliberately absent, so neither result is a serving or rate
+sample. Release and ASan/UBSan C17 index/batch geometry fixtures pass at the
+exact boundary. The untiled planner reports 512.25 MiB for score backing and
+3,287,339,780 bytes of whole 2K-chunk workspace; memory fit remains unknown.
+At the saved 16K rate, a fixed-rate 256K arithmetic scenario takes 919.9 s,
+so the core benchmark's default ten-minute timeout is unsuitable for a
+comparison at that rate. `.155` still refuses SSH on port 22 (exit 255), and
+no GPU work or .157 stage occurred. [Boundary evidence](GLM53-LIE-BENCH.md).
+
 ## GLM 256K physical input prepared offline — 2026-10-10 UTC
 
 The unchanged project-note benchmark corpus now yields exactly 262,144

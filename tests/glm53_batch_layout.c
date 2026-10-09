@@ -13,9 +13,10 @@ static unsigned checks;
 #define CHECK(x) do{++checks;if(!(x)){fprintf(stderr,"Batch plan check failed at %d\n",__LINE__);exit(1);}}while(0)
 int main(void) {
     lie_error e={{0}};lie_glm53_batch_plan p,prior;
-    const uint32_t contexts[]={1,3,4,7,2048,4096,131072,1048576};
+    const uint32_t contexts[]={1,3,4,7,2048,4096,131072,131200,262272,1048576};
     const uint32_t tokens[]={1,3,4,7,16,33,2048};
-    for(unsigned c=0;c<8;++c)for(unsigned t=0;t<7;++t)if(tokens[t]<=contexts[c]) {
+    for(unsigned c=0;c<sizeof(contexts)/sizeof(contexts[0]);++c)
+    for(unsigned t=0;t<7;++t)if(tokens[t]<=contexts[c]) {
         CHECK(lie_glm53_batch_plan_make(contexts[c],tokens[t],&p,&e)==LIE_OK);
         CHECK(p.tokens==tokens[t] && p.context==contexts[c]);
         CHECK(p.bytes[GB_FF_GATE]==(size_t)tokens[t]*8*2048*4);
@@ -138,7 +139,16 @@ int main(void) {
     CHECK(lie_glm53_kda_chunk_make(UINT32_MAX,UINT32_MAX,&kda,&e)==LIE_INVALID);
     CHECK(lie_glm53_kda_chunk_make(64,2048,NULL,&e)==LIE_INVALID);
     CHECK(!memcmp(&kda,&kda_saved,sizeof(kda)));
+    /* Exact physical 256K prompt plus TG128, not a 256K-only capacity. */
+    lie_glm53_batch_plan full256;
+    CHECK(lie_glm53_batch_plan_make(262272,2048,&full256,&e)==LIE_OK);
+#if LIE_GLM53_INDEX_SCORE_TILE512
+    CHECK(full256.bytes[GB_SCORES]==UINT64_C(134283264));
+#else
+    CHECK(full256.bytes[GB_SCORES]==UINT64_C(537133056));
+#endif
     printf("CPU Flash batch resource fixture: %u checks pass; no GPU or numerical forward; "
-        "planned workspace2048/131072=%zu bytes\n",checks,p.total_bytes);
+        "planned workspace2048/131072=%zu bytes, workspace2048/262272=%zu bytes\n",
+        checks,p.total_bytes,full256.total_bytes);
     return 0;
 }
