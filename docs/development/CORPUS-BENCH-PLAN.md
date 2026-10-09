@@ -1,33 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
-# One corpus benchmark: source handoff
+# One corpus benchmark: implementation and handoff
 
-The public benchmark should be the direct advancing-corpus measurement currently
-named `ds4-walk`. Rename it `corpus-walk`, select it when `--suite` is absent,
-and keep `ds4-walk` as a deprecated alias for existing receipts. Mark `fresh`,
-`http-curve`, and `http-multi` as legacy diagnostics; they are not substitutes
-for this direct context curve. Do not silently change or relabel their old
-evidence. Graphs remain an option on a measurement, not a measurement suite.
+This feature branch makes the direct advancing-corpus measurement the default
+`corpus-walk`, retains `ds4-walk` as a deprecated v1 alias, and warns for
+`fresh`, `http-curve`, and `http-multi` legacy diagnostics. It does not relabel
+their historical evidence. Graphs remain an option on a measurement.
 
 ## User-facing command
 
-Accept the familiar DS4 benchmark spelling and one LIE extension:
+The current branch accepts familiar DS4 benchmark spelling and one LIE extension:
 
 ```sh
 synapse-lie-bench -m MODEL.gguf \
   --prompt-file data/bench/promessi_sposi.txt \
   --ctx-start 2048 --ctx-max 131072 --step-incr 2048 \
   --gen-tokens 128 --concurrency 4 \
-  --output results/corpus-c4.jsonl --graphs results/corpus-c4
+  --csv results/corpus-c4.csv --graphs results/corpus-c4
 ```
 
 `-m` aliases `--model`; `--prompt-file` aliases the old `--corpus`.
 `--ctx-start`, `--ctx-max`, `--step-incr`, `--step-mul`, and `--gen-tokens`
 replace the public `--sizes`, `--pp`, and `--tg` combination. The old spellings
 remain accepted only for the deprecated alias. A scalar `--concurrency 1..8`
-selects the number of independent sequences; default 1. Keep `--output`
-exclusive JSONL for auditable evidence and `--graphs` as an optional export.
-If CSV is added as `--csv FILE`, derive it from the same validated JSONL; do
-not create a second timing implementation. `--context`/`--ctx-alloc` must record
+selects the number of independent sequences; default 1. `--csv FILE` writes
+validated CSV and, without `--output`, preserves exclusive raw JSONL at
+`FILE.jsonl`. `--graphs` is an optional export on the same evidence.
+`--context`/`--ctx-alloc` record
 the actual allocation; it must fit the largest frontier plus output. No hidden
 intermediate token frontiers may enter the result.
 
@@ -46,42 +44,44 @@ since the previous frontier. Capture each pre-decode state; restore it or replay
 its prefix outside the PP/TG intervals before advancing. Record capture and
 restore/replay methods, bytes, and monotonic start/end timestamps. The current
 `walk_main` and `sample` functions in `tools/walk-bench.inc` and
-`tools/lie-bench.c` provide the C1 baseline, but `walk_main` rejects users >1.
+`tools/lie-bench.c` implement the C1 and C>1 paths.
 
 For C>1, maintain independent sequences at the same physical frontier. Prefill
 them serially through the model's normal resource policy, then submit their
 decode steps together through the existing C17 reactive inference path. One
 event-loop/client counter or several serial decode calls are not evidence of
-concurrency. Report per-user prefill and output, preparation wall time, common
-decode interval, aggregate output/sec, per-user decode latency, actual batch
-width and EOS/full-budget flags. Compare C1 and C>1 using the same prefix IDs,
+concurrency. The current JSONL reports per-user token counts, a common
+prefill/decode interval, aggregate output/sec, actual batch calls/rows and
+EOS/full-budget flags. Explicit per-user latency fields remain an improvement
+for future heterogeneous cohorts. Compare C1 and C>1 using the same prefix IDs,
 model, context allocation, chunk, sampling, and EOS policy. Never treat
 excluded prefix replay as new-token PP speed.
 
 Official [DS4 performance guidance](https://github.com/antirez/ds4/blob/main/docs/PERFORMANCE.md)
-uses a fixed greedy, non-EOS generation probe. The current LIE walk stops on
-natural EOS. To claim DS4-equivalent TG, use the shared engine's explicit
-ignore-EOS policy for this raw-corpus probe and require the full token budget.
-If that is not yet available through the walk/reactive path, label the run
-`natural-eos` and keep it out of matched DS4 decode comparisons. This is a
-measurement-contract change, not just a flag alias.
+uses a fixed greedy, non-EOS generation probe. The new `corpus-walk-v2` sets
+the shared engine's explicit ignore-EOS policy and requires the full output
+budget. The old `ds4-walk-v1` retains natural EOS. These are distinct
+measurement contracts, not only CLI aliases.
 
-The native report parser (`tools/native/report_walk.inc`, `report.c`) currently
-assumes contiguous fixed 2K steps and one user. Give the new contract its own
-version; retain exact v1 validation for historical `ds4-walk` JSONL. Validate
-variable-step prefix hashes, C>1 rows, restore ordering and phase bounds before
-exporting CSV/graphs. Never reinterpret a v1 receipt as v2.
+The native report parser (`tools/native/report_walk.inc`, `report.c`) now
+validates `corpus-walk-v2` variable frontiers and concurrency separately from
+the historical C1 `ds4-walk-v1` contract. It checks prefix hashes, restore
+ordering, EOS budget and phase bounds before CSV/graphs. It never reinterprets
+a v1 receipt as v2.
 
 ## Acceptance
 
 - CLI: default and explicit `corpus-walk` produce the same C1 evidence;
   `ds4-walk` continues to read old flags, and invalid/mixed geometry fails.
 - Synthetic fixtures: additive and multiplicative frontiers have exact token
-  counts/hashes; C1 and C2/4 exercise actual reactive batch rows; serialized
-  prefill and independent state are witnessed; no GPU-speed claim follows.
+  counts/hashes; C1 and C2/4 exercise actual reactive batch rows; the code
+  prepares independent state serially. No GPU-speed claim follows.
 - Report: valid v1 and v2 evidence export; mutated counts, hashes, restore
   order, concurrency, EOS and phase bounds fail closed. Graphs show PP and TG
   separately, with C1/C>1 selectable.
-- Run focused CTest and ASan/UBSan for parser, state lifetime and metrics
-  changes. Real GPU performance follows the repository lease protocol and is
-  a separate acceptance gate.
+- Focused CTest with ASan/UBSan passes for the fixture. LeakSanitizer could not
+  initialize under the local ptrace sandbox, so the passing run disabled only
+  leak detection. The direct upstream reference executable still accepts only
+  the historical v1 alias; it has not been ported to the v2 EOS contract.
+  Real GPU performance and provider state restore require the repository lease
+  protocol and remain a separate acceptance gate.

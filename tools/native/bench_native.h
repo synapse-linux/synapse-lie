@@ -67,6 +67,7 @@ int nb_ssd_main(int, char **);
  * The production CLI passes NULL and cannot select a gate. */
 int nb_ssd_main_with_gate(int, char **, void (*)(void *, bool), void *);
 int lie_bench_graphs(const char *, const char *, const char *);
+int lie_bench_csv(const char *, const char *, const char *);
 
 typedef struct {
   const char *label;

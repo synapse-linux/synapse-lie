@@ -134,7 +134,7 @@ static json_object *direct(json_object *rows, nb_error *e) {
   CHECK(repetition_config(id)&&prefill_config(id,true,&chunk,&capacity), "Invalid direct benchmark identity");
   CHECK(!nb_get(id,"measurement_contract")||eqs(id,"measurement_contract",direct_contract(id)),
         "Invalid direct measurement contract");
-  bool walk=eqs(id,"suite","ds4-walk");
+  bool walk=walk_suite(id);
   size_t reps =
       (size_t)(nb_number(id, "warmups") + nb_number(id, "repetitions"));
   CHECK(json_object_array_length(samples) ==
@@ -198,6 +198,9 @@ static json_object *direct(json_object *rows, nb_error *e) {
                     (tg == nb_number(id, "output_limit")) &&
                 (flag(r, "full_output_budget") || flag(r, "stop")),
             "Short output without EOS");
+      CHECK(!eqs(id,"suite","corpus-walk")||
+            (flag(r,"full_output_budget")&&!flag(r,"stop")),
+            "Corpus walk requires fixed non-EOS decode budget");
       CHECK(flag(r, "finite_frontiers") &&
                 flag(r, "identical_input_peers_verified"),
             "Unverified numerical frontier or peers");
@@ -977,7 +980,7 @@ static json_object *comparison(json_object *a, json_object *b, bool cache_build,
         "Comparison scope or provider-kind mismatch");
   CHECK(!eqs(ai,"schema","synapse-lie.bench.v1")||!strcmp(direct_contract(ai),direct_contract(bi)),
         "Comparison measurement contract mismatch");
-  CHECK(!eqs(ai,"suite","ds4-walk")||nb_same(ai,bi,"rope_scaling"),
+  CHECK(!walk_suite(ai)||nb_same(ai,bi,"rope_scaling"),
         "DS4 walk comparison RoPE profiles differ");
   bool iscore = eqs(ai, "suite", "core"),
        http = eqs(ai, "schema", "synapse-lie.http-bench.v1");
@@ -1123,11 +1126,8 @@ static void csv_stat(FILE *f, json_object *r, const char *key, const char *stat,
   if (v)
     fprintf(f, "%.17g", json_object_get_double(v) * scale);
 }
-static bool export_csv(const char *dir, json_object *a, json_object *b,
-                       const char *label, const char *ref, nb_error *e) {
-  char path[4096];
-  if (snprintf(path, sizeof(path), "%s/summary.csv", dir) >= (int)sizeof(path))
-    return nb_fail(e, "Report path too long");
+static bool export_csv_path(const char *path, json_object *a, json_object *b,
+                            const char *label, const char *ref, nb_error *e) {
   FILE *f = nb_exclusive(path, e);
   if (!f)
     return false;
@@ -1135,7 +1135,7 @@ static bool export_csv(const char *dir, json_object *a, json_object *b,
        http = nb_get(a, "cases") != NULL,
        ssd = eqs(a, "schema", "synapse-lie.http-ssd-bench.v1"),
        loading = eqs(nb_get(a, "identity"), "suite", "loading"),
-       walk = eqs(nb_get(a,"identity"),"suite","ds4-walk");
+       walk = walk_suite(nb_get(a,"identity"));
   if (ssd)
     fputs("case,api,stream,users,samples,metric,n,p50,p95,p99,min,max\n", f);
   else if (http)
@@ -1238,6 +1238,13 @@ static bool export_csv(const char *dir, json_object *a, json_object *b,
     ok = false;
   return ok ? true : nb_fail(e, "CSV output failed");
 }
+static bool export_csv(const char *dir, json_object *a, json_object *b,
+                       const char *label, const char *ref, nb_error *e) {
+  char path[4096];
+  if (snprintf(path, sizeof(path), "%s/summary.csv", dir) >= (int)sizeof(path))
+    return nb_fail(e, "Report path too long");
+  return export_csv_path(path,a,b,label,ref,e);
+}
 static bool export_graph(const char *dir, json_object *a, json_object *b,
                          const char *label, const char *ref, nb_error *e) {
   bool iscore = eqs(nb_get(a, "identity"), "suite", "core"),
@@ -1306,7 +1313,7 @@ static bool export_graph(const char *dir, json_object *a, json_object *b,
                         : loading ? "OS file cache uncontrolled"
                         : iscore || eqs(nb_get(a, "identity"), "suite", "multi")
                             ? "Concurrent users"
-                        : eqs(nb_get(a, "identity"), "suite", "ds4-walk")
+                        : walk_suite(nb_get(a, "identity"))
                             ? "Physical frontier (incremental prefill)"
                         : eqs(nb_get(a, "identity"), "suite", "fresh")
                             ? "Full prompt tokens"
@@ -1372,7 +1379,7 @@ static bool export_graph(const char *dir, json_object *a, json_object *b,
           snprintf(tick, sizeof(tick), "model load");
         else
           snprintf(tick, sizeof(tick), "%" PRId64 " tokens",
-                   nb_number(r, (eqs(nb_get(data, "identity"), "suite", "fresh")||eqs(nb_get(data,"identity"),"suite","ds4-walk"))
+                   nb_number(r, (eqs(nb_get(data, "identity"), "suite", "fresh")||walk_suite(nb_get(data,"identity")))
                                     ? "prompt_tokens"
                                     : "depth"));
         v->ticks[i] = strdup(tick);
@@ -1493,6 +1500,25 @@ int lie_bench_graphs(const char *input, const char *directory,
     fprintf(stderr, "Graph export failed: %s; benchmark JSONL is preserved\n",
             error.message);
   return rc ? 3 : 0;
+}
+int lie_bench_csv(const char *input, const char *path,
+                  const char *reference) {
+  nb_error error={0};
+  json_object *a=read_result(input,&error),*b=NULL,*checks=NULL;
+  bool ok=false;
+  if(!a)goto done;
+  if(!eqs(nb_get(a,"identity"),"suite","corpus-walk")){
+    nb_fail(&error,"--csv requires corpus-walk-v2 evidence");goto done;
+  }
+  if(reference){
+    b=read_result(reference,&error);if(!b)goto done;
+    checks=comparison(a,b,false,&error);if(!checks)goto done;
+  }
+  ok=export_csv_path(path,a,b,"LIE","Reference",&error);
+done:
+  json_object_put(checks);json_object_put(b);json_object_put(a);
+  if(!ok)fprintf(stderr,"CSV export failed: %s; benchmark JSONL is preserved\n",error.message);
+  return ok?0:3;
 }
 int nb_report_main(int argc, char **argv) {
   const char *input = NULL, *out = NULL, *label = "LIE", *reference = NULL,

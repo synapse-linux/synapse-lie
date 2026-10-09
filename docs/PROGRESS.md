@@ -7633,3 +7633,25 @@ build failure is retained as well. The [CPU receipt](development/validation/docs
 records commands, actual exits and artifact hashes; raw logs remain under local
 `evidence/docs-*`. GPU prompt-retention performance qualification remains pending;
 the `.157` preparation window was released before this documentation work.
+
+## 2026-10-09: corpus-walk v2 feature branch (CPU fixture only)
+
+`feature/bench-corpus-walk` changes the direct benchmark default from `single`
+to `corpus-walk`. It accepts DS4-style context flags and `--concurrency 1..8`,
+uses serial prefill with independent sequences, and submits their decode rows
+through the shared C17 reactive inference path. A bounded immutable prefix
+snapshot can restore each user outside the PP/TG intervals; otherwise the
+prefix is replayed. `corpus-walk-v2` uses fixed greedy ignore-EOS output, exact
+additive or multiplicative frontiers, and native JSONL/CSV/graph validation.
+The prior C1/natural-EOS `ds4-walk-v1` alias and its receipts remain distinct.
+`fresh`, `http-curve`, and `http-multi` are marked legacy diagnostics.
+
+A local synthetic ASan/UBSan fixture passed the focused walk contract including
+C1/C2/C4 batch counters, v1 compatibility, EOS-ignore output, variable
+frontiers and report rejection of corrupted evidence. This is no GPU or
+original-weight performance result. LeakSanitizer initialization failed under
+the local ptrace sandbox (CTest exit 8); the re-run with
+`ASAN_OPTIONS=detect_leaks=0` passed (exit 0). Raw local evidence is under
+`evidence/corpus-walk-cpu-20261009/`. Provider snapshot reuse and performance
+at long context await a coordinated GPU window. The branch has not been merged
+or published.

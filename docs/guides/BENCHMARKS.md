@@ -3,87 +3,94 @@
 
 [Results and graphs by model/platform](../benchmarks/README.md) · [Build](BUILD.md)
 
-`synapse-lie-bench` runs repeatable workloads and saves raw JSONL. Its direct
-executor suites simplify the AR context-depth and multi-user workloads used by
-Gufo. The `http-curve` suite implements its canonical cached-conversation depth
-protocol; `http-multi` implements prepared-session HTTP cohorts. Execution,
-reports and graphs are native C and require no Python. The results page
-identifies the measurements already qualified on GPU.
+`synapse-lie-bench` uses one primary measurement: an advancing raw-text corpus.
+It reports prefill and decode at each exact physical context frontier. The model
+runs directly in the C17 inference path; the benchmark does not make HTTP
+requests. `--graphs` is an export option on the same run. The build and report
+path require no Python. Commands below use `build/strix-halo/` from
+`make strix-halo`; use `build/strix-point/` for that target.
 
-Commands use `build/strix-halo/`, produced by `make strix-halo`. Substitute
-`build/strix-point/` after `make strix-point`. The separate Gufo comparison
-executable uses `build/release/` from the [advanced build recipe](BUILD.md#advanced-cmake-build-and-comparison-control).
+## Corpus walk: prefill and decode through context
 
-## Choose the measurement
-
-| Suite | Use it to measure | Timing scope |
-| --- | --- | --- |
-| `single` | Prefill and generation after an occupied prefix, through 128K by default. | New suffix prefill and decode, separately; excludes prefix construction. |
-| `multi` | Decode throughput at 1, 2, 4, 6 and 8 simultaneous sequences. | All rows are prefilled before timed decoding; aggregate cohort decode rate. |
-| `fresh` | The cost of processing a complete new prompt. | Full prompt prefill from an empty sequence, then decode. |
-| `ds4-walk` | Incremental prefill as one raw-text prefix grows. | Newly appended PP tokens and TG; checkpoint and restore/replay have separate durations. |
-| `core` | The shared C engine, including admission and cache behavior. | Per-job TTFT, executed prefill, decode and output over cohort wall time. |
-| `http` | Client-visible API latency and replayable conversation workloads. | HTTP request wall time and reported executor timings. |
-| `http --preset long-context-recall` | Exact recovery of independent key/value bindings at start, middle and end, including continuation. | Actual prompt/output usage and per-turn exact-match results; separate from throughput workloads. |
-| `http-curve` | Canonical Gufo conversation depth curve, through 128K by default. | Executed new-turn PP and TG, with HTTP wall time and TTFT recorded separately. |
-| `http-multi` | Gufo-style prepared HTTP cohorts at C1/2/4/6/8, for AR or a separately configured MTP server. | Sum of individual server decode rates, common HTTP wall throughput, TTFT and preparation prefill. |
-| `http-kv-disk` | KV checkpoint persistence across a server restart, including concurrent consumers. | HTTP latency, actual restored tokens and disk accounting. |
-
-Prefill (PP) is prompt processing; generation (TG) is token decoding. Rates use
-**tokens per second**. TTFT is time to first token. A full cache hit has no new
-prefill tokens, so its executed PP rate is unavailable, not zero or infinity.
-Decode rate and total output divided by request wall time are different metrics.
-The core report rejects missing executed-phase time, inconsistent call counts
-and phase times beyond the job's wall time before publishing graphs or a summary.
-
-## Incremental raw-corpus walk
-
-Use `ds4-walk` to measure a fixed number of new prefill tokens at increasing
-physical context sizes. It tokenizes one UTF-8 text file without a chat template,
-then advances through contiguous frontiers. For a short check:
+The repository includes the pinned public-domain
+[`I promessi sposi`](../../data/bench/promessi_sposi.txt) text. Run a short
+additive check first:
 
 ```sh
-build/strix-halo/synapse-lie-bench --suite ds4-walk \
-  --model /path/to/first-model-shard.gguf --corpus /path/to/corpus.txt \
-  --pp 2048 --sizes 2048,4096,6144,8192 --context 262144 \
-  --prefill-chunk 2048 --tg 128 --warmups 0 --repetitions 3 \
-  --restore auto --output results/walk.jsonl --graphs results/walk
+mkdir -p results
+build/strix-halo/synapse-lie-bench \
+  -m /path/to/first-model-shard.gguf \
+  --prompt-file data/bench/promessi_sposi.txt \
+  --ctx-start 2048 --ctx-max 8192 --step-incr 2048 \
+  --gen-tokens 128 --concurrency 1 \
+  --csv results/corpus-c1.csv --graphs results/corpus-c1
 ```
 
-Create `results/` first. Without `--sizes`, frontiers advance by `--pp` through
-128K; the default is one walk with no warmup. Each frontier must be exactly
-one `--pp` step beyond the previous one. The context must also leave room for
-the requested output. `--context` admits up to 1,048,576 tokens with an explicit
-`--rope-scaling native|yarn2|yarn4` profile; see [context profiles](CONTEXT.md).
-For example, a 2K walk can reach 1,046,528 prompt tokens with a 1M capacity.
-The corpus must tokenize to at least the last frontier and fit the 8 MiB input
-bound. Configuration limits alone do not qualify model quality or memory fit.
+The default suite is `corpus-walk`: `--suite` is unnecessary. Defaults are
+`--ctx-start 2048`, `--ctx-max 131072`, `--step-incr 2048`,
+`--gen-tokens 128`, `--concurrency 1`, one measured repetition and no warmup.
+`--step-mul F` uses multiplicative spacing instead of additive spacing: the
+next frontier is `ceil(current × F)`, clamped to `ctx-max`. Every emitted
+frontier is exact. The first point measures `ctx-start` new tokens; later points
+measure only `current − previous` new tokens. A shortened final interval is
+reported with its actual token count. The raw UTF-8 corpus is tokenized once,
+without a chat template, and must cover the final frontier.
 
-The PP numerator is always the newly appended step, rather than the complete
-prefix. Before TG, `--restore auto` captures prefix state within a 1 GiB budget;
-unsupported or larger state uses replay. `--restore replay` forces replay.
-Before advancing, the benchmark creates a pristine physical sequence, restores
-or replays the prior prefix, and verifies its logits hash. Checkpoint creation
-and restoration remain outside PP/TG timers. Transfer failures terminate the
-run. JSONL retains their methods, bytes and monotonic intervals; JSON summarizes
-phase durations and CSV adds new PP tokens, checkpoint seconds and restore seconds. The first frontier
-has no restore measurement. PP and TG graphs use separate vertical scales.
+The public flags parallel [DS4's benchmark syntax](https://github.com/antirez/ds4/blob/main/docs/PERFORMANCE.md):
+`-m`/`--model`, `--prompt-file`, `--ctx-start`, `--ctx-max`, `--step-incr`,
+`--step-mul` and `--gen-tokens`. `--concurrency` is LIE's extension. The actual
+sequence capacity defaults to `ctx-max + gen-tokens + 1`; set `--ctx-alloc`
+(`--context` alias) to keep a particular allocation fixed across comparisons.
+`--prefill-chunk` selects the provider dispatch size; `--rope-scaling`
+selects `native`, `yarn2` or `yarn4`. Use matching model, allocation, scaling,
+chunk, physical IDs and decode policy before comparing rates.
 
-This suite is C1 greedy AR. Reactive execution uses the shared C17 flow and
-inference dispatch; the direct Gufo control uses its native API and replay.
-The current control refuses scaled RoPE. A comparison requires matching
-measurement contract, profile, physical prefixes, chunk, capacity and output
-budget. Natural EOS remains visible; shortened output cannot enter a matched
-TG comparison. `fresh` measures full prefill and answers a different question.
-The current port passes
-[original Q2 and UD-Q4 checks at 2K/4K/6K/8K](../benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#current-q2-and-native-walk-qualification--october-8):
-snapshot/replay and the original-sampler control retain identical logits hashes
-and output IDs. Longer walks and matched performance remain separate gates.
-The [earlier Q2 walk](../DS4-WALK-BENCH.md) retains its own binary identity.
+`--csv FILE` writes a validated CSV table and, when `--output` is omitted,
+preserves raw evidence as `FILE.jsonl`. `--output FILE` alone writes raw JSONL;
+supplying both selects their exact paths. Neither overwrites an existing file.
+
+Each repetition starts with independent empty sequences. At every frontier,
+prefill runs serially for each user. The benchmark records one common prefill
+interval and reports `(users × new tokens) / interval`; this is **aggregate
+serial-prefill throughput**, not a claim that prefill runs in parallel. Before
+decode it captures the pre-decode prefix where the bounded state API permits.
+The same immutable snapshot can restore each independent sequence; otherwise
+all prefixes are replayed. Capture and restore/replay are excluded from the
+prefill and decode intervals and recorded separately. The restored prefix
+logits are checked. The shared C17 reactive inference path dispatches the
+ready decode rows together; `decode_batches` and `decode_batch_rows` witness
+actual batch calls. Decode throughput is confirmed output from all users over
+one common decode interval. All users receive the same corpus prefix for a
+controlled C1/C2/C4 comparison; they still have independent states.
+
+The new `corpus-walk-v2` probe is greedy and ignores EOS so that every user
+emits the fixed `--gen-tokens` budget, matching DS4's non-EOS performance
+probe. It records EOS as a token; it does not mask that token from sampling.
+An early stop fails report validation. Model loading, corpus tokenization,
+checkpoint and replay are outside PP/TG. These host timestamps measure
+completed executor calls, not device kernel time. JSONL is written exclusively
+and never overwrites earlier evidence. The optional graph export derives
+`summary.csv`, `summary.json`, `benchmark.svg` and `benchmark.png` from the
+validated JSONL after the run.
+
+`--suite ds4-walk` remains a deprecated C1 alias for historical
+`ds4-walk-v1` receipts. It retains its old `--corpus`, `--pp`, `--sizes`,
+`--tg` and natural-EOS contract, so old and new rows are not silently combined.
+`fresh`, `http-curve` and `http-multi` remain legacy diagnostics in the binary;
+they are not the primary context benchmark. Other `core`, `state`, HTTP and
+cache suites answer functional or serving questions and have separate help.
+The direct upstream Gufo reference binary has not yet adopted v2's ignore-EOS
+contract; its historical v1 output is not a matched v2 comparison.
+
+CPU synthetic fixtures validate parsing, physical prefix hashes, restoration,
+phase bounds and reactive batch dispatch. They are **not** model inference or
+GPU performance evidence. An original-weight run requires the coordinated GPU
+lease in [COORDINATION.md](../COORDINATION.md). The existing original Q2/UD-Q4
+C1 walk receipts belong to v1 and remain unchanged.
 
 ## Reading prefill dispatch
 
-Direct `single`, `multi`, `fresh` and `ds4-walk` suites accept `--prefill-chunk N` (1–32,768;
+Direct `corpus-walk`, `single`, `multi`, `fresh` and `ds4-walk` suites accept `--prefill-chunk N` (1–32,768;
 default 2,048). `--suite core` also accepts `--prefill-capacity N` to reserve a
 larger provider capacity than its selected chunk. `--chunk` remains a CLI alias.
 JSONL identities and summaries report both values; comparative reports require
@@ -106,7 +113,7 @@ qualified. The [sparse-attention component gate](../development/validation/atten
 checks generated inputs through 1M; actual original-weight dispatch and matched
 observer cost remain open.
 
-## Canonical Gufo conversation curve
+## Legacy diagnostic: Gufo conversation curve
 
 Use an already running, authorized HTTP server. For the README server example:
 
@@ -531,7 +538,7 @@ defines the native/YaRN ladder through 1M, three corpus seeds, memory admission
 and an optional one-case GPU coordinator. It preserves failed answers and
 actual exits; it adds no Python dependency to this benchmark or its graphs.
 
-## Prepared HTTP multi-user cohorts
+## Legacy diagnostic: prepared HTTP multi-user cohorts
 
 Use a running server with prefix caching enabled and at least eight active
 slots. On LIE, select `--max-active 8` and a sufficient `--kv-cache-ram-mb`

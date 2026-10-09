@@ -432,6 +432,22 @@ records with no clock declaration; partial or contradictory new bounds are
 rejected by the native report. `prefill_seconds`/`decode_seconds` distributions
 and `pp_*_s`/`tg_*_s` CSV columns expose measured duration separately from rate.
 
+The default direct `corpus-walk` uses `measurement_contract=corpus-walk-v2`.
+Each input row binds an exact physical-token frontier, its previous depth,
+the corpus-prefix hash, and `concurrency`. `prefill_tokens_per_user` is the
+frontier difference. Its common serial-prefill rate is
+`users × prefill_tokens_per_user / prefill_ns`; this aggregates serially
+prepared sequences, not parallel prefill. Its decode rate is confirmed output
+from all users divided by one common reactive decode interval. The identity
+sets `eos_policy=ignore`; every reported sample must fill `output_limit` and
+must not stop early. `decode_batches` and `decode_batch_rows` witness the actual
+ready-row dispatch for users >1. Checkpoint capture and restore/replay have
+separate bounds outside the PP/TG intervals; one immutable state may be
+restored to each independent sequence. The native reporter validates the
+frontier geometry, physical prefix hashes, concurrency, EOS budget, dispatch
+counts and phase ordering before CSV/graphs. Historical `ds4-walk-v1` retains
+its fixed-step C1 natural-EOS interpretation and is never relabeled v2.
+
 At admission: accepted/rejected counters, active/queued gauges, input tokens.
 On worker start: queue duration. TTFT starts at full HTTP request admission,
 including tokenization and queue time, ends at first confirmed token ready for
