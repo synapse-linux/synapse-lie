@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## BF16 storage/multi attention partial-output exchange — 2026-10-09
+
+The selected BF16 storage and multi chunks now use the same final shared
+MMA-to-blocked output exchange as quantized chunks. The retained original
+`_chunks_multi` BF16 PTX has the same shared writer/reader formulas and six
+active four-FP32 global stores per lane; the preceding native BF16 path
+published the 12 live heads with scalar stores. The earlier exhaustive HOST
+address proof applies to these identical formulas. The standalone legacy BF16
+entry retains its previous scalar publication. Arithmetic, State, launch
+geometry, reactive ownership and public ABI are unchanged. This edit is
+uncompiled and unrun; generated layout, numerical output, fault and throughput
+acceptance remain open.
+[Source receipt](benchmarks/2026-10-09/bf16-partial-output-original-layout-source.json).
+
 ## KV8 attention original shared exchange source — 2026-10-09
 
 The selected quantized chunk now uses the retained original `_chunks` PTX's

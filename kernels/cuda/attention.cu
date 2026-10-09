@@ -648,10 +648,11 @@ template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=fa
     for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) bad|=!isfinite(acc[j][i]);
     if (t<16) bad|=!isfinite(m[t]) | !isfinite(denom[t]) | (denom[t]<=0);
     if (fault(a,bad)) return;
-    if constexpr(quantized) {
-        // Reproduce the retained original _chunks PTX's final MMA-to-blocked
-        // shared exchange. The retired 16 KiB KV raw arena holds every padded
-        // head; each lane stores eight complete four-FP32 accumulator words.
+    if constexpr(quantized || current_original) {
+        // Reproduce the retained original _chunks/_chunks_multi PTX's final
+        // MMA-to-blocked shared exchange. The retired lower 16 KiB KV arena
+        // holds every padded head for both quantized and BF16 storage paths;
+        // each lane stores eight complete four-FP32 accumulator words.
         unsigned char *arena=(unsigned char*)kv;
         unsigned write=((((t<<4)&384u)|(t&96u))^
             ((t&1u?8256u:0u)|(t&4u?4128u:0u)))+((t<<3)&16u);

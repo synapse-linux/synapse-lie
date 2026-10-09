@@ -193,6 +193,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   first two head addresses, so generated-code and numerical acceptance are
   still open. This latest source is uncompiled and unrun.
   [Source receipt](benchmarks/2026-10-09/kv8-partial-output-original-layout-source.json).
+- [x] Selected BF16 storage/multi chunks now reuse the same original final
+  shared output exchange; the retained BF16 `_chunks_multi` PTX has identical
+  writer/reader formulas and six active four-FP32 global stores per lane.
+  Legacy standalone BF16 keeps its existing scalar publication. This is a
+  source correction only: current BF16 CUDA compilation, generated layout,
+  numerical output and performance remain unverified.
+  [Source receipt](benchmarks/2026-10-09/bf16-partial-output-original-layout-source.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus

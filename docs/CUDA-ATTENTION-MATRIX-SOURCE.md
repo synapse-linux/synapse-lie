@@ -15,6 +15,15 @@ separate validation, so LIE keeps the source-level additive indexing.
 [Latest source receipt](benchmarks/2026-10-09/kv8-partial-output-original-layout-source.json),
 [preceding layout receipt](benchmarks/2026-10-09/kv8-partial-output-layout-source.json).
 
+The selected BF16 storage/multi chunk now selects that same shared output
+exchange. Its retained `_chunks_multi` PTX uses the same writer/reader
+formulas, vector load/store pattern and additive Python source indexing. This
+removes a source transport difference without changing BF16 arithmetic or
+legacy standalone dispatch. As with KV8, the cached PTX uses `or.b32` for its
+first two global head offsets; executed-code behavior is unverified. CUDA and
+model acceptance remain deferred.
+[BF16 source receipt](benchmarks/2026-10-09/bf16-partial-output-original-layout-source.json).
+
 The later `f61688ac` build has a
 [current QSA/KV8 original/native PTX audit](benchmarks/2026-10-09/kv8-attention-ptx-f61688ac-r1.json).
 Its selected MMA and packed-conversion instruction counts agree. The native
