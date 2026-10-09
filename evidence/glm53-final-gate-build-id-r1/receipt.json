@@ -1,0 +1,32 @@
+{
+  "schema": "synapse-lie.glm53-final-gate-build-id-check.v1",
+  "read_only": true,
+  "gpu_visibility_masked": true,
+  "model_opened": false,
+  "gpu_run": false,
+  "remote_stage": false,
+  "command": "<frozen-executable> --build-info",
+  "arms": {
+    "saved-index-control": {
+      "exit_code": 0,
+      "build_id": "glm53-index-wmma16-prefill-candidate",
+      "engine": "LIE-owned-GLM53-HIP-QwenMMQ-prefill-candidate"
+    },
+    "lossless-imports": {
+      "exit_code": 0,
+      "build_id": "glm53-index-wmma16-prefill-candidate",
+      "engine": "LIE-owned-GLM53-HIP-QwenMMQ-prefill-candidate"
+    },
+    "lossless-head64": {
+      "exit_code": 0,
+      "build_id": "glm53-index-wmma16-prefill-candidate",
+      "engine": "LIE-owned-GLM53-HIP-QwenMMQ-prefill-candidate"
+    },
+    "all-imports": {
+      "exit_code": 0,
+      "build_id": "glm53-index-wmma16-prefill-candidate",
+      "engine": "LIE-owned-GLM53-HIP-QwenMMQ-prefill-candidate"
+    }
+  },
+  "finding": "Historical build_id is shared across the four frozen benchmark arms; use their SHA256 and code-object identities for gate attribution."
+}

@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM frozen gate code-difference audit — 2026-10-09 UTC
+
+The exact five SHA256-pinned r3 executables were compared at gfx1151 bundle
+and function-code level with GPU masked. `lossless-head64` changes only
+`latent_pv`; `all-imports` replaces the two Q2 output instantiations and
+adds `experts_combine_half`. Ten apparently changed batch functions differ
+only in PC-relative literal bytes and resolve to equal read-only data. The
+four benchmark arms report the same historical `--build-info` ID, so the
+frozen executable hashes remain the authoritative arm identity. No GPU,
+model, integration or performance test ran.
+[Exact differences and limits](GLM53-FINAL-GATE-STATIC-AUDIT.md).
+
 ## GLM exact NON USE for proposed Q2 diagnostic — 2026-10-09 UTC
 
 Root proposed a bounded Q2 diagnostic on `.157`, manifest

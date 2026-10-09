@@ -18,6 +18,10 @@ freezes the saved index-WMMA comparator, two existing composed builds and a
 fourth lossless PV-head64 arm on the original 16K IDs. The four benchmark
 binaries, one sparse-PV fixture and eight fixed commands pass offline checks with GPU
 masked; the grouped model/quality/performance window has not run.
+The [frozen-binary audit](docs/GLM53-FINAL-GATE-STATIC-AUDIT.md) verifies that
+PV-head64 changes only PV and the Q2-F16 arm changes only its intended Q2
+instances and combiner; the shared historical `--build-info` ID does not
+distinguish these SHA256-pinned arms.
 Direct inspection of those frozen executables shows the compact-IQ2 import
 crosses a gfx1151 VGPR allocation threshold (102→96); the Q2 F16 output
 crosses 96→97 but remains under the same register/LDS CTA ceiling in the
