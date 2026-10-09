@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Common BF16/KV8/KV4 chunk output transport — 2026-10-09
+
+All native attention chunk entries now publish their partial FP32 output
+through the same 16 KiB shared MMA-to-blocked exchange. The preceding legacy
+BF16 standalone entry was the last scalar-store branch; the original Python
+`_chunk` has one output publication for all BITS modes. The retained BF16
+multi and KV8 standalone PTX show the same exchange; the direct standalone
+BF16 generated layout remains unverified. The earlier exhaustive HOST mapping
+applies to the same accumulator logical indexing. This is source-only and
+does not qualify CUDA output, faults or throughput.
+[Source receipt](benchmarks/2026-10-09/all-chunk-partial-output-source.json).
+
 ## BF16 storage/multi attention partial-output exchange — 2026-10-09
 
 The selected BF16 storage and multi chunks now use the same final shared
@@ -8,8 +20,9 @@ MMA-to-blocked output exchange as quantized chunks. The retained original
 `_chunks_multi` BF16 PTX has the same shared writer/reader formulas and six
 active four-FP32 global stores per lane; the preceding native BF16 path
 published the 12 live heads with scalar stores. The earlier exhaustive HOST
-address proof applies to these identical formulas. The standalone legacy BF16
-entry retains its previous scalar publication. Arithmetic, State, launch
+address proof applies to these identical formulas. At this earlier checkpoint
+the standalone legacy BF16 entry retained scalar publication; the later
+common-output edit above covers it. Arithmetic, State, launch
 geometry, reactive ownership and public ABI are unchanged. This edit is
 uncompiled and unrun; generated layout, numerical output, fault and throughput
 acceptance remain open.

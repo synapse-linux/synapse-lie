@@ -1,0 +1,31 @@
+{
+  "schema": "synapse-lie.all-chunk-partial-output-source.v1",
+  "date": "2026-10-09",
+  "scope": "Source-only common final partial-output exchange for BF16, KV8 and KV4 attention chunks",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "reference_python_attention_sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
+  "reference_bf16_multi_ptx_sha256": "862dee40622abb1d8dd848754a1995d225103ae5f2c9d1bbc5a3905d9ffe34df",
+  "reference_kv8_chunk_ptx_sha256": "23a1377df1c8f8ac72f97ef34e128913b5e838c9897da5686a6a895583cd06ff",
+  "native_base_commit": "68c6aeb8f10214e86236cd4be0d10d2fd9e4744d",
+  "file": "kernels/cuda/attention.cu",
+  "before_sha256": "356a8330d65e24d066b9b029dd7b44ee5362a13402c165880c7542e5f2e0fa4c",
+  "after_sha256": "a99aea87c3df514a3de2e4d50fcef0d39b960f312387ca9ec35bab25380fad7e",
+  "source_selection": {
+    "python_chunk_final_output_store_common_to_all_bits_modes": true,
+    "native_chunk_final_output_exchange_common_to_all_bits_modes": true,
+    "legacy_bf16_scalar_partial_stores_removed": true,
+    "numerical_accumulator_and_logical_indexing_unchanged": true,
+    "state_launch_reactive_or_public_abi_changed": false
+  },
+  "evidence_scope": {
+    "reference_bf16_multi_and_kv8_shared_exchange_formulas_agree": true,
+    "prior_host_mapping_receipt": "kv8-partial-output-original-layout-source.json",
+    "direct_standalone_bf16_generated_layout_captured": false,
+    "new_host_mapping_check_run": false
+  },
+  "cuda_compiled": false,
+  "model_output_tested": false,
+  "fault_equivalence_tested": false,
+  "performance_measured": false,
+  "no_future_gpu_grant_inferred": true
+}

@@ -24,6 +24,13 @@ first two global head offsets; executed-code behavior is unverified. CUDA and
 model acceptance remain deferred.
 [BF16 source receipt](benchmarks/2026-10-09/bf16-partial-output-original-layout-source.json).
 
+The subsequent common-output source removes the remaining legacy standalone
+BF16 scalar-store branch. Original Python `_chunk` performs one output store
+for all BITS modes; native accumulator logical indexing is unchanged across
+these branches. Retained BF16 multi/KV8 PTX supports the selected shared
+exchange, while direct standalone BF16 generated layout still needs capture.
+[Common-output receipt](benchmarks/2026-10-09/all-chunk-partial-output-source.json).
+
 The later `f61688ac` build has a
 [current QSA/KV8 original/native PTX audit](benchmarks/2026-10-09/kv8-attention-ptx-f61688ac-r1.json).
 Its selected MMA and packed-conversion instruction counts agree. The native

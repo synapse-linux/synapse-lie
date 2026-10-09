@@ -200,6 +200,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   source correction only: current BF16 CUDA compilation, generated layout,
   numerical output and performance remain unverified.
   [Source receipt](benchmarks/2026-10-09/bf16-partial-output-original-layout-source.json).
+- [x] The remaining standalone BF16 chunk now uses the same shared
+  MMA-to-blocked partial-output exchange as all other BITS modes, following
+  Python `_chunk`'s common output publication. Its preceding scalar stores
+  are removed. The retained BF16 multi and KV8 PTX support the chosen shared
+  layout; direct standalone BF16 generated correspondence, outputs, faults and
+  performance remain open. No CUDA build or model run qualifies this edit.
+  [Source receipt](benchmarks/2026-10-09/all-chunk-partial-output-source.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus
