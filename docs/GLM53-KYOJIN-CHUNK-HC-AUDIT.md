@@ -34,10 +34,10 @@ would need a new numerical proof and could only remove work within the
 3.061-second mHC/normalization family of the saved 62.902-second 16K kernel
 trace. No GLM speed or bitwise-equivalence claim follows from Kyojin's number.
 
-The next performance run remains the [frozen grouped 16K gate](../config/glm53-source-import-final-gate-r2-plan.json):
-same physical token IDs, saved index comparator, lossless imports, and
-all-imports candidate. The 4096-row and mHC-fusion ideas do not alter those
-binaries or add a separate integration cycle.
+The next performance run remains the [frozen grouped 16K gate](../config/glm53-source-import-final-gate-r3-plan.json):
+same physical token IDs, saved index comparator, lossless imports,
+lossless-plus-PV-head64 and all-imports candidate. The 4096-row and
+mHC-fusion ideas do not alter those binaries or add another integration cycle.
 
 Sources: [Kyojin prefill defaults](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/README.strix-halo.md),
 [Kyojin grouped routing](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/block_sparse_mlp_routing.py),
