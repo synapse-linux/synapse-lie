@@ -73,16 +73,18 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   bits for LIE's guard. Index-query rotation keeps its first packed BF16
   conversion through the final store instead of re-rounding four FP32 values.
   KV8 queries still perform their required H32 operation and later BF16
-  conversion. This is source correspondence; post-edit CUDA compilation,
-  values, fault injection and speed remain open.
-  [Source receipt](benchmarks/2026-10-09/attn-prep-bf16-publication-source-r1.json).
+  conversion. The later grouped build compiles this source; values, fault
+  injection and speed remain open.
+  [Source receipt](benchmarks/2026-10-09/attn-prep-bf16-publication-source-r1.json),
+  [build/PTX receipt](benchmarks/2026-10-09/mlx-bf16-publication-build-r1.json).
 - [x] The BF16-cache (`BITS=0`) preparation branch now publishes the already
   rounded Q/K BF16 pairs and copies projected V as raw BF16 pairs, matching
   `_prep_row`'s store boundaries. LIE's nonfinite guard still checks the V
   exponent bits. KV8/KV4 quantization and query H32 are unchanged. This is a
-  source correction only; CUDA compilation, numerical/fault behavior and speed
-  remain open.
-  [Source receipt](benchmarks/2026-10-09/attn-prep-bf16-storage-source-r1.json).
+  source correction; the later grouped build compiles it, and selected BITS0
+  MODE0 PTX has no scalar BF16 conversion. Numerical/fault behavior and speed
+  remain open. [Source receipt](benchmarks/2026-10-09/attn-prep-bf16-storage-source-r1.json),
+  [build/PTX receipt](benchmarks/2026-10-09/mlx-bf16-publication-build-r1.json).
 - [x] Selected QSA pooling now uses the inspected original SM121 cubin's
   local `FMUL` plus three dependent `FFMA` square contraction pattern and
   fused `1/128` mean plus epsilon before the RMS root. Native previously split
@@ -97,9 +99,11 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   directly. The original and native both use FP32x2 RoPE math and libdevice
   sine/cosine. The original computes both rotary half expressions before
   selecting one, while native computes the selected expression. This closes
-  the redundant final rounding in source; the corrected CUDA object, outputs,
-  faults and speed remain unverified.
-  [PTX and source receipt](benchmarks/2026-10-09/qsa-pool-final-bf16-source-r1.json).
+  the redundant final rounding in source. The subsequent CUDA build confirms
+  that four terminal scalar BF16 conversions disappear in selected PTX and
+  the packed words feed its global store. Outputs, faults and speed remain
+  unverified. [PTX and source receipt](benchmarks/2026-10-09/qsa-pool-final-bf16-source-r1.json),
+  [build/PTX receipt](benchmarks/2026-10-09/mlx-bf16-publication-build-r1.json).
 - [x] The selected QSA block-score local dot now starts with an FP32 multiply
   and accumulates the other seven BF16 products with FMA, matching the
   instruction shape of retained historical TensorFold PTX for the same source

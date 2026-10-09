@@ -115,7 +115,10 @@ only the selected expression. The original's final two packed BF16 words are
 stored directly. Native previously converted those words back to FP32 for its
 fault check, then rounded the same four values again before storing. Current
 source keeps the packed words for the store, preserving one terminal BF16
-rounding. Its post-edit PTX, SASS, values, faults and throughput are unverified.
+rounding. The subsequent [grouped CUDA build](benchmarks/2026-10-09/mlx-bf16-publication-build-r1.json)
+links this source; its selected PTX has four fewer scalar BF16 conversions and
+stores the final packed words directly. SASS, values, faults and throughput
+remain unverified.
 
 ## Deferred acceptance
 

@@ -1,14 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Grouped BF16 publication CUDA build and PTX — 2026-10-09
+
+The dedicated `.158` supervisor compiled the hash-pinned QSA pooling and
+attention-preparation corrections together and linked `synapse-lie-bench` with
+`CUDA_VISIBLE_DEVICES=-1`; supervisor, child and build exit 0. The selected
+MODE0 QSA PTX has four fewer scalar BF16 conversions than the preceding object
+and stores the final packed words directly. The BF16-cache (`BITS=0`) MODE0
+preparation entry has no scalar BF16 conversions; KV8 retains its required
+later query conversion. Eight thermal samples have no violation or GPU client;
+independent postflight finds the original lease free and all owned identities
+absent in two scans. The two source/object and binary hashes are recorded.
+The reused build tree's old label and other source files were not reverified;
+no model, GPU values, faults or throughput were tested.
+[Build/PTX receipt](benchmarks/2026-10-09/mlx-bf16-publication-build-r1.json).
+
 ## BF16-cache attention preparation publication — 2026-10-09
 
 The `BITS=0` preparation branch now stores the first rounded Q/K BF16 words
 directly and copies projected V BF16 words without a BF16-to-FP32-to-BF16
 round trip. This follows the pinned `_prep_row` store boundaries while keeping
 LIE's nonfinite guard. KV8/KV4 arithmetic is unchanged. The source diff passes
-`git diff --check`; CUDA compilation, GPU values, fault injection and throughput
-are deferred. [Source receipt](benchmarks/2026-10-09/attn-prep-bf16-storage-source-r1.json).
+`git diff --check`; the grouped build above compiles it, while GPU values,
+fault injection and throughput remain deferred.
+[Source receipt](benchmarks/2026-10-09/attn-prep-bf16-storage-source-r1.json).
 
 ## Selected attention BF16 publication — 2026-10-09
 
@@ -17,8 +33,8 @@ words directly, retaining LIE's bitwise nonfinite guard, and stores the
 already-rounded packed index-query BF16 words without a second conversion.
 The pinned Python `_prep_row` has these same raw-copy and single-round
 boundaries. Query H32 and its later BF16 round remain unchanged. The source
-diff passes `git diff --check`; corrected CUDA compilation, GPU values,
-faults and throughput are deferred.
+diff passes `git diff --check`; the grouped build above compiles it, while
+GPU values, faults and throughput are deferred.
 [Source receipt](benchmarks/2026-10-09/attn-prep-bf16-publication-source-r1.json).
 
 ## Selected QSA pool final BF16 store — 2026-10-09
@@ -32,8 +48,9 @@ the aligned/fallback store. Both compiled predecessors use packed FP32x2
 rotary math and libdevice sine/cosine; the original evaluates both rotary
 half expressions before selecting the live half, while native evaluates the
 selected half. The source diff passes `git diff --check`. The corrected source
-has not been compiled or run; intermediate values, faults and performance
-remain open. [PTX/source receipt](benchmarks/2026-10-09/qsa-pool-final-bf16-source-r1.json).
+has compiled, and the selected PTX confirms the terminal-store correction;
+intermediate values, faults and performance remain open.
+[PTX/source receipt](benchmarks/2026-10-09/qsa-pool-final-bf16-source-r1.json).
 
 ## Selected HC masked up/mix word zero-fill — 2026-10-09
 

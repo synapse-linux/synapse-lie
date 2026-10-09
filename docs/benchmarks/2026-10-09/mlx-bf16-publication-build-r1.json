@@ -1,0 +1,59 @@
+{
+  "schema": "synapse-lie.mlx-bf16-publication-build.v1",
+  "date": "2026-10-09",
+  "checkpoint": "88f9034e",
+  "scope": "Dedicated .158 CUDA compilation and static PTX inspection of the QSA pool and attention-preparation BF16 publication corrections; no GPU model or benchmark run",
+  "host": "paperboy@192.168.5.158",
+  "remote_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark",
+  "lease_device_inode": [66306, 35395086],
+  "source_sha256": {
+    "qsa_score_before": "7f4d8eae528efcdcd677bde53b192cbdc0d828babc245b7b27f1a7080bf8deb1",
+    "qsa_score_after": "e29830b16fd1b35d98391faf60eb8eaa5617555e81735dc62a8f0f96662b2c2c",
+    "attn_prep_before": "03093b742c0bc6d0bb7b30cb91c9d5e6e86d8d189e3b9d925963eac05115412d",
+    "attn_prep_after": "76e215c9234806059eaa5563aecfd014712d1713990aa61a249b92e1a284db2e"
+  },
+  "command": "cmake --build build/modelopt-source-c5a0f0dd --target synapse-lie-bench --parallel 2, with CUDA_VISIBLE_DEVICES=-1 under tools/spark-run.py",
+  "exit_codes": {
+    "supervisor": 0,
+    "child": 0,
+    "cmake_build": 0,
+    "initial_capsule_tar_transfer": 2,
+    "initial_cuobjdump_without_absolute_path": [127, 127],
+    "absolute_path_cuobjdump": [0, 0],
+    "ptx_static_analyzer": 0,
+    "independent_postflight": 0
+  },
+  "generated_sha256": {
+    "qsa_score_object": "dfb5eca3d8f9d98c2e21dc98e3eb9e50e82b1e572d3a41962b9b5e3481b37a11",
+    "attn_prep_object": "11292300a2e4ef719cff1d5026ce9cb528996149bbc6b70a9e11a3c8e18fc67a",
+    "synapse_lie_bench": "d97a6b6577f885d39c390d444e587d347faf2f4a59f2a61266cc03145bd1373f",
+    "qsa_score_ptx": "0ec38b190f2388b00cbf0b37188e3c4feb3c8778f960f5250ce83d3628d6ebb6",
+    "attn_prep_ptx": "6b0d3adf6891375cd09417a017456e31c9aaaa869fcb928b3b58dc297a51b1d0"
+  },
+  "selected_static_ptx": {
+    "qsa_mode0_scalar_bf16_conversions_before_after": [12, 8],
+    "qsa_mode0_terminal_packed_words_stored_directly": true,
+    "prep_bits0_mode0_guarded_scalar_bf16_conversions": 0,
+    "prep_bits8_mode0_guarded_scalar_bf16_conversions": 8,
+    "interpretation": "The four redundant terminal scalar BF16 conversions identified in the preceding QSA object disappear. The BITS0 preparation entry contains no scalar BF16 conversion; BITS8 retains the later H32 boundary. Counts cover selected PTX entries only."
+  },
+  "thermal_and_closure": {
+    "observations": 8,
+    "thermal_violations": 0,
+    "max_gpu_c": 41.0,
+    "gpu_client_samples": 0,
+    "owned_live_processes_two_scans": [0, 0],
+    "lease_free": true,
+    "independent_binary_hash_match": true
+  },
+  "local_evidence": {
+    "directory": "evidence/mlx-bf16-publication-build-r1",
+    "result_sha256": "ef4f1bf797f07ccbe25c91ad2132c5ce84b69e7991864da6b6d3bcaafc1d37a8",
+    "command_log_sha256": "3bd65fe9bc2499c7463be29e5a8ae3e14c4207f59444ca19121c9989fd5fd62a",
+    "observations_sha256": "102d736eb63bd8b66e5befbe7b1e86db59a2797a666d5cb4784dd4cb7067e9b5",
+    "postflight_sha256": "0e13c343695ddaa0e6660303ac37bce047b0c672e627b84daa3ad29f4624b01c",
+    "build_receipt_sha256": "6a71da304163881b55e20ad47ea58c598f41a5c749d2936d87e535ae7f257f0a",
+    "ptx_static_summary_sha256": "14ffc1deb73b5343d2cf1c4c4a172ef5dd87164abad06db41b6a514bd439ecce"
+  },
+  "limitations": "Only the two changed CUDA sources were hash-pinned against the remote base. The reused CMake tree retains its previous configured build label. This does not prove full-tree identity, GPU values, injected-fault behavior, State/logits, model output or throughput. Original/native RoPE generated scheduling still differs."
+}
