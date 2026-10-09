@@ -99,6 +99,14 @@ differ. The strict physical-token benchmark rejects comparisons if text-prefix
 retokenization changes the physical prompt witness; that is not hidden as a
 performance gain.
 
+For numerical diagnosis, `--kv-cache-text-prefix off` disables byte-prefix
+retokenization while preserving token-prefix retention. A cached byte prefix
+can otherwise keep a different token spelling from cold whole-text tokenization;
+equal request bytes or equal token counts are insufficient comparison controls.
+Capture complete physical IDs with `lie_job_prompt_tokens` and record the actual
+prefill frontiers. A token-prefix miss after disabling text-prefix reuse is not
+evidence of a state-restoration defect.
+
 ## Native file version 3
 
 The native LIE v1/v2 payload envelope remains readable. Store writes use v3 with

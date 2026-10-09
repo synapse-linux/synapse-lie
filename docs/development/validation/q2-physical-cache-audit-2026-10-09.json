@@ -1,0 +1,478 @@
+{
+  "schema": "synapse-lie.q2-physical-cache-audit.v1",
+  "scope": "Local synthetic CPU fixture and source inspection; NOT-INFERENCE. Separate read-only snapshot of the already-admitted Q2 task.",
+  "parent_commit": "4fc53b38dc4005fa9a6dd5a70392cca0b54ab9f7",
+  "runtime_source_unchanged": "1ce36d2926e082c555a87fc39d888e743bea4e3b",
+  "upstream_pin": "f783fedb",
+  "source_sha256": {
+    "tests/test_cache_policy.c": "6619ae23f6931a604d527a1f98a3fdce6095ceba63a2cbee9c107479ee29d861",
+    "tests/fake_executor.c": "e8069ceb2623a77f984a91b29affb5df1492227817c8a6f3d20b614a17d3d46d",
+    "src/worker.c": "191ebd615bef2e2c2cc8aba03e66e13e26ad66e962bd4964ed6a4a4a82f549c4",
+    "adapters/gufo.cpp": "d99827c26ce80dc4f6eb82998e19fbb84f9d258f8697309594679fcad4803527",
+    ".deps/gufo-f783fedb/src/cli/serve/text_model_runner.cpp": "a826e87fa1fa9a0dc3cd40a88fed23b455047ab1e958403b4404761b17721790",
+    ".deps/gufo-f783fedb/src/cli/serve/continuation_cache.cpp": "6cbfd2cedfa14a374402e07c894d4e603a332f328ce713d4d6cb43baf73657c7",
+    ".deps/gufo-f783fedb/src/cli/serve/inference_backend.cpp": "2206e97ffd9c4f1f17a4ebc198c774e44e3a338a223eaa27bc6ffe894146cbff",
+    ".deps/gufo-f783fedb/src/models/qwen38_flash_next/engine.cpp": "c621dce3a6e2468f9668407035c94c6fc68979c724ca3dde7d29893b87fa55dd"
+  },
+  "fixture": {
+    "text": "abcdx",
+    "warmup": "abcd",
+    "tokenizer": "Synthetic merge fixture, not Qwen tokenizer",
+    "cold_retention_off": {
+      "ids": [
+        500,
+        227,
+        228,
+        248
+      ],
+      "cached_tokens": 0
+    },
+    "ram_on_text_prefix_off": {
+      "ids": [
+        500,
+        227,
+        228,
+        248
+      ],
+      "cached_tokens": 0
+    },
+    "ram_on_text_prefix_on": {
+      "ids": [
+        225,
+        226,
+        227,
+        228,
+        248
+      ],
+      "cached_tokens": 4
+    },
+    "ssd_restart_physical_ids": [
+      225,
+      226,
+      227,
+      228,
+      248
+    ],
+    "ssd_restart_cached_tokens": 5
+  },
+  "commands": {
+    "scope": "CPU fixture only; NOT-INFERENCE",
+    "commands": [
+      {
+        "variant": "host",
+        "phase": "build",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/reasoning-host",
+          "--parallel",
+          "1",
+          "--target",
+          "test-cache-policy"
+        ],
+        "actual_exit_code": 0,
+        "elapsed_seconds": 0.3982832431793213
+      },
+      {
+        "variant": "host",
+        "phase": "test",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/reasoning-host",
+          "-V",
+          "-R",
+          "^cache-ds4-policy$"
+        ],
+        "actual_exit_code": 0,
+        "elapsed_seconds": 0.19722867012023926
+      },
+      {
+        "variant": "asan",
+        "phase": "build",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/reasoning-asan",
+          "--parallel",
+          "1",
+          "--target",
+          "test-cache-policy"
+        ],
+        "actual_exit_code": 0,
+        "elapsed_seconds": 0.5617659091949463
+      },
+      {
+        "variant": "asan",
+        "phase": "test",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/reasoning-asan",
+          "-V",
+          "-R",
+          "^cache-ds4-policy$"
+        ],
+        "actual_exit_code": 8,
+        "elapsed_seconds": 0.22416162490844727
+      }
+    ],
+    "sanitizer_environment": {
+      "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:abort_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+      "LSAN_OPTIONS": "exitcode=23"
+    }
+  },
+  "initial_sanitizer_failure": "LeakSanitizer fatal under ptrace sandbox; CTest exit 8 retained. Detection not suppressed; subsequent host run exits 0.",
+  "host_sanitizer_retry": {
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "build/reasoning-asan",
+      "-V",
+      "-R",
+      "^cache-ds4-policy$"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+      "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+      "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+      "/sys/class/hwmon/hwmon8/temp1_input": 48.375
+    },
+    "elapsed_s": 1.1660209614783525
+  },
+  "prefill_source_comparison": "LIE lie_sequence_prefill and pinned QwenFlashNextTextRunner::Prefill both call Session::Sync with a growing token prefix. No missing update is established by inspection.",
+  "q2_causal_result": "Unknown: no new matched original-weight cold-versus-restore comparison has run. The synthetic tokenization difference is not proof it occurs on this Q2 prompt.",
+  "live_snapshot": {
+    "observed_utc": "2026-10-09T11:07:24Z",
+    "manifest_sha256": "e4afb81c2b19cff6829e1aa3469f7280ba2f5cbf0dbd85f3bf0c894cabfe3237",
+    "state": "RUNNER",
+    "agent_steps": 1,
+    "task_result": null,
+    "generated_tokens_core_total_including_probe": 32825,
+    "reasoning_tokens_core_total_including_probe": 32647,
+    "output_validation_errors": 0,
+    "client_logs": [
+      "Parser warnings: - AUTO-CORRECTED: Extracted JSON from mixed content - please fix this in future responses\nTrajectory dumped to /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-eos-core19-q2-first-20261009-r1/q2/benchmark/jobs/lie-eos-halo-core19-q2-first-20261009-r1/break-filter-js-from-html__6Reh4pz/agent/trajectory.json\nOutput length exceeded: Model openai/qwen3.8-flash-next hit max_tokens limit. Response was truncated. Consider increasing max_tokens if possible.\nParser warnings: - No valid JSON object found\n"
+    ],
+    "interpretation": "Output exhaustion and missing valid JSON observed; no task verdict or recovery established."
+  },
+  "next_plan": {
+    "schema": "synapse-lie.q2-matched-cache-plan.v2",
+    "state": "LOCAL_PREPARATION_ONLY_NOT_ADMITTED",
+    "host_work": false,
+    "GPU_work": false,
+    "lease": false,
+    "reservation": false,
+    "sources": {
+      "evidence/halo-q2-reasoning-diagnosis-20261009-r1/collected/q2/diagnosis.json": {
+        "sha256": "16f273a5d939916f600edc6d5196453a9756e49910de6940c0ae50eb73322d14",
+        "bytes": 135103
+      },
+      "evidence/halo-q2-reasoning-effort-20261009-r1/collected/q2/diagnosis.json": {
+        "sha256": "dd945999a06dae47a14f543f34d74a709c5936da967929cafc08cc0eb0585e35",
+        "bytes": 81235
+      }
+    },
+    "previous_observations": [
+      {
+        "name": "01-first-replay",
+        "request_sha256": "4b3858c67465d75466cf97fb308800bb6a631136a40dff26e860415e07d5c255",
+        "prompt_tokens": 917,
+        "output_tokens": 213,
+        "reasoning_tokens": 17,
+        "cached_tokens_field": null,
+        "cache_misses_delta": 1,
+        "cache_hits_delta": 0,
+        "RAM_cache_enabled": true,
+        "finish_reason": "stop"
+      },
+      {
+        "name": "02-second-first-prefix",
+        "request_sha256": "3db4959fae08e07b53468e98785894cd095fbed4e0a821c045b97b07d2b15eec",
+        "prompt_tokens": 2320,
+        "output_tokens": 512,
+        "reasoning_tokens": 512,
+        "cached_tokens_field": 917,
+        "cache_misses_delta": 0,
+        "cache_hits_delta": 1,
+        "RAM_cache_enabled": true,
+        "finish_reason": "length"
+      },
+      {
+        "name": "03-second-repeat-prefix",
+        "request_sha256": "3db4959fae08e07b53468e98785894cd095fbed4e0a821c045b97b07d2b15eec",
+        "prompt_tokens": 2320,
+        "output_tokens": 512,
+        "reasoning_tokens": 512,
+        "cached_tokens_field": 2320,
+        "cache_misses_delta": 0,
+        "cache_hits_delta": 1,
+        "RAM_cache_enabled": true,
+        "finish_reason": "length"
+      },
+      {
+        "name": "04-second-greedy",
+        "request_sha256": "6145e60acd9cb22d858741cab402442e93c10b02675d499201a13277c915ea1b",
+        "prompt_tokens": 2320,
+        "output_tokens": 8192,
+        "reasoning_tokens": 8192,
+        "cached_tokens_field": 2320,
+        "cache_misses_delta": 0,
+        "cache_hits_delta": 1,
+        "RAM_cache_enabled": true,
+        "finish_reason": "length"
+      },
+      {
+        "name": "05-second-model-preset",
+        "request_sha256": "35b7f3f13a40cc6843458b6f62980f3048b71b5f74e10bf8b87dff58a1170431",
+        "prompt_tokens": 2320,
+        "output_tokens": 8192,
+        "reasoning_tokens": 8192,
+        "cached_tokens_field": 2320,
+        "cache_misses_delta": 0,
+        "cache_hits_delta": 1,
+        "RAM_cache_enabled": true,
+        "finish_reason": "length"
+      },
+      {
+        "name": "effort-medium",
+        "request_sha256": "8fcff20248503ab604442d1d893713629906449cf1a1356254b20eb24ef3919a",
+        "prompt_tokens": 2277,
+        "output_tokens": 8192,
+        "reasoning_tokens": 8192,
+        "cached_tokens_field": null,
+        "cache_misses_delta": 1,
+        "cache_hits_delta": 0,
+        "RAM_cache_enabled": true,
+        "finish_reason": "length"
+      },
+      {
+        "name": "effort-low",
+        "request_sha256": "ae4ac4b9dee9fdb09ad29c4540627a14381181f9116282ad1701d924b153f90e",
+        "prompt_tokens": 2307,
+        "output_tokens": 5393,
+        "reasoning_tokens": 5033,
+        "cached_tokens_field": null,
+        "cache_misses_delta": 1,
+        "cache_hits_delta": 0,
+        "RAM_cache_enabled": true,
+        "finish_reason": "stop"
+      }
+    ],
+    "request_inputs": {
+      "01-first-replay-request.json": {
+        "sha256": "4b3858c67465d75466cf97fb308800bb6a631136a40dff26e860415e07d5c255",
+        "bytes": 4077,
+        "original_path": "evidence/halo-q2-reasoning-diagnosis-20261009-r1/collected/q2/01-first-replay-request.json"
+      },
+      "02-second-first-prefix-request.json": {
+        "sha256": "3db4959fae08e07b53468e98785894cd095fbed4e0a821c045b97b07d2b15eec",
+        "bytes": 9720,
+        "original_path": "evidence/halo-q2-reasoning-diagnosis-20261009-r1/collected/q2/02-second-first-prefix-request.json"
+      },
+      "04-second-greedy-request.json": {
+        "sha256": "6145e60acd9cb22d858741cab402442e93c10b02675d499201a13277c915ea1b",
+        "bytes": 9721,
+        "original_path": "evidence/halo-q2-reasoning-diagnosis-20261009-r1/collected/q2/04-second-greedy-request.json"
+      }
+    },
+    "fixed_settings": {
+      "model": "Original Qwen3.8 Flash Next Q2, unchanged weights",
+      "source": "1ce36d2926e082c555a87fc39d888e743bea4e3b",
+      "server_sha256": "02912d5d48a6c889bd4f45b80eec62b476a8f1ac64484b55eb6519283b87e442",
+      "context": 262144,
+      "prefill_chunk": 2048,
+      "concurrency": 1,
+      "thinking": "on",
+      "effort": "xhigh",
+      "sampling": "greedy",
+      "MTP": false,
+      "SSD": false,
+      "max_output_tokens": 512,
+      "EOS": "stop"
+    },
+    "arms": [
+      {
+        "name": "A-cold-retention-off",
+        "fresh_server": true,
+        "kv_cache_ram_mb": 0,
+        "request": "02-second-first-prefix-request.json",
+        "require_reused_tokens": 0,
+        "kv_cache_text_prefix": "off"
+      },
+      {
+        "name": "B-cold-retention-on",
+        "fresh_server": true,
+        "kv_cache_ram_mb": 4096,
+        "request": "02-second-first-prefix-request.json",
+        "require_reused_tokens": 0,
+        "retain_exact_prompt_checkpoint": true,
+        "kv_cache_text_prefix": "off"
+      },
+      {
+        "name": "C-full-restore",
+        "same_server_as": "B-cold-retention-on",
+        "kv_cache_ram_mb": 4096,
+        "request": "02-second-first-prefix-request.json",
+        "kv_cache_text_prefix": "off",
+        "require_full_restore_of_physical_prompt_from": "B-cold-retention-on"
+      },
+      {
+        "name": "D-partial-restore",
+        "fresh_server": true,
+        "kv_cache_ram_mb": 4096,
+        "warmup_request": "01-first-replay-request.json",
+        "request": "02-second-first-prefix-request.json",
+        "kv_cache_text_prefix": "on",
+        "historical_reused_tokens": 917,
+        "require_nonzero_restore": true
+      },
+      {
+        "name": "E-partial-token-prefix-control",
+        "fresh_server": true,
+        "kv_cache_ram_mb": 4096,
+        "kv_cache_text_prefix": "off",
+        "warmup_request": "01-first-replay-request.json",
+        "request": "02-second-first-prefix-request.json",
+        "require_physical_prompt_equal_to": "A-cold-retention-off",
+        "record_actual_reused_tokens": true,
+        "zero_reuse_interpretation": "Valid tokenization control, but no partial-restore numerical qualification."
+      }
+    ],
+    "interpretation": [
+      "A vs B compares identical physical input with retention OFF vs an empty enabled cache; capture-induced prefill boundaries can differ and must be recorded.",
+      "B vs C compares its cold-retention prompt with a full checkpoint restore of exactly the same physical IDs; require a real full hit and no prefill in C.",
+      "D reproduces the historical byte-prefix policy, which may replace the tokenization. Compare its physical witness with A/B before drawing any numerical conclusion.",
+      "E keeps RAM enabled and the same warm-up, while disabling only byte-prefix retokenization. Its physical input must equal A/B. Record whether a token-prefix checkpoint remains reusable; a miss does not qualify partial restore.",
+      "Identical text does not imply identical IDs; identical token counts do not imply identical IDs; identical short generated text does not establish full-logit or long-generation parity.",
+      "Physical-ID or schedule mismatches are comparison confounders, not evidence of broken weights or incomplete state copying.",
+      "Use accepted-token/logit observations at matched physical frontiers to localize any subsequent divergence. A longer matched control requires an explicitly bounded scope.",
+      "Medium/low cold misses still differ in rendered effort instructions; historical optimized-branch failures do not establish a fault in the current composition."
+    ],
+    "execution_gate": "Current Core-19 first-task window must complete strong closure, original5FD release and4notices; a distinct frozen manifest,4exact declarations,fresh global/inlease admission are required. This plan creates no grant.",
+    "supersedes": {
+      "path": "evidence/q2-matched-cache-plan/plan.json",
+      "sha256": "a1a9505f6b84f304b12250c7d336d1b91ecf3fb4d6d645c04fd8c2ec4419a732",
+      "reason": "Full request bytes and token counts alone do not establish identical physical tokenization when text-prefix reuse is enabled."
+    },
+    "historical_restored_prompt_tokens": 2320,
+    "witness_requirements": [
+      "Preserve exact request and rendered prompt bytes. Obtain ordered physical input IDs using lie_job_prompt_tokens after preparation/restoration; usage counts alone are insufficient.",
+      "Canonicalize prompt IDs as little-endian signed int32 and retain the full vector, count and SHA-256. Compare complete vectors before interpreting output differences as numerical restore defects.",
+      "The core physical-token API exists; a matching executable witness collector is not yet qualified for these HTTP replay arms. No present HTTP metric substitutes for it.",
+      "Record every completed prefill frontier through the core scheduler trace and its overflow counter; incomplete traces invalidate schedule matching.",
+      "Retain accepted output IDs, raw reasoning/answer bytes, finish reason, timings and canonical core/API metrics. A diagnostic binary differing from the stated runtime needs its own source-bound build qualification before admission."
+    ]
+  },
+  "raw_archive": {
+    "path": "docs/development/validation/q2-physical-cache-audit-2026-10-09.raw.tar.gz",
+    "bytes": 31261,
+    "sha256": "3ad96fb33933c44f4c3690b333e9259858c0b4351c98e397f9502f7122da0c78",
+    "files": [
+      {
+        "path": "build/reasoning-asan/CMakeCache.txt",
+        "bytes": 39232,
+        "sha256": "4652f4b64e592929c822e44a7e55cf04c1f4c504774077bd329a88977ba92ae5"
+      },
+      {
+        "path": "build/reasoning-host/CMakeCache.txt",
+        "bytes": 39233,
+        "sha256": "4b113f64425bef61128cd7e41fbb386a46e206647da82e6c04a9faee1aec0d77"
+      },
+      {
+        "path": "evidence/halo-eos-core19-q2-first-20261009-r1/task-status-segmentation-audit-command.json",
+        "bytes": 44,
+        "sha256": "b86b8c1fb42d6786c8299ce58192a2e55244f695cc8733cd09944e221a08ac9e"
+      },
+      {
+        "path": "evidence/halo-eos-core19-q2-first-20261009-r1/task-status-segmentation-audit.json",
+        "bytes": 20375,
+        "sha256": "8f014f8ad3d651500a9d3b6fbaff84b40c8bacdd1bdf25c22ac1dcd29246018d"
+      },
+      {
+        "path": "evidence/q2-matched-cache-plan/plan-v2.json",
+        "bytes": 9296,
+        "sha256": "21833b6df2248fc9f7328b05eb28ba23c4aed2f34e3033a31796c791da2c64e4"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/asan-build.log",
+        "bytes": 814,
+        "sha256": "37b686252887139852a221316ddec1c2c31d8310a1cd71129ec2a99ce00ac801"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/asan-host/command.log",
+        "bytes": 1595,
+        "sha256": "a083659ee1ff6768f27ee776d40e9a9349660f96a6cdbbd4aaf7282a3c61b18c"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/asan-host/plan.json",
+        "bytes": 936,
+        "sha256": "5a9c3ebdbcc364e88e3dae0d2fe0288c821c169a2c55cf1bb120c60dacf74aec"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/asan-host/result.json",
+        "bytes": 437,
+        "sha256": "b86f9ad3b783428c31b1c8ed496e15b1d672a1258852cd5fe0bbe4ff6fac87d4"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/asan-host/temperatures.jsonl",
+        "bytes": 1829,
+        "sha256": "2ef33247cbae6b37849cb89bfb43d3cb4c185c4a23d362600e35ade0e4401e63"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/asan-test.log",
+        "bytes": 1735,
+        "sha256": "8e2b2451be95f56f3860a2ea145bb6f98bf9a350a5fe18bb1fd794e78602246b"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/commands.json",
+        "bytes": 1465,
+        "sha256": "439ccd2459e5d0f1fb9687f407615418d2ecdeb961501c8509e906d5ca30177a"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/host-build.log",
+        "bytes": 814,
+        "sha256": "4ace71a97052a6a1aa63108850ff95798da6da88c3bd68e0efdec2216e608f86"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/host-test.log",
+        "bytes": 1595,
+        "sha256": "11ffce00ab95d121198202b2a32facaf4895e5dbf7208518c3524730408e7352"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/run-cpu.py",
+        "bytes": 1281,
+        "sha256": "d29255d8f5b3890f2f92758e717a9567cccc3b01a303322c04b3e98db89225f5"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/thermal/command.log",
+        "bytes": 794,
+        "sha256": "c283a0ead67357f0a4349fcc6233a7baec51324fcd7eb75bbbb64100da6d9f9b"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/thermal/plan.json",
+        "bytes": 902,
+        "sha256": "55ef101881b6e8d73585efbb80a4e7e152b1b4e0f9c8bda380bb9916db8d1199"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/thermal/result.json",
+        "bytes": 406,
+        "sha256": "7b1a7491a7edd91a4bf0f0219fabb2473d57d57306a4a7c5dcaa3b97d0090779"
+      },
+      {
+        "path": "evidence/q2-physical-cache-audit/thermal/temperatures.jsonl",
+        "bytes": 2436,
+        "sha256": "d0514b23cc605d08a0a653f07ba5c7db7fe56524a59d2690bb6d84f4426537f1"
+      },
+      {
+        "path": "tests/test_cache_policy.c",
+        "bytes": 16664,
+        "sha256": "6619ae23f6931a604d527a1f98a3fdce6095ceba63a2cbee9c107479ee29d861"
+      }
+    ]
+  }
+}

@@ -124,6 +124,7 @@ paths:
 | Output exhaustion | `LiteLLM.call` throws on `finish_reason=length`, carrying only visible `content`. Terminus appends that truncated answer and recursively requests another response. Thought-only output therefore becomes an empty assistant history item. | Capture the exact request/response sequence before attributing repeated work to the engine or the model. The agent deadline still bounds these retries. |
 | JSON commands | The original harness requests JSON in its instructions but sends neither `response_format` nor strict function tools. LIE activates constrained decoding only when requested, as does the pinned upstream path. | A malformed reply here does not demonstrate that the JSON/schema implementation is missing. A structured-output intervention would be a separate test profile. |
 | Prefix restoration | The binding copies tokens, logits, recurrent and convolution state, PLE history, K/V, compressed block keys and index state. Ngram history is rebuilt from the physical token suffix and validated. | Compare cold prefill against restoration on the failing conversation. The previous 512-token match compared two cached paths. Source inspection alone does not prove numerical parity. |
+| Physical prompt identity | DS4-style text-prefix reuse preserves the cached token IDs and tokenizes only the suffix. The same request text can therefore have different physical IDs from cold tokenization. The pinned Gufo continuation cache instead matches prefixes of the already-tokenized prompt. | Capture complete input IDs, not just text or token counts. Compare with `--kv-cache-text-prefix off` while keeping RAM retention enabled. This difference has not been demonstrated on the failing Q2 prompt. |
 | Prefill boundaries | Checkpoint frontiers may shorten a configured chunk. Model execution can use different batch boundaries after a prefix restore. | Compare accepted tokens and logits at matched frontiers; distinguish rounding differences from missing state. |
 | Template and sampling | Native rendering passes 11,028 pinned upstream cases; it uses the same tokenizer. Pinned Gufo also defaults to xhigh reasoning. The model sampling preset alone did not resolve the replay. | Do not treat the text fixture as GPU numerical evidence, or changing effort as proof that integration is complete. |
 
@@ -138,23 +139,40 @@ inventing missing reasoning history or forcing JSON on ordinary text requests.
 The harness behavior can amplify a bad continuation, but by itself does not
 explain a difference between servers using that same harness.
 
-The next cache comparison is prepared locally with the byte-identical saved
-2,320-token xhigh request (`3db4959f`, output cap512), current corrected binary,
-greedy sampling and the same native context/chunk settings:
+The [physical-input audit](validation/q2-physical-cache-audit-2026-10-09.json)
+adds an explicit CPU control to `cache-ds4-policy`. With the synthetic merge
+tokenizer, `abcdx` has IDs `[500,227,228,248]` cold or with text-prefix reuse
+disabled. Warming `abcd` and enabling text-prefix reuse instead gives
+`[225,226,227,228,248]`, with four tokens restored. The saved five-token spelling
+also survives SSD restart. The fixture passes normally and under unsuppressed
+ASan/UBSan/LeakSanitizer; it establishes policy behavior, not Q2 numerical drift.
+The first sanitizer attempt cannot run LeakSanitizer under the sandbox's ptrace;
+that exit is retained, followed by a successful host run with detection enabled.
+No runtime policy or active GPU profile changes.
 
-1. Fresh server with `--kv-cache-ram-mb 0` and SSD off.
-2. Fresh server with RAM4096, no warm-up: a cold request with retention enabled.
-3. Repeat the exact request in that server, requiring a full 2,320-token restore.
-4. Fresh RAM4096 server warmed only by the saved first request, requiring the
-   established 917-token prefix restore.
+The next cache comparison retains the byte-identical saved xhigh request
+(`3db4959f`, output cap512), greedy sampling and native context/chunk settings.
+Its historical restored count is 2,320; that count is not assumed for cold input:
 
-Record actual prefill boundaries as well as raw reasoning/answer bytes, usage,
-finish reason and core counters. Disabling retention also removes checkpoint
-boundaries in `checkpoint_targets`; comparing only arms1 and4 would mix two
-possible causes. Arms2 and3 isolate a full restore. Text equality does not prove
-full-logit parity or long-generation quality. Numerical observation and a longer
-matched control follow if needed. The plan in
-`evidence/q2-matched-cache-plan/plan.json` is not admitted and starts no workload;
+1. Fresh server with `--kv-cache-ram-mb 0`, SSD off and text-prefix reuse off.
+2. Fresh RAM4096 server, text-prefix reuse off, no warm-up.
+3. Repeat in that server, requiring a complete restore of the exact physical
+   prompt from step2.
+4. Fresh RAM4096 server warmed only by the saved first request, with text-prefix
+   reuse on to reproduce the historical policy.
+5. Repeat step4 on another fresh server with `--kv-cache-text-prefix off`.
+   Record whether token-prefix reuse still succeeds or becomes a miss.
+
+Capture full physical input vectors through `lie_job_prompt_tokens`, accepted
+output IDs and completed prefill frontiers, as well as raw response bytes and
+canonical usage. A physical witness collector for these replay arms still needs
+qualification; HTTP usage alone cannot supply that witness. Disabling retention
+also removes checkpoint boundaries, so even equal IDs need the prefill schedule
+recorded. The LIE adapter and pinned Gufo runner both call `Session::Sync` on a
+growing prefix; this audit finds no omitted prefill update at that boundary.
+Neither source inspection nor short text parity qualifies numerical restoration.
+The local `evidence/q2-matched-cache-plan/plan-v2.json` supersedes the preserved
+v1 plan and adds the fifth control. It is not admitted and starts no workload;
 the active first-task window must close before a separately coordinated test.
 
 Current Q2 format qualification uses the same provider at 2K/4K/6K/8K and C2;

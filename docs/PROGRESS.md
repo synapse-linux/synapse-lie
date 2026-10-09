@@ -30,8 +30,17 @@ records the confirmed client history/truncation behavior and the still-unqualifi
 cold-versus-restored path. Neither is evidence that Q2 quantization causes failure.
 The [offline cache audit](development/validation/q2-cache-control-audit-2026-10-09.json)
 confirms medium/low are cold misses with different rendered prompts, not matched
-xhigh controls. Four matched cache arms are prepared locally, without staging
-or admitting another GPU window.
+xhigh controls. A subsequent [physical-input audit](development/validation/q2-physical-cache-audit-2026-10-09.json)
+confirms with CPU fixtures that byte-prefix reuse can change token IDs despite
+identical request text. Normal and unsuppressed sanitizer checks pass. The local
+comparison plan now has five arms, including text-prefix reuse off with RAM
+still enabled; full physical witnesses remain a prerequisite. No runtime policy,
+active GPU profile or admission changes.
+
+At 11:07:24 UTC the corrected first-task run still has only one saved agent
+step and no verifier result. The client has logged output exhaustion and a
+reply without valid JSON; core output-validation errors remain zero. This live
+snapshot does not establish task recovery or a final task failure.
 
 ## Thought-only EOS correction and Q2 diagnosis — October 9, 2026
 
