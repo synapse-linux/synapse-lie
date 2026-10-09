@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Read-only `.157` inspection observes root's Q2 corpus window
+`halo-q2-corpus8k-baseline-20261009-r1` released and independently strongly
+closed at14:18:55 UTC. The certificate SHA256 is
+`e8def69738ec137dd11c211658ec40bc2b0aa363db986b79545dba6a28a7c632`;
+runner/review exit0, KFD empty, owned groups retired, eight model stats
+unchanged and five original leases verified free/released. It grants no
+future window. GLM's fresh handover request to root was queued as
+`01a1210b-0593-7840-be3d-db531f9cb1bd` (exit0), without an ACK or admission.
+The frozen r3 gate remains unstaged; GLM has no GPU job, FD, lease, waiter or
+reservation. A later run still requires peer NON USE and a fresh five-lease
+admission. [Exact observation](../config/glm53-q2-corpus-closure-observation-20261009-r1.json).
+
 Root proposed `halo-q2-corpus8k-baseline-20261009-r1`, manifest SHA256
 `9d7765b025ac2a5b6a72504655c6402594fd79db41950a7f7064f7e5e78db093`,
 after the prior diagnostic strong closure. GLM publicly declared exact

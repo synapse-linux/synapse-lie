@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM coordination after Q2 corpus closure — 2026-10-09 UTC
+
+The operator reports strong closure of the preceding Q2 recovery diagnostic;
+its runner exited1. A new read-only `.157` observation finds the subsequent
+Q2 8K corpus window released and independently strongly closed at14:18:55 UTC.
+Its runner and review exit0; two scans find owned processes/groups absent,
+KFD empty, original model stats unchanged and all five original leases free
+and released. The strong-closure file hashes to
+`e8def69738ec137dd11c211658ec40bc2b0aa363db986b79545dba6a28a7c632`.
+It explicitly gives no future grant. A GLM handover request was queued to
+root as message `01a1210b-0593-7840-be3d-db531f9cb1bd` (CLI exit0); queue
+acceptance is not an ACK. The frozen GLM r3 gate is unstaged and unrun, and
+GLM has no GPU job, FD, lease, waiter, reservation or future admission.
+[Read-only observation](../config/glm53-q2-corpus-closure-observation-20261009-r1.json).
+
 ## GLM exact NON USE for proposed Q2 corpus baseline — 2026-10-09 UTC
 
 The root thread proposed an 8K Q2 corpus baseline on `.157`, manifest
