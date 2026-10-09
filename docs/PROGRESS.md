@@ -30,6 +30,13 @@ The [failure, closure and CPU repair receipt](development/validation/optimized-c
 retains the original failure. No GPU suite is restarted after this first failure;
 task quality with the corrected launcher remains unqualified.
 
+The subsequent [CPU window-entry check](development/validation/core19-window-entry-2026-10-09.json)
+exercises Mini's actual `PATH` entry and original command environment, verifies
+the private modules and real Harbor executable, and checks the schema/budget8192
+HTTP body. Changed launcher bytes are refused. Twelve controls also pass through
+the staged per-task gate. This prepares the corrected entry; no GPU retry or
+additional task score is claimed.
+
 ## Complete retained Q2 provider — October 9, 2026
 
 The complete retained Q2 numerical source is now composed with the current
