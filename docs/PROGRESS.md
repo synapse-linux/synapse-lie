@@ -13,6 +13,8 @@ integration test or new throughput result has occurred. The prior 268.623
 tok/s index result remains historical until the same-window control runs.
 Read-only `.157` preflight finds empty KFD, but fresh peer NON-USE could not be
 delivered through the local Codex MCP endpoint; no GPU admission was made.
+The existing `.157` runner now accepts the five exact frozen command names;
+an offline syntax/name/hash check passes without opening the GPU or model.
 [Preflight receipt](../evidence/glm53-import-final-preflight-local-r1/receipt.json).
 
 ## GLM routed Q2 F16-output source import — 2026-10-09 UTC

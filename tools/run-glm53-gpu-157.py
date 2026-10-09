@@ -38,6 +38,12 @@ def identity(pid):
 
 
 MODEL_FIELDS = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns", "st_atime_ns")
+STAGE_NAMES = ("numeric", "control", "candidate", "numeric-control",
+               "numeric-candidate", "quality-control", "quality-candidate",
+               "saved-index-control", "lossless-imports", "all-imports",
+               "quality-lossless-imports", "quality-all-imports",
+               "core-saved-index-control", "core-lossless-imports",
+               "core-all-imports")
 
 
 def model_stat(path):
@@ -75,10 +81,8 @@ def run_child(plan, stage, out, item):
     executable = stage / item["executable"]
     args = [str(executable), *item["args"]]
     name = item["name"]
-    allowed = ("numeric", "control", "candidate", "numeric-control", "numeric-candidate",
-               "quality-control", "quality-candidate")
-    assert name in allowed
-    assert item["executable"] in allowed
+    assert name in STAGE_NAMES
+    assert item["executable"] in STAGE_NAMES
     before = probe(plan)
     assert not before["kfd_clients"], "GPU became occupied"
     reason = None
@@ -162,9 +166,7 @@ def main():
         assert not json.loads((out / "preflight.json").read_text())["kfd_clients"]
         assert model_stat(Path(plan["model_path"])) == plan["model_stat"]
         for name, expected in plan["files"].items():
-            assert name in ("numeric", "control", "candidate", "numeric-control",
-                            "numeric-candidate", "quality-control", "quality-candidate",
-                            "physical-ids.json", "runner.py")
+            assert name in STAGE_NAMES + ("physical-ids.json", "runner.py")
             assert digest(stage / name) == expected, f"Staged file changed: {name}"
         registry = Path(plan["epoch"]) / "runs.jsonl"
         for entry in plan["leases"]:
