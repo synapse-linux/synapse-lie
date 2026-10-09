@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM same-binary bound-WMMA repeat finds a fast 16K prefill — 2026-10-09 UTC
+
+The saved input-scaled index-WMMA binary was rerun once on .155 with unchanged
+physical 16K IDs, eight2048 chunks, TG128 and scalar reference. The first
+chunk logits HIP API call falls from14.912s in its earlier run to1.896ms;
+complete prefill rises177.532→259.881t/s. The saved scalar parent is242.789t/s,
+so this one repeat is+7.04%, while index stages are2.698 versus5.151s.
+All128 generated IDs equal the parent. DECODE code is unchanged and its lower
+7.238t/s is affected by isolated latent-attention/routing outliers. Two
+candidate runs are highly variable; independent numerical/state quality and
+canonical .157 performance are not qualified. Candidate remains default OFF,
+active scalar executable restored byte-exactly. Child/runner/analyzer0 and
+independent strong closure verify KFD empty, free .155 lease, retired owned
+processes and original model stat identity. No .157 use.
+[Repeat and both retained runs](GLM53-INDEX-WMMA-BOUND.md#same-binary-original-model-repeat).
+
 ## GLM pinned logits staging rejected after original16K test — 2026-10-09 UTC
 
 An aligned HIP trace identifies the earlier 14.912-second apparent GPU gap as

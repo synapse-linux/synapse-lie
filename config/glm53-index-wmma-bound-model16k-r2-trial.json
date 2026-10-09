@@ -1,0 +1,73 @@
+{
+  "schema": "synapse-lie.glm53-index-wmma-bound-repeat.v1",
+  "decision": "promising index-kernel improvement; full-model gain not stable; feature remains default OFF",
+  "host": "192.168.5.155",
+  "performance_qualification": false,
+  "same_original_model_and_physical_ids": true,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "same_saved_candidate_binary_sha256": "c9a4b6d70416401e335086029f3e97dc8bc8bc5787fb2c908f2be47ca289f12e",
+  "active_executable_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
+  "saved_scalar_executable_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
+  "source_changed_for_repeat": false,
+  "compiled_candidate_r1": {
+    "prefill_tps": 177.53169331909854,
+    "decode_tps": 4.6601640160307864,
+    "prefill_api_copy_seconds": 14.915426843,
+    "prefill_gpu_gap_seconds": 15.062783779
+  },
+  "compiled_candidate_r2": {
+    "prefill_tps": 259.8809842772618,
+    "decode_tps": 7.237970764536301,
+    "prefill_seconds": 63.044243293,
+    "prefill_gpu_gap_seconds": 0.140481082,
+    "first_chunk_logits_hip_api_ms": 1.895964,
+    "first_chunk_logits_device_copy_ms": 0.013105,
+    "generated_ids_equal_scalar": 128
+  },
+  "saved_scalar_parent": {
+    "prefill_tps": 242.78861396043797,
+    "decode_tps": 8.488716899891811,
+    "prefill_seconds": 67.482571496,
+    "prefill_gpu_gap_seconds": 0.151556423
+  },
+  "r2_vs_parent_prefill_rate_change_pct": 7.040021374152672,
+  "r2_vs_parent_prefill_seconds_saved": 4.438328203,
+  "r2_vs_parent_decode_rate_change_pct": -14.734218965076462,
+  "index_stage_seconds": {
+    "scalar_score_and_select": 5.151381272,
+    "bound_score_pack_refine_select": 2.69800047
+  },
+  "direct_run": {
+    "child_exit_code": 0,
+    "runner_exit_code": 0,
+    "analyzer_exit_code": 0,
+    "strong_closure": {
+      "at": "2026-10-09T06:44:41.631510+00:00",
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "release_sha256": "f9baf6416e2975cd746382ed161c2e8c3b1643ffcb2a773924d0e894ddb30b92",
+      "supervisor_retired": true,
+      "child_retired": true,
+      "group_retired": true,
+      "kfd_clients": [],
+      "original_lease_free": true,
+      "artifacts_verified": true,
+      "actual_gpu_exit_code": 0
+    },
+    "cpu_peak_celsius": 94.875
+  },
+  "numerical_limits": [
+    "Original model 128 greedy IDs match, but independent logits/state/task quality are not established.",
+    "Input-scaled F32 error envelope lacks an independent proof for gfx1151 WMMA accumulation."
+  ],
+  "measurement_limits": [
+    "One slow and one fast instrumented candidate run; no stable complete-model speedup.",
+    "Decode code and selection are unchanged; isolated multi-second kernel outliers remain.",
+    "No .157 canonical performance run."
+  ],
+  "peer_notices": {
+    "start_attempted": 4,
+    "final_attempted": 4,
+    "delivered": false,
+    "error": "MCP HTTP transport send failure"
+  }
+}

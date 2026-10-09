@@ -87,3 +87,51 @@ The tested candidate executable remains under `run/glm53-index-wmma-bound-r1/can
   [model result](../evidence/glm53-index-wmma-bound-model16k-155-r1/bench.jsonl)
 - [Model source archive](../evidence/glm53-index-wmma-bound-model-source-r1/source.tar.gz),
   [GPU closure](../evidence/glm53-index-wmma-bound-model16k-155-r1/strong-closure.json)
+
+## Same-binary original-model repeat
+
+The later HIP API alignment found that the first run's 14.912-second interval
+was inside the first chunk's logits transfer call, while the device copy took
+0.053 ms. To determine whether that single run obscured a whole-prefill gain,
+the **same saved candidate binary**, unchanged physical 16K IDs and identical
+8×2048/TG128/cache-off contract were run once more on .155. The scalar parent
+was neither rebuilt nor replayed. The repeat's first-chunk logits call takes
+1.896 ms, with a 0.140-second total prefill GPU gap.
+
+| Original GGUF 16K/TG128 | Saved scalar parent | Bound WMMA r1 | Same binary r2 |
+|---|---:|---:|---:|
+| Complete prefill, seconds | 67.483 | 92.288 | **63.044** |
+| Prefill, tokens/s | 242.789 | 177.532 | **259.881** |
+| GPU busy union, seconds | 67.314 | 77.222 | 62.902 |
+| GPU span minus busy, seconds | 0.152 | 15.063 | 0.140 |
+| Index scoring, packing, refinement and selection, seconds | 5.151 | 5.268 | **2.698** |
+| Decode, tokens/s | 8.489 | 4.660 | 7.238 |
+| Greedy output IDs equal parent | 128/128 | 128/128 | 128/128 |
+
+The r2 prefill is 7.04% faster than the immediate scalar parent and its index
+stages save 2.453 seconds. The two candidate prefill runs are far apart, and
+the scalar controls also contain unrelated kernel outliers. This is a
+promising **kernel** result and a fast whole-prefill observation, not a stable
+whole-model gain or canonical .157 qualification. DECODE dispatch is
+unchanged; its r2 trace includes 1.744-second latent-attention and
+1.499-second routing outliers, so the lower decode rate is not attributed to
+the prefill-only index edit. Matching 128 greedy IDs and the existing 2,048
+synthetic top-512 orders do not prove independent logits, state or task
+quality. The gfx1151 WMMA error envelope remains unproved. The feature stays
+default OFF, and the active benchmark executable is restored to the saved
+scalar SHA256 `a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1`.
+
+The repeat exits child/runner/analyzer0. Independent strong closure verifies
+unchanged original GGUF six-stat identity, retired processes/groups, KFD
+empty, artifacts hashed and the original lease free. Four start and four
+final peer notices were attempted; MCP transport failed, so delivery is not
+claimed. No .157, foreign service/process, dependency, tuning, conversion or
+cleanup action occurred. The next gate is an independent numerical and
+continuation check of this exact binary, followed by matched repeated rates
+when a performance window is available; the slow r1 is retained in full.
+
+- [Frozen repeat plan](../config/glm53-index-wmma-bound-model16k-155-r2-plan.json),
+  [machine-readable decision](../config/glm53-index-wmma-bound-model16k-r2-trial.json)
+- [Verified repeat attribution](../config/glm53-index-wmma-bound-model16k-r2-attribution.json),
+  [original-model output](../evidence/glm53-index-wmma-bound-model16k-155-r2/bench.jsonl),
+  [strong closure](../evidence/glm53-index-wmma-bound-model16k-155-r2/strong-closure.json)

@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+A repeat of the exact saved GLM index-WMMA candidate binary reaches 259.881
+prefill tokens/s at original 16K/TG128, versus 242.789 for the scalar parent,
+with 128/128 greedy IDs equal. Its first run was 177.532 tokens/s with a
+14.912-second host HIP transfer interval. The measured index stages improve,
+but the whole-model gain is not stable across the two runs; the candidate
+remains default OFF pending independent numerical and continuation checks.
+[Same-binary repeat and limits](docs/GLM53-INDEX-WMMA-BOUND.md#same-binary-original-model-repeat).
+
 The GLM 16K trace places a 14.912-second interval inside a first-chunk logits
 HIP transfer call, while its device copy takes only 0.053 ms. A pinned-host
 staging trial does not resolve the issue: 234.538 versus 242.789 prefill

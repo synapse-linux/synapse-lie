@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 saved index-WMMA bound repeat closed — 2026-10-09 UTC. One new-only
+original antirez GLM 16K/TG128 run reused the exact saved candidate binary
+and physical IDs after fresh registry/KFD/original52/110474256 lease checks;
+no reference rebuild or replay. Child/runner/analyzer exit0 and independent
+strong closure at06:44:41 UTC verifies unchanged model six-stat identity,
+owned processes/groups retired, artifact hashes, KFD empty and original lease
+free. CPU remains within the98°C limit. Four start and four final peer
+notices were attempted, but MCP transport failed; delivery is not claimed.
+The feature stays default OFF, active scalar binary restored and no .157,
+foreign process/service, dependency, tuning, conversion or cleanup action
+occurred. [Measured repeat](GLM53-INDEX-WMMA-BOUND.md#same-binary-original-model-repeat).
+
 GLM .155 pinned-logits diagnostics closed — 2026-10-09 UTC. The first
 sandboxed child exits1 before GPU open because no ROCm device is exposed;
 release and independent strong closure verify all owned processes/groups
