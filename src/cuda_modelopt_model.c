@@ -25,9 +25,11 @@ struct lie_cuda_modelopt_model {
     lie_cuda_completion *completion;
     lie_cuda_completion_ticket init_ticket;
     lie_cuda_modelopt_decode *decode;
+    lie_cuda_modelopt_prefill *prefill;
     lie_cuda_modelopt_model_phase phase;
     uint32_t binding_count,tables_pinned,resource_setup_held;
-    uint32_t table_reads_ready,resources_ready,decode_ready,decode_borrowed,failed;
+    uint32_t table_reads_ready,resources_ready,decode_ready,prefill_ready;
+    uint32_t decode_borrowed,prefill_borrowed,failed;
 };
 static lie_status fail(lie_error *e,lie_status status,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
@@ -178,7 +180,11 @@ lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *r,
         s=lie_cuda_modelopt_decode_create(r->resources,r->memory,
             r->completion,r->tables,&r->options.decode,&r->decode,e);
         if(s!=LIE_OK)return poison(r,s);
-        r->decode_ready=1;r->phase=LIE_MODELOPT_MODEL_READY;
+        r->decode_ready=1;
+        s=lie_cuda_modelopt_prefill_create(r->resources,r->memory,
+            r->completion,r->tables,&r->options.prefill,&r->prefill,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->prefill_ready=1;r->phase=LIE_MODELOPT_MODEL_READY;
         *ready=1;return LIE_OK;
     }
     if(r->phase==LIE_MODELOPT_MODEL_READY) {*ready=1;return LIE_OK;}
@@ -199,6 +205,21 @@ lie_status lie_cuda_modelopt_model_decode_release(lie_cuda_modelopt_model *r,
         return fail(e,LIE_INVALID,"ModelOpt model has no borrowed decoder");
     r->decode_borrowed=0;return LIE_OK;
 }
+lie_status lie_cuda_modelopt_model_prefill(lie_cuda_modelopt_model *r,
+    lie_cuda_modelopt_prefill **out,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(!out || *out || r->prefill_borrowed ||
+       r->phase!=LIE_MODELOPT_MODEL_READY || !r->prefill)
+        return fail(e,LIE_INVALID,"ModelOpt model prefill is not ready");
+    *out=r->prefill;r->prefill_borrowed=1;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_model_prefill_release(lie_cuda_modelopt_model *r,
+    lie_error *e) {
+    lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
+    if(!r->prefill_borrowed)
+        return fail(e,LIE_INVALID,"ModelOpt model has no borrowed prefill");
+    r->prefill_borrowed=0;return LIE_OK;
+}
 lie_status lie_cuda_modelopt_model_snapshot(lie_cuda_modelopt_model *r,
     lie_cuda_modelopt_model_state *out,lie_error *e) {
     lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
@@ -206,15 +227,16 @@ lie_status lie_cuda_modelopt_model_snapshot(lie_cuda_modelopt_model *r,
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->catalogue);
     *out=(lie_cuda_modelopt_model_state){r->phase,cfg?cfg->ple_count:0,
         r->table_reads_ready,r->resources_ready,r->decode_ready,
-        r->decode_borrowed,r->failed};
+        r->prefill_ready,r->decode_borrowed,r->prefill_borrowed,r->failed};
     return LIE_OK;
 }
 lie_status lie_cuda_modelopt_model_close(lie_cuda_modelopt_model **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt model close destination");
     lie_cuda_modelopt_model *r=*out;if(!r)return LIE_OK;
     lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
-    if(r->decode_borrowed)
-        return fail(e,LIE_INVALID,"ModelOpt model retains a borrowed decoder");
+    if(r->decode_borrowed || r->prefill_borrowed)
+        return fail(e,LIE_INVALID,"ModelOpt model retains a borrowed prompt or decoder");
+    s=lie_cuda_modelopt_prefill_close(&r->prefill,e);if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_decode_close(&r->decode,e);if(s!=LIE_OK)return s;
     if(r->init_ticket.owner && r->completion) {
         lie_cuda_completion_state state;

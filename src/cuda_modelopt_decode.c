@@ -119,6 +119,9 @@ lie_status lie_cuda_modelopt_decode_create(lie_cuda_modelopt_resources *resource
     if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_flow_create(tables,completion,&r->flow,e);
     if(s!=LIE_OK)return s;
+    s=lie_cuda_modelopt_resources_retire(resources,r->resource_ticket,e);
+    if(s!=LIE_OK)return s;
+    r->resource_held=0;
     r->failed=0;r->phase=LIE_MODELOPT_DECODE_IDLE;return LIE_OK;
 }
 lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
@@ -136,6 +139,10 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
     for(uint32_t i=0;i<w->rows;++i)
         if(w->tokens[i]<0 || (uint32_t)w->tokens[i]>=cfg->vocab)
             return fail(e,LIE_INVALID,"ModelOpt decode token is outside vocabulary");
+    s=lie_cuda_modelopt_resources_borrow(r->resources,&r->view,
+        &r->resource_ticket,e);
+    if(s!=LIE_OK)return s;
+    r->resource_held=1;
     memcpy(r->tokens,w->tokens,(size_t)w->rows*sizeof(*r->tokens));
     r->rows=w->rows;r->remaining=w->remaining;r->stop_eos=w->stop_eos;
     r->start_position=*r->view.position;
@@ -150,6 +157,11 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
         (size_t)r->ids_capacity,accepted,e);
     if(s!=LIE_OK)return poison(r,s);
     if(*accepted)r->phase=LIE_MODELOPT_DECODE_FORWARD;
+    else {
+        s=lie_cuda_modelopt_resources_retire(r->resources,r->resource_ticket,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->resource_held=0;
+    }
     return LIE_OK;
 }
 lie_status lie_cuda_modelopt_decode_advance(lie_cuda_modelopt_decode *r,
@@ -229,6 +241,11 @@ lie_status lie_cuda_modelopt_decode_release(lie_cuda_modelopt_decode *r,lie_erro
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_MODELOPT_DECODE_DONE)
         return fail(e,LIE_INVALID,"ModelOpt decode has no completed result");
+    if(r->resource_held) {
+        s=lie_cuda_modelopt_resources_retire(r->resources,r->resource_ticket,e);
+        if(s!=LIE_OK)return s;
+        r->resource_held=0;
+    }
     r->borrowed=0;r->phase=LIE_MODELOPT_DECODE_IDLE;return LIE_OK;
 }
 lie_status lie_cuda_modelopt_decode_snapshot(lie_cuda_modelopt_decode *r,

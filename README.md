@@ -1,10 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+## ModelOpt serial prompt source
+
+The C17 ModelOpt model owner now exposes a separate serial prefill consumer.
+It resets the retained State on the shared CUDA queue, commits prompt chunks,
+issues the next chunk's n-gram read-ahead and samples the final row's first
+token. Prefill and decode borrow the same State only while their own window is
+active. Kept interior cuts/resume, MTP, vision, grammar/probability capture,
+CUDA execution validation and performance parity remain open; source syntax
+alone is not model-serving evidence.
+
 ModelOpt text startup now has a C17 owner from cold weight and mapped-table
-loading through serial CUDA resource initialization to a sampled decode
-consumer. The platform supplies the catalogue, CUDA memory and direct I/O;
-prompt/request control and original-weight qualification remain open.
+loading through serial CUDA resource initialization to prompt and sampled
+decode consumers. The platform supplies the catalogue, CUDA memory and direct
+I/O; complete request control and original-weight qualification remain open.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-cold-to-decode-ownership--2026-10-09).
 
 

@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt fresh prompt control — 2026-10-09
+
+The C17 `lie_cuda_modelopt_prefill` owner follows the fresh-text
+`decode.py::prefill_begin/chunk/prefill` path: reset State in place, advance
+through chunks of the admitted prompt width, request next-chunk mapped n-gram
+rows using the history that the current chunk will leave, commit all current
+rows, run the head only on the final chunk, and sample the first token at
+position `len(prompt)`. It borrows the same exclusive resource ticket that
+the decode owner now borrows per active window. The model owner creates both
+consumers after CUDA initialization; Model ABI 2 exposes both.
+
+This is not full prompt algorithm parity. The original interior `Cut` runs
+two GDN chains inside a chunk and snapshots a kept point; stops, resume,
+MTP tail absorption, vision rows, grammar masks and probability capture are
+also absent. Source-only C17 syntax passed, with no CUDA compilation or
+original-weight comparison. These blocks must be converted before the next
+performance comparison.
+
 ## ModelOpt cold-to-decode ownership — 2026-10-09
 
 `lie_cuda_modelopt_model` now owns the text TP1 startup sequence around the

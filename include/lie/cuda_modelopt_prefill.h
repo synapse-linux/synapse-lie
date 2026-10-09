@@ -1,0 +1,47 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_MODELOPT_PREFILL_H
+#define LIE_CUDA_MODELOPT_PREFILL_H
+#include "lie/cuda_modelopt_resources.h"
+#include "lie/cuda_modelopt_flow.h"
+#include "lie/cuda_sampling_streams.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+#define LIE_CUDA_MODELOPT_PREFILL_ABI 1u
+typedef struct lie_cuda_modelopt_prefill lie_cuda_modelopt_prefill;
+typedef enum {
+    LIE_MODELOPT_PREFILL_IDLE,LIE_MODELOPT_PREFILL_WINDOW,
+    LIE_MODELOPT_PREFILL_SAMPLE,LIE_MODELOPT_PREFILL_DONE,
+    LIE_MODELOPT_PREFILL_FAILED
+} lie_cuda_modelopt_prefill_phase;
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    lie_draft_sampling sampling;
+    uint64_t device_budget_bytes,pinned_budget_bytes,metadata_budget_bytes;
+} lie_cuda_modelopt_prefill_options;
+typedef struct {
+    lie_cuda_modelopt_prefill_phase phase;
+    uint32_t total,committed,first,failed;
+} lie_cuda_modelopt_prefill_state;
+/* Serial text prompt from a fresh State, chunked at the admitted prompt-row
+ * width. The caller retains prompt tokens through DONE. Full-chunk commit,
+ * next-chunk n-gram read-ahead and final-row sample follow the original
+ * TensorFold order on the same CUDA queue. Kept interior cuts, resume,
+ * MTP, image rows, grammar and probability capture are separate contracts. */
+lie_status lie_cuda_modelopt_prefill_create(lie_cuda_modelopt_resources *,
+    lie_cuda_memory *,lie_cuda_completion *,lie_qwen_ple_pipeline *,
+    const lie_cuda_modelopt_prefill_options *,lie_cuda_modelopt_prefill **,lie_error *);
+lie_status lie_cuda_modelopt_prefill_begin(lie_cuda_modelopt_prefill *,
+    const int32_t *tokens,uint32_t count,lie_error *);
+lie_status lie_cuda_modelopt_prefill_advance(lie_cuda_modelopt_prefill *,
+    uint32_t *ready,lie_error *);
+lie_status lie_cuda_modelopt_prefill_first(lie_cuda_modelopt_prefill *,
+    int32_t *token,lie_error *);
+lie_status lie_cuda_modelopt_prefill_release(lie_cuda_modelopt_prefill *,lie_error *);
+lie_status lie_cuda_modelopt_prefill_snapshot(lie_cuda_modelopt_prefill *,
+    lie_cuda_modelopt_prefill_state *,lie_error *);
+lie_status lie_cuda_modelopt_prefill_close(lie_cuda_modelopt_prefill **,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

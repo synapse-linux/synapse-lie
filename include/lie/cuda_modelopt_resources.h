@@ -69,6 +69,14 @@ lie_status lie_cuda_modelopt_resources_create(const lie_qwen_modelopt_text_weigh
  * the serial binder and commit require, without casting away const. */
 lie_status lie_cuda_modelopt_resources_borrow(lie_cuda_modelopt_resources *,
     lie_cuda_modelopt_resource_view *,lie_cuda_modelopt_resource_ticket *,lie_error *);
+/* TensorFold State.reset for a new text prompt: enqueue zeroes for recurrent,
+ * convolution, PLE tail and scalar DEVICE fields on the owned queue; reset
+ * HOST bank, n-gram history and position. Attention caches are deliberately
+ * retained, as reset makes their old rows unreachable. The caller holds the
+ * sole resource ticket, has retired prior consumers, and orders the next
+ * forward on this queue. A partial enqueue poisons the resource owner. */
+lie_status lie_cuda_modelopt_resources_reset(lie_cuda_modelopt_resources *,
+    lie_cuda_modelopt_resource_ticket,lie_error *);
 /* Bind one complete step to this owner's real State/Buffers/scratch/faults.
  * `bind`, `step`, tokens and layer descriptors remain caller-owned
  * through flow completion. This prepares descriptors only; it submits no GPU

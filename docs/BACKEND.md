@@ -8,10 +8,11 @@ remaining execution differences and the required algorithm, numerical and
 performance validation order. Shared C17 reactive ownership remains required.
 
 The ModelOpt text startup now has a C17 owner connecting cold weights,
-verified mapped tables, same-queue serial resources, completion and decode.
-It waits for table-page and CUDA-initialization frontiers before exposing the
-decoder. Prompt/request control, MTP/vision, warm/graphs and measured parity
-remain open gates.
+verified mapped tables, same-queue serial resources, completion, fresh text
+prefill and decode. It waits for table-page and CUDA-initialization frontiers
+before exposing either consumer. The prompt path has chunk/read-ahead/final
+sample control, but interior cuts, kept/resumed prefixes and full request
+control still remain open alongside MTP/vision, warm/graphs and measured parity.
 
 The ModelOpt serial resource owner now allocates independent State, both
 Buffer modes, numerical scratch and retained fault collection on the shared

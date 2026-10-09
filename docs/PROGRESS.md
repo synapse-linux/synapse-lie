@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt fresh serial prefill — 2026-10-09
+
+The C17 model owner now creates a serial prompt consumer alongside decode.
+It resets the independent State in place using ordered CUDA memset submissions,
+while retaining old attention cache allocations exactly as TensorFold's
+`State.reset` does. It accepts caller-retained prompt IDs, commits full chunks
+through the same reactive table/compute/completion flow, requests mapped
+n-gram read-ahead for the next chunk and samples the last chunk's final row at
+the absolute prompt length. The decode consumer now borrows the resource ticket
+per active window so prompt and decode can alternate. Model ABI is 2.
+
+This covers only a fresh text prompt. Interior `Cut` snapshots, resume,
+stops/keep, MTP tail absorption, vision rows, grammar and probability capture
+are still missing. Strict local C17 syntax and diff checks passed; no CUDA
+link, original-weight inference, numerical parity or benchmark was run.
+
 ## ModelOpt cold-to-decode model owner — 2026-10-09
 
 The C17 `lie_cuda_modelopt_model` now connects ModelOpt table bindings,

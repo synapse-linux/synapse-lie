@@ -201,6 +201,40 @@ lie_status lie_cuda_modelopt_resources_retire(lie_cuda_modelopt_resources *r,
         return fail(e,LIE_INVALID,"ModelOpt resource ticket is stale or not borrowed");
     r->active=0;return LIE_OK;
 }
+static lie_status zero_state(lie_cuda_modelopt_resources *r,lie_cuda_span span,
+    lie_error *e) {
+    if(!span.bytes)return LIE_OK;
+    if(!span.data || span.bytes>SIZE_MAX)
+        return fail(e,LIE_INVALID,"ModelOpt reset State tensor is incomplete");
+    cudaError_t code=cudaMemsetAsync(span.data,0,(size_t)span.bytes,
+        (cudaStream_t)r->stream);
+    if(code!=cudaSuccess)
+        return fail(e,LIE_BACKEND_FAILED,"ModelOpt State reset CUDA enqueue failed");
+    return LIE_OK;
+}
+lie_status lie_cuda_modelopt_resources_reset(lie_cuda_modelopt_resources *r,
+    lie_cuda_modelopt_resource_ticket ticket,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(!r->active || ticket.owner!=r || !ticket.generation ||
+       ticket.generation!=r->generation || !r->state_view.states ||
+       !r->state_view.layout)
+        return fail(e,LIE_INVALID,"ModelOpt reset requires the active State ticket");
+    const lie_cuda_qwen_slot_view *v=r->state_view.states;
+    const lie_cuda_qwen_slot_layout *layout=&r->state_view.layout->state;
+    const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->catalogue);
+    if(!cfg || !v->cur || (layout->history_rows && !v->history))
+        return fail(e,LIE_INVALID,"ModelOpt reset State metadata is incomplete");
+    lie_cuda_span spans[]={v->conv,v->rec,v->ple_tail,v->pos,
+        v->rope_delta,v->mtp_pos};
+    for(size_t i=0;i<sizeof(spans)/sizeof(*spans);++i) {
+        s=zero_state(r,spans[i],e);
+        if(s!=LIE_OK) {r->failed=1;return s;}
+    }
+    for(uint32_t i=0;i<layout->linear_layers;++i)v->cur[i]=0;
+    for(uint32_t i=0;i<layout->history_rows;++i)v->history[i]=cfg->ple_eos;
+    r->position=0;
+    return LIE_OK;
+}
 lie_status lie_cuda_modelopt_resources_step(lie_cuda_modelopt_resources *r,
     lie_cuda_modelopt_resource_ticket ticket,const lie_cuda_modelopt_window *w,
     lie_cuda_modelopt_serial_bind *bind,lie_cuda_modelopt_step_args *step,

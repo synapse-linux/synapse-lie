@@ -35,9 +35,11 @@ typedef struct {
     uint64_t rounds;
 } lie_cuda_modelopt_decode_state;
 /* One serial text State, one ordered CUDA queue and the original single-stream
- * sample_rows profile. The caller keeps cold weights, mapped tables, memory,
- * completion and resource owner alive. This is a core inference consumer,
- * independent of HTTP and benchmark clients; no worker or extra stream. */
+ * sample_rows profile. The resource ticket is held only for an active window,
+ * so prompt and decode can alternate on the same State. The caller keeps cold
+ * weights, mapped tables, memory, completion and resource owner alive. This
+ * core inference consumer is independent of HTTP and benchmark clients; it
+ * introduces no worker or extra stream. */
 lie_status lie_cuda_modelopt_decode_create(lie_cuda_modelopt_resources *,
     lie_cuda_memory *,lie_cuda_completion *,lie_qwen_ple_pipeline *,
     const lie_cuda_modelopt_decode_options *,lie_cuda_modelopt_decode **,lie_error *);
