@@ -27,9 +27,16 @@
       "source": "direct delegated thread message",
       "through_strong_closure_five_fd_release_four_final_notices": true,
       "future_grant": false
+    },
+    "qwen3.6-quantization-process": {
+      "owner": "isolated Synapse LIE Qwen3.6 quantization process",
+      "source": "user-relayed exact owner declaration; source thread ID not supplied",
+      "thread_id": null,
+      "through_strong_closure_five_fd_release_four_final_notices": true,
+      "future_grant": false
     }
   },
-  "exact_nonuse_reply_count": 2,
+  "exact_nonuse_reply_count": 3,
   "all_four_exact_nonuse_replies_observed": false,
   "gpu_admitted": false,
   "remote_stage_started": false,

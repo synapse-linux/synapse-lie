@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM r3 peer declarations: 3/4 — 2026-10-09 UTC
+
+The isolated Qwen3.6 quantization process has supplied exact NON USE for the
+unchanged r3 plan and full closure scope. Its message has no thread ID, so it
+is recorded by owner role. Together with Q2 and DGX Spark, three distinct
+owners have declared; the fourth has not. No remote stage, GPU job, lease or
+future grant follows. [Current peer record](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
+
 ## GLM r3 declarations in progress — 2026-10-09 UTC
 
 The Q2 owner and DGX Spark owner have supplied exact NON USE declarations
