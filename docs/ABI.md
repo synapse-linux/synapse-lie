@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The additive `lie_cuda_nvfp4_expert_*` ABI borrows the existing GPU grouped
+route plan, BF16 activations, packed NVFP4 expert weights, F32 expert scales
+and BF16/F32 output on the plan's stream. Its prepared launch descriptor is
+bound to the creator's CUDA device. `lie_cuda_expert_plan.route_tile=16` is
+required for NVFP4 prefill; zero retains the existing tile-64 plan for other
+consumers. The enlarged plan is guarded by `struct_bytes`, so all callers
+must rebuild. Route first, then enqueue gate/up and down using the same plan;
+the device fault flag in `counts[2]` still requires checking before publication.
+[Scope](ALGORITHM-PARITY.md#nvfp4-grouped-expert-numerical-source--2026-10-09).
+
 The additive `lie_cuda_nvfp4_prompt_*` ABI borrows aligned BF16 prompt rows,
 the packed FP4/FP8/MXFP8 GPU weight planes and a creator-owned stream. It
 checks the original prompt tile, padding and mode-specific scale geometry

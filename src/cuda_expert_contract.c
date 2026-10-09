@@ -17,9 +17,10 @@ static int overlap(lie_cuda_span a,uint64_t n,lie_cuda_span b,uint64_t m) {
 lie_status lie_cuda_expert_plan_layout(const lie_cuda_expert_plan *p,lie_cuda_expert_plan_sizes *s,lie_error *e) {
     if (!p || !s || p->abi_version!=LIE_CUDA_EXPERT_ABI || p->struct_bytes!=sizeof(*p) ||
         !p->rows || !p->slots || !p->experts || p->experts>1024 || p->slots>p->experts || p->prefill>1 ||
+        (p->route_tile && (p->route_tile!=16 || !p->prefill)) ||
         (uint64_t)p->rows*p->slots>INT_MAX-1024u)
         return invalid(e,"Invalid grouped-expert plan ABI, dimensions or mode");
-    uint32_t pairs=p->rows*p->slots,tile=p->prefill?64:16;
+    uint32_t pairs=p->rows*p->slots,tile=p->route_tile?p->route_tile:(p->prefill?64:16);
     uint32_t items=(pairs<p->experts?pairs:p->experts)+pairs/tile;
     *s=(lie_cuda_expert_plan_sizes){pairs,items,tile,(uint64_t)pairs*4,(uint64_t)pairs*4,
         (uint64_t)items*12,12,pairs>1024?(uint64_t)pairs*4:0,

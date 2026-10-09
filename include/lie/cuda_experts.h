@@ -10,6 +10,8 @@ typedef struct {
     uint32_t abi_version,struct_bytes,rows,slots,experts,prefill;
     void *stream;
     lie_cuda_span picks,members,items,counts,rank,hist;
+    /* Zero keeps the original grouped prefill tile (64). NVFP4 uses 16. */
+    uint32_t route_tile;
 } lie_cuda_expert_plan;
 typedef struct {
     uint32_t pairs,max_items,tile;

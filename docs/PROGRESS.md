@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## NVFP4 grouped expert numerical source — 2026-10-09
+
+The complete pinned CUDA numerical body for grouped NVFP4 gate/up and down
+experts is now present behind a checked C ABI. Source identity covers the
+5,730-byte numerical region; the Torch/ATen launcher is replaced with a CUDA
+stream launch and precomputed occupancy bound. The shared route plan now admits
+the original NVFP4 prefill tile of 16 while retaining tile 64 for other
+prefill consumers. The GPU remains the executor for these calculations. The
+ModelOpt outer forward still does not call this target. Local C17 syntax passes;
+CUDA build, numerical parity and performance are deferred until source closure
+and coordinated GPU access.
+[Parity scope](ALGORITHM-PARITY.md#nvfp4-grouped-expert-numerical-source--2026-10-09).
+
 ## NVFP4/FP8 prompt GEMM source — 2026-10-09
 
 The original `cuda/nvfp4/prompt.cu` numerical kernel is now a Torch-free CUDA

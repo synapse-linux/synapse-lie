@@ -82,7 +82,9 @@ static void bind(const lie_qwen_mlx_config *c,const lie_cuda_qwen_buffers_view *
         assert(lie_cuda_qwen_buffers_hc_bind(v,mlp,&a,NULL)==LIE_INVALID && !memcmp(&a,&refused,sizeof(a)));a=saved;
     }
     lie_cuda_moe_args a={.abi_version=1,.struct_bytes=sizeof(a),.dims=c->hidden,.width=c->moe_width,.input_stride=c->hidden,
-        .plan={1,sizeof(lie_cuda_expert_plan),rows,c->top_k+1,c->experts+1,v->layout->options.moe_prefill,v->stream,{0},{0},{0},{0},{0},{0}},
+        .plan={.abi_version=1,.struct_bytes=sizeof(lie_cuda_expert_plan),.rows=rows,
+            .slots=c->top_k+1,.experts=c->experts+1,
+            .prefill=v->layout->options.moe_prefill,.stream=v->stream},
         .launch={1,sizeof(lie_cuda_expert_launch),1,1,0}};
     lie_cuda_moe_sizes z;assert(lie_cuda_moe_pairs_layout(&a,&z,NULL)==LIE_OK);
     a.router=(lie_cuda_span){fake(z.router),z.router};a.gate_up=(lie_cuda_span){fake(z.gate_up),z.gate_up};a.down=(lie_cuda_span){fake(z.down),z.down};

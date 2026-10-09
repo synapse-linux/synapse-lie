@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## NVFP4 grouped expert numerical source — 2026-10-09
+
+The numerical body of pinned `cuda/nvfp4/experts.cu`, from `BLOCK4` through
+`nvfp4_expert_kernel`, is now copied byte-for-byte into
+`kernels/cuda/nvfp4_experts.cu`. Gate/up uses the original BF16x2 FP4 MMA,
+per-16 E4M3 scales, per-expert F32 factors and SwiGLU epilogue; down retains
+its F32 and BF16 epilogues. The C ABI borrows a shared GPU route plan and GPU
+tensor spans, prepares the original occupancy bound on the creator's device,
+then launches on the plan's stream. For prefill, the route plan explicitly uses
+tile 16, matching `nvfp4/experts.py` rather than the older grouped BF16 tile
+64. The kernel and its matrix arithmetic execute on CUDA; C17 owns validation
+and scheduling.
+
+The source comparison and strict C17 syntax check pass locally. The kernel is
+not yet called by the ModelOpt model forward. CUDA compilation, output parity
+and performance remain unverified; the local machine has no CUDA compiler.
+
 **Current source status:** the engine is not wholly 1:1. The
 [remaining implementation gaps](#current-remaining-implementation-gaps--2026-10-08)
 below distinguish actual missing/different paths from deferred validation and

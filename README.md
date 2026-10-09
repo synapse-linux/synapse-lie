@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The pinned TensorFold grouped NVFP4 expert CUDA numerical body is now present
+behind a checked C ABI. Its prefill route uses the original tile of 16. The
+model forward has not yet called this GPU target, and CUDA/numerical parity
+checks remain pending. [Scope](docs/ALGORITHM-PARITY.md#nvfp4-grouped-expert-numerical-source--2026-10-09).
+
 The original CUDA prompt GEMM for NVFP4/FP8/MXFP8 is also present without
 Torch, with all six original tile choices and an independent C ABI. Its
 numerical kernel matches the pinned source byte-for-byte; the model does not
