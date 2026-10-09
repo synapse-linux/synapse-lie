@@ -94,6 +94,19 @@ time. Even deleting the entire **experimental** index stage would leave over
 has no matched 16K point. The gap is an indicative scale, not a kernel
 attribution.
 
+Within the routed path, the same 16K trace separates the two numerical
+bodies from four measured preparation kernels. Paired IQ2 and Q2 down total
+18.069 s; `PackQ2ScaledRowsKernel`, input narrowing and the two compact-map
+kernels total 0.595 s. The latter are only **0.946% of the 62.902 s complete
+prefill GPU kernel sum**, even if all four could be removed without replacement.
+The serial `compact_bounds` scan alone totals 0.014 s across 336 calls.
+This ceiling excludes routing, HIP memset and host time, and is not a
+predicted speedup. It rules out a preparation-only rewrite as the main way
+to close the measured gap; the IQ2/Q2 multiply bodies and sparse attention
+remain the larger numerical targets.
+[Exact trace fields and source hashes](../config/glm53-routed-preparation-ceiling-audit.json),
+[validation receipt](../evidence/glm53-routed-preparation-ceiling-audit-r1.json).
+
 For decode in the `.155` candidate, 16.348 of 17.685 GPU-span seconds are
 kernel activity. Q8 vectors cost 5.655 s, DSA attention 2.764 s, routing
 2.188 s and IQ2 vectors 1.535 s over 128 emitted tokens. Its 7.238 tok/s is

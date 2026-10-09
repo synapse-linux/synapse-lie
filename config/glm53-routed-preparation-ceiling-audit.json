@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.glm53-routed-preparation-ceiling-audit.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline attribution of one saved original-model .155 16K trace and connected routed source; no new GPU run or performance claim",
+  "sources_sha256": {
+    "src/models/glm53/qwen_routed.hip.cpp": "13ecd08c843e455e4c04809dcbd9afb6d368b0522af5fcfdc1be5021761bf332",
+    "src/models/glm53/qwen_routed_body.hip.inc": "bf47cb344250dac76b0d08ec48362efd7dbf9375936946d61ac70eb0c2115ac4",
+    "src/models/glm53/qwen_routed_layout.c": "5e43b321fca80979ba0005eda2aa691cc98314bf13e77cf1137c5e6325ef6705",
+    "config/glm53-index-wmma-bound-model16k-r2-attribution.json": "a1fd220cc2b933a189d2a8805508e595b241de00eb99aa1a83a8c9a9d153c8cb"
+  },
+  "trace_contract": {
+    "host": "192.168.5.155",
+    "physical_prompt_tokens": 16384,
+    "prefill_chunk_tokens": 2048,
+    "autoregressive_output_tokens": 128,
+    "dsa_index_wmma_bound": true,
+    "prefill_kernel_sum_ns": 62901713977,
+    "interpretation": "Instrumented original-model candidate cost attribution, not latest .157 control or a matched Kyojin measurement"
+  },
+  "routed_kernels": {
+    "pair_iq2_gate_up": {"calls": 336, "duration_ns": 10525471234},
+    "q2_down": {"calls": 336, "duration_ns": 7543496831},
+    "pack_q2_scaled_rows": {"calls": 336, "duration_ns": 458469534},
+    "narrow_input": {"calls": 336, "duration_ns": 120873442},
+    "compact_bounds": {"calls": 336, "duration_ns": 13592026},
+    "compact_rows": {"calls": 336, "duration_ns": 2153002}
+  },
+  "derived": {
+    "iq2_plus_q2_body_ns": 18068968065,
+    "four_preparation_kernels_ns": 595088004,
+    "body_share_of_prefill_kernel_sum_percent": 28.726,
+    "four_preparation_share_of_prefill_kernel_sum_percent": 0.946,
+    "four_preparation_share_of_these_six_routed_kernels_percent": 3.188,
+    "ideal_zero_preparation_kernel_time_ceiling_ns": 595088004,
+    "excluded_from_six_kernel_subtotal": "route_top8, HIP memset, host scheduling, full model setup and all other layers/kernels"
+  },
+  "decision": "Compaction and conversion glue are already small in the saved 16K GPU kernel sum. A rewrite that only removes these four measured preparation kernels cannot address the main gap. Prioritize the IQ2/Q2 numerical bodies and independently measured sparse attention, while retaining the same-input whole-request gate for any candidate. The ceiling is not an achievable saving or a prediction at 128K/256K."
+}

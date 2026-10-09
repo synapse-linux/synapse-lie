@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM routed preparation ceiling — 2026-10-09 UTC
+
+In the saved `.155` original-model 16K stage trace, IQ2 gate/up plus Q2
+down consume 18.069 s of GPU kernel time. The four measured preparation
+kernels inside that routed launch total 0.595 s, only 0.946% of the complete
+62.902 s prefill kernel sum. This excludes routing and HIP memory operations;
+it is a ceiling on those four stages, not an achievable speedup. Work on
+their compaction/scheduling alone cannot close the current measured gap.
+Prioritize the numerical expert bodies and sparse attention.
+[Source and trace fields](../config/glm53-routed-preparation-ceiling-audit.json).
+
 ## GLM key-maximum scan priority — 2026-10-09 UTC
 
 The bounded-WMMA indexer scans all visible pooled keys for one magnitude
