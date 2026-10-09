@@ -8,8 +8,8 @@ in the original order: down H, SCALE, words (three commits per group) and
 up/mix words, ACT (two commits per group). The retained original PTX has
 12 down commits before `wait_group 6` and eight up/mix commits before
 `wait_group 4` for the four-group prologue. Native `wait_pair<3>` and
-`wait_pair<2>` use those same allowances while real future groups exist;
-the final pair drains with `wait_group 0`. Each outer pair now refills its
+`wait_pair<2>` now use those same constant allowances for all five pairs,
+including the masked tail; the final drain uses `wait_group 0`. Each outer pair refills its
 two retired slots after both ordered dot/scale/bias consumers, matching
 the original TTGIR loop position. Down H/words use 8-byte lane copies,
 SCALE 4-byte copies; up/mix words/ACT use 4/8-byte lane copies. The lane
@@ -23,8 +23,8 @@ coordinate and 1,024/2,048 output counts intact. The retained down/up PTX SHA-25
 and `ade1d473c0fa3fa4c487ede9f12eacb3a1af1d5e27b8cfc8756c3aebcc4e920b`.
 No mathematical operation, result layout,
 C17 reactive owner or public ABI changes. This source has not been compiled
-or run, and the original's masked tail commits plus generated scheduling,
-numerical values and speed remain separate acceptance questions.
+or run. Installed generated scheduling, numerical values and speed remain
+separate acceptance questions.
 
 The earlier [pair-wait correction](benchmarks/2026-10-09/hc-pair-wait-source.json)
 moves the native async wait to the beginning of each GPI2 outer iteration.
@@ -123,18 +123,21 @@ complete shared tile after the lane remap.
 Four1024 ACT +512 word slots declare6144 bytes. After full stream retirement,
 the first raw slot is reused for the unchanged rounded BF16 mix/group conversion.
 
-Only actual global groups are committed. Each outer pair waits before either
-member is consumed. In current source, down retains six newer commits and
-up/mix four for pairs0..3, then both drain at pair4. Each member still has
-its own CTA publication and slot-retirement barriers. A final wait0/CTA
-barrier drains each stream and the down kernel. Tail correctness does not
-depend on submitting empty future global groups. Threads with no assigned
-copies still join the common commit/wait/barrier sequence.
+The two future positions are submitted after every outer pair, including
+masked groups 10–13 after the valid groups 0–9. For those positions down H
+and up/mix ACT issue zero-fill `cp.async` to an admitted shared slot with a
+valid base pointer; down SCALE/words and up/mix words skip their global copy
+but still commit an empty group. This follows the retained TTGIR masks
+(`i < 3`) and constant original PTX waits of six/four newer commits. The
+[NVIDIA PTX ISA](https://docs.nvidia.com/cuda/parallel-thread-execution/)
+defines an empty `cp.async.commit_group` as a valid, trivially complete
+group. No masked position forms a source pointer past the admitted model
+loan. Each member retains its CTA publication and slot-retirement barriers;
+a final `wait_group 0` and CTA barrier drain each stream and the down kernel.
 
-The current native source no longer coalesces the original input classes or
-refills before the pair finishes. The original still submits masked tail
-groups, whereas native skips those groups and waits only for real commits.
-Identity of final commits, barriers, async copy widths, swizzles,
+The current native source no longer coalesces the original input classes,
+refills before the pair finishes or omits masked tail groups. Identity of
+final commits, barriers, async copy widths, swizzles,
 shared/register conversions and generated instruction order is not accepted
 from this source policy alone.
 
@@ -155,9 +158,8 @@ agree on these numerical counts.
 This closes the *logical source/fragment coordinate selection* for the selected
 tile. It does not execute either GPU program or establish the emitted register
 bits, BF16/FP32 arithmetic, asynchronous schedule, faults or throughput. The
-earlier commit and refill differences are corrected in current source;
-masked tail submission, installed scheduling and numerical qualification
-remain open.
+earlier commit, refill and masked-tail differences are corrected in current
+source; installed scheduling and numerical qualification remain open.
 
 ## Ownership and remaining acceptance
 

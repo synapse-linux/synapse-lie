@@ -112,8 +112,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   `wait_group 6/4`; native source requests the same wait allowances and uses
   the original per-lane 8/4-byte copy widths and blocked producer coordinates.
   An exhaustive HOST check confirms unchanged up/mix ACT shared bytes. Native
-  drains real tail commits. The original's masked tail submissions and generated
-  scheduling remain different or unverified. No CUDA build or model run
+  now submits masked groups 10–13 with admitted base pointers, empty/zero-fill
+  commits and constant pair waits, as in the original TTGIR/PTX. Generated
+  scheduling remains unverified. No CUDA build or model run
   qualifies this change. [Source mapping](CUDA-HC-DECODE-PAIRED-SOURCE.md).
 - [x] Selected HC tiled down/up-mix A shared tiles and MMA A/B/C fragment
   coordinates now have a hash-pinned symbolic source/ISA check: complete

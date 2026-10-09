@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 
@@ -20,7 +21,27 @@ SOURCES = {
     ),
     "native_hc": (
         "kernels/cuda/hc_tiled.cuh",
-        "3f36c75f61169fab8dd33ddda2ca2b12cd7407618794f5831018ee28946dda41",
+        "a8dd7f7cb3f254a19d80e2a339edfa46920772cf72956bf6295a4ce41c7240b1",
+    ),
+    "native_pipeline": (
+        "kernels/cuda/qmm_tiled_pipeline.cuh",
+        "376650d0a16e380944ab558372d280259b27c29973431c07206082894a92017d",
+    ),
+    "original_down_ptx": (
+        "evidence/hc-original-cache-fb01c3af/NX37FRQIIEO3T5AYZ5SOHGXCU6GI6ULLV2J3BS5CTC36DPB37W7Q/_qmm_hcdown.ptx",
+        "349a9264d1286261206413328af19895a2b8116745f7e05691522a2f3df7bb9c",
+    ),
+    "original_up_ptx": (
+        "evidence/hc-original-cache-fb01c3af/C7LHVYKWOHHL4LAN2ZB2SQM2XNWS52T6HKSJXYEEXSQ4X5QOSIQA/_qmm_upmix.ptx",
+        "ade1d473c0fa3fa4c487ede9f12eacb3a1af1d5e27b8cfc8756c3aebcc4e920b",
+    ),
+    "original_down_ttgir": (
+        "evidence/hc-original-cache-fb01c3af/NX37FRQIIEO3T5AYZ5SOHGXCU6GI6ULLV2J3BS5CTC36DPB37W7Q/_qmm_hcdown.ttgir",
+        "20955df68e74b1089c7faeb17e45568a2406f36885966e38a1b4336c03d18e60",
+    ),
+    "original_up_ttgir": (
+        "evidence/hc-original-cache-fb01c3af/C7LHVYKWOHHL4LAN2ZB2SQM2XNWS52T6HKSJXYEEXSQ4X5QOSIQA/_qmm_upmix.ttgir",
+        "d064ac18d6bab9770894618e0988b2296319d819231ec8bb62431c98d4cd26ec",
     ),
     "native_operand": (
         "kernels/cuda/qmm_tiled_operand.cuh",
@@ -57,7 +78,23 @@ def read_pinned_sources() -> dict[str, str]:
             "qmm_tiled_operand::dot_group(operands,dot);",
             "lie_bf16_vector::store_shared4(normalized+row*32+swz<4>(row,first/8)*8+first%8,bits);",
             "const unsigned row=warp*4+(lane>>3),ch=lane&7u;",
-            "p+row*64+swz<4>(row,ch/2)*16+(ch&1u)*8,act,row<a.rows);",
+            "p+row*64+swz<4>(row,ch/2)*16+(ch&1u)*8,act,active && row<a.rows);",
+            "const bool active=position<PER;",
+            "const bool active=position<KG;",
+            "Ring::wait_pair<3>();",
+            "Ring::wait_pair<2>();",
+            "else prefetch(next);",
+        ),
+        "native_pipeline": (
+            "qmm_frag::wait<(ENTRIES-GPI)*COMMITS_PER_GROUP>();",
+        ),
+        "original_down_ttgir": (
+            "%acc_198 = arith.cmpi slt, %acc_175, %c3_i32",
+            "ttg.async_wait %hv_178, %sc_180, %words_184, %hv_188, %sc_190, %words_194 {num = 6 : i32}",
+        ),
+        "original_up_ttgir": (
+            "%acc_397 = arith.cmpi slt, %acc_383, %c3_i32",
+            "ttg.async_wait %words_386, %x_388, %words_391, %x_393 {num = 4 : i32}",
         ),
         "native_operand": (
             "b0=adjacent(k16?words.z:words.x,shift);",
@@ -74,6 +111,28 @@ def read_pinned_sources() -> dict[str, str]:
         for part in parts:
             check(part in content[label], f"missing source anchor {label}: {part}")
     return content
+
+
+def verify_async_schedule(ptx: str, commits_per_group: int, allowance: int) -> dict[str, object]:
+    first_wait = re.search(r"cp\.async\.wait_group\s+(\d+)", ptx)
+    check(first_wait is not None, "missing original prologue wait")
+    check(int(first_wait.group(1)) == allowance, "original prologue wait allowance")
+    prologue_commits = ptx[:first_wait.start()].count("cp.async.commit_group")
+    check(prologue_commits == 4 * commits_per_group, "original prologue commit count")
+    queue = [group for group in range(4) for _ in range(commits_per_group)]
+    for pair in range(5):
+        keep = 2 * commits_per_group
+        retired, queue = queue[:-keep], queue[-keep:]
+        expected = [group for group in (pair * 2, pair * 2 + 1)
+                    for _ in range(commits_per_group)]
+        check(retired == expected, f"async pair {pair} retires wrong groups")
+        for group in (pair * 2 + 4, pair * 2 + 5):
+            queue.extend([group] * commits_per_group)
+    check(queue == [group for group in range(10, 14)
+                    for _ in range(commits_per_group)], "masked tail queue")
+    return {"prologue_commits": prologue_commits, "wait_per_pair": allowance,
+            "pairs": 5, "masked_future_groups": [10, 11, 12, 13],
+            "final_wait": 0}
 
 
 def swizzle(row: int, chunk: int) -> int:
@@ -204,7 +263,7 @@ def verify_c(kind: str) -> int:
 
 
 def main() -> None:
-    read_pinned_sources()
+    content = read_pinned_sources()
     down_providers, down_a = verify_a("down")
     up_providers, up_a = verify_a("upmix")
     result = {
@@ -219,7 +278,11 @@ def main() -> None:
         "upmix": {"a_shared_values_per_group": 512, "a_provider_values": up_providers,
                   "a_operand_values": up_a, "b_operand_values": verify_b("upmix"),
                   "unique_c_outputs": verify_c("upmix")},
-        "limits": "symbolic source/ISA mapping only; no CUDA register bits, arithmetic, async scheduling, faults or performance",
+        "async_schedule": {
+            "down": verify_async_schedule(content["original_down_ptx"], 3, 6),
+            "upmix": verify_async_schedule(content["original_up_ptx"], 2, 4),
+        },
+        "limits": "symbolic source/ISA mapping only; no installed CUDA register bits, actual async scheduling, arithmetic, faults or performance",
     }
     print(json.dumps(result, indent=2, sort_keys=True))
 

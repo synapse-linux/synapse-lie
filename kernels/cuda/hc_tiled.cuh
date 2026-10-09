@@ -104,23 +104,26 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
                 operands.ar[k16][3]=0;
             }
         } else {
+        const bool active=position<PER;
         unsigned char *p=raw+Ring::slot(position)*RAW_BYTES;
         const unsigned row=warp*4+(lane>>3),first=(lane&7)*4;
         const B *hidden=buffer<B>(a,LIE_HC_H);
-        if(row<a.rows)hidden+=(size_t)row*K+g*32+first;
-        qmm_tiled_pipeline::copy8_zero(p+row*64+first*2,hidden,row<a.rows);
+        if(active && row<a.rows)hidden+=(size_t)row*K+g*32+first;
+        qmm_tiled_pipeline::copy8_zero(p+row*64+first*2,hidden,active && row<a.rows);
         commit();
         // TensorFold's blocked4 SCALE producer assigns one F32 to each lane
         // of warp zero, including when the admitted loan is only 4B aligned.
-        if(tid<32)cp4(p+H_BYTES+tid*4,
+        if(active && tid<32)cp4(p+H_BYTES+tid*4,
             buffer<float>(a,LIE_HC_SCALE)+g*32+tid);
         commit();
         // blocked2: 64 rows x 4 words, two adjacent words per lane.
         const unsigned wr=warp*16+(lane&15u),wc=(lane>>4)*2u;
         const unsigned word_byte=wr*16+wc*4;
-        const size_t tile=(size_t)(n0/64)*KG+g;
-        cp8(p+H_BYTES+SCALE_BYTES+word_byte,
-            (const unsigned char*)buffer<unsigned>(a,LIE_HC_DOWN_WORDS)+tile*1024+word_byte);
+        if(active) {
+            const size_t tile=(size_t)(n0/64)*KG+g;
+            cp8(p+H_BYTES+SCALE_BYTES+word_byte,
+                (const unsigned char*)buffer<unsigned>(a,LIE_HC_DOWN_WORDS)+tile*1024+word_byte);
+        }
         commit();
         }
     };
@@ -129,7 +132,7 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
     float acc[2][4]={};
     #pragma unroll (SINGLE_ROW ? PER/GPI : 1)
     for(unsigned i=0;i<PER/GPI;++i) {
-        if constexpr(!SINGLE_ROW)Ring::wait_pair<3>(i*GPI,PER);
+        if constexpr(!SINGLE_ROW)Ring::wait_pair<3>();
         #pragma unroll
         for(unsigned jg=0;jg<GPI;++jg) {
             const unsigned position=i*GPI+jg,g=g0+position;
@@ -195,7 +198,8 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
         #pragma unroll
         for(unsigned jg=0;jg<GPI;++jg) {
             const unsigned next=i*GPI+jg+Ring::ENTRIES;
-            if(next<PER)prefetch(next);
+            if constexpr(SINGLE_ROW) {if(next<PER)prefetch(next);}
+            else prefetch(next);
         }
     }
     if constexpr(!SINGLE_ROW) {wait<0>();__syncthreads();}
@@ -252,20 +256,23 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
                     operands.ar[k16][2]=hi;operands.ar[k16][3]=0;
                 }
             } else {
+            const bool active=position<KG;
             unsigned char *p=raw+Ring::slot(position)*RAW_BYTES;
             // blocked3: 32 rows x 4 words, one word per lane.
             const unsigned wr=warp*8+(lane&7u),wc=lane>>3;
             const unsigned word_byte=wr*16+wc*4;
-            const size_t tile=(size_t)(n0/64)*KG+position;
-            cp4(p+X_BYTES+word_byte,(const unsigned char*)buffer<unsigned>(a,LIE_HC_UP_WORDS)
-                +tile*1024+(n0%64)*16+word_byte);
+            if(active) {
+                const size_t tile=(size_t)(n0/64)*KG+position;
+                cp4(p+X_BYTES+word_byte,(const unsigned char*)buffer<unsigned>(a,LIE_HC_UP_WORDS)
+                    +tile*1024+(n0%64)*16+word_byte);
+            }
             commit();
             // blocked2: 16 rows x 32 BF16, four adjacent values per lane.
             const unsigned row=warp*4+(lane>>3),ch=lane&7u;
             const B *act=buffer<B>(a,LIE_HC_ACT);
-            if(row<a.rows)act+=(size_t)row*K+position*32+ch*4;
+            if(active && row<a.rows)act+=(size_t)row*K+position*32+ch*4;
             qmm_tiled_pipeline::copy8_zero(
-                p+row*64+swz<4>(row,ch/2)*16+(ch&1u)*8,act,row<a.rows);
+                p+row*64+swz<4>(row,ch/2)*16+(ch&1u)*8,act,active && row<a.rows);
             commit();
             }
         };
@@ -276,7 +283,7 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
         // The earlier shared path forced a five-trip device loop instead.
         #pragma unroll (KG/GPI)
         for(unsigned i=0;i<KG/GPI;++i) {
-            if constexpr(!SINGLE_ROW)Ring::wait_pair<2>(i*GPI,KG);
+            if constexpr(!SINGLE_ROW)Ring::wait_pair<2>();
             #pragma unroll
             for(unsigned jg=0;jg<GPI;++jg) {
                 const unsigned position=i*GPI+jg;
@@ -311,7 +318,8 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
             #pragma unroll
             for(unsigned jg=0;jg<GPI;++jg) {
                 const unsigned next=i*GPI+jg+Ring::ENTRIES;
-                if(next<KG)prefetch(next);
+                if constexpr(SINGLE_ROW) {if(next<KG)prefetch(next);}
+                else prefetch(next);
             }
         }
         if constexpr(!SINGLE_ROW) {wait<0>();__syncthreads();}

@@ -15,20 +15,14 @@ template<unsigned STAGES,unsigned GPI> struct DirectDotRing {
     __device__ __forceinline__ static unsigned slot(unsigned group) {
         return ((group/GPI)%DISTANCE)*GPI+group%GPI;
     }
-    template<unsigned MAX> __device__ __forceinline__ static void wait_count(unsigned count) {
-        if constexpr(!MAX)qmm_frag::wait<0>();
-        else if(count>=MAX)qmm_frag::wait<MAX>();
-        else wait_count<MAX-1>(count);
-    }
     template<unsigned COMMITS_PER_GROUP>
-    __device__ __forceinline__ static void wait_pair(unsigned first,unsigned total) {
+    __device__ __forceinline__ static void wait_pair() {
         // Triton's outer iteration consumes all GPI groups after one wait.
-        // Each original async operand has its own commit. Keep the next
-        // outer pair's commits outstanding; drain only actual tail groups.
+        // Masked tail producers still commit their (possibly empty) groups,
+        // so every pair uses the original constant wait allowance.
         static_assert(COMMITS_PER_GROUP>0 && (ENTRIES-GPI)*COMMITS_PER_GROUP<8,
             "cp.async wait_group allowance exceeds the PTX immediate range");
-        wait_count<(ENTRIES-GPI)*COMMITS_PER_GROUP>(
-            (total-first-GPI)*COMMITS_PER_GROUP);
+        qmm_frag::wait<(ENTRIES-GPI)*COMMITS_PER_GROUP>();
     }
 };
 // The caller supplies an admitted base for masked rows, so zero filling never
