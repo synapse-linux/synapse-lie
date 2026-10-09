@@ -12,10 +12,11 @@ lanes and eight local registers; its FP32 addition tree differed. Native source
 now restores the raw transpose, both dequantization faces and the original
 32-lane reduction order. The current v0.6.1 source retains that layout and
 adds an optional table-scale BF16 round. C17 ownership, reactive scheduling
-and output layouts are unchanged. This source correction is uncompiled and
-unrun; exact model values and performance remain for the postponed grouped
-campaign.
+and output layouts are unchanged. A dedicated `.158` incremental build compiled
+`ple.cu` and linked `synapse-lie-bench` with exit 0, but no model or test ran;
+exact values and performance remain for the postponed grouped campaign.
 [Source and PTX mapping](benchmarks/2026-10-09/ple-embed-transpose-source.json).
+[Build and lease receipt](benchmarks/2026-10-09/ple-embed-build.json).
 
 ## Prior MLX source benchmark build linked — 2026-10-09
 

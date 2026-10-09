@@ -1,0 +1,51 @@
+{
+  "schema": "synapse-lie.ple-embed-build.v1",
+  "date": "2026-10-09",
+  "scope": "One device-hidden incremental C17/CUDA build/link of the PLE transpose correction on dedicated .158; no model, test or benchmark execution",
+  "source_commit": "18d03bbf9d2ba2383f0f9e4a613ba91dccad20d7",
+  "source_sync": {
+    "prior_remote_checkpoint": "1d890e6af935f3a60de975e5f1c6049a0034ec2b",
+    "prior_full_tracked_manifest_sha256": "795ed22baf3d2954aa77458c88a925e189f2722d0f2ba1d9b4a4d28d6d9fa130",
+    "changed_tracked_files": 7,
+    "delta_archive_sha256": "72cb72e03cb0416cd797a6eb58a0f87f7eb0231d70385b3496377f5a639c0cf7",
+    "full_tracked_manifest_sha256": "6ca3fe89a95e50d5e8b1d5c0b5bbc3788ade92fa91caba0721c4585989def23b",
+    "tracked_files_verified_before_build": 4609,
+    "build_script_sha256": "82fc8fc849fec9fcb018cbe4eb386e1d35397f919c60dc2b582cffaa47340ea0",
+    "source_transfer_exit_code": 0
+  },
+  "build": {
+    "tree": "build/modelopt-source-c5a0f0dd",
+    "command": "CUDA_VISIBLE_DEVICES=-1 cmake --build build/modelopt-source-c5a0f0dd --target synapse-lie-bench --parallel 2",
+    "ple_cuda_object_compilations": 1,
+    "benchmark_executable_links": 1,
+    "supervisor_exit_code": 0,
+    "child_exit_code": 0,
+    "elapsed_seconds": 3.3078903109999374,
+    "samples": 5,
+    "samples_with_violations": 0,
+    "maximum_observed_gpu_c": 41.0,
+    "minimum_observed_available_bytes": 126720077824,
+    "child_absent": true,
+    "remaining_owned_identities": 0,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "executable_sha256": "a960e83818dbb593b9661d654968d5b649f6cd12b2257de489231c5c070bce5b"
+  },
+  "independent_postflight": {
+    "exit_code": 0,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "nonblocking_lock_acquired": true,
+    "executable_sha256": "a960e83818dbb593b9661d654968d5b649f6cd12b2257de489231c5c070bce5b"
+  },
+  "local_evidence_sha256": {
+    "evidence/native-ple-build-18d03bbf/result.json": "458969f0c56e1b5df66593070b79c5608472eed600c68884b80f78264321d3b9",
+    "evidence/native-ple-build-18d03bbf/command.log": "ae4a293c8831eb8c7f29857651a6925698ce9d5438d9fc54231c5476f3bf28b7",
+    "evidence/native-ple-build-18d03bbf/observations.jsonl": "f19f8a8e4ae6d6b1d8fab7fe1981b7547383eb67e1911e9be8df3f804e26b82d"
+  },
+  "limitation": "The reused build tree retains its older configured LIE_BUILD_ID. This compiles the corrected PLE source and links the benchmark, but does not establish numerical or performance parity. The grouped model campaign needs an exact current-checkpoint build label.",
+  "tests_run": false,
+  "gpu_execution": false,
+  "algorithmic_parity_accepted": false,
+  "performance_parity_accepted": false
+}

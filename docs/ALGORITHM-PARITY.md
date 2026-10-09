@@ -34,7 +34,8 @@ The marks below distinguish implemented source from an accepted 1:1 result:
 - [x] Selected affine4 PLE embedding now restores the retained original PTX's
   128-byte raw-word transpose, independent output/sum dequantization and
   five-step 32-lane group sum. The prior four-lane/local-register reduction
-  used a different FP32 addition tree. Current CUDA values remain unverified.
+  used a different FP32 addition tree. Corrected CUDA source compiles and links;
+  its values remain unverified.
   [Source mapping](benchmarks/2026-10-09/ple-embed-transpose-source.json).
 - [x] Selected PLE convolution tap accumulation now uses an explicit FP32
   FMA in ascending tap order, matching the retained original cubin instead
@@ -64,8 +65,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   4,607 tracked file hashes were verified. This is build integration only; the
   reused tree retained an older configured build label.
   [Exact receipt](benchmarks/2026-10-09/mlx-current-source-build.json).
-- [ ] Rebuild the latest source after the PLE embedding transpose correction
-  and the remaining functional closure. Its CUDA code has not yet been compiled.
+- [x] Checkpoint `18d03bbf` compiled the corrected PLE CUDA object and linked
+  `synapse-lie-bench` under the dedicated `.158` lease, without running it.
+  [Build receipt](benchmarks/2026-10-09/ple-embed-build.json).
 - [ ] Run focused CTest plus ASan/UBSan for changed lifetime, parser and metrics
   boundaries after functional source closure. Old binaries and individual
   kernel results cannot qualify current source.
@@ -1908,15 +1910,15 @@ and dispatch are completed before the postponed test campaign and frontend work.
 The owner identified excessive delay in the Python-to-C inference conversion.
 Recent source-only audit checkpoints are not newly converted code blocks.
 The implementation bodies and actual engine/benchmark source bindings listed
-below are present. Checkpoint `1d890e6a` links, while the latest PLE correction
-and execution are unproven.
+below are present. Checkpoint `18d03bbf` links the PLE correction; model
+execution and parity remain unproven.
 
 1. Freeze the original TensorFold/recipe baseline and implemented numerical
    bodies. Preserve operation order, precision, layouts, dispatch and the
    existing shared C17 reactive core. Correct only concrete missing operations
    or integration defects; defer additional refactoring and optimization.
-2. One coherent engine/benchmark build/link passed for checkpoint `1d890e6a`;
-   the subsequent PLE correction requires a later build. Do not substitute
+2. One coherent engine/benchmark build/link passed for checkpoint `1d890e6a`,
+   followed by an incremental PLE CUDA rebuild/link at `18d03bbf`. Do not substitute
    repeated open-ended source audits for the remaining functional closure.
    Frontend, Jinja and separately owned
    MTP/vision work do not block prepared-ID inference.
@@ -1938,8 +1940,8 @@ focused HOST controls at the recorded checkpoints. The new native cold-loader
 selection below is source-only and does not inherit those test results.
 Open qualification entries in that first list can have completed source bodies;
 use the source conversion list below for the implementation status. The source
-checkpoints did not establish a current build. Checkpoint `1d890e6a` linked
-the benchmark before the PLE correction; tests and model execution remain postponed until
+checkpoints did not establish a current build. Checkpoint `18d03bbf` linked
+the benchmark after the PLE correction; tests and model execution remain postponed until
 functional integration is complete.
 These records do not establish current installed
 CUDA SDK, original-weight numerical identity or matched performance. Numerical
@@ -1997,7 +1999,7 @@ table mapping and forward lock rollback are connected in source, unqualified.
 Original GDN channel intermediates, GPU norm calibration,
 global RoPE preparation and the shared two-event owner now have implementation
 bodies; numerical, resource and launch equivalence is not established.
-These bodies were compiled into the `1d890e6a` benchmark, but untested;
+These bodies were compiled into the `18d03bbf` benchmark, but untested;
 qualification entries above remain unchecked.
 The owner requested postponing tests until the remaining
 functional blocks are integrated. [Exact scope](CUDA-WEIGHT-READ-AHEAD.md).
@@ -2008,9 +2010,9 @@ The following checks mean implementation bodies and source wiring are present
 in this worktree. They are not build/test or original-model qualification. They complement
 the actual-client checklist above; they do not replace its acceptance gates.
 The historical entries below retain their status when written; references to
-"uncompiled" predate the coherent `1d890e6a` benchmark link above. That link
-predates the PLE correction and does not qualify generated CUDA, numerical
-behavior or model execution.
+"uncompiled" predate the coherent `1d890e6a` benchmark link and later
+`18d03bbf` PLE rebuild above. Those links do not qualify generated CUDA,
+numerical behavior or model execution.
 
 - [x] Original read-run grouping, eight independent worker futures, named
   take/drop and side-stream upload/cut implementation.

@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` PLE correction build closed — 2026-10-09
+
+The single device-hidden incremental build of checkpoint `18d03bbf` verified
+the prior and current tracked source manifests, compiled `ple.cu` once, and
+linked `synapse-lie-bench` with supervisor/child exit 0. Its dedicated lease
+retained device/inode `66306/35395086`; all five monitor samples have zero
+violations, the child and owned identities retired, and independent nonblocking
+postflight acquired the same lease and confirmed the executable hash. No model,
+test, benchmark or `.157` action occurred; no standing admission follows.
+[Exact receipt and evidence hashes](benchmarks/2026-10-09/ple-embed-build.json).
+
 ## Peer-reported `.157` Q2 effort closure — 2026-10-09
 
 The operator reports `halo-q2-reasoning-effort-20261009-r1` collected with

@@ -36,8 +36,10 @@ native source maps each word lane to the same 128-byte raw transpose before
 applying that five-step tree to 32 physical lanes per group. It writes sums
 directly from lane zero after the transpose. Arithmetic source order is mapped, while
 current generated instructions, exact output bytes and performance remain
-unaccepted. This does not change the historical artifact or claim a GPU run.
+unaccepted. The corrected PLE object and benchmark link at `18d03bbf`;
+no GPU model run occurred.
 [Source correction receipt](benchmarks/2026-10-09/ple-embed-transpose-source.json).
+[Build receipt](benchmarks/2026-10-09/ple-embed-build.json).
 
 The later [PLE normalization disassembly](PROGRESS.md#patched-mlx-ple-normalization-ptx-versus-executed-cubin--2026-10-09)
 shows that original PTX's separate division and epsilon addition are fused
