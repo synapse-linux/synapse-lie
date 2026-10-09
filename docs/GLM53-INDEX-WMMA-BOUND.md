@@ -238,12 +238,32 @@ The 1M score buffer reaches the planner's single-buffer 2 GiB limit exactly.
 The complete workspace excludes model weights, persistent state and other
 allocations. This establishes resource geometry only: it does not prove
 that the original model fits, serves or performs well at 1M. The indexer
-switches to its streaming top-k path when the *visible prefix* exceeds 128K,
-regardless of preallocated context capacity. That path needs separate quality
+switches to its streaming top-k path when the *end of the current batch*
+exceeds 128K, regardless of preallocated context capacity. Every query in
+that batch uses the chosen strategy, including the first few queries below
+the threshold. That path needs separate quality
 and performance measurement. A future score-buffer change
 must update the C17 plan and both scalar and WMMA score/selector strides;
 changing only the allocation would leave GPU indexing invalid.
 [Probe outputs and source hashes](../evidence/glm53-index-long-context-layout-r1.json).
+
+The opt-in WMMA plus exact-refinement path selects approximate top-512 once
+before refinement and selects final top-512 again afterwards. At a 2,048-token
+batch ending exactly at 128K, both use resident radix keys. The next batch
+starts at 128K and ends at 130K; its planner chooses streaming radix for all
+2,048 queries. In the finite-score path, each streaming selector can read
+every visible score up to 34 times (one nonfinite scan, at most 16 radix
+iterations with two scans each, and one gather). Preview plus final selection
+therefore have a **68-read source upper bound per score**. For the first 2K
+streaming chunk this is 188.46 GiB of requested F32 score values across 11
+DSA layers; over the 128K-to-256K prompt suffix the bound is 17.53 TiB.
+These are *worst source-level read requests*, not measured DRAM bytes or
+runtime. Radix prefix skipping and caches may cut the actual traffic sharply,
+and the nonfinite fallback follows a different algorithm. A canonical 128K
+point does not exercise streaming selection; a 256K trace must time preview,
+refinement and final selection separately. A small boundary diagnostic can
+explain the transition without substituting new token counts for the agreed
+canonical benchmark. [Source arithmetic and hashes](../config/glm53-index-selector-dual-pass-prefill-audit.json).
 
 ### Cumulative index-score work in a full prompt
 

@@ -132,7 +132,12 @@ sparse PV query rows therefore grows **7.22x**. These are exact source
 counts, not GPU time or measured DRAM traffic. They explain why the 16K
 head64 result alone cannot predict 128K throughput; a long-context stage
 trace should measure index scoring/refinement and PV before selecting the
-next kernel target. [Static counts and source hashes](../config/glm53-16k-timer-long-context-audit.json).
+next kernel target. The 256K point also crosses a separate selection regime:
+the bounded-WMMA path runs preview and final radix selectors, and both
+stream score keys from the first 2K batch after 128K onward. A 128K-only
+profile cannot attribute their long-context cost.
+[Static counts and source hashes](../config/glm53-16k-timer-long-context-audit.json),
+[selector transition audit](../config/glm53-index-selector-dual-pass-prefill-audit.json).
 
 The saved `.155` trace shows why scorer geometry alone is insufficient:
 of 2.698 seconds in the index family at 16K, exact F32 refinement accounts

@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM 128K selector transition in prefill — 2026-10-09 UTC
+
+In the opt-in bounded-WMMA path, each sparse prefill chunk runs both an
+approximate preview selector and a final selector after exact refinement.
+The selector strategy is chosen from the **end of the whole 2K chunk**: the
+batch ending at 128K stays resident; the next batch ending at 130K streams
+for all its queries. Finite streaming radix can reread each visible score up
+to 34 times per selector, or 68 across both. The source-only worst bound is
+188.46 GiB of score-value requests in that first streaming chunk and
+17.53 TiB over the 128K-to-256K suffix across 11 DSA layers. This is not
+measured DRAM traffic or timing. The next original-model long-context trace
+must separate preview, refinement and final selector time and count actual
+radix passes; 128K alone does not cover the 256K selection regime.
+[Dispatch and arithmetic](../config/glm53-index-selector-dual-pass-prefill-audit.json).
+
 ## GLM index-refinement depth geometry — 2026-10-09 UTC
 
 The saved original-model `.155` 16K trace shows a 5x rise in score cells
