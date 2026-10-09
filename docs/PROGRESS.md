@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected attention BF16 publication — 2026-10-09
+
+The selected MODE0/KV8 `_attn_prep` source now copies raw index-key BF16
+words directly, retaining LIE's bitwise nonfinite guard, and stores the
+already-rounded packed index-query BF16 words without a second conversion.
+The pinned Python `_prep_row` has these same raw-copy and single-round
+boundaries. Query H32 and its later BF16 round remain unchanged. The source
+diff passes `git diff --check`; corrected CUDA compilation, GPU values,
+faults and throughput are deferred.
+[Source receipt](benchmarks/2026-10-09/attn-prep-bf16-publication-source-r1.json).
+
 ## Selected QSA pool final BF16 store — 2026-10-09
 
 Read-only, hash-verified original and native MODE0 PTX identified a redundant

@@ -55,11 +55,18 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
     unsigned t=threadIdx.x,h=blockIdx.y,r=blockIdx.x,*status=(unsigned*)a.status.data;
     const __nv_bfloat16 *p=(const __nv_bfloat16*)a.projected.data+(size_t)r*13952;
     if (h==30) {
-        float raw[4]={};bool bad=false;
-        projected4(raw,p+13824+(t<32?t*4:0),t<32,bad);
-        if (__syncthreads_or(bad)) { if (!t) atomicOr(status,LIE_ATTN_PREP_NUMERIC);return; }
+        // Original IKC is a raw BF16 copy. Inspect the bits for LIE's fault
+        // guard without converting and re-rounding the stored tensor.
+        uint2 raw=make_uint2(0,0);bool bad=false;
+        if(t<32)raw=lie_bf16_vector::load4(p+13824+t*4);
 #pragma unroll
-        for (unsigned i=0;i<4;++i) if (t<32) ((__nv_bfloat16*)a.index_keys.data)[(size_t)pos*128+t*4+i]=__float2bfloat16_rn(raw[i]);
+        for(unsigned i=0;i<4;++i) {
+            const unsigned word=i<2?raw.x:raw.y;
+            const unsigned bits=(word>>((i&1u)*16))&0xffffu;
+            bad|=(bits&0x7f80u)==0x7f80u;
+        }
+        if (__syncthreads_or(bad)) { if (!t) atomicOr(status,LIE_ATTN_PREP_NUMERIC);return; }
+        if(t<32)lie_bf16_vector::store4((bf16*)a.index_keys.data+(size_t)pos*128+t*4,raw);
         return;
     }
     unsigned width=h<26?256:128,src=h<24?h*512:h<26?12288+(h-24)*256:13312+(h-26)*128;
@@ -108,11 +115,12 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
             rotated[2*pair]=n[2*pair];rotated[2*pair+1]=n[2*pair+1];
         }
     }
+    unsigned rounded[2];
 #pragma unroll
     for (unsigned pair=0;pair<2;++pair) {
-        unsigned bits=lie_bf16_vector::pack_pair(rotated[2*pair],rotated[2*pair+1]);
-        rotated[2*pair]=__bfloat162float(lie_bf16_vector::element(bits,0));
-        rotated[2*pair+1]=__bfloat162float(lie_bf16_vector::element(bits,1));
+        rounded[pair]=lie_bf16_vector::pack_pair(rotated[2*pair],rotated[2*pair+1]);
+        rotated[2*pair]=__bfloat162float(lie_bf16_vector::element(rounded[pair],0));
+        rotated[2*pair+1]=__bfloat162float(lie_bf16_vector::element(rounded[pair],1));
         bad|=!isfinite(rotated[2*pair]) || !isfinite(rotated[2*pair+1]);
     }
     float values[4]={};signed char kc[4],vc[4];unsigned char k4[2],v4[2];
@@ -145,7 +153,10 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
             }
             else if constexpr(BITS==8) { ((signed char*)a.k.data)[at]=kc[i];((signed char*)a.v.data)[at]=vc[i]; }
             else { ((__nv_bfloat16*)a.k.data)[at]=__float2bfloat16_rn(rotated[i]);((__nv_bfloat16*)a.v.data)[at]=__float2bfloat16_rn(values[i]); }
-        } else if (d<128) ((__nv_bfloat16*)a.iq.data)[((size_t)r*4+h-26)*128+d]=__float2bfloat16_rn(rotated[i]);
+        } else if (d<128 && !(i&1u)) {
+            // IQ already crossed the original BF16 boundary before this store.
+            lie_bf16_vector::store2((bf16*)a.iq.data+((size_t)r*4+h-26)*128+d,rounded[i>>1]);
+        }
     }
     if (h>=24 && h<26 && BITS && !(t%8)) { size_t at=((size_t)pos*2+h-24)*8+t/8;((__half*)a.k_scales.data)[at]=ks;((__half*)a.v_scales.data)[at]=vs; }
 }

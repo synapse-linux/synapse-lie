@@ -68,6 +68,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   channel-weight multiply, then BF16 round. The selected original Python source
   has these same operations and boundaries. Its generated pair layout, current
   native PTX and numerical results remain unverified.
+- [x] Selected attention preparation now copies raw BF16 index keys as raw
+  pairs, as the original `_prep_row` does, while checking the same nonfinite
+  bits for LIE's guard. Index-query rotation keeps its first packed BF16
+  conversion through the final store instead of re-rounding four FP32 values.
+  KV8 queries still perform their required H32 operation and later BF16
+  conversion. This is source correspondence; post-edit CUDA compilation,
+  values, fault injection and speed remain open.
+  [Source receipt](benchmarks/2026-10-09/attn-prep-bf16-publication-source-r1.json).
 - [x] Selected QSA pooling now uses the inspected original SM121 cubin's
   local `FMUL` plus three dependent `FFMA` square contraction pattern and
   fused `1/128` mean plus epsilon before the RMS root. Native previously split
