@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX HC pair-wait source correction — 2026-10-09
+
+The retained SM121 down/up TTGIR waits once for both GPI2 groups at each
+outer iteration: six outstanding async tokens for down (three commits per
+group) and four for up/mix (two commits per group). The selected native ring
+commits once per group but previously waited for each group separately. It
+now waits once per outer pair, allowing at most two newer native groups to
+remain before either member is consumed; the final pair drains to zero.
+Per-group shared barriers, slot reuse, arithmetic and group order remain.
+This is source correspondence only; current CUDA compilation, values and
+performance are unverified, and the previous binary predates this change.
+[Pinned source and native schedule receipt](benchmarks/2026-10-09/hc-pair-wait-source.json).
+
 ## HC up/mix pair expansion compiled — 2026-10-09
 
 The dedicated `.158` incremental build of source checkpoint `06dded32`

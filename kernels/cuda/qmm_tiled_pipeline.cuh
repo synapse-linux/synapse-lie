@@ -20,10 +20,11 @@ template<unsigned STAGES,unsigned GPI> struct DirectDotRing {
         else if(count>=MAX)qmm_frag::wait<MAX>();
         else wait_count<MAX-1>(count);
     }
-    __device__ __forceinline__ static void wait_current(unsigned group,unsigned total) {
-        // Only actual groups are committed. The tail decreases the pending
-        // allowance, rather than relying on empty commits to age real work.
-        wait_count<ENTRIES-1>(total-group-1);
+    __device__ __forceinline__ static void wait_pair(unsigned first,unsigned total) {
+        // Triton's outer iteration consumes all GPI groups after one wait.
+        // Native commits once per group, so at most ENTRIES-GPI newer groups
+        // may remain. The tail drains real commits without dummy groups.
+        wait_count<ENTRIES-GPI>(total-first-GPI);
     }
 };
 // The caller supplies an admitted base for masked rows, so zero filling never

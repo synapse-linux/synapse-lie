@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # HC paired raw-input prefetch
 
+The current [pair-wait correction](benchmarks/2026-10-09/hc-pair-wait-source.json)
+moves the native async wait to the beginning of each GPI2 outer iteration.
+The original selected down/up TTGIR also waits once for both groups in a pair.
+Native commits once per group, so its wait allowance is two newer groups for
+the first four pairs and zero for the last pair. This source has not been
+compiled or run; the earlier binary and resource figures below predate it.
+
 The later [up/mix source correction](benchmarks/2026-10-09/hc-upmix-unroll-source.json)
 requests all five outer GPI2 pairs expanded per stream. Retained original
 SM121 C1 cubin has 80 static HMMAs; the preceding native shared kernel had
@@ -84,12 +91,15 @@ stream accumulation retain the original per-output order. UP stays internal.
 Four1024 ACT +512 word slots declare6144 bytes. After full stream retirement,
 the first raw slot is reused for the unchanged rounded BF16 mix/group conversion.
 
-Only actual global groups are committed. Wait allowance is three while a full
-four-group window exists, then two/one/zero for groups7/8/9. Each wait precedes
-CTA publication; every input reader retires before slot reuse. A final wait0/
-CTA barrier drains each stream and the down kernel. Tail correctness does not
-depend on submitting empty future global groups. Threads with no assigned
-copies still join the common commit/wait/barrier sequence.
+Only actual global groups are committed. Each outer pair waits before either
+member is consumed: allowance two for pairs0..3, then zero for pair4. Native
+one-commit-per-group transport thus retires both current groups together,
+matching the original dependency cadence despite its two/three commits per
+group. Each member still has its own CTA publication and slot-retirement
+barriers. A final wait0/CTA barrier drains each stream and the down kernel.
+Tail correctness does not depend on submitting empty future global groups.
+Threads with no assigned copies still join the common commit/wait/barrier
+sequence.
 
 The native source coalesces one current group's eligible copies into a commit.
 The reference lowering initially creates per-load commits and later optimizes

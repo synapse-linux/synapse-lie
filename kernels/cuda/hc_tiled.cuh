@@ -124,6 +124,7 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
     float acc[2][4]={};
     #pragma unroll (SINGLE_ROW ? PER/GPI : 1)
     for(unsigned i=0;i<PER/GPI;++i) {
+        if constexpr(!SINGLE_ROW)Ring::wait_pair(i*GPI,PER);
         #pragma unroll
         for(unsigned jg=0;jg<GPI;++jg) {
             const unsigned position=i*GPI+jg,g=g0+position;
@@ -133,7 +134,7 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
                 operands=prepared[Ring::slot(position)];
                 xs[0]=lane<4?prepared_sums[Ring::slot(position)]:0.f;xs[1]=0.f;
             } else {
-            Ring::wait_current(position,PER);__syncthreads();
+            __syncthreads();
             const unsigned char *p=raw+Ring::slot(position)*RAW_BYTES;
             const unsigned row=warp*4+(lane>>3),first=(lane&7)*4;
             const uint2 hidden=lie_bf16_vector::load_shared4((const B*)p+row*32+first);
@@ -263,13 +264,14 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
         // The earlier shared path forced a five-trip device loop instead.
         #pragma unroll (KG/GPI)
         for(unsigned i=0;i<KG/GPI;++i) {
+            if constexpr(!SINGLE_ROW)Ring::wait_pair(i*GPI,KG);
             #pragma unroll
             for(unsigned jg=0;jg<GPI;++jg) {
                 const unsigned position=i*GPI+jg;
                 qmm_tiled_operand::GroupOperands<1> operands;
                 if constexpr(SINGLE_ROW)operands=prepared[Ring::slot(position)];
                 else {
-                    Ring::wait_current(position,KG);__syncthreads();
+                    __syncthreads();
                     const unsigned char *p=raw+Ring::slot(position)*RAW_BYTES;
                     qmm_tiled_operand::prepare_group(p,(const unsigned*)(p+X_BYTES),warp,lane,operands);
                     __syncthreads();

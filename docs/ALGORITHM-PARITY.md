@@ -70,6 +70,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   the later build confirms 80 native static HMMAs. Exact outputs and speed
   remain open.
   [Cubin/source receipt](benchmarks/2026-10-09/hc-upmix-unroll-source.json).
+- [x] Selected tiled HC now waits for both members of each GPI2 pair before
+  consuming either. The pinned down/up TTGIR has one dependency wait per outer
+  pair; the preceding native source waited after each individual group. Native
+  tail waits still drain actual commits. This is a source scheduling correction,
+  not compiled-code, numerical or throughput acceptance.
+  [Pair-wait receipt](benchmarks/2026-10-09/hc-pair-wait-source.json).
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,
