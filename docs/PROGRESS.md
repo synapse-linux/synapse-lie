@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q8 ROCm path and weight placement audited — 2026-10-09 UTC
+
+The frozen `.157` Q8 binaries already emit native integer dot and WMMA
+instructions. An offline source/catalog review finds that GLM registers the
+96.5 GB GGUF mapping with HIP and binds tensors as device-pointer views;
+`hipMalloc` is used for state/workspace. The original autoregressive Q8
+tensors total 6.400 GiB of unique encoded weights, distinct from 6.198 GB
+of repeated logical reads per decode token. AMD supports mapped zero-copy
+memory on integrated GPUs, so an allocation change has no assumed speedup.
+The next admitted check is a bounded, same-kernel mapped-versus-`hipMalloc`
+placement comparison on original Q8 bytes, before considering any full-model
+mirror. No GPU, model, memory-counter or quality measurement was performed.
+[Source and test boundary](GLM53-Q8-DECODE-TRAFFIC.md#rocm-arithmetic-and-weight-placement),
+[catalog arithmetic](../config/glm53-q8-placement-audit.json).
+
 ## GLM PV double-LDS barrier candidate — 2026-10-09 UTC
 
 An opt-in sparse-PV source candidate alternates two LDS planes in the

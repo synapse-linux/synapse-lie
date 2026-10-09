@@ -11,6 +11,61 @@ It counts the **packed tensor footprint addressed once per call**, not the
 device's measured DRAM traffic. Repeated header loads, cache hits, memory
 transactions and occupancy are not in these traces.
 
+## ROCm arithmetic and weight placement
+
+Q8 time does not mean that LIE bypasses ROCm. The frozen `.157` binaries
+contain native `v_dot4_i32_iu8` in Q8 decode and
+`v_wmma_i32_16x16x16_iu8` in dense Q8 prefill, as verified below. The
+remaining question is whether their original packed weights are delivered
+efficiently. `session.c` maps the complete GGUF; `numeric.hip.inc` registers
+that mapping with `hipHostRegisterMapped` and obtains a device pointer. Each
+tensor is a view of the registered range. State and workspace instead use
+`hipMalloc`. Thus both arithmetic and weight access use HIP/ROCm, but the
+weights are not copied into a separate `hipMalloc` allocation.
+
+AMD [documents mapped page-locked memory as a zero-copy option for integrated
+GPUs](https://rocm.docs.amd.com/projects/HIP/en/latest/how-to/performance_guidelines.html#memory-throughput-optimization)
+and [defines the `hipHostRegisterMapped` device-pointer contract](https://rocm.docs.amd.com/projects/HIP/en/latest/reference/hip_runtime_api/modules/memory_management.html).
+On this APU, a device allocation is therefore **not automatically faster**:
+the CPU and GPU share physical memory. Neither those API descriptions nor
+our launch trace establishes cache policy, actual DRAM transactions, page
+residency or the effective bandwidth of this particular file mapping.
+`hipMemAdvise` is documented for managed allocations; applying it to the
+registered GGUF is not a proven substitute for measuring the mapping.
+
+The original catalog fixture contains **450 Q8_0 tensors, 7,023,919,104
+bytes (6.542 GiB)**. The autoregressive path excluding MTP layer 45 uses
+**6,872,399,872 bytes (6.400 GiB)**. KDA value and output alone total
+2,424,307,712 bytes; the shared gate/up/down matrices total 1,149,763,584
+bytes including MTP. These are unique encoded tensor extents, whereas the
+6.198 GB per decode token below counts repeated logical visits. Duplicating
+every active Q8 tensor would add up to 6.400 GiB to the existing full-file
+mapping. The nominal 1M memory envelope has only 18.659 GiB left before
+driver, page-cache and other costs, so this is not a default memory policy
+or a demonstrated 1M fit. [Catalog-only inventory](../config/glm53-q8-placement-audit.json),
+[memory envelope](GLM53-LONG-CONTEXT-MEMORY.md).
+
+The next admitted performance check should use the **same original Q8 bytes,
+kernel image and output oracle** with two allocation placements on a few
+actual high-cost KDA output/value and DSA output shapes: registered mapping
+versus `hipMalloc` plus one untimed copy. Rotate enough distinct weights to
+avoid a cache-resident microbenchmark, retain all outliers, and record both
+kernel time and allocation/copy cost. A full-model mirror is justified only
+if that isolated result is material and measured 128K/256K headroom permits
+it; report prefill and decode separately. This is a test hypothesis, not a
+rate claim. The saved 16K prefill trace puts dense Q8 at 7.374 of 62.902
+GPU-kernel seconds (11.7%), behind routed IQ2/Q2 (28.7%) and sparse PV
+(12.8%). Q8 remains a meaningful decode target, but a Q8-only prefill fix
+cannot explain the entire gap to Kyojin. No GPU run was made for this audit.
+
+Reproduce the catalog count without opening the model:
+
+```sh
+python3 tools/glm53-q8-placement-audit.py \
+  --catalog tests/data/glm53-tensors.json \
+  --output config/glm53-q8-placement-audit.json
+```
+
 | Q8 role | Logical packed bytes over 128 tokens | Diagnostic GPU kernel time | Logical bytes / time |
 | --- | ---: | ---: | ---: |
 | KDA output | 155.156 GB | 0.812 s | 191.0 GB/s |
