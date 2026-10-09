@@ -1,0 +1,60 @@
+{
+  "binary_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+  "caps": {
+    "glm_provider": 1048576,
+    "shared_core": 266240
+  },
+  "copied_core_source_matches_pinned_manifest": true,
+  "cpu_input_validation_cases": [
+    {
+      "context_capacity": 16384,
+      "exit_code": 2,
+      "stderr": "Invalid GLM physical-token input",
+      "stdout": ""
+    },
+    {
+      "context_capacity": 16512,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"event\":\"input_validation\",\"gpu_executed\":false,\"prompt_tokens\":16384,\"file_sha256\":\"86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd\",\"physical_ids_sha256\":\"5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5\"}"
+    }
+  ],
+  "maximum_core_prompt_with_tg128": 266112,
+  "maximum_glm_quality_prompt_with_tg128": 1048448,
+  "note": "Prompt length and context capacity are different: core and glm-quality reject token arrays longer than context minus TG; the original 1M prompt cannot be combined with TG128 under the GLM provider cap.",
+  "pinned_source_manifest_sha256": "dbe8e6aafad31ee89bf770d8fcbecbfdfb5de7431794182f24bb8a7afcfd5005",
+  "requested_points": [
+    {
+      "fits_glm_provider_cap": true,
+      "fits_shared_core_cap": true,
+      "minimum_context_capacity": 131200,
+      "output_limit": 128,
+      "prompt_tokens": 131072
+    },
+    {
+      "fits_glm_provider_cap": true,
+      "fits_shared_core_cap": true,
+      "minimum_context_capacity": 262272,
+      "output_limit": 128,
+      "prompt_tokens": 262144
+    },
+    {
+      "fits_glm_provider_cap": false,
+      "fits_shared_core_cap": false,
+      "minimum_context_capacity": 1048704,
+      "output_limit": 128,
+      "prompt_tokens": 1048576
+    }
+  ],
+  "schema": "synapse-lie.glm53-long-context-bench-capacity-contract.v1",
+  "scope": "Offline source audit and masked CPU-only glm-quality input validation; no model opened, GPU run, quality or performance evidence",
+  "source_sha256": {
+    ".deps/glm53-lie-bench-core/include/lie/core.h": "58ed87765deed8d4cfb7b6c8a27093fe81d59a70bec0544490168828c2a6db9a",
+    ".deps/glm53-lie-bench-core/tools/core-bench.c": "061c5eeae854536076cfc61797e38cba79195a38a5eacd44628c7223d115211c",
+    "config/glm53-lie-bench-source.json": "5fb85c59b47ade889335b99d26126154931de9f42206c6c8b7f37e0c57ecf152",
+    "src/models/glm53/executor.c": "8a576218535a47da04292a69431d2a60c7fe8c0bcb9a781dc6e342e9d7f3b750",
+    "src/models/glm53/index_plan.c": "6ed2c26d0fdd36ad17d3274f8440b2ab2d9e5b215786aca7fdb66de37e146ab1",
+    "tools/glm53_bench_quality.c": "92dfd0fd24e9a88cfb795fb1774bb47f47f5ae908f6437d4eacb37c22e03eac7"
+  },
+  "tokens_file_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd"
+}

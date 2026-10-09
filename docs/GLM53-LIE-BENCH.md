@@ -86,6 +86,30 @@ an early original stop cannot be described as TG128. The older direct-suite
 prompt calibration allows a shortfall; it is not used to silently replace the
 owner's exact2048 reference. Do not change or rerun qualified Q2/UD controls.
 
+For long-context comparisons, **physical prompt length and context capacity
+are different quantities**. Both the shared `core` suite and the GLM
+`glm-quality` suite require `prompt_tokens <= context_capacity - tg`. With
+TG128, the following capacities are only the minimum valid input geometry;
+the compared arms must still use the same frozen capacity and physical IDs:
+
+| Physical prompt | Minimum capacity for TG128 | Shared `core` | GLM direct `glm-quality` |
+| ---: | ---: | --- | --- |
+| 128K (131,072) | 131,200 | accepted by input guard | accepted by input guard |
+| 256K (262,144) | 262,272 | accepted by input guard | accepted by input guard |
+| 1M (1,048,576) | 1,048,704 | exceeds 266,240 cap | exceeds 1,048,576 cap |
+
+The inherited common C17 core caps capacity at 266,240; the GLM provider and
+direct quality witness cap it at 1,048,576. Consequently a full 1M physical
+prompt plus TG128 cannot run under either current contract. At 1M capacity,
+the direct quality witness could in principle accept at most 1,048,448 prompt
+tokens with TG128, but the common core cannot run that point and no real
+physical-token input or model run is qualified for it. `glm-quality` records
+F32 frontiers, not PP/TG. The existing 128K/256K/1M memory tables describe
+*capacity* and do not by themselves establish a complete prompt-plus-output
+benchmark at those lengths. A masked CPU-only check with the saved real 16K
+input rejects capacity 16,384 (exit 2) and accepts 16,512 (exit 0), confirming
+the guard without opening a model. [Exact source hashes and validation](../evidence/glm53-long-context-bench-capacity-local-r1.json).
+
 The first native .157 baseline uses the current benchmark's project-note lead,
 district/team survey paragraphs and substantial-prose request. GLM's checked
 Low renderer and original tokenizer produce exactly 2048 physical tokens from

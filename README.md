@@ -104,6 +104,10 @@ tiled build passes focused host geometry/sanitizer tests. Extra index launches
 remain. At 128K/256K/1M, its one-row F32 scorer has 256 times the WMMA
 workgroups per full chunk, so this path is a memory control pending GPU rate;
 neither route has a long-context original-model GPU result or fit proof.
+The [benchmark capacity contract](docs/GLM53-LIE-BENCH.md) also distinguishes
+prompt length from output headroom: a 1M physical prompt plus TG128 exceeds
+the GLM provider's current 1M capacity, while the shared core caps capacity
+at 266,240.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
 was tested on the original antirez GLM Q2 model with the same 16K physical

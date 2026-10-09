@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM long-context bench capacity gate — 2026-10-09 UTC
+
+The shared core accepts capacity only through 266,240; the direct GLM
+quality witness and provider accept up to 1,048,576. Both benchmark inputs
+reserve the requested TG128 output budget. Thus 128K and 256K physical prompts
+need at least 131,200 and 262,272 capacity respectively; a full 1M physical
+prompt plus TG128 would need 1,048,704 and is unsupported. A saved real 16K
+input is rejected at capacity 16,384 and accepted at 16,512 by masked
+CPU-only validation, with no model opened. At 1M capacity the direct quality
+witness could accept at most 1,048,448 prompt tokens, but the shared core
+cannot run that length. No long-context performance or quality result follows.
+See the [benchmark contract](GLM53-LIE-BENCH.md).
+
 ## GLM retained-F32 long-context score tiling — 2026-10-09 UTC
 
 The default-OFF 512-query score-buffer path now also accepts the retained
