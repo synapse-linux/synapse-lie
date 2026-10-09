@@ -71,6 +71,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   FMA in ascending tap order, matching the retained original cubin instead
   of the previous native separate multiply/add. Current CUDA execution and
   exact outputs remain unverified.
+- [x] Selected PLE convolution now loads four BF16 tail/current/gated/hidden
+  channels as two raw words and four norm coefficients through the aligned
+  vector path. Current-row normalization uses the original FP32x2 multiply
+  sequence and BF16 boundary. After the unchanged ordered tap FMAs, both
+  residual additions use BF16 pair arithmetic and OUT/NROW publish two-word
+  vectors, as in the retained original PTX. The public four-byte norm fallback
+  remains. Current CUDA compilation, values, faults and speed remain open.
+  [Source receipt](benchmarks/2026-10-09/ple-conv-vector-bf16-source-r1.json).
 - [x] Selected attention preparation's four-square local reduction now matches
   the original cached SM121 cubin's x1 FMUL followed by x0/x2/x3 FFMAs;
   native previously split the final x3 multiply/add. The same specialization's

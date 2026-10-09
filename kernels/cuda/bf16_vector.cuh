@@ -87,6 +87,16 @@ __device__ __forceinline__ unsigned multiply_pair(unsigned a,unsigned b) {
                      __fmul_rn(component(a,1),component(b,1)));
 #endif
 }
+__device__ __forceinline__ unsigned add_pair(unsigned a,unsigned b) {
+#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 800
+    unsigned sum;
+    asm volatile("add.bf16x2 %0,%1,%2;":"=r"(sum):"r"(a),"r"(b));
+    return sum;
+#else
+    return pack_pair(__fadd_rn(component(a,0),component(b,0)),
+                     __fadd_rn(component(a,1),component(b,1)));
+#endif
+}
 // Preserve the source's two F32 multiplies before its BF16 boundary. SM100+
 // carries adjacent channels in one register; earlier targets keep the same
 // ordered scalar operations and paired final conversion.

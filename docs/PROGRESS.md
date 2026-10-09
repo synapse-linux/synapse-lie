@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected PLE convolution packed residual path — 2026-10-09
+
+The selected convolution now follows the retained original PTX's BF16 vector
+loads, FP32x2 current-row normalization, BF16 pair additions for gated-plus-
+activation and hidden-plus-PLE, and vector OUT/NROW stores. Tap order and FMA
+accumulation are unchanged. The historical/current `_ple_conv` function ASTs
+agree; the source change has a local diff check only. Native generated
+instructions, model values, fault behavior and throughput remain deferred.
+[Source receipt](benchmarks/2026-10-09/ple-conv-vector-bf16-source-r1.json).
+
 ## Selected PLE gate vector transport — 2026-10-09
 
 The gate's four-channel key/hidden/value loads and gated output now use the

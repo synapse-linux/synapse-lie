@@ -178,10 +178,11 @@ template<unsigned D,unsigned S,unsigned TAPS,unsigned DIL> __global__ void conv(
     unsigned inherited=flag(a,LIE_PLE_GATE_STATUS);if(inherited) { fault(a,LIE_PLE_STATUS,inherited);return; }
     const unsigned dims=D?D:a.dims,streams=S?S:a.streams,taps=TAPS?TAPS:a.taps,dil=DIL?DIL:a.dilation;
     unsigned row=blockIdx.x,wide=streams*dims,nt=(taps-1)*dil,base=blockIdx.y*512+threadIdx.x*4,stream_index=blockIdx.y*512/dims;
-    bool invalid=false;float acc[4]={},n[4],out[4],own[4];
+    bool invalid=false;float acc[4]={},n[4];
+    float4 norms=lie_bf16_vector::load_float4((const float*)a.buffers[LIE_PLE_NC].data+base);
 #pragma unroll
     for(unsigned j=0;j<4;++j) {
-        n[j]=load_f(a,LIE_PLE_NC,base+j);invalid|=!isfinite(n[j]);
+        n[j]=lie_bf16_vector::component(norms,j);invalid|=!isfinite(n[j]);
     }
     // Original static tap loop encloses the complete BLOCK vector. The RMS
     // factor is shared by all four lane components, including current rows.
@@ -192,10 +193,16 @@ template<unsigned D,unsigned S,unsigned TAPS,unsigned DIL> __global__ void conv(
             float pss=load_f(a,LIE_PLE_PSS,(size_t)(at-nt)*streams+stream_index);
             inv=lie_triton_f32::inverse_rms_fma(pss,__fdiv_rn(1.f,(float)dims),a.epsilon);
         }
+        uint2 raw=at<nt?
+            lie_bf16_vector::load4((const __nv_bfloat16*)a.buffers[LIE_PLE_TAIL].data+(size_t)at*wide+base):
+            lie_bf16_vector::load4((const __nv_bfloat16*)a.buffers[LIE_PLE_GATED].data+(size_t)(at-nt)*wide+base);
+        uint2 normalized=raw;
+        if(at>=nt)normalized=make_uint2(
+            lie_bf16_vector::scale_round_pair(lie_bf16_vector::component(raw,0),lie_bf16_vector::component(raw,1),inv,n[0],n[1]),
+            lie_bf16_vector::scale_round_pair(lie_bf16_vector::component(raw,2),lie_bf16_vector::component(raw,3),inv,n[2],n[3]));
 #pragma unroll
         for(unsigned j=0;j<4;++j) {
-            unsigned e=base+j;float x=at<nt?load_bf(a,LIE_PLE_TAIL,(size_t)at*wide+e):
-                bf(__fmul_rn(__fmul_rn(load_bf(a,LIE_PLE_GATED,(size_t)(at-nt)*wide+e),inv),n[j]));
+            unsigned e=base+j;float x=lie_bf16_vector::component(normalized,j);
             float w=load_bf(a,LIE_PLE_CW,(size_t)e*taps+tap);
             // The retained original SM121 cubin contracts each ordered tap
             // product/accumulation into FFMA, including the first zero seed.
@@ -204,16 +211,29 @@ template<unsigned D,unsigned S,unsigned TAPS,unsigned DIL> __global__ void conv(
     }
     float pss=load_f(a,LIE_PLE_PSS,(size_t)row*streams+stream_index);
     float own_inv=lie_triton_f32::inverse_rms_fma(pss,__fdiv_rn(1.f,(float)dims),a.epsilon);
+    size_t output_at=(size_t)row*wide+base;
+    uint2 gated=lie_bf16_vector::load4((const __nv_bfloat16*)a.buffers[LIE_PLE_GATED].data+output_at);
+    uint2 hidden=lie_bf16_vector::load4((const __nv_bfloat16*)a.buffers[LIE_PLE_H].data+output_at);
+    __nv_bfloat16 activated[4];
 #pragma unroll
     for(unsigned j=0;j<4;++j) {
-        unsigned e=base+j;float cv=bf(acc[j]),act=bf(div_full(cv,__fadd_rn(1.f,exp_approx(-cv))));
-        float g=load_bf(a,LIE_PLE_GATED,(size_t)row*wide+e),ple=bf(__fadd_rn(g,act)),h=load_bf(a,LIE_PLE_H,(size_t)row*wide+e);
-        out[j]=bf(__fadd_rn(h,ple));own[j]=bf(__fmul_rn(__fmul_rn(g,own_inv),n[j]));
-        invalid|=!isfinite(acc[j])||!isfinite(cv)||!isfinite(act)||!isfinite(ple)||!isfinite(h)||!isfinite(out[j])||!isfinite(own[j]);
+        float cv=bf(acc[j]);activated[j]=__float2bfloat16_rn(div_full(cv,__fadd_rn(1.f,exp_approx(-cv))));
+        invalid|=!isfinite(acc[j])||!isfinite(cv)||!isfinite(__bfloat162float(activated[j]));
     }
-    if(__syncthreads_or(invalid)) { fault(a,LIE_PLE_STATUS,LIE_PLE_CONV);return; }
+    uint2 acts=lie_bf16_vector::pack4(activated);
+    uint2 ple=make_uint2(lie_bf16_vector::add_pair(gated.x,acts.x),lie_bf16_vector::add_pair(gated.y,acts.y));
+    uint2 out=make_uint2(lie_bf16_vector::add_pair(hidden.x,ple.x),lie_bf16_vector::add_pair(hidden.y,ple.y));
+    uint2 own=make_uint2(
+        lie_bf16_vector::scale_round_pair(lie_bf16_vector::component(gated,0),lie_bf16_vector::component(gated,1),own_inv,n[0],n[1]),
+        lie_bf16_vector::scale_round_pair(lie_bf16_vector::component(gated,2),lie_bf16_vector::component(gated,3),own_inv,n[2],n[3]));
 #pragma unroll
-    for(unsigned j=0;j<4;++j) { size_t at=(size_t)row*wide+blockIdx.y*512+threadIdx.x*4+j;put(a,LIE_PLE_OUT,at,out[j]);put(a,LIE_PLE_NROW,at,own[j]); }
+    for(unsigned j=0;j<4;++j)
+        invalid|=!isfinite(lie_bf16_vector::component(gated,j))||!isfinite(lie_bf16_vector::component(ple,j))||
+                 !isfinite(lie_bf16_vector::component(hidden,j))||!isfinite(lie_bf16_vector::component(out,j))||
+                 !isfinite(lie_bf16_vector::component(own,j));
+    if(__syncthreads_or(invalid)) { fault(a,LIE_PLE_STATUS,LIE_PLE_CONV);return; }
+    lie_bf16_vector::store4((__nv_bfloat16*)a.buffers[LIE_PLE_OUT].data+output_at,out);
+    lie_bf16_vector::store4((__nv_bfloat16*)a.buffers[LIE_PLE_NROW].data+output_at,own);
 }
 __global__ void prefix(lie_cuda_ple_args a,unsigned keep,__nv_bfloat16 *out) {
     if(flag(a,LIE_PLE_STATUS))return;
