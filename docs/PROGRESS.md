@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt PLE and FP8 prompt source audit — 2026-10-09
+
+Direct comparison with pinned `host_table.py::open_table` confirms that the
+native PLE format priority and same-shard-file requirement agree in source.
+The selected checkpoint remains unidentified, so no format or row-byte claim
+is made. The FP8 prompt source consumes only `quantize_rows`' fragment bytes
+and F32 row scale; LIE materializes both with the same source permutation and
+amax/448 rule. CUDA FP8 conversion/division and complete outputs remain
+unqualified. No compile, model load, GPU work or benchmark was run. A second
+read-only name search on `.158` found the recipe directory and the Vontra MLX
+cache directory only within its bounded roots; its exit 1 and limits are
+preserved in local `evidence/modelopt-checkpoint-cache-2026-10-09.json`.
+
 ## ModelOpt checkpoint identity boundary — 2026-10-09
 
 A read-only metadata lookup on dedicated `.158` found only the Vontra MLX

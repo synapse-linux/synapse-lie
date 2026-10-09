@@ -115,6 +115,20 @@ headers to bind each row above to its selected dtype and shape. The bounded
 FP8 header dtypes and emits every name/dtype/shape without reading payloads;
 the installed checkpoint has not yet been inspected.
 
+The PLE table-format branch was checked directly against pinned
+`host_table.py::open_table`: `.scales` in the weight's shard file takes
+priority, then an E4M3 weight, then `.weight_scale` in that shard file,
+otherwise BF16. `qwen_modelopt_text_weights.c::table` follows this priority
+and the same-file requirement. The separate global table scalar is read
+according to the chosen format. This closes the source-level table-format
+predicate, not the selected format or row bytes of the unidentified checkpoint.
+For FP8 prompt quantization, pinned `qmm.py::_quantize_rows` produces E4M3
+fragment bytes, group sums and an F32 row scale. The ModelOpt MXFP8 and
+block-FP8 prompt consumers pass only the fragment bytes and row scale to
+`qmm_prefill8w`; `modelopt_quantize8.cu` materializes those two outputs with
+the original fragment permutation and max-absolute row scale. Its CUDA FP8
+conversion and division still require generated/numerical comparison.
+
 The BF16 matrix multiply is a concrete **kernel qualification** gate, beyond
 weight selection. Its new CUDA source queues three K64 staging groups for
 aligned rows, as the pinned Triton call requests three stages, but `cp.async`
