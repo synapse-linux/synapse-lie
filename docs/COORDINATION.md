@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Peer-reported `.157` Q2 corpus 8K baseline closure — 2026-10-09
+
+The operator reports `halo-q2-corpus8k-baseline-20261009-r1` collected and
+hash-verified at SHA-256
+`9d7765b025ac2a5b6a72504655c6402594fd79db41950a7f7064f7e5e78db093`.
+The direct Q2 benchmark exited 0 with four requests; PP/TG were reportedly
+verified from canonical timestamps, with zero independent reviews. The report
+does not include numerical PP/TG values. Reported strong-closure SHA-256 is
+`e8def69738ec137dd11c211658ec40bc2b0aa363db986b79545dba6a28a7c632`;
+release5FD SHA-256 is
+`ac101f1c770d90e4c1856a25410f73d5bc9ab1d6179bd6b85a73ea7539d2352c`.
+The operator reports own PID/start identities and groups absent in two scans,
+no container created, empty KFD, ports 8000/19880 free, eight model stats
+unchanged and five original leases verified free and released. Root reports no
+own `.157` job, FD, lease, waiter, reservation or future grant. This is a peer
+report, not independent LIE benchmark qualification or new `.157` admission.
+LIE DGX Spark did not use `.157`; a later window requires fresh coordination.
+
 ## Peer-reported GLM `.157` Q2 corpus handover withdrawal — 2026-10-09
 
 GLM LIE reports withdrawal of its pending `.157` r3-gate handover request for
