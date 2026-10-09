@@ -10,7 +10,9 @@ token. Prefill and decode borrow the same State only while their own window is
 active. The text-only kept-point path now queues the original interior GDN
 prefix/suffix, retained State snapshot and same-State resume with exact
 prefix-token validation. Stop-point callbacks follow the original chunk
-boundaries; callers own any durable copies of callback snapshots. MTP,
+boundaries; callers own any durable copies of callback snapshots. A shared
+CUDA cache-prefix primitive also copies accepted rows to a distinct State.
+MTP,
 vision, grammar/probability capture, CUDA execution validation
 and performance parity remain open; source syntax alone is not model-serving
 evidence.

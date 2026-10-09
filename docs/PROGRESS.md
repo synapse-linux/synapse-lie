@@ -27,7 +27,12 @@ the callback must enqueue any durable copy on the same CUDA queue. A resumed
 branch can schedule later stops without overwriting its original kept point.
 The CUDA kept-point module now offers an explicit clone into caller-owned
 device spans and HOST history on the same queue; KV cache-prefix rows are
-still separate and are not cloned by this helper.
+still separate and are not cloned by this helper. A shared C17 cache-prefix
+operation now copies only accepted K/V, quantized scales, index rows and
+complete pooled blocks. The ModelOpt resource wrapper requires two distinct
+exclusive State tickets on the same model/allocator/queue and restores the
+point after those copies. Full cache manager and original-weight validation
+remain open.
 
 This is source integration, not proven 1:1 numerical parity. Durable multi-point
 cache ownership, MTP tail length/absorption, cross-State KV-prefix

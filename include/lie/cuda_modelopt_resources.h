@@ -84,6 +84,15 @@ lie_status lie_cuda_modelopt_resources_reset(lie_cuda_modelopt_resources *,
  * the exclusive ticket and orders subsequent forward work on this queue. */
 lie_status lie_cuda_modelopt_resources_restore(lie_cuda_modelopt_resources *,
     lie_cuda_modelopt_resource_ticket,const lie_cuda_modelopt_kept_point *,lie_error *);
+/* Copy accepted text KV/scale/index/FLOOR pooled rows between distinct States
+ * sharing the same model, allocator and queue, then restore the kept State
+ * snapshot. Both exclusive tickets remain held through the queued work; the
+ * caller must have retired all other GPU consumers and qualified the point. */
+lie_status lie_cuda_modelopt_resources_copy_prefix(lie_cuda_modelopt_resources *destination,
+    lie_cuda_modelopt_resource_ticket destination_ticket,
+    lie_cuda_modelopt_resources *source,
+    lie_cuda_modelopt_resource_ticket source_ticket,
+    const lie_cuda_modelopt_kept_point *,lie_error *);
 /* Bind one complete step to this owner's real State/Buffers/scratch/faults.
  * `bind`, `step`, tokens and layer descriptors remain caller-owned
  * through flow completion. This prepares descriptors only; it submits no GPU

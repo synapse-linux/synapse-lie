@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* C17 ownership of the pinned TensorFold serial State/Buffer geometry. */
 #include "lie/cuda_modelopt_resources.h"
+#include "lie/cuda_qwen_cache_prefix.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdint.h>
@@ -304,6 +305,53 @@ lie_status lie_cuda_modelopt_resources_restore(lie_cuda_modelopt_resources *r,
         memcpy(state->history,point->history,(size_t)layout->history_rows*8);
     r->position=point->position;
     return LIE_OK;
+}
+lie_status lie_cuda_modelopt_resources_copy_prefix(
+    lie_cuda_modelopt_resources *destination,
+    lie_cuda_modelopt_resource_ticket destination_ticket,
+    lie_cuda_modelopt_resources *source,
+    lie_cuda_modelopt_resource_ticket source_ticket,
+    const lie_cuda_modelopt_kept_point *point,lie_error *e) {
+    lie_status s=check(destination,0,e);if(s!=LIE_OK)return s;
+    s=check(source,0,e);if(s!=LIE_OK)return s;
+    const lie_qwen_mlx_config *cfg=
+        lie_qwen_modelopt_text_weights_config(source->catalogue);
+    if(destination==source || !point || !cfg || !cfg->index_ratio ||
+       !source->active || !destination->active ||
+       source_ticket.owner!=source ||
+       source_ticket.generation!=source->generation ||
+       destination_ticket.owner!=destination ||
+       destination_ticket.generation!=destination->generation ||
+       !source_ticket.generation || !destination_ticket.generation ||
+       destination->memory!=source->memory ||
+       destination->stream!=source->stream ||
+       destination->catalogue!=source->catalogue ||
+       destination->weights!=source->weights ||
+       destination->layout.options.kv_bits!=source->layout.options.kv_bits ||
+       !point->position || point->position>source->position ||
+       point->position>destination->layout.options.capacity ||
+       !source->state_view.layout || !destination->state_view.layout ||
+       !source->state_view.states || !destination->state_view.states)
+        return fail(e,LIE_INVALID,"ModelOpt prefix copy needs distinct compatible active States");
+    lie_cuda_qwen_cache_prefix_args args={
+        .abi_version=LIE_CUDA_QWEN_CACHE_PREFIX_ABI,
+        .struct_bytes=sizeof(args),
+        .position=point->position,.index_ratio=cfg->index_ratio,
+        .source_position=source->position,
+        .destination_capacity=destination->layout.options.capacity,
+        .source_layout=&source->state_view.layout->state,
+        .destination_layout=&destination->state_view.layout->state,
+        .source=source->state_view.states,
+        .destination=destination->state_view.states,
+        .stream=destination->stream};
+    s=lie_cuda_qwen_cache_prefix_enqueue(&args,e);
+    if(s!=LIE_OK) {
+        if(s==LIE_BACKEND_FAILED)destination->failed=1;
+        return s;
+    }
+    s=lie_cuda_modelopt_resources_restore(destination,destination_ticket,point,e);
+    if(s!=LIE_OK)destination->failed=1;
+    return s;
 }
 lie_status lie_cuda_modelopt_resources_step(lie_cuda_modelopt_resources *r,
     lie_cuda_modelopt_resource_ticket ticket,const lie_cuda_modelopt_window *w,

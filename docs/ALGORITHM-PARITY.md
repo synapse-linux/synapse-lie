@@ -24,9 +24,17 @@ also schedule stops: it keeps the original retained point in a stable buffer
 and uses a separate scratch for later callbacks.
 
 The source is not qualified on CUDA. Durable multi-point prefix-cache
-ownership, cross-State cache-prefix copies, MTP tail/length, image rows, grammar and
+ownership, MTP tail/length, image rows, grammar and
 probability capture remain separate. No performance comparison is justified
 until the missing blocks and original-weight numerical checks are complete.
+
+A shared C17 CUDA cache-prefix primitive now enqueues the original accepted
+K/V, optional scales, index rows and `floor(position/index_ratio)` complete
+pool rows between distinct States. The ModelOpt resource wrapper checks shared
+model/allocator/queue identity and exclusive tickets, copies those rows, then
+restores the retained State snapshot. This is a low-level source path; the
+prefix-cache manager still has to own token identity, eviction, fault and
+multi-point lifetime before it can admit a cross-request cache hit.
 
 ## ModelOpt serial autoregressive control — 2026-10-09
 

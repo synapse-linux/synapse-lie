@@ -15,7 +15,8 @@ The prompt path has chunk/read-ahead/final sample control; the request path
 joins it to one-row decode under client token demand. A text-only retained
 point now connects interior GDN cuts, PLE/history snapshots and same-State
 resume in source, with exact token-prefix validation and completed stop-point
-callbacks. Durable multi-point cache ownership, cross-State cache-prefix copies and
+callbacks. A shared cache-prefix copy primitive and ModelOpt resource wrapper
+are connected in source. Durable multi-point cache ownership and
 full OpenAI request control still remain open alongside MTP/vision,
 warm/graphs and measured parity.
 
