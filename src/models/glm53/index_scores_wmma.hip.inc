@@ -218,3 +218,29 @@ __launch_bounds__(256) __global__ static void index_refine_scores(
         if(!lane)out[row]=score;
     }
 }
+#if LIE_GLM53_INDEX_CANDIDATE_DIAG
+/* Diagnostic-only second scan of the untouched approximate scores. The
+ * refinement overwrites passing cells, so this must precede that launch.
+ * Each query owns one output cell; no atomics or model-state writes. */
+__launch_bounds__(256) __global__ static void index_count_candidates(
+    unsigned *counts,const float *scores,const float *threshold,
+    unsigned position,unsigned score_stride) {
+    unsigned t=blockIdx.x,visible=position+t+1;
+    unsigned row_count=visible>2048?visible/4:0;
+    float cut=threshold[t];
+    const float *row=scores+(size_t)t*score_stride;
+    unsigned sum=0;
+    for(unsigned i=threadIdx.x;i<row_count;i+=blockDim.x) {
+        float approx=row[i];
+        sum+=!(approx<cut && isfinite(approx));
+    }
+    __shared__ unsigned partial[256];
+    partial[threadIdx.x]=sum;
+    __syncthreads();
+    for(unsigned step=128;step;step>>=1) {
+        if(threadIdx.x<step)partial[threadIdx.x]+=partial[threadIdx.x+step];
+        __syncthreads();
+    }
+    if(!threadIdx.x)counts[t]=partial[0];
+}
+#endif

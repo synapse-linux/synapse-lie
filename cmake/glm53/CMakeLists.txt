@@ -24,6 +24,7 @@ option(LIE_GLM53_ROUTED_SKIP_PADDED_ACT "Experimental omission of unused routed 
 option(LIE_GLM53_ROUTED_FAST_SWIGLU "Experimental fast exponential in routed paired SwiGLU" OFF)
 option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
 option(LIE_GLM53_INDEX_WMMA_BOUND "Conservative input-scaled F32 refinement threshold" OFF)
+option(LIE_GLM53_INDEX_CANDIDATE_DIAG "Count bound-passing DSA index rows; diagnostic timing only" OFF)
 option(LIE_GLM53_INDEX_KEYMAX_PARALLEL "Experimental parallel pooled-key maximum at deep context" OFF)
 option(LIE_GLM53_INDEX_SCORE_TILE512 "Experimental bounded long-context DSA score backing" OFF)
 option(LIE_GLM53_Q8_PLACEMENT_FIXTURE "Build original-weight Q8 placement component" OFF)
@@ -35,6 +36,9 @@ option(LIE_GLM53_PV_HEAD64 "Experimental shared-value sparse PV for all 64 heads
 option(LIE_GLM53_PV_LDS_DOUBLE "Experimental double-buffered sparse PV LDS staging" OFF)
 if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
   message(FATAL_ERROR "Input-scaled index refinement requires matrix scorer")
+endif()
+if(LIE_GLM53_INDEX_CANDIDATE_DIAG AND NOT LIE_GLM53_INDEX_WMMA_BOUND)
+  message(FATAL_ERROR "Index candidate diagnosis requires bounded matrix refinement")
 endif()
 if(LIE_GLM53_INDEX_KEYMAX_PARALLEL AND NOT LIE_GLM53_INDEX_WMMA_BOUND)
   message(FATAL_ERROR "Parallel pooled-key maximum requires bounded matrix refinement")
@@ -186,6 +190,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
     LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>
     LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
+    LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
     LIE_GLM53_INDEX_KEYMAX_PARALLEL=$<BOOL:${LIE_GLM53_INDEX_KEYMAX_PARALLEL}>
     LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>
     LIE_GLM53_INDEX_ROW4=$<BOOL:${LIE_GLM53_INDEX_ROW4}>
@@ -349,6 +354,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
+    LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
     LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>)
   target_link_libraries(lie_glm53_executor PUBLIC lie_glm53 lie_glm53_gpu Threads::Threads m)
   add_executable(synapse-lie-glm53 "${LIE_ROOT}/tools/glm53_generate.c")
@@ -464,6 +470,7 @@ if(BUILD_TESTING)
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
+    LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
     LIE_GLM53_BATCH_PREFILL=1 LIE_GLM53_QWEN_PROJECTIONS=1 LIE_GLM53_GPU_SCOPES=1)
   target_link_libraries(test_glm53_batch_graph PRIVATE lie_glm53 Threads::Threads m)
   target_link_options(test_glm53_batch_graph PRIVATE

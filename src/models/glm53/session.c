@@ -19,6 +19,9 @@
 #ifndef LIE_GLM53_KYOJIN_KDA
 #define LIE_GLM53_KYOJIN_KDA 0
 #endif
+#ifndef LIE_GLM53_INDEX_CANDIDATE_DIAG
+#define LIE_GLM53_INDEX_CANDIDATE_DIAG 0
+#endif
 #if LIE_GLM53_KYOJIN_KDA
 #include "kda_chunk_internal.h"
 #endif

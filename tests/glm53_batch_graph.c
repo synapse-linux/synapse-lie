@@ -23,6 +23,9 @@ static unsigned heads_k_calls,heads_v_calls;
 static unsigned mha_calls;
 static int inject_mha;
 static unsigned sparse_calls;
+#if LIE_GLM53_INDEX_CANDIDATE_DIAG
+static const lie_glm53_gpu_buffer *diagnostic_head;
+#endif
 static int inject_sparse;
 static unsigned hc_mix_calls,hc_pre_calls,hc_expand_calls,bf16_indexer_calls;
 static unsigned bf16_matrix_calls;
@@ -237,6 +240,16 @@ lie_status lie_glm53_gpu_write(lie_glm53_gpu *g,lie_glm53_gpu_buffer *x,
 }
 lie_status lie_glm53_gpu_read(lie_glm53_gpu *g,const lie_glm53_gpu_buffer *x,
     void *data,size_t n,lie_error *e) {
+#if LIE_GLM53_INDEX_CANDIDATE_DIAG
+    if(scope_active) {
+        CHECK(x==diagnostic_head && data &&
+              n==block_tokens*sizeof(uint32_t) && n<=x->bytes);
+        uint32_t *counts=data;
+        for(unsigned i=0;i<block_tokens;++i)counts[i]=512;
+        diagnostic_head=NULL;
+        return LIE_OK;
+    }
+#endif
     CHECK(!scope_active && data && n<=x->bytes);GO("read");
     if(n==4) {
         *(uint32_t *)data=(uint32_t)injected_fault;++fault_reads;
@@ -537,7 +550,11 @@ lie_status lie_glm53_gpu_dsa_sparse_batch(lie_glm53_gpu *g,
     CHECK(b[GB_EXPERT]->bytes>=plan.workspace_bytes);
     ++sparse_calls;GO("sparse_prefill");
     if(inject_sparse)return LIE_BACKEND_FAILED;
-    return lie_glm53_gpu_dsa_batch(g,b,latent,pool,tail,norm,bias,ape,p,t,cap,e);
+    lie_status status=lie_glm53_gpu_dsa_batch(g,b,latent,pool,tail,norm,bias,ape,p,t,cap,e);
+#if LIE_GLM53_INDEX_CANDIDATE_DIAG
+    if(status==LIE_OK)diagnostic_head=b[GB_HEADS];
+#endif
+    return status;
 }
 lie_status lie_glm53_gpu_dsa_mha_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
@@ -556,6 +573,9 @@ lie_status lie_glm53_gpu_dsa_mha_batch(lie_glm53_gpu *g,
     return lie_glm53_gpu_dsa_batch(g,b,latent,pool,tail,norm,bias,ape,p,t,cap,e);
 }
 static void reset_recording(uint32_t position) {
+#if LIE_GLM53_INDEX_CANDIDATE_DIAG
+    diagnostic_head=NULL;
+#endif
     inventory_reset();
     final_identity_action=final_identity_checks=0;
     decode_groups=decode_resets=0;

@@ -112,6 +112,10 @@ The [benchmark capacity contract](docs/GLM53-LIE-BENCH.md) also distinguishes
 prompt length from output headroom: a 1M physical prompt plus TG128 exceeds
 the GLM provider's current 1M capacity, while the shared core caps capacity
 at 266,240.
+An [opt-in candidate-count diagnostic](docs/GLM53-INDEX-CANDIDATES.md) is
+prepared to measure how many approximate index rows need exact F32 refinement
+on the original model. Its per-layer read changes timing, so its PP/TG values
+must not be used as performance results; no long-context GPU run is claimed.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
 was tested on the original antirez GLM Q2 model with the same 16K physical

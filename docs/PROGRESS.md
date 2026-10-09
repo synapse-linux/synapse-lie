@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM index candidate-count diagnostic prepared — 2026-10-09 UTC
+
+A default-OFF bounded-WMMA diagnostic counts the approximate score rows that
+pass the exact-F32 refinement cutoff before refinement overwrites them. It
+reuses `GB_HEADS` until C17 reads the per-query counts, then the ordinary head
+projection reuses that buffer. Diagnostic-ON and default-OFF gfx1151 builds
+compile with GPU masked; four focused host tests pass, as do three ASan/UBSan
+host tests with LSAN disabled for the local ptrace failure. No GPU count,
+128K original-model rate, quality or speedup is claimed. The diagnostic
+synchronizes per DSA layer, so canonical PP/TG must use the uninstrumented
+binary. [Exact scope and gate](GLM53-INDEX-CANDIDATES.md).
+
 ## GLM index refinement grid screened offline — 2026-10-09 UTC
 
 The bounded-WMMA path launches 1,301,938,176 refinement CTAs across an

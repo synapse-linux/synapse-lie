@@ -155,6 +155,12 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
             reinterpret_cast<const int32_t *>(selected.data),query,weights,
             threshold+tile.maximum_offset/4,origin,tile.score_stride);
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+#if LIE_GLM53_INDEX_CANDIDATE_DIAG
+        hipLaunchKernelGGL(index_count_candidates,dim3(count),dim3(256),0,
+            g->stream,reinterpret_cast<unsigned *>(b[GB_HEADS]->data)+offset,
+            b[GB_SCORES]->data,threshold,origin,tile.score_stride);
+        s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+#endif
         hipLaunchKernelGGL(index_refine_scores,dim3(refine_x,count),dim3(256),0,
             g->stream,b[GB_SCORES]->data,
             reinterpret_cast<const __half *>(pool->data),query,weights,
@@ -234,6 +240,15 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
         for(unsigned j=0;j<i;++j)if(overlaps(all[i],all[j]))
             return fail(e,LIE_INVALID,"Aliased Flash batched DSA buffers");
     }
+#if LIE_GLM53_INDEX_CANDIDATE_DIAG
+    if(sparse && position+tokens>2048) {
+        if(!has(g,b[GB_HEADS],(size_t)tokens*sizeof(unsigned),true) ||
+           overlaps(b[GB_HEADS],g->routes_buffer))
+            return fail(e,LIE_INVALID,"Invalid Flash index diagnostic output");
+        for(unsigned i=0;i<16;++i)if(overlaps(b[GB_HEADS],all[i]))
+            return fail(e,LIE_INVALID,"Aliased Flash index diagnostic output");
+    }
+#endif
     hipLaunchKernelGGL(latent_store,dim3(tokens),dim3(512),0,g->stream,
         reinterpret_cast<__half *>(latent->data),b[GB_KV_NORM]->data,position);
     s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
@@ -327,6 +342,12 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
                 position,(unsigned)rows);
 #endif
             s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+#if LIE_GLM53_INDEX_CANDIDATE_DIAG
+            hipLaunchKernelGGL(index_count_candidates,dim3(tokens),dim3(256),0,
+                g->stream,reinterpret_cast<unsigned *>(b[GB_HEADS]->data),
+                b[GB_SCORES]->data,b[GB_ATTENDED]->data,position,(unsigned)rows);
+            s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+#endif
             hipLaunchKernelGGL(index_refine_scores,
                 dim3(std::min<unsigned>(((position+tokens)/4+7)/8,1024),tokens),
                 dim3(256),0,g->stream,b[GB_SCORES]->data,
