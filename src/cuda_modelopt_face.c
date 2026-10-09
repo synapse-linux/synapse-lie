@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* C17 operation order for pinned linear.py::Concat and weights.py::face. */
 #include "lie/cuda_modelopt_face.h"
+#include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
 static lie_status fail(lie_error *e,const char *message) {
@@ -14,6 +15,14 @@ static int span(lie_cuda_span s,uint64_t n,uint32_t align) {
 static int overlap(lie_cuda_span a,uint64_t an,lie_cuda_span b,uint64_t bn) {
     uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
     return an && bn && (x<=y?y-x<an:x-y<bn);
+}
+lie_status lie_cuda_modelopt_mx_fold_validate(const lie_cuda_modelopt_mx_fold_args *a,lie_error *e) {
+    if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
+       !a->stream || !a->scale_bytes || a->scale_bytes>(uint64_t)INT_MAX*256 ||
+       !span(a->scale,a->scale_bytes,16) || !span(a->scratch,4,4) ||
+       overlap(a->scale,a->scale_bytes,a->scratch,4))
+        return fail(e,"Invalid MXFP8 prompt exponent predicate spans or stream");
+    return LIE_OK;
 }
 lie_status lie_cuda_modelopt_column_copy_validate(const lie_cuda_modelopt_column_copy_args *a,lie_error *e) {
     if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
@@ -43,6 +52,20 @@ static lie_status run_plan(const lie_cuda_modelopt_face_args *a,
         *part=z.partial_bytes;return LIE_OK;
     }
     if(run->kind==LIE_QWEN_DENSE_MXFP8 || run->kind==LIE_QWEN_DENSE_FP8_BLOCK) {
+        if(a->prefill && run->kind==LIE_QWEN_DENSE_MXFP8) {
+            if(!run->mx_prompt_fold || run->mx_prompt_fold>2)
+                return fail(e,"MXFP8 first-prompt exponent predicate has not been resolved");
+            if(run->mx_prompt_fold==1) {
+                lie_cuda_nvfp4_prompt_args mm={.abi_version=1,.struct_bytes=sizeof(mm),
+                    .mode=LIE_CUDA_PROMPT_MXFP8,.tile=4,.m=a->m,.n=run->rows,
+                    .k=run->columns,.npad=run->padded_rows,.x_stride=a->x_stride,
+                    .scale=1.0,.stream=a->stream,.x=a->x,.weight=run->weight,
+                    .block_scale=run->scale,.output=output};
+                lie_cuda_nvfp4_prompt_sizes z;
+                lie_status s=lie_cuda_nvfp4_prompt_plan(&mm,&z,e);if(s!=LIE_OK)return s;
+                *part=0;return LIE_OK;
+            }
+        }
         lie_cuda_nvfp4_qmmf_args mm={.abi_version=1,.struct_bytes=sizeof(mm),
             .mode=run->kind==LIE_QWEN_DENSE_MXFP8?LIE_CUDA_QMMF_MXFP8:LIE_CUDA_QMMF_FP8G,
             .m=a->m,.n=run->rows,.k=run->columns,.npad=run->padded_rows,
@@ -63,7 +86,7 @@ lie_status lie_cuda_modelopt_face_plan(const lie_cuda_modelopt_face_args *a,
        !a->face->rows || a->face->rows>1048576 ||
        !a->face->columns || a->face->columns>1048576 ||
        a->x_stride<a->face->columns || a->x_stride>1048576 ||
-       a->compute_major<8)
+       a->compute_major<8 || a->prefill>1)
         return fail(e,"Invalid ModelOpt shared face geometry");
     uint64_t row=0,max_rows=0,max_part=0;
     for(uint32_t i=0;i<a->face->count;++i) {
@@ -134,6 +157,14 @@ static lie_status run_enqueue(const lie_cuda_modelopt_face_args *a,
             .stream=a->stream,.x=a->x,.weights=run->weight,
             .output=output,.partials=partials};
         return lie_cuda_qwen_bf16_mm_enqueue(&mm,e);
+    }
+    if(a->prefill && run->kind==LIE_QWEN_DENSE_MXFP8 && run->mx_prompt_fold==1) {
+        lie_cuda_nvfp4_prompt_args mm={.abi_version=1,.struct_bytes=sizeof(mm),
+            .mode=LIE_CUDA_PROMPT_MXFP8,.tile=4,.m=a->m,.n=run->rows,
+            .k=run->columns,.npad=run->padded_rows,.x_stride=a->x_stride,
+            .scale=1.0,.stream=a->stream,.x=a->x,.weight=run->weight,
+            .block_scale=run->scale,.output=output};
+        return lie_cuda_nvfp4_prompt_enqueue(&mm,e);
     }
     lie_cuda_nvfp4_qmmf_args mm={.abi_version=1,.struct_bytes=sizeof(mm),
         .mode=run->kind==LIE_QWEN_DENSE_MXFP8?LIE_CUDA_QMMF_MXFP8:LIE_CUDA_QMMF_FP8G,

@@ -41,6 +41,15 @@ typedef struct {
 } lie_cuda_nvfp4_slot_copy_args;
 lie_status lie_cuda_nvfp4_slot_copy_validate(const lie_cuda_nvfp4_slot_copy_args *,lie_error *);
 lie_status lie_cuda_nvfp4_slot_copy_enqueue(const lie_cuda_nvfp4_slot_copy_args *,lie_error *);
+/* Tensor.copy_ casts a BF16 shared-face result into the decode buffer's
+ * F32 slot. The prompt buffer is BF16 and uses slot_copy above. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,rows,slots,slot,width;
+    void *stream;
+    lie_cuda_span source,pairs;
+} lie_cuda_nvfp4_slot_bf16_f32_args;
+lie_status lie_cuda_nvfp4_slot_bf16_f32_validate(const lie_cuda_nvfp4_slot_bf16_f32_args *,lie_error *);
+lie_status lie_cuda_nvfp4_slot_bf16_f32_enqueue(const lie_cuda_nvfp4_slot_bf16_f32_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

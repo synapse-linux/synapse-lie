@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt mixed-face MoE and MXFP8 prefill dispatch — 2026-10-09
+
+The C17 ModelOpt face MoE composition now follows the pinned
+`nvfp4_moe.py::moe` stage order for a shared `Expert4` whose gate/up and down
+are MXFP8 or mixed block-FP8/BF16 faces. Routed FP4 gate/up and down retain the
+original grouped kernel; shared gate/up and down use their ordered face runs.
+The shared SwiGLU operation and slot assignments remain between those stages.
+For decode, the shared face returns BF16 and its assignment into the F32 pair
+buffer widens each value, matching the original `Tensor.copy_` conversion.
+Prompt pairs remain BF16.
+
+`Mx8Linear.prefill` selects the pinned prompt GEMM at tile 4 only when every
+E8M0 exponent byte in its padded scale array is in `[3,134]`; otherwise it
+uses the lane GEMM. The C17 face dispatch now expresses that branch and
+rejects prompt execution while the predicate is unresolved. A CUDA one-time
+predicate reads the original tiled scale array on the creator stream and
+publishes the choice after completion. The outer ModelOpt owner still needs to
+invoke it lazily before each face's first prompt and retain that choice. The
+plain BF16 face path and block-FP8 face path keep their existing dispatch.
+
+These blocks are not yet called by a complete ModelOpt model loader/forward.
+The local strict C17 syntax and whitespace checks passed; no CUDA compiler or
+leased GPU was used, so numerical and performance parity remain unverified.
+
 ## NVFP4 grouped expert numerical source — 2026-10-09
 
 The numerical body of pinned `cuda/nvfp4/experts.cu`, from `BLOCK4` through

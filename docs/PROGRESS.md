@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt mixed-face MoE source — 2026-10-09
+
+The native CUDA composition now covers shared MXFP8 and mixed block-FP8/BF16
+faces in the original MoE stage order. Decode widens the shared BF16 down
+result when assigning the F32 pair slot; prompt keeps BF16. MXFP8 prefill now
+has the original exponent predicate and tile-4 prompt/lane dispatch, with an
+explicit unresolved state until the outer model owner performs the
+first-prompt read. This is source conversion, not a running ModelOpt model:
+the serving binder still rejects ModelOpt, and CUDA build, numerical equality
+and performance have not been qualified. Local strict C17 syntax passed.
+
 ## ModelOpt BF16 embedding source — 2026-10-09
 
 The original one-table BF16 embedding path now has a C17/CUDA primitive that

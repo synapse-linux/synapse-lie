@@ -96,3 +96,17 @@ lie_status lie_cuda_nvfp4_slot_copy_validate(const lie_cuda_nvfp4_slot_copy_args
         return fail(e,LIE_INVALID,"Invalid shared expert slot copy GPU spans");
     return LIE_OK;
 }
+lie_status lie_cuda_nvfp4_slot_bf16_f32_validate(const lie_cuda_nvfp4_slot_bf16_f32_args *a,lie_error *e) {
+    if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
+       !a->rows || !a->width || a->rows>1048576 || a->width>1048576 ||
+       a->slots<2 || a->slots>1024 || a->slot>=a->slots || !a->stream ||
+       (uint64_t)a->rows*a->width>UINT32_MAX*256ull)
+        return fail(e,LIE_INVALID,"Invalid shared expert BF16 to F32 slot geometry or stream");
+    uint64_t source=(uint64_t)a->rows*a->width*2;
+    uint64_t destination=(((uint64_t)(a->rows-1)*a->slots+a->slot)*a->width+
+        a->width)*4;
+    if(!span(a->source,source,2) || !span(a->pairs,destination,4) ||
+       overlap(a->source,source,a->pairs,destination))
+        return fail(e,LIE_INVALID,"Invalid shared expert BF16 to F32 slot spans");
+    return LIE_OK;
+}

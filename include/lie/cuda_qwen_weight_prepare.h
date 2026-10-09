@@ -158,6 +158,9 @@ lie_status lie_cuda_qwen_modelopt_block_moe_prepare(lie_cuda_qwen_weight_prepare
 typedef struct {
     lie_qwen_dense_kind kind;
     uint32_t row_offset,rows,columns,padded_rows;
+    /* MXFP8 prefill: 0=predicate not read, 1=all E8M0 bytes in [3,134],
+     * 2=predicate false. The original reads this lazily on first prompt. */
+    uint32_t mx_prompt_fold;
     lie_cuda_span weight,scale;
 } lie_cuda_qwen_modelopt_face_run;
 typedef struct {

@@ -3,6 +3,7 @@
 #define LIE_CUDA_MODELOPT_FACE_H
 #include "lie/cuda_qwen_weight_prepare.h"
 #include "lie/cuda_nvfp4_qmmf.h"
+#include "lie/cuda_nvfp4_prompt.h"
 #include "lie/cuda_qwen_bf16_mm.h"
 #ifdef __cplusplus
 extern "C" {
@@ -12,7 +13,7 @@ extern "C" {
  * copy runs into ordered columns of [M,face.rows]. Optional FP8 prompt
  * quantization is a separate path. All operands are borrowed GPU spans. */
 typedef struct {
-    uint32_t abi_version,struct_bytes,m,x_stride,compute_major;
+    uint32_t abi_version,struct_bytes,m,x_stride,compute_major,prefill;
     const lie_cuda_qwen_modelopt_face_weights *face;
     void *stream;
     lie_cuda_span x,output,temporary,partials;
@@ -23,6 +24,18 @@ typedef struct {
 lie_status lie_cuda_modelopt_face_plan(const lie_cuda_modelopt_face_args *,lie_cuda_modelopt_face_sizes *,lie_error *);
 lie_status lie_cuda_modelopt_face_validate(const lie_cuda_modelopt_face_args *,lie_cuda_modelopt_face_sizes *,lie_error *);
 lie_status lie_cuda_modelopt_face_enqueue(const lie_cuda_modelopt_face_args *,lie_error *);
+/* Original Mx8Linear.prefill lazy fold predicate over the complete tiled E8M0
+ * scale buffer. Caller owns four-byte device scratch and a creator stream;
+ * this deliberately synchronizes once to publish the host choice (1 or 2).
+ * Run only on first prefill, then retain the result in mx_prompt_fold. */
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    void *stream;
+    lie_cuda_span scale,scratch;
+    uint64_t scale_bytes;
+} lie_cuda_modelopt_mx_fold_args;
+lie_status lie_cuda_modelopt_mx_fold_validate(const lie_cuda_modelopt_mx_fold_args *,lie_error *);
+lie_status lie_cuda_modelopt_mx_fold(const lie_cuda_modelopt_mx_fold_args *,uint32_t *out,lie_error *);
 /* Internal ordered Concat copy. The ABI is public so future C clients can
  * reuse it without binding an HTTP or benchmark layer. */
 typedef struct {
