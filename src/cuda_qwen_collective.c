@@ -276,7 +276,7 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
     TRY(gather(p,p->batch,e));
     for(uint32_t i=0;i<future_count;++i) {uint32_t accepted;TRY(prefetch(p,future+i,1,&accepted,e));}
     TRY(gather(p,p->batch+1,e));
-    TRY(lie_qcol_tables(p,e));p->phase=LIE_QCOL_IO;return LIE_OK;
+    p->phase=LIE_QCOL_IO;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,lie_error *e) {
     return begin(p,windows,count,NULL,0,0,NULL,0,0,e);
@@ -369,7 +369,14 @@ static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
     if(p->phase==LIE_QCOL_GRAMMAR)return lie_qcol_grammar_step(p,e);
     if(p->phase==LIE_QCOL_SAMPLING)return lie_qcol_sample_step(p,e);
     if(p->phase==LIE_QCOL_DRAFT_STAGE || p->phase==LIE_QCOL_DRAFT_DEVICE)return lie_qcol_draft_step(p,e);
-    if(p->phase==LIE_QCOL_IO) {uint32_t ready[2];for(unsigned r=0;r<2;++r)TRY(stage(p,p->batch+r,ready+r,e));if(ready[0] && ready[1])p->phase=LIE_QCOL_RUNNABLE;return LIE_OK;}
+    if(p->phase==LIE_QCOL_IO) {uint32_t ready[2];for(unsigned r=0;r<2;++r)TRY(stage(p,p->batch+r,ready+r,e));
+        if(ready[0] && ready[1]) {
+            /* Upstream stages decode and prompt rows before constructing
+             * gdn_multi.Tables and attn_multi.Step for their shared forward. */
+            TRY(lie_qcol_tables(p,e));p->phase=LIE_QCOL_RUNNABLE;
+        }
+        return LIE_OK;
+    }
     if(p->phase==LIE_QCOL_RUNNABLE) {
         if(!p->embedded) {TRY(lie_qcol_embed(p,e));p->embedded=1;return LIE_OK;}
         if(p->layer<p->c->layers)return lie_qcol_layer(p,e);

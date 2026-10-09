@@ -16,6 +16,14 @@ in matched runs. MTP and vision integration belong to other forks.
 
 The marks below distinguish implemented source from an accepted 1:1 result:
 
+- [x] Match the patched `MultiDecoder.round` staging/table order for the
+  collective decode path: stage decode and prompt windows first, then create
+  GDN pending-row and attention pointer tables before the shared forward.
+  The native owner previously created these tables in `begin`, before PLE
+  staging had completed. The HOST fixture now checks the delayed cycle start
+  and borrows next-round pending rows only after staging. All nine collective
+  HOST CTests pass in regular and ASan/UBSan builds (`detect_leaks=0` under
+  ptrace). This is a source-order check; CUDA/model State and speed remain open.
 - [x] Select the patched MLX recipe's collective executor by default in the
   production CUDA benchmark, including C1 AR. Explicit `--gdn-flow eager` and
   `--gdn-flow serial` remain comparison controls; the separate ModelOpt client

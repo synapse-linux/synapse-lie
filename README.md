@@ -1134,8 +1134,10 @@ The current benchmark caller distinguishes a queued foreground request at the
 configured slot limit (five for C1) from a request held after `NoRoom`,
 matching the original
 `Scheduler.arrived` decision between prompt-only fill passes in source.
-This caller correction has regular and ASan/UBSan HOST object builds only;
-the focused HOST ownership/sanitizer and report checks predate it. The actual CUDA
+The collective owner now creates its GDN and attention tables after both
+decode and prompt staging, as `MultiDecoder.round` does. Nine focused HOST
+collective CTests pass in regular and ASan/UBSan builds; no current CUDA model
+comparison qualifies this new source-order correction. The actual CUDA
 checkpoint builds on .158 and its C1 8K/256 runs match all 256 greedy output
 IDs from unchanged TensorFold. The one-to-one conversion now also shows
 positive same-input observations after restoring original request/cache

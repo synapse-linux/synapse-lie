@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Collective decode staging and table order — 2026-10-09
+
+The C17 collective owner now waits for both decode and prompt staging before
+creating its GDN pending-row cycle and attention pointer tables, matching the
+pinned `MultiDecoder.round` order. Previously `begin` created the tables before
+PLE staging finished. The HOST fixture checks that no cycle is active after
+`begin` and that decode tables exist after staging. Its tiled-HC and CUDA
+metadata stubs were brought up to date; the verification fixture now borrows
+next-round pending rows after the delayed table creation. Nine focused CTests
+pass in both regular and ASan/UBSan builds with leak detection disabled under
+the current ptrace environment. Intermediate build/test failures and their
+actual exits are retained in local `evidence/collective-stage-tables-host-r1/`.
+No CUDA model run or performance comparison was performed.
+
 ## Patched MLX collective benchmark default — 2026-10-09
 
 The production CUDA `synapse-lie-bench` now selects `--gdn-flow collective`
