@@ -23,8 +23,16 @@ and the text frontend on their separate tracks.
   order, including resident HC parameters and startup memory peak.
 - [ ] Match C1 prompt ordering, admission, fill guard, pass length, end-row
   limit and read-ahead decisions across more than the observed request.
-- [ ] Match staged decode/prompt rows and mixed-layer launch order with two or
-  more active streams; the 8K/64K numerical witnesses were C1.
+- [x] Match the selected mixed-layer source order for two or more active
+  streams. `compute_mixed` embeds decode then prompt rows, runs decode and
+  prompt pre-MoE separately per layer, appends decode `mixed` after the
+  prompt prefix, launches one grouped expert pass, slices the pending result
+  back to both roles and finishes decode before prompt. The C17 collective
+  stages both roles before GDN/attention tables, then `lie_qcol_embed`,
+  `lie_qcol_layer` and `lie_qcol_finish` follow that order; the prompt buffer
+  supplies the combined MoE rows and both pending slices. This is source
+  selection only: the current 8K/64K intermediate witnesses were C1, so
+  current-build mixed numerical and timing acceptance remain open.
 - [ ] Match GDN prompt front/chain/back operands, cuts and State-bank flips.
 - [ ] Match GDN collective pending-tree, replay, kept-row fold and prefix
   acceptance at each selected branch.
