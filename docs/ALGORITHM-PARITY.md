@@ -41,6 +41,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   original PTX and cubin dataflow confirm the mean, epsilon, root and reciprocal
   chain, matching the existing native helper at source level. Current native
   machine code and values remain open.
+- [x] Selected QSA pooling now uses the inspected original SM121 cubin's
+  local `FMUL` plus three dependent `FFMA` square contraction pattern and
+  fused `1/128` mean plus epsilon before the RMS root. Native previously split
+  the last square and mean division/addition. This is source correspondence
+  for one original specialization; cubin BF16 mean additions versus pinned
+  Python FP32 casts, native machine code and values remain open.
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,
@@ -2212,8 +2218,9 @@ the actual-client checklist above; they do not replace its acceptance gates.
   GDN/expert `expf` semantics remain. Source is uncompiled/unrun; installed
   generated-math and numerical/performance acceptance remains deferred.
 - [x] Shared FP32 normalization bodies selected by HC/RMS, PLE, attention
-  preparation and QSA pooling. FMA and separate division/add mean sequences,
-  approximate-root FTZ binding and original reciprocal/BF16 positions remain
+  preparation and QSA pooling. FMA for pooling and separate division/addition
+  for preparation, plus the other caller bindings, approximate-root FTZ
+  binding and original reciprocal/BF16 positions remain
   explicit. Extraction adds no new operation/launch policy; generated-math
   correspondence and current model acceptance remain postponed.
 - [ ] Deferred validation: original/native HC decode asynchronous staging and implicit

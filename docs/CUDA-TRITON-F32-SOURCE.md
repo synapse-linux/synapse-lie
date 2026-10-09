@@ -52,14 +52,14 @@ than globally substituting every exponential in the engine.
 
 ## Shared normalization extraction
 
-The subsequent source increment adds `sqrt_approx_ftz`, `inverse_rms_fma`
-and `inverse_rms_divide` to the same private helper. It extracts the existing
-native operations without selecting a different numerical policy:
+The initial source increment added `sqrt_approx_ftz`, `inverse_rms_fma`
+and `inverse_rms_divide` to the same private helper. Subsequent inspection of
+the executed original QSA pool cubin corrected that caller's initial binding:
 
 | Callers | Retained sequence before reciprocal |
 | --- | --- |
-| HC normalization and RMS via `hc_reduce.cuh`, PLE gate/convolution | RN FMA of total and the original FP32 dimension reciprocal with epsilon, then `sqrt.approx.ftz.f32` |
-| Attention preparation and QSA pooling | `div.full.f32(total, dims)`, RN addition of epsilon, then `sqrt.approx.ftz.f32` |
+| HC normalization and RMS via `hc_reduce.cuh`, PLE gate/convolution, QSA pooling | RN FMA of total and the original FP32 dimension reciprocal with epsilon, then `sqrt.approx.ftz.f32` |
+| Attention preparation | `div.full.f32(total, dims)`, RN addition of epsilon, then `sqrt.approx.ftz.f32` |
 
 The retained Python source and original `_ple_gate.ptx`
 (SHA-256 `023ccee3b483534c8b234894d6b118c9053347c49680e25b2b0b8a574a3d29a6`)
@@ -77,19 +77,22 @@ compilation and numerical acceptance remain open.
 The source helpers finish with `div.full.f32(1, root)`; PTXAS may lower this to
 the original cubin's reciprocal instruction. HC/RMS launchers still provide
 their existing reciprocal. Preparation
-retains dynamic head width128/256; pooling retains128. Their ordered square
-reductions, BF16 primary/partner boundaries and complete operand producers
-are unchanged. QSA means and final score divisions reuse the shared divide.
+retains dynamic head width128/256; pooling retains128. The square-reduction
+contraction was corrected in both kernels; their BF16 primary/partner
+boundaries and complete operand producers are unchanged. QSA means and final
+score divisions reuse the shared divide.
 PLE's signed-root gate reuses the shared approximate root; its constant
 `sqrtf(dims)` score scaling remains separate.
 
 The retained original `_prep_row` and `_pool_block` sources express
-`1 / sqrt(sum / width + eps)`. The current helper preserves each existing
-native binding rather than inferring installed contraction from that formula.
+`1 / sqrt(sum / width + eps)`. The helper now selects the executed contraction
+observed in the inspected cubin for each caller; the Python expression alone
+does not determine the contraction.
 Actual original/native instruction and rounding correspondence remains part of
-the postponed campaign. The recorded source inspection found historical cache
-paths absent locally; no remote cache lookup or new compiler/model execution
-was used to fill that gap. [Extraction identities](../third_party/tensorfold-normalization-source-audit.json).
+the postponed campaign. At the initial source extraction, historical cache
+paths were absent locally; later read-only inspection of existing `.158`
+artifacts supplied the cubin findings below. No compiler/model execution was
+used. [Extraction identities](../third_party/tensorfold-normalization-source-audit.json).
 
 A later read-only retrieval of the already cached, hash-matched SM121
 `_attn_prep.ptx` resolves the **PTX-level preparation sequence** for one
@@ -114,6 +117,20 @@ x3². It now uses an explicit `__fmaf_rn` for that last term, retaining the
 same x1/x0/x2/x3 order and the existing inter-lane butterfly. This is a
 source correction to match executed original arithmetic, with current native
 compilation and exact values still unverified.
+
+The separately inspected original `_pool` cubin executes `FMUL` followed by
+three dependent `FFMA` operations for each lane's four BF16 pooling means
+(offsets `0x06a0`–`0x06f0`), then the 16/8/4/2/1 butterfly. The native pool's
+last square previously used a separate multiply/add; it now uses `__fmaf_rn`.
+The original reduced sum enters `FFMA(sum, 0.0078125, epsilon)` at `0x24e0`,
+immediately followed by `MUFU.SQRT` and a later reciprocal. The native pool
+therefore selects `inverse_rms_fma` with the exact FP32 `1/128` constant. This
+is a correction to the previous source-only assumption that pooling shared
+preparation's separate division/addition. Current native SASS and values are
+unverified. The cubin mean producer also contains BF16 `FHADD` instructions,
+while pinned Python casts each input to FP32 before summing; exact
+source-to-compiler and native numerical correspondence remains open.
+[Original-cubin receipt](benchmarks/2026-10-09/qsa-pool-cubin-readonly.json).
 
 ## Contracts and provenance
 

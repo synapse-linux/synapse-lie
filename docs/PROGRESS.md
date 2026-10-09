@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX QSA pooling cubin correction — 2026-10-09
+
+Read-only disassembly of the already cached original SM121 `_pool` cubin shows
+one `FMUL` and three dependent `FFMA` instructions for each lane's local
+four-square sum. It also shows `FFMA(sum, 1/128, epsilon)` before the RMS
+root. Native QSA pooling now contracts the final square with `__fmaf_rn` and
+uses the fused-mean helper. The prior separate mean division/addition was a
+source-only assumption that the executed cubin disproves for this
+specialization. No build, GPU/model run or test occurred. Current native SASS,
+exact values and model/performance parity remain open.
+[Read-only receipt](benchmarks/2026-10-09/qsa-pool-cubin-readonly.json).
+
 ## Patched MLX attention preparation normalization PTX — 2026-10-09
 
 One already cached TensorFold SM121 `_attn_prep.ptx` was copied read-only from

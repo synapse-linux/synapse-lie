@@ -26,9 +26,9 @@ __device__ __forceinline__ float sqrt_approx_ftz(float x) {
     asm("sqrt.approx.ftz.f32 %0,%1;" : "=f"(out) : "f"(x));
     return out;
 }
-// Preserve the existing normalization bindings explicitly. HC/RMS and PLE
-// use the fused mean; preparation/pooling use separate division and addition.
-// Source extraction does not prove these bindings match every installed kernel.
+// HC/RMS and inspected original PLE/QSA pool cubins use a fused mean;
+// inspected attention preparation retains separate division/epsilon addition.
+// Other installed specializations and native machine code remain unverified.
 __device__ __forceinline__ float inverse_rms_fma(float total,float reciprocal_dims,float epsilon) {
     return divide(1.f,sqrt_approx_ftz(__fmaf_rn(total,reciprocal_dims,epsilon)));
 }

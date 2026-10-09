@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Peer-reported `.157` Q2 diagnosis closure — 2026-10-09
+
+The operator reports `halo-q2-reasoning-diagnosis-20261009-r1` collected with
+SHA-256 `aa3af722c4a6507809fc6d7141fb55bb245f6cf2341645f35528f716043ac927`;
+independent review count is 0, raw SSE was verified, run exit is 0 and five
+requests completed. Strong-closure SHA-256 is
+`8fd2e21a76262813ad68d26c3c092c338c05d3e9c5f3b15b0477e0121d1937e7`;
+release5FD SHA-256 is
+`636d6578ddbf5e71a586f5915ca4ae53e906d25fb8fa6e4d7d8d26ca90e2776a`.
+Two scans found own PID/start identities and process groups absent, no own
+container, empty KFD, ports 8000/19880 free, eight model stats unchanged and
+five original leases verified free/released. Root declares no own `.157` job,
+FD, lease, waiter, reservation or future grant. This peer report is not
+independent LIE qualification or a new `.157` admission.
+
 ## Peer-reported `.157` Q2 Core-19 closure — 2026-10-09
 
 The operator reports `halo-reasoning-core19-q2-20261009-r1` collected with

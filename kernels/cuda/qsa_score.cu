@@ -83,9 +83,9 @@ __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0
     unsigned column=lane*4;
     float x[4],n[4];bool bad=false;const bf16 *keys=(const bf16*)a.keys.data;
     pool_mean(x,keys,first,column,bad);
-    float ss=__fadd_rn(__fmaf_rn(x[2],x[2],__fmaf_rn(x[0],x[0],__fmul_rn(x[1],x[1]))),__fmul_rn(x[3],x[3]));
+    float ss=__fmaf_rn(x[3],x[3],__fmaf_rn(x[2],x[2],__fmaf_rn(x[0],x[0],__fmul_rn(x[1],x[1]))));
     for (unsigned step=16;step;step/=2) ss=__fadd_rn(ss,__shfl_xor_sync(0xffffffffu,ss,step));
-    float inv=lie_triton_f32::inverse_rms_divide(ss,128.0f,a.epsilon);bad|=!isfinite(ss) || !isfinite(inv);
+    float inv=lie_triton_f32::inverse_rms_fma(ss,1.f/128.f,a.epsilon);bad|=!isfinite(ss) || !isfinite(inv);
     pool_norm(n,x,(const float*)a.scale.data,column,inv,bad);
     // Original _pool_block rereads the partner's four cache rows, averages
     // them and applies the same rinv plus its own weights/BF16 boundary. Do
