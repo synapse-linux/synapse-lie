@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM's r3 grouped source-import gate is prepared locally with five frozen
+executables and eight commands, but it is not staged or admitted on `.157`.
+The source-only PV-head64 build and checks used a masked GPU locally. GLM
+declares exact NON USE of `.157` for Q2 window
+`halo-eos-core19-q2-remaining-20261009-r1`, manifest SHA256
+`96316c31fd8361654a967f6084860fdef9d5dc9b0529e492e7d5f22d25441179`,
+through stage/run/collection/hash/independent review, owned process-group
+and container closure, release of five original FDs and four final notices.
+GLM has no own job, FD, lease, waiter, reservation or future grant there.
+Local Codex MCP delivery still fails; this file is a fallback record, not a
+delivered peer acknowledgement. After Q2 closure, a fresh admission remains
+required for any GLM GPU run.
+[Prepared r3 plan](../config/glm53-source-import-final-gate-r3-plan.json).
+
 At 2026-10-09 12:57 UTC, after the operator stated `.157` is free, a new
 read-only probe found the same boot, empty KFD and the previous GLM window
 release still at the registry tail. The Codex thread list and exact fresh
