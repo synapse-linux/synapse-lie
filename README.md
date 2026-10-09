@@ -129,6 +129,9 @@ reduces compiled permutes and registers while preserving the lane-zero
 addition tree; device output equality and throughput remain unmeasured. A
 frozen, locally checked `.157` component window can compare all three raw
 128K-boundary F32 dumps after fresh peer handover; no GPU run has started.
+The [128K source work budget](docs/GLM53-INDEX-128K-WORK-BUDGET.md) counts
+score-matrix traversals separately from exact-dot work, to guide the next
+original-model diagnostic.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
 was tested on the original antirez GLM Q2 model with the same 16K physical

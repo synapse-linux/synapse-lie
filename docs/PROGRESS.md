@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM 128K score-matrix work bound — 2026-10-09 UTC
+
+Source counts show 23,616,198,144 approximate index-score cells across 11
+DSA layers for a complete 128K physical prompt, 65.006 times the 16K count.
+The current score write, preview selector, refinement scan and final selector
+each traverse these cells: at least 351.909 GiB of logical F32 cell accesses,
+not measured DRAM or runtime. The minimum exact-dot work grows only 9 times.
+This makes original-model candidate counts the decisive next diagnostic for
+choosing between candidate compaction and tighter numerical bounds; DPP
+component times alone cannot answer that question. The `.157` registry still
+ended in Q2 r7 release with empty KFD at 22:21 UTC, but exact peer handover
+remains incomplete, so no GPU run was started.
+[Formula, limits and saved 16K trace context](GLM53-INDEX-128K-WORK-BUDGET.md).
+
 ## GLM DPP comparison staged locally, waiting for exact peer handover — 2026-10-09 UTC
 
 Q2 r7 has released its `.157` window; the same-boot registry tail and release
