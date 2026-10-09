@@ -44,14 +44,24 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
     }
     outputs=calloc((size_t)o->users*o->outputs,sizeof(*outputs));times=calloc((size_t)o->users*o->outputs,sizeof(*times));if(!outputs || !times) {status=3;goto done;}
     start=now_ns();setup_ns=start-setup;
+    /* MultiDecoder.round calls _make_room once. Its _fill can then run
+     * several standalone prompt passes and join the first decode in the
+     * same logical round, unless a queued request asks it to yield. */
+    uint32_t filling_round=0,held_request=0;
     for(uint32_t finished=0;finished<o->users;) {
         if(interrupted || now_ns()-start>(uint64_t)o->timeout*1000000000) {status=interrupted?130:124;goto done;}
-        for(uint32_t i=0;i<o->users;++i)if(!done[i] && !admitted[i]) {
-            uint32_t accepted=0;COLLECT(lie_cuda_qwen_collective_admit(*owner,n,o->outputs,slot+i,limits+i,&accepted,&error),"collective request admission");
-            if(!accepted)break;
-            admitted[i]=1;user_for_slot[slot[i]]=i;
+        uint32_t active=0;
+        if(!filling_round) {
+            held_request=0;
+            for(uint32_t i=0;i<o->users;++i)active+=admitted[i] && !done[i];
         }
-        COLLECT(lie_cuda_qwen_collective_make_room(*owner,&error),"collective round room");
+        for(uint32_t i=0;!filling_round && i<o->users;++i)if(!done[i] && !admitted[i]) {
+            if(active==plan->collective.slots)break;
+            uint32_t accepted=0;COLLECT(lie_cuda_qwen_collective_admit(*owner,n,o->outputs,slot+i,limits+i,&accepted,&error),"collective request admission");
+            if(!accepted){held_request=1;break;}
+            ++active;admitted[i]=1;user_for_slot[slot[i]]=i;
+        }
+        if(!filling_round)COLLECT(lie_cuda_qwen_collective_make_room(*owner,&error),"collective round room");
         COLLECT(lie_cuda_qwen_collective_admission_snapshot(*owner,&admission,&error),"collective admission progress");
         if(admission.policy.gate.held_bytes>peak_held)peak_held=admission.policy.gate.held_bytes;
         for(uint32_t i=0;i<o->users;++i)if(admitted[i] && !done[i]) {
@@ -82,6 +92,7 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
              * memory gate holds an admitted stream, but not for a lone NoRoom. */
             uint32_t owned=0;for(uint32_t i=0;i<o->users;++i)owned+=admitted[i] && !done[i];
             if(!owned) {fputs("Collective admission has no live stream\n",stderr);status=3;goto done;}
+            filling_round=0;
             struct pollfd fd={lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0};
             if(wait_for(&fd,1,100)<0) {status=3;goto done;}
             lie_wake_events events;COLLECT(lie_wake_drain(notice,&events,&error),"collective idle admission wake");
@@ -166,6 +177,10 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
             if(counts[i]==limits[i] || eos) {done[i]=1;finish[i]=eos?1:2;end_ns[i]=published;++finished;COLLECT(lie_cuda_qwen_collective_reset(*owner,slot[i],&error),"completed slot retirement");}
         }
         if(role_rows[0] && !timed)COLLECT(lie_cuda_qwen_collective_prompt_timed(*owner,now_ns()-round_start,&error),"original decode round timing");
+        uint32_t waiting=0,ready_slots[BENCH_USERS],joined_live=0;
+        for(uint32_t i=0;i<o->users;++i)waiting+=!done[i] && !admitted[i];
+        COLLECT(lie_cuda_qwen_collective_decode_select(*owner,ready_slots,BENCH_USERS,&joined_live,&error),"joined live selection");
+        filling_round=!live_n && pieces_n && (joined_live || waiting==held_request);
     }
     if(memory_ends)status=3;
     end=now_ns();rounds=snapshot.rounds-initial.rounds;moes=snapshot.moe_launches-initial.moe_launches;mixed=snapshot.mixed_layers-initial.mixed_layers;

@@ -23,6 +23,11 @@ and the text frontend on their separate tracks.
   order, including resident HC parameters and startup memory peak.
 - [ ] Match C1 prompt ordering, admission, fill guard, pass length, end-row
   limit and read-ahead decisions across more than the observed request.
+  The comparison benchmark now retains one admission/`make_room` decision
+  across consecutive standalone fill passes and the first joined decode,
+  matching the patched `MultiDecoder.round` control flow. This source fix
+  still needs a current multi-request execution witness before closing the
+  item.
 - [x] Match the selected mixed-layer source order for two or more active
   streams. `compute_mixed` embeds decode then prompt rows, runs decode and
   prompt pre-MoE separately per layer, appends decode `mixed` after the

@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX collective comparison fill-round control — 2026-10-10
+
+The comparison client in `tools/cuda-bench-collective.h` now retains one
+admission and `make_room` decision across standalone prompt passes and the
+first joined decode, as patched `MultiDecoder.round`/`_fill` does. It also
+yields after a pass when an unadmitted queued request exists, while retaining
+the original held-request distinction. The active roadmap's C1 prompt
+ordering item remains open pending current multi-request execution. No GPU
+run, benchmark result or performance claim follows from this source edit.
+
 ## Patched MLX QSA selected-source boundary — 2026-10-10
 
 The active [1:1 roadmap](ALGORITHM-PARITY.md) now records source-level
