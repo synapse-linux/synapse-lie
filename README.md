@@ -9,6 +9,13 @@ GPU allocations, while a changed profile rebuilds only the idle sampler
 owners before the prompt starts. This source path has not yet been qualified
 against original-weight CUDA inference or matched throughput.
 
+The serial path also accepts prepared grammar/mask and probability/capture
+owners for a reply. It masks the first and subsequent text logits before
+sampling, captures the selected token's raw logprob before releasing logits,
+and advances grammar only after the selected token is accepted. These owners
+use the model's existing CUDA queue; no extra inference thread is introduced.
+This wiring still needs CUDA lifetime and numerical qualification.
+
 The startup synthetic warm follows TensorFold's zero-token prompt,
 one-token-early kept point, first sample and State reset before client loans.
 Graph capture qualification and GPU parity tests remain open.
@@ -38,8 +45,9 @@ evidence.
 The model owner also exposes a C17 serial autoregressive request controller.
 It joins fresh prefill to one-row sampled decode, emits each token only after
 its CUDA completion, and waits for the client to take that token before
-submitting the next window. This is a text-only, no-MTP path; cancellation,
-grammar, probabilities and complete OpenAI request semantics remain open.
+submitting the next window. This is a text-only, no-MTP path; in-flight
+cancellation, request-level grammar/collector construction and complete
+OpenAI request semantics remain open.
 It reserves `depth+1` context positions and caps the reply before prefill,
 matching the original serial request limit.
 A client can stop after taking any token, before the next GPU forward starts,

@@ -28,6 +28,8 @@ struct lie_cuda_modelopt_prefill {
     lie_cuda_modelopt_layer_args *layers;
     lie_cuda_modelopt_compute_args output;
     lie_draft_sampling sampling;
+    lie_cuda_modelopt_reply reply;
+    lie_grammar_window grammar_window;
     lie_cuda_modelopt_kept_point kept;
     lie_cuda_modelopt_kept_point stop_scratch;
     int64_t kept_history[LIE_QWEN_NGRAM_MAX];
@@ -186,12 +188,16 @@ static lie_status kept_allocate_point(lie_cuda_modelopt_prefill *r,
 static lie_status begin(lie_cuda_modelopt_prefill *r,
     const int32_t *tokens,uint32_t count,uint32_t keep_at,
     const uint32_t *stops,size_t stop_count,
-    lie_cuda_modelopt_prefill_keep_fn keep,void *context,lie_error *e) {
+    lie_cuda_modelopt_prefill_keep_fn keep,void *context,
+    const lie_cuda_modelopt_reply *reply,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_MODELOPT_PREFILL_IDLE || !tokens || !count ||
        count>r->view.layout->options.capacity || keep_at>count ||
        r->kept_allocated || (stop_count && !stops))
         return fail(e,LIE_INVALID,"Invalid ModelOpt fresh prompt");
+    if(reply && ((!!reply->grammar)!=(!!reply->mask) ||
+       (!!reply->probabilities)!=(!!reply->capture)))
+        return fail(e,LIE_INVALID,"Incomplete ModelOpt prefill reply controls");
     uint32_t has_stop=0,has_other_stop=0;
     for(size_t i=0;i<stop_count;++i)
         if(stops[i]>0 && stops[i]<count) {
@@ -226,23 +232,30 @@ static lie_status begin(lie_cuda_modelopt_prefill *r,
     r->stops=stops;r->stop_count=stop_count;
     r->keep=keep;r->keep_context=context;
     r->active_kept=NULL;r->active_point=0;
+    r->reply=reply?*reply:(lie_cuda_modelopt_reply){0};
     r->phase=LIE_MODELOPT_PREFILL_WINDOW;return LIE_OK;
 }
 lie_status lie_cuda_modelopt_prefill_begin(lie_cuda_modelopt_prefill *r,
     const int32_t *tokens,uint32_t count,lie_error *e) {
-    return begin(r,tokens,count,0,NULL,0,NULL,NULL,e);
+    return begin(r,tokens,count,0,NULL,0,NULL,NULL,NULL,e);
+}
+lie_status lie_cuda_modelopt_prefill_begin_reply(lie_cuda_modelopt_prefill *r,
+    const int32_t *tokens,uint32_t count,
+    const lie_cuda_modelopt_reply *reply,lie_error *e) {
+    if(!reply)return fail(e,LIE_INVALID,"Missing ModelOpt prefill reply controls");
+    return begin(r,tokens,count,0,NULL,0,NULL,NULL,reply,e);
 }
 lie_status lie_cuda_modelopt_prefill_begin_kept(lie_cuda_modelopt_prefill *r,
     const int32_t *tokens,uint32_t count,uint32_t keep_at,lie_error *e) {
     if(!keep_at)return fail(e,LIE_INVALID,"ModelOpt kept prompt needs a positive point");
-    return begin(r,tokens,count,keep_at,NULL,0,NULL,NULL,e);
+    return begin(r,tokens,count,keep_at,NULL,0,NULL,NULL,NULL,e);
 }
 lie_status lie_cuda_modelopt_prefill_begin_stops(lie_cuda_modelopt_prefill *r,
     const int32_t *tokens,uint32_t count,uint32_t keep_at,
     const uint32_t *stops,size_t stop_count,
     lie_cuda_modelopt_prefill_keep_fn keep,void *context,lie_error *e) {
     if(!stop_count)return fail(e,LIE_INVALID,"ModelOpt stops require at least one point");
-    return begin(r,tokens,count,keep_at,stops,stop_count,keep,context,e);
+    return begin(r,tokens,count,keep_at,stops,stop_count,keep,context,NULL,e);
 }
 static lie_status begin_resume(lie_cuda_modelopt_prefill *r,
     const int32_t *tokens,uint32_t count,const uint32_t *stops,
@@ -354,6 +367,33 @@ static lie_status next_window(lie_cuda_modelopt_prefill *r,lie_error *e) {
     if(s==LIE_OK && accepted)r->flow_active=1;
     return s;
 }
+static lie_status sample_first_begin(lie_cuda_modelopt_prefill *r,lie_error *e) {
+    r->starts[0]=0;r->starts[1]=1;r->slot=0;
+    r->sample_position=r->total;
+    lie_cuda_sampling_streams_args a={
+        .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,.struct_bytes=sizeof(a),
+        .streams=1,.source_rows=1,.single=1,
+        .logits=r->output.finish.head.output,
+        .guard=r->view.faults->device_result,
+        .starts=r->starts,.slots=&r->slot,.positions=&r->sample_position};
+    lie_status s=lie_cuda_sampling_streams_begin(r->sampler,&a,&r->sample_ticket,e);
+    if(s==LIE_OK)r->phase=LIE_MODELOPT_PREFILL_SAMPLE;
+    return s;
+}
+static lie_status finish_first(lie_cuda_modelopt_prefill *r,
+    uint32_t *ready,lie_error *e) {
+    lie_status s;
+    if(r->reply.grammar) {
+        s=lie_grammar_advance(r->reply.grammar,&r->first,1,e);
+        if(s!=LIE_OK)return s;
+    }
+    s=lie_cuda_modelopt_flow_output_retire(r->flow,e);
+    if(s!=LIE_OK)return s;
+    r->output_held=0;r->flow_active=0;
+    s=lie_cuda_modelopt_resources_retire(r->resources,r->ticket,e);
+    if(s!=LIE_OK)return s;
+    r->held=0;r->phase=LIE_MODELOPT_PREFILL_DONE;*ready=1;return LIE_OK;
+}
 lie_status lie_cuda_modelopt_prefill_advance(lie_cuda_modelopt_prefill *r,
     uint32_t *ready,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
@@ -389,17 +429,32 @@ lie_status lie_cuda_modelopt_prefill_advance(lie_cuda_modelopt_prefill *r,
             r->output_held=0;r->flow_active=0;
             r->committed=after;r->prefetched=0;return LIE_OK;
         }
-        r->starts[0]=0;r->starts[1]=1;r->slot=0;
-        r->sample_position=r->total;
-        lie_cuda_sampling_streams_args a={
-            .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,.struct_bytes=sizeof(a),
-            .streams=1,.source_rows=1,.single=1,
-            .logits=r->output.finish.head.output,
-            .guard=r->view.faults->device_result,
-            .starts=r->starts,.slots=&r->slot,.positions=&r->sample_position};
-        s=lie_cuda_sampling_streams_begin(r->sampler,&a,&r->sample_ticket,e);
+        r->committed=after;
+        if(r->reply.grammar) {
+            const int32_t root=0,parent=-1;
+            s=lie_grammar_prepare(r->reply.grammar,&root,&parent,1,
+                &r->grammar_window,e);
+            if(s!=LIE_OK)return poison(r,s);
+            const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(
+                r->view.catalogue);
+            s=lie_cuda_grammar_mask_begin(r->reply.mask,
+                r->output.finish.head.output,cfg->vocab,0,
+                &r->grammar_window,r->view.faults->device_result,e);
+            if(s!=LIE_OK)return poison(r,s);
+            r->phase=LIE_MODELOPT_PREFILL_MASK;return LIE_OK;
+        }
+        s=sample_first_begin(r,e);
         if(s!=LIE_OK)return poison(r,s);
-        r->committed=after;r->phase=LIE_MODELOPT_PREFILL_SAMPLE;return LIE_OK;
+        return LIE_OK;
+    }
+    if(r->phase==LIE_MODELOPT_PREFILL_MASK) {
+        uint32_t submitted=0;
+        s=lie_cuda_grammar_mask_observe(r->reply.mask,&submitted,e);
+        if(s!=LIE_OK)return poison(r,s);
+        if(!submitted)return LIE_OK;
+        s=sample_first_begin(r,e);
+        if(s!=LIE_OK)return poison(r,s);
+        return LIE_OK;
     }
     if(r->phase==LIE_MODELOPT_PREFILL_SAMPLE) {
         uint32_t done=0;
@@ -409,12 +464,37 @@ lie_status lie_cuda_modelopt_prefill_advance(lie_cuda_modelopt_prefill *r,
         s=lie_cuda_sampling_streams_take(r->sampler,r->sample_ticket,&r->first,1,e);
         if(s!=LIE_OK)return poison(r,s);
         r->sample_ticket=(lie_cuda_sampling_streams_ticket){0};
-        s=lie_cuda_modelopt_flow_output_retire(r->flow,e);
+        if(r->reply.grammar) {
+            s=lie_cuda_grammar_mask_take(r->reply.mask,e);
+            if(s!=LIE_OK)return poison(r,s);
+        }
+        if(r->reply.probabilities) {
+            const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(
+                r->view.catalogue);
+            s=lie_cuda_logprob_capture_binding(r->reply.capture,r->memory,
+                r->completion,cfg->vocab,1,1,r->reply.probabilities,e);
+            if(s!=LIE_OK)return poison(r,s);
+            s=lie_cuda_logprob_capture_begin(r->reply.capture,
+                r->output.finish.head.output,1,&r->first,
+                &r->sample_position,NULL,1,r->view.faults->device_result,
+                r->reply.probabilities,e);
+            if(s!=LIE_OK)return poison(r,s);
+            r->phase=LIE_MODELOPT_PREFILL_CAPTURE;return LIE_OK;
+        }
+        s=finish_first(r,ready,e);
         if(s!=LIE_OK)return poison(r,s);
-        r->output_held=0;r->flow_active=0;
-        s=lie_cuda_modelopt_resources_retire(r->resources,r->ticket,e);
+        return LIE_OK;
+    }
+    if(r->phase==LIE_MODELOPT_PREFILL_CAPTURE) {
+        uint32_t done=0;
+        s=lie_cuda_logprob_capture_observe(r->reply.capture,&done,e);
         if(s!=LIE_OK)return poison(r,s);
-        r->held=0;r->phase=LIE_MODELOPT_PREFILL_DONE;*ready=1;return LIE_OK;
+        if(!done)return LIE_OK;
+        s=lie_cuda_logprob_capture_take(r->reply.capture,e);
+        if(s!=LIE_OK)return poison(r,s);
+        s=finish_first(r,ready,e);
+        if(s!=LIE_OK)return poison(r,s);
+        return LIE_OK;
     }
     if(r->phase==LIE_MODELOPT_PREFILL_DONE) {*ready=1;return LIE_OK;}
     return fail(e,LIE_INVALID,"ModelOpt prefill has an invalid phase");
@@ -435,6 +515,7 @@ lie_status lie_cuda_modelopt_prefill_release(lie_cuda_modelopt_prefill *r,lie_er
         s=kept_discard(r,e);if(s!=LIE_OK)return s;
     }
     r->tokens=NULL;r->total=0;r->committed=0;
+    r->reply=(lie_cuda_modelopt_reply){0};
     r->stops=NULL;r->stop_count=0;r->keep=NULL;r->keep_context=NULL;
     r->active_kept=NULL;r->active_point=0;
     r->phase=LIE_MODELOPT_PREFILL_IDLE;

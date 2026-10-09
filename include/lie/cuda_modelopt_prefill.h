@@ -4,14 +4,16 @@
 #include "lie/cuda_modelopt_resources.h"
 #include "lie/cuda_modelopt_flow.h"
 #include "lie/cuda_sampling_streams.h"
+#include "lie/cuda_modelopt_reply.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_PREFILL_ABI 2u
+#define LIE_CUDA_MODELOPT_PREFILL_ABI 3u
 typedef struct lie_cuda_modelopt_prefill lie_cuda_modelopt_prefill;
 typedef enum {
     LIE_MODELOPT_PREFILL_IDLE,LIE_MODELOPT_PREFILL_WINDOW,
-    LIE_MODELOPT_PREFILL_SAMPLE,LIE_MODELOPT_PREFILL_DONE,
+    LIE_MODELOPT_PREFILL_MASK,LIE_MODELOPT_PREFILL_SAMPLE,
+    LIE_MODELOPT_PREFILL_CAPTURE,LIE_MODELOPT_PREFILL_DONE,
     LIE_MODELOPT_PREFILL_FAILED
 } lie_cuda_modelopt_prefill_phase;
 typedef struct {
@@ -38,8 +40,8 @@ typedef lie_status (*lie_cuda_modelopt_prefill_keep_fn)(uint32_t position,
 /* Serial text prompt from a fresh State, chunked at the admitted prompt-row
  * width. The caller retains unchanged prompt tokens through DONE. Full-chunk commit,
  * next-chunk n-gram read-ahead and final-row sample follow the original
- * TensorFold order on the same CUDA queue. MTP, image rows, grammar and
- * probability capture are separate contracts. */
+ * TensorFold order on the same CUDA queue. The begin_reply variant binds
+ * prepared grammar/probability owners. MTP and image rows remain separate. */
 lie_status lie_cuda_modelopt_prefill_create(lie_cuda_modelopt_resources *,
     lie_cuda_memory *,lie_cuda_completion *,lie_qwen_ple_pipeline *,
     const lie_cuda_modelopt_prefill_options *,lie_cuda_modelopt_prefill **,lie_error *);
@@ -49,6 +51,12 @@ lie_status lie_cuda_modelopt_prefill_set_sampling(lie_cuda_modelopt_prefill *,
     const lie_draft_sampling *,lie_error *);
 lie_status lie_cuda_modelopt_prefill_begin(lie_cuda_modelopt_prefill *,
     const int32_t *tokens,uint32_t count,lie_error *);
+/* The optional request controls are borrowed through DONE. The caller keeps
+ * them alive and handles their abort on failure; serial requests retain them.
+ * Only the final sampled row is masked/captured. */
+lie_status lie_cuda_modelopt_prefill_begin_reply(lie_cuda_modelopt_prefill *,
+    const int32_t *tokens,uint32_t count,
+    const lie_cuda_modelopt_reply *,lie_error *);
 /* keep_at is a token count in [1,count]. The retained snapshot becomes valid
  * after the containing chunk's completion and is visible only after DONE.
  * A later fresh prompt requires explicit kept_discard first. */

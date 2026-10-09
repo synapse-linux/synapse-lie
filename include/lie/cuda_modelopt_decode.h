@@ -4,14 +4,16 @@
 #include "lie/cuda_modelopt_resources.h"
 #include "lie/cuda_modelopt_flow.h"
 #include "lie/cuda_sampling_streams.h"
+#include "lie/cuda_modelopt_reply.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_DECODE_ABI 3u
+#define LIE_CUDA_MODELOPT_DECODE_ABI 4u
 typedef struct lie_cuda_modelopt_decode lie_cuda_modelopt_decode;
 typedef enum {
     LIE_MODELOPT_DECODE_IDLE,LIE_MODELOPT_DECODE_FORWARD,
-    LIE_MODELOPT_DECODE_SAMPLE,LIE_MODELOPT_DECODE_COMMIT,
+    LIE_MODELOPT_DECODE_MASK,LIE_MODELOPT_DECODE_SAMPLE,
+    LIE_MODELOPT_DECODE_CAPTURE,LIE_MODELOPT_DECODE_COMMIT,
     LIE_MODELOPT_DECODE_DONE,LIE_MODELOPT_DECODE_FAILED
 } lie_cuda_modelopt_decode_phase;
 typedef struct {
@@ -25,6 +27,7 @@ typedef struct {
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,remaining,stop_eos;
     const int32_t *tokens; /* pending, then the actual draft chain */
+    const lie_cuda_modelopt_reply *reply; /* optional, rows=1 */
 } lie_cuda_modelopt_decode_window;
 typedef struct {
     uint32_t rows,kept,emitted,start_position;
@@ -51,13 +54,16 @@ lie_status lie_cuda_modelopt_decode_create(lie_cuda_modelopt_resources *,
  * the owner is poisoned and can only be closed. */
 lie_status lie_cuda_modelopt_decode_set_sampling(lie_cuda_modelopt_decode *,
     const lie_draft_sampling *,lie_error *);
-/* Admit one decode window. accepted=0 means the bounded table pipeline
+/* Admit one decode window. Optional prepared reply controls are borrowed
+ * through release; the caller handles their abort on failure. A serial
+ * request retains them itself. accepted=0 means the bounded table pipeline
  * declined it and no GPU work was submitted. Caller tokens are copied on
  * acceptance, so the model uses stable HOST storage through completion. */
 lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *,
     const lie_cuda_modelopt_decode_window *,uint32_t *accepted,lie_error *);
-/* One nonblocking transition. After forward, sample_rows runs on the same
- * CUDA queue using the completed fault seal. The first mismatched draft (or
+/* One nonblocking transition. After forward, an optional grammar mask runs
+ * before sample_rows; optional raw-logprob capture precedes State commit.
+ * Both use the same CUDA queue and completed fault seal. The first mismatched draft (or
  * EOS when requested) decides the accepted prefix, then commit is observed
  * before ready=1. The caller may poll the shared table/CUDA wake FDs. */
 lie_status lie_cuda_modelopt_decode_advance(lie_cuda_modelopt_decode *,

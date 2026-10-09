@@ -1,16 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt grammar and logprob request wiring — 2026-10-09
+
+Serial request ABI 4 now accepts prepared grammar/mask and
+probability/capture owner pairs. Fresh prefill and one-row decode apply the
+mask before the shared GPU sampler; chosen-token capture completes while the
+logits loan is live; grammar advances after the corresponding accepted token.
+The serial owner holds these dependencies until release and aborts active
+controls on a poisoned close. Prefill ABI is 3 and decode ABI is 4. Strict
+C17 source syntax passed locally; CUDA build, numerical equality, lifetime
+qualification and performance are postponed until the source blocks finish.
+The caller must still prepare same-model controls with admitted budgets.
+
 ## ModelOpt per-request sampling — 2026-10-09
 
 The pinned Python serial path receives one sampling profile per request.
-ModelOpt serial ABI 3 now accepts a request override or its model default and
+ModelOpt serial ABI 4 now accepts a request override or its model default and
 sets both prefill/decode consumers before starting the prompt. Matching
 profiles retain the existing GPU sampler; profile changes rebuild only the
 idle sampler allocations under their original resource budgets. Strict C17
 syntax passed locally. CUDA execution, stochastic token equality, allocator
-lifetime and switch latency remain unqualified; full conversion still needs
-grammar and raw-logprob capture in this ModelOpt path.
+lifetime and switch latency remain unqualified. Prepared grammar and
+raw-logprob capture were wired into this path in the subsequent block above.
 
 ## ModelOpt graph replay descriptor cache — 2026-10-09
 

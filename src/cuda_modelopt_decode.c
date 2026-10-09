@@ -30,6 +30,8 @@ struct lie_cuda_modelopt_decode {
     lie_cuda_modelopt_layer_args *layers;
     lie_cuda_modelopt_compute_args output;
     lie_draft_sampling sampling;
+    lie_cuda_modelopt_reply reply;
+    lie_grammar_window grammar_window;
     uint64_t *ids,*positions;
     int32_t *tokens,*picks;
     int32_t starts[2];uint32_t slot;
@@ -173,6 +175,10 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
        w->abi_version!=LIE_CUDA_MODELOPT_DECODE_ABI || w->struct_bytes!=sizeof(*w) ||
        !w->rows || w->rows>r->view.layout->decode_rows || !w->remaining ||
        w->stop_eos>1 || !w->tokens || !cfg ||
+       (w->reply && (((!!w->reply->grammar)!=(!!w->reply->mask)) ||
+        ((!!w->reply->probabilities)!=(!!w->reply->capture)) ||
+        (w->reply->grammar && w->rows!=1) ||
+        (w->reply->probabilities && w->rows!=1))) ||
        *r->view.position>r->view.layout->options.capacity ||
        w->rows>r->view.layout->options.capacity-*r->view.position)
         return fail(e,LIE_INVALID,"Invalid ModelOpt decode window");
@@ -184,6 +190,7 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
         &r->resource_ticket,e);
     if(s!=LIE_OK)return s;
     r->resource_held=1;
+    r->reply=w->reply?*w->reply:(lie_cuda_modelopt_reply){0};
     memcpy(r->tokens,w->tokens,(size_t)w->rows*sizeof(*r->tokens));
     r->rows=w->rows;r->remaining=w->remaining;r->stop_eos=w->stop_eos;
     r->start_position=*r->view.position;
@@ -301,6 +308,26 @@ lie_status lie_cuda_modelopt_decode_graph_warm_release(lie_cuda_modelopt_decode 
     r->warm_done=0;r->warm_rows=r->warm_next=r->warm_parity=0;
     return LIE_OK;
 }
+static lie_status sample_begin(lie_cuda_modelopt_decode *r,lie_error *e) {
+    r->starts[0]=0;r->starts[1]=(int32_t)r->rows;r->slot=0;
+    lie_cuda_sampling_streams_args a={
+        .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,.struct_bytes=sizeof(a),
+        .streams=1,.source_rows=r->rows,.single=1,
+        .logits=r->output.finish.head.output,
+        .guard=r->view.faults->device_result,
+        .starts=r->starts,.slots=&r->slot,.positions=r->positions};
+    lie_status s=lie_cuda_sampling_streams_begin(r->sampler,&a,&r->sample_ticket,e);
+    if(s==LIE_OK)r->phase=LIE_MODELOPT_DECODE_SAMPLE;
+    return s;
+}
+static lie_status commit_sample(lie_cuda_modelopt_decode *r,lie_error *e) {
+    lie_status s=lie_cuda_modelopt_flow_output_retire(r->flow,e);
+    if(s!=LIE_OK)return s;
+    r->output_held=0;
+    s=lie_cuda_modelopt_flow_commit(r->flow,r->kept,e);
+    if(s==LIE_OK)r->phase=LIE_MODELOPT_DECODE_COMMIT;
+    return s;
+}
 lie_status lie_cuda_modelopt_decode_advance(lie_cuda_modelopt_decode *r,
     uint32_t *ready,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
@@ -320,16 +347,29 @@ lie_status lie_cuda_modelopt_decode_advance(lie_cuda_modelopt_decode *r,
            r->output.rows!=r->rows ||
            r->output.finish.head.output.data!=r->view.buffers[0].tensors[LIE_QWB_LOGITS].data)
             return poison(r,fail(e,LIE_BACKEND_FAILED,"ModelOpt decode output differs from owned logits"));
-        r->starts[0]=0;r->starts[1]=(int32_t)r->rows;r->slot=0;
-        lie_cuda_sampling_streams_args a={
-            .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,.struct_bytes=sizeof(a),
-            .streams=1,.source_rows=r->rows,.single=1,
-            .logits=r->output.finish.head.output,
-            .guard=r->view.faults->device_result,
-            .starts=r->starts,.slots=&r->slot,.positions=r->positions};
-        s=lie_cuda_sampling_streams_begin(r->sampler,&a,&r->sample_ticket,e);
+        if(r->reply.grammar) {
+            const int32_t root=0,parent=-1;
+            s=lie_grammar_prepare(r->reply.grammar,&root,&parent,1,
+                &r->grammar_window,e);
+            if(s!=LIE_OK)return poison(r,s);
+            s=lie_cuda_grammar_mask_begin(r->reply.mask,
+                r->output.finish.head.output,cfg->vocab,0,
+                &r->grammar_window,r->view.faults->device_result,e);
+            if(s!=LIE_OK)return poison(r,s);
+            r->phase=LIE_MODELOPT_DECODE_MASK;return LIE_OK;
+        }
+        s=sample_begin(r,e);
         if(s!=LIE_OK)return poison(r,s);
-        r->phase=LIE_MODELOPT_DECODE_SAMPLE;return LIE_OK;
+        return LIE_OK;
+    }
+    if(r->phase==LIE_MODELOPT_DECODE_MASK) {
+        uint32_t submitted=0;
+        s=lie_cuda_grammar_mask_observe(r->reply.mask,&submitted,e);
+        if(s!=LIE_OK)return poison(r,s);
+        if(!submitted)return LIE_OK;
+        s=sample_begin(r,e);
+        if(s!=LIE_OK)return poison(r,s);
+        return LIE_OK;
     }
     if(r->phase==LIE_MODELOPT_DECODE_SAMPLE) {
         uint32_t complete=0;
@@ -340,6 +380,10 @@ lie_status lie_cuda_modelopt_decode_advance(lie_cuda_modelopt_decode *r,
             r->picks,r->rows,e);
         if(s!=LIE_OK)return poison(r,s);
         r->sample_ticket=(lie_cuda_sampling_streams_ticket){0};
+        if(r->reply.grammar) {
+            s=lie_cuda_grammar_mask_take(r->reply.mask,e);
+            if(s!=LIE_OK)return poison(r,s);
+        }
         const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->view.catalogue);
         r->kept=1;
         for(uint32_t i=1;i<r->rows;++i) {
@@ -348,18 +392,40 @@ lie_status lie_cuda_modelopt_decode_advance(lie_cuda_modelopt_decode *r,
             ++r->kept;
         }
         r->emitted=r->kept<r->remaining?r->kept:r->remaining;
-        s=lie_cuda_modelopt_flow_output_retire(r->flow,e);
+        if(r->reply.probabilities) {
+            s=lie_cuda_logprob_capture_binding(r->reply.capture,r->memory,
+                r->completion,cfg->vocab,1,1,r->reply.probabilities,e);
+            if(s!=LIE_OK)return poison(r,s);
+            s=lie_cuda_logprob_capture_begin(r->reply.capture,
+                r->output.finish.head.output,1,r->picks,r->positions,NULL,1,
+                r->view.faults->device_result,r->reply.probabilities,e);
+            if(s!=LIE_OK)return poison(r,s);
+            r->phase=LIE_MODELOPT_DECODE_CAPTURE;return LIE_OK;
+        }
+        s=commit_sample(r,e);
         if(s!=LIE_OK)return poison(r,s);
-        r->output_held=0;
-        s=lie_cuda_modelopt_flow_commit(r->flow,r->kept,e);
+        return LIE_OK;
+    }
+    if(r->phase==LIE_MODELOPT_DECODE_CAPTURE) {
+        uint32_t done=0;
+        s=lie_cuda_logprob_capture_observe(r->reply.capture,&done,e);
         if(s!=LIE_OK)return poison(r,s);
-        r->phase=LIE_MODELOPT_DECODE_COMMIT;return LIE_OK;
+        if(!done)return LIE_OK;
+        s=lie_cuda_logprob_capture_take(r->reply.capture,e);
+        if(s!=LIE_OK)return poison(r,s);
+        s=commit_sample(r,e);
+        if(s!=LIE_OK)return poison(r,s);
+        return LIE_OK;
     }
     if(r->phase==LIE_MODELOPT_DECODE_COMMIT) {
         uint32_t complete=0;
         s=lie_cuda_modelopt_flow_advance(r->flow,&complete,e);
         if(s!=LIE_OK)return poison(r,s);
         if(!complete)return LIE_OK;
+        if(r->reply.grammar) {
+            s=lie_grammar_advance(r->reply.grammar,r->picks,r->kept,e);
+            if(s!=LIE_OK)return poison(r,s);
+        }
         ++r->rounds;r->phase=LIE_MODELOPT_DECODE_DONE;
         *ready=1;return LIE_OK;
     }
@@ -383,7 +449,8 @@ lie_status lie_cuda_modelopt_decode_release(lie_cuda_modelopt_decode *r,lie_erro
         if(s!=LIE_OK)return s;
         r->resource_held=0;
     }
-    r->borrowed=0;r->phase=LIE_MODELOPT_DECODE_IDLE;return LIE_OK;
+    r->borrowed=0;r->reply=(lie_cuda_modelopt_reply){0};
+    r->phase=LIE_MODELOPT_DECODE_IDLE;return LIE_OK;
 }
 lie_status lie_cuda_modelopt_decode_snapshot(lie_cuda_modelopt_decode *r,
     lie_cuda_modelopt_decode_state *out,lie_error *e) {

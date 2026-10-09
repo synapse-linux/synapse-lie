@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_SERIAL_ABI 3u
+#define LIE_CUDA_MODELOPT_SERIAL_ABI 4u
 typedef struct lie_cuda_modelopt_serial lie_cuda_modelopt_serial;
 typedef enum {
     LIE_MODELOPT_SERIAL_IDLE,LIE_MODELOPT_SERIAL_PREFILL,
@@ -19,6 +19,7 @@ typedef struct {
     uint32_t prompt_count;
     uint32_t sampling_override; /* 0 uses the model default */
     lie_draft_sampling sampling;
+    const lie_cuda_modelopt_reply *reply; /* optional prepared controls */
 } lie_cuda_modelopt_serial_request;
 typedef struct {
     lie_cuda_modelopt_serial_phase phase;
@@ -30,9 +31,9 @@ typedef struct {
  * the next CUDA window, so client demand drives inference work.
  * The requested reply is capped by the original capacity-depth-1 prompt
  * reserve before prefill starts. The request can override sampling before
- * prefill; a changed profile rebuilds both idle sampler owners. Grammar/
- * probabilities, MTP and kept-prefix
- * policies are separate layers. */
+ * prefill; a changed profile rebuilds both idle sampler owners. Prepared
+ * grammar and probability controls, when supplied, share that same queue.
+ * MTP and kept-prefix policies are separate layers. */
 lie_status lie_cuda_modelopt_serial_create(lie_cuda_modelopt_resources *,
     lie_cuda_modelopt_prefill *,lie_cuda_modelopt_decode *,
     const lie_draft_sampling *default_sampling,

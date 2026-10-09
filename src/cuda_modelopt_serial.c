@@ -16,6 +16,8 @@ struct lie_cuda_modelopt_serial {
     lie_cuda_modelopt_prefill *prefill;
     lie_cuda_modelopt_decode *decode;
     lie_draft_sampling default_sampling;
+    lie_cuda_modelopt_reply reply;
+    uint32_t reply_holds;
     lie_cuda_modelopt_serial_phase phase;
     uint32_t capacity,depth,max_tokens,emitted,stop_eos,decode_active,failed;
     int32_t pending;
@@ -46,6 +48,107 @@ static int eos(const lie_cuda_modelopt_serial *r,int32_t token) {
     for(uint32_t i=0;i<r->cfg->eos_count;++i)
         if(token>=0 && (uint32_t)token==r->cfg->eos[i])return 1;
     return 0;
+}
+static lie_status release_reply(lie_cuda_modelopt_serial *r,lie_error *e) {
+    lie_status s;
+    if(r->reply_holds&8) {
+        s=lie_cuda_logprob_capture_release(r->reply.capture,e);
+        if(s!=LIE_OK)return s;
+        r->reply_holds&=~8u;
+    }
+    if(r->reply_holds&4) {
+        s=lie_probabilities_release(r->reply.probabilities,e);
+        if(s!=LIE_OK)return s;
+        r->reply_holds&=~4u;
+    }
+    if(r->reply_holds&2) {
+        s=lie_cuda_grammar_mask_release(r->reply.mask,e);
+        if(s!=LIE_OK)return s;
+        r->reply_holds&=~2u;
+    }
+    if(r->reply_holds&1) {
+        s=lie_grammar_release(r->reply.grammar,e);
+        if(s!=LIE_OK)return s;
+        r->reply_holds&=~1u;
+    }
+    r->reply=(lie_cuda_modelopt_reply){0};return LIE_OK;
+}
+static lie_status hold_reply(lie_cuda_modelopt_serial *r,
+    const lie_cuda_modelopt_reply *reply,lie_error *e) {
+    if(!reply)return LIE_OK;
+    r->reply=*reply;
+    lie_status s=LIE_OK;
+    if(reply->grammar) {
+        s=lie_grammar_hold(reply->grammar,e);
+        if(s!=LIE_OK)goto failed;
+        r->reply_holds|=1;
+        s=lie_cuda_grammar_mask_hold(reply->mask,e);
+        if(s!=LIE_OK)goto failed;
+        r->reply_holds|=2;
+    }
+    if(reply->probabilities) {
+        s=lie_probabilities_hold(reply->probabilities,e);
+        if(s!=LIE_OK)goto failed;
+        r->reply_holds|=4;
+        s=lie_cuda_logprob_capture_hold(reply->capture,e);
+        if(s!=LIE_OK)goto failed;
+        r->reply_holds|=8;
+    }
+    return LIE_OK;
+failed:
+    {lie_error ignored={0};
+     lie_status cleanup=release_reply(r,&ignored);
+     return cleanup==LIE_OK?s:cleanup;}
+}
+static lie_status validate_reply(lie_cuda_modelopt_serial *r,
+    const lie_cuda_modelopt_reply *reply,lie_error *e) {
+    if(!reply)return LIE_OK;
+    if((!!reply->grammar)!=(!!reply->mask) ||
+       (!!reply->probabilities)!=(!!reply->capture))
+        return fail(e,LIE_INVALID,"Incomplete ModelOpt serial reply controls");
+    if(reply->grammar) {
+        lie_grammar_status grammar;
+        lie_status s=lie_grammar_snapshot(reply->grammar,&grammar,e);
+        if(s!=LIE_OK)return s;
+        lie_cuda_grammar_mask_status mask;
+        s=lie_cuda_grammar_mask_snapshot(reply->mask,&mask,e);
+        if(s!=LIE_OK)return s;
+        lie_cuda_grammar_mask_sizes mask_sizes;
+        s=lie_cuda_grammar_mask_sizes_get(reply->mask,&mask_sizes,e);
+        if(s!=LIE_OK)return s;
+        if(grammar.failed || grammar.vocabulary!=r->cfg->vocab ||
+           grammar.maximum_rows<1 || grammar.windows ||
+           grammar.advanced_tokens || grammar.holds ||
+           mask.phase!=LIE_GMASK_IDLE || mask.holds ||
+           mask_sizes.vocabulary!=r->cfg->vocab ||
+           mask_sizes.maximum_columns<r->cfg->vocab ||
+           mask_sizes.maximum_rows<1)
+            return fail(e,LIE_INVALID,"ModelOpt grammar must be a fresh idle reply");
+    }
+    if(reply->probabilities) {
+        uint32_t vocab=0;
+        lie_status s=lie_probabilities_vocabulary(reply->probabilities,&vocab,e);
+        if(s!=LIE_OK)return s;
+        lie_cuda_logprob_capture_status capture;
+        s=lie_cuda_logprob_capture_snapshot(reply->capture,&capture,e);
+        if(s!=LIE_OK)return s;
+        lie_probabilities_status probabilities;
+        s=lie_probabilities_snapshot(reply->probabilities,&probabilities,e);
+        if(s!=LIE_OK)return s;
+        lie_cuda_logprob_capture_sizes capture_sizes;
+        s=lie_cuda_logprob_capture_sizes_get(reply->capture,&capture_sizes,e);
+        if(s!=LIE_OK)return s;
+        if(vocab!=r->cfg->vocab ||
+           capture.holds || capture.collector_retained ||
+           capture_sizes.columns!=r->cfg->vocab ||
+           capture_sizes.top!=probabilities.top ||
+           capture_sizes.top_count!=probabilities.top_capacity ||
+           capture_sizes.maximum_tokens<1 ||
+           capture_sizes.maximum_source_rows<1 ||
+           capture.phase!=LIE_LCAP_IDLE)
+            return fail(e,LIE_INVALID,"ModelOpt probability capture is not ready");
+    }
+    return LIE_OK;
 }
 lie_status lie_cuda_modelopt_serial_create(lie_cuda_modelopt_resources *resources,
     lie_cuda_modelopt_prefill *prefill,lie_cuda_modelopt_decode *decode,
@@ -92,14 +195,24 @@ lie_status lie_cuda_modelopt_serial_begin(lie_cuda_modelopt_serial *r,
        a->prompt_count>=r->capacity-reserved)
         return fail(e,LIE_INVALID,"ModelOpt prompt leaves no reply context room");
     uint32_t room=r->capacity-reserved-a->prompt_count;
+    for(uint32_t i=0;i<a->prompt_count;++i)
+        if(a->prompt[i]<0 || (uint32_t)a->prompt[i]>=r->cfg->vocab)
+            return fail(e,LIE_INVALID,"ModelOpt prompt token is outside vocabulary");
+    s=validate_reply(r,a->reply,e);
+    if(s!=LIE_OK)return s;
+    s=hold_reply(r,a->reply,e);
+    if(s!=LIE_OK)return s;
     const lie_draft_sampling *sampling=a->sampling_override?
         &a->sampling:&r->default_sampling;
     s=lie_cuda_modelopt_prefill_set_sampling(r->prefill,sampling,e);
     if(s!=LIE_OK)return poison(r,s);
     s=lie_cuda_modelopt_decode_set_sampling(r->decode,sampling,e);
     if(s!=LIE_OK)return poison(r,s);
-    s=lie_cuda_modelopt_prefill_begin(r->prefill,a->prompt,a->prompt_count,e);
-    if(s!=LIE_OK)return s;
+    if(r->reply.grammar || r->reply.probabilities)
+        s=lie_cuda_modelopt_prefill_begin_reply(r->prefill,a->prompt,
+            a->prompt_count,&r->reply,e);
+    else s=lie_cuda_modelopt_prefill_begin(r->prefill,a->prompt,a->prompt_count,e);
+    if(s!=LIE_OK)return poison(r,s);
     r->max_tokens=a->max_tokens<room?a->max_tokens:room;
     r->emitted=0;r->stop_eos=a->stop_eos;
     r->phase=LIE_MODELOPT_SERIAL_PREFILL;return LIE_OK;
@@ -128,7 +241,9 @@ lie_status lie_cuda_modelopt_serial_advance(lie_cuda_modelopt_serial *r,
                 .abi_version=LIE_CUDA_MODELOPT_DECODE_ABI,
                 .struct_bytes=sizeof(w),.rows=1,
                 .remaining=r->max_tokens-r->emitted,
-                .stop_eos=r->stop_eos,.tokens=&r->pending};
+                .stop_eos=r->stop_eos,.tokens=&r->pending,
+                .reply=(r->reply.grammar || r->reply.probabilities)?
+                    &r->reply:NULL};
             uint32_t accepted=0;
             s=lie_cuda_modelopt_decode_begin(r->decode,&w,&accepted,e);
             if(s!=LIE_OK)return poison(r,s);
@@ -178,6 +293,7 @@ lie_status lie_cuda_modelopt_serial_release(lie_cuda_modelopt_serial *r,lie_erro
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_MODELOPT_SERIAL_DONE)
         return fail(e,LIE_INVALID,"ModelOpt serial request is not complete");
+    s=release_reply(r,e);if(s!=LIE_OK)return poison(r,s);
     r->max_tokens=0;r->emitted=0;r->stop_eos=0;
     r->phase=LIE_MODELOPT_SERIAL_IDLE;return LIE_OK;
 }
@@ -196,5 +312,24 @@ lie_status lie_cuda_modelopt_serial_close(lie_cuda_modelopt_serial **out,lie_err
        r->phase!=LIE_MODELOPT_SERIAL_DONE &&
        r->phase!=LIE_MODELOPT_SERIAL_FAILED)
         return fail(e,LIE_INVALID,"ModelOpt serial request is still active");
+    if(r->failed && r->reply.mask) {
+        lie_cuda_grammar_mask_status state;
+        s=lie_cuda_grammar_mask_snapshot(r->reply.mask,&state,e);
+        if(s!=LIE_OK)return s;
+        if(state.phase!=LIE_GMASK_IDLE || state.needs_drain) {
+            s=lie_cuda_grammar_mask_abort(r->reply.mask,e);
+            if(s!=LIE_OK)return s;
+        }
+    }
+    if(r->failed && r->reply.capture) {
+        lie_cuda_logprob_capture_status state;
+        s=lie_cuda_logprob_capture_snapshot(r->reply.capture,&state,e);
+        if(s!=LIE_OK)return s;
+        if(state.phase!=LIE_LCAP_IDLE || state.collector_retained) {
+            s=lie_cuda_logprob_capture_abort(r->reply.capture,e);
+            if(s!=LIE_OK)return s;
+        }
+    }
+    s=release_reply(r,e);if(s!=LIE_OK)return s;
     free(r);*out=NULL;return LIE_OK;
 }

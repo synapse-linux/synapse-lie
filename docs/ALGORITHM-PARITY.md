@@ -1,10 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt text reply grammar and logprob wiring — source conversion, 2026-10-09
+
+The C17 serial request ABI 4 can now retain a prepared per-reply grammar and
+CUDA mask, plus a probability collector and CUDA capture owner. Fresh text
+prefill prepares the one-row grammar window after final prompt forward,
+submits its mask before sampling, captures the chosen raw logprob while
+logits remain borrowed, and then advances the grammar. Each serial decode
+row follows mask → sample → capture → State commit → grammar advance before
+the token is emitted. All GPU work uses the existing memory/completion queue;
+direct prefill/decode callers must keep their prepared controls alive and
+abort them on failure. Serial requests retain/release all four owners and
+abort active controls on a poisoned close. The API currently requires a
+caller-prepared mask/capture budget and text TP1 rows; it does not construct
+grammar from an HTTP request. C17 syntax is the only local check. GPU
+lifetime, masked logits/token/logprob equality and performance remain open.
+
 ## ModelOpt request sampling profile — source conversion, 2026-10-09
 
 Pinned `FlashNextEngine.generate` passes a sampling profile into both
-`prefill` and `serial_decode` for each request. The C17 serial request ABI 3
+`prefill` and `serial_decode` for each request. The C17 serial request ABI 4
 now accepts the same per-request choice (or the model default), validates it
 before GPU work, and reconfigures both idle sampler owners before prefill.
 Each sampler retains its original dimensions and admitted resource budgets;
@@ -12,8 +28,8 @@ the unchanged-profile path keeps its existing allocations. A changed profile
 closes the old sampler before creating the new one and poisons the consumer
 if that rebuild fails. This closes a source-level control gap; it does not
 qualify stochastic token equality, GPU lifetime, switch overhead or matched
-throughput. Grammar and raw-logprob capture remain to be attached to the
-ModelOpt request path.
+throughput. Prepared grammar and raw-logprob owners were attached in the
+subsequent source block above.
 
 ## ModelOpt graph replay binding — source conversion, 2026-10-09
 
@@ -124,11 +140,11 @@ with repeated one-row `serial_decode` windows. It uses the original pending
 token, count bound and EOS check; each sampled token is copied out before its
 decode result loan retires. A client `take` is required before the next window
 is admitted, preserving LIE's inference backpressure. The original Python
-sampling profile is the same across prompt and decode; request ABI 3 now
+sampling profile is the same across prompt and decode; request ABI 4 now
 selects it before each prompt. The original Python implementation synchronizes
 around wall-clock measurement; this C17 source does not provide that benchmark
-timer. Grammar masks, probability capture, in-flight cancellation and
-speculative MTP remain outside this path.
+timer. Prepared grammar masks and probability capture were attached in the
+later source block above; in-flight cancellation and speculative MTP remain.
 Numerical and performance parity are unqualified.
 
 ## ModelOpt fresh prompt control — 2026-10-09
