@@ -124,21 +124,29 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   score, GDN guard and HC pair-wait CUDA edits. The configured build label is
   still older; no original-weight model, fault injection, numerical comparison
   or benchmark ran. [Build receipt](benchmarks/2026-10-09/mlx-current-source-build-464292c4.json).
+- [x] The source-verified `464292c4` binary and pinned original each generated
+  2048 identical IDs from the same physical 8192- and 65536-token prompts in
+  one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus
+  original 2227 tokens/s; at 64K it was 2349 versus 2487. Native decode was
+  28.00/27.11 versus original 32.74/31.52 tokens/s. These single observations
+  establish scoped output parity and identify a decode gap, not intermediate
+  numerical equality or repeatable performance.
+  [Full receipt](benchmarks/2026-10-09/mlx-current-original-group-464292c4.json).
 - [ ] Run focused CTest plus ASan/UBSan for changed lifetime, parser and metrics
   boundaries after functional source closure. Old binaries and individual
   kernel results cannot qualify current source.
-- [ ] Under a fresh `.158` lease, compare identical original/native prepared
-  IDs, options, intermediate State/logits, full output IDs and GPU faults. Prior
-  matched 8192/65536-input, 2048-output AR sequences and the scoped 131072
-  intermediate comparison qualify only their recorded source/input cases.
+- [ ] Compare current-build intermediate State/logits and GPU faults on identical
+  original/native prepared IDs and options. Current 8192/65536 full output IDs
+  agree; the earlier scoped 131072 intermediate comparison applies only to its
+  recorded source/input case.
 - [ ] After source and numerical gates, compare repeatable prefill and decode
   at physically occupied 8K, 16K, 32K, 64K, 128K and 256K, plus applicable
   concurrency. A logical 256K window or 1M CLI ceiling is not an executed
   long-context test; 1M requires separate model-capacity evidence.
 
 No completion percentage can be inferred from source-file counts. The core
-MLX AR path exists, while whole-path algorithmic, current-build numerical and
-matched performance acceptance remain open. ModelOpt work below is a separate
+MLX AR path exists, while whole-path algorithmic, intermediate numerical and
+repeatable matched performance acceptance remain open. ModelOpt work below is a separate
 optional model-family extension; no installed ModelOpt checkpoint is identified
 on `.158`, so it does not replace or qualify the confirmed MLX baseline.
 

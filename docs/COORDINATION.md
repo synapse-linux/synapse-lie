@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` patched MLX original/native campaign closed — 2026-10-09
+
+One supervised campaign compared native source checkpoint `464292c4` with
+pinned original TensorFold on physical 8192 and 65536 token inputs. Four model
+arms and the controller exited 0; full 2048-token output IDs agree at each
+point. An independent read-only postflight reacquired free original lease
+`66306/35395086`, found five recorded own identities absent, own containers
+absent, GPU free, reference stopped and model stats unchanged. All 26 remote
+files copied into local persistent evidence match the postflight SHA-256
+manifest. GPU telemetry recorded 100/74/142/125 samples by arm, zero
+violations and maxima of 60/65/69/72 C. No `.157` action occurred and the
+ended `.158` lease grants no future admission.
+[Exact receipt](benchmarks/2026-10-09/mlx-current-original-group-464292c4.json).
+
 ## Peer-reported `.157` Q2 EOS Core-19 closure — 2026-10-09
 
 The operator reports `halo-eos-core19-q2-first-20261009-r1` collected and

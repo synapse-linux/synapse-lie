@@ -1,0 +1,183 @@
+{
+  "schema": "synapse-lie.mlx-current-original-group.v1",
+  "date": "2026-10-09",
+  "scope": "One matched original/native AR C1 campaign at physically occupied 8K and 64K, each with 2048 output tokens; first current-source original-weight result, not complete 1:1 or repeatable performance acceptance.",
+  "native_source_commit": "464292c454b57753fb46e8858ba9280257945bb0",
+  "native_binary_sha256": "d480b2f3f7e2960d3938bc9f0c13e993cc4da1baa89cdde169f1f1cf4678aaa8",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "model_id": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+  "model_revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "options": {
+    "physical_inputs": [
+      {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-c-entry-r3/inputs/context_8192_t0.tokens",
+        "tokens": 8192,
+        "packed_i32_le_sha256": "9781933013121cc0c81d11ed5c28bc5ee56c482eb8442ae3bc7cbf151c5f7f60",
+        "file_sha256": "19aea64c0714ecc60ee86d77620a3b3ae679403ee93134c919890f119e0f5374",
+        "rendered_sha256": "9bc67f03a29f180a1ab853d07191b1df09c9a231115c097d045c359cd760e4ff",
+        "name": "context_8192_t0"
+      },
+      {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-c-entry-r3/inputs/context_65536_t0.tokens",
+        "tokens": 65536,
+        "packed_i32_le_sha256": "5ebc5900da3c5d41da2ddc6108ad469873c04290606ebe20ea96947150bd4c4f",
+        "file_sha256": "557ecc3f757d20c7bc82831d9f9fc65fcead63255faa41121b6acced75cb811b",
+        "rendered_sha256": "72c9260e93d27aeb5ec2c820de0d3a9c8074ce851b511439a0c773486f98709b",
+        "name": "context_65536_t0"
+      }
+    ],
+    "logical_context": 262144,
+    "prefill_chunk": 2048,
+    "kv_bits": 8,
+    "slots": 1,
+    "mtp_depth": 0,
+    "mode": "ar",
+    "primary_graphs": true,
+    "ar_twin_graphs": false,
+    "prefix_cache": "fresh",
+    "sampling": "device",
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95,
+    "seed": 1234,
+    "output_tokens": 2048,
+    "warmups": 0,
+    "repetitions": 1
+  },
+  "command_exit_codes": {
+    "remote_controller": 0,
+    "transport": 0,
+    "context_8192_t0-native": 0,
+    "context_8192_t0-original": 0,
+    "context_65536_t0-native": 0,
+    "context_65536_t0-original": 0,
+    "independent_postflight": 0,
+    "evidence_copy": 0
+  },
+  "cases": [
+    {
+      "context": 8192,
+      "input": "context_8192_t0",
+      "native_outputs": 2048,
+      "original_outputs": 2048,
+      "all_ids_equal": true,
+      "first_mismatch": null,
+      "native_ids_sha256": "f638a8c2466923c76d5648c4dff4f941c8828e403e2d65a087186d32a49fee47",
+      "original_ids_sha256": "f638a8c2466923c76d5648c4dff4f941c8828e403e2d65a087186d32a49fee47",
+      "native_prefill_s": 3.4033372030000004,
+      "native_decode_s": 73.105149239,
+      "original_prefill_s": 3.6789,
+      "original_decode_s": 62.5289,
+      "native_decode_tps": 28.0,
+      "original_decode_tps": 32.74,
+      "native_prefill_tps": 2407.0491730231292,
+      "original_prefill_tps": 2226.7525619070916,
+      "temperature": {
+        "native": {
+          "samples": 100,
+          "violations": 0,
+          "max_gpu_c": 60.0
+        },
+        "original": {
+          "samples": 74,
+          "violations": 0,
+          "max_gpu_c": 65.0
+        }
+      },
+      "native_prefill_vs_original_pct": 8.096840852475484,
+      "native_decode_vs_original_pct": -14.47770311545511,
+      "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+      "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362"
+    },
+    {
+      "context": 65536,
+      "input": "context_65536_t0",
+      "native_outputs": 2048,
+      "original_outputs": 2048,
+      "all_ids_equal": true,
+      "first_mismatch": null,
+      "native_ids_sha256": "4b32a67a9ca48fe5c17d24994ce236398ede7021f654ade802de4709a17a7125",
+      "original_ids_sha256": "4b32a67a9ca48fe5c17d24994ce236398ede7021f654ade802de4709a17a7125",
+      "native_prefill_s": 27.904713298,
+      "native_decode_s": 75.51576545500001,
+      "original_prefill_s": 26.3541,
+      "original_decode_s": 64.9387,
+      "native_decode_tps": 27.11,
+      "original_decode_tps": 31.52,
+      "native_prefill_tps": 2348.5638178800828,
+      "original_prefill_tps": 2486.7477925635862,
+      "temperature": {
+        "native": {
+          "samples": 142,
+          "violations": 0,
+          "max_gpu_c": 69.0
+        },
+        "original": {
+          "samples": 125,
+          "violations": 0,
+          "max_gpu_c": 72.0
+        }
+      },
+      "native_prefill_vs_original_pct": -5.556815013437677,
+      "native_decode_vs_original_pct": -13.99111675126904,
+      "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+      "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362"
+    }
+  ],
+  "postflight": {
+    "containers_absent": true,
+    "gpu_free": true,
+    "lease": {
+      "device": 66306,
+      "inode": 35395086,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock"
+    },
+    "model_stats_unchanged": true,
+    "owned_identities_absent": 5,
+    "reference_stopped": true,
+    "run_exit_code": 0
+  },
+  "local_evidence_sha256": {
+    "postflight.json": "49c3ddcb32819dc3d3c84c4fa213e0415dae4c5005eaba48b6b07ea6faedffaa",
+    "controller.py": "ccd8b3ba85ee031df9a252ab1ad55a51f6a5821645fa8da405bdfacd77c98f52",
+    "launch.py": "943e4b1b549c5095240c7af20d5d0b9011ffb1e78354e02db5a0d228bb0b87fb",
+    "controller.log": "e6460e9bc2d9697008e27e207428a3daa056a7fd3e26e432c4ba6f409a21a3b5",
+    "transport-result.json": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+  },
+  "remote_evidence_sha256": {
+    "context_65536_t0-original.jsonl": "48347639b28fb82f96dc6fa854dacaa196719701ed9590eef5f03430b440cfc7",
+    "context_65536_t0-native.jsonl": "5d81d0eed14b8625f84a39c519733416a544f640fd22fb54e76a70293110a363",
+    "reference-after.json": "4e92aa283bb0edce32b17e0c18622bd046ae289d7ffb975bb2e45e504dfbe472",
+    "comparison-run.json": "109e4121d02afa2f86071edac7b7b8630db78043e465512b6f0b544438f605d1",
+    "context_8192_t0-original.jsonl": "e5ccf3cee3bf5f2786f6fb3a47b94005b49eaa16d14eb58136a9f505ac97141b",
+    "reference-before.json": "4e92aa283bb0edce32b17e0c18622bd046ae289d7ffb975bb2e45e504dfbe472",
+    "model-stat-before.json": "b20dc40d5a24ea4cbeeb2594b65fb16d294fd18f3d2eaee2ed306793fd404f55",
+    "context_8192_t0-native.jsonl": "d1d0b70b18a771ecf3a780bace97acd2e66889c12b11bb6e205b81194a7a7527",
+    "context_65536_t0-native/start.json": "e1b38964f0e45cab69c726b921de579079f3c51f1fe2efab0e1d1ac049b8f6db",
+    "context_65536_t0-native/observations.jsonl": "28385be79e8f95fa15b27775cd5cd2ff1fc0d34e885975ce7f18248935543ccc",
+    "context_65536_t0-native/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "context_65536_t0-native/result.json": "4816ec2bec26fd508277e613e1c35cff9bbb515af56a02db4aebcd7cd7495fd6",
+    "context_8192_t0-original/start.json": "28f1fc92126593fc34df4b78490dfaec3824e27cc81df8849e5f971af33c5b9b",
+    "context_8192_t0-original/observations.jsonl": "a41b1e7eba00742fb1103d19b5b70a0281459bb135473143649bc3fceb7f9cf5",
+    "context_8192_t0-original/command.log": "525b03ee72d6ce6de99ad16d2a19db1dbdfe78d996eb0f172c0db938eedafffa",
+    "context_8192_t0-original/result.json": "6a02a399348eae521a6562dc9a67c9b4dd1b4cbf8290af41e7d43a97ef14db23",
+    "context_65536_t0-original/start.json": "40d23c5e3a045c4a31cda2681f261ad69e7490a7d408b648f9ec6955060393ef",
+    "context_65536_t0-original/observations.jsonl": "e913c63df79413ff88bd001ba62017f2c0e476babc3ab8dff5328c64a2f7afab",
+    "context_65536_t0-original/command.log": "d7a1ea0ec4423fa307d441c1adf66fb469694b92d94f37beb3541a27e0157752",
+    "context_65536_t0-original/result.json": "6cfc28c91842788ea168afffa74a11b3e6f7cd1ac424d3b459b590f864159843",
+    "context_8192_t0-native/start.json": "c16f676406802d3bd26d9d28f71e83a84c4acb77874cab684b4175579a089a3b",
+    "context_8192_t0-native/observations.jsonl": "7bd42de9925268576663c9575c6ab0733b99a0f2a6bd2d7adcc77bd139bf5738",
+    "context_8192_t0-native/command.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "context_8192_t0-native/result.json": "739dc5c5ca2574ff6d2e9e92ddd2627b2e3a361576b5ad374870ac7867538a56",
+    "client-root/adapters/tensorfold/lie_tensorfold_path.py": "f1d459bbb5ed0719aa7da457ab711ff3080e23e70bf24e4f25a6ef061fa5f31e",
+    "client-root/adapters/tensorfold/profile-v061.json": "1180484a91b49a50c711f13041fe7e95142a483f70f013d0871c237a4659705e"
+  },
+  "limits": [
+    "One run per context; no variance estimate or sustained performance claim.",
+    "Full sampled IDs agree, but intermediate State/logits and numerical error bounds were not compared at this current checkpoint.",
+    "The reused configured build tree has a stale embedded LIE_BUILD_ID; source manifest and binary SHA identify the build.",
+    "Only physical 8K/64K prompts were executed. Logical 256K capacity does not establish physical 128K/256K throughput.",
+    "MTP, vision, multi-client serving and HTTP are outside this serial prepared-ID comparison."
+  ]
+}

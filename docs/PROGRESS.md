@@ -1,6 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current patched MLX original/native C1 comparison — 2026-10-09
+
+One dedicated `.158` campaign ran the source-verified `464292c4` native binary
+and pinned original TensorFold v0.6.1 against identical prepared physical IDs.
+Both 8K and 64K cases requested 2048 outputs with 262144 logical context,
+INT8 KV, 2048-row prefill, one AR sequence, no MTP and a fresh prefix. All
+2048 output IDs match in each case. The four arms and controller exit 0;
+independent postflight reacquired the original lease, found the GPU free,
+reference stopped, own processes/containers absent and model stats unchanged.
+All 26 remote evidence files match the collected SHA-256 manifest.
+
+| Physical input | Native prefill | Original prefill | Native decode | Original decode |
+| ---: | ---: | ---: | ---: | ---: |
+| 8,192 | 2,407 tokens/s | 2,227 tokens/s | 28.00 tokens/s | 32.74 tokens/s |
+| 65,536 | 2,349 tokens/s | 2,487 tokens/s | 27.11 tokens/s | 31.52 tokens/s |
+
+This is one run per point, not a repeatability claim. Equal sampled sequences
+do not prove every intermediate State/logit or all branches equal. The decode
+gap is about 14% at both points; the 64K prefill is about 5.6% lower. Current
+source has eager AR twins even though primary startup graphs were enabled.
+The C host launches CUDA kernels and retains extra LIE fault propagation;
+host-language conversion alone does not make GPU arithmetic faster. Source
+inspection finds two standalone `lie_qcol_sticky` propagation launches per
+selected serial attention layer, after attention and gate. Their contribution
+to the measured gap is unmeasured; changing fault order without a trace would
+weaken an existing safety contract. Next qualification needs current-build
+intermediate comparison, a decode launch/resource diagnosis, and physically
+occupied 128K/256K inputs.
+[Exact result, parameters, raw-file hashes and limitations](benchmarks/2026-10-09/mlx-current-original-group-464292c4.json).
+
 ## Q2 EOS coordination report and MLX parity status — 2026-10-09
 
 The operator reported a strongly closed `.157` Q2 EOS Core-19 run: exit 0,
