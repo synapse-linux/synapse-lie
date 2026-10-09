@@ -3,6 +3,7 @@
 #define LIE_QWEN_CAPACITY_H
 #include "lie/capacity.h"
 #include "lie/qwen_model_weights.h"
+#include "lie/qwen_modelopt_text_weights.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -21,6 +22,12 @@ lie_status lie_qwen_capacity_weight_plan(const lie_qwen_model_weights *,uint32_t
 /* Original indexed_weights(mapped_tables): SSD table payload is neither
  * resident nor mapped and is omitted, rather than charged as GPU weights. */
 lie_status lie_qwen_capacity_weight_plan_storage(const lie_qwen_model_weights *,uint32_t mtp,uint32_t mapped_tables,lie_capacity_weights *,lie_error *);
+/* Pinned indexed_weights(world=1, mtp=False, mapped_tables=True) applied to
+ * the validated ModelOpt text catalogue. Metadata only; no shard payload,
+ * GPU allocation or CPU model forward. The Python serial recipe has no draft
+ * head and maps its n-gram tables. */
+lie_status lie_qwen_capacity_modelopt_weight_plan(const lie_qwen_modelopt_text_weights *,
+    lie_capacity_weights *,lie_error *);
 /* Original gdn_geometry(indexed=True,kept=KEEP_SERIAL+1) for streams1 or
  * indexed_stream_geometry(keep=KEEP) for streams>1. KV bits are 4/8/16. */
 lie_status lie_qwen_capacity_geometry_plan(const lie_qwen_mlx_config *,const lie_qwen_capacity_options *,lie_qwen_capacity_geometry *,lie_error *);

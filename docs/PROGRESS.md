@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt weight-capacity source — 2026-10-09
+
+The C17 header-only capacity planner now accepts the ModelOpt text catalogue
+and applies the pinned one-GPU, draft-off, mapped-table weight estimate to the
+verified shard index. This supplies weight, staging and mapped-page inputs to
+the existing indexed geometry and shared admission search. The ModelOpt client
+must still connect this planner to actual cold startup; memory fit and GPU
+performance remain unverified.
+
 ## ModelOpt independent serial State — 2026-10-09
 
 The ModelOpt resource owner now reserves peak device budget for the primary

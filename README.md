@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt text catalogue can now feed the same header-only one-GPU weight,
+staging and mapped-table capacity estimate as the pinned TensorFold serial
+recipe. The client admission and original-weight GPU comparison are still
+pending.
+
 ## ModelOpt serial prompt source
 
 The C17 serial request now accepts a per-request sampling override. Its

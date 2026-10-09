@@ -35,9 +35,10 @@ static uint64_t hash(const char *s,size_t n) {uint64_t h=UINT64_C(14695981039346
 lie_status lie_qwen_capacity_weight_plan(const lie_qwen_model_weights *model,uint32_t mtp,lie_capacity_weights *out,lie_error *e) {
     return lie_qwen_capacity_weight_plan_storage(model,mtp,1,out,e);
 }
-lie_status lie_qwen_capacity_weight_plan_storage(const lie_qwen_model_weights *model,uint32_t mtp,uint32_t mapped_tables,lie_capacity_weights *out,lie_error *e) {
-    const lie_weight_index *index=lie_qwen_model_weights_index(model);
-    if(!model || !index || !out || mtp>1 || mapped_tables>1)return fail(e,LIE_INVALID,"Invalid indexed capacity weight metadata");
+static lie_status weight_plan_index(const lie_weight_index *index,uint32_t mtp,
+    uint32_t mapped_tables,lie_capacity_weights *out,lie_error *e) {
+    if(!index || !out || mtp>1 || mapped_tables>1)
+        return fail(e,LIE_INVALID,"Invalid indexed capacity weight metadata");
     lie_weight_index_stats stats=lie_weight_index_get_stats(index);
     if(!stats.tensors || stats.tensors>LIE_WEIGHT_INDEX_TENSOR_LIMIT)return fail(e,LIE_INVALID,"Invalid capacity tensor catalogue size");
     size_t slots=1;while(slots<(size_t)stats.tensors*2)slots*=2;
@@ -80,6 +81,17 @@ lie_status lie_qwen_capacity_weight_plan_storage(const lie_qwen_model_weights *m
     goto done;
 overflow:r=fail(e,LIE_RESOURCE_LIMIT,"Indexed capacity weight estimate overflows");
 done:free(groups);return r;
+}
+lie_status lie_qwen_capacity_weight_plan_storage(const lie_qwen_model_weights *model,
+    uint32_t mtp,uint32_t mapped_tables,lie_capacity_weights *out,lie_error *e) {
+    return weight_plan_index(lie_qwen_model_weights_index(model),mtp,mapped_tables,out,e);
+}
+lie_status lie_qwen_capacity_modelopt_weight_plan(const lie_qwen_modelopt_text_weights *model,
+    lie_capacity_weights *out,lie_error *e) {
+    const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(model);
+    if(!cfg || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT)
+        return fail(e,LIE_INVALID,"ModelOpt capacity needs a text catalogue");
+    return weight_plan_index(lie_qwen_modelopt_text_weights_index(model),0,1,out,e);
 }
 lie_status lie_qwen_capacity_geometry_plan(const lie_qwen_mlx_config *c,const lie_qwen_capacity_options *o,
     lie_qwen_capacity_geometry *out,lie_error *e) {

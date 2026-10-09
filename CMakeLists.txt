@@ -1066,6 +1066,7 @@ add_library(lie_qwen_ple_weights STATIC src/models/qwen_ngram.c src/models/qwen_
 add_library(lie_qwen_modelopt_text_weights STATIC src/models/qwen_modelopt_text_weights.c)
 target_include_directories(lie_qwen_modelopt_text_weights PUBLIC include PRIVATE src)
 target_link_libraries(lie_qwen_modelopt_text_weights PUBLIC lie_qwen_modelopt_moe_weights lie_qwen_ple_weights)
+target_link_libraries(lie_qwen_capacity PUBLIC lie_qwen_modelopt_text_weights)
 target_link_libraries(lie_qwen_ple_pipeline PUBLIC lie_qwen_modelopt_text_weights)
 if(TARGET lie_cuda_qwen_weight_prepare)
   target_link_libraries(lie_cuda_qwen_weight_prepare PUBLIC lie_qwen_modelopt_text_weights)

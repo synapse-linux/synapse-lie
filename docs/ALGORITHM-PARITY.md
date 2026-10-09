@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt header-only weight admission — source conversion, 2026-10-09
+
+The C17 capacity planner now accepts a validated ModelOpt text catalogue and
+applies the pinned TP1 `indexed_weights(world=1, mtp=False,
+mapped_tables=True)` transform to its safetensors headers. It drops vision and
+draft tensors, charges n-gram table bytes as mapped pages, applies the original
+F32 casts and integer-code padding, and computes the same largest/layer-group
+threefold staging estimate. The existing indexed geometry and shared binary
+search can consume this result; the actual ModelOpt client still has to make
+that admission before cold load. No payload, SDK or GPU measurement is used.
+
 ## ModelOpt independent serial State — source conversion, 2026-10-09
 
 Pinned `Engine.twin()` allocates an independent State only when the serial
