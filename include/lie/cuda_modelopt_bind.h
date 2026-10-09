@@ -75,6 +75,14 @@ lie_status lie_cuda_modelopt_bind_finish(const lie_cuda_qwen_buffers_view *,
     const lie_cuda_modelopt_scratch_view *,const lie_cuda_qwen_modelopt_tail_weights *,
     uint32_t rows,uint32_t end_count,uint32_t last,uint32_t logits,float epsilon,
     lie_cuda_modelopt_finish_args *,lie_error *);
+/* Assemble one already-bound decoder array with the shared embedding and
+ * finish resources. The numerical compute entry performs the complete
+ * cross-layer validation once, immediately before queue submission. */
+lie_status lie_cuda_modelopt_bind_compute(const lie_qwen_modelopt_text_weights *,
+    const lie_cuda_modelopt_text_weights *,const lie_cuda_qwen_buffers_view *,
+    const lie_cuda_modelopt_scratch_view *,const lie_cuda_modelopt_layer_args *,
+    uint32_t rows,uint32_t end_count,uint32_t last,uint32_t logits,float epsilon,
+    lie_cuda_modelopt_compute_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

@@ -13,6 +13,9 @@ caller to stage table rows and supply State tail/status words. Decoder
 GDN/attention State/cache descriptors and completed fault handling
 are still unbound. Strict local C17 syntax passes; no CUDA build, original
 model output or benchmark has been qualified.
+The compute assembler joins the resource-bound embedding and final step to
+an ordered decoder array without a redundant whole-chain check before
+submission.
 
 ## ModelOpt numerical scratch owner — 2026-10-09
 

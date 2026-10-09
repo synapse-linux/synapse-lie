@@ -142,3 +142,25 @@ lie_status lie_cuda_modelopt_bind_finish(const lie_cuda_qwen_buffers_view *b,
     *out=a;
     return LIE_OK;
 }
+lie_status lie_cuda_modelopt_bind_compute(const lie_qwen_modelopt_text_weights *host,
+    const lie_cuda_modelopt_text_weights *w,const lie_cuda_qwen_buffers_view *b,
+    const lie_cuda_modelopt_scratch_view *s,const lie_cuda_modelopt_layer_args *layers,
+    uint32_t rows,uint32_t end_count,uint32_t last,uint32_t logits,float epsilon,
+    lie_cuda_modelopt_compute_args *out,lie_error *e) {
+    const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(host);
+    if(!cfg || !w || !layers || !out ||
+       cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT || !cfg->layers ||
+       !w->submitted || w->failed || w->loaded_layers!=cfg->layers ||
+       w->loaded_ple!=cfg->ple_count)
+        return bad(e,"ModelOpt compute lacks a complete ordered resident model");
+    lie_cuda_modelopt_compute_args a={.abi_version=LIE_CUDA_MODELOPT_COMPUTE_ABI,
+        .struct_bytes=sizeof(a),.rows=rows,.catalogue=host,.weights=w,
+        .layer=layers,.layer_count=cfg->layers};
+    lie_status status=lie_cuda_modelopt_bind_embedding(b,s,&w->embedding,
+        rows,&a.embedding,e);
+    if(status!=LIE_OK)return status;
+    status=lie_cuda_modelopt_bind_finish(b,s,&w->tail,rows,end_count,last,
+        logits,epsilon,&a.finish,e);
+    if(status==LIE_OK)*out=a;
+    return status;
+}

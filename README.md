@@ -9,6 +9,8 @@ head output that exceeds the logits allocation. Branch wrappers still need
 caller-owned State/cache numerical descriptors and PLE needs staged n-gram
 rows; this is source-level work, not a served or
 benchmarked model.
+One C17 assembler joins already-bound decoder layers to the shared embedding
+and final step without submitting any GPU work itself.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-shared-buffer-binding-source--2026-10-09).
 
 ModelOpt now has a separate C17 plan/owner for the GPU temporaries missing

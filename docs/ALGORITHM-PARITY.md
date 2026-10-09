@@ -17,7 +17,9 @@ and the original shared projection/output slots. The final step selects
 default, single or multiple prompt end rows, checks head output capacity,
 and binds the final mixer and native face. It preserves the original
 `finish` contract in which the last MoE pending writeback is supplied by the
-complete compute chain. The scratch layout retains the admitted mode, row
+complete compute chain. An assembler joins an already-bound ordered decoder
+array with embedding and finish without a second whole-chain validation pass.
+The scratch layout retains the admitted mode, row
 window, max end count and compute major so callers cannot silently mix
 incompatible resources. Mixed MXFP8 first-prompt folding must be resolved
 before a face can validate.
