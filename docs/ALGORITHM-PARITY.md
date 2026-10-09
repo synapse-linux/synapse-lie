@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt optional FP8 prompt numerical path — source conversion, 2026-10-09
+
+The pinned `qmm_prefill8w` CUDA device body is retained without numerical
+edits behind a checked C17 ABI. A CUDA translation of `qmm.py::_quantize_rows`
+produces its E4M3 fragment-ordered activations and F32 row scale; unused group
+sums are omitted because the W8 kernel does not read them. Separate GPU
+conversion materializes the original MXFP8 E8M0 powers of two or block-FP8
+F32 scales into BF16 `[K/group,Npad]` input. The source preserves the original
+group-32 MXFP8/64-input weight layout selector, three prompt tiles, and F32
+accumulation/row-scale order. The numerical body is byte-identical to the
+frozen upstream slice; the row quantizer and scale conversions still require
+CUDA numerical comparison. These primitives are not yet attached to the
+ModelOpt face, scratch and resident-weight owners, so `--prefill-fp8` remains
+unavailable. No CUDA SDK or original-weight inference was used for this source
+increment.
+
 ## ModelOpt KV format admission — source conversion, 2026-10-09
 
 The pinned Python cache accepts BF16, INT8 and INT4. The benchmark client now

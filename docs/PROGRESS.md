@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt optional FP8 prompt primitive — 2026-10-09
+
+The original `qmm_prefill8w` device body is available behind a C17 GPU-loan
+contract, with CUDA source for E4M3 row quantization and MXFP8/block-FP8 BF16
+group-scale materialization. It is not yet wired to the face dispatcher or
+weight/scratch owners; optional `--prefill-fp8` remains incomplete. Strict local
+C17 syntax and exact numerical-body source comparison pass. No local CUDA
+compiler, GPU run or matched performance result is claimed.
+
 ## ModelOpt KV format client admission — 2026-10-09
 
 The ModelOpt bench now selects BF16/INT8/INT4 cache modes through
