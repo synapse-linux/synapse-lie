@@ -1,5 +1,23 @@
 # Experimental transitional execution ABI 3
 
+## Throughput ABI 1
+
+`lie/throughput.h` is an additive C17 observation contract. Initialize
+`lie_throughput_info` before `lie_core_throughput_snapshot`; invalid tags, sizes
+or pointers refuse without changing output. The borrowed core must remain alive
+through the call. Its existing gate serializes completed updates and snapshot
+copying; a snapshot never waits for or includes an in-flight executor result.
+No existing core/job, executor or checkpoint layout changes.
+
+`lie_throughput_rate` is the shared API/stdout arithmetic: `chunk=false` selects
+the core-lifetime weighted mean, `true` selects the current service interval.
+Unavailable rates return false and leave the output double unchanged. The
+ledger reads no additional inference clock, allocates no per-token storage and
+creates no thread. Counters saturate; validity identifies overflow, invalid
+clocks or unknown work from failed calls. A failed/unknown interval permanently
+invalidates that phase's rates for this core instance. Raw counts remain visible.
+See [measurement semantics](METRICS.md#shared-core-throughput).
+
 ## Qwen text rendering ABI 1
 
 `lie/qwen_chat.h` is an additive, transport-independent C17 model component.

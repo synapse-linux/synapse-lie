@@ -114,6 +114,10 @@ struct server {
   unsigned max_active;
   bool steering_enabled;
   lie_meter rejected_capacity, rejected_invalid, tool_errors;
+  lie_meter phase_tokens[2], phase_duration[2], phase_mean[2], phase_chunk[2];
+  lie_throughput_info throughput_seen;
+  uint64_t debug_calls[2], debug_last_ns, settled_seen;
+  bool debug_timings;
 };
 struct stored_request {
   server *owner;
@@ -135,6 +139,7 @@ static void pump_replay(connection *c);
 static void job_error(connection *, const lie_job_info *);
 static char *decorate_wire(connection *, char *, bool);
 static void closed(uv_handle_t *h);
+static void update_throughput(server *, bool);
 static char *json_text(json_object *j) {
     char *s = strdup(json_object_to_json_string_ext(j, JSON_C_TO_STRING_PLAIN));
     json_object_put(j); return s;
@@ -1727,6 +1732,74 @@ static json_object *prefix_cache_json(const lie_prefix_cache_info *i,const lie_s
 #undef CACHE_FIELD
     return o;
 }
+/* Only the core owns timing and rate arithmetic. Wall time here throttles
+ * printing; it never contributes to a throughput numerator or denominator. */
+static void publish_throughput(server *s, const lie_throughput_info *info, bool force) {
+    const lie_phase_throughput *phase[]={&info->prefill,&info->decode};
+    const lie_phase_throughput *seen[]={&s->throughput_seen.prefill,&s->throughput_seen.decode};
+    uint64_t now=s->debug_timings?lie_monotonic_ns():0;
+    bool print=s->debug_timings&&(force||!s->debug_last_ns||
+        (now>=s->debug_last_ns&&now-s->debug_last_ns>=UINT64_C(1000000000)));
+    bool printed=false;
+    for(unsigned n=0;n<2;++n){
+        const lie_phase_throughput *p=phase[n]; double mean=0,chunk=0;
+        bool mean_valid=lie_throughput_rate(p,false,&mean);
+        bool chunk_valid=lie_throughput_rate(p,true,&chunk);
+        if(p->tokens>seen[n]->tokens)
+            (void)lie_counter_add(s->metrics,s->phase_tokens[n],(double)(p->tokens-seen[n]->tokens));
+        if(p->duration_ns>seen[n]->duration_ns)
+            (void)lie_counter_add(s->metrics,s->phase_duration[n],(double)(p->duration_ns-seen[n]->duration_ns)/1e9);
+        if(mean_valid)(void)lie_gauge_set(s->metrics,s->phase_mean[n],mean);
+        else (void)lie_gauge_unset(s->metrics,s->phase_mean[n]);
+        if(chunk_valid)(void)lie_gauge_set(s->metrics,s->phase_chunk[n],chunk);
+        else (void)lie_gauge_unset(s->metrics,s->phase_chunk[n]);
+        if(print&&p->calls!=s->debug_calls[n]){
+            char current[64]="n/a",average[64]="n/a";
+            if(chunk_valid)snprintf(current,sizeof(current),"%.2f t/s",chunk);
+            if(mean_valid)snprintf(average,sizeof(average),"%.2f t/s",mean);
+            printf("LIE %s: chunk %s | avg %s | tokens %llu | calls %llu | time %.3f s | failures %llu",
+                n?"decode":"prefill",current,average,(unsigned long long)p->tokens,
+                (unsigned long long)p->calls,(double)p->duration_ns/1e9,(unsigned long long)p->failed_calls);
+            if(!n)printf(" | cached %llu%s",(unsigned long long)info->cached_tokens,
+                info->cache_count_valid?"":" (invalid count)");
+            puts(" | executor time; avg since core creation");
+            s->debug_calls[n]=p->calls;printed=true;
+        }
+    }
+    s->throughput_seen=*info;
+    if(printed){s->debug_last_ns=now;fflush(stdout);}
+}
+static bool read_throughput(server *s,lie_throughput_info *info){
+    lie_throughput_info_init(info);
+    return s->worker&&lie_core_throughput_snapshot(s->worker,info,NULL)==LIE_OK;
+}
+static void update_throughput(server *s,bool force){
+    lie_throughput_info info;
+    if(read_throughput(s,&info))publish_throughput(s,&info,force);
+}
+static json_object *phase_throughput_json(const lie_phase_throughput *p){
+    json_object *j=json_object_new_object();
+#define PHASE_FIELD(name) json_object_object_add(j,#name,json_object_new_uint64(p->name))
+    PHASE_FIELD(calls);PHASE_FIELD(tokens);PHASE_FIELD(duration_ns);PHASE_FIELD(failed_calls);
+    PHASE_FIELD(chunk_calls);PHASE_FIELD(chunk_tokens);PHASE_FIELD(chunk_ns);
+#undef PHASE_FIELD
+    json_object_object_add(j,"valid",json_object_new_boolean(p->valid));
+    double rate;
+    json_object_object_add(j,"instant_tokens_per_second",lie_throughput_rate(p,true,&rate)?json_object_new_double(rate):NULL);
+    json_object_object_add(j,"mean_tokens_per_second",lie_throughput_rate(p,false,&rate)?json_object_new_double(rate):NULL);
+    return j;
+}
+static json_object *throughput_json(const lie_throughput_info *info){
+    json_object *j=json_object_new_object();
+    json_object_object_add(j,"scope",json_object_new_string("completed_executor_calls"));
+    json_object_object_add(j,"mean_scope",json_object_new_string("core_lifetime"));
+    json_object_object_add(j,"instant_scope",json_object_new_string("current_one_second_service_chunk"));
+    json_object_object_add(j,"prefill",phase_throughput_json(&info->prefill));
+    json_object_object_add(j,"decode",phase_throughput_json(&info->decode));
+    json_object_object_add(j,"cached_tokens",json_object_new_uint64(info->cached_tokens));
+    json_object_object_add(j,"cache_count_valid",json_object_new_boolean(info->cache_count_valid));
+    return j;
+}
 static char *llm_json(server *s) {
     json_object *j=json_object_new_object();
     json_object_object_add(j,"schema",json_object_new_string("synapse-lie.llm.v1"));
@@ -1752,7 +1825,12 @@ static char *llm_json(server *s) {
     }
     json_object_object_add(j,"scheduler",scheduler);
     if(!s->worker)json_object_object_add(j,"cache",NULL);
-    const char *unknown[]={"memory","speculation","throughput","latency"};
+    lie_throughput_info throughput;
+    if(read_throughput(s,&throughput)){
+        publish_throughput(s,&throughput,false);
+        json_object_object_add(j,"throughput",throughput_json(&throughput));
+    }else json_object_object_add(j,"throughput",NULL);
+    const char *unknown[]={"memory","speculation","latency"};
     for (size_t i=0;i<sizeof(unknown)/sizeof(*unknown);++i) json_object_object_add(j,unknown[i],NULL);
     return json_text(j);
 }
@@ -2077,6 +2155,7 @@ static void route(connection *c) {
   }
   char *body = NULL;
   if (!strncmp(c->url, "/actuator/metrics/", 18)) {
+    update_throughput(s,false);
     lie_tag filters[LIE_MAX_TAGS];
     size_t count;
     if (!decode_component(c->url + 18) || !query_tags(query, filters, &count)) {
@@ -2103,6 +2182,7 @@ static void route(connection *c) {
     else if (!strcmp(c->url, "/actuator/metrics"))
       body = lie_metrics_names(s->metrics);
     else if (!strcmp(c->url, "/actuator/prometheus")) {
+      update_throughput(s,false);
       body = lie_metrics_prometheus(s->metrics);
       respond(c, 200, PROM_TYPE, body);
       free(body);
@@ -2283,6 +2363,7 @@ static void tick(uv_timer_t *timer) {
   if (s->worker) {
     lie_worker_info info;
     lie_worker_snapshot(s->worker, &info);
+    update_throughput(s,false);
     if (info.generated_tokens > s->generated_seen) {
       (void)lie_counter_add(
           s->metrics, s->tokens,
@@ -2328,6 +2409,9 @@ static void worker_event(uv_poll_t *poll, int status, int events) {
       pump_job(c);
   lie_worker_info info;
   lie_worker_snapshot(s->worker, &info);
+  uint64_t settled=info.completed_requests+info.cancelled_requests+info.failed_requests;
+  update_throughput(s,settled!=s->settled_seen||info.state==LIE_STOPPED);
+  s->settled_seen=settled;
   (void)lie_gauge_set(s->metrics, s->ready, backend_ready(s) ? 1 : 0);
   if (s->stopping && info.state == LIE_STOPPED &&
       !uv_is_closing((uv_handle_t *)poll)) {
@@ -2384,6 +2468,22 @@ static bool init_metrics(server *s) {
     if (lie_metrics_register(s->metrics,&spec,NULL,0,&s->tool_errors)) return false;
     spec = (lie_metric_spec){"llm.tokens.generated", "Confirmed generated tokens", "tokens", LIE_COUNTER, NULL, 0};
     if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->tokens)) return false;
+    for(unsigned n=0;n<2;++n){
+        const char *phase=n?"decode":"prefill";
+        const char *suffix[]={"tokens","duration","throughput","throughput.instant"};
+        const char *description[]={"Confirmed executor tokens; prefill excludes restored prefixes",
+            "Completed executor call time; shared batch duration counted once",
+            "Total confirmed tokens / total executor time since core creation",
+            "Confirmed tokens / executor time in the current service chunk"};
+        lie_meter *meter[]={&s->phase_tokens[n],&s->phase_duration[n],&s->phase_mean[n],&s->phase_chunk[n]};
+        const char *unit[]={"tokens","seconds","tokens_per_second","tokens_per_second"};
+        for(unsigned k=0;k<4;++k){
+            char name[64];snprintf(name,sizeof(name),"llm.%s.%s",phase,suffix[k]);
+            spec=(lie_metric_spec){name,description[k],unit[k],k<2?LIE_COUNTER:LIE_GAUGE,NULL,0};
+            if(lie_metrics_register(s->metrics,&spec,NULL,0,meter[k]))return false;
+            if(k>=2&&lie_gauge_unset(s->metrics,*meter[k]))return false;
+        }
+    }
     double buckets[] = {.001, .01, .1, 1, 5};
     spec = (lie_metric_spec){"http.server.requests", "Connection acceptance to response enqueue; not write completion", "seconds", LIE_TIMER, buckets, 5};
     const char *methods[] = {"GET", "POST", "OTHER"}, *statuses[] = {"2xx", "4xx", "5xx"};
@@ -2410,6 +2510,7 @@ int main(int argc, char **argv) {
   setlocale(LC_ALL, "C");
   int port = 19879, management_port = 19880;
   const char *host = "127.0.0.1", *management_host = "127.0.0.1";
+  bool debug_timings=false;
   const char *model_id =
       lie_backend_is_synthetic() ? "cpu-test-fixture" : "qwen3.8-flash-next";
   lie_worker_options options;
@@ -2443,7 +2544,7 @@ int main(int argc, char **argv) {
            "FIRST-SHARD.gguf] [--model-mtp PREDICTOR.gguf --mtp-draft-tokens "
            "N] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
            "128..1048576] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk 1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
-           "[--request-timeout-ms N] [--response-store-ram-mb 64] "
+           "[--request-timeout-ms N] [--debug-timings] [--response-store-ram-mb 64] "
            "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
            "[--kv-cache-ram-mb 4096] "
            "[--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] "
@@ -2469,9 +2570,13 @@ int main(int argc, char **argv) {
            "budget MB units are binary MiB (1048576 bytes). Legacy --prefix-* "
            "and --cache-* aliases remain accepted.\nModel execution on shared "
            "hardware requires the coordination lease.\n--build-info reports "
-           "the compiled provider without opening a model.");
+           "the compiled provider without opening a model.\n"
+           "--debug-timings prints human-readable prefill/decode rates to stdout "
+           "from the same core snapshot and rate function as the management API. "
+           "Chunk and lifetime mean use completed executor time, excluding waits.");
       return 0;
     }
+    if(!strcmp(key,"--debug-timings")){debug_timings=true;continue;}
     if (i + 1 == argc) {
       fputs("Missing option value\n", stderr);
       return 2;
@@ -2613,6 +2718,7 @@ int main(int argc, char **argv) {
   s.started = lie_monotonic_ns();
   s.model_id = model_id;
   s.max_active = options.max_active;
+  s.debug_timings=debug_timings;
   s.inference_timeout_ns = (uint64_t)timeout_ms * 1000000;
   snprintf(s.instance, sizeof(s.instance), "%ld-%llu", (long)getpid(),
            (unsigned long long)s.started);

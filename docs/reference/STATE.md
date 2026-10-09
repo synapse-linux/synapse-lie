@@ -1,5 +1,12 @@
 # C17 prefix state, RAM cache and optional SSD
 
+The core throughput ledger is observation state, outside model checkpoints and
+RAM/SSD identities. It starts at core creation and is not restored from cache.
+Successful RAM and SSD restores add reused tokens separately; neither restore
+time nor restored tokens enters executed prefill throughput. Cancellation,
+client delivery and later protocol rejection do not erase confirmed executor
+work. It changes no DS4 payload or persisted framing.
+
 The native C17 text renderer introduces no checkpoint fields or cache format.
 Its CPU gate preserves the previous Qwen prompt bytes and refusal behavior.
 Tokenization stays in the provider; original-weight token/cache/continuation

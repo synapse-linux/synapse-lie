@@ -7,6 +7,13 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Shared-core prefill/decode counters, current service-chunk rates and weighted
+  lifetime means in `/actuator/llm`, metrics and Prometheus. Optional
+  `--debug-timings` prints human-readable stdout lines from the same core snapshot
+  and rate function. Cached prefixes stay outside executed prefill counts and
+  shared decode batch time is counted once. Host/sanitizer checks pass;
+  original-weight qualification of this increment remains pending.
+
 - Native C17 Qwen text prompt rendering, shared by HTTP and direct engine clients,
   preserves tool-result correlation and strict-function guidance. The default-ON
   `LIE_C17_CHAT_TEMPLATE` option retains the previous renderer as an OFF control.

@@ -83,6 +83,23 @@ int main(void) {
     CHECK(!lie_metrics_register(r, &spec, &escape, 1, &gauge)); CHECK(!lie_gauge_set(r, gauge, 10));
     CHECK(statistic(r, "test.value", NULL, 0, "VALUE") == 10);
     prom = lie_metrics_prometheus(r); CHECK(strstr(prom, "test_value_bytes{kind=\"quotes\\\" slash\\\\ newline\\n\"} 10")); free(prom);
+    CHECK(lie_gauge_unset(r,counter)==LIE_METRIC_INVALID);
+    CHECK(statistic(r,"llm.tokens.generated",NULL,0,"COUNT")==10000);
+    CHECK(!lie_gauge_unset(r,gauge));
+    CHECK(!lie_metrics_detail(r,"test.value",NULL,0,&json));
+    json_object *unknown=json_tokener_parse(json),*measurements,*value;
+    CHECK(unknown&&json_object_object_get_ex(unknown,"measurements",&measurements));
+    CHECK(json_object_object_get_ex(json_object_array_get_idx(measurements,0),"value",&value));
+    CHECK(json_object_is_type(value,json_type_null));json_object_put(unknown);free(json);
+    prom=lie_metrics_prometheus(r);CHECK(strstr(prom,"test_value_bytes{kind=\"quotes\\\" slash\\\\ newline\\n\"} NaN\n"));free(prom);
+    /* One missing selected series must not expose a partial sum as a total. */
+    lie_tag second={"kind","other"};lie_meter other;
+    CHECK(!lie_metrics_register(r,&spec,&second,1,&other));CHECK(!lie_gauge_set(r,other,5));
+    CHECK(!lie_metrics_detail(r,"test.value",NULL,0,&json));
+    CHECK(strstr(json,"\"value\":null"));free(json);
+    CHECK(statistic(r,"test.value",&second,1,"VALUE")==5);
+    CHECK(lie_gauge_set(r,gauge,NAN)==LIE_METRIC_INVALID);
+    CHECK(!lie_gauge_set(r,gauge,10));CHECK(statistic(r,"test.value",NULL,0,"VALUE")==15);
     spec = (lie_metric_spec){"test_value", "collision", "bytes", LIE_GAUGE, NULL, 0};
     CHECK(lie_metrics_register(r, &spec, NULL, 0, &gauge) == LIE_METRIC_CONFLICT);
     lie_metrics_destroy(r);

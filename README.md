@@ -166,6 +166,10 @@ curl http://127.0.0.1:8000/v1/chat/completions \
 Use the [usage guide](docs/guides/USAGE.md) for streaming, Responses, Pi,
 concurrency, RAM/SSD cache settings and troubleshooting.
 
+Add [`--debug-timings`](docs/guides/USAGE.md#prefill-and-decode-rates) to print
+readable prefill/decode speeds and weighted lifetime means on stdout. The
+management API exposes those same shared-core measurements.
+
 `--prefill-chunk N` selects up to 32,768 prompt tokens per call. Reserve a larger
 `--prefill-capacity N` at startup to change the chunk live through the shared
 engine or the [management endpoint](docs/guides/USAGE.md#context-and-concurrency).

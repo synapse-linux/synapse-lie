@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Shared core throughput and human stdout — October 9, 2026
+
+`feature/reactive-core-inference` now exposes a tagged C17 throughput snapshot,
+using the existing completed executor-call clocks. It separates restored RAM/SSD
+tokens from executed prefill and counts shared decode batch duration once.
+API, metrics/Prometheus and optional `--debug-timings` human stdout use the same
+ledger and rate helper. Current service-chunk speed and weighted core-lifetime
+mean are explicit; invalid or missing measurements remain unavailable.
+
+All ten focused fixtures pass normally and with explicit, unsuppressed
+ASan/UBSan/LeakSanitizer. Coverage includes weighted means, clock/overflow
+refusal, in-flight/credit exclusion, shared batches, RAM/SSD and MTP restores,
+unavailable gauges and exact API/stdout parity at display precision. The
+[source and command receipt](development/validation/core-throughput-host-2026-10-09.json)
+preserves two earlier build-target mistakes, the sandbox loopback restriction,
+an integer-reading mistake in the HTTP test and every actual exit. CPU peaks
+at 71.875 C; no guard trips. These are NOT-INFERENCE checks. Original-weight
+overhead and numerical qualification remain open; the live `.157` Core-19
+campaign continues with its unchanged frozen runtime. No Gufo/DS4 model source,
+numerical kernel or extra inference worker is introduced by this increment.
+
 ## Native C17 Qwen text renderer — October 9, 2026
 
 The separate `feature/reactive-core-inference` branch starts the model-family

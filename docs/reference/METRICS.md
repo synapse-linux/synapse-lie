@@ -1,5 +1,59 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## Shared core throughput
+
+`lie_core_throughput_snapshot` copies one C17 ledger used by direct clients,
+HTTP, metrics and optional `--debug-timings` stdout. `lie_throughput_rate` alone
+calculates both rates; the HTTP layer formats and publishes them. Scraping does
+not reset an interval. The same snapshot feeds registry projection and stdout;
+separate HTTP requests can naturally observe different completed work.
+
+The `throughput` object in `/actuator/llm` has `scope=completed_executor_calls`,
+`mean_scope=core_lifetime` and
+`instant_scope=current_one_second_service_chunk`. Each `prefill`/`decode` object
+contains `calls`, `tokens`, `duration_ns`, `failed_calls`, `chunk_calls`,
+`chunk_tokens`, `chunk_ns`, `valid`, `instant_tokens_per_second` and
+`mean_tokens_per_second`. `cached_tokens` and `cache_count_valid` are separate.
+No configured core means a null throughput object; a loaded but idle core has
+zero completed counts and null rates.
+
+Prefill counts only newly confirmed input tokens. RAM and SSD restoration add
+to `cached_tokens`, never to prefill tokens or time. Decode sums confirmed
+emitted tokens from valid selected rows, including accepted MTP output, and
+counts each actual shared executor call's duration **once**. Rejected draft
+tokens and non-emitted EOS do not count. Confirmed work may later be discarded
+by stop handling, cancellation, token-text/protocol validation or transport;
+these are executor-work rates, distinct from delivered-output rates and the
+existing `llm.tokens.generated` counter.
+
+The clock is the existing monotonic host completed-call timer. No extra
+inference clock, thread or per-token allocation is introduced. Queueing,
+preparation, client/credit waits, cache transfers, token rendering and network
+writes are excluded. These are not device-event kernel times. The mean is total
+tokens divided by total phase service time since core creation. The current
+interval accumulates completed calls until reaching at least one second of
+phase service; the next completed call starts a new interval. A single prefill
+call may itself exceed one second. Idle wall time changes neither rate.
+
+Empty, zero-time or invalid intervals render JSON `null`, Prometheus `NaN` and
+stdout `n/a`, never an invented zero. Counters saturate; overflow, invalid clock
+or a failed/uncertain executor call invalidates that phase's rates for the rest
+of this core instance. Known confirmed counts and valid elapsed portions remain
+visible. The ledger resets only with a new core. A full cache hit adds no PP
+measurement; it leaves any previous aggregate PP measurement intact.
+
+DS4's [server progress logging](https://github.com/antirez/ds4/blob/main/ds4_server.c)
+uses delta tokens/delta time for its interval rate and accumulated tokens/time
+for its mean. LIE uses the same ratios and readable presentation, with the
+explicit executor-service/core-lifetime scope above; DS4's per-request wall
+elapsed scope is different. No upstream logging code is copied.
+
+The [host receipt](../development/validation/core-throughput-host-2026-10-09.json)
+checks raw core counts, weighted arithmetic, shared batch duration, queue/credit
+exclusion, RAM/SSD reuse, invalid clocks/overflow, unavailable gauges and
+API/stdout parity. These fixtures are NOT-INFERENCE. Original-weight cost and
+numerical qualification remain pending; Core-19 uses its frozen earlier binary.
+
 ## Scheduler observations
 
 The initialized `lie_core_schedule_snapshot` exposes policy/revision, owner
@@ -272,7 +326,7 @@ are accepted. The result contains `name`, `description`, `baseUnit` (null if
 unset), `measurements` and `availableTags`. Filtered keys are omitted from
 availableTags; remaining values come only from matching series.
 
-- Gauge: `VALUE`, sum of selected series.
+- Gauge: `VALUE`, sum of selected series; null if any selected series is explicitly unavailable.
 - Counter: `COUNT`, sum of selected series.
 - Timer: `COUNT` and `TOTAL_TIME` summed; `MAX` is the maximum of selected maxima,
   not their sum. Timer baseUnit is `seconds`.
@@ -302,6 +356,8 @@ separate TYPE gauge `_max`. Without bounds it uses TYPE summary for count/sum
 (no quantiles) and a separate max gauge. Labels escape `\\`, quote and newline;
 HELP text escapes backslash/newline. No exemplar/timestamp/OpenMetrics claim.
 Content-Type is exactly `text/plain; version=0.0.4; charset=utf-8`.
+Explicitly unavailable gauges emit `NaN`; finite updates make them available
+again. Counters/timers retain their existing finite-value requirements.
 
 ## Instrumentation actually wired now
 
@@ -314,6 +370,15 @@ Content-Type is exactly `text/plain; version=0.0.4; charset=utf-8`.
 | llm.requests.rejected | Counter/requests | reason=backend_unavailable,queue_full,invalid_request | framed request refused at HTTP admission |
 | llm.tokens.generated | Counter/tokens | none | worker's successful bounded decode/text results, sampled into registry on the 250ms loop tick; zero without model |
 | llm.responses.tool_errors | Counter/responses | none | completed generation rejected by C17 tool-output validation; no request/tool-name labels |
+| llm.prefill.tokens / llm.decode.tokens | Counter/tokens | none | confirmed executor tokens from the shared core ledger |
+| llm.prefill.duration / llm.decode.duration | Counter/seconds | none | completed executor time from that same ledger, counting shared batch time once |
+| llm.prefill.throughput / llm.decode.throughput | Gauge/tokens_per_second | none | shared-core weighted lifetime mean; null before valid measurement |
+| llm.prefill.throughput.instant / llm.decode.throughput.instant | Gauge/tokens_per_second | none | shared-core current service interval; null before valid measurement |
+
+Throughput projection refreshes on worker notifications, the 250ms loop tick,
+and before metric-detail or Prometheus reads. `/actuator/llm` serializes and
+projects one copied throughput snapshot. Stdout reads that same copy. Registry
+duration units are seconds; the source ledger retains integer nanoseconds.
 
 A scrape's own HTTP timer is updated after its snapshot; different endpoint
 responses are not a cross-request atomic transaction. Incomplete/time-expired

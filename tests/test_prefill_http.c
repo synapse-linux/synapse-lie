@@ -4,6 +4,7 @@
 #include <curl/curl.h>
 #include <arpa/inet.h>
 #include <errno.h>
+#include <math.h>
 #include <signal.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,6 +14,7 @@
 #include <unistd.h>
 
 static pid_t owned=-1;
+static FILE *output;
 static void pause_short(void) {
     struct timespec t={0,10000000};
     while(nanosleep(&t,&t)&&errno==EINTR){}
@@ -78,16 +80,18 @@ static void config(unsigned p,unsigned chunk,unsigned capacity,unsigned revision
             nb_number(j,"revision")==revision&&!strcmp(nb_string(j,"applies_to"),"new_requests"),"configuration snapshot");
     json_object_put(j);
 }
-static void start(const char *exe,bool model,unsigned *ap,unsigned *mp) {
+static void start(const char *exe,bool model,bool debug,unsigned *ap,unsigned *mp) {
+    output=tmpfile();require(output!=NULL,"private stdout capture");
     int a,b;*ap=reserve(&a);*mp=reserve(&b);
     char api[16],mgmt[16];snprintf(api,sizeof(api),"%u",*ap);snprintf(mgmt,sizeof(mgmt),"%u",*mp);
     close(a);close(b);owned=fork();require(owned>=0,"fork");
     if(!owned) {
+        if(dup2(fileno(output),STDOUT_FILENO)<0)_exit(126);
         setenv("PATH","/nonexistent-native-prefill-test",1);setenv("LC_ALL","C",1);
         if(model)execl(exe,exe,"--model",":fixture:","--model-id","cpu-test-fixture",
             "--host","127.0.0.1","--port",api,"--management-port",mgmt,
             "--context","128","--prefill-chunk","4","--prefill-capacity","16",
-            "--kv-cache-ram-mb","0",(char *)NULL);
+            "--kv-cache-ram-mb","0",debug?"--debug-timings":NULL,(char *)NULL);
         else execl(exe,exe,"--host","127.0.0.1","--port",api,"--management-port",mgmt,(char *)NULL);
         _exit(127);
     }
@@ -123,10 +127,76 @@ static void inference(unsigned p,unsigned calls) {
             nb_number(nb_get(j,"lie_timings"),"prefill_calls")==calls,"chosen chunk reached the shared core");
     json_object_put(j);
 }
+static void unavailable(unsigned p,bool model){
+    json_object *j=exchange(p,"/actuator/llm","GET",NULL,200),*t=nb_get(j,"throughput");
+    if(model){
+        require(t!=NULL,"idle throughput object");
+        const char *phase[]={"prefill","decode"};
+        for(unsigned k=0;k<2;++k){
+            json_object *v,*stats=nb_get(t,phase[k]);
+            require(stats&&nb_number(stats,"tokens")==0,"no synthetic tokens before inference");
+            require(json_object_object_get_ex(stats,"mean_tokens_per_second",&v)&&json_object_is_type(v,json_type_null),"idle mean is unavailable");
+            require(json_object_object_get_ex(stats,"instant_tokens_per_second",&v)&&json_object_is_type(v,json_type_null),"idle chunk is unavailable");
+        }
+    }else require(json_object_is_type(t,json_type_null),"no model throughput is null");
+    json_object_put(j);
+    const char *metric[]={"llm.prefill.throughput","llm.decode.throughput","llm.prefill.throughput.instant","llm.decode.throughput.instant"};
+    for(unsigned k=0;k<4;++k){
+        char path[128];snprintf(path,sizeof(path),"/actuator/metrics/%s",metric[k]);
+        j=exchange(p,path,"GET",NULL,200);json_object *v;
+        require(json_object_object_get_ex(json_object_array_get_idx(nb_get(j,"measurements"),0),"value",&v)&&
+            json_object_is_type(v,json_type_null),"metric rate unavailable before inference");json_object_put(j);
+    }
+}
+static void rates(unsigned p,unsigned completed,unsigned prefill_calls,double rate[2][2]){
+    json_object *j=NULL;bool settled=false;
+    for(unsigned k=0;k<500;++k){
+        j=exchange(p,"/actuator/llm","GET",NULL,200);
+        if(nb_number(nb_get(j,"scheduler"),"completed")==completed){settled=true;break;}
+        json_object_put(j);j=NULL;pause_short();
+    }
+    require(settled,"completed core accounting deadline");
+    json_object *t=nb_get(j,"throughput");require(t!=NULL,"throughput snapshot");
+    require(!strcmp(nb_string(t,"scope"),"completed_executor_calls")&&
+        !strcmp(nb_string(t,"mean_scope"),"core_lifetime")&&nb_number(t,"cached_tokens")==0,"timing scope and cache exclusion");
+    const char *phase[]={"prefill","decode"};
+    for(unsigned k=0;k<2;++k){
+        json_object *v=nb_get(t,phase[k]);
+        require(v&&nb_number(v,"tokens")==completed*(k?2:4)&&
+            nb_number(v,"calls")== (k?completed*2:prefill_calls),"core confirmed phase counts");
+        require(nb_number(v,"duration_ns")>0&&json_object_get_boolean(nb_get(v,"valid")),"phase timing available");
+        rate[k][0]=json_object_get_double(nb_get(v,"mean_tokens_per_second"));
+        rate[k][1]=json_object_get_double(nb_get(v,"instant_tokens_per_second"));
+        double expected=nb_number(v,"tokens")*1e9/nb_number(v,"duration_ns");
+        require(fabs(rate[k][0]-expected)<=expected*1e-12,"weighted mean from raw core counts");
+        for(unsigned n=0;n<2;++n){
+            char path[128];snprintf(path,sizeof(path),"/actuator/metrics/llm.%s.throughput%s",phase[k],n?".instant":"");
+            json_object *metric=exchange(p,path,"GET",NULL,200);
+            double exported=json_object_get_double(nb_get(json_object_array_get_idx(nb_get(metric,"measurements"),0),"value"));
+            require(exported==rate[k][n],"actuator and metric rate source parity");json_object_put(metric);
+        }
+    }
+    json_object_put(j);
+}
+static void stdout_rates(bool debug,double rate[2][2]){
+    require(!fseek(output,0,SEEK_SET),"stdout seek");char log[16384];
+    size_t size=fread(log,1,sizeof(log)-1,output);log[size]=0;
+    require(!ferror(output)&&size<sizeof(log)-1,"bounded stdout capture");
+    if(debug){
+        const char *phase[]={"prefill","decode"};
+        for(unsigned k=0;k<2;++k){
+            char expected[256];snprintf(expected,sizeof(expected),"LIE %s: chunk %.2f t/s | avg %.2f t/s",phase[k],rate[k][1],rate[k][0]);
+            require(strstr(log,expected)!=NULL,"human stdout matches the idle API snapshot to display precision");
+        }
+        require(strstr(log,"executor time; avg since core creation")!=NULL,"human timing scope");
+        require(strstr(log,"{\"prefill") == NULL,"timing output is human text");
+    }else require(!strstr(log,"LIE prefill:")&&!strstr(log,"LIE decode:"),"debug output is opt-in");
+    fclose(output);output=NULL;
+}
 int main(int argc,char **argv) {
     require(argc==2,"server argument");atexit(cleanup);
     require(curl_global_init(CURL_GLOBAL_DEFAULT)==CURLE_OK,"curl global init");
-    unsigned ap,mp;start(argv[1],true,&ap,&mp);
+    unsigned ap,mp;double rate[2][2];start(argv[1],true,true,&ap,&mp);unavailable(mp,true);
     config(mp,4,16,1);inference(ap,1);
     discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":2}",200);
     config(mp,2,16,2);inference(ap,2);
@@ -146,11 +216,12 @@ int main(int argc,char **argv) {
     char large[1100];memset(large,' ',sizeof(large)-1);large[sizeof(large)-1]=0;
     discard(mp,"/actuator/llm/prefill","POST",large,400);config(mp,2,16,2);
     discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":16}",200);
-    config(mp,16,16,3);inference(ap,1);stop();
-    start(argv[1],false,&ap,&mp);
+    config(mp,16,16,3);inference(ap,1);rates(mp,3,4,rate);stop();stdout_rates(true,rate);
+    start(argv[1],true,false,&ap,&mp);inference(ap,1);rates(mp,1,1,rate);stop();stdout_rates(false,rate);
+    start(argv[1],false,false,&ap,&mp);unavailable(mp,false);
     discard(mp,"/actuator/llm/prefill","GET",NULL,503);
-    discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":4}",503);stop();
+    discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":4}",503);stop();stdout_rates(false,rate);
     curl_global_cleanup();
-    puts("Live prefill management, parser refusal and actual core use: PASS (NOT-INFERENCE)");
+    puts("Live prefill management, refusal and shared core/API/human stdout timing: PASS (NOT-INFERENCE)");
     return 0;
 }

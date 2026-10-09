@@ -139,10 +139,15 @@ static void batch_trace(void){
         if(info.output_blocked==2)break;
         pause_short();}
     lie_core_info info;lie_core_snapshot(c,&info);assert(info.output_blocked==2);
-    unsigned expected=fake_calls_snapshot().batch,observed=0;
+    unsigned expected=fake_calls_snapshot().batch,observed=0,decode_calls=0;
+    uint64_t decode_tokens=0,decode_ns=0;
     uint64_t begin_a=0,begin_b=0;bool began=false;
     lie_schedule_event e;lie_schedule_event_init(&e);
     while(lie_core_trace_next(c,&e)==1){
+        if(e.kind==LIE_TRACE_DECODE_END){
+            assert(e.clock_valid&&e.status==LIE_OK);++decode_calls;decode_ns+=e.duration_ns;
+            for(unsigned i=0;i<e.rows;++i)decode_tokens+=e.tokens[i];
+        }
         if(e.kind==LIE_TRACE_DECODE_BEGIN&&e.rows==2){
             assert(!began&&e.jobs[0]!=e.jobs[1]);began=true;
             begin_a=e.jobs[0];begin_b=e.jobs[1];
@@ -153,6 +158,12 @@ static void batch_trace(void){
         }
     }
     assert(observed&&observed==expected&&!began&&!view(c).trace_dropped);
+    lie_throughput_info throughput;lie_throughput_info_init(&throughput);
+    assert(lie_core_throughput_snapshot(c,&throughput,NULL)==LIE_OK);
+    assert(throughput.decode.valid&&throughput.decode.calls==decode_calls);
+    assert(throughput.decode.tokens==decode_tokens&&decode_tokens==16&&throughput.decode.duration_ns==decode_ns);
+    lie_job_info ai,bi;lie_job_snapshot(a,&ai);lie_job_snapshot(b,&bi);
+    assert(ai.decode_ns+bi.decode_ns>decode_ns); /* Shared batch time counted once. */
     lie_job_cancel(a);lie_job_cancel(b);retired(a);retired(b);
     lie_job_release(a);lie_job_release(b);stop(c);
 }

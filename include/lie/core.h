@@ -9,6 +9,7 @@
 #include "lie/store.h"
 #include "lie/prefill.h"
 #include "lie/scheduler.h"
+#include "lie/throughput.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -151,6 +152,10 @@ lie_status lie_core_set_prefill_chunk(lie_core *, uint32_t tokens, lie_error *);
  * records; it never blocks inference. Existing request/info layouts unchanged. */
 lie_status lie_core_set_schedule_mode(lie_core *, lie_schedule_mode, lie_error *);
 lie_status lie_core_schedule_snapshot(lie_core *, lie_schedule_info *, lie_error *);
+/* Completed phase counters and current/total rates share the existing executor
+ * clocks. Copied under the core gate, in any state; invalid tags preserve output.
+ * Does not reset intervals, synchronize devices or sum overlapping job timers. */
+lie_status lie_core_throughput_snapshot(lie_core *, lie_throughput_info *, lie_error *);
 lie_status lie_core_trace_enable(lie_core *, bool, lie_error *);
 /* 1 copied event, 0 empty, -1 invalid destination; no provider call/wait. */
 int lie_core_trace_next(lie_core *, lie_schedule_event *);

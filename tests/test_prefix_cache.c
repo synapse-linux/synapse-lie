@@ -57,7 +57,13 @@ int main(void){
     lie_job_info i=run(c,a,4);assert(!i.cached_tokens&&i.prefill_tokens==4&&i.cache_capture_ns);
     lie_core_info ci;lie_core_snapshot(c,&ci);uint64_t one=ci.cache.retained_bytes;
     assert(one&&ci.cache.captures==1&&ci.cache.misses==1);
+    lie_throughput_info cold;lie_throughput_info_init(&cold);
+    assert(lie_core_throughput_snapshot(c,&cold,NULL)==LIE_OK);
     i=run(c,a,4);assert(i.cached_tokens==4&&!i.prefill_calls&&!i.prefill_ns&&i.cache_restore_ns);
+    lie_throughput_info hot;lie_throughput_info_init(&hot);
+    assert(lie_core_throughput_snapshot(c,&hot,NULL)==LIE_OK);
+    assert(hot.cached_tokens==4&&hot.prefill.tokens==cold.prefill.tokens&&hot.prefill.calls==cold.prefill.calls);
+    assert(hot.prefill.duration_ns==cold.prefill.duration_ns);
     i=run(c,a,9);assert(i.cached_tokens==4&&i.prefill_tokens==5&&i.prefill_calls==2);
     i=run(c,a,9);assert(i.cached_tokens==8&&i.prefill_tokens==1);
     i=run(c,b,8);assert(!i.cached_tokens&&i.prefill_tokens==8);
@@ -66,6 +72,8 @@ int main(void){
     int32_t short_extended[]={0,10,10,99,99};
     i=run(c,short_extended,5);assert(!i.cached_tokens); /* No new chunk partition after short hit. */
     lie_core_snapshot(c,&ci);assert(ci.cache.hits==4&&ci.cache.entries==5&&ci.cache.reused_tokens==19);
+    assert(lie_core_throughput_snapshot(c,&hot,NULL)==LIE_OK);
+    assert(hot.cache_count_valid&&hot.cached_tokens==19&&hot.prefill.tokens==26&&hot.decode.tokens==64);
     stop(c);
 
     c=start(0);run(c,a,4);run(c,a,4);

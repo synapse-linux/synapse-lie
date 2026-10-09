@@ -56,6 +56,13 @@ static lie_job_info consume(lie_job *j,lie_flow_end end){
         int32_t tokens[32];size_t used=0;assert(lie_job_output_tokens(j,tokens,32,&used)==LIE_OK&&used==count);}
     lie_job_release(j);return info;
 }
+static void throughput(lie_core *c,uint64_t cached,uint64_t prefill,uint64_t decode){
+    lie_throughput_info t;lie_throughput_info_init(&t);
+    assert(lie_core_throughput_snapshot(c,&t,NULL)==LIE_OK);
+    assert(t.cache_count_valid&&t.cached_tokens==cached&&t.prefill.tokens==prefill&&t.decode.tokens==decode);
+    assert(t.prefill.valid&&t.decode.valid);
+    if(!prefill)assert(!t.prefill.calls&&!t.prefill.duration_ns);
+}
 static void child(const char *self,const char *mode,const char *path){
     pid_t pid=fork();assert(pid>=0);if(!pid){execl(self,self,mode,path,(char *)NULL);_exit(127);}
     int status=0;assert(waitpid(pid,&status,0)==pid&&WIFEXITED(status)&&WEXITSTATUS(status)==0);
@@ -74,6 +81,7 @@ int main(int argc,char **argv){
 #endif
         lie_core *c=start(argv[2],0);i=consume(submit(c,a,4,8),LIE_FLOW_COMPLETE);
         bool restore=!strcmp(argv[1],"restore");assert(i.ssd_cached_tokens==(restore?4u:0u)&&i.prefill_tokens==(restore?0u:4u));
+        throughput(c,restore?4:0,restore?0:4,8);
         lie_core_info ci=stop(c);assert(restore?ci.ssd.hits==1:ci.ssd.writes==1);return 0;
     }
     assert(argc==1);char cwd[2048],base[2200],path[2300];assert(getcwd(cwd,sizeof(cwd)));
@@ -88,10 +96,12 @@ int main(int argc,char **argv){
 #endif
     fake_calls_reset();lie_core *c=start(path,0);
     i=consume(submit(c,a,8,8),LIE_FLOW_COMPLETE);assert(i.ssd_cached_tokens==4&&i.prefill_tokens==4&&i.ssd_read_ns&&i.cache_restore_ns);
+    throughput(c,4,4,8);
     lie_core_info ci=stop(c);assert(ci.ssd.writes==1&&!ci.cache.entries&&fake_calls_snapshot().restore==1);
     c=start(path,LIE_PREFIX_CACHE_DEFAULT_BYTES);
     i=consume(submit(c,a,8,8),LIE_FLOW_COMPLETE);assert(i.ssd_cached_tokens==8&&!i.prefill_tokens);
-    i=consume(submit(c,a,8,8),LIE_FLOW_COMPLETE);assert(!i.ssd_cached_tokens&&i.cached_tokens==8);stop(c);
+    i=consume(submit(c,a,8,8),LIE_FLOW_COMPLETE);assert(!i.ssd_cached_tokens&&i.cached_tokens==8);
+    throughput(c,16,0,16);stop(c);
     /* Disabled SSD never reads the existing store, even with matching tokens. */
     c=start(NULL,LIE_PREFIX_CACHE_DEFAULT_BYTES);i=consume(submit(c,a,4,8),LIE_FLOW_COMPLETE);assert(!i.cached_tokens);stop(c);
 

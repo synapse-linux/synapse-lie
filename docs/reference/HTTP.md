@@ -30,7 +30,7 @@ capabilities and advertises prefix state only when all admitted features support
 | GET /actuator/metrics | Metric names |
 | GET /actuator/metrics/{name} | Detail with repeatable `tag` AND filters |
 | GET /actuator/prometheus | Prometheus text 0.0.4 |
-| GET /actuator/llm | Ready/backend/scheduler snapshots; unsupported measurements remain null |
+| GET /actuator/llm | Ready/backend/scheduler/cache and shared-core throughput snapshots; unsupported measurements remain null |
 | GET /monitor | Embedded en_US development page, no CDN |
 
 Backend metadata identifies engine, source pin, build label and ownership
@@ -261,8 +261,11 @@ This increment is tested with CPU executor/clock fixtures (including chunk sums,
 EOS, queue/credit exclusion, in-flight cancellation, faults, zero resolution and
 clock errors/overflow). `t0-model-lifecycle-r1` additionally validates counts,
 finite durations/rates and JSON/SSE placement on the original-weight GPU path.
-That short lifecycle run is not a throughput benchmark. `/actuator/llm` aggregate
-throughput/latency remains null; per-request values are not a percentile histogram.
+That short lifecycle run is not a throughput benchmark. The separate new
+`throughput` object in `/actuator/llm` and `llm.prefill/decode.throughput` gauges
+project the [shared core ledger](METRICS.md#shared-core-throughput); latency
+remains null. Per-request values are not a percentile histogram. The active
+Core-19 frozen binary predates the aggregate throughput projection.
 See [the benchmark direction](../archive/BENCHMARKING.md).
 
 ## Standalone monitor
