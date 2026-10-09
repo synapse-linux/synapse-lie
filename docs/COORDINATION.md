@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 eight-wave index-refinement scope closed — 2026-10-09 UTC.
+The synthetic paired child/runner exit0 and independent strong closure passes
+at06:21:30 UTC. Owned processes/group retire, artifact hashes verify, KFD is
+empty and original52/110474256 lease free. CPU peak73.25°C. Exact-F32
+candidate is25.89% slower at the 16K-shaped component and rejected before an
+original-model run; active source restored. Four start/final peer notices
+were attempted but MCP transport failed, with no delivery claimed. No .157
+or foreign action. [Measured result](GLM53-INDEX-REFINE-CTA.md).
+
 GLM declares exact NON USE of .157 for
 `halo-develop-core19-q2-first-20261009-r1`, manifest
 `db50e91dd90e1a760cf76b2151410ee70f6f76b0ee5927c7f0e2764c6be364d0`,

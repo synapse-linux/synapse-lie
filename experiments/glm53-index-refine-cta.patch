@@ -1,0 +1,189 @@
+diff --git a/cmake/glm53/CMakeLists.txt b/cmake/glm53/CMakeLists.txt
+index 4566f80d..5e45440c 100644
+--- a/cmake/glm53/CMakeLists.txt
++++ b/cmake/glm53/CMakeLists.txt
+@@ -16,6 +16,10 @@ option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
+ option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
+ option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
+ option(LIE_GLM53_INDEX_WMMA_BOUND "Conservative input-scaled F32 refinement threshold" OFF)
++option(LIE_GLM53_INDEX_REFINE_CTA "Experimental exact eight-wave index refinement" OFF)
++if(LIE_GLM53_INDEX_REFINE_CTA AND NOT LIE_GLM53_INDEX_WMMA_BOUND)
++  message(FATAL_ERROR "Eight-wave index refinement requires input-scaled matrix refinement")
++endif()
+ if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
+   message(FATAL_ERROR "Input-scaled index refinement requires matrix scorer")
+ endif()
+@@ -95,13 +99,15 @@ if(LIE_GLM53_HIP)
+   target_compile_definitions(lie_glm53_gpu PRIVATE
+     LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>
+     LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>
+-    LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>)
++    LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
++    LIE_GLM53_INDEX_REFINE_CTA=$<BOOL:${LIE_GLM53_INDEX_REFINE_CTA}>)
+   if(LIE_GLM53_INDEX_WMMA)
+     set_source_files_properties("${LIE_ROOT}/tests/glm53_index_wmma_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
+     add_executable(test_glm53_index_wmma_gpu
+       "${LIE_ROOT}/tests/glm53_index_wmma_gpu.hip.cpp")
+     target_compile_definitions(test_glm53_index_wmma_gpu PRIVATE
+-      LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>)
++      LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
++      LIE_GLM53_INDEX_REFINE_CTA=$<BOOL:${LIE_GLM53_INDEX_REFINE_CTA}>)
+   endif()
+   if(LIE_GLM53_QWEN_MMQ)
+     set(glm_mmq_port "${LIE_ROOT}/.deps/glm53-qwen-mmq-kernels-v1")
+diff --git a/src/models/glm53/dsa_batch.hip.inc b/src/models/glm53/dsa_batch.hip.inc
+index abcfcdb4..0168eef5 100644
+--- a/src/models/glm53/dsa_batch.hip.inc
++++ b/src/models/glm53/dsa_batch.hip.inc
+@@ -195,12 +195,20 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
+                 position,(unsigned)rows);
+ #endif
+             s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
++#if LIE_GLM53_INDEX_REFINE_CTA
++            hipLaunchKernelGGL(index_refine_scores_cta,
++                dim3((position+tokens)/4,tokens),dim3(256),0,g->stream,
++                b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
++                b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,
++                b[GB_ATTENDED]->data,position,(unsigned)rows);
++#else
+             hipLaunchKernelGGL(index_refine_scores,
+                 dim3(std::min<unsigned>(((position+tokens)/4+7)/8,1024),tokens),
+                 dim3(256),0,g->stream,b[GB_SCORES]->data,
+                 reinterpret_cast<const __half *>(pool->data),b[GB_INDEX_Q]->data,
+                 b[GB_INDEX_WEIGHTS]->data,b[GB_ATTENDED]->data,
+                 position,(unsigned)rows);
++#endif
+             s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+         }
+ #endif
+diff --git a/src/models/glm53/index_scores_wmma.hip.inc b/src/models/glm53/index_scores_wmma.hip.inc
+index 84e7fc90..39f55f51 100644
+--- a/src/models/glm53/index_scores_wmma.hip.inc
++++ b/src/models/glm53/index_scores_wmma.hip.inc
+@@ -146,7 +146,7 @@ __launch_bounds__(256) __global__ static void index_refine_threshold_bound(
+ /* Eight independent original-order score reductions per CTA. The loose
+  * threshold includes the approximate winners and nearby losers, then uses
+  * exactly the scalar prefill's F32 product/tree/head accumulation order. */
+-__launch_bounds__(256) __global__ static void index_refine_scores(
++[[maybe_unused]] __launch_bounds__(256) __global__ static void index_refine_scores(
+     float *scores,const __half *pool,const float *query,const float *weights,
+     const float *threshold,unsigned position,unsigned score_stride) {
+     unsigned t=blockIdx.y,visible=position+t+1;
+@@ -181,3 +181,45 @@ __launch_bounds__(256) __global__ static void index_refine_scores(
+         if(!lane)out[row]=score;
+     }
+ }
++
++#if LIE_GLM53_INDEX_REFINE_CTA
++/* One score per CTA, with the exact original eight-wave head tree. The
++ * approximate score only decides whether the CTA can return before touching
++ * the F16 key; all selected scores preserve the original F32 operation order. */
++__launch_bounds__(256) __global__ static void index_refine_scores_cta(
++    float *scores,const __half *pool,const float *query,const float *weights,
++    const float *threshold,unsigned position,unsigned score_stride) {
++    unsigned t=blockIdx.y,row=blockIdx.x,tid=threadIdx.x;
++    unsigned visible=position+t+1;
++    if(visible<=2048 || row>=visible/4)return;
++    float *out=scores+(size_t)t*score_stride;
++    float approx=out[row],cut=threshold[t];
++    if(approx<cut && isfinite(approx))return;
++    query+=(size_t)t*4096;weights+=(size_t)t*32;
++    unsigned lane=tid&31,wave=tid>>5;
++    __shared__ float key[128],head_dot[32];
++    if(tid<128)key[tid]=__half2float(pool[(size_t)row*128+tid]);
++    __syncthreads();
++    for(unsigned h=wave;h<32;h+=8) {
++        float dot;
++        {
++#pragma clang fp contract(off)
++            float p0=query[h*128+lane]*key[lane];
++            float p64=query[h*128+lane+64]*key[lane+64];
++            float p32=query[h*128+lane+32]*key[lane+32];
++            float p96=query[h*128+lane+96]*key[lane+96];
++            dot=(p0+p64)+(p32+p96);
++        }
++        for(unsigned offset=16;offset;offset>>=1)
++            dot+=__shfl_down(dot,offset,32);
++        if(!lane)head_dot[h]=dot;
++    }
++    __syncthreads();
++    if(!tid) {
++        float score=0;
++        for(unsigned h=0;h<32;++h)
++            score+=fmaxf(head_dot[h]/64,0)*weights[h];
++        out[row]=score;
++    }
++}
++#endif
+diff --git a/tests/glm53_index_wmma_gpu.hip.cpp b/tests/glm53_index_wmma_gpu.hip.cpp
+index f8afa455..03e84a62 100644
+--- a/tests/glm53_index_wmma_gpu.hip.cpp
++++ b/tests/glm53_index_wmma_gpu.hip.cpp
+@@ -138,12 +138,58 @@ static void run(unsigned position,unsigned tokens) {
+     std::vector<float> cuts(tokens);
+     check(hipMemcpy(cuts.data(),dt,tokens*sizeof(float),hipMemcpyDeviceToHost),
+         "threshold download");
++#if LIE_GLM53_INDEX_REFINE_CTA
++    float *dc=nullptr,*dsave=nullptr;
++    check(hipMalloc(&dc,count*sizeof(float)),"allocate CTA scores");
++    check(hipMalloc(&dsave,count*sizeof(float)),"allocate approximate snapshot");
++    check(hipMemcpy(dsave,db,count*sizeof(float),hipMemcpyDeviceToDevice),
++        "snapshot approximate scores");
++    float wave_ms[5],cta_ms[5];
++    for(unsigned rep=0;rep<5;++rep) {
++        check(hipMemcpy(db,dsave,count*sizeof(float),hipMemcpyDeviceToDevice),
++            "reset wave scores");
++        check(hipMemcpy(dc,dsave,count*sizeof(float),hipMemcpyDeviceToDevice),
++            "reset CTA scores");
++        check(hipEventRecord(start),"wave start");
++        hipLaunchKernelGGL(index_refine_scores,
++            dim3(std::min((pools+7)/8,1024u),tokens),dim3(256),0,0,
++            db,dk,dq,dw,dt,position,stride);
++        check(hipEventRecord(stop),"wave stop");check(hipEventSynchronize(stop),"wave wait");
++        check(hipEventElapsedTime(&wave_ms[rep],start,stop),"wave time");
++        check(hipEventRecord(start),"CTA start");
++        hipLaunchKernelGGL(index_refine_scores_cta,dim3(pools,tokens),dim3(256),0,0,
++            dc,dk,dq,dw,dt,position,stride);
++        check(hipEventRecord(stop),"CTA stop");check(hipEventSynchronize(stop),"CTA wait");
++        check(hipEventElapsedTime(&cta_ms[rep],start,stop),"CTA time");
++    }
++#else
+     hipLaunchKernelGGL(index_refine_scores,
+         dim3(std::min((pools+7)/8,1024u),tokens),dim3(256),0,0,
+         db,dk,dq,dw,dt,position,stride);
++#endif
+     check(hipDeviceSynchronize(),"refine wait");
+     std::vector<float> gpu_refined(count);
+     check(hipMemcpy(gpu_refined.data(),db,count*4,hipMemcpyDeviceToHost),"refined download");
++#if LIE_GLM53_INDEX_REFINE_CTA
++    std::vector<float> cta_refined(count);
++    check(hipMemcpy(cta_refined.data(),dc,count*4,hipMemcpyDeviceToHost),
++        "CTA refined download");
++    size_t cta_unequal=0;
++    for(unsigned t=0;t<tokens;++t) {
++        if(position+t+1<=2048)continue;
++        for(unsigned row=0;row<(position+t+1)/4;++row) {
++            size_t at=(size_t)t*stride+row;
++            cta_unequal+=std::memcmp(&gpu_refined[at],&cta_refined[at],4)!=0;
++        }
++    }
++    std::sort(wave_ms,wave_ms+5);std::sort(cta_ms,cta_ms+5);
++    std::printf("{\"position\":%u,\"tokens\":%u,\"live_scores\":%zu,"
++        "\"cta_unequal_f32\":%zu,\"wave_refine_ms_median\":%.9g,"
++        "\"cta_refine_ms_median\":%.9g,\"timing_pairs\":5,"
++        "\"original_weights\":false}\n",position,tokens,live,cta_unequal,
++        wave_ms[2],cta_ms[2]);
++    if(cta_unequal)std::exit(4);
++#endif
+     unsigned gpu_refined_changed_rows=0;size_t gpu_refined_scores=0;
+     for(unsigned t=0;t<tokens;++t) {
+         if(position+t+1<=2048)continue;
+@@ -205,5 +251,8 @@ static void run(unsigned position,unsigned tokens) {
+     check(hipFree(dw),"free weights");check(hipFree(da),"free old");
+     check(hipFree(db),"free new");check(hipFree(packed),"free pack");
+     check(hipFree(dp),"free preview");check(hipFree(dt),"free threshold");
++#if LIE_GLM53_INDEX_REFINE_CTA
++    check(hipFree(dc),"free CTA scores");check(hipFree(dsave),"free approximate snapshot");
++#endif
+ }
+ int main() {run(2044,9);run(14336,2048);return 0;}

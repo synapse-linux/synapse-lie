@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+An exact eight-wave GLM index-refinement candidate was tested against the
+retained one-wave kernel on the same WMMA scores and threshold. It is 25.89%
+slower at the 16K-shaped point and was rejected before a model run.
+[Paired result](docs/GLM53-INDEX-REFINE-CTA.md).
+
 The opt-in GLM matrix indexer now has an input-scaled exact-F32 refinement
 trial. On .155 it restores all 2,048 synthetic top-512 orders and all 128
 original-model output IDs, but the one instrumented 16K prefill is 177.532

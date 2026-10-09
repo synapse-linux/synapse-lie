@@ -1,0 +1,30 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-cta-trial.v1",
+  "host": "192.168.5.155",
+  "original_model_run": false,
+  "same_approximate_scores_and_threshold": true,
+  "live_scores": 7863808,
+  "f32_unequal": 0,
+  "wave_refine_ms_median": 29.0790367,
+  "cta_refine_ms_median": 36.6081505,
+  "cta_slowdown_percent": 25.891895517983233,
+  "timing_pairs": 5,
+  "decision": "reject",
+  "active_source_restored": true,
+  "gpu": {
+    "child_exit_code": 0,
+    "runner_exit_code": 0,
+    "independent_closure": true,
+    "kfd_empty": true,
+    "lease_free": true,
+    "peer_delivery_claimed": false,
+    "other_host_access": false
+  },
+  "artifacts": {
+    "config/glm53-index-refine-cta-paired-155-r1-plan.json": "8205fdaa1f05065493d1c80783c9797dbbab18cbb23066f43a1663faba22e39d",
+    "evidence/glm53-index-refine-cta-paired-155-r1/command.stdout": "b31d52b0865260ae29fc3acd21f47479d1c4c0b0bdfd9fd7cf8c6a81115e1c69",
+    "evidence/glm53-index-refine-cta-paired-155-r1/strong-closure.json": "dc70ee8bf5d873c1ae7b652ba80af3f2f1957e6013dfd2cf0cd1ee7fb1bf21ab",
+    "experiments/glm53-index-refine-cta.patch": "b1f21690791e88d84dd29aa7b3695b4f1c3592aa42a65919414442872bc7407e",
+    "evidence/glm53-index-refine-cta-source-r1/source.tar.gz": "c3d4cdc3efddc5f914c32b87621b475ea8b667f730f5bc24700dcb469369343f"
+  }
+}

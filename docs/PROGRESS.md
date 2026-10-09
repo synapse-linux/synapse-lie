@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash index exact-refinement geometry —2026-10-09 UTC.
+An eight-wave-per-score CTA candidate preserves every F32 score against the
+retained one-wave refinement kernel. Five paired .155 measurements at the
+original16K shape give36.608 versus29.079ms (+25.89%); reject before model
+run and restore active source. Child/runner0, strong closure, KFDempty/lease
+free; no .157 or reactive change. [Direct evidence](GLM53-INDEX-REFINE-CTA.md).
+
 Flash matrix index input-scaled refinement —2026-10-09 UTC.
 The default-OFF WMMA extension replaces the empirical fixed top-512 margin
 with an input-scaled error envelope and exact F32 rescoring. On .155 the
