@@ -32,6 +32,15 @@ typedef struct {
 } lie_cuda_nvfp4_shared_act_args;
 lie_status lie_cuda_nvfp4_shared_act_validate(const lie_cuda_nvfp4_shared_act_args *,lie_error *);
 lie_status lie_cuda_nvfp4_shared_act_enqueue(const lie_cuda_nvfp4_shared_act_args *,lie_error *);
+/* The original MoE assigns each contiguous shared result into slot top_k
+ * of [rows,slots,width]. scalar_bytes=2 (BF16) or 4 (F32). */
+typedef struct {
+    uint32_t abi_version,struct_bytes,rows,slots,slot,width,scalar_bytes;
+    void *stream;
+    lie_cuda_span source,pairs;
+} lie_cuda_nvfp4_slot_copy_args;
+lie_status lie_cuda_nvfp4_slot_copy_validate(const lie_cuda_nvfp4_slot_copy_args *,lie_error *);
+lie_status lie_cuda_nvfp4_slot_copy_enqueue(const lie_cuda_nvfp4_slot_copy_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

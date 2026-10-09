@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The additive `lie_cuda_nvfp4_moe_pairs_*` C ABI composes the plain ModelOpt
+MoE on a single borrowed GPU stream. Its router/select entries reuse the
+existing CUDA MoE primitives, then the NVFP4 routed and shared expert entries
+produce pair outputs plus weights for downstream HC. The route includes the
+shared expert as the last entry, while the NVFP4 weight spans include only
+routed experts. The contract requires tile 16 for prefill, exact stage/plan
+loan identity and disjoint live storage. A nonzero `counts[2]` is a device
+fault and forbids publication. The outer model has not yet selected this ABI.
+[Scope](ALGORITHM-PARITY.md#plain-modelopt-nvfp4-moe-source-composition--2026-10-09).
+
 The additive `lie_cuda_nvfp4_shared_*` C ABI describes the original
 shared-expert FP4 matrix operands as borrowed GPU spans. `packed=1` uses FP4
 code bytes, E4M3 block scales and F32 row factors; `packed=0` uses BF16

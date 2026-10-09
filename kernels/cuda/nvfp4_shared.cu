@@ -147,6 +147,14 @@ __global__ void shared_act(const __nv_bfloat16 *__restrict__ gu,
     const float rounded=__bfloat162float(__float2bfloat16_rn(silu));
     out[at]=__float2bfloat16_rn(rounded*up);
 }
+template <typename T>
+__global__ void slot_copy(const T *__restrict__ source,T *__restrict__ pairs,
+                          size_t cells,int slots,int slot,int width) {
+    const size_t at=static_cast<size_t>(blockIdx.x)*blockDim.x+threadIdx.x;
+    if(at>=cells)return;
+    const size_t row=at/width,col=at%width;
+    pairs[(row*slots+slot)*width+col]=source[at];
+}
 
 lie_status result(cudaError_t r,lie_error *e) {
     if(r==cudaSuccess)return LIE_OK;
@@ -204,5 +212,19 @@ extern "C" lie_status lie_cuda_nvfp4_shared_act_enqueue(const lie_cuda_nvfp4_sha
         static_cast<cudaStream_t>(a->stream)>>>(
         static_cast<const __nv_bfloat16*>(a->gate_up.data),
         static_cast<__nv_bfloat16*>(a->activation.data),cells,a->width);
+    return result(cudaGetLastError(),e);
+}
+extern "C" lie_status lie_cuda_nvfp4_slot_copy_enqueue(const lie_cuda_nvfp4_slot_copy_args *a,
+                                                         lie_error *e) {
+    lie_status s=lie_cuda_nvfp4_slot_copy_validate(a,e);if(s!=LIE_OK)return s;
+    const uint64_t cells=static_cast<uint64_t>(a->rows)*a->width;
+    const uint32_t blocks=static_cast<uint32_t>((cells+255)/256);
+    cudaStream_t stream=static_cast<cudaStream_t>(a->stream);
+    if(a->scalar_bytes==2)
+        slot_copy<<<blocks,256,0,stream>>>(static_cast<const uint16_t*>(a->source.data),
+            static_cast<uint16_t*>(a->pairs.data),cells,a->slots,a->slot,a->width);
+    else
+        slot_copy<<<blocks,256,0,stream>>>(static_cast<const uint32_t*>(a->source.data),
+            static_cast<uint32_t*>(a->pairs.data),cells,a->slots,a->slot,a->width);
     return result(cudaGetLastError(),e);
 }

@@ -80,3 +80,19 @@ lie_status lie_cuda_nvfp4_shared_act_validate(const lie_cuda_nvfp4_shared_act_ar
         return fail(e,LIE_INVALID,"Invalid shared expert activation GPU spans");
     return LIE_OK;
 }
+lie_status lie_cuda_nvfp4_slot_copy_validate(const lie_cuda_nvfp4_slot_copy_args *a,lie_error *e) {
+    if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
+       !a->rows || !a->width || a->rows>1048576 || a->width>1048576 ||
+       a->slots<2 || a->slots>1024 || a->slot>=a->slots ||
+       (a->scalar_bytes!=2 && a->scalar_bytes!=4) || !a->stream ||
+       (uint64_t)a->rows*a->width>UINT32_MAX*256ull)
+        return fail(e,LIE_INVALID,"Invalid shared expert slot copy geometry or stream");
+    uint64_t source=(uint64_t)a->rows*a->width*a->scalar_bytes;
+    uint64_t destination=(((uint64_t)(a->rows-1)*a->slots+a->slot)*a->width+
+        a->width)*a->scalar_bytes;
+    if(!span(a->source,source,a->scalar_bytes) ||
+       !span(a->pairs,destination,a->scalar_bytes) ||
+       overlap(a->source,source,a->pairs,destination))
+        return fail(e,LIE_INVALID,"Invalid shared expert slot copy GPU spans");
+    return LIE_OK;
+}

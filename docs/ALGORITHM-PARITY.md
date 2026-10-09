@@ -40,10 +40,27 @@ GPU. The translation uses CUDA shared-memory barriers rather than Triton's
 asynchronous staging; this is a scheduling/performance difference, and the
 numeric MMA/rounding correspondence requires a CUDA build and output check.
 
-This target is not yet wired into the ModelOpt MoE/outer forward. The
-creator-owned shared slot copies, router/select/combine orchestration and
-ModelOpt model dispatch remain open. Local strict C17 syntax passes; there
-is no CUDA compiler on this machine and no GPU test was run.
+The plain BF16-shared ModelOpt MoE source composition below now calls this
+target. MXFP8/block-FP8 shared faces and the outer ModelOpt model dispatch
+remain open. Local strict C17 syntax passes; there is no CUDA compiler on
+this machine and no GPU test was run.
+
+## Plain ModelOpt NVFP4 MoE source composition — 2026-10-09
+
+The C17 `lie_cuda_nvfp4_moe_pairs_enqueue` now follows
+`nvfp4_moe.py::moe` on one creator-owned GPU stream: BF16 router matmul,
+stable top-k, route plan with tile 16, routed NVFP4 gate/up, shared BF16-table
+gate/up, intermediate BF16 SiLU activation, shared-slot copy, routed NVFP4
+down, shared BF16-table down and shared-slot copy. It produces the original
+pair outputs and router weights for the later HC write-back. The checked
+contract ties every stage to the same plan, stream, shape and device and
+rejects overlapping live GPU buffers. The router plan fault flag remains a
+required completion check before results are published.
+
+This source handles the plain BF16 shared-expert branch. It is not yet selected
+by the ModelOpt model loader or outer forward, and does not handle mixed
+MXFP8/block-FP8 faces. The shared FP4 CUDA translation still needs a build,
+numerical check and staging-performance comparison before parity is claimed.
 
 **Current source status:** the engine is not wholly 1:1. The
 [remaining implementation gaps](#current-remaining-implementation-gaps--2026-10-08)

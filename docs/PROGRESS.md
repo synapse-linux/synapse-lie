@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Plain ModelOpt NVFP4 MoE composition — 2026-10-09
+
+The C17 core now queues the original router/select/route, routed NVFP4
+gate/up and down, shared BF16-table FP4 gate/up and down, intermediate BF16
+SiLU and shared-slot copies in source order on one GPU stream. It yields
+pair outputs and weights for the existing downstream HC path. The enlarged
+contract checks stage identity and buffer ownership. Strict C17 syntax passes;
+CUDA build, numerical output and throughput remain unverified. The ModelOpt
+loader/outer forward still rejects this path, and MXFP8/block-FP8 shared
+faces are separate work.
+[Parity scope](ALGORITHM-PARITY.md#plain-modelopt-nvfp4-moe-source-composition--2026-10-09).
+
 ## Shared FP4 numerical translation — 2026-10-09
 
 The original shared-expert Triton `_fp4mm` arithmetic now has a CUDA source

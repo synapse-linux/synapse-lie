@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The plain ModelOpt NVFP4 MoE stages now have a C17 source composition that
+queues their numerical kernels on a CUDA stream and returns pair outputs plus
+weights for HC. It is not yet selected by the outer ModelOpt model forward,
+and CUDA/numerical qualification remains pending.
+[Scope](docs/ALGORITHM-PARITY.md#plain-modelopt-nvfp4-moe-source-composition--2026-10-09).
+
 The shared ModelOpt expert's original Triton `_fp4mm` arithmetic has a CUDA
 source translation and a C17 GPU-loan ABI, including the ordered split-K
 reduction and intermediate BF16 SiLU round. The ModelOpt forward still needs
