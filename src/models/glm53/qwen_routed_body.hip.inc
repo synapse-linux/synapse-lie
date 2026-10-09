@@ -144,6 +144,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   constexpr bool kQ2 = kType == WeightType::kQ2_K;
   constexpr bool kResidual = kQ2 && !kScaled;
   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));
+  // The Q2 half-output instantiation has no F32 epilogue or pointer branch.
   static_assert(!kStoreHalf || kScaled);
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
   constexpr bool kSigned = kQ8 || kIQ2;
@@ -870,7 +871,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   // Narrow buckets keep the lighter wave-local epilogue below.
   if constexpr (BN >= 48) {
     static_assert(kLdsBytes >= 16 * (BM + 2) * sizeof(float));
-    if (out_half != nullptr) {
+    if (kStoreHalf || out_half != nullptr) {
       constexpr unsigned stride = BM + 2;
       float* scratch = reinterpret_cast<float*>(lds);
 #pragma unroll
@@ -945,7 +946,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
             const std::size_t o = (static_cast<std::size_t>(dst) * m) +
                                   static_cast<std::size_t>(r);
             float v = tile_scratch[flat];
-            if (out_half != nullptr) {
+            if (kStoreHalf || out_half != nullptr) {
               if constexpr (kStoreHalf)
                 v *= static_cast<const float*>(w_up)[dst];
               out_half[o] = __float2half(

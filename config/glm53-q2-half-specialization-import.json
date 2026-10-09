@@ -1,0 +1,52 @@
+{
+  "branch": "feature/glm53-flash-antirez",
+  "candidate_iq2_functions_byte_identical_to_parent": true,
+  "command_exit_codes": {
+    "candidate-configure": 0,
+    "candidate-routed-build": 0,
+    "control-configure": 0,
+    "control-routed-build": 0
+  },
+  "control_functions_byte_identical_to_parent": true,
+  "default_enabled": false,
+  "gpu_run": false,
+  "integration_tests_run": false,
+  "model_opened": false,
+  "next_gate": "Rebuild composed source snapshot and run one grouped original-weight quality/PP-TG window under fresh coordinated admission.",
+  "option": "LIE_GLM53_Q2_HALF_OUTPUT",
+  "q2_bn16_bytes_before_after": [
+    6936,
+    6360
+  ],
+  "q2_bn48_bytes_before_after": [
+    17628,
+    11640
+  ],
+  "q2_bn48_spill_bytes": 0,
+  "q2_bn48_static_instructions_before_after": [
+    3001,
+    1989
+  ],
+  "q2_bn48_vgpr_before_after": [
+    96,
+    97
+  ],
+  "saved_trace_scope": {
+    "combined_fraction_of_kernel_sum": 0.12827884276651688,
+    "expert_combine_ns": 525462246,
+    "measured_candidate_performance": false,
+    "prefill_kernel_sum_ns": 62901713977,
+    "q2_down_ns": 7543496831,
+    "source": "config/glm53-index-wmma-bound-model16k-r2-attribution.json",
+    "source_host": "192.168.5.155"
+  },
+  "schema": "synapse-lie.glm53-q2-half-specialization-import.v1",
+  "sha256": {
+    "docs/GLM53-Q2-HALF-OUTPUT.md": "ae822b76e15752dee3a06ed8bf2d3f292b8f7cfaa76561eff4826173c358501a",
+    "evidence/glm53-q2-half-specialization-local-r1/candidate.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151": "673ac0531f26486b0c84057a2e0982bd89b61aa13ee23c65b0a324664aa2b8d8",
+    "evidence/glm53-q2-half-specialization-local-r1/commands.json": "9ced74154da56e8d643523c8165a066f467b99636bec71d0c3e040f2758ec4d1",
+    "evidence/glm53-q2-half-specialization-local-r1/control.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151": "fc22ae912fb36ab72b09b62db102cad56ea80029ba6bf674e1cb12aaf401f8ba",
+    "evidence/glm53-q2-half-specialization-local-r1/static-audit.json": "848253dcaefccdd04f0b2681aff01627a4e7d1be03012ee2107948e660da3e03",
+    "src/models/glm53/qwen_routed_body.hip.inc": "bf47cb344250dac76b0d08ec48362efd7dbf9375936946d61ac70eb0c2115ac4"
+  }
+}

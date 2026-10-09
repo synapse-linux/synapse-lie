@@ -33,6 +33,18 @@ change only for the opt-in build, and a new F16 combiner is present. These
 are code-object facts, not inference performance. No GPU kernel, model or
 integration test has run for this GLM import.
 
+A later source-only specialization removes the unreachable F32 epilogue from
+the F16 Q2 instantiation while leaving **every control kernel byte-identical**
+to the preceding build. BN48 falls from 17,628 to 11,640 code bytes and from
+3,001 to 1,989 static instructions. Its VGPR count rises 96→97, SGPR falls
+38→34, LDS remains 18,560 bytes and private/spill bytes stay zero. BN16 falls
+6,936→6,360 code bytes, with unchanged 86 VGPR and no spill. This does not
+measure runtime. In the saved `.155` 16K trace, Q2 down costs 7.543 seconds
+and the expert combiner 0.525 seconds of a 62.902-second kernel sum. Even
+eliminating both entire stages would affect only 12.83% of those kernel
+seconds; the actual F16 transfer preserves most computation and has a lower
+unknown gain. [Specialization audit](../evidence/glm53-q2-half-specialization-local-r1/static-audit.json).
+
 After source import ends, use one coordinated integration window for the
 existing routed numerical fixture, F16-rounding witness, full-F32
 original-model logits/continuation, and matched fixed-16K PP/TG. Keep the

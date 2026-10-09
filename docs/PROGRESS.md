@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q2 F16 specialization — 2026-10-09 UTC
+
+The opt-in Q2 F16 output path now omits its unreachable F32 epilogue at
+compile time. Masked gfx1151 builds keep every control kernel byte-identical;
+the active BN48 candidate body shrinks 17,628→11,640 bytes and
+3,001→1,989 static instructions with 96→97 VGPR and no spill. The saved
+16K trace bounds Q2 down plus expert combine at 8.069 of 62.902 kernel
+seconds; this source change has no measured GLM latency or quality result.
+[Code-object audit and limit](GLM53-Q2-HALF-OUTPUT.md).
+
 ## GLM source imports composed offline — 2026-10-09 UTC
 
 The saved index-WMMA comparator and two local benchmark builds are frozen
