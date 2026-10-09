@@ -1,0 +1,62 @@
+{
+  "automatic_future_grant": false,
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "checks": [
+    {
+      "attempts": 2,
+      "exit_code": 255,
+      "name": "ssh_system_config_boot",
+      "stderr": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "attempts": 2,
+      "exit_code": 255,
+      "name": "ssh_sandboxed_boot",
+      "stderr": "socket: Operation not permitted; ssh: connect to host 192.168.5.157 port 22: failure"
+    },
+    {
+      "exit_code": 0,
+      "name": "ssh_readonly_boot_with_sandbox_escalation"
+    },
+    {
+      "entries": 0,
+      "exit_code": 0,
+      "name": "ssh_readonly_kfd"
+    },
+    {
+      "exit_code": 0,
+      "name": "ssh_readonly_epoch_listing"
+    },
+    {
+      "exit_code": 0,
+      "name": "ssh_readonly_registry_tail"
+    },
+    {
+      "delivered": false,
+      "error": "MCP transport send error to local 127.0.0.1:35765/mcp",
+      "name": "codex_thread_list"
+    },
+    {
+      "delivered": false,
+      "error": "MCP transport send error to local 127.0.0.1:35765/mcp",
+      "name": "codex_thread_coordination_message"
+    }
+  ],
+  "fresh_five_lease_admission": false,
+  "global_kfd_entries": [],
+  "gpu_run": false,
+  "host": "192.168.5.157",
+  "model_opened": false,
+  "observed_utc": "2026-10-09 12:45:29 UTC",
+  "peer_nonuse_verified": false,
+  "read_only": true,
+  "registry_last_observed_event": {
+    "at": "2026-10-09T12:04:21.074556+00:00",
+    "event": "window_release",
+    "label": "glm53-index-wmma-quality-20261009-r1",
+    "owner": "synapse-lie-glm",
+    "receipt_sha256": "573524c38251d0a11cbdaed0352bfa08fb2ff62def290869b529ec2cacc5bae5"
+  },
+  "remote_stage": false,
+  "schema": "synapse-lie.glm53-import-final-preflight.v1"
+}

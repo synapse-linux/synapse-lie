@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM source-import final gate is prepared, not staged or admitted. Read-only
+`.157` preflight on2026-10-09 at12:45UTC reports boot
+`be3e89fd-955b-47a4-a385-11c3ad98bb78`, empty global KFD and the saved
+GLM index-quality release as the last observed epoch-registry event. Fresh
+peer NON-USE declarations were not obtained: the Codex thread list and an
+exact coordination message both failed at local MCP transport, with no
+delivery claimed. No five-lease admission, remote stage, GPU job, model open,
+waiter or future reservation follows from this read-only check.
+[Frozen grouped gate](../config/glm53-source-import-final-gate-plan.json),
+[actual preflight exits](../evidence/glm53-import-final-preflight-local-r1/receipt.json).
+
 GLM `.157` window `glm53-index-wmma-quality-20261009-r1` has strongly
 closed. Four original-model commands exit0 and copied artifact hashes verify.
 Release SHA256 `573524c38251d0a11cbdaed0352bfa08fb2ff62def290869b529ec2cacc5bae5`;
