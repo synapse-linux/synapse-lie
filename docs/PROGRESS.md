@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM DPP floor fixture extended offline — 2026-10-09 UTC
+
+The 128K-shaped OFF/ON component fixture now adds 17 queries with exactly
+512 distributed bound-passing rows each, alongside the existing finite and
+all-refine cases. The floor case reaches 362 of 1024 CTA IDs and all 256 CTA
+IDs at the two caps, avoiding an artificially clustered schedule. Both
+GPU-masked fixture builds pass; the OFF and ON refinement function hashes
+remain identical to their previous production/control bodies. Full F32 dumps
+are prepared for three bytewise comparisons, but no GPU run has occurred.
+The `.157` current-boot registry still ended in Q2 r7 admission with its
+supervisor alive at the latest read-only check. [Fixture and limits](GLM53-INDEX-REFINE-DPP.md).
+
 ## GLM DPP high-context work floor and current host — 2026-10-09 UTC
 
 The current bounded-refinement algorithm must rescore at least 726,663,168
@@ -22,7 +34,8 @@ identical candidate function bytes. The OFF build still matches both frozen
 original-model functions exactly. GPU visibility was masked for both builds;
 `.155` refuses SSH, so no device equality or timing has been measured. A
 128K-shaped complete-score dump is prepared for a later OFF/ON bytewise
-component comparison before original-model quality and canonical 128K PP/TG.
+component comparison, including a distributed exactly-512-row/query case,
+before original-model quality and canonical 128K PP/TG.
 [Scope and limits](GLM53-INDEX-REFINE-DPP.md).
 
 ## GLM exact-index refinement ISA checked offline — 2026-10-09 UTC

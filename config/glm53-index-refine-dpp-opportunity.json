@@ -6,7 +6,7 @@
     "src/models/glm53/index_scores_wmma.hip.inc": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
     "config/glm53-index-refine-bound-audit.json": "150720876606d0491353d2e2f66d10c4832425c0c80500555a793251a0381918",
     "config/glm53-index-refinement-depth-budget-audit.json": "65cecb93222059eae198942e60ecc7970d0b98cb24952df4485d573ada8b13cb",
-    "config/glm53-index-refine-dpp-local-isa-compare.json": "972a15bbd8d04fc519a2df30e5aebd1e23b96c77c6b222ad837c0fa893517ca9",
+    "config/glm53-index-refine-dpp-local-isa-compare.json": "ae60ed8f68aee8db477e24845d96024b281d31a2a65aef3b9218be45a800c2c6",
     "evidence/glm53-index-wmma-bound-model16k-155-r2/bench.jsonl": "838c98f4f6c15b7825f79b8b5ea5de776e644df5ad979d7db214681580a92f0d"
   },
   "formula": "11 DSA layers * (physical_prompt_tokens - 2048 sparse threshold) * 512 approximate winners * 32 heads * 4 replaced row-local wave reduction steps",

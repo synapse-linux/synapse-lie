@@ -3,7 +3,7 @@
   "SPDX-License-Identifier": "MIT",
   "scope": "Offline resource and static-instruction screen of one retained gfx1151 HIP executable, not a GPU run",
   "binary": ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu_dpp",
-  "binary_sha256": "8951301fedd31934932889c2e5ca376796eb502c1414cdc6c4d3cacda5037153",
+  "binary_sha256": "45f1770de372f0a7c541457a63627a690c71887face9ec34167aa5e86fcf2201",
   "source": "src/models/glm53/index_scores_wmma.hip.inc",
   "source_sha256": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
   "kernel_symbol": "_ZL19index_refine_scoresPfPK6__halfPKfS4_S4_jj",

@@ -53,10 +53,18 @@ registers are hypotheses about runtime, not measured speedups. The 16K
 candidate fraction and 128K candidate distribution do not establish how
 often the changed reduction runs on the original model.
 
-The fixture's `--refine-dpp-dump FINITE.bin FALLBACK.bin` mode uses the
-existing 128K-shaped finite-cutoff and all-refine fallback cases. Each binary
-checks its own 1,024/256-CTA output equality and writes the complete refined
-F32 score matrix for byte-for-byte comparison between DPP OFF and ON.
+The fixture's `--refine-dpp-dump FINITE.bin FALLBACK.bin FLOOR.bin` mode uses
+the existing 128K-shaped finite-cutoff and all-refine fallback cases plus a
+17-query case with exactly 512 distributed passing rows per query. Its odd
+row-ID permutation selects no row in the final four pooled positions, so all
+17 causal query lengths retain that exact floor; selected NaN, +Inf and -Inf
+scores also exercise the nonfinite predicate. Each binary checks its own
+1,024/256-CTA output equality and writes the complete refined F32 score
+matrix for byte-for-byte comparison between DPP OFF and ON. The finite and
+floor files are each 2,228,224 bytes; the fallback file is 131,072 bytes.
+These are synthetic component inputs at the fixed 128K boundary, not
+substitutions for canonical physical model tokens.
+[Exact floor geometry, binary hashes and dump sizes](../config/glm53-index-refine-dpp-fixture-r2.json).
 This mode has **not run on a GPU**: `.155` still refuses SSH. After a fresh
 coordinated `.155` component admission, compare both output files for each
 case and the paired kernel times; a mismatch rejects the candidate. Only a
@@ -69,4 +77,5 @@ and its supervisor had the admitted PID/start; GLM kept its exact NON USE.
 [Static comparison and source hashes](../config/glm53-index-refine-dpp-local-isa-compare.json),
 [ISA audit](../tools/glm53-audit-index-refine-isa.py),
 [symbolic tree check](../tests/glm53_index_refine_dpp_tree.py),
-[local command exits](../evidence/glm53-index-refine-dpp-local-r1/receipt.json).
+[current three-case build and command exits](../evidence/glm53-index-refine-dpp-local-r2/receipt.json),
+[original two-case build record](../evidence/glm53-index-refine-dpp-local-r1/receipt.json).

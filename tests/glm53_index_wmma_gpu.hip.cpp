@@ -81,8 +81,11 @@ static void run_candidate_count_cases() {
 #if LIE_GLM53_INDEX_WMMA_BOUND
 /* Compare two launch grids on one untouched 128K-shaped score snapshot.
  * This is a component fixture, not an original-weight quality witness. */
-static void run_refine_cap_128k(unsigned position,unsigned tokens,bool fallback,
+enum class RefinePattern { Mixed, Fallback, Floor };
+static void run_refine_cap_128k(unsigned position,unsigned tokens,RefinePattern pattern,
     const char *dump_path=nullptr) {
+    const bool fallback=pattern==RefinePattern::Fallback;
+    const bool floor=pattern==RefinePattern::Floor;
     const unsigned stride=(position+tokens)/4;
     const size_t cells=(size_t)tokens*stride;
     std::vector<__half> keys((size_t)stride*128);
@@ -96,17 +99,32 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,bool fallback,
         weights[i]=float(int((i*17+i/32)%211)-105)*0.004f;
     uint64_t passing=0,live=0;
     for(unsigned t=0;t<tokens;++t) {
-        cuts[t]=fallback?-INFINITY:(t%4==0?0.33f:0.49f);
+        cuts[t]=fallback?-INFINITY:floor?0.0f:(t%4==0?0.33f:0.49f);
         unsigned rows=(position+t+1)/4;
         live+=rows;
         for(unsigned row=0;row<stride;++row) {
-            float score=float(int((row*37+t*13)%101)-50)*0.01f;
-            if(row==0)score=NAN;
-            if(row==1)score=INFINITY;
-            if(row==2)score=-INFINITY;
+            /* Odd multiply permutes the 32,768 row IDs. Its first 512 ranks
+             * avoid the final four rows, keeping 512 visible candidates in
+             * every query of this 17-token 128K boundary case. */
+            bool chosen=((row*0x9e3779b1u)&32767u)<512u;
+            float score=floor?(chosen?1.0f:-1.0f):
+                float(int((row*37+t*13)%101)-50)*0.01f;
+            if(floor) {
+                if(row==0)score=NAN;
+                if(row==20)score=INFINITY;
+                if(row==81)score=-INFINITY;
+            } else {
+                if(row==0)score=NAN;
+                if(row==1)score=INFINITY;
+                if(row==2)score=-INFINITY;
+            }
             scores[(size_t)t*stride+row]=score;
             if(row<rows)passing+=!(score<cuts[t] && std::isfinite(score));
         }
+    }
+    if(floor && passing!=(uint64_t)tokens*512) {
+        std::fprintf(stderr,"Invalid 128K refinement floor fixture\n");
+        std::exit(3);
     }
     __half *dk=device(keys);
     float *dq=device(query),*dw=device(weights),*dt=device(cuts);
@@ -162,11 +180,11 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,bool fallback,
     }
     std::sort(times[0],times[0]+3);
     std::sort(times[1],times[1]+3);
-    std::printf("{\"position\":%u,\"tokens\":%u,\"fallback\":%s,"
+    std::printf("{\"position\":%u,\"tokens\":%u,\"fallback\":%s,\"floor\":%s,"
         "\"passing_rows\":%llu,\"live_rows\":%llu,"
         "\"equal_f32_bytes\":true,\"cap1024_ms_median\":%.9g,"
         "\"cap256_ms_median\":%.9g,\"original_weights\":false}\n",
-        position,tokens,fallback?"true":"false",
+        position,tokens,fallback?"true":"false",floor?"true":"false",
         (unsigned long long)passing,(unsigned long long)live,
         times[0][1],times[1][1]);
     check(hipEventDestroy(start),"destroy refine cap start");
@@ -441,13 +459,14 @@ int main(int argc,char **argv) {
         run(4095,1,true);return 0;
     }
     if(argc==2 && !std::strcmp(argv[1],"--refine-cap-128k")) {
-        run_refine_cap_128k(131055,17,false);
-        run_refine_cap_128k(131071,1,true);
+        run_refine_cap_128k(131055,17,RefinePattern::Mixed);
+        run_refine_cap_128k(131071,1,RefinePattern::Fallback);
         return 0;
     }
-    if(argc==4 && !std::strcmp(argv[1],"--refine-dpp-dump")) {
-        run_refine_cap_128k(131055,17,false,argv[2]);
-        run_refine_cap_128k(131071,1,true,argv[3]);
+    if(argc==5 && !std::strcmp(argv[1],"--refine-dpp-dump")) {
+        run_refine_cap_128k(131055,17,RefinePattern::Mixed,argv[2]);
+        run_refine_cap_128k(131071,1,RefinePattern::Fallback,argv[3]);
+        run_refine_cap_128k(131055,17,RefinePattern::Floor,argv[4]);
         return 0;
     }
 #endif

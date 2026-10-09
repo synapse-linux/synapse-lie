@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-dpp-fixture-local.v2",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Extend the existing 128K-shaped synthetic component fixture with distributed exactly-512-row/query pattern; local GPU-masked builds and offline checks only",
+  "parent_commit": "22d73a78",
+  "gpu_kernel_executed": false,
+  "original_model_opened": false,
+  "remote_stage_or_lease": false,
+  "commands": [
+    {
+      "name": "17-query floor geometry and CTA-distribution validator",
+      "exit_code": 0,
+      "result": "512 passing rows/query, 362 active CTA IDs at cap1024, 256 at cap256, exact dump extents"
+    },
+    {
+      "name": "DPP ON CMake reconfigure and fixture build with GPU masked",
+      "exit_code": 0
+    },
+    {
+      "name": "DPP OFF CMake reconfigure and fixture build with GPU masked",
+      "exit_code": 0
+    },
+    {
+      "name": "OFF and ON gfx1151 ISA extraction",
+      "exit_code": 0
+    },
+    {
+      "name": "source, three binary, report and opportunity hash validator",
+      "exit_code": 0,
+      "stdout": "three-case DPP fixture: source, binaries, ISA and opportunity hashes verified"
+    },
+    {
+      "name": "symbolic lane-zero F32 reduction tree",
+      "exit_code": 0
+    },
+    {
+      "name": "fixture contract JSON parse",
+      "exit_code": 0
+    },
+    {
+      "name": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "name": "read-only .157 current-boot registry and Q2 r7 supervisor recheck",
+      "exit_code": 0,
+      "result": "registry tail window_admit halo-original-core19-q2-full-20261009-r7; supervisor PID/start still live"
+    }
+  ],
+  "artifact_sha256": {
+    "tests/glm53_index_wmma_gpu.hip.cpp": "a4370390ea47c444f37954dc11fa32b11e28be99b466caf03c88cea780696365",
+    "config/glm53-index-refine-dpp-fixture-r2.json": "864038c4a72d0564aefcfb9179463d5a2757d86747527fbc43213f1c8c14b304",
+    "config/glm53-index-refine-dpp-local-isa-compare.json": "ae60ed8f68aee8db477e24845d96024b281d31a2a65aef3b9218be45a800c2c6",
+    "config/glm53-index-refine-dpp-off-isa-local.json": "af321ac47c2157e3c952797fb6a8d889d01db2220faa8ff43178ef9fe44d1849",
+    "config/glm53-index-refine-dpp-on-isa-local.json": "380a2e6eb56d1408cae2a649d0fcdb93f08b05f68c528bad208896b9d18ef5c5",
+    "config/glm53-index-refine-dpp-opportunity.json": "1840d01be4fc20cbc64551bb5c0f2e795372619a9433edad88e769e08d6ee4bd"
+  },
+  "current_binary_sha256": {
+    ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu": "6832601f8c616fad3feea470f60a2137cdb492cfa5bd87bc7c5ea19a45014b8e",
+    ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu_dpp": "45f1770de372f0a7c541457a63627a690c71887face9ec34167aa5e86fcf2201"
+  },
+  "result": "Current OFF function still matches frozen production SHA256 e1a311efb188e658d884b631b1ef64aa8c709033bc84c9a71c9b16514da46921; ON function still matches candidate bench SHA256 43341438d06bbed0203bfbe3a1ff72c078a3257dc657db1f6445e0a9c30728f1. GPU equality and timing pending."
+}
