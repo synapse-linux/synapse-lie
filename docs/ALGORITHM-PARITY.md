@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt completed fault boundary — 2026-10-09
+
+The single-window submit path now requires a caller-owned, same-queue status
+collector. Before staging, C17 builds and validates pinned descriptors for
+embedding, every attached PLE stage, every attention branch, every decoder
+MoE fault cell and optional multi-end gather. A prompt attention branch uses
+its sticky tile fault word because its row scratch is reused at each tile.
+After the original compute and accepted-prefix commit order, a generic CUDA
+core kernel ORs those device status arrays, then copies one U32 to pinned
+HOST storage. The owner must arm/observe a completion frontier and require
+zero before publishing logits or State. Failure after any submission still
+requires poison and drain. This diagnostic launch changes no model arithmetic.
+
+The PLE upstream guard is now bound to the previous layer's distinct MoE
+fault cell. At decoder layer zero, its standalone guard is reset on the
+compute queue. This removes a stale or disconnected guard from the source
+path. Generic collector descriptor storage is caller-owned and reusable
+across future model executors; no HTTP or benchmark dependency is present.
+Strict local C17 syntax passes. CUDA compilation, actual GPU completion,
+original-weight numerical parity and performance remain unqualified.
+
 ## ModelOpt per-layer MoE fault retention — 2026-10-09
 
 The original grouped-expert plan resets its 12-byte counts/status cell on
@@ -10,8 +31,9 @@ scratch ABI 3 now admits a 16-byte-aligned cell per decoder layer; both plain
 and mixed-face MoE binders pass that layer's cell to the unchanged numerical
 launches. Whole-chain validation rejects overlapping cells. This changes
 only status storage, not expert arithmetic, launch count or Python layer
-order. The outer owner still must collect and check every cell after GPU
-completion. Strict local C17 syntax passes; CUDA behavior is unqualified.
+order. The single-window submit now queues collection of every cell; the
+outer owner must observe and enforce its completed result. Strict local C17
+syntax passes; CUDA behavior is unqualified.
 
 ## ModelOpt prompt attention tile context — 2026-10-09
 
@@ -31,8 +53,8 @@ for one admitted serial text window. It binds the ordered decoder without
 GPU work, checks the previous pinned staging event without waiting, copies
 the token IDs and the cold-bound ready PLE result, records the staging event,
 submits the complete CUDA numerical chain, then queues the known accepted
-State commit. It returns a borrowed compute descriptor for later fault and
-output retirement. Only the published single-PLE shape is admitted; the
+State commit and completed-status copy. It returns a borrowed compute
+descriptor for output retirement. Only the published single-PLE shape is admitted; the
 table binding must be the same ordinal owned by the mapped pipeline.
 `lie_cuda_modelopt_rows_gather/prefetch` derive the same n-gram IDs from the
 State's I64 HOST history and the new I32 tokens, then submit those IDs to the

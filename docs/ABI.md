@@ -1,11 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+ModelOpt step ABI 2 requires a `lie_cuda_status_collect_args` workspace.
+`lie_cuda_modelopt_faults_capacity` gives an upper descriptor bound before
+binding; allocate that many pinned HOST and DEVICE descriptors plus separate
+DEVICE and pinned HOST U32 results. `lie_cuda_modelopt_faults_prepare` fills
+the pinned list and preflights all spans before staging. The step queues the
+generic reducer and one D2H result copy after compute/commit. The caller
+arms `lie_cuda_completion` after submission, retains every loan until it
+reports ready, then rejects a nonzero `host_result` before publishing any
+candidate. The collector itself does not arm or retire completion. Any partial
+queue error poisons the outer owner. PLE upstream guards alias the previous
+layer's MoE fault cell; the first layer's independent guard is reset before
+embedding. [Scope](ALGORITHM-PARITY.md#modelopt-completed-fault-boundary--2026-10-09).
+
 ModelOpt scratch ABI 3 reserves 16 aligned DEVICE bytes per decoder layer
 for the grouped-expert plan's 12-byte counts/fault cell. The serial binder
 passes one distinct cell to each layer's unchanged NVFP4 numerical path;
-whole-chain validation rejects overlap. The outer owner reads all cells
-after completion before publishing output or reusing scratch.
+whole-chain validation rejects overlap. The step's status collector reads all
+cells after the forward and commit; the outer owner validates its completed
+result before publishing output or reusing scratch.
 [Scope](ALGORITHM-PARITY.md#modelopt-per-layer-moe-fault-retention--2026-10-09).
 
 `lie_cuda_modelopt_serial_bind.position` is the State's HOST position at the

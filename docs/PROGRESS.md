@@ -1,13 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt completed fault boundary — 2026-10-09
+
+The ModelOpt single-window submission now requires preflighted status
+workspace and queues one shared CUDA status reduction plus pinned diagnostic
+copy after compute and commit. It includes the retained fault from every MoE
+layer and the sticky fault from prompt attention tiles. Later PLE layers now
+inherit the previous MoE fault directly; layer-zero PLE starts from zero.
+The outer owner must still allocate and retain this workspace, observe the
+completion bridge, reject nonzero diagnostics and poison/drain on partial
+errors. Strict C17 syntax passed locally; CUDA/model execution is deferred.
+
 ## ModelOpt per-layer MoE fault retention — 2026-10-09
 
 Each ModelOpt decoder layer now retains its own aligned grouped-expert
 counts/fault cell in the scratch owner. The numerical plan still uses the
 same kernels and resets only its own cell, preserving errors from earlier
-layers for completion checks. The outer owner has not yet collected those
-faults. Strict C17 syntax passes; no CUDA/model test ran.
+layers for completion checks. The step now queues their collection; completed
+result enforcement remains with the outer owner. Strict C17 syntax passes;
+no CUDA/model test ran.
 
 ## ModelOpt prompt attention tile context — 2026-10-09
 

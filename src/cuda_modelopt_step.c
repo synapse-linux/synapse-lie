@@ -60,7 +60,7 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
     if(!a || a->abi_version!=LIE_CUDA_MODELOPT_STEP_ABI ||
        a->struct_bytes!=sizeof(*a) || !cfg || !a->weights ||
        !a->resources || !a->resources->buffers || !a->tokens ||
-       !a->layers || !out || !ready ||
+       !a->layers || !a->faults || !out || !ready ||
        cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT ||
        cfg->ple_count>1 || a->ple_count!=cfg->ple_count ||
        (cfg->ple_count && (!a->tables || !a->ple)) ||
@@ -75,6 +75,8 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
     lie_cuda_modelopt_compute_args compute;
     lie_status s=lie_cuda_modelopt_bind_serial_compute(a->catalogue,a->weights,
         a->resources,a->layers,a->layer_capacity,&compute,e);
+    if(s!=LIE_OK)return s;
+    s=lie_cuda_modelopt_faults_prepare(&compute,a->faults,e);
     if(s!=LIE_OK)return s;
     if(cfg->ple_count) {
         const lie_qwen_ple_weights *table=lie_qwen_ple_pipeline_table_binding(a->tables,0);
@@ -111,6 +113,8 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
     lie_cuda_modelopt_commit_args commit=a->commit;
     commit.compute=&compute;
     s=lie_cuda_modelopt_serial_commit_enqueue(&commit,e);
+    if(s!=LIE_OK)return s;
+    s=lie_cuda_status_collect_enqueue(a->faults,e);
     if(s!=LIE_OK)return s;
     *out=compute;*ready=1;
     return LIE_OK;

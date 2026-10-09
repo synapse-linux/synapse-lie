@@ -1,9 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt single-window path now collects all GPU status words, including
+each layer's retained MoE fault and prompt attention's sticky tile fault, into
+one pinned result after the forward and accepted-prefix commit. Its outer
+owner still has to observe GPU completion and reject a nonzero result before
+exposing logits. [Scope](docs/ALGORITHM-PARITY.md#modelopt-completed-fault-boundary--2026-10-09).
+
 ModelOpt scratch now retains a separate GPU MoE fault cell for every decoder
-layer. The expert kernels and launch count are unchanged; the outer owner
-still has to check every cell after completion.
+layer. The expert numerical kernels and launch count are unchanged; the
+single-window status collector now queues a check of every cell.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-per-layer-moe-fault-retention--2026-10-09).
 
 The ModelOpt prompt attention binder now uses the State's actual HOST
@@ -98,7 +104,7 @@ The ModelOpt text backbone now has one C17 source-level `compute` entry from
 staged GPU token IDs through embedding, every TP1 decoder layer and the final
 mixer/head. It consumes the existing cold-loaded resident weights and caller
 owned State/buffer bindings. This is still not a served model: State allocation,
-PLE staging and completed numerical fault checks remain to be connected.
+completed fault enforcement and the outer request lifecycle remain to be connected.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-text-compute-source--2026-10-09).
 
 The ModelOpt final text step now has a C17/CUDA source path for deferred MoE

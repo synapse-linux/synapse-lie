@@ -4,16 +4,21 @@
 #include "lie/cuda_modelopt_bind.h"
 #include "lie/cuda_modelopt_commit.h"
 #include "lie/cuda_modelopt_stage.h"
+#include "lie/cuda_modelopt_faults.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_STEP_ABI 1u
+#define LIE_CUDA_MODELOPT_STEP_ABI 2u
 /* One admitted TP1 text window. PLE result ordinals match the cold-bound
  * mapped pipeline. The caller retains all State, table, buffer, scratch and
  * status loans until actual device completion. `ready=0` means the prior
  * pinned staging event has not retired; no new work was queued. Success with
  * ready=1 means queue submission, not a completed inference or valid logits.
- * Any failure after submission requires the outer owner to poison and drain. */
+ * A same-queue status reduction and one pinned HOST diagnostic copy are
+ * queued after commit. The caller arms/observes completion after submission;
+ * output and State candidates are publishable only if host_result is zero
+ * after successful completion. Any failure after submission requires the
+ * outer owner to poison and drain. */
 typedef struct {
     uint32_t abi_version,struct_bytes;
     const lie_qwen_modelopt_text_weights *catalogue;
@@ -26,6 +31,7 @@ typedef struct {
     lie_cuda_modelopt_layer_args *layers;
     uint32_t layer_capacity;
     lie_cuda_modelopt_commit_args commit;
+    lie_cuda_status_collect_args *faults;
 } lie_cuda_modelopt_step_args;
 /* Original NGram.ids(history,tokens) followed by the shared bounded reactive
  * mapped-row gather or read-ahead. `ids` is caller-owned U64[rows,heads]

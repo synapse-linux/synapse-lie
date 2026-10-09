@@ -76,8 +76,8 @@ lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *,
     const lie_cuda_gdn_launch *,lie_cuda_modelopt_gdn_args *,lie_error *);
 /* A no-cut prompt segment uses the original front/chain/back numerical path.
  * The original front allocates Q/K/V/gate/beta for the prompt chunk, rather
- * than borrowing the State's decode-sized GDNScratch. Y and the candidate
- * selected numerical Y is a separate device loan too. The caller lends a
+ * than borrowing the State's decode-sized GDNScratch. Numerical Y is a
+ * separate device loan too. The caller lends a
  * mutable State.cur array for the original per-layer bank flip after the
  * shift is queued. This source path is not graph-capture safe yet. */
 typedef struct {

@@ -67,6 +67,12 @@ lie_status lie_cuda_modelopt_compute_validate(const lie_cuda_modelopt_compute_ar
                layer->ple_weights!=a->weights->ple+ple ||
                layer->ple.ple.embedding_scale!=a->weights->ple_scale[ple])
                 return invalid(e,"ModelOpt compute PLE differs from catalogue order");
+            if(i) {
+                lie_cuda_span previous=moe_counts(a->layer+i-1);
+                if(layer->ple.ple.buffers[LIE_PLE_UPSTREAM_STATUS].data!=
+                   (char*)previous.data+8)
+                    return invalid(e,"ModelOpt PLE must inherit the previous MoE fault");
+            }
             ++ple;
         }
         s=lie_cuda_modelopt_layer_forward_validate(layer,e);if(s!=LIE_OK)return s;
@@ -90,6 +96,15 @@ lie_status lie_cuda_modelopt_compute_enqueue(const lie_cuda_modelopt_compute_arg
     if(code!=cudaSuccess) {
         if(e)snprintf(e->message,sizeof(e->message),"ModelOpt embedding status reset failed: %s",cudaGetErrorString(code));
         return LIE_BACKEND_FAILED;
+    }
+    if(a->layer[0].has_ple) {
+        code=cudaMemsetAsync(a->layer[0].ple.ple.buffers[LIE_PLE_UPSTREAM_STATUS].data,
+            0,4,(cudaStream_t)a->embedding.stream);
+        if(code!=cudaSuccess) {
+            if(e)snprintf(e->message,sizeof(e->message),
+                "ModelOpt initial PLE status reset failed: %s",cudaGetErrorString(code));
+            return LIE_BACKEND_FAILED;
+        }
     }
     s=lie_cuda_modelopt_embedding_enqueue(&a->embedding,e);if(s!=LIE_OK)return s;
     lie_cuda_modelopt_pending previous={0},next={0};

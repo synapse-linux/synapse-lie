@@ -74,9 +74,16 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
                 return bad(e,"ModelOpt serial PLE order differs from resident weights");
             const lie_qwen_modelopt_ple_view *view=lie_qwen_modelopt_text_weights_ple(catalogue,ple);
             a.has_ple=1;a.ple_weights=weights->ple+ple;
+            lie_cuda_span status[4];
+            for(uint32_t j=0;j<4;++j)status[j]=resources->ple_status[4*ple+j];
+            if(i) {
+                const lie_cuda_moe_args *prior=layers[i-1].weights->shared_face?
+                    &layers[i-1].face_moe.route:&layers[i-1].plain_moe.route;
+                status[0]=(lie_cuda_span){(char*)prior->plan.counts.data+8,4};
+            }
             s=lie_cuda_modelopt_bind_ple(b,scratch,cfg,view,a.ple_weights,
                 resources->rows,weights->ple_scale[ple],resources->state->ple_tail,
-                resources->ple_status+4*ple,&a.ple,e);
+                status,&a.ple,e);
             if(s!=LIE_OK)return s;
             ++ple;
         }
