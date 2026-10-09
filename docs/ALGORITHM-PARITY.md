@@ -105,6 +105,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   tail waits still drain actual commits. This is a source scheduling correction,
   not compiled-code, numerical or throughput acceptance.
   [Pair-wait receipt](benchmarks/2026-10-09/hc-pair-wait-source.json).
+- [x] Selected HC tiled down/up-mix A shared tiles and MMA A/B/C fragment
+  coordinates now have a hash-pinned symbolic source/ISA check: complete
+  512-BF16-cell A tiles, 20,480 down A/B coordinates, 20,480 up A coordinates
+  per stream geometry, 40,960 up B coordinates across four streams, and exact
+  1,024/2,048 output-coordinate coverage. Generated register contents, async
+  scheduling, actual arithmetic and matched performance remain open.
+  [Reproducer](../tools/verify_hc_tiled_mma_coordinates.py),
+  [receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates.json).
 - [x] The selected serial GDN chain now records the same final State, BF16
   output and FP32 group-sum nonfinite fields directly in its sticky guard,
   removing one separate scan launch per linear layer. This changes only LIE's

@@ -107,6 +107,25 @@ expanded waits/groups. Identity of final commits, barriers, async copy widths,
 swizzles, shared/register conversions and generated instruction order is not
 accepted from this source policy alone.
 
+## Selected MMA coordinate proof
+
+The hash-pinned [source/ISA reproducer](../tools/verify_hc_tiled_mma_coordinates.py)
+checks the selected down and up/mix four-slot tiled source against TensorFold
+`qmm.py::_deq`, its ordered group loops and NVIDIA's `ldmatrix.x4` /
+`mma.m16n8k16` BF16 fragment layout. Every raw/normalized A shared tile has
+512 unique BF16 cells. Across ten groups and four warps, all 20,480 down A
+operand coordinates and all 20,480 down B coordinates agree; up/mix has 20,480
+A coordinates per stream geometry and 40,960 B coordinates across four streams.
+The C fragment publication covers exactly 1,024 down and 2,048 up/mix output
+coordinates without duplicates. [Exact receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates.json).
+
+This closes the *logical source/fragment coordinate selection* for the selected
+tile. It does not execute either GPU program or establish the emitted register
+bits, BF16/FP32 arithmetic, asynchronous schedule, faults or throughput. The
+native one-commit-per-group policy and earlier refill point remain transport
+differences from the retained original TTGIR; installed scheduling and
+numerical qualification remain open.
+
 ## Ownership and remaining acceptance
 
 D2560/S4/LOW320, rows1..16, GPI2, original grids,128 threads/four warps per

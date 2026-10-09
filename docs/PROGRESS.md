@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected HC tiled MMA operand coordinates — 2026-10-09
+
+A hash-pinned source/ISA reproducer now checks the TensorFold affine4/group32
+HC down/up-mix A shared tiles, complete MMA A/B fragment coordinates and C
+output coverage against the selected native source. It verifies 20,480 down
+A/B coordinates and 20,480 up A plus 40,960 up B coordinates, with exact
+1,024/2,048 output positions. This narrows the HC source gap to generated
+register values, arithmetic and asynchronous schedule; no GPU run, model
+comparison or performance claim follows. [Reproducer](../tools/verify_hc_tiled_mma_coordinates.py)
+and [receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates.json).
+
 ## Selected KV8 Q/P MMA A-coordinate proof — 2026-10-09
 
 The pinned original source and PTX, current attention source, and documented

@@ -1,0 +1,225 @@
+# SPDX-License-Identifier: MIT
+"""Prove selected HC tiled MMA A/B/C coordinates against pinned TensorFold.
+
+This is a source/ISA coordinate proof, not execution of the CUDA kernels.
+It covers the selected affine4/group32 text HC down and up/mix geometry.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = {
+    "original_qmm": (
+        "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/qmm.py",
+        "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11",
+    ),
+    "native_hc": (
+        "kernels/cuda/hc_tiled.cuh",
+        "f0242108a9f692c7dc0c75490d52ae025bf31d0e40342a25d3814868f9323068",
+    ),
+    "native_operand": (
+        "kernels/cuda/qmm_tiled_operand.cuh",
+        "4c8448757956018e3970de4254cbc629a6e3f9e8a8c568b002e898248cdbd569",
+    ),
+    "native_frag": (
+        "kernels/cuda/qmm_frag.cuh",
+        "7d34ab1356f8062c26c154be12ea6b8e7b591785df48db6fa32af38a1cb5baf0",
+    ),
+}
+
+
+def check(ok: bool, message: str) -> None:
+    if not ok:
+        raise AssertionError(message)
+
+
+def read_pinned_sources() -> dict[str, str]:
+    content: dict[str, str] = {}
+    for label, (name, digest) in SOURCES.items():
+        raw = (ROOT / name).read_bytes()
+        check(hashlib.sha256(raw).hexdigest() == digest, f"changed source: {name}")
+        content[label] = raw.decode()
+    anchors = {
+        "original_qmm": (
+            "return tl.reshape(q, (ROWS, 32)).to(tl.bfloat16)",
+            "p = tl.dot(x, tl.trans(q))",
+            "for j in tl.static_range(GPI):",
+            "for jj in tl.static_range(GPI):",
+        ),
+        "native_hc": (
+            "using Ring=qmm_tiled_pipeline::DirectDotRing<3,GPI>;",
+            "qmm_tiled_operand::prepare_group(",
+            "qmm_tiled_operand::dot_group(operands,dot);",
+            "lie_bf16_vector::store_shared4(normalized+row*32+swz<4>(row,first/8)*8+first%8,bits);",
+            "cp16z(p+row*64+swz<4>(row,ch)*16,act,row<a.rows);",
+        ),
+        "native_operand": (
+            "b0=adjacent(k16?words.z:words.x,shift);",
+            "b1=adjacent(k16?words.w:words.y,shift);",
+            "const int row=(lane&7)+((lane>>3)&1)*8,ch=k16*2+(lane>>4);",
+            "qmm_frag::ldmatrix4(operands.ar[k16],x+row*64+qmm_frag::swz<4>(row,ch)*16);",
+        ),
+        "native_frag": (
+            "ldmatrix.sync.aligned.m8n8.x4.shared.b16",
+            "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+        ),
+    }
+    for label, parts in anchors.items():
+        for part in parts:
+            check(part in content[label], f"missing source anchor {label}: {part}")
+    return content
+
+
+def swizzle(row: int, chunk: int) -> int:
+    return chunk ^ (row % 4)
+
+
+def put(stage: list[tuple[int, int] | None], index: int, label: tuple[int, int]) -> None:
+    check(0 <= index < 512 and stage[index] is None, f"A shared collision: {index}")
+    stage[index] = label
+
+
+def a_stage(kind: str, group: int) -> list[tuple[int, int]]:
+    stage: list[tuple[int, int] | None] = [None] * 512
+    if kind == "down":
+        # Each of 128 threads writes four BF16 values from the rounded x tile.
+        for tid in range(128):
+            warp, lane = divmod(tid, 32)
+            row, first = warp * 4 + lane // 8, (lane % 8) * 4
+            for i in range(4):
+                index = row * 32 + swizzle(row, first // 8) * 8 + first % 8 + i
+                put(stage, index, (row, group * 32 + first + i))
+    else:
+        # Up/mix copies 64 aligned 16-byte pieces, eight BF16 values each.
+        for tid in range(64):
+            row, chunk = divmod(tid, 4)
+            for i in range(8):
+                index = row * 32 + swizzle(row, chunk) * 8 + i
+                put(stage, index, (row, group * 32 + chunk * 8 + i))
+    check(all(label is not None for label in stage), f"{kind} A tile has holes")
+    return [label for label in stage if label is not None]
+
+
+def verify_a(kind: str) -> tuple[int, int]:
+    providers = values = 0
+    for group in range(10):
+        stage = a_stage(kind, group)
+        for warp in range(4):
+            for k16 in range(2):
+                # PTX ldmatrix.x4: eight lanes provide row addresses for each
+                # of four 8x8 matrices, two M halves by two K halves.
+                for provider in range(32):
+                    row = (provider % 8) + ((provider // 8) % 2) * 8
+                    chunk = k16 * 2 + provider // 16
+                    base = row * 32 + swizzle(row, chunk) * 8
+                    for i in range(8):
+                        check(stage[base + i] == (row, group * 32 + chunk * 8 + i),
+                              f"{kind} provider g{group}/w{warp}/k{k16}/lane{provider}")
+                        providers += 1
+                # PTX MMA m16n8k16 A fragments: lane/4 selects M, lane%4
+                # selects two adjacent K values; registers span M+8/K+8.
+                for lane in range(32):
+                    for register in range(4):
+                        row = lane // 4 + (register % 2) * 8
+                        chunk = k16 * 2 + register // 2
+                        for i in range(2):
+                            col = (lane % 4) * 2 + i
+                            index = row * 32 + swizzle(row, chunk) * 8 + col
+                            expected = (row, group * 32 + k16 * 16 +
+                                        (register // 2) * 8 + col)
+                            check(stage[index] == expected,
+                                  f"{kind} A g{group}/w{warp}/k{k16}/lane{lane}/r{register}")
+                            values += 1
+    return providers, values
+
+
+def verify_b(kind: str) -> int:
+    values = 0
+    streams = range(4) if kind == "upmix" else range(1)
+    repetitions = range(1) if kind == "upmix" else range(2)
+    for group in range(10):
+        covered: set[tuple[int, int]] = set()
+        for stream in streams:
+            for warp in range(4):
+                for repetition in repetitions:
+                    for lane in range(32):
+                        local_column = warp * 8 + repetition * 32 + lane // 4
+                        column = stream * 2560 + local_column if kind == "upmix" else local_column
+                        for k16 in range(2):
+                            for register in range(2):
+                                word = k16 * 2 + register  # x/y or z/w
+                                for half in range(2):
+                                    nibble = 2 * (lane % 4) + half
+                                    channel = k16 * 16 + register * 8 + nibble
+                                    check((word, nibble) == divmod(channel, 8),
+                                          f"{kind} B word/nibble g{group}/w{warp}/lane{lane}")
+                                    # Original _deq uses shifts 0,4,..28 on
+                                    # each of four words before reshaping to32.
+                                    packed = sum((((column * 7 + group * 5 + word * 3 +
+                                                    offset * 11) & 15) << (4 * offset))
+                                                 for offset in range(8))
+                                    native = (packed >> ((lane % 4) * 8 + half * 4)) & 15
+                                    original = (packed >> (4 * (channel % 8))) & 15
+                                    check(native == original,
+                                          f"{kind} B nibble g{group}/w{warp}/lane{lane}")
+                                    label = column, channel
+                                    check(label not in covered, f"{kind} duplicate B {label}")
+                                    covered.add(label)
+                                    values += 1
+        columns = (128 if kind == "upmix" else 64)
+        check(len(covered) == columns * 32, f"{kind} B group{group} incomplete")
+    return values
+
+
+def verify_c(kind: str) -> int:
+    outputs: set[tuple[int, int]] = set()
+    streams = range(4) if kind == "upmix" else range(1)
+    repetitions = range(1) if kind == "upmix" else range(2)
+    for stream in streams:
+        for warp in range(4):
+            for repetition in repetitions:
+                for lane in range(32):
+                    for register in range(4):
+                        row = lane // 4 + (register // 2) * 8
+                        column = (stream * 2560 if kind == "upmix" else 0) + \
+                                 warp * 8 + repetition * 32 + (lane % 4) * 2 + register % 2
+                        label = row, column
+                        check(label not in outputs, f"{kind} duplicate output: {label}")
+                        outputs.add(label)
+    width = 32 * (4 if kind == "upmix" else 2)
+    expected = {(row, col) for row in range(16) for col in range(width)} if kind == "down" else {
+        (row, stream * 2560 + col)
+        for stream in range(4) for row in range(16) for col in range(32)
+    }
+    check(outputs == expected, f"{kind} C output coverage")
+    return len(outputs)
+
+
+def main() -> None:
+    read_pinned_sources()
+    down_providers, down_a = verify_a("down")
+    up_providers, up_a = verify_a("upmix")
+    result = {
+        "schema": "synapse-lie.hc-tiled-mma-coordinates.v1",
+        "source_sha256": {label: digest for label, (_, digest) in SOURCES.items()},
+        "scope": "selected affine4/group32 D2560/S4 BM16 HC down/upmix, groups 0..9, four warps",
+        "source": "TensorFold qmm.py _deq and _qmm_hcdown/_qmm_upmix",
+        "isa": "ldmatrix.x4 and mma.m16n8k16 BF16 fragment coordinates",
+        "down": {"a_shared_values_per_group": 512, "a_provider_values": down_providers,
+                 "a_operand_values": down_a, "b_operand_values": verify_b("down"),
+                 "unique_c_outputs": verify_c("down")},
+        "upmix": {"a_shared_values_per_group": 512, "a_provider_values": up_providers,
+                  "a_operand_values": up_a, "b_operand_values": verify_b("upmix"),
+                  "unique_c_outputs": verify_c("upmix")},
+        "limits": "symbolic source/ISA mapping only; no CUDA register bits, arithmetic, async scheduling, faults or performance",
+    }
+    print(json.dumps(result, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
