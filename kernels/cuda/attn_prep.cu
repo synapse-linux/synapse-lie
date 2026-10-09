@@ -59,7 +59,13 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
     const float *w=(const float*)(h<24?a.q_scale.data:h<26?a.k_scale.data:a.i_scale.data);
     unsigned column=t*4;float x[4],n[4];bool bad=false;
     projected4(x,p+src+(column<width?column:0),column<width,bad);
-    float sum=__fadd_rn(__fmaf_rn(x[2],x[2],__fmaf_rn(x[0],x[0],__fmul_rn(x[1],x[1]))),__fmul_rn(x[3],x[3]));
+    // The retained original SM121 _attn_prep cubin executes x1*x1 first,
+    // then dependent FFMA for x0, x2 and x3. The previous native last term
+    // forced an extra FMUL/FADD rounding boundary.
+    float sum=__fmul_rn(x[1],x[1]);
+    sum=__fmaf_rn(x[0],x[0],sum);
+    sum=__fmaf_rn(x[2],x[2],sum);
+    sum=__fmaf_rn(x[3],x[3],sum);
     for (unsigned step=16;step;step/=2) sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,step));
     __shared__ float sums[2];if (!(t%32)) sums[t/32]=sum;__syncthreads();sum=__fadd_rn(sums[0],sums[1]);
     float inv=lie_triton_f32::inverse_rms_divide(sum,(float)width,a.epsilon);bad|=!isfinite(sum) || !isfinite(inv);

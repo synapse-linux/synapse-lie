@@ -97,10 +97,23 @@ original specialization. Its reduced squared sum is divided by the dynamic
 head width (128 or 256) with `div.full.f32`, epsilon is added, the result uses
 `sqrt.approx.ftz.f32`, and the reciprocal uses `div.full.f32`. This is the
 sequence in `inverse_rms_divide`, so no speculative FMA replacement is made.
-The only sampled `MUFU.SQRT` in the cubin excerpt belongs to inlined
-trigonometry; it does not establish the final attention RMS instruction.
-The current native cubin, exact values and other specializations remain open.
+Following the width, reduced sum and epsilon register origins through the
+complete cubin identifies `MUFU.SQRT` at offset `0x2df0` as this same RMS
+root, despite interleaved trigonometric work. PTXAS scales numerator and
+denominator together for reciprocal range, then multiplies the reciprocal
+width by the sum, adds epsilon and takes the root; a later reciprocal supplies
+the inverse. The current native cubin, exact values and other
+specializations remain open.
 [PTX dataflow and actual read exits](benchmarks/2026-10-09/attn-normalization-ptx-readonly.json).
+
+Full read-only disassembly of the same original cubin identifies a separate
+local reduction difference: each lane's four projected BF16 values feed one
+FP32 `FMUL` for x1², then dependent `FFMA` instructions for x0², x2² and x3².
+The native preparation kernel previously forced a separate multiply/add for
+x3². It now uses an explicit `__fmaf_rn` for that last term, retaining the
+same x1/x0/x2/x3 order and the existing inter-lane butterfly. This is a
+source correction to match executed original arithmetic, with current native
+compilation and exact values still unverified.
 
 ## Contracts and provenance
 

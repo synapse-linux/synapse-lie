@@ -35,6 +35,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   FMA in ascending tap order, matching the retained original cubin instead
   of the previous native separate multiply/add. Current CUDA execution and
   exact outputs remain unverified.
+- [x] Selected attention preparation's four-square local reduction now matches
+  the original cached SM121 cubin's x1 FMUL followed by x0/x2/x3 FFMAs;
+  native previously split the final x3 multiply/add. The same specialization's
+  original PTX and cubin dataflow confirm the mean, epsilon, root and reciprocal
+  chain, matching the existing native helper at source level. Current native
+  machine code and values remain open.
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,

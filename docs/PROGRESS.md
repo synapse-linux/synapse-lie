@@ -8,10 +8,14 @@ the dedicated `.158` checkout; its SHA-256 matches the independently recorded
 cache hash. The source dataflow has a squared-sum reduction, `div.full.f32` by
 dynamic width128/256, epsilon addition, `sqrt.approx.ftz.f32`, then
 `div.full.f32(1, root)`. The existing native `inverse_rms_divide` spells that
-PTX-level sequence, so this audit makes no CUDA arithmetic change. The sampled
-cubin root belongs to the inlined trig path and does not prove the attention
-RMS machine sequence. No build, GPU/model run or test occurred. Current native
-SASS, exact values and model/performance parity stay open.
+PTX-level sequence. The full original cubin disassembly then exposes a concrete
+local-square mismatch: its x1 FMUL is followed by dependent x0/x2/x3 FFMAs,
+whereas native previously used a separate FMUL/FADD for x3. The preparation
+kernel now uses `__fmaf_rn` for x3. Tracing cubin width/sum/epsilon registers
+also identifies `MUFU.SQRT` at `0x2df0` as this attention RMS root, despite
+interleaved trigonometric instructions. No build, GPU/model run or test
+occurred. Current native SASS, exact values and model/performance parity stay
+open.
 [Read-only receipt](benchmarks/2026-10-09/attn-normalization-ptx-readonly.json).
 
 ## Patched MLX PLE normalization: PTX versus executed cubin — 2026-10-09
