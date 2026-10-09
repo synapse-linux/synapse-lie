@@ -1,0 +1,41 @@
+{
+  "schema": "synapse-lie.glm53-peer-nonuse.v1",
+  "SPDX-License-Identifier": "MIT",
+  "observed_utc": "2026-10-09T22:30:03Z",
+  "owner": "isolated Synapse LIE GLM-5.3-Flash antirez process",
+  "peer_window": "halo-original-core19-q2-full-20261010-r8",
+  "peer_frozen_plan_sha256": "8cd0dbc09b74ed2b6dd5720e648eed441a3b152fcb222eb17467f0c2fe9f5d92",
+  "peer_message_source": "codex delegation from Q2/main thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "exact_non_use": "EXACT NON USE .157 for halo-original-core19-q2-full-20261010-r8, frozen plan SHA256 8cd0dbc09b74ed2b6dd5720e648eed441a3b152fcb222eb17467f0c2fe9f5d92. GLM has no .157 stage, job, FD, lease, waiter, reservation or conflicting admitted window. GLM will not stage, build, run or acquire .157 GPU/leases from Q2's post-five-FD stage through CPU setup, five prechecks, Core-19 run, collection/hash, independent review, owned PID/group/container strong closure, release of five original FDs and all three final notices. Applies only to r8; no future grant.",
+  "glm_dpp_plan": {
+    "run_id": "glm53-index-refine-dpp-157-20261010-r1",
+    "frozen_plan_sha256": "2c3ddcff94c1d9e384722a9e507e19e67cbd8af36015331132936b4f52ab3ff5",
+    "status": "local_only_suspended_during_q2_r8",
+    "remote_stage_started": false,
+    "gpu_admitted": false,
+    "own_job_fd_lease_waiter_reservation": false
+  },
+  "outgoing_to_q2": {
+    "transport": "codex queue",
+    "queue_exit_code": 0,
+    "message_id": "01a122ca-4f42-79e3-89b4-15ea3fe99257",
+    "delivery_observed": false,
+    "direct_mcp_attempt": "transport error; no delivery claim"
+  },
+  "outgoing_update_to_qwen36": {
+    "transport": "codex queue",
+    "queue_exit_code": 0,
+    "message_id": "01a122ca-929e-7b32-bdab-04d40b99babb"
+  },
+  "outgoing_update_to_strix_point": {
+    "transport": "codex queue",
+    "queue_exit_code": 0,
+    "message_id": "01a122ca-8e1f-7300-8d4b-cd132d146094"
+  },
+  "predecessor": {
+    "window": "halo-original-core19-q2-full-20261009-r7",
+    "strong_closure_sha256": "a92f503de4795221e7d8b1eaac0bad8609ae28ac01c801fd0175d6a8a146257a",
+    "five_fd_release_sha256": "e0817c6bd8adabfda7242d26ebcdf11025e0094f1dad42d36f5093e37cc6a31c"
+  },
+  "future_grant": false
+}

@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM DPP .157 hold for Q2 Core-19 r8 — 2026-10-09 UTC
+
+Q2/main proposed a new `.157` Core-19 r8 window with frozen plan SHA256
+`8cd0dbc09b74ed2b6dd5720e648eed441a3b152fcb222eb17467f0c2fe9f5d92`.
+GLM's DPP comparison remains local-only: no remote stage, job, FD, lease,
+waiter or reservation. GLM declared exact NON USE from Q2's post-five-FD
+stage through strong closure, release and final notices. The declaration was
+queued to Q2/main with exit 0, while direct MCP delivery failed; queueing
+alone is not a delivery claim. Qwen3.6 and Strix Point were informed that the
+older GLM request is suspended, not a future GPU grant. Offline analysis and
+local runner checks continue. [Declaration and transport](../config/glm53-non-use-157-halo-original-core19-r8.json).
+
 ## GLM 128K score-matrix work bound — 2026-10-09 UTC
 
 Source counts show 23,616,198,144 approximate index-score cells across 11

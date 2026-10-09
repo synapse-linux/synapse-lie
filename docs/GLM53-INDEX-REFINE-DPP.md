@@ -86,8 +86,12 @@ disappear; a foreign client or timeout is recorded as a failed command.
 The local mock window passed the stage-after-admission, review and release
 sequence without executing HIP. This is runner validation, not numerical
 evidence. Strix Point gave exact plan-specific NON USE; Q2/main and Qwen3.6
-requests are queued but unconfirmed, so no `.157` stage or GPU process has
-started. `.155` still refuses SSH. [Local receipt](../evidence/glm53-index-refine-dpp-window-local-r1/receipt.json).
+requests were queued but remain unconfirmed. Q2/main subsequently proposed a
+new Core-19 r8 window. GLM declared exact NON USE for r8 and suspended this
+local-only DPP plan through its closure and final notices; there is no `.157`
+GLM stage, GPU process or reservation. A post-r8 GLM window needs fresh
+coordination. `.155` still refuses SSH. [Local receipt](../evidence/glm53-index-refine-dpp-window-local-r1/receipt.json),
+[r8 non-use declaration](../config/glm53-non-use-157-halo-original-core19-r8.json).
 
 [Static comparison and source hashes](../config/glm53-index-refine-dpp-local-isa-compare.json),
 [ISA audit](../tools/glm53-audit-index-refine-isa.py),
