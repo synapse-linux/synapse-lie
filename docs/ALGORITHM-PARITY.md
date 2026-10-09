@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt global text weight phases — 2026-10-09
+
+The C17 ModelOpt preparation scope now handles the global embedding before
+the decoder loop and the final mixer/head after it. A BF16 embedding source
+transfers its resident allocation directly when the native persistent owner
+supports `take`, matching the original no-conversion `.to(BF16).contiguous()`
+case; F16/F32 sources cast to BF16 on the GPU. The mixer uses the already
+converted HC route, and the head uses the same plain or block-FP8 face
+preparation as ordinary projections. The existing RoPE preparation remains a
+separate call after any configured draft-head step, preserving its original
+position rather than moving it ahead of MTP.
+
+The complete outer ModelOpt owner must still call these phases around every
+decoder layer and attached PLE. Source-only C17 syntax passed with a
+declaration-only CUDA stub; no CUDA compilation, model output or performance
+gate has run.
+
 ## ModelOpt norm convention GPU source — 2026-10-09
 
 Before TensorFold loads any ModelOpt model weights, `norms_around_one` reads

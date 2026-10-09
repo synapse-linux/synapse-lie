@@ -829,6 +829,76 @@ lie_status lie_cuda_qwen_modelopt_layer_prepare(lie_cuda_qwen_weight_prepare *p,
     return LIE_OK;
 failed:p->failed=1;return s;
 }
+lie_status lie_cuda_qwen_modelopt_embedding_prepare(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_global_view *host,
+    lie_cuda_qwen_modelopt_embedding_weights *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !out || !host->embedding.info || host->embedding.info->rank!=2 ||
+       !host->embedding.info->shape[0] || !host->embedding.info->shape[1] ||
+       host->embedding.info->shape[0]>UINT32_MAX ||
+       host->embedding.info->shape[1]>UINT32_MAX ||
+       host->embedding.info->shape[0]*host->embedding.info->shape[1]>UINT32_MAX)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt BF16 embedding geometry");
+    const uint32_t vocab=(uint32_t)host->embedding.info->shape[0];
+    const uint32_t hidden=(uint32_t)host->embedding.info->shape[1];
+    const uint32_t count=vocab*hidden;
+    if(host->embedding.info->dtype!=LIE_WEIGHT_BF16 &&
+       host->embedding.info->dtype!=LIE_WEIGHT_F16 &&
+       host->embedding.info->dtype!=LIE_WEIGHT_F32)
+        return fail(e,LIE_UNSUPPORTED,"Unsupported ModelOpt embedding source dtype");
+    if(host->embedding.info->bytes!=(uint64_t)count*
+       (host->embedding.info->dtype==LIE_WEIGHT_F32?4:2))
+        return fail(e,LIE_INVALID,"ModelOpt embedding source extent differs from shape");
+    if(host->embedding.info->dtype==LIE_WEIGHT_BF16 && p->resident.take &&
+       !out->embedding.data && !out->embedding.bytes) {
+        unsigned found=0;
+        for(unsigned i=0;i<MAX_LOANS;++i)if(!p->loans[i]) {
+            found=1;
+            s=lie_cuda_weight_source_component(p->source,&host->embedding,p->loans+i,e);
+            if(s!=LIE_OK)goto failed;
+            s=p->resident.take(p->resident.context,p->loans+i,&out->embedding,e);
+            if(s!=LIE_OK)goto failed;
+            if(!valid_span(out->embedding,(uint64_t)count*2,2)) {
+                s=fail(e,LIE_INVALID,"Detached ModelOpt embedding has invalid extent");goto failed;
+            }
+            break;
+        }
+        if(!found) {s=fail(e,LIE_RESOURCE_LIMIT,"ModelOpt embedding source slots exhausted");goto failed;}
+    } else {
+        s=resident(p,(uint64_t)count*2,&out->embedding,e);if(s!=LIE_OK)goto failed;
+        unsigned found=0;
+        for(unsigned i=0;i<MAX_LOANS;++i)if(!p->loans[i]) {
+            found=1;
+            s=lie_cuda_weight_source_component(p->source,&host->embedding,p->loans+i,e);
+            if(s!=LIE_OK)goto failed;
+            lie_cuda_weight_bf16_cast_args cast={.abi_version=1,.struct_bytes=sizeof(cast),
+                .count=count,.dtype=host->embedding.info->dtype,.stream=p->stream,
+                .input=lie_cuda_weight_tensor_span(p->loans[i]),.output=out->embedding};
+            s=lie_cuda_weight_bf16_cast_enqueue(&cast,e);if(s!=LIE_OK)goto failed;
+            s=lie_cuda_weight_tensor_retire(p->loans+i,e);if(s!=LIE_OK)goto failed;
+            break;
+        }
+        if(!found) {s=fail(e,LIE_RESOURCE_LIMIT,"ModelOpt embedding source slots exhausted");goto failed;}
+    }
+    s=retire_all(p,e);if(s!=LIE_OK)goto failed;
+    out->vocab=vocab;out->hidden=hidden;return LIE_OK;
+failed:p->failed=1;return s;
+}
+lie_status lie_cuda_qwen_modelopt_tail_prepare(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_global_view *host,lie_qwen_norm_mode mode,
+    lie_cuda_qwen_modelopt_tail_weights *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !out || !host->head.weight.info ||
+       (mode!=LIE_QWEN_NORM_SCALE && mode!=LIE_QWEN_NORM_DELTA))
+        return fail(e,LIE_INVALID,"Invalid ModelOpt global mixer/head request");
+    s=lie_cuda_qwen_modelopt_hc_prepare(p,&host->mixer,mode,&out->mixer,e);if(s!=LIE_OK)goto failed;
+    lie_qwen_dense_face head={.parts=1,.runs=1,.rows=host->head.rows,
+        .columns=host->head.columns,.part={host->head}};
+    head.run[0]=(lie_qwen_dense_run){.kind=host->head.kind,.first=0,.parts=1,.rows=host->head.rows};
+    s=modelopt_face(p,&head,&out->head,e);if(s!=LIE_OK)goto failed;
+    s=retire_all(p,e);if(s==LIE_OK)return s;
+failed:p->failed=1;return s;
+}
 lie_status lie_cuda_qwen_hc_prepare(lie_cuda_qwen_weight_prepare *p,const lie_qwen_hc_weights *host,
     lie_qwen_norm_mode mode,lie_cuda_qwen_hc_weights *out,lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;

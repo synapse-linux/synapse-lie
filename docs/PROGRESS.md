@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt global embedding/mixer/head source — 2026-10-09
+
+The native preparation scope now supports the original BF16 embedding
+ownership or F16/F32 GPU cast before layers, and final mixer/head loading
+after layers. RoPE remains separately callable after any draft-head phase.
+The full ModelOpt model owner, PLE and branch forward are still open. Local
+C17 syntax passes with a declaration-only CUDA stub; this is not CUDA or
+model-serving evidence.
+
 ## ModelOpt GPU norm classification source — 2026-10-09
 
 The ModelOpt preparation scope now casts each decoder attention HC norm to

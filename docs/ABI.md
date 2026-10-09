@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The additive ModelOpt global preparation entries publish a resident BF16
+embedding loan and a final mixer/head pair. A complete BF16 source can be
+transferred through the existing persistent `take` callback; other plain
+source dtypes cast on the creator's CUDA stream. The head keeps its native
+BF16 or block-FP8 face format. RoPE remains a separate existing API so an
+MTP draft-head phase may intervene at the pinned `weights.load` point.
+[Scope](ALGORITHM-PARITY.md#modelopt-global-text-weight-phases--2026-10-09).
+
 `lie_cuda_qwen_modelopt_norm_calibrate` borrows the immutable ModelOpt text
 catalogue, reads each decoder attention HC norm on the pinned GPU stream,
 reduces an F32 mean, synchronizes once per selected layer, and returns the

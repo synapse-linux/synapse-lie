@@ -227,6 +227,25 @@ typedef struct {
 lie_status lie_cuda_qwen_modelopt_layer_prepare(lie_cuda_qwen_weight_prepare *,
     const lie_qwen_modelopt_layer_view *,lie_qwen_norm_mode,
     lie_cuda_qwen_modelopt_layer_weights *,lie_error *);
+/* ModelOpt weights.load's global points around the decoder loop. Embedding
+ * precedes all layers; mixer and head follow the last layer and its PLE.
+ * The existing RoPE API stays separate so a configured draft head can be
+ * loaded between head and RoPE at the original point.
+ * BF16 embedding source ownership transfers directly when the resident
+ * allocator supports it. Non-BF16 source casts on the same GPU queue. */
+typedef struct {
+    lie_cuda_span embedding;
+    uint32_t vocab,hidden;
+} lie_cuda_qwen_modelopt_embedding_weights;
+lie_status lie_cuda_qwen_modelopt_embedding_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_global_view *,lie_cuda_qwen_modelopt_embedding_weights *,lie_error *);
+typedef struct {
+    lie_cuda_qwen_modelopt_hc_weights mixer;
+    lie_cuda_qwen_modelopt_face_weights head;
+} lie_cuda_qwen_modelopt_tail_weights;
+lie_status lie_cuda_qwen_modelopt_tail_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_global_view *,lie_qwen_norm_mode,
+    lie_cuda_qwen_modelopt_tail_weights *,lie_error *);
 /* Original three GPU -> CPU I64 checks; each concrete copy retires before the
  * existing C17 token/hash metadata check. This HOST synchronization belongs
  * specifically to original cold validation, never serving/inference. */

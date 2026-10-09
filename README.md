@@ -10,6 +10,9 @@ in their original storage formats and read order. The outer ModelOpt model
 owner and numerical branch forward remain to be connected.
 The original per-layer GPU norm means and host scale/delta classification
 also have a ModelOpt source path; the outer loader still must invoke it.
+Global ModelOpt embedding and final mixer/head weight phases now have native
+GPU preparation entries. RoPE is kept at its separate original post-head
+point so MTP's draft-head phase can be inserted without reordering it.
 The MXFP8 prefill face selects the original tile-4 prompt kernel only after
 its one-time exponent check; decode keeps the lane kernel. These paths are
 source-level blocks, not a working ModelOpt model: the outer loader and
