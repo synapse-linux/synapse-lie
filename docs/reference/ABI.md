@@ -1,5 +1,26 @@
 # Experimental transitional execution ABI 5
 
+## C17 sequence admission and completed frontiers
+
+`lie/sequence_policy.h` adds an allocation-free, owner-only policy library.
+It accepts borrowed opaque model/sequence identities and copied scalar frontiers;
+it never dereferences device/provider objects. Prefill checks cumulative physical
+IDs, context, chunk size, validity and cancellation before submission. Batch
+admission verifies every row, duplicate handles, model identity, output budgets
+and forced-token reservations before atomically publishing the active row map.
+Cancelled rows retain their cohort identity but consume no dispatch slot.
+
+Completed AR/MTP output is checked for token range, reserved output, stop flags
+and exact position advancement before publication. Capacity arithmetic cannot
+wrap at the context boundary. Both `lie_inference_run` and the transitional
+provider use this same check. No existing executor structs/ABI versions change.
+Callers still pin handles and recheck cancellation before submission/after
+completion; a snapshot is not a cancellation latch or a device ticket.
+
+This is a control extraction. Gufo still owns session storage, forward execution
+and numerical synchronization. No async completion, kernel change, C2 parity
+repair or GPU-performance improvement is claimed by these CPU checks.
+
 ## Reasoning and generation policy
 
 Executor ABI **5**, core request ABI **10** and event ABI **3** require providers

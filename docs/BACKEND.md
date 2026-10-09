@@ -29,6 +29,9 @@ the first model-family ownership slice extracts Qwen text rendering into C17,
 with 919 byte/refusal cases against the pristine renderer. Tokenization,
 multimodal rendering, model/session and forward control, true async numerical
 execution and whole-engine Gufo retirement remain open.
+The local `feature/reactive-sequence-policy` continuation extracts prefix/batch
+admission and completed-frontier validation into shared C17 control. Provider
+session storage and forward remain unchanged; GPU acceptance is deferred.
 Earlier Core-19 windows are closed. `feature/core-reasoning` adds model-neutral
 thinking/history and output policy in the C17 core, Chat/Responses channels and
 stored replay. Executor/request/event ABIs become 4/9/3. CPU/sanitizer and 11,028

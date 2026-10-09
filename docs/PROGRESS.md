@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Original Mini empty-answer audit and local checkpoint — October 9, 2026
+
+At 17:55 UTC the frozen r6 original-Mini Q2 run remains on its first task,
+with 11 saved steps and no verifier result. Seven saved agent replies contain
+reasoning and no answer/commands, accounting for 64,295 completion tokens.
+Identical paragraphs repeat up to 38 times. The earlier 17:45 core snapshot
+records six thought-only stops and zero executor/semantic failures; later
+trajectory entries are not retroactively attributed to that earlier snapshot.
+Decode remains about 27.8 token/s. The [observation](development/validation/core19-r6-empty-answers-2026-10-09.json)
+retains timestamps, the collected trajectory hash, limits and matched-input
+controls. It does not identify a numerical or cache defect. Raw wire replies
+and the actual selected EOS IDs are missing; a normalized trajectory cannot
+replace them. GPU comparisons remain deferred; Mini/client/profile are unchanged.
+
+The separate local worktree also corrects unknown Chat/Responses field errors:
+`error.param` now names the rejected field without exposing its value. A C17
+sequence policy extracts prefix/batch admission and completed-frontier checks
+from the transitional adapter and shares them with inference. Five focused
+CPU controls pass normally and with unsuppressed ASan/UBSan/LeakSanitizer;
+base and state-enabled adapter syntax checks pass. Initial manual compiler
+setup failures are retained in the [host receipt](development/validation/reactive-sequence-api-host-2026-10-09.json).
+No GPU forward, C2 repair, async execution or performance acceptance is claimed.
+Further reactive work is parked while the owner prioritizes the empty replies.
+
 ## Optimized Q2 Core-19 r4: container setup timeout, closed — October 9, 2026
 
 The requested single-agent suite passes the corrected Harbor startup check,

@@ -128,6 +128,24 @@ static json_object *chat(const char *extra) {
   return j;
 }
 static void automatic_output_http(const char *api) {
+  /* Full names survive JSON escaping; field values never enter the error. */
+  char long_name[2049]; memset(long_name,'x',sizeof(long_name)-1);
+  long_name[sizeof(long_name)-1]=0;
+  const char *names[]={"lie_recovery","a\"b\\c\n","",long_name};
+  const char *error_paths[]={"/chat/completions","/responses"};
+  for(unsigned a=0;a<2;++a)for(size_t i=0;i<sizeof(names)/sizeof(*names);++i){
+    json_object *body=json_object_new_object();
+    json_object_object_add(body,"model",json_object_new_string("cpu-test-fixture"));
+    json_object_object_add(body,names[i],json_object_new_string("private-value-do-not-echo"));
+    json_object *reply=json_transfer(api,error_paths[a],"POST",
+      json_object_to_json_string_ext(body,JSON_C_TO_STRING_PLAIN),400);
+    json_object *error=field(reply,"error"), *parameter=field(error,"param");
+    require(json_object_is_type(parameter,json_type_string) &&
+      !strcmp(json_object_get_string(parameter),names[i]),"exact rejected parameter");
+    require(!strcmp(json_object_get_string(field(error,"code")),"unsupported_request_field"),"field refusal code");
+    require(strstr(json_object_to_json_string(reply),"private-value-do-not-echo")==NULL,"no rejected value disclosure");
+    json_object_put(reply);json_object_put(body);
+  }
   /* Synthetic non-EOS row proves the omitted budget exceeds the old128 cap. */
   const char *long_requests[] = {
       "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":\"user\",\"content\":\"LONG\"}]}",

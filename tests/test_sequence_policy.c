@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: MIT */
+/* CPU control fixtures only; no model forward or numerical parity claim. */
+#include "lie/sequence_policy.h"
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+
+static int model, other_model, identities[LIE_DECODE_MAX_ROWS];
+static lie_sequence_frontier row(unsigned i) {
+    return (lie_sequence_frontier){.sequence=&identities[i],.model=&model,
+        .position=4+i,.context=32,.vocab=16,.valid=1,.forced_token=-1};
+}
+static void batch_admission(void) {
+    const unsigned widths[]={1,2,4,8};lie_error e={0};
+    for(size_t w=0;w<sizeof(widths)/sizeof(*widths);++w) {
+        unsigned n=widths[w];lie_sequence_frontier rows[LIE_DECODE_MAX_ROWS];
+        uint32_t limits[LIE_DECODE_MAX_ROWS];
+        for(unsigned i=0;i<n;++i){rows[i]=row(i);limits[i]=1+i%4;}
+        rows[n-1].context=rows[n-1].position+1;
+        lie_sequence_decode_plan plan;
+        assert(lie_sequence_plan_decode(rows,limits,n,n,4,&plan,&e)==LIE_OK);
+        assert(plan.active==n&&plan.count==n);
+        for(unsigned i=0;i<n;++i){assert(plan.indices[i]==i);assert(plan.rows[i].position==4+i);}
+        assert(plan.maximum[n-1]==rows[n-1].context);
+        /* Cancelled rows stay in the cohort identity, but consume no work.
+         * A later row keeps its original mapping and independent reservation. */
+        rows[0].cancelled=1;rows[0].position=0;rows[0].valid=0;
+        assert(lie_sequence_plan_decode(rows,limits,n,n,4,&plan,&e)==LIE_OK);
+        assert(plan.active==n-1);
+        for(unsigned i=0;i<plan.active;++i)assert(plan.indices[i]==i+1);
+        for(unsigned i=0;i<n;++i)rows[i].cancelled=1;
+        assert(lie_sequence_plan_decode(rows,limits,n,n,4,&plan,&e)==LIE_OK&&!plan.active);
+    }
+    lie_sequence_frontier rows[]={row(0),row(1)};
+    uint32_t limits[]={1,4};lie_sequence_decode_plan p;
+    rows[1].position=UINT32_MAX-1;rows[1].context=UINT32_MAX;
+    assert(lie_sequence_plan_decode(rows,limits,2,2,4,&p,&e)==LIE_OK);
+    assert(p.maximum[1]==UINT32_MAX);
+    rows[1].forced_token=3;
+    assert(lie_sequence_plan_decode(rows,limits,2,2,4,&p,&e)==LIE_INVALID&&!p.active&&!p.count);
+    limits[1]=1;
+    assert(lie_sequence_plan_decode(rows,limits,2,2,4,&p,&e)==LIE_OK);
+    rows[1].model=&other_model;
+    assert(lie_sequence_plan_decode(rows,limits,2,2,4,&p,&e)==LIE_INVALID&&!p.active);
+    rows[1]=rows[0];rows[1].cancelled=1;
+    assert(lie_sequence_plan_decode(rows,limits,2,2,4,&p,&e)==LIE_INVALID&&!p.count);
+    rows[1]=row(1);rows[1].stopped=1;
+    assert(lie_sequence_plan_decode(rows,limits,2,2,4,&p,&e)==LIE_INVALID&&!p.count);
+    rows[1]=row(1);
+    assert(lie_sequence_plan_decode(rows,limits,2,1,4,&p,&e)==LIE_INVALID);
+    limits[1]=0;
+    assert(lie_sequence_plan_decode(rows,limits,2,2,4,&p,&e)==LIE_INVALID);
+}
+static void prefix_frontiers(void) {
+    lie_error e={0};lie_sequence_frontier s=row(0);s.position=0;
+    const int32_t ids[]={0,1,2,3,4,5}, changed[]={0,1,3,2,4,5};
+    assert(lie_sequence_check_prefill(&s,NULL,0,ids,4,4,&e)==LIE_OK);
+    s.position=4;
+    assert(lie_sequence_check_prefill(&s,ids,4,ids,6,2,&e)==LIE_OK);
+    assert(lie_sequence_check_prefill(&s,ids,4,ids,4,2,&e)==LIE_OK); /* Exact restored frontier. */
+    assert(lie_sequence_check_prefill(&s,ids,4,changed,6,2,&e)==LIE_INVALID);
+    assert(lie_sequence_check_prefill(&s,ids,4,ids,6,1,&e)==LIE_INVALID);
+    assert(lie_sequence_check_prefill(&s,ids,4,ids,3,2,&e)==LIE_INVALID);
+    assert(lie_sequence_check_prefill(&s,ids,3,ids,6,3,&e)==LIE_INVALID);
+    s.vocab=5;
+    assert(lie_sequence_check_prefill(&s,ids,4,ids,6,2,&e)==LIE_INVALID);
+    s.vocab=16;s.cancelled=1;
+    assert(lie_sequence_check_prefill(&s,ids,4,ids,6,2,&e)==LIE_CANCELLED);
+    s.cancelled=0;s.stopped=1;
+    assert(lie_sequence_check_prefill(&s,ids,4,ids,6,2,&e)==LIE_INVALID);
+}
+static void completed_frontiers(void) {
+    lie_error e={0};lie_sequence_frontier s=row(0);
+    const int32_t ids[]={3,4,5,6}, bad[]={3,-1};
+    assert(lie_sequence_check_decode(&s,4,ids,4,0,8,&e)==LIE_OK);
+    assert(lie_sequence_check_decode(&s,4,ids,2,1,6,&e)==LIE_OK);
+    assert(lie_sequence_check_decode(&s,1,NULL,0,1,4,&e)==LIE_OK); /* Natural EOS. */
+    assert(lie_sequence_check_decode(&s,1,NULL,0,0,4,&e)==LIE_BACKEND_FAILED);
+    assert(lie_sequence_check_decode(&s,1,ids,2,0,6,&e)==LIE_BACKEND_FAILED);
+    assert(lie_sequence_check_decode(&s,4,ids,4,0,9,&e)==LIE_BACKEND_FAILED);
+    assert(lie_sequence_check_decode(&s,4,bad,2,0,6,&e)==LIE_BACKEND_FAILED);
+    s.context=5;
+    assert(lie_sequence_check_decode(&s,4,ids,2,0,6,&e)==LIE_BACKEND_FAILED);
+    s.position=UINT32_MAX-1;s.context=UINT32_MAX;
+    assert(lie_sequence_check_decode(&s,4,ids,1,0,UINT32_MAX,&e)==LIE_OK);
+    assert(lie_sequence_check_decode(&s,4,ids,2,0,0,&e)==LIE_BACKEND_FAILED);
+}
+int main(void) {
+    batch_admission();prefix_frontiers();completed_frontiers();
+    puts("C17 sequence policy: CPU admission/frontier controls passed; no inference");
+    return 0;
+}

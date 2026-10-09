@@ -306,14 +306,18 @@ static void respond(connection *c, int code, const char *type,
   record_response(c, code);
   queue_write(c, response, (size_t)h + length, WRITE_FINAL);
 }
-static void error_detail(connection *c, int code, const char *key, const char *message) {
+static void error_parameter(connection *c, int code, const char *key,
+                            const char *message, const char *parameter) {
     json_object *j=json_object_new_object(), *e=json_object_new_object();
     json_object_object_add(e,"type",json_object_new_string(code>=500?"server_error":"invalid_request_error"));
-    json_object_object_add(e,"param",NULL);
+    json_object_object_add(e,"param",parameter?json_object_new_string(parameter):NULL);
     json_object_object_add(e,"code",json_object_new_string(key));
     json_object_object_add(e,"message",json_object_new_string(message));
     json_object_object_add(j,"error",e);
     char *body=json_text(j); respond(c,code,"application/json",body); free(body);
+}
+static void error_detail(connection *c, int code, const char *key, const char *message) {
+    error_parameter(c,code,key,message,NULL);
 }
 static void error_response(connection *c, int code, const char *key) { error_detail(c,code,key,reason(code)); }
 static json_object *record_calls(lie_record_view *v) {
@@ -1525,18 +1529,24 @@ static void submit_chat(connection *c) {
   }
   lie_chat_request request;
   char error[256];
+  char *parameter = NULL;
   bool parsed =
       c->responses
-          ? lie_responses_parse_history(c->body, c->body_size, s->model_id,
+          ? lie_responses_parse_history_detailed(c->body, c->body_size, s->model_id,
                                         history_storage ? &history : NULL,
-                                        &request, error)
-          : lie_chat_parse(c->body, c->body_size, s->model_id, &request, error);
+                                        &request, error, &parameter)
+          : lie_chat_parse_detailed(c->body, c->body_size, s->model_id,
+                                    &request, error, &parameter);
   free(history_storage);
   if (!parsed) {
     lie_counter_add(s->metrics, s->rejected_invalid, 1);
-    error_response(c, 400, error);
+    int code = !strcmp(error, "allocation_failed") ? 500 : 400;
+    error_parameter(c, code, error, parameter ?
+      "Unsupported request field; see error.param." : reason(code), parameter);
+    free(parameter);
     return;
   }
+  free(parameter);
   lie_steering_step steering_steps[LIE_STEERING_SCHEDULE_MAX]={0};
   lie_steering_schedule steering_plan={0};
   if(!steering_plan_parse(c,request.json_owner,steering_steps,&steering_plan)){

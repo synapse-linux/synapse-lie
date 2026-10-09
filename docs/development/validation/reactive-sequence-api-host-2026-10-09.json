@@ -1,0 +1,91 @@
+{
+  "schema": "synapse-lie.reactive-sequence-api-host.v1",
+  "at_utc": "2026-10-09T18:00:43.414106+00:00",
+  "scope": "CPU-only synthetic controls and adapter syntax; no GPU/model/remote build",
+  "base": "2028b76e1a06732dae147a2babcb95df6cd0e0af",
+  "normal_tests": 5,
+  "sanitized_tests": 5,
+  "sanitizers": "ASan/UBSan, detect_leaks=1, halt_on_error=1; no suppressions",
+  "checks": [
+    {
+      "log": "configure.log",
+      "actual_exit_code": 0,
+      "sha256": "01f7245b211bd06dacf2ec852af3b9cb2df9fd96125184b41e4ebf785d198c80"
+    },
+    {
+      "log": "build.log",
+      "actual_exit_code": 0,
+      "sha256": "a3c808093bb01fba2b8fd5b8da1d54c278ddde469936f9632eaa1798ec8569f8"
+    },
+    {
+      "log": "ctest.log",
+      "actual_exit_code": 0,
+      "sha256": "6c77b2f1da2b6928e8a1c374c916f062ff46a378d5a80308c257729ddf986c82"
+    },
+    {
+      "log": "configure-asan.log",
+      "actual_exit_code": null,
+      "sha256": "c64146ac7eac46a810a91975b73789ba6131d2082fe0275af62028a6846127ab",
+      "observation": "Configuration completed in log; compound shell command retained only subsequent build exit0."
+    },
+    {
+      "log": "build-asan.log",
+      "actual_exit_code": 0,
+      "sha256": "771b4dda4a2289313b0ef88c53bd666528cf6c134c8ac5143fec837e632d924c"
+    },
+    {
+      "log": "ctest-asan.log",
+      "actual_exit_code": 0,
+      "sha256": "95312871723d1f6540819c672f043361cbcb2249ec7eabc79380f19b3a699688"
+    },
+    {
+      "log": "header-state-access.log",
+      "actual_exit_code": 1,
+      "sha256": "d6f4e900b3417d0233125f5ac44934287023abb3c44bb23ac1eda8e1f5a191fe"
+    },
+    {
+      "log": "header-state-access-r2.log",
+      "actual_exit_code": 1,
+      "sha256": "faa183d822001ede0ec3d477ee1b940d15fb55b94deb9f6109f395efbaadb6e7"
+    },
+    {
+      "log": "header-state-access-r3.log",
+      "actual_exit_code": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "initial_header_failures": [
+    "Manual syntax command omitted HIP include path.",
+    "Retry omitted LIE_MTP and LIE_VISION configuration defines."
+  ],
+  "source_sha256": {
+    "CMakeLists.txt": "e7ffecc52785e876cb46f105dd9b9294693332d80fa2b0398d40d928c9da9c9b",
+    "include/lie/sequence_policy.h": "a9ecd86f5f833b596e13755093b95b8bc0b8a8733a081bcb6f80b17273617df3",
+    "src/sequence_policy.c": "a54628b0087d84a5af7b7624f389ffbfcfc1bc86174e09ba424a625f58673e6c",
+    "src/inference.c": "da9b2eb5b53161422e3ba122208f6a5d5be1bd4c3093120da0685b6e345ea62b",
+    "adapters/gufo.cpp": "48a072cd904d4a96d61c566a5da245bb457c11162fb5a53ce6e8f90530237d40",
+    "tests/test_sequence_policy.c": "8db5145df94e545f55a188cf2c4a5afb647089bf7b2b66c112835b09132511ca",
+    "include/lie/chat.h": "5cdce3cc4ff0e5bba5dc3a3fab7f7a0817780236146145c71b363f2777877a8c",
+    "include/lie/responses.h": "af913e6909daa3b46aea1ba56e6bb336688fa6162a85f42543544cd87c3d477f",
+    "src/chat.c": "1fc5c101d56dc10d7b5e2ae984c344d84d48c583c5620bb78a2cb869cee56aec",
+    "src/responses.c": "aa0cdaed0a3c490d7cd09947c1592c759b098863f67d996d1e66ea4bfcfb811e",
+    "src/server.c": "6867bdd30fffbc22bbe95ef0a6ed5d67d9dcf86c4ce35f556e4eec466898447f",
+    "tests/test_chat.c": "15dd30edb5bb7619f967f4bf50546d517d46d45e4ec8d431bcd6be37c8fc6320",
+    "tests/test_openai_http.c": "da41377ff83966ddd5b2b93525f76b884a64742523948d35023ac76a2df66a60"
+  },
+  "limits": [
+    "No numerical/performance or C2 parity acceptance.",
+    "Gufo owns sessions and synchronous forward.",
+    "No Terminal Bench task/client/runtime change."
+  ],
+  "commands": {
+    "normal_tests": "ctest --test-dir build/host --output-on-failure -R '^(sequence-policy-frontiers|inference-reactive-contract|chat-parser-wire|core-reasoning-channel-history|openai-generation-state-http)$'",
+    "sanitized_tests": "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/asan --output-on-failure -R '^(sequence-policy-frontiers|inference-reactive-contract|chat-parser-wire|core-reasoning-channel-history|openai-generation-state-http)$'",
+    "header_state_access": "c++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -fsyntax-only -D__HIP_PLATFORM_AMD__=1 -DLIE_MTP=1 -DLIE_VISION=1 -DLIE_GUFO_ADAPTER_OPT_IN=1 -DLIE_GUFO_STATE_ACCESS=1 -DLIE_DS4_RUNTIME_CACHE=1 -DLIE_DIRECTIONAL_STEERING=1 -DLIE_C17_SAMPLING=1 -DLIE_C17_CHAT_TEMPLATE=1 -DLIE_ATTENTION_DISPATCH_STATS=1 -isystem /opt/rocm/include -Iinclude -Iadapters -I../core-reasoning/.deps/gufo-state-access-q2-optimized-provider-r1 adapters/gufo.cpp"
+  },
+  "archive": {
+    "path": "reactive-sequence-api-host-2026-10-09.tar.gz",
+    "sha256": "680084984342e62b75b28ddfeb1cf48642205b20dbd759df6dac64549bf31a98",
+    "bytes": 7288
+  }
+}

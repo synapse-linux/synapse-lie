@@ -1,0 +1,65 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/sequence_policy.h"
+#include <stdio.h>
+#include <string.h>
+
+static lie_status refuse(lie_error *e, lie_status rc, const char *message) {
+    if(e)snprintf(e->message,sizeof(e->message),"%s",message);
+    return rc;
+}
+lie_status lie_sequence_plan_decode(const lie_sequence_frontier *rows,
+    const uint32_t *limits,size_t count,uint32_t capacity,uint32_t maximum_burst,
+    lie_sequence_decode_plan *out,lie_error *e) {
+    if(!out)return refuse(e,LIE_INVALID,"invalid decode plan destination");
+    *out=(lie_sequence_decode_plan){0};
+    if(!rows||!limits||!count||count>LIE_DECODE_MAX_ROWS||
+       !capacity||capacity>LIE_DECODE_MAX_ROWS||count>capacity||!maximum_burst)
+        return refuse(e,LIE_INVALID,"invalid batch capacity");
+    lie_sequence_decode_plan plan={.count=count};
+    for(size_t i=0;i<count;++i) {
+        const lie_sequence_frontier *s=&rows[i];
+        if(!s->sequence||!s->model||s->model!=rows[0].model)
+            return refuse(e,LIE_INVALID,"batch model mismatch");
+        for(size_t j=0;j<i;++j)if(s->sequence==rows[j].sequence)
+            return refuse(e,LIE_INVALID,"duplicate batch sequence");
+        if(!limits[i]||limits[i]>maximum_burst||
+           (s->forced_token>=0&&limits[i]!=1))
+            return refuse(e,LIE_INVALID,"invalid verified-output reservation");
+        plan.rows[i]=*s;plan.limits[i]=limits[i];
+        if(s->cancelled)continue;
+        if(!s->valid||s->stopped||!s->context||!s->vocab||
+           !s->position||s->position>=s->context)
+            return refuse(e,LIE_INVALID,"batch frontier unavailable/full/stopped");
+        uint32_t remaining=s->context-s->position;
+        plan.maximum[i]=s->position+(limits[i]<remaining?limits[i]:remaining);
+        plan.indices[plan.active++]=i;
+    }
+    *out=plan;
+    return LIE_OK;
+}
+lie_status lie_sequence_check_prefill(const lie_sequence_frontier *s,
+    const int32_t *prior,size_t prior_count,const int32_t *prefix,size_t count,
+    uint32_t chunk,lie_error *e) {
+    if(!s||!prefix||!count||(!prior&&prior_count)||!chunk||!s->vocab)
+        return refuse(e,LIE_INVALID,"empty/invalid prefill");
+    if(s->cancelled)return refuse(e,LIE_CANCELLED,"cancelled before submission");
+    if(s->stopped||!s->valid)return refuse(e,LIE_INVALID,"sequence cannot prefill");
+    if(s->position!=prior_count||count<prior_count||count>s->context||count-prior_count>chunk)
+        return refuse(e,LIE_INVALID,"prefix frontier/chunk mismatch");
+    for(size_t i=0;i<prior_count;++i)if(prior[i]!=prefix[i])
+        return refuse(e,LIE_INVALID,"prefix frontier/chunk mismatch");
+    for(size_t i=0;i<count;++i)if(prefix[i]<0||(uint32_t)prefix[i]>=s->vocab)
+        return refuse(e,LIE_INVALID,"prefill token outside vocabulary");
+    return LIE_OK;
+}
+lie_status lie_sequence_check_decode(const lie_sequence_frontier *s,
+    uint32_t limit,const int32_t *tokens,size_t emitted,uint32_t stopped,
+    uint32_t position,lie_error *e) {
+    if(!s||!limit||!s->vocab||!s->position||s->position>=s->context||
+       (!tokens&&emitted)||emitted>limit||emitted>s->context-s->position||
+       stopped>1||(!emitted&&!stopped)||position!=(uint64_t)s->position+emitted)
+        return refuse(e,LIE_BACKEND_FAILED,"invalid_decode_frontier");
+    for(size_t i=0;i<emitted;++i)if(tokens[i]<0||(uint32_t)tokens[i]>=s->vocab)
+        return refuse(e,LIE_BACKEND_FAILED,"invalid_decode_frontier");
+    return LIE_OK;
+}

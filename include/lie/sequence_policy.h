@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_SEQUENCE_POLICY_H
+#define LIE_SEQUENCE_POLICY_H
+#include "lie/executor.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* Model-neutral completed-frontier control. Identity pointers are compared,
+ * never dereferenced. The caller pins sequences/model on their device owner.
+ * This policy owns no GPU buffers, sampler state or numerical execution. */
+typedef struct {
+    const void *sequence, *model;
+    uint32_t position, context, vocab;
+    uint32_t valid, stopped, cancelled;
+    int32_t forced_token; /* -1 means no forced next token. */
+} lie_sequence_frontier;
+
+typedef struct {
+    size_t count, active;
+    size_t indices[LIE_DECODE_MAX_ROWS];
+    uint32_t limits[LIE_DECODE_MAX_ROWS], maximum[LIE_DECODE_MAX_ROWS];
+    lie_sequence_frontier rows[LIE_DECODE_MAX_ROWS];
+} lie_sequence_decode_plan;
+
+/* No allocation or mutation. Refusals precede sampler changes/GPU submission.
+ * A plan is published atomically only after every row passes; a refused plan
+ * is empty. Cancellation is a snapshot: recheck its latch before submission
+ * and after completed work. Do not repack/reschedule after a device failure. */
+lie_status lie_sequence_plan_decode(const lie_sequence_frontier *,
+    const uint32_t *limits, size_t count, uint32_t capacity,
+    uint32_t maximum_burst, lie_sequence_decode_plan *, lie_error *);
+lie_status lie_sequence_check_prefill(const lie_sequence_frontier *,
+    const int32_t *prior, size_t prior_count, const int32_t *prefix,
+    size_t count, uint32_t chunk, lie_error *);
+
+/* Validates completed numerical work before any output becomes publishable.
+ * This neither completes a device ticket nor proves asynchronous execution. */
+lie_status lie_sequence_check_decode(const lie_sequence_frontier *,
+    uint32_t limit, const int32_t *tokens, size_t emitted,
+    uint32_t stopped, uint32_t position, lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

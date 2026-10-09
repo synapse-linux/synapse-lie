@@ -7,6 +7,12 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Chat and Responses errors identify rejected top-level fields in `error.param`,
+  preserving full names and JSON escaping without disclosing request values.
+- Extract model-neutral prefill/decode admission and completed-frontier checks
+  into C17, shared by the inference dispatcher and transitional adapter. CPU
+  contracts pass; numerical/performance acceptance remains pending.
+
 - The optional Harbor launcher loads and verifies its private compatibility
   modules before Mini's Python startup hook imports them. Its trial reader
   accepts Mini's explicit task namespace while preserving stop-on-failure.

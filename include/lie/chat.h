@@ -37,5 +37,10 @@ typedef struct {
 } lie_chat_request;
 bool lie_chat_parse(const char *body, size_t bytes, const char *model_id,
                     lie_chat_request *, char error[256]);
+/* Optional diagnostic for a rejected top-level field. Initializes *parameter
+ * to NULL; on rejection returns a full owned name (no request values). Caller
+ * frees it even when parsing fails. Existing parse entry point is unchanged. */
+bool lie_chat_parse_detailed(const char *, size_t, const char *,
+                             lie_chat_request *, char error[256], char **parameter);
 void lie_chat_free(lie_chat_request *);
 #endif

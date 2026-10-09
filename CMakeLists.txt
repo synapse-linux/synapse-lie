@@ -85,8 +85,15 @@ target_include_directories(lie_dispatch PUBLIC include)
 target_include_directories(lie_flow PUBLIC include)
 target_link_libraries(lie_flow PUBLIC Threads::Threads)
 add_library(lie_inference STATIC src/inference.c)
+add_library(lie_sequence_policy STATIC src/sequence_policy.c)
+target_include_directories(lie_sequence_policy PUBLIC include)
 target_include_directories(lie_inference PUBLIC include)
-target_link_libraries(lie_inference PUBLIC lie_flow)
+target_link_libraries(lie_inference PUBLIC lie_flow lie_sequence_policy)
+if(BUILD_TESTING)
+  add_executable(test-sequence-policy tests/test_sequence_policy.c)
+  target_link_libraries(test-sequence-policy PRIVATE lie_sequence_policy)
+  add_test(NAME sequence-policy-frontiers COMMAND test-sequence-policy)
+endif()
 add_library(lie_scheduler STATIC src/scheduler.c)
 target_include_directories(lie_scheduler PUBLIC include PRIVATE src)
 add_library(lie_state STATIC src/state.c src/state_layout.c src/state_compression.c)
@@ -698,7 +705,7 @@ if(LIE_GUFO_RUNTIME)
   target_compile_features(lie_gufo PRIVATE cxx_std_20)
   # State-access headers also expose the private C17 sampling bridge headers.
   target_include_directories(lie_gufo PRIVATE include adapters "${GUFO_SOURCE}")
-  target_link_libraries(lie_gufo PUBLIC lie_chat_history lie_qwen_chat lie_rope lie_vision lie_steering_state lie_dispatch
+  target_link_libraries(lie_gufo PUBLIC lie_sequence_policy lie_chat_history lie_qwen_chat lie_rope lie_vision lie_steering_state lie_dispatch
     lie_qwen_state lie_store
     "-Wl,--start-group"
     "${GUFO_BUILD}/src/models/qwen38_flash_next/libgufo_qwen38_flash_next.a"

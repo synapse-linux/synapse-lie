@@ -8,6 +8,9 @@
 /* Normalize a stateless text/function Responses request into the owned chat contract. */
 bool lie_responses_parse(const char *,size_t,const char *,lie_chat_request *,char error[256]);
 bool lie_responses_parse_history(const char *,size_t,const char *,const lie_core_request *,lie_chat_request *,char error[256]);
+/* Same owned diagnostic contract as lie_chat_parse_detailed. */
+bool lie_responses_parse_history_detailed(const char *,size_t,const char *,
+  const lie_core_request *,lie_chat_request *,char error[256],char **parameter);
 json_object *lie_chat_history_json(const lie_core_request *);
 json_object *lie_response_input_items(const lie_core_request *,size_t skip);
 json_object *lie_wire_page(json_object *items,const char *query,bool completions,char error[256]);
