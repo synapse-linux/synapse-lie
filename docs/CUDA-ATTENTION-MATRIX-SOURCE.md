@@ -21,18 +21,23 @@ active scalar stores; four-byte-aligned public output loans retain scalar
 stores. An exhaustive HOST mapping check covers every shared and live output
 word, but generated-code, numerical and performance acceptance remain open.
 The original Python/TTGIR uses additive global head indexing; cached PTX
-uses `or.b32` for its first two global heads. Its runtime meaning requires
-separate validation, so LIE keeps the source-level additive indexing.
+uses `or.b32` for its first two global heads. The output head base is a sum
+of 24- and 12-head strides, hence divisible by four; the OR operands are
+0..3. OR and addition therefore produce exactly the same head addresses in
+the admitted geometry. LIE keeps the source-level additive indexing. This
+closes only that address question, not numerical or full generated-layout
+acceptance.
 [Latest source receipt](benchmarks/2026-10-09/kv8-partial-output-original-layout-source.json),
-[preceding layout receipt](benchmarks/2026-10-09/kv8-partial-output-layout-source.json).
+[preceding layout receipt](benchmarks/2026-10-09/kv8-partial-output-layout-source.json),
+[OR/add address proof](benchmarks/2026-10-09/attention-output-or-add-proof.json).
 
 The selected BF16 storage/multi chunk now selects that same shared output
 exchange. Its retained `_chunks_multi` PTX uses the same writer/reader
 formulas, vector load/store pattern and additive Python source indexing. This
 removes a source transport difference without changing BF16 arithmetic or
-the then-separate standalone dispatch. As with KV8, the cached PTX uses `or.b32` for its
-first two global head offsets; executed-code behavior is unverified. CUDA and
-model acceptance remain deferred.
+the then-separate standalone dispatch. The cached PTX's `or.b32` first-two-head
+offsets obey the same 24/12-stride proof above. CUDA values and model
+acceptance remain deferred.
 [BF16 source receipt](benchmarks/2026-10-09/bf16-partial-output-original-layout-source.json).
 
 The subsequent common-output source removes the remaining legacy standalone

@@ -19,6 +19,13 @@ instruction observations. Current-source GPU values, faults, long contexts and
 matched performance were not tested. The reused build tree keeps an older
 embedded build label. [Exact build/PTX/evidence receipt](benchmarks/2026-10-09/mlx-attention-build-4f63be95-r1.json).
 
+The retained original `_chunks` PTX's first two global head offsets use OR,
+while native source uses addition. Their common base is divisible by four and
+both operands occupy only its two low zero bits. Those addresses are therefore
+identical over the selected geometry; the remaining generated-layout and
+numerical gates are separate.
+[Source-bound address proof](benchmarks/2026-10-09/attention-output-or-add-proof.json).
+
 ## Selected SSD PLE next-piece source handoff — 2026-10-09
 
 The current one-PLE MLX serial source was compared again with pinned
@@ -92,10 +99,12 @@ the 12 live heads when the output loan is aligned. A HOST-only exhaustive
 mapping check found 4096 unique shared words in 16 KiB and 3072 unique,
 correctly mapped live output words for each tested chunk/KV-group pair.
 Global head indexing follows the original Python and TTGIR addition; the
-cached PTX's first two head addresses use `or.b32`, whose runtime effect
-requires separate generated-code validation. This source has no CUDA compile,
-GPU output, fault or throughput qualification.
-[Source receipt](benchmarks/2026-10-09/kv8-partial-output-original-layout-source.json).
+cached PTX's first two head addresses use `or.b32`. The later address proof
+shows that OR equals addition for every admitted selected head. At this source
+checkpoint the edit had no CUDA compilation; the later current build above
+closes compilation only. GPU output, fault and throughput remain unqualified.
+[Source receipt](benchmarks/2026-10-09/kv8-partial-output-original-layout-source.json),
+[address proof](benchmarks/2026-10-09/attention-output-or-add-proof.json).
 
 ## KV8 attention partial-output layout source — 2026-10-09
 

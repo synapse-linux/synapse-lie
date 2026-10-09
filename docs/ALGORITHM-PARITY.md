@@ -196,10 +196,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   cached original `_chunks` PTX's exact shared writer/reader layout. A HOST
   mapping check covers 4096 unique staged and 3072 unique live output words
   per tested chunk/KV-group pair. Native global head addresses retain the
-  additive original Python/TTGIR semantics; cached PTX uses `or.b32` on its
-  first two head addresses, so generated-code and numerical acceptance are
-  still open. This latest source is uncompiled and unrun.
-  [Source receipt](benchmarks/2026-10-09/kv8-partial-output-original-layout-source.json).
+  additive original Python/TTGIR semantics. Cached PTX uses `or.b32` on its
+  first two head addresses; the base is divisible by four and those offsets
+  occupy only its two low zero bits, so the OR is identical to addition for
+  every admitted selected row/chunk/head. Other generated-layout and numerical
+  acceptance remain open. The later `4f63be95` build below compiles this source.
+  [Source receipt](benchmarks/2026-10-09/kv8-partial-output-original-layout-source.json),
+  [address proof](benchmarks/2026-10-09/attention-output-or-add-proof.json).
 - [x] Selected BF16 storage/multi chunks now reuse the same original final
   shared output exchange; the retained BF16 `_chunks_multi` PTX has identical
   writer/reader formulas and six active four-FP32 global stores per lane.
