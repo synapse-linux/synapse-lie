@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM 16K performance attribution corrected — 2026-10-09 UTC
+
+The latest original-model result is still one ordered `.157` 16K/TG128
+sample: 284.971 PP / 11.889 TG, versus 269.832 / 11.896 for its saved
+control. The older `.155` 16K trace's 18.068 s routed-expert cost belongs
+to a pre-import executable, so it cannot be treated as a stage measurement
+of the latest binary. Frozen code objects confirm that the active paired
+IQ2 kernel changed from 102 to 96 VGPR; the combined imports save 0.505 s
+of complete prefill and head64 adds 2.720 s, without an IQ2-only stage trace.
+The next GPU diagnostic should profile the exact frozen head64 executable
+before attributing its remaining time to experts, PV or Q8. A read-only .155
+SSH retry again returned exit 255 with port 22 `Connection refused`; no GPU
+test ran. [Attribution](GLM53-LIE-KYOJIN-COMPARISON.md),
+[failed connectivity probe](../evidence/glm53-155-connectivity-20261010-r4.json).
+
 ## GLM exact 256K memory geometry checked against original catalog — 2026-10-10 UTC
 
 The original USB GGUF's metadata-only inspector now confirms 3,293,218,304

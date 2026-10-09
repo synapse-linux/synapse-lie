@@ -98,6 +98,22 @@ time. Even deleting the entire **experimental** index stage would leave over
 has no matched 16K point. The gap is an indicative scale, not a kernel
 attribution.
 
+The 18.068-second expert sum is **historical**, not a measurement of the
+current 284.971 tok/s binary. The `.155` trace used executable SHA256
+`c9a4b6d7…`, from before the compact IQ2 import. The frozen `.157` control
+then used 102 VGPR in its active paired BN64 kernel; the imports and head64
+arms use 96 VGPR and a different routed device bundle. For the identical
+16K physical IDs in one ordered `.157` window, control → imports saves
+0.505225 seconds of complete prefill, while imports → head64 saves another
+2.720440 seconds. The first change combines IQ2 and sparse-PV store edits;
+the second changes only the sparse-PV device bundle. Neither time difference
+is a measured IQ2-kernel saving, and the historical 10.525-second IQ2 cost
+cannot be subtracted from the current 57.493-second prefill. A new stage
+trace of the frozen head64 executable is needed before ranking its current
+expert, PV and dense-Q8 costs. [Frozen-binary resource comparison](../evidence/glm53-import-final-resource-screen-r1/receipt.json),
+[same-window times](../config/glm53-lossless-rate-157-r3-results.json),
+[device-bundle reconciliation](../evidence/glm53-lossless-import-outcome-reconciliation-r1.json).
+
 Within the routed path, the same 16K trace separates the two numerical
 bodies from four measured preparation kernels. Paired IQ2 and Q2 down total
 18.069 s; `PackQ2ScaledRowsKernel`, input narrowing and the two compact-map
