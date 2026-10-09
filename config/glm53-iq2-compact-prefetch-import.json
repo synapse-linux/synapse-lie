@@ -1,0 +1,110 @@
+{
+  "branch": "feature/glm53-flash-antirez",
+  "candidate_default": "OFF",
+  "candidate_option": "LIE_GLM53_IQ2_COMPACT_PREFETCH",
+  "changed_device_functions": [
+    {
+      "candidate_body_bytes": 6224,
+      "candidate_code_sha256": "f5f7d7bd7419a7b0cec30244281afe39fc4d165946184f49b67edbbe92632331",
+      "candidate_vgpr": 79,
+      "control_body_bytes": 6820,
+      "control_code_sha256": "fc13d8610b0acfa8719df38b09e40aaabb4e5a2df9c5240eecf25895f2a9c500",
+      "control_vgpr": 84,
+      "paired_gate_up": false,
+      "private_bytes": 0,
+      "tile_tokens": 16
+    },
+    {
+      "candidate_body_bytes": 4520,
+      "candidate_code_sha256": "8c680fe40b48544d28662c445028d0ccae721833cb20510e29836926dcccf69f",
+      "candidate_vgpr": 78,
+      "control_body_bytes": 5116,
+      "control_code_sha256": "693ca5409c9371d6a9f2f9fbe0ec97674e6b7c1866a102c883cec0bcfa4bde8c",
+      "control_vgpr": 82,
+      "paired_gate_up": true,
+      "private_bytes": 0,
+      "tile_tokens": 16
+    },
+    {
+      "candidate_body_bytes": 15540,
+      "candidate_code_sha256": "392e69d37ecc7fe90250a67f97cebe80c6bf3384a6c230426c21dbb7abb5a726",
+      "candidate_vgpr": 130,
+      "control_body_bytes": 16164,
+      "control_code_sha256": "4637bf45fa45c3cc30cca113c91b7c5bbf294fe4d72c4775b4658d5597dca993",
+      "control_vgpr": 138,
+      "paired_gate_up": false,
+      "private_bytes": 0,
+      "tile_tokens": 48
+    },
+    {
+      "candidate_body_bytes": 8728,
+      "candidate_code_sha256": "8cf501b555a3da16d0315fa44278bf6a9ad040cee5724fb8fbacb7b58296a86d",
+      "candidate_vgpr": 88,
+      "control_body_bytes": 9336,
+      "control_code_sha256": "e1c49a5a6a2078c4daf5d566b12373d8dc593daddd8b5ba7d52edc4353d6e391",
+      "control_vgpr": 94,
+      "paired_gate_up": true,
+      "private_bytes": 0,
+      "tile_tokens": 48
+    },
+    {
+      "candidate_body_bytes": 19728,
+      "candidate_code_sha256": "c70ee27e87bd82a0038acd462b28502ea37ae62fafeb4e833b0f0d5019121f48",
+      "candidate_vgpr": 146,
+      "control_body_bytes": 20332,
+      "control_code_sha256": "5b9f5542474ba3ad7ee8e94041628b42250647fbd6a85c352efa8292d231dc0d",
+      "control_vgpr": 154,
+      "paired_gate_up": false,
+      "private_bytes": 0,
+      "tile_tokens": 64
+    },
+    {
+      "candidate_body_bytes": 10692,
+      "candidate_code_sha256": "1b41ec7ecdf56f1145377cc9ae7009bcf2790e74273b16d5cee4439ca0baf444",
+      "candidate_vgpr": 96,
+      "control_body_bytes": 11292,
+      "control_code_sha256": "e0e82e75c9a6f4dc1202ee9475561caef085f9bfea1957b8dd365c4e6f0b6364",
+      "control_vgpr": 102,
+      "paired_gate_up": true,
+      "private_bytes": 0,
+      "tile_tokens": 64
+    }
+  ],
+  "command_exit_codes": {
+    "configure": 1,
+    "configure-r2": 0,
+    "generator-check": 0,
+    "routed-build": 0
+  },
+  "derived_table_bytes": 2048,
+  "derived_table_entries": 256,
+  "evidence_dir": "evidence/glm53-iq2-compact-prefetch-local-r1",
+  "gpu_run": false,
+  "initial_configure_exit_code": 1,
+  "initial_configure_failure": "LIE_GLM53_GPU_SCOPES=ON was missing from the local command; no code compiled",
+  "integration_tests_run": false,
+  "model_performance_claim": false,
+  "next_gate": "After source import is complete, one grouped integrated numerical + full-logit original-model + fixed-16K PP/TG window, then wider-context quality; no GPU grant is implied.",
+  "numerical_model_qualification": false,
+  "one_corrected_local_build_exit_code": 0,
+  "original_format": "antirez GLM5.3-Flash GGUF IQ2_XXS gate/up and Q2_K down",
+  "original_weight_inference": false,
+  "other_device_functions_byte_equal": 6,
+  "pinned_provider_grid_equal": true,
+  "pinned_provider_sign_masks_match_parity": true,
+  "schema": "synapse-lie.glm53-iq2-compact-prefetch-import.v1",
+  "signed_operand_bit_checks": 262144,
+  "source_and_evidence_sha256": {
+    "cmake/glm53/CMakeLists.txt": "ca93136425c3ff4961d6242cf7dd6b9a4f723fa7c4feba9468857dbc096a2251",
+    "evidence/glm53-iq2-compact-prefetch-local-r1/code-object-audit.json": "314da7509dbf5350a8a014754356b88aecdc6a244bf2bfd0dc3e4f459ede858a",
+    "evidence/glm53-iq2-compact-prefetch-local-r1/commands.json": "ebafe312d602883b21516e068007cadc095a12ba69f1a88232381f7555e1048f",
+    "src/models/glm53/iq2_grid.inc": "0088cbc603ab06b1537ad571317bb9425d03a0fc1b925ee587d824aa2397f75a",
+    "src/models/glm53/iq2_half_high.inc": "5501711b36619a39e93e02d3f6f4b961e9f827bef400c613ad78f21371ecd559",
+    "src/models/glm53/qwen_routed_body.hip.inc": "1e5439c1a4fcb054c43707c9c9ebc8386919797bfa4e7a7aa18195d8b166170c",
+    "tools/generate-glm53-iq2-half-grid.py": "43730edf56709ff071b1ae1baeb783443744c40327f16ea1e827b64ef150df33"
+  },
+  "source_inspiration": [
+    "docs/Q2-IQ2-HALFBYTE.md",
+    "docs/Q2-IQ2-RAW-PREFETCH.md"
+  ]
+}

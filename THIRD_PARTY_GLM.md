@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The default-OFF GLM IQ2 compact-prefetch import adapts the retained LIE/Qwen
+half-byte and raw-prefetch transformations to the original antirez GGUF
+decoder. Its derived table is generated from the existing attributed IQ2 grid;
+the original table and copyright notices remain. No Kyojin or sibling DS4
+code, external model artifact, runtime or new dependency is imported.
+[Source contract and static evidence](docs/GLM53-IQ2-COMPACT-PREFETCH.md).
+
 The default-OFF DSA WMMA scorer follows the matrix-tile design of pinned
 Kyojin `dsa_triton.py`, with first-party HIP arithmetic for original antirez
 F32 queries and weights. No Kyojin numerical source is copied.

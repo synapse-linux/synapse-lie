@@ -52,9 +52,10 @@ values are `d964bae7e999f774a8080ccf20efb3de79f872c7d1ccdbc107079770c603de15`
 and `974ae8360c8176c7e6be7fbea7047034b58566bf0ea821cf342353a97935b85a`,
 respectively. The saved default reference benchmark is
 `a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1`;
-no reference binary was rebuilt for this preparation. The first priority
-remains qualifying the [saved matrix index candidate](GLM53-INDEX-WMMA-BOUND.md),
-which has a larger measured component opportunity.
+no reference binary was rebuilt for this preparation. The
+[matrix index candidate](GLM53-INDEX-WMMA-BOUND.md) has since passed its
+first matched `.157` 16K quality/rate gate; repeatability and long-context
+quality remain open.
 
 The related Qwen scale-reuse GPU trial later improved its paired-expert
 component by 0.815–3.743% against a repeated control, yet its original-model
@@ -65,7 +66,8 @@ if this GLM candidate saved 1–3% of that kernel time, the complete-prefill
 effect would be about 0.17–0.50% before other overhead and measurement noise.
 Its actual BN64 body gains one VGPR and removes no static global-load
 instruction, since the header load remains in a less frequent branch.
-The candidate stays frozen and default OFF. It is deferred until the
-higher-impact matrix-index quality and complete PP/TG gate finishes; a later
-GLM component result could overturn this priority estimate.
+The candidate stays frozen and default OFF. A later GLM component result
+could overturn this priority estimate; the newer
+[compact raw-prefetch import](GLM53-IQ2-COMPACT-PREFETCH.md) has a larger
+static reduction in the active BN64 body, pending integrated tests.
 [Qwen component and original-model results](Q2-IQ2-PREFILL-REUSE.md).

@@ -17,6 +17,7 @@ option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefi
 option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock scale reuse" OFF)
+option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half bytes and raw prefetch" OFF)
 option(LIE_GLM53_ROUTED_SKIP_PADDED_ACT "Experimental omission of unused routed activation LDS stores" OFF)
 option(LIE_GLM53_ROUTED_FAST_SWIGLU "Experimental fast exponential in routed paired SwiGLU" OFF)
 option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
@@ -42,6 +43,12 @@ if(LIE_GLM53_Q8_WIDE_I8_BK4 AND LIE_GLM53_Q8_WIDE_F16)
 endif()
 if(LIE_GLM53_IQ2_SCALE_REUSE AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "IQ2 scale reuse requires explicit batched prefill")
+endif()
+if(LIE_GLM53_IQ2_COMPACT_PREFETCH AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "IQ2 compact prefetch requires explicit batched prefill")
+endif()
+if(LIE_GLM53_IQ2_COMPACT_PREFETCH AND LIE_GLM53_IQ2_SCALE_REUSE)
+  message(FATAL_ERROR "Choose one IQ2 superblock fetch experiment")
 endif()
 if(LIE_GLM53_ROUTED_SKIP_PADDED_ACT AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Routed activation-store candidate requires explicit batched prefill")
@@ -169,6 +176,7 @@ if(LIE_GLM53_HIP)
     target_compile_options(lie_glm53_qwen_routed PRIVATE -Wno-unused-function)
     target_compile_definitions(lie_glm53_qwen_routed PRIVATE
       LIE_GLM53_IQ2_SCALE_REUSE=$<BOOL:${LIE_GLM53_IQ2_SCALE_REUSE}>
+      LIE_GLM53_IQ2_COMPACT_PREFETCH=$<BOOL:${LIE_GLM53_IQ2_COMPACT_PREFETCH}>
       LIE_GLM53_ROUTED_SKIP_PADDED_ACT=$<BOOL:${LIE_GLM53_ROUTED_SKIP_PADDED_ACT}>
       LIE_GLM53_ROUTED_FAST_SWIGLU=$<BOOL:${LIE_GLM53_ROUTED_FAST_SWIGLU}>)
     target_link_libraries(lie_glm53_qwen_routed PRIVATE lie_glm53)

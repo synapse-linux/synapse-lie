@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The [GLM original-IQ2 compact-prefetch import](docs/GLM53-IQ2-COMPACT-PREFETCH.md)
+is default OFF. It ports two retained LIE/Qwen loader optimizations to the
+original antirez weights; offline gfx1151 compilation and resource inspection
+pass. Its model-quality and performance integration tests are deferred until
+the source import is complete.
+
 The [source-led GLM comparison](docs/GLM53-LIE-KYOJIN-COMPARISON.md)
 separates LIE's original-weight 16K trace from Kyojin's published steady-state
 EXL3 and speculative-decode figures. A follow-up checks that LIE's `.155` and

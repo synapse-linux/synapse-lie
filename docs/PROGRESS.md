@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM IQ2 compact-prefetch source import — 2026-10-09 UTC
+
+An opt-in original-GGUF paired-IQ2 path now combines the retained LIE/Qwen
+lossless F16 high-byte table and deferred raw-group expansion. The generated
+table validates 262,144 signed operand bits; one corrected masked-gfx1151
+build succeeds. The saved control and candidate code objects differ in six
+IQ2 functions only; the active paired BN64 body changes 102→96 VGPR with no
+private spill. No GPU, model or integration test has run for this import.
+It remains default OFF for one grouped integration gate after source work.
+[Implementation and precise limits](GLM53-IQ2-COMPACT-PREFETCH.md).
+
 ## GLM matrix-index original-weight quality and matched .157 rate — 2026-10-09 UTC
 
 The saved scalar and input-scaled index-WMMA binaries ran the same original

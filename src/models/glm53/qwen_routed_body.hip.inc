@@ -98,6 +98,27 @@ __device__ __forceinline__ void CodesToHalves(std::uint32_t codes,
   hi = __hfma2(__hadd2(__builtin_bit_cast(__half2, p1), magic), scale2, bias2);
 }
 
+#if LIE_GLM53_IQ2_COMPACT_PREFETCH
+#include "iq2_half_high.inc"
+
+// The original IQ2 decoder produces signed magnitudes 8, 25 and 43. Their
+// F16 bits are exact; reconstruct the low byte after compact LDS staging and
+// keep the original rounded scale, half FMA and ordered WMMA accumulation.
+__device__ __forceinline__ void Iq2HalfBytesToHalves(
+    std::uint32_t high, __half2 scale2, __half2 bias2, __half2& lo,
+    __half2& hi) {
+  const std::uint32_t selectors = high & 0x03030303U;
+  const std::uint32_t low =
+      __builtin_amdgcn_perm(0x00406000U, 0x00406000U, selectors);
+  const std::uint32_t p0 =
+      __builtin_amdgcn_perm(low, high, 0x01050004U);
+  const std::uint32_t p1 =
+      __builtin_amdgcn_perm(low, high, 0x03070206U);
+  lo = __hfma2(__builtin_bit_cast(__half2, p0), scale2, bias2);
+  hi = __hfma2(__builtin_bit_cast(__half2, p1), scale2, bias2);
+}
+#endif
+
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
          bool kPacked = false, bool kScaled = false>
 __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
@@ -204,6 +225,10 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   // (scale, bias) pair is derived from the raw header word only when the
   // stage is committed, so nothing waits on the loads before the compute.
   uint4 f_codes[kWaveRowTiles];
+#if LIE_GLM53_IQ2_COMPACT_PREFETCH
+  uint2 f_iq2_group[kWaveRowTiles];
+  __half f_iq2_d[kWaveRowTiles];
+#endif
 #if LIE_GLM53_IQ2_SCALE_REUSE
   // IQ2's F16 superblock scale is unchanged across four BK=2 stages.
   float iq2_block_scale[kWaveRowTiles] = {};
@@ -278,6 +303,12 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
       } else if constexpr (kIQ2) {
         const int sb32 = kb0 + f_c;
         const auto* block = f_ptr[u] + (sb32 / 8) * 66;
+#if LIE_GLM53_IQ2_COMPACT_PREFETCH
+        // Prefetch only the original ten encoded bytes. Expansion waits until
+        // LDS commit, after current-stage WMMA has consumed its operands.
+        __builtin_memcpy(&f_iq2_group[u], block + 2 + (sb32 % 8) * 8, 8);
+        __builtin_memcpy(&f_iq2_d[u], block, 2);
+#else
         uint2 group;
         __builtin_memcpy(&group, block + 2 + (sb32 % 8) * 8, 8);
 #if LIE_GLM53_IQ2_SCALE_REUSE
@@ -317,6 +348,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
 #endif
             * float(2 * (group.y >> 28) + 1) * 0.125F;
         f_dm[u] = __builtin_bit_cast(std::uint16_t, __float2half_rn(scale));
+#endif
       } else if constexpr (kQ2) {
         // Each Q2_K superblock stores 256 codes with independent affine
         // scales every 16 elements. The input's logical K may end halfway
@@ -433,6 +465,35 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
     for (int u = 0; u < kWaveRowTiles; ++u) {
       const int row = (tid >> 1) + (u * 128);
       std::uint32_t scale_bias = 0;
+#if LIE_GLM53_IQ2_COMPACT_PREFETCH
+      if constexpr (kIQ2) {
+        const uint2 group = f_iq2_group[u];
+        const __half d = f_iq2_d[u];
+        uint2 signed_codes[4];
+#pragma unroll
+        for (int part = 0; part < 4; ++part) {
+          const unsigned code = (group.x >> (8 * part)) & 255U;
+          const unsigned sign = (group.y >> (7 * part)) & 127U;
+          const uint2 magnitude =
+              reinterpret_cast<const uint2*>(glm_iq2_half_high_grid)[code];
+          const uint2 mask = reinterpret_cast<const uint2*>(ksigns64)[sign];
+          signed_codes[part] =
+              make_uint2(magnitude.x ^ (mask.x & 0x80808080U),
+                         magnitude.y ^ (mask.y & 0x80808080U));
+        }
+        f_codes[u] = make_uint4(signed_codes[0].x, signed_codes[0].y,
+                                signed_codes[1].x, signed_codes[1].y);
+        f_codes_hi[u] = make_uint4(signed_codes[2].x, signed_codes[2].y,
+                                   signed_codes[3].x, signed_codes[3].y);
+        const float scale =
+            __half2float(d) * float(2 * (group.y >> 28) + 1) * 0.125F;
+        const std::uint32_t dm =
+            __builtin_bit_cast(std::uint16_t, __float2half_rn(scale));
+        s_codes[swizzle(row, 2 * f_c)] = f_codes[u];
+        s_codes[swizzle(row, (2 * f_c) + 1)] = f_codes_hi[u];
+        scale_bias = f_live[u] ? dm : 0U;
+      } else
+#endif
       if constexpr (kSigned || kQ2) {
         s_codes[swizzle(row, 2 * f_c)] = f_codes[u];
         s_codes[swizzle(row, (2 * f_c) + 1)] = f_codes_hi[u];
@@ -549,7 +610,11 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
                                           c1.x, c1.y, c1.z, c1.w};
 #pragma unroll
           for (int i = 0; i < 8; ++i) {
+#if LIE_GLM53_IQ2_COMPACT_PREFETCH
+            nib[i] = (kSigned && !kIQ2) ? words[i] ^ 0x80808080U : words[i];
+#else
             nib[i] = kSigned ? words[i] ^ 0x80808080U : words[i];
+#endif
           }
         } else if constexpr (kQ5) {
           // Q5_1: K block kb's 16 bytes are chunk kb; elements 0-15 take
@@ -628,7 +693,14 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
             h[2 * i + 1] =
                 __floats2half2_rn(fmaf(float((nib[i] >> 16U) & 3U), d, bias),
                                   fmaf(float((nib[i] >> 24U) & 3U), d, bias));
-          } else {
+          }
+#if LIE_GLM53_IQ2_COMPACT_PREFETCH
+          else if constexpr (kIQ2) {
+            Iq2HalfBytesToHalves(nib[i], scale2, bias2,
+                                 h[2 * i], h[2 * i + 1]);
+          }
+#endif
+          else {
             CodesToHalves(nib[i], magic, scale2, bias2, h[2 * i], h[2 * i + 1]);
           }
         }
