@@ -1,0 +1,79 @@
+{
+  "schema": "synapse-lie.glm53-pv-lds-double-local.v1",
+  "scope": "Local masked-gfx1151 source and ISA screen for head64 plus packed-probability sparse PV",
+  "sources_sha256": {
+    "src/models/glm53/qwen_latent_prefill.hip.cpp": "dc3faa640086100e1df0a608eb2ddba3e1f1c2d618077706e2b0c438cf4774a2",
+    "cmake/glm53/CMakeLists.txt": "dca02c0768f9c3014a3d672cbc98b9bb100a8f1b7344d55ab97ab9428b7b896f"
+  },
+  "historical_head64_control_pv_sha256": "ce2466ad27a52780e99b419828f95db6e43fd0fcaf1e5c389b80cbcb6b26d319",
+  "code_audit_sha256": "a646b266df4a2bc3462112e2dfc396bf17d9bd109c70fe1a4fb3fddb469319a0",
+  "arms": {
+    "control": {
+      "object_sha256": "a8eff778e0551a292bb2b0a38c32060917c638fa502a9b67aa6671af59d7ed9d",
+      "device_bundle_sha256": "228630d507dd8a6d8af2eb8d8520f1e84db3353bcd8f08ae259685b061d9f2b5",
+      "pv_function_sha256": "ce2466ad27a52780e99b419828f95db6e43fd0fcaf1e5c389b80cbcb6b26d319",
+      "pv_function_bytes": 14712,
+      "resources": {
+        "group_segment_fixed_size": 27648,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 23,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 136,
+        "vgpr_spill_count": 0
+      },
+      "static_isa": {
+        "barriers": 2,
+        "wmma_f16": 8,
+        "global_load_b128": 1
+      },
+      "offload_extraction_exit_code": 0,
+      "readelf_exit_code": 0,
+      "disassembly_exit_code": 0
+    },
+    "candidate": {
+      "object_sha256": "a648ad01581052c96cf1b856b7853ec7d969bff4b2b819acb90ea894726fcd05",
+      "device_bundle_sha256": "3b8a9afba6a771bc25d1acc2791765e4ef9a2834a6bd4b6a2fc4eae6c5f7a4ca",
+      "pv_function_sha256": "9aab60328a7b08ea8a9ff202cbc3093f67a779651de59b02947b868022828351",
+      "pv_function_bytes": 14772,
+      "resources": {
+        "group_segment_fixed_size": 55296,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 23,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 137,
+        "vgpr_spill_count": 0
+      },
+      "static_isa": {
+        "barriers": 1,
+        "wmma_f16": 8,
+        "global_load_b128": 1
+      },
+      "offload_extraction_exit_code": 0,
+      "readelf_exit_code": 0,
+      "disassembly_exit_code": 0
+    }
+  },
+  "sparse_row_2051_keys": {
+    "value_tiles": 129,
+    "source_barriers_per_cta_control": 258,
+    "source_barriers_per_cta_candidate": 129
+  },
+  "validation": {
+    "control_configure_exit_code": 0,
+    "control_masked_build_exit_code": 0,
+    "candidate_reconfigure_exit_code": 0,
+    "candidate_masked_build_exit_code": 0,
+    "candidate_rebuild_after_comment_exit_code": 0,
+    "batch_layout_ctest_exit_code": 0,
+    "batch_layout_ctest_passed": 1,
+    "native_code_audit_exit_code": 0,
+    "gpu_run": false,
+    "original_model_read": false,
+    "performance_measured": false
+  },
+  "limits": [
+    "Static ISA and source synchronization argument do not establish GPU numerical equivalence.",
+    "The doubled LDS footprint and small instruction-count change require direct component timing before full-model promotion.",
+    "No original-model PP/TG or long-context claim follows from this screen."
+  ]
+}

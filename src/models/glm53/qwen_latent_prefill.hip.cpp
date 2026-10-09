@@ -19,6 +19,7 @@ static constexpr unsigned kPvHeads=32,kPvThreads=256;
 static constexpr unsigned kPvWaves=kPvThreads/32;
 static constexpr unsigned kPvHeadBlocks=kPvHeads/16;
 static constexpr unsigned kPvDimTiles=32/kPvWaves;
+static constexpr unsigned kPvLdsBanks=LIE_GLM53_PV_LDS_DOUBLE?2:1;
 static_assert(kPvHeadBlocks*kPvDimTiles==8);
 
 /* QK reuses each query across all 64-key blocks. Match the original scaled
@@ -143,7 +144,10 @@ __global__ void latent_pv(
     const unsigned row=blockIdx.x,h0=blockIdx.y*kPvHeads,visible=position+row+1;
     const unsigned count=visible<=2048?visible:2051;
     selected+=(size_t)row*2051;
-    __shared__ __half probabilities[kPvHeads][24],values[512][24];
+    /* Bank i is not reused until i+2. The barrier before each WMMA also
+     * retires every thread's reads of i-1 before i-1 can be written again. */
+    __shared__ __half probabilities[kPvLdsBanks][kPvHeads][24];
+    __shared__ __half values[kPvLdsBanks][512][24];
 #if LIE_GLM53_PV_SUM_IN_PV
     __shared__ float denominators[kPvHeads];
     if(tid<kPvHeads)denominators[tid]=0;
@@ -154,6 +158,7 @@ __global__ void latent_pv(
      * remain eight in either launch geometry. */
     v8f acc[kPvHeadBlocks][kPvDimTiles]={};
     for(unsigned start=0;start<count;start+=16) {
+        const unsigned bank=(start/16)&(kPvLdsBanks-1);
 #if LIE_GLM53_PV_PACKED_PROBS
         /* Two adjacent keys share a head and one aligned 32-bit LDS store.
          * The QK pass has already filled invalid score slots with -inf. */
@@ -167,7 +172,7 @@ __global__ void latent_pv(
                 __expf(score0-maximum):0;
             float probability1=isfinite(maximum) && sum>0 && isfinite(score1)?
                 __expf(score1-maximum):0;
-            *reinterpret_cast<__half2 *>(&probabilities[head][key])=
+            *reinterpret_cast<__half2 *>(&probabilities[bank][head][key])=
                 __floats2half2_rn(probability0,probability1);
         }
 #else
@@ -188,7 +193,7 @@ __global__ void latent_pv(
             float probability=isfinite(maximum) && sum>0 && isfinite(score)?
                 __expf(score-maximum):0;
 #endif
-            probabilities[head][key]=__float2half_rn(probability);
+            probabilities[bank][head][key]=__float2half_rn(probability);
         }
 #endif
         /* 16-byte global loads are contiguous within each latent row;
@@ -201,17 +206,19 @@ __global__ void latent_pv(
                 packed=*reinterpret_cast<const uint4 *>(latent+(size_t)id*512+d);
             const __half *v=reinterpret_cast<const __half *>(&packed);
 #pragma unroll
-            for(unsigned j=0;j<8;++j)values[d+j][key]=v[j];
+            for(unsigned j=0;j<8;++j)values[bank][d+j][key]=v[j];
         }
         __syncthreads();
 #pragma unroll
         for(unsigned t=0;t<kPvDimTiles;++t) {
-            v16h v=LoadFrag(&values[(wave+t*kPvWaves)*16+sub][0]);
+            v16h v=LoadFrag(&values[bank][(wave+t*kPvWaves)*16+sub][0]);
 #pragma unroll
             for(unsigned rb=0;rb<kPvHeadBlocks;++rb)
-                acc[rb][t]=Wmma(LoadFrag(&probabilities[rb*16+sub][0]),v,acc[rb][t]);
+                acc[rb][t]=Wmma(LoadFrag(&probabilities[bank][rb*16+sub][0]),v,acc[rb][t]);
         }
+#if !LIE_GLM53_PV_LDS_DOUBLE
         __syncthreads();
+#endif
     }
 #pragma unroll
     for(unsigned rb=0;rb<kPvHeadBlocks;++rb) {

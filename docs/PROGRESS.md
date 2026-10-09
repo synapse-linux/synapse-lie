@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM PV double-LDS barrier candidate — 2026-10-09 UTC
+
+An opt-in sparse-PV source candidate alternates two LDS planes in the
+retained 64-head path. The source loop's 129 sparse-query tiles use one
+workgroup barrier each instead of two; F16 WMMA count and accumulation
+order stay unchanged. Masked gfx1151 compilation shows PV 136→137 VGPR,
+27,648→55,296 LDS bytes, zero spills and 14,712→14,772 code bytes. The
+unchanged control PV body matches the retained head64 function byte for
+byte; narrowing and QK bodies match between new arms. Focused host CTest
+passes 1/1. No GPU numerical, component-time or original-model run exists,
+so this is not a measured gain. [Source and gate](GLM53-PV-LDS-DOUBLE.md),
+[local receipt](../evidence/glm53-pv-lds-double-local-r1/receipt.json).
+
 ## GLM index-selector resident/streaming ISA screen — 2026-10-09 UTC
 
 The frozen `.157` control contains both preview and final top-512 selector

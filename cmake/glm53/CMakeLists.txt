@@ -29,6 +29,7 @@ option(LIE_GLM53_DECODE_INDEX_WAVE "Experimental exact-order wave index scorer f
 option(LIE_GLM53_PV_SUM_IN_PV "Experimental sparse attention PV normalization reuse" OFF)
 option(LIE_GLM53_PV_PACKED_PROBS "Experimental paired F16 sparse PV probability stores" OFF)
 option(LIE_GLM53_PV_HEAD64 "Experimental shared-value sparse PV for all 64 heads" OFF)
+option(LIE_GLM53_PV_LDS_DOUBLE "Experimental double-buffered sparse PV LDS staging" OFF)
 if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
   message(FATAL_ERROR "Input-scaled index refinement requires matrix scorer")
 endif()
@@ -88,6 +89,10 @@ if(LIE_GLM53_PV_PACKED_PROBS AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_PV_HEAD64 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Sparse PV 64-head candidate requires explicit batched prefill")
+endif()
+if(LIE_GLM53_PV_LDS_DOUBLE AND
+   (NOT LIE_GLM53_PV_HEAD64 OR NOT LIE_GLM53_PV_PACKED_PROBS))
+  message(FATAL_ERROR "Sparse PV double LDS buffering requires head64 and packed probabilities")
 endif()
 if(LIE_GLM53_PV_PACKED_PROBS AND LIE_GLM53_PV_SUM_IN_PV)
   message(FATAL_ERROR "Choose one sparse PV probability experiment")
@@ -279,7 +284,8 @@ if(LIE_GLM53_HIP)
     target_compile_definitions(lie_glm53_qwen_latent PRIVATE
       LIE_GLM53_PV_SUM_IN_PV=$<BOOL:${LIE_GLM53_PV_SUM_IN_PV}>
       LIE_GLM53_PV_PACKED_PROBS=$<BOOL:${LIE_GLM53_PV_PACKED_PROBS}>
-      LIE_GLM53_PV_HEAD64=$<BOOL:${LIE_GLM53_PV_HEAD64}>)
+      LIE_GLM53_PV_HEAD64=$<BOOL:${LIE_GLM53_PV_HEAD64}>
+      LIE_GLM53_PV_LDS_DOUBLE=$<BOOL:${LIE_GLM53_PV_LDS_DOUBLE}>)
     target_link_libraries(lie_glm53_qwen_latent PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_latent)
     set(glm_kda_chunk_port "${LIE_ROOT}/.deps/glm53-kda-chunk-kernels-v1")
