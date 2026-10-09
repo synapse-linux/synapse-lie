@@ -55,10 +55,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   HC, attention, PLE, rotary and controller sections have source reviews below,
   but the remaining HC register/asynchronous layout, attention matrix/layout,
   rotary generated math and whole-engine handoffs are not signed off.
-- [ ] Build the current source coherently and run focused CTest plus
-  ASan/UBSan for changed lifetime, parser and metrics boundaries. This grouped
-  validation remains postponed until functional source closure by owner request;
-  old binaries and individual kernel results cannot qualify current source.
+- [x] The complete current source links `synapse-lie-bench` on `.158` after all
+  4,607 tracked file hashes are verified. This is build integration only; the
+  reused tree retains an older configured build label.
+  [Exact receipt](benchmarks/2026-10-09/mlx-current-source-build.json).
+- [ ] Run focused CTest plus ASan/UBSan for changed lifetime, parser and metrics
+  boundaries after functional source closure. Old binaries and individual
+  kernel results cannot qualify current source.
 - [ ] Under a fresh `.158` lease, compare identical original/native prepared
   IDs, options, intermediate State/logits, full output IDs and GPU faults. Prior
   matched 8192/65536-input, 2048-output AR sequences and the scoped 131072
@@ -1898,16 +1901,16 @@ and dispatch are completed before the postponed test campaign and frontend work.
 The owner identified excessive delay in the Python-to-C inference conversion.
 Recent source-only audit checkpoints are not newly converted code blocks.
 The implementation bodies and actual engine/benchmark source bindings listed
-below are present; current compilation and execution are still unproven.
+below are present. The current benchmark links, while execution is unproven.
 
 1. Freeze the original TensorFold/recipe baseline and implemented numerical
    bodies. Preserve operation order, precision, layouts, dispatch and the
    existing shared C17 reactive core. Correct only concrete missing operations
    or integration defects; defer additional refactoring and optimization.
-2. The next actionable integration check is one coherent engine/benchmark
-   build/link, resolving concrete errors through completion. Do not substitute
-   repeated open-ended source audits for this integration closure. Frontend,
-   Jinja and separately owned MTP/vision work do not block prepared-ID inference.
+2. One coherent engine/benchmark build/link now passed for checkpoint
+   `1d890e6a`. Do not substitute repeated open-ended source audits for the
+   remaining functional closure. Frontend, Jinja and separately owned
+   MTP/vision work do not block prepared-ID inference.
 3. Keep tests postponed until functional integration is complete, then perform
    one grouped original/native correctness and matched PP/TG campaign under
    the existing ownership protocol. Do not resume per-block microbenchmarks
@@ -1926,9 +1929,9 @@ focused HOST controls at the recorded checkpoints. The new native cold-loader
 selection below is source-only and does not inherit those test results.
 Open qualification entries in that first list can have completed source bodies;
 use the source conversion list below for the implementation status. The source
-checkpoints remain uncompiled/unrun. Tests are postponed until functional
-integration is complete; the next coherent integration build follows the
-closure order above.
+checkpoints did not establish a current build. Checkpoint `1d890e6a` now
+links the benchmark; tests and model execution remain postponed until
+functional integration is complete.
 These records do not establish current installed
 CUDA SDK, original-weight numerical identity or matched performance. Numerical
 CUDA/C++ ports remain isolated from C17 control; full CUDA removal is not claimed.
@@ -1985,7 +1988,8 @@ table mapping and forward lock rollback are connected in source, unqualified.
 Original GDN channel intermediates, GPU norm calibration,
 global RoPE preparation and the shared two-event owner now have implementation
 bodies; numerical, resource and launch equivalence is not established.
-It is uncompiled and untested; qualification entries above remain unchecked.
+These bodies are compiled into the current benchmark, but untested;
+qualification entries above remain unchecked.
 The owner requested postponing tests until the remaining
 functional blocks are integrated. [Exact scope](CUDA-WEIGHT-READ-AHEAD.md).
 
@@ -1994,6 +1998,9 @@ functional blocks are integrated. [Exact scope](CUDA-WEIGHT-READ-AHEAD.md).
 The following checks mean implementation bodies and source wiring are present
 in this worktree. They are not build/test or original-model qualification. They complement
 the actual-client checklist above; they do not replace its acceptance gates.
+The historical entries below retain their status when written; references to
+"uncompiled" predate the coherent `1d890e6a` benchmark link above. That link
+does not qualify generated CUDA, numerical behavior or model execution.
 
 - [x] Original read-run grouping, eight independent worker futures, named
   take/drop and side-stream upload/cut implementation.

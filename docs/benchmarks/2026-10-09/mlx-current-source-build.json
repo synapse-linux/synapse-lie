@@ -1,0 +1,44 @@
+{
+  "schema": "synapse-lie.mlx-current-source-build.v1",
+  "date": "2026-10-09",
+  "scope": "One complete C17/CUDA synapse-lie-bench incremental build and link on dedicated .158; no tests, GPU execution, model payload or benchmark",
+  "source_commit": "1d890e6af935f3a60de975e5f1c6049a0034ec2b",
+  "remote_source_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark",
+  "remote_build_tree": "build/modelopt-source-c5a0f0dd",
+  "source_sync": {
+    "prior_remote_checkpoint": "0d506d2e",
+    "preliminary_remote_git_status_exit_code": 128,
+    "preliminary_remote_git_status_reason": "The remote source root is a plain directory without .git; source identity was established through file hashes instead",
+    "prior_remote_qsa_graph_helper_hashes_matched_checkpoint": true,
+    "changed_tracked_files": 41,
+    "delta_tar_gzip_sha256": "846e218a548e815ea55c8a2398d5143b71ec4396f2fef2b2c3b758a22473b99b",
+    "full_tracked_file_manifest_sha256": "795ed22baf3d2954aa77458c88a925e189f2722d0f2ba1d9b4a4d28d6d9fa130",
+    "tracked_files_verified_before_build": 4607,
+    "build_script_sha256": "d4cdbc335da9e6bc316f88886517b75b31d2d2f0df40b3f9e5e94a51b4de1d7a"
+  },
+  "supervised_build": {
+    "command": "CUDA_VISIBLE_DEVICES=-1 cmake --build build/modelopt-source-c5a0f0dd --target synapse-lie-bench --parallel 2",
+    "memory_admission_estimate_mib": 4096,
+    "timeout_seconds": 3600,
+    "supervisor_exit_code": 0,
+    "child_exit_code": 0,
+    "elapsed_seconds": 885.878438713,
+    "samples": 838,
+    "samples_with_violations": 0,
+    "maximum_observed_gpu_c": 43.0,
+    "minimum_observed_available_bytes": 120929271808,
+    "child_absent": true,
+    "remaining_owned_identities": 0,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "executable_sha256": "055e16555cca3dc1ee03fef524e4f4cac26e6c20367c58522845d9220436b9dd"
+  },
+  "independent_postflight": "Read-only SSH stat returned lease device/inode 66306/35395086; nonblocking flock of that same path succeeded and independently hashed the same executable; command exit 0",
+  "local_evidence_sha256": {
+    "evidence/native-current-build-1d890e6a/result.json": "315a01e039ab2cb1f253ac4b7d5124a6afdbfd07437529c49e44170555d70c08",
+    "evidence/native-current-build-1d890e6a/command.log": "20856a4779d2b6dff51bfbef40e7052cb63b66548478356ad603815ea30bbc25",
+    "evidence/native-current-build-1d890e6a/observations.jsonl": "b8df5e30129ec5f736f546c45cccc01d04ae998ca5ae79b1e643ca776f2ac1b8"
+  },
+  "limitation": "The reused Release build tree was originally configured with an older embedded LIE_BUILD_ID label. The source manifest and executable hash bind this build, but the next grouped model campaign needs an exact current-checkpoint build identifier. A successful link does not establish numerical or performance parity.",
+  "acceptance": "Current tracked source compiles and links one complete native benchmark executable; current numerical, lifecycle sanitizer, model and PP/TG gates remain open"
+}

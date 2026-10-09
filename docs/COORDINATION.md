@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` current-source build closed — 2026-10-09
+
+The single device-hidden native build at checkpoint `1d890e6a` acquired the
+existing dedicated `.158` lease `66306/35395086` under fresh Spark preflight.
+It verified all tracked source hashes, linked `synapse-lie-bench` with exit 0,
+and retired its child and owned descendants. All 838 monitor samples have zero
+violations. An independent nonblocking postflight found the same lease path
+free and confirmed the executable hash. No GPU/model/test/benchmark run or
+`.157` action occurred; no standing admission follows.
+[Exact build and evidence hashes](benchmarks/2026-10-09/mlx-current-source-build.json).
+
 ## Peer-reported `.157` Q2 diagnosis closure — 2026-10-09
 
 The operator reports `halo-q2-reasoning-diagnosis-20261009-r1` collected with

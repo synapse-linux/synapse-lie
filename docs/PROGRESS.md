@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current MLX source benchmark build linked — 2026-10-09
+
+On dedicated `.158`, the incremental Release build linked the complete
+`synapse-lie-bench` from checkpoint `1d890e6a` with exit 0. Before compiling,
+the supervised job verified SHA-256 for all 4,607 tracked files after applying
+the 41-file source delta. It ran with `CUDA_VISIBLE_DEVICES=-1`, a 4 GiB
+admission estimate and a nonblocking lease. All 838 observations have zero
+violations; observed GPU temperature peaked at 43 °C. The child and owned
+descendants retired, and a separate nonblocking postflight reacquired the same
+lease and confirmed the executable hash.
+
+The reused build tree still has its older configured `LIE_BUILD_ID`; the source
+manifest and binary hash identify this build, while the grouped numerical
+campaign needs an exact current-checkpoint build label. No CTest, sanitizer,
+model or performance run occurred.
+[Build receipt](benchmarks/2026-10-09/mlx-current-source-build.json).
+
 ## Patched MLX QSA pooling cubin correction — 2026-10-09
 
 Read-only disassembly of the already cached original SM121 `_pool` cubin shows
