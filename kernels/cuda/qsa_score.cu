@@ -83,11 +83,8 @@ __device__ __forceinline__ void pool_norm(float (&n)[4],float (&x)[4],
         bad|=!isfinite(n[i]) || !isfinite(n[i+1]);
     }
 }
-__device__ __forceinline__ void store4(bf16 *p,float (&v)[4]) {
-    unsigned bits[4];
-#pragma unroll
-    for(unsigned i=0;i<4;++i)bits[i]=__bfloat16_as_ushort(__float2bfloat16_rn(v[i]));
-    uint2 packed=make_uint2(bits[0]|(bits[1]<<16),bits[2]|(bits[3]<<16));
+__device__ __forceinline__ void store4(bf16 *p,unsigned first,unsigned second) {
+    const uint2 packed=make_uint2(first,second);
     if(!((uintptr_t)p&7u))*(uint2*)p=packed;
     else {unsigned *words=(unsigned*)p;words[0]=packed.x;words[1]=packed.y;}
 }
@@ -139,17 +136,18 @@ __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0
             out[2*pair]=n[2*pair];out[2*pair+1]=n[2*pair+1];
         }
     }
+    unsigned rounded[2];
 #pragma unroll
     for (unsigned pair=0;pair<2;++pair) {
-        unsigned bits=lie_bf16_vector::pack_pair(out[2*pair],out[2*pair+1]);
-        out[2*pair]=__bfloat162float(lie_bf16_vector::element(bits,0));
-        out[2*pair+1]=__bfloat162float(lie_bf16_vector::element(bits,1));
+        rounded[pair]=lie_bf16_vector::pack_pair(out[2*pair],out[2*pair+1]);
+        out[2*pair]=__bfloat162float(lie_bf16_vector::element(rounded[pair],0));
+        out[2*pair+1]=__bfloat162float(lie_bf16_vector::element(rounded[pair],1));
         bad|=!isfinite(out[2*pair]) || !isfinite(out[2*pair+1]);
     }
     unsigned fault=__any_sync(0xffffffffu,bad)?LIE_QSA_POOL_NUMERIC:0;
     if (rotary_bad) fault|=LIE_QSA_POOL_ROTARY;
     if (fault) { if (!lane) atomicOr(status,fault);return; }
-    store4((bf16*)a.pooled.data+(size_t)b*128+column,out);
+    store4((bf16*)a.pooled.data+(size_t)b*128+column,rounded[0],rounded[1]);
 }
 template<unsigned MODE> __global__ void pool(lie_cuda_qsa_score_args a,const unsigned *upstream) {
     pool_block<MODE>(a,*(const unsigned*)a.position.data,blockIdx.x,upstream);

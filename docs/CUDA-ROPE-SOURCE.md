@@ -103,6 +103,20 @@ This verifies the packed instruction family for this preparation
 specialization. [Read-only generated receipt](benchmarks/2026-10-09/mlx-generated-hc-rope-a7a3a844-r1.json).
 SASS dataflow, values and performance are not yet qualified.
 
+## Selected QSA pooling PTX and final BF16 store — 2026-10-09
+
+The later [MODE0 source/PTX receipt](benchmarks/2026-10-09/qsa-pool-final-bf16-source-r1.json)
+compares the hash-verified cached original `_pool` PTX with the current-source
+native QSA object built before the terminal-store correction. Both have
+`mul.f32x2`, `fma.rn.f32x2`, a packed final BF16 conversion, libdevice
+sine/cosine and no direct approximate sine/cosine instruction. The original
+computes both RoPE half expressions and selects the live one; native computes
+only the selected expression. The original's final two packed BF16 words are
+stored directly. Native previously converted those words back to FP32 for its
+fault check, then rounded the same four values again before storing. Current
+source keeps the packed words for the store, preserving one terminal BF16
+rounding. Its post-edit PTX, SASS, values, faults and throughput are unverified.
+
 ## Deferred acceptance
 
 The selected helper has compiled in the dedicated `.158` build above; no GPU

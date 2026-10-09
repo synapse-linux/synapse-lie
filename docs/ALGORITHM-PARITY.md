@@ -57,8 +57,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
 - [x] Selected attention preparation now carries adjacent RoPE channels through
   the observed original SM121 `mul.f32x2`, `fma.rn.f32x2` and
   `cvt.rn.bf16x2.f32` sequence, after separate channel angles and libdevice
-  sine/cosine. QSA pooling uses the same paired source path because its original
-  RoPE expression is the same; its generated-code correspondence remains open.
+  sine/cosine. QSA pooling uses the same paired source path; the later
+  read-only MODE0 PTX comparison below confirms its packed rotary instruction
+  family, while exact SASS dataflow remains open.
   Older CUDA targets retain scalar FP32 arithmetic. The later `f61688ac` build
   compiles and links this source; actual PTX, outputs and performance remain
   unverified.
@@ -74,6 +75,16 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   for one original specialization. The hash-matched original PTX confirms
   FP32-result mean additions with BF16 inputs, agreeing with pinned Python;
   native machine code and values remain open.
+- [x] The selected MODE0 QSA pool now retains its final two packed BF16 words
+  through the nonfinite check and stores those exact words. Read-only PTX of
+  the preceding native object exposed four extra scalar BF16 conversions
+  after its packed final conversion; the original stores the packed results
+  directly. The original and native both use FP32x2 RoPE math and libdevice
+  sine/cosine. The original computes both rotary half expressions before
+  selecting one, while native computes the selected expression. This closes
+  the redundant final rounding in source; the corrected CUDA object, outputs,
+  faults and speed remain unverified.
+  [PTX and source receipt](benchmarks/2026-10-09/qsa-pool-final-bf16-source-r1.json).
 - [x] The selected QSA block-score local dot now starts with an FP32 multiply
   and accumulates the other seven BF16 products with FMA, matching the
   instruction shape of retained historical TensorFold PTX for the same source

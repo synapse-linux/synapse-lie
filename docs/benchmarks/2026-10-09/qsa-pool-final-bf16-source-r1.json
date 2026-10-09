@@ -1,0 +1,42 @@
+{
+  "schema": "synapse-lie.qsa-pool-final-bf16-source.v1",
+  "date": "2026-10-09",
+  "scope": "Selected affine4/group32 text QSA pooling, MODE0, source correction after read-only original/native PTX comparison; no GPU kernel, model or benchmark run",
+  "reference": {
+    "tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "cached_ptx_sha256": "681dd818c817e33c2867a3d77ea31b8d96c1444f4de4a0a47391dc2c3faa6173",
+    "cached_ptx_path": "evidence/qsa-pool-ptx-current-r1/original-pool.ptx"
+  },
+  "native_before": {
+    "source_sha256": "7f4d8eae528efcdcd677bde53b192cbdc0d828babc245b7b27f1a7080bf8deb1",
+    "remote_source_sha256_matches_local": true,
+    "cuda_object_sha256": "9c3b3d847e70480be8c72ed0c94cc2ea93f132b5ad8a4e6112e3dd56103f39ec",
+    "whole_object_ptx_sha256": "0f0ff702d9e7b4a518887583ba2b7efe397919a9bc91e582c609bf225ebff299",
+    "whole_object_ptx_path": "evidence/qsa-pool-ptx-current-r1/native-qsa-score.ptx"
+  },
+  "selected_mode0_static_ptx": {
+    "original": {
+      "mul_f32x2": 12,
+      "fma_rn_f32x2": 6,
+      "cvt_rn_bf16_f32": 16,
+      "cvt_rn_bf16x2_f32": 2,
+      "direct_sin_cos_approx": 0
+    },
+    "native_before": {
+      "mul_f32x2": 10,
+      "fma_rn_f32x2": 2,
+      "cvt_rn_bf16_f32": 12,
+      "cvt_rn_bf16x2_f32": 6,
+      "direct_sin_cos_approx": 0
+    }
+  },
+  "finding": "The original computes both RoPE half expressions before selecting the live half; native computes the selected half. Both retain packed FP32 multiply/FMA and libdevice sine/cosine. In the native terminal path, two cvt.rn.bf16x2.f32 results were converted back to FP32 for the fault check, then four additional cvt.rn.bf16.f32 instructions re-rounded them for the store. The original stores its two final packed BF16 results directly.",
+  "correction": {
+    "source": "kernels/cuda/qsa_score.cu",
+    "source_sha256_after": "e29830b16fd1b35d98391faf60eb8eaa5617555e81735dc62a8f0f96662b2c2c",
+    "change": "Retain the two final packed BF16 words through the nonfinite check and pass them unchanged to the aligned/fallback global store; remove the second FP32-to-BF16 conversion.",
+    "git_diff_check_exit_code": 0,
+    "cuda_build_or_execution": false
+  },
+  "limitations": "The static PTX is from the preceding object. The corrected source has not been compiled, so its generated instructions, GPU values, faults, State/logits and throughput remain unverified. Instruction counts alone do not establish full numerical or performance parity."
+}

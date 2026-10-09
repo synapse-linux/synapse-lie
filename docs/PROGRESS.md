@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected QSA pool final BF16 store — 2026-10-09
+
+Read-only, hash-verified original and native MODE0 PTX identified a redundant
+native terminal conversion: after `cvt.rn.bf16x2.f32`, LIE converted the four
+rounded values back to FP32 for its fault check, then rounded them to BF16 a
+second time for the store. The original stores its packed final result once.
+The selected CUDA source now passes the already-rounded two packed words to
+the aligned/fallback store. Both compiled predecessors use packed FP32x2
+rotary math and libdevice sine/cosine; the original evaluates both rotary
+half expressions before selecting the live half, while native evaluates the
+selected half. The source diff passes `git diff --check`. The corrected source
+has not been compiled or run; intermediate values, faults and performance
+remain open. [PTX/source receipt](benchmarks/2026-10-09/qsa-pool-final-bf16-source-r1.json).
+
 ## Selected HC masked up/mix word zero-fill — 2026-10-09
 
 The original selected HC up/mix SASS includes 16 masked four-byte async
