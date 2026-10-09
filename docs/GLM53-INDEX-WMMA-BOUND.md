@@ -295,7 +295,9 @@ reconcile exactly with seven sparse 2K chunks times 11 DSA layers:
 
 The last 2K chunk reaches 0.073 s of WMMA scoring and 0.373 s of exact
 refinement, compared with 0.020 s and 0.208 s in the first sparse chunk.
-Sparse PV remains near 1.15 s per chunk in this one trace. The refinement
+Sparse PV remains near 1.15 s per chunk in this one trace. Refinement sums
+over the request range from 188.1 to 207.1 ms across the 11 ordered DSA
+layers, only 1.10x from the lowest to highest. The refinement
 kernel reads every approximate score and performs the exact F32 dot only for
 scores above its bound. Its preview's top-512 winners alone imply at least
 `11 * 512 * (P - 2048)` exact scores in a prompt of `P` tokens: 80,740,352

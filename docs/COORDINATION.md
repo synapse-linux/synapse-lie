@@ -6,7 +6,11 @@ GLM declared exact NON USE of `.157` from stage and original-container setup
 through run, collection/hash, independent review, owned process/group/container
 strong closure, release of the five original FDs and all three final notices.
 The Codex MCP transport failed; two `codex queue` attempts exited 0 and returned
-message IDs, but the target owner's receipt has not yet been observed. GLM has
+message IDs. The Q2 owner subsequently ACKed reading and retaining the exact
+declaration file, SHA256
+`f60089109ab0ada3d855ca91c4f4536156867e4fd0dc1e0b94e4528e64f8899a`,
+and reported three of three peer declarations before staging. Read-only local
+hash checks confirm both this file and the r5 manifest SHA. GLM has
 no `.157` job, FD, lease, waiter, reservation or future grant and continues
 offline source/trace analysis. [Exact declaration and delivery status](../config/glm53-non-use-157-halo-original-core19-r5.json).
 

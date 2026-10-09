@@ -12,7 +12,10 @@ The exact-refinement kernel scans every visible pool score but recomputes only
 entries passing its bound. Its selected top-512 alone implies at least
 80.74 million rescored cells over the 16K request and 726.66 million at
 128K, while its scan follows the 65x score-cell growth. The actual candidate
-count is absent from this trace. A long-context profile and candidate counter
+count is absent from this trace. Across the 11 DSA layers, accumulated
+refinement time ranges only from 188.1 to 207.1 ms (1.10x), so the measured
+16K cost is distributed rather than confined to one exceptional layer.
+A long-context profile and candidate counter
 are needed before choosing a scorer tile or refinement rewrite. This `.155`
 trace is diagnostic, not `.157` performance qualification.
 [Depth trace](../evidence/glm53-index-depth-trace-16k-r1.json),

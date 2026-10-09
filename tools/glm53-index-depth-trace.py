@@ -87,6 +87,20 @@ def analyze(path, prompt_tokens, chunk, layers):
         by_phase["index_total"] = sum(by_phase[phase] for phase in INDEX_PHASES)
         table.append({"prompt_depth_tokens": (i + 2) * chunk,
                       "duration_ns": by_phase})
+    by_layer = []
+    for slot in range(layers):
+        by_phase = {}
+        for phase in ("wmma_score", "exact_refine", "sparse_pv"):
+            calls_per_layer = chunk // 64 if phase == "sparse_pv" else 1
+            by_phase[phase] = sum(
+                duration
+                for i in range(chunks)
+                for _, duration in grouped[phase][
+                    (i * layers + slot) * calls_per_layer:
+                    (i * layers + slot + 1) * calls_per_layer
+                ]
+            )
+        by_layer.append({"model_layer": 4 * slot + 3, "duration_ns": by_phase})
     totals = {phase: sum(duration for _, duration in grouped[phase]) for phase in PHASES}
     totals["index_total"] = sum(totals[phase] for phase in INDEX_PHASES)
     if not totals["index_total"]:
@@ -107,6 +121,7 @@ def analyze(path, prompt_tokens, chunk, layers):
         "wmma_score_share_of_index_percent": round(
             100 * totals["wmma_score"] / totals["index_total"], 6),
         "by_prompt_depth": table,
+        "by_dsa_layer": by_layer,
     }
 
 

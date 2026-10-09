@@ -138,5 +138,95 @@
         "index_total": 482175518
       }
     }
+  ],
+  "by_dsa_layer": [
+    {
+      "model_layer": 3,
+      "duration_ns": {
+        "wmma_score": 28681391,
+        "exact_refine": 188144811,
+        "sparse_pv": 738143930
+      }
+    },
+    {
+      "model_layer": 7,
+      "duration_ns": {
+        "wmma_score": 28966087,
+        "exact_refine": 196883917,
+        "sparse_pv": 729386189
+      }
+    },
+    {
+      "model_layer": 11,
+      "duration_ns": {
+        "wmma_score": 29127069,
+        "exact_refine": 207103445,
+        "sparse_pv": 734192240
+      }
+    },
+    {
+      "model_layer": 15,
+      "duration_ns": {
+        "wmma_score": 29637426,
+        "exact_refine": 195402133,
+        "sparse_pv": 734485622
+      }
+    },
+    {
+      "model_layer": 19,
+      "duration_ns": {
+        "wmma_score": 29053491,
+        "exact_refine": 192524602,
+        "sparse_pv": 731713502
+      }
+    },
+    {
+      "model_layer": 23,
+      "duration_ns": {
+        "wmma_score": 29817770,
+        "exact_refine": 201434110,
+        "sparse_pv": 732796299
+      }
+    },
+    {
+      "model_layer": 27,
+      "duration_ns": {
+        "wmma_score": 29105108,
+        "exact_refine": 195791386,
+        "sparse_pv": 729630946
+      }
+    },
+    {
+      "model_layer": 31,
+      "duration_ns": {
+        "wmma_score": 29716579,
+        "exact_refine": 191674247,
+        "sparse_pv": 733617267
+      }
+    },
+    {
+      "model_layer": 35,
+      "duration_ns": {
+        "wmma_score": 29080782,
+        "exact_refine": 200498351,
+        "sparse_pv": 733654950
+      }
+    },
+    {
+      "model_layer": 39,
+      "duration_ns": {
+        "wmma_score": 29338188,
+        "exact_refine": 189789382,
+        "sparse_pv": 728525421
+      }
+    },
+    {
+      "model_layer": 43,
+      "duration_ns": {
+        "wmma_score": 29579841,
+        "exact_refine": 197354481,
+        "sparse_pv": 729951820
+      }
+    }
   ]
 }
