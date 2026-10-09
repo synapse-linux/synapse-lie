@@ -37,5 +37,16 @@
     "recipient_thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
     "delivered": false,
     "error": "Transport send error to http://127.0.0.1:35765/mcp"
+  },
+  "codex_cli_handover_queue": {
+    "at_utc": "2026-10-09 14:00 UTC",
+    "recipient_thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "message_id": "01a120f7-0c95-7c33-9ad3-13b4902b54e2",
+    "first_sandbox_attempt_exit_code": 1,
+    "first_sandbox_error": "attempt to write a readonly database at /home/paperboy/.codex/state_5.sqlite",
+    "escalated_attempt_exit_code": 0,
+    "queued": true,
+    "peer_reply_received": false,
+    "gpu_admission_granted": false
   }
 }

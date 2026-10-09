@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM exact NON USE for proposed Q2 diagnostic — 2026-10-09 UTC
+
+Root proposed a bounded Q2 diagnostic on `.157`, manifest
+`8f7a1e6c11d99880c7706948b1a7e5402b77932b7b73007658229fb33e58250f`.
+GLM's exact NON USE through stage, review, closure, five-FD release and four
+final notices was accepted by `codex queue` as message
+`01a120f7-c173-7432-a893-cfbc0b060623` (exit0). The earlier GLM handover
+request was withdrawn for this window. Queue acceptance is not an ACK or
+admission; no Q2 admission has been observed here. GLM has no `.157` job,
+FD, lease, waiter, reservation or future grant and continues source analysis.
+[Exact declaration](../config/glm53-non-use-157-halo-recovery-q2-diagnostic-20261009-r1.json).
+
 ## GLM final-gate coordination update — 2026-10-09 13:55 UTC
 
 The Q2 remaining window independently closed at13:46:18 UTC. Read-only
@@ -14,6 +26,9 @@ check verifies all five executable hashes, the runner, physical IDs and
 saved full-logit identity; its seven model commands retain the same 16K IDs,
 32K capacity, 2048 chunk and TG128. The sparse-PV numerical fixture has its
 own input. No GLM GPU, model or remote stage action occurred.
+At14:00 UTC, `codex queue` accepted a fresh handover request for the root
+thread after a sandbox-only state-DB write failure. This is a queued message,
+not an ACK or admission; the r3 gate remains unstaged.
 [Closure observation with source SHA](../evidence/glm53-q2-remaining-closure-observed-20261009-r1/receipt.json).
 [Static gate contract](../evidence/glm53-final-gate-static-contract-20261009-r1/receipt.json).
 

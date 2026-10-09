@@ -1,0 +1,26 @@
+{
+  "schema": "synapse-lie.glm53-q2-exact-non-use.v1",
+  "host": "192.168.5.157",
+  "q2_window": "halo-recovery-q2-diagnostic-20261009-r1",
+  "q2_manifest_sha256": "8f7a1e6c11d99880c7706948b1a7e5402b77932b7b73007658229fb33e58250f",
+  "scope": [
+    "stage",
+    "run",
+    "collection-and-hash",
+    "independent-review",
+    "owned-process-group-and-container-closure",
+    "custody-and-release-of-original-five-FDs",
+    "four-final-notices"
+  ],
+  "glm_exact_non_use": true,
+  "glm_own_gpu_job": false,
+  "glm_own_fd_or_lease": false,
+  "glm_waiter_or_reservation": false,
+  "glm_future_grant": false,
+  "withdrawn_prior_glm_handover_queue_id": "01a120f7-0c95-7c33-9ad3-13b4902b54e2",
+  "codex_cli_non_use_queue_id": "01a120f7-c173-7432-a893-cfbc0b060623",
+  "codex_cli_exit_code": 0,
+  "queue_acceptance_is_peer_ack": false,
+  "q2_admission_observed": false,
+  "glm_remote_stage_or_gpu_run": false
+}

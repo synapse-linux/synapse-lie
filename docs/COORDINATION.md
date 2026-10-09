@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Root proposed the new Q2 diagnostic window
+`halo-recovery-q2-diagnostic-20261009-r1`, manifest SHA256
+`8f7a1e6c11d99880c7706948b1a7e5402b77932b7b73007658229fb33e58250f`,
+after the prior strong closure. GLM sent exact NON USE through stage, run,
+collection/hash, independent review, owned group/container closure, custody
+and release of the five original FDs, and four final notices. The local
+`codex queue` CLI accepted message
+`01a120f7-c173-7432-a893-cfbc0b060623` (exit0); it also withdrew the earlier
+GLM handover request for this Q2 window. Queue acceptance is not a peer ACK;
+no Q2 admission was observed by GLM. GLM has no `.157` job, FD, lease,
+waiter, reservation or future grant, and continues local source work.
+[Exact declaration](../config/glm53-non-use-157-halo-recovery-q2-diagnostic-20261009-r1.json).
+
 At13:55 UTC, read-only SSH observes the Q2 remaining window's independent
 strong closure at13:46:18 UTC. The closure receipt records the release and
 collection hashes; its two process scans find owned identities/groups absent, KFD
@@ -11,6 +24,13 @@ both fail at the transport, without delivery. GLM
 has no fresh peer NON USE or five-lease admission, job, FD, waiter,
 reservation or future grant on `.157`; the r3 final gate is still unstaged.
 [Read-only source SHA and actual exits](../evidence/glm53-q2-remaining-closure-observed-20261009-r1/receipt.json).
+At14:00 UTC, the local `codex queue` CLI accepted the exact fresh GLM
+handover request for root thread `01a0f71e-b42a-7f80-b04b-780e3c4bd45c`
+as message `01a120f7-0c95-7c33-9ad3-13b4902b54e2`. Its first sandboxed
+attempt exited1 on the read-only Codex state DB; the escalated attempt exited0.
+That earlier request was then withdrawn for the newly proposed Q2 diagnostic
+window. Queue acceptance did not grant GLM admission; GLM continues without
+a job, lease, waiter, reservation or future grant.
 The frozen r3 plan independently verifies all five local executable hashes,
 the runner, input file and saved 129-frontier/128-ID quality identity. All
 seven original-model commands use the same physical16K IDs, context32K,
