@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM Q8 placement r1 component has a frozen local plan SHA256
+`15898cec4c01c46a42f103ad6d577d9b870f44726c2a6c49551dba4463430f2b`.
+Three plan-specific NON USE requests were queued successfully to Q2/main,
+Qwen3.6 and Strix Point; the queue IDs and exit codes are retained in the
+[coordination record](../config/glm53-q8-placement-157-r1-coordination.json).
+The read-thread MCP transport failed, so no peer reply is claimed yet. No
+remote stage, GPU job, FD, lease, waiter or reservation exists for GLM. Fresh
+peer declarations and same-boot five-FD admission remain necessary.
+[Frozen scope and artifacts](../config/glm53-q8-placement-157-r1-plan.json).
+
 For Q2/main's `halo-q2-prefill-recheck-20261009-r1` plan SHA256
 `7f159a80cba369bdfa6ec50a17b5f6fafc3d48beb40ff2c484c1e8201a175147`,
 GLM declared exact NON USE of `.157` from stage through collection/hash,
@@ -10,8 +20,18 @@ The first MCP transport and sandboxed queue attempts failed; the escalated
 queue attempt exited 0 with message
 `01a1223d-894d-77c0-afa9-0e176a346353`. The Q2 owner acknowledged reading
 and retaining the exact file and all three peer declarations. This is an
-acknowledged NON USE, not a GPU grant or final result. GLM has no `.157` job,
-FD, lease, waiter or reservation. [Exact declaration](../config/glm53-non-use-157-halo-q2-prefill-recheck-20261009-r1.json).
+acknowledged NON USE, not a GPU grant. The owner subsequently reported run
+exit 0, four direct benchmark requests, canonical PP/TG timestamps verified,
+independent review exit 0, strong closure SHA256
+`378aecfd508aeed24a1c5c1b71f8f61c0fab5f696c4c5dc727af29d70fd32a08`
+and five-FD release SHA256
+`34538bf74e11cc9390e14bc7ab45c46e17c1a1689c914584ccb6bdafec62ca25`.
+Its retained receipt is not present in this worktree, so these are owner
+reports rather than independently checked local hashes. The owner reports
+KFD empty, ports 8000/19880 free, unchanged model stats and all five original
+leases released. GLM has no `.157` job, FD, lease, waiter or reservation;
+another GPU run requires fresh coordination and admission.
+[Exact declaration](../config/glm53-non-use-157-halo-q2-prefill-recheck-20261009-r1.json).
 
 For Q2/main's `halo-original-core19-q2-full-20261009-r6` plan SHA256
 `832d3e32b2ffb85de23a75b232cf53bd6f1c29b5e7282f8a59dac7ded1695548`,

@@ -1,0 +1,70 @@
+{
+  "command": {
+    "argv": [
+      "./test_glm53_q8_placement_gpu",
+      "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf"
+    ],
+    "stderr": "run.stderr",
+    "stdout": "raw.jsonl",
+    "timeout_seconds": 3600
+  },
+  "coordination": {
+    "fresh_exact_nonuse_required_from": [
+      "Qwen3.8 Q2/main owner",
+      "isolated Qwen3.6 quantization owner",
+      "Strix Point shared-host owner"
+    ],
+    "global_kfd_empty_required": true,
+    "independent_review_required": true,
+    "no_future_grant": true,
+    "no_remote_stage_until_admission": true,
+    "owned_pid_group_retirement_two_scans": true,
+    "same_boot_current_registry_and_original_five_leases_required": true,
+    "strong_closure_and_three_final_notices_required": true
+  },
+  "frozen_local_files_sha256": {
+    ".deps/glm53-q8-placement-local/test_glm53_q8_placement_gpu": "2d57da0cd16925964f7143631a661530042d2e6e930e3fc87baaf2e39b364935",
+    "evidence/glm53-q8-placement-local-r2/receipt.json": "d15259e92448b772da4e058e861edd5922480d6d479aebdc2e98b11ba82cc008",
+    "tests/glm53_q8_placement_gpu.hip.cpp": "720ceb7d024fc44816e1af2721097d71ad2259388d8ea5bc6f90a323c00a8d1b",
+    "tools/glm53-q8-placement-report.py": "b936e3cc0945f993fb7a08dde87d2bd307fdda7824cbef74f3d905d4b26c95eb"
+  },
+  "host": "192.168.5.157",
+  "interpretation": "A copied/mapped ratio below one means only the copied component was faster. Allocation/copy/setup cost is reported separately. Any model-level Q8 placement policy requires separate admission, full-model quality and canonical PP/TG.",
+  "local_executable": ".deps/glm53-q8-placement-local/test_glm53_q8_placement_gpu",
+  "model_identity_reference": {
+    "no_heavy_hash": true,
+    "recheck_before_and_after": true,
+    "st_ctime_ns": 1787989421761133727,
+    "st_dev": 53,
+    "st_ino": 786094,
+    "st_mtime_ns": 1787989371366313995,
+    "st_size": 96505816384
+  },
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "predecessor_owner_report": {
+    "five_fd_release_sha256": "34538bf74e11cc9390e14bc7ab45c46e17c1a1689c914584ccb6bdafec62ca25",
+    "local_receipt_visible": false,
+    "manifest_sha256": "7f159a80cba369bdfa6ec50a17b5f6fafc3d48beb40ff2c484c1e8201a175147",
+    "requests": 4,
+    "run_exit_code": 0,
+    "strong_closure_sha256": "378aecfd508aeed24a1c5c1b71f8f61c0fab5f696c4c5dc727af29d70fd32a08",
+    "window": "halo-q2-prefill-recheck-20261009-r1"
+  },
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-placement-20261009-r1",
+  "report": {
+    "exact_output_pairs": 28,
+    "keep_outliers": true,
+    "kernel_identity_sha256": "9dd89c905119532181c5524003088bcebfa7687881c96abc8960448ae9989896",
+    "no_speedup_claim_before_full_collection": true,
+    "raw_timing_samples": 126,
+    "report_exit_code_must_be_zero": true,
+    "retained_samples": 98,
+    "tool": "tools/glm53-q8-placement-report.py",
+    "warmup_samples": 28
+  },
+  "run_id": "glm53-q8-placement-20261009-r1",
+  "schema": "synapse-lie.glm53-q8-placement-157-plan.v1",
+  "scope": "One original-model Q8_0 mapped-versus-hipMalloc-copy component comparison with the identical native ROCm Q8 kernel; seven decode roles, 28 original tensors, 28 exact F32 output pairs, 126 raw timing samples. No model PP/TG, conversion, hash, system tuning, dependency installation, service change or foreign cleanup.",
+  "source_worktree": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez",
+  "status": "prepared_local_only_not_staged_not_admitted"
+}

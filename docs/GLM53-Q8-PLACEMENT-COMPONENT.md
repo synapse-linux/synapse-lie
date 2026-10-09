@@ -53,7 +53,11 @@ report tool pass with GPU visibility masked. A catalog-only check confirms
 all 28 selected tensor names, types and dimensions. **No GPU or model
 payload was accessed**
 for this preparation, so there is no placement result yet. Running it on
-`.157` requires a new coordinated lease and a frozen original-model plan.
+`.157` requires a new coordinated lease. The
+[original-model r1 plan](../config/glm53-q8-placement-157-r1-plan.json) now
+pins the existing fixture binary and one component command. Plan-specific
+NON USE requests were queued to the three peer owners; their replies and a
+fresh five-FD admission remain pending. Queue acceptance is not a GPU grant.
 
 The [offline priority join](../config/glm53-q8-placement-priority.json)
 cross-checks all 19 roles in the saved original-model 16K/TG128 decode trace
