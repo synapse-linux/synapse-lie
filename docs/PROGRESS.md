@@ -7780,3 +7780,16 @@ Follow-up `7262b380` also removes the reference v1 runtime warning that suggeste
 the unimplemented v2 default. Its corpus contract passes both host and strict
 ASan/UBSan/LeakSanitizer runs. The receipt appends the follow-up's source hashes,
 commands and exits while retaining the original source/archive bindings.
+
+## 2026-10-09: corpus benchmark combined with the reactive feature
+
+Local `develop` integrates the reviewed corpus feature through `ee11c97c`.
+`feature/reactive-core-inference` incorporates that base through `0bd90586`;
+its engine changes remain separate from `develop`. Eight combined contracts
+pass in both Debug and unsuppressed ASan/UBSan/LeakSanitizer builds. After the
+final reference-warning correction, the corpus contract passes again in both.
+The [integration receipt](development/validation/corpus-reactive-host-2026-10-09.json)
+records the exact revisions, source hashes, commands and exits. Core/adapter
+sources are unchanged from `d22265e9`; CPU peak is 71.875 C with no guard trip.
+These checks use synthetic fixtures and private loopback children only. No
+GPU window, runtime replacement, push or gh-pages publication is performed.
