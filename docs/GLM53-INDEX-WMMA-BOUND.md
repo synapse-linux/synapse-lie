@@ -57,6 +57,14 @@ recomputed. The one instrumented run establishes **no complete-prefill or
 decode speedup**. It cannot assign the isolated stalls to this edit, and is
 not canonical .157 performance evidence. The feature remains default OFF.
 
+Subsequent alignment of the saved HIP API and memory-copy traces locates
+14.912 s of that interval inside the first chunk's logits `hipMemcpyAsync`;
+the device transfer itself lasts 0.053 ms. The scalar control's aligned API
+call takes 5.057 ms. A later pinned-host trial still has a 668.926 ms API
+call on the unchanged scalar numerical path and worsens whole prefill, so
+pinning is rejected. Neither observation proves the cause of the runtime
+stall. [Transfer trial and exact comparison](GLM53-PINNED-LOGITS.md).
+
 Two production build attempts failed before GPU admission because unused
 symbols were rejected by `-Werror`; a later CMake-wired fixture build exposed
 one more unused variable. All three exit-code-2 records are retained. The

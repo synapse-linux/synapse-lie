@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM 16K trace places a 14.912-second interval inside a first-chunk logits
+HIP transfer call, while its device copy takes only 0.053 ms. A pinned-host
+staging trial does not resolve the issue: 234.538 versus 242.789 prefill
+tokens/s on the unchanged scalar path, with all 128 generated IDs matching.
+The variant was rejected and active source restored.
+[Trace and full comparison](docs/GLM53-PINNED-LOGITS.md).
+
 An exact eight-wave GLM index-refinement candidate was tested against the
 retained one-wave kernel on the same WMMA scores and threshold. It is 25.89%
 slower at the 16K-shaped point and was rejected before a model run.

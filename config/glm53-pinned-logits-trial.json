@@ -1,0 +1,71 @@
+{
+  "schema": "synapse-lie.glm53-pinned-logits-trial.v1",
+  "decision": "rejected; active source and exact saved scalar executable restored",
+  "host": "192.168.5.155",
+  "performance_qualification": false,
+  "original_model": true,
+  "benchmark_contract_match": true,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "model_six_stat_unchanged": true,
+  "candidate_executable_sha256": "0da27d9dfead48a2351ea2ac9efead69acbfcbc19e8f2d97f4a3aef78616a153",
+  "active_executable_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
+  "saved_scalar_executable_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
+  "candidate_patch_sha256": "9911915a1df18a82ad0a5eb42ac1a005865ee034330a0e609a58912262aee121",
+  "first_run": {
+    "run_id": "glm53-pinned-logits-model16k-155-r1",
+    "child_exit_code": 1,
+    "runner_exit_code": 1,
+    "failure": "sandbox ROCm device unavailable before model open",
+    "independent_strong_closure": true
+  },
+  "direct_run": {
+    "run_id": "glm53-pinned-logits-model16k-155-r2",
+    "child_exit_code": 0,
+    "runner_exit_code": 0,
+    "analyzer_exit_code": 0,
+    "independent_strong_closure": true,
+    "cpu_peak_celsius": 94.875,
+    "generated_ids_equal_control": 128
+  },
+  "control": {
+    "prefill_tps": 242.78861396043797,
+    "decode_tps": 8.488716899891811,
+    "prefill_seconds": 67.482571496,
+    "prefill_gpu_busy_seconds": 67.314198502,
+    "prefill_gpu_gap_seconds": 0.151556423
+  },
+  "candidate": {
+    "prefill_tps": 234.5383478759699,
+    "decode_tps": 7.544470886291599,
+    "prefill_seconds": 69.856380197,
+    "prefill_gpu_busy_seconds": 69.036894982,
+    "prefill_gpu_gap_seconds": 0.817029591
+  },
+  "prefill_rate_change_pct": -3.3981272638314297,
+  "decode_rate_change_pct": -11.123542282488497,
+  "first_chunk_logits_api_ms": {
+    "scalar_control": 5.05742,
+    "input_scaled_index_candidate": 14912.024749,
+    "pinned_scalar_candidate": 668.925533
+  },
+  "first_chunk_logits_gpu_copy_ms": {
+    "scalar_control": 0.061595,
+    "input_scaled_index_candidate": 0.053059,
+    "pinned_scalar_candidate": 0.018756
+  },
+  "focused_release_ctest": "3/3 pass",
+  "asan_ubsan": "2/2 pass with LSAN_OPTIONS=detect_leaks=0",
+  "sandbox_lsan": "exit 8, ptrace refusal; no LSan pass",
+  "peer_notices": {
+    "delivered": false,
+    "reason": "local MCP HTTP transport send failure",
+    "start_attempted": 4,
+    "final_attempted": 4
+  },
+  "evidence": {
+    "candidate_run": "evidence/glm53-pinned-logits-model16k-155-r2",
+    "failed_run": "evidence/glm53-pinned-logits-model16k-155-r1",
+    "trace": "config/glm53-pinned-logits-model16k-attribution.json",
+    "rejected_patch": "experiments/glm53-pinned-logits.patch"
+  }
+}

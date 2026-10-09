@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM pinned logits staging rejected after original16K test — 2026-10-09 UTC
+
+An aligned HIP trace identifies the earlier 14.912-second apparent GPU gap as
+time inside the first 2048-token chunk's device-to-host logits API call; the
+device copy itself takes 0.053 ms. Opt-in pinned host staging was compiled and
+tested on the same original-model 16K/TG128 physical IDs as the saved scalar
+control. Prefill is 234.538 versus 242.789 tokens/s, and the corresponding
+API call still takes 668.926 versus 5.057 ms. All128 output IDs match, but
+no throughput gain is established. The rejected patch and both actual run
+exits (sandbox ROCm admission1, direct-device0) are retained; active source
+and scalar executable restored. Direct run and failed attempt independently
+strongly close with KFD empty and original lease free. No .157 action.
+[Evidence, limitations and next kernel priorities](GLM53-PINNED-LOGITS.md).
+
 Flash index exact-refinement geometry —2026-10-09 UTC.
 An eight-wave-per-score CTA candidate preserves every F32 score against the
 retained one-wave refinement kernel. Five paired .155 measurements at the

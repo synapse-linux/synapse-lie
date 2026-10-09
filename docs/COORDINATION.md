@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 pinned-logits diagnostics closed — 2026-10-09 UTC. The first
+sandboxed child exits1 before GPU open because no ROCm device is exposed;
+release and independent strong closure verify all owned processes/groups
+retired, KFD empty and the original52/110474256 lease free. A fresh
+direct-device run exits child/runner/analyzer0 on original antirez GLM Q2
+16K/TG128, CPU peak94.875°C, original six model stat fields unchanged;
+independent strong closure at06:35:30 UTC again verifies artifact hashes,
+retired identities, empty KFD and free lease. Four start and four final peer
+notices were attempted but MCP transport failed, so delivery is not claimed. The pinned
+variant is rejected, source restored and no .157, foreign process/service,
+dependency, tuning, conversion or cleanup action occurred.
+[Exact results](GLM53-PINNED-LOGITS.md).
+
 GLM .155 eight-wave index-refinement scope closed — 2026-10-09 UTC.
 The synthetic paired child/runner exit0 and independent strong closure passes
 at06:21:30 UTC. Owned processes/group retire, artifact hashes verify, KFD is

@@ -1,0 +1,142 @@
+diff --git a/cmake/glm53/CMakeLists.txt b/cmake/glm53/CMakeLists.txt
+index 4566f80d..833ce740 100644
+--- a/cmake/glm53/CMakeLists.txt
++++ b/cmake/glm53/CMakeLists.txt
+@@ -16,6 +16,10 @@ option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
+ option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
+ option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
+ option(LIE_GLM53_INDEX_WMMA_BOUND "Conservative input-scaled F32 refinement threshold" OFF)
++option(LIE_GLM53_PINNED_LOGITS "Experimental pinned host staging for GLM logits" OFF)
++if(LIE_GLM53_PINNED_LOGITS AND NOT LIE_GLM53_BATCH_PREFILL)
++  message(FATAL_ERROR "Pinned GLM logits require batched prefill")
++endif()
+ if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
+   message(FATAL_ERROR "Input-scaled index refinement requires matrix scorer")
+ endif()
+@@ -232,6 +236,7 @@ if(LIE_GLM53_HIP)
+     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
+     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
+     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
++    LIE_GLM53_PINNED_LOGITS=$<BOOL:${LIE_GLM53_PINNED_LOGITS}>
+     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
+     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
+     LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>)
+diff --git a/cmake/glm53/ExistingBench.cmake b/cmake/glm53/ExistingBench.cmake
+index fa3dc90e..438bd287 100644
+--- a/cmake/glm53/ExistingBench.cmake
++++ b/cmake/glm53/ExistingBench.cmake
+@@ -42,6 +42,9 @@ endif()
+ if(LIE_GLM53_INDEX_WMMA)
+   set(LIE_BUILD_ID glm53-index-wmma16-prefill-candidate CACHE STRING "" FORCE)
+ endif()
++if(LIE_GLM53_PINNED_LOGITS)
++  set(LIE_BUILD_ID glm53-pinned-logits-candidate CACHE STRING "" FORCE)
++endif()
+ set(glm_bench_saved_testing "${BUILD_TESTING}")
+ set(BUILD_TESTING OFF)
+ add_subdirectory("${glm_bench_core}" existing-core EXCLUDE_FROM_ALL)
+diff --git a/src/models/glm53/gpu.hip.cpp b/src/models/glm53/gpu.hip.cpp
+index 61677de4..8e1352e3 100644
+--- a/src/models/glm53/gpu.hip.cpp
++++ b/src/models/glm53/gpu.hip.cpp
+@@ -21,10 +21,15 @@ struct lie_glm53_gpu_buffer {
+     const void *host;
+     bool readonly;
+ };
++struct lie_glm53_host_buffer {
++    lie_glm53_host_buffer *next;
++    void *data;
++};
+ struct lie_glm53_gpu {
+     hipStream_t stream;
+     pthread_t owner;
+     lie_glm53_gpu_buffer *buffers;
++    lie_glm53_host_buffer *host_buffers;
+     bool failed;
+     bool submission_scope;
+     uint64_t routes_epoch;
+@@ -89,6 +94,12 @@ extern "C" lie_status lie_glm53_gpu_close(lie_glm53_gpu **ptr, lie_error *e) {
+         if (first==hipSuccess) first=rc;
+         std::free(b);
+     }
++    while (g->host_buffers) {
++        auto *b=g->host_buffers;g->host_buffers=b->next;
++        hipError_t rc=hipHostFree(b->data);
++        if(first==hipSuccess)first=rc;
++        std::free(b);
++    }
+     hipError_t rc=hipStreamDestroy(g->stream);
+     if (first==hipSuccess) first=rc;
+     std::free(g); *ptr=nullptr;
+@@ -107,6 +118,19 @@ extern "C" lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *g, size_t bytes, lie_gl
+     if (rc==hipSuccess) rc=hipStreamSynchronize(g->stream);
+     s=checked(g,rc,e); if (s==LIE_OK) *out=b; return s;
+ }
++extern "C" lie_status lie_glm53_gpu_alloc_host(lie_glm53_gpu *g, size_t bytes, void **out, lie_error *e) {
++    if(!out)return fail(e,LIE_INVALID,"Missing GLM host buffer output");
++    *out=nullptr;
++    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
++    if(!bytes || bytes>UINT64_C(2147483648))
++        return fail(e,LIE_RESOURCE_LIMIT,"GLM pinned host buffer size exceeds limit");
++    auto *b=static_cast<lie_glm53_host_buffer *>(std::calloc(1,sizeof(lie_glm53_host_buffer)));
++    if(!b)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM pinned host buffer handle");
++    hipError_t rc=hipHostMalloc(&b->data,bytes,hipHostMallocDefault);
++    if(rc!=hipSuccess) {std::free(b);return checked(g,rc,e);}
++    b->next=g->host_buffers;g->host_buffers=b;*out=b->data;
++    return LIE_OK;
++}
+ static lie_status transfer(lie_glm53_gpu *g, const lie_glm53_gpu_buffer *b, void *host, size_t bytes, bool upload, lie_error *e) {
+     lie_status s=owned(g,e); if (s!=LIE_OK) return s;
+     if (!b || b->owner!=g || !host || !bytes || bytes>b->bytes || (upload && b->readonly)) return fail(e,LIE_INVALID,"Invalid GPU buffer transfer");
+diff --git a/src/models/glm53/gpu_internal.h b/src/models/glm53/gpu_internal.h
+index 143b32f9..a0f369e3 100644
+--- a/src/models/glm53/gpu_internal.h
++++ b/src/models/glm53/gpu_internal.h
+@@ -48,6 +48,9 @@ lie_status lie_glm53_gpu_close(lie_glm53_gpu **, lie_error *);
+ lie_status lie_glm53_gpu_scope_begin(lie_glm53_gpu *, lie_error *);
+ lie_status lie_glm53_gpu_scope_end(lie_glm53_gpu *, lie_error *);
+ lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *, size_t, lie_glm53_gpu_buffer **, lie_error *);
++/* Host staging is owned by the GPU context and released after stream drain.
++ * Only the explicit opt-in logits path uses this pinned allocation. */
++lie_status lie_glm53_gpu_alloc_host(lie_glm53_gpu *, size_t, void **, lie_error *);
+ lie_status lie_glm53_gpu_write(lie_glm53_gpu *, lie_glm53_gpu_buffer *, const void *, size_t, lie_error *);
+ lie_status lie_glm53_gpu_read(lie_glm53_gpu *, const lie_glm53_gpu_buffer *, void *, size_t, lie_error *);
+ /* Borrowed subrange of an owned allocation. Shares its lifetime; no new device
+diff --git a/src/models/glm53/session.c b/src/models/glm53/session.c
+index 07530de7..528758b0 100644
+--- a/src/models/glm53/session.c
++++ b/src/models/glm53/session.c
+@@ -19,6 +19,9 @@
+ #ifndef LIE_GLM53_KYOJIN_KDA
+ #define LIE_GLM53_KYOJIN_KDA 0
+ #endif
++#ifndef LIE_GLM53_PINNED_LOGITS
++#define LIE_GLM53_PINNED_LOGITS 0
++#endif
+ #if LIE_GLM53_KYOJIN_KDA
+ #include "kda_chunk_internal.h"
+ #endif
+@@ -62,7 +65,9 @@ lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
+     lie_status status=lie_glm53_gpu_close(&s->gpu,e);
+     lie_gguf_payload_close(&s->payload);
+ #if LIE_GLM53_BATCH_PREFILL
++#if !LIE_GLM53_PINNED_LOGITS
+     free(s->pending_logits);
++#endif
+ #endif
+     free(s);*ptr=NULL;return status;
+ }
+@@ -109,8 +114,13 @@ lie_status lie_glm53_session_open(const lie_glm53_model *model,uint32_t context,
+     for(unsigned i=0;status==LIE_OK && i<GB_BUFFERS;++i)
+         status=allocate(s,&s->batch[i],s->batch_plan.bytes[i],e);
+     if(status==LIE_OK) {
++#if LIE_GLM53_PINNED_LOGITS
++        status=lie_glm53_gpu_alloc_host(s->gpu,154880*sizeof(float),
++                                        (void **)&s->pending_logits,e);
++#else
+         s->pending_logits=malloc(154880*sizeof(float));
+         if(!s->pending_logits)status=fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate completed GLM logits staging");
++#endif
+     }
+ #endif
+ #undef ALLOC
