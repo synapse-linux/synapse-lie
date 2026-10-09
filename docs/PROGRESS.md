@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM paired-IQ2 fast-division static screen — 2026-10-09 UTC
+
+Kyojin's explicit `__fdividef` was tried in the original-format paired
+SwiGLU epilogue as a separate PREFILL-only, default-OFF source option.
+Matched offline gfx1151 builds exit0/0, but all12 extracted device
+functions are byte-identical to the ordinary-division control, with no
+function-size or resource difference. The source option was removed; no GPU
+or model test was run because the actual numerical device code is unchanged.
+[Frozen code objects and exact result](../evidence/glm53-routed-fast-div-local-r1/static.json).
+
 ## GLM exact Q2 non-use and benchmark quality boundary — 2026-10-09 UTC
 
 GLM confirms exact NON USE `.157` for

@@ -1,0 +1,30 @@
+{
+  "schema": "synapse-lie.glm53-routed-fast-div-static.v1",
+  "reference": "Kyojin hc_mix.cu at 9b43d671640f227277dad68002679f9857aba336 uses __fdividef in device numerical paths",
+  "scope": "original-format GLM paired IQ2 gate/up SwiGLU, PREFILL only",
+  "isolated_option": "LIE_GLM53_ROUTED_FAST_DIV=ON",
+  "other_fast_arithmetic": "LIE_GLM53_ROUTED_FAST_SWIGLU=OFF",
+  "candidate_expression": "__fdividef(gate, 1.0F + expf(-gate)) * up",
+  "control_expression": "(gate / (1.0F + expf(-gate))) * up",
+  "target": "gfx1151",
+  "configure_exit_codes": {"control": 0, "candidate": 0},
+  "routed_object_build_exit_codes": {"control": 0, "candidate": 0},
+  "device_code_audit_exit_code": 0,
+  "device_code_comparison": {
+    "common_functions": 12,
+    "byte_exact_functions": 12,
+    "changed_functions": 0,
+    "changed_function_sizes": 0,
+    "changed_resources": 0,
+    "added_functions": 0,
+    "removed_functions": 0
+  },
+  "control_device_elf_sha256": "eb6c55f88c4fc71aa956cd6e99cb7a9d224c4fc312afe37809c178d0b9562895",
+  "candidate_device_elf_sha256": "92962c09bac4c2172138fa313cd6113e47ad451ff3875615b1c23d2037ba31f3",
+  "device_elf_difference": "non-function sections differ, but every extracted device function is byte-identical",
+  "gpu_executed": false,
+  "model_executed": false,
+  "source_option_retained": false,
+  "decision": "reject before GPU: the actual compiled device functions are identical, so this syntax change has no device instruction benefit at the tested build flags and target",
+  "limits": "This is a static equality result for the pinned compiler and gfx1151, not a dynamic runtime measurement."
+}

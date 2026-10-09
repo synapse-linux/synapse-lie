@@ -1,0 +1,1 @@
+{"schema": "synapse-lie.q2-native-device-code.v1", "common_functions": 12, "byte_exact_functions": 12, "changed_functions": 0, "changed_function_sizes": 0, "changed_resources": 0, "added_functions": 0, "removed_functions": 0, "gpu_run": false, "limits": 2}

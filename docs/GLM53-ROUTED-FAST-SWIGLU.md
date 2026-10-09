@@ -24,6 +24,13 @@ The default BN64 and BN48 machine-code hashes match the prior saved control.
 Static instruction counts are **not** dynamic execution time or a model
 speedup. [Complete code-object record](../evidence/glm53-routed-fast-swiglu-local-r1/static.json).
 
+A separate `__fdividef(gate, 1 + expf(-gate))` screen did **not** change
+any of the twelve compiled gfx1151 device functions versus ordinary `/`;
+the three paired IQ2 bodies are byte-identical. Kyojin uses `__fdividef`
+in other numerical paths, but here the compiler already generates the same
+device code. That option was removed before GPU use.
+[Static comparison and retained device ELFs](../evidence/glm53-routed-fast-div-local-r1/static.json).
+
 The existing compact-expert numerical fixture still offers its original
 `--compact-experts-only` exact comparison. A new, separate
 `--compact-experts-fast-exp` diagnostic reports every fused-versus-original

@@ -1,0 +1,4 @@
+[ 84%] Built target lie_glm53
+[ 92%] Building HIP object CMakeFiles/lie_glm53_qwen_routed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed.hip.cpp.o
+[100%] Linking HIP static library liblie_glm53_qwen_routed.a
+[100%] Built target lie_glm53_qwen_routed
