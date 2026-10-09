@@ -1,0 +1,20 @@
+--- a/.deps/glm53-qwen-quant-kernels-v2/vecdotq.hpp
++++ b/.deps/glm53-qwen-quant-kernels-v2/vecdotq.hpp
+@@ -750,4 +750,10 @@
+ }
+ 
++static __device__ __forceinline__ int get_int_b2_q8_word(const void *x, int i32) {
++    uint32_t value;
++    __builtin_memcpy(&value, (const uint8_t *)x + 4 * i32, 4);
++    return (int)value;
++}
++
+ static __device__ __forceinline__ float vec_dot_q8_0_q8_1(
+     const void * __restrict__ vbq, const block_q8_1 * __restrict__ bq8_1, const int & kbx, const int & iqs) {
+@@ -760,5 +766,5 @@
+ #pragma unroll
+     for (int i = 0; i < VDR_Q8_0_Q8_1_MMVQ; ++i) {
+-        v[i] = get_int_b2(bq8_0->qs, iqs + i);
++        v[i] = get_int_b2_q8_word(bq8_0->qs, iqs + i);
+         u[i] = get_int_b4(bq8_1->qs, iqs + i);
+     }

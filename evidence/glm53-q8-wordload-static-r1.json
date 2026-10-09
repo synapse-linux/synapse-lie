@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "candidate": {
+      "assembly_sha256": "27db1f60bb82b958b575783633ee55765d4981cf44db96d5ea20315eea099ab5",
+      "device_image_sha256": "a5b0c72c3124b1f4d1c285ee2b8ffee2b0a78efca0360764f10cc88abf71fdae",
+      "q8_inner_loop_address_multiply": 1,
+      "q8_inner_loop_dot4_opcodes": {
+        "v_dot4_i32_iu8": 2
+      },
+      "q8_inner_loop_instruction_mnemonics": 34,
+      "q8_inner_loop_load_opcodes": {
+        "global_load_b32": 1,
+        "global_load_b64": 2,
+        "global_load_d16_b16": 1
+      },
+      "q8_private_segment_bytes": 0,
+      "q8_vgpr": 18,
+      "q8_whole_instruction_mnemonics": 148,
+      "source_sha256": "fc458c8a0bbe71a2d6357965b42d6f34f36d8e1389388bc7094a670c1618a1c8"
+    },
+    "control": {
+      "assembly_sha256": "c29a08a069f8ad641479b410f415c07ec04a58ce5f65e3337857f1f5ad8dd1af",
+      "device_image_sha256": "af15614fa94b93d27c6536e64b89e9a294b069640682d76bee4545a6014ef74e",
+      "q8_inner_loop_address_multiply": 1,
+      "q8_inner_loop_dot4_opcodes": {
+        "v_dot4_i32_iu8": 2
+      },
+      "q8_inner_loop_instruction_mnemonics": 33,
+      "q8_inner_loop_load_opcodes": {
+        "global_load_b32": 1,
+        "global_load_b64": 2,
+        "global_load_d16_b16": 1
+      },
+      "q8_private_segment_bytes": 0,
+      "q8_vgpr": 18,
+      "q8_whole_instruction_mnemonics": 149,
+      "source_sha256": "3e8290b2f63e710e5645a7a4330f294a8f2030e769f4a4b59e3a53b170922dfe"
+    }
+  },
+  "checks": {
+    "candidate_extra_loop_delay_opcode": true,
+    "candidate_four_loads_unchanged": true,
+    "candidate_two_native_dot4_unchanged": true,
+    "candidate_vgpr_and_spill_unchanged": true,
+    "control_source_equals_pinned": true
+  },
+  "commands": [
+    {
+      "exit_code": 0,
+      "kind": "control gfx1151 masked HIP object compile"
+    },
+    {
+      "exit_code": 0,
+      "kind": "candidate gfx1151 masked HIP object compile"
+    },
+    {
+      "exit_code": 0,
+      "kind": "git apply --check experiments/glm53-q8-wordload.patch"
+    },
+    {
+      "exit_code": 1,
+      "kind": "git diff --no-index control/vecdotq.hpp candidate/vecdotq.hpp",
+      "meaning": "Expected nonidentical source diff"
+    },
+    {
+      "exit_code": 2,
+      "kind": "git diff --cached --check on initial generated patch",
+      "meaning": "One trailing blank context line in patch file; corrected by regenerating with two context lines. No source or build error."
+    },
+    {
+      "exit_code": 0,
+      "kind": "git apply --check on corrected patch"
+    },
+    {
+      "exit_code": 0,
+      "kind": "git diff --check on corrected patch/docs"
+    },
+    {
+      "exit_code": 0,
+      "kind": "patch hash verification on corrected patch"
+    }
+  ],
+  "compile_flags": "-save-temps=obj -D__HIP_ROCclr__=1 -I src/models/glm53 -isystem .deps/glm53-qwen-quant-kernels-v2 -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx1151 -Wall -Wextra -Wpedantic -Werror -fno-common -Wno-unused-function",
+  "date_utc": "2026-10-09T18:31:07.429061+00:00",
+  "decision": "Reject before GPU qualification: the compiler already combines the original get_int_b2 Q8 reads into global_load_b64; the proposed memcpy word read reduces no load/dot/address opcode and adds one scheduler delay mnemonic to the inner loop. Do not promote or claim speed.",
+  "loop_opcode_delta": [
+    "+ s_delay_alu"
+  ],
+  "patch_path": "experiments/glm53-q8-wordload.patch",
+  "patch_sha256": "ccc9c243a66b1b7df79c6651caee2350187cf9b9a71d74454c1a6787c29c121d",
+  "pinned_source_sha256": "3e8290b2f63e710e5645a7a4330f294a8f2030e769f4a4b59e3a53b170922dfe",
+  "qualification_limit": "No device timing or original-model output exists; compilation proves codegen only. The candidate is byte-equivalent on little-endian gfx1151 by construction but was not numerically GPU-tested because the intended load reduction did not materialize.",
+  "schema": "glm53-q8-wordload-static-v1",
+  "scope": "Local masked-gfx1151 compile-only comparison of pinned Q8_0 word assembly. No GPU execution, model read, numerical or PP/TG result."
+}

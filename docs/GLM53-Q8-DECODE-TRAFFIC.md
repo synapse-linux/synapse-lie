@@ -82,6 +82,19 @@ IQ2/PV prefill costs and long-context index work remain ahead of this loop.
 [Reapplicable experimental patch](../experiments/glm53-q8-uniform-loop.patch),
 [code-object and geometry receipt](../evidence/glm53-q8-uniform-loop-static-r1.json).
 
+A second isolated gfx1151 screen tested whether the Q8_0 reader's two
+16-bit pieces per 32-bit word could be replaced with an unaligned-safe
+`__builtin_memcpy` word load. The pinned control and candidate both compile
+without spills and use 18 VGPR. The original compiler **already combines**
+the source halfword reads into a 64-bit global load. The candidate still has
+four global loads, two native dot4 operations and one 64-bit weight-address
+multiply in its 32-value inner loop. Its loop grows from 33 to 34 assembly
+mnemonics solely through an additional scheduler-delay instruction; the
+other opcode names are identical. This eliminates a proposed load-count gain
+before GPU testing. The active kernel is unchanged; no numerical, latency or
+rate result is claimed. [Reapplicable patch](../experiments/glm53-q8-wordload.patch),
+[masked build and opcode receipt](../evidence/glm53-q8-wordload-static-r1.json).
+
 For GLM decode, measure a Q8 change against its unchanged one-row control
 on the large KDA output/value and DSA output shapes first, with exact output
 and full-model gates. Pursue a change that reduces repeated weight reads or

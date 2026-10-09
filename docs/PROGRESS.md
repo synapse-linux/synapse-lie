@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q8 halfword-to-word static screen — 2026-10-09 UTC
+
+An isolated, default-unapplied Q8_0 word-load patch compiles for gfx1151 but
+does not reduce the native Q8 decode loop's memory operations. The compiler
+already combines the source's 16-bit reads into a 64-bit global load. Both
+arms retain four global loads, two dot4 and the 64-bit address multiply per
+loop, 18 VGPR and no private spill; the candidate adds one scheduler-delay
+mnemonic. Reject the patch before GPU use. The active dispatch, PP/TG and
+original model remain unchanged. [Source and ISA audit](GLM53-Q8-DECODE-TRAFFIC.md),
+[actual compile/opcode receipt](../evidence/glm53-q8-wordload-static-r1.json).
+
 ## GLM Q8 ROCm path and decode index priority — 2026-10-09 UTC
 
 The active original-Q8_0 decode path already calls the ROCm `sudot4`
