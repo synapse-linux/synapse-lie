@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` matched-SSD correctness window closed — 2026-10-09
+
+One `f61688ac` native and one pinned-original TensorFold AR arm used the
+original lease `66306/35395086`, with physical 8K input and 2048 outputs.
+Both PLE paths used SSD; both arms and the controller exited 0, and every
+output ID matched. Independent postflight reacquired the free lease, verified
+six owned identities absent, own containers absent, GPU free, reference
+stopped and model file metadata unchanged. All 16 collected remote files
+match their SHA-256 manifest. GPU peaks were 61/64 C without policy
+violations. No `.157` action occurred; the closed `.158` window grants no
+future admission. [Exact receipt](benchmarks/2026-10-09/mlx-correctness-f61688ac-r1.json).
+
 ## Dedicated `.158` patched MLX source build closed — 2026-10-09
 
 The `f61688ac` source delta was verified against its `464292c4` base for all

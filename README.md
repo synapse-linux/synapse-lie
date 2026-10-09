@@ -12,6 +12,12 @@ performance parity remain open. [Long-context receipt](docs/benchmarks/2026-10-0
 [8K/64K receipt](docs/benchmarks/2026-10-09/mlx-current-original-group-464292c4.json)
 and [remaining gates](docs/ALGORITHM-PARITY.md).
 
+The newer `f61688ac` build has one SSD-to-SSD 8K/2048-output correctness
+comparison: every generated ID matches; native/original prefill is 2346/2068
+tokens/s and decode is 27.70/32.75 tokens/s. This single run does not establish
+repeatable performance or intermediate numerical equality.
+[Matched-storage receipt](docs/benchmarks/2026-10-09/mlx-correctness-f61688ac-r1.json).
+
 The selected attention-preparation source now uses paired SM121 rotary
 multiply/FMA and BF16 conversion as in the retained original PTX. QSA pooling
 uses the same paired source path, following its original RoPE expression. Both

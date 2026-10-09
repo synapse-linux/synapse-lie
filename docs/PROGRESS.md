@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current patched MLX matched-SSD 8K correctness — 2026-10-09
+
+The `f61688ac` native build and pinned original TensorFold each exit 0 on
+identical 8192 physical prompt IDs, 262144 logical context, 2048 generated
+tokens, 2048-row prompt chunks, INT8 KV and one serial AR request. Both read
+PLE n-grams from SSD. Every generated ID agrees. Native/original prefill is
+2346/2068 tokens/s and decode is 27.70/32.75 tokens/s in this single ordered
+comparison. This removes the PLE storage confound in the earlier 8K result,
+but does not isolate the remaining decode gap or establish repeatability.
+
+The controller and both arms exit 0. Independent postflight finds the original
+lease free, no owned processes/containers or GPU clients, the reference stopped
+and model file metadata unchanged. All 16 remote evidence files match their
+collected SHA-256 hashes. GPU peaks are 61/64 C; no thermal violation is
+recorded. Intermediate State/logits, injected faults and current-source long
+contexts still need qualification.
+[Full options, exits and file hashes](benchmarks/2026-10-09/mlx-correctness-f61688ac-r1.json).
+
 ## Current patched MLX source build — 2026-10-09
 
 Checkpoint `f61688ac` compiles and links `synapse-lie-bench` on the dedicated

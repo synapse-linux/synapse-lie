@@ -158,6 +158,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   child exit 0; independent postflight confirms the binary hash and free lease.
   No model, numerical test or benchmark ran; the configured build label remains
   older. [Build receipt](benchmarks/2026-10-09/mlx-source-build-f61688ac-r1.json).
+- [x] A single matched-SSD `f61688ac`/original 8K AR case generates 2048
+  identical output IDs with both arms and the controller exiting 0. Native/
+  original prefill is 2346/2068 and decode is 27.70/32.75 tokens/s. This
+  checks current whole-output behavior at one physical context; intermediate
+  State/logits, source-wide algorithm identity and repeatable performance
+  remain open. [Correctness receipt](benchmarks/2026-10-09/mlx-correctness-f61688ac-r1.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus
@@ -189,7 +195,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   at physically occupied 8K, 16K, 32K, 64K, 128K and near-256K, plus
   applicable concurrency. The one-shot 131072/260095 runs above establish
   actual long-context execution but not variance or the missing 16K/32K
-  points. A 1M CLI ceiling still requires separate model-capacity evidence.
+  points. The one current-source SSD-matched 8K observation above is a
+  correctness control, not repeatable performance. A 1M CLI ceiling still
+  requires separate model-capacity evidence.
 
 No completion percentage can be inferred from source-file counts. The core
 MLX AR path exists, while whole-path algorithmic, intermediate numerical and
