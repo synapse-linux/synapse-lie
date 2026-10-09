@@ -1,0 +1,33 @@
+{
+  "schema": "synapse-lie.glm53-index-wmma-isa.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Offline resource and static-instruction screen of one retained gfx1151 HIP executable, not a GPU run",
+  "binary": "run/glm53-index-wmma-quality-20261009-r1/candidate",
+  "binary_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+  "device_image_sha256": "70dae9b0cef1e14c0956f39be0d16b6e37908ce1b46395ce7a8361d72437115b",
+  "device_bundle_index": 0,
+  "scorer_function_bytes": 3964,
+  "scorer_function_sha256": "871fa09febd8db10177ac0e2b45ebd3d01f76333d4a47f29d35205e0cdcd80f0",
+  "source": "src/models/glm53/index_scores_wmma.hip.inc",
+  "source_sha256": "a3db03f2232a3332d0dff193803bf70f253cf11da45c3c65e2d7cdc5ce4d5c65",
+  "kernel_symbol": "_ZL19index_scores_wmma16PfPK6__halfS2_PKfjjj",
+  "resources": {
+    "group_segment_fixed_size": 0,
+    "private_segment_fixed_size": 0,
+    "sgpr_count": 31,
+    "sgpr_spill_count": 0,
+    "vgpr_count": 247,
+    "vgpr_spill_count": 0,
+    "wavefront_size": 32
+  },
+  "static_instruction_counts": {
+    "global_load_b128": 48,
+    "global_load_b32": 8,
+    "v_wmma_f32_16x16x16_f16": 16
+  },
+  "limits": [
+    "Static instruction counts are not dynamic executions or memory transactions.",
+    "The binary hash and kernel function hash identify the inspected image; equal source names alone would not.",
+    "Register counts do not establish achieved occupancy or elapsed time."
+  ]
+}

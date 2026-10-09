@@ -4,12 +4,15 @@
 
 The existing gfx1151 synthetic fixture's index scorer compiles to 247 VGPR
 per lane with no spills, 48 static 128-bit global-load instructions and 16
-static F16 WMMA instructions. This strengthens the source-load audit's
-warning: a naive 32-key tile that doubles live key/score state is likely to
-press registers harder, even though it could reuse query fragments. No GPU
-kernel ran, and static ISA does not establish occupancy or speed. Keep the
-canonical 128K stage timing and candidate count as the decision gate before
-altering this scorer. [Extracted image and limits](GLM53-INDEX-WMMA-BOUND.md).
+static F16 WMMA instructions. Its 3,964 code bytes and resource metadata
+match both retained original-model `.155` and `.157` candidate executables
+byte for byte after checking their frozen plan hashes. This strengthens the
+source-load audit's warning: a naive 32-key tile that doubles live key/score
+state is likely to press registers harder, even though it could reuse query
+fragments. No GPU kernel ran, and static ISA does not establish occupancy or
+speed. Keep the canonical 128K stage timing and candidate count as the
+decision gate before
+altering this scorer. [Three-image comparison and limits](GLM53-INDEX-WMMA-BOUND.md).
 
 ## GLM long-context WMMA query reuse screened — 2026-10-09 UTC
 

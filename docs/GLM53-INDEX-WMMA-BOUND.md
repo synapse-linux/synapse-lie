@@ -388,7 +388,10 @@ fragment for two key tiles could halve the query requests if it did not
 reload them, while increasing live keys and score accumulators. An offline
 extraction of the local gfx1151 fixture's current scorer shows **247 VGPR
 per lane, zero spills**, 48 static `global_load_b128` instructions and 16
-static F16 WMMA instructions. This is already substantial register pressure;
+static F16 WMMA instructions. The scorer's 3,964 machine-code bytes and
+resource metadata are identical in the retained original-model `.155` bound
+r2 and `.157` quality r1 candidate executables, each verified against its
+frozen plan hash. This is already substantial register pressure;
 blindly holding a second key tile live is a poor first candidate. The ISA
 counts confirm a compiled vector-load body but do not measure dynamic loads,
 cache misses, occupancy or model time. The saved 16K scorer is only 0.322 s,
@@ -398,7 +401,7 @@ counts. If the scorer is material, try register-aware reuse that keeps live
 state bounded, compare code-object spill/resources, then measure the component.
 [Reproducible source geometry](../config/glm53-index-wmma-query-traffic.json),
 [audit script](../tools/glm53-index-wmma-query-traffic.py),
-[compiled ISA receipt](../config/glm53-index-wmma-isa-local.json).
+[three-image ISA comparison](../config/glm53-index-wmma-isa-three-image-compare.json).
 
 The saved same-binary 16K prefill took 63.044243293 s. Its WMMA score stage
 took 0.322103732 s and the complete index family 2.698000470 s. Removing
