@@ -30,7 +30,7 @@ them from concurrent C workers; this changes no numerical device body.
 | Shared FP4 split policy/reduction | The 1,060-case shape differential has zero mismatches after the split override correction; the split-reduction tile/warp geometry now matches the pinned launch. | Confirm the selected shared weight representation, kernel arithmetic and complete face dispatch. |
 | BF16 GEMM and shared FP4 GEMM | C17/CUDA translations exist with the original source-level shape and K-slice policies. | Finish operation/precision/staging correspondence for the actually selected shapes; these translated bodies are not byte-identical to Triton. |
 | BF16 hyper-connection activation | The BF16 down projection now feeds its F32 result directly to the divide-then-BF16 activation/inject path, as `_readout_b16` and `glue._hc_act` do. The separate QMM path retains its prior input rounding. | Compile the changed CUDA source and compare activation/inject bytes on selected original-weight rows. |
-| Weight load and resident preparation | Ordered embedding, layers, mixer/head, PLE, HC, branches and MoE have C17 owners and CUDA preparation calls. | Inventory the patched checkpoint's names/dtypes/shapes, then match every selected cast, pack, scale, padding, norm convention and face branch to `weights.py`. |
+| Weight load and resident preparation | Ordered embedding, layers, mixer/head, PLE, HC, branches and MoE have C17 owners and CUDA preparation calls. Raw numeric E4M3 casts now follow the source's BF16/F32 conversion branches where permitted. | Inventory the patched checkpoint's names/dtypes/shapes, then match every selected cast, pack, scale, padding, norm convention and face branch to `weights.py`. Compile and compare the new CUDA cast on selected rows. |
 | Forward, State and sampling | Serial text stage, PLE, HC, GDN/attention, MoE, finish, commit, prefill/decode and sampling are connected to the shared C17 runtime/benchmark. | Complete the source-by-source map of selected numerical operations, state transitions, dispatch and callback/graph decisions; correct concrete differences it finds. |
 | Source-matched PLE storage | ModelOpt's pinned `ple_nvfp4` selects mapped tables and refuses SSD. | Keep mapped mode for a 1:1 comparison. LIE's optional SSD route needs separate qualification as an extension. |
 | Latest integrated executable | A prior ModelOpt text target linked on the dedicated Spark. | Build the latest source, including the later FP4 corrections, after functional source closure; that earlier link is not evidence for the current tree. |
@@ -99,7 +99,7 @@ actual dtype inventory or equal GPU output bytes.
 
 | Tensor group | Pinned ModelOpt construction | Native selection | Open proof |
 | --- | --- | --- | --- |
-| Embedding | `embed_tokens.weight.to(bfloat16).contiguous()` | BF16/F16/F32 source casts to resident BF16, or retains a contiguous BF16 resident loan. | Exact resident bytes for the checkpoint. |
+| Embedding | `embed_tokens.weight.to(bfloat16).contiguous()` | BF16/F16/F32/E4M3 source casts to resident BF16, or retains a contiguous BF16 resident loan. | Exact resident bytes for the checkpoint. |
 | Layer HC and mixer | `input_mix_weight_down`, optional `block_inject_weight`, then `input_mix_weight_up` as BF16 rows; `hc_norm.weight` becomes F32 scale or `1 + delta`. | Same down/inject row order and up shape; norm convention is classified from the selected layer HC means, then cast or add-one follows it. | Cast and norm bytes, including classification on the actual checkpoint. |
 | GDN branch | `in_proj_qkv/z/b/a` form one ordered face; `conv1d.weight` selects Q/K/V channels; `A_log` and `dt_bias` cast F32; branch norm casts BF16; `out_proj` is last. | Same face order, channel selector and parameter order; output face prepares after parameters. | Packed face, convolution and scalar bytes. |
 | Attention branch | `q_proj/k_proj/v_proj/indexer.index_qk_proj` form one face, then `o_proj`; four centered norms convert to F32. | Same input/output face order and four norm slots, using the classified scale/delta convention. | Packed face and F32 norm bytes. |
@@ -120,6 +120,15 @@ headers to bind each row above to its selected dtype and shape. The bounded
 `tools/inspect-safetensors.py --tensor-headers MODEL_DIR` mode now accepts
 FP8 header dtypes and emits every name/dtype/shape without reading payloads;
 the installed checkpoint has not yet been inspected.
+
+The source's direct `raw(...).to(torch.bfloat16)` and `raw(...).float()` calls
+also accept finite E4M3 tensors without a scale. The native shared ModelOpt
+BF16/F32 casts previously rejected this raw dtype; they now decode E4M3 on
+the GPU before the same BF16 boundary or F32 mean. This applies to source
+branches such as embedding, HC, convolution, norms and a shared expert whose
+gate is plain. It does not loosen `dense()`'s separate rejection of an
+unscaled E4M3 linear. The patched checkpoint's actual selection and cast
+bytes still require qualification.
 
 The PLE table-format branch was checked directly against pinned
 `host_table.py::open_table`: `.scales` in the weight's shard file takes

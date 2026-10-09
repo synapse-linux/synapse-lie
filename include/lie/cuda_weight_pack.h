@@ -115,16 +115,16 @@ lie_status lie_cuda_bf16_fp4_table_plan(const lie_cuda_bf16_fp4_table_args *,
 lie_status lie_cuda_bf16_fp4_table_validate(const lie_cuda_bf16_fp4_table_args *,
                                            lie_cuda_bf16_fp4_table_sizes *,lie_error *);
 lie_status lie_cuda_bf16_fp4_table_enqueue(const lie_cuda_bf16_fp4_table_args *,lie_error *);
-/* TensorFold raw(...).to(torch.bfloat16) for ModelOpt dense parameters.
- * BF16 is copied by the caller; F16/F32 use the same round-to-nearest BF16
- * conversion on device. This stage does not quantize the FP4-style table. */
+/* TensorFold raw(...).to(torch.bfloat16) for ModelOpt parameters.
+ * BF16 is copied by the caller; F16/F32/E4M3 convert to BF16 on device.
+ * This stage does not quantize the FP4-style table. */
 typedef struct {
     uint32_t abi_version,struct_bytes,count,dtype;void *stream;
     lie_cuda_span input,output;
 } lie_cuda_weight_bf16_cast_args;
 lie_status lie_cuda_weight_bf16_cast_validate(const lie_cuda_weight_bf16_cast_args *,lie_error *);
 lie_status lie_cuda_weight_bf16_cast_enqueue(const lie_cuda_weight_bf16_cast_args *,lie_error *);
-/* Original cscale's tensor.float() for BF16/F16/F32 source norms. Unlike the
+/* Original cscale's tensor.float() for BF16/F16/F32/E4M3 source norms. Unlike the
  * BF16 matrix cast this preserves F32 values before an optional 1.0 add. */
 typedef struct {
     uint32_t abi_version,struct_bytes,count,dtype;void *stream;

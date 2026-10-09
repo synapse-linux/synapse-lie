@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt raw E4M3 conversion source correction — 2026-10-09
+
+The pinned loader's direct `raw(...).to(torch.bfloat16)` and
+`raw(...).float()` branches accept E4M3 values, but the native shared weight
+casts rejected that dtype. The C17 byte extents and CUDA casts now admit
+E4M3 for those direct numeric conversions, using the same finite value before
+the BF16 rounding or F32 mean. `weights.py::dense()` still rejects an
+unscaled E4M3 linear; its separate face classification is unchanged. Strict
+C17 syntax passes for both changed C files with a private CUDA-declaration
+stub; `git diff --check` passes. CUDA compilation, selected checkpoint binding
+and byte/numerical comparison remain postponed. No GPU job or benchmark ran.
+
 ## ModelOpt QSA and serial decode source dispatch audit — 2026-10-09
 
 The pinned patched TensorFold text source and native ModelOpt caller agree on

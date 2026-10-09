@@ -226,12 +226,15 @@ static lie_status modelopt_copy(lie_cuda_qwen_weight_prepare *p,const lie_weight
     }
     return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt source loan slots exhausted");
 }
+static uint32_t modelopt_raw_numeric_bytes(lie_weight_dtype dtype) {
+    if(dtype==LIE_WEIGHT_F8_E4M3)return 1;
+    if(dtype==LIE_WEIGHT_BF16 || dtype==LIE_WEIGHT_F16)return 2;
+    return dtype==LIE_WEIGHT_F32?4:0;
+}
 static lie_status modelopt_bf16(lie_cuda_qwen_weight_prepare *p,const lie_weight_component *c,
                                 uint64_t count,lie_cuda_span *out,lie_error *e) {
-    if(!c || !c->info || !count || count>UINT32_MAX ||
-       (c->info->dtype!=LIE_WEIGHT_BF16 && c->info->dtype!=LIE_WEIGHT_F16 &&
-        c->info->dtype!=LIE_WEIGHT_F32) ||
-       c->info->bytes!=count*(c->info->dtype==LIE_WEIGHT_F32?4u:2u))
+    uint32_t scalar=c && c->info?modelopt_raw_numeric_bytes(c->info->dtype):0;
+    if(!scalar || !count || count>UINT32_MAX || c->info->bytes!=count*scalar)
         return fail(e,LIE_UNSUPPORTED,"Unsupported ModelOpt BF16 conversion source");
     lie_status s=allocate(p,count*2,out,e);if(s!=LIE_OK)return s;
     for(unsigned i=0;i<MAX_LOANS;++i)if(!p->loans[i]) {
@@ -641,11 +644,9 @@ lie_status lie_cuda_qwen_modelopt_dense_face_prepare(lie_cuda_qwen_weight_prepar
 failed:p->failed=1;return s;
 }
 static lie_status modelopt_value_count(const lie_weight_component *c,uint32_t *out,lie_error *e) {
-    if(!c || !c->info || !out ||
-       (c->info->dtype!=LIE_WEIGHT_BF16 && c->info->dtype!=LIE_WEIGHT_F16 &&
-        c->info->dtype!=LIE_WEIGHT_F32))
+    uint32_t scalar=c && c->info?modelopt_raw_numeric_bytes(c->info->dtype):0;
+    if(!scalar || !out)
         return fail(e,LIE_UNSUPPORTED,"Unsupported ModelOpt plain parameter source");
-    uint32_t scalar=c->info->dtype==LIE_WEIGHT_F32?4:2;
     if(!c->info->bytes || c->info->bytes%scalar || c->info->bytes/scalar>1048576)
         return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt plain parameter exceeds GPU cast domain");
     *out=(uint32_t)(c->info->bytes/scalar);return LIE_OK;
@@ -664,10 +665,8 @@ static lie_status modelopt_resident_bf16(lie_cuda_qwen_weight_prepare *p,
 }
 static lie_status modelopt_direct_bf16(lie_cuda_qwen_weight_prepare *p,
     const lie_weight_component *c,uint32_t count,lie_cuda_span *out,lie_error *e) {
-    if(!c || !c->info || !out || !count ||
-       (c->info->dtype!=LIE_WEIGHT_BF16 && c->info->dtype!=LIE_WEIGHT_F16 &&
-        c->info->dtype!=LIE_WEIGHT_F32) ||
-       c->info->bytes!=(uint64_t)count*(c->info->dtype==LIE_WEIGHT_F32?4:2))
+    uint32_t scalar=c && c->info?modelopt_raw_numeric_bytes(c->info->dtype):0;
+    if(!scalar || !out || !count || c->info->bytes!=(uint64_t)count*scalar)
         return fail(e,LIE_UNSUPPORTED,"Unsupported ModelOpt direct BF16 source");
     for(unsigned i=0;i<MAX_LOANS;++i)if(!p->loans[i]) {
         lie_status s=lie_cuda_weight_source_component(p->source,c,p->loans+i,e);
@@ -970,12 +969,10 @@ lie_status lie_cuda_qwen_modelopt_embedding_prepare(lie_cuda_qwen_weight_prepare
     const uint32_t vocab=(uint32_t)host->embedding.info->shape[0];
     const uint32_t hidden=(uint32_t)host->embedding.info->shape[1];
     const uint32_t count=vocab*hidden;
-    if(host->embedding.info->dtype!=LIE_WEIGHT_BF16 &&
-       host->embedding.info->dtype!=LIE_WEIGHT_F16 &&
-       host->embedding.info->dtype!=LIE_WEIGHT_F32)
+    uint32_t scalar=modelopt_raw_numeric_bytes(host->embedding.info->dtype);
+    if(!scalar)
         return fail(e,LIE_UNSUPPORTED,"Unsupported ModelOpt embedding source dtype");
-    if(host->embedding.info->bytes!=(uint64_t)count*
-       (host->embedding.info->dtype==LIE_WEIGHT_F32?4:2))
+    if(host->embedding.info->bytes!=(uint64_t)count*scalar)
         return fail(e,LIE_INVALID,"ModelOpt embedding source extent differs from shape");
     if(host->embedding.info->dtype==LIE_WEIGHT_BF16 && p->resident.take &&
        !out->embedding.data && !out->embedding.bytes) {

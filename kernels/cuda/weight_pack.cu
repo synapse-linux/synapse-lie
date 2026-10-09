@@ -8,6 +8,7 @@
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
+#include <cuda_fp8.h>
 #include <cstdio>
 #include <stdint.h>
 namespace {
@@ -218,7 +219,10 @@ __global__ void weight_to_bf16(const void *src,uint16_t *dst,uint32_t count,uint
     uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;
     if(dtype==LIE_WEIGHT_BF16)dst[i]=((const uint16_t*)src)[i];
     else {
-        float x=dtype==LIE_WEIGHT_F16?__half2float(((const __half*)src)[i]):((const float*)src)[i];
+        float x=dtype==LIE_WEIGHT_F16?__half2float(((const __half*)src)[i]):
+            dtype==LIE_WEIGHT_F8_E4M3?
+                __half2float(__half(__nv_cvt_fp8_to_halfraw(
+                    ((const uint8_t*)src)[i],__NV_E4M3))):((const float*)src)[i];
         ((__nv_bfloat16*)dst)[i]=__float2bfloat16_rn(x);
     }
 }
@@ -234,6 +238,9 @@ __global__ void weight_to_plain_f32(const void *src,float *dst,uint32_t count,ui
     uint32_t i=blockIdx.x*256+threadIdx.x;if(i>=count)return;
     if(dtype==LIE_WEIGHT_F32)dst[i]=((const float*)src)[i];
     else if(dtype==LIE_WEIGHT_F16)dst[i]=__half2float(((const __half*)src)[i]);
+    else if(dtype==LIE_WEIGHT_F8_E4M3)
+        dst[i]=__half2float(__half(__nv_cvt_fp8_to_halfraw(
+            ((const uint8_t*)src)[i],__NV_E4M3)));
     else dst[i]=__bfloat162float(((const __nv_bfloat16*)src)[i]);
 }
 }
