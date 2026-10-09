@@ -65,9 +65,11 @@ and complete PP/TG comparison. A separate original-model quality check is
 required before enabling the option by default. The exact-ID `--suite core`
 comparison reports IDs and timings, but no logits. The direct benchmark path
 can hash the full prefill and final-decode logits; it generates its own prompt
-and cannot consume the fixed physical IDs, so it is a separate quality
-diagnostic, not the canonical 16K performance comparison. Neither path
-checks every intermediate frontier or recurrent state.
+and cannot consume the fixed physical IDs. The new
+[`--suite glm-quality` witness](GLM53-QUALITY-BENCH.md) uses those exact IDs and
+captures every emitted frontier, but remains unrun on original weights. The
+saved `--suite core` pair remains the canonical 16K performance comparison;
+the quality witness does not inspect recurrent state or replace task tests.
 
 GLM maintains exact NON USE on `.157` for
 `halo-q2-reasoning-effort-20261009-r1` through strong closure, release of the

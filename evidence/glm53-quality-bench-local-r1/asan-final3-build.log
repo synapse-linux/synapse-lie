@@ -1,0 +1,26 @@
+make: jobserver mkfifo: /tmp/GMfifo10: File exists
+[  1%] Built target lie_sampling
+[  6%] Built target lie_state
+[  7%] Built target lie_flow
+[ 12%] Built target lie_retention
+[ 15%] Built target lie_vision
+[ 18%] Built target lie_glm53_bf16_matrix
+[ 18%] Built target lie_glm53_qwen_quant
+[ 34%] Built target lie_glm53
+[ 35%] Built target lie_glm53_router_matrix
+[ 39%] Built target lie_inference
+[ 48%] Built target lie_glm53_bench_native
+[ 54%] Built target lie_store
+[ 56%] Built target lie_glm53_qwen_latent
+[ 57%] Built target lie_glm53_kda_chunk
+[ 60%] Built target lie_glm53_qwen_mmq
+[ 64%] Built target lie_glm53_qwen_routed
+[ 67%] Built target lie_glm53_qwen_dense
+[ 70%] Built target lie_glm53_qwen_mha
+[ 84%] Built target lie_core
+[ 87%] Built target lie_glm53_gpu
+[ 90%] Built target lie_glm53_executor
+[ 93%] Built target lie_glm53_provider
+[ 95%] Building C object CMakeFiles/synapse-lie-bench.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tools/glm53_bench_quality.c.o
+[ 96%] Linking HIP executable synapse-lie-bench
+[100%] Built target synapse-lie-bench

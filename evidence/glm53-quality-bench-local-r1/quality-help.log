@@ -1,0 +1,3 @@
+Usage: synapse-lie-bench --suite glm-quality --model GGUF --tokens-file JSON-IDS --output NEW-JSONL --logits-file NEW-BIN [--context 32768] [--chunk 2048] [--tg 128]
+CPU input preflight: replace model/output/logits-file with --validate-input-only.
+Original physical IDs, full F32 prefill and every emitted decode frontier. No performance rate; shared GPU requires fresh coordinated admission.

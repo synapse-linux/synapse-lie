@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM exact-ID quality witness prepared — 2026-10-09 UTC
+
+The existing `synapse-lie-bench` now offers a GLM-only full-frontier witness
+on the fixed original 16K physical IDs. It retains the frozen core benchmark
+path, saves full prefill and emitted-decode F32 logits, and compares only
+matching generated prefixes. Both matched control/candidate CPU input checks
+pass; focused CTest passes 2/2 for each Release arm and 2/2 under ASan/UBSan.
+An initial synthetic fixture had an invalid non-greedy token and failed with
+CTest exit8; it was corrected and the failure remains preserved. No GPU model
+run, quality acceptance or throughput gain is claimed. GLM continues exact
+NON USE `.157` during the Q2 effort window pending its full release and fresh
+admission. [Contract and saved binary hashes](GLM53-QUALITY-BENCH.md).
+
 ## GLM paired-IQ2 fast-division static screen — 2026-10-09 UTC
 
 Kyojin's explicit `__fdividef` was tried in the original-format paired

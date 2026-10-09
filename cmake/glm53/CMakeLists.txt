@@ -286,6 +286,15 @@ endif()
 include(CTest)
 if(BUILD_TESTING)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  if(LIE_GLM53_BENCH)
+    add_test(NAME glm53_quality_input_cpu COMMAND "${Python3_EXECUTABLE}"
+      "${LIE_ROOT}/tests/glm53_quality_input_test.py" $<TARGET_FILE:synapse-lie-bench>)
+    set_tests_properties(glm53_quality_input_cpu PROPERTIES TIMEOUT 30)
+  endif()
+  add_test(NAME glm53_quality_compare_cpu COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tests/glm53_quality_compare_test.py"
+    "${LIE_ROOT}/tools/analyze_glm53_quality.py")
+  set_tests_properties(glm53_quality_compare_cpu PROPERTIES TIMEOUT 30)
   add_test(NAME glm53_runtime_trace_analysis COMMAND "${Python3_EXECUTABLE}"
     "${LIE_ROOT}/tests/glm53_runtime_trace_test.py")
   find_package(Threads REQUIRED)

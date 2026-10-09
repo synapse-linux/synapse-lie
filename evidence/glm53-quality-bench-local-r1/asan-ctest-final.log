@@ -1,0 +1,9 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-quality-asan-r1
+    Start 1: glm53_quality_input_cpu
+1/2 Test #1: glm53_quality_input_cpu ..........   Passed    0.29 sec
+    Start 2: glm53_quality_compare_cpu
+2/2 Test #2: glm53_quality_compare_cpu ........   Passed    0.02 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.31 sec

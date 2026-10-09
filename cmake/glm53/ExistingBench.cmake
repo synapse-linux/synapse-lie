@@ -65,7 +65,10 @@ target_include_directories(lie_glm53_bench_native PUBLIC "${glm_bench_core}/tool
 target_compile_definitions(lie_glm53_bench_native PRIVATE _POSIX_C_SOURCE=200809L)
 target_link_libraries(lie_glm53_bench_native PUBLIC PkgConfig::GLM_BENCH_JSON
   PkgConfig::GLM_BENCH_CURL OpenSSL::Crypto PNG::PNG Threads::Threads m)
-add_executable(synapse-lie-bench "${glm_bench_core}/tools/lie-bench.c"
+set_source_files_properties("${glm_bench_core}/tools/lie-bench.c" PROPERTIES
+  COMPILE_DEFINITIONS main=lie_glm53_frozen_bench_main)
+add_executable(synapse-lie-bench "${LIE_ROOT}/tools/glm53_bench_quality.c"
+  "${glm_bench_core}/tools/lie-bench.c"
   "${glm_bench_core}/tools/core-bench.c" "${glm_bench_core}/tools/state-bench.c")
 target_compile_definitions(synapse-lie-bench PRIVATE _POSIX_C_SOURCE=200809L
   LIE_BUILD_ID="${LIE_BUILD_ID}" LIE_MTP=0 LIE_VISION=0)

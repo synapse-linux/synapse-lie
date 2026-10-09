@@ -1,5 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM bench has an [exact-physical-ID full-logit quality diagnostic](docs/GLM53-QUALITY-BENCH.md)
+alongside the unchanged canonical core PP/TG suite. Its matched binaries and
+CPU/sanitizer checks are ready; original-model GPU qualification remains open.
+
 The default-OFF GLM paired-IQ2 SwiGLU candidate uses a faster device
 exponential after the original clamp. Matched gfx1151 compilation removes
 221 static instructions from the active BN64 expert kernel without increasing

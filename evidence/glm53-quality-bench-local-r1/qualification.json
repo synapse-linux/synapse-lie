@@ -1,0 +1,36 @@
+{
+  "schema": "synapse-lie.glm53-quality-local-qualification.v1",
+  "scope": "CPU-only exact-ID witness and analyzer; no original weights, GPU inference, or performance run",
+  "fixed_input": {
+    "path": "run/glm53-latent-prefill-perf-157-r2/payload/inputs/16384-physical-ids.json",
+    "json_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "tokens": 16384,
+    "control_cpu_validation_exit": 0,
+    "candidate_cpu_validation_exit": 0,
+    "identical_validation_reports": true
+  },
+  "builds": {
+    "control": {"exit": 0, "sha256": "13fa17df940fa0dde14b8976be468219f65646dea34c4a5439cc76cb4e081054"},
+    "candidate": {"exit": 0, "sha256": "4b80c11b1414a65354eca04cf1c29137f30461de45f8ebda061a73d759700e2f"},
+    "asan_ubsan": {"exit": 0},
+    "canonical_core_help_byte_equal": true,
+    "frozen_benchmark_source_manifest_unchanged": true
+  },
+  "tests": {
+    "initial_asan_ctest": {"exit": 0, "tests_found": 0, "qualified": false, "log": "asan-ctest.log"},
+    "corrected_asan_configuration": {"exit": 0, "tests_found": 2, "log": "asan-test-reconfigure.log"},
+    "initial_compare_fixture": {"control_ctest_exit": 8, "candidate_ctest_exit": 8, "cause": "Synthetic diverged sequence emitted token 2 after a frontier whose argmax was 0", "control_log": "base-ctest-final.log", "candidate_log": "candidate-ctest-final2.log"},
+    "corrected_control_ctest": {"exit": 0, "passed": 2, "total": 2, "log": "base-ctest-final-r2.log"},
+    "corrected_candidate_ctest": {"exit": 0, "passed": 2, "total": 2, "log": "candidate-ctest-final-r2.log"},
+    "corrected_asan_ubsan_ctest": {"exit": 0, "passed": 2, "total": 2, "outside_ptrace": true, "log": "asan-ctest-final-r2.log"},
+    "initial_sandboxed_lsan_validation": {"exit": 1, "cause": "LeakSanitizer cannot operate under ptrace", "log": "asan-input-validation.stderr"},
+    "outside_ptrace_lsan_validation": {"exit": 0, "log": "asan-escalated-validation.jsonl"}
+  },
+  "limitations": [
+    "No GLM original-model run of the quality witness",
+    "No GPU numerical qualification or measured PP/TG gain for fast SwiGLU",
+    "Frontier comparison does not expose recurrent state or establish task quality",
+    "GLM .157 requires full Q2 effort closure and a new independent admission"
+  ]
+}
