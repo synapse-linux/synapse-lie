@@ -19,7 +19,8 @@ HEADER_LIMIT = 4 * 1024 * 1024
 TOTAL_LIMIT = 16 * 1024 * 1024
 INDEX_LIMIT = 4 * 1024 * 1024
 DTYPE_BYTES = {'BOOL': 1, 'U8': 1, 'I8': 1, 'U16': 2, 'I16': 2, 'F16': 2,
-               'BF16': 2, 'U32': 4, 'I32': 4, 'F32': 4, 'U64': 8, 'I64': 8, 'F64': 8}
+               'BF16': 2, 'F8_E4M3': 1, 'F8_E5M2': 1,
+               'U32': 4, 'I32': 4, 'F32': 4, 'U64': 8, 'I64': 8, 'F64': 8}
 
 
 def pairs(values):
@@ -82,7 +83,7 @@ def category(name):
     return 'other'
 
 
-def inspect(root):
+def inspect(root, tensor_headers=False):
     root = Path(root).resolve()
     index, digest, index_bytes, index_stat = read_metadata(root / 'model.safetensors.index.json', INDEX_LIMIT)
     weights = index.get('weight_map') if isinstance(index, dict) else None
@@ -99,6 +100,8 @@ def inspect(root):
            'snapshot': str(root), 'tensor_payload_read': False, 'whole_weight_hashes': False,
            'index_sha256': digest, 'index_stat': index_stat, 'index_bytes_read': index_bytes,
            'files': [], 'tensor_categories': {}, 'dtypes': {}, 'sample_tensors': []}
+    if tensor_headers:
+        out['tensor_headers'] = []
     total_headers, seen, sample_counts, total_payload = 0, set(), {}, 0
     for name in names:
         header, sha, size, before = read_metadata(root / name, min(HEADER_LIMIT, TOTAL_LIMIT - total_headers), True)
@@ -133,6 +136,9 @@ def inspect(root):
             if sample_counts.get(kind, 0) < 4:
                 out['sample_tensors'].append({'name': key, 'file': name, **tensor})
                 sample_counts[kind] = sample_counts.get(kind, 0) + 1
+            if tensor_headers:
+                out['tensor_headers'].append({'name': key, 'file': name,
+                                              'dtype': dtype, 'shape': shape})
         end = 0
         for a, b in sorted(spans):
             if a < end:
@@ -159,9 +165,11 @@ def inspect(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('snapshot', type=Path)
+    parser.add_argument('--tensor-headers', action='store_true',
+                        help='include every tensor name, dtype, shape and shard without reading payloads')
     args = parser.parse_args()
     try:
-        print(json.dumps(inspect(args.snapshot), indent=2))
+        print(json.dumps(inspect(args.snapshot, tensor_headers=args.tensor_headers), indent=2))
     except (OSError, ValueError, TypeError, AttributeError) as exc:
         parser.exit(1, 'Metadata inspection failed: ' + str(exc) + '\n')
 

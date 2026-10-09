@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt FP8 checkpoint header inventory support — 2026-10-09
+
+The bounded Safetensors metadata inspector now recognizes FP8 E4M3/E5M2
+header lengths and offers `--tensor-headers` to list every tensor name, dtype,
+shape and shard. A local two-tensor E4M3/U8 fixture passed with zero payload
+reads. The installed `.158` ModelOpt checkpoint inventory remains pending:
+one read-only SSH reachability attempt exited 255 after a connection timeout.
+No GPU run, remote build or model hash occurred. This enables, but does not
+complete, the per-tensor selected-branch comparison required for 1:1.
+
 ## Three-stage ModelOpt BF16 staging source — 2026-10-09
 
 `qwen_bf16_mm.cu` now queues up to three aligned K64 activation/weight tile

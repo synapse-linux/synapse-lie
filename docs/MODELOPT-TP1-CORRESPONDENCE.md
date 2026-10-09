@@ -54,7 +54,10 @@ scales. The mapped PLE `read_ahead` call is a no-op in both the original
 `HostTable` route and the native pipeline. This audit found no additional
 concrete branch mismatch in those source decisions. The next required source
 evidence is a lightweight inventory of the actual checkpoint's tensor
-headers to bind each row above to its selected dtype and shape.
+headers to bind each row above to its selected dtype and shape. The bounded
+`tools/inspect-safetensors.py --tensor-headers MODEL_DIR` mode now accepts
+FP8 header dtypes and emits every name/dtype/shape without reading payloads;
+the installed checkpoint has not yet been inspected.
 
 The BF16 matrix multiply is a concrete **kernel qualification** gate, beyond
 weight selection. Its new CUDA source queues three K64 staging groups for
