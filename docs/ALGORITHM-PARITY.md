@@ -1,6 +1,66 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## Active 1:1 conversion roadmap — 2026-10-10
+
+This short list is the working gate for the pinned patched MLX model on one
+Spark GPU, physical text IDs, five-stream collective AR, affine4/group32,
+SSD PLE, KV8 and no drafting. The detailed historical receipts below do not
+turn a source implementation into whole-engine acceptance. Mark each item only
+when its stated evidence exists; update this file and notify the owner in the
+same work turn whenever an item changes to `[x]`. Keep ModelOpt, MTP, vision
+and the text frontend on their separate tracks.
+
+- [x] Pin the exact patched source, recipe and MLX checkpoint, and select the
+  original five-stream collective executor in the production C benchmark.
+  Source selection and model identity are recorded below.
+- [x] Match one physical 8K/256 and one physical 64K/256 C1 case against that
+  executor: all 692 captured State/pending/logit fields and 256 IDs match in
+  each case. These are numerical witnesses, not a whole-source certificate.
+- [ ] Compare installed affine4 packed weight bytes and parameter offsets with
+  the pinned cold loader; the current ledger covers source coordinates only.
+- [ ] Match cold-load calibration, two-layer read-ahead and layer preparation
+  order, including resident HC parameters and startup memory peak.
+- [ ] Match C1 prompt ordering, admission, fill guard, pass length, end-row
+  limit and read-ahead decisions across more than the observed request.
+- [ ] Match staged decode/prompt rows and mixed-layer launch order with two or
+  more active streams; the 8K/64K numerical witnesses were C1.
+- [ ] Match GDN prompt front/chain/back operands, cuts and State-bank flips.
+- [ ] Match GDN collective pending-tree, replay, kept-row fold and prefix
+  acceptance at each selected branch.
+- [ ] Match HC prefill arithmetic, BF16 boundaries and selected row shapes.
+- [ ] Match HC decode async shared/register payload, generated layout and
+  actual selected specialization against the pinned original.
+- [ ] Match QMM input packing, reduction and projection dispatch for the
+  selected model and prompt/decode row shapes.
+- [ ] Match router scores, top-k ordering, grouped expert dispatch and MoE
+  reduction, including one mixed prompt/decode expert launch.
+- [ ] Match attention preparation, RoPE and KV8 quantization boundaries.
+- [ ] Match QSA pool, score/select and window-end context choice.
+- [ ] Match attention chunk matrix inputs, merge and KV-cache position/commit
+  transitions at the selected contexts.
+- [ ] Match SSD PLE lookup deduplication, forecast, read/staging order and
+  asynchronous read lifetime.
+- [ ] Match PLE embedding, gate, convolution and tail/history commit.
+- [ ] Match final mixer/head and greedy/stochastic sampling boundaries.
+- [ ] Match grammar masking, logprob capture and final token/logit publication
+  for the selected text request path.
+- [ ] Match constructor synthetic warm/reset and graph/eager route actually
+  selected by five-stream C1; keep separate MTP/vision work distinct.
+- [ ] Match pressure, eviction, waiting-stream and failed-request retirement.
+- [ ] Match interior kept-point snapshot, prefix reuse and resume transitions.
+- [ ] Build the entire current source coherently, then run focused CTest and
+  ASan/UBSan for changed lifetime, parser and metrics boundaries.
+- [ ] Compare matched State/logits/IDs on additional prepared inputs and
+  concurrently active requests, including mixed layers.
+- [ ] Compare matched State/logits/IDs near the 262144-token capacity.
+- [ ] Qualify numerical fault propagation, cancellation and resource/lease
+  retirement on actual GPU runs before declaring selected-path acceptance.
+- [ ] Compare repeated, storage-matched original/native prefill and decode
+  through 256K only after the source and correctness gates; isolate the C1
+  decode gap. A performance ratio is not source parity.
+
+
 ## Confirmed patched MLX baseline and completion checklist — 2026-10-09
 
 The comparison target is the complete TensorFold v0.6.1 source at
