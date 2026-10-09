@@ -1,0 +1,19 @@
+diff --git a/src/models/glm53/qwen_latent_prefill.hip.cpp b/src/models/glm53/qwen_latent_prefill.hip.cpp
+index c5e45b4e..b770f60a 100644
+--- a/src/models/glm53/qwen_latent_prefill.hip.cpp
++++ b/src/models/glm53/qwen_latent_prefill.hip.cpp
+@@ -145,9 +145,13 @@ __launch_bounds__(256,2) __global__ void latent_pv(
+         for(unsigned i=0;i<8;++i) {
+             unsigned head=h0+rb*16+2*i+half;
+             size_t at=(size_t)row*64+head;float maximum=stats[at*2],sum=stats[at*2+1];
++            const bool valid=isfinite(maximum) && sum>0;
++            /* A head has one final normalization for all 512 output values.
++             * Reuse its reciprocal across the four columns owned by this lane. */
++            const float inverse=valid?1.0f/sum:0.0f;
+ #pragma unroll
+             for(unsigned t=0;t<4;++t)
+-                out[at*512+(wave+t*8)*16+sub]=isfinite(maximum) && sum>0?acc[rb][t][i]/sum:0;
++                out[at*512+(wave+t*8)*16+sub]=valid?acc[rb][t][i]*inverse:0;
+         }
+     }
+ }

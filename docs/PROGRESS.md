@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash sparse-PV reciprocal trial —2026-10-09 UTC.
+Kyojin's one-denominator PV pattern suggests reusing a reciprocal across
+four outputs/head. The first-party HIP candidate changes only PV and lowers
+static instructions2212→1254/full divisions64→16 with no spills. Four .155
+synthetic cases pass150,136,532 checks and0/600 sampled FP64 flags. One
+same-input original16K/TG128 diagnostic has PV median3.246ms/call versus
+3.254ms parent, but a single5.385s call raises the PV sum8.184→13.529s;
+whole PP falls242.789→212.051t/s and generated IDs first differ at index19.
+No steady performance or quality-neutral gain is established. The patch,
+binary and trace are retained; active source/bench restore byte-exactly.
+Both .155 scopes strongly close with KFDempty/lease free. No reactive/.157
+change. [Full attribution and limits](GLM53-PV-RECIPROCAL.md).
+
 Flash compact routed capacity —2026-10-09 UTC.
 An original-weight count probe on .155 observes 336 routed calls at physical
 16K/TG128: paired IQ2 averages423.86 live tasks against611 slots and scaled

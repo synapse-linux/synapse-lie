@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 sparse-PV reciprocal scopes closed —2026-10-09 UTC.
+The synthetic and original16K model children/runners exit0 and independently
+strongly close at00:52:28 and00:55:26 UTC. The model's six stat fields are
+unchanged, owned identities/groups retire, KFD is empty, artifacts verify and
+the original52/110474256 lease is free. Peer start/final notices were
+attempted; MCP HTTP transport failed, so delivery is not claimed. The variant
+is rejected for numerical drift/no stable PV gain; active source and bench
+restore byte-exactly. No own GPU job or lease, .157, foreign action or cleanup
+remains. [Full result](GLM53-PV-RECIPROCAL.md).
+
 GLM .155 routed-count and capacity scopes closed —2026-10-09 UTC.
 The count-only diagnostic and bounded-capacity original16K runs exit
 child/runner0 and pass independent strong closure at00:39:06 and00:42:47 UTC.

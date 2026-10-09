@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The proposed PV denominator reuse now has a bounded original-format test.
+It removes three quarters of the compiled full-division sequences but leaves
+steady PV call time unchanged; one long call contaminates the complete model
+run and generated IDs diverge at token20. The candidate is rejected and the
+parent restored. [Static, numerical and model evidence](GLM53-PV-RECIPROCAL.md).
+
 The follow-up original-weight count probe shows that the compact expert
 dispatcher launched substantial empty work. A tighter exact C17 bound reduces
 the paired IQ2 grid611→539 and Q2 grid719→623 at the2048-token chunk. IQ2

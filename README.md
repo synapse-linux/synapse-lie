@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+A GLM sparse-PV reciprocal trial cut 64 compiled full-division sequences to16,
+but its original16K model run had no steady PV gain, a 5.385s PV outlier and
+generated-ID divergence at token20. The candidate was rejected; active source
+and benchmark are restored exactly. [Measured trial](docs/GLM53-PV-RECIPROCAL.md).
+
 GLM's compact original-format IQ2/Q2 expert task lists now use a tighter C17
 capacity bound. At the original16K/TG128 .155 diagnostic, paired IQ2 kernel
 time falls 11.207–11.523→10.550s, while complete prefill remains within the
