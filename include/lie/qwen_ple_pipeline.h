@@ -2,6 +2,7 @@
 #ifndef LIE_QWEN_PLE_PIPELINE_H
 #define LIE_QWEN_PLE_PIPELINE_H
 #include "lie/qwen_model_weights.h"
+#include "lie/qwen_modelopt_text_weights.h"
 #include "lie/read_ahead.h"
 #include "lie/io_pool.h"
 #include "lie/table_pages_io.h"
@@ -22,6 +23,9 @@ lie_qwen_ple_storage lie_qwen_ple_pipeline_storage(const lie_qwen_ple_pipeline *
  * SSD option still disables cold page prefetch/lock, including BF16, matching
  * the original engine's separate startup policy. */
 lie_qwen_ple_storage lie_qwen_ple_pipeline_table_storage(const lie_qwen_ple_pipeline *,uint32_t ordinal);
+/* Borrowed immutable table identity for loader binding; NULL for a missing
+ * ordinal. The pipeline and its catalogue must remain alive. */
+const lie_qwen_ple_weights *lie_qwen_ple_pipeline_table_binding(const lie_qwen_ple_pipeline *,uint32_t ordinal);
 typedef struct {
     uint64_t own_host_bytes,queue_bytes,worker_stack_bytes,total_bytes;
     uint32_t tables,background_workers;
@@ -48,8 +52,24 @@ typedef struct {
     lie_status status;lie_error error;
 } lie_qwen_ple_startup_state;
 lie_status lie_qwen_ple_pipeline_plan_storage(const lie_qwen_model_weights *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_storage,uint32_t deferred,lie_qwen_ple_pipeline_sizes *,lie_error *);
+/* ModelOpt uses the same mapped-row engine and reactive I/O policy. The
+ * caller owns every table binding, catalogue, direct queue and wake through
+ * checked pipeline close. Tables must follow PLE ordinal and borrow each
+ * catalogue n-gram. No SSD mode is selected for the ModelOpt path. */
+lie_status lie_qwen_ple_pipeline_plan_modelopt(const lie_qwen_modelopt_text_weights *,
+    const lie_qwen_ple_weights *const *,const lie_qwen_ple_pipeline_options *,
+    lie_qwen_ple_pipeline_sizes *,lie_error *);
+lie_status lie_qwen_ple_pipeline_create_modelopt_deferred(const lie_qwen_modelopt_text_weights *,
+    const lie_qwen_ple_weights *const *,lie_io *,lie_wake *,
+    const lie_qwen_ple_pipeline_options *,lie_qwen_ple_pipeline **,lie_error *);
+lie_status lie_qwen_ple_pipeline_pin_modelopt(lie_qwen_ple_pipeline *,
+    const lie_qwen_modelopt_text_weights *,lie_io *,uint32_t max_rows,lie_error *);
 lie_status lie_qwen_ple_pipeline_create_storage(const lie_qwen_model_weights *,lie_io *,lie_wake *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_storage,uint32_t deferred,lie_qwen_ple_pipeline **,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_plan_storage(const lie_qwen_model_weights *,lie_qwen_ple_storage,lie_qwen_ple_startup_sizes *,lie_error *);
+lie_status lie_qwen_ple_pipeline_startup_plan_modelopt(const lie_qwen_modelopt_text_weights *,
+    const lie_qwen_ple_weights *const *,lie_qwen_ple_startup_sizes *,lie_error *);
+lie_status lie_qwen_ple_pipeline_startup_bind_modelopt(lie_qwen_ple_pipeline *,
+    const lie_qwen_modelopt_text_weights *,lie_error *);
 /* Original complete-table cold startup, separate from sparse row futures.
  * Plan admits all simultaneously live temporary readers/buffers/stacks before
  * GPU/weight loading. Enable creates metadata only. Each table starts at its

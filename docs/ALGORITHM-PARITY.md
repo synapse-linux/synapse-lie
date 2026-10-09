@@ -1,6 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt mapped-table cold and reactive row path — 2026-10-09
+
+The shared C17 PLE pipeline now accepts ordered ModelOpt table bindings as a
+deferred mapped set. Its existing bounded I/O futures, worker admission,
+per-shard gather, page prefetch, optional lock, completed-row loan and
+retirement are reused without an MLX model-weight owner. It checks each table
+against the ModelOpt catalogue's n-gram identity, format and row count.
+
+The ModelOpt cold owner can attach that pipeline before loading. At each
+original PLE loading point it passes the three already-retired GPU-to-HOST
+hash vectors to the table binding, maps the table, reads optional scalars,
+then starts page prefetch. Success seals startup only after the entire cold
+resource chain retires; a failed load seals it as failed. The pipeline and
+bindings remain caller-owned, and readiness still requires page-read
+retirement. This removes the external mapped-table hook requirement for an
+attached pipeline, while optional draft hooks remain independent.
+
+The outer ModelOpt model owner still has to construct this set, admit a
+request, compute n-gram IDs, stage gathered rows on the GPU, bind all State
+and buffer loans, and inspect completed device faults. This is source-only:
+strict C17 syntax passed using a local CUDA API declaration stub; no target
+CUDA build, original-weight numerical result or benchmark was run.
+
 ## ModelOpt mapped n-gram table binding — 2026-10-09
 
 The ModelOpt PLE catalogue can now bind its exact checkpoint shard names,
@@ -182,11 +205,12 @@ two-layer ReadAhead queue, creator/source pins, persistent GPU array store,
 preparation scope and layer event window for the entire text load. It queues
 current and next decoder groups separately, marks source shards for page
 release, drops unused current results after layer submission, and admits
-ModelOpt PLE table map/prefetch through required external hooks. Checked close
+ModelOpt PLE table map/prefetch through an attached pipeline or external hooks. Checked close
 retires preparation loans before joining readers and retiring resident GPU
 arrays. The owner exposes completed source metadata only after a successful
-load. No outer ModelOpt forward/serving binder uses it yet, table mapping is
-still caller supplied, and CUDA/numerical/performance parity is unverified.
+load. No outer ModelOpt forward/serving binder uses it yet; the caller still
+owns table binding/pipeline construction, and CUDA/numerical/performance parity
+is unverified.
 
 ## Shared CUDA resident array owner — 2026-10-09
 

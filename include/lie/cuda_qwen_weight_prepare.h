@@ -253,6 +253,10 @@ lie_status lie_cuda_qwen_modelopt_tail_prepare(lie_cuda_qwen_weight_prepare *,
  * same checked view must then supply scale and resident projection loading. */
 lie_status lie_cuda_qwen_modelopt_ple_check(lie_cuda_qwen_weight_prepare *,
     const lie_qwen_modelopt_ple_view *,lie_error *);
+/* Publish the same retired GPU -> HOST constants to the shared mapped-table
+ * binding. No second checkpoint payload read or device synchronization. */
+lie_status lie_cuda_qwen_modelopt_ple_check_table(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_ple_view *,lie_qwen_ple_weights *,lie_error *);
 /* Original per-table scalar read; which=0 is weight_scale and which=1 is
  * weight_scale_2 for NVFP4 tables. Absent scalars resolve to 1. */
 lie_status lie_cuda_qwen_modelopt_ple_scale(lie_cuda_qwen_weight_prepare *,

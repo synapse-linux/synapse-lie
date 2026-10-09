@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_qwen_ple_pipeline_*_modelopt` borrows an ordinal-ordered table-binding
+set and the ModelOpt catalogue. Plan/create admit the same bounded mapped
+reader and reactive row futures as the MLX path; startup map requires the
+already-checked table binding and startup readiness requires every started
+page read to retire. `lie_cuda_modelopt_cold_attach_tables` borrows this
+pipeline and its mutable bindings after startup enable, checks their identity
+and shared reactor wake, then handles PLE map/start at the original cold-load
+points. The GPU constant
+bytes are published through `lie_cuda_qwen_modelopt_ple_check_table` without a
+second payload read. The caller closes cold, drains and closes the pipeline,
+then closes bindings and catalogue/index. Failed loads seal startup as failed.
+[Scope](ALGORITHM-PARITY.md#modelopt-mapped-table-cold-and-reactive-row-path--2026-10-09).
+
 `lie_qwen_ple_weights_open_modelopt` converts a borrowed ModelOpt PLE
 catalogue view into the shared C17 mapped HostTable binding. It owns affine
 shard views, borrows the index and n-gram plan, and checks that every physical
@@ -83,7 +96,8 @@ owned by the caller until the next layer/final mixer and stream completion.
 
 `lie_cuda_modelopt_cold_*` owns a one-shot ModelOpt text loading chain over
 the shared queued CUDA memory parent. The caller gives explicit Reader,
-read-ahead, source, resident and HOST metadata budgets, plus PLE table hooks.
+read-ahead, source, resident and HOST metadata budgets, plus an attached PLE
+table pipeline or explicit PLE hooks.
 `weights()` returns a borrowed pointer only after successful cold submission;
 the caller must retire all model/table borrowers before checked close.
 `snapshot()` separates layer submissions from GPU completion.

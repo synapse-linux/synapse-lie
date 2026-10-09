@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt mapped-table cold and reactive row path — 2026-10-09
+
+The shared C17 PLE I/O pipeline now admits ModelOpt's ordered mapped tables.
+The ModelOpt cold owner binds the checked GPU hash bytes to each table,
+maps it before optional scalar reads, starts prefetch afterward, and seals
+startup after the complete load. Sparse row futures and page-read retirement
+reuse the existing reactive path. The outer model still needs GPU row staging,
+State/buffer ownership and request completion. Strict local syntax passed;
+target CUDA/numerical tests remain deferred.
+
 ## ModelOpt mapped n-gram table binding — 2026-10-09
 
 The ModelOpt PLE catalogue now binds to the shared C17 mapped table reader
@@ -90,7 +100,7 @@ serving. Only local source checks have run; no CUDA or model result is claimed.
 
 A C17 owner now connects Reader, two-layer ReadAhead, GPU weight source,
 persistent arrays, the complete text preparation call order and checked
-retirement. PLE table map/prefetch stays an external hook. Outer forward,
+retirement. PLE table map/prefetch now has an attached pipeline path. Outer forward,
 serving admission and CUDA qualification are still open; this is local source
 conversion, not a successful original-weight inference run.
 

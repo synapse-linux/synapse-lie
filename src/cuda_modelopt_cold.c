@@ -16,7 +16,10 @@ struct lie_cuda_modelopt_cold {
     pthread_t owner;
     const lie_qwen_modelopt_text_weights *host;
     lie_cuda_memory *memory;
+    lie_wake *wake;
     lie_cuda_modelopt_cold_hooks hooks;
+    lie_qwen_ple_pipeline *tables;
+    lie_qwen_ple_weights *const *table_bindings;
     lie_cuda_modelopt_text_weights weights;
     lie_cuda_direct_reader *reader;
     lie_cuda_weight_ahead *backend;
@@ -87,7 +90,16 @@ static lie_status control(void *context,lie_cuda_modelopt_load_phase phase,uint3
         s=release_pages(r,e);if(s!=LIE_OK)return s;
         r->current=0;++r->layer_cursor;
         if((ordinal&7u)==7u) {s=lie_cuda_memory_empty(r->memory,e);if(s!=LIE_OK)return s;}
-    } else if(r->hooks.phase)return r->hooks.phase(r->hooks.context,phase,ordinal,e);
+    } else if(r->tables && phase==LIE_MODELOPT_LOAD_PLE_MAP) {
+        const lie_qwen_modelopt_ple_view *ple=lie_qwen_modelopt_text_weights_ple(r->host,ordinal);
+        if(!ple || !r->table_bindings || !r->table_bindings[ordinal])
+            return fail(e,LIE_INVALID,"Missing ModelOpt table at map point");
+        s=lie_cuda_qwen_modelopt_ple_check_table(r->prepare,ple,r->table_bindings[ordinal],e);
+        if(s!=LIE_OK)return s;
+        return lie_qwen_ple_pipeline_startup_map(r->tables,ordinal,e);
+    } else if(r->tables && phase==LIE_MODELOPT_LOAD_PLE_START)
+        return lie_qwen_ple_pipeline_startup_start(r->tables,ordinal,e);
+    else if(r->hooks.phase)return r->hooks.phase(r->hooks.context,phase,ordinal,e);
     else if(phase==LIE_MODELOPT_LOAD_PLE_MAP || phase==LIE_MODELOPT_LOAD_PLE_START)
         return fail(e,LIE_INVALID,"ModelOpt PLE requires mapped-table cold hooks");
     return LIE_OK;
@@ -100,8 +112,7 @@ lie_status lie_cuda_modelopt_cold_create(const lie_qwen_modelopt_text_weights *h
        o->abi_version!=LIE_CUDA_MODELOPT_COLD_ABI || o->struct_bytes!=sizeof(*o) ||
        !o->resident_arrays || !o->resident_bytes || !o->host_metadata_bytes || !o->reader_bytes ||
        !o->ahead_bytes || !o->backend_bytes || !o->source_bytes ||
-       (hooks && (hooks->abi_version!=LIE_CUDA_MODELOPT_COLD_ABI || hooks->struct_bytes!=sizeof(*hooks))) ||
-       (cfg->ple_count && (!hooks || !hooks->phase)))
+       (hooks && (hooks->abi_version!=LIE_CUDA_MODELOPT_COLD_ABI || hooks->struct_bytes!=sizeof(*hooks))))
         return fail(e,LIE_INVALID,"Invalid ModelOpt cold owner envelope or table hooks");
     lie_cache_pool_queue_status queues;
     lie_status s=lie_cuda_memory_snapshot_queues(memory,&queues,e);if(s!=LIE_OK)return s;
@@ -126,7 +137,7 @@ lie_status lie_cuda_modelopt_cold_create(const lie_qwen_modelopt_text_weights *h
         return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt cold metadata exceeds admitted envelope");
     lie_cuda_modelopt_cold *r=calloc(1,sizeof(*r));
     if(!r)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt cold owner");
-    *out=r;r->owner=pthread_self();r->host=host;r->memory=memory;r->scratch_capacity=scratch;r->shards=shards;
+    *out=r;r->owner=pthread_self();r->host=host;r->memory=memory;r->wake=wake;r->scratch_capacity=scratch;r->shards=shards;
     if(hooks)r->hooks=*hooks;
     r->weights=(lie_cuda_modelopt_text_weights){.abi_version=LIE_CUDA_MODELOPT_TEXT_LOAD_ABI,
         .struct_bytes=sizeof(r->weights),.layer_capacity=cfg->layers,.ple_capacity=cfg->ple_count};
@@ -168,13 +179,34 @@ lie_status lie_cuda_modelopt_cold_create(const lie_qwen_modelopt_text_weights *h
 failed:r->failed=1;return s;
 #undef CREATE
 }
+lie_status lie_cuda_modelopt_cold_attach_tables(lie_cuda_modelopt_cold *r,
+    lie_qwen_ple_pipeline *tables,lie_qwen_ple_weights *const *bindings,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->host);
+    if(!tables || !bindings || lie_qwen_ple_pipeline_wake(tables)!=r->wake ||
+       !cfg->ple_count || r->tables || r->loaded ||
+       r->layer_cursor || !r->prepare)
+        return fail(e,LIE_INVALID,"ModelOpt cold table owner is not attachable");
+    for(uint32_t i=0;i<cfg->ple_count;++i) {
+        const lie_qwen_modelopt_ple_view *view=lie_qwen_modelopt_text_weights_ple(r->host,i);
+        if(!view || !bindings[i] ||
+           lie_qwen_ple_pipeline_table_binding(tables,i)!=bindings[i] ||
+           lie_qwen_ple_weights_ngram(bindings[i])!=view->ngram)
+            return fail(e,LIE_INVALID,"ModelOpt cold table differs from catalogue");
+    }
+    s=lie_qwen_ple_pipeline_startup_bind_modelopt(tables,r->host,e);
+    if(s!=LIE_OK)return s;
+    r->tables=tables;r->table_bindings=bindings;return LIE_OK;
+}
 lie_status lie_cuda_modelopt_cold_load(lie_cuda_modelopt_cold *r,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
-    if(r->loaded || r->layer_cursor || !r->window || !r->prepare)
+    const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->host);
+    if(r->loaded || r->layer_cursor || !r->window || !r->prepare ||
+       (cfg->ple_count && !r->tables && !r->hooks.phase))
         return fail(e,LIE_INVALID,"ModelOpt cold owner is not fresh");
     lie_cuda_modelopt_load_control c={LIE_CUDA_MODELOPT_TEXT_LOAD_ABI,sizeof(c),r,control};
     s=lie_cuda_modelopt_text_load(r->prepare,r->host,&r->weights,&c,e);
-    if(s!=LIE_OK) {r->failed=1;return s;}
+    if(s!=LIE_OK) goto failed;
     /* All loader-only borrowers retire before resident spans are published.
      * The resident store keeps the same shared compute queue pinned. */
     s=lie_cuda_qwen_weight_prepare_close(&r->prepare,e);if(s!=LIE_OK)goto failed;
@@ -194,8 +226,17 @@ lie_status lie_cuda_modelopt_cold_load(lie_cuda_modelopt_cold *r,lie_error *e) {
         s=lie_cuda_memory_unpin(r->memory,e);if(s!=LIE_OK)goto failed;
         r->compute_pin=0;
     }
+    if(r->tables) {
+        s=lie_qwen_ple_pipeline_startup_seal(r->tables,1,e);
+        if(s!=LIE_OK)goto failed;
+    }
     r->loaded=1;return LIE_OK;
-failed:r->failed=1;return s;
+failed:
+    if(r->tables) {
+        lie_error ignored={0};
+        (void)lie_qwen_ple_pipeline_startup_seal(r->tables,0,&ignored);
+    }
+    r->failed=1;return s;
 }
 const lie_cuda_modelopt_text_weights *lie_cuda_modelopt_cold_weights(const lie_cuda_modelopt_cold *r) {
     return r && r->loaded && !r->failed?&r->weights:NULL;

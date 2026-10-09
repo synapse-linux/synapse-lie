@@ -1309,6 +1309,19 @@ lie_status lie_cuda_qwen_modelopt_ple_check(lie_cuda_qwen_weight_prepare *p,
     p->verified_modelopt_ple=host;return LIE_OK;
 failed:p->failed=1;return s;
 }
+lie_status lie_cuda_qwen_modelopt_ple_check_table(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_ple_view *host,lie_qwen_ple_weights *table,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || host!=p->verified_modelopt_ple || !table ||
+       lie_qwen_ple_weights_ngram(table)!=host->ngram)
+        return fail(e,LIE_INVALID,"ModelOpt mapped table lacks the checked PLE view");
+    lie_qwen_ple_constant_views views={0};
+    for(uint32_t i=0;i<3;++i) {
+        views.data[i]=p->constant_bytes[i];
+        views.bytes[i]=(size_t)host->constant[i].info->bytes;
+    }
+    return lie_qwen_ple_weights_check_views(table,&views,e);
+}
 lie_status lie_cuda_qwen_ple_check(lie_cuda_qwen_weight_prepare *p,const lie_qwen_model_weights *model,uint32_t ordinal,lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
     const lie_qwen_ple_weights *host=lie_qwen_model_weights_ple(model,ordinal);

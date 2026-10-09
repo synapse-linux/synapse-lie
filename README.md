@@ -1,9 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The shared C17 PLE I/O pipeline now accepts ModelOpt mapped tables and its
+cold owner can drive their original check, map, scalar and prefetch order.
+Reactive row futures are available to the future outer ModelOpt model owner;
+GPU row staging and completed inference are still pending.
+[Parity scope](docs/ALGORITHM-PARITY.md#modelopt-mapped-table-cold-and-reactive-row-path--2026-10-09).
+
 ModelOpt n-gram shard metadata now binds to the shared C17 mapped HostTable
-reader for affine4, BF16, FP8 and NVFP4 tables. The binding does not yet wire
-the ModelOpt cold-load hooks or stage rows for inference.
+reader for affine4, BF16, FP8 and NVFP4 tables. GPU row staging for inference
+is still pending.
 [Parity scope](docs/ALGORITHM-PARITY.md#modelopt-mapped-n-gram-table-binding--2026-10-09).
 
 The ModelOpt serial decode GDN now binds directly to the original State's
@@ -63,16 +69,17 @@ still needs to allocate/bind State and buffers and call this composition.
 
 The first complete ModelOpt text cold-load resource chain now has a C17
 owner: one Reader, two-layer read-ahead, source/preparation scope, resident GPU
-arrays and checked retirement. The caller still supplies n-gram table mapping
-and prefetch, and the outer model forward and serving binder remain open.
+arrays and checked retirement. An attached ModelOpt table pipeline now supplies
+n-gram map/prefetch; the outer model forward and serving binder remain open.
 Local source syntax is the only current verification.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-cold-load-resource-owner--2026-10-09).
 
 The shared CUDA resident store now owns persistent GPU arrays for native
 model loaders. It supplies the ModelOpt preparation callbacks and retains
-partial allocations for checked cleanup. The ModelOpt cold owner still needs
-to bind it with Reader, read-ahead and table mapping; no GPU run has qualified
-this path. [Scope](docs/ALGORITHM-PARITY.md#shared-cuda-resident-array-owner--2026-10-09).
+partial allocations for checked cleanup. The ModelOpt cold owner now binds it
+with Reader, read-ahead and an optional attached table pipeline; no GPU run
+has qualified this path.
+[Scope](docs/ALGORITHM-PARITY.md#shared-cuda-resident-array-owner--2026-10-09).
 
 The CUDA direct Reader backend is now available independently of the MLX
 weight store for the coming ModelOpt cold owner. It retains the original
