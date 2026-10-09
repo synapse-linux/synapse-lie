@@ -21,6 +21,7 @@ typedef struct {
     lie_cuda_modelopt_resource_options resources;
     lie_cuda_modelopt_decode_options decode;
     lie_cuda_modelopt_prefill_options prefill;
+    /* Both immutable sampler profiles must match for one serial request. */
     lie_wake_options completion_wake;
     uint64_t table_startup_budget_bytes,metadata_budget_bytes;
     uint32_t lock_tables;

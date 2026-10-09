@@ -8,6 +8,8 @@ with repeated one-row `serial_decode` windows. It uses the original pending
 token, count bound and EOS check; each sampled token is copied out before its
 decode result loan retires. A client `take` is required before the next window
 is admitted, preserving LIE's inference backpressure. The original Python
+sampling profile is the same across prompt and decode; model admission rejects
+different profiles before startup. The original Python
 implementation synchronizes around wall-clock measurement; this C17 source
 does not provide that benchmark timer. Grammar masks, probability capture,
 callbacks, cancellation and speculative MTP remain outside this path.
