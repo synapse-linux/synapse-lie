@@ -7775,3 +7775,8 @@ fixes and documentation. No remote build, GPU run, active runtime replacement,
 push or gh-pages publication is performed. The direct Gufo v2 EOS contract and
 matched original-weight GPU qualification remain open. The separately
 published gh-pages snapshot `13b78db2` is unchanged by this source integration.
+
+Follow-up `7262b380` also removes the reference v1 runtime warning that suggested
+the unimplemented v2 default. Its corpus contract passes both host and strict
+ASan/UBSan/LeakSanitizer runs. The receipt appends the follow-up's source hashes,
+commands and exits while retaining the original source/archive bindings.
