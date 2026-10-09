@@ -114,6 +114,13 @@ unstable and not a substitute for the latest `.157` 11.896 tok/s control. MTP ch
 the number and width of trunk forwards; kernel-by-kernel optimization and MTP
 acceptance must be measured separately.
 
+An offline role-by-role read of that `.155` decode trace assigns 5.655 s to
+Q8 vectors. The apparent 1.914 s DSA-output role contains one 1.403 s GPU
+dispatch at step 6/layer 3; its other 1,407 calls sum to 0.511 s. Steadier
+Q8 costs are KDA output (0.812 s), KDA value (0.721 s) and shared gate/up
+(0.535 s). The outlier remains in the saved decode rate, and its cause is
+unmeasured. [Exact grid-to-role attribution](GLM53-DECODE-Q8-ROLES.md).
+
 Sources: [saved stage trace](../config/glm53-index-wmma-bound-model16k-r2-attribution.json),
 [same-binary repeat and variance](GLM53-INDEX-WMMA-BOUND.md),
 [LIE routed implementation](../src/models/glm53/qwen_routed.hip.cpp),

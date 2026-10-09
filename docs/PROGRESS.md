@@ -1128,6 +1128,16 @@ candidate pass, plus the current non-finite and tie behavior; its performance
 is unmeasured. No .157 job was started for this analysis.
 [Proof and source contract](GLM53-INDEX-WMMA-BOUND.md).
 
+GLM Q8 decode roles attributed offline — 2026-10-09 UTC.
+A streaming reader reclassifies all 56,320 saved original-model `.155` Q8
+vector launches into C17 projection roles across 128 complete decode steps;
+its sums reproduce the recorded 5.654797 s stage exactly. The 1.914 s DSA
+output role includes one 1.402567 s launch at step 6/layer 3; the other
+1,407 calls total 0.511029 s. More stable Q8 surfaces are KDA output
+0.812 s, KDA value 0.721 s and shared gate/up 0.535 s. The outlier stays in
+the published TG; no cause, new GPU result or .157 action is claimed.
+[Role table and reproducible command](GLM53-DECODE-Q8-ROLES.md).
+
 Flash index exact-refinement geometry —2026-10-09 UTC.
 An eight-wave-per-score CTA candidate preserves every F32 score against the
 retained one-wave refinement kernel. Five paired .155 measurements at the
