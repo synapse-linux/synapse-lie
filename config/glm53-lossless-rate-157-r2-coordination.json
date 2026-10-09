@@ -33,5 +33,12 @@
   "gpu_admitted": false,
   "remote_stage_started": false,
   "future_grant": false,
-  "note": "Qwen3.6 and Strix exact replies are observed in their owner session logs. Q2/main reply remains unobserved. No GLM remote stage or GPU admission follows; current-boot KFD, registry, model-stat and five-original-lease checks remain required."
+  "superseded_before_admission": {
+    "intervening_window": "halo-optimized-core19-q2-full-20261009-r4",
+    "intervening_event": "window_admit",
+    "intervening_at_utc": "2026-10-09T16:09:53.033104+00:00",
+    "registry_sha256_at_read_only_check": "3c32f75ff9ff70dd2ddbc69ee61ebf3afab0a8c82c8fef59fc0e89f710bb8989",
+    "admission_receipt_sha256": "9f2df5b79366bcb7c1c1f820bbc07ff4534e3038adbb7a2b1fb29b6114b17717"
+  },
+  "note": "Qwen3.6 and Strix exact r2 replies remain valid historical evidence, including the user-relayed Qwen3.6 declaration. Q2/main r2 reply was unobserved, and Q2 r4 was admitted before GLM. No GLM remote stage or GPU admission occurred. A later GLM window requires a new frozen plan after Q2 strong closure and fresh peer declarations plus current-boot KFD, registry, model-stat and five-original-lease checks."
 }

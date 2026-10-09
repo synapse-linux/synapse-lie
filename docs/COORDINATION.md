@@ -3,12 +3,17 @@
 The Q2/main owner subsequently froze
 `halo-optimized-core19-q2-full-20261009-r4` plan SHA256
 `02820b51e3048c2fabfb4d756c9c87fb5882d7b5fa8ea9ff5dd5c068187c63e5`.
+Read-only `.157` registry inspection confirms its `window_admit` at
+16:09:53 UTC on the same boot, making the unstaged GLM r2 rate plan stale
+for GPU admission. Qwen3.6's exact r2 NON USE, also relayed directly by the
+user, remains historical evidence rather than a grant for a later plan.
+[Admission observation](../evidence/glm53-q2-r4-admission-observed-20261009.json).
 GLM has [declared exact non-use](../config/glm53-non-use-157-halo-q2-core19-r4.json)
 from stage through its three final notices; the declaration was queued
 successfully as message `01a1216a-6e6c-7c72-8d33-87a2424cc3a4` and a
 SHA-pinned local copy was sent to the owner. GLM's r2 plan remains local-only
-and cannot be admitted across any intervening Q2 registry event. No future
-GLM grant is inferred.
+and is superseded for admission. No future GLM grant is inferred; wait for
+Q2 strong closure before freezing a successor.
 
 Current GLM rate handover (2026-10-09): the frozen
 [lossless-only r2 plan](../config/glm53-lossless-rate-157-r2-plan.json)

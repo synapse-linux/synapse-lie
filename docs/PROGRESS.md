@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM r2 rate plan superseded by Q2 admission — 2026-10-09 UTC
+
+Read-only `.157` registry inspection confirms Q2's r4 `window_admit` at
+16:09:53 UTC, before any GLM r2 remote stage or lease. The user-relayed
+Qwen3.6 exact r2 NON USE is recorded as historical evidence; it does not
+carry to a later GLM plan. GLM continues exact NON USE for Q2 r4 and will
+freeze the next rate plan only after Q2's strong closure. No GLM GPU rate
+or numerical result is claimed. [Registry observation](../evidence/glm53-q2-r4-admission-observed-20261009.json),
+[coordination state](../config/glm53-lossless-rate-157-r2-coordination.json).
+
 ## GLM four-row prefill scorer and Q2 r4 handover — 2026-10-09 UTC
 
 The default-OFF [four-row F32 candidate](GLM53-INDEX-ROW4.md) reuses a

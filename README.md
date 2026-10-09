@@ -1,8 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-GLM's [lossless 16K rate comparison](config/glm53-lossless-rate-157-r2-plan.json)
-is prepared from saved, SHA-pinned binaries but has not run on .157; Q2's
-r4 window currently takes precedence. The earlier eight-command gate was
+GLM's saved-binary lossless 16K rate comparison has not run on .157; its
+[r2 plan](config/glm53-lossless-rate-157-r2-plan.json) was superseded when
+Q2's r4 window was admitted. The next plan awaits Q2 strong closure. The
+earlier eight-command gate was
 superseded after its F16 Q2 arm diverged in the .155 original-model check.
 An independent [four-row F32 prefill scorer](docs/GLM53-INDEX-ROW4.md) is
 default OFF and compiles locally with GPU masked. Its GPU numerical and
