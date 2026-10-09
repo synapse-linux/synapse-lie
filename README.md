@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+A default-OFF GLM routed PREFILL candidate skips activation LDS writes for
+complete 16-row expert tail tiles that the existing kernel already excludes
+from WMMA. Matched gfx1151 builds keep the active IQ2/Q2 kernel instruction
+count, VGPR and spill footprint; a numerical fixture is frozen but unrun.
+No GPU speedup or quality claim follows from this static screen.
+[Source proof and next numerical gate](docs/GLM53-ROUTED-PADDED-ACT.md).
+
 An opt-in GLM sparse-PV experiment moves the softmax denominator calculation
 from QK into PV, which already evaluates the score exponentials. The disabled
 gfx1151 kernels remain instruction-identical; the candidate compiles without

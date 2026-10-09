@@ -1,0 +1,223 @@
+{
+  "schema": "synapse-lie.glm53-routed-padded-activation-static.v1",
+  "target": "gfx1151",
+  "gpu_executed": false,
+  "variants": {
+    "base": {
+      "object_sha256": "e77d0029774fa3f9ee76ea0e07119d9f15904b83f9998626fe3e27791bc3e6b6",
+      "device_bundle_sha256": "bca9dbc33b9a3d69e9d27ed54a78da42e4ef7bd3a2a9c5ed51e0b2542814fdc8",
+      "kernels": {
+        "IQ2-BN16-single": {
+          "instruction_count": 1131,
+          "lds_store_static": 8,
+          "lds_load_static": 21,
+          "global_load_static": 39,
+          "vgpr": 84,
+          "private_bytes": 0,
+          "machine_code_sha256": "fc13d8610b0acfa8719df38b09e40aaabb4e5a2df9c5240eecf25895f2a9c500"
+        },
+        "IQ2-BN48-single": {
+          "instruction_count": 2762,
+          "lds_store_static": 29,
+          "lds_load_static": 65,
+          "global_load_static": 86,
+          "vgpr": 138,
+          "private_bytes": 0,
+          "machine_code_sha256": "4637bf45fa45c3cc30cca113c91b7c5bbf294fe4d72c4775b4658d5597dca993"
+        },
+        "IQ2-BN64-single": {
+          "instruction_count": 3494,
+          "lds_store_static": 37,
+          "lds_load_static": 85,
+          "global_load_static": 106,
+          "vgpr": 154,
+          "private_bytes": 0,
+          "machine_code_sha256": "5b9f5542474ba3ad7ee8e94041628b42250647fbd6a85c352efa8292d231dc0d"
+        },
+        "IQ2-BN16-pair": {
+          "instruction_count": 790,
+          "lds_store_static": 8,
+          "lds_load_static": 18,
+          "global_load_static": 25,
+          "vgpr": 82,
+          "private_bytes": 0,
+          "machine_code_sha256": "693ca5409c9371d6a9f2f9fbe0ec97674e6b7c1866a102c883cec0bcfa4bde8c"
+        },
+        "IQ2-BN48-pair": {
+          "instruction_count": 1529,
+          "lds_store_static": 17,
+          "lds_load_static": 42,
+          "global_load_static": 32,
+          "vgpr": 94,
+          "private_bytes": 0,
+          "machine_code_sha256": "e1c49a5a6a2078c4daf5d566b12373d8dc593daddd8b5ba7d52edc4353d6e391"
+        },
+        "IQ2-BN64-pair": {
+          "instruction_count": 1866,
+          "lds_store_static": 21,
+          "lds_load_static": 54,
+          "global_load_static": 34,
+          "vgpr": 102,
+          "private_bytes": 0,
+          "machine_code_sha256": "e0e82e75c9a6f4dc1202ee9475561caef085f9bfea1957b8dd365c4e6f0b6364"
+        },
+        "Q2-BN16-single": {
+          "instruction_count": 1182,
+          "lds_store_static": 8,
+          "lds_load_static": 22,
+          "global_load_static": 35,
+          "vgpr": 86,
+          "private_bytes": 0,
+          "machine_code_sha256": "e80b1d7da38d6557862ddd235ae5ca8c03c18ed7f2a002f6150dca56d3e61068"
+        },
+        "Q2-BN48-single": {
+          "instruction_count": 2916,
+          "lds_store_static": 29,
+          "lds_load_static": 66,
+          "global_load_static": 98,
+          "vgpr": 96,
+          "private_bytes": 0,
+          "machine_code_sha256": "0072688463a9b726eb8a8fddf32179a8c8004c815a4527ad874ea61329cf22d7"
+        }
+      }
+    },
+    "candidate": {
+      "object_sha256": "60e3a4dd9887c23a82662f0b8d745af142db659e13a392dfdaf81184b4c56df6",
+      "device_bundle_sha256": "d4147033e5a497ea0150f901e1c07c0183abb29223cc09abbe7399d65f93b709",
+      "kernels": {
+        "IQ2-BN16-single": {
+          "instruction_count": 1131,
+          "lds_store_static": 8,
+          "lds_load_static": 21,
+          "global_load_static": 39,
+          "vgpr": 84,
+          "private_bytes": 0,
+          "machine_code_sha256": "c4c9a16dae0724baeff916ba082a49796c61056bc60459345fd722370858ed4e"
+        },
+        "IQ2-BN48-single": {
+          "instruction_count": 2762,
+          "lds_store_static": 29,
+          "lds_load_static": 65,
+          "global_load_static": 86,
+          "vgpr": 138,
+          "private_bytes": 0,
+          "machine_code_sha256": "997304525f81ffa7245051f2e0518a0719100ee5839bf9ae2ecbea9148c0bf0a"
+        },
+        "IQ2-BN64-single": {
+          "instruction_count": 3494,
+          "lds_store_static": 37,
+          "lds_load_static": 85,
+          "global_load_static": 106,
+          "vgpr": 154,
+          "private_bytes": 0,
+          "machine_code_sha256": "ef9c5b3e7715878fed961933257547efdacb397f4d34415d091cdf473d457ee6"
+        },
+        "IQ2-BN16-pair": {
+          "instruction_count": 790,
+          "lds_store_static": 8,
+          "lds_load_static": 18,
+          "global_load_static": 25,
+          "vgpr": 82,
+          "private_bytes": 0,
+          "machine_code_sha256": "c13dc9f0589593229cb5a3f5bac187ca169235160866cb99e7dcd24c4a59ffc9"
+        },
+        "IQ2-BN48-pair": {
+          "instruction_count": 1529,
+          "lds_store_static": 17,
+          "lds_load_static": 42,
+          "global_load_static": 32,
+          "vgpr": 94,
+          "private_bytes": 0,
+          "machine_code_sha256": "3db4350b60c07573525e81f6dcaf9ca6fe93fb3dc83a60fbb633ffca00df5c51"
+        },
+        "IQ2-BN64-pair": {
+          "instruction_count": 1866,
+          "lds_store_static": 21,
+          "lds_load_static": 54,
+          "global_load_static": 34,
+          "vgpr": 102,
+          "private_bytes": 0,
+          "machine_code_sha256": "d24aa69f1a88fc9c8804f03c737d0c215bfa8b9377d5d1e019c013f3b77c100a"
+        },
+        "Q2-BN16-single": {
+          "instruction_count": 1182,
+          "lds_store_static": 8,
+          "lds_load_static": 22,
+          "global_load_static": 35,
+          "vgpr": 86,
+          "private_bytes": 0,
+          "machine_code_sha256": "19bfcb227c7abd1551f1c28e9eacab870225fb63ca0bdd2bc2082df7c9d5d3ab"
+        },
+        "Q2-BN48-single": {
+          "instruction_count": 2916,
+          "lds_store_static": 29,
+          "lds_load_static": 66,
+          "global_load_static": 98,
+          "vgpr": 96,
+          "private_bytes": 0,
+          "machine_code_sha256": "42f4428faa477beec2272acb1f077861755d73a59c07312bc096ef0f3459bb2c"
+        }
+      }
+    }
+  },
+  "build_exit_codes": {
+    "base_configure": 0,
+    "base_build": 0,
+    "candidate_configure": 0,
+    "candidate_build": 0
+  },
+  "initial_missing_evidence_dir_exit_codes": {
+    "base_configure": 1,
+    "candidate_configure": 1
+  },
+  "work_bound": {
+    "source": "evidence/glm53-routed-count-model16k-155-r1/command.stderr",
+    "calls": 336,
+    "assignments_per_call": 16384,
+    "expert_count": 288,
+    "max_16_row_wmma_tiles_per_call": 1294,
+    "explanation": "sum_e ceil(assignments_e/16) <= floor((A+15*E)/16); padded bucket rows are multiples of 16 and the existing live_tok_tiles guard omits the unused final token tiles from WMMA, but the baseline still stores their zero activations in LDS",
+    "pair_BN64": {
+      "live_tasks_mean": 423.86011904761904,
+      "tile_capacity_mean": 1695.4404761904761,
+      "minimum_unused_16_row_tiles_mean": 401.44047619047615,
+      "minimum_unused_tile_fraction_mean": 0.23677650842244954
+    },
+    "down_BN48": {
+      "live_tasks_mean": 505.0892857142857,
+      "tile_capacity_mean": 1515.267857142857,
+      "minimum_unused_16_row_tiles_mean": 221.2678571428571,
+      "minimum_unused_tile_fraction_mean": 0.14602557303635613
+    },
+    "interpretation": "A lower bound on activation LDS store opportunities in the saved count distribution, not a cycle or throughput estimate; true active tiles require per-expert row counts."
+  },
+  "numerical_fixture": {
+    "path": "run/glm53-routed-pad-lds-r1/numeric-ready/test_glm53_numeric_gpu",
+    "sha256": "0c4f201e6d5af527442c319018e754e993a40646ed302b29a257ee1b9f40fc9a",
+    "built_offline_exit_code": 0,
+    "gpu_executed": false,
+    "next_args": [
+      "--compact-experts-only"
+    ]
+  },
+  "host_ctest": {
+    "focused_passed": 2,
+    "exit_code": 0,
+    "log": "evidence/glm53-routed-pad-lds-local-r1/candidate-host-ctest.log"
+  },
+  "command_failures": [
+    {
+      "operation": "initial configure log redirection before mkdir",
+      "base_exit_code": 1,
+      "candidate_exit_code": 1,
+      "stderr": "No such file or directory"
+    },
+    {
+      "operation": "combined numerical/host target build with mistaken test_glm53_compact_layout target name",
+      "exit_code": 2,
+      "log": "evidence/glm53-routed-pad-lds-local-r1/candidate-fixture-build.log",
+      "numerical_fixture_target_built": true,
+      "corrected_host_build_exit_code": 0
+    }
+  ]
+}

@@ -63,6 +63,15 @@
     "saved_scalar_bench_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
     "gate": "Compare full original-format component arrays and existing FP64 diagnostics before timing. A whole-model pair follows only if the component improves without numerical regression."
   },
+  "priority_4_routed_padded_activation_stores": {
+    "source_option": "LIE_GLM53_ROUTED_SKIP_PADDED_ACT=ON",
+    "source_path": "src/models/glm53/qwen_routed_body.hip.inc",
+    "numerical_fixture": "run/glm53-routed-pad-lds-r1/numeric-ready/test_glm53_numeric_gpu",
+    "numerical_fixture_sha256": "26bdeef460973580934dd1be2004d46b748498f5e5dff4f00a39e7c3e6273db5",
+    "numerical_fixture_args": ["--compact-experts-only"],
+    "static_evidence": "evidence/glm53-routed-pad-lds-local-r1/static.json",
+    "gate": "Use the corrected saved fixture; the initial unrun fixture was superseded after the separate-IQ2 guard review. Qualify original-format full arrays and error first. Only then build a matched original-model bench pair on exact 16384 physical IDs and compare routed component plus complete PP/TG on the same admitted GPU host. No performance result exists."
+  },
   "not_an_admission_or_reservation": true,
   "remote_gpu_build": false,
   "model_conversion": false,

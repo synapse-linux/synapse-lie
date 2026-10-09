@@ -79,8 +79,13 @@ dispatcher launched substantial empty work. A tighter exact C17 bound reduces
 the paired IQ2 grid611→539 and Q2 grid719→623 at the2048-token chunk. IQ2
 kernel sum falls11.207–11.523→10.550s at16K, but whole prefill remains
 inside the saved control interval. The actual lists still average424/505
-tasks, so a format-preserving persistent dispatcher is a distinct next
-hypothesis; no Kyojin EXL3 decoder is adopted.
+tasks, so a format-preserving persistent dispatcher is a distinct hypothesis;
+no Kyojin EXL3 decoder is adopted. Source review corrects a tempting but
+false attribution: the existing `live_tok_tiles` branch already skips WMMA
+for complete empty tail tiles. Their activation staging still writes zeros,
+and a default-OFF [LDS-tail candidate](GLM53-ROUTED-PADDED-ACT.md) omits those
+writes with unchanged compiled register/spill footprint. Its numerical and
+runtime effects remain untested.
 [Proof and complete observation](GLM53-ROUTED-CAPACITY.md).
 
 The matrix-shaped DSA indexer transfer remains default OFF. A follow-up

@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM routed expert LDS-tail candidate prepared locally — 2026-10-09 UTC
+
+The saved original16K count probe averages 423.86 BN64 IQ2 pair tasks and
+505.09 BN48 Q2 down tasks per routed call. The current kernel already skips
+WMMA for complete unused 16-row tail tiles, so that apparent task-capacity
+waste is not a WMMA opportunity. A default-OFF PREFILL candidate instead
+skips zero-activation LDS writes for precisely those tiles. The count and
+288-expert bound imply at least 23.7%/14.6% unused task tile slots in the
+mean pair/down call; that does not predict cycles saved. Matched offline
+gfx1151 builds exit0/0 and retain the active kernels' static instructions,
+VGPR and zero-spill footprint. The existing compact-expert numerical fixture
+builds offline, SHA256 `26bdeef460973580934dd1be2004d46b748498f5e5dff4f00a39e7c3e6273db5`;
+focused host CTest passes2/2. An initial combined build command exits2
+because it names a nonexistent host target, then the corrected target build
+exits0; both logs and actual codes are retained. Source review also caught
+an unsafe first guard for separate IQ2, which still consumes complete tiles;
+the corrected option preserves those stores and changes only three paired/down
+device bodies. The superseded fixture was never run. No GPU fixture or model run
+occurs under GLM's exact `.157` NON USE for the current Core-19 window.
+[Mechanism and gate](GLM53-ROUTED-PADDED-ACT.md).
+
 ## GLM sparse PV denominator reuse prepared locally — 2026-10-09 UTC
 
 A default-OFF, PREFILL-only two-pass attention candidate removes QK's

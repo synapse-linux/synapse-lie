@@ -240,7 +240,22 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
     a_src[i] = src >= 0 ? x + (static_cast<std::size_t>(src) * k) + (sub * 8)
                         : nullptr;
     // s_act[(kb * 4 + quarter) * kActStride + t]
+    // Paired IQ2 and scaled Q2 skip complete 16-row tail tiles in the WMMA
+    // loop. Their zero activations are never read, so the optional prefill
+    // experiment avoids writing them into LDS on every K stage.
+#if LIE_GLM53_ROUTED_SKIP_PADDED_ACT
+    if constexpr ((kPair || ((kQ5 || kQ8 || kQ2) && BN >= 48)) &&
+                  kTokTiles > 1) {
+      a_slot[i] = (chunk < kActChunks && c_row < bucket_rows)
+                      ? (sub * kActStride) + t
+                      : -1;
+    } else {
+      // The separate IQ2 specialization still reads its complete tile.
+      a_slot[i] = chunk < kActChunks ? (sub * kActStride) + t : -1;
+    }
+#else
     a_slot[i] = chunk < kActChunks ? (sub * kActStride) + t : -1;
+#endif
   }
 
   const auto swizzle = [](int row, int c) {
