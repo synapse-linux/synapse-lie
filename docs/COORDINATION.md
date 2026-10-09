@@ -5,10 +5,30 @@ The GLM Q8 placement r1 component has a frozen local plan SHA256
 Three plan-specific NON USE requests were queued successfully to Q2/main,
 Qwen3.6 and Strix Point; the queue IDs and exit codes are retained in the
 [coordination record](../config/glm53-q8-placement-157-r1-coordination.json).
-The read-thread MCP transport failed, so no peer reply is claimed yet. No
-remote stage, GPU job, FD, lease, waiter or reservation exists for GLM. Fresh
-peer declarations and same-boot five-FD admission remain necessary.
-[Frozen scope and artifacts](../config/glm53-q8-placement-157-r1-plan.json).
+All three exact replies were observed: Qwen3.6 and Strix Point in
+their read-only session logs, Q2/main by direct thread delivery. The latter
+was ACKed with a queued message. The read-thread MCP transport failed, but
+that does not erase the observed replies. A [read-only preflight](../evidence/glm53-q8-placement-157-r1-preflight.json)
+confirmed the same boot, Q2 recheck release at the registry tail, empty
+global KFD, unchanged original model stat and five lease identities, CPU below
+98 °C and more than 16 GiB available. It also hashes the remote release
+receipt to `34538bf74e11cc9390e14bc7ab45c46e17c1a1689c914584ccb6bdafec62ca25`.
+The SHA-pinned bundle was then staged before five-FD acquisition, contrary
+to the frozen plan's stricter stage gate. The runner subsequently acquired
+all five original FDs, rechecked registry/KFD/model, and ran the component
+and separate report with exit 0. Its release SHA256 is
+`dfcc5fea0d7bf408341016b7d5aef524f5a6a461f0c259e5d6037047fb7054eb`;
+the read-only post-release strong-closure SHA256 is
+`5cbfa28817c1b856708f37a6b09eb22929b2d0a430a15c3c68172a32e89554ae`.
+The independent review verifies all 13 collected artifact hashes and both
+command exits; two scans find no owned process group and empty KFD, with five
+original lease identities reacquirable, original model stat unchanged and
+ports 8000/19880 free. Three final notices queued exit 0. GLM now has no
+remote job, FD, lease, waiter, reservation or future grant. The stage-order
+deviation remains explicit; see the [full result](GLM53-Q8-PLACEMENT-RESULTS.md)
+and [frozen scope](../config/glm53-q8-placement-157-r1-plan.json). A correction
+describing that deviation was queued to the same three peers with exit 0;
+message IDs are in the coordination record.
 
 For Q2/main's `halo-q2-prefill-recheck-20261009-r1` plan SHA256
 `7f159a80cba369bdfa6ec50a17b5f6fafc3d48beb40ff2c484c1e8201a175147`,
@@ -26,8 +46,9 @@ independent review exit 0, strong closure SHA256
 `378aecfd508aeed24a1c5c1b71f8f61c0fab5f696c4c5dc727af29d70fd32a08`
 and five-FD release SHA256
 `34538bf74e11cc9390e14bc7ab45c46e17c1a1689c914584ccb6bdafec62ca25`.
-Its retained receipt is not present in this worktree, so these are owner
-reports rather than independently checked local hashes. The owner reports
+Its retained receipt is not present in this worktree; a later read-only remote
+preflight independently matched its release hash and registry event. The
+remaining run/review/closure details are owner reports. The owner reports
 KFD empty, ports 8000/19880 free, unchanged model stats and all five original
 leases released. GLM has no `.157` job, FD, lease, waiter or reservation;
 another GPU run requires fresh coordination and admission.

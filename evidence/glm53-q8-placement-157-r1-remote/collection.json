@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-09T20:11:47.874542+00:00",
+  "artifacts": {
+    "preflight.json": "f0888ed4fdf0d8bef272aeb53aab8942bca2967d2e52a053ac3d76fcca128a2c",
+    "admission.json": "28576b59c53b77a23914cee1dcd2a4dbb833eadb0e0ba85fbe65d76dd7bfb140",
+    "q8-placement.stdout": "f6a23fb9e68f97e4dde39165b4f122bc880aae89b2dd74b00f60c38624722f62",
+    "q8-placement.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "q8-placement.child.json": "725991cca9179200811e5ad0d3257774759da92bff309940015f65c6e6f1bdf0",
+    "q8-placement.result.json": "f523dfb02a239dde3b8f0dafecdd5e56dcf79bf7e9299c5326df9818a65742e8",
+    "q8-placement.postflight.json": "15d7ada2ca2527a6abef9a55ce1c862c284a87c84fd0cfd82e57d1127433566d",
+    "q8-report.stdout": "63678b211d2910bedd974cf88a229fc3b8c6c034a5af087506c685f3487f80df",
+    "q8-report.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "q8-report.child.json": "933cab53c628820657592c894a6e9c8ae24fbe3d334f7f10f115fed1539185f2",
+    "q8-placement-report.json": "16de0ccc79d6117edbc73dc53ea0cfe1e48a2bd0387aa9076a8beded66744b09",
+    "q8-report.result.json": "d66a5eda09ae95cd5ad3b9143e1a4ac0ca5b666c4e6ae7285cd4386fe6052ca0",
+    "q8-report.postflight.json": "9873f076f276e01722416c2da10d350673e141175f8a25befaab2ac949c77717"
+  },
+  "closure_error": null,
+  "all_commands_passed": true
+}

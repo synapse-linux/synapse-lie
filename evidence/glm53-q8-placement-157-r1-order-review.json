@@ -1,0 +1,163 @@
+{
+  "interpretation": "Same-order strata have only three or four observations per arm. Retain all outliers and original medians; neither stratum alone proves model-level speedup.",
+  "primary_report_sha256": "16de0ccc79d6117edbc73dc53ea0cfe1e48a2bd0387aa9076a8beded66744b09",
+  "raw_log_sha256": "f6a23fb9e68f97e4dde39165b4f122bc880aae89b2dd74b00f60c38624722f62",
+  "retained_rounds_per_role": 7,
+  "roles": {
+    "attn_output": {
+      "outliers_retained": [
+        {
+          "arm": "mapped",
+          "elapsed_ms": 265.030243,
+          "order": 1,
+          "round": 3
+        }
+      ],
+      "primary_copied_over_mapped": 1.0180232178748698,
+      "same_order": {
+        "0": {
+          "copied_ms": 1.40095401,
+          "copied_n": 3,
+          "copied_over_mapped": 1.0019882789270762,
+          "mapped_ms": 1.3981740500000002,
+          "mapped_n": 4
+        },
+        "1": {
+          "copied_ms": 1.41909397,
+          "copied_n": 4,
+          "copied_over_mapped": 1.0258943010053467,
+          "mapped_ms": 1.38327503,
+          "mapped_n": 3
+        }
+      },
+      "second_over_first": 1.0095648821477017
+    },
+    "ffn_down_shexp": {
+      "outliers_retained": [],
+      "primary_copied_over_mapped": 1.3441889667636309,
+      "same_order": {
+        "0": {
+          "copied_ms": 0.151875004,
+          "copied_n": 3,
+          "copied_over_mapped": 0.9748418784049381,
+          "mapped_ms": 0.155794501,
+          "mapped_n": 4
+        },
+        "1": {
+          "copied_ms": 0.2096934985,
+          "copied_n": 4,
+          "copied_over_mapped": 0.98691830757512,
+          "mapped_ms": 0.212473005,
+          "mapped_n": 3
+        }
+      },
+      "second_over_first": 1.356938453864197
+    },
+    "ffn_gate_shexp": {
+      "outliers_retained": [],
+      "primary_copied_over_mapped": 1.3257045365948605,
+      "same_order": {
+        "0": {
+          "copied_ms": 0.149715006,
+          "copied_n": 3,
+          "copied_over_mapped": 0.9738543296048435,
+          "mapped_ms": 0.1537344975,
+          "mapped_n": 4
+        },
+        "1": {
+          "copied_ms": 0.20695350299999998,
+          "copied_n": 4,
+          "copied_over_mapped": 0.9898576487306491,
+          "mapped_ms": 0.209074005,
+          "mapped_n": 3
+        }
+      },
+      "second_over_first": 1.368106942428261
+    },
+    "ffn_up_shexp": {
+      "outliers_retained": [],
+      "primary_copied_over_mapped": 1.3081175410302626,
+      "same_order": {
+        "0": {
+          "copied_ms": 0.150114998,
+          "copied_n": 3,
+          "copied_over_mapped": 0.9549603776682429,
+          "mapped_ms": 0.1571950015,
+          "mapped_n": 4
+        },
+        "1": {
+          "copied_ms": 0.2071134965,
+          "copied_n": 4,
+          "copied_over_mapped": 0.9908172368594993,
+          "mapped_ms": 0.209032997,
+          "mapped_n": 3
+        }
+      },
+      "second_over_first": 1.3443879344527114
+    },
+    "kda_output": {
+      "outliers_retained": [],
+      "primary_copied_over_mapped": 1.0153042221075563,
+      "same_order": {
+        "0": {
+          "copied_ms": 0.696097016,
+          "copied_n": 3,
+          "copied_over_mapped": 1.0092794640591427,
+          "mapped_ms": 0.6896969975,
+          "mapped_n": 4
+        },
+        "1": {
+          "copied_ms": 0.6980575025,
+          "copied_n": 4,
+          "copied_over_mapped": 1.015419840243832,
+          "mapped_ms": 0.687457025,
+          "mapped_n": 3
+        }
+      },
+      "second_over_first": 1.0071004534878076
+    },
+    "kda_v": {
+      "outliers_retained": [],
+      "primary_copied_over_mapped": 1.0006843588881091,
+      "same_order": {
+        "0": {
+          "copied_ms": 0.643378973,
+          "copied_n": 3,
+          "copied_over_mapped": 1.0004976020974985,
+          "mapped_ms": 0.6430589855,
+          "mapped_n": 4
+        },
+        "1": {
+          "copied_ms": 0.643239021,
+          "copied_n": 4,
+          "copied_over_mapped": 1.0009648127218345,
+          "mapped_ms": 0.642619014,
+          "mapped_n": 3
+        }
+      },
+      "second_over_first": 0.9995026912388695
+    },
+    "output": {
+      "outliers_retained": [],
+      "primary_copied_over_mapped": 1.010315203548449,
+      "same_order": {
+        "0": {
+          "copied_ms": 2.91462398,
+          "copied_n": 3,
+          "copied_over_mapped": 1.010147318720026,
+          "mapped_ms": 2.88534546,
+          "mapped_n": 4
+        },
+        "1": {
+          "copied_ms": 2.91638398,
+          "copied_n": 4,
+          "copied_over_mapped": 1.0121743580349345,
+          "mapped_ms": 2.88130593,
+          "mapped_n": 3
+        }
+      },
+      "second_over_first": 1.004765051889374
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-placement-order-review.v1"
+}

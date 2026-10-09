@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM Q8 mapped-versus-device component prepared offline
 
+The original-model .157 r1 component is now complete. All 28 F32 output
+pairs are exact and all 126 raw timings are retained. Large Q8 roles show
+no consistent copied-weight gain; the apparent 31–34% shared-expert copy
+regression in the primary arm medians is confounded by measurement order.
+See the [complete result and same-order table](GLM53-Q8-PLACEMENT-RESULTS.md).
+The preparation and static gate below remain historical context.
+
 The saved decode trace establishes substantial time in native ROCm Q8_0
 vector kernels, but it cannot separate arithmetic from delivery of packed
 weights. The original provider registers the complete GGUF mapping with
@@ -52,12 +59,13 @@ The fixture is built only with the default-OFF CMake option
 report tool pass with GPU visibility masked. A catalog-only check confirms
 all 28 selected tensor names, types and dimensions. **No GPU or model
 payload was accessed**
-for this preparation, so there is no placement result yet. Running it on
-`.157` requires a new coordinated lease. The
+for this preparation. The later .157 result is linked above. Running it on
+`.157` required a new coordinated lease. The
 [original-model r1 plan](../config/glm53-q8-placement-157-r1-plan.json) now
 pins the existing fixture binary and one component command. Plan-specific
-NON USE requests were queued to the three peer owners; their replies and a
-fresh five-FD admission remain pending. Queue acceptance is not a GPU grant.
+NON USE requests were queued to the three peer owners and all three exact
+replies were observed. Fresh five-FD admission, execution, independent
+review, strong closure and three final notices are recorded in the result.
 
 The [offline priority join](../config/glm53-q8-placement-priority.json)
 cross-checks all 19 roles in the saved original-model 16K/TG128 decode trace

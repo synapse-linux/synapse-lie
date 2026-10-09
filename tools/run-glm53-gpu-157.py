@@ -54,7 +54,8 @@ STAGE_NAMES = ("numeric", "control", "candidate", "numeric-control",
                "lossless-head64", "numeric-head64", "quality-lossless-head64",
                "quality-lossless-imports", "quality-all-imports",
                "core-saved-index-control", "core-lossless-imports",
-               "core-all-imports", "core-lossless-head64")
+               "core-all-imports", "core-lossless-head64",
+               "q8-placement", "q8-report")
 
 
 def model_stat(path):

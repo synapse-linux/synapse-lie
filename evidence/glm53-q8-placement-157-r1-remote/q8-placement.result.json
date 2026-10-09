@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-placement-20261009-r1/q8-placement",
+    "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf"
+  ],
+  "exit_code": 0,
+  "guard_reason": null,
+  "started": "2026-10-09T20:11:09.296171+00:00",
+  "finished": "2026-10-09T20:11:47.353633+00:00",
+  "cpu_peak": 60.125
+}

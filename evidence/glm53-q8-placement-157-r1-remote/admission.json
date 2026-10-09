@@ -1,0 +1,15 @@
+{
+  "event": "window_admit",
+  "owner": "synapse-lie-glm",
+  "label": "glm53-q8-placement-20261009-r1",
+  "at": "2026-10-09T20:11:09.294067+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-placement-20261009-r1/evidence/admission.json",
+  "plan_sha256": "e7880c7ade384760754f460f7d6da30345a11d8459b6cc07f732d319f0202e46",
+  "supervisor": {
+    "pid": 391223,
+    "state": "R",
+    "group": 391220,
+    "start": 13630207
+  }
+}

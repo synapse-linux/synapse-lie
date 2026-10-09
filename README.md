@@ -89,10 +89,11 @@ maps the decode roles to original weights. These reviews ran no GPU job or
 promoted option.
 
 The [original-Q8 placement component](docs/GLM53-Q8-PLACEMENT-COMPONENT.md)
-now covers 28 tensors in seven leading decode roles with the same native
-ROCm Q8 vector function as the saved control. Its masked build and strict
-report-schema checks pass; mapped-versus-copied speed and 1M fit remain
-unmeasured.
+measured 28 tensors in seven leading decode roles on .157 with the same native
+ROCm Q8 vector function as the saved control. All F32 output pairs match;
+the [same-order analysis](docs/GLM53-Q8-PLACEMENT-RESULTS.md) finds no
+consistent material benefit from copying weights. Model-level PP/TG and 1M
+fit remain unmeasured.
 
 For long contexts, a [query-tiled DSA score-backing audit](docs/GLM53-INDEX-SCORE-TILING.md)
 identifies a source-level route from a 2 GiB score buffer to 512 MiB at 1M

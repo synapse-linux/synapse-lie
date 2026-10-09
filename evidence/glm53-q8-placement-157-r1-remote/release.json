@@ -1,0 +1,25 @@
+{
+  "event": "window_release",
+  "owner": "synapse-lie-glm",
+  "label": "glm53-q8-placement-20261009-r1",
+  "at": "2026-10-09T20:11:47.875002+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-placement-20261009-r1/evidence/release.json",
+  "collection_sha256": "81a9b0681d75517bc8689fcfa227af95d247e32dc4a29f99ff46f9a6d159903a",
+  "command_results": {
+    "q8-placement": {
+      "exit_code": 0,
+      "passed": true,
+      "continue_after": true,
+      "fp64_diagnostic": false
+    },
+    "q8-report": {
+      "exit_code": 0,
+      "passed": true,
+      "continue_after": true,
+      "fp64_diagnostic": false
+    }
+  },
+  "failure": null,
+  "closure_error": null
+}

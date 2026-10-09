@@ -1,32 +1,99 @@
 {
+  "collection_sha256": "81a9b0681d75517bc8689fcfa227af95d247e32dc4a29f99ff46f9a6d159903a",
+  "component_exit_code": 0,
+  "current_state": "strongly_closed_released_three_final_notices_queued_no_glm_gpu_job_or_lease",
+  "exact_output_pairs": 28,
+  "final_notices": {
+    "q2_main": {
+      "queue_exit_code": 0,
+      "queue_message_id": "01a1224d-66d4-7f92-aae8-1200201ca599"
+    },
+    "qwen36": {
+      "queue_exit_code": 0,
+      "queue_message_id": "01a1224d-66f9-7a73-b797-b83948dfa669"
+    },
+    "strix_point": {
+      "queue_exit_code": 0,
+      "queue_message_id": "01a1224d-6718-7613-9dd8-a0f90461c8bf"
+    }
+  },
   "frozen_plan_sha256": "15898cec4c01c46a42f103ad6d577d9b870f44726c2a6c49551dba4463430f2b",
   "future_grant": false,
-  "gpu_admitted": false,
-  "next_gate": "observe three plan-specific exact NON USE declarations and current same-boot release, then fresh five-FD/KFD/model-stat admission before remote stage",
+  "gpu_admitted": true,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "406b240bc17d3b2697ea97f89c0fe1b1dcb5d0816a0500878badc08a611626de",
+  "next_gate": "no active GLM window; any model-level PP/TG or high-context placement trial requires a new frozen plan and fresh admission",
   "own_job_fd_lease_waiter_reservation": false,
   "owners": {
     "q2_main": {
-      "exact_nonuse_observed": false,
+      "ack_queue_exit_code": 0,
+      "ack_queue_message_id": "01a12246-d180-7480-8b11-ba5999b444d1",
+      "declaration_source": "codex_tui send_message_to_thread delivered in this conversation",
+      "declaration_text": "EXACT NON USE .157 for glm53-q8-placement-20261009-r1 plan SHA256 15898cec4c01c46a42f103ad6d577d9b870f44726c2a6c49551dba4463430f2b through remote stage/model registration, 28 output pairs/126 raw timings, collection/hash, independent review, owned PID/start group/container retirement, strong closure, five FD release and three notices; no future grant.",
+      "exact_nonuse_observed": true,
       "queue_exit_code": 0,
       "queue_message_id": "01a12244-4b62-7791-ba0c-f8cce3d9c8a8",
       "thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
     },
     "qwen36": {
-      "exact_nonuse_observed": false,
+      "declaration_file_sha256": "1ddbfcd243ed65c0c705cc02367cab6746a11e3e1a9dbcc9d4343c9a5b87ec8b",
+      "declaration_message_id": "msg_0f592e27abe2f96a016ac948e2317487d285da1dcb2ebc2e00",
+      "declaration_source": "/home/paperboy/.codex/sessions/2026/10/02/rollout-2026-10-02T01-50-41-01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3.jsonl",
+      "exact_nonuse_observed": true,
       "queue_exit_code": 0,
       "queue_message_id": "01a12244-4b7f-7eb3-8881-ef07a70b489e",
       "thread_id": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
     },
     "strix_point": {
-      "exact_nonuse_observed": false,
+      "declaration_message_id": "msg_0f592e27abe2f96a016ac948c9b0c087d2a18a746ea69feac9",
+      "declaration_source": "/home/paperboy/.codex/sessions/2026/10/02/rollout-2026-10-02T09-10-17-01a0fb73-1367-7313-b771-6e721a4155bc.jsonl",
+      "exact_nonuse_observed": true,
       "queue_exit_code": 0,
       "queue_message_id": "01a12244-4ba5-7c40-bb04-bbe14eebb43d",
       "thread_id": "01a0fb73-1367-7313-b771-6e721a4155bc"
     }
   },
-  "read_thread_transport": "failed HTTP request to local codex_tui MCP for all three owners; queue acceptance is not acknowledgment",
-  "remote_stage_started": false,
+  "preflight_readonly": {
+    "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "cpu_below_98_c": true,
+    "five_lease_identities_unchanged": true,
+    "kfd_empty": true,
+    "locks_acquired": false,
+    "memory_above_16_gib": true,
+    "model_stat_unchanged": true,
+    "predecessor_release_sha256": "34538bf74e11cc9390e14bc7ab45c46e17c1a1689c914584ccb6bdafec62ca25",
+    "receipt": "evidence/glm53-q8-placement-157-r1-preflight.json",
+    "registry_sha256": "c3b5dfcb050812f8fdf56313cae8f19a7b812106c95fceeb7e153e93b009edb8",
+    "sha256": "c75687a7d110f102a6af1a9c48a60fb31d061e976333930d9c149171dda68ee4"
+  },
+  "protocol_deviation": {
+    "correction_queued": {
+      "q2_main": {
+        "queue_exit_code": 0,
+        "queue_message_id": "01a1224f-3578-7c02-9aa7-25baac13ab0f"
+      },
+      "qwen36": {
+        "queue_exit_code": 0,
+        "queue_message_id": "01a1224f-3595-74e2-85a6-99931209d95d"
+      },
+      "strix_point": {
+        "queue_exit_code": 0,
+        "queue_message_id": "01a1224f-35b4-7410-88dd-7e3c745497e7"
+      }
+    },
+    "description": "The SHA-pinned local bundle was copied to the remote run directory after all three exact NON USE replies and read-only preflight, but before the runner acquired five original FDs and appended window_admit. This conflicts with the frozen plan field no_remote_stage_until_admission. No GPU process, model registration, remote build or model payload read occurred before five-FD acquisition. Retain the deviation; do not call the window fully plan-conformant.",
+    "gpu_measurement_begun_only_after_five_fd_admission": true,
+    "kind": "stage_before_five_fd_admission"
+  },
+  "raw_timing_samples": 126,
+  "read_thread_transport": "MCP read_thread failed; Qwen3.6 and Strix Point replies observed in read-only Codex session logs; Q2/main declaration delivered directly and ACK queued.",
+  "release_sha256": "dfcc5fea0d7bf408341016b7d5aef524f5a6a461f0c259e5d6037047fb7054eb",
+  "remote_stage_started": true,
+  "report_exit_code": 0,
   "requests_queued_on_utc": "2026-10-09",
   "run_id": "glm53-q8-placement-20261009-r1",
-  "schema": "synapse-lie.glm53-q8-placement-157-coordination.v1"
+  "runner_exit_code": 0,
+  "schema": "synapse-lie.glm53-q8-placement-157-coordination.v1",
+  "stage_plan_sha256": "e7880c7ade384760754f460f7d6da30345a11d8459b6cc07f732d319f0202e46",
+  "strong_closure_sha256": "5cbfa28817c1b856708f37a6b09eb22929b2d0a430a15c3c68172a32e89554ae"
 }

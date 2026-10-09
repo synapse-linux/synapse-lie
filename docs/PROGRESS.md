@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-Q8 placement measured on .157 — 2026-10-09 UTC
+
+The same-kernel, original-weight Q8 mapped-versus-copied component completes
+under a fresh five-lease window. Both commands exit 0; 28 complete F32 output
+pairs match and all 126 raw timing samples and 13 artifact hashes verify.
+The primary report's apparent 31–34% copy regression on three shared-expert
+roles is explained by a large first-versus-second measurement effect and an
+odd number of retained alternating rounds. At equal order the differences
+are small and inconsistent. Larger roles show no consistent copied-weight
+gain. One mapped DSA output sample of 265.030243 ms remains in the raw data.
+The independent report reproduces byte for byte; two closure scans find KFD
+empty and owned processes retired, with all five lease identities free.
+Three final notices were queued. No full-model PP/TG or high-context fit
+claim follows. [Complete values and interpretation](GLM53-Q8-PLACEMENT-RESULTS.md).
+
 ## GLM bounded DSA score tiles compile offline — 2026-10-09 UTC
 
 A default-OFF 512-query candidate now bounds the score allocation at long
