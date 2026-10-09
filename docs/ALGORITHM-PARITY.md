@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **24 checked, 21 open**. Two checks expose previously
+Current checklist: **25 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,12 +12,13 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update: selected grammar masking, accepted-row logprob capture
-and token publication now have a direct **source-level** caller-order review.
-The core and collective benchmark also refuse simultaneous structured grammar
-and logprobs, as pinned `FlashNextEngine.generate` does.
-Current-build masked values, captures and concurrent request retirement stay
-open. The preceding ordinary QMM 16/32-slice source change is `4f686207`.
+Latest checkbox update: the actual collective benchmark selects the native
+CUDA weight loader, whose read-ahead enumerates the pinned Python reader's
+canonical chosen `layers.{i}.` domains and optional `mtp.` domain in original
+checkpoint order, excluding mapped n-gram tables. The direct-reader fallback
+plan uses the same selected layer bound. This is source-level selection only;
+installed weight bytes, scheduling, startup peak and GPU acceptance remain
+open. The prior source correction is `8a85ed83`.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -37,12 +38,18 @@ and the text frontend on their separate tracks.
   each case. These are numerical witnesses, not a whole-source certificate.
 - [ ] Compare installed affine4 packed weight bytes and parameter offsets with
   the pinned cold loader; the current ledger covers source coordinates only.
+- [x] Select the pinned cold reader's canonical chosen layer names in the
+  actual native benchmark. `synapse-lie-bench` enables the native loading
+  target and calls `lie_cuda_qwen_weights_load_native_tables`; that loader
+  queues each current and following layer separately using
+  `lie_qwen_weight_ahead_layer`, which walks original checkpoint order and
+  excludes mapped n-gram table tensors. The fallback reservation is bounded
+  to those same canonical `layers.{i}.` names, plus selected global/MTP
+  sources. This is a source-level name/route gate, not an installed-reader
+  timing or byte-equivalence result.
 - [ ] Match cold-load calibration, two-layer read-ahead and layer preparation
-  order, including resident HC parameters and startup memory peak. The native
-  direct-reader fallback plan now limits `layers.{i}.` names to the same
-  canonical selected layer indices as `_Reader.layer_names`; this removes
-  over-reservation for unrelated checkpoint layers. Installed packed bytes,
-  scheduling and peak allocation still require qualification.
+  order, including resident HC parameters and startup memory peak. Installed
+  packed bytes, scheduling and peak allocation still require qualification.
 - [ ] Match C1 prompt ordering, admission, fill guard, pass length, end-row
   limit and read-ahead decisions across more than the observed request.
 - [x] Preserve one C1 admission/`make_room` decision across consecutive

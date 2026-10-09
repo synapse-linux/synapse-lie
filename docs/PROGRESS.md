@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX native cold-loader route checklist — 2026-10-10
+
+The [active 1:1 roadmap](ALGORITHM-PARITY.md) now separates the selected
+read-ahead name/route gate from installed weight-byte and memory-peak
+acceptance. The actual collective benchmark selects the native CUDA loader;
+its current/next layer queues enumerate canonical checkpoint names in
+original index order and omit mapped n-gram tables, matching the pinned
+`_Reader.layer_names` selection. The preceding `8a85ed83` correction also
+bounds direct-reader fallback reservation to selected canonical layers.
+The roadmap is **25 checked, 21 open**. This source review ran no build,
+CTest, GPU command or benchmark; cold-load equivalence remains open.
+
 ## Patched MLX cold-loader selected-layer admission — 2026-10-10
 
 The native direct-reader fallback plan now considers only canonical
