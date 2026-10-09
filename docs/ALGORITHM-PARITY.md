@@ -238,6 +238,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   removing one separate scan launch per linear layer. This changes only LIE's
   fault observation, not the original DeltaNet arithmetic. CUDA compilation,
   injected-fault equivalence and net performance remain unverified.
+- [x] A hash-pinned source verifier confirms that the serial GDN recurrent
+  update is text-identical to the patched original and that its chain/replay
+  CUDA bodies are text-identical after removing only native guards and fault
+  observations. The selected NK16/NV48 launch keeps one 1024-thread block per
+  value head. Generated code, runtime State values and other GDN paths remain
+  open. [Verifier](../tools/verify_gdn_serial_source.py) and
+  [receipt](benchmarks/2026-10-09/mlx-gdn-serial-source-r1.json).
 - [x] The selected one-row serial text attention gate now consumes the
   completed attention status in its existing upstream check. The gate records
   the exact attention bits plus its upstream bit, and the unchanged post-gate
@@ -2360,9 +2367,13 @@ Earlier source-stage lists below retain their historical scope.
   its first three 8k output positions; full logits were not captured at 64k.
 - [ ] Close the measured decode and 64k prefill gaps against the original and
   establish repeatable performance; one faster observed 8k prefill is insufficient.
-- [ ] Complete intermediate context points and extend actual physical prompt
-  coverage through 128k and 256k before assessing 1M. Logical State capacity or
-  a CLI limit is not an executed prompt.
+- [x] Execute one actual physical 131072-token and one 260095-token prompt
+  against current native and pinned original, with all 2048 output IDs equal.
+  These are single observations and do not establish intermediate numerical
+  equality or repeatable timing.
+- [ ] Complete the missing physical 16K/32K points and matched-storage repeats
+  before assessing 1M. Logical State capacity or a CLI limit is not an
+  executed prompt.
 - [ ] Qualify remaining serial/collective branches, prefix reuse, pressure,
   cancellation/fault behavior and optional grammar/probability artifact paths.
   The current AR benchmark build has XGrammar disabled.

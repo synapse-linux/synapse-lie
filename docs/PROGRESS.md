@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Serial GDN source identity — 2026-10-09
+
+The selected serial GDN update, chain and replay numerical CUDA bodies match
+the pinned patched original after excluding only native guard/fault code. A
+hash-pinned verifier rejects a mutated update expression; the NK16/NV48 launch
+keeps the original 1024-thread-per-value-head geometry. This closes a source
+body account, not generated-code, intermediate-State or throughput acceptance.
+No CUDA build or GPU run occurred in this check.
+[Verifier and receipt](benchmarks/2026-10-09/mlx-gdn-serial-source-r1.json).
+
 ## Current serial State/logit diagnostic source — 2026-10-09
 
 The retained 128K observer targets the historical `lie_cuda_qwen_state_resolve`,
