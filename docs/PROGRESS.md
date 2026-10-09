@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q8 full-graph cost boundary — 2026-10-09 UTC
+
+An offline replay of the saved original-model profiler puts all decode
+activation packing at 0.121765 s, versus 5.654797 s of Q8 vector kernels.
+The complete copy trace records no host-to-device transfer; it cannot
+measure demand reads from mapped weights. Q8 weight reads, scale and dot
+therefore still need kernel-level attribution. See the
+[Q8 traffic audit](GLM53-Q8-DECODE-TRAFFIC.md).
+
+## GLM Q8 pointer-step static screen — 2026-10-09 UTC
+
+An isolated gfx1151 build of the original-Q8 one-row decode loop replaces
+its per-iteration weight-address multiply with bounded pointer advances.
+The 65 accepted widths preserve lane/block order. The loop drops from 33 to
+32 static instructions and 18 to 15 VGPR while retaining four global loads
+and two native dot4 operations. No GPU execution or numerical output is
+qualified; the active model path is unchanged. See the
+[Q8 traffic audit and evidence](GLM53-Q8-DECODE-TRAFFIC.md).
+
 ## GLM Q8 placement report corrected offline — 2026-10-09 UTC
 
 The report tool now emits explicit same-order ratios and labels its old

@@ -11,6 +11,18 @@ It counts the **packed tensor footprint addressed once per call**, not the
 device's measured DRAM traffic. Repeated header loads, cache hits, memory
 transactions and occupancy are not in these traces.
 
+The saved full-model 16K/TG128 profiler already separates activation packing
+from Q8 vector execution. In decode, **all** activation-packing formats and
+roles together take 0.121765 s across 65,664 launches, only 0.69% of the
+17.685 s executor time; Q8 vectors take 5.654797 s across 56,320 launches.
+Q8-only packing is a subset of that 0.121765 s. In prefill, all activation
+packing takes 1.822 s, while dense Q8 I8 kernels take 7.374 s. The complete
+memory-copy trace has no host-to-device copy record; after decode begins it
+records 128 device-to-host copies totaling 0.001628 s. The profiler does not
+record demand reads of mapped Q8 weights as copies. Weight reads, scale and
+integer dot remain inside the Q8 kernel and cannot be separated from this
+trace. [Offline phase/copy receipt](../evidence/glm53-q8-graph-cost-offline-r1.json).
+
 ## ROCm arithmetic and weight placement
 
 Q8 time does not mean that LIE bypasses ROCm. The frozen `.157` binaries
@@ -183,6 +195,22 @@ other opcode names are identical. This eliminates a proposed load-count gain
 before GPU testing. The active kernel is unchanged; no numerical, latency or
 rate result is claimed. [Reapplicable patch](../experiments/glm53-q8-wordload.patch),
 [masked build and opcode receipt](../evidence/glm53-q8-wordload-static-r1.json).
+
+A third local, GPU-masked screen changes only the original Q8_0 one-row
+vector loop's address calculation. It starts at the same weight and Q8_1
+activation blocks, then advances their pointers by eight blocks only when
+another block is in range. The Q8 dot, scale, accumulation and reduction
+expressions are unchanged; the 65 accepted Q8 widths and all 32 lanes visit
+the same block indices. The local control's complete function encoding
+matches the earlier retained control. On gfx1151 the candidate removes the
+per-iteration 64-bit weight-address multiply, but adds pointer increments:
+the selected steady loop has **32 rather than 33** static instructions, the
+complete function 149 rather than 151, VGPR use 15 rather than 18, SGPR use
+26 rather than 24, and neither image spills. Both still use four global loads
+and two native dot4 operations per iteration. This is a small static result,
+with no GPU numerical or performance run; it does not reduce weight traffic
+and stays outside the active model path. [Reapplicable patch](../experiments/glm53-q8-pointer-step.patch)
+and [code-object receipt](../evidence/glm53-q8-pointer-step-static-r1.json).
 
 For GLM decode, measure a Q8 change against its unchanged one-row control
 on the large KDA output/value and DSA output shapes first, with exact output

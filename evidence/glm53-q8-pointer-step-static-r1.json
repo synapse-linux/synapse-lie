@@ -1,0 +1,102 @@
+{
+  "candidate": {
+    "function_encoding_sha256": "73be791b3a173f78870a1212df5b2afc989c05be8f2200719109de3ce3265f9c",
+    "function_instructions": 149,
+    "metadata": {
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 26,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 15,
+      "vgpr_spill_count": 0
+    },
+    "steady_loop_instructions": 32,
+    "steady_loop_ops": {
+      "global_load_b32": 1,
+      "global_load_b64": 2,
+      "global_load_d16_b16": 1,
+      "s_and_not1_b32": 1,
+      "s_cbranch_execnz": 1,
+      "s_delay_alu": 5,
+      "s_or_b32": 1,
+      "s_waitcnt": 3,
+      "v_add_co_ci_u32_e64": 4,
+      "v_add_co_u32": 4,
+      "v_add_nc_u32_e32": 1,
+      "v_cmp_le_u32_e64": 1,
+      "v_cvt_f32_f16_e32": 2,
+      "v_cvt_f32_i32_e32": 1,
+      "v_dot4_i32_i8": 2,
+      "v_fmac_f32_e32": 1,
+      "v_mul_f32_e32": 1
+    }
+  },
+  "candidate_compile_exit_code": 0,
+  "checks": {
+    "65_width_lane_order_same": true,
+    "control_loop_33_candidate_32": true,
+    "four_global_loads_each": true,
+    "no_private_or_register_spill": true,
+    "two_native_dot4_each": true,
+    "weight_address_mad_removed_from_candidate_loop": true
+  },
+  "compile_flags": "-D__HIP_ROCclr__=1 -I src/models/glm53 -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx1151 -Wall -Wextra -Wpedantic -Werror -fno-common -Wno-unused-function; candidate adds -isystem .deps/glm53-q8-pointer-step-probe before -isystem .deps/glm53-qwen-quant-kernels-v2; control uses the pinned include directory only",
+  "control": {
+    "function_encoding_sha256": "c07e1b7f4ab40b3d9f10727c108903d5f8030b434876ec3ba2fb2565945ad69a",
+    "function_instructions": 151,
+    "metadata": {
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 24,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 18,
+      "vgpr_spill_count": 0
+    },
+    "steady_loop_instructions": 33,
+    "steady_loop_ops": {
+      "global_load_b32": 1,
+      "global_load_b64": 2,
+      "global_load_d16_b16": 1,
+      "s_and_not1_b32": 1,
+      "s_cbranch_execnz": 1,
+      "s_clause": 1,
+      "s_delay_alu": 5,
+      "s_or_b32": 1,
+      "s_waitcnt": 3,
+      "v_add_co_ci_u32_e64": 3,
+      "v_add_co_u32": 3,
+      "v_add_nc_u32_e32": 2,
+      "v_cmp_le_u32_e32": 1,
+      "v_cvt_f32_f16_e32": 2,
+      "v_cvt_f32_i32_e32": 1,
+      "v_dot4_i32_i8": 2,
+      "v_fmac_f32_e32": 1,
+      "v_mad_i64_i32": 1,
+      "v_mul_f32_e32": 1
+    }
+  },
+  "control_compile_exit_code": 0,
+  "control_matches_retained_prior_image": true,
+  "extraction": "llvm-objcopy dumps .hip_fatbin from each host object; clang-offload-bundler --unbundle --type=o selects hipv4-amdgcn-amd-amdhsa--gfx1151 from that section. Both corrected extraction commands exit 0.",
+  "failed_exploratory_extraction": {
+    "direct_object_unbundle_exit_code": 1,
+    "reason": "The HIP bundle is inside the object .hip_fatbin section; extracting that section and unbundling it exits 0."
+  },
+  "gpu_visibility_masked": true,
+  "limitations": [
+    "No GPU numerical comparison or model outputs. Pointer helper copies the original Q8 load and arithmetic expressions; bitwise identity remains to be tested.",
+    "One fewer static loop instruction does not prove a runtime speedup. Packed-weight traffic is unchanged.",
+    "The single pre-existing DSA outlier remains in saved rates and is not removed."
+  ],
+  "object_sha256": {
+    "candidate": "a4a9e0a95c24af52bbbd05480f332dc49d25a368fabb9a53293bcf9073f5fbd3",
+    "control": "68658fca1f1c55af14212ac95d50154fc3c6cf52da1762fdd3c83b9ec9919c17"
+  },
+  "q8_widths_and_32_lane_orders_checked": 65,
+  "schema": "synapse-lie.glm53-q8-pointer-step-static.v1",
+  "scope": "Local masked-gfx1151 static experiment only; original Q8_0 decode one-row path; no GPU execution, model payload, numerical output, PP/TG, bandwidth or long-context qualification",
+  "source_sha256": {
+    "candidate_vector": "219cc803be077df25dbfbc152ba84929a703dc55d7e035a7946c613392dd6475",
+    "pinned_vector": "06984c95a48a37aacd9c4ab54c2cc861b49cc9852464832bfa781bdb6aee3b12",
+    "qwen_quant": "c7d139a59c68ac498f25f04e0a693825832a9c46c9b2925d8fde6ba2c35dad6b",
+    "reapplicable_patch": "3f815c5b8bdbf1cb855c7c754bfc4979a190dc464594f70f5b134d7f92663ffb"
+  }
+}
