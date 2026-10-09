@@ -1,0 +1,13 @@
+{
+  "schema": "synapse-lie.glm53-final-notice.v1",
+  "at": "2026-10-09T12:07:02.089308+00:00",
+  "run_id": "glm53-index-wmma-quality-20261009-r1",
+  "release_sha256": "573524c38251d0a11cbdaed0352bfa08fb2ff62def290869b529ec2cacc5bae5",
+  "strong_closure_sha256": "1ffc5b2c80b53c2e8eae149bfc6871f518aa918d7fcb8bf5b60010aa0f24c378",
+  "post_strong_sha256": "e6fccf612765b8318047a9e9771de00ff4c79a813ba7c7cabedb5c3278cd9676",
+  "peer_notice_attempts": 4,
+  "peer_notice_delivery_claimed": false,
+  "error": "Transport send error to http://127.0.0.1:35765/mcp",
+  "own_job_fd_lease_waiter_reservation": false,
+  "future_gpu_grant": false
+}

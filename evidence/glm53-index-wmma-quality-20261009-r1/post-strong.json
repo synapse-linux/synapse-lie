@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-09T12:06:15.259336+00:00",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "second_scan": true,
+  "owned_identities_retired": 5,
+  "owned_groups_absent": true,
+  "kfd_empty": true,
+  "reference_models_unchanged": 7,
+  "glm_model_unchanged": true,
+  "original_leases_free": 5,
+  "strong_closure_sha256": "1ffc5b2c80b53c2e8eae149bfc6871f518aa918d7fcb8bf5b60010aa0f24c378"
+}

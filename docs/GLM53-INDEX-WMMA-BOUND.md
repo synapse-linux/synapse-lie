@@ -136,7 +136,7 @@ when a performance window is available; the slow r1 is retained in full.
   [original-model output](../evidence/glm53-index-wmma-bound-model16k-155-r2/bench.jsonl),
   [strong closure](../evidence/glm53-index-wmma-bound-model16k-155-r2/strong-closure.json)
 
-## Exact-ID quality witness prepared locally
+## Exact-ID quality witness preparation
 
 The existing `synapse-lie-bench --suite glm-quality` path now has a locally
 built **matrix-index WMMA plus input-scaled bound** candidate, frozen at
@@ -152,25 +152,73 @@ including fast SwiGLU, are OFF. A recompiled synthetic index fixture is
 retained separately; the previously saved qualified fixture remains the
 numerical reference.
 
-The local configure/build exit 0/0 with GPU visibility masked. Three focused
-CPU CTests pass, and both binaries validate the same saved 16,384 physical
-IDs with identical file and little-endian token-array SHA256. These checks
-establish build/input readiness only. After Q2's current `.157` window
-strongly closes, fresh admission is required before running the
-full-F32-frontier quality pair and canonical core PP/TG pair. The saved
-synthetic index fixture already exited 0 on `.155` for the 2K boundary and
-16K shape; repeating that identical synthetic check would not prove the
-remaining original-model quality question. Neither the new quality candidate
-nor its paired control has run original weights as this comparison. The
-feature remains default OFF.
+The local configure/build exited 0/0 with GPU visibility masked. Three
+focused CPU CTests passed, and both binaries validated the same saved 16,384
+physical IDs with identical file and little-endian token-array SHA256. These
+checks established build/input readiness only. The saved synthetic index
+fixture had already exited 0 on `.155` for the 2K boundary and 16K shape;
+it was not repeated. The original-weight result follows below.
 [Exact build commands, exits, flags and hashes](../evidence/glm53-index-wmma-quality-local-r1/qualification.json).
 
 The [prepared .157 comparison](../config/glm53-index-wmma-20261009-r1-prepared.json)
-now freezes all six staged file roles and four commands: full-F32 quality
+froze all six staged file roles and four commands: full-F32 quality
 control/candidate first, then unchanged 16K core PP/TG control/candidate.
 Local validation rehashed every frozen file and checked the same model path,
 physical IDs, context, chunk and output limit in all four commands. This is
-only a local plan; it has no remote stage, job, lease or future GPU grant.
+the pre-admission plan, retained to show the exact frozen input and binaries.
+
+## Original-weight full-logit and matched .157 result
+
+After the Q2 window's strong closure, a fresh `.157` admission ran the four
+frozen commands on the original antirez GLM5.3-Flash Q2 GGUF. The quality
+suite calls `lie_sequence_prefill`, which enters `prefill_batch` in both
+Release binaries. The candidate build has both index-WMMA and input-scaled
+refinement enabled; its sparse batch branch uses the WMMA scorer beyond the
+2K position. The scalar control has those options disabled. Both have all
+other experimental options, including fast SwiGLU, disabled. This window
+did not collect a per-kernel trace, so individual launch counts and timing
+are not claimed for this run.
+
+All 129 complete F32-vocabulary frontiers—one after prefill and one after
+each of 128 decoded tokens—are byte-identical between the two binaries.
+The witness compares 154,880 F32 logits per frontier, or 19,979,520 values
+per binary. RMSE, maximum absolute error and maximum relative error are all
+zero; 128/128 greedy output IDs match. This directly qualifies the tested
+16K input and continuation, not all possible prompts, lengths or task quality.
+
+The canonical core pair uses the exact same 16,384 physical IDs, context
+32,768, eight 2,048-token prefill calls, 128 single-token decode calls,
+one user, zero warmups, one repetition and KV cache off:
+
+| Original 16K/TG128 on .157 | Scalar control | Bound index-WMMA candidate | Change |
+|---|---:|---:|---:|
+| Prefill, seconds | 63.395 | 60.992 | −2.403 s |
+| Prefill, tokens/s | 258.441 | 268.623 | +3.94% |
+| Decode, seconds | 10.825 | 10.766 | −0.060 s |
+| Decode, tokens/s | 11.824 | 11.890 | +0.55% |
+| First token, seconds | 64.721 | 62.303 | −2.418 s |
+| End-to-end wall, seconds | 75.782 | 73.311 | −2.471 s |
+| Full F32 frontier arrays equal | 129/129 | 129/129 | exact |
+
+The observed 2.403-second prefill reduction is close to the 2.453-second
+index-stage reduction in the saved `.155` trace, but the new `.157` pair is
+only one run in control-then-candidate order. It does not establish a stable
+whole-model gain or assign all of the elapsed difference to the indexer.
+DECODE does not use this index-WMMA path; its 0.55% rate difference is not
+credited to the edit. The gfx1151 WMMA error envelope is still unproved for
+arbitrary inputs, and quality beyond 16K is untested. The candidate remains
+default OFF pending repeated matched core runs and wider-context quality.
+
+All four commands exited 0. The independent closure verified the release,
+32 copied artifacts, original model six-stat identity, retired owned
+processes/groups, KFD empty and five original leases free. A second scan
+verified seven reference model stat tuples unchanged. Start and final peer
+notices were attempted, but MCP transport failed, so delivery is not
+claimed. There is no own GPU job, lease, reservation or future grant.
+[Machine-readable result and hashes](../config/glm53-index-wmma-20261009-r1-result.json);
+[compact raw reports and closure receipts](../evidence/glm53-index-wmma-quality-20261009-r1/collection.json)
+are tracked locally. The two complete F32 binaries remain in the persistent
+local and `.157` `run/glm53-index-wmma-quality-20261009-r1/` stage, outside Git.
 
 ## Long-context workspace boundary
 

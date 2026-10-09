@@ -12,11 +12,12 @@ cleanup are recorded. The saved trace now distinguishes stable paired-IQ2
 cost from isolated long Q2 and dense-Q8 dispatches and resolves dense-Q8 time
 by actual GEMM shape. This review ran no GPU job or promoted option.
 
-The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#exact-id-quality-witness-prepared-locally)
-now has a frozen exact-ID full-logit candidate beside its saved scalar
-control. Local build and CPU input tests pass. Its GPU numerical, quality
-and matched performance gates remain open while Q2 owns the current .157
-window; the feature is default OFF.
+The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
+was tested on the original antirez GLM Q2 model with the same 16K physical
+IDs in both binaries. All 129 full-F32 logit frontiers are byte-identical;
+one matched .157 core run measures 258.441→268.623 prefill tokens/s (+3.94%)
+and 11.824→11.890 decode tokens/s. This is one pair, so repeatability and
+longer-context quality remain open; the option stays default OFF.
 
 The [GLM exact-ID full-logit witness](docs/GLM53-QUALITY-BENCH.md) and
 unchanged canonical core suite have now run the original antirez

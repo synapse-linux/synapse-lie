@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM `.157` window `glm53-index-wmma-quality-20261009-r1` has strongly
+closed. Four original-model commands exit0 and copied artifact hashes verify.
+Release SHA256 `573524c38251d0a11cbdaed0352bfa08fb2ff62def290869b529ec2cacc5bae5`;
+independent strong-closure SHA256 `1ffc5b2c80b53c2e8eae149bfc6871f518aa918d7fcb8bf5b60010aa0f24c378`;
+second-scan SHA256 `e6fccf612765b8318047a9e9771de00ff4c79a813ba7c7cabedb5c3278cd9676`.
+The owned supervisor, children and groups are absent, KFD is empty, all five
+original FDs/leases are free, and original GLM plus seven reference model
+stat tuples are unchanged. Four final peer notices were attempted but local
+MCP transport failed; delivery is not claimed. GLM has no own job, FD,
+lease, waiter, reservation or future grant on `.157`. Any later GPU run
+requires new admission. [Result](../config/glm53-index-wmma-20261009-r1-result.json).
+
 GLM declares exact NON USE of `.157` for Q2 window
 `halo-eos-core19-q2-first-20261009-r1`, manifest SHA256
 `e4afb81c2b19cff6829e1aa3469f7280ba2f5cbf0dbd85f3bf0c894cabfe3237`,

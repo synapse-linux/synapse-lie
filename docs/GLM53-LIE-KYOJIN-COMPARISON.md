@@ -260,11 +260,13 @@ Primary source: [Kyojin GEMM tuner](https://github.com/Yamz-Labs/kyojin/blob/9b4
 
 ## Decision and measurement gate
 
-1. Finish the already frozen WMMA-index full-F32-frontier quality and same-host
-   `.157` core PP/TG pair. Its saved `.155` improvement is promising but its
-   first run and the independent quality envelope remain unresolved; keep it
-   OFF until both pass. Do not spend another run on the already qualified
-   synthetic 2K/16K index fixture.
+1. The frozen WMMA-index full-F32-frontier quality and same-host `.157` core
+   PP/TG pair now pass on the original 16K input: all 129 frontiers are byte
+   exact and the one matched pair improves prefill by 3.94%. Repeat the
+   canonical pair with reversed order before claiming a stable whole-model
+   gain, and qualify longer-context logits before enabling the option by
+   default. The WMMA error envelope for arbitrary inputs remains unproved.
+   Do not repeat the already qualified synthetic 2K/16K index fixture.
 2. For a larger prefill contribution, inspect the **actual 18.068 s expert
    path** and 8.056 s PV path at compiled-ISA level. Prototype one
    original-format change at a time, with same-bit operands/accumulation and

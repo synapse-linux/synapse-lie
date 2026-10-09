@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM matrix-index original-weight quality and matched .157 rate — 2026-10-09 UTC
+
+The saved scalar and input-scaled index-WMMA binaries ran the same original
+antirez GLM5.3-Flash Q2 weights and 16,384 physical IDs on .157. All 129
+full-F32 frontier arrays (one prefill and 128 decode) are byte-identical,
+including 128/128 greedy IDs. One canonical 8×2048, context32768, cache-off,
+C1/TG128 core pair records prefill 258.441→268.623 tokens/s (+3.94%) and
+decode 11.824→11.890 tokens/s (+0.55%). The 2.403-second prefill reduction
+is close to the saved .155 trace's 2.453-second index-stage reduction, but a
+single matched pair cannot establish repeatability or causal attribution.
+The compiled candidate and source route the sparse batch index through WMMA;
+this window did not capture a per-kernel trace. The option remains default
+OFF pending repeated matched rates and wider-context quality.
+
+All four original-model commands exit0 and all 32 copied artifacts/hash
+receipts verify. Independent strong closure plus a second scan confirm the
+original model and seven reference models unchanged, all five original leases
+free, retired owned processes/groups and empty KFD. Four peer notices were
+attempted but MCP transport failed, so delivery is not claimed. No own .157
+job/lease/reservation or future grant remains.
+[Full result and artifact hashes](../config/glm53-index-wmma-20261009-r1-result.json),
+[analysis and limits](GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result).
+
 ## GLM 16K spike locations audited offline — 2026-10-09 UTC
 
 Exact `batch_embeddings`/`embedding_vector` markers place the saved `.155`
