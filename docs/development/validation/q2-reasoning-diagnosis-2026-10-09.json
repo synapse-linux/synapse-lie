@@ -1,0 +1,384 @@
+{
+  "schema": "synapse-lie.q2-reasoning-diagnosis.v1",
+  "state": "COLLECTED_REVIEWED_STRONGLY_CLOSED_FOUR_NOTICES_SENT",
+  "source_commit": "581c6d8bd78029cb7fb106f4bfeda00a0439c641",
+  "manifest_sha256": "aa3af722c4a6507809fc6d7141fb55bb245f6cf2341645f35528f716043ac927",
+  "first_replay_saved_observables_match": true,
+  "cache_control": {
+    "first_reused_tokens": 917,
+    "repeat_reused_tokens": 2320,
+    "prompt_tokens": 2320,
+    "compared_generation_tokens": 512,
+    "reasoning_bytes_equal": true,
+    "content_bytes_equal": true,
+    "scope": "Partial cached prefix versus full prompt restoration, not a cache-disabled run; initial replay is reconstructed from normalized saved observables."
+  },
+  "profile_control": [
+    {
+      "name": "04-second-greedy",
+      "sampling": {
+        "temperature": 0,
+        "top_p": 1,
+        "top_k": 0
+      },
+      "usage": {
+        "prompt_tokens": 2320,
+        "prompt_tokens_details": {
+          "cached_tokens": 2320
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "completion_tokens": 8192,
+        "total_tokens": 10512
+      },
+      "finish_reason": "length",
+      "answer_bytes": 0,
+      "wall_seconds": 372.85953542101197
+    },
+    {
+      "name": "05-second-model-preset",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20
+      },
+      "usage": {
+        "prompt_tokens": 2320,
+        "prompt_tokens_details": {
+          "cached_tokens": 2320
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        },
+        "completion_tokens": 8192,
+        "total_tokens": 10512
+      },
+      "finish_reason": "length",
+      "answer_bytes": 0,
+      "wall_seconds": 379.53518728401104
+    }
+  ],
+  "maximum_identical_greedy_paragraph_occurrences": 16,
+  "API_core_usage_equal_all_five_requests": true,
+  "validation_errors": 0,
+  "conclusion": "Both profiles exhaust8192 tokens entirely inside reasoning on this reconstructed second turn. Sampling alone does not resolve the stall at this budget. Lower effort remains untested. Original Core19 quality and four earlier semantic errors are unresolved.",
+  "independent_review_actual_exit_code": 0,
+  "files_verified": 32,
+  "closure": {
+    "strong": {
+      "state": "Q2_DIAGNOSTIC_COLLECTED_REVIEWED_STRONGLY_CLOSED",
+      "at_utc": "2026-10-09T09:40:13.071515+00:00",
+      "manifest_sha256": "aa3af722c4a6507809fc6d7141fb55bb245f6cf2341645f35528f716043ac927",
+      "release_sha256": "636d6578ddbf5e71a586f5915ca4ae53e906d25fb8fa6e4d7d8d26ca90e2776a",
+      "collection_sha256": "68d796379cc2082fb20c31b1a72d1f9e65069af163b163eb225226d43076fbb3",
+      "independent_review": {
+        "manifest_sha256": "aa3af722c4a6507809fc6d7141fb55bb245f6cf2341645f35528f716043ac927",
+        "collection_and_review_complete": true,
+        "review_receipt_sha256": "cd81b8b56e6bbf8cae94ecda37f4d7413209dfd8253b744badbc323368bdb284",
+        "collection_sha256": "68d796379cc2082fb20c31b1a72d1f9e65069af163b163eb225226d43076fbb3",
+        "runner_window_passed": true,
+        "review_actual_exit_code": 0
+      },
+      "retired_identities": [
+        {
+          "pid": 310176,
+          "state": "R",
+          "group": 310176,
+          "session": 310176,
+          "start_ticks": 9758911
+        },
+        {
+          "pid": 310182,
+          "start_ticks": 9758962
+        },
+        {
+          "pid": 310183,
+          "state": "S",
+          "group": 310182,
+          "session": 310182,
+          "start_ticks": 9758965
+        },
+        {
+          "pid": 310183,
+          "state": "R",
+          "group": 310182,
+          "session": 310182,
+          "start_ticks": 9758965
+        },
+        {
+          "pid": 310238,
+          "state": "R",
+          "group": 310182,
+          "session": 310182,
+          "start_ticks": 9760067
+        },
+        {
+          "pid": 310182,
+          "start_ticks": 9758962
+        }
+      ],
+      "retired_groups": [
+        310176,
+        310182
+      ],
+      "two_process_scans": [
+        {
+          "pass": 0,
+          "processes_checked": 451,
+          "exact_identities_absent": true,
+          "whole_groups_absent": true
+        },
+        {
+          "pass": 1,
+          "processes_checked": 451,
+          "exact_identities_absent": true,
+          "whole_groups_absent": true
+        }
+      ],
+      "KFD_empty": true,
+      "all_original_model_stats_unchanged": true,
+      "original_five_leases_verified_free_and_released": [
+        {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+          "device": 53,
+          "inode": 4486194
+        },
+        {
+          "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+          "device": 53,
+          "inode": 3232146
+        },
+        {
+          "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+          "device": 53,
+          "inode": 3206482
+        },
+        {
+          "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+          "device": 53,
+          "inode": 3228451
+        },
+        {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+          "device": 53,
+          "inode": 5078770
+        }
+      ],
+      "owned_containers_absent": true,
+      "ports_free": [
+        8000,
+        19880
+      ],
+      "runner_window_actual_exit_code": 0,
+      "future_grant": false
+    },
+    "strong_sha256": "8fd2e21a76262813ad68d26c3c092c338c05d3e9c5f3b15b0477e0121d1937e7",
+    "release": {
+      "state": "DIAGNOSTIC_RUNNERS_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+      "commands": [
+        {
+          "name": "q2",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-reasoning-diagnosis-20261009-r1/session.py",
+            "q2"
+          ],
+          "started_at": "2026-10-09T09:25:56.801236+00:00",
+          "pid": 310182,
+          "start_ticks": 9758962,
+          "exit_code": 0,
+          "ended_at": "2026-10-09T09:39:43.265744+00:00"
+        }
+      ],
+      "manifest_sha256": "aa3af722c4a6507809fc6d7141fb55bb245f6cf2341645f35528f716043ac927",
+      "gpu_reserved": false,
+      "future_grant": false,
+      "admitted_at": "2026-10-09T09:25:56.798521+00:00",
+      "supervisor": {
+        "pid": 310176,
+        "state": "R",
+        "group": 310176,
+        "session": 310176,
+        "start_ticks": 9758911
+      },
+      "preflight": {
+        "memory": {
+          "MemTotal": "131001516 kB",
+          "MemAvailable": "127354696 kB"
+        },
+        "temperatures": [
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp1_input",
+            "limit_c": 82.85,
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp2_input",
+            "limit_c": 85.0,
+            "value_c": 44.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp3_input",
+            "limit_c": 85.0,
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp4_input",
+            "limit_c": 85.0,
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp6_input",
+            "limit_c": 85.0,
+            "value_c": 34.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp7_input",
+            "limit_c": 85.0,
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp8_input",
+            "limit_c": 85.0,
+            "value_c": 33.85
+          },
+          {
+            "name": "nvme",
+            "path": "/sys/class/hwmon/hwmon1/temp9_input",
+            "limit_c": 85.0,
+            "value_c": 34.85
+          },
+          {
+            "name": "amdgpu",
+            "path": "/sys/class/hwmon/hwmon2/temp1_input",
+            "limit_c": null,
+            "value_c": 36.0
+          },
+          {
+            "name": "k10temp",
+            "path": "/sys/class/hwmon/hwmon3/temp1_input",
+            "limit_c": 98.0,
+            "value_c": 37.75
+          }
+        ]
+      },
+      "original_lease_fds": [
+        {
+          "fd": 3,
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+          "device": 53,
+          "inode": 4486194
+        },
+        {
+          "fd": 4,
+          "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+          "device": 53,
+          "inode": 3232146
+        },
+        {
+          "fd": 5,
+          "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+          "device": 53,
+          "inode": 3206482
+        },
+        {
+          "fd": 6,
+          "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+          "device": 53,
+          "inode": 3228451
+        },
+        {
+          "fd": 7,
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+          "device": 53,
+          "inode": 5078770
+        }
+      ],
+      "actual_exit_code": 0,
+      "model_stats_unchanged": true,
+      "observed_gpu_identities": [
+        {
+          "pid": 310183,
+          "state": "S",
+          "group": 310182,
+          "session": 310182,
+          "start_ticks": 9758965
+        }
+      ],
+      "peak_C_by_sensor": {
+        "/sys/class/hwmon/hwmon1/temp1_input": 44.85,
+        "/sys/class/hwmon/hwmon1/temp2_input": 55.85,
+        "/sys/class/hwmon/hwmon1/temp3_input": 44.85,
+        "/sys/class/hwmon/hwmon1/temp4_input": 44.85,
+        "/sys/class/hwmon/hwmon1/temp6_input": 43.85,
+        "/sys/class/hwmon/hwmon1/temp7_input": 44.85,
+        "/sys/class/hwmon/hwmon1/temp8_input": 44.85,
+        "/sys/class/hwmon/hwmon1/temp9_input": 43.85,
+        "/sys/class/hwmon/hwmon2/temp1_input": 65.0,
+        "/sys/class/hwmon/hwmon3/temp1_input": 88.625
+      },
+      "retired_identities": [
+        {
+          "pid": 310176,
+          "state": "R",
+          "group": 310176,
+          "session": 310176,
+          "start_ticks": 9758911
+        },
+        {
+          "pid": 310182,
+          "start_ticks": 9758962
+        },
+        {
+          "pid": 310183,
+          "state": "S",
+          "group": 310182,
+          "session": 310182,
+          "start_ticks": 9758965
+        }
+      ],
+      "retired_groups": [
+        310176,
+        310182
+      ],
+      "review_pending": false,
+      "independent_review": {
+        "manifest_sha256": "aa3af722c4a6507809fc6d7141fb55bb245f6cf2341645f35528f716043ac927",
+        "collection_and_review_complete": true,
+        "review_receipt_sha256": "cd81b8b56e6bbf8cae94ecda37f4d7413209dfd8253b744badbc323368bdb284",
+        "collection_sha256": "68d796379cc2082fb20c31b1a72d1f9e65069af163b163eb225226d43076fbb3",
+        "runner_window_passed": true,
+        "review_actual_exit_code": 0
+      },
+      "lease_released_at": "2026-10-09T09:40:09.285697+00:00"
+    },
+    "registry_last_event": {
+      "event": "window_release",
+      "owner": "synapse-lie-root",
+      "label": "halo-q2-reasoning-diagnosis-20261009-r1",
+      "at": "2026-10-09T09:40:09.289083+00:00",
+      "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-reasoning-diagnosis-20261009-r1/release.json",
+      "receipt_sha256": "636d6578ddbf5e71a586f5915ca4ae53e906d25fb8fa6e4d7d8d26ca90e2776a"
+    }
+  },
+  "four_final_notices_delivered": true,
+  "task_actions_executed": false,
+  "task_score": null,
+  "future_grant": false,
+  "raw_evidence": {
+    "path": "docs/development/validation/raw/q2-reasoning-diagnosis-2026-10-09.tar.gz",
+    "sha256": "1b61c67b2305e73354d2082bb96af52c8f4ab514829d49da5e25032f586a8655",
+    "bytes": 404184,
+    "files_verified": 100
+  }
+}

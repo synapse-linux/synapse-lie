@@ -1,6 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Thought-only EOS correction and Q2 diagnosis — October 9, 2026
+
+The shared C17 event layer no longer turns natural EOS inside plain reasoning
+into a client error. It preserves the thought, physical usage and an empty
+answer. Required/named tools and structured output still validate. Six focused
+CPU fixtures pass normally and with unsuppressed ASan/UBSan/leak detection,
+covering core/history and Chat/Responses JSON/SSE in AR/MTP. The
+[source-bound receipt](development/validation/reasoning-eos-host-2026-10-09.json)
+retains the initial incorrect HTTP test expectations and their exit codes.
+There is no ABI change or GPU deployment of this correction.
+
+Two separately admitted Q2 replay windows use the unchanged `581c6d8b` runtime.
+The [first diagnostic](development/validation/q2-reasoning-diagnosis-2026-10-09.json)
+matches the saved first-turn observables and a 512-token prefix-restore control.
+Both greedy and the pinned model sampling preset consume 8,192 tokens entirely
+in reasoning at xhigh. The [effort control](development/validation/q2-reasoning-effort-2026-10-09.json)
+also exhausts that budget at medium. Low returns an answer after 5,393 output
+tokens, including 5,033 reasoning tokens, but its JSON is malformed: the exact
+installed Harbor parser returns `No valid JSON found in response` and no commands.
+This is not a recovered task or benchmark pass. No generated commands execute.
+
+Raw SSE reassembly and API/core usage agree on all seven diagnostic requests.
+The original four semantic errors remain causally unresolved because their raw
+responses were not retained. Full Core-19 stays paused with zero graded tasks
+in the reasoning-enabled run. Both diagnostic windows finish collection,
+independent review, whole-group closure, five-FD release and four final notices;
+the latest strong closure is at 09:53:37 UTC. There is no active root GPU job or
+future grant. See the [failure analysis](development/CORE19-FAILURES.md) for the
+remaining matched-reference gate.
+
 ## Shared reasoning and output policy — October 9, 2026
 
 `feature/core-reasoning` integrates the reactive C17 scheduling/throughput
@@ -34,8 +64,8 @@ semantic validation errors. These counts include the initial HTTP controls.
 There are zero graded tasks; this is not a 0/19 score. Collection, independent
 review and strong closure finish at 09:13 UTC; all five original leases are
 released and four peers notified. The [interruption receipt](development/validation/core19-reasoning-interruption-2026-10-09.json)
-preserves actual exits and raw evidence. A short separately admitted sampling
-and prefix-restore diagnostic is being prepared; no new GPU run is admitted.
+preserves actual exits and raw evidence. The subsequent sampling, prefix-restore
+and effort diagnostics are collected and closed as recorded above.
 The original
 Terminus client keeps `interleaved_thinking=false`; core history preservation
 is tested separately in the probe. The [HIP/probe/start receipt](development/validation/core-reasoning-halo-2026-10-09.json)

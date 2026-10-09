@@ -23,7 +23,11 @@ Thinking-OFF output emits text followed by one terminal. Thinking ON emits
 credit-bearing progress before zero-credit reasoning/answer fragments. The Qwen
 binding consumes the first `</think>` across byte splits; only subsequent bytes
 enter stop/tool/schema validation. Length exhaustion during thought yields
-LENGTH; EOS without closure yields invalid `unclosed_model_reasoning`. Cancelled
+LENGTH. For ordinary text, EOS without closure completes a thought-only turn:
+reasoning and physical usage are preserved, answer text and tool calls stay
+empty. A required/named tool still fails with `required_tool_call_missing`, and
+a structured answer with `invalid_structured_output`. This is output-channel
+handling, not evidence that the model solved the user's task. Cancelled
 borrowed fragments still require release. Reasoning counts include delimiter
 tokens and are counted once in the accepted-token ledger.
 

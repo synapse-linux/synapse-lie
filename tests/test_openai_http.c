@@ -171,6 +171,154 @@ static void automatic_output_http(const char *api) {
       "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":\"user\",\"content\":\"FIXTURE-TOKENS:2045\\n\"}],\"max_tokens\":4}",400);
   json_object_put(j);
 }
+/* An EOS-only thought remains a successful text response, never a fabricated
+ * answer. Exercise both facades/transports, including a held delimiter prefix.
+ */
+static void thought_only_http(const char *api) {
+  const char *prompts[] = {"REASONING-UNCLOSED", "REASONING-PARTIAL"};
+  const char *expected[] = {"Unclosed thought 🙂.", "🙂</thi"};
+  for (unsigned k = 0; k < 2; ++k)
+    for (unsigned responses = 0; responses < 2; ++responses)
+      for (unsigned stream = 0; stream < 2; ++stream) {
+        char body[768];
+        snprintf(body, sizeof(body),
+                 responses
+                     ? "{\"model\":\"cpu-test-fixture\",\"input\":\"%s\","
+                       "\"reasoning\":{\"effort\":\"medium\"},\"max_output_"
+                       "tokens\":128,\"stream\":%s}"
+                     : "{\"model\":\"cpu-test-fixture\",\"messages\":[{"
+                       "\"role\":\"user\",\"content\":\"%s\"}],\"reasoning_"
+                       "effort\":\"medium\",\"max_tokens\":128,\"stream\":%s}",
+                 prompts[k], stream ? "true" : "false");
+        json_object *request = json_tokener_parse(body);
+        if (stream && !responses) {
+          json_object *options = json_object_new_object();
+          json_object_object_add(options, "include_usage",
+                                 json_object_new_boolean(true));
+          json_object_object_add(request, "stream_options", options);
+        }
+        char *wire = transfer(
+            api, responses ? "/responses" : "/chat/completions", "POST",
+            json_object_to_json_string_ext(request, JSON_C_TO_STRING_PLAIN),
+            200);
+        json_object_put(request);
+        json_object *final = NULL, *usage = NULL;
+        char thought[256] = {0};
+        size_t n = 0;
+        bool finished = false;
+        if (stream) {
+          const char *cursor = wire;
+          while ((cursor = strstr(cursor, "data: "))) {
+            cursor += 6;
+            const char *end = strstr(cursor, "\n\n");
+            require(end != NULL, "thought-only SSE boundary");
+            if (!strncmp(cursor, "[DONE]", 6)) {
+              cursor = end + 2;
+              continue;
+            }
+            char *raw = strndup(cursor, (size_t)(end - cursor));
+            json_object *event = json_tokener_parse(raw);
+            free(raw);
+            require(event && !field(event, "error"),
+                    "thought-only has no SSE error");
+            json_object *piece = NULL;
+            if (responses) {
+              require(!lie_json_literal(field(event, "type"),
+                                        "response.failed"),
+                      "no thought-only response error");
+              if (lie_json_literal(field(event, "type"),
+                                  "response.output_text.delta"))
+                require(json_object_get_string_len(field(event, "delta")) == 0,
+                        "empty message envelope adds no answer bytes");
+              if (lie_json_literal(field(event, "type"),
+                                   "response.reasoning_text.delta"))
+                piece = field(event, "delta");
+              if (lie_json_literal(field(event, "type"),
+                                   "response.completed")) {
+                final = json_object_get(field(event, "response"));
+                finished = true;
+              }
+            } else {
+              json_object *choice =
+                  json_object_array_get_idx(field(event, "choices"), 0);
+              json_object *delta = field(choice, "delta");
+              piece = field(delta, "reasoning_content");
+              require(json_object_get_string_len(field(delta, "content")) ==
+                              0 &&
+                          !field(delta, "tool_calls"),
+                      "no invented Chat answer or tool");
+              if (lie_json_literal(field(choice, "finish_reason"), "stop"))
+                finished = true;
+              if (field(event, "usage"))
+                usage = json_object_get(field(event, "usage"));
+            }
+            if (piece) {
+              size_t bytes = (size_t)json_object_get_string_len(piece);
+              require(bytes < sizeof(thought) - n, "thought-only bound");
+              memcpy(thought + n, json_object_get_string(piece), bytes);
+              n += bytes;
+            }
+            json_object_put(event);
+            cursor = end + 2;
+          }
+          require(finished && !strcmp(thought, expected[k]),
+                  "complete thought-only stream");
+        } else
+          final = json_tokener_parse(wire);
+        if (final) {
+          if (responses) {
+            require(lie_json_literal(field(final, "status"), "completed"),
+                    "thought-only Responses completed");
+            json_object *output = field(final, "output");
+            require(
+                json_object_array_length(output) == 2,
+                "thought-only Responses retains its empty message envelope");
+            json_object *item = json_object_array_get_idx(output, 0);
+            require(lie_json_literal(field(item, "type"), "reasoning"),
+                    "thought-only item kind");
+            require(lie_json_literal(field(json_object_array_get_idx(
+                                               field(item, "content"), 0),
+                                           "text"),
+                                     expected[k]),
+                    "thought-only saved content");
+            json_object *answer = json_object_array_get_idx(output, 1);
+            require(
+                lie_json_literal(field(answer, "type"), "message") &&
+                    json_object_get_string_len(field(
+                        json_object_array_get_idx(field(answer, "content"), 0),
+                        "text")) == 0,
+                "thought-only Responses answer stays empty");
+          } else {
+            json_object *choice = json_object_array_get_idx(
+                            field(final, "choices"), 0),
+                        *message = field(choice, "message");
+            require(lie_json_literal(field(choice, "finish_reason"), "stop") &&
+                        lie_json_literal(field(message, "reasoning_content"),
+                                         expected[k]),
+                    "thought-only Chat result");
+            require(json_object_get_string_len(field(message, "content")) ==
+                            0 &&
+                        !field(message, "tool_calls"),
+                    "empty answer has no callable tool");
+          }
+          usage = json_object_get(field(final, "usage"));
+        }
+        require(usage != NULL, "thought-only usage retained");
+        json_object *details =
+            field(usage, responses ? "output_tokens_details"
+                                   : "completion_tokens_details");
+        require(json_object_get_int64(field(details, "reasoning_tokens")) ==
+                        (int64_t)strlen(expected[k]) &&
+                    json_object_get_int64(
+                        field(usage, responses ? "output_tokens"
+                                               : "completion_tokens")) ==
+                        (int64_t)strlen(expected[k]),
+                "thought-only physical ledger");
+        json_object_put(usage);
+        json_object_put(final);
+        free(wire);
+      }
+}
 static void reasoning_http(const char *api) {
   const char *expected =
       "Check STOP and <tool_call>bad</tool_call> carefully 🙂.";
@@ -645,6 +793,7 @@ int main(int argc, char **argv) {
   }
   require(ready, "readiness");
   reasoning_http(api);
+  thought_only_http(api);
   automatic_output_http(api);
   sampling_filters_http(api);
   json_object *j =

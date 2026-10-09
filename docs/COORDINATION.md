@@ -1,19 +1,55 @@
 # DS4 / synapse-lie coordination
 
+## Q2 sampling and effort diagnostics strongly closed — 2026-10-09
+
+Two independent windows use the unchanged `581c6d8b`/`04c7e2ed` runtime and
+original Q2 weights. Each has four actual exact non-use declarations, fresh
+global/in-lease checks and the five original descriptors held through workload,
+collection and independent review. No task commands, containers, model hashes,
+conversions, builds, installations or tuning occur.
+
+- `halo-q2-reasoning-diagnosis-20261009-r1`, manifest
+  `aa3af722c4a6507809fc6d7141fb55bb245f6cf2341645f35528f716043ac927`:
+  five serial requests covering first-turn replay, 512-token prefix reuse and
+  greedy/preset 8,192-token controls. Five FDs release at 09:40:09.285697 UTC,
+  receipt `636d6578ddbf5e71a586f5915ca4ae53e906d25fb8fa6e4d7d8d26ca90e2776a`;
+  strong closure at 09:40:13.071515 UTC,
+  `8fd2e21a76262813ad68d26c3c092c338c05d3e9c5f3b15b0477e0121d1937e7`.
+  CPU/GPU/NVMe peaks are 88.625/65/55.85 C.
+- `halo-q2-reasoning-effort-20261009-r1`, manifest
+  `c9bce69840aac66f41fd721b7f78167dcc980e5b675fa7c07a9517909e4a2bc6`:
+  two serial medium/low requests, same reconstructed prompt and preset,
+  8,192-token cap. Five FDs release at 09:53:34.180850 UTC,
+  receipt `6c3c380758bff4e566e46380d0207a141308174dd7d44324f512ea2692573c05`;
+  strong closure at 09:53:37.689790 UTC,
+  `386051281e9f0817d2d36b24d777dfe1b97b30503e263b47f93329b3f5b2e5a8`.
+  CPU/GPU/NVMe peaks are 83.375/71/60.85 C.
+
+Both windows and independent reviews exit 0; this records completed diagnostics,
+not task success. Both closures verify retired identities and whole groups in
+two scans, empty KFD, free ports, unchanged eight model stats and all five
+original leases free. Four final notices are delivered for each window. The
+[sampling receipt](development/validation/q2-reasoning-diagnosis-2026-10-09.json)
+and [effort receipt](development/validation/q2-reasoning-effort-2026-10-09.json)
+retain raw responses and complete witnesses. Root owns no job, FD, lease, waiter
+or reservation. No further window is admitted; the local EOS correction has
+only CPU qualification and was not present in either GPU diagnostic.
+
 ## Reasoning Q2 Core-19 interrupted and strongly closed — 2026-10-09
 
 The admission below is historical. Root interrupts the stalled first task for
-diagnosis, retaining the session/window exits1 and zero graded task receipts.
-Independent collection verifies159 files; review exits0. The original five
-FDs close at09:13:19.031204 UTC, release
+diagnosis, retaining the session/window exits 1 and zero graded task receipts.
+Independent collection verifies 159 files; review exits 0. The original five
+FDs close at 09:13:19.031204 UTC, release
 `0f881ab704e8656bf89cad5ffcad26b9e377f0f575cce4063a3591b9700070a8`;
 strong closure is
 `003103aba0a37be9903e93cb110c832c3fec3bc7d94f89cd79376d03f1295e2d`.
-Two full process scans, empty KFD, free ports8000/19880, absent owned containers,
+Two full process scans, empty KFD, free ports 8000/19880, absent owned containers,
 unchanged eight model stats and all five original leases verified free establish
 closure. All four final notices are delivered. A first collection port-bind
 failure is retained; the later collection/review succeeds. Root has no job,
-FD, lease, waiter or reservation on `.157`; no later diagnostic is admitted.
+FD, lease, waiter or reservation on `.157` at this closure. Later diagnostics
+have separate admissions and closures recorded above.
 See the [closure receipt](development/validation/core19-reasoning-interruption-2026-10-09.json).
 
 ### Historical admission

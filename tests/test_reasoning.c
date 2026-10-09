@@ -112,18 +112,31 @@ static void collected(lie_core *core, bool mtp) {
   lie_records *records = lie_records_create(&limits);
   assert(records);
   const char *names[] = {"REASONING", "REASONING-TOOL", "REASONING-UNCLOSED",
-                         "REASONING-PARTIAL", "REASONING"};
-  for (unsigned k = 0; k < 5; ++k) {
+                         "REASONING-PARTIAL", "REASONING",
+                         "REASONING-UNCLOSED", "REASONING-UNCLOSED",
+                         "REASONING-UNCLOSED", "REASONING-UNCLOSED",
+                         "REASONING-UNCLOSED", "REASONING-UNCLOSED"};
+  for (unsigned k = 0; k < sizeof(names) / sizeof(*names); ++k) {
     lie_chat_message message;
     lie_core_request r = request(names[k], &message, k == 4 ? 4 : 512);
     lie_chat_tool tool = {"read", "Read",
                           "{\"type\":\"object\",\"properties\":{\"path\":{"
                           "\"type\":\"string\"}},\"required\":[\"path\"]}",
                           "{}"};
-    if (k == 1 || k == 4) {
+    if (k == 1 || k == 4 || k == 5 || k == 6 || k >= 9) {
       r.chat.tools = &tool;
       r.chat.tool_count = 1;
       r.tool_choice = LIE_TOOLS_REQUIRED;
+      if (k == 6) {
+        r.tool_choice = LIE_TOOLS_NAMED;
+        r.named_tool = "read";
+      } else if (k >= 9)
+        r.tool_choice = k == 9 ? LIE_TOOLS_AUTO : LIE_TOOLS_NONE;
+    }
+    if (k == 7 || k == 8) {
+      r.format = k == 7 ? LIE_FORMAT_JSON_OBJECT : LIE_FORMAT_JSON_SCHEMA;
+      if (k == 8)
+        r.schema_json = "{\"type\":\"object\"}";
     }
     if (k == 0) {
       r.stop[0] = "STOP";
@@ -151,14 +164,19 @@ static void collected(lie_core *core, bool mtp) {
     lie_record_snapshot(record, &view);
     assert(view.info.reasoning_tokens <= view.info.output_tokens &&
            view.reasoning_bytes);
-    if (k >= 2 && k <= 3) {
+    if (k >= 5 && k <= 8) {
       assert(view.info.finish == LIE_FINISH_INVALID &&
              view.info.output_invalid &&
-             !strcmp(view.info.error, "unclosed_model_reasoning"));
+             !strcmp(view.info.error, k <= 6 ? "required_tool_call_missing"
+                                            : "invalid_structured_output"));
     } else {
       assert(view.info.finish ==
              (k == 4 ? LIE_FINISH_LENGTH : LIE_FINISH_STOP));
       assert(!view.info.output_invalid && view.info.semantic_checked);
+      if ((k >= 2 && k <= 3) || k >= 9) {
+        assert(!view.bytes && !view.call_count && !view.info.error[0]);
+        assert(view.info.reasoning_tokens == view.info.output_tokens);
+      }
       if (k == 0) {
         assert(!strcmp(view.text, "Final answer.") &&
                strstr(view.reasoning_content, "STOP") &&

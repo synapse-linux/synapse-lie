@@ -3,38 +3,98 @@
 
 ## Reasoning-enabled Q2: interrupted first task
 
-The October9 `581c6d8b` run passes the selected original-Q2 HTTP reasoning,
+The October 9 `581c6d8b` run passes the selected original-Q2 HTTP reasoning,
 tools and metrics controls, then stalls after its first terminal action batch.
 It is deliberately stopped for diagnosis with zero graded tasks. This is not a
 timeout result or a 0/19 score. All owned processes are closed and leases released.
 The [interruption receipt](validation/core19-reasoning-interruption-2026-10-09.json)
 preserves the complete collected evidence, actual failures and closure.
 
-The server accounts for53,567 generated tokens,53,323 reasoning tokens and four
+The server accounts for 53,567 generated tokens, 53,323 reasoning tokens and four
 semantic validation errors, including the initial control probe. Only one agent
 step reaches the saved trajectory. The installed Harbor client raises on a
 `length` finish, discards the separate thought from the truncated continuation,
 and recursively retries. Failed replies do not become saved agent steps.
-The whole-agent deadline bounds this repeated work. An EOS inside an unclosed
-thought produces a distinct semantic error; reaching the length cap alone does
-not. The old logs cannot identify all four validation failures because those
-raw responses were not retained.
+The whole-agent deadline bounds this repeated work. In that frozen runtime, EOS
+inside an unclosed thought produces a distinct semantic error; reaching the
+length cap alone does not. The old logs cannot identify all four validation
+failures because those raw responses were not retained. The EOS handling is
+corrected in source below; these GPU diagnostics still use the frozen runtime.
 
 The admitted profile is greedy. The independently pinned Gufo `f783fedb`
-model preset for Qwen with thinking is temperature1, top_p0.95, top_k20 when
+model preset for Qwen with thinking is `temperature=1`, `top_p=0.95`, `top_k=20` when
 the client does not override them. That difference is established in source;
-its causal effect is not yet measured. The successful historical Gufo19/19 run
+the bounded intervention below does not resolve the stall. The successful historical Gufo 19/19 run
 uses UD-Q4 and unknown effective sampling overrides, so it is not a matched Q2
-comparison. The native template already passes11,028 upstream oracle cases.
+comparison. The native template already passes 11,028 upstream oracle cases.
 The short prompt also fits the RAM checkpoint budget with no eviction; cache
 saturation cannot explain this stall, while numerical restore parity remains open.
 
-Next: retain raw SSE and exact requests for a bounded deterministic first-turn
-replay, compare first/repeated second-prompt execution, then greedy versus the
-pinned model preset at equal output budgets. The original first assistant JSON
-was normalized by ATIF, so even a successful deterministic replay must be labeled
-a reconstruction, not a recovered original HTTP body. No task or grader changes
-are part of this diagnostic. Full Core-19 resumes after the cause is addressed.
+### Controlled prompt replay
+
+The five-request [GPU diagnostic](validation/q2-reasoning-diagnosis-2026-10-09.json)
+is collected and closed. First-turn replay matches the saved message, commands,
+reasoning and token counts (917 input, 213 output). ATIF normalized the original
+assistant JSON, so the second prompt remains a verified reconstruction rather
+than a recovered original HTTP body.
+
+The next 512 tokens match byte-for-byte when reusing 917 prefix tokens and when
+restoring the complete 2,320-token prompt. This establishes parity for the sampled
+short continuation; it does not qualify all cache states or a cache-disabled run.
+
+| Second-turn profile | Effort | Generated tokens | Reasoning tokens | Answer tokens | Wall time | Result |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Greedy | xhigh | 8,192 | 8,192 | 0 | 372.86 s | `length` |
+| Pinned model preset, seed 77 | xhigh | 8,192 | 8,192 | 0 | 379.54 s | `length` |
+| Pinned model preset, seed 77 | medium | 8,192 | 8,192 | 0 | 382.43 s | `length` |
+| Pinned model preset, seed 77 | low | 5,393 | 5,033 | 360 | 252.93 s | `stop`; invalid answer JSON |
+
+Only temperature/top-p/top-k differ between the first two requests. Greedy repeats
+some complete reasoning paragraphs 16 times. The preset also exhausts the budget.
+Changing sampling alone therefore does not resolve this case at 8,192 tokens.
+All five raw SSE streams independently reassemble, and their usage exactly matches
+the core counters; no semantic validation error occurs. The earlier four errors
+and full task quality remain unresolved. No commands or grader actions execute.
+The separately admitted [medium/low controls](validation/q2-reasoning-effort-2026-10-09.json)
+are also collected and closed. Only the effort field differs between those two
+requests; the native renderer supplies the corresponding model instruction.
+Low ends reasoning, but the captured answer opens another object where a
+property name is required. The exact original Harbor parser rejects the reply
+with `No valid JSON found in response` and returns no commands. This offline
+check uses the saved answer without running it. Neither a task reward nor
+agent progress is inferred from `stop` or HTTP 200. The two additional raw SSE
+streams independently reassemble and their token usage matches the core ledger.
+
+All four controls have an 8,192-token cap and use the same reconstructed history,
+original Q2 weights and unchanged runtime. These are diagnostic observations,
+not performance comparisons. Sampling and effort defaults remain unchanged.
+
+### Confirmed thought-only EOS defect
+
+The C event layer treated natural EOS before `</think>` as
+`unclosed_model_reasoning`; HTTP then reported an invalid request instead of
+returning the generated reasoning and its usage. The independently pinned Gufo
+`ParseGeneration`/`NonStreamingResponse` path preserves such plain thought-only
+responses. LIE now does the same in its shared core: STOP, reasoning retained,
+empty answer and no invented callable tool. Required/named tools still fail
+with `required_tool_call_missing`; JSON object/schema output still fails with
+`invalid_structured_output`. Length exhaustion remains LENGTH.
+
+Six focused normal and unsuppressed ASan/UBSan fixtures pass. The
+[CPU receipt](validation/reasoning-eos-host-2026-10-09.json) binds the source,
+upstream behavioral reference and actual commands. Initial test assertions
+incorrectly excluded the existing empty Responses message envelope; their
+failures are retained. This correction is not yet built or tested on the GPU.
+It cannot itself stop excessive reasoning or repair malformed answer JSON, and
+the old four errors cannot be attributed to it without their missing raw replies.
+
+The remaining diagnostic gate is a matched independent Gufo/Q2 replay with
+identical physical prompt, model, sampling, effort and output budget, then
+accepted-token/logit and state-restore comparison if outputs diverge. The older
+direct reference bench shares numerical components and lacks this multi-turn
+reasoning contract, so it is not that independent oracle. Only after a usable
+unchanged agent continuation is demonstrated should full Core-19 restart.
+Tasks, instructions, grader and defaults remain unchanged.
 
 ## Source corrections
 

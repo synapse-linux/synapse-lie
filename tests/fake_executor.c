@@ -230,6 +230,10 @@ static lie_status fixture_prefill(lie_sequence *s, const int32_t *tokens, size_t
     atomic_fetch_add(&prefill_calls,1); barrier(FAKE_PREFILL);
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
     s->mode=tokens[0];
+    /* Deliberate malformed-output fixtures also bypass a configured grammar,
+     * so the core's final required-tool/schema checks are exercised. */
+    if (s->mode == 112 || s->mode == 113)
+      s->constrained_output = NULL;
     if (s->mode==8) { struct timespec t={0,500000000}; nanosleep(&t,NULL); }
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
     if (s->mode==PREFILL_REFUSAL) return error(e,LIE_INVALID,"synthetic_prefill_refusal");

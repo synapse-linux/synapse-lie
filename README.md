@@ -66,7 +66,10 @@ This branch adds thinking/history, Chat/Responses reasoning and configurable
 output, default 16,384 tokens. CPU/sanitizers and the original-Q2 HTTP reasoning,
 tools and metrics controls pass. Full Q2 Core-19 is paused after repeated
 reasoning/truncation on its first task; no task score was produced. See the
-[failure analysis](docs/development/CORE19-FAILURES.md).
+[failure analysis](docs/development/CORE19-FAILURES.md). Bounded replay with lower
+reasoning effort reaches an answer, but the original harness rejects its JSON.
+The shared-core fix for thought-only EOS passes CPU/sanitizer checks; GPU
+qualification of that correction remains pending.
 
 [Build](docs/guides/BUILD.md) · [Usage](docs/guides/USAGE.md) ·
 [Benchmarks and graphs](docs/benchmarks/README.md) · [Changelog](CHANGELOG.md)

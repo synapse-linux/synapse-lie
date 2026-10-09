@@ -322,10 +322,17 @@ lie_flow_status lie_event_stream_next(lie_event_stream *s, lie_event *e) {
       n = answer;
       s->thought_bytes = thought;
       if (s->thinking && s->reasoning.active) {
-        lie_job_semantic_result(s->job, 0,
-                                s->final.finish == LIE_FINISH_STOP
-                                    ? "unclosed_model_reasoning"
-                                    : NULL);
+        /* EOS may end a thought-only textual response. Preserve its channel
+         * and physical usage; do not turn model output into a client error or
+         * invent an answer. Required tools/structured answers still validate. */
+        const char *failure = NULL;
+        if (s->final.finish == LIE_FINISH_STOP) {
+          if (s->policy.choice >= LIE_TOOLS_REQUIRED)
+            failure = "required_tool_call_missing";
+          else if (s->format != LIE_FORMAT_TEXT)
+            failure = "invalid_structured_output";
+        }
+        lie_job_semantic_result(s->job, 0, failure);
         lie_job_snapshot(s->job, &s->final);
       } else if (s->tools) {
         char error[256] = {0};
