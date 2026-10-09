@@ -2216,8 +2216,11 @@ numerical behavior or model execution.
   BF16 boundary. Native math binding and reactive/resource ownership stay.
 - [ ] Actual original/native trig flag, instruction, range and FTZ acceptance;
   cached original SM121 PTX proves libdevice sin/cos inlining for inspected
-  preparation/pool specializations, but current native output and values remain
-  unverified.
+  preparation/pool specializations. The current `464292c4` native KV8/text
+  preparation PTX matches the inspected libdevice coefficient family and
+  normalization instruction classes, while its scalar layout differs from
+  original packed F32x2. Full SASS dataflow and values remain unverified.
+  [Generated-code receipt](benchmarks/2026-10-09/attn-prep-native-ptx-464292c4.json).
 - [x] Complete original preparation/pooling partner producers: projected/cache
   rereads, ordered four-row partner mean and independent scale/BF16 boundaries
   before the existing shared RoPE helper. Native four/eight-channel vector

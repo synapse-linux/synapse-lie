@@ -8,8 +8,9 @@ frequency with RN rounding, multiply the partner by sine, then FMA the cosine
 term with the signed partner term. The callers retain the BF16 conversion.
 The upper rotary half adds the partner term; the lower half subtracts it.
 
-Original references are frozen TensorFold v0.6.1 `glue.py._prep_row` and
-`attention.py._pool_block`. The previous native numerical port already used
+Original references are frozen TensorFold v0.6.1
+`families/qwen4_exp/cuda/glue.py::_prep_row` and
+`families/qwen4_exp/cuda/attention.py::_pool_block`. The previous native numerical port already used
 this arithmetic, separately in both kernels. This source increment gives
 both actual preparation/pooling paths the same implementation; it does not
 establish new instruction identity or performance parity.
@@ -64,6 +65,23 @@ specializations. The cache read performed no build, model access or GPU work;
 it does not qualify current native execution or performance. Do not replace
 the helper with approximate SFU instructions based on the Python API names.
 [Read-only artifact hashes and observations](benchmarks/2026-10-09/rope-original-ptx-readonly.json).
+
+## Selected current native PTX — 2026-10-09
+
+The compiled `464292c4` object contains the actual `prep<8,0,true>` text AR
+specialization. Its PTX and the retained original `_attn_prep` PTX both use
+libdevice trigonometric reduction/polynomial coefficients; neither emits
+direct `sin.approx` or `cos.approx`. Their six inspected coefficient counts
+agree. Both show two `div.full.f32` instructions and one
+`sqrt.approx.ftz.f32` for preparation normalization. The original expresses
+the final rotary multiply/FMA in packed F32x2 PTX and the native object uses
+scalar F32 PTX with the same source operand order and BF16 boundary.
+
+This resolves the earlier uncertainty about the native **PTX math family**
+for this one specialization. It does not establish exact SASS dataflow,
+range/FTZ behavior, equal outputs or speed. The original cached artifact's
+`glue.py` is the `qwen4_exp` family source, not the similarly named
+`qwen3_5` file. [Source, object and output hashes](benchmarks/2026-10-09/attn-prep-native-ptx-464292c4.json).
 
 ## Deferred acceptance
 

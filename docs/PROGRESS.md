@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX attention preparation generated math — 2026-10-09
+
+Read-only inspection tied the selected KV8/text/guarded native preparation
+object from the `464292c4` build to its PTX, SASS and resource usage. The
+retained original and native PTX use the same inspected libdevice sin/cos
+coefficients, no direct approximate trig instructions, and the same
+division/root instruction classes for RMS normalization. The native PTX uses
+scalar F32 where the original packs two F32 lanes; exact SASS, values and
+throughput remain open. The original `glue.py` witness belongs to the
+`qwen4_exp` family. No model or GPU kernel ran.
+[Generated-code receipt](benchmarks/2026-10-09/attn-prep-native-ptx-464292c4.json).
+
 ## Patched MLX current source compiles on dedicated `.158` — 2026-10-09
 
 The owned, device-hidden build of checkpoint `464292c4` verified all 4,618
