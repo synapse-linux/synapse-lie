@@ -199,10 +199,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   additive original Python/TTGIR semantics. Cached PTX uses `or.b32` on its
   first two head addresses; the base is divisible by four and those offsets
   occupy only its two low zero bits, so the OR is identical to addition for
-  every admitted selected row/chunk/head. Other generated-layout and numerical
-  acceptance remain open. The later `4f63be95` build below compiles this source.
+  every admitted selected row/chunk/head. The later `4f63be95` PTX also carries
+  the same final 16 KiB shared writer/reader addresses as the original: all
+  1024 vector writes and reads cover the arena once. Matrix input/register
+  mapping and numerical acceptance remain open.
   [Source receipt](benchmarks/2026-10-09/kv8-partial-output-original-layout-source.json),
-  [address proof](benchmarks/2026-10-09/attention-output-or-add-proof.json).
+  [global address proof](benchmarks/2026-10-09/attention-output-or-add-proof.json),
+  [shared PTX address proof](benchmarks/2026-10-09/attention-shared-output-ptx-proof.json).
 - [x] Selected BF16 storage/multi chunks now reuse the same original final
   shared output exchange; the retained BF16 `_chunks_multi` PTX has identical
   writer/reader formulas and six active four-FP32 global stores per lane.

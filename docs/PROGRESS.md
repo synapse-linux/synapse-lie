@@ -26,6 +26,13 @@ identical over the selected geometry; the remaining generated-layout and
 numerical gates are separate.
 [Source-bound address proof](benchmarks/2026-10-09/attention-output-or-add-proof.json).
 
+The selected current KV8 storage PTX preserves the original final 16 KiB
+shared output exchange's writer/read addresses. A 128-lane HOST enumeration
+finds 1024 unique 16-byte writes and 1024 unique reads with identical sets,
+covering the entire arena. This closes the output exchange's address mapping,
+while input fragment/register values and GPU numerical equality remain open.
+[Source/PTX proof](benchmarks/2026-10-09/attention-shared-output-ptx-proof.json).
+
 ## Selected SSD PLE next-piece source handoff — 2026-10-09
 
 The current one-PLE MLX serial source was compared again with pinned

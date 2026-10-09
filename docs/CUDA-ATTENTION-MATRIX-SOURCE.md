@@ -7,10 +7,14 @@ store, six vector FP32 partial stores and the same selected counts as BF16
 storage. Selected KV8 standalone/storage likewise retain 64 MMAs, eight
 matrix loads, three matrix stores and six vector FP32 stores. The common
 output transport and BF16 numerical producer are therefore present in the
-generated PTX, though exact original/native addresses, values, faults and
-throughput remain unverified. Earlier "uncompiled" descriptions below refer
-to their source checkpoints.
-[Current build/PTX receipt](benchmarks/2026-10-09/mlx-attention-build-4f63be95-r1.json).
+generated PTX. A static comparison with the retained original selected KV8
+PTX proves that the final shared writer/read addresses match for all 128 lanes
+and cover all 16 KiB once. Its first two global-head ORs equal the native
+additions as proved below. Register values, other matrix input layouts,
+faults, numerical outputs and throughput remain unverified. Earlier
+"uncompiled" descriptions below refer to their source checkpoints.
+[Current build/PTX receipt](benchmarks/2026-10-09/mlx-attention-build-4f63be95-r1.json),
+[shared output address proof](benchmarks/2026-10-09/attention-shared-output-ptx-proof.json).
 
 The selected quantized chunk source restores the original PTX's shared
 accumulator-layout conversion before partial output publication. The latest
