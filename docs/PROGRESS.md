@@ -2,7 +2,7 @@
 
 ## GLM exact-index query reuse opportunity — 2026-10-09 UTC
 
-While the next `.157` window belongs to Q2, a source-only count found that
+While Q2 prepares a new `.157` window, a source-only count found that
 the exact F32 prefill scorer logically reloads all 4,096 query elements for
 every pool score: 1.488 trillion element reads at 16K and 96.732 trillion at
 128K across the 11 DSA layers. A row-tiled kernel could share the unchanged
