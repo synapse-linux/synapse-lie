@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX GDN prompt source correspondence — 2026-10-10
+
+The active [1:1 roadmap](ALGORITHM-PARITY.md) now records source-level
+correspondence for prompt GDN projection/front/chain/back, interior cut,
+convolution-window shift and recurrent bank selection. The pinned prompt
+window indices are `row + tap`; the native buffer initializer and per-segment
+front binding provide those same operands. Both pinned numerical-body source
+verifiers, `tools/import-gdn-io-kernels.py` and
+`tools/import-gdn-prefill-kernels.py`, exit 0 against this tree. The earlier
+8K/64K C1 State/logit witnesses cover ordinary selected prefill. Current-build
+GPU cut/boundary/resume and mixed-request acceptance remain explicit open
+roadmap items. No model source changed and no build, GPU run or benchmark was
+performed for this source review.
+
 ## Five-slot MLX pressure policy source account — 2026-10-10
 
 The active [1:1 roadmap](ALGORITHM-PARITY.md) now separates source/metadata

@@ -33,7 +33,20 @@ and the text frontend on their separate tracks.
   supplies the combined MoE rows and both pending slices. This is source
   selection only: the current 8K/64K intermediate witnesses were C1, so
   current-build mixed numerical and timing acceptance remain open.
-- [ ] Match GDN prompt front/chain/back operands, cuts and State-bank flips.
+- [x] Match GDN prompt front/chain/back operands, interior cut and State-bank
+  flips at source level. The pinned `Buffers.windows` is `row + tap`; the
+  native front receives that same table and a per-segment convolution pointer.
+  Both paths project all prompt rows once, run front once, then chain/back
+  either all rows or prefix then suffix. At an interior cut they copy the
+  prefix recurrent bank and convolution window after prefix back, shift the
+  copied window by the kept rows, write the suffix to the original bank, flip
+  the selected bank accordingly and shift the full window. The pinned GDN IO
+  and prefill-body source verifiers both exit 0 on this tree; each explicitly
+  excludes GPU/model acceptance. The 8K/64K C1 State/logit witnesses above
+  cover ordinary selected prefill, not every cut or mixed-request branch.
+- [ ] Qualify GDN prompt interior cuts, boundary snapshots and resumed
+  multi-request execution on the current original-weight GPU build, including
+  State banks and convolution windows at each accepted frontier.
 - [ ] Match GDN collective pending-tree, replay, kept-row fold and prefix
   acceptance at each selected branch.
 - [ ] Match HC prefill arithmetic, BF16 boundaries and selected row shapes.
