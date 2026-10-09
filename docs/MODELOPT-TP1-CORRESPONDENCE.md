@@ -10,6 +10,13 @@ until then, a conditional format branch cannot be called selected for that
 checkpoint. "Source wired" means that the C17/CUDA caller exists, not that its
 algorithm has passed the complete 1:1 gate.
 
+The imported recipe and the local recipe configuration observed on `.158`
+both default to the Vontra MLX checkpoint. That default does not identify the
+different patched checkpoint requested for this ledger; its exact `MODEL_ID`
+or directory is still needed to bind the selected branches. The native CUDA
+launch wrappers use host-thread-local attribute flags because LIE can call
+them from concurrent C workers; this changes no numerical device body.
+
 | Part | Current source status | Remaining 1:1 gate |
 | --- | --- | --- |
 | NVFP4 QMM/reduction, FP4/FP8/MXFP8 prompt GEMM, FP4-to-FP8 staging, W8 prompt and routed expert kernels | Their pinned CUDA device bodies are byte-identical in LIE; C17 owns shape and launch dispatch. | Bind the patched checkpoint's selected shapes, layouts, arguments and every call site; compare generated/numerical behavior. |

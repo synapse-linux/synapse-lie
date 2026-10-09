@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt CUDA launch ownership under C workers — 2026-10-09
+
+The native QMMf, prompt and W8 prompt wrappers now keep their one-time
+`cudaFuncSetAttribute` flag per host thread. Their prior shared mutable flag
+could race when reactive workers first used a kernel specialization together.
+The CUDA device bodies, tile policies, shared-memory sizes and launch arguments
+are unchanged. This is a host dispatch correction, not proof of numerical or
+performance parity; CUDA compilation and model execution remain postponed.
+
 ## ModelOpt shared FP4 split reduction geometry — 2026-10-09
 
 Pinned `nvfp4.py::_reduce` launches a 1,024-cell tile with four warps after

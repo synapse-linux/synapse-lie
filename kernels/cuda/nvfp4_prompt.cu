@@ -208,7 +208,7 @@ lie_status launch(const lie_cuda_nvfp4_prompt_args *a,lie_error *e) {
     using T = Tile<MODE, BM, BN, WM, WN, STAGES>;
     const int M=(int)a->m,N=(int)a->n,K=(int)a->k,npad=(int)a->npad;
     auto kernel = prompt_kernel<MODE, BM, BN, WM, WN, STAGES, F32>;
-    static bool configured = false;
+    static thread_local bool configured = false;
     if (!configured) {
         lie_status s=result(cudaFuncSetAttribute(kernel,cudaFuncAttributeMaxDynamicSharedMemorySize,T::SMEM),e);
         if(s!=LIE_OK)return s;

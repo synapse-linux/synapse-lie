@@ -253,7 +253,7 @@ lie_status launch(const lie_cuda_modelopt_prefill8w_args *a,lie_error *e) {
     using T=Tile<GS,BM,BN,WM,WN,STAGES,true>;
     const int M=(int)a->m,N=(int)a->n,K=(int)a->k,npad=(int)a->npad;
     auto kernel=prefill8_kernel<GS,BM,BN,WM,WN,STAGES,F32,true,L64>;
-    static bool configured=false;
+    static thread_local bool configured=false;
     if(!configured) {
         lie_status s=result(cudaFuncSetAttribute(kernel,cudaFuncAttributeMaxDynamicSharedMemorySize,T::SMEM),e);
         if(s!=LIE_OK)return s;
