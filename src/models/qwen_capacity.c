@@ -125,9 +125,10 @@ static lie_status modelopt_fp8_face_extra(const lie_qwen_dense_face *face,
     return LIE_OK;
 }
 lie_status lie_qwen_capacity_modelopt_fp8_extra(const lie_qwen_modelopt_text_weights *model,
-    uint32_t prefill_rows,uint64_t *resident_bytes,uint64_t *scratch_bytes,lie_error *e) {
+    uint32_t prefill_rows,uint32_t decode_rows,
+    uint64_t *resident_bytes,uint64_t *scratch_bytes,lie_error *e) {
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(model);
-    if(!cfg || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT || !prefill_rows ||
+    if(!cfg || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT || !prefill_rows || !decode_rows ||
        !resident_bytes || !scratch_bytes)
         return fail(e,LIE_INVALID,"Invalid ModelOpt FP8 capacity request");
     uint64_t resident=0;uint32_t largest_k=0;
@@ -147,9 +148,13 @@ lie_status lie_qwen_capacity_modelopt_fp8_extra(const lie_qwen_modelopt_text_wei
             if(s!=LIE_OK)return s;
         }
     }
-    if((uint64_t)prefill_rows>(UINT64_MAX-4096u)/(largest_k+4ull))
+    if(!largest_k) {
+        *resident_bytes=resident;*scratch_bytes=0;return LIE_OK;
+    }
+    uint64_t rows=(uint64_t)prefill_rows+decode_rows;
+    if(rows>(UINT64_MAX-8192u)/(largest_k+4ull))
         return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt FP8 prompt scratch exceeds capacity range");
-    uint64_t scratch=(uint64_t)prefill_rows*(largest_k+4ull)+4096u;
+    uint64_t scratch=rows*(largest_k+4ull)+8192u;
     if(scratch>SIZE_MAX)
         return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt FP8 prompt scratch exceeds capacity range");
     *resident_bytes=resident;*scratch_bytes=scratch;return LIE_OK;

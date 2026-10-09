@@ -23,6 +23,8 @@ reserves its row quantization buffers for those faces; ordinary decode faces
 still use the lane path. This closes a source dispatch mismatch discovered
 after the first FP8 integration checkpoint. CUDA numerical qualification is
 still pending.
+The opt-in capacity estimate now adds both prompt and decode-MoE scratch,
+matching those separate allocations; it adds none when no FP8 face exists.
 
 The original `qmm_prefill8w` device body is available behind a C17 GPU-loan
 contract, with CUDA source for E4M3 row quantization and MXFP8/block-FP8 BF16

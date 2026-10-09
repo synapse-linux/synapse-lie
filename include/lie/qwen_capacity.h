@@ -28,11 +28,12 @@ lie_status lie_qwen_capacity_weight_plan_storage(const lie_qwen_model_weights *,
  * head and maps its n-gram tables. */
 lie_status lie_qwen_capacity_modelopt_weight_plan(const lie_qwen_modelopt_text_weights *,
     lie_capacity_weights *,lie_error *);
-/* Additional resident BF16 group scales and shared prompt scratch required
- * only by ModelOpt's opt-in FP8 prompt branch. The default BF16 estimate is
- * unchanged. No tensor payload or GPU work. */
+/* Additional resident BF16 group scales and both prompt/decode-MoE row
+ * scratch allocations required by ModelOpt's opt-in FP8 prompt branch. The
+ * default BF16 estimate is unchanged. No tensor payload or GPU work. */
 lie_status lie_qwen_capacity_modelopt_fp8_extra(const lie_qwen_modelopt_text_weights *,
-    uint32_t prefill_rows,uint64_t *resident_bytes,uint64_t *scratch_bytes,lie_error *);
+    uint32_t prefill_rows,uint32_t decode_rows,
+    uint64_t *resident_bytes,uint64_t *scratch_bytes,lie_error *);
 /* Original gdn_geometry(indexed=True,kept=KEEP_SERIAL+1) for streams1 or
  * indexed_stream_geometry(keep=KEEP) for streams>1. KV bits are 4/8/16. */
 lie_status lie_qwen_capacity_geometry_plan(const lie_qwen_mlx_config *,const lie_qwen_capacity_options *,lie_qwen_capacity_geometry *,lie_error *);

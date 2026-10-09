@@ -26,6 +26,10 @@ those faces while ordinary decode projections remain on their lane path. The
 earlier resource selection incorrectly disabled FP8 for every decode window;
 this source correction removes that algorithmic branch mismatch. CUDA output
 equality for this branch remains unverified.
+The capacity helper now charges both independent FP8 scratch allocations:
+the admitted prompt chunk and the decode MoE rows. An FP8 opt-in with no FP8
+faces adds no scratch. These are conservative source estimates, not measured
+GPU memory fit.
 
 The pinned `qmm_prefill8w` CUDA device body is retained without numerical
 edits behind a checked C17 ABI. A CUDA translation of `qmm.py::_quantize_rows`

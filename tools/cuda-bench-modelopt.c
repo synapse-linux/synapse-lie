@@ -327,6 +327,7 @@ static int execute(const options *cli,const lie_qwen_modelopt_text_weights *host
         uint64_t resident_extra=0,scratch_extra=0;
         s=lie_qwen_capacity_modelopt_fp8_extra(host,
             cli->chunk_explicit?cli->chunk:16384u,
+            cli->depth+1<8?8:cli->depth+1,
             &resident_extra,&scratch_extra,&error);
         if(s!=LIE_OK || resident_extra>UINT64_MAX-weights.resident ||
            scratch_extra>UINT64_MAX-geometry.fixed_bytes) {
