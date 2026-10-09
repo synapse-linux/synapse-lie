@@ -77,7 +77,16 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
             slot_role[i]=1;slot_row[i]=role_rows[1];role_rows[1]+=piece.logits;
             windows[wn++]=(lie_cuda_qwen_collective_window){piece.slot,1,piece.rows,piece.logits,ids+piece.start};
         }
-        if(!wn) {fputs("Collective has no runnable admitted request\n",stderr);status=3;goto done;}
+        if(!wn) {
+            /* The original round can return with no live window while the
+             * memory gate holds an admitted stream, but not for a lone NoRoom. */
+            uint32_t owned=0;for(uint32_t i=0;i<o->users;++i)owned+=admitted[i] && !done[i];
+            if(!owned) {fputs("Collective admission has no live stream\n",stderr);status=3;goto done;}
+            struct pollfd fd={lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0};
+            if(wait_for(&fd,1,100)<0) {status=3;goto done;}
+            lie_wake_events events;COLLECT(lie_wake_drain(notice,&events,&error),"collective idle admission wake");
+            continue;
+        }
         lie_cuda_qwen_collective_window future[BENCH_USERS];uint32_t fn=0;
         COLLECT(lie_cuda_qwen_collective_prompt_forecast(*owner,pieces,BENCH_USERS,&fn,&error),"original prompt read-ahead forecast");
         for(uint32_t j=0;j<fn;++j) {

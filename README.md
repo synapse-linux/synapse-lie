@@ -1134,6 +1134,9 @@ The current benchmark caller distinguishes a queued foreground request at the
 configured slot limit (five for C1) from a request held after `NoRoom`,
 matching the original
 `Scheduler.arrived` decision between prompt-only fill passes in source.
+An admitted stream whose collective round has no runnable window now waits on
+the existing reactor notice and retries admission. A lone `NoRoom` remains an
+error, matching `Scheduler._admit`.
 The collective owner now creates its GDN and attention tables after both
 decode and prompt staging, as `MultiDecoder.round` does. Nine focused HOST
 collective CTests pass in regular and ASan/UBSan builds; no current CUDA model

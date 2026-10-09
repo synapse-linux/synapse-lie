@@ -258,7 +258,17 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             if(o->draft && piece.rows>piece.logits)absorb[an++]=(lie_cuda_qwen_collective_absorb){piece.slot,piece.rows-piece.logits,ids+piece.start+1};
             if(piece.logits)joins[jn++]=(lie_cuda_qwen_prompt_request){.request={.slot=piece.slot,.stream=b->requests[i]}};
         }
-        if(!wn){if(finished==o->users)break;fputs("Original collective has no runnable admitted request\n",stderr);status=3;goto done;}
+        if(!wn) {
+            /* MultiDecoder.round returns its ended streams when no window is
+             * live. NoRoom with no admitted stream is an admission error. */
+            uint32_t owned=0;for(uint32_t i=0;i<o->users;++i)owned+=b->admitted[i] && !b->done[i];
+            if(!owned) {fputs("Original collective admission has no live stream\n",stderr);status=3;goto done;}
+            filling_round=0;
+            struct pollfd fd={lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0};
+            if(wait_for(&fd,1,100)<0) {status=3;goto done;}
+            lie_wake_events events;ORIGINAL(lie_wake_drain(notice,&events,&error),"original idle admission wake");
+            continue;
+        }
         lie_cuda_qwen_collective_window future[BENCH_USERS];uint32_t fn;
         ORIGINAL(lie_cuda_qwen_collective_prompt_forecast(*owner,pieces,BENCH_USERS,&fn,&error),"original read-ahead forecast");
         for(uint32_t j=0;j<fn;++j)future[j]=(lie_cuda_qwen_collective_window){pieces[j].slot,1,pieces[j].rows,pieces[j].logits,ids+pieces[j].start};

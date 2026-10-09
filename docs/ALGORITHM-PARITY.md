@@ -16,6 +16,14 @@ in matched runs. MTP and vision integration belong to other forks.
 
 The marks below distinguish implemented source from an accepted 1:1 result:
 
+- [x] Preserve the patched `MultiDecoder.round` empty-window outcome in both
+  native collective benchmark clients. A round with an admitted but
+  memory-waiting stream and no runnable window now retries after a bounded
+  reactor wait. A lone unadmitted `NoRoom` remains an admission error. The
+  current/next admission decision is retried;
+  no additional thread or model forward is introduced. Both clients compile
+  in regular and ASan/UBSan HOST builds. This closes a source-level scheduler
+  branch, not model or throughput acceptance.
 - [x] Match the patched `MultiDecoder.round` staging/table order for the
   collective decode path: stage decode and prompt windows first, then create
   GDN pending-row and attention pointer tables before the shared forward.

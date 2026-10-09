@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Empty collective round admission — 2026-10-09
+
+The patched `MultiDecoder.round` can return without a runnable window while an
+admitted stream waits for memory. Both native collective benchmark clients now
+retain that trial, wait on the existing reactor notice with a bounded timeout
+and retry admission. A lone unadmitted `NoRoom` stays an error, as in
+`Scheduler._admit`. Previously both cases were fatal benchmark errors. The
+selected benchmark source compiles in regular and ASan/UBSan HOST
+configurations. This is a caller scheduling correction; no
+CUDA/model execution or performance claim follows.
+
 ## Collective decode staging and table order — 2026-10-09
 
 The C17 collective owner now waits for both decode and prompt staging before
