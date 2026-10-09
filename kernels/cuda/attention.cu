@@ -310,9 +310,10 @@ __device__ __forceinline__ void quantized_code_inputs(uint4 (&v)[8],lie_cuda_spa
 }
 template<bool PACKED4>
 __device__ __forceinline__ bool quantized_operands(lie_cuda_attention_args a,bf16 *tile,
-        unsigned hk,unsigned base,unsigned n,bool sparse,uint2 (&k)[16][2],uint2 (&v)[4][8]) {
+        unsigned hk,unsigned base,unsigned n,bool sparse,bool query_bad,
+        uint2 (&k)[16][2],uint2 (&v)[4][8]) {
     unsigned t=threadIdx.x,u=t&3u;unsigned char *bytes=(unsigned char*)tile;
-    const int *ids=(const int*)a.ids.data+(size_t)blockIdx.x*2052;bool bad=false;
+    const int *ids=(const int*)a.ids.data+(size_t)blockIdx.x*2052;bool bad=query_bad;
     // The original tile reads both scale planes before dequantization. Admit
     // both together so a valid tile needs only one collective fault check.
     uint2 sc=kv8_scale_input(a.k_scales,ids,hk,base,n,sparse,bad);
@@ -488,7 +489,10 @@ template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=fa
         }
     }
     if (t<16) { m[t]=-CUDART_INF_F;denom[t]=0; }
-    if (fault(a,bad)) return;
+    // The first KV8 tile checks Q together with both scale planes before it
+    // consumes Q. Keep the separate early Q gate for BF16/legacy storage.
+    const bool query_bad=bad;
+    if constexpr(!quantized)if (fault(a,bad)) return;
     float acc[8][4]={};
     unsigned tiles=(min(n-start,512u)+63)/64;
     for (unsigned tile=0;tile<tiles;++tile) {
@@ -506,7 +510,7 @@ template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=fa
             bf16_cache_shared(kv,cache);
             __syncthreads();
         } else if constexpr(quantized) {
-            if(quantized_operands<PACKED4>(a,kv,hk,base,n,sparse,k_frag,v_packed))return;
+            if(quantized_operands<PACKED4>(a,kv,hk,base,n,sparse,tile==0 && query_bad,k_frag,v_packed))return;
         } else {
             legacy_cache_tile(kv,a.k,(const int*)a.ids.data+(size_t)r*2052,hk,base,n,sparse,bad);
             if (fault(a,bad)) return;

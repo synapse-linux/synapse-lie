@@ -172,6 +172,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   intermediate tensors, longer contexts and balanced performance remain open.
   [Build/PTX](benchmarks/2026-10-09/kv8-attention-build-d3a15261-r2.json),
   [whole-model equality](benchmarks/2026-10-09/kv8-attention-native-equality-d3a15261-r1.json).
+- [x] A subsequent source edit carries Q's nonfinite predicate into the first
+  KV8/KV4 tile's K/V scale admission, removing one source-level collective
+  check per active quantized chunk without changing numerical operations or
+  BF16/legacy dispatch. It is uncompiled and unrun; its generated instruction,
+  injected-fault, output and performance effects remain open.
+  [Source receipt](benchmarks/2026-10-09/kv8-query-scale-fault-source.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus

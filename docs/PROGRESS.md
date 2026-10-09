@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## KV8 attention Q/scale fault admission source — 2026-10-09
+
+The selected quantized attention chunk now carries its Q nonfinite flag into
+the first tile's existing K/V scale admission. Every admitted chunk has at
+least one tile, so that collective check still rejects a nonfinite Q before
+QK or PV consumes it. Later tiles check only their own scales. BF16 and legacy
+paths keep the earlier Q check. Cache reads, matrix fragments, arithmetic,
+State/KV updates, reactive ownership and public ABI are unchanged. This removes
+one source-level collective fault check per active quantized chunk; it does
+not yet establish the generated instruction delta, fault equivalence, token
+equality or a throughput gain. No CUDA compiler or GPU run was used in this
+source increment. [Exact source receipt](benchmarks/2026-10-09/kv8-query-scale-fault-source.json).
+
 ## KV8 attention edited-source whole-model equality — 2026-10-09
 
 The `d3a15261` executable completed one supervised native MLX AR request on
