@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt ordered TP1 serial binding source — 2026-10-09
+
+A C17 constructor now binds the complete ordered text decoder array from
+resident weights and borrowed State/buffer/scratch resources, followed by
+embedding and finish. It checks the attention/PLE status capacities, uses
+the resident global RoPE array, and keeps the pinned 0.0 routed-expert limit.
+It submits no GPU work. Prompt State mutation, accepted-prefix commit,
+multi-segment and serving ownership remain to be implemented before the
+deferred original-weight comparison. Strict local C17 syntax passed; no
+target CUDA build or benchmark was run.
+
 ## ModelOpt token and n-gram row staging source — 2026-10-09
 
 A C17/CUDA staging component now follows `forward.py::stage` and

@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt ordered TP1 serial binding source — 2026-10-09
+
+`lie_cuda_modelopt_bind_serial_compute` now assembles every catalogue-ordered
+ModelOpt text decoder layer into the existing C17 numerical chain for one
+serial State/window. It binds the two resident HCs, an attached PLE with its
+State tail and four fault words, the State's GDN or text-attention branch,
+and the plain or mixed-face NVFP4 MoE. It then binds embedding and finish and
+validates the entire array before publication. The routed-expert limit is
+the pinned Python `Experts4` default of 0.0; the shared RoPE operand comes
+from the same resident model. The caller supplies capacity-checked attention
+and PLE status arrays, one queue, cache frontier/workspaces and State loans.
+
+This is one text segment with no interior kept-point cut. It does not yet
+stage the selected windows, own the State/cache/fault lifecycle, implement
+the Python prompt State mutation and accepted-prefix commit, or bind a
+serving request. The local C17 syntax check is not CUDA compilation,
+numerical equivalence or a performance result.
+
 ## ModelOpt token and n-gram row staging source — 2026-10-09
 
 `lie_cuda_modelopt_stage_*` follows the pinned Python

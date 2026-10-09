@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt TP1 text path now has a C17 binder for the complete ordered
+single-segment decoder: resident HC and branch weights, attached PLE, original
+State GDN/attention loans, default NVFP4 MoE, embedding and final mixer/head.
+It derives RoPE from the resident model and checks the caller's attention and
+PLE status capacities before indexing. This is source assembly only. The
+outer owner still must drive staging, State/cache commit, GPU fault retirement
+and request integration; kept-point cuts and multi-segment execution remain
+open. [Parity scope](docs/ALGORITHM-PARITY.md#modelopt-ordered-tp1-serial-binding-source--2026-10-09).
+
 ModelOpt now has a C17/CUDA staging source for original token IDs and
 mapped n-gram rows. It copies selected rows through the existing pinned HOST
 buffers to the matching GPU planes, supports segmented row offsets and uses

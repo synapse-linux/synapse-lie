@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_bind_serial_compute` constructs one ordered TP1 text
+segment from a borrowed catalogue, resident model, shared buffer/ModelOpt
+scratch views and State/cache work. The caller retains the output layer
+array, attention work array, four device U32 words per PLE, State and all
+other loans through actual completion. Array capacities are explicit and
+checked before indexing. RoPE is bound from the resident model. A failed
+bind leaves the output layer array undefined; no GPU work is submitted.
+The caller owns prior staging, subsequent State commit and completed fault
+publication. [Scope](ALGORITHM-PARITY.md#modelopt-ordered-tp1-serial-binding-source--2026-10-09).
+
 `lie_cuda_modelopt_stage_*` borrows a held Qwen buffer view on one CUDA queue
 and a completed PLE pipeline result. The caller polls `stage_ready`, stages
 token IDs and disjoint n-gram head-row ranges, then calls `stage_finish` to

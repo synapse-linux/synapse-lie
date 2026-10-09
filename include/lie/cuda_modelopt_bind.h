@@ -119,6 +119,31 @@ lie_status lie_cuda_modelopt_bind_compute(const lie_qwen_modelopt_text_weights *
     const lie_cuda_modelopt_scratch_view *,const lie_cuda_modelopt_layer_args *,
     uint32_t rows,uint32_t end_count,uint32_t last,uint32_t logits,float epsilon,
     lie_cuda_modelopt_compute_args *,lie_error *);
+/* Assemble every text decoder layer in catalogue order for one TP1 serial
+ * segment. `attention` is indexed by attention ordinal; `ple_status` holds
+ * four device U32 words per PLE ordinal. Their capacities are checked before
+ * indexing. The resident model supplies the one shared RoPE array. GDN
+ * prompt work may be reused by sequential layers on the same queue. Caller
+ * owns all State/cache/fault loans and the output layer array through
+ * completion. A failed bind leaves the output layer array undefined; no
+ * launch occurs. */
+typedef struct {
+    const lie_cuda_qwen_slot_layout *state_layout;
+    const lie_cuda_qwen_slot_view *state;
+    const lie_cuda_qwen_buffers_view *buffers;
+    const lie_cuda_modelopt_scratch_view *scratch;
+    const lie_cuda_gdn_launch *gdn_launch;
+    const lie_cuda_modelopt_gdn_prefill_work *gdn_prefill;
+    const lie_cuda_modelopt_attn_work *attention;
+    const lie_cuda_modelopt_moe_launches *moe_launches;
+    const lie_cuda_span *ple_status;
+    uint32_t attention_capacity,ple_status_capacity;
+    uint32_t rows,context,kv_bits,end_count,last,logits;
+} lie_cuda_modelopt_serial_bind;
+lie_status lie_cuda_modelopt_bind_serial_compute(
+    const lie_qwen_modelopt_text_weights *,const lie_cuda_modelopt_text_weights *,
+    const lie_cuda_modelopt_serial_bind *,lie_cuda_modelopt_layer_args *,
+    uint32_t layer_capacity,lie_cuda_modelopt_compute_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif
