@@ -18,5 +18,5 @@ static lie_status run(const lie_cuda_attn_multi_args *a,lie_cuda_span g,lie_erro
 }
 lie_status lie_cuda_attn_multi_enqueue(const lie_cuda_attn_multi_args *a,lie_error *e) { return run(a,(lie_cuda_span){0},e); }
 lie_status lie_cuda_attn_multi_guard_enqueue(const lie_cuda_attn_multi_args *a,lie_cuda_span g,lie_error *e) {
-    lie_status st=lie_cuda_attn_multi_guard_validate(a,g,e);return st==LIE_OK?run(a,g,e):st;
+    return g.data?run(a,g,e):lie_cuda_attn_multi_guard_validate(a,g,e);
 }

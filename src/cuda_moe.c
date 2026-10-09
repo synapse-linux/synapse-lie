@@ -16,5 +16,5 @@ lie_status lie_cuda_moe_enqueue(const lie_cuda_moe_args *a,lie_error *e) { retur
 lie_status lie_cuda_moe_pairs_enqueue(const lie_cuda_moe_args *a,lie_error *e) { return enqueue(a,1,(lie_cuda_span){0},e); }
 
 lie_status lie_cuda_moe_pairs_guard_enqueue(const lie_cuda_moe_args *a,lie_cuda_span guard,lie_error *e) {
-    lie_status s=lie_cuda_moe_pairs_guard_validate(a,guard,e);return s==LIE_OK?enqueue(a,1,guard,e):s;
+    return guard.data?enqueue(a,1,guard,e):lie_cuda_moe_pairs_guard_validate(a,guard,e);
 }

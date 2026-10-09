@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Collective attention and MoE guarded enqueue — 2026-10-10
+
+The guarded C17 wrappers for multi-stream attention, storage-backed
+multi-stream attention and grouped MoE now perform one complete descriptor
+validation per valid call instead of repeating it before the same enqueue.
+A missing guard still reaches the guarded validator and is rejected before
+submission. Numerical kernels, stage order, resource ownership and ABI are
+unchanged. This is a host-side overhead reduction with no measured speedup;
+GPU benchmarks and other tests remain postponed by the owner.
+
 ## Patched MLX attention operator boundary — 2026-10-10
 
 The active [1:1 roadmap](ALGORITHM-PARITY.md) now separates already qualified

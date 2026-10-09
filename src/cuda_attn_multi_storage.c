@@ -22,5 +22,5 @@ static lie_status run(const lie_cuda_attn_multi_storage *s,lie_cuda_span guard,l
 }
 lie_status lie_cuda_attn_multi_storage_enqueue(const lie_cuda_attn_multi_storage *s,lie_error *e) { return run(s,(lie_cuda_span){0},e); }
 lie_status lie_cuda_attn_multi_storage_guard_enqueue(const lie_cuda_attn_multi_storage *s,lie_cuda_span guard,lie_error *e) {
-    lie_status st=lie_cuda_attn_multi_storage_guard_validate(s,guard,e);return st==LIE_OK?run(s,guard,e):st;
+    return guard.data?run(s,guard,e):lie_cuda_attn_multi_storage_guard_validate(s,guard,e);
 }
