@@ -45,6 +45,14 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   source/PTX and the retained original cubin: PTXAS folds mean division plus
   epsilon into `FFMA` at all four relevant sites. Native source retains its
   FMA; current native machine code and GPU values remain unverified.
+- [x] Selected PLE gate dot products now normalize adjacent key/query channels
+  with packed FP32x2 operations and one BF16 round, then multiply the packed
+  BF16 pairs before the FP32 reduction, as the retained original PTX does.
+  The former native body multiplied scalar FP32 values and rounded each result
+  afterwards. The local four-value and warp reduction order is unchanged.
+  This is source correspondence only; current CUDA code generation, values and
+  speed remain unverified.
+  [Source receipt](benchmarks/2026-10-09/ple-gate-bf16-pair-source-r1.json).
 - [x] Selected affine4 PLE embedding now restores the retained original PTX's
   128-byte raw-word transpose, independent output/sum dequantization and
   five-step 32-lane group sum. The prior four-lane/local-register reduction

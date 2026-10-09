@@ -18,6 +18,9 @@ __device__ __forceinline__ unsigned load2(const B *p) {
 __device__ __forceinline__ B element(unsigned v,unsigned i) {
     return __ushort_as_bfloat16((unsigned short)(v>>((i&1u)*16)));
 }
+__device__ __forceinline__ float component(unsigned v,unsigned i) {
+    return __bfloat162float(element(v,i));
+}
 __device__ __forceinline__ uint2 load4(const B *p) {
     if(!((uintptr_t)p&7u)) {
         uint2 v;asm volatile("ld.global.v2.b32 {%0,%1},[%2];"
@@ -71,6 +74,18 @@ __device__ __forceinline__ float4 load_shared_float4(const float *p) {
 __device__ __forceinline__ float component(float4 v,unsigned i) {return i==0?v.x:i==1?v.y:i==2?v.z:v.w;}
 __device__ __forceinline__ unsigned pack_pair(float a,float b) {
     unsigned v;asm("cvt.rn.bf16x2.f32 %0,%2,%1;":"=r"(v):"f"(a),"f"(b));return v;
+}
+// Multiply already-rounded BF16 pairs at the BF16 result boundary. The
+// selected TensorFold PLE dot uses mul.bf16x2 before its FP32 reduction.
+__device__ __forceinline__ unsigned multiply_pair(unsigned a,unsigned b) {
+#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 800
+    unsigned product;
+    asm volatile("mul.bf16x2 %0,%1,%2;":"=r"(product):"r"(a),"r"(b));
+    return product;
+#else
+    return pack_pair(__fmul_rn(component(a,0),component(b,0)),
+                     __fmul_rn(component(a,1),component(b,1)));
+#endif
 }
 // Preserve the source's two F32 multiplies before its BF16 boundary. SM100+
 // carries adjacent channels in one register; earlier targets keep the same

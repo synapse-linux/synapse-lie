@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected PLE gate packed BF16 product — 2026-10-09
+
+The PLE gate dot now uses the original pair sequence: two FP32x2 normalization
+multiplies per key/query pair, one BF16 pair conversion, and `mul.bf16x2`
+before FP32 reduction. The retained historical gate PTX contains those
+instructions, and its Python gate function AST equals the current pin. The
+previous scalar FP32 product plus BF16 rounding has been removed from this
+selected dot. Native generated instructions, numerical values, fault behavior
+and timing remain deferred. [Source receipt](benchmarks/2026-10-09/ple-gate-bf16-pair-source-r1.json).
+
 ## Selected attention gate local reduction — 2026-10-09
 
 The selected gate now initializes each four-value FP32 local sum from the

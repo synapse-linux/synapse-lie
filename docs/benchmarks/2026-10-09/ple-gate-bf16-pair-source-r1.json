@@ -1,0 +1,19 @@
+{
+  "scope": "selected affine4/group32 MLX text AR PLE gate dot pair arithmetic",
+  "result": "source correction; no current CUDA build or model run",
+  "original_function": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py::_ple_gate",
+  "historical_function_ast_equals_current_pin": true,
+  "original_ptx_sequence": "two ordered mul.f32x2 per key/query pair, cvt.rn.bf16x2.f32, mul.bf16x2, FP32 local and warp reductions",
+  "native_before": "scalar FP32 normalize, BF16 round, scalar FP32 key-query multiply, BF16 round",
+  "native_after": "scale_round_pair for key/query, packed BF16 pair multiply, FP32 reduction",
+  "sha256": {
+    "current_pinned_original_glue_py": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+    "historical_original_gate_ptx": "023ccee3b483534c8b234894d6b118c9053347c49680e25b2b0b8a574a3d29a6",
+    "native_ple_before": "18e08f018c30a55b1619fe07a54daa490a1524900bcdc03e041d5ffdab0d6468",
+    "native_ple_after": "e6bd868a1fb97261bd02285f6fad2be787c5690c1cce54bf05a36a5a6a2b4cf2",
+    "native_bf16_vector_before": "009d1c680c937203ba8331537a087062f7f1bcc1252c10fb714fd1638edbb6b3",
+    "native_bf16_vector_after": "ead7aea6edcbcb8b550a95410da5579f8848c60a26bb5e9e7e6a0dea690e649b"
+  },
+  "local_evidence": "evidence/dgx-ple-r1/references/MEEKMVZSZLX7TYPDCDHOATQ3575S43FGSIKFLP3V6EJS4SNGH4BQ/_ple_gate.ptx",
+  "limitation": "Historical generated specialization has an AST-identical function body at the current pin; native generated PTX/SASS, exact model values, injected faults and throughput are not yet accepted."
+}

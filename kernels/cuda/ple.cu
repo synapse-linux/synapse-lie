@@ -8,6 +8,7 @@
 // _ple_embed TTGIR/PTX describes separate vector stores and column sums.
 // Native CUDA, bounded C17 submission, fault and candidate ownership: LIE.
 #include "cuda_ple_internal.h"
+#include "bf16_vector.cuh"
 #include "triton_f32.cuh"
 #include <cuda_runtime.h>
 #include <cuda_bf16.h>
@@ -116,12 +117,23 @@ template<unsigned D,unsigned S> __global__ void gate(lie_cuda_ple_args a) {
         for(unsigned c=0;c<dims/512;++c) {
             float v[4];
 #pragma unroll
-            for(unsigned j=0;j<4;++j) {
+            for(unsigned j=0;j<4;j+=2) {
                 unsigned e=s*dims+c*512+t*4+j;size_t at=base+e;
-                float nk=load_f(a,LIE_PLE_NK,e),nq=load_f(a,LIE_PLE_NQ,e);
-                float k=bf(__fmul_rn(__fmul_rn(load_bf(a,LIE_PLE_KEYS,at),kr),nk));
-                float h=bf(__fmul_rn(__fmul_rn(load_bf(a,LIE_PLE_H,at),qr),nq));
-                v[j]=bf(__fmul_rn(k,h));invalid|=!isfinite(nk)||!isfinite(nq)||!isfinite(k)||!isfinite(h)||!isfinite(v[j]);
+                float nk0=load_f(a,LIE_PLE_NK,e),nk1=load_f(a,LIE_PLE_NK,e+1);
+                float nq0=load_f(a,LIE_PLE_NQ,e),nq1=load_f(a,LIE_PLE_NQ,e+1);
+                float k0=load_bf(a,LIE_PLE_KEYS,at),k1=load_bf(a,LIE_PLE_KEYS,at+1);
+                float h0=load_bf(a,LIE_PLE_H,at),h1=load_bf(a,LIE_PLE_H,at+1);
+                unsigned keys=lie_bf16_vector::scale_round_pair(k0,k1,kr,nk0,nk1);
+                unsigned queries=lie_bf16_vector::scale_round_pair(h0,h1,qr,nq0,nq1);
+                unsigned products=lie_bf16_vector::multiply_pair(keys,queries);
+                v[j]=lie_bf16_vector::component(products,0);
+                v[j+1]=lie_bf16_vector::component(products,1);
+                invalid|=!isfinite(nk0)||!isfinite(nk1)||!isfinite(nq0)||!isfinite(nq1)||
+                         !isfinite(lie_bf16_vector::component(keys,0))||
+                         !isfinite(lie_bf16_vector::component(keys,1))||
+                         !isfinite(lie_bf16_vector::component(queries,0))||
+                         !isfinite(lie_bf16_vector::component(queries,1))||
+                         !isfinite(v[j])||!isfinite(v[j+1]);
             }
             dot=__fadd_rn(dot,block_sum(__fadd_rn(__fadd_rn(__fadd_rn(v[0],v[1]),v[2]),v[3]),scratch));
         }
