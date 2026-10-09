@@ -7,8 +7,9 @@ The selected attention preparation source now promotes rounded Q/K BF16 to
 FP32 only where the pinned `_prep_row` does: quantized Q before H32 and
 quantized K before KV4/KV8 coding. BF16-cache Q/K and index queries retain
 the packed words through their stores. LIE's final nonfinite guard reads the
-same BF16 exponent bits for all branches. This is an uncompiled source edit;
-the grouped CUDA build, fault checks, model values and timing remain deferred.
+same BF16 exponent bits for all branches. The grouped `.158` CUDA build now
+compiles and links this source; fault checks, model values and timing remain
+deferred.
 [Source mapping](CUDA-ROTARY-PRODUCERS-SOURCE.md).
 
 ## Selected QSA final guard reads published BF16 bits — 2026-10-09
@@ -16,9 +17,22 @@ the grouped CUDA build, fault checks, model values and timing remain deferred.
 The QSA pool now tests the two final packed BF16 words for a nonfinite exponent
 directly. This removes the native guard's BF16-to-FP32 conversions after the
 original single-rounding boundary while preserving the same guard decision
-for every BF16 encoding and storing the same words. It is a source edit only;
-CUDA compilation, fault injection, numerical outputs and timing remain
-deferred to the grouped campaign. [Parity checklist](ALGORITHM-PARITY.md).
+for every BF16 encoding and storing the same words. The grouped `.158` CUDA
+build now compiles and links this source; fault injection, numerical outputs
+and timing remain deferred. [Parity checklist](ALGORITHM-PARITY.md).
+
+## Grouped final BF16 guard CUDA build — 2026-10-09
+
+The dedicated `.158` supervisor built both latest BF16 CUDA edits with the
+GPU hidden and linked `synapse-lie-bench`. The initial attempt exited 2 before
+source mutation because the staged capsule had the wrong directory name; its
+log is retained. The corrected attempt, child and CMake build exit 0. An
+independent postflight matches both source hashes and the binary, reacquires
+and releases the original lease, finds own identities/groups absent in two
+scans and no GPU client. Eight build thermal samples contain no violation.
+Only the two changed source files were hash-pinned; the reused build tree has
+an older configured label. No model, GPU-value, fault or throughput test ran.
+[Build receipt](benchmarks/2026-10-09/mlx-bf16-guard-build-r1.json).
 
 ## Selected MLX cold-weight source mapping — 2026-10-09
 

@@ -96,8 +96,10 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   only for quantized Q/K consumers, matching the pinned `_prep_row` branches:
   Q needs the value for H32, K for KV4/KV8 quantization. BF16-cache Q/K and
   index queries publish the packed words directly. LIE's final nonfinite
-  guard reads the same BF16 exponent bits for every branch. This source edit
-  is not yet compiled or GPU-qualified.
+  guard reads the same BF16 exponent bits for every branch. The grouped `.158`
+  build compiles and links this source; values, injected faults and throughput
+  remain unverified.
+  [Build receipt](benchmarks/2026-10-09/mlx-bf16-guard-build-r1.json).
 - [x] Selected QSA pooling now uses the inspected original SM121 cubin's
   local `FMUL` plus three dependent `FFMA` square contraction pattern and
   fused `1/128` mean plus epsilon before the RMS root. Native previously split
@@ -121,7 +123,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   published BF16 words by exponent bits. For every BF16 encoding this is
   equivalent to converting the value to FP32 and calling `isfinite`; the
   original arithmetic, single BF16 rounding and stored words are unchanged.
-  This source edit is not yet compiled or fault-qualified.
+  The grouped `.158` build compiles and links this source; fault injection,
+  model values and throughput remain unverified.
+  [Build receipt](benchmarks/2026-10-09/mlx-bf16-guard-build-r1.json).
 - [x] The selected QSA block-score local dot now starts with an FP32 multiply
   and accumulates the other seven BF16 products with FMA, matching the
   instruction shape of retained historical TensorFold PTX for the same source
@@ -250,6 +254,15 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   child exit 0; independent postflight confirms the binary hash and free lease.
   No model, numerical test or benchmark ran; the configured build label remains
   older. [Build receipt](benchmarks/2026-10-09/mlx-source-build-f61688ac-r1.json).
+- [x] The later `b5fc8b99` QSA guard and `9abb55bc` preparation BF16-promotion
+  source both compile into CUDA objects and link `synapse-lie-bench` on the
+  dedicated `.158`. The first supervised invocation exited 2 before source
+  mutation because its capsule path was wrong; the corrected invocation,
+  build and independent postflight exit 0. The lease is free, own process
+  identities are absent in two scans, and no GPU client was observed. Only
+  the two changed CUDA sources were pinned against the remote base; the reused
+  build label is older and no model, numerical, fault or performance test ran.
+  [Build receipt](benchmarks/2026-10-09/mlx-bf16-guard-build-r1.json).
 - [x] A single matched-SSD `f61688ac`/original 8K AR case generates 2048
   identical output IDs with both arms and the controller exiting 0. Native/
   original prefill is 2346/2068 and decode is 27.70/32.75 tokens/s. This
