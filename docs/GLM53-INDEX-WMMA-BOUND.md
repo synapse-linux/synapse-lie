@@ -375,6 +375,24 @@ F32 rank, causal and tie behavior checked before any performance claim.
 [Source hashes and exact grid arithmetic](../config/glm53-index-wmma-grid-depth-audit.json),
 [offline validation](../evidence/glm53-index-wmma-grid-depth-audit-r1.json).
 
+The scorer's source also repeats its packed query operands across key tiles.
+Each active 32-lane CTA loads eight 16-half slices of both the high and low
+query for each of 32 heads. Both wave halves load the same token query, giving
+**512 KiB of source-level query load requests** and 8 KiB of pooled-key
+requests per 16-query × 16-key CTA. For complete aligned prompts, the query
+requests sum to 0.679 TiB at 16K, 44.010 TiB at 128K and 176.032 TiB at
+256K across 11 DSA layers. These are operand requests in the HIP source,
+**not** observed memory transactions or DRAM bytes; repeated addresses can
+be coalesced or served by cache, and the compiler's final load stream has
+not been attributed. A 32-key CTA that reused each query fragment for two
+key tiles could halve the query requests if it did not reload them, while
+increasing live keys, score accumulators and register pressure. The saved
+16K scorer is only 0.322 s, so no wider tile is promoted from this count.
+First obtain canonical 128K scorer/refinement/selector times and candidate
+counts; then compare code-object resources before any component speed test.
+[Reproducible source geometry](../config/glm53-index-wmma-query-traffic.json),
+[audit script](../tools/glm53-index-wmma-query-traffic.py).
+
 The saved same-binary 16K prefill took 63.044243293 s. Its WMMA score stage
 took 0.322103732 s and the complete index family 2.698000470 s. Removing
 either stage with **zero replacement cost** would raise that one run's

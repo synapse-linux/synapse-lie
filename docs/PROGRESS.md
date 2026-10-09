@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM long-context WMMA query reuse screened — 2026-10-09 UTC
+
+The existing 16×16 index scorer requests 512 KiB of packed query loads per
+active CTA in source, including the same token query in both wave halves.
+Its active CTA geometry gives 44.010 TiB of logical query requests across a
+complete 128K prefill and 176.032 TiB at 256K. Those are neither measured
+DRAM bytes nor a runtime estimate. A wider key tile could reuse query
+fragments, but may increase registers and reduce occupancy; the saved 16K
+scorer is only 0.322 s. The next decision still depends on canonical 128K
+stage times and the original-model refinement candidate counts.
+[Calculation and limits](GLM53-INDEX-WMMA-BOUND.md).
+
 ## GLM Q8 ROCm library contract screened — 2026-10-09 UTC
 
 The existing decode and prefill Q8 paths already emit native ROCm INT8 dot

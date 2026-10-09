@@ -1,0 +1,51 @@
+{
+  "schema": "synapse-lie.glm53-index-wmma-query-traffic.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Source-level operand requests, not ISA loads, cache misses, DRAM bytes or elapsed time",
+  "source": "src/models/glm53/index_scores_wmma.hip.inc",
+  "source_sha256": "a3db03f2232a3332d0dff193803bf70f253cf11da45c3c65e2d7cdc5ce4d5c65",
+  "launcher": "src/models/glm53/dsa_batch.hip.inc",
+  "launcher_sha256": "33ebb8bad6ef05e06304313805700ccbe64912441a80beb292efd2afe4afd880",
+  "aligned_chunk_tokens": 2048,
+  "dsa_layers": 11,
+  "tile": {
+    "query_tokens": 16,
+    "pooled_keys": 16,
+    "lanes": 32
+  },
+  "duplicate_query_load_factor_from_half_lanes": 2,
+  "rows": [
+    {
+      "prompt_tokens": 16384,
+      "launched_ctas": 1576960,
+      "ctas_passing_coarse_causal_guard": 1424192,
+      "query_source_request_bytes_per_active_cta": 524288,
+      "key_source_request_bytes_per_active_cta": 8192,
+      "query_source_request_tib": 0.679107666015625,
+      "key_source_request_gib": 10.86572265625
+    },
+    {
+      "prompt_tokens": 131072,
+      "launched_ctas": 93671424,
+      "ctas_passing_coarse_causal_guard": 92296512,
+      "query_source_request_bytes_per_active_cta": 524288,
+      "key_source_request_bytes_per_active_cta": 8192,
+      "query_source_request_tib": 44.010406494140625,
+      "key_source_request_gib": 704.16650390625
+    },
+    {
+      "prompt_tokens": 262144,
+      "launched_ctas": 371937280,
+      "ctas_passing_coarse_causal_guard": 369165632,
+      "query_source_request_bytes_per_active_cta": 524288,
+      "key_source_request_bytes_per_active_cta": 8192,
+      "query_source_request_tib": 176.03189086914062,
+      "key_source_request_gib": 2816.51025390625
+    }
+  ],
+  "limits": [
+    "Compiler coalescing, caches and memory transaction sizes are not measured.",
+    "The source request count includes query vectors for lanes whose score store is causally masked inside an active tile.",
+    "A wider key tile can reuse query operands only if its register and occupancy costs are acceptable."
+  ]
+}
