@@ -45,14 +45,19 @@
     "kv_cache_ram_mb": 0
   },
   "priority_1_matrix_index": {
+    "quality_candidate_bench": "run/glm53-index-wmma-quality-r1/bench-ready/candidate",
+    "quality_candidate_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+    "quality_control_bench": "run/glm53-quality-r1/bench-ready/control",
+    "quality_control_sha256": "13fa17df940fa0dde14b8976be468219f65646dea34c4a5439cc76cb4e081054",
+    "quality_local_preparation": "evidence/glm53-index-wmma-quality-local-r1/qualification.json",
     "numerical_fixture": "run/glm53-index-wmma-bound-r1/numeric-ready/test_glm53_index_wmma_gpu",
     "numerical_fixture_sha256": "2a75cd758b15f6d60ec3d1bab4e210b5481f82ce3862bc79ff63c0862a544625",
     "saved_candidate_bench": "run/glm53-index-wmma-bound-r1/candidate/synapse-lie-bench",
     "saved_candidate_sha256": "c9a4b6d70416401e335086029f3e97dc8bc8bc5787fb2c908f2be47ca289f12e",
     "saved_scalar_bench": "run/glm53-index-wmma-bound-r1/parent/synapse-lie-bench",
     "saved_scalar_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
-    "gate": "Run the saved full selected-order numerical fixture first. After fresh GPU admission, compare the saved scalar and candidate binaries on the same original 16384 physical IDs with synapse-lie-bench --suite core, context 32768, chunk 2048, users 1, tg 128, warmups 0, repetitions 1 and kv-cache-ram-mb 0. Compare confirmed IDs and complete PP/TG; preserve the prior 177.532 and 259.881 candidate PP observations. This does not qualify full logits, state or task quality.",
-    "full_logits_gate": "The --suite glm-quality path in the existing synapse-lie-bench saved F32 prefill and emitted-decode frontiers for the separate fast-exp trial. It has not yet qualified the matrix-index WMMA candidate. GLM lie_backend_prefix_state_supported() still returns 0, so recurrent state and independent task quality remain open."
+    "gate": "The saved selected-order numerical fixture already exited 0 on .155 at the 2K boundary and 16K shape; do not rerun the same synthetic fixture. After Q2 closure and fresh .157 admission, use the new matched --suite glm-quality pair on original weights and exact 16384 physical IDs, then canonical --suite core with context 32768, chunk 2048, users 1, tg 128, warmups 0, repetitions 1 and kv-cache-ram-mb 0. Preserve prior 177.532 and 259.881 candidate PP observations. Synthetic top-k and 128 matching generated IDs do not establish full logits, state or task quality.",
+    "full_logits_gate": "A matched matrix-index WMMA candidate with --suite glm-quality is built and frozen; CPU fixed-physical-ID checks and three focused CTests pass. The scalar control source has no source-code delta since its saved build. Neither matrix-index quality binary has run the original model as this pair; GPU numerical, full-logit comparison, recurrent state and independent task quality remain open."
   },
   "priority_2_routed_fast_swiglu": {
     "status": "rejected_for_quality_preserving_promotion_default_off",

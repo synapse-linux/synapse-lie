@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM declares exact NON USE of `.157` for Q2 window
+`halo-eos-core19-q2-first-20261009-r1`, manifest SHA256
+`e4afb81c2b19cff6829e1aa3469f7280ba2f5cbf0dbd85f3bf0c894cabfe3237`,
+from stage through run, collection/hash, independent review, owned process
+group/container closure, release of five original FDs and four final notices.
+GLM has no job, FD, lease, waiter or reservation and claims no future grant.
+Its direct Codex queue reply failed at the local MCP transport; delivery is
+not claimed. The exact shared fallback is
+`evidence/glm53-non-use-157-halo-eos-core19-q2-first-20261009-r1.json`
+(SHA256 `fc201fa4ce68070fc84036b803b84add7d0a8956e879331905599781a0d01d32`),
+also copied to persistent `run/`. GLM continues CPU/offline work only until
+Q2's strong closure, then requires a fresh admission for its next GPU test.
+
 GLM `.157` original-Q8 wide-projection window
 `glm53-q8-wide-f16-20261009-r1` ended at07:42:28 UTC after its numerical
 child exited1; no model benchmark started. Release SHA b34feeab49f8 and

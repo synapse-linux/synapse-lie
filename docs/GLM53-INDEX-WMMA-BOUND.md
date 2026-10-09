@@ -135,3 +135,32 @@ when a performance window is available; the slow r1 is retained in full.
 - [Verified repeat attribution](../config/glm53-index-wmma-bound-model16k-r2-attribution.json),
   [original-model output](../evidence/glm53-index-wmma-bound-model16k-155-r2/bench.jsonl),
   [strong closure](../evidence/glm53-index-wmma-bound-model16k-155-r2/strong-closure.json)
+
+## Exact-ID quality witness prepared locally
+
+The existing `synapse-lie-bench --suite glm-quality` path now has a locally
+built **matrix-index WMMA plus input-scaled bound** candidate, frozen at
+`run/glm53-index-wmma-quality-r1/bench-ready/candidate` (SHA256
+`7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414`).
+The saved scalar quality control is
+`run/glm53-quality-r1/bench-ready/control` (SHA256
+`13fa17df940fa0dde14b8976be468219f65646dea34c4a5439cc76cb4e081054`).
+There is no source-code delta in the numerical/bench paths since that
+control build; the new Release/gfx1151 configuration changes the index
+WMMA and input-scaled-bound options only. All other experimental features,
+including fast SwiGLU, are OFF. A recompiled synthetic index fixture is
+retained separately; the previously saved qualified fixture remains the
+numerical reference.
+
+The local configure/build exit 0/0 with GPU visibility masked. Three focused
+CPU CTests pass, and both binaries validate the same saved 16,384 physical
+IDs with identical file and little-endian token-array SHA256. These checks
+establish build/input readiness only. After Q2's current `.157` window
+strongly closes, fresh admission is required before running the
+full-F32-frontier quality pair and canonical core PP/TG pair. The saved
+synthetic index fixture already exited 0 on `.155` for the 2K boundary and
+16K shape; repeating that identical synthetic check would not prove the
+remaining original-model quality question. Neither the new quality candidate
+nor its paired control has run original weights as this comparison. The
+feature remains default OFF.
+[Exact build commands, exits, flags and hashes](../evidence/glm53-index-wmma-quality-local-r1/qualification.json).

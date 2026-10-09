@@ -1,0 +1,280 @@
+{
+  "schema": "synapse-lie.glm53-index-wmma-quality-preparation.v1",
+  "source_branch": "feature/glm53-flash-antirez",
+  "source_checkpoint": "f8dfdc16e490c29a97e46fad137b39c659837d19",
+  "control_built_at": "78c40b46",
+  "source_code_delta_since_control_build": [],
+  "host": "local cachyos-x8664",
+  "gpu_masked_during_build_and_cpu_checks": true,
+  "original_weights_used": false,
+  "gpu_inference_performed": false,
+  "gpu_numerical_qualification_performed": false,
+  "build_options": {
+    "LIE_GLM53_BATCH_PREFILL": "ON",
+    "LIE_GLM53_BENCH": "ON",
+    "LIE_GLM53_BF16_MATRIX": "OFF",
+    "LIE_GLM53_GPU_SCOPES": "ON",
+    "LIE_GLM53_HIP": "ON",
+    "LIE_GLM53_INDEX_WMMA": "ON",
+    "LIE_GLM53_INDEX_WMMA_BOUND": "ON",
+    "LIE_GLM53_IQ2_SCALE_REUSE": "OFF",
+    "LIE_GLM53_KYOJIN_KDA": "OFF",
+    "LIE_GLM53_PV_SUM_IN_PV": "OFF",
+    "LIE_GLM53_Q8_WIDE_F16": "OFF",
+    "LIE_GLM53_Q8_WIDE_I8_BK4": "OFF",
+    "LIE_GLM53_QWEN_MMQ": "ON",
+    "LIE_GLM53_QWEN_PROJECTIONS": "ON",
+    "LIE_GLM53_ROUTED_FAST_SWIGLU": "OFF",
+    "LIE_GLM53_ROUTED_SKIP_PADDED_ACT": "OFF",
+    "LIE_GLM53_ROUTER_MATRIX": "OFF"
+  },
+  "commands": [
+    {
+      "name": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/cmake/glm53",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-wmma-quality-r1",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_BENCH=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DLIE_GLM53_GPU_SCOPES=ON",
+        "-DLIE_GLM53_QWEN_MMQ=ON",
+        "-DLIE_GLM53_BATCH_PREFILL=ON",
+        "-DLIE_GLM53_INDEX_WMMA=ON",
+        "-DLIE_GLM53_INDEX_WMMA_BOUND=ON",
+        "-DLIE_GLM53_ROUTED_FAST_SWIGLU=OFF",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0,
+      "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-index-wmma-quality-local-r1/configure.log"
+    },
+    {
+      "name": "build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-wmma-quality-r1",
+        "--target",
+        "synapse-lie-bench",
+        "test_glm53_index_wmma_gpu",
+        "test_glm53_mmq_layout",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-index-wmma-quality-local-r1/build.log"
+    },
+    {
+      "name": "focused-ctest",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-wmma-quality-r1",
+        "--output-on-failure",
+        "-R",
+        "^(glm53_quality_input_cpu|glm53_quality_compare_cpu|glm53_compact_layout)$"
+      ],
+      "exit_code": 0,
+      "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-index-wmma-quality-local-r1/focused-ctest.log"
+    }
+  ],
+  "cpu_fixed_input_exit_codes": {
+    "control": 0,
+    "candidate": 0
+  },
+  "cpu_fixed_input_reports_equal": true,
+  "cpu_fixed_input_report": {
+    "event": "input_validation",
+    "gpu_executed": false,
+    "prompt_tokens": 16384,
+    "file_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+  },
+  "artifacts": {
+    "quality_control": {
+      "path": "run/glm53-quality-r1/bench-ready/control",
+      "sha256": "13fa17df940fa0dde14b8976be468219f65646dea34c4a5439cc76cb4e081054",
+      "bytes": 3028552
+    },
+    "quality_candidate": {
+      "path": "run/glm53-index-wmma-quality-r1/bench-ready/candidate",
+      "sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+      "bytes": 2986968
+    },
+    "saved_numeric_reference": {
+      "path": "run/glm53-index-wmma-bound-r1/numeric-ready/test_glm53_index_wmma_gpu",
+      "sha256": "2a75cd758b15f6d60ec3d1bab4e210b5481f82ce3862bc79ff63c0862a544625",
+      "bytes": 69944
+    },
+    "recompiled_numeric": {
+      "path": "run/glm53-index-wmma-quality-r1/bench-ready/test_glm53_index_wmma_gpu",
+      "sha256": "4910444e142258a20c4fa9a9e58d47f189b459033dae31e9525e2e38e192c7f8",
+      "bytes": 69944
+    },
+    "physical_ids": {
+      "path": "run/glm53-latent-prefill-perf-157-r2/payload/inputs/16384-physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "bytes": 78084
+    }
+  },
+  "q2_non_use_declaration": "config/glm53-non-use-157-halo-eos-core19-q2-first-20261009-r1.json",
+  "next_gate": "After peer strong closure and fresh .157 admission, use the existing synthetic exit-0 fixture as reference without rerunning it. Run exact-physical-ID full-logit control/candidate and canonical core PP/TG on original weights; keep the option OFF until quality and performance are both established. The WMMA error envelope remains unproved beyond tested inputs.",
+  "future_gpu_grant": false,
+  "cpu_fixed_input_commands": {
+    "control": [
+      "run/glm53-quality-r1/bench-ready/control",
+      "--suite",
+      "glm-quality",
+      "--tokens-file",
+      "run/glm53-latent-prefill-perf-157-r2/payload/inputs/16384-physical-ids.json",
+      "--context",
+      "32768",
+      "--chunk",
+      "2048",
+      "--tg",
+      "128",
+      "--validate-input-only"
+    ],
+    "candidate": [
+      "run/glm53-index-wmma-quality-r1/bench-ready/candidate",
+      "--suite",
+      "glm-quality",
+      "--tokens-file",
+      "run/glm53-latent-prefill-perf-157-r2/payload/inputs/16384-physical-ids.json",
+      "--context",
+      "32768",
+      "--chunk",
+      "2048",
+      "--tg",
+      "128",
+      "--validate-input-only"
+    ]
+  },
+  "candidate_contains_index_wmma_device_stubs": true,
+  "candidate_device_stub_verification": "nm -C run/glm53-index-wmma-quality-r1/bench-ready/candidate found index_scores_wmma16, index_pack_query_halves, index_refine_threshold_bound and index_refine_scores",
+  "prior_synthetic_gpu_evidence": "evidence/glm53-index-wmma-bound-paired-155-r1/command.stdout",
+  "prior_synthetic_gpu_exit_code": 0,
+  "prior_synthetic_gpu_result": "At 2K boundary and 16K shape, input-scaled refinement restored all sampled original F32 top-512 orderings; original weights and full logits were outside this fixture.",
+  "planned_gpu_commands_after_fresh_admission": [
+    {
+      "name": "quality-control",
+      "binary": "run/glm53-quality-r1/bench-ready/control",
+      "args": [
+        "--suite",
+        "glm-quality",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--output",
+        "evidence/quality-control.jsonl",
+        "--logits-file",
+        "evidence/quality-control.bin"
+      ],
+      "timeout_seconds": 900
+    },
+    {
+      "name": "quality-candidate",
+      "binary": "run/glm53-index-wmma-quality-r1/bench-ready/candidate",
+      "args": [
+        "--suite",
+        "glm-quality",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--output",
+        "evidence/quality-candidate.jsonl",
+        "--logits-file",
+        "evidence/quality-candidate.bin"
+      ],
+      "timeout_seconds": 900
+    },
+    {
+      "name": "control",
+      "binary": "run/glm53-quality-r1/bench-ready/control",
+      "args": [
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--users",
+        "1",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "850000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control.jsonl"
+      ],
+      "timeout_seconds": 900
+    },
+    {
+      "name": "candidate",
+      "binary": "run/glm53-index-wmma-quality-r1/bench-ready/candidate",
+      "args": [
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--users",
+        "1",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "850000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate.jsonl"
+      ],
+      "timeout_seconds": 900
+    }
+  ],
+  "not_an_admission_or_reservation": true,
+  "remote_stage_created": false
+}

@@ -25,20 +25,26 @@ shapes; its 4.05% fraction is already a loose upper bound.
 [Original trace](../evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_stats.csv),
 [wide-shape count](../evidence/glm53-q8-wide-i8-bk4-local-r1/shape-bound.json).
 An additional source-led [paired expert SwiGLU candidate](GLM53-ROUTED-FAST-SWIGLU.md)
-adapts Kyojin's fast sigmoid exponential to the original IQ2 path: the active
-BN64 code object has221 fewer static instructions, unchanged registers and no
-spill. Its numerical and model effects are untested; it remains default OFF.
+adapted Kyojin's fast sigmoid exponential to the original IQ2 path. It
+removed 221 static BN64 instructions, but an original-weight .157 comparison
+changed the first greedy token 785→7984 for only +0.228% one-shot prefill.
+The variant is rejected for quality-preserving promotion and remains OFF.
 The strongest already measured Kyojin-style candidate is the saved
 [input-scaled index WMMA scorer](GLM53-INDEX-WMMA-BOUND.md): one same-binary
 repeat reduces its index stages 5.151→2.698 s and completes 16K prefill at
 259.881 versus the saved 242.789 tokens/s scalar parent, but its first run
-was much slower and its quality envelope is not yet proved. Thus its next
-eligible GPU test is numerical/state qualification on the **same saved
-binary**, then a canonical matched `.157` rate. The new IQ2-scale candidate
+was much slower and its quality envelope is not yet proved. A matched
+full-logit quality candidate is now [built locally](GLM53-INDEX-WMMA-BOUND.md#exact-id-quality-witness-prepared-locally)
+on the same unchanged source, with fixed-ID CPU validation complete. Its next
+eligible GPU test is the exact-ID original-weight quality witness and
+canonical matched `.157` rates. The saved synthetic 2K-boundary and 16K-shape
+numerical fixture already exited 0; rerunning it would not resolve the
+remaining model-quality question. The new IQ2-scale candidate
 follows with a bounded component screen; sparse PV needs a stronger static
-transpose design first. No `.157` GLM test can start during the current Q2
-reasoning-effort window; its strong closure, original five-FD release and four
-final notices precede a fresh GLM admission.
+transpose design first. GLM declared exact non-use of `.157` during Q2's
+`halo-eos-core19-q2-first-20261009-r1` window, from stage through independent
+review, strong closure, five-FD release and four final notices. That window
+must finish before a fresh GLM admission.
 [Frozen local artifacts and ordered gates](../config/glm53-kyojin-next-window-preparation.json).
 
 A first task-mapping trial caps the resident expert worker grid at 384 and

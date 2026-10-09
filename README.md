@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#exact-id-quality-witness-prepared-locally)
+now has a frozen exact-ID full-logit candidate beside its saved scalar
+control. Local build and CPU input tests pass. Its GPU numerical, quality
+and matched performance gates remain open while Q2 owns the current .157
+window; the feature is default OFF.
+
 The [GLM exact-ID full-logit witness](docs/GLM53-QUALITY-BENCH.md) and
 unchanged canonical core suite have now run the original antirez
 GLM-5.3-Flash Q2 weights on `.157` at fixed 16K/TG128. A default-OFF

@@ -1,0 +1,28 @@
+{
+  "schema": "synapse-lie.glm53-non-use-157.v1",
+  "target_host": "192.168.5.157",
+  "peer_window": "halo-eos-core19-q2-first-20261009-r1",
+  "peer_manifest_sha256": "e4afb81c2b19cff6829e1aa3469f7280ba2f5cbf0dbd85f3bf0c894cabfe3237",
+  "non_use_scope": [
+    "stage",
+    "run",
+    "collection_and_hash",
+    "independent_review",
+    "own_process_group_and_container_closure",
+    "five_original_fd_release",
+    "four_final_notices"
+  ],
+  "glm_gpu_job": false,
+  "glm_fd": false,
+  "glm_lease": false,
+  "glm_waiter": false,
+  "glm_reservation": false,
+  "future_gpu_grant": false,
+  "fresh_glm_admission_after_peer_closure_required": true,
+  "glm_work_during_peer_window": "local CPU and offline source/evidence inspection only",
+  "codex_queue_attempted": true,
+  "codex_queue_delivery_claimed": false,
+  "codex_queue_error": "Transport send error to http://127.0.0.1:35765/mcp",
+  "shared_fallback": "evidence/glm53-non-use-157-halo-eos-core19-q2-first-20261009-r1.json",
+  "additional_persistent_copy": "run/glm53-non-use-157-halo-eos-core19-q2-first-20261009-r1.json"
+}

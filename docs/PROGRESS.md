@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Kyojin index-WMMA quality binary prepared — 2026-10-09 UTC
+
+The most promising retained Kyojin-style scorer now has a frozen
+`synapse-lie-bench --suite glm-quality` candidate for the same 16K physical
+IDs as its saved scalar quality control. Local Release/gfx1151 configure and
+build exit0/0 with GPU visibility masked; three focused CPU CTests pass.
+Both binaries give identical fixed-ID hashes without loading a model.
+Only matrix-index WMMA and its input-scaled refinement are enabled in the
+candidate; fast SwiGLU stays OFF. The saved `.155` synthetic fixture already
+exited0 at the 2K boundary and 16K shape. The new build is preparation,
+not original-model quality or performance evidence. GLM has declared exact
+non-use for Q2's `halo-eos-core19-q2-first-20261009-r1` .157 window and
+has no job, FD, lease, waiter or reservation. Direct Codex queue delivery
+failed; the exact fallback is in shared `evidence/`. After Q2's full strong
+closure, original-model quality and canonical PP/TG need fresh admission.
+[Frozen hashes and actual exits](../evidence/glm53-index-wmma-quality-local-r1/qualification.json).
+
 ## GLM original-weight fast-SwiGLU qualification — 2026-10-09 UTC
 
 Two admitted `.157` windows tested the default-OFF, PREFILL-only paired-IQ2
