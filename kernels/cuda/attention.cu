@@ -136,7 +136,7 @@ __device__ __forceinline__ bool finite_words(uint4 v) {
     unsigned words[4]={v.x,v.y,v.z,v.w};bool finite=true;
 #pragma unroll
     for(unsigned i=0;i<4;++i)finite&=
-        isfinite(__bfloat162float(__ushort_as_bfloat16((unsigned short)words[i]))) &&
+        isfinite(__bfloat162float(__ushort_as_bfloat16((unsigned short)words[i]))) &
         isfinite(__bfloat162float(__ushort_as_bfloat16((unsigned short)(words[i]>>16))));
     return finite;
 }
@@ -281,7 +281,7 @@ __device__ __forceinline__ uint2 kv8_scale_input(lie_cuda_span scales,const int 
         v=load8((const __half*)scales.data+((size_t)token*2+hk)*8+(threadIdx.x&1u)*4);
 #pragma unroll
         for(unsigned i=0;i<4;++i) {
-            float s=scale_half(i<2?v.x:v.y,i&1u);bad|=!isfinite(s) || s<0;
+            float s=scale_half(i<2?v.x:v.y,i&1u);bad|=!isfinite(s) | (s<0);
         }
     }
     return v;
@@ -313,16 +313,17 @@ __device__ __forceinline__ bool quantized_operands(lie_cuda_attention_args a,bf1
         unsigned hk,unsigned base,unsigned n,bool sparse,uint2 (&k)[16][2],uint2 (&v)[4][8]) {
     unsigned t=threadIdx.x,u=t&3u;unsigned char *bytes=(unsigned char*)tile;
     const int *ids=(const int*)a.ids.data+(size_t)blockIdx.x*2052;bool bad=false;
+    // The original tile reads both scale planes before dequantization. Admit
+    // both together so a valid tile needs only one collective fault check.
     uint2 sc=kv8_scale_input(a.k_scales,ids,hk,base,n,sparse,bad);
+    uint2 vsc=kv8_scale_input(a.v_scales,ids,hk,base,n,sparse,bad);
     if(fault(a,bad))return true;
     shared_scale4(bytes+t*8,sc);__syncthreads();
     uint4 ks[2]={shared_load16(bytes+((t<<2)&496u)),shared_load16(bytes+((t<<2)&496u)+512)};
-    sc=kv8_scale_input(a.v_scales,ids,hk,base,n,sparse,bad);
-    if(fault(a,bad))return true;
     uint4 vs[2][8];
 #pragma unroll
     for(unsigned pass=0;pass<2;++pass) {
-        shared_scale_matrix(bytes+((((t<<2)&384u)|(t<<4))&496u),pass?sc.y:sc.x);
+        shared_scale_matrix(bytes+((((t<<2)&384u)|(t<<4))&496u),pass?vsc.y:vsc.x);
         __syncthreads();
 #pragma unroll
         for(unsigned i=0;i<8;++i)vs[pass][i]=shared_load16(bytes+u*32+(i/2)*128+(i%2)*16);
@@ -556,7 +557,7 @@ template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=fa
 #pragma unroll
         for (unsigned j=0;j<2;++j) for (unsigned i=0;i<4;++i) {
             bool valid=base+w*8+j*32+u*2+i%2<n;s[j][i]=valid?__fmul_rn(s[j][i],0.0625f):-CUDART_INF_F;
-            bad|=valid && !isfinite(s[j][i]);
+            bad|=valid & !isfinite(s[j][i]);
         }
         if (fault(a,bad)) return;
 #pragma unroll
@@ -641,7 +642,7 @@ template<bool quantized,unsigned NCH,bool current_original=false,bool PACKED4=fa
     bad=false;
 #pragma unroll
     for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) bad|=!isfinite(acc[j][i]);
-    if (t<16) bad|=!isfinite(m[t]) || !isfinite(denom[t]) || denom[t]<=0;
+    if (t<16) bad|=!isfinite(m[t]) | !isfinite(denom[t]) | (denom[t]<=0);
     if (fault(a,bad)) return;
 #pragma unroll
     for (unsigned j=0;j<8;++j) for (unsigned i=0;i<4;++i) {

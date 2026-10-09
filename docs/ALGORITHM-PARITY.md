@@ -2271,7 +2271,11 @@ numerical behavior or model execution.
   unrun; current generated, numerical and performance acceptance remains deferred.
 - [ ] Actual original/native attention matrix address/register/global/shared
   pipeline and footprint acceptance, including current serial/multi KV8
-  specialization independently of the retained historical producer text.
+  specialization independently of the retained historical producer text. A
+  [current KV8 PTX audit](benchmarks/2026-10-09/kv8-attention-ptx-f61688ac-r1.json)
+  now confirms the selected matrix and packed-arithmetic instruction counts
+  for the `f61688ac` build, but leaves generated address/register layout,
+  dynamic instruction cost and the subsequent uncompiled source edit open.
 - [ ] Actual current serial compiler layout, generated instruction and numerical
   acceptance for the new PLE/attention source; historical component results do
   not qualify this checkpoint.

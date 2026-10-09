@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current KV8 attention generated-code audit — 2026-10-09
+
+The cached TensorFold v0.6.1 QSA/KV8 `_chunks` PTX from the matched-SSD
+comparison was compared with the correct `f61688ac` native
+`chunks_storage<true,5,true,false>` entry. Both selected entries contain 64
+matrix multiply instructions, eight matrix loads, three matrix stores, 256
+packed FP32x2 multiplies, 128 packed additions and 132 packed BF16 conversions.
+The native entry also contains fault reductions, status atomics, alignment
+fallbacks and scalar partial stores. The different compiler versions and static
+PTX counts do not assign a share of the measured decode gap to any one cause.
+
+The next source change validates K/V scales at one collective boundary and
+uses non-short-circuit finite predicates in the selected KV8 path. These
+checks still reject invalid values; their output and performance on GPU remain
+unverified because this edited source has not been compiled. The original and
+native cached PTX and exact static counts are in the
+[audit receipt](benchmarks/2026-10-09/kv8-attention-ptx-f61688ac-r1.json).
+
 ## Current patched MLX matched-SSD 8K correctness — 2026-10-09
 
 The `f61688ac` native build and pinned original TensorFold each exit 0 on

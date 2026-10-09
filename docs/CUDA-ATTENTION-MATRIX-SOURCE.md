@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Attention matrix input source conversion
 
+The later `f61688ac` build has a
+[current QSA/KV8 original/native PTX audit](benchmarks/2026-10-09/kv8-attention-ptx-f61688ac-r1.json).
+Its selected MMA and packed-conversion instruction counts agree. The native
+fault/alignment/output work and generated memory/register layout remain distinct
+acceptance questions. A subsequent source edit combines K/V scale admission;
+the retained PTX predates that edit. Historical "uncompiled" statements below
+describe their original source checkpoints, not the `f61688ac` build.
+
 The integrated 2026-10-08 whole-model comparison supersedes the compilation
 deferrals in the source chronology below. Its first forward divergence was
 localized to KV8 probability-times-value accumulation. In the first attention
