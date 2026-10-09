@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM sparse-PV gfx1151 resource screen — 2026-10-09 UTC
+
+The 64-head PV option and saved control both allocate 136 VGPR/thread without
+spill. The 512-thread candidate needs twice the waves per CTA, while the
+register allocation is unchanged; this creates a plausible occupancy cost
+that the nominal halving of value requests must overcome. Correct HIP
+launch-bounds hints of 3 and 12 minimum waves per execution unit compiled
+with GPU visibility masked, but both device bundles are byte-identical to
+the frozen candidate. The source and gate remain unchanged, and no GPU,
+model, numerical or performance run occurred.
+[Resource model and exact limits](GLM53-PV-HEAD64.md).
+
 ## GLM .155 sparse-PV fixture reachability check — 2026-10-09 UTC
 
 The source-complete PV-head64 numerical fixture is frozen locally. A

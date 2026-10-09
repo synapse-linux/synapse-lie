@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "cmake",
+    "--build",
+    ".deps/glm53-pv-head64-local-r1",
+    "--target",
+    "lie_glm53_qwen_latent",
+    "-j",
+    "2"
+  ],
+  "exit_code": 0,
+  "seconds": 0.926,
+  "gpu_visibility_masked": true
+}

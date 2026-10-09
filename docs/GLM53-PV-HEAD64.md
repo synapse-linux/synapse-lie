@@ -31,6 +31,40 @@ and uses 27,648 instead of 26,112 LDS bytes. The workgroup changes from
 256 to 512 threads. Code size and resource fields do not establish
 occupancy or runtime throughput.
 
+## gfx1151 resource check
+
+The static code object puts both PV layouts in WGP mode with wave32 and
+136 VGPR/thread, zero scratch and no spill. On gfx1151, the LLVM target
+models 1,536 physical VGPRs per SIMD allocated in multiples of 24, so 136
+rounds to 144 and permits at most ten waves per SIMD *from registers alone*.
+A WGP has four SIMD32 units: a 256-thread CTA has eight waves, nominally two
+per SIMD; a 512-thread CTA has 16, nominally four per SIMD. The register
+ceiling therefore allows at most five control CTAs or two 64-head CTAs per
+WGP. This is a capacity bound, not measured occupancy: LDS allocation
+granularity, barrier/CTA limits, wave placement and live dispatch can lower
+either count. In particular, the 128-KiB WGP LDS pool holds at most five
+26,112-byte control CTAs or four 27,648-byte candidate CTAs before allocation
+rounding; rounding may reduce those bounds. A claim of 10 versus 8 *actual*
+resident waves per SIMD would need a profiler or occupancy query on the
+target machine.
+
+Three 512-thread CTAs would need twelve waves per SIMD and an allocated
+VGPR footprint of at most 120 per wave, at least sixteen below the current
+136. The HIP `__launch_bounds__` second argument denotes minimum **waves per
+execution unit**, not minimum CTAs. Local masked builds with values 3 and 12
+both exited zero and produced the same gfx1151 device-bundle SHA256 as the
+saved value-1 candidate (`6285e481840f02e452d5618440a933de1635f8dbc4b64fb613ddc86b3743cdeb`);
+PV remained at 136 VGPR and zero spill. The source is restored to value 1.
+These hints provide no separate candidate or evidence of higher residency.
+The grouped model gate already isolates the 64-head arm from its lossless
+control; additional speculative rate arms would obscure that comparison.
+
+This resource model follows the [LLVM gfx1151 VGPR allocation rules](https://www.llvm.org/docs/doxygen/AMDGPUTargetParser_8cpp_source.html),
+[LLVM WGP workgroup/LDS limits](https://llvm.org/docs/doxygen/AMDGPUBaseInfo_8cpp_source.html),
+[AMD's WGP topology](https://rocm.docs.amd.com/projects/rocprofiler-compute/en/7.13.0-preview/conceptual/rdna/wgp.html),
+and [HIP launch-bounds semantics](https://rocm.docs.amd.com/projects/HIP/en/develop/how-to/hip_cpp_language_extensions.html).
+[Local command exits and hashes](../evidence/glm53-pv-head64-occupancy-r1/analysis.json).
+
 At the saved 16K point, the source requests about 616 GiB of sparse value
 payload across both head CTAs. Sharing those requests would halve the
 *nominal* payload to about 308 GiB. This is a source traffic calculation;
