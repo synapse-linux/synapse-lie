@@ -140,9 +140,10 @@ __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0
 #pragma unroll
     for (unsigned pair=0;pair<2;++pair) {
         rounded[pair]=lie_bf16_vector::pack_pair(out[2*pair],out[2*pair+1]);
-        out[2*pair]=__bfloat162float(lie_bf16_vector::element(rounded[pair],0));
-        out[2*pair+1]=__bfloat162float(lie_bf16_vector::element(rounded[pair],1));
-        bad|=!isfinite(out[2*pair]) || !isfinite(out[2*pair+1]);
+        // A BF16 value is finite exactly when its exponent is not all ones.
+        // Inspect the published words without converting or rounding them again.
+        bad|=!finite_bits((unsigned short)rounded[pair]) ||
+             !finite_bits((unsigned short)(rounded[pair]>>16));
     }
     unsigned fault=__any_sync(0xffffffffu,bad)?LIE_QSA_POOL_NUMERIC:0;
     if (rotary_bad) fault|=LIE_QSA_POOL_ROTARY;

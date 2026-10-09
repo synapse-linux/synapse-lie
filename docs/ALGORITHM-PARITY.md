@@ -111,6 +111,11 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   the packed words feed its global store. Outputs, faults and speed remain
   unverified. [PTX and source receipt](benchmarks/2026-10-09/qsa-pool-final-bf16-source-r1.json),
   [build/PTX receipt](benchmarks/2026-10-09/mlx-bf16-publication-build-r1.json).
+- [x] The selected QSA pool's final LIE nonfinite guard now checks the two
+  published BF16 words by exponent bits. For every BF16 encoding this is
+  equivalent to converting the value to FP32 and calling `isfinite`; the
+  original arithmetic, single BF16 rounding and stored words are unchanged.
+  This source edit is not yet compiled or fault-qualified.
 - [x] The selected QSA block-score local dot now starts with an FP32 multiply
   and accumulates the other seven BF16 products with FMA, matching the
   instruction shape of retained historical TensorFold PTX for the same source

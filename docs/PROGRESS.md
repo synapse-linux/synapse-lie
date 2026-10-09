@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected QSA final guard reads published BF16 bits — 2026-10-09
+
+The QSA pool now tests the two final packed BF16 words for a nonfinite exponent
+directly. This removes the native guard's BF16-to-FP32 conversions after the
+original single-rounding boundary while preserving the same guard decision
+for every BF16 encoding and storing the same words. It is a source edit only;
+CUDA compilation, fault injection, numerical outputs and timing remain
+deferred to the grouped campaign. [Parity checklist](ALGORITHM-PARITY.md).
+
 ## Selected MLX cold-weight source mapping — 2026-10-09
 
 A hash-pinned review follows the patched original `weights.load`, `Reader`,

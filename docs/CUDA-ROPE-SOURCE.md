@@ -120,6 +120,13 @@ links this source; its selected PTX has four fewer scalar BF16 conversions and
 stores the final packed words directly. SASS, values, faults and throughput
 remain unverified.
 
+A later source edit keeps the same two packed words and replaces the final
+LIE-only `BF16 -> FP32 -> isfinite` guard with an exponent-bit test. BF16 to
+FP32 conversion preserves whether the eight exponent bits are all ones, so
+the guard decision is identical for all 65,536 BF16 encodings. The source
+retains the same output words and single BF16 rounding. This edit has no
+current CUDA build, fault injection or performance evidence.
+
 ## Deferred acceptance
 
 The selected helper has compiled in the dedicated `.158` build above; no GPU
