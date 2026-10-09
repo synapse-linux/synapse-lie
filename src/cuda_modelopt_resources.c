@@ -208,7 +208,7 @@ lie_status lie_cuda_modelopt_resources_step(lie_cuda_modelopt_resources *r,
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->catalogue);
     if(!r->active || ticket.owner!=r || !ticket.generation ||
        ticket.generation!=r->generation || !w || !bind || !step ||
-       !cfg || w->prefill>1 || !w->rows || !w->keep || w->keep>w->rows ||
+       !cfg || w->prefill>1 || !w->rows || w->keep>w->rows ||
        (w->prefill && w->keep!=w->rows) || !w->tokens ||
        !w->layers || w->layer_capacity<cfg->layers ||
        (cfg->ple_count && !w->tables))

@@ -10,7 +10,8 @@ extern "C" {
 typedef struct lie_cuda_modelopt_flow lie_cuda_modelopt_flow;
 typedef enum {
     LIE_MODELOPT_FLOW_IDLE,LIE_MODELOPT_FLOW_ROWS,LIE_MODELOPT_FLOW_STAGE,
-    LIE_MODELOPT_FLOW_GPU,LIE_MODELOPT_FLOW_OUTPUT,LIE_MODELOPT_FLOW_FAILED
+    LIE_MODELOPT_FLOW_GPU,LIE_MODELOPT_FLOW_OUTPUT,LIE_MODELOPT_FLOW_FAILED,
+    LIE_MODELOPT_FLOW_AWAIT_COMMIT,LIE_MODELOPT_FLOW_COMMIT_GPU
 } lie_cuda_modelopt_flow_phase;
 typedef struct {
     lie_cuda_modelopt_flow_phase phase;
@@ -22,8 +23,10 @@ typedef struct {
  * status collector, table pipeline and completion bridge. It holds every
  * descriptor and token span until output_retire/checked close. start launches
  * only a bounded HOST row future. advance polls its result and the staging
- * event, submits the exact stage/compute/commit sequence, arms the existing
- * CUDA completion, then validates the pinned diagnostic after completion.
+ * event, submits stage/compute and an optional known-prefix commit, arms the
+ * existing CUDA completion, then validates the pinned diagnostic. Decode
+ * with commit.keep=0 exposes logits before the Python-order sampling choice;
+ * output_retire then requires commit(keep) or discard before another window.
  * No extra inference thread or blocking wait is introduced. On failure the
  * caller must treat HOST/DEVICE State and output as poisoned. */
 lie_status lie_cuda_modelopt_flow_create(lie_qwen_ple_pipeline *,lie_cuda_completion *,
@@ -39,6 +42,13 @@ lie_status lie_cuda_modelopt_flow_advance(lie_cuda_modelopt_flow *,
 lie_status lie_cuda_modelopt_flow_output(lie_cuda_modelopt_flow *,
     lie_cuda_modelopt_compute_args *,lie_error *);
 lie_status lie_cuda_modelopt_flow_output_retire(lie_cuda_modelopt_flow *,lie_error *);
+/* Deferred decode only, after output retirement. Commit submits the chosen
+ * accepted prefix to the original replay/bank/window/history path and arms a
+ * second completion. advance observes it and returns the flow to IDLE.
+ * Discard leaves the logical State position/bank/history unchanged. Neither
+ * operation is legal for prompt, whose GDN State changes during compute. */
+lie_status lie_cuda_modelopt_flow_commit(lie_cuda_modelopt_flow *,uint32_t keep,lie_error *);
+lie_status lie_cuda_modelopt_flow_discard(lie_cuda_modelopt_flow *,lie_error *);
 lie_status lie_cuda_modelopt_flow_snapshot(lie_cuda_modelopt_flow *,
     lie_cuda_modelopt_flow_state *,lie_error *);
 /* Checked cleanup. A live CUDA frontier is observed and refused until done;

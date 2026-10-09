@@ -15,7 +15,10 @@ extern "C" {
  * pinned staging event has not retired; no new work was queued. Success with
  * ready=1 means queue submission, not a completed inference or valid logits.
  * A same-queue status reduction and one pinned HOST diagnostic copy are
- * queued after commit. The caller arms/observes completion after submission;
+ * queued after compute, or after an immediate known-prefix commit. A zero
+ * commit.keep is accepted only for decode: it leaves State uncommitted until
+ * the caller samples/chooses the prefix and submits the separate commit.
+ * The caller arms/observes completion after submission;
  * output and State candidates are publishable only if host_result is zero
  * after successful completion. Any failure after submission requires the
  * outer owner to poison and drain. */

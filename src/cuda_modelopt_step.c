@@ -59,7 +59,8 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
     const lie_qwen_mlx_config *cfg=a?lie_qwen_modelopt_text_weights_config(a->catalogue):NULL;
     if(!a || a->abi_version!=LIE_CUDA_MODELOPT_STEP_ABI ||
        a->struct_bytes!=sizeof(*a) || !cfg || !a->weights ||
-       !a->resources || !a->resources->buffers || !a->tokens ||
+       !a->resources || !a->resources->buffers ||
+       !a->resources->buffers->layout || !a->tokens ||
        !a->layers || !a->faults || !out || !ready ||
        cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT ||
        cfg->ple_count>1 || a->ple_count!=cfg->ple_count ||
@@ -70,7 +71,8 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
        a->commit.cur!=a->resources->cur ||
        !a->commit.position ||
        a->resources->position!=*a->commit.position ||
-       a->commit.keep>a->resources->rows)
+       a->commit.keep>a->resources->rows ||
+       (!a->commit.keep && a->resources->buffers->layout->options.prefill))
         return bad(e,"Invalid ModelOpt serial stage/compute/commit window");
     *ready=0;
     lie_cuda_modelopt_compute_args compute;
@@ -111,10 +113,12 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
     if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_compute_enqueue(&compute,e);
     if(s!=LIE_OK)return s;
-    lie_cuda_modelopt_commit_args commit=a->commit;
-    commit.compute=&compute;
-    s=lie_cuda_modelopt_serial_commit_enqueue(&commit,e);
-    if(s!=LIE_OK)return s;
+    if(a->commit.keep) {
+        lie_cuda_modelopt_commit_args commit=a->commit;
+        commit.compute=&compute;
+        s=lie_cuda_modelopt_serial_commit_enqueue(&commit,e);
+        if(s!=LIE_OK)return s;
+    }
     s=lie_cuda_status_collect_enqueue(a->faults,e);
     if(s!=LIE_OK)return s;
     *out=compute;*ready=1;

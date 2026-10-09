@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+ModelOpt step ABI 2 accepts `commit.keep=0` only for decode. It submits
+stage/compute/status without changing HOST State position/history/bank. Flow
+ABI 1 then requires completed output retirement followed by `commit(keep)`
+or `discard`; accepted commits have a separate CUDA completion frontier.
+Prompt still commits the whole chunk during the forward sequence.
+
 ModelOpt serial resource ABI 1 binds one creator/current-device State and
 decode/prompt Buffer pair to a single CUDA memory queue. A window ticket is
 exclusive; its retirement is permitted only after row, completion and output

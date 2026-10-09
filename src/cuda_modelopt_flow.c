@@ -69,6 +69,8 @@ lie_status lie_cuda_modelopt_flow_start(lie_cuda_modelopt_flow *r,
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(step->catalogue);
     if(!cfg || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT ||
        cfg->ple_count>1 || step->ple_count!=cfg->ple_count ||
+       !step->resources->buffers->layout ||
+       (!step->commit.keep && step->resources->buffers->layout->options.prefill) ||
        (cfg->ple_count && (!r->tables || !ids)))
         return fail(e,LIE_INVALID,"ModelOpt flow table shape differs from catalogue");
     void *stream=NULL;
@@ -137,6 +139,17 @@ lie_status lie_cuda_modelopt_flow_advance(lie_cuda_modelopt_flow *r,
         ++r->completed;r->phase=LIE_MODELOPT_FLOW_OUTPUT;
         *ready=1;return LIE_OK;
     }
+    if(r->phase==LIE_MODELOPT_FLOW_COMMIT_GPU) {
+        uint32_t done=0;
+        s=lie_cuda_completion_observe(r->completion,r->gpu_ticket,&done,e);
+        if(s!=LIE_OK)return poison(r,s);
+        if(!done)return LIE_OK;
+        s=lie_cuda_completion_retire(r->completion,r->gpu_ticket,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->gpu_armed=0;r->phase=LIE_MODELOPT_FLOW_IDLE;
+        memset(&r->step,0,sizeof(r->step));memset(&r->compute,0,sizeof(r->compute));
+        *ready=1;return LIE_OK;
+    }
     if(r->phase==LIE_MODELOPT_FLOW_OUTPUT) {*ready=1;return LIE_OK;}
     return fail(e,LIE_INVALID,"ModelOpt flow has an invalid phase");
 }
@@ -151,7 +164,36 @@ lie_status lie_cuda_modelopt_flow_output_retire(lie_cuda_modelopt_flow *r,lie_er
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_MODELOPT_FLOW_OUTPUT || !r->output_held)
         return fail(e,LIE_INVALID,"ModelOpt flow has no borrowed completed output");
-    r->output_held=0;r->phase=LIE_MODELOPT_FLOW_IDLE;
+    r->output_held=0;
+    if(!r->step.commit.keep)r->phase=LIE_MODELOPT_FLOW_AWAIT_COMMIT;
+    else {
+        r->phase=LIE_MODELOPT_FLOW_IDLE;
+        memset(&r->step,0,sizeof(r->step));memset(&r->compute,0,sizeof(r->compute));
+    }
+    return LIE_OK;
+}
+lie_status lie_cuda_modelopt_flow_commit(lie_cuda_modelopt_flow *r,
+    uint32_t keep,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(r->phase!=LIE_MODELOPT_FLOW_AWAIT_COMMIT || !r->step.resources ||
+       !keep || keep>r->step.resources->rows)
+        return fail(e,LIE_INVALID,"ModelOpt decode has no deferred prefix to commit");
+    lie_cuda_modelopt_commit_args commit=r->step.commit;
+    commit.compute=&r->compute;commit.keep=keep;
+    s=lie_cuda_modelopt_serial_commit_validate(&commit,e);
+    if(s!=LIE_OK)return s;
+    s=lie_cuda_modelopt_serial_commit_enqueue(&commit,e);
+    if(s!=LIE_OK)return poison(r,s);
+    s=lie_cuda_completion_arm(r->completion,&r->gpu_ticket,e);
+    if(s!=LIE_OK)return poison(r,s);
+    r->gpu_armed=1;r->phase=LIE_MODELOPT_FLOW_COMMIT_GPU;
+    return LIE_OK;
+}
+lie_status lie_cuda_modelopt_flow_discard(lie_cuda_modelopt_flow *r,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(r->phase!=LIE_MODELOPT_FLOW_AWAIT_COMMIT)
+        return fail(e,LIE_INVALID,"ModelOpt decode has no deferred candidate to discard");
+    r->phase=LIE_MODELOPT_FLOW_IDLE;
     memset(&r->step,0,sizeof(r->step));memset(&r->compute,0,sizeof(r->compute));
     return LIE_OK;
 }
@@ -167,6 +209,8 @@ lie_status lie_cuda_modelopt_flow_close(lie_cuda_modelopt_flow **out,lie_error *
     lie_cuda_modelopt_flow *r=*out;if(!r)return LIE_OK;
     lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
     if(r->output_held)return fail(e,LIE_INVALID,"ModelOpt output borrower must retire before close");
+    if(r->phase==LIE_MODELOPT_FLOW_AWAIT_COMMIT)
+        return fail(e,LIE_INVALID,"ModelOpt deferred decode must commit or discard before close");
     if(r->gpu_armed) {
         lie_cuda_completion_state state;
         s=lie_cuda_completion_snapshot(r->completion,&state,e);if(s!=LIE_OK)return s;

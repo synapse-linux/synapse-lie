@@ -13,6 +13,8 @@ ModelOpt now has a C17 serial flow that waits reactively for n-gram table rows
 and GPU completion around the same stage/compute/commit path. It exposes an
 output only after the completed GPU diagnostic is zero. The caller still has
 to connect the cold model, mapped tables and clients.
+Decode can now expose logits before the original accepted-prefix commit; the
+flow observes that commit separately after sampling.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-reactive-serial-window-control--2026-10-09).
 
 The ModelOpt single-window path now collects all GPU status words, including

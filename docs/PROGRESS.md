@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt deferred sampled decode commit — 2026-10-09
+
+The C17 serial flow now has the original decode boundary: a zero-keep decode
+submits CUDA forward and fault collection, exposes completed logits for the
+sampler, then accepts or discards the candidate. Accepted prefixes are replayed
+and committed on the same queue with a second observed completion before the
+next window. Prompt remains full-chunk commit. This removes the earlier
+premature State update from decode control. Sampling, MTP verification,
+prompt cuts, multi-window requests and original-weight CUDA parity remain
+open. Strict local C17 source syntax passed; no benchmark was run.
+
+
 ## ModelOpt serial resource ownership — 2026-10-09
 
 The C17 `lie_cuda_modelopt_resources` owner now plans and allocates the

@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt sampled decode before State commit — 2026-10-09
+
+Pinned `decode.py::serial_decode` calls `forward`, samples its logits, then
+calls `commit(keep=1)`; speculative decoding likewise chooses a prefix only
+after seeing the forward output. A serial decode window with `keep=0` now
+stages and computes on CUDA, seals its device fault words, and exposes logits
+after completion while leaving HOST State position/history/bank unchanged.
+After the output borrower retires, `lie_cuda_modelopt_flow_commit(keep)` queues
+the original accepted-prefix replay/window/history update and observes a
+second CUDA completion before another window can start. A discarded decode
+candidate leaves logical State unchanged. Prompt windows still require a
+full-chunk commit because their GDN layer updates State during compute.
+This restores the Python order for single-segment decode control; it does
+not yet implement MTP verification, sampling, prompt cuts or multi-segment
+windows. Strict local C17 syntax passed; CUDA numerical parity is untested.
+
+
 ## ModelOpt serial resource owner — 2026-10-09
 
 `lie_cuda_modelopt_resources` now owns the storage needed by one original
@@ -103,8 +120,9 @@ numerical behavior has not yet been qualified on CUDA.
 for one admitted serial text window. It binds the ordered decoder without
 GPU work, checks the previous pinned staging event without waiting, copies
 the token IDs and the cold-bound ready PLE result, records the staging event,
-submits the complete CUDA numerical chain, then queues the known accepted
-State commit and completed-status copy. It returns a borrowed compute
+submits the complete CUDA numerical chain, then queues an optional known
+accepted State commit and completed-status copy. A decode with keep=0
+defers commit until after sampling. It returns a borrowed compute
 descriptor for output retirement. Only the published single-PLE shape is admitted; the
 table binding must be the same ordinal owned by the mapped pipeline.
 `lie_cuda_modelopt_rows_gather/prefetch` derive the same n-gram IDs from the

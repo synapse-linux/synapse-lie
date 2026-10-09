@@ -28,6 +28,8 @@ typedef struct {
     uint64_t generation;
 } lie_cuda_modelopt_resource_ticket;
 typedef struct {
+    /* keep=0 defers decode commit until the sampled prefix is known. Prompt
+     * always keeps the full chunk, matching forward.py::prefill_chunk. */
     uint32_t prefill,rows,context,end_count,last,logits,keep;
     const int32_t *tokens;
     lie_qwen_ple_pipeline *tables;
