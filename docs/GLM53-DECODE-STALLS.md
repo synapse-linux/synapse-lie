@@ -42,4 +42,5 @@ against the unchanged 64-CTA decode control when a GPU window is admitted.
 
 [Exact trace hashes, dispatches and arithmetic](../config/glm53-decode-stall-attribution.json),
 [offline validation](../evidence/glm53-decode-stall-attribution-r1.json),
-[Q8 role breakdown](GLM53-DECODE-Q8-ROLES.md).
+[Q8 role breakdown](GLM53-DECODE-Q8-ROLES.md),
+[same-binary r1/r2 stall comparison](GLM53-PAIRED-STALLS.md).

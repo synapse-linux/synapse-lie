@@ -1148,6 +1148,17 @@ prefill kernel as a possible exact-order one-token candidate; halved CTA
 count may also lose parallelism. No numerical, rate or .157 result is
 claimed. [Full audit](GLM53-DECODE-STALLS.md).
 
+GLM same-binary timing-variance audit — 2026-10-09 UTC.
+An offline r1/r2 `.155` original-model trace comparison verifies identical
+launch metadata by dispatch ID for all 28,775 prefill and 324,095 decode
+calls. Decode kernel sums differ by 4.358 s, of which 4.287 s comes from
+calls over 10 ms; r1 also has one 5.407 s GPU idle interval versus 4 µs at
+the same dispatch boundary in r2. The next kernel was already submitted
+before that interval. Prefill likewise varies through isolated long calls
+and a 14.913 s idle interval. Original PP/TG and output IDs remain untouched;
+none of this diagnoses the underlying fault or qualifies a `.157` rate.
+[Paired trace and command](GLM53-PAIRED-STALLS.md).
+
 Flash index exact-refinement geometry —2026-10-09 UTC.
 An eight-wave-per-score CTA candidate preserves every F32 score against the
 retained one-wave refinement kernel. Five paired .155 measurements at the

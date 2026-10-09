@@ -1,0 +1,368 @@
+{
+  "schema": "synapse-lie.glm53-paired-stalls.v1",
+  "scope": "Saved .155 original-GGUF 16K/TG128 same-binary traces only; no new GPU run or adjusted PP/TG.",
+  "matched_contract": {
+    "suite": "core",
+    "execution": "shared-reactive-core",
+    "mode": "ar",
+    "vision_model": "",
+    "mtp_model": "",
+    "mtp_draft_tokens_requested": 0,
+    "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+    "synthetic": false,
+    "cache_policy": "off",
+    "prefix_cache_bytes": 0,
+    "ssd_quota_bytes": 0,
+    "ssd_staging_bytes": 0,
+    "context_capacity": 32768,
+    "prefill_chunk": 2048,
+    "users": 1,
+    "output_limit": 128,
+    "warmups": 0,
+    "repetitions": 1,
+    "input_kind": "physical-tokens",
+    "physical_prompt_tokens": 16384,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+  },
+  "recorded_output_ids_match_control": true,
+  "input_sha256": {
+    "left": {
+      "config/glm53-index-wmma-bound-model16k-attribution.json": "c11a819dc7312537a94ce8c9c7397ff011bb0dc6d86fcbf4aa64a59976b7caae",
+      "evidence/glm53-index-wmma-bound-model16k-155-r1/glm53-index-wmma-bound-model16k-r1-trace_kernel_trace.csv": "041a0e753b0cca2bed21f259810cabaaad35b37e6980d8f71a2b4f5242a3eca5"
+    },
+    "right": {
+      "config/glm53-index-wmma-bound-model16k-r2-attribution.json": "a1fd220cc2b933a189d2a8805508e595b241de00eb99aa1a83a8c9a9d153c8cb",
+      "evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_trace.csv": "ffc8d07b303fb22ea6f0b1dbb59ce988520c589a88d767f19ac8cfc6130bafee"
+    }
+  },
+  "phases": {
+    "prefill": {
+      "same_dispatch_ids_and_metadata": true,
+      "left": {
+        "dispatches": 28775,
+        "kernel_sum_ns": 77222157029,
+        "gpu_gap_ns": 15062783779,
+        "executor_ns": 92287747014,
+        "threshold_ns": 500000000,
+        "long_count": 5,
+        "long_sum_ns": 17399682148,
+        "other_kernel_sum_ns": 59822474881,
+        "long_dispatches": [
+          {
+            "dispatch_id": 4826,
+            "duration_ns": 7696068678,
+            "kernel": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)16)==((glm53_qwen_routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+            "grid_x": 8192,
+            "workgroup_x": 256
+          },
+          {
+            "dispatch_id": 438,
+            "duration_ns": 3912205650,
+            "kernel": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 48, 2, false, false, true>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)10)==((glm53_qwen_routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+            "grid_x": 8192,
+            "workgroup_x": 256
+          },
+          {
+            "dispatch_id": 23002,
+            "duration_ns": 2640436134,
+            "kernel": "index_refine_scores(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int)",
+            "grid_x": 114688,
+            "workgroup_x": 256
+          },
+          {
+            "dispatch_id": 26530,
+            "duration_ns": 1637397010,
+            "kernel": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)16)==((glm53_qwen_routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+            "grid_x": 8192,
+            "workgroup_x": 256
+          },
+          {
+            "dispatch_id": 350,
+            "duration_ns": 1513574676,
+            "kernel": "void glm53_qwen_mha::FlashDenseAttentionKernel<32u, 16u, false, false>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+            "grid_x": 16384,
+            "workgroup_x": 256
+          }
+        ],
+        "maximum_gpu_gap": {
+          "duration_ns": 14912871668,
+          "start_ns": 4967902575095699,
+          "end_ns": 4967917487967367,
+          "before_dispatch_id": 2786,
+          "after_dispatch_id": 2787
+        },
+        "maximum_gpu_gap_context": {
+          "input_sha256": {
+            "evidence/glm53-index-wmma-bound-model16k-155-r1/glm53-index-wmma-bound-model16k-r1-trace_hip_api_trace.csv": "f51b077fe3fc3f22c8738afb8ad034ca060433d8729f20133173df755175be23",
+            "evidence/glm53-index-wmma-bound-model16k-155-r1/glm53-index-wmma-bound-model16k-r1-trace_memory_copy_trace.csv": "9e9285c70a405fee09139215dde7fbcf34973a46ddd47e89c9c4c10c62be00f5",
+            "evidence/glm53-index-wmma-bound-model16k-155-r1/glm53-index-wmma-bound-model16k-r1-trace_memory_allocation_trace.csv": "5f2babf98e3bfbb62294fc17e2c5e4f6aa8ad9d5e1cfd7fe64520823cf2a6180"
+          },
+          "api_overlap_functions": {
+            "hipMemcpyAsync": 3,
+            "hipStreamSynchronize": 3
+          },
+          "longest_overlapping_api": {
+            "function": "hipMemcpyAsync",
+            "start_ns": 4967902575668328,
+            "end_ns": 4967917487693077,
+            "duration_ns": 14912024749,
+            "correlation_id": "6250"
+          },
+          "after_kernel_launch_api": {
+            "function": "hipMemcpyAsync",
+            "start_ns": 4967917487865548,
+            "end_ns": 4967917487934176,
+            "correlation_id": "6252"
+          },
+          "memory_copy_overlaps": 1,
+          "memory_allocation_overlaps": 0
+        }
+      },
+      "right": {
+        "dispatches": 28775,
+        "kernel_sum_ns": 62901713977,
+        "gpu_gap_ns": 140481082,
+        "executor_ns": 63044243293,
+        "threshold_ns": 500000000,
+        "long_count": 3,
+        "long_sum_ns": 3641638069,
+        "other_kernel_sum_ns": 59260075908,
+        "long_dispatches": [
+          {
+            "dispatch_id": 2873,
+            "duration_ns": 1548089644,
+            "kernel": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 2, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+            "grid_x": 4096,
+            "workgroup_x": 256
+          },
+          {
+            "dispatch_id": 22102,
+            "duration_ns": 1273147079,
+            "kernel": "void glm53_router_matrix::project<32, 64, 1, 4>(float*, float const*, float const*, unsigned int, unsigned int, unsigned int)",
+            "grid_x": 4096,
+            "workgroup_x": 128
+          },
+          {
+            "dispatch_id": 438,
+            "duration_ns": 820401346,
+            "kernel": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 48, 2, false, false, true>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)10)==((glm53_qwen_routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+            "grid_x": 8192,
+            "workgroup_x": 256
+          }
+        ],
+        "maximum_gpu_gap": {
+          "duration_ns": 4820821,
+          "start_ns": 4969924375975364,
+          "end_ns": 4969924380796185,
+          "before_dispatch_id": 364,
+          "after_dispatch_id": 365
+        },
+        "maximum_gpu_gap_context": {
+          "input_sha256": {
+            "evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_hip_api_trace.csv": "034e416eadc8f3ad779ec4c91b19f60f97b3a794276a440c3822d393c8956922",
+            "evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_memory_copy_trace.csv": "5116c5b55ef0f410a79cca6672b2c1bbe1099793af2847960da4853892e9403f",
+            "evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_memory_allocation_trace.csv": "0a2238058e0beb65da309196c461e24d40f0ac63779f1e14095fe48305523dd9"
+          },
+          "api_overlap_functions": {
+            "hipStreamSynchronize": 1
+          },
+          "longest_overlapping_api": {
+            "function": "hipStreamSynchronize",
+            "start_ns": 4969924013419106,
+            "end_ns": 4969930800737235,
+            "duration_ns": 6787318129,
+            "correlation_id": "6247"
+          },
+          "after_kernel_launch_api": {
+            "function": "hipLaunchKernel",
+            "start_ns": 4969923997757328,
+            "end_ns": 4969923997759993,
+            "correlation_id": "966"
+          },
+          "memory_copy_overlaps": 0,
+          "memory_allocation_overlaps": 0
+        }
+      },
+      "left_minus_right": {
+        "executor_ns": 29243503721,
+        "kernel_sum_ns": 14320443052,
+        "long_sum_ns": 13758044079,
+        "other_kernel_sum_ns": 562398973,
+        "gpu_gap_ns": 14922302697,
+        "fraction_kernel_delta_from_long_dispatches": 0.9607275437667793
+      }
+    },
+    "decode": {
+      "same_dispatch_ids_and_metadata": true,
+      "left": {
+        "dispatches": 324095,
+        "kernel_sum_ns": 20705783821,
+        "gpu_gap_ns": 6761764855,
+        "executor_ns": 27466844420,
+        "threshold_ns": 10000000,
+        "long_count": 7,
+        "long_sum_ns": 8933444579,
+        "other_kernel_sum_ns": 11772339242,
+        "long_dispatches": [
+          {
+            "dispatch_id": 226336,
+            "duration_ns": 4939055951,
+            "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)16, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+            "grid_x": 65536,
+            "workgroup_x": 32
+          },
+          {
+            "dispatch_id": 338342,
+            "duration_ns": 2222823701,
+            "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+            "grid_x": 131072,
+            "workgroup_x": 32
+          },
+          {
+            "dispatch_id": 349133,
+            "duration_ns": 774300759,
+            "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+            "grid_x": 262144,
+            "workgroup_x": 32
+          },
+          {
+            "dispatch_id": 119344,
+            "duration_ns": 538415963,
+            "kernel": "latent_attention(float*, float const*, __half const*, int const*, unsigned int, unsigned int, unsigned int)",
+            "grid_x": 16384,
+            "workgroup_x": 256
+          },
+          {
+            "dispatch_id": 263121,
+            "duration_ns": 198162961,
+            "kernel": "route_top8(int*, float*, float const*, float const*)",
+            "grid_x": 1,
+            "workgroup_x": 1
+          },
+          {
+            "dispatch_id": 239732,
+            "duration_ns": 135222391,
+            "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+            "grid_x": 16384,
+            "workgroup_x": 32
+          },
+          {
+            "dispatch_id": 324688,
+            "duration_ns": 125462853,
+            "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)16, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+            "grid_x": 65536,
+            "workgroup_x": 32
+          }
+        ],
+        "maximum_gpu_gap": {
+          "duration_ns": 5406662988,
+          "start_ns": 4967997427319772,
+          "end_ns": 4968002833982760,
+          "before_dispatch_id": 239527,
+          "after_dispatch_id": 239528
+        },
+        "maximum_gpu_gap_context": {
+          "input_sha256": {
+            "evidence/glm53-index-wmma-bound-model16k-155-r1/glm53-index-wmma-bound-model16k-r1-trace_hip_api_trace.csv": "f51b077fe3fc3f22c8738afb8ad034ca060433d8729f20133173df755175be23",
+            "evidence/glm53-index-wmma-bound-model16k-155-r1/glm53-index-wmma-bound-model16k-r1-trace_memory_copy_trace.csv": "9e9285c70a405fee09139215dde7fbcf34973a46ddd47e89c9c4c10c62be00f5",
+            "evidence/glm53-index-wmma-bound-model16k-155-r1/glm53-index-wmma-bound-model16k-r1-trace_memory_allocation_trace.csv": "5f2babf98e3bfbb62294fc17e2c5e4f6aa8ad9d5e1cfd7fe64520823cf2a6180"
+          },
+          "api_overlap_functions": {
+            "hipStreamSynchronize": 1
+          },
+          "longest_overlapping_api": {
+            "function": "hipStreamSynchronize",
+            "start_ns": 4967997426982365,
+            "end_ns": 4968003054177479,
+            "duration_ns": 5627195114,
+            "correlation_id": "489667"
+          },
+          "after_kernel_launch_api": {
+            "function": "hipLaunchKernel",
+            "start_ns": 4967997412219158,
+            "end_ns": 4967997412221843,
+            "correlation_id": "485397"
+          },
+          "memory_copy_overlaps": 0,
+          "memory_allocation_overlaps": 0
+        }
+      },
+      "right": {
+        "dispatches": 324095,
+        "kernel_sum_ns": 16348283337,
+        "gpu_gap_ns": 1337124641,
+        "executor_ns": 17684514647,
+        "threshold_ns": 10000000,
+        "long_count": 3,
+        "long_sum_ns": 4646067057,
+        "other_kernel_sum_ns": 11702216280,
+        "long_dispatches": [
+          {
+            "dispatch_id": 34880,
+            "duration_ns": 1744234718,
+            "kernel": "latent_attention(float*, float const*, __half const*, int const*, unsigned int, unsigned int, unsigned int)",
+            "grid_x": 16384,
+            "workgroup_x": 256
+          },
+          {
+            "dispatch_id": 240560,
+            "duration_ns": 1499264928,
+            "kernel": "route_top8(int*, float*, float const*, float const*)",
+            "grid_x": 1,
+            "workgroup_x": 1
+          },
+          {
+            "dispatch_id": 44333,
+            "duration_ns": 1402567411,
+            "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+            "grid_x": 131072,
+            "workgroup_x": 32
+          }
+        ],
+        "maximum_gpu_gap": {
+          "duration_ns": 805013,
+          "start_ns": 4970003531167543,
+          "end_ns": 4970003531972556,
+          "before_dispatch_id": 322678,
+          "after_dispatch_id": 322679
+        },
+        "maximum_gpu_gap_context": {
+          "input_sha256": {
+            "evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_hip_api_trace.csv": "034e416eadc8f3ad779ec4c91b19f60f97b3a794276a440c3822d393c8956922",
+            "evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_memory_copy_trace.csv": "5116c5b55ef0f410a79cca6672b2c1bbe1099793af2847960da4853892e9403f",
+            "evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_memory_allocation_trace.csv": "0a2238058e0beb65da309196c461e24d40f0ac63779f1e14095fe48305523dd9"
+          },
+          "api_overlap_functions": {
+            "hipGetLastError": 3,
+            "hipLaunchKernel": 3,
+            "hipMemcpyAsync": 3,
+            "hipStreamSynchronize": 2
+          },
+          "longest_overlapping_api": {
+            "function": "hipMemcpyAsync",
+            "start_ns": 4970003531183613,
+            "end_ns": 4970003531727646,
+            "duration_ns": 544033,
+            "correlation_id": "652518"
+          },
+          "after_kernel_launch_api": {
+            "function": "hipMemcpyAsync",
+            "start_ns": 4970003531914187,
+            "end_ns": 4970003531944423,
+            "correlation_id": "652520"
+          },
+          "memory_copy_overlaps": 1,
+          "memory_allocation_overlaps": 0
+        }
+      },
+      "left_minus_right": {
+        "executor_ns": 9782329773,
+        "kernel_sum_ns": 4357500484,
+        "long_sum_ns": 4287377522,
+        "other_kernel_sum_ns": 70122962,
+        "gpu_gap_ns": 5424640214,
+        "fraction_kernel_delta_from_long_dispatches": 0.9839075262854291
+      }
+    }
+  }
+}

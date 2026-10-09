@@ -131,6 +131,12 @@ a more numerically conservative one-token experiment than transplanting Kyojin's
 F16 split-key/online-softmax decoder, but neither has decode performance
 evidence. [Dispatch and source audit](GLM53-DECODE-STALLS.md).
 
+An offline comparison of both saved same-binary `.155` traces confirms every
+prefill and decode dispatch ID and GPU launch geometry matches. Isolated long
+calls and one 5.407-second decode GPU idle interval explain nearly all of the
+observed **between-run** timing difference; the cause of those intervals
+remains unmeasured. [Paired trace calculation](GLM53-PAIRED-STALLS.md).
+
 Sources: [saved stage trace](../config/glm53-index-wmma-bound-model16k-r2-attribution.json),
 [same-binary repeat and variance](GLM53-INDEX-WMMA-BOUND.md),
 [LIE routed implementation](../src/models/glm53/qwen_routed.hip.cpp),

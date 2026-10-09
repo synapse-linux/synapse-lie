@@ -1,0 +1,27 @@
+{
+  "schema": "synapse-lie.glm53-paired-stall-validation.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline .155 original-model trace comparison only; no model access, new GPU job, .157 action or adjusted benchmark result.",
+  "tool_sha256": "de9cb94404e80ec4181c299bac1072e7ac650bef2464e91420c619db3312d215",
+  "result_sha256": "1c007a1dda1d8e27972eb81373fac419b26153f344b0dcd98374b8f71b5110fa",
+  "commands": [
+    {
+      "command": "python3 tools/glm53-paired-stalls.py --left-profile config/glm53-index-wmma-bound-model16k-attribution.json --left-trace evidence/glm53-index-wmma-bound-model16k-155-r1/glm53-index-wmma-bound-model16k-r1-trace_kernel_trace.csv --right-profile config/glm53-index-wmma-bound-model16k-r2-attribution.json --right-trace evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_trace.csv --output config/glm53-paired-stall-r1-r2.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -m json.tool config/glm53-paired-stall-r1-r2.json >/dev/null",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 inline paired trace invariants",
+      "exit_code": 0,
+      "result": "Exact per-dispatch metadata matched both phases; saved kernel sums, long-call and idle-gap differences, queued HIP launch and absence of recorded copy/allocation during the largest decode gap matched."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "limits": "ROCm API, kernel, copy and allocation traces do not establish page-residency, GPU scheduling, fault or external-process causes. Threshold-based partitions are diagnostic and do not replace original PP/TG."
+}

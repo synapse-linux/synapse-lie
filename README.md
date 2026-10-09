@@ -72,7 +72,8 @@ attention, the large remaining GPU costs and a rejected offline PV source
 cleanup are recorded. The saved trace now distinguishes stable paired-IQ2
 cost from isolated long Q2 and dense-Q8 dispatches and resolves dense-Q8 time
 by actual GEMM shape. A [decode dispatch audit](docs/GLM53-DECODE-STALLS.md)
-locates three isolated long calls without changing the recorded TG. These
+locates three isolated long calls; a [same-binary comparison](docs/GLM53-PAIRED-STALLS.md)
+isolates the large timing variation without changing the recorded rates. These
 reviews ran no GPU job or promoted option.
 
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
