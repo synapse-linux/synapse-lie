@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX prefix-fork failure rollback — 2026-10-10
+
+The selected C17 prefix-reuse path now follows `prefixes.slot_for` when a
+spare fork fails during growth or cache copy: attempt to return the spare to
+the free list and force-shrink it, then release the protected snapshot reference. A failed
+acquire also releases that reference. The original failure is propagated if
+rollback succeeds; rollback failure remains observable. This changes a
+failure branch, not the successful model forward. The active 1:1 roadmap keeps
+the broader prefix snapshot/reuse/resume item open. Builds, sanitizers, GPU
+qualification and benchmarks remain postponed by the owner.
+
 ## Collective attention and MoE guarded enqueue — 2026-10-10
 
 The guarded C17 wrappers for multi-stream attention, storage-backed

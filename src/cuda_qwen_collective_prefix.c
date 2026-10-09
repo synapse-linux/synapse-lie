@@ -239,6 +239,20 @@ static uint32_t longer(const lie_cuda_qwen_collective *p,uint32_t at) {
     for(uint32_t i=0;i<p->prefix_count;++i)if(p->prefixes[i].slot==k->slot && p->prefixes[i].count>k->count)return 1;
     return 0;
 }
+/* Python prefixes.slot_for returns a failed fork's spare to free, then
+ * force-shrinks it before propagating the exception. Keep the protected
+ * snapshot borrowed until that rollback has finished. */
+static lie_status fork_failed(lie_cuda_qwen_collective *p,uint32_t spare,
+    lie_qcol_snapshot *snap,lie_status cause,lie_error *e) {
+    lie_error original=e?*e:(lie_error){0};
+    lie_cache_slot_status free_slot={.phase=LIE_CACHE_SLOT_FREE};
+    lie_status cleanup=lie_cache_policy_set_slot(p->policy,spare,&free_slot,e);
+    if(cleanup==LIE_OK)cleanup=lie_cache_policy_shrink(p->policy,spare,1,e);
+    unref(snap);
+    if(cleanup!=LIE_OK)return cleanup;
+    if(e)*e=original;
+    return cause;
+}
 static lie_status slot_for(lie_cuda_qwen_collective *p,const lie_cuda_qwen_text_request *request,uint32_t *out,lie_qcol_snapshot **resume,lie_error *e) {
     uint32_t b=UINT32_MAX;lie_cache_policy_status policy;TRY(lie_cache_policy_snapshot(p->policy,&policy,e));
     if(request->draft)TRY(best(p,request->prompt,request->prompt_rows,0,&b,e));
@@ -248,12 +262,18 @@ static lie_status slot_for(lie_cuda_qwen_collective *p,const lie_cuda_qwen_text_
             /* Retain the selected entry before grow: eviction compacts kept
              * entries, and the selected snapshot/IDs must stay protected. */
             uint32_t source=p->prefixes[b].slot,spare;lie_qcol_snapshot *snap=p->prefixes[b].snapshot;++snap->refs;
-            TRY(lie_cache_policy_acquire(p->policy,&spare,e));uint32_t fits;
-            lie_status r=lie_cache_policy_grow(p->policy,spare,(uint64_t)request->prompt_rows+p->options.depth+2u,0,source,&fits,e);
+            lie_status r=lie_cache_policy_acquire(p->policy,&spare,e);
             if(r!=LIE_OK){unref(snap);return r;}
-            TRY(lie_qcol_prefix_check(p,e));
-            if(fits){TRY(copy_prefix(p,spare,source,snap,e));*out=spare;*resume=snap;return LIE_OK;}
-            lie_cache_slot_status free_slot={.phase=LIE_CACHE_SLOT_FREE};TRY(lie_cache_policy_set_slot(p->policy,spare,&free_slot,e));unref(snap);
+            uint32_t fits;
+            r=lie_cache_policy_grow(p->policy,spare,(uint64_t)request->prompt_rows+p->options.depth+2u,0,source,&fits,e);
+            if(r!=LIE_OK)return fork_failed(p,spare,snap,r,e);
+            r=lie_qcol_prefix_check(p,e);if(r!=LIE_OK)return fork_failed(p,spare,snap,r,e);
+            if(fits){r=copy_prefix(p,spare,source,snap,e);
+                if(r!=LIE_OK)return fork_failed(p,spare,snap,r,e);
+                *out=spare;*resume=snap;return LIE_OK;}
+            lie_cache_slot_status free_slot={.phase=LIE_CACHE_SLOT_FREE};
+            r=lie_cache_policy_set_slot(p->policy,spare,&free_slot,e);unref(snap);
+            if(r!=LIE_OK)return r;
         }
         TRY(best(p,request->prompt,request->prompt_rows,1,&b,e));TRY(lie_cache_policy_snapshot(p->policy,&policy,e));
         if(b!=UINT32_MAX && policy.free_slots && longer(p,b))b=UINT32_MAX;

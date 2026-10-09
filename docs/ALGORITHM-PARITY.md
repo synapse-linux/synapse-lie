@@ -248,6 +248,10 @@ and the text frontend on their separate tracks.
   publication and complete sampler/grammar/Stream retirement in the current
   model/client path; the HOST metadata comparison cannot establish these.
 - [ ] Match interior kept-point snapshot, prefix reuse and resume transitions.
+  Fork failure now attempts to return the spare slot and force-shrink it, then
+  drops the protected snapshot reference as pinned `prefixes.slot_for` does;
+  cleanup failure remains observable. Successful
+  reuse, mixed-request resume and GPU/error-path qualification remain open.
 - [ ] Build the entire current source coherently, then run focused CTest and
   ASan/UBSan for changed lifetime, parser and metrics boundaries.
 - [ ] Compare matched State/logits/IDs on additional prepared inputs and
