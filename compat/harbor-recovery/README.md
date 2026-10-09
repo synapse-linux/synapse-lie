@@ -58,6 +58,17 @@ Replace `--verify-only` with `-- run --config /path/to/job.json --yes` only in
 an admitted task window. Task/grader sources and installed packages stay
 unchanged. A prepared patch on disk is not proof that the running client uses it.
 
+For a frozen Mini window, stage [window_entry.py](window_entry.py) as its private
+`bin/harbor`, with the existing Harbor virtualenv's Python shebang. Stage
+`launch.py` as `harbor-launch.py` and the patch manifest as
+`harbor-patch-manifest.json` beside the window manifest. Its `inputs` binds both
+files by byte size and SHA-256; `harbor_patch_manifest` must match the staged
+patch manifest. The window also supplies `harbor_python`, `harbor_shadow_root`
+and `harbor_executable`. Put this private `bin` first in the runner's `PATH`.
+`harbor --lie-verify-private` checks the loaded modules before model startup;
+all other arguments pass to the original Harbor executable. Preparation and
+admission must verify the wrapper's own hash, just like other window inputs.
+
 An external sequential runner can import `result(job_path, expected_task)`
 from [trial_result.py](trial_result.py). It accepts the exact bare Mini name or
 `terminal-bench/` plus that name, retaining the original identity and receipt
@@ -107,6 +118,13 @@ exceptions and rejection paths. The
 [failure and repair receipt](../../docs/development/validation/optimized-core19-launcher-2026-10-09.json)
 retains the stopped GPU window separately from these CPU checks. The corrected
 launcher has not yet completed an original-model task.
+
+The [window-entry receipt](../../docs/development/validation/core19-window-entry-2026-10-09.json)
+also verifies the actual `PATH` entry with the pinned runner's
+`command_environment`, its original startup hook and the real Harbor executable.
+CPU controls check module origins, Harbor version, the exact schema/budget8192
+request, refusal of a changed launcher and the staged trial gate. No model,
+terminal task or container is started by these controls.
 
 Harbor's [v0.20.0 Apache-2.0 license](https://github.com/laude-institute/harbor/blob/v0.20.0/LICENSE)
 is retained as [harbor-LICENSE](harbor-LICENSE). Upstream patch context/removed

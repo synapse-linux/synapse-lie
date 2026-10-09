@@ -1,0 +1,115 @@
+{
+  "schema": "synapse-lie.core19-window-entry.v1",
+  "date": "2026-10-09",
+  "host": "192.168.5.157",
+  "GPU_execution": false,
+  "task_execution": false,
+  "container_execution": false,
+  "installed_packages_unchanged": true,
+  "official_runner_sha256": "97e9aee2acd21e5b69f2641dfe96938be497b3a00262d3abf28f4f2ead9c4cc6",
+  "commands": [
+    {
+      "name": "origins",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "version",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "wire",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "tamper-refused",
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true
+    }
+  ],
+  "staged_gate_checks": 12,
+  "staged_gate_actual_exit_code": 0,
+  "profile": {
+    "max_tokens": 16384,
+    "reasoning_budget": 8192,
+    "reasoning_effort": "xhigh",
+    "response_format": "json_schema",
+    "leaked_client_fields": []
+  },
+  "source_sha256": {
+    "window_entry.py": "869301dc8ded75723dde9d80d40bffa6cdf15c2c19bf1ea7cb9af2ddcdc66d6c",
+    "launch.py": "e0975f8ea0f10ce1c7dcda91ae5ac30df41e20880119d23237cd6ce5acf1cfaf",
+    "manifest.json": "2005d23a547ad260e3efcfd81967f01b53340a2ebf185d00c6fa2e50ad818f73",
+    "trial_result.py": "05fbba81c96df4432a457d564d7ea4bf43cbb574d401010cba9d05a9ae1a4ad0",
+    "test_trial_result.py": "e126b195c38df94d8d53aebc32cbf7632f525103def458590ca5fdfef7c9c676",
+    "terminus-schema-profile.json": "c612211ef573a4dc300b57b127f6cf982d5d3f44d04c20174fb49819b4c440d6",
+    "wire.py": "565e3a71d83474a6eec89d7e0192ba34af20c4053570524e05ea87c3b4492b61",
+    "gate.py": "2235729be947221502726e8a4c1128826fbc816373da0b082bb6a97563acb8b4",
+    "thermal-run.py": "17c0582bc6c6a15ba53fee2824b407cc62f46f5c3d2c6723e52317bf6f88f670"
+  },
+  "limits": [
+    "CPU loopback and startup qualification only; no task or original-weight inference.",
+    "The GPU suite remains stopped after its first exceptional trial; these controls do not admit a new window."
+  ],
+  "raw_archive": {
+    "path": "core19-window-entry-2026-10-09.tar.gz",
+    "bytes": 10912,
+    "sha256": "c3937bf8da803674d853bb2dc4e1f330b75a9b4178987f9e081969726b3d503d",
+    "files": {
+      "evidence/gate.py": {
+        "sha256": "2235729be947221502726e8a4c1128826fbc816373da0b082bb6a97563acb8b4",
+        "bytes": 3863
+      },
+      "evidence/wire.py": {
+        "sha256": "565e3a71d83474a6eec89d7e0192ba34af20c4053570524e05ea87c3b4492b61",
+        "bytes": 3335
+      },
+      "evidence/run.py": {
+        "sha256": "790e15d825ea0bf9476907816a9e7a480515e16edbbe73bb83da1b3ee2fe7c45",
+        "bytes": 4938
+      },
+      "evidence/transport-command.json": {
+        "sha256": "b86b8c1fb42d6786c8299ce58192a2e55244f695cc8733cd09944e221a08ac9e",
+        "bytes": 44
+      },
+      "evidence/receipt.json": {
+        "sha256": "e1aa2a0757a7e3160661ca415f17117568e70c099de563a33d5f8954261b2138",
+        "bytes": 10671
+      },
+      "evidence/test_window_gate.py": {
+        "sha256": "7c94eaed5eab79caf464c2c93eeae74ca0196483f09422d0c56b2beb99e3f3cc",
+        "bytes": 2506
+      },
+      "evidence/trial_result.py": {
+        "sha256": "05fbba81c96df4432a457d564d7ea4bf43cbb574d401010cba9d05a9ae1a4ad0",
+        "bytes": 1232
+      },
+      "evidence/gate-test.json": {
+        "sha256": "1dc41daf6d5a0b7b023442d30b5bb3478e77fca59f71faf32c0fdcd074487556",
+        "bytes": 214
+      },
+      "compat/window_entry.py": {
+        "sha256": "869301dc8ded75723dde9d80d40bffa6cdf15c2c19bf1ea7cb9af2ddcdc66d6c",
+        "bytes": 1305
+      },
+      "compat/launch.py": {
+        "sha256": "e0975f8ea0f10ce1c7dcda91ae5ac30df41e20880119d23237cd6ce5acf1cfaf",
+        "bytes": 2778
+      },
+      "compat/manifest.json": {
+        "sha256": "2005d23a547ad260e3efcfd81967f01b53340a2ebf185d00c6fa2e50ad818f73",
+        "bytes": 1011
+      },
+      "compat/trial_result.py": {
+        "sha256": "05fbba81c96df4432a457d564d7ea4bf43cbb574d401010cba9d05a9ae1a4ad0",
+        "bytes": 1232
+      }
+    }
+  }
+}
