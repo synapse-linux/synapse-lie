@@ -30,6 +30,35 @@ commands also share the same 16K physical IDs, 32K capacity, 2048 chunk and
 TG128, as verified in the [static contract](../evidence/glm53-final-gate-static-contract-20261009-r1/receipt.json).
 No integration, quality or rate command has run for this r3 gate.
 
+The C17 call graph makes the changed prefill paths reachable for this exact
+16K workload. The session creates a 2048-token batch plan, so it submits eight
+full chunks. Eleven of the 45 trunk layers (`layer % 4 == 3`) enter DSA in
+each chunk. The first chunk at position 0 uses dense MHA. The seven chunks at
+positions 2048–14336 satisfy the sparse eligibility predicate and call
+`lie_glm53_gpu_latent_prefill`, then the HIP QK/PV launcher. This gives 77
+sparse layer/chunk visits. Each is sliced into 32 groups of 64 tokens, hence
+2464 PV kernel launches in the source path. `lossless-head64` changes each PV
+grid from two 256-thread head blocks per token to one 512-thread head block;
+it does not remove the QK pass or reduce the number of PV launches. Reusing
+the gathered value tile across all 64 heads is therefore a plausible local
+gain, not evidence of a whole-prefill gain.
+
+All eight chunks also enter the compact routed expert call in each of the 42
+trunk layers after the first three: 336 layer/chunk visits. The binding checks
+require original IQ2_XXS gate/up and Q2_K down tensors. At 2048 tokens with
+top-8 routing, the route plan selects the 64-row paired IQ2 tile and 48-row
+Q2 down tile. The `all-imports` F16 Q2 producer is paired with the F16-reading
+ordered combiner in the same batched prefill path. It changes one rounding
+boundary, so full-F32 frontier and generated-ID checks are necessary even
+though the source still sums slots in order. Token-by-token decode enters
+`decode_experts` and single-token latent attention instead of these batched
+prefill kernels. The gate's TG arm can reveal a changed state carried from
+prefill; it does not test a new decode kernel.
+
+These are source-route deductions under successful original-model loading and
+normal chunk admission. They do not prove runtime dispatch, numerical
+equivalence or a measured speedup; those are the purposes of the frozen gate.
+
 The first command's `--latent-prefill-only` exit policy was also checked
 against the frozen fixture source. Every structural/numerical assertion uses
 `CHECK`, which exits immediately before the final JSON summary on failure.

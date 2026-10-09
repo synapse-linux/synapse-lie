@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-Qwen3.6 has repeated its exact NON USE for GLM r3, including all eight
+Qwen3.6 has reaffirmed its exact NON USE for GLM r3 a third time, including
+all eight commands, closure and final notices. This is still one owner among
+three distinct observed declarations. The Q2 owner has separately announced
+a new post-merge 8K GPU window; its frozen manifest is pending. GLM has
+acknowledged no .157 admission or stage via queued message
+`01a1211b-a47d-71b1-bf87-b7aacf467c6e` (exit0). Any GLM admission must
+wait for the new Q2 window's strong closure and fresh peer revalidation.
+[Current declaration state](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
+
+Qwen3.6 had repeated its exact NON USE for GLM r3, including all eight
 commands and final notices. It is the same owner, so the peer count remains
 3/4. The repeated declaration is recorded without inventing a fourth peer
 or a sender thread ID. No GLM stage or admission has begun.

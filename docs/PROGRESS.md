@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM r3 source-route audit; Q2 window pending — 2026-10-09 UTC
+
+The 16K/2048 source path reaches sparse PV on 77 DSA layer/chunk visits and
+the compact IQ2/Q2 routed path on 336 expert layer/chunk visits. The 64-head
+PV variant halves head blocks per token without reducing launch count; the
+F16 Q2 output variant changes the prefill producer/combiner boundary, while
+single-token decode uses separate kernels. These are static deductions, not
+rate or quality results. [Route audit](GLM53-FINAL-GATE-STATIC-AUDIT.md).
+Qwen3.6 has reaffirmed exact GLM r3 NON USE a third time, still counting as
+one owner; three of four distinct declarations have been observed. The Q2
+owner has announced another post-merge 8K window, so GLM remains unstaged and
+unadmitted pending its strong closure and fresh peer revalidation.
+[Coordination record](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
+
 ## GLM r3 peer declarations: 3/4 — 2026-10-09 UTC
 
 The isolated Qwen3.6 quantization process has supplied exact NON USE for the

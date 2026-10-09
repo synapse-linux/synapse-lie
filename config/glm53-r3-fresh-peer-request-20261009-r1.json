@@ -30,8 +30,8 @@
     },
     "qwen3.6-quantization-process": {
       "owner": "isolated Synapse LIE Qwen3.6 quantization process",
-      "source": "two user-relayed exact owner declarations; source thread ID not supplied",
-      "exact_declarations_observed": 2,
+      "source": "three user-relayed exact owner declarations; source thread ID not supplied",
+      "exact_declarations_observed": 3,
       "thread_id": null,
       "through_strong_closure_five_fd_release_four_final_notices": true,
       "future_grant": false
@@ -39,6 +39,9 @@
   },
   "exact_nonuse_reply_count": 3,
   "all_four_exact_nonuse_replies_observed": false,
+  "new_q2_postmerge_8k_window_announced": true,
+  "new_q2_window_manifest_observed": false,
+  "peer_revalidation_required_after_new_q2_window": true,
   "gpu_admitted": false,
   "remote_stage_started": false,
   "future_grant": false
