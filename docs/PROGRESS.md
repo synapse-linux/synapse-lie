@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt resumed reply controls — 2026-10-09
+
+The text prefill now accepts prepared grammar or probability controls on
+kept-point, stop-point and resumed paths. These routes share the final-row
+mask/sample/capture/advance sequence introduced for fresh prompts, preserving
+the pinned Python `prefill` argument combinations without a new CUDA stream
+or worker. Strict local C17 syntax passes. Cache-manager wiring, lifetime
+checks, original-weight equality and matched performance remain open.
+
 ## ModelOpt grammar and logprob request wiring — 2026-10-09
 
 Serial request ABI 4 now accepts prepared grammar/mask and

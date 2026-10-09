@@ -72,6 +72,10 @@ static lie_status check(lie_cuda_modelopt_prefill *r,uint32_t allow_failed,lie_e
 static lie_status poison(lie_cuda_modelopt_prefill *r,lie_status s) {
     r->failed=1;r->phase=LIE_MODELOPT_PREFILL_FAILED;return s;
 }
+static int reply_valid(const lie_cuda_modelopt_reply *reply) {
+    return !reply || ((!!reply->grammar)==(!!reply->mask) &&
+        (!!reply->probabilities)==(!!reply->capture));
+}
 lie_status lie_cuda_modelopt_prefill_create(lie_cuda_modelopt_resources *resources,
     lie_cuda_memory *memory,lie_cuda_completion *completion,
     lie_qwen_ple_pipeline *tables,const lie_cuda_modelopt_prefill_options *o,
@@ -195,8 +199,7 @@ static lie_status begin(lie_cuda_modelopt_prefill *r,
        count>r->view.layout->options.capacity || keep_at>count ||
        r->kept_allocated || (stop_count && !stops))
         return fail(e,LIE_INVALID,"Invalid ModelOpt fresh prompt");
-    if(reply && ((!!reply->grammar)!=(!!reply->mask) ||
-       (!!reply->probabilities)!=(!!reply->capture)))
+    if(!reply_valid(reply))
         return fail(e,LIE_INVALID,"Incomplete ModelOpt prefill reply controls");
     uint32_t has_stop=0,has_other_stop=0;
     for(size_t i=0;i<stop_count;++i)
@@ -250,6 +253,13 @@ lie_status lie_cuda_modelopt_prefill_begin_kept(lie_cuda_modelopt_prefill *r,
     if(!keep_at)return fail(e,LIE_INVALID,"ModelOpt kept prompt needs a positive point");
     return begin(r,tokens,count,keep_at,NULL,0,NULL,NULL,NULL,e);
 }
+lie_status lie_cuda_modelopt_prefill_begin_kept_reply(lie_cuda_modelopt_prefill *r,
+    const int32_t *tokens,uint32_t count,uint32_t keep_at,
+    const lie_cuda_modelopt_reply *reply,lie_error *e) {
+    if(!keep_at || !reply)
+        return fail(e,LIE_INVALID,"ModelOpt kept reply needs a point and controls");
+    return begin(r,tokens,count,keep_at,NULL,0,NULL,NULL,reply,e);
+}
 lie_status lie_cuda_modelopt_prefill_begin_stops(lie_cuda_modelopt_prefill *r,
     const int32_t *tokens,uint32_t count,uint32_t keep_at,
     const uint32_t *stops,size_t stop_count,
@@ -257,10 +267,19 @@ lie_status lie_cuda_modelopt_prefill_begin_stops(lie_cuda_modelopt_prefill *r,
     if(!stop_count)return fail(e,LIE_INVALID,"ModelOpt stops require at least one point");
     return begin(r,tokens,count,keep_at,stops,stop_count,keep,context,NULL,e);
 }
+lie_status lie_cuda_modelopt_prefill_begin_stops_reply(lie_cuda_modelopt_prefill *r,
+    const int32_t *tokens,uint32_t count,uint32_t keep_at,
+    const uint32_t *stops,size_t stop_count,
+    lie_cuda_modelopt_prefill_keep_fn keep,void *context,
+    const lie_cuda_modelopt_reply *reply,lie_error *e) {
+    if(!stop_count || !reply)
+        return fail(e,LIE_INVALID,"ModelOpt stopped reply needs points and controls");
+    return begin(r,tokens,count,keep_at,stops,stop_count,keep,context,reply,e);
+}
 static lie_status begin_resume(lie_cuda_modelopt_prefill *r,
     const int32_t *tokens,uint32_t count,const uint32_t *stops,
     size_t stop_count,lie_cuda_modelopt_prefill_keep_fn keep,
-    void *context,lie_error *e) {
+    void *context,const lie_cuda_modelopt_reply *reply,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_MODELOPT_PREFILL_IDLE || !r->kept_valid ||
        !r->kept_allocated || !tokens ||
@@ -268,6 +287,8 @@ static lie_status begin_resume(lie_cuda_modelopt_prefill *r,
        !r->kept.position || r->kept.position>=count ||
        (stop_count && !stops))
         return fail(e,LIE_INVALID,"Invalid ModelOpt resumed text prompt");
+    if(!reply_valid(reply))
+        return fail(e,LIE_INVALID,"Incomplete ModelOpt resumed reply controls");
     if(!r->kept_tokens ||
        memcmp(tokens,r->kept_tokens,(size_t)r->kept.position*sizeof(*tokens)))
         return fail(e,LIE_INVALID,"ModelOpt resumed prompt differs from retained prefix");
@@ -294,18 +315,34 @@ static lie_status begin_resume(lie_cuda_modelopt_prefill *r,
     r->stops=stops;r->stop_count=stop_count;
     r->keep=keep;r->keep_context=context;
     r->active_kept=NULL;r->active_point=0;
+    r->reply=reply?*reply:(lie_cuda_modelopt_reply){0};
     r->phase=LIE_MODELOPT_PREFILL_WINDOW;return LIE_OK;
 }
 lie_status lie_cuda_modelopt_prefill_begin_resume(lie_cuda_modelopt_prefill *r,
     const int32_t *tokens,uint32_t count,lie_error *e) {
-    return begin_resume(r,tokens,count,NULL,0,NULL,NULL,e);
+    return begin_resume(r,tokens,count,NULL,0,NULL,NULL,NULL,e);
+}
+lie_status lie_cuda_modelopt_prefill_begin_resume_reply(lie_cuda_modelopt_prefill *r,
+    const int32_t *tokens,uint32_t count,
+    const lie_cuda_modelopt_reply *reply,lie_error *e) {
+    if(!reply)return fail(e,LIE_INVALID,"Missing ModelOpt resumed reply controls");
+    return begin_resume(r,tokens,count,NULL,0,NULL,NULL,reply,e);
 }
 lie_status lie_cuda_modelopt_prefill_begin_resume_stops(
     lie_cuda_modelopt_prefill *r,const int32_t *tokens,uint32_t count,
     const uint32_t *stops,size_t stop_count,
     lie_cuda_modelopt_prefill_keep_fn keep,void *context,lie_error *e) {
     if(!stop_count)return fail(e,LIE_INVALID,"ModelOpt resumed stops require a point");
-    return begin_resume(r,tokens,count,stops,stop_count,keep,context,e);
+    return begin_resume(r,tokens,count,stops,stop_count,keep,context,NULL,e);
+}
+lie_status lie_cuda_modelopt_prefill_begin_resume_stops_reply(
+    lie_cuda_modelopt_prefill *r,const int32_t *tokens,uint32_t count,
+    const uint32_t *stops,size_t stop_count,
+    lie_cuda_modelopt_prefill_keep_fn keep,void *context,
+    const lie_cuda_modelopt_reply *reply,lie_error *e) {
+    if(!stop_count || !reply)
+        return fail(e,LIE_INVALID,"ModelOpt resumed reply needs points and controls");
+    return begin_resume(r,tokens,count,stops,stop_count,keep,context,reply,e);
 }
 static lie_status next_window(lie_cuda_modelopt_prefill *r,lie_error *e) {
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->view.catalogue);

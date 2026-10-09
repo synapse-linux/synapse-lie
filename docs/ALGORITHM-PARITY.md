@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt resumed reply controls — source conversion, 2026-10-09
+
+Pinned `decode.py::prefill` accepts `constraint` and `probabilities` together
+with a retained text point, resume and intermediate stop schedule. The C17
+prefill API now carries prepared reply controls through fresh kept/stopped
+prompts and same-State resumed prompts (with or without stops). The final
+row still follows mask → sample → capture → grammar advance; earlier chunks
+and snapshots retain their existing order. This removes a source-level bypass
+that would otherwise drop reply controls on a cached prompt. The cache
+manager and actual CUDA lifetime/numerical verification remain separate.
+Top-level pinned `generate` still refuses simultaneous grammar and logprobs;
+the serial request preserves that preflight.
+
 ## ModelOpt text reply grammar and logprob wiring — source conversion, 2026-10-09
 
 The C17 serial request ABI 4 can now retain a prepared per-reply grammar and

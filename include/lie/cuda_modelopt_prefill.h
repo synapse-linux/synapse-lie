@@ -51,9 +51,10 @@ lie_status lie_cuda_modelopt_prefill_set_sampling(lie_cuda_modelopt_prefill *,
     const lie_draft_sampling *,lie_error *);
 lie_status lie_cuda_modelopt_prefill_begin(lie_cuda_modelopt_prefill *,
     const int32_t *tokens,uint32_t count,lie_error *);
-/* The optional request controls are borrowed through DONE. The caller keeps
- * them alive and handles their abort on failure; serial requests retain them.
- * Only the final sampled row is masked/captured. */
+/* Optional request controls are borrowed through DONE in each _reply variant.
+ * The caller keeps them alive and handles their abort on failure; serial
+ * requests retain them. Only the final sampled row is masked/captured,
+ * including after kept-point or same-State resume paths. */
 lie_status lie_cuda_modelopt_prefill_begin_reply(lie_cuda_modelopt_prefill *,
     const int32_t *tokens,uint32_t count,
     const lie_cuda_modelopt_reply *,lie_error *);
@@ -62,6 +63,9 @@ lie_status lie_cuda_modelopt_prefill_begin_reply(lie_cuda_modelopt_prefill *,
  * A later fresh prompt requires explicit kept_discard first. */
 lie_status lie_cuda_modelopt_prefill_begin_kept(lie_cuda_modelopt_prefill *,
     const int32_t *tokens,uint32_t count,uint32_t keep_at,lie_error *);
+lie_status lie_cuda_modelopt_prefill_begin_kept_reply(lie_cuda_modelopt_prefill *,
+    const int32_t *tokens,uint32_t count,uint32_t keep_at,
+    const lie_cuda_modelopt_reply *,lie_error *);
 /* TensorFold stop schedule: stops strictly inside the prompt are deduplicated
  * by value, keep_at may be inside a stopped chunk, and each completed point is
  * delivered once when keep is supplied. The caller retains unchanged stops and tokens
@@ -72,17 +76,29 @@ lie_status lie_cuda_modelopt_prefill_begin_stops(lie_cuda_modelopt_prefill *,
     const int32_t *tokens,uint32_t count,uint32_t keep_at,
     const uint32_t *stops,size_t stop_count,
     lie_cuda_modelopt_prefill_keep_fn keep,void *context,lie_error *);
+lie_status lie_cuda_modelopt_prefill_begin_stops_reply(lie_cuda_modelopt_prefill *,
+    const int32_t *tokens,uint32_t count,uint32_t keep_at,
+    const uint32_t *stops,size_t stop_count,
+    lie_cuda_modelopt_prefill_keep_fn keep,void *context,
+    const lie_cuda_modelopt_reply *,lie_error *);
 /* Resume the retained text-only point in the same State. Prefix attention
  * cache rows must still be resident and prefix tokens must match exactly;
  * only suffix tokens [position,count) are computed. The kept point remains
  * available for another branch. */
 lie_status lie_cuda_modelopt_prefill_begin_resume(lie_cuda_modelopt_prefill *,
     const int32_t *tokens,uint32_t count,lie_error *);
+lie_status lie_cuda_modelopt_prefill_begin_resume_reply(lie_cuda_modelopt_prefill *,
+    const int32_t *tokens,uint32_t count,
+    const lie_cuda_modelopt_reply *,lie_error *);
 /* Resume the stable point and deliver later prompt stops through the separate
  * scratch snapshot. The retained point remains available for another branch. */
 lie_status lie_cuda_modelopt_prefill_begin_resume_stops(lie_cuda_modelopt_prefill *,
     const int32_t *tokens,uint32_t count,const uint32_t *stops,size_t stop_count,
     lie_cuda_modelopt_prefill_keep_fn keep,void *context,lie_error *);
+lie_status lie_cuda_modelopt_prefill_begin_resume_stops_reply(lie_cuda_modelopt_prefill *,
+    const int32_t *tokens,uint32_t count,const uint32_t *stops,size_t stop_count,
+    lie_cuda_modelopt_prefill_keep_fn keep,void *context,
+    const lie_cuda_modelopt_reply *,lie_error *);
 lie_status lie_cuda_modelopt_prefill_advance(lie_cuda_modelopt_prefill *,
     uint32_t *ready,lie_error *);
 lie_status lie_cuda_modelopt_prefill_first(lie_cuda_modelopt_prefill *,

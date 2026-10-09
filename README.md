@@ -15,6 +15,9 @@ sampling, captures the selected token's raw logprob before releasing logits,
 and advances grammar only after the selected token is accepted. These owners
 use the model's existing CUDA queue; no extra inference thread is introduced.
 This wiring still needs CUDA lifetime and numerical qualification.
+The same prepared controls now reach kept-point, stop-point and resumed
+text prefills, so prefix reuse does not silently bypass final-token masking
+or probability capture.
 
 The startup synthetic warm follows TensorFold's zero-token prompt,
 one-token-early kept point, first sample and State reset before client loans.
