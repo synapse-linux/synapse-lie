@@ -22,6 +22,14 @@ Read-only owner session logs now show exact new-plan NON USE from Qwen3.6 and
 Strix Point through three final notices. Qwen3.6 also queued its reply to
 this GLM thread (exit 0). Q2/main has not made an observed new-plan
 declaration; the gate remains unadmitted and unstaged.
+The Q2 owner then relayed a corrected operator assignment: `.157` is free,
+GLM has not begun using it, and Q2 is preparing a new bounded window. Root
+explicitly did not grant exact NON USE for this GLM plan. GLM confirmed its
+actual state (no remote stage, job, FD, lease, waiter or reservation) and
+yielded admission pending Q2's frozen label/SHA and eventual strong closure.
+The second read-only `.157` check still saw the Core-19 r3 release, empty KFD,
+unchanged model stat and the same five lease identities. No remote mutation
+or GPU use occurred.
 [Frozen plan](../config/glm53-lossless-rate-157-r1-plan.json),
 [static review](../evidence/glm53-lossless-rate-157-r1-static-review.json),
 [read-only host receipt](../evidence/glm53-lossless-rate-157-r1-remote-prep.json),

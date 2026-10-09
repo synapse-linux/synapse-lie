@@ -16,6 +16,9 @@
   "q2_main_current_nonuse_observed": "Root reports GLM alone may use .157 for now and Q2/root starts no .157 stage, job, FD, lease, waiter or reservation; exact new-plan SHA and full closure scope were not in that message.",
   "q2_main_exact_scope_followup_queue_id": "01a12150-e1e6-79f3-9635-6c25b69051de",
   "q2_main_exact_scope_followup_exit_code": 0,
+  "q2_main_correction": "Root reports the operator corrected the host assignment: GLM was not using .157 and the host is free. Root prepares a new Q2 window and explicitly has not granted exact NON USE for this new GLM plan.",
+  "q2_main_correction_reply_queue_id": "01a12152-89e6-7730-add4-e20fce0ff499",
+  "q2_main_correction_reply_exit_code": 0,
   "dgx_spark_contacted": false,
   "exact_nonuse_replies_observed": {
     "qwen36": {
@@ -40,5 +43,5 @@
   "gpu_admitted": false,
   "remote_stage_started": false,
   "future_grant": false,
-  "note": "Qwen3.6 and Strix owner declarations observed in their session logs. Q2/main broad current non-use was received, but exact new-plan scope remains pending. Peer messages are not GPU admission. Current five-lease admission remains required."
+  "note": "Qwen3.6 and Strix owner declarations observed in their session logs. Root subsequently corrected its broad non-use and is preparing a new Q2 window; Q2/main does not grant this GLM plan. GLM remains unstaged and unadmitted. Current five-lease admission remains required after any Q2 strong closure."
 }
