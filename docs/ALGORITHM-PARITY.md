@@ -47,6 +47,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   original PTX and cubin dataflow confirm the mean, epsilon, root and reciprocal
   chain, matching the existing native helper at source level. Current native
   machine code and values remain open.
+- [x] Selected attention preparation now carries adjacent RoPE channels through
+  the observed original SM121 `mul.f32x2`, `fma.rn.f32x2` and
+  `cvt.rn.bf16x2.f32` sequence, after separate channel angles and libdevice
+  sine/cosine. QSA pooling uses the same paired source path because its original
+  RoPE expression is the same; its generated-code correspondence remains open.
+  Older CUDA targets retain scalar FP32 arithmetic. This source is uncompiled;
+  actual PTX, outputs and performance remain unverified.
 - [x] Selected QSA pooling now uses the inspected original SM121 cubin's
   local `FMUL` plus three dependent `FFMA` square contraction pattern and
   fused `1/128` mean plus epsilon before the RMS root. Native previously split

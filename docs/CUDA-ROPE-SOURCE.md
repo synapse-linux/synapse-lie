@@ -83,6 +83,20 @@ range/FTZ behavior, equal outputs or speed. The original cached artifact's
 `glue.py` is the `qwen4_exp` family source, not the similarly named
 `qwen3_5` file. [Source, object and output hashes](benchmarks/2026-10-09/attn-prep-native-ptx-464292c4.json).
 
+## Paired final arithmetic source — 2026-10-09
+
+The current source now pairs adjacent rotary channels in attention preparation
+and QSA pooling. On SM100+ it keeps each channel's position/frequency and
+libdevice sine/cosine, then executes packed `mul.f32x2` and
+`fma.rn.f32x2`. Both callers use the existing `lie_bf16_vector::pack_pair`
+for the rotary result's `cvt.rn.bf16x2.f32` boundary. The selected original
+attention-preparation PTX contains this instruction sequence. The original
+pooling source has the same RoPE expression, but its selected generated-code
+sequence has not been verified here. Earlier CUDA targets retain scalar FP32
+arithmetic, while the BF16 boundary remains paired. The current object has not
+been compiled, and its generated instructions, values and performance are not
+yet qualified.
+
 ## Deferred acceptance
 
 All configuration, builds, preparation, tests, sanitizers, SDK, GPU, model and

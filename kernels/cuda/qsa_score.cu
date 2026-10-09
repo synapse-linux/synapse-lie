@@ -12,6 +12,7 @@
 // native vector producers preserve public aligned4 loans. Exact generated
 // original/native access widths and math remain deferred acceptance gates.
 #include "lie/cuda_qsa_score.h"
+#include "bf16_vector.cuh"
 #include "attn_multi_tables.cuh"
 #include "rope_math.cuh"
 #include "triton_f32.cuh"
@@ -115,18 +116,30 @@ __device__ __forceinline__ void pool_block(lie_cuda_qsa_score_args a,unsigned p0
     bool rotary_bad=false;for (unsigned i=0;i<3;++i) rotary_bad|=positions[i]<0 || positions[i]>16777215;
     float out[4];
 #pragma unroll
-    for (unsigned i=0;i<4;++i) {
-        unsigned d=column+i,j=d%32;float other=xpn[i],v=n[i];
+    for (unsigned pair=0;pair<2;++pair) {
+        unsigned d=column+2*pair;
         if (d<64) {
-            long long position=positions[0];
-            if constexpr(MODE==LIE_QSA_ROPE_AXES) {
-                unsigned axis=j%3==1 && j<3*a.section_h?1:j%3==2 && j<3*a.section_w?2:0;
-                position=positions[axis];
+            long long selected[2];float frequency[2];
+#pragma unroll
+            for(unsigned lane=0;lane<2;++lane) {
+                unsigned j=(d+lane)%32;selected[lane]=positions[0];
+                if constexpr(MODE==LIE_QSA_ROPE_AXES) {
+                    unsigned axis=j%3==1 && j<3*a.section_h?1:j%3==2 && j<3*a.section_w?2:0;
+                    selected[lane]=positions[axis];
+                }
+                frequency[lane]=((const float*)a.inv_freq.data)[j];bad|=!isfinite(frequency[lane]);
             }
-            float f=((const float*)a.inv_freq.data)[j];bad|=!isfinite(f);
-            v=lie_rope::rotate(n[i],other,position,f,d>=32);
+            lie_rope::rotate_pair(n+2*pair,xpn+2*pair,selected,frequency,d>=32,out+2*pair);
+        } else {
+            out[2*pair]=n[2*pair];out[2*pair+1]=n[2*pair+1];
         }
-        out[i]=bf(v);bad|=!isfinite(out[i]);
+    }
+#pragma unroll
+    for (unsigned pair=0;pair<2;++pair) {
+        unsigned bits=lie_bf16_vector::pack_pair(out[2*pair],out[2*pair+1]);
+        out[2*pair]=__bfloat162float(lie_bf16_vector::element(bits,0));
+        out[2*pair+1]=__bfloat162float(lie_bf16_vector::element(bits,1));
+        bad|=!isfinite(out[2*pair]) || !isfinite(out[2*pair+1]);
     }
     unsigned fault=__any_sync(0xffffffffu,bad)?LIE_QSA_POOL_NUMERIC:0;
     if (rotary_bad) fault|=LIE_QSA_POOL_ROTARY;

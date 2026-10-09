@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Paired SM121 rotary arithmetic and BF16 source — 2026-10-09
+
+The retained original attention-preparation PTX uses packed FP32x2 multiply
+and FMA for adjacent RoPE channels; the source-verified `464292c4` native
+object used scalar FP32 instructions. The shared CUDA rotary helper now carries
+both channels through `mul.f32x2` and `fma.rn.f32x2` on SM100+ after the same
+per-channel angle and libdevice sine/cosine evaluation. Preparation and QSA
+pooling call it; both now use the existing packed BF16 converter at the original
+rotary boundary. Pooling has the same original source expression, while its
+selected generated-code sequence remains to be checked. Older CUDA targets
+keep scalar FP32 arithmetic. Cache/State transitions and C17 reactive
+scheduling are unchanged.
+
+This is a source correction to the observed generated rotary arithmetic and
+conversion differences. The local host has no CUDA compiler; compilation,
+actual PTX/SASS, original-weight
+numerical equality and any throughput effect remain open. Historical GPU
+receipts do not qualify this source.
+[Original/native PTX observation](benchmarks/2026-10-09/attn-prep-native-ptx-464292c4.json),
+[math boundary](CUDA-ROPE-SOURCE.md).
+
 ## PLE storage correction for the current MLX comparisons — 2026-10-09
 
 The native `464292c4` JSONL plans for physical 8K, 64K, 128K and 260095

@@ -13,6 +13,7 @@
 // widths and installed math remain deferred acceptance gates.
 #include "lie/cuda_attn_prep.h"
 #include "attn_multi_tables.cuh"
+#include "bf16_vector.cuh"
 #include "kv_math.cuh"
 #include "rope_math.cuh"
 #include "triton_f32.cuh"
@@ -83,19 +84,30 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
     bool rotary_bad=false;for (unsigned i=0;i<3;++i) rotary_bad|=positions[i]<0 || positions[i]>16777215;
     float rotated[4];
 #pragma unroll
-    for (unsigned i=0;i<4;++i) {
-        unsigned d=column+i,j=d%32;float other=xpn[i];
-        float value=n[i];
+    for (unsigned pair=0;pair<2;++pair) {
+        unsigned d=column+2*pair;
         if (d<64) {
-            long long position=positions[0];
-            if constexpr(MODE==2) {
-                unsigned axis=j%3==1 && j<3*a.section_h?1:j%3==2 && j<3*a.section_w?2:0;
-                position=positions[axis];
+            long long selected[2];float frequency[2];
+#pragma unroll
+            for(unsigned lane=0;lane<2;++lane) {
+                unsigned j=(d+lane)%32;selected[lane]=positions[0];
+                if constexpr(MODE==2) {
+                    unsigned axis=j%3==1 && j<3*a.section_h?1:j%3==2 && j<3*a.section_w?2:0;
+                    selected[lane]=positions[axis];
+                }
+                frequency[lane]=((const float*)a.inv_freq.data)[j];bad|=!isfinite(frequency[lane]);
             }
-            float f=((const float*)a.inv_freq.data)[j];bad|=!isfinite(f);
-            value=lie_rope::rotate(n[i],other,position,f,d>=32);
+            lie_rope::rotate_pair(n+2*pair,xpn+2*pair,selected,frequency,d>=32,rotated+2*pair);
+        } else {
+            rotated[2*pair]=n[2*pair];rotated[2*pair+1]=n[2*pair+1];
         }
-        rotated[i]=bf(value);bad|=!isfinite(rotated[i]);
+    }
+#pragma unroll
+    for (unsigned pair=0;pair<2;++pair) {
+        unsigned bits=lie_bf16_vector::pack_pair(rotated[2*pair],rotated[2*pair+1]);
+        rotated[2*pair]=__bfloat162float(lie_bf16_vector::element(bits,0));
+        rotated[2*pair+1]=__bfloat162float(lie_bf16_vector::element(bits,1));
+        bad|=!isfinite(rotated[2*pair]) || !isfinite(rotated[2*pair+1]);
     }
     float values[4]={};signed char kc[4],vc[4];unsigned char k4[2],v4[2];
     __half ks=__float2half_rn(0),vs=ks;bool scale_bad=false;

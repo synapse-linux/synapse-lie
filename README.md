@@ -12,6 +12,12 @@ performance parity remain open. [Long-context receipt](docs/benchmarks/2026-10-0
 [8K/64K receipt](docs/benchmarks/2026-10-09/mlx-current-original-group-464292c4.json)
 and [remaining gates](docs/ALGORITHM-PARITY.md).
 
+The selected attention-preparation source now uses paired SM121 rotary
+multiply/FMA and BF16 conversion as in the retained original PTX. QSA pooling
+uses the same paired source path, following its original RoPE expression. Both
+still need a CUDA build and numerical qualification; the historical rates above
+do not measure this source.
+
 The CUDA build now includes `synapse-lie-bench --backend modelopt --model DIR
 --tokens FILE`: a physical-token, text-only, TP1, greedy serial client of the
 shared C17 ModelOpt runtime. It reports planned context/memory and each
