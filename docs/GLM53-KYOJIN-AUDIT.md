@@ -13,7 +13,7 @@ original-format decoder. This distinction governs the next trials:
 |---|---|---|
 | Group assignments by expert and reuse a weight tile across rows | Already connected in `qwen_routed.hip.cpp`, with 16-row bucket padding and paired gate/up IQ2 | Can a better task-to-CTA mapping reduce empty slots and short-tile work without a host count readback or worse occupancy? |
 | Choose GEMM work by actual shape | Original-I8 Q8 BK4 candidate compiles without spills; the wide K16384/M4096 shape is only 96 calls in 16K | Screen the **routed IQ2/Q2** shape policy before a complete-model wide-Q8 test; keep PREFILL and DECODE choices separate. |
-| Overlap weight fetch/decode with matrix work | Routed IQ2/Q2 already fetch one stage ahead; its per-block codebook, sign and affine decode still run inside the hot K loop | An [IQ2 superblock-scale reuse candidate](GLM53-IQ2-SCALE-REUSE.md) now compiles without spills; run a same-shape numerical and component screen before claiming a gain. |
+| Overlap weight fetch/decode with matrix work | Routed IQ2/Q2 already fetch one stage ahead; its per-block codebook, sign and affine decode still run inside the hot K loop | An [IQ2 superblock-scale reuse candidate](GLM53-IQ2-SCALE-REUSE.md) compiles without spills but has a small estimated whole-prefill ceiling and a negative related Qwen model result; defer its numerical/component screen until the index-WMMA gate. |
 | Avoid redundant sparse-value movement | Two-pass QK/PV is connected; PV has 16-byte value loads but scatters eight scalar halves per load into transposed LDS | Test a different value-layout/transpose body only if the gfx1151 code object proves less work without spills; preserve selected-key order and F32 accumulation. |
 | Larger prefill chunks | Kyojin documents a 4096-token big-chunk policy; LIE's C17 batch and routed plan currently cap a chunk at 2048 | Treat 4096 as a separate end-to-end graph/state experiment after the kernel bottlenecks; a planner-only edit would not be valid. |
 
@@ -52,8 +52,8 @@ on the same unchanged source, with fixed-ID CPU validation complete. Its next
 eligible GPU test is the exact-ID original-weight quality witness and
 canonical matched `.157` rates. The saved synthetic 2K-boundary and 16K-shape
 numerical fixture already exited 0; rerunning it would not resolve the
-remaining model-quality question. The new IQ2-scale candidate
-follows with a bounded component screen; sparse PV needs a stronger static
+remaining model-quality question. The IQ2-scale candidate remains deferred
+to a bounded component screen; sparse PV needs a stronger static
 transpose design first. GLM declared exact non-use of `.157` during Q2's
 `halo-eos-core19-q2-first-20261009-r1` window, from stage through independent
 review, strong closure, five-FD release and four final notices. That window

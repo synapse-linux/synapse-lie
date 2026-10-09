@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM IQ2 scale-reuse priority reassessed — 2026-10-09 UTC
+
+The saved GLM paired-IQ2 kernel accounts for 10.525/62.902 seconds of the
+16K prefill GPU trace. The related Qwen scale-reuse trial gained
+0.815–3.743% at the component but lost complete-model prefill against the
+repeated reference at six of eight depths. A 1–3% GLM paired-IQ2-only gain
+would affect complete prefill by roughly 0.17–0.50% before other overhead;
+this is an estimate, not a GLM measurement. The compiled GLM candidate adds
+one VGPR and leaves static global-load count unchanged. Its default-OFF
+source and binaries remain available, but GPU priority stays with the
+matrix-index WMMA full-logit and canonical PP/TG comparison. A fresh
+read-only `.157` registry check still found Q2's admitted window and a live
+KFD client, so GLM did not stage or run a GPU job.
+[Evidence and decision](GLM53-IQ2-SCALE-REUSE.md).
+
 ## GLM Kyojin index-WMMA quality binary prepared — 2026-10-09 UTC
 
 The most promising retained Kyojin-style scorer now has a frozen

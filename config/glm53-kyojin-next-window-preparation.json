@@ -95,6 +95,8 @@
     "gate": "Four existing sparse numerical geometries and unchanged FP64 tolerances first. If they pass, build/freeze the original-model bench and compare exact 16384 physical IDs, PP/TG and output on a fresh admitted GPU window. No model/performance result exists yet."
   },
   "priority_4_iq2_scale_reuse": {
+    "status": "deferred_after_index_quality_due_to_low_whole_prefill_ceiling",
+    "priority_evidence": "The related Qwen original-model scale-reuse trial was below repeated reference at six of eight depths despite 0.815-3.743% component gains. GLM paired IQ2 accounts for 10.525 of 62.902 seconds in the saved 16K GPU trace; a hypothetical 1-3% improvement isolated to it yields only about 0.17-0.50% complete-prefill gain before other costs and the candidate adds one VGPR. This is a screening estimate, not a GLM measurement.",
     "numerical_fixture": "run/glm53-iq2-scale-reuse-r1/candidate/test_glm53_numeric_gpu",
     "numerical_fixture_sha256": "974ae8360c8176c7e6be7fbea7047034b58566bf0ea821cf342353a97935b85a",
     "numerical_fixture_args": ["--compact-experts-only"],
@@ -102,7 +104,7 @@
     "saved_candidate_sha256": "d964bae7e999f774a8080ccf20efb3de79f872c7d1ccdbc107079770c603de15",
     "saved_scalar_bench": "run/glm53-index-wmma-bound-r1/parent/synapse-lie-bench",
     "saved_scalar_bench_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
-    "gate": "Compare full original-format component arrays and existing FP64 diagnostics before timing. A whole-model pair follows only if the component improves without numerical regression."
+    "gate": "After the higher-value index WMMA quality and canonical performance gate, compare full original-format IQ2 component arrays and existing FP64 diagnostics before timing. Advance to original-model PP/TG only if the component gain clearly exceeds the roughly 0.5% complete-prefill ceiling suggested by transferring the Qwen 1-3% component result; this estimate is not a GLM measurement."
   },
   "priority_5_routed_padded_activation_stores": {
     "source_option": "LIE_GLM53_ROUTED_SKIP_PADDED_ACT=ON",

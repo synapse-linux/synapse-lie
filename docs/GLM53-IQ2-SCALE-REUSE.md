@@ -55,3 +55,17 @@ respectively. The saved default reference benchmark is
 no reference binary was rebuilt for this preparation. The first priority
 remains qualifying the [saved matrix index candidate](GLM53-INDEX-WMMA-BOUND.md),
 which has a larger measured component opportunity.
+
+The related Qwen scale-reuse GPU trial later improved its paired-expert
+component by 0.815–3.743% against a repeated control, yet its original-model
+prefill fell below the repeated reference at six of eight context depths.
+This is a transfer warning, not a GLM result. In the saved GLM 16K trace,
+paired IQ2 accounts for 10.525 of 62.902 seconds of prefill GPU work. Even
+if this GLM candidate saved 1–3% of that kernel time, the complete-prefill
+effect would be about 0.17–0.50% before other overhead and measurement noise.
+Its actual BN64 body gains one VGPR and removes no static global-load
+instruction, since the header load remains in a less frequent branch.
+The candidate stays frozen and default OFF. It is deferred until the
+higher-impact matrix-index quality and complete PP/TG gate finishes; a later
+GLM component result could overturn this priority estimate.
+[Qwen component and original-model results](Q2-IQ2-PREFILL-REUSE.md).
