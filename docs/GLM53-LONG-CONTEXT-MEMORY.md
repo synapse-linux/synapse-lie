@@ -35,11 +35,13 @@ It does not prove that original-model 1M context fits or performs well.
 The next admitted GLM run should record peak host and device allocation
 while opening the unchanged model at the agreed 128K and 256K capacities.
 Only after those points fit should a 1M session-open probe be considered.
-If the score matrix is material, a smaller or lazy allocation requires a
-joint C17 planner and scalar/WMMA score, preview, refinement and selector
-stride change, with exact causal and numerical validation. A smaller score
-matrix alone does not remove the quadratic score-production work over a
-full prompt.
+If the score matrix is material, a [query-tiled score backing](GLM53-INDEX-SCORE-TILING.md)
+can reduce its allocation while retaining the current capacity stride and
+numerical kernel bodies. That requires a joint C17 planner and GPU
+orchestration change: all score/preview/threshold/refinement/selection stages
+must complete per tile, while the original full-batch key maximum and
+selector strategy remain fixed. It still calculates every score cell and
+adds launches. Exact causal, numerical and lifetime validation is required.
 
 [Exact source hashes and arithmetic](../config/glm53-long-context-memory-budget-audit.json),
 [existing CPU workspace probe](../evidence/glm53-index-long-context-layout-r1.json),

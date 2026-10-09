@@ -94,6 +94,11 @@ ROCm Q8 vector function as the saved control. Its masked build and strict
 report-schema checks pass; mapped-versus-copied speed and 1M fit remain
 unmeasured.
 
+For long contexts, a [query-tiled DSA score-backing audit](docs/GLM53-INDEX-SCORE-TILING.md)
+identifies a source-level route from a 2 GiB score buffer to 512 MiB at 1M
+while retaining the numerical kernels. It adds many index launches and has
+not been implemented or timed.
+
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
 was tested on the original antirez GLM Q2 model with the same 16K physical
 IDs in both binaries. All 129 full-F32 logit frontiers are byte-identical;

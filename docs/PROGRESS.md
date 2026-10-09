@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM 1M score-backing query tiles audited offline — 2026-10-09 UTC
+
+A source and geometry audit found that 512-query reuse could reduce the
+current full-chunk DSA score allocation from 2 GiB to 512 MiB at 1M without
+changing the capacity stride or numerical kernel bodies. It must keep the
+original whole-chunk pooled-key maximum, selector strategy and full selected
+output. The WMMA query pack must be redone per tile because its high/low
+halves are stored in separate full-count planes. A full-capacity prefill
+would add about 101,178 pack/index launches;
+all score cells still execute. Canonical 2K chunks do not cross selector
+strategy thresholds internally, but ragged chunks can. This is a proposed
+default-OFF source path, not an implementation or speed/fit result. No model
+or GPU was accessed. [Feasibility and required gates](GLM53-INDEX-SCORE-TILING.md),
+[machine-readable geometry](../config/glm53-index-score-tiling-audit.json).
+
 ## GLM original-Q8 placement component expanded offline — 2026-10-09 UTC
 
 The standalone fixture now samples 28 original GGUF tensors across seven
