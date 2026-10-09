@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-isa.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Offline resource and static-instruction screen of one retained gfx1151 HIP executable, not a GPU run",
+  "binary": "run/glm53-index-wmma-bound-r1/candidate/synapse-lie-bench",
+  "binary_sha256": "c9a4b6d70416401e335086029f3e97dc8bc8bc5787fb2c908f2be47ca289f12e",
+  "source": "src/models/glm53/index_scores_wmma.hip.inc",
+  "source_sha256": "a3db03f2232a3332d0dff193803bf70f253cf11da45c3c65e2d7cdc5ce4d5c65",
+  "kernel_symbol": "_ZL19index_refine_scoresPfPK6__halfPKfS4_S4_jj",
+  "device_image_sha256": "895aefccddb675f5443cf69206343e5ed77844c55663fb84da8082cc5f6fbf2d",
+  "device_bundle_index": 0,
+  "refinement_function_bytes": 1092,
+  "refinement_function_sha256": "e1a311efb188e658d884b631b1ef64aa8c709033bc84c9a71c9b16514da46921",
+  "resources": {
+    "group_segment_fixed_size": 0,
+    "private_segment_fixed_size": 0,
+    "sgpr_count": 23,
+    "sgpr_spill_count": 0,
+    "vgpr_count": 26,
+    "vgpr_spill_count": 0,
+    "wavefront_size": 32
+  },
+  "static_instruction_counts": {
+    "global_load_b32": 11,
+    "global_load_d16_b16": 2,
+    "global_load_d16_hi_b16": 2,
+    "ds_bpermute_b32": 10,
+    "v_add_f32_e32": 13,
+    "v_dual_mul_f32": 4,
+    "v_dual_add_f32": 1
+  },
+  "static_instructions_total": 202,
+  "limits": [
+    "Static instruction counts are not dynamic executions, memory transactions or GPU time.",
+    "A loop body can execute many times for each passing row and model head.",
+    "Register metadata does not establish achieved occupancy or elapsed time."
+  ]
+}

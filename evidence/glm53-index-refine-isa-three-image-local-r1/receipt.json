@@ -1,0 +1,44 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-isa-evidence.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Local offline gfx1151 code-object extraction only; no GPU kernel, model forward or remote stage",
+  "commands": [
+    {
+      "name": "audit-local-gpu-masked-fixture",
+      "exit_code": 0
+    },
+    {
+      "name": "audit-retained-original-model-155-bound-r2",
+      "exit_code": 0
+    },
+    {
+      "name": "audit-retained-original-model-157-quality-r1",
+      "exit_code": 0
+    },
+    {
+      "name": "generate-and-check-three-image-comparison",
+      "exit_code": 0
+    },
+    {
+      "name": "verify-binary-plan-function-and-report-hashes",
+      "exit_code": 0,
+      "stdout": "refinement ISA: 3/3 binary hashes, function bytes, resources and frozen plans verified"
+    },
+    {
+      "name": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "name": "python3 -m json.tool comparison",
+      "exit_code": 0
+    }
+  ],
+  "artifacts_sha256": {
+    "tools/glm53-audit-index-refine-isa.py": "32ec7e22487a542f72424a478a097fe1e086a724d53b63803f955fcce32f2772",
+    "config/glm53-index-refine-isa-local.json": "7c32aa1395ca1a374a270ac6dc340135a49a396e399e5a6f73b5d6b3551c5a81",
+    "config/glm53-index-refine-isa-frozen155.json": "b08338e7d1633fea8aa1cb5de10f1a39ab50c38802498a278126a78167a8c5f6",
+    "config/glm53-index-refine-isa-frozen157.json": "781abef26fd1e77c192d54c3314986d2991316aa89fa835effba8ac4ada04363",
+    "config/glm53-index-refine-isa-three-image-compare.json": "68668ff7072aeecd22923890be90f64254a8d1b858417f56654ed11cfc7d5122"
+  },
+  "result": "Exact refinement function SHA256 e1a311efb188e658d884b631b1ef64aa8c709033bc84c9a71c9b16514da46921 is identical in all three images; 26 VGPR, no spills, zero LDS. Static ISA only."
+}

@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM exact-index refinement ISA checked offline — 2026-10-09 UTC
+
+The measured 16K index cost remains 2.157 s of exact F32 refinement versus
+0.322 s of WMMA scoring. The refinement function is byte-identical in a
+local gfx1151 fixture and two saved original-model executables: 26 VGPR,
+23 SGPR, no spills or LDS, with ten static `ds_bpermute_b32` instructions.
+This rules out an observed spill as the explanation for that saved cost; it
+does not identify the dynamic split between score scans and exact candidate
+dots. An original-model 128K candidate count and stage trace are still needed
+before choosing the 256-CTA cap or compaction. No GPU kernel ran for this
+audit. [Three-image comparison and limits](GLM53-INDEX-WMMA-BOUND.md).
+
 ## GLM WMMA index register pressure confirmed offline — 2026-10-09 UTC
 
 The existing gfx1151 synthetic fixture's index scorer compiles to 247 VGPR

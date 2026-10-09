@@ -342,6 +342,22 @@ timing before optimizing the smaller 16K key-maximum cost.
 [Source counts, saved trace and scenario limits](../config/glm53-index-refinement-depth-budget-audit.json),
 [arithmetic validation](../evidence/glm53-index-refinement-depth-budget-r1.json).
 
+An offline extraction of this exact refinement kernel from the local gfx1151
+fixture and both retained original-model candidate executables finds identical
+1,092-byte function bodies. The compiled body uses **26 VGPR and 23 SGPR per
+lane, zero spills and zero LDS**. It contains ten static `ds_bpermute_b32`
+instructions for the wave reductions; their static count is not the number
+executed for each passing row. Unlike the 247-VGPR WMMA producer below,
+refinement has no evidence of register spilling. Reducing its registers alone
+is therefore a weak first target for the measured 2.157 s. The useful next
+diagnostic remains original-model 128K passing-row counts alongside the
+refinement-stage time: those measurements decide whether to test the prepared
+256-CTA cap, candidate compaction or a different score pipeline. This ISA
+comparison establishes neither occupancy nor a 128K speedup.
+[Exact three-image comparison](../config/glm53-index-refine-isa-three-image-compare.json),
+[reproducible audit tool](../tools/glm53-audit-index-refine-isa.py),
+[local command exits and hashes](../evidence/glm53-index-refine-isa-three-image-local-r1/receipt.json).
+
 The current WMMA producer launches one 32-thread CTA per 16-query by
 16-pooled-key tile. For complete aligned 2K chunks, its exact launch count
 over all 11 DSA layers grows as follows; the second count excludes only CTAs

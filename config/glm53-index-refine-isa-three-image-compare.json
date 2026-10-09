@@ -1,0 +1,59 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-isa-three-image-compare.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Offline comparison of exact F32 index refinement in a local fixture and two retained original-model executables",
+  "gpu_run_for_this_comparison": false,
+  "function_sha256": "e1a311efb188e658d884b631b1ef64aa8c709033bc84c9a71c9b16514da46921",
+  "function_bytes": 1092,
+  "same_function_bytes_all_three": true,
+  "same_resource_metadata_all_three": true,
+  "resources": {
+    "group_segment_fixed_size": 0,
+    "private_segment_fixed_size": 0,
+    "sgpr_count": 23,
+    "sgpr_spill_count": 0,
+    "vgpr_count": 26,
+    "vgpr_spill_count": 0,
+    "wavefront_size": 32
+  },
+  "static_instruction_counts": {
+    "global_load_b32": 11,
+    "global_load_d16_b16": 2,
+    "global_load_d16_hi_b16": 2,
+    "ds_bpermute_b32": 10,
+    "v_add_f32_e32": 13,
+    "v_dual_mul_f32": 4,
+    "v_dual_add_f32": 1
+  },
+  "static_instructions_total": 202,
+  "images": [
+    {
+      "role": "local_gpu_masked_fixture",
+      "report": "config/glm53-index-refine-isa-local.json",
+      "report_sha256": "7c32aa1395ca1a374a270ac6dc340135a49a396e399e5a6f73b5d6b3551c5a81",
+      "binary_sha256": "863e8f5be421c31ce6af49f8f476197d4945c5f24fff552c52adac5d8d58b69a"
+    },
+    {
+      "role": "retained_original_model_155_bound_r2",
+      "report": "config/glm53-index-refine-isa-frozen155.json",
+      "report_sha256": "b08338e7d1633fea8aa1cb5de10f1a39ab50c38802498a278126a78167a8c5f6",
+      "binary_sha256": "c9a4b6d70416401e335086029f3e97dc8bc8bc5787fb2c908f2be47ca289f12e",
+      "frozen_plan": "config/glm53-index-wmma-bound-model16k-155-r2-plan.json",
+      "frozen_plan_sha256": "66a1ebd253b4e703bbaa47f8330333c3cd8c122fef41eba124e6040ce44a64f9"
+    },
+    {
+      "role": "retained_original_model_157_quality_r1",
+      "report": "config/glm53-index-refine-isa-frozen157.json",
+      "report_sha256": "781abef26fd1e77c192d54c3314986d2991316aa89fa835effba8ac4ada04363",
+      "binary_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+      "frozen_plan": "run/glm53-index-wmma-quality-20261009-r1/plan.json",
+      "frozen_plan_sha256": "1d55439da1fafa0d493eeed8b193e6c5e24f9338bff57b49f9a9ce4695787923"
+    }
+  ],
+  "interpretation": "The existing exact-refinement kernel has 26 VGPR per lane, no spills and no LDS, unlike the 247-VGPR WMMA producer. This makes spill/register-pressure reduction an unsupported first target for its measured 16K cost. Candidate density and full-row scan work remain unmeasured at 128K.",
+  "limits": [
+    "Static counts are not dynamic executions, memory transactions, occupancy or GPU time.",
+    "Identical kernel bytes do not prove identical whole-model behavior or equal 128K performance.",
+    "No new numerical or rate qualification follows from this offline comparison."
+  ]
+}
