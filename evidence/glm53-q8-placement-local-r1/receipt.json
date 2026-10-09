@@ -1,0 +1,161 @@
+{
+  "schema": "synapse-lie.glm53-q8-placement-local.v1",
+  "scope": "Local source, masked gfx1151 build and catalog-only geometry check; no GPU or model payload access",
+  "sources_sha256": {
+    "cmake/glm53/CMakeLists.txt": "2718dd58993231a4b5918b0cc9c30aae1b1cd4cd977d67182dd21d844449c3d6",
+    "tests/glm53_q8_placement_gpu.hip.cpp": "48448fa8636f84f7d00618d603cd4edf3da39ab6a19317dc0e6610ad3f255397",
+    "tools/glm53-q8-placement-report.py": "41978f7718aa2044453523d738fb483c8384b421c6014b5dbbd3c78ef0a79679",
+    "src/models/glm53/qwen_quant.hip.cpp": "c7d139a59c68ac498f25f04e0a693825832a9c46c9b2925d8fde6ba2c35dad6b",
+    "tests/data/glm53-tensors.json": "7d709c1e91f4459b6e1cf6cf1bb0d785bfe2def245fa22bf328cb3414b57f057"
+  },
+  "binary_sha256": "7f2c02ec4d9e8916eb04414533c5134fc0e33f5e41f654cc120890ce2c06f844",
+  "binary_bytes": 124368,
+  "build_options": {
+    "build_dir": ".deps/glm53-q8-placement-local",
+    "architecture": "gfx1151",
+    "hip_enabled": true,
+    "placement_fixture_enabled": true,
+    "other_glm_experiments_enabled": false,
+    "gpu_visibility": "HIP_VISIBLE_DEVICES=-1, ROCR_VISIBLE_DEVICES=-1, HSA_VISIBLE_DEVICES=-1",
+    "linked_selected_qwen_quant": true
+  },
+  "catalog_only_shapes": [
+    {
+      "name": "blk.0.kda_output.weight",
+      "type": 8,
+      "k": 8192,
+      "m": 4096,
+      "catalog_offset": 753075200,
+      "encoded_bytes": 35651584
+    },
+    {
+      "name": "blk.1.kda_output.weight",
+      "type": 8,
+      "k": 8192,
+      "m": 4096,
+      "catalog_offset": 1028212736,
+      "encoded_bytes": 35651584
+    },
+    {
+      "name": "blk.2.kda_output.weight",
+      "type": 8,
+      "k": 8192,
+      "m": 4096,
+      "catalog_offset": 1303350272,
+      "encoded_bytes": 35651584
+    },
+    {
+      "name": "blk.4.kda_output.weight",
+      "type": 8,
+      "k": 8192,
+      "m": 4096,
+      "catalog_offset": 3789716864,
+      "encoded_bytes": 35651584
+    },
+    {
+      "name": "blk.0.kda_v.weight",
+      "type": 8,
+      "k": 4096,
+      "m": 8192,
+      "catalog_offset": 713376000,
+      "encoded_bytes": 35651584
+    },
+    {
+      "name": "blk.1.kda_v.weight",
+      "type": 8,
+      "k": 4096,
+      "m": 8192,
+      "catalog_offset": 988513536,
+      "encoded_bytes": 35651584
+    },
+    {
+      "name": "blk.2.kda_v.weight",
+      "type": 8,
+      "k": 4096,
+      "m": 8192,
+      "catalog_offset": 1263651072,
+      "encoded_bytes": 35651584
+    },
+    {
+      "name": "blk.4.kda_v.weight",
+      "type": 8,
+      "k": 4096,
+      "m": 8192,
+      "catalog_offset": 3750017664,
+      "encoded_bytes": 35651584
+    },
+    {
+      "name": "blk.3.attn_output.weight",
+      "type": 8,
+      "k": 16384,
+      "m": 4096,
+      "catalog_offset": 1536699648,
+      "encoded_bytes": 71303168
+    },
+    {
+      "name": "blk.7.attn_output.weight",
+      "type": 8,
+      "k": 16384,
+      "m": 4096,
+      "catalog_offset": 10301715456,
+      "encoded_bytes": 71303168
+    },
+    {
+      "name": "blk.11.attn_output.weight",
+      "type": 8,
+      "k": 16384,
+      "m": 4096,
+      "catalog_offset": 19066731264,
+      "encoded_bytes": 71303168
+    },
+    {
+      "name": "blk.15.attn_output.weight",
+      "type": 8,
+      "k": 16384,
+      "m": 4096,
+      "catalog_offset": 27831747072,
+      "encoded_bytes": 71303168
+    }
+  ],
+  "maximum_copied_weight_allocation_bytes": 285212672,
+  "runtime_contract": {
+    "mapped_source": "Complete original GGUF mmap registered with hipHostRegisterMapped, matching provider",
+    "copied_source": "Per-role hipMalloc and byte-exact hipMemcpyAsync, outside kernel events",
+    "original_q8_weight_tensors": 12,
+    "exact_output_pairs_required": 12,
+    "timing_samples_raw": 54,
+    "warmup_samples": 12,
+    "kept_samples": 42,
+    "paired_rounds_per_role": 9,
+    "kernel_launches_per_timed_arm": 4,
+    "report_tool": "tools/glm53-q8-placement-report.py"
+  },
+  "validation": {
+    "cmake_reconfigure_exit_code": 0,
+    "masked_hip_executable_build_exit_code": 0,
+    "catalog_geometry_exit_code": 0,
+    "analyzer_py_compile_exit_code": 0,
+    "synthetic_analyzer_schema_smoke_exit_code": 0,
+    "gpu_run": false,
+    "original_model_payload_read": false,
+    "performance_measured": false,
+    "frozen_function_isa_comparison_exit_code": 0,
+    "synthetic_analyzer_missing_completion_rejected_exit_code": 1,
+    "isolated_masked_hip_executable_build_exit_code": 0
+  },
+  "limits": [
+    "Mapped and copied weights can differ in page residency; collect counters and rotate source tensors during admitted component timing.",
+    "Byte-exact component output parity does not establish whole-model quality, 128K/256K PP/TG, or 1M fit.",
+    "The executable must run under a new coordinated GPU lease with exact model/binary identities."
+  ],
+  "frozen_q8_vector_identity": {
+    "saved_plan": "run/glm53-lossless-rate-157-r1/bench-ready/plan.json",
+    "saved_plan_sha256": "97216d1518dab0524f6a411efd0f9bc342152d3c8f0ffd9c826be81b4fd3a597",
+    "saved_control_binary_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+    "saved_control_plan_hash_match": true,
+    "function_bytes": 812,
+    "fixture_and_saved_control_function_sha256": "9dd89c905119532181c5524003088bcebfa7687881c96abc8960448ae9989896",
+    "function_byte_exact": true,
+    "method": "llvm-objdump --offloading and ELF STT_FUNC extraction, no GPU or model payload read"
+  }
+}

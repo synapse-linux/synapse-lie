@@ -52,7 +52,9 @@ versus `hipMalloc` plus one untimed copy. Rotate enough distinct weights to
 avoid a cache-resident microbenchmark, retain all outliers, and record both
 kernel time and allocation/copy cost. A full-model mirror is justified only
 if that isolated result is material and measured 128K/256K headroom permits
-it; report prefill and decode separately. This is a test hypothesis, not a
+it; report prefill and decode separately. The exact-kernel
+[component executable and report contract](GLM53-Q8-PLACEMENT-COMPONENT.md)
+are prepared locally, not run. This is a test hypothesis, not a
 rate claim. The saved 16K prefill trace puts dense Q8 at 7.374 of 62.902
 GPU-kernel seconds (11.7%), behind routed IQ2/Q2 (28.7%) and sparse PV
 (12.8%). Q8 remains a meaningful decode target, but a Q8-only prefill fix
