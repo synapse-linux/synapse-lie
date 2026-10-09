@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX PLE history/tail source boundary — 2026-10-10
+
+The active [1:1 roadmap](ALGORITHM-PARITY.md) now records selected PLE
+history and tail transition source correspondence. Pinned `State` supplies
+EOS-initialized history; `forward.commit` and `cut_snapshot` select accepted
+token prefixes and shift `[old tail; NROW]` by `keep`. Current C17 commit and
+snapshot callers select the same prefixes, and `window_shift.cu` retains the
+original load/barrier/store selection. Mixed-stream rollback, resumed kept
+points, cancellation and asynchronous lifetime still require current-build
+qualification. This review made no source-code edit, build or GPU run.
+
 ## Patched MLX PLE arithmetic source boundary — 2026-10-10
 
 The active [1:1 roadmap](ALGORITHM-PARITY.md) now marks selected affine4 PLE

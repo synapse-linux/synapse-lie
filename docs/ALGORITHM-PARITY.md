@@ -95,10 +95,20 @@ and the text frontend on their separate tracks.
   below cover these selected operands and reduction boundaries; C1 8K/64K
   State/logit witnesses cover two ordinary executions. This source mark does
   not certify every generated specialization or request lifecycle.
-- [ ] Match PLE n-gram history, tail commit and rollback at accepted and
-  interior kept-point frontiers across mixed streams. The native source has
-  per-segment `NROW` shifts and history updates, but the C1 witnesses do not
-  cover all keep/drop/resume branches or their asynchronous ownership.
+- [x] Match selected PLE n-gram history and tail transitions at source level.
+  The pinned `State` initializes/resets `ple_history` to EOS for this model;
+  `forward.commit` retains the last `n-1` accepted tokens and shifts
+  `[old tail; NROW[:keep]]` by `keep`. `forward.cut_snapshot` performs the same
+  operation on a cloned tail and history at an interior point. The C17
+  `finish_commit` and `checkpoints_prepare` use those accepted-row indices;
+  `window_shift.cu` copies the same source rows before its in-place stores.
+  The per-segment buffers keep mixed streams separate. This is source mapping,
+  supported by the existing HOST n-gram/forecast receipts; the C1 witnesses
+  cover only ordinary accepted execution.
+- [ ] Qualify PLE tail/history rollback, interior kept-point reuse and
+  asynchronous ownership across mixed streams on the current GPU build.
+  Source correspondence does not establish all keep/drop/resume branches,
+  cancellation or buffer lifetime.
 - [ ] Match final mixer/head and greedy/stochastic sampling boundaries.
 - [ ] Match grammar masking, logprob capture and final token/logit publication
   for the selected text request path.
