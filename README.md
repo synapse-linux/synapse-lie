@@ -1,10 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt shared `face` source now preserves mixed block-FP8/BF16 runs as
+ordered per-format GPU weights. It also accepts pure MXFP8, block-FP8 and
+plain faces through one source contract; the eventual `Concat` forward still
+needs to consume those runs. [Scope](docs/ALGORITHM-PARITY.md#modelopt-mixed-shared-face-source--2026-10-09).
+
 Pure block-FP8 shared faces now follow TensorFold's two-stage weight path:
 expand each checkpoint's 128×128 scale grid to F32 row/64-input scales,
 concatenate projection rows, then pack fragment-order E4M3 bytes and F32
-scale tiles. Mixed block-FP8/BF16 faces and their forward dispatch remain open.
+scale tiles. Mixed block-FP8/BF16 forward dispatch remains open.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-block-fp8-shared-face-source--2026-10-09).
 
 The ModelOpt MoE weight route now also prepares the MXFP8 shared expert:
@@ -19,7 +24,7 @@ expert on the resident GPU queue. It preserves BF16 conversion, row-order
 concatenation and the shared expert's identity-scaled FP4 bit-table layout.
 The composed plain MoE route reads each routed projection's complete code,
 block-scale and tensor-scale arrays before packing any projection.
-Mixed block-FP8/BF16 faces, the complete ModelOpt loader and grouped forward are
+Mixed block-FP8/BF16 forward dispatch, the complete ModelOpt loader and grouped forward are
 still open; no CUDA compiler or model run was available locally.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-router-and-plain-shared-source--2026-10-09).
 

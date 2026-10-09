@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt mixed shared face source — 2026-10-09
+
+The pinned CUDA preparation owner now consumes the binder's consecutive
+`face` runs. Pure MXFP8 stays one E4M3/E8M0 packed run. When block-FP8 is
+present, each consecutive block run keeps its packed E4M3/F32 representation,
+and each plain run keeps contiguous BF16 rows. Run offsets, row counts and
+original ordering are returned for the eventual `Concat` forward. The shared
+gate/up and down faces are prepared after the router and before the routed
+NVFP4 expert arrays. This closes source representation for the metadata
+formats admitted by the single-rank shared-face binder; it does not implement
+the mixed forward or connect the outer ModelOpt loader. Source syntax and diff
+checks passed locally; CUDA/model/performance gates remain deferred.
+[Parity scope](ALGORITHM-PARITY.md#modelopt-mixed-shared-face-source--2026-10-09).
+
 ## ModelOpt block-FP8 shared face source — 2026-10-09
 
 The resident CUDA source now follows `Fp8BlockLinear.column_scales` and
@@ -10,8 +24,8 @@ into `[N,K/64]`; its weight and expanded scales are concatenated with the
 other projection in original row order. The final pack uses the same E4M3
 fragment byte mapping as MXFP8 and F32 scale tiles
 `[Npad/64,K/64,64]`, with unit scales in padded rows. The router and routed
-NVFP4 phases remain composed in original order. Mixed block-FP8/BF16 faces,
-their forward kernels and the outer ModelOpt loader still remain. C17 syntax
+NVFP4 phases remain composed in original order. A later source increment above
+adds mixed block-FP8/BF16 preparation; its forward kernels and the outer ModelOpt loader still remain. C17 syntax
 and diff checks passed locally; CUDA/model/performance checks remain deferred.
 [Parity scope](ALGORITHM-PARITY.md#modelopt-block-fp8-shared-face-source--2026-10-09).
 

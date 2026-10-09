@@ -151,6 +151,31 @@ typedef struct {
 } lie_cuda_qwen_modelopt_block_moe_weights;
 lie_status lie_cuda_qwen_modelopt_block_moe_prepare(lie_cuda_qwen_weight_prepare *,
     const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_block_moe_weights *,lie_error *);
+/* General original `face` representation for an E4M3 shared gate. A pure
+ * MXFP8 face is one run; a face containing block-FP8 keeps its consecutive
+ * block and plain-BF16 runs for `Concat` in the original output-row order.
+ * scale is E8M0 bytes for MXFP8, F32 tiles for block-FP8, absent for plain. */
+typedef struct {
+    lie_qwen_dense_kind kind;
+    uint32_t row_offset,rows,columns,padded_rows;
+    lie_cuda_span weight,scale;
+} lie_cuda_qwen_modelopt_face_run;
+typedef struct {
+    uint32_t count,rows,columns;
+    lie_cuda_qwen_modelopt_face_run run[LIE_QWEN_DENSE_FACE_PART_LIMIT];
+} lie_cuda_qwen_modelopt_face_weights;
+typedef struct {
+    lie_cuda_span router;
+    lie_cuda_qwen_modelopt_face_weights gate_up,down;
+} lie_cuda_qwen_modelopt_face_shared_weights;
+lie_status lie_cuda_qwen_modelopt_face_shared_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_face_shared_weights *,lie_error *);
+typedef struct {
+    lie_cuda_qwen_modelopt_face_shared_weights shared;
+    lie_cuda_qwen_modelopt_routed_weights routed;
+} lie_cuda_qwen_modelopt_face_moe_weights;
+lie_status lie_cuda_qwen_modelopt_face_moe_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_face_moe_weights *,lie_error *);
 /* Original three GPU -> CPU I64 checks; each concrete copy retires before the
  * existing C17 token/hash metadata check. This HOST synchronization belongs
  * specifically to original cold validation, never serving/inference. */

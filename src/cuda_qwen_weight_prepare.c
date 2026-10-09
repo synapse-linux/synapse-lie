@@ -398,6 +398,101 @@ lie_status lie_cuda_qwen_modelopt_block_shared_prepare(lie_cuda_qwen_weight_prep
     s=retire_all(p,e);if(s==LIE_OK)return s;
 failed:p->failed=1;return s;
 }
+static lie_status modelopt_plain_face(lie_cuda_qwen_weight_prepare *p,const lie_qwen_dense_face *host,
+    lie_cuda_qwen_modelopt_face_run *out,lie_error *e) {
+    if(!host || !out || !host->parts || !host->rows || !host->columns ||
+       (uint64_t)host->rows*host->columns>UINT32_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"Invalid ModelOpt plain shared face geometry");
+    uint64_t count=(uint64_t)host->rows*host->columns;
+    lie_status s=resident(p,count*2,&out->weight,e);if(s!=LIE_OK)return s;
+    uint64_t row=0;
+    for(uint32_t i=0;i<host->parts;++i) {
+        const lie_qwen_dense_weight *part=&host->part[i];
+        if(part->kind!=LIE_QWEN_DENSE_PLAIN || !part->rows ||
+           part->columns!=host->columns || row+part->rows>host->rows)
+            return fail(e,LIE_INVALID,"Invalid ModelOpt plain shared face component");
+        lie_cuda_span converted={0};
+        s=modelopt_bf16(p,&part->weight,(uint64_t)part->rows*part->columns,&converted,e);
+        if(s!=LIE_OK)return s;
+        cudaError_t code=cudaMemcpyAsync((unsigned char*)out->weight.data+row*host->columns*2,
+            converted.data,(size_t)converted.bytes,cudaMemcpyDeviceToDevice,(cudaStream_t)p->stream);
+        if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+        s=release_temporary(p,converted,e);if(s!=LIE_OK)return s;
+        row+=part->rows;
+    }
+    if(row!=host->rows)return fail(e,LIE_INVALID,"Incomplete ModelOpt plain shared face rows");
+    out->kind=LIE_QWEN_DENSE_PLAIN;out->rows=host->rows;
+    out->columns=host->columns;out->padded_rows=host->rows;
+    return LIE_OK;
+}
+static lie_status modelopt_face_run_slice(const lie_qwen_dense_face *host,
+    uint32_t first,uint32_t parts,lie_qwen_dense_kind kind,lie_qwen_dense_face *out,lie_error *e) {
+    if(!host || !out || !parts || first>=host->parts || parts>host->parts-first)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt shared face run slice");
+    *out=(lie_qwen_dense_face){.parts=parts,.columns=host->columns};
+    for(uint32_t i=0;i<parts;++i) {
+        const lie_qwen_dense_weight *part=&host->part[first+i];
+        if(part->kind!=kind || part->rows>UINT32_MAX-out->rows)
+            return fail(e,LIE_INVALID,"ModelOpt shared face run differs from binding");
+        out->part[i]=*part;out->rows+=part->rows;
+    }
+    return LIE_OK;
+}
+static lie_status modelopt_face(lie_cuda_qwen_weight_prepare *p,const lie_qwen_dense_face *host,
+    lie_cuda_qwen_modelopt_face_weights *out,lie_error *e) {
+    if(!host || !out || !host->parts || !host->rows || !host->columns)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt shared face preparation");
+    uint32_t mixed=0,mx=0;
+    for(uint32_t i=0;i<host->parts;++i) {
+        mixed|=host->part[i].kind==LIE_QWEN_DENSE_FP8_BLOCK;
+        mx|=host->part[i].kind==LIE_QWEN_DENSE_MXFP8;
+    }
+    if(mx && mixed)return fail(e,LIE_INVALID,"ModelOpt face mixes MXFP8 and block FP8");
+    uint32_t runs=mixed?host->runs:1;
+    if(!runs || runs>LIE_QWEN_DENSE_FACE_PART_LIMIT)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt shared face run count");
+    out->count=runs;out->rows=host->rows;out->columns=host->columns;
+    uint32_t row=0;
+    for(uint32_t i=0;i<runs;++i) {
+        lie_qwen_dense_kind kind=mixed?host->run[i].kind:mx?LIE_QWEN_DENSE_MXFP8:LIE_QWEN_DENSE_PLAIN;
+        lie_qwen_dense_face slice;
+        lie_status s=modelopt_face_run_slice(host,mixed?host->run[i].first:0,
+            mixed?host->run[i].parts:host->parts,kind,&slice,e);if(s!=LIE_OK)return s;
+        if(mixed && slice.rows!=host->run[i].rows)
+            return fail(e,LIE_INVALID,"ModelOpt shared face run row count differs from binding");
+        lie_cuda_qwen_modelopt_face_run *run=&out->run[i];
+        run->kind=kind;run->row_offset=row;
+        if(kind==LIE_QWEN_DENSE_PLAIN) {
+            s=modelopt_plain_face(p,&slice,run,e);if(s!=LIE_OK)return s;
+        } else if(kind==LIE_QWEN_DENSE_MXFP8) {
+            lie_cuda_qwen_modelopt_mx_face_weights v={0};
+            s=modelopt_mx_face(p,&slice,&v,e);if(s!=LIE_OK)return s;
+            run->weight=v.weight;run->scale=v.scale;run->rows=v.rows;
+            run->columns=v.columns;run->padded_rows=v.padded_rows;
+        } else if(kind==LIE_QWEN_DENSE_FP8_BLOCK) {
+            lie_cuda_qwen_modelopt_block_face_weights v={0};
+            s=modelopt_block_face(p,&slice,&v,e);if(s!=LIE_OK)return s;
+            run->weight=v.weight;run->scale=v.scale;run->rows=v.rows;
+            run->columns=v.columns;run->padded_rows=v.padded_rows;
+        } else return fail(e,LIE_INVALID,"Unknown ModelOpt shared face run kind");
+        if(run->rows>host->rows-row)
+            return fail(e,LIE_INVALID,"ModelOpt shared face runs exceed total rows");
+        row+=run->rows;
+    }
+    return row==host->rows?LIE_OK:fail(e,LIE_INVALID,"ModelOpt shared face runs omit rows");
+}
+lie_status lie_cuda_qwen_modelopt_face_shared_prepare(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_moe_weights *host,lie_cuda_qwen_modelopt_face_shared_weights *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !out)return fail(e,LIE_INVALID,"Invalid ModelOpt shared face preparation request");
+    lie_qwen_modelopt_moe_view v;s=lie_qwen_modelopt_moe_weights_view(host,&v,e);if(s!=LIE_OK)return s;
+    if(!v.shared_fp8_route)return fail(e,LIE_UNSUPPORTED,"ModelOpt shared gate does not select face route");
+    s=modelopt_router(p,&v,&out->router,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_face(p,&v.shared_gate_up,&out->gate_up,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_face(p,&v.shared_down,&out->down,e);if(s!=LIE_OK)goto failed;
+    s=retire_all(p,e);if(s==LIE_OK)return s;
+failed:p->failed=1;return s;
+}
 static uint32_t modelopt_scalar_cast(lie_weight_dtype dtype) {
     static const uint32_t ops[]={0,LIE_LPOINT_BOOL_F32,LIE_LPOINT_U8_F32,LIE_LPOINT_I8_F32,
         LIE_LPOINT_U16_F32,LIE_LPOINT_I16_F32,LIE_LPOINT_F16_F32,LIE_LPOINT_BF16_F32,
@@ -534,6 +629,13 @@ lie_status lie_cuda_qwen_modelopt_block_moe_prepare(lie_cuda_qwen_weight_prepare
     const lie_qwen_modelopt_moe_weights *host,lie_cuda_qwen_modelopt_block_moe_weights *out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt FP8 block MoE output");
     lie_status s=lie_cuda_qwen_modelopt_block_shared_prepare(p,host,&out->shared,e);
+    if(s!=LIE_OK)return s;
+    return lie_cuda_qwen_modelopt_routed_prepare(p,host,&out->routed,e);
+}
+lie_status lie_cuda_qwen_modelopt_face_moe_prepare(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_moe_weights *host,lie_cuda_qwen_modelopt_face_moe_weights *out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt shared-face MoE output");
+    lie_status s=lie_cuda_qwen_modelopt_face_shared_prepare(p,host,&out->shared,e);
     if(s!=LIE_OK)return s;
     return lie_cuda_qwen_modelopt_routed_prepare(p,host,&out->routed,e);
 }
