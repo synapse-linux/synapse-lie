@@ -13,13 +13,14 @@
 struct lie_cuda_modelopt_serial {
     pthread_t owner;int device;
     const lie_qwen_mlx_config *cfg;
+    lie_cuda_modelopt_resources *resources;
     lie_cuda_modelopt_prefill *prefill;
     lie_cuda_modelopt_decode *decode;
     lie_draft_sampling default_sampling;
     lie_cuda_modelopt_reply reply;
     uint32_t reply_holds;
     lie_cuda_modelopt_serial_phase phase;
-    uint32_t capacity,depth,max_tokens,emitted,stop_eos,decode_active,failed;
+    uint32_t capacity,depth,max_tokens,emitted,stop_eos,decode_active,selected,failed;
     int32_t pending;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *message) {
@@ -178,7 +179,8 @@ lie_status lie_cuda_modelopt_serial_create(lie_cuda_modelopt_resources *resource
     r->owner=pthread_self();r->device=device;r->cfg=cfg;
     r->capacity=capacity;r->depth=depth;
     r->default_sampling=*default_sampling;
-    r->prefill=prefill;r->decode=decode;r->phase=LIE_MODELOPT_SERIAL_IDLE;
+    r->resources=resources;r->prefill=prefill;r->decode=decode;
+    r->phase=LIE_MODELOPT_SERIAL_IDLE;
     *out=r;return LIE_OK;
 }
 lie_status lie_cuda_modelopt_serial_begin(lie_cuda_modelopt_serial *r,
@@ -201,8 +203,15 @@ lie_status lie_cuda_modelopt_serial_begin(lie_cuda_modelopt_serial *r,
             return fail(e,LIE_INVALID,"ModelOpt prompt token is outside vocabulary");
     s=validate_reply(r,a->reply,e);
     if(s!=LIE_OK)return s;
-    s=hold_reply(r,a->reply,e);
+    s=lie_cuda_modelopt_resources_select_serial(r->resources,e);
     if(s!=LIE_OK)return s;
+    r->selected=1;
+    s=hold_reply(r,a->reply,e);
+    if(s!=LIE_OK) {
+        lie_status release=lie_cuda_modelopt_resources_select_primary(r->resources,e);
+        if(release!=LIE_OK)return poison(r,release);
+        r->selected=0;return s;
+    }
     const lie_draft_sampling *sampling=a->sampling_override?
         &a->sampling:&r->default_sampling;
     s=lie_cuda_modelopt_prefill_set_sampling(r->prefill,sampling,e);
@@ -297,6 +306,9 @@ lie_status lie_cuda_modelopt_serial_release(lie_cuda_modelopt_serial *r,lie_erro
     if(r->phase!=LIE_MODELOPT_SERIAL_DONE)
         return fail(e,LIE_INVALID,"ModelOpt serial request is not complete");
     s=release_reply(r,e);if(s!=LIE_OK)return poison(r,s);
+    s=lie_cuda_modelopt_resources_select_primary(r->resources,e);
+    if(s!=LIE_OK)return poison(r,s);
+    r->selected=0;
     r->max_tokens=0;r->emitted=0;r->stop_eos=0;
     r->phase=LIE_MODELOPT_SERIAL_IDLE;return LIE_OK;
 }
@@ -334,5 +346,10 @@ lie_status lie_cuda_modelopt_serial_close(lie_cuda_modelopt_serial **out,lie_err
         }
     }
     s=release_reply(r,e);if(s!=LIE_OK)return s;
+    if(r->selected && !r->failed) {
+        s=lie_cuda_modelopt_resources_select_primary(r->resources,e);
+        if(s!=LIE_OK)return s;
+        r->selected=0;
+    }
     free(r);*out=NULL;return LIE_OK;
 }

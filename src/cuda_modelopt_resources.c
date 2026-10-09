@@ -18,6 +18,8 @@ struct lie_cuda_modelopt_resources {
     lie_cuda_modelopt_resource_layout layout;
     lie_cuda_qwen_slots *state;
     lie_cuda_qwen_slots_view state_view;
+    lie_cuda_qwen_slots *other_state;
+    lie_cuda_qwen_slots_view other_state_view;
     lie_cuda_qwen_buffers *buffers[2];
     lie_cuda_qwen_buffers_view buffer_view[2];
     lie_cuda_modelopt_scratch *scratch[2];
@@ -28,7 +30,7 @@ struct lie_cuda_modelopt_resources {
     lie_cuda_window_shift_launch shift_launch;
     lie_cuda_modelopt_moe_launches moe_launches;
     void *stream;
-    uint32_t position;
+    uint32_t position,other_position,other_state_held,serial_selected;
     uint32_t pinned,state_held,buffer_held[2],active,failed,closing;
     uint64_t generation;
 };
@@ -100,6 +102,9 @@ lie_status lie_cuda_modelopt_resources_plan(const lie_qwen_modelopt_text_weights
         s=add(&l.device_bytes,mode?l.prefill_scratch.total_bytes:l.decode_scratch.total_bytes,e);
         if(s!=LIE_OK)return s;
     }
+    /* The second State is lazy, as in Engine.twin(), but must fit the same
+     * admitted peak budget before either State is exposed to a client. */
+    s=add(&l.device_bytes,l.state.admitted_device_bytes,e);if(s!=LIE_OK)return s;
     s=add(&l.device_bytes,l.state.admitted_device_bytes,e);if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_faults_capacity(host,&l.fault_capacity,e);if(s!=LIE_OK)return s;
     uint64_t device=0,pinned=0;
@@ -178,6 +183,47 @@ lie_status lie_cuda_modelopt_resources_create(const lie_qwen_modelopt_text_weigh
     s=lie_cuda_nvfp4_expert_prepare(&r->moe_launches.numerical,e);
     if(s!=LIE_OK)return s;
     r->failed=0;return LIE_OK;
+}
+static void swap_state(lie_cuda_modelopt_resources *r) {
+    lie_cuda_qwen_slots *owner=r->state;
+    lie_cuda_qwen_slots_view view=r->state_view;
+    uint32_t position=r->position;
+    r->state=r->other_state;r->state_view=r->other_state_view;
+    r->position=r->other_position;
+    r->other_state=owner;r->other_state_view=view;
+    r->other_position=position;
+    uint32_t held=r->state_held;
+    r->state_held=r->other_state_held;r->other_state_held=held;
+    r->serial_selected=!r->serial_selected;
+}
+lie_status lie_cuda_modelopt_resources_select_serial(lie_cuda_modelopt_resources *r,
+    lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(r->active || r->serial_selected)
+        return fail(e,LIE_INVALID,"ModelOpt serial State selection needs idle primary resources");
+    if(!r->other_state) {
+        const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->catalogue);
+        s=lie_cuda_qwen_slots_state_create(cfg,&r->layout.state.options,
+            r->memory,&r->other_state,e);
+        if(s!=LIE_OK) {r->failed=1;return s;}
+        s=lie_cuda_qwen_slots_hold(r->other_state,&r->other_state_view,e);
+        if(s!=LIE_OK) {r->failed=1;return s;}
+        r->other_state_held=1;
+        if(r->other_state_view.stream!=r->stream ||
+           !r->other_state_view.states || !r->other_state_view.states->cur ||
+           (cfg->ple_count && !r->other_state_view.states->history)) {
+            r->failed=1;
+            return fail(e,LIE_INVALID,"ModelOpt serial State differs from resource queue");
+        }
+    }
+    swap_state(r);return LIE_OK;
+}
+lie_status lie_cuda_modelopt_resources_select_primary(lie_cuda_modelopt_resources *r,
+    lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(r->active || !r->serial_selected)
+        return fail(e,LIE_INVALID,"ModelOpt primary State selection needs idle serial resources");
+    swap_state(r);return LIE_OK;
 }
 lie_status lie_cuda_modelopt_resources_borrow(lie_cuda_modelopt_resources *r,
     lie_cuda_modelopt_resource_view *out,lie_cuda_modelopt_resource_ticket *ticket,
@@ -421,6 +467,11 @@ lie_status lie_cuda_modelopt_resources_close(lie_cuda_modelopt_resources **out,
         r->state_held=0;
     }
     s=lie_cuda_qwen_slots_close(&r->state,e);if(s!=LIE_OK)return s;
+    if(r->other_state_held) {
+        s=lie_cuda_qwen_slots_release(r->other_state,e);if(s!=LIE_OK)return s;
+        r->other_state_held=0;
+    }
+    s=lie_cuda_qwen_slots_close(&r->other_state,e);if(s!=LIE_OK)return s;
     for(uint32_t mode=2;mode--;) {
         if(r->buffer_held[mode]) {
             s=lie_cuda_qwen_buffers_release(r->buffers[mode],e);if(s!=LIE_OK)return s;

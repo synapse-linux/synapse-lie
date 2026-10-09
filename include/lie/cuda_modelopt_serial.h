@@ -26,13 +26,15 @@ typedef struct {
     uint32_t emitted,max_tokens,stop_eos,failed;
 } lie_cuda_modelopt_serial_state;
 /* Nonblocking TP1 autoregressive request control, independent of HTTP and
- * benchmarks. It borrows the two model-owned consumers and copies each sampled
+ * benchmarks. It borrows the dedicated serial consumers and copies each sampled
  * token before their result loans retire. Each token waits for take() before
  * the next CUDA window, so client demand drives inference work.
  * The requested reply is capped by the original capacity-depth-1 prompt
  * reserve before prefill starts. The request can override sampling before
  * prefill; a changed profile rebuilds both idle sampler owners. Prepared
  * grammar and probability controls, when supplied, share that same queue.
+ * Its first request creates an independent State while sharing the model's
+ * weights, Buffers, scratch and CUDA queue; release reselects primary State.
  * MTP and kept-prefix policies are separate layers. */
 lie_status lie_cuda_modelopt_serial_create(lie_cuda_modelopt_resources *,
     lie_cuda_modelopt_prefill *,lie_cuda_modelopt_decode *,

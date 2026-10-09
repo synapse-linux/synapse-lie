@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt independent serial State — source conversion, 2026-10-09
+
+Pinned `Engine.twin()` allocates an independent State only when the serial
+path is first requested, while keeping the original weights and decode/prompt
+Buffers shared. The C17 resource owner now reserves peak room for two States,
+creates the serial State lazily on the same CUDA queue, and selects it only
+between resource windows. The model owner gives serial requests their own
+prefill and eager decode controllers, so a direct kept point and decode graph
+remain bound to the primary State. Shared Buffers, numerical scratch and GPU
+fault collection are reused sequentially. The serial controller returns to
+the primary State after the final token is released. This preserves the
+source ownership split; CUDA execution, memory fit, State isolation and
+numerical/performance parity await the grouped qualification.
+
 ## ModelOpt warm sampling and serial twin dispatch — source conversion, 2026-10-09
 
 Pinned `decode.py::warm` calls `prefill(..., sampling=None)` even when a later

@@ -179,8 +179,7 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
         ((!!w->reply->probabilities)!=(!!w->reply->capture)) ||
         (w->reply->grammar && w->rows!=1) ||
         (w->reply->probabilities && w->rows!=1))) ||
-       *r->view.position>r->view.layout->options.capacity ||
-       w->rows>r->view.layout->options.capacity-*r->view.position)
+       !r->view.position)
         return fail(e,LIE_INVALID,"Invalid ModelOpt decode window");
     *accepted=0;
     for(uint32_t i=0;i<w->rows;++i)
@@ -190,6 +189,16 @@ lie_status lie_cuda_modelopt_decode_begin(lie_cuda_modelopt_decode *r,
         &r->resource_ticket,e);
     if(s!=LIE_OK)return s;
     r->resource_held=1;
+    /* The serial twin can replace the State while this decoder is idle.
+     * Inspect its position only after refreshing the resource loan. */
+    if(*r->view.position>r->view.layout->options.capacity ||
+       w->rows>r->view.layout->options.capacity-*r->view.position) {
+        s=lie_cuda_modelopt_resources_retire(r->resources,
+            r->resource_ticket,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->resource_held=0;
+        return fail(e,LIE_INVALID,"ModelOpt decode window exceeds active State capacity");
+    }
     r->reply=w->reply?*w->reply:(lie_cuda_modelopt_reply){0};
     memcpy(r->tokens,w->tokens,(size_t)w->rows*sizeof(*r->tokens));
     r->rows=w->rows;r->remaining=w->remaining;r->stop_eos=w->stop_eos;

@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_RESOURCES_ABI 1u
+#define LIE_CUDA_MODELOPT_RESOURCES_ABI 2u
 typedef struct lie_cuda_modelopt_resources lie_cuda_modelopt_resources;
 typedef struct {
     uint32_t abi_version,struct_bytes,depth,prefill_rows,capacity,kv_bits;
@@ -21,6 +21,7 @@ typedef struct {
     lie_cuda_qwen_buffers_layout decode,prefill;
     lie_cuda_modelopt_scratch_layout decode_scratch,prefill_scratch;
     uint32_t decode_rows,fault_capacity;
+    /* Peak includes a lazily created independent serial State. */
     uint64_t device_bytes,pinned_bytes;
 } lie_cuda_modelopt_resource_layout;
 typedef struct {
@@ -65,6 +66,13 @@ lie_status lie_cuda_modelopt_resources_plan(const lie_qwen_modelopt_text_weights
 lie_status lie_cuda_modelopt_resources_create(const lie_qwen_modelopt_text_weights *,
     const lie_cuda_modelopt_text_weights *,lie_cuda_memory *,
     const lie_cuda_modelopt_resource_options *,lie_cuda_modelopt_resources **,lie_error *);
+/* TensorFold Engine.twin: the serial request has an independent State, but
+ * shares weights, decode/prompt Buffers, scratch, fault collector and queue.
+ * The second State is allocated only on the first serial request. Selection
+ * requires no active window; callers must exclude direct consumers for the
+ * entire serial request. Both State allocations count toward the peak plan. */
+lie_status lie_cuda_modelopt_resources_select_serial(lie_cuda_modelopt_resources *,lie_error *);
+lie_status lie_cuda_modelopt_resources_select_primary(lie_cuda_modelopt_resources *,lie_error *);
 /* One active text window at a time. Retire only after all row, completion and
  * output borrowers have actually retired; the ticket alone is not a GPU
  * completion proof. The view exposes the same mutable State.cur/history that

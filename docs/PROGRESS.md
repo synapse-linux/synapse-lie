@@ -1,14 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt independent serial State — 2026-10-09
+
+The ModelOpt resource owner now reserves peak device budget for the primary
+and serial States, creates the serial State on first use, and shares weights,
+decode/prompt Buffers, scratch, fault collection and the CUDA queue. Serial
+requests own separate prefill/eager-decode controllers, preserving any direct
+kept point and direct decode graph; each completed serial request reselects
+the primary State. The decoder refreshes the active State position after its
+resource loan. Strict local C17 syntax passes. CUDA execution, isolation,
+memory fit and matched numerical/performance tests remain postponed until the
+source conversion is complete.
+
 ## ModelOpt original warm and serial twin dispatch — 2026-10-09
 
 The C17 synthetic warm now samples with the pinned Python `None` profile and
 restores the configured default afterward. ModelOpt serial requests now use
 eager decode, matching `Engine.twin().graphs=None`; direct decode may still
 use the graph owner and startup captures. Decode window ABI is 5. Strict local
-C17 syntax passes. The independent twin State and GPU numerical/performance
-qualification remain open.
+C17 syntax passes. The independent twin State is connected in the subsequent
+source block above; GPU numerical/performance qualification remains open.
 
 ## ModelOpt resumed reply controls — 2026-10-09
 

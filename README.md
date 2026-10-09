@@ -21,9 +21,10 @@ or probability capture.
 
 The startup synthetic warm follows TensorFold's zero-token prompt,
 one-token-early kept point, greedy first sample and State reset before client
-loans. Serial requests use the original twin's eager decode path; direct decode
-can still select CUDA graphs. An independent twin State remains to be wired.
-Graph capture qualification and GPU parity tests remain open.
+loans. Serial requests lazily select an independent State and use separate
+prefill/decode control with eager forward; they share weights, Buffers, scratch
+and the CUDA queue with direct decode, which can still select graphs. Graph
+capture qualification and GPU parity tests remain open.
 Decode graph capture is now connected in source by row/parity/context key,
 with eager warmup on a new key and replay on subsequent windows. Its CUDA
 build, eager/graph equality and performance remain unverified.
@@ -72,8 +73,8 @@ on the same queue. Full model startup and request integration remain open.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-serial-sampled-window-consumer--2026-10-09).
 
 
-ModelOpt serial inference now has a C17 resource owner for one original
-independent State, decode/prompt Buffers, numerical scratch and GPU fault
+ModelOpt serial inference now has a C17 resource owner for primary and lazy
+serial States, shared decode/prompt Buffers, numerical scratch and GPU fault
 collector on a shared CUDA queue. Its checked window binding feeds the
 reactive serial flow; cold-loaded weights, mapped tables and client admission
 are now joined by the model owner; client admission remains external. This is source integration,

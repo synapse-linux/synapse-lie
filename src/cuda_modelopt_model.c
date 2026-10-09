@@ -27,6 +27,8 @@ struct lie_cuda_modelopt_model {
     lie_cuda_completion_ticket init_ticket;
     lie_cuda_modelopt_decode *decode;
     lie_cuda_modelopt_prefill *prefill;
+    lie_cuda_modelopt_decode *serial_decode;
+    lie_cuda_modelopt_prefill *serial_prefill;
     lie_cuda_modelopt_serial *serial;
     lie_cuda_modelopt_model_phase phase;
     lie_cuda_modelopt_warm_phase warm_phase;
@@ -192,8 +194,16 @@ lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *r,
             r->completion,r->tables,&r->options.prefill,&r->prefill,e);
         if(s!=LIE_OK)return poison(r,s);
         r->prefill_ready=1;
-        s=lie_cuda_modelopt_serial_create(r->resources,r->prefill,
-            r->decode,&r->options.prefill.sampling,&r->serial,e);
+        lie_cuda_modelopt_decode_options eager=r->options.decode;
+        eager.disable_graphs=1;
+        s=lie_cuda_modelopt_decode_create(r->resources,r->memory,
+            r->completion,r->tables,&eager,&r->serial_decode,e);
+        if(s!=LIE_OK)return poison(r,s);
+        s=lie_cuda_modelopt_prefill_create(r->resources,r->memory,
+            r->completion,r->tables,&r->options.prefill,&r->serial_prefill,e);
+        if(s!=LIE_OK)return poison(r,s);
+        s=lie_cuda_modelopt_serial_create(r->resources,r->serial_prefill,
+            r->serial_decode,&r->options.prefill.sampling,&r->serial,e);
         if(s!=LIE_OK)return poison(r,s);
         r->serial_ready=1;r->phase=LIE_MODELOPT_MODEL_READY;
         s=lie_cuda_modelopt_model_warm_begin(r,e);
@@ -424,6 +434,8 @@ lie_status lie_cuda_modelopt_model_close(lie_cuda_modelopt_model **out,lie_error
         r->warm_phase!=LIE_MODELOPT_WARM_DONE))
         return fail(e,LIE_INVALID,"ModelOpt model retains a borrowed inference consumer");
     s=lie_cuda_modelopt_serial_close(&r->serial,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_modelopt_prefill_close(&r->serial_prefill,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_modelopt_decode_close(&r->serial_decode,e);if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_prefill_close(&r->prefill,e);if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_decode_close(&r->decode,e);if(s!=LIE_OK)return s;
     if(r->init_ticket.owner && r->completion) {

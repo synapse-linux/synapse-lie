@@ -44,8 +44,9 @@ typedef struct {
 /* C17 text-only TP1 startup owner. The client owns an independently opened
  * ModelOpt catalogue, queued CUDA memory, direct I/O queue and shared wake.
  * The owner binds each physical n-gram table, creates its deferred mapped
- * pipeline, runs the original cold weight order, and then admits serial
- * State/Buffers, prefill, decode and serial request control on that queue. Its source uses no HTTP
+ * pipeline, runs the original cold weight order, and then admits primary
+ * State/Buffers, direct prefill/decode and a lazy independent serial State
+ * with separate eager consumers on that queue. Its source uses no HTTP
  * types, Python model forward or CPU neural fallback. Original MTP/vision
  * modules, capacity selection and client policy remain separate. */
 lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *,
