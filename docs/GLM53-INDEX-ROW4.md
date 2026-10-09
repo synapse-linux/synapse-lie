@@ -67,5 +67,16 @@ comparison; a 128K-shaped component can then test the scaling hypothesis.
 The saved lossless three-arm rate plan uses older SHA-pinned binaries and is
 unaffected.
 
+The component gate is now an existing-build-tree GPU test target,
+`test_glm53_index_row4_gpu`, with 2K-boundary and 16K-shaped cases by default
+and an explicit `--128k-component` diagnostic. It uses identical F16 keys,
+F32 queries and F32 weights for both kernels, checks every live score byte,
+inactive score sentinel and allocation guard, then reports alternating-order
+five-sample HIP-event medians. It does not select experts, run a model or
+replace `synapse-lie-bench`. Local CMake configure and masked-GPU compilation
+pass; **the GPU test has not run**. The first direct build command exited 2
+because the preexisting build tree had not been regenerated to add the new
+target; configure and rebuild then exited 0. [Fixture preparation](../evidence/glm53-index-row4-component-ready-r1.json).
+
 [Local build and source receipt](../evidence/glm53-index-row4-local-r1.json),
 [coordination declaration](../config/glm53-non-use-157-halo-q2-core19-r4.json).

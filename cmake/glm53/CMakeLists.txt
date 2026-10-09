@@ -158,6 +158,12 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
     LIE_GLM53_INDEX_ROW4=$<BOOL:${LIE_GLM53_INDEX_ROW4}>
     LIE_GLM53_DECODE_INDEX_WAVE=$<BOOL:${LIE_GLM53_DECODE_INDEX_WAVE}>)
+  if(LIE_GLM53_INDEX_ROW4)
+    set_source_files_properties("${LIE_ROOT}/tests/glm53_index_row4_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
+    add_executable(test_glm53_index_row4_gpu
+      "${LIE_ROOT}/tests/glm53_index_row4_gpu.hip.cpp")
+    target_compile_definitions(test_glm53_index_row4_gpu PRIVATE LIE_GLM53_INDEX_ROW4=1)
+  endif()
   if(LIE_GLM53_INDEX_WMMA)
     set_source_files_properties("${LIE_ROOT}/tests/glm53_index_wmma_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
     add_executable(test_glm53_index_wmma_gpu

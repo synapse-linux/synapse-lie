@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM row4 direct component gate prepared — 2026-10-09 UTC
+
+The existing GLM CMake tree now builds a GPU-only direct scorer fixture for
+the default-OFF four-row candidate. It compares every score byte and guard
+on identical 2K-boundary/16K-shaped inputs, times both kernels in alternating
+order, and offers an explicit 128K-shaped component diagnostic. It is not
+original-model inference or a `synapse-lie-bench` substitute. The first
+build command exited 2 because CMake had not regenerated the new target;
+explicit configure and masked-GPU build exit 0. No GPU run or rate claim
+was made while Q2 r4 owns .157 and .155 refuses SSH.
+[Fixture source](../tests/glm53_index_row4_gpu.hip.cpp),
+[preparation evidence](../evidence/glm53-index-row4-component-ready-r1.json).
+
 ## GLM row4 versus historical index trials — 2026-10-09 UTC
 
 The new default-OFF row4 layout was compared with two retained group4

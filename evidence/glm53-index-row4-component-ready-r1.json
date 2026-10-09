@@ -1,0 +1,29 @@
+{
+  "schema": "synapse-lie.glm53-index-row4-component-ready.v1",
+  "scope": "local masked-GPU compilation of a direct same-input numerical/timing fixture",
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "17984cc4ef6c0b06176a6a29b4223720cedfd162ff38b130757f20d51253c195",
+    "tests/glm53_index_row4_gpu.hip.cpp": "303b1d3a74febe95082f0006d743444b4ac591cfc162f9630f13517d70647649"
+  },
+  "command_results": [
+    {
+      "kind": "first build of newly added target before CMake regeneration",
+      "exit_code": 2,
+      "failure": "No rule to make target test_glm53_index_row4_gpu"
+    },
+    {"kind": "CMake reconfigure with HIP gfx1151, batch prefill and row4 ON; GPU masked", "exit_code": 0},
+    {"kind": "build test_glm53_index_row4_gpu; GPU masked", "exit_code": 0}
+  ],
+  "executable": ".deps/glm53-index-row4-local-r1/test_glm53_index_row4_gpu",
+  "executable_sha256": "0a93eb91e005605b873219cd67551ebd1805e00fd70d09dafce8c5cef463401a",
+  "default_cases": [
+    {"position": 2044, "tokens": 9},
+    {"position": 14336, "tokens": 2048}
+  ],
+  "optional_diagnostic": {"flag": "--128k-component", "position": 129024, "tokens": 2048},
+  "comparisons": ["all live F32 score bytes", "inactive score sentinel", "allocation guard", "alternating-order five-sample HIP-event median"],
+  "original_weights": false,
+  "model_forward": false,
+  "gpu_run": false,
+  "performance_claim": false
+}
