@@ -46,14 +46,16 @@ or a demonstrated 1M fit. [Catalog-only inventory](../config/glm53-q8-placement-
 [memory envelope](GLM53-LONG-CONTEXT-MEMORY.md).
 
 The next admitted performance check should use the **same original Q8 bytes,
-kernel image and output oracle** with two allocation placements on a few
-actual high-cost KDA output/value and DSA output shapes: registered mapping
-versus `hipMalloc` plus one untimed copy. Rotate enough distinct weights to
+kernel image and output oracle** with two allocation placements on 28
+original tensors across KDA output/value, DSA output, shared FFN and the
+vocabulary head: registered mapping versus `hipMalloc` plus one untimed copy.
+Rotate enough distinct weights to
 avoid a cache-resident microbenchmark, retain all outliers, and record both
 kernel time and allocation/copy cost. A full-model mirror is justified only
 if that isolated result is material and measured 128K/256K headroom permits
 it; report prefill and decode separately. The exact-kernel
 [component executable and report contract](GLM53-Q8-PLACEMENT-COMPONENT.md)
+and [offline role priority join](../config/glm53-q8-placement-priority.json)
 are prepared locally, not run. This is a test hypothesis, not a
 rate claim. The saved 16K prefill trace puts dense Q8 at 7.374 of 62.902
 GPU-kernel seconds (11.7%), behind routed IQ2/Q2 (28.7%) and sparse PV

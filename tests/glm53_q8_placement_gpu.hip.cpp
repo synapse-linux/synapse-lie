@@ -41,8 +41,9 @@ struct Weight {
 };
 struct Group {
     const char *role;
-    std::array<unsigned,4> layers;
+    std::vector<unsigned> layers;
     unsigned k,m;
+    bool global=false;
 };
 static void launch(hipStream_t stream,const Weight &weight,bool copied,
     const void *packed,const int32_t *zero_id,float *output,
@@ -55,7 +56,7 @@ static void run_group(const Group &group,const lie_gguf_catalog *catalog,
     const lie_gguf_payload *payload,const unsigned char *mapped_base,
     const unsigned char *host_base,hipStream_t stream) {
     const size_t expected=(size_t)group.m*(group.k/32)*34;
-    std::array<Weight,4> weights;
+    std::vector<Weight> weights(group.layers.size());
     std::vector<float> input(group.k);
     for(size_t i=0;i<input.size();++i)
         input[i]=float(int((i*37)%997)-498)*0.001f;
@@ -77,7 +78,8 @@ static void run_group(const Group &group,const lie_gguf_catalog *catalog,
     double clone_ms=0;
     for(size_t i=0;i<weights.size();++i) {
         Weight &w=weights[i];
-        w.name="blk."+std::to_string(group.layers[i])+"."+group.role+".weight";
+        w.name=group.global?std::string(group.role)+".weight":
+            "blk."+std::to_string(group.layers[i])+"."+group.role+".weight";
         const lie_gguf_tensor *tensor=lie_gguf_tensor_find(catalog,w.name.c_str());
         require(tensor && tensor->type==8 && tensor->rank==2 &&
                 tensor->ne[0]==group.k && tensor->ne[1]==group.m &&
@@ -169,12 +171,19 @@ int main(int argc,char **argv) {
         "\"mapping_bytes\":%zu,\"registration_ms\":%.9g}\n",bytes,register_ms);
     const unsigned char *mapped_base=static_cast<const unsigned char *>(mapped);
     const unsigned char *host_base=static_cast<const unsigned char *>(host);
-    const std::array<Group,3> groups={{
+    const std::array<Group,7> groups={{
         {"kda_output",{0,1,2,4},8192,4096},
         {"kda_v",{0,1,2,4},4096,8192},
-        {"attn_output",{3,7,11,15},16384,4096}}};
-    for(const Group &group:groups)
+        {"attn_output",{3,7,11,15},16384,4096},
+        {"ffn_gate_shexp",{3,4,5,6,7},4096,2048},
+        {"ffn_up_shexp",{3,4,5,6,7},4096,2048},
+        {"ffn_down_shexp",{3,4,5,6,7},2048,4096},
+        {"output",{0},4096,154880,true}}};
+    size_t tensor_count=0;
+    for(const Group &group:groups) {
         run_group(group,catalog,payload,mapped_base,host_base,stream);
+        tensor_count+=group.layers.size();
+    }
     lie(lie_gguf_payload_check_identity(payload,&error),error,
         "verify original GGUF identity");
     hip(hipStreamDestroy(stream),"destroy Q8 stream");
@@ -182,7 +191,8 @@ int main(int argc,char **argv) {
     lie_gguf_payload_close(&payload);
     lie_gguf_catalog_close(&catalog);
     std::printf("{\"event\":\"q8_placement_complete\","
-        "\"original_weights\":true,\"tensor_count\":12,"
-        "\"exact_output_pairs\":12,\"timing_samples\":54}\n");
+        "\"original_weights\":true,\"tensor_count\":%zu,"
+        "\"exact_output_pairs\":%zu,\"timing_samples\":%zu}\n",
+        tensor_count,tensor_count,groups.size()*18);
     return 0;
 }

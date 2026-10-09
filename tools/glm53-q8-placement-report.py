@@ -11,9 +11,13 @@ import statistics
 
 
 SHAPES = {
-    'kda_output': (8192, 4096, (0, 1, 2, 4)),
-    'kda_v': (4096, 8192, (0, 1, 2, 4)),
-    'attn_output': (16384, 4096, (3, 7, 11, 15)),
+    'kda_output': (8192, 4096, (0, 1, 2, 4), False),
+    'kda_v': (4096, 8192, (0, 1, 2, 4), False),
+    'attn_output': (16384, 4096, (3, 7, 11, 15), False),
+    'ffn_gate_shexp': (4096, 2048, (3, 4, 5, 6, 7), False),
+    'ffn_up_shexp': (4096, 2048, (3, 4, 5, 6, 7), False),
+    'ffn_down_shexp': (2048, 4096, (3, 4, 5, 6, 7), False),
+    'output': (4096, 154880, (0,), True),
 }
 
 
@@ -34,12 +38,16 @@ def main():
     by_event = {}
     for row in rows:
         by_event.setdefault(row.get('event'), []).append(row)
+    expected_tensors = sum(len(layers) for _, _, layers, _ in SHAPES.values())
+    expected_timings = len(SHAPES) * 18
+    expected_warmups = len(SHAPES) * 4
     require(set(by_event) == {'q8_placement_registration', 'q8_placement_setup',
                             'q8_placement_exact', 'q8_placement_timing',
                             'q8_placement_complete'}, 'Incomplete placement event set')
     require([len(by_event[k]) for k in ('q8_placement_registration',
         'q8_placement_setup', 'q8_placement_exact', 'q8_placement_timing',
-        'q8_placement_complete')] == [1, 3, 12, 54, 1],
+        'q8_placement_complete')] == [1, len(SHAPES), expected_tensors,
+                                      expected_timings, 1],
         'Incomplete placement event counts')
     registration = by_event['q8_placement_registration'][0]
     require(registration['mapping_bytes'] > 90_000_000_000 and
@@ -48,25 +56,27 @@ def main():
             'Invalid original GGUF registration record')
     complete = by_event['q8_placement_complete'][0]
     require(complete == {'event': 'q8_placement_complete',
-                        'original_weights': True, 'tensor_count': 12,
-                        'exact_output_pairs': 12, 'timing_samples': 54},
+                        'original_weights': True, 'tensor_count': expected_tensors,
+                        'exact_output_pairs': expected_tensors,
+                        'timing_samples': expected_timings},
             'Invalid placement completion record')
     setups = {r['role']: r for r in by_event['q8_placement_setup']}
     require(set(setups) == set(SHAPES), 'Missing or repeated placement setup')
     exact = {r['tensor']: r for r in by_event['q8_placement_exact']}
-    require(len(exact) == 12, 'Missing or repeated exact output comparison')
+    require(len(exact) == expected_tensors,
+            'Missing or repeated exact output comparison')
     summaries = {}
-    for role, (k, m, layers) in SHAPES.items():
+    for role, (k, m, layers, global_weight) in SHAPES.items():
         expected = m * (k // 32) * 34
         setup = setups[role]
-        require(setup['tensors'] == 4 and
+        require(setup['tensors'] == len(layers) and
                 setup['bytes_per_tensor'] == expected and
-                setup['copied_bytes'] == 4 * expected and
+                setup['copied_bytes'] == len(layers) * expected and
                 math.isfinite(setup['allocation_and_copy_ms']) and
                 setup['allocation_and_copy_ms'] >= 0,
                 'Invalid original Q8 setup: ' + role)
         for layer in layers:
-            name = f'blk.{layer}.{role}.weight'
+            name = f'{role}.weight' if global_weight else f'blk.{layer}.{role}.weight'
             require(name in exact and exact[name]['output_values'] == m and
                     exact[name]['changed_values'] == 0,
                     'Nonidentical or absent Q8 output: ' + name)
@@ -82,8 +92,8 @@ def main():
                 arm = 'copied' if (round_ + order) & 1 else 'mapped'
                 elapsed = row['elapsed_ms']
                 require(row['arm'] == arm and row['warmup'] == (round_ < 2)
-                        and row['kernels'] == 4 and
-                        row['weight_bytes'] == 4 * expected and
+                        and row['kernels'] == len(layers) and
+                        row['weight_bytes'] == len(layers) * expected and
                         isinstance(elapsed, (float, int)) and
                         math.isfinite(elapsed) and elapsed > 0,
                         'Invalid paired placement timing: ' + role)
@@ -96,7 +106,7 @@ def main():
             'mapped_median_ms': mapped, 'copied_median_ms': copied,
             'copied_over_mapped_ratio': copied / mapped,
             'allocation_and_copy_ms': setup['allocation_and_copy_ms'],
-            'weight_bytes_per_arm': 4 * expected,
+            'weight_bytes_per_arm': len(layers) * expected,
         }
     binary_hash = hashlib.sha256(args.binary.read_bytes()).hexdigest()
     report = {
@@ -106,9 +116,9 @@ def main():
         'binary_sha256': binary_hash,
         'registration': registration,
         'exact_output_pairs': len(exact),
-        'raw_timing_samples': 54,
-        'warmup_samples': 12,
-        'kept_samples': 42,
+        'raw_timing_samples': expected_timings,
+        'warmup_samples': expected_warmups,
+        'kept_samples': expected_timings - expected_warmups,
         'summaries': summaries,
         'limitations': [
             'HIP event time excludes activation packing, registration, allocation and weight copy.',
@@ -118,7 +128,8 @@ def main():
     }
     args.output.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({'output': str(args.output), 'exact_output_pairs': len(exact),
-                      'kept_samples': 42, 'summaries': summaries}))
+                      'kept_samples': expected_timings - expected_warmups,
+                      'summaries': summaries}))
 
 
 if __name__ == '__main__':

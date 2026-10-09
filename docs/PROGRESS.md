@@ -1,17 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## GLM original-Q8 placement component prepared offline — 2026-10-09 UTC
+## GLM original-Q8 placement component expanded offline — 2026-10-09 UTC
 
-A new standalone fixture uses the retained Qwen Q8 decode kernel with 12
-original GGUF tensor views and byte-exact HIP copies across KDA output,
-KDA value and DSA output shapes. It checks bitwise F32 output parity before
-emitting balanced mapped/copied HIP timings and separate registration/copy
-costs. Its Q8 vector function bytes match the plan-verified saved `.157`
-control. The masked gfx1151 build and catalog-only shape audit pass; a strict
-offline report reader is prepared. No `.157` GPU run, model payload read,
-numerical result or speedup is claimed. This resolves the next experiment
-needed to distinguish Q8 arithmetic from weight placement.
-[Scope and gate](GLM53-Q8-PLACEMENT-COMPONENT.md).
+The standalone fixture now samples 28 original GGUF tensors across seven
+decode roles: KDA output/value, DSA output, shared FFN gate/up/down and the
+vocabulary head. It retains the Qwen ROCm Q8 decode kernel and compares
+registered views with byte-exact HIP copies. A strict report reader requires
+all output comparisons and 126 balanced timing samples. The kernel function
+bytes match the plan-verified saved `.157` control. Masked gfx1151 build,
+catalog-only shape audit and report-schema checks pass. An offline join of
+the saved `.155` trace and catalog puts those roles at 3.229/4.252 s of Q8
+kernel time after excluding one DSA outlier for diagnosis; all original PP/TG
+results retain that outlier. Copying all selected weights would cost 4.662
+GiB, and the fixture copies at most 0.628 GiB at once. No `.157` GPU run,
+model payload read, numerical result or speedup is claimed.
+[Scope, priority and gate](GLM53-Q8-PLACEMENT-COMPONENT.md).
 
 ## GLM parallel key-maximum candidate staged offline — 2026-10-09 UTC
 

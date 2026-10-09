@@ -88,6 +88,12 @@ unchanged. A [Q8 packed-traffic and uniform-loop codegen audit](docs/GLM53-Q8-DE
 maps the decode roles to original weights. These reviews ran no GPU job or
 promoted option.
 
+The [original-Q8 placement component](docs/GLM53-Q8-PLACEMENT-COMPONENT.md)
+now covers 28 tensors in seven leading decode roles with the same native
+ROCm Q8 vector function as the saved control. Its masked build and strict
+report-schema checks pass; mapped-versus-copied speed and 1M fit remain
+unmeasured.
+
 The [Kyojin-style GLM matrix index scorer](docs/GLM53-INDEX-WMMA-BOUND.md#original-weight-full-logit-and-matched-157-result)
 was tested on the original antirez GLM Q2 model with the same 16K physical
 IDs in both binaries. All 129 full-F32 logit frontiers are byte-identical;

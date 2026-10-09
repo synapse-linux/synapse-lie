@@ -1,0 +1,237 @@
+{
+  "schema": "synapse-lie.glm53-q8-placement-priority.v1",
+  "scope": "Saved .155 16K/TG128 original-model trace and catalog-only bytes; no new GPU run",
+  "inputs_sha256": {
+    "config/glm53-q8-placement-audit.json": "2133ce5ee160de214b7276139d9c51f842953ee3d780a28da200fec841b82cc2",
+    "config/glm53-decode-q8-role-attribution.json": "a08014ef234c565ba7bc9ebdd13e04eab551e513aed410cf9447d52c91fa3dd1",
+    "config/glm53-long-context-memory-budget-audit.json": "22e9d403b6aef02b782b8f0b24368cf421111ea97b29d52ede89039ff9d046d8",
+    "tests/data/glm53-tensors.json": "7d709c1e91f4459b6e1cf6cf1bb0d785bfe2def245fa22bf328cb3414b57f057",
+    "tests/glm53_q8_placement_gpu.hip.cpp": "720ceb7d024fc44816e1af2721097d71ad2259388d8ea5bc6f90a323c00a8d1b",
+    "tools/glm53-q8-placement-report.py": "b936e3cc0945f993fb7a08dde87d2bd307fdda7824cbef74f3d905d4b26c95eb"
+  },
+  "identity": {
+    "nonembedding_ar_q8_unique_bytes": 6198362112,
+    "logical_q8_bytes_addressed_per_decode_token": 6198362112,
+    "q8_trace_gpu_ns_including_outlier": 5654797262,
+    "one_dsa_output_outlier_ns": 1402567411,
+    "q8_trace_gpu_ns_without_that_one_call_diagnostic_only": 4252229851,
+    "executor_decode_ns_unchanged": 17684514647
+  },
+  "roles": {
+    "DSA_output": {
+      "catalog_roles": [
+        "attn_output"
+      ],
+      "ar_unique_encoded_bytes": 784334848,
+      "trace_calls": 1408,
+      "trace_gpu_ns_including_all_calls": 1913596865,
+      "diagnostic_ns_excluding_one_dsa_outlier": 511029454,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 2.889700193647616
+    },
+    "KDA_output": {
+      "catalog_roles": [
+        "kda_output"
+      ],
+      "ar_unique_encoded_bytes": 1212153856,
+      "trace_calls": 4352,
+      "trace_gpu_ns_including_all_calls": 812182211,
+      "diagnostic_ns_excluding_one_dsa_outlier": 812182211,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 4.592618045855041
+    },
+    "KDA_V": {
+      "catalog_roles": [
+        "kda_v"
+      ],
+      "ar_unique_encoded_bytes": 1212153856,
+      "trace_calls": 4352,
+      "trace_gpu_ns_including_all_calls": 720654743,
+      "diagnostic_ns_excluding_one_dsa_outlier": 720654743,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 4.075060907155017
+    },
+    "vocabulary_head": {
+      "catalog_roles": [
+        "output"
+      ],
+      "ar_unique_encoded_bytes": 674037760,
+      "trace_calls": 128,
+      "trace_gpu_ns_including_all_calls": 379309230,
+      "diagnostic_ns_excluding_one_dsa_outlier": 379309230,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 2.1448664980146686
+    },
+    "shared_FFN_gate": {
+      "catalog_roles": [
+        "ffn_gate_shexp"
+      ],
+      "ar_unique_encoded_bytes": 374341632,
+      "trace_calls": 5376,
+      "trace_gpu_ns_including_all_calls": 274569800,
+      "diagnostic_ns_excluding_one_dsa_outlier": 274569800,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 1.5526001447067026
+    },
+    "shared_FFN_up": {
+      "catalog_roles": [
+        "ffn_up_shexp"
+      ],
+      "ar_unique_encoded_bytes": 374341632,
+      "trace_calls": 5376,
+      "trace_gpu_ns_including_all_calls": 260853211,
+      "diagnostic_ns_excluding_one_dsa_outlier": 260853211,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 1.4750374336354837
+    },
+    "shared_FFN_down": {
+      "catalog_roles": [
+        "ffn_down_shexp"
+      ],
+      "ar_unique_encoded_bytes": 374341632,
+      "trace_calls": 5376,
+      "trace_gpu_ns_including_all_calls": 270403486,
+      "diagnostic_ns_excluding_one_dsa_outlier": 270403486,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 1.5290410361692977
+    },
+    "DSA_Q_B": {
+      "catalog_roles": [
+        "attn_q_b"
+      ],
+      "ar_unique_encoded_bytes": 294125568,
+      "trace_calls": 1408,
+      "trace_gpu_ns_including_all_calls": 184136144,
+      "diagnostic_ns_excluding_one_dsa_outlier": 184136144,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 1.0412281460675363
+    },
+    "dense_FFN_gate": {
+      "catalog_roles": [
+        "ffn_gate"
+      ],
+      "ar_unique_encoded_bytes": 160432128,
+      "trace_calls": 384,
+      "trace_gpu_ns_including_all_calls": 100729662,
+      "diagnostic_ns_excluding_one_dsa_outlier": 100729662,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 0.5695924599043931
+    },
+    "dense_FFN_up": {
+      "catalog_roles": [
+        "ffn_up"
+      ],
+      "ar_unique_encoded_bytes": 160432128,
+      "trace_calls": 384,
+      "trace_gpu_ns_including_all_calls": 93303593,
+      "diagnostic_ns_excluding_one_dsa_outlier": 93303593,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 0.5276005299689014
+    },
+    "dense_FFN_down": {
+      "catalog_roles": [
+        "ffn_down"
+      ],
+      "ar_unique_encoded_bytes": 160432128,
+      "trace_calls": 384,
+      "trace_gpu_ns_including_all_calls": 96177820,
+      "diagnostic_ns_excluding_one_dsa_outlier": 96177820,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 0.5438533198100272
+    },
+    "DSA_K_B_heads": {
+      "catalog_roles": [
+        "attn_k_b"
+      ],
+      "ar_unique_encoded_bytes": 98041856,
+      "trace_calls": 1408,
+      "trace_gpu_ns_including_all_calls": 91928194,
+      "diagnostic_ns_excluding_one_dsa_outlier": 91928194,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 0.5198231098504854
+    },
+    "KDA_F_A_G_A": {
+      "catalog_roles": [
+        "kda_f_a",
+        "kda_g_a"
+      ],
+      "ar_unique_encoded_bytes": 37879808,
+      "trace_calls": 8704,
+      "trace_gpu_ns_including_all_calls": 91546236,
+      "diagnostic_ns_excluding_one_dsa_outlier": 91546236,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 0.5176632654463599
+    },
+    "KDA_F_B": {
+      "catalog_roles": [
+        "kda_f_b"
+      ],
+      "ar_unique_encoded_bytes": 37879808,
+      "trace_calls": 4352,
+      "trace_gpu_ns_including_all_calls": 84819564,
+      "diagnostic_ns_excluding_one_dsa_outlier": 84819564,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 0.47962619100993414
+    },
+    "KDA_G_B": {
+      "catalog_roles": [
+        "kda_g_b"
+      ],
+      "ar_unique_encoded_bytes": 37879808,
+      "trace_calls": 4352,
+      "trace_gpu_ns_including_all_calls": 84802868,
+      "diagnostic_ns_excluding_one_dsa_outlier": 84802868,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 0.4795317807287742
+    },
+    "DSA_V_B_heads": {
+      "catalog_roles": [
+        "attn_v_b"
+      ],
+      "ar_unique_encoded_bytes": 98041856,
+      "trace_calls": 1408,
+      "trace_gpu_ns_including_all_calls": 75412048,
+      "diagnostic_ns_excluding_one_dsa_outlier": 75412048,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 0.42642984274828766
+    },
+    "DSA_Q_A": {
+      "catalog_roles": [
+        "attn_q_a"
+      ],
+      "ar_unique_encoded_bytes": 73531392,
+      "trace_calls": 1408,
+      "trace_gpu_ns_including_all_calls": 53263566,
+      "diagnostic_ns_excluding_one_dsa_outlier": 53263566,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 0.30118760431480446
+    },
+    "KDA_beta": {
+      "catalog_roles": [
+        "kda_beta"
+      ],
+      "ar_unique_encoded_bytes": 9469952,
+      "trace_calls": 4352,
+      "trace_gpu_ns_including_all_calls": 45595501,
+      "diagnostic_ns_excluding_one_dsa_outlier": 45595501,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 0.2578272681503013
+    },
+    "DSA_KV_A_MQA": {
+      "catalog_roles": [
+        "attn_kv_a_mqa"
+      ],
+      "ar_unique_encoded_bytes": 24510464,
+      "trace_calls": 1408,
+      "trace_gpu_ns_including_all_calls": 21512520,
+      "diagnostic_ns_excluding_one_dsa_outlier": 21512520,
+      "zero_cost_diagnostic_limit_percent_of_executor_decode": 0.1216460865871113
+    }
+  },
+  "prepared_component": {
+    "trace_roles": [
+      "DSA_output",
+      "KDA_V",
+      "KDA_output",
+      "shared_FFN_down",
+      "shared_FFN_gate",
+      "shared_FFN_up",
+      "vocabulary_head"
+    ],
+    "unique_encoded_bytes_if_all_selected_roles_copied": 5005705216,
+    "unique_encoded_gib": 4.66192626953125,
+    "diagnostic_gpu_ns_excluding_one_dsa_outlier": 3229002135,
+    "diagnostic_fraction_of_q8_nonoutlier_percent": 75.93667906358903,
+    "zero_cost_diagnostic_limit_percent_of_executor_decode": 18.258924259183825,
+    "one_million_nominal_unproven_headroom_bytes_before_copies": 20035195836,
+    "nominal_arithmetic_after_selected_copies_bytes": 15029490620
+  },
+  "limits": [
+    "The one DSA-output outlier remains in all original PP/TG results; subtraction is diagnostic only.",
+    "A role GPU time is not recoverable merely by moving its weight bytes.",
+    "The component samples selected tensors; copying every tensor in those roles would cost the full unique-byte total.",
+    "Nominal 1M memory arithmetic is not a fit test or available HIP allocation budget."
+  ]
+}
