@@ -95,7 +95,9 @@ lie_status lie_cuda_modelopt_resources_plan(const lie_qwen_modelopt_text_weights
             .max_ends=mode?o->max_ends:(o->max_ends<rows?o->max_ends:rows),
             .prefill=mode,.moe_prefill=mode?2:1,
             .compute_major=o->compute_major,
-            .prefill_fp8=mode?o->prefill_fp8:0,
+            /* Decode still runs shared MoE faces with moe_prefill=1. The
+             * original process-wide prompt precision applies there too. */
+            .prefill_fp8=o->prefill_fp8,
             .device_budget_bytes=UINT64_MAX};
         s=lie_cuda_modelopt_scratch_plan(host,weights,&work,
             mode?&l.prefill_scratch:&l.decode_scratch,e);

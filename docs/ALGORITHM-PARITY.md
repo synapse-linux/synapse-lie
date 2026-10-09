@@ -3,6 +3,15 @@
 
 ## ModelOpt optional FP8 prompt numerical path — source conversion, 2026-10-09
 
+The precision selection also reaches shared MoE faces in decode windows.
+Pinned `Buffers(prefill=False, moe_prefill=True)` still calls their prompt
+arithmetic, and `Fp8BlockLinear.prefill`/`Mx8Linear.prefill` consult the same
+process-wide FP8 choice. Decode scratch therefore reserves FP8 row buffers for
+those faces while ordinary decode projections remain on their lane path. The
+earlier resource selection incorrectly disabled FP8 for every decode window;
+this source correction removes that algorithmic branch mismatch. CUDA output
+equality for this branch remains unverified.
+
 The pinned `qmm_prefill8w` CUDA device body is retained without numerical
 edits behind a checked C17 ABI. A CUDA translation of `qmm.py::_quantize_rows`
 produces its E4M3 fragment-ordered activations and F32 row scale; unused group

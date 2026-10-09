@@ -94,7 +94,6 @@ lie_status lie_cuda_modelopt_scratch_plan(const lie_qwen_modelopt_text_weights *
        o->abi_version!=LIE_CUDA_MODELOPT_SCRATCH_ABI || o->struct_bytes!=sizeof(*o) ||
        !o->rows || o->rows>65535 || !o->max_ends || o->max_ends>o->rows ||
        o->prefill>1 || o->moe_prefill>2 || o->prefill_fp8>1 ||
-       (o->prefill_fp8 && !o->prefill) ||
        o->compute_major<8 || !o->device_budget_bytes ||
        cfg->moe_width>UINT32_MAX/2 ||
        ((uint64_t)cfg->top_k+1)*cfg->moe_width>UINT32_MAX ||
@@ -110,9 +109,11 @@ lie_status lie_cuda_modelopt_scratch_plan(const lie_qwen_modelopt_text_weights *
         for(uint32_t j=0;j<2;++j) {
             s=hc(cfg,o->rows,layer->hc[j].has_inject,&l,e);if(s!=LIE_OK)return s;
         }
-        s=face(&layer->branch.input,o->rows,o->prefill,o->prefill_fp8,o->compute_major,0,&l,e);
+        s=face(&layer->branch.input,o->rows,o->prefill,
+            o->prefill_fp8 && o->prefill,o->compute_major,0,&l,e);
         if(s!=LIE_OK)return s;
-        s=face(&layer->branch.output,o->rows,o->prefill,o->prefill_fp8,o->compute_major,0,&l,e);
+        s=face(&layer->branch.output,o->rows,o->prefill,
+            o->prefill_fp8 && o->prefill,o->compute_major,0,&l,e);
         if(s!=LIE_OK)return s;
         if(layer->shared_face) {
             s=face(&layer->moe.face.shared.gate_up,o->rows,l.options.moe_prefill,
@@ -133,7 +134,8 @@ lie_status lie_cuda_modelopt_scratch_plan(const lie_qwen_modelopt_text_weights *
         (uint64_t)o->rows*cfg->moe_width*2;
     uint32_t head_rows=o->prefill?o->max_ends:o->rows;
     s=hc(cfg,head_rows,w->tail.mixer.has_inject,&l,e);if(s!=LIE_OK)return s;
-    s=face(&w->tail.head,head_rows,o->prefill,o->prefill_fp8,o->compute_major,0,&l,e);if(s!=LIE_OK)return s;
+    s=face(&w->tail.head,head_rows,o->prefill,
+        o->prefill_fp8 && o->prefill,o->compute_major,0,&l,e);if(s!=LIE_OK)return s;
     for(uint32_t i=0;i<cfg->ple_count;++i) {
         s=ple(w->ple+i,o->rows,&l,e);if(s!=LIE_OK)return s;
     }

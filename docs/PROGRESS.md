@@ -3,6 +3,13 @@
 
 ## ModelOpt optional FP8 prompt primitive — 2026-10-09
 
+The FP8 precision choice now also applies to shared MoE faces during decode,
+matching pinned `Buffers(prefill=False, moe_prefill=True)`. Decode scratch
+reserves its row quantization buffers for those faces; ordinary decode faces
+still use the lane path. This closes a source dispatch mismatch discovered
+after the first FP8 integration checkpoint. CUDA numerical qualification is
+still pending.
+
 The original `qmm_prefill8w` device body is available behind a C17 GPU-loan
 contract, with CUDA source for E4M3 row quantization and MXFP8/block-FP8 BF16
 group-scale materialization. The face dispatcher, cold resident-weight loader,
