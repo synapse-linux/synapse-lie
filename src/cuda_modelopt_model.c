@@ -1,0 +1,248 @@
+/* SPDX-License-Identifier: MIT AND Apache-2.0 */
+/* TensorFold qwen4_exp/cuda/engine.py and weights.py startup order at
+ * 17c73e189f5e6a5304cda7ea37f086f9c49b4788; LICENSE/NOTICE retained.
+ * The shared memory, I/O and reactive ownership contracts are LIE C17. */
+#include "lie/cuda_modelopt_model.h"
+#include <cuda_runtime_api.h>
+#include <pthread.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+struct lie_cuda_modelopt_model {
+    pthread_t owner;
+    int device;
+    const lie_qwen_modelopt_text_weights *catalogue;
+    lie_cuda_memory *memory;
+    lie_io *direct;
+    lie_wake *wake;
+    lie_cuda_modelopt_model_options options;
+    lie_qwen_ple_weights **bindings;
+    lie_qwen_ple_pipeline *tables;
+    lie_cuda_modelopt_cold *cold;
+    lie_cuda_modelopt_resources *resources;
+    lie_cuda_modelopt_resource_ticket resource_setup_ticket;
+    lie_cuda_completion *completion;
+    lie_cuda_completion_ticket init_ticket;
+    lie_cuda_modelopt_decode *decode;
+    lie_cuda_modelopt_model_phase phase;
+    uint32_t binding_count,tables_pinned,resource_setup_held;
+    uint32_t table_reads_ready,resources_ready,decode_ready,decode_borrowed,failed;
+};
+static lie_status fail(lie_error *e,lie_status status,const char *message) {
+    if(e)snprintf(e->message,sizeof(e->message),"%s",message);
+    return status;
+}
+static lie_status check(lie_cuda_modelopt_model *r,uint32_t allow_failed,lie_error *e) {
+    if(!r)return fail(e,LIE_INVALID,"Missing ModelOpt model owner");
+    if(!pthread_equal(r->owner,pthread_self()))
+        return fail(e,LIE_WRONG_OWNER,"ModelOpt model belongs to another thread");
+    int device;
+    cudaError_t code=cudaGetDevice(&device);
+    if(code!=cudaSuccess) {
+        r->failed=1;r->phase=LIE_MODELOPT_MODEL_FAILED;
+        return fail(e,LIE_BACKEND_FAILED,"Cannot inspect ModelOpt model CUDA device");
+    }
+    if(device!=r->device)
+        return fail(e,LIE_WRONG_OWNER,"ModelOpt model belongs to another CUDA device");
+    if(!allow_failed && r->failed)
+        return fail(e,LIE_BACKEND_FAILED,"ModelOpt model is poisoned");
+    return LIE_OK;
+}
+static lie_status poison(lie_cuda_modelopt_model *r,lie_status status) {
+    r->failed=1;r->phase=LIE_MODELOPT_MODEL_FAILED;return status;
+}
+lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *catalogue,
+    lie_cuda_memory *memory,lie_io *direct,lie_wake *wake,
+    const lie_cuda_modelopt_model_options *o,lie_cuda_modelopt_model **out,
+    lie_error *e) {
+    const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(catalogue);
+    uint32_t decode_rows=o && o->resources.depth<=15?
+        (o->resources.depth+1<8?8:o->resources.depth+1):0;
+    uint32_t max_rows=o && o->resources.prefill_rows>decode_rows?
+        o->resources.prefill_rows:decode_rows;
+    if(!cfg || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT ||
+       !memory || !wake || !o || !out || *out ||
+       o->abi_version!=LIE_CUDA_MODELOPT_MODEL_ABI || o->struct_bytes!=sizeof(*o) ||
+       !o->metadata_budget_bytes || o->resources.depth>15 ||
+       o->lock_tables>1 ||
+       (cfg->ple_count && (!direct || !o->table_startup_budget_bytes ||
+           o->tables.max_rows<max_rows || !o->tables.slots)) ||
+       (o->lock_tables && (!cfg->ple_count ||
+           o->lock_budget_bytes<o->total_estimate_bytes)))
+        return fail(e,LIE_INVALID,"Invalid ModelOpt model startup envelope");
+    uint64_t metadata=sizeof(lie_cuda_modelopt_model)+
+        (uint64_t)cfg->ple_count*sizeof(lie_qwen_ple_weights *);
+    if(metadata>o->metadata_budget_bytes || metadata>SIZE_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt model metadata exceeds budget");
+    int device;
+    if(cudaGetDevice(&device)!=cudaSuccess)
+        return fail(e,LIE_BACKEND_FAILED,"Cannot inspect ModelOpt model CUDA device");
+    lie_cuda_modelopt_model *r=calloc(1,sizeof(*r));
+    if(!r)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt model owner");
+    *out=r;r->owner=pthread_self();r->device=device;
+    r->catalogue=catalogue;r->memory=memory;r->direct=direct;r->wake=wake;
+    r->options=*o;r->failed=1;r->phase=LIE_MODELOPT_MODEL_FAILED;
+    lie_status s=LIE_OK;
+    if(cfg->ple_count) {
+        r->bindings=calloc(cfg->ple_count,sizeof(*r->bindings));
+        if(!r->bindings)
+            return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt table bindings");
+        const lie_weight_index *index=lie_qwen_modelopt_text_weights_index(catalogue);
+        for(uint32_t i=0;i<cfg->ple_count;++i) {
+            const lie_qwen_modelopt_ple_view *view=lie_qwen_modelopt_text_weights_ple(catalogue,i);
+            s=lie_qwen_ple_weights_open_modelopt(index,view,&r->bindings[i],e);
+            if(s!=LIE_OK)return s;
+            ++r->binding_count;
+        }
+        s=lie_qwen_ple_pipeline_create_modelopt_deferred(catalogue,
+            (const lie_qwen_ple_weights *const *)r->bindings,direct,wake,
+            &o->tables,&r->tables,e);
+        if(s!=LIE_OK)return s;
+        s=lie_qwen_ple_pipeline_startup_enable(r->tables,
+            o->table_startup_budget_bytes,e);
+        if(s!=LIE_OK)return s;
+    }
+    s=lie_cuda_modelopt_cold_create(catalogue,memory,wake,&o->cold,NULL,
+        &r->cold,e);if(s!=LIE_OK)return s;
+    if(r->tables) {
+        s=lie_cuda_modelopt_cold_attach_tables(r->cold,r->tables,
+            r->bindings,e);if(s!=LIE_OK)return s;
+    }
+    s=lie_cuda_modelopt_cold_load(r->cold,e);if(s!=LIE_OK)return s;
+    r->failed=0;r->phase=LIE_MODELOPT_MODEL_TABLES;return LIE_OK;
+}
+static lie_status resources_start(lie_cuda_modelopt_model *r,lie_error *e) {
+    const lie_cuda_modelopt_text_weights *weights=lie_cuda_modelopt_cold_weights(r->cold);
+    if(!weights)
+        return fail(e,LIE_BACKEND_FAILED,"ModelOpt cold weights are not ready");
+    lie_status s=lie_cuda_modelopt_resources_create(r->catalogue,weights,
+        r->memory,&r->options.resources,&r->resources,e);
+    if(s!=LIE_OK)return s;
+    r->resources_ready=1;
+    if(r->tables) {
+        if(r->options.lock_tables) {
+            s=lie_qwen_ple_pipeline_startup_lock(r->tables,
+                r->options.lock_budget_bytes,r->options.total_estimate_bytes,e);
+            if(s!=LIE_OK)return s;
+        }
+        uint32_t rows=r->options.resources.prefill_rows;
+        uint32_t decode=r->options.resources.depth+1<8?8:r->options.resources.depth+1;
+        if(decode>rows)rows=decode;
+        s=lie_qwen_ple_pipeline_pin_modelopt(r->tables,r->catalogue,
+            r->direct,rows,e);
+        if(s!=LIE_OK)return s;
+        r->tables_pinned=1;
+    }
+    lie_cuda_modelopt_resource_view view;
+    s=lie_cuda_modelopt_resources_borrow(r->resources,&view,
+        &r->resource_setup_ticket,e);
+    if(s!=LIE_OK)return s;
+    r->resource_setup_held=1;
+    s=lie_cuda_completion_create(view.stream,&r->options.completion_wake,
+        &r->completion,e);
+    lie_status release=lie_cuda_modelopt_resources_retire(r->resources,
+        r->resource_setup_ticket,e);
+    if(release==LIE_OK)r->resource_setup_held=0;
+    if(s!=LIE_OK)return s;
+    if(release!=LIE_OK)return release;
+    s=lie_cuda_completion_arm(r->completion,&r->init_ticket,e);
+    if(s!=LIE_OK)return s;
+    r->phase=LIE_MODELOPT_MODEL_INIT_GPU;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *r,
+    uint32_t *ready,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(!ready)return fail(e,LIE_INVALID,"Missing ModelOpt model readiness output");
+    *ready=0;
+    if(r->phase==LIE_MODELOPT_MODEL_TABLES) {
+        if(r->tables) {
+            uint32_t done=0;
+            s=lie_qwen_ple_pipeline_startup_poll(r->tables,&done,e);
+            if(s!=LIE_OK)return poison(r,s);
+            if(!done)return LIE_OK;
+            s=lie_qwen_ple_pipeline_startup_ready(r->tables,e);
+            if(s!=LIE_OK)return poison(r,s);
+        }
+        r->table_reads_ready=1;
+        s=resources_start(r,e);return s==LIE_OK?s:poison(r,s);
+    }
+    if(r->phase==LIE_MODELOPT_MODEL_INIT_GPU) {
+        uint32_t done=0;
+        s=lie_cuda_completion_observe(r->completion,r->init_ticket,&done,e);
+        if(s!=LIE_OK)return poison(r,s);
+        if(!done)return LIE_OK;
+        s=lie_cuda_completion_retire(r->completion,r->init_ticket,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->init_ticket=(lie_cuda_completion_ticket){0};
+        s=lie_cuda_modelopt_decode_create(r->resources,r->memory,
+            r->completion,r->tables,&r->options.decode,&r->decode,e);
+        if(s!=LIE_OK)return poison(r,s);
+        r->decode_ready=1;r->phase=LIE_MODELOPT_MODEL_READY;
+        *ready=1;return LIE_OK;
+    }
+    if(r->phase==LIE_MODELOPT_MODEL_READY) {*ready=1;return LIE_OK;}
+    return fail(e,LIE_INVALID,"ModelOpt model has an invalid phase");
+}
+lie_status lie_cuda_modelopt_model_decode(lie_cuda_modelopt_model *r,
+    lie_cuda_modelopt_decode **out,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(!out || *out || r->decode_borrowed ||
+       r->phase!=LIE_MODELOPT_MODEL_READY || !r->decode)
+        return fail(e,LIE_INVALID,"ModelOpt model decode is not ready");
+    *out=r->decode;r->decode_borrowed=1;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_model_decode_release(lie_cuda_modelopt_model *r,
+    lie_error *e) {
+    lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
+    if(!r->decode_borrowed)
+        return fail(e,LIE_INVALID,"ModelOpt model has no borrowed decoder");
+    r->decode_borrowed=0;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_model_snapshot(lie_cuda_modelopt_model *r,
+    lie_cuda_modelopt_model_state *out,lie_error *e) {
+    lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
+    if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt model snapshot destination");
+    const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->catalogue);
+    *out=(lie_cuda_modelopt_model_state){r->phase,cfg?cfg->ple_count:0,
+        r->table_reads_ready,r->resources_ready,r->decode_ready,
+        r->decode_borrowed,r->failed};
+    return LIE_OK;
+}
+lie_status lie_cuda_modelopt_model_close(lie_cuda_modelopt_model **out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt model close destination");
+    lie_cuda_modelopt_model *r=*out;if(!r)return LIE_OK;
+    lie_status s=check(r,1,e);if(s!=LIE_OK)return s;
+    if(r->decode_borrowed)
+        return fail(e,LIE_INVALID,"ModelOpt model retains a borrowed decoder");
+    s=lie_cuda_modelopt_decode_close(&r->decode,e);if(s!=LIE_OK)return s;
+    if(r->init_ticket.owner && r->completion) {
+        lie_cuda_completion_state state;
+        s=lie_cuda_completion_snapshot(r->completion,&state,e);if(s!=LIE_OK)return s;
+        if(state.phase!=LIE_CUDA_COMPLETION_FAILED) {
+            uint32_t done=0;
+            s=lie_cuda_completion_observe(r->completion,r->init_ticket,&done,e);
+            if(s!=LIE_OK)return s;
+            if(!done)return fail(e,LIE_INVALID,"ModelOpt startup CUDA work is still live");
+            s=lie_cuda_completion_retire(r->completion,r->init_ticket,e);
+            if(s!=LIE_OK)return s;
+        }
+        r->init_ticket=(lie_cuda_completion_ticket){0};
+    }
+    s=lie_cuda_completion_close(&r->completion,e);if(s!=LIE_OK)return s;
+    if(r->resource_setup_held) {
+        s=lie_cuda_modelopt_resources_retire(r->resources,
+            r->resource_setup_ticket,e);
+        if(s!=LIE_OK)return s;
+        r->resource_setup_held=0;
+    }
+    s=lie_cuda_modelopt_resources_close(&r->resources,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_modelopt_cold_close(&r->cold,e);if(s!=LIE_OK)return s;
+    if(r->tables_pinned) {
+        s=lie_qwen_ple_pipeline_unpin(r->tables,e);if(s!=LIE_OK)return s;
+        r->tables_pinned=0;
+    }
+    s=lie_qwen_ple_pipeline_close(&r->tables,e);if(s!=LIE_OK)return s;
+    for(uint32_t i=r->binding_count;i--;)lie_qwen_ple_weights_close(&r->bindings[i]);
+    free(r->bindings);free(r);*out=NULL;return LIE_OK;
+}

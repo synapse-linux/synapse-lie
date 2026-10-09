@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+ModelOpt model ABI 1 borrows an independently opened text catalogue, queued
+CUDA memory, direct I/O queue and shared wake. It owns each mapped table
+binding, deferred table pipeline, cold resident weights, serial resources,
+completion bridge and decode consumer. `advance` progresses table-page and
+CUDA-init frontiers; a READY decoder has an exclusive checked loan returned
+with `model_decode_release`. Checked close follows reverse dependency order and refuses an active result or
+unretired owned frontier.
+
+
 ModelOpt decode ABI 1 owns one shared-sampler profile and borrows one
 exclusive resource ticket for its lifetime. `begin` copies a pending token
 and optional draft chain; `advance` progresses table, CUDA forward, sampling

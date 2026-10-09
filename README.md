@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+ModelOpt text startup now has a C17 owner from cold weight and mapped-table
+loading through serial CUDA resource initialization to a sampled decode
+consumer. The platform supplies the catalogue, CUDA memory and direct I/O;
+prompt/request control and original-weight qualification remain open.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-cold-to-decode-ownership--2026-10-09).
+
+
 The ModelOpt text path now has a C17 serial decode window consumer using the
 shared CUDA sampler: forward logits are sampled at the original positions,
 the first mismatched draft determines the accepted prefix, and State commits
@@ -12,14 +19,14 @@ ModelOpt serial inference now has a C17 resource owner for one original
 independent State, decode/prompt Buffers, numerical scratch and GPU fault
 collector on a shared CUDA queue. Its checked window binding feeds the
 reactive serial flow; cold-loaded weights, mapped tables and client admission
-remain external. This is source integration,
+are now joined by the model owner; client admission remains external. This is source integration,
 not an original-weight GPU or performance qualification.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-serial-resource-owner--2026-10-09).
 
 ModelOpt now has a C17 serial flow that waits reactively for n-gram table rows
 and GPU completion around the same stage/compute/commit path. It exposes an
 output only after the completed GPU diagnostic is zero. The caller still has
-to connect the cold model, mapped tables and clients.
+to connect prompt/request policy and clients.
 Decode can now expose logits before the original accepted-prefix commit; the
 flow observes that commit separately after sampling.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-reactive-serial-window-control--2026-10-09).

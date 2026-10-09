@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt cold-to-decode ownership — 2026-10-09
+
+`lie_cuda_modelopt_model` now owns the text TP1 startup sequence around the
+existing pinned components. It opens each physical n-gram table binding from
+the independently opened catalogue, creates the deferred mapped pipeline,
+enables page startup, attaches it to the cold loader, and runs the original
+weight-load order. Its C17 advance retires table reads before creating the
+serial decode/prompt Buffers and State, optionally applies the original
+post-State page-lock budget rule, and observes queued CUDA initialization
+before constructing the shared serial sampler/decoder. Reverse-order checked
+close retains live table or CUDA work for retry. The catalogue, generic CUDA
+memory, direct I/O queue and wake are platform/core inputs; no HTTP object or
+Python forward is part of this owner. Capacity selection, warm/graph capture,
+prompt handling, MTP/vision and request routing are still separate. This is
+source integration; no original-weight run or performance result exists.
+
+
 ## ModelOpt serial sampled window consumer — 2026-10-09
 
 `lie_cuda_modelopt_decode` now joins the owned serial resources, reactive

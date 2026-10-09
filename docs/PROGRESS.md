@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt cold-to-decode model owner — 2026-10-09
+
+The C17 `lie_cuda_modelopt_model` now connects ModelOpt table bindings,
+deferred mapped startup, cold GPU weight loading, serial State/Buffers,
+same-queue initialization completion and the sampled decode consumer.
+Table reads and GPU initialization advance through explicit reactive phases;
+the client can borrow the decoder only when both have retired. Optional
+post-State table page locking uses the supplied capacity estimate. The
+catalogue, generic memory/direct-I/O/wake infrastructure, prompt/request
+controller, MTP/vision and graph warm remain external. Local strict C17
+syntax passed; no target CUDA/model or benchmark run was made.
+
+
 ## ModelOpt serial sampled window consumer — 2026-10-09
 
 A new C17 core consumer connects owned ModelOpt State/Buffers, the reactive
