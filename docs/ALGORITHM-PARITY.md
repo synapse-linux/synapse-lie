@@ -45,8 +45,15 @@ and the text frontend on their separate tracks.
 - [ ] Match final mixer/head and greedy/stochastic sampling boundaries.
 - [ ] Match grammar masking, logprob capture and final token/logit publication
   for the selected text request path.
-- [ ] Match constructor synthetic warm/reset and graph/eager route actually
-  selected by five-stream C1; keep separate MTP/vision work distinct.
+- [x] Match the five-stream C1 graph/eager dispatch at source level. The
+  patched `MultiDecoder._slot` sets `graphs=None`; its `round` calls eager
+  `compute`/`compute_mixed`. The native collective selects those forwards
+  without the separate serial graph owner. This checks dispatch, not warmup,
+  values or launch performance.
+- [ ] Match constructor synthetic warm/reset actually selected by five-stream
+  C1, including the full 2048+18+1 zero-token prompt, last-piece cut,
+  first-token join, one decode round and State shrink. Keep separate MTP/vision
+  work distinct.
 - [ ] Match pressure, eviction, waiting-stream and failed-request retirement.
 - [ ] Match interior kept-point snapshot, prefix reuse and resume transitions.
 - [ ] Build the entire current source coherently, then run focused CTest and
