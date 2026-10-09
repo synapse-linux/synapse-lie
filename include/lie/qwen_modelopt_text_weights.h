@@ -49,6 +49,7 @@ lie_status lie_qwen_modelopt_text_weights_open(const lie_weight_index *,const li
                                                 lie_qwen_modelopt_text_weights **,lie_error *);
 void lie_qwen_modelopt_text_weights_close(lie_qwen_modelopt_text_weights **);
 const lie_qwen_mlx_config *lie_qwen_modelopt_text_weights_config(const lie_qwen_modelopt_text_weights *);
+const lie_weight_index *lie_qwen_modelopt_text_weights_index(const lie_qwen_modelopt_text_weights *);
 const lie_qwen_modelopt_global_view *lie_qwen_modelopt_text_weights_global(const lie_qwen_modelopt_text_weights *);
 const lie_qwen_modelopt_layer_view *lie_qwen_modelopt_text_weights_layer(const lie_qwen_modelopt_text_weights *,uint32_t);
 const lie_qwen_modelopt_ple_view *lie_qwen_modelopt_text_weights_ple(const lie_qwen_modelopt_text_weights *,uint32_t);

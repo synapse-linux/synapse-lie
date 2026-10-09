@@ -284,6 +284,9 @@ error:lie_qwen_modelopt_text_weights_close(&w);return st;
 const lie_qwen_mlx_config *lie_qwen_modelopt_text_weights_config(const lie_qwen_modelopt_text_weights *w) {
     return w?&w->config:NULL;
 }
+const lie_weight_index *lie_qwen_modelopt_text_weights_index(const lie_qwen_modelopt_text_weights *w) {
+    return w?w->index:NULL;
+}
 const lie_qwen_modelopt_global_view *lie_qwen_modelopt_text_weights_global(const lie_qwen_modelopt_text_weights *w) {
     return w?&w->global:NULL;
 }

@@ -9,6 +9,8 @@ mixer/head, draft hook and RoPE. Mandatory callbacks delimit two-layer
 read-ahead, post-layer release and PLE map/startup. The actual ModelOpt
 Reader/resident store and serving binder remain open; source syntax passes,
 but this is not a GPU or model-serving result.
+The shared Reader.layer_names enumerator now also queues ModelOpt current and
+next decoder groups in checkpoint order, excluding mapped n-gram shards.
 
 ## ModelOpt attention branch forward source — 2026-10-09
 

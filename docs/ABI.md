@@ -7,6 +7,9 @@ scope. The caller supplies resident arrays and mandatory callbacks for
 two-layer read-ahead, post-layer release, PLE mapping/prefetch and any draft
 head. Partial spans and counters survive failure for checked retirement;
 `submitted` is source submission, not GPU completion or model readiness.
+The ModelOpt catalogue exposes its borrowed weight index to the shared
+`lie_qwen_modelopt_weight_ahead_*` layer enumerator/queue; table shards remain
+outside the queued weight source.
 [Scope](ALGORITHM-PARITY.md#modelopt-complete-text-weight-call-order--2026-10-09).
 
 `lie_cuda_modelopt_attn_*` borrows prepared ModelOpt face weights and one

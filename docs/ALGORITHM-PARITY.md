@@ -14,6 +14,11 @@ actual Reader and persistent allocations. The composition records partial
 progress for checked failure retirement and never claims that enqueued GPU
 work is completed.
 
+The shared C17 `qwen_weight_ahead` enumerator now accepts the ModelOpt text
+catalogue directly. It retains checkpoint insertion order, excludes mapped
+`.ngram_embedding.` table shards and queues current/next decoder groups as
+independent original calls. A separately owned MTP successor is still absent.
+
 The actual ModelOpt cold resource owner is still missing: no caller yet binds
 these callbacks to Reader/ReadAhead, table mapping or persistent GPU storage,
 and the serving catalogue still rejects ModelOpt. This is a coherent source
