@@ -28,6 +28,10 @@ verifier result. No automatic
 retry or future GPU grant is admitted. The [handling audit](development/CORE19-FAILURES.md#model-handling-audit)
 records the confirmed client history/truncation behavior and the still-unqualified
 cold-versus-restored path. Neither is evidence that Q2 quantization causes failure.
+The [offline cache audit](development/validation/q2-cache-control-audit-2026-10-09.json)
+confirms medium/low are cold misses with different rendered prompts, not matched
+xhigh controls. Four matched cache arms are prepared locally, without staging
+or admitting another GPU window.
 
 ## Thought-only EOS correction and Q2 diagnosis — October 9, 2026
 

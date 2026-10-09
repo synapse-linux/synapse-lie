@@ -1,0 +1,103 @@
+{
+  "schema": "synapse-lie.q2-cache-control-audit.v1",
+  "scope": "Offline reread only; no new numerical or GPU evidence.",
+  "sources": {
+    "evidence/halo-q2-reasoning-diagnosis-20261009-r1/collected/q2/diagnosis.json": {
+      "sha256": "16f273a5d939916f600edc6d5196453a9756e49910de6940c0ae50eb73322d14",
+      "bytes": 135103
+    },
+    "evidence/halo-q2-reasoning-effort-20261009-r1/collected/q2/diagnosis.json": {
+      "sha256": "dd945999a06dae47a14f543f34d74a709c5936da967929cafc08cc0eb0585e35",
+      "bytes": 81235
+    }
+  },
+  "observations": [
+    {
+      "name": "01-first-replay",
+      "request_sha256": "4b3858c67465d75466cf97fb308800bb6a631136a40dff26e860415e07d5c255",
+      "prompt_tokens": 917,
+      "output_tokens": 213,
+      "reasoning_tokens": 17,
+      "cached_tokens_field": null,
+      "cache_misses_delta": 1,
+      "cache_hits_delta": 0,
+      "RAM_cache_enabled": true,
+      "finish_reason": "stop"
+    },
+    {
+      "name": "02-second-first-prefix",
+      "request_sha256": "3db4959fae08e07b53468e98785894cd095fbed4e0a821c045b97b07d2b15eec",
+      "prompt_tokens": 2320,
+      "output_tokens": 512,
+      "reasoning_tokens": 512,
+      "cached_tokens_field": 917,
+      "cache_misses_delta": 0,
+      "cache_hits_delta": 1,
+      "RAM_cache_enabled": true,
+      "finish_reason": "length"
+    },
+    {
+      "name": "03-second-repeat-prefix",
+      "request_sha256": "3db4959fae08e07b53468e98785894cd095fbed4e0a821c045b97b07d2b15eec",
+      "prompt_tokens": 2320,
+      "output_tokens": 512,
+      "reasoning_tokens": 512,
+      "cached_tokens_field": 2320,
+      "cache_misses_delta": 0,
+      "cache_hits_delta": 1,
+      "RAM_cache_enabled": true,
+      "finish_reason": "length"
+    },
+    {
+      "name": "04-second-greedy",
+      "request_sha256": "6145e60acd9cb22d858741cab402442e93c10b02675d499201a13277c915ea1b",
+      "prompt_tokens": 2320,
+      "output_tokens": 8192,
+      "reasoning_tokens": 8192,
+      "cached_tokens_field": 2320,
+      "cache_misses_delta": 0,
+      "cache_hits_delta": 1,
+      "RAM_cache_enabled": true,
+      "finish_reason": "length"
+    },
+    {
+      "name": "05-second-model-preset",
+      "request_sha256": "35b7f3f13a40cc6843458b6f62980f3048b71b5f74e10bf8b87dff58a1170431",
+      "prompt_tokens": 2320,
+      "output_tokens": 8192,
+      "reasoning_tokens": 8192,
+      "cached_tokens_field": 2320,
+      "cache_misses_delta": 0,
+      "cache_hits_delta": 1,
+      "RAM_cache_enabled": true,
+      "finish_reason": "length"
+    },
+    {
+      "name": "effort-medium",
+      "request_sha256": "8fcff20248503ab604442d1d893713629906449cf1a1356254b20eb24ef3919a",
+      "prompt_tokens": 2277,
+      "output_tokens": 8192,
+      "reasoning_tokens": 8192,
+      "cached_tokens_field": null,
+      "cache_misses_delta": 1,
+      "cache_hits_delta": 0,
+      "RAM_cache_enabled": true,
+      "finish_reason": "length"
+    },
+    {
+      "name": "effort-low",
+      "request_sha256": "ae4ac4b9dee9fdb09ad29c4540627a14381181f9116282ad1701d924b153f90e",
+      "prompt_tokens": 2307,
+      "output_tokens": 5393,
+      "reasoning_tokens": 5033,
+      "cached_tokens_field": null,
+      "cache_misses_delta": 1,
+      "cache_hits_delta": 0,
+      "RAM_cache_enabled": true,
+      "finish_reason": "stop"
+    }
+  ],
+  "matched_cold_OFF_vs_restore_xhigh2320": false,
+  "local_plan_sha256": "a1a9505f6b84f304b12250c7d336d1b91ecf3fb4d6d645c04fd8c2ec4419a732",
+  "local_plan": "evidence/q2-matched-cache-plan/plan.json"
+}

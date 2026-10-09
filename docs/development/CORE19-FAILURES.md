@@ -69,6 +69,13 @@ All four controls have an 8,192-token cap and use the same reconstructed history
 original Q2 weights and unchanged runtime. These are diagnostic observations,
 not performance comparisons. Sampling and effort defaults remain unchanged.
 
+The [cache-control audit](validation/q2-cache-control-audit-2026-10-09.json)
+re-reads the saved counters: both xhigh 8,192-token requests restore 2,320 tokens.
+Medium and low each record a cache miss and no reused-token field, with RAM
+retention still enabled. They use 2,277 and 2,307 prompt tokens respectively,
+because effort changes the rendered instruction. They are cold misses, not
+cache-disabled controls for the 2,320-token xhigh prompt.
+
 ### Confirmed thought-only EOS defect
 
 The C event layer treated natural EOS before `</think>` as
@@ -130,6 +137,30 @@ These findings do not justify changing Q2 weights, hiding output-limit errors,
 inventing missing reasoning history or forcing JSON on ordinary text requests.
 The harness behavior can amplify a bad continuation, but by itself does not
 explain a difference between servers using that same harness.
+
+The next cache comparison is prepared locally with the byte-identical saved
+2,320-token xhigh request (`3db4959f`, output cap512), current corrected binary,
+greedy sampling and the same native context/chunk settings:
+
+1. Fresh server with `--kv-cache-ram-mb 0` and SSD off.
+2. Fresh server with RAM4096, no warm-up: a cold request with retention enabled.
+3. Repeat the exact request in that server, requiring a full 2,320-token restore.
+4. Fresh RAM4096 server warmed only by the saved first request, requiring the
+   established 917-token prefix restore.
+
+Record actual prefill boundaries as well as raw reasoning/answer bytes, usage,
+finish reason and core counters. Disabling retention also removes checkpoint
+boundaries in `checkpoint_targets`; comparing only arms1 and4 would mix two
+possible causes. Arms2 and3 isolate a full restore. Text equality does not prove
+full-logit parity or long-generation quality. Numerical observation and a longer
+matched control follow if needed. The plan in
+`evidence/q2-matched-cache-plan/plan.json` is not admitted and starts no workload;
+the active first-task window must close before a separately coordinated test.
+
+Current Q2 format qualification uses the same provider at 2K/4K/6K/8K and C2;
+it is not an independent Q2 numerical oracle. Historical optimized-branch KL,
+operator and F16 discrepancies cannot be attributed to `1ce36d29`/`9e95` without
+reproducing them in that composition.
 
 ## Source corrections
 
