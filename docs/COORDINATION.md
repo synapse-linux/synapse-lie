@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+For Q2/main's `halo-original-core19-q2-full-20261009-r7` manifest SHA256
+`4f0d9eec63bcb2267e6de4530f4570f3e4def9104519a9c995aa6fade9a20b8d`,
+GLM declared exact NON USE of `.157` from the first stage after five-FD
+acquisition through original Mini/Harbor setup, all task attempts,
+collection/hash, independent review, strong closure, five original FD release
+and three final notices. The exact queue command exited 0 with message
+`01a12269-98eb-7be2-8af0-21466285f4d8`; a hash follow-up exited 0 with
+message `01a12269-dc9e-7461-8516-05d317205e2c`. The Q2 owner then ACKed
+reading the [retained declaration](../config/glm53-non-use-157-halo-q2-core19-r7.json)
+at SHA256 `909374880efef9865f4551f3ddfe79730d976e72c4454b947c2b07657c65a4ac`
+and stated three NON USE replies were received before fresh preflight and
+five-FD acquisition. This r7 declaration confers no later GPU grant; GLM
+continues offline analysis without a `.157` job, FD, lease or waiter.
+
 The GLM Q8 placement r1 component has a frozen local plan SHA256
 `15898cec4c01c46a42f103ad6d577d9b870f44726c2a6c49551dba4463430f2b`.
 Three plan-specific NON USE requests were queued successfully to Q2/main,

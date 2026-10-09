@@ -1,0 +1,17 @@
+{
+  "delivery": {
+    "ack_observed": false,
+    "exit_code": 0,
+    "message_id": "01a12269-98eb-7be2-8af0-21466285f4d8",
+    "method": "codex queue",
+    "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+  },
+  "gpu_use": false,
+  "manifest_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/reactive-sequence-policy/evidence/halo-original-core19-q2-full-20261009-r7/manifest.json",
+  "manifest_sha256": "4f0d9eec63bcb2267e6de4530f4570f3e4def9104519a9c995aa6fade9a20b8d",
+  "message": "EXACT NON USE .157 from isolated Synapse LIE GLM5.3-Flash antirez owner for halo-original-core19-q2-full-20261009-r7 ONLY, frozen manifest SHA256 4f0d9eec63bcb2267e6de4530f4570f3e4def9104519a9c995aa6fade9a20b8d. GLM has no .157 stage, job, FD, lease, waiter, reservation or conflicting window. GLM will not use .157 from first stage after five original FD acquisition, original Mini/Harbor CPU setup and probe, all 19 C1 task attempts with stop-on-first-failure, through collection/hash, independent review, retirement of owned groups and containers, strong closure, release of all five original FDs and all three final notices. This NON USE applies only to r7 and grants no automatic future window. We acknowledge predecessor GLM Q8 placement r1 strong closure SHA256 5cbfa28817c1b856708f37a6b09eb22929b2d0a430a15c3c68172a32e89554ae and five-FD release SHA256 dfcc5fea0d7bf408341016b7d5aef524f5a6a461f0c259e5d6037047fb7054eb; its stage-order deviation remains diagnostic-only.",
+  "no_future_grant": true,
+  "owner": "isolated GLM5.3-Flash antirez LIE worktree",
+  "schema": "synapse-lie.glm53-nonuse-157.v1",
+  "scope": "halo-original-core19-q2-full-20261009-r7 only"
+}
