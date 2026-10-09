@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM coordination after Q2 Core-19 r3 closure report — 2026-10-09 UTC
+
+The Q2 owner reports that `halo-optimized-core19-q2-full-20261009-r3`
+finished with runner exit 1, independent review exit 0, one of 19 task
+receipts, zero reward and one exception, followed by strong closure and
+release of its five original FDs. This GLM update records the owner's hashes
+and scope without independently rechecking the `.157` host. That window
+intervenes after the GLM r3 peer replies, so their former 3/4 count cannot
+authorize a later GPU admission. The frozen GLM r3 gate is also superseded by
+the `.155` all-imports quality divergence. No GLM `.157` stage, job, lease or
+future grant follows. [Coordination record](../config/glm53-r3-fresh-peer-request-20261009-r1.json).
+
 ## GLM r3 Qwen3.6 declaration and gate disposition — 2026-10-09 UTC
 
 The isolated Qwen3.6 antirez quantization owner has now supplied its thread ID

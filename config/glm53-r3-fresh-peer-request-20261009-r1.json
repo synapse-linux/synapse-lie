@@ -64,7 +64,9 @@
     "fresh_distinct_reply_count": 3,
     "all_four_fresh_replies_observed": false,
     "qwen36_exact_reply_observed": true,
-    "qwen36_owner_role": "isolated Synapse LIE Qwen3.6 antirez quantization process on .155, not Qwen3.8 Q2/main"
+    "qwen36_owner_role": "isolated Synapse LIE Qwen3.6 antirez quantization process on .155, not Qwen3.8 Q2/main",
+    "valid_for_any_future_admission": false,
+    "invalidated_by_later_window": "halo-optimized-core19-q2-full-20261009-r3"
   },
   "peer_revalidation_required_after_new_q2_window": true,
   "gpu_admitted": false,
@@ -75,5 +77,20 @@
     "all_imports_first_different_output_index_zero_based": 19,
     "status": "do_not_admit_frozen_eight_command_gate_without_replanning",
     "reason": "all-imports output divergence on same-host original-weight full-F32 comparison"
-  }
+  },
+  "latest_intervening_window_owner_report": {
+    "window": "halo-optimized-core19-q2-full-20261009-r3",
+    "manifest_sha256": "429ee344a7a2ea89146f3cda68c27a1a18fb2b94e6abbdef5da80b20e3d0a461",
+    "strong_closure_sha256": "72181c72e4c0685141be42c7ab505819af37f5c65628534400723c2c7c6e0b22",
+    "five_fd_release_sha256": "d26c92b4ec61382a71561b951498715c96c981ed1f242bda92258a104dbae4ca",
+    "runner_exit_code": 1,
+    "independent_review_exit_code": 0,
+    "task_receipts": "1/19",
+    "reward_1": 0,
+    "exceptions": 1,
+    "owner_reports_no_active_job_or_future_grant": true,
+    "source": "user-relayed owner closure; not independently rechecked in this GLM update"
+  },
+  "fresh_replies_after_latest_intervening_window": 0,
+  "new_glm_plan_and_admission_required": true
 }
