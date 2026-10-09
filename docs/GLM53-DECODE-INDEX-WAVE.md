@@ -61,4 +61,25 @@ to check byte identity across the dispatch boundary. Canonical model-rate
 comparisons must still use their agreed physical token sequence and context
 points. [Boundary arithmetic and assembly resources](../evidence/glm53-index-topk-boundary-static-r1.json).
 
+The saved `.155` original-model 16K/TG128 trace gives a practical priority
+bound: 1,408 scalar score calls total 0.307869 s and 1,408 parallel selector
+calls total 0.056997 s. Together they are 2.232% of its 16.348283 s decode
+GPU kernel sum. Even removing both entirely could save at most 0.364866 s in
+that trace, assuming no secondary effects. This is a saved `.155` ceiling,
+not a `.157` rate or an expected gain from the wave candidate.
+
+The 128K prompt boundary differs between prefill and decode. The final
+prefill query at 131,072 visible tokens has 32,768 pools and uses resident
+radix selection. Single-token decode switches to streaming when `visible/4`
+first reaches 32,769, at **131,076 visible tokens**. A 128K-prompt TG128
+measurement can therefore include both selector implementations. The score
+kernel launches one CTA per pool row: eight times as many at the 128K
+frontier as at 16K. At those exact frontiers across 11 DSA layers, the
+scalar score source executes 12,976,128 versus 103,809,024 CTA-barrier
+events per decode token; the opt-in wave score source has 90,112 versus
+720,896. These counts are scheduling geometry, not elapsed time or a
+promised speedup. Separate scorer, selector and latent-attention times and
+selector dispatch counts are needed at the agreed 128K/256K model points.
+[Saved-trace and source arithmetic](../config/glm53-decode-index-context-audit.json).
+
 [Source hashes and actual local exits](../evidence/glm53-decode-index-wave-local-r1.json).

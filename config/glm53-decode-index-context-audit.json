@@ -1,0 +1,38 @@
+{
+  "schema": "glm53-decode-index-context-audit-v1",
+  "kind": "offline source geometry and saved trace analysis; no new GPU run",
+  "saved_trace": {
+    "path": "config/glm53-index-wmma-bound-model16k-r2-attribution.json",
+    "sha256": "a1fd220cc2b933a189d2a8805508e595b241de00eb99aa1a83a8c9a9d153c8cb",
+    "host": ".155",
+    "contract": "original GGUF, 16K physical IDs, 8x2048 prefill, C1 TG128, same binary r2",
+    "decode_gpu_kernel_sum_ns": 16348283337,
+    "decode_scalar_scores": {"calls": 1408, "duration_ns": 307869184},
+    "decode_parallel_selection": {"calls": 1408, "duration_ns": 56996599},
+    "score_plus_selection_ns": 364865783,
+    "fraction_of_decode_gpu_kernel_sum": 0.022318293332623074
+  },
+  "source": {
+    "src/models/glm53/dsa.hip.inc": "8a2fb484a635b92efa0a50dc27b06cd73e9b75405a5cfd8c714b6327616e6ae4",
+    "src/models/glm53/index_select_batch.hip.inc": "7ce00b66d5fd3d92f0dd1465ad760eee69a6ac19fc177a06fc93fc8b352791ed",
+    "src/models/glm53/index_plan.c": "9bd4556f170798a9edf159ee17a608fa4f3fbb7e08f650186e8979ea9ce3be39",
+    "src/models/glm53/index_scores_prefill.hip.inc": "3e9942fe00866258a9c888631a4c68fb715b18387a863f494c8ebd0056d2bad6"
+  },
+  "geometry": {
+    "dsa_layers": 11,
+    "scalar_score_threads_per_cta": 128,
+    "scalar_score_barriers_per_cta": 288,
+    "wave_score_threads_per_cta": 256,
+    "wave_score_barriers_per_cta": 2,
+    "barriers_are_cta_events_not_elapsed_time": true,
+    "frontiers": [
+      {"visible_tokens": 16384, "pool_rows": 4096, "selector": "resident", "scalar_score_cta_barrier_events_per_token": 12976128, "wave_score_cta_barrier_events_per_token": 90112},
+      {"visible_tokens": 131072, "pool_rows": 32768, "selector": "resident", "scalar_score_cta_barrier_events_per_token": 103809024, "wave_score_cta_barrier_events_per_token": 720896},
+      {"visible_tokens": 131076, "pool_rows": 32769, "selector": "streaming", "scalar_score_cta_barrier_events_per_token": 103812192, "wave_score_cta_barrier_events_per_token": 720918},
+      {"visible_tokens": 262144, "pool_rows": 65536, "selector": "streaming", "scalar_score_cta_barrier_events_per_token": 207618048, "wave_score_cta_barrier_events_per_token": 1441792}
+    ],
+    "selected_latent_rows_after_2048_visible_tokens": 2051
+  },
+  "interpretation": "At saved 16K, eliminating score and selector has a 2.232% GPU-kernel-sum ceiling. The 128K prefill endpoint remains resident, whereas decode crosses into streaming at 131076 visible tokens. Score CTA and barrier counts scale with pooled context; latent attention remains bounded by selected rows. Source counts do not predict timing or quality.",
+  "next_gate": "At the agreed 128K/256K original-model inputs, time decode scorer, selector and sparse attention separately, record selector variant per token, and compare full scores/IDs for the opt-in wave scorer before any rate claim."
+}

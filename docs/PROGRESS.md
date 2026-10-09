@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q8 ROCm path and decode index priority — 2026-10-09 UTC
+
+The active original-Q8_0 decode path already calls the ROCm `sudot4`
+intrinsic, and the inspected gfx1151 code object emits native dot4. The
+saved `.155` 16K trace addresses a logical 6.198 GB of packed Q8 weights per
+token; no DRAM or stall counter attributes its cost. rocWMMA int8 uses matrix
+tiles of at least 16×16 and cannot be assumed faster for C1 without a
+measured, original-format implementation. In the same saved trace, decode
+index scoring plus selection totals only 0.364866 s, or 2.232% of GPU kernel
+time. At a 128K prompt the selector changes from resident to streaming during
+decode at 131,076 visible tokens, although the final prefill query remains
+resident. The 128K/256K run must time these stages separately; there is no
+new PP/TG measurement. [Q8 evidence](GLM53-Q8-DECODE-TRAFFIC.md),
+[index arithmetic](GLM53-DECODE-INDEX-WAVE.md),
+[calculation](../config/glm53-decode-index-context-audit.json).
+
 ## GLM Q8 decode uniform-loop static screen — 2026-10-09 UTC
 
 A local gfx1151 Q8-only loop rewrite preserves the supported lane/block

@@ -38,6 +38,21 @@ speedup on its four tested shapes; GLM's generic four-row template would put
 four row sums sequentially in one warp, so neither result justifies a blind
 dispatch switch.
 
+Calling a different ROCm library is not by itself a Q8 decode optimization.
+This HIP kernel calls `__builtin_amdgcn_sudot4`; its inspected gfx1151 code
+object emits native `v_dot4_i32_i8` in the inner loop. The original Q8_0
+weights also carry a separate scale for every 32 values, which the kernel
+applies after the integer dot. AMD's rocWMMA int8 matrix interface uses at
+least 16×16 tiles; a single-token vector would need padding or enough
+independent requests to fill its second dimension. Its current published GPU
+support list does not name gfx1151. These are compatibility and geometry
+reasons to prototype and time any rocWMMA alternative instead of assuming it
+beats the current native dot4 path. The source trace has no DRAM, cache or
+stall counters, so the 6.198 GB/token packed footprint remains a logical
+read count, not proof of a memory-bandwidth bottleneck.
+[AMD rocWMMA type/tile reference](https://rocm.docs.amd.com/projects/rocWMMA/en/docs-7.14.0/api-reference/data-type-support.html),
+[AMD supported GPU list](https://rocm.docs.amd.com/projects/rocWMMA/en/docs-7.14.0/install/source-build.html).
+
 An offline gfx1151 codegen check resolves an apparent source ambiguity.
 `vendors/hip.h` defines both `RDNA3` and `RDNA3_5` for this target; the
 `RDNA3` branch in `ggml_hip_dp4a` therefore selects `sudot4`. In the

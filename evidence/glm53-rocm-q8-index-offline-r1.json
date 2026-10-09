@@ -1,0 +1,17 @@
+{
+  "schema": "glm53-rocm-q8-index-offline-receipt-v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline review of active Q8 decode HIP path, saved .155 16K stage trace, and 128K selector source boundary. No GPU run, remote action, model read or PP/TG result.",
+  "artifacts_sha256": {
+    "config/glm53-decode-index-context-audit.json": "26d28f27e8ebf8c1eae6e154ea9698ec8528cca240006c33c38983a288bc72d0",
+    "docs/GLM53-DECODE-INDEX-WAVE.md": "7dd033d9ff53f37f1d1d0d6603e9670757e8c7cb56bbb76814889aa896c471be",
+    "docs/GLM53-Q8-DECODE-TRAFFIC.md": "9d731a1f0991df40c190588459040e4424569101ead9aabb41373d2bb5991bdf",
+    "docs/PROGRESS.md": "e4afc15e92019a991524dccf7ded91c52e50727190ec2c7547fe38381dc653aa"
+  },
+  "checks": [
+    {"command": "python3 - <<'PY' [validate JSON, saved trace stages, source SHA256, and context arithmetic] PY", "exit_code": 0, "output": "audit JSON, trace stages, source SHA256 and frontier arithmetic: PASS"},
+    {"command": "git diff --check", "exit_code": 0, "output": ""},
+    {"command": "sha256sum docs/GLM53-DECODE-INDEX-WAVE.md docs/GLM53-Q8-DECODE-TRAFFIC.md docs/PROGRESS.md config/glm53-decode-index-context-audit.json", "exit_code": 0}
+  ],
+  "qualification_limit": "The native dot4 code-object observation is from the retained scalar gfx1151 executable, not the exact saved r2 candidate binary. The trace has no DRAM or stall counters. The 128K barrier and selector counts are source geometry, not speed measurements."
+}
