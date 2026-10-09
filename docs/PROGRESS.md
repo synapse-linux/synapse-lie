@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt QSA and serial decode source dispatch audit — 2026-10-09
+
+The pinned patched TensorFold text source and native ModelOpt caller agree on
+the inspected QSA branch and launch decisions: four-key pooling, 64-block
+score CTAs bounded by current context, top-512 selection above the 2048-token
+budget, and the 32768-register-row cutoff followed by the original prompt or
+decode tile/warp choice. The serial twin also retains eager one-row forward,
+next-position sampling, mask/capture/commit/grammar order and pending-token
+EOS/length decisions. These inspected predicates are now recorded in the
+[TP1 correspondence ledger](MODELOPT-TP1-CORRESPONDENCE.md). No code change,
+GPU run or benchmark was made. The actual patched checkpoint's branch selection,
+State/logit equality and matched throughput remain open.
+
 ## ModelOpt PLE and FP8 prompt source audit — 2026-10-09
 
 Direct comparison with pinned `host_table.py::open_table` confirms that the
