@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **25 checked, 21 open**. Two checks expose previously
+Current checklist: **26 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,13 +12,13 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update: the actual collective benchmark selects the native
-CUDA weight loader, whose read-ahead enumerates the pinned Python reader's
-canonical chosen `layers.{i}.` domains and optional `mtp.` domain in original
-checkpoint order, excluding mapped n-gram tables. The direct-reader fallback
-plan uses the same selected layer bound. This is source-level selection only;
-installed weight bytes, scheduling, startup peak and GPU acceptance remain
-open. The prior source correction is `8a85ed83`.
+Latest checkbox update: selected MLX MoE cold preparation now retires each
+routed/shared source triple immediately after its ordered GPU concatenation,
+as Python's `table(...)` stops retaining those input tensors before forming
+the next projection. The three concatenated gate/up/down tables still stay
+live through the original pack and stack order. This is a source-level
+lifetime correction; installed allocation peak and GPU acceptance remain
+open.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -47,6 +47,14 @@ and the text frontend on their separate tracks.
   to those same canonical `layers.{i}.` names, plus selected global/MTP
   sources. This is a source-level name/route gate, not an installed-reader
   timing or byte-equivalence result.
+- [x] Release selected MoE routed/shared source tensors after each GPU table
+  concatenation. Pinned `weights.moe` evaluates `table(...)` separately for
+  gate, up and down; each call produces concatenated planes before the next
+  projection's inputs are built. Native `moe_prepare` now retires the six
+  source loans after each `stack_raw` enqueue. ReadAhead's recorded compute
+  consumer and ordered retirement preserve the queued copies. The three
+  concatenated tables remain live through pack/stack as in `experts.make`.
+  This checks source lifetimes, not measured allocation peak or timing.
 - [ ] Match cold-load calibration, two-layer read-ahead and layer preparation
   order, including resident HC parameters and startup memory peak. Installed
   packed bytes, scheduling and peak allocation still require qualification.

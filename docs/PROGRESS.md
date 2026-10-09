@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX MoE cold-source lifetime — 2026-10-10
+
+Selected native MoE preparation now retires each routed/shared source triple
+after that projection's GPU table concatenation. Python `weights.moe` also
+forms gate, up and down tables separately before `experts.make` packs and
+stacks them. Ordered ReadAhead retirement keeps pending same-stream copies
+valid; the concatenated tables still live through their consumers. The
+[active 1:1 roadmap](ALGORITHM-PARITY.md) is **26 checked, 21 open**.
+This is a source-lifetime correction; no build, CTest, GPU command or
+benchmark was run, and installed peak/timing acceptance remains open.
+
 ## Patched MLX native cold-loader route checklist — 2026-10-10
 
 The [active 1:1 roadmap](ALGORITHM-PARITY.md) now separates the selected

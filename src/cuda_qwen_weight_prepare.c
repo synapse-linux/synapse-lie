@@ -1301,6 +1301,10 @@ static lie_status moe_prepare(lie_cuda_qwen_weight_prepare *p,const lie_qwen_moe
         s=affine_whole(p,sources.routed[i],sources.routed_experts,parts,e);if(s!=LIE_OK)goto failed;
         s=affine(p,sources.shared[i],parts+1,e);if(s!=LIE_OK)goto failed;
         s=stack_raw(p,parts,2,i==2?l.width:l.dims,tables+i,e);if(s!=LIE_OK)goto failed;
+        /* Python's table(...) returns the concatenated planes, then drops
+         * these six input tensors before the next projection is formed.
+         * Ordered retirement keeps their queued same-stream copies valid. */
+        s=retire_loans(p,e);if(s!=LIE_OK)goto failed;
     }
     lie_cuda_expert_pack_args a={.abi_version=1,.struct_bytes=sizeof(a),.experts=l.experts,
         .rows=l.width,.columns=l.dims,.group=32,.stream=p->stream};
