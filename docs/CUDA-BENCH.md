@@ -11,6 +11,8 @@ route by default. The eager-flow description below records the earlier client;
 select it explicitly with `--gdn-flow eager` when reproducing that scope.
 The actual five-slot C1 route now has one matched 8K/256 original/native
 diagnostic: 692 raw State/logit/pending fields and 256 IDs are byte-exact.
+The same engine binary also matches all 692 fields and 256 IDs at physical
+64K/256. [64K receipt](benchmarks/2026-10-09/mlx-c1-collective-state-logits-64k-r1.json).
 The observer copies GPU values, so these timings are excluded from performance
 comparisons. [Exact receipt](benchmarks/2026-10-09/mlx-c1-collective-state-logits-r1.json).
 

@@ -87,6 +87,18 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   identities unchanged.
   Instrumentation makes the reported times unusable for performance.
   [Evidence receipt](benchmarks/2026-10-09/mlx-c1-collective-state-logits-r1.json).
+- [x] Extend the actual five-stream C1 intermediate comparison to a physical
+  **64K/256** request. The source manifest and native model binary are exactly
+  the qualified 8K ones; only the observer was recompiled for the new frontier.
+  Both arms exit 0 on the same pinned 65536 IDs, SSD PLE, KV8, chunk2048,
+  context262144 and sampling options. All 692 paired raw State, pending GDN and
+  BF16-logit fields, plus all 256 output IDs, agree byte for byte. Twenty-six
+  receipt files pass transport hashes; independent postflight finds no owned
+  live identity/group/container, the original lease and GPU free, reference
+  stopped, and model/source/binary identities unchanged. This closes one 64K
+  numerical case; other inputs, near-capacity context, faults and uninstrumented
+  throughput remain open.
+  [64K receipt](benchmarks/2026-10-09/mlx-c1-collective-state-logits-64k-r1.json).
 - [x] Original source, default recipe patch, model identity and provenance are
   pinned. [Reference and actual original runs](TENSORFOLD-V061.md).
 - [x] The native C17 core owns weight/State/resource lifetimes, reactive
@@ -618,9 +630,10 @@ The marks below distinguish implemented source from an accepted 1:1 result:
 - [ ] Compare current-build intermediate State/logits and GPU faults on identical
   original/native prepared IDs and options. Current 8192/65536 full output IDs
   agree; the earlier scoped 131072 intermediate comparison applies only to its
-  recorded source/input case. The actual five-stream C1 8K/256 comparison now
-  passes all 692 raw fields and 256 output IDs with no observed numerical
-  fault. Broader inputs/long contexts, fault injection and the distinct serial
+  recorded source/input case. Actual five-stream C1 8K/256 and 64K/256
+  comparisons now each pass all 692 raw fields and 256 output IDs with no
+  observed numerical fault. Other inputs, near-capacity context, fault
+  injection and the distinct serial
   component comparison remain open. The
   [current serial observer](../tests/cuda_current_state_logits_capture.c)
   follows the C17 serial commit/GDN/sampler entries; the
@@ -630,11 +643,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   correction the new observer built and captured all 620 native fields at
   8K/256; the original arm exposed the mismatched five-stream path and no
   values were compared. No run of the corrected serial partner has occurred.
-  The new five-stream/collective observer covers the actual recipe for this
-  one bounded case, not every source branch or context.
+  The five-stream/collective observer covers the actual recipe for the two
+  bounded 8K and 64K cases, not every source branch or context.
   The historical 128K observer remains unchanged.
   [Prior failed diagnostic](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json),
-  [current collective result](benchmarks/2026-10-09/mlx-c1-collective-state-logits-r1.json).
+  [8K collective result](benchmarks/2026-10-09/mlx-c1-collective-state-logits-r1.json),
+  [64K collective result](benchmarks/2026-10-09/mlx-c1-collective-state-logits-64k-r1.json).
 - [ ] After source and numerical gates, compare repeatable prefill and decode
   at physically occupied 8K, 16K, 32K, 64K, 128K and near-256K, plus
   applicable concurrency. The one-shot 131072/260095 runs above establish
@@ -644,8 +658,8 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   requires separate model-capacity evidence.
 
 No completion percentage can be inferred from source-file counts. The core
-MLX AR path exists, and its actual five-stream C1 8K/256 State, logits,
-pending GDN row and output IDs now match the patched original. Whole-path
+MLX AR path exists, and its actual five-stream C1 8K/256 and 64K/256 State,
+logits, pending GDN row and output IDs now match the patched original. Whole-path
 source correspondence, broader numerical/fault cases and repeatable matched
 performance acceptance remain open. ModelOpt work below is a separate
 optional model-family extension; no installed ModelOpt checkpoint is identified

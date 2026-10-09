@@ -1405,6 +1405,9 @@ physical 8K/256 original/native witness: all 692 captured State, pending-GDN
 and BF16-logit fields, plus all 256 output IDs, agree byte for byte. This
 closes that bounded numerical case; the instrumented run provides no timing
 comparison. [C1 receipt](docs/benchmarks/2026-10-09/mlx-c1-collective-state-logits-r1.json).
+The same current engine build also matches all 692 fields and 256 output IDs
+at physical 64K/256, with only the observer recompiled for that frontier.
+[64K receipt](docs/benchmarks/2026-10-09/mlx-c1-collective-state-logits-64k-r1.json).
 The [shared C17 read-ahead owner](docs/READ-AHEAD.md) now matches the original
 depth2 keyed-future behavior in HOST controls, including independent progress
 of anticipated reads and ordinary misses. Six CTest executions and nine

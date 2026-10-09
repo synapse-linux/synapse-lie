@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` five-stream 64K numerical window closed — 2026-10-09
+
+The native collective C1 and pinned patched TensorFold five-stream arms each
+completed one physical 65536-token/256-output comparison under the original
+nonblocking `.158` lease `66306/35395086`. The previously qualified native
+model binary was reused; only the 64K observer was compiled and linked. Both
+arms and controller exited 0, all 692 captured fields and 256 output IDs
+matched byte for byte, and 26 collected receipts passed transport hashes.
+Independent postflight found no owned live process/group/container, reacquired
+the original free lease, found the GPU free and reference stopped, and verified
+unchanged model, 1070 compiled source files and binaries. Telemetry recorded
+zero violations. This is instrumented numerical evidence, not throughput or a
+future GPU admission. No `.157` action occurred.
+[Exact receipt](benchmarks/2026-10-09/mlx-c1-collective-state-logits-64k-r1.json).
+
 ## Dedicated `.158` current MLX output-control window closed — 2026-10-09
 
 The `67cbe72f` native binary and pinned original each completed one

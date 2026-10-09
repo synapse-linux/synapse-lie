@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX five-stream C1 64K numerical witness — 2026-10-09
+
+The actual recipe's five-stream `MultiDecoder` and LIE's collective C1
+executor also agree on one physical 65536-token prompt with 256 outputs.
+All 732 current engine source files match their entries in the previously
+qualified 1070-file build manifest; the native model binary was reused, and
+only the observer was compiled for the 64K frontier. Both arms exit 0 with
+SSD PLE, KV8, chunk2048, context262144, depth0 and matched sampling. All 692
+raw State, pending-GDN and
+BF16-logit fields and all 256 output IDs agree byte for byte. The 26 collected
+receipts pass transport hashes. Independent postflight finds no live owned
+process/group or container, a free original lease and GPU, stopped reference,
+and unchanged model/source/binary identities. Native and original telemetry
+record zero violations. [64K receipt](benchmarks/2026-10-09/mlx-c1-collective-state-logits-64k-r1.json).
+The observers synchronize/copy GPU values, so this is numerical evidence
+only. Other inputs, near-capacity context, faults, unobserved source branches
+and matched repeatable PP/TG remain open.
+
 ## Patched MLX five-stream C1 numerical witness — 2026-10-09
 
 The first current-source comparison of the recipe's actual five-stream
