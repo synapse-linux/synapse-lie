@@ -1,0 +1,23 @@
+{
+  "schema": "synapse-lie.glm53-exact-non-use.v1",
+  "declared_utc": "2026-10-09 09:24:28 UTC",
+  "host": "192.168.5.157",
+  "run_id": "halo-q2-reasoning-diagnosis-20261009-r1",
+  "manifest_sha256": "aa3af722c4a6507809fc6d7141fb55bb245f6cf2341645f35528f716043ac927",
+  "non_use_through": [
+    "stage",
+    "run",
+    "collection_and_hash",
+    "independent_review",
+    "whole_group_strong_closure",
+    "custody_of_original_five_fd",
+    "release_of_original_five_fd",
+    "four_final_notices"
+  ],
+  "glm_current_157_job_fd_lease_waiter_or_reservation": false,
+  "glm_remote_activity_started_for_this_run": false,
+  "future_gpu_grant": false,
+  "codex_queue_delivery_claimed": false,
+  "codex_queue_error": "HTTP request failed for http://127.0.0.1:35765/mcp",
+  "note": "GLM performs only local CPU preparation. This exact fallback declaration does not admit future GPU work."
+}

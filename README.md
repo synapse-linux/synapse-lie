@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The default-OFF GLM paired-IQ2 SwiGLU candidate uses a faster device
+exponential after the original clamp. Matched gfx1151 compilation removes
+221 static instructions from the active BN64 expert kernel without increasing
+registers or spills. A full-array/FP64 numerical diagnostic is built but has
+not run on a GPU; no quality or performance gain is claimed.
+[Code-object screen and qualification gate](docs/GLM53-ROUTED-FAST-SWIGLU.md).
+
 A default-OFF GLM routed PREFILL candidate skips activation LDS writes for
 complete 16-row expert tail tiles that the existing kernel already excludes
 from WMMA. Matched gfx1151 builds keep the active IQ2/Q2 kernel instruction

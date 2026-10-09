@@ -544,7 +544,9 @@ int main(int argc,char **argv) {
     int decode_only=argc==2 && !strcmp(argv[1],"--decode-experts-only");
     int compact_remaining=argc==2 && !strcmp(argv[1],"--compact-experts-after-t8")?2:
         argc==2 && !strcmp(argv[1],"--compact-experts-remaining")?1:0;
-    int compact_only=compact_remaining || (argc==2 && !strcmp(argv[1],"--compact-experts-only"));
+    routed_fast_exp_diagnostic=argc==2 && !strcmp(argv[1],"--compact-experts-fast-exp");
+    int compact_only=compact_remaining || routed_fast_exp_diagnostic ||
+        (argc==2 && !strcmp(argv[1],"--compact-experts-only"));
     int mmq_only=argc==2 && !strcmp(argv[1],"--mmq-only");
     int direct_only=argc==2 && !strcmp(argv[1],"--direct-batch-only");
     int hc_only=argc==2 && !strcmp(argv[1],"--hc-batch-only");
@@ -618,10 +620,16 @@ int main(int argc,char **argv) {
     }
     if(compact_only) {
         printf("{\"checks\":%zu,\"compact_experts\":true,\"cases\":%u,\"max_abs_error\":%.17g,"
-            "\"fusion_exact\":true,\"legacy_FP64_outside\":%zu,"
+            "\"fusion_exact\":%s,\"fast_exp_diagnostic\":%s,"
+            "\"fusion_differences\":%zu,\"fusion_outside\":%zu,"
+            "\"fusion_max_abs\":%.17g,\"legacy_FP64_outside\":%zu,"
             "\"original_weights\":false,\"model_forward\":false,\"pass\":%s}\n",
-            checks,6u-(unsigned)compact_remaining,peak,routed_fp64_outside,routed_fp64_outside?"false":"true");
-        return routed_fp64_outside?1:0;
+            checks,6u-(unsigned)compact_remaining,peak,
+            routed_fusion_differences?"false":"true",routed_fast_exp_diagnostic?"true":"false",
+            routed_fusion_differences,routed_fusion_outside,routed_fusion_max_abs,
+            routed_fp64_outside,
+            routed_fp64_outside || routed_fusion_outside?"false":"true");
+        return routed_fp64_outside || routed_fusion_outside?1:0;
     }
     if(routed_grid_only) {
         printf("{\"checks\":%zu,\"mmq_routed_grid_cap\":4,\"cases\":6,"

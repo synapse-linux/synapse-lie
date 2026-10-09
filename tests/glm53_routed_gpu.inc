@@ -2,6 +2,9 @@
 /* Compact-route operator fixtures only. Original-format synthetic weights;
  * independent software binary16 and FP64 dot references, never a CPU forward. */
 static size_t routed_fp64_outside;
+static int routed_fast_exp_diagnostic;
+static size_t routed_fusion_differences,routed_fusion_outside;
+static double routed_fusion_max_abs;
 static void routed_fp64_observe(float actual,double expected,const char *stage) {
     const double delta=fabs(actual-expected);
     CHECK(isfinite(actual) && isfinite(expected));
@@ -82,6 +85,8 @@ static void routed_case(unsigned t,unsigned h,unsigned f,unsigned e,unsigned s,u
     unsigned char *packed=mmq_read(scratch);
     float *separate=(float *)mmq_read(reference);
     const size_t earlier_fp64_outside=routed_fp64_outside;
+    size_t case_fusion_differences=0,case_fusion_outside=0;
+    double case_fusion_max_abs=0;
     mmq_unchanged(dm,original_maps);mmq_unchanged(dx,x);mmq_unchanged(di,ids);
     mmq_unchanged(g,wg);mmq_unchanged(u,wu);mmq_unchanged(d,wd);
     /* Full encoded-weight/activation references for small matrices. The actual
@@ -106,7 +111,24 @@ static void routed_case(unsigned t,unsigned h,unsigned f,unsigned e,unsigned s,u
             for(unsigned i=0;i<h*4;++i)CHECK(((unsigned char *)actual)[(size_t)slot*h*4+i]==0xa5);
             continue;
         }
-        CHECK(!memcmp(middle+(size_t)slot*f,separate+(size_t)slot*f,f*4));
+        if(routed_fast_exp_diagnostic) {
+            for(unsigned i=0;i<f;++i) {
+                const float actual_mid=middle[(size_t)slot*f+i];
+                const float reference_mid=separate[(size_t)slot*f+i];
+                CHECK(isfinite(actual_mid) && isfinite(reference_mid));
+                if(memcmp(&actual_mid,&reference_mid,sizeof(actual_mid))) {
+                    const double delta=fabs((double)actual_mid-reference_mid);
+                    ++routed_fusion_differences;
+                    ++case_fusion_differences;
+                    if(delta>routed_fusion_max_abs)routed_fusion_max_abs=delta;
+                    if(delta>case_fusion_max_abs)case_fusion_max_abs=delta;
+                    if(delta>8e-5+5e-5*fabs((double)reference_mid)) {
+                        ++routed_fusion_outside;
+                        ++case_fusion_outside;
+                    }
+                }
+            }
+        } else CHECK(!memcmp(middle+(size_t)slot*f,separate+(size_t)slot*f,f*4));
         for(unsigned i=0;i<f;++i)CHECK(isfinite(middle[(size_t)slot*f+i]) && fabsf(middle[(size_t)slot*f+i])<=100.0001f);
         for(unsigned i=0;i<h;++i)CHECK(isfinite(actual[(size_t)slot*h+i]));
         const int sample=full || slot==p.assignments-1 || slot%(p.assignments/16+1)==0;
@@ -138,8 +160,13 @@ static void routed_case(unsigned t,unsigned h,unsigned f,unsigned e,unsigned s,u
     printf("{\"event\":\"compact_expert_case\",\"tokens\":%u,\"hidden\":%u,\"ff\":%u,"
         "\"experts\":%u,\"slots\":%u,\"pattern\":%u,\"pair_tile\":%u,\"down_tile\":%u,"
         "\"full_small_dots\":%s,\"mid_dots\":%zu,\"down_dots\":%zu,"
-        "\"fusion_exact\":true,\"legacy_FP64_outside\":%zu}\n",
-        t,h,f,e,s,pattern,p.pair_tile,p.down_tile,full?"true":"false",mid_dots,down_dots,routed_fp64_outside-earlier_fp64_outside);
+        "\"fusion_exact\":%s,\"fast_exp_diagnostic\":%s,"
+        "\"fusion_differences\":%zu,\"fusion_outside\":%zu,"
+        "\"fusion_max_abs\":%.17g,\"legacy_FP64_outside\":%zu}\n",
+        t,h,f,e,s,pattern,p.pair_tile,p.down_tile,full?"true":"false",mid_dots,down_dots,
+        case_fusion_differences?"false":"true",routed_fast_exp_diagnostic?"true":"false",
+        case_fusion_differences,case_fusion_outside,case_fusion_max_abs,
+        routed_fp64_outside-earlier_fp64_outside);
     free(wg);free(wu);free(wd);free(x);free(narrowed);free(ids);free(original_maps);
     free(middle);free(actual);free(packed);free(separate);free(scaled);free(fg);free(fu);free(fd);
     mmq_new_context();

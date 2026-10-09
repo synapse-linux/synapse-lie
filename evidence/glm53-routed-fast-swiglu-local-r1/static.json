@@ -1,0 +1,268 @@
+{
+  "schema": "synapse-lie.glm53-routed-fast-swiglu-static.v1",
+  "target": "gfx1151",
+  "gpu_executed": false,
+  "build_exit_codes": {
+    "base_configure": 0,
+    "candidate_configure": 0,
+    "base_build": 0,
+    "candidate_build": 0,
+    "candidate_fixture_initial": 0,
+    "candidate_fixture_rebuild": 0,
+    "base_fixture": 0,
+    "focused_ctest": 0
+  },
+  "code_audit": {
+    "common_functions": 12,
+    "byte_exact_functions": 9,
+    "changed_functions": [
+      "16ELi128ELi16ELi2ELb1ELb0ELb0",
+      "16ELi128ELi48ELi2ELb1ELb0ELb0",
+      "16ELi128ELi64ELi2ELb1ELb0ELb0"
+    ],
+    "changed_resources": []
+  },
+  "variants": {
+    "base": {
+      "object_sha256": "cb3895281a40b892d967e540a5271149051b16ee6cb2e53178659e33b9539f8d",
+      "device_bundle_sha256": "1374b497f7ce9dee42cfd3993a1f33b86b8bf900a903dcf8a60301ba9e6f56e8",
+      "kernels": {
+        "IQ2-BN16-single": {
+          "instruction_count": 1131,
+          "v_exp_f32": 8,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 8,
+          "v_div_fmas_f32": 8,
+          "v_div_scale_f32": 16,
+          "v_rcp_f32": 8,
+          "vgpr": 84,
+          "private_bytes": 0,
+          "machine_code_sha256": "fc13d8610b0acfa8719df38b09e40aaabb4e5a2df9c5240eecf25895f2a9c500"
+        },
+        "IQ2-BN48-single": {
+          "instruction_count": 2762,
+          "v_exp_f32": 24,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 24,
+          "v_div_fmas_f32": 24,
+          "v_div_scale_f32": 48,
+          "v_rcp_f32": 24,
+          "vgpr": 138,
+          "private_bytes": 0,
+          "machine_code_sha256": "4637bf45fa45c3cc30cca113c91b7c5bbf294fe4d72c4775b4658d5597dca993"
+        },
+        "IQ2-BN64-single": {
+          "instruction_count": 3494,
+          "v_exp_f32": 32,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 32,
+          "v_div_fmas_f32": 32,
+          "v_div_scale_f32": 64,
+          "v_rcp_f32": 32,
+          "vgpr": 154,
+          "private_bytes": 0,
+          "machine_code_sha256": "5b9f5542474ba3ad7ee8e94041628b42250647fbd6a85c352efa8292d231dc0d"
+        },
+        "IQ2-BN16-pair": {
+          "instruction_count": 790,
+          "v_exp_f32": 4,
+          "v_ldexp_f32": 4,
+          "v_div_fixup_f32": 4,
+          "v_div_fmas_f32": 4,
+          "v_div_scale_f32": 8,
+          "v_rcp_f32": 4,
+          "vgpr": 82,
+          "private_bytes": 0,
+          "machine_code_sha256": "693ca5409c9371d6a9f2f9fbe0ec97674e6b7c1866a102c883cec0bcfa4bde8c"
+        },
+        "IQ2-BN48-pair": {
+          "instruction_count": 1529,
+          "v_exp_f32": 12,
+          "v_ldexp_f32": 12,
+          "v_div_fixup_f32": 12,
+          "v_div_fmas_f32": 12,
+          "v_div_scale_f32": 24,
+          "v_rcp_f32": 12,
+          "vgpr": 94,
+          "private_bytes": 0,
+          "machine_code_sha256": "e1c49a5a6a2078c4daf5d566b12373d8dc593daddd8b5ba7d52edc4353d6e391"
+        },
+        "IQ2-BN64-pair": {
+          "instruction_count": 1866,
+          "v_exp_f32": 16,
+          "v_ldexp_f32": 16,
+          "v_div_fixup_f32": 16,
+          "v_div_fmas_f32": 16,
+          "v_div_scale_f32": 32,
+          "v_rcp_f32": 16,
+          "vgpr": 102,
+          "private_bytes": 0,
+          "machine_code_sha256": "e0e82e75c9a6f4dc1202ee9475561caef085f9bfea1957b8dd365c4e6f0b6364"
+        },
+        "Q2-BN16-single": {
+          "instruction_count": 1182,
+          "v_exp_f32": 8,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 8,
+          "v_div_fmas_f32": 8,
+          "v_div_scale_f32": 16,
+          "v_rcp_f32": 8,
+          "vgpr": 86,
+          "private_bytes": 0,
+          "machine_code_sha256": "e80b1d7da38d6557862ddd235ae5ca8c03c18ed7f2a002f6150dca56d3e61068"
+        },
+        "Q2-BN48-single": {
+          "instruction_count": 2916,
+          "v_exp_f32": 24,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 24,
+          "v_div_fmas_f32": 24,
+          "v_div_scale_f32": 48,
+          "v_rcp_f32": 24,
+          "vgpr": 96,
+          "private_bytes": 0,
+          "machine_code_sha256": "0072688463a9b726eb8a8fddf32179a8c8004c815a4527ad874ea61329cf22d7"
+        }
+      }
+    },
+    "candidate": {
+      "object_sha256": "b59b0c21d82c37c6a0b0a9bcf11f7b1d960abea466f4dca89276fcdd91ded543",
+      "device_bundle_sha256": "9f9912d4e47a7588f9f9ec5357fedbaad98163990f04f04a9329a71a91da8385",
+      "kernels": {
+        "IQ2-BN16-single": {
+          "instruction_count": 1131,
+          "v_exp_f32": 8,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 8,
+          "v_div_fmas_f32": 8,
+          "v_div_scale_f32": 16,
+          "v_rcp_f32": 8,
+          "vgpr": 84,
+          "private_bytes": 0,
+          "machine_code_sha256": "fc13d8610b0acfa8719df38b09e40aaabb4e5a2df9c5240eecf25895f2a9c500"
+        },
+        "IQ2-BN48-single": {
+          "instruction_count": 2762,
+          "v_exp_f32": 24,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 24,
+          "v_div_fmas_f32": 24,
+          "v_div_scale_f32": 48,
+          "v_rcp_f32": 24,
+          "vgpr": 138,
+          "private_bytes": 0,
+          "machine_code_sha256": "4637bf45fa45c3cc30cca113c91b7c5bbf294fe4d72c4775b4658d5597dca993"
+        },
+        "IQ2-BN64-single": {
+          "instruction_count": 3494,
+          "v_exp_f32": 32,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 32,
+          "v_div_fmas_f32": 32,
+          "v_div_scale_f32": 64,
+          "v_rcp_f32": 32,
+          "vgpr": 154,
+          "private_bytes": 0,
+          "machine_code_sha256": "5b9f5542474ba3ad7ee8e94041628b42250647fbd6a85c352efa8292d231dc0d"
+        },
+        "IQ2-BN16-pair": {
+          "instruction_count": 734,
+          "v_exp_f32": 4,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 4,
+          "v_div_fmas_f32": 4,
+          "v_div_scale_f32": 8,
+          "v_rcp_f32": 4,
+          "vgpr": 82,
+          "private_bytes": 0,
+          "machine_code_sha256": "818ecfafdd004be6ba5bf5813195cee7f4799a48fbc3ff06135f617a903819ff"
+        },
+        "IQ2-BN48-pair": {
+          "instruction_count": 1361,
+          "v_exp_f32": 12,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 12,
+          "v_div_fmas_f32": 12,
+          "v_div_scale_f32": 24,
+          "v_rcp_f32": 12,
+          "vgpr": 94,
+          "private_bytes": 0,
+          "machine_code_sha256": "5b975ec4d506f99c057cb65fd72d0e766fa111c12a7662f9e7a24a171f29c4b7"
+        },
+        "IQ2-BN64-pair": {
+          "instruction_count": 1645,
+          "v_exp_f32": 16,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 16,
+          "v_div_fmas_f32": 16,
+          "v_div_scale_f32": 32,
+          "v_rcp_f32": 16,
+          "vgpr": 102,
+          "private_bytes": 0,
+          "machine_code_sha256": "a917b8c8cf9c09e9bcb0667b7d22f6d1cc7546e0f7bdb0b4e86241fdebafc525"
+        },
+        "Q2-BN16-single": {
+          "instruction_count": 1182,
+          "v_exp_f32": 8,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 8,
+          "v_div_fmas_f32": 8,
+          "v_div_scale_f32": 16,
+          "v_rcp_f32": 8,
+          "vgpr": 86,
+          "private_bytes": 0,
+          "machine_code_sha256": "e80b1d7da38d6557862ddd235ae5ca8c03c18ed7f2a002f6150dca56d3e61068"
+        },
+        "Q2-BN48-single": {
+          "instruction_count": 2916,
+          "v_exp_f32": 24,
+          "v_ldexp_f32": 0,
+          "v_div_fixup_f32": 24,
+          "v_div_fmas_f32": 24,
+          "v_div_scale_f32": 48,
+          "v_rcp_f32": 24,
+          "vgpr": 96,
+          "private_bytes": 0,
+          "machine_code_sha256": "0072688463a9b726eb8a8fddf32179a8c8004c815a4527ad874ea61329cf22d7"
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "src/models/glm53/qwen_routed_body.hip.inc": "e9c531898551c52ef20c9ed51f662cbc6eab4170f904477c2bc994c89358f9b1",
+    "cmake/glm53/CMakeLists.txt": "a11fb846f4b38dc9450776c373e92a16903b463bc7d9ad7a15066a9976d16831",
+    "tests/glm53_routed_gpu.inc": "de0a7258c6310033a3cb20fa4f7103f853ce9176620101a0c6d0b4b275bf243a",
+    "tests/glm53_numeric_gpu.c": "943b961580d328b79c0e767e77e16422ee5b70db320b78d91b9b28f5d2c39b4f"
+  },
+  "numerical_fixture": {
+    "path": "run/glm53-routed-fast-swiglu-r1/numeric-ready/test_glm53_numeric_gpu",
+    "sha256": "c6077330b91984984c6cc0d442e2a184600ce516bb8e0036ee3c7a99025c4935",
+    "built_offline_exit_code": 0,
+    "gpu_executed": false,
+    "new_diagnostic_args": [
+      "--compact-experts-fast-exp"
+    ],
+    "unchanged_exact_args": [
+      "--compact-experts-only"
+    ],
+    "diagnostic_contract": "All fused-versus-original GPU control middle elements checked against unchanged 8e-5+5e-5*abs(reference) threshold; small full and 16K-shaped sampled FP64 dots retain the same existing threshold. Exact default mode remains unchanged."
+  },
+  "host_ctest": {
+    "focused_passed": 2,
+    "exit_code": 0,
+    "log": "evidence/glm53-routed-fast-swiglu-local-r1/candidate-host-ctest.log"
+  },
+  "prior_default_comparison": {
+    "reference": "evidence/glm53-routed-pad-lds-local-r1/static.json",
+    "base_IQ2_BN64_pair_machine_code_identical": true,
+    "base_IQ2_BN48_pair_machine_code_identical": true,
+    "base_Q2_BN48_machine_code_identical": true
+  },
+  "kyojin_reference": {
+    "pin": "9b43d671640f227277dad68002679f9857aba336",
+    "path": "exllamav3/exllamav3_ext/hc_mix.cu",
+    "sha256": "0e356aab9a0736f205f532a8698cb95b44934bdc90dd2f0602e3783912a1738f",
+    "scope": "fast sigmoid exponential idea only; no Kyojin expert code imported"
+  },
+  "remote_functional_host_check": "evidence/glm53-routed-fast-swiglu-local-r1/remote-155-check.json"
+}

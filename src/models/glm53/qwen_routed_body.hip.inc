@@ -739,7 +739,12 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
               // clamps, then the same F32 (gate / (1 + exp(-gate))) * up.
               const float gate = fminf(base[idx + v], 10.0F);
               const float up = fmaxf(-10.0F, fminf(base[idx + v + 4 * plane], 10.0F));
-              float value = (gate / (1.0F + expf(-gate))) * up;
+#if LIE_GLM53_ROUTED_FAST_SWIGLU
+              const float exponent = __expf(-gate);
+#else
+              const float exponent = expf(-gate);
+#endif
+              float value = (gate / (1.0F + exponent)) * up;
               asm volatile("" : "+v"(value));
               values[v] = __float2half(value);
               if constexpr (kIQ2 && kPacked) {

@@ -19,6 +19,13 @@
     "exact_declaration": "config/glm53-non-use-157-halo-reasoning-build-20261009-r2.json",
     "codex_queue_delivery_claimed": false
   },
+  "additional_non_use_during": {
+    "label": "halo-q2-reasoning-diagnosis-20261009-r1",
+    "manifest_sha256": "aa3af722c4a6507809fc6d7141fb55bb245f6cf2341645f35528f716043ac927",
+    "through": ["stage", "run", "collection_and_hash", "independent_review", "whole_group_strong_closure", "custody_of_original_five_fd", "release_of_original_five_fd", "four_final_notices"],
+    "exact_fallback_declaration": "evidence/q2-reasoning-diagnosis-nonuse-r1.json",
+    "codex_queue_delivery_claimed": false
+  },
   "admission_required_after_non_use": true,
   "fixed_input": {
     "path": "run/glm53-latent-prefill-perf-157-r2/payload/inputs/16384-physical-ids.json",
@@ -39,7 +46,17 @@
     "gate": "Run the saved full selected-order numerical fixture first. After fresh GPU admission, compare the saved scalar and candidate binaries on the same original 16384 physical IDs with synapse-lie-bench --suite core, context 32768, chunk 2048, users 1, tg 128, warmups 0, repetitions 1 and kv-cache-ram-mb 0. Compare confirmed IDs and complete PP/TG; preserve the prior 177.532 and 259.881 candidate PP observations. This does not qualify full logits, state or task quality.",
     "full_logits_gate": "Open: GLM lie_backend_prefix_state_supported() returns 0, so the existing --suite state cannot run; --suite core emits IDs and timing but no logits. Extend the existing benchmark to accept the fixed tokens and export frontiers, or complete GLM state support, before claiming full-logit/state equivalence."
   },
-  "priority_2_sparse_pv_sum": {
+  "priority_2_routed_fast_swiglu": {
+    "source_option": "LIE_GLM53_ROUTED_FAST_SWIGLU=ON",
+    "source_path": "src/models/glm53/qwen_routed_body.hip.inc",
+    "numerical_fixture": "run/glm53-routed-fast-swiglu-r1/numeric-ready/test_glm53_numeric_gpu",
+    "numerical_fixture_sha256": "c6077330b91984984c6cc0d442e2a184600ce516bb8e0036ee3c7a99025c4935",
+    "numerical_fixture_args": ["--compact-experts-fast-exp"],
+    "unchanged_exact_fixture_args": ["--compact-experts-only"],
+    "static_evidence": "evidence/glm53-routed-fast-swiglu-local-r1/static.json",
+    "gate": "Check full fused-versus-original middle arrays at the existing tolerance and the independent FP64 dots first. The fast-exp path is not expected to be bit-exact. Only a passing component justifies building a model bench and comparing paired IQ2 kernel time plus complete PP/TG on the unchanged physical 16384 IDs after fresh GPU admission. Full-model quality remains open."
+  },
+  "priority_3_sparse_pv_sum": {
     "source_option": "LIE_GLM53_PV_SUM_IN_PV=ON",
     "source_path": "src/models/glm53/qwen_latent_prefill.hip.cpp",
     "source_sha256": "ce328fc711d88fea861552fd09c49c26ee5c303ca9c8c95aa8d458008fa60ceb",
@@ -53,7 +70,7 @@
     "cpu_screen_is_not_gpu_numerical_qualification": true,
     "gate": "Four existing sparse numerical geometries and unchanged FP64 tolerances first. If they pass, build/freeze the original-model bench and compare exact 16384 physical IDs, PP/TG and output on a fresh admitted GPU window. No model/performance result exists yet."
   },
-  "priority_3_iq2_scale_reuse": {
+  "priority_4_iq2_scale_reuse": {
     "numerical_fixture": "run/glm53-iq2-scale-reuse-r1/candidate/test_glm53_numeric_gpu",
     "numerical_fixture_sha256": "974ae8360c8176c7e6be7fbea7047034b58566bf0ea821cf342353a97935b85a",
     "numerical_fixture_args": ["--compact-experts-only"],
@@ -63,7 +80,7 @@
     "saved_scalar_bench_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
     "gate": "Compare full original-format component arrays and existing FP64 diagnostics before timing. A whole-model pair follows only if the component improves without numerical regression."
   },
-  "priority_4_routed_padded_activation_stores": {
+  "priority_5_routed_padded_activation_stores": {
     "source_option": "LIE_GLM53_ROUTED_SKIP_PADDED_ACT=ON",
     "source_path": "src/models/glm53/qwen_routed_body.hip.inc",
     "numerical_fixture": "run/glm53-routed-pad-lds-r1/numeric-ready/test_glm53_numeric_gpu",

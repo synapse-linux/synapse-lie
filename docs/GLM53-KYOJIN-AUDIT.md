@@ -24,6 +24,10 @@ containing the wide-shape candidate is only 2.548 s and includes other
 shapes; its 4.05% fraction is already a loose upper bound.
 [Original trace](../evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_stats.csv),
 [wide-shape count](../evidence/glm53-q8-wide-i8-bk4-local-r1/shape-bound.json).
+An additional source-led [paired expert SwiGLU candidate](GLM53-ROUTED-FAST-SWIGLU.md)
+adapts Kyojin's fast sigmoid exponential to the original IQ2 path: the active
+BN64 code object has221 fewer static instructions, unchanged registers and no
+spill. Its numerical and model effects are untested; it remains default OFF.
 The strongest already measured Kyojin-style candidate is the saved
 [input-scaled index WMMA scorer](GLM53-INDEX-WMMA-BOUND.md): one same-binary
 repeat reduces its index stages 5.151→2.698 s and completes 16K prefill at

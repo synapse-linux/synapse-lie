@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM paired expert fast-SwiGLU candidate prepared locally — 2026-10-09 UTC
+
+Source review found an accuracy-oriented `expf` in the hot paired-IQ2 SwiGLU
+epilogue, while Kyojin uses device `__expf` in analogous sigmoid paths. A
+default-OFF PREFILL option changes only that exponential. Matched gfx1151
+builds exit0/0; the actual BN64 pair body shrinks1,866→1,645 static
+instructions with unchanged102 VGPR and zero private bytes. Only three paired
+device specializations change; Q2 down and separate IQ2 are byte-identical.
+The original exact fixture is preserved. Its new, separate fast-exp diagnostic
+checks every middle value with the existing full-array tolerance and retains
+the independent FP64 dot threshold; the frozen fixture SHA256 is
+`c6077330b91984984c6cc0d442e2a184600ce516bb8e0036ee3c7a99025c4935`.
+Offline build and focused host CTest2/2 pass. No GPU numerical, model quality
+or throughput result exists. GLM remains in exact NON USE on `.157` for the
+new Q2 reasoning-diagnosis window; the attempted Codex reply failed at MCP,
+so the exact declaration is preserved in [local fallback evidence](../evidence/q2-reasoning-diagnosis-nonuse-r1.json).
+[Source, static screen and gate](GLM53-ROUTED-FAST-SWIGLU.md).
+
 ## GLM routed expert LDS-tail candidate prepared locally — 2026-10-09 UTC
 
 The saved original16K count probe averages 423.86 BN64 IQ2 pair tasks and
