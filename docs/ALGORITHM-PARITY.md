@@ -50,10 +50,17 @@ and the text frontend on their separate tracks.
   `compute`/`compute_mixed`. The native collective selects those forwards
   without the separate serial graph owner. This checks dispatch, not warmup,
   values or launch performance.
-- [ ] Match constructor synthetic warm/reset actually selected by five-stream
-  C1, including the full 2048+18+1 zero-token prompt, last-piece cut,
-  first-token join, one decode round and State shrink. Keep separate MTP/vision
-  work distinct.
+- [x] Match constructor synthetic warm/reset at source level for five-stream
+  C1. Pinned `MultiDecoder.warm` creates `Stream(zeros, 2)` with
+  `min(prefill_rows+18+1, capacity-depth-2)` IDs, calls `admit`, one `round`,
+  then drops the kept point, resets/shrinks and returns the State to `free`.
+  `cuda_qwen_warm.c` selects the same prompt/count/draft/greedy profile, uses
+  the shared prompt passes and first-token join, submits at most one live
+  decode round, then `collective_forget` drops the point and shrinks the slot.
+  `cuda_qwen_collective_prefix.c` selects `entry_end=len(prompt)-1`, giving
+  the interior cut in the partial second piece at the normal 2048-row size.
+  This checks implementation order only; a fresh source-bound GPU warm run,
+  failure/lifetime qualification and MTP/vision remain separate.
 - [ ] Match pressure, eviction, waiting-stream and failed-request retirement.
 - [ ] Match interior kept-point snapshot, prefix reuse and resume transitions.
 - [ ] Build the entire current source coherently, then run focused CTest and
