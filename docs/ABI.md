@@ -8,8 +8,13 @@ array, attention work array, four device U32 words per PLE, State and all
 other loans through actual completion. Array capacities are explicit and
 checked before indexing. RoPE is bound from the resident model. A failed
 bind leaves the output layer array undefined; no GPU work is submitted.
-The caller owns prior staging, subsequent State commit and completed fault
-publication. [Scope](ALGORITHM-PARITY.md#modelopt-ordered-tp1-serial-binding-source--2026-10-09).
+Serial prompt GDN shifts each State convolution window before the projection
+workspace is reused, then flips its bound State bank. The caller must rebind
+after each prompt submission, poison the State on any partial enqueue error
+and retain all loans through completed fault checks. Graph replay requires
+its own State-bank protocol and is not yet supported. Decode accepted-prefix
+commit and cache/frontier publication remain with the outer owner.
+[Scope](ALGORITHM-PARITY.md#modelopt-ordered-tp1-serial-binding-source--2026-10-09).
 
 `lie_cuda_modelopt_stage_*` borrows a held Qwen buffer view on one CUDA queue
 and a completed PLE pipeline result. The caller polls `stage_ready`, stages
@@ -48,8 +53,9 @@ convolution history for a decode GDN branch. The caller retains the State and
 launch through completion and owns State advancement.
 `lie_cuda_modelopt_bind_serial_prefill_gdn` binds a no-cut prompt segment
 with separate prompt-sized Q/K/V/gate/beta/Y and convolution-tail candidate
-loans; kept-point cuts and
-accepted State commit remain with the outer owner. The ModelOpt attention
+loans; kept-point cuts remain with the outer owner. The serial prompt binder
+also takes a prepared window-shift launch and mutable State.cur loan so its
+GDN branch can shift and flip at the original per-layer point. The ModelOpt attention
 contract admits the absent QSA score buffer at capacity <=2048 and validates
 the actual capacity-sized attention partials.
 `lie_cuda_modelopt_bind_serial_text_attention` maps one State position/cache
@@ -159,8 +165,9 @@ single-segment input face, DeltaNet and output face GPU arguments. The
 contract ties projection/state parameter loans to the resident branch,
 checks dimensions/stream identity and submits them in TensorFold order.
 Decode uses the serial chain without a premature convolution-tail shift;
-prefill includes the original tail update. Candidate state publication and
-segment ownership stay with the outer engine.
+serial prefill shifts the same State.conv from the original projected rows
+before buffer reuse and flips the recurrent bank. Partial enqueue failure
+poisons the outer owner; segment ownership stays with that owner.
 [Scope](ALGORITHM-PARITY.md#modelopt-gdn-branch-forward-source--2026-10-09).
 
 `lie_cuda_modelopt_ple_*` borrows the canonical PLE GPU buffers and two

@@ -25,7 +25,9 @@ static int inside(lie_cuda_span owner,lie_cuda_span part) {
 lie_status lie_cuda_modelopt_bind_gdn(const lie_cuda_qwen_buffers_view *b,
     const lie_cuda_modelopt_scratch_view *s,
     const lie_cuda_qwen_modelopt_branch_weights *w,uint32_t rows,
-    const lie_cuda_gdn_args *core,lie_cuda_modelopt_gdn_args *out,lie_error *e) {
+    const lie_cuda_gdn_args *core,const lie_cuda_window_shift_serial_args *shift,
+    uint32_t *cur,uint32_t cur_index,uint32_t cur_count,
+    lie_cuda_modelopt_gdn_args *out,lie_error *e) {
     if(!views(b,s,rows) || !w || !core || !out ||
        w->kind!=LIE_QWEN_LINEAR || core->rows!=rows ||
        core->stream!=b->stream ||
@@ -33,10 +35,15 @@ lie_status lie_cuda_modelopt_bind_gdn(const lie_cuda_qwen_buffers_view *b,
                core->buffers[LIE_GDN_PROJECTION]) ||
        core->buffers[LIE_GDN_OUTPUT].data!=b->tensors[LIE_QWB_GOUT].data ||
        core->buffers[LIE_GDN_SUMS].data!=b->tensors[LIE_QWB_GXS].data ||
-       core->mode!=(b->layout->options.prefill?LIE_GDN_PREFILL:LIE_GDN_DECODE))
+       core->mode!=(b->layout->options.prefill?LIE_GDN_PREFILL:LIE_GDN_DECODE) ||
+       (core->mode==LIE_GDN_PREFILL && (!shift || !cur)) ||
+       (core->mode==LIE_GDN_DECODE && (shift || cur || cur_index || cur_count)))
         return bad(e,"ModelOpt GDN branch differs from the buffer window");
     lie_cuda_modelopt_gdn_args a={.abi_version=LIE_CUDA_MODELOPT_GDN_ABI,
-        .struct_bytes=sizeof(a),.weights=w,.gdn=*core};
+        .struct_bytes=sizeof(a),.weights=w,.gdn=*core,
+        .cur=cur,.cur_index=cur_index,.cur_count=cur_count,
+        .cur_expected=cur&&cur_index<cur_count?cur[cur_index]:0};
+    if(shift)a.shift=*shift;
     lie_status result=lie_cuda_modelopt_bind_face(b,s,&w->input,rows,
         b->layout->hidden,b->tensors[LIE_QWB_MIXED],
         core->buffers[LIE_GDN_PROJECTION],b->layout->options.prefill,0,&a.input,e);

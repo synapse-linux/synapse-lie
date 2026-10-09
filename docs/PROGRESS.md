@@ -7,7 +7,8 @@ A C17 constructor now binds the complete ordered text decoder array from
 resident weights and borrowed State/buffer/scratch resources, followed by
 embedding and finish. It checks the attention/PLE status capacities, uses
 the resident global RoPE array, and keeps the pinned 0.0 routed-expert limit.
-It submits no GPU work. Prompt State mutation, accepted-prefix commit,
+It submits no GPU work. Prompt GDN now queues the original per-layer State
+window shift and flips the bound bank; accepted-prefix decode commit,
 multi-segment and serving ownership remain to be implemented before the
 deferred original-weight comparison. Strict local C17 syntax passed; no
 target CUDA build or benchmark was run.
@@ -164,8 +165,10 @@ numerical comparison or performance test ran.
 
 An additive C17 composition now connects prepared dense input/output faces
 around the pinned GPU GDN numerical chain for one segment. It keeps decode
-convolution commit separate and prefill tail update in chain order. The outer
-ModelOpt owner and full forward remain open. Local strict C17 syntax passed;
+convolution commit separate. The outer ModelOpt owner and full forward remain
+open. The later serial source now uses
+the original per-layer shift and bank flip instead of a deferred candidate
+tail. Local strict C17 syntax passed;
 CUDA compilation, model output and benchmarks remain deferred.
 
 ## ModelOpt BF16 PLE forward source — 2026-10-09

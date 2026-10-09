@@ -20,12 +20,14 @@ static lie_status bind_serial_gdn(const lie_cuda_qwen_buffers_view *b,
     const lie_cuda_qwen_slot_layout *layout,const lie_cuda_qwen_slot_view *state,
     const lie_cuda_qwen_modelopt_branch_weights *w,uint32_t layer,uint32_t rows,
     const lie_cuda_gdn_launch *launch,
+    const lie_cuda_window_shift_launch *shift_launch,
     const lie_cuda_modelopt_gdn_prefill_work *work,
     lie_cuda_modelopt_gdn_args *out,lie_error *e) {
     uint32_t prefill=work!=NULL;
     if(!b || !b->layout || !b->stream || !scratch || !scratch->layout ||
        scratch->stream!=b->stream || !cfg || !layout || !state || !state->cur ||
        !w || !launch || !out || layer>=cfg->layers ||
+       (prefill && (!shift_launch || !work->cur || work->cur!=state->cur)) ||
        cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT ||
        cfg->layer_types[layer]!=LIE_QWEN_LINEAR || w->kind!=LIE_QWEN_LINEAR ||
        b->layout->options.prefill!=prefill ||
@@ -81,9 +83,21 @@ static lie_status bind_serial_gdn(const lie_cuda_qwen_buffers_view *b,
     if(prefill) {
         p[LIE_GDN_Q]=work->q;
         p[LIE_GDN_Y]=work->y;
-        p[LIE_GDN_CONV_OUT]=work->conv_candidate;
     }
-    return lie_cuda_modelopt_bind_gdn(b,scratch,w,rows,&g,out,e);
+    lie_cuda_window_shift_serial_args shift={0};
+    if(prefill) {
+        shift=(lie_cuda_window_shift_serial_args){
+            .abi_version=LIE_CUDA_WINDOW_SHIFT_ABI,.struct_bytes=sizeof(shift),
+            .layers=1,.rows=rows,.max_rows=b->layout->options.rows,.keep=rows,
+            .channels=(uint32_t)channels,.taps=3,
+            .row_stride=(uint32_t)(projection/2),
+            .layer_stride=(uint64_t)b->layout->options.rows*(projection/2),
+            .launch=*shift_launch,.stream=b->stream,
+            .old=p[LIE_GDN_CONV_IN],.new_rows=b->tensors[LIE_QWB_PROJ]};
+    }
+    return lie_cuda_modelopt_bind_gdn(b,scratch,w,rows,&g,
+        prefill?&shift:NULL,prefill?work->cur:NULL,
+        prefill?linear:0,prefill?layout->linear_layers:0,out,e);
 }
 
 lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *b,
@@ -91,7 +105,7 @@ lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *b
     const lie_cuda_qwen_slot_layout *layout,const lie_cuda_qwen_slot_view *state,
     const lie_cuda_qwen_modelopt_branch_weights *w,uint32_t layer,uint32_t rows,
     const lie_cuda_gdn_launch *launch,lie_cuda_modelopt_gdn_args *out,lie_error *e) {
-    return bind_serial_gdn(b,scratch,cfg,layout,state,w,layer,rows,launch,NULL,out,e);
+    return bind_serial_gdn(b,scratch,cfg,layout,state,w,layer,rows,launch,NULL,NULL,out,e);
 }
 
 lie_status lie_cuda_modelopt_bind_serial_prefill_gdn(
@@ -99,9 +113,10 @@ lie_status lie_cuda_modelopt_bind_serial_prefill_gdn(
     const lie_qwen_mlx_config *cfg,const lie_cuda_qwen_slot_layout *layout,
     const lie_cuda_qwen_slot_view *state,const lie_cuda_qwen_modelopt_branch_weights *w,
     uint32_t layer,uint32_t rows,const lie_cuda_gdn_launch *launch,
+    const lie_cuda_window_shift_launch *shift_launch,
     const lie_cuda_modelopt_gdn_prefill_work *work,
     lie_cuda_modelopt_gdn_args *out,lie_error *e) {
-    return bind_serial_gdn(b,scratch,cfg,layout,state,w,layer,rows,launch,work,out,e);
+    return bind_serial_gdn(b,scratch,cfg,layout,state,w,layer,rows,launch,shift_launch,work,out,e);
 }
 
 lie_status lie_cuda_modelopt_bind_serial_text_attention(

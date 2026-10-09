@@ -55,6 +55,15 @@ lie_status lie_cuda_gdn_guard_validate(const lie_cuda_gdn_args *a,lie_cuda_span 
     lie_cuda_gdn_sizes s;lie_status st=lie_cuda_gdn_validate(a,&s,e);if(st!=LIE_OK)return st;
     return lie_cuda_guard_spans(guard,a->buffers,s.bytes,LIE_GDN_BUFFER_COUNT,e);
 }
+lie_status lie_cuda_gdn_serial_prefill_validate(const lie_cuda_gdn_args *a,lie_cuda_gdn_sizes *s,lie_error *e) {
+    if(!a || !s || a->mode!=LIE_GDN_PREFILL)
+        return bad(e,"Original serial prefill requires prompt GDN mode");
+    lie_cuda_gdn_sizes z;
+    lie_status r=lie_cuda_gdn_layout(a,&z,e);if(r!=LIE_OK)return r;
+    z.bytes[LIE_GDN_CONV_OUT]=0;
+    r=buffers_validate(a,&z,e);if(r==LIE_OK)*s=z;
+    return r;
+}
 lie_status lie_cuda_gdn_serial_layout(const lie_cuda_gdn_args *a,lie_cuda_gdn_sizes *s,lie_error *e) {
     uintptr_t at=(uintptr_t)s,source=(uintptr_t)a;
     if(!a || !s || source%_Alignof(lie_cuda_gdn_args) || at%_Alignof(lie_cuda_gdn_sizes) ||

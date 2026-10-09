@@ -18,8 +18,25 @@ lie_status lie_cuda_modelopt_gdn_validate(const lie_cuda_modelopt_gdn_args *a,li
     lie_status s=lie_cuda_modelopt_face_validate(&a->input,&in,e);if(s!=LIE_OK)return s;
     s=a->gdn.mode==LIE_GDN_DECODE?
         lie_cuda_gdn_serial_validate(&a->gdn,&gz,e):
-        lie_cuda_gdn_validate(&a->gdn,&gz,e);
+        lie_cuda_gdn_serial_prefill_validate(&a->gdn,&gz,e);
     if(s!=LIE_OK)return s;
+    if(a->gdn.mode==LIE_GDN_PREFILL) {
+        lie_cuda_window_shift_sizes wz;
+        if(!a->cur || !a->cur_count || a->cur_index>=a->cur_count ||
+           a->cur_expected>1 || a->cur[a->cur_index]!=a->cur_expected ||
+           a->shift.layers!=1 || a->shift.rows!=a->gdn.rows ||
+           a->shift.keep!=a->gdn.rows || a->shift.taps!=3 ||
+           a->shift.channels!=gz.channels ||
+           a->shift.row_stride!=gz.projection_width ||
+           a->shift.stream!=a->gdn.stream ||
+           a->shift.old.data!=a->gdn.buffers[LIE_GDN_CONV_IN].data ||
+           a->shift.new_rows.data!=a->gdn.buffers[LIE_GDN_PROJECTION].data)
+            return invalid(e,"ModelOpt prompt State shift differs from GDN projection");
+        s=lie_cuda_window_shift_serial_validate(&a->shift,&wz,e);
+        if(s!=LIE_OK)return s;
+    } else if(a->cur || a->cur_index || a->cur_count ||
+              a->cur_expected || a->shift.abi_version)
+        return invalid(e,"ModelOpt decode must defer State commit");
     s=lie_cuda_modelopt_face_validate(&a->output,&out,e);if(s!=LIE_OK)return s;
     if(a->input.face!=&a->weights->input ||
        a->output.face!=&a->weights->output ||
@@ -46,7 +63,13 @@ lie_status lie_cuda_modelopt_gdn_enqueue(const lie_cuda_modelopt_gdn_args *a,lie
     lie_status s=lie_cuda_modelopt_gdn_validate(a,e);if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_face_enqueue(&a->input,e);if(s!=LIE_OK)return s;
     s=a->gdn.mode==LIE_GDN_DECODE?
-        lie_cuda_gdn_serial_enqueue(&a->gdn,e):lie_cuda_gdn_enqueue(&a->gdn,e);
+        lie_cuda_gdn_serial_enqueue(&a->gdn,e):
+        lie_cuda_gdn_serial_prefill_enqueue(&a->gdn,e);
     if(s!=LIE_OK)return s;
+    if(a->gdn.mode==LIE_GDN_PREFILL) {
+        s=lie_cuda_window_shift_serial_enqueue(&a->shift,e);
+        if(s!=LIE_OK)return s;
+        a->cur[a->cur_index]^=1u;
+    }
     return lie_cuda_modelopt_face_enqueue(&a->output,e);
 }

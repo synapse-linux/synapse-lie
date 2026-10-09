@@ -13,10 +13,16 @@ the pinned Python `Experts4` default of 0.0; the shared RoPE operand comes
 from the same resident model. The caller supplies capacity-checked attention
 and PLE status arrays, one queue, cache frontier/workspaces and State loans.
 
-This is one text segment with no interior kept-point cut. It does not yet
-stage the selected windows, own the State/cache/fault lifecycle, implement
-the Python prompt State mutation and accepted-prefix commit, or bind a
-serving request. The local C17 syntax check is not CUDA compilation,
+The serial prompt GDN now uses `front → chain → back`, shifts its own
+convolution window from the projected rows before that buffer is reused by
+another layer, and flips its State bank after shift submission. Decode still
+leaves bank flip and accepted-prefix replay for the later commit. A bound
+prompt descriptor cannot be replayed after that flip; the outer owner must
+bind each window again, poison State on a partial queue error, and retire
+device work before exposing it. This is one text segment with no interior
+kept-point cut. It does not yet stage the selected windows, own the full
+State/cache/fault lifecycle, implement decode accepted-prefix commit, or bind
+a serving request. The local C17 syntax check is not CUDA compilation,
 numerical equivalence or a performance result.
 
 ## ModelOpt token and n-gram row staging source — 2026-10-09
@@ -319,7 +325,8 @@ ModelOpt dense input face, the existing pinned DeltaNet GPU chain, then its
 prepared output face for one segment. Its contract checks face widths,
 parameter loans, stream and projection buffer identities. Decode uses the
 serial GDN chain and leaves convolution-history shift to the later accepted
-prefix commit; prefill submits the tail update after the chain, preserving
+prefix commit; serial prefill shifts the State window from that layer's
+projection before the buffer is reused and flips the State bank, preserving
 `forward.py::gdn_block/_prefill_chain` order. Mixed MXFP8/block-FP8/BF16
 faces retain their native numerical dispatch rather than a common BF16
 dequantization.

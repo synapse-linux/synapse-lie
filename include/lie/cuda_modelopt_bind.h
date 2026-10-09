@@ -57,7 +57,9 @@ lie_status lie_cuda_modelopt_bind_ple(const lie_cuda_qwen_buffers_view *,
 lie_status lie_cuda_modelopt_bind_gdn(const lie_cuda_qwen_buffers_view *,
     const lie_cuda_modelopt_scratch_view *,
     const lie_cuda_qwen_modelopt_branch_weights *,uint32_t rows,
-    const lie_cuda_gdn_args *,lie_cuda_modelopt_gdn_args *,lie_error *);
+    const lie_cuda_gdn_args *,const lie_cuda_window_shift_serial_args *,
+    uint32_t *cur,uint32_t cur_index,uint32_t cur_count,
+    lie_cuda_modelopt_gdn_args *,lie_error *);
 lie_status lie_cuda_modelopt_bind_attention(const lie_cuda_qwen_buffers_view *,
     const lie_cuda_modelopt_scratch_view *,
     const lie_cuda_qwen_modelopt_branch_weights *,uint32_t rows,
@@ -73,16 +75,19 @@ lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *,
 /* A no-cut prompt segment uses the original front/chain/back numerical path.
  * The original front allocates Q/K/V/gate/beta for the prompt chunk, rather
  * than borrowing the State's decode-sized GDNScratch. Y and the candidate
- * convolution tail are separate device loans too. The caller owns the
- * accepted State bank flip/tail commit after completed validation. */
+ * selected numerical Y is a separate device loan too. The caller lends a
+ * mutable State.cur array for the original per-layer bank flip after the
+ * shift is queued. This source path is not graph-capture safe yet. */
 typedef struct {
-    lie_cuda_span q,k,v,g,beta,y,conv_candidate;
+    lie_cuda_span q,k,v,g,beta,y;
+    uint32_t *cur;
 } lie_cuda_modelopt_gdn_prefill_work;
 lie_status lie_cuda_modelopt_bind_serial_prefill_gdn(
     const lie_cuda_qwen_buffers_view *,const lie_cuda_modelopt_scratch_view *,
     const lie_qwen_mlx_config *,const lie_cuda_qwen_slot_layout *,
     const lie_cuda_qwen_slot_view *,const lie_cuda_qwen_modelopt_branch_weights *,
     uint32_t layer,uint32_t rows,const lie_cuda_gdn_launch *,
+    const lie_cuda_window_shift_launch *,
     const lie_cuda_modelopt_gdn_prefill_work *,lie_cuda_modelopt_gdn_args *,lie_error *);
 /* One text-only State/cache segment. Caller supplies the original logical
  * context bound and independent device fault words; this constructor neither
@@ -133,6 +138,7 @@ typedef struct {
     const lie_cuda_qwen_buffers_view *buffers;
     const lie_cuda_modelopt_scratch_view *scratch;
     const lie_cuda_gdn_launch *gdn_launch;
+    const lie_cuda_window_shift_launch *shift_launch;
     const lie_cuda_modelopt_gdn_prefill_work *gdn_prefill;
     const lie_cuda_modelopt_attn_work *attention;
     const lie_cuda_modelopt_moe_launches *moe_launches;

@@ -56,6 +56,12 @@ lie_status lie_cuda_gdn_serial_validate(const lie_cuda_gdn_args *,lie_cuda_gdn_s
 lie_status lie_cuda_gdn_serial_guard_validate(const lie_cuda_gdn_args *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_gdn_serial_enqueue(const lie_cuda_gdn_args *,lie_error *);
 lie_status lie_cuda_gdn_serial_guard_enqueue(const lie_cuda_gdn_args *,lie_cuda_span,lie_error *);
+/* Original prompt _prefill_chain front/chain/back. The caller subsequently
+ * shifts State.conv from the projected rows; no candidate tail is produced.
+ * A no-cut prompt keeps the entire chunk and flips its recurrent bank after
+ * the queued chain. CONV_OUT must be absent. */
+lie_status lie_cuda_gdn_serial_prefill_validate(const lie_cuda_gdn_args *,lie_cuda_gdn_sizes *,lie_error *);
+lie_status lie_cuda_gdn_serial_prefill_enqueue(const lie_cuda_gdn_args *,lie_error *);
 /* One sequence per call, nk/nv = 16/48 or 8/24. No allocation, host wait or
  * mutation of inputs. Required spans are 16-byte aligned and disjoint; unused
  * spans must be zero. rows=0 is allowed only for replay (copy initial states).

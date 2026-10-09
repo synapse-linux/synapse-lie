@@ -26,7 +26,8 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
        (cfg->ple_count && !resources->ple_status) ||
        (uint64_t)resources->ple_status_capacity<4ull*cfg->ple_count ||
        (resources->state_layout->linear_layers &&
-           resources->buffers->layout->options.prefill && !resources->gdn_prefill) ||
+           resources->buffers->layout->options.prefill &&
+           (!resources->gdn_prefill || !resources->shift_launch)) ||
        (resources->state_layout->attention_layers && !resources->attention) ||
        resources->attention_capacity<resources->state_layout->attention_layers)
         return bad(e,"Incomplete ModelOpt serial compute resources");
@@ -68,7 +69,8 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
             s=b->layout->options.prefill?
                 lie_cuda_modelopt_bind_serial_prefill_gdn(b,scratch,cfg,
                     resources->state_layout,resources->state,&a.weights->branch,
-                    i,resources->rows,resources->gdn_launch,resources->gdn_prefill,
+                    i,resources->rows,resources->gdn_launch,resources->shift_launch,
+                    resources->gdn_prefill,
                     &a.gdn,e):
                 lie_cuda_modelopt_bind_serial_gdn(b,scratch,cfg,
                     resources->state_layout,resources->state,&a.weights->branch,

@@ -17,6 +17,14 @@ lie_status lie_cuda_gdn_enqueue(const lie_cuda_gdn_args *a,lie_error *e) { retur
 lie_status lie_cuda_gdn_guard_enqueue(const lie_cuda_gdn_args *a,lie_cuda_span g,lie_error *e) {
     lie_status s=lie_cuda_gdn_guard_validate(a,g,e);return s==LIE_OK?enqueue(a,g,e):s;
 }
+lie_status lie_cuda_gdn_serial_prefill_enqueue(const lie_cuda_gdn_args *a,lie_error *e) {
+    lie_cuda_gdn_sizes z;
+    lie_status r=lie_cuda_gdn_serial_prefill_validate(a,&z,e);if(r!=LIE_OK)return r;
+    r=lie_cuda_gdn_device(a,e);if(r!=LIE_OK)return r;
+    r=lie_cuda_gdn_front(a,(lie_cuda_span){0},e);if(r!=LIE_OK)return r;
+    r=lie_cuda_gdn_prefill(a,(lie_cuda_span){0},e);if(r!=LIE_OK)return r;
+    return lie_cuda_gdn_back(a,(lie_cuda_span){0},e);
+}
 static lie_status serial_enqueue(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
     lie_cuda_gdn_sizes z;lie_status r=guard.data?lie_cuda_gdn_serial_guard_validate(a,guard,e):lie_cuda_gdn_serial_validate(a,&z,e);
     if(r!=LIE_OK)return r;

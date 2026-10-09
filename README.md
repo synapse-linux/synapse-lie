@@ -6,8 +6,10 @@ single-segment decoder: resident HC and branch weights, attached PLE, original
 State GDN/attention loans, default NVFP4 MoE, embedding and final mixer/head.
 It derives RoPE from the resident model and checks the caller's attention and
 PLE status capacities before indexing. This is source assembly only. The
-outer owner still must drive staging, State/cache commit, GPU fault retirement
-and request integration; kept-point cuts and multi-segment execution remain
+prompt GDN now shifts its own convolution window before its projection buffer
+is reused and flips that layer's State bank. The outer owner still must drive
+staging, decode State/cache commit, GPU fault retirement and request
+integration; kept-point cuts and multi-segment execution remain
 open. [Parity scope](docs/ALGORITHM-PARITY.md#modelopt-ordered-tp1-serial-binding-source--2026-10-09).
 
 ModelOpt now has a C17/CUDA staging source for original token IDs and
