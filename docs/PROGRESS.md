@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt single-segment decoder order — 2026-10-09
+
+The C17 ModelOpt decoder now composes previous deferred MoE writeback,
+optional PLE, the two BF16 HC readouts, selected GDN/attention branch and
+native routed/shared NVFP4 MoE in pinned source order. It is still one
+segment without the outer State/buffer binder, final mixer/head or model
+serving. Only local source checks have run; no CUDA or model result is claimed.
+
 ## ModelOpt cold-load resource owner — 2026-10-09
 
 A C17 owner now connects Reader, two-layer ReadAhead, GPU weight source,

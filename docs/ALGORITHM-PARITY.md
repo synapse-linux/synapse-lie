@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt single-segment decoder order — 2026-10-09
+
+`lie_cuda_modelopt_layer_pre_moe_enqueue` now follows the pinned
+`forward.py::_pre_moe` order on one CUDA stream. If PLE is attached it applies
+the previous MoE writeback first, then runs the staged BF16 PLE, then the
+mode-0 attention HC writeback. Otherwise the attention HC consumes the
+previous deferred MoE directly. Attention HC readout precedes the selected
+GDN/attention branch; that branch's BF16 result is written into the MLP HC,
+then MLP HC readout supplies MoE input. `layer_forward_enqueue` appends the
+original NVFP4 routed/shared MoE and returns its pair output, weights and
+injection as a deferred mode-2 writeback. Resident weight pointers, stream,
+rows and branch type are checked before submission; a device MoE fault word
+guards the next writeback.
+
+This composition covers one TP1 segment. The outer State/buffer owner,
+multi-segment iteration, final mixer/head, PLE table staging and serving
+binder remain open. Syntax validation is not CUDA compilation or numerical
+parity evidence.
+
 ## ModelOpt cold-load resource owner — 2026-10-09
 
 `lie_cuda_modelopt_cold` now owns the existing CUDA direct Reader, original

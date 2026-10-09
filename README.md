@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt TP1 decoder now has a C17 source composition for one sequence:
+previous deferred MoE writeback, attached PLE, attention HC, GDN or attention,
+MLP HC, and routed plus shared NVFP4 MoE. It preserves the Python call order
+and leaves the new MoE result deferred for the next layer. The outer model
+still needs to allocate/bind State and buffers and call this composition.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-single-segment-decoder-order--2026-10-09).
+
 The first complete ModelOpt text cold-load resource chain now has a C17
 owner: one Reader, two-layer read-ahead, source/preparation scope, resident GPU
 arrays and checked retirement. The caller still supplies n-gram table mapping

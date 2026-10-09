@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_layer_*` accepts prepared ModelOpt resident weights and
+caller-owned GPU buffer/cache arguments for a single segment. It validates
+the selected branch and MoE weight binding before enqueuing the original
+Python decoder order. The returned pending pair output is a borrowed,
+asynchronous mode-2 writeback with an immutable device fault word; it remains
+owned by the caller until the next layer/final mixer and stream completion.
+[Scope](ALGORITHM-PARITY.md#modelopt-single-segment-decoder-order--2026-10-09).
+
 `lie_cuda_modelopt_cold_*` owns a one-shot ModelOpt text loading chain over
 the shared queued CUDA memory parent. The caller gives explicit Reader,
 read-ahead, source, resident and HOST metadata budgets, plus PLE table hooks.
