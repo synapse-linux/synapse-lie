@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Native C17 Qwen text renderer — October 9, 2026
+
+The separate `feature/reactive-core-inference` branch starts the model-family
+ownership work with `lie/qwen_chat.h` and `src/models/qwen_chat.c`. HTTP and direct
+engine clients use the same native text path by default; OFF retains the previous
+adapter control. The formatter preserves current thinking-off prompts, Unicode
+stripping, strict-function guidance, reversed tool-result correlation and bounded
+refusals. GGUF template recognition, tokenizer, image rendering, model/session
+ownership and forward execution remain in the transitional provider.
+
+Both focused CPU tests pass normally and with explicit leak detection and
+halt-on-error ASan/UBSan/LeakSanitizer, without suppressions. The pristine
+reference comparison passes all 919 byte/refusal cases. ON and OFF adapter
+bindings also compile as CPU-only objects. The
+[source and command receipt](development/validation/c17-qwen-chat-host-2026-10-09.json)
+records actual exits and thermal telemetry. These are NOT-INFERENCE checks;
+original-weight token/cache/continuation and performance qualification remain
+pending. The active `.157` Core-19 campaign keeps its unchanged frozen runtime.
+
 ## C17 scheduler implementation — October 9, 2026
 
 The separate `feature/reactive-core-inference` branch begins R0/R1 with a shared

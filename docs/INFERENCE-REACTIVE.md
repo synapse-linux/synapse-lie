@@ -144,6 +144,14 @@ owned tensor/model metadata and binding; owned sequence/frontier and complete
 state; owned layer-plan runner; owned scalar/native-batch finalization; owned
 MTP/vision/steering continuation. For each boundary, record what still invokes
 upstream and remove that dependency only after its replacement gate passes.
+The first model-family slice extracts Qwen text rendering into C17. Exact
+bytes/refusals pass 919 cases against independently pinned pristine source,
+normally and under unsuppressed sanitizers. The adapter binding compiles as
+CPU-only objects in both ON and OFF configurations. This does not yet own
+tokenization, multimodal rendering, model/session state or layer control, and
+does not establish original-weight numerical or performance parity. The
+[slice receipt](development/validation/c17-qwen-chat-host-2026-10-09.json)
+records these boundaries and actual commands.
 Selected numerical kernels can remain a narrow disclosed transitional component
 under the existing policy. Full C++ source/toolchain removal is an additional
 required gate in [BACKEND.md](BACKEND.md#c17-milestone-and-complete-c-removal),

@@ -25,7 +25,10 @@ one model's improvement cannot compensate for another model's regression.
 It audits `develop` at `9e793a64`. The separate `feature/reactive-core-inference`
 branch now begins R0/R1 with shared C17 FAIR/SWEEP scheduling and bounded
 completed-return traces. CPU fixture and hardware acceptance are separate;
-owned model control, true async forward and Gufo retirement remain open.
+the first model-family ownership slice extracts Qwen text rendering into C17,
+with 919 byte/refusal cases against the pristine renderer. Tokenization,
+multimodal rendering, model/session and forward control, true async numerical
+execution and whole-engine Gufo retirement remain open.
 Existing Core-19 execution continues on
 its separately frozen runtime. No new forward or reactive speedup is claimed.
 

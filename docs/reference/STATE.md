@@ -1,5 +1,11 @@
 # C17 prefix state, RAM cache and optional SSD
 
+The native C17 text renderer introduces no checkpoint fields or cache format.
+Its CPU gate preserves the previous Qwen prompt bytes and refusal behavior.
+Tokenization stays in the provider; original-weight token/cache/continuation
+acceptance of the new binding remains pending. Rendering selection alone does
+not authorize cache reuse across different model/template identities.
+
 Scheduler policy, revision, trace identities and observation counters are
 core-local control/diagnostic state, outside numerical checkpoints and cache
 identity. Changing FAIR/SWEEP does not change the DS4 payload, invalidate a

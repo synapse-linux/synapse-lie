@@ -57,9 +57,15 @@ with thinking disabled in the current LIE chat path. This is not a general Jinja
 interpreter, and there is currently no arbitrary-template override.
 
 The shared C17 core normalizes message/tool history and correlates tool results
-before rendering. HTTP and direct clients use that same contract. Rendering
-and tokenization remain in the transitional Qwen provider; their C17 migration
-must preserve exact prompt/token semantics and matching cache scope.
+before rendering. HTTP and direct clients use that same contract. The native
+text renderer is now an owned C17 model component (`lie/qwen_chat.h`), selected
+by default with `LIE_C17_CHAT_TEMPLATE=ON`; OFF retains the previous renderer
+as a comparison control. Strict functions keep their JSON syntax guidance.
+The tokenizer, GGUF template recognition, image-prompt renderer and model
+execution remain in the transitional provider. The new text path passes exact
+byte/refusal comparison against the pinned renderer on CPU; original-weight
+token, cache, continuation and performance gates remain pending. Existing
+recorded GPU results and the active Core-19 run use their separately frozen binaries.
 
 ## Directional steering
 

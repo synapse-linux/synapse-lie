@@ -7,6 +7,13 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Native C17 Qwen text prompt rendering, shared by HTTP and direct engine clients,
+  preserves tool-result correlation and strict-function guidance. The default-ON
+  `LIE_C17_CHAT_TEMPLATE` option retains the previous renderer as an OFF control.
+  Byte/refusal parity passes 919 pristine-reference CPU cases; tokenizer,
+  multimodal rendering and model execution remain transitional. Original-weight
+  token/cache/output and performance qualification of this slice remain pending.
+
 - Shared C17 FAIR/SWEEP scheduler controls and bounded opt-in traces for direct
   engine clients. FAIR reconsiders decode between prefill chunks, preserves
   queued admission order and resumes decode after full cache restoration.

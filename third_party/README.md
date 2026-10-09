@@ -38,8 +38,22 @@ resource and performance qualification remains pending.
 The rotating scheduler and bounded trace ring in `src/scheduler.c`, their C17
 contracts and fixtures are first-party MIT code. They do not import upstream
 scheduling or alter the numerical provider; the historical sweep remains a
-qualified-path control. Model/template/tokenizer execution remains delegated
-to the recorded Gufo provider until the separate ownership gates pass.
+qualified-path control. Model/tokenizer execution remains delegated to the
+recorded Gufo provider until the separate ownership gates pass.
+
+The native C17 Qwen text renderer (`src/models/qwen_chat.c`) ports bounded
+prompt formatting from independently fetched official Gufo
+`src/models/qwen/chat_template.cpp` at pin
+`f783fedb9bea2ec7de941f6da4e02f4a4596b29e`. The Gufo MIT notice/license remain
+in [gufo-NOTICE](gufo-NOTICE) and [gufo-LICENSE](gufo-LICENSE), including the
+Qwen reference-template attribution. Existing first-party C17 history
+correlation and strict-tool guidance enter the owned formatter. No DS4 or
+sibling-workspace source is imported. The optional development oracle binds
+pristine renderer/header hashes and compares bytes/refusals without opening
+weights or calling model forward. GGUF recognition, tokenizer, image renderer
+and model controller remain transitional; text-only CPU parity does not
+qualify original-weight tokens, cache continuation or performance. See the
+[source and command receipt](../docs/development/validation/c17-qwen-chat-host-2026-10-09.json).
 
 First-party runtime, tools, tests, ABI and adapter use MIT (`../LICENSE`). The
 owned dense sampler is an attributed C17 port of independently fetched official

@@ -1,5 +1,31 @@
 # Experimental transitional execution ABI 3
 
+## Qwen text rendering ABI 1
+
+`lie/qwen_chat.h` is an additive, transport-independent C17 model component.
+Initialize `lie_qwen_chat_options` with its initializer; the tagged layout and
+configured context (1 through 1,048,576 tokens) must be valid. The renderer
+borrows immutable normalized messages/tools and applies the existing C17
+tool-result correlation. It preserves the current thinking-off Qwen format,
+Unicode stripping, strict-function JSON guidance and generation prefix.
+It is a native family renderer, not a general Jinja interpreter or tokenizer.
+
+`lie_qwen_chat_render` measures before writing. `LIE_BUFFER_SMALL` reports the
+required byte count without changing the output; other refusals preserve both
+output and required count. Success writes exact bytes and a trailing NUL,
+excluded from the count. Borrowed inputs must remain immutable for both passes,
+and output storage must not alias inputs or the required/error destinations.
+Message, tool, call and argument counts use the existing bounded chat contract;
+aggregate input is limited to 32 MiB. The existing conservative estimated-prompt
+bound is retained: the larger of 1 MiB and 128 bytes per configured context token.
+Strict-definition validation uses the shared C17 JSON value parser.
+
+The adapter selects this text path with default-ON `LIE_C17_CHAT_TEMPLATE`; OFF
+retains the original control. GGUF recognition, tokenization, image rendering,
+model/session state and numerical execution remain provider responsibilities.
+The CPU pristine-reference check qualifies bytes/refusals only. Existing
+executor, request, core-info and persisted cache layouts do not change.
+
 ## Scheduling and trace ABI 1
 
 The additive `lie/scheduler.h` contract leaves existing executor, request and
