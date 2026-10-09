@@ -24,7 +24,7 @@
 #define TOKEN_FILE_LIMIT (16u*1024u*1024u)
 typedef struct {
     const char *model,*tokens,*output;
-    uint32_t context,chunk,output_tokens,depth,graphs,ignore_eos,kv_bits,prefill_fp8;
+    uint32_t context,chunk,output_tokens,depth,graphs,ignore_eos,kv_bits,prefill_fp8,ple_on_ssd;
     uint32_t warmups,repetitions,timeout,chunk_explicit,context_explicit;
     uint64_t budget_bytes;
 } options;
@@ -41,7 +41,7 @@ static int integer(const char *s,uint64_t maximum,uint64_t *out) {
 static void usage(FILE *out) {
     fputs("Usage: synapse-lie-bench --backend modelopt --model DIR --tokens FILE "
           "[--context N] [--chunk 256..16384] [--output-tokens N] [--depth 0] "
-          "[--graphs 0|1] [--kv-bits 4|8|16] [--prefill-fp8] [--warmups N] [--repetitions N] "
+          "[--graphs 0|1] [--kv-bits 4|8|16] [--prefill-fp8] [--ple-on-ssd] [--warmups N] [--repetitions N] "
           "[--memory-budget-mib N] [--timeout N] [--ignore-eos] [--output FILE]\n"
           "Physical token IDs only; ModelOpt TP1 text serial, greedy, no MTP/vision. "
           "Original-weight GPU work requires the coordinated lease.\n",out);
@@ -58,6 +58,7 @@ static int parse(int argc,char **argv,options *out) {
         }
         if(!strcmp(key,"--ignore-eos")) {o.ignore_eos=1;continue;}
         if(!strcmp(key,"--prefill-fp8")) {o.prefill_fp8=1;continue;}
+        if(!strcmp(key,"--ple-on-ssd")) {o.ple_on_ssd=1;continue;}
         if(++i==argc)return 0;
         const char *value=argv[i];uint64_t n;
         if(!strcmp(key,"--model"))o.model=value;
@@ -130,7 +131,8 @@ static void diagnostic(const char *stage,lie_status s,const lie_error *e) {
         e?e->message:"");
 }
 static lie_status table_plan(const lie_qwen_modelopt_text_weights *host,
-    const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_pipeline_sizes *pipeline,
+    const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_storage storage,
+    lie_qwen_ple_pipeline_sizes *pipeline,
     lie_qwen_ple_startup_sizes *startup,lie_error *e) {
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(host);
     if(!cfg)return LIE_INVALID;
@@ -141,10 +143,10 @@ static lie_status table_plan(const lie_qwen_modelopt_text_weights *host,
         s=lie_qwen_ple_weights_open_modelopt(index,
             lie_qwen_modelopt_text_weights_ple(host,i),&binding[i],e);
     if(s==LIE_OK && cfg->ple_count) {
-        s=lie_qwen_ple_pipeline_plan_modelopt(host,
-            (const lie_qwen_ple_weights *const *)binding,o,pipeline,e);
-        if(s==LIE_OK)s=lie_qwen_ple_pipeline_startup_plan_modelopt(host,
-            (const lie_qwen_ple_weights *const *)binding,startup,e);
+        s=lie_qwen_ple_pipeline_plan_modelopt_storage(host,
+            (const lie_qwen_ple_weights *const *)binding,o,storage,pipeline,e);
+        if(s==LIE_OK)s=lie_qwen_ple_pipeline_startup_plan_modelopt_storage(host,
+            (const lie_qwen_ple_weights *const *)binding,storage,startup,e);
     }
     for(uint32_t i=cfg->ple_count;i--;)lie_qwen_ple_weights_close(&binding[i]);
     return s;
@@ -210,7 +212,8 @@ static lie_status runtime_options(const lie_qwen_modelopt_text_weights *host,
     o.model=(lie_cuda_modelopt_model_options){
         .abi_version=LIE_CUDA_MODELOPT_MODEL_ABI,
         .struct_bytes=sizeof(o.model),
-        .tables={rows,8,8,host_budget},
+        .tables={rows,8,cli->ple_on_ssd?16u:8u,host_budget},
+        .table_storage=cli->ple_on_ssd?LIE_QWEN_PLE_SSD:LIE_QWEN_PLE_MAPPED,
         .resources={LIE_CUDA_MODELOPT_RESOURCES_ABI,
             sizeof(o.model.resources),cli->depth,cli->chunk,
             receipt->cache_slots,cli->kv_bits==16?0:cli->kv_bits,
@@ -225,14 +228,16 @@ static lie_status runtime_options(const lie_qwen_modelopt_text_weights *host,
             .kept_device_budget_bytes=budget},
         .completion_wake={10,lie_cuda_completion_storage()},
         .metadata_budget_bytes=host_budget,
-        .lock_tables=cfg->ple_count && budget>=receipt->total_bytes_estimate,
+        .lock_tables=cfg->ple_count && !cli->ple_on_ssd &&
+            budget>=receipt->total_bytes_estimate,
         .lock_budget_bytes=budget,
         .total_estimate_bytes=receipt->total_bytes_estimate};
     lie_status s=cold_plan(host,budget,host_budget,&o.model.cold,e);
     if(s!=LIE_OK)return s;
     o.model.cold.prefill_fp8=cli->prefill_fp8;
     lie_qwen_ple_pipeline_sizes tables={0};lie_qwen_ple_startup_sizes startup={0};
-    s=table_plan(host,&o.model.tables,&tables,&startup,e);if(s!=LIE_OK)return s;
+    s=table_plan(host,&o.model.tables,o.model.table_storage,&tables,&startup,e);
+    if(s!=LIE_OK)return s;
     if(cfg->ple_count) {
         o.model.tables.host_budget_bytes=tables.total_bytes;
         o.model.table_startup_budget_bytes=startup.total_bytes;
@@ -297,7 +302,8 @@ static int execute(const options *cli,const lie_qwen_modelopt_text_weights *host
         observation.host_available_bytes:budget;
     if(!budget || !host_budget) {fputs("ModelOpt bench has no admitted memory budget\n",stderr);return 2;}
     lie_capacity_weights weights;
-    s=lie_qwen_capacity_modelopt_weight_plan(host,&weights,&error);
+    s=lie_qwen_capacity_modelopt_weight_plan_storage(host,!cli->ple_on_ssd,
+        &weights,&error);
     if(s!=LIE_OK) {diagnostic("weight capacity",s,&error);return 2;}
     if(observation.host_known && !observation.integrated) {
         uint64_t staging=0;
@@ -379,11 +385,13 @@ static int execute(const options *cli,const lie_qwen_modelopt_text_weights *host
         "\"engine\":\"modelopt-c17\","
         "\"context_window\":%u,\"cache_slots\":%u,\"prompt_tokens\":%u,"
         "\"output_limit\":%u,\"chunk\":%u,\"depth\":%u,\"kv_bits\":%u,\"prefill_fp8\":%u,"
+        "\"ple_storage\":\"%s\","
         "\"weight_bytes_estimate\":%"PRIu64",\"loading_bytes_estimate\":%"PRIu64","
         "\"cache_workspace_bytes_estimate\":%"PRIu64","
         "\"total_bytes_estimate\":%"PRIu64",\"budget_bytes\":%"PRIu64"}\n",
         receipt.context_window,receipt.cache_slots,count,cli->output_tokens,
-        cli->chunk,cli->depth,cli->kv_bits,cli->prefill_fp8,receipt.weight_bytes_estimate,
+        cli->chunk,cli->depth,cli->kv_bits,cli->prefill_fp8,
+        cli->ple_on_ssd?"ssd":"mapped",receipt.weight_bytes_estimate,
         receipt.loading_bytes_estimate,receipt.cache_workspace_bytes_estimate,
         receipt.total_bytes_estimate,budget);
     if(fflush(out)) {free(prompt);return 3;}

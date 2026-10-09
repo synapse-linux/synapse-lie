@@ -52,22 +52,32 @@ typedef struct {
     lie_status status;lie_error error;
 } lie_qwen_ple_startup_state;
 lie_status lie_qwen_ple_pipeline_plan_storage(const lie_qwen_model_weights *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_storage,uint32_t deferred,lie_qwen_ple_pipeline_sizes *,lie_error *);
-/* ModelOpt uses the same mapped-row engine and reactive I/O policy. The
+/* ModelOpt uses the same mapped/SSD row engine and reactive I/O policy. The
  * caller owns every table binding, catalogue, direct queue and wake through
  * checked pipeline close. Tables must follow PLE ordinal and borrow each
- * catalogue n-gram. No SSD mode is selected for the ModelOpt path. */
+ * catalogue n-gram. Existing entry points retain mapped RAM selection. */
+lie_status lie_qwen_ple_pipeline_plan_modelopt_storage(const lie_qwen_modelopt_text_weights *,
+    const lie_qwen_ple_weights *const *,const lie_qwen_ple_pipeline_options *,
+    lie_qwen_ple_storage,lie_qwen_ple_pipeline_sizes *,lie_error *);
 lie_status lie_qwen_ple_pipeline_plan_modelopt(const lie_qwen_modelopt_text_weights *,
     const lie_qwen_ple_weights *const *,const lie_qwen_ple_pipeline_options *,
     lie_qwen_ple_pipeline_sizes *,lie_error *);
 lie_status lie_qwen_ple_pipeline_create_modelopt_deferred(const lie_qwen_modelopt_text_weights *,
     const lie_qwen_ple_weights *const *,lie_io *,lie_wake *,
     const lie_qwen_ple_pipeline_options *,lie_qwen_ple_pipeline **,lie_error *);
+lie_status lie_qwen_ple_pipeline_create_modelopt_deferred_storage(const lie_qwen_modelopt_text_weights *,
+    const lie_qwen_ple_weights *const *,lie_io *,lie_wake *,
+    const lie_qwen_ple_pipeline_options *,lie_qwen_ple_storage,
+    lie_qwen_ple_pipeline **,lie_error *);
 lie_status lie_qwen_ple_pipeline_pin_modelopt(lie_qwen_ple_pipeline *,
     const lie_qwen_modelopt_text_weights *,lie_io *,uint32_t max_rows,lie_error *);
 lie_status lie_qwen_ple_pipeline_create_storage(const lie_qwen_model_weights *,lie_io *,lie_wake *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_storage,uint32_t deferred,lie_qwen_ple_pipeline **,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_plan_storage(const lie_qwen_model_weights *,lie_qwen_ple_storage,lie_qwen_ple_startup_sizes *,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_plan_modelopt(const lie_qwen_modelopt_text_weights *,
     const lie_qwen_ple_weights *const *,lie_qwen_ple_startup_sizes *,lie_error *);
+lie_status lie_qwen_ple_pipeline_startup_plan_modelopt_storage(const lie_qwen_modelopt_text_weights *,
+    const lie_qwen_ple_weights *const *,lie_qwen_ple_storage,
+    lie_qwen_ple_startup_sizes *,lie_error *);
 lie_status lie_qwen_ple_pipeline_startup_bind_modelopt(lie_qwen_ple_pipeline *,
     const lie_qwen_modelopt_text_weights *,lie_error *);
 /* Original complete-table cold startup, separate from sparse row futures.

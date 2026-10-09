@@ -28,6 +28,8 @@ lie_status lie_qwen_capacity_weight_plan_storage(const lie_qwen_model_weights *,
  * head and maps its n-gram tables. */
 lie_status lie_qwen_capacity_modelopt_weight_plan(const lie_qwen_modelopt_text_weights *,
     lie_capacity_weights *,lie_error *);
+lie_status lie_qwen_capacity_modelopt_weight_plan_storage(const lie_qwen_modelopt_text_weights *,
+    uint32_t mapped_tables,lie_capacity_weights *,lie_error *);
 /* Additional resident BF16 group scales and both prompt/decode-MoE row
  * scratch allocations required by ModelOpt's opt-in FP8 prompt branch. The
  * default BF16 estimate is unchanged. No tensor payload or GPU work. */

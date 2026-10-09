@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_MODEL_ABI 9u
+#define LIE_CUDA_MODELOPT_MODEL_ABI 10u
 typedef struct lie_cuda_modelopt_model lie_cuda_modelopt_model;
 typedef enum {
     LIE_MODELOPT_MODEL_TABLES,LIE_MODELOPT_MODEL_INIT_GPU,
@@ -32,6 +32,7 @@ typedef struct {
     lie_wake_options completion_wake;
     uint64_t table_startup_budget_bytes,metadata_budget_bytes;
     uint32_t lock_tables;
+    lie_qwen_ple_storage table_storage;
     uint64_t lock_budget_bytes,total_estimate_bytes;
 } lie_cuda_modelopt_model_options;
 typedef struct {
@@ -43,7 +44,7 @@ typedef struct {
 } lie_cuda_modelopt_model_state;
 /* C17 text-only TP1 startup owner. The client owns an independently opened
  * ModelOpt catalogue, queued CUDA memory, direct I/O queue and shared wake.
- * The owner binds each physical n-gram table, creates its deferred mapped
+ * The owner binds each physical n-gram table, creates its deferred mapped/SSD
  * pipeline, runs the original cold weight order, and then admits primary
  * State/Buffers, direct prefill/decode and a lazy independent serial State
  * with separate eager consumers on that queue. Its source uses no HTTP

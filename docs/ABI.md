@@ -5,11 +5,17 @@ ModelOpt FP8 prompt source update (2026-10-09): face ABI 2 adds an explicit
 opt-in FP8 dispatch and borrowed E4M3 row/scale scratch. Scratch ABI 5 and
 resource ABI 3 account for those arrays only in prompt mode. Cold ABI 2
 selects persistent BF16 group-scale preparation before loading any face;
-model ABI 9 requires the cold/resource precision choices to match, and runtime
+model ABI 10 requires the cold/resource precision choices to match, and runtime
 ABI 2 carries the model options. The default is BF16. ModelOpt's block-FP8
 head retains `lane=True`, even when opt-in is active. The borrowed scale and
 scratch lifetimes are held by the existing resident store and resource ticket.
 These ABI versions are source declarations pending CUDA build/qualification.
+
+ModelOpt model ABI 10 also adds `table_storage` to startup options. Zero
+keeps mapped RAM; opt-in SSD selects the shared sparse PLE reader, allows a
+zero-byte whole-table startup budget and disallows page locking. The
+storage-selected ModelOpt table plan/create/startup APIs preserve the older
+mapped entry points. The benchmark reports `ple_storage` in JSONL.
 
 ModelOpt model ABI 1 borrows an independently opened text catalogue, queued
 CUDA memory, direct I/O queue and shared wake. It owns each mapped table

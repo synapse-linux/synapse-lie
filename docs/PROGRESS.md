@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt SSD PLE client wiring — 2026-10-09
+
+The C17 ModelOpt benchmark now exposes opt-in `--ple-on-ssd` and passes it
+through the shared table planner, deferred model owner, cold startup and
+storage-aware capacity estimate. The SSD route uses sixteen sparse-read
+workers, omits whole-table prefetch/page locking and reports the selected
+storage in JSONL. Mapped RAM remains the default. Strict local C17 syntax
+passes for the changed files with the repository CUDA declaration stub;
+actual CUDA linking and original-weight numerical/performance comparison
+remain pending for this increment.
+
 ## Complete ModelOpt CUDA link — 2026-10-09
 
 The dedicated `.158` Spark configured and linked the complete C17/CUDA

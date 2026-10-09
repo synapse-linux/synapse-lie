@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt SSD PLE selection in the actual client — source conversion, 2026-10-09
+
+The pinned TensorFold engine selects sparse SSD n-gram reads with
+`--ple-on-ssd`; the ModelOpt C17 benchmark previously exposed only mapped
+tables even though the shared SSD reader existed. `synapse-lie-bench
+--backend modelopt --ple-on-ssd` now carries the choice through table planning,
+deferred construction, cold startup, admission and JSONL metadata. The
+selected path uses sixteen gather workers, omits mapped table pages from the
+indexed capacity estimate, skips whole-table startup reads and page locks,
+and leaves SSD off by default. The existing ModelOpt table APIs retain their
+mapped default; new storage-selected variants and Model ABI 10 carry the
+opt-in through the shared inference core. This is source wiring with local
+strict C17 syntax only; neither the previous `.158` linked binary nor any
+original-weight run qualifies this branch.
+
 ## Complete ModelOpt CUDA build — 2026-10-09
 
 The dedicated `.158` Spark compiled and linked the full C17/CUDA

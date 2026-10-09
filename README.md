@@ -10,10 +10,14 @@ requested window up to the checkpoint's native limit when memory fits;
 client's `--kv-bits 16|8|4` selects BF16, INT8 or INT4 cache storage and
 feeds the same mode into context admission and the CUDA State binding. The
 client connects the header-only one-GPU weight estimate, capacity search,
-mapped tables, cold loading, reactive I/O/GPU wake and independent serial
+mapped tables or opt-in `--ple-on-ssd`, cold loading, reactive I/O/GPU wake and independent serial
 State. The complete CUDA benchmark executable now compiles and links on the
 dedicated `.158` Spark; original-weight numerical equality, memory fit and
 performance remain pending.
+The ModelOpt SSD selection uses the shared sixteen-worker sparse PLE reader,
+skips whole-table startup reads and excludes mapped table pages from the
+capacity estimate. This new client wiring has only passed local C17 syntax;
+the previously linked binary predates it.
 MXFP8 faces now resolve the pinned prompt GEMM versus lane GEMM predicate on
 their resident scale bytes during cold preparation, before the warm prompt.
 The optional `--prefill-fp8` path now selects E4M3 row quantization and the

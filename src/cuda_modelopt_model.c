@@ -78,7 +78,10 @@ lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *
        o->cold.prefill_fp8!=o->resources.prefill_fp8 ||
        !lie_modelopt_sampling_equal(&o->prefill.sampling,&o->decode.sampling) ||
        o->lock_tables>1 ||
-       (cfg->ple_count && (!direct || !o->table_startup_budget_bytes ||
+       (o->table_storage!=LIE_QWEN_PLE_MAPPED && o->table_storage!=LIE_QWEN_PLE_SSD) ||
+       (o->table_storage==LIE_QWEN_PLE_SSD && o->lock_tables) ||
+       (cfg->ple_count && (!direct ||
+           (o->table_storage==LIE_QWEN_PLE_MAPPED && !o->table_startup_budget_bytes) ||
            o->tables.max_rows<max_rows || !o->tables.slots)) ||
        (o->lock_tables && (!cfg->ple_count ||
            o->lock_budget_bytes<o->total_estimate_bytes)))
@@ -107,9 +110,9 @@ lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *
             if(s!=LIE_OK)return s;
             ++r->binding_count;
         }
-        s=lie_qwen_ple_pipeline_create_modelopt_deferred(catalogue,
+        s=lie_qwen_ple_pipeline_create_modelopt_deferred_storage(catalogue,
             (const lie_qwen_ple_weights *const *)r->bindings,direct,wake,
-            &o->tables,&r->tables,e);
+            &o->tables,o->table_storage,&r->tables,e);
         if(s!=LIE_OK)return s;
         s=lie_qwen_ple_pipeline_startup_enable(r->tables,
             o->table_startup_budget_bytes,e);

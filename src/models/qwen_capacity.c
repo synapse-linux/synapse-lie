@@ -86,12 +86,16 @@ lie_status lie_qwen_capacity_weight_plan_storage(const lie_qwen_model_weights *m
     uint32_t mtp,uint32_t mapped_tables,lie_capacity_weights *out,lie_error *e) {
     return weight_plan_index(lie_qwen_model_weights_index(model),mtp,mapped_tables,out,e);
 }
-lie_status lie_qwen_capacity_modelopt_weight_plan(const lie_qwen_modelopt_text_weights *model,
-    lie_capacity_weights *out,lie_error *e) {
+lie_status lie_qwen_capacity_modelopt_weight_plan_storage(const lie_qwen_modelopt_text_weights *model,
+    uint32_t mapped_tables,lie_capacity_weights *out,lie_error *e) {
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(model);
     if(!cfg || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT)
         return fail(e,LIE_INVALID,"ModelOpt capacity needs a text catalogue");
-    return weight_plan_index(lie_qwen_modelopt_text_weights_index(model),0,1,out,e);
+    return weight_plan_index(lie_qwen_modelopt_text_weights_index(model),0,mapped_tables,out,e);
+}
+lie_status lie_qwen_capacity_modelopt_weight_plan(const lie_qwen_modelopt_text_weights *model,
+    lie_capacity_weights *out,lie_error *e) {
+    return lie_qwen_capacity_modelopt_weight_plan_storage(model,1,out,e);
 }
 static lie_status modelopt_fp8_face_extra(const lie_qwen_dense_face *face,
     uint64_t *resident,uint32_t *largest_k,lie_error *e) {

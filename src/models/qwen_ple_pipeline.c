@@ -128,14 +128,19 @@ lie_status lie_qwen_ple_pipeline_plan_storage(const lie_qwen_model_weights *m,co
     if(!out)return fail(e,LIE_INVALID,"Missing storage-selected PLE plan");
     pipeline_layout p;lie_status r=layout(m,NULL,0,o,deferred,storage,&p,e);if(r==LIE_OK)*out=p.sizes;return r;
 }
+lie_status lie_qwen_ple_pipeline_plan_modelopt_storage(const lie_qwen_modelopt_text_weights *m,
+    const lie_qwen_ple_weights *const *tables,const lie_qwen_ple_pipeline_options *o,
+    lie_qwen_ple_storage storage,lie_qwen_ple_pipeline_sizes *out,lie_error *e) {
+    uint32_t count;lie_status r=modelopt_set(m,tables,&count,e);if(r!=LIE_OK)return r;
+    if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt table pipeline plan output");
+    pipeline_layout p;r=layout(NULL,tables,count,o,1,storage,&p,e);
+    if(r==LIE_OK)*out=p.sizes;
+    return r;
+}
 lie_status lie_qwen_ple_pipeline_plan_modelopt(const lie_qwen_modelopt_text_weights *m,
     const lie_qwen_ple_weights *const *tables,const lie_qwen_ple_pipeline_options *o,
     lie_qwen_ple_pipeline_sizes *out,lie_error *e) {
-    uint32_t count;lie_status r=modelopt_set(m,tables,&count,e);if(r!=LIE_OK)return r;
-    if(!out)return fail(e,LIE_INVALID,"Missing ModelOpt table pipeline plan output");
-    pipeline_layout p;r=layout(NULL,tables,count,o,1,LIE_QWEN_PLE_MAPPED,&p,e);
-    if(r==LIE_OK)*out=p.sizes;
-    return r;
+    return lie_qwen_ple_pipeline_plan_modelopt_storage(m,tables,o,LIE_QWEN_PLE_MAPPED,out,e);
 }
 static lie_status read_rows(const lie_io_task *task,const void *key,size_t bytes,uint32_t slot,void *context,lie_error *e) {
     table *t=context;
@@ -191,11 +196,18 @@ lie_status lie_qwen_ple_pipeline_create_deferred(const lie_qwen_model_weights *m
     const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_pipeline **out,lie_error *e) {
     return create(m,NULL,NULL,0,direct,wake,o,1,LIE_QWEN_PLE_MAPPED,out,e);
 }
+lie_status lie_qwen_ple_pipeline_create_modelopt_deferred_storage(const lie_qwen_modelopt_text_weights *m,
+    const lie_qwen_ple_weights *const *tables,lie_io *direct,lie_wake *wake,
+    const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_storage storage,
+    lie_qwen_ple_pipeline **out,lie_error *e) {
+    uint32_t count;lie_status r=modelopt_set(m,tables,&count,e);if(r!=LIE_OK)return r;
+    return create(NULL,m,tables,count,direct,wake,o,1,storage,out,e);
+}
 lie_status lie_qwen_ple_pipeline_create_modelopt_deferred(const lie_qwen_modelopt_text_weights *m,
     const lie_qwen_ple_weights *const *tables,lie_io *direct,lie_wake *wake,
     const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_pipeline **out,lie_error *e) {
-    uint32_t count;lie_status r=modelopt_set(m,tables,&count,e);if(r!=LIE_OK)return r;
-    return create(NULL,m,tables,count,direct,wake,o,1,LIE_QWEN_PLE_MAPPED,out,e);
+    return lie_qwen_ple_pipeline_create_modelopt_deferred_storage(m,tables,direct,wake,o,
+        LIE_QWEN_PLE_MAPPED,out,e);
 }
 lie_qwen_ple_storage lie_qwen_ple_pipeline_storage(const lie_qwen_ple_pipeline *p) {
     if(p)for(uint32_t i=0;i<p->count;++i)if(p->tables[i].storage==LIE_QWEN_PLE_SSD)return LIE_QWEN_PLE_SSD;
@@ -264,10 +276,15 @@ lie_status lie_qwen_ple_pipeline_startup_plan_storage(const lie_qwen_model_weigh
     if(!c)return fail(e,LIE_INVALID,"Missing original table startup configuration");
     return startup_plan_tables(m,NULL,c->ple_count,storage,out,e);
 }
+lie_status lie_qwen_ple_pipeline_startup_plan_modelopt_storage(const lie_qwen_modelopt_text_weights *m,
+    const lie_qwen_ple_weights *const *tables,lie_qwen_ple_storage storage,
+    lie_qwen_ple_startup_sizes *out,lie_error *e) {
+    uint32_t count;lie_status r=modelopt_set(m,tables,&count,e);if(r!=LIE_OK)return r;
+    return startup_plan_tables(NULL,tables,count,storage,out,e);
+}
 lie_status lie_qwen_ple_pipeline_startup_plan_modelopt(const lie_qwen_modelopt_text_weights *m,
     const lie_qwen_ple_weights *const *tables,lie_qwen_ple_startup_sizes *out,lie_error *e) {
-    uint32_t count;lie_status r=modelopt_set(m,tables,&count,e);if(r!=LIE_OK)return r;
-    return startup_plan_tables(NULL,tables,count,LIE_QWEN_PLE_MAPPED,out,e);
+    return lie_qwen_ple_pipeline_startup_plan_modelopt_storage(m,tables,LIE_QWEN_PLE_MAPPED,out,e);
 }
 lie_status lie_qwen_ple_pipeline_startup_enable(lie_qwen_ple_pipeline *p,uint64_t budget,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;
@@ -325,7 +342,9 @@ lie_status lie_qwen_ple_pipeline_startup_bind_modelopt(lie_qwen_ple_pipeline *p,
         return fail(e,LIE_INVALID,"ModelOpt table startup cannot bind this weight load");
     for(uint32_t i=0;i<p->count;++i) {
         const table *t=p->tables+i;
-        if(!t->page_ranges || !t->page_count || t->host || t->pages)
+        if((p->storage==LIE_QWEN_PLE_SSD?
+            (t->page_ranges || t->page_count):(!t->page_ranges || !t->page_count)) ||
+           t->host || t->ssd || t->pages)
             return fail(e,LIE_INVALID,"ModelOpt table startup construction is incomplete");
     }
     return LIE_OK;
