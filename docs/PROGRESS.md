@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM long-context memory envelope — 2026-10-09 UTC
+
+Source and the existing CPU planner probe put the full original GGUF mapping,
+persistent state and batch workspace at a nominal 106.274 GiB for 1M context.
+The .157 Q2 R6 admission snapshot recorded 124.933 GiB physical memory, but
+the difference is not a measured free-memory or GPU allocation margin.
+The whole 96.5 GB file is host-registered and the 2 GiB score buffer is
+preallocated and zeroed at session open. Original-model fit above 16K remains
+unverified. The next GLM window should measure session-open allocations at
+the agreed 128K and 256K points before a 1M attempt.
+[Source audit and limitations](GLM53-LONG-CONTEXT-MEMORY.md).
+
 ## GLM exact hierarchical selector option beyond 128K — 2026-10-09 UTC
 
 An offline 16K-pool partition design retains the existing finite score order:

@@ -1,0 +1,47 @@
+{
+  "schema": "synapse-lie.glm53-long-context-memory-budget-audit.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline source and existing CPU planner evidence; no GLM GPU run, model load, memory-fit or performance qualification",
+  "sources_sha256": {
+    "src/gguf.c": "521bc18bdfbcacaff870a1d2f67d32d03887232ccff0f2a6f7c67ce98e53284a",
+    "src/models/glm53.c": "18c70e0ce5e9e11caa4020961702469da42a3b30fd0aea6c2cacf88b86eedf41",
+    "src/models/glm53/session.c": "bbe43f1ce4053a7ca68fca32fa0929e671ed2d63535d94a8d107f4e1c7f64f4b",
+    "src/models/glm53/gpu.hip.cpp": "93df97536eabb980605e0210c740ada5b42d7e9cf584057a62315e810c288b7b",
+    "src/models/glm53/numeric.hip.inc": "d04259111f5f3e46149a9b4a62d7ae320619fc8d18154594882a2b6074d87ebd",
+    "src/models/glm53/batch_layout.c": "fdc45fd4483e1a040d79239e5c5b0e185551f6ddc92418610f2e6193524b63a7",
+    "src/models/glm53/index_plan.c": "9bd4556f170798a9edf159ee17a608fa4f3fbb7e08f650186e8979ea9ce3be39"
+  },
+  "existing_cpu_workspace_probe": "evidence/glm53-index-long-context-layout-r1.json",
+  "existing_model_file_stat": "config/glm53-compatibility-audit.json",
+  "weight_mapping": {
+    "gguf_file_bytes": 96505816384,
+    "mechanism": "One MAP_PRIVATE read-only mapping of the complete GGUF, followed by hipHostRegisterMapped of the same full-file range and hipHostGetDevicePointer; tensor bindings are views into that registration",
+    "qualification_limit": "The mapped-file byte count is not a measured resident-memory or separate VRAM allocation"
+  },
+  "state_formula": {
+    "kda_bytes": 152633344,
+    "latent_bytes": "11 * context * 512 * 2",
+    "pooled_bytes": "11 * ceil(context / 4) * 128 * 2",
+    "tail_bytes": 45056,
+    "token_logits_bytes": "align8(context * 4) + 154880 * 4"
+  },
+  "rows": [
+    {"context": 16384, "persistent_state_bytes": 349447168, "batch_workspace_bytes": 2783761156, "full_gguf_plus_state_plus_workspace_bytes": 99639024708},
+    {"context": 131072, "persistent_state_bytes": 1722491904, "batch_workspace_bytes": 3018642180, "full_gguf_plus_state_plus_workspace_bytes": 101246950468},
+    {"context": 262144, "persistent_state_bytes": 3291685888, "batch_workspace_bytes": 3287077636, "full_gguf_plus_state_plus_workspace_bytes": 103084579908},
+    {"context": 1048576, "persistent_state_bytes": 12706849792, "batch_workspace_bytes": 4897690372, "full_gguf_plus_state_plus_workspace_bytes": 114110356548}
+  ],
+  "one_milllion_context": {
+    "score_buffer_bytes": 2147483648,
+    "score_buffer_allocation_timing": "Allocated and zeroed with hipMalloc/hipMemsetAsync during session open even before the first sparse prefill chunk",
+    "score_stride": "capacity / 4 pooled rows per query, including early causal chunks",
+    "single_buffer_limit_bytes": 2147483648,
+    "nominal_sum_gib": 106.273551,
+    "observed_157_memtotal_source": "Read-only Q2 R6 admission preflight, ../core-reasoning/evidence/halo-original-core19-q2-full-20261009-r6/watcher-observation.json",
+    "observed_157_memtotal_kb": 131001516,
+    "observed_157_memtotal_bytes": 134145552384,
+    "nominal_sum_below_memtotal_bytes": 20035195836,
+    "interpretation_limit": "This is only an allocation-envelope comparison to total system memory. It is not free memory, available device allocation, peak RSS, a reservation, or evidence that a 1M original-model session can open or run. HIP/driver and host staging, one-token buffers, rollback, page cache, other workloads and possible memory-domain accounting are excluded."
+  },
+  "next_gate": "When a GLM GPU window is separately admitted, measure original-model session-open peak host/device memory at 128K and 256K before attempting 1M. Record weight registration and each state/workspace allocation separately; only then decide whether to shrink, tile or lazily allocate GB_SCORES. Any score-buffer change must preserve the current score stride, scalar/WMMA producer, preview, exact refinement and final selector semantics."
+}
