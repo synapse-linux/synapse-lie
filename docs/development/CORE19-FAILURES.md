@@ -131,6 +131,16 @@ current Q2 numerical execution is correct or identify why it emits long thoughts
 
 ### Implemented locally after this audit
 
+The complete retained Q2 numerical provider is integrated at `900f5914`.
+Matched direct corpus walks recover PP from 481–497 to 1,503–1,590 token/s
+and TG from 21.77–21.85 to 27.42–27.65 token/s through 8K. Identical physical
+inputs, allocation, chunk and timing contracts confirm that the missing
+optimized path accounts for the major performance gap. This does not attribute
+the smaller remaining differences to any single component. Output IDs and
+logits differ from the format-only provider; task quality and optimized C2
+parity remain open. [Full results and evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#q2-optimized-corpus-walk-through-8k--october-9).
+The earlier unresolved-throughput discussion below is historical.
+
 The shared core now has an explicit, default-disabled reasoning token budget,
 with model-declared closing IDs processed through actual inference, AR/MTP burst
 boundaries and normal reactive credits. Chat/Responses expose the same policy.
@@ -143,8 +153,11 @@ Original-weight quality and performance with forced closure remain pending.
 The [optional Harbor patch](../../compat/harbor-recovery/README.md) implements
 attempt accounting, bounded recovery, thought-only classification, typed
 Responses reasoning and explicit schema forwarding. Twelve synthetic patched-
-method controls pass. It is not installed on `.157`, and full LiteLLM/Harbor
-integration is unqualified. The historical run and benchmark profile are intact.
+method controls pass, followed by six real SDK loopback controls in an isolated
+Harbor copy. The installed package and historical benchmark remain unchanged.
+The original-weight recovery diagnostic passes its first two cases before
+intentional interruption for the direct benchmark; the complete task/recovery
+profile is not yet qualified.
 
 For the throughput concern, the October 8 [current-provider receipt](validation/develop-q2-halo-functional-2026-10-08.json)
 contains Q2 walk-auto **21.460–21.787 t/s**, replay **21.925–21.944 t/s** and

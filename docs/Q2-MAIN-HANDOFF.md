@@ -34,9 +34,22 @@ and one measured walk. Prefill/decode exclude checkpoint/restore:
 | 8192 | 2048 | 4.160584 | 492.239 | 5.871893 | 21.799 |
 
 The missing throughput reproduces without HTTP or Harbor. The new composition
-builds with HIP on the host and passes source/CPU/sanitizer checks; matched
-post-integration GPU timing and task-quality qualification remain pending at
-this checkpoint. Inherited numerical/quality limits below remain visible.
+builds with HIP on the host and passes source/CPU/sanitizer checks. Its matched
+original-Q2 walk now measures PP 1,590.477/1,512.515/1,513.096/1,502.603 and
+TG 27.422/27.515/27.648/27.482 token/s at the four respective frontiers.
+Both windows pass independent review and strong closure. The
+[complete comparison and reproduction command](benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#q2-optimized-corpus-walk-through-8k--october-9)
+link the full raw evidence. One walk per arm is not a variance study.
+Logits and output IDs differ from the format-only implementation at all four
+points; task-quality, optimized C1/C2 parity and other-model gates remain open.
+
+The source owner confirms `feature/integrate-antirez-qwen` at `e3c3b4e5` as
+the handoff reference. Its final retained numerical manifest has SHA-256
+`e813f6f7937cb4c0fa01e9dcfcc1dca081e6a60273c6d93d7a6ecacce8f3c666`;
+there is no later promoted numerical provider. The current integration rebuilds
+the corresponding MMQ source alongside the provider, preserving the selected
+file dialects and compile flags; it does not import the old binary archive.
+Inherited numerical/quality limits below remain visible.
 
 ## Previous format-only integration
 

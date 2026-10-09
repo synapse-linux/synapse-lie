@@ -7,10 +7,14 @@ The complete retained Q2 numerical source is now composed with the current
 core, replacing the previous format-only selection by default. The explicit
 OFF build remains available. Source hashes cover all 21 numeric files and
 the current features; GPU-masked provider and server/bench builds pass locally.
-The fresh `.157` corpus-walk baseline through 8K measures 481–497 PP and
-21.77–21.85 TG token/s, confirming the slowdown outside HTTP/Harbor. Matched
-optimized GPU timing and task-quality qualification are pending. See the
-[integration and complete baseline table](Q2-MAIN-HANDOFF.md).
+The matched `.157` corpus walks through 8K improve from 481–497 to
+1,503–1,590 PP token/s and from 21.77–21.85 to 27.42–27.65 TG token/s.
+Both use identical physical inputs/profile, one walk and zero warmup. This
+isolates the slowdown outside HTTP/Harbor and recovers the retained numerical
+path. Output IDs/logits differ between implementations; task quality, optimized
+C1/C2 parity and other-model regressions remain open. Both windows pass review
+and strong closure, with five original FDs released and four notices delivered.
+See the [complete table and reproduction command](benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#q2-optimized-corpus-walk-through-8k--october-9).
 
 Pipeline diagnostics now publish on normal ticks and completion, including
 standalone Prometheus; the new regression fails on the prior server and passes

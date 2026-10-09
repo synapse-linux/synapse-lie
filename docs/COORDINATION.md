@@ -1,5 +1,34 @@
 # DS4 / synapse-lie coordination
 
+## Matched Q2 corpus walks through 8K closed — 2026-10-09
+
+The format-only baseline `halo-q2-corpus8k-baseline-20261009-r1` (manifest
+`9d7765b025ac2a5b6a72504655c6402594fd79db41950a7f7064f7e5e78db093`)
+and complete optimized `halo-q2-corpus8k-optimized-20261009-r1` (manifest
+`1263ca4f6ceec2f1a76ea6a0a4062a3fe752274086717d785d46417dbfdecf8c`)
+each pass four-peer exact non-use, fresh global and in-lease checks, original
+Q2 inference, independent collection/review and strong closure. All workload
+and review exits are 0; no task/HTTP/container or remote compilation occurs.
+Both use the same native corpus-walk-v2 profile through 8K, C1 AR/TG128,
+chunk2048/context133760, zero warmup and one walk. The CPU/SSD guards do not trip.
+
+Baseline release is `ac101f1c770d90e4c1856a25410f73d5bc9ab1d6179bd6b85a73ea7539d2352c`,
+strong closure `e8def69738ec137dd11c211658ec40bc2b0aa363db986b79545dba6a28a7c632`.
+Optimized release at 14:47:27 UTC is
+`792ce0020611258b302246fd396718424e00f2e6ee1c3f497fee7bd6f08f5dc7`,
+strong closure `e11b1dc0530c722f82a9b49290660c6eb17cc051ba23e7160311c2b94b78722f`.
+Both verify two process/group scans, empty KFD, unchanged original model stats,
+free ports and all five original leases released; four final notices per window
+are delivered. Root has no job, FD, lease, waiter or reservation on `.157`.
+The [portable receipt](development/validation/q2-optimized-corpus8k-2026-10-09.json)
+retains both raw walks and all closure evidence; it grants no future window.
+
+After closure root explicitly declares non-use only for peer GLM r3 manifest
+`9fe9a6b4ea4103391fd8f3c9baa942ead61565c6a63d0818f7789ab9de44a84a`,
+through staging, its eight commands, collection/hash/review, process/group/container
+closure, original-five-FD release and four notices. GLM still owns its fresh
+admission checks against the optimized-Q2 predecessor; this is not admission.
+
 ## Remaining-task window interrupted and strongly closed — 2026-10-09
 
 `halo-eos-core19-q2-remaining-20261009-r1`, manifest
