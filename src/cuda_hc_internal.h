@@ -15,6 +15,8 @@ lie_status lie_cuda_hc_norm_down_guard(const lie_cuda_hc_args *,uint32_t,lie_cud
 lie_status lie_cuda_hc_up_mix_guard(const lie_cuda_hc_args *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_hc_norm(const lie_cuda_hc_args *,lie_error *);
 lie_status lie_cuda_hc_act(const lie_cuda_hc_args *,uint32_t parts,lie_error *);
+/* F32 down result from bf16.matmul(f32=True): divide before BF16 rounding. */
+lie_status lie_cuda_hc_act_f32(const lie_cuda_hc_args *,lie_error *);
 lie_status lie_cuda_hc_mix(const lie_cuda_hc_args *,lie_error *);
 lie_status lie_cuda_hc_norm_guard(const lie_cuda_hc_args *,lie_cuda_span,lie_error *);
 lie_status lie_cuda_hc_act_guard(const lie_cuda_hc_args *,uint32_t parts,lie_cuda_span,lie_error *);

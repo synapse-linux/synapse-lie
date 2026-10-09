@@ -95,7 +95,7 @@ lie_status lie_cuda_modelopt_hc_enqueue(const lie_cuda_modelopt_hc_args *a,lie_e
     lie_cuda_qwen_bf16_mm_args down,up;mm_args(a,&down,&up);
     s=lie_cuda_hc_norm(&glue,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen_bf16_mm_enqueue(&down,e);if(s!=LIE_OK)return s;
-    s=lie_cuda_hc_act(&glue,1,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_hc_act_f32(&glue,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen_bf16_mm_enqueue(&up,e);if(s!=LIE_OK)return s;
     return lie_cuda_hc_mix(&glue,e);
 }

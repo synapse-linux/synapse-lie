@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt BF16 HC rounding order — 2026-10-09
+
+Source comparison found a numerical divergence in the BF16 hyper-connection
+readout. Pinned `forward.py::_readout_b16` requests an F32 down projection,
+and `glue.py::_hc_act` divides that F32 value by the stream count before its
+first BF16 rounding. Native `hc.cu::act_scalar` rounded the F32 value first.
+The ModelOpt caller now selects a no-input-rounding activation for both the
+SiLU and inject lanes; the shared QMM activation keeps its existing rounding
+order. Strict C17 syntax and `git diff --check` pass locally. CUDA compilation,
+original-weight numerical comparison and performance measurement remain
+postponed; this source fix alone does not establish whole-model 1:1 parity.
+
 ## ModelOpt CUDA launch ownership under C workers — 2026-10-09
 
 The native QMMf, prompt and W8 prompt wrappers now keep their one-time

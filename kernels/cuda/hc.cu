@@ -143,7 +143,7 @@ __global__ void norm512(const B *h,const float *pss,const float *scale,B *out,fl
     float sum=lie_hc_reduction::sum32_four(y);
     if(!(t&7))xs[at/32]=sum;
 }
-template<bool GUARDED>
+template<bool GUARDED,bool ROUND_INPUT>
 __global__ void act_scalar(const void *down,B *activation,float *xs,B *inject,unsigned rows,unsigned low,unsigned streams,
                     unsigned has_inject,unsigned prefill,unsigned parts,const unsigned *guard) {
     if constexpr (GUARDED) { if (*guard) return; }
@@ -153,7 +153,11 @@ __global__ void act_scalar(const void *down,B *activation,float *xs,B *inject,un
         if (i<low) {
             size_t at=(size_t)row*n+i;
             if (prefill) v=__bfloat162float(((const B*)down)[at]);
-            else { v=((const float*)down)[at];for (unsigned p=1;p<parts;++p) v+=((const float*)down)[(size_t)p*rows*n+at];v=bf(v); }
+            else {
+                v=((const float*)down)[at];
+                for (unsigned p=1;p<parts;++p)v+=((const float*)down)[(size_t)p*rows*n+at];
+                if constexpr(ROUND_INPUT)v=bf(v);
+            }
             v=bf(lie_triton_f32::divide(v,(float)streams));v=bf(lie_triton_f32::silu(v));activation[(size_t)row*low+i]=__float2bfloat16_rn(v);
         }
         float sum=sum32_leader(v);if (!(t%32) && i<low) xs[(size_t)row*(low/32)+i/32]=sum;
@@ -161,7 +165,11 @@ __global__ void act_scalar(const void *down,B *activation,float *xs,B *inject,un
     if (has_inject && t<streams) {
         size_t at=(size_t)row*n+low+t;float v;
         if (prefill) v=__bfloat162float(((const B*)down)[at]);
-        else { v=((const float*)down)[at];for (unsigned p=1;p<parts;++p) v+=((const float*)down)[(size_t)p*rows*n+at];v=bf(v); }
+        else {
+            v=((const float*)down)[at];
+            for (unsigned p=1;p<parts;++p)v+=((const float*)down)[(size_t)p*rows*n+at];
+            if constexpr(ROUND_INPUT)v=bf(v);
+        }
         v=bf(lie_triton_f32::divide(v,(float)streams));inject[row*streams+t]=__float2bfloat16_rn(2.f*bf(sig(v)));
     }
 }
@@ -250,7 +258,8 @@ template<bool GUARDED> lie_status norm_launch(const lie_cuda_hc_args *a,const un
         norm512<GUARDED><<<dim3(a->rows,a->dims*a->streams/512),128,0,stream>>>(ptr<B>(a,LIE_HC_H),ptr<float>(a,LIE_HC_PSS),ptr<float>(a,LIE_HC_SCALE),ptr<B>(a,LIE_HC_NORMED),ptr<float>(a,LIE_HC_NORM_SUMS),a->dims,a->streams,a->epsilon,1.f/(float)a->dims,guard);
     return result(cudaGetLastError(),e);
 }
-template<bool GUARDED> lie_status act_launch(const lie_cuda_hc_args *a,unsigned parts,const unsigned *guard,lie_error *e) {
+template<bool GUARDED,bool ROUND_INPUT=true>
+lie_status act_launch(const lie_cuda_hc_args *a,unsigned parts,const unsigned *guard,lie_error *e) {
     cudaStream_t stream=(cudaStream_t)a->stream;
     if(a->low==320 && a->streams==4 && (a->prefill || parts==32)) {
 #define RUN(P,I) act320<GUARDED,P,I><<<a->rows,128,0,stream>>>(ptr<void>(a,LIE_HC_DOWN),ptr<B>(a,LIE_HC_ACT),ptr<float>(a,LIE_HC_ACT_SUMS),ptr<B>(a,LIE_HC_INJECT),a->rows,guard)
@@ -258,7 +267,7 @@ template<bool GUARDED> lie_status act_launch(const lie_cuda_hc_args *a,unsigned 
         else {if(a->has_inject) {RUN(false,true);}else {RUN(false,false);}}
 #undef RUN
     } else
-        act_scalar<GUARDED><<<a->rows,128,0,stream>>>(ptr<void>(a,LIE_HC_DOWN),ptr<B>(a,LIE_HC_ACT),ptr<float>(a,LIE_HC_ACT_SUMS),ptr<B>(a,LIE_HC_INJECT),a->rows,a->low,a->streams,a->has_inject,a->prefill,parts,guard);
+        act_scalar<GUARDED,ROUND_INPUT><<<a->rows,128,0,stream>>>(ptr<void>(a,LIE_HC_DOWN),ptr<B>(a,LIE_HC_ACT),ptr<float>(a,LIE_HC_ACT_SUMS),ptr<B>(a,LIE_HC_INJECT),a->rows,a->low,a->streams,a->has_inject,a->prefill,parts,guard);
     return result(cudaGetLastError(),e);
 }
 template<bool GUARDED> lie_status mix_launch(const lie_cuda_hc_args *a,const unsigned *guard,lie_error *e) {
@@ -285,6 +294,16 @@ extern "C" lie_status lie_cuda_hc_norm(const lie_cuda_hc_args *a,lie_error *e) {
 }
 extern "C" lie_status lie_cuda_hc_act(const lie_cuda_hc_args *a,uint32_t parts,lie_error *e) {
     return act_launch<false>(a,parts,nullptr,e);
+}
+extern "C" lie_status lie_cuda_hc_act_f32(const lie_cuda_hc_args *a,lie_error *e) {
+    if(!a || a->prefill) {
+        if(e)std::snprintf(e->message,sizeof(e->message),"F32 HC activation requires a decode-layout down projection");
+        return LIE_INVALID;
+    }
+    // TensorFold _readout_b16 passes the BF16 matmul's F32 result directly to
+    // _hc_act: divide first, then round to BF16. QMM's path keeps its earlier
+    // BF16 rounding in lie_cuda_hc_act.
+    return act_launch<false,false>(a,1,nullptr,e);
 }
 extern "C" lie_status lie_cuda_hc_mix(const lie_cuda_hc_args *a,lie_error *e) {
     return mix_launch<false>(a,nullptr,e);
