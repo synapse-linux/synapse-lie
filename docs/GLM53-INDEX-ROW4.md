@@ -25,6 +25,32 @@ private bytes. Disabling row-loop unrolling reduced row4 SGPR use from 52
 to 40 without changing its 43 VGPR. This occupancy cost makes GPU timing
 essential before treating the lower CTA count as a win.
 
+This is a follow-up to the retained [group4 trial](GLM53-INDEX-SCORE-GROUP4.md),
+not an untested idea introduced in isolation. Its register variant passed
+15 synthetic DSA cases with byte-exact scores/state, but an original-model
+run produced no job record after 372 seconds and ended with child exit -9;
+there is no rate to compare. That variant held all four heads' query lanes
+in registers across a row loop (69 VGPR, 640 B LDS). Its unrun shared-query
+alternative used 52 VGPR and 17,024 B LDS. The current layout holds only
+one head's query lanes at a time, stages four keys in 2,560 B LDS, and
+computes all four row dots before one final block barrier. It uses 43 VGPR,
+with two source-level block barriers per CTA rather than up to eight in the
+old register row loop. These differences explain why its static resource
+profile is better; they do not establish a speedup. The separate
+[query4 trial](GLM53-INDEX-QUERY4.md) grouped the other axis and was 8.62%
+slower on the original 16K-shaped component, so it is not a performance
+reference for this row4 candidate.
+
+The saved scalar 16K trace attributes about 5.03 seconds to index scoring
+out of roughly 63 seconds of complete prefill. Even an impossible zero-cost
+row4 scorer could save no more than that scorer time at the measured 16K
+point. The bounded WMMA scorer has already shown a larger component gain
+and a single matched 16K full-model result, though its numerical envelope
+is unproved for arbitrary inputs. Row4's main possible role is an exact-F32
+fallback or a long-context path if direct timings support it. A full-model
+run before a direct same-input component comparison would repeat the old
+group4 trial's inconclusive path. [Prior-trial audit](../evidence/glm53-index-row4-prior-trial-audit-r1.json).
+
 With GPU devices masked, CMake configuration and the `lie_glm53_gpu` plus
 existing DSA fixture builds exit 0. The first build exited 2 because a HIP
 launch macro straddled a preprocessor branch; the second exited 2 because the
@@ -35,9 +61,11 @@ continues to refuse SSH on port 22. Q2's r4 window owns the .157 handover;
 GLM declared exact non-use and will not stage this candidate there.
 
 The initial numerical gate is the existing DSA batch fixture on an admitted
-nonperformance GPU. Only after byte equality would a same-host/same-input
-C1 16K comparison and long-context score timing justify promotion. The saved
-lossless three-arm rate plan uses older SHA-pinned binaries and is unaffected.
+nonperformance GPU. Next compare the one-row and row4 score kernels directly
+on identical 16K-shaped inputs before considering an original-model C1
+comparison; a 128K-shaped component can then test the scaling hypothesis.
+The saved lossless three-arm rate plan uses older SHA-pinned binaries and is
+unaffected.
 
 [Local build and source receipt](../evidence/glm53-index-row4-local-r1.json),
 [coordination declaration](../config/glm53-non-use-157-halo-q2-core19-r4.json).

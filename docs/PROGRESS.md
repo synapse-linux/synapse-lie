@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM row4 versus historical index trials — 2026-10-09 UTC
+
+The new default-OFF row4 layout was compared with two retained group4
+patches and the separately measured query4 attempt. The old register-group4
+fixture passed 15 byte-exact cases, but its model run ended child -9 after
+372 seconds without a job record or usable PP/TG. The old shared variant
+never ran. Their compiled resource footprints are 69 VGPR/640 B LDS and
+52 VGPR/17,024 B LDS respectively, versus 43 VGPR/2,560 B LDS for the
+current row4 body. The current source also reduces full-four-row block
+barriers from up to eight to two. No GPU rate is inferred. Query4 grouped
+a different axis and measured 8.62% slower at 16K-shaped direct scoring.
+The next gate is an exact batch fixture followed by a direct one-row/row4
+score comparison, not another full-model attempt without component evidence.
+[Comparison and source hashes](../evidence/glm53-index-row4-prior-trial-audit-r1.json).
+
 ## GLM r2 rate plan superseded by Q2 admission — 2026-10-09 UTC
 
 Read-only `.157` registry inspection confirms Q2's r4 `window_admit` at
