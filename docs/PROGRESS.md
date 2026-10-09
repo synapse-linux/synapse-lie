@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected SSD PLE next-piece source handoff — 2026-10-09
+
+The current one-PLE MLX serial source was compared again with pinned
+`decode.prefill_chunk` and `forward.read_ahead`. Both advance the committed
+n-gram history through the current piece and submit the next piece's SSD row
+keys before staging/compute. The original SSD table wraps `ReadAhead` at depth
+two; the native C17 pipeline also admits depth two. The original mapped
+`HostTable` has no `read_ahead`, consistent with the native mapped path.
+This closes the *source handoff* identified in the older frozen audit; actual
+I/O overlap, worker timing and throughput are still unverified. Serial models
+with more than one PLE remain outside the admitted contract.
+[Caller ledger](MLX-AR-CALLER-LEDGER.md).
+
 ## Common original BF16 attention chunk for all entries — 2026-10-09
 
 The standalone BF16 attention entry now instantiates the same translated

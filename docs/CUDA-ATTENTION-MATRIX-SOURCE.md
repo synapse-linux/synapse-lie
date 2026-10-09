@@ -19,7 +19,7 @@ The selected BF16 storage/multi chunk now selects that same shared output
 exchange. Its retained `_chunks_multi` PTX uses the same writer/reader
 formulas, vector load/store pattern and additive Python source indexing. This
 removes a source transport difference without changing BF16 arithmetic or
-legacy standalone dispatch. As with KV8, the cached PTX uses `or.b32` for its
+the then-separate standalone dispatch. As with KV8, the cached PTX uses `or.b32` for its
 first two global head offsets; executed-code behavior is unverified. CUDA and
 model acceptance remain deferred.
 [BF16 source receipt](benchmarks/2026-10-09/bf16-partial-output-original-layout-source.json).
@@ -30,6 +30,16 @@ for all BITS modes; native accumulator logical indexing is unchanged across
 these branches. Retained BF16 multi/KV8 PTX supports the selected shared
 exchange, while direct standalone BF16 generated layout still needs capture.
 [Common-output receipt](benchmarks/2026-10-09/all-chunk-partial-output-source.json).
+
+The later standalone conversion also selects the same BF16 vector/cache/MMA
+`chunk_row` as storage and multi. Python standalone `_chunks` and
+`attn_multi._chunks_multi` both call the same `_chunk`; the old native packed
+kWidth4 BF16 path and its helpers are removed. This changes the standalone
+BF16 numerical producer selection. The standalone merge now uses the shared
+`merge_row` too. These are source-only corrections; direct standalone BF16
+compilation, outputs, faults and throughput remain unverified.
+[Chunk source receipt](benchmarks/2026-10-09/all-attention-chunk-source.json),
+[merge source receipt](benchmarks/2026-10-09/all-attention-merge-source.json).
 
 The later `f61688ac` build has a
 [current QSA/KV8 original/native PTX audit](benchmarks/2026-10-09/kv8-attention-ptx-f61688ac-r1.json).
@@ -85,12 +95,11 @@ receipts retain their preceding source hashes. All new source remains uncompiled
 
 ## Actual source path
 
-The same private `chunk_row` serves native serial storage and multistream
-callers. BF16 storage/multi uses vec8/perPhase1/maxPhase8 Q/V/P shared sectors,
+The same private `chunk_row` serves native standalone, serial storage and
+multistream callers. BF16 uses vec8/perPhase1/maxPhase8 Q/V/P shared sectors,
 the original K conversion sectors and kWidth2. KV8 uses original vec16 Q/P
-sectors, raw scale/code exchanges and kWidth4 numerical order. Historical
-standalone BF16 keeps its preceding packed producers. No format, public option
-or fallback is introduced.
+sectors, raw scale/code exchanges and kWidth4 numerical order. No format,
+public option or fallback is introduced.
 
 | Operand | Current source preparation | Numerical order retained |
 |---|---|---|
@@ -101,7 +110,7 @@ or fallback is introduced.
 | BF16/KV8 P store | Packed `cvt.rn.bf16x2.f32` and x4 `stmatrix` follow the original current BF16/historical KV8 instructions. | Same two packed probabilities for each MMA row/column pair. |
 | BF16 V read | Sixteen transposed x4 matrix loads produce both K16 halves of each K32 panel. | Same V words and existing outer K16/inner N8 MMA order. |
 | KV8 V | Full raw transpose, scale conversion and FP32x2 dequantization produce complete register B pairs before QK. | Original even/odd kWidth4 order; no BF16-layout substitution. |
-| Legacy standalone BF16 | Preceding packed producers and matrix A reads remain. | Same historical standalone order. |
+| Standalone BF16 | Selects the same vector/cache/MMA body as storage and multi. | The pinned Python standalone and multi wrappers call the same `_chunk`. |
 
 BF16 inter-pass barriers retire K reads before the next exchange; V's admission
 barrier retires the final K reads before V overwrites the same tile. KV8 barriers
@@ -130,12 +139,6 @@ occupancy are unaccepted until the deferred compiler/resource campaign.
 For plain BF16 A, lane rows are `lane %16`, and each upper half-warp selects
 the next K8 sector. The four returned words keep M0/K0, M8/K0, M0/K8, M8/K8
 order. Shared addresses use `row*width + (column XOR ((row%8)*8))`.
-
-For legacy standalone BF16 A, the preceding K16 visit selects
-`(step/32)*32 + (step%32)/8`; the upper half-warp advances 16 logical columns.
-The existing packed permutation turns these into aligned K8 physical sectors.
-The resulting four matrix words replace the preceding scalar pairs in place.
-This retains kWidth4 order without changing cache encoding or global coordinates.
 
 Plain V transposed x4 reads use rows `K32_base+lane` and one aligned N8 column
 block. Returned words 0/1 feed the first K16 MMA and words 2/3 feed the next.

@@ -19,6 +19,12 @@ the current original shared `_merge_row`. This increment is source only.
 Configuration, compilation, tests and GPU/model execution remain postponed
 by the owner's instruction. Whole-engine parity and performance are unaccepted.
 
+The later `d5722a91` source edit also routes standalone BF16/KV8/KV4 through
+`merge_row<...,5>` with `(rows,2)` and 128 threads, matching Python `_merge`'s
+call to `_merge_row`. Its validated `counts` supplies the dense or QSA key
+count. The preceding 24-head scalar body and four-value H32 helper are gone.
+This later edit has not been compiled or run on CUDA.
+
 ## Reference and actual callers
 
 The current algorithm is TensorFold v0.6.1 at
@@ -31,8 +37,8 @@ serial, multistream or BF16 generated code.
 
 Actual `merge_storage` and `merge_multi` already launched `(rows,2)` with128
 threads/four warps before this change. Their grids, partial strides, chunk bounds,
-plan/chunk status guards and borrowed streams stay. The historical standalone
-`merge` remains separate with its preceding body and normalization helper.
+plan/chunk status guards and borrowed streams stay. Standalone now uses the
+same geometry and body.
 
 | Stage | Current source correspondence |
 |---|---|
@@ -46,7 +52,7 @@ plan/chunk status guards and borrowed streams stay. The historical standalone
 
 The KV8 matrix operations move raw F32 bit halves; their `.b16` operand width
 does not introduce an intermediate BF16 rounding boundary. The preceding
-four-channel-per-lane normalization pipeline is no longer used by these callers.
+four-channel-per-lane normalization pipeline is no longer used by any merge caller.
 
 ## Shared conversion and lifetime
 

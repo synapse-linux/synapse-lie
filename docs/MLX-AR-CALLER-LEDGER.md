@@ -3,7 +3,8 @@
 
 Source-only review of the default patched TensorFold v0.6.1 MLX text path at
 `17c73e189f5e6a5304cda7ea37f086f9c49b4788` against LIE
-`feature/dgx-spark` after `c95a1d61`. The planned matched comparison uses
+`feature/dgx-spark`. The initial caller review followed `c95a1d61`; the
+next-piece PLE row below checks the later current source. The planned matched comparison uses
 prepared physical token IDs, one GPU, affine4/group32 weights, int8 KV, SSD
 PLE, 262144-token capacity and serial greedy AR without MTP or vision. It does
 not establish numerical or performance parity.
@@ -11,6 +12,7 @@ not establish numerical or performance parity.
 | Handoff | Pinned Python operation | Current C17 caller | Source finding |
 | --- | --- | --- | --- |
 | Prompt piece | `decode.prefill_chunk`: bound by `prefill_rows` and stops, forecast the next piece, `forward`, clone final logits and last streams, then commit all rows. | `lie_qser_prefill_piece_plan`, `chunk_begin`, `chunk_clone`, `chunk_commit`. | Same piece/end/point selection and full-keep commit. The final piece alone requests logits. |
+| Next-piece PLE rows | Before `forward`, `prefill_chunk` appends the current piece to the committed n-gram history and calls `forward.read_ahead` on the next piece. The selected SSD table is `ReadAhead(SSDTable)`, with depth two and one background worker; mapped `HostTable` has no `read_ahead`. | `chunk_begin` passes `next_tokens`; `lie_cuda_qwen_serial_begin` admits the current and future slots, advances the n-gram history, computes next-piece keys and calls `lie_qwen_ple_pipeline_prefetch` before `stage_ids`/compute. The C17 read-ahead retains depth two and the pipeline's existing I/O worker. | Same selected one-PLE SSD key/history and submission point at source level. C17 worker/credit ownership differs; actual overlap, ready-time and throughput are unverified. Models with more than one PLE are currently refused by the serial contract. |
 | Stage | `forward.stage`: retire the previous pinned-buffer copies, enqueue token IDs, gather PLE IDs for each segment, fill all HOST planes, enqueue DEVICE copies and record the staging event. | `stage_ids`, `stage_ple` and the SSD pipeline. | IDs precede PLE gather; all three PLE HOST planes precede their three copies. The staging event guards the next reuse. |
 | Compute | `forward.compute`: embedding, each ordered layer, final mixer/head. | `lie_qcol_embed`, `lie_qcol_layer`, `lie_qcol_finish`. | Selected single-State call order agrees. The C worker advances the queue reactively, with no CPU model forward. |
 | Layer | `_pre_moe/layer_forward`: pending MoE writeback before PLE, attention HC, GDN or attention, MLP HC, then new MoE pending result. | `ple`, `readout`, `linear/attention`, second `readout`, `lie_cuda_moe_pairs_guard_enqueue`. | Same pending-branch and layer order in the admitted MLX path. |
@@ -29,7 +31,9 @@ reusing pinned HOST buffers, matching `b.staged.synchronize()` in Python. The
 final sampler/diagnostic frontier remains separate. These statements describe
 the caller source, not observed GPU overlap or throughput.
 
-The comparison is scoped to actual selected call order. It does not sign off
+The comparison is scoped to actual selected call order. The PLE forecast row
+checks source submission and key construction, not observed overlap or an
+equal I/O schedule. It does not sign off
 the weight bytes, every HC/attention/QMM/MoE/PLE numerical operation, compiler
 layout or fault behavior. Current paired preparation/pooling CUDA edits are
 uncompiled. A matched original/native intermediate State/logit comparison and
