@@ -230,6 +230,20 @@ extern "C" lie_status lie_cuda_weight_bf16_cast_enqueue(const lie_cuda_weight_bf
     return result(cudaGetLastError(),e);
 }
 namespace {
+__global__ void weight_to_plain_f32(const void *src,float *dst,uint32_t count,uint32_t dtype) {
+    uint32_t i=blockIdx.x*256+threadIdx.x;if(i>=count)return;
+    if(dtype==LIE_WEIGHT_F32)dst[i]=((const float*)src)[i];
+    else if(dtype==LIE_WEIGHT_F16)dst[i]=__half2float(((const __half*)src)[i]);
+    else dst[i]=__bfloat162float(((const __nv_bfloat16*)src)[i]);
+}
+}
+extern "C" lie_status lie_cuda_weight_plain_f32_enqueue(const lie_cuda_weight_plain_f32_args *a,lie_error *e) {
+    lie_status s=lie_cuda_weight_plain_f32_validate(a,e);if(s!=LIE_OK)return s;
+    weight_to_plain_f32<<<(a->count+255)/256,256,0,(cudaStream_t)a->stream>>>(
+        a->input.data,(float*)a->output.data,a->count,a->dtype);
+    return result(cudaGetLastError(),e);
+}
+namespace {
 __global__ void mxfp8_fragment(const uint8_t *src,uint8_t *out,uint32_t n,uint32_t k,uint64_t count) {
     uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;
     uint32_t byte=i%8;uint64_t t=i/8;

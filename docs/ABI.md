@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+The additive `lie_cuda_qwen_modelopt_hc_prepare` ABI consumes the borrowed
+ModelOpt HC catalogue view and a checked norm mode, then publishes resident
+BF16 down/up matrices and an F32 scale array. The down projection includes
+optional injection rows in original order. The sibling
+`lie_cuda_weight_plain_f32_*` ABI handles BF16, F16 and F32 source norms
+without a BF16 intermediate. The preparation owner retains every in-flight
+loan on failure; callers keep resident allocations through the model lifetime.
+[Scope](ALGORITHM-PARITY.md#modelopt-bf16-hc-resident-weight-source--2026-10-09).
+
 The additive `lie_cuda_modelopt_hc_*` ABI borrows independent GPU spans for
 the ModelOpt BF16 HC weights, glue buffers and split-K partials. It validates
 the two BF16 GEMM plans and all cross-stage buffer lifetimes, then enqueues

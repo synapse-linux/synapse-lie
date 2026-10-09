@@ -199,6 +199,18 @@ lie_status lie_cuda_weight_bf16_cast_validate(const lie_cuda_weight_bf16_cast_ar
         return fail(e,LIE_INVALID,"Invalid ModelOpt BF16 cast spans");
     return LIE_OK;
 }
+lie_status lie_cuda_weight_plain_f32_validate(const lie_cuda_weight_plain_f32_args *a,lie_error *e) {
+    if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->stream ||
+       !a->count || a->count>1048576 ||
+       (a->dtype!=LIE_WEIGHT_BF16 && a->dtype!=LIE_WEIGHT_F16 && a->dtype!=LIE_WEIGHT_F32))
+        return fail(e,LIE_INVALID,"Invalid ModelOpt plain F32 cast request");
+    uint64_t in_bytes=(uint64_t)a->count*(a->dtype==LIE_WEIGHT_F32?4:2);
+    uint64_t out_bytes=(uint64_t)a->count*4;
+    if(!span(a->input,in_bytes,a->dtype==LIE_WEIGHT_F32?4:2) ||
+       !span(a->output,out_bytes,4) || overlap(a->input,in_bytes,a->output,out_bytes))
+        return fail(e,LIE_INVALID,"Invalid ModelOpt plain F32 cast spans");
+    return LIE_OK;
+}
 lie_status lie_cuda_mxfp8_face_plan(const lie_cuda_mxfp8_face_args *a,
                                     lie_cuda_mxfp8_face_sizes *out,lie_error *e) {
     if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||

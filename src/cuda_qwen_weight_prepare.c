@@ -70,6 +70,10 @@ static int valid_span(lie_cuda_span s,uint64_t bytes,unsigned alignment) {
     uintptr_t p=(uintptr_t)s.data;
     return p && !(p%alignment) && bytes<=s.bytes && bytes<=SIZE_MAX && bytes<=UINTPTR_MAX-p;
 }
+static int span_overlap(lie_cuda_span a,uint64_t an,lie_cuda_span b,uint64_t bn) {
+    uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
+    return an && bn && (x<=y?y-x<an:x-y<bn);
+}
 static lie_status target(lie_cuda_qwen_matrix *out,const lie_affine4_layout *l,lie_error *e) {
     if(!valid_span(out->words,l->words_bytes,4) ||
        !valid_span(out->scales,l->biases_offset-l->scales_offset,2) ||
@@ -232,6 +236,107 @@ static lie_status modelopt_cat_rows(lie_cuda_qwen_weight_prepare *p,lie_cuda_spa
     lie_cuda_cat_args a={.abi_version=1,.struct_bytes=sizeof(a),.scalar_bytes=2,.dimension=0,.count=2,
         .multiprocessors=p->multiprocessors,.inputs=inputs,.stream=p->stream,.output=output,.guard=guard};
     return lie_cuda_cat_enqueue(&a,e);
+}
+static lie_status modelopt_plain_norm(lie_cuda_qwen_weight_prepare *p,const lie_weight_component *c,
+    uint32_t count,lie_qwen_norm_mode mode,lie_cuda_span *out,lie_error *e) {
+    if(!c || !c->info || !count || count>1048576 ||
+       (c->info->dtype!=LIE_WEIGHT_BF16 && c->info->dtype!=LIE_WEIGHT_F16 &&
+        c->info->dtype!=LIE_WEIGHT_F32) ||
+       c->info->bytes!=(uint64_t)count*(c->info->dtype==LIE_WEIGHT_F32?4:2))
+        return fail(e,LIE_UNSUPPORTED,"Unsupported ModelOpt hyper-connection norm source");
+    lie_cuda_span intermediate={0},*target=out;
+    lie_status s;
+    if(mode==LIE_QWEN_NORM_DELTA) {
+        s=allocate(p,(uint64_t)count*4,&intermediate,e);if(s!=LIE_OK)return s;
+        target=&intermediate;
+    }
+    s=resident(p,(uint64_t)count*4,out,e);if(s!=LIE_OK)return s;
+    for(unsigned i=0;i<MAX_LOANS;++i)if(!p->loans[i]) {
+        s=lie_cuda_weight_source_component(p->source,c,p->loans+i,e);if(s!=LIE_OK)return s;
+        lie_cuda_weight_plain_f32_args cast={.abi_version=1,.struct_bytes=sizeof(cast),
+            .count=count,.dtype=c->info->dtype,.stream=p->stream,
+            .input=lie_cuda_weight_tensor_span(p->loans[i]),.output=*target};
+        s=lie_cuda_weight_plain_f32_enqueue(&cast,e);if(s!=LIE_OK)return s;
+        s=lie_cuda_weight_tensor_retire(p->loans+i,e);if(s!=LIE_OK)return s;
+        if(mode==LIE_QWEN_NORM_DELTA) {
+            lie_cuda_weight_norm_args add={.abi_version=1,.struct_bytes=sizeof(add),
+                .count=count,.add_one=1,.stream=p->stream,.intermediate=intermediate,.output=*out};
+            s=lie_cuda_weight_norm_add_enqueue(&add,e);if(s!=LIE_OK)return s;
+            return release_temporary(p,intermediate,e);
+        }
+        return LIE_OK;
+    }
+    return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt hyper-connection norm source slots exhausted");
+}
+lie_status lie_cuda_qwen_modelopt_hc_prepare(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_hc_view *host,lie_qwen_norm_mode mode,
+    lie_cuda_qwen_modelopt_hc_weights *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !out || host->has_inject>1 ||
+       (mode!=LIE_QWEN_NORM_SCALE && mode!=LIE_QWEN_NORM_DELTA) ||
+       !host->down.info || !host->up.info || !host->norm.info ||
+       (host->has_inject && !host->inject.info) ||
+       host->down.info->rank!=2 || host->up.info->rank!=2 ||
+       (host->has_inject && host->inject.info->rank!=2))
+        return fail(e,LIE_INVALID,"Invalid ModelOpt hyper-connection binding");
+    const uint64_t wide=host->down.info->shape[1],low=host->down.info->shape[0];
+    const uint64_t streams=host->has_inject?host->inject.info->shape[0]:
+        (wide?host->up.info->shape[0]/wide:0);
+    if(!wide || !low || wide>UINT32_MAX || low>UINT32_MAX ||
+       host->up.info->shape[0]!=wide || host->up.info->shape[1]!=low ||
+       (host->has_inject && (host->inject.info->shape[1]!=wide ||
+        !streams || streams>UINT32_MAX-low)) ||
+       (uint64_t)(low+(host->has_inject?streams:0))*wide>UINT32_MAX ||
+       wide*low>UINT32_MAX || wide>1048576)
+        return fail(e,LIE_INVALID,"ModelOpt hyper-connection geometry differs from BF16 forward");
+    /* The no-injection mixer does not reveal stream count from its matrix
+     * alone. The forward owner supplies its config; metadata records zero. */
+    lie_cuda_span down={0},inject={0},guard={0};
+    s=modelopt_bf16(p,&host->down,low*wide,&down,e);if(s!=LIE_OK)goto failed;
+    if(host->has_inject) {
+        s=modelopt_bf16(p,&host->inject,streams*wide,&inject,e);if(s!=LIE_OK)goto failed;
+    }
+    s=resident(p,(low+(host->has_inject?streams:0))*wide*2,&out->down,e);if(s!=LIE_OK)goto failed;
+    if(span_overlap(out->down,(low+(host->has_inject?streams:0))*wide*2,down,low*wide*2) ||
+       (host->has_inject && span_overlap(out->down,(low+streams)*wide*2,inject,streams*wide*2))) {
+        s=fail(e,LIE_INVALID,"ModelOpt HC down destination overlaps source temporary");goto failed;
+    }
+    if(host->has_inject) {
+        s=allocate(p,4,&guard,e);if(s!=LIE_OK)goto failed;
+        cudaError_t code=cudaMemsetAsync(guard.data,0,4,(cudaStream_t)p->stream);
+        if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+        s=modelopt_cat_rows(p,down,(uint32_t)low,inject,(uint32_t)streams,
+            (uint32_t)wide,out->down,guard,e);if(s!=LIE_OK)goto failed;
+    } else {
+        cudaError_t code=cudaMemcpyAsync(out->down.data,down.data,(size_t)(low*wide*2),
+            cudaMemcpyDeviceToDevice,(cudaStream_t)p->stream);
+        if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+    }
+    s=release_temporary(p,down,e);if(s!=LIE_OK)goto failed;
+    if(host->has_inject) {s=release_temporary(p,inject,e);if(s!=LIE_OK)goto failed;}
+    if(guard.data) {s=release_temporary(p,guard,e);if(s!=LIE_OK)goto failed;}
+    lie_cuda_span up={0};
+    s=modelopt_bf16(p,&host->up,wide*low,&up,e);if(s!=LIE_OK)goto failed;
+    s=resident(p,wide*low*2,&out->up,e);if(s!=LIE_OK)goto failed;
+    if(span_overlap(out->up,wide*low*2,up,wide*low*2) ||
+       span_overlap(out->up,wide*low*2,out->down,(low+(host->has_inject?streams:0))*wide*2)) {
+        s=fail(e,LIE_INVALID,"ModelOpt HC up destination overlaps resident or temporary");goto failed;
+    }
+    cudaError_t code=cudaMemcpyAsync(out->up.data,up.data,(size_t)(wide*low*2),
+        cudaMemcpyDeviceToDevice,(cudaStream_t)p->stream);
+    if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+    s=release_temporary(p,up,e);if(s!=LIE_OK)goto failed;
+    s=resident(p,wide*4,&out->scale,e);if(s!=LIE_OK)goto failed;
+    if(span_overlap(out->scale,wide*4,out->down,(low+(host->has_inject?streams:0))*wide*2) ||
+       span_overlap(out->scale,wide*4,out->up,wide*low*2)) {
+        s=fail(e,LIE_INVALID,"ModelOpt HC norm destination overlaps resident matrix");goto failed;
+    }
+    s=modelopt_plain_norm(p,&host->norm,(uint32_t)wide,mode,&out->scale,e);if(s!=LIE_OK)goto failed;
+    out->wide=(uint32_t)wide;out->low=(uint32_t)low;
+    out->streams=host->has_inject?(uint32_t)streams:0;
+    out->has_inject=host->has_inject;
+    s=retire_all(p,e);if(s==LIE_OK)return s;
+failed:p->failed=1;return s;
 }
 static lie_status modelopt_table(lie_cuda_qwen_weight_prepare *p,lie_cuda_span input,uint32_t rows,
     uint32_t columns,lie_cuda_span *bits,lie_cuda_span *scale,lie_cuda_span *scale2,lie_error *e) {

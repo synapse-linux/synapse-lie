@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt BF16 HC resident weight source — 2026-10-09
+
+The C17 `lie_cuda_qwen_modelopt_hc_prepare` now follows
+`weights.py::hc_nvfp4`: read BF16/F16/F32 down and optional injection,
+convert each to BF16 on the GPU, stack their rows in checkpoint order, read
+and convert the up projection, then read the norm and apply `cscale`.
+The norm's `.float()` operation preserves F32 values and widens F16/BF16
+without an intermediate BF16 round; delta mode performs the separate F32
+`1.0 + value` operation. Persistent outputs use the existing resident CUDA
+allocator and retain source/temporary loans until their stream work retires.
+The no-injection mixer leaves stream count to the model config.
+
+The loader has not yet been called by an outer ModelOpt model owner. Its
+local C17 syntax was checked with a declaration-only CUDA runtime stub; this
+does not compile the CUDA kernel or establish numerical parity.
+
 ## ModelOpt BF16 hyper-connection forward source — 2026-10-09
 
 The C17 `lie_cuda_modelopt_hc_enqueue` composes the pinned
@@ -11,9 +27,10 @@ separately translated BF16 matmul; no model arithmetic is moved to CPU. The
 original BF16 down result stays F32 for both prefill and decode. The pending
 branch writeback remains the existing separate HC operation.
 
-This is a checked forward composition, not ModelOpt model admission. Resident
-HC weight loading, outer layer dispatch and GPU numerical comparison remain
-open. Local strict C17 syntax passes; CUDA compilation was unavailable.
+This is a checked forward composition, not ModelOpt model admission. The
+resident HC source loader above is separate and still needs outer layer
+integration. GPU numerical comparison remains open. Local strict C17 syntax
+passes; CUDA compilation was unavailable.
 
 ## ModelOpt mixed-face MoE and MXFP8 prefill dispatch — 2026-10-09
 

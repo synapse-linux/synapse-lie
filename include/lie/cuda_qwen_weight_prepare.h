@@ -5,6 +5,7 @@
 #include "lie/cuda_qwen_weights.h"
 #include "lie/qwen_weight_sources.h"
 #include "lie/qwen_modelopt_moe_weights.h"
+#include "lie/qwen_modelopt_text_weights.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -83,6 +84,17 @@ lie_status lie_cuda_qwen_moe_prepare(lie_cuda_qwen_weight_prepare *,const lie_qw
  * each original router/cat, expert stack and down-pack operation. */
 lie_status lie_cuda_qwen_moe_prepare_resident(lie_cuda_qwen_weight_prepare *,const lie_qwen_moe_weights *,
     lie_cuda_qwen_layer_weights *,lie_error *);
+/* Original hc_nvfp4 source order: BF16 down and optional injection, stacked
+ * down rows, BF16 up, then F32 cscale (including a separate delta add).
+ * Resident spans are caller-owned and retained after the preparation scope;
+ * this does not admit or execute a full ModelOpt model. */
+typedef struct {
+    lie_cuda_span down,up,scale;
+    uint32_t wide,low,streams,has_inject;
+} lie_cuda_qwen_modelopt_hc_weights;
+lie_status lie_cuda_qwen_modelopt_hc_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_hc_view *,lie_qwen_norm_mode,
+    lie_cuda_qwen_modelopt_hc_weights *,lie_error *);
 /* ModelOpt main-layer routed experts: the original stack of complete
  * per-expert checkpoint tensors, separate gate/up GPU pack, gate/up block
  * stack, down pack, then F32 global-scale arrays. Requires installed resident

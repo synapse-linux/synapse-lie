@@ -124,6 +124,14 @@ typedef struct {
 } lie_cuda_weight_bf16_cast_args;
 lie_status lie_cuda_weight_bf16_cast_validate(const lie_cuda_weight_bf16_cast_args *,lie_error *);
 lie_status lie_cuda_weight_bf16_cast_enqueue(const lie_cuda_weight_bf16_cast_args *,lie_error *);
+/* Original cscale's tensor.float() for BF16/F16/F32 source norms. Unlike the
+ * BF16 matrix cast this preserves F32 values before an optional 1.0 add. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,count,dtype;void *stream;
+    lie_cuda_span input,output;
+} lie_cuda_weight_plain_f32_args;
+lie_status lie_cuda_weight_plain_f32_validate(const lie_cuda_weight_plain_f32_args *,lie_error *);
+lie_status lie_cuda_weight_plain_f32_enqueue(const lie_cuda_weight_plain_f32_args *,lie_error *);
 /* tensorfold/cuda/nvfp4/linear.py::Mx8Linear.from_checkpoint. The E4M3
  * matrix [N,K] and E8M0 per-32 scale bytes [N,K/32] become the original
  * fragment-order W8 and [Npad/64,K/64,64,2] scale arrays, Npad=ceil(N/128)*128.

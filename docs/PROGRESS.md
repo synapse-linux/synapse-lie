@@ -1,12 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt BF16 HC resident source — 2026-10-09
+
+The preparation owner now loads and converts ModelOpt HC down, optional
+injection, up and norm tensors on its creator GPU stream, retaining original
+row order and F32 cscale semantics for BF16/F16/F32 checkpoint norms.
+Persistent outputs are ready for the separate BF16 HC forward composition.
+The outer ModelOpt model owner still does not call either path. Strict local
+C17 syntax passed with a declaration-only CUDA runtime stub; CUDA compilation
+and model numerical parity remain open.
+
 ## ModelOpt BF16 HC forward source — 2026-10-09
 
 The C17 forward now composes the entire ModelOpt BF16 hyper-connection
 read-out using GPU norm, F32-output BF16 down matmul, activation, BF16 up
-matmul and mix in the original order. The ModelOpt resident HC loader and
-outer model dispatcher remain open. This source passed strict C17 syntax,
+matmul and mix in the original order. The resident HC loader is present but
+the outer model dispatcher remains open. This source passed strict C17 syntax,
 without a CUDA build or GPU qualification.
 
 ## ModelOpt mixed-face MoE source — 2026-10-09
