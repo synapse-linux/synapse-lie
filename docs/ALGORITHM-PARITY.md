@@ -85,7 +85,20 @@ and the text frontend on their separate tracks.
   cancellation and per-segment pinned-buffer lifetime on the current build.
   Source order and HOST byte fixtures do not prove asynchronous GPU/I/O timing
   or complete error-path ownership.
-- [ ] Match PLE embedding, gate, convolution and tail/history commit.
+- [x] Match selected affine4 PLE embedding, gate and convolution arithmetic at
+  source level. The pinned `_ple_embed`, `_ple_gate` and `_ple_conv` use the
+  same gathered group32 words/scales/biases, separate rounded BF16 output and
+  group sums, packed BF16 gate products, ordered FP32 dot/tap reductions,
+  signed-sqrt/sigmoid gate, BF16 SiLU/residuals and normalized `NROW` as the
+  native `ple.cu` kernels. `lie_qcol_layer` queues PLE after pending HC
+  writeback and before the following layer. The detailed source/PTX receipts
+  below cover these selected operands and reduction boundaries; C1 8K/64K
+  State/logit witnesses cover two ordinary executions. This source mark does
+  not certify every generated specialization or request lifecycle.
+- [ ] Match PLE n-gram history, tail commit and rollback at accepted and
+  interior kept-point frontiers across mixed streams. The native source has
+  per-segment `NROW` shifts and history updates, but the C1 witnesses do not
+  cover all keep/drop/resume branches or their asynchronous ownership.
 - [ ] Match final mixer/head and greedy/stochastic sampling boundaries.
 - [ ] Match grammar masking, logprob capture and final token/logit publication
   for the selected text request path.

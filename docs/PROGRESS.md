@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX PLE arithmetic source boundary — 2026-10-10
+
+The active [1:1 roadmap](ALGORITHM-PARITY.md) now marks selected affine4 PLE
+embedding, gate and convolution arithmetic source-matched. Direct comparison
+of pinned `glue.py` and current `ple.cu` confirms gathered group32 operands,
+BF16 publication, gate and convolution reduction order, residual arithmetic
+and normalized `NROW`; the existing source/PTX receipts and 8K/64K C1
+State/logit witnesses support this narrow scope. N-gram history and tail
+commit/rollback through all mixed and kept-point branches remain open, as do
+generated-specialization and lifecycle qualification. No source code, build,
+test, GPU run or benchmark changed in this review.
+
 ## Patched MLX SSD PLE selected-source boundary — 2026-10-10
 
 The active [1:1 roadmap](ALGORITHM-PARITY.md) now marks the selected SSD PLE
