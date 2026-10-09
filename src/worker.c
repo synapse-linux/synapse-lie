@@ -38,6 +38,8 @@ struct lie_job {
   float *reporting_logits;
   lie_stop_state stop;
   lie_reasoning_decoder reasoning;
+  bool thinking_started;
+  lie_job_completion_info completion; /* Job gate; final physical observation. */
   lie_loop_options loop_options;
   lie_loop_detector *loop_detector;
   lie_loop_report loop_report; /* Job gate; accepted physical output only. */
@@ -88,6 +90,7 @@ struct lie_core {
   lie_core_options options;
   lie_generation_policy generation_policy;
   lie_loop_info loops; /* Core gate; shared authoritative observations. */
+  lie_completion_info completions; /* Core gate; one latest record, all counts. */
   lie_prefill_info prefill; /* Configuration protected by the core gate. */
   char *path;
   char output_namespace[33]; /* Independent of HTTP; unique across core
@@ -213,6 +216,9 @@ static void record_call(lie_job *j, bool prefill, bool started_ok, uint64_t star
         unsigned bucket=count<=32?0:count<=128?1:count<=512?2:3;
         lie_throughput_record(&d->prefill,completed_input,duration,valid,status!=LIE_OK);
         lie_throughput_record(&d->prefill_sizes[bucket],completed_input,duration,valid,status!=LIE_OK);
+        lie_throughput_record(&d->prefill_shapes[count==j->prefill.chunk_tokens?0:1],
+                             completed_input,duration,valid,status!=LIE_OK);
+        d->last_prefill_job=j->trace_id;
         d->last_prefill_tokens=count;d->last_prefill_context=(uint32_t)j->fed;
         d->last_prefill_cached=j->info.cached_tokens;d->last_prefill_chunk=j->prefill.chunk_tokens;
         if(!valid)d->valid=false;
@@ -513,7 +519,13 @@ static void finish_job(lie_core *w, size_t index, lie_job_finish finish,
   lie_sequence *sequence = j->sequence;
   j->sequence = NULL;
   pthread_mutex_unlock(&j->gate);
+  int32_t terminal_token=-1;
   if (sequence) {
+    if(finish==LIE_FINISH_STOP&&!j->stop.matched) {
+      int32_t observed=-1;
+      if(lie_sequence_terminal_token(sequence,&observed,NULL)==LIE_OK&&observed>=0)
+        terminal_token=observed;
+    }
     if (finish == LIE_FINISH_CANCEL)
       lie_sequence_cancel(sequence);
     (void)lie_sequence_close(&sequence, &error);
@@ -539,6 +551,15 @@ static void finish_job(lie_core *w, size_t index, lie_job_finish finish,
   pthread_mutex_lock(&j->gate);
   j->info.finish = finish;
   j->info.retired = true;
+  j->completion=(lie_job_completion_info){
+    .abi_version=LIE_COMPLETION_ABI,.struct_bytes=sizeof(j->completion),
+    .job_id=j->trace_id,.finish=finish,.output_tokens=j->info.output_tokens,
+    .reasoning_tokens=j->info.reasoning_tokens,
+    .pending_close_bytes=(uint32_t)j->reasoning.pending_bytes,
+    .retired=true,.thinking=j->thinking_started,
+    .reasoning_open=j->reasoning.active,
+    .close_seen=j->thinking_started&&!j->reasoning.active,
+    .has_answer=j->has_answer,.stop_string=j->stop.matched,.terminal_token=terminal_token};
   if (message)
     snprintf(j->info.error, sizeof(j->info.error), "%s", message);
   pthread_mutex_unlock(&j->gate);
@@ -557,6 +578,17 @@ static void finish_job(lie_core *w, size_t index, lie_job_finish finish,
       finish==LIE_FINISH_BACKEND?LIE_BACKEND_FAILED:
       finish==LIE_FINISH_INVALID?LIE_INVALID:LIE_OK,j->position,0,0,true);
   w->jobs[index] = NULL;
+  ++w->completions.retired_jobs;
+  w->completions.last=j->completion;
+  if(finish==LIE_FINISH_STOP&&!j->stop.matched){
+    if(terminal_token>=0)++w->completions.stop_token_known;
+    else ++w->completions.stop_token_unknown;
+    if(!j->has_answer){
+      if(j->reasoning.active)++w->completions.empty_open;
+      else if(j->thinking_started)++w->completions.empty_closed;
+      else ++w->completions.empty_no_reasoning;
+    }
+  }
   if (finish == LIE_FINISH_STOP || finish == LIE_FINISH_LENGTH)
     ++w->info.completed_requests;
   else if (finish == LIE_FINISH_CANCEL)
@@ -1162,12 +1194,12 @@ static bool step(lie_core *w, size_t index) {
         add = j->next_continued - j->fed;
     }
     begin_call(w, j, true);
-    uint64_t started = 0;
-    bool started_ok = clock_ns(&started);
     pthread_mutex_lock(&w->gate);
     trace_job_locked(w,j,LIE_TRACE_PREFILL_BEGIN,LIE_OK,j->position,
-                       (uint32_t)add,0,started_ok);
+                       (uint32_t)add,0,true);
     pthread_mutex_unlock(&w->gate);
+    uint64_t started = 0;
+    bool started_ok = clock_ns(&started);
     lie_status rc =
         lie_sequence_prefill(j->sequence, j->prompt, j->fed + add, &error);
     record_call(j, true, started_ok, started, (unsigned)add,rc == LIE_OK ? (unsigned)add : 0,rc);
@@ -1798,6 +1830,28 @@ void lie_generation_policy_init(lie_generation_policy *p) {
         {lie_backend_is_synthetic() ? LIE_THINKING_OFF : LIE_THINKING_ON,
          LIE_REASONING_XHIGH, 0, 0, 0}};
 }
+void lie_job_completion_info_init(lie_job_completion_info *i){
+  if(i)*i=(lie_job_completion_info){.abi_version=LIE_COMPLETION_ABI,
+    .struct_bytes=sizeof(*i),.terminal_token=-1};
+}
+void lie_completion_info_init(lie_completion_info *i){
+  if(i){*i=(lie_completion_info){.abi_version=LIE_COMPLETION_ABI,.struct_bytes=sizeof(*i)};
+    lie_job_completion_info_init(&i->last);}
+}
+lie_status lie_job_completion_snapshot(lie_job *j,lie_job_completion_info *out,lie_error *e){
+  if(!j||!out||out->abi_version!=LIE_COMPLETION_ABI||out->struct_bytes!=sizeof(*out)){
+    if(e)snprintf(e->message,sizeof(e->message),"invalid completion snapshot");
+    return LIE_INVALID;
+  }
+  pthread_mutex_lock(&j->gate);*out=j->completion;pthread_mutex_unlock(&j->gate);return LIE_OK;
+}
+lie_status lie_core_completion_snapshot(lie_core *w,lie_completion_info *out,lie_error *e){
+  if(!w||!out||out->abi_version!=LIE_COMPLETION_ABI||out->struct_bytes!=sizeof(*out)){
+    if(e)snprintf(e->message,sizeof(e->message),"invalid completion snapshot");
+    return LIE_INVALID;
+  }
+  pthread_mutex_lock(&w->gate);*out=w->completions;pthread_mutex_unlock(&w->gate);return LIE_OK;
+}
 lie_status lie_core_set_loop_policy(lie_core *w,const lie_loop_options *o,lie_error *e){
   if(!w||!lie_loop_options_valid(o)){
     if(e)snprintf(e->message,sizeof(e->message),"invalid token loop policy");
@@ -1989,6 +2043,7 @@ lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_op
     lie_throughput_info_init(&w->throughput);
     lie_diagnostics_info_init(&w->diagnostics);
     lie_loop_info_init(&w->loops);
+    lie_completion_info_init(&w->completions);
     lie_attention_dispatch_info_init(&w->attention_dispatch);
     w->info.rope_profile=o->rope_profile;
     w->wake=w->notice=-1; w->options=*o; w->path=strdup(o->model_path);
@@ -2090,6 +2145,7 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
                                  &j->request_bytes))
     goto prepare_failed;
   j->loop_options=loop_options;lie_loop_report_init(&j->loop_report);
+  lie_job_completion_info_init(&j->completion);
   if(loop_options.mode!=LIE_LOOP_OFF&&!(j->loop_detector=lie_loop_detector_create(&loop_options)))
     goto prepare_failed;
   if(schedule){
@@ -2122,6 +2178,7 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
   lie_reasoning_decoder_init(
       &j->reasoning, j->request.kind == LIE_INPUT_MESSAGES &&
                          j->request.chat.reasoning.mode == LIE_THINKING_ON);
+  j->thinking_started=j->reasoning.active;
   j->automatic_output = !j->request.max_tokens;
   if (j->automatic_output)
     j->request.max_tokens = w->options.context - 1 < policy.max_output_tokens

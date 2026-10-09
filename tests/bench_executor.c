@@ -93,6 +93,9 @@ lie_status lie_sequence_create(lie_model *m,lie_sequence **s,lie_error *e) {
     (*s)->m=m;atomic_init(&(*s)->cancelled,0); (*s)->serial=++m->runs; return LIE_OK;
 }
 lie_status lie_sequence_close(lie_sequence **s,lie_error *e) { (void)e; free((*s)->prompt);free(*s); *s=NULL; return LIE_OK; }
+lie_status lie_sequence_terminal_token(lie_sequence *s,int32_t *out,lie_error *e){
+    (void)s;(void)out;(void)e;return LIE_UNSUPPORTED;
+}
 lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *p,size_t n,lie_error *e) {
     (void)e; (void)p;
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;

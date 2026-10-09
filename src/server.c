@@ -139,6 +139,9 @@ struct server {
   bool debug_loops;
   lie_loop_info loops_seen;
   lie_meter loop_counters[6],loop_last[3];
+  bool debug_completions;
+  lie_completion_info completions_seen;
+  lie_meter completion_counters[5],diagnostic_shape[2][3];
 };
 struct stored_request {
   server *owner;
@@ -186,6 +189,7 @@ static void closed(uv_handle_t *h);
 static void update_throughput(server *, bool);
 static void publish_diagnostics(server *, const lie_diagnostics_info *, bool);
 static void publish_loops(server *,const lie_loop_info *);
+static void publish_completions(server *,const lie_completion_info *);
 static char *json_text(json_object *j) {
     char *s = strdup(json_object_to_json_string_ext(j, JSON_C_TO_STRING_PLAIN));
     json_object_put(j); return s;
@@ -1998,6 +2002,9 @@ static void update_throughput(server *s,bool force){
     if(read_throughput(s,&info))publish_throughput(s,&info,force);
     lie_loop_info loops;lie_loop_info_init(&loops);
     if(s->worker&&lie_core_loop_snapshot(s->worker,&loops,NULL)==LIE_OK)publish_loops(s,&loops);
+    lie_completion_info completions;lie_completion_info_init(&completions);
+    if(s->worker&&lie_core_completion_snapshot(s->worker,&completions,NULL)==LIE_OK)
+        publish_completions(s,&completions);
     if(s->diagnostics_enabled&&s->worker){
         lie_diagnostics_info diagnostics;lie_diagnostics_info_init(&diagnostics);
         if(lie_core_diagnostics_snapshot(s->worker,&diagnostics,NULL)==LIE_OK)
@@ -2030,6 +2037,49 @@ static json_object *throughput_json(const lie_throughput_info *info){
 static const char *const pipeline_phase_names[]={"owner.other", "poll.active", "poll.idle",
     "decode.gap", "gap.other_service", "output.blocked", "cache.restore", "cache.capture"};
 static const char *const diagnostic_buckets[]={"1-32", "33-128", "129-512", "513+"};
+static const char *const diagnostic_shapes[]={"full_chunk","remainder"};
+static const char *const completion_kinds[]={"empty_open","empty_closed","empty_no_reasoning","stop_token_known","stop_token_unknown"};
+static const char *completion_finish(lie_job_finish f){
+    const char *names[]={"none","stop","length","cancel","invalid","backend"};
+    return f>=LIE_FINISH_NONE&&f<=LIE_FINISH_BACKEND?names[f]:"unknown";
+}
+static void completion_counts(const lie_completion_info *i,uint64_t v[5]){
+    v[0]=i->empty_open;v[1]=i->empty_closed;v[2]=i->empty_no_reasoning;
+    v[3]=i->stop_token_known;v[4]=i->stop_token_unknown;
+}
+static void publish_completions(server *s,const lie_completion_info *i){
+    uint64_t v[5],old[5];completion_counts(i,v);completion_counts(&s->completions_seen,old);
+    for(unsigned k=0;k<5;++k)if(v[k]>old[k])
+        (void)lie_counter_add(s->metrics,s->completion_counters[k],(double)(v[k]-old[k]));
+    if(s->debug_completions&&i->retired_jobs!=s->completions_seen.retired_jobs){
+        const lie_job_completion_info *r=&i->last;char token[32]="unavailable";
+        if(r->terminal_token>=0)snprintf(token,sizeof(token),"%d",r->terminal_token);
+        printf("LIE completion: job %llu | finish %s | output %u | reasoning %u (%s) | close marker %s | pending close bytes %u | answer %s | stop string %s | terminal token %s | retired total %llu; latest snapshot\n",
+            (unsigned long long)r->job_id,completion_finish(r->finish),r->output_tokens,r->reasoning_tokens,
+            r->reasoning_open?"open":r->thinking?"closed":"disabled",r->close_seen?"seen":"not seen",
+            r->pending_close_bytes,r->has_answer?"present":"empty",r->stop_string?"matched":"none",token,
+            (unsigned long long)i->retired_jobs);fflush(stdout);
+    }
+    s->completions_seen=*i;
+}
+static json_object *completions_json(const lie_completion_info *i){
+    json_object *j=json_object_new_object();uint64_t values[5];completion_counts(i,values);
+    json_object_object_add(j,"retired_jobs",json_object_new_uint64(i->retired_jobs));
+    for(unsigned k=0;k<5;++k)json_object_object_add(j,completion_kinds[k],json_object_new_uint64(values[k]));
+    json_object *last=NULL;
+    if(i->last.retired){
+        const lie_job_completion_info *r=&i->last;last=json_object_new_object();
+        json_object_object_add(last,"finish",json_object_new_string(completion_finish(r->finish)));
+#define COMPLETE_UINT(name) json_object_object_add(last,#name,json_object_new_uint64(r->name))
+        COMPLETE_UINT(job_id);COMPLETE_UINT(output_tokens);COMPLETE_UINT(reasoning_tokens);COMPLETE_UINT(pending_close_bytes);
+#undef COMPLETE_UINT
+#define COMPLETE_BOOL(name) json_object_object_add(last,#name,json_object_new_boolean(r->name))
+        COMPLETE_BOOL(thinking);COMPLETE_BOOL(reasoning_open);COMPLETE_BOOL(close_seen);COMPLETE_BOOL(has_answer);COMPLETE_BOOL(stop_string);
+#undef COMPLETE_BOOL
+        json_object_object_add(last,"terminal_token",r->terminal_token>=0?json_object_new_int(r->terminal_token):NULL);
+    }
+    json_object_object_add(j,"last",last);return j;
+}
 static const char *loop_mode_name(lie_loop_mode mode){
     return mode==LIE_LOOP_OFF?"off":mode==LIE_LOOP_STOP?"stop":"report";
 }
@@ -2100,17 +2150,26 @@ static void publish_diagnostics(server *s,const lie_diagnostics_info *d,bool for
         for(unsigned k=0;k<3;++k)if(v[k]>o[k])
             (void)lie_counter_add(s->metrics,s->diagnostic_bucket[i][k],(double)(v[k]-o[k])/(k==2?1e9:1));
     }
+    for(unsigned i=0;i<2;++i){
+        const lie_phase_throughput *p=&d->prefill_shapes[i],*old=&s->diagnostics_seen.prefill_shapes[i];
+        uint64_t v[]={p->calls,p->tokens,p->duration_ns},o[]={old->calls,old->tokens,old->duration_ns};
+        for(unsigned k=0;k<3;++k)if(v[k]>o[k])
+            (void)lie_counter_add(s->metrics,s->diagnostic_shape[i][k],(double)(v[k]-o[k])/(k==2?1e9:1));
+    }
     uint64_t now=s->debug_pipeline?lie_monotonic_ns():0,calls=d->prefill.calls+d->decode.calls;
     if(s->debug_pipeline&&d->enabled&&calls!=s->pipeline_calls&&
        (force||!s->pipeline_last_ns||now-s->pipeline_last_ns>=UINT64_C(1000000000))){
         printf("LIE pipeline: owner other %.6f s | active wait %.6f s | decode gaps %.6f s (other executor %.6f s) | output blocked %.6f s | restore %.6f s | checkpoint %.6f s | %s; gaps/blocking overlap\n",
             (double)values[0]/1e9,(double)values[1]/1e9,(double)values[3]/1e9,
             (double)values[4]/1e9,(double)values[5]/1e9,(double)values[6]/1e9,(double)values[7]/1e9,d->valid?"enabled-interval totals":"INVALID timing");
-        printf("LIE prefill detail: last %u new tokens after %u context tokens | reused %u | selected chunk %u\n",
-            d->last_prefill_tokens,d->last_prefill_context,d->last_prefill_cached,d->last_prefill_chunk);
+        printf("LIE prefill detail: job %llu | last %u new tokens after %u context tokens | reused %u | selected chunk %u\n",
+            (unsigned long long)d->last_prefill_job,d->last_prefill_tokens,d->last_prefill_context,d->last_prefill_cached,d->last_prefill_chunk);
         for(unsigned i=0;i<4;++i){const lie_phase_throughput *p=&d->prefill_sizes[i];double rate=0;
             if(lie_throughput_rate(p,false,&rate))printf("LIE prefill size %s: %llu calls | %llu tokens | %.6f s | avg %.2f t/s\n",
                 diagnostic_buckets[i],(unsigned long long)p->calls,(unsigned long long)p->tokens,(double)p->duration_ns/1e9,rate);}
+        for(unsigned i=0;i<2;++i){const lie_phase_throughput *p=&d->prefill_shapes[i];double rate=0;
+            if(lie_throughput_rate(p,false,&rate))printf("LIE prefill %s: %llu calls | %llu tokens | %.6f s | avg %.2f t/s\n",
+                diagnostic_shapes[i],(unsigned long long)p->calls,(unsigned long long)p->tokens,(double)p->duration_ns/1e9,rate);}
         s->pipeline_last_ns=now;s->pipeline_calls=calls;fflush(stdout);
     }
     s->diagnostics_seen=*d;
@@ -2127,6 +2186,7 @@ static json_object *diagnostics_json(const lie_diagnostics_info *d){
     DIAG_FIELD(blocked_intervals);DIAG_FIELD(blocked_ns);
     DIAG_FIELD(last_prefill_tokens);DIAG_FIELD(last_prefill_context);
     DIAG_FIELD(last_prefill_cached);DIAG_FIELD(last_prefill_chunk);
+    DIAG_FIELD(last_prefill_job);
 #undef DIAG_FIELD
     json_object_object_add(j,"prefill",phase_throughput_json(&d->prefill));
     json_object_object_add(j,"decode",phase_throughput_json(&d->decode));
@@ -2134,7 +2194,10 @@ static json_object *diagnostics_json(const lie_diagnostics_info *d){
     json_object_object_add(j,"capture",phase_throughput_json(&d->capture));
     json_object *sizes=json_object_new_object();
     for(unsigned i=0;i<4;++i)json_object_object_add(sizes,diagnostic_buckets[i],phase_throughput_json(&d->prefill_sizes[i]));
-    json_object_object_add(j,"prefill_sizes",sizes);return j;
+    json_object_object_add(j,"prefill_sizes",sizes);
+    json_object *shapes=json_object_new_object();
+    for(unsigned i=0;i<2;++i)json_object_object_add(shapes,diagnostic_shapes[i],phase_throughput_json(&d->prefill_shapes[i]));
+    json_object_object_add(j,"prefill_shapes",shapes);return j;
 }
 static char *llm_json(server *s) {
     json_object *j=json_object_new_object();
@@ -2182,6 +2245,10 @@ static char *llm_json(server *s) {
     if(s->worker&&lie_core_loop_snapshot(s->worker,&loops,NULL)==LIE_OK){
         publish_loops(s,&loops);json_object_object_add(j,"token_loops",loops_json(&loops));
     }else json_object_object_add(j,"token_loops",NULL);
+    lie_completion_info completions;lie_completion_info_init(&completions);
+    if(s->worker&&lie_core_completion_snapshot(s->worker,&completions,NULL)==LIE_OK){
+        publish_completions(s,&completions);json_object_object_add(j,"completions",completions_json(&completions));
+    }else json_object_object_add(j,"completions",NULL);
     const char *unknown[]={"memory","speculation","latency"};
     for (size_t i=0;i<sizeof(unknown)/sizeof(*unknown);++i) json_object_object_add(j,unknown[i],NULL);
     return json_text(j);
@@ -2904,6 +2971,17 @@ static bool init_metrics(server *s) {
         lie_tag tag={"input_tokens",diagnostic_buckets[i]};
         if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->diagnostic_bucket[i][k]))return false;
     }
+    for(unsigned i=0;i<5;++i){
+        spec=(lie_metric_spec){"llm.completion.observations","Natural-stop observations from the shared core","responses",LIE_COUNTER,NULL,0};
+        lie_tag tag={"kind",completion_kinds[i]};
+        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->completion_counters[i]))return false;
+    }
+    for(unsigned i=0;i<2;++i)for(unsigned k=0;k<3;++k){
+        const char *names[]={"llm.diagnostic.prefill_shape.calls","llm.diagnostic.prefill_shape.tokens","llm.diagnostic.prefill_shape.duration"};
+        spec=(lie_metric_spec){names[k],"Prefill grouped by configured full chunk versus remainder",k==2?"seconds":k==1?"tokens":"calls",LIE_COUNTER,NULL,0};
+        lie_tag tag={"shape",diagnostic_shapes[i]};
+        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->diagnostic_shape[i][k]))return false;
+    }
     double buckets[] = {.001, .01, .1, 1, 5};
     spec = (lie_metric_spec){"http.server.requests", "Connection acceptance to response enqueue; not write completion", "seconds", LIE_TIMER, buckets, 5};
     const char *methods[] = {"GET", "POST", "OTHER"}, *statuses[] = {"2xx", "4xx", "5xx"};
@@ -2931,7 +3009,7 @@ int main(int argc, char **argv) {
   int port = 19879, management_port = 19880;
   const char *host = "127.0.0.1", *management_host = "127.0.0.1";
   bool debug_timings=false;
-  bool diagnostics=false,debug_pipeline=false,debug_loops=false;
+  bool diagnostics=false,debug_pipeline=false,debug_loops=false,debug_completions=false;
   lie_loop_options loop_options;lie_loop_options_init(&loop_options);
   const char *model_id =
       lie_backend_is_synthetic() ? "cpu-test-fixture" : "qwen3.8-flash-next";
@@ -2971,7 +3049,7 @@ int main(int argc, char **argv) {
           "128..1048576] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
           "[--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms "
-          "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] "
+          "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] "
           "[--loop-detection off|report|stop] [--loop-max-period 256] "
           "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
@@ -3020,6 +3098,7 @@ int main(int argc, char **argv) {
       return 0;
     }
     if(!strcmp(key,"--debug-timings")){debug_timings=true;continue;}
+    if(!strcmp(key,"--debug-completions")){debug_completions=true;continue;}
     if(!strcmp(key,"--debug-loops")){debug_loops=true;continue;}
     if(!strcmp(key,"--diagnostics")){diagnostics=true;continue;}
     if(!strcmp(key,"--debug-pipeline")){diagnostics=true;debug_pipeline=true;debug_timings=true;continue;}
@@ -3198,6 +3277,7 @@ int main(int argc, char **argv) {
   s.debug_timings=debug_timings;
   s.debug_pipeline=debug_pipeline;
   s.debug_loops=debug_loops||debug_pipeline;
+  s.debug_completions=debug_completions||debug_pipeline;
   s.diagnostics_enabled=diagnostics;
   s.inference_timeout_ns = (uint64_t)timeout_ms * 1000000;
   snprintf(s.instance, sizeof(s.instance), "%ld-%llu", (long)getpid(),

@@ -1,6 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Completion observations and corrected prefill clocks — October 9, 2026
+
+Core prefill timing now excludes the metadata gate and begin-trace publication,
+matching decode's executor-only interval. A synthetic-clock regression covers
+the trace-enabled path. Full configured chunks and remainders receive separate
+weighted rates from the same canonical ledger; this is diagnostic accounting,
+not a demonstrated inference speedup.
+
+Additive core/job completion snapshots record the selected terminal ID when
+available, reasoning-open/close state, partial marker bytes and answer presence.
+Immediate EOS, unclosed reasoning and closed-but-empty output are distinct.
+`--debug-completions`, `/actuator/llm.completions` and Prometheus use these same
+observations. Latest record retention is bounded; counters include all jobs.
+The provider recipe and scoped observer header are hash-bound; only three
+observational edits differ from the previously composed optimized engine.
+
+Eight focused CTest checks pass normally and with ASan/UBSan/LeakSanitizer,
+including AR/MTP HTTP, shared API/Prometheus counters, terminal scope isolation,
+physical output accounting, timer/trace exclusion and provider provenance.
+Adapter and composed engine syntax checks pass without GPU access. The
+[receipt](development/validation/completion-prefill-host-2026-10-09.json)
+preserves initial compiler errors and sandbox socket refusal as well as final
+results. No model load, remote build, .157 lease or GPU job is performed.
+Original-model observation/overhead and the empty-reply cause remain open;
+generation, sampling and consecutive-sequence suppression are unchanged.
+
 ## Core-19 stopped by owner; Q2 prefill rechecked — October 9, 2026
 
 The owner ends the original Mini r6 run after two verifier passes:
