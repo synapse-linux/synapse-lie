@@ -1,0 +1,78 @@
+{
+  "branch": "feature/glm53-flash-antirez",
+  "command_exit_codes": {
+    "candidate-configure": 0,
+    "candidate-gpu-build": 0,
+    "candidate-routed-build": 0,
+    "control-configure": 0,
+    "control-gpu-build": 0,
+    "control-routed-build": 0
+  },
+  "default_enabled": false,
+  "gpu_run": false,
+  "integration_tests_run": false,
+  "logical_bytes_at_2048_tokens": {
+    "allocation_changed": false,
+    "float_output": 268435456,
+    "half_output": 134217728
+  },
+  "model_opened": false,
+  "next_gate": "One coordinated final routed numerical/F16 rounding/full-logit/task-quality/fixed-16K PP-TG window after source import; no automatic GPU admission.",
+  "option": "LIE_GLM53_Q2_HALF_OUTPUT",
+  "phase": "sparse PREFILL routed Q2 down and immediate ordered combine",
+  "schema": "synapse-lie.glm53-q2-half-output-import.v1",
+  "sha256": {
+    "cmake/glm53/CMakeLists.txt": "614f28a5b93a715821cf3a41b34b1e6e3afe531494ec2fb2052eeb754bbb0c81",
+    "docs/GLM53-Q2-HALF-OUTPUT.md": "f08547668438a3917145f7e5144231a01a77b50c027f79b8072fe623310ebe3e",
+    "evidence/glm53-q2-half-output-local-r1/candidate-gpu.hip.cpp.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151": "fdca955812984a3d3fccee5b4a9852c6bc62faed3479883a8cb7ea3d4c97b514",
+    "evidence/glm53-q2-half-output-local-r1/candidate-qwen_routed.hip.cpp.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151": "69cff5731ae248bcb738e8f8bd0d59fe3e13e2e2ac1c7ed3ef50d7cd64fdf796",
+    "evidence/glm53-q2-half-output-local-r1/commands.json": "26792b9bda13534c6a82fda0e8d62498932c22aac9c76bcd3000707750318bf3",
+    "evidence/glm53-q2-half-output-local-r1/control-gpu.hip.cpp.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151": "52a47a41343082c82aea48f7f80c47f6da0514550ab8c62ea6c78a628688bca5",
+    "evidence/glm53-q2-half-output-local-r1/control-qwen_routed.hip.cpp.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151": "fc22ae912fb36ab72b09b62db102cad56ea80029ba6bf674e1cb12aaf401f8ba",
+    "evidence/glm53-q2-half-output-local-r1/static-audit.json": "d5dae92b19a610b0ecaa93a3de5ea1dd99b4a7ff3294e61b06a5aa46af38bb18",
+    "src/models/glm53/batch.hip.inc": "638ce0f77a30ce471e7a3aa9488f36a5e14d546c2e3d5a9adaa9049543f8d2aa",
+    "src/models/glm53/qwen_routed.hip.cpp": "13ecd08c843e455e4c04809dcbd9afb6d368b0522af5fcfdc1be5021761bf332",
+    "src/models/glm53/qwen_routed_body.hip.inc": "d53ddf2e33a32ac487314d55d7d945ec1308fd056667018edaa2843747498081",
+    "src/models/glm53/qwen_routed_wrapper.hip.inc": "5c788fc7fce5e210b69e6b5850f6d31d515a4acc25a7ce593f58788f3f8c2183"
+  },
+  "source_inspiration": "retained first-party LIE/Qwen Q2 F16 output experiment; original GLM GGUF Q2_K kernel unchanged before store",
+  "static_audit": {
+    "iq2_device_functions_byte_equal": 6,
+    "original_float_combine_byte_equal": 1,
+    "q2_resource": {
+      "16": {
+        "candidate": {
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 32,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 86,
+          "vgpr_spill_count": 0
+        },
+        "control": {
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 32,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 86,
+          "vgpr_spill_count": 0
+        }
+      },
+      "48": {
+        "candidate": {
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 38,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 96,
+          "vgpr_spill_count": 0
+        },
+        "control": {
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 38,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 96,
+          "vgpr_spill_count": 0
+        }
+      }
+    }
+  },
+  "upstream_code_copied": false
+}

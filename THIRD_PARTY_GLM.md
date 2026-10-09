@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The default-OFF GLM Q2 F16-output port adapts a retained first-party
+LIE/Qwen producer/consumer experiment to the existing attributed Q2_K
+expert body. It copies no Kyojin, sibling DS4, model or new upstream code.
+The original notices and weight reader stay in place.
+[Import boundary and limits](docs/GLM53-Q2-HALF-OUTPUT.md).
+
 The default-OFF GLM sparse-PV paired-probability variant is first-party HIP
 over the existing attributed Qwen WMMA fragment. The pinned Kyojin two-pass
 PV layout informs the source review; no Kyojin code, runtime or EXL3 tensor

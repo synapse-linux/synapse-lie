@@ -54,6 +54,8 @@ extern "C" lie_status lie_glm53_gpu_qwen_routed(lie_glm53_gpu *g,
         p.experts!=g->routes_plan.experts || p.slots!=g->routes_plan.slots)
         return fail(e,LIE_INVALID,"Stale or incompatible Flash compact expert map");
     const lie_glm53_gpu_buffer *b[]={out,mid,scratch,input,gate,up,down};
+    /* Keep the full F32 output reservation validated even if the opt-in
+     * routed producer writes a logical F16 prefix for its next consumer. */
     const size_t bytes[]={p.output_bytes,p.mid_bytes,p.scratch_bytes,p.input_bytes,
         p.gate_bytes,p.gate_bytes,p.down_bytes};
     for(unsigned i=0;i<7;++i) {

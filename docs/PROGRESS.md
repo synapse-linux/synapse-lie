@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM routed Q2 F16-output source import — 2026-10-09 UTC
+
+A default-OFF LIE/Qwen transfer now narrows inverse-scaled GLM Q2 down
+results to F16 and widens them in the immediate ordered expert combiner.
+The existing allocation remains unchanged; logical output traffic at2048
+tokens is256→128MiB per producer/consumer direction. Masked gfx1151
+control/candidate builds pass. Six IQ2 functions and the old F32 combiner
+remain byte-identical; Q2 BN16/48 register counts and zero spill remain.
+The F16 rounding can alter logits, and no GPU/model/integration or GLM
+throughput test has run. [Exact contract and gates](GLM53-Q2-HALF-OUTPUT.md).
+
 ## GLM sparse-PV paired probability import — 2026-10-09 UTC
 
 A default-OFF first-party HIP variant groups adjacent PV probabilities into

@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM5.3 C17 model admission and state contract
 
+`LIE_GLM53_Q2_HALF_OUTPUT` is a default-OFF sparse PREFILL representation
+variant. The original inverse-scaled Q2 down result is rounded to F16 in
+the existing `GB_EXPERT` allocation; the immediate combiner widens it
+before the original ordered eight-slot F32 sum and shared contribution.
+The option changes only this producer/consumer pair, keeps the full buffer
+extent validation and does not change the 44-buffer plan, persistent state,
+public ABI, metrics, decode, cancellation or completion rules. Original
+weights and IQ2 expert arithmetic are untouched. The new F16 boundary
+requires original-model numerical and quality qualification.
+[Source and static evidence](GLM53-Q2-HALF-OUTPUT.md).
+
 `LIE_GLM53_PV_PACKED_PROBS` is a default-OFF sparse PREFILL numerical
 variant. It changes only paired F16 probability stores in the existing PV
 kernel; score rows, maximum/denominator, selected IDs, WMMA order, F32

@@ -1,0 +1,70 @@
+{
+  "gpu_visible": false,
+  "integration_tests_run": false,
+  "model_opened": false,
+  "new_half_combine": {
+    "_ZL20experts_combine_halfPfPK6__halfPKfS4_": {
+      "bytes": 564,
+      "sha256": "aac35b7bf73f21b54fbefa8f4a0ff6ec902c51daa3790a7d9302b7f17b874cd5"
+    }
+  },
+  "original_float_combine_byte_equal": 1,
+  "original_iq2_functions_byte_equal": 6,
+  "q2": {
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE10ELi128ELi16ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+      "candidate": {
+        "bytes": 6936,
+        "sha256": "e4fa68d6e29a9ad34b4edd73577254951c4c3cbadef67f3e8fece9b6772116bd"
+      },
+      "control": {
+        "bytes": 6996,
+        "sha256": "e80b1d7da38d6557862ddd235ae5ca8c03c18ed7f2a002f6150dca56d3e61068"
+      }
+    },
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+      "candidate": {
+        "bytes": 17628,
+        "sha256": "aa39e04c88b4feb685b84f8152fe69f8a3f67a513acadcda71dc896c46b6641e"
+      },
+      "control": {
+        "bytes": 17096,
+        "sha256": "0072688463a9b726eb8a8fddf32179a8c8004c815a4527ad874ea61329cf22d7"
+      }
+    }
+  },
+  "q2_resource": {
+    "16": {
+      "candidate": {
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 32,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 86,
+        "vgpr_spill_count": 0
+      },
+      "control": {
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 32,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 86,
+        "vgpr_spill_count": 0
+      }
+    },
+    "48": {
+      "candidate": {
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 38,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 96,
+        "vgpr_spill_count": 0
+      },
+      "control": {
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 38,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 96,
+        "vgpr_spill_count": 0
+      }
+    }
+  },
+  "schema": "synapse-lie.glm53-q2-half-output-static.v1"
+}

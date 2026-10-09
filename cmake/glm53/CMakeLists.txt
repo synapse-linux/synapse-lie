@@ -18,6 +18,7 @@ option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill 
 option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock scale reuse" OFF)
 option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half bytes and raw prefetch" OFF)
+option(LIE_GLM53_Q2_HALF_OUTPUT "Experimental F16 routed Q2 output and ordered combine" OFF)
 option(LIE_GLM53_ROUTED_SKIP_PADDED_ACT "Experimental omission of unused routed activation LDS stores" OFF)
 option(LIE_GLM53_ROUTED_FAST_SWIGLU "Experimental fast exponential in routed paired SwiGLU" OFF)
 option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
@@ -50,6 +51,9 @@ if(LIE_GLM53_IQ2_COMPACT_PREFETCH AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_IQ2_COMPACT_PREFETCH AND LIE_GLM53_IQ2_SCALE_REUSE)
   message(FATAL_ERROR "Choose one IQ2 superblock fetch experiment")
+endif()
+if(LIE_GLM53_Q2_HALF_OUTPUT AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "Routed Q2 F16 output requires explicit batched prefill")
 endif()
 if(LIE_GLM53_ROUTED_SKIP_PADDED_ACT AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Routed activation-store candidate requires explicit batched prefill")
@@ -137,6 +141,7 @@ if(LIE_GLM53_HIP)
   target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
   target_compile_definitions(lie_glm53_gpu PRIVATE
     LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>
+    LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
     LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>
     LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>)
   if(LIE_GLM53_INDEX_WMMA)
@@ -184,6 +189,7 @@ if(LIE_GLM53_HIP)
     target_compile_definitions(lie_glm53_qwen_routed PRIVATE
       LIE_GLM53_IQ2_SCALE_REUSE=$<BOOL:${LIE_GLM53_IQ2_SCALE_REUSE}>
       LIE_GLM53_IQ2_COMPACT_PREFETCH=$<BOOL:${LIE_GLM53_IQ2_COMPACT_PREFETCH}>
+      LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
       LIE_GLM53_ROUTED_SKIP_PADDED_ACT=$<BOOL:${LIE_GLM53_ROUTED_SKIP_PADDED_ACT}>
       LIE_GLM53_ROUTED_FAST_SWIGLU=$<BOOL:${LIE_GLM53_ROUTED_FAST_SWIGLU}>)
     target_link_libraries(lie_glm53_qwen_routed PRIVATE lie_glm53)

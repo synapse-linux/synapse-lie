@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The next original-format expert import adapts LIE/Qwen's F16 Q2 down-output
+storage and direct ordered combine. It is default OFF because the new
+rounding boundary can change model logits. The masked build preserves IQ2
+code and Q2 register counts, while GLM quality/rate work stays in the final
+grouped integration gate. [Exact source scope](GLM53-Q2-HALF-OUTPUT.md).
+
 The source-only sparse-PV follow-up now packs two adjacent F16 probabilities
 into one aligned LDS store in LIE's existing two-pass HIP path. The masked
 gfx1151 screen changes the PV body but not QK or resource allocation;

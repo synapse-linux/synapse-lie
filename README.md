@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The [GLM routed Q2 F16-output import](docs/GLM53-Q2-HALF-OUTPUT.md) is default
+OFF. It adapts the retained LIE/Qwen storage path to the original antirez
+Q2 down and ordered GLM expert combiner. Offline gfx1151 builds preserve all
+six IQ2 bodies and the old F32 combiner; GPU quality and rate tests wait for
+the grouped final gate. The added F16 rounding boundary can change logits.
+
 The [GLM sparse-PV paired-probability import](docs/GLM53-PV-PACKED-PROBS.md)
 is default OFF. Offline gfx1151 compilation confirms an aligned F16 pair
 store with unchanged QK body and no extra registers or spill. Numerical,

@@ -120,7 +120,7 @@ __device__ __forceinline__ void Iq2HalfBytesToHalves(
 #endif
 
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
-         bool kPacked = false, bool kScaled = false>
+         bool kPacked = false, bool kScaled = false, bool kStoreHalf = false>
 __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
     const void* __restrict__ w,
     const std::conditional_t<kType == WeightType::kQ2_K && !kScaled, float,
@@ -144,6 +144,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   constexpr bool kQ2 = kType == WeightType::kQ2_K;
   constexpr bool kResidual = kQ2 && !kScaled;
   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));
+  static_assert(!kStoreHalf || kScaled);
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
   constexpr bool kSigned = kQ8 || kIQ2;
   [[maybe_unused]] constexpr bool kKQuant = kType == WeightType::kQ4_K || kQ5K;
@@ -892,6 +893,11 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
             if (dst >= 0) {
               float2 v =
                   *reinterpret_cast<const float2*>(scratch + tr * stride + row);
+              if constexpr (kStoreHalf) {
+                const float inverse = static_cast<const float*>(w_up)[dst];
+                v.x *= inverse;
+                v.y *= inverse;
+              }
               const size_t o = size_t(dst) * m + r;
               if (swiglu_gate != nullptr) {
                 v.x *= SiluF(swiglu_gate[o]);
@@ -940,6 +946,8 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
                                   static_cast<std::size_t>(r);
             float v = tile_scratch[flat];
             if (out_half != nullptr) {
+              if constexpr (kStoreHalf)
+                v *= static_cast<const float*>(w_up)[dst];
               out_half[o] = __float2half(
                   swiglu_gate != nullptr ? v * SiluF(swiglu_gate[o]) : v);
             } else {

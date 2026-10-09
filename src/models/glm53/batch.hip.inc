@@ -130,6 +130,19 @@ __global__ static void experts_combine(float *out,const float *experts,
         sum=sum+experts[((size_t)t*8+slot)*4096+d]*weights[t*8+slot];
     out[(size_t)t*4096+d]=sum+shared[(size_t)t*4096+d]*1.0f;
 }
+#if LIE_GLM53_Q2_HALF_OUTPUT
+/* The routed Q2 producer stores the inverse-scaled result with one RN-even
+ * F16 boundary. Preserve the original slot and shared-expert sum order. */
+__global__ static void experts_combine_half(float *out,const __half *experts,
+    const float *weights,const float *shared) {
+    unsigned d=blockIdx.x*blockDim.x+threadIdx.x,t=blockIdx.y;
+    if(d>=4096)return;
+    float sum=0;
+    for(unsigned slot=0;slot<8;++slot)
+        sum=sum+__half2float(experts[((size_t)t*8+slot)*4096+d])*weights[t*8+slot];
+    out[(size_t)t*4096+d]=sum+shared[(size_t)t*4096+d]*1.0f;
+}
+#endif
 extern "C" lie_status lie_glm53_gpu_combine_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *experts,
     const lie_glm53_gpu_buffer *weights,const lie_glm53_gpu_buffer *shared,
@@ -140,7 +153,13 @@ extern "C" lie_status lie_glm53_gpu_combine_batch(lie_glm53_gpu *g,
        !has(g,shared,tokens*16384ull) || overlaps(out,experts) ||
        overlaps(out,weights) || overlaps(out,shared))
         return fail(e,LIE_INVALID,"Invalid Flash ordered expert combination");
+#if LIE_GLM53_Q2_HALF_OUTPUT
+    hipLaunchKernelGGL(experts_combine_half,dim3(16,tokens),dim3(256),0,g->stream,
+        out->data,reinterpret_cast<const __half *>(experts->data),
+        weights->data,shared->data);
+#else
     hipLaunchKernelGGL(experts_combine,dim3(16,tokens),dim3(256),0,g->stream,
         out->data,experts->data,weights->data,shared->data);
+#endif
     return complete(g,e);
 }

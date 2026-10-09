@@ -1,0 +1,43 @@
+<!-- SPDX-License-Identifier: MIT -->
+# GLM routed Q2 half-output import
+
+`LIE_GLM53_Q2_HALF_OUTPUT` is a default-OFF port of the retained
+[LIE/Qwen Q2 storage experiment](Q2-DOWN-HALF-STORAGE.md) to original antirez
+GLM5.3-Flash GGUF weights. The routed Q2_K down kernel keeps its encoded
+reader, scaled F16 activation, F32 WMMA accumulation and F32 inverse-scale
+multiplication. It rounds the resulting expert output once to F16. The
+immediate sparse expert combiner widens that F16 value to F32 before the
+existing eight-slot ordered weighted sum and shared-expert addition.
+
+The physical `GB_EXPERT` allocation and the C17 graph remain unchanged.
+At a 2,048-token/top-8/hidden-4,096 chunk, the logical routed output written
+and consumed falls from 256 to 128 MiB. This is a byte-count reduction in
+the producer/consumer path, not a measured DRAM or allocation saving. No
+weight conversion, cache, persistent buffer, stream, public ABI, metric or
+decode path changes. KDA may reuse `GB_EXPERT` earlier in the layer; the
+routed producer fully replaces the logical output before its immediate
+combiner. The wrapper still validates the full original allocation extent.
+
+The new F16 boundary is **numerically different** from the F32 parent. The
+Qwen experiment measured +2.394% complete prefill on a different model and
+shape, with eight changed logit files and unchanged generated IDs. That is
+motivation for this port, not evidence of a GLM gain or acceptable GLM quality.
+The option remains OFF until a complete original-weight numerical and model
+gate, including full-F32 logits, continuation and task quality.
+
+Two local control/candidate gfx1151 builds pass with GPU visibility masked.
+All six compiled IQ2 expert bodies and the original F32 combiner are byte
+identical. Q2 down BN16 remains 86 VGPR and BN48 remains 96 VGPR; both have
+zero private bytes/spills and unchanged SGPR counts. The two Q2 bodies
+change only for the opt-in build, and a new F16 combiner is present. These
+are code-object facts, not inference performance. No GPU kernel, model or
+integration test has run for this GLM import.
+
+After source import ends, use one coordinated integration window for the
+existing routed numerical fixture, F16-rounding witness, full-F32
+original-model logits/continuation, and matched fixed-16K PP/TG. Keep the
+original F32 route available as the comparator. Wider-context quality and
+memory fit are separate acceptance gates.
+
+[Local build receipts and code-object audit](../evidence/glm53-q2-half-output-local-r1/static-audit.json),
+[source import manifest](../config/glm53-q2-half-output-import.json).
