@@ -27,11 +27,13 @@ typedef struct {
     uint64_t device_budget_bytes;
 } lie_cuda_modelopt_scratch_options;
 typedef struct {
+    lie_cuda_modelopt_scratch_options options;
     uint64_t bytes[LIE_MODELOPT_SCRATCH_COUNT],total_bytes;
 } lie_cuda_modelopt_scratch_layout;
 typedef struct lie_cuda_modelopt_scratch lie_cuda_modelopt_scratch;
 typedef struct {
     const lie_cuda_modelopt_scratch_layout *layout;
+    void *stream;
     lie_cuda_span span[LIE_MODELOPT_SCRATCH_COUNT];
 } lie_cuda_modelopt_scratch_view;
 /* ModelOpt-only numerical scratch supplement to the shared State/Buffers

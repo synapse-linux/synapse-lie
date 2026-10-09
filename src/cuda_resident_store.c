@@ -94,6 +94,9 @@ lie_status lie_cuda_resident_store_snapshot(lie_cuda_resident_store *r,
     *out=(lie_cuda_resident_store_state){r->count,live,r->capacity,r->failed,r->bytes,r->budget};
     return LIE_OK;
 }
+void *lie_cuda_resident_store_stream(const lie_cuda_resident_store *r) {
+    return r && r->pinned && pthread_equal(r->owner,pthread_self())?r->stream:NULL;
+}
 lie_status lie_cuda_resident_store_close(lie_cuda_resident_store **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing CUDA resident close handle");
     lie_cuda_resident_store *r=*out;if(!r)return LIE_OK;

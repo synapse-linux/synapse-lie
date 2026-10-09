@@ -96,7 +96,7 @@ lie_status lie_cuda_modelopt_scratch_plan(const lie_qwen_modelopt_text_weights *
        w->layer_capacity<cfg->layers || w->ple_capacity<cfg->ple_count ||
        (cfg->ple_count && !w->ple))
         return fail(e,LIE_INVALID,"Invalid ModelOpt scratch model or envelope");
-    lie_cuda_modelopt_scratch_layout l={0};lie_status s;
+    lie_cuda_modelopt_scratch_layout l={.options=*o};lie_status s;
     for(uint32_t i=0;i<cfg->layers;++i) {
         const lie_cuda_qwen_modelopt_layer_weights *layer=w->layer+i;
         for(uint32_t j=0;j<2;++j) {
@@ -164,7 +164,8 @@ lie_status lie_cuda_modelopt_scratch_borrow(lie_cuda_modelopt_scratch *r,
     for(uint32_t i=0;i<LIE_MODELOPT_SCRATCH_COUNT;++i)
         if(r->layout.bytes[i] && (!r->span[i].data || r->span[i].bytes<r->layout.bytes[i]))
             return fail(e,LIE_BACKEND_FAILED,"ModelOpt scratch array is incomplete");
-    *out=(lie_cuda_modelopt_scratch_view){.layout=&r->layout};
+    *out=(lie_cuda_modelopt_scratch_view){.layout=&r->layout,
+        .stream=lie_cuda_resident_store_stream(r->store)};
     for(uint32_t i=0;i<LIE_MODELOPT_SCRATCH_COUNT;++i)out->span[i]=r->span[i];
     return LIE_OK;
 }

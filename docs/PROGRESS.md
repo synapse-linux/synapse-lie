@@ -1,12 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt shared buffer binding source — 2026-10-09
+
+The C17 ModelOpt binder now connects shared Qwen buffer views and the
+numerical scratch owner to embedding, BF16 HC and final mixer/head arguments
+on the same CUDA queue. It validates row limits and prompt head capacity.
+Decoder branch/MoE, PLE, State/cache ownership and completed fault handling
+are still unbound. Strict local C17 syntax passes; no CUDA build, original
+model output or benchmark has been qualified.
+
 ## ModelOpt numerical scratch owner — 2026-10-09
 
 A C17 planner and checked CUDA owner now account for the extra BF16 HC F32
 down output, split-K and separate MoE face/PLE partial banks, prompt end-row
 selection and device fault words. It complements the existing Qwen
-State/Buffers; the actual ModelOpt binder is still open. Local strict source
+State/Buffers; decoder and State binding remain open. Local strict source
 syntax passes, without a target CUDA build or model run.
 
 ## ModelOpt text compute source — 2026-10-09
