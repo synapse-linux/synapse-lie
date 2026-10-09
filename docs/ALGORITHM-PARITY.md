@@ -29,8 +29,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   claiming 1:1. The collective bench source now selects native GPU cold loading,
   deferred PLE startup and five-slot capacity admission. Its current client
   also retains one `make_room` decision across prompt-only fill passes and the
-  first joined decode. These source changes have only local HOST compile and
-  CPU-owner checks; no current collective model comparison is available.
+  first joined decode. It now distinguishes a request queued at the configured
+  slot limit (five for C1) from the single request held after a below-limit
+  `NoRoom`: only the
+  queued foreground request makes `_fill` yield after the current pass.
+  The latest caller correction has only regular and sanitizer HOST object
+  builds; earlier CPU-owner checks predate it. No current collective model
+  comparison is available.
   [Source-bound diagnostic](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json).
 - [x] Original source, default recipe patch, model identity and provenance are
   pinned. [Reference and actual original runs](TENSORFOLD-V061.md).

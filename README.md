@@ -1127,7 +1127,12 @@ changes no reported GPU rates. [Loading receipt](docs/benchmarks/2026-10-06/mtp-
 executor over the original buffer/GDN/State group. It composes collective
 decode, segmented prefill, joined MoE, sparse PLE read-ahead, dynamic caches
 and asynchronous full-window acceptance outside the HTTP/client layer.
-Focused HOST ownership/sanitizer and report checks pass. The actual CUDA
+The current benchmark caller distinguishes a queued foreground request at the
+configured slot limit (five for C1) from a request held after `NoRoom`,
+matching the original
+`Scheduler.arrived` decision between prompt-only fill passes in source.
+This caller correction has regular and ASan/UBSan HOST object builds only;
+the focused HOST ownership/sanitizer and report checks predate it. The actual CUDA
 checkpoint builds on .158 and its C1 8K/256 runs match all 256 greedy output
 IDs from unchanged TensorFold. The one-to-one conversion now also shows
 positive same-input observations after restoring original request/cache

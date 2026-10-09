@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Collective C1 queued-versus-held admission — 2026-10-09
+
+The collective benchmark client now distinguishes a foreground request still
+queued because its configured slots are occupied (five in the C1 recipe) from
+the single request that `Scheduler._admit` holds after a below-limit `NoRoom`
+result. The pinned
+`MultiDecoder._fill` yields after one pass when `waiting.foreground()` sees
+the former; it may continue prompt-only passes for the latter. The client now
+stops admission at the slot limit and carries the held-request state through
+the same logical round. Regular and ASan/UBSan HOST collective client object
+builds pass. No current CUDA binary, original-weight State/logit run or PP/TG
+comparison is qualified by this source correction.
+
 ## Collective C1 fill/decode round boundary — 2026-10-09
 
 The benchmark client now follows the pinned `Scheduler`/`MultiDecoder.round`

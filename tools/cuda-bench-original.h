@@ -182,14 +182,23 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
     /* MultiDecoder.round enters _make_room once, then _fill may execute
      * several standalone prompt passes before the newly joined stream's
      * first decode. Keep that whole sequence inside one logical round. */
-    uint32_t filling_round=0;
+    uint32_t filling_round=0,held_request=0;
     for(uint32_t finished=0;finished<o->users;) {
         if(interrupted || now_ns()>b->deadline){status=interrupted?130:124;goto done;}
+        uint32_t active=0;
+        if(!filling_round) {
+            held_request=0;
+            for(uint32_t i=0;i<o->users;++i)active+=b->admitted[i] && !b->done[i];
+        }
         for(uint32_t i=0;!filling_round && i<o->users;++i)if(!b->done[i] && !b->admitted[i]) {
+            /* Scheduler._admit leaves requests queued once max_streams is full.
+             * Only a failed admit below that limit becomes its held request. */
+            if(active==plan->collective.slots)break;
             uint64_t admission_start=now_ns();
             lie_cuda_qwen_text_request text={1,sizeof(text),n,o->outputs,o->draft,0,ids,NULL};
             uint32_t accepted;ORIGINAL(lie_cuda_qwen_collective_admit_text(*owner,&text,b->slot+i,b->limits+i,b->cached+i,&accepted,&error),"original text and prefix admission");
-            if(!accepted)break;
+            if(!accepted){held_request=1;break;}
+            ++active;
             b->admitted[i]=1;
             b->user_for_slot[b->slot[i]]=i;
             b->emit[i]=(lie_original_emit){b,i};
@@ -294,16 +303,15 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
                 ORIGINAL(lie_cuda_qwen_collective_reset(*owner,b->slot[i],&error),"original finished State retirement");
             }
         }
-        /* Scheduler._admit holds the first NoRoom request. A second queued
-         * foreground request makes MultiDecoder._fill yield after this pass;
-         * otherwise the filling passes and first joined decode stay in the
-         * same round without another cache-growth/eviction decision. */
+        /* Scheduler.waiting.foreground observes queued requests, excluding
+         * the one _admit held after NoRoom. A queued request makes _fill yield
+         * after this pass; a held request does not. */
         uint32_t waiting=0,ready_slots[BENCH_USERS],joined_live=0;
         for(uint32_t i=0;i<o->users;++i)if(!b->done[i]) {
             if(!b->admitted[i])++waiting;
         }
         ORIGINAL(lie_cuda_qwen_collective_decode_select(*owner,ready_slots,BENCH_USERS,&joined_live,&error),"original joined live selection");
-        filling_round=!live_n && pn && (joined_live || waiting<=1);
+        filling_round=!live_n && pn && (joined_live || waiting==held_request);
     }
     if(memory_ends)status=3;
     ORIGINAL(lie_cuda_qwen_collective_admission_snapshot(*owner,&admission,&error),"original final admission");
