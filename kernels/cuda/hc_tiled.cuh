@@ -261,11 +261,12 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
             // blocked3: 32 rows x 4 words, one word per lane.
             const unsigned wr=warp*8+(lane&7u),wc=lane>>3;
             const unsigned word_byte=wr*16+wc*4;
+            const unsigned char *words=(const unsigned char*)buffer<unsigned>(a,LIE_HC_UP_WORDS);
             if(active) {
                 const size_t tile=(size_t)(n0/64)*KG+position;
-                cp4(p+X_BYTES+word_byte,(const unsigned char*)buffer<unsigned>(a,LIE_HC_UP_WORDS)
-                    +tile*1024+(n0%64)*16+word_byte);
+                words+=tile*1024+(n0%64)*16+word_byte;
             }
+            qmm_tiled_pipeline::copy4_zero(p+X_BYTES+word_byte,words,active);
             commit();
             // blocked2: 16 rows x 32 BF16, four adjacent values per lane.
             const unsigned row=warp*4+(lane>>3),ch=lane&7u;

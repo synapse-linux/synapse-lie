@@ -31,4 +31,8 @@ __device__ __forceinline__ void copy8_zero(void *dst,const void *src,bool read) 
     asm volatile("cp.async.ca.shared.global [%0], [%1], 8, %2;\n"
         ::"r"(qmm_frag::smem(dst)),"l"(src),"r"(read?8:0):"memory");
 }
+__device__ __forceinline__ void copy4_zero(void *dst,const void *src,bool read) {
+    asm volatile("cp.async.ca.shared.global [%0], [%1], 4, %2;\n"
+        ::"r"(qmm_frag::smem(dst)),"l"(src),"r"(read?4:0):"memory");
+}
 }

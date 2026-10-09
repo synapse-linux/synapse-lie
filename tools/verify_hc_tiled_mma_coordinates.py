@@ -21,11 +21,11 @@ SOURCES = {
     ),
     "native_hc": (
         "kernels/cuda/hc_tiled.cuh",
-        "a8dd7f7cb3f254a19d80e2a339edfa46920772cf72956bf6295a4ce41c7240b1",
+        "d1db413050427c3144f205117ce3bdfb85e1c74a3e0b16e9225e8bd898afbb38",
     ),
     "native_pipeline": (
         "kernels/cuda/qmm_tiled_pipeline.cuh",
-        "376650d0a16e380944ab558372d280259b27c29973431c07206082894a92017d",
+        "dfeb4c4e26700ded8557aea16f35e23acdbbcd7601d1957239a565629bcc331b",
     ),
     "original_down_ptx": (
         "evidence/hc-original-cache-fb01c3af/NX37FRQIIEO3T5AYZ5SOHGXCU6GI6ULLV2J3BS5CTC36DPB37W7Q/_qmm_hcdown.ptx",
@@ -83,10 +83,12 @@ def read_pinned_sources() -> dict[str, str]:
             "const bool active=position<KG;",
             "Ring::wait_pair<3>();",
             "Ring::wait_pair<2>();",
+            "qmm_tiled_pipeline::copy4_zero(p+X_BYTES+word_byte,words,active);",
             "else prefetch(next);",
         ),
         "native_pipeline": (
             "qmm_frag::wait<(ENTRIES-GPI)*COMMITS_PER_GROUP>();",
+            "cp.async.ca.shared.global [%0], [%1], 4, %2;",
         ),
         "original_down_ttgir": (
             "%acc_198 = arith.cmpi slt, %acc_175, %c3_i32",
