@@ -1,0 +1,34 @@
+{
+  "schema": "synapse-lie.glm53-final-gate-reachability.v1",
+  "observed_utc": "2026-10-09 13:44:57 UTC",
+  "read_only": true,
+  "gpu_run": false,
+  "remote_stage": false,
+  "model_opened": false,
+  "lease_operation": false,
+  "host157": {
+    "address": "192.168.5.157",
+    "ssh_boot_id_exit_code": 0,
+    "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "ssh_registry_tail_exit_code": 0,
+    "observed_last_event": {
+      "event": "window_admit",
+      "owner": "synapse-lie-root",
+      "label": "halo-eos-core19-q2-remaining-20261009-r1",
+      "at": "2026-10-09T13:42:24.855241+00:00",
+      "receipt_sha256": "11fc281b702782c6e6d3c0516dbaa5e5eda5d6d990ead240a5820a78ed99f08c"
+    },
+    "glm_admitted": false,
+    "glm_non_use": true
+  },
+  "host155": {
+    "address": "192.168.5.155",
+    "ssh_boot_id_exit_code": 255,
+    "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused"
+  },
+  "codex_thread_list": {
+    "delivered": false,
+    "error": "Transport send error to http://127.0.0.1:35765/mcp"
+  },
+  "automatic_future_grant": false
+}

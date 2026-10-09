@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM final gate host status — 2026-10-09 13:45 UTC
+
+Fresh read-only `.157` access finds root's Q2 remaining window admitted in
+the shared registry at13:42:24 UTC; there is no observed release. GLM keeps
+its NON USE declaration and does not stage or run the frozen r3 gate. The
+`.155` SSH retry still refuses port22. Codex peer transport remains down.
+[Actual exits and observed registry tail](../evidence/glm53-final-gate-reachability-20261009-r1/receipt.json).
+
 ## GLM sparse-PV gfx1151 resource screen — 2026-10-09 UTC
 
 The 64-head PV option and saved control both allocate 136 VGPR/thread without

@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+At13:44 UTC, fresh read-only SSH to `.157` succeeds on the same boot and the
+shared registry tail is `window_admit` for root's
+`halo-eos-core19-q2-remaining-20261009-r1` at13:42:24 UTC, with no subsequent
+release in the observed tail. The operator's earlier availability report does
+not override this live admission. GLM retains exact NON USE and has no job,
+FD, lease, waiter, reservation or future grant there. The Codex thread-list
+transport still fails, so no peer acknowledgement is claimed. A read-only
+`.155` retry again returns SSH exit255, port22 `Connection refused`. No
+remote stage, GPU/model access or lease operation occurred.
+[Read-only receipt and actual exits](../evidence/glm53-final-gate-reachability-20261009-r1/receipt.json).
+
 At approximately13:32 UTC, the read-only reachability check for the
 owner-assigned `.155` functional fixture exited255: after bypassing an
 invalid local SSH config and receiving sandbox network permission, TCP port22
