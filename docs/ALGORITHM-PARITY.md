@@ -3,10 +3,10 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **18 checked, 22 open**. Two checks expose previously
+Current checklist: **19 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
-the final-row, sampler, HC prompt-dispatch and text attention-preparation
-checks below are source reviews.
+the final-row, sampler, HC prompt-dispatch, router/MoE and text
+attention-preparation checks below are source reviews.
 These do not change whole-engine parity acceptance.
 
 This short list is the working gate for the pinned patched MLX model on one
@@ -87,8 +87,20 @@ and the text frontend on their separate tracks.
   actual selected specialization against the pinned original.
 - [ ] Match QMM input packing, reduction and projection dispatch for the
   selected model and prompt/decode row shapes.
-- [ ] Match router scores, top-k ordering, grouped expert dispatch and MoE
-  reduction, including one mixed prompt/decode expert launch.
+- [x] Match selected router, top-k, grouped expert dispatch and MoE pending
+  handoff at source level, including one mixed prompt/decode expert launch.
+  Pinned `moe.router` uses BF16 rows and ordered K tiles to produce FP32
+  logits; `_topk_rows` chooses highest logits with lower expert IDs winning
+  ties, normalizes routed exponentials in selection order, then appends the
+  sigmoid-gated shared expert. Native `moe.cu` retains those operands,
+  TOPK10/NE512 selection and BF16 weight boundaries. The selected group32
+  `experts.cuh`, decode and prefill numerical bodies match the retained
+  original apart from explicit LIE fault guards; both use the original
+  64-pair prefill route tile. `compute_mixed` appends decode `mixed` after
+  prompt rows; `lie_qcol_layer` runs one grouped BF16 expert pass and slices
+  its Y/weight pairs back to the two pending HC writebacks without an early
+  combine. This is implementation correspondence, not a current-build mixed
+  numerical witness or generated router-pipeline/performance qualification.
 - [x] Match selected text attention preparation, RoPE and KV8 quantization
   boundaries at source level. Pinned `glue._prep_row` separately normalizes
   each projected Q/K/indexer head and its rotary partner, rounds both to BF16,
