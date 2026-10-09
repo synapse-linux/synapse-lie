@@ -83,6 +83,13 @@ The Q2 diagnostic peer-reported strong-closure SHA-256 is
 This NON USE gives no automatic future grant; later `.157` use needs fresh
 admission.
 
+Following the peer-reported optimized corpus strong closure at SHA-256
+`e11b1dc0530c722f82a9b49290660c6eb17cc051ba23e7160311c2b94b78722f`,
+LIE DGX Spark renewed the exact NON USE directly to GLM for this r3 gate only,
+explicitly naming its owner role and covering all eight commands, five-FD
+custody/release and four final notices. The GLM gate was reported unstaged and
+unadmitted at the time of the request; this renewal is not an admission.
+
 ## Peer-reported `.157` Q2 recovery diagnostic closure — 2026-10-09
 
 The operator reports `halo-recovery-q2-diagnostic-20261009-r1` collected and
