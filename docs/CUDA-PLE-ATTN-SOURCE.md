@@ -23,6 +23,20 @@ now supplies the optional nonunit affine4 branch omitted from this historical
 slice. It preserves both BF16 rounding points and actual source/caller wiring;
 its build and numerical checks remain deferred.
 
+The selected affine4 embedding has a later [rounded-value reuse correction](PROGRESS.md#patched-mlx-affine4-ple-embedding-reuse--2026-10-09).
+The earlier shared-word and second-dequantization description in the table
+below is historical. The retained original SM121
+[`_ple_embed.ptx`](../evidence/dgx-ple-r1/references/J4Q6RONPHO34VHV6VZ2GV5EIRTAJB5XCG2OGGPJ7MDPZ6YQO6L7Q/_ple_embed.ptx)
+(SHA-256 `f06d6468d919446ac5a115f048381664b6b6ca1a1986c5a9ddd80c5f5da1eccb`)
+shows F32 butterfly additions at distances 16, 8, 4, 2, 1 for each of eight
+logical groups, with only the five valid groups stored for DH160. Current
+native source applies that reduction tree to its once-dequantized BF16 values
+through four physical word lanes and eight values per lane. It writes sums
+directly from group leaders; the original PTX uses a shared-memory layout
+conversion before the sum stores. Arithmetic source order is mapped, while
+current generated instructions, exact output bytes and performance remain
+unaccepted. This does not change the historical artifact or claim a GPU run.
+
 ## Source changes
 
 | Operator | Selected source change | Preserved scope |
