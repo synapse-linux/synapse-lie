@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Core-19 failure analysis
 
+## Corrected Q2 first task passes — October 9
+
+Source `1ce36d29` passes `break-filter-js-from-html` with **reward 1 and no
+exception**. This is one attempt on the original Q2 weights, pinned Mini
+`07034484`, unchanged task, harness, grader and inference settings. The trial
+finishes at 11:47:29 UTC after 66 minutes 20 seconds; 16 saved agent responses
+include 12 command batches and 17 terminal commands. All collection, independent
+review and owned-process/container closure checks pass; the five original leases
+are released. The [completion receipt and raw evidence](validation/reasoning-eos-q2-first-complete-2026-10-09.json)
+bind the result to the admitted runtime. No further job starts.
+
+This qualifies **1/1 selected task**, with the other 18 still untested on this
+runtime. It clears the earlier first-task obstacle, but does not isolate the EOS
+correction as its sole cause: the fresh container changes the prompt. The
+historical failures and unresolved numerical cache controls below remain evidence.
+
+Final accounting also confirms queued AUD-02 on this real run. The harness
+reports 60,952 completion tokens; completed server counters, after subtracting
+the saved initial HTTP probe, report 77,336. The difference is exactly one
+length-exhausted response: 16,384 output, 2,159 input and 919 cached tokens.
+The final server counts come from canonical debug stdout; no final API snapshot
+was captured. The original harness totals are preserved, and the harness remains
+unmodified. See the [queued corrections](../BACKEND.md#collateral-fixes-queued--october-9-2026).
+
 ## Reasoning-enabled Q2: interrupted first task
 
 The October 9 `581c6d8b` run passes the selected original-Q2 HTTP reasoning,
@@ -93,15 +117,17 @@ upstream behavioral reference and actual commands. Initial test assertions
 incorrectly excluded the existing empty Responses message envelope; their
 failures are retained. The corrected runtime builds locally for gfx1151 with
 GPU visibility masked and passes the selected original-Q2 HTTP controls. Its
-unchanged first-task rerun is in progress; task recovery remains unproven.
+unchanged first-task rerun now passes the verifier, as recorded above.
 It cannot itself stop excessive reasoning or repair malformed answer JSON, and
 the old four errors cannot be attributed to it without their missing raw replies.
 
-The next gate is the corrected LIE runtime on the same original-Q2 first task,
+The corrected LIE runtime has cleared the same original-Q2 first-task gate,
 with the original harness and the previous inference settings. A separate Gufo
-build is not required for this gate. Only after a usable unchanged agent
-continuation is demonstrated should full Core-19 restart. Tasks, instructions,
-grader and defaults remain unchanged.
+build was not required. The remaining 18 tasks need their own admitted window;
+this completed window authorizes no restart. Tasks, instructions, grader and
+defaults remain unchanged.
+
+The following observations are retained snapshots from the completed run.
 
 The corrected first-task run starts at 10:41:03 UTC. Its first action batch
 executes; at the 10:44 UTC observation only that one agent step is saved and
@@ -139,7 +165,7 @@ paths:
 
 | Boundary | Established behavior | Remaining check |
 | --- | --- | --- |
-| EOS and answer channel | LIE rejected plain thought-only EOS; the shared-core fix preserves it. | Run the corrected binary on the original task. This fix does not end repetitive reasoning. |
+| EOS and answer channel | LIE rejected plain thought-only EOS; the shared-core fix preserves it. The corrected runtime passes the original first task. | Qualify the remaining 18 tasks. This fix does not itself end repetitive reasoning. |
 | Conversation history | Installed Terminus defaults to `interleaved_thinking=false`; `Chat.chat` omits the returned reasoning from subsequent messages. LIE preserves reasoning when supplied. | Measure supplied versus omitted history separately, without silently changing the reference harness. |
 | Output exhaustion | `LiteLLM.call` throws on `finish_reason=length`, carrying only visible `content`. Terminus appends that truncated answer and recursively requests another response. Thought-only output therefore becomes an empty assistant history item. | Capture the exact request/response sequence before attributing repeated work to the engine or the model. The agent deadline still bounds these retries. |
 | JSON commands | The original harness requests JSON in its instructions but sends neither `response_format` nor strict function tools. LIE activates constrained decoding only when requested, as does the pinned upstream path. | A malformed reply here does not demonstrate that the JSON/schema implementation is missing. A structured-output intervention would be a separate test profile. |

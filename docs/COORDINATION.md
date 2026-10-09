@@ -1,6 +1,22 @@
 # DS4 / synapse-lie coordination
 
-## Corrected EOS Q2 first-task window admitted — 2026-10-09
+## Corrected EOS Q2 first-task window strongly closed — 2026-10-09
+
+The exact window below completes its single original-Q2 task with reward 1
+and no exception. Collection verifies 174 files; independent review exits 0
+before the original five descriptors release at 11:47:45.788529 UTC. Release
+SHA `4acb378d36860541c6671e8886eaeb907400b1d606bbf44ea6b956ad384107fe`;
+strong closure at 11:47:50.515542 UTC is
+`84a8795674f5360d713dae977c368e89107e4b5fdab88753ab951515da78487d`.
+Two complete process scans find the owned identities/groups absent. Owned
+containers are absent, KFD is empty, ports 8000/19880 are free, all eight model
+stats are unchanged and all five original leases verify free. Four final notices
+are delivered; both local monitors exit. Root retains no GPU job, FD, lease,
+waiter or reservation. No new workload, restart or future window is admitted.
+The [portable completion receipt](development/validation/reasoning-eos-q2-first-complete-2026-10-09.json)
+includes the original result, review, closure and notices.
+
+### Historical admission
 
 `halo-eos-core19-q2-first-20261009-r1`, manifest
 `e4afb81c2b19cff6829e1aa3469f7280ba2f5cbf0dbd85f3bf0c894cabfe3237`, is

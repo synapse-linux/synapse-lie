@@ -32,13 +32,15 @@ execution and whole-engine Gufo retirement remain open.
 Earlier Core-19 windows are closed. `feature/core-reasoning` adds model-neutral
 thinking/history and output policy in the C17 core, Chat/Responses channels and
 stored replay. Executor/request/event ABIs become 4/9/3. CPU/sanitizer and 11,028
-pristine renderer cases pass; new GPU qualification and full Q2 Core-19 are
-pending. No forward or reactive speedup is claimed.
+pristine renderer cases pass. The corrected `1ce36d29` runtime also passes the
+original-Q2 HTTP controls and the first unchanged Core-19 task with reward 1
+and no exception ([completion receipt](development/validation/reasoning-eos-q2-first-complete-2026-10-09.json)).
+The remaining 18 tasks are pending. No forward or reactive speedup is claimed.
 
 ### Collateral fixes queued — October 9, 2026
 
-These findings are recorded for correction, as requested by the owner. They do
-not change the running Q2 first-task profile or its original harness. The
+These findings are recorded for correction, as requested by the owner. They
+did not change the completed Q2 first-task profile or its original harness. The
 [secondary audit](development/validation/q2-secondary-audit-2026-10-09.json)
 retains reproductions, source identities and actual exits.
 
@@ -51,6 +53,11 @@ retains reproductions, source identities and actual exits.
 The text-prefix tokenization difference remains a separate diagnostic variable,
 not a confirmed Q2 numerical bug. Its matched physical-input comparison is
 described in the [failure analysis](development/CORE19-FAILURES.md#model-handling-audit).
+
+The completed first task also confirms AUD-02 with real counters: the harness
+omits exactly 16,384 output, 2,159 input and 919 cached tokens from its single
+length-exhausted call. The completion receipt reconciles canonical server totals
+with the original harness totals; no harness correction has been applied.
 
 ### Recorded qualification history
 

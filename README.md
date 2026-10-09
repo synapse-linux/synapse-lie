@@ -69,7 +69,9 @@ reasoning/truncation on its first task; no task score was produced. See the
 [failure analysis](docs/development/CORE19-FAILURES.md). Bounded replay with lower
 reasoning effort reaches an answer, but the original harness rejects its JSON.
 The shared-core fix for thought-only EOS passes CPU/sanitizers and the selected
-original-Q2 HTTP controls; its first-task Core-19 rerun is in progress.
+original-Q2 HTTP controls. Its unchanged first-task rerun now
+[passes the verifier](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#q2-core-19-first-task--october-9):
+reward 1, no exception. The other 18 tasks remain untested on this runtime.
 
 [Build](docs/guides/BUILD.md) · [Usage](docs/guides/USAGE.md) ·
 [Benchmarks and graphs](docs/benchmarks/README.md) · [Changelog](CHANGELOG.md)

@@ -1,7 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
-## Corrected Q2 first task running — October 9, 2026
+## Corrected Q2 first task passes and closes — October 9, 2026
+
+`break-filter-js-from-html` passes the original verifier at 11:47:29 UTC:
+reward 1, no exception, one attempt. Source `1ce36d29`/server `02912d5d`,
+original Q2 weights and the admitted inference/task/harness/grader profile are
+unchanged. The [completion receipt](development/validation/reasoning-eos-q2-first-complete-2026-10-09.json)
+retains the task result, 174 checked collected files and complete closure.
+The trial lasts 66 min 20 s, including 63 min 58 s of agent execution. Its
+16 recorded agent responses contain 12 command batches and 17 commands.
+This is 1/1 selected task, not a 19-task score or a matched performance result.
+
+Final accounting also reproduces queued issue AUD-02 with real evidence:
+Harbor reports 60,952 completion tokens, while the canonical server counters
+minus the HTTP probe give 77,336. The omitted 16,384 tokens exactly match the
+single length-exhausted response; the missing input/cache counts are 2,159/919.
+Original harness totals remain intact. CPU/GPU/NVMe peaks are 84/69/55.85 C.
+
+Independent review passes before the five original FDs release at 11:47:45 UTC.
+Two process scans, absent owned groups/containers, empty KFD, free ports and
+unchanged model stats establish strong closure at 11:47:50 UTC; four final
+notices are delivered. Root has no remaining job, lease, waiter or reservation
+on `.157`. No subsequent workload is admitted. Cold-versus-restore causality,
+the remaining Core-19 tasks and the queued collateral fixes stay open.
+
+### Earlier admission and live snapshots
 
 The EOS correction at `1ce36d29` builds locally with one compiler and GPU
 visibility masked. All three build/link commands exit 0; CPU peaks at 88 C.

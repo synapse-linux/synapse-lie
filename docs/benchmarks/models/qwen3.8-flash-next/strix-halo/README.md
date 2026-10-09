@@ -11,6 +11,28 @@ wait time. Charts use separate PP/TG scales beginning at zero; bars show observe
 minimum/maximum around the median. Duration columns in downloaded CSVs are
 seconds; throughput columns are tokens per second.
 
+## Q2 Core-19 first task — October 9
+
+The corrected LIE runtime passes the first task of Terminal Bench Mini Core-19
+on `.157`, using original Q2 weights and the unchanged pinned `07034484` harness
+and grader.
+
+| Task | Attempts | Verifier reward | Exceptions | Trial duration |
+| --- | ---: | ---: | ---: | ---: |
+| `break-filter-js-from-html` | 1 | **1.0** | 0 | 66 min 20 s |
+
+Source `1ce36d29`, native ROCm 7.2.4/gfx1151, context 262,144, prefill chunk
+2,048, RAM cache 4,096 MiB, C1, greedy AR, thinking xhigh, output limit 16,384,
+MTP off and SSD cache off. The agent completes 12 command batches containing
+17 terminal commands. CPU/GPU/NVMe peaks are 84/69/55.85 C.
+
+This is **1/1 selected task, not 19/19**; the remaining 18 have not run on this
+runtime. The preceding HTTP probe separately checks native function calls;
+Terminus issues JSON terminal command batches. Collection, independent review
+and process/container closure pass, and all five leases are released.
+[Result, token-accounting reconciliation and complete raw evidence](../../../../development/validation/reasoning-eos-q2-first-complete-2026-10-09.json).
+This functional run is not a comparative performance measurement.
+
 ## Current Q2 and native walk qualification — October 8
 
 The combined current provider passes fourteen native commands and independent
