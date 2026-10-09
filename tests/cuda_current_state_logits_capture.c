@@ -22,9 +22,15 @@ enum { OBSERVED_PREFILL_PASSES=0 };
 _Static_assert(PROMPT>0 && OUTPUTS>1,
                "State/logits capture requires a nonempty prompt and decode");
 static unsigned sampling_calls,gdn_calls,prefill_captures,decode_captures,input_captures;
-static void check(int ok) {
-    if(!ok) { fputs("State/logits capture contract failed\n",stderr);exit(90); }
-}
+#define check(ok) do { \
+    if(!(ok)) { \
+        fprintf(stderr,"State/logits capture contract failed at line %d: %s " \
+                "(sampling=%u gdn=%u prefill=%u decode=%u inputs=%u)\n", \
+                __LINE__,#ok,sampling_calls,gdn_calls,prefill_captures, \
+                decode_captures,input_captures); \
+        exit(90); \
+    } \
+} while(0)
 static void snapshot(const char *name,const void *p,size_t bytes,void *stream) {
     const char *root=getenv("LIE_STATE_LOGITS_CAPTURE_DIR");check(root && p && bytes);
     void *host=malloc(bytes);check(host!=NULL);
@@ -44,7 +50,8 @@ static void capture_state(lie_cuda_qwen_collective *p,const char *kind,unsigned 
     const lie_qwen_mlx_config *c=p->c;
     const lie_cuda_qwen_slot_layout *layout=&p->view.layout->state;
     const lie_cuda_qwen_slot_view *v=p->view.states;
-    check(c && v && c->layers==48 && c->ple_count==1 && p->options.capacity==262144 &&
+    /* One physical reserve row is part of the selected serial cache layout. */
+    check(c && v && c->layers==48 && c->ple_count==1 && p->options.capacity==262145 &&
           p->options.kv_bits==8 && c->index_ratio==4 && layout->linear_layers==LINEAR);
     unsigned first=!strcmp(kind,"prefill")?0:PROMPT;
     for(unsigned i=0;i<c->layers;++i) {

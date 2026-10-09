@@ -16,6 +16,17 @@ in matched runs. MTP and vision integration belong to other forks.
 
 The marks below distinguish implemented source from an accepted 1:1 result:
 
+- [ ] Match the **actual patched recipe's C1 AR executor selection**. Its
+  `PathEngine` constructs `FlashNextEngine(..., streams=5)`; upstream selects
+  `MultiDecoder`/`Scheduler` whenever `streams>1`, including one active request
+  with `draft=False`. The matched-output native controls used
+  `--gdn-flow serial`, which explicitly skips the collective scheduler and
+  pending-tree Scratch. Upstream `multi.round` instead builds GDN tables,
+  retains accepted rows between rounds and commits decode with
+  `states=False`. The existing equal output IDs therefore do not close this
+  whole-path source gate. Qualify the native collective C1 path against the
+  original five-stream path, or change and disclose the reference scope before
+  claiming 1:1. [Source-bound diagnostic](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json).
 - [x] Original source, default recipe patch, model identity and provenance are
   pinned. [Reference and actual original runs](TENSORFOLD-V061.md).
 - [x] The native C17 core owns weight/State/resource lifetimes, reactive
@@ -267,16 +278,18 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   buffers take the vector path. Arithmetic, local reduction and fault guards
   are unchanged. Native compilation, numerical values and timing remain open.
   [Source receipt](benchmarks/2026-10-09/attn-gate-vector-source-r1.json).
-- [x] Selected `draft=False`/`--mode ar` graph dispatch corresponds at source:
-  both original and LIE create a lazy State-only twin without a graph cache;
-  its prefill and decode are eager even if primary startup graphs are enabled.
-  The benchmark's current `graphs` field is the primary startup option, not
-  AR decode-graph use. [Pinned source receipt](benchmarks/2026-10-09/ar-twin-graph-source.json).
-- [x] Selected MLX serial AR caller order from prompt stage through layer,
+- [x] The **single-stream original Engine** with `draft=False` and LIE
+  `--mode ar --gdn-flow serial` create a lazy State-only twin without a graph
+  cache; that component's prefill and decode are eager even if primary startup
+  graphs are enabled. The five-stream recipe instead routes through
+  `MultiDecoder`, so this source receipt does not qualify its C1 path.
+  [Pinned component receipt](benchmarks/2026-10-09/ar-twin-graph-source.json).
+- [x] Selected MLX **serial-engine component** caller order from prompt stage through layer,
   finish, commit and eager decode has a source handoff review. Prompt pieces
   use queue-ordered output clones and wait only before pinned staging-buffer
-  reuse; this review does not establish GPU overlap, intermediate values or
-  numerical-kernel correspondence.
+  reuse; this review does not establish the actual five-stream recipe's
+  collective C1 decode, GPU overlap, intermediate values or numerical-kernel
+  correspondence.
   [Caller ledger](MLX-AR-CALLER-LEDGER.md).
 - [x] The selected world-one greedy text sampler takes the same BF16 argmax
   branch as pinned `Engine.sample`/`sample_rows`. The C group planner selects
@@ -547,14 +560,16 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   agree; the earlier scoped 131072 intermediate comparison applies only to its
   recorded source/input case. The new
   [current serial observer](../tests/cuda_current_state_logits_capture.c)
-  follows the actual C17 commit/GDN/sampler entries; the
+  follows the C17 serial commit/GDN/sampler entries; the
   [original partner](../tools/tensorfold-v061/capture-original-current-state-logits.py)
-  accepts matched physical prompt/output and sampling parameters. The historical
-  128K observer remains unchanged. The new observer still needs an owned `.158`
-  build/link with `--wrap=lie_qcol_serial_commit`,
-  `--wrap=lie_cuda_gdn_serial_guard_enqueue` and
-  `--wrap=lie_cuda_sampling_streams_begin`, followed by the actual comparison;
-  source preparation alone does not close this gate.
+  now explicitly selects upstream `streams=1, depth=0` and is only a serial
+  component control, not the recipe's five-stream reference. Before that
+  correction the new observer built and captured all 620 native fields at
+  8K/256; the original arm exposed the mismatched five-stream path and no
+  values were compared. No run of the corrected partner has occurred. A
+  separate five-stream/collective observer is required for whole-path 1:1.
+  The historical 128K observer remains unchanged.
+  [Failed diagnostic receipt](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json).
 - [ ] After source and numerical gates, compare repeatable prefill and decode
   at physically occupied 8K, 16K, 32K, 64K, 128K and near-256K, plus
   applicable concurrency. The one-shot 131072/260095 runs above establish
@@ -564,8 +579,10 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   requires separate model-capacity evidence.
 
 No completion percentage can be inferred from source-file counts. The core
-MLX AR path exists, while whole-path algorithmic, intermediate numerical and
-repeatable matched performance acceptance remain open. ModelOpt work below is a separate
+MLX AR path exists, but the five-stream original and native serial executor
+are different selected algorithms even at C1. Whole-path algorithmic,
+intermediate numerical and repeatable matched performance acceptance remain
+open. ModelOpt work below is a separate
 optional model-family extension; no installed ModelOpt checkpoint is identified
 on `.158`, so it does not replace or qualify the confirmed MLX baseline.
 

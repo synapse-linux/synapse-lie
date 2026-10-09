@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Corrected patched MLX C1 executor selection — 2026-10-09
+
+The pinned original recipe client starts TensorFold with five streams. Its
+`FlashNextEngine` creates `MultiDecoder` and `Scheduler` for any stream count
+above one; `draft=False` disables drafting, not this executor selection.
+The original C1 round uses GDN tables, retains accepted rows between rounds,
+and calls `commit(..., states=False)`. The native controls used the distinct
+`--gdn-flow serial` engine. Their matching generated IDs are an output control,
+not proof of whole-path 1:1 algorithm parity. The remaining source gate now
+explicitly requires comparison to the native collective C1 path or a disclosed
+change in reference scope.
+
+An owned `.158` 8K/256 State/logit diagnostic retained attempts r1–r5 with
+actual exit codes. r1 failed observer linking (1); r2/r3 exposed an observer
+physical-capacity assertion (native 90), fixed from 262144 to 262145 cache
+slots; r4 was an SSH timeout (255) before admission. In r5 the observer built
+and the native arm exited 0, producing all 620 planned raw fields. The
+original arm exited 1 at its serial-GDN assertion because the actual
+five-stream reference used `gdn_multi.Tables`; no State/logit comparison or
+performance result follows. Each admitted attempt released its original
+lease and reported stopped reference, free GPU and unchanged installed model
+stats. The serial-component capture partner is now configured for upstream
+`streams=1, depth=0`; it has not been rerun and cannot qualify the five-stream
+recipe. [Routing and failure receipt](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json).
+
 ## Serial GDN source identity — 2026-10-09
 
 The selected serial GDN update, chain and replay numerical CUDA bodies match

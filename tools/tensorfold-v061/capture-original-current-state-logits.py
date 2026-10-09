@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Capture patched MLX State/logits for a current native serial comparison."""
+"""Capture the upstream streams=1 serial component, not the recipe's scheduler."""
 from pathlib import Path
 import argparse
 import json
@@ -27,8 +27,13 @@ OUT=a.output;DEST=OUT/'original-activations'
 PROMPT=a.prompt_tokens;OUTPUTS=a.output_tokens;LAST=PROMPT+OUTPUTS-1
 sys.path.insert(0,str(a.adapter_root/'adapters/tensorfold'))
 from lie_tensorfold_path import PathEngine
-engine=PathEngine(str(a.adapter_root),str(a.model),262144,5,6,.6,'int8',
+# This intentionally selects upstream Engine/serial_decode. The pinned recipe
+# uses streams=5/MultiDecoder even for C1 AR, so this is a component control.
+engine=PathEngine(str(a.adapter_root),str(a.model),262144,1,0,.6,'int8',
                   version='v0.6.1',vision=a.vision=='on',source_root=str(a.source_root))
+if engine.engine.scheduler is not None or engine.engine.e is None:
+    engine.close()
+    raise RuntimeError('Upstream serial-component executor was not selected')
 import torch
 from tensorfold.families.qwen4_exp.cuda import decode,forward,multi
 originals={name:getattr(forward,name) for name in ('finish','gdn_block','commit')}

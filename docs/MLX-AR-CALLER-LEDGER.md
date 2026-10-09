@@ -1,13 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Selected MLX serial AR caller correspondence
 
-Source-only review of the default patched TensorFold v0.6.1 MLX text path at
+Source-only review of the **single-stream serial component** in patched
+TensorFold v0.6.1 MLX text source at
 `17c73e189f5e6a5304cda7ea37f086f9c49b4788` against LIE
 `feature/dgx-spark`. The initial caller review followed `c95a1d61`; the
 next-piece PLE row below checks the later current source. The planned matched comparison uses
 prepared physical token IDs, one GPU, affine4/group32 weights, int8 KV, SSD
 PLE, 262144-token capacity and serial greedy AR without MTP or vision. It does
-not establish numerical or performance parity.
+not establish numerical or performance parity. The recipe client uses five
+streams by default and selects `MultiDecoder`/`Scheduler` even for one active
+AR request; its C1 call path is outside this serial ledger. See the
+[actual-executor routing receipt](benchmarks/2026-10-09/mlx-c1-actual-executor-routing-r1.json).
 
 | Handoff | Pinned Python operation | Current C17 caller | Source finding |
 | --- | --- | --- | --- |
