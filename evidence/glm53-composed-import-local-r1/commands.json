@@ -1,0 +1,99 @@
+{
+  "gpu_visible": false,
+  "model_opened": false,
+  "integration_tests_run": false,
+  "results": [
+    {
+      "name": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/cmake/glm53",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-iq2-compact-prefetch-r1",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DLIE_GLM53_QWEN_MMQ=ON",
+        "-DLIE_GLM53_GPU_SCOPES=ON",
+        "-DLIE_GLM53_BATCH_PREFILL=ON",
+        "-DLIE_GLM53_BENCH=ON",
+        "-DLIE_GLM53_INDEX_WMMA=ON",
+        "-DLIE_GLM53_INDEX_WMMA_BOUND=ON",
+        "-DLIE_GLM53_IQ2_COMPACT_PREFETCH=ON",
+        "-DLIE_GLM53_IQ2_SCALE_REUSE=OFF",
+        "-DLIE_GLM53_PV_PACKED_PROBS=ON",
+        "-DLIE_GLM53_PV_SUM_IN_PV=OFF",
+        "-DLIE_GLM53_Q2_HALF_OUTPUT=ON"
+      ],
+      "exit_code": 0,
+      "seconds": 0.316
+    },
+    {
+      "name": "bench-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-iq2-compact-prefetch-r1",
+        "--target",
+        "synapse-lie-bench",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "seconds": 5.503
+    },
+    {
+      "name": "lossless-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/cmake/glm53",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-iq2-compact-prefetch-r1",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DLIE_GLM53_QWEN_MMQ=ON",
+        "-DLIE_GLM53_GPU_SCOPES=ON",
+        "-DLIE_GLM53_BATCH_PREFILL=ON",
+        "-DLIE_GLM53_BENCH=ON",
+        "-DLIE_GLM53_INDEX_WMMA=ON",
+        "-DLIE_GLM53_INDEX_WMMA_BOUND=ON",
+        "-DLIE_GLM53_IQ2_COMPACT_PREFETCH=ON",
+        "-DLIE_GLM53_IQ2_SCALE_REUSE=OFF",
+        "-DLIE_GLM53_PV_PACKED_PROBS=ON",
+        "-DLIE_GLM53_PV_SUM_IN_PV=OFF",
+        "-DLIE_GLM53_Q2_HALF_OUTPUT=OFF"
+      ],
+      "exit_code": 0,
+      "seconds": 0.27
+    },
+    {
+      "name": "lossless-bench-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-iq2-compact-prefetch-r1",
+        "--target",
+        "synapse-lie-bench",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "seconds": 4.728
+    }
+  ]
+}

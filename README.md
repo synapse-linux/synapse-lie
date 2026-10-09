@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The [GLM source-import final gate](config/glm53-source-import-final-gate-plan.json)
+freezes two composed benchmark binaries and the saved index-WMMA comparator
+on the original 16K IDs. Both composed builds pass offline with GPU masked;
+the grouped model/quality/performance window is prepared but has not run.
+
 The [GLM routed Q2 F16-output import](docs/GLM53-Q2-HALF-OUTPUT.md) is default
 OFF. It adapts the retained LIE/Qwen storage path to the original antirez
 Q2 down and ordered GLM expert combiner. Offline gfx1151 builds preserve all

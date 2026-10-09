@@ -1,0 +1,191 @@
+{
+  "admission": {
+    "cpu_guard_celsius": 98,
+    "fresh_current_boot_registry_and_original_five_leases_required": true,
+    "fresh_peer_nonuse_required": true,
+    "global_kfd_empty_required": true,
+    "model_stats_before_after_required": true,
+    "no_remote_stage_or_gpu_job_yet": true,
+    "owned_process_group_and_artifact_hash_closure_required": true
+  },
+  "analysis": {
+    "half_output_acceptance": "Record F16 rounding differences, matched-history logit measures, generated IDs and task quality independently; do not infer quality from token IDs alone.",
+    "lossless_acceptance": "Compare all 129 full-F32 frontier hashes and 128 generated IDs to the saved index control; inspect full arrays if any hash differs.",
+    "performance": "Use only the same fixed physical IDs and canonical core rate; report every raw PP/TG/wall value. The saved 268.623 t/s result is historical, while the new control arm is same-window.",
+    "quality_analyzer": "tools/analyze_glm53_quality.py",
+    "quality_analyzer_sha256": "c5b2da2cd84d5a3527f4d31f275ac6eaec50cc7cd69564d27866987b4933a221"
+  },
+  "binaries": {
+    "all-imports": {
+      "local_path": "run/glm53-import-final-r1/bench-ready/all-imports",
+      "sha256": "0e797ed0d22a591de344ef0687f0175e5535d827c41cbc7688f039d2aee23e37"
+    },
+    "lossless-imports": {
+      "local_path": "run/glm53-import-final-r1/bench-ready/lossless-imports",
+      "sha256": "a38202ac446cdf2e35154f3bacdb73caee58c2299d1614bb80c0c55d4a5decbd"
+    },
+    "saved-index-control": {
+      "local_path": "run/glm53-index-wmma-quality-r1/bench-ready/candidate",
+      "sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414"
+    }
+  },
+  "branch": "feature/glm53-flash-antirez",
+  "commands": [
+    {
+      "args": [
+        "--suite",
+        "glm-quality",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--output",
+        "evidence/quality-lossless-imports.jsonl",
+        "--logits-file",
+        "evidence/quality-lossless-imports.bin"
+      ],
+      "binary": "lossless-imports",
+      "name": "quality-lossless-imports",
+      "timeout_seconds": 900
+    },
+    {
+      "args": [
+        "--suite",
+        "glm-quality",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--output",
+        "evidence/quality-all-imports.jsonl",
+        "--logits-file",
+        "evidence/quality-all-imports.bin"
+      ],
+      "binary": "all-imports",
+      "name": "quality-all-imports",
+      "timeout_seconds": 900
+    },
+    {
+      "args": [
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--users",
+        "1",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "850000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/core-saved-index-control.jsonl"
+      ],
+      "binary": "saved-index-control",
+      "name": "core-saved-index-control",
+      "timeout_seconds": 900
+    },
+    {
+      "args": [
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--users",
+        "1",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "850000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/core-lossless-imports.jsonl"
+      ],
+      "binary": "lossless-imports",
+      "name": "core-lossless-imports",
+      "timeout_seconds": 900
+    },
+    {
+      "args": [
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--users",
+        "1",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "850000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/core-all-imports.jsonl"
+      ],
+      "binary": "all-imports",
+      "name": "core-all-imports",
+      "timeout_seconds": 900
+    }
+  ],
+  "host": "192.168.5.157",
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "physical_ids_file": "run/glm53-latent-prefill-perf-157-r2/payload/inputs/16384-physical-ids.json",
+  "physical_ids_file_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "run_id": "glm53-source-import-final-20261009-r1",
+  "saved_quality_reference": {
+    "aligned_frontiers": 129,
+    "full_logits_remote_sha256": "b125dd04479e6746d764a7be85f73a4002ccb6d845a244444ffa5d66bc35fa47",
+    "generated_ids": 128,
+    "jsonl": "evidence/glm53-index-wmma-quality-20261009-r1/quality-candidate.jsonl",
+    "jsonl_sha256": "4775606f8a82177c7ed676b8de0cacdf4e65dc859fa5821988ee28df8cdd0b32"
+  },
+  "schema": "synapse-lie.glm53-source-import-final-gate-plan.v1",
+  "scope": "One grouped final integration window after source import; no fallback variations or implicit reruns.",
+  "source_commit": "949bb3d2",
+  "status": "prepared_not_staged_not_admitted"
+}

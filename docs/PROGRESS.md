@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM source imports composed offline — 2026-10-09 UTC
+
+The saved index-WMMA comparator and two local benchmark builds are frozen
+against the exact original16K physical IDs. One candidate composes index WMMA,
+compact IQ2 and paired PV probabilities; the other adds Q2 F16 output. Both
+masked gfx1151 builds exit0, with persistent local executables and hashes.
+The [single grouped final gate](../config/glm53-source-import-final-gate-plan.json)
+specifies two original-weight full-logit runs and three same-window canonical
+PP/TG arms. It is prepared only: no remote stage, GPU admission, inference,
+integration test or new throughput result has occurred. The prior 268.623
+tok/s index result remains historical until the same-window control runs.
+
 ## GLM routed Q2 F16-output source import — 2026-10-09 UTC
 
 A default-OFF LIE/Qwen transfer now narrows inverse-scaled GLM Q2 down
