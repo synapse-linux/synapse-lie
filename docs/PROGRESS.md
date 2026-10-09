@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt token and n-gram row staging source — 2026-10-09
+
+A C17/CUDA staging component now follows `forward.py::stage` and
+`stage_ple_rows`: it checks the previous staging event without a GPU wait,
+copies token IDs and completed mapped-table rows through pinned HOST
+buffers, enqueues H2D copies in the original plane order, and records the
+event before reuse. Row offsets allow separate segments. The outer ModelOpt
+owner still needs to construct windows, gather each PLE table, schedule HOST
+copies off the reactor and bind State/cache through completed forward. Strict local C17
+syntax passed with the declaration stub; no target CUDA build/model test ran.
+
 ## ModelOpt mapped-table cold and reactive row path — 2026-10-09
 
 The shared C17 PLE I/O pipeline now admits ModelOpt's ordered mapped tables.

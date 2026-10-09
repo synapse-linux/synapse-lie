@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt token and n-gram row staging source — 2026-10-09
+
+`lie_cuda_modelopt_stage_*` follows the pinned Python
+`forward.py::stage/stage_ple_rows` copy sequence for a borrowed Qwen buffer
+window. It polls the prior staged event rather than synchronizing the GPU,
+copies I32 token IDs through pinned HOST storage, and maps a completed C17
+reactive table-gather loan into the original affine4 triplet or BF16 row
+buffer at the requested n-gram head-row offset. FP8 and NVFP4 rows arrive
+already converted to BF16 by the original-format HostTable reader. Each
+plane copies HOST-to-device on the same CUDA queue; `stage_finish` records
+the event whose completion permits pinned-buffer reuse. Validation checks
+the n-gram geometry, row layout and every HOST/device extent before writes.
+
+The outer ModelOpt model owner has not yet selected windows, staged every
+attached table, scheduled HOST copies off the reactor, or called `compute`
+with owned State/cache descriptors.
+Strict local C17 syntax passed with a CUDA API declaration stub. There is
+no target CUDA build, numerical equality result or performance claim.
+
 ## ModelOpt mapped-table cold and reactive row path — 2026-10-09
 
 The shared C17 PLE pipeline now accepts ordered ModelOpt table bindings as a

@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_stage_*` borrows a held Qwen buffer view on one CUDA queue
+and a completed PLE pipeline result. The caller polls `stage_ready`, stages
+token IDs and disjoint n-gram head-row ranges, then calls `stage_finish` to
+record the CUDA event. The table ticket may be released after its bytes have
+been copied to pinned HOST storage; the buffer hold remains until H2D copies
+complete. Reusing any pinned staging range before `stage_ready` reports ready
+is invalid. A returned CUDA error may leave partial queue submissions and
+poisons the outer inference owner.
+[Scope](ALGORITHM-PARITY.md#modelopt-token-and-n-gram-row-staging-source--2026-10-09).
+
 `lie_qwen_ple_pipeline_*_modelopt` borrows an ordinal-ordered table-binding
 set and the ModelOpt catalogue. Plan/create admit the same bounded mapped
 reader and reactive row futures as the MLX path; startup map requires the

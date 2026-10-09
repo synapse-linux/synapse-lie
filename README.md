@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+ModelOpt now has a C17/CUDA staging source for original token IDs and
+mapped n-gram rows. It copies selected rows through the existing pinned HOST
+buffers to the matching GPU planes, supports segmented row offsets and uses
+the staged CUDA event before buffer reuse. The outer ModelOpt owner still has
+to drive these calls and complete the forward path.
+[Parity scope](docs/ALGORITHM-PARITY.md#modelopt-token-and-n-gram-row-staging-source--2026-10-09).
+
 The shared C17 PLE I/O pipeline now accepts ModelOpt mapped tables and its
 cold owner can drive their original check, map, scalar and prefetch order.
 Reactive row futures are available to the future outer ModelOpt model owner;
