@@ -115,6 +115,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   its prefill and decode are eager even if primary startup graphs are enabled.
   The benchmark's current `graphs` field is the primary startup option, not
   AR decode-graph use. [Pinned source receipt](benchmarks/2026-10-09/ar-twin-graph-source.json).
+- [x] Selected MLX serial AR caller order from prompt stage through layer,
+  finish, commit and eager decode has a source handoff review. Prompt pieces
+  use queue-ordered output clones and wait only before pinned staging-buffer
+  reuse; this review does not establish GPU overlap, intermediate values or
+  numerical-kernel correspondence.
+  [Caller ledger](MLX-AR-CALLER-LEDGER.md).
 - [ ] Close the end-to-end **selected-path source correspondence**: actual
   caller and option selection, weight preparation, each numerical operation
   and BF16/F32 boundary, launch/staging order, State and KV transitions,

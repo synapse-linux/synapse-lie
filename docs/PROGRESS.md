@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected MLX AR caller handoff source review — 2026-10-09
+
+The pinned Python `stage/compute/layer/finish/commit` and serial
+`prefill_chunk/serial_decode` sequence was compared with the actual C17
+collective/serial callers. The selected call order agrees at the reviewed
+boundaries, including queue-ordered prompt output clones and staging-event
+reuse without one whole-forward wait per prompt piece. This does not validate
+numerical bodies or GPU overlap. The source-only handoff map and its limits are
+in [the caller ledger](MLX-AR-CALLER-LEDGER.md).
+
 ## Paired preparation and pooling normalization source — 2026-10-09
 
 The pinned TensorFold `_prep_row` and `_pool_block` normalize primary and
