@@ -7,6 +7,13 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Integrate the complete retained Q2 numerical provider with the current core,
+  including optimized IQ2/Q2 prefill, HC/SSM kernels and scalar decode.
+  `LIE_QWEN_Q2_OPTIMIZED` defaults to ON; OFF retains the format-only path.
+  SSD prefix identities distinguish the two numerical implementations.
+- Pipeline stdout and Prometheus now update without a prior management JSON
+  request; request completion flushes the final diagnostic summary.
+
 - Retained AUTO responses now reserve the admitted job's output capacity instead
   of the compile-time default, preserving policy changes and atomic quota refusal.
 - Optional core pipeline diagnostics in server/API/Prometheus and the direct

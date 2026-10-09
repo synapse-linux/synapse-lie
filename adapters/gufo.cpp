@@ -380,10 +380,15 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
         // Target then predictor descriptors are hashed in that order. Draft
         // bounds/concurrency affect the adaptive controller, never alias AR.
         if(m->runtime->drafts)std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1",m->runtime->drafts);
+        // Changing numerical kernels must never restore an SSD prefix produced
+        // by the format-only executor, even with identical original weights.
+#ifndef LIE_PROVIDER_NUMERICAL_ID
+#define LIE_PROVIDER_NUMERICAL_ID "q2-format-only-v1"
+#endif
         int n = std::snprintf(
             policy, sizeof(policy),
             "gufo-f783fedb/state-access-v1/%s/reasoning-rendered-prefix-v1/"
-            "context-growth-v1/chunk=%u/width=%u%s/%s",
+            "context-growth-v1/numerical=" LIE_PROVIDER_NUMERICAL_ID "/chunk=%u/width=%u%s/%s",
             format, m->runtime->chunk, m->runtime->width, mtp_policy, device);
         if(n<0||static_cast<size_t>(n)>=sizeof(policy))return error(e,LIE_INVALID,"SSD policy identity overflow");
         if(m->runtime->rope.profile!=LIE_ROPE_NATIVE) {

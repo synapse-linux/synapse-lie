@@ -2,6 +2,44 @@
 
 # Q2 branch handoff to the main LIE integration
 
+## Complete retained numerical integration — October 9, 2026
+
+The current integration now includes the full retained numerical delta from
+`q2-prefill-chunks-source.json`, through the exact
+[optimized recipe](../adapters/gufo-state/qwen-q2-optimized-edits.json) and
+[portable patch](../patches/gufo-q2-optimized.patch). All 21 numerical files,
+including 13 additions, match the retained source hashes before composition.
+This includes the mixed IQ2 tiles/sign expansion, scaled Q2 down path and
+F16 intermediate, shared Q8 producer, HC/deferred norm, fixed-bound SSM/IQ2,
+isolated scalar HC and decode-down kernels. It preserves the current C17 core,
+sampling, state, EOS, MTP, vision, steering and long-context changes. Adjustable
+prefill is already supplied by current `lie_prefill_capacity`; the historical
+`prefill_chunk_tokens` field and old core are not duplicate build inputs.
+
+`LIE_QWEN_Q2_OPTIMIZED=ON` is the default. Set it to OFF in both provider and
+consumer builds to keep the format-only control. Build receipts reject a
+selection/provenance mismatch. The independent pristine reference remains
+unchanged. SSD identity includes the optimized recipe hash, preventing reuse
+of prefixes across numerical implementations. RAM state remains model-local.
+
+The fresh baseline on `.157`, source `39d683f1`, uses native `corpus-walk-v2`,
+Promessi, chunk2048, allocated context133760, C1, greedy AR, TG128, no warmup
+and one measured walk. Prefill/decode exclude checkpoint/restore:
+
+| Context | New PP tokens | PP seconds | PP token/s | TG seconds | TG token/s |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2048 | 2048 | 4.260604 | 480.683 | 5.878607 | 21.774 |
+| 4096 | 2048 | 4.228727 | 484.307 | 5.871809 | 21.799 |
+| 6144 | 2048 | 4.120839 | 496.986 | 5.856955 | 21.854 |
+| 8192 | 2048 | 4.160584 | 492.239 | 5.871893 | 21.799 |
+
+The missing throughput reproduces without HTTP or Harbor. The new composition
+builds with HIP on the host and passes source/CPU/sanitizer checks; matched
+post-integration GPU timing and task-quality qualification remain pending at
+this checkpoint. Inherited numerical/quality limits below remain visible.
+
+## Previous format-only integration
+
 This branch is an isolated Q2 qualification lineage, not a replacement for the
 current C17 server and model contracts. Integrate selected changes into the
 current root deliberately; do not merge its historical source capsules or

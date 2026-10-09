@@ -131,6 +131,7 @@ struct server {
   uint64_t debug_calls[2], debug_last_ns, settled_seen;
   bool debug_timings;
   bool debug_pipeline;
+  bool diagnostics_enabled;
   uint64_t pipeline_last_ns, pipeline_calls;
   lie_meter diagnostic_time[8], diagnostic_bucket[4][3];
   lie_meter diagnostic_enabled, diagnostic_valid;
@@ -180,6 +181,7 @@ static void job_error(connection *, const lie_job_info *);
 static char *decorate_wire(connection *, char *, bool);
 static void closed(uv_handle_t *h);
 static void update_throughput(server *, bool);
+static void publish_diagnostics(server *, const lie_diagnostics_info *, bool);
 static char *json_text(json_object *j) {
     char *s = strdup(json_object_to_json_string_ext(j, JSON_C_TO_STRING_PLAIN));
     json_object_put(j); return s;
@@ -1980,6 +1982,11 @@ static bool read_throughput(server *s,lie_throughput_info *info){
 static void update_throughput(server *s,bool force){
     lie_throughput_info info;
     if(read_throughput(s,&info))publish_throughput(s,&info,force);
+    if(s->diagnostics_enabled&&s->worker){
+        lie_diagnostics_info diagnostics;lie_diagnostics_info_init(&diagnostics);
+        if(lie_core_diagnostics_snapshot(s->worker,&diagnostics,NULL)==LIE_OK)
+            publish_diagnostics(s,&diagnostics,force);
+    }
 }
 static json_object *phase_throughput_json(const lie_phase_throughput *p){
     json_object *j=json_object_new_object();
@@ -2012,7 +2019,7 @@ static void diagnostic_times(const lie_diagnostics_info *d,uint64_t values[8]){
     values[3]=d->decode_gap_ns;values[4]=d->gap_other_service_ns;values[5]=d->blocked_ns;
     values[6]=d->restore.duration_ns;values[7]=d->capture.duration_ns;
 }
-static void publish_diagnostics(server *s,const lie_diagnostics_info *d){
+static void publish_diagnostics(server *s,const lie_diagnostics_info *d,bool force){
     uint64_t values[8],seen[8];diagnostic_times(d,values);diagnostic_times(&s->diagnostics_seen,seen);
     (void)lie_gauge_set(s->metrics,s->diagnostic_enabled,d->enabled?1:0);
     (void)lie_gauge_set(s->metrics,s->diagnostic_valid,d->valid?1:0);
@@ -2026,7 +2033,7 @@ static void publish_diagnostics(server *s,const lie_diagnostics_info *d){
     }
     uint64_t now=s->debug_pipeline?lie_monotonic_ns():0,calls=d->prefill.calls+d->decode.calls;
     if(s->debug_pipeline&&d->enabled&&calls!=s->pipeline_calls&&
-       (!s->pipeline_last_ns||now-s->pipeline_last_ns>=UINT64_C(1000000000))){
+       (force||!s->pipeline_last_ns||now-s->pipeline_last_ns>=UINT64_C(1000000000))){
         printf("LIE pipeline: owner other %.6f s | active wait %.6f s | decode gaps %.6f s (other executor %.6f s) | output blocked %.6f s | restore %.6f s | checkpoint %.6f s | %s; gaps/blocking overlap\n",
             (double)values[0]/1e9,(double)values[1]/1e9,(double)values[3]/1e9,
             (double)values[4]/1e9,(double)values[5]/1e9,(double)values[6]/1e9,(double)values[7]/1e9,d->valid?"enabled-interval totals":"INVALID timing");
@@ -2099,7 +2106,7 @@ static char *llm_json(server *s) {
     }else json_object_object_add(j,"throughput",NULL);
     lie_diagnostics_info diagnostics;lie_diagnostics_info_init(&diagnostics);
     if(s->worker&&lie_core_diagnostics_snapshot(s->worker,&diagnostics,NULL)==LIE_OK){
-        publish_diagnostics(s,&diagnostics);
+        publish_diagnostics(s,&diagnostics,false);
         json_object_object_add(j,"diagnostics",diagnostics_json(&diagnostics));
     }else json_object_object_add(j,"diagnostics",NULL);
     const char *unknown[]={"memory","speculation","latency"};
@@ -2430,9 +2437,6 @@ static void route(connection *c) {
   char *body = NULL;
   if (!strncmp(c->url, "/actuator/metrics/", 18)) {
     update_throughput(s,false);
-    lie_diagnostics_info diagnostics;lie_diagnostics_info_init(&diagnostics);
-    if(lie_core_diagnostics_snapshot(s->worker,&diagnostics,NULL)==LIE_OK)
-      publish_diagnostics(s,&diagnostics);
     lie_tag filters[LIE_MAX_TAGS];
     size_t count;
     if (!decode_component(c->url + 18) || !query_tags(query, filters, &count)) {
@@ -3087,6 +3091,7 @@ int main(int argc, char **argv) {
   s.max_active = options.max_active;
   s.debug_timings=debug_timings;
   s.debug_pipeline=debug_pipeline;
+  s.diagnostics_enabled=diagnostics;
   s.inference_timeout_ns = (uint64_t)timeout_ms * 1000000;
   snprintf(s.instance, sizeof(s.instance), "%ld-%llu", (long)getpid(),
            (unsigned long long)s.started);

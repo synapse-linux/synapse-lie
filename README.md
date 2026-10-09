@@ -20,6 +20,9 @@ architectural destination.
 Original Q2/IQ2 weights also pass the current Strix Halo
 [functional checks](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#current-q2-and-native-walk-qualification--october-8),
 including incremental prefill, state restoration and two-user batch output parity.
+The complete retained Q2 optimizations are now enabled by default; their
+[integration and measured comparison](docs/Q2-MAIN-HANDOFF.md) distinguish the
+new runtime from the earlier format-only qualification.
 The HTTP server supports native contexts up to 262,144 tokens and up to eight
 active sequences.
 Explicit [YaRN profiles](docs/guides/CONTEXT.md) extend the configured limit to

@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Complete retained Q2 provider — October 9, 2026
+
+The complete retained Q2 numerical source is now composed with the current
+core, replacing the previous format-only selection by default. The explicit
+OFF build remains available. Source hashes cover all 21 numeric files and
+the current features; GPU-masked provider and server/bench builds pass locally.
+The fresh `.157` corpus-walk baseline through 8K measures 481–497 PP and
+21.77–21.85 TG token/s, confirming the slowdown outside HTTP/Harbor. Matched
+optimized GPU timing and task-quality qualification are pending. See the
+[integration and complete baseline table](Q2-MAIN-HANDOFF.md).
+
+Pipeline diagnostics now publish on normal ticks and completion, including
+standalone Prometheus; the new regression fails on the prior server and passes
+after correction in normal and ASan/UBSan builds. SSD identities include the
+numerical recipe so an optimized executor cannot restore format-only state.
+
 ## Pipeline diagnostics and recovery transport checks — October 9, 2026
 
 The shared core gains optional pipeline observations, exposed through the same

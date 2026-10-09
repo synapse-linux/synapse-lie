@@ -21,6 +21,7 @@ option(LIE_DIRECTIONAL_STEERING "Build directional activation operators (provide
 option(LIE_ATTENTION_DISPATCH_STATS "Record completed prefill attention dispatch in the shared C core" ON)
 option(LIE_LONG_CONTEXT_WMMA "Enable sparse WMMA workspace through 1M tokens in the owned provider variant" ON)
 option(LIE_QWEN_Q2_FORMATS "Enable original IQ2/Q2 Qwen storage support in the owned provider variant" ON)
+option(LIE_QWEN_Q2_OPTIMIZED "Integrate the complete retained Q2 numerical provider" ON)
 option(LIE_SANITIZERS "Enable address and undefined behavior sanitizers" OFF)
 option(LIE_GUFO_HEADER_CHECK "Compile opt-in transitional Gufo adapter (object only; no link/inference)" OFF)
 option(LIE_GUFO_RUNTIME "Link explicitly selected embedded Gufo HIP runtime" OFF)
@@ -515,6 +516,11 @@ if(BUILD_TESTING)
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_format_recipe.cmake)
   set_tests_properties(qwen-q2-format-source-contract PROPERTIES TIMEOUT 180
     SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-q2-optimized-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_optimized_recipe.cmake)
+  set_tests_properties(qwen-q2-optimized-source-contract PROPERTIES TIMEOUT 180
+    SKIP_REGULAR_EXPRESSION "SKIP optional")
   add_test(NAME hip-provider-target-verification COMMAND ${CMAKE_COMMAND}
     -DTEST_DIR=${CMAKE_CURRENT_BINARY_DIR}/provider-target-test
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/provider_target_contract.cmake)
@@ -646,6 +652,11 @@ target_link_libraries(synapse-lie-server PRIVATE lie_metrics lie_runtime lie_uv 
 if(LIE_GUFO_RUNTIME)
   enable_language(CXX)
   include(cmake/provider/Verify.cmake)
+  lie_qwen_q2_optimized_selection("${LIE_GUFO_STATE_ACCESS}" q2_optimized_selected)
+  if(q2_optimized_selected)
+    file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/adapters/gufo-state/qwen-q2-optimized-edits.json" q2_numeric_hash)
+    add_compile_definitions(LIE_PROVIDER_NUMERICAL_ID="q2-optimized-${q2_numeric_hash}")
+  endif()
   lie_verify_gufo("${GUFO_SOURCE}" "${GUFO_BUILD}" "${LIE_GUFO_STATE_ACCESS}" "${LIE_DS4_RUNTIME_CACHE}")
   include(cmake/provider/Target.cmake)
   lie_verify_hip_target("${GUFO_BUILD}" "${LIE_HIP_ARCHITECTURE}")

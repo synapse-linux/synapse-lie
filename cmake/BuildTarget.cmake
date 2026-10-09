@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.21)
 include("${CMAKE_CURRENT_LIST_DIR}/provider/Source.cmake")
+if(NOT DEFINED LIE_QWEN_Q2_OPTIMIZED)
+  set(LIE_QWEN_Q2_OPTIMIZED ON)
+endif()
 
 if(LIE_BUILD_TARGET STREQUAL "strix-halo")
   set(architecture gfx1151)
@@ -104,6 +107,7 @@ if(EXISTS "${pointer}")
     -DLIE_C17_SAMPLING=ON -DLIE_VISION_WEIGHT_DECODE=ON -DLIE_DIRECTIONAL_STEERING=ON
     -DLIE_ATTENTION_DISPATCH_STATS=ON -DLIE_LONG_CONTEXT_WMMA=ON
     -DLIE_QWEN_Q2_FORMATS=ON
+    "-DLIE_QWEN_Q2_OPTIMIZED=${LIE_QWEN_Q2_OPTIMIZED}"
     -P "${LIE_SOURCE_ROOT}/cmake/provider/Verify.cmake")
   if(last_result STREQUAL "0")
     run_recorded(verify-target "${CMAKE_COMMAND}" "-DGUFO_BUILD=${provider}"
@@ -133,6 +137,7 @@ run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}" -B "${build}" 
   -DLIE_C17_SAMPLING=ON -DLIE_VISION_WEIGHT_DECODE=ON -DLIE_DIRECTIONAL_STEERING=ON
   -DLIE_ATTENTION_DISPATCH_STATS=ON -DLIE_LONG_CONTEXT_WMMA=ON -DLIE_DS4_RUNTIME_CACHE=ON
   -DLIE_QWEN_Q2_FORMATS=ON
+  "-DLIE_QWEN_Q2_OPTIMIZED=${LIE_QWEN_Q2_OPTIMIZED}"
   "-DLIE_HIP_ARCHITECTURE=${architecture}" "-DGUFO_SOURCE=${source}" "-DGUFO_BUILD=${provider}")
 run_recorded(products "${CMAKE_COMMAND}" --build "${build}" --parallel "${LIE_BUILD_JOBS}"
   --target synapse-lie-server synapse-lie-bench synapse-lie-bench-report

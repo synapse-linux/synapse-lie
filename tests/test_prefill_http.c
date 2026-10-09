@@ -240,10 +240,33 @@ static void diagnostics(unsigned p,bool enabled){
         char expected[256];
         snprintf(expected,sizeof(expected),"llm_diagnostic_prefill_tokens_total{input_tokens=\"1-32\"} %.17g\n",(double)nb_number(bucket,"tokens"));
         require(strstr(b.data,expected)!=NULL,"diagnostic Prometheus/API token parity");
-        snprintf(expected,sizeof(expected),"llm_diagnostic_prefill_duration_seconds_total{input_tokens=\"1-32\"} %.17g\n",nb_number(bucket,"duration_ns")/1e9);
-        require(strstr(b.data,expected)!=NULL,"diagnostic Prometheus/API time parity");
+        const char *label="llm_diagnostic_prefill_duration_seconds_total{input_tokens=\"1-32\"} ";
+        const char *value=strstr(b.data,label);char *end=NULL;
+        require(value!=NULL,"diagnostic Prometheus duration present");
+        double seconds=strtod(value+strlen(label),&end),canonical=nb_number(bucket,"duration_ns")/1e9;
+        /* Exported counters sum converted completed-call deltas. Their source
+         * clocks are identical; floating additions can differ by one ulp. */
+        require(end&&*end=='\n'&&isfinite(seconds)&&fabs(seconds-canonical)<=canonical*1e-12,
+                "diagnostic Prometheus/API time parity");
     }
     json_object_put(j);
+}
+static void autonomous_diagnostics(unsigned p){
+    /* No management JSON read may be needed to publish stdout or Prometheus. */
+    bool logged=false;
+    for(unsigned n=0;n<200;++n){
+        char log[8192]={0};
+        ssize_t bytes=pread(fileno(output),log,sizeof(log)-1,0);
+        require(bytes>=0,"read private stdout");
+        if(strstr(log,"LIE pipeline:")&&strstr(log,"LIE prefill detail:")){
+            logged=true;break;
+        }
+        pause_short();
+    }
+    require(logged,"pipeline stdout publishes without management reads");
+    buffer b={0};transfer(p,"/actuator/prometheus","GET",NULL,200,&b);
+    require(strstr(b.data,"llm_diagnostic_prefill_tokens_total{input_tokens=\"1-32\"} 4\n"),
+            "standalone Prometheus publishes diagnostics without prior JSON read");
 }
 int main(int argc,char **argv) {
     require(argc==3,"server and monitor arguments");atexit(cleanup);
@@ -251,6 +274,7 @@ int main(int argc,char **argv) {
     unsigned ap,mp;double rate[2][2]={{0}};start(argv[1],true,true,&ap,&mp);unavailable(mp,true);
     prometheus(mp,false,rate,0);monitor(argv[2],mp);
     config(mp,4,16,1);inference(ap,1);
+    autonomous_diagnostics(mp);
     discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":2}",200);
     config(mp,2,16,2);inference(ap,2);
     discard(mp,"/actuator/llm/prefill","POST","{\"prefill_chunk\":2}",200);config(mp,2,16,2);

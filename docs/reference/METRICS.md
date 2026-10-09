@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Pipeline diagnostics are published on regular server ticks and completed jobs.
+`--debug-pipeline` and standalone Prometheus scrapes do not require a preceding
+management JSON request. Job completion flushes the last human summary even
+within the one-second output interval. Time counters sum the same canonical
+nanosecond deltas converted to seconds; floating addition may differ from the
+JSON integer total divided once by a rounding unit.
+
 ## Reasoning token accounting
 
 Job `reasoning_tokens`, Chat `usage.completion_tokens_details.reasoning_tokens`,

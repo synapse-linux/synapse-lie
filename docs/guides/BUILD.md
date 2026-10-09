@@ -8,6 +8,13 @@ branch is Qwen3.8 Flash Next, Unsloth UD-Q4_K_XL, on AMD Strix Halo (`gfx1151`)
 and Strix Point (`gfx1150`). Recorded GPU results remain tied to their runtime.
 Weights are external; a successful CPU build does not provide CPU inference.
 
+The Q2 numerical optimizations default to `LIE_QWEN_Q2_OPTIMIZED=ON`.
+For a format-only control, pass `-DLIE_QWEN_Q2_OPTIMIZED=OFF` to both the
+provider build and consumer configuration (or to `cmake/BuildTarget.cmake`).
+Changing this selection requires rebuilding the provider; a consumer refuses
+archives built with another selection. The retained numerical source and
+qualification limits are recorded in the [Q2 integration](../Q2-MAIN-HANDOFF.md).
+
 ## Dependencies
 
 Install development headers and libraries using your distribution's package

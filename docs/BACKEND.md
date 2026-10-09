@@ -180,10 +180,12 @@ long-context or task quality. No matched performance gain is inferred.
 Strix Point integration entered `develop` at `30598a3`. The source consolidation
 at `78e5833e` also includes the complete OpenAI/reactive, million-context,
 C17 sampling, native Gufo-curve and selected Q2 branch heads.
-Documentation conflicts retain current deadlines and qualifications;
-historical Q2 experiments stay outside canonical product inputs. These final
-history merges change no production source compared with the selected-format
-checkpoint `f902ad45`.
+Documentation conflicts retain current deadlines and qualifications. Those
+history merges changed no production source compared with the selected-format
+checkpoint `f902ad45`. The October 9 integration subsequently brings the complete
+retained numerical provider into the current composition, enabled by
+`LIE_QWEN_Q2_OPTIMIZED`; rejected experiments remain outside its build inputs.
+See the [full numerical source boundary and validation](Q2-MAIN-HANDOFF.md).
 Recorded GPU results belong to their stated source and binary identities. They do not
 automatically qualify a later runtime or another model/platform.
 

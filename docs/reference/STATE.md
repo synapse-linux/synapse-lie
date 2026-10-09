@@ -1,5 +1,13 @@
 # C17 prefix state, RAM cache and optional SSD
 
+## Numerical provider identity
+
+SSD identity includes `numerical=q2-format-only-v1` or `q2-optimized-<recipe-sha256>`.
+Switching to the retained optimized provider, or changing its composition recipe,
+cannot reuse a prefix calculated by a different numerical implementation. RAM
+checkpoints remain confined to the loaded model's state domain. DS4KVC framing
+and tensor layout do not change.
+
 ## Reasoning prompt identity
 
 Thinking mode, effort and retained assistant reasoning affect rendered prompt
