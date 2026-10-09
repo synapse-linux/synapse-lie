@@ -3,9 +3,10 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **17 checked, 23 open**. Two checks expose previously
+Current checklist: **18 checked, 22 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
-the final-row, sampler and HC prompt-dispatch checks below are source reviews.
+the final-row, sampler, HC prompt-dispatch and text attention-preparation
+checks below are source reviews.
 These do not change whole-engine parity acceptance.
 
 This short list is the working gate for the pinned patched MLX model on one
@@ -88,7 +89,19 @@ and the text frontend on their separate tracks.
   selected model and prompt/decode row shapes.
 - [ ] Match router scores, top-k ordering, grouped expert dispatch and MoE
   reduction, including one mixed prompt/decode expert launch.
-- [ ] Match attention preparation, RoPE and KV8 quantization boundaries.
+- [x] Match selected text attention preparation, RoPE and KV8 quantization
+  boundaries at source level. Pinned `glue._prep_row` separately normalizes
+  each projected Q/K/indexer head and its rotary partner, rounds both to BF16,
+  applies text-position rotate-half RoPE, then rounds the rotated output to
+  BF16. Native `attn_prep.cu::prep_row<8,0>` keeps the same Q/K/indexer offsets,
+  partner reads and boundary; `rope_math.cuh` takes the independently rounded
+  operands. Pinned `kvquant.py` applies H32 to the rounded Q and K, and to raw
+  projected V, before midpoint-grid int8 quantization with FP16 scales;
+  `kv_math.cuh` and the selected native stores retain those stages and the raw
+  indexer-key copy. This checks selected MODE0/BITS8 source operands and
+  rounding points, not generated instruction identity, all inputs or vision's
+  separately owned MODE2. The current C1 8K/64K witnesses above are narrower
+  than full mixed-request and high-context acceptance.
 - [x] Match selected QSA pool, score/select and window-end context choice at
   source level. The pinned `_pool_block` completes ratio-four blocks before
   scoring; `_scores` orders four indexer heads, and `_select`/`_select_tiles`
