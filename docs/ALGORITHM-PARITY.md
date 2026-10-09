@@ -11,7 +11,9 @@ physical token IDs, serial text AR. MTP and vision are owned by other forks.
   prompt/shared-MoE precision; ordinary serial decode selects eager forward.
 - [ ] Finish a source-by-source correspondence ledger for the checkpoint's
   selected weight preparation, numerical dispatch and forward/commit/sampling
-  order. The presence of code or a successful link does not close this item.
+  order. The inspected forward/commit portion and its concrete prefill queue
+  difference are recorded in [the TP1 ledger](MODELOPT-TP1-CORRESPONDENCE.md).
+  The presence of code or a successful link does not close this item.
 - [ ] Correct any remaining concrete mismatches found by that ledger. The
   current source review does not prove that no such mismatches remain.
 - [ ] Run one grouped original/native comparison with identical prepared IDs,
@@ -26,14 +28,18 @@ vision are separate from this baseline acceptance.
 
 ## ModelOpt SSD PLE selection in the actual client — source conversion, 2026-10-09
 
-The pinned TensorFold engine selects sparse SSD n-gram reads with
-`--ple-on-ssd`; the ModelOpt C17 benchmark previously exposed only mapped
+The pinned TensorFold `weights.py::ple_nvfp4` explicitly refuses
+`--ple-on-ssd` for a ModelOpt checkpoint and uses mapped n-gram tables.
+The native `--ple-on-ssd` route is an opt-in LIE extension requested for
+shared cache/storage policy, not a source-identical TensorFold ModelOpt mode.
+The ModelOpt C17 benchmark previously exposed only mapped
 tables even though the shared SSD reader existed. `synapse-lie-bench
 --backend modelopt --ple-on-ssd` now carries the choice through table planning,
 deferred construction, cold startup, admission and JSONL metadata. The
 selected path uses sixteen gather workers, omits mapped table pages from the
 indexed capacity estimate, skips whole-table startup reads and page locks,
-and leaves SSD off by default. The existing ModelOpt table APIs retain their
+and leaves SSD off by default. Only mapped mode can be directly compared to
+the pinned ModelOpt engine for 1:1 performance. The existing ModelOpt table APIs retain their
 mapped default; new storage-selected variants and Model ABI 10 carry the
 opt-in through the shared inference core. Strict local C17 syntax passed.
 The dedicated `.158` incremental C17/CUDA link from commit `0d506d2e`

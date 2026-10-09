@@ -1,0 +1,39 @@
+<!-- SPDX-License-Identifier: MIT -->
+# ModelOpt TP1 text source correspondence
+
+Scope: TensorFold `17c73e189f5e6a5304cda7ea37f086f9c49b4788`, its
+ModelOpt checkpoint, one GPU, prepared physical token IDs, serial text AR.
+This ledger records inspected source decisions. It is not a claim of GPU
+execution, numerical equality or matched performance.
+Pinned `weights.py::ple_nvfp4` rejects SSD tables for this checkpoint; LIE's
+opt-in SSD mode is an extension and must be evaluated separately. Mapped PLE
+is the source-matched default.
+
+| Pinned source | Native source | Source correspondence and remaining gate |
+| --- | --- | --- |
+| `weights.py::load` | `cuda_modelopt_cold.c`, `cuda_modelopt_text_load.c` | Ordered embedding, layers, mixer/head, two-layer read-ahead and eight-layer allocator release are present. Individual tensor casts, packing and every face's selected branch still need a completed per-tensor comparison. |
+| `weights.py::dense/face` | `cuda_qwen_weight_prepare.c::modelopt_face` | Adjacent same-kind FP8-block/BF16 parts form runs; MXFP8 cannot mix with block FP8; all-MXFP8 parts concatenate before packing. BF16 parts are cast and stacked, MXFP8 runs resolve the original inclusive `[3,134]` prompt predicate, and block-FP8 head retains its lane choice. The CUDA pack bytes and generated matmul remain unqualified. |
+| `weights.py::moe_nvfp4` | `cuda_qwen_weight_prepare.c::lie_cuda_qwen_modelopt_routed_prepare` and `modelopt_face_moe_prepare` | Main routed gate/up/down projections are loaded as per-expert NVFP4 codes, block scales and global scales; gate and up are stacked before the grouped expert path. Shared plain or face linears are prepared separately. Exact pack/output numerical comparison remains open. |
+| `forward.py::stage` | `cuda_modelopt_step.c`, `cuda_modelopt_stage.c` | Physical IDs and n-gram rows stage on the CUDA stream; a staging event protects pinned-buffer reuse. The outer prefill controller currently imposes a later whole-chunk GPU completion as well. |
+| `forward.py::compute` | `cuda_modelopt_compute.c` | Embedding, ordered layers and final mixer/head are submitted on one stream. The Python optional vision/features and multi-rank paths are outside this TP1 text scope. |
+| `forward.py::_pre_moe/layer_forward` | `cuda_modelopt_layer.c` | Previous MoE writeback precedes PLE; attention HC, GDN/attention branch, MLP HC and new MoE follow in source order. PLE consumes the previous fault guard. Numerical bodies and generated instruction choices remain to be compared for the selected checkpoint. |
+| `forward.py::finish` | `cuda_modelopt_finish.c` | Last MoE writeback, prompt row/PSS selection, mixer and conditional head preserve source order. The CUDA gather/copy implementation differs from PyTorch's selection and needs numerical acceptance. |
+| `forward.py::commit` | `cuda_modelopt_commit.c` | Decode recurrent replay/flip, convolution tail, PLE history/tail and position update follow the same selected serial order. Prompt GDN commits inside its forward; the outer commit shifts the PLE tail and advances position. |
+| `decode.py::prefill_chunk/prefill` | `cuda_modelopt_prefill.c`, `cuda_modelopt_flow.c` | Chunk boundaries, read-ahead, kept point and final-row sampling are represented. The C flow observes full GPU completion before the next chunk; pinned TensorFold only synchronizes the prior staging copies before enqueuing the next chunk. This is a concrete queue-order/performance discrepancy. |
+| `bf16.py::_b16mm/_reduce` | `qwen_bf16_mm.cu`, `cuda_qwen_bf16_mm_contract.c` | The selected BM16/BM128, BN64, BK64, split-K rule, ordered K16 MMA steps and ordered F32 split reduction are explicit. Native WMMA and original Triton generated instructions/resources have not been shown equivalent on the installed GPU. |
+
+The full-chunk wait cannot simply be deleted: the current C flow's completion
+also owns the output loan and checks `status_collect`'s host result. That
+collector resets its device result for each window and copies each result to
+the same pinned host word. Overlapping chunks therefore need a retained,
+ordered fault result per window or a sticky aggregate, plus a safe output and
+State lifetime. Source: `cuda_modelopt_flow.c::lie_cuda_modelopt_flow_advance`,
+`cuda_modelopt_prefill.c::lie_cuda_modelopt_prefill_advance`, and
+`kernels/cuda/status_collect.cu::lie_cuda_status_collect_enqueue`.
+
+The next source gate is the per-tensor weight/face dispatch ledger, followed
+by any concrete corrections it exposes. The grouped original/native test must
+then use identical checkpoint, prepared IDs, options and context, comparing
+generated IDs and intermediate State/logits at the first divergence. Only
+after that can BF16/INT8/INT4 KV, FP8 prompt and mapped/SSD PLE variants and
+matched long-context throughput be qualified.

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt TP1 forward/commit source correspondence — 2026-10-09
+
+The new [source ledger](MODELOPT-TP1-CORRESPONDENCE.md) maps the pinned
+ModelOpt loader, face/MoE preparation, BF16 matmul, stage, compute, layer,
+finish, commit and prefill controller to their native implementations. It
+identifies one concrete scheduling difference: native prefill waits for full
+GPU completion before the next chunk, while the pinned source waits only for
+prior pinned staging copies. The current fault collector overwrites one
+host-result word per window, so pipelining needs retained ordered fault
+results and safe output/State lifetimes before removing that wait. This is
+source evidence only; no GPU inference or numerical comparison was run.
+
 ## ModelOpt SSD PLE client wiring — 2026-10-09
 
 The C17 ModelOpt benchmark now exposes opt-in `--ple-on-ssd` and passes it
@@ -9,6 +21,9 @@ storage-aware capacity estimate. The SSD route uses sixteen sparse-read
 workers, omits whole-table prefetch/page locking and reports the selected
 storage in JSONL. Mapped RAM remains the default. Strict local C17 syntax
 passes for the changed files with the repository CUDA declaration stub.
+Pinned TensorFold `weights.py::ple_nvfp4` refuses SSD for ModelOpt; this is
+an opt-in LIE storage extension, so source-matched ModelOpt measurements use
+mapped tables.
 The `.158` incremental build from `0d506d2e` first timed out (exit 125) after
 archive timestamps caused broad recompilation, then completed the full
 `synapse-lie-bench` link with exit 0 in a fresh leased attempt. Both results,
