@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Common original attention merge for standalone, storage and multi — 2026-10-09
+
+The standalone BF16/KV8/KV4 merge now calls the same translated TensorFold
+`_merge_row` body as storage and multi. Its validated `counts` field represents
+the original dense or selected QSA key count. The launch uses the original
+two-KV-head/four-warp arrangement instead of the older 24-head scalar kernel;
+the superseded four-value H32 helper is gone. This closes the source-level
+standalone merge split. It does not qualify CUDA compilation, numerical or
+fault equality, or performance; those checks remain after the source blocks.
+[Source receipt](benchmarks/2026-10-09/all-attention-merge-source.json).
+
 ## Common BF16/KV8/KV4 chunk output transport — 2026-10-09
 
 All native attention chunk entries now publish their partial FP32 output

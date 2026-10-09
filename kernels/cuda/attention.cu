@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
-// Current storage/multi chunk and merge mapping follows frozen TensorFold
+// Current standalone/storage/multi chunk and merge mapping follows frozen TensorFold
 // 17c73e189f5e6a5304cda7ea37f086f9c49b4788;
 // retain third_party/tensorfold-v061-path/{LICENSE,NOTICE}. Prior MIT body below.
 // Numerical algorithm translated from TensorFold attention.py/glue.py at
@@ -22,21 +22,6 @@ __device__ __forceinline__ float exponential(float x) {
     return lie_triton_f32::exp(x);
 }
 __device__ __forceinline__ float divide(float x,float y) { return lie_triton_f32::divide(x,y); }
-__device__ __forceinline__ void normalize_h32(float (&x)[4],float l) {
-    // Softmax denominator is normal and in [1,2051]. The captured reference
-    // assembler fuses div.full's reciprocal multiply into H32's bit0 stage.
-    float inv;asm("rcp.approx.f32 %0,%1;":"=f"(inv):"f"(l));
-    float b=__fmul_rn(x[1],inv),d=__fmul_rn(x[3],inv);
-    float a[4]={__fmaf_rn(x[0],inv,b),__fmaf_rn(x[0],inv,-b),__fmaf_rn(x[2],inv,d),__fmaf_rn(x[2],inv,-d)};
-    x[0]=__fadd_rn(a[0],a[2]);x[1]=__fadd_rn(a[1],a[3]);x[2]=__fsub_rn(a[0],a[2]);x[3]=__fsub_rn(a[1],a[3]);
-#pragma unroll
-    for (unsigned bit=1;bit<=4;bit*=2) {
-#pragma unroll
-        for (unsigned i=0;i<4;++i) { float other=__shfl_xor_sync(0xffffffffu,x[i],bit,8);x[i]=threadIdx.x&bit?__fsub_rn(other,x[i]):__fadd_rn(x[i],other); }
-    }
-#pragma unroll
-    for (unsigned i=0;i<4;++i) x[i]=__fmul_rn(x[i],0.17677669529663688110f);
-}
 __device__ __forceinline__ unsigned pair(bf16 a,bf16 b) { return (unsigned)__bfloat16_as_ushort(a)|((unsigned)__bfloat16_as_ushort(b)<<16); }
 __device__ __forceinline__ unsigned probability_pair(float lo,float hi) {
     unsigned v;asm("cvt.rn.bf16x2.f32 %0,%2,%1;":"=r"(v):"f"(lo),"f"(hi));return v;
@@ -694,30 +679,6 @@ template<bool quantized,bool PACKED4=false> __global__ __launch_bounds__(128) vo
     unsigned r=blockIdx.x;if(((const unsigned*)a.plan_status.data)[r])return;
     chunk_row<quantized,5,false,PACKED4>(a,((const int*)a.counts.data)[r],((const int*)a.sparse.data)[r]!=0);
 }
-template<bool quantized> __global__ void merge(lie_cuda_attention_args a) {
-    unsigned r=blockIdx.x,h=blockIdx.y,t=threadIdx.x;
-    if (((const unsigned*)a.plan_status.data)[r] || ((const unsigned*)a.chunk_status.data)[r]) return;
-    unsigned n=((const int*)a.counts.data)[r];float m=-CUDART_INF_F,l=0,o[4]={};bool bad=false;
-    for (unsigned c=0;c<(n+511)/512;++c) {
-        size_t at=((size_t)r*5+c)*24+h;float cm=((const float*)a.partial_m.data)[at],cl=((const float*)a.partial_l.data)[at];
-        bad|=!isfinite(cm) || !isfinite(cl) || cl<=0;float next=fmaxf(m,cm),x=m==-CUDART_INF_F?0:exponential(__fsub_rn(m,next)),y=exponential(__fsub_rn(cm,next));
-#pragma unroll
-        for (unsigned i=0;i<4;++i) { float co=((const float*)a.partial_o.data)[at*256+t*4+i];bad|=!isfinite(co);o[i]=__fmaf_rn(o[i],x,__fmul_rn(co,y)); }
-        l=__fmaf_rn(l,x,__fmul_rn(cl,y));m=next;
-    }
-    bad|=!isfinite(l) || l<=0;
-    if constexpr (quantized) normalize_h32(o,l);
-    else {
-#pragma unroll
-        for (unsigned i=0;i<4;++i) o[i]=divide(o[i],l);
-    }
-    bf16 out[4];
-#pragma unroll
-    for (unsigned i=0;i<4;++i) { out[i]=__float2bfloat16_rn(o[i]);bad|=!isfinite(__bfloat162float(out[i])); }
-    if (__syncthreads_or(bad)) { if (!t) atomicOr((unsigned*)a.status.data,(unsigned)LIE_ATTENTION_NUMERIC);return; }
-#pragma unroll
-    for (unsigned i=0;i<4;++i) ((bf16*)a.out.data)[((size_t)r*24+h)*256+t*4+i]=out[i];
-}
 // Table dispatch follows unchanged attn_multi, with explicit LIE fault work.
 __global__ void plan_multi(lie_cuda_attention_args a,lie_attn_multi_device m) {
     unsigned r=blockIdx.x,t=threadIdx.x,flag=0;int pos=m.posr[r],s=m.sid[r];
@@ -790,7 +751,7 @@ template<bool quantized,unsigned NCH,bool PACKED4=false> __global__ __launch_bou
 // lane; metadata keeps its independent lane%16 layout. KV8 H32 uses the
 // complete retained original shared/matrix conversion, not a lane remapping
 // of the preceding four-channel normalization helper. Serial/storage and
-// multi share this body as the original shares _merge_row.
+// standalone, storage and multi share this body as the original shares _merge_row.
 __device__ __forceinline__ float2 subtract_pair(float a0,float a1,float b0,float b1) {
     float2 v;
     asm("{.reg .b64 a,b,c; mov.b64 a,{%2,%3}; mov.b64 b,{%4,%5};\n"
@@ -982,6 +943,11 @@ template<bool quantized,unsigned NCH> __device__ __forceinline__ void merge_row(
     for(unsigned j=0;j<3;++j)
         output_words((bf16*)a.out.data+((size_t)r*24+hk*12+warp+j*4)*256+lane*8,out[j]);
 }
+template<bool quantized> __global__ __launch_bounds__(128) void merge(lie_cuda_attention_args a) {
+    unsigned r=blockIdx.x;
+    if(((const unsigned*)a.plan_status.data)[r] || ((const unsigned*)a.chunk_status.data)[r])return;
+    merge_row<quantized,5>(a,(unsigned)((const int*)a.counts.data)[r]);
+}
 template<bool quantized,unsigned NCH> __global__ __launch_bounds__(128) void merge_multi(lie_cuda_attention_args a,lie_attn_multi_device mtab) {
     unsigned r=blockIdx.x;
     if(((const unsigned*)a.plan_status.data)[r] || ((const unsigned*)a.chunk_status.data)[r])return;
@@ -1094,7 +1060,7 @@ extern "C" lie_status lie_cuda_attention_enqueue(const lie_cuda_attention_args *
     if (a->bits==4) chunks<true,true><<<grid,128,0,stream>>>(*a);
     else if (a->bits) chunks<true><<<grid,128,0,stream>>>(*a);else chunks<false><<<grid,128,0,stream>>>(*a);
     if ((c=cudaGetLastError())!=cudaSuccess) return result(c,e);
-    if (a->bits) merge<true><<<dim3(a->rows,24),64,0,stream>>>(*a);else merge<false><<<dim3(a->rows,24),64,0,stream>>>(*a);
+    if (a->bits) merge<true><<<dim3(a->rows,2),128,0,stream>>>(*a);else merge<false><<<dim3(a->rows,2),128,0,stream>>>(*a);
     return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_attention_storage_enqueue(const lie_cuda_attention_args *a,uint32_t capacity,lie_error *e) {

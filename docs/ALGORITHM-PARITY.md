@@ -207,6 +207,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   layout; direct standalone BF16 generated correspondence, outputs, faults and
   performance remain open. No CUDA build or model run qualifies this edit.
   [Source receipt](benchmarks/2026-10-09/all-chunk-partial-output-source.json).
+- [x] The standalone attention merge now calls the same translated
+  `_merge_row` as storage and multi, using the original `(rows, HK)`/four-warp
+  geometry for BF16, KV8 and KV4. The validated row count preserves dense/QSA
+  selection, and the old per-head scalar merge and four-element H32 helper are
+  removed. This is source parity only; CUDA compilation, numerical/fault
+  equality and throughput for the standalone path remain open.
+  [Source receipt](benchmarks/2026-10-09/all-attention-merge-source.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus
@@ -2310,8 +2317,9 @@ numerical behavior or model execution.
   eight-channel partial producers, independent metadata layout, paired F32
   accumulation, shared denominator conversion, explicit division and full KV8
   H32 shared/matrix/output stages. Existing four-warp grids and C17 reactive
-  ownership stay; legacy standalone merge stays separate. Source is uncompiled/
-  unrun; current generated, numerical and performance acceptance remains deferred.
+  ownership stay. The later standalone merge change above reuses this body;
+  both source changes remain uncompiled/unrun, with generated, numerical and
+  performance acceptance deferred.
 - [ ] Actual original/native attention matrix address/register/global/shared
   pipeline and footprint acceptance, including current serial/multi KV8
   specialization independently of the retained historical producer text. A
