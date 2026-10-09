@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt source conversion now also composes the BF16 hyper-connection
+read-out and the mixed MXFP8/block-FP8/BF16 shared-expert MoE path on CUDA.
+The MXFP8 prefill face selects the original tile-4 prompt kernel only after
+its one-time exponent check; decode keeps the lane kernel. These paths are
+source-level blocks, not a working ModelOpt model: the outer loader and
+forward dispatch remain unconnected, and no CUDA build or GPU parity test has
+qualified them. [Current parity scope](docs/ALGORITHM-PARITY.md).
+
+The sections below retain the source-port chronology; current status is in
+`docs/ALGORITHM-PARITY.md` and `docs/PROGRESS.md`.
+
 The ModelOpt BF16 embedding copy has a CUDA source path with a checked C17
 GPU-loan contract. It has not been connected to the outer model forward or
 CUDA-qualified. [Scope](docs/ALGORITHM-PARITY.md#modelopt-bf16-embedding-source--2026-10-09).
@@ -18,15 +29,16 @@ and CUDA/numerical qualification remains pending.
 
 The shared ModelOpt expert's original Triton `_fp4mm` arithmetic has a CUDA
 source translation and a C17 GPU-loan ABI, including the ordered split-K
-reduction and intermediate BF16 SiLU round. The ModelOpt forward still needs
-composition and the target has not been CUDA-built or numerically qualified.
+reduction and intermediate BF16 SiLU round. The outer ModelOpt model dispatch
+still needs integration, and the target has not been CUDA-built or numerically
+qualified.
 [Scope](docs/ALGORITHM-PARITY.md#shared-fp4-triton-arithmetic-translated-to-cuda--2026-10-09).
 
 The pinned TensorFold grouped NVFP4 expert CUDA numerical body is now present
 behind a checked C ABI. Its prefill route uses the original tile of 16. The
 model forward has not yet called this GPU target, and CUDA/numerical parity
 checks remain pending. The original shared expert's separate Triton `_fp4mm`
-path still needs conversion. [Scope](docs/ALGORITHM-PARITY.md#nvfp4-grouped-expert-numerical-source--2026-10-09).
+path now has the source translation described above. [Scope](docs/ALGORITHM-PARITY.md#nvfp4-grouped-expert-numerical-source--2026-10-09).
 
 The original CUDA prompt GEMM for NVFP4/FP8/MXFP8 is also present without
 Torch, with all six original tile choices and an independent C ABI. Its
@@ -42,13 +54,13 @@ GPU numerical source, not yet model forward or CUDA-built evidence.
 
 The ModelOpt shared `face` source now preserves mixed block-FP8/BF16 runs as
 ordered per-format GPU weights. It also accepts pure MXFP8, block-FP8 and
-plain faces through one source contract; the eventual `Concat` forward still
-needs to consume those runs. [Scope](docs/ALGORITHM-PARITY.md#modelopt-mixed-shared-face-source--2026-10-09).
+plain faces through one source contract; the later `Concat` forward source
+consumes those runs. [Scope](docs/ALGORITHM-PARITY.md#modelopt-mixed-shared-face-source--2026-10-09).
 
 Pure block-FP8 shared faces now follow TensorFold's two-stage weight path:
 expand each checkpoint's 128×128 scale grid to F32 row/64-input scales,
 concatenate projection rows, then pack fragment-order E4M3 bytes and F32
-scale tiles. Mixed block-FP8/BF16 forward dispatch remains open.
+scale tiles. The outer model forward dispatch remains open.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-block-fp8-shared-face-source--2026-10-09).
 
 The ModelOpt MoE weight route now also prepares the MXFP8 shared expert:
@@ -63,8 +75,8 @@ expert on the resident GPU queue. It preserves BF16 conversion, row-order
 concatenation and the shared expert's identity-scaled FP4 bit-table layout.
 The composed plain MoE route reads each routed projection's complete code,
 block-scale and tensor-scale arrays before packing any projection.
-Mixed block-FP8/BF16 forward dispatch, the complete ModelOpt loader and grouped forward are
-still open; no CUDA compiler or model run was available locally.
+The complete ModelOpt loader and outer grouped forward are still open; no CUDA
+compiler or model run was available locally.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-router-and-plain-shared-source--2026-10-09).
 
 The original ModelOpt routed-expert GPU weight layout now has C-ABI CUDA
