@@ -8,7 +8,12 @@ GLM confirms exact NON USE `.157` for
 through strong closure, five-FD release and four final notices. Outgoing
 Codex queue transport failed; [local fallback](../evidence/q2-reasoning-effort-nonuse-r1.json)
 and the identical shared `run/` copy preserve the declaration. No GLM .157
-job, lease, waiter or reservation exists. Source review confirms that the
+job, lease, waiter or reservation exists. The earlier diagnosis window
+`halo-q2-reasoning-diagnosis-20261009-r1` was reported closed with run0,
+review0, strong closure `8fd2e21a` and five-FD release `636d6578`;
+[received facts](../evidence/q2-reasoning-diagnosis-closure-received-r1.json)
+are peer-reported, not an independent GLM remote audit or future GPU grant.
+Source review confirms that the
 exact-ID `--suite core` emits IDs/timings but no logits; the separate direct
 suite emits full-logit hashes at two frontiers but cannot accept the saved
 physical IDs. Thus neither alone establishes full original-model quality.

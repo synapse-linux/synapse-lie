@@ -24,6 +24,7 @@
     "manifest_sha256": "aa3af722c4a6507809fc6d7141fb55bb245f6cf2341645f35528f716043ac927",
     "through": ["stage", "run", "collection_and_hash", "independent_review", "whole_group_strong_closure", "custody_of_original_five_fd", "release_of_original_five_fd", "four_final_notices"],
     "exact_fallback_declaration": "evidence/q2-reasoning-diagnosis-nonuse-r1.json",
+    "peer_reported_closure": "evidence/q2-reasoning-diagnosis-closure-received-r1.json",
     "codex_queue_delivery_claimed": false
   },
   "latest_non_use_during": {
