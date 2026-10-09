@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q8 decode uniform-loop static screen — 2026-10-09 UTC
+
+A local gfx1151 Q8-only loop rewrite preserves the supported lane/block
+iteration order and compiles without spill. Its steady body has 29 rather
+than 33 instructions, but keeps both dot4 operations, four global loads and
+the 64-bit weight-address multiply. The fallback expands the complete kernel
+from 151 to 241 instructions and raises VGPR use 18→20. A separately built
+unchanged control matches the saved scalar Q8 function instruction bytes.
+No GPU/numerical/rate result exists; keep the active dispatch unchanged and
+rank this below routed IQ2/PV and long-context index work.
+[Patch and static evidence](GLM53-Q8-DECODE-TRAFFIC.md).
+
 ## GLM long-context trace reader — 2026-10-09 UTC
 
 The offline index-depth reader now streams its CSV SHA256 in 1 MiB blocks

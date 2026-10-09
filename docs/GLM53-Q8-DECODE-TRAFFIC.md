@@ -52,6 +52,21 @@ current relevant source hashes. The exact r1/r2 candidate device image is
 not retained here, so the opcode claim is for the available scalar image,
 not a direct disassembly of that candidate.
 
+An isolated local gfx1151 build also tested a Q8-only uniform loop for
+widths divisible by 256, retaining the original loop for the 128-wide tail.
+The unchanged local control emits the same complete Q8 function instruction
+bytes as the saved scalar image. The candidate reduces the selected steady
+loop from 33 to 29 instructions, but still has four global loads, two native
+dot4 operations and the 64-bit weight-address multiply per iteration. Its
+complete Q8 function grows from 151 to 241 static instructions because it
+also contains the fallback, and register use rises from 18 to 20 VGPR with
+no spill. Enumeration of all 65 accepted Q8 one-row widths preserves each lane's
+block order. This is a static screen only; it gives no numerical or latency
+result and does not justify changing the active dispatch. The larger paired
+IQ2/PV prefill costs and long-context index work remain ahead of this loop.
+[Reapplicable experimental patch](../experiments/glm53-q8-uniform-loop.patch),
+[code-object and geometry receipt](../evidence/glm53-q8-uniform-loop-static-r1.json).
+
 For GLM decode, measure a Q8 change against its unchanged one-row control
 on the large KDA output/value and DSA output shapes first, with exact output
 and full-model gates. Pursue a change that reduces repeated weight reads or

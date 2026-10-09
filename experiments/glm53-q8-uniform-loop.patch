@@ -1,0 +1,43 @@
+--- a/.deps/glm53-qwen-quant-kernels-v2/vector.inc
++++ b/.deps/glm53-qwen-quant-kernels-v2/vector.inc
+@@ -78,6 +78,21 @@
+     // partial sum for each thread
+     float tmp[c_rows_per_block] = {0.0f};
+ 
++    if constexpr (type == GGML_TYPE_Q8_0) {
++        if (blocks_per_row_x % blocks_per_iter == 0) {
++            if (!invalid_id) {
++                const int lane_kbx = threadIdx.x / (qi/vdr);
++                const int kqs = vdr * (threadIdx.x % (qi/vdr));
++                for (int tile = 0; tile < blocks_per_row_x / blocks_per_iter; ++tile) {
++                    const int kbx = lane_kbx + tile * blocks_per_iter;
++                    const int kby = kbx * (qk/QK8_1);
++#pragma unroll
++                    for (int i = 0; i < c_rows_per_block; ++i) {
++                        tmp[i] += vec_dot_q_hip(vx, &y[kby], row_offsets[i] + kbx, kqs);
++                    }
++                }
++            }
++        } else {
+     for (int kbx = threadIdx.x / (qi/vdr); !invalid_id && kbx < blocks_per_row_x; kbx += blocks_per_iter) {
+         const int kby = kbx * (qk/QK8_1);
+         const int kqs = vdr * (threadIdx.x % (qi/vdr));
+@@ -86,6 +101,18 @@
+         for (int i = 0; i < c_rows_per_block; ++i) {
+             tmp[i] += vec_dot_q_hip(vx, &y[kby], row_offsets[i] + kbx, kqs);
+         }
++    }
++        }
++    } else {
++    for (int kbx = threadIdx.x / (qi/vdr); !invalid_id && kbx < blocks_per_row_x; kbx += blocks_per_iter) {
++        const int kby = kbx * (qk/QK8_1);
++        const int kqs = vdr * (threadIdx.x % (qi/vdr));
++
++#pragma unroll
++        for (int i = 0; i < c_rows_per_block; ++i) {
++            tmp[i] += vec_dot_q_hip(vx, &y[kby], row_offsets[i] + kbx, kqs);
++        }
++    }
+     }
+ 
+     // Warp-level reduction only - no shared memory needed
