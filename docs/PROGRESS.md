@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM lossless-only canonical rate gate prepared — 2026-10-09 UTC
+
+The rejected F16 `all-imports` arm has been removed from the next `.157`
+comparison. A new frozen local plan pins the saved index control, lossless
+imports, and lossless imports plus PV head64: three same-window C1 core arms,
+the original 16K physical IDs, context32K/chunk2048/TG128, one sample per
+arm and no fallback variation. The five staged local files and all command
+arguments passed static hash/contract review. A read-only `.157` check saw
+the Q2 Core-19 r3 release as the registry tail, empty KFD, unchanged model
+stat tuple and sufficient available RAM; this does not grant admission.
+The plan has not been copied to `.157`, run, or assigned a lease. Fresh exact
+shared-host peer declarations and the current-boot five-lease admission are
+required before remote staging. No PP/TG gain is claimed yet.
+[Frozen plan](../config/glm53-lossless-rate-157-r1-plan.json),
+[static review](../evidence/glm53-lossless-rate-157-r1-static-review.json).
+
 ## GLM Q2/F16 source-index audit — 2026-10-09 UTC
 
 The `.155` all-imports divergence prompted an independent source-index check

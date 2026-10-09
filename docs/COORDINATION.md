@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The superseded eight-command GLM r3 import gate is not eligible for admission:
+its F16 all-imports arm diverged on original-model output. The new
+[lossless-only rate plan](../config/glm53-lossless-rate-157-r1-plan.json) is
+prepared locally with three frozen canonical 16K arms and has no `.157` stage,
+GPU job, FD, lease, waiter or reservation. The latest read-only `.157`
+registry tail is the Q2 Core-19 r3 release; its strong closure was reported by
+the owner and is not a GLM grant. Fresh declarations for this new plan are
+required from the three shared-host owners. DGX Spark is excluded from new
+`.157` requests and notifications under the user's instruction. The original
+five leases, current boot, KFD and model stat require fresh checks at actual
+admission; no earlier NON USE transfers to the new plan.
+
 Read-only `.157` checks now confirm that
 `halo-q2-corpus8k-optimized-20261009-r1` was released in the current boot
 registry and independently strongly closed. The remote strong-closure SHA256
