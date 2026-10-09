@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt KV format admission — source conversion, 2026-10-09
+
+The pinned Python cache accepts BF16, INT8 and INT4. The benchmark client now
+exposes `--kv-bits 16|8|4` and uses that value in the original context/capacity
+estimate. At the C State ABI it translates external BF16 `16` to the existing
+internal `0` sentinel, while 8 and 4 pass through. Without the translation,
+the default BF16 client would be rejected by `lie_cuda_qwen_slots_state_plan`
+before inference. The ModelOpt resource and attention binders already forward
+the internal selection to the CUDA cache implementation. This is source
+wiring, not a numerical or memory-fit qualification for any format.
+
 ## ModelOpt MXFP8 prompt dispatch closure — source conversion, 2026-10-09
 
 The complete ModelOpt text loader previously left every MXFP8 face's

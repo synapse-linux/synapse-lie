@@ -12,6 +12,8 @@ extern "C" {
 typedef struct lie_cuda_modelopt_resources lie_cuda_modelopt_resources;
 typedef struct {
     uint32_t abi_version,struct_bytes,depth,prefill_rows,capacity,kv_bits;
+    /* Internal State encoding: 0=BF16, 8=INT8, 4=INT4. External capacity
+     * planning reports BF16 as 16 bits and must translate it at this ABI. */
     uint32_t compute_major,max_ends;
     uint64_t device_budget_bytes,pinned_budget_bytes;
 } lie_cuda_modelopt_resource_options;

@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt KV format client admission — 2026-10-09
+
+The ModelOpt bench now selects BF16/INT8/INT4 cache modes through
+`--kv-bits 16|8|4`. Its capacity geometry uses the external bit count and
+its State options convert BF16 to the internal `0` sentinel. The prior
+hard-coded `16` State option would have rejected default startup. The
+existing ModelOpt attention binder forwards this mode to the shared CUDA
+cache; no CUDA build, model run or numerical comparison is claimed.
+
 ## ModelOpt MXFP8 prefill source dispatch — 2026-10-09
 
 The selected text loader had an unresolved MXFP8 `mx_prompt_fold`: the

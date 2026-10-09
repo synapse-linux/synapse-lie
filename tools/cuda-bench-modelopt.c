@@ -24,7 +24,7 @@
 #define TOKEN_FILE_LIMIT (16u*1024u*1024u)
 typedef struct {
     const char *model,*tokens,*output;
-    uint32_t context,chunk,output_tokens,depth,graphs,ignore_eos;
+    uint32_t context,chunk,output_tokens,depth,graphs,ignore_eos,kv_bits;
     uint32_t warmups,repetitions,timeout,chunk_explicit,context_explicit;
     uint64_t budget_bytes;
 } options;
@@ -41,13 +41,14 @@ static int integer(const char *s,uint64_t maximum,uint64_t *out) {
 static void usage(FILE *out) {
     fputs("Usage: synapse-lie-bench --backend modelopt --model DIR --tokens FILE "
           "[--context N] [--chunk 256..16384] [--output-tokens N] [--depth 0] "
-          "[--graphs 0|1] [--warmups N] [--repetitions N] "
+          "[--graphs 0|1] [--kv-bits 4|8|16] [--warmups N] [--repetitions N] "
           "[--memory-budget-mib N] [--timeout N] [--ignore-eos] [--output FILE]\n"
           "Physical token IDs only; ModelOpt TP1 text serial, greedy, no MTP/vision. "
           "Original-weight GPU work requires the coordinated lease.\n",out);
 }
 static int parse(int argc,char **argv,options *out) {
     options o={.output="-",.chunk=2048,.output_tokens=128,.graphs=1,
+        .kv_bits=16,
         .warmups=1,.repetitions=1,.timeout=600};
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];
@@ -67,6 +68,7 @@ static int parse(int argc,char **argv,options *out) {
         else if(!strcmp(key,"--output-tokens"))o.output_tokens=(uint32_t)n;
         else if(!strcmp(key,"--depth"))o.depth=(uint32_t)n;
         else if(!strcmp(key,"--graphs"))o.graphs=(uint32_t)n;
+        else if(!strcmp(key,"--kv-bits"))o.kv_bits=(uint32_t)n;
         else if(!strcmp(key,"--warmups"))o.warmups=(uint32_t)n;
         else if(!strcmp(key,"--repetitions"))o.repetitions=(uint32_t)n;
         else if(!strcmp(key,"--timeout"))o.timeout=(uint32_t)n;
@@ -77,7 +79,8 @@ static int parse(int argc,char **argv,options *out) {
     }
     if(!o.model || !o.tokens || !*o.model || !*o.tokens ||
        !o.output_tokens || o.output_tokens>4096 || o.depth ||
-       o.graphs>1 || o.chunk<256 || o.chunk>16384 ||
+       o.graphs>1 || (o.kv_bits!=4 && o.kv_bits!=8 && o.kv_bits!=16) ||
+       o.chunk<256 || o.chunk>16384 ||
        !o.repetitions || o.repetitions>128 || o.warmups>128 ||
        o.warmups>128-o.repetitions || !o.timeout || o.timeout>86400 ||
        (o.context_explicit && !o.context))return 0;
@@ -209,7 +212,8 @@ static lie_status runtime_options(const lie_qwen_modelopt_text_weights *host,
         .tables={rows,8,8,host_budget},
         .resources={LIE_CUDA_MODELOPT_RESOURCES_ABI,
             sizeof(o.model.resources),cli->depth,cli->chunk,
-            receipt->cache_slots,16,compute_major,16,budget,host_budget},
+            receipt->cache_slots,cli->kv_bits==16?0:cli->kv_bits,
+            compute_major,16,budget,host_budget},
         .decode={.abi_version=LIE_CUDA_MODELOPT_DECODE_ABI,
             .struct_bytes=sizeof(o.model.decode),.device_budget_bytes=budget,
             .pinned_budget_bytes=host_budget,.metadata_budget_bytes=host_budget,
@@ -312,7 +316,7 @@ static int execute(const options *cli,const lie_qwen_modelopt_text_weights *host
         fprintf(stderr,"ModelOpt bench CUDA capability failed: %s\n",cudaGetErrorString(ce));
         return 2;
     }
-    lie_qwen_capacity_options geometry_options={1,cli->depth,cli->chunk,16};
+    lie_qwen_capacity_options geometry_options={1,cli->depth,cli->chunk,cli->kv_bits};
     lie_qwen_capacity_geometry geometry;
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(host);
     s=lie_qwen_capacity_geometry_plan(cfg,&geometry_options,&geometry,&error);
@@ -357,12 +361,12 @@ static int execute(const options *cli,const lie_qwen_modelopt_text_weights *host
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.modelopt-bench.v1\","
         "\"engine\":\"modelopt-c17\","
         "\"context_window\":%u,\"cache_slots\":%u,\"prompt_tokens\":%u,"
-        "\"output_limit\":%u,\"chunk\":%u,\"depth\":%u,"
+        "\"output_limit\":%u,\"chunk\":%u,\"depth\":%u,\"kv_bits\":%u,"
         "\"weight_bytes_estimate\":%"PRIu64",\"loading_bytes_estimate\":%"PRIu64","
         "\"cache_workspace_bytes_estimate\":%"PRIu64","
         "\"total_bytes_estimate\":%"PRIu64",\"budget_bytes\":%"PRIu64"}\n",
         receipt.context_window,receipt.cache_slots,count,cli->output_tokens,
-        cli->chunk,cli->depth,receipt.weight_bytes_estimate,
+        cli->chunk,cli->depth,cli->kv_bits,receipt.weight_bytes_estimate,
         receipt.loading_bytes_estimate,receipt.cache_workspace_bytes_estimate,
         receipt.total_bytes_estimate,budget);
     if(fflush(out)) {free(prompt);return 3;}

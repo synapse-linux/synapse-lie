@@ -7,6 +7,8 @@ shared C17 ModelOpt runtime. It reports planned context/memory and each
 trial's prefill, decode and generated tokens as JSONL. `--context` admits a
 requested window up to the checkpoint's native limit when memory fits;
 `--chunk` or `TENSORFOLD_PREFILL_ROWS` selects 256..16384 prompt rows. The
+client's `--kv-bits 16|8|4` selects BF16, INT8 or INT4 cache storage and
+feeds the same mode into context admission and the CUDA State binding. The
 client connects the header-only one-GPU weight estimate, capacity search,
 mapped tables, cold loading, reactive I/O/GPU wake and independent serial
 State. This new path has passed local C17 source syntax only; CUDA build,
