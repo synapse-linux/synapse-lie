@@ -13,10 +13,32 @@
     "qwen36": 0,
     "strix": 0
   },
+  "q2_main_current_nonuse_observed": "Root reports GLM alone may use .157 for now and Q2/root starts no .157 stage, job, FD, lease, waiter or reservation; exact new-plan SHA and full closure scope were not in that message.",
+  "q2_main_exact_scope_followup_queue_id": "01a12150-e1e6-79f3-9635-6c25b69051de",
+  "q2_main_exact_scope_followup_exit_code": 0,
   "dgx_spark_contacted": false,
-  "exact_nonuse_replies_observed": {},
+  "exact_nonuse_replies_observed": {
+    "qwen36": {
+      "thread_id": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "source": "read-only owner session log, queued reply to GLM",
+      "source_line": 136399,
+      "source_line_sha256": "1168129e3e79e159e59c2b79ebdf111f41dfaaa0a05b3873e2e080d27d621bfe",
+      "reply_queue_id": "01a12148-fdcc-7f53-89fb-938abd42e55f",
+      "reply_exit_code": 0,
+      "exact_plan_sha256": true,
+      "full_scope_through_three_final_notices": true
+    },
+    "strix": {
+      "thread_id": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "source": "read-only owner session log, assistant declaration",
+      "source_line": 37889,
+      "source_line_sha256": "654c7a60a7dc358bc367a24dddca8e12e920f0832dbe2002c42085b48798fd26",
+      "exact_plan_sha256": true,
+      "full_scope_through_three_final_notices": true
+    }
+  },
   "gpu_admitted": false,
   "remote_stage_started": false,
   "future_grant": false,
-  "note": "Queue acceptance is delivery to a thread, not owner ACK. Fresh exact declarations and current five-lease admission remain required."
+  "note": "Qwen3.6 and Strix owner declarations observed in their session logs. Q2/main broad current non-use was received, but exact new-plan scope remains pending. Peer messages are not GPU admission. Current five-lease admission remains required."
 }

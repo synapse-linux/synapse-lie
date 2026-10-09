@@ -18,6 +18,10 @@ required before remote staging. No PP/TG gain is claimed yet.
 Requests with the new plan SHA were accepted by `codex queue` for Q2/main,
 Qwen3.6 and Strix Point (three exit 0); queue acceptance is not an owner
 declaration or GPU grant. DGX Spark was not contacted.
+Read-only owner session logs now show exact new-plan NON USE from Qwen3.6 and
+Strix Point through three final notices. Qwen3.6 also queued its reply to
+this GLM thread (exit 0). Q2/main has not made an observed new-plan
+declaration; the gate remains unadmitted and unstaged.
 [Frozen plan](../config/glm53-lossless-rate-157-r1-plan.json),
 [static review](../evidence/glm53-lossless-rate-157-r1-static-review.json),
 [read-only host receipt](../evidence/glm53-lossless-rate-157-r1-remote-prep.json),
