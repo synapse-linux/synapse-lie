@@ -200,6 +200,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   and MTP paths retain their original guards. The TensorFold numerical body is
   unchanged; current CUDA compilation, injected-fault equivalence and a
   measured decode effect remain open.
+- [x] The selected attention gate's four-BF16 local sum now starts with its
+  first rounded value, then adds the other three, matching the retained
+  original PTX. Previously native source added all four to an initial `+0`,
+  which could change signed-zero behavior. The historical generated gate's
+  Python function AST equals the current pinned function AST. This is a source
+  correction; current native code generation, values and timing remain open.
+  [Source receipt](benchmarks/2026-10-09/attn-gate-first-lane-source-r1.json).
 - [x] Selected `draft=False`/`--mode ar` graph dispatch corresponds at source:
   both original and LIE create a lazy State-only twin without a graph cache;
   its prefill and decode are eager even if primary startup graphs are enabled.

@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected attention gate local reduction — 2026-10-09
+
+The selected gate now initializes each four-value FP32 local sum from the
+first rounded BF16 output before adding the other three. The retained original
+PTX has that sequence; the historical and current pinned `_attn_gate` Python
+function ASTs are identical. This removes a native source-level `+0` before
+the first value, with a possible signed-zero effect. The CUDA edit has only a
+local source/diff check; generated native instructions, model values, faults
+and performance are deferred.
+[Source receipt](benchmarks/2026-10-09/attn-gate-first-lane-source-r1.json).
+
 ## Selected MLX router MMA coordinates — 2026-10-09
 
 A hash-pinned source/ISA verifier checks all four selected router shapes

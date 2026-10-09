@@ -968,7 +968,10 @@ template<bool SERIAL_ATTENTION> __global__ void gate(lie_cuda_attn_gate_args a,c
     for (unsigned i=0;i<4;++i) {
         float x=__bfloat162float(((const bf16*)a.input.data)[((size_t)r*24+h)*256+t*4+i]);
         float g=__bfloat162float(((const bf16*)a.projected.data)[(size_t)r*13952+h*512+256+t*4+i]);bad|=!isfinite(x) || !isfinite(g);
-        out[i]=__float2bfloat16_rn(divide(x,__fadd_rn(1.0f,exponential(-g))));float f=__bfloat162float(out[i]);bad|=!isfinite(f);sum=__fadd_rn(sum,f);
+        out[i]=__float2bfloat16_rn(divide(x,__fadd_rn(1.0f,exponential(-g))));float f=__bfloat162float(out[i]);bad|=!isfinite(f);
+        // Original _attn_gate starts the four-value reduction at out[0],
+        // then adds out[1..3]; an initial +0 changes signed-zero results.
+        if(i==0)sum=f;else sum=__fadd_rn(sum,f);
     }
     for (unsigned bit=4;bit;bit/=2) sum=__fadd_rn(sum,__shfl_xor_sync(0xffffffffu,sum,bit,8));
     bad|=!isfinite(sum);
