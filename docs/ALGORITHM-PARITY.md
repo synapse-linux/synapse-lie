@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt ordinary branch weight source — 2026-10-09
+
+The existing `weights.py::face` GPU preparation is now exposed for every
+ordinary ModelOpt projection, rather than only MoE shared experts. A C17
+branch preparation follows the pinned single-rank loading order: GDN input
+face, convolution BF16, A_log F32, dt_bias F32, norm BF16, output face;
+attention input face, output face, then q/k/index-q/index-k F32 `cscale`.
+BF16/F16/F32 checkpoint parameters convert on the GPU. The prepared face
+runs retain MXFP8, block-FP8 and BF16 storage instead of dequantizing all
+linears to a common format.
+
+The original GDN `conv.index_select` and its GPU channel construction are
+not yet invoked by this ModelOpt branch preparation. For the currently
+supported one-rank model, those indices are the identity, so the resident
+values are the same, but the cold-load operation graph is not fully 1:1.
+The outer ModelOpt model loader/forward still does not call this path. Local
+strict C17 syntax passed with a declaration-only CUDA runtime stub; CUDA
+compilation and model numerical/performance comparison remain unverified.
+
+The decoder preparation now composes the same resident paths in
+`weights.py::layer` order: attention HC, MLP HC, configured GDN/attention
+branch, then plain or mixed-face MoE according to the bound shared weights.
+Attached PLE loading remains the outer model owner's separate post-layer
+phase. This composition does not yet admit a complete ModelOpt checkpoint.
+
 ## ModelOpt BF16 HC resident weight source — 2026-10-09
 
 The C17 `lie_cuda_qwen_modelopt_hc_prepare` now follows

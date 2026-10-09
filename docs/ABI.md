@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_qwen_modelopt_dense_face_prepare` now accepts any bound ModelOpt
+face, and `lie_cuda_qwen_modelopt_branch_prepare` groups GDN or attention
+faces with their typed resident parameter arrays. Both borrow the existing
+creator-owned preparation scope and persistent allocation callbacks. The
+branch ABI carries element counts and kind, without HTTP or benchmark state.
+Its GDN one-rank identity channel copy is still distinct from TensorFold's
+explicit GPU `index_select` cold-load operation.
+`lie_cuda_qwen_modelopt_layer_prepare` composes the two HC preparations,
+selected branch and MoE within the same pinned scope, and reports which
+plain or shared-face resident union member is live. Attached PLE and the
+model-wide embedding/mixer/head/RoPE phases remain with the future outer
+owner.
+[Scope](ALGORITHM-PARITY.md#modelopt-ordinary-branch-weight-source--2026-10-09).
+
 The additive `lie_cuda_qwen_modelopt_hc_prepare` ABI consumes the borrowed
 ModelOpt HC catalogue view and a checked norm mode, then publishes resident
 BF16 down/up matrices and an F32 scale array. The down projection includes

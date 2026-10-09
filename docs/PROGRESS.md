@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt GDN/attention resident source — 2026-10-09
+
+The prepared ModelOpt dense face route now serves ordinary GDN and attention
+projections as well as shared experts. C17 branch preparation retains their
+original single-rank read order and GPU storage kinds. Parameter conversions
+cover BF16/F16/F32 checkpoint sources. The GDN identity channel selection is
+still a cold-load operation-order gap, and the outer ModelOpt model owner and
+branch forward remain open. One decoder layer now composes both HCs, its
+branch and selected MoE resident route in source order; PLE follows later.
+Local C17 syntax passed with a declaration-only
+CUDA runtime stub; no CUDA compiler or GPU model run qualified this source.
+
 ## ModelOpt BF16 HC resident source — 2026-10-09
 
 The preparation owner now loads and converts ModelOpt HC down, optional

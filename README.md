@@ -5,6 +5,9 @@ The ModelOpt source conversion now also composes the BF16 hyper-connection
 read-out and the mixed MXFP8/block-FP8/BF16 shared-expert MoE path on CUDA.
 The BF16 HC resident weight path now converts its down/up matrices and F32
 norm in the pinned loading order, including F16/F32 source norms.
+The same face loader now prepares ordinary GDN and attention projections
+in their original storage formats and read order. The outer ModelOpt model
+owner and numerical branch forward remain to be connected.
 The MXFP8 prefill face selects the original tile-4 prompt kernel only after
 its one-time exponent check; decode keeps the lane kernel. These paths are
 source-level blocks, not a working ModelOpt model: the outer loader and

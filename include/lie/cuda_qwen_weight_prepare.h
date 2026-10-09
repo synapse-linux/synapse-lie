@@ -179,6 +179,22 @@ typedef struct {
     uint32_t count,rows,columns;
     lie_cuda_qwen_modelopt_face_run run[LIE_QWEN_DENSE_FACE_PART_LIMIT];
 } lie_cuda_qwen_modelopt_face_weights;
+/* The same pinned dense/face loader serves ordinary GDN, attention and head
+ * projections as well as shared experts. Each ordered run owns resident GPU
+ * arrays, and the first MXFP8 prompt predicate stays unresolved until use. */
+lie_status lie_cuda_qwen_modelopt_dense_face_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_dense_face *,lie_cuda_qwen_modelopt_face_weights *,lie_error *);
+/* weights.py::gdn_nvfp4 and attention_nvfp4 load order, single rank.
+ * GDN parameters: conv BF16, A_log F32, dt_bias F32, norm BF16.
+ * Attention parameters: q/k/index-q/index-k F32 cscale. */
+typedef struct {
+    lie_cuda_qwen_modelopt_face_weights input,output;
+    lie_cuda_span parameter[4];
+    uint32_t parameter_count[4],kind;
+} lie_cuda_qwen_modelopt_branch_weights;
+lie_status lie_cuda_qwen_modelopt_branch_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_branch_view *,uint32_t kind,lie_qwen_norm_mode,
+    lie_cuda_qwen_modelopt_branch_weights *,lie_error *);
 typedef struct {
     lie_cuda_span router;
     lie_cuda_qwen_modelopt_face_weights gate_up,down;
@@ -191,6 +207,21 @@ typedef struct {
 } lie_cuda_qwen_modelopt_face_moe_weights;
 lie_status lie_cuda_qwen_modelopt_face_moe_prepare(lie_cuda_qwen_weight_prepare *,
     const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_face_moe_weights *,lie_error *);
+/* Complete one-rank decoder layer weight order from weights.py::layer:
+ * attention HC, MLP HC, GDN/attention branch, then MoE. An attached PLE is
+ * loaded at the separate original post-layer phase by the outer owner. */
+typedef struct {
+    lie_cuda_qwen_modelopt_hc_weights hc[2];
+    lie_cuda_qwen_modelopt_branch_weights branch;
+    uint32_t kind,shared_face;
+    union {
+        lie_cuda_qwen_modelopt_plain_moe_weights plain;
+        lie_cuda_qwen_modelopt_face_moe_weights face;
+    } moe;
+} lie_cuda_qwen_modelopt_layer_weights;
+lie_status lie_cuda_qwen_modelopt_layer_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_layer_view *,lie_qwen_norm_mode,
+    lie_cuda_qwen_modelopt_layer_weights *,lie_error *);
 /* Original three GPU -> CPU I64 checks; each concrete copy retires before the
  * existing C17 token/hash metadata check. This HOST synchronization belongs
  * specifically to original cold validation, never serving/inference. */

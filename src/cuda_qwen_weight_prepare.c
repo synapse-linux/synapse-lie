@@ -566,7 +566,7 @@ static lie_status modelopt_face(lie_cuda_qwen_weight_prepare *p,const lie_qwen_d
         if(mixed && slice.rows!=host->run[i].rows)
             return fail(e,LIE_INVALID,"ModelOpt shared face run row count differs from binding");
         lie_cuda_qwen_modelopt_face_run *run=&out->run[i];
-        run->kind=kind;run->row_offset=row;
+        run->kind=kind;run->row_offset=row;run->mx_prompt_fold=0;
         if(kind==LIE_QWEN_DENSE_PLAIN) {
             s=modelopt_plain_face(p,&slice,run,e);if(s!=LIE_OK)return s;
         } else if(kind==LIE_QWEN_DENSE_MXFP8) {
@@ -585,6 +585,68 @@ static lie_status modelopt_face(lie_cuda_qwen_weight_prepare *p,const lie_qwen_d
         row+=run->rows;
     }
     return row==host->rows?LIE_OK:fail(e,LIE_INVALID,"ModelOpt shared face runs omit rows");
+}
+lie_status lie_cuda_qwen_modelopt_dense_face_prepare(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_dense_face *host,lie_cuda_qwen_modelopt_face_weights *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !out)return fail(e,LIE_INVALID,"Invalid ModelOpt dense face preparation request");
+    s=modelopt_face(p,host,out,e);if(s!=LIE_OK)goto failed;
+    s=retire_all(p,e);if(s==LIE_OK)return s;
+failed:p->failed=1;return s;
+}
+static lie_status modelopt_value_count(const lie_weight_component *c,uint32_t *out,lie_error *e) {
+    if(!c || !c->info || !out ||
+       (c->info->dtype!=LIE_WEIGHT_BF16 && c->info->dtype!=LIE_WEIGHT_F16 &&
+        c->info->dtype!=LIE_WEIGHT_F32))
+        return fail(e,LIE_UNSUPPORTED,"Unsupported ModelOpt plain parameter source");
+    uint32_t scalar=c->info->dtype==LIE_WEIGHT_F32?4:2;
+    if(!c->info->bytes || c->info->bytes%scalar || c->info->bytes/scalar>1048576)
+        return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt plain parameter exceeds GPU cast domain");
+    *out=(uint32_t)(c->info->bytes/scalar);return LIE_OK;
+}
+static lie_status modelopt_resident_bf16(lie_cuda_qwen_weight_prepare *p,
+    const lie_weight_component *c,uint32_t count,lie_cuda_span *out,lie_error *e) {
+    lie_cuda_span converted={0};
+    lie_status s=modelopt_bf16(p,c,count,&converted,e);if(s!=LIE_OK)return s;
+    s=resident(p,(uint64_t)count*2,out,e);if(s!=LIE_OK)return s;
+    if(span_overlap(*out,(uint64_t)count*2,converted,(uint64_t)count*2))
+        return fail(e,LIE_INVALID,"ModelOpt resident BF16 destination overlaps conversion temporary");
+    cudaError_t code=cudaMemcpyAsync(out->data,converted.data,(size_t)count*2,
+        cudaMemcpyDeviceToDevice,(cudaStream_t)p->stream);
+    if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    return release_temporary(p,converted,e);
+}
+lie_status lie_cuda_qwen_modelopt_branch_prepare(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_branch_view *host,uint32_t kind,lie_qwen_norm_mode mode,
+    lie_cuda_qwen_modelopt_branch_weights *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !out || (kind!=LIE_QWEN_LINEAR && kind!=LIE_QWEN_ATTENTION) ||
+       (mode!=LIE_QWEN_NORM_SCALE && mode!=LIE_QWEN_NORM_DELTA))
+        return fail(e,LIE_INVALID,"Invalid ModelOpt branch preparation request");
+    s=modelopt_face(p,&host->input,&out->input,e);if(s!=LIE_OK)goto failed;
+    if(kind==LIE_QWEN_ATTENTION) {
+        /* attention_nvfp4 constructs both faces before its cscale calls. */
+        s=modelopt_face(p,&host->output,&out->output,e);if(s!=LIE_OK)goto failed;
+        for(uint32_t i=0;i<4;++i) {
+            s=modelopt_value_count(&host->parameter[i],&out->parameter_count[i],e);if(s!=LIE_OK)goto failed;
+            s=modelopt_plain_norm(p,&host->parameter[i],out->parameter_count[i],mode,
+                &out->parameter[i],e);if(s!=LIE_OK)goto failed;
+        }
+    } else {
+        /* gdn_nvfp4 reads conv, A_log, dt_bias and norm before its output face. */
+        for(uint32_t i=0;i<4;++i) {
+            s=modelopt_value_count(&host->parameter[i],&out->parameter_count[i],e);if(s!=LIE_OK)goto failed;
+            s=(i==0 || i==3)?modelopt_resident_bf16(p,&host->parameter[i],
+                out->parameter_count[i],&out->parameter[i],e):
+                modelopt_plain_norm(p,&host->parameter[i],out->parameter_count[i],
+                LIE_QWEN_NORM_SCALE,&out->parameter[i],e);
+            if(s!=LIE_OK)goto failed;
+        }
+        s=modelopt_face(p,&host->output,&out->output,e);if(s!=LIE_OK)goto failed;
+    }
+    out->kind=kind;
+    s=retire_all(p,e);if(s==LIE_OK)return s;
+failed:p->failed=1;return s;
 }
 lie_status lie_cuda_qwen_modelopt_face_shared_prepare(lie_cuda_qwen_weight_prepare *p,
     const lie_qwen_modelopt_moe_weights *host,lie_cuda_qwen_modelopt_face_shared_weights *out,lie_error *e) {
@@ -743,6 +805,29 @@ lie_status lie_cuda_qwen_modelopt_face_moe_prepare(lie_cuda_qwen_weight_prepare 
     lie_status s=lie_cuda_qwen_modelopt_face_shared_prepare(p,host,&out->shared,e);
     if(s!=LIE_OK)return s;
     return lie_cuda_qwen_modelopt_routed_prepare(p,host,&out->routed,e);
+}
+lie_status lie_cuda_qwen_modelopt_layer_prepare(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_layer_view *host,lie_qwen_norm_mode mode,
+    lie_cuda_qwen_modelopt_layer_weights *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!host || !out || !host->moe ||
+       (host->kind!=LIE_QWEN_LINEAR && host->kind!=LIE_QWEN_ATTENTION) ||
+       (mode!=LIE_QWEN_NORM_SCALE && mode!=LIE_QWEN_NORM_DELTA))
+        return fail(e,LIE_INVALID,"Invalid complete ModelOpt decoder layer request");
+    s=lie_cuda_qwen_modelopt_hc_prepare(p,&host->hc[0],mode,&out->hc[0],e);if(s!=LIE_OK)goto failed;
+    s=lie_cuda_qwen_modelopt_hc_prepare(p,&host->hc[1],mode,&out->hc[1],e);if(s!=LIE_OK)goto failed;
+    s=lie_cuda_qwen_modelopt_branch_prepare(p,&host->branch,host->kind,mode,
+        &out->branch,e);if(s!=LIE_OK)goto failed;
+    lie_qwen_modelopt_moe_view v;
+    s=lie_qwen_modelopt_moe_weights_view(host->moe,&v,e);if(s!=LIE_OK)goto failed;
+    if(v.shared_fp8_route)
+        s=lie_cuda_qwen_modelopt_face_moe_prepare(p,host->moe,&out->moe.face,e);
+    else
+        s=lie_cuda_qwen_modelopt_plain_moe_prepare(p,host->moe,&out->moe.plain,e);
+    if(s!=LIE_OK)goto failed;
+    out->kind=host->kind;out->shared_face=v.shared_fp8_route;
+    return LIE_OK;
+failed:p->failed=1;return s;
 }
 lie_status lie_cuda_qwen_hc_prepare(lie_cuda_qwen_weight_prepare *p,const lie_qwen_hc_weights *host,
     lie_qwen_norm_mode mode,lie_cuda_qwen_hc_weights *out,lie_error *e) {
