@@ -92,6 +92,12 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   MODE0 PTX has no scalar BF16 conversion. Numerical/fault behavior and speed
   remain open. [Source receipt](benchmarks/2026-10-09/attn-prep-bf16-storage-source-r1.json),
   [build/PTX receipt](benchmarks/2026-10-09/mlx-bf16-publication-build-r1.json).
+- [x] Preparation now promotes its final rounded BF16 Q/K values back to FP32
+  only for quantized Q/K consumers, matching the pinned `_prep_row` branches:
+  Q needs the value for H32, K for KV4/KV8 quantization. BF16-cache Q/K and
+  index queries publish the packed words directly. LIE's final nonfinite
+  guard reads the same BF16 exponent bits for every branch. This source edit
+  is not yet compiled or GPU-qualified.
 - [x] Selected QSA pooling now uses the inspected original SM121 cubin's
   local `FMUL` plus three dependent `FFMA` square contraction pattern and
   fused `1/128` mean plus epsilon before the RMS root. Native previously split

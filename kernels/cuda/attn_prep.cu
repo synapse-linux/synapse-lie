@@ -124,9 +124,16 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
 #pragma unroll
     for (unsigned pair=0;pair<2;++pair) {
         rounded[pair]=lie_bf16_vector::pack_pair(rotated[2*pair],rotated[2*pair+1]);
-        rotated[2*pair]=__bfloat162float(lie_bf16_vector::element(rounded[pair],0));
-        rotated[2*pair+1]=__bfloat162float(lie_bf16_vector::element(rounded[pair],1));
-        bad|=!isfinite(rotated[2*pair]) || !isfinite(rotated[2*pair+1]);
+    }
+    // Only quantized Q/K consumers call out.to(float32) in the original.
+    // BF16 Q/K and index-query publication keep the rounded words unchanged.
+    bad|=nonfinite4(make_uint2(rounded[0],rounded[1]));
+    if constexpr(BITS) if(h<26) {
+#pragma unroll
+        for(unsigned pair=0;pair<2;++pair) {
+            rotated[2*pair]=__bfloat162float(lie_bf16_vector::element(rounded[pair],0));
+            rotated[2*pair+1]=__bfloat162float(lie_bf16_vector::element(rounded[pair],1));
+        }
     }
     float values[4]={};signed char kc[4],vc[4];unsigned char k4[2],v4[2];uint2 raw_v=make_uint2(0,0);
     __half ks=__float2half_rn(0),vs=ks;bool scale_bad=false;

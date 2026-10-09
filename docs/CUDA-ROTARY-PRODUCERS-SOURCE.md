@@ -70,6 +70,16 @@ boundary. SM100+ uses packed FP32x2 instructions; earlier targets keep ordered
 scalar FP32 operations. Correspondence with the original generated normalization
 instructions, CUDA compilation, values and speed remain open.
 
+The subsequent final-publication source follows `_prep_row`'s actual
+`out.to(float32)` uses. Quantized Q promotes rounded BF16 output for H32 and
+quantized K promotes it for KV4/KV8 coding; BF16-cache Q/K and index queries
+store the already rounded words without a promotion. LIE checks each final
+BF16 exponent directly before publication, equivalent to the previous
+promotion plus `isfinite` for every BF16 encoding. The quantized branch keeps
+its required BF16-to-FP32 boundary and numerical operations. This edit has
+not been compiled or run; generated instruction and fault correspondence
+remain open.
+
 ## Actual callers and remaining gates
 
 The shared private preparation body serves serial, storage and multi callers;

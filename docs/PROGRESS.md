@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Preparation final BF16 promotion follows original consumers — 2026-10-09
+
+The selected attention preparation source now promotes rounded Q/K BF16 to
+FP32 only where the pinned `_prep_row` does: quantized Q before H32 and
+quantized K before KV4/KV8 coding. BF16-cache Q/K and index queries retain
+the packed words through their stores. LIE's final nonfinite guard reads the
+same BF16 exponent bits for all branches. This is an uncompiled source edit;
+the grouped CUDA build, fault checks, model values and timing remain deferred.
+[Source mapping](CUDA-ROTARY-PRODUCERS-SOURCE.md).
+
 ## Selected QSA final guard reads published BF16 bits — 2026-10-09
 
 The QSA pool now tests the two final packed BF16 words for a nonfinite exponent
