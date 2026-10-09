@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # ModelOpt TP1 text source correspondence
 
+## Checklist for the patched ModelOpt text path
+
+This checklist concerns the ModelOpt/NVFP4 TP1 path under conversion, not the
+versioned recipe's default Vontra MLX checkpoint. The exact patched checkpoint
+identity and its tensor-header inventory have not yet been bound to this ledger;
+until then, a conditional format branch cannot be called selected for that
+checkpoint. "Source wired" means that the C17/CUDA caller exists, not that its
+algorithm has passed the complete 1:1 gate.
+
+| Part | Current source status | Remaining 1:1 gate |
+| --- | --- | --- |
+| NVFP4 QMM/reduction, W8 prompt kernel, routed expert kernel | Their pinned CUDA device bodies are byte-identical in LIE; C17 owns shape and launch dispatch. | Bind the patched checkpoint's selected shapes, layouts, arguments and every call site; compare generated/numerical behavior. |
+| Shared FP4 split policy/reduction | The 1,060-case shape differential has zero mismatches after the split override correction; the split-reduction tile/warp geometry now matches the pinned launch. | Confirm the selected shared weight representation, kernel arithmetic and complete face dispatch. |
+| BF16 GEMM and shared FP4 GEMM | C17/CUDA translations exist with the original source-level shape and K-slice policies. | Finish operation/precision/staging correspondence for the actually selected shapes; these translated bodies are not byte-identical to Triton. |
+| Weight load and resident preparation | Ordered embedding, layers, mixer/head, PLE, HC, branches and MoE have C17 owners and CUDA preparation calls. | Inventory the patched checkpoint's names/dtypes/shapes, then match every selected cast, pack, scale, padding, norm convention and face branch to `weights.py`. |
+| Forward, State and sampling | Serial text stage, PLE, HC, GDN/attention, MoE, finish, commit, prefill/decode and sampling are connected to the shared C17 runtime/benchmark. | Complete the source-by-source map of selected numerical operations, state transitions, dispatch and callback/graph decisions; correct concrete differences it finds. |
+| Source-matched PLE storage | ModelOpt's pinned `ple_nvfp4` selects mapped tables and refuses SSD. | Keep mapped mode for a 1:1 comparison. LIE's optional SSD route needs separate qualification as an extension. |
+| Latest integrated executable | A prior ModelOpt text target linked on the dedicated Spark. | Build the latest source, including the later FP4 corrections, after functional source closure; that earlier link is not evidence for the current tree. |
+| Original-weight acceptance and performance | No matched ModelOpt original/native State/logit or PP/TG result is recorded. | After source closure, run one grouped equal-input comparison, then matched long-context and concurrency performance on the same checkpoint/configuration. |
+
+MTP and vision are owned by other forks. The source conversion gate is the
+complete selected operation/dispatch correspondence and correction of any
+differences, before the postponed grouped GPU comparison.
+
 Scope: TensorFold `17c73e189f5e6a5304cda7ea37f086f9c49b4788`, its
 ModelOpt checkpoint, one GPU, prepared physical token IDs, serial text AR.
 This ledger records inspected source decisions. It is not a claim of GPU
