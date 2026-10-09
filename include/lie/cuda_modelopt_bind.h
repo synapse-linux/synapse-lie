@@ -127,7 +127,10 @@ lie_status lie_cuda_modelopt_bind_compute(const lie_qwen_modelopt_text_weights *
 /* Assemble every text decoder layer in catalogue order for one TP1 serial
  * segment. `attention` is indexed by attention ordinal; `ple_status` holds
  * four device U32 words per PLE ordinal. Their capacities are checked before
- * indexing. The resident model supplies the one shared RoPE array. GDN
+ * indexing. `position` is the State's HOST position at segment start. Prompt
+ * attention uses position+rows for exact tile ends; decode uses `context` as
+ * an optional graph bucket (zero means position+rows). The resident model
+ * supplies the one shared RoPE array. GDN
  * prompt work may be reused by sequential layers on the same queue. Caller
  * owns all State/cache/fault loans and the output layer array through
  * completion. A failed bind leaves the output layer array undefined; no
@@ -144,7 +147,7 @@ typedef struct {
     const lie_cuda_modelopt_moe_launches *moe_launches;
     const lie_cuda_span *ple_status;
     uint32_t attention_capacity,ple_status_capacity;
-    uint32_t rows,context,kv_bits,end_count,last,logits;
+    uint32_t rows,position,context,kv_bits,end_count,last,logits;
 } lie_cuda_modelopt_serial_bind;
 lie_status lie_cuda_modelopt_bind_serial_compute(
     const lie_qwen_modelopt_text_weights *,const lie_cuda_modelopt_text_weights *,

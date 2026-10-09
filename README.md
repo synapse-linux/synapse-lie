@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt prompt attention binder now uses the State's actual HOST
+position when setting each CUDA tile's cache end, matching the pinned Python
+forward. Decode retains an optional context bucket. This is a source parity
+correction, not a measured numerical result.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-prompt-attention-tile-context--2026-10-09).
+
 The ModelOpt serial text source now has one C17 submission entry joining
 ordered bind, nonblocking token/PLE staging, GPU compute and the accepted
 State commit on the same queue. C17 helpers also derive the original n-gram

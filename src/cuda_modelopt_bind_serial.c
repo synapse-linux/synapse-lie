@@ -23,6 +23,10 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
        !cfg->layers || cfg->layers>LIE_QWEN_MLX_LAYERS ||
        layer_capacity<cfg->layers || !resources->rows ||
        resources->rows>resources->buffers->layout->options.rows ||
+       resources->position>resources->buffers->layout->options.capacity ||
+       resources->rows>resources->buffers->layout->options.capacity-resources->position ||
+       (!resources->buffers->layout->options.prefill && resources->context &&
+           resources->context<resources->position+resources->rows) ||
        (cfg->ple_count && !resources->ple_status) ||
        (uint64_t)resources->ple_status_capacity<4ull*cfg->ple_count ||
        (resources->state_layout->linear_layers &&
@@ -33,6 +37,9 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
         return bad(e,"Incomplete ModelOpt serial compute resources");
     const lie_cuda_qwen_buffers_view *b=resources->buffers;
     const lie_cuda_modelopt_scratch_view *scratch=resources->scratch;
+    uint32_t actual_end=resources->position+resources->rows;
+    uint32_t attention_context=b->layout->options.prefill?actual_end:
+        resources->context?resources->context:actual_end;
     if(!b->stream || !scratch->layout || b->stream!=scratch->stream ||
        b->layout->options.world!=1 || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT ||
        !weights->inv_freq.data)
@@ -78,7 +85,7 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
         } else if(host->kind==LIE_QWEN_ATTENTION) {
             s=lie_cuda_modelopt_bind_serial_text_attention(b,scratch,cfg,
                 resources->state_layout,resources->state,&a.weights->branch,
-                weights->inv_freq,i,resources->rows,resources->context,
+                weights->inv_freq,i,resources->rows,attention_context,
                 resources->kv_bits,resources->attention+attn,&a.attn,e);
             ++attn;
         } else return bad(e,"ModelOpt serial decoder has an unsupported branch");

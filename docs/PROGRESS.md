@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt prompt attention tile context — 2026-10-09
+
+Corrected a source parity issue in prompt attention: the C17 serial binder
+now derives the context from the State's actual HOST position and the prompt
+rows, as Python does per tile. Decode keeps its optional graph-bucket bound.
+The submission entry checks that binding and commit use one State position.
+Strict C17 syntax passes; no CUDA/model run or benchmark was performed.
+
 ## ModelOpt single-window source submission — 2026-10-09
 
 A new C17 entry now connects ModelOpt ordered binding, nonblocking token and

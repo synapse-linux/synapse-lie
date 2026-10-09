@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt prompt attention tile context — 2026-10-09
+
+Pinned `forward.py::attn_block` ignores the optional decode graph context for
+a prompt. Its tile `r0` reads through `host_pos + r0 + n`. The serial C17
+binder now takes the State's HOST start position and binds prompt attention
+to `position + rows`, so each CUDA tile derives that exact end. Decode still
+accepts an explicit context bucket; zero selects the actual window end.
+The single-window submission checks that its commit State position is the
+same position used to bind attention. This corrects source algorithm order;
+numerical behavior has not yet been qualified on CUDA.
+
 ## ModelOpt single-window source submission — 2026-10-09
 
 `lie_cuda_modelopt_step_submit` now joins the existing ModelOpt TP1 source

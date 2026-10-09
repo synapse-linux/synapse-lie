@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_serial_bind.position` is the State's HOST position at the
+start of the text segment. The binder uses `position+rows` for prompt
+attention, matching each tile's actual key end in TensorFold. Decode may use
+an explicit larger context bucket; zero means the actual end. The step entry
+requires this position to match the mutable commit State position.
+[Scope](ALGORITHM-PARITY.md#modelopt-prompt-attention-tile-context--2026-10-09).
+
 `lie_cuda_modelopt_step_submit` borrows a cold-bound single-PLE pipeline,
 ready row result, accepted token window, complete serial binding resources,
 caller-owned layer array and commit State. It checks staging readiness without

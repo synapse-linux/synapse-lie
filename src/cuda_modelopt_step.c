@@ -67,6 +67,8 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
        a->commit.buffers!=a->resources->buffers ||
        a->commit.layout!=a->resources->state_layout ||
        a->commit.state!=a->resources->state ||
+       !a->commit.position ||
+       a->resources->position!=*a->commit.position ||
        a->commit.keep>a->resources->rows)
         return bad(e,"Invalid ModelOpt serial stage/compute/commit window");
     *ready=0;
