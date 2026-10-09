@@ -22,6 +22,9 @@ struct lie_cuda_modelopt_resources {
     lie_cuda_modelopt_scratch_view scratch_view[2];
     lie_cuda_status_collector *collector;
     lie_cuda_status_collect_args faults;
+    lie_cuda_gdn_launch gdn_launch;
+    lie_cuda_window_shift_launch shift_launch;
+    lie_cuda_modelopt_moe_launches moe_launches;
     void *stream;
     uint32_t position;
     uint32_t pinned,state_held,buffer_held[2],active,failed,closing;
@@ -164,6 +167,14 @@ lie_status lie_cuda_modelopt_resources_create(const lie_qwen_modelopt_text_weigh
     if(s!=LIE_OK)return s;
     if(r->faults.stream!=r->stream)
         return fail(e,LIE_INVALID,"ModelOpt fault collector queue differs from resource queue");
+    lie_kernel_setup *setup=NULL;
+    s=lie_cuda_memory_kernel_setup(memory,&setup,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_gdn_prepare(&r->gdn_launch,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_window_shift_prepare(&r->shift_launch,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_experts_prepare_shared(setup,&r->moe_launches.route,e);
+    if(s!=LIE_OK)return s;
+    s=lie_cuda_nvfp4_expert_prepare(&r->moe_launches.numerical,e);
+    if(s!=LIE_OK)return s;
     r->failed=0;return LIE_OK;
 }
 lie_status lie_cuda_modelopt_resources_borrow(lie_cuda_modelopt_resources *r,
@@ -200,7 +211,6 @@ lie_status lie_cuda_modelopt_resources_step(lie_cuda_modelopt_resources *r,
        !cfg || w->prefill>1 || !w->rows || !w->keep || w->keep>w->rows ||
        (w->prefill && w->keep!=w->rows) || !w->tokens ||
        !w->layers || w->layer_capacity<cfg->layers ||
-       !w->gdn_launch || !w->shift_launch || !w->moe_launches ||
        (cfg->ple_count && !w->tables))
         return fail(e,LIE_INVALID,"Incomplete ModelOpt resource step window");
     uint32_t mode=w->prefill;
@@ -217,8 +227,8 @@ lie_status lie_cuda_modelopt_resources_step(lie_cuda_modelopt_resources *r,
         .state_layout=&r->state_view.layout->state,
         .state=r->state_view.states,.cur=r->state_view.states->cur,
         .buffers=buffers,.scratch=scratch,
-        .gdn_launch=w->gdn_launch,.shift_launch=w->shift_launch,
-        .moe_launches=w->moe_launches,.rows=w->rows,
+        .gdn_launch=&r->gdn_launch,.shift_launch=&r->shift_launch,
+        .moe_launches=&r->moe_launches,.rows=w->rows,
         .position=r->position,.context=w->context,
         .kv_bits=r->layout.options.kv_bits,
         .end_count=w->end_count,.last=w->last,.logits=w->logits};
@@ -232,7 +242,7 @@ lie_status lie_cuda_modelopt_resources_step(lie_cuda_modelopt_resources *r,
             .struct_bytes=sizeof(lie_cuda_modelopt_commit_args),
             .layout=&r->state_view.layout->state,
             .state=r->state_view.states,.buffers=buffers,
-            .shift_launch=*w->shift_launch,.cur=r->state_view.states->cur,
+            .shift_launch=r->shift_launch,.cur=r->state_view.states->cur,
             .position=&r->position,.history=r->state_view.states->history,
             .tokens=w->tokens,.keep=w->keep}};
     return LIE_OK;

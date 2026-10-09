@@ -8,9 +8,11 @@ original independent State, decode and prompt Buffers, both ModelOpt numerical
 scratch roles, and the retained fault collector on one shared CUDA queue.
 It admits device and pinned bytes before allocation, exposes one exclusive
 window ticket, and binds that window directly to the existing serial step.
+It prepares GDN, window-shift and grouped-expert numerical launches once on
+the creator's CUDA device using the shared setup registry.
 The public State loan now exposes mutable HOST bank/history fields to the
 commit without a const cast; its binary layout is unchanged. Cold weights,
-mapped tables, prepared numerical launches, completion and client admission
+mapped tables, completion and client admission
 still belong to the outer model. Strict local C17 source syntax passes; no
 original-weight CUDA run, numerical parity or benchmark has been claimed.
 

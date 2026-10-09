@@ -10,8 +10,9 @@ mode-sized numerical scratch and one same-queue fault collector. Planning
 adds their admitted device and pinned bytes before any allocation. A checked
 exclusive ticket exposes the mutable HOST State bank/history and builds the
 exact serial bind/commit/step descriptors from the owned views. The caller
-still owns the cold weights, mapped-table pipeline, prepared CUDA numerical
-launches, completion bridge and tokens through actual retirement. No GPU
+still owns the cold weights, mapped-table pipeline, completion bridge and
+tokens through actual retirement. The owner prepares GDN, window shift and
+routed/NVFP4 expert launches once on its CUDA device. No GPU
 model run has checked numerical or performance parity yet.
 
 
@@ -57,7 +58,7 @@ The same scratch owner now budgets full-window prompt GDN Q/K/V/gate/beta/Y
 buffers once and reuses them across sequential linear layers. The serial
 binder takes those spans from scratch and borrows the mutable HOST State.cur
 for the original per-layer flip; it no longer needs a separate caller-defined
-GDN work array. The prepared shift launch remains caller-owned.
+GDN work array. The serial resource owner now prepares the shift launch.
 The model-independent C17 collector owner now provides its pinned descriptor
 and result allocation plus DEVICE counterparts through the shared memory
 queue. It is reusable by other executors; it does not itself observe

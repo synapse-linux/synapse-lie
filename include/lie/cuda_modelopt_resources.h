@@ -31,9 +31,6 @@ typedef struct {
     uint32_t prefill,rows,context,end_count,last,logits,keep;
     const int32_t *tokens;
     lie_qwen_ple_pipeline *tables;
-    const lie_cuda_gdn_launch *gdn_launch;
-    const lie_cuda_window_shift_launch *shift_launch;
-    const lie_cuda_modelopt_moe_launches *moe_launches;
     lie_cuda_modelopt_layer_args *layers;
     uint32_t layer_capacity;
 } lie_cuda_modelopt_window;
@@ -51,7 +48,8 @@ typedef struct {
  * scratch and durable GPU fault reduction. The original Engine creates its
  * decode Buffers before prompt Buffers and independent State. This owner
  * keeps that order, one allocator and one queue. The caller supplies the
- * loaded catalogue/weights and prepared numerical launches separately.
+ * loaded catalogue/weights separately. Numerical launches are prepared once
+ * by this owner on the creator's CUDA device before a window is admitted.
  * No model forward, CPU fallback or GPU verification is implied by plan. */
 lie_status lie_cuda_modelopt_resources_plan(const lie_qwen_modelopt_text_weights *,
     const lie_cuda_modelopt_text_weights *,const lie_cuda_modelopt_resource_options *,
@@ -69,7 +67,7 @@ lie_status lie_cuda_modelopt_resources_create(const lie_qwen_modelopt_text_weigh
 lie_status lie_cuda_modelopt_resources_borrow(lie_cuda_modelopt_resources *,
     lie_cuda_modelopt_resource_view *,lie_cuda_modelopt_resource_ticket *,lie_error *);
 /* Bind one complete step to this owner's real State/Buffers/scratch/faults.
- * `bind`, `step`, launches, tokens and layer descriptors remain caller-owned
+ * `bind`, `step`, tokens and layer descriptors remain caller-owned
  * through flow completion. This prepares descriptors only; it submits no GPU
  * work. The table pipeline must be the cold-bound mapped ModelOpt pipeline. */
 lie_status lie_cuda_modelopt_resources_step(lie_cuda_modelopt_resources *,

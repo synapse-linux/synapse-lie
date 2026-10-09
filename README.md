@@ -4,15 +4,15 @@
 ModelOpt serial inference now has a C17 resource owner for one original
 independent State, decode/prompt Buffers, numerical scratch and GPU fault
 collector on a shared CUDA queue. Its checked window binding feeds the
-reactive serial flow; cold-loaded weights, mapped tables, prepared numerical
-launches and client admission remain external. This is source integration,
+reactive serial flow; cold-loaded weights, mapped tables and client admission
+remain external. This is source integration,
 not an original-weight GPU or performance qualification.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-serial-resource-owner--2026-10-09).
 
 ModelOpt now has a C17 serial flow that waits reactively for n-gram table rows
 and GPU completion around the same stage/compute/commit path. It exposes an
 output only after the completed GPU diagnostic is zero. The caller still has
-to connect the cold model, mapped tables, prepared launches and clients.
+to connect the cold model, mapped tables and clients.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-reactive-serial-window-control--2026-10-09).
 
 The ModelOpt single-window path now collects all GPU status words, including

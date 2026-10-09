@@ -10,8 +10,8 @@ performance validation order. Shared C17 reactive ownership remains required.
 The ModelOpt serial resource owner now allocates independent State, both
 Buffer modes, numerical scratch and retained fault collection on the shared
 CUDA queue. Its exclusive window binder supplies the existing reactive
-single-window flow with owned descriptors. Cold model/table construction,
-prepared launch setup, client selection and multi-window policy remain the
+single-window flow with owned descriptors and prepared numerical launches.
+Cold model/table construction, client selection and multi-window policy remain the
 outer integration gate; source syntax alone does not satisfy GPU parity.
 
 The native cold-loading coordinator is now connected in source to the SDK
