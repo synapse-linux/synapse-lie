@@ -3,6 +3,11 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
+Current checklist: **15 checked, 23 open**. Two checks expose previously
+committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
+the final-row staging check below is a source review. These do not change
+whole-engine parity acceptance.
+
 This short list is the working gate for the pinned patched MLX model on one
 Spark GPU, physical text IDs, five-stream collective AR, affine4/group32,
 SSD PLE, KV8 and no drafting. The detailed historical receipts below do not
@@ -23,11 +28,11 @@ and the text frontend on their separate tracks.
   order, including resident HC parameters and startup memory peak.
 - [ ] Match C1 prompt ordering, admission, fill guard, pass length, end-row
   limit and read-ahead decisions across more than the observed request.
-  The comparison benchmark now retains one admission/`make_room` decision
-  across consecutive standalone fill passes and the first joined decode,
-  matching the patched `MultiDecoder.round` control flow. This source fix
-  still needs a current multi-request execution witness before closing the
-  item.
+- [x] Preserve one C1 admission/`make_room` decision across consecutive
+  standalone fill passes and the first joined decode in the comparison
+  benchmark, matching patched `MultiDecoder.round` (`4e886be9`). This closes
+  the source control-flow substep; a current multi-request execution witness
+  is still required for the prompt-ordering item above.
 - [x] Match the selected mixed-layer source order for two or more active
   streams. `compute_mixed` embeds decode then prompt rows, runs decode and
   prompt pre-MoE separately per layer, appends decode `mixed` after the
@@ -127,12 +132,22 @@ and the text frontend on their separate tracks.
   asynchronous ownership across mixed streams on the current GPU build.
   Source correspondence does not establish all keep/drop/resume branches,
   cancellation or buffer lifetime.
-- [ ] Match final mixer/head and greedy/stochastic sampling boundaries.
+- [x] Match selected final-row staging and mixer/head dispatch at source level.
+  Pinned `finish` copies H to STREAMS, writes the pending branch there, gathers
+  prompt end rows and their PSS values (or the last row when there is no end),
+  then runs the final mixer and projects its mixed BF16 rows through the head.
+  Native `finish_batch` performs the same copy, writeback, end-row/PSS gather,
+  mixer readout and guarded QMM projection; its `project` flag also retains
+  the original no-logits readout. This maps selected caller order and rows,
+  not every HC generated instruction or sampler outcome.
+- [ ] Match final mixer/head numerical boundaries and greedy/stochastic
+  sampling outcomes beyond the C1 numerical witnesses.
 - [ ] Match grammar masking, logprob capture and final token/logit publication
-  for the selected text request path. The simplified collective comparison
-  client now records a sampled terminal EOS before retiring its stream, as
-  patched `Stream.take` does. This client correction does not qualify grammar,
-  logprobs or the production request controller.
+  for the selected text request path.
+- [x] Retain a sampled terminal EOS in the simplified collective comparison
+  client's output before retiring its stream, as patched `Stream.take` does
+  (`f686b78e`). Grammar, logprobs and the production request controller remain
+  in the open item above.
 - [x] Match the five-stream C1 graph/eager dispatch at source level. The
   patched `MultiDecoder._slot` sets `graphs=None`; its `round` calls eager
   `compute`/`compute_mixed`. The native collective selects those forwards
