@@ -27,6 +27,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
 - [x] SSD PLE row reads, RAM/SSD forecast selection and per-segment staging
   (G1–G3) are wired in current source. The additional BF16/FP8/NVFP4/EXL3
   table and ModelOpt linear branches are outside this affine4 baseline.
+- [x] The selected one-PLE SSD next-piece handoff has a direct caller review:
+  `prefill_chunk` extends the committed n-gram history through the current
+  piece, then `forward.read_ahead` submits the following piece before `stage`;
+  native `chunk_begin`/`forecast` performs the same key/history and submission
+  order. The original SSD wrapper and native pipeline both retain depth two.
+  This is source selection, not observed I/O overlap or throughput.
+  [Caller ledger](MLX-AR-CALLER-LEDGER.md).
 - [x] Selected PLE gate/convolution normalization is mapped through both
   source/PTX and the retained original cubin: PTXAS folds mean division plus
   epsilon into `FFMA` at all four relevant sites. Native source retains its
