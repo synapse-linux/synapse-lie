@@ -40,6 +40,16 @@ candidate distribution still require an admitted GPU diagnostic. The host
 graph fixture validates the C17 read of `GB_HEADS` before the head projection,
 but its fixture counts of 512 per query are not model evidence.
 
+The existing `test_glm53_index_wmma_gpu --candidate-count-only` now has a
+separate 26-query component gate. It checks the CPU predicate against the
+device count at the 2K boundary and a 17-query 128K shape, including NaN,
+infinities, signed zero, threshold fallback and output sentinels. Both
+diagnostic-ON and default-OFF fixture binaries compile with GPU masked; the
+new mode is present only in the ON binary and remains **unrun**. An admitted
+`.155` non-performance fixture run should precede any original-model 128K
+diagnostic. The latter must use a frozen physical-ID file, then compare
+model outputs separately from a canonical uninstrumented PP/TG run.
+
 [Offline command results](../evidence/glm53-index-candidate-diag-local-r1/receipt.json),
 [source-level launch screen](../config/glm53-index-refine-grid-audit.json),
 [normal 16K bounded-index result](GLM53-INDEX-WMMA-BOUND.md).

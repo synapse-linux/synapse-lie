@@ -10,7 +10,8 @@ compile with GPU masked; four focused host tests pass, as do three ASan/UBSan
 host tests with LSAN disabled for the local ptrace failure. No GPU count,
 128K original-model rate, quality or speedup is claimed. The diagnostic
 synchronizes per DSA layer, so canonical PP/TG must use the uninstrumented
-binary. [Exact scope and gate](GLM53-INDEX-CANDIDATES.md).
+binary. A 26-query GPU count fixture now compiles for the 2K boundary and
+128K shape, but has not run. [Exact scope and gate](GLM53-INDEX-CANDIDATES.md).
 
 ## GLM index refinement grid screened offline — 2026-10-09 UTC
 

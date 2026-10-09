@@ -207,6 +207,7 @@ if(LIE_GLM53_HIP)
       "${LIE_ROOT}/tests/glm53_index_wmma_gpu.hip.cpp")
     target_compile_definitions(test_glm53_index_wmma_gpu PRIVATE
       LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
+      LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
       LIE_GLM53_INDEX_KEYMAX_PARALLEL=$<BOOL:${LIE_GLM53_INDEX_KEYMAX_PARALLEL}>)
   endif()
   if(LIE_GLM53_QWEN_MMQ)

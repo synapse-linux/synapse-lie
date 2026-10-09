@@ -8,7 +8,11 @@
     "bench_sha256": "335602a2975cfef613d57be8303d6cc7a1dd845f220b60e807384bb8b378628d",
     "build_exit_code": 0,
     "device_symbol_present": "index_count_candidates",
-    "symbol_search_exit_code": 0
+    "symbol_search_exit_code": 0,
+    "fixture_path": ".deps/glm53-index-candidate-diag-local/test_glm53_index_wmma_gpu",
+    "fixture_sha256": "dd5115193f9ac2f750ec24366cbde74a246273a7f2594101dd6651b6159be14a",
+    "fixture_build_exit_code": 0,
+    "candidate_count_mode": "COMPILED_UNRUN_GPU"
   },
   "control": {
     "cmake_option": "LIE_GLM53_INDEX_CANDIDATE_DIAG=OFF",
@@ -16,7 +20,10 @@
     "bench_sha256": "7b3b5a54998997f75fe2c3893be99572c0c09650a8d4a7f5eea7c1fa4639a21c",
     "build_exit_code": 0,
     "device_symbol_absent": "index_count_candidates",
-    "symbol_search_exit_code": 1
+    "symbol_search_exit_code": 1,
+    "fixture_path": ".deps/glm53-index-candidate-diag-off-local/test_glm53_index_wmma_gpu",
+    "fixture_sha256": "017033eac04fe7e555203233785444b38c30c3d27771f2fc8b64d0cd3ff4dd6d",
+    "fixture_build_exit_code": 0
   },
   "focused_cpu_checks": {
     "diagnostic_on_ctest_regex": "^(glm53_index_plan|glm53_batch_layout|glm53_batch_graph|glm53_quality_input_cpu)$",
@@ -43,12 +50,13 @@
     }
   ],
   "source_sha256": {
-    "cmake/glm53/CMakeLists.txt": "815cf2759e64b6300e2afdf7ba53e2905087df1d5b5cd7f830a872e068b7ceba",
+    "cmake/glm53/CMakeLists.txt": "2bc96c27224dc2cb94eaa33ad7c017405a7a7b973064b1a6e2f0cc9672966ba0",
     "src/models/glm53/index_scores_wmma.hip.inc": "18cef572bc8bafa097a9693144156e6e101b378688205d7ebd9aa32cac8ea603",
     "src/models/glm53/dsa_batch.hip.inc": "58405a7e8cee73188577af99f6d2415a1ab7b8095b6b27de3469115d1658518e",
     "src/models/glm53/prefill.inc": "a91395e6eb28502129c9ee52e5271bfca6df54482e68b64a1d357df6ad487b53",
     "src/models/glm53/session.c": "78a1b1ea863f3f223b82cc434e46fecd17627776f7c02da67b3cd5f4595d19b7",
-    "tests/glm53_batch_graph.c": "19571d3efa9d0a95b366c4bb2ad688aae6d50f3116f03627b5ab8bedf2637d96"
+    "tests/glm53_batch_graph.c": "19571d3efa9d0a95b366c4bb2ad688aae6d50f3116f03627b5ab8bedf2637d96",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "dbc1bfd485908d9121eea179903deb1a667bccb679e8fea1aa6e5733ae4fb0cb"
   },
   "remaining_gate": "Admitted GPU fixture must compare all per-query counts to a direct CPU predicate count, including finite, non-finite and tile-boundary cases; original-model 128K counts and canonical uninstrumented PP/TG remain unmeasured."
 }

@@ -11,6 +11,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <numeric>
+#include <utility>
 #include <vector>
 #include "../src/models/glm53/index_scores_prefill.hip.inc"
 #include "../src/models/glm53/index_scores_wmma.hip.inc"
@@ -24,6 +25,58 @@ template<class T> static T *device(const std::vector<T> &host) {
     check(hipMemcpy(p,host.data(),host.size()*sizeof(T),hipMemcpyHostToDevice),"upload");
     return p;
 }
+#if LIE_GLM53_INDEX_CANDIDATE_DIAG
+static void run_candidate_count_cases() {
+    unsigned checked=0;
+    for(const auto &shape: {std::pair<unsigned,unsigned>{2044,9},
+                            std::pair<unsigned,unsigned>{131055,17}}) {
+        const unsigned position=shape.first,tokens=shape.second;
+        const unsigned stride=(position+tokens)/4;
+        std::vector<float> scores((size_t)tokens*stride,0.0f),cuts(tokens);
+        for(unsigned t=0;t<tokens;++t) {
+            cuts[t]=t%4==0?-INFINITY:t%4==1?0.0f:t%4==2?INFINITY:NAN;
+            for(unsigned row=0;row<(position+t+1)/4;++row)
+                scores[(size_t)t*stride+row]=float(int((row*37+t*13)%101)-50);
+            if((position+t+1)/4>3) {
+                scores[(size_t)t*stride]=NAN;
+                scores[(size_t)t*stride+1]=INFINITY;
+                scores[(size_t)t*stride+2]=-INFINITY;
+                scores[(size_t)t*stride+3]=-0.0f;
+            }
+        }
+        constexpr unsigned sentinel=0xdeadbeefu;
+        std::vector<unsigned> output(tokens+6,sentinel);
+        float *ds=device(scores),*dt=device(cuts);
+        unsigned *dc=device(output);
+        hipLaunchKernelGGL(index_count_candidates,dim3(tokens),dim3(256),0,0,
+            dc+3,ds,dt,position,stride);
+        check(hipDeviceSynchronize(),"candidate count wait");
+        check(hipMemcpy(output.data(),dc,output.size()*sizeof(unsigned),
+            hipMemcpyDeviceToHost),"candidate count download");
+        for(unsigned i=0;i<3;++i)
+            if(output[i]!=sentinel || output[tokens+3+i]!=sentinel) {
+                std::fprintf(stderr,"Candidate count output overrun\n");std::exit(3);
+            }
+        for(unsigned t=0;t<tokens;++t) {
+            unsigned expected=0,rows=position+t+1>2048?(position+t+1)/4:0;
+            for(unsigned row=0;row<rows;++row) {
+                float score=scores[(size_t)t*stride+row];
+                expected+=!(score<cuts[t] && std::isfinite(score));
+            }
+            if(output[t+3]!=expected) {
+                std::fprintf(stderr,"Candidate count mismatch: position=%u token=%u got=%u expected=%u\n",
+                    position,t,output[t+3],expected);
+                std::exit(3);
+            }
+            ++checked;
+        }
+        check(hipFree(ds),"free candidate scores");
+        check(hipFree(dt),"free candidate thresholds");
+        check(hipFree(dc),"free candidate counts");
+    }
+    std::printf("{\"candidate_count_queries\":%u,\"original_weights\":false}\n",checked);
+}
+#endif
 #if LIE_GLM53_INDEX_KEYMAX_PARALLEL
 static void run_keymax_parity() {
     unsigned checked=0;
@@ -248,7 +301,14 @@ static void run(unsigned position,unsigned tokens) {
     check(hipFree(db),"free new");check(hipFree(packed),"free pack");
     check(hipFree(dp),"free preview");check(hipFree(dt),"free threshold");
 }
-int main() {
+int main(int argc,char **argv) {
+    (void)argv;
+#if LIE_GLM53_INDEX_CANDIDATE_DIAG
+    if(argc==2 && !std::strcmp(argv[1],"--candidate-count-only")) {
+        run_candidate_count_cases();return 0;
+    }
+#endif
+    if(argc!=1)return 2;
     run(2044,9);run(14336,2048);
 #if LIE_GLM53_INDEX_KEYMAX_PARALLEL
     run_keymax_parity();
