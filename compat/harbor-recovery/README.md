@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Optional Harbor recovery compatibility
 
+**Historical diagnostic bundle.** The owner requires the reference Core-19
+benchmark to use original Terminal Bench Mini and original Harbor, without
+this patch or a custom agent profile. The current restart excludes this bundle;
+LIE must provide compatibility on the server side. Retained patched-client
+experiments are separate evidence, not reference benchmark results.
+
 This patch targets the retained **Harbor 0.20.0 / LiteLLM 1.103.2** client.
 It is outside the LIE build/runtime: server, core and bench gain **no Python
 dependency**. No installed package, task, grader or historical score is changed.

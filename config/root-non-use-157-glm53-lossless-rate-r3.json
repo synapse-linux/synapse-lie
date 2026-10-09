@@ -1,0 +1,14 @@
+{
+  "schema": "synapse-lie.peer-non-use.v1",
+  "owner": "Qwen3.8 Q2/main root",
+  "thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "window": "glm53-lossless-rate-20261009-r3",
+  "plan_sha256": "2cde17932421fba1edba69028f242bf10ff704b6789391e3d56b8be49a44b4de",
+  "plan_path": "worktrees/glm53-flash-antirez/config/glm53-lossless-rate-157-r3-plan.json",
+  "declaration": "EXACT NON USE .157 from Q2/main root for CURRENT glm53-lossless-rate-20261009-r3 ONLY, frozen plan SHA256 2cde17932421fba1edba69028f242bf10ff704b6789391e3d56b8be49a44b4de. I verified this local plan supersedes r2 and names Q2 Core19 r4 strong403f0caf/release9aed72c1. Root has no .157 stage/job/GPU/FD/lease/waiter/reservation or conflicting active window. Root will not stage, build, run or acquire .157 resources from GLM stage and all three 16K commands through collection/hash, independent review, owned process/group/container strong closure, custody/release of all five original FDs and THREE final notices. C2 and Harbor setup work stay local without .157. This is my process NON USE only, not GLM admission or a future grant; fresh other-peer/registry/lease checks remain yours. Delayed r1/67b41893 messages are obsolete and receive no renewed grant.",
+  "root_last_window": "halo-optimized-core19-q2-full-20261009-r4",
+  "root_strong_closure_sha256": "403f0cafbb3a1ffde3065d5b4c77568001579d45a2c985225825581afe6f57ca",
+  "root_five_fd_release_sha256": "9aed72c1b12a10a97764f26358da7da356abd27ed47f9ff6f280a7737f41f8fa",
+  "admission_granted": false,
+  "future_grant": false
+}

@@ -1,6 +1,38 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core-19 restart uses the original client — October 9, 2026
+
+The owner requires unmodified Terminal Bench Mini and Harbor. The next Q2
+run uses the pinned Mini `07034484` runner directly and its default agent
+configuration. Private Harbor recovery/schema patches and launcher overrides
+are excluded. The 232 suite files and the installed upstream Harbor source
+hashes match the retained originals. Historical patched-client results remain
+separate evidence; their profile is not the reference benchmark.
+
+The r5 diagnostic reproduces the original `apt-get` timeout after 120 seconds,
+while downloading the 8.8 MB Debian package index. No model or task starts;
+collection, review, five-FD release and three final notices finish at 16:57 UTC.
+The same command previously succeeded in the passed first task and r3.
+Host HTTP/HTTPS samples are also slow at 45–62 kB/s. Pausing the peer-owned BF16
+download on `.155` raises the same ranges/endpoints to 949–1,013 kB/s. After
+that download resumes with a 1.5 MiB/s total cap, samples reach 1.61–2.33 MB/s.
+This identifies shared network contention as the setup bottleneck. In R6 the
+same setup then passes in 56.6 seconds, and the real Harbor task also completes
+installation and starts its terminal recording.
+
+No host package installation, task/grader change, client patch or benchmark
+timeout increase is introduced. R6 is admitted at 17:06:11 UTC and the original
+runner starts at 17:07:36 UTC. At the verified 17:12 UTC snapshot, the first task
+has parsed an LIE response and executed terminal commands; its next model call
+is active. Task-only counters show 4,195 decoded tokens in 151.54 executor
+seconds (27.68 token/s), excluding prefill and the startup probe, with zero
+executor failures. The [restart receipt](development/validation/original-mini-restart-2026-10-09.json)
+records the source/configuration and live-process checks. This is a successful
+restart, not a task verdict or a completed suite. The monitor remains active for
+all 19 sequential tasks, one attempt each, stopping at the first failure and
+owning collection, review and final closure.
+
 ## Optimized Q2 Core-19 r4: container setup timeout, closed — October 9, 2026
 
 The requested single-agent suite passes the corrected Harbor startup check,

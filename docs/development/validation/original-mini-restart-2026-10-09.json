@@ -1,0 +1,138 @@
+{
+  "schema": "synapse-lie.original-mini-restart.v1",
+  "status": "ORIGINAL_MINI_RESTART_VERIFIED_SUITE_RUNNING",
+  "observed_at_utc": "2026-10-09T17:12:17.978644+00:00",
+  "r5_manifest_sha256": "e65d42eb686e3bef7c05435655fe15bcd632c9427adce4b76cda17bcab7a1f37",
+  "r5_setup_exit_code": 124,
+  "r5_model_started": false,
+  "r5_task_started": false,
+  "r5_closed": {
+    "state": "COLLECTED_REVIEWED_STRONGLY_CLOSED_THREE_NOTICES_SENT",
+    "actual_exit_code": 0,
+    "at_utc": "2026-10-09T16:57:16.793111+00:00",
+    "manifest_sha256": "e65d42eb686e3bef7c05435655fe15bcd632c9427adce4b76cda17bcab7a1f37",
+    "strong_sha256": "af233628a5fb76d4d6ec1321b8ab02d56c5e1369ed285f02588cff0a24095271"
+  },
+  "network_cause": "Shared connection contention; host and original task container were slow. Peer BF16 download paused for paired sample, resumed at1536K, then actual original task setup recovered.",
+  "benchmark_and_client_changes": false,
+  "timeout_increase": false,
+  "r6_manifest_sha256": "832d3e32b2ffb85de23a75b232cf53bd6f1c29b5e7282f8a59dac7ded1695548",
+  "r6_admitted_at": "2026-10-09T17:06:11.298252+00:00",
+  "r6_setup_seconds": 56.602675,
+  "r6_task": "break-filter-js-from-html",
+  "r6_verdict": "PENDING",
+  "task_core_deltas": {
+    "prefill": {
+      "calls": 3,
+      "tokens": 2330,
+      "duration_ns": 3635091459,
+      "failed_calls": 0
+    },
+    "decode": {
+      "calls": 4196,
+      "tokens": 4195,
+      "duration_ns": 151540142892,
+      "failed_calls": 0
+    }
+  },
+  "requirements_verified": [
+    "original Mini232files",
+    "original Harbor source and executable",
+    "default unmodified runner config",
+    "unchanged120s setup timeout",
+    "real task past setup",
+    "model response parsed and terminal commands executed",
+    "subsequent model inference active",
+    "nineteen configured tasks, single attempt, stop first failure"
+  ],
+  "active_supervision": {
+    "pid": 3980552,
+    "start_ticks": 500729866,
+    "manifest_sha256": "832d3e32b2ffb85de23a75b232cf53bd6f1c29b5e7282f8a59dac7ded1695548",
+    "state": "S"
+  },
+  "suite_policy": "19 tasks,1attempt,C1,stop first failure; collection/review/owned closure/five-FD release/three notices after stop or finish",
+  "archive_sha256": "6057aad224e8a830a38b1d80e715536dfcad38eeba396966a7341524b71f568e",
+  "files": [
+    {
+      "name": "halo-original-core19-q2-full-20261009-r5/manifest.json",
+      "sha256": "e65d42eb686e3bef7c05435655fe15bcd632c9427adce4b76cda17bcab7a1f37"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r5/independent-review.json",
+      "sha256": "ad150744d0a8d81fe636979a647fab8b8ee4a5ef509a26ce55158f915553cd4a"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r5/watcher-result.json",
+      "sha256": "f3a467abf4b8bd2fdd02a39c05fbdc0edd479f282a9b865309d33957c0b87b7a"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r5/strong-closure.json",
+      "sha256": "af233628a5fb76d4d6ec1321b8ab02d56c5e1369ed285f02588cff0a24095271"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r5/release.json",
+      "sha256": "d308bb76e781383dfc01ff6f5695869b90ccfc45ac3550a4acec748ffdcaa8aa"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r5/final-notifications.json",
+      "sha256": "01542a859c58cbcd73214bfdda6071ecf77d80edae48684a9950b45bbe537663"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r5/network-diagnosis.json",
+      "sha256": "50ea6fabf165ff75d9d50179d38ca640627136d89a8697a0c6427cc356335421"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r5/network-download-paused.json",
+      "sha256": "103e11fa390e75eed95189fe3279c134acd6ac425722115969d6a509629cbadf"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r5/collected/q2/container-setup.log",
+      "sha256": "ae01f07b43f0f7b0e65d34972c714309fc43cd7e7ddc5c92712aa9300125f42b"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r5/collected/q2/session.json",
+      "sha256": "b5be8bfc19f94dafd0060f9cf228b7761285dfea77101f621442d9f079a10ff4"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r6/manifest.json",
+      "sha256": "832d3e32b2ffb85de23a75b232cf53bd6f1c29b5e7282f8a59dac7ded1695548"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r6/local-review.json",
+      "sha256": "3a948700cb7a5e8651e5f55a86c5d5070c871a359bcdadcdd9c9d01ce4494b16"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r6/network-download-capped.json",
+      "sha256": "b143f9e744b15563ce06a412411aa33abe883e781ea1abe9946a2cdf5662a29b"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r6/peer-declarations.json",
+      "sha256": "aeaf1f641f41e2bf3cbb28e412e50f7426c014d1e99ddaf07d8356f798e4fb2e"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r6/point-actual-nonuse.json",
+      "sha256": "79d129ba07b5078df14d95f3e681c0b0c3bda8d2a19059675d49fa329710fdcc"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r6/qwen-actual-nonuse.json",
+      "sha256": "7fcaef0120d90e5d3d4131b23ca9d07115b94e184e0e7d70f683bf29a9dd80af"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r6/glm-actual-nonuse.json",
+      "sha256": "482dba29e7c810f2a4ca2fa81559a225780a78df1e05f15e380082ef101a1c22"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r6/start-notifications.json",
+      "sha256": "f8cf442cfc2d4be3512323a37d79d1bd0412247b04a985a6eaeb8a9d341b68dd"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r6/restart-verified.json",
+      "sha256": "8be76550d9a10377e63e8e48e339daedd844b22ac2f564de6f422dc7f451aa0e"
+    },
+    {
+      "name": "halo-original-core19-q2-full-20261009-r6/watcher-launch.json",
+      "sha256": "02e25a3921fb58e4308684df543cd46f394f4a2380a2b050e0a66118caf8cf13"
+    }
+  ]
+}
