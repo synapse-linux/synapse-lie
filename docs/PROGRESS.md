@@ -8319,3 +8319,11 @@ after an outlier; per-block bounds are a conditional future candidate, not
 an implemented or measured gain. Diagnostic-ON and default-OFF gfx1151
 builds pass with GPU hidden, as do four focused CPU and three ASan/UBSan host
 tests. The GPU kernel and original 128K model distribution remain unrun.
+An irregular-chunk audit then caught an unset threshold read in diagnostic
+queries still inside the first 2048 tokens. The diagnostic now emits zero
+counts/flags for those queries and excludes their rows from its totals;
+diagnostic-ON gfx1151 compilation, four CPU tests and three ASan/UBSan host
+tests pass again. The 2K-boundary GPU fixture is compiled but unrun.
+The C17 graph fixture also now executes an irregular 2040+32-token boundary
+sequence: all 11 diagnostic records have the expected 12,354 live rows;
+the focused normal and ASan/UBSan graph tests pass.

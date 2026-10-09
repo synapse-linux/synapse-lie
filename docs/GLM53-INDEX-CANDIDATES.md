@@ -20,7 +20,9 @@ every visible row through exact F32 refinement; the second counts all-pass
 queries even if their cutoff is finite. The kernel packs the cutoff flag in
 the high bit of its per-query count, which is safe because the model's 1M
 context has at most 262,144 pooled rows. C17 masks that bit before checking
-counts against each causal visible-row count. The
+counts against each causal visible-row count. A ragged chunk crossing 2048
+tokens reports zero live rows and no cutoff flag for its dense-window queries;
+it does not read their unset threshold or count them as all-passing. The
 GPU shim checks the diagnostic output's ownership, extent and aliasing before
 the first cache/state mutation. The default-OFF build has neither the extra
 kernel nor the per-layer read. No new persistent allocation, public ABI,
@@ -84,8 +86,16 @@ reduces the source-level long-context launch grid while retaining this
 diagnostic's threshold and exact-score predicate. Its GPU speed is unmeasured.
 
 The v2 diagnostic and its GPU fixture compile with GPU visibility masked.
-The host graph fixture emits 56 parsed v2 records, including a mocked
+The host graph fixture emits 67 parsed v2 records, including a mocked
 negative-infinity cutoff; four focused CPU tests and three ASan/UBSan host
 tests pass. Leak detection remains disabled in the local ptrace environment.
 These are synthetic graph checks, not model candidate counts.
-[Updated offline receipt](../evidence/glm53-index-candidate-diag-local-r2/receipt.json).
+The follow-up source check found and fixed an uninitialized-threshold read
+when an irregular chunk crosses the 2048-token dense/sparse boundary.
+Those early queries now emit zero candidates and no cutoff flag; C17 excludes
+them from live-row and all-passing totals. A new C17 graph case crosses from
+position 2040 to 2072 and verifies 12,354 live pooled rows in each of 11
+sparse layers, excluding its first eight dense-window queries. The existing
+2K-boundary GPU fixture covers the device case when it can run. The corrected
+source still compiles with GPU hidden and the focused CPU/sanitizer checks pass.
+[Corrected offline receipt](../evidence/glm53-index-candidate-diag-local-r3/receipt.json).

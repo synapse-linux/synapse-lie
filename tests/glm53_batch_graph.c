@@ -245,8 +245,12 @@ lie_status lie_glm53_gpu_read(lie_glm53_gpu *g,const lie_glm53_gpu_buffer *x,
         CHECK(x==diagnostic_head && data &&
               n==block_tokens*sizeof(uint32_t) && n<=x->bytes);
         uint32_t *counts=data;
-        for(unsigned i=0;i<block_tokens;++i)
-            counts[i]=i==0?((expected_position+i+1)/4)|0x80000000u:512u;
+        for(unsigned i=0;i<block_tokens;++i) {
+            unsigned visible=expected_position+i+1;
+            counts[i]=visible<=2048?0:
+                (i==0 || expected_position+i==2048)?
+                    (visible/4)|0x80000000u:512u;
+        }
         diagnostic_head=NULL;
         return LIE_OK;
     }
@@ -661,6 +665,16 @@ int main(int argc,char **argv) {
     CHECK(lie_glm53_session_prefill(s,tokens,3,output,154880,&e)==LIE_INVALID);
     CHECK(!graph_calls && output[0]==-123 && lie_glm53_session_position(s)==4106);
     tokens[2]=0;
+    CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
+    /* An irregular chunk can straddle the dense/sparse boundary. The
+     * diagnostic must ignore unset thresholds in its dense-window prefix. */
+    CHECK(lie_glm53_session_open(model,4096,&s,&e)==LIE_OK);active=s;
+    reset_recording(0);unsigned boundary_handles=live_handles;
+    CHECK(lie_glm53_session_prefill(s,tokens,2040,output,154880,&e)==LIE_OK);
+    resume_recording(2040);
+    CHECK(lie_glm53_session_prefill(s,tokens,32,output,154880,&e)==LIE_OK);
+    CHECK(lie_glm53_session_position(s)==2072 && sparse_calls==11 &&
+        live_handles==boundary_handles);
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
     /* Keep every captured recurrent/conv/latent/pool/tail binding across phase
      * changes, including the dense/indexed boundary and a one-token prefill.

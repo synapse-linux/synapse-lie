@@ -189,11 +189,12 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
             uint32_t low=UINT32_MAX,high=0,neg_inf_cut=0,all_passing=0;
             BD(lie_glm53_gpu_read(s->gpu,b[GB_HEADS],counts,(size_t)n*sizeof(*counts),e));
             for(uint32_t t=0;t<n;++t) {
-                uint32_t rows=(position+t+1)/4;
+                uint32_t visible=position+t+1;
+                uint32_t rows=visible>2048?visible/4:0;
                 uint32_t count=counts[t]&0x7fffffffu;
                 if(count>rows)return fail(e,LIE_BACKEND_FAILED,"Invalid Flash index diagnostic count");
                 neg_inf_cut+=counts[t]>>31;
-                all_passing+=count==rows;
+                all_passing+=rows && count==rows;
                 passing+=count;live+=rows;
                 if(count<low)low=count;
                 if(count>high)high=count;

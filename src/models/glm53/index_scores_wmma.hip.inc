@@ -226,7 +226,11 @@ __launch_bounds__(256) __global__ static void index_count_candidates(
     unsigned *counts,const float *scores,const float *threshold,
     unsigned position,unsigned score_stride) {
     unsigned t=blockIdx.x,visible=position+t+1;
-    unsigned row_count=visible>2048?visible/4:0;
+    if(visible<=2048) {
+        if(!threadIdx.x)counts[t]=0;
+        return;
+    }
+    unsigned row_count=visible/4;
     float cut=threshold[t];
     const float *row=scores+(size_t)t*score_stride;
     unsigned sum=0;

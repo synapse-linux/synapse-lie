@@ -63,7 +63,7 @@ static void run_candidate_count_cases() {
                 float score=scores[(size_t)t*stride+row];
                 expected+=!(score<cuts[t] && std::isfinite(score));
             }
-            expected|=cuts[t]==-INFINITY?0x80000000u:0u;
+            expected|=rows && cuts[t]==-INFINITY?0x80000000u:0u;
             if(output[t+3]!=expected) {
                 std::fprintf(stderr,"Candidate count mismatch: position=%u token=%u got=%u expected=%u\n",
                     position,t,output[t+3],expected);
