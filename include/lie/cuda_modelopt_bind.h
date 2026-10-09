@@ -12,6 +12,10 @@ typedef enum {
     LIE_MODELOPT_HC_MLP=1,
     LIE_MODELOPT_HC_MIXER=2
 } lie_cuda_modelopt_hc_role;
+typedef struct {
+    lie_cuda_expert_launch route;
+    lie_cuda_nvfp4_expert_launch numerical;
+} lie_cuda_modelopt_moe_launches;
 /* Borrowed views must remain live through completion. These constructors
  * submit no work and bind no HTTP/benchmark state. Scratch and base buffers
  * must be on the same creator queue and cover the same mode and row window. */
@@ -19,6 +23,24 @@ lie_status lie_cuda_modelopt_bind_embedding(const lie_cuda_qwen_buffers_view *,
     const lie_cuda_modelopt_scratch_view *,
     const lie_cuda_qwen_modelopt_embedding_weights *,uint32_t rows,
     lie_cuda_modelopt_embedding_args *,lie_error *);
+/* Bank 0 is the sequential branch/head workspace; bank 1 is the concurrent
+ * shared-MoE down workspace. PLE projections borrow their respective banks
+ * earlier in the decoder step. The face's pinned MX prompt choice must exist. */
+lie_status lie_cuda_modelopt_bind_face(const lie_cuda_qwen_buffers_view *,
+    const lie_cuda_modelopt_scratch_view *,
+    const lie_cuda_qwen_modelopt_face_weights *,uint32_t rows,uint32_t x_stride,
+    lie_cuda_span x,lie_cuda_span output,uint32_t bank,
+    lie_cuda_modelopt_face_args *,lie_error *);
+/* Complete deferred routed/shared MoE operands. Prepared launch descriptors
+ * belong to the creator's current CUDA device; the caller owns their setup. */
+lie_status lie_cuda_modelopt_bind_plain_moe(const lie_cuda_qwen_buffers_view *,
+    const lie_cuda_modelopt_scratch_view *,
+    const lie_cuda_qwen_modelopt_plain_moe_weights *,uint32_t rows,float limit,
+    const lie_cuda_modelopt_moe_launches *,lie_cuda_nvfp4_moe_args *,lie_error *);
+lie_status lie_cuda_modelopt_bind_face_moe(const lie_cuda_qwen_buffers_view *,
+    const lie_cuda_modelopt_scratch_view *,
+    const lie_cuda_qwen_modelopt_face_moe_weights *,uint32_t rows,float limit,
+    const lie_cuda_modelopt_moe_launches *,lie_cuda_nvfp4_face_moe_args *,lie_error *);
 /* h is the exact readout input: base h for a decoder HC, or the selected
  * final streams for the mixer. pss is the original state PSS buffer. */
 lie_status lie_cuda_modelopt_bind_hc(const lie_cuda_qwen_buffers_view *,

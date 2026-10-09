@@ -73,10 +73,12 @@ static lie_status plain_shared(const lie_qwen_mlx_config *cfg,uint32_t rows,uint
         .x_stride=cfg->hidden};
     lie_cuda_nvfp4_shared_sizes z;
     lie_status s=lie_cuda_nvfp4_shared_plan(&a,&z,e);if(s!=LIE_OK)return s;
+    maximum(&l->bytes[LIE_MODELOPT_SCRATCH_SHARED_GATE_UP],z.output_bytes);
     maximum(&l->bytes[LIE_MODELOPT_SCRATCH_FACE_PARTIALS_A],z.partial_bytes);
     a.n=cfg->hidden;a.k=cfg->moe_width;
     a.x_stride=(cfg->top_k+1)*cfg->moe_width;a.f32=!prefill;
     s=lie_cuda_nvfp4_shared_plan(&a,&z,e);if(s!=LIE_OK)return s;
+    maximum(&l->bytes[LIE_MODELOPT_SCRATCH_SHARED_DOWN],z.output_bytes);
     maximum(&l->bytes[LIE_MODELOPT_SCRATCH_FACE_PARTIALS_B],z.partial_bytes);
     return LIE_OK;
 }
@@ -109,12 +111,18 @@ lie_status lie_cuda_modelopt_scratch_plan(const lie_qwen_modelopt_text_weights *
         if(layer->shared_face) {
             s=face(&layer->moe.face.shared.gate_up,o->rows,o->prefill,o->compute_major,0,&l,e);
             if(s!=LIE_OK)return s;
+            maximum(&l.bytes[LIE_MODELOPT_SCRATCH_SHARED_GATE_UP],
+                (uint64_t)o->rows*layer->moe.face.shared.gate_up.rows*2);
             s=face(&layer->moe.face.shared.down,o->rows,o->prefill,o->compute_major,1,&l,e);
             if(s!=LIE_OK)return s;
+            maximum(&l.bytes[LIE_MODELOPT_SCRATCH_SHARED_DOWN],
+                (uint64_t)o->rows*layer->moe.face.shared.down.rows*2);
         } else {
             s=plain_shared(cfg,o->rows,o->prefill,&l,e);if(s!=LIE_OK)return s;
         }
     }
+    l.bytes[LIE_MODELOPT_SCRATCH_SHARED_ACTIVATION]=
+        (uint64_t)o->rows*cfg->moe_width*2;
     uint32_t head_rows=o->prefill?o->max_ends:o->rows;
     s=hc(cfg,head_rows,w->tail.mixer.has_inject,&l,e);if(s!=LIE_OK)return s;
     s=face(&w->tail.head,head_rows,o->prefill,o->compute_major,0,&l,e);if(s!=LIE_OK)return s;

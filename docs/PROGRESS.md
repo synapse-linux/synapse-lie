@@ -4,16 +4,19 @@
 ## ModelOpt shared buffer binding source — 2026-10-09
 
 The C17 ModelOpt binder now connects shared Qwen buffer views and the
-numerical scratch owner to embedding, BF16 HC and final mixer/head arguments
-on the same CUDA queue. It validates row limits and prompt head capacity.
-Decoder branch/MoE, PLE, State/cache ownership and completed fault handling
+numerical scratch owner to embedding, BF16 HC, native faces, both shared MoE
+forms and final mixer/head on the same CUDA queue. The MoE plan now owns
+three distinct shared output arrays absent from the previous scratch layout.
+It validates row limits and prompt head capacity. Decoder GDN/attention,
+PLE, State/cache ownership and completed fault handling
 are still unbound. Strict local C17 syntax passes; no CUDA build, original
 model output or benchmark has been qualified.
 
 ## ModelOpt numerical scratch owner — 2026-10-09
 
 A C17 planner and checked CUDA owner now account for the extra BF16 HC F32
-down output, split-K and separate MoE face/PLE partial banks, prompt end-row
+down output, split-K and separate MoE face/PLE partial banks, three shared
+MoE result arrays, prompt end-row
 selection and device fault words. It complements the existing Qwen
 State/Buffers; decoder and State binding remain open. Local strict source
 syntax passes, without a target CUDA build or model run.

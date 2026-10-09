@@ -2,7 +2,8 @@
 # synapse-lie — Local Inference Engine
 
 ModelOpt now has C17 binders from the shared Qwen GPU buffers and its
-numerical scratch to the BF16 embedding, HC readout and final mixer/head.
+numerical scratch to the BF16 embedding, HC readout, native face,
+routed/shared MoE and final mixer/head.
 They require one CUDA queue, check the original row window and reject a
 head output that exceeds the logits allocation. Decoder branch/MoE, PLE and
 State/cache binding remain open; this is source-level work, not a served or
@@ -12,7 +13,8 @@ benchmarked model.
 ModelOpt now has a separate C17 plan/owner for the GPU temporaries missing
 from the shared Qwen State/Buffers layout: BF16 HC F32 down results and
 partials, two disjoint MoE face banks, and prompt end-row/status buffers.
-The owner uses the shared CUDA memory queue and retains partial allocations
+The owner also reserves distinct shared MoE gate/up, activation and down
+outputs. It uses the shared CUDA memory queue and retains partial allocations
 for checked close. It is not yet bound to a serving State.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-numerical-scratch-owner--2026-10-09).
 

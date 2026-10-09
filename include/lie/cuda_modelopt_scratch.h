@@ -15,6 +15,9 @@ typedef enum {
     LIE_MODELOPT_SCRATCH_FACE_PARTIALS_A,
     LIE_MODELOPT_SCRATCH_FACE_TEMPORARY_B,
     LIE_MODELOPT_SCRATCH_FACE_PARTIALS_B,
+    LIE_MODELOPT_SCRATCH_SHARED_GATE_UP,
+    LIE_MODELOPT_SCRATCH_SHARED_ACTIVATION,
+    LIE_MODELOPT_SCRATCH_SHARED_DOWN,
     LIE_MODELOPT_SCRATCH_ENDS_I64,
     LIE_MODELOPT_SCRATCH_SELECTED_H,
     LIE_MODELOPT_SCRATCH_SELECTED_PSS,
@@ -39,8 +42,9 @@ typedef struct {
 /* ModelOpt-only numerical scratch supplement to the shared State/Buffers
  * owner. Plans the max original BF16 HC, mixed face, PLE projection and plain
  * shared-FP4 partials for one rows-sized window. The two face banks remain
- * disjoint for one MoE's gate/up and down descriptors; PLE key/value use those
- * same two banks at their earlier stage. Sequential layers reuse the arrays.
+ * disjoint for one MoE's gate/up and down descriptors. Three further arrays
+ * hold shared gate/up, activation and down results; PLE key/value use the face
+ * bank partials at their earlier stage. Sequential layers reuse the arrays.
  * MXFP8 prompt runs conservatively plan their lane fallback if
  * the one-time exponent predicate has not yet been resolved. No weight or
  * cache allocation is included. Parent physical-pool overhead is separate. */

@@ -2,7 +2,10 @@
 # Experimental transitional execution ABI 2
 
 `lie_cuda_modelopt_bind_*` converts borrowed shared Qwen buffer and ModelOpt
-scratch views into checked GPU arguments for embedding, BF16 HC and finish.
+scratch views into checked GPU arguments for embedding, BF16 HC, native
+faces, routed/shared MoE and finish. The MoE binders require previously
+prepared launch descriptors and reserve three independent shared output
+arrays; they return deferred pairs, never a combined model output.
 The scratch layout retains its admitted rows, max ends, mode and compute
 major; its view exposes the pinned creator queue. Both views must use that
 same queue. Finish returns `pending=NULL` for the complete compute chain,

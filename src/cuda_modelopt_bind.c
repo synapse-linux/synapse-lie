@@ -23,6 +23,27 @@ static int views(const lie_cuda_qwen_buffers_view *b,
 static lie_cuda_span optional(lie_cuda_span span,uint64_t bytes) {
     return bytes?span:(lie_cuda_span){0};
 }
+lie_status lie_cuda_modelopt_bind_face(const lie_cuda_qwen_buffers_view *b,
+    const lie_cuda_modelopt_scratch_view *s,
+    const lie_cuda_qwen_modelopt_face_weights *w,uint32_t rows,uint32_t x_stride,
+    lie_cuda_span x,lie_cuda_span output,uint32_t bank,
+    lie_cuda_modelopt_face_args *out,lie_error *e) {
+    if(!views(b,s,rows) || !w || !out || bank>1)
+        return bad(e,"ModelOpt face resources differ from the buffer window");
+    lie_cuda_modelopt_face_args a={.abi_version=1,.struct_bytes=sizeof(a),
+        .m=rows,.x_stride=x_stride,
+        .compute_major=s->layout->options.compute_major,
+        .prefill=b->layout->options.prefill,.face=w,.stream=b->stream,
+        .x=x,.output=output,
+        .temporary=s->span[bank?LIE_MODELOPT_SCRATCH_FACE_TEMPORARY_B:
+                              LIE_MODELOPT_SCRATCH_FACE_TEMPORARY_A],
+        .partials=s->span[bank?LIE_MODELOPT_SCRATCH_FACE_PARTIALS_B:
+                             LIE_MODELOPT_SCRATCH_FACE_PARTIALS_A]};
+    lie_cuda_modelopt_face_sizes z;
+    lie_status status=lie_cuda_modelopt_face_validate(&a,&z,e);
+    if(status==LIE_OK)*out=a;
+    return status;
+}
 lie_status lie_cuda_modelopt_bind_embedding(const lie_cuda_qwen_buffers_view *b,
     const lie_cuda_modelopt_scratch_view *s,
     const lie_cuda_qwen_modelopt_embedding_weights *w,uint32_t rows,
@@ -113,17 +134,9 @@ lie_status lie_cuda_modelopt_bind_finish(const lie_cuda_qwen_buffers_view *b,
         LIE_MODELOPT_HC_MIXER,h,a.pss,epsilon,&a.mixer,e);
     if(status!=LIE_OK)return status;
     if(logits) {
-        a.head=(lie_cuda_modelopt_face_args){.abi_version=1,
-            .struct_bytes=sizeof(a.head),.m=selected,
-            .x_stride=b->layout->hidden,
-            .compute_major=s->layout->options.compute_major,
-            .prefill=a.prefill,.face=&w->head,.stream=b->stream,
-            .x=b->tensors[LIE_QWB_MIXED],
-            .output=b->tensors[LIE_QWB_LOGITS],
-            .temporary=s->span[LIE_MODELOPT_SCRATCH_FACE_TEMPORARY_A],
-            .partials=s->span[LIE_MODELOPT_SCRATCH_FACE_PARTIALS_A]};
-        lie_cuda_modelopt_face_sizes z;
-        status=lie_cuda_modelopt_face_validate(&a.head,&z,e);
+        status=lie_cuda_modelopt_bind_face(b,s,&w->head,selected,
+            b->layout->hidden,b->tensors[LIE_QWB_MIXED],
+            b->tensors[LIE_QWB_LOGITS],0,&a.head,e);
         if(status!=LIE_OK)return status;
     }
     *out=a;

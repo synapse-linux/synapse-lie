@@ -6,7 +6,10 @@
 The C17 binding source joins the already owned Qwen GPU buffer window and
 ModelOpt numerical scratch on their identical compute queue. It constructs
 validated BF16 embedding and HC arguments from the original tensor slots,
-resident weights and F32 down/partial workspaces. The final step selects
+resident weights and F32 down/partial workspaces. Native faces borrow one
+of two distinct scratch banks. Plain FP4 and mixed-face MoE binders join
+the routed experts, shared gate/up, shared activation, shared down and
+deferred pair output with prepared device launches. The final step selects
 default, single or multiple prompt end rows, checks head output capacity,
 and binds the final mixer and native face. It preserves the original
 `finish` contract in which the last MoE pending writeback is supplied by the
@@ -15,7 +18,7 @@ window, max end count and compute major so callers cannot silently mix
 incompatible resources. Mixed MXFP8 first-prompt folding must be resolved
 before a face can validate.
 
-This does not yet connect decoder branch/MoE and PLE arguments to the shared
+This does not yet connect decoder GDN/attention and PLE arguments to the shared
 State/cache owner, stage IDs or n-gram rows, check completed GPU faults or
 serve original-weight requests. Strict local C17 syntax passed; no CUDA
 compilation, numerical comparison or performance result is claimed.
@@ -28,7 +31,8 @@ HC's F32 down result. A new C17 ModelOpt supplement plans and owns that
 result, separate down/up split-K partials, two disjoint shared-face banks,
 device I64 prompt ends, selected BF16/F32 rows and embedding/gather status.
 The two face banks satisfy the existing whole-MoE overlap checks for shared
-gate/up and down; earlier PLE key/value projections use separate bank partials.
+gate/up and down; three independent arrays hold gate/up, activation and down
+results. Earlier PLE key/value projections use separate bank partials.
 The original ModelOpt NVFP4 shared width follows `moe_width`, as in pinned
 `weights.py::moe_nvfp4`, not the MLX `shared_width` field. Mixed MXFP8 faces
 reserve the lane fallback when the first-prompt exponent predicate is unknown.
