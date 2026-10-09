@@ -11,6 +11,10 @@ PLE read-ahead behavior. No further concrete branch mismatch appeared in
 these inspected sources. The actual checkpoint header inventory and GPU
 packed-byte/numerical comparison are still missing; this is source evidence,
 not 1:1 acceptance. No build, model run or benchmark was started.
+The same audit isolates a remaining BF16 kernel implementation gap:
+the native one-tile WMMA loop does not reproduce the original Triton
+`num_stages=3` K64 load/compute pipeline. Matching split-K and operation
+order alone cannot establish equal generated instructions or performance.
 
 ## ModelOpt ordinary prompt queue source correction — 2026-10-09
 

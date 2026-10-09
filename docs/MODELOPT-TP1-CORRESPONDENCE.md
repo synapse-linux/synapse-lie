@@ -24,7 +24,7 @@ is the source-matched default.
 | `forward.py::finish` | `cuda_modelopt_finish.c` | Last MoE writeback, prompt row/PSS selection, mixer and conditional head preserve source order. The CUDA gather/copy implementation differs from PyTorch's selection and needs numerical acceptance. |
 | `forward.py::commit` | `cuda_modelopt_commit.c` | Decode recurrent replay/flip, convolution tail, PLE history/tail and position update follow the same selected serial order. Prompt GDN commits inside its forward; the outer commit shifts the PLE tail and advances position. |
 | `decode.py::prefill_chunk/prefill` | `cuda_modelopt_prefill.c`, `cuda_modelopt_flow.c` | Chunk boundaries, read-ahead, kept point and final-row sampling are represented. Ordinary full-keep prompt chunks now enqueue after prior staging retires; the final completion observes their cumulative GPU fault and alone permits token publication. Kept/stopped/callback/controlled prompts retain per-chunk completion because they have intermediate host observers. CUDA execution remains unverified. |
-| `bf16.py::_b16mm/_reduce` | `qwen_bf16_mm.cu`, `cuda_qwen_bf16_mm_contract.c` | The selected BM16/BM128, BN64, BK64, split-K rule, ordered K16 MMA steps and ordered F32 split reduction are explicit. Native WMMA and original Triton generated instructions/resources have not been shown equivalent on the installed GPU. |
+| `bf16.py::_b16mm/_reduce` | `qwen_bf16_mm.cu`, `cuda_qwen_bf16_mm_contract.c` | Shape, BM16/BM128, BN64, BK64 and split-K policy are mapped. The native kernel uses one shared-memory K64 tile and four ordered K16 WMMA steps per loop; the original uses one `tl.dot` over K64 with `num_stages=3`. Generated instruction sequence, pipeline overlap, numerical outputs and performance are **not** source-equivalent yet. The F32 split reduction follows the same slice order. |
 
 ## Weight construction decisions inspected in source
 
@@ -55,6 +55,14 @@ scales. The mapped PLE `read_ahead` call is a no-op in both the original
 concrete branch mismatch in those source decisions. The next required source
 evidence is a lightweight inventory of the actual checkpoint's tensor
 headers to bind each row above to its selected dtype and shape.
+
+The BF16 matrix multiply is a concrete remaining **kernel implementation**
+gap, beyond weight selection: matching the Python shape/split policy does not
+reproduce Triton's three-stage load/compute pipeline or prove that WMMA
+accumulates a K64 `tl.dot` identically. This matters for the selected ModelOpt
+checkpoint because its non-expert linears use `bf16.matmul`. It must be
+resolved by a source-matched CUDA schedule and then full-output comparison;
+the fact that C17 launches the kernel cannot imply equal or higher throughput.
 
 The ordinary prompt queue correction splits status collection into descriptor
 staging and same-stream reduction. It clears the device result at FIRST,
