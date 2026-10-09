@@ -30,6 +30,16 @@ commands also share the same 16K physical IDs, 32K capacity, 2048 chunk and
 TG128, as verified in the [static contract](../evidence/glm53-final-gate-static-contract-20261009-r1/receipt.json).
 No integration, quality or rate command has run for this r3 gate.
 
+The first command's `--latent-prefill-only` exit policy was also checked
+against the frozen fixture source. Every structural/numerical assertion uses
+`CHECK`, which exits immediately before the final JSON summary on failure.
+Only after all four cases and GPU close complete does the fixture print
+`sparse_prefill=true`, `cases=4`, `original_model=false` and return exit1
+for `FP64_outside>0`. The runner's narrow summary check can therefore keep
+the later model arms diagnostic in that case without relabeling the fixture
+as passed. Any other exit1 has no matching final summary and stops the window.
+This is source-control-flow evidence, not a GPU result or a quality waiver.
+
 [Bundle hashes](../evidence/glm53-frozen-bundle-diff-r1/receipt.json),
 [function-code hashes](../evidence/glm53-frozen-kernel-code-diff-r1/receipt.json),
 [PC-relative instruction/data audit](../evidence/glm53-frozen-kernel-code-diff-r1/pc-relative-audit.json),
