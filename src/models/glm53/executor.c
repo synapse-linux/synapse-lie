@@ -173,7 +173,7 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
         return fail(e, LIE_INVALID, "Invalid GLM chat output");
     if (count != 1 || messages[0].role != LIE_CHAT_USER)
         return fail(e, LIE_UNSUPPORTED, "GLM initial template supports one user message");
-    if (!messages[0].content || messages[0].bytes > 1048576)
+    if (!messages[0].content || messages[0].bytes > LIE_CHAT_BODY_BYTES)
         return fail(e, LIE_INVALID, "Invalid GLM user text");
     const char *parts[] = {"[gMASK]<sop><|system|>Reasoning Effort: Low<|user|>",
         messages[0].content, "<|assistant|><think>"};

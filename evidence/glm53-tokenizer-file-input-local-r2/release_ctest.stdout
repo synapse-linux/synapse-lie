@@ -1,0 +1,22 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench
+    Start 16: glm53_tokenizer
+1/1 Test #16: glm53_tokenizer ..................***Failed    0.08 sec
+GLM tokenizer ownership, BPE order, specials, binary bytes, UTF-8 and bounds pass
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_tokenizer_test.py", line 110, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_tokenizer_test.py", line 88, in main
+    result=subprocess.run([str(cli.resolve()),str(path),'--file',str(input_file)],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench/synapse-lie-glm53-tokenize', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench/tokenizer-fixtures/tokenizer.gguf', '--file', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench/tokenizer-fixtures/input.txt']' returned non-zero exit status 7.
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.08 sec
+
+The following tests FAILED:
+	 16 - glm53_tokenizer (Failed)

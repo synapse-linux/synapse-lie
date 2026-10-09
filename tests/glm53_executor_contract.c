@@ -197,6 +197,12 @@ int main(void){
     /* Literal fixture tokenization proves special mode stays off for user data. */
     CHECK(lie_model_chat_tokens(m,&message,1,rendered,1,&required,&e)==LIE_BUFFER_SMALL && required==3 && rendered[0]==-99);
     CHECK(lie_model_chat_tokens(m,&message,1,rendered,4,&required,&e)==LIE_OK && required==3 && rendered[0]==4 && rendered[1]==2 && rendered[2]==4);
+    /* A 256K prompt's text can exceed 1 MiB; the shared request budget is 8 MiB. */
+    message.bytes=1393338;
+    CHECK(lie_model_chat_tokens(m,&message,1,rendered,4,&required,&e)==LIE_OK && required==3);
+    message.bytes=LIE_CHAT_BODY_BYTES+1u;
+    CHECK(lie_model_chat_tokens(m,&message,1,rendered,4,&required,&e)==LIE_INVALID);
+    message.bytes=13;
     message.role=LIE_CHAT_TOOL;CHECK(lie_model_chat_tokens(m,&message,1,rendered,4,&required,&e)==LIE_UNSUPPORTED);
     CHECK(lie_model_close(&m,&e)==LIE_OK && !live_sessions && opens==closes+1);
     m=model(&e,8,3);failure=3;

@@ -1,0 +1,199 @@
+{
+  "schema": "synapse-lie.glm53-tokenizer-file-input-local.v2",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "8 MiB bounded tokenizer file input for real 256K physical-token preparation",
+  "gpu_run": false,
+  "original_weight_model_forward": false,
+  "environment": {
+    "HIP_VISIBLE_DEVICES": "-1",
+    "ROCR_VISIBLE_DEVICES": "-1",
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "steps": [
+    {
+      "name": "release_build",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-existing-bench",
+        "--target",
+        "synapse-lie-glm53-tokenize",
+        "test_glm53_tokenizer",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "release_build.stdout",
+      "stderr_log": "release_build.stderr"
+    },
+    {
+      "name": "release_ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-existing-bench",
+        "--output-on-failure",
+        "-R",
+        "^glm53_tokenizer$"
+      ],
+      "exit_code": 8,
+      "stdout_log": "release_ctest.stdout",
+      "stderr_log": "release_ctest.stderr"
+    },
+    {
+      "name": "asan_ubsan_build",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-executor-clang-sanitized",
+        "--target",
+        "synapse-lie-glm53-tokenize",
+        "test_glm53_tokenizer",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "asan_ubsan_build.stdout",
+      "stderr_log": "asan_ubsan_build.stderr"
+    },
+    {
+      "name": "asan_ubsan_ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-executor-clang-sanitized",
+        "--output-on-failure",
+        "-R",
+        "^glm53_tokenizer$"
+      ],
+      "exit_code": 8,
+      "stdout_log": "asan_ubsan_ctest.stdout",
+      "stderr_log": "asan_ubsan_ctest.stderr"
+    },
+    {
+      "name": "release_build_fixed",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-existing-bench",
+        "--target",
+        "synapse-lie-glm53-tokenize",
+        "test_glm53_tokenizer",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "release_build_fixed.stdout",
+      "stderr_log": "release_build_fixed.stderr"
+    },
+    {
+      "name": "release_ctest_fixed",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-existing-bench",
+        "--output-on-failure",
+        "-R",
+        "^glm53_tokenizer$"
+      ],
+      "exit_code": 8,
+      "stdout_log": "release_ctest_fixed.stdout",
+      "stderr_log": "release_ctest_fixed.stderr"
+    },
+    {
+      "name": "asan_ubsan_build_fixed",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-executor-clang-sanitized",
+        "--target",
+        "synapse-lie-glm53-tokenize",
+        "test_glm53_tokenizer",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "asan_ubsan_build_fixed.stdout",
+      "stderr_log": "asan_ubsan_build_fixed.stderr"
+    },
+    {
+      "name": "asan_ubsan_ctest_fixed",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-executor-clang-sanitized",
+        "--output-on-failure",
+        "-R",
+        "^glm53_tokenizer$"
+      ],
+      "exit_code": 8,
+      "stdout_log": "asan_ubsan_ctest_fixed.stdout",
+      "stderr_log": "asan_ubsan_ctest_fixed.stderr"
+    },
+    {
+      "name": "release_build_final",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-existing-bench",
+        "--target",
+        "synapse-lie-glm53-tokenize",
+        "test_glm53_tokenizer",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "release_build_final.stdout",
+      "stderr_log": "release_build_final.stderr"
+    },
+    {
+      "name": "release_ctest_final",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-existing-bench",
+        "--output-on-failure",
+        "-R",
+        "^glm53_tokenizer$"
+      ],
+      "exit_code": 0,
+      "stdout_log": "release_ctest_final.stdout",
+      "stderr_log": "release_ctest_final.stderr"
+    },
+    {
+      "name": "asan_ubsan_build_final",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-executor-clang-sanitized",
+        "--target",
+        "synapse-lie-glm53-tokenize",
+        "test_glm53_tokenizer",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "asan_ubsan_build_final.stdout",
+      "stderr_log": "asan_ubsan_build_final.stderr"
+    },
+    {
+      "name": "asan_ubsan_ctest_final",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-executor-clang-sanitized",
+        "--output-on-failure",
+        "-R",
+        "^glm53_tokenizer$"
+      ],
+      "exit_code": 0,
+      "stdout_log": "asan_ubsan_ctest_final.stdout",
+      "stderr_log": "asan_ubsan_ctest_final.stderr"
+    }
+  ],
+  "source_sha256": {
+    "tools/glm53_tokenize.c": "673fc36991ea0021528656e1f24b89c33d974348ec3b049fab7aec1399e63325",
+    "src/models/glm53/tokenizer.c": "be5080a22a2cfbf2be72a895d4051a3c95da293ec85cf61f5422d7d9a2b7f062",
+    "tests/glm53_tokenizer.c": "e329e4af86d7c0723c70f6aa2bd9b5cd0bfb1d912bc040c6e75cccbe744398c0",
+    "tests/glm53_tokenizer_test.py": "c2cfedd922cc64a5f47c46f400f7d8d067c198a3219437ce29eb49b52deeb859",
+    "tools/prepare-glm53-input-256k.py": "354bc91def2db3d4167d6f0cfe23f600d0ea850e2b20e21031ab8094ac94f35d"
+  },
+  "initial_failure_cause": "The CLI file bound was extended first, but the shared tokenizer API retained its 1 MiB guard; the two exit-8 CTests preserve this failure.",
+  "second_failure_cause": "The direct C tokenizer unit fixture still expected rejection at the former 1 MiB boundary; that assertion was updated to the 8 MiB boundary."
+}

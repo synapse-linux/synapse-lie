@@ -12,7 +12,7 @@ lie_status lie_glm53_tokenizer_open(const lie_gguf_catalog *, lie_glm53_tokenize
 void lie_glm53_tokenizer_close(lie_glm53_tokenizer **);
 /* No automatic BOS/EOS. Special markers are recognized only when explicitly
  * enabled for an already rendered prompt, never implicitly in user content.
- * UTF-8 input <= 1 MiB. On small output buffers returns the exact requirement
+ * UTF-8 input <= 8 MiB. On small output buffers returns the exact requirement
  * without writing a partial result. Independent calls can run concurrently. */
 lie_status lie_glm53_tokenize(const lie_glm53_tokenizer *, const char *, size_t,
                             int special, int32_t *, size_t, size_t *, lie_error *);

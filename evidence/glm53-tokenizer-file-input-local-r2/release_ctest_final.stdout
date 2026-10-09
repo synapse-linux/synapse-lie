@@ -1,0 +1,7 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench
+    Start 16: glm53_tokenizer
+1/1 Test #16: glm53_tokenizer ..................   Passed    0.35 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.36 sec

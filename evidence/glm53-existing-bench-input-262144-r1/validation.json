@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-lie.glm53-existing-bench-input-262144-validation.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Independent retokenization against original GGUF metadata; no GPU or original-weight forward",
+  "commands": [
+    {
+      "label": "control128k",
+      "exit_code": 0,
+      "stdout_sha256": "456b0d1631cff9360d7d828977d643da3cfd972460bd8ce0726ecf2a3a5a3b59",
+      "stderr": "",
+      "physical_tokens": 131072,
+      "saved_ids_equal": true,
+      "roundtrip_equal": true,
+      "saved_tokenizer_output_equal": true
+    },
+    {
+      "label": "target256k",
+      "exit_code": 0,
+      "stdout_sha256": "059203b2e6308c74f8e4c13535035ac1082aa8c417258474b2b6fc4022fbe9f5",
+      "stderr": "",
+      "physical_tokens": 262144,
+      "saved_ids_equal": true,
+      "roundtrip_equal": true,
+      "saved_tokenizer_output_equal": true
+    }
+  ],
+  "model_stats_before": {
+    "st_dev": 2051,
+    "st_ino": 219741,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1788618853720000000,
+    "st_ctime_ns": 1788618853720000000,
+    "st_atime_ns": 1791395604000000000
+  },
+  "model_stats_after": {
+    "st_dev": 2051,
+    "st_ino": 219741,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1788618853720000000,
+    "st_ctime_ns": 1788618853720000000,
+    "st_atime_ns": 1791395604000000000
+  },
+  "model_identity_unchanged": true,
+  "ids_little_endian_sha256": "93cd3bf44d6a3ad2200f60d6980b12d99658095fdcd634d9200af46e645c80ac",
+  "gpu_run": false,
+  "original_weight_payload_read": false,
+  "core_input_guard_static": {
+    "prompt_tokens": 262144,
+    "context_capacity": 262272,
+    "output_limit": 128,
+    "prompt_plus_output_fits_capacity": true,
+    "capacity_within_core_max": true,
+    "tokens_file_bytes": 1237541,
+    "tokens_file_within_8mib": true,
+    "token_range_valid": true,
+    "core_parser_executed": false,
+    "source_sha256": {
+      ".deps/glm53-lie-bench-core/tools/core-bench.c": "061c5eeae854536076cfc61797e38cba79195a38a5eacd44628c7223d115211c",
+      ".deps/glm53-lie-bench-core/include/lie/core.h": "58ed87765deed8d4cfb7b6c8a27093fe81d59a70bec0544490168828c2a6db9a",
+      ".deps/glm53-lie-bench-core/include/lie/executor.h": "f5e256c3175544480a06a733ea2a24036bad41a0b3479aa10f12fd1dc64525bb"
+    }
+  }
+}

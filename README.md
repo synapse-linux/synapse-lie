@@ -121,9 +121,10 @@ prompt length from output headroom: a 1M physical prompt plus TG128 exceeds
 the GLM provider's current 1M capacity, while the shared core caps capacity
 at 266,240.
 The existing GLM tokenizer CLI can now read a rendered prompt from a bounded
-file, allowing real 128K physical IDs to be prepared for `synapse-lie-bench`
-without an oversized shell argument. Exactly 131,072 physical IDs from the
-original GLM tokenizer are now frozen; no 128K GPU result is claimed.
+file, allowing real 128K and 256K physical IDs to be prepared for
+`synapse-lie-bench` without an oversized shell argument. Exactly 131,072 and
+262,144 physical IDs from the original GLM tokenizer are now frozen; no
+128K/256K original-model GPU performance result is claimed.
 An [opt-in candidate-count diagnostic](docs/GLM53-INDEX-CANDIDATES.md) is
 prepared to measure how many approximate index rows need exact F32 refinement
 on the original model. Its per-layer read changes timing, so its PP/TG values

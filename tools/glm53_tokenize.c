@@ -9,7 +9,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#define TEXT_LIMIT (1024u * 1024u)
+#define TEXT_LIMIT (8u * 1024u * 1024u)
 static char *read_text_file(const char *path,size_t *length) {
     int fd=open(path,O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);
     if(fd<0)goto bad;
@@ -18,7 +18,7 @@ static char *read_text_file(const char *path,size_t *length) {
         close(fd);goto bad;
     }
     if((uint64_t)before.st_size>TEXT_LIMIT) {
-        close(fd);fprintf(stderr,"Tokenizer input exceeds 1 MiB\n");return NULL;
+        close(fd);fprintf(stderr,"Tokenizer input exceeds 8 MiB\n");return NULL;
     }
     size_t size=(size_t)before.st_size;
     char *text=malloc(size+1);

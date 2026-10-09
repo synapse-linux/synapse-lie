@@ -1,0 +1,30 @@
+{
+  "schema": "synapse-lie.glm53-155-connectivity.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Read-only SSH reachability of user-selected .155; no remote command ran",
+  "local_date": "2026-10-10",
+  "target": "192.168.5.155:22",
+  "attempts": [
+    {
+      "command": "ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=yes paperboy@192.168.5.155 'hostname; date -u +%FT%TZ'",
+      "execution": "sandbox",
+      "exit_code": 255,
+      "stderr": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "command": "ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=yes paperboy@192.168.5.155 'hostname; date -u +%FT%TZ'",
+      "execution": "sandbox",
+      "exit_code": 255,
+      "stderr": "socket: Operation not permitted\nssh: connect to host 192.168.5.155 port 22: failure"
+    },
+    {
+      "command": "ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=yes paperboy@192.168.5.155 'hostname; date -u +%FT%TZ'",
+      "execution": "escalated network probe",
+      "exit_code": 255,
+      "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused"
+    }
+  ],
+  "conclusion": "SSH port 22 on .155 refused the unsandboxed connection; host/GPU health is not inferred.",
+  "remote_stage": false,
+  "gpu_run": false
+}

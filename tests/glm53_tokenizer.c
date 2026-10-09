@@ -27,7 +27,7 @@ int main(int argc, char **argv) {
     CHECK(lie_glm53_tokenize(t,"\xff",1,0,ids,64,&n,&e)==LIE_INVALID && n==0);
     CHECK(lie_glm53_tokenize(t,"\xc0\x80",2,0,ids,64,&n,&e)==LIE_INVALID);
     CHECK(lie_glm53_tokenize(t,NULL,0,0,NULL,0,&n,&e)==LIE_OK && n==0);
-    CHECK(lie_glm53_tokenize(t,"",1024*1024+1,0,NULL,0,&n,&e)==LIE_RESOURCE_LIMIT);
+    CHECK(lie_glm53_tokenize(t,"",8*1024*1024+1,0,NULL,0,&n,&e)==LIE_RESOURCE_LIMIT);
     CHECK(lie_glm53_token_bytes(t,-1,bytes,8,&n,&e)==LIE_INVALID);
     CHECK(lie_glm53_token_bytes(t,259,bytes,8,&n,&e)==LIE_INVALID);
     bytes[0]=0x55;

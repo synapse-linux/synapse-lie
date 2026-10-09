@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM 256K physical input prepared offline — 2026-10-10 UTC
+
+The unchanged project-note benchmark corpus now yields exactly 262,144
+physical IDs from the original GLM vocabulary. An independent retokenization
+reproduced all IDs and rendered bytes, and rechecked the earlier 128K control.
+The 1,393,673-byte rendered input and 262,272-token capacity for TG128 fit
+the shared core's current input and capacity guards. The tokenizer and GLM
+one-user renderer now share the 8 MiB text ceiling; focused Release and
+ASan/UBSan tokenizer/renderer CPU fixtures pass. The original GGUF stat
+identity was unchanged; no weights, GPU inference, HTTP end-to-end check or
+256K PP/TG measurement occurred. `.157` remains assigned elsewhere, and a
+fresh read-only `.155` SSH probe exited 255 with port 22 connection refused.
+[Input and independent validation](GLM53-LIE-BENCH.md).
+
 ## GLM DPP fixture aligned to real 128K capacity — 2026-10-10 UTC
 
 The newly frozen 131,072-token input exposed a component-fixture mismatch:

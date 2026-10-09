@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define INPUT_LIMIT (1024u * 1024u)
+#define INPUT_LIMIT (8u * 1024u * 1024u)
 typedef struct { unsigned char *data; size_t size; uint32_t type; } token;
 typedef struct { uint64_t key; uint32_t rank, result; } merge;
 struct lie_glm53_tokenizer {
@@ -233,7 +233,7 @@ lie_status lie_glm53_tokenize(const lie_glm53_tokenizer *t, const char *text, si
     if (required) *required=0;
     if (!t || !required || (!text && n) || (!out && capacity) || (special!=0 && special!=1))
         return fail(e,LIE_INVALID,"Invalid tokenizer arguments");
-    if (n>INPUT_LIMIT) return fail(e,LIE_RESOURCE_LIMIT,"Tokenizer input exceeds 1 MiB");
+    if (n>INPUT_LIMIT) return fail(e,LIE_RESOURCE_LIMIT,"Tokenizer input exceeds 8 MiB");
     int32_t *ids=malloc((n?n:1)*sizeof(*ids));
     pcre2_match_data *match=pcre2_match_data_create_from_pattern(t->pattern,NULL);
     if (!ids || !match) { free(ids); pcre2_match_data_free(match); return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate tokenizer work space"); }

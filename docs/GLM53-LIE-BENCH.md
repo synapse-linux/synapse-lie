@@ -89,9 +89,9 @@ owner’s exact2048 reference. Do not change or rerun qualified Q2/UD controls.
 For a long prompt, `synapse-lie-glm53-tokenize MODEL --special --file
 RENDERED-TEXT` reads the exact rendered UTF-8 input from a regular file and
 emits the same token IDs and decoded-byte witness as the positional-text mode.
-It rejects symlinks, a changing file and inputs above the tokenizer's 1 MiB
-limit. This avoids the Linux per-argument size limit while preparing a real
-128K physical-token input for the existing `--tokens-file` benchmark path.
+It rejects symlinks, a changing file and inputs above the tokenizer's 8 MiB
+limit. This avoids the Linux per-argument size limit while preparing real
+128K and 256K physical-token inputs for the existing `--tokens-file` benchmark path.
 The original USB GGUF is locally mounted despite `.155` refusing SSH. The
 bounded catalog parser reads only its metadata, so the existing GLM tokenizer
 calibrated the unchanged project-note corpus to **exactly 131,072 physical
@@ -103,9 +103,22 @@ stat identity was unchanged and no weights or GPU forward were used.
 [independent retokenization](../evidence/glm53-existing-bench-input-131072-r1/validation.json),
 [physical IDs for the existing bench](../evidence/glm53-existing-bench-input-131072-r1/physical-ids.json).
 This input is ready for a later admitted 128K numerical and PP/TG run with
-context capacity at least 131,200 for TG128; neither has run. The 256K and 1M
-text-preparation limits remain separate work.
+context capacity at least 131,200 for TG128; neither has run.
 [Focused local CLI checks and retained repeat-test failure](../evidence/glm53-tokenizer-file-input-local-r1/receipt.json).
+
+The same original-vocabulary corpus now has **exactly 262,144 physical tokens**
+from 1,393,338 body-prefix bytes and 1,393,673 rendered bytes. The complete
+rendered text independently retokenizes to the saved IDs, and the earlier 128K
+input remains byte-identical under the extended tokenizer limit. The shared
+core's 266,240-token ceiling admits 262,272 capacity for TG128, and the saved
+ID file fits its 8 MiB input bound. The GLM one-user renderer now accepts a
+message up to the shared 8 MiB body bound; focused synthetic renderer and
+tokenizer checks pass in Release and ASan/UBSan. HTTP end-to-end model serving,
+256K memory fit, numerical accuracy and PP/TG are **not** established by these
+CPU-only checks. The 1M input/capacity gap remains.
+[Frozen 256K input and probes](../evidence/glm53-existing-bench-input-262144-r1/input.json),
+[independent retokenization](../evidence/glm53-existing-bench-input-262144-r1/validation.json),
+[focused checks](../evidence/glm53-tokenizer-file-input-local-r3/receipt.json).
 
 For long-context comparisons, **physical prompt length and context capacity
 are different quantities**. Both the shared `core` suite and the GLM
@@ -135,8 +148,8 @@ The 1M gap spans three interfaces, not just the CLI check. The direct GLM
 executor accepts a 1,048,576-token capacity, while the copied, pinned C17
 core/worker and HTTP server all reject capacities above 266,240. The core
 benchmark reads at most 8 MiB from its prompt or token file; the HTTP server
-also limits request bodies to 8 MiB. Separately, the current GLM one-user
-chat renderer refuses a message exceeding 1 MiB. These are independent
+also limits request bodies to 8 MiB. The current GLM one-user chat renderer
+uses that same 8 MiB message ceiling. These are independent
 limits: raising the core capacity would not make an arbitrary 1M-token chat
 request admissible, and `glm-quality` bypasses the shared core but reports no
 canonical PP/TG. A real 1M performance point therefore needs a qualified
