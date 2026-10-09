@@ -1,5 +1,36 @@
 # DS4 / synapse-lie coordination
 
+## Owner update: DGX excluded from `.157` notices — 2026-10-09
+
+The owner explicitly removes DGX Spark from `.157` coordination because it
+does not share this machine. New root windows request the three relevant
+declarations (Strix Point, Qwen compatibility and GLM) and deliver three final
+notices. The five original lease descriptors, exact manifests, fresh global and
+in-lease checks, independent review and strong closure remain unchanged.
+Historical four-peer receipts below retain their original requirements.
+
+The owner requests the complete original-Q2 Core-19 suite on the optimized
+runtime, stopping at the first failure and auditing after each task. Local
+`halo-optimized-core19-q2-full-20261009-r3`, manifest
+`429ee344a7a2ea89146f3cda68c27a1a18fb2b94e6abbdef5da80b20e3d0a461`,
+freezes 19 tasks/one attempt/C1, a separate private Harbor recovery/schema
+profile, output16384/reasoning8192 and human pipeline diagnostics. Task and
+grader sources remain pinned and unchanged. The source is `900f5914`, now
+merged into `develop` as `aa968697`; server SHA starts `f7c4d148`.
+Local stop/review, launcher/profile and HTTP-probe fixtures pass without GPU.
+Preparations r1/r2 are superseded before any staging or admission; their local
+corrections and receipts are preserved.
+
+Three actual exact declarations and fresh global/in-lease checks admit r3 at
+15:05:42.208448 UTC. Supervisor326958/start11797439 holds the original five
+descriptors; server326964/start11797508 serves port8000. Reasoning, tool,
+Responses and canonical-metrics probe exits0; doctor exits0. The first task
+`break-filter-js-from-html` starts at15:06:07 UTC. A bounded independent local
+watcher handles each task notice and final collection/hash/review/strong closure,
+five-FD release and three notices. Those closure obligations remain pending at
+the [start snapshot](development/validation/optimized-core19-q2-full-start-2026-10-09.json).
+No task verdict or future grant is implied by admission.
+
 ## Matched Q2 corpus walks through 8K closed — 2026-10-09
 
 The format-only baseline `halo-q2-corpus8k-baseline-20261009-r1` (manifest
