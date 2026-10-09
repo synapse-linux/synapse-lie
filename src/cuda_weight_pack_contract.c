@@ -199,6 +199,35 @@ lie_status lie_cuda_weight_bf16_cast_validate(const lie_cuda_weight_bf16_cast_ar
         return fail(e,LIE_INVALID,"Invalid ModelOpt BF16 cast spans");
     return LIE_OK;
 }
+lie_status lie_cuda_mxfp8_face_plan(const lie_cuda_mxfp8_face_args *a,
+                                    lie_cuda_mxfp8_face_sizes *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
+       !a->rows || a->rows>UINT32_MAX-127 || !a->columns || a->columns%64)
+        return fail(e,LIE_INVALID,"Invalid MXFP8 face geometry");
+    uint32_t padded=(a->rows+127u)&~127u;
+    uint64_t input=(uint64_t)a->rows*a->columns,packed=(uint64_t)padded*a->columns;
+    if(input>SIZE_MAX || packed>SIZE_MAX || packed>UINT64_C(2147483647)*256)
+        return fail(e,LIE_RESOURCE_LIMIT,"MXFP8 face exceeds address space or CUDA grid");
+    *out=(lie_cuda_mxfp8_face_sizes){.padded_rows=padded,.weight=input,
+        .scale=input/32,.out_weight=packed,.out_scale=packed/32};
+    return LIE_OK;
+}
+lie_status lie_cuda_mxfp8_face_validate(const lie_cuda_mxfp8_face_args *a,
+                                        lie_cuda_mxfp8_face_sizes *out,lie_error *e) {
+    lie_cuda_mxfp8_face_sizes z;
+    lie_status s=lie_cuda_mxfp8_face_plan(a,&z,e);if(s!=LIE_OK)return s;
+    if(!out || !a->stream || !span(a->weight,z.weight,1) || !span(a->scale,z.scale,1) ||
+       !span(a->out_weight,z.out_weight,1) || !span(a->out_scale,z.out_scale,1))
+        return fail(e,LIE_INVALID,"Invalid MXFP8 face spans or stream");
+    const lie_cuda_span inputs[]={a->weight,a->scale},outputs[]={a->out_weight,a->out_scale};
+    const uint64_t in_bytes[]={z.weight,z.scale},out_bytes[]={z.out_weight,z.out_scale};
+    for(unsigned i=0;i<2;++i)for(unsigned j=0;j<2;++j)
+        if(overlap(inputs[i],in_bytes[i],outputs[j],out_bytes[j]))
+            return fail(e,LIE_INVALID,"MXFP8 face output overlaps source");
+    if(overlap(outputs[0],out_bytes[0],outputs[1],out_bytes[1]))
+        return fail(e,LIE_INVALID,"MXFP8 face output planes overlap");
+    *out=z;return LIE_OK;
+}
 lie_status lie_cuda_weight_norm_validate(const lie_cuda_weight_norm_args *a,lie_error *e) {
     if(!a || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) || !a->stream ||
        !a->count || a->count>1048576 || a->add_one>1)

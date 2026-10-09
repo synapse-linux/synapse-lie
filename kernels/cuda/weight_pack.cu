@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
-// qmm.pack/tile_words, original experts_pack.cu and cuda/nvfp4/{experts.py::_pack,nvfp4.py::_tile_bits} at TensorFold
+// qmm.pack/tile_words, original experts_pack.cu, cuda/nvfp4/{experts.py::_pack,nvfp4.py::_tile_bits}
+// and cuda/nvfp4/linear.py::{_fragment_order,Mx8Linear.from_checkpoint} at TensorFold
 // 17c73e189f5e6a5304cda7ea37f086f9c49b4788; frozen LICENSE/NOTICE retained.
 // C ABI/checked composition is first-party MIT. No CPU model forward.
 #include "lie/cuda_weight_pack.h"
@@ -226,6 +227,36 @@ extern "C" lie_status lie_cuda_weight_bf16_cast_enqueue(const lie_cuda_weight_bf
     lie_status s=lie_cuda_weight_bf16_cast_validate(a,e);if(s!=LIE_OK)return s;
     weight_to_bf16<<<((uint64_t)a->count+255)/256,256,0,(cudaStream_t)a->stream>>>(
         a->input.data,(uint16_t*)a->output.data,a->count,a->dtype);
+    return result(cudaGetLastError(),e);
+}
+namespace {
+__global__ void mxfp8_fragment(const uint8_t *src,uint8_t *out,uint32_t n,uint32_t k,uint64_t count) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;
+    uint32_t byte=i%8;uint64_t t=i/8;
+    uint32_t half=t%2;t/=2;uint32_t lane=t%32;t/=32;
+    uint32_t group=t%8;t/=8;uint32_t kg=t%(k/64);uint64_t nb=t/(k/64);
+    uint32_t p=16*(byte/4)+4*(lane%4)+(byte%4);
+    uint32_t kin=16*(p/16)+2*((p%16)/4)+(p%2)+8*((p%4)/2);
+    uint64_t row=nb*64+group*8+lane/4,col=(uint64_t)kg*64+half*32+kin;
+    out[i]=row<n?src[row*k+col]:0;
+}
+__global__ void mxfp8_scale_tile(const uint8_t *src,uint8_t *out,uint32_t n,uint32_t k,uint64_t count) {
+    uint64_t i=(uint64_t)blockIdx.x*256+threadIdx.x;if(i>=count)return;
+    uint32_t side=i%2;uint64_t t=i/2;uint32_t row=t%64;t/=64;
+    uint32_t kg=t%(k/64);uint64_t nb=t/(k/64);
+    uint64_t source_row=nb*64+row;
+    out[i]=source_row<n?src[source_row*(k/32)+(uint64_t)kg*2+side]:127;
+}
+}
+extern "C" lie_status lie_cuda_mxfp8_face_enqueue(const lie_cuda_mxfp8_face_args *a,lie_error *e) {
+    lie_cuda_mxfp8_face_sizes z;
+    lie_status s=lie_cuda_mxfp8_face_validate(a,&z,e);if(s!=LIE_OK)return s;
+    cudaStream_t stream=(cudaStream_t)a->stream;
+    mxfp8_fragment<<<(z.out_weight+255)/256,256,0,stream>>>(
+        (const uint8_t*)a->weight.data,(uint8_t*)a->out_weight.data,a->rows,a->columns,z.out_weight);
+    s=result(cudaGetLastError(),e);if(s!=LIE_OK)return s;
+    mxfp8_scale_tile<<<(z.out_scale+255)/256,256,0,stream>>>(
+        (const uint8_t*)a->scale.data,(uint8_t*)a->out_scale.data,a->rows,a->columns,z.out_scale);
     return result(cudaGetLastError(),e);
 }
 namespace {

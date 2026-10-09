@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt MXFP8 shared face source — 2026-10-09
+
+The C-ABI CUDA weight path now mirrors `linear.py::_fragment_order` and
+`Mx8Linear.from_checkpoint`: E4M3 bytes are permuted to the 64-row/64-input
+fragment order; E8M0 per-32-input scales are tiled with exponent 127 in padded
+rows. The pinned source preparation loads the shared gate/up face parts in
+checkpoint order, concatenates their weight and scale rows, then packs the
+result. The one-part down face follows. Router/shared-before-routed composition
+is provided for both plain-BF16 and pure-MXFP8 shared MoE. A block-FP8 face
+still refuses explicitly. No outer ModelOpt loader or forward calls this
+preparation; numerical equivalence and performance are unverified. Strict
+local C17 syntax and diff checks passed; no SSH or CUDA build occurred.
+[Parity scope](ALGORITHM-PARITY.md#modelopt-mxfp8-shared-face-source--2026-10-09).
+
 ## ModelOpt router and plain shared source — 2026-10-09
 
 The resident CUDA preparation owner now follows the original main MoE's first

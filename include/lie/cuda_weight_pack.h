@@ -124,6 +124,19 @@ typedef struct {
 } lie_cuda_weight_bf16_cast_args;
 lie_status lie_cuda_weight_bf16_cast_validate(const lie_cuda_weight_bf16_cast_args *,lie_error *);
 lie_status lie_cuda_weight_bf16_cast_enqueue(const lie_cuda_weight_bf16_cast_args *,lie_error *);
+/* tensorfold/cuda/nvfp4/linear.py::Mx8Linear.from_checkpoint. The E4M3
+ * matrix [N,K] and E8M0 per-32 scale bytes [N,K/32] become the original
+ * fragment-order W8 and [Npad/64,K/64,64,2] scale arrays, Npad=ceil(N/128)*128.
+ * Padded weights are zero and padded scales have exponent 127. No numeric
+ * conversion or synchronization; every consumed span remains caller-owned. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,rows,columns;void *stream;
+    lie_cuda_span weight,scale,out_weight,out_scale;
+} lie_cuda_mxfp8_face_args;
+typedef struct {uint32_t padded_rows;uint64_t weight,scale,out_weight,out_scale;} lie_cuda_mxfp8_face_sizes;
+lie_status lie_cuda_mxfp8_face_plan(const lie_cuda_mxfp8_face_args *,lie_cuda_mxfp8_face_sizes *,lie_error *);
+lie_status lie_cuda_mxfp8_face_validate(const lie_cuda_mxfp8_face_args *,lie_cuda_mxfp8_face_sizes *,lie_error *);
+lie_status lie_cuda_mxfp8_face_enqueue(const lie_cuda_mxfp8_face_args *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

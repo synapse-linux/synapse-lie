@@ -113,6 +113,25 @@ typedef struct {
 } lie_cuda_qwen_modelopt_plain_moe_weights;
 lie_status lie_cuda_qwen_modelopt_plain_moe_prepare(lie_cuda_qwen_weight_prepare *,
     const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_plain_moe_weights *,lie_error *);
+/* Original shared `face` MXFP8 branch. Gate/up rows and their E8M0 scales are
+ * concatenated in checkpoint order before Mx8Linear.from_checkpoint; down is
+ * a one-part face. Block-FP8 shared faces retain a separate route. */
+typedef struct {
+    lie_cuda_span weight,scale;
+    uint32_t rows,columns,padded_rows;
+} lie_cuda_qwen_modelopt_mx_face_weights;
+typedef struct {
+    lie_cuda_span router;
+    lie_cuda_qwen_modelopt_mx_face_weights gate_up,down;
+} lie_cuda_qwen_modelopt_mx_shared_weights;
+lie_status lie_cuda_qwen_modelopt_mx_shared_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_mx_shared_weights *,lie_error *);
+typedef struct {
+    lie_cuda_qwen_modelopt_mx_shared_weights shared;
+    lie_cuda_qwen_modelopt_routed_weights routed;
+} lie_cuda_qwen_modelopt_mx_moe_weights;
+lie_status lie_cuda_qwen_modelopt_mx_moe_prepare(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_moe_weights *,lie_cuda_qwen_modelopt_mx_moe_weights *,lie_error *);
 /* Original three GPU -> CPU I64 checks; each concrete copy retires before the
  * existing C17 token/hash metadata check. This HOST synchronization belongs
  * specifically to original cold validation, never serving/inference. */

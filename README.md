@@ -1,12 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+The ModelOpt MoE weight route now also prepares the MXFP8 shared expert:
+gate/up and down keep their original E4M3 fragment order, E8M0 per-32 scales
+and 128-row padding. The composed source route loads router, shared face and
+routed experts in order. Block-FP8 shared faces and the model forward remain
+open; no CUDA build or inference result is claimed.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-mxfp8-shared-face-source--2026-10-09).
+
 The ModelOpt MoE source now also prepares the router and plain BF16 shared
 expert on the resident GPU queue. It preserves BF16 conversion, row-order
 concatenation and the shared expert's identity-scaled FP4 bit-table layout.
 The composed plain MoE route reads each routed projection's complete code,
 block-scale and tensor-scale arrays before packing any projection.
-The MXFP8 shared branch, complete ModelOpt loader and grouped forward are
+The block-FP8 shared branch, complete ModelOpt loader and grouped forward are
 still open; no CUDA compiler or model run was available locally.
 [Scope](docs/ALGORITHM-PARITY.md#modelopt-router-and-plain-shared-source--2026-10-09).
 
