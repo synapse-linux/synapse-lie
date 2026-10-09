@@ -80,7 +80,9 @@ stages the two fixture binaries. It checks current-boot registry, predecessor
 receipt, KFD, CPU temperature, memory and model stat identity; collects all
 three dumps per arm and runs a separate Python reviewer that compares raw
 F32 bytes. It records command exit codes, two owned-process retirement scans,
-collection hashes and a release or abort event before releasing all FDs.
+collection hashes and a release or abort event before releasing all FDs. After
+each child exits it waits up to 30 seconds for that child's KFD client to
+disappear; a foreign client or timeout is recorded as a failed command.
 The local mock window passed the stage-after-admission, review and release
 sequence without executing HIP. This is runner validation, not numerical
 evidence. Strix Point gave exact plan-specific NON USE; Q2/main and Qwen3.6

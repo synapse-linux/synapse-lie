@@ -21,6 +21,9 @@ receipt hash were verified read-only at 22:05 UTC, with empty KFD. A new
 SHA-frozen one-shot GLM component plan and runner are prepared locally. The
 runner acquires all five original leases and records admission before remote
 binary stage, correcting the ordering flaw in the earlier Q8 placement window.
+Its post-child KFD drain now distinguishes normal retirement, a foreign client
+and a bounded timeout; all three outcomes and a private CPU child pass local
+checks without executing HIP.
 An isolated mock window passed stage-after-admission, independent byte-review
 and release, without HIP execution. Strix Point replied with exact plan-specific
 NON USE; Q2/main and Qwen3.6 requests remain queued without replies. Therefore

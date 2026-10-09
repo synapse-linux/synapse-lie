@@ -98,6 +98,23 @@ def own_group_members(pgrp):
     return members
 
 
+def drain_owned_kfd(pid, timeout_seconds=30):
+    """Wait only for this finished child's GPU client to disappear."""
+    deadline = time.monotonic() + timeout_seconds
+    samples = []
+    while True:
+        sample = state(guard=False)
+        samples.append(sample)
+        clients = set(sample["kfd"])
+        if not clients:
+            return samples
+        if clients != {pid}:
+            raise RuntimeError(f"foreign KFD client after child exit: {sorted(clients)}")
+        if time.monotonic() >= deadline:
+            raise TimeoutError(f"owned KFD client {pid} did not retire")
+        time.sleep(0.2)
+
+
 def remote():
     fds = []
     admitted = False
@@ -254,8 +271,14 @@ def run_arm_staged(stage, plan, arm):
                 except subprocess.TimeoutExpired:
                     os.killpg(child.pid, signal.SIGKILL)
         code = child.wait()
+    post_kfd = []
+    try:
+        post_kfd = drain_owned_kfd(child.pid)
+    except BaseException as error:
+        reason = (reason + "; " if reason else "") + repr(error)
     put(evidence / f"{arm.lower()}.result.json", {"command": args, "exit_code": code,
-                                                   "guard_error": reason, "observations": observations})
+                                                   "guard_error": reason, "observations": observations,
+                                                   "post_child_kfd": post_kfd})
     assert code == 0 and reason is None, (arm, code, reason)
     assert pid_identity(child.pid) is None and not own_group_members(child.pid)
 

@@ -3,7 +3,7 @@
   "SPDX-License-Identifier": "MIT",
   "scope": "Local runner/source checks and read-only .157 handover; no GLM GPU run or remote stage",
   "plan_sha256": "2c3ddcff94c1d9e384722a9e507e19e67cbd8af36015331132936b4f52ab3ff5",
-  "runner_sha256": "95bd4bd54456de304b42396da6f567661fd23101f0194bac6a89f6825233480c",
+  "runner_sha256": "0368a54c532f1d85c99c078b8acd00cd74406689304e1fd28c92e92ad39c94a6",
   "fixture_sha256": "864038c4a72d0564aefcfb9179463d5a2757d86747527fbc43213f1c8c14b304",
   "local_checks": [
     {
@@ -23,6 +23,16 @@
       "command": "actual generated independent reviewer on synthetic equal dumps",
       "exit_code": 0,
       "result": "three exact sizes and bytes accepted"
+    },
+    {
+      "command": "drain_owned_kfd mock cases: own-client retirement, foreign-client rejection, owned-client timeout",
+      "exit_code": 0,
+      "result": "3/3 expected outcomes"
+    },
+    {
+      "command": "run_arm_staged with a private CPU-only child and mocked empty KFD",
+      "exit_code": 0,
+      "result": "child exit 0, post-child KFD empty, owned process retired"
     }
   ],
   "host_observation": {
