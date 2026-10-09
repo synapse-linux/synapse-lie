@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt reactive serial window control — 2026-10-09
+
+`lie_cuda_modelopt_flow` now connects one owned-table row future to the
+existing single-window stage/compute/commit entry. Start submits only the
+original n-gram IDs to the bounded mapped-row pipeline; advance polls that
+ticket and the pinned staging event without a blocking inference wait. It
+then queues the complete CUDA path and status reduction, arms the shared
+completion bridge, and reports output ready only after the completed status
+word is zero. A fault poisons the flow, and checked close drains its own
+partial queue before releasing borrowed metadata. The source follows the
+same per-window order as pinned `forward.py`; it introduces no HTTP contract
+or inference worker. The caller still owns the model, State, Buffers, scratch,
+table pipeline, collector and completion resources. Multi-segment/mixed
+windows, prompt kept-point cuts and runtime/serving integration remain open.
+Local strict C17 syntax passed. No original-weight CUDA run was performed.
+
 ## ModelOpt completed fault boundary — 2026-10-09
 
 The single-window submit path now requires a caller-owned, same-queue status

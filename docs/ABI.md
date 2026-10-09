@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_modelopt_flow` borrows one ModelOpt step descriptor, mapped-table
+pipeline and CUDA completion bridge. `start` returns accepted=0 without an
+inference submission if the row pipeline refuses admission. `advance` polls
+the row ticket and stage event, submits stage/compute/commit/status, arms the
+completion, then requires the copied status word to be zero before entering
+OUTPUT. `output` loans the completed compute descriptor until
+`output_retire`; all borrowed State, Buffer, scratch, table and status memory
+must outlive this flow. A failure poisons output/State and checked close
+drains submitted GPU work before releasing its metadata. It does not own a
+model loader or make an HTTP response. [Scope](ALGORITHM-PARITY.md#modelopt-reactive-serial-window-control--2026-10-09).
+
 ModelOpt step ABI 2 requires a `lie_cuda_status_collect_args` workspace.
 `lie_cuda_modelopt_faults_capacity` gives an upper descriptor bound before
 binding. The shared `lie_cuda_status_collector` owner budgets and allocates

@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+ModelOpt now has a C17 serial flow that waits reactively for n-gram table rows
+and GPU completion around the same stage/compute/commit path. It exposes an
+output only after the completed GPU diagnostic is zero. The caller still has
+to construct the actual model/State resources and connect clients.
+[Scope](docs/ALGORITHM-PARITY.md#modelopt-reactive-serial-window-control--2026-10-09).
+
 The ModelOpt single-window path now collects all GPU status words, including
 each layer's retained MoE fault and prompt attention's sticky tile fault, into
 one pinned result after the forward and accepted-prefix commit. Its outer

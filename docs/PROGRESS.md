@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt reactive serial window control — 2026-10-09
+
+A C17 flow owner now admits one serial text window, observes the reactive
+n-gram row ticket, retries staging only when its pinned copy is free, submits
+the existing ModelOpt compute/commit/status sequence and observes the CUDA
+completion before exposing output. It owns no second inference thread.
+Failures poison the flow and checked close drains its queue or waits for its
+own row ticket. Cold-loaded weights, State/Buffers and request admission are
+still external; no original-weight CUDA model or performance result exists
+for this path. Strict C17 syntax passed locally.
+
 ## ModelOpt completed fault boundary — 2026-10-09
 
 The ModelOpt single-window submission now requires preflighted status
