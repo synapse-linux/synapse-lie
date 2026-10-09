@@ -7,6 +7,9 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- The optional Harbor launcher loads and verifies its private compatibility
+  modules before Mini's Python startup hook imports them. Its trial reader
+  accepts Mini's explicit task namespace while preserving stop-on-failure.
 - Integrate the complete retained Q2 numerical provider with the current core,
   including optimized IQ2/Q2 prefill, HC/SSM kernels and scalar decode.
   `LIE_QWEN_Q2_OPTIMIZED` defaults to ON; OFF retains the format-only path.

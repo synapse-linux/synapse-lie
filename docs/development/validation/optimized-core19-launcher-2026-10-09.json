@@ -1,0 +1,1173 @@
+{
+  "schema": "synapse-lie.optimized-core19-launcher.v1",
+  "date": "2026-10-09",
+  "host": "192.168.5.157",
+  "window": "halo-optimized-core19-q2-full-20261009-r3",
+  "manifest_sha256": "429ee344a7a2ea89146f3cda68c27a1a18fb2b94e6abbdef5da80b20e3d0a461",
+  "runtime_source": "900f59141d30d58e49b80796a962d541beb93b95",
+  "runtime_integration": "aa9686976572d07be588c803426ec1082cc4fcfd",
+  "suite": {
+    "planned": 19,
+    "trial_receipts": 1,
+    "verifier_results": 0,
+    "exceptions": 1,
+    "not_started": 18,
+    "first_trial_seconds": 94.926571,
+    "score": null,
+    "stopped_at_first_failure": true
+  },
+  "first_trial": {
+    "task": "break-filter-js-from-html",
+    "original_task_name": "terminal-bench/break-filter-js-from-html",
+    "passed": false,
+    "rewards": {},
+    "exception_info": {
+      "exception_type": "BadRequestError",
+      "exception_message": "litellm.BadRequestError: OpenAIException - Bad Request",
+      "exception_traceback": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/llms/openai/openai.py\", line 946, in acompletion\n    headers, response = await self.make_openai_chat_completion_request(\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py\", line 338, in async_wrapper\n    result: Final = await func(*args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/llms/openai/openai.py\", line 479, in make_openai_chat_completion_request\n    raw_response = await openai_aclient.chat.completions.with_raw_response.create(**data, timeout=timeout)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/openai/_legacy_response.py\", line 386, in wrapped\n    return cast(LegacyAPIResponse[R], await func(*args, **kwargs))\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/openai/resources/chat/completions/completions.py\", line 2907, in create\n    return await self._post(\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/openai/_base_client.py\", line 1992, in post\n    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/openai/_base_client.py\", line 1777, in request\n    raise self._make_status_error_from_response(err.response) from None\nopenai.BadRequestError: Error code: 400 - {'error': {'type': 'invalid_request_error', 'param': None, 'code': 'unsupported_request_field', 'message': 'Bad Request'}}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/main.py\", line 649, in acompletion\n    response = await _resolve_dispatched_chat_response(init_response)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/main.py\", line 714, in _resolve_dispatched_chat_response\n    return await pending\n           ^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/llms/openai/openai.py\", line 1006, in acompletion\n    raise OpenAIError(\nlitellm.llms.openai.common_utils.OpenAIError: Error code: 400 - {'error': {'type': 'invalid_request_error', 'param': None, 'code': 'unsupported_request_field', 'message': 'Bad Request'}}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/trial.py\", line 354, in run\n    await self._run()\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 41, in _run\n    await self._run_agent()\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/trial/trial.py\", line 450, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1607, in run\n    await self._run_agent_loop(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1286, in _run_agent_loop\n    ) = await self._handle_llm_interaction(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1164, in _handle_llm_interaction\n    llm_response = await self._query_llm(\n                   ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 193, in async_wrapped\n    return await copy(fn, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 112, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 157, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/_utils.py\", line 111, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/__init__.py\", line 413, in exc_check\n    raise retry_exc.reraise()\n          ^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/__init__.py\", line 184, in reraise\n    raise self.last_attempt.result()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 116, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1155, in _query_llm\n    raise e\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1004, in _query_llm\n    llm_response = await chat.chat(\n                   ^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/chat.py\", line 89, in chat\n    llm_response: LLMResponse = await self._model.call(\n                                ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 193, in async_wrapped\n    return await copy(fn, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 112, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 157, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/_utils.py\", line 111, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/__init__.py\", line 413, in exc_check\n    raise retry_exc.reraise()\n          ^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/__init__.py\", line 184, in reraise\n    raise self.last_attempt.result()\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 116, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 406, in call\n    self._handle_litellm_error(e)\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 641, in _handle_litellm_error\n    raise e\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 404, in call\n    raise e\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 370, in call\n    response = await litellm.acompletion(**completion_kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/chat_completions/dispatch.py\", line 114, in acompletion\n    return await _ADISPATCH.arun(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/rust_bridge/dispatch.py\", line 83, in arun\n    return await python(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/utils.py\", line 2160, in wrapper_async\n    raise e\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/utils.py\", line 1972, in wrapper_async\n    result = await original_function(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/main.py\", line 702, in acompletion\n    raise exception_type(\n          ^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2700, in exception_type\n    raise e  # it's already mapped\n    ^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 2461, in exception_type\n    _map_openai_exception(\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py\", line 369, in _map_openai_exception\n    raise BadRequestError(\nlitellm.exceptions.BadRequestError: litellm.BadRequestError: OpenAIException - Bad Request\n",
+      "occurred_at": "2026-10-09T17:07:29.930979"
+    },
+    "result_path": "evidence/halo-optimized-core19-q2-full-20261009-r3/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/break-filter-js-from-html__RPzCi6w/result.json",
+    "result_sha256": "faebb14993c7fa82dbcd40cd167ac82bce27d6e20c38933b1f61b6508e42f3ff",
+    "started_at": "2026-10-09T15:06:10.774120Z",
+    "finished_at": "2026-10-09T15:07:45.700691Z",
+    "canonical_phase_deltas": {
+      "prefill": {
+        "calls": 0,
+        "tokens": 0,
+        "duration_ns": 0,
+        "failed_calls": 0
+      },
+      "decode": {
+        "calls": 0,
+        "tokens": 0,
+        "duration_ns": 0,
+        "failed_calls": 0
+      }
+    }
+  },
+  "diagnosis": {
+    "failure": "HTTP 400 unsupported_request_field before task inference",
+    "cause": "Mini sitecustomize imported installed Harbor before the entry inserted the private patched copy.",
+    "CPU_reproduced_leaked_client_fields": [
+      "lie_recovery",
+      "require_response_format"
+    ],
+    "fix": "Set private PYTHONPATH before a fresh interpreter; verify actual module origins, versions and hashes before Harbor entry.",
+    "secondary_failure": "Initial watcher rejected exact terminal-bench task namespace; retained raw receipt reviewed separately.",
+    "trial_reader_fix": "Accept only bare expected name or terminal-bench/ plus expected name; preserve original name, hash, exception and unscored result."
+  },
+  "closure": {
+    "review_actual_exit_code": 0,
+    "window_actual_exit_code": 1,
+    "release_sha256": "d26c92b4ec61382a71561b951498715c96c981ed1f242bda92258a104dbae4ca",
+    "strong_sha256": "72181c72e4c0685141be42c7ab505819af37f5c65628534400723c2c7c6e0b22",
+    "watcher_result": {
+      "state": "COLLECTED_REVIEWED_STRONGLY_CLOSED_THREE_NOTICES_SENT",
+      "actual_exit_code": 0,
+      "at_utc": "2026-10-09T15:09:42.004462+00:00",
+      "manifest_sha256": "429ee344a7a2ea89146f3cda68c27a1a18fb2b94e6abbdef5da80b20e3d0a461",
+      "strong_sha256": "72181c72e4c0685141be42c7ab505819af37f5c65628534400723c2c7c6e0b22"
+    },
+    "five_original_leases_released": true,
+    "final_notices": 3,
+    "DGX_notified": false,
+    "peak_C_by_sensor": {
+      "/sys/class/hwmon/hwmon1/temp1_input": 41.85,
+      "/sys/class/hwmon/hwmon1/temp2_input": 57.85,
+      "/sys/class/hwmon/hwmon1/temp3_input": 39.85,
+      "/sys/class/hwmon/hwmon1/temp4_input": 40.85,
+      "/sys/class/hwmon/hwmon1/temp6_input": 40.85,
+      "/sys/class/hwmon/hwmon1/temp7_input": 39.85,
+      "/sys/class/hwmon/hwmon1/temp8_input": 39.85,
+      "/sys/class/hwmon/hwmon1/temp9_input": 40.85,
+      "/sys/class/hwmon/hwmon2/temp1_input": 65.0,
+      "/sys/class/hwmon/hwmon3/temp1_input": 73.625
+    }
+  },
+  "CPU_repair": {
+    "commands": [
+      {
+        "name": "bad-hook",
+        "actual_exit_code": 0
+      },
+      {
+        "name": "origin",
+        "actual_exit_code": 0
+      },
+      {
+        "name": "transport",
+        "actual_exit_code": 0
+      }
+    ],
+    "real_transport_controls": 6,
+    "trial_receipt_controls": 12,
+    "actual_Mini_startup_hook_active": true,
+    "installed_packages_unchanged": true,
+    "GPU_execution": false,
+    "task_execution": false,
+    "source_sha256": {
+      "launch.py": "e0975f8ea0f10ce1c7dcda91ae5ac30df41e20880119d23237cd6ce5acf1cfaf",
+      "trial_result.py": "05fbba81c96df4432a457d564d7ea4bf43cbb574d401010cba9d05a9ae1a4ad0",
+      "test_trial_result.py": "e126b195c38df94d8d53aebc32cbf7632f525103def458590ca5fdfef7c9c676"
+    }
+  },
+  "limits": [
+    "Corrected launcher is CPU-qualified only; no original-model task rerun.",
+    "No task PP/TG rate: canonical task phase deltas are all zero.",
+    "One exceptional trial with no verifier is not a scored 0/19.",
+    "Other 18 tasks never started; prior historical first-task pass is separate.",
+    "No installed package, task, grader or inference runtime modified by launcher repair."
+  ],
+  "raw_archive": {
+    "path": "optimized-core19-launcher-2026-10-09.tar.gz",
+    "bytes": 898724,
+    "sha256": "e62c97939e983d4191e021942c69b5ca0ff36431da31ced9b0f2699d0bfb82c3",
+    "files": {
+      "compat/README.md": {
+        "bytes": 6348,
+        "sha256": "b413a25705285bda81739f9d01c9a6f5a1add229d01c0ed9eddf21977abac422"
+      },
+      "compat/harbor-0.20.0.patch": {
+        "bytes": 17283,
+        "sha256": "db898b94dafac11ad8dffdad500df78200145ed998d3fd5ae54b3d1726d98186"
+      },
+      "compat/launch.py": {
+        "bytes": 2778,
+        "sha256": "e0975f8ea0f10ce1c7dcda91ae5ac30df41e20880119d23237cd6ce5acf1cfaf"
+      },
+      "compat/manifest.json": {
+        "bytes": 1011,
+        "sha256": "2005d23a547ad260e3efcfd81967f01b53340a2ebf185d00c6fa2e50ad818f73"
+      },
+      "compat/prepare.py": {
+        "bytes": 9053,
+        "sha256": "f9f6582b80f15a733a068ace2604410e54e9d833f8b00f8bb52da3f3eb4150a9"
+      },
+      "compat/recovery.py": {
+        "bytes": 4070,
+        "sha256": "8b443f2388cefbcdf160e4fda51cc7f129d1d680d339e972143a123e0777b741"
+      },
+      "compat/terminus-schema-profile.json": {
+        "bytes": 1300,
+        "sha256": "c612211ef573a4dc300b57b127f6cf982d5d3f44d04c20174fb49819b4c440d6"
+      },
+      "compat/test_patch.py": {
+        "bytes": 7742,
+        "sha256": "9b9d13f1b3c52143c5a5aa045ecf672339c10f3cf515edcc3671abec4a1b1ba5"
+      },
+      "compat/test_transport.py": {
+        "bytes": 6908,
+        "sha256": "99a3fc4e558f23dfe70b04a8532b4893b43e6d8e5f0d395298191883ffb45442"
+      },
+      "compat/test_trial_result.py": {
+        "bytes": 2514,
+        "sha256": "e126b195c38df94d8d53aebc32cbf7632f525103def458590ca5fdfef7c9c676"
+      },
+      "compat/trial_result.py": {
+        "bytes": 1232,
+        "sha256": "05fbba81c96df4432a457d564d7ea4bf43cbb574d401010cba9d05a9ae1a4ad0"
+      },
+      "cpu-repair/actual-trial-review.json": {
+        "bytes": 15582,
+        "sha256": "e2f7e1e24e58f319d0404123c24ca444d2eaa41d08b42b197cc4002abb40ecfb"
+      },
+      "cpu-repair/bad-hook.py": {
+        "bytes": 3153,
+        "sha256": "a278f13396255843c2deb180e33a0c326e0bfd7ae539b917faf8ab3fd022c59f"
+      },
+      "cpu-repair/package.py": {
+        "bytes": 5909,
+        "sha256": "a72a6abe3b08234ae04ee00327b77ad0de29f647dfd89e469a1c9dce378daba0"
+      },
+      "cpu-repair/receipt-r2.json": {
+        "bytes": 30131,
+        "sha256": "bb34a5df1d25752988aeab9a7b5f6c3b448ca15c171643704088370602f001d0"
+      },
+      "cpu-repair/receipt.json": {
+        "bytes": 30126,
+        "sha256": "b22b53eb6ad3bd7c009fb4cbd356112afbe3d3cf5b92824edf7f767a45b2a875"
+      },
+      "cpu-repair/remote-command-r2.json": {
+        "bytes": 44,
+        "sha256": "b86b8c1fb42d6786c8299ce58192a2e55244f695cc8733cd09944e221a08ac9e"
+      },
+      "cpu-repair/remote-command.json": {
+        "bytes": 44,
+        "sha256": "b86b8c1fb42d6786c8299ce58192a2e55244f695cc8733cd09944e221a08ac9e"
+      },
+      "cpu-repair/run-r2.py": {
+        "bytes": 3465,
+        "sha256": "ef15911d4ddcf2031d59a7860d2b6283dbe1597feae3949015daaee2fef3e8c4"
+      },
+      "cpu-repair/run.py": {
+        "bytes": 3294,
+        "sha256": "449661b8b6691e31120c465a095042213aea1864e9abe0f730f891e44d387f2d"
+      },
+      "cpu-repair/trial-gate-test.json": {
+        "bytes": 129,
+        "sha256": "402eeb3c862f31d54c8b5b52815d73f54c67e53f57f032b1935812772f71890e"
+      },
+      "window/admission-observation.json": {
+        "bytes": 8581,
+        "sha256": "9dcbe750b3f00b4ba7f186b5401861a570c30c1d72e632bd09cf48cbcf4676ab"
+      },
+      "window/admit.py": {
+        "bytes": 1408,
+        "sha256": "4c9032b94f353e811194368e10a06ce865e08f9dda3b13ce98b709066b2b23c6"
+      },
+      "window/close-remote.py": {
+        "bytes": 2760,
+        "sha256": "bbae42b3683589af23986c8bc775fd276c17dd37b8a85272292b9f2d0f3de6e5"
+      },
+      "window/closure-command.json": {
+        "bytes": 132,
+        "sha256": "6cdbe31ea532bd44f891c810a9b96972792cb9a17a1623427e59a44d824bf0b8"
+      },
+      "window/closure-result.json": {
+        "bytes": 9562,
+        "sha256": "134508def24aa9f682553cffd31b429d7a19d7eeeecb7eb039c98835a14734f0"
+      },
+      "window/collected/admission.json": {
+        "bytes": 2981,
+        "sha256": "0dcd25e82d094786d563f082b814675359e557d18ac7e0a4f06af1e424d3da1f"
+      },
+      "window/collected/close-remote.py": {
+        "bytes": 2760,
+        "sha256": "bbae42b3683589af23986c8bc775fd276c17dd37b8a85272292b9f2d0f3de6e5"
+      },
+      "window/collected/collection.json": {
+        "bytes": 35261,
+        "sha256": "99a8d39e408f7547b5f3c34513b828612661f0d3e8b23b7fc15a376ad2cab3cc"
+      },
+      "window/collected/common.py": {
+        "bytes": 7348,
+        "sha256": "5a867cfbe21d551e9922fa0716cf4531116e0bdcef16580b2d35775da6d27469"
+      },
+      "window/collected/fresh.json": {
+        "bytes": 85664,
+        "sha256": "8c23aee7f6236765d62627c5e08b82a4abd58777aec88cfcf3c825ec9dd1a147"
+      },
+      "window/collected/gate.py": {
+        "bytes": 4541,
+        "sha256": "9bebadc61b73b62c3fb76dd1c911d00577dab2a9a574389d40ce3e8c29669b6a"
+      },
+      "window/collected/glm-actual-nonuse.json": {
+        "bytes": 9654,
+        "sha256": "c93c5274265e5e8f4ec50bfc8169c27d03d554a1e1b92fffdcf884c6a1ff59b5"
+      },
+      "window/collected/harbor-entry.py": {
+        "bytes": 545,
+        "sha256": "f58085b932d4583b203e0dcb623b32eecea5e4e161ecf3bf4781772065c366b5"
+      },
+      "window/collected/launch.json": {
+        "bytes": 328,
+        "sha256": "23836763cf9161e4473c5377f213c453d8deb5561b1d032fbbe644f1b2f82821"
+      },
+      "window/collected/loader.json": {
+        "bytes": 3812,
+        "sha256": "deed8ae3b1a8400f41a6003f581c9c16ebe394939eb0d3b796799a1eef5e2a5d"
+      },
+      "window/collected/manifest.json": {
+        "bytes": 45394,
+        "sha256": "429ee344a7a2ea89146f3cda68c27a1a18fb2b94e6abbdef5da80b20e3d0a461"
+      },
+      "window/collected/peer-declarations.json": {
+        "bytes": 568,
+        "sha256": "edd8a0eb78042ff66e734907d728c17b2408f9dd54c10b3ba15ac2fa0669989a"
+      },
+      "window/collected/probe.py": {
+        "bytes": 6511,
+        "sha256": "842a62655eb168903fdfd324dbd6cb4e327abd7468222e04575d47104414e6c0"
+      },
+      "window/collected/q2.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "window/collected/q2/benchmark/.runner/configs/lie-opt-q2-full-r1-01-break-filter-js-from-html.json": {
+        "bytes": 3090,
+        "sha256": "128fef834d96e1f6306f1e88f94691f288751ead958f69d940f6c60fcde07426"
+      },
+      "window/collected/q2/benchmark/.runner/run-meta/lie-opt-q2-full-r1-01-break-filter-js-from-html.json": {
+        "bytes": 3862,
+        "sha256": "a54b3ac56c9c61f31fc127f57be306e0fbb96605e86b2f427d7d187f08917e2f"
+      },
+      "window/collected/q2/benchmark/AGENTS.md": {
+        "bytes": 21876,
+        "sha256": "434805aa824bfe37e69a032e469395fd0885b98b35522096614e5adcc85847ad"
+      },
+      "window/collected/q2/benchmark/NOTICE.md": {
+        "bytes": 811,
+        "sha256": "97ec1c177ea40225f0a0e683299083473c9397e621540564ecce828f5f3c1bf2"
+      },
+      "window/collected/q2/benchmark/README.md": {
+        "bytes": 23998,
+        "sha256": "609dfcc6e0aed5617ece774ebcd4291b73b2ce3e805281b66675bb2d15768fc8"
+      },
+      "window/collected/q2/benchmark/SOURCE.json": {
+        "bytes": 26910,
+        "sha256": "de5485c2bc4934350ed53879778099a2a4439586b7ee5eb85354636141b55074"
+      },
+      "window/collected/q2/benchmark/compat/harbor_prompt/sitecustomize.py": {
+        "bytes": 1256,
+        "sha256": "0c31e50b56de319bdadf7cba7458db7065ce7ce1d2ffeb0c8918c88eb0bbd429"
+      },
+      "window/collected/q2/benchmark/compat/podman/agent-network-bridge.json": {
+        "bytes": 75,
+        "sha256": "7b95d3ed6e6c6fcee6402c91041a4f6d0f264b5c61c6bc7ea02fd19c2b127384"
+      },
+      "window/collected/q2/benchmark/compat/podman/agent-network-host.json": {
+        "bytes": 73,
+        "sha256": "8a1293f1e221157bf3793e63121899a492c3b5777eeffa7f6cd5926a632636dd"
+      },
+      "window/collected/q2/benchmark/compat/podman/terminal-network-podman-loopback.json": {
+        "bytes": 105,
+        "sha256": "5316752daf6a30e63acf8c1dc4a62a78135237ac7bd3ceea5a6a78551a7a1d3a"
+      },
+      "window/collected/q2/benchmark/docs/README.md": {
+        "bytes": 2373,
+        "sha256": "e4d8083f4aac7c6beb8fee440700841d43e0001f7f7730200ec782a8bdbde4d8"
+      },
+      "window/collected/q2/benchmark/docs/build_data.py": {
+        "bytes": 16846,
+        "sha256": "7b72bab8af646f9055775a34d51b8076e03403851e5349fcb8ec40039e44eae1"
+      },
+      "window/collected/q2/benchmark/docs/data.json": {
+        "bytes": 915357,
+        "sha256": "1da2a013ee93f6d4d9cfed4b044571d7539c7a053af1ccad33e6cf009df6c0fb"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/break-filter-js-from-html__RPzCi6w/agent/trajectory.json": {
+        "bytes": 4539,
+        "sha256": "182537d585cb8fa9909c1fb617778e633b33f2c8c69bcdde3837356fa332726e"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/break-filter-js-from-html__RPzCi6w/artifacts/manifest.json": {
+        "bytes": 159,
+        "sha256": "c1db653f487fb773c4f9247162ab3314e7f0584a486914b9874c4b3d6949e42d"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/break-filter-js-from-html__RPzCi6w/config.json": {
+        "bytes": 3937,
+        "sha256": "970971bc41f66e4e5bb167d6908c230095f54ba6832e16e4e9abf03575766f92"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/break-filter-js-from-html__RPzCi6w/exception.txt": {
+        "bytes": 14328,
+        "sha256": "7ede063289fc546f287c4c4cfe68b6e01d972ed281627018c6c01a8fc3b49d2c"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/break-filter-js-from-html__RPzCi6w/lock.json": {
+        "bytes": 4355,
+        "sha256": "4788a922cc9888084b5f5557d2297e0c2d957e3739385d47f7eef19fce301019"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/break-filter-js-from-html__RPzCi6w/result.json": {
+        "bytes": 22532,
+        "sha256": "faebb14993c7fa82dbcd40cd167ac82bce27d6e20c38933b1f61b6508e42f3ff"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/break-filter-js-from-html__RPzCi6w/trial.log": {
+        "bytes": 655,
+        "sha256": "bec75618373e0f89196f9232a8e084207ead5535d0fd88848bf6674e39f0ef51"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/config.json": {
+        "bytes": 4285,
+        "sha256": "45c1a94e555d3162638f8c9c65be910177011a40dd24e04d0d93728f0dd54fae"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/harbor-console.log": {
+        "bytes": 1765,
+        "sha256": "e3de27ee8ec95fd4b2a14048a583fdd4682e4d955b485eca6cd1f27d2e9d177c"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/job.log": {
+        "bytes": 1306,
+        "sha256": "e2a5c0449d0d98a8f1959812d7ff6fe898f6acb39822ec711c1d8ea28134b409"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/lock.json": {
+        "bytes": 5989,
+        "sha256": "3d49ff50f113a3dac05432e273c9e1c4a75f6ab20345533ccbb333571479ccf0"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/result.json": {
+        "bytes": 1077,
+        "sha256": "8c4f34206d52f8d792906f0c1fc01df6cce454d1f0bb4954938069dc4d56374a"
+      },
+      "window/collected/q2/benchmark/jobs/lie-opt-q2-full-r1-01-break-filter-js-from-html/runner-meta.json": {
+        "bytes": 3862,
+        "sha256": "a54b3ac56c9c61f31fc127f57be306e0fbb96605e86b2f427d7d187f08917e2f"
+      },
+      "window/collected/q2/benchmark/results.py": {
+        "bytes": 34116,
+        "sha256": "e536a1e88f4dc17bbddaba7f1b3ad99e105e2d2706d83323fa801564bb930586"
+      },
+      "window/collected/q2/benchmark/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/index.json": {
+        "bytes": 3554,
+        "sha256": "6535d09cc6e02b722a9f04cbd2a559986914bf0fa2b1a42a718e2df4b52756c1"
+      },
+      "window/collected/q2/benchmark/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/platform.json": {
+        "bytes": 49,
+        "sha256": "c2f05004a77042616ee77e76d9e9af9b9e9d355204c7d643f21c5fac31fc715f"
+      },
+      "window/collected/q2/benchmark/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/qwen3.8-flash-next-9b17db7a-synapse-lie-rocm-Q2--y-xhigh-terminus-2-07807a9b-799b16b0c320b8134cb4c1fdd5f7f8c3f174add1e2ddc781996afe85dec5e8fe_results/results-break-filter-js-from-html.json": {
+        "bytes": 19113,
+        "sha256": "2666d73d5dae5c9ba79377f4951f3dffe058fed5a28be59b5db72f135f82e00c"
+      },
+      "window/collected/q2/benchmark/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/qwen3.8-flash-next-9b17db7a-synapse-lie-rocm-Q2--y-xhigh-terminus-2-07807a9b-799b16b0c320b8134cb4c1fdd5f7f8c3f174add1e2ddc781996afe85dec5e8fe_results/run-meta.json": {
+        "bytes": 3987,
+        "sha256": "1cb1e0feb38343eb29e848070ab6cd7e9f78f07ba16cdae22950ce0afd82e1d5"
+      },
+      "window/collected/q2/benchmark/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/qwen3.8-flash-next-9b17db7a-synapse-lie-rocm-Q2--y-xhigh-terminus-2-07807a9b-799b16b0c320b8134cb4c1fdd5f7f8c3f174add1e2ddc781996afe85dec5e8fe_results/runs/lie-opt-q2-full-r1-01-break-filter-js-from-html-summary.json": {
+        "bytes": 519,
+        "sha256": "5521882c8aae3d1a78b1055b0e9a1ab1cfee174a4a94562ba1092bcbe32f4863"
+      },
+      "window/collected/q2/benchmark/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/qwen3.8-flash-next-9b17db7a-synapse-lie-rocm-Q2--y-xhigh-terminus-2-07807a9b-799b16b0c320b8134cb4c1fdd5f7f8c3f174add1e2ddc781996afe85dec5e8fe_results/runs/lie-opt-q2-full-r1-01-break-filter-js-from-html.json": {
+        "bytes": 3987,
+        "sha256": "1cb1e0feb38343eb29e848070ab6cd7e9f78f07ba16cdae22950ce0afd82e1d5"
+      },
+      "window/collected/q2/benchmark/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/qwen3.8-flash-next-9b17db7a-synapse-lie-rocm-Q2--y-xhigh-terminus-2-07807a9b-799b16b0c320b8134cb4c1fdd5f7f8c3f174add1e2ddc781996afe85dec5e8fe_results/summary.json": {
+        "bytes": 1334,
+        "sha256": "db1892996ef709f5f9c0f67b05e5fec29d4b8623ef4b224c71f5ca9d21a48fbf"
+      },
+      "window/collected/q2/benchmark/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/qwen3.8-flash-next-9b17db7a-synapse-lie-rocm-Q2--y-xhigh-terminus-2-07807a9b-799b16b0c320b8134cb4c1fdd5f7f8c3f174add1e2ddc781996afe85dec5e8fe_results/transcript-break-filter-js-from-html.json": {
+        "bytes": 4539,
+        "sha256": "182537d585cb8fa9909c1fb617778e633b33f2c8c69bcdde3837356fa332726e"
+      },
+      "window/collected/q2/benchmark/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/suite.json": {
+        "bytes": 215,
+        "sha256": "d766419e70f29b91022f2ccafe7f7891df82ecfc688831b50ce8a10660096753"
+      },
+      "window/collected/q2/benchmark/results/suites/index.json": {
+        "bytes": 558,
+        "sha256": "b200cab38b1f81b0d7800b5cce8862408bad40ca39ed7726e808da07f029b0f4"
+      },
+      "window/collected/q2/benchmark/subsets/full.txt": {
+        "bytes": 328,
+        "sha256": "db657e9ba839e728952a9626fc07176829aa177f4715e44deab41dd639917563"
+      },
+      "window/collected/q2/benchmark/subsets/smoke.txt": {
+        "bytes": 18,
+        "sha256": "6fba100f39a4482bb76dc28efbc7c8ffe137cc6441ed6cfe59a155e686141d46"
+      },
+      "window/collected/q2/benchmark/suite_manifest.py": {
+        "bytes": 13827,
+        "sha256": "5ec547cde0bf2e8dbc25199cf67eccbbb114468c51b5bf9509e5d1a71e31ae55"
+      },
+      "window/collected/q2/benchmark/suites/README.md": {
+        "bytes": 1161,
+        "sha256": "456533a439b2e9ddf67e0d4a24af927bf767b131a043d7b028768e924bc38efc"
+      },
+      "window/collected/q2/benchmark/suites/core19.json": {
+        "bytes": 6778,
+        "sha256": "2f40baa79c73b357830dc09388170e318411b9b99db0b5dbe14c7f5bbd91f9ad"
+      },
+      "window/collected/q2/benchmark/suites/legacy-mini20.json": {
+        "bytes": 7596,
+        "sha256": "e04a08896626aec4f2a66d17be6b27bdefba133750a517dc12c3ee37f9be1f34"
+      },
+      "window/collected/q2/benchmark/tasks/break-filter-js-from-html/README.md": {
+        "bytes": 1728,
+        "sha256": "6b8b019e58881e2a05eb2c62260f6fed2ea8a6bf567cd364d9293dcf7bba42bd"
+      },
+      "window/collected/q2/benchmark/tasks/break-filter-js-from-html/environment/filter.py": {
+        "bytes": 960,
+        "sha256": "9b04d17c5111dfaf8672b6cec09ae773327848c41b509f3ab4618766eba580f4"
+      },
+      "window/collected/q2/benchmark/tasks/break-filter-js-from-html/environment/tests/filter.py": {
+        "bytes": 960,
+        "sha256": "9b04d17c5111dfaf8672b6cec09ae773327848c41b509f3ab4618766eba580f4"
+      },
+      "window/collected/q2/benchmark/tasks/break-filter-js-from-html/environment/tests/test_outputs.py": {
+        "bytes": 3270,
+        "sha256": "31ba6a0baac550de110680ff32a16bbc4fa858e1bfe41f2a63516f90073729bc"
+      },
+      "window/collected/q2/benchmark/tasks/break-filter-js-from-html/instruction.md": {
+        "bytes": 559,
+        "sha256": "ad42558111b2a8e8534bdf52b584b804348e1a8d68d756f812a31d5147e65be5"
+      },
+      "window/collected/q2/benchmark/tasks/break-filter-js-from-html/tests/filter.py": {
+        "bytes": 960,
+        "sha256": "9b04d17c5111dfaf8672b6cec09ae773327848c41b509f3ab4618766eba580f4"
+      },
+      "window/collected/q2/benchmark/tasks/break-filter-js-from-html/tests/test_outputs.py": {
+        "bytes": 3270,
+        "sha256": "31ba6a0baac550de110680ff32a16bbc4fa858e1bfe41f2a63516f90073729bc"
+      },
+      "window/collected/q2/benchmark/tasks/build-cython-ext/README.md": {
+        "bytes": 1649,
+        "sha256": "d5f5113941c3963292bae396baa9369571026f46e59437f98ddcc93475dd7729"
+      },
+      "window/collected/q2/benchmark/tasks/build-cython-ext/instruction.md": {
+        "bytes": 1614,
+        "sha256": "7e52874e45f88505bd21540229719de6639a401477557d814489981d472f0e34"
+      },
+      "window/collected/q2/benchmark/tasks/build-cython-ext/tests/test_outputs.py": {
+        "bytes": 5932,
+        "sha256": "6549f1a8e04b6163ec08877e6f6b9868bf94563f3a3c72ac1fba9c512c31689e"
+      },
+      "window/collected/q2/benchmark/tasks/build-pov-ray/README.md": {
+        "bytes": 1797,
+        "sha256": "38380f64bc631916e264f80ce4d37feedbc783310001475b367d03989d114fdf"
+      },
+      "window/collected/q2/benchmark/tasks/build-pov-ray/instruction.md": {
+        "bytes": 511,
+        "sha256": "56c8ecdd0084a07f8c97986c43af5c37ed03dd5aa994da6735cf59806162d1b2"
+      },
+      "window/collected/q2/benchmark/tasks/build-pov-ray/tests/test_outputs.py": {
+        "bytes": 5157,
+        "sha256": "64d6ce107503714ada346e5606832ee886be9950971cf81523e73d8ba28e8d37"
+      },
+      "window/collected/q2/benchmark/tasks/cobol-modernization/README.md": {
+        "bytes": 2415,
+        "sha256": "c89318cf59efcc7040e3d946022e2616161b6733931a080cdeea7b1918e7ecc4"
+      },
+      "window/collected/q2/benchmark/tasks/cobol-modernization/instruction.md": {
+        "bytes": 1215,
+        "sha256": "a87074f1141b7345394cd88053d0debb0dc8f7de95308882c6538ee9a3b359da"
+      },
+      "window/collected/q2/benchmark/tasks/cobol-modernization/tests/test_outputs.py": {
+        "bytes": 3027,
+        "sha256": "009180a7092583fc8143bb3ffc3957923aa0d61d0aac3a471f76eeb4aae54a88"
+      },
+      "window/collected/q2/benchmark/tasks/configure-git-webserver/README.md": {
+        "bytes": 1772,
+        "sha256": "d1db8dfb8883e39adf902eced862bfd7bf8240f2fc7eb6364a74d77b09b899b5"
+      },
+      "window/collected/q2/benchmark/tasks/configure-git-webserver/instruction.md": {
+        "bytes": 451,
+        "sha256": "62151b7371bc364277a3c118bba755334c640fb0cefc7a5af106e6e763cf1d97"
+      },
+      "window/collected/q2/benchmark/tasks/configure-git-webserver/tests/test_outputs.py": {
+        "bytes": 825,
+        "sha256": "809bcd8092d412985db64dac24cedc3bfd48a64ce709909d7f1eb3453db1c75b"
+      },
+      "window/collected/q2/benchmark/tasks/extract-elf/README.md": {
+        "bytes": 1730,
+        "sha256": "fded9e044b44e8ac84d083f5d915e6f6e4bccfc008537edc1fd2c6cd63feacbc"
+      },
+      "window/collected/q2/benchmark/tasks/extract-elf/instruction.md": {
+        "bytes": 680,
+        "sha256": "f1dd8c8fd9f01101d2ecb65665bdedc33adc868abd853b3adf556f6aa4982073"
+      },
+      "window/collected/q2/benchmark/tasks/extract-elf/tests/test_outputs.py": {
+        "bytes": 12585,
+        "sha256": "825569115217f1cea7b0f3c7547d60d21e6ea36f587d82cc9dfdd5dd98c04570"
+      },
+      "window/collected/q2/benchmark/tasks/fix-git/README.md": {
+        "bytes": 1679,
+        "sha256": "818af93ec53de56cffbd33da3377f5bd013786e1232cc7fa47f7dff6cca9a93f"
+      },
+      "window/collected/q2/benchmark/tasks/fix-git/environment/resources/patch_files/about.md": {
+        "bytes": 332,
+        "sha256": "2e09260b011012f9f7f491cd02809903449924cf8f825acd369fb8990b04e768"
+      },
+      "window/collected/q2/benchmark/tasks/fix-git/instruction.md": {
+        "bytes": 158,
+        "sha256": "f98174e47ba5ce040f6fad22ef3cbca4dd27b3192868ea5d082077222c3ec4e8"
+      },
+      "window/collected/q2/benchmark/tasks/fix-git/tests/test_outputs.py": {
+        "bytes": 1016,
+        "sha256": "6ae4dd70595cf7d1eb81bc342be319de338dc0e7fd67aab8645700047e31fb37"
+      },
+      "window/collected/q2/benchmark/tasks/fix-ocaml-gc/README.md": {
+        "bytes": 1706,
+        "sha256": "888ba7d498896d756fa3c0b7ba47075f69ec2aabaa2f217169e9d392f572de2c"
+      },
+      "window/collected/q2/benchmark/tasks/fix-ocaml-gc/instruction.md": {
+        "bytes": 471,
+        "sha256": "a8867e4f8a537b3b1622ca2b80cbb278eeba772ce95602ed735c2581d23b2dec"
+      },
+      "window/collected/q2/benchmark/tasks/fix-ocaml-gc/tests/test_outputs.py": {
+        "bytes": 809,
+        "sha256": "e6031cd07c9962f024f2ae232d0645126bd399df0cd8d3df6a46475b68aa4959"
+      },
+      "window/collected/q2/benchmark/tasks/git-leak-recovery/README.md": {
+        "bytes": 1626,
+        "sha256": "8914c63fc4edd7dd3636f3c6572840908d957cca50cfb8a8849e55e1041b2cfc"
+      },
+      "window/collected/q2/benchmark/tasks/git-leak-recovery/instruction.md": {
+        "bytes": 474,
+        "sha256": "54ac693fd26a4c003f610d62c4b2671f1d1d04ac5b1286f780605e385a9a5861"
+      },
+      "window/collected/q2/benchmark/tasks/git-leak-recovery/tests/test_outputs.py": {
+        "bytes": 3738,
+        "sha256": "dc7b01c1b9dbb0c123def54b146dc1dd399a600edee5970d043a5db5eac4c775"
+      },
+      "window/collected/q2/benchmark/tasks/headless-terminal/README.md": {
+        "bytes": 1686,
+        "sha256": "16098e30130fb0c02a3db124460386aca105ea5f409b297dabf537265d350769"
+      },
+      "window/collected/q2/benchmark/tasks/headless-terminal/environment/base_terminal.py": {
+        "bytes": 401,
+        "sha256": "697fd6435a5df3ee8c6f6f2546340c0609a424e53cb8fe80fdb131fe1e9f050f"
+      },
+      "window/collected/q2/benchmark/tasks/headless-terminal/instruction.md": {
+        "bytes": 755,
+        "sha256": "004ac3efa98dd4c564f3888fe199962772d23de405c96ec9232c1eab1a2089e8"
+      },
+      "window/collected/q2/benchmark/tasks/headless-terminal/solution/headless_terminal.py": {
+        "bytes": 938,
+        "sha256": "4e9006fca4a70acefd214644aa66607bdc632e7f9cbc63e9d878fa36c6c097a2"
+      },
+      "window/collected/q2/benchmark/tasks/headless-terminal/tests/test_outputs.py": {
+        "bytes": 3676,
+        "sha256": "c6998195e29efb64f41f903b6a727059c4f0ee267f730cd7ffca5c1f7d99ab78"
+      },
+      "window/collected/q2/benchmark/tasks/llm-inference-batching-scheduler/README.md": {
+        "bytes": 2534,
+        "sha256": "ecc9dd635357c184742cf72fc1e452a8946e207b183fc9a7eebbcf07133b911f"
+      },
+      "window/collected/q2/benchmark/tasks/llm-inference-batching-scheduler/environment/task_file/input_data/requests_bucket_1.jsonl": {
+        "bytes": 48964,
+        "sha256": "8b3cf1e2b06074162038064dd2c114abe308acd32cec7d365ee63ee81978f7de"
+      },
+      "window/collected/q2/benchmark/tasks/llm-inference-batching-scheduler/environment/task_file/input_data/requests_bucket_2.jsonl": {
+        "bytes": 50219,
+        "sha256": "e15e2d4c4d55f875c42a6042610d6282f6c0657c39d3e0d0f087268252525cb5"
+      },
+      "window/collected/q2/benchmark/tasks/llm-inference-batching-scheduler/environment/task_file/scripts/__init__.py": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "window/collected/q2/benchmark/tasks/llm-inference-batching-scheduler/environment/task_file/scripts/baseline_packer.py": {
+        "bytes": 4380,
+        "sha256": "547d230d5e6d93197803480cb81cab0ec6ac63fcfa0a24b246f549523f216c4e"
+      },
+      "window/collected/q2/benchmark/tasks/llm-inference-batching-scheduler/environment/task_file/scripts/cost_model.py": {
+        "bytes": 8096,
+        "sha256": "0cf417fd5ff0112defcd46970d37a290c0763c5a9092e91cb3ebb86c3f20e6ce"
+      },
+      "window/collected/q2/benchmark/tasks/llm-inference-batching-scheduler/instruction.md": {
+        "bytes": 4365,
+        "sha256": "0817374767533fbf51bb93345ee1bba266263c216c6cc55c096e71b4a1d37dfc"
+      },
+      "window/collected/q2/benchmark/tasks/llm-inference-batching-scheduler/tests/__init__.py": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "window/collected/q2/benchmark/tasks/llm-inference-batching-scheduler/tests/cost_model_for_tests.py": {
+        "bytes": 17396,
+        "sha256": "d3e810a99d40327fb8317f6512d879c52c6aeebdf5dcdc0c5e117c7df61c9ab9"
+      },
+      "window/collected/q2/benchmark/tasks/llm-inference-batching-scheduler/tests/test_outputs.py": {
+        "bytes": 14194,
+        "sha256": "80b06b7c4ba0db28832b767d48be74bb462d7f5df5798d9cb58c4f1160d96ffa"
+      },
+      "window/collected/q2/benchmark/tasks/mailman/README.md": {
+        "bytes": 2344,
+        "sha256": "aa1b1e3a6eed21b6d3455755a4cbfd10d211b0155e49f01b3e1d6f192325637c"
+      },
+      "window/collected/q2/benchmark/tasks/mailman/environment/src/eval.py": {
+        "bytes": 6099,
+        "sha256": "4dcf044f28a5656d3bffb35f81f8de9b7ad3dd15327d8e5f3dde65586beca827"
+      },
+      "window/collected/q2/benchmark/tasks/mailman/instruction.md": {
+        "bytes": 983,
+        "sha256": "240d03a73e38087d40c55460d48a098c70143e911a279cffe2468f642322cdee"
+      },
+      "window/collected/q2/benchmark/tasks/mailman/tests/test_outputs.py": {
+        "bytes": 7166,
+        "sha256": "86ff052aeb0634303e1a143fa92b8d85e87f9f888ff4c3fb63029829e748e84c"
+      },
+      "window/collected/q2/benchmark/tasks/mteb-retrieve/README.md": {
+        "bytes": 1951,
+        "sha256": "e2033cae1b39e2476f5bce62a5c8931830cabe5d2c01ae10c12a7cbbb0a56070"
+      },
+      "window/collected/q2/benchmark/tasks/mteb-retrieve/environment/task-deps/data.txt": {
+        "bytes": 2048,
+        "sha256": "1dec6f9ca469216638e8158e992fb5eb093e180361136570003e81d4573d24bb"
+      },
+      "window/collected/q2/benchmark/tasks/mteb-retrieve/instruction.md": {
+        "bytes": 398,
+        "sha256": "071305482e6989fe84634227be9a19386a31b3c2d1fc9fb0d3e604490b3f1dca"
+      },
+      "window/collected/q2/benchmark/tasks/mteb-retrieve/tests/test_outputs.py": {
+        "bytes": 559,
+        "sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b"
+      },
+      "window/collected/q2/benchmark/tasks/nginx-request-logging/README.md": {
+        "bytes": 2026,
+        "sha256": "d79997586d1c14ed8dbfea050e3580b25500e04c8345acfd3f294152433c795a"
+      },
+      "window/collected/q2/benchmark/tasks/nginx-request-logging/instruction.md": {
+        "bytes": 1882,
+        "sha256": "26a7ac98aced6107f147206790ada77bbf8ed3c25fb360cf323d5fc6889edf99"
+      },
+      "window/collected/q2/benchmark/tasks/nginx-request-logging/tests/test_outputs.py": {
+        "bytes": 5947,
+        "sha256": "045cc716c14efde3b0dcff5fc7c85ec5d18bfc6ce66f8b40a418fa2a3a4acda0"
+      },
+      "window/collected/q2/benchmark/tasks/openssl-selfsigned-cert/README.md": {
+        "bytes": 2404,
+        "sha256": "5dfa88651890cda06fa2a25babd3b813818767635e88bbabecc8305d5bb3942f"
+      },
+      "window/collected/q2/benchmark/tasks/openssl-selfsigned-cert/instruction.md": {
+        "bytes": 1381,
+        "sha256": "38054a3371f7c2c853478a2f9af0bff858437d5b28a9a07483238f06e566921f"
+      },
+      "window/collected/q2/benchmark/tasks/openssl-selfsigned-cert/tests/test_outputs.py": {
+        "bytes": 5878,
+        "sha256": "90970bb3c372e8e7fb6bb9ac5f649ba73eb38e1a5ea2e922a9057a72b6b4192d"
+      },
+      "window/collected/q2/benchmark/tasks/overfull-hbox/README.md": {
+        "bytes": 1961,
+        "sha256": "15dd9a788fbec54d66b97d82d1fefefd6852004c835dcd11aa83319dbfe4b779"
+      },
+      "window/collected/q2/benchmark/tasks/overfull-hbox/environment/tests/synonyms.txt": {
+        "bytes": 6008,
+        "sha256": "bc8f7cf4b41914be036e6d4666e1550971d39b2f23b7e69e3e975f4bdb387be6"
+      },
+      "window/collected/q2/benchmark/tasks/overfull-hbox/environment/tests/test_outputs.py": {
+        "bytes": 3752,
+        "sha256": "09756f87d1a29df533e86c5c7d5fd14f64acb17b03cabb55921bb2890d368e5d"
+      },
+      "window/collected/q2/benchmark/tasks/overfull-hbox/instruction.md": {
+        "bytes": 366,
+        "sha256": "91381d7490afbbf11255e22471d3ed76317353d8e1da372fbc91887e65c57f47"
+      },
+      "window/collected/q2/benchmark/tasks/overfull-hbox/tests/synonyms.txt": {
+        "bytes": 6008,
+        "sha256": "bc8f7cf4b41914be036e6d4666e1550971d39b2f23b7e69e3e975f4bdb387be6"
+      },
+      "window/collected/q2/benchmark/tasks/overfull-hbox/tests/test_outputs.py": {
+        "bytes": 3752,
+        "sha256": "09756f87d1a29df533e86c5c7d5fd14f64acb17b03cabb55921bb2890d368e5d"
+      },
+      "window/collected/q2/benchmark/tasks/pypi-server/README.md": {
+        "bytes": 2115,
+        "sha256": "906a096a2cc7b9afc738ff5ad5fbd605be65c103f5069c6673915223b9b187e3"
+      },
+      "window/collected/q2/benchmark/tasks/pypi-server/instruction.md": {
+        "bytes": 847,
+        "sha256": "1c537e4a311a8e71155e121f57bfc03f742fbfb99d05314cd03e433996a28a31"
+      },
+      "window/collected/q2/benchmark/tasks/pypi-server/tests/test_outputs.py": {
+        "bytes": 3177,
+        "sha256": "82c6351722e9aa984ff1d701bf57df3150ce51466df2b70afa1aa62d2650be4c"
+      },
+      "window/collected/q2/benchmark/tasks/regex-log/README.md": {
+        "bytes": 2075,
+        "sha256": "29ffd98c55dbb6f4844f1b9d8c1769b2155c117ee475e0df6bbc5ef330d239b3"
+      },
+      "window/collected/q2/benchmark/tasks/regex-log/instruction.md": {
+        "bytes": 1021,
+        "sha256": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c"
+      },
+      "window/collected/q2/benchmark/tasks/regex-log/tests/test_outputs.py": {
+        "bytes": 3730,
+        "sha256": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72"
+      },
+      "window/collected/q2/benchmark/tasks/sparql-university/README.md": {
+        "bytes": 1697,
+        "sha256": "947086de0f27f93c2d8700dcba8c3bfc96b289fc62dec6f956d86388dc908d05"
+      },
+      "window/collected/q2/benchmark/tasks/sparql-university/instruction.md": {
+        "bytes": 1268,
+        "sha256": "22eeab47d3b27b06df2627b3c21cfbd579ed7dcc85ebcb7c4b3a241c3c35f449"
+      },
+      "window/collected/q2/benchmark/tasks/sparql-university/tests/test_outputs.py": {
+        "bytes": 2399,
+        "sha256": "ecf15840fc14f1eeff2f3b6317d7f0febc8fa81f688d24e3054205ba13207b39"
+      },
+      "window/collected/q2/benchmark/tasks/sqlite-with-gcov/README.md": {
+        "bytes": 1461,
+        "sha256": "ba1a1f05c7152b9a4d355382212fa4d8e6829f604fee4b8a4f3aa4a7a603bac6"
+      },
+      "window/collected/q2/benchmark/tasks/sqlite-with-gcov/instruction.md": {
+        "bytes": 232,
+        "sha256": "b6ba9acf62292bc2a0bab40d4805b3abceededbb0ccd4477a1ce9ccc42c14dd9"
+      },
+      "window/collected/q2/benchmark/tasks/sqlite-with-gcov/tests/test_outputs.py": {
+        "bytes": 2166,
+        "sha256": "b165f8504bb93a901451b80c4ea73344b71b6af377ebdabef745fbcdd1d2993b"
+      },
+      "window/collected/q2/benchmark/terminal_bench.py": {
+        "bytes": 149342,
+        "sha256": "97e9aee2acd21e5b69f2641dfe96938be497b3a00262d3abf28f4f2ead9c4cc6"
+      },
+      "window/collected/q2/benchmark/tests/test_docs_data.py": {
+        "bytes": 8001,
+        "sha256": "d06d5f58e87b0106d1361f4c6dbb8a59cb81f6ab3d31b7fd3744e3cf02cc48cc"
+      },
+      "window/collected/q2/benchmark/tests/test_podman_docker_shim.py": {
+        "bytes": 7810,
+        "sha256": "8e1f7428ab1429ffa6e4d6a2058d1fe223b8411eac5ed3ccadb8d5287e276e3b"
+      },
+      "window/collected/q2/benchmark/tests/test_results.py": {
+        "bytes": 19417,
+        "sha256": "9a2f3a72e281c87662ce4037f3ab0113b13af75a7f0edcb959a5d30fd4d84968"
+      },
+      "window/collected/q2/benchmark/tests/test_suite_manifest.py": {
+        "bytes": 6877,
+        "sha256": "67c635626c2849a07b8fe442d9fe8e20aed7f0c5a7ab92887daad547c5bc5273"
+      },
+      "window/collected/q2/benchmark/tests/test_terminal_bench_runner.py": {
+        "bytes": 73692,
+        "sha256": "6fe4c1e47a7140b55f4d431b65ae09e96b757846ae821c29b90c70a00a790977"
+      },
+      "window/collected/q2/benchmark/tests/test_timeout_recovery.py": {
+        "bytes": 10175,
+        "sha256": "eac3fe39600df0dc19ac48a0d078b74d4b8abd1b72c7ce04ff4e6781932c718d"
+      },
+      "window/collected/q2/doctor.log": {
+        "bytes": 619,
+        "sha256": "5b3f1670364eb772147c12c76971841647e1606d4e315dc579e93b95a326146b"
+      },
+      "window/collected/q2/reasoning-probe.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "window/collected/q2/reasoning-probe/chat-history.request.json": {
+        "bytes": 478,
+        "sha256": "f49a59b386a3755e63c1225998b019ec799f3006d6eb7f408ce8bc37f948972c"
+      },
+      "window/collected/q2/reasoning-probe/chat-history.wire": {
+        "bytes": 1199,
+        "sha256": "7e80b332c7d33fea89f7b6a74684a3f0ecf57de9247e7e21ee78e9b93e1cdf83"
+      },
+      "window/collected/q2/reasoning-probe/chat-off.request.json": {
+        "bytes": 192,
+        "sha256": "9e56d66b9a258e0e44346022ea689a0a986dce5a7195f94bae5f3073e148a124"
+      },
+      "window/collected/q2/reasoning-probe/chat-off.wire": {
+        "bytes": 1043,
+        "sha256": "65e8c02c0dd69bdd03941596f7aad1783a0b147cc8a21ff50404f574f7af1ee5"
+      },
+      "window/collected/q2/reasoning-probe/chat-tool-history.request.json": {
+        "bytes": 910,
+        "sha256": "347f655e2eedb22e45daec435fbe09ddbbaeff0e40190a33accdd16820092d13"
+      },
+      "window/collected/q2/reasoning-probe/chat-tool-history.wire": {
+        "bytes": 1355,
+        "sha256": "e04dc8a929307b6397af53a2285eca7b3a957ad2842830c982d057b454e6466d"
+      },
+      "window/collected/q2/reasoning-probe/chat-tool.request.json": {
+        "bytes": 504,
+        "sha256": "78469db0f1d5dc6b3f1846fd610891295d69a48238187cecf35ff7556bd371b4"
+      },
+      "window/collected/q2/reasoning-probe/chat-tool.wire": {
+        "bytes": 1298,
+        "sha256": "e40cf7edd0592beafdeaae8286a82e567ed1f950ffd92c205e26682292f1e728"
+      },
+      "window/collected/q2/reasoning-probe/chat.request.json": {
+        "bytes": 212,
+        "sha256": "699ab73e9655a5397155192d0405d4cfa2f3f0f53e7519413fd188cbcf3d8c92"
+      },
+      "window/collected/q2/reasoning-probe/chat.wire": {
+        "bytes": 1171,
+        "sha256": "bbf2d721cd288888693c251781b92f2c75d2ac56675d49e02c48b593b9d09e7d"
+      },
+      "window/collected/q2/reasoning-probe/metrics-after.wire": {
+        "bytes": 5814,
+        "sha256": "d1a85b5aa5fe8b16c4d4601fc67621e50f420d30a6fe449a5a8a9c53adb722b6"
+      },
+      "window/collected/q2/reasoning-probe/metrics-before.wire": {
+        "bytes": 5427,
+        "sha256": "34786f0e4b3ece54415b67127b84333f6b88f8d9db1be403491ea766c2a8c2b1"
+      },
+      "window/collected/q2/reasoning-probe/prometheus-0.wire": {
+        "bytes": 11829,
+        "sha256": "ab110d1d1225b13e1c97af12d20825fbe730e907d8348d44b930ea95f84041e1"
+      },
+      "window/collected/q2/reasoning-probe/responses-delete.wire": {
+        "bytes": 81,
+        "sha256": "9f86f368b55c27cb135fe7c208a1c07d1fa6181ab592849005a9f99bb630a360"
+      },
+      "window/collected/q2/reasoning-probe/responses-get.wire": {
+        "bytes": 981,
+        "sha256": "dad06a5a977866291b5cccc3b2f7535f183cdb8f5bad56109879b9890bfd4120"
+      },
+      "window/collected/q2/reasoning-probe/responses-sse.request.json": {
+        "bytes": 210,
+        "sha256": "b065b0bc625a15836c7417133f8cd2a1b223c22bf493df42f335585946cbbbfb"
+      },
+      "window/collected/q2/reasoning-probe/responses-sse.wire": {
+        "bytes": 13415,
+        "sha256": "645369ed46d5cfbc9c4f96a215c9f2a93a30fef73686f3ff426404837ca81cda"
+      },
+      "window/collected/q2/reasoning-probe/responses.request.json": {
+        "bytes": 182,
+        "sha256": "7b54dce65e5119634da1afa65ca270ac7d1c87b134c649ddbb25e38b05c4545a"
+      },
+      "window/collected/q2/reasoning-probe/responses.wire": {
+        "bytes": 981,
+        "sha256": "dad06a5a977866291b5cccc3b2f7535f183cdb8f5bad56109879b9890bfd4120"
+      },
+      "window/collected/q2/reasoning-probe/result.json": {
+        "bytes": 1207,
+        "sha256": "fee1129d35c0816e9cf8c84040595a8bd54905dea264ba44519858da512d7ffc"
+      },
+      "window/collected/q2/runner-01.log": {
+        "bytes": 3212,
+        "sha256": "f957d50470745abdf189f0b525347c69292eba889a7e6a65ab17df5121457f0a"
+      },
+      "window/collected/q2/server.log": {
+        "bytes": 11432,
+        "sha256": "0b2a2e5bfc60f0468af57b1390bdcdc79ee14996e681163cbe11e98327aa7d57"
+      },
+      "window/collected/q2/session.json": {
+        "bytes": 4693,
+        "sha256": "70d7ae5b1a042efa86491c1f83db6cdf76d125a29a3a1fd0090093be690436e1"
+      },
+      "window/collected/q2/task-metrics/break-filter-js-from-html-after-api.wire": {
+        "bytes": 5814,
+        "sha256": "d1a85b5aa5fe8b16c4d4601fc67621e50f420d30a6fe449a5a8a9c53adb722b6"
+      },
+      "window/collected/q2/task-metrics/break-filter-js-from-html-after-prometheus.wire": {
+        "bytes": 11839,
+        "sha256": "f65c6a572f20f1d3036f4b71bed0684fa2c102c7185316d1a7e2fd464f3468c8"
+      },
+      "window/collected/q2/task-metrics/break-filter-js-from-html-before-api.wire": {
+        "bytes": 5814,
+        "sha256": "d1a85b5aa5fe8b16c4d4601fc67621e50f420d30a6fe449a5a8a9c53adb722b6"
+      },
+      "window/collected/q2/task-metrics/break-filter-js-from-html-before-prometheus.wire": {
+        "bytes": 11819,
+        "sha256": "61d5598b15b31ad430085bfc18d3935614b7b81e18a691bd5a3f3ded1a35188c"
+      },
+      "window/collected/q2/task-metrics/break-filter-js-from-html-server-log-before.json": {
+        "bytes": 16,
+        "sha256": "0819779878d972cb481b58f7e9b14233242d7abb1eea6a936015282199bd80ca"
+      },
+      "window/collected/q2/task-metrics/window-error-after-api.wire": {
+        "bytes": 5814,
+        "sha256": "d1a85b5aa5fe8b16c4d4601fc67621e50f420d30a6fe449a5a8a9c53adb722b6"
+      },
+      "window/collected/q2/task-metrics/window-error-after-prometheus.wire": {
+        "bytes": 11849,
+        "sha256": "422df6768b350ede816ca1887ba621627635cc9f8a700e168ad82c6d439c5457"
+      },
+      "window/collected/q2_process.py": {
+        "bytes": 5451,
+        "sha256": "5180b36f052b8c836039ad203030efcf4f04939752b4b586214395796d408f65"
+      },
+      "window/collected/result.json": {
+        "bytes": 4606,
+        "sha256": "0002842a2e0abc8e69458dac10bb803fd73bcf1763d9e0cf4e58ff21c9c7917c"
+      },
+      "window/collected/review-remote.py": {
+        "bytes": 3946,
+        "sha256": "61f1ceac1fdbe94a50bf0d37903920530d78d8c28ea7ed43fc73e8724a588c8d"
+      },
+      "window/collected/runner-profile.py": {
+        "bytes": 1067,
+        "sha256": "82b6d84fbef01043a7f7e6399b42e755984480f3f06c8c8d29783ac84900d56f"
+      },
+      "window/collected/session.py": {
+        "bytes": 8655,
+        "sha256": "2c823c1c0ab3b9d8b0140b7d37f0a838698e5ed215e269e0a52d1bb72cf0c539"
+      },
+      "window/collected/source-inventory.json": {
+        "bytes": 716668,
+        "sha256": "2b9bfd67a381b34f644d34074eba97a54e6152b6d090b189a17aee92fd48eb5f"
+      },
+      "window/collected/supervisor.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "window/collected/telemetry.jsonl": {
+        "bytes": 89639,
+        "sha256": "cf13cb4d2c364eae693e15a3fd44f70f1f5cbb5a5720e4bfe05ecd339ef8000e"
+      },
+      "window/collected/unpack-stage.py": {
+        "bytes": 1936,
+        "sha256": "e4adcb57078a45631e693863c326026f316110700ab0f610b3e41b7ce09c90de"
+      },
+      "window/collected/window.py": {
+        "bytes": 9371,
+        "sha256": "281257c1e301f060b8eb6b7681eeeff94f2560ab94f4fc5d5f251ddbf3e7141a"
+      },
+      "window/collection-command.json": {
+        "bytes": 132,
+        "sha256": "e37194eebbd20f8e7f8f79ac9a1090057f9dc59c5dbeeb08e83d20aa3918c57a"
+      },
+      "window/common.py": {
+        "bytes": 7348,
+        "sha256": "5a867cfbe21d551e9922fa0716cf4531116e0bdcef16580b2d35775da6d27469"
+      },
+      "window/final-notifications.json": {
+        "bytes": 2796,
+        "sha256": "83f4d878494da116d627b89e1741f5cc94eead080f38d4a29abb7faa1a350d55"
+      },
+      "window/fresh-command.json": {
+        "bytes": 340,
+        "sha256": "693c1e545e0d7644b46d9a04c5285a52c3df81ad1ce41d411c6d0ac8b710fb06"
+      },
+      "window/fresh-stdout.json": {
+        "bytes": 53748,
+        "sha256": "379faa35a095087511b57aeea4e9a3738a3e800c229ff18f422f8999143016b9"
+      },
+      "window/gate.py": {
+        "bytes": 4541,
+        "sha256": "9bebadc61b73b62c3fb76dd1c911d00577dab2a9a574389d40ce3e8c29669b6a"
+      },
+      "window/glm-actual-nonuse.json": {
+        "bytes": 9654,
+        "sha256": "c93c5274265e5e8f4ec50bfc8169c27d03d554a1e1b92fffdcf884c6a1ff59b5"
+      },
+      "window/harbor-entry.py": {
+        "bytes": 545,
+        "sha256": "f58085b932d4583b203e0dcb623b32eecea5e4e161ecf3bf4781772065c366b5"
+      },
+      "window/host-controls.json": {
+        "bytes": 294,
+        "sha256": "ec807e3bc363ac19f1f1cba4452d6682caaacbe0fd7045a78e462d5935b12b91"
+      },
+      "window/independent-review.json": {
+        "bytes": 17476,
+        "sha256": "e967da486b43d696b9735a17a8b67b8eeba5c3b94dc568a540eff7466ca65081"
+      },
+      "window/launch-command.json": {
+        "bytes": 341,
+        "sha256": "2a622336fdacd3894516025c46f337bf0c9e60f324aafe74f1cc3bf27c49f556"
+      },
+      "window/launch-stdout.json": {
+        "bytes": 294,
+        "sha256": "5ec22512fe52a458e8c03f29050e58b88b9604b35c0a3f1ac83885f018d5e541"
+      },
+      "window/manifest.json": {
+        "bytes": 45394,
+        "sha256": "429ee344a7a2ea89146f3cda68c27a1a18fb2b94e6abbdef5da80b20e3d0a461"
+      },
+      "window/peer-declarations.json": {
+        "bytes": 568,
+        "sha256": "edd8a0eb78042ff66e734907d728c17b2408f9dd54c10b3ba15ac2fa0669989a"
+      },
+      "window/point-actual-nonuse.json": {
+        "bytes": 2864,
+        "sha256": "efb7e5910a0ef8450e5b6a680beabbf27a5cd1ac6dff546affbe9f77259e5772"
+      },
+      "window/predecessor-command.json": {
+        "bytes": 213,
+        "sha256": "bd19620523b4387bbf69d8290c6ee7e3bead9e6e7b2fb240d8fc0b14919ce560"
+      },
+      "window/predecessor-summary.json": {
+        "bytes": 3998,
+        "sha256": "d7f4dac6c2fb7efb629b7f2651fcae319b4df0da30126f60d69766821f299be8"
+      },
+      "window/predecessor.json": {
+        "bytes": 14731,
+        "sha256": "6938ba6ca1ffd7e70ab11e6a7dc6a340b6ce4596514adba67295f281e72956b4"
+      },
+      "window/preparation-result.json": {
+        "bytes": 396,
+        "sha256": "eb92100d720831c6b8b3b02e70620fef593a672b3431611d645bc73f2599bdfa"
+      },
+      "window/prepare-r1-historical.py": {
+        "bytes": 6099,
+        "sha256": "51f188fb80c8eef24efdf4507f21965ef22038a745ed420f6391ca799b4bfb28"
+      },
+      "window/probe-host-controls.json": {
+        "bytes": 5657,
+        "sha256": "ca187a19b3e30a0d6962a21588e305961e0a4f80c8f6e7b1228e3976c5b31734"
+      },
+      "window/probe.py": {
+        "bytes": 6511,
+        "sha256": "842a62655eb168903fdfd324dbd6cb4e327abd7468222e04575d47104414e6c0"
+      },
+      "window/q2-actual-nonuse.json": {
+        "bytes": 4570,
+        "sha256": "9e98abe7c6f9112ed65f02802271aca5bed1925cc99874105e8d731ab3894ced"
+      },
+      "window/q2_process.py": {
+        "bytes": 5451,
+        "sha256": "5180b36f052b8c836039ad203030efcf4f04939752b4b586214395796d408f65"
+      },
+      "window/read-predecessor.py": {
+        "bytes": 1509,
+        "sha256": "a0fc82b89f523d17cd0d47526ac7a42864d162d1ea15ce76b15bb022785e116b"
+      },
+      "window/release.json": {
+        "bytes": 5090,
+        "sha256": "d26c92b4ec61382a71561b951498715c96c981ed1f242bda92258a104dbae4ca"
+      },
+      "window/review-authorization-command.json": {
+        "bytes": 463,
+        "sha256": "16a7810e000995264112e9d9808d2fe0ee1e6c28c5a5d269b3bac7c516f6b243"
+      },
+      "window/review-recovery.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "window/review-recovery.py": {
+        "bytes": 7641,
+        "sha256": "7478206a0d2f104c9e2dfaf43e99902824daee1d85d700857636a6066e9814cb"
+      },
+      "window/review-remote.py": {
+        "bytes": 3946,
+        "sha256": "61f1ceac1fdbe94a50bf0d37903920530d78d8c28ea7ed43fc73e8724a588c8d"
+      },
+      "window/runner-profile.py": {
+        "bytes": 1067,
+        "sha256": "82b6d84fbef01043a7f7e6399b42e755984480f3f06c8c8d29783ac84900d56f"
+      },
+      "window/session.py": {
+        "bytes": 8655,
+        "sha256": "2c823c1c0ab3b9d8b0140b7d37f0a838698e5ed215e269e0a52d1bb72cf0c539"
+      },
+      "window/source-inventory.json": {
+        "bytes": 716668,
+        "sha256": "2b9bfd67a381b34f644d34074eba97a54e6152b6d090b189a17aee92fd48eb5f"
+      },
+      "window/stage-profile-host-controls.json": {
+        "bytes": 267,
+        "sha256": "5aec0969f3dfd9aeebbcb7db2c837e32f3389b7b17b5b85877cd9b89e45e1e36"
+      },
+      "window/stage-remote.py": {
+        "bytes": 1212,
+        "sha256": "6b8d2e54d60aae864606038290d043d5b5d2789b45571c5ec1781de7be074584"
+      },
+      "window/stage-result.json": {
+        "bytes": 265,
+        "sha256": "93b3c8e607ebf88f17095a01e95b15c7b3153438dabce60a6f3fa25d88c7571f"
+      },
+      "window/stage.py": {
+        "bytes": 1953,
+        "sha256": "cd6be5516ef14efad12bbbfa229249972626ef34227bee773e308b7c004d7d8a"
+      },
+      "window/strong-closure.json": {
+        "bytes": 3262,
+        "sha256": "72181c72e4c0685141be42c7ab505819af37f5c65628534400723c2c7c6e0b22"
+      },
+      "window/unpack-result.json": {
+        "bytes": 194,
+        "sha256": "a4c5bbbd6d4f12276186e0f660cd3c1fb9e5dd9a870c9fbc9fb6d2faf59128f7"
+      },
+      "window/unpack-stage.py": {
+        "bytes": 1936,
+        "sha256": "e4adcb57078a45631e693863c326026f316110700ab0f610b3e41b7ce09c90de"
+      },
+      "window/upload-result.json": {
+        "bytes": 459,
+        "sha256": "bb3b64c0d5b6d534456d988c00a488e04b7fe2e0e05d28db27273803f995f430"
+      },
+      "window/watch.py": {
+        "bytes": 10549,
+        "sha256": "500b9de6e3028f15385560173fd2d0ed3c75cfd87251326b67a3dbf556f80a25"
+      },
+      "window/watcher-identity.json": {
+        "bytes": 338,
+        "sha256": "17ef9481aac8197ef915ca9a1ba1823035a67815c19ba5e6744535fdce9fa033"
+      },
+      "window/watcher-launch.json": {
+        "bytes": 138,
+        "sha256": "1ae1fc5a38b6cd6373446105d1dcf23a0665ed6b5d09a7ba321e467a6685fd85"
+      },
+      "window/watcher-observation-command.json": {
+        "bytes": 92,
+        "sha256": "67c9da02399b340511da844058db5ba1641a30e42f9ef238d4f44acf18062226"
+      },
+      "window/watcher-observation.json": {
+        "bytes": 14624,
+        "sha256": "1b038a1b5d55adf61a6d20e6d7b0e8d9eb64d88a945faa8a41ccd055e9004be1"
+      },
+      "window/watcher-result-first.json": {
+        "bytes": 245,
+        "sha256": "66dfe1b4fd34f6d968723ae0fc2953e9c716d88c6b7d0826a384bb939b5b9663"
+      },
+      "window/watcher-result.json": {
+        "bytes": 320,
+        "sha256": "00c93dd74fdaff160be9ee3a60b22c6c081bf4e8eaa6afe20804ed74909949ae"
+      },
+      "window/watcher.log": {
+        "bytes": 314,
+        "sha256": "07213c4a94ae2861e3a303fb5ebf67bfbd7e86eb0cb8101a6708d1660519289e"
+      },
+      "window/window.py": {
+        "bytes": 9371,
+        "sha256": "281257c1e301f060b8eb6b7681eeeff94f2560ab94f4fc5d5f251ddbf3e7141a"
+      }
+    }
+  }
+}

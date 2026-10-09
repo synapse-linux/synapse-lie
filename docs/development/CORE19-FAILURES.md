@@ -1,6 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Core-19 failure analysis
 
+## Optimized full-suite launcher failure — October 9
+
+The optimized Q2 run stops on its first trial after **94.93 seconds**, as
+requested. Harbor receives HTTP 400 `unsupported_request_field`; no verifier
+runs and the remaining 18 tasks never start. Saved canonical API counters show
+zero task prefill/decode calls, tokens and duration. The successful initial
+HTTP probe is excluded from those deltas. This trial supplies no task PP/TG
+rate or model-quality score.
+
+The pinned Mini `sitecustomize.py` imports Terminus during Python startup,
+before our entry script inserts the private patched Harbor directory.
+Tracebacks identify the installed modules. A real SDK CPU reproduction with
+that same hook confirms that `lie_recovery` and `require_response_format`
+leak onto HTTP. The corrected optional launcher sets `PYTHONPATH` before
+starting a fresh interpreter and verifies all four loaded module paths,
+versions and hashes before invoking Harbor. Six real transport controls pass
+under the active Mini hook; installed packages remain unchanged.
+
+The initial watcher also rejected the actual
+`terminal-bench/break-filter-js-from-html` identity. Review-only recovery
+preserves that raw receipt and permits strong closure. The reusable trial
+reader now accepts only the exact bare or Mini-qualified expected name;
+twelve CPU controls cover pass, non-pass, exceptions and malformed receipt
+boundaries. An exception with no verifier remains unscored. These are fixes to
+our benchmark launch/review code; the server's strict request validation stays
+unchanged. The [portable receipt](validation/optimized-core19-launcher-2026-10-09.json)
+includes the failure, closure and CPU qualification. A corrected original-model
+task has not yet run, so optimized full-suite quality remains open.
+
 ## Corrected Q2 first task passes — October 9
 
 Source `1ce36d29` passes `break-filter-js-from-html` with **reward 1 and no

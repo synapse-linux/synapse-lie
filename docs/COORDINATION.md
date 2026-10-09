@@ -22,14 +22,24 @@ Preparations r1/r2 are superseded before any staging or admission; their local
 corrections and receipts are preserved.
 
 Three actual exact declarations and fresh global/in-lease checks admit r3 at
-15:05:42.208448 UTC. Supervisor326958/start11797439 holds the original five
-descriptors; server326964/start11797508 serves port8000. Reasoning, tool,
-Responses and canonical-metrics probe exits0; doctor exits0. The first task
-`break-filter-js-from-html` starts at15:06:07 UTC. A bounded independent local
-watcher handles each task notice and final collection/hash/review/strong closure,
-five-FD release and three notices. Those closure obligations remain pending at
-the [start snapshot](development/validation/optimized-core19-q2-full-start-2026-10-09.json).
-No task verdict or future grant is implied by admission.
+15:05:42.208448 UTC. The HTTP probe and doctor exit 0. The first trial ends
+at 15:07:45 UTC with an HTTP 400 client-launcher exception and no verifier result;
+the other 18 tasks do not start. Session/window exit 1 is retained. The watcher
+initially rejects Mini's qualified task name; a separate review-only recovery
+accepts the exact namespace without changing the receipt or restarting a job.
+
+Independent review exits 0 before the original five descriptors release at
+15:09:36 UTC. Release SHA is
+`d26c92b4ec61382a71561b951498715c96c981ed1f242bda92258a104dbae4ca`;
+strong closure SHA is
+`72181c72e4c0685141be42c7ab505819af37f5c65628534400723c2c7c6e0b22`.
+Two process/group scans, empty KFD, unchanged model stats, retired containers,
+free ports and five released leases pass. Three final notices complete at
+15:09:42 UTC. Root retains no GPU job, FD, lease, waiter or reservation.
+Subsequent CPU-only loopback controls reproduce and repair the launcher issue,
+with GPU masked and installed packages unchanged; no original-model task is
+restarted. The [completion and repair receipt](development/validation/optimized-core19-launcher-2026-10-09.json)
+supersedes the start snapshot and grants no future GPU window.
 
 ## Matched Q2 corpus walks through 8K closed — 2026-10-09
 
