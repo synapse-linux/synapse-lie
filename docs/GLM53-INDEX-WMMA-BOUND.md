@@ -477,6 +477,35 @@ determine whether dense candidate execution or the all-row WMMA producer
 deserves the next implementation effort.
 [Exact launch geometry and trace arithmetic](../config/glm53-index-refine-depth-geometry-audit.json).
 
+The refinement grid limit also has a substantial launch cost. Counting only
+the sparse chunks after the first dense 2K chunk, with the current 1,024-CTA
+limit and all 11 DSA layers, gives the following source-level totals. A
+512-query score tile changes the number of kernel calls but not these CTA
+totals. The alternative limits are analytical; no launcher has been changed.
+
+| Physical prompt | Refinement CTAs, limit 256 | Current limit 1,024 | Limit 4,096 | Current WMMA-score CTAs |
+| ---: | ---: | ---: | ---: | ---: |
+| 16K | 36,044,800 | 50,462,720 | 50,462,720 | 1,576,960 |
+| 128K | 359,006,208 | 1,301,938,176 | 2,997,485,568 | 93,671,424 |
+| 256K | 728,104,960 | 2,778,333,184 | 8,903,065,600 | 371,937,280 |
+| 1M | 2,942,697,472 | 11,636,703,232 | 44,336,545,792 | 5,917,069,312 |
+
+The current kernel assigns rows `blockIdx.x*8+wave` and advances by
+`gridDim.x*8`. Changing only the grid limit still assigns each row to exactly
+one wave, so it does not change the per-row F32 arithmetic. A 4,096-CTA grid
+would, however, launch 2.30 times as many refinement CTAs at 128K and 3.81
+times as many at 1M; it is not justified by the source alone. A 256-CTA grid
+would launch 72.4% fewer at 128K but make each wave inspect up to 16 rows
+instead of four, with the same candidate-dependent exact dots. The 16K
+synthetic fixture's 16.21% candidate fraction cannot establish the original
+model's 128K fraction. Thus the next diagnostic remains the original-model
+passing-row count and per-stage time at one canonical long-context point;
+that decides whether to try a smaller grid or candidate compaction. These
+CTA counts are neither GPU time nor predicted throughput.
+[Reproducible source-guarded audit](../tools/glm53-index-refine-grid.py),
+[full table and source hashes](../config/glm53-index-refine-grid-audit.json),
+[command exits](../evidence/glm53-index-refine-grid-offline-r1/receipt.json).
+
 Query staging has a different break-even point in the **bounded WMMA
 refinement** than in the direct all-row F32 scorer. `index_refine_scores`
 reads all 4,096 F32 query values only for a row passing the cutoff, while

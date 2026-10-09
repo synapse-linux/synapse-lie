@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM index refinement grid screened offline — 2026-10-09 UTC
+
+The bounded-WMMA path launches 1,301,938,176 refinement CTAs across an
+aligned 128K sparse prefill at its current 1,024-CTA per-query limit. Raising
+the limit to 4,096 would launch 2,997,485,568; lowering it to 256 would
+launch 359,006,208 but make each wave scan four times as many rows in the
+last chunk. The kernel's grid-stride assignment covers every row exactly
+once under all three limits. No GPU run or throughput gain is claimed; the
+original-model 128K candidate count and stage time are still needed before
+changing the launcher. [Source-guarded audit](GLM53-INDEX-WMMA-BOUND.md).
+
 ## GLM head64 sparse-value traffic at long context — 2026-10-09 UTC
 
 Source geometry counts 616.451/5,548.061/11,184.186 GiB of logical sparse-PV
