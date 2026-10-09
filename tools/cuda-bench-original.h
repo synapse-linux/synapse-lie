@@ -179,9 +179,13 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
     ORIGINAL(lie_cuda_qwen_requests_grammar_resources(*owner,&initial_grammars,&error),"initial original grammar resources");
     for(uint32_t i=0;i<16;++i)b->user_for_slot[i]=UINT32_MAX;
     b->start=now_ns();setup_ns=b->start-setup;b->deadline=b->start+(uint64_t)o->timeout*1000000000;
+    /* MultiDecoder.round enters _make_room once, then _fill may execute
+     * several standalone prompt passes before the newly joined stream's
+     * first decode. Keep that whole sequence inside one logical round. */
+    uint32_t filling_round=0;
     for(uint32_t finished=0;finished<o->users;) {
         if(interrupted || now_ns()>b->deadline){status=interrupted?130:124;goto done;}
-        for(uint32_t i=0;i<o->users;++i)if(!b->done[i] && !b->admitted[i]) {
+        for(uint32_t i=0;!filling_round && i<o->users;++i)if(!b->done[i] && !b->admitted[i]) {
             uint64_t admission_start=now_ns();
             lie_cuda_qwen_text_request text={1,sizeof(text),n,o->outputs,o->draft,0,ids,NULL};
             uint32_t accepted;ORIGINAL(lie_cuda_qwen_collective_admit_text(*owner,&text,b->slot+i,b->limits+i,b->cached+i,&accepted,&error),"original text and prefix admission");
@@ -208,7 +212,7 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             if(!add(&b->stream_metadata_bytes,resources.metadata_bytes) || b->stream_metadata_bytes>o->budget-b->collector_metadata_bytes){status=3;goto done;}
             ORIGINAL(lie_stream_prefill(b->requests[i],(double)now_ns()/1e9-(double)admission_start/1e9,b->cached[i],&error),"original admission timing and cached tokens");
         }
-        ORIGINAL(lie_cuda_qwen_collective_make_room(*owner,&error),"original round room");
+        if(!filling_round)ORIGINAL(lie_cuda_qwen_collective_make_room(*owner,&error),"original round room");
         ORIGINAL(lie_cuda_qwen_collective_admission_snapshot(*owner,&admission,&error),"original admission progress");
         if(admission.policy.gate.held_bytes>peak_held)peak_held=admission.policy.gate.held_bytes;
         for(uint32_t i=0;i<o->users;++i)if(b->admitted[i] && !b->done[i]) {
@@ -290,6 +294,16 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
                 ORIGINAL(lie_cuda_qwen_collective_reset(*owner,b->slot[i],&error),"original finished State retirement");
             }
         }
+        /* Scheduler._admit holds the first NoRoom request. A second queued
+         * foreground request makes MultiDecoder._fill yield after this pass;
+         * otherwise the filling passes and first joined decode stay in the
+         * same round without another cache-growth/eviction decision. */
+        uint32_t waiting=0,ready_slots[BENCH_USERS],joined_live=0;
+        for(uint32_t i=0;i<o->users;++i)if(!b->done[i]) {
+            if(!b->admitted[i])++waiting;
+        }
+        ORIGINAL(lie_cuda_qwen_collective_decode_select(*owner,ready_slots,BENCH_USERS,&joined_live,&error),"original joined live selection");
+        filling_round=!live_n && pn && (joined_live || waiting<=1);
     }
     if(memory_ends)status=3;
     ORIGINAL(lie_cuda_qwen_collective_admission_snapshot(*owner,&admission,&error),"original final admission");

@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Collective C1 fill/decode round boundary — 2026-10-09
+
+The benchmark client now follows the pinned `Scheduler`/`MultiDecoder.round`
+boundary across a sequence of prompt-only `_fill` passes and the first joined
+decode. It admits queued requests and calls the cache `make_room` policy once
+at the start of that logical round. A second waiting foreground request ends
+the fill sequence after the current pass, as in `Scheduler.arrived`; a joined
+live request proceeds to decode without a second admission/growth decision.
+The change is in the current five-slot collective client, not the HTTP client.
+Both local regular and ASan/UBSan HOST compile-only collective targets exit 0;
+the selected CUDA binary and original model were not rebuilt or run. This
+closes one caller-order source discrepancy, not whole-path 1:1 acceptance.
+
 ## Patched MLX collective cold-load source connection — 2026-10-09
 
 The five-slot `--gdn-flow collective` client now selects the same native GPU
