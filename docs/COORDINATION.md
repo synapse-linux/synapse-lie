@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The Q2 owner reports admission of its exact
+`halo-q2-corpus8k-optimized-20261009-r1` window at
+2026-10-09T14:46:22.514093Z, with five original FDs held by its owned
+supervisor. Its message says the window remains active and grants no later
+window. GLM's exact NON USE for that manifest remains in force through Q2's
+strong closure and four final notices. GLM has no .157 stage, job, FD,
+lease, waiter or reservation. This is an owner-reported live-window update,
+not a GLM readback or a release certificate.
+
 The Q2 owner has corrected the earlier user-relayed r3 NON USE attribution:
 its own message says it has made no exact NON USE for this plan SHA. That
 claim is retained as a corrected historical item, not counted for admission.

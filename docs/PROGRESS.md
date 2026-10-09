@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM long-context scorer cost — 2026-10-09 UTC
+
+While GLM yields `.157` to the separately announced Q2 window, a source-only
+count of the current full-prompt indexer found 1.35 GiB of valid F32 score
+stores at 16K/32K capacity, 87.98 GiB at 128K, and 351.98 GiB at 256K.
+The Q2 owner reports admission at14:46:22 UTC; GLM has no remote stage or
+lease during its active window.
+The 256K path has 260.07 times the 16K score cells, although the prompt is
+only 16 times longer. Both scalar and WMMA prefill scorers write all visible
+pool scores before top-k; the streaming selector does not remove this work.
+This is a lower bound on score-matrix traffic, not measured bandwidth or
+prefill time. The next long-context profile should attribute index scoring
+separately after the frozen 16K import gate. [Calculation and source hashes](../evidence/glm53-index-long-context-work-r1.json),
+[analysis](GLM53-INDEX-WMMA-BOUND.md).
+
 ## GLM r3 source-route audit; Q2 window pending — 2026-10-09 UTC
 
 The 16K/2048 source path reaches sparse PV on 77 DSA layer/chunk visits and

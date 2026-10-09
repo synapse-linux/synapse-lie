@@ -243,3 +243,40 @@ separate quality and performance measurement. A future score-buffer change
 must update the C17 plan and both scalar and WMMA score/selector strides;
 changing only the allocation would leave GPU indexing invalid.
 [Probe outputs and source hashes](../evidence/glm53-index-long-context-layout-r1.json).
+
+### Cumulative index-score work in a full prompt
+
+The allocation table above describes *peak workspace*, not how many scores
+are computed over a request. The current scalar and WMMA prefill scorers both
+visit every causally visible pool row after the first dense 2048-token window.
+For absolute token position `p >= 2048`, each of the 11 DSA layers writes
+`floor((p+1)/4)` F32 scores. With 2048-token chunks, the source-level count
+for a complete prompt of `P` tokens is therefore
+`11 * sum(floor((p+1)/4), p=2048..P-1)` score cells. It excludes preview,
+refinement and selector reads or rewrites, so its byte count is a lower bound
+on score-matrix traffic, not a DRAM measurement.
+
+| Prompt / capacity | Preallocated score buffer | Cumulative valid F32 score stores | Relative stores vs 16K |
+| ---: | ---: | ---: | ---: |
+| 16K / 32K | 64 MiB | 1.35 GiB | 1.00x |
+| 32K / 32K | 64 MiB | 5.48 GiB | 4.05x |
+| 128K / 128K | 256 MiB | 87.98 GiB | 65.01x |
+| 256K / 256K | 512 MiB | 351.98 GiB | 260.07x |
+| 1M / 1M | 2 GiB | 5.50 TiB | 4161.44x |
+
+Each score also represents 32 logical dot products of 128 elements in the
+original indexer. At 256K the source requires 94,482,798,080 valid score
+cells across DSA layers, representing about 387 trillion logical products;
+the WMMA high/low representation can execute more physical operations. The
+score producer still writes all valid cells before top-k, even when the
+selector switches to its streaming strategy above 128K. Thus lowering only
+the selector's scratch or changing the prefill chunk size would not remove
+the quadratic scorer work. A future streaming score/top-k fusion might avoid
+the global score matrix, but preserving causal visibility, exact rank/ties,
+non-finite behavior and the WMMA refinement bound needs a separate numerical
+gate. First measure the index stage's share at 128K/256K with the original
+model after the frozen 16K import gate; the 16K trace's 4.3% index share is
+not evidence that it stays small at long context. No long-context rate or
+memory fit is claimed by this source calculation.
+
+[Exact static counts, formula and source hashes](../evidence/glm53-index-long-context-work-r1.json).

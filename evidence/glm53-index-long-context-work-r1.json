@@ -1,0 +1,66 @@
+{
+  "calculation_exit_code": 0,
+  "method": "For each position p in [2048,prompt_tokens), valid scored pool rows=floor((p+1)/4); sum over 11 DSA layers. A full 2048-row batch plan allocates 2048*(context_capacity/4)*4 score bytes.",
+  "rows": [
+    {
+      "context_capacity": 32768,
+      "cumulative_valid_f32_score_writes_bytes": 1453168640,
+      "dsa_layers": 11,
+      "logical_128_element_dot_product_multiplications": 1488044687360,
+      "logical_128_element_dot_products": 11625349120,
+      "preallocated_score_buffer_bytes": 67108864,
+      "prompt_tokens": 16384,
+      "valid_score_cells_per_dsa_layer": 33026560
+    },
+    {
+      "context_capacity": 32768,
+      "cumulative_valid_f32_score_writes_bytes": 5882173440,
+      "dsa_layers": 11,
+      "logical_128_element_dot_product_multiplications": 6023345602560,
+      "logical_128_element_dot_products": 47057387520,
+      "preallocated_score_buffer_bytes": 67108864,
+      "prompt_tokens": 32768,
+      "valid_score_cells_per_dsa_layer": 133685760
+    },
+    {
+      "context_capacity": 131072,
+      "cumulative_valid_f32_score_writes_bytes": 94464792576,
+      "dsa_layers": 11,
+      "logical_128_element_dot_product_multiplications": 96731947597824,
+      "logical_128_element_dot_products": 755718340608,
+      "preallocated_score_buffer_bytes": 268435456,
+      "prompt_tokens": 131072,
+      "valid_score_cells_per_dsa_layer": 2146927104
+    },
+    {
+      "context_capacity": 262144,
+      "cumulative_valid_f32_score_writes_bytes": 377931192320,
+      "dsa_layers": 11,
+      "logical_128_element_dot_product_multiplications": 387001540935680,
+      "logical_128_element_dot_products": 3023449538560,
+      "preallocated_score_buffer_bytes": 536870912,
+      "prompt_tokens": 262144,
+      "valid_score_cells_per_dsa_layer": 8589345280
+    },
+    {
+      "context_capacity": 1048576,
+      "cumulative_valid_f32_score_writes_bytes": 6047279372288,
+      "dsa_layers": 11,
+      "logical_128_element_dot_product_multiplications": 6192414077222912,
+      "logical_128_element_dot_products": 48378234978304,
+      "preallocated_score_buffer_bytes": 2147483648,
+      "prompt_tokens": 1048576,
+      "valid_score_cells_per_dsa_layer": 137438167552
+    }
+  ],
+  "schema": "synapse-lie.glm53-index-work-static.v1",
+  "scope": "Source arithmetic only: counts logical score cells and minimum F32 score stores, not measured GPU traffic, FLOPs, rate, or 1M model fit.",
+  "source_sha256": {
+    "src/models/glm53/batch_layout.c": "fdc45fd4483e1a040d79239e5c5b0e185551f6ddc92418610f2e6193524b63a7",
+    "src/models/glm53/dsa_batch.hip.inc": "da718d7c38c2b7b18827883c2122626ab078ccee4ad8718bcbeeebb0e7b2d72d",
+    "src/models/glm53/index_scores_prefill.hip.inc": "6856d164789dfc2a9117740788505f4a64769279a0910247b7f04cd0087a1b71",
+    "src/models/glm53/index_scores_wmma.hip.inc": "de07f02c20594e3382f71cf823e519548bd04ba173c3001fe1d4dfff940bac38",
+    "src/models/glm53/index_select_batch.hip.inc": "7ce00b66d5fd3d92f0dd1465ad760eee69a6ac19fc177a06fc93fc8b352791ed",
+    "src/models/glm53/prefill.inc": "2b0d46794dbcc4fa5e82f0e2ffe33674bbe9590663df339e0fde43cbadb8e563"
+  }
+}
