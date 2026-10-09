@@ -35,6 +35,16 @@ __device__ __forceinline__ void projected4(float (&x)[4],const bf16 *p,bool live
         bad|=!isfinite(x[i]);
     }
 }
+__device__ __forceinline__ bool nonfinite4(uint2 raw) {
+    bool bad=false;
+#pragma unroll
+    for(unsigned i=0;i<4;++i) {
+        const unsigned word=i<2?raw.x:raw.y;
+        const unsigned bits=(word>>((i&1u)*16))&0xffffu;
+        bad|=(bits&0x7f80u)==0x7f80u;
+    }
+    return bad;
+}
 __device__ __forceinline__ void normalize4(float (&n)[4],float (&x)[4],
         const float *weights,unsigned column,unsigned width,float inv,bool &bad) {
 #pragma unroll
@@ -59,12 +69,7 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
         // guard without converting and re-rounding the stored tensor.
         uint2 raw=make_uint2(0,0);bool bad=false;
         if(t<32)raw=lie_bf16_vector::load4(p+13824+t*4);
-#pragma unroll
-        for(unsigned i=0;i<4;++i) {
-            const unsigned word=i<2?raw.x:raw.y;
-            const unsigned bits=(word>>((i&1u)*16))&0xffffu;
-            bad|=(bits&0x7f80u)==0x7f80u;
-        }
+        bad=nonfinite4(raw);
         if (__syncthreads_or(bad)) { if (!t) atomicOr(status,LIE_ATTN_PREP_NUMERIC);return; }
         if(t<32)lie_bf16_vector::store4((bf16*)a.index_keys.data+(size_t)pos*128+t*4,raw);
         return;
@@ -123,18 +128,22 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
         rotated[2*pair+1]=__bfloat162float(lie_bf16_vector::element(rounded[pair],1));
         bad|=!isfinite(rotated[2*pair]) || !isfinite(rotated[2*pair+1]);
     }
-    float values[4]={};signed char kc[4],vc[4];unsigned char k4[2],v4[2];
+    float values[4]={};signed char kc[4],vc[4];unsigned char k4[2],v4[2];uint2 raw_v=make_uint2(0,0);
     __half ks=__float2half_rn(0),vs=ks;bool scale_bad=false;
     if (h<24 && BITS) {
         lie_kv::h32(rotated);
 #pragma unroll
         for (unsigned i=0;i<4;++i) { rotated[i]=bf(rotated[i]);bad|=!isfinite(rotated[i]); }
     } else if (h>=24 && h<26) {
-        projected4(values,p+12800+(h-24)*256+column,true,bad);
         if constexpr(BITS) {
+            projected4(values,p+12800+(h-24)*256+column,true,bad);
             if constexpr(BITS==4) { ks=lie_kv::quant4(rotated,k4,bad);vs=lie_kv::quant4(values,v4,bad); }
             else { ks=lie_kv::quant8(rotated,kc,bad);vs=lie_kv::quant8(values,vc,bad); }
             scale_bad=!isfinite(__half2float(ks)) || !isfinite(__half2float(vs));
+        } else {
+            // Original BF16 V remains the projected tensor's raw BF16 bits.
+            raw_v=lie_bf16_vector::load4(p+12800+(h-24)*256+column);
+            bad|=nonfinite4(raw_v);
         }
     }
     unsigned fault=(bad?LIE_ATTN_PREP_NUMERIC:0)|(rotary_bad?LIE_ATTN_PREP_ROTARY:0)|(scale_bad?LIE_ATTN_PREP_SCALE:0);
@@ -145,14 +154,20 @@ __device__ __forceinline__ void prep_row(lie_cuda_attn_prep_args a,unsigned pos)
 #pragma unroll
     for (unsigned i=0;i<4;++i) {
         unsigned d=t*4+i;
-        if (h<24) ((__nv_bfloat16*)a.q.data)[((size_t)r*24+h)*256+d]=__float2bfloat16_rn(rotated[i]);
+        if (h<24) {
+            if constexpr(BITS) ((__nv_bfloat16*)a.q.data)[((size_t)r*24+h)*256+d]=__float2bfloat16_rn(rotated[i]);
+            else if(!(i&1u))lie_bf16_vector::store2((bf16*)a.q.data+((size_t)r*24+h)*256+d,rounded[i>>1]);
+        }
         else if (h<26) {
             size_t at=((size_t)pos*2+h-24)*256+d;
             if constexpr(BITS==4) {
                 if(!(i&1u)) { ((unsigned char*)a.k.data)[at/2]=k4[i/2];((unsigned char*)a.v.data)[at/2]=v4[i/2]; }
             }
             else if constexpr(BITS==8) { ((signed char*)a.k.data)[at]=kc[i];((signed char*)a.v.data)[at]=vc[i]; }
-            else { ((__nv_bfloat16*)a.k.data)[at]=__float2bfloat16_rn(rotated[i]);((__nv_bfloat16*)a.v.data)[at]=__float2bfloat16_rn(values[i]); }
+            else if(!(i&1u)) {
+                lie_bf16_vector::store2((bf16*)a.k.data+at,rounded[i>>1]);
+                lie_bf16_vector::store2((bf16*)a.v.data+at,i<2?raw_v.x:raw_v.y);
+            }
         } else if (d<128 && !(i&1u)) {
             // IQ already crossed the original BF16 boundary before this store.
             lie_bf16_vector::store2((bf16*)a.iq.data+((size_t)r*4+h-26)*128+d,rounded[i>>1]);

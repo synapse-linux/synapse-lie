@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## BF16-cache attention preparation publication — 2026-10-09
+
+The `BITS=0` preparation branch now stores the first rounded Q/K BF16 words
+directly and copies projected V BF16 words without a BF16-to-FP32-to-BF16
+round trip. This follows the pinned `_prep_row` store boundaries while keeping
+LIE's nonfinite guard. KV8/KV4 arithmetic is unchanged. The source diff passes
+`git diff --check`; CUDA compilation, GPU values, fault injection and throughput
+are deferred. [Source receipt](benchmarks/2026-10-09/attn-prep-bf16-storage-source-r1.json).
+
 ## Selected attention BF16 publication — 2026-10-09
 
 The selected MODE0/KV8 `_attn_prep` source now copies raw index-key BF16

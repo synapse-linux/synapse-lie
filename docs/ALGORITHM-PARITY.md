@@ -76,6 +76,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   conversion. This is source correspondence; post-edit CUDA compilation,
   values, fault injection and speed remain open.
   [Source receipt](benchmarks/2026-10-09/attn-prep-bf16-publication-source-r1.json).
+- [x] The BF16-cache (`BITS=0`) preparation branch now publishes the already
+  rounded Q/K BF16 pairs and copies projected V as raw BF16 pairs, matching
+  `_prep_row`'s store boundaries. LIE's nonfinite guard still checks the V
+  exponent bits. KV8/KV4 quantization and query H32 are unchanged. This is a
+  source correction only; CUDA compilation, numerical/fault behavior and speed
+  remain open.
+  [Source receipt](benchmarks/2026-10-09/attn-prep-bf16-storage-source-r1.json).
 - [x] Selected QSA pooling now uses the inspected original SM121 cubin's
   local `FMUL` plus three dependent `FFMA` square contraction pattern and
   fused `1/128` mean plus epsilon before the RMS root. Native previously split

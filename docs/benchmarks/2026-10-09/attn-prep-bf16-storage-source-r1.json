@@ -1,0 +1,22 @@
+{
+  "schema": "synapse-lie.attn-prep-bf16-storage-source.v1",
+  "date": "2026-10-09",
+  "scope": "TensorFold MLX attention preparation BITS=0 BF16-cache Q/K/V publication; source correction only",
+  "reference": {
+    "tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py::_prep_row",
+    "behavior": "The rounded BF16 out is stored to Q or KC; the projected BF16 V is loaded and stored to VC without arithmetic."
+  },
+  "native_before": {
+    "source_sha256": "ec07bfd573d8307e1e65ad94b6340751eef7e7ea4f80e06b741ab93617576916",
+    "behavior": "Q and K rounded BF16 values were converted back to FP32 for the nonfinite check and rounded again at scalar stores; projected V was converted to FP32 and rounded again at stores."
+  },
+  "native_after": {
+    "source_sha256": "76e215c9234806059eaa5563aecfd014712d1713990aa61a249b92e1a284db2e",
+    "behavior": "Q and K store their first packed BF16 words; V copies raw projected BF16 pairs. The V nonfinite guard checks BF16 exponent bits.",
+    "unchanged": "KV8/KV4 quantization, query H32 and its later BF16 conversion, normalization, rotary arithmetic, cache positions and C17 reactive ownership",
+    "git_diff_check_exit_code": 0,
+    "cuda_build_or_execution": false
+  },
+  "limitations": "CUDA compilation, generated instructions, intermediate values, State/logits, injected faults and throughput remain unverified."
+}
