@@ -91,6 +91,17 @@ the postponed campaign. The recorded source inspection found historical cache
 paths absent locally; no remote cache lookup or new compiler/model execution
 was used to fill that gap. [Extraction identities](../third_party/tensorfold-normalization-source-audit.json).
 
+A later read-only retrieval of the already cached, hash-matched SM121
+`_attn_prep.ptx` resolves the **PTX-level preparation sequence** for one
+original specialization. Its reduced squared sum is divided by the dynamic
+head width (128 or 256) with `div.full.f32`, epsilon is added, the result uses
+`sqrt.approx.ftz.f32`, and the reciprocal uses `div.full.f32`. This is the
+sequence in `inverse_rms_divide`, so no speculative FMA replacement is made.
+The only sampled `MUFU.SQRT` in the cubin excerpt belongs to inlined
+trigonometry; it does not establish the final attention RMS instruction.
+The current native cubin, exact values and other specializations remain open.
+[PTX dataflow and actual read exits](benchmarks/2026-10-09/attn-normalization-ptx-readonly.json).
+
 ## Contracts and provenance
 
 The new helper is first-party MIT. The retained compiler reference carries its

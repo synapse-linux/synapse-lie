@@ -1,0 +1,28 @@
+{
+  "schema": "synapse-lie.attn-normalization-ptx-readonly.v1",
+  "date": "2026-10-09",
+  "scope": "One retained TensorFold SM121 _attn_prep specialization; read-only compiler-artifact inspection, no build, GPU execution, model read, or numerical test",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "host": "192.168.5.158",
+  "cache_key": "2BDTQOTP2CMSU2FZC3SYYNOF6RFHMZ4YWPWGZYFUW6YNN4V7UONQ",
+  "ptx_sha256": "26f435fc506f03257d65d203b543c03d02535cb4f516bb6481548a5373f0e041",
+  "previous_hash_record": "docs/benchmarks/2026-10-09/rope-original-ptx-readonly.json",
+  "ptx_dataflow": [
+    "lines 174-248: projected BF16 squares, warp and two-warp reduction, final mean numerator in %r143",
+    "line 1019: dynamic head width 128 or 256 in %r144",
+    "line 1099: div.full.f32 %r145, %r143, %r144",
+    "line 1120: add.f32 %r146, %r98, %r145, with epsilon parameter %r98",
+    "line 1133: sqrt.approx.ftz.f32 %r147, %r146",
+    "line 1215: div.full.f32 %r22, 1, %r147; line 1240 reuses %r22"
+  ],
+  "native_source": "kernels/cuda/attn_prep.cu calls lie_triton_f32::inverse_rms_divide in kernels/cuda/triton_f32.cuh, spelling the same PTX-level division/addition/root/division sequence",
+  "sass_caveat": "A sampled MUFU.SQRT near cubin offset 0x2df0 is in the inlined trigonometric path, not identified as the attention RMS root; this receipt makes no cubin normalization claim",
+  "command_exit_codes": {
+    "read_only_cubin_sqrt_disassembly": 0,
+    "read_only_cubin_reciprocal_disassembly": 0,
+    "read_only_ptx_search": 0,
+    "read_only_ptx_copy": 0,
+    "local_ptx_gzip": 0
+  },
+  "acceptance": "PTX-level preparation normalization for this specialization is source-mapped; original cubin versus current native SASS, BF16 values, State/logits/tokens, and performance remain unverified"
+}
