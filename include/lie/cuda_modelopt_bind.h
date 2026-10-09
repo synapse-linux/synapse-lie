@@ -70,6 +70,16 @@ lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *,
     const lie_cuda_qwen_slot_layout *,const lie_cuda_qwen_slot_view *,
     const lie_cuda_qwen_modelopt_branch_weights *,uint32_t layer,uint32_t rows,
     const lie_cuda_gdn_launch *,lie_cuda_modelopt_gdn_args *,lie_error *);
+/* A no-cut prompt segment uses the original front/chain/back numerical path.
+ * Q, Y and candidate convolution tail are separate device loans; the caller
+ * owns the accepted State bank flip/tail commit after completed validation. */
+typedef struct { lie_cuda_span q,y,conv_candidate; } lie_cuda_modelopt_gdn_prefill_work;
+lie_status lie_cuda_modelopt_bind_serial_prefill_gdn(
+    const lie_cuda_qwen_buffers_view *,const lie_cuda_modelopt_scratch_view *,
+    const lie_qwen_mlx_config *,const lie_cuda_qwen_slot_layout *,
+    const lie_cuda_qwen_slot_view *,const lie_cuda_qwen_modelopt_branch_weights *,
+    uint32_t layer,uint32_t rows,const lie_cuda_gdn_launch *,
+    const lie_cuda_modelopt_gdn_prefill_work *,lie_cuda_modelopt_gdn_args *,lie_error *);
 /* One text-only State/cache segment. Caller supplies the original logical
  * context bound and independent device fault words; this constructor neither
  * advances the cache frontier nor waits for numerical completion. */

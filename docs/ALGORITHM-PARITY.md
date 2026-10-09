@@ -7,7 +7,10 @@ The serial decode GDN binder now selects the original State's per-linear
 current/alternate recurrent banks, convolution history and four scratch
 tensors, then joins them to the layer projection and resident ModelOpt
 weights. It constructs a checked descriptor without advancing `State.cur` or
-committing the convolution window. Prompt GDN State/cut binding remains open.
+committing the convolution window. A no-cut prompt segment binds the same
+State banks through the original front/chain/back numerical path, with
+separate device Q, Y and candidate convolution-tail loans. Interior
+kept-point cuts and accepted State commit remain with the outer owner.
 
 The serial text attention binder now maps the original State position and
 six cache planes to the resident ModelOpt scales and global RoPE, shared

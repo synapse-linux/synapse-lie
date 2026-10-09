@@ -15,17 +15,21 @@ static lie_cuda_span slice(lie_cuda_span owner,uint64_t offset,uint64_t bytes) {
         return (lie_cuda_span){0};
     return (lie_cuda_span){(char*)owner.data+offset,bytes};
 }
-lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *b,
+static lie_status bind_serial_gdn(const lie_cuda_qwen_buffers_view *b,
     const lie_cuda_modelopt_scratch_view *scratch,const lie_qwen_mlx_config *cfg,
     const lie_cuda_qwen_slot_layout *layout,const lie_cuda_qwen_slot_view *state,
     const lie_cuda_qwen_modelopt_branch_weights *w,uint32_t layer,uint32_t rows,
-    const lie_cuda_gdn_launch *launch,lie_cuda_modelopt_gdn_args *out,lie_error *e) {
+    const lie_cuda_gdn_launch *launch,
+    const lie_cuda_modelopt_gdn_prefill_work *work,
+    lie_cuda_modelopt_gdn_args *out,lie_error *e) {
+    uint32_t prefill=work!=NULL;
     if(!b || !b->layout || !b->stream || !scratch || !scratch->layout ||
        scratch->stream!=b->stream || !cfg || !layout || !state || !state->cur ||
        !w || !launch || !out || layer>=cfg->layers ||
        cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT ||
        cfg->layer_types[layer]!=LIE_QWEN_LINEAR || w->kind!=LIE_QWEN_LINEAR ||
-       b->layout->options.prefill || scratch->layout->options.prefill ||
+       b->layout->options.prefill!=prefill ||
+       scratch->layout->options.prefill!=prefill ||
        !rows || rows>b->layout->options.rows || rows>layout->rows ||
        rows>scratch->layout->options.rows ||
        layout->linear_layers!=b->layout->linear_layers ||
@@ -47,7 +51,8 @@ lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *b
         2*cfg->value_heads)*2;
     uint64_t recurrent=(uint64_t)cfg->value_heads*128*128*4;
     lie_cuda_gdn_args g={.abi_version=LIE_CUDA_GDN_ABI,.struct_bytes=sizeof(g),
-        .mode=LIE_GDN_DECODE,.rows=rows,.nk=cfg->key_heads,
+        .mode=prefill?LIE_GDN_PREFILL:LIE_GDN_DECODE,
+        .rows=rows,.nk=cfg->key_heads,
         .nv=cfg->value_heads,.epsilon=(float)cfg->rms_epsilon,
         .launch=*launch,.stream=b->stream};
     lie_cuda_span *p=g.buffers;
@@ -62,7 +67,7 @@ lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *b
     p[LIE_GDN_G]=state->scratch[linear][2];
     p[LIE_GDN_BETA]=state->scratch[linear][3];
     p[LIE_GDN_PROJECTION]=slice(b->tensors[LIE_QWB_PROJ],
-        (uint64_t)linear*b->layout->options.rows*projection,
+        (uint64_t)(prefill?0:linear)*b->layout->options.rows*projection,
         (uint64_t)rows*projection);
     p[LIE_GDN_CONV_IN]=slice(state->conv,
         (uint64_t)linear*3*channels*2,3*channels*2);
@@ -72,7 +77,30 @@ lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *b
     p[LIE_GDN_NORM]=w->parameter[3];
     p[LIE_GDN_OUTPUT]=b->tensors[LIE_QWB_GOUT];
     p[LIE_GDN_SUMS]=b->tensors[LIE_QWB_GXS];
+    if(prefill) {
+        p[LIE_GDN_Q]=work->q;
+        p[LIE_GDN_Y]=work->y;
+        p[LIE_GDN_CONV_OUT]=work->conv_candidate;
+    }
     return lie_cuda_modelopt_bind_gdn(b,scratch,w,rows,&g,out,e);
+}
+
+lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *b,
+    const lie_cuda_modelopt_scratch_view *scratch,const lie_qwen_mlx_config *cfg,
+    const lie_cuda_qwen_slot_layout *layout,const lie_cuda_qwen_slot_view *state,
+    const lie_cuda_qwen_modelopt_branch_weights *w,uint32_t layer,uint32_t rows,
+    const lie_cuda_gdn_launch *launch,lie_cuda_modelopt_gdn_args *out,lie_error *e) {
+    return bind_serial_gdn(b,scratch,cfg,layout,state,w,layer,rows,launch,NULL,out,e);
+}
+
+lie_status lie_cuda_modelopt_bind_serial_prefill_gdn(
+    const lie_cuda_qwen_buffers_view *b,const lie_cuda_modelopt_scratch_view *scratch,
+    const lie_qwen_mlx_config *cfg,const lie_cuda_qwen_slot_layout *layout,
+    const lie_cuda_qwen_slot_view *state,const lie_cuda_qwen_modelopt_branch_weights *w,
+    uint32_t layer,uint32_t rows,const lie_cuda_gdn_launch *launch,
+    const lie_cuda_modelopt_gdn_prefill_work *work,
+    lie_cuda_modelopt_gdn_args *out,lie_error *e) {
+    return bind_serial_gdn(b,scratch,cfg,layout,state,w,layer,rows,launch,work,out,e);
 }
 
 lie_status lie_cuda_modelopt_bind_serial_text_attention(

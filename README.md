@@ -5,7 +5,8 @@ The ModelOpt serial decode GDN now binds directly to the original State's
 recurrent banks, convolution history and per-linear scratch. ModelOpt dense
 attention also accepts the original absent QSA score buffer and short-cache
 partial layout; a serial text binder connects State cache planes to its
-numerical descriptors. The outer State/cache owner and original-weight GPU
+numerical descriptors. A no-cut prompt GDN segment also binds the State with
+separate candidate Q/Y and convolution-tail loans. The outer State/cache owner and original-weight GPU
 qualification are still pending.
 [Parity scope](docs/ALGORITHM-PARITY.md#modelopt-serial-state-gdn-and-dense-attention--2026-10-09).
 
