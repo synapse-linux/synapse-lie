@@ -15,8 +15,9 @@ and [remaining gates](docs/ALGORITHM-PARITY.md).
 The selected attention-preparation source now uses paired SM121 rotary
 multiply/FMA and BF16 conversion as in the retained original PTX. QSA pooling
 uses the same paired source path, following its original RoPE expression. Both
-still need a CUDA build and numerical qualification; the historical rates above
-do not measure this source.
+compile in the `f61688ac` CUDA benchmark build, but still need generated-code
+and numerical qualification; the historical rates above do not measure this
+source. [Build receipt](docs/benchmarks/2026-10-09/mlx-source-build-f61688ac-r1.json).
 
 The CUDA build now includes `synapse-lie-bench --backend modelopt --model DIR
 --tokens FILE`: a physical-token, text-only, TP1, greedy serial client of the

@@ -52,8 +52,9 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   `cvt.rn.bf16x2.f32` sequence, after separate channel angles and libdevice
   sine/cosine. QSA pooling uses the same paired source path because its original
   RoPE expression is the same; its generated-code correspondence remains open.
-  Older CUDA targets retain scalar FP32 arithmetic. This source is uncompiled;
-  actual PTX, outputs and performance remain unverified.
+  Older CUDA targets retain scalar FP32 arithmetic. The later `f61688ac` build
+  compiles and links this source; actual PTX, outputs and performance remain
+  unverified.
 - [x] Preparation and QSA pooling now use the same paired CUDA source for both
   independently loaded primary and partner normalization: inverse RMS multiply,
   channel-weight multiply, then BF16 round. The selected original Python source
@@ -150,6 +151,13 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   score, GDN guard and HC pair-wait CUDA edits. The configured build label is
   still older; no original-weight model, fault injection, numerical comparison
   or benchmark ran. [Build receipt](benchmarks/2026-10-09/mlx-current-source-build-464292c4.json).
+- [x] Checkpoint `f61688ac` compiles and links `synapse-lie-bench` on `.158`
+  under the original lease after verifying all 26 changed source hashes before
+  and after sync. This includes paired RoPE and normalization, the selected
+  serial attention changes and the SSD PLE benchmark default. Supervisor and
+  child exit 0; independent postflight confirms the binary hash and free lease.
+  No model, numerical test or benchmark ran; the configured build label remains
+  older. [Build receipt](benchmarks/2026-10-09/mlx-source-build-f61688ac-r1.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus

@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current patched MLX source build — 2026-10-09
+
+Checkpoint `f61688ac` compiles and links `synapse-lie-bench` on the dedicated
+`.158` host. A leased, device-hidden build verified all 26 changed source files
+against their prior and current hashes; the reusable build tree retains its
+older embedded build label. Supervisor and child exited 0 after 832.6 seconds.
+The 788 thermal observations have zero violations, with maxima of 43 C GPU
+and 56.8 C platform. Independent postflight confirmed the binary hash, all
+26 source hashes, a free lease and no remaining owned processes. The first
+read-only postflight SSH attempt timed out (exit 255); its retry exited 0.
+No model, fault-injection test or performance benchmark ran. This build includes
+the paired RoPE/normalization sources and the SSD PLE benchmark default; their
+generated instructions, GPU values and storage-matched rates remain open.
+[Build, postflight and evidence hashes](benchmarks/2026-10-09/mlx-source-build-f61688ac-r1.json).
+
 ## Selected MLX AR caller handoff source review — 2026-10-09
 
 The pinned Python `stage/compute/layer/finish/commit` and serial
@@ -23,9 +38,9 @@ targets. Both attention preparation and QSA pooling use it for primary and
 partner producers. No cache, State, scheduling or public contract changes.
 
 This is source transport correspondence, not evidence that the original
-selected compiler specialization generated the same pair layout. Local CUDA
-compilation, generated instructions, original-weight values and performance
-remain unverified; the earlier GPU receipts predate this change.
+selected compiler specialization generated the same pair layout. The later
+`f61688ac` CUDA build links; generated instructions, original-weight values
+and performance remain unverified. The earlier GPU receipts predate this change.
 [Producer source map](CUDA-ROTARY-PRODUCERS-SOURCE.md).
 
 ## Paired SM121 rotary arithmetic and BF16 source — 2026-10-09
@@ -42,9 +57,9 @@ keep scalar FP32 arithmetic. Cache/State transitions and C17 reactive
 scheduling are unchanged.
 
 This is a source correction to the observed generated rotary arithmetic and
-conversion differences. The local host has no CUDA compiler; compilation,
-actual PTX/SASS, original-weight
-numerical equality and any throughput effect remain open. Historical GPU
+conversion differences. The later `f61688ac` CUDA build links on `.158`;
+actual PTX/SASS, original-weight numerical equality and any throughput effect
+remain open. Historical GPU
 receipts do not qualify this source.
 [Original/native PTX observation](benchmarks/2026-10-09/attn-prep-native-ptx-464292c4.json),
 [math boundary](CUDA-ROPE-SOURCE.md).
@@ -63,8 +78,8 @@ The current MLX benchmark source selects SSD PLE by default for original,
 collective and serial flows, with `--ple-on-ram` as an explicit comparison
 control. The legacy eager flow keeps mapped RAM. This does not change KV
 storage or the distinct ModelOpt client, whose original NVFP4 PLE branch
-rejects SSD. The CLI change is source-only until a fresh CUDA build and
-storage-matched run under a new `.158` lease. Focused parser/owner CTest passes
+rejects SSD. The CLI change compiles in the later `f61688ac` CUDA build, while
+a storage-matched run still needs a new `.158` lease. Focused parser/owner CTest passes
 in the local CPU build and with ASan/UBSan. LeakSanitizer cannot run in this
 environment because `ptrace` is unavailable; the initial exit 8 and the
 successful sanitizer rerun with leak detection disabled are retained in
@@ -83,10 +98,10 @@ The gate's numerical calculation and original TensorFold operator sequence
 are untouched, and the session guard remains read-only during the gate launch.
 Prompt, multi-client and MTP paths still use their prior launch sequence.
 
-This is source-only progress toward eliminating LIE control overhead in the
+This is source progress toward eliminating LIE control overhead in the
 measured AR decode gap. The new C17 span contract passes strict local syntax;
-the selected CUDA code and caller have not been compiled on `.158` because
-the local host has no CUDA SDK. Fault injection, output parity and launch/time
+the later `f61688ac` CUDA build compiles the selected code and caller on `.158`.
+Fault injection, output parity and launch/time
 measurements remain required before claiming a speedup.
 
 ## Current patched MLX physical 128K/near-256K comparison — 2026-10-09

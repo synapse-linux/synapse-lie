@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` patched MLX source build closed — 2026-10-09
+
+The `f61688ac` source delta was verified against its `464292c4` base for all
+26 changed files before application, then rehashed after application. One
+leased, device-hidden `synapse-lie-bench` build exited 0; the supervisor also
+exited 0. Its 788 observations report zero thermal violations. Independent
+read-only postflight verified the binary/source hashes, free original lease
+`66306/35395086` and no remaining owned processes. One initial postflight
+SSH connection timed out (exit 255); the successful retry exited 0, and both
+outcomes are retained. No model run, benchmark, `.157` action or future
+`.158` grant is implied by this closed build window.
+[Exact receipt](benchmarks/2026-10-09/mlx-source-build-f61688ac-r1.json).
+
 ## PLE storage correction — 2026-10-09
 
 The closed `464292c4` native/original 8K, 64K, 128K and 260095 campaigns
