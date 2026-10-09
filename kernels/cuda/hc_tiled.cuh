@@ -109,13 +109,18 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
         const B *hidden=buffer<B>(a,LIE_HC_H);
         if(row<a.rows)hidden+=(size_t)row*K+g*32+first;
         qmm_tiled_pipeline::copy8_zero(p+row*64+first*2,hidden,row<a.rows);
-        if(tid<8)qmm_tiled_pipeline::copy16_aligned4(
-            p+H_BYTES+tid*16,buffer<float>(a,LIE_HC_SCALE)+g*32+tid*4);
-        for(unsigned c=tid;c<W_BYTES/16;c+=THREADS) {
-            const size_t tile=(size_t)(n0/64)*KG+g;
-            cp16(p+H_BYTES+SCALE_BYTES+c*16,
-                (const unsigned char*)buffer<unsigned>(a,LIE_HC_DOWN_WORDS)+tile*1024+c*16);
-        }
+        commit();
+        // TensorFold's blocked4 SCALE producer assigns one F32 to each lane
+        // of warp zero, including when the admitted loan is only 4B aligned.
+        if(tid<32)cp4(p+H_BYTES+tid*4,
+            buffer<float>(a,LIE_HC_SCALE)+g*32+tid);
+        commit();
+        // blocked2: 64 rows x 4 words, two adjacent words per lane.
+        const unsigned wr=warp*16+(lane&15u),wc=(lane>>4)*2u;
+        const unsigned word_byte=wr*16+wc*4;
+        const size_t tile=(size_t)(n0/64)*KG+g;
+        cp8(p+H_BYTES+SCALE_BYTES+word_byte,
+            (const unsigned char*)buffer<unsigned>(a,LIE_HC_DOWN_WORDS)+tile*1024+word_byte);
         commit();
         }
     };
@@ -124,7 +129,7 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
     float acc[2][4]={};
     #pragma unroll (SINGLE_ROW ? PER/GPI : 1)
     for(unsigned i=0;i<PER/GPI;++i) {
-        if constexpr(!SINGLE_ROW)Ring::wait_pair(i*GPI,PER);
+        if constexpr(!SINGLE_ROW)Ring::wait_pair<3>(i*GPI,PER);
         #pragma unroll
         for(unsigned jg=0;jg<GPI;++jg) {
             const unsigned position=i*GPI+jg,g=g0+position;
@@ -161,8 +166,6 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
             // Retire this slot before refilling its two-outer-iteration future.
             __syncthreads();
             }
-            const unsigned next=position+Ring::ENTRIES;
-            if(next<PER)prefetch(next);
             float dot[2][4];qmm_tiled_operand::dot_group(operands,dot);
             float sv[2][2],bv[2][2];
             #pragma unroll
@@ -186,6 +189,13 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
                 for(unsigned e=0;e<4;++e)
                     acc[j][e]=__fmaf_rn(xs[e>>1],bv[j][e&1],__fmaf_rn(dot[j][e],sv[j][e&1],acc[j][e]));
             }
+        }
+        // The original loop refills both retired slots after their ordered
+        // dot/scale/bias consumers, before the next pair's dependency wait.
+        #pragma unroll
+        for(unsigned jg=0;jg<GPI;++jg) {
+            const unsigned next=i*GPI+jg+Ring::ENTRIES;
+            if(next<PER)prefetch(next);
         }
     }
     if constexpr(!SINGLE_ROW) {wait<0>();__syncthreads();}
@@ -243,17 +253,19 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
                 }
             } else {
             unsigned char *p=raw+Ring::slot(position)*RAW_BYTES;
-            for(unsigned c=tid;c<W_BYTES/16;c+=THREADS) {
-                const size_t tile=(size_t)(n0/64)*KG+position;
-                cp16(p+X_BYTES+c*16,(const unsigned char*)buffer<unsigned>(a,LIE_HC_UP_WORDS)
-                    +tile*1024+(n0%64)*16+c*16);
-            }
-            for(unsigned c=tid;c<BM*4;c+=THREADS) {
-                const unsigned row=c/4,ch=c%4;
-                const B *act=buffer<B>(a,LIE_HC_ACT);
-                if(row<a.rows)act+=(size_t)row*K+position*32+ch*8;
-                cp16z(p+row*64+swz<4>(row,ch)*16,act,row<a.rows);
-            }
+            // blocked3: 32 rows x 4 words, one word per lane.
+            const unsigned wr=warp*8+(lane&7u),wc=lane>>3;
+            const unsigned word_byte=wr*16+wc*4;
+            const size_t tile=(size_t)(n0/64)*KG+position;
+            cp4(p+X_BYTES+word_byte,(const unsigned char*)buffer<unsigned>(a,LIE_HC_UP_WORDS)
+                +tile*1024+(n0%64)*16+word_byte);
+            commit();
+            // blocked2: 16 rows x 32 BF16, four adjacent values per lane.
+            const unsigned row=warp*4+(lane>>3),ch=lane&7u;
+            const B *act=buffer<B>(a,LIE_HC_ACT);
+            if(row<a.rows)act+=(size_t)row*K+position*32+ch*4;
+            qmm_tiled_pipeline::copy8_zero(
+                p+row*64+swz<4>(row,ch/2)*16+(ch&1u)*8,act,row<a.rows);
             commit();
             }
         };
@@ -264,7 +276,7 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
         // The earlier shared path forced a five-trip device loop instead.
         #pragma unroll (KG/GPI)
         for(unsigned i=0;i<KG/GPI;++i) {
-            if constexpr(!SINGLE_ROW)Ring::wait_pair(i*GPI,KG);
+            if constexpr(!SINGLE_ROW)Ring::wait_pair<2>(i*GPI,KG);
             #pragma unroll
             for(unsigned jg=0;jg<GPI;++jg) {
                 const unsigned position=i*GPI+jg;
@@ -276,8 +288,6 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
                     qmm_tiled_operand::prepare_group(p,(const unsigned*)(p+X_BYTES),warp,lane,operands);
                     __syncthreads();
                 }
-                const unsigned next=position+Ring::ENTRIES;
-                if(next<KG)prefetch(next);
                 float dot[1][4];qmm_tiled_operand::dot_group(operands,dot);
                 const unsigned col=warp*8+(lane&3)*2;
                 const size_t at=(size_t)position*N+n0+col;
@@ -297,6 +307,11 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
                 #pragma unroll
                 for(unsigned e=0;e<4;++e)
                     acc[e]=__fmaf_rn(xs[e>>1],bv[e&1],__fmaf_rn(dot[0][e],sv[e&1],acc[e]));
+            }
+            #pragma unroll
+            for(unsigned jg=0;jg<GPI;++jg) {
+                const unsigned next=i*GPI+jg+Ring::ENTRIES;
+                if(next<KG)prefetch(next);
             }
         }
         if constexpr(!SINGLE_ROW) {wait<0>();__syncthreads();}

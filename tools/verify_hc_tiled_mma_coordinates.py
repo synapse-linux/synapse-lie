@@ -20,7 +20,7 @@ SOURCES = {
     ),
     "native_hc": (
         "kernels/cuda/hc_tiled.cuh",
-        "f0242108a9f692c7dc0c75490d52ae025bf31d0e40342a25d3814868f9323068",
+        "3f36c75f61169fab8dd33ddda2ca2b12cd7407618794f5831018ee28946dda41",
     ),
     "native_operand": (
         "kernels/cuda/qmm_tiled_operand.cuh",
@@ -56,7 +56,8 @@ def read_pinned_sources() -> dict[str, str]:
             "qmm_tiled_operand::prepare_group(",
             "qmm_tiled_operand::dot_group(operands,dot);",
             "lie_bf16_vector::store_shared4(normalized+row*32+swz<4>(row,first/8)*8+first%8,bits);",
-            "cp16z(p+row*64+swz<4>(row,ch)*16,act,row<a.rows);",
+            "const unsigned row=warp*4+(lane>>3),ch=lane&7u;",
+            "p+row*64+swz<4>(row,ch/2)*16+(ch&1u)*8,act,row<a.rows);",
         ),
         "native_operand": (
             "b0=adjacent(k16?words.z:words.x,shift);",
@@ -95,12 +96,14 @@ def a_stage(kind: str, group: int) -> list[tuple[int, int]]:
                 index = row * 32 + swizzle(row, first // 8) * 8 + first % 8 + i
                 put(stage, index, (row, group * 32 + first + i))
     else:
-        # Up/mix copies 64 aligned 16-byte pieces, eight BF16 values each.
-        for tid in range(64):
-            row, chunk = divmod(tid, 4)
-            for i in range(8):
-                index = row * 32 + swizzle(row, chunk) * 8 + i
-                put(stage, index, (row, group * 32 + chunk * 8 + i))
+        # Original blocked2: 128 lanes, four adjacent BF16 values per lane.
+        for tid in range(128):
+            warp, lane = divmod(tid, 32)
+            row, segment = warp * 4 + lane // 8, lane % 8
+            chunk, half = divmod(segment, 2)
+            for i in range(4):
+                index = row * 32 + swizzle(row, chunk) * 8 + half * 4 + i
+                put(stage, index, (row, group * 32 + segment * 4 + i))
     check(all(label is not None for label in stage), f"{kind} A tile has holes")
     return [label for label in stage if label is not None]
 

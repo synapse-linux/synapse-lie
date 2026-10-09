@@ -1,12 +1,38 @@
 <!-- SPDX-License-Identifier: MIT -->
 # HC paired raw-input prefetch
 
-The current [pair-wait correction](benchmarks/2026-10-09/hc-pair-wait-source.json)
+## Current selected source — 2026-10-09
+
+The selected shared HC path now commits each async input class separately,
+in the original order: down H, SCALE, words (three commits per group) and
+up/mix words, ACT (two commits per group). The retained original PTX has
+12 down commits before `wait_group 6` and eight up/mix commits before
+`wait_group 4` for the four-group prologue. Native `wait_pair<3>` and
+`wait_pair<2>` use those same allowances while real future groups exist;
+the final pair drains with `wait_group 0`. Each outer pair now refills its
+two retired slots after both ordered dot/scale/bias consumers, matching
+the original TTGIR loop position. Down H/words use 8-byte lane copies,
+SCALE 4-byte copies; up/mix words/ACT use 4/8-byte lane copies. The lane
+coordinates follow the original blocked layouts, and an exhaustive HOST
+enumeration confirms that the up/mix ACT shared-byte mapping is unchanged
+for all 1024 bytes. The hash-pinned
+[current MMA-coordinate receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates-current.json)
+also passes after the lane change, with the previous 20,480/40,960 A/B
+coordinate and 1,024/2,048 output counts intact. The retained down/up PTX SHA-256 values are
+`349a9264d1286261206413328af19895a2b8116745f7e05691522a2f3df7bb9c`
+and `ade1d473c0fa3fa4c487ede9f12eacb3a1af1d5e27b8cfc8756c3aebcc4e920b`.
+No mathematical operation, result layout,
+C17 reactive owner or public ABI changes. This source has not been compiled
+or run, and the original's masked tail commits plus generated scheduling,
+numerical values and speed remain separate acceptance questions.
+
+The earlier [pair-wait correction](benchmarks/2026-10-09/hc-pair-wait-source.json)
 moves the native async wait to the beginning of each GPI2 outer iteration.
 The original selected down/up TTGIR also waits once for both groups in a pair.
-Native commits once per group, so its wait allowance is two newer groups for
-the first four pairs and zero for the last pair. This source has not been
-compiled or run; the earlier binary and resource figures below predate it.
+At that checkpoint native committed once per group, so its wait allowance was
+two newer groups for the first four pairs and zero for the last pair. The
+current input-class commit correction above supersedes that source policy;
+the earlier binary and resource figures below predate both corrections.
 
 The later [up/mix source correction](benchmarks/2026-10-09/hc-upmix-unroll-source.json)
 requests all five outer GPI2 pairs expanded per stream. Retained original
@@ -49,8 +75,9 @@ two outer iterations contain four distinct groups.
 
 Private reusable MIT `qmm_tiled_pipeline::DirectDotRing<3,2>` spells this
 reference policy. Slot is `((group/2)%2)*2+group%2`. The prologue loads groups
-0..3. After readers take current group g into registers, its slot is refilled
-with g+4 when g+4<10. The original arithmetic loop still visits increasing
+0..3. After both members of the current outer pair have completed their
+ordered consumers, their slots are refilled with g+4 when g+4<10. The original
+arithmetic loop still visits increasing
 groups0..9 as five ordered pairs. Slots retire with CTA barriers before reuse.
 
 This is a source translation of the reference direct-load case. Actual
@@ -65,9 +92,11 @@ groups before their consumption. The new selected down copies raw masked
 BF16 H, raw F32 SCALE and raw tiled words into its four group slots. Masked H
 uses an admitted base pointer with zero filling; no padded-row pointer outside
 the physical loan is formed. H and word offsets meet their original alignment.
-The C17 SCALE contract admits four-byte alignment: aligned original resident
-arrays use cp16, while other admitted loans use four bitwise cp4 operations.
-No floating conversion or new input rejection is introduced for that fallback.
+The C17 SCALE contract admits four-byte alignment. Every selected SCALE
+producer now uses one `cp.async` 4-byte copy per lane of warp zero, matching
+the original PTX without an alignment-dependent copy-width branch. Down
+words use one 8-byte copy per lane. No floating conversion or new input
+rejection is introduced.
 
 On current-group consumption, complete H/SCALE register producers precede the
 original two rounded F32 multiplications and final BF16 cast. The same retained
@@ -88,24 +117,26 @@ Each ordered stream starts its own four-slot raw word/ACT prefetch. Complete
 B/A registers retire a slot before future g+4 copies can overwrite it. Dot,
 direct post-dot parameters/XS, BF16 UP rounding, sigmoid/product and ascending
 stream accumulation retain the original per-output order. UP stays internal.
+The 32x4 raw-word tile uses one 4-byte copy per lane; the 16x32 ACT tile uses
+four BF16 values in one 8-byte copy per lane. Both preserve the existing
+complete shared tile after the lane remap.
 Four1024 ACT +512 word slots declare6144 bytes. After full stream retirement,
 the first raw slot is reused for the unchanged rounded BF16 mix/group conversion.
 
 Only actual global groups are committed. Each outer pair waits before either
-member is consumed: allowance two for pairs0..3, then zero for pair4. Native
-one-commit-per-group transport thus retires both current groups together,
-matching the original dependency cadence despite its two/three commits per
-group. Each member still has its own CTA publication and slot-retirement
-barriers. A final wait0/CTA barrier drains each stream and the down kernel.
-Tail correctness does not depend on submitting empty future global groups.
-Threads with no assigned copies still join the common commit/wait/barrier
-sequence.
+member is consumed. In current source, down retains six newer commits and
+up/mix four for pairs0..3, then both drain at pair4. Each member still has
+its own CTA publication and slot-retirement barriers. A final wait0/CTA
+barrier drains each stream and the down kernel. Tail correctness does not
+depend on submitting empty future global groups. Threads with no assigned
+copies still join the common commit/wait/barrier sequence.
 
-The native source coalesces one current group's eligible copies into a commit.
-The reference lowering initially creates per-load commits and later optimizes
-expanded waits/groups. Identity of final commits, barriers, async copy widths,
-swizzles, shared/register conversions and generated instruction order is not
-accepted from this source policy alone.
+The current native source no longer coalesces the original input classes or
+refills before the pair finishes. The original still submits masked tail
+groups, whereas native skips those groups and waits only for real commits.
+Identity of final commits, barriers, async copy widths, swizzles,
+shared/register conversions and generated instruction order is not accepted
+from this source policy alone.
 
 ## Selected MMA coordinate proof
 
@@ -117,14 +148,16 @@ checks the selected down and up/mix four-slot tiled source against TensorFold
 operand coordinates and all 20,480 down B coordinates agree; up/mix has 20,480
 A coordinates per stream geometry and 40,960 B coordinates across four streams.
 The C fragment publication covers exactly 1,024 down and 2,048 up/mix output
-coordinates without duplicates. [Exact receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates.json).
+coordinates without duplicates. The [initial receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates.json)
+and [current source-bound rerun](benchmarks/2026-10-09/hc-tiled-mma-coordinates-current.json)
+agree on these numerical counts.
 
 This closes the *logical source/fragment coordinate selection* for the selected
 tile. It does not execute either GPU program or establish the emitted register
 bits, BF16/FP32 arithmetic, asynchronous schedule, faults or throughput. The
-native one-commit-per-group policy and earlier refill point remain transport
-differences from the retained original TTGIR; installed scheduling and
-numerical qualification remain open.
+earlier commit and refill differences are corrected in current source;
+masked tail submission, installed scheduling and numerical qualification
+remain open.
 
 ## Ownership and remaining acceptance
 

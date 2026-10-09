@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected HC async input-class commits and pair refill — 2026-10-09
+
+The selected affine4 HC shared down/up-mix now follows the retained original
+PTX's separate H/SCALE/words and words/ACT async commit groups. Its original
+four-group prologues use 12/8 commits and `wait_group 6/4`; the native source
+requests those allowances with the original 8/4-byte lane copy widths and
+blocked producer coordinates, then drains only real tail groups. An exhaustive
+HOST enumeration confirms unchanged up/mix ACT shared-byte mapping. Both future
+groups refill after the current GPI2 pair's ordered dot/scale/bias consumers,
+as in the original TTGIR. The C17 owner, arithmetic and public ABI are
+unchanged. The source-bound HC MMA-coordinate verifier exits 0 with its
+previous A/B/C counts. This is uncompiled source correspondence; masked original tail
+submissions, emitted GPU scheduling, numerical equality and throughput remain
+open. [HC source mapping](CUDA-HC-DECODE-PAIRED-SOURCE.md),
+[current verifier receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates-current.json).
+
 ## Selected greedy serial sampling source correspondence — 2026-10-09
 
 The pinned `Engine.sample` world-one text path calls `sample_rows`; greedy

@@ -105,6 +105,16 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   tail waits still drain actual commits. This is a source scheduling correction,
   not compiled-code, numerical or throughput acceptance.
   [Pair-wait receipt](benchmarks/2026-10-09/hc-pair-wait-source.json).
+- [x] Selected HC shared down/up-mix now commits each original async input
+  class separately (three/two per group), rather than one combined group,
+  and submits the next two raw groups after both current dot/scale/bias
+  consumers. The retained original PTX prologues commit 12/8 groups before
+  `wait_group 6/4`; native source requests the same wait allowances and uses
+  the original per-lane 8/4-byte copy widths and blocked producer coordinates.
+  An exhaustive HOST check confirms unchanged up/mix ACT shared bytes. Native
+  drains real tail commits. The original's masked tail submissions and generated
+  scheduling remain different or unverified. No CUDA build or model run
+  qualifies this change. [Source mapping](CUDA-HC-DECODE-PAIRED-SOURCE.md).
 - [x] Selected HC tiled down/up-mix A shared tiles and MMA A/B/C fragment
   coordinates now have a hash-pinned symbolic source/ISA check: complete
   512-BF16-cell A tiles, 20,480 down A/B coordinates, 20,480 up A coordinates
@@ -112,7 +122,7 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   1,024/2,048 output-coordinate coverage. Generated register contents, async
   scheduling, actual arithmetic and matched performance remain open.
   [Reproducer](../tools/verify_hc_tiled_mma_coordinates.py),
-  [receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates.json).
+  [current-source receipt](benchmarks/2026-10-09/hc-tiled-mma-coordinates-current.json).
 - [x] The selected serial GDN chain now records the same final State, BF16
   output and FP32 group-sum nonfinite fields directly in its sticky guard,
   removing one separate scan launch per linear layer. This changes only LIE's

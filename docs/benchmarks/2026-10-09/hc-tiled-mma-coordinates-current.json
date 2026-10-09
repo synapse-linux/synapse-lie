@@ -1,0 +1,27 @@
+{
+  "down": {
+    "a_operand_values": 20480,
+    "a_provider_values": 20480,
+    "a_shared_values_per_group": 512,
+    "b_operand_values": 20480,
+    "unique_c_outputs": 1024
+  },
+  "isa": "ldmatrix.x4 and mma.m16n8k16 BF16 fragment coordinates",
+  "limits": "symbolic source/ISA mapping only; no CUDA register bits, arithmetic, async scheduling, faults or performance",
+  "schema": "synapse-lie.hc-tiled-mma-coordinates.v1",
+  "scope": "selected affine4/group32 D2560/S4 BM16 HC down/upmix, groups 0..9, four warps",
+  "source": "TensorFold qmm.py _deq and _qmm_hcdown/_qmm_upmix",
+  "source_sha256": {
+    "native_frag": "7d34ab1356f8062c26c154be12ea6b8e7b591785df48db6fa32af38a1cb5baf0",
+    "native_hc": "3f36c75f61169fab8dd33ddda2ca2b12cd7407618794f5831018ee28946dda41",
+    "native_operand": "4c8448757956018e3970de4254cbc629a6e3f9e8a8c568b002e898248cdbd569",
+    "original_qmm": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11"
+  },
+  "upmix": {
+    "a_operand_values": 20480,
+    "a_provider_values": 20480,
+    "a_shared_values_per_group": 512,
+    "b_operand_values": 40960,
+    "unique_c_outputs": 2048
+  }
+}
