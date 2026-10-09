@@ -57,6 +57,13 @@ lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *
  * original CUDA barriers. ready=1 only after the final State reset retires. */
 lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *,
     uint32_t *ready,lie_error *);
+/* Borrowed GPU completion notice/watchdog descriptors (kind 0/1). Before
+ * completion creation this returns -1; table startup is signalled on the
+ * caller-owned wake passed to create. Poll both wake descriptor pairs after
+ * each non-ready advance, then drain the caller's I/O wake before advancing.
+ * The completion bridge drains its own wake in observe. No extra worker or
+ * polling thread is introduced by this accessor. */
+int lie_cuda_modelopt_model_completion_fd(const lie_cuda_modelopt_model *,unsigned kind);
 /* Original startup order: Graphs.warm on each row count and both recurrent
  * parities when graphs are enabled, then decode.py::warm synthetic prompt:
  * zeros of length

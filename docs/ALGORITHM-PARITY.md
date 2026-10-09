@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt shared client runtime — source conversion, 2026-10-09
+
+The new C17 runtime owner composes a caller-admitted notified I/O queue,
+queued CUDA allocator, ModelOpt model and serial consumer without HTTP or
+benchmark types. After a non-ready startup or request transition, a client
+can `poll` the I/O notice/watchdog and the model's CUDA completion
+notice/watchdog, drain the I/O wake and advance the same inference state
+machine. The CUDA bridge drains its own wake in `observe`. Ownership and
+checked reverse teardown are shared with future clients; an executable still
+needs to supply the ModelOpt options and call this runtime. No SDK or GPU
+execution is asserted by this source block.
+
 ## ModelOpt header-only weight admission — source conversion, 2026-10-09
 
 The C17 capacity planner now accepts a validated ModelOpt text catalogue and

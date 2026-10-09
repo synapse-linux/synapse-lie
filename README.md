@@ -5,6 +5,11 @@ The ModelOpt text catalogue can now feed the same header-only one-GPU weight,
 staging and mapped-table capacity estimate as the pinned TensorFold serial
 recipe. The client admission and original-weight GPU comparison are still
 pending.
+The ModelOpt owner also exposes its CUDA completion notice/watchdog descriptors
+for client-side `poll` alongside the existing shared I/O wake.
+The C17 ModelOpt runtime now owns that I/O/CUDA/model composition and lends its
+serial consumer to future benchmark and server clients; configuration and
+original-weight qualification remain open.
 
 ## ModelOpt serial prompt source
 

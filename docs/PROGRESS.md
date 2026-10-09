@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt C17 runtime composition — 2026-10-09
+
+The new `lie_cuda_modelopt_runtime` owns one notified I/O queue, queued CUDA
+memory and the ModelOpt model, and exposes its serial consumer to any client.
+Its wait path polls both I/O and GPU completion descriptors with a bounded
+timeout; the caller still drives model/serial advances. This provides the
+source-side bridge that the bench and future HTTP client can share. ModelOpt
+options/client admission and original-weight execution are still missing.
+
+## ModelOpt completion wake exposure — 2026-10-09
+
+The C17 ModelOpt model owner now exposes the CUDA completion bridge's borrowed
+notice and watchdog descriptors. A client can wait on those plus the existing
+caller-owned I/O wake while startup, prefill and decode frontiers advance;
+`observe` drains the GPU bridge itself. This closes a source-level polling
+gap, but no ModelOpt bench/HTTP client yet uses the interface and no GPU
+reactivity or throughput result is claimed.
+
 ## ModelOpt weight-capacity source — 2026-10-09
 
 The C17 header-only capacity planner now accepts the ModelOpt text catalogue

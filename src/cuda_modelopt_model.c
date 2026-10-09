@@ -222,6 +222,11 @@ lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *r,
     if(r->phase==LIE_MODELOPT_MODEL_READY) {*ready=1;return LIE_OK;}
     return fail(e,LIE_INVALID,"ModelOpt model has an invalid phase");
 }
+int lie_cuda_modelopt_model_completion_fd(const lie_cuda_modelopt_model *r,
+    unsigned kind) {
+    return r && r->completion && kind<=LIE_WAKE_WATCHDOG?
+        lie_cuda_completion_fd(r->completion,kind):-1;
+}
 static lie_status warm_prefill_start(lie_cuda_modelopt_model *r,lie_error *e) {
     uint32_t keep_at=r->warm_rows>1?r->warm_rows-1:1;
     /* decode.py::warm always samples with None, independently of a later
