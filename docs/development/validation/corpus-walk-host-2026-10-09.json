@@ -651,5 +651,140 @@
   "pending": [
     "Direct Gufo reference corpus-walk-v2 greedy ignore-EOS contract",
     "Original-weight GPU state-restore and C1/C2/C4 decode parity/performance under coordinated lease"
-  ]
+  ],
+  "reference_cli_followup": {
+    "validated_revision": "7262b380060cc28f253743d53b957c2f730bd722",
+    "scope": "The supported reference v1 run must not recommend the unimplemented v2 default. No numerical/provider change.",
+    "ctest": {
+      "debug": {
+        "passed": 1,
+        "total": 1
+      },
+      "asan_ubsan_lsan": {
+        "passed": 1,
+        "total": 1,
+        "leak_detection": true,
+        "suppressions": false
+      }
+    },
+    "source_files_sha256": {
+      "tools/lie-bench.c": "b7e06b79414468ba26721a9fcf49eed8a25d8419a37b1a7d5bf188b97677e865",
+      "tests/test_walk_bench.c": "6e8bb83c73dcd3bbe40159029465da186c90c9a9dfb035155aa25ac289c1f562"
+    },
+    "commands": [
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/bench-host",
+          "--parallel",
+          "2",
+          "--target",
+          "test-synthetic-lie-bench",
+          "test-synthetic-gufo-bench-reference",
+          "test-walk-bench"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 59.125
+        },
+        "elapsed_s": 1.0735009899362922,
+        "label": "host-reference-warning-build"
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/bench-fixture",
+          "--parallel",
+          "2",
+          "--target",
+          "test-synthetic-lie-bench",
+          "test-synthetic-gufo-bench-reference",
+          "test-walk-bench"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 59.125
+        },
+        "elapsed_s": 1.0721556227654219,
+        "label": "asan-reference-warning-build"
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/bench-host",
+          "-R",
+          "^corpus-walk-native-contract$",
+          "--output-on-failure"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 55.75
+        },
+        "elapsed_s": 1.1627664724364877,
+        "label": "host-reference-warning-test"
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/bench-fixture",
+          "-R",
+          "^corpus-walk-native-contract$",
+          "--output-on-failure"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 64.0
+        },
+        "elapsed_s": 3.2937974836677313,
+        "label": "asan-reference-warning-test",
+        "environment": {
+          "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+          "LSAN_OPTIONS": ""
+        }
+      }
+    ],
+    "artifacts_sha256": {
+      "host-reference-warning-build/command.log": "eb311e4e4a376720eb37622bf37f527124864e32f5386bf0557c1502fd06cc49",
+      "host-reference-warning-build/plan.json": "dd06857b3c7b5d916a7aa9091633336f3f0b05323902a302094680d398523cab",
+      "host-reference-warning-build/result.json": "adbf909c5382d106248bc0048e8d5fda3578983ab4993015f0bcc88b45febf75",
+      "host-reference-warning-build/temperatures.jsonl": "02899c1465b50c6c4e52015736e9d94c13cc20577e26cbde0edea14c9f321fc4",
+      "asan-reference-warning-build/command.log": "7c3eb53feb0b92123a2e44f53ee5ffd33f3439991c6989020e4fbf8506d971dd",
+      "asan-reference-warning-build/plan.json": "0c4594176034c84dafd58c0c28696b35ed90da08f6c74b98afd3da9820f95790",
+      "asan-reference-warning-build/result.json": "bac547d901cd5463e00d67685adcaf2a7c461294b4f2afbd9bfff51c3b61c3b0",
+      "asan-reference-warning-build/temperatures.jsonl": "6813c973dba46f4dda0ce9c035e6078c0b9cfd24986ce95fbd6338d39ab3d11c",
+      "host-reference-warning-test/command.log": "336c495acc1b850e540c68bb57186dec601dd42636e2e5d5a33bae30eb42ca18",
+      "host-reference-warning-test/plan.json": "9ef33eb77d9dda69633b99e4a49ffc5136700b9c8816d834086297dd50d7a122",
+      "host-reference-warning-test/result.json": "ad34a61effa9a54e1b207051637b4e3945abd0f0119273999d90e0a3a3c407d7",
+      "host-reference-warning-test/temperatures.jsonl": "a662297e935cd39a18bf63d16bdc6ceb0865200bc68225311b53e3d1a203e5cf",
+      "asan-reference-warning-test/command.log": "bede8b4c15baf4db49579002602ed6518423102dad7b96692f1d0b946c4e377b",
+      "asan-reference-warning-test/plan.json": "141cd13b1ed6dff4e04f21f853d0435e2451a6cd5cecdb72b0f4ad5dd17a304c",
+      "asan-reference-warning-test/result.json": "0d916a7a76c1a6c5ee546748dfe22e760b2bbff0ab9b15e27587853a34fdbdbd",
+      "asan-reference-warning-test/temperatures.jsonl": "dd5e85eb2c7120d2493b76259751c6aacc7cbf51b2c9b59a21d054e0758a0318"
+    }
+  }
 }

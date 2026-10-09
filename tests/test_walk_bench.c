@@ -220,7 +220,11 @@ int main(int argc,char **argv){
   char *ref_args[]={argv[4],"-m",":fixture:","--prompt-file",corpus,
     "--pp","128","--sizes","128,256,384","--tg","16","--ctx-alloc","512",
     "--output",ref_out,NULL};
-  run(ref_args,0);json_object *ref_rows=load(ref_out);
+  char ref_log[80];snprintf(ref_log,sizeof(ref_log),"child-%u.log",runs);
+  run(ref_args,0);
+  require(!contains(ref_log,"deprecated; use the default corpus-walk"),
+          "v1 reference does not recommend an unsupported default");
+  json_object *ref_rows=load(ref_out);
   require(!strcmp(nb_string(json_object_array_get_idx(ref_rows,0),"measurement_contract"),"ds4-walk-v1"),
           "unported reference defaults to its supported v1 contract");
   report(argv[2],ref_out,"reference-v1-report",0,NULL);json_object_put(ref_rows);

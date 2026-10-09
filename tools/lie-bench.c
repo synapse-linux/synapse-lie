@@ -360,7 +360,12 @@ int main(int argc,char **argv) {
     if(!iswalk&&(c.size_count>MAX_LEGACY_POINTS||c.depth_count>MAX_LEGACY_POINTS||c.user_count>MAX_LEGACY_POINTS))goto usage;
     if(!strcmp(c.suite,"fresh"))for(unsigned k=0;k<c.size_count;++k)if((uint64_t)c.sizes[k]+c.tg>MAX_CONTEXT)goto usage;
     struct sigaction sa={0};sa.sa_handler=stop;sigemptyset(&sa.sa_mask);if(sigaction(SIGINT,&sa,NULL)||sigaction(SIGTERM,&sa,NULL))return 1;
-    if(iswalk){if(!strcmp(c.suite,"ds4-walk"))fputs("warning: ds4-walk is deprecated; use the default corpus-walk\n",stderr);return walk_main(&c);}
+    if(iswalk){
+#ifndef LIE_BENCH_REFERENCE
+        if(!strcmp(c.suite,"ds4-walk"))fputs("warning: ds4-walk is deprecated; use the default corpus-walk\n",stderr);
+#endif
+        return walk_main(&c);
+    }
     if(!strcmp(c.suite,"fresh"))fputs("warning: fresh is a legacy diagnostic\n",stderr);
     int fd=open(c.output,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC|O_NOFOLLOW,0600);if(fd<0){perror("exclusive output");return 1;}FILE *f=fdopen(fd,"w");if(!f){close(fd);return 1;}
     lie_model *m=NULL;lie_model_info info={0};lie_error e={{0}};int code=1;
