@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM final-gate coordination update — 2026-10-09 13:55 UTC
+
+The Q2 remaining window independently closed at13:46:18 UTC. Read-only
+inspection finds its independent review of the release and collection,
+retired owned processes/groups, empty KFD, unchanged model stats and five
+released original leases. Its
+runner exited1; independent review exited0. No automatic GLM grant follows.
+Fresh peer NON USE and five-lease admission are still absent; the Codex
+thread-list and direct handover request both fail at transport. The r3 grouped
+original-weight gate remains frozen, unstaged and unrun. A separate local
+check verifies all five executable hashes, the runner, physical IDs and
+saved full-logit identity; its seven model commands retain the same 16K IDs,
+32K capacity, 2048 chunk and TG128. The sparse-PV numerical fixture has its
+own input. No GLM GPU, model or remote stage action occurred.
+[Closure observation with source SHA](../evidence/glm53-q2-remaining-closure-observed-20261009-r1/receipt.json).
+[Static gate contract](../evidence/glm53-final-gate-static-contract-20261009-r1/receipt.json).
+
 ## GLM composed expert resource audit — 2026-10-09 UTC
 
 The three frozen r3-gate comparator executables were inspected directly.

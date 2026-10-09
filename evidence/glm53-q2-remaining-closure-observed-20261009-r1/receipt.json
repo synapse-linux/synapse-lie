@@ -1,0 +1,41 @@
+{
+  "schema": "synapse-lie.glm53-q2-remaining-closure-observed.v1",
+  "observed_utc": "2026-10-09 13:55 UTC",
+  "read_only": true,
+  "host": "192.168.5.157",
+  "source_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-eos-core19-q2-remaining-20261009-r1/strong-closure.json",
+  "source_sha256": "3d9409f1227d20e18d196c30cf6b368b2b31cc8f025c18a402bee506a7d94653",
+  "ssh_cat_exit_code": 0,
+  "ssh_sha256sum_exit_code": 0,
+  "source_state": "Q2_CORE19_COLLECTED_REVIEWED_STRONGLY_CLOSED",
+  "source_closed_at_utc": "2026-10-09T13:46:18.216753+00:00",
+  "source_manifest_sha256": "96316c31fd8361654a967f6084860fdef9d5dc9b0529e492e7d5f22d25441179",
+  "source_release_sha256": "74369bbf9790def6d675caec2b21f23e0f60c1ff4495d8ddde88961f7105a2ad",
+  "source_collection_sha256": "e5554f189afe2ff82013b290361d8d573615eff4b2314c7e7a32e43dd3df2ec5",
+  "independent_review_complete": true,
+  "independent_review_actual_exit_code": 0,
+  "runner_window_actual_exit_code": 1,
+  "two_scans_exact_identities_and_groups_absent": true,
+  "kfd_empty_at_closure": true,
+  "owned_containers_absent_at_closure": true,
+  "original_model_stats_unchanged_at_closure": true,
+  "original_five_leases_verified_free_and_released": true,
+  "ports_8000_19880_free_at_closure": true,
+  "source_future_grant": false,
+  "four_final_peer_notices_verified": false,
+  "fresh_glm_peer_nonuse_obtained": false,
+  "fresh_glm_admission": false,
+  "gpu_run": false,
+  "remote_stage": false,
+  "model_opened": false,
+  "lease_operation": false,
+  "codex_thread_list": {
+    "delivered": false,
+    "error": "Transport send error to http://127.0.0.1:35765/mcp"
+  },
+  "codex_direct_handover_request": {
+    "recipient_thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "delivered": false,
+    "error": "Transport send error to http://127.0.0.1:35765/mcp"
+  }
+}

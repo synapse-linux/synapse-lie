@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+At13:55 UTC, read-only SSH observes the Q2 remaining window's independent
+strong closure at13:46:18 UTC. The closure receipt records the release and
+collection hashes; its two process scans find owned identities/groups absent, KFD
+empty, original model stats unchanged and all five original leases verified
+free and released. The Q2 runner exited1, while independent review exited0.
+This closure has `future_grant: false`. The four final peer notices were not
+verified here; the local Codex thread-list and exact direct handover request
+both fail at the transport, without delivery. GLM
+has no fresh peer NON USE or five-lease admission, job, FD, waiter,
+reservation or future grant on `.157`; the r3 final gate is still unstaged.
+[Read-only source SHA and actual exits](../evidence/glm53-q2-remaining-closure-observed-20261009-r1/receipt.json).
+The frozen r3 plan independently verifies all five local executable hashes,
+the runner, input file and saved 129-frontier/128-ID quality identity. All
+seven original-model commands use the same physical16K IDs, context32K,
+chunk2048 and TG128; the separate numerical fixture does not use that token
+file. [Static contract receipt](../evidence/glm53-final-gate-static-contract-20261009-r1/receipt.json).
+
 At13:44 UTC, fresh read-only SSH to `.157` succeeds on the same boot and the
 shared registry tail is `window_admit` for root's
 `halo-eos-core19-q2-remaining-20261009-r1` at13:42:24 UTC, with no subsequent
