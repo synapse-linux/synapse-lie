@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Peer-reported `.157` Q2 Core-19 closure — 2026-10-09
+
+The operator reports `halo-reasoning-core19-q2-20261009-r1` collected with
+SHA-256 `206736647a5a43c3846d3bc9521483b3dfda9036ef9a16abe7d1c1ed663bd671`;
+independent review count is 0, run exit is 1, receipts are 0/19, reward1 is 0
+and exceptions are 0. The operator also reports strong-closure SHA-256
+`003103aba0a37be9903e93cb110c832c3fec3bc7d94f89cd79376d03f1295e2d`
+and release5FD SHA-256
+`0f881ab704e8656bf89cad5ffcad26b9e377f0f575cce4063a3591b9700070a8`.
+Their two scans found own PID/start identities and process groups absent, own
+containers absent, KFD empty, ports 8000/19880 free, eight model stats unchanged,
+and five original leases verified free and released. Root declares no own
+`.157` job, FD, lease, waiter, reservation or future grant. These are
+peer-reported coordination facts, not independently collected LIE evidence,
+algorithm qualification or admission for a later `.157` window. This worktree's
+dedicated `.158` policy below is unchanged.
+
 ## Dedicated .158 ModelOpt SSD PLE link — 2026-10-09
 
 The source-only SSD PLE client selection at commit `0d506d2e` was sent to
