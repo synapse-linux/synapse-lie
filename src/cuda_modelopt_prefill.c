@@ -26,7 +26,10 @@ struct lie_cuda_modelopt_prefill {
     lie_cuda_modelopt_compute_args output;
     lie_draft_sampling sampling;
     lie_cuda_modelopt_kept_point kept;
+    lie_cuda_modelopt_kept_point stop_scratch;
     int64_t kept_history[LIE_QWEN_NGRAM_MAX];
+    int64_t stop_history[LIE_QWEN_NGRAM_MAX];
+    int32_t *kept_tokens;
     uint64_t kept_device_budget,kept_device_bytes;
     const int32_t *tokens;
     uint64_t *ids;size_t ids_capacity;
@@ -34,7 +37,12 @@ struct lie_cuda_modelopt_prefill {
     int32_t starts[2],first;
     uint32_t slot,total,committed,rows;
     uint32_t held,flow_active,output_held,prefetched,failed;
-    uint32_t keep_at,kept_allocated,kept_valid;
+    uint32_t keep_at,kept_allocated,kept_valid,stop_scratch_allocated;
+    const uint32_t *stops;size_t stop_count;
+    lie_cuda_modelopt_prefill_keep_fn keep;
+    void *keep_context;
+    lie_cuda_modelopt_kept_point *active_kept;
+    uint32_t active_point;
     lie_cuda_modelopt_prefill_phase phase;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *message) {
@@ -96,13 +104,19 @@ lie_status lie_cuda_modelopt_prefill_create(lie_cuda_modelopt_resources *resourc
        rows*heads>SIZE_MAX/sizeof(*r->ids))
         return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt prefill index dimensions overflow");
     r->ids_capacity=(size_t)(rows*heads);
+    uint64_t token_bytes=o->kept_device_budget_bytes?
+        (uint64_t)r->view.layout->options.capacity*sizeof(*r->kept_tokens):0;
     uint64_t own=sizeof(*r)+(uint64_t)cfg->layers*sizeof(*r->layers)+
         r->ids_capacity*sizeof(*r->ids);
+    if(token_bytes>UINT64_MAX-own || token_bytes>SIZE_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt kept token storage overflows");
+    own+=token_bytes;
     if(own>=o->metadata_budget_bytes || own>SIZE_MAX)
         return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt prefill metadata exceeds budget");
     r->layers=calloc(cfg->layers,sizeof(*r->layers));
     r->ids=calloc(r->ids_capacity,sizeof(*r->ids));
-    if(!r->layers || !r->ids)
+    if(token_bytes)r->kept_tokens=malloc((size_t)token_bytes);
+    if(!r->layers || !r->ids || (token_bytes && !r->kept_tokens))
         return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate ModelOpt prefill descriptors");
     lie_cuda_sampling_streams_options sample={
         .abi_version=LIE_CUDA_SAMPLING_STREAMS_ABI,.struct_bytes=sizeof(sample),
@@ -119,25 +133,29 @@ lie_status lie_cuda_modelopt_prefill_create(lie_cuda_modelopt_resources *resourc
     r->held=0;r->failed=0;r->phase=LIE_MODELOPT_PREFILL_IDLE;
     return LIE_OK;
 }
-static lie_status kept_allocate(lie_cuda_modelopt_prefill *r,lie_error *e) {
+static lie_status kept_allocate_point(lie_cuda_modelopt_prefill *r,
+    lie_cuda_modelopt_kept_point *point,int64_t *history,
+    uint32_t *allocated,lie_error *e) {
     const lie_cuda_qwen_slot_view *state=r->view.state;
     uint64_t rec=state->rec.bytes/2,conv=state->conv.bytes;
     uint64_t ple=state->ple_tail.bytes;
     if(r->view.state_layout->history_rows>LIE_QWEN_NGRAM_MAX ||
-       rec>UINT64_MAX-conv || rec+conv>UINT64_MAX-ple ||
-       rec+conv+ple>r->kept_device_budget)
+       rec>UINT64_MAX-conv || rec+conv>UINT64_MAX-ple)
         return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt kept State exceeds snapshot budget");
-    r->kept_device_bytes=rec+conv+ple;
-    r->kept=(lie_cuda_modelopt_kept_point){
+    uint64_t bytes=rec+conv+ple;
+    if(bytes>r->kept_device_budget-r->kept_device_bytes)
+        return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt kept State exceeds snapshot budget");
+    r->kept_device_bytes+=bytes;
+    *point=(lie_cuda_modelopt_kept_point){
         .abi_version=LIE_CUDA_MODELOPT_KEPT_ABI,
-        .struct_bytes=sizeof(r->kept),
+        .struct_bytes=sizeof(*point),
         .history_rows=r->view.state_layout->history_rows,
         .history_capacity=LIE_QWEN_NGRAM_MAX,
-        .history=r->kept_history};
-    lie_cuda_span *spans[]={&r->kept.recurrent,&r->kept.convolution,
-        &r->kept.ple_tail};
+        .history=history};
+    lie_cuda_span *spans[]={&point->recurrent,&point->convolution,
+        &point->ple_tail};
     uint64_t sizes[]={rec,conv,ple};
-    r->kept_allocated=1;
+    *allocated=1;
     for(unsigned i=0;i<3;++i)if(sizes[i]) {
         void *data=NULL;
         lie_status s=lie_cuda_memory_allocate(r->memory,sizes[i],&data,e);
@@ -147,13 +165,21 @@ static lie_status kept_allocate(lie_cuda_modelopt_prefill *r,lie_error *e) {
     return LIE_OK;
 }
 static lie_status begin(lie_cuda_modelopt_prefill *r,
-    const int32_t *tokens,uint32_t count,uint32_t keep_at,lie_error *e) {
+    const int32_t *tokens,uint32_t count,uint32_t keep_at,
+    const uint32_t *stops,size_t stop_count,
+    lie_cuda_modelopt_prefill_keep_fn keep,void *context,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_MODELOPT_PREFILL_IDLE || !tokens || !count ||
        count>r->view.layout->options.capacity || keep_at>count ||
-       r->kept_allocated)
+       r->kept_allocated || (stop_count && !stops))
         return fail(e,LIE_INVALID,"Invalid ModelOpt fresh prompt");
-    if(keep_at && !r->kept_device_budget)
+    uint32_t has_stop=0,has_other_stop=0;
+    for(size_t i=0;i<stop_count;++i)
+        if(stops[i]>0 && stops[i]<count) {
+            has_stop=1;
+            if(stops[i]!=keep_at)has_other_stop=1;
+        }
+    if((keep_at || has_stop) && !r->kept_device_budget)
         return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt kept prompt is not admitted");
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->view.catalogue);
     for(uint32_t i=0;i<count;++i)
@@ -162,33 +188,57 @@ static lie_status begin(lie_cuda_modelopt_prefill *r,
     s=lie_cuda_modelopt_resources_borrow(r->resources,&r->view,&r->ticket,e);
     if(s!=LIE_OK)return s;
     r->held=1;
-    if(keep_at) {
-        s=kept_allocate(r,e);
+    if(keep_at || has_stop) {
+        s=kept_allocate_point(r,&r->kept,r->kept_history,
+            &r->kept_allocated,e);
         if(s!=LIE_OK)return poison(r,s);
+        if(keep_at && has_other_stop) {
+            s=kept_allocate_point(r,&r->stop_scratch,r->stop_history,
+                &r->stop_scratch_allocated,e);
+            if(s!=LIE_OK)return poison(r,s);
+        }
     }
     s=lie_cuda_modelopt_resources_reset(r->resources,r->ticket,e);
     if(s!=LIE_OK)return poison(r,s);
+    if(keep_at)
+        memcpy(r->kept_tokens,tokens,(size_t)keep_at*sizeof(*tokens));
     r->tokens=tokens;r->total=count;r->committed=0;r->prefetched=0;
     r->keep_at=keep_at;r->kept_valid=0;
+    r->stops=stops;r->stop_count=stop_count;
+    r->keep=keep;r->keep_context=context;
+    r->active_kept=NULL;r->active_point=0;
     r->phase=LIE_MODELOPT_PREFILL_WINDOW;return LIE_OK;
 }
 lie_status lie_cuda_modelopt_prefill_begin(lie_cuda_modelopt_prefill *r,
     const int32_t *tokens,uint32_t count,lie_error *e) {
-    return begin(r,tokens,count,0,e);
+    return begin(r,tokens,count,0,NULL,0,NULL,NULL,e);
 }
 lie_status lie_cuda_modelopt_prefill_begin_kept(lie_cuda_modelopt_prefill *r,
     const int32_t *tokens,uint32_t count,uint32_t keep_at,lie_error *e) {
     if(!keep_at)return fail(e,LIE_INVALID,"ModelOpt kept prompt needs a positive point");
-    return begin(r,tokens,count,keep_at,e);
+    return begin(r,tokens,count,keep_at,NULL,0,NULL,NULL,e);
 }
-lie_status lie_cuda_modelopt_prefill_begin_resume(lie_cuda_modelopt_prefill *r,
-    const int32_t *tokens,uint32_t count,lie_error *e) {
+lie_status lie_cuda_modelopt_prefill_begin_stops(lie_cuda_modelopt_prefill *r,
+    const int32_t *tokens,uint32_t count,uint32_t keep_at,
+    const uint32_t *stops,size_t stop_count,
+    lie_cuda_modelopt_prefill_keep_fn keep,void *context,lie_error *e) {
+    if(!stop_count)return fail(e,LIE_INVALID,"ModelOpt stops require at least one point");
+    return begin(r,tokens,count,keep_at,stops,stop_count,keep,context,e);
+}
+static lie_status begin_resume(lie_cuda_modelopt_prefill *r,
+    const int32_t *tokens,uint32_t count,const uint32_t *stops,
+    size_t stop_count,lie_cuda_modelopt_prefill_keep_fn keep,
+    void *context,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_MODELOPT_PREFILL_IDLE || !r->kept_valid ||
        !r->kept_allocated || !tokens ||
        count>r->view.layout->options.capacity ||
-       !r->kept.position || r->kept.position>=count)
+       !r->kept.position || r->kept.position>=count ||
+       (stop_count && !stops))
         return fail(e,LIE_INVALID,"Invalid ModelOpt resumed text prompt");
+    if(!r->kept_tokens ||
+       memcmp(tokens,r->kept_tokens,(size_t)r->kept.position*sizeof(*tokens)))
+        return fail(e,LIE_INVALID,"ModelOpt resumed prompt differs from retained prefix");
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->view.catalogue);
     for(uint32_t i=0;i<count;++i)
         if(tokens[i]<0 || (uint32_t)tokens[i]>=cfg->vocab)
@@ -196,11 +246,34 @@ lie_status lie_cuda_modelopt_prefill_begin_resume(lie_cuda_modelopt_prefill *r,
     s=lie_cuda_modelopt_resources_borrow(r->resources,&r->view,&r->ticket,e);
     if(s!=LIE_OK)return s;
     r->held=1;
+    uint32_t has_stop=0;
+    for(size_t i=0;i<stop_count;++i)
+        if(stops[i]>r->kept.position && stops[i]<count)
+            {has_stop=1;break;}
+    if(has_stop && !r->stop_scratch_allocated) {
+        s=kept_allocate_point(r,&r->stop_scratch,r->stop_history,
+            &r->stop_scratch_allocated,e);
+        if(s!=LIE_OK)return poison(r,s);
+    }
     s=lie_cuda_modelopt_resources_restore(r->resources,r->ticket,&r->kept,e);
     if(s!=LIE_OK)return poison(r,s);
     r->tokens=tokens;r->total=count;r->committed=r->kept.position;
     r->prefetched=0;r->keep_at=0;
+    r->stops=stops;r->stop_count=stop_count;
+    r->keep=keep;r->keep_context=context;
+    r->active_kept=NULL;r->active_point=0;
     r->phase=LIE_MODELOPT_PREFILL_WINDOW;return LIE_OK;
+}
+lie_status lie_cuda_modelopt_prefill_begin_resume(lie_cuda_modelopt_prefill *r,
+    const int32_t *tokens,uint32_t count,lie_error *e) {
+    return begin_resume(r,tokens,count,NULL,0,NULL,NULL,e);
+}
+lie_status lie_cuda_modelopt_prefill_begin_resume_stops(
+    lie_cuda_modelopt_prefill *r,const int32_t *tokens,uint32_t count,
+    const uint32_t *stops,size_t stop_count,
+    lie_cuda_modelopt_prefill_keep_fn keep,void *context,lie_error *e) {
+    if(!stop_count)return fail(e,LIE_INVALID,"ModelOpt resumed stops require a point");
+    return begin_resume(r,tokens,count,stops,stop_count,keep,context,e);
 }
 static lie_status next_window(lie_cuda_modelopt_prefill *r,lie_error *e) {
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(r->view.catalogue);
@@ -208,6 +281,20 @@ static lie_status next_window(lie_cuda_modelopt_prefill *r,lie_error *e) {
     uint32_t left=r->total-r->committed;
     r->rows=left<width?left:width;
     uint32_t after=r->committed+r->rows;
+    uint32_t next_stop=r->total;
+    for(size_t i=0;i<r->stop_count;++i)
+        if(r->stops[i]>r->committed && r->stops[i]<next_stop)
+            next_stop=r->stops[i];
+    if(next_stop<after)after=next_stop;
+    if(r->keep_at>r->committed && r->keep_at<after &&
+       next_stop<r->total && after==next_stop)
+        after=r->keep_at;
+    r->rows=after-r->committed;
+    uint32_t point=r->keep_at>r->committed && r->keep_at<=after?
+        r->keep_at:after==next_stop && next_stop<r->total?after:0;
+    r->active_point=point;
+    r->active_kept=point?(r->kept_valid && point!=r->keep_at?
+        &r->stop_scratch:&r->kept):NULL;
     if(!r->prefetched && after<r->total && cfg->ple_count) {
         uint32_t h=r->view.state_layout->history_rows;
         if(h>LIE_QWEN_NGRAM_MAX)
@@ -230,19 +317,18 @@ static lie_status next_window(lie_cuda_modelopt_prefill *r,lie_error *e) {
         .logits=after==r->total,.keep=r->rows,
         .tokens=r->tokens+r->committed,.tables=r->tables,
         .layers=r->layers,.layer_capacity=cfg->layers};
-    if(r->keep_at>r->committed && r->keep_at<=after) {
-        r->kept.row=r->keep_at-r->committed;
-        if(r->kept.row<r->rows) {
-            w.cut_row=r->kept.row;
-            w.cut_rec=r->kept.recurrent;
-            w.cut_conv=r->kept.convolution;
+    if(r->active_kept) {
+        r->active_kept->row=point-r->committed;
+        if(r->active_kept->row<r->rows) {
+            w.cut_row=r->active_kept->row;
+            w.cut_rec=r->active_kept->recurrent;
+            w.cut_conv=r->active_kept->convolution;
         }
     }
     lie_status s=lie_cuda_modelopt_resources_step(r->resources,r->ticket,
         &w,&r->bind,&r->step,e);
     if(s!=LIE_OK)return s;
-    if(r->keep_at>r->committed && r->keep_at<=after)
-        r->step.kept=&r->kept;
+    if(r->active_kept)r->step.kept=r->active_kept;
     uint32_t accepted=0;
     s=lie_cuda_modelopt_flow_start(r->flow,&r->step,r->ids,
         r->ids_capacity,&accepted,e);
@@ -271,8 +357,13 @@ lie_status lie_cuda_modelopt_prefill_advance(lie_cuda_modelopt_prefill *r,
         if(r->output.rows!=r->rows ||
            r->output.finish.logits!=(after==r->total))
             return poison(r,fail(e,LIE_BACKEND_FAILED,"ModelOpt prefill output differs from prompt chunk"));
-        if(r->keep_at>r->committed && r->keep_at<=after)
+        if(r->active_point==r->keep_at && r->keep_at)
             r->kept_valid=1;
+        if(r->active_point && r->keep) {
+            s=r->keep(r->active_point,r->active_kept,r->view.stream,
+                r->keep_context,e);
+            if(s!=LIE_OK)return poison(r,s);
+        }
         if(after<r->total) {
             s=lie_cuda_modelopt_flow_output_retire(r->flow,e);
             if(s!=LIE_OK)return poison(r,s);
@@ -316,11 +407,18 @@ lie_status lie_cuda_modelopt_prefill_first(lie_cuda_modelopt_prefill *r,
         return fail(e,LIE_INVALID,"ModelOpt prefill first token is not ready");
     *token=r->first;return LIE_OK;
 }
+static lie_status kept_discard(lie_cuda_modelopt_prefill *,lie_error *);
 lie_status lie_cuda_modelopt_prefill_release(lie_cuda_modelopt_prefill *r,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_MODELOPT_PREFILL_DONE)
         return fail(e,LIE_INVALID,"ModelOpt prefill has no completed prompt");
-    r->tokens=NULL;r->total=0;r->committed=0;r->phase=LIE_MODELOPT_PREFILL_IDLE;
+    if(!r->kept_valid) {
+        s=kept_discard(r,e);if(s!=LIE_OK)return s;
+    }
+    r->tokens=NULL;r->total=0;r->committed=0;
+    r->stops=NULL;r->stop_count=0;r->keep=NULL;r->keep_context=NULL;
+    r->active_kept=NULL;r->active_point=0;
+    r->phase=LIE_MODELOPT_PREFILL_IDLE;
     return LIE_OK;
 }
 lie_status lie_cuda_modelopt_prefill_snapshot(lie_cuda_modelopt_prefill *r,
@@ -342,17 +440,22 @@ lie_status lie_cuda_modelopt_prefill_kept_snapshot(lie_cuda_modelopt_prefill *r,
     return LIE_OK;
 }
 static lie_status kept_discard(lie_cuda_modelopt_prefill *r,lie_error *e) {
-    if(!r->kept_allocated)return LIE_OK;
-    lie_cuda_span *spans[]={&r->kept.recurrent,&r->kept.convolution,
-        &r->kept.ple_tail};
-    for(unsigned i=0;i<3;++i)if(spans[i]->data) {
-        lie_status s=lie_cuda_memory_retire(r->memory,
-            (lie_cache_buffer){spans[i]->data,spans[i]->bytes},e);
-        if(s!=LIE_OK)return s;
-        *spans[i]=(lie_cuda_span){0};
+    lie_cuda_modelopt_kept_point *points[]={&r->kept,&r->stop_scratch};
+    for(unsigned p=0;p<2;++p) {
+        lie_cuda_span *spans[]={&points[p]->recurrent,
+            &points[p]->convolution,&points[p]->ple_tail};
+        for(unsigned i=0;i<3;++i)if(spans[i]->data) {
+            lie_status s=lie_cuda_memory_retire(r->memory,
+                (lie_cache_buffer){spans[i]->data,spans[i]->bytes},e);
+            if(s!=LIE_OK)return s;
+            *spans[i]=(lie_cuda_span){0};
+        }
     }
-    r->kept_allocated=0;r->kept_valid=0;r->kept_device_bytes=0;
-    r->kept=(lie_cuda_modelopt_kept_point){0};return LIE_OK;
+    r->kept_allocated=0;r->stop_scratch_allocated=0;
+    r->kept_valid=0;r->kept_device_bytes=0;
+    r->kept=(lie_cuda_modelopt_kept_point){0};
+    r->stop_scratch=(lie_cuda_modelopt_kept_point){0};
+    return LIE_OK;
 }
 lie_status lie_cuda_modelopt_prefill_kept_discard(lie_cuda_modelopt_prefill *r,
     lie_error *e) {
@@ -384,5 +487,5 @@ lie_status lie_cuda_modelopt_prefill_close(lie_cuda_modelopt_prefill **out,lie_e
         r->held=0;
     }
     s=kept_discard(r,e);if(s!=LIE_OK)return s;
-    free(r->layers);free(r->ids);free(r);*out=NULL;return LIE_OK;
+    free(r->layers);free(r->ids);free(r->kept_tokens);free(r);*out=NULL;return LIE_OK;
 }

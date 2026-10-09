@@ -14,9 +14,17 @@ history. A point on a chunk boundary clones the selected recurrent bank,
 conv and PLE tail after commit. Same-State resume restores bank 0 and the
 retained HOST/DEVICE frontier before computing only the suffix. Attention
 cache rows are deliberately not cloned; they must still reside in this State.
+The owner now compares every retained prefix token exactly before a resume.
+Its `stops` selector finds the next distinct in-range stop, truncates a chunk
+at that boundary, gives an interior `keep_at` priority when that boundary
+would otherwise coincide with a stop, and delivers each completed point to
+a callback. A callback that keeps the point must enqueue its own copy on the
+same CUDA queue before the owner's scratch can be reused. A resumed branch can
+also schedule stops: it keeps the original retained point in a stable buffer
+and uses a separate scratch for later callbacks.
 
-The source is not qualified on CUDA. Multiple `stops` and kept callbacks,
-cross-State cache-prefix copies, MTP tail/length, image rows, grammar and
+The source is not qualified on CUDA. Durable multi-point prefix-cache
+ownership, cross-State cache-prefix copies, MTP tail/length, image rows, grammar and
 probability capture remain separate. No performance comparison is justified
 until the missing blocks and original-weight numerical checks are complete.
 
@@ -46,9 +54,10 @@ the decode owner now borrows per active window. The model owner creates both
 consumers after CUDA initialization; current Model ABI 4 exposes them with
 the serial request owner.
 
-This entry records the earlier fresh-prompt slice. Interior `Cut` and one
-same-State resume are now connected in source as described above. Multiple
-stops, MTP tail absorption, vision rows, grammar masks and probability
+This entry records the earlier fresh-prompt slice. Interior `Cut`, stop-point
+callback scheduling and one same-State resume are now connected in source as
+described above. Durable multi-point cache ownership, MTP tail absorption,
+vision rows, grammar masks and probability
 capture are still absent. CUDA numerical parity is unverified.
 
 ## ModelOpt cold-to-decode ownership — 2026-10-09

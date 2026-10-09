@@ -17,8 +17,17 @@ queue. The retained attention prefix stays in the same State, following the
 original `State.snapshot/restore` requirement. GDN ABI is 2, step ABI is 3,
 prefill ABI is 2, and model ABI is 4.
 
-This is source integration, not proven 1:1 numerical parity. Multiple stop
-points and callback policy, MTP tail length/absorption, cross-State KV-prefix
+The next source increment reserves an exact HOST copy of the kept token prefix
+inside the metadata budget and rejects a divergent same-State resume. It also
+selects sorted, deduplicated stop points from caller-retained positions,
+truncates chunks according to the original `decode.py::prefill` rule and calls
+the keeper only after each stopped chunk has completed. An optional stable
+`keep_at` snapshot and a separate callback scratch preserve both lifetimes;
+the callback must enqueue any durable copy on the same CUDA queue. A resumed
+branch can schedule later stops without overwriting its original kept point.
+
+This is source integration, not proven 1:1 numerical parity. Durable multi-point
+cache ownership, MTP tail length/absorption, cross-State KV-prefix
 copy, grammar, probability capture, vision, graphs and serving integration
 remain open. Strict local C17 syntax passed; CUDA compilation and original
 weight tests remain deferred under the source-first instruction.
@@ -48,9 +57,10 @@ the absolute prompt length. The decode consumer now borrows the resource ticket
 per active window so prompt and decode can alternate. Model ABI was 2 at this
 checkpoint and is now 4 with retained prompt points.
 
-This covers only a fresh text prompt. Interior `Cut` snapshots, resume,
-stops/keep, MTP tail absorption, vision rows, grammar and probability capture
-are still missing. Strict local C17 syntax and diff checks passed; no CUDA
+At this earlier checkpoint, interior `Cut` snapshots, resume and stops/keep
+were still missing; the newer entry above records their source integration.
+MTP tail absorption, vision rows, grammar and probability capture remain open.
+Strict local C17 syntax and diff checks passed; no CUDA
 link, original-weight inference, numerical parity or benchmark was run.
 
 ## ModelOpt cold-to-decode model owner — 2026-10-09
