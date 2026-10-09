@@ -1,0 +1,58 @@
+{
+  "schema": "synapse-lie.glm53-index-256k-selector-regime.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Static source/input analysis for the measured opt-in GLM path at exact 128K and 256K physical prompts; no model forward, GPU rate, DRAM counters or time forecast",
+  "source_sha256": {
+    "src/models/glm53/index_plan.c": "6ed2c26d0fdd36ad17d3274f8440b2ab2d9e5b215786aca7fdb66de37e146ab1",
+    "src/models/glm53/index_select_batch.hip.inc": "0b3877a9d87603442b19565314e89b0c582ead893d25b871bc8b3939a073d542",
+    "src/models/glm53/index_scores_wmma.hip.inc": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
+    "src/models/glm53/dsa_batch.hip.inc": "33ebb8bad6ef05e06304313805700ccbe64912441a80beb292efd2afe4afd880"
+  },
+  "qualified_binary_sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+  "physical_ids_sha256": {
+    "128k": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "256k": "857b7d22cb0630597d2def243434ae2191acea8576d87bea323d3a73a7a9a4df"
+  },
+  "geometry": {
+    "sparse_start_visible_token": 2049,
+    "score_rows_per_visible_token": "floor(visible/4)",
+    "dsa_layers": 11,
+    "prefill_chunk_tokens": 2048,
+    "selector_strategy": "Selected once per full chunk from floor((position+tokens)/4), resident through 32768 pooled rows, streaming above it",
+    "last_resident_prefill_query_visible_token": 131072,
+    "first_streaming_prefill_query_visible_token": 131073,
+    "streaming_prefill_query_tokens_at_256k": 131072,
+    "sparse_prefill_query_tokens_at_256k": 260096,
+    "streaming_query_fraction_at_256k": 0.5039370078740157,
+    "score_cells_16k": 363292160,
+    "score_cells_128k": 23616198144,
+    "score_cells_256k": 94482798080,
+    "streaming_score_cells_128k_to_256k": 70866599936,
+    "streaming_score_cell_fraction_at_256k": 0.7500476422808329,
+    "one_f32_score_traversal_gib_256k": 351.97585105895996,
+    "four_logical_traversals_gib_256k": 1407.9034042358398,
+    "score_cell_ratio_256k_over_16k": 260.07387024261686,
+    "minimum_exact_refinement_rows_256k": 1464860672,
+    "streaming_two_selector_max_finite_score_reads_per_cell": 68,
+    "streaming_two_selector_worst_case_source_read_tib": 17.531160831451416
+  },
+  "measurement_gate": {
+    "first_point": "128K physical prompt plus TG128 at context capacity 131200",
+    "second_point": "256K physical prompt plus TG128 at context capacity 262272",
+    "same_binary": "Use the exact qualified lossless-head64 executable at both points, with unchanged 2048 chunk and disabled cache",
+    "timeout_ms": 3600000,
+    "timeout_preflight_receipt": "evidence/glm53-long-context-timeout-preflight-r1/receipt.json",
+    "required_observations": [
+      "original-model PP/TG and output IDs",
+      "GPU memory fit/peak",
+      "index preview, exact refinement and final selection separately",
+      "actual streaming-selector radix iteration counts at 256K"
+    ],
+    "decision": "The 128K prefill stays in resident selection; 256K changes selection strategy for half the sparse queries and three quarters of score cells. A 128K rate does not validate 256K performance or numerical output."
+  },
+  "limits": [
+    "All byte traffic is logical source work; no measured DRAM bytes or elapsed-time prediction",
+    "The 68-read figure is a finite-path upper bound if all 16 radix digits execute; actual iterations are unmeasured",
+    "Missing-model CLI exits verify input, capacity and 3600000-ms argument parsing only, not model readiness or GPU execution"
+  ]
+}

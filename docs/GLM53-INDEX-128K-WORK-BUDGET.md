@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: MIT -->
-# GLM 128K index work budget
+# GLM 128K and 256K index work budget
 
 The current sparse prefill indexer materializes one F32 approximate score for
 every visible pool row. For a complete physical prompt of `N` tokens, the
@@ -13,6 +13,7 @@ strategy, which used 169 VGPR and no private bytes in the saved gfx1151 build.
 | --- | ---: | ---: | ---: | ---: |
 | 16K | 363,292,160 | 1.353 GiB | 5.413 GiB | 80,740,352 |
 | 128K | 23,616,198,144 | 87.977 GiB | 351.909 GiB | 726,663,168 |
+| 256K | 94,482,798,080 | 351.976 GiB | 1,407.903 GiB | 1,464,860,672 |
 
 Thus the score-matrix traversal count grows **65.006×** from 16K to 128K,
 while the minimum exact-dot count grows **9×**. The final 2048-query chunk
@@ -21,6 +22,22 @@ These are source-level cell accesses, not physical DRAM bytes or measured
 runtime. Compiler load reuse and cache behavior can change actual traffic.
 The selector can read a score twice in its initial loop; the table counts
 only one read per selector invocation, so four traversals is a lower bound.
+
+At 256K, the score-cell count is **260.074×** the 16K count. More importantly,
+the selector switches from resident to streaming at the first 2K chunk after
+128K: the full-chunk planner chooses one strategy for all its queries. The
+131,072 queries in that suffix are 50.39% of the sparse queries but account
+for **70,866,599,936 score cells, or 75.005%** of the 256K total. Both
+preview and final streaming selectors can reread a finite score repeatedly
+through their radix loop; 68 reads per cell across the two selectors is a
+source-level worst case if all sixteen digits execute. The resulting
+17.531 TiB is an upper bound on logical score reads, not measured DRAM
+traffic or a runtime forecast. A 128K prefill remains in the resident
+selector and cannot qualify the 256K selection cost. The exact original-model
+256K trace must separate preview, refinement and final selection and record
+actual radix iterations before choosing a selector replacement.
+[Current-source regime calculation](../config/glm53-index-256k-selector-regime.json),
+[hierarchical candidate audit](GLM53-INDEX-HIERARCHICAL-SELECT.md).
 
 The saved 16K `.155` trace spent 2.157 s in exact refinement versus 63.042 s
 of prefill. It spent 10.525 s in paired IQ2, 8.056 s in sparse PV, 7.543 s

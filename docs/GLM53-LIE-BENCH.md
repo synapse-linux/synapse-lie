@@ -165,6 +165,20 @@ prefill before any decode or loading overhead. A later admitted 256K run
 therefore needs an explicit timeout, while retaining the exact frozen IDs,
 262,272 capacity, 2K chunks, TG128, C1 and cache off. First establish
 original-model numerical equality and actual memory fit at the long point.
+The exact hash-matched 16K winner was subsequently exercised locally with
+the already frozen 128K and 256K physical-ID files, capacities 131,200 and
+262,272, and the CLI's maximum `--timeout-ms 3600000`. Both invocations
+parsed their complete input and wrote the expected core identity before
+failing on a deliberately nonexistent model (actual exit 1). This confirms
+only the CLI/input/timeout contract; it does not establish that either GPU
+run completes within one hour. In particular, 256K switches the DSA selector
+to its streaming kernel for the second half of the prompt, covering 75.005%
+of all its source-level score cells. The 128K measurement is necessary but
+cannot be used as a substitute for 256K. Run the exact binary at 128K first,
+then measure 256K with per-stage tracing and an explicit timeout, preserving
+actual exits if it exceeds that bound.
+[Retained parser exits and hashes](../evidence/glm53-long-context-timeout-preflight-r1/receipt.json),
+[selector regime](GLM53-INDEX-128K-WORK-BUDGET.md).
 
 For long-context comparisons, **physical prompt length and context capacity
 are different quantities**. Both the shared `core` suite and the GLM

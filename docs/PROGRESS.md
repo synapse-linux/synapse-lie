@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM long-context measurement boundary checked — 2026-10-09 UTC
+
+The exact optimized binary accepts both frozen original-vocabulary inputs:
+131,072 physical IDs at capacity 131,200 and 262,144 at 262,272, with
+TG128/C1/cache off and the maximum one-hour CLI timeout. Both CPU-only
+invocations then fail as expected on a deliberately absent model (exit 1);
+there is no new GPU PP/TG or memory-fit result. Source arithmetic adds a
+critical 256K distinction: 50.39% of sparse queries use the streaming DSA
+selector and account for 75.005% of all score cells. That selector can reread
+scores through its radix loop, so 128K resident-selector performance cannot
+stand in for 256K. Profile both long points and record actual selector
+iterations before claiming a curve. [Exact source counts](GLM53-INDEX-128K-WORK-BUDGET.md),
+[executed preflight](../evidence/glm53-long-context-timeout-preflight-r1/receipt.json).
+
 ## GLM 16K performance attribution corrected — 2026-10-09 UTC
 
 The latest original-model result is still one ordered `.157` 16K/TG128
