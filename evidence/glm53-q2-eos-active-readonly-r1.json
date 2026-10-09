@@ -1,0 +1,41 @@
+{
+  "schema": "synapse-lie.glm53-peer-window-readonly-observation.v1",
+  "observed_at_utc": "2026-10-09T10:47:27.261172+00:00",
+  "host": "192.168.5.157",
+  "command": [
+    "ssh",
+    "-F",
+    "/dev/null",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UserKnownHostsFile=/home/paperboy/.ssh/known_hosts",
+    "paperboy@192.168.5.157",
+    "python3 -c 'import json,pathlib,os; e=pathlib.Path(\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/runs.jsonl\"); rows=e.read_text().splitlines(); last=json.loads(rows[-1]); print(json.dumps({\"boot\":pathlib.Path(\"/proc/sys/kernel/random/boot_id\").read_text().strip(),\"last_event\":last,\"kfd_clients\":os.listdir(\"/sys/class/kfd/kfd/proc\")},separators=(\",\",\":\")))'"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"boot\":\"be3e89fd-955b-47a4-a385-11c3ad98bb78\",\"last_event\":{\"event\":\"window_admit\",\"owner\":\"synapse-lie-root\",\"label\":\"halo-eos-core19-q2-first-20261009-r1\",\"at\":\"2026-10-09T10:40:33.844856+00:00\",\"boot_id\":\"be3e89fd-955b-47a4-a385-11c3ad98bb78\",\"receipt\":\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-eos-core19-q2-first-20261009-r1/admission.json\",\"receipt_sha256\":\"57616961396147836eac7a7879d7ea7a333f292d2eff26b3c402504c50319f38\"},\"kfd_clients\":[\"312020\"]}\n",
+  "stderr": "",
+  "gpu_job_started_by_glm": false,
+  "lease_or_fd_acquired_by_glm": false,
+  "parsed": {
+    "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "last_event": {
+      "event": "window_admit",
+      "owner": "synapse-lie-root",
+      "label": "halo-eos-core19-q2-first-20261009-r1",
+      "at": "2026-10-09T10:40:33.844856+00:00",
+      "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-eos-core19-q2-first-20261009-r1/admission.json",
+      "receipt_sha256": "57616961396147836eac7a7879d7ea7a333f292d2eff26b3c402504c50319f38"
+    },
+    "kfd_clients": [
+      "312020"
+    ]
+  },
+  "q2_window_active": true
+}

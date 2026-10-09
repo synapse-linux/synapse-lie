@@ -13,7 +13,8 @@ source and binaries remain available, but GPU priority stays with the
 matrix-index WMMA full-logit and canonical PP/TG comparison. A fresh
 read-only `.157` registry check still found Q2's admitted window and a live
 KFD client, so GLM did not stage or run a GPU job.
-[Evidence and decision](GLM53-IQ2-SCALE-REUSE.md).
+[IQ2 evidence and decision](GLM53-IQ2-SCALE-REUSE.md),
+[read-only Q2 observation](../evidence/glm53-q2-eos-active-readonly-r1.json).
 
 ## GLM Kyojin index-WMMA quality binary prepared — 2026-10-09 UTC
 
