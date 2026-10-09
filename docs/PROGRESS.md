@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM LIE/Kyojin execution gap reviewed — 2026-10-09 UTC
+
+A pinned Kyojin source review and existing original-weight LIE trace now
+separate differences in stored precision from executed kernel work. The
+96.506 GB original GGUF and 99.73 GB published EXL3 pack sizes differ by
+3.34%, while the published 634–637 versus canonical LIE 262.600 prefill
+tok/s is only an indicative cross-method rate ratio. Kyojin has no matched
+16K point or plain-GLM decode baseline. LIE's 16K diagnostic trace spends
+18.068 s in routed IQ2/Q2, 8.056 s in sparse PV, 7.374 s in dense Q8 and
+6.533 s in KDA; measured GPU idle is 0.140 s of 63.042 s. Expert grouping,
+two-pass attention and a native KDA chunk path are already connected, so
+the remaining work is instruction/traffic/resource tuning of these actual
+paths, then an end-to-end 4,096-chunk/state experiment. No GPU run, quality
+promotion or gap attribution to a single Kyojin mechanism is claimed.
+[Full method, source map and decision gates](GLM53-LIE-KYOJIN-COMPARISON.md).
+
 ## GLM index-WMMA original-model window prepared — 2026-10-09 UTC
 
 The next `.157` plan freezes six file roles and four exact 16K commands:
