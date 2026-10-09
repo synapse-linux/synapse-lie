@@ -61,7 +61,10 @@ static int walk_main(struct config *c) {
     bool modern=!strcmp(c->suite,"corpus-walk");
     unsigned users=modern?c->concurrency:1;
 #ifdef LIE_BENCH_REFERENCE
-    if(modern||users>1)return 2;
+    if(modern||users>1){
+        fputs("Gufo reference supports ds4-walk-v1 with natural EOS; corpus-walk-v2 is not implemented.\n",stderr);
+        return 2;
+    }
 #endif
     if(c->depths_given||(c->users_given&&(c->user_count!=1||c->users[0]!=1))||
        (modern&&c->sizes_given))return 2;
@@ -88,7 +91,7 @@ static int walk_main(struct config *c) {
         if(!c->context_given){
             uint64_t capacity=(uint64_t)c->ctx_max+c->tg+1;
             if(capacity>LIE_CONTEXT_LIMIT)return 2;
-            c->walk_context=(unsigned)capacity;
+            c->walk_context=capacity<128?128:(unsigned)capacity;
         }
     }else if(!c->sizes_given){
         c->size_count=131072u/c->pp;

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* Simplified Gufo-style workloads over completed GPU executor calls. */
+/* Direct corpus walk and explicit diagnostics over completed executor calls. */
 #include "lie/executor.h"
 #include "lie/prefill.h"
 #include "native/bench_native.h"
@@ -238,6 +238,12 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
     uint64_t tg_end=ns();
     if(!tg_begin||tg_end<=tg_begin){snprintf(e->message,sizeof(e->message),"invalid decode clock interval");goto done;}
     uint64_t tg_ns=tg_end-tg_begin;
+    if(!strcmp(c->suite,"corpus-walk"))for(unsigned i=0;i<users;++i){
+        if(counts[i]!=c->tg||stopped[i]){
+            snprintf(e->message,sizeof(e->message),"corpus-walk-v2 requires the full decode budget without an EOS stop");
+            goto done;
+        }
+    }
     if(!frontier(seq[0],logits,vocab,tg_hash,e))goto done;
     for(unsigned i=1;i<handles;++i){char other[65];if(counts[i]!=counts[0]||stopped[i]!=stopped[0]||memcmp(output+(size_t)i*c->tg,output,counts[0]*sizeof(*output))||!frontier(seq[i],logits,vocab,other,e)||strcmp(other,tg_hash)){snprintf(e->message,sizeof(e->message),"identical-input peer mismatch");goto done;}}
     if(w->set){if(strcmp(w->pp,pp_hash)||strcmp(w->tg,tg_hash)||w->count!=counts[0]||w->stop!=stopped[0]||memcmp(w->ids,output,counts[0]*sizeof(*output))){snprintf(e->message,sizeof(e->message),"repeatability mismatch");goto done;}}
@@ -280,10 +286,24 @@ int main(int argc,char **argv) {
     }
     _Static_assert(sizeof(float)==4&&FLT_RADIX==2&&FLT_MANT_DIG==24,"float32 required");
     struct config c={.chunk=LIE_PREFILL_DEFAULT_CHUNK,.suite="corpus-walk",.execution="reactive",.pp=2048,.tg=128,.repetitions=1,.warmups=1,.ctx_start=2048,.ctx_max=131072,.step_incr=2048,.step_mul=1.0,.concurrency=1,.depths={0,4096,8192,12288,16384,32768,65536,131072},.depth_count=8,.users={1,2,4,6,8},.user_count=5,.sizes={1500,8000,8192,32768,131072,258794},.size_count=6};
+#ifdef LIE_BENCH_REFERENCE
+    c.suite="ds4-walk";
+#endif
     char derived_output[4096];
     c.restore="auto";c.walk_context=MAX_CONTEXT;
     for(int i=1;i<argc;++i){
         if(!strcmp(argv[i],"--help")||!strcmp(argv[i],"-h")) {
+#ifdef LIE_BENCH_REFERENCE
+            puts("Usage: synapse-lie-bench-gufo-reference -m FIRST-SHARD --prompt-file UTF8-FILE\n"
+                 "  --output NEW-JSONL [--pp 2048] [--sizes PP,2PP,...] [--tg 128]\n"
+                 "  [--ctx-alloc 262144] [--prefill-chunk 2048] [--restore auto|replay]\n"
+                 "  [--warmups 0] [--repetitions 1] [--graphs DIRECTORY]\n"
+                 "Default ds4-walk-v1: C1, natural EOS, raw UTF-8 without chat framing.\n"
+                 "corpus-walk-v2 is not implemented in this Gufo reference.\n"
+                 "Its v1 evidence cannot be used as a matched v2 comparison.\n"
+                 "Legacy diagnostics remain explicit --suite choices.\n"
+                 "--build-info opens no model. GPU runs require coordinated leases; fixtures are NOT-INFERENCE.");
+#else
             puts("Usage: synapse-lie-bench -m FIRST-SHARD --prompt-file UTF8-FILE\n"
                  "  [--csv NEW-CSV] [--output NEW-JSONL] (at least one required)\n"
                  "  [--ctx-start 2048] [--ctx-max 131072] [--step-incr 2048] [--step-mul F]\n"
@@ -296,6 +316,7 @@ int main(int argc,char **argv) {
                  "Legacy ds4-walk (C1, natural EOS) and other diagnostics remain explicit --suite choices.\n"
                  "Use --suite core|state|http|report --help for their separate controls.\n"
                  "--build-info opens no model. GPU runs require coordinated leases; fixtures are NOT-INFERENCE.");
+#endif
             return 0;
         }
         if(!strcmp(argv[i],"--build-info"))return emit(stdout,identity(&c))?0:1;

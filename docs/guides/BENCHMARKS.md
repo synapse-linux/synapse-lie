@@ -39,7 +39,7 @@ without a chat template, and must cover the final frontier.
 The public flags parallel [DS4's benchmark syntax](https://github.com/antirez/ds4/blob/main/docs/PERFORMANCE.md):
 `-m`/`--model`, `--prompt-file`, `--ctx-start`, `--ctx-max`, `--step-incr`,
 `--step-mul` and `--gen-tokens`. `--concurrency` is LIE's extension. The actual
-sequence capacity defaults to `ctx-max + gen-tokens + 1`; set `--ctx-alloc`
+sequence capacity defaults to `max(128, ctx-max + gen-tokens + 1)`; set `--ctx-alloc`
 (`--context` alias) to keep a particular allocation fixed across comparisons.
 `--prefill-chunk` selects the provider dispatch size; `--rope-scaling`
 selects `native`, `yarn2` or `yarn4`. Use matching model, allocation, scaling,
@@ -66,7 +66,7 @@ controlled C1/C2/C4 comparison; they still have independent states.
 The new `corpus-walk-v2` probe is greedy and ignores EOS so that every user
 emits the fixed `--gen-tokens` budget, matching DS4's non-EOS performance
 probe. It records EOS as a token; it does not mask that token from sampling.
-An early stop fails report validation. Model loading, corpus tokenization,
+An early stop fails the benchmark itself and report validation. Model loading, corpus tokenization,
 checkpoint and replay are outside PP/TG. These host timestamps measure
 completed executor calls, not device kernel time. JSONL is written exclusively
 and never overwrites earlier evidence. The optional graph export derives
@@ -79,8 +79,10 @@ validated JSONL after the run.
 `fresh`, `http-curve` and `http-multi` remain legacy diagnostics in the binary;
 they are not the primary context benchmark. Other `core`, `state`, HTTP and
 cache suites answer functional or serving questions and have separate help.
-The direct upstream Gufo reference binary has not yet adopted v2's ignore-EOS
-contract; its historical v1 output is not a matched v2 comparison.
+The direct upstream Gufo reference binary defaults to its supported C1,
+natural-EOS `ds4-walk-v1` contract. Its help and build identity declare that
+contract, and it refuses v2 before opening output or a model. It has not yet
+adopted v2's ignore-EOS contract; v1 output is not a matched v2 comparison.
 
 CPU synthetic fixtures validate parsing, physical prefix hashes, restoration,
 phase bounds and reactive batch dispatch. They are **not** model inference or

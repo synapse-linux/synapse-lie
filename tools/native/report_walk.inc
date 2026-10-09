@@ -62,11 +62,13 @@ static bool walk_evidence(json_object *rows,json_object *id,json_object *inputs,
   if(modern){
     int64_t start=nb_number(id,"ctx_start"),max=nb_number(id,"ctx_max"),
             incr=nb_number(id,"step_incr"),previous=0;
-    double mul=json_object_get_double(nb_get(id,"step_mul"));
+    json_object *factor=nb_get(id,"step_mul");
+    double mul=json_object_get_double(factor);
     CHECK(nb_count(id,"ctx_start",1,LIE_CONTEXT_LIMIT,NULL)&&
           nb_count(id,"ctx_max",start,LIE_CONTEXT_LIMIT,NULL)&&
           nb_count(id,"step_incr",0,LIE_CONTEXT_LIMIT,NULL)&&
-          isfinite(mul)&&mul>=1.0&&(mul>1.0||incr>0)&&
+          (json_object_is_type(factor,json_type_double)||json_object_is_type(factor,json_type_int))&&
+          isfinite(mul)&&mul>=1.0&&mul<=(double)LIE_CONTEXT_LIMIT&&(mul>1.0||incr>0)&&
           nb_count(id,"pp_target",mul==1.0?incr:0,mul==1.0?incr:0,NULL),
           "Invalid corpus walk geometry");
     for(size_t point=0;point<points;++point){
