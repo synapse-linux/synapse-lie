@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+`lie_cuda_qwen_modelopt_norm_calibrate` borrows the immutable ModelOpt text
+catalogue, reads each decoder attention HC norm on the pinned GPU stream,
+reduces an F32 mean, synchronizes once per selected layer, and returns the
+same scale/delta convention used by the existing C17 classifier. It must run
+before ModelOpt resident loading; failure poisons the preparation scope and
+retains uncertain loans. [Scope](ALGORITHM-PARITY.md#modelopt-norm-convention-gpu-source--2026-10-09).
+
 `lie_cuda_qwen_modelopt_dense_face_prepare` now accepts any bound ModelOpt
 face, and `lie_cuda_qwen_modelopt_branch_prepare` groups GDN or attention
 faces with their typed resident parameter arrays. Both borrow the existing

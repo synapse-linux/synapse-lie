@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt norm convention GPU source — 2026-10-09
+
+Before TensorFold loads any ModelOpt model weights, `norms_around_one` reads
+the attention HC norm of each selected layer, casts it to F32, computes one
+GPU mean, and retires that scalar to the host. The C17 ModelOpt calibration
+now follows that sequence for BF16, F16 or F32 checkpoint norms and applies
+the existing pinned median/fraction classifier. It uses the same creator
+stream and checked GPU reduction policy as the qualified MLX calibration,
+without changing that MLX path. The resulting scale/delta mode feeds the
+new HC and attention resident preparation. No complete ModelOpt outer loader
+calls it yet; local C17 syntax passed, while CUDA output parity is unverified.
+
 ## ModelOpt ordinary branch weight source — 2026-10-09
 
 The existing `weights.py::face` GPU preparation is now exposed for every

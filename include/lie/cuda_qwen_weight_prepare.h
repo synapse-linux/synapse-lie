@@ -45,6 +45,11 @@ lie_status lie_cuda_qwen_weight_prepare_create(lie_cuda_weight_source *,lie_cuda
  * Caller selects this returned convention in its exclusive native loader. */
 lie_status lie_cuda_qwen_norm_calibrate(lie_cuda_qwen_weight_prepare *,const lie_qwen_model_weights *,
     lie_qwen_norm_convention *,lie_error *);
+/* ModelOpt uses the same pinned norms_around_one classification but its
+ * attn HC norms may be BF16/F16/F32. Cast each source to F32 on GPU, reduce
+ * and retire one HOST mean in layer order before any resident model loading. */
+lie_status lie_cuda_qwen_modelopt_norm_calibrate(lie_cuda_qwen_weight_prepare *,
+    const lie_qwen_modelopt_text_weights *,lie_qwen_norm_convention *,lie_error *);
 /* Original global phase AFTER full head/draft and BEFORE MTP. CPU F64 stages,
  * distinct F32 conversion and concrete blocking GPU upload of 32 frequencies.
  * Output is an immutable borrowed span owned by this scope through close;

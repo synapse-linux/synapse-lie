@@ -1311,6 +1311,69 @@ static lie_status norm_mean(lie_cuda_qwen_weight_prepare *p,const lie_weight_com
     }
     return fail(e,LIE_RESOURCE_LIMIT,"CUDA norm calibration source slots exhausted");
 }
+static lie_status modelopt_norm_mean(lie_cuda_qwen_weight_prepare *p,
+    const lie_weight_component *component,lie_cuda_span guard,double *mean,lie_error *e) {
+    uint32_t count;lie_status s=modelopt_value_count(component,&count,e);if(s!=LIE_OK)return s;
+    for(unsigned i=0;i<MAX_LOANS;++i)if(!p->loans[i]) {
+        s=lie_cuda_weight_source_component(p->source,component,p->loans+i,e);if(s!=LIE_OK)return s;
+        lie_cuda_span f32={0},scalar={0},scratch={0};
+        s=allocate(p,(uint64_t)count*4,&f32,e);if(s!=LIE_OK)return s;
+        lie_cuda_weight_plain_f32_args cast={.abi_version=1,.struct_bytes=sizeof(cast),
+            .count=count,.dtype=component->info->dtype,.stream=p->stream,
+            .input=lie_cuda_weight_tensor_span(p->loans[i]),.output=f32};
+        s=lie_cuda_weight_plain_f32_enqueue(&cast,e);if(s!=LIE_OK)return s;
+        s=lie_cuda_weight_tensor_retire(p->loans+i,e);if(s!=LIE_OK)return s;
+        lie_cuda_reduce_sizes sizes;
+        s=lie_cuda_reduce_plan(LIE_CUDA_REDUCE_MEAN_F32,1,count,&p->reduction_device,&sizes,e);
+        if(s!=LIE_OK)return s;
+        s=allocate(p,4,&scalar,e);if(s!=LIE_OK)return s;
+        if(sizes.scratch_bytes) {s=allocate(p,sizes.scratch_bytes,&scratch,e);if(s!=LIE_OK)return s;}
+        lie_cuda_reduce_args reduce={.abi_version=1,.struct_bytes=sizeof(reduce),
+            .op=LIE_CUDA_REDUCE_MEAN_F32,.rows=1,.columns=count,
+            .device=p->reduction_device,.stream=p->stream,
+            .input=f32,.values=scalar,.scratch=scratch,.guard=guard};
+        s=lie_cuda_reduce_enqueue(&reduce,e);if(s!=LIE_OK)return s;
+        s=release_temporary(p,f32,e);if(s!=LIE_OK)return s;
+        /* Python float(mean) synchronizes once for every selected layer. */
+        p->host_pending=1;
+        cudaError_t code=cudaMemcpyAsync(&p->calibration_value,scalar.data,4,
+            cudaMemcpyDeviceToHost,(cudaStream_t)p->stream);
+        if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+        code=cudaStreamSynchronize((cudaStream_t)p->stream);
+        if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+        p->host_pending=0;*mean=(double)p->calibration_value;
+        s=release_temporary(p,scalar,e);if(s!=LIE_OK)return s;
+        return scratch.data?release_temporary(p,scratch,e):LIE_OK;
+    }
+    return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt norm calibration source slots exhausted");
+}
+lie_status lie_cuda_qwen_modelopt_norm_calibrate(lie_cuda_qwen_weight_prepare *p,
+    const lie_qwen_modelopt_text_weights *model,lie_qwen_norm_convention *out,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    const lie_qwen_mlx_config *c=lie_qwen_modelopt_text_weights_config(model);
+    if(!c || !out || c->quant_kind!=LIE_QWEN_QUANT_MODELOPT ||
+       c->layers>LIE_QWEN_MLX_LAYERS || p->rope.data)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt GPU norm calibration request or order");
+    if(!c->layers)return lie_qwen_norm_classify_means(NULL,0,0,out,e);
+    lie_cuda_span guard={0};s=allocate(p,4,&guard,e);if(s!=LIE_OK)goto failed;
+    cudaError_t code=cudaMemsetAsync(guard.data,0,4,(cudaStream_t)p->stream);
+    if(code!=cudaSuccess) {s=fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));goto failed;}
+    double means[LIE_QWEN_MLX_LAYERS];uint64_t payload=0;
+    for(uint32_t i=0;i<c->layers;++i) {
+        const lie_qwen_modelopt_layer_view *layer=lie_qwen_modelopt_text_weights_layer(model,i);
+        if(!layer || !layer->hc[0].norm.info ||
+           layer->hc[0].norm.info->bytes>UINT64_MAX-payload) {
+            s=fail(e,LIE_INVALID,"ModelOpt norm calibration layer or payload is invalid");goto failed;
+        }
+        s=modelopt_norm_mean(p,&layer->hc[0].norm,guard,means+i,e);if(s!=LIE_OK)goto failed;
+        payload+=layer->hc[0].norm.info->bytes;
+    }
+    lie_qwen_norm_convention convention;
+    s=lie_qwen_norm_classify_means(means,c->layers,payload,&convention,e);if(s!=LIE_OK)goto failed;
+    s=retire_all(p,e);if(s!=LIE_OK)goto failed;
+    *out=convention;return LIE_OK;
+failed:p->failed=1;return s;
+}
 lie_status lie_cuda_qwen_norm_calibrate(lie_cuda_qwen_weight_prepare *p,const lie_qwen_model_weights *model,
     lie_qwen_norm_convention *out,lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;

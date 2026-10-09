@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt GPU norm classification source — 2026-10-09
+
+The ModelOpt preparation scope now casts each decoder attention HC norm to
+F32 on GPU, reduces its mean, retires one host scalar per layer and uses the
+existing original median/fraction classifier. It covers BF16/F16/F32 source
+norms and leaves MLX calibration unchanged. The outer ModelOpt owner must
+invoke this before loading the text weights. Local C17 syntax passed with a
+declaration-only CUDA stub; no CUDA numerical or model test ran.
+
 ## ModelOpt GDN/attention resident source — 2026-10-09
 
 The prepared ModelOpt dense face route now serves ordinary GDN and attention
