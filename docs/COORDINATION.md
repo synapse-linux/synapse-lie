@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` common-attention source build closed — 2026-10-09
+
+The `4f63be95` one-file CUDA attention update compiled and linked
+`synapse-lie-bench` under the original `.158` lease `66306/35395086`, with
+`CUDA_VISIBLE_DEVICES=-1` and the bounded thermal supervisor. Supervisor,
+child and build exit 0. Independent read-only postflight reacquired the same
+lease, verified it free, found no owned live processes or GPU compute clients,
+and matched the source and executable hashes. Fifteen thermal samples report
+zero violations. Evidence and generated PTX were collected with matching
+remote/local SHA-256 hashes. No model or benchmark ran; this window is closed
+and grants no future `.158` admission. No `.157` action occurred.
+[Exact receipt](benchmarks/2026-10-09/mlx-attention-build-4f63be95-r1.json).
+
 ## Peer-reported GLM `.155` functional qualification start — 2026-10-09
 
 GLM reports an owner-reserved `.155` start for

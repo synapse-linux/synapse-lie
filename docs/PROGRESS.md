@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current common attention CUDA build — 2026-10-09
+
+The `4f63be95` standalone/storage/multi attention source compiles on the
+dedicated `.158` host and links `synapse-lie-bench`. The one-file update is
+hash-pinned to the prior `d3a15261` attention object, run through the original
+nonblocking host lease and thermal supervisor with the GPU hidden. Build,
+supervisor and child exit 0 in 13.9 s. Independent postflight confirms the
+same source and binary hashes, free original lease, no owned live process and
+no GPU compute client; 15 observations have zero thermal violations.
+
+The generated PTX retains 64 MMAs in the selected KV8 storage and standalone
+BF16 chunks. The common partial exchange requests six vector FP32 global
+stores per lane, with the scalar alignment fallback; standalone merge now
+has the same selected PTX operation counts as storage merge. These are static
+instruction observations. Current-source GPU values, faults, long contexts and
+matched performance were not tested. The reused build tree keeps an older
+embedded build label. [Exact build/PTX/evidence receipt](benchmarks/2026-10-09/mlx-attention-build-4f63be95-r1.json).
+
 ## Selected SSD PLE next-piece source handoff — 2026-10-09
 
 The current one-PLE MLX serial source was compared again with pinned

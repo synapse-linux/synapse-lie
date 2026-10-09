@@ -229,6 +229,17 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   This source correction remains uncompiled/unrun; direct standalone BF16
   numerical, fault and performance acceptance are open.
   [Source receipt](benchmarks/2026-10-09/all-attention-chunk-source.json).
+- [x] Checkpoint `4f63be95` compiles the current common attention chunk/merge
+  source and links `synapse-lie-bench` on dedicated `.158` under the original
+  nonblocking lease. The selected KV8 storage and standalone BF16 chunks still
+  contain 64 static MMAs each. Both now request six vector FP32 partial stores;
+  the standalone KV8/BF16 merge PTX has the same selected instruction counts as
+  its storage counterpart. The supervised build and independent postflight exit
+  0, with the lease free, own processes absent and no GPU compute client. This
+  supersedes the earlier "uncompiled" labels for these source edits, but does
+  not establish numerical, injected-fault, current-original or performance
+  acceptance. The reused build tree retains an older embedded build label.
+  [Build and PTX receipt](benchmarks/2026-10-09/mlx-attention-build-4f63be95-r1.json).
 - [x] The source-verified `464292c4` binary and pinned original each generated
   2048 identical IDs from the same physical 8192- and 65536-token prompts in
   one leased `.158` AR C1 campaign. The 8K native prefill was 2407 versus

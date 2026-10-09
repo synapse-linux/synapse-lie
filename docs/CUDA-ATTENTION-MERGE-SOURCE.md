@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Attention merge source conversion
 
+The current `4f63be95` standalone merge now compiles. Static PTX shows the
+quantized standalone and storage merges each use eight matrix loads, eight
+matrix stores, 17 barriers, three vector BF16 output stores and 12 paired BF16
+conversions; BF16 standalone/storage have the same selected counts with no
+matrix conversion and one barrier. This confirms compilation and common
+generated operation shape, not current-model numerical or fault parity or
+throughput. The later "uncompiled" statement below records its original
+source checkpoint.
+[Current build/PTX receipt](benchmarks/2026-10-09/mlx-attention-build-4f63be95-r1.json).
+
 The integrated 2026-10-08 model trace supersedes the source-only deferrals below.
 After correcting KV8 V coordinates, all 122880 observed attention partial-output
 F32 elements match the unchanged original, with matching maxima/denominators,

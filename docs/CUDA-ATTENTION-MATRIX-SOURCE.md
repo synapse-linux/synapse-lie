@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Attention matrix input source conversion
 
+The current `4f63be95` attention source now compiles and links on `.158`.
+Static PTX for standalone BF16 uses 64 MMAs, 52 matrix loads, one matrix
+store, six vector FP32 partial stores and the same selected counts as BF16
+storage. Selected KV8 standalone/storage likewise retain 64 MMAs, eight
+matrix loads, three matrix stores and six vector FP32 stores. The common
+output transport and BF16 numerical producer are therefore present in the
+generated PTX, though exact original/native addresses, values, faults and
+throughput remain unverified. Earlier "uncompiled" descriptions below refer
+to their source checkpoints.
+[Current build/PTX receipt](benchmarks/2026-10-09/mlx-attention-build-4f63be95-r1.json).
+
 The selected quantized chunk source restores the original PTX's shared
 accumulator-layout conversion before partial output publication. The latest
 edit matches the cached original writer/reader shared addresses exactly,
