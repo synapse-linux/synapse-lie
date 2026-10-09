@@ -247,6 +247,12 @@ repeated prompt reuse. The file is raw text, without a chat template. The core
 exports executed prefill and cache counters so hits remain distinguishable from
 recomputation. KV disk options match those in the [server guide](USAGE.md#kv-cache-in-ram-and-on-disk).
 
+The core suite checks identical physical inputs and outputs across users and
+repetitions. On a mismatch it writes `output_drift` with both output sequences,
+the first differing index, reference/current user and repetition, and executed
+batch counters, then exits with failure. A missing token is `null`. This is
+a reproducibility check; task correctness requires a separate evaluator.
+
 Add `--diagnostics` to this `core` suite for the same optional pipeline ledger
 used by the server. Each sample records cumulative counters, including warmups,
 with executor/cache time, owner work, decode gaps, output blocking and prefill

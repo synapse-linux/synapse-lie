@@ -1,0 +1,385 @@
+{
+  "schema": "synapse-lie.q2-optimized-core-c2-failure.v1",
+  "date": "2026-10-09",
+  "host": "192.168.5.157",
+  "source": "900f59141d30d58e49b80796a962d541beb93b95",
+  "manifest_sha256": "08be602ef99b132c9829a14f9a5f17616e0cf0e4e423b6c8dc4ef1495b3072ea",
+  "binaries": {
+    "synapse-lie-bench": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-optimized-core-qual-20261009-r1/synapse-lie-bench",
+      "bytes": 51406704,
+      "sha256": "76ce1ea5bd150c6c2b0982fddafb580162ff5aa5d25d987cd7f30f032a146589"
+    }
+  },
+  "commands": [
+    {
+      "name": "core-c1",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "core-c2",
+      "actual_exit_code": 1
+    }
+  ],
+  "C1": {
+    "prompt_tokens": 8192,
+    "output_tokens": 128,
+    "prefill_ns": 5392297314,
+    "prefill_tokens_per_second": 1519.2040651636814,
+    "decode_ns": 4575403133,
+    "decode_tokens_per_second": 27.975676957687654,
+    "matches_optimized_8K_walk": true
+  },
+  "C2": {
+    "error": "reproducible output drift",
+    "observed_user": 0,
+    "first_difference_index_from_C1": 22,
+    "C1_token": 26,
+    "C2_user0_token": 195185,
+    "limitation": "The old benchmark did not emit the second offending row or batch totals before failing. C2 user0 also differs from C1; no C2 aggregate throughput or root cause is inferred."
+  },
+  "remaining_7_commands": "NOT STARTED",
+  "Terminal_Bench": "NOT STARTED; this is a separate C2 qualification, not a task score",
+  "review_actual_exit_code": 0,
+  "window_actual_exit_code": 1,
+  "strong_closure_sha256": "33d9627970f0bc16eeb7158a350c3b186e5b18ab87e564df2326150c24e5ea26",
+  "release_sha256": "1ac70f8c40a36297019396aad93421cdd374d02fcbb21df0dcc1b424f42cacf0",
+  "released_at": "2026-10-09T15:53:55.831790+00:00",
+  "peak_C_by_sensor": {
+    "/sys/class/hwmon/hwmon1/temp1_input": 43.85,
+    "/sys/class/hwmon/hwmon1/temp2_input": 59.85,
+    "/sys/class/hwmon/hwmon1/temp3_input": 42.85,
+    "/sys/class/hwmon/hwmon1/temp4_input": 43.85,
+    "/sys/class/hwmon/hwmon1/temp6_input": 42.85,
+    "/sys/class/hwmon/hwmon1/temp7_input": 42.85,
+    "/sys/class/hwmon/hwmon1/temp8_input": 42.85,
+    "/sys/class/hwmon/hwmon1/temp9_input": 43.85,
+    "/sys/class/hwmon/hwmon2/temp1_input": 79.0,
+    "/sys/class/hwmon/hwmon3/temp1_input": 78.5
+  },
+  "three_final_notices_delivered": true,
+  "future_grant": false,
+  "raw_archive": {
+    "path": "q2-optimized-core-c2-failure-2026-10-09.tar.gz",
+    "bytes": 638793,
+    "sha256": "1c856c6cff8a3b3f5d25968f449b09cc9748ed81172183a750041e4013c3f770",
+    "files": {
+      "common.py": {
+        "bytes": 7348,
+        "sha256": "5a867cfbe21d551e9922fa0716cf4531116e0bdcef16580b2d35775da6d27469"
+      },
+      "q2_process.py": {
+        "bytes": 5451,
+        "sha256": "5180b36f052b8c836039ad203030efcf4f04939752b4b586214395796d408f65"
+      },
+      "window.py": {
+        "bytes": 8666,
+        "sha256": "b8504ea092767fbf30c0de8b62711ab7ce4ef0a48a872a60976a49fc81276393"
+      },
+      "unpack-stage.py": {
+        "bytes": 1691,
+        "sha256": "1a1159ec494e9c588bed70de8485d7481dde7b59700279c897ecb4e20821ceda"
+      },
+      "stage.py": {
+        "bytes": 2006,
+        "sha256": "71be582cd5b7a4e636984658f618bc7aeff5edfa0da7b04873291a7d12aee505"
+      },
+      "stage-remote.py": {
+        "bytes": 404,
+        "sha256": "295c974a6ce873a95bf4122b6183351087f1c58740b9bdcac12d750a2f5069f7"
+      },
+      "admit.py": {
+        "bytes": 1408,
+        "sha256": "4c9032b94f353e811194368e10a06ce865e08f9dda3b13ce98b709066b2b23c6"
+      },
+      "review-remote.py": {
+        "bytes": 3769,
+        "sha256": "357041857ce41e497c60dca199399cedd9b9e6b81c750abee89ecfb6b73a392a"
+      },
+      "close-remote.py": {
+        "bytes": 2760,
+        "sha256": "bbae42b3683589af23986c8bc775fd276c17dd37b8a85272292b9f2d0f3de6e5"
+      },
+      "read-predecessor.py": {
+        "bytes": 1526,
+        "sha256": "5b50f10986e0138c494f5e6e0a37923de90818cf47f6a4884faa2ae433a0039f"
+      },
+      "source-inventory.json": {
+        "bytes": 716668,
+        "sha256": "2b9bfd67a381b34f644d34074eba97a54e6152b6d090b189a17aee92fd48eb5f"
+      },
+      "predecessor-command.json": {
+        "bytes": 213,
+        "sha256": "bd19620523b4387bbf69d8290c6ee7e3bead9e6e7b2fb240d8fc0b14919ce560"
+      },
+      "predecessor.json": {
+        "bytes": 15224,
+        "sha256": "c8a0a7efa5893a54f127f2769d00060179103c8747478f1ff4fd88e6ed299353"
+      },
+      "checks.py": {
+        "bytes": 2928,
+        "sha256": "1396bc98870610e196b68d6a76457e6d413ad247c388fcbefc67d48df8445323"
+      },
+      "session.py": {
+        "bytes": 2268,
+        "sha256": "1471e6fd5fd8b187be059685b503e0413913f7822f2d04a7c0506549bff94464"
+      },
+      "prepare.py": {
+        "bytes": 7530,
+        "sha256": "099d05095cc946d82aa331563626e2cac60ebf9d46077419c99e05ce42f03a92"
+      },
+      "tokens.json": {
+        "bytes": 48649,
+        "sha256": "fb7861319da2daccc93ef8d515405540143c35c3796bbbcccde8d550a4c03f05"
+      },
+      "expected-8k-output.json": {
+        "bytes": 761,
+        "sha256": "fab69259b1b83dd8739e487db474fb41c81c1059a5d68e527d42debc71f543ab"
+      },
+      "watch.py": {
+        "bytes": 8554,
+        "sha256": "09d197707de567e1bddd124d70cd9b73113c39ba38770fd984a031116a89e889"
+      },
+      "manifest.json": {
+        "bytes": 48421,
+        "sha256": "08be602ef99b132c9829a14f9a5f17616e0cf0e4e423b6c8dc4ef1495b3072ea"
+      },
+      "host-gate-controls.json": {
+        "bytes": 1652,
+        "sha256": "d76fab250d9bad9cf9590a8a6a5a60ba238f1e75e836a2d13ec944be3631d74c"
+      },
+      "point-actual-nonuse.json": {
+        "bytes": 6126,
+        "sha256": "7689bed9b1c2da8613f2fc4ba6d2932c6913662bf12b4b9c569f52f5bbfabe3a"
+      },
+      "qwen-actual-nonuse.json": {
+        "bytes": 11342,
+        "sha256": "abe9214720f8853e554a4f2479dc0151c3b16ef2cc4e51cc6efe581e20c466e9"
+      },
+      "binary-source-audit.json": {
+        "bytes": 263,
+        "sha256": "536ee0aa1fa56f73737eb44df42ced4d94ce6434b30ef14507b6dadd64df0a75"
+      },
+      "glm-actual-nonuse.json": {
+        "bytes": 1135,
+        "sha256": "c248515a0ef5d9bd6c70187ea8a7da4357e7f7f5eeb2af9c21865afdb43c7a3d"
+      },
+      "peer-declarations.json": {
+        "bytes": 1003,
+        "sha256": "2897bae6995d55702a8c22cd43de3ac76763f53657d5a7a681951f1dbd5b6198"
+      },
+      "stage-result.json": {
+        "bytes": 106,
+        "sha256": "9d8c0af7065711b0afced169a7a8487a0bc59cb74871fab601835c21bfa9739b"
+      },
+      "upload-result.json": {
+        "bytes": 525,
+        "sha256": "b53cf7f2a1f426f8a93cc901b6bf2bea54cb3270ed9bd533ad4da910b7c5655c"
+      },
+      "unpack-result.json": {
+        "bytes": 194,
+        "sha256": "1730221e0b13c2576ee7a6fcfff76417bd80cc6d695467396dd7cf72bd622ce7"
+      },
+      "fresh-command.json": {
+        "bytes": 338,
+        "sha256": "e81d91abfc826357de4f72b65d61016a107b5dc38ceddbc32619b81533460c08"
+      },
+      "fresh-stdout.json": {
+        "bytes": 54822,
+        "sha256": "8bf05b42de2daa75a84d47b3df3dad42c51414d3d1182e460413bb67e4829f4b"
+      },
+      "watcher.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "watcher-launch.json": {
+        "bytes": 138,
+        "sha256": "47d97879abfb94bc1271677a33c137d7aa47718bb50f3eabc4c26375eabadbff"
+      },
+      "watcher-identity.json": {
+        "bytes": 338,
+        "sha256": "8cfa5ca23607f20424b2ec1c2779c84bc18bb2d47cbd3c053285a0edd70a42ff"
+      },
+      "launch-command.json": {
+        "bytes": 339,
+        "sha256": "bb854643f8251790558e88626cadc434e7ca680a42d66d47e0796dd2fd0d8e2e"
+      },
+      "launch-stdout.json": {
+        "bytes": 294,
+        "sha256": "b4998bfcd50a7c536636a32d2ab2df68dc99d16f6f2dc35a4c5dbdc2efb6f5e0"
+      },
+      "watcher-observation-command.json": {
+        "bytes": 92,
+        "sha256": "3170357673420638e25c47933971709af5d019b44652a8d2a6978fefb2589c62"
+      },
+      "watcher-observation.json": {
+        "bytes": 18581,
+        "sha256": "07f54e982c0a24fb178da5db0b7cac0a4ae9ffcb2fa33609fb07889465215510"
+      },
+      "collection-command.json": {
+        "bytes": 132,
+        "sha256": "4096310d1a2b7e9fd65d4d4d1b79787830d8ae26abf52cd853ebfafda95ba090"
+      },
+      "independent-review.json": {
+        "bytes": 5882,
+        "sha256": "3b28b3a79402b7022373115b27a17ac80ffd27efb34f70e6ba11f0d2a7ce219a"
+      },
+      "review-authorization-command.json": {
+        "bytes": 463,
+        "sha256": "95cf7a4eb12cda3febf3823fddaf02dc4bde393db3e43720e07bb4ce61f6b1f6"
+      },
+      "closure-command.json": {
+        "bytes": 132,
+        "sha256": "6cdbe31ea532bd44f891c810a9b96972792cb9a17a1623427e59a44d824bf0b8"
+      },
+      "closure-result.json": {
+        "bytes": 9713,
+        "sha256": "c1e538a05f15c409e36e6d3a8e6b1e0ccd47509ea66fff7294ae434ab65f0480"
+      },
+      "strong-closure.json": {
+        "bytes": 3130,
+        "sha256": "33d9627970f0bc16eeb7158a350c3b186e5b18ab87e564df2326150c24e5ea26"
+      },
+      "release.json": {
+        "bytes": 5363,
+        "sha256": "1ac70f8c40a36297019396aad93421cdd374d02fcbb21df0dcc1b424f42cacf0"
+      },
+      "final-notifications.json": {
+        "bytes": 2763,
+        "sha256": "4dec6a2e6dd214d6d01b6c0a415b3e8c3a3c94472ba7f11f6511992095c12685"
+      },
+      "watcher-result.json": {
+        "bytes": 320,
+        "sha256": "cd24429de770b0935b3c035329a07c165dfe776cb027f906745b26616e862890"
+      },
+      "package.py": {
+        "bytes": 3308,
+        "sha256": "31fd69444036631f7aa1fa1689d7fe536aa7190a06705fd49901db1b7d360800"
+      },
+      "collected/admission.json": {
+        "bytes": 2994,
+        "sha256": "d2b0233bc0f3f28fa2e977ff24559dd6f3c049e3f9a3a609e774ab0579c95e96"
+      },
+      "collected/checks.py": {
+        "bytes": 2928,
+        "sha256": "1396bc98870610e196b68d6a76457e6d413ad247c388fcbefc67d48df8445323"
+      },
+      "collected/close-remote.py": {
+        "bytes": 2760,
+        "sha256": "bbae42b3683589af23986c8bc775fd276c17dd37b8a85272292b9f2d0f3de6e5"
+      },
+      "collected/common.py": {
+        "bytes": 7348,
+        "sha256": "5a867cfbe21d551e9922fa0716cf4531116e0bdcef16580b2d35775da6d27469"
+      },
+      "collected/expected-8k-output.json": {
+        "bytes": 761,
+        "sha256": "fab69259b1b83dd8739e487db474fb41c81c1059a5d68e527d42debc71f543ab"
+      },
+      "collected/fresh.json": {
+        "bytes": 87368,
+        "sha256": "baf7d7148659763be5bab80d01839392cc2c6b5f260416d8f8b661d109c1c49f"
+      },
+      "collected/glm-actual-nonuse.json": {
+        "bytes": 1135,
+        "sha256": "c248515a0ef5d9bd6c70187ea8a7da4357e7f7f5eeb2af9c21865afdb43c7a3d"
+      },
+      "collected/launch.json": {
+        "bytes": 328,
+        "sha256": "fea82e4ef7fa6a0248af4bec981d0cb43a6e7f051cc58aabb571c76c7954a708"
+      },
+      "collected/loader.json": {
+        "bytes": 3742,
+        "sha256": "7992870b3084fc82a08bc739b9861d9916df4c724a21500f7d509e77f228de41"
+      },
+      "collected/manifest.json": {
+        "bytes": 48421,
+        "sha256": "08be602ef99b132c9829a14f9a5f17616e0cf0e4e423b6c8dc4ef1495b3072ea"
+      },
+      "collected/peer-declarations.json": {
+        "bytes": 1003,
+        "sha256": "2897bae6995d55702a8c22cd43de3ac76763f53657d5a7a681951f1dbd5b6198"
+      },
+      "collected/point-actual-nonuse.json": {
+        "bytes": 6126,
+        "sha256": "7689bed9b1c2da8613f2fc4ba6d2932c6913662bf12b4b9c569f52f5bbfabe3a"
+      },
+      "collected/q2.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "collected/q2_process.py": {
+        "bytes": 5451,
+        "sha256": "5180b36f052b8c836039ad203030efcf4f04939752b4b586214395796d408f65"
+      },
+      "collected/qwen-actual-nonuse.json": {
+        "bytes": 11342,
+        "sha256": "abe9214720f8853e554a4f2479dc0151c3b16ef2cc4e51cc6efe581e20c466e9"
+      },
+      "collected/result.json": {
+        "bytes": 4879,
+        "sha256": "2d67db1c2405ed9a5e3e96b1d320f293e9cabc1187a1e72b7c8c39ab0c9acf6e"
+      },
+      "collected/review-remote.py": {
+        "bytes": 3769,
+        "sha256": "357041857ce41e497c60dca199399cedd9b9e6b81c750abee89ecfb6b73a392a"
+      },
+      "collected/session.py": {
+        "bytes": 2268,
+        "sha256": "1471e6fd5fd8b187be059685b503e0413913f7822f2d04a7c0506549bff94464"
+      },
+      "collected/source-inventory.json": {
+        "bytes": 716668,
+        "sha256": "2b9bfd67a381b34f644d34074eba97a54e6152b6d090b189a17aee92fd48eb5f"
+      },
+      "collected/supervisor.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "collected/telemetry.jsonl": {
+        "bytes": 34217,
+        "sha256": "6bb21c606c34837e18174094b4b4bacc87feef07e0bff6e0430bcd5526340aed"
+      },
+      "collected/tokens.json": {
+        "bytes": 48649,
+        "sha256": "fb7861319da2daccc93ef8d515405540143c35c3796bbbcccde8d550a4c03f05"
+      },
+      "collected/unpack-stage.py": {
+        "bytes": 1691,
+        "sha256": "1a1159ec494e9c588bed70de8485d7481dde7b59700279c897ecb4e20821ceda"
+      },
+      "collected/watch.py": {
+        "bytes": 8554,
+        "sha256": "09d197707de567e1bddd124d70cd9b73113c39ba38770fd984a031116a89e889"
+      },
+      "collected/window.py": {
+        "bytes": 8666,
+        "sha256": "b8504ea092767fbf30c0de8b62711ab7ce4ef0a48a872a60976a49fc81276393"
+      },
+      "collected/collection.json": {
+        "bytes": 6287,
+        "sha256": "f1f90d1850eb3c88e43a7385293e10ecd17b21d573fa85c46ee9f58f5fbcf8c5"
+      },
+      "collected/q2/core-c1.jsonl": {
+        "bytes": 44674,
+        "sha256": "54e1eccfbbe6fda89606c92fd6b9976d41dfe983b118f4a9756f3985193ee4b4"
+      },
+      "collected/q2/core-c1.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "collected/q2/core-c2.jsonl": {
+        "bytes": 43633,
+        "sha256": "759363cb6aa33bd30de3196f3fd55a3d1cb19831e36992ad4096b09ad0af83ff"
+      },
+      "collected/q2/core-c2.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "collected/q2/session.json": {
+        "bytes": 9384,
+        "sha256": "519d6d35876a252323103d1d1434c70a5cfedd7d94cb73aa5dba9048cb04ad1e"
+      }
+    }
+  }
+}

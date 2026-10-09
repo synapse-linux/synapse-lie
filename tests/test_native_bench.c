@@ -527,6 +527,41 @@ static void core_eos_contract(char *bench, char *tokens) {
   char *vision[]={bench,"--suite","core","--build-info","--ignore-eos","--model-vision",":vision-a:",NULL};run(vision,2);
   char *probe[]={bench,"--suite","core","--build-info","--ignore-eos","--reactive-probe",NULL};run(probe,2);
 }
+static void core_output_drift_contract(char *bench,char *tokens) {
+  const char *models[]={":output-drift:",":output-short:",":output-long:"};
+  for(unsigned k=0;k<3;++k){
+    char output[2400],name[64];snprintf(name,sizeof(name),"output-drift-%u.jsonl",k);path(output,name);
+    char *args[]={bench,"--suite","core","--model",(char *)models[k],"--tokens-file",tokens,
+      "--tg","16","--users","2","--warmups","0","--repetitions","1",
+      "--kv-cache-ram-mb","0","--output",output,NULL};
+    run(args,1);
+    json_object *rows=read_json(name,true),*drift=NULL;unsigned count=0;
+    for(size_t i=0;i<json_object_array_length(rows);++i){json_object *row=json_object_array_get_idx(rows,i);
+      const char *name=nb_string(row,"event");
+      require(strcmp(name,"sample")&&strcmp(name,"complete"),"drift qualified as a successful sample");
+      if(!strcmp(name,"output_drift")){drift=row;++count;}
+    }
+    require(count==1&&nb_number(drift,"user")==1&&nb_number(drift,"reference_user")==0&&
+      nb_number(drift,"rep")==0&&nb_number(drift,"reference_rep")==0&&
+      nb_number(drift,"warmup")==0&&nb_number(drift,"reference_warmup")==0&&
+      nb_number(drift,"first_difference_index")==7,"missing exact drift origin");
+    json_object *expected=nb_get(drift,"expected_ids"),*actual=nb_get(drift,"actual_ids");
+    unsigned en=k==2?7:16,an=k==1?7:16;
+    require(json_object_array_length(expected)==en&&json_object_array_length(actual)==an&&
+      nb_number(drift,"expected_count")==en&&nb_number(drift,"actual_count")==an,
+      "lost drift output witnesses");
+    for(unsigned i=0;i<en;++i)require(json_object_get_int(json_object_array_get_idx(expected,i))==(int)i,"bad reference witness");
+    for(unsigned i=0;i<an;++i)require(json_object_get_int(json_object_array_get_idx(actual,i))==(int)(k==0&&i==7?71:i),"bad actual witness");
+    require(k==2?json_object_is_type(nb_get(drift,"expected_token"),json_type_null):nb_number(drift,"expected_token")==7,"bad missing expected token");
+    require(k==1?json_object_is_type(nb_get(drift,"actual_token"),json_type_null):nb_number(drift,"actual_token")== (k==0?71:7),"bad missing actual token");
+    require(nb_number(drift,"decode_batch_rows")+nb_number(drift,"decode_single_calls")>=en+an,
+      "missing execution counters on drift");
+    json_object *last=json_object_array_get_idx(rows,json_object_array_length(rows)-1);
+    require(!strcmp(nb_string(last,"event"),"failed")&&nb_number(last,"exit_code")==1&&
+      !strcmp(nb_string(last,"error"),"reproducible output drift"),"drift failure lost");
+    json_object_put(rows);
+  }
+}
 static void core_sampling_contract(char *bench, char *tokens, char *greedy) {
   char output[2400], graphs[2400];
   path(output, "sampled-core.jsonl");
@@ -1129,6 +1164,7 @@ int main(int argc, char **argv) {
   json_object_put(dispatch_rows);
   core_sampling_contract(argv[2], tokens, output);
   core_eos_contract(argv[2], tokens);
+  core_output_drift_contract(argv[2], tokens);
   core_progress_contract(argv[2]);
   steering_contract(argv[1],argv[3]);
   path(output, "direct.jsonl");

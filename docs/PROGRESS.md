@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Optimized Q2: C1 passes, C2 diverges — October 9, 2026
+
+The original-Q2 shared-core gate on `.157` reproduces the optimized 8K walk's
+128 output IDs in C1: 1,519.204 prefill token/s and 27.976 decode token/s,
+with the two executor durations measured separately. C2 then fails with
+`reproducible output drift`. Its first recorded user differs from C1 at
+zero-based token 22; the old bench omits the second offending output.
+The other seven qualification commands never start. The
+[raw failure and reviewed closure](development/validation/q2-optimized-core-c2-failure-2026-10-09.json)
+retain exit 1; all five original FDs release and three final notices complete.
+This is a concurrency qualification failure, not a Terminal Bench score.
+
+The benchmark now preserves an `output_drift` event before failing: both output
+sequences, first differing index/tokens (null for a missing token), reference
+and actual repetition/user, and executed batch/single-call counters. Native
+fixtures cover token changes and shorter/longer output; normal and ASan/UBSan
+[checks pass](development/validation/core-bench-drift-diagnostics-host-2026-10-09.json).
+This instrumentation does not change model inference or weaken
+the parity gate. The complete optimized provider still needs C2 qualification.
+
 ## Optimized Core-19 stopped at first launcher failure — October 9, 2026
 
 The complete numerical provider and shared-core fixes merge into `develop` at

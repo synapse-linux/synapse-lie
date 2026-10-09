@@ -1,0 +1,75 @@
+{
+  "schema": "synapse-lie.core-bench-drift-host.v1",
+  "source_sha256": {
+    "tools/core-bench.c": "34d2da658d4a7a29c4c6e45316c574be411aaeaa84f925cb952fe192a6cf2fd6",
+    "tests/bench_executor.c": "a7cc6b2501254229132654deabc94985a080f694c004a095c9d3dfd5d56bf447",
+    "tests/test_native_bench.c": "f523d735119249863c26c1c4e8717eeb901cc832233b2fc73608722aad867704"
+  },
+  "normal_CTest_exit": 0,
+  "ASan_UBSan_CTest_exit": 0,
+  "cases": [
+    "token mismatch",
+    "shorter output",
+    "longer output"
+  ],
+  "retained_failures": [
+    "initial test reused exclusive output file; corrected",
+    "sandbox denied private socket; rerun outside sandbox passed"
+  ],
+  "GPU_execution": false,
+  "raw_archive": {
+    "path": "core-bench-drift-diagnostics-host-2026-10-09.tar.gz",
+    "bytes": 1739,
+    "sha256": "8e850c4e307bbaeebf564337bff63d74ce01a3bf619919280273276df3e91309",
+    "files": {
+      "initial-test-failure.log": {
+        "bytes": 1450,
+        "sha256": "3ee721e907d73035523c732c158e8cb3bce68412c1b2b324ecd14f8be8fd3478"
+      },
+      "initial-test-failure.json": {
+        "bytes": 150,
+        "sha256": "d944478bee617f1efaca60d527e4615ea0e57c6a6fb4ae07b5126385876e25e3"
+      },
+      "host-build.log": {
+        "bytes": 1467,
+        "sha256": "cd049d37610106ee9f45243b04af727b0d3ad8973f7ea49bba616a3b77f915a2"
+      },
+      "host-build.json": {
+        "bytes": 176,
+        "sha256": "1b2098e7bf7f89e2ac560891bd4d80b878e1824bec8c4773e5af28f55d4252e2"
+      },
+      "asan-build.log": {
+        "bytes": 1467,
+        "sha256": "f6933c5dbad6104e28cfcdd773bfd6fb78501583152444d8b7de5f8f23c9f896"
+      },
+      "asan-build.json": {
+        "bytes": 176,
+        "sha256": "143b38e4b898c72265aa014a30a12c8197897d549ee12339fb431127a9f5f530"
+      },
+      "host-test.log": {
+        "bytes": 296,
+        "sha256": "17cb40f4452a63cbfb58fd3b41b06362e6123a6f2306e29c8d4c4bf0b7f0f552"
+      },
+      "host-test.json": {
+        "bytes": 141,
+        "sha256": "44c0bc34ec8e2d8e00ff527884ec757583446a66847119d3289a6912e6036ebf"
+      },
+      "host-test-sandbox-refusal.json": {
+        "bytes": 141,
+        "sha256": "d420f3361173364af0b8b1d4db0c4f5fa125a1121cc14513973d51773612d9ba"
+      },
+      "host-test-sandbox-refusal.log": {
+        "bytes": 594,
+        "sha256": "4ca94392de1274f703e486fa83e1d31ec6254758b30642f13e8f39de4fa769b0"
+      },
+      "asan-test.log": {
+        "bytes": 296,
+        "sha256": "34c33acebcd2a242eecbc855ad0dc2fe1d34766bf0e59bb195a0673dc6b08c90"
+      },
+      "asan-test.json": {
+        "bytes": 141,
+        "sha256": "926d8213a7341a46f669c6c88b32e5a3c2e40733b6049dfa18c0fd6c5ceca1a0"
+      }
+    }
+  }
+}

@@ -41,7 +41,11 @@ Both windows pass independent review and strong closure. The
 [complete comparison and reproduction command](benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#q2-optimized-corpus-walk-through-8k--october-9)
 link the full raw evidence. One walk per arm is not a variance study.
 Logits and output IDs differ from the format-only implementation at all four
-points; task-quality, optimized C1/C2 parity and other-model gates remain open.
+points; task-quality and other-model gates remain open. The subsequent
+[original-weight core gate](development/validation/q2-optimized-core-c2-failure-2026-10-09.json)
+matches all 128 saved 8K output IDs in C1, then fails C2 with reproducible output
+drift. Optimized C2 is explicitly unqualified. Terminal Bench uses C1 and
+does not establish batched parity; its continuation is an independent gate.
 
 The source owner confirms `feature/integrate-antirez-qwen` at `e3c3b4e5` as
 the handoff reference. Its final retained numerical manifest has SHA-256

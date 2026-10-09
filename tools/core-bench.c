@@ -153,7 +153,30 @@ static bool wait_core(lie_core *c,lie_core_state wanted,uint64_t deadline) {
 typedef struct {
     lie_job *job;uint64_t start,first,end,tokens,bytes;bool terminal,scheduled;
 } consumer;
-typedef struct { int32_t *prompt;size_t count;bool initialized;int32_t *output;size_t output_count; } witness;
+typedef struct {
+    int32_t *prompt;size_t count;bool initialized;int32_t *output;size_t output_count;
+    unsigned rep,user;bool warmup;
+} witness;
+static bool output_drift(FILE *f,lie_core *core,const lie_core_info *before,
+                         const witness *w,const int32_t *output,size_t n,
+                         unsigned rep,bool warmup,unsigned user) {
+    size_t first=0;
+    while(first<n && first<w->output_count && output[first]==w->output[first])++first;
+    json_object *line=event("output_drift");
+    number(line,"rep",rep);number(line,"warmup",warmup);number(line,"user",user);
+    number(line,"reference_rep",w->rep);number(line,"reference_warmup",w->warmup);number(line,"reference_user",w->user);
+    number(line,"first_difference_index",first);
+    number(line,"expected_count",w->output_count);number(line,"actual_count",n);
+    json_object_object_add(line,"expected_token",first<w->output_count?json_object_new_int(w->output[first]):NULL);
+    json_object_object_add(line,"actual_token",first<n?json_object_new_int(output[first]):NULL);
+    json_object_object_add(line,"expected_ids",ids_json(w->output,w->output_count));
+    json_object_object_add(line,"actual_ids",ids_json(output,n));
+    lie_core_info after;lie_core_snapshot(core,&after);
+    number(line,"decode_batches",after.decode_batches-before->decode_batches);
+    number(line,"decode_batch_rows",after.decode_batch_rows-before->decode_batch_rows);
+    number(line,"decode_single_calls",after.decode_single_calls-before->decode_single_calls);
+    return emit(f,line);
+}
 /* Metadata snapshots only. Sampling does not consume output loans or invoke
  * the numerical provider. Core and job snapshots have separate lock scopes. */
 static bool progress(lie_core *core,const consumer *rows,unsigned users,
@@ -270,11 +293,14 @@ static bool sample(lie_core *c,const lie_core_request *r,unsigned users,unsigned
         }else if(n!=w->count||memcmp(input,w->prompt,n*sizeof(*input))){free(input);snprintf(error,256,"physical prompt drift");goto done;}
         free(input);
         if(lie_job_output_tokens(rows[i].job,output,r->max_tokens,&n)!=LIE_OK||n!=info.output_tokens){snprintf(error,256,"output witness failure");goto done;}
-        if(w->initialized && (n!=w->output_count||memcmp(output,w->output,n*sizeof(*output)))){snprintf(error,256,"reproducible output drift");goto done;}
+        if(w->initialized && (n!=w->output_count||memcmp(output,w->output,n*sizeof(*output)))){
+            bool saved=output_drift(f,c,&before,w,output,n,rep,warmup,i);
+            snprintf(error,256,"reproducible output drift%s",saved?"":"; diagnostic write failed");goto done;}
         if(!w->initialized){
             w->output=malloc((n?n:1)*sizeof(*w->output));
             if(!w->output){snprintf(error,256,"reference output allocation failed");goto done;}
-            w->output_count=n;memcpy(w->output,output,n*sizeof(*output));w->initialized=true;}
+            w->output_count=n;memcpy(w->output,output,n*sizeof(*output));w->initialized=true;
+            w->rep=rep;w->warmup=warmup;w->user=i;}
         json_object *job=event("job");number(job,"rep",rep);number(job,"warmup",warmup);number(job,"user",i);
         lie_prefill_info prefill;lie_prefill_info_init(&prefill);
         if(lie_job_prefill_snapshot(rows[i].job,&prefill,NULL)!=LIE_OK){json_object_put(job);snprintf(error,256,"job prefill snapshot failed");goto done;}
