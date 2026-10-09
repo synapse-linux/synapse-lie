@@ -55,6 +55,10 @@ static int compact_layout(void) {
         CHECK(p.gate_bytes==(size_t)es[j]*2048*16*66);
         CHECK(p.down_bytes==(size_t)es[j]*4096*8*84);
         CHECK(p.mid_bytes==(size_t)p.assignments*2048*4);
+        if(ts[i]==2048 && es[j]==288) {
+            CHECK(p.pair_tile==64 && p.pair_capacity==539);
+            CHECK(p.down_tile==48 && p.down_capacity==623);
+        }
         CHECK(p.scratch_bytes<=(size_t)p.tokens*4096*2+(size_t)p.assignments*2048*2+300000);
         for(unsigned concentrated=0;concentrated<=p.assignments;concentrated+=p.assignments/7+1) {
             unsigned counts[288]={0},rows=0,pt=0,dt=0;

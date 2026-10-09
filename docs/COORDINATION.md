@@ -1,5 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM .155 routed-count and capacity scopes closed —2026-10-09 UTC.
+The count-only diagnostic and bounded-capacity original16K runs exit
+child/runner0 and pass independent strong closure at00:39:06 and00:42:47 UTC.
+Original model six-stat identity, retired owned processes/groups, empty KFD,
+verified artifacts and the original52/110474256 lease free are recorded.
+There is no active own GPU job or lease. Four final peer notices were
+attempted; MCP HTTP transport failed, so delivery is not claimed. No .157,
+foreign process/service/dependency/tuning/conversion/cleanup or reactive
+action occurred. [Results](GLM53-ROUTED-CAPACITY.md).
+
 GLM .155 matrix-index F32-refinement scopes closed —2026-10-09 UTC.
 The direct score scope exits child/runner0 and independently strongly closes
 at00:27:26 UTC; the original16K/TG128 GGUF scope exits child/runner/analyzer0

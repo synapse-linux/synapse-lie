@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Flash compact routed capacity —2026-10-09 UTC.
+An original-weight count probe on .155 observes 336 routed calls at physical
+16K/TG128: paired IQ2 averages423.86 live tasks against611 slots and scaled
+Q2 averages505.09 against719. A proved C17 bound reduces capacities to539/
+623 without a host readback. Focused Release and native ASan/UBSan each pass
+2/2. One same-contract model run retains all128 saved parent IDs and lowers
+336 IQ2 kernels11.207–11.523→10.550s; Q2 is effectively unchanged. Whole
+prefill242.789t/s lies between saved238.569/255.230 controls as unrelated
+stages slow. Retain the safe dispatch improvement, without claiming a
+complete-model, quality or .157 gain. Both .155 scopes independently strongly
+close; KFD empty/lease free, peer delivery failed. No reactive change.
+[Proof, raw data and limits](GLM53-ROUTED-CAPACITY.md).
+
 Flash matrix DSA selective-F32 refinement —2026-10-09 UTC.
 An opt-in preview/refinement variant restores every synthetic 16K top-k and
 all128 original-model output IDs. The direct GPU test recomputes13.8% of

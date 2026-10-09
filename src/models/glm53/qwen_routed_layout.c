@@ -19,10 +19,14 @@ lie_status lie_glm53_routed_plan_make(uint32_t t,uint32_t h,uint32_t f,
     p.compact_rows=p.assignments+15*e;
     p.down_tile=p.assignments>=16*e?48:16;
     p.pair_tile=t>=1024 && p.down_tile==48?64:p.down_tile;
-    /* Sum ceil(padded_bucket / tile) <= floor(total_padded / tile)+E.
-     * Repeated IDs may put every assignment in one bucket. */
-    p.pair_capacity=p.compact_rows/p.pair_tile+e;
-    p.down_capacity=p.compact_rows/p.down_tile+e;
+    /* Every tile is a multiple of the 16-row bucket padding, so a bucket
+     * needs ceil(live_rows / tile) tasks. If P buckets are nonempty, each
+     * consumes one assignment for its first task; every additional task
+     * consumes at least tile more. P <= min(assignments, experts), giving
+     * this exact worst-case upper bound without a device count readback. */
+    const uint32_t occupied=p.assignments<e?p.assignments:e;
+    p.pair_capacity=occupied+(p.assignments-occupied)/p.pair_tile;
+    p.down_capacity=occupied+(p.assignments-occupied)/p.down_tile;
     p.input_bytes=(size_t)t*h*4;p.mid_bytes=(size_t)p.assignments*f*4;
     p.output_bytes=(size_t)p.assignments*h*4;
     p.gate_bytes=(size_t)e*f*(h/256)*66;

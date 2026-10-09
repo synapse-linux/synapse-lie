@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM's compact original-format IQ2/Q2 expert task lists now use a tighter C17
+capacity bound. At the original16K/TG128 .155 diagnostic, paired IQ2 kernel
+time falls 11.207–11.523→10.550s, while complete prefill remains within the
+saved control interval (242.789 versus 238.569–255.230 tokens/s). All128
+greedy IDs match. This is a retained component improvement without a proven
+whole-model gain or .157 performance claim.
+[Count probe, proof and measured limits](docs/GLM53-ROUTED-CAPACITY.md).
+
 The Kyojin-inspired GLM DSA WMMA indexer remains default OFF. Selective
 original-F32 rescoring restores all 128 generated IDs in an original-model
 16K diagnostic, but measured whole prefill is slower than the saved controls.

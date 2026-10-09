@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The follow-up original-weight count probe shows that the compact expert
+dispatcher launched substantial empty work. A tighter exact C17 bound reduces
+the paired IQ2 grid611→539 and Q2 grid719→623 at the2048-token chunk. IQ2
+kernel sum falls11.207–11.523→10.550s at16K, but whole prefill remains
+inside the saved control interval. The actual lists still average424/505
+tasks, so a format-preserving persistent dispatcher is a distinct next
+hypothesis; no Kyojin EXL3 decoder is adopted.
+[Proof and complete observation](GLM53-ROUTED-CAPACITY.md).
+
 The matrix-shaped DSA indexer transfer remains default OFF. A follow-up
 original-F32 refinement restores all2048 synthetic top-k orders and all128
 original-model output IDs, but its16K complete prefill is225.027t/s versus
