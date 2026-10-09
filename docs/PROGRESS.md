@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM index refinement bound limits — 2026-10-09 UTC
+
+Source review shows one pooled-key maximum through the **end of a chunk** sets
+the error margin even for earlier queries whose causal scores exclude later
+keys. The saved synthetic 16K-shaped fixture already counts
+1,274,598 exact rescores over 2,048 queries; the current rank-512 cutoff
+includes at least 1,048,576 of them. Thus threshold tightening alone can
+eliminate at most 226,022 rescored cells (17.73% of that fixture's count),
+without implying any runtime gain or original-model behavior. The original
+128K candidate count remains unknown; measure it before committing to a
+per-key bound. If it is near the scheme's floor, pursue exact F32 dot/query
+reuse instead. [Bound audit](../config/glm53-index-refine-bound-audit.json).
+
 ## GLM 16K index-depth trace — 2026-10-09 UTC
 
 The saved original-model `.155` 16K trace was partitioned by actual 2K

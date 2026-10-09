@@ -312,6 +312,32 @@ these are diagnostic kernel durations rather than `.157` performance rates.
 [offline reader](../tools/glm53-index-depth-trace.py),
 [original-model input and trace attribution](../config/glm53-index-wmma-bound-model16k-r2-attribution.json).
 
+### How much could a tighter threshold remove?
+
+The current error envelope multiplies each query's maximum F32 magnitude by
+the maximum F16 magnitude across **all pooled keys through the end of the
+chunk** and by the sum of absolute head weights. For an early query this
+includes later keys outside its causal score mask. One extreme key therefore
+widens the cutoff for every query in that DSA chunk. This makes a causal
+per-key or per-tile envelope a
+possible experiment, but the current gfx1151 WMMA error guarantee is itself
+unproved; simply lowering the margin would weaken the quality gate.
+
+The existing `.155` numerical fixture already counts the bound's candidates.
+At its 16K-shaped 2K chunk, 2,048 sparse queries yield 1,274,598 exact
+rescored cells. The current rank-512 cutoff includes at least 1,048,576
+cells (512 per query), leaving **226,022 cells, or 17.73% of current
+rescoring**, as the maximum count reduction from threshold tightening alone
+on that synthetic input. At its five-query 2K boundary, the count is 2,561
+versus a 2,560 floor. These are counts, not original-model candidate counts
+or a runtime saving; the same kernel still scans every visible score. A
+different certified selection algorithm could avoid some of the current
+top-512 exact dots, so the floor applies specifically to this cutoff scheme.
+Before implementing a more complex per-key bound, record candidate counts on
+the original long-context diagnostic. If those counts remain near the floor,
+the more relevant target is the exact F32 dot path and its query reuse.
+[Source formulas and fixture arithmetic](../config/glm53-index-refine-bound-audit.json).
+
 The current exact F32 prefill scorer also loads all 4,096 F32 query elements
 for each valid pool score. Across 11 DSA layers, that is 1.488 trillion
 logical query-element reads at 16K and 96.732 trillion at 128K. If none hit
