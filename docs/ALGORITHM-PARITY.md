@@ -295,6 +295,20 @@ The marks below distinguish implemented source from an accepted 1:1 result:
   HC, attention, PLE, rotary and controller sections have source reviews below,
   but the remaining HC generated register/asynchronous layout, attention matrix/layout,
   rotary generated math and whole-engine handoffs are not signed off.
+- [x] The current prompt QSA callers now match the pinned source's placement
+  and bounds: pool once before each segment's window loop, then score/select
+  and attend with that window's end as the context. This holds in the actual
+  collective prompt caller and the standalone storage/tiled alternatives. The
+  older per-window-pool and whole-piece-end findings describe a historical
+  SDK, not these current sources. Current numerical, fault and throughput
+  acceptance remain open.
+  [Hash-pinned source review](benchmarks/2026-10-09/mlx-qsa-hc-current-source-r1.json).
+- [x] Read-only inspection of the currently built HC object identifies the
+  selected `D2560/S4/slots11` BF16 write/norm entry and its BF16 fused residual
+  operation, with the object and source hashes matched to this worktree. The
+  retained original MODE2 PTX fixture has `slots9`, so it does not qualify the
+  selected `slots11` generated layout or numerical result. That comparison
+  remains open. [Exact source/build boundary](benchmarks/2026-10-09/mlx-qsa-hc-current-source-r1.json).
 - [x] The selected source edits through `72c3b0d8` now compile and link
   together on dedicated `.158`: attention gate first-value sum and vector
   transport, PLE gate BF16 pair product/vector transport, PLE convolution
