@@ -1,5 +1,34 @@
 # DS4 / synapse-lie coordination
 
+## Original Mini Q2 r6 active after network recovery — October 9, 2026
+
+R5 (`e65d42eb`) stops before model loading: the original task-container setup
+times out during the Debian index download. Collection/review, five original
+FD release and three notices complete at 16:57 UTC; strong closure is
+`af233628a5fb76d4d6ec1321b8ab02d56c5e1369ed285f02588cff0a24095271`.
+A paired host network check identifies contention with the peer-owned BF16
+download on `.155`. That owner resumes it with a 1.5 MiB/s total cap, restoring
+Debian transfer throughput. No benchmark/client/timeout or host network setting
+changes.
+
+Fresh exact declarations from Point, Qwen and GLM admit
+`halo-original-core19-q2-full-20261009-r6`, manifest
+`832d3e32b2ffb85de23a75b232cf53bd6f1c29b5e7282f8a59dac7ded1695548`,
+at 17:06:11 UTC. Supervisor PID 333948/start12520342 holds the five original
+FDs. The identical setup passes in 56.6 seconds; model probe and doctor pass.
+The unchanged Mini07034484 CLI and installed original Harbor run all 19 tasks
+sequentially with one attempt and stop on first failure. No private client
+patch, profile injection, source/build/model change or new benchmark is used.
+
+The 17:12 UTC [snapshot](development/validation/original-mini-restart-2026-10-09.json)
+verifies the first task past setup and its first LLM response, with terminal
+commands executed and subsequent inference active. Original source hashes,
+actual generated configuration, supervisor/server/runner identities and local
+watcher PID 3980552/start500729866 are checked. The watcher owns per-task
+review, collection/hash, independent review, closure, five-FD release and three
+final notices. **The window is still active; no task verdict or closure is
+claimed by the restart receipt.** No future window is admitted; DGX is excluded.
+
 ## Owner update: DGX excluded from `.157` notices — 2026-10-09
 
 The owner explicitly removes DGX Spark from `.157` coordination because it
