@@ -1,0 +1,13 @@
+{
+  "schema": "synapse-lie.glm53-155-connectivity.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Read-only retry of user-selected .155 during optimized GLM 256K preflight; no remote command ran",
+  "local_date": "2026-10-10",
+  "target": "192.168.5.155:22",
+  "command": "ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=yes paperboy@192.168.5.155 'hostname; date -u +%FT%TZ'",
+  "execution": "escalated network probe",
+  "exit_code": 255,
+  "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused",
+  "remote_stage": false,
+  "gpu_run": false
+}

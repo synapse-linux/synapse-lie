@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM measured binary passes 256K input preflight — 2026-10-10 UTC
+
+The previous 256K parser check used a generic build with key performance
+options OFF. The exact hash-matched `lossless-head64` binary that measured
+284.971 PP / 11.889 TG at 16K now passes the same CPU-only 256K input
+preflight: capacity 262,271 returns exit 2; 262,272 parses the complete
+262,144-ID file and reaches the expected missing-model failure at exit 1.
+The frozen binary's CMake cache has batched prefill, Qwen MMQ, bounded WMMA
+index, IQ2 compact prefetch, paired PV stores and head64 ON. Its Q8 path
+already contains native gfx1151 dot4/WMMA instructions; the remaining Q8
+cost is not explained by an absent ROCm arithmetic primitive. No original
+model was opened and no 256K PP/TG or fit is claimed. A fresh .155 SSH retry
+again returned exit 255, port 22 `Connection refused`.
+[Exact binary and retained exit codes](../evidence/glm53-256k-qualified-binary-preflight-r1/receipt.json),
+[frozen Q8 code object](../evidence/glm53-q8-frozen157-isa-r1.json),
+[.155 retry](../evidence/glm53-155-connectivity-20261010-r3.json).
+
 ## GLM 256K chat-template IDs reconciled — 2026-10-10 UTC
 
 The original tokenizer independently processed the checked Low renderer's

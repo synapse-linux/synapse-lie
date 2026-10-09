@@ -9,7 +9,9 @@ GLM's saved-binary [lossless 16K comparison](config/glm53-lossless-rate-157-r3-r
 completed on .157 with the same physical IDs: prefill 269.83 tokens/s for
 the saved control, 272.10 for lossless imports and 284.97 for imports plus
 sparse-PV head64 (+5.61% versus control). Decode stays near 11.9 tokens/s
-and all 128 generated IDs match. These are single ordered samples; the
+and all 128 generated IDs match. The 284.97 result belongs to a frozen
+opt-in binary; the generic GLM build has those performance options OFF.
+These are single ordered samples; the
 whole-wall control has an unexplained 11.92-second residual outside measured
 prefill/decode, so its larger apparent wall gain is not a kernel-gain
 estimate. [Timer and long-context source analysis](config/glm53-16k-timer-long-context-audit.json)

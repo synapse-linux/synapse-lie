@@ -1,0 +1,23 @@
+{
+  "schema": "synapse-lie.glm53-256k-qualified-receipt-check.v1",
+  "SPDX-License-Identifier": "MIT",
+  "attempts": [
+    {
+      "name": "first_receipt_shape_check",
+      "exit_code": 1,
+      "error": "KeyError: 'context'",
+      "effect": "receipt omitted an explicit context field; parser command arguments and results were unchanged"
+    },
+    {
+      "name": "corrected_receipt_shape_check",
+      "exit_code": 0,
+      "checked": [
+        "frozen binary SHA256",
+        "both exact capacity/exit pairs",
+        "physical-token input kind",
+        "all seven optimized options enabled",
+        "stderr custody"
+      ]
+    }
+  ]
+}

@@ -144,6 +144,17 @@ includes the original weights, HIP/runtime overhead or memory copies, so
 this is not a fit result.
 [Executed parser boundary and retained exits](../evidence/glm53-256k-capacity-local-r1/core-input-guard.json),
 [planner tests and hashes](../evidence/glm53-256k-capacity-local-r2/receipt.json).
+That first parser check used the generic GLM bench build, whose batch,
+MMQ, WMMA-index and head64 options are OFF. A second check used the exact
+SHA256-matched `lossless-head64` executable from the measured .157 16K
+comparison. It also rejects capacity 262,271 (exit 2) and parses the same
+262,144-ID file at 262,272 before the deliberately missing model fails
+readiness (exit 1). Its frozen build enables batched prefill, Qwen MMQ,
+bounded WMMA indexing, IQ2 compact prefetch, paired PV probabilities and
+head64. These optimizations remain default OFF in a generic build; the
+284.971 tok/s result describes this particular opt-in binary, not the
+default server or an unmeasured 256K run.
+[Frozen-binary hash, build flags and parser exits](../evidence/glm53-256k-qualified-binary-preflight-r1/receipt.json).
 
 The shared core benchmark defaults to a 600,000 ms timeout and currently
 accepts at most 3,600,000 ms. Holding the measured **16K** prefill rate
