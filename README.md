@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The default-OFF GLM bounded-WMMA indexer has a prepared
+[F16 subnormal numerical gate](docs/GLM53-INDEX-WMMA-NUMERIC.md). Its gfx1151
+fixture compiles locally but has not run, so it establishes no long-context
+quality or performance result.
+
 GLM's saved-binary [lossless 16K comparison](config/glm53-lossless-rate-157-r3-results.json)
 completed on .157 with the same physical IDs: prefill 269.83 tokens/s for
 the saved control, 272.10 for lossless imports and 284.97 for imports plus

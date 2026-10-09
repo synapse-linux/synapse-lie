@@ -207,7 +207,7 @@ static void run_keymax_parity() {
     std::printf("{\"keymax_parallel_equal_cases\":%u,\"original_weights\":false}\n",checked);
 }
 #endif
-static void run(unsigned position,unsigned tokens) {
+static void run(unsigned position,unsigned tokens,bool subnormal_edge=false) {
     const unsigned pools=(position+tokens)/4,stride=pools;
     const size_t count=(size_t)tokens*stride,qcount=(size_t)tokens*4096;
     std::vector<__half> keys((size_t)pools*128);
@@ -219,6 +219,34 @@ static void run(unsigned position,unsigned tokens) {
         query[i]=float(int((i*37+i/128)%1021)-510)*0.0013f;
     for(size_t i=0;i<weights.size();++i)
         weights[i]=float(int((i*17+i/32)%211)-105)*0.004f;
+    if(subnormal_edge) {
+        /* A normal-key rank-512 row can lose to a row whose extra F16
+         * subnormal terms are material in the scalar F32 score. If WMMA
+         * discards those terms, the bounded refinement must still recover
+         * the exact top-512; this is deliberately not original model data. */
+        std::fill(query.begin(),query.end(),0.0f);
+        std::fill(weights.begin(),weights.end(),0.0f);
+        for(unsigned d=0;d<128;++d)query[d]=1.0f;
+        weights[0]=32.0f;
+        for(unsigned row=0;row<pools;++row)for(unsigned d=0;d<128;++d) {
+            float value=d<64?(row<512?0.0001f:0.00009f):
+                (row<512?0.0f:0.00005f);
+            keys[(size_t)row*128+d]=__float2half_rn(value);
+        }
+        if(!(__half2float(keys[(size_t)512*128+64])<0x1p-14f)) {
+            std::fprintf(stderr,"Subnormal fixture input rounded to normal\n");
+            std::exit(3);
+        }
+        double winner=32.0*__half2float(keys[0]);
+        double challenger_normal=32.0*__half2float(keys[(size_t)512*128]);
+        double challenger_exact=challenger_normal+
+            32.0*__half2float(keys[(size_t)512*128+64]);
+        double error=2.0e-4*1.002*__half2float(keys[0])*32.0+1.0e-6;
+        if(!(challenger_exact>winner && challenger_normal<winner-2.0*error)) {
+            std::fprintf(stderr,"Subnormal fixture does not cross the bound\n");
+            std::exit(3);
+        }
+    }
     __half *dk=device(keys),*packed=nullptr;
     float *dq=device(query),*dw=device(weights),*da=device(old),*db=device(candidate);
     check(hipMalloc(&packed,qcount*2*sizeof(__half)),"allocate packed query");
@@ -361,6 +389,7 @@ static void run(unsigned position,unsigned tokens) {
     }
     std::sort(old_ms,old_ms+3);std::sort(new_ms,new_ms+3);
     std::printf("{\"position\":%u,\"tokens\":%u,\"pools\":%u,"
+        "\"subnormal_edge\":%s,"
         "\"live_scores\":%zu,\"unequal_f32\":%zu,\"nonfinite\":%zu,"
         "\"max_abs\":%.9g,\"max_rel\":%.9g,\"checked_topk_rows\":%u,"
         "\"topk_changed_rows\":%u,\"topk_order_differences\":%zu,"
@@ -371,7 +400,8 @@ static void run(unsigned position,unsigned tokens) {
         "\"input_scaled_bound\":%s,"
         "\"old_ms_median\":%.9g,"
         "\"wmma_with_pack_ms_median\":%.9g,\"original_weights\":false}\n",
-        position,tokens,pools,live,unequal,nonfinite,max_abs,max_rel,
+        position,tokens,pools,subnormal_edge?"true":"false",
+        live,unequal,nonfinite,max_abs,max_rel,
         sampled,topk_changed_rows,topk_differences,
         topk_set_changed_rows,topk_set_differences,
         refined_changed_rows[0],refined_changed_rows[1],refined_changed_rows[2],
@@ -393,6 +423,9 @@ static void run(unsigned position,unsigned tokens) {
 int main(int argc,char **argv) {
     (void)argv;
 #if LIE_GLM53_INDEX_WMMA_BOUND
+    if(argc==2 && !std::strcmp(argv[1],"--bound-subnormal-edge")) {
+        run(4095,1,true);return 0;
+    }
     if(argc==2 && !std::strcmp(argv[1],"--refine-cap-128k")) {
         run_refine_cap_128k(131055,17,false);
         run_refine_cap_128k(131071,1,true);

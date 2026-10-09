@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM WMMA subnormal numerical gate prepared — 2026-10-09 UTC
+
+The bounded-WMMA cutoff covers normal inputs but has no established gfx1151
+error envelope for F16 subnormals. A new synthetic GPU fixture constructs an
+ordered top-512 reversal if the WMMA scorer loses material subnormal terms,
+then checks the actual device cutoff and F32 refinement against the original
+F32 scorer. Its half-rounded inputs cross the cutoff algebraically and the
+gfx1151 binary compiles with GPU masked. The fixture has not run; no change
+to production dispatch, rate or original-model quality is claimed.
+[Numeric case and next gate](GLM53-INDEX-WMMA-NUMERIC.md).
+
 ## GLM index candidate-count diagnostic prepared — 2026-10-09 UTC
 
 A default-OFF bounded-WMMA diagnostic counts the approximate score rows that
