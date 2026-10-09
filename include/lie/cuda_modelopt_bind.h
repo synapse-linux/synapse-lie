@@ -74,7 +74,7 @@ lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *,
     const lie_cuda_qwen_slot_layout *,const lie_cuda_qwen_slot_view *,
     const lie_cuda_qwen_modelopt_branch_weights *,uint32_t layer,uint32_t rows,
     const lie_cuda_gdn_launch *,lie_cuda_modelopt_gdn_args *,lie_error *);
-/* A no-cut prompt segment uses the original front/chain/back numerical path.
+/* A prompt segment uses the original front/chain/back numerical path.
  * The original front allocates Q/K/V/gate/beta for the prompt chunk, rather
  * than borrowing the State's decode-sized GDNScratch. Numerical Y is a
  * separate device loan too. The scratch owner supplies these work arrays;
@@ -83,6 +83,8 @@ lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *,
 typedef struct {
     lie_cuda_span q,k,v,g,beta,y;
     uint32_t *cur;
+    uint32_t cut_row; /* 0=no interior Cut; otherwise 0<row<rows */
+    lie_cuda_span cut_rec,cut_conv; /* this linear layer's kept tensors */
 } lie_cuda_modelopt_gdn_prefill_work;
 lie_status lie_cuda_modelopt_bind_serial_prefill_gdn(
     const lie_cuda_qwen_buffers_view *,const lie_cuda_modelopt_scratch_view *,
@@ -147,6 +149,8 @@ typedef struct {
     const lie_cuda_window_shift_launch *shift_launch;
     const lie_cuda_modelopt_moe_launches *moe_launches;
     uint32_t rows,position,context,kv_bits,end_count,last,logits;
+    uint32_t cut_row;
+    lie_cuda_span cut_rec,cut_conv;
 } lie_cuda_modelopt_serial_bind;
 lie_status lie_cuda_modelopt_bind_serial_compute(
     const lie_qwen_modelopt_text_weights *,const lie_cuda_modelopt_text_weights *,

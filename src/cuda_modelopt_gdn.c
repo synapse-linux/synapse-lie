@@ -20,6 +20,19 @@ lie_status lie_cuda_modelopt_gdn_validate(const lie_cuda_modelopt_gdn_args *a,li
         lie_cuda_gdn_serial_validate(&a->gdn,&gz,e):
         lie_cuda_gdn_serial_prefill_validate(&a->gdn,&gz,e);
     if(s!=LIE_OK)return s;
+    if(a->cut.row) {
+        if(a->gdn.mode!=LIE_GDN_PREFILL ||
+           a->cut.shift.device!=a->shift.launch.device ||
+           a->cut.shift.grid_x!=a->shift.launch.grid_x ||
+           a->cut.shift.grid_y!=a->shift.launch.grid_y ||
+           a->cut.shift.grid_z!=a->shift.launch.grid_z ||
+           a->cut.shift.threads!=a->shift.launch.threads)
+            return invalid(e,"ModelOpt prompt Cut does not match its State shift launch");
+        s=lie_cuda_gdn_serial_prefill_cut_validate(&a->gdn,&a->cut,e);
+        if(s!=LIE_OK)return s;
+    } else if(a->cut.abi_version || a->cut.struct_bytes ||
+              a->cut.recurrent.data || a->cut.convolution.data)
+        return invalid(e,"ModelOpt prompt Cut fields must be absent without a row");
     if(a->gdn.mode==LIE_GDN_PREFILL) {
         lie_cuda_window_shift_sizes wz;
         if(!a->cur || !a->cur_count || a->cur_index>=a->cur_count ||
@@ -64,12 +77,13 @@ lie_status lie_cuda_modelopt_gdn_enqueue(const lie_cuda_modelopt_gdn_args *a,lie
     s=lie_cuda_modelopt_face_enqueue(&a->input,e);if(s!=LIE_OK)return s;
     s=a->gdn.mode==LIE_GDN_DECODE?
         lie_cuda_gdn_serial_enqueue(&a->gdn,e):
+        a->cut.row?lie_cuda_gdn_serial_prefill_cut_enqueue(&a->gdn,&a->cut,e):
         lie_cuda_gdn_serial_prefill_enqueue(&a->gdn,e);
     if(s!=LIE_OK)return s;
     if(a->gdn.mode==LIE_GDN_PREFILL) {
         s=lie_cuda_window_shift_serial_enqueue(&a->shift,e);
         if(s!=LIE_OK)return s;
-        a->cur[a->cur_index]^=1u;
+        if(!a->cut.row)a->cur[a->cur_index]^=1u;
     }
     return lie_cuda_modelopt_face_enqueue(&a->output,e);
 }

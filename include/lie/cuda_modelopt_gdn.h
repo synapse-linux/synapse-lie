@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_GDN_ABI 1u
+#define LIE_CUDA_MODELOPT_GDN_ABI 2u
 /* One TensorFold ModelOpt gdn_block segment: selected dense face, original
  * DeltaNet numerical chain, selected output face. Decode leaves convolution
  * history for the later accepted-prefix commit. Serial prefill shifts that
@@ -20,6 +20,7 @@ typedef struct {
     lie_cuda_modelopt_face_args input,output;
     lie_cuda_gdn_args gdn;
     lie_cuda_window_shift_serial_args shift;
+    lie_cuda_gdn_serial_cut cut; /* row=0 for the original no-cut path */
     uint32_t *cur;
     uint32_t cur_index,cur_count,cur_expected;
 } lie_cuda_modelopt_gdn_args;

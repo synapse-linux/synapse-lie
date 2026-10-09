@@ -7,9 +7,11 @@ The C17 ModelOpt model owner now exposes a separate serial prefill consumer.
 It resets the retained State on the shared CUDA queue, commits prompt chunks,
 issues the next chunk's n-gram read-ahead and samples the final row's first
 token. Prefill and decode borrow the same State only while their own window is
-active. Kept interior cuts/resume, MTP, vision, grammar/probability capture,
-CUDA execution validation and performance parity remain open; source syntax
-alone is not model-serving evidence.
+active. The text-only kept-point path now queues the original interior GDN
+prefix/suffix, retained State snapshot and same-State resume. Multiple stop
+points, MTP, vision, grammar/probability capture, CUDA execution validation
+and performance parity remain open; source syntax alone is not model-serving
+evidence.
 
 The model owner also exposes a C17 serial autoregressive request controller.
 It joins fresh prefill to one-row sampled decode, emits each token only after

@@ -2,6 +2,7 @@
 #ifndef LIE_CUDA_GDN_H
 #define LIE_CUDA_GDN_H
 #include "lie/cuda_qmm.h"
+#include "lie/cuda_window_shift.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -62,6 +63,20 @@ lie_status lie_cuda_gdn_serial_guard_enqueue(const lie_cuda_gdn_args *,lie_cuda_
  * the queued chain. CONV_OUT must be absent. */
 lie_status lie_cuda_gdn_serial_prefill_validate(const lie_cuda_gdn_args *,lie_cuda_gdn_sizes *,lie_error *);
 lie_status lie_cuda_gdn_serial_prefill_enqueue(const lie_cuda_gdn_args *,lie_error *);
+/* Original interior Cut in _prefill_chain: run front once on all rows,
+ * chain/back the prefix into the alternate bank, clone its recurrent state
+ * and shifted convolution window, then chain/back the suffix into the old
+ * bank. The caller owns retained snapshot tensors and shifts the full State
+ * convolution window after this call. 0 < row < prompt rows. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,row;
+    lie_cuda_span recurrent,convolution;
+    lie_cuda_window_shift_launch shift;
+} lie_cuda_gdn_serial_cut;
+lie_status lie_cuda_gdn_serial_prefill_cut_validate(const lie_cuda_gdn_args *,
+    const lie_cuda_gdn_serial_cut *,lie_error *);
+lie_status lie_cuda_gdn_serial_prefill_cut_enqueue(const lie_cuda_gdn_args *,
+    const lie_cuda_gdn_serial_cut *,lie_error *);
 /* One sequence per call, nk/nv = 16/48 or 8/24. No allocation, host wait or
  * mutation of inputs. Required spans are 16-byte aligned and disjoint; unused
  * spans must be zero. rows=0 is allowed only for replay (copy initial states).

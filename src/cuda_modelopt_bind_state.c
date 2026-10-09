@@ -95,9 +95,18 @@ static lie_status bind_serial_gdn(const lie_cuda_qwen_buffers_view *b,
             .launch=*shift_launch,.stream=b->stream,
             .old=p[LIE_GDN_CONV_IN],.new_rows=b->tensors[LIE_QWB_PROJ]};
     }
-    return lie_cuda_modelopt_bind_gdn(b,scratch,w,rows,&g,
+    lie_status status=lie_cuda_modelopt_bind_gdn(b,scratch,w,rows,&g,
         prefill?&shift:NULL,prefill?work->cur:NULL,
         prefill?linear:0,prefill?layout->linear_layers:0,out,e);
+    if(status!=LIE_OK)return status;
+    if(prefill && work->cut_row) {
+        out->cut=(lie_cuda_gdn_serial_cut){
+            .abi_version=LIE_CUDA_GDN_ABI,.struct_bytes=sizeof(out->cut),
+            .row=work->cut_row,.recurrent=work->cut_rec,
+            .convolution=work->cut_conv,.shift=*shift_launch};
+        status=lie_cuda_modelopt_gdn_validate(out,e);
+    }
+    return status;
 }
 
 lie_status lie_cuda_modelopt_bind_serial_gdn(const lie_cuda_qwen_buffers_view *b,

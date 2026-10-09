@@ -12,9 +12,11 @@ verified mapped tables, same-queue serial resources, completion, fresh text
 prefill and decode. It waits for table-page and CUDA-initialization frontiers
 before exposing either consumer and the serial autoregressive request owner.
 The prompt path has chunk/read-ahead/final sample control; the request path
-joins it to one-row decode under client token demand. Interior cuts,
-kept/resumed prefixes and full OpenAI request control still remain open
-alongside MTP/vision, warm/graphs and measured parity.
+joins it to one-row decode under client token demand. A text-only retained
+point now connects interior GDN cuts, PLE/history snapshots and same-State
+resume in source. Multiple stop points, cross-State cache-prefix copies and
+full OpenAI request control still remain open alongside MTP/vision,
+warm/graphs and measured parity.
 
 The ModelOpt serial resource owner now allocates independent State, both
 Buffer modes, numerical scratch and retained fault collection on the shared

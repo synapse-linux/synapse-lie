@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt text kept point and interior Cut — 2026-10-09
+
+The ModelOpt prefill now accepts one text `keep_at` point and retains a
+same-State snapshot. A generic CUDA GDN Cut primitive runs one full front,
+then prefix chain/back, copies the prefix recurrent bank and convolution
+window, shifts that retained window, and runs suffix chain/back into the old
+bank before the main full-chunk shift. The ModelOpt binder selects this path
+only for an interior point. After compute but before the full prompt commit,
+the step clones and shifts the PLE tail and records the prefix n-gram history;
+at a chunk boundary it clones the selected bank/windows after commit. The
+prefill exposes the snapshot only after a completed zero-fault window and can
+restore bank 0, State windows/history/position to prefill a suffix on the same
+queue. The retained attention prefix stays in the same State, following the
+original `State.snapshot/restore` requirement. GDN ABI is 2, step ABI is 3,
+prefill ABI is 2, and model ABI is 4.
+
+This is source integration, not proven 1:1 numerical parity. Multiple stop
+points and callback policy, MTP tail length/absorption, cross-State KV-prefix
+copy, grammar, probability capture, vision, graphs and serving integration
+remain open. Strict local C17 syntax passed; CUDA compilation and original
+weight tests remain deferred under the source-first instruction.
+
 ## ModelOpt serial autoregressive request control — 2026-10-09
 
 The C17 model owner now also creates a text-only serial request controller.
@@ -8,7 +30,8 @@ It composes fresh prefill with the sampled one-row decode consumer, applies
 the original count/EOS termination rule, and releases one token at a time
 only when the client takes the prior token. It submits no extra GPU work while
 the client holds an emitted token. Direct prefill/decode loans and the
-composite request loan are mutually exclusive. Model ABI is now 3. This source covers the
+composite request loan are mutually exclusive. Model ABI was 3 at this
+checkpoint and is now 4 with the retained prompt point. This source covers the
 unconstrained `serial_decode` loop; MTP, grammar/probabilities, cancellation,
 kept prefixes, OpenAI rendering and numerical parity remain unimplemented.
 Strict C17 syntax passes locally; original-weight tests remain deferred.
@@ -23,7 +46,7 @@ through the same reactive table/compute/completion flow, requests mapped
 n-gram read-ahead for the next chunk and samples the last chunk's final row at
 the absolute prompt length. The decode consumer now borrows the resource ticket
 per active window so prompt and decode can alternate. Model ABI was 2 at this
-checkpoint and is now 3 with the serial request consumer.
+checkpoint and is now 4 with retained prompt points.
 
 This covers only a fresh text prompt. Interior `Cut` snapshots, resume,
 stops/keep, MTP tail absorption, vision rows, grammar and probability capture

@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_PREFILL_ABI 1u
+#define LIE_CUDA_MODELOPT_PREFILL_ABI 2u
 typedef struct lie_cuda_modelopt_prefill lie_cuda_modelopt_prefill;
 typedef enum {
     LIE_MODELOPT_PREFILL_IDLE,LIE_MODELOPT_PREFILL_WINDOW,
@@ -18,11 +18,16 @@ typedef struct {
     uint32_t abi_version,struct_bytes;
     lie_draft_sampling sampling;
     uint64_t device_budget_bytes,pinned_budget_bytes,metadata_budget_bytes;
+    uint64_t kept_device_budget_bytes; /* 0 disables kept prompt snapshots */
 } lie_cuda_modelopt_prefill_options;
 typedef struct {
     lie_cuda_modelopt_prefill_phase phase;
     uint32_t total,committed,first,failed;
 } lie_cuda_modelopt_prefill_state;
+typedef struct {
+    uint32_t valid,position,history_rows;
+    uint64_t device_bytes;
+} lie_cuda_modelopt_prefill_kept_state;
 /* Serial text prompt from a fresh State, chunked at the admitted prompt-row
  * width. The caller retains prompt tokens through DONE. Full-chunk commit,
  * next-chunk n-gram read-ahead and final-row sample follow the original
@@ -33,6 +38,16 @@ lie_status lie_cuda_modelopt_prefill_create(lie_cuda_modelopt_resources *,
     const lie_cuda_modelopt_prefill_options *,lie_cuda_modelopt_prefill **,lie_error *);
 lie_status lie_cuda_modelopt_prefill_begin(lie_cuda_modelopt_prefill *,
     const int32_t *tokens,uint32_t count,lie_error *);
+/* keep_at is a token count in [1,count]. The retained snapshot becomes valid
+ * after the containing chunk's completion and is visible only after DONE.
+ * A later fresh prompt requires explicit kept_discard first. */
+lie_status lie_cuda_modelopt_prefill_begin_kept(lie_cuda_modelopt_prefill *,
+    const int32_t *tokens,uint32_t count,uint32_t keep_at,lie_error *);
+/* Resume the retained text-only point in the same State. Prefix attention
+ * cache rows must still be resident; only suffix tokens [position,count)
+ * are computed. The kept point remains available for another branch. */
+lie_status lie_cuda_modelopt_prefill_begin_resume(lie_cuda_modelopt_prefill *,
+    const int32_t *tokens,uint32_t count,lie_error *);
 lie_status lie_cuda_modelopt_prefill_advance(lie_cuda_modelopt_prefill *,
     uint32_t *ready,lie_error *);
 lie_status lie_cuda_modelopt_prefill_first(lie_cuda_modelopt_prefill *,
@@ -40,6 +55,9 @@ lie_status lie_cuda_modelopt_prefill_first(lie_cuda_modelopt_prefill *,
 lie_status lie_cuda_modelopt_prefill_release(lie_cuda_modelopt_prefill *,lie_error *);
 lie_status lie_cuda_modelopt_prefill_snapshot(lie_cuda_modelopt_prefill *,
     lie_cuda_modelopt_prefill_state *,lie_error *);
+lie_status lie_cuda_modelopt_prefill_kept_snapshot(lie_cuda_modelopt_prefill *,
+    lie_cuda_modelopt_prefill_kept_state *,lie_error *);
+lie_status lie_cuda_modelopt_prefill_kept_discard(lie_cuda_modelopt_prefill *,lie_error *);
 lie_status lie_cuda_modelopt_prefill_close(lie_cuda_modelopt_prefill **,lie_error *);
 #ifdef __cplusplus
 }

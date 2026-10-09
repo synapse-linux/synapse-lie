@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_MODEL_ABI 3u
+#define LIE_CUDA_MODELOPT_MODEL_ABI 4u
 typedef struct lie_cuda_modelopt_model lie_cuda_modelopt_model;
 typedef enum {
     LIE_MODELOPT_MODEL_TABLES,LIE_MODELOPT_MODEL_INIT_GPU,

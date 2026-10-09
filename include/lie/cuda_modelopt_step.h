@@ -5,10 +5,11 @@
 #include "lie/cuda_modelopt_commit.h"
 #include "lie/cuda_modelopt_stage.h"
 #include "lie/cuda_modelopt_faults.h"
+#include "lie/cuda_modelopt_kept.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_STEP_ABI 2u
+#define LIE_CUDA_MODELOPT_STEP_ABI 3u
 /* One admitted TP1 text window. PLE result ordinals match the cold-bound
  * mapped pipeline. The caller retains all State, table, buffer, scratch and
  * status loans until actual device completion. `ready=0` means the prior
@@ -34,6 +35,7 @@ typedef struct {
     lie_cuda_modelopt_layer_args *layers;
     uint32_t layer_capacity;
     lie_cuda_modelopt_commit_args commit;
+    lie_cuda_modelopt_kept_point *kept; /* optional prompt kept point */
     lie_cuda_status_collect_args *faults;
 } lie_cuda_modelopt_step_args;
 /* Original NGram.ids(history,tokens) followed by the shared bounded reactive

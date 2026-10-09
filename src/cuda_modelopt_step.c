@@ -72,6 +72,10 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
        !a->commit.position ||
        a->resources->position!=*a->commit.position ||
        a->commit.keep>a->resources->rows ||
+       (a->kept && (!a->resources->buffers->layout->options.prefill ||
+                    !a->commit.keep || a->kept->row>a->resources->rows ||
+                    (a->kept->row<a->resources->rows &&
+                     a->resources->cut_row!=a->kept->row))) ||
        (!a->commit.keep && a->resources->buffers->layout->options.prefill))
         return bad(e,"Invalid ModelOpt serial stage/compute/commit window");
     *ready=0;
@@ -81,6 +85,10 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
     if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_faults_prepare(&compute,a->faults,e);
     if(s!=LIE_OK)return s;
+    if(a->kept) {
+        s=lie_cuda_modelopt_kept_validate(&a->commit,&compute,a->kept,e);
+        if(s!=LIE_OK)return s;
+    }
     if(cfg->ple_count) {
         const lie_qwen_ple_weights *table=lie_qwen_ple_pipeline_table_binding(a->tables,0);
         lie_qwen_ngram_info ng;
@@ -113,11 +121,19 @@ lie_status lie_cuda_modelopt_step_submit(const lie_cuda_modelopt_step_args *a,
     if(s!=LIE_OK)return s;
     s=lie_cuda_modelopt_compute_enqueue(&compute,e);
     if(s!=LIE_OK)return s;
+    if(a->kept && a->kept->row<a->resources->rows) {
+        s=lie_cuda_modelopt_kept_interior_enqueue(&a->commit,&compute,a->kept,e);
+        if(s!=LIE_OK)return s;
+    }
     if(a->commit.keep) {
         lie_cuda_modelopt_commit_args commit=a->commit;
         commit.compute=&compute;
         s=lie_cuda_modelopt_serial_commit_enqueue(&commit,e);
         if(s!=LIE_OK)return s;
+        if(a->kept && a->kept->row==a->resources->rows) {
+            s=lie_cuda_modelopt_kept_boundary_enqueue(&commit,&compute,a->kept,e);
+            if(s!=LIE_OK)return s;
+        }
     }
     s=lie_cuda_status_collect_enqueue(a->faults,e);
     if(s!=LIE_OK)return s;

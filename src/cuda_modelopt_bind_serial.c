@@ -11,6 +11,12 @@ static lie_status bad(lie_error *e,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
     return LIE_INVALID;
 }
+static lie_cuda_span cut_slice(lie_cuda_span span,uint64_t offset,uint64_t bytes) {
+    if(!span.data || offset>span.bytes || bytes>span.bytes-offset ||
+       offset>UINTPTR_MAX-(uintptr_t)span.data)
+        return (lie_cuda_span){0};
+    return (lie_cuda_span){(char*)span.data+offset,bytes};
+}
 static lie_cuda_span counts_cell(lie_cuda_span owner,uint32_t layer) {
     uint64_t at=(uint64_t)layer*16;
     if(!owner.data || at>owner.bytes || 16>owner.bytes-at ||
@@ -32,6 +38,12 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
        !cfg->layers || cfg->layers>LIE_QWEN_MLX_LAYERS ||
        layer_capacity<cfg->layers || !resources->rows ||
        resources->rows>resources->buffers->layout->options.rows ||
+       (resources->cut_row &&
+           (!resources->buffers->layout->options.prefill ||
+            resources->cut_row>=resources->rows ||
+            !resources->cut_rec.data || !resources->cut_conv.data)) ||
+       (!resources->cut_row &&
+           (resources->cut_rec.data || resources->cut_conv.data)) ||
        resources->position>resources->buffers->layout->options.capacity ||
        resources->rows>resources->buffers->layout->options.capacity-resources->position ||
        (!resources->buffers->layout->options.prefill && resources->context &&
@@ -101,11 +113,22 @@ lie_status lie_cuda_modelopt_bind_serial_compute(
             ++ple;
         }
         if(host->kind==LIE_QWEN_LINEAR) {
+            lie_cuda_modelopt_gdn_prefill_work work=gdn_prefill;
+            if(resources->cut_row) {
+                uint32_t linear=resources->state_layout->linear_index[i];
+                uint64_t rec=(uint64_t)cfg->value_heads*128*128*4;
+                uint64_t conv=(uint64_t)3*(2*cfg->key_heads+cfg->value_heads)*128*2;
+                work.cut_row=resources->cut_row;
+                work.cut_rec=cut_slice(resources->cut_rec,(uint64_t)linear*rec,rec);
+                work.cut_conv=cut_slice(resources->cut_conv,(uint64_t)linear*conv,conv);
+                if(!work.cut_rec.data || !work.cut_conv.data)
+                    return bad(e,"ModelOpt kept point has incomplete GDN State storage");
+            }
             s=b->layout->options.prefill?
                 lie_cuda_modelopt_bind_serial_prefill_gdn(b,scratch,cfg,
                     resources->state_layout,resources->state,&a.weights->branch,
                     i,resources->rows,resources->gdn_launch,resources->shift_launch,
-                    &gdn_prefill,
+                    &work,
                     &a.gdn,e):
                 lie_cuda_modelopt_bind_serial_gdn(b,scratch,cfg,
                     resources->state_layout,resources->state,&a.weights->branch,

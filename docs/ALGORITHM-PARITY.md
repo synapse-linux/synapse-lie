@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt text kept point — source conversion, 2026-10-09
+
+The new ModelOpt kept-point path follows pinned
+`forward.py::_prefill_chain/cut_snapshot`, `decode.py::prefill_chunk` and
+`state.py::snapshot/restore` for one text point. An interior chunk runs the
+same front once, then two ordered GDN chain/back segments with the prefix
+recurrent/conv snapshot between them. It leaves the original State bank
+selected after the suffix, shifts the complete chunk into State.conv, clones
+and shifts the PLE prefix tail before the main commit, and records the prefix
+history. A point on a chunk boundary clones the selected recurrent bank,
+conv and PLE tail after commit. Same-State resume restores bank 0 and the
+retained HOST/DEVICE frontier before computing only the suffix. Attention
+cache rows are deliberately not cloned; they must still reside in this State.
+
+The source is not qualified on CUDA. Multiple `stops` and kept callbacks,
+cross-State cache-prefix copies, MTP tail/length, image rows, grammar and
+probability capture remain separate. No performance comparison is justified
+until the missing blocks and original-weight numerical checks are complete.
+
 ## ModelOpt serial autoregressive control — 2026-10-09
 
 `lie_cuda_modelopt_serial` now composes the fresh prompt's first sampled token
@@ -24,15 +43,13 @@ rows using the history that the current chunk will leave, commit all current
 rows, run the head only on the final chunk, and sample the first token at
 position `len(prompt)`. It borrows the same exclusive resource ticket that
 the decode owner now borrows per active window. The model owner creates both
-consumers after CUDA initialization; current Model ABI 3 exposes them with
+consumers after CUDA initialization; current Model ABI 4 exposes them with
 the serial request owner.
 
-This is not full prompt algorithm parity. The original interior `Cut` runs
-two GDN chains inside a chunk and snapshots a kept point; stops, resume,
-MTP tail absorption, vision rows, grammar masks and probability capture are
-also absent. Source-only C17 syntax passed, with no CUDA compilation or
-original-weight comparison. These blocks must be converted before the next
-performance comparison.
+This entry records the earlier fresh-prompt slice. Interior `Cut` and one
+same-State resume are now connected in source as described above. Multiple
+stops, MTP tail absorption, vision rows, grammar masks and probability
+capture are still absent. CUDA numerical parity is unverified.
 
 ## ModelOpt cold-to-decode ownership — 2026-10-09
 

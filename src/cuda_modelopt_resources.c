@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 struct lie_cuda_modelopt_resources {
     pthread_t owner;
@@ -235,6 +236,75 @@ lie_status lie_cuda_modelopt_resources_reset(lie_cuda_modelopt_resources *r,
     r->position=0;
     return LIE_OK;
 }
+static lie_status copy_state(lie_cuda_modelopt_resources *r,lie_cuda_span dst,
+    lie_cuda_span src,uint64_t bytes,lie_error *e) {
+    if(!bytes)return LIE_OK;
+    if(!dst.data || !src.data || bytes>dst.bytes || bytes>src.bytes ||
+       bytes>SIZE_MAX)return fail(e,LIE_INVALID,"ModelOpt restored State span is incomplete");
+    cudaError_t code=cudaMemcpyAsync(dst.data,src.data,(size_t)bytes,
+        cudaMemcpyDeviceToDevice,(cudaStream_t)r->stream);
+    if(code!=cudaSuccess)
+        return fail(e,LIE_BACKEND_FAILED,"ModelOpt State restore CUDA copy failed");
+    return LIE_OK;
+}
+static int state_overlap(lie_cuda_span a,lie_cuda_span b) {
+    uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
+    if(!x || !y || !a.bytes || !b.bytes)return 0;
+    return x<=y?y-x<a.bytes:x-y<b.bytes;
+}
+lie_status lie_cuda_modelopt_resources_restore(lie_cuda_modelopt_resources *r,
+    lie_cuda_modelopt_resource_ticket ticket,
+    const lie_cuda_modelopt_kept_point *point,lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    const lie_cuda_qwen_slot_view *state=r->state_view.states;
+    const lie_cuda_qwen_slot_layout *layout=r->state_view.layout?
+        &r->state_view.layout->state:NULL;
+    if(!r->active || ticket.owner!=r || !ticket.generation ||
+       ticket.generation!=r->generation || !point ||
+       point->abi_version!=LIE_CUDA_MODELOPT_KEPT_ABI ||
+       point->struct_bytes!=sizeof(*point) || !layout || !state ||
+       !point->position || point->position>r->layout.options.capacity ||
+       point->history_rows!=layout->history_rows ||
+       point->history_capacity<point->history_rows ||
+       (layout->history_rows && (!point->history || !state->history)) ||
+       (layout->history_rows && point->history==state->history) ||
+       !state->cur || point->recurrent.bytes<state->rec.bytes/2 ||
+       point->convolution.bytes<state->conv.bytes ||
+       point->ple_tail.bytes<state->ple_tail.bytes ||
+       (state->rec.bytes && (!state->rec.data || !point->recurrent.data)) ||
+       (state->conv.bytes && (!state->conv.data || !point->convolution.data)) ||
+       (state->ple_tail.bytes && (!state->ple_tail.data || !point->ple_tail.data)))
+        return fail(e,LIE_INVALID,"Invalid ModelOpt retained State restore");
+    lie_cuda_span kept[]={
+        {point->recurrent.data,state->rec.bytes/2},
+        {point->convolution.data,state->conv.bytes},
+        {point->ple_tail.data,state->ple_tail.bytes}};
+    lie_cuda_span live[]={state->rec,state->conv,state->ple_tail};
+    for(unsigned i=0;i<3;++i) {
+        for(unsigned j=0;j<i;++j)if(state_overlap(kept[i],kept[j]))
+            return fail(e,LIE_INVALID,"ModelOpt retained State tensors overlap");
+        for(unsigned j=0;j<3;++j)if(state_overlap(kept[i],live[j]))
+            return fail(e,LIE_INVALID,"ModelOpt retained snapshot aliases live State");
+    }
+    lie_cuda_span bank0={state->rec.data,state->rec.bytes/2};
+    s=copy_state(r,bank0,point->recurrent,bank0.bytes,e);
+    if(s!=LIE_OK) {r->failed=1;return s;}
+    s=copy_state(r,state->conv,point->convolution,state->conv.bytes,e);
+    if(s!=LIE_OK) {r->failed=1;return s;}
+    s=copy_state(r,state->ple_tail,point->ple_tail,state->ple_tail.bytes,e);
+    if(s!=LIE_OK) {r->failed=1;return s;}
+    s=lie_cuda_scalar_u32_enqueue(state->pos,point->position,r->stream,e);
+    if(s!=LIE_OK) {r->failed=1;return s;}
+    s=zero_state(r,state->rope_delta,e);
+    if(s!=LIE_OK) {r->failed=1;return s;}
+    s=zero_state(r,state->mtp_pos,e);
+    if(s!=LIE_OK) {r->failed=1;return s;}
+    for(uint32_t i=0;i<layout->linear_layers;++i)state->cur[i]=0;
+    if(layout->history_rows)
+        memcpy(state->history,point->history,(size_t)layout->history_rows*8);
+    r->position=point->position;
+    return LIE_OK;
+}
 lie_status lie_cuda_modelopt_resources_step(lie_cuda_modelopt_resources *r,
     lie_cuda_modelopt_resource_ticket ticket,const lie_cuda_modelopt_window *w,
     lie_cuda_modelopt_serial_bind *bind,lie_cuda_modelopt_step_args *step,
@@ -245,6 +315,9 @@ lie_status lie_cuda_modelopt_resources_step(lie_cuda_modelopt_resources *r,
        ticket.generation!=r->generation || !w || !bind || !step ||
        !cfg || w->prefill>1 || !w->rows || w->keep>w->rows ||
        (w->prefill && w->keep!=w->rows) || !w->tokens ||
+       (w->cut_row && (!w->prefill || w->cut_row>=w->rows ||
+                      !w->cut_rec.data || !w->cut_conv.data)) ||
+       (!w->cut_row && (w->cut_rec.data || w->cut_conv.data)) ||
        !w->layers || w->layer_capacity<cfg->layers ||
        (cfg->ple_count && !w->tables))
         return fail(e,LIE_INVALID,"Incomplete ModelOpt resource step window");
@@ -266,7 +339,8 @@ lie_status lie_cuda_modelopt_resources_step(lie_cuda_modelopt_resources *r,
         .moe_launches=&r->moe_launches,.rows=w->rows,
         .position=r->position,.context=w->context,
         .kv_bits=r->layout.options.kv_bits,
-        .end_count=w->end_count,.last=w->last,.logits=w->logits};
+        .end_count=w->end_count,.last=w->last,.logits=w->logits,
+        .cut_row=w->cut_row,.cut_rec=w->cut_rec,.cut_conv=w->cut_conv};
     *step=(lie_cuda_modelopt_step_args){
         .abi_version=LIE_CUDA_MODELOPT_STEP_ABI,.struct_bytes=sizeof(*step),
         .catalogue=r->catalogue,.weights=r->weights,.tables=w->tables,

@@ -84,7 +84,7 @@ lie_status lie_cuda_modelopt_serial_commit_validate(const lie_cuda_modelopt_comm
                 return bad(e,"ModelOpt commit GDN State differs from completed forward");
             if(c->finish.prefill) {
                 if(layer->gdn.cur!=a->cur || layer->gdn.cur_index!=linear ||
-                   a->cur[linear]!=(layer->gdn.cur_expected^1u))
+                   a->cur[linear]!=(layer->gdn.cur_expected^(layer->gdn.cut.row?0u:1u)))
                     return bad(e,"ModelOpt prompt GDN State has not advanced");
             } else if(a->keep<c->rows) {
                 lie_cuda_gdn_args r=replay(layer,a->keep);

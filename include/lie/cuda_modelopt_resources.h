@@ -31,6 +31,8 @@ typedef struct {
     /* keep=0 defers decode commit until the sampled prefix is known. Prompt
      * always keeps the full chunk, matching forward.py::prefill_chunk. */
     uint32_t prefill,rows,context,end_count,last,logits,keep;
+    uint32_t cut_row; /* 0=no interior kept point; otherwise 0<row<rows */
+    lie_cuda_span cut_rec,cut_conv; /* one complete retained linear bank/window */
     const int32_t *tokens;
     lie_qwen_ple_pipeline *tables;
     lie_cuda_modelopt_layer_args *layers;
@@ -77,6 +79,11 @@ lie_status lie_cuda_modelopt_resources_borrow(lie_cuda_modelopt_resources *,
  * forward on this queue. A partial enqueue poisons the resource owner. */
 lie_status lie_cuda_modelopt_resources_reset(lie_cuda_modelopt_resources *,
     lie_cuda_modelopt_resource_ticket,lie_error *);
+/* Same-State text-only TensorFold State.restore. The kept snapshot requires
+ * its attention cache prefix still resident in this State. The caller holds
+ * the exclusive ticket and orders subsequent forward work on this queue. */
+lie_status lie_cuda_modelopt_resources_restore(lie_cuda_modelopt_resources *,
+    lie_cuda_modelopt_resource_ticket,const lie_cuda_modelopt_kept_point *,lie_error *);
 /* Bind one complete step to this owner's real State/Buffers/scratch/faults.
  * `bind`, `step`, tokens and layer descriptors remain caller-owned
  * through flow completion. This prepares descriptors only; it submits no GPU
