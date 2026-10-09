@@ -67,6 +67,34 @@ current relevant source hashes. The exact r1/r2 candidate device image is
 not retained here, so the opcode claim is for the available scalar image,
 not a direct disassembly of that candidate.
 
+The later **frozen `.157` r3 benchmark executables are retained**, with hashes
+matching their admission plan. An offline extraction of their embedded gfx1151
+code objects finds the same 812-byte Q8 decode vector function in all three
+arms, byte for byte. That function contains two native
+`v_dot4_i32_iu8 ... neg_lo:[1,1,0]` instructions in its static inner loop.
+The `iu8` opcode and signedness modifiers are the exact form in these r3
+images; the preceding `i8` observation belongs to the different scalar image.
+Each r3 executable also contains the same three byte-identical W8A8 dense
+prefill kernels, each with 32 static `v_wmma_i32_16x16x16_iu8` instructions.
+This directly rules out an uncompiled scalar Q8 dot path in those retained
+device images. The source launch paths and saved Q8 launch trace support their
+use in the model, but static ISA alone cannot attribute runtime, stalls or
+memory traffic. In the same-window r3 comparison, prefill changes from
+269.832 to 284.971 tokens/s while decode stays 11.896 to 11.889 tokens/s;
+the four inspected Q8 function bodies do not change. That single ordered
+sample does not establish statistical repeatability or the cause of the
+prefill change. [Frozen-image audit](../evidence/glm53-q8-frozen157-isa-r1.json),
+[reproducible offline extractor](../tools/glm53-audit-q8-frozen-device.py),
+[same-window rate result](../config/glm53-lossless-rate-157-r3-results.json).
+Reproduce without opening the model or running the GPU:
+
+```sh
+python3 tools/glm53-audit-q8-frozen-device.py \
+  --plan run/glm53-lossless-rate-157-r1/bench-ready/plan.json \
+  --binary-dir run/glm53-lossless-rate-157-r1/bench-ready \
+  --output evidence/glm53-q8-frozen157-isa-r1.json
+```
+
 An isolated local gfx1151 build also tested a Q8-only uniform loop for
 widths divisible by 256, retaining the original loop for the 128-wide tail.
 The unchanged local control emits the same complete Q8 function instruction

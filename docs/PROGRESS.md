@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q8 frozen benchmark ISA audit — 2026-10-09 UTC
+
+The retained `.157` r3 benchmark executables match their frozen plan hashes.
+Offline extraction finds one Q8 decode vector with two static native
+`v_dot4_i32_iu8` instructions and three Q8 dense prefill kernels with
+`v_wmma_i32_16x16x16_iu8` instructions. All four selected function bodies
+are byte-identical across the three benchmark arms. The older `i8` opcode
+observation came from a different scalar image; the r3 instruction is `iu8`
+with signedness modifiers. Native ROCm arithmetic is therefore present in
+these device images. Their timing alone cannot distinguish memory stalls,
+launch overhead or surrounding work. No GPU/model run was performed.
+[Reproducible ISA receipt](../evidence/glm53-q8-frozen157-isa-r1.json),
+[Q8 traffic and timing analysis](GLM53-Q8-DECODE-TRAFFIC.md).
+
 ## GLM IQ2 paired BN80 source screen — 2026-10-09 UTC
 
 An opt-in 80-token paired IQ2 prefill tile is connected through the C17
