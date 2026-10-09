@@ -26,6 +26,36 @@ is the source-matched default.
 | `decode.py::prefill_chunk/prefill` | `cuda_modelopt_prefill.c`, `cuda_modelopt_flow.c` | Chunk boundaries, read-ahead, kept point and final-row sampling are represented. Ordinary full-keep prompt chunks now enqueue after prior staging retires; the final completion observes their cumulative GPU fault and alone permits token publication. Kept/stopped/callback/controlled prompts retain per-chunk completion because they have intermediate host observers. CUDA execution remains unverified. |
 | `bf16.py::_b16mm/_reduce` | `qwen_bf16_mm.cu`, `cuda_qwen_bf16_mm_contract.c` | The selected BM16/BM128, BN64, BK64, split-K rule, ordered K16 MMA steps and ordered F32 split reduction are explicit. Native WMMA and original Triton generated instructions/resources have not been shown equivalent on the installed GPU. |
 
+## Weight construction decisions inspected in source
+
+The following checks compare the pinned `weights.py::load` ModelOpt branch
+with `qwen_modelopt_text_weights.c`, `qwen_modelopt_moe_weights.c`,
+`qwen_dense_weights.c`, `cuda_modelopt_text_load.c`, and
+`cuda_qwen_weight_prepare.c`. They establish which native operation is wired
+for each source tensor group; they do not establish the installed checkpoint's
+actual dtype inventory or equal GPU output bytes.
+
+| Tensor group | Pinned ModelOpt construction | Native selection | Open proof |
+| --- | --- | --- | --- |
+| Embedding | `embed_tokens.weight.to(bfloat16).contiguous()` | BF16/F16/F32 source casts to resident BF16, or retains a contiguous BF16 resident loan. | Exact resident bytes for the checkpoint. |
+| Layer HC and mixer | `input_mix_weight_down`, optional `block_inject_weight`, then `input_mix_weight_up` as BF16 rows; `hc_norm.weight` becomes F32 scale or `1 + delta`. | Same down/inject row order and up shape; norm convention is classified from the selected layer HC means, then cast or add-one follows it. | Cast and norm bytes, including classification on the actual checkpoint. |
+| GDN branch | `in_proj_qkv/z/b/a` form one ordered face; `conv1d.weight` selects Q/K/V channels; `A_log` and `dt_bias` cast F32; branch norm casts BF16; `out_proj` is last. | Same face order, channel selector and parameter order; output face prepares after parameters. | Packed face, convolution and scalar bytes. |
+| Attention branch | `q_proj/k_proj/v_proj/indexer.index_qk_proj` form one face, then `o_proj`; four centered norms convert to F32. | Same input/output face order and four norm slots, using the classified scale/delta convention. | Packed face and F32 norm bytes. |
+| PLE | Check hash constants; map n-gram shards; read table scalars; cast convolution, key/value BF16 rows, then three F32 norms. | Same checked constants, selected table format/scalars, convolution, key/value and norm order. Mapped storage is the source-matched ModelOpt choice. | Actual shard format, row bytes and projections. |
+| MoE | BF16 router plus shared gate; each routed gate/up/down reads U8 NVFP4 codes, E4M3 block scales and one global factor; gate/up pack before down. Shared BF16 weights become unit-scale FP4-style tables, while FP8 shared faces use their own path. | Same metadata groups and gate/up/down stack order; shared plain or face path follows gate dtype. | Per-expert packed bytes, scale order and selected shared dtype. |
+| Tail | Mixer then head; plain head casts to BF16, block-FP8 head keeps stored bytes with `lane=True`. | Same mixer/head order and head branch; block head sets `force_lane`. | Actual head format and packed bytes. |
+
+`dense/face` dispatch itself agrees in source: plain rows cast to BF16;
+all-MXFP8 parts concatenate E4M3 weights and U8 scales before packing;
+block-FP8 and plain parts form adjacent same-kind runs; an MXFP8 mix with
+another format is rejected. The block scale expands each 128×128 checkpoint
+value into two 64-input columns before packing, and padded rows carry unit
+scales. The mapped PLE `read_ahead` call is a no-op in both the original
+`HostTable` route and the native pipeline. This audit found no additional
+concrete branch mismatch in those source decisions. The next required source
+evidence is a lightweight inventory of the actual checkpoint's tensor
+headers to bind each row above to its selected dtype and shape.
+
 The ordinary prompt queue correction splits status collection into descriptor
 staging and same-stream reduction. It clears the device result at FIRST,
 retains a sticky OR through MIDDLE, and copies the aggregate to pinned HOST

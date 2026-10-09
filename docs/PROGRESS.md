@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt tensor-group source audit — 2026-10-09
+
+The [TP1 source ledger](MODELOPT-TP1-CORRESPONDENCE.md#weight-construction-decisions-inspected-in-source)
+now maps embedding, HC, GDN, attention, PLE, MoE and tail tensor groups from
+the pinned ModelOpt loader to the C17 catalogue/preparation calls. It also
+checks plain/MXFP8/block-FP8 run selection, block scale expansion and mapped
+PLE read-ahead behavior. No further concrete branch mismatch appeared in
+these inspected sources. The actual checkpoint header inventory and GPU
+packed-byte/numerical comparison are still missing; this is source evidence,
+not 1:1 acceptance. No build, model run or benchmark was started.
+
 ## ModelOpt ordinary prompt queue source correction — 2026-10-09
 
 The C17 serial prefill now submits successive ordinary full-keep prompt chunks
