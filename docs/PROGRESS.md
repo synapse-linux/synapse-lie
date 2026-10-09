@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## ModelOpt serial callback stop — 2026-10-09
+
+The C17 serial request owner now accepts an early client stop after `take`
+and before the next forward. It matches the original callback position and
+does not submit a surplus decode row. Local strict syntax is the current
+verification; CUDA execution and full request acceptance remain open.
+
 ## ModelOpt serial context reserve — 2026-10-09
 
 The serial request owner now matches the original prompt/reply limit before

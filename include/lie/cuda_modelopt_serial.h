@@ -38,6 +38,9 @@ lie_status lie_cuda_modelopt_serial_advance(lie_cuda_modelopt_serial *,
     uint32_t *ready,lie_error *);
 lie_status lie_cuda_modelopt_serial_take(lie_cuda_modelopt_serial *,
     int32_t *token,uint32_t *done,lie_error *);
+/* Original on_tokens callback can stop after any delivered token. Call after
+ * take() and before the next advance(); no in-flight forward is cancelled. */
+lie_status lie_cuda_modelopt_serial_stop(lie_cuda_modelopt_serial *,lie_error *);
 lie_status lie_cuda_modelopt_serial_release(lie_cuda_modelopt_serial *,lie_error *);
 lie_status lie_cuda_modelopt_serial_snapshot(lie_cuda_modelopt_serial *,
     lie_cuda_modelopt_serial_state *,lie_error *);

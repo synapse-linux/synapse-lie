@@ -34,6 +34,8 @@ submitting the next window. This is a text-only, no-MTP path; cancellation,
 grammar, probabilities and complete OpenAI request semantics remain open.
 It reserves `depth+1` context positions and caps the reply before prefill,
 matching the original serial request limit.
+A client can stop after taking any token, before the next GPU forward starts,
+matching the original callback stop point.
 
 ModelOpt text startup now has a C17 owner from cold weight and mapped-table
 loading through serial CUDA resource initialization to prompt and sampled

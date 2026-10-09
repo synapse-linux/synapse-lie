@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Algorithm parity before performance comparison
 
+## ModelOpt serial callback stop — source conversion, 2026-10-09
+
+The serial request can now stop immediately after the client takes a completed
+token and before the next decode window starts. This matches the pinned
+`serial_decode` `on_tokens` break point, including the first token after
+prefill. The request can then release without computing another row. A stop
+while a GPU window is in flight remains a separate cancellation contract.
+
 ## ModelOpt serial context limit — source conversion, 2026-10-09
 
 The text serial request now applies the pinned `FlashNextEngine._limit` room

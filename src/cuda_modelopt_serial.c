@@ -152,6 +152,15 @@ lie_status lie_cuda_modelopt_serial_take(lie_cuda_modelopt_serial *r,
     r->phase=*done?LIE_MODELOPT_SERIAL_DONE:LIE_MODELOPT_SERIAL_DECODE;
     return LIE_OK;
 }
+lie_status lie_cuda_modelopt_serial_stop(lie_cuda_modelopt_serial *r,
+    lie_error *e) {
+    lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
+    if(r->phase==LIE_MODELOPT_SERIAL_DONE)return LIE_OK;
+    if(r->phase!=LIE_MODELOPT_SERIAL_DECODE || r->decode_active ||
+       !r->emitted || r->emitted>=r->max_tokens)
+        return fail(e,LIE_INVALID,"ModelOpt serial stop requires a delivered token");
+    r->phase=LIE_MODELOPT_SERIAL_DONE;return LIE_OK;
+}
 lie_status lie_cuda_modelopt_serial_release(lie_cuda_modelopt_serial *r,lie_error *e) {
     lie_status s=check(r,0,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_MODELOPT_SERIAL_DONE)
