@@ -538,7 +538,16 @@ The marks below distinguish implemented source from an accepted 1:1 result:
 - [ ] Compare current-build intermediate State/logits and GPU faults on identical
   original/native prepared IDs and options. Current 8192/65536 full output IDs
   agree; the earlier scoped 131072 intermediate comparison applies only to its
-  recorded source/input case.
+  recorded source/input case. The new
+  [current serial observer](../tests/cuda_current_state_logits_capture.c)
+  follows the actual C17 commit/GDN/sampler entries; the
+  [original partner](../tools/tensorfold-v061/capture-original-current-state-logits.py)
+  accepts matched physical prompt/output and sampling parameters. The historical
+  128K observer remains unchanged. The new observer still needs an owned `.158`
+  build/link with `--wrap=lie_qcol_serial_commit`,
+  `--wrap=lie_cuda_gdn_serial_guard_enqueue` and
+  `--wrap=lie_cuda_sampling_streams_begin`, followed by the actual comparison;
+  source preparation alone does not close this gate.
 - [ ] After source and numerical gates, compare repeatable prefill and decode
   at physically occupied 8K, 16K, 32K, 64K, 128K and near-256K, plus
   applicable concurrency. The one-shot 131072/260095 runs above establish

@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current serial State/logit diagnostic source — 2026-10-09
+
+The retained 128K observer targets the historical `lie_cuda_qwen_state_resolve`,
+generic GDN guard and direct sampling entry points. The current C17 serial
+request uses `lie_qcol_serial_commit`, `lie_cuda_gdn_serial_guard_enqueue` and
+`lie_cuda_sampling_streams_begin` instead. A separate read-only observer now
+captures committed State, the equivalent previous-row GDN input and complete
+BF16 logits at these actual current entry points. Its patched-original capture
+partner hooks the serial decoder's directly imported commit and captures
+recurrent State after both prompt and accepted decode commits. It accepts
+physical prompt/output lengths and the matched sampling
+options; the historical scripts and source hashes remain intact. The proposed
+first comparison is the existing 8192-ID input with 256 outputs. These new
+sources have local Python CLI, C17 syntax with a CUDA API stub and diff checks
+only: they have not been
+compiled, linked or run on `.158`, and establish no State/logit parity or
+performance result. The original lease protocol remains required for that run.
+[Source hashes and validation scope](benchmarks/2026-10-09/mlx-current-state-logits-observer-source-r1.json).
+
 ## Current patched MLX 8K output control — 2026-10-09
 
 The `67cbe72f` binary with the corrected PLE gate reduction completed one
