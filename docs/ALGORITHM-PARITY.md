@@ -47,8 +47,19 @@ and the text frontend on their separate tracks.
 - [ ] Qualify GDN prompt interior cuts, boundary snapshots and resumed
   multi-request execution on the current original-weight GPU build, including
   State banks and convolution windows at each accepted frontier.
-- [ ] Match GDN collective pending-tree, replay, kept-row fold and prefix
-  acceptance at each selected branch.
+- [x] Match the ordinary selected GDN collective table/tree/kept-row source
+  path. The C table pack uses the pinned `gdn_multi.Tables` segment windows,
+  linear-chain plan entries, layer-major convolution/recurrent pointers and
+  previous-parity K/V/gate/beta rows. Its accepted counts retain contiguous
+  kept indices and flip scratch parity as `gdn_multi.keep` does; the shared
+  convolution-window commit uses those counts, starts and full projected rows.
+  The pinned tree/replay numerical-body source verifier exits 0. The paired
+  8K/64K C1 witnesses include the final pending row, but do not exercise all
+  multi-stream, wait and prefix branches.
+- [ ] Qualify GDN collective replay when streams wait/rejoin, kept-row folds,
+  prefix acceptance and request retirement in mixed concurrent rounds. The
+  native same-queue operand detachment/restoration is an additional ownership
+  path; the ordinary source mapping and C1 witnesses do not qualify it.
 - [ ] Match HC prefill arithmetic, BF16 boundaries and selected row shapes.
 - [ ] Match HC decode async shared/register payload, generated layout and
   actual selected specialization against the pinned original.

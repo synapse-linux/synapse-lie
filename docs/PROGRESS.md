@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX GDN collective source boundary — 2026-10-10
+
+The active [1:1 roadmap](ALGORITHM-PARITY.md) now distinguishes the ordinary
+collective source path from waiting/rejoining streams. A direct review of the
+pinned `gdn_multi.Tables`, `gdn_multi.keep`, `forward.commit` and the current
+C17 table/cycle/collective callers found corresponding segment windows,
+linear-chain plans, pending K/V/gate/beta parity, accepted contiguous rows and
+convolution-window commit. `tools/import-gdn-tree-kernels.py --root .` exits 0
+for the complete pinned numerical tree/replay body and selected dispatch.
+The existing 8K/64K C1 witnesses include a final pending row. Neither that
+source check nor C1 covers native saved-operand detachment/restoration during
+waits, mixed concurrent acceptance or request retirement. No new build, GPU
+run or benchmark was performed for this review.
+
 ## Patched MLX GDN prompt source correspondence — 2026-10-10
 
 The active [1:1 roadmap](ALGORITHM-PARITY.md) now records source-level
