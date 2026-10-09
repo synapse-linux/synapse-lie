@@ -9,12 +9,13 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_COLD_ABI 1u
+#define LIE_CUDA_MODELOPT_COLD_ABI 2u
 typedef struct lie_cuda_modelopt_cold lie_cuda_modelopt_cold;
 typedef struct {
     uint32_t abi_version,struct_bytes,resident_arrays;
     uint64_t resident_bytes,host_metadata_bytes,reader_bytes;
     uint64_t ahead_bytes,backend_bytes,source_bytes;
+    uint32_t prefill_fp8;
 } lie_cuda_modelopt_cold_options;
 typedef struct {
     uint32_t abi_version,struct_bytes;

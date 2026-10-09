@@ -42,6 +42,20 @@ static lie_status run_plan(const lie_cuda_modelopt_face_args *a,
                            const lie_cuda_qwen_modelopt_face_run *run,
                            lie_cuda_span output,lie_cuda_span partials,
                            uint64_t *part,lie_error *e) {
+    if(a->prefill_fp8 &&
+       (run->kind==LIE_QWEN_DENSE_MXFP8 || run->kind==LIE_QWEN_DENSE_FP8_BLOCK)) {
+        lie_cuda_modelopt_prefill8w_args mm={.abi_version=1,.struct_bytes=sizeof(mm),
+            .m=a->m,.n=run->rows,.k=run->columns,.npad=run->padded_rows,
+            .group=run->kind==LIE_QWEN_DENSE_MXFP8?32:64,
+            .l64=run->kind==LIE_QWEN_DENSE_MXFP8,.stream=a->stream,
+            .x8=a->fp8_x,.row_scale=a->fp8_row_scale,
+            .weight=run->weight,.group_scale=run->prefill_groups,
+            .output=output};
+        lie_cuda_modelopt_prefill8w_sizes z;
+        lie_status s=lie_cuda_modelopt_prefill8w_plan(&mm,&z,e);
+        if(s==LIE_OK)*part=0;
+        return s;
+    }
     if(run->kind==LIE_QWEN_DENSE_PLAIN) {
         lie_cuda_qwen_bf16_mm_args mm={.abi_version=1,.struct_bytes=sizeof(mm),
             .m=a->m,.n=run->rows,.k=run->columns,.input_stride=a->x_stride,
@@ -80,15 +94,18 @@ static lie_status run_plan(const lie_cuda_modelopt_face_args *a,
 }
 lie_status lie_cuda_modelopt_face_plan(const lie_cuda_modelopt_face_args *a,
                                        lie_cuda_modelopt_face_sizes *out,lie_error *e) {
-    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
+    if(!a || !out || a->abi_version!=LIE_CUDA_MODELOPT_FACE_ABI || a->struct_bytes!=sizeof(*a) ||
        !a->face || !a->m || a->m>1048576 ||
        !a->face->count || a->face->count>LIE_QWEN_DENSE_FACE_PART_LIMIT ||
        !a->face->rows || a->face->rows>1048576 ||
        !a->face->columns || a->face->columns>1048576 ||
        a->x_stride<a->face->columns || a->x_stride>1048576 ||
-       a->compute_major<8 || a->prefill>1)
+       a->compute_major<8 || a->prefill>1 || a->prefill_fp8>1 ||
+       a->face->force_lane>1 || (a->face->force_lane && a->prefill_fp8) ||
+       (a->prefill_fp8 && !a->prefill))
         return fail(e,"Invalid ModelOpt shared face geometry");
     uint64_t row=0,max_rows=0,max_part=0;
+    uint32_t needs_fp8=0;
     for(uint32_t i=0;i<a->face->count;++i) {
         const lie_cuda_qwen_modelopt_face_run *r=&a->face->run[i];
         if(!r->rows || r->columns!=a->face->columns || r->row_offset!=row ||
@@ -96,6 +113,7 @@ lie_status lie_cuda_modelopt_face_plan(const lie_cuda_modelopt_face_args *a,
            (r->kind==LIE_QWEN_DENSE_PLAIN && r->padded_rows!=r->rows))
             return fail(e,"ModelOpt face run order or shape differs from binding");
         row+=r->rows;if(max_rows<r->rows)max_rows=r->rows;
+        needs_fp8|=a->prefill_fp8 && r->kind!=LIE_QWEN_DENSE_PLAIN;
         uint64_t part=0;
         lie_status s=run_plan(a,r,(lie_cuda_span){0},(lie_cuda_span){0},&part,e);
         if(s!=LIE_OK)return s;
@@ -107,7 +125,11 @@ lie_status lie_cuda_modelopt_face_plan(const lie_cuda_modelopt_face_args *a,
     uint64_t temp=a->face->count>1?(uint64_t)a->m*max_rows*2:0;
     if(x>SIZE_MAX || output>SIZE_MAX || temp>SIZE_MAX || max_part>SIZE_MAX)
         return fail(e,"ModelOpt shared face exceeds address space");
-    *out=(lie_cuda_modelopt_face_sizes){x,output,temp,max_part};return LIE_OK;
+    const uint64_t x8=needs_fp8?(uint64_t)a->m*a->face->columns:0;
+    const uint64_t row_scale=needs_fp8?(uint64_t)a->m*4:0;
+    if(x8>SIZE_MAX || row_scale>SIZE_MAX)
+        return fail(e,"ModelOpt FP8 prompt work exceeds address space");
+    *out=(lie_cuda_modelopt_face_sizes){x,output,temp,max_part,x8,row_scale};return LIE_OK;
 }
 lie_status lie_cuda_modelopt_face_validate(const lie_cuda_modelopt_face_args *a,
                                            lie_cuda_modelopt_face_sizes *out,lie_error *e) {
@@ -116,14 +138,25 @@ lie_status lie_cuda_modelopt_face_validate(const lie_cuda_modelopt_face_args *a,
     if(!out || !a->stream || !span(a->x,z.x_bytes,2) ||
        !span(a->output,z.output_bytes,2) ||
        (z.temporary_bytes && !span(a->temporary,z.temporary_bytes,2)) ||
-       (z.partial_bytes && !span(a->partials,z.partial_bytes,4)))
+       (z.partial_bytes && !span(a->partials,z.partial_bytes,4)) ||
+       (z.fp8_x_bytes && !span(a->fp8_x,z.fp8_x_bytes,16)) ||
+       (z.fp8_row_scale_bytes && !span(a->fp8_row_scale,z.fp8_row_scale_bytes,4)))
         return fail(e,"Invalid ModelOpt shared face GPU spans or stream");
     if(overlap(a->x,z.x_bytes,a->output,z.output_bytes) ||
        overlap(a->x,z.x_bytes,a->temporary,z.temporary_bytes) ||
        overlap(a->x,z.x_bytes,a->partials,z.partial_bytes) ||
        overlap(a->output,z.output_bytes,a->temporary,z.temporary_bytes) ||
        overlap(a->output,z.output_bytes,a->partials,z.partial_bytes) ||
-       overlap(a->temporary,z.temporary_bytes,a->partials,z.partial_bytes))
+       overlap(a->temporary,z.temporary_bytes,a->partials,z.partial_bytes) ||
+       overlap(a->fp8_x,z.fp8_x_bytes,a->x,z.x_bytes) ||
+       overlap(a->fp8_x,z.fp8_x_bytes,a->output,z.output_bytes) ||
+       overlap(a->fp8_x,z.fp8_x_bytes,a->temporary,z.temporary_bytes) ||
+       overlap(a->fp8_x,z.fp8_x_bytes,a->partials,z.partial_bytes) ||
+       overlap(a->fp8_row_scale,z.fp8_row_scale_bytes,a->x,z.x_bytes) ||
+       overlap(a->fp8_row_scale,z.fp8_row_scale_bytes,a->output,z.output_bytes) ||
+       overlap(a->fp8_row_scale,z.fp8_row_scale_bytes,a->temporary,z.temporary_bytes) ||
+       overlap(a->fp8_row_scale,z.fp8_row_scale_bytes,a->partials,z.partial_bytes) ||
+       overlap(a->fp8_x,z.fp8_x_bytes,a->fp8_row_scale,z.fp8_row_scale_bytes))
         return fail(e,"ModelOpt shared face workspaces overlap");
     for(uint32_t i=0;i<a->face->count;++i) {
         const lie_cuda_qwen_modelopt_face_run *r=&a->face->run[i];
@@ -142,6 +175,19 @@ lie_status lie_cuda_modelopt_face_validate(const lie_cuda_modelopt_face_args *a,
                overlap(r->scale,sbytes,a->temporary,z.temporary_bytes) ||
                overlap(r->scale,sbytes,a->partials,z.partial_bytes))))
             return fail(e,"Invalid ModelOpt shared face weight loans");
+        if(a->prefill_fp8 && r->kind!=LIE_QWEN_DENSE_PLAIN) {
+            lie_cuda_modelopt_prefill8w_args mm={.abi_version=1,
+                .struct_bytes=sizeof(mm),.m=a->m,.n=r->rows,.k=r->columns,
+                .npad=r->padded_rows,
+                .group=r->kind==LIE_QWEN_DENSE_MXFP8?32:64,
+                .l64=r->kind==LIE_QWEN_DENSE_MXFP8,.stream=a->stream,
+                .x8=a->fp8_x,.row_scale=a->fp8_row_scale,
+                .weight=r->weight,.group_scale=r->prefill_groups,
+                .output=a->face->count==1?a->output:a->temporary};
+            lie_cuda_modelopt_prefill8w_sizes mm_sizes;
+            s=lie_cuda_modelopt_prefill8w_validate(&mm,&mm_sizes,e);
+            if(s!=LIE_OK)return s;
+        }
     }
     *out=z;return LIE_OK;
 }
@@ -157,6 +203,16 @@ static lie_status run_enqueue(const lie_cuda_modelopt_face_args *a,
             .stream=a->stream,.x=a->x,.weights=run->weight,
             .output=output,.partials=partials};
         return lie_cuda_qwen_bf16_mm_enqueue(&mm,e);
+    }
+    if(a->prefill_fp8) {
+        lie_cuda_modelopt_prefill8w_args mm={.abi_version=1,.struct_bytes=sizeof(mm),
+            .m=a->m,.n=run->rows,.k=run->columns,.npad=run->padded_rows,
+            .group=run->kind==LIE_QWEN_DENSE_MXFP8?32:64,
+            .l64=run->kind==LIE_QWEN_DENSE_MXFP8,.stream=a->stream,
+            .x8=a->fp8_x,.row_scale=a->fp8_row_scale,
+            .weight=run->weight,.group_scale=run->prefill_groups,
+            .output=output};
+        return lie_cuda_modelopt_prefill8w_enqueue(&mm,e);
     }
     if(a->prefill && run->kind==LIE_QWEN_DENSE_MXFP8 && run->mx_prompt_fold==1) {
         lie_cuda_nvfp4_prompt_args mm={.abi_version=1,.struct_bytes=sizeof(mm),
@@ -177,6 +233,13 @@ static lie_status run_enqueue(const lie_cuda_modelopt_face_args *a,
 lie_status lie_cuda_modelopt_face_enqueue(const lie_cuda_modelopt_face_args *a,lie_error *e) {
     lie_cuda_modelopt_face_sizes z;
     lie_status s=lie_cuda_modelopt_face_validate(a,&z,e);if(s!=LIE_OK)return s;
+    if(z.fp8_x_bytes) {
+        lie_cuda_modelopt_quantize8_args quant={.abi_version=1,
+            .struct_bytes=sizeof(quant),.m=a->m,.k=a->face->columns,
+            .input_stride=a->x_stride,.stream=a->stream,.input=a->x,
+            .x8=a->fp8_x,.row_scale=a->fp8_row_scale};
+        s=lie_cuda_modelopt_quantize8_enqueue(&quant,e);if(s!=LIE_OK)return s;
+    }
     for(uint32_t i=0;i<a->face->count;++i) {
         const lie_cuda_qwen_modelopt_face_run *r=&a->face->run[i];
         lie_cuda_span dst=a->face->count==1?a->output:a->temporary;

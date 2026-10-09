@@ -9,6 +9,7 @@
 #include "lie/cuda_reduce.h"
 #include "lie/cuda_logprob_pointwise.h"
 #include "lie/cuda_modelopt_face.h"
+#include "lie/cuda_modelopt_prefill8w.h"
 #include <cuda_runtime_api.h>
 #include <float.h>
 #include <math.h>
@@ -33,6 +34,7 @@ struct lie_cuda_qwen_weight_prepare {
     uint32_t rope_ready;
     const lie_qwen_modelopt_ple_view *verified_modelopt_ple;
     lie_cuda_qwen_weight_resident resident;
+    uint32_t modelopt_prefill_fp8;
 };
 static lie_status fail(lie_error *e,lie_status s,const char *m) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",m);
@@ -91,6 +93,17 @@ lie_status lie_cuda_qwen_weight_prepare_resident(lie_cuda_qwen_weight_prepare *p
     for(unsigned i=0;i<MAX_LOANS;++i)if(p->loans[i])return fail(e,LIE_INVALID,"Persistent array selection has active source loans");
     for(unsigned i=0;i<MAX_TEMPORARIES;++i)if(p->temporary[i].data)return fail(e,LIE_INVALID,"Persistent array selection has active temporaries");
     p->resident=*r;return LIE_OK;
+}
+lie_status lie_cuda_qwen_weight_prepare_modelopt_prompt_precision(
+    lie_cuda_qwen_weight_prepare *p,uint32_t prefill_fp8,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(prefill_fp8>1 || !p->resident.allocate || p->host_pending || p->rope.data)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt prompt precision selection");
+    for(unsigned i=0;i<MAX_LOANS;++i)if(p->loans[i])
+        return fail(e,LIE_INVALID,"ModelOpt prompt precision selection has active source loans");
+    for(unsigned i=0;i<MAX_TEMPORARIES;++i)if(p->temporary[i].data)
+        return fail(e,LIE_INVALID,"ModelOpt prompt precision selection has active temporaries");
+    p->modelopt_prefill_fp8=prefill_fp8;return LIE_OK;
 }
 static lie_status resident(lie_cuda_qwen_weight_prepare *p,uint64_t bytes,lie_cuda_span *out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing persistent weight destination");
@@ -546,8 +559,9 @@ static lie_status modelopt_face_run_slice(const lie_qwen_dense_face *host,
     return LIE_OK;
 }
 static lie_status modelopt_face(lie_cuda_qwen_weight_prepare *p,const lie_qwen_dense_face *host,
+    uint32_t force_lane,
     lie_cuda_qwen_modelopt_face_weights *out,lie_error *e) {
-    if(!host || !out || !host->parts || !host->rows || !host->columns)
+    if(!host || !out || force_lane>1 || !host->parts || !host->rows || !host->columns)
         return fail(e,LIE_INVALID,"Invalid ModelOpt shared face preparation");
     uint32_t mixed=0,mx=0;
     for(uint32_t i=0;i<host->parts;++i) {
@@ -559,6 +573,7 @@ static lie_status modelopt_face(lie_cuda_qwen_weight_prepare *p,const lie_qwen_d
     if(!runs || runs>LIE_QWEN_DENSE_FACE_PART_LIMIT)
         return fail(e,LIE_INVALID,"Invalid ModelOpt shared face run count");
     out->count=runs;out->rows=host->rows;out->columns=host->columns;
+    out->force_lane=force_lane;
     uint32_t row=0;
     for(uint32_t i=0;i<runs;++i) {
         lie_qwen_dense_kind kind=mixed?host->run[i].kind:mx?LIE_QWEN_DENSE_MXFP8:LIE_QWEN_DENSE_PLAIN;
@@ -569,6 +584,7 @@ static lie_status modelopt_face(lie_cuda_qwen_weight_prepare *p,const lie_qwen_d
             return fail(e,LIE_INVALID,"ModelOpt shared face run row count differs from binding");
         lie_cuda_qwen_modelopt_face_run *run=&out->run[i];
         run->kind=kind;run->row_offset=row;run->mx_prompt_fold=0;
+        run->prefill_groups=(lie_cuda_span){0};
         if(kind==LIE_QWEN_DENSE_PLAIN) {
             s=modelopt_plain_face(p,&slice,run,e);if(s!=LIE_OK)return s;
         } else if(kind==LIE_QWEN_DENSE_MXFP8) {
@@ -580,21 +596,36 @@ static lie_status modelopt_face(lie_cuda_qwen_weight_prepare *p,const lie_qwen_d
              * before selecting the prompt GEMM. The prepared run is already
              * on this stream; resolve the same GPU predicate once, before
              * any forward can bind an otherwise unknown dispatch. */
-            lie_cuda_span scratch={0};
-            s=allocate(p,4,&scratch,e);if(s!=LIE_OK)return s;
-            lie_cuda_modelopt_mx_fold_args fold={.abi_version=1,
-                .struct_bytes=sizeof(fold),.stream=p->stream,
-                .scale=run->scale,.scratch=scratch,
-                .scale_bytes=(uint64_t)run->padded_rows*run->columns/32};
-            s=lie_cuda_modelopt_mx_fold(&fold,&run->mx_prompt_fold,e);
-            if(s!=LIE_OK)return s;
-            s=release_temporary(p,scratch,e);if(s!=LIE_OK)return s;
+            if(!p->modelopt_prefill_fp8) {
+                lie_cuda_span scratch={0};
+                s=allocate(p,4,&scratch,e);if(s!=LIE_OK)return s;
+                lie_cuda_modelopt_mx_fold_args fold={.abi_version=1,
+                    .struct_bytes=sizeof(fold),.stream=p->stream,
+                    .scale=run->scale,.scratch=scratch,
+                    .scale_bytes=(uint64_t)run->padded_rows*run->columns/32};
+                s=lie_cuda_modelopt_mx_fold(&fold,&run->mx_prompt_fold,e);
+                if(s!=LIE_OK)return s;
+                s=release_temporary(p,scratch,e);if(s!=LIE_OK)return s;
+            }
         } else if(kind==LIE_QWEN_DENSE_FP8_BLOCK) {
             lie_cuda_qwen_modelopt_block_face_weights v={0};
             s=modelopt_block_face(p,&slice,&v,e);if(s!=LIE_OK)return s;
             run->weight=v.weight;run->scale=v.scale;run->rows=v.rows;
             run->columns=v.columns;run->padded_rows=v.padded_rows;
         } else return fail(e,LIE_INVALID,"Unknown ModelOpt shared face run kind");
+        if(p->modelopt_prefill_fp8 && !force_lane && kind!=LIE_QWEN_DENSE_PLAIN) {
+            lie_cuda_modelopt_fp8_groups_args groups={.abi_version=1,
+                .struct_bytes=sizeof(groups),
+                .mode=kind==LIE_QWEN_DENSE_MXFP8?
+                    LIE_MODELOPT_FP8_GROUP_MX:LIE_MODELOPT_FP8_GROUP_BLOCK,
+                .npad=run->padded_rows,.k=run->columns,.stream=p->stream,
+                .source=run->scale};
+            lie_cuda_modelopt_fp8_groups_sizes sizes;
+            s=lie_cuda_modelopt_fp8_groups_plan(&groups,&sizes,e);if(s!=LIE_OK)return s;
+            s=resident(p,sizes.group_bytes,&run->prefill_groups,e);if(s!=LIE_OK)return s;
+            groups.groups=run->prefill_groups;
+            s=lie_cuda_modelopt_fp8_groups_enqueue(&groups,e);if(s!=LIE_OK)return s;
+        }
         if(run->rows>host->rows-row)
             return fail(e,LIE_INVALID,"ModelOpt shared face runs exceed total rows");
         row+=run->rows;
@@ -605,7 +636,7 @@ lie_status lie_cuda_qwen_modelopt_dense_face_prepare(lie_cuda_qwen_weight_prepar
     const lie_qwen_dense_face *host,lie_cuda_qwen_modelopt_face_weights *out,lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
     if(!host || !out)return fail(e,LIE_INVALID,"Invalid ModelOpt dense face preparation request");
-    s=modelopt_face(p,host,out,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_face(p,host,0,out,e);if(s!=LIE_OK)goto failed;
     s=retire_all(p,e);if(s==LIE_OK)return s;
 failed:p->failed=1;return s;
 }
@@ -718,10 +749,10 @@ lie_status lie_cuda_qwen_modelopt_branch_prepare(lie_cuda_qwen_weight_prepare *p
         }
         conv_taps=count/conv_rows;
     }
-    s=modelopt_face(p,&host->input,&out->input,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_face(p,&host->input,0,&out->input,e);if(s!=LIE_OK)goto failed;
     if(kind==LIE_QWEN_ATTENTION) {
         /* attention_nvfp4 constructs both faces before its cscale calls. */
-        s=modelopt_face(p,&host->output,&out->output,e);if(s!=LIE_OK)goto failed;
+        s=modelopt_face(p,&host->output,0,&out->output,e);if(s!=LIE_OK)goto failed;
         for(uint32_t i=0;i<4;++i) {
             s=modelopt_value_count(&host->parameter[i],&out->parameter_count[i],e);if(s!=LIE_OK)goto failed;
             s=modelopt_plain_norm(p,&host->parameter[i],out->parameter_count[i],mode,
@@ -739,7 +770,7 @@ lie_status lie_cuda_qwen_modelopt_branch_prepare(lie_cuda_qwen_weight_prepare *p
                 LIE_QWEN_NORM_SCALE,&out->parameter[i],e);
             if(s!=LIE_OK)goto failed;
         }
-        s=modelopt_face(p,&host->output,&out->output,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_face(p,&host->output,0,&out->output,e);if(s!=LIE_OK)goto failed;
     }
     out->kind=kind;
     s=retire_all(p,e);if(s==LIE_OK)return s;
@@ -752,8 +783,8 @@ lie_status lie_cuda_qwen_modelopt_face_shared_prepare(lie_cuda_qwen_weight_prepa
     lie_qwen_modelopt_moe_view v;s=lie_qwen_modelopt_moe_weights_view(host,&v,e);if(s!=LIE_OK)return s;
     if(!v.shared_fp8_route)return fail(e,LIE_UNSUPPORTED,"ModelOpt shared gate does not select face route");
     s=modelopt_router(p,&v,&out->router,e);if(s!=LIE_OK)goto failed;
-    s=modelopt_face(p,&v.shared_gate_up,&out->gate_up,e);if(s!=LIE_OK)goto failed;
-    s=modelopt_face(p,&v.shared_down,&out->down,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_face(p,&v.shared_gate_up,0,&out->gate_up,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_face(p,&v.shared_down,0,&out->down,e);if(s!=LIE_OK)goto failed;
     s=retire_all(p,e);if(s==LIE_OK)return s;
 failed:p->failed=1;return s;
 }
@@ -992,7 +1023,7 @@ lie_status lie_cuda_qwen_modelopt_tail_prepare(lie_cuda_qwen_weight_prepare *p,
     lie_qwen_dense_face head={.parts=1,.runs=1,.rows=host->head.rows,
         .columns=host->head.columns,.part={host->head}};
     head.run[0]=(lie_qwen_dense_run){.kind=host->head.kind,.first=0,.parts=1,.rows=host->head.rows};
-    s=modelopt_face(p,&head,&out->head,e);if(s!=LIE_OK)goto failed;
+    s=modelopt_face(p,&head,host->head_block_fp8,&out->head,e);if(s!=LIE_OK)goto failed;
     s=retire_all(p,e);if(s==LIE_OK)return s;
 failed:p->failed=1;return s;
 }

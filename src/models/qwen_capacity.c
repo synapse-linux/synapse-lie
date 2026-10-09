@@ -93,6 +93,67 @@ lie_status lie_qwen_capacity_modelopt_weight_plan(const lie_qwen_modelopt_text_w
         return fail(e,LIE_INVALID,"ModelOpt capacity needs a text catalogue");
     return weight_plan_index(lie_qwen_modelopt_text_weights_index(model),0,1,out,e);
 }
+static lie_status modelopt_fp8_face_extra(const lie_qwen_dense_face *face,
+    uint64_t *resident,uint32_t *largest_k,lie_error *e) {
+    if(!face || !face->parts || face->parts>LIE_QWEN_DENSE_FACE_PART_LIMIT ||
+       !face->rows || !face->columns)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt FP8 capacity face");
+    uint32_t mx=0,block=0;
+    for(uint32_t i=0;i<face->parts;++i) {
+        mx|=face->part[i].kind==LIE_QWEN_DENSE_MXFP8;
+        block|=face->part[i].kind==LIE_QWEN_DENSE_FP8_BLOCK;
+    }
+    if(mx && block)return fail(e,LIE_INVALID,"ModelOpt FP8 capacity face mixes MXFP8 and block-FP8");
+    uint32_t runs=block?face->runs:1;
+    if(!runs || runs>LIE_QWEN_DENSE_FACE_PART_LIMIT)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt FP8 capacity run count");
+    for(uint32_t i=0;i<runs;++i) {
+        uint32_t kind=block?face->run[i].kind:
+            mx?LIE_QWEN_DENSE_MXFP8:LIE_QWEN_DENSE_PLAIN;
+        if(kind==LIE_QWEN_DENSE_PLAIN)continue;
+        if(kind!=LIE_QWEN_DENSE_MXFP8 && kind!=LIE_QWEN_DENSE_FP8_BLOCK)
+            return fail(e,LIE_INVALID,"Unknown ModelOpt FP8 capacity run kind");
+        uint64_t rows=block?face->run[i].rows:face->rows;
+        uint64_t padded=(rows+127u)/128u*128u;
+        uint64_t groups=face->columns/(kind==LIE_QWEN_DENSE_MXFP8?32u:64u);
+        if(!rows || face->columns%64 || padded>UINT64_MAX/groups/2 ||
+           *resident>UINT64_MAX-padded*groups*2)
+            return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt FP8 group scales exceed capacity range");
+        *resident+=padded*groups*2;
+        if(face->columns>*largest_k)*largest_k=face->columns;
+    }
+    return LIE_OK;
+}
+lie_status lie_qwen_capacity_modelopt_fp8_extra(const lie_qwen_modelopt_text_weights *model,
+    uint32_t prefill_rows,uint64_t *resident_bytes,uint64_t *scratch_bytes,lie_error *e) {
+    const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(model);
+    if(!cfg || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT || !prefill_rows ||
+       !resident_bytes || !scratch_bytes)
+        return fail(e,LIE_INVALID,"Invalid ModelOpt FP8 capacity request");
+    uint64_t resident=0;uint32_t largest_k=0;
+    for(uint32_t i=0;i<cfg->layers;++i) {
+        const lie_qwen_modelopt_layer_view *layer=lie_qwen_modelopt_text_weights_layer(model,i);
+        if(!layer)return fail(e,LIE_INVALID,"Missing ModelOpt FP8 capacity layer");
+        lie_status s=modelopt_fp8_face_extra(&layer->branch.input,&resident,&largest_k,e);
+        if(s!=LIE_OK)return s;
+        s=modelopt_fp8_face_extra(&layer->branch.output,&resident,&largest_k,e);
+        if(s!=LIE_OK)return s;
+        lie_qwen_modelopt_moe_view moe;
+        s=lie_qwen_modelopt_moe_weights_view(layer->moe,&moe,e);if(s!=LIE_OK)return s;
+        if(moe.shared_fp8_route) {
+            s=modelopt_fp8_face_extra(&moe.shared_gate_up,&resident,&largest_k,e);
+            if(s!=LIE_OK)return s;
+            s=modelopt_fp8_face_extra(&moe.shared_down,&resident,&largest_k,e);
+            if(s!=LIE_OK)return s;
+        }
+    }
+    if((uint64_t)prefill_rows>(UINT64_MAX-4096u)/(largest_k+4ull))
+        return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt FP8 prompt scratch exceeds capacity range");
+    uint64_t scratch=(uint64_t)prefill_rows*(largest_k+4ull)+4096u;
+    if(scratch>SIZE_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"ModelOpt FP8 prompt scratch exceeds capacity range");
+    *resident_bytes=resident;*scratch_bytes=scratch;return LIE_OK;
+}
 lie_status lie_qwen_capacity_geometry_plan(const lie_qwen_mlx_config *c,const lie_qwen_capacity_options *o,
     lie_qwen_capacity_geometry *out,lie_error *e) {
     if(!c || !o || !out || !o->streams || o->streams>256 || o->depth>15 || !o->prefill_rows || o->prefill_rows>65535 ||

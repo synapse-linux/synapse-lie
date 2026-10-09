@@ -68,7 +68,8 @@ lie_status lie_cuda_modelopt_resources_plan(const lie_qwen_modelopt_text_weights
        o->depth>15 || !o->prefill_rows || o->prefill_rows>65535 ||
        !o->capacity || o->capacity>INT32_MAX ||
        !o->max_ends || o->max_ends>16 || o->max_ends>o->prefill_rows ||
-       o->compute_major<8 || !o->device_budget_bytes || !o->pinned_budget_bytes)
+       o->compute_major<8 || o->prefill_fp8>1 ||
+       !o->device_budget_bytes || !o->pinned_budget_bytes)
         return fail(e,LIE_INVALID,"Invalid ModelOpt serial resource envelope");
     lie_cuda_modelopt_resource_layout l={.options=*o,
         .decode_rows=o->depth+1<8?8:o->depth+1};
@@ -93,7 +94,9 @@ lie_status lie_cuda_modelopt_resources_plan(const lie_qwen_modelopt_text_weights
             .struct_bytes=sizeof(work),.rows=rows,
             .max_ends=mode?o->max_ends:(o->max_ends<rows?o->max_ends:rows),
             .prefill=mode,.moe_prefill=mode?2:1,
-            .compute_major=o->compute_major,.device_budget_bytes=UINT64_MAX};
+            .compute_major=o->compute_major,
+            .prefill_fp8=mode?o->prefill_fp8:0,
+            .device_budget_bytes=UINT64_MAX};
         s=lie_cuda_modelopt_scratch_plan(host,weights,&work,
             mode?&l.prefill_scratch:&l.decode_scratch,e);
         if(s!=LIE_OK)return s;

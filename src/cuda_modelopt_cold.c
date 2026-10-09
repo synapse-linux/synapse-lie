@@ -111,7 +111,7 @@ lie_status lie_cuda_modelopt_cold_create(const lie_qwen_modelopt_text_weights *h
     if(!cfg || cfg->quant_kind!=LIE_QWEN_QUANT_MODELOPT || !cfg->layers || !memory || !wake || !o || !out || *out ||
        o->abi_version!=LIE_CUDA_MODELOPT_COLD_ABI || o->struct_bytes!=sizeof(*o) ||
        !o->resident_arrays || !o->resident_bytes || !o->host_metadata_bytes || !o->reader_bytes ||
-       !o->ahead_bytes || !o->backend_bytes || !o->source_bytes ||
+       !o->ahead_bytes || !o->backend_bytes || !o->source_bytes || o->prefill_fp8>1 ||
        (hooks && (hooks->abi_version!=LIE_CUDA_MODELOPT_COLD_ABI || hooks->struct_bytes!=sizeof(*hooks))))
         return fail(e,LIE_INVALID,"Invalid ModelOpt cold owner envelope or table hooks");
     lie_cache_pool_queue_status queues;
@@ -174,6 +174,8 @@ lie_status lie_cuda_modelopt_cold_create(const lie_qwen_modelopt_text_weights *h
     lie_cuda_qwen_weight_resident resident={1,sizeof(resident),r->resident,
         lie_cuda_resident_allocate,lie_cuda_resident_take,lie_cuda_resident_adopt};
     CREATE(lie_cuda_qwen_weight_prepare_resident(r->prepare,&resident,e));
+    CREATE(lie_cuda_qwen_weight_prepare_modelopt_prompt_precision(
+        r->prepare,o->prefill_fp8,e));
     CREATE(lie_cuda_weight_window_create(memory,lie_cuda_weight_window_storage(),&r->window,e));
     return LIE_OK;
 failed:r->failed=1;return s;

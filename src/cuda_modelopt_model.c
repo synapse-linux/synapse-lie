@@ -75,6 +75,7 @@ lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *
        o->abi_version!=LIE_CUDA_MODELOPT_MODEL_ABI || o->struct_bytes!=sizeof(*o) ||
        !o->metadata_budget_bytes || o->resources.depth>15 ||
        !o->prefill.kept_device_budget_bytes ||
+       o->cold.prefill_fp8!=o->resources.prefill_fp8 ||
        !lie_modelopt_sampling_equal(&o->prefill.sampling,&o->decode.sampling) ||
        o->lock_tables>1 ||
        (cfg->ple_count && (!direct || !o->table_startup_budget_bytes ||

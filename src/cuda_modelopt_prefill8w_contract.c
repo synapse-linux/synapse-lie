@@ -106,7 +106,11 @@ lie_status lie_cuda_modelopt_prefill8w_validate(const lie_cuda_modelopt_prefill8
         return fail(e,LIE_INVALID,"Invalid ModelOpt FP8 prompt GEMM GPU spans");
     const lie_cuda_span src[]={a->x8,a->row_scale,a->weight,a->group_scale};
     const uint64_t bytes[]={z.x8_bytes,z.row_scale_bytes,z.weight_bytes,z.group_scale_bytes};
-    for(unsigned i=0;i<4;++i)if(overlap(src[i],bytes[i],a->output,z.output_bytes))
-        return fail(e,LIE_INVALID,"ModelOpt FP8 prompt GEMM output overlaps input");
+    for(unsigned i=0;i<4;++i) {
+        if(overlap(src[i],bytes[i],a->output,z.output_bytes))
+            return fail(e,LIE_INVALID,"ModelOpt FP8 prompt GEMM output overlaps input");
+        for(unsigned j=0;j<i;++j)if(overlap(src[i],bytes[i],src[j],bytes[j]))
+            return fail(e,LIE_INVALID,"ModelOpt FP8 prompt GEMM inputs overlap");
+    }
     *out=z;return LIE_OK;
 }

@@ -12,10 +12,14 @@ F32 scales into BF16 `[K/group,Npad]` input. The source preserves the original
 group-32 MXFP8/64-input weight layout selector, three prompt tiles, and F32
 accumulation/row-scale order. The numerical body is byte-identical to the
 frozen upstream slice; the row quantizer and scale conversions still require
-CUDA numerical comparison. These primitives are not yet attached to the
-ModelOpt face, scratch and resident-weight owners, so `--prefill-fp8` remains
-unavailable. No CUDA SDK or original-weight inference was used for this source
-increment.
+CUDA numerical comparison. The C17 face dispatcher now quantizes each prompt
+input once per face and calls the pinned FP8 GEMM on MXFP8/block-FP8 runs;
+plain BF16 runs and the original block-FP8 head `lane=True` stay on their
+existing paths. Cold loading allocates the group scales only when opt-in is
+selected, and the shared resource owner accounts for its GPU scratch. The
+benchmark exposes `--prefill-fp8` and charges optional resident/scratch bytes
+before context admission. This is a source conversion: the local host lacks a
+CUDA compiler, and CUDA numerical/performance parity is not yet established.
 
 ## ModelOpt KV format admission — source conversion, 2026-10-09
 
@@ -1033,10 +1037,10 @@ before the next run. A single run writes directly to the final output. The
 C17 contract checks run order, packed extents, workspaces and GPU loans;
 all arithmetic and copies enqueue on the creator's CUDA stream.
 
-This is the default precision path. The explicit opt-in FP8 prompt staging
-path (`prefill8`) remains separate. ModelOpt outer dispatch still does not
-call this target. Local strict C17 syntax passes; CUDA build, numerical
-equality and performance are unverified.
+This section describes the default BF16 precision path. The opt-in FP8
+prompt staging path (`prefill8`) is now connected through the shared face
+dispatcher as described above. Local strict C17 syntax passes; CUDA build,
+numerical equality and performance are unverified.
 
 ## ModelOpt BF16 embedding source — 2026-10-09
 

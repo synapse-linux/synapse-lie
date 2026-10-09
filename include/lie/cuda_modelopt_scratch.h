@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_SCRATCH_ABI 4u
+#define LIE_CUDA_MODELOPT_SCRATCH_ABI 5u
 typedef enum {
     LIE_MODELOPT_SCRATCH_DOWN_F32,
     LIE_MODELOPT_SCRATCH_HC_DOWN_PARTIALS,
@@ -31,10 +31,12 @@ typedef enum {
     LIE_MODELOPT_SCRATCH_GDN_G,
     LIE_MODELOPT_SCRATCH_GDN_BETA,
     LIE_MODELOPT_SCRATCH_GDN_Y,
+    LIE_MODELOPT_SCRATCH_FP8_X,
+    LIE_MODELOPT_SCRATCH_FP8_ROW_SCALE,
     LIE_MODELOPT_SCRATCH_COUNT
 } lie_cuda_modelopt_scratch_id;
 typedef struct {
-    uint32_t abi_version,struct_bytes,rows,max_ends,prefill,moe_prefill,compute_major;
+    uint32_t abi_version,struct_bytes,rows,max_ends,prefill,moe_prefill,compute_major,prefill_fp8;
     uint64_t device_budget_bytes;
 } lie_cuda_modelopt_scratch_options;
 typedef struct {

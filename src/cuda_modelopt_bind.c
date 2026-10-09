@@ -32,11 +32,15 @@ lie_status lie_cuda_modelopt_bind_face(const lie_cuda_qwen_buffers_view *b,
        (prefill!=b->layout->options.prefill &&
         prefill!=b->layout->options.moe_prefill))
         return bad(e,"ModelOpt face resources differ from the buffer window");
-    lie_cuda_modelopt_face_args a={.abi_version=1,.struct_bytes=sizeof(a),
+    lie_cuda_modelopt_face_args a={.abi_version=LIE_CUDA_MODELOPT_FACE_ABI,.struct_bytes=sizeof(a),
         .m=rows,.x_stride=x_stride,
         .compute_major=s->layout->options.compute_major,
-        .prefill=prefill,.face=w,.stream=b->stream,
+        .prefill=prefill,
+        .prefill_fp8=prefill && s->layout->options.prefill_fp8 && !w->force_lane,
+        .face=w,.stream=b->stream,
         .x=x,.output=output,
+        .fp8_x=s->span[LIE_MODELOPT_SCRATCH_FP8_X],
+        .fp8_row_scale=s->span[LIE_MODELOPT_SCRATCH_FP8_ROW_SCALE],
         .temporary=s->span[bank?LIE_MODELOPT_SCRATCH_FACE_TEMPORARY_B:
                               LIE_MODELOPT_SCRATCH_FACE_TEMPORARY_A],
         .partials=s->span[bank?LIE_MODELOPT_SCRATCH_FACE_PARTIALS_B:

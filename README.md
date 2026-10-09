@@ -15,9 +15,11 @@ State. This new path has passed local C17 source syntax only; CUDA build,
 original-weight numerical equality, memory fit and performance are pending.
 MXFP8 faces now resolve the pinned prompt GEMM versus lane GEMM predicate on
 their resident scale bytes during cold preparation, before the warm prompt.
-The optional FP8 prompt GEMM, row quantizer and scale conversion now have CUDA
-source, but are not yet connected to ModelOpt face dispatch; the client still
-uses the original BF16 prompt default.
+The optional `--prefill-fp8` path now selects E4M3 row quantization and the
+original FP8 prompt GEMM for MXFP8/block-FP8 faces, with cold-prepared resident
+group scales. The original BF16 prompt path remains the default; the block-FP8
+head keeps its original lane matmul in either mode. CUDA build and numerical
+acceptance of the opt-in path are pending.
 The ModelOpt owner also exposes its CUDA completion notice/watchdog descriptors
 for client-side `poll` alongside the existing shared I/O wake.
 The C17 ModelOpt runtime owns that I/O/CUDA/model composition and lends its

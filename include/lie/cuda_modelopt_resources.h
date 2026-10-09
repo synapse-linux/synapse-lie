@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_RESOURCES_ABI 2u
+#define LIE_CUDA_MODELOPT_RESOURCES_ABI 3u
 typedef struct lie_cuda_modelopt_resources lie_cuda_modelopt_resources;
 typedef struct {
     uint32_t abi_version,struct_bytes,depth,prefill_rows,capacity,kv_bits;
@@ -16,6 +16,7 @@ typedef struct {
      * planning reports BF16 as 16 bits and must translate it at this ABI. */
     uint32_t compute_major,max_ends;
     uint64_t device_budget_bytes,pinned_budget_bytes;
+    uint32_t prefill_fp8;
 } lie_cuda_modelopt_resource_options;
 typedef struct {
     lie_cuda_modelopt_resource_options options;

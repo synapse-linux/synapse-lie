@@ -24,7 +24,7 @@
 #define TOKEN_FILE_LIMIT (16u*1024u*1024u)
 typedef struct {
     const char *model,*tokens,*output;
-    uint32_t context,chunk,output_tokens,depth,graphs,ignore_eos,kv_bits;
+    uint32_t context,chunk,output_tokens,depth,graphs,ignore_eos,kv_bits,prefill_fp8;
     uint32_t warmups,repetitions,timeout,chunk_explicit,context_explicit;
     uint64_t budget_bytes;
 } options;
@@ -41,7 +41,7 @@ static int integer(const char *s,uint64_t maximum,uint64_t *out) {
 static void usage(FILE *out) {
     fputs("Usage: synapse-lie-bench --backend modelopt --model DIR --tokens FILE "
           "[--context N] [--chunk 256..16384] [--output-tokens N] [--depth 0] "
-          "[--graphs 0|1] [--kv-bits 4|8|16] [--warmups N] [--repetitions N] "
+          "[--graphs 0|1] [--kv-bits 4|8|16] [--prefill-fp8] [--warmups N] [--repetitions N] "
           "[--memory-budget-mib N] [--timeout N] [--ignore-eos] [--output FILE]\n"
           "Physical token IDs only; ModelOpt TP1 text serial, greedy, no MTP/vision. "
           "Original-weight GPU work requires the coordinated lease.\n",out);
@@ -57,6 +57,7 @@ static int parse(int argc,char **argv,options *out) {
             continue;
         }
         if(!strcmp(key,"--ignore-eos")) {o.ignore_eos=1;continue;}
+        if(!strcmp(key,"--prefill-fp8")) {o.prefill_fp8=1;continue;}
         if(++i==argc)return 0;
         const char *value=argv[i];uint64_t n;
         if(!strcmp(key,"--model"))o.model=value;
@@ -213,7 +214,7 @@ static lie_status runtime_options(const lie_qwen_modelopt_text_weights *host,
         .resources={LIE_CUDA_MODELOPT_RESOURCES_ABI,
             sizeof(o.model.resources),cli->depth,cli->chunk,
             receipt->cache_slots,cli->kv_bits==16?0:cli->kv_bits,
-            compute_major,16,budget,host_budget},
+            compute_major,16,budget,host_budget,cli->prefill_fp8},
         .decode={.abi_version=LIE_CUDA_MODELOPT_DECODE_ABI,
             .struct_bytes=sizeof(o.model.decode),.device_budget_bytes=budget,
             .pinned_budget_bytes=host_budget,.metadata_budget_bytes=host_budget,
@@ -229,6 +230,7 @@ static lie_status runtime_options(const lie_qwen_modelopt_text_weights *host,
         .total_estimate_bytes=receipt->total_bytes_estimate};
     lie_status s=cold_plan(host,budget,host_budget,&o.model.cold,e);
     if(s!=LIE_OK)return s;
+    o.model.cold.prefill_fp8=cli->prefill_fp8;
     lie_qwen_ple_pipeline_sizes tables={0};lie_qwen_ple_startup_sizes startup={0};
     s=table_plan(host,&o.model.tables,&tables,&startup,e);if(s!=LIE_OK)return s;
     if(cfg->ple_count) {
@@ -321,6 +323,19 @@ static int execute(const options *cli,const lie_qwen_modelopt_text_weights *host
     const lie_qwen_mlx_config *cfg=lie_qwen_modelopt_text_weights_config(host);
     s=lie_qwen_capacity_geometry_plan(cfg,&geometry_options,&geometry,&error);
     if(s!=LIE_OK) {diagnostic("context geometry",s,&error);return 2;}
+    if(cli->prefill_fp8) {
+        uint64_t resident_extra=0,scratch_extra=0;
+        s=lie_qwen_capacity_modelopt_fp8_extra(host,
+            cli->chunk_explicit?cli->chunk:16384u,
+            &resident_extra,&scratch_extra,&error);
+        if(s!=LIE_OK || resident_extra>UINT64_MAX-weights.resident ||
+           scratch_extra>UINT64_MAX-geometry.fixed_bytes) {
+            diagnostic("FP8 prompt capacity",s==LIE_OK?LIE_RESOURCE_LIMIT:s,&error);
+            return 2;
+        }
+        weights.resident+=resident_extra;
+        geometry.fixed_bytes+=scratch_extra;
+    }
     lie_capacity_options admission={
         .abi_version=LIE_CAPACITY_ABI,.struct_bytes=sizeof(admission),
         .native_window=cfg->context,.explicit_context=cli->context_explicit,
@@ -341,7 +356,8 @@ static int execute(const options *cli,const lie_qwen_modelopt_text_weights *host
     if(!cli->chunk_explicit) {
         lie_qwen_capacity_prompt_options prompt_options={
             .capability_major=(uint32_t)major,.capability_minor=(uint32_t)minor,
-            .world=1,.affine=cfg->quant_kind==LIE_QWEN_QUANT_MLX};
+            .world=1,.fp8=cli->prefill_fp8,
+            .affine=cfg->quant_kind==LIE_QWEN_QUANT_MLX};
         lie_qwen_capacity_prompt_choice choice;
         s=lie_qwen_capacity_prompt_choose(cfg,&geometry,&prompt_options,
             &receipt,&choice,&error);
@@ -361,12 +377,12 @@ static int execute(const options *cli,const lie_qwen_modelopt_text_weights *host
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.modelopt-bench.v1\","
         "\"engine\":\"modelopt-c17\","
         "\"context_window\":%u,\"cache_slots\":%u,\"prompt_tokens\":%u,"
-        "\"output_limit\":%u,\"chunk\":%u,\"depth\":%u,\"kv_bits\":%u,"
+        "\"output_limit\":%u,\"chunk\":%u,\"depth\":%u,\"kv_bits\":%u,\"prefill_fp8\":%u,"
         "\"weight_bytes_estimate\":%"PRIu64",\"loading_bytes_estimate\":%"PRIu64","
         "\"cache_workspace_bytes_estimate\":%"PRIu64","
         "\"total_bytes_estimate\":%"PRIu64",\"budget_bytes\":%"PRIu64"}\n",
         receipt.context_window,receipt.cache_slots,count,cli->output_tokens,
-        cli->chunk,cli->depth,cli->kv_bits,receipt.weight_bytes_estimate,
+        cli->chunk,cli->depth,cli->kv_bits,cli->prefill_fp8,receipt.weight_bytes_estimate,
         receipt.loading_bytes_estimate,receipt.cache_workspace_bytes_estimate,
         receipt.total_bytes_estimate,budget);
     if(fflush(out)) {free(prompt);return 3;}

@@ -23,6 +23,10 @@ typedef struct {
  * memory outlive checked close. Outputs are allocated at original operations,
  * never a per-layer arena. Legacy preparation remains preallocated. */
 lie_status lie_cuda_qwen_weight_prepare_resident(lie_cuda_qwen_weight_prepare *,const lie_cuda_qwen_weight_resident *,lie_error *);
+/* Select the pinned ModelOpt optional FP8 prompt preparation before loading
+ * any face. The BF16 default allocates no FP8 group-scale residents. */
+lie_status lie_cuda_qwen_weight_prepare_modelopt_prompt_precision(
+    lie_cuda_qwen_weight_prepare *,uint32_t prefill_fp8,lie_error *);
 typedef struct {
     uint32_t source_loans,temporary_loans,host_copy_pending,failed;
     uint64_t metadata_bytes;
@@ -179,10 +183,10 @@ typedef struct {
      * 2=predicate false. Preparation resolves the original GPU predicate
      * before publishing the run to a prompt consumer. */
     uint32_t mx_prompt_fold;
-    lie_cuda_span weight,scale;
+    lie_cuda_span weight,scale,prefill_groups;
 } lie_cuda_qwen_modelopt_face_run;
 typedef struct {
-    uint32_t count,rows,columns;
+    uint32_t count,rows,columns,force_lane;
     lie_cuda_qwen_modelopt_face_run run[LIE_QWEN_DENSE_FACE_PART_LIMIT];
 } lie_cuda_qwen_modelopt_face_weights;
 /* The same pinned dense/face loader serves ordinary GDN, attention and head

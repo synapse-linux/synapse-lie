@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+The ModelOpt benchmark plan JSONL records `prefill_fp8` as `0` or `1` and
+`kv_bits` as external `16`, `8` or `4`. With FP8 selected, the estimated weight
+and cache-workspace bytes include resident BF16 group scales and FP8 row
+scratch before context admission. These remain estimates until the opt-in
+CUDA path is built and run against original weights.
+
 `ple_fp8_tables` and `ple_nvfp4_tables` add physical format counts beside
 `ple_bf16_tables`. FP8/NVFP4 effective storage remains mapped. The mapped
 gather's `source_bytes` counts copied encoded rows; `staged_bytes` counts

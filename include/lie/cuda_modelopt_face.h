@@ -4,22 +4,25 @@
 #include "lie/cuda_qwen_weight_prepare.h"
 #include "lie/cuda_nvfp4_qmmf.h"
 #include "lie/cuda_nvfp4_prompt.h"
+#include "lie/cuda_modelopt_prefill8w.h"
 #include "lie/cuda_qwen_bf16_mm.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* Pinned weights.py::face / linear.py::Concat default-precision path.
+#define LIE_CUDA_MODELOPT_FACE_ABI 2u
+/* Pinned weights.py::face / linear.py::Concat precision paths.
  * Each run computes one contiguous [M,run.rows] BF16 result; mixed faces
- * copy runs into ordered columns of [M,face.rows]. Optional FP8 prompt
- * quantization is a separate path. All operands are borrowed GPU spans. */
+ * copy runs into ordered columns of [M,face.rows]. The opt-in FP8 prompt
+ * path quantizes BF16 X once per face, then consumes resident group scales
+ * for MXFP8/block-FP8 runs. All operands are borrowed GPU spans. */
 typedef struct {
-    uint32_t abi_version,struct_bytes,m,x_stride,compute_major,prefill;
+    uint32_t abi_version,struct_bytes,m,x_stride,compute_major,prefill,prefill_fp8;
     const lie_cuda_qwen_modelopt_face_weights *face;
     void *stream;
-    lie_cuda_span x,output,temporary,partials;
+    lie_cuda_span x,output,temporary,partials,fp8_x,fp8_row_scale;
 } lie_cuda_modelopt_face_args;
 typedef struct {
-    uint64_t x_bytes,output_bytes,temporary_bytes,partial_bytes;
+    uint64_t x_bytes,output_bytes,temporary_bytes,partial_bytes,fp8_x_bytes,fp8_row_scale_bytes;
 } lie_cuda_modelopt_face_sizes;
 lie_status lie_cuda_modelopt_face_plan(const lie_cuda_modelopt_face_args *,lie_cuda_modelopt_face_sizes *,lie_error *);
 lie_status lie_cuda_modelopt_face_validate(const lie_cuda_modelopt_face_args *,lie_cuda_modelopt_face_sizes *,lie_error *);

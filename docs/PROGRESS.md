@@ -5,10 +5,11 @@
 
 The original `qmm_prefill8w` device body is available behind a C17 GPU-loan
 contract, with CUDA source for E4M3 row quantization and MXFP8/block-FP8 BF16
-group-scale materialization. It is not yet wired to the face dispatcher or
-weight/scratch owners; optional `--prefill-fp8` remains incomplete. Strict local
-C17 syntax and exact numerical-body source comparison pass. No local CUDA
-compiler, GPU run or matched performance result is claimed.
+group-scale materialization. The face dispatcher, cold resident-weight loader,
+scratch planner, shared ModelOpt resource owner and benchmark client now select
+the opt-in path end-to-end. The block-FP8 head retains the original `lane=True`
+exception. Strict local C17 syntax and exact numerical-body source comparison
+pass. No local CUDA compiler, GPU run or matched performance result is claimed.
 
 ## ModelOpt KV format client admission — 2026-10-09
 

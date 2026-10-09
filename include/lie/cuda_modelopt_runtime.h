@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_MODELOPT_RUNTIME_ABI 1u
+#define LIE_CUDA_MODELOPT_RUNTIME_ABI 2u
 typedef struct lie_cuda_modelopt_runtime lie_cuda_modelopt_runtime;
 typedef struct {
     uint32_t abi_version,struct_bytes,memory_events;
