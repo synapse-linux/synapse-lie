@@ -28,6 +28,7 @@
       "source_line_sha256": "1168129e3e79e159e59c2b79ebdf111f41dfaaa0a05b3873e2e080d27d621bfe",
       "reply_queue_id": "01a12148-fdcc-7f53-89fb-938abd42e55f",
       "reply_exit_code": 0,
+      "direct_user_relay_observed": true,
       "exact_plan_sha256": true,
       "full_scope_through_three_final_notices": true
     },

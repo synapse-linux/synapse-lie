@@ -31,7 +31,8 @@ Qwen3.6 and Strix Point (three exit 0); queue acceptance is not an owner
 declaration or GPU grant. DGX Spark was not contacted.
 Read-only owner session logs now show exact new-plan NON USE from Qwen3.6 and
 Strix Point through three final notices. Qwen3.6 also queued its reply to
-this GLM thread (exit 0). Q2/main has not made an observed new-plan
+this GLM thread (exit 0), and its exact declaration was subsequently relayed
+directly by the operator. Q2/main has not made an observed new-plan
 declaration; the gate remains unadmitted and unstaged.
 The Q2 owner then relayed a corrected operator assignment: `.157` is free,
 GLM has not begun using it, and Q2 is preparing a new bounded window. Root
