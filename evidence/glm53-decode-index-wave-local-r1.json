@@ -62,6 +62,12 @@
       "exit_code": 255,
       "failure": "port 22 Connection refused",
       "gpu_visible": false
+    },
+    {
+      "kind": "third read-only SSH probe to 192.168.5.155 after Q2 release",
+      "exit_code": 255,
+      "failure": "port 22 Connection refused",
+      "gpu_visible": false
     }
   ],
   "local_build": {
