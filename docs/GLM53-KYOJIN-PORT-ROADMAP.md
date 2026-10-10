@@ -1040,3 +1040,14 @@ cannot establish a chunk-size gain. Next: one 2048 run on this identical
 `f516f294` binary. The reported 370 tok/s reference remains unreconciled until
 its command and binary are recovered.
 [Completed 4096 record](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r2-4096/summary.json).
+
+The exact same-binary chunk2048 control completed at PP294.438/TG9.328 tok/s,
+compared with chunk4096 at PP275.266/TG9.674. This pair supports keeping 2048
+for prefill: its single sample was 6.96% faster. The 3.70% decode difference
+favors4096, but decode should not depend on the prefill chunk; treat it as
+single-run variance, not a decode optimization. No repeated curve was run. The
+next code work should inspect batch-KDA launch/workspace behavior at this fixed
+128K point and preserve the 2048 default until an algorithmic change shows a
+matched PP gain. The user-reported 370 rate remains unqualified pending its
+exact command and binary.
+[Matched 2048 receipt](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r3-2048/summary.json).

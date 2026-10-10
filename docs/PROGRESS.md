@@ -9980,3 +9980,14 @@ observation, but that is not a causal comparison because its executable differs.
 The user-reported 370 tok/s still lacks its exact command and binary. The next
 single run is chunk2048 on this same `f516f294` executable to form a matched
 pair. [Completed 4096 receipt](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r2-4096/summary.json).
+
+The frozen same-binary 2048 control also completed with exit0 and independent
+review0. At the canonical 128K point it measured PP294.438 tok/s and TG9.328
+tok/s, versus PP275.266/TG9.674 for chunk4096. Thus 2048 was 6.96% faster in
+this single prefill sample; 4096 was 3.70% faster in the single decode sample,
+which is too small and structurally unexpected to attribute to chunk size.
+Both runs used binary `f516f294`, identical physical IDs, TG128, cache off and
+unchanged model stats; strong closures passed. Prefer chunk2048 for PP for now;
+keep decode behavior unchanged pending a decode-focused intervention. Neither
+run matches the unrecovered 370 tok/s reference command. [Matched 2048
+receipt](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r3-2048/summary.json).
