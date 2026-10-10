@@ -78,6 +78,33 @@ from these measurements. The executable SHA256 is
 raw outputs and closure receipts are indexed by the
 [BM256 result record](../config/glm53-kda-pair-bm256-155-20261010-r1-results.json).
 
+## Q2 down output-row tile experiment
+
+The single-matrix Q2_K down projection now has an opt-in BM256 output-row
+tile. It retains the scaled F16 input, F32 accumulation/output and existing
+ordered batch combine. This is an LIE tile-size experiment inspired by the
+Kyojin grouped-GEMM schedule; Kyojin itself uses BM128 for this stage, so BM256
+is not presented as a literal upstream port.
+
+Against the saved KDA+IQ2 gate/up BM256 binary, one same-input C1 sample at
+each context gave:
+
+| Context | Parent PP | Q2-down BM256 PP | PP change | Observed TG change | TTFT change | Total-time change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 16K | 302.95 | 293.29 | −3.19% | +3.75% | +3.07% | +1.69% |
+| 128K | 264.84 | 267.65 | +1.06% | −3.08% | −0.54% | −0.41% |
+
+The output-row tile runs only in the prefill route, so it does not change the
+decode kernel; the opposite TG shifts are single-run variation and cannot be
+attributed to this source change. The 16K point regresses and the 128K gain is
+marginal in one sample. Keep the option available for composition, but leave
+it out of the default candidate until repeated or bundled evidence supports a
+context policy. All 128 output IDs matched the saved parent at both points;
+that remains a diagnostic only. Task quality is unassessed. The binary
+SHA256 is `72dc7fcce43d58f5e633f5aae3d33ebe8b0b4bc3769a8bbe1ab0c3d4e1d6b516`;
+raw outputs, exact plans, build and closures are indexed by the
+[Q2-down BM256 result record](../config/glm53-q2down-bm256-155-20261010-r1-results.json).
+
 The first attempted runner invocation exited 1 before inference because the
 isolated shell had no `/dev/kfd` or `/dev/dri` nodes. That failure is retained.
 The `.155` runner now checks both accessible device nodes before it acquires
@@ -96,7 +123,7 @@ separate. [Source and measurement comparison](GLM53-LIE-KYOJIN-COMPARISON.md).
 | Execution block | Current measured candidate | Remaining conversion |
 | --- | --- | --- |
 | BF16 and F32 router matrices | Matrix paths enabled for prefill; decode uses its existing entries | Preserve these imports in one reproducible candidate profile; select dense tiles by the actual original-weight shapes. |
-| IQ2 gate/up and Q2 down | IQ2 paired gate/up now has the two-output-tile BM256 path; compact prefetch and activation double buffering remain connected. Q2 down remains BM128. | Carry the measured schedule into Q2 down only where its output shape and LDS/register footprint support reuse; then measure the combined path. |
+| IQ2 gate/up and Q2 down | IQ2 paired gate/up BM256 and opt-in single-matrix Q2-down BM256 are connected. The latter is mixed by context (PP −3.19% at 16K, +1.06% at 128K in one sample). | Complete the routed bundle and choose the context/shape dispatch only after the other prefill imports; decode remains separate. |
 | Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point | Keep it in the composite while importing the native MoE schedule; retain the separate decode route and measure both rates. |
 | DSA attention | Dense first-block path and sparse two-pass QK/PV with shared values connected | Finish the larger score tile and bounded score/top-k pipeline; retain a separate short-query decode implementation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
@@ -115,7 +142,7 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 | Order | Deliverable | Concrete source work | Completion evidence |
 | --- | --- | --- | --- |
 | 1 | **One reproducible composite profile, with chunk KDA connected** | Carry the current matrix/IQ2 flags and saved archives into an explicit build profile. Enable KDA only in eligible prefill calls. Use the block-16 diagonal/triangular preparation and keep decode separate. | Measured at 16K and 128K against same-host, same-input saved controls. PP changes +4.27%/+10.28%; raw receipts retained. Single samples; task quality unassessed. |
-| 2 | **Complete native MoE tile reuse for original IQ2/Q2** | Adapt `mpw2` scheduling to two output tiles per wave. Change weight addressing, gate/up ownership and the epilogue together; share activation fragments and keep coalesced stores. Carry the useful schedule into the Q2 down shape where it reduces actual work. | IQ2 gate/up BM256 is connected and measured: +5.80% PP at 16K, −0.18% at 128K; TG +0.43%/−0.96% in one sample per point. Q2 down BM256 and a combined routed measurement remain. |
+| 2 | **Complete native MoE tile reuse for original IQ2/Q2** | Adapt `mpw2` scheduling to two output tiles per wave. Change weight addressing, gate/up ownership and the epilogue together; share activation fragments and keep coalesced stores. Carry useful output-row policies into the original Q2 down shape. | IQ2 gate/up BM256 and Q2-down BM256 are connected and measured in complete original-model runs. Down-tile PP is −3.19% at 16K and +1.06% at 128K in one sample each; the combined routed candidate still needs bundle-level attribution and later integrated evaluation. |
 | 3 | **Complete DSA prefill at 128K** | Port the query/key tile reuse and bounded score/top-k slab from `dsa_triton.py` and `mla_attn.py`; integrate scoring, selection and sparse attention as one stage. Reuse the existing QK/PV bodies where already equivalent. | Same 128K IDs and 64 full chunks, bounded scratch, complete PP/TG. Report score/selection work once for the completed bundle. |
 | 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination and short-row projection policy to original weights. Reuse native I8 Q8 readers and compare useful load/shape variants. Keep prefill and decode selection independent. | An explicit AR decode candidate measured against the saved AR reference, with no prefill regression forced by shared dispatch. |
 | 5 | **GLM MTP through the existing LIE ABI** | Connect embedded layer 45, shared embedding/head and hidden-state input. Add per-position target logits and transactional KDA/DSA state; commit the accepted prefix. Then batch verification and avoid unprofitable draft lengths. | Separate AR/MTP rates, accepted/drafted counts, verification width, draft/verify time and memory. A stub or serial draft loop is not completed MTP. |

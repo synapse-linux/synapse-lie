@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-10T08:44:25.841248+00:00",
+  "artifacts": {
+    "preflight.json": "c295e37e610115aafcc2a5c5745a61ddd677ca7a935f187c718e7428a9592cf9",
+    "admission.json": "824d6c634cf65be8f3b4e19699637a126df07d7f7fe116bd8a8a0a5b59ccc943",
+    "command.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child.json": "54103fe8ac5c17c48e16cf825d48ead3d66ea0eb4df003d336e7f0e5199c55cf",
+    "bench.jsonl": "e3a58846c976ab2d3f965b20968c0fc4f8a847b5c12ed734011bed8ce0aa7191",
+    "command.json": "2413dad1dea4733626736db508641330487ba877a48eb9f1959a80dac27cf6d4",
+    "postflight.json": "86b73dde1ef08dc5c64c6877d729a4651e0d4d70b7bd76292da486b8e169b2dc"
+  },
+  "verified": true,
+  "model_stats_unchanged": true
+}

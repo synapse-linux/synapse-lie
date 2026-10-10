@@ -1,0 +1,162 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q2-down-bm256-performance.v1",
+  "recorded_at": "2026-10-10T08:46:00+00:00",
+  "host": "192.168.5.155",
+  "comparison": "Single same-host, same-input C1 samples for KDA+IQ2 gate/up BM256 and Q2 down BM256 versus the saved KDA+IQ2 gate/up BM256 candidate; numerical/output differences are diagnostics, not performance gates.",
+  "candidate": {
+    "build_record": "evidence/glm53-q2down-bm256-r1-build.json",
+    "executable": ".deps/glm53-kyojin-kda-pair-bm256-r1/synapse-lie-bench",
+    "executable_sha256": "72dc7fcce43d58f5e633f5aae3d33ebe8b0b4bc3769a8bbe1ab0c3d4e1d6b516",
+    "cmake": {
+      "LIE_GLM53_KYOJIN_KDA": "ON",
+      "LIE_GLM53_KDA_BLOCK_INVERSE": "ON",
+      "LIE_GLM53_IQ2_PAIR_BM256": "ON",
+      "LIE_GLM53_Q2_DOWN_BM256": "ON",
+      "LIE_GLM53_IQ2_COMPACT_PREFETCH": "ON",
+      "LIE_GLM53_BF16_MATRIX": "ON",
+      "LIE_GLM53_ROUTER_MATRIX": "ON"
+    },
+    "dispatch": "IQ2 gate/up BM256 and Q2 down BM256 on routed prefill; Q2 output remains F32 and ordered combine is unchanged; KDA block-16 remains prefill-only."
+  },
+  "runs": [
+    {
+      "context_tokens": 16384,
+      "context_capacity": 32768,
+      "users": 1,
+      "chunk_tokens": 2048,
+      "tg_tokens": 128,
+      "cache": "off",
+      "sampling": "greedy AR",
+      "repetitions": 1,
+      "base": {
+        "run_id": "glm53-kda-pair-bm256-core16k-155-20261010-r1",
+        "binary_sha256": "639e97ab70c3184638bee93488d9af65fb177ab8cdb54708723a353b330cea2b",
+        "plan": "config/glm53-kda-pair-bm256-core16k-155-20261010-r1-plan.json",
+        "plan_sha256": "3fe2cf862bd5a703dcc4b8b591fa39b2c6549c7d6c9e12c45a7c3128a51d55e2",
+        "bench": "evidence/glm53-kda-pair-bm256-core16k-155-20261010-r1/bench.jsonl",
+        "bench_sha256": "1ce84bf8ab57de57ce6de5fb736854176bf3e3d912237c821c6ec5b0c81866ca",
+        "metrics": {
+          "prefill_tokens": 16384,
+          "output_tokens": 128,
+          "prefill_ns": 54081269681,
+          "decode_ns": 13275047272,
+          "first_token_ns": 59498651519,
+          "total_ns": 75473284941,
+          "prefill_tps": 302.95146723887063,
+          "decode_tps": 9.642150221941598,
+          "first_token_s": 59.498651519,
+          "total_s": 75.473284941,
+          "finish": "length"
+        }
+      },
+      "candidate": {
+        "run_id": "glm53-q2down-bm256-core16k-155-20261010-r1",
+        "binary_sha256": "72dc7fcce43d58f5e633f5aae3d33ebe8b0b4bc3769a8bbe1ab0c3d4e1d6b516",
+        "plan": "config/glm53-q2down-bm256-core16k-155-20261010-r1-plan.json",
+        "plan_sha256": "b0a7b0587baf04bdb9143f9d3e8a743efecb6faadaed355cac86ed89dfe099f2",
+        "bench": "evidence/glm53-q2down-bm256-core16k-155-20261010-r1/bench.jsonl",
+        "bench_sha256": "466f9abc7b587d731d8e9c45dc5c4611683d4b069af96274d203d8d8fc519581",
+        "exit_code": 0,
+        "cpu_peak_celsius": 92.5,
+        "metrics": {
+          "prefill_tokens": 16384,
+          "output_tokens": 128,
+          "prefill_ns": 55863282829,
+          "decode_ns": 12795787088,
+          "first_token_ns": 61324226922,
+          "total_ns": 76752327996,
+          "prefill_tps": 293.28745412531794,
+          "decode_tps": 10.003292421146918,
+          "first_token_s": 61.324226922,
+          "total_s": 76.752327996,
+          "finish": "length"
+        },
+        "release_file_sha256": "0d022c1455fdb4cba947f8d44bd80d6b6c3c5a22dd2dd7bcc6b4236354fe9b6e",
+        "collection_sha256": "bec727379b278b7ec5d0c938f90bf2493436c2c74d6f094f356111a1fe63a647",
+        "strong_closure_file_sha256": "851432ab6faf19a11d26f94291f5cda81f7e09a2bfef3b1cce1f835c37cceb4b",
+        "strong_closure_release_sha256": "0d022c1455fdb4cba947f8d44bd80d6b6c3c5a22dd2dd7bcc6b4236354fe9b6e"
+      },
+      "change_percent": {
+        "prefill_tps": -3.18995421993874,
+        "decode_tps": 3.7454529424723937,
+        "first_token_s": 3.068263492353318,
+        "total_s": 1.694696416089303
+      },
+      "first_output_difference_zero_based": null,
+      "output_tokens_each": 128
+    },
+    {
+      "context_tokens": 131072,
+      "context_capacity": 131200,
+      "users": 1,
+      "chunk_tokens": 2048,
+      "tg_tokens": 128,
+      "cache": "off",
+      "sampling": "greedy AR",
+      "repetitions": 1,
+      "base": {
+        "run_id": "glm53-kda-pair-bm256-core128k-155-20261010-r1",
+        "binary_sha256": "639e97ab70c3184638bee93488d9af65fb177ab8cdb54708723a353b330cea2b",
+        "plan": "config/glm53-kda-pair-bm256-core128k-155-20261010-r1-plan.json",
+        "plan_sha256": "577f0ce5b891adfa2b7ba429fe6b6f251581e879877ee464e571ea002975438a",
+        "bench": "evidence/glm53-kda-pair-bm256-core128k-155-20261010-r1/bench.jsonl",
+        "bench_sha256": "6d8ce4407a14432fd4d2fe5b201960b5a11576ead73906293be36a89274e9cf7",
+        "metrics": {
+          "prefill_tokens": 131072,
+          "output_tokens": 128,
+          "prefill_ns": 494902141496,
+          "decode_ns": 16113453203,
+          "first_token_ns": 500554075402,
+          "total_ns": 519211651022,
+          "prefill_tps": 264.8442773025652,
+          "decode_tps": 7.943672804794504,
+          "first_token_s": 500.554075402,
+          "total_s": 519.211651022,
+          "finish": "length"
+        }
+      },
+      "candidate": {
+        "run_id": "glm53-q2down-bm256-core128k-155-20261010-r1",
+        "binary_sha256": "72dc7fcce43d58f5e633f5aae3d33ebe8b0b4bc3769a8bbe1ab0c3d4e1d6b516",
+        "plan": "config/glm53-q2down-bm256-core128k-155-20261010-r1-plan.json",
+        "plan_sha256": "84002b3a8514137b694a66ef19a35adaa3282b0b1e9b705f9bcf07315ea40e7f",
+        "bench": "evidence/glm53-q2down-bm256-core128k-155-20261010-r1/bench.jsonl",
+        "bench_sha256": "e3a58846c976ab2d3f965b20968c0fc4f8a847b5c12ed734011bed8ce0aa7191",
+        "exit_code": 0,
+        "cpu_peak_celsius": 95.5,
+        "metrics": {
+          "prefill_tokens": 131072,
+          "output_tokens": 128,
+          "prefill_ns": 489717938749,
+          "decode_ns": 16624874801,
+          "first_token_ns": 497869692987,
+          "total_ns": 517107058796,
+          "prefill_tps": 267.6479451310842,
+          "decode_tps": 7.69930610198043,
+          "first_token_s": 497.869692987,
+          "total_s": 517.107058796,
+          "finish": "length"
+        },
+        "release_file_sha256": "b787adc3637358c79902b019a040f52260da60941bcf5579faf2c2739b94ddc7",
+        "collection_sha256": "c45d6028a0dbcdab6ab111ba81e69eeae480957c51a0c528b552edea15291854",
+        "strong_closure_file_sha256": "3b2f6212568ef2349c99bdde28093141f617b45a5f4f787a80183f1399a7903e",
+        "strong_closure_release_sha256": "b787adc3637358c79902b019a040f52260da60941bcf5579faf2c2739b94ddc7"
+      },
+      "change_percent": {
+        "prefill_tps": 1.05860993375968,
+        "decode_tps": -3.0762433048171833,
+        "first_token_s": -0.5362822014473023,
+        "total_s": -0.4053437980171104
+      },
+      "first_output_difference_zero_based": null,
+      "output_tokens_each": 128
+    }
+  ],
+  "task_quality": "unassessed",
+  "statistical_qualification": false,
+  "quality_diagnostics": {
+    "output_ids_equal_to_BM256_parent": true,
+    "diagnostic_is_performance_gate": false
+  }
+}

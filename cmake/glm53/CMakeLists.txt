@@ -22,6 +22,7 @@ option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock sc
 option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half bytes and raw prefetch" OFF)
 option(LIE_GLM53_IQ2_PAIR80 "Experimental 80-token paired IQ2 expert tile" OFF)
 option(LIE_GLM53_IQ2_PAIR_BM256 "Experimental two-output-tile paired IQ2 gate/up GEMM" OFF)
+option(LIE_GLM53_Q2_DOWN_BM256 "Experimental two-output-tile Q2 down GEMM" OFF)
 option(LIE_GLM53_Q2_HALF_OUTPUT "Experimental F16 routed Q2 output and ordered combine" OFF)
 option(LIE_GLM53_ROUTED_SKIP_PADDED_ACT "Experimental omission of unused routed activation LDS stores" OFF)
 option(LIE_GLM53_ROUTED_FAST_SWIGLU "Experimental fast exponential in routed paired SwiGLU" OFF)
@@ -106,6 +107,9 @@ if(LIE_GLM53_IQ2_PAIR_BM256 AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_IQ2_PAIR_BM256 AND LIE_GLM53_IQ2_PAIR80)
   message(FATAL_ERROR "IQ2 paired BM256 and token tile 80 select different GEMM shapes")
+endif()
+if(LIE_GLM53_Q2_DOWN_BM256 AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "Q2 down BM256 requires explicit batched prefill")
 endif()
 if(LIE_GLM53_Q2_HALF_OUTPUT AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Routed Q2 F16 output requires explicit batched prefill")
@@ -282,6 +286,7 @@ if(LIE_GLM53_HIP)
       LIE_GLM53_IQ2_COMPACT_PREFETCH=$<BOOL:${LIE_GLM53_IQ2_COMPACT_PREFETCH}>
       LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>
       LIE_GLM53_IQ2_PAIR_BM256=$<BOOL:${LIE_GLM53_IQ2_PAIR_BM256}>
+      LIE_GLM53_Q2_DOWN_BM256=$<BOOL:${LIE_GLM53_Q2_DOWN_BM256}>
       LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
       LIE_GLM53_ROUTED_SKIP_PADDED_ACT=$<BOOL:${LIE_GLM53_ROUTED_SKIP_PADDED_ACT}>
       LIE_GLM53_ROUTED_FAST_SWIGLU=$<BOOL:${LIE_GLM53_ROUTED_FAST_SWIGLU}>)

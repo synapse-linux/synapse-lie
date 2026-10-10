@@ -9026,3 +9026,17 @@ samples are not statistically qualified. Retain the candidate, with no
 long-context gain claim, and continue to the single-matrix Q2 down BM256
 variant. Full timings, raw outputs, plans, build and closure receipts are in
 [the BM256 result record](../config/glm53-kda-pair-bm256-155-20261010-r1-results.json).
+
+## GLM Kyojin port: Q2 down BM256 measured — 2026-10-10 UTC
+
+Added an opt-in BM256 output-row tile to the single-matrix Q2_K down
+projection; this is an LIE tile-size experiment inspired by the grouped GEMM
+schedule, while Kyojin itself uses BM128 for this stage. F32 accumulation,
+scaled input and the existing ordered combine are unchanged. On `.155`, one
+same-input C1 sample per point versus KDA+IQ2 gate/up BM256 changes PP by
+-3.19% at 16K and +1.06% at 128K; total time changes +1.69%/-0.41%.
+The dispatch is prefill-only, so the observed TG changes are not attributable
+to it. All128 sampled output IDs match the parent as diagnostics, not as a
+gate. Task quality remains unassessed; no statistical qualification. Keep the
+option off in the default composite and continue with Kyojin's DSA long-context
+score/select pipeline. [Plans, build, raw timings and closures](../config/glm53-q2down-bm256-155-20261010-r1-results.json).

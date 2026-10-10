@@ -12,6 +12,9 @@
 #ifndef LIE_GLM53_IQ2_PAIR_BM256
 #define LIE_GLM53_IQ2_PAIR_BM256 0
 #endif
+#ifndef LIE_GLM53_Q2_DOWN_BM256
+#define LIE_GLM53_Q2_DOWN_BM256 0
+#endif
 
 namespace glm53_qwen_routed {
 enum class WeightType : std::uint32_t {
@@ -95,16 +98,17 @@ template<int BN> static void pair(hipStream_t stream,const lie_glm53_routed_plan
 template<int BN> static void down(hipStream_t stream,const lie_glm53_routed_plan &p,
     const void *w,const __half *input,const float *inverse,const int32_t *tiles,
     const int32_t *bounds,const int32_t *slots,float *out) {
+    constexpr int kBM = LIE_GLM53_Q2_DOWN_BM256 ? 256 : 128;
 #if LIE_GLM53_Q2_HALF_OUTPUT
     /* Reuse the original output allocation, but write only its logical F16
      * prefix. The immediate batch combiner is compiled for that boundary. */
-    hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kQ2_K,128,BN,2,false,false,true,true>),
-        dim3((p.hidden+127)/128,p.down_capacity),dim3(256),0,stream,
+    hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kQ2_K,kBM,BN,2,false,false,true,true>),
+        dim3((p.hidden+kBM-1)/kBM,p.down_capacity),dim3(256),0,stream,
         w,input,tiles,bounds,slots,slots,nullptr,nullptr,
         reinterpret_cast<__half *>(out),p.hidden,p.ff,inverse);
 #else
-    hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kQ2_K,128,BN,2,false,false,true>),
-        dim3((p.hidden+127)/128,p.down_capacity),dim3(256),0,stream,
+    hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kQ2_K,kBM,BN,2,false,false,true>),
+        dim3((p.hidden+kBM-1)/kBM,p.down_capacity),dim3(256),0,stream,
         w,input,tiles,bounds,slots,slots,nullptr,out,nullptr,p.hidden,p.ff,inverse);
 #endif
 }
