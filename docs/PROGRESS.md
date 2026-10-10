@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Shared cache-prefix copy in patched MLX collective fork — 2026-10-10
+
+The collective fork now submits valid K/V, scale, index and complete pooled
+prefix rows through the shared C17 cache-prefix operation already used by
+ModelOpt. It checks the full source/destination layout and byte extents before
+queuing any GPU copy, while preserving the pinned Python FLOOR pool boundary
+and the collective's stream/order. The active 1:1 roadmap remains **28 checked,
+21 open**: successful reuse, mixed-request resume and GPU/error-path ownership
+still need qualification. This change has not been built or tested because the
+owner postponed that campaign until source conversion is complete.
+
 ## Patched MLX collective State commit source gate — 2026-10-10
 
 The [active 1:1 roadmap](ALGORITHM-PARITY.md) now checks the selected

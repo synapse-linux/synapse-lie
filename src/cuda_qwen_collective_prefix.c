@@ -4,6 +4,7 @@
  * notice: third_party/TensorFold-LICENSE. C17 submits existing GPU operators;
  * snapshots contain no CPU neural arithmetic and no copied KV payload. */
 #include "cuda_qwen_collective_internal.h"
+#include "lie/cuda_qwen_cache_prefix.h"
 #include <cuda_runtime_api.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -195,21 +196,14 @@ lie_status lie_qcol_checkpoints_remember(lie_cuda_qwen_collective *p,lie_error *
 /* Original cache copying intentionally uses FLOOR complete pooled blocks;
  * ordinary State.resize retains CEIL blocks and is a different operation. */
 static lie_status copy_prefix(lie_cuda_qwen_collective *p,uint32_t dst,uint32_t src,const lie_qcol_snapshot *s,lie_error *e) {
-    if(dst==src || s->position>p->capacities[dst] || s->position>p->positions[src] ||
-       s->mtp_length>p->capacities[dst] || s->mtp_length>p->mtp_positions[src])
-        return fail(e,LIE_INVALID,"Original cache-prefix copy has invalid accepted extents");
-    const lie_cuda_qwen_slot_view *a=p->view.states+dst,*b=p->view.states+src;
-    for(uint32_t li=0;li<p->sizes.slots.state.attention_layers+p->sizes.slots.state.has_mtp;++li) {
-        uint32_t head=li==p->sizes.slots.state.attention_layers,n=head?s->mtp_length:s->position;
-        if(!n)continue;
-        const lie_cuda_span *to=head?a->head_cache:a->cache[li],*from=head?b->head_cache:b->cache[li];
-        for(uint32_t f=0;f<6;++f) {
-            uint32_t rows=f==5?n/p->c->index_ratio:n;
-            if(p->sizes.slots.state.cache_planes[f].block_rows)
-                TRY(copy(p,to[f],from[f],(uint64_t)rows*p->sizes.slots.state.cache_planes[f].element_bytes,e));
-        }
-    }
-    return LIE_OK;
+    const lie_cuda_qwen_slot_layout *layout=&p->sizes.slots.state;
+    lie_cuda_qwen_cache_prefix_args args={
+        .abi_version=LIE_CUDA_QWEN_CACHE_PREFIX_ABI,.struct_bytes=sizeof(args),
+        .position=s->position,.mtp_length=s->mtp_length,.index_ratio=p->c->index_ratio,
+        .source_position=p->positions[src],.source_mtp_length=p->mtp_positions[src],
+        .destination_capacity=p->capacities[dst],.source_layout=layout,.destination_layout=layout,
+        .source=p->view.states+src,.destination=p->view.states+dst,.stream=p->stream};
+    return lie_cuda_qwen_cache_prefix_enqueue(&args,e);
 }
 static lie_status restore(lie_cuda_qwen_collective *p,uint32_t slot,const lie_qcol_snapshot *s,lie_error *e) {
     lie_cuda_qwen_slot_view *v=p->slots->views+slot;
