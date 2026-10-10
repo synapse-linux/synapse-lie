@@ -9238,6 +9238,20 @@ model run, task-quality check or performance test was made. Failed commands and
 their exit codes are retained in
 [`glm53-mtp-host-bundle-20261010-r1.json`](../evidence/glm53-mtp-host-bundle-20261010-r1.json).
 
+## GLM source import compile checkpoint — 2026-10-10 UTC
+
+The staged KDA fusion candidate now compiles locally with ROCm/Clang for
+`gfx1151` with both block inverse and fused preparation enabled. The linked
+HIP numerical libraries and C17 executor also build as static targets. This is
+compile/link evidence only: no kernel, model or GPU benchmark ran. The focused
+host CTest rerun passes 3/3 with ASan/UBSan and reports 52 session-lifecycle
+checks plus 546 provider-contract assertions. The initial CTest invocation
+without `ASAN_OPTIONS=detect_leaks=0` exited 8 because LeakSanitizer cannot run
+under this test runner's ptrace; that environmental failure and the passing
+rerun are retained in the evidence JSON. Next device work remains the matched
+16K/128K AR KDA control-versus-fused pair, followed by the isolated AR-versus-
+MTP pair. Neither numerical flags nor task-quality outcomes veto performance.
+
 ## KDA fusion source audit resumed — 2026-10-10 UTC
 
 The KDA fusion candidate has now had a full static pass against the pinned
@@ -9262,3 +9276,13 @@ The local MCP thread-list request failed before any remote coordination because
 the thread transport endpoint at `127.0.0.1:35765` was unavailable. No remote
 build, model access or GPU run was started. The next device work therefore
 still needs a reachable coordinator and a fresh admitted `.155` window.
+
+## MTP session allocation lifecycle covered by CPU fixture — 2026-10-10 UTC
+
+Extended the fake-GPU lifecycle fixture to open and close the real MTP session
+implementation, then fail each of its final two GPU buffer/view allocations.
+All failures release every owned handle. The focused ASan/UBSan bundle passes
+3/3 again; the session fixture now reports 52 checks. This covers allocation
+and cleanup only—the GPU checkpoint/replay and numerical MTP path remain
+unexecuted. The result remains in
+[`glm53-mtp-host-bundle-20261010-r1.json`](../evidence/glm53-mtp-host-bundle-20261010-r1.json).

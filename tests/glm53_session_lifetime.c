@@ -188,6 +188,17 @@ int main(int argc,char **argv) {
 #endif
     CHECK(lie_glm53_session_step(s,0,&output,154880,&e)==LIE_BACKEND_FAILED && numeric_calls==1);
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !s && !live_handles);
+    allocations=0;fail_after=0;
+    CHECK(lie_glm53_session_open_mtp(m,256,&s,&e)==LIE_OK && s && live_handles);
+    unsigned mtp_allocations=allocations;
+    CHECK(mtp_allocations>last_allocation && numeric_calls==1);
+    CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !s && !live_handles);
+    for(unsigned fail=mtp_allocations-1;fail<=mtp_allocations;++fail) {
+        allocations=0;fail_after=fail;
+        CHECK(lie_glm53_session_open_mtp(m,256,&s,&e)==LIE_RESOURCE_LIMIT && !s);
+        CHECK(!live_handles && numeric_calls==1);
+    }
+    fail_after=0;
     CHECK(lie_glm53_weight(m,0,LIE_GLM53_KDA_Q));lie_glm53_model_close(&m);
     printf("CPU GLM session lifetime fixture: %u checks pass; no numerical forward or GPU access\n",checks);return 0;
 }

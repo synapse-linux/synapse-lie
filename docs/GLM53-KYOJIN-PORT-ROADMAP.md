@@ -190,11 +190,11 @@ wave ON and reproduces the measured executable byte-for-byte.
 | --- | --- | --- |
 | BF16 and F32 router matrices | Matrix paths enabled for prefill; decode uses its existing entries | Preserve these imports in one reproducible candidate profile; select dense tiles by the actual original-weight shapes. |
 | IQ2 gate/up and Q2 down | IQ2 paired gate/up BM256 and opt-in single-matrix Q2-down BM256 are connected. The latter is mixed by context (PP −3.19% at 16K, +1.06% at 128K in one sample). | Complete the routed bundle and choose the context/shape dispatch only after the other prefill imports; decode remains separate. |
-| Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point | An opt-in staged intra/off-diagonal/inverse candidate is now source-wired, but unbuilt and unmeasured. It uses scalar float4 accumulation rather than WMMA/MFMA; retain standalone kernels as a control and keep decode separate. |
+| Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point | The opt-in staged intra/off-diagonal/inverse candidate now compiles locally for `gfx1151` with both block inverse and fused prep enabled. It remains unmeasured, uses scalar float4 accumulation rather than WMMA/MFMA, and stays OFF by default; retain standalone kernels as a control and keep decode separate. |
 | DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep score/refinement policies independently selectable; retain split-key as a measured alternative, and compose the default wave scorer with selected prefill imports before final integration/task evaluation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
 | mHC / residual operations | Owned graph and decode numerical ports connected | Fold only remaining demonstrated adjacent work while preserving the original weights and phase policy. |
-| GLM MTP | Original embedded layer45, target capture/replay, GPU-side shifted-prompt cache priming, one-position predictor forward, verified greedy burst/correction/bonus and predictor reconciliation are source-connected to the existing ABI | C1 only; prefix-state transfer unsupported. Source is not compiled. Grouped integration, performance and task evaluation remain. |
+| GLM MTP | Original embedded layer45, target capture/replay, GPU-side shifted-prompt cache priming, one-position predictor forward, verified greedy burst/correction/bonus and predictor reconciliation are source-connected to the existing ABI | C1 only; prefix-state transfer unsupported. Host provider/session fixtures pass, and the C17 executor plus linked HIP static libraries compile locally. Fake GPU tests cover session allocation/cleanup, not checkpoint/replay. Device integration, performance and task evaluation remain. |
 
 The starting KDA finding is verified from the **actual saved build and link
 commands**: the pre-KDA combined candidate uses the BF16/router session compiled with
@@ -207,11 +207,11 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 
 | Order | Deliverable | Concrete source work | Completion evidence |
 | --- | --- | --- | --- |
-| 1 | **Complete the KDA prefill source import** | Preserve the measured block-16 candidate as the control, then measure the new staged intra/off-diagonal/inverse candidate. Keep the 2048-token outer chunk and decode dispatch unchanged. | The block-16 control is measured at 16K/128K (+4.27%/+10.28% PP in one sample each). The staged candidate is source-wired but unbuilt and unmeasured; it uses scalar float4 FMA instead of matrix instructions and changes diagonal beta association to match upstream. This milestone remains open until grouped compilation and the fixed 16K/128K performance points. Quality drift remains diagnostic, not a performance veto. |
+| 1 | **Complete the KDA prefill source import** | Preserve the measured block-16 candidate as the control, then measure the new staged intra/off-diagonal/inverse candidate. Keep the 2048-token outer chunk and decode dispatch unchanged. | The block-16 control is measured at 16K/128K (+4.27%/+10.28% PP in one sample each). The staged candidate compiles locally for `gfx1151` with block inverse and fused prep enabled, but remains unmeasured. It uses scalar float4 FMA instead of matrix instructions and changes diagonal beta association to match upstream. This milestone remains open until the matched 16K/128K performance points. Quality drift remains diagnostic, not a performance veto. |
 | 2 | **Complete native MoE tile reuse for original IQ2/Q2** | Adapt `mpw2` scheduling to two output tiles per wave. Change weight addressing, gate/up ownership and the epilogue together; share activation fragments and keep coalesced stores. Carry useful output-row policies into the original Q2 down shape. | IQ2 gate/up BM256 and Q2-down BM256 are connected and measured in complete original-model runs. Down-tile PP is −3.19% at 16K and +1.06% at 128K in one sample each; the combined routed candidate still needs bundle-level attribution and later integrated evaluation. |
 | 3 | **Complete DSA prefill at 128K** | Port the query/key tile reuse and bounded score/top-k slab from `dsa_triton.py` and `mla_attn.py`; integrate scoring, selection and sparse attention as one stage. Reuse the existing QK/PV bodies where already equivalent. | Direct top-k is connected and measured: PP +8.04%, total −7.14% in one 128K sample versus exact F32 refinement, with first output difference at token78. The bounded score slab and final task evaluation remain. |
 | 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination, few-query head-wave indexer and short-row projection policy to original weights. Reuse native I8 Q8 readers and keep prefill/decode dispatch independent. | Split-key has a neutral one-shot TG result (+0.31%); wave scoring has a promising +12.00% one-shot TG result with prefill nearly flat. Compose these with the other selected imports before spending another full-model cycle. |
-| 5 | **GLM MTP through the existing LIE ABI** | Source now connects explicit same-GGUF predictor admission, up to three greedy proposals, target verification, accepted-prefix replay, correction/bonus selection, EOS suppression, cancellation-aware publication and added GPU memory reporting. Single-token decode also keeps the predictor frontier aligned. | Source-only and uncompiled; C1 only, prefix transfer unsupported. Grouped tests must cover stop at frontier/proposal/correction, mismatch at each draft position, full acceptance plus bonus, partial accept, cancellation and context edges. Then compare AR/MTP rates, drafted/accepted counts, verification work and memory. Correctness/task-quality signals stay diagnostic rather than performance vetoes. |
+| 5 | **GLM MTP through the existing LIE ABI** | Source now connects explicit same-GGUF predictor admission, up to three greedy proposals, target verification, accepted-prefix replay, correction/bonus selection, EOS suppression, cancellation-aware publication and added GPU memory reporting. Single-token decode also keeps the predictor frontier aligned. | Host provider contract and fake-GPU session lifecycle fixtures pass under ASan/UBSan; the C17 executor and linked HIP static libraries compile locally. The session fixture checks allocation/close and late allocation cleanup, not GPU state replay. C1 only; prefix transfer unsupported. The final grouped integration bundle must still cover stop at frontier/proposal/correction, mismatch at each draft position, full acceptance plus bonus, partial accept, cancellation and context edges. Then compare AR/MTP rates, drafted/accepted counts, verification work and memory. Correctness/task-quality signals stay diagnostic rather than performance vetoes. |
 | 6 | **One integrated candidate and final evaluation** | Compose the beneficial prefill and decode selections; wire the same provider into existing bench/server paths. Finish integration and task evaluation after the source imports. | Full 2K/8K/16K/32K/64K/128K PP/TG table and graph, plus separately reported task outcomes and MTP results. |
 
 Milestones 1–3 are the prefill track; milestone 1 remains open for the fused
@@ -324,10 +324,12 @@ capacity-bounded grid and retire excess CTAs. LIE's Q2-down BM256 remains
 context-mixed and opt-in; the 512-query score slab timed out and stays off.
 
 The KDA fusion and embedded GLM MTP source imports are now connected. The
-MTP provider/session host bundle compiles and its focused ASan/UBSan tests pass;
-the HIP KDA candidate and GPU MTP checkpoint/replay still need an admitted
-device build/run. The published 30–32 tok/s remains speculative and is not a
-matched LIE target. No new `.157` window is granted by its closure. The
+MTP provider/session host bundle compiles and its focused ASan/UBSan tests pass.
+The fused KDA candidate, linked HIP numerical libraries and C17 executor also
+compile locally for `gfx1151`; no device kernel has run. GPU MTP
+checkpoint/replay and both original-model performance pairs still need an
+admitted device run. The published 30–32 tok/s remains speculative and is not a
+matched LIE target. The
 [machine-readable roadmap](../config/glm53-kyojin-port-roadmap.json) records
 the source comparison, ordered imports and nonbinding diagnostic policy.
 
@@ -364,8 +366,8 @@ F32 lower workspace and decode path remain unchanged. Its LDS union is about
 the first draft used the same gate direction on both diagonal operands, and
 read the 128-wide vector through a 36-float LDS row. The current candidate
 stages reciprocal left/right gate factors one 32-dimension segment at a time.
-The HIP candidate remains uncompiled and unmeasured; the passing host bundle
-does not compile it. It uses scalar float4 FMA rather than WMMA/MFMA and applies
+The HIP candidate now compiles locally, but remains unmeasured. It uses scalar
+float4 FMA rather than WMMA/MFMA and applies
 diagonal beta after the dot as upstream does while the baseline applies it
 inside each dimension product. Those arithmetic and performance differences
 remain diagnostics. The expected two-launch reduction is per KDA operator
@@ -453,8 +455,8 @@ prompt carry plus the deferred final row. Host staging is 2,543,616 bytes. These
 not memory-fit or copy-bandwidth measurements; admission reporting is still
 needed before enabling provider MTP.
 
-The implementation should proceed as one source bundle, without inserting
-full-model integration tests between these edits:
+The source bundle is connected; final full-model integration remains grouped
+after the remaining imports and measurements:
 
 1. **Session source imported:** layer-45 views/state, one-position forward,
    device-side shifted prompt priming and predictor begin/commit/abort are now
@@ -465,12 +467,13 @@ full-model integration tests between these edits:
    reservation, greedy target verification, accepted-prefix commit, correction
    or bonus capture, EOS suppression and cancellation-safe publication are
    wired through the LIE-owned C17 ABI. Plain AR remains the unchanged default.
-3. **Next:** compile the selected HIP composition, then run the admitted MTP
-   session/checkpoint path on the original model. Keep plain AR and MTP
-   performance series separate and collect draft/accept/emitted counters and
-   added memory. Run task evaluation after integration and report it separately;
-   neither host fixtures nor numerical-oracle differences veto a performance
-   measurement.
+3. **Next:** under a fresh admitted GPU window, run the isolated KDA parent vs
+   fused-prep pair at 16K/128K, then the isolated plain-AR vs MTP pair with KDA
+   fusion disabled. Keep plain AR and MTP performance series separate and
+   collect draft/accept/emitted counters and added memory. Compose only measured
+   contributors; run the full context curve and task evaluation at the end and
+   report task outcomes separately. Neither host fixtures nor
+   numerical-oracle differences veto a performance measurement.
 
 The target verifier is the critical design risk: every accepted prefix must
 leave both the 45-layer trunk and layer-45 predictor at the same token frontier.
