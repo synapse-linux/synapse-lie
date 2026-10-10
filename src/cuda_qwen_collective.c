@@ -268,7 +268,7 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
     p->layer=p->linear=p->embedded=p->head_rows[0]=p->head_rows[1]=p->commit_queued=0;
     for(uint32_t i=0;i<count;++i) {const lie_cuda_qwen_collective_window *w=windows+i;lie_qcol_batch *b=p->batch+w->prefill;
         b->segments[b->count++]=(lie_qcol_segment){w->slot,b->rows,w->rows,w->logits};
-        p->kept[w->slot]=(int32_t)w->rows;p->starts[w->slot][0]=0;p->starts[w->slot][1]=(int32_t)w->rows;
+        p->kept[w->slot]=(int32_t)w->rows;
         memcpy((int32_t *)b->b.tensors[LIE_QWB_IDS_HOST].data+b->rows,w->tokens,(size_t)w->rows*4);b->rows+=w->rows;
         if(w->prefill && w->logits)b->ends[b->ends_count++]=b->rows-1;
     }

@@ -92,7 +92,7 @@ static lie_status snapshot_new(lie_cuda_qwen_collective *p,lie_qcol_segment piec
         return fail(e,LIE_RESOURCE_LIMIT,"Original kept State exceeds collective budgets");
     lie_qcol_snapshot *s=calloc(1,sizeof(*s));if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate kept State ownership");
     s->refs=1;s->slot=piece.slot;s->position=p->positions[piece.slot]+row;s->row=row;s->at=piece.at;
-    s->interior=row<piece.rows;s->kept=(int32_t)row;s->starts[1]=(int32_t)row;s->device_bytes=bytes;
+    s->interior=row<piece.rows;s->device_bytes=bytes;
     s->next=p->snapshots;p->snapshots=s;p->checkpoints[piece.slot]=s;
     /* Reserve all payload before the first numerical mutation, but retain
      * original lazy rec/conv allocation after the first cut's back kernel. */
@@ -132,7 +132,7 @@ lie_status lie_qcol_checkpoints_prepare(lie_cuda_qwen_collective *p,lie_error *e
             TRY(clone(p,p->view.states[s->slot].ple_tail,&s->ple_tail,e));history(p,s);
             if(p->c->ple_count) {
                 lie_cuda_span rows=lie_qcol_slice(b->b.tensors[LIE_QWB_PLE_NROW],(uint64_t)piece.at*wide,(uint64_t)s->row*wide);
-                TRY(lie_qcol_shift_window(p,b,&s->ple_tail,&s->kept,s->starts,rows,s->row,(uint32_t)(wide/2),(p->c->ple_kernel-1)*p->c->ngram_size,(uint32_t)(wide/2),e));
+                TRY(lie_qcol_shift_window(p,b,s->ple_tail,s->row,rows,s->row,(uint32_t)(wide/2),(p->c->ple_kernel-1)*p->c->ngram_size,(uint32_t)(wide/2),e));
             }
             s->prepared=1;
         }

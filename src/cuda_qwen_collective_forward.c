@@ -74,26 +74,18 @@ static lie_status out_projection(lie_cuda_qwen_collective *p,lie_qcol_batch *b,c
     b->pending.branch=a.output;b->pending.inject=sub(tensor(b,LIE_QWB_INJ_A),0,(uint64_t)b->rows*p->c->hc_streams*2);b->pending_active=1;
     return LIE_OK;
 }
-/* Exact original in-place [old;new[:keep]] window update, for one State.
- * The retained control storage is private to this ordered owner. */
-lie_status lie_qcol_shift_window(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_cuda_span *window,const int32_t *kept,const int32_t *host_starts,lie_cuda_span rows,uint32_t n,uint32_t channels,uint32_t taps,uint32_t stride,lie_error *e) {
-    lie_cuda_span ptr=sub(b->flags[15],0,8),count=sub(b->flags[16],0,4),starts=sub(b->flags[17],0,8);
-    TRY(lie_qcol_fill(ptr,(uint64_t)(uintptr_t)window->data,8,p->stream,e));
-    TRY(lie_qcol_fill(count,(uint32_t)*kept,4,p->stream,e));TRY(lie_qcol_fill(starts,(uint64_t)n<<32,8,p->stream,e));
-    lie_cuda_window_shift_args a={.abi_version=1,.struct_bytes=sizeof(a),.layers=1,.streams=1,.rows=n,.max_rows=n,.channels=channels,.taps=taps,.row_stride=stride,.layer_stride=(uint64_t)n*stride,
-        .launch=p->shift,.stream=p->stream,.window_loans={window,sizeof(*window)},.kept={(void *)kept,4},.starts={(void *)host_starts,8}};
-    a.buffers[LIE_WINDOW_SHIFT_NEW]=rows;a.buffers[LIE_WINDOW_SHIFT_TABLE]=ptr;a.buffers[LIE_WINDOW_SHIFT_COUNTS]=count;a.buffers[LIE_WINDOW_SHIFT_STARTS]=starts;
-    return lie_cuda_window_shift_guard_enqueue(&a,guard(b),e);
+/* One State window has the pinned shift_windows direct operands: old, new
+ * rows and keep. The shared queue retains all three GPU loans until commit. */
+lie_status lie_qcol_shift_window(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_cuda_span window,uint32_t keep,lie_cuda_span rows,uint32_t n,uint32_t channels,uint32_t taps,uint32_t stride,lie_error *e) {
+    lie_cuda_window_shift_serial_args a={.abi_version=1,.struct_bytes=sizeof(a),.layers=1,
+        .rows=n,.max_rows=n,.keep=keep,.channels=channels,.taps=taps,.row_stride=stride,
+        .layer_stride=(uint64_t)n*stride,.launch=p->shift,.stream=p->stream,
+        .old=window,.new_rows=rows};
+    return lie_cuda_window_shift_serial_guard_enqueue(&a,guard(b),e);
 }
 static lie_status shift_one(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32_t slot,uint32_t plane,lie_cuda_span rows,uint32_t n,uint32_t channels,uint32_t taps,uint32_t stride,lie_error *e) {
-    if(p->serial_resources) {
-        if(slot || !b->serial)return LIE_INVALID;
-        lie_cuda_window_shift_serial_args a={.abi_version=1,.struct_bytes=sizeof(a),.layers=1,.rows=n,.max_rows=n,
-            .keep=(uint32_t)p->kept[0],.channels=channels,.taps=taps,.row_stride=stride,.layer_stride=(uint64_t)n*stride,
-            .launch=p->shift,.stream=p->stream,.old=p->windows[0][plane],.new_rows=rows};
-        return lie_cuda_window_shift_serial_guard_enqueue(&a,guard(b),e);
-    }
-    return lie_qcol_shift_window(p,b,&p->windows[slot][plane],p->kept+slot,p->starts[slot],rows,n,channels,taps,stride,e);
+    if(p->serial_resources && (slot || !b->serial))return LIE_INVALID;
+    return lie_qcol_shift_window(p,b,p->windows[slot][plane],(uint32_t)p->kept[slot],rows,n,channels,taps,stride,e);
 }
 /* Slice only the already produced front tensors. Splitting the original
  * prefill chain does not split/recompute front or the main layer projection. */
@@ -160,13 +152,7 @@ static lie_status gdn_prefill(lie_cuda_qwen_collective *p,lie_qcol_batch *b,cons
             TRY(copy(p,sub(cut->rec,(uint64_t)p->linear*rec_bytes,rec_bytes),mid,rec_bytes,e));
             TRY(copy(p,cut->conv_windows[p->linear],conv,conv_bytes,e));
             lie_cuda_span prefix=sub(f.buffers[LIE_GDN_IO_P],0,(uint64_t)cut->row*pw*2);
-            if(p->serial_resources) {
-                lie_cuda_window_shift_serial_args shift={.abi_version=1,.struct_bytes=sizeof(shift),.layers=1,
-                    .rows=cut->row,.max_rows=cut->row,.keep=cut->row,.channels=cw,.taps=3,.row_stride=pw,
-                    .layer_stride=(uint64_t)cut->row*pw,.launch=p->shift,.stream=p->stream,
-                    .old=cut->conv_windows[p->linear],.new_rows=prefix};
-                TRY(lie_cuda_window_shift_serial_guard_enqueue(&shift,guard(b),e));
-            } else TRY(lie_qcol_shift_window(p,b,&cut->conv_windows[p->linear],&cut->kept,cut->starts,
+            TRY(lie_qcol_shift_window(p,b,cut->conv_windows[p->linear],cut->row,
                 prefix,cut->row,cw,3,pw,e));
             TRY(prefill_part(p,b,&chain,&back,cut->row,s.rows-cut->row,mid,old,e));
             ++cut->layers;cur=1-cur;

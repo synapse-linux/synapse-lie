@@ -16,16 +16,15 @@
 #include "cuda_qwen_slots_internal.h"
 #include <pthread.h>
 #define LIE_QCOL_SLOTS 16u
-#define LIE_QCOL_FLAGS 20u
+#define LIE_QCOL_FLAGS 11u
 #define LIE_QCOL_KEPT 8u
 typedef struct lie_qcol_snapshot {
     struct lie_qcol_snapshot *next;
     uint32_t refs,slot,position,mtp_length,row,at,layers,interior,prepared;
     uint64_t device_bytes;
     lie_cuda_span rec,conv,ple_tail,tail;
-    /* Retained HOST descriptors for the original window-shift launch. */
+    /* Retained per-layer convolution windows for an interior point. */
     lie_cuda_span conv_windows[LIE_QWEN_MLX_LAYERS];
-    int32_t kept,starts[2];
     int64_t history[32];
 } lie_qcol_snapshot;
 typedef struct {
@@ -171,7 +170,7 @@ struct lie_cuda_qwen_collective {
     lie_cuda_gdn_pending_state gdn_states[LIE_QCOL_SLOTS];
     lie_cuda_span conv[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS],rec[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS];
     lie_cuda_span windows[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS+1];
-    int32_t kept[LIE_QCOL_SLOTS],starts[LIE_QCOL_SLOTS][2];
+    int32_t kept[LIE_QCOL_SLOTS];
     lie_row_pointer_loan cache[LIE_QCOL_SLOTS][LIE_QWEN_MLX_LAYERS][6];
     lie_row_tables_segment attn_segments[LIE_QCOL_SLOTS];
     lie_cuda_span attn_positions[LIE_QCOL_SLOTS];uint32_t attn_capacities[LIE_QCOL_SLOTS];
@@ -258,9 +257,9 @@ lie_status lie_qcol_replay_prepare(lie_cuda_qwen_collective *,const lie_cuda_qwe
 lie_status lie_qcol_replay_drop(lie_cuda_qwen_collective *,uint32_t,lie_error *);
 lie_status lie_qcol_replay_close(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_qcol_resume_step(lie_cuda_qwen_collective *,lie_error *);
-/* Explicit borrowed window/keep descriptors, retained by their snapshot or
- * State owner through completion. Uses the same original shift kernel. */
-lie_status lie_qcol_shift_window(lie_cuda_qwen_collective *,lie_qcol_batch *,lie_cuda_span *,const int32_t *,const int32_t *,lie_cuda_span,uint32_t,uint32_t,uint32_t,uint32_t,lie_error *);
+/* One borrowed State/snapshot window and accepted prefix on the ordered queue.
+ * Uses the direct pinned shift body without a per-window DEVICE table. */
+lie_status lie_qcol_shift_window(lie_cuda_qwen_collective *,lie_qcol_batch *,lie_cuda_span,uint32_t,lie_cuda_span,uint32_t,uint32_t,uint32_t,uint32_t,lie_error *);
 lie_status lie_qcol_policy_plan(uint32_t,uint32_t,uint64_t *,lie_error *);
 lie_status lie_qcol_policy_create(lie_cuda_qwen_collective *,lie_error *);
 /* Small DEVICE control operations. Numerical operators remain the existing

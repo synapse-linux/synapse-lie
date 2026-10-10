@@ -74,7 +74,7 @@ static int main_sample_read(void *,const void *,size_t);
 lie_status lie_cuda_index_i64_launch(const lie_cuda_index_args *a,const lie_cuda_index_sizes *z,lie_error *e) {
     (void)e;assert(z->block_threads==128 && z->thread_work==4 && a->elements==z->elements);++queued;return LIE_OK;
 }
-static uint32_t verify_device_count,verify_device_start,verify_positions[16],verify_shifts[16];
+static uint32_t verify_positions[16],verify_shifts[16];
 static unsigned draft_source_kind[16],draft_source_row[16],draft_source_count;
 static unsigned fail_completion_arm,fail_completion_observe,draft_status_fault;
 static unsigned packet_ops[16],packet_op_count,packet_fail,packet_reads,packet_queries,packet_sdk_fail,packet_bad_column;
@@ -313,10 +313,6 @@ lie_status lie_qcol_fill(lie_cuda_span s,uint64_t v,uint32_t width,void *stream,
     if(trace_on && absorb_owner)for(unsigned i=0;i<absorb_owner->options.slots;++i) {if(s.data==absorb_owner->view.states[i].mtp_pos.data) {trace_event("mtp_pos");assert(position_count<16);trace_positions[position_count++]=(uint32_t)v;}if(s.data==absorb_owner->view.states[i].pos.data)trace_event("commit");}
     if(verify_owner) {
         for(unsigned i=0;i<verify_owner->options.slots;++i)if(s.data==verify_owner->view.states[i].pos.data)verify_positions[i]=(uint32_t)v;
-        for(unsigned role=0;role<2;++role) {
-            if(s.data==verify_owner->batch[role].flags[16].data)verify_device_count=(uint32_t)v;
-            if(s.data==verify_owner->batch[role].flags[17].data)verify_device_start=(uint32_t)(v>>32);
-        }
     }
     ++queued;return fail_fill?LIE_BACKEND_FAILED:LIE_OK;
 }
@@ -343,10 +339,18 @@ lie_status lie_cuda_gdn_tree_enqueue(const lie_cuda_gdn_tree_args *a,lie_error *
 lie_status lie_cuda_gdn_tree_guard_enqueue(const lie_cuda_gdn_tree_args *a,lie_cuda_span g,lie_error *e) {require(lie_cuda_gdn_tree_guard_validate(a,g,e),e);return lie_cuda_gdn_tree_enqueue(a,e);}
 lie_status lie_cuda_window_shift_guard_enqueue(const lie_cuda_window_shift_args *a,lie_cuda_span g,lie_error *e) {
     require(lie_cuda_window_shift_guard_validate(a,g,e),e);
-    if(verify_owner && a->channels==cfg.hidden*cfg.hc_streams) {
-        unsigned slot=0;while(slot<verify_owner->options.slots && a->kept.data!=verify_owner->kept+slot)++slot;
-        assert(slot<verify_owner->options.slots && verify_device_count==(uint32_t)verify_owner->kept[slot] && verify_device_start==a->rows);
-        assert(a->rows==(uint32_t)verify_owner->starts[slot][1]);verify_shifts[slot]=a->rows;
+    ++queued;return LIE_OK;
+}
+lie_status lie_cuda_window_shift_serial_guard_enqueue(const lie_cuda_window_shift_serial_args *a,lie_cuda_span g,lie_error *e) {
+    require(lie_cuda_window_shift_serial_guard_validate(a,g,e),e);
+    if(verify_owner) {
+        unsigned plane=verify_owner->view.layout->state.linear_layers;
+        for(unsigned slot=0;slot<verify_owner->options.slots;++slot) {
+            if(a->old.data!=verify_owner->windows[slot][plane].data)continue;
+            assert(a->channels==cfg.hidden*cfg.hc_streams && a->keep==(uint32_t)verify_owner->kept[slot]);
+            verify_shifts[slot]=a->rows;
+            break;
+        }
     }
     ++queued;return LIE_OK;
 }
