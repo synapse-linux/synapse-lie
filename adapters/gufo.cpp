@@ -710,7 +710,7 @@ extern "C" lie_status lie_sequence_configure(lie_sequence *s,const lie_generatio
         return error(e,LIE_INVALID,"invalid repetition or DRY controls");
     if (o->abi_version!=LIE_GENERATION_ABI || o->struct_bytes!=sizeof(*o) || s->session->Position() ||
         !std::isfinite(o->temperature) || o->temperature<0 || o->temperature>2 ||
-        !std::isfinite(o->top_p) || o->top_p<=0 || o->top_p>1 ||
+        !std::isfinite(o->top_p) || o->top_p<0 || o->top_p>1 ||
         o->top_k<0 || !std::isfinite(o->min_p) || o->min_p<0 || o->min_p>1 ||
         !std::isfinite(o->frequency_penalty) || std::abs(o->frequency_penalty)>2 ||
         !std::isfinite(o->presence_penalty) || std::abs(o->presence_penalty)>2 || o->seed < -1)
@@ -932,9 +932,13 @@ extern "C" lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *prefi
         SteeringStep steering;auto rc=steering.prepare(s,n,e);if(rc!=LIE_OK)return rc;
         AttentionDispatchStep dispatch(&s->runtime->attention_dispatch,n>prior.size());
         if (!s->session->Sync({prefix, n}, &message)) return failed(s->runtime, e, message);
+        const auto completed=frontier(s);
+        auto confirmed=lie_sequence_check_prefill_complete(&view,&completed,n,s->session->Tokens().size(),e);
+        if(confirmed!=LIE_OK && confirmed!=LIE_CANCELLED)
+            return failed(s->runtime,e,"invalid_prefill_frontier");
         dispatch.complete(); /* Numerical completion precedes policy/output publication. */
         rc=steering.complete(s,e);if(rc!=LIE_OK)return rc;
-        return s->cancelled.load() ? error(e, LIE_CANCELLED, "cancelled after completed step") : LIE_OK;
+        return confirmed==LIE_CANCELLED || s->cancelled.load() ? error(e, LIE_CANCELLED, "cancelled after completed step") : LIE_OK;
     });
 }
 extern "C" lie_status lie_model_activation_geometry(lie_model *m,lie_activation_geometry *out,lie_error *e) {

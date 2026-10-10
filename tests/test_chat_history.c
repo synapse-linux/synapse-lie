@@ -10,7 +10,52 @@ static void refused(const lie_chat_template *input, size_t capacity) {
     assert(!lie_chat_tool_result_order(input, output, capacity));
     for (size_t i = 0; i < LIE_CHAT_MAX_MESSAGES; ++i) assert(output[i] == 12345);
 }
+static void model_order(void) {
+    lie_chat_message m[] = {
+        {LIE_CHAT_USER,"image message",13}, {LIE_CHAT_SYSTEM,"first",5},
+        {LIE_CHAT_ASSISTANT,"",0}, {LIE_CHAT_TOOL,"b",1},
+        {LIE_CHAT_SYSTEM,"second",6}, {LIE_CHAT_TOOL,"a",1},
+        {LIE_CHAT_USER,"continue",8}, {LIE_CHAT_SYSTEM,"third",5}};
+    lie_tool_call calls[] = {{.id="a",.name="lookup"},{.id="b",.name="lookup"}};
+    lie_chat_details d[8] = {0};
+    d[2]=(lie_chat_details){.calls=calls,.call_count=2};
+    d[3].tool_call_id="b";d[5].tool_call_id="a";
+    lie_chat_message saved[8];lie_chat_details saved_d[8];
+    memcpy(saved,m,sizeof(m));memcpy(saved_d,d,sizeof(d));
+    lie_chat_template input={.messages=m,.details=d,.count=8};
+    size_t order[8];const size_t expected[]={1,4,7,0,2,5,3,6};
+    refused(&input,8); // Chronological policy still rejects interrupted groups.
+    assert(lie_chat_render_order(&input,LIE_CHAT_ORDER_LEADING_SYSTEM,order,8));
+    assert(!memcmp(order,expected,sizeof(expected)));
+    assert(!memcmp(saved,m,sizeof(m))&&!memcmp(saved_d,d,sizeof(d)));
+    const char *media[8]={"image at original index zero",NULL,NULL,NULL,NULL,NULL,NULL,NULL};
+    assert(!strcmp(media[order[3]],"image at original index zero"));
+    // Refusal must not publish even a partly reordered view.
+    size_t result[8];memcpy(result,order,sizeof(order));
+    d[5].tool_call_id="unknown";
+    assert(!lie_chat_render_order(&input,LIE_CHAT_ORDER_LEADING_SYSTEM,order,8));
+    assert(!memcmp(order,result,sizeof(order)));d[5].tool_call_id="a";
+    d[4].tool_call_id="a";
+    assert(!lie_chat_render_order(&input,LIE_CHAT_ORDER_LEADING_SYSTEM,order,8));
+    assert(!memcmp(order,result,sizeof(order)));d[4].tool_call_id=NULL;
+    assert(!lie_chat_render_order(&input,(lie_chat_order_policy)9,order,8));
+    assert(!lie_chat_render_order(&input,LIE_CHAT_ORDER_LEADING_SYSTEM,order,7));
+    assert(!memcmp(order,result,sizeof(order)));
+    m[4].role=(lie_chat_role)99;
+    assert(!lie_chat_render_order(&input,LIE_CHAT_ORDER_LEADING_SYSTEM,order,8));
+    assert(!memcmp(order,result,sizeof(order)));
+    // Multiple leading system messages and histories without tools are stable.
+    input.count=2;
+    assert(lie_chat_render_order(&input,LIE_CHAT_ORDER_TOOL_RESULTS,order,8));
+    assert(order[0]==0&&order[1]==1);
+    assert(lie_chat_render_order(&input,LIE_CHAT_ORDER_LEADING_SYSTEM,order,8));
+    assert(order[0]==1&&order[1]==0);
+    m[0].role=LIE_CHAT_SYSTEM;
+    assert(lie_chat_render_order(&input,LIE_CHAT_ORDER_LEADING_SYSTEM,order,8));
+    assert(order[0]==0&&order[1]==1);
+}
 int main(void) {
+    model_order();
     lie_chat_message messages[] = {
         {LIE_CHAT_SYSTEM, "policy", 6}, {LIE_CHAT_USER, "query", 5},
         {LIE_CHAT_ASSISTANT, "", 0}, {LIE_CHAT_TOOL, "right", 5},

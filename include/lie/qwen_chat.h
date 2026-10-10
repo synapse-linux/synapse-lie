@@ -16,7 +16,8 @@ const char *lie_qwen_reasoning_close_text(void);
 const lie_reasoning_format *lie_qwen_reasoning_format(void);
 /* Native Qwen text rendering with explicit reasoning and history controls.
  * Normalized messages/tools are borrowed, unchanged and bounded independently
- * of transport. Correlation is applied before rendering; strict tools retain
+ * of transport. System messages are stably hoisted before tool correlation;
+ * original message/detail/media indices remain intact. Strict tools retain
  * the existing JSON syntax guidance. No tokenizer, model forward or Jinja VM.
  * Output storage must not overlap any input or the required/error destinations.
  * Success writes exact bytes and a trailing NUL, excluded from required.

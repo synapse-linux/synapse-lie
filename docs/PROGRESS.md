@@ -2,6 +2,49 @@
 
 # Development progress
 
+## Gufo functional updates in the shared C17 path — October 10, 2026
+
+G1 and the CPU part of G3 are implemented locally. Qwen now renders late
+system/developer instructions in stable leading order, preserving tool results,
+reasoning and original media indices. Chat/Responses keep split assistant calls
+together across those instructions. The sampler accepts `top_p=0`, merges sorted
+penalty counts and skips only vocabulary blocks whose bounds prove they cannot
+change selection. The APIs agree on nullable standard controls and identify
+invalid numerical fields; repeat/DRY defaults remain neutral.
+
+The C17 sequence policy now checks completed prefill identities, geometry and
+exact retained position before success publication. Invalid inference batch
+descriptors refuse before row access. Fifteen focused core/API CTest controls and
+five provider-host controls pass with ASan/UBSan/LeakSanitizer. The renderer
+passes 11,796 pristine byte/refusal cases; complete distribution, draw, history
+and RNG witnesses match the reference on the shared domain. The new zero boundary
+is checked separately because the old upstream reference rejects it. Native and
+fallback adapter syntax checks also pass. Initial parser-oracle and fixture-link
+failures remain in the [host receipt](development/validation/gufo-functional-host-2026-10-10.json).
+
+This is local CPU qualification. R9 remains on its frozen executable and original
+Mini/Harbor. Native constrained tools, actual asynchronous prefetch, GPU numerical
+and state ports, and C2 parity remain open in the [roadmap](BACKEND.md#current-roadmap).
+No model payload, GPU run, remote build, merge or publication is part of this slice.
+
+## Roadmap refreshed against Gufo main — October 10, 2026
+
+The [current roadmap](BACKEND.md#current-roadmap) now lists seven concrete
+upstream integration groups: message ordering, native constrained tools,
+sampling, reactive prefetch, numerical prefill, checkpoint ownership and MTP
+replay. The audit pins Gufo `a41e88da` against base `f783fedb`: 99 commits and
+331 changed paths, with focused code review rather than inherited qualification.
+The [portable audit](development/validation/gufo-main-roadmap-audit-2026-10-10.json)
+records full pins, source identities and the implementation gaps.
+
+The plan retains premature EOS, optimized C2 divergence, executor ownership and
+the corpus-walk migration through the core. It adds bounded I/O completion and
+retirement to the [prefetch slice](INFERENCE-REACTIVE.md#next-chunk-prefetch-in-the-shared-core),
+preserves the Q2 optimization chain and leaves other agents' projects outside
+this queue. The README now uses a stable roadmap link; historical dated links
+remain valid. This update changes documentation only. Original Mini r9 and its
+frozen binary continue unchanged; no GPU run, build, merge or push is performed.
+
 ## Model-declared reasoning formats — October 10, 2026
 
 The correction branch adds a bounded C17 model description for reasoning

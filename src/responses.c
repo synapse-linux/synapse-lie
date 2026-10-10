@@ -246,10 +246,11 @@ bool lie_responses_parse_history_detailed(const char *body, size_t bytes,
                         "reasoning_budget",
                         "chat_template_kwargs"};
   for (size_t i = 0; i < sizeof(keys) / sizeof(*keys); ++i)
-    /* Candidate filters, seeds and penalties use the chat contract's types;
-     * preserve explicit null so that normalization cannot silently disable them. */
+    /* Preserve sampling nulls for the shared parser: standard controls use
+     * defaults, while LIE extensions retain their explicit type checks. */
     if (json_object_object_get_ex(root, keys[i], &v) &&
-        (v || !strcmp(keys[i], "top_k") || !strcmp(keys[i], "min_p") ||
+        (v || !strcmp(keys[i], "temperature") || !strcmp(keys[i], "top_p") ||
+         !strcmp(keys[i], "top_k") || !strcmp(keys[i], "min_p") ||
          !strcmp(keys[i], "seed") || !strcmp(keys[i], "frequency_penalty") ||
          !strcmp(keys[i], "presence_penalty") ||
          !strcmp(keys[i], "repeat_penalty") || !strcmp(keys[i], "repeat_last_n") ||
@@ -377,11 +378,15 @@ bool lie_responses_parse_history_detailed(const char *body, size_t bytes,
                                  json_object_get(pending_reasoning));
           pending_reasoning = NULL;
         }
-        json_object *prior =
-            json_object_array_length(messages)
-                ? json_object_array_get_idx(
-                      messages, json_object_array_length(messages) - 1)
-                : NULL;
+        /* A Responses assistant turn may be split into multiple call items
+         * with system/developer updates between them. Keep those updates in
+         * place while finding the same unfinished assistant call group. */
+        json_object *prior = NULL;
+        for (size_t j=json_object_array_length(messages);j>0;--j) {
+          json_object *candidate=json_object_array_get_idx(messages,j-1);
+          if (literal(get(candidate,"role"),"system") || literal(get(candidate,"role"),"developer")) continue;
+          prior=candidate;break;
+        }
         json_object *prior_calls = get(prior, "tool_calls");
         if (prior_calls) {
           json_object *thought = get(m, "reasoning_content");
@@ -409,7 +414,8 @@ bool lie_responses_parse_history_detailed(const char *body, size_t bytes,
           goto fail;
         json_object *m = json_object_new_object();
         json_object_object_add(m, "role", json_object_get(get(item, "role")));
-        if (pending_reasoning) {
+        if (pending_reasoning && !literal(get(item,"role"),"system") &&
+            !literal(get(item,"role"),"developer")) {
           if (!literal(get(item, "role"), "assistant")) {
             json_object_put(m);
             goto fail;

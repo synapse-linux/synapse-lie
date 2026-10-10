@@ -8,6 +8,19 @@
 #include <string>
 #include <vector>
 static unsigned cases=0;
+static void media_order() {
+  lie_chat_message m[]={{LIE_CHAT_USER,"image",5},{LIE_CHAT_SYSTEM,"late",4},
+      {LIE_CHAT_ASSISTANT,"answer",6},{LIE_CHAT_SYSTEM,"last",4}};
+  lie_chat_template input{m,nullptr,4,nullptr,0,0,{}};
+  auto chat=lie_gufo::translate_chat(input);assert(chat);
+  auto bytes=std::make_shared<const std::vector<uint8_t>>(std::initializer_list<uint8_t>{1,2,3});
+  chat->messages[0].images.push_back({2,bytes});
+  assert(lie_gufo::order_tool_results(*chat,input));
+  assert(chat->messages[0].content=="late"&&chat->messages[1].content=="last");
+  assert(chat->messages[2].content=="image"&&chat->messages[3].content=="answer");
+  assert(chat->messages[2].images.size()==1&&chat->messages[2].images[0].offset==2&&chat->messages[2].images[0].bytes==bytes);
+  assert(chat->messages[0].images.empty()&&chat->messages[1].images.empty()&&chat->messages[3].images.empty());
+}
 static void compare_one(const lie_chat_template &input, uint32_t context) {
   auto reference = lie_gufo::translate_chat(input);
   std::optional<std::string> expected;
@@ -115,6 +128,12 @@ static void tools(){
         compare({messages, details, 7, &tool, 1, required, {}});
         // Strict guidance inserts a virtual system when the first message is user.
         compare({messages + 2, details + 2, 5, &tool, 1, required, {}});
+        // Identical content with late system messages, including a system
+        // between tool results. Metadata remains at its original index.
+        const size_t permutation[]={2,0,3,4,1,5,6};
+        lie_chat_message late[7];lie_chat_details late_details[7];
+        for(size_t i=0;i<7;++i){late[i]=messages[permutation[i]];late_details[i]=details[permutation[i]];}
+        compare({late,late_details,7,&tool,1,required,{}});
     }
 }
-int main(){plain();tools();std::cout<<"Pristine Qwen/C17 byte and refusal parity: "<<cases<<" cases PASS (NOT-INFERENCE)\n";}
+int main(){media_order();plain();tools();std::cout<<"Pristine Qwen/C17 byte and refusal parity: "<<cases<<" cases PASS (NOT-INFERENCE)\n";}

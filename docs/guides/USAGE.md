@@ -185,12 +185,17 @@ before rendering. HTTP and direct clients use that same contract. The native
 text renderer is now an owned C17 model component (`lie/qwen_chat.h`), selected
 by default with `LIE_C17_CHAT_TEMPLATE=ON`; OFF retains the previous renderer
 as a comparison control. Strict functions keep their JSON syntax guidance.
+Qwen moves late system/developer messages into the leading instruction block,
+preserving their relative order. Tool results remain paired with their calls;
+intervening instructions do not discard pending calls, reasoning or image
+attachments. Other model modules select their own rendering order.
 The tokenizer, GGUF template recognition, image-prompt renderer and model
 execution remain in the transitional provider. The new text path passes exact
 byte/refusal comparison against the pinned renderer on CPU; original-weight
 token, cache, continuation and performance gates remain pending. Existing
-recorded GPU results use their separately frozen binaries. Current thinking
-passes 11,028 pristine CPU byte/refusal cases; real-model quality and cost remain
+recorded GPU results use their separately frozen binaries. The current renderer
+passes 11,796 pristine CPU byte/refusal cases, including normalized late-message
+histories; real-model quality and cost remain
 pending.
 
 ## Directional steering
@@ -614,6 +619,11 @@ Chat accepts `n`, `stop`, `logit_bias`, `logprobs`, `top_logprobs`, and
 `top_logprobs` for optional probability reporting. Strict functions use
 `strict:true` in their definition. Unsupported schema features are errors.
 
+Both APIs accept `temperature` in 0..2 and `top_p` in 0..1. With positive
+temperature, `top_p:0` retains the highest-probability candidate in ordinary
+generation; `top_p:1` leaves nucleus filtering disabled. Invalid numerical
+controls name the offending field in `error.param`.
+
 Both APIs accept the LIE sampling extensions `top_k` (integer 0..2147483647)
 and `min_p` (number 0..1). Zero disables that filter. Null, strings, booleans and
 out-of-range values are errors. Defaults remain `temperature:0`, `top_p:1`,
@@ -626,9 +636,12 @@ curl http://127.0.0.1:8000/v1/chat/completions \
 ```
 
 Both APIs also accept `seed` (integer 0..9223372036854775807) and
-`frequency_penalty`/`presence_penalty` (finite numbers in -2..2). An omitted seed
-uses the engine default; omitted penalties are zero. Null, other types and
-out-of-range values are errors. Responses retains supplied filters, seed and
+`frequency_penalty`/`presence_penalty` (finite numbers in -2..2). An omitted or
+null standard control uses the engine policy/default; null penalties do not
+override server policy. This also applies to `temperature` and `top_p`, following
+the [OpenAI nullable request contract](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create).
+Strings, booleans and out-of-range numbers are errors. The wire seed range above
+still excludes negative seeds. Responses retains supplied filters, seed and
 penalties in completed and stored objects. The seed makes sampling repeatable
 within the qualified runtime and model; it does not promise equality across
 different models or decoding implementations.

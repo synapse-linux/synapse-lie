@@ -35,7 +35,8 @@ lie_status lie_inference_prepare(lie_inference_row *rows,size_t n,unsigned width
     return LIE_OK;
 }
 lie_status lie_inference_run(lie_inference_batch *batch,lie_error *e) {
-    if(!batch||batch->count>LIE_DECODE_MAX_ROWS||batch->selected>LIE_DECODE_MAX_ROWS)return LIE_INVALID;
+    if(!batch||batch->count>LIE_DECODE_MAX_ROWS||batch->selected>batch->count||
+       (batch->count&&!batch->rows))return LIE_INVALID;
     lie_sequence *seq[LIE_DECODE_MAX_ROWS];lie_decode_outcome out[LIE_DECODE_MAX_ROWS]={0};
     lie_mtp_outcome bursts[LIE_DECODE_MAX_ROWS]={0};uint32_t limits[LIE_DECODE_MAX_ROWS]={0};
     size_t n=0;bool mtp=false;

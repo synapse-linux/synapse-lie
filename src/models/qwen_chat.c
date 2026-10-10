@@ -163,7 +163,7 @@ static lie_status validate(const lie_chat_template *in,size_t order[LIE_CHAT_MAX
          !*in->details[i].tool_call_id))
       return refuse(e, LIE_INVALID, "invalid tool-result correlation");
   }
-    if(!lie_chat_tool_result_order(in,order,LIE_CHAT_MAX_MESSAGES))
+    if(!lie_chat_render_order(in,LIE_CHAT_ORDER_LEADING_SYSTEM,order,LIE_CHAT_MAX_MESSAGES))
         return refuse(e,LIE_INVALID,"invalid tool-result correlation");
     for(size_t i=0;i<in->tool_count;++i){const lie_chat_tool *t=&in->tools[i];
         if(!string_bound(t->name,&total)||!string_bound(t->description,&total)||
@@ -182,7 +182,7 @@ static lie_status validate(const lie_chat_template *in,size_t order[LIE_CHAT_MAX
             if(invalid)return refuse(e,LIE_INVALID,"invalid constrained tool definition");
         }
     }
-    if(*guided)*estimate+=sizeof(guide)-1+(in->messages[0].role==LIE_CHAT_SYSTEM?2:32);
+    if(*guided)*estimate+=sizeof(guide)-1+(in->messages[order[0]].role==LIE_CHAT_SYSTEM?2:32);
     return LIE_OK;
 }
 static void tools(sink *s,const lie_chat_template *in){

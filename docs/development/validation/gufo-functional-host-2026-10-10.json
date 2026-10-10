@@ -1,0 +1,660 @@
+{
+  "schema": "synapse-lie.gufo-functional-host.v1",
+  "at_utc": "2026-10-10T10:42:14.895958+00:00",
+  "scope": "Local C17/CPU parser, renderer, sampler and frontier controls plus adapter syntax; NOT-INFERENCE",
+  "branch": "feature/sampling-penalties",
+  "parent_commit": "b1c69c2df93d77a91cda5cc97cfe03eb0f4f3f14",
+  "source_files_sha256": {
+    "CMakeLists.txt": "637cdd8f8b73c84cd4cb1f8359f09b8ed0cf30e28da660155a957e02b34db3fa",
+    "adapters/gufo-state/sampling-range-edits.json": "a683f56236e50e4ba95f47d08963ea4af4cb80774bec36345b1b798788bf0434",
+    "adapters/gufo.cpp": "fc58c9fe6f0e2f7f80da84892519be6bd23d680be96f21b8ddde279a3e6e5655",
+    "adapters/gufo_chat.hpp": "2ceb63e6fef92ea62cfc8fb4e5c343c2c6b8274b75872df9fecb555fc00d8a7f",
+    "cmake/provider/Build.cmake": "a7e136642a000bb95d902a4631a875ad70a7a0d4c4ad3eed35f5577e352f8728",
+    "cmake/provider/Source.cmake": "db07a0b333afac3461c4e1ebb7d9575afd4f279f3862923ed20913a8fe8f7e14",
+    "cmake/provider/Verify.cmake": "eaf36a8a18f78af145e8bbe4f37ec3e13841f2c0f399700e9ebe52e1e2f3202a",
+    "include/lie/chat_history.h": "826523cb4f46eb7d6470e10b18d3d96b611022aa883ee0a1a116e47c03714772",
+    "include/lie/qwen_chat.h": "941b8d451f6430131044ca9600144ffcc6d67e57305a221a1ed86dbc2b2d4e3e",
+    "include/lie/sequence_policy.h": "9f1b600fa6117ef13156287521bb15d51c3d1a628be90808fec1528a03b93cf4",
+    "src/chat.c": "6ece40bf3b74f469c03626746f9e0038e35d1305737a93609779dbccbfc11e85",
+    "src/chat_history.c": "ba79a5b5bbe5b25c707d7a8318c90673f50ee26c9ef120de994178a2aee562ad",
+    "src/chat_tools.c": "167a5c1ef51d730a5d98fed21fb9213f2e989b073c6fd042c9c06d4f4a76a416",
+    "src/core_input.c": "410443afd55a0a2d95bb481aba0f85ba0da7d9a2c300b53b853b31ed235ef12f",
+    "src/inference.c": "9e76f0003a2ae9223cd69f19908194081049997548b0e3c520aa325eabf401a5",
+    "src/models/qwen_chat.c": "83ed800e1e5f309a73b9a2366acaba66b59d82a988d42d97b0efc7341c49255e",
+    "src/responses.c": "d880656d31321bd43b741dba43cd6b7efedaa2987661301abcfd4856f8bcbe9f",
+    "src/sampling.c": "770ca69e67050f384cfd56a4f2e3005cb0f7605e3d5b3d0fa58869a871e15151",
+    "src/sequence_policy.c": "62e6ca4c9c44c5863567001894362e84b280ffe5f498b4003a96f5b1beb732b5",
+    "tests/provider_contract.cmake": "c0f98e4b2dc0ba26f02201315a2be09fa76514c401b433751682ede705bd18d8",
+    "tests/test_chat.c": "c40828b7cbb23419e00ed18e5ad38dfb13a3f4b300af2e0dc9d5a827bbd78004",
+    "tests/test_chat_history.c": "382deb33e7f4c055dd79d621b44a172243fe1d6c92cc7c82cb230045ea66ca65",
+    "tests/test_gufo_sampling.cpp": "3e76eb3648998044180b2ad7a1ae19517d0371b48e5a3f8731cb3907139485ca",
+    "tests/test_inference.c": "33da965288c88591383f5b5e9cd887b25508aabb92fb3df5002046dd27eb6db0",
+    "tests/test_openai_http.c": "ae9417a31a77e7b091f12a0bd7b302dd025268d8bf76f3909d9b585045afc337",
+    "tests/test_qwen_chat.c": "4ae5d55531ee1d96dd08b662f9984eb9ca40fd4968dec4c4ea6b2efcb180b2ea",
+    "tests/test_qwen_chat_oracle.cpp": "8b2f77096405deb137b6fc06cae7316b9364897f28598878da86c7bba1bfb9b6",
+    "tests/test_sampling.c": "458307e97f2c8ea163401abd53392da30f20e71f016c572a5be7a810a6d3f8c3",
+    "tests/test_sequence_policy.c": "b65fd97248f17caccd3455784f1a9b1b3cb1f3f9f9a6fc1354ba69177c65c557"
+  },
+  "upstream": {
+    "repository": "https://github.com/gufo-org/gufo",
+    "independent_base": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "audited_main": "a41e88da229441f31b49cef5ea1cbfc5f2704dc3",
+    "message_order": "05688f94aec4ecae21ea9be0d9eb5c6516e18829",
+    "sampling_range_and_counts": "7e450e8c0bc5458d056b34675e6d7f844d0ef23f",
+    "vocabulary_bounds": "b945d0afdb26e4b790b8cb260762105e167ee1a3",
+    "optimized_q2_recipe_unchanged_sha256": "1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+    "full_main_imported": false
+  },
+  "contract": {
+    "history": "Model-selected stable leading-system ordering; original indices/media, pending results and Responses reasoning/call groups retained; old chronological helper unchanged.",
+    "sampling": "top_p in [0,1] across both APIs/core/provider arms; original double range checks before float narrowing; sorted sparse-count merge and safe unadjusted 64-token bounds.",
+    "standard_null": "temperature/top_p/seed/frequency_penalty/presence_penalty null means omitted; no penalty override bit. LIE extensions still require their explicit types.",
+    "openai_reference": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
+    "wire_seed_limitation": "0..INT64_MAX; -1 remains internal default sentinel. Full signed OpenAI seed domain is not implemented.",
+    "prefill": "Completed identity, context, vocabulary, valid/non-stopped frontier, exact position and retained count checked before success publication; valid cancellation retained.",
+    "dispatch": "Invalid cohort size, selection count or absent row array refused before row access.",
+    "existing_struct_abis_changed": false,
+    "repeat_dry_defaults_changed": false
+  },
+  "validation": {
+    "core_ctest_passed": 15,
+    "provider_host_ctest_passed": 5,
+    "asan_ubsan_leak_sanitizer": true,
+    "renderer_byte_refusal_cases": 11796,
+    "oracle_late_messages": "Compare C17 rendering against pristine renderer after model-selected stable normalization; not a full new-main oracle.",
+    "sampling_parity": "Complete distribution/draw/history/RNG output against pristine and fallback on their shared domain; biased candidate vs fallback separately.",
+    "top_p_zero": "Independent boundary controls in C17 and provider candidate/fallback; omitted from pristine old-domain parity because upstream base rejects zero.",
+    "adapter_native_and_fallback_syntax_pass": true,
+    "private_loopback_http": true,
+    "cpu_thermal_limit_c": 100
+  },
+  "retained_failures": [
+    "test-core-01 and test-chat-diagnostic-01 exit8: provisional null-refusal fixture exposed inconsistent Chat/Responses handling. Official nullable contract checked; standard null is now omission in both APIs and the fixture was corrected.",
+    "build-frontiers-01 exit2: the isolated inference test omitted reasoning/sampling libraries now required by its fake executor; explicit target dependencies added."
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/reasoning-format-host-20261010/adapter-syntax.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 69.125
+      },
+      "elapsed_s": 3.046467245556414,
+      "name": "adapter-syntax-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/adapter-syntax-01/result.json",
+      "receipt_sha256": "6bd66507c65b3138f73329588afbd0f158ec8110681e555fa45210615e6fe585",
+      "log_sha256": "82e71c41147713ee746230773d165474f9a04ffaf16eb586a9c6bb082c6a25a3"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-chat-history",
+        "test-qwen-chat",
+        "test-qwen-chat-oracle",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 62.25
+      },
+      "elapsed_s": 2.1670567505061626,
+      "name": "build-chat-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/build-chat-01/result.json",
+      "receipt_sha256": "1b599c544c5ac3a3215d591673f87db1d8aace07aaf44133ee26f23e55879be9",
+      "log_sha256": "76dec298cd07a438a4023a1d5c0bf2c796d3deaa28b1cc533e60abf43001d142"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-chat",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.625
+      },
+      "elapsed_s": 1.123408567160368,
+      "name": "build-chat-02",
+      "receipt_path": "evidence/gufo-functional-host-20261010/build-chat-02/result.json",
+      "receipt_sha256": "7778824e640d409667f156b6bb776b05fc907da1ddbf067c58e391deb23f7e84",
+      "log_sha256": "369dd7782604a9b417a883276ab1dab64d030c2d1ca99f9769c428ce722ca7b8"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-chat",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 50.875
+      },
+      "elapsed_s": 1.1240087375044823,
+      "name": "build-chat-03",
+      "receipt_path": "evidence/gufo-functional-host-20261010/build-chat-03/result.json",
+      "receipt_sha256": "b8c904b94437b49922d1de66fe17d837c6adc2d77ccccef211931837d4f78ce3",
+      "log_sha256": "06eee2cb78f37895f6b813a9851e169c3135f811f5208a8f07a21cc7b37e4880"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-chat",
+        "test-sampling",
+        "test-sampling-distribution",
+        "test-inference",
+        "test-core",
+        "test-core-events",
+        "test-openai-http",
+        "test-synthetic-server",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 61.0
+      },
+      "elapsed_s": 3.111010108143091,
+      "name": "build-final-core-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/build-final-core-01/result.json",
+      "receipt_sha256": "e19a0ad62da3e4dd048097c9ad0cdeb7f9b3b60521ff836542b9508da47e75c7",
+      "log_sha256": "b1bdee2ff90dcff57e9bba5ca3e3a1a262ba679410033a42b4152275c655fed0"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties-host",
+        "--target",
+        "candidate-controls",
+        "fallback-controls",
+        "candidate-probe",
+        "fallback-probe",
+        "reference-probe",
+        "candidate-dry-probe",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 61.75
+      },
+      "elapsed_s": 2.0674310866743326,
+      "name": "build-final-provider-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/build-final-provider-01/result.json",
+      "receipt_sha256": "4886faceeff431ee0ba074b51469c113611261fff361955398826eb3a3f65507",
+      "log_sha256": "aed51cecc6ac13e1b33ba838122a6aedff08601c1d12c2f4e23cf258b98530b3"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-sequence-policy",
+        "test-inference",
+        "test-qwen-chat-oracle",
+        "test-reasoning",
+        "test-core-events",
+        "test-openai-http",
+        "test-synthetic-server",
+        "-j1"
+      ],
+      "child_exit_code": 2,
+      "exit_code": 2,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 54.125
+      },
+      "elapsed_s": 1.0301408851519227,
+      "name": "build-frontiers-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/build-frontiers-01/result.json",
+      "receipt_sha256": "5bbd05dc24a764bb0c6f3b4c1fdd5bf022bec57cf0749b45a1bdde59eaefc18c",
+      "log_sha256": "fc5422e127321cb36244c330fd37e03bbbc8fab62c1104cfb928247b6d5bb2cc"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-sequence-policy",
+        "test-inference",
+        "test-qwen-chat-oracle",
+        "test-reasoning",
+        "test-core-events",
+        "test-openai-http",
+        "test-synthetic-server",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 69.75
+      },
+      "elapsed_s": 4.076078683137894,
+      "name": "build-frontiers-02",
+      "receipt_path": "evidence/gufo-functional-host-20261010/build-frontiers-02/result.json",
+      "receipt_sha256": "394a8f55feaa9012108c57b6556c2b347c106021c06da13b5b72eb843724de25",
+      "log_sha256": "1aa328c9e13d8fd943b85c0a47f9fd22ab730eaa25d2fd9a1a1e729f3b3d4fb4"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-chat",
+        "test-openai-http",
+        "test-synthetic-server",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.25
+      },
+      "elapsed_s": 2.0621531940996647,
+      "name": "build-nullable-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/build-nullable-01/result.json",
+      "receipt_sha256": "a34c575460a6b9909fd22a6af78a802b53a7644b6e98f96a197ca23bf4b96b56",
+      "log_sha256": "3840b87048909fc2ccaa783c95f23297fc2fc363052c68130ed9b0ff46813e85"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties-host",
+        "--target",
+        "candidate-controls",
+        "fallback-controls",
+        "candidate-probe",
+        "fallback-probe",
+        "reference-probe",
+        "candidate-dry-probe",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 79.375
+      },
+      "elapsed_s": 24.93735266942531,
+      "name": "build-provider-host-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/build-provider-host-01/result.json",
+      "receipt_sha256": "e3a5765a3963e53a9cd397a79897fb07e5c58fa8b7f0d312a9c167d6849b5200",
+      "log_sha256": "2bb406247243359823bc822d02120a96de1e99e1a54db1b99ee2a900d0aa7579"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-sampling",
+        "test-sampling-distribution",
+        "test-chat",
+        "test-core",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 55.5
+      },
+      "elapsed_s": 2.064550378359854,
+      "name": "build-sampling-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/build-sampling-01/result.json",
+      "receipt_sha256": "aabd82a8f793549ce271c5c1223b87e5a40a632706074b1343ce37aaf6e42358",
+      "log_sha256": "30b46975a4b180210aceac8453af56ffca31ddb9579988c0b15832ee824bed3c"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-j1",
+        "-R",
+        "^(c17-chat-tool-result-order|c17-qwen-chat-rendering|c17-qwen-chat-pristine-oracle)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.5
+      },
+      "elapsed_s": 1.0553598627448082,
+      "name": "test-chat-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/test-chat-01/result.json",
+      "receipt_sha256": "77bf215c579f805770185282b34c9e87360c509b808caf0a3509f2fb7ed7d4ee",
+      "log_sha256": "06d198be26a0a78b1536c8d11067c0b8b7e41547aac4e2632bd8f3c50191091f"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^chat-parser-wire$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.0
+      },
+      "elapsed_s": 1.125194575637579,
+      "name": "test-chat-diagnostic-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/test-chat-diagnostic-01/result.json",
+      "receipt_sha256": "d20307adbf631c46bc881c464b0613f44f30925a63f76d21991bab74ed0f9071",
+      "log_sha256": "5804f0d93d4477e1156e911e39afd18d7c00beca6cca4f87de6467658ceda4d8"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-j1",
+        "-R",
+        "^(chat-tool-result-order-core|c17-qwen-chat-rendering|c17-qwen-chat-pristine-oracle|c17-dense-sampling-contract|c17-sampling-distribution-contract|chat-parser-wire|core-headless-lifecycle)$"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 79.0
+      },
+      "elapsed_s": 7.271561880595982,
+      "name": "test-core-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/test-core-01/result.json",
+      "receipt_sha256": "9b58c67c77a5ce5f9698cd37782b9a60b2c0898367f43cf2ff119b9ffbe07e89",
+      "log_sha256": "a191523453d411b4d2e3fa64d0d81ba1eceb46e09e7bd59bc709253562cc10c7"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-j1",
+        "-R",
+        "^(chat-tool-result-order-core|c17-qwen-chat-rendering|c17-qwen-chat-pristine-oracle|c17-dense-sampling-contract|c17-sampling-distribution-contract|chat-parser-wire|core-headless-lifecycle|native-provider-source-paths|native-provider-verification)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 73.5
+      },
+      "elapsed_s": 14.554977136664093,
+      "name": "test-core-02",
+      "receipt_path": "evidence/gufo-functional-host-20261010/test-core-02/result.json",
+      "receipt_sha256": "e187df9c251d0fb575583ee6160a43ef0629e27fcaf1b11513933a85a85391c4",
+      "log_sha256": "762b77c0d2611aef3e27c354a51e3eba60a3ad5abe2da5191f5b0cd29e3f85ec"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(chat-tool-result-order-core|c17-qwen-chat-rendering|c17-qwen-chat-pristine-oracle|c17-dense-sampling-contract|c17-sampling-distribution-contract|chat-parser-wire|core-headless-lifecycle|native-provider-source-paths|native-provider-verification|sequence-policy-frontiers|inference-reactive-contract|core-reasoning-channel-history|core-semantic-events|openai-generation-state-http|openai-generation-state-mtp-http)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 88.5
+      },
+      "elapsed_s": 39.554434314370155,
+      "name": "test-core-final-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/test-core-final-01/result.json",
+      "receipt_sha256": "ed6b6583f0da70f79c1a85b985a50d3e45ae56f7f6e100822c597ecb2a568775",
+      "log_sha256": "6bf81df62afd9b0c430ac6bcf45db663a892b9ed50ea95b1a9881699a93e129f"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-j1",
+        "-R",
+        "^(sequence-policy-frontiers|inference-reactive-contract|c17-qwen-chat-pristine-oracle|core-reasoning-channel-history|core-semantic-events|openai-generation-state-http|openai-generation-state-mtp-http)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 51.375
+      },
+      "elapsed_s": 25.228870602324605,
+      "name": "test-frontiers-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/test-frontiers-01/result.json",
+      "receipt_sha256": "e6a98ade3e2725d426ef9c196652c28c591346ee8073db794d7988de687ba6c7",
+      "log_sha256": "37296931e583f436d56ebf4c68a1754dc94a573ebf2aa38275e98c17d8a3c52c"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties-host",
+        "--output-on-failure",
+        "-R",
+        "^(candidate-controls|fallback-controls|complete-sampling-reference-parity|complete-biased-sampling-parity|candidate-dry-integration)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 89.125
+      },
+      "elapsed_s": 62.75427398271859,
+      "name": "test-provider-final-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/test-provider-final-01/result.json",
+      "receipt_sha256": "4b750ba5eef61d4c93b6e41c503738779fc215c56aa6b0d8906bf50dade7c275",
+      "log_sha256": "a6b62c67f9432025d569a92a30acd049ef71a39872a74c53b248f02a6d77305a"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "ctest",
+        "--test-dir",
+        "build-penalties-host",
+        "--output-on-failure",
+        "-j1",
+        "-R",
+        "^(candidate-controls|fallback-controls|complete-sampling-reference-parity|complete-biased-sampling-parity|candidate-dry-integration)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 88.875
+      },
+      "elapsed_s": 61.96593470685184,
+      "name": "test-provider-host-01",
+      "receipt_path": "evidence/gufo-functional-host-20261010/test-provider-host-01/result.json",
+      "receipt_sha256": "e920a5824a185804bb778cd426d5d14e74e142dcf1b60394f4bd7c5e7d16d87a",
+      "log_sha256": "d843fe159677a04ebf03885f4430c3f43265eec8225adb76fcceeb5008f832f6"
+    }
+  ],
+  "witnesses": [
+    {
+      "suite": "parity",
+      "arm": "CANDIDATE",
+      "exit_code": 0,
+      "bytes": 11427957,
+      "sha256": "34b53e96fafc09e72f53ec9161d9148e9c9f7a5ad1caf900e0ddc7fac7429331",
+      "archive": "evidence/gufo-functional-host-20261010/probe-witnesses/parity-CANDIDATE.txt.gz",
+      "archive_sha256": "2bd577e7b12c3357849b880bd2c10584d8567c367e2caca614f258fb60853142"
+    },
+    {
+      "suite": "parity",
+      "arm": "FALLBACK",
+      "exit_code": 0,
+      "bytes": 11427957,
+      "sha256": "34b53e96fafc09e72f53ec9161d9148e9c9f7a5ad1caf900e0ddc7fac7429331",
+      "archive": "evidence/gufo-functional-host-20261010/probe-witnesses/parity-FALLBACK.txt.gz",
+      "archive_sha256": "2bd577e7b12c3357849b880bd2c10584d8567c367e2caca614f258fb60853142"
+    },
+    {
+      "suite": "parity",
+      "arm": "REFERENCE",
+      "exit_code": 0,
+      "bytes": 11427957,
+      "sha256": "34b53e96fafc09e72f53ec9161d9148e9c9f7a5ad1caf900e0ddc7fac7429331",
+      "archive": "evidence/gufo-functional-host-20261010/probe-witnesses/parity-REFERENCE.txt.gz",
+      "archive_sha256": "2bd577e7b12c3357849b880bd2c10584d8567c367e2caca614f258fb60853142"
+    },
+    {
+      "suite": "biased-parity",
+      "arm": "CANDIDATE",
+      "exit_code": 0,
+      "bytes": 9286776,
+      "sha256": "d4c212748174ae443b31b7e5845e84df7f82e53202da325cf1b5e7fe7a0967e2",
+      "archive": "evidence/gufo-functional-host-20261010/probe-witnesses/biased-parity-CANDIDATE.txt.gz",
+      "archive_sha256": "ff813d8019a629b806086a7f899fa03ac13b62646b0f13de1224d8837c783a99"
+    },
+    {
+      "suite": "biased-parity",
+      "arm": "REFERENCE",
+      "exit_code": 0,
+      "bytes": 9286776,
+      "sha256": "d4c212748174ae443b31b7e5845e84df7f82e53202da325cf1b5e7fe7a0967e2",
+      "archive": "evidence/gufo-functional-host-20261010/probe-witnesses/biased-parity-REFERENCE.txt.gz",
+      "archive_sha256": "ff813d8019a629b806086a7f899fa03ac13b62646b0f13de1224d8837c783a99"
+    }
+  ],
+  "raw_evidence": "evidence/gufo-functional-host-20261010",
+  "excluded": [
+    "GPU/model execution",
+    "remote build",
+    "Mini/Harbor changes",
+    "active r9 runtime changes",
+    "merge/push"
+  ],
+  "remaining": [
+    "G2 native constrained tool grammar",
+    "G3 GPU penalty reduction and measured cost",
+    "G4 actual asynchronous prefetch and completion ownership",
+    "G5 numerical ports",
+    "G6 asynchronous checkpoint borrowing/capture",
+    "G7 seeded MTP state port",
+    "optimized C2 parity",
+    "matching original-model continuation and performance qualification"
+  ]
+}

@@ -85,8 +85,33 @@ static void completed_frontiers(void) {
     assert(lie_sequence_check_decode(&s,4,ids,1,0,UINT32_MAX,&e)==LIE_OK);
     assert(lie_sequence_check_decode(&s,4,ids,2,0,0,&e)==LIE_BACKEND_FAILED);
 }
+static void completed_prefill(void) {
+    lie_sequence_frontier before=row(0),after=before;lie_error e={0};
+    after.position=8;
+    assert(lie_sequence_check_prefill_complete(&before,&after,8,8,&e)==LIE_OK);
+    after.cancelled=1;
+    assert(lie_sequence_check_prefill_complete(&before,&after,8,8,&e)==LIE_CANCELLED);
+    after.position=7;
+    assert(lie_sequence_check_prefill_complete(&before,&after,8,8,&e)==LIE_BACKEND_FAILED);
+    after=before;
+    // An exact restored boundary is a valid completed no-op.
+    assert(lie_sequence_check_prefill_complete(&before,&after,4,4,&e)==LIE_OK);
+    assert(lie_sequence_check_prefill_complete(&before,&after,4,3,&e)==LIE_BACKEND_FAILED);
+    after.model=&other_model;
+    assert(lie_sequence_check_prefill_complete(&before,&after,4,4,&e)==LIE_BACKEND_FAILED);
+    after=before;after.sequence=&identities[1];
+    assert(lie_sequence_check_prefill_complete(&before,&after,4,4,&e)==LIE_BACKEND_FAILED);
+    after=before;after.valid=0;
+    assert(lie_sequence_check_prefill_complete(&before,&after,4,4,&e)==LIE_BACKEND_FAILED);
+    after=before;after.context++;
+    assert(lie_sequence_check_prefill_complete(&before,&after,4,4,&e)==LIE_BACKEND_FAILED);
+    before.position=0;after=before;after.position=1;
+    assert(lie_sequence_check_prefill_complete(&before,&after,1,1,&e)==LIE_OK);
+    before.position=UINT32_MAX-1;before.context=UINT32_MAX;after=before;after.position++;
+    assert(lie_sequence_check_prefill_complete(&before,&after,UINT32_MAX,UINT32_MAX,&e)==LIE_OK);
+}
 int main(void) {
-    batch_admission();prefix_frontiers();completed_frontiers();
+    batch_admission();prefix_frontiers();completed_frontiers();completed_prefill();
     puts("C17 sequence policy: CPU admission/frontier controls passed; no inference");
     return 0;
 }

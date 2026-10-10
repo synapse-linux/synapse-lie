@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "../src/core_input.h"
 #include "lie/chat.h"
+#include "lie/chat_history.h"
 #include "lie/responses.h"
 #include "lie/wire.h"
 #include "lie/worker.h"
@@ -14,6 +15,44 @@ static void rejects(const char *body) {
     lie_chat_request r; char error[256];
     assert(!lie_chat_parse(body,strlen(body),"m",&r,error));
     assert(error[0] && !r.count);
+}
+static void late_system_tools(void) {
+  const char *chat="{\"model\":\"m\",\"messages\":["
+    "{\"role\":\"user\",\"content\":\"query\"},"
+    "{\"role\":\"assistant\",\"content\":null,\"tool_calls\":["
+    "{\"id\":\"a\",\"type\":\"function\",\"function\":{\"name\":\"read\",\"arguments\":\"{}\"}},"
+    "{\"id\":\"b\",\"type\":\"function\",\"function\":{\"name\":\"read\",\"arguments\":\"{}\"}}]},"
+    "{\"role\":\"system\",\"content\":\"first\"},"
+    "{\"role\":\"tool\",\"tool_call_id\":\"b\",\"content\":\"B\"},"
+    "{\"role\":\"developer\",\"content\":\"second\"},"
+    "{\"role\":\"tool\",\"tool_call_id\":\"a\",\"content\":\"A\"}]}";
+  const char *responses="{\"model\":\"m\",\"input\":["
+    "{\"role\":\"user\",\"content\":\"query\"},"
+    "{\"type\":\"reasoning\",\"summary\":[{\"type\":\"summary_text\",\"text\":\"plan\"}]},"
+    "{\"role\":\"system\",\"content\":\"first\"},"
+    "{\"type\":\"function_call\",\"call_id\":\"a\",\"name\":\"read\",\"arguments\":\"{}\"},"
+    "{\"role\":\"developer\",\"content\":\"second\"},"
+    "{\"type\":\"function_call\",\"call_id\":\"b\",\"name\":\"read\",\"arguments\":\"{}\"},"
+    "{\"type\":\"function_call_output\",\"call_id\":\"b\",\"output\":\"B\"},"
+    "{\"role\":\"system\",\"content\":\"third\"},"
+    "{\"type\":\"function_call_output\",\"call_id\":\"a\",\"output\":\"A\"}]}";
+  const size_t orders[2][7]={{2,4,0,1,5,3},{1,3,5,0,2,6,4}};
+  for(unsigned api=0;api<2;++api){
+    const char *body=api?responses:chat;lie_chat_request *r=malloc(sizeof(*r));assert(r);char error[256];
+    assert(api?lie_responses_parse(body,strlen(body),"m",r,error):lie_chat_parse(body,strlen(body),"m",r,error));
+    assert(r->count==6+api);
+    size_t assistant=api?2:1;assert(r->details[assistant].call_count==2);
+    assert(!strcmp(r->details[assistant].calls[0].id,"a")&&!strcmp(r->details[assistant].calls[1].id,"b"));
+    if(api)assert(!strcmp(r->details[assistant].reasoning_content,"plan"));
+    lie_chat_template input={.messages=r->messages,.details=r->details,.count=r->count};size_t order[7];
+    assert(lie_chat_render_order(&input,LIE_CHAT_ORDER_LEADING_SYSTEM,order,7));
+    assert(!memcmp(order,orders[api],r->count*sizeof(*order)));
+    assert(!strcmp(r->messages[order[r->count-2]].content,"A")&&!strcmp(r->messages[order[r->count-1]].content,"B"));
+    lie_chat_free(r);free(r);
+  }
+  rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"},"
+    "{\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"a\",\"type\":\"function\",\"function\":{\"name\":\"read\",\"arguments\":\"{}\"}}]},"
+    "{\"role\":\"system\",\"content\":\"late\"}]}");
 }
 static void rejected_parameter(void) {
     lie_chat_request *r = malloc(sizeof(*r));
@@ -107,12 +146,17 @@ static void sampling_filters(void) {
         ",\"top_k\":-1", ",\"top_k\":2147483648", ",\"top_k\":18446744073709551615",
         ",\"top_k\":1.0", ",\"top_k\":true", ",\"top_k\":null", ",\"top_k\":\"5\"",
         ",\"min_p\":-0.01", ",\"min_p\":1.01", ",\"min_p\":1e999",
-        ",\"min_p\":NaN", ",\"min_p\":true", ",\"min_p\":null", ",\"min_p\":\"0.05\""
+        ",\"min_p\":NaN", ",\"min_p\":true", ",\"min_p\":null", ",\"min_p\":\"0.05\"",
+        ",\"top_p\":-1e-50", ",\"top_p\":1.0000000001", ",\"min_p\":1.0000000001",
+        ",\"temperature\":2.0000000001", ",\"temperature\":-1e-50",
+        ",\"top_p\":true", ",\"top_p\":1e999", ",\"temperature\":true"
     };
     const char *valid[] = {"", ",\"top_k\":5,\"min_p\":0.05",
-                           ",\"top_k\":2147483647,\"min_p\":1"};
-    const int32_t expected_k[] = {0, 5, INT32_MAX};
-    const double expected_p[] = {0, .05, 1};
+                           ",\"top_k\":2147483647,\"min_p\":1", ",\"top_p\":0",
+                           ",\"top_p\":1e-50", ",\"temperature\":null,\"top_p\":null"};
+    const int32_t expected_k[] = {0, 5, INT32_MAX, 0, 0, 0};
+    const double expected_p[] = {0, .05, 1, 0, 0, 0};
+    const double expected_top_p[] = {1, 1, 1, 0, 1e-50, 1};
     for (size_t api = 0; api < 2; ++api) {
         bool (*parse)(const char *,size_t,const char *,lie_chat_request *,char *) =
             api ? lie_responses_parse : lie_chat_parse;
@@ -121,14 +165,35 @@ static void sampling_filters(void) {
             snprintf(body,sizeof(body),"%.*s%s}",(int)strlen(prefixes[api])-1,prefixes[api],valid[i]);
             assert(parse(body,strlen(body),"m",&r,error));
             assert(r.generation.top_k==expected_k[i] && r.generation.min_p==expected_p[i]);
+            assert(r.generation.top_p==expected_top_p[i]);
+            assert(r.generation.temperature==0);
             assert(r.generation.abi_version==LIE_GENERATION_ABI);
+            lie_core_request request,owned;lie_core_request_init(&request);
+            request.generation=r.generation;request.kind=LIE_INPUT_TEXT;request.text="x";request.text_bytes=1;
+            void *storage=NULL;
+            assert(lie_core_input_copy(&request,&owned,&storage));
+            assert(owned.generation.top_p==expected_top_p[i]);
+            free(storage);
             lie_chat_free(&r);
         }
         for (size_t i = 0; i < sizeof(invalid)/sizeof(*invalid); ++i) {
             char body[512], error[256]; lie_chat_request r;
             snprintf(body,sizeof(body),"%.*s%s}",(int)strlen(prefixes[api])-1,prefixes[api],invalid[i]);
-            assert(!parse(body,strlen(body),"m",&r,error));
+            bool accepted=parse(body,strlen(body),"m",&r,error);
+            if(accepted)fprintf(stderr,"Unexpected sampling admission (API %zu): %s\n",api,invalid[i]);
+            assert(!accepted);
             assert(error[0] && !r.count);
+            // Both transports preserve the named field for finite range and
+            // type errors. Invalid JSON itself intentionally has no parameter.
+            if(!strstr(invalid[i],"NaN")&&!strstr(invalid[i],"1e999")){
+                char *parameter=NULL;
+                assert(!(api?lie_responses_parse_history_detailed(body,strlen(body),"m",NULL,&r,error,&parameter):
+                             lie_chat_parse_detailed(body,strlen(body),"m",&r,error,&parameter)));
+                assert(parameter);
+                const char *start=invalid[i]+2,*end=strchr(start,'"');
+                assert(end&&strlen(parameter)==(size_t)(end-start)&&!memcmp(parameter,start,(size_t)(end-start)));
+                free(parameter);
+            }
         }
     }
 }
@@ -141,18 +206,19 @@ static void seeded_generation_controls(void) {
     const char *valid[] = {
         "", ",\"seed\":0,\"frequency_penalty\":-2,\"presence_penalty\":2",
         ",\"seed\":123,\"frequency_penalty\":-1,\"presence_penalty\":1.5",
-        ",\"seed\":9223372036854775807,\"frequency_penalty\":0.25,\"presence_penalty\":-0.5"
+        ",\"seed\":9223372036854775807,\"frequency_penalty\":0.25,\"presence_penalty\":-0.5",
+        ",\"seed\":null,\"frequency_penalty\":null,\"presence_penalty\":null"
     };
-    const int64_t seeds[] = {-1, 0, 123, INT64_MAX};
-    const double frequency[] = {0, -2, -1, .25}, presence[] = {0, 2, 1.5, -.5};
+    const int64_t seeds[] = {-1, 0, 123, INT64_MAX, -1};
+    const double frequency[] = {0, -2, -1, .25, 0}, presence[] = {0, 2, 1.5, -.5, 0};
     const char *invalid[] = {
         ",\"seed\":-1", ",\"seed\":1.0", ",\"seed\":true",
-        ",\"seed\":null", ",\"seed\":\"123\"", ",\"seed\":9223372036854775808",
+        ",\"seed\":\"123\"", ",\"seed\":9223372036854775808",
         ",\"seed\":18446744073709551615", ",\"seed\":1e999",
-        ",\"frequency_penalty\":null", ",\"frequency_penalty\":true",
+        ",\"frequency_penalty\":true",
         ",\"frequency_penalty\":\"1\"", ",\"frequency_penalty\":-2.01",
         ",\"frequency_penalty\":2.01", ",\"frequency_penalty\":1e999",
-        ",\"presence_penalty\":null", ",\"presence_penalty\":false",
+        ",\"presence_penalty\":false",
         ",\"presence_penalty\":\"1\"", ",\"presence_penalty\":-2.01",
         ",\"presence_penalty\":2.01", ",\"presence_penalty\":1e999"
     };
@@ -168,7 +234,9 @@ static void seeded_generation_controls(void) {
             assert(r.generation.seed==seeds[i]);
             assert(r.generation.frequency_penalty==frequency[i]);
             assert(r.generation.presence_penalty==presence[i]);
-            if (api && i) {
+            assert(r.generation.penalties.set ==
+                   ((i>0 && i<4) ? (LIE_PENALTY_FREQUENCY|LIE_PENALTY_PRESENCE) : 0));
+            if (api && i>0 && i<4) {
                 json_object *original=NULL, *value=NULL;
                 assert(json_object_object_get_ex(r.json_owner,"lie_response",&original));
                 assert(json_object_object_get_ex(original,"seed",&value));
@@ -178,6 +246,13 @@ static void seeded_generation_controls(void) {
                 assert(json_object_get_double(value)==frequency[i]);
                 assert(json_object_object_get_ex(original,"presence_penalty",&value));
                 assert(json_object_get_double(value)==presence[i]);
+            }
+            if (api && i==4) {
+                json_object *original=NULL, *value=NULL;
+                assert(json_object_object_get_ex(r.json_owner,"lie_response",&original));
+                assert(json_object_object_get_ex(original,"seed",&value) && !value);
+                assert(json_object_object_get_ex(original,"frequency_penalty",&value) && !value);
+                assert(json_object_object_get_ex(original,"presence_penalty",&value) && !value);
             }
             lie_chat_free(&r);
         }
@@ -260,6 +335,7 @@ static void reasoning_requests(void) {
           "],\"chat_template_kwargs\":{\"enable_thinking\":1}}");
 }
 int main(void) {
+  late_system_tools();
     rejected_parameter();
   reasoning_requests();
   sampling_filters();

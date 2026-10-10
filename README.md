@@ -13,9 +13,8 @@ and a [native C17 Qwen text renderer](docs/guides/USAGE.md#chat-template).
 Model modules declare their [reasoning format](docs/reference/ABI.md#model-declared-reasoning-format)
 for the shared parser and complete forced-close path.
 Gufo still owns model execution and controller state. The current
-[backend roadmap](docs/BACKEND.md#current-roadmap--2026-10-08-utc) covers the
-sampler integration and qualification; full executor ownership is the
-architectural destination.
+[backend roadmap](docs/BACKEND.md#current-roadmap) covers executor ownership,
+reactive prefetch, upstream improvements and the remaining qualification.
 
 **Development status:** text inference is tested with Qwen3.8 Flash Next
 (Unsloth UD-Q4_K_XL) on AMD Strix Halo (`gfx1151`) and Strix Point (`gfx1150`).

@@ -16,12 +16,14 @@ struct Chat {
     std::vector<gufo::tokenization::ChatMessage> messages;
     std::vector<gufo::tokenization::ChatTool> tools;
 };
-// Qwen's pinned template omits call IDs. Apply the shared C17 correlation
-// view after attaching images by original message index, before rendering.
+// Qwen's pinned template omits call IDs and requires leading system messages.
+// Select its stable system/correlation view after attaching images by ORIGINAL
+// message index. Entire message objects move, including their attached media.
 inline bool order_tool_results(Chat &chat, const lie_chat_template &input) {
     std::array<size_t, LIE_CHAT_MAX_MESSAGES> order;
     if (chat.messages.size() != input.count ||
-        !lie_chat_tool_result_order(&input, order.data(), order.size())) return false;
+        !lie_chat_render_order(&input, LIE_CHAT_ORDER_LEADING_SYSTEM,
+                               order.data(), order.size())) return false;
     bool changed = false;
     for (size_t i = 0; i < input.count; ++i) changed |= order[i] != i;
     if (!changed) return true;

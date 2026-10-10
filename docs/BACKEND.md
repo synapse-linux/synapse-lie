@@ -11,7 +11,91 @@ acceptable as an **explicit transitional implementation**, not something to
 rename and claim as an owned backend. Do not require a big-bang rewrite before
 learning from real workloads; do not let the prototype define the final limits.
 
-## Current roadmap — 2026-10-10 UTC
+<a id="current-roadmap--2026-10-06-utc"></a>
+<a id="current-roadmap--2026-10-08-utc"></a>
+<a id="current-roadmap--2026-10-10-utc"></a>
+
+## Current roadmap
+
+Updated October 10, 2026. This queue covers the shared core and the current Qwen
+integration. DGX Spark, GLM, additional model ports and the separate evaluator
+remain with their respective owners. Their implementation work is not duplicated
+here. HTTP, `lie-bench` and future direct clients must use the same C17 engine
+policy, scheduling, state and metrics contracts.
+
+### Work order and remaining gates
+
+1. **Finish the admitted Q2 task qualification and resolve existing failures.**
+   Original Mini Core-19 r9 is running with its frozen executable and stops at
+   the first failure. Premature EOS remains open. The optimized provider's C2
+   output diverges from C1 at token index 22; C4 and dependent controls were not
+   reached. A C1 Terminal Bench pass cannot close that parity gate. Keep the
+   complete qualified Q2 optimization chain in every candidate composition.
+2. **Complete functional compatibility in C17.** G1 and the CPU portion of G3
+   now pass the [host controls](development/validation/gufo-functional-host-2026-10-10.json).
+   Native constrained tools (G2), GPU penalty reduction and original-model
+   qualification remain open. Keep neutral repeat/DRY defaults and model-declared
+   reasoning formats. Rebuild consumers together before model checks; keep
+   Mini/Harbor unchanged.
+3. **Continue executor ownership and reactive completion.** Advance R2/R3 in
+   the [reactive plan](INFERENCE-REACTIVE.md#ordered-implementation-slices) and implement
+   the completion boundary needed by G4 prefetch, with bounded buffer ownership.
+   The inference owner remains one thread. An I/O pool may overlap reads with
+   GPU work; forwarding a blocking `WaitRead()` through a future does not complete
+   the asynchronous contract. The admitted synchronous path remains a reference.
+4. **Port numerical and state improvements selectively.** G5–G7 use narrow
+   model/device operations under C17 ownership. Preserve the Q2 kernels and
+   qualify Q2 and UD-Q4 separately. CPU implementation can advance during r9;
+   original-weight, GPU and performance acceptance requires a subsequent
+   coordinated window. Source-only work does not qualify a speedup.
+5. **Move the primary corpus-walk through the shared core.** Add a core probe
+   exposing preparation, prefill, capture, restore/replay and reactive decode.
+   Preserve physical input IDs, exact advancing frontiers, serial PP, concurrent
+   TG and separate restore/replay timing. Today the default walk calls the
+   backend/sequence/inference executor directly; only `--suite core` uses the
+   core request API. The independent evaluator remains design-only here.
+6. **Qualify the combined implementation before broader comparisons.** After
+   functional and parity gates, run matched context/concurrency measurements
+   through 1M with a Gufo reference using the same corpus/EOS contract. Retain
+   the existing open steering-quality, temperature/sampling, long-context HTTP,
+   fault/resource and MTP/vision interaction gates at their recorded source
+   scopes. Compare PP, TG, request latency and memory separately. Complete task
+   qualification for the changed runtime after its functional gates; r9's
+   receipts continue to describe its frozen runtime only.
+
+### Gufo improvements to integrate
+
+The source audit compares our upstream base `f783fedb` with Gufo `a41e88da`
+(October 10): **99 commits and 331 changed paths**. These counts are an inventory,
+not 99 missing features. The [pinned audit](development/validation/gufo-main-roadmap-audit-2026-10-10.json)
+records the selected changes and LIE differences at the audit checkpoint.
+The table below also records subsequent local implementation; CPU qualification
+does not close original-model or performance gates.
+
+| ID | Improvement and upstream source | LIE integration and acceptance |
+| --- | --- | --- |
+| G1 | Mid-conversation system/developer messages ([#449](https://github.com/gufo-org/gufo/pull/449)). | **Implemented locally; CPU/sanitizer controls pass.** Qwen selects stable leading-system order; Chat/Responses preserve late instructions, tool groups, reasoning and media indices. The pristine byte/refusal oracle passes 11,796 cases. Rebuilt original-model continuation remains open. |
+| G2 | Constrained tools in native model syntax ([#441](https://github.com/gufo-org/gufo/pull/441)); literal markers inside reasoning ([#361](https://github.com/gufo-org/gufo/pull/361)). | Replace the constrained-path JSON tool wrapper with a model-declared grammar. Audit marker-aware tokenization and existing reasoning separation. Cover strict/required/named tools, JSON/SSE, history and literal marker content. |
+| G3 | Sampling boundaries and faster penalty/vocabulary scans ([#332](https://github.com/gufo-org/gufo/pull/332), [#415](https://github.com/gufo-org/gufo/pull/415)). | **CPU implementation and parity controls pass.** `top_p=0`, ordered penalty scans and safe block skipping are implemented; wire doubles are checked before narrowing, standard nullable controls agree across APIs and errors name the parameter. Full distribution/draw/history/RNG witnesses match the reference in the shared domain; DRY, masks and tie tests pass. GPU penalty reduction and measured cost remain open. |
+| G4 | Next-chunk n-gram prefetch and selective reader wakeups ([#470](https://github.com/gufo-org/gufo/pull/470)). | Implement the [reactive prefetch slice](INFERENCE-REACTIVE.md#next-chunk-prefetch-in-the-shared-core), with bounded memory, ready notifications and stale-state rejection. Measure exposed I/O waits and mixed-request latency; keep physical outputs unchanged. |
+| G5 | Faster prefill projections/attention/indexer; AR final-layer pruning; chunk-boundary correction; mapped n-gram staging and GDN/SSM reductions ([#421](https://github.com/gufo-org/gufo/pull/421), [#463](https://github.com/gufo-org/gufo/pull/463), [#470](https://github.com/gufo-org/gufo/pull/470), [#485](https://github.com/gufo-org/gufo/pull/485)). | Preserve runtime `--prefill-chunk`. Correct dense/sparse boundaries before qualifying 4096-token chunks. Check full logits/IDs at boundaries and tails, restore and C1/C2/C4, then repeated matched PP/TG and memory. AR already exists in LIE; these optimize its execution. |
+| G6 | Reduced checkpoint copying and correct borrowed live frontiers ([#445](https://github.com/gufo-org/gufo/pull/445), [#476](https://github.com/gufo-org/gufo/pull/476)). | Audit equivalent lifetimes in LIE's own cache, then add asynchronous capture/borrowing where useful. Keep DS4-compatible state identity/serialization and optional SSD persistence; test cancellation, restore, eviction and buffer retirement. |
+| G7 | Seeded MTP replay, residual validity and catch-up boundaries ([#330](https://github.com/gufo-org/gufo/pull/330), [#485](https://github.com/gufo-org/gufo/pull/485)). | Extend owned state contracts for valid residuals, rewind and predictor catch-up. Qualify seeded RAM/SSD restart, rejection/rollback and AR/MTP transitions. The current AR-only task run cannot exercise this change. |
+
+G4/G5 share the chunk-boundary work; larger chunks must not be enabled merely
+because more scratch fits. The audited Gufo source retains **32 n-gram readers**;
+the PR's older 128-reader description is not the merged implementation. Pool
+size is a measured I/O policy, not a definition of reactive execution.
+
+Gufo's new cache framework still lists model adapters and the serving switchover
+as proposed at this pin. It is a design reference, not a production cache to
+copy into LIE. Decode PR #518 is outside the audited main. Neither its claimed
+gain nor upstream performance numbers qualify this Q2 composition.
+
+## Recorded implementation and qualification history
+
+The following entries retain their checkpoint-specific status and old queue
+numbers. The current queue is the roadmap above.
 
 The current correction branch also replaces the Qwen-specific reasoning stream
 decoder with a [model-declared C17 format](reference/ABI.md#model-declared-reasoning-format).
@@ -1030,7 +1114,7 @@ The earlier MTP and vision branches were integrated from `7d85b2f` and
 `806a790`. The shared contracts remain model-neutral; only the explicitly
 recorded Qwen numerical binding is qualified.
 
-These limits describe the evidence already collected. The numbered queue above
+These limits describe the evidence already collected. The [current roadmap](#current-roadmap)
 defines this thread's tasks; this table does not assign additional broad campaigns.
 
 | Component | Implementation and recorded evidence | Recorded qualification limits |

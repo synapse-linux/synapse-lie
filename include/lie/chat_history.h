@@ -16,6 +16,18 @@ extern "C" {
  * insufficient capacity, order remains untouched. */
 bool lie_chat_tool_result_order(const lie_chat_template *input,
                                 size_t *order, size_t capacity);
+typedef enum {
+    LIE_CHAT_ORDER_TOOL_RESULTS = 0,
+    LIE_CHAT_ORDER_LEADING_SYSTEM = 1
+} lie_chat_order_policy;
+/* Model-selected rendering policy. LEADING_SYSTEM stably moves system messages
+ * to the front before correlating tool groups; developer roles are normalized
+ * to system by the request parser. Other models retain chronological order.
+ * Every returned index addresses the ORIGINAL messages/details/media arrays.
+ * Ownership, non-overlap and atomic refusal rules above also apply here. */
+bool lie_chat_render_order(const lie_chat_template *input,
+                           lie_chat_order_policy policy,
+                           size_t *order, size_t capacity);
 #ifdef __cplusplus
 }
 #endif

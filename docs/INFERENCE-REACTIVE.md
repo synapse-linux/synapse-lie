@@ -164,7 +164,63 @@ The adapter supplies copied neutral frontiers and retains the same numerical
 calls. C1/C2/C4/C8 control fixtures, reasoning/HTTP regressions and sanitizers
 pass without GPU use. Session storage and numerical operations still belong to
 the provider; this is not R2 completion or a repair of the optimized Q2 C2 drift.
+The next local increment also checks completed prefill position, retained token
+count, model/sequence identity and geometry before publishing success. A completed
+but cancelled operation retains its numerical frontier and reports cancellation;
+malformed completion fails the backend. The inference dispatcher now rejects an
+absent row array or impossible cohort size before reading rows. Focused sanitized
+frontier, core and HTTP controls pass; these checks neither add device asynchrony
+nor repair the outstanding optimized-provider C2 divergence.
 Original-weight checks are deferred while the frozen Core-19 runtime runs.
+
+### Next-chunk prefetch in the shared core
+
+**Planned, not implemented by this source audit.** Roadmap
+[G4/G5](BACKEND.md#gufo-improvements-to-integrate) incorporate the next-chunk
+reader and boundary corrections from Gufo
+[#470](https://github.com/gufo-org/gufo/pull/470), at audited main `a41e88da`.
+While the GPU computes prompt chunk N, the reader prepares the n-gram weight
+rows for the already-known prompt chunk N+1. This overlaps independent work;
+it does not require speculative output tokens or CPU model forward.
+
+The upstream implementation retains blocking `WaitRead()`/`FinishPrefetch()`
+joins. The current LIE `lie_sequence_prefill()` also returns after completion.
+Porting the reader alone can improve overlap inside that call, but the shared
+owner needs an explicit pending/ready boundary to serve other ready work while
+data is unavailable. Build the CPU planning, ownership and I/O fixtures alongside
+R2; connect completion through the R3 ticket contract. This slice does not
+require completing every model port first and does not by itself complete R3.
+
+| Responsibility | Planned contract |
+| --- | --- |
+| Model planning | Produce an immutable, bounded row-read plan from physical tokens and n-gram history. Bind weight identity and required output geometry; do not mutate live sequence history when speculation starts. |
+| Core admission | Reserve staging bytes and a ticket before reads begin. Start with one bounded next-chunk buffer per admitted executor operation and one compute batch in flight. No per-request thread creation or unbounded read-ahead. |
+| I/O completion | A shared, bounded pool posts completion to the core wakeup queue. Readers perform I/O and byte preparation only. Model execution, state mutation and GPU submission remain with the single inference owner. |
+| Consumption | Claim rows only when tokens, history, weight identity and ticket generation match. A late prefetch makes that job pending; unrelated ready work can progress. An absent or mismatched prefetch uses the ordinary demand-read path. |
+| Cancellation and restore | Invalidate the claim on cancellation, rewind, restore or model replacement. Retain buffers until in-flight reads and device consumers retire; discard stale completions without changing current state. |
+| Budget and fairness | Demand reads take precedence over optional lookahead. Preserve decode progress and runtime chunk changes. A cache hit or changed next chunk must not leave a speculative buffer indefinitely charged. |
+
+Keep the initial reader count at the measured Halo control, **32**, and expose
+any later tuning as an engine policy shared by direct clients and HTTP. The
+128-reader figure in the original PR prose is superseded by its merged source;
+DGX's separate SSD participant count is not a Halo default. Worker count,
+request concurrency and GPU batch width are distinct observations.
+
+Acceptance is layered:
+
+- CPU CTest and ASan/UBSan: delayed/failed reads, bounded admission, reused and
+  stale tickets, cancellation/restore, runtime chunk changes, interleaved
+  sessions, shutdown and exactly-once buffer retirement. Use deterministic
+  fixtures, not timing sleeps, to prove the owner can service another event.
+- Original weights: identical input IDs, required rows, full logits and output
+  IDs with prefetch on/off, including tails and the dense/sparse attention
+  boundary. Preserve RAM/SSD state and the complete optimized Q2 provider.
+  C2/C4 acceptance depends on resolving the known provider parity failure.
+- Matched performance: separate cold/warm I/O, useful and discarded prefetched
+  bytes, exposed data waits, peak staging, owner delay and mixed-request latency.
+  PP/TG use the existing completed-work ledger; overlapping I/O and GPU intervals
+  are not added together. Qualify 2048/4096 chunks only after numerical boundary
+  checks, and retain per-model regressions even if another workload improves.
 
 ### Proposed completion and resource contract
 

@@ -1,0 +1,236 @@
+{
+  "schema": "synapse-lie.gufo-roadmap-audit.v1",
+  "audit_date": "2026-10-10",
+  "scope": "Pinned read-only source audit and roadmap update; no upstream changes imported by this document, no build or new GPU qualification.",
+  "pins": {
+    "upstream_repository": "https://github.com/gufo-org/gufo",
+    "base": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "audited_main": "a41e88da229441f31b49cef5ea1cbfc5f2704dc3",
+    "lie_source": "b1c69c2df93d77a91cda5cc97cfe03eb0f4f3f14"
+  },
+  "inventory": {
+    "commits_since_base": 99,
+    "changed_blob_paths": 331,
+    "complete_tree_lists": true,
+    "compare_api_file_list_capped_at": 300,
+    "review_scope": "Complete commit/path inventory with focused review of Qwen/runtime changes; not exhaustive code qualification."
+  },
+  "preserve": {
+    "optimized_q2_recipe": "adapters/gufo-state/qwen-q2-optimized-edits.json",
+    "optimized_q2_recipe_sha256": "1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+    "engine_policy": "C17 shared core for HTTP and direct clients; model/device-specific operations behind owned contracts.",
+    "sampling_defaults": "Repeat/DRY remain neutral.",
+    "ssd_persistence": "Optional; preserve DS4-compatible serialization and explicit numerical state identities."
+  },
+  "roadmap": [
+    {
+      "id": "G1",
+      "state": "open",
+      "area": "Model-specific message ordering",
+      "upstream": [
+        {
+          "number": 449,
+          "commit": "05688f94aec4ecae21ea9be0d9eb5c6516e18829",
+          "title": "fix(server): hoist mid-conversation system messages to the leading block (#449)",
+          "url": "https://github.com/gufo-org/gufo/pull/449"
+        }
+      ],
+      "finding": "Qwen text rendering refuses system/developer messages after an ordinary turn.",
+      "integration": "C17 renderer order view; preserve original indices and tool correlation.",
+      "dependencies": []
+    },
+    {
+      "id": "G2",
+      "state": "open",
+      "area": "Native constrained tool grammar and reasoning markers",
+      "upstream": [
+        {
+          "number": 441,
+          "commit": "21d6e64f137f6bcbc5a8bf63f900cab648188df7",
+          "title": "fix(server): keep tool calls in native model syntax (#441)",
+          "url": "https://github.com/gufo-org/gufo/pull/441"
+        },
+        {
+          "number": 361,
+          "commit": "2ab0c4b70ffec6be8c306a6ed299acef76c903e7",
+          "title": "fix(server): keep literal tool markers inside constrained reasoning (#361)",
+          "url": "https://github.com/gufo-org/gufo/pull/361"
+        }
+      ],
+      "finding": "Strict tool generation still uses a JSON wrapper; existing native parsing and reasoning separation require equivalence checks, not wholesale replacement.",
+      "integration": "Model-declared grammar and rendered-span tokenization review; parser/stream/history fixtures.",
+      "dependencies": [
+        "G1"
+      ]
+    },
+    {
+      "id": "G3",
+      "state": "open",
+      "area": "Sampling boundaries and reductions",
+      "upstream": [
+        {
+          "number": 332,
+          "commit": "7e450e8c0bc5458d056b34675e6d7f844d0ef23f",
+          "title": "perf(qwen-flash): accelerate greedy penalties and fix sampling ranges (#332)",
+          "url": "https://github.com/gufo-org/gufo/pull/332"
+        },
+        {
+          "number": 415,
+          "commit": "b945d0afdb26e4b790b8cb260762105e167ee1a3",
+          "title": "perf(sampling): skip vocabulary blocks that cannot change the selected tokens (#415)",
+          "url": "https://github.com/gufo-org/gufo/pull/415"
+        }
+      ],
+      "finding": "C17 validation rejects top_p=0 and adjusted logits use per-token penalty binary search; newer vocabulary-block reductions and GPU sparse penalties are not ported.",
+      "integration": "C17 range/ordered-scan/block-bound changes; independent sampling oracle and separate GPU reduction gate.",
+      "dependencies": []
+    },
+    {
+      "id": "G4",
+      "state": "open",
+      "area": "Core reactive next-chunk prefetch",
+      "upstream": [
+        {
+          "number": 470,
+          "commit": "47b639159315fcdba17e6a144d67e273de9ead6e",
+          "title": "perf(qwen-flash): 4096-token prefill chunks with an overlapped n-gram gather (#470)",
+          "url": "https://github.com/gufo-org/gufo/pull/470"
+        }
+      ],
+      "finding": "Current sequence prefill is completed-return; retained n-gram reader lacks next-chunk prefetch. Upstream prefetch still contains blocking joins.",
+      "integration": "Bounded immutable read plans, core completion tickets, ready events and buffer retirement; source planning can proceed alongside R2, owner nonblocking acceptance requires the R3 boundary.",
+      "dependencies": [
+        "R2 ownership slice",
+        "R3 completion boundary",
+        "G5 chunk-boundary correctness before larger chunks"
+      ]
+    },
+    {
+      "id": "G5",
+      "state": "open",
+      "area": "Prefill numerical and staging changes",
+      "upstream": [
+        {
+          "number": 421,
+          "commit": "653a31830447be5068a448a0284e43669d52f436",
+          "title": "perf(qwen-flash): faster prefill projections, attention and indexer (#421)",
+          "url": "https://github.com/gufo-org/gufo/pull/421"
+        },
+        {
+          "number": 463,
+          "commit": "33d1b208a72e9664fdc1267ae1c0d465cfb9b8f9",
+          "title": "perf(qwen-flash): reduce prefill work at long context (#463)",
+          "url": "https://github.com/gufo-org/gufo/pull/463"
+        },
+        {
+          "number": 470,
+          "commit": "47b639159315fcdba17e6a144d67e273de9ead6e",
+          "title": "perf(qwen-flash): 4096-token prefill chunks with an overlapped n-gram gather (#470)",
+          "url": "https://github.com/gufo-org/gufo/pull/470"
+        },
+        {
+          "number": 485,
+          "commit": "fd747a51951ccd09eda20de5c34313670dc9b9d3",
+          "title": "perf(qwen-flash): accelerate prefill and MTP catch-up (#485)",
+          "url": "https://github.com/gufo-org/gufo/pull/485"
+        }
+      ],
+      "finding": "The retained Q2 composition does not include these later upstream packages.",
+      "integration": "Compose with all retained Q2 kernels; preserve runtime chunk policy; qualify attention boundaries, tails, full logits/IDs, restore and repeated PP/TG/memory.",
+      "dependencies": [
+        "Known C2 parity gate before C2/C4 performance claims"
+      ]
+    },
+    {
+      "id": "G6",
+      "state": "open",
+      "area": "Checkpoint copies and live frontier ownership",
+      "upstream": [
+        {
+          "number": 445,
+          "commit": "82711d8c8ceb8bda9024914b6e7ac8495ba41742",
+          "title": "perf(qwen): avoid flash-next prompt checkpoint copies (#445)",
+          "url": "https://github.com/gufo-org/gufo/pull/445"
+        },
+        {
+          "number": 476,
+          "commit": "7def5adcb8b2e13262eeed8bfc98d81a040cd84f",
+          "title": "fix(cache): keep a live frontier when a branch restores its borrowed checkpoint (#476)",
+          "url": "https://github.com/gufo-org/gufo/pull/476"
+        }
+      ],
+      "finding": "LIE uses its own C17 prefix cache rather than Gufo ContinuationCache; copying an upstream cache patch is not direct integration.",
+      "integration": "Audit equivalent ownership first; use asynchronous capture/borrowing only with retained lifetimes, DS4-compatible payload and explicit cache identity.",
+      "dependencies": [
+        "Core completion and resource contracts for asynchronous capture"
+      ]
+    },
+    {
+      "id": "G7",
+      "state": "open",
+      "area": "MTP residual validity and seeded replay",
+      "upstream": [
+        {
+          "number": 330,
+          "commit": "a917b790df8d5fd98205abddd3b7c1afd0ca9458",
+          "title": "fix(qwen-flash): preserve seeded MTP replay across cache reuse (#330)",
+          "url": "https://github.com/gufo-org/gufo/pull/330"
+        },
+        {
+          "number": 485,
+          "commit": "fd747a51951ccd09eda20de5c34313670dc9b9d3",
+          "title": "perf(qwen-flash): accelerate prefill and MTP catch-up (#485)",
+          "url": "https://github.com/gufo-org/gufo/pull/485"
+        }
+      ],
+      "finding": "Residual-validity/kv-only catch-up contracts are absent from the current adapter/state recipe; AR-only r9 does not exercise MTP.",
+      "integration": "Model-neutral residual/rewind/restore contracts with seeded RAM/SSD and rejection/catch-up qualification.",
+      "dependencies": [
+        "Owned model/state boundary"
+      ]
+    }
+  ],
+  "source_controls": {
+    "reader_count": {
+      "head_path": "src/models/qwen38_flash_next/ngram.cpp",
+      "head_sha256": "7c296c49fd019d105d2174da2e902658af5307b17b45910d98b50c8d312c2737",
+      "merged_workers": 32,
+      "lie_rule": "max(1,min(32,hardware_concurrency))",
+      "limitation": "PR470 prose still describes 128 readers; merged/audited code keeps 32."
+    },
+    "new_cache_framework": {
+      "head_path": "docs/cache-redesign/cards/README.md",
+      "head_sha256": "0bc812b9bb8e3fdbd36b50a091455d30f3d7e6f5f81e01c05d5a0b64b26ebbdf",
+      "not_wired_at_pin": [
+        14,
+        15,
+        16,
+        17,
+        19,
+        20
+      ],
+      "interpretation": "Adapters, serving switchover and end-to-end acceptance remain proposed; do not attribute production behavior to this framework."
+    },
+    "decode_pr_518": "Outside audited main; not included as an implemented upstream requirement or a qualified speedup."
+  },
+  "existing_open_gates": [
+    "Premature EOS, including physical token spelling versus prefill boundaries.",
+    "Optimized Q2 C2 output drift at zero-based index22; C4 and dependent controls not reached.",
+    "Original-weight rebuilt consumer qualification for model-declared reasoning formats.",
+    "Default corpus-walk migration through a phased core API preserving physical IDs, frontiers, serial PP, reactive TG and separate restore/replay timing.",
+    "Recorded steering, temperature/sampling, MTP/vision interactions, faults/resources and long-context HTTP/performance scopes."
+  ],
+  "active_benchmark": {
+    "run": "halo-original-core19-q2-full-20261010-r9",
+    "manifest_sha256": "a1f094bedff89daa897522d8588cb3e040ae169e4483fd6b24672417192d649c",
+    "source": "c9f686f7fdb143220a141cbf2c3f4486a73b9b68",
+    "policy": "Original Mini/Harbor, one attempt per task, C1, stop on first failure; frozen runtime remains unchanged.",
+    "acceptance_limit": "Does not qualify C2/C4, MTP or new source added after the frozen build."
+  },
+  "evidence": {
+    "detailed_local_audit": "evidence/gufo-main-gap-audit-20261010/report.json",
+    "detailed_local_audit_sha256": "ce103440ebc40f22ad3f2a7988cc73285d4d8b4b1a41ca8141a5b36a82874fd8",
+    "changed_paths_sha256": "ab7a72b232d0d7ce5510f42bed0c0ebed68c09d39cb2eb9fb6fcccf2ae1c5808",
+    "independent_upstream_inputs": "evidence/gufo-main-gap-audit-20261010/{inputs,detail-inputs,raw-inputs}.json"
+  }
+}

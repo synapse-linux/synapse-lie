@@ -51,6 +51,22 @@ runtime file override. A provider adding configurable templates must bind the
 format to its state/cache identity before enabling reuse. DS4KVC wire framing
 and the current Qwen numerical cache identity are unchanged.
 
+## Model-selected history ordering
+
+`lie_chat_render_order` adds an allocation-free C17 rendering view without
+changing message, generation or executor layouts. A model explicitly selects
+chronological tool correlation or stable leading-system ordering. Qwen selects
+the latter. Returned indices always address the original message/detail/media
+arrays; input storage is not mutated. Capacity, unknown policy and invalid
+history refuse atomically. The existing `lie_chat_tool_result_order` entry point
+retains its chronological semantics.
+
+Chat/Responses admit system/developer updates between pending tool results.
+Responses also keeps reasoning and parallel function-call items together across
+those updates. User/assistant interruptions and incomplete result groups still
+refuse. The renderer, rather than the transport or scheduler, selects the final
+model order. Future model modules can retain their own ordering rules.
+
 ## Repetition and DRY controls
 
 Generation ABI **4**, core request ABI **11**, generation-policy ABI **3** and
@@ -67,6 +83,21 @@ and copies every string. Frequency/presence bits distinguish explicit zero from
 an omitted value; existing direct callers with nonzero generation values still
 override defaults. Changes to a core policy affect later admissions only.
 HTTP is a projection of these same controls, with no network-owned sampler state.
+
+`top_p` admits finite values in `[0,1]` throughout request admission, the adapter
+and both transitional sampler arms. Zero keeps the highest-ranked `min_keep`
+candidates (at least one); it does not disable the filter. HTTP checks the parsed
+double before provider float conversion. Standard optional `temperature`,
+`top_p`, `seed`, frequency and presence controls accept null as omission; a null
+penalty does not set an override bit. LIE extensions retain their explicit type
+requirements. The wire seed range remains `0..INT64_MAX`; `-1` is the internal
+default sentinel, so negative OpenAI seeds are still outside this contract.
+
+The C17 sampler merges sorted sparse penalty counts during each ascending scan.
+An unadjusted 64-token block may be skipped only when its finite maximum cannot
+improve the retained candidate; blocks with penalties, bias or DRY still execute
+their full checks. RNG, normalization order, tie rules and error semantics remain
+covered by the [host parity receipt](../development/validation/gufo-functional-host-2026-10-10.json).
 
 `lie/dry.h` ABI 1 owns bounded token history, reverse-Z scratch, compiled breaker
 records and per-token penalties. It accepts prompt and committed generated IDs,
@@ -96,6 +127,14 @@ IDs, context, chunk size, validity and cancellation before submission. Batch
 admission verifies every row, duplicate handles, model identity, output budgets
 and forced-token reservations before atomically publishing the active row map.
 Cancelled rows retain their cohort identity but consume no dispatch slot.
+
+`lie_sequence_check_prefill_complete` checks the returned cumulative position,
+retained token count, model/sequence identity, context, vocabulary and valid
+non-stopped frontier. A malformed frontier is a backend failure, even if the
+operation was also cancelled; a valid completed cancellation returns CANCELLED.
+The transitional provider calls it after numerical synchronization and before
+completion publication. No-op synchronization of an exactly restored prefix is
+allowed. The caller still owns the snapshots and all provider storage.
 
 Completed AR/MTP output is checked for token range, reserved output, stop flags
 and exact position advancement before publication. Capacity arithmetic cannot

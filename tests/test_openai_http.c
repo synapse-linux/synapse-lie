@@ -868,9 +868,10 @@ static void sampling_filters_http(const char *api) {
                       ",\"min_p\":-0.01", ",\"min_p\":1.01",
                       ",\"min_p\":true", ",\"min_p\":null",
                       ",\"seed\":-1", ",\"seed\":1.0", ",\"seed\":true",
-                      ",\"seed\":null", ",\"seed\":9223372036854775808",
-                      ",\"frequency_penalty\":null", ",\"frequency_penalty\":2.01",
-                      ",\"presence_penalty\":null", ",\"presence_penalty\":-2.01"};
+                      ",\"seed\":9223372036854775808",
+                      ",\"frequency_penalty\":2.01", ",\"presence_penalty\":-2.01",
+                      ",\"top_p\":-1e-50", ",\"top_p\":1.0000000001",
+                      ",\"temperature\":2.0000000001"};
   for (size_t endpoint = 0; endpoint < 2; ++endpoint) {
     char body[1024];
     snprintf(body, sizeof(body), "%s,\"top_k\":5,\"min_p\":0.05,\"seed\":123,"
@@ -899,10 +900,22 @@ static void sampling_filters_http(const char *api) {
       json_object_put(stored);
     }
     json_object_put(j);
+    snprintf(body, sizeof(body), "%s,\"store\":false,\"temperature\":null,\"top_p\":null,"
+             "\"seed\":null,\"frequency_penalty\":null,\"presence_penalty\":null}", prefixes[endpoint]);
+    j = json_transfer(api, paths[endpoint], "POST", body, 200);
+    json_object_put(j);
+    snprintf(body, sizeof(body), "%s,\"store\":false,\"top_p\":0}", prefixes[endpoint]);
+    j = json_transfer(api, paths[endpoint], "POST", body, 200);
+    json_object_put(j);
     for (size_t i = 0; i < sizeof(bad)/sizeof(*bad); ++i) {
       snprintf(body, sizeof(body), "%s%s}", prefixes[endpoint], bad[i]);
       j = json_transfer(api, paths[endpoint], "POST", body, 400);
       require(field(j, "error") != NULL, "invalid filter error object");
+      const char *start=bad[i]+2, *end=strchr(start,'"');
+      const char *parameter=json_object_get_string(field(field(j,"error"),"param"));
+      require(end && parameter && strlen(parameter)==(size_t)(end-start) &&
+                  !memcmp(parameter,start,(size_t)(end-start)),
+              "invalid sampling error identifies parameter");
       json_object_put(j);
     }
   }

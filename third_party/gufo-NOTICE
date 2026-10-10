@@ -7,6 +7,17 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- Stable model-selected system-message ordering in lie/chat_history.h and the
+  Qwen renderer follows official Gufo 05688f94aec4ecae21ea9be0d9eb5c6516e18829
+  (PR449), independently reviewed against pinned base f783fedb. Original message
+  indices, media ownership and transport normalization remain LIE contracts.
+- Sampling range and vocabulary-scan improvements follow official Gufo
+  7e450e8c0bc5458d056b34675e6d7f844d0ef23f (PR332) and
+  b945d0afdb26e4b790b8cb260762105e167ee1a3 (PR415), MIT. LIE's C17 sampler uses
+  an ordered penalty cursor and guarded raw-block bounds while retaining its
+  DRY/bias/error semantics. sampling-range-edits.json records the exact
+  top_p=0 provider change; the GPU penalty reduction is not imported here.
+  Full upstream main, DS4 and sibling artifacts are not imported by this slice.
 - Complete native schema_frontend orchestration follows the independently pinned
   Gufo compiler/factory visitation, leaf registration and publication sequence.
   First-party C17 code composes the previously attributed schema/grammar modules,

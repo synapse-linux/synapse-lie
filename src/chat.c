@@ -77,6 +77,7 @@ bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_i
                                .top_p = 1,
                                .seed = -1};
   const char *why = "invalid_json";
+  const char *failure_parameter = NULL;
   json_object *root = NULL;
   if (!model_id)
     goto fail;
@@ -122,16 +123,23 @@ bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_i
   const double lo[] = {0, 0, -2, -2, 0}, hi[] = {2, 1, 2, 2, 1};
   for (size_t i = 0; i < sizeof(keys) / sizeof(*keys); ++i)
     if (json_object_object_get_ex(root, keys[i], &v)) {
+      /* OpenAI's optional standard controls admit null as an omitted value.
+       * LIE's min_p extension still requires a number when supplied. */
+      if (!v && i < 4)
+        continue;
+      failure_parameter = keys[i];
       if ((!json_object_is_type(v, json_type_double) &&
            !json_object_is_type(v, json_type_int)) ||
           !isfinite(json_object_get_double(v)))
         goto fail;
       double x = json_object_get_double(v);
-      if (x < lo[i] || x > hi[i] || (i == 1 && x == 0))
+      /* Validate the wire double before the provider's float conversion. */
+      if (x < lo[i] || x > hi[i])
         goto fail;
       *values[i] = x;
       if (i==2) out->generation.penalties.set|=LIE_PENALTY_FREQUENCY;
       if (i==3) out->generation.penalties.set|=LIE_PENALTY_PRESENCE;
+      failure_parameter = NULL;
     }
   const char *bad_penalty=NULL;
   if (!parse_penalties(root,&out->generation,&bad_penalty)) {
@@ -139,16 +147,20 @@ bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_i
     goto fail;
   }
   if (json_object_object_get_ex(root, "top_k", &v)) {
+    failure_parameter = "top_k";
     if (!json_object_is_type(v, json_type_int) || json_object_get_int64(v) < 0 ||
         json_object_get_uint64(v) > INT32_MAX)
       goto fail;
     out->generation.top_k = (int32_t)json_object_get_int64(v);
+    failure_parameter = NULL;
   }
-  if (json_object_object_get_ex(root, "seed", &v)) {
+  if (json_object_object_get_ex(root, "seed", &v) && v) {
+    failure_parameter = "seed";
     if (!json_object_is_type(v, json_type_int) || json_object_get_int64(v) < 0 ||
         json_object_get_uint64(v) > INT64_MAX)
       goto fail;
     out->generation.seed = json_object_get_int64(v);
+    failure_parameter = NULL;
   }
   why = "invalid_store";
   if (json_object_object_get_ex(root, "store", &v)) {
@@ -370,6 +382,9 @@ bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_i
   error[0] = 0;
   return true;
 fail:
+  if (parameter && failure_parameter && !*parameter &&
+      !(*parameter = strdup(failure_parameter)))
+    why = "allocation_failed";
   if (root)
     json_object_put(root);
   lie_chat_free(out);

@@ -52,6 +52,17 @@ lie_status lie_sequence_check_prefill(const lie_sequence_frontier *s,
         return refuse(e,LIE_INVALID,"prefill token outside vocabulary");
     return LIE_OK;
 }
+lie_status lie_sequence_check_prefill_complete(const lie_sequence_frontier *before,
+    const lie_sequence_frontier *after,size_t count,size_t retained,lie_error *e) {
+    if(!before||!after||!before->sequence||!before->model||!before->valid||
+       before->stopped||before->cancelled||!count||!before->vocab||
+       count<before->position||count>before->context||retained!=count||
+       after->sequence!=before->sequence||after->model!=before->model||
+       after->context!=before->context||after->vocab!=before->vocab||
+       !after->valid||after->stopped||after->position!=count)
+        return refuse(e,LIE_BACKEND_FAILED,"invalid_prefill_frontier");
+    return after->cancelled ? refuse(e,LIE_CANCELLED,"cancelled after completed prefill") : LIE_OK;
+}
 lie_status lie_sequence_check_decode(const lie_sequence_frontier *s,
     uint32_t limit,const int32_t *tokens,size_t emitted,uint32_t stopped,
     uint32_t position,lie_error *e) {
