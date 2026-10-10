@@ -2,6 +2,7 @@
 /* Original TensorFold State.snapshot/restore/copy_prefix and cut_snapshot,
  * bound to the independent serial State. Numerical bodies retain provenance. */
 #include "cuda_qwen_serial_internal.h"
+#include "lie/cuda_qwen_cache_prefix.h"
 #include <cuda_runtime_api.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -168,19 +169,21 @@ lie_status lie_cuda_qwen_serial_kept_restore(lie_cuda_qwen_serial *p,lie_cuda_qw
 }
 static lie_status prefix(lie_cuda_qwen_serial *p,const lie_cuda_qwen_serial_kept *s,lie_error *e) {
     const lie_cuda_qwen_slot_view *to=p->resources->state_view.states,*from=s->owner->resources->state_view.states;
-    const lie_cuda_qwen_slot_layout *l=&p->resources->layout.state.state;
+    lie_cuda_qwen_cache_prefix_args args={
+        .abi_version=LIE_CUDA_QWEN_CACHE_PREFIX_ABI,.struct_bytes=sizeof(args),
+        .position=s->value.position,.mtp_length=s->value.mtp_length,
+        .index_ratio=p->compute.c->index_ratio,
+        .source_position=s->owner->compute.positions[0],
+        .source_mtp_length=s->owner->compute.mtp_positions[0],
+        .destination_capacity=p->options.resources.capacity,
+        .source_layout=&s->owner->resources->layout.state.state,
+        .destination_layout=&p->resources->layout.state.state,
+        .source=from,.destination=to,.stream=p->compute.stream};
     /* Transfer the retained asynchronous fault before any copied State can be
      * qualified by a later sampler. This is LIE lifetime/fault accounting,
      * separate from original State.copy_prefix numerical payload. */
     p->drained=0;TRY(lie_qcol_sticky(guard(p),guard(s->owner),1,p->compute.stream,e));
-    for(uint32_t li=0;li<l->attention_layers+l->has_mtp;++li) {
-        uint32_t mtp=li==l->attention_layers,n=mtp?s->value.mtp_length:s->value.position;if(!n)continue;
-        const lie_cuda_span *dst=mtp?to->head_cache:to->cache[li],*src=mtp?from->head_cache:from->cache[li];
-        for(unsigned f=0;f<6;++f)if(l->cache_planes[f].block_rows) {
-            uint32_t rows=f==5?n/p->compute.c->index_ratio:n;
-            TRY(copy(p,dst[f],src[f],(uint64_t)rows*l->cache_planes[f].element_bytes,e));
-        }
-    }
+    TRY(lie_cuda_qwen_cache_prefix_enqueue(&args,e));
     return restore(p,s,e);
 }
 lie_status lie_cuda_qwen_serial_kept_copy_to(lie_cuda_qwen_serial *p,lie_cuda_qwen_serial_kept *s,lie_error *e) {

@@ -3,9 +3,10 @@
 
 ## Shared cache-prefix copy in patched MLX collective fork — 2026-10-10
 
-The collective fork now submits valid K/V, scale, index and complete pooled
-prefix rows through the shared C17 cache-prefix operation already used by
-ModelOpt. It checks the full source/destination layout and byte extents before
+The collective fork and independent serial kept-State copy now submit valid
+K/V, scale, index and complete pooled prefix rows through the shared C17
+cache-prefix operation already used by ModelOpt. It checks the full
+source/destination layout and byte extents before
 queuing any GPU copy, while preserving the pinned Python FLOOR pool boundary
 and the collective's stream/order. The active 1:1 roadmap remains **28 checked,
 21 open**: successful reuse, mixed-request resume and GPU/error-path ownership

@@ -355,10 +355,10 @@ and the text frontend on their separate tracks.
 - [ ] Match interior kept-point snapshot, prefix reuse and resume transitions.
   Fork failure now attempts to return the spare slot and force-shrink it, then
   drops the protected snapshot reference as pinned `prefixes.slot_for` does;
-  cleanup failure remains observable. The collective fork now calls the shared
-  C17 cache-prefix operation used by other model families: it validates all
-  source/destination planes before queuing copies and keeps Python's FLOOR
-  complete-pooled-block boundary. Successful
+  cleanup failure remains observable. Collective and independent serial forks
+  now call the shared C17 cache-prefix operation used by other model families:
+  it validates all source/destination planes before queuing copies and keeps
+  Python's FLOOR complete-pooled-block boundary. Successful
   reuse, mixed-request resume and GPU/error-path qualification remain open.
 - [ ] Build the entire current source coherently, then run focused CTest and
   ASan/UBSan for changed lifetime, parser and metrics boundaries.
