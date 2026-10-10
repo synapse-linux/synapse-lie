@@ -21,6 +21,13 @@ int main(void) {
         CHECK(p.tokens==tokens[t] && p.context==contexts[c]);
         CHECK(p.bytes[GB_FF_GATE]==(size_t)tokens[t]*8*2048*4);
         CHECK(p.bytes[GB_EXPERT]>=(size_t)tokens[t]*8*4096*4);
+#if LIE_GLM53_HC_FUSED_PREFILL
+        uint32_t target=512u/tokens[t];if(!target)target=1;if(target>128)target=128;
+        uint32_t target_cols=(16384u+target-1u)/target;
+        uint32_t chunk_cols=((target_cols+255u)/256u)*256u;
+        uint32_t chunks=(16384u+chunk_cols-1u)/chunk_cols;
+        CHECK(p.bytes[GB_SCRATCH]>=(size_t)tokens[t]*chunks*25u*4u);
+#endif
         if(tokens[t]>16) {
             uint32_t prefix=contexts[c]<2048?contexts[c]:2048;
             lie_glm53_mha_plan mha;

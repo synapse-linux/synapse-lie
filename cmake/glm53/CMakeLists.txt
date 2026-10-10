@@ -12,6 +12,7 @@ option(LIE_GLM53_QWEN_PROJECTIONS "Explicit unqualified Qwen Q8_1 projection can
 option(LIE_GLM53_GPU_SCOPES "Explicit completed-token GPU submission scope candidate" OFF)
 option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical candidate" OFF)
 option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
+option(LIE_GLM53_HC_FUSED_PREFILL "Experimental Kyojin two-pass fused original-BF16 mHC prefill" OFF)
 option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
 option(LIE_GLM53_KYOJIN_KDA_DECODE_GROUP "Group original-Q8 KDA decode input projections under one prepared activation" OFF)
 option(LIE_GLM53_KDA_BLOCK_INVERSE "Experimental Kyojin-style block-16 KDA triangular solve" OFF)
@@ -55,6 +56,9 @@ if(LIE_GLM53_MTP AND (NOT LIE_GLM53_BENCH OR NOT LIE_GLM53_BATCH_PREFILL))
 endif()
 if(LIE_GLM53_BF16_GROUP8 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Eight-token BF16 grouping requires batched prefill")
+endif()
+if(LIE_GLM53_HC_FUSED_PREFILL AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "Fused mHC prefill requires explicit batched prefill")
 endif()
 if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
   message(FATAL_ERROR "Input-scaled index refinement requires matrix scorer")
@@ -211,6 +215,7 @@ add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/state_layout.c")
 target_include_directories(lie_glm53 PUBLIC "${LIE_ROOT}/include")
 target_compile_definitions(lie_glm53 PUBLIC
+  LIE_GLM53_HC_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_FUSED_PREFILL}>
   LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
   LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>
   LIE_GLM53_IQ2_PAIR_ADAPTIVE=$<BOOL:${LIE_GLM53_IQ2_PAIR_ADAPTIVE}>
@@ -255,6 +260,7 @@ if(LIE_GLM53_HIP)
   find_package(Threads REQUIRED)
   target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
   target_compile_definitions(lie_glm53_gpu PRIVATE
+    LIE_GLM53_HC_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_FUSED_PREFILL}>
     LIE_GLM53_Q8_DECODE_PIPELINE=$<BOOL:${LIE_GLM53_Q8_DECODE_PIPELINE}>
     LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>
     LIE_GLM53_BF16_GROUP8=$<BOOL:${LIE_GLM53_BF16_GROUP8}>
@@ -428,6 +434,8 @@ if(LIE_GLM53_HIP)
   target_link_libraries(test_glm53_kda_gpu PRIVATE lie_glm53_gpu m)
   add_executable(test_glm53_numeric_gpu "${LIE_ROOT}/tests/glm53_numeric_gpu.c")
   target_include_directories(test_glm53_numeric_gpu PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/src/models/glm53")
+  target_compile_definitions(test_glm53_numeric_gpu PRIVATE
+    LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>)
   target_link_libraries(test_glm53_numeric_gpu PRIVATE lie_glm53_gpu m)
   add_executable(test_glm53_dsa_gpu "${LIE_ROOT}/tests/glm53_dsa_gpu.c")
   target_include_directories(test_glm53_dsa_gpu PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/src/models/glm53")

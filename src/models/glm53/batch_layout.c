@@ -34,6 +34,19 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
 #endif
     p.bytes[GB_SCORES]=(size_t)score_tokens*(context/4?context/4:1)*4;
     p.bytes[GB_FAULT]=4;
+#if LIE_GLM53_HC_FUSED_PREFILL
+    /* Kyojin two-pass fused mHC partials. Keep the host layout calculation in
+     * lockstep with the launcher: 64-thread chunks, vector4 columns, and the
+     * same occupancy target based on token rows. */
+    uint32_t hc_target_chunks=512u/tokens;
+    if(!hc_target_chunks)hc_target_chunks=1;
+    if(hc_target_chunks>128)hc_target_chunks=128;
+    uint32_t hc_target_cols=(16384u+hc_target_chunks-1u)/hc_target_chunks;
+    uint32_t hc_chunk_cols=((hc_target_cols+255u)/256u)*256u;
+    uint32_t hc_chunks=(16384u+hc_chunk_cols-1u)/hc_chunk_cols;
+    size_t hc_partials=(size_t)tokens*hc_chunks*25u*4u;
+    if(hc_partials>p.bytes[GB_SCRATCH])p.bytes[GB_SCRATCH]=hc_partials;
+#endif
     const uint32_t dense_geometry[][2]={{16384,4096},{2560,2048}};
     for(unsigned i=0;i<2;++i) {
         lie_glm53_dense_plan d;

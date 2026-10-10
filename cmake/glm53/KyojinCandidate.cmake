@@ -5,7 +5,7 @@
 # scalar decode or disable contributors selected by this named composition.
 # Subsequent command-line -D options can still select an isolated experiment.
 foreach(option IN ITEMS
-    HIP BENCH MTP QWEN_PROJECTIONS GPU_SCOPES QWEN_MMQ BATCH_PREFILL
+    HIP BENCH MTP QWEN_PROJECTIONS GPU_SCOPES QWEN_MMQ BATCH_PREFILL HC_FUSED_PREFILL
     BF16_MATRIX ROUTER_MATRIX IQ2_COMPACT_PREFETCH
     KYOJIN_KDA KDA_BLOCK_INVERSE IQ2_PAIR_BM256
     INDEX_WMMA INDEX_WMMA_BOUND INDEX_REFINE_DPP

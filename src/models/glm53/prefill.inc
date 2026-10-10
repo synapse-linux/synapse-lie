@@ -137,6 +137,13 @@ static lie_status mtp_prime_batch(lie_glm53_session *s,uint32_t position,
 static lie_status batch_hc_pre(lie_glm53_session *s,unsigned layer,
     buffer *residual,int ffn,uint32_t n,lie_error *e) {
     buffer **b=s->batch;
+#if LIE_GLM53_HC_FUSED_PREFILL
+    return lie_glm53_gpu_hc_fused_prefill(s->gpu,b[GB_NORM],b[GB_SPLIT],b[GB_SCRATCH],
+        residual,s->weights[layer][ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN],
+        s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],
+        s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],
+        s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],n,e);
+#else
     BD(lie_glm53_gpu_rms_batch(s->gpu,b[GB_FLAT],residual,NULL,16384,n,e));
     BD(BM(ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN,GB_MIX,GB_FLAT));
     BD(lie_glm53_gpu_hc_pre_batch(s->gpu,b[GB_COLLAPSED],b[GB_SPLIT],b[GB_MIX],residual,
@@ -144,6 +151,7 @@ static lie_status batch_hc_pre(lie_glm53_session *s,unsigned layer,
         s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],n,e));
     return lie_glm53_gpu_rms_batch(s->gpu,b[GB_NORM],b[GB_COLLAPSED],
         s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,n,e);
+#endif
 }
 static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
     int capture_state_history,lie_error *e) {

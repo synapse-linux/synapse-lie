@@ -88,6 +88,84 @@ __global__ static void hc_split_collapse(float *out,float *split,const float *mi
         *reinterpret_cast<float4 *>(out+(size_t)token*4096+d)=sum;
     }
 }
+#if LIE_GLM53_HC_FUSED_PREFILL
+/* Kyojin's two-pass mHC schedule, translated to the original BF16 projection
+ * matrix and LIE's F32 residual/norm output. Partial rows contain the 24 raw
+ * FN dots plus the flattened residual sum of squares. */
+__global__ static void hc_fused_partials(const float *residual,const unsigned char *fn,
+    float *partials,uint32_t chunks,uint32_t chunk_cols) {
+    constexpr unsigned M=24;
+    const unsigned token=blockIdx.y,chunk=blockIdx.x,lane=threadIdx.x&31,
+        warp=threadIdx.x>>5;
+    const unsigned c0=chunk*chunk_cols,c1=min(c0+chunk_cols,16384u);
+    const float4 *x4=reinterpret_cast<const float4 *>(residual+(size_t)token*16384);
+    float acc[M+1];
+#pragma unroll
+    for(unsigned j=0;j<=M;++j)acc[j]=0.0f;
+    for(unsigned c=c0/4+threadIdx.x;c<c1/4;c+=64) {
+        const float4 x=x4[c];
+        acc[M]=fmaf(x.x,x.x,acc[M]);acc[M]=fmaf(x.y,x.y,acc[M]);
+        acc[M]=fmaf(x.z,x.z,acc[M]);acc[M]=fmaf(x.w,x.w,acc[M]);
+#pragma unroll
+        for(unsigned j=0;j<M;++j) {
+            const uint16_t *w=reinterpret_cast<const uint16_t *>(fn+(size_t)j*32768)+c*4;
+            float4 v=make_float4(__uint_as_float((uint32_t)w[0]<<16),
+                __uint_as_float((uint32_t)w[1]<<16),
+                __uint_as_float((uint32_t)w[2]<<16),
+                __uint_as_float((uint32_t)w[3]<<16));
+            float dot=fmaf(x.x,v.x,fmaf(x.y,v.y,fmaf(x.z,v.z,x.w*v.w)));
+            acc[j]+=dot;
+        }
+    }
+    __shared__ float warp_sums[2][M+1];
+#pragma unroll
+    for(unsigned j=0;j<=M;++j) {
+        float v=warp_sum_f32(acc[j]);
+        if(!lane)warp_sums[warp][j]=v;
+    }
+    __syncthreads();
+    if(warp==0)for(unsigned j=lane;j<=M;j+=32)
+        partials[((size_t)token*chunks+chunk)*(M+1)+j]=warp_sums[0][j]+warp_sums[1][j];
+}
+__global__ static void hc_fused_finalize(float *out,float *split,const float *residual,
+    const float *partials,uint32_t chunks,const float *scale,const float *base,
+    const float *norm) {
+    const unsigned token=blockIdx.x,tid=threadIdx.x,lane=tid&31,warp=tid>>5;
+    __shared__ float mix[24],coeff[24],warp_sq[8],inv_norm;
+    if(!tid) {
+        float sums[25]={};
+        for(unsigned c=0;c<chunks;++c)for(unsigned j=0;j<25;++j)
+            sums[j]+=partials[((size_t)token*chunks+c)*25+j];
+        const float inv=rsqrtf(sums[24]/16384.0f+1.0e-5f);
+        for(unsigned j=0;j<24;++j)mix[j]=sums[j]*inv;
+        hc_coefficients(coeff,mix,scale,base);
+        for(unsigned j=0;j<24;++j)split[(size_t)token*24+j]=coeff[j];
+    }
+    __syncthreads();
+    const float *r=residual+(size_t)token*16384;
+    float local_sq=0.0f;
+    for(unsigned d=tid;d<4096;d+=256) {
+        float v=0.0f;
+#pragma unroll
+        for(unsigned h=0;h<4;++h)v+=r[(size_t)h*4096+d]*coeff[h];
+        local_sq=fmaf(v,v,local_sq);
+    }
+    float wave=warp_sum_f32(local_sq);
+    if(!lane)warp_sq[warp]=wave;
+    __syncthreads();
+    float total=lane<8?warp_sq[lane]:0.0f;
+    total=warp_sum_f32(total);
+    if(!tid)inv_norm=rsqrtf(total/4096.0f+1.0e-5f);
+    __syncthreads();
+    float *y=out+(size_t)token*4096;
+    for(unsigned d=tid;d<4096;d+=256) {
+        float v=0.0f;
+#pragma unroll
+        for(unsigned h=0;h<4;++h)v+=r[(size_t)h*4096+d]*coeff[h];
+        y[d]=v*inv_norm*norm[d];
+    }
+}
+#endif
 extern "C" lie_status lie_glm53_gpu_hc_pre_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *split,const lie_glm53_gpu_buffer *mix,
     const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *scale,
@@ -108,6 +186,37 @@ extern "C" lie_status lie_glm53_gpu_hc_pre_batch(lie_glm53_gpu *g,
         out->data,split->data,mix->data,residual->data,scale->data,base->data);
     return complete(g,e);
 }
+#if LIE_GLM53_HC_FUSED_PREFILL
+extern "C" lie_status lie_glm53_gpu_hc_fused_prefill(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *split,lie_glm53_gpu_buffer *scratch,
+    const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *fn,
+    const lie_glm53_gpu_buffer *scale,const lie_glm53_gpu_buffer *base,
+    const lie_glm53_gpu_buffer *norm,uint32_t tokens,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    if(!batch_count(tokens))return fail(e,LIE_INVALID,"Invalid fused mHC prefill token count");
+    uint32_t target=512u/tokens;if(!target)target=1;if(target>128)target=128;
+    uint32_t target_cols=(16384u+target-1)/target;
+    uint32_t chunk_cols=((target_cols+255u)/256u)*256u;
+    uint32_t chunks=(16384u+chunk_cols-1)/chunk_cols;
+    const size_t partial_bytes=(size_t)tokens*chunks*25u*4u;
+    const lie_glm53_gpu_buffer *b[]={out,split,scratch,residual,fn,scale,base,norm};
+    const size_t bytes[]={tokens*16384ull,tokens*96ull,partial_bytes,
+        tokens*65536ull,24ull*16384ull*2ull,12ull,96ull,4096ull*4ull};
+    for(unsigned i=0;i<8;++i) {
+        if(!has(g,b[i],bytes[i],i<3) || overlaps(b[i],g->routes_buffer))
+            return fail(e,LIE_INVALID,"Invalid fused mHC prefill extent");
+        for(unsigned j=0;j<i;++j)if(overlaps(b[i],b[j]))
+            return fail(e,LIE_INVALID,"Aliased fused mHC prefill buffers");
+    }
+    hipLaunchKernelGGL(hc_fused_partials,dim3(chunks,tokens),dim3(64),0,g->stream,
+        residual->data,reinterpret_cast<const unsigned char *>(fn->data),scratch->data,
+        chunks,chunk_cols);
+    hipLaunchKernelGGL(hc_fused_finalize,dim3(tokens),dim3(256),0,g->stream,
+        out->data,split->data,residual->data,scratch->data,chunks,scale->data,
+        base->data,norm->data);
+    return complete(g,e);
+}
+#endif
 __global__ static void hc_expand_vec4(float *out,const float *block,
     const float *residual,const float *split) {
     unsigned token=blockIdx.y,d=(blockIdx.x*blockDim.x+threadIdx.x)*4;

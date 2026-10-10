@@ -479,7 +479,7 @@ static void greedy_argmax_cases(void) {
     CHECK(lie_glm53_gpu_argmax(gpu,result,logits,width,rows,&error)==LIE_OK);
     CHECK(lie_glm53_gpu_read(gpu,result,actual,sizeof(actual),&error)==LIE_OK);
     CHECK(actual[0]==17&&actual[1]==0);
-    CHECK(actual[2]==width-1&&actual[3]==0);
+    CHECK(actual[2]==(int32_t)(width-1)&&actual[3]==0);
     CHECK(actual[4]==3&&actual[5]==0);
     CHECK(actual[6]==0&&actual[7]==1);
     CHECK(lie_glm53_gpu_argmax(gpu,small,logits,width,rows,&error)==LIE_INVALID);
@@ -558,7 +558,11 @@ static void direct_batch_projection(unsigned type,unsigned k,unsigned m) {
 #include "glm53_bf16_mapped_group_gpu.inc"
 #include "glm53_bf16_matrix_gpu.inc"
 #include "glm53_router_matrix_gpu.inc"
+#include "glm53_hc_fused_gpu.inc"
 int main(int argc,char **argv) {
+#if LIE_GLM53_HC_FUSED_PREFILL
+    if(argc==2 && !strcmp(argv[1],"--hc-fused-prefill-only"))return hc_fused_prefill_diagnostic();
+#endif
     if(argc==2 && !strcmp(argv[1],"--bf16-mapped-group-only"))return bf16_mapped_group_rate();
     if(argc==2 && !strcmp(argv[1],"--router-matrix-only"))return router_matrix_comparisons();
     if(argc==2 && !strcmp(argv[1],"--bf16-matrix-only"))return bf_matrix_comparisons();

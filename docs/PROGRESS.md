@@ -9605,3 +9605,22 @@ performance run; MTP remains opt-in. The sandbox-only preflight failure, first
 DSA failure, successful synthetic closures, original-model raw request and
 frozen plans are retained in the
 [result bundle](../config/glm53-kyojin-mtp-prefix-history-core2k-155-20261010-results.json).
+### GLM Kyojin fused mHC prefill import — 2026-10-10
+
+Connected an opt-in two-pass fused prefill operator adapted from Kyojin's
+`hc_mix_partials` and `hc_mix_finalize_norm`. It keeps the model's original
+BF16 mHC projection weights and F32 activations, outputs and RMS weights. The
+first pass accumulates projection and flattened residual-square partials; the
+second computes mHC coefficients, collapses the streams, and performs the
+consumer RMS directly. A C17 workspace formula reserves the bounded per-token
+partials. `KyojinCandidate.cmake` selects this path, while generic builds and
+the regular path remain unchanged.
+
+The full candidate HIP library, GPU diagnostic executable and
+`synapse-lie-bench` compile. The batch-layout CTest passes in the normal and
+ASan/UBSan builds. The focused synthetic GPU A/B fixture is ready but cannot
+run in this CPU-only checkout: it has no `/dev/kfd`, and the authorized `.155`
+SSH endpoint refused the connection during a read-only preflight. No GPU job,
+model load or `.157` access occurred. The next required evidence is the fixture
+and canonical 2K C1/TG128/cache0 original-Q2 performance measurement on `.155`;
+do not infer a benefit from the launch reduction or compile result.
