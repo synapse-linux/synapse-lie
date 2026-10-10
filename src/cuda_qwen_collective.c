@@ -3,9 +3,11 @@
 #include "cuda_qwen_collective_internal.h"
 #include "cuda_qwen_gdn_internal.h"
 #include <cuda_runtime_api.h>
+#include <sys/epoll.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
 static lie_status fail(lie_error *e,lie_status s,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;}
 static lie_status result(cudaError_t ce,lie_error *e) {return ce==cudaSuccess?LIE_OK:fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(ce));}
@@ -37,7 +39,7 @@ lie_status lie_cuda_qwen_collective_plan(const lie_qwen_model_weights *host,cons
     z.device_bytes+=(uint64_t)o->slots*c->hidden*c->hc_streams*2;
     z.pinned_bytes=z.slots.pinned_bytes+128+tables;
     uint64_t policy;TRY(lie_qcol_policy_plan(o->slots,o->depth,&policy,e));
-    z.metadata_bytes=z.slots.metadata_bytes+sizeof(lie_cuda_qwen_collective)+(uint64_t)z.slots.buffers.roles[LIE_QWB_PREFILL].options.rows*c->ngram_heads*2*8+lie_cuda_completion_storage()+lie_wake_storage()+policy;
+    z.metadata_bytes=z.slots.metadata_bytes+sizeof(lie_cuda_qwen_collective)+(uint64_t)z.slots.buffers.roles[LIE_QWB_PREFILL].options.rows*c->ngram_heads*2*8+2u*lie_cuda_completion_storage()+lie_wake_storage()+policy;
     size_t verification;TRY(lie_draft_accept_plan(o->depth+1,&verification,e));
     z.metadata_bytes+=verification+(uint64_t)(o->depth+1)*(2+o->slots)*4+(uint64_t)o->slots*(o->depth+1)*16;
     if(z.slots.state.has_mtp)z.metadata_bytes+=(uint64_t)o->prefill_rows*2*4;
@@ -90,7 +92,7 @@ lie_status lie_cuda_qwen_collective_create_with_memory(lie_cuda_qwen_weights *we
     const lie_qwen_model_weights *host=lie_cuda_qwen_weights_catalogue(weights);lie_cuda_qwen_collective_sizes sizes;TRY(lie_cuda_qwen_collective_plan(host,o,&sizes,e));
     lie_cuda_qwen_weight_state ws;TRY(lie_cuda_qwen_weights_snapshot(weights,&ws,e));if(!ws.ready || ws.failed)return fail(e,LIE_INVALID,"Collective requires all text weights resident");
     int device;TRY(result(cudaGetDevice(&device),e));lie_cuda_qwen_collective *p=calloc(1,sizeof(*p));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate collective metadata");
-    *out=p;p->owner=pthread_self();p->device=device;p->phase=LIE_QCOL_FAILED;p->options=*o;p->sizes=sizes;p->weights=weights;p->memory=memory;p->host=host;p->c=lie_qwen_model_weights_config(host);p->io=io;p->pipeline=pipeline;p->live_options=*live;
+    *out=p;p->completion_mux_fd=-1;p->owner=pthread_self();p->device=device;p->phase=LIE_QCOL_FAILED;p->options=*o;p->sizes=sizes;p->weights=weights;p->memory=memory;p->host=host;p->c=lie_qwen_model_weights_config(host);p->io=io;p->pipeline=pipeline;p->live_options=*live;
     TRY(lie_cuda_qwen_weights_pin(weights,e));p->weights_pinned=1;TRY(lie_cuda_memory_pin(memory,&p->stream,e));p->memory_pinned=1;
     TRY(lie_cuda_memory_kernel_setup(memory,&p->kernel_setup,e));
     uint32_t max_rows=sizes.slots.buffers.roles[LIE_QWB_PREFILL].options.rows;
@@ -122,6 +124,16 @@ lie_status lie_cuda_qwen_collective_create_with_memory(lie_cuda_qwen_weights *we
         if(!p->draft_keep)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate kept draft row metadata");
     }
     lie_wake_options wake={10,SIZE_MAX};TRY(lie_cuda_completion_create(p->stream,&wake,&p->completion,e));
+    TRY(lie_cuda_completion_create(p->stream,&wake,&p->gdn_completion,e));
+    p->completion_mux_fd=epoll_create1(EPOLL_CLOEXEC);
+    if(p->completion_mux_fd<0)return fail(e,LIE_RESOURCE_LIMIT,"Cannot create collective completion multiplexer");
+    const lie_cuda_completion *bridges[]={p->completion,p->gdn_completion};
+    for(unsigned i=0;i<2;++i)for(unsigned kind=0;kind<2;++kind) {
+        int fd=lie_cuda_completion_fd(bridges[i],kind);
+        struct epoll_event event={.events=EPOLLIN,.data.u32=i*2u+kind};
+        if(fd<0 || epoll_ctl(p->completion_mux_fd,EPOLL_CTL_ADD,fd,&event))
+            return fail(e,LIE_BACKEND_FAILED,"Cannot register collective completion wake");
+    }
     for(uint32_t i=0;i<o->slots;++i) {
         p->capacities[i]=sizes.slots.state.initial_capacity;TRY(lie_pending_rows_add(p->view.gdn.core,i+1,e));
         uint32_t nl=sizes.slots.state.linear_layers;uint64_t bytes=p->view.states[i].conv.bytes/nl;
@@ -349,13 +361,15 @@ static lie_status stage(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32_t *
     TRY(result(cudaEventRecord(b->b.staged_event,p->stream),e));b->staged=1;*ready=1;return LIE_OK;
 }
 static lie_cuda_span final_status(lie_cuda_qwen_collective *p) {return lie_qcol_slice(p->batch[p->batch[0].rows?0:1].flags[0],0,4);}
-static lie_status arm(lie_cuda_qwen_collective *p,lie_error *e) {
+static lie_status arm(lie_cuda_qwen_collective *p,uint32_t acceptance,lie_error *e) {
     /* The active GDN cycle has already copied this same sticky status to its
      * own pinned word and will reject a nonzero value at poll/accept_poll.
      * Keep the completion bridge's event/FD wake, but avoid a second D2H. */
     if(!p->cycle_active)
         TRY(result(cudaMemcpyAsync(p->pinned.data,final_status(p).data,4,cudaMemcpyDeviceToHost,p->stream),e));
-    return lie_cuda_completion_arm(p->completion,&p->completion_ticket,e);
+    return acceptance && p->cycle_active?
+        lie_cuda_completion_arm(p->gdn_completion,&p->gdn_completion_ticket,e):
+        lie_cuda_completion_arm(p->completion,&p->completion_ticket,e);
 }
 static void publish_role(lie_cuda_qwen_collective *p,unsigned role) {
     lie_qcol_batch *b=p->batch+role;
@@ -412,12 +426,15 @@ static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
             publish_role(p,1);p->prompt_published=1;
         }
         if(p->cycle_active)TRY(lie_cuda_gdn_cycle_seal(p->active_gdn_cycle,p->ticket,final_status(p),LIE_PENDING_EXECUTED,e));
-        TRY(arm(p,e));p->phase=LIE_QCOL_DEVICE;return LIE_OK;
+        TRY(arm(p,0,e));p->phase=LIE_QCOL_DEVICE;return LIE_OK;
     }
     if(p->phase==LIE_QCOL_DEVICE || p->phase==LIE_QCOL_COMMIT) {
-        uint32_t done=0;TRY(lie_cuda_completion_observe(p->completion,p->completion_ticket,&done,e));if(!done)return LIE_OK;
+        uint32_t accept=p->phase==LIE_QCOL_COMMIT && p->cycle_active;
+        lie_cuda_completion *bridge=accept?p->gdn_completion:p->completion;
+        lie_cuda_completion_ticket *ticket=accept?&p->gdn_completion_ticket:&p->completion_ticket;
+        uint32_t done=0;TRY(lie_cuda_completion_observe(bridge,*ticket,&done,e));if(!done)return LIE_OK;
         if(p->cycle_active) {done=0;TRY(p->phase==LIE_QCOL_COMMIT?lie_cuda_gdn_cycle_accept_poll(p->active_gdn_cycle,p->ticket,&done,e):lie_cuda_gdn_cycle_poll(p->active_gdn_cycle,p->ticket,&done,e));if(!done)return LIE_OK;}
-        TRY(lie_cuda_completion_retire(p->completion,p->completion_ticket,e));p->completion_ticket=(lie_cuda_completion_ticket){0};
+        TRY(lie_cuda_completion_retire(bridge,*ticket,e));*ticket=(lie_cuda_completion_ticket){0};
         if(!p->cycle_active && *(uint32_t *)p->pinned.data)
             return fail(e,LIE_BACKEND_FAILED,"Collective numerical validation failed");
         if(p->phase==LIE_QCOL_COMMIT)return finish_commit(p,e);
@@ -441,7 +458,7 @@ lie_status lie_qcol_accept_prefix(lie_cuda_qwen_collective *p,lie_error *e) {
      * after queueing the ordered DEVICE work, before its next draft/pass. */
     publish_role(p,0);p->decode_published=1;
     if(p->cycle_active)TRY(lie_cuda_gdn_cycle_accept_seal(p->active_gdn_cycle,p->ticket,final_status(p),e));
-    TRY(arm(p,e));p->phase=LIE_QCOL_COMMIT;return LIE_OK;
+    TRY(arm(p,1,e));p->phase=LIE_QCOL_COMMIT;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_accept(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(lie_qcol_request_active(p) || (p->phase!=LIE_QCOL_READY && p->phase!=LIE_QCOL_SAMPLED))return fail(e,LIE_INVALID,"Collective candidate is not ready or requests retain it");
@@ -455,7 +472,7 @@ lie_status lie_cuda_qwen_collective_snapshot(lie_cuda_qwen_collective *p,lie_cud
     for(unsigned i=0;i<2;++i)if(p->phase==LIE_QCOL_READY) {s->logits_rows[i]=p->head_rows[i];s->logits[i]=lie_qcol_slice(p->batch[i].b.tensors[LIE_QWB_LOGITS],0,(uint64_t)p->head_rows[i]*p->c->vocab*2);}
     memcpy(s->positions,p->positions,sizeof(s->positions));return LIE_OK;
 }
-int lie_cuda_qwen_collective_fd(const lie_cuda_qwen_collective *p) {return p?lie_cuda_completion_fd(p->completion,0):-1;}
+int lie_cuda_qwen_collective_fd(const lie_cuda_qwen_collective *p) {return p?p->completion_mux_fd:-1;}
 lie_status lie_cuda_qwen_collective_sizes_get(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_sizes *out,lie_error *e) {
     TRY(lie_qcol_owner(p,1,e));uintptr_t at=(uintptr_t)out,base=(uintptr_t)p;
     if(!out || at%_Alignof(lie_cuda_qwen_collective_sizes) || sizeof(*out)>UINTPTR_MAX-at ||
@@ -531,10 +548,18 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
         if(s.phase!=LIE_CUDA_COMPLETION_FAILED) {uint32_t done=0;TRY(lie_cuda_completion_observe(p->completion,p->completion_ticket,&done,e));if(done)TRY(lie_cuda_completion_retire(p->completion,p->completion_ticket,e));}
         p->completion_ticket=(lie_cuda_completion_ticket){0};
     }
+    if(p->gdn_completion_ticket.owner) {
+        lie_cuda_completion_state s;TRY(lie_cuda_completion_snapshot(p->gdn_completion,&s,e));
+        if(s.phase!=LIE_CUDA_COMPLETION_FAILED) {uint32_t done=0;TRY(lie_cuda_completion_observe(p->gdn_completion,p->gdn_completion_ticket,&done,e));if(done)TRY(lie_cuda_completion_retire(p->gdn_completion,p->gdn_completion_ticket,e));}
+        p->gdn_completion_ticket=(lie_cuda_completion_ticket){0};
+    }
     if(p->sampler){TRY(lie_cuda_sampling_streams_abort(p->sampler,e));TRY(lie_cuda_sampling_streams_close(&p->sampler,e));}
     if(p->initial_sample){TRY(lie_cuda_mapped_sample_abort(p->initial_sample,e));TRY(lie_cuda_mapped_sample_close(&p->initial_sample,e));}
     TRY(lie_qcol_logprobs_close(p,e));
     TRY(lie_qcol_grammars_close(p,e));
+    if(p->completion_mux_fd>=0) {int fd=p->completion_mux_fd;p->completion_mux_fd=-1;
+        if(close(fd))return fail(e,LIE_BACKEND_FAILED,"Cannot close collective completion multiplexer");}
+    TRY(lie_cuda_completion_close(&p->gdn_completion,e));
     TRY(lie_cuda_completion_close(&p->completion,e));TRY(lie_cache_policy_close(&p->policy,e));
     /* Failed numerical work cannot reuse a pending context. The cycle's
      * failure/retirement machinery must drain it before States are freed. */

@@ -86,8 +86,10 @@ struct lie_cuda_qwen_collective {
     lie_prompt_policy_timing prompt_timing;
     uint64_t joined[LIE_QCOL_SLOTS],next_join_id;
     uint32_t weights_pinned,memory_pinned,pipeline_pinned,slots_held,drained;
-    lie_cuda_completion *completion;
+    lie_cuda_completion *completion,*gdn_completion;
+    int completion_mux_fd;
     lie_cuda_completion_ticket completion_ticket;
+    lie_cuda_completion_ticket gdn_completion_ticket;
     lie_cuda_sampling_streams *sampler;
     lie_draft_sampling main_sampling[LIE_QCOL_SLOTS];
     lie_qcol_warm *warm;uint32_t warm_active,warm_call;

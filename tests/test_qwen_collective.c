@@ -31,6 +31,8 @@
 #include "cuda_index_internal.h"
 #include "cuda_sampling_streams_internal.h"
 #include <math.h>
+#include <sys/eventfd.h>
+#include <unistd.h>
 static unsigned main_heap_calls;
 void *__wrap_calloc(size_t n,size_t m) {++main_heap_calls;return prior_collective_calloc(n,m);}
 static lie_qwen_mlx_config cfg;
@@ -291,16 +293,20 @@ lie_status lie_qwen_ple_pipeline_observe(lie_qwen_ple_pipeline *p,lie_qwen_ple_p
 }
 lie_status lie_qwen_ple_pipeline_release(lie_qwen_ple_pipeline *p,lie_qwen_ple_pipeline_ticket t,lie_error *e) {(void)p;(void)e;assert(reads[t.ordinal].active);free(reads[t.ordinal].raw);reads[t.ordinal].raw=NULL;reads[t.ordinal].active=0;return LIE_OK;}
 lie_status lie_qwen_ple_pipeline_cancel(lie_qwen_ple_pipeline *p,lie_qwen_ple_pipeline_ticket t,lie_error *e) {(void)p;(void)e;reads[t.ordinal].cancelled=1;return LIE_OK;}
-struct lie_cuda_completion {uint64_t generation;unsigned armed;};
+struct lie_cuda_completion {uint64_t generation;unsigned armed;int notice,timer;};
 size_t lie_cuda_completion_storage(void) {return sizeof(lie_cuda_completion);}
-lie_status lie_cuda_completion_create(void *s,const lie_wake_options *o,lie_cuda_completion **out,lie_error *e) {(void)o;(void)e;assert(s==compute_stream);*out=calloc(1,sizeof(**out));return *out?LIE_OK:LIE_RESOURCE_LIMIT;}
+lie_status lie_cuda_completion_create(void *s,const lie_wake_options *o,lie_cuda_completion **out,lie_error *e) {
+    (void)o;(void)e;assert(s==compute_stream);*out=calloc(1,sizeof(**out));if(!*out)return LIE_RESOURCE_LIMIT;
+    (*out)->notice=eventfd(0,EFD_CLOEXEC|EFD_NONBLOCK);(*out)->timer=eventfd(0,EFD_CLOEXEC|EFD_NONBLOCK);
+    assert((*out)->notice>=0 && (*out)->timer>=0);return LIE_OK;
+}
 lie_status lie_cuda_completion_arm(lie_cuda_completion *p,lie_cuda_completion_ticket *t,lie_error *e) {(void)e;assert(!p->armed);if(fail_completion_arm)return LIE_BACKEND_FAILED;++completion_arms;trace_event("complete");p->armed=1;*t=(lie_cuda_completion_ticket){p,++p->generation};return LIE_OK;}
-int lie_cuda_completion_fd(const lie_cuda_completion *p,unsigned kind) {(void)p;(void)kind;return -1;}
+int lie_cuda_completion_fd(const lie_cuda_completion *p,unsigned kind) {return !p || kind>1?-1:kind?p->timer:p->notice;}
 lie_status lie_cuda_completion_observe(lie_cuda_completion *p,lie_cuda_completion_ticket t,uint32_t *done,lie_error *e) {(void)e;assert(t.owner==p && p->armed);*done=0;if(fail_completion_observe)return LIE_BACKEND_FAILED;if(wait_gpu) {--wait_gpu;return LIE_OK;}queued=0;*done=1;return LIE_OK;}
 lie_status lie_cuda_completion_retire(lie_cuda_completion *p,lie_cuda_completion_ticket t,lie_error *e) {(void)e;assert(t.owner==p && p->armed);p->armed=0;return LIE_OK;}
 lie_status lie_cuda_completion_snapshot(lie_cuda_completion *p,lie_cuda_completion_state *s,lie_error *e) {(void)e;*s=(lie_cuda_completion_state){.phase=p->armed?LIE_CUDA_COMPLETION_ARMED:LIE_CUDA_COMPLETION_IDLE};return LIE_OK;}
 lie_status lie_cuda_completion_stream(lie_cuda_completion *p,void **s,lie_error *e) {(void)e;assert(p && s);*s=compute_stream;return LIE_OK;}
-lie_status lie_cuda_completion_close(lie_cuda_completion **p,lie_error *e) {(void)e;if(*p)assert(!(*p)->armed);free(*p);*p=NULL;return LIE_OK;}
+lie_status lie_cuda_completion_close(lie_cuda_completion **p,lie_error *e) {(void)e;if(*p) {assert(!(*p)->armed);assert(!close((*p)->notice) && !close((*p)->timer));}free(*p);*p=NULL;return LIE_OK;}
 lie_status lie_cuda_hc_upmix_prepare(int d,int major,int minor,uint32_t sms,uint32_t th,void *s,lie_cuda_span b,lie_cuda_hc_upmix_qualification *out,lie_error *e) {
     (void)d;(void)major;(void)minor;(void)sms;(void)th;(void)s;(void)b;(void)e;*out=(lie_cuda_hc_upmix_qualification){.passed=1};return LIE_OK;}
 lie_status lie_cuda_hc_write_norm_prepare(int d,int major,int minor,uint32_t sms,uint32_t th,void *s,lie_cuda_span b,lie_cuda_hc_write_norm_qualification *out,lie_error *e) {

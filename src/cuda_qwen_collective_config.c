@@ -34,7 +34,7 @@ lie_status lie_cuda_qwen_collective_sampling_configure(lie_cuda_qwen_collective 
     TRY(lie_qcol_owner(p,0,e));TRY(lie_qcol_prefix_check(p,e));
     if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || !p->sampler || !sampling || n!=p->options.slots ||
        (uintptr_t)sampling%_Alignof(lie_draft_sampling) || (uint64_t)n*sizeof(*sampling)>UINTPTR_MAX-(uintptr_t)sampling ||
-       p->draft_active || p->draft_packet_pending || p->initial_sample_pending || p->completion_ticket.owner ||
+       p->draft_active || p->draft_packet_pending || p->initial_sample_pending || p->completion_ticket.owner || p->gdn_completion_ticket.owner ||
        p->resume_snapshot)return fail(e,LIE_INVALID,"Sampling configuration requires retired original producers");
     lie_draft_sampling copied[LIE_QCOL_SLOTS];memcpy(copied,sampling,(size_t)n*sizeof(*copied));
     uint32_t changed=0;
