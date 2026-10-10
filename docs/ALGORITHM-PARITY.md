@@ -18,7 +18,7 @@ in `556172f0` was rejected and changed **no checkbox**. The count is a count
 of scoped items, not a claim that the engine is 40/61 algorithmically complete.
 The later C17 `_fill` continuation extraction below is a partial C1 source
 step; it also changes **no checkbox**.
-Latest HC decode substep updates: `150429bf` and `1d0e058c`. Pinned
+Latest HC decode substep updates: `150429bf`, `1d0e058c` and `5ee169a8`. Pinned
 Python/Triton selected **different original
 cubins for rows 1 and 5**. The previously retained NX37 cubin was the wrong
 `M` specialization for those direct launches and produced intermittent zero
@@ -27,10 +27,13 @@ HC-down N=320/no-inject path matches every NORMED BF16 and F32 partial bit in
 three synthetic arms at both row counts, with three stable original repeats
 per arm. The pinned row-specific up/mix cubins also match every MIXED BF16
 and group-sum F32 bit for synthetic rows 1 and 5, with three stable repeats.
-The top-level 40/21 count is unchanged because inject, model intermediates,
-other shapes and performance remain open.
+The injected N=324 HC-down path also matches all NORMED BF16 and F32 partial
+bits in the same six synthetic arms and stable repeats. The top-level 40/21
+count is unchanged because model intermediates, other shapes, generated
+payload and performance remain open.
 [Down receipt](../benchmarks/2026-10-10/hc-direct-down-exact.json),
-[up/mix receipt](../benchmarks/2026-10-10/hc-direct-upmix-exact.json).
+[up/mix receipt](../benchmarks/2026-10-10/hc-direct-upmix-exact.json),
+[inject receipt](../benchmarks/2026-10-10/hc-direct-inject-exact.json).
 
 Current substeps of the two active open items (these do **not** add to the
 40 checked top-level items):
@@ -43,7 +46,8 @@ Current substeps of the two active open items (these do **not** add to the
 | 8 — HC decode | Exact N=320 original/native test specialization | [x] | Cubin/PTX constants and selected native dispatch aligned. |
 | 8 — HC decode | All N=320/no-inject synthetic F32 partials at rows 1 and 5 | [x] | `150429bf`: six arms and three original repeats per arm match bit for bit. |
 | 8 — HC decode | N=10240/K=320 synthetic up/mix outputs at rows 1 and 5 | [x] | `1d0e058c`: MIXED BF16 and group sums F32 match bit for bit. |
-| 8 — HC decode | Inject form, model State/logits and other row counts | [ ] | Compare matched intermediate values and generated payload at remaining shapes. |
+| 8 — HC decode | N=324/with-inject synthetic F32 partials at rows 1 and 5 | [x] | `5ee169a8`: six arms and three original repeats per arm match bit for bit. |
+| 8 — HC decode | Model State/logits, other row counts and generated payload | [ ] | Compare matched intermediate values and generated path at remaining shapes. |
 
 The detailed checked/open criteria are in the active checklist below. This
 compact view names every open item so the remaining work is visible without

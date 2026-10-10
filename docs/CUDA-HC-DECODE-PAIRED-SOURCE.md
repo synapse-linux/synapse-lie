@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # HC paired raw-input prefetch
 
+## Direct injected HC-down boundary — 2026-10-10
+
+The same direct HC-down comparator now accepts the pinned N=324
+hyper-connection-with-inject shape. Python/Triton selects separate SM121
+cubins for rows 1 and 5; those exact binaries use SK32, GPI2 and 12,800
+bytes of dynamic shared memory. The selected native
+`lie_hc_tiled::down<false,true>` and original kernel match every NORMED BF16
+and F32 partial bit in bias-only, dot-only and combined synthetic arms at
+both row counts, with three stable original repetitions per arm. This
+qualifies the injected numerical operator boundary, not model State/logits,
+other shapes, generated register payload or throughput.
+[Exact receipt](../benchmarks/2026-10-10/hc-direct-inject-exact.json).
+
 ## Direct original/native HC up/mix boundary — 2026-10-10
 
 Pinned Python/Triton selected separate N=10240/K=320, four-stream GPI2
@@ -11,8 +24,9 @@ buffers. Every MIXED BF16 element and every mixed group-sum F32 element
 matches bit for bit at both row counts. Three original repetitions per count
 are stable, and a separate Python/Triton launch confirms the selected cubin
 hashes and stable outputs. This is a numerical boundary for that specialization,
-not whole-model or throughput qualification. Inject, other shapes and model
-State/logits remain open. [Exact receipt](../benchmarks/2026-10-10/hc-direct-upmix-exact.json).
+not whole-model or throughput qualification. The separate injected down
+boundary is documented above; other shapes and model State/logits remain
+open. [Exact receipt](../benchmarks/2026-10-10/hc-direct-upmix-exact.json).
 
 ## Direct original/native HC-down boundary — 2026-10-10
 
@@ -34,8 +48,9 @@ dot-only and combined arms match every NORMED BF16 and F32 partial bit. All
 18 original launches are stable and produce zero unexpected zero partials;
 the separate Python/Triton launcher also repeats each row case three times
 with stable results. This qualifies that specific HC-down numerical boundary.
-It does not qualify up/mix, inject, other row shapes, original-weight State or
-logits, or performance. The HC decode parent item remains open.
+The separate up/mix and injected down boundaries are documented above. Other
+row shapes, original-weight State/logits and performance remain open; the HC
+decode parent item is not yet closed.
 [Exact receipt](../benchmarks/2026-10-10/hc-direct-down-exact.json).
 
 ## Selected B transport source increment — 2026-10-10

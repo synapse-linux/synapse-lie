@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Roadmap update: injected HC-down boundary qualified — 2026-10-10
+
+Checkpoint `5ee169a8` selects the pinned Python/Triton N=324/with-inject
+cubins for rows 1 and 5 and compares them with the selected native tiled
+HC-down on identical synthetic inputs. All NORMED BF16 and F32 partial bits
+match in bias-only, dot-only and combined arms; three original repeats per
+arm are stable. This substep is now checked in the
+[active 1:1 checklist](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10).
+The top-level count remains **40 checked, 21 open** pending model State/logits,
+other shapes, generated payload and performance.
+[Exact receipt](../benchmarks/2026-10-10/hc-direct-inject-exact.json).
+
 ## Roadmap update: direct HC up/mix boundary qualified — 2026-10-10
 
 Checkpoint `1d0e058c` compares pinned Python/Triton row-specific SM121
@@ -9,8 +21,9 @@ ACT, group sums, affine4 words, scales, biases and normalized values. For
 rows 1 and 5, every `MIXED` BF16 and mixed group-sum F32 bit matches; three
 original repeats per shape are stable. The HC up/mix substep is now checked in
 the [active checklist](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10).
-The top-level roadmap remains **40 checked, 21 open** because inject, model
-intermediates, other shapes and performance are still unqualified.
+At that checkpoint the top-level roadmap remained **40 checked, 21 open**;
+the separate injected down boundary is qualified above. Model intermediates,
+other shapes and performance remain unqualified.
 [Exact receipt](../benchmarks/2026-10-10/hc-direct-upmix-exact.json).
 
 ## Roadmap update: direct HC-down boundary qualified — 2026-10-10
@@ -26,8 +39,9 @@ original binaries, the native tiled HC-down matches every NORMED BF16 and F32
 partial bit in bias-only, dot-only and combined synthetic arms at both row
 counts; all 18 original repetitions are stable. The prior intermittent zeros
 came from directly launching a cached cubin that Python did not select for
-those `M` values. The HC-down substep is now checked in the roadmap, while
-up/mix, inject, model intermediates and other row counts remain open. No
+those `M` values. The HC-down substep is checked in the roadmap; the separate
+up/mix and injected down boundaries are qualified above. Model intermediates
+and other row counts remain open. No
 performance conclusion follows. [Exact receipt](../benchmarks/2026-10-10/hc-direct-down-exact.json).
 
 ## C1 fill continuation moved to the shared core — 2026-10-10
