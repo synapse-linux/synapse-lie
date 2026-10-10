@@ -310,13 +310,14 @@ candidate as the composite. Strong closure on `.155` passed, KFD was empty,
 the original lease is free, and model stats did not change. `.157` was not
 used. [Plan, raw timeout, collection and closure](../config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json).
 
-Next source import moves to Kyojin's split-key DSA decode. Its useful
-shape-specific idea is to divide one token's selected-key set across programs,
-write per-split softmax `(m,l,acc)` state, and combine it, rather than making
-one CTA per head walk all selected keys serially. LIE can keep its original
-F16 latent/selection contract and C17-owned scratch/state while adapting the
-key split and reduction. The first original-model screen stays on `.155`,
-using the fixed 128K C1/TG128 profile and the saved direct-top-k binary as
-the prefill-compatible control. Output differences remain diagnostic; only
-a completed timed request yields performance numbers. Source targets are
-`dsa.hip.inc`, `session.c`, and the GLM decode scratch layout.
+The next source import, Kyojin's split-key DSA decode, is now connected as an
+opt-in route. It divides one token's selected-key set across 16 programs per
+head, keeps each warp's loads contiguous across the 512-value latent row,
+writes per-split softmax `(m,l,acc)` state, then combines it. LIE retains its
+original F16 latent/selection contract and C17-owned 2.1 MiB scratch. The HIP
+candidate builds, and the focused session-lifetime CTest passes; original-model
+performance is pending. The frozen `.155` screen uses the fixed 128K C1/TG128
+profile and the saved direct-top-k binary as the prefill-compatible control.
+Output differences remain diagnostic; only a completed timed request yields
+performance numbers. Source targets are `dsa.hip.inc`, `session.c`, the
+internal GPU contract and decode scratch layout.

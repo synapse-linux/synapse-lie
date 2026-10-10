@@ -230,6 +230,15 @@ lie_status lie_glm53_gpu_latent_attention(lie_glm53_gpu *, lie_glm53_gpu_buffer 
     const lie_glm53_gpu_buffer *qk_low, const lie_glm53_gpu_buffer *latent,
     const lie_glm53_gpu_buffer *selected, uint32_t visible, uint32_t capacity,
     lie_error *);
+/* Experimental Kyojin-shaped decode split: 16 selected-key partitions per
+ * head, caller-owned F32 (m,l,acc) scratch, then one online-softmax combine.
+ * The original F16 latent cache and selected IDs remain unchanged. */
+enum { LIE_GLM53_DSA_DECODE_SPLITS=16 };
+#define LIE_GLM53_DSA_DECODE_SCRATCH_BYTES (64u*LIE_GLM53_DSA_DECODE_SPLITS*(512u+2u)*4u)
+lie_status lie_glm53_gpu_latent_attention_split(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *qk_low,
+    const lie_glm53_gpu_buffer *latent,const lie_glm53_gpu_buffer *selected,
+    lie_glm53_gpu_buffer *scratch,uint32_t visible,uint32_t capacity,lie_error *);
 /* All buffers belong to the context; close frees them. Kernels mutate only
  * OUT, CONV and STATE. Exact buffer extents and non-aliasing are checked before
  * launch. A call is one causal token, never a batch of consecutive tokens. */

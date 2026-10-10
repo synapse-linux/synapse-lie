@@ -39,6 +39,7 @@ option(LIE_GLM53_INDEX_SCORE_TILE512 "Experimental bounded long-context DSA scor
 option(LIE_GLM53_Q8_PLACEMENT_FIXTURE "Build original-weight Q8 placement component" OFF)
 option(LIE_GLM53_INDEX_ROW4 "Experimental exact-order F32 four-row DSA prefill scorer" OFF)
 option(LIE_GLM53_DECODE_INDEX_WAVE "Experimental exact-order wave index scorer for decode" OFF)
+option(LIE_GLM53_DSA_DECODE_SPLIT "Experimental split-key DSA latent decode with partial softmax combine" OFF)
 option(LIE_GLM53_PV_SUM_IN_PV "Experimental sparse attention PV normalization reuse" OFF)
 option(LIE_GLM53_PV_PACKED_PROBS "Experimental paired F16 sparse PV probability stores" OFF)
 option(LIE_GLM53_PV_HEAD64 "Experimental shared-value sparse PV for all 64 heads" OFF)
@@ -66,6 +67,9 @@ if(LIE_GLM53_INDEX_KEYMAX_PARALLEL AND NOT LIE_GLM53_INDEX_WMMA_BOUND)
 endif()
 if(LIE_GLM53_INDEX_SCORE_TILE512 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Bounded DSA score backing requires batched prefill")
+endif()
+if(LIE_GLM53_DSA_DECODE_SPLIT AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "Split-key DSA decode requires the explicit Flash session path")
 endif()
 if(LIE_GLM53_INDEX_SCORE_TILE512 AND LIE_GLM53_INDEX_WMMA AND
    NOT LIE_GLM53_INDEX_WMMA_BOUND)
@@ -185,7 +189,8 @@ target_include_directories(lie_glm53 PUBLIC "${LIE_ROOT}/include")
 target_compile_definitions(lie_glm53 PUBLIC
   LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
   LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>
-  LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>)
+  LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>
+  LIE_GLM53_DSA_DECODE_SPLIT=$<BOOL:${LIE_GLM53_DSA_DECODE_SPLIT}>)
 target_link_libraries(lie_glm53 PUBLIC PkgConfig::PCRE2)
 add_executable(synapse-lie-glm53-inspect "${LIE_ROOT}/tools/glm53_inspect.c")
 target_link_libraries(synapse-lie-glm53-inspect PRIVATE lie_glm53)
@@ -238,7 +243,8 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_INDEX_KEYMAX_PARALLEL=$<BOOL:${LIE_GLM53_INDEX_KEYMAX_PARALLEL}>
     LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>
     LIE_GLM53_INDEX_ROW4=$<BOOL:${LIE_GLM53_INDEX_ROW4}>
-    LIE_GLM53_DECODE_INDEX_WAVE=$<BOOL:${LIE_GLM53_DECODE_INDEX_WAVE}>)
+    LIE_GLM53_DECODE_INDEX_WAVE=$<BOOL:${LIE_GLM53_DECODE_INDEX_WAVE}>
+    LIE_GLM53_DSA_DECODE_SPLIT=$<BOOL:${LIE_GLM53_DSA_DECODE_SPLIT}>)
   if(LIE_GLM53_INDEX_ROW4)
     set_source_files_properties("${LIE_ROOT}/tests/glm53_index_row4_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
     add_executable(test_glm53_index_row4_gpu

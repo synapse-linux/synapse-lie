@@ -2,7 +2,7 @@
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
   "created_at": "2026-10-10T07:27:28.549666+00:00",
-  "status": "kda-moe-dsa-direct-topk-measured-score512-timeout-next-decode-split",
+  "status": "kda-moe-dsa-direct-topk-measured-score512-timeout-decode-split-built-awaiting-performance",
   "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
   "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
   "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
@@ -146,7 +146,7 @@
     {
       "id": "decode_verify_kernels",
       "order": 4,
-      "status": "next-source-import",
+      "status": "opt-in-port-built-awaiting-performance",
       "phase": "decode-and-short-query-verify",
       "depends_on": [
         "composite_kda"
@@ -166,8 +166,8 @@
         "src/models/glm53/qwen_dense.hip.cpp"
       ],
       "deliverable": "Separate short-query split-key attention and useful original-weight projection/shape policies.",
-      "present_state": "Native Q8 integer arithmetic already present; no decode change in measured matrix/IQ2 candidate. Kyojin's DSA split kernel spreads one token's selected keys over programs, writes per-split softmax max/normalizer/latent accumulator and combines them. LIE currently uses one CTA per head to walk selected keys serially in src/models/glm53/dsa.hip.inc. Next port keeps the original F16 latent and selected-ID representation and adds bounded C-owned split scratch.",
-      "measurement": "One completed original-Q2 128K C1/TG128 screen on .155 against the saved direct-top-k profile; report PP and TG separately. Numerical/output differences are diagnostics, not eligibility gates. Do not count speculative output as AR."
+      "present_state": "Native Q8 integer arithmetic already present; no decode change in the measured matrix/IQ2 candidate. An opt-in HIP port now spreads one token's selected keys over 16 programs per head, computes coalesced warp-per-key dot scores, writes per-split softmax max/normalizer/latent accumulators into 2.1 MB of session-owned scratch, and combines them. Original F16 latent and selected-ID representations remain. HIP build and focused session-lifetime CTest pass; ASan/UBSan lifetime test passes with LeakSanitizer disabled because the Python wrapper runs under ptrace. Original-model performance has not run yet.",
+      "measurement": "Frozen plan config/glm53-dsa-decode-split-core128k-155-20261010-r1-plan.json schedules one original-Q2 128K C1/TG128 sample on .155 against the saved direct-top-k profile; report PP and TG separately. Numerical/output differences are diagnostics, not eligibility gates. Do not count speculative output as AR."
     },
     {
       "id": "glm_mtp",
@@ -247,6 +247,11 @@
   "new_gpu_result": true,
   "latest_result": "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json",
   "latest_experiment": "config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json",
+  "candidate_under_test": {
+    "build": "evidence/glm53-dsa-decode-split-r1-build.json",
+    "binary_sha256": "0cb1084a7633983ab50aa1386ec059a015f21eb346e257ee47a853f095e6aae0",
+    "plan": "config/glm53-dsa-decode-split-core128k-155-20261010-r1-plan.json"
+  },
   "same_host_porting_checkpoint": {
     "host": ".155",
     "candidate_binary_sha256": "289f198f883f4367515e87dbe0b4ff3c2ca3c7f481b0813c324d5a3fb9b962ab",

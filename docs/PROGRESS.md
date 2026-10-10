@@ -9079,3 +9079,15 @@ This is a runtime/performance outcome, not a correctness-filter decision; keep s
 composite. `.155` closure verified no KFD clients, released lease and unchanged
 model stats; `.157` was not used. Continue with Kyojin's split-key DSA decode,
 which targets the unchanged TG path. [Plan and raw timeout/closure record](../config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json).
+
+## GLM Kyojin port: split-key DSA decode built — 2026-10-10 UTC
+
+Added an opt-in decode route that launches 16 selected-key partitions per
+head, computes each warp's dot over contiguous latent dimensions, stores
+F32 softmax `(m,l,acc)` partials in 2.1 MiB of session-owned scratch, then
+combines them. The original F16 latent cache, selected IDs, and prefill path
+are unchanged. HIP compilation and the focused session-lifetime CTest pass;
+the ASan/UBSan lifetime test passes with LeakSanitizer disabled because the
+Python wrapper runs under ptrace. The original-Q2 `.155` 128K performance
+screen is frozen against the direct-top-k checkpoint; PP, TG, total and output
+diagnostics are pending. [Build record and plan](../evidence/glm53-dsa-decode-split-r1-build.json).

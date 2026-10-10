@@ -22,6 +22,9 @@
 #ifndef LIE_GLM53_INDEX_CANDIDATE_DIAG
 #define LIE_GLM53_INDEX_CANDIDATE_DIAG 0
 #endif
+#ifndef LIE_GLM53_DSA_DECODE_SPLIT
+#define LIE_GLM53_DSA_DECODE_SPLIT 0
+#endif
 #if LIE_GLM53_KYOJIN_KDA
 #include "kda_chunk_internal.h"
 #endif
@@ -38,6 +41,7 @@ struct lie_glm53_session {
     buffer *q,*k,*v,*gate,*beta,*out_gate,*kda_out,*lowrank;
     buffer *q_rank,*q_rank_norm,*dsa_q,*kv,*kv_norm,*q_low,*attended,*heads;
     buffer *index_raw,*index_gate,*index_q,*index_weights,*scores,*selected;
+    buffer *dsa_decode_scratch;
     buffer *ff_gate,*ff_up,*ff_mid,*ff_shared,*ff_expert,*route_logits,*route_ids,*route_weights,*logits;
     buffer *qwen_scratch;
 #if LIE_GLM53_BATCH_PREFILL
@@ -104,6 +108,9 @@ lie_status lie_glm53_session_open(const lie_glm53_model *model,uint32_t context,
     ALLOC(q_low,64*512*4);ALLOC(attended,64*512*4);ALLOC(heads,64*256*4);
     ALLOC(index_raw,128*4);ALLOC(index_gate,128*4);ALLOC(index_q,32*128*4);ALLOC(index_weights,32*4);
     ALLOC(scores,(uint64_t)(context/4?context/4:1)*4);ALLOC(selected,2051*4);
+#if LIE_GLM53_DSA_DECODE_SPLIT
+    ALLOC(dsa_decode_scratch,LIE_GLM53_DSA_DECODE_SCRATCH_BYTES);
+#endif
     ALLOC(ff_gate,12288*4);ALLOC(ff_up,12288*4);ALLOC(ff_mid,12288*4);ALLOC(ff_shared,4096*4);ALLOC(ff_expert,4096*4);
     ALLOC(route_logits,288*4);ALLOC(route_ids,8*4);ALLOC(route_weights,8*4);ALLOC(logits,154880*4);
     if(LIE_GLM53_QWEN_PROJECTIONS)ALLOC(qwen_scratch,16384/32*36+4);
@@ -206,7 +213,17 @@ static lie_status dsa(lie_glm53_session *s,unsigned layer,lie_error *e) {
     else
 #endif
     DO(lie_glm53_gpu_project_heads(s->gpu,s->q_low,s->weights[layer][LIE_GLM53_ATTN_K_B],8,256,512,64,s->dsa_q,e));
-    DO(lie_glm53_gpu_latent_attention(s->gpu,s->attended,s->q_low,s->latent[layer],s->selected,s->position+1,s->context,e));
+    if(s->phase==LIE_GLM53_DECODE) {
+#if LIE_GLM53_DSA_DECODE_SPLIT
+        DO(lie_glm53_gpu_latent_attention_split(s->gpu,s->attended,s->q_low,
+            s->latent[layer],s->selected,s->dsa_decode_scratch,s->position+1,
+            s->context,e));
+#else
+        DO(lie_glm53_gpu_latent_attention(s->gpu,s->attended,s->q_low,
+            s->latent[layer],s->selected,s->position+1,s->context,e));
+#endif
+    } else DO(lie_glm53_gpu_latent_attention(s->gpu,s->attended,s->q_low,
+        s->latent[layer],s->selected,s->position+1,s->context,e));
 #if LIE_GLM53_BATCH_PREFILL
     if(s->phase==LIE_GLM53_DECODE)DO(decode_heads(s,layer,LIE_GLM53_ATTN_V_B,s->heads,s->attended,e));
     else
