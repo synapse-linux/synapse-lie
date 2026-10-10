@@ -42,6 +42,20 @@ static int destination(lie_cuda_qwen_slots *p,const void *data,uint64_t bytes,si
     if(p->gdn_held)for(unsigned j=0;j<LIE_GDN_CYCLE_FIELD_COUNT;++j) {
         lie_cuda_span s=p->gdn_view.fields.buffers[j];if(intersects(data,bytes,s.data,s.bytes))return 0;
     }
+    if(p->gdn_held) {
+        lie_cuda_gdn_cycle *cycles[]={p->gdn->cycle,p->gdn->secondary_cycle};
+        size_t binding=0;lie_cuda_gdn_pending_plan(&p->layout.gdn.core,p->layout.gdn.nk,p->layout.gdn.nv,&binding,NULL);
+        for(unsigned ci=0;ci<2;++ci)if(cycles[ci]) {
+            lie_cuda_gdn_cycle *cycle=cycles[ci];
+            if(intersects(data,bytes,cycle,sizeof(*cycle)) ||
+               intersects(data,bytes,cycle->round.host,p->layout.gdn.fields.pinned_bytes) ||
+               intersects(data,bytes,cycle->round.binding,binding))return 0;
+            for(unsigned j=LIE_GDN_CYCLE_INTEGERS;j<LIE_GDN_CYCLE_FIELD_COUNT;++j) {
+                lie_cuda_span s=cycle->round.fields.buffers[j];
+                if(intersects(data,bytes,s.data,s.bytes))return 0;
+            }
+        }
+    }
     return 1;
 }
 static lie_status allocate(void *ctx,uint64_t bytes,void **out,lie_error *e) {
@@ -159,8 +173,12 @@ lie_status lie_cuda_qwen_slots_close(lie_cuda_qwen_slots **handle,lie_error *e) 
         return fail(e,LIE_INVALID,"Original slots retain consumers or an overlapping handle");
     if(p->gdn && p->gdn->cycle && p->gdn->cycle->round.phase!=LIE_GDN_CYCLE_IDLE && p->gdn->cycle->round.phase!=LIE_GDN_CYCLE_FAILED)
         return fail(e,LIE_INVALID,"Original slots retain an active GDN frontier");
+    if(p->gdn && p->gdn->secondary_cycle && p->gdn->secondary_cycle->round.phase!=LIE_GDN_CYCLE_IDLE &&
+       p->gdn->secondary_cycle->round.phase!=LIE_GDN_CYCLE_FAILED)
+        return fail(e,LIE_INVALID,"Original slots retain a second active GDN frontier");
     /* The core can be begun before the DEVICE cycle; refuse it too. */
-    if(p->gdn && p->gdn->core && (!p->gdn->cycle || p->gdn->cycle->round.phase==LIE_GDN_CYCLE_IDLE)) {
+    if(p->gdn && p->gdn->core && (!p->gdn->cycle || p->gdn->cycle->round.phase==LIE_GDN_CYCLE_IDLE) &&
+       (!p->gdn->secondary_cycle || p->gdn->secondary_cycle->round.phase==LIE_GDN_CYCLE_IDLE)) {
         lie_pending_rows_status st;r=lie_pending_rows_snapshot(p->gdn->core,&st,e);if(r!=LIE_OK)return r;
         if(st.phase!=LIE_PENDING_IDLE && st.phase!=LIE_PENDING_FAILED)return fail(e,LIE_INVALID,"Original slots retain an active pending core");
     }

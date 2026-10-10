@@ -80,12 +80,15 @@ lie_status lie_cuda_qwen_slots_plan(const lie_qwen_mlx_config *c,const lie_cuda_
     r=state_plan(c,o,o->capacity<256?o->capacity:256,&z.state,e);if(r!=LIE_OK)return r;
     z.initial_device_bytes=z.buffers.device_allocation_bytes;z.admitted_device_bytes=z.buffers.device_allocation_bytes;
     z.pinned_bytes=z.buffers.pinned_bytes;z.metadata_bytes=sizeof(lie_cuda_qwen_slots);
-    uint64_t initial,admitted,metadata;
+    uint64_t initial,admitted,metadata,integers,pointers,counts;
     if(!multiply(z.state.initial_bytes,o->slots,&initial) || !multiply(z.state.admitted_bytes,o->slots,&admitted) || !multiply(z.state.metadata_bytes,o->slots,&metadata) ||
+       !multiply(z.gdn.fields.bytes[LIE_GDN_CYCLE_INTEGERS],2u,&integers) ||
+       !multiply(z.gdn.fields.bytes[LIE_GDN_CYCLE_POINTERS],2u,&pointers) ||
+       !multiply(z.gdn.fields.bytes[LIE_GDN_CYCLE_COMMIT_COUNTS],2u,&counts) ||
        !add(&z.initial_device_bytes,z.gdn.fixed_device_bytes) || !add(&z.initial_device_bytes,initial) ||
        !add(&z.admitted_device_bytes,z.gdn.fixed_device_bytes) || !add(&z.admitted_device_bytes,z.gdn.transient_y_max_bytes) ||
-       !add(&z.admitted_device_bytes,z.gdn.fields.bytes[LIE_GDN_CYCLE_INTEGERS]) || !add(&z.admitted_device_bytes,z.gdn.fields.bytes[LIE_GDN_CYCLE_POINTERS]) ||
-       !add(&z.admitted_device_bytes,z.gdn.fields.bytes[LIE_GDN_CYCLE_COMMIT_COUNTS]) || !add(&z.admitted_device_bytes,admitted) ||
+       !add(&z.admitted_device_bytes,integers) || !add(&z.admitted_device_bytes,pointers) ||
+       !add(&z.admitted_device_bytes,counts) || !add(&z.admitted_device_bytes,admitted) ||
        !add(&z.pinned_bytes,z.gdn.pinned_bytes) || !add(&z.metadata_bytes,z.buffers.metadata_bytes) || !add(&z.metadata_bytes,z.gdn.metadata_bytes) || !add(&z.metadata_bytes,metadata))
         return bad(e,LIE_RESOURCE_LIMIT,"Original five-slot admission overflow");
     if(z.initial_device_bytes>SIZE_MAX || z.admitted_device_bytes>SIZE_MAX || z.metadata_bytes>SIZE_MAX || z.pinned_bytes>SIZE_MAX ||

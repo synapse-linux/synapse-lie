@@ -29,9 +29,10 @@ typedef struct { uint32_t holds,failed,closing,owned_allocations; } lie_cuda_qwe
  * borrowed from the original group's DECODE role. Y and all three DEVICE table
  * fields have no startup allocation. Table capacities remain in fields.bytes;
  * fixed_device_bytes covers only the five Scratch tensors. Whole DEVICE budget
- * admits fixed storage, maximum table loans and one exact-row transient Y.
+ * admits fixed storage, two simultaneous round-table sets and one exact-row
+ * transient Y.
  * pinned_bytes includes private controls and a conservative retained default
- * power-of-two/LIFO cache ceiling (two blocks per bin); no physical-fit claim. */
+ * power-of-two/LIFO cache ceiling (three blocks per bin); no physical-fit claim. */
 lie_status lie_cuda_qwen_gdn_plan(const lie_qwen_mlx_config *,const lie_cuda_qwen_gdn_options *,lie_cuda_qwen_gdn_sizes *,lie_error *);
 /* Uses/pins the group's same native allocator and compute queue. Whole budgets
  * precede backend work. Partial construction returns a retained poisoned owner.
@@ -42,7 +43,9 @@ lie_status lie_cuda_qwen_gdn_plan(const lie_qwen_mlx_config *,const lie_cuda_qwe
  * DEVICE tables remain until acceptance/discard. Counts acquire at commit. */
 lie_status lie_cuda_qwen_gdn_create(const lie_qwen_mlx_config *,const lie_cuda_qwen_gdn_options *,lie_cuda_memory *,lie_cuda_qwen_buffers_group *,lie_cuda_qwen_gdn **,lie_error *);
 /* Hold pins all buffers, metadata, factory context and queue. Caller registers
- * stable states and uses the shared core/cycle for a complete cohort. Release
+ * stable states and uses the shared core and primary cycle for a complete
+ * cohort. A second private cycle owns distinct round controls and can be
+ * selected by a later collective binding. Release
  * only after all actual GPU/I/O borrowers retire; counters are not completion. */
 lie_status lie_cuda_qwen_gdn_hold(lie_cuda_qwen_gdn *,lie_cuda_qwen_gdn_view *,lie_error *);
 lie_status lie_cuda_qwen_gdn_release(lie_cuda_qwen_gdn *,lie_error *);

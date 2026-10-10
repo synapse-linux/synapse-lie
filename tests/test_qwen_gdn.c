@@ -257,7 +257,12 @@ static void table_faults(const lie_qwen_mlx_config *c,const lie_cuda_qwen_gdn_op
     unsigned cases=0;
     for(unsigned field=LIE_GDN_CYCLE_INTEGERS;field<LIE_GDN_CYCLE_FIELD_COUNT;++field)for(unsigned mode=1;mode<=23;++mode) {
         lie_cuda_memory *m=memory();lie_cuda_qwen_buffers_group *g=group(m,c);lie_cuda_qwen_gdn *p=NULL;
-        assert(lie_cuda_qwen_gdn_create(c,o,m,g,&p,NULL)==LIE_OK);original_tables=p->cycle->table_factory;
+        assert(lie_cuda_qwen_gdn_create(c,o,m,g,&p,NULL)==LIE_OK);
+        assert(p->secondary_cycle && p->secondary_cycle!=p->cycle &&
+               p->secondary_cycle->round.host!=p->cycle->round.host &&
+               p->secondary_cycle->round.event!=p->cycle->round.event &&
+               p->secondary_cycle->round.binding!=p->cycle->round.binding);
+        original_tables=p->cycle->table_factory;
         p->cycle->table_factory.acquire=table_acquire;p->cycle->table_factory.retire_host=table_retire_host;p->cycle->table_factory.retire_device=table_retire_device;
         bad_field=field;bad_loan=(mode<=13 || mode==20 || mode==21)?mode:0;fail_acquisition=mode==14?1:mode==15?2:0;
         fail_host_retirement=mode==16?field:0;fail_device_retirement=mode==17?field:0;fail_upload_field=mode==18?field:0;
@@ -340,7 +345,7 @@ int LIE_QWEN_GDN_FIXTURE_MAIN(int argc,char **argv) {
     for(unsigned kind=0;kind<3;++kind) {
         lie_cuda_memory *m=memory();lie_cuda_qwen_buffers_group *g=group(m,&c);lie_cuda_qwen_gdn *p=NULL;lie_cuda_qwen_gdn_options small=o;
         if(kind==0)small.device_budget_bytes=z.fixed_device_bytes+z.transient_y_max_bytes+
-            z.fields.bytes[LIE_GDN_CYCLE_INTEGERS]+z.fields.bytes[LIE_GDN_CYCLE_POINTERS]+z.fields.bytes[LIE_GDN_CYCLE_COMMIT_COUNTS]-1;
+            2u*(z.fields.bytes[LIE_GDN_CYCLE_INTEGERS]+z.fields.bytes[LIE_GDN_CYCLE_POINTERS]+z.fields.bytes[LIE_GDN_CYCLE_COMMIT_COUNTS])-1;
         if(kind==1)small.pinned_budget_bytes=z.pinned_bytes-1;
         if(kind==2)small.metadata_budget_bytes=z.metadata_bytes-1;
         calls=0;assert(lie_cuda_qwen_gdn_create(&c,&small,m,g,&p,NULL)==LIE_RESOURCE_LIMIT && !p && !calls);
