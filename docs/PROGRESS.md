@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Final projection source mapping — 2026-10-10
+
+The first box in the source-only conversion gate is checked: the pinned
+`finish` sequence (pending writeback, STREAMS copy, prompt ending-row/PSS
+gather, mixer readout, optional head QMM and BF16 logits publication) maps to
+the actual native collective callers, including mixed decode/prompt order and
+the no-logits prompt path. [Operation-by-operation ledger](FINAL-PROJECTION-SOURCE.md).
+HC/QMM numerical bodies and all runtime acceptance remain separate open
+items. No build, test or GPU work was performed for this source review; the
+40/21 mixed acceptance count is unchanged.
+
 ## Source conversion before all testing — 2026-10-10
 
 The owner stopped the premature C1 comparison build and explicitly forbids

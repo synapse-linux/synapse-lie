@@ -59,8 +59,11 @@ recorded. Update `ALGORITHM-PARITY.md` and `PROGRESS.md` whenever a box changes.
 - [ ] KV/PLE State: map every selected position increment, cache encoding,
   accepted-prefix commit, rollback, kept-point restore and PLE history update
   across prompt-only, decode-only and mixed rounds; correct source mismatches.
-- [ ] Final projection: map final norm/mixer/head selection, last-row gather,
-  BF16/F32 boundaries and logits publication; correct source mismatches.
+- [x] Final projection: final pending writeback, norm/mixer/head selection,
+  ending-row gather, BF16/F32 boundaries and logits publication map to the
+  patched source for selected prompt/decode/mixed callers. The
+  [operation ledger](FINAL-PROJECTION-SOURCE.md) records the exact order and
+  separate HC/QMM numerical-body gates; no build or test is claimed.
 - [ ] Sampling: map original greedy/stochastic selection, grammar masking,
   raw logprob capture, EOS/count ordering and prompt/decode publication to
   the selected native callers; correct source mismatches.
