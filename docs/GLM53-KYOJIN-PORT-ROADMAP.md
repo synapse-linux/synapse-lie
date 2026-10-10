@@ -29,7 +29,7 @@ fixture reports latency and numerical delta without using output agreement as
 a performance gate. HIP builds and C17 workspace tests pass; original-model
 performance has not yet been measured.
 
-For single-chunk batches of at least 512 rows, the same opt-in now also fuses
+For single-chunk batches of at least 257 rows, the same opt-in now also fuses
 attention-site stream expansion with the following FFN-site mHC projection,
 collapse and consumer RMS. It avoids materializing and rereading the expanded
 16K attention result and removes the separate FFN mix/norm launches. A synthetic

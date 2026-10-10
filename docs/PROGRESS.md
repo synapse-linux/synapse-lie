@@ -9629,7 +9629,7 @@ do not infer a benefit from the launch reduction or compile result.
 ### GLM Kyojin attention-apply / FFN-mix fusion import — 2026-10-10
 
 Added Kyojin's single-chunk `hc_pf_apply_mix_norm_1pass` idea to the owned
-prefill graph. For batches of at least512 rows, the fused kernel reads the
+prefill graph. For batches of at least257 rows, the fused kernel reads the
 previous attention mHC coefficients, computes each expanded stream on demand,
 projects those values through the original BF16 FFN mHC matrix, updates the
 split coefficients in place, then collapses and applies the FFN consumer RMS.
