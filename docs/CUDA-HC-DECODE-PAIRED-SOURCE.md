@@ -28,6 +28,18 @@ the HC decode acceptance checkbox remains open. The discussion of native
 direct-register transport below describes the *preceding* implementation.
 [Build, disassembly and smoke receipt](../benchmarks/2026-10-10/hc-bshared-source-smoke.json).
 
+An isolated SM121 build tested the pinned PTX's packed `fma.rn.f32x2`
+accumulation for adjacent down/upmix output columns. The trial emitted 384
+static packed PTX FMAs where the prior native object emitted none, but ptxas
+lowered them to the same scalar FFMA count. In selected unguarded up/mix SASS,
+FFMA stayed at 320 while total static instructions rose from 4000 to 4096,
+including more register moves and logic. No model or performance run was made.
+The variant was rejected and the selected source restored byte-for-byte;
+the experimental capsule/build were removed after evidence collection. This
+does not close the HC generated-payload or performance gate, and the active
+roadmap remains **40 checked, 21 open**.
+[Static comparison receipt](../benchmarks/2026-10-10/hc-f32x2-static-rejection.json).
+
 ## Current selected source — 2026-10-09
 
 The selected shared HC path now commits each async input class separately,

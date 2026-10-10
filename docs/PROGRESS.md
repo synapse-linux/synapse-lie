@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## HC decode packed-FMA experiment rejected — 2026-10-10
+
+The pinned TensorFold HC decode PTX uses `fma.rn.f32x2` for adjacent F32
+columns. An isolated SM121 native build accepted the same packed instruction,
+but its SASS retained the scalar FFMA count and added static up/mix register
+movement and logic. No original-weight or performance run was made. The
+selected HC source was restored and the experimental capsule/build removed;
+the [active roadmap](ALGORITHM-PARITY.md) stays **40 checked, 21 open**.
+[Exact static receipt](../benchmarks/2026-10-10/hc-f32x2-static-rejection.json).
+
 ## C1 decode and prompt join source order — 2026-10-10
 
 The comparison client's mixed C1 round now publishes decode samples before

@@ -1,0 +1,43 @@
+{
+  "schema": "synapse-lie-hc-f32x2-static-rejection-v1",
+  "date": "2026-10-10",
+  "branch": "feature/dgx-spark",
+  "selected_commit": "f9dbaa9b",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "experiment": "Replace the selected HC down/upmix scalar accumulation pairs with the pinned SM121 PTX fma.rn.f32x2 order. Trial stayed in an isolated capsule; selected worktree source was restored.",
+  "trial_source_sha256": {
+    "hc_tiled.cuh": "f33d49b446cdaa71f3b21afcae87e3f0eee0d8ff584394ab58d937965b0598e7",
+    "qmm_tiled_operand.cuh": "bc9289adaf5bbbae4a286a7bcbe7c965a1939839dfadde2ab01d5dc33074e2e8"
+  },
+  "supervised_exits": {
+    "stage": 0,
+    "configure": 0,
+    "lie_cuda_hc_build": 0,
+    "cleanup": 0
+  },
+  "device_hidden_during_build": true,
+  "ptx_fma_f32x2_static_count": {
+    "prior_object": 0,
+    "trial_object": 384
+  },
+  "sass_static_selected_unguarded": {
+    "upmix_prior": {"instructions": 4000, "ffma": 320, "mov": 179, "lop3": 536, "hmma": 80, "ldmatrix": 120},
+    "upmix_trial": {"instructions": 4096, "ffma": 320, "mov": 343, "lop3": 604, "hmma": 80, "ldmatrix": 120},
+    "down_prior": {"instructions": 840, "ffma": 33, "hmma": 8, "ldmatrix": 8},
+    "down_trial": {"instructions": 832, "ffma": 33, "hmma": 8, "ldmatrix": 8}
+  },
+  "object_sha256": {
+    "prior": "752b07ab081ecf15cfff1c8381d7a3a9338eb71178bd0a3c39b7f3b47f1ba89c",
+    "trial": "176531f94a4291bb19eda0592d8dcc26dc1383a198a899407f5e76880033f841"
+  },
+  "sass_sha256": {
+    "prior": "e1650512a71226381894b8f7b65dd305813d32f89e3bbb6bce700025f9ab24bb",
+    "trial": "728c4f0d42e861b78f156f14cfa058131a4182d0dc6bcb1cdf0a6c06e155314b"
+  },
+  "decision": "Do not select the variant: SM121 lowers the packed PTX to the same number of scalar FFMA instructions while adding static register moves and logic in upmix. This is a static rejection, not a measured slowdown.",
+  "selected_source_changed": false,
+  "gpu_model_or_performance_run": false,
+  "roadmap": "40 checked, 21 open; no checkbox changed",
+  "supervisor": {"all_children_absent": true, "lease_device": 66306, "lease_inode": 35395086, "postflight_lease_free": true, "trial_capsule_and_build_removed": true},
+  "local_evidence": "evidence/hc-f32x2-20261010-r1"
+}
