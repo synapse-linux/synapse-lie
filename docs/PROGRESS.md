@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected prompt segment and PLE-plane source ledger — 2026-10-10
+
+The [prompt staging ledger](PROMPT-STAGE-SOURCE.md) now maps segment offsets,
+SSD affine4 n-gram row selection, deduplicated bounded reads, three-plane
+HOST/DEVICE staging and prompt ending-row selection to pinned TensorFold.
+The native ending-index copy occurs earlier so its pinned HOST lifetime uses
+the staging event; the integer row choice remains the same. This checks only
+that source substep in the [conversion gate](SOURCE-CONVERSION-GATE.md).
+Cut snapshots, State bank order, the rest of the inference path and runtime
+acceptance remain open. **No build or test was run.**
+
 ## Selected mixed decode/read-ahead/prompt order — 2026-10-10
 
 In pinned `MultiDecoder.round`, the decode `stage` precedes prompt

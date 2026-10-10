@@ -18,6 +18,9 @@ prompt-preparation mapping stays open.
 The selected AR prompt-only, synthetic-warm and immutable-text mixed-round
 read-ahead ordering **source substeps** are checked there. No runtime or
 top-level 40/21 item is closed by this source change.
+The selected segment/SSD PLE plane/ending-row **source substep** is recorded
+in the [prompt staging ledger](PROMPT-STAGE-SOURCE.md); kept-point cuts and
+State snapshots remain open. No runtime or top-level 40/21 item closes.
 The code is unbuilt and untested under the conversion freeze; the complete
 failure-path source box and mixed 40/21 acceptance count remain open.
 The mixed 40/21 acceptance count is unchanged.

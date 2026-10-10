@@ -56,8 +56,12 @@ recorded. Update `ALGORITHM-PARITY.md` and `PROGRESS.md` whenever a box changes.
     submit each selected prompt's read-ahead, then await prompt staging reuse
     before copying prompt IDs and gathering PLE rows. Source-only
     [ordering ledger](STAGING-LIFETIME-SOURCE.md); unbuilt and untested.
-  - [ ] Finish the segment, plane, cut and ending-row operation ledger and
-    resolve any remaining selected-path mismatch.
+  - [x] Map selected segment offsets, SSD affine4 PLE gather and HOST/DEVICE
+    plane order, and ending-row selection to the pinned source. Record the
+    earlier native integer-index upload as a lifetime difference in the
+    [stage ledger](PROMPT-STAGE-SOURCE.md); unbuilt and untested.
+  - [ ] Finish interior/boundary cut and State snapshot correspondence,
+    including the GDN suffix; resolve any remaining selected-path mismatch.
 - [ ] GDN: map decode chain/replay and prompt cuts, intermediate precision,
   bank/snapshot order and queued successor to native kernels and State
   publication; correct source mismatches.
