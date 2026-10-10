@@ -45,8 +45,9 @@ retains its GDN acceptance completion for decode State. This removes a
 redundant prompt-only reactive frontier at source level; latency is unmeasured.
 
 For decode, the pinned Python round can queue its successor after submitting
-commit and advancing HOST State. The C collective currently publishes those
-positions only after its second completion and GDN acceptance retirement.
+commit and advancing HOST State. The C collective now publishes HOST position
+and PLE history at that enqueue point, but waits for its second checked
+completion and GDN acceptance retirement before the next round starts.
 To preserve reactive fault handling while matching the original queueing,
 each outstanding round needs its own GDN ticket, pending table/count loans and
 fault result until the FD-driven retirement. The next round may then reuse the

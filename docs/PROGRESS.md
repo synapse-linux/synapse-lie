@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Decode HOST State at commit enqueue — 2026-10-10
+
+The accepted decode now advances HOST position, PLE history and pending-kept
+rows immediately after queuing its ordered GPU commit, matching the pinned
+`forward.commit` point. The checked GDN acceptance completion still retains
+the tables, counts and fault result; the collective waits for that frontier
+before starting another round. The HOST fixture now expects COMMIT-stage
+State publication. This source step is committed at `c15ebf05`; build,
+CTest, sanitizers and GPU/model checks remain deferred as requested. The
+active roadmap is **32 checked, 21 open**. Overlapped-round ownership and
+whole-engine numerical/performance acceptance remain open.
+
 ## Prompt HOST State before first-token sampling — 2026-10-10
 
 After the first checked DEVICE completion, the collective now publishes
@@ -34,9 +46,11 @@ pass-limit, ordering, fill-guard, ending-row and forecast decisions. Neither
 review qualifies installed weight bytes, multi-request execution or startup
 memory peak. At that audit the active 1:1 checklist was 29 checked and 21 open.
 
-One selected decode difference remains: patched Python can enqueue the next
-round after it submits commit and advances HOST State, while the collective C
-owner waits for a second checked completion before publishing those positions.
+At that audit, one selected decode difference remained: patched Python could
+enqueue the next round after it submitted commit and advanced HOST State,
+while the collective C owner waited for a second checked completion before
+publishing those positions. The HOST publication has since moved to commit
+enqueue; next-round overlap remains open.
 The roadmap now spells out the per-round loan/fault ownership needed to remove
 that delay without discarding the reactive completion path. This is a source
 finding, not an attributed performance measurement. No build, test or GPU run

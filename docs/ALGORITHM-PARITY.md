@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **31 checked, 21 open**. Two checks expose previously
+Current checklist: **32 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,12 +12,11 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update: after the checked first DEVICE frontier, the
-collective publishes each prompt piece's HOST position, PLE history and MTP
-length before first-token sampling. The same piece is not advanced again at
-acceptance. This applies to prompt-only and mixed rounds; decode HOST State
-still follows its checked acceptance frontier. Current-build values and
-timing remain open.
+Latest checkbox update: the collective now publishes decode HOST position,
+PLE history and pending-kept rows immediately after queuing its accepted
+commit, as pinned `forward.commit` does. Prompt HOST State already publishes
+before first-token sampling. Decode's second checked GDN/FD frontier still
+blocks the next round; current-build values and timing remain open.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -26,6 +25,7 @@ runtime qualifications still open):
 
 | Commit | Checked item | Remaining gate |
 | --- | --- | --- |
+| `c15ebf05` | Publish decode HOST State at accepted commit enqueue, once per round | Current-build values/faults; per-round GDN ownership to overlap the next round |
 | `f0f5b91d` | Publish checked prompt HOST State before first-token sampling, once per piece | Current-build State/first-token values and cancellation behavior |
 | `f6f2aa37` | Queue prompt State commit before sampling; retire checked prompt-only round without a second event | Current-build State/first-token values and latency |
 | `6204e1a1` | Direct guarded single-State GDN/PLE window shift | Current-build cut/resume values and measured launches/latency |
@@ -103,19 +103,29 @@ and the text frontend on their separate tracks.
   previously did this only when MTP absorption had rows, delaying no-drafting
   text commits until acceptance. It now commits all selected prompt pieces
   after their forward/optional absorption and before the first checked DEVICE
-  frontier. For a prompt-only round, that frontier also covers the commit;
-  acceptance publishes HOST State without a second status copy/event. Mixed
-  decode still uses its checked GDN acceptance frontier. This is source
+  frontier. For a prompt-only round, that frontier also covers the commit and
+  HOST publication; acceptance needs no second status copy/event. Mixed
+  decode still uses its checked GDN acceptance retirement. This is source
   queueing parity, not current-build numerical or latency acceptance.
 - [x] Publish prompt HOST State before first-token sampling after its checked
   GPU commit. Pinned `forward.commit` advances prompt position, PLE history
   and absorbed MTP length inside `_absorb`, before `_joined` samples. Native
   `publish_role` now advances those fields at the first checked DEVICE
   frontier in prompt-only and mixed rounds; `finish_commit` avoids advancing
-  them twice. Prompt logit positions use the newly published position, while
-  decode positions wait for accepted GDN retirement. The HOST fixture records
-  the READY-stage values and cancellation state. Current-build numerical,
+  them twice. Prompt logit positions use the newly published position; decode
+  positions publish separately at their accepted commit enqueue. The HOST
+  fixture records the READY-stage values and cancellation state. Current-build numerical,
   fault and first-token sampling acceptance remain open.
+- [x] Publish accepted decode HOST State at commit enqueue. Pinned
+  `MultiDecoder.round` calls `forward.commit` after `gdn_multi.keep`; that
+  function queues DEVICE State work and advances HOST position and PLE
+  history before drafting. Native `lie_qcol_accept_prefix` now advances
+  position, history and pending-kept rows immediately after a successful
+  ordered GPU commit submission. `finish_commit` does not advance them twice.
+  The second checked GDN acceptance completion still owns the tables, counts
+  and fault result, so the next round cannot start early. The HOST fixture
+  records COMMIT-stage State; current-build values, cancellation and
+  overlap/throughput remain unqualified.
 - [x] Preserve one C1 admission/`make_room` decision across consecutive
   standalone fill passes and the first joined decode in the comparison
   benchmark, matching patched `MultiDecoder.round` (`4e886be9`). This closes
@@ -284,8 +294,9 @@ and the text frontend on their separate tracks.
   advances positions; prompt GDN windows are shifted during prefill, then
   prompt `commit` shifts the PLE tail. Native `lie_qcol_accept_prefix`
   submits the GDN cycle's accepted convolution shift, `commit_role` shifts
-  each staged PLE tail and enqueues the new position, and `finish_commit`
-  advances HOST history/positions only after completion. KV8 K/V/indexer
+  each staged PLE tail and enqueues the new position. Prompt HOST State
+  publishes at its first checked frontier; decode HOST State publishes at
+  accepted commit enqueue, while GDN loans retire after completion. KV8 K/V/indexer
   writes retain the same accepted prefix frontier. This is caller/source
   order, not a current mixed-request or long-context numerical witness.
 - [ ] Match KV-cache position/commit transitions across mixed concurrent
@@ -424,12 +435,12 @@ and the text frontend on their separate tracks.
 - [ ] Compare repeated, storage-matched original/native prefill and decode
   through 256K only after the source and correctness gates; isolate the C1
   decode gap. A performance ratio is not source parity. Source inspection
-  identifies one concrete control-flow difference to isolate: pinned
-  `MultiDecoder.round` reads sampled tokens to HOST, queues `forward.commit`,
-  advances HOST State positions and can enter its next round on the ordered
-  CUDA queue; LIE's `lie_qcol_accept_prefix` instead arms a second completion
-  and `finish_commit` advances HOST positions only after that event and GDN
-  acceptance retire. The extra per-round frontier is a latency hypothesis,
+  identifies one remaining control-flow difference to isolate: pinned
+  `MultiDecoder.round` can enter its next round after queuing
+  `forward.commit` and advancing HOST State on the ordered CUDA queue. LIE
+  now advances HOST State at that enqueue point, but retains a second checked
+  GDN/FD completion before another round can borrow its single cycle and
+  buffers. The extra per-round frontier is a latency hypothesis,
   not an attributed measurement. Any change must retain the pending GDN
   table/count loans, fault result and same-queue State ordering until GPU
   completion; source parity alone cannot justify retiring them early. GDN-active
@@ -440,11 +451,11 @@ and the text frontend on their separate tracks.
 
 For that decode frontier, the next implementation steps are explicit: retain
 each submitted round's GDN ticket, pending table/count loans and fault result
-independently of the next round's buffers; publish accepted HOST positions and
-PLE history in the original enqueue order; allow the next round to use the
+independently of the next round's buffers; allow the next round to use the
 same CUDA queue while the previous commit is pending; then retire each round
 through the existing reactive completion/FD and prove cancellation and fault
-propagation. Removing the event alone would leave borrowed State and pending
+propagation. HOST publication at commit enqueue is complete. Removing the
+event alone would leave borrowed State and pending
 rows without a checked lifetime. These steps are still open and are not a
 measured explanation of the C1 decode gap.
 
