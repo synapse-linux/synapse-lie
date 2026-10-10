@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Prompt HOST State at commit enqueue — 2026-10-10
+
+The collective now publishes prompt HOST position, PLE history and absorbed
+MTP length immediately after queuing the prompt GPU commit, matching patched
+`forward.commit` in both prompt-only and mixed rounds. The first checked
+DEVICE completion still guards logits and first-token sampling, and the HOST
+fixture now expects the committed metadata already in DEVICE. This refines an
+existing checked roadmap item without changing the **32 checked, 21 open**
+count. Code checkpoint: `b661fb47`. Build, CTest, sanitizers and GPU/model
+checks remain deferred as requested.
+
 ## Decode HOST State at commit enqueue — 2026-10-10
 
 The accepted decode now advances HOST position, PLE history and pending-kept
@@ -15,7 +26,7 @@ whole-engine numerical/performance acceptance remain open.
 
 ## Prompt HOST State before first-token sampling — 2026-10-10
 
-After the first checked DEVICE completion, the collective now publishes
+At this earlier checkpoint, the first checked DEVICE completion published
 prompt position, PLE history and absorbed MTP length before sampling the
 first token. It publishes once, including when decode and prompt rows share
 the round; decode positions still wait for their GDN acceptance completion.
@@ -27,11 +38,12 @@ performance acceptance remain open.
 
 ## Prompt commit before first-token sampling — 2026-10-10
 
-The selected collective now queues the GPU prompt State commit after forward
-and optional MTP absorption for every prompt piece. Previously no-drafting
+At this earlier checkpoint, the selected collective queued the GPU prompt
+State commit after forward and optional MTP absorption for every prompt piece.
+Previously no-drafting
 text waited until acceptance, after first-token sampling; patched Python
 commits inside `_absorb` before `_joined` samples. Prompt-only acceptance now
-uses the already checked first DEVICE completion to publish HOST State, so it
+used the already checked first DEVICE completion to publish HOST State, so it
 does not enqueue a second status copy/event. Mixed decode keeps its GDN
 acceptance frontier. The existing HOST fixture records the new source route,
 but build, CTest, sanitizers and GPU/model performance checks remain deferred
