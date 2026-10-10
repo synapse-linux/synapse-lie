@@ -13,6 +13,7 @@ option(LIE_GLM53_GPU_SCOPES "Explicit completed-token GPU submission scope candi
 option(LIE_GLM53_GREEDY_DECODE "Reduce greedy decode logits on GPU and return one token" OFF)
 option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical candidate" OFF)
 option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
+option(LIE_GLM53_BATCH_FLAT_HC2_ALIAS "Reuse the retired prefill flat buffer as the next HC2 output" OFF)
 option(LIE_GLM53_PREFILL_CHUNK4096 "Use Kyojin-style 4096-row outer prefill chunks" OFF)
 option(LIE_GLM53_HC_FUSED_PREFILL "Experimental Kyojin fused original-BF16 mHC prefill" OFF)
 option(LIE_GLM53_HC_APPLY_FUSED_PREFILL "Fuse attention mHC apply with following FFN mHC prefill" OFF)
@@ -88,6 +89,9 @@ if(LIE_GLM53_INDEX_KEYMAX_PARALLEL AND NOT LIE_GLM53_INDEX_WMMA_BOUND)
 endif()
 if(LIE_GLM53_INDEX_SCORE_TILE512 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Bounded DSA score backing requires batched prefill")
+endif()
+if(LIE_GLM53_BATCH_FLAT_HC2_ALIAS AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "Batch flat/HC2 storage alias requires batched prefill")
 endif()
 if(LIE_GLM53_DSA_DECODE_SPLIT AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Split-key DSA decode requires the explicit Flash session path")
@@ -239,6 +243,7 @@ target_compile_definitions(lie_glm53 PUBLIC
   LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>
   LIE_GLM53_IQ2_PAIR_ADAPTIVE=$<BOOL:${LIE_GLM53_IQ2_PAIR_ADAPTIVE}>
   LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>
+  LIE_GLM53_BATCH_FLAT_HC2_ALIAS=$<BOOL:${LIE_GLM53_BATCH_FLAT_HC2_ALIAS}>
   LIE_GLM53_DSA_DECODE_SPLIT=$<BOOL:${LIE_GLM53_DSA_DECODE_SPLIT}>
   LIE_GLM53_DSA_VERIFY_SPLIT=$<BOOL:${LIE_GLM53_DSA_VERIFY_SPLIT}>)
 target_link_libraries(lie_glm53 PUBLIC PkgConfig::PCRE2)

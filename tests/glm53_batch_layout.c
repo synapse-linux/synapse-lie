@@ -8,6 +8,7 @@
 #include "../src/models/glm53/latent_prefill_internal.h"
 #include "../src/models/glm53/kda_chunk_internal.h"
 #include <stdio.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 static unsigned checks;
@@ -16,6 +17,18 @@ static unsigned checks;
 #define LIE_GLM53_INDEX_SCORE_TILE512 0
 #endif
 int main(void) {
+#if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
+    void *alias_probe[GB_BUFFERS];
+    for(unsigned i=0;i<GB_BUFFERS;++i)alias_probe[i]=(void *)(uintptr_t)(i+1u);
+    lie_glm53_batch_bind_flat(alias_probe);
+    CHECK(alias_probe[GB_FLAT]==alias_probe[GB_HC2]);
+    CHECK(alias_probe[GB_FLAT]!=alias_probe[GB_HC0]);
+    {void *swap=alias_probe[GB_HC0];alias_probe[GB_HC0]=alias_probe[GB_HC2];
+     alias_probe[GB_HC2]=swap;}
+    lie_glm53_batch_bind_flat(alias_probe);
+    CHECK(alias_probe[GB_FLAT]==alias_probe[GB_HC2]);
+    CHECK(alias_probe[GB_FLAT]!=alias_probe[GB_HC0]);
+#endif
     lie_error e={{0}};lie_glm53_batch_plan p,prior;
     const uint32_t contexts[]={1,3,4,7,2048,4096,131072,131200,
         262143,262144,262272,524288,1048576};
@@ -83,9 +96,16 @@ int main(void) {
 #endif
         CHECK(p.bytes[GB_SCORES]==(size_t)score_tokens*(contexts[c]/4?contexts[c]/4:1)*4);
         size_t total=0;for(unsigned i=0;i<GB_BUFFERS;++i) {
-            CHECK(p.bytes[i]>0 && p.bytes[i]<=2147483648u);total+=p.bytes[i];
+            CHECK(p.bytes[i]>0 && p.bytes[i]<=2147483648u);
+#if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
+            if(i==GB_FLAT)continue;
+#endif
+            total+=p.bytes[i];
         }
         CHECK(total==p.total_bytes);
+#if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
+        CHECK(p.bytes[GB_FLAT]==(size_t)tokens[t]*16384*4);
+#endif
         lie_glm53_mmq_plan m;
         CHECK(lie_glm53_mmq_plan_make(16,4096,2048,tokens[t],288,8,0,0,&m,&e)==LIE_OK);
         CHECK(m.packed_bytes<=p.bytes[GB_SCRATCH]);

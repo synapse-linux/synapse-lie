@@ -205,8 +205,17 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
 #if LIE_GLM53_BATCH_PREFILL
     if(status==LIE_OK)status=lie_glm53_batch_plan_make_for_prefill(context,
         prefill_chunk,&s->batch_plan,e);
-    for(unsigned i=0;status==LIE_OK && i<GB_BUFFERS;++i)
+    for(unsigned i=0;status==LIE_OK && i<GB_BUFFERS;++i) {
+#if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
+        if(i==GB_FLAT) {
+            if(s->batch_plan.bytes[GB_HC2]<s->batch_plan.bytes[GB_FLAT])
+                status=fail(e,LIE_RESOURCE_LIMIT,"HC2 backing is too small for aliased flat prefill workspace");
+            else s->batch[i]=s->batch[GB_HC2];
+            continue;
+        }
+#endif
         status=allocate(s,&s->batch[i],s->batch_plan.bytes[i],e);
+    }
     if(status==LIE_OK) {
         s->pending_logits=malloc(154880*sizeof(float));
         if(!s->pending_logits)status=fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate completed GLM logits staging");

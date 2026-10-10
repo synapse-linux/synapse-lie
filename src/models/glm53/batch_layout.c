@@ -126,6 +126,11 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
     for(unsigned i=0;i<GB_BUFFERS;++i) {
         if(!p.bytes[i] || p.bytes[i]>UINT64_C(2147483648) ||
            p.total_bytes>SIZE_MAX-p.bytes[i])return LIE_RESOURCE_LIMIT;
+#if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
+        /* GB_FLAT is a short-lived prefill temporary; GB_HC2 is dead until
+         * the later attention/FFN residual expansion overwrites it. */
+        if(i==GB_FLAT)continue;
+#endif
         p.total_bytes+=p.bytes[i];
     }
     *out=p;return LIE_OK;

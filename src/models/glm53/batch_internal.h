@@ -5,6 +5,9 @@
 /* The opt-in Kyojin composition also tiles at 128K to test whether halving
  * the score buffer offsets the extra per-tile index launches. */
 #define LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT 131072u
+#ifndef LIE_GLM53_BATCH_FLAT_HC2_ALIAS
+#define LIE_GLM53_BATCH_FLAT_HC2_ALIAS 0
+#endif
 #define LIE_GLM53_DSA_VERIFY_SPLITS 12u
 #define LIE_GLM53_MAX_BATCH_TOKENS 4096u
 /* One causal suffix, not independent request rows. C17 owns every allocation;
@@ -18,6 +21,15 @@ enum {
     GB_ROUTE_LOGITS,GB_ROUTE_IDS,GB_ROUTE_WEIGHTS,GB_TOKENS,GB_FAULT,GB_SCRATCH,GB_MAPS,
     GB_BUFFERS
 };
+/* GB_HC0/GB_HC2 exchange roles after every layer. Keep the temporary flat
+ * prefill plane attached to the current HC2 destination when storage is shared. */
+static inline void lie_glm53_batch_bind_flat(void **buffers) {
+#if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
+    if(buffers)buffers[GB_FLAT]=buffers[GB_HC2];
+#else
+    (void)buffers;
+#endif
+}
 typedef struct lie_glm53_batch_plan {
     uint32_t tokens,context;
     size_t bytes[GB_BUFFERS],total_bytes;

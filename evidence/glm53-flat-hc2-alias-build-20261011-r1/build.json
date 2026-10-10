@@ -1,0 +1,68 @@
+{
+  "schema": "synapse-lie.glm53-flat-hc2-alias-build.v1",
+  "candidate_binary": ".deps/glm53-flat-hc2-alias-kyojin-r1/synapse-lie-bench",
+  "candidate_sha256": "92a3f9f7b9b129c8ce5282cef47e77e5281e421c767416ebc912f9a0f60429dc",
+  "cmake": {
+    "build_type": "Release",
+    "hip_architecture": "gfx1151",
+    "alias": "ON",
+    "score_tile": "OFF",
+    "chunk4096": "ON",
+    "kda_fused_prep": "ON",
+    "q2_down_packed_pipeline": "ON",
+    "mtp": "ON",
+    "batch_prefill": "ON"
+  },
+  "lifetime_review": "GB_FLAT is consumed in batch_hc_pre before GB_HC2 is written by the later attention/FFN expansion; GB_FLAT is rebound to current GB_HC2 before every layer because HC0 and HC2 pointers swap after each layer. They have equal per-token planner widths. GPU stream ordering is FIFO; the aliased pointer is owned/freed once by the HC2 allocation.",
+  "storage_delta_at_chunk2048_context131200_bytes": 134217728,
+  "storage_delta_at_chunk4096_bytes": 268435456,
+  "validation": [
+    {
+      "command": "Release Kyojin candidate configure, HIP gfx1151, alias ON and DSA score tiling OFF",
+      "exit_code": 0
+    },
+    {
+      "command": "Build synapse-lie-bench and test_glm53_batch_layout",
+      "exit_code": 0
+    },
+    {
+      "command": "CTest glm53_batch_layout",
+      "exit_code": 0,
+      "checks": 6422
+    },
+    {
+      "command": "Initial ASan configure with MTP disabled",
+      "exit_code": 1,
+      "result": "rejected because the selected DSA verify split requires MTP; corrected by retaining the candidate MTP option"
+    },
+    {
+      "command": "ASan/UBSan HIP-linked session build and glm53_batch_layout CTest, detect_leaks=0",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tests/glm53_gpu155_long_plan_test.py",
+      "exit_code": 0,
+      "tests": 13
+    }
+  ],
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "d6837474159b5f41aecd0c707044b316a340ff1bd71a8556ddd0878c299f2d2d",
+    "cmake/glm53/KyojinCandidate.cmake": "6d2bbd3606cfd5bae3fa05cc543f110e51253be091f1e743ab0965f1b5ab149e",
+    "cmake/glm53/ExistingBench.cmake": "f28e83e0550fcec7affc3aa81a330fc7ff6a807e8a2cfe4a584925fad91f1afe",
+    "cmake/glm53/PatchFrozenBenchChunk.cmake": "b7aae3a69892de554ed926c08476c32977b36b4a7ab0ad79c0d525d8f1ad05e1",
+    "config/glm53-lie-bench-source.json": "5fb85c59b47ade889335b99d26126154931de9f42206c6c8b7f37e0c57ecf152",
+    "src/models/glm53/batch_internal.h": "1ea95376b98b581af88a0c5681f615fb2818a0942efedef15f45b54038ae5f02",
+    "src/models/glm53/batch_layout.c": "68ea5897070df6adcf53f16ef7ff8fd4582bbdd55e23309472b0f70706b6e5f4",
+    "src/models/glm53/session.c": "3afc23b97b537e2489da2bf91baa60fd659820b44ea9edc38f4851afb6bc7a2f",
+    "src/models/glm53/prefill.inc": "a6cd4794e8bc141e76e26c0e2676f8cf66be46ca6514550404a4677c7ce8d10d",
+    "tests/glm53_batch_layout.c": "2c469630020f06f7a6334fc4a2bdf6a8ad7e4990636c234759735a3897e2688c",
+    "tools/run-glm53-gpu-155.py": "a941d1e3bc4f0791b1792b614ca7ca81ab0315b353584ae82a9db1b4132998cf",
+    "tests/glm53_gpu155_long_plan_test.py": "54b608e7bdf909801d47e0f57f3491f4a87bf69320a8215dd5c9d5c6b145d142",
+    "tools/glm53-core-rate-review.py": "8465bb720c919b70eb8b4c7a9d61d07b4e2dfd0564d09639c89ae0729ecada49",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73",
+    "docs/PROGRESS.md": "6a5564593d605c08ea5703966fbd9fc4b2cc85199e3a7fa064de730fa8471692",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66"
+  },
+  "gpu_run_started": false,
+  "quality_gate_used": false
+}

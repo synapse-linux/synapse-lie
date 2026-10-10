@@ -354,6 +354,11 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
         if(status==LIE_OK)status=lie_glm53_gpu_hc_batch(s->gpu,GLM_HC_REPEAT_BATCH,
             b[GB_HC0],b[GB_COLLAPSED],NULL,NULL,n,e);
         for(unsigned layer=0;status==LIE_OK && layer<LIE_GLM53_TRUNK;++layer) {
+#if LIE_GLM53_BATCH_FLAT_HC2_ALIAS
+            /* HC0/HC2 exchange roles after each layer. Keep the dead HC2
+             * destination as the temporary flat RMS buffer for this layer. */
+            lie_glm53_batch_bind_flat((void **)b);
+#endif
             if(atomic_load_explicit(&s->cancelled,memory_order_acquire)) {
                 status=fail(e,LIE_CANCELLED,"GLM session cancelled during batched layer graph");break;
             }

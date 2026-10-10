@@ -10022,3 +10022,16 @@ allocation peaks were not measured and there is no demonstrated throughput
 gain. The candidate reached CPU94.875 C and GPU edge100 C; run exit0, rate
 review exit0, model metadata unchanged, KFD empty and strong closure verified.
 Receipt: [score-tile comparison](../evidence/glm53-dsa-score-tile128k-gpu-155-20261011-r2/summary.json).
+
+The source lifetime pass found a more direct workspace candidate: `GB_FLAT` and
+`GB_HC2` are both 16,384 floats per token, but `GB_FLAT` is only the temporary
+RMS plane inside `batch_hc_pre`; its values are dead before the later HC2
+attention/FFN expansion writes that destination. Since HC0 and HC2 exchange
+roles after each layer, the alias follows the current HC2 pointer at each layer
+through a small shared helper. The planner and pointer-rotation fixture pass;
+the HIP-linked session code compiles with ASan/UBSan, and the ASan batch-layout
+fixture passes. This removes one separate 128 MiB allocation at chunk2048 (or
+256 MiB at chunk4096) without adding kernels. Candidate binary
+`92a3f9f7`; a single canonical 128K C1 run is being frozen against the
+existing 2048 control with score tiling disabled, so the only runtime change is
+this buffer reuse.
