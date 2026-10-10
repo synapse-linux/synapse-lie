@@ -9680,3 +9680,15 @@ with the exact saved profile and reproduces the same executable SHA256. This
 removes ambiguity from the historical build directory, whose benchmark path
 was deliberately restored to the defective binary for replay. Performance
 still awaits a reachable `.155` host. [Reproduction receipt](../evidence/glm53-dsa-score512-fix-r1/reproduction-r2.json).
+
+### Kyojin GLM applicability review — 2026-10-10
+
+Compared Kyojin's decode `hc_mix_q8r.cuh` and fused KDA source with the
+current GLM executor. Q8R is a GatedResidual kernel for `(R,4,D)` with no
+`comb` transform; GLM's trunk uses mHC with a 24-output mixer plus a learned
+4x4 `comb`, so that kernel and packed weights are not a direct GLM import.
+Kyojin's `kda_fused_h_o` does match the GLM chunk recurrence and is already
+launched by LIE's `kda_chunk_launch`, including the output computation. This
+narrows remaining source work to applicable paths rather than copying a
+similarly named but structurally different kernel. No runtime or GPU test was
+performed for this source review.

@@ -399,6 +399,18 @@ wave ON and reproduces the measured executable byte-for-byte.
 | mHC / residual operations | Owned graph and decode numerical ports; opt-in Kyojin one-pass/two-pass fused mHC and single-chunk attention-apply→FFN-mix fusion are connected | Measure the composed path on canonical 2K C1; keep decode and original BF16 weights unchanged. |
 | GLM MTP | Original embedded layer45, target capture/replay, GPU-side shifted-prompt cache priming, one-position predictor forward, verified greedy burst/correction/bonus and predictor reconciliation are source-connected to the existing ABI; draft and verification greedy reductions run on GPU | Two original-model C1 screens at2K show no TG benefit over the saved AR sample. Moving argmax off-host reduced transfer volume but TG was4.945 tok/s versus10.431 AR; target-state restore/replay remains the larger source-level cost. Keep opt-in; require a no-replay design or phase attribution before another MTP model run. |
 
+### Kyojin optimization applicability boundary
+
+Kyojin's `hc_mix_q8r.cuh` decode optimization is specifically for
+GatedResidual: it consumes an `(R, 4, D)` stream tensor with an elementwise
+four-stream gate and no `comb` matrix. GLM-5.3 uses mHC on each trunk layer,
+including a 24-output mixer and a dense 4x4 `comb` transform. The Q8R kernel
+and its packed `upt` weights therefore cannot be transplanted into GLM's mHC
+decode just because both have four streams. Any future compressed mHC path
+needs a new representation and a matched GLM measurement; do not count Q8R as
+a missing GLM port. The applicable Kyojin GLM path `kda_fused_h_o`, including
+the recurrent output, is already called by LIE's `kda_chunk_launch`.
+
 The starting KDA finding is verified from the **actual saved build and link
 commands**: the pre-KDA combined candidate uses the BF16/router session compiled with
 `-DLIE_GLM53_KYOJIN_KDA=0`. Its session object references
