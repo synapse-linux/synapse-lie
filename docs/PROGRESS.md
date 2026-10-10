@@ -9744,3 +9744,12 @@ batch-graph and executor-contract tests pass under ASan/UBSan. This is not a
 performance result: the GPU argmax launch and synchronization need a matched
 original-weight decode comparison before claiming a gain. No model/GPU run was
 performed.
+
+The next one-shot A/B now has a frozen 2K control plan and a separately built
+`GREEDY_DECODE=OFF` binary, matched to the existing ON candidate. The runner
+failed its initial preflight because `/dev/kfd` is absent in this execution
+environment; it acquired no lease and started no model command. This is an
+environment block, not a negative performance result. The exact failure and
+plan are retained under
+[`evidence/glm53-greedy-decode-2k-155-20261010-r1-control`](../evidence/glm53-greedy-decode-2k-155-20261010-r1-control/failed-attempt.json)
+and [`config/glm53-greedy-decode-2k-155-20261010-r1-control-plan.json`](../config/glm53-greedy-decode-2k-155-20261010-r1-control-plan.json).

@@ -829,6 +829,18 @@ reduction launch and synchronization have not yet been measured on original
 weights. Keep the option in the explicit candidate profile; do not report it
 as a decode improvement before a matched `.155` rate comparison.
 
+A frozen one-shot 2K control plan is ready against the canonical physical IDs:
+same composed Kyojin profile, with only `LIE_GLM53_GREEDY_DECODE=OFF`; the
+candidate binary is the existing ON build. The first runner invocation stopped
+at its initial device preflight because this execution environment has no
+accessible `/dev/kfd`. It failed before lease acquisition or model launch, so
+there is no performance observation and this does not count against the
+candidate. Preserve the paired test for the reserved `.155` GPU environment;
+do not replace it with CPU timing or change inputs. The failed preflight and
+frozen control plan are retained in
+[`glm53-greedy-decode-2k-155-20261010-r1-control`](../evidence/glm53-greedy-decode-2k-155-20261010-r1-control/failed-attempt.json)
+and [`config/glm53-greedy-decode-2k-155-20261010-r1-control-plan.json`](../config/glm53-greedy-decode-2k-155-20261010-r1-control-plan.json).
+
 ## Q8 BK4 same-host full-request screen
 
 Four matched original-antirez Q2 C1 requests were collected on `.155`: two
