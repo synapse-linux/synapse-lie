@@ -352,19 +352,27 @@ static lie_status arm(lie_cuda_qwen_collective *p,lie_error *e) {
         TRY(result(cudaMemcpyAsync(p->pinned.data,final_status(p).data,4,cudaMemcpyDeviceToHost,p->stream),e));
     return lie_cuda_completion_arm(p->completion,&p->completion_ticket,e);
 }
-static lie_status finish_commit(lie_cuda_qwen_collective *p,lie_error *e) {
-    for(unsigned r=0;r<2;++r) {lie_qcol_batch *b=p->batch+r;for(uint32_t i=0;i<b->count;++i) {lie_qcol_segment s=b->segments[i];
+static void publish_role(lie_cuda_qwen_collective *p,unsigned role) {
+    lie_qcol_batch *b=p->batch+role;
+    for(uint32_t i=0;i<b->count;++i) {lie_qcol_segment s=b->segments[i];
         uint32_t kept=(uint32_t)p->kept[s.slot];
-        if(p->c->ple_count) {int64_t *history=p->slots->states[s.slot].history;uint32_t n=p->view.layout->state.history_rows;const int32_t *ids=r && p->absorb.count?p->prompt_tokens+s.at:(int32_t *)b->b.tensors[LIE_QWB_IDS_HOST].data+s.at;
+        if(p->c->ple_count) {int64_t *history=p->slots->states[s.slot].history;uint32_t n=p->view.layout->state.history_rows;const int32_t *ids=role && p->absorb.count?p->prompt_tokens+s.at:(int32_t *)b->b.tensors[LIE_QWB_IDS_HOST].data+s.at;
             for(uint32_t j=0;j<n;++j) {int64_t at=(int64_t)kept-n+j;history[j]=at>=0?ids[at]:history[n+at];}}
-        p->positions[s.slot]+=kept;p->pending_kept[s.slot]=r?0:kept;
-        if(r && p->positions[s.slot]==p->prompt_rows[s.slot]) {
+        p->positions[s.slot]+=kept;p->pending_kept[s.slot]=role?0:kept;
+    }
+    if(role && p->absorb_complete)for(uint32_t i=0;i<p->absorb.count;++i) {uint32_t slot=p->absorb.segments[i].slot;p->mtp_positions[slot]=p->absorb_next[slot];}
+}
+static lie_status finish_commit(lie_cuda_qwen_collective *p,lie_error *e) {
+    publish_role(p,0);
+    if(!p->prompt_published)publish_role(p,1);
+    lie_qcol_batch *b=p->batch+1;
+    for(uint32_t i=0;i<b->count;++i) {lie_qcol_segment s=b->segments[i];
+        if(p->positions[s.slot]==p->prompt_rows[s.slot]) {
             p->joined[s.slot]=p->next_join_id++;
             lie_cache_slot_status request;TRY(lie_cache_policy_slot(p->policy,s.slot,&request,e));request.phase=LIE_CACHE_SLOT_LIVE;
             TRY(lie_cache_policy_set_slot(p->policy,s.slot,&request,e));
         }
-    }}
-    if(p->absorb_complete)for(uint32_t i=0;i<p->absorb.count;++i) {uint32_t slot=p->absorb.segments[i].slot;p->mtp_positions[slot]=p->absorb_next[slot];}
+    }
     TRY(lie_qcol_checkpoints_remember(p,e));
     TRY(lie_qcol_retire(p,&p->attn_ints,e));TRY(lie_qcol_retire(p,&p->attn_ptrs,e));TRY(lie_qcol_retire(p,&p->attn_caps,e));
     p->verify_valid=p->verify_pending;p->verify_pending=0;
@@ -402,6 +410,11 @@ static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
         if(!p->cycle_active && *(uint32_t *)p->pinned.data)
             return fail(e,LIE_BACKEND_FAILED,"Collective numerical validation failed");
         if(p->phase==LIE_QCOL_COMMIT)return finish_commit(p,e);
+        /* The pinned _absorb publishes prompt State before _joined samples.
+         * This checked DEVICE frontier covers the already queued GPU commit. */
+        if(p->batch[1].count && p->prompt_committed && !p->prompt_published) {
+            publish_role(p,1);p->prompt_published=1;
+        }
         p->phase=LIE_QCOL_READY;return LIE_OK;
     }
     return LIE_OK;
@@ -445,7 +458,7 @@ lie_status lie_cuda_qwen_collective_logit_position(lie_cuda_qwen_collective *p,u
     for(uint32_t i=0;i<b->count;++i) {
         lie_qcol_segment s=b->segments[i];
         if(!role && row>=s.at && row-s.at<s.rows) {*out=(uint64_t)p->positions[s.slot]+row-s.at+1;return LIE_OK;}
-        if(role && s.logits && ending++==row) {*out=(uint64_t)p->positions[s.slot]+s.rows;return LIE_OK;}
+        if(role && s.logits && ending++==row) {*out=(uint64_t)p->positions[s.slot]+(p->prompt_published?0:s.rows);return LIE_OK;}
     }
     return fail(e,LIE_BACKEND_FAILED,"Collective logit row has no State position");
 }

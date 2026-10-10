@@ -152,7 +152,7 @@ struct lie_cuda_qwen_collective {
     int32_t *absorb_tokens,*prompt_tokens;
     uint32_t absorb_source[LIE_QCOL_SLOTS],absorb_next[LIE_QCOL_SLOTS];
     lie_cuda_span prompt_lasts[LIE_QCOL_SLOTS];
-    uint32_t finished,absorb_enabled,absorb_saved,absorb_staged,absorb_complete,prompt_committed;
+    uint32_t finished,absorb_enabled,absorb_saved,absorb_staged,absorb_complete,prompt_committed,prompt_published;
     uint32_t layer,linear,embedded,head_rows[2],commit_queued;
     uint64_t rounds,mixed_layers,moe_launches;
     lie_pending_rows_ticket ticket;

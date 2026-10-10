@@ -417,7 +417,8 @@ static void advance(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_phase p
 }
 static void round_trip(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *w,uint32_t n) {
     lie_error e={0};require(lie_cuda_qwen_collective_make_room(p,&e),&e);
-    uint32_t decode=0;for(uint32_t i=0;i<n;++i)decode+=!w[i].prefill;
+    uint32_t decode=0,before_positions[LIE_QCOL_SLOTS]={0};
+    for(uint32_t i=0;i<n;++i) {decode+=!w[i].prefill;before_positions[w[i].slot]=p->positions[w[i].slot];}
     if(n==1 && w[0].prefill && w[0].rows==1 && p->prompt_rows[w[0].slot]==64) {
         unsigned before=read_order;
         assert(lie_cuda_qwen_collective_begin_prefetched(p,w,n,NULL,0,&e)==LIE_INVALID && p->phase==LIE_QCOL_IDLE && read_order==before);
@@ -433,7 +434,8 @@ static void round_trip(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collectiv
     if(w[0].prefill) {lie_cuda_qwen_collective_window future=w[0];future.rows=1;uint32_t accepted=0;require(lie_cuda_qwen_collective_prefetch(p,&future,1,&accepted,&e),&e);assert(accepted);}
     require(lie_cuda_qwen_collective_step(p,&e),&e);assert(p->phase==LIE_QCOL_IO);
     wait_gpu=1;advance(p,LIE_QCOL_READY);assert(!!p->cycle_active==!!decode);
-    if(!decode)assert(p->prompt_committed);
+    for(uint32_t i=0;i<n;++i)assert(p->positions[w[i].slot]==before_positions[w[i].slot]+(w[i].prefill?w[i].rows:0));
+    if(!decode)assert(p->prompt_committed && p->prompt_published);
     uint64_t position=99;
     assert(lie_cuda_qwen_collective_logit_position(p,2,0,&position,&e)==LIE_INVALID && position==99);
     assert(lie_cuda_qwen_collective_logit_position(p,0,p->head_rows[0],&position,&e)==LIE_INVALID && position==99);
@@ -548,7 +550,8 @@ static void mtp_absorb_controls(void) {
         for(unsigned i=0;i<trace_count;++i) {printf("%s\"%s\"",i?",":"",trace[i]);}puts("]}");trace_on=0;
         wait_gpu=1;advance(p,LIE_QCOL_READY);require(lie_cuda_qwen_collective_prompt_last(p,a,&last,&e),&e);
         assert(last.bytes==(uint64_t)cfg.hidden*cfg.hc_streams*2 && last.data!=p->batch[1].b.tensors[LIE_QWB_STREAMS].data);
-        require(lie_cuda_qwen_collective_prompt_last(p,c,&last,&e),&e);uint32_t pos=99;require(lie_cuda_qwen_collective_mtp_position(p,a,&pos,&e),&e);assert(!pos);
+        require(lie_cuda_qwen_collective_prompt_last(p,c,&last,&e),&e);uint32_t pos=99;require(lie_cuda_qwen_collective_mtp_position(p,a,&pos,&e),&e);assert(pos==2);
+        assert(p->prompt_published && p->positions[a]==2 && p->positions[b]==3 && p->positions[c]==1 && p->mtp_positions[b]==2);
         require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);
         assert(p->positions[a]==2 && p->positions[b]==3 && p->positions[c]==1 && p->mtp_positions[a]==2 && p->mtp_positions[b]==2 && !p->mtp_positions[c]);
         assert(p->slots->states[a].history[0]==10 && p->slots->states[a].history[1]==11 && p->slots->states[b].history[0]==21 && p->slots->states[b].history[1]==22 && p->slots->states[c].history[1]==30);
@@ -559,7 +562,7 @@ static void mtp_absorb_controls(void) {
         require(lie_cuda_qwen_collective_begin_absorbing(p,w,n,NULL,0,&end,1,&e),&e);assert(!p->prompt_lasts[b].data && !p->prompt_lasts[c].data);
         advance(p,LIE_QCOL_RUNNABLE);while(p->layer<cfg.layers)require(lie_cuda_qwen_collective_step(p,&e),&e);
         absorb_owner=p;mtp_active=&p->absorb;mtp_norms=mtp_mm_count=0;watched_stage=p->absorb.b.staged_event;
-        advance(p,LIE_QCOL_READY);assert(p->mtp_positions[a]==2 && p->absorb_next[a]==4);
+        advance(p,LIE_QCOL_READY);assert(p->prompt_published && p->positions[a]==5 && p->mtp_positions[a]==4 && p->absorb_next[a]==4);
         require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);assert(p->positions[a]==5 && p->mtp_positions[a]==4);
         assert(p->slots->states[a].history[0]==13 && p->slots->states[a].history[1]==14);
         require(lie_cuda_qwen_collective_reset(p,a,&e),&e);assert(!p->mtp_positions[a] && !p->prompt_lasts[a].data);
@@ -1103,7 +1106,7 @@ int LIE_QWEN_COLLECTIVE_FIXTURE_MAIN(int argc,char **argv) {
         else if(boundary==1) {fail_model=1;while(p->phase!=LIE_QCOL_FAILED) {lie_status r=lie_cuda_qwen_collective_step(p,&e);assert(r==LIE_OK || r==LIE_BACKEND_FAILED);}fail_model=0;}
         else {advance(p,LIE_QCOL_READY);if(boundary==2)require(lie_cuda_qwen_collective_cancel(p,&e),&e);
             else {fail_fill=1;assert(lie_cuda_qwen_collective_accept(p,&e)==LIE_BACKEND_FAILED);fail_fill=0;}}
-        assert(p->positions[a]==1 && p->positions[b]==0);require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);
+        assert(p->positions[a]==1 && p->positions[b]==(boundary>=2?512u:0u));require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);
         assert(!weight_pins && !pipeline_pins && !reads[0].active && !reads[1].active);
     }
     assert(embeds && attentions);
