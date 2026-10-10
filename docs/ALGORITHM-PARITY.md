@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **29 checked, 21 open**. Two checks expose previously
+Current checklist: **30 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,12 +12,11 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update: collective GDN and PLE single-State window shifts now
-pass the old window, accepted count and new rows directly to the existing CUDA
-load/barrier/store body. This removes the per-window indirect table/count/start
-construction at source level. Current-build values, lifetimes and latency
-remain open. The previous State/KV commit-order source review still does not
-close mixed-request or high-context numerical acceptance.
+Latest checkbox update: every selected prompt piece now queues its GPU State
+commit before first-token sampling, including no-drafting text. A prompt-only
+round needs no second completion after the first checked DEVICE frontier.
+Current-build values and timing remain open; HOST State publication for mixed
+decode still follows its checked acceptance frontier.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -26,6 +25,7 @@ runtime qualifications still open):
 
 | Commit | Checked item | Remaining gate |
 | --- | --- | --- |
+| `f6f2aa37` | Queue prompt State commit before sampling; retire checked prompt-only round without a second event | Current-build State/first-token values and latency |
 | `6204e1a1` | Direct guarded single-State GDN/PLE window shift | Current-build cut/resume values and measured launches/latency |
 | `6d09ea88` | Collective State/KV commit order | Mixed-request and long-context values |
 | `727c5518` | Capacity receipt and idle prompt workspace | Installed allocation and peak memory |
@@ -36,7 +36,7 @@ When another box changes, add its commit and remaining gate here in the same
 work turn and report the change to the owner. A documentation-only status edit
 does not count as a completed conversion step.
 
-Source audit after `6204e1a1` (no new checkbox): patched `weights.load` and
+Source audit after `6204e1a1` (no checkbox at that checkpoint): patched `weights.load` and
 native `lie_cuda_qwen_weights_load_native` both calibrate the HC norm before
 the embedding/layer loop, wait for the oldest event when two layer submissions
 are outstanding, queue the current and following layer separately, prepare
@@ -47,7 +47,7 @@ bytes, actual overlap and memory peak remain unqualified. Patched
 `prompt_policy` plus the collective caller use the same 2048-row live cap,
 128-row minimum, overdue/background/remaining-row order, 16-ending cap,
 passed counter and next-piece forecast. Multi-request execution remains open.
-Neither source review changes the 29/21 count.
+Those reviews did not change the then 29/21 count.
 
 This short list is the working gate for the pinned patched MLX model on one
 Spark GPU, physical text IDs, five-stream collective AR, affine4/group32,
@@ -95,6 +95,16 @@ and the text frontend on their separate tracks.
   packed bytes, scheduling and peak allocation still require qualification.
 - [ ] Match C1 prompt ordering, admission, fill guard, pass length, end-row
   limit and read-ahead decisions across more than the observed request.
+- [x] Queue every selected prompt GPU commit before first-token sampling.
+  Pinned `MultiDecoder._pass` and mixed `round` call `_absorb`, which commits
+  each prompt piece before `_joined` samples its ending row. The collective
+  previously did this only when MTP absorption had rows, delaying no-drafting
+  text commits until acceptance. It now commits all selected prompt pieces
+  after their forward/optional absorption and before the first checked DEVICE
+  frontier. For a prompt-only round, that frontier also covers the commit;
+  acceptance publishes HOST State without a second status copy/event. Mixed
+  decode still uses its checked GDN acceptance frontier. This is source
+  queueing parity, not current-build numerical or latency acceptance.
 - [x] Preserve one C1 admission/`make_room` decision across consecutive
   standalone fill passes and the first joined decode in the comparison
   benchmark, matching patched `MultiDecoder.round` (`4e886be9`). This closes

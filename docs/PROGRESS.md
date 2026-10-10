@@ -1,13 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Prompt commit before first-token sampling — 2026-10-10
+
+The selected collective now queues the GPU prompt State commit after forward
+and optional MTP absorption for every prompt piece. Previously no-drafting
+text waited until acceptance, after first-token sampling; patched Python
+commits inside `_absorb` before `_joined` samples. Prompt-only acceptance now
+uses the already checked first DEVICE completion to publish HOST State, so it
+does not enqueue a second status copy/event. Mixed decode keeps its GDN
+acceptance frontier. The existing HOST fixture records the new source route,
+but build, CTest, sanitizers and GPU/model performance checks remain deferred
+as requested. The active source checklist is **30 checked, 21 open**; this
+does not certify whole-engine 1:1 parity or a speedup.
+
 ## Patched-source scheduling audit — 2026-10-10
 
 The current MLX cold loader has the pinned two-layer event/queue/prepare/drop
 order at source level. The C17 prompt policy also matches the pinned
 pass-limit, ordering, fill-guard, ending-row and forecast decisions. Neither
 review qualifies installed weight bytes, multi-request execution or startup
-memory peak, so the active 1:1 checklist remains 29 checked and 21 open.
+memory peak. At that audit the active 1:1 checklist was 29 checked and 21 open.
 
 One selected decode difference remains: patched Python can enqueue the next
 round after it submits commit and advances HOST State, while the collective C

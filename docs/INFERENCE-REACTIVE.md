@@ -36,6 +36,13 @@ every individual window; the kernel still runs on the same inference queue
 and retains its State/source loans through completion. It does not change the
 reactive completion frontier or establish a measured latency gain.
 
+Prompt GPU State commit now follows the pinned `_absorb` order for every
+selected prompt, even with drafting disabled. A prompt-only round publishes
+HOST State after the first checked DEVICE completion, which already covers
+its queued commit; it no longer arms a second status copy/event at acceptance.
+Mixed decode retains its GDN acceptance completion. This removes a redundant
+prompt-only reactive frontier at source level; latency is unmeasured.
+
 For decode, the pinned Python round can queue its successor after submitting
 commit and advancing HOST State. The C collective currently publishes those
 positions only after its second completion and GDN acceptance retirement.
