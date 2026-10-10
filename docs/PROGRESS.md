@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## GLM 256K stage-profile plan validation — 2026-10-10 UTC
+## GLM 256K kernel profile on .155 — 2026-10-10 UTC
 
 The 128K/256K canonical rates are complete, but neither run recorded GPU
 kernel families or the streaming selector's cost. The `.155` runner now has
@@ -11,15 +11,21 @@ kernel-trace CSV output; profiled rates are ineligible as canonical PP/TG.
 Focused local plan tests pass for both canonical points, the strict profile
 environment, the historical short plan and negative workload substitutions.
 The initial negative-test setup error (exit 1) and corrected suite (exit 0)
-are retained. A separately frozen diagnostic plan then admitted the exact
-256K profile on `.155` at 00:40:00 UTC; its result is pending. The kernel-only
-reader and updated depth reader pass seven focused offline checks and replay a
-retained original-model 16K trace. The depth reader now accounts for the
-parts-plus-merge key-maximum dispatch after 32K, which the old one-kernel
-count would incorrectly reject.
+are retained. The exact 256K profile completed on `.155` with command,
+independent review and strong closure exit 0. Its 128 generated IDs match the
+canonical unprofiled point. Kernel intervals cover 99.603% of the traced
+prefill GPU span. The index costs 236.685 s, but preview and final top-k
+together cost only 19.892 s, an absolute 1.308% GPU-span ceiling for a
+zero-cost selector. Index scoring plus exact refinement account for nearly
+all of the extra kernel time in the second 128K of this request. The selected
+binary uses scalar key-max throughout; the first depth-reader attempt wrongly
+assumed the optional parts-plus-merge branch and exited 1. Its retained
+failure, corrected exit 0 and eight passing focused tests are recorded.
+[Full kernel analysis and graph](GLM53-256K-PROFILE.md),
 [Runner validation](../evidence/glm53-256k-profiler-runner-local-r1/receipt.json),
 [profile plan](../config/glm53-profile-256k-155-20261010-r1-plan.json),
-[reader validation](../evidence/glm53-profile-reader-local-r1/receipt.json).
+[analysis receipt](../evidence/glm53-profile-256k-155-20261010-r1/analysis-receipt.json),
+[strong closure](../evidence/glm53-profile-256k-155-20261010-r1/strong-closure.json).
 
 ## GLM original-model 128K and 256K rates on .155 — 2026-10-10 UTC
 

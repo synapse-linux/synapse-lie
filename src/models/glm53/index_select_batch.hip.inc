@@ -27,7 +27,8 @@
  * LIE adaptations: causal score/selection strides, pool4 expansion/tail,
  * original destructive score marking, non-finite scalar semantics, streaming
  * keys beyond32768 pools. No score arithmetic, quantization or KV change.
- * This candidate has not executed on a GPU. */
+ * This selector has executed on the original-model GPU path; the separate
+ * hierarchical selector design remains unimplemented. */
 namespace glm53_index {
 __device__ __forceinline__ static uint32_t topk_float_ordered_key(float v) {
   uint32_t u = __float_as_uint(v);

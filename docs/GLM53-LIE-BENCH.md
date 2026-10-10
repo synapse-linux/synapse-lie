@@ -204,10 +204,11 @@ unchanged, retired processes, empty KFD and released original lease. The
 same-host 128K→256K throughput change is −13.047% for prefill and −23.695%
 for decode. Successful TG128 demonstrates that this exact 256K request fits
 on `.155`; one sample cannot establish variance or numerical quality against
-a long-context oracle. No 256K stage trace or actual streaming radix-iteration
-count was captured, so this rate alone does not attribute the slowdown.
+a long-context oracle. A separate diagnostic 256K kernel trace attributes
+time by family and depth; it does not count actual streaming radix iterations.
 [256K raw JSONL and independent review](../evidence/glm53-long-256k-155-20261010-r1/review.json),
-[256K strong closure](../evidence/glm53-long-256k-155-20261010-r1/strong-closure.json).
+[256K strong closure](../evidence/glm53-long-256k-155-20261010-r1/strong-closure.json),
+[diagnostic profile and graph](GLM53-256K-PROFILE.md).
 
 The `.155` GPU runner now accepts a separate long-window plan schema for
 these **two frozen points only**. It pins `synapse-lie-bench --suite core`, the
@@ -223,7 +224,7 @@ The long plan still needs a fresh `.155` boot/lease/registry/model-stat
 snapshot before admission; none is inferred from the old `.157` window. At
 the first preparation, SSH port 22 refused connections and no GPU run, rate
 or memory-fit result existed. The selected benchmark
-can be profiled in a separate diagnostic window after canonical PP/TG, using
+was profiled in a separate diagnostic window after canonical PP/TG, using
 the depth-trace reader to split resident and streaming selector costs.
 
 The local workspace is itself on `.155`: `ip` reports 192.168.5.155 and its

@@ -27,7 +27,7 @@ INDEX_NAMES = (
 )
 
 
-def names_for_depth(depth):
+def names_for_depth(depth, split_keymax=True):
     pools = depth // 4
     rows = next((r for r in (8192, 16384, 32768) if pools <= r), 0)
     threads = 512 if rows in (0, 32768) else 256
@@ -35,19 +35,20 @@ def names_for_depth(depth):
     names = list(INDEX_NAMES)
     names[2] = f"glm53_index::partial_topk<{rows}u, {threads}u, {resident}, true>"
     names[6] = f"glm53_index::partial_topk<{rows}u, {threads}u, {resident}, false>"
-    if depth >= 32768:
+    if split_keymax and depth >= 32768:
         names[3:4] = ["index_refine_key_max_parts(float*)",
                       "index_refine_key_max_merge(float*)"]
     return names
 
 
 class IndexDepthTraceTest(unittest.TestCase):
-    def write_trace(self, path, decode_name, prompt_tokens=4096, layers=1):
+    def write_trace(self, path, decode_name, prompt_tokens=4096, layers=1,
+                    split_keymax=True):
         names = []
         for chunk_index in range(prompt_tokens // 2048 - 1):
             depth = (chunk_index + 2) * 2048
             for _ in range(layers):
-                names.extend(names_for_depth(depth))
+                names.extend(names_for_depth(depth, split_keymax))
                 names.extend(["glm53_qwen_latent::latent_qk_stats(float*)"] * 32)
                 names.extend(["glm53_qwen_latent::latent_pv(float*)"] * 32)
         names.append(decode_name)
@@ -89,6 +90,7 @@ class IndexDepthTraceTest(unittest.TestCase):
                              262144)
             self.assertEqual(result["expected_calls"]["exact_refine"], 127)
             self.assertEqual(result["expected_calls"]["key_max"], 240)
+            self.assertEqual(result["key_max_dispatch"], "split-after-32k")
             self.assertEqual(result["expected_calls"]["sparse_pv"], 4064)
             self.assertEqual(result["by_prompt_depth"][62]["selector_mode"],
                              "resident-32768")
@@ -102,6 +104,17 @@ class IndexDepthTraceTest(unittest.TestCase):
                               for mode, row in result["by_selector_mode"].items()},
                              {"resident-8192": 15, "resident-16384": 16,
                               "resident-32768": 32, "streaming": 64})
+
+    def test_256k_scalar_key_max_build(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "trace.csv"
+            self.write_trace(path, "index_scores_prefill(float*)",
+                             prompt_tokens=262144, layers=1, split_keymax=False)
+            result = MODULE.analyze(path, 262144, 2048, 1)
+            self.assertEqual(result["key_max_dispatch"], "scalar")
+            self.assertEqual(result["expected_calls"]["key_max"], 127)
+            self.assertEqual(result["by_prompt_depth"][-1]["selector_mode"],
+                             "streaming")
 
     def test_rejects_wrong_selector_mode_at_256k(self):
         with tempfile.TemporaryDirectory() as root:

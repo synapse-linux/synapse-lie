@@ -1,0 +1,2186 @@
+{
+  "schema": "synapse-lie.glm53-index-depth-trace.v2",
+  "scope": "Saved C1 ROCm trace only; dispatch counts checked, model/token identity require a separate parent receipt, no new GPU run or high-context rate inference",
+  "trace": "evidence/glm53-profile-256k-155-20261010-r1/glm53-profile-256k-155-20261010-r1-trace_kernel_trace.csv",
+  "trace_sha256": "dbcbfee3ee9cef5ed6388584c6e2b37feaf314520447abeb948f60a078de02b6",
+  "prompt_tokens": 262144,
+  "chunk_tokens": 2048,
+  "dsa_layers": 11,
+  "decode_boundary_timestamp_ns": 5036059908258405,
+  "expected_calls": {
+    "query_pack": 1397,
+    "wmma_score": 1397,
+    "preview_topk": 1397,
+    "key_max": 1397,
+    "threshold": 1397,
+    "exact_refine": 1397,
+    "final_topk": 1397,
+    "sparse_qk": 44704,
+    "sparse_pv": 44704
+  },
+  "key_max_dispatch": "scalar",
+  "total_duration_ns": {
+    "query_pack": 646352483,
+    "wmma_score": 86097737243,
+    "preview_topk": 10115274429,
+    "key_max": 10001739298,
+    "threshold": 321149079,
+    "exact_refine": 119725528476,
+    "final_topk": 9776966686,
+    "sparse_qk": 67663196333,
+    "sparse_pv": 94022761237,
+    "index_total": 236684747694
+  },
+  "by_selector_mode": {
+    "resident-8192": {
+      "preview_topk_calls": 165,
+      "preview_topk_ns": 149684553,
+      "final_topk_calls": 165,
+      "final_topk_ns": 157954524
+    },
+    "resident-16384": {
+      "preview_topk_calls": 176,
+      "preview_topk_ns": 391694294,
+      "final_topk_calls": 176,
+      "final_topk_ns": 390134288
+    },
+    "resident-32768": {
+      "preview_topk_calls": 352,
+      "preview_topk_ns": 1629597249,
+      "final_topk_calls": 352,
+      "final_topk_ns": 1428773712
+    },
+    "streaming": {
+      "preview_topk_calls": 704,
+      "preview_topk_ns": 7944298333,
+      "final_topk_calls": 704,
+      "final_topk_ns": 7800104162
+    }
+  },
+  "exact_refine_share_of_index_percent": 50.584387,
+  "wmma_score_share_of_index_percent": 36.376546,
+  "by_prompt_depth": [
+    {
+      "prompt_depth_tokens": 4096,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 4909981,
+        "wmma_score": 18717269,
+        "preview_topk": 6639431,
+        "key_max": 1291667,
+        "threshold": 2570107,
+        "exact_refine": 210175385,
+        "final_topk": 7323230,
+        "sparse_qk": 428426419,
+        "sparse_pv": 688550098,
+        "index_total": 251627070
+      }
+    },
+    {
+      "prompt_depth_tokens": 6144,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 4909578,
+        "wmma_score": 24758372,
+        "preview_topk": 7330365,
+        "key_max": 2592066,
+        "threshold": 2573954,
+        "exact_refine": 250038519,
+        "final_topk": 7828742,
+        "sparse_qk": 438905824,
+        "sparse_pv": 694637205,
+        "index_total": 300031596
+      }
+    },
+    {
+      "prompt_depth_tokens": 8192,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 5105907,
+        "wmma_score": 34100513,
+        "preview_topk": 8328200,
+        "key_max": 3978872,
+        "threshold": 2651579,
+        "exact_refine": 294598590,
+        "final_topk": 8278304,
+        "sparse_qk": 441234273,
+        "sparse_pv": 695995370,
+        "index_total": 357041965
+      }
+    },
+    {
+      "prompt_depth_tokens": 10240,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 5099577,
+        "wmma_score": 41823774,
+        "preview_topk": 8190018,
+        "key_max": 4822135,
+        "threshold": 2636710,
+        "exact_refine": 314217309,
+        "final_topk": 8902795,
+        "sparse_qk": 457896432,
+        "sparse_pv": 710711076,
+        "index_total": 385692318
+      }
+    },
+    {
+      "prompt_depth_tokens": 12288,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 4972735,
+        "wmma_score": 48993637,
+        "preview_topk": 8647800,
+        "key_max": 5599513,
+        "threshold": 2667006,
+        "exact_refine": 328796967,
+        "final_topk": 9183726,
+        "sparse_qk": 462549655,
+        "sparse_pv": 710005511,
+        "index_total": 408861384
+      }
+    },
+    {
+      "prompt_depth_tokens": 14336,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 5064510,
+        "wmma_score": 58843935,
+        "preview_topk": 9344065,
+        "key_max": 6760133,
+        "threshold": 2649937,
+        "exact_refine": 355429736,
+        "final_topk": 9587643,
+        "sparse_qk": 462655967,
+        "sparse_pv": 707985429,
+        "index_total": 447679959
+      }
+    },
+    {
+      "prompt_depth_tokens": 16384,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 4969532,
+        "wmma_score": 67257214,
+        "preview_topk": 9838113,
+        "key_max": 7591414,
+        "threshold": 2636069,
+        "exact_refine": 370828810,
+        "final_topk": 10098724,
+        "sparse_qk": 474814552,
+        "sparse_pv": 717340712,
+        "index_total": 473219876
+      }
+    },
+    {
+      "prompt_depth_tokens": 18432,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 5095689,
+        "wmma_score": 76394890,
+        "preview_topk": 10130542,
+        "key_max": 8874706,
+        "threshold": 2637030,
+        "exact_refine": 382537834,
+        "final_topk": 10581629,
+        "sparse_qk": 483462784,
+        "sparse_pv": 729666739,
+        "index_total": 496252320
+      }
+    },
+    {
+      "prompt_depth_tokens": 20480,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 5007161,
+        "wmma_score": 84296608,
+        "preview_topk": 10624670,
+        "key_max": 10250007,
+        "threshold": 2636269,
+        "exact_refine": 411094856,
+        "final_topk": 11315248,
+        "sparse_qk": 483654461,
+        "sparse_pv": 725896925,
+        "index_total": 535224819
+      }
+    },
+    {
+      "prompt_depth_tokens": 22528,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 4921081,
+        "wmma_score": 92454168,
+        "preview_topk": 10633408,
+        "key_max": 10760445,
+        "threshold": 2608216,
+        "exact_refine": 402593893,
+        "final_topk": 11579139,
+        "sparse_qk": 495672358,
+        "sparse_pv": 741717988,
+        "index_total": 535550350
+      }
+    },
+    {
+      "prompt_depth_tokens": 24576,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 4867058,
+        "wmma_score": 100034442,
+        "preview_topk": 11351233,
+        "key_max": 11960619,
+        "threshold": 2610663,
+        "exact_refine": 399340422,
+        "final_topk": 12051549,
+        "sparse_qk": 491410876,
+        "sparse_pv": 736130692,
+        "index_total": 542215986
+      }
+    },
+    {
+      "prompt_depth_tokens": 26624,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 5180569,
+        "wmma_score": 110735373,
+        "preview_topk": 11476871,
+        "key_max": 14032550,
+        "threshold": 2602726,
+        "exact_refine": 478585064,
+        "final_topk": 12348257,
+        "sparse_qk": 512520907,
+        "sparse_pv": 759758711,
+        "index_total": 634961410
+      }
+    },
+    {
+      "prompt_depth_tokens": 28672,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 5062465,
+        "wmma_score": 120502470,
+        "preview_topk": 11944268,
+        "key_max": 15120793,
+        "threshold": 2590342,
+        "exact_refine": 479189638,
+        "final_topk": 12711142,
+        "sparse_qk": 503777204,
+        "sparse_pv": 744038715,
+        "index_total": 647121118
+      }
+    },
+    {
+      "prompt_depth_tokens": 30720,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 5063226,
+        "wmma_score": 131918830,
+        "preview_topk": 12505283,
+        "key_max": 16480428,
+        "threshold": 2596357,
+        "exact_refine": 471470583,
+        "final_topk": 13102398,
+        "sparse_qk": 507572865,
+        "sparse_pv": 744587532,
+        "index_total": 653137105
+      }
+    },
+    {
+      "prompt_depth_tokens": 32768,
+      "selector_mode": "resident-8192",
+      "duration_ns": {
+        "query_pack": 5134082,
+        "wmma_score": 140543226,
+        "preview_topk": 12700286,
+        "key_max": 18877966,
+        "threshold": 2591385,
+        "exact_refine": 536079899,
+        "final_topk": 13061998,
+        "sparse_qk": 505441778,
+        "sparse_pv": 739797346,
+        "index_total": 728988842
+      }
+    },
+    {
+      "prompt_depth_tokens": 34816,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 5119775,
+        "wmma_score": 148605242,
+        "preview_topk": 20577599,
+        "key_max": 19480499,
+        "threshold": 2596275,
+        "exact_refine": 547436864,
+        "final_topk": 22059733,
+        "sparse_qk": 519286753,
+        "sparse_pv": 762885936,
+        "index_total": 765875987
+      }
+    },
+    {
+      "prompt_depth_tokens": 36864,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 5004958,
+        "wmma_score": 155167482,
+        "preview_topk": 21313941,
+        "key_max": 20003922,
+        "threshold": 2582328,
+        "exact_refine": 537751675,
+        "final_topk": 22906364,
+        "sparse_qk": 512912392,
+        "sparse_pv": 746398813,
+        "index_total": 764730670
+      }
+    },
+    {
+      "prompt_depth_tokens": 38912,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 5229741,
+        "wmma_score": 167985349,
+        "preview_topk": 21742308,
+        "key_max": 22886574,
+        "threshold": 2608422,
+        "exact_refine": 580711259,
+        "final_topk": 22620426,
+        "sparse_qk": 515322282,
+        "sparse_pv": 745043063,
+        "index_total": 823784079
+      }
+    },
+    {
+      "prompt_depth_tokens": 40960,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 5026319,
+        "wmma_score": 174616565,
+        "preview_topk": 21987167,
+        "key_max": 22439977,
+        "threshold": 2586619,
+        "exact_refine": 551398218,
+        "final_topk": 22877589,
+        "sparse_qk": 509016915,
+        "sparse_pv": 739509197,
+        "index_total": 800932454
+      }
+    },
+    {
+      "prompt_depth_tokens": 43008,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 4791878,
+        "wmma_score": 180584409,
+        "preview_topk": 22690928,
+        "key_max": 21321078,
+        "threshold": 2578081,
+        "exact_refine": 500518516,
+        "final_topk": 23108903,
+        "sparse_qk": 518058676,
+        "sparse_pv": 751122325,
+        "index_total": 755593793
+      }
+    },
+    {
+      "prompt_depth_tokens": 45056,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 5122978,
+        "wmma_score": 195089484,
+        "preview_topk": 23431518,
+        "key_max": 24979864,
+        "threshold": 2596638,
+        "exact_refine": 585191073,
+        "final_topk": 23512580,
+        "sparse_qk": 516456765,
+        "sparse_pv": 740891514,
+        "index_total": 859924135
+      }
+    },
+    {
+      "prompt_depth_tokens": 47104,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 4841131,
+        "wmma_score": 200983952,
+        "preview_topk": 23780251,
+        "key_max": 25065224,
+        "threshold": 2608657,
+        "exact_refine": 599324567,
+        "final_topk": 24049788,
+        "sparse_qk": 526905824,
+        "sparse_pv": 756781665,
+        "index_total": 880653570
+      }
+    },
+    {
+      "prompt_depth_tokens": 49152,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 4925567,
+        "wmma_score": 215081503,
+        "preview_topk": 24437808,
+        "key_max": 29070667,
+        "threshold": 2580163,
+        "exact_refine": 619540003,
+        "final_topk": 24242189,
+        "sparse_qk": 521432306,
+        "sparse_pv": 744185017,
+        "index_total": 919877900
+      }
+    },
+    {
+      "prompt_depth_tokens": 51200,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 5006280,
+        "wmma_score": 219963111,
+        "preview_topk": 24524531,
+        "key_max": 28361495,
+        "threshold": 2589942,
+        "exact_refine": 561088167,
+        "final_topk": 24588239,
+        "sparse_qk": 518130860,
+        "sparse_pv": 745177277,
+        "index_total": 866121765
+      }
+    },
+    {
+      "prompt_depth_tokens": 53248,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 4876915,
+        "wmma_score": 2080496020,
+        "preview_topk": 25075607,
+        "key_max": 27959778,
+        "threshold": 2578683,
+        "exact_refine": 540911841,
+        "final_topk": 24892212,
+        "sparse_qk": 516069862,
+        "sparse_pv": 739433962,
+        "index_total": 2706791056
+      }
+    },
+    {
+      "prompt_depth_tokens": 55296,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 4674459,
+        "wmma_score": 236066386,
+        "preview_topk": 25450710,
+        "key_max": 28406220,
+        "threshold": 2580886,
+        "exact_refine": 560667853,
+        "final_topk": 24549448,
+        "sparse_qk": 512247216,
+        "sparse_pv": 731735946,
+        "index_total": 882395962
+      }
+    },
+    {
+      "prompt_depth_tokens": 57344,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 4886976,
+        "wmma_score": 249854195,
+        "preview_topk": 26326554,
+        "key_max": 30128293,
+        "threshold": 2567101,
+        "exact_refine": 575416468,
+        "final_topk": 25540867,
+        "sparse_qk": 516948437,
+        "sparse_pv": 736938227,
+        "index_total": 914720454
+      }
+    },
+    {
+      "prompt_depth_tokens": 59392,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 4898999,
+        "wmma_score": 260198656,
+        "preview_topk": 26875585,
+        "key_max": 33113138,
+        "threshold": 2574073,
+        "exact_refine": 630779982,
+        "final_topk": 26142558,
+        "sparse_qk": 519980168,
+        "sparse_pv": 736664556,
+        "index_total": 984582991
+      }
+    },
+    {
+      "prompt_depth_tokens": 61440,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 4953181,
+        "wmma_score": 272865845,
+        "preview_topk": 27231532,
+        "key_max": 35056827,
+        "threshold": 2578160,
+        "exact_refine": 638732835,
+        "final_topk": 26278493,
+        "sparse_qk": 517614011,
+        "sparse_pv": 737088602,
+        "index_total": 1007696873
+      }
+    },
+    {
+      "prompt_depth_tokens": 63488,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 4985119,
+        "wmma_score": 281360272,
+        "preview_topk": 27818393,
+        "key_max": 35532401,
+        "threshold": 2586058,
+        "exact_refine": 619058768,
+        "final_topk": 26359405,
+        "sparse_qk": 524859295,
+        "sparse_pv": 745792730,
+        "index_total": 997700416
+      }
+    },
+    {
+      "prompt_depth_tokens": 65536,
+      "selector_mode": "resident-16384",
+      "duration_ns": {
+        "query_pack": 4962998,
+        "wmma_score": 295546547,
+        "preview_topk": 28429862,
+        "key_max": 38832115,
+        "threshold": 2562133,
+        "exact_refine": 675422084,
+        "final_topk": 26405494,
+        "sparse_qk": 521886188,
+        "sparse_pv": 740103768,
+        "index_total": 1072161233
+      }
+    },
+    {
+      "prompt_depth_tokens": 67584,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5098854,
+        "wmma_score": 305964190,
+        "preview_topk": 42616302,
+        "key_max": 41520164,
+        "threshold": 2563616,
+        "exact_refine": 699596192,
+        "final_topk": 38294894,
+        "sparse_qk": 524477778,
+        "sparse_pv": 733845215,
+        "index_total": 1135654212
+      }
+    },
+    {
+      "prompt_depth_tokens": 69632,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5026200,
+        "wmma_score": 315634947,
+        "preview_topk": 42869976,
+        "key_max": 39968930,
+        "threshold": 2550507,
+        "exact_refine": 668214946,
+        "final_topk": 39361820,
+        "sparse_qk": 521660040,
+        "sparse_pv": 736638413,
+        "index_total": 1113627326
+      }
+    },
+    {
+      "prompt_depth_tokens": 71680,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5199886,
+        "wmma_score": 328655476,
+        "preview_topk": 43107103,
+        "key_max": 43951406,
+        "threshold": 2568506,
+        "exact_refine": 759431465,
+        "final_topk": 39337494,
+        "sparse_qk": 531239036,
+        "sparse_pv": 739640139,
+        "index_total": 1222251336
+      }
+    },
+    {
+      "prompt_depth_tokens": 73728,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5220206,
+        "wmma_score": 343402365,
+        "preview_topk": 44463009,
+        "key_max": 43955533,
+        "threshold": 2584933,
+        "exact_refine": 717752118,
+        "final_topk": 40430025,
+        "sparse_qk": 534589711,
+        "sparse_pv": 751716287,
+        "index_total": 1197808189
+      }
+    },
+    {
+      "prompt_depth_tokens": 75776,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5250339,
+        "wmma_score": 347207630,
+        "preview_topk": 44640781,
+        "key_max": 45563678,
+        "threshold": 2577119,
+        "exact_refine": 742739637,
+        "final_topk": 40064376,
+        "sparse_qk": 529213736,
+        "sparse_pv": 740903097,
+        "index_total": 1228043560
+      }
+    },
+    {
+      "prompt_depth_tokens": 77824,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5070360,
+        "wmma_score": 353999743,
+        "preview_topk": 45639538,
+        "key_max": 44274774,
+        "threshold": 2584853,
+        "exact_refine": 709062961,
+        "final_topk": 40771863,
+        "sparse_qk": 538939661,
+        "sparse_pv": 750351605,
+        "index_total": 1201404092
+      }
+    },
+    {
+      "prompt_depth_tokens": 79872,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5160331,
+        "wmma_score": 371449547,
+        "preview_topk": 45503241,
+        "key_max": 50001806,
+        "threshold": 2565777,
+        "exact_refine": 764915191,
+        "final_topk": 41778278,
+        "sparse_qk": 535677724,
+        "sparse_pv": 749405031,
+        "index_total": 1281374171
+      }
+    },
+    {
+      "prompt_depth_tokens": 81920,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5185178,
+        "wmma_score": 381483025,
+        "preview_topk": 46149533,
+        "key_max": 51912838,
+        "threshold": 2563853,
+        "exact_refine": 796629663,
+        "final_topk": 40463364,
+        "sparse_qk": 535746761,
+        "sparse_pv": 741125800,
+        "index_total": 1324387454
+      }
+    },
+    {
+      "prompt_depth_tokens": 83968,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5170749,
+        "wmma_score": 390407542,
+        "preview_topk": 46610761,
+        "key_max": 51573878,
+        "threshold": 2556160,
+        "exact_refine": 748366838,
+        "final_topk": 42105772,
+        "sparse_qk": 531056588,
+        "sparse_pv": 740304803,
+        "index_total": 1286791700
+      }
+    },
+    {
+      "prompt_depth_tokens": 86016,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5203492,
+        "wmma_score": 404521682,
+        "preview_topk": 47652958,
+        "key_max": 54525343,
+        "threshold": 2576957,
+        "exact_refine": 791892403,
+        "final_topk": 42496624,
+        "sparse_qk": 534997664,
+        "sparse_pv": 740086172,
+        "index_total": 1348869459
+      }
+    },
+    {
+      "prompt_depth_tokens": 88064,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5072485,
+        "wmma_score": 411000648,
+        "preview_topk": 47309230,
+        "key_max": 55836122,
+        "threshold": 2562370,
+        "exact_refine": 793147678,
+        "final_topk": 41855262,
+        "sparse_qk": 534903615,
+        "sparse_pv": 737821671,
+        "index_total": 1356783795
+      }
+    },
+    {
+      "prompt_depth_tokens": 90112,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5172592,
+        "wmma_score": 424065338,
+        "preview_topk": 48001853,
+        "key_max": 55279636,
+        "threshold": 2562530,
+        "exact_refine": 790361003,
+        "final_topk": 42741962,
+        "sparse_qk": 532174568,
+        "sparse_pv": 735825725,
+        "index_total": 1368184914
+      }
+    },
+    {
+      "prompt_depth_tokens": 92160,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5314700,
+        "wmma_score": 434929738,
+        "preview_topk": 48541544,
+        "key_max": 58127504,
+        "threshold": 2563214,
+        "exact_refine": 814901763,
+        "final_topk": 42568877,
+        "sparse_qk": 530903224,
+        "sparse_pv": 733909438,
+        "index_total": 1406947340
+      }
+    },
+    {
+      "prompt_depth_tokens": 94208,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5170025,
+        "wmma_score": 444035755,
+        "preview_topk": 49590554,
+        "key_max": 60512904,
+        "threshold": 2566699,
+        "exact_refine": 823134218,
+        "final_topk": 43430059,
+        "sparse_qk": 535400032,
+        "sparse_pv": 736674066,
+        "index_total": 1428440214
+      }
+    },
+    {
+      "prompt_depth_tokens": 96256,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5167904,
+        "wmma_score": 458883832,
+        "preview_topk": 50177458,
+        "key_max": 58148986,
+        "threshold": 2561804,
+        "exact_refine": 783611968,
+        "final_topk": 44252122,
+        "sparse_qk": 531802964,
+        "sparse_pv": 741944844,
+        "index_total": 1402804074
+      }
+    },
+    {
+      "prompt_depth_tokens": 98304,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 4895711,
+        "wmma_score": 462494932,
+        "preview_topk": 50900495,
+        "key_max": 57276424,
+        "threshold": 2576591,
+        "exact_refine": 809515963,
+        "final_topk": 44244426,
+        "sparse_qk": 528037358,
+        "sparse_pv": 733816094,
+        "index_total": 1431904542
+      }
+    },
+    {
+      "prompt_depth_tokens": 100352,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5112842,
+        "wmma_score": 478373066,
+        "preview_topk": 50624858,
+        "key_max": 62923390,
+        "threshold": 2546894,
+        "exact_refine": 832982985,
+        "final_topk": 44476303,
+        "sparse_qk": 530427927,
+        "sparse_pv": 735456695,
+        "index_total": 1477040338
+      }
+    },
+    {
+      "prompt_depth_tokens": 102400,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5231944,
+        "wmma_score": 490387263,
+        "preview_topk": 51808559,
+        "key_max": 64298212,
+        "threshold": 2560561,
+        "exact_refine": 808543936,
+        "final_topk": 44778752,
+        "sparse_qk": 532770889,
+        "sparse_pv": 735129522,
+        "index_total": 1467609227
+      }
+    },
+    {
+      "prompt_depth_tokens": 104448,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5101498,
+        "wmma_score": 496789364,
+        "preview_topk": 52341758,
+        "key_max": 64481313,
+        "threshold": 2564164,
+        "exact_refine": 873303050,
+        "final_topk": 45010343,
+        "sparse_qk": 536420585,
+        "sparse_pv": 743819507,
+        "index_total": 1539591490
+      }
+    },
+    {
+      "prompt_depth_tokens": 106496,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 4963359,
+        "wmma_score": 505186012,
+        "preview_topk": 52952468,
+        "key_max": 63380243,
+        "threshold": 2556755,
+        "exact_refine": 817606267,
+        "final_topk": 46084319,
+        "sparse_qk": 536519762,
+        "sparse_pv": 739861558,
+        "index_total": 1492729423
+      }
+    },
+    {
+      "prompt_depth_tokens": 108544,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5169027,
+        "wmma_score": 530156214,
+        "preview_topk": 54168909,
+        "key_max": 70209139,
+        "threshold": 2563452,
+        "exact_refine": 2443560576,
+        "final_topk": 46455898,
+        "sparse_qk": 536497880,
+        "sparse_pv": 740175988,
+        "index_total": 3152283215
+      }
+    },
+    {
+      "prompt_depth_tokens": 110592,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5128710,
+        "wmma_score": 534473439,
+        "preview_topk": 53506827,
+        "key_max": 69784743,
+        "threshold": 2558645,
+        "exact_refine": 890167792,
+        "final_topk": 46454696,
+        "sparse_qk": 536243170,
+        "sparse_pv": 736410953,
+        "index_total": 1602074852
+      }
+    },
+    {
+      "prompt_depth_tokens": 112640,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5230101,
+        "wmma_score": 551842091,
+        "preview_topk": 53963044,
+        "key_max": 71942155,
+        "threshold": 2539246,
+        "exact_refine": 922517131,
+        "final_topk": 47349257,
+        "sparse_qk": 542559939,
+        "sparse_pv": 744017368,
+        "index_total": 1655383025
+      }
+    },
+    {
+      "prompt_depth_tokens": 114688,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5111679,
+        "wmma_score": 556600388,
+        "preview_topk": 54783826,
+        "key_max": 71809384,
+        "threshold": 2544739,
+        "exact_refine": 912448746,
+        "final_topk": 47494567,
+        "sparse_qk": 535486256,
+        "sparse_pv": 738839203,
+        "index_total": 1650793329
+      }
+    },
+    {
+      "prompt_depth_tokens": 116736,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5223527,
+        "wmma_score": 568368040,
+        "preview_topk": 55166460,
+        "key_max": 70163861,
+        "threshold": 2569185,
+        "exact_refine": 893909612,
+        "final_topk": 48074498,
+        "sparse_qk": 535295774,
+        "sparse_pv": 732292593,
+        "index_total": 1643475183
+      }
+    },
+    {
+      "prompt_depth_tokens": 118784,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5176840,
+        "wmma_score": 574338287,
+        "preview_topk": 56577985,
+        "key_max": 69535560,
+        "threshold": 2549668,
+        "exact_refine": 911121531,
+        "final_topk": 48556405,
+        "sparse_qk": 542851168,
+        "sparse_pv": 744804031,
+        "index_total": 1667856276
+      }
+    },
+    {
+      "prompt_depth_tokens": 120832,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5091802,
+        "wmma_score": 586702063,
+        "preview_topk": 57087300,
+        "key_max": 74237993,
+        "threshold": 2537364,
+        "exact_refine": 882408334,
+        "final_topk": 49044238,
+        "sparse_qk": 533381187,
+        "sparse_pv": 735691203,
+        "index_total": 1657109094
+      }
+    },
+    {
+      "prompt_depth_tokens": 122880,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 4974021,
+        "wmma_score": 593938449,
+        "preview_topk": 57604912,
+        "key_max": 71420222,
+        "threshold": 2556800,
+        "exact_refine": 861646711,
+        "final_topk": 49668210,
+        "sparse_qk": 527544836,
+        "sparse_pv": 729057631,
+        "index_total": 1641809325
+      }
+    },
+    {
+      "prompt_depth_tokens": 124928,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5048400,
+        "wmma_score": 602729113,
+        "preview_topk": 57824042,
+        "key_max": 72441459,
+        "threshold": 2637792,
+        "exact_refine": 912765493,
+        "final_topk": 49631940,
+        "sparse_qk": 532138690,
+        "sparse_pv": 736644711,
+        "index_total": 1703078239
+      }
+    },
+    {
+      "prompt_depth_tokens": 126976,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5186778,
+        "wmma_score": 623121804,
+        "preview_topk": 57998249,
+        "key_max": 79875257,
+        "threshold": 2534879,
+        "exact_refine": 932255246,
+        "final_topk": 49752648,
+        "sparse_qk": 528789585,
+        "sparse_pv": 729287926,
+        "index_total": 1750724861
+      }
+    },
+    {
+      "prompt_depth_tokens": 129024,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5136725,
+        "wmma_score": 627697275,
+        "preview_topk": 59899058,
+        "key_max": 74934496,
+        "threshold": 2555238,
+        "exact_refine": 896706295,
+        "final_topk": 50869826,
+        "sparse_qk": 534193867,
+        "sparse_pv": 732146988,
+        "index_total": 1717798913
+      }
+    },
+    {
+      "prompt_depth_tokens": 131072,
+      "selector_mode": "resident-32768",
+      "duration_ns": {
+        "query_pack": 5031645,
+        "wmma_score": 636122694,
+        "preview_topk": 59514658,
+        "key_max": 79992798,
+        "threshold": 2544738,
+        "exact_refine": 907732920,
+        "final_topk": 50874594,
+        "sparse_qk": 544260926,
+        "sparse_pv": 741778267,
+        "index_total": 1741814047
+      }
+    },
+    {
+      "prompt_depth_tokens": 133120,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5076934,
+        "wmma_score": 645955312,
+        "preview_topk": 85137410,
+        "key_max": 76462768,
+        "threshold": 2521614,
+        "exact_refine": 898192684,
+        "final_topk": 68934145,
+        "sparse_qk": 537264344,
+        "sparse_pv": 738189018,
+        "index_total": 1782280867
+      }
+    },
+    {
+      "prompt_depth_tokens": 135168,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5034933,
+        "wmma_score": 654121524,
+        "preview_topk": 86884567,
+        "key_max": 77647957,
+        "threshold": 2558604,
+        "exact_refine": 918051893,
+        "final_topk": 69177160,
+        "sparse_qk": 544042043,
+        "sparse_pv": 742081686,
+        "index_total": 1813476638
+      }
+    },
+    {
+      "prompt_depth_tokens": 137216,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5027357,
+        "wmma_score": 668784256,
+        "preview_topk": 86894466,
+        "key_max": 75335895,
+        "threshold": 2550027,
+        "exact_refine": 925481759,
+        "final_topk": 69710761,
+        "sparse_qk": 543672289,
+        "sparse_pv": 743922049,
+        "index_total": 1833784521
+      }
+    },
+    {
+      "prompt_depth_tokens": 139264,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5194875,
+        "wmma_score": 690573688,
+        "preview_topk": 90442765,
+        "key_max": 86347288,
+        "threshold": 2513357,
+        "exact_refine": 947929148,
+        "final_topk": 70671886,
+        "sparse_qk": 541604949,
+        "sparse_pv": 741558571,
+        "index_total": 1893673007
+      }
+    },
+    {
+      "prompt_depth_tokens": 141312,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4722705,
+        "wmma_score": 688254332,
+        "preview_topk": 89938863,
+        "key_max": 83255722,
+        "threshold": 2531756,
+        "exact_refine": 957924155,
+        "final_topk": 71261312,
+        "sparse_qk": 539269069,
+        "sparse_pv": 741381716,
+        "index_total": 1897888845
+      }
+    },
+    {
+      "prompt_depth_tokens": 143360,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4690286,
+        "wmma_score": 692761474,
+        "preview_topk": 89717647,
+        "key_max": 78199390,
+        "threshold": 2550030,
+        "exact_refine": 850907936,
+        "final_topk": 72447702,
+        "sparse_qk": 540456419,
+        "sparse_pv": 741844385,
+        "index_total": 1791274465
+      }
+    },
+    {
+      "prompt_depth_tokens": 145408,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4840689,
+        "wmma_score": 702960300,
+        "preview_topk": 92478388,
+        "key_max": 81458631,
+        "threshold": 2541134,
+        "exact_refine": 894246306,
+        "final_topk": 73743654,
+        "sparse_qk": 532837233,
+        "sparse_pv": 737015325,
+        "index_total": 1852269102
+      }
+    },
+    {
+      "prompt_depth_tokens": 147456,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4990930,
+        "wmma_score": 720233654,
+        "preview_topk": 91122725,
+        "key_max": 80670868,
+        "threshold": 2526064,
+        "exact_refine": 873748217,
+        "final_topk": 74562351,
+        "sparse_qk": 537418987,
+        "sparse_pv": 738238848,
+        "index_total": 1847854809
+      }
+    },
+    {
+      "prompt_depth_tokens": 149504,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4865579,
+        "wmma_score": 723678001,
+        "preview_topk": 90976611,
+        "key_max": 81731061,
+        "threshold": 2517329,
+        "exact_refine": 906974243,
+        "final_topk": 75199587,
+        "sparse_qk": 532395477,
+        "sparse_pv": 735639098,
+        "index_total": 1885942411
+      }
+    },
+    {
+      "prompt_depth_tokens": 151552,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5209742,
+        "wmma_score": 962451688,
+        "preview_topk": 93863870,
+        "key_max": 88669167,
+        "threshold": 2526223,
+        "exact_refine": 930751849,
+        "final_topk": 75618655,
+        "sparse_qk": 535454987,
+        "sparse_pv": 740974112,
+        "index_total": 2159091194
+      }
+    },
+    {
+      "prompt_depth_tokens": 153600,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5187219,
+        "wmma_score": 764592780,
+        "preview_topk": 99677666,
+        "key_max": 94311283,
+        "threshold": 2506904,
+        "exact_refine": 999916154,
+        "final_topk": 79024847,
+        "sparse_qk": 541301237,
+        "sparse_pv": 744002227,
+        "index_total": 2045216853
+      }
+    },
+    {
+      "prompt_depth_tokens": 155648,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5276225,
+        "wmma_score": 779433604,
+        "preview_topk": 100673857,
+        "key_max": 96732951,
+        "threshold": 2497209,
+        "exact_refine": 1040977528,
+        "final_topk": 78714307,
+        "sparse_qk": 548616779,
+        "sparse_pv": 744617108,
+        "index_total": 2104305681
+      }
+    },
+    {
+      "prompt_depth_tokens": 157696,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5178764,
+        "wmma_score": 785206043,
+        "preview_topk": 100946129,
+        "key_max": 96477791,
+        "threshold": 2507749,
+        "exact_refine": 1040036800,
+        "final_topk": 79242695,
+        "sparse_qk": 550496379,
+        "sparse_pv": 742511312,
+        "index_total": 2109595971
+      }
+    },
+    {
+      "prompt_depth_tokens": 159744,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5208899,
+        "wmma_score": 800397204,
+        "preview_topk": 103209458,
+        "key_max": 97771419,
+        "threshold": 2506665,
+        "exact_refine": 1034171667,
+        "final_topk": 80978677,
+        "sparse_qk": 546862919,
+        "sparse_pv": 739826306,
+        "index_total": 2124243989
+      }
+    },
+    {
+      "prompt_depth_tokens": 161792,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5101620,
+        "wmma_score": 807949384,
+        "preview_topk": 106687709,
+        "key_max": 97721925,
+        "threshold": 2510515,
+        "exact_refine": 1000853305,
+        "final_topk": 82985166,
+        "sparse_qk": 545659707,
+        "sparse_pv": 741019402,
+        "index_total": 2103809624
+      }
+    },
+    {
+      "prompt_depth_tokens": 163840,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5041067,
+        "wmma_score": 827927737,
+        "preview_topk": 106141280,
+        "key_max": 92630083,
+        "threshold": 2525621,
+        "exact_refine": 1002432831,
+        "final_topk": 83947651,
+        "sparse_qk": 549149287,
+        "sparse_pv": 748615827,
+        "index_total": 2120646270
+      }
+    },
+    {
+      "prompt_depth_tokens": 165888,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5172312,
+        "wmma_score": 829673173,
+        "preview_topk": 105074002,
+        "key_max": 98598570,
+        "threshold": 2499332,
+        "exact_refine": 1056276528,
+        "final_topk": 84804822,
+        "sparse_qk": 546975726,
+        "sparse_pv": 743579845,
+        "index_total": 2182098739
+      }
+    },
+    {
+      "prompt_depth_tokens": 167936,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4996663,
+        "wmma_score": 830025112,
+        "preview_topk": 103744625,
+        "key_max": 93205325,
+        "threshold": 2508712,
+        "exact_refine": 938564627,
+        "final_topk": 84342232,
+        "sparse_qk": 540980831,
+        "sparse_pv": 737392016,
+        "index_total": 2057387296
+      }
+    },
+    {
+      "prompt_depth_tokens": 169984,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5069638,
+        "wmma_score": 852434504,
+        "preview_topk": 107073635,
+        "key_max": 99888431,
+        "threshold": 2517047,
+        "exact_refine": 1026279122,
+        "final_topk": 85251658,
+        "sparse_qk": 536667098,
+        "sparse_pv": 733234646,
+        "index_total": 2178514035
+      }
+    },
+    {
+      "prompt_depth_tokens": 172032,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4797005,
+        "wmma_score": 850014241,
+        "preview_topk": 107480356,
+        "key_max": 96499030,
+        "threshold": 2502380,
+        "exact_refine": 1044119452,
+        "final_topk": 1477508727,
+        "sparse_qk": 543232939,
+        "sparse_pv": 742884896,
+        "index_total": 3582921191
+      }
+    },
+    {
+      "prompt_depth_tokens": 174080,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4962556,
+        "wmma_score": 868886917,
+        "preview_topk": 114310662,
+        "key_max": 106798206,
+        "threshold": 2481941,
+        "exact_refine": 1061291777,
+        "final_topk": 89147136,
+        "sparse_qk": 554760384,
+        "sparse_pv": 751673710,
+        "index_total": 2247879195
+      }
+    },
+    {
+      "prompt_depth_tokens": 176128,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5128910,
+        "wmma_score": 880660703,
+        "preview_topk": 111768608,
+        "key_max": 106935304,
+        "threshold": 2490597,
+        "exact_refine": 1071543467,
+        "final_topk": 90928758,
+        "sparse_qk": 552528000,
+        "sparse_pv": 747332954,
+        "index_total": 2269456347
+      }
+    },
+    {
+      "prompt_depth_tokens": 178176,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5131395,
+        "wmma_score": 906251029,
+        "preview_topk": 113316674,
+        "key_max": 108255982,
+        "threshold": 2484346,
+        "exact_refine": 1087803154,
+        "final_topk": 92446328,
+        "sparse_qk": 553521430,
+        "sparse_pv": 748508641,
+        "index_total": 2315688908
+      }
+    },
+    {
+      "prompt_depth_tokens": 180224,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5199000,
+        "wmma_score": 911664152,
+        "preview_topk": 114109641,
+        "key_max": 105153038,
+        "threshold": 2495805,
+        "exact_refine": 1082067464,
+        "final_topk": 91761081,
+        "sparse_qk": 545647833,
+        "sparse_pv": 740693211,
+        "index_total": 2312450181
+      }
+    },
+    {
+      "prompt_depth_tokens": 182272,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5189020,
+        "wmma_score": 918027138,
+        "preview_topk": 112931988,
+        "key_max": 107029681,
+        "threshold": 2495086,
+        "exact_refine": 1071488399,
+        "final_topk": 90849892,
+        "sparse_qk": 549365258,
+        "sparse_pv": 742189242,
+        "index_total": 2308011204
+      }
+    },
+    {
+      "prompt_depth_tokens": 184320,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5139690,
+        "wmma_score": 942708358,
+        "preview_topk": 119533626,
+        "key_max": 113336200,
+        "threshold": 2488953,
+        "exact_refine": 1102346816,
+        "final_topk": 93005778,
+        "sparse_qk": 553054865,
+        "sparse_pv": 747173658,
+        "index_total": 2378559421
+      }
+    },
+    {
+      "prompt_depth_tokens": 186368,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5094606,
+        "wmma_score": 940973781,
+        "preview_topk": 116475844,
+        "key_max": 111334761,
+        "threshold": 2471238,
+        "exact_refine": 1123861051,
+        "final_topk": 93355554,
+        "sparse_qk": 548515006,
+        "sparse_pv": 744072636,
+        "index_total": 2393566835
+      }
+    },
+    {
+      "prompt_depth_tokens": 188416,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5341591,
+        "wmma_score": 963813823,
+        "preview_topk": 121560552,
+        "key_max": 114390298,
+        "threshold": 2467790,
+        "exact_refine": 1163694602,
+        "final_topk": 95564021,
+        "sparse_qk": 554117883,
+        "sparse_pv": 745556371,
+        "index_total": 2466832677
+      }
+    },
+    {
+      "prompt_depth_tokens": 190464,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5418815,
+        "wmma_score": 981820311,
+        "preview_topk": 122044780,
+        "key_max": 119869103,
+        "threshold": 2490998,
+        "exact_refine": 1183629752,
+        "final_topk": 96591712,
+        "sparse_qk": 558749631,
+        "sparse_pv": 754552542,
+        "index_total": 2511865471
+      }
+    },
+    {
+      "prompt_depth_tokens": 192512,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5108271,
+        "wmma_score": 984623654,
+        "preview_topk": 122446697,
+        "key_max": 119946854,
+        "threshold": 2455250,
+        "exact_refine": 1149393148,
+        "final_topk": 97246942,
+        "sparse_qk": 552682370,
+        "sparse_pv": 749856418,
+        "index_total": 2481220816
+      }
+    },
+    {
+      "prompt_depth_tokens": 194560,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5318106,
+        "wmma_score": 1000059677,
+        "preview_topk": 124263425,
+        "key_max": 123215589,
+        "threshold": 2475769,
+        "exact_refine": 1194561717,
+        "final_topk": 99145263,
+        "sparse_qk": 557012167,
+        "sparse_pv": 752926531,
+        "index_total": 2549039546
+      }
+    },
+    {
+      "prompt_depth_tokens": 196608,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5259396,
+        "wmma_score": 1008524289,
+        "preview_topk": 126075752,
+        "key_max": 121698820,
+        "threshold": 2475449,
+        "exact_refine": 1211540833,
+        "final_topk": 100730760,
+        "sparse_qk": 557286569,
+        "sparse_pv": 747743564,
+        "index_total": 2576305299
+      }
+    },
+    {
+      "prompt_depth_tokens": 198656,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5249338,
+        "wmma_score": 1017989136,
+        "preview_topk": 129098024,
+        "key_max": 124445255,
+        "threshold": 2475448,
+        "exact_refine": 1209843003,
+        "final_topk": 100744789,
+        "sparse_qk": 555171720,
+        "sparse_pv": 748762955,
+        "index_total": 2589844993
+      }
+    },
+    {
+      "prompt_depth_tokens": 200704,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5319109,
+        "wmma_score": 1032919532,
+        "preview_topk": 129912915,
+        "key_max": 125808457,
+        "threshold": 2469316,
+        "exact_refine": 1202990376,
+        "final_topk": 101996096,
+        "sparse_qk": 556650643,
+        "sparse_pv": 747177782,
+        "index_total": 2601415801
+      }
+    },
+    {
+      "prompt_depth_tokens": 202752,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5323715,
+        "wmma_score": 1041597425,
+        "preview_topk": 126383607,
+        "key_max": 120139894,
+        "threshold": 2462945,
+        "exact_refine": 1185882332,
+        "final_topk": 101049439,
+        "sparse_qk": 553621045,
+        "sparse_pv": 746606137,
+        "index_total": 2582839357
+      }
+    },
+    {
+      "prompt_depth_tokens": 204800,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5301195,
+        "wmma_score": 1058238268,
+        "preview_topk": 132525901,
+        "key_max": 127174504,
+        "threshold": 2464147,
+        "exact_refine": 1245361529,
+        "final_topk": 103841521,
+        "sparse_qk": 559019617,
+        "sparse_pv": 752953688,
+        "index_total": 2674907065
+      }
+    },
+    {
+      "prompt_depth_tokens": 206848,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5284602,
+        "wmma_score": 1059087618,
+        "preview_topk": 131174000,
+        "key_max": 126240870,
+        "threshold": 2470639,
+        "exact_refine": 1223924200,
+        "final_topk": 105667670,
+        "sparse_qk": 558281303,
+        "sparse_pv": 747135645,
+        "index_total": 2653849599
+      }
+    },
+    {
+      "prompt_depth_tokens": 208896,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5206457,
+        "wmma_score": 1078275088,
+        "preview_topk": 135498361,
+        "key_max": 131105763,
+        "threshold": 2459295,
+        "exact_refine": 1238305839,
+        "final_topk": 106947313,
+        "sparse_qk": 556292980,
+        "sparse_pv": 746540265,
+        "index_total": 2697798116
+      }
+    },
+    {
+      "prompt_depth_tokens": 210944,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5291297,
+        "wmma_score": 1086686076,
+        "preview_topk": 134109352,
+        "key_max": 131816979,
+        "threshold": 2447836,
+        "exact_refine": 1228767850,
+        "final_topk": 105993281,
+        "sparse_qk": 553692728,
+        "sparse_pv": 744775384,
+        "index_total": 2695112671
+      }
+    },
+    {
+      "prompt_depth_tokens": 212992,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5157522,
+        "wmma_score": 1093715034,
+        "preview_topk": 133069800,
+        "key_max": 128073832,
+        "threshold": 2445752,
+        "exact_refine": 1180376270,
+        "final_topk": 108248716,
+        "sparse_qk": 550535788,
+        "sparse_pv": 743004127,
+        "index_total": 2651086926
+      }
+    },
+    {
+      "prompt_depth_tokens": 215040,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5165498,
+        "wmma_score": 1111048179,
+        "preview_topk": 137262271,
+        "key_max": 131153374,
+        "threshold": 2468754,
+        "exact_refine": 1233259841,
+        "final_topk": 109318885,
+        "sparse_qk": 558588938,
+        "sparse_pv": 748769688,
+        "index_total": 2729676802
+      }
+    },
+    {
+      "prompt_depth_tokens": 217088,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5241604,
+        "wmma_score": 1121035730,
+        "preview_topk": 137883117,
+        "key_max": 137327565,
+        "threshold": 2442548,
+        "exact_refine": 1259172613,
+        "final_topk": 111650344,
+        "sparse_qk": 558712085,
+        "sparse_pv": 749160328,
+        "index_total": 2774753521
+      }
+    },
+    {
+      "prompt_depth_tokens": 219136,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5282760,
+        "wmma_score": 1132712611,
+        "preview_topk": 138770706,
+        "key_max": 137087834,
+        "threshold": 2443828,
+        "exact_refine": 1249928898,
+        "final_topk": 111479021,
+        "sparse_qk": 557316728,
+        "sparse_pv": 749397567,
+        "index_total": 2777705658
+      }
+    },
+    {
+      "prompt_depth_tokens": 221184,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5230581,
+        "wmma_score": 1130366525,
+        "preview_topk": 137972003,
+        "key_max": 131744763,
+        "threshold": 2463508,
+        "exact_refine": 1250108955,
+        "final_topk": 112988375,
+        "sparse_qk": 554457860,
+        "sparse_pv": 746557319,
+        "index_total": 2770874710
+      }
+    },
+    {
+      "prompt_depth_tokens": 223232,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5197278,
+        "wmma_score": 1147535886,
+        "preview_topk": 141655078,
+        "key_max": 135390489,
+        "threshold": 2451283,
+        "exact_refine": 1222400647,
+        "final_topk": 113197728,
+        "sparse_qk": 554134553,
+        "sparse_pv": 744975073,
+        "index_total": 2767828389
+      }
+    },
+    {
+      "prompt_depth_tokens": 225280,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5303639,
+        "wmma_score": 1167623279,
+        "preview_topk": 140759359,
+        "key_max": 139183289,
+        "threshold": 2449557,
+        "exact_refine": 1272453907,
+        "final_topk": 114227422,
+        "sparse_qk": 555757674,
+        "sparse_pv": 752570603,
+        "index_total": 2842000452
+      }
+    },
+    {
+      "prompt_depth_tokens": 227328,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5156601,
+        "wmma_score": 1172500113,
+        "preview_topk": 143297925,
+        "key_max": 133836611,
+        "threshold": 2439540,
+        "exact_refine": 1251975694,
+        "final_topk": 114665524,
+        "sparse_qk": 555156378,
+        "sparse_pv": 747775765,
+        "index_total": 2823872008
+      }
+    },
+    {
+      "prompt_depth_tokens": 229376,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5139450,
+        "wmma_score": 1180181375,
+        "preview_topk": 144971544,
+        "key_max": 138251542,
+        "threshold": 2449640,
+        "exact_refine": 1294848592,
+        "final_topk": 115241605,
+        "sparse_qk": 551324511,
+        "sparse_pv": 743505542,
+        "index_total": 2881083748
+      }
+    },
+    {
+      "prompt_depth_tokens": 231424,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4935586,
+        "wmma_score": 1189155584,
+        "preview_topk": 142516536,
+        "key_max": 138108552,
+        "threshold": 2424111,
+        "exact_refine": 1264006763,
+        "final_topk": 117875071,
+        "sparse_qk": 556662051,
+        "sparse_pv": 747246981,
+        "index_total": 2859022203
+      }
+    },
+    {
+      "prompt_depth_tokens": 233472,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5198000,
+        "wmma_score": 1204519547,
+        "preview_topk": 145585898,
+        "key_max": 142213537,
+        "threshold": 2450681,
+        "exact_refine": 1297676539,
+        "final_topk": 119646915,
+        "sparse_qk": 548965016,
+        "sparse_pv": 743018901,
+        "index_total": 2917291117
+      }
+    },
+    {
+      "prompt_depth_tokens": 235520,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5145421,
+        "wmma_score": 1231347039,
+        "preview_topk": 148265291,
+        "key_max": 144945547,
+        "threshold": 2446914,
+        "exact_refine": 1277017988,
+        "final_topk": 119246084,
+        "sparse_qk": 556479972,
+        "sparse_pv": 749093063,
+        "index_total": 2928414284
+      }
+    },
+    {
+      "prompt_depth_tokens": 237568,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5053968,
+        "wmma_score": 1219010035,
+        "preview_topk": 144747846,
+        "key_max": 130012789,
+        "threshold": 2456293,
+        "exact_refine": 1212076095,
+        "final_topk": 120251731,
+        "sparse_qk": 555587603,
+        "sparse_pv": 751621661,
+        "index_total": 2833608757
+      }
+    },
+    {
+      "prompt_depth_tokens": 239616,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4935549,
+        "wmma_score": 1227382593,
+        "preview_topk": 149983518,
+        "key_max": 141540632,
+        "threshold": 2425275,
+        "exact_refine": 1278440218,
+        "final_topk": 122466730,
+        "sparse_qk": 551651497,
+        "sparse_pv": 742858043,
+        "index_total": 2927174515
+      }
+    },
+    {
+      "prompt_depth_tokens": 241664,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4971374,
+        "wmma_score": 1225188595,
+        "preview_topk": 145807916,
+        "key_max": 133343241,
+        "threshold": 2449197,
+        "exact_refine": 1239343771,
+        "final_topk": 121457075,
+        "sparse_qk": 541902860,
+        "sparse_pv": 737715837,
+        "index_total": 2872561169
+      }
+    },
+    {
+      "prompt_depth_tokens": 243712,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5094325,
+        "wmma_score": 1249821764,
+        "preview_topk": 148552670,
+        "key_max": 134073973,
+        "threshold": 2462346,
+        "exact_refine": 1220485442,
+        "final_topk": 123966105,
+        "sparse_qk": 550226334,
+        "sparse_pv": 748553790,
+        "index_total": 2884456625
+      }
+    },
+    {
+      "prompt_depth_tokens": 245760,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4980432,
+        "wmma_score": 1257445515,
+        "preview_topk": 151994369,
+        "key_max": 141650722,
+        "threshold": 2463384,
+        "exact_refine": 1230474515,
+        "final_topk": 123600780,
+        "sparse_qk": 547350166,
+        "sparse_pv": 745836327,
+        "index_total": 2912609717
+      }
+    },
+    {
+      "prompt_depth_tokens": 247808,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4988807,
+        "wmma_score": 1273848831,
+        "preview_topk": 148298951,
+        "key_max": 133684122,
+        "threshold": 2450121,
+        "exact_refine": 1240687007,
+        "final_topk": 124021169,
+        "sparse_qk": 547079147,
+        "sparse_pv": 740619323,
+        "index_total": 2927979008
+      }
+    },
+    {
+      "prompt_depth_tokens": 249856,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4905691,
+        "wmma_score": 1289816654,
+        "preview_topk": 156184278,
+        "key_max": 140423017,
+        "threshold": 2452606,
+        "exact_refine": 5303114900,
+        "final_topk": 127024847,
+        "sparse_qk": 552557929,
+        "sparse_pv": 748683956,
+        "index_total": 7023921993
+      }
+    },
+    {
+      "prompt_depth_tokens": 251904,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5085871,
+        "wmma_score": 1298953608,
+        "preview_topk": 155259581,
+        "key_max": 139624475,
+        "threshold": 2429920,
+        "exact_refine": 1293446788,
+        "final_topk": 129157532,
+        "sparse_qk": 555016838,
+        "sparse_pv": 745061354,
+        "index_total": 3023957775
+      }
+    },
+    {
+      "prompt_depth_tokens": 253952,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5315142,
+        "wmma_score": 1324360031,
+        "preview_topk": 155214415,
+        "key_max": 153295945,
+        "threshold": 2424473,
+        "exact_refine": 1315055921,
+        "final_topk": 128544662,
+        "sparse_qk": 555226428,
+        "sparse_pv": 743949335,
+        "index_total": 3084210589
+      }
+    },
+    {
+      "prompt_depth_tokens": 256000,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5053449,
+        "wmma_score": 1303351302,
+        "preview_topk": 156085451,
+        "key_max": 146637444,
+        "threshold": 2422749,
+        "exact_refine": 1299165605,
+        "final_topk": 128298639,
+        "sparse_qk": 541521182,
+        "sparse_pv": 732267922,
+        "index_total": 3041014639
+      }
+    },
+    {
+      "prompt_depth_tokens": 258048,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4860245,
+        "wmma_score": 1305236203,
+        "preview_topk": 150851944,
+        "key_max": 137151992,
+        "threshold": 2437977,
+        "exact_refine": 1195181124,
+        "final_topk": 126937123,
+        "sparse_qk": 538785214,
+        "sparse_pv": 732094881,
+        "index_total": 2922656608
+      }
+    },
+    {
+      "prompt_depth_tokens": 260096,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 4927774,
+        "wmma_score": 1311764978,
+        "preview_topk": 152296697,
+        "key_max": 136412367,
+        "threshold": 2433247,
+        "exact_refine": 1271219209,
+        "final_topk": 130438056,
+        "sparse_qk": 540580569,
+        "sparse_pv": 733169661,
+        "index_total": 3009492328
+      }
+    },
+    {
+      "prompt_depth_tokens": 262144,
+      "selector_mode": "streaming",
+      "duration_ns": {
+        "query_pack": 5107070,
+        "wmma_score": 1348779555,
+        "preview_topk": 161304731,
+        "key_max": 152768994,
+        "threshold": 2406077,
+        "exact_refine": 1325599351,
+        "final_topk": 131012694,
+        "sparse_qk": 549961675,
+        "sparse_pv": 744499272,
+        "index_total": 3126978472
+      }
+    }
+  ],
+  "by_dsa_layer": [
+    {
+      "model_layer": 3,
+      "duration_ns": {
+        "wmma_score": 7608776999,
+        "exact_refine": 10041120412,
+        "sparse_pv": 8531975134
+      }
+    },
+    {
+      "model_layer": 7,
+      "duration_ns": {
+        "wmma_score": 7595566469,
+        "exact_refine": 10791219028,
+        "sparse_pv": 8476457107
+      }
+    },
+    {
+      "model_layer": 11,
+      "duration_ns": {
+        "wmma_score": 7775156236,
+        "exact_refine": 14649772665,
+        "sparse_pv": 8494060492
+      }
+    },
+    {
+      "model_layer": 15,
+      "duration_ns": {
+        "wmma_score": 7639566044,
+        "exact_refine": 9830042042,
+        "sparse_pv": 8515522013
+      }
+    },
+    {
+      "model_layer": 19,
+      "duration_ns": {
+        "wmma_score": 7625919662,
+        "exact_refine": 11317904777,
+        "sparse_pv": 8588589279
+      }
+    },
+    {
+      "model_layer": 23,
+      "duration_ns": {
+        "wmma_score": 7664451163,
+        "exact_refine": 11302934231,
+        "sparse_pv": 8576974346
+      }
+    },
+    {
+      "model_layer": 27,
+      "duration_ns": {
+        "wmma_score": 7646775533,
+        "exact_refine": 10423624644,
+        "sparse_pv": 8526685853
+      }
+    },
+    {
+      "model_layer": 31,
+      "duration_ns": {
+        "wmma_score": 7631318635,
+        "exact_refine": 10126238091,
+        "sparse_pv": 8596121100
+      }
+    },
+    {
+      "model_layer": 35,
+      "duration_ns": {
+        "wmma_score": 7646104472,
+        "exact_refine": 10661191630,
+        "sparse_pv": 8568122363
+      }
+    },
+    {
+      "model_layer": 39,
+      "duration_ns": {
+        "wmma_score": 9612495866,
+        "exact_refine": 10052898099,
+        "sparse_pv": 8546135624
+      }
+    },
+    {
+      "model_layer": 43,
+      "duration_ns": {
+        "wmma_score": 7651606164,
+        "exact_refine": 10528582857,
+        "sparse_pv": 8602117926
+      }
+    }
+  ]
+}

@@ -6,8 +6,10 @@ not an implemented kernel or a measured speedup. The current selector keeps
 keys resident through 32,768 pooled rows, then streams scores for both the
 approximate preview and final top-512. At 256K it can reread every finite
 score up to 68 times across those two selectors if all radix digits are
-visited. The actual digit count, cache traffic and selector time at 256K
-have not been measured.
+visited. The actual digit count and cache traffic remain unmeasured. A later
+original-model 256K kernel trace measures both selectors together at
+19.892 s, only 1.308% of its prefill GPU span; this bounds any selector-only
+speedup in that run.
 
 The retained `.157` r3 control executable exposes the cost of that dispatch
 choice more precisely. Its gfx1151 code object reports 115 VGPR/thread for
@@ -80,9 +82,10 @@ per selector/layer/chunk at 256K and adds one launch per selector. None of
 these counts predicts elapsed time. In particular, a local 16K radix CTA
 may be expensive despite fewer global score rereads.
 
-The next admitted original-model long-context diagnostic should first time
-preview, exact refinement and final selection separately at the agreed
-128K and 256K points and count actual radix iterations. If selection is material,
+The 256K diagnostic now times preview, exact refinement and final selection
+separately. Selection is a small part of that run, so prioritize index WMMA
+scoring and exact refinement before a hierarchical selector trial. If a later
+selector investigation is justified, count actual radix iterations and
 compare a standalone same-input hierarchical component against the existing
 streaming selector, requiring byte-identical selected IDs and destructively
 marked scores across finite ties, signed zero, causal tails and nonfinite
@@ -96,9 +99,11 @@ and reports their calls and durations separately for resident 8K/16K/32K
 and streaming selection. Its synthetic 256K trace verifies the expected
 15/16/32/64 sparse-chunk split. Replaying the saved original-model 16K
 trace preserves every earlier stage and layer duration and confirms 77
-preview plus 77 final calls in resident-8K mode. This prepares attribution
-of a later 256K profiler trace; it does not measure 256K or count actual
-radix iterations. [Replay and focused tests](../evidence/glm53-index-depth-trace-v2-local-r1/receipt.json),
+preview plus 77 final calls in resident-8K mode. The new 256K original-model
+trace confirms 165/176/352/704 calls for each selector in resident-8K,
+resident-16K, resident-32K and streaming modes. It still does not count
+actual radix iterations. [256K analysis and graph](GLM53-256K-PROFILE.md),
+[Replay and focused tests](../evidence/glm53-index-depth-trace-v2-local-r1/receipt.json),
 [new 16K report](../config/glm53-index-depth-trace-16k-v2.json).
 
 [Arithmetic, source hashes and workspace limits](../config/glm53-index-hierarchical-selector-audit.json),

@@ -9,6 +9,7 @@ are checked against each complete chunk's ending pool count.
 """
 
 import argparse
+from collections import Counter
 import csv
 import hashlib
 import json
@@ -85,6 +86,7 @@ def analyze(path, prompt_tokens, chunk, layers):
     chunks = prompt_tokens // chunk - 1
     grouped = {phase: [] for phase in PHASES}
     selectors = {phase: [] for phase in ("preview_topk", "final_topk")}
+    keymax_dispatches = []
     decode_start = None
     with path.open(newline="") as stream:
         reader = csv.DictReader(stream)
@@ -107,6 +109,11 @@ def analyze(path, prompt_tokens, chunk, layers):
             phase = classify(name)
             if phase:
                 grouped[phase].append((start, end - start))
+                if phase == "key_max":
+                    kind = ("parts" if name.startswith("index_refine_key_max_parts(") else
+                            "merge" if name.startswith("index_refine_key_max_merge(") else
+                            "scalar")
+                    keymax_dispatches.append((start, kind))
                 if phase in selectors:
                     mode, preview = topk_geometry(name)
                     if preview != (phase == "preview_topk"):
@@ -118,12 +125,20 @@ def analyze(path, prompt_tokens, chunk, layers):
         grouped[phase] = sorted(x for x in grouped[phase] if x[0] < decode_start)
     for phase in selectors:
         selectors[phase] = sorted(x for x in selectors[phase] if x[0] < decode_start)
+    keymax_dispatches = sorted(x for x in keymax_dispatches if x[0] < decode_start)
+    early = sum((i + 2) * chunk < 32768 for i in range(chunks))
+    late = chunks - early
+    kinds = Counter(kind for _, kind in keymax_dispatches)
+    if kinds == Counter({"scalar": layers * chunks}):
+        keymax_mode = "scalar"
+    elif kinds == Counter({"scalar": layers * early,
+                           "parts": layers * late,
+                           "merge": layers * late}):
+        keymax_mode = "split-after-32k"
+    else:
+        raise ValueError(f"Unrecognized key-maximum dispatch counts: {dict(kinds)}")
     expected = {phase: layers * chunks for phase in INDEX_PHASES}
-    # High-context prefill splits key-maximum into a parts kernel and a
-    # merge kernel once the chunk's final pool count reaches 8192.
-    expected["key_max"] = layers * sum(
-        2 if (i + 2) * chunk >= 32768 else 1 for i in range(chunks)
-    )
+    expected["key_max"] = layers * (chunks + late if keymax_mode == "split-after-32k" else chunks)
     expected.update({phase: layers * chunks * (chunk // 64)
                      for phase in ("sparse_qk", "sparse_pv")})
     for phase, count in expected.items():
@@ -138,9 +153,16 @@ def analyze(path, prompt_tokens, chunk, layers):
         by_phase = {}
         for phase in PHASES:
             calls_per_layer = (chunk // 64 if phase.startswith("sparse_") else
-                               2 if phase == "key_max" and depth >= 32768 else 1)
+                               2 if (phase == "key_max" and keymax_mode == "split-after-32k"
+                                     and depth >= 32768) else 1)
             per_chunk = layers * calls_per_layer
             start = phase_offsets[phase]
+            if phase == "key_max":
+                actual_kinds = Counter(kind for _, kind in keymax_dispatches[start:start + per_chunk])
+                expected_kinds = (Counter({"parts": layers, "merge": layers})
+                                  if calls_per_layer == 2 else Counter({"scalar": layers}))
+                if actual_kinds != expected_kinds:
+                    raise ValueError(f"key_max at depth {depth}: {dict(actual_kinds)}")
             by_phase[phase] = sum(duration for _, duration in
                                   grouped[phase][start:start + per_chunk])
             phase_offsets[phase] += per_chunk
@@ -189,6 +211,7 @@ def analyze(path, prompt_tokens, chunk, layers):
         "dsa_layers": layers,
         "decode_boundary_timestamp_ns": decode_start,
         "expected_calls": expected,
+        "key_max_dispatch": keymax_mode,
         "total_duration_ns": totals,
         "by_selector_mode": by_selector_mode,
         "exact_refine_share_of_index_percent": round(

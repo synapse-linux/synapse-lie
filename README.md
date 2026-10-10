@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The original GLM-5.3-Flash antirez Q2 binary completed exact C1/TG128
+benchmarks on `.155`: at 128K, **183.666 PP / 8.380 TG tok/s**; at 256K,
+**159.703 PP / 6.394 TG tok/s**. These are one-sample core rates with cache
+off, not HTTP or numerical-quality results. The separate
+[256K kernel profile and graph](docs/GLM53-256K-PROFILE.md) attributes the
+long-context cost; `.157` was not used for these points.
+
 The default-OFF GLM bounded-WMMA indexer has a prepared
 [F16 subnormal numerical gate](docs/GLM53-INDEX-WMMA-NUMERIC.md). Its gfx1151
 fixture compiles locally but has not run, so it establishes no long-context
@@ -126,7 +133,8 @@ The existing GLM tokenizer CLI can now read a rendered prompt from a bounded
 file, allowing real 128K and 256K physical IDs to be prepared for
 `synapse-lie-bench` without an oversized shell argument. Exactly 131,072 and
 262,144 physical IDs from the original GLM tokenizer are now frozen; no
-128K/256K original-model GPU performance result is claimed.
+128K/256K performance is now measured on `.155` with the frozen opt-in
+binary; see the canonical points above. The generic build remains separate.
 An [opt-in candidate-count diagnostic](docs/GLM53-INDEX-CANDIDATES.md) is
 prepared to measure how many approximate index rows need exact F32 refinement
 on the original model. Its per-layer read changes timing, so its PP/TG values
