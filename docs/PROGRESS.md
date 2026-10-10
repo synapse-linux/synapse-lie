@@ -9909,3 +9909,24 @@ chunk comparison: the 4096 arm remains. Manual GPU edge samples peaked at 97 C;
 the runner now polls both CPU and AMD GPU hwmon temperatures against the 98 C
 guard, with a unit fixture for those inputs. The first receipt is retained at
 [`glm53-kyojin-chunk-128k-155-20261010-r1-2048`](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-2048/summary.json).
+
+### Kyojin 128K chunk-4096 attempt and prefill reference — 2026-10-10 UTC
+
+The frozen matched chunk4096 command used the same candidate executable,
+131,072 physical IDs, C1/TG128, cache off and one repetition. It emitted the
+benchmark identity and failed before a job event with `core readiness failed`
+(exit1); no PP/TG result exists. Strong closure verified the process/group
+retired, KFD empty, the model unchanged and the original lease released. The
+exact failure and wrapper evidence are retained in
+[`the 4096 receipt`](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-4096/summary.json).
+The benchmark currently hides `lie_core_info.error` on this startup-failure
+path. The next step is to expose that error and diagnose startup before using
+another GPU performance window; the failed attempt is not evidence against
+chunk4096 and does not erase the 2048 receipt.
+
+The operator says the existing prefill reference is about370 tok/s. This value
+is now recorded as the reference to recover exactly; the retained local 128K
+rows found in this audit top out around290 tok/s on different binaries. The
+Kyojin 2048 row measured189 tok/s. Until the 370 run's command, prompt point and
+binary are identified, these values must not be presented as a matched
+comparison or as progress toward the reference.

@@ -982,7 +982,23 @@ a quality gate. GPU edge reached97 C in manual samples. The runner now polls
 both k10temp and all amdgpu hwmon inputs against the same 98 C guard, and its
 new fixture covers both sensors. The paired 4096 arm uses the frozen 131,072 IDs, the same
 executable, C1, TG128, warmups0, repetitions1 and cache RAM0. The matched
-4096 arm remains to be run on `.155` under the current GLM reservation.
+4096 arm was attempted on `.155` with those same settings and exact physical
+IDs. The harness emitted its identity, then failed before the first job with
+`core readiness failed` (exit1), so there are no PP/TG values to compare. The
+wrapper verified zero KFD clients, collected the failure, retired the
+child/group and released the lease; strong closure passed. Preserve both arms:
+this failure does not invalidate the 2048 control or establish a chunk effect.
+The harness omits `lie_core_info.error` on this readiness path, so the next
+useful step is exposing the concrete backend startup error before another
+performance run.
+
+The operator-reported prefill reference is about370 tok/s. The retained local
+128K records do not yet reconcile that number: their maximum found here is
+about290 tok/s on a different candidate, while the Kyojin 2048 sample is189
+tok/s. Keep 370 as the user's reference, but recover its exact command, point
+and binary before treating it as a matched comparison. Do not turn the failed
+4096 startup into a performance result.
 [First-arm receipt and rates](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-2048/summary.json).
+[4096 failed-at-readiness receipt](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-4096/summary.json).
 [`Core runner evidence`](../evidence/glm53-lie-bench-core-chunk-control-r1/build.json),
 [frozen 128K IDs](../evidence/glm53-existing-bench-input-131072-r1/physical-ids.json).

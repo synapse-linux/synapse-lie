@@ -1,0 +1,41 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-chunk-128k-sample.v1",
+  "run_id": "glm53-kyojin-chunk-128k-155-20261010-r1-4096",
+  "plan": "config/glm53-kyojin-chunk-128k-155-20261010-r1-4096-plan.json",
+  "plan_sha256": "983d2e4125627525a1686908d08977d3baeffe3dcf7fe5ef9de093dae8b672fe",
+  "binary_sha256": "b4e0ad8abf0e5c1c6a56e602d7a2357a4b001916c54368097af33a86c02bb848",
+  "input_file_sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+  "prompt_tokens": 131072,
+  "context_capacity": 131200,
+  "chunk_tokens": 4096,
+  "output_tokens": 128,
+  "cache_ram_mb": 0,
+  "workload_exit_code": 1,
+  "bench_event": {
+    "event": "failed",
+    "exit_code": 1,
+    "error": "core readiness failed"
+  },
+  "prefill_tokens_per_second": null,
+  "decode_tokens_per_second": null,
+  "measured_performance": false,
+  "performance_comparison_valid": false,
+  "independent_rate_review_exit_code": null,
+  "collection_sha256": "b64de417b7184858ad82ad8ffa8424fe2fcae8b922ee6c89caabc9714312dce3",
+  "release_sha256": "a96ad6ac2cefed39424f83ff29e8de4debb19074759f7c8f8bac5e8ce678843b",
+  "strong_closure_sha256": "2cda2cca6437f6585b4b978ca76350a2811d394bf0e1787875030dd069ca7489",
+  "strong_closure": {
+    "at": "2026-10-10T22:15:31.133564+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "release_sha256": "a96ad6ac2cefed39424f83ff29e8de4debb19074759f7c8f8bac5e8ce678843b",
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 1
+  },
+  "quality_gate_used": false,
+  "interpretation": "The canonical core harness wrote its identity then failed to reach LIE_READY with generic core readiness failed before any job event. No PP/TG values exist. The wrapper observed zero KFD clients, temperatures below the guard, collected evidence, retired the child/group and released the original lease. Do not interpret as a chunk result or discard the preceding 2048 control."
+}
