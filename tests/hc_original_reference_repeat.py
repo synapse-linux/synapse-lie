@@ -19,7 +19,11 @@ sys.path.insert(0, str(SOURCE))
 import torch  # noqa: E402
 from tensorfold.families.qwen4_exp.cuda import qmm  # noqa: E402
 
-D, SS, K, N, SK, KG = 2560, 4, 10240, 320, 32, 320
+D, SS, K, SK, KG = 2560, 4, 10240, 32, 320
+N = int(sys.argv[2]) if len(sys.argv) > 2 else 320
+if N not in (320, 324):
+    raise SystemExit("Expected HC-down width 320 or 324")
+TILES = (N + 63) // 64
 
 
 def bf16(bits):
@@ -36,13 +40,13 @@ def run(rows):
                          dtype=torch.float32, device="cuda")
     seed = 0x936AC12D
     words = []
-    for _ in range((N // 64) * KG * 64 * 4):
+    for _ in range(TILES * KG * 64 * 4):
         seed ^= (seed << 13) & 0xFFFFFFFF
         seed ^= seed >> 17
         seed ^= (seed << 5) & 0xFFFFFFFF
         seed &= 0xFFFFFFFF
         words.append(seed if seed < 0x80000000 else seed - 0x100000000)
-    weight = torch.tensor(words, dtype=torch.int32, device="cuda").view(N // 64, KG, 64, 4)
+    weight = torch.tensor(words, dtype=torch.int32, device="cuda").view(TILES, KG, 64, 4)
     scales = bf16([0] * (KG * N)).view(KG, N)
     biases = bf16([0xB900 if i % 11 else 0x3900 for i in range(KG * N)]).view(KG, N)
     normed = torch.empty((rows, K), dtype=torch.bfloat16, device="cuda")
@@ -54,7 +58,7 @@ def run(rows):
     for repetition in range(3):
         normed.fill_(float("nan"))
         partial.fill_(float("nan"))
-        kernel = qmm._qmm_hcdown[(1, N // 64, SK)](
+        kernel = qmm._qmm_hcdown[(1, TILES, SK)](
             h, pss, scale, normed, weight, scales, biases, out, partial, rows, 1e-6,
             N=N, K=K, D=D, NC=10, SS=SS, SK=SK, BM=16, BLOCK_N=64,
             GPI=2, SBN=64, num_warps=4, num_stages=3)
@@ -72,7 +76,7 @@ def run(rows):
             "normed_sha256": hashlib.sha256(torch.tensor(norm_bits, dtype=torch.int16).numpy().tobytes()).hexdigest(),
         })
         previous = bits
-    print(json.dumps({"source_sha256": PIN, "rows": rows,
+    print(json.dumps({"source_sha256": PIN, "n": N, "rows": rows,
                       "cubin_sha256": cubin_sha256, "observations": observations}, sort_keys=True))
     return any(o["first_drift_from_previous"] is not None for o in observations)
 

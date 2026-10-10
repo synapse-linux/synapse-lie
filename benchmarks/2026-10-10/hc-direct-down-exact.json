@@ -5,6 +5,7 @@
   "host": "192.168.5.158",
   "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
   "pinned_qmm_source_sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11",
+  "test_source_commit": "150429bf",
   "python_reference_script_sha256": "68ab31d0b8c2cbe47d0baef1a4d25e3e58bc5c7c4ee620d8d715876377df8516",
   "direct_comparator_source_sha256": "68f4858031cd0ada32fef8eadcb7052663747336fb793a32a64f3663ef0517b5",
   "reference_cubins": {

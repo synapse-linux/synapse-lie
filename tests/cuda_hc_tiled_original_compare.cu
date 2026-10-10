@@ -14,9 +14,9 @@
 #include <vector>
 
 namespace {
-// The pinned row-1 and row-5 cubins have N=320, no-inject and distinct
-// Triton JIT specializations for M. Both must match the runtime row count.
-constexpr unsigned D=2560,S=4,K=D*S,N=320,KG=K/32,SK=32;
+// Pinned row-1 and row-5 cubins are distinct Triton M specializations.
+// The requested N=320/no-inject or N=324/inject must also match each cubin.
+constexpr unsigned D=2560,S=4,K=D*S,KG=K/32,SK=32;
 void runtime(cudaError_t code,const char *where) {
     if(code!=cudaSuccess) {std::fprintf(stderr,"%s: %s\n",where,cudaGetErrorString(code));std::exit(2);}
 }
@@ -48,7 +48,8 @@ template<typename T> bool equal(const std::vector<T> &native,const std::vector<T
     return true;
 }
 lie_cuda_span span(void *p,size_t bytes) {return {p,bytes};}
-int one(CUfunction original,unsigned rows,const char *mode) {
+template<bool INJECT> int one(CUfunction original,unsigned rows,const char *mode) {
+    constexpr unsigned N=320+(INJECT?S:0);
     std::vector<uint16_t> h((size_t)rows*K),scale_bits(KG*N),bias_bits(KG*N);
     std::vector<float> pss((size_t)rows*(D/256)*S),scale(K);
     std::vector<uint32_t> words((size_t)((N+63)/64)*KG*64*4);
@@ -70,7 +71,7 @@ int one(CUfunction original,unsigned rows,const char *mode) {
     runtime(cudaDeviceSynchronize(),"complete setup copies");
     cudaStream_t stream;runtime(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking),"stream");
     lie_cuda_hc_args a={};a.abi_version=LIE_CUDA_HC_ABI;a.struct_bytes=sizeof(a);
-    a.rows=rows;a.dims=D;a.streams=S;a.low=320;a.has_inject=0;a.prefill=0;
+    a.rows=rows;a.dims=D;a.streams=S;a.low=320;a.has_inject=INJECT;a.prefill=0;
     a.epsilon=1e-6f;a.stream=stream;a.weight_layout=LIE_HC_WEIGHT_TILED;
     a.buffers[LIE_HC_H]=span(dh,h.size()*sizeof(h[0]));
     a.buffers[LIE_HC_PSS]=span(dp,pss.size()*sizeof(pss[0]));
@@ -80,7 +81,7 @@ int one(CUfunction original,unsigned rows,const char *mode) {
     a.buffers[LIE_HC_DOWN_SCALES]=span(dsc,scale_bits.size()*sizeof(scale_bits[0]));
     a.buffers[LIE_HC_DOWN_BIASES]=span(db,bias_bits.size()*sizeof(bias_bits[0]));
     a.buffers[LIE_HC_DOWN]=span(do_,partial.size()*sizeof(partial[0]));
-    lie_hc_tiled::down<false,false><<<dim3(1,(N+63)/64,SK),128,0,stream>>>(a,nullptr);
+    lie_hc_tiled::down<false,INJECT><<<dim3(1,(N+63)/64,SK),128,0,stream>>>(a,nullptr);
     runtime(cudaGetLastError(),"native launch");runtime(cudaStreamSynchronize(stream),"native completion");
     auto native_normed=download(dn,normed.size());auto native_partial=download(do_,partial.size());
     void *none=nullptr,*out=nullptr;unsigned count=rows;float eps=a.epsilon;
@@ -105,7 +106,7 @@ int one(CUfunction original,unsigned rows,const char *mode) {
     bool ok=equal(native_normed,original_normed,"NORMED BF16",rows) &&
         equal(native_partial,original_partial,"PARTIAL F32 bits",rows);
     ok &= stable;
-    std::printf("mode=%s rows=%u normed=%zu partial=%zu exact=%s\n",mode,rows,normed.size(),partial.size(),ok?"true":"false");
+    std::printf("n=%u mode=%s rows=%u normed=%zu partial=%zu exact=%s\n",N,mode,rows,normed.size(),partial.size(),ok?"true":"false");
     runtime(cudaStreamDestroy(stream),"destroy stream");
     runtime(cudaFree(dh),"free H");runtime(cudaFree(dp),"free PSS");runtime(cudaFree(ds),"free SCALE");
     runtime(cudaFree(dw),"free WORDS");runtime(cudaFree(dsc),"free SCALES");runtime(cudaFree(db),"free BIASES");
@@ -124,15 +125,22 @@ CUfunction load_original(const char *path,CUmodule *module,std::string *image) {
     return original;
 }
 int main(int argc,char **argv) {
-    if(argc!=3) {std::fprintf(stderr,"Usage: %s PINNED_ROW1_CUBIN PINNED_ROW5_CUBIN\n",argv[0]);return 2;}
+    if(argc!=4 || (std::strcmp(argv[1],"320") && std::strcmp(argv[1],"324"))) {
+        std::fprintf(stderr,"Usage: %s 320|324 PINNED_ROW1_CUBIN PINNED_ROW5_CUBIN\n",argv[0]);return 2;
+    }
     runtime(cudaFree(nullptr),"CUDA context");driver(cuInit(0),"driver init");
     CUmodule module1,module5;std::string image1,image5;
-    CUfunction original1=load_original(argv[1],&module1,&image1);
-    CUfunction original5=load_original(argv[2],&module5,&image5);
+    CUfunction original1=load_original(argv[2],&module1,&image1);
+    CUfunction original5=load_original(argv[3],&module5,&image5);
     int result=0;
     for(const char *mode:{"bias-only","dot-only","combined"}) {
-        result|=one(original1,1,mode);
-        result|=one(original5,5,mode);
+        if(!std::strcmp(argv[1],"324")) {
+            result|=one<true>(original1,1,mode);
+            result|=one<true>(original5,5,mode);
+        } else {
+            result|=one<false>(original1,1,mode);
+            result|=one<false>(original5,5,mode);
+        }
     }
     driver(cuModuleUnload(module1),"unload pinned row-1 cubin");
     driver(cuModuleUnload(module5),"unload pinned row-5 cubin");
