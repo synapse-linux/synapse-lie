@@ -13,6 +13,10 @@ foreach(i RANGE 0 ${glm_bench_last})
     message(FATAL_ERROR "Frozen existing LIE benchmark source differs: ${name}")
   endif()
 endforeach()
+include("${CMAKE_CURRENT_LIST_DIR}/PatchFrozenBenchChunk.cmake")
+set(glm_bench_main_source "${CMAKE_CURRENT_BINARY_DIR}/generated/lie-bench-chunk.c")
+lie_glm53_patch_frozen_bench_chunk(
+  "${glm_bench_core}/tools/lie-bench.c" "${glm_bench_main_source}")
 set(LIE_CORE_ONLY ON CACHE BOOL "" FORCE)
 set(LIE_GUFO_RUNTIME OFF CACHE BOOL "" FORCE)
 set(LIE_GUFO_HEADER_CHECK OFF CACHE BOOL "" FORCE)
@@ -71,12 +75,14 @@ target_include_directories(lie_glm53_bench_native PUBLIC "${glm_bench_core}/tool
 target_compile_definitions(lie_glm53_bench_native PRIVATE _POSIX_C_SOURCE=200809L)
 target_link_libraries(lie_glm53_bench_native PUBLIC PkgConfig::GLM_BENCH_JSON
   PkgConfig::GLM_BENCH_CURL OpenSSL::Crypto PNG::PNG Threads::Threads m)
-set_source_files_properties("${glm_bench_core}/tools/lie-bench.c" PROPERTIES
+set_source_files_properties("${glm_bench_main_source}" PROPERTIES
   COMPILE_DEFINITIONS main=lie_glm53_frozen_bench_main)
 add_executable(synapse-lie-bench "${LIE_ROOT}/tools/glm53_bench_quality.c"
-  "${glm_bench_core}/tools/lie-bench.c"
+  "${glm_bench_main_source}"
   "${glm_bench_core}/tools/core-bench.c" "${glm_bench_core}/tools/state-bench.c")
+target_include_directories(synapse-lie-bench PRIVATE "${glm_bench_core}/tools")
 target_compile_definitions(synapse-lie-bench PRIVATE _POSIX_C_SOURCE=200809L
-  LIE_BUILD_ID="${LIE_BUILD_ID}" LIE_MTP=$<BOOL:${LIE_GLM53_MTP}> LIE_VISION=0)
+  LIE_BUILD_ID="${LIE_BUILD_ID}" LIE_MTP=$<BOOL:${LIE_GLM53_MTP}> LIE_VISION=0
+  LIE_GLM53_PREFILL_CHUNK4096=$<BOOL:${LIE_GLM53_PREFILL_CHUNK4096}>)
 target_link_libraries(synapse-lie-bench PRIVATE lie_core lie_glm53_provider
   lie_glm53_bench_native)

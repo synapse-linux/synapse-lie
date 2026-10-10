@@ -9867,8 +9867,10 @@ including the 4096-row KDA workspace bound; generic C-only layout passes 6,165
 checks, and the full HIP fallback build with the option OFF succeeds. The
 candidate session-lifetime/batch-graph CPU
 fixtures do not link because their targets omit HIP definitions referenced by
-the existing MTP DSA verification path. The direct benchmark still fixes its
-chunk loop and build-info at 2048, so this source import has not yet been
-measured on a 4096-row request. No model or GPU execution, memory-fit proof or
+the existing MTP DSA verification path. A follow-up generates a patched build-
+tree copy of the SHA-pinned `lie-bench.c`, leaving `.deps` unchanged, and adds
+`--chunk 2048|4096` to the model options, prefill loop and build identity. The
+ON candidate reports 4096; the OFF build reports 2048. This enables a matched
+request, but none has run. No model or GPU execution, memory-fit proof or
 performance claim. Exact commands, binary SHA and failures are retained in
 [`evidence/glm53-kyojin-prefill-chunk4096-r1/build.json`](../evidence/glm53-kyojin-prefill-chunk4096-r1/build.json).

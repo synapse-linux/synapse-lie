@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.glm53-lie-bench-chunk-control.v1",
+  "date": "2026-10-10",
+  "branch": "feature/glm53-dsa-decode-split",
+  "source_commit": "360433ee",
+  "frozen_bench_source": ".deps/glm53-lie-bench-core/tools/lie-bench.c",
+  "frozen_bench_source_sha256": "6cd6dc9bf03bd60936c87f7ea398fb9f9f864961c1478ade1d610ee750412b93",
+  "frozen_source_manifest_sha256": "5fb85c59b47ade889335b99d26126154931de9f42206c6c8b7f37e0c57ecf152",
+  "change": "CMake-generated build-tree copy adds --chunk 2048|4096, applies that value to lie_model_options and the timed prefill loop, and records it in identity; original .deps file is SHA-checked and unchanged.",
+  "commands": [
+    {
+      "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/glm53-kyojin-chunk4096-runner-r1 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DLIE_GLM53_PREFILL_CHUNK4096=ON",
+      "exit": 0
+    },
+    {
+      "command": "cmake --build /tmp/glm53-kyojin-chunk4096-runner-r1 --target synapse-lie-bench -j4",
+      "exit": 2,
+      "result": "First generated-copy compile failed because its relative native/bench_native.h include no longer used the original source directory."
+    },
+    {
+      "command": "cmake -S cmake/glm53 -B /tmp/glm53-kyojin-chunk4096-runner-r1 && cmake --build /tmp/glm53-kyojin-chunk4096-runner-r1 --target synapse-lie-bench -j4",
+      "exit": 0,
+      "result": "After adding the pinned tools directory as a private include path, the HIP benchmark rebuilt successfully. --build-info reports prefill_chunk=4096 and --help shows --chunk 2048|4096."
+    },
+    {
+      "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/glm53-kyojin-chunk4096-runner-off-r1 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DLIE_GLM53_PREFILL_CHUNK4096=OFF && cmake --build /tmp/glm53-kyojin-chunk4096-runner-off-r1 --target synapse-lie-bench -j4",
+      "exit": 0,
+      "result": "Fallback HIP benchmark builds; --build-info reports prefill_chunk=2048."
+    }
+  ],
+  "candidate_executable_sha256": "9a322a12956e9f075d3ac26aac7a49759b2156808a33174f072ca60e2057674f",
+  "fallback_executable_sha256": "ef33c48a994985b62e60c500bc1a390bee8a0e72a54a3410459aa7b35e27be88",
+  "limitations": [
+    "Build identity and --help were checked without opening a model; no --chunk 4096 inference request was run.",
+    "This is runner plumbing only and contains no timing, output or memory-fit evidence.",
+    "The frozen benchmark source file remains unchanged and passed its existing SHA-256 check at configure time."
+  ]
+}

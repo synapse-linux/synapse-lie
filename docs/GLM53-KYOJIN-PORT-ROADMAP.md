@@ -922,11 +922,14 @@ The generic/default profile still allocates a 2048-row batch.
 The full Kyojin HIP benchmark target compiled and linked offline, and the C17
 batch-layout CTest passed with 6,410 checks; the generic C-only planner also
 passes with 6,165 checks, and the full HIP fallback build succeeds with the
-new option OFF. CPU session-lifetime and batch-
-graph fixtures did not link: their fixture targets omit HIP definitions
-referenced by the existing MTP DSA verification path. Build-info and the
-direct benchmark loop still report/use 2048-token chunks, so no 4096-row model
-request has been measured. There is no GPU execution, model output, memory-fit
-proof or performance result. Treat this as a compiled source import only. The
-exact build, binary hash, failed commands and limitations are in
+new option OFF. CPU session-lifetime and batch-graph fixtures did not link:
+their fixture targets omit HIP definitions referenced by the existing MTP
+DSA verification path. A follow-up now adds `--chunk 2048|4096` to the
+existing `synapse-lie-bench` path through a generated copy of the SHA-pinned
+benchmark source; the frozen `.deps` source remains unchanged. The profile
+default and build-info identify 4096 when enabled and 2048 when disabled. This
+makes the matched request possible, but no model request has been run. There
+is no GPU execution, model output, memory-fit proof or performance result.
+Treat this as a compiled source import only. The exact build, binary hash,
+failed commands and limitations are in
 [`evidence/glm53-kyojin-prefill-chunk4096-r1/build.json`](../evidence/glm53-kyojin-prefill-chunk4096-r1/build.json).
