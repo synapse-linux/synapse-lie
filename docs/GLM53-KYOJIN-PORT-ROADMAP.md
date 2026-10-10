@@ -992,19 +992,33 @@ core worker rejected `chunk > 2048`, before backend or GPU startup. CMake now
 generates a worker overlay that raises this admission bound to4096 only for the
 opt-in Kyojin candidate; the frozen source stays unchanged and the OFF profile
 still rejects4096. Both profiles rebuild, ten runner tests pass, and a
-no-model C1 probe reaches the expected missing-file error with KFD empty. No
-model or GPU was involved in this repair check. The corrected 4096 measurement
-is now the next request; if it runs, repeat2048 on the same binary before
-claiming a matched chunk result. Details are in
+no-model C1 probe reaches the expected missing-file error with KFD empty. The
+first corrected 4096 model request then reached `core_ready` but stopped at
+batch layer3 with `Flash index query workspace is too small`, before any job
+metrics. The guard used the separate 64-token-sliced sparse workspace and
+compared against four bytes per packed query, while the actual FP16 query plane
+fits in the planned `GB_EXPERT` allocation. The guard now checks that actual
+buffer against `query_count*sizeof(__half)`; the 131,200/4096 batch-layout CTest
+asserts the planned allocation covers the packed query. Build and focused CTest
+pass. No throughput result exists for this attempt. Next is one corrected 4096
+request; if it completes, repeat2048 on that same executable before claiming a
+matched chunk result. Details are in
 [`the chunk-admission fix evidence`](../evidence/glm53-kyojin-chunk-admission-fix-r1/results.json).
+[`First admitted 4096 attempt`](../evidence/glm53-kyojin-chunk-admission-fixed-128k-155-20261010-r1-4096/summary.json).
 
 The operator-reported prefill reference is about370 tok/s. The retained local
 128K records do not yet reconcile that number: their maximum found here is
 about290 tok/s on a different candidate, while the Kyojin 2048 sample is189
 tok/s. Keep 370 as the user's reference, but recover its exact command, point
-and binary before treating it as a matched comparison. Do not turn the failed
-4096 startup into a performance result.
+and binary before treating it as a matched comparison. Do not turn either
+failed 4096 attempt into a performance result.
 [First-arm receipt and rates](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-2048/summary.json).
 [4096 failed-at-readiness receipt](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-4096/summary.json).
 [`Core runner evidence`](../evidence/glm53-lie-bench-core-chunk-control-r1/build.json),
 [frozen 128K IDs](../evidence/glm53-existing-bench-input-131072-r1/physical-ids.json).
+
+The packed-query capacity guard is now corrected and the one-request 128K C1
+retest is frozen at
+[`the 4096 workspace-fix plan`](../config/glm53-kyojin-packed-query-workspace-128k-155-20261011-r1-4096-plan.json).
+It uses the canonical physical IDs and fixed TG128/cache-off settings. A
+completed result is required before freezing a same-binary 2048 comparison.

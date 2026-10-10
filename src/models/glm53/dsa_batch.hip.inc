@@ -380,7 +380,10 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
         bool matrix_index=sparse;
         if(sparse) {
             const size_t query_count=(size_t)tokens*4096;
-            if(sp.workspace_bytes<query_count*4)
+            /* Query packing writes FP16 data to the expert buffer. The
+             * latent-plan workspace is a separate sliced layout and is not
+             * the capacity of this packed-query region. */
+            if(b[GB_EXPERT]->bytes<query_count*sizeof(__half))
                 return fail(e,LIE_RESOURCE_LIMIT,"Flash index query workspace is too small");
             hipLaunchKernelGGL(index_pack_query_halves,dim3((query_count+255)/256),
                 dim3(256),0,g->stream,b[GB_INDEX_Q]->data,

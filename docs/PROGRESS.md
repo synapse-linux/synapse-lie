@@ -9931,9 +9931,30 @@ performance evidence. The corrected candidate's 4096 run is next; a new 2048
 run on that same binary is required before comparing chunk effects. Full
 details: [`chunk-admission fix evidence`](../evidence/glm53-kyojin-chunk-admission-fix-r1/results.json).
 
+The first admitted 4096 model request then reached `core_ready` and exercised
+the model, but stopped at batch layer3 with `Flash index query workspace is too
+small`, before a completed job or PP/TG sample. The guard compared the
+64-token-sliced latent workspace against four bytes per query, although the
+packed query is FP16 and lives in the larger `GB_EXPERT` allocation. It now
+checks `GB_EXPERT` against `query_count*sizeof(__half)`. A host planner fixture
+asserts the 131,200-context/4096-token allocation covers the FP16 query plane;
+the focused `glm53_batch_layout` CTest passes. Wrapper closure recorded exit1,
+CPU peak74.75 C, GPU edge peak87 C, KFD empty and the lease released. This is
+still not a performance result. The corrected candidate request is next, then
+a same-binary 2048 sample is required for the chunk comparison. Failure receipt:
+[`4096 workspace guard`](../evidence/glm53-kyojin-chunk-admission-fixed-128k-155-20261010-r1-4096/summary.json).
+
 The operator says the existing prefill reference is about370 tok/s. This value
 is now recorded as the reference to recover exactly; the retained local 128K
 rows found in this audit top out around290 tok/s on different binaries. The
 Kyojin 2048 row measured189 tok/s. Until the 370 run's command, prompt point and
 binary are identified, these values must not be presented as a matched
 comparison or as progress toward the reference.
+
+The unrelated DSA query-workspace guard is corrected on the current candidate
+binary (`f516f294`). The exact next request is frozen as
+[`glm53-kyojin-packed-query-workspace-128k-155-20261011-r1-4096`](../config/glm53-kyojin-packed-query-workspace-128k-155-20261011-r1-4096-plan.json),
+with the same canonical 128K physical prompt IDs, context131200, C1, chunk4096,
+TG128 and cache off. It is a single failure-resolution measurement; only a
+completed run will justify a same-binary chunk2048 follow-up. It is not matched
+to the older pre-fix 2048 rate.

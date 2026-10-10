@@ -178,6 +178,12 @@ int main(void) {
     lie_glm53_batch_plan chunk4096;
     CHECK(lie_glm53_batch_plan_make(131072,4096,&chunk4096,&e)==LIE_OK);
     CHECK(kda.workspace_bytes<=chunk4096.bytes[GB_EXPERT]);
+    lie_glm53_latent_prefill_plan sparse4096;
+    CHECK(lie_glm53_latent_prefill_plan_make(131200-4096,4096,131200,
+        &sparse4096,&e)==LIE_OK);
+    const size_t packed_index_query_bytes=(size_t)4096*4096*sizeof(uint16_t);
+    CHECK(chunk4096.bytes[GB_EXPERT]>=packed_index_query_bytes);
+    CHECK(sparse4096.workspace_bytes<packed_index_query_bytes*2);
     /* Exact physical 256K prompt plus TG128, not a 256K-only capacity. */
     lie_glm53_batch_plan full256;
     CHECK(lie_glm53_batch_plan_make(262272,2048,&full256,&e)==LIE_OK);
