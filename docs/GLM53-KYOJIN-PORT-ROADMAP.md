@@ -986,11 +986,17 @@ executable, C1, TG128, warmups0, repetitions1 and cache RAM0. The matched
 IDs. The harness emitted its identity, then failed before the first job with
 `core readiness failed` (exit1), so there are no PP/TG values to compare. The
 wrapper verified zero KFD clients, collected the failure, retired the
-child/group and released the lease; strong closure passed. Preserve both arms:
-this failure does not invalidate the 2048 control or establish a chunk effect.
-The harness omits `lie_core_info.error` on this readiness path, so the next
-useful step is exposing the concrete backend startup error before another
-performance run.
+child/group and released the lease; strong closure passed. A diagnostic build
+showed the exact cause: `lie_core_create()` returned NULL because the frozen
+core worker rejected `chunk > 2048`, before backend or GPU startup. CMake now
+generates a worker overlay that raises this admission bound to4096 only for the
+opt-in Kyojin candidate; the frozen source stays unchanged and the OFF profile
+still rejects4096. Both profiles rebuild, ten runner tests pass, and a
+no-model C1 probe reaches the expected missing-file error with KFD empty. No
+model or GPU was involved in this repair check. The corrected 4096 measurement
+is now the next request; if it runs, repeat2048 on the same binary before
+claiming a matched chunk result. Details are in
+[`the chunk-admission fix evidence`](../evidence/glm53-kyojin-chunk-admission-fix-r1/results.json).
 
 The operator-reported prefill reference is about370 tok/s. The retained local
 128K records do not yet reconcile that number: their maximum found here is

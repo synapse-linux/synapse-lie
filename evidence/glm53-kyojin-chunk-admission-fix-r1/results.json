@@ -1,0 +1,47 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-chunk-admission-fix.v1",
+  "date": "2026-10-10",
+  "cause": "The 4096 benchmark request reached lie_core_create(), which returned NULL because the frozen core worker rejected options.chunk > 2048. This occurred before backend/model/GPU startup.",
+  "original_gate": {
+    "file": "frozen .deps/glm53-lie-bench-core/src/worker.c",
+    "expression": "!o->chunk || o->chunk>2048 || ...",
+    "sha256": "a206116f4570a49892979d3b38ba5163e0e79a9fb85b4c27653eb01cef095585"
+  },
+  "fix": "After verifying frozen source hashes, CMake generates a build-tree worker.c overlay that admits 4096 only when LIE_GLM53_PREFILL_CHUNK4096=1. The frozen .deps source is unchanged. Non-candidate/default builds still cap at2048.",
+  "candidate_build": {
+    "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/glm53-kyojin-chunk4096-runner-r1 -DCMAKE_BUILD_TYPE=Release && cmake --build /tmp/glm53-kyojin-chunk4096-runner-r1 --target synapse-lie-bench -j6",
+    "exit_code": 0,
+    "binary_sha256": "614eda99acfb3f0fc5b9cec19a8f295ca07192a11a1e43ee2d32e9c4d3ddf648",
+    "generated_worker": "/tmp/glm53-kyojin-chunk4096-runner-r1/generated/core-worker-chunk.c"
+  },
+  "no_model_admission_probe": {
+    "command": "candidate synapse-lie-bench --suite core --model /nonexistent/GLM-5.3-Flash-Q2.gguf --tokens-file evidence/glm53-existing-bench-input-131072-r1/physical-ids.json --context 131200 --chunk 4096 --users 1 --tg 128 --warmups 0 --repetitions 1 --timeout-ms 10000 --kv-cache-ram-mb 0",
+    "actual_exit_code": 1,
+    "expected_exit_code": 1,
+    "result": "4096 passed core object construction; worker advanced to model open and reported Cannot open GGUF read-only: No such file or directory. No model was accessed.",
+    "kfd_clients_before": [],
+    "kfd_clients_after": [],
+    "stdout_path": "evidence/glm53-kyojin-chunk-admission-check-r1/no-model-chunk4096.jsonl"
+  },
+  "fallback_build": {
+    "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/glm53-kyojin-chunk4096-runner-off-r1 -DCMAKE_BUILD_TYPE=Release -DLIE_GLM53_PREFILL_CHUNK4096=OFF && cmake --build /tmp/glm53-kyojin-chunk4096-runner-off-r1 --target synapse-lie-bench -j6",
+    "exit_code": 0,
+    "chunk4096_cli_probe_exit_code": 2,
+    "result": "OFF profile rejected chunk4096 during CLI parsing before model access."
+  },
+  "tests": {
+    "command": "python3 tests/glm53_gpu155_long_plan_test.py",
+    "exit_code": 0,
+    "tests_passed": 10
+  },
+  "performance_result": null,
+  "next": "Freeze a new .155 C1 128K chunk4096 run using the corrected candidate binary; if it succeeds, repeat 2048 using that same binary for a valid pair.",
+  "source_sha256": {
+    "cmake/glm53/PatchFrozenBenchChunk.cmake": "b7aae3a69892de554ed926c08476c32977b36b4a7ab0ad79c0d525d8f1ad05e1",
+    "cmake/glm53/ExistingBench.cmake": "f28e83e0550fcec7affc3aa81a330fc7ff6a807e8a2cfe4a584925fad91f1afe",
+    "tools/run-glm53-gpu-155.py": "d8f2bfb6b58efcd7df3a9e7ba98e30bc401863f795bcb8a2b8765110506b4fa5",
+    "tests/glm53_gpu155_long_plan_test.py": "ea1bfb584d453b8dc52ca2f2dca578f52fe1e031c839e8db82d537ed199c7889",
+    "config/glm53-lie-bench-source.json": "5fb85c59b47ade889335b99d26126154931de9f42206c6c8b7f37e0c57ecf152",
+    ".deps/glm53-lie-bench-core/src/worker.c": "a206116f4570a49892979d3b38ba5163e0e79a9fb85b4c27653eb01cef095585"
+  }
+}

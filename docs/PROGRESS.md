@@ -9919,10 +9919,17 @@ benchmark identity and failed before a job event with `core readiness failed`
 retired, KFD empty, the model unchanged and the original lease released. The
 exact failure and wrapper evidence are retained in
 [`the 4096 receipt`](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-4096/summary.json).
-The benchmark currently hides `lie_core_info.error` on this startup-failure
-path. The next step is to expose that error and diagnose startup before using
-another GPU performance window; the failed attempt is not evidence against
-chunk4096 and does not erase the 2048 receipt.
+The benchmark initially hid the startup cause. A diagnostic build identified
+the specific admission gate: the frozen core's `lie_core_create()` returned
+NULL for `chunk > 2048`, before backend/model/GPU startup. CMake now generates a
+worker-source overlay that admits4096 only for the explicit Kyojin ON profile;
+the pinned `.deps` worker remains unchanged and the OFF profile retains the
+2048 cap. ON and OFF HIP builds pass, ten runner tests pass, the ON no-model
+probe advances to the expected missing-GGUF error with KFD empty, and the OFF
+profile rejects4096 during argument parsing. These checks are not inference or
+performance evidence. The corrected candidate's 4096 run is next; a new 2048
+run on that same binary is required before comparing chunk effects. Full
+details: [`chunk-admission fix evidence`](../evidence/glm53-kyojin-chunk-admission-fix-r1/results.json).
 
 The operator says the existing prefill reference is about370 tok/s. This value
 is now recorded as the reference to recover exactly; the retained local 128K
