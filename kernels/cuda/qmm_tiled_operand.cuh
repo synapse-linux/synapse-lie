@@ -33,6 +33,43 @@ __device__ __forceinline__ void pairs(uint4 words,unsigned lane,unsigned k16,uns
 template<int NT> struct GroupOperands {
     unsigned br[NT][2][2],ar[2][4];
 };
+// The selected TensorFold MMAv2 lowering publishes each dequantized B tile
+// through shared memory before ldmatrix.x4. A row is one output column and
+// its 32 entries are the four checkpoint words in increasing K order.
+template<int NT>
+__device__ __forceinline__ void prepare_group_shared(const unsigned char *x,const unsigned *w,
+    unsigned short *b,unsigned warp,unsigned lane,GroupOperands<NT> &operands) {
+    static_assert(NT==1 || NT==2,"Tiled HC dot requires one or two N repetitions");
+    uint4 words[NT];
+    #pragma unroll
+    for(int j=0;j<NT;++j)words[j]=column4(w+(warp*8+j*32+(lane>>2))*4);
+    #pragma unroll
+    for(int j=0;j<NT;++j) {
+        unsigned short *tile=b+(warp*NT+j)*8*32;
+        unsigned short *column=tile+(lane>>2)*32+2*(lane&3);
+        #pragma unroll
+        for(int k16=0;k16<2;++k16) {
+            unsigned lo,hi;
+            pairs(words[j],lane,k16,lo,hi);
+            *(unsigned *)(column+k16*16)=lo;
+            *(unsigned *)(column+k16*16+8)=hi;
+        }
+    }
+    __syncwarp();
+    #pragma unroll
+    for(int j=0;j<NT;++j) {
+        const unsigned short *tile=b+(warp*NT+j)*8*32;
+        const unsigned short *provider=tile+(lane&7)*32+(lane>>3)*8;
+        unsigned loaded[4];qmm_frag::ldmatrix4(loaded,provider);
+        operands.br[j][0][0]=loaded[0];operands.br[j][0][1]=loaded[1];
+        operands.br[j][1][0]=loaded[2];operands.br[j][1][1]=loaded[3];
+    }
+    #pragma unroll
+    for(int k16=0;k16<2;++k16) {
+        const int row=(lane&7)+((lane>>3)&1)*8,ch=k16*2+(lane>>4);
+        qmm_frag::ldmatrix4(operands.ar[k16],x+row*64+qmm_frag::swz<4>(row,ch)*16);
+    }
+}
 template<int NT>
 __device__ __forceinline__ void prepare_group(const unsigned char *x,const unsigned *w,
     unsigned warp,unsigned lane,GroupOperands<NT> &operands) {

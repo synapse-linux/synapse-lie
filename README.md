@@ -26,6 +26,11 @@ The build receipt alone contains no original-weight, GPU fault or throughput res
 A subsequent C1 collective 8K/256 original-weight smoke matches all 256 IDs
 against the pinned-original output prefix; the remaining gates stay open.
 [Smoke receipt](benchmarks/2026-10-10/mlx-selected-8k256-smoke.json).
+The selected HC decode now stages its quantized B operands through shared
+memory and `ldmatrix` as in the pinned path. The updated CUDA build and one
+8K/256 C1 run pass, with all 256 IDs unchanged. Intermediate numerical,
+multi-request and repeatable performance acceptance remain open.
+[HC transport receipt](benchmarks/2026-10-10/hc-bshared-source-smoke.json).
 
 The newer `f61688ac` build has one SSD-to-SSD 8K/2048-output correctness
 comparison: every generated ID matches; native/original prefill is 2346/2068

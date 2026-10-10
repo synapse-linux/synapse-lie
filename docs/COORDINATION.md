@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` HC B transport window closed — 2026-10-10
+
+The selected HC shared-B source compiled and linked in an isolated SM121
+build, then completed one exclusive original-weight C1 8K/256 run. Stage,
+configure, build and model supervisor exits are 0; all 256 physical output
+IDs match the pinned TensorFold prefix. Seventeen remote evidence files match
+local hashes. The original `.158` lease `66306/35395086` was reacquired after
+the window; two postflight scans found no owned PID or GPU client and telemetry
+recorded zero thermal violations (GPU maximum 60 C). This window is closed,
+grants no future admission and did not use `.157`.
+[Exact receipt](../benchmarks/2026-10-10/hc-bshared-source-smoke.json).
+
 ## Dedicated `.158` five-stream 64K numerical window closed — 2026-10-09
 
 The native collective C1 and pinned patched TensorFold five-stream arms each

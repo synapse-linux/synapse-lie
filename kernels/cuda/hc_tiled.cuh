@@ -33,6 +33,7 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
     static_assert(PER%GPI==0 && RAW_BYTES%128==0,"HC tiled down requires complete paired aligned groups");
     __shared__ __align__(128) unsigned char raw[SINGLE_ROW?1:Ring::ENTRIES*RAW_BYTES];
     __shared__ __align__(128) B normalized[SINGLE_ROW?1:BM*32];
+    __shared__ __align__(128) unsigned short decoded_b[SINGLE_ROW?1:4*2*8*32];
     __shared__ float sums[SINGLE_ROW?1:BM],inv[SINGLE_ROW?1:BM];
     const unsigned tid=threadIdx.x,lane=tid&31,warp=tid>>5;
     const unsigned n0=blockIdx.y*64,slice=blockIdx.z,g0=slice*PER,stream=g0*32/D;
@@ -162,8 +163,8 @@ down(lie_cuda_hc_args a,const unsigned *guard) {
             const float sum=lie_hc_reduction::sum32_four(fv);
             if(!(lane&7))sums[row]=sum;
             __syncthreads();
-            qmm_tiled_operand::prepare_group((const unsigned char*)normalized,
-                (const unsigned*)(p+H_BYTES+SCALE_BYTES),warp,lane,operands);
+            qmm_tiled_operand::prepare_group_shared((const unsigned char*)normalized,
+                (const unsigned*)(p+H_BYTES+SCALE_BYTES),decoded_b,warp,lane,operands);
             xs[0]=sums[lane>>2];xs[1]=sums[(lane>>2)+8];
             // Every raw/normalized/XS reader now owns complete registers.
             // Retire this slot before refilling its two-outer-iteration future.
@@ -225,6 +226,7 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
     constexpr unsigned RAW_BYTES=X_BYTES+W_BYTES;
     static_assert(KG%GPI==0 && RAW_BYTES%128==0,"HC tiled up requires complete paired aligned groups");
     __shared__ __align__(128) unsigned char raw[SINGLE_ROW?BM*32*2:Ring::ENTRIES*RAW_BYTES];
+    __shared__ __align__(128) unsigned short decoded_b[SINGLE_ROW?1:4*8*32];
     const unsigned tid=threadIdx.x,lane=tid&31,warp=tid>>5,dim0=blockIdx.y*32;
     float total[4]={};
     #pragma unroll
@@ -293,7 +295,7 @@ upmix(lie_cuda_hc_args a,const unsigned *guard) {
                 else {
                     __syncthreads();
                     const unsigned char *p=raw+Ring::slot(position)*RAW_BYTES;
-                    qmm_tiled_operand::prepare_group(p,(const unsigned*)(p+X_BYTES),warp,lane,operands);
+                    qmm_tiled_operand::prepare_group_shared(p,(const unsigned*)(p+X_BYTES),decoded_b,warp,lane,operands);
                     __syncthreads();
                 }
                 float dot[1][4];qmm_tiled_operand::dot_group(operands,dot);

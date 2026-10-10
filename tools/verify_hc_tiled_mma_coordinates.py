@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import struct
 from pathlib import Path
 
 
@@ -21,7 +22,7 @@ SOURCES = {
     ),
     "native_hc": (
         "kernels/cuda/hc_tiled.cuh",
-        "d1db413050427c3144f205117ce3bdfb85e1c74a3e0b16e9225e8bd898afbb38",
+        "317ad9fcb39d5a54c2475d395444b36be5ac194fe3fbe7529e32d9af89ad0b9e",
     ),
     "native_pipeline": (
         "kernels/cuda/qmm_tiled_pipeline.cuh",
@@ -45,7 +46,7 @@ SOURCES = {
     ),
     "native_operand": (
         "kernels/cuda/qmm_tiled_operand.cuh",
-        "4c8448757956018e3970de4254cbc629a6e3f9e8a8c568b002e898248cdbd569",
+        "8cfcca5651fa07bd788e0593c908f9d65bf9b55c28014844729f97d73628be5b",
     ),
     "native_frag": (
         "kernels/cuda/qmm_frag.cuh",
@@ -74,7 +75,7 @@ def read_pinned_sources() -> dict[str, str]:
         ),
         "native_hc": (
             "using Ring=qmm_tiled_pipeline::DirectDotRing<3,GPI>;",
-            "qmm_tiled_operand::prepare_group(",
+            "qmm_tiled_operand::prepare_group_shared(",
             "qmm_tiled_operand::dot_group(operands,dot);",
             "lie_bf16_vector::store_shared4(normalized+row*32+swz<4>(row,first/8)*8+first%8,bits);",
             "const unsigned row=warp*4+(lane>>3),ch=lane&7u;",
@@ -101,6 +102,9 @@ def read_pinned_sources() -> dict[str, str]:
         "native_operand": (
             "b0=adjacent(k16?words.z:words.x,shift);",
             "b1=adjacent(k16?words.w:words.y,shift);",
+            "unsigned short *column=tile+(lane>>2)*32+2*(lane&3);",
+            "const unsigned short *provider=tile+(lane&7)*32+(lane>>3)*8;",
+            "qmm_frag::ldmatrix4(loaded,provider);",
             "const int row=(lane&7)+((lane>>3)&1)*8,ch=k16*2+(lane>>4);",
             "qmm_frag::ldmatrix4(operands.ar[k16],x+row*64+qmm_frag::swz<4>(row,ch)*16);",
         ),
@@ -112,6 +116,10 @@ def read_pinned_sources() -> dict[str, str]:
     for label, parts in anchors.items():
         for part in parts:
             check(part in content[label], f"missing source anchor {label}: {part}")
+    for label in ("original_down_ptx", "original_up_ptx"):
+        check("st.shared.b16" in content[label] and
+              "ldmatrix.sync.aligned.m8n8.x4.shared.b16" in content[label],
+              f"original B shared transport missing: {label}")
     return content
 
 
@@ -240,6 +248,52 @@ def verify_b(kind: str) -> int:
     return values
 
 
+def verify_b_shared(kind: str) -> int:
+    """Each raw nibble has one B shared producer and one ldmatrix consumer."""
+    total = 0
+    streams = range(4) if kind == "upmix" else range(1)
+    repetitions = range(1) if kind == "upmix" else range(2)
+    for group in range(10):
+        for stream in streams:
+            for warp in range(4):
+                for repetition in repetitions:
+                    stage = [None] * (8 * 32)
+                    column_base = stream * 2560 + warp * 8 + repetition * 32
+                    for lane in range(32):
+                        column = lane // 4
+                        for k16 in range(2):
+                            for word in range(2):
+                                for half in range(2):
+                                    channel = k16 * 16 + word * 8 + 2 * (lane % 4) + half
+                                    index = column * 32 + channel
+                                    check(stage[index] is None, f"{kind} B shared collision")
+                                    stage[index] = (column_base + column, group * 32 + channel)
+                    check(all(value is not None for value in stage), f"{kind} B shared hole")
+                    for lane in range(32):
+                        provider = (lane % 8) * 32 + (lane // 8) * 8
+                        check(provider % 8 == 0, f"{kind} B provider alignment")
+                        for register in range(4):
+                            for half in range(2):
+                                index = (lane // 4) * 32 + register * 8 + 2 * (lane % 4) + half
+                                expected = (column_base + lane // 4,
+                                            group * 32 + register * 8 + 2 * (lane % 4) + half)
+                                check(stage[index] == expected, f"{kind} B ldmatrix register")
+                                total += 1
+    return total
+
+
+def verify_bf16_nibbles() -> int:
+    """The native 128+q minus 128 producer and original integer cast agree."""
+    def bits(value: float) -> int:
+        return struct.unpack("<I", struct.pack("<f", value))[0] >> 16
+
+    for q in range(16):
+        original = bits(float(q))
+        native = bits(float(128 + q) - 128.0)
+        check(native == original, f"BF16 nibble {q}")
+    return 16
+
+
 def verify_c(kind: str) -> int:
     outputs: set[tuple[int, int]] = set()
     streams = range(4) if kind == "upmix" else range(1)
@@ -269,16 +323,19 @@ def main() -> None:
     down_providers, down_a = verify_a("down")
     up_providers, up_a = verify_a("upmix")
     result = {
-        "schema": "synapse-lie.hc-tiled-mma-coordinates.v1",
+        "schema": "synapse-lie.hc-tiled-mma-coordinates.v2",
         "source_sha256": {label: digest for label, (_, digest) in SOURCES.items()},
         "scope": "selected affine4/group32 D2560/S4 BM16 HC down/upmix, groups 0..9, four warps",
         "source": "TensorFold qmm.py _deq and _qmm_hcdown/_qmm_upmix",
         "isa": "ldmatrix.x4 and mma.m16n8k16 BF16 fragment coordinates",
+        "exact_bf16_nibbles": verify_bf16_nibbles(),
         "down": {"a_shared_values_per_group": 512, "a_provider_values": down_providers,
                  "a_operand_values": down_a, "b_operand_values": verify_b("down"),
+                 "b_shared_register_values": verify_b_shared("down"),
                  "unique_c_outputs": verify_c("down")},
         "upmix": {"a_shared_values_per_group": 512, "a_provider_values": up_providers,
                   "a_operand_values": up_a, "b_operand_values": verify_b("upmix"),
+                  "b_shared_register_values": verify_b_shared("upmix"),
                   "unique_c_outputs": verify_c("upmix")},
         "async_schedule": {
             "down": verify_async_schedule(content["original_down_ptx"], 3, 6),

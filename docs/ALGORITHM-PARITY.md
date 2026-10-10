@@ -37,6 +37,16 @@ specialization. The remaining
 open items also include installed-byte, numerical, lifecycle, 256K and
 performance acceptance. Do not count a partial fix as a completed item.
 
+The selected HC decode B operand now follows the pinned shared-memory
+publication and `ldmatrix.x4` path at source level instead of feeding B
+registers directly. The updated symbolic coordinate verifier covers all
+selected B values. A new SM121 build exits 0 and static disassembly contains
+the added B matrix loads; a single original-weight C1 8K/256 run retains all
+256 reference IDs. The HC decode checkbox stays open for dynamic register
+values, intermediate State/logits, other shapes and matched performance; no
+completion count is added by this partial source correction.
+[Source/build/smoke receipt](../benchmarks/2026-10-10/hc-bshared-source-smoke.json).
+
 The previous queued-successor update (`95592392`): the collective publishes its
 accepted round after the ordered GDN commit/event is queued, retains that
 cycle's ticket, table loans and fault result, and permits the next cohort to

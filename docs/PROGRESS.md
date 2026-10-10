@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected HC decode B shared transport — 2026-10-10
+
+The pinned patched TensorFold decode converts each affine4 B group into a
+shared BF16 tile and reloads its MMA fragments with `ldmatrix.x4`. The native
+selected down/up-mix kernels now do the same instead of feeding their exact
+BF16 values directly from registers. A source-bound symbolic check covers
+20,480 down and 40,960 up/mix B values across all ten groups. The new native
+SM121 `synapse-lie-bench` build exits 0; static selected SASS gains the B
+matrix loads (down 4 to 8, up/mix 80 to 120) with HMMA and async-copy counts
+unchanged. One supervised C1 8K/256 original-weight run exits 0 and matches
+all 256 reference IDs. Seventeen remote evidence files match their persistent
+local hashes; the original lease was reacquired and two postflight scans find
+no owned PID or GPU client. The maximum observed GPU temperature was 60 C.
+
+This removes one source/transport difference but does not prove dynamic
+register payload, all State/logits, mixed requests, long contexts or repeated
+performance. The active 1:1 roadmap remains **39 checked, 21 open**; the HC
+decode qualification box is still open.
+[Exact receipt](../benchmarks/2026-10-10/hc-bshared-source-smoke.json).
+
 ## Current selected-path build and focused ownership checks — 2026-10-10
 
 The active 1:1 roadmap is **39 checked, 21 open**. The isolated current

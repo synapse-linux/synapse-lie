@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # HC paired raw-input prefetch
 
+## Selected B transport source increment — 2026-10-10
+
+The selected tiled down and up/mix kernels now publish every dequantized
+8-column by 32-input B tile in warp-private shared memory and reload its four
+8-by-8 matrices with `ldmatrix.x4` before their ordered BF16 MMAs. This closes
+the *source transport difference* identified in the prior section below:
+native code previously fed the exact 0..15 BF16 B values directly from
+registers. The raw four-word producer, group order, two-pair async ring,
+post-dot scale/bias accumulation and public C17 loans remain unchanged. The
+shared tile is reused only after its four register fragments have been loaded;
+one warp synchronization orders each tile's stores and loads.
+
+The source-bound coordinate verifier now checks one producer and one
+`ldmatrix` register consumer for all 20,480 selected down and 40,960 up/mix
+B values across ten groups, in addition to the existing A/C and async checks.
+The new SM121 build exits 0. Read-only disassembly shows the selected
+unguarded down `LDSM` count rising from 4 to 8 and up/mix from 80 to 120,
+while their static HMMA and async-copy counts remain 8/80 and 18/112. One
+supervised original-weight C1 8K/256 run also matches all 256 physical output
+IDs against TensorFold's reference prefix. These are a symbolic coordinate
+proof, a static transport witness and one end-to-end output witness.
+Dynamic register contents, intermediate State/logits, other row counts,
+shared-memory footprint and matched performance still require qualification;
+the HC decode acceptance checkbox remains open. The discussion of native
+direct-register transport below describes the *preceding* implementation.
+[Build, disassembly and smoke receipt](../benchmarks/2026-10-10/hc-bshared-source-smoke.json).
+
 ## Current selected source — 2026-10-09
 
 The selected shared HC path now commits each async input class separately,
