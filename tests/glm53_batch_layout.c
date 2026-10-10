@@ -65,8 +65,10 @@ int main(void) {
         }
         uint32_t score_tokens=tokens[t];
 #if LIE_GLM53_INDEX_SCORE_TILE512
-        if(contexts[c]>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT && score_tokens>512)
-            score_tokens=LIE_GLM53_INDEX_SCORE_TILE_ROWS(contexts[c]);
+        if(contexts[c]>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT && score_tokens>512) {
+            uint32_t tile_rows=LIE_GLM53_INDEX_SCORE_TILE_ROWS(contexts[c]);
+            score_tokens=score_tokens<tile_rows?score_tokens:tile_rows;
+        }
 #endif
         CHECK(p.bytes[GB_SCORES]==(size_t)score_tokens*(contexts[c]/4?contexts[c]/4:1)*4);
         size_t total=0;for(unsigned i=0;i<GB_BUFFERS;++i) {
@@ -168,6 +170,8 @@ int main(void) {
     CHECK(at_tile.bytes[GB_SCORES]==UINT64_C(268435456));
     CHECK(lie_glm53_batch_plan_make(524288,2048,&at_tile,&e)==LIE_OK);
     CHECK(at_tile.bytes[GB_SCORES]==UINT64_C(268435456));
+    CHECK(lie_glm53_batch_plan_make(262144,513,&at_tile,&e)==LIE_OK);
+    CHECK(at_tile.bytes[GB_SCORES]==UINT64_C(134479872));
 #endif
     printf("CPU Flash batch resource fixture: %u checks pass; no GPU or numerical forward; "
         "planned workspace2048/131072=%zu bytes, workspace2048/262272=%zu bytes\n",

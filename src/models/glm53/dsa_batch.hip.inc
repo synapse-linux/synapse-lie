@@ -299,8 +299,10 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
     size_t score_tokens=tokens;
 #if LIE_GLM53_INDEX_SCORE_TILE512
     if((sparse || mha) &&
-       capacity>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT && score_tokens>512)
-        score_tokens=LIE_GLM53_INDEX_SCORE_TILE_ROWS(capacity);
+       capacity>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT && score_tokens>512) {
+        const size_t tile_rows=LIE_GLM53_INDEX_SCORE_TILE_ROWS(capacity);
+        score_tokens=score_tokens<tile_rows?score_tokens:tile_rows;
+    }
 #endif
     const lie_glm53_gpu_buffer *all[]={latent,pool,tail,b[GB_SCORES],b[GB_SELECTED],b[GB_ATTENDED],
         b[GB_KV_NORM],b[GB_INDEX_RAW],b[GB_INDEX_GATE],b[GB_INDEX_Q],

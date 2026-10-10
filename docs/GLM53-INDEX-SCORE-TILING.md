@@ -38,6 +38,10 @@ uses **512 rows**. This halves the score/select rounds at 256K compared with
 a fixed 512-row slab while capping the 1M allocation at 512 MiB. It reuses
 the slab while
 keeping that original capacity stride and every numerical kernel body. For
+ragged final batches, backing rows are the smaller of the available query
+count and the context-selected slab width. Thus a 513-query/256K batch reserves
+513 rows rather than rounding its workspace up to 1024.
+For
 each tile, it must rebase the query, head-weight and selected-ID views to the
 tile's original token offset, pass `position + offset` as the causal origin,
 and complete the selected scorer and final selection in the owned stream

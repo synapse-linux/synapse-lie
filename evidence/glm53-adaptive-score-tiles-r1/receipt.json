@@ -30,5 +30,27 @@
       "result": "Both focused C17 geometry/layout tests pass under ASan/UBSan with leak detection disabled."
     }
   ],
-  "policy": "The optional path remains disabled in the composed profile. Planner tests do not establish GPU numerical behavior, model fit, or throughput."
+  "policy": "The optional path remains disabled in the composed profile. Planner tests do not establish GPU numerical behavior, model fit, or throughput.",
+  "follow_up_r2": {
+    "scope": "Ragged batch score backing bound, source-only; no device/model execution",
+    "commands": [
+      {
+        "command": "cmake --build /tmp/lie-glm53-adaptive-tiles --target test_glm53_index_plan test_glm53_batch_layout -j4 && ctest --test-dir /tmp/lie-glm53-adaptive-tiles -R 'glm53_(index_plan|batch_layout)$' --output-on-failure && git diff --check",
+        "exit": 0,
+        "result": "Focused Release C17 planner/layout tests pass 2/2, including 513-row batch sizing at 256K."
+      },
+      {
+        "command": "cmake --build /tmp/lie-glm53-adaptive-tiles-asan --target test_glm53_index_plan test_glm53_batch_layout -j4 && ASAN_OPTIONS=detect_leaks=0 ctest --test-dir /tmp/lie-glm53-adaptive-tiles-asan -R 'glm53_(index_plan|batch_layout)$' --output-on-failure",
+        "exit": 0,
+        "result": "Focused C17 planner/layout tests pass 2/2 under ASan/UBSan."
+      },
+      {
+        "command": "cmake --build /tmp/lie-glm53-kyojin-compose-next --target synapse-lie-bench -j4",
+        "exit": 0,
+        "result": "The current candidate profile, with Q2_DOWN_PACKED_PIPELINE and ROUTED_SKIP_PADDED_ACT ON, compiles/links after the HIP-side workspace bound change."
+      }
+    ],
+    "composed_executable_sha256": "fafe7b7c7a36bbb76565335baad2c9a373a12d3b3374155154c46f3c0313ce15",
+    "performance_claim": false
+  }
 }

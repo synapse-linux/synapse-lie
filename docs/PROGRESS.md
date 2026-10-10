@@ -9806,8 +9806,11 @@ including) 512K capacity, then 512 rows from 512K upward. This trades a
 at 1M the cap remains 512 MiB instead of 2 GiB. The 128K canonical point keeps
 full backing and avoids tiling. The option remains disabled in the composed
 profile; this source-level memory/launch tradeoff is not a performance claim.
-Focused C17 planner and layout tests pass with the option ON. Failed initial
-configure/build/test attempts and their exit codes are preserved in
+Ragged final batches reserve `min(batch rows, slab rows)`, avoiding a 1024-row
+reservation for a 513-query tail at 256K. Focused C17 planner and layout tests
+pass with the option ON in Release and ASan/UBSan builds. The updated HIP
+library and full candidate still compile offline. Failed initial configure/
+build/test attempts and their exit codes are preserved in
 [`evidence/glm53-adaptive-score-tiles-r1/receipt.json`](../evidence/glm53-adaptive-score-tiles-r1/receipt.json).
 Earlier Release layout tests pass with the option ON (5657 checks) and OFF
 (5651); the ASan/UBSan layout test passes with leak detection disabled (5657

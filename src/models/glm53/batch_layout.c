@@ -31,8 +31,10 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
     for(unsigned i=0;i<GB_BUFFERS;++i)p.bytes[i]=(size_t)tokens*width[i]*4;
     uint32_t score_tokens=tokens;
 #if LIE_GLM53_INDEX_SCORE_TILE512
-    if(context>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT && score_tokens>512)
-        score_tokens=LIE_GLM53_INDEX_SCORE_TILE_ROWS(context);
+    if(context>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT && score_tokens>512) {
+        uint32_t tile_rows=LIE_GLM53_INDEX_SCORE_TILE_ROWS(context);
+        score_tokens=score_tokens<tile_rows?score_tokens:tile_rows;
+    }
 #endif
     p.bytes[GB_SCORES]=(size_t)score_tokens*(context/4?context/4:1)*4;
     p.bytes[GB_FAULT]=4;
