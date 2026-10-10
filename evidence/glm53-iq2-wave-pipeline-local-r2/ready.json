@@ -1,0 +1,29 @@
+{
+  "base": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1",
+  "base_binary_sha256": "6caffe506d309da53163c1411822b17ec85cdbff8f64161405b084594b317b0c",
+  "gpu_masked": true,
+  "saved_reference_rebuilt": false,
+  "files": {
+    "numeric.o": {
+      "bytes": 558568,
+      "sha256": "b899adabde97145ec60ea79fdb1e3d424c7e6db71d6c822e8e3cfc1c0cc72ef3"
+    },
+    "liblie_glm53_qwen_routed.a": {
+      "bytes": 175188,
+      "sha256": "f7ed10ce48dedf154e5485cb9b4adc4454643babd48115c81c6112ced2a09ae7"
+    },
+    "test_glm53_numeric_gpu": {
+      "bytes": 2859112,
+      "sha256": "0780c96432b09705ea4a942fc514d8bd67379f3247cb786df67eea18354032af"
+    },
+    "synapse-lie-bench": {
+      "bytes": 2987600,
+      "sha256": "2f30dc5f32a405a29794460e25d545139d7f0d7f30fe7072f5498e082f2e7aef"
+    }
+  },
+  "source_sha256": {
+    "src/models/glm53/qwen_routed_body.hip.inc": "28e1d81cf64bc88900c8391b37d9cdc206ae5ba8347de8ff5002ea4d4a5bfd68",
+    "tests/glm53_numeric_gpu.c": "1d2a189a67e14e67b9fb8aa40a6d89035a9bbcba89a7e3231d8c29e2c2096f48",
+    "tests/glm53_routed_gpu.inc": "29b572c53777f53cd139ea790e0eaf3e13947f1312b60f6e6257a16c1bad498c"
+  }
+}

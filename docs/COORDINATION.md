@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The owner-reserved `.155` GLM matrix/IQ2 campaign is strongly closed through
+2026-10-10 06:10:31 UTC. One numerical window and five original-model
+requests completed with exit 0; each used the existing epoch lease, retained
+raw results and received an independent closure. The final 128K release
+SHA256 is `1af313cb5618d6b1570bee840a6b29bf94eaf9ed8d184f18997a5c63a1284b02`.
+Owned groups are retired, KFD is empty, model metadata is unchanged and the
+original lease is free. All three final notifications were queued with
+exit 0. `.157` was not used in these windows. A later owner message states
+that `.157` is free; coordination for a new comparison is separate and
+does not reuse an earlier window's grant.
+[Measurements and window identities](../config/glm53-matrix-iq2-reopened-20261010-r1-results.json),
+[final notices](../evidence/glm53-reopened-preparation-20261010-r1/final-queue.json).
+
 For Q2/main's `halo-original-core19-q2-full-20261009-r7` manifest SHA256
 `4f0d9eec63bcb2267e6de4530f4570f3e4def9104519a9c995aa6fade9a20b8d`,
 GLM declared exact NON USE of `.157` from the first stage after five-FD

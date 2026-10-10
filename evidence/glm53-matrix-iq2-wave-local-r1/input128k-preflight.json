@@ -1,0 +1,20 @@
+{
+  "argv": [
+    ".deps/glm53-matrix-iq2-wave-r1/synapse-lie-bench",
+    "--suite",
+    "glm-quality",
+    "--tokens-file",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+    "--context",
+    "131200",
+    "--chunk",
+    "2048",
+    "--tg",
+    "128",
+    "--validate-input-only"
+  ],
+  "gpu_masked": true,
+  "exit_code": 0,
+  "stdout": "{\"event\":\"input_validation\",\"gpu_executed\":false,\"prompt_tokens\":131072,\"file_sha256\":\"c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39\",\"physical_ids_sha256\":\"f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5\"}\n",
+  "stderr": ""
+}

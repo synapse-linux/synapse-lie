@@ -544,7 +544,8 @@ int main(int argc,char **argv) {
     int lowrank_only=argc==2 && !strcmp(argv[1],"--decode-lowrank-only");
     int decode_heads_only=argc==2 && !strcmp(argv[1],"--decode-heads-only");
     int decode_only=argc==2 && !strcmp(argv[1],"--decode-experts-only");
-    int compact_remaining=argc==2 && !strcmp(argv[1],"--compact-experts-after-t8")?2:
+    int compact_remaining=argc==2 && !strcmp(argv[1],"--compact-experts-wide-only")?4:
+        argc==2 && !strcmp(argv[1],"--compact-experts-after-t8")?2:
         argc==2 && !strcmp(argv[1],"--compact-experts-remaining")?1:0;
     routed_fast_exp_diagnostic=argc==2 && !strcmp(argv[1],"--compact-experts-fast-exp");
     int compact_only=compact_remaining || routed_fast_exp_diagnostic ||

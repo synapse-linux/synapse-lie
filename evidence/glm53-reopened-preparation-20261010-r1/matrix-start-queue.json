@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-10T05:53:40.747288+00:00",
+  "message": "GLM .155 update: IQ2 canonical 16K window glm53-iq2-wave-pipeline-core16k-155-20261010-r1 finished exit 0 and independently closed; release SHA256 1e25bb81a3c78ac36c349269b52141935a73fbe5959241ced6324af2fe27d072, original lease free and KFD empty. PP 196.370291 -> 201.532343, TG 9.972100 -> 9.925957, identical 128 output IDs. Next owner-authorized .155-only bounded BF16/router prefill arm glm53-matrix-reopened-core16k-155-20261010-r1 frozen plan SHA256 c859624e519281761ab9f843f16c90cca16f5335d55af5d4d56be948e60c10c5, canonical same 16384 IDs/chunk 2048/C1/TG128/cache off, timeout1200s, same original lease and fresh admission. No .157 stage/job/FD/lease/reservation/waiter; .157 remains excluded. Notification only under dedicated .155 owner reservation.",
+  "deliveries": [
+    {
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "exit_code": 0,
+      "stdout": "Queued message 01a1245f-cd48-74d3-b24b-5e9d67242c9e for thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c.\n",
+      "stderr": ""
+    },
+    {
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "exit_code": 0,
+      "stdout": "Queued message 01a1245f-cd66-74b3-94e2-43ef819d93d1 for thread 01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3.\n",
+      "stderr": ""
+    },
+    {
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "exit_code": 0,
+      "stdout": "Queued message 01a1245f-cd85-72e1-a59a-58dcde2dfb2c for thread 01a0fb73-1367-7313-b771-6e721a4155bc.\n",
+      "stderr": ""
+    }
+  ]
+}

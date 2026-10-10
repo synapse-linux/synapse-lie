@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM-5.3-Flash Q2: next 256K prefill targets
 
+The [subsequent current-parent screen](GLM53-MATRIX-IQ2-REOPENED.md) now
+measures the reopened BF16/router paths at canonical 16K: 260.197 PP versus
+196.370 for the parent, and 274.629 with the new IQ2 wave pipeline. These
+single-sample rates justified the canonical 128K candidate point, which
+completed at 240.599 PP / 8.231 TG against the earlier same-host parent at
+194.931 / 8.549. Task quality remains unassessed. The trace proportions below belong to the old
+paths and cannot be reused as a profile of this matrix-enabled candidate.
+
 The original-model `.155` 256K trace sums 1,514.753 GPU kernel seconds.
 The first 128K consumes 718.966 seconds; the second 128K consumes 795.787.
 Matrix index scoring grows by 42.856 seconds and exact F32 refinement by
@@ -31,8 +39,9 @@ The rows are disjoint kernel families in this trace, but their ceilings
 cannot be added to predict an implementation speedup. The
 router matrix already demonstrated an 8% 16K prefill gain over its *older*
 BF16-matrix parent, but changed the generated sequence. The BF16 matrix
-also diverged from the lossless control. Neither is a qualified upgrade or a
-rate for the current optimized binary. At 128K the exact DPP/cap256 option
+also diverged from the lossless control. Those historical results establish
+neither a qualified upgrade nor a rate for the current optimized binary;
+the current-parent measurement is linked above. At 128K the exact DPP/cap256 option
 measured 194.931 PP and 8.549 TG tokens/s; at 256K its two PP samples were
 178.718 and 178.813, only 2.8–2.9% above the intervening saved control,
 with slower TG. These facts do not justify promoting another small scorer

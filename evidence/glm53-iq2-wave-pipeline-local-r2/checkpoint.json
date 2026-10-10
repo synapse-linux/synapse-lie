@@ -1,0 +1,11 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "status": "CPU compiled experimental candidate; GPU numerical and performance tests not run",
+  "source": "src/models/glm53/qwen_routed_body.hip.inc",
+  "source_sha256": "28e1d81cf64bc88900c8391b37d9cdc206ae5ba8347de8ff5002ea4d4a5bfd68",
+  "patch_sha256": "ecd5f7a8ce115242019a1b12139abea2833d02e8aaf78a72f94087196006ba7f",
+  "base_commit": "11df247179ff82b4bf1ddca1d80a7d3afe53839c",
+  "candidate_object_sha256": "86ff718b028ce31d1cbbd60a8adf18de26aa92c28d90d65b885b51271f43a0d6",
+  "quality_audit_interruption": "config/glm53-quality-audit-20261010-r1.json",
+  "active_source_not_promoted": true
+}

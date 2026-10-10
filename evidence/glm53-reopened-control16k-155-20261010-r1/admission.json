@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-reopened-control16k-155-20261010-r1",
+  "at": "2026-10-10T05:43:25.612744+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 341673,
+    "start": 505273481,
+    "group": 341673,
+    "state": "R"
+  },
+  "plan_sha256": "9b5e784d1fac946b74a61db3f38efa742532c06931e1cd4beaf4d4984bc4dae1",
+  "preflight": {
+    "at": "2026-10-10T05:43:25.612738+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      82.0
+    ]
+  }
+}

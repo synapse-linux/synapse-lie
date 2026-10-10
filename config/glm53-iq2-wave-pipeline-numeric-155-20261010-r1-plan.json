@@ -1,0 +1,37 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "run_id": "glm53-iq2-wave-pipeline-numeric-155-20261010-r1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "91e758cce65fd630b7a7921cc7058512392dc6911d2e624473a3eae018ce6cec",
+  "cpu_limit_celsius": 98,
+  "timeout_seconds": 300,
+  "command": [
+    ".deps/glm53-iq2-wave-pipeline-r2/test_glm53_numeric_gpu",
+    "--compact-experts-wide-only"
+  ],
+  "executable_sha256": "0780c96432b09705ea4a942fc514d8bd67379f3247cb786df67eea18354032af",
+  "environment": {},
+  "models": {},
+  "host_checks": [],
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "scope": "New IQ2 paired BN64 wave-private weights and double activation buffer only, existing T1024 and T2048 fixture with identical original synthetic bytes; skip unchanged T1/T8/T33/T65. Full fused/separate output and sampled independent FP64 checks. No model or throughput claim. No .157 use.",
+  "source": {
+    "src/models/glm53/qwen_routed_body.hip.inc": "28e1d81cf64bc88900c8391b37d9cdc206ae5ba8347de8ff5002ea4d4a5bfd68",
+    "src/models/glm53/qwen_routed.hip.cpp": "e885b0d7f5ac00c3aeba3432de6e31dec72de7e602797402b584ea9a86ee3642",
+    "tests/glm53_numeric_gpu.c": "1d2a189a67e14e67b9fb8aa40a6d89035a9bbcba89a7e3231d8c29e2c2096f48",
+    "tests/glm53_routed_gpu.inc": "29b572c53777f53cd139ea790e0eaf3e13947f1312b60f6e6257a16c1bad498c",
+    "tools/run-glm53-gpu-155.py": "55165e046d734a2951ce47088069291937e65b989f04590b94af24c7b9800677",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "evidence/glm53-iq2-wave-pipeline-local-r2/ready.json": "dcbdde1d43c82db7966ae7d627de10ffee71d44569195b033240d5e01c4d32b5",
+    "evidence/glm53-iq2-wave-pipeline-local-r2/static-diff.json": "ef2dbea6641cdc448b96884a3524d62c36f2d673e85571b93c86e72523f2b236"
+  },
+  "quality_policy": "Numerical operator evidence only; no automatic task-quality verdict. Preserve actual exit and all failures."
+}

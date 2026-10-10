@@ -1,0 +1,9 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-host-sanitized
+    Start  8: glm53_compact_layout
+1/2 Test  #8: glm53_compact_layout .............   Passed    0.01 sec
+    Start 13: glm53_batch_layout
+2/2 Test #13: glm53_batch_layout ...............   Passed    0.01 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.02 sec

@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-10T06:11:07.352274+00:00",
+  "message": "FINE GLM .155 glm53-matrix-iq2-wave-core128k-155-20261010-r1 plan SHA256 526b8eb547af5b9206afb2560b05feb2ac37ce45beeeced1bd6089f7b794c1c4. Run exit0; original model, canonical131072 IDs/64x2048/C1/TG128/cache0: PP240.599138, TG8.231375. Historical saved same-host parent PP194.931311/TG8.549416; no statistical/quality promotion. Collection hashes verified and independent strong closure at06:10:31.989372UTC. Release SHA2561af313cb5618d6b1570bee840a6b29bf94eaf9ed8d184f18997a5c63a1284b02. Supervisor/child/group retired, KFD empty, original lease52:110474256 free, model stats unchanged. All preceding IQ2 and matrix16K windows are independently closed. No active GLM GPU/model job or lease/waiter. .157 has not been used: no .157 stage/job/FD/lease/reservation/waiter or future grant. Continuing local documentation/checkpoint only.",
+  "deliveries": [
+    {
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "exit_code": 0,
+      "stdout": "Queued message 01a1246f-c594-7b70-a9ad-04448899ab4e for thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c.\n",
+      "stderr": ""
+    },
+    {
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "exit_code": 0,
+      "stdout": "Queued message 01a1246f-c5b4-7c93-8837-26cd10c18c77 for thread 01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3.\n",
+      "stderr": ""
+    },
+    {
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "exit_code": 0,
+      "stdout": "Queued message 01a1246f-c5d3-7043-9481-511c9061e079 for thread 01a0fb73-1367-7313-b771-6e721a4155bc.\n",
+      "stderr": ""
+    }
+  ]
+}

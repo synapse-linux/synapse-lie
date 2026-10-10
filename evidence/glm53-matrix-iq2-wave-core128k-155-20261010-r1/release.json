@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-matrix-iq2-wave-core128k-155-20261010-r1",
+  "at": "2026-10-10T06:09:40.724818+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "f801437916000bcd4ea072e1f7e9b4267d904d5c3270ae18ada0dc5f4d7dc783"
+}

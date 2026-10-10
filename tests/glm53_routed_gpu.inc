@@ -173,13 +173,15 @@ static void routed_case(unsigned t,unsigned h,unsigned f,unsigned e,unsigned s,u
 }
 static void routed_comparisons(int remaining) {
     if(remaining) {
-        /* Preserve the exact failed T8 inputs without replaying the passed T1
-         * GPU case: advance its deterministic original-format byte generator. */
-        for(size_t i=0;i<(remaining==2?11u:3u)*256u*(66u+66u+84u);++i)(void)random_byte();
+        /* Preserve the original synthetic bytes while skipping unchanged GPU
+         * cases. The wide-only mode skips experts 3+8+8+8 at K/M256; it tests
+         * only the paired BN64 dispatch affected by the wave pipeline. */
+        const unsigned skipped_experts=remaining==4?27u:remaining==2?11u:3u;
+        for(size_t i=0;i<skipped_experts*256u*(66u+66u+84u);++i)(void)random_byte();
     } else routed_case(1,256,256,3,2,0);
     if(remaining<2)routed_case(8,256,256,8,8,1);
-    routed_case(33,256,256,8,8,2);
-    routed_case(65,256,256,8,8,1);
+    if(remaining<3)routed_case(33,256,256,8,8,2);
+    if(remaining<4)routed_case(65,256,256,8,8,1);
     routed_case(1024,256,256,8,8,0);
     routed_case(2048,4096,2048,288,8,0);
 }

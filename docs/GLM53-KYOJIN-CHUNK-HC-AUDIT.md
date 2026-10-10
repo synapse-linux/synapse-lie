@@ -2,15 +2,22 @@
 # GLM prefill chunk and mHC transfer audit
 
 This is a source audit of the independently pinned Kyojin tree at
-`9b43d671640f`, not an original-model measurement. It closes two tempting
-imports before the grouped GLM integration gate. No GPU job or model test was
-run for this audit.
+`9b43d671640f`, not an original-model measurement. The 2026-10-10 follow-up
+fetched the missing GLM caller and native MoE kernel from the same official
+pin, verified their Git blob IDs, and corrects the original chunk conclusion.
 
 Kyojin documents `EXL3_PREFILL_BIG_CHUNK=4096` as an outer prefill policy that
-preserves tail checkpoints. Its visible HIP grouped-prefill eligibility is
-`2..2048` rows, depending on the configured lower bound. These two facts do
-not establish how a 4096-row outer request executes each expert kernel; the
-source snapshot here does not contain the complete caller/dispatch path.
+preserves tail checkpoints. The previously inspected `2..2048` eligibility
+belongs to the legacy Qwen path in `block_sparse_mlp_routing.py`, not the GLM
+WMMA path. `block_sparse_mlp.py` selects `exl3_moe_prefill_wmma` from 32 rows
+without that maximum. Its workspace and native binding accept the complete
+assignment count; requests above the 4096 alignment chunk use per-subchunk
+expert padding. Thus the pinned GLM path can submit 4096 rows to the native
+grouped kernel. The earlier inference from the legacy limit was incorrect.
+The native default uses 128 token rows, two output tiles per wave and a
+prefetched, double-buffered activation tile with one block barrier per K
+iteration. These mechanisms can be adapted to original IQ2 bytes without
+importing EXL3 quantization. [Source receipt and pipeline port](GLM53-IQ2-WAVE-PIPELINE.md).
 In LIE, `session.c` allocates at most 2048 rows, `prefill.inc` splits the
 suffix at that exact plan limit, and the batch, routed, MMQ, index, latent,
 MHA and KDA planners reject larger rows. Changing only the API-side chunk
@@ -34,13 +41,14 @@ would need a new numerical proof and could only remove work within the
 3.061-second mHC/normalization family of the saved 62.902-second 16K kernel
 trace. No GLM speed or bitwise-equivalence claim follows from Kyojin's number.
 
-The next performance run remains the [frozen grouped 16K gate](../config/glm53-source-import-final-gate-r3-plan.json):
-same physical token IDs, saved index comparator, lossless imports,
-lossless-plus-PV-head64 and all-imports candidate. The 4096-row and
-mHC-fusion ideas do not alter those binaries or add another integration cycle.
+The current [canonical 16K comparison](GLM53-MATRIX-IQ2-REOPENED.md) uses
+the saved DPP/cap256 parent and the new matrix/IQ2 candidates on `.155`.
+The 4096-row and mHC-fusion ideas are outside those measured binaries.
+Neither idea changes the canonical input IDs or 2048-token chunks.
 
 Sources: [Kyojin prefill defaults](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/README.strix-halo.md),
-[Kyojin grouped routing](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/block_sparse_mlp_routing.py),
+[Kyojin GLM grouped dispatch](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/block_sparse_mlp.py#L1701),
+[Kyojin native MoE kernel](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu),
 [Kyojin fused mHC body](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hc_mix.cu),
 [LIE batch planner](../src/models/glm53/batch_layout.c),
 [LIE prefill graph](../src/models/glm53/prefill.inc),

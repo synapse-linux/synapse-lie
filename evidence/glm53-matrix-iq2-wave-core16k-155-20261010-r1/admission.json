@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-matrix-iq2-wave-core16k-155-20261010-r1",
+  "at": "2026-10-10T05:57:12.225562+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 353761,
+    "start": 505356141,
+    "group": 353761,
+    "state": "R"
+  },
+  "plan_sha256": "711e7ec28713149234117dc8d2e2c46368dd64502a58832eb39be2682681d9ee",
+  "preflight": {
+    "at": "2026-10-10T05:57:12.225555+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      50.375
+    ]
+  }
+}

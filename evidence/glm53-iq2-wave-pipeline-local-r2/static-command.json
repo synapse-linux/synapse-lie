@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "tools/audit-q2-native-device-code.py",
+    ".deps/glm53-index-dpp-cap256-candidate-r1/CMakeFiles/lie_glm53_qwen_routed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed.hip.cpp.o",
+    "evidence/glm53-iq2-wave-pipeline-local-r2/candidate.o",
+    "--output",
+    "evidence/glm53-iq2-wave-pipeline-local-r2/static-diff.json"
+  ],
+  "exit_code": 0
+}

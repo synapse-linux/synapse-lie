@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM paired-IQ2 wave pipeline is a first-party adaptation of the scheduling
+design in Kyojin's native `exl3_moe_prefill.cu` at
+`9b43d671640f227277dad68002679f9857aba336`: wave-private weights,
+double-buffered activations and one block barrier per reduction stage.
+The independently fetched native file and caller are Git-blob/SHA256
+verified. No EXL3 dequantizer or upstream numerical body is copied; the
+existing attributed LIE/Qwen original-format reader, WMMA products and
+copyright notices remain. [Implementation and source receipt](docs/GLM53-IQ2-WAVE-PIPELINE.md).
+
 The default-OFF GLM Q2 F16-output port adapts a retained first-party
 LIE/Qwen producer/consumer experiment to the existing attributed Q2_K
 expert body. It copies no Kyojin, sibling DS4, model or new upstream code.
@@ -131,7 +140,7 @@ license. Full source/extract hashes are in `config/glm53-qwen-routed-port.json`;
 `tools/prepare-glm53-qwen-routed.py` reproduces/verifies those selected bytes.
 The snapshot includes LIE numerical changes and is not described as pristine
 upstream. No foreign DS4 source, upstream executor, model state or allocator
-is imported. The tracked body adds only a negative-tile sentinel guard, original
+is imported. The initial selected body added a negative-tile sentinel guard, original
 GLM clamp/SwiGLU expression and an unused-constexpr annotation. First-party C17
 plans and private HIP composition admit FF2048 and build bounded maps without
 a host count transfer. Only IQ2_XXS and Q2_K specializations are instantiated.

@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The latest original-GLM Q2 candidate on `.155` combines compensated
+BF16/router matrix prefill with a paired-IQ2 wave pipeline. At canonical 16K
+it measures **274.629 PP / 10.300 TG tok/s**, versus **196.370 / 9.972** for
+the saved current parent in the same session (+39.853% observed PP).
+These are single ordered samples; task quality remains unassessed and
+decode code is unchanged. Matrix options remain experimental and default
+OFF. [Full comparison, all timers and import scope](docs/GLM53-MATRIX-IQ2-REOPENED.md).
+The same candidate at canonical 128K measures **240.599 PP / 8.231 TG tok/s**,
+against the earlier same-host parent at **194.931 / 8.549**. That historical
+comparison is +23.428% PP and -3.720% TG, with no decode gain or task-quality
+verdict. [Updated PP/TG graph](docs/figures/glm53-matrix-iq2-reopened-155.png).
+
 The GLM-5.3-Flash antirez Q2 `lossless-head64` binary completed C1/TG128
 benchmarks on `.155`: at 128K, **183.666 PP / 8.380 TG tok/s**; at 256K,
 **159.703 PP / 6.394 TG tok/s** in the earlier control. A separate opt-in

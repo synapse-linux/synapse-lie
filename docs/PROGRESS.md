@@ -1,5 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM native IQ2 pipeline and reopened matrix paths — 2026-10-10 UTC
+
+Four canonical 16K `.155` requests on the same saved DPP/cap256 parent
+measure 196.370 PP for control, 201.532 for the new IQ2 pipeline, 260.197 for
+BF16/router matrix prefill and 274.629 for their combination. TG values are
+9.972/9.926/9.953/10.300. The combined PP difference is +39.853% in one ordered
+sample per arm, with no statistical or task-quality qualification. IQ2-only
+preserves all 128 parent output IDs; both matrix arms match each other and
+first diverge from the parent at ID 19. Existing matrix operator checks are
+reused; the two affected IQ2 wide cases pass their unchanged numerical and
+guard checks. Saved controls are not rebuilt, GPU archives are reused for
+matrix dispatch and no source/model/service is changed on `.157`.
+
+The pinned native GLM MoE source corrects the earlier attribution of a
+2048-row upper limit to Kyojin's GLM caller; that limit belongs to its
+legacy Qwen path. The new first-party IQ2 port uses wave-private weight
+synchronization and double-buffered activations, without changing weight
+bytes or the canonical 2048-token chunk. Full-model timing, output drift
+and remaining two-output-tile work are documented in
+[the comparison](GLM53-MATRIX-IQ2-REOPENED.md) and
+[the pipeline report](GLM53-IQ2-WAVE-PIPELINE.md).
+
+The combined candidate then completes the existing canonical 128K point:
+240.599 PP / 8.231 TG, compared with the earlier same-host parent's
+194.931 / 8.549. The observed differences are +23.428% PP and -3.720% TG;
+the historical control is about four hours earlier and is not rerun. All
+131,072 physical IDs and 64 chunks remain unchanged; the request produces
+128 tokens and exits 0. Independent closure verifies the retired process
+group, empty KFD, original lease free and unchanged model stats. All five
+new original-model runs are closed. Two saved host layout tests pass in
+normal and ASan/UBSan builds; this is separate from GPU arithmetic coverage.
+[Complete results](../config/glm53-matrix-iq2-reopened-20261010-r1-results.json),
+[PP/TG graph](figures/glm53-matrix-iq2-reopened-155.png).
+
 ## GLM quality verdicts corrected after offline audit — 2026-10-10 UTC
 
 The `glm-quality` suite compares numerical behavior, not task quality. Its
