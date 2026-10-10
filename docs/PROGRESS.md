@@ -3,6 +3,12 @@
 
 ## File-by-file patched source conversion — 2026-10-10
 
+`qwen4_exp/cuda/prefixes.py` now has the selected `slot_for` fork fallback
+mapped in `src/cuda_qwen_collective_prefix.c`: after a busy or shorter kept
+prefix cannot be forked, it selects the best idle prefix even with no free
+slot. The earlier C path could reuse the busy State in that case. Source-only
+correction; build and tests remain deferred until conversion is complete.
+
 `qwen4_exp/cuda/prompt_plan.py` now has both selected functions mapped to the
 existing C17 capacity and prompt-policy owners. `src/prompt_policy.c` applies
 integer truncation before 64-row grouping in `pass_limit`, matching the pinned

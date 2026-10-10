@@ -252,25 +252,29 @@ static lie_status slot_for(lie_cuda_qwen_collective *p,const lie_cuda_qwen_text_
     if(request->draft)TRY(best(p,request->prompt,request->prompt_rows,0,&b,e));
     if(b!=UINT32_MAX) {
         uint32_t is_busy;TRY(busy(p,p->prefixes[b].slot,&is_busy,e));
-        if((is_busy || longer(p,b)) && policy.free_slots) {
-            /* Retain the selected entry before grow: eviction compacts kept
-             * entries, and the selected snapshot/IDs must stay protected. */
-            uint32_t source=p->prefixes[b].slot,spare;lie_qcol_snapshot *snap=p->prefixes[b].snapshot;++snap->refs;
-            lie_status r=lie_cache_policy_acquire(p->policy,&spare,e);
-            if(r!=LIE_OK){unref(snap);return r;}
-            uint32_t fits;
-            r=lie_cache_policy_grow(p->policy,spare,(uint64_t)request->prompt_rows+p->options.depth+2u,0,source,&fits,e);
-            if(r!=LIE_OK)return fork_failed(p,spare,snap,r,e);
-            r=lie_qcol_prefix_check(p,e);if(r!=LIE_OK)return fork_failed(p,spare,snap,r,e);
-            if(fits){r=copy_prefix(p,spare,source,snap,e);
+        if(is_busy || longer(p,b)) {
+            if(policy.free_slots) {
+                /* Retain the selected entry before grow: eviction compacts
+                 * kept entries, and the snapshot/IDs stay protected. */
+                uint32_t source=p->prefixes[b].slot,spare;lie_qcol_snapshot *snap=p->prefixes[b].snapshot;++snap->refs;
+                lie_status r=lie_cache_policy_acquire(p->policy,&spare,e);
+                if(r!=LIE_OK){unref(snap);return r;}
+                uint32_t fits;
+                r=lie_cache_policy_grow(p->policy,spare,(uint64_t)request->prompt_rows+p->options.depth+2u,0,source,&fits,e);
                 if(r!=LIE_OK)return fork_failed(p,spare,snap,r,e);
-                *out=spare;*resume=snap;return LIE_OK;}
-            lie_cache_slot_status free_slot={.phase=LIE_CACHE_SLOT_FREE};
-            r=lie_cache_policy_set_slot(p->policy,spare,&free_slot,e);unref(snap);
-            if(r!=LIE_OK)return r;
+                r=lie_qcol_prefix_check(p,e);if(r!=LIE_OK)return fork_failed(p,spare,snap,r,e);
+                if(fits){r=copy_prefix(p,spare,source,snap,e);
+                    if(r!=LIE_OK)return fork_failed(p,spare,snap,r,e);
+                    *out=spare;*resume=snap;return LIE_OK;}
+                lie_cache_slot_status free_slot={.phase=LIE_CACHE_SLOT_FREE};
+                r=lie_cache_policy_set_slot(p->policy,spare,&free_slot,e);unref(snap);
+                if(r!=LIE_OK)return r;
+            }
+            /* prefixes.slot_for recomputes an idle best even when no spare
+             * exists. Reusing the busy best would consume a live State. */
+            TRY(best(p,request->prompt,request->prompt_rows,1,&b,e));TRY(lie_cache_policy_snapshot(p->policy,&policy,e));
+            if(b!=UINT32_MAX && policy.free_slots && longer(p,b))b=UINT32_MAX;
         }
-        TRY(best(p,request->prompt,request->prompt_rows,1,&b,e));TRY(lie_cache_policy_snapshot(p->policy,&policy,e));
-        if(b!=UINT32_MAX && policy.free_slots && longer(p,b))b=UINT32_MAX;
     }
     if(b!=UINT32_MAX) {
         lie_qcol_prefix selected=p->prefixes[b];++selected.snapshot->refs;
