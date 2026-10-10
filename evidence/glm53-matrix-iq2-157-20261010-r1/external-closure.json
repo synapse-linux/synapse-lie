@@ -1,0 +1,121 @@
+{
+  "at": "2026-10-10T06:57:53.116207+00:00",
+  "run_id": "glm53-matrix-iq2-157-20261010-r1",
+  "passed": true,
+  "two_scans": [
+    {
+      "at": "2026-10-10T06:57:52.659182+00:00",
+      "state": {
+        "utc": "2026-10-10T06:57:52.657550+00:00",
+        "kfd": [],
+        "cpu_c": [
+          49.0
+        ],
+        "mem_available": 131116482560,
+        "model_stat": [
+          53,
+          786094,
+          96505816384,
+          1787989371366313995,
+          1787989421761133727,
+          1787939182094821252
+        ]
+      },
+      "all_owned_identities_and_groups_retired": true,
+      "all_five_original_leases_verified_free": true,
+      "ports_free": true
+    },
+    {
+      "at": "2026-10-10T06:57:52.915714+00:00",
+      "state": {
+        "utc": "2026-10-10T06:57:52.914106+00:00",
+        "kfd": [],
+        "cpu_c": [
+          49.0
+        ],
+        "mem_available": 131116482560,
+        "model_stat": [
+          53,
+          786094,
+          96505816384,
+          1787989371366313995,
+          1787989421761133727,
+          1787939182094821252
+        ]
+      },
+      "all_owned_identities_and_groups_retired": true,
+      "all_five_original_leases_verified_free": true,
+      "ports_free": true
+    }
+  ],
+  "retired_identities": [
+    {
+      "pgrp": 576999,
+      "pid": 577002,
+      "start": 17382945,
+      "state": "R"
+    },
+    {
+      "pgrp": 577003,
+      "pid": 577003,
+      "start": 17383050,
+      "state": "R"
+    },
+    {
+      "pgrp": 577004,
+      "pid": 577004,
+      "start": 17383152,
+      "state": "R"
+    },
+    {
+      "pgrp": 577005,
+      "pid": 577005,
+      "start": 17383253,
+      "state": "R"
+    },
+    {
+      "pgrp": 577006,
+      "pid": 577006,
+      "start": 17383354,
+      "state": "R"
+    },
+    {
+      "pgrp": 577007,
+      "pid": 577007,
+      "start": 17383455,
+      "state": "R"
+    },
+    {
+      "pgrp": 577137,
+      "pid": 577137,
+      "start": 17408174,
+      "state": "R"
+    },
+    {
+      "pgrp": 577162,
+      "pid": 577162,
+      "start": 17413979,
+      "state": "R"
+    },
+    {
+      "pgrp": 577279,
+      "pid": 577279,
+      "start": 17465809,
+      "state": "R"
+    },
+    {
+      "pgrp": 577349,
+      "pid": 577349,
+      "start": 17507536,
+      "state": "R"
+    }
+  ],
+  "collection_sha256": "9073260ed2f4c0c808d842bcc6a5a895ea4395b78b41d19de94633214fea43a5",
+  "strong_closure_sha256": "7d293d5378b8a3f91bd1ba3a5aa2bce3a1f1917b80c1eb45e6e6e2ebb709a8d5",
+  "release_sha256": "8f0558b92613d41f5a99a9f21369ec76d076867b6ef565b3c8219f2e485a645d",
+  "verified_remote_artifacts": 55,
+  "independent_review_exit_code": 0,
+  "containers_created": false,
+  "future_grant": false,
+  "gpu_reserved": false
+}

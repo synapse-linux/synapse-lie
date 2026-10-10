@@ -1,0 +1,38 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "admission_started": false,
+  "declarations": [
+    {
+      "at": "2026-10-10T06:35:08.959Z",
+      "message_line_sha256": "ce7e69e89768015e38b13d6f5b64133eb58fadc0bc318e3af07d7c61919c5ba7",
+      "retained_declaration_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/reactive-sequence-policy/evidence/coordination/glm53-matrix-iq2-157-20261010-r1-root-non-use.txt",
+      "retained_declaration_sha256": "7591903b6b2de6636e51f5009e7cbe86d1f7cd778e77d187e1df2987f1166925",
+      "retained_declaration_text": "EXACT NON USE .157 for glm53-matrix-iq2-157-20261010-r1 ONLY.\nFrozen plan SHA256: ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c.\nOwner role: Synapse LIE root / Q2 main, thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c.\n\nI have read the frozen plan and verified its SHA256 locally. I have no .157 stage, job, GPU client, FD, lease, waiter, reservation or conflicting window. No new Q2 job has been launched after the strongly closed r8 predecessor.\n\nI will not stage, build, run, access the GPU/model, acquire any .157 FD/lease, create a waiter or reserve .157 during the complete scope of this GLM window:\n- Acquisition of all five original FDs BEFORE any remote stage.\n- Stage of two saved binaries and two existing physical-ID inputs.\n- Four GPU-masked validate-input-only preflights.\n- Exactly four original GLM Q2 synapse-lie-bench core requests: parent16K, combined16K, parent128K, combined128K, fixed C1/chunk2048/TG128/cache0.\n- Collection/hash and independent CPU review.\n- Two owned-workload/process-group retirement scans and strong closure while retaining all five original FDs.\n- Release of all five original FDs, external keeper retirement/release verification, and delivery of all three final notices.\n\nThe frozen scope specifies no containers, build, installation, tuning or remote cleanup; CPU limit 98 C, each model command at most 1000 s and a bounded 4800 s window.\n\nAcknowledged predecessor: halo-original-core19-q2-full-20261010-r8.\nStrong closure SHA256: 8e444b77dbb72ebcd99b00dc8eb6618a2e03546faae45c7206d2c55839931838.\nFive-FD release SHA256: bd1e942258da273f4d7a4b13cc63e1e005bc5b97b6bbbe08768db50f52a07402.\n\nThis declaration covers only my root / Q2 main process and this exact r1 plan. It is not GPU admission, speaks for no other owner and grants no future window. Queue acceptance is not an ACK from GLM.\n",
+      "source": "read-only owner session message",
+      "source_path": "/home/paperboy/.codex/sessions/2026/10/01/rollout-2026-10-01T12-59-39-01a0f71e-b42a-7f80-b04b-780e3c4bd45c.jsonl",
+      "text": "**EXACT NON USE `.157` \u2014 proprietario Q2/main**, esclusivamente per `glm53-matrix-iq2-157-20261010-r1`, SHA256:\n\n`ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c`\n\nNessun mio job, stage, FD, lease, waiter, prenotazione o conflitto. La dichiarazione copre l\u2019intera sequenza congelata fino a revisione, chiusura forte, rilascio dei cinque FD, verifica del keeper e tre notifiche finali. Nessun grant futuro.\n\n[Dichiarazione completa conservata](/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/reactive-sequence-policy/evidence/coordination/glm53-matrix-iq2-157-20261010-r1-root-non-use.txt), inviata al thread GLM richiesto tramite `codex queue`, exit **0**, messaggio `01a12485-7c26-7e32-99d3-96fbd612791c`. L\u2019accettazione della coda non equivale all\u2019ACK di GLM.",
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+    },
+    {
+      "at": "2026-10-10T06:34:14.454Z",
+      "message_line_sha256": "98d91b309ce2ab13154d0eab4f933eaad11827cbfb0bc51f8a97538e53c5e8d9",
+      "source": "read-only owner session message",
+      "source_path": "/home/paperboy/.codex/sessions/2026/10/02/rollout-2026-10-02T01-50-41-01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3.jsonl",
+      "text": "**EXACT NON USE `.157`** \u2014 ruolo: proprietario del worktree Gemma 4 `feature/gemma4-26b-antirez-quant`. Per la sola finestra `glm53-matrix-iq2-157-20261010-r1`, piano SHA256 `ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c`, non ho stage, job, FD, lease, waiter, prenotazioni o finestre concorrenti sulla `.157`.\n\nDichiaro **NON USE della `.157`** dall\u2019acquisizione dei cinque FD originali e dallo stage remoto, attraverso i quattro preflight e le quattro richieste canoniche GLM Q2 16K/128K, fino a raccolta e hash, review indipendente, due scansioni di ritiro dei processi e gruppi, chiusura forte, rilascio dei cinque FD, verifica del keeper esterno e consegna delle tre notifiche finali. La dichiarazione vale solo per questa finestra; non concede accessi futuri.\n\nL\u2019ultimo predecessore `.157` che ho ricevuto \u00e8 Q2 r8: strong closure `8e444b77dbb72ebcd99b00dc8eb6618a2e03546faae45c7206d2c55839931838`, release `bd1e942258da273f4d7a4b13cc63e1e005bc5b97b6bbbe08768db50f52a07402`.\n\nHo tentato due volte il recapito diretto al thread GLM indicato, ma il trasporto Codex ha restituito un errore HTTP. La dichiarazione resta qui nel thread, come fallback previsto dalla richiesta.",
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+    },
+    {
+      "at": "2026-10-10T06:33:37.591Z",
+      "message_line_sha256": "2dc93097dcb5786daefcef6203314e4435af50020873123ac5b31bf5ed0b923c",
+      "source": "read-only owner session message",
+      "source_path": "/home/paperboy/.codex/sessions/2026/10/02/rollout-2026-10-02T09-10-17-01a0fb73-1367-7313-b771-6e721a4155bc.jsonl",
+      "text": "**Strix Point peer \u2014 EXACT NON USE confirmed** for `glm53-matrix-iq2-157-20261010-r1` ONLY, plan SHA256 `ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c`. I will not use `.157` from acquiring the five original FDs before staging through staging, the four GPU-masked input-only preflights, all four original Q2 benchmark commands (parent/combined at 16K and 128K), collection/hash, independent CPU review, both workload/group-retirement scans and strong closure while holding the five FDs, their release, external keeper retirement/release verification, and all three final notices.\n\nNo conflict: I have no `.157` job, stage, FD, lease, waiter, or reservation and will not start or reserve work there. No future grant from me.\n\nThe send to the specified GLM thread failed with an MCP transport error. This is the readable declaration in my thread.",
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc"
+    }
+  ],
+  "no_future_grant": true,
+  "observed_at": "2026-10-10T06:35:43.386816+00:00",
+  "plan_sha256": "ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c",
+  "requests": "evidence/glm53-matrix-iq2-157-preparation-r1/exact-requests.json",
+  "run_id": "glm53-matrix-iq2-157-20261010-r1"
+}

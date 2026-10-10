@@ -1,0 +1,6 @@
+{
+  "at": "2026-10-10T06:43:13.657687+00:00",
+  "exit_code": 0,
+  "stdout": "[{\"file\": \"01-parent-16k.bench.jsonl\", \"pp_tps\": 261.57690790562145, \"tg_tps\": 11.818735047125703, \"pp_ns\": 62635498413, \"tg_ns\": 10830262248, \"total_ns\": 245976265485, \"ttft_ns\": 234469866267, \"output_tokens\": 128, \"prefill_calls\": 8}, {\"file\": \"02-candidate-16k.bench.jsonl\", \"pp_tps\": 371.2468536540816, \"tg_tps\": 11.821458462919741, \"pp_ns\": 44132360554, \"tg_ns\": 10827767183, \"total_ns\": 57746051462, \"ttft_ns\": 46217860697, \"output_tokens\": 128, \"prefill_calls\": 8}]\n",
+  "stderr": ""
+}

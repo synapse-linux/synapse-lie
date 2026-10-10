@@ -1,13 +1,79 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM original Q2: reopened matrix paths and IQ2 pipeline
 
+## Matched .157 comparison — 2026-10-10 UTC
+
+The same saved parent and combined candidate now complete a fresh `.157`
+comparison at both canonical contexts. Prefill rises **41.926% at 16K**
+and **25.020% at 128K** in these single ordered samples. Decode is effectively
+unchanged. No binary is rebuilt, no original weight is converted, and no
+input, chunk, sampling or cache parameter changes between paired arms.
+
+| Physical prompt | Arm | PP tok/s | PP change | TG tok/s | TG change |
+|---|---|---:|---:|---:|---:|
+| 16,384 | Saved DPP/cap256 parent | 261.576908 | — | 11.818735 | — |
+| 16,384 | BF16 + router + IQ2 | 371.246854 | +41.926% | 11.821458 | +0.023% |
+| 131,072 | Saved DPP/cap256 parent | 264.387137 | — | 10.131333 | — |
+| 131,072 | BF16 + router + IQ2 | 330.536629 | +25.020% | 10.132857 | +0.015% |
+
+All four requests use the existing `synapse-lie-bench --suite core`, C1,
+TG128, cache off, no warmup and one repetition. The 16K request has eight
+full 2048-token chunks and capacity 32768; 128K has 64 full chunks and
+capacity 131200. Both physical-ID files are identical to the `.155` series.
+The parent executable SHA256 starts `6caffe506d30`; the combination starts
+`792024112538`. The execution order is parent16K, candidate16K, parent128K,
+candidate128K. These are two context points, not a complete context curve.
+
+| Prompt / arm | PP seconds | TG seconds | First token seconds | Complete job seconds | Outside PP/TG seconds |
+|---|---:|---:|---:|---:|---:|
+| 16K parent | 62.635498 | 10.830262 | 234.469866 | 245.976265 | 172.510505 |
+| 16K candidate | 44.132361 | 10.827767 | 46.217861 | 57.746051 | 2.785924 |
+| 128K parent | 495.757856 | 12.634073 | 504.436955 | 517.758591 | 9.366661 |
+| 128K candidate | 396.543041 | 12.632173 | 402.641778 | 415.970978 | 6.795764 |
+
+The measured prefill savings are 18.503 seconds at 16K and 99.215 seconds
+at 128K. The first parent also has a 172.511-second residual outside the
+executor PP/TG timers. A read-only observation records 95,600,324,608 bytes
+read from storage by that process. Readiness itself takes only 0.206 seconds;
+the large residual belongs to the first request after readiness. It is not
+added to the kernel speedup, and the entire residual is not attributed to a
+single operation without a trace. No cache flush or warming request is added.
+
+Each of the four runs reproduces all 128 output IDs from its own `.155`
+counterpart. Parent and candidate differ from each other at zero-based
+positions 19 (16K) and 47 (128K), consistently on both machines. The
+independent reviewer checks the input IDs, counts, timing contract and file
+hashes; it does not use sequence equality as a task-quality oracle. This is
+an observed reproducibility result for these inputs, not universal
+determinism or a scored-task quality result. Matrix options remain default
+OFF, with final application-quality qualification still open.
+
+![Canonical prefill and decode samples on .157](figures/glm53-matrix-iq2-reopened-157.png)
+
+[PNG](figures/glm53-matrix-iq2-reopened-157.png),
+[SVG](figures/glm53-matrix-iq2-reopened-157.svg),
+[CSV with all timing values](figures/glm53-matrix-iq2-reopened-157.csv),
+[full results, output IDs and hashes](../config/glm53-matrix-iq2-157-20261010-r1-results.json),
+[frozen four-command plan](../config/glm53-matrix-iq2-157-20261010-r1-plan.json).
+
+The four benchmark commands, four masked input preflights and independent
+review exit 0. All 55 collected artifact hashes are verified locally. Two
+external scans verify retired workload and keeper process groups, empty KFD,
+unchanged original model metadata, free ports 8000/19880 and all five original
+lease identities released. Peak observed CPU temperature is 89.25 °C.
+Three final notices are queued with exit 0. No `.157` job or future grant
+remains. [External closure](../evidence/glm53-matrix-iq2-157-20261010-r1/external-closure.json).
+
+## Earlier .155 screen
+
 On 2026-10-10, the owner-reserved `.155` completed four canonical 16K
 requests using the original antirez model. The BF16/router matrix paths
 remain useful performance candidates after the quality-audit correction.
 Combining them with the new IQ2 wave pipeline measures **274.629 PP tok/s**,
 versus **196.370** for the saved current DPP/cap256 parent. This is a
 **39.853% observed difference in one ordered sample per arm**, not a
-statistical speedup or a task-quality qualification. `.157` is not used.
+statistical speedup or a task-quality qualification. `.157` was not used
+for this earlier series.
 
 ## Fixed comparison
 

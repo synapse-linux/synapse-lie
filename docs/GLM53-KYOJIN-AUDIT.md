@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Kyojin review for original-weight GLM5.3-Flash
 
+The later [matrix/IQ2 comparison](GLM53-MATRIX-IQ2-REOPENED.md) measures
+261.577→371.247 prefill tok/s at 16K and 264.387→330.537 at 128K on `.157`.
+It combines the reopened BF16/router matrix paths with the native Kyojin
+wave-pipeline idea adapted to original IQ2 weights. Decode is unchanged
+within these samples; task quality remains open. The chronological source
+screens below retain their original results and are not profiles of this
+new candidate. The [next two-tile design](GLM53-IQ2-WAVE-PIPELINE.md)
+documents the remaining addressing/epilogue changes and resource costs.
+
 The next original-format expert import adapts LIE/Qwen's F16 Q2 down-output
 storage and direct ordered combine. It is default OFF because the new
 rounding boundary can change model logits. The masked build preserves IQ2
@@ -59,7 +68,7 @@ changed the first greedy token 785→7984 for only +0.228% one-shot prefill.
 The variant remains OFF with task quality unassessed and no repeatable speedup.
 The [quality audit](GLM53-QUALITY-AUDIT.md) withdraws the earlier rejection
 based only on this greedy divergence.
-The strongest measured Kyojin-style candidate remains the default-OFF
+At that earlier checkpoint, the strongest measured Kyojin-style candidate was the default-OFF
 [input-scaled index WMMA scorer](GLM53-INDEX-WMMA-BOUND.md): a fresh matched
 `.157` 16K run measures 258.441→268.623 prefill tokens/s (+3.94%), with all
 129 original-weight F32 frontiers byte-identical. This single pair does not

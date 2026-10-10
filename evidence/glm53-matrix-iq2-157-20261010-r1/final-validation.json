@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-10T07:01:52.344879+00:00",
+  "plan_sha256": "ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c",
+  "checked_source_files": [
+    "tools/glm53-matrix-iq2-157-window.py",
+    "tools/review-glm53-matrix-iq2-157.py"
+  ],
+  "report_sha256": "a6c85aa229e7c4a11d7e32d4cbfb6c4e5a56ff001446646ac538b24af50a6a4d",
+  "graph_files": {
+    "docs/figures/glm53-matrix-iq2-reopened-157.csv": {
+      "sha256": "281464d85410de740bbec000e673f3bcf2f6fb4cdca4b2ab48f3461effcac758",
+      "bytes": 867
+    },
+    "docs/figures/glm53-matrix-iq2-reopened-157.png": {
+      "sha256": "3171442b19b0f6fe84e81d8db7ec64ac50615407b5541e32d71f6942c59867b3",
+      "bytes": 98141
+    },
+    "docs/figures/glm53-matrix-iq2-reopened-157.svg": {
+      "sha256": "870589d51c1f52ba46b4dc38b1ca01c3aa6123de20e3639347f75ee0fe65c0ff",
+      "bytes": 78781
+    }
+  },
+  "frozen_sources_unchanged": true,
+  "independent_review_exit_code": 0,
+  "final_notices_exit_codes": [
+    0,
+    0,
+    0
+  ]
+}

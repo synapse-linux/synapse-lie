@@ -1,0 +1,57 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-matrix-iq2-157-20261010-r1/candidate/synapse-lie-bench",
+    "--suite",
+    "glm-quality",
+    "--tokens-file",
+    "inputs/128k.json",
+    "--context",
+    "131200",
+    "--chunk",
+    "2048",
+    "--tg",
+    "128",
+    "--validate-input-only"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-10-10T06:36:41.727625+00:00",
+  "gpu_masked": true,
+  "guard_error": null,
+  "observations": [
+    {
+      "cpu_c": [
+        37.125
+      ],
+      "kfd": [],
+      "mem_available": 130882809856,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-10T06:36:40.725349+00:00"
+    }
+  ],
+  "post_child_kfd": [
+    {
+      "cpu_c": [
+        37.125
+      ],
+      "kfd": [],
+      "mem_available": 130869907456,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-10T06:36:41.727563+00:00"
+    }
+  ],
+  "started_at": "2026-10-10T06:36:40.723885+00:00"
+}

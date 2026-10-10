@@ -1,0 +1,11 @@
+{"event": "window_admit", "owner": "synapse-lie-glm", "label": "glm53-matrix-iq2-157-20261010-r1", "at": "2026-10-10T06:36:36.667274+00:00", "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78", "plan_sha256": "ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c", "supervisor": {"pid": 577002, "state": "R", "pgrp": 576999, "start": 17382945}, "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-matrix-iq2-157-20261010-r1/evidence/admission.json"}
+{"event": "command_complete", "tag": "input-01-parent-16k", "exit_code": 0, "at": "2026-10-10T06:36:38.698955+00:00"}
+{"event": "command_complete", "tag": "input-02-candidate-16k", "exit_code": 0, "at": "2026-10-10T06:36:39.711339+00:00"}
+{"event": "command_complete", "tag": "input-03-parent-128k", "exit_code": 0, "at": "2026-10-10T06:36:40.723593+00:00"}
+{"event": "command_complete", "tag": "input-04-candidate-128k", "exit_code": 0, "at": "2026-10-10T06:36:41.736308+00:00"}
+{"event": "command_complete", "tag": "01-parent-16k", "exit_code": 0, "at": "2026-10-10T06:40:48.920964+00:00"}
+{"event": "command_complete", "tag": "02-candidate-16k", "exit_code": 0, "at": "2026-10-10T06:41:46.968074+00:00"}
+{"event": "command_complete", "tag": "03-parent-128k", "exit_code": 0, "at": "2026-10-10T06:50:25.272221+00:00"}
+{"event": "command_complete", "tag": "04-candidate-128k", "exit_code": 0, "at": "2026-10-10T06:57:22.537279+00:00"}
+{"event": "command_complete", "tag": "review", "exit_code": 0, "at": "2026-10-10T06:57:23.560269+00:00"}
+{"admitted": true, "error": null, "passed": true, "plan_sha256": "ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c", "run_id": "glm53-matrix-iq2-157-20261010-r1"}

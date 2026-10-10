@@ -23,12 +23,14 @@ different operations despite both using ordinary word-sized registers.
 
 | Item | LIE saved original-weight run | Kyojin published GLM |
 |---|---|---|
-| Prefill | Latest `.157` same-window C1: **269.832 tok/s** saved control, **284.971 tok/s** lossless plus PV head64; exactly 16,384 physical IDs, one ordered sample per arm, 8 x 2,048 chunks, 32,768 capacity, cache off | **634 tok/s at 8K**, **637 at 32K**, then 613/589/567 at 64K/128K/256K; cold prompts after one discarded 8K request and engine-reported steady-state rates |
-| Decode | **11.896** control and **11.889 tok/s** head64 for 128 greedy autoregressive tokens; LIE has no GLM MTP inference | **30–32 tok/s by context**, speculative MTP enabled, 256 tokens and server counters |
-| Weights and code | Original antirez GGUF; all three latest LIE arms use the **same** 16,384-ID JSON file, SHA256 `86372469…`; its little-endian token-array SHA256 is `5fea86e2…` | Published mixed-bpw EXL3 pack; figures name source commit `39dc956`, whereas this source review pins `9b43d671640f227277dad68002679f9857aba336` |
+| Prefill | Latest `.157` same-window C1: **261.577→371.247 tok/s at 16K** and **264.387→330.537 at 128K**, saved DPP/cap256 parent versus BF16/router/IQ2 candidate; one ordered sample per arm and context, full 2,048-token chunks, cache off | **634 tok/s at 8K**, **637 at 32K**, then 613/589/567 at 64K/128K/256K; cold prompts after one discarded 8K request and engine-reported steady-state rates |
+| Decode | **11.819→11.821 tok/s at 16K**, **10.131→10.133 at 128K**, 128 greedy autoregressive tokens; decode dispatch unchanged and no GLM MTP inference | **30–32 tok/s by context**, speculative MTP enabled, 256 tokens and server counters |
+| Weights and code | Original antirez GGUF; paired LIE arms use identical physical-ID files at each context, 16K JSON SHA256 `86372469…` and 128K `c28c9f84…`; candidate task quality unassessed | Published mixed-bpw EXL3 pack; figures name source commit `39dc956`, whereas this source review pins `9b43d671640f227277dad68002679f9857aba336` |
 
-The 634–637 versus 284.971 numbers are a roughly 2.22–2.24x **indicative
-reported-rate difference**, not a controlled speedup measurement. Kyojin has
+The published 634–637 versus 371.247 numbers are an approximately 1.71x
+**indicative reported-rate difference**, not a controlled speedup measurement.
+The earlier LIE lossless head64 sample was 284.971; it is retained separately
+and is not the parent of the new paired matrix comparison. Kyojin has
 no published 16K point for this series, and Kyojin prompt IDs, pack, machine
 state, source revision, warmup and measurement phase are not paired with LIE.
 Its own notes
@@ -48,7 +50,8 @@ needed to approach 30–32 tokens/s.
 Sources: [Kyojin benchmark and method](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/doc/benchmarks.md),
 [Kyojin figure revision](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/doc/figures.json),
 [Kyojin Qwen-only decode sweep](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/README.strix-halo.md#cost-of-verify-width--and-why-single-stream-stops-near-47),
-[LIE .157 current comparison](../config/glm53-lossless-rate-157-r3-results.json),
+[LIE .157 current comparison](../config/glm53-matrix-iq2-157-20261010-r1-results.json),
+[earlier lossless comparison](../config/glm53-lossless-rate-157-r3-results.json),
 [earlier .157 control](GLM53-ROUTED-FAST-SWIGLU.md),
 [source/archive pin and hashes](../config/glm53-kyojin-audit.json),
 [LIE .157 input plan](../config/glm53-kyojin-fast-swiglu-20261009-r2-plan.json),
@@ -69,7 +72,7 @@ share of the measured gap.
 ## Where LIE spends the time
 
 The only saved detailed 16K stage trace for the WMMA-index candidate
-is from `.155`, not the latest `.157` three-arm comparison. It uses the same physical
+is from `.155`, not the latest `.157` four-request matrix comparison. It uses the same physical
 16K IDs as its own `.155` scalar comparator **and the `.157` arms**, with
 the 8 x 2,048/TG128/cache-off contract, but an experimental scorer and a
 different host. Its same-binary repeat gives 259.881 prefill tok/s, with

@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-10T06:37:40.389776+00:00",
+  "message": "ACK all three exact NON USE declarations read and retained. START glm53-matrix-iq2-157-20261010-r1, frozen plan SHA256 ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c, admission 2026-10-10T06:36:36.667274+00:00, supervisor PID 577002/start 17382945. Five original FDs acquired before any stage; predecessor r8 strong/release verified; four GPU-masked input preflights exit0. Now parent16K followed by combined16K, parent128K, combined128K, fixed C1/chunk2048/TG128/cache0. Scope remains through collection/hash, independent review, strong closure, five-FD release, external retirement verification and three final notices. No future grant. GLM .155 has no GPU job.",
+  "deliveries": [
+    {
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "exit_code": 0,
+      "stdout": "Queued message 01a12488-1466-75f3-b1ed-ac4d72c760ee for thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c.\n",
+      "stderr": ""
+    },
+    {
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "exit_code": 0,
+      "stdout": "Queued message 01a12488-1482-7bb2-87a6-bfcd2c931151 for thread 01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3.\n",
+      "stderr": ""
+    },
+    {
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "exit_code": 0,
+      "stdout": "Queued message 01a12488-14a0-75d1-b022-e6ec23637a48 for thread 01a0fb73-1367-7313-b771-6e721a4155bc.\n",
+      "stderr": ""
+    }
+  ]
+}

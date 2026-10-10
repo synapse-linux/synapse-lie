@@ -1,5 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM matrix/IQ2 matched .157 benchmark — 2026-10-10 UTC
+
+The saved DPP/cap256 parent and combined matrix/IQ2 candidate complete four
+canonical original-model requests on `.157`, using unchanged physical IDs,
+2048-token chunks, C1, TG128 and cache off. At 16K, PP is
+261.576908→371.246854 tok/s (+41.926%); at 128K,
+264.387137→330.536629 (+25.020%). TG is effectively unchanged:
+11.818735→11.821458 and 10.131333→10.132857. No reference is rebuilt.
+These single ordered samples establish neither repeatability nor task
+quality. Each arm reproduces its own `.155` output IDs; parent/candidate
+divergence at positions 19/47 is recorded, not treated as a quality failure.
+
+The 16K first-parent request has a 172.511-second residual outside PP/TG,
+with 95.600 GB of process storage reads observed. Readiness itself is only
+0.206 seconds. All timers remain in the table; the total-wall reduction is
+not assigned to the numerical changes. Prefill alone saves 18.503/99.215
+seconds at the two contexts. Final integration/task scoring remains open;
+matrix options remain default OFF and decode/reactive code is unchanged.
+
+All four requests, four GPU-masked input checks and independent review exit
+0. All 55 collection hashes verify. The five original FDs precede all stage
+work and remain held through collection/review and workload strong closure.
+Two subsequent external scans verify keeper/workload retirement, KFD empty,
+model metadata unchanged and original leases free. Three final notices are
+queued exit 0, with no future grant. A separate source-only review documents
+the gate/up addressing, epilogue and LDS costs needed for Kyojin's next
+two-output-tile transfer; no new numerical implementation is claimed.
+[Results and graph](GLM53-MATRIX-IQ2-REOPENED.md),
+[complete machine-readable record](../config/glm53-matrix-iq2-157-20261010-r1-results.json),
+[next IQ2 transfer](GLM53-IQ2-WAVE-PIPELINE.md).
+
 ## GLM native IQ2 pipeline and reopened matrix paths — 2026-10-10 UTC
 
 Four canonical 16K `.155` requests on the same saved DPP/cap256 parent

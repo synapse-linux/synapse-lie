@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The original-model `glm53-matrix-iq2-157-20261010-r1` window is strongly
+closed. Its frozen plan SHA256 is
+`ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c`.
+Three exact scoped peer declarations were read before admission at
+06:36:36.667274 UTC on 2026-10-10. Supervisor 577002/start17382945 acquired
+all five original FDs before staging. Four masked input-only checks and four
+canonical C1/chunk2048/TG128/cache0 original-model requests exit 0, followed
+by independent input/timing/hash review exit 0. There was no build,
+dependency/service/tuning change, container, remote cleanup or model mutation.
+
+The keeper retains the original FDs through collection and two workload
+retirement scans. Workload strong closure SHA256 is
+`7d293d5378b8a3f91bd1ba3a5aa2bce3a1f1917b80c1eb45e6e6e2ebb709a8d5`;
+collection SHA256 is
+`9073260ed2f4c0c808d842bcc6a5a895ea4395b78b41d19de94633214fea43a5`;
+release of all five original FDs is
+`8f0558b92613d41f5a99a9f21369ec76d076867b6ef565b3c8219f2e485a645d`.
+The independent external closure at 06:57:53 UTC, SHA256
+`48901e49b0e445a3ee6cdc1b46f9f99a26924d9ee37a5ec91c89ca92a972ac60`,
+checks keeper and workload PID/start/groups retired in two scans, KFD empty,
+ports 8000/19880 free, unchanged original GGUF six-field stat identity and
+all five original leases free. All 55 collection hashes verify locally.
+Three final notices are queued exit 0. GLM has no `.157` job, FD, lease,
+waiter, reservation, restart or future grant.
+[Plan](../config/glm53-matrix-iq2-157-20261010-r1-plan.json),
+[declarations and notices](../config/glm53-matrix-iq2-157-20261010-r1-coordination.json),
+[rates and full evidence](../config/glm53-matrix-iq2-157-20261010-r1-results.json).
+
 The owner-reserved `.155` GLM matrix/IQ2 campaign is strongly closed through
 2026-10-10 06:10:31 UTC. One numerical window and five original-model
 requests completed with exit 0; each used the existing epoch lease, retained

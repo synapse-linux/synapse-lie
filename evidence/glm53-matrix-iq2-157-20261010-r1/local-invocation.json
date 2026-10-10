@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-10T06:36:35.837371+00:00",
+  "plan_sha256": "ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c",
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-matrix-iq2-157-20261010-r1",
+  "runner_sha256": "6886e121b70a414058e7c583262c3c83fac186423610ea4884de13e5d11e211d",
+  "scope": "Four canonical original GLM-5.3-Flash Q2 core benchmarks: saved DPP/cap256 parent versus BF16/router matrix plus IQ2 wave pipeline candidate, at 16K and 128K physical prompt tokens. Existing synapse-lie-bench binaries; no build, new quantization, HTTP or task-quality gate."
+}

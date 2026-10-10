@@ -1,0 +1,5 @@
+{
+  "initial_compile_exit_code": 1,
+  "initial_error": "SyntaxError from conditional expression else= in plotting color argument; no report/plot or GPU work executed.",
+  "corrected_compile_exit_code": 0
+}

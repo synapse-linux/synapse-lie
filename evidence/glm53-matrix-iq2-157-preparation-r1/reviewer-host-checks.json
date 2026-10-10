@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-10T06:33:51.476429+00:00",
+  "gpu_used": false,
+  "original_model_opened": false,
+  "tests": [
+    {
+      "case": "replay retained .155 records only; no GPU/model run",
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"commands\": 4}\n",
+      "stderr": ""
+    },
+    {
+      "case": "reject deliberately changed chunk1024 (fixture-only)",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tools/review-glm53-matrix-iq2-157.py\", line 82, in <module>\n    review(Path(sys.argv[1]) if len(sys.argv) == 2 else Path.cwd())\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tools/review-glm53-matrix-iq2-157.py\", line 42, in review\n    assert identity[\"prefill_chunk\"] == 2048 and identity[\"context_capacity\"] == spec[\"context_capacity\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  ]
+}

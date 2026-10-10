@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The latest **`.157`** matched original-GLM Q2 comparison measures **371.247
+prefill tok/s at 16K**, against 261.577 for the saved parent (**+41.926%**),
+and **330.537 at 128K**, against 264.387 (**+25.020%**). Decode stays near
+11.82 / 10.13 tok/s respectively. The same saved binaries and physical IDs
+use 2048-token chunks, C1, TG128 and cache off; these are single ordered
+samples with task quality unassessed. The opt-in candidate combines
+BF16/router matrix prefill and the IQ2 wave pipeline, with decode dispatch
+unchanged. All four requests and independent review exit 0; the GPU window
+is strongly closed and all five original leases released.
+[Full table and timings](docs/GLM53-MATRIX-IQ2-REOPENED.md),
+[PP/TG graph](docs/figures/glm53-matrix-iq2-reopened-157.png),
+[CSV](docs/figures/glm53-matrix-iq2-reopened-157.csv).
+
 The latest original-GLM Q2 candidate on `.155` combines compensated
 BF16/router matrix prefill with a paired-IQ2 wave pipeline. At canonical 16K
 it measures **274.629 PP / 10.300 TG tok/s**, versus **196.370 / 9.972** for
