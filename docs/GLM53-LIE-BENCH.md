@@ -189,10 +189,25 @@ are outside the executor prefill timer. The independent reviewer confirmed
 the exact IDs, 64 prefill calls, 128 single-row decode calls, no cache hits and
 `finish=length`; command exit and strong closure are 0. This is one `.155`
 sample, whereas the 16K 284.971193/11.888553 sample is from `.157`; their
-ratio is not a controlled context-only comparison. No 256K rate or memory-fit
-claim follows from the 128K completion.
+ratio is not a controlled context-only comparison.
 [128K raw JSONL and independent review](../evidence/glm53-long-128k-155-20261010-r1/review.json),
 [128K strong closure](../evidence/glm53-long-128k-155-20261010-r1/strong-closure.json).
+
+The exact 256K point subsequently completed on `.155` with the same binary,
+262,144 physical IDs, capacity 262,272, 128 prefill chunks and TG128. It
+measured **159.703423 prefill tokens/s** over 1,641.442584524 executor seconds
+and **6.394098 decode tokens/s** over 20.018461211 executor seconds. Complete
+client wall was 1,740.369388106 seconds. Both original-model jobs exited 0;
+their independent reviews verified all IDs/calls, cache off, `finish=length`
+and positive timers. Both independent strong closures verified the model stat
+unchanged, retired processes, empty KFD and released original lease. The
+same-host 128K→256K throughput change is −13.047% for prefill and −23.695%
+for decode. Successful TG128 demonstrates that this exact 256K request fits
+on `.155`; one sample cannot establish variance or numerical quality against
+a long-context oracle. No 256K stage trace or actual streaming radix-iteration
+count was captured, so this rate alone does not attribute the slowdown.
+[256K raw JSONL and independent review](../evidence/glm53-long-256k-155-20261010-r1/review.json),
+[256K strong closure](../evidence/glm53-long-256k-155-20261010-r1/strong-closure.json).
 
 The `.155` GPU runner now accepts a separate long-window plan schema for
 these **two frozen points only**. It pins `synapse-lie-bench --suite core`, the

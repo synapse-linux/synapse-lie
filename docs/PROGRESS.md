@@ -1,21 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## GLM original-model 128K rate on .155 — 2026-10-09 UTC
+## GLM original-model 128K and 256K rates on .155 — 2026-10-10 UTC
 
 The frozen `lossless-head64` executable SHA256 `039086e3…` completed one
-uncached C1 original-Q2 core job with exactly 131,072 physical input IDs,
-64 x 2,048 prefill chunks, 128 greedy output tokens and capacity 131,200.
-Executor prefill was 713.641801292 s (**183.666371 tokens/s**); executor
-decode was 15.275089680 s (**8.379656 tokens/s**). Complete client wall was
-941.687013392 s, including model admission/registration; it is not the
-executor prefill denominator. The independent reviewer checked IDs, all
-128 decode calls, timers, cache-off and `finish=length`. The GPU command
-exited 0, CPU peak was 96.125 C, and independent strong closure verified
-the child/group retired, KFD empty, artifact hashes and original lease free.
-This is one sample on `.155`; the earlier 284.971193 PP / 11.888553 TG at
-16K was measured on `.157`, so their ratio is not a controlled context-only
-effect. [Raw job and review](../evidence/glm53-long-128k-155-20261010-r1/review.json),
-[strong closure](../evidence/glm53-long-128k-155-20261010-r1/strong-closure.json).
+uncached C1 original-Q2 core job at each exact physical-input point, with
+2,048-token chunks, capacity for TG128 and all 128 greedy output tokens.
+
+| .155 prompt | Prefill chunks | Executor prefill | PP tok/s | Executor decode | TG tok/s | Complete client wall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 131,072 | 64 | 713.641801292 s | 183.666371 | 15.275089680 s | 8.379656 | 941.687013392 s |
+| 262,144 | 128 | 1,641.442584524 s | 159.703423 | 20.018461211 s | 6.394098 | 1,740.369388106 s |
+
+The 256K prefill is 13.047% slower in tokens/s than the 128K point on the
+same host and binary; decode is 23.695% slower. Client wall includes model
+admission/registration and is not the executor prefill denominator. The
+independent reviewer confirmed exact input IDs, all prefill/decode calls,
+cache off and `finish=length` for each job. Both GPU commands exited 0.
+The independent strong closures verified retired child/groups, empty KFD,
+artifact hashes and the original lease free. CPU peaks were 96.125 and
+96.5 C, respectively. This establishes operational memory fit through
+256K on `.155`, but not numerical quality against a long-context oracle or
+rate variance: there is one sample per point. The earlier 284.971193 PP /
+11.888553 TG at 16K was measured on `.157`, so its ratio to these `.155`
+points is not a controlled context-only effect.
+[128K review](../evidence/glm53-long-128k-155-20261010-r1/review.json),
+[128K closure](../evidence/glm53-long-128k-155-20261010-r1/strong-closure.json),
+[256K review](../evidence/glm53-long-256k-155-20261010-r1/review.json),
+[256K closure](../evidence/glm53-long-256k-155-20261010-r1/strong-closure.json).
 
 ## GLM .155 local admission discovered — 2026-10-09 UTC
 
