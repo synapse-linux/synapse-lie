@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Prompt-only read-ahead before staging — 2026-10-10
+
+Pinned `MultiDecoder._pass` submits the next piece's PLE n-gram read-ahead
+before `forward.stage` waits to reuse prompt HOST staging. The selected AR
+prompt-only C17 path now derives future keys from committed history and the
+current immutable piece, submits read-ahead before `stage_ready`, and avoids
+resubmitting it at `begin`. A read-ahead error is retained for the matching
+`begin` and then fails the selected prompt pieces through the existing
+cancel/drain path. The [source ledger](STAGING-LIFETIME-SOURCE.md) records the
+caller/loan order.
+The benchmark clients now keep selected pieces separate from the forecast,
+so result and failure bookkeeping retains the actual selected cohort.
+
+This checks one prompt-preparation source substep in the
+[gate](SOURCE-CONVERSION-GATE.md). Mixed decode staging, prompt read-ahead and
+warmup read-ahead remain open, as do the full 1:1 import and runtime gates.
+**No build or test was run** under the owner's conversion freeze.
+
 ## Collective pinned staging reuse boundary — 2026-10-10
 
 Pinned `forward.py::stage` waits for its preceding `Buffers.staged` event
@@ -14,7 +32,7 @@ benchmark clients and the synthetic warmup wait/retry at that frontier. The
 [source ledger](STAGING-LIFETIME-SOURCE.md) records the exact boundary.
 
 The corresponding prompt-preparation source substep is checked in the
-[source-conversion gate](SOURCE-CONVERSION-GATE.md). Read-ahead ordering,
+[source-conversion gate](SOURCE-CONVERSION-GATE.md). Mixed/warmup read-ahead ordering,
 remaining prompt preparation, full 1:1 import and runtime acceptance are
 open. **No build or test was run** under the owner's conversion freeze.
 

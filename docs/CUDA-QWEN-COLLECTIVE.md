@@ -10,6 +10,11 @@ warmup likewise keeps its fill/decode phase. This matches the pinned staging
 buffer lifetime boundary without a blocking wait inside C17 inference.
 [Source correspondence and open read-ahead ordering](STAGING-LIFETIME-SOURCE.md).
 This source is unbuilt and untested under the conversion freeze.
+For selected prompt-only AR passes, the client now calls the additive
+`lie_cuda_qwen_collective_prompt_read_ahead` before the staging frontier.
+The core derives keys without touching pinned staging, retains an error for
+the matching begin, and skips duplicate prefetch after a successful early
+submission. Mixed-round and synthetic-warm ordering remain open.
 
 The selected no-MTP HOST PLE failure path now has two C17 reactive phases:
 `PROMPT_CANCEL` retires the current PLE loan and `PROMPT_DRAIN` waits for

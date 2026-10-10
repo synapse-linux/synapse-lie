@@ -285,6 +285,9 @@ static lie_status prompt_fail(lie_cuda_qwen_collective *p,lie_status cause,lie_e
 static lie_status prefetch(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,uint32_t *,lie_error *);
 static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,uint32_t with_prefetch,const lie_cuda_qwen_collective_absorb *absorb,uint32_t absorb_count,uint32_t with_absorb,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || p->failed_prompt_mask || !windows || !count || count>p->options.slots)return fail(e,LIE_INVALID,"Collective cannot begin these windows");
+    if(p->ahead_prepared && (!with_prefetch || p->ahead_windows!=windows || p->ahead_count!=count ||
+       p->ahead_future!=future || p->ahead_future_count!=future_count))
+        return fail(e,LIE_INVALID,"Collective begin differs from prepared prompt read-ahead");
     if(future_count>p->options.slots || (future_count && !future))return fail(e,LIE_INVALID,"Invalid collective forecast windows");
     uint32_t used=0,rows[2]={0},ends=0,forecast_count=0;
     for(uint32_t i=0;i<count;++i) {const lie_cuda_qwen_collective_window *w=windows+i;
@@ -347,7 +350,12 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
     }
     TRY(lie_qcol_checkpoints_begin(p,e));
     TRY(gather(p,p->batch,e));
-    for(uint32_t i=0;i<future_count;++i) {uint32_t accepted;lie_status r=prefetch(p,future+i,1,&accepted,e);
+    uint32_t ahead_prepared=p->ahead_prepared;p->ahead_prepared=0;
+    if(ahead_prepared && p->ahead_status!=LIE_OK) {
+        if(e)*e=p->ahead_error;
+        return prompt_fail(p,p->ahead_status,e);
+    }
+    if(!ahead_prepared)for(uint32_t i=0;i<future_count;++i) {uint32_t accepted;lie_status r=prefetch(p,future+i,1,&accepted,e);
         if(r!=LIE_OK)return prompt_fail(p,r,e);}
     lie_status prompt_read=gather(p,p->batch+1,e);
     if(prompt_read!=LIE_OK)return prompt_fail(p,prompt_read,e);
@@ -382,6 +390,64 @@ static lie_status prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_colle
         uint32_t yes=0;TRY(lie_qwen_ple_pipeline_prefetch(p->pipeline,0,p->ngram_ids,w->rows*ni.heads,&yes,e));if(!yes)return LIE_OK;
     }
     *accepted=1;return LIE_OK;
+}
+lie_status lie_cuda_qwen_collective_prompt_read_ahead(lie_cuda_qwen_collective *p,
+    const lie_cuda_qwen_collective_window *current,uint32_t count,
+    const lie_cuda_qwen_collective_window *future,uint32_t future_count,lie_error *e) {
+    TRY(lie_qcol_owner(p,0,e));
+    if(p->phase!=LIE_QCOL_IDLE || lie_qcol_request_active(p) || p->failed_prompt_mask || p->ahead_prepared ||
+       !current || !count || count>p->options.slots || future_count>count || (future_count && !future))
+        return fail(e,LIE_INVALID,"Invalid prompt-only read-ahead cohort");
+    uint32_t used=0,forecast=0;
+    for(uint32_t i=0;i<count;++i) {
+        const lie_cuda_qwen_collective_window *w=current+i;
+        if(w->slot>=p->options.slots || !w->prefill || !w->rows || !w->tokens ||
+           (used&(1u<<w->slot)) || w->rows>p->options.prefill_rows ||
+           p->positions[w->slot]>p->prompt_rows[w->slot] ||
+           w->rows>p->prompt_rows[w->slot]-p->positions[w->slot] ||
+           w->logits!=(w->rows==p->prompt_rows[w->slot]-p->positions[w->slot]))
+            return fail(e,LIE_INVALID,"Read-ahead current prompt differs from selected piece");
+        lie_cache_slot_status s;TRY(lie_cache_policy_slot(p->policy,w->slot,&s,e));
+        if(s.phase!=LIE_CACHE_SLOT_FILLING || s.done || s.waiting ||
+           (p->source_counts[w->slot] && memcmp(w->tokens,p->source_prompts[w->slot]+p->positions[w->slot],(size_t)w->rows*4)))
+            return fail(e,LIE_INVALID,"Read-ahead prompt is not an admitted filling request");
+        for(uint32_t row=0;row<w->rows;++row)if(w->tokens[row]<0 || (uint32_t)w->tokens[row]>=p->c->vocab)
+            return fail(e,LIE_INVALID,"Read-ahead current token is outside vocabulary");
+        used|=1u<<w->slot;forecast+=!w->logits;
+    }
+    if(future_count!=forecast)return fail(e,LIE_INVALID,"Read-ahead forecast omits an unfinished prompt");
+    uint32_t future_used=0;
+    for(uint32_t i=0;i<future_count;++i) {
+        const lie_cuda_qwen_collective_window *f=future+i,*w=NULL;
+        for(uint32_t j=0;j<count;++j)if(current[j].slot==f->slot)w=current+j;
+        if(!w || w->logits || !f->prefill || !f->tokens || (future_used&(1u<<f->slot)))
+            return fail(e,LIE_INVALID,"Read-ahead future does not follow a selected piece");
+        uint32_t left=p->prompt_rows[f->slot]-p->positions[f->slot]-w->rows;
+        uint32_t take=left<p->options.prefill_rows?left:p->options.prefill_rows;
+        if(f->rows!=take || f->logits!=(take==left) ||
+           (p->source_counts[f->slot] && memcmp(f->tokens,p->source_prompts[f->slot]+p->positions[f->slot]+w->rows,(size_t)take*4)))
+            return fail(e,LIE_INVALID,"Read-ahead future differs from the original next piece");
+        for(uint32_t row=0;row<f->rows;++row)if(f->tokens[row]<0 || (uint32_t)f->tokens[row]>=p->c->vocab)
+            return fail(e,LIE_INVALID,"Read-ahead future token is outside vocabulary");
+        future_used|=1u<<f->slot;
+    }
+    p->ahead_windows=current;p->ahead_count=count;p->ahead_future=future;p->ahead_future_count=future_count;
+    p->ahead_status=LIE_OK;p->ahead_error=(lie_error){0};p->ahead_prepared=1;
+    if(!future_count || !p->c->ple_count || lie_qwen_ple_pipeline_table_storage(p->pipeline,0)!=LIE_QWEN_PLE_SSD)return LIE_OK;
+    const lie_qwen_ngram *ng=lie_qwen_ple_weights_ngram(lie_qwen_model_weights_ple(p->host,0));
+    lie_qwen_ngram_info ni;lie_status r=lie_qwen_ngram_get_info(ng,&ni,e);
+    for(uint32_t i=0;r==LIE_OK && i<count;++i) {
+        const lie_cuda_qwen_collective_window *w=current+i,*f=NULL;
+        if(w->logits)continue;
+        for(uint32_t j=0;j<future_count;++j)if(future[j].slot==w->slot)f=future+j;
+        if(!f){r=fail(e,LIE_INVALID,"Read-ahead selected piece has no future window");break;}
+        int32_t history[32];for(uint32_t j=0;j<ni.n-1;++j)history[j]=(int32_t)p->view.states[w->slot].history[j];
+        r=lie_qwen_ngram_history(ng,history,w->tokens,w->rows,history,e);
+        if(r==LIE_OK)r=lie_qwen_ngram_ids(ng,history,f->tokens,f->rows,p->ngram_ids,(size_t)f->rows*ni.heads,e);
+        if(r==LIE_OK) {uint32_t accepted=0;r=lie_qwen_ple_pipeline_prefetch(p->pipeline,0,p->ngram_ids,f->rows*ni.heads,&accepted,e);}
+    }
+    if(r!=LIE_OK) {p->ahead_status=r;p->ahead_error=e?*e:(lie_error){0};if(e)*e=(lie_error){0};}
+    return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,uint32_t *accepted,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));

@@ -83,6 +83,12 @@ struct lie_cuda_qwen_collective {
     uint32_t failed_prompt_mask,prompt_cancel_requested;
     lie_status prompt_failure_status;
     lie_error prompt_failure_error;
+    /* Prompt-only read-ahead can precede the pinned staging frontier. The
+     * borrowed window-array identities remain valid until the matching begin. */
+    const lie_cuda_qwen_collective_window *ahead_windows,*ahead_future;
+    uint32_t ahead_count,ahead_future_count,ahead_prepared;
+    lie_status ahead_status;
+    lie_error ahead_error;
     uint64_t next_stream_id;
     uint64_t passed[LIE_QCOL_SLOTS],timed_round;
     uint32_t background[LIE_QCOL_SLOTS];double decode_share;

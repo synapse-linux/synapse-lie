@@ -291,10 +291,13 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             lie_wake_events events;ORIGINAL(lie_wake_drain(notice,&events,&error),"original idle admission wake");
             continue;
         }
+        lie_prompt_policy_piece forecast[BENCH_USERS];
         lie_cuda_qwen_collective_window future[BENCH_USERS];uint32_t fn;
-        ORIGINAL(lie_cuda_qwen_collective_prompt_forecast(*owner,pieces,BENCH_USERS,&fn,&error),"original read-ahead forecast");
-        for(uint32_t j=0;j<fn;++j)future[j]=(lie_cuda_qwen_collective_window){pieces[j].slot,1,pieces[j].rows,pieces[j].logits,ids+pieces[j].start};
+        ORIGINAL(lie_cuda_qwen_collective_prompt_forecast(*owner,forecast,BENCH_USERS,&fn,&error),"original read-ahead forecast");
+        for(uint32_t j=0;j<fn;++j)future[j]=(lie_cuda_qwen_collective_window){forecast[j].slot,1,forecast[j].rows,forecast[j].logits,ids+forecast[j].start};
         uint64_t round_start=now_ns();
+        if(!live_n && fn)
+            ORIGINAL(lie_cuda_qwen_collective_prompt_read_ahead(*owner,windows,wn,future,fn,&error),"original prompt-only read-ahead before staging");
         for(;;) {
             uint32_t staging_ready=0;
             ORIGINAL(lie_cuda_qwen_collective_stage_ready(*owner,(live_n?1u:0u)|(pn?2u:0u),&staging_ready,&error),"original pinned staging frontier");

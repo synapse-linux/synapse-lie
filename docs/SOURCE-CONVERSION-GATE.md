@@ -43,7 +43,12 @@ recorded. Update `ALGORITHM-PARITY.md` and `PROGRESS.md` whenever a box changes.
     `begin` without mutation while a selected copy is pending; benchmark clients
     and warmup retry through the reactive wait. Source-only
     [lifetime ledger](STAGING-LIFETIME-SOURCE.md); unbuilt and untested.
-  - [ ] Align read-ahead submission relative to the staging frontier, and
+  - [x] In a prompt-only selected AR pass, derive future n-gram keys from
+    committed history plus the current piece, submit read-ahead before the
+    pinned staging wait and consume its result once at matching `begin`.
+    Source-only [ordering ledger](STAGING-LIFETIME-SOURCE.md); unbuilt and
+    untested.
+  - [ ] Align the mixed decode-stage/read-ahead order and warmup read-ahead;
     finish the segment, plane, cut and ending-row operation ledger.
 - [ ] GDN: map decode chain/replay and prompt cuts, intermediate precision,
   bank/snapshot order and queued successor to native kernels and State

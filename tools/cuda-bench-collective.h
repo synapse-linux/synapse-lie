@@ -99,13 +99,16 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
             lie_wake_events events;COLLECT(lie_wake_drain(notice,&events,&error),"collective idle admission wake");
             continue;
         }
+        lie_prompt_policy_piece forecast[BENCH_USERS];
         lie_cuda_qwen_collective_window future[BENCH_USERS];uint32_t fn=0;
-        COLLECT(lie_cuda_qwen_collective_prompt_forecast(*owner,pieces,BENCH_USERS,&fn,&error),"original prompt read-ahead forecast");
+        COLLECT(lie_cuda_qwen_collective_prompt_forecast(*owner,forecast,BENCH_USERS,&fn,&error),"original prompt read-ahead forecast");
         for(uint32_t j=0;j<fn;++j) {
-            lie_prompt_policy_piece piece=pieces[j];
+            lie_prompt_policy_piece piece=forecast[j];
             future[j]=(lie_cuda_qwen_collective_window){piece.slot,1,piece.rows,piece.logits,ids+piece.start};
         }
         uint64_t round_start=now_ns();
+        if(!role_rows[0] && fn)
+            COLLECT(lie_cuda_qwen_collective_prompt_read_ahead(*owner,windows,wn,future,fn,&error),"original prompt-only read-ahead before staging");
         for(;;) {
             uint32_t staging_ready=0;
             COLLECT(lie_cuda_qwen_collective_stage_ready(*owner,(role_rows[0]?1u:0u)|(role_rows[1]?2u:0u),&staging_ready,&error),"collective pinned staging frontier");

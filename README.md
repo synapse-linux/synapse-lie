@@ -11,8 +11,9 @@ freeze; the complete failure-path and end-to-end import remain open.
 The collective also guards reuse of each selected role's pinned staging
 buffers with its prior event; callers retry readiness without blocking inside
 the core.
-Read-ahead ordering and the remaining prompt-preparation source mapping are
-still open.
+Selected AR prompt-only read-ahead now starts before that staging wait.
+Mixed-round and warmup read-ahead ordering, and the rest of prompt
+preparation, remain open.
 
 The owned C17/CUDA patched MLX text AR path has scoped original-weight
 comparisons on dedicated `.158`: identical 2048-token outputs at physical 8K,

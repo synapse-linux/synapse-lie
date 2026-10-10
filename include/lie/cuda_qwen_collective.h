@@ -237,6 +237,12 @@ lie_status lie_cuda_qwen_collective_prompt_forecast(lie_cuda_qwen_collective *,l
  * on cancellation. No state mutation or extra gather pool. accepted=0 means
  * the bounded future cache declined speculative I/O, not an inference error. */
 lie_status lie_cuda_qwen_collective_prefetch(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *,uint32_t,uint32_t *accepted,lie_error *);
+/* Prompt-only selected pass: submit next-piece PLE read-ahead before waiting
+ * on the prior prompt staging event. Current/future window arrays and tokens
+ * remain immutable until the matching begin_prefetched/absorbing call. An I/O
+ * failure is retained for that begin to fail all selected prompt pieces as
+ * Python _pass does; malformed caller inputs still return an error here. */
+lie_status lie_cuda_qwen_collective_prompt_read_ahead(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_window *current,uint32_t current_count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,lie_error *);
 /* Bounded progress: stage ready I/O, embed, one complete mixed decoder layer,
  * finish, or query an actual completion frontier. IO/DEVICE return immediately
  * while incomplete. Use the shared pipeline wake plus completion fd/watchdog.
