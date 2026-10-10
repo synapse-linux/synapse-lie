@@ -1,0 +1,29 @@
+{
+  "event": "admit",
+  "run_id": "glm53-mtp-prefix-state-kda-155-20261010-r2",
+  "at": "2026-10-10T19:58:35.494177+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 828803,
+    "start": 510404465,
+    "group": 828803,
+    "state": "R"
+  },
+  "plan_sha256": "b9067cf3a76f9135177232a053ba6dc66c68e45bf1e8201af3748c6fdaf88f83",
+  "preflight": {
+    "at": "2026-10-10T19:58:35.494170+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_device": "/dev/kfd",
+    "render_devices": [
+      "/dev/dri/renderD128"
+    ],
+    "kfd_clients": [],
+    "cpu_celsius": [
+      48.75
+    ]
+  }
+}

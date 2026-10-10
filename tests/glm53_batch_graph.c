@@ -282,6 +282,11 @@ lie_status lie_glm53_gpu_copy(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
     CHECK(scope_active && out!=x && out->bytes>=n && x->bytes>=n && n==4);
     ++decode_resets;GO("decode_reset");return LIE_OK;
 }
+lie_status lie_glm53_gpu_argmax(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *x,uint32_t width,uint32_t rows,lie_error *e) {
+    CHECK(out && x && width==154880 && rows>0 && rows<=16);
+    ++numeric_calls;GO("argmax");return LIE_OK;
+}
 lie_status lie_glm53_gpu_qwen_decode_experts(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *out,
     const lie_glm53_gpu_buffer *shared,const lie_glm53_gpu_buffer *x,
@@ -522,6 +527,7 @@ lie_status lie_glm53_gpu_combine_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *ou
     GO("combine");return LIE_OK;
 }
 lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,lie_glm53_gpu_buffer *const *b,
+    lie_glm53_gpu_buffer *conv_history,lie_glm53_gpu_buffer *state_history,
     uint32_t heads,uint32_t t,lie_error *e) {
     unsigned i=kda_calls%34;CHECK(scope_active && heads==64 && t==block_tokens);
     CHECK(b[GLM_KDA_STATE]->bytes==64*128*128*4 && b[GLM_KDA_CONV]->bytes==9*8192*4);
@@ -539,11 +545,12 @@ lie_status lie_glm53_gpu_kda_chunk(lie_glm53_gpu *g,lie_glm53_gpu_buffer *const 
     for(unsigned i=0;i<GLM_KDA_BUFFERS;++i)CHECK(scratch!=b[i]);
     ++kda_chunk_calls;
     if(inject_kda_chunk)return LIE_BACKEND_FAILED;
-    return lie_glm53_gpu_kda_prefill(g,b,heads,t,e);
+    return lie_glm53_gpu_kda_prefill(g,b,NULL,NULL,heads,t,e);
 }
 lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
     lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    lie_glm53_gpu_buffer *tail_history,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,uint32_t p,uint32_t t,uint32_t cap,lie_error *e) {
     unsigned i=dsa_calls%11;CHECK(scope_active && p==expected_position &&
@@ -557,6 +564,7 @@ lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
 lie_status lie_glm53_gpu_dsa_sparse_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
     lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    lie_glm53_gpu_buffer *tail_history,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,uint32_t p,uint32_t t,uint32_t cap,lie_error *e) {
     lie_glm53_latent_prefill_plan plan;
@@ -565,7 +573,7 @@ lie_status lie_glm53_gpu_dsa_sparse_batch(lie_glm53_gpu *g,
     CHECK(b[GB_EXPERT]->bytes>=plan.workspace_bytes);
     ++sparse_calls;GO("sparse_prefill");
     if(inject_sparse)return LIE_BACKEND_FAILED;
-    lie_status status=lie_glm53_gpu_dsa_batch(g,b,latent,pool,tail,norm,bias,ape,p,t,cap,e);
+    lie_status status=lie_glm53_gpu_dsa_batch(g,b,latent,pool,tail,tail_history,norm,bias,ape,p,t,cap,e);
 #if LIE_GLM53_INDEX_CANDIDATE_DIAG
     if(status==LIE_OK)diagnostic_head=b[GB_HEADS];
 #endif
@@ -574,6 +582,7 @@ lie_status lie_glm53_gpu_dsa_sparse_batch(lie_glm53_gpu *g,
 lie_status lie_glm53_gpu_dsa_mha_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
     lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    lie_glm53_gpu_buffer *tail_history,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,const lie_glm53_gpu_buffer *wk,
     const lie_glm53_gpu_buffer *wv,uint32_t p,uint32_t t,uint32_t cap,lie_error *e) {
@@ -585,7 +594,7 @@ lie_status lie_glm53_gpu_dsa_mha_batch(lie_glm53_gpu *g,
     CHECK(b[GB_EXPERT]->bytes>=16777216u+(size_t)(p+t)*65536);
     ++mha_calls;GO("dense_mha");
     if(inject_mha)return LIE_BACKEND_FAILED;
-    return lie_glm53_gpu_dsa_batch(g,b,latent,pool,tail,norm,bias,ape,p,t,cap,e);
+    return lie_glm53_gpu_dsa_batch(g,b,latent,pool,tail,tail_history,norm,bias,ape,p,t,cap,e);
 }
 static void reset_recording(uint32_t position) {
 #if LIE_GLM53_INDEX_CANDIDATE_DIAG

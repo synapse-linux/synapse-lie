@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/test_glm53_dsa_gpu",
+    "--history-only"
+  ],
+  "environment": {},
+  "instrumentation": "none",
+  "exit_code": 0,
+  "guard_reason": null,
+  "cpu_peak": 49.375,
+  "finished": "2026-10-10T19:59:15.476068+00:00"
+}

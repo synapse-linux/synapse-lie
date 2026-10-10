@@ -113,10 +113,12 @@ int main(int argc, char **argv) {
         return chunk_only();
     if (argc==2 && !strcmp(argv[1],"--prefill-only"))
         return prefill_only();
+    if (argc==2 && !strcmp(argv[1],"--prefill-history-only"))
+        return prefill_case(64,3,1,1);
     if (argc==2 && !strcmp(argv[1],"--prefill-full-only"))
         return prefill_case(64,2048,1025,1);
     if (argc!=1) {
-        fprintf(stderr,"Usage: test_glm53_kda_gpu [--prefill-only|--prefill-full-only|--chunk-only]\n");
+        fprintf(stderr,"Usage: test_glm53_kda_gpu [--prefill-only|--prefill-history-only|--prefill-full-only|--chunk-only]\n");
         return 2;
     }
     if (run(1,0) || run(2,1) || run(64,1)) return 1;

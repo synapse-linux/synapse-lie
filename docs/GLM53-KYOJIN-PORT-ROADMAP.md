@@ -64,15 +64,27 @@ a speedup. The operator fixture passed on `.155` for four full-vocabulary
 rows, tie-breaking and invalid-logit reporting. The smaller D2H transfer is
 therefore implemented and measured, but it did not remove the dominant cost.
 
-Source review points next to target verification: partial acceptance restores
-the KDA convolution/recurrent frontier and replays the accepted target prefix.
-The recurrent checkpoint is about136 MiB; saving one copy per proposal would
-add hundreds of MiB, and its bandwidth has not been measured. Kyojin's fused
-catch-up mechanism applies to predictor cache maintenance and cannot eliminate
-this target replay. Do not spend another MTP model run on either idea until a
-bounded implementation avoids the trunk replay or phase timing demonstrates
-that another cost dominates. Keep MTP opt-in and the measured AR path as the
-performance baseline. Output-token differences remain diagnostic only.
+The target replay hypothesis is now implemented as a bounded three-row state
+history. Each KDA layer saves its convolution and recurrent state after each
+verification row; each DSA layer saves its rolling tail. A partial commit
+restores the accepted row directly, while the append-only latent/pool frontier
+remains hidden past the accepted position. Synthetic GPU fixtures compared
+all three KDA and DSA snapshots byte-for-byte against token-wise execution.
+The first DSA fixture exposed a missing block barrier during history capture;
+the corrected fixture passes at a ring-wrap position. This is exactly the
+kind of path defect that justified a targeted device check, while separate
+FP64 or output-ID concerns were not used as performance gates.
+
+The histories add458,035,200 bytes (436.818 MiB) and write that amount during
+a three-row verification burst, alongside the145.606 MiB base checkpoint.
+One matched-workload screen measured MTP TG6.124 tok/s, compared with4.945 and
+5.033 in the two saved MTP observations, with the same157 drafted/75 accepted;
+the saved AR rate remains10.431 tok/s. This is a useful direction, not a
+qualified gain: it is one candidate observation and remains below plain AR.
+Keep MTP opt-in. Do not add a repeat solely to improve confidence; first
+continue the higher-impact non-MTP decode and long-prefill ports, then measure
+the final composition once. Full rates, all run receipts, and the failed DSA
+attempt are in the [history-screen bundle](../config/glm53-kyojin-mtp-prefix-history-core2k-155-20261010-results.json).
 [Both MTP plans, raw runs, closures and derived rates](../config/glm53-kyojin-mtp-core2k-155-20261010-r2-results.json).
 
 Reproduce the current candidate with the existing pinned dependencies:

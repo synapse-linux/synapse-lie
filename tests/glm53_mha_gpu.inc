@@ -46,7 +46,7 @@ static double mha_value(const unsigned char *w,const uint16_t *latent,
 static void mha_invoke(lie_glm53_gpu_buffer *const b[GB_BUFFERS],
     const mmq_guard *state,const mmq_guard *constants,unsigned pos,unsigned n,unsigned cap) {
     CHECK(lie_glm53_gpu_dsa_mha_batch(gpu,b,state[0].body,state[1].body,state[2].body,
-        constants[0].body,constants[1].body,constants[2].body,constants[3].body,
+        NULL,constants[0].body,constants[1].body,constants[2].body,constants[3].body,
         constants[4].body,pos,n,cap,&error)==LIE_OK);
 }
 static void mha_case(unsigned pos,unsigned n,int split) {
@@ -112,7 +112,7 @@ static void mha_case(unsigned pos,unsigned n,int split) {
             if(c==2)bad[GB_DSA_Q]=unaligned_q;
             if(c==3)bad[GB_HEADS]=b[GB_DSA_Q];
             CHECK(lie_glm53_gpu_dsa_mha_batch(gpu,bad,state[0].body,state[1].body,state[2].body,
-                constants[0].body,constants[1].body,constants[2].body,constants[3].body,
+                NULL,constants[0].body,constants[1].body,constants[2].body,constants[3].body,
                 c==0?short_w:constants[4].body,pos,n,cap,&error)==LIE_INVALID);
         }
         mmq_unchanged(state[0],latent);mmq_unchanged(state[1],pool);mmq_unchanged(state[2],tail);

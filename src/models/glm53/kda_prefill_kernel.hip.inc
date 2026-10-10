@@ -11,6 +11,7 @@ __global__ static void glm53_rocm_kda_prefill_prepare_kernel(
         float *v,
         float *raw_gate,
         float *conv_state,
+        float *conv_history,
         const float *q_conv,
         const float *k_conv,
         const float *v_conv,
@@ -64,6 +65,15 @@ __global__ static void glm53_rocm_kda_prefill_prepare_kernel(
         v_state[projection + channel] = v_state[2ull * projection + channel];
         v_state[2ull * projection + channel] = v_new;
 
+        if (conv_history) {
+            float *snapshot=conv_history+(uint64_t)token*9ull*projection;
+            for(uint32_t w=0;w<GLM53_ROCM_KDA_HISTORY;++w) {
+                snapshot[(uint64_t)w*projection+channel]=q_state[(uint64_t)w*projection+channel];
+                snapshot[((uint64_t)3+w)*projection+channel]=k_state[(uint64_t)w*projection+channel];
+                snapshot[((uint64_t)6+w)*projection+channel]=v_state[(uint64_t)w*projection+channel];
+            }
+        }
+
         sq[tid] = glm53_rocm_silu(q_acc);
         sk[tid] = glm53_rocm_silu(k_acc);
         v[index] = glm53_rocm_silu(v_acc);
@@ -98,6 +108,7 @@ __global__ static void glm53_rocm_kda_prefill_recurrence_kernel(
         const float *v,
         const float *decay,
         const float *raw_beta,
+        float *state_history,
         uint32_t n_heads,
         uint32_t n_tokens) {
     const uint32_t head = blockIdx.x;
@@ -132,6 +143,12 @@ __global__ static void glm53_rocm_kda_prefill_recurrence_kernel(
         const float result =
             glm53_rocm_lane0(warp_sum_f32(dot4_f32(h, q4)));
         if (lane == 0u) out[base + value] = result;
+        if (state_history) {
+            float4 *snapshot=(float4 *)(state_history+(uint64_t)token*n_heads*
+                GLM53_ROCM_KDA_DIM*GLM53_ROCM_KDA_DIM+
+                ((uint64_t)head*GLM53_ROCM_KDA_DIM+value)*GLM53_ROCM_KDA_DIM+k0);
+            *snapshot=h;
+        }
     }
     *state_ptr = h;
 }
@@ -166,4 +183,3 @@ __global__ static void glm53_rocm_kda_prefill_output_kernel(
     out[index] = raw * scale * output_norm[tid] *
         glm53_rocm_sigmoid(output_gate[index]);
 }
-

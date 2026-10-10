@@ -1,0 +1,1 @@
+{"heads":64,"tokens":3,"split":1,"warm_state":true,"original_gpu_full_bytes":true,"independent_output_max_abs":4.1023858854405404e-07,"independent_state_max_abs":5.4340194566293576e-08,"independent_conv_max_abs":0,"state_history_rows":3,"original_weights":false,"bench":false,"pass":true}

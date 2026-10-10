@@ -109,7 +109,7 @@ static void latent_coupled(unsigned pos,unsigned n,unsigned cap,mmq_guard q,
     CHECK(lie_glm53_gpu_scope_begin(gpu,&error)==LIE_OK);
     double start=latent_seconds();
     CHECK(lie_glm53_gpu_dsa_sparse_batch(gpu,b,cache.body,pool.body,tail.body,
-        w[0].body,w[1].body,w[2].body,pos,n,cap,&error)==LIE_OK);
+        NULL,w[0].body,w[1].body,w[2].body,pos,n,cap,&error)==LIE_OK);
     CHECK(lie_glm53_gpu_scope_end(gpu,&error)==LIE_OK);
     double candidate=latent_seconds()-start;
     float *actual=(float *)mmq_read(out);
@@ -124,7 +124,7 @@ static void latent_coupled(unsigned pos,unsigned n,unsigned cap,mmq_guard q,
     CHECK(lie_glm53_gpu_scope_begin(gpu,&error)==LIE_OK);
     start=latent_seconds();
     CHECK(lie_glm53_gpu_dsa_batch(gpu,b,cache.body,pool.body,tail.body,
-        w[0].body,w[1].body,w[2].body,pos,n,cap,&error)==LIE_OK);
+        NULL,w[0].body,w[1].body,w[2].body,pos,n,cap,&error)==LIE_OK);
     CHECK(lie_glm53_gpu_scope_end(gpu,&error)==LIE_OK);
     double control=latent_seconds()-start;
     float *original=(float *)mmq_read(out);size_t outside=0;

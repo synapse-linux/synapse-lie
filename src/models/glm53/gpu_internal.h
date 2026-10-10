@@ -282,7 +282,9 @@ lie_status lie_glm53_gpu_kda(lie_glm53_gpu *, lie_glm53_gpu_buffer *const *, uin
  * kernels execute. Public session/frontier publication remains caller-owned.
  * Numerical, whole-model and performance acceptance remain unqualified. */
 lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *,
-    lie_glm53_gpu_buffer *const *,uint32_t heads,uint32_t tokens,lie_error *);
+    lie_glm53_gpu_buffer *const *,lie_glm53_gpu_buffer *conv_history,
+    lie_glm53_gpu_buffer *state_history,uint32_t heads,uint32_t tokens,
+    lie_error *);
 /* Private chunk candidate: OUT/CONV/STATE and caller-owned scratch mutate.
  * Original projected Q/K/V/GATE are read-only; no model dispatch yet. */
 lie_status lie_glm53_gpu_kda_chunk(lie_glm53_gpu *,
@@ -345,6 +347,7 @@ lie_status lie_glm53_gpu_combine_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
 lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *const batch[GB_BUFFERS],
     lie_glm53_gpu_buffer *latent,lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    lie_glm53_gpu_buffer *tail_history,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
     uint32_t capacity,lie_error *);
@@ -364,6 +367,7 @@ lie_status lie_glm53_gpu_latent_prefill(lie_glm53_gpu *,lie_glm53_gpu_buffer *ou
 lie_status lie_glm53_gpu_dsa_sparse_batch(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *const batch[GB_BUFFERS],
     lie_glm53_gpu_buffer *latent,lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    lie_glm53_gpu_buffer *tail_history,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
     uint32_t capacity,lie_error *);
@@ -373,6 +377,7 @@ lie_status lie_glm53_gpu_dsa_sparse_batch(lie_glm53_gpu *,
 lie_status lie_glm53_gpu_dsa_mha_batch(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *const batch[GB_BUFFERS],
     lie_glm53_gpu_buffer *latent,lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    lie_glm53_gpu_buffer *tail_history,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,const lie_glm53_gpu_buffer *wk,
     const lie_glm53_gpu_buffer *wv,uint32_t position,uint32_t tokens,

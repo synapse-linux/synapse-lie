@@ -46,6 +46,18 @@ static lie_status checked(lie_glm53_gpu *g, hipError_t rc, lie_error *e) {
     return fail(e,LIE_BACKEND_FAILED,hipGetErrorString(rc));
 }
 static lie_status complete(lie_glm53_gpu *,lie_error *);
+static bool gpu_buffer_has(lie_glm53_gpu *g,const lie_glm53_gpu_buffer *b,
+    size_t bytes,bool writable=false) {
+    return b && b->owner==g && bytes && b->bytes>=bytes &&
+        (!writable || (!b->readonly && !(reinterpret_cast<uintptr_t>(b->data)&3)));
+}
+static bool gpu_buffer_overlaps(const lie_glm53_gpu_buffer *a,
+    const lie_glm53_gpu_buffer *b) {
+    return a && b && reinterpret_cast<uintptr_t>(a->data)<
+        reinterpret_cast<uintptr_t>(b->data)+b->bytes &&
+        reinterpret_cast<uintptr_t>(b->data)<
+        reinterpret_cast<uintptr_t>(a->data)+a->bytes;
+}
 extern "C" lie_status lie_glm53_gpu_scope_begin(lie_glm53_gpu *g,lie_error *e) {
     lie_status status=owned(g,e);if(status!=LIE_OK)return status;
     if(g->submission_scope)return fail(e,LIE_INVALID,"GLM GPU submission scope already active");
@@ -151,7 +163,9 @@ extern "C" lie_status lie_glm53_gpu_kda(lie_glm53_gpu *g, lie_glm53_gpu_buffer *
 }
 
 extern "C" lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,
-    lie_glm53_gpu_buffer *const *b,uint32_t heads,uint32_t tokens,lie_error *e) {
+    lie_glm53_gpu_buffer *const *b,lie_glm53_gpu_buffer *conv_history,
+    lie_glm53_gpu_buffer *state_history,uint32_t heads,uint32_t tokens,
+    lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
     if(!b || !heads || heads>64 || !tokens || tokens>2048)
         return fail(e,LIE_INVALID,"Invalid Flash KDA prefill geometry");
@@ -168,15 +182,26 @@ extern "C" lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,
                 return fail(e,LIE_INVALID,"Aliased Flash KDA prefill buffers");
         }
     }
+    if((conv_history==nullptr)!=(state_history==nullptr) ||
+       (conv_history && (tokens>3 ||
+        !gpu_buffer_has(g,conv_history,(size_t)tokens*9*p*sizeof(float),true) ||
+        !gpu_buffer_has(g,state_history,(size_t)tokens*128*p*sizeof(float),true) ||
+        gpu_buffer_overlaps(conv_history,state_history))))
+        return fail(e,LIE_INVALID,"Invalid Flash KDA state-history buffers");
+    if(conv_history)for(unsigned i=0;i<GLM_KDA_BUFFERS;++i)
+        if(gpu_buffer_overlaps(conv_history,b[i]) || gpu_buffer_overlaps(state_history,b[i]))
+            return fail(e,LIE_INVALID,"Aliased Flash KDA state-history buffer");
     hipLaunchKernelGGL(glm53_rocm_kda_prefill_prepare_kernel,dim3(heads),dim3(128),0,g->stream,
         b[GLM_KDA_Q]->data,b[GLM_KDA_K]->data,b[GLM_KDA_V]->data,b[GLM_KDA_GATE]->data,
-        b[GLM_KDA_CONV]->data,b[GLM_KDA_Q_CONV]->data,b[GLM_KDA_K_CONV]->data,
+        b[GLM_KDA_CONV]->data,conv_history?conv_history->data:nullptr,
+        b[GLM_KDA_Q_CONV]->data,b[GLM_KDA_K_CONV]->data,
         b[GLM_KDA_V_CONV]->data,b[GLM_KDA_A_LOG]->data,b[GLM_KDA_DT_BIAS]->data,
         heads,tokens,-5.0f);
     s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
     hipLaunchKernelGGL((glm53_rocm_kda_prefill_recurrence_kernel<16>),dim3(heads,8),dim3(512),0,g->stream,
         b[GLM_KDA_OUT]->data,b[GLM_KDA_STATE]->data,b[GLM_KDA_Q]->data,b[GLM_KDA_K]->data,
-        b[GLM_KDA_V]->data,b[GLM_KDA_GATE]->data,b[GLM_KDA_BETA]->data,heads,tokens);
+        b[GLM_KDA_V]->data,b[GLM_KDA_GATE]->data,b[GLM_KDA_BETA]->data,
+        state_history?state_history->data:nullptr,heads,tokens);
     s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
     hipLaunchKernelGGL(glm53_rocm_kda_prefill_output_kernel,dim3(tokens,heads),dim3(128),0,g->stream,
         b[GLM_KDA_OUT]->data,b[GLM_KDA_OUT_GATE]->data,b[GLM_KDA_OUT_NORM]->data,

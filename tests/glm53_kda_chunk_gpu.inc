@@ -102,7 +102,7 @@ static int chunk_case(unsigned heads,unsigned tokens,unsigned split) {
         CHECK(clock_gettime(CLOCK_MONOTONIC,&begin)==0);
         CHECK(lie_glm53_gpu_scope_begin(gpu,&error)==LIE_OK);
         CHECK((v?lie_glm53_gpu_kda_chunk(gpu,b[v],work,heads,tokens,&error):
-            lie_glm53_gpu_kda_prefill(gpu,b[v],heads,tokens,&error))==LIE_OK);
+            lie_glm53_gpu_kda_prefill(gpu,b[v],NULL,NULL,heads,tokens,&error))==LIE_OK);
         CHECK(lie_glm53_gpu_scope_end(gpu,&error)==LIE_OK);
         CHECK(clock_gettime(CLOCK_MONOTONIC,&end)==0);
         seconds[v]=(end.tv_sec-begin.tv_sec)+(end.tv_nsec-begin.tv_nsec)*1e-9;

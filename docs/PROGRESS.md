@@ -9584,3 +9584,24 @@ catch-up concerns predictor-cache maintenance and does not remove target-side
 KDA replay. The MTP decode boundary and ordered roadmap now record this
 distinction. Strong closure passed for both `.155` runs; `.157` was not used.
 [Raw runs, plans, closures and arithmetic](../config/glm53-kyojin-mtp-core2k-155-20261010-r2-results.json).
+
+### GLM MTP target-prefix state snapshots — 2026-10-10 UTC
+
+Replaced target-prefix recomputation after partial MTP acceptance with three
+per-row KDA convolution/recurrent and DSA tail snapshots. Synthetic GPU tests
+on `.155` compare those states byte-for-byte with token-wise operations,
+including the DSA ring wrap at position2051. The first DSA attempt failed and
+exposed a missing block barrier in snapshot capture; the corrected attempt
+passes. Focused CTest passes3/3, and ASan/UBSan session-lifetime/executor tests
+pass2/2.
+
+The snapshots add458,035,200 bytes (436.818 MiB) of GPU storage and write those
+bytes per three-row target verification. The one-shot same-input original-Q2
+2K/C1 MTP screen measured PP273.65/TG6.124 tok/s, first token13.29s, total
+36.44s, and157 drafted/75 accepted. Prior MTP samples measured TG4.945 and
+5.033; saved AR remains10.431. This is a positive but unqualified MTP-only
+signal and still trails AR. No output-quality or numeric oracle gated the
+performance run; MTP remains opt-in. The sandbox-only preflight failure, first
+DSA failure, successful synthetic closures, original-model raw request and
+frozen plans are retained in the
+[result bundle](../config/glm53-kyojin-mtp-prefix-history-core2k-155-20261010-results.json).

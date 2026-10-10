@@ -54,12 +54,13 @@ static int32_t greedy_token(const float *logits,uint32_t vocab) {
 static uint64_t mtp_gpu_extra_bytes(uint32_t context) {
     const uint64_t target_checkpoints=34u*(9u*8192u*4u+64u*128u*128u*4u)+
         11u*(2u*4u*128u*4u);
+    const uint64_t target_state_history=LIE_GLM53_MTP_MAX_DRAFT*target_checkpoints;
     const uint64_t target_rows=(uint64_t)LIE_GLM53_MTP_MAX_DRAFT*
         (GLM53_VOCAB+GLM53_HIDDEN)*sizeof(float);
     const uint64_t predictor=(uint64_t)context*512u*2u+
         (uint64_t)(context/4u?context/4u:1u)*128u*2u+2u*4u*128u*4u+
         2u*4096u*4u;
-    return target_checkpoints+target_rows+predictor;
+    return target_checkpoints+target_state_history+target_rows+predictor;
 }
 static lie_status owner(lie_model *m, lie_error *e) {
     if (!m) return fail(e, LIE_INVALID, "Missing GLM model");

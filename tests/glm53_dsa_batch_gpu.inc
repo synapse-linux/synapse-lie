@@ -39,7 +39,7 @@ static void dsa_equal(dsa_guard a,dsa_guard b,unsigned char *x,unsigned char *y)
     CHECK(!memcmp(x,y,a.bytes));dsa_guards(a);dsa_guards(b);
 }
 static void dsa_batch_call(dsa_guard *f,unsigned pos,unsigned tokens,unsigned cap,
-    unsigned offset) {
+    unsigned offset,lie_glm53_gpu_buffer *tail_history) {
     lie_glm53_gpu_buffer *b[GB_BUFFERS]={0};
     const unsigned fields[]={DS_SCORES,DS_SELECTED,DS_OUT,DS_KV,DS_RAW,DS_GATE,
         DS_QUERY,DS_IW,DS_LOW};
@@ -52,7 +52,7 @@ static void dsa_batch_call(dsa_guard *f,unsigned pos,unsigned tokens,unsigned ca
             (size_t)tokens*widths[i],&b[buffers[i]],&error)==LIE_OK);
     CHECK(lie_glm53_gpu_scope_begin(gpu,&error)==LIE_OK);
     CHECK(lie_glm53_gpu_dsa_batch(gpu,b,f[DS_LATENT].body,f[DS_POOL].body,
-        f[DS_TAIL].body,f[DS_NORM].body,f[DS_BIAS].body,f[DS_APE].body,
+        f[DS_TAIL].body,tail_history,f[DS_NORM].body,f[DS_BIAS].body,f[DS_APE].body,
         pos,tokens,cap,&error)==LIE_OK);
     CHECK(lie_glm53_gpu_scope_end(gpu,&error)==LIE_OK);
 }
@@ -69,6 +69,7 @@ static void dsa_batch_state_case(unsigned cap,unsigned pos,unsigned tokens,
         (size_t)tokens*32*4,(size_t)tokens*32768*4,512,512,1024};
     unsigned char *host[DS_FIELDS]={0};
     dsa_guard f[3][DS_FIELDS];
+    lie_glm53_gpu_buffer *tail_history=NULL,*tail_history_rows[3]={0};
     size_t largest=0;
     for(unsigned i=0;i<DS_FIELDS;++i) {
         host[i]=malloc(sizes[i]);CHECK(host[i]);memset(host[i],0xa5,sizes[i]);
@@ -116,6 +117,13 @@ static void dsa_batch_state_case(unsigned cap,unsigned pos,unsigned tokens,
     }
     for(unsigned variant=0;variant<3;++variant)for(unsigned i=0;i<DS_FIELDS;++i)
         f[variant][i]=dsa_buffer(sizes[i],host[i]);
+    if(tokens<=3) {
+        CHECK(lie_glm53_gpu_alloc(gpu,(size_t)tokens*1024*sizeof(float),
+            &tail_history,&error)==LIE_OK);
+        for(unsigned token=0;token<tokens;++token)
+            CHECK(lie_glm53_gpu_view(gpu,tail_history,(size_t)token*1024*sizeof(float),
+                1024*sizeof(float),&tail_history_rows[token],&error)==LIE_OK);
+    }
     /* Validate every late-typed view before any latent/pool/tail mutation. */
     lie_glm53_gpu_buffer *b[GB_BUFFERS]={0};
     const unsigned fields[]={DS_SCORES,DS_SELECTED,DS_OUT,DS_KV,DS_RAW,DS_GATE,
@@ -132,27 +140,27 @@ static void dsa_batch_state_case(unsigned cap,unsigned pos,unsigned tokens,
         all[invalid]=bad;
         for(unsigned i=0;i<9;++i)b[buffers[i]]=all[fields[i]];
         CHECK(lie_glm53_gpu_dsa_batch(gpu,b,all[DS_LATENT],all[DS_POOL],all[DS_TAIL],
-            all[DS_NORM],all[DS_BIAS],all[DS_APE],pos,tokens,cap,&error)==LIE_INVALID);
+            NULL,all[DS_NORM],all[DS_BIAS],all[DS_APE],pos,tokens,cap,&error)==LIE_INVALID);
         all[invalid]=saved;
     }
     for(unsigned i=0;i<9;++i)b[buffers[i]]=all[fields[i]];
     lie_glm53_gpu_buffer *saved=b[GB_INDEX_GATE];b[GB_INDEX_GATE]=b[GB_INDEX_RAW];
     CHECK(lie_glm53_gpu_dsa_batch(gpu,b,all[DS_LATENT],all[DS_POOL],all[DS_TAIL],
-        all[DS_NORM],all[DS_BIAS],all[DS_APE],pos,tokens,cap,&error)==LIE_INVALID);
+        NULL,all[DS_NORM],all[DS_BIAS],all[DS_APE],pos,tokens,cap,&error)==LIE_INVALID);
     b[GB_INDEX_GATE]=saved;
     CHECK(lie_glm53_gpu_dsa_batch(gpu,b,all[DS_LATENT],all[DS_POOL],all[DS_TAIL],
-        all[DS_NORM],all[DS_BIAS],all[DS_APE],cap,tokens,cap,&error)==LIE_INVALID);
+        NULL,all[DS_NORM],all[DS_BIAS],all[DS_APE],cap,tokens,cap,&error)==LIE_INVALID);
     CHECK(lie_glm53_gpu_dsa_batch(gpu,b,all[DS_LATENT],all[DS_POOL],all[DS_TAIL],
-        all[DS_NORM],all[DS_BIAS],all[DS_APE],pos,2049,cap,&error)==LIE_INVALID);
+        NULL,all[DS_NORM],all[DS_BIAS],all[DS_APE],pos,2049,cap,&error)==LIE_INVALID);
     for(unsigned i=0;i<DS_FIELDS;++i) {
         CHECK(lie_glm53_gpu_read(gpu,f[0][i].body,actual,sizes[i],&error)==LIE_OK);
         CHECK(!memcmp(actual,host[i],sizes[i]));dsa_guards(f[0][i]);
     }
-    dsa_batch_call(f[0],pos,tokens,cap,0);
+    dsa_batch_call(f[0],pos,tokens,cap,0,tail_history);
     unsigned begin=0;
     while(begin<tokens) {
         unsigned n=begin?tokens-begin:(split?split:tokens);
-        dsa_batch_call(f[1],pos+begin,n,cap,begin);
+        dsa_batch_call(f[1],pos+begin,n,cap,begin,NULL);
         for(unsigned token=begin;token<begin+n;++token) {
             lie_glm53_gpu_buffer *row[9];
             const size_t widths[]={rows*4,2051*4ull,32768*4ull,512*4ull,128*4ull,
@@ -170,6 +178,13 @@ static void dsa_batch_state_case(unsigned cap,unsigned pos,unsigned tokens,
                 row[7],absolute+1,cap,&error)==LIE_OK);
             CHECK(lie_glm53_gpu_latent_attention(gpu,row[2],row[8],f[2][DS_LATENT].body,
                 row[1],absolute+1,cap,&error)==LIE_OK);
+            if(tail_history) {
+                CHECK(lie_glm53_gpu_read(gpu,tail_history_rows[token],actual,
+                    1024*sizeof(float),&error)==LIE_OK);
+                CHECK(lie_glm53_gpu_read(gpu,f[2][DS_TAIL].body,other,
+                    1024*sizeof(float),&error)==LIE_OK);
+                CHECK(!memcmp(actual,other,1024*sizeof(float)));
+            }
         }
         /* Compare every persistent cache byte after each resumed chunk. */
         for(unsigned i=DS_LATENT;i<=DS_TAIL;++i)dsa_equal(f[1][i],f[2][i],actual,other);
@@ -208,7 +223,7 @@ static void dsa_batch_state_case(unsigned cap,unsigned pos,unsigned tokens,
                 data[(size_t)token*width+d]+=value((unsigned)d+token*29+151)*2;
             CHECK(lie_glm53_gpu_write(gpu,f[0][i].body,host[i],sizes[i],&error)==LIE_OK);
         }
-        dsa_batch_call(f[0],pos,tokens,cap,0);
+        dsa_batch_call(f[0],pos,tokens,cap,0,NULL);
         CHECK(lie_glm53_gpu_read(gpu,f[0][DS_OUT].body,actual,32768*4,&error)==LIE_OK);
         CHECK(!memcmp(actual,first_output,32768*4));
         CHECK(lie_glm53_gpu_read(gpu,f[0][DS_SELECTED].body,actual,2051*4,&error)==LIE_OK);

@@ -10,6 +10,8 @@ static int prefill_case(unsigned heads, unsigned tokens, unsigned split, int war
     lie_glm53_gpu_buffer *root[2][GLM_KDA_BUFFERS]={{0}};
     lie_glm53_gpu_buffer *batch[2][GLM_KDA_BUFFERS]={{0}};
     lie_glm53_gpu_buffer *original[GLM_KDA_BUFFERS]={0};
+    lie_glm53_gpu_buffer *conv_history=NULL,*state_history=NULL;
+    lie_glm53_gpu_buffer *conv_history_rows[3]={0},*state_history_rows[3]={0};
     float *host[GLM_KDA_BUFFERS]={0};
     float *actual=NULL,*other=NULL,*control_out=NULL;
     double *conv=NULL,*state=NULL,*expected=NULL;
@@ -67,26 +69,39 @@ static int prefill_case(unsigned heads, unsigned tokens, unsigned split, int war
         CHECK(lie_glm53_gpu_write(gpu,original[i],host[i]+GUARD,
             one[i]*sizeof(float),&error)==LIE_OK);
     }
+    const int capture_history=heads==64 && tokens<=3;
+    if(capture_history) {
+        CHECK(lie_glm53_gpu_alloc(gpu,(size_t)tokens*9*p*sizeof(float),
+            &conv_history,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_alloc(gpu,(size_t)tokens*128*p*sizeof(float),
+            &state_history,&error)==LIE_OK);
+        for(unsigned token=0;token<tokens;++token) {
+            CHECK(lie_glm53_gpu_view(gpu,conv_history,(size_t)token*9*p*sizeof(float),
+                9*p*sizeof(float),&conv_history_rows[token],&error)==LIE_OK);
+            CHECK(lie_glm53_gpu_view(gpu,state_history,(size_t)token*128*p*sizeof(float),
+                128*p*sizeof(float),&state_history_rows[token],&error)==LIE_OK);
+        }
+    }
     /* Invalid inputs must leave every mutable buffer and both guards intact. */
-    CHECK(lie_glm53_gpu_kda_prefill(gpu,NULL,heads,tokens,&error)==LIE_INVALID);
-    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],0,tokens,&error)==LIE_INVALID);
-    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],65,tokens,&error)==LIE_INVALID);
-    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],heads,0,&error)==LIE_INVALID);
-    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],heads,2049,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_kda_prefill(gpu,NULL,NULL,NULL,heads,tokens,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],NULL,NULL,0,tokens,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],NULL,NULL,65,tokens,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],NULL,NULL,heads,0,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],NULL,NULL,heads,2049,&error)==LIE_INVALID);
     lie_glm53_gpu_buffer *saved=batch[0][GLM_KDA_K],*invalid=NULL;
     batch[0][GLM_KDA_K]=batch[0][GLM_KDA_Q];
-    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],heads,tokens,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],NULL,NULL,heads,tokens,&error)==LIE_INVALID);
     batch[0][GLM_KDA_K]=saved;
     CHECK(lie_glm53_gpu_view(gpu,root[0][GLM_KDA_K],GUARD*sizeof(float),
         (a-1)*sizeof(float),&invalid,&error)==LIE_OK);
     batch[0][GLM_KDA_K]=invalid;
-    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],heads,tokens,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],NULL,NULL,heads,tokens,&error)==LIE_INVALID);
     batch[0][GLM_KDA_K]=saved;
     saved=batch[0][GLM_KDA_OUT];
     CHECK(lie_glm53_gpu_view(gpu,root[0][GLM_KDA_OUT],(GUARD+1)*sizeof(float),
         a*sizeof(float),&invalid,&error)==LIE_OK);
     batch[0][GLM_KDA_OUT]=invalid;
-    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],heads,tokens,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],NULL,NULL,heads,tokens,&error)==LIE_INVALID);
     batch[0][GLM_KDA_OUT]=saved;
     for (unsigned i=0;i<GLM_KDA_BUFFERS;++i) {
         CHECK(lie_glm53_gpu_read(gpu,root[0][i],actual,
@@ -94,7 +109,8 @@ static int prefill_case(unsigned heads, unsigned tokens, unsigned split, int war
         CHECK(!memcmp(actual,host[i],(count[i]+2*GUARD)*sizeof(float)));
     }
     /* Whole suffix and resumed suffix share one frontier per layer. */
-    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],heads,tokens,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_kda_prefill(gpu,batch[0],conv_history,state_history,
+        heads,tokens,&error)==LIE_OK);
     double peak_out=0,peak_state=0,peak_conv=0;
     unsigned begin=0;
     while (begin<tokens) {
@@ -109,7 +125,7 @@ static int prefill_case(unsigned heads, unsigned tokens, unsigned split, int war
                     (size_t)n*width*sizeof(float),&chunk[i],&error)==LIE_OK);
             }
         }
-        CHECK(lie_glm53_gpu_kda_prefill(gpu,chunk,heads,n,&error)==LIE_OK);
+        CHECK(lie_glm53_gpu_kda_prefill(gpu,chunk,NULL,NULL,heads,n,&error)==LIE_OK);
         for (unsigned token=begin;token<begin+n;++token) {
             float *row[GLM_KDA_BUFFERS];
             for (unsigned i=0;i<GLM_KDA_BUFFERS;++i) row[i]=host[i]+GUARD;
@@ -125,6 +141,18 @@ static int prefill_case(unsigned heads, unsigned tokens, unsigned split, int war
                 control_out+(size_t)token*p,p*sizeof(float),&error)==LIE_OK);
             CHECK(compare("original output",control_out+(size_t)token*p,
                 expected,p,&peak_out));
+            if(capture_history) {
+                CHECK(lie_glm53_gpu_read(gpu,conv_history_rows[token],other,
+                    9*p*sizeof(float),&error)==LIE_OK);
+                CHECK(lie_glm53_gpu_read(gpu,original[GLM_KDA_CONV],actual,
+                    9*p*sizeof(float),&error)==LIE_OK);
+                CHECK(!memcmp(other,actual,9*p*sizeof(float)));
+                CHECK(lie_glm53_gpu_read(gpu,state_history_rows[token],other,
+                    128*p*sizeof(float),&error)==LIE_OK);
+                CHECK(lie_glm53_gpu_read(gpu,original[GLM_KDA_STATE],actual,
+                    128*p*sizeof(float),&error)==LIE_OK);
+                CHECK(!memcmp(other,actual,128*p*sizeof(float)));
+            }
         }
         for (unsigned i=GLM_KDA_CONV;i<=GLM_KDA_STATE;++i) {
             CHECK(lie_glm53_gpu_read(gpu,original[i],other,
@@ -158,8 +186,9 @@ static int prefill_case(unsigned heads, unsigned tokens, unsigned split, int war
     printf("{\"heads\":%u,\"tokens\":%u,\"split\":%u,\"warm_state\":%s,"
         "\"original_gpu_full_bytes\":true,\"independent_output_max_abs\":%.17g,"
         "\"independent_state_max_abs\":%.17g,\"independent_conv_max_abs\":%.17g,"
-        "\"original_weights\":false,\"bench\":false,\"pass\":true}\n",
-        heads,tokens,split,warm?"true":"false",peak_out,peak_state,peak_conv);
+        "\"state_history_rows\":%u,\"original_weights\":false,\"bench\":false,\"pass\":true}\n",
+        heads,tokens,split,warm?"true":"false",peak_out,peak_state,peak_conv,
+        capture_history?tokens:0);
 cleanup:
     if (lie_glm53_gpu_close(&gpu,&error)!=LIE_OK) {
         fprintf(stderr,"GPU close: %s\n",error.message);

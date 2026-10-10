@@ -53,8 +53,15 @@ struct lie_glm53_session {
     buffer *mtp_checkpoint_conv[LIE_GLM53_TRUNK];
     buffer *mtp_checkpoint_recurrent[LIE_GLM53_TRUNK];
     buffer *mtp_checkpoint_tail[LIE_GLM53_TRUNK];
+    buffer *mtp_history_conv_store[LIE_GLM53_TRUNK];
+    buffer *mtp_history_recurrent_store[LIE_GLM53_TRUNK];
+    buffer *mtp_history_tail_store[LIE_GLM53_TRUNK];
+    buffer *mtp_history_conv[LIE_GLM53_TRUNK][LIE_GLM53_MTP_MAX_DRAFT];
+    buffer *mtp_history_recurrent[LIE_GLM53_TRUNK][LIE_GLM53_MTP_MAX_DRAFT];
+    buffer *mtp_history_tail[LIE_GLM53_TRUNK][LIE_GLM53_MTP_MAX_DRAFT];
     int32_t mtp_pending_tokens[LIE_GLM53_MTP_MAX_DRAFT];
     uint32_t mtp_checkpoint_position,mtp_pending_count;
+    uint32_t mtp_state_history_count;
     int mtp_checkpoint_active;
 #endif
     buffer *hc[3],*flat,*mix,*split,*collapsed,*norm,*attention,*ffn,*zero;
@@ -190,10 +197,29 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
         const size_t rows=LIE_GLM53_MTP_MAX_DRAFT;
         for(unsigned layer=0;status==LIE_OK && layer<LIE_GLM53_TRUNK;++layer) {
             if(layer%4!=3) {
+                const size_t conv_bytes=9u*8192u*4u;
+                const size_t recurrent_bytes=64u*128u*128u*4u;
                 status=allocate(s,&s->mtp_checkpoint_conv[layer],9*8192*4,e);
                 if(status==LIE_OK)status=allocate(s,&s->mtp_checkpoint_recurrent[layer],64*128*128*4,e);
+                if(status==LIE_OK)status=allocate(s,&s->mtp_history_conv_store[layer],
+                    LIE_GLM53_MTP_MAX_DRAFT*conv_bytes,e);
+                if(status==LIE_OK)status=allocate(s,&s->mtp_history_recurrent_store[layer],
+                    LIE_GLM53_MTP_MAX_DRAFT*recurrent_bytes,e);
+                for(unsigned slot=0;status==LIE_OK && slot<LIE_GLM53_MTP_MAX_DRAFT;++slot) {
+                    status=lie_glm53_gpu_view(s->gpu,s->mtp_history_conv_store[layer],
+                        slot*conv_bytes,conv_bytes,&s->mtp_history_conv[layer][slot],e);
+                    if(status==LIE_OK)status=lie_glm53_gpu_view(s->gpu,
+                        s->mtp_history_recurrent_store[layer],slot*recurrent_bytes,
+                        recurrent_bytes,&s->mtp_history_recurrent[layer][slot],e);
+                }
             } else {
+                const size_t tail_bytes=2u*4u*128u*4u;
                 status=allocate(s,&s->mtp_checkpoint_tail[layer],2*4*128*4,e);
+                if(status==LIE_OK)status=allocate(s,&s->mtp_history_tail_store[layer],
+                    LIE_GLM53_MTP_MAX_DRAFT*tail_bytes,e);
+                for(unsigned slot=0;status==LIE_OK && slot<LIE_GLM53_MTP_MAX_DRAFT;++slot)
+                    status=lie_glm53_gpu_view(s->gpu,s->mtp_history_tail_store[layer],
+                        slot*tail_bytes,tail_bytes,&s->mtp_history_tail[layer][slot],e);
             }
         }
         if(status==LIE_OK)status=allocate(s,&s->mtp_logits,rows*154880*sizeof(float),e);
@@ -262,6 +288,34 @@ static lie_status mtp_checkpoint_restore(lie_glm53_session *s,lie_error *e) {
     lie_status status=mtp_checkpoint_copy(s,1,e);
     if(status!=LIE_OK) {s->failed=1;return status;}
     s->position=s->mtp_checkpoint_position;
+    return LIE_OK;
+}
+static lie_status mtp_checkpoint_restore_history(lie_glm53_session *s,
+    uint32_t accepted,lie_error *e) {
+    if(!accepted)return mtp_checkpoint_restore(s,e);
+    if(accepted>s->mtp_state_history_count ||
+       accepted>LIE_GLM53_MTP_MAX_DRAFT)
+        return fail(e,LIE_INVALID,"GLM MTP accepted state snapshot is unavailable");
+    const unsigned slot=accepted-1u;
+    lie_status status=lie_glm53_gpu_scope_begin(s->gpu,e);
+    int scope=status==LIE_OK;
+    for(unsigned layer=0;status==LIE_OK && layer<LIE_GLM53_TRUNK;++layer) {
+        if(layer%4!=3) {
+            status=lie_glm53_gpu_copy(s->gpu,s->conv[layer],
+                s->mtp_history_conv[layer][slot],9u*8192u*4u,e);
+            if(status==LIE_OK)status=lie_glm53_gpu_copy(s->gpu,s->recurrent[layer],
+                s->mtp_history_recurrent[layer][slot],64u*128u*128u*4u,e);
+        } else {
+            status=lie_glm53_gpu_copy(s->gpu,s->tail[layer],
+                s->mtp_history_tail[layer][slot],2u*4u*128u*4u,e);
+        }
+    }
+    if(scope) {
+        lie_status drained=lie_glm53_gpu_scope_end(s->gpu,status==LIE_OK?e:NULL);
+        if(status==LIE_OK)status=drained;
+    }
+    if(status!=LIE_OK) {s->failed=1;return status;}
+    s->position=s->mtp_checkpoint_position+accepted;
     return LIE_OK;
 }
 #endif
@@ -947,6 +1001,7 @@ lie_status lie_glm53_session_prefill_mtp_capture(lie_glm53_session *s,
     if(status!=LIE_OK)return status;
     memcpy(s->mtp_pending_tokens,tokens,count*sizeof(*tokens));
     s->mtp_pending_count=(uint32_t)count;
+    s->mtp_state_history_count=0;
     s->mtp_checkpoint_active=1;
     return LIE_OK;
 #else
@@ -985,6 +1040,7 @@ lie_status lie_glm53_session_prefill_mtp_verify(lie_glm53_session *s,
     if(status!=LIE_OK)return status;
     memcpy(s->mtp_pending_tokens,tokens,count*sizeof(*tokens));
     s->mtp_pending_count=(uint32_t)count;
+    s->mtp_state_history_count=(uint32_t)count;
     s->mtp_checkpoint_active=1;
     return LIE_OK;
 #else
@@ -1008,32 +1064,40 @@ lie_status lie_glm53_session_mtp_commit_prefix(lie_glm53_session *s,
     lie_status status=lie_gguf_payload_check_identity(s->payload,e);
     if(status!=LIE_OK) {s->failed=1;return status;}
     const int cancelled=atomic_load_explicit(&s->cancelled,memory_order_acquire);
-    int restored=0;
+    int restored_to_base=0;
     if(cancelled)accepted=0;
     if(accepted<s->mtp_pending_count) {
-        status=mtp_checkpoint_restore(s,e);
-        if(status!=LIE_OK)return status;
-        restored=1;
-        if(accepted) {
-            status=prefill_batch(s,s->mtp_pending_tokens,accepted,
-                s->pending_logits,NULL,NULL,NULL,0,e);
-            if(status==LIE_OK)restored=0;
+        if(s->mtp_state_history_count==s->mtp_pending_count) {
+            status=mtp_checkpoint_restore_history(s,accepted,e);
+            if(status!=LIE_OK)return status;
+            restored_to_base=accepted==0;
+        } else {
+            status=mtp_checkpoint_restore(s,e);
+            if(status!=LIE_OK)return status;
+            restored_to_base=1;
+            if(accepted) {
+                status=prefill_batch(s,s->mtp_pending_tokens,accepted,
+                    s->pending_logits,NULL,NULL,NULL,0,e);
+                if(status==LIE_OK)restored_to_base=0;
+            }
         }
     }
     if(status!=LIE_OK) {s->failed=1;return status;}
     status=lie_gguf_payload_check_identity(s->payload,e);
     if(status!=LIE_OK) {s->failed=1;return status;}
     if(atomic_load_explicit(&s->cancelled,memory_order_acquire)) {
-        if(!restored) {
+        if(!restored_to_base) {
             status=mtp_checkpoint_restore(s,e);
             if(status!=LIE_OK)return status;
         }
         s->mtp_checkpoint_active=0;
         s->mtp_pending_count=0;
+        s->mtp_state_history_count=0;
         return fail(e,LIE_CANCELLED,"GLM MTP burst cancelled before accepted-prefix publication");
     }
     s->mtp_checkpoint_active=0;
     s->mtp_pending_count=0;
+    s->mtp_state_history_count=0;
     return LIE_OK;
 #endif
 }

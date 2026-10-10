@@ -1,0 +1,7 @@
+{
+  "command": "python3 tools/run-glm53-gpu-155.py --plan config/glm53-mtp-prefix-state-kda-155-20261010-r1-plan.json",
+  "runner_exit_code": 1,
+  "stage": "preflight before lease/admission/child",
+  "error": "AssertionError: ROCm KFD device is absent or inaccessible",
+  "gpu_job_started": false
+}

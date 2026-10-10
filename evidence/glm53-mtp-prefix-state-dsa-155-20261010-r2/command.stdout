@@ -1,0 +1,2 @@
+{"capacity":2060,"position":2051,"tokens":3,"split":1,"amplitude":1,"nonfinite_low":false,"nonfinite_index":false,"original_gpu_full_state_output_bytes":true,"future_exclusion":true,"original_weights":false,"model_forward":false,"bench":false,"pass":true}
+{"passed":100989,"max_abs_error":0,"selector_only":false,"batch_state_only":false,"decode_index_only":false,"original_weight_access":false,"model_forward":false,"bench":false}

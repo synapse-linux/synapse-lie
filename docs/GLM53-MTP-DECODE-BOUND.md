@@ -63,16 +63,21 @@ logit capture entry point remains available to callers that need it. The one-pos
 predictor applies `enorm`/`hnorm`, concatenation, `eh_proj`, layer-45 DSA/MoE
 and the shared half-rounded output norm/head.
 
-The session now checkpoints the 34 KDA convolution/recurrent frontiers and 11
-DSA tail rings before verification. If fewer than all proposals are accepted,
-`lie_glm53_session_mtp_commit_prefix` restores that state and replays only the
-accepted target prefix. The append-only DSA latent and pool rows beyond the
-published position remain invisible and are overwritten on replay. The exact
-checkpoint allocation is 152,678,400 bytes (145.606 MiB); the source-level
-copy set excludes transient mHC scratch. Target capture adds 1,907,712 GPU
-bytes and 1,907,712 host bytes for row outputs in the original full-logit
-capture design; the executor's current ID-only verification avoids that
-host-logit staging. At 128K, the predictor adds
+The session checkpoints the 34 KDA convolution/recurrent frontiers and 11
+DSA tail rings before verification. Verification now records each of its up to
+three per-token frontiers. A partial commit restores the snapshot for the last
+accepted target row and no longer reruns the accepted target prefix; zero
+acceptance restores the original checkpoint. Append-only DSA latent and pool
+rows beyond the published position remain invisible and are overwritten as
+the frontier advances. The original checkpoint is 152,678,400 bytes
+(145.606 MiB); three state histories add 458,035,200 bytes (436.818 MiB), for
+610,713,600 bytes (582.424 MiB) across checkpoint and histories. That history
+allocation also writes about 436.8 MiB per three-row verification burst, so
+the net decode effect must be measured. The source-level byte counts exclude
+transient mHC scratch. Target capture adds 1,907,712 GPU bytes and
+1,907,712 host bytes for row outputs in the original full-logit capture
+design; the executor's current ID-only verification avoids that host-logit
+staging. At 128K, the predictor adds
 142,610,432 GPU bytes for its DSA frontier, 4,096 bytes for rolling-tail
 rollback, 32,768 bytes for prompt carry plus the deferred row, and 635,904
 host bytes for one-step output staging. Total added host staging is 2,543,616
@@ -83,13 +88,21 @@ been measured.
 The session source now has explicit predictor draft begin, abort and
 accepted-input-prefix commit. Commit restores the saved rolling tail and
 frontier, then primes only caller-aligned accepted rows through the cache-only
-DSA path; it does not rerun predictor MoE. The target transaction separately
-restores/replays accepted target tokens. C17 burst orchestration,
+DSA path; it does not rerun predictor MoE. The target transaction restores an
+accepted-row state snapshot. C17 burst orchestration,
 stop/cancel publication and benchmark integration are connected and compile.
 The host contract fixture covers full acceptance, partial acceptance, stop and
 cancellation; it does not validate device-state replay. Original-model
 measurements remain one-shot performance screens and do not qualify output
-quality.
+quality. Synthetic KDA and DSA GPU fixtures now compare all three stored
+frontiers byte-for-byte with token-wise GPU execution, including a DSA ring
+wrap. The first DSA run found a missing block barrier in history capture; the
+fix and both run outcomes are retained. A one-shot original-Q2 2K/C1 MTP
+screen then measured TG6.124 tok/s versus4.945 and5.033 in the two saved MTP
+screens, with the same157 drafted/75 accepted. The saved AR sample remains
+10.431 tok/s. This is an encouraging but unqualified single observation; MTP
+remains opt-in. The additional history storage and write traffic are recorded
+in [the result bundle](../config/glm53-kyojin-mtp-prefix-history-core2k-155-20261010-results.json).
 [Current prefill](../src/models/glm53/prefill.inc),
 [C17 MTP ABI pin](../config/glm53-lie-bench-source.json).
 
@@ -139,15 +152,14 @@ invalid.
 
 The target-capture, layer-45 forward, GPU prompt-cache priming, accepted-prefix
 transactions and GPU argmax path are compiled and connected to the benchmark
-worker. The `.155` screen measured 157 drafted/75 accepted over53 calls at
-TG4.945 tok/s; the saved same-composition AR sample is10.431 tok/s. Target
-verification still snapshots roughly145.6 MiB and replays the accepted KDA
-prefix after partial acceptance. The next implementation gate is an explicit
-phase profile and a bounded way to keep accepted target state without replay;
-do not add one full KDA snapshot per draft position without measuring memory
-and copy costs. Report acceptance, target-pass width, memory peak and rate
-separately; preserve plain AR as the unchanged fallback and keep its canonical
-PP/TG series separate.
+worker. The `.155` screen with per-row state history measured 157 drafted/75
+accepted over53 calls at TG6.124 tok/s, versus4.945 and5.033 in the two saved
+MTP screens. Saved same-composition AR remains10.431 tok/s. This is one
+favorable but unqualified MTP result; it does not change the plain-AR baseline
+or promote MTP. History capture writes458,035,200 bytes per three-row verify
+and allocates436.818 MiB beyond the original checkpoint. Report acceptance,
+target-pass width, memory and rate separately; keep canonical plain-AR PP/TG
+series separate. The source and raw run record are linked above.
 
 Reproduce the catalog and frontier arithmetic from the read-only fixture and
 `session.c`; no model payload or GPU is needed. Input SHA256s at this audit:

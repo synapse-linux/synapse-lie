@@ -79,8 +79,26 @@ __global__ static void batch_pool(__half *pool,const float *tail,const float *ra
     pool[(size_t)group*128+d]=__float2half_rn(pooled);
 }
 __global__ static void batch_pool_tail(float *tail,const float *raw,const float *gate,
-    unsigned position,unsigned tokens) {
-    unsigned d=threadIdx.x,last=position+tokens-1;
+    unsigned position,unsigned tokens,float *history) {
+    unsigned d=threadIdx.x;
+    if(history) {
+        for(unsigned token=0;token<tokens;++token) {
+            unsigned last=position+token;
+            for(unsigned r=0;r<3;++r)if(last>=r) {
+                unsigned absolute=last-(last-r)%4;
+                if(absolute>=position) {
+                    size_t source=(size_t)(absolute-position)*128+d;
+                    tail[r*128+d]=raw[source];tail[512+r*128+d]=gate[source];
+                }
+            }
+            __syncthreads();
+            for(unsigned i=d;i<1024;i+=blockDim.x)
+                history[(size_t)token*1024+i]=tail[i];
+            __syncthreads();
+        }
+        return;
+    }
+    unsigned last=position+tokens-1;
     /* Keep even the inactive bytes equal to token-wise pooling: row3 is never
      * written, and each of rows0..2 retains its last suffix assignment. */
     for(unsigned r=0;r<3;++r)if(last>=r) {
@@ -127,7 +145,7 @@ extern "C" lie_status lie_glm53_gpu_dsa_cache_batch(lie_glm53_gpu *g,
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
     }
     hipLaunchKernelGGL(batch_pool_tail,dim3(1),dim3(128),0,g->stream,
-        tail->data,b[GB_INDEX_RAW]->data,b[GB_INDEX_GATE]->data,position,tokens);
+        tail->data,b[GB_INDEX_RAW]->data,b[GB_INDEX_GATE]->data,position,tokens,nullptr);
     s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
     return complete(g,e);
 }
@@ -249,6 +267,7 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
 static lie_status dsa_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
     lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    lie_glm53_gpu_buffer *tail_history,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,const lie_glm53_gpu_buffer *wk,
     const lie_glm53_gpu_buffer *wv,bool mha,bool sparse,uint32_t position,uint32_t tokens,
@@ -300,6 +319,13 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
         for(unsigned j=0;j<i;++j)if(overlaps(all[i],all[j]))
             return fail(e,LIE_INVALID,"Aliased Flash batched DSA buffers");
     }
+    if(tail_history && (tokens>3 ||
+       !has(g,tail_history,(size_t)tokens*1024*sizeof(float),true) ||
+       overlaps(tail_history,tail)))
+        return fail(e,LIE_INVALID,"Invalid Flash DSA state-history buffer");
+    if(tail_history)for(unsigned i=0;i<(mha?20u:sparse?16u:15u);++i)
+        if(overlaps(tail_history,all[i]))
+            return fail(e,LIE_INVALID,"Aliased Flash DSA state-history buffer");
 #if LIE_GLM53_INDEX_CANDIDATE_DIAG
     if(sparse && position+tokens>2048) {
         if(!has(g,b[GB_HEADS],(size_t)tokens*sizeof(unsigned),true) ||
@@ -321,7 +347,8 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
     }
     hipLaunchKernelGGL(batch_pool_tail,dim3(1),dim3(128),0,g->stream,
-        tail->data,b[GB_INDEX_RAW]->data,b[GB_INDEX_GATE]->data,position,tokens);
+        tail->data,b[GB_INDEX_RAW]->data,b[GB_INDEX_GATE]->data,position,tokens,
+        tail_history?tail_history->data:nullptr);
     s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
 #if LIE_GLM53_QWEN_MMQ
     if(mha) {
@@ -434,28 +461,31 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
 extern "C" lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
     lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    lie_glm53_gpu_buffer *tail_history,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
     uint32_t capacity,lie_error *e) {
-    return dsa_batch(g,b,latent,pool,tail,norm,bias,ape,nullptr,nullptr,false,false,
+    return dsa_batch(g,b,latent,pool,tail,tail_history,norm,bias,ape,nullptr,nullptr,false,false,
         position,tokens,capacity,e);
 }
 extern "C" lie_status lie_glm53_gpu_dsa_sparse_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
     lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    lie_glm53_gpu_buffer *tail_history,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
     uint32_t capacity,lie_error *e) {
-    return dsa_batch(g,b,latent,pool,tail,norm,bias,ape,nullptr,nullptr,false,true,
+    return dsa_batch(g,b,latent,pool,tail,tail_history,norm,bias,ape,nullptr,nullptr,false,true,
         position,tokens,capacity,e);
 }
 extern "C" lie_status lie_glm53_gpu_dsa_mha_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
     lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    lie_glm53_gpu_buffer *tail_history,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,const lie_glm53_gpu_buffer *wk,
     const lie_glm53_gpu_buffer *wv,uint32_t position,uint32_t tokens,
     uint32_t capacity,lie_error *e) {
-    return dsa_batch(g,b,latent,pool,tail,norm,bias,ape,wk,wv,true,false,
+    return dsa_batch(g,b,latent,pool,tail,tail_history,norm,bias,ape,wk,wv,true,false,
         position,tokens,capacity,e);
 }

@@ -1,0 +1,148 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-mtp-prefix-history-followup.v1",
+  "date": "2026-10-10",
+  "host": "192.168.5.155",
+  "comparison_group": "glm53-kyojin-mtp-prefix-state-history-20261010-r1",
+  "implementation": {
+    "target_state_checkpoint_bytes": 152678400,
+    "per_row_history_bytes": 152678400,
+    "rows": 3,
+    "history_bytes": 458035200,
+    "checkpoint_plus_history_bytes": 610713600,
+    "per_three_row_verify_history_write_bytes": 458035200,
+    "partial_commit_behavior": "restore state after accepted row; no target prefix replay",
+    "ordinary_ar_affected": false
+  },
+  "synthetic_tests": {
+    "kda": {
+      "plan": "config/glm53-mtp-prefix-state-kda-155-20261010-r2-plan.json",
+      "plan_sha256": "b9067cf3a76f9135177232a053ba6dc66c68e45bf1e8201af3748c6fdaf88f83",
+      "exit_code": 0,
+      "release_record_sha256": "62721515d3b46ed9ff66c05c37aad42990bdb84bc3da26813d133ccbe62ebd6c",
+      "fixture": {
+        "heads": 64,
+        "tokens": 3,
+        "split": 1,
+        "warm_state": true,
+        "original_gpu_full_bytes": true,
+        "independent_output_max_abs": 4.1023858854405404e-07,
+        "independent_state_max_abs": 5.4340194566293576e-08,
+        "independent_conv_max_abs": 0,
+        "state_history_rows": 3,
+        "original_weights": false,
+        "bench": false,
+        "pass": true
+      },
+      "predecessor_attempts": {
+        "sandbox_r1": {
+          "exit_code": 1,
+          "stage": "preflight before GPU lease/admission/child",
+          "error": "ROCm KFD device absent in sandbox",
+          "evidence": "evidence/glm53-mtp-prefix-state-kda-155-20261010-r1/failed-attempt.json",
+          "plan": "config/glm53-mtp-prefix-state-kda-155-20261010-r1-plan.json",
+          "plan_sha256": "8da243b3bdf7779dc37e6e525657a1a18771f7e88cae69a4235abfed4f8c9b51"
+        }
+      },
+      "closure_verified": true,
+      "verified_release_record_sha256": "62721515d3b46ed9ff66c05c37aad42990bdb84bc3da26813d133ccbe62ebd6c"
+    },
+    "dsa": {
+      "plan": "config/glm53-mtp-prefix-state-dsa-155-20261010-r2-plan.json",
+      "plan_sha256": "14821fa2bbf5e94cb0e0c8f617aa3b5a641244c7ad46184d79679a85d5fe0eaa",
+      "exit_code": 0,
+      "release_record_sha256": "f6ae03c759876fbf2f0c9db8fe3b51aa616ee4da4ec27d983b443ff37dec1458",
+      "fixtures": [
+        {
+          "capacity": 2060,
+          "position": 2051,
+          "tokens": 3,
+          "split": 1,
+          "amplitude": 1,
+          "nonfinite_low": false,
+          "nonfinite_index": false,
+          "original_gpu_full_state_output_bytes": true,
+          "future_exclusion": true,
+          "original_weights": false,
+          "model_forward": false,
+          "bench": false,
+          "pass": true
+        },
+        {
+          "passed": 100989,
+          "max_abs_error": 0,
+          "selector_only": false,
+          "batch_state_only": false,
+          "decode_index_only": false,
+          "original_weight_access": false,
+          "model_forward": false,
+          "bench": false
+        }
+      ],
+      "predecessor_attempts": {
+        "r1": {
+          "exit_code": 1,
+          "finding": "snapshot read raced with other threads updating tail; missing block barrier",
+          "verified_release_record_sha256": "475148e1f6a5515480ecf4a143078111a25b08f30a76743f4c7d3a6baa8bf7cc",
+          "plan": "config/glm53-mtp-prefix-state-dsa-155-20261010-r1-plan.json",
+          "plan_sha256": "25e167cd8a0a101529162a5948e37cb6b99d4c0b74edb1d35b5d6b797de001bd"
+        }
+      },
+      "closure_verified": true,
+      "verified_release_record_sha256": "f6ae03c759876fbf2f0c9db8fe3b51aa616ee4da4ec27d983b443ff37dec1458"
+    }
+  },
+  "performance_screen": {
+    "plan": "config/glm53-kyojin-mtp-prefix-history-core2k-155-20261010-r1-plan.json",
+    "plan_sha256": "7f728b64dd1ffa79f6993e33916a11c262269f135281a0bf59c39c359d0b179d",
+    "binary_sha256": "6e276a344499cf43e573a27575a6d28b72c57434231c6f4436fa8438f272d16d",
+    "bench_sha256": "0c8546410e745071fcb7eaa541095ec80b8304f5d2c355d7124a07f7556c292c",
+    "exit_code": 0,
+    "physical_ids_sha256": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f",
+    "request": {
+      "model": "original antirez GLM-5.3-Flash Q2",
+      "prompt_tokens": 2048,
+      "context": 4096,
+      "chunk": 2048,
+      "tg": 128,
+      "users": 1,
+      "mtp_draft_tokens": 3,
+      "cache": "off",
+      "warmups": 0,
+      "repetitions": 1
+    },
+    "metrics": {
+      "prefill_ns": 7483875587,
+      "decode_ns": 20900248434,
+      "first_token_ns": 13291145812,
+      "total_ns": 36441364765,
+      "prefill_tokens_per_second": 273.6550035061399,
+      "decode_tokens_per_second": 6.124329115235435,
+      "drafted_tokens": 157,
+      "accepted_tokens": 75,
+      "decode_calls": 53,
+      "all_output_tokens_emitted": true
+    },
+    "comparisons": {
+      "previous_mtp_argmax_screen_tg": 4.945,
+      "previous_mtp_screen_tg": 5.0328,
+      "saved_ar_tg": 10.4307,
+      "tg_change_percent_vs_argmax_mtp": 23.848920429432454,
+      "tg_change_percent_vs_previous_mtp": 21.688307010718376,
+      "tg_change_percent_vs_saved_ar": -41.28554061342542
+    },
+    "interpretation": "One favorable MTP screen, not a qualified speedup. Same 157 drafted/75 accepted. Still below saved AR. MTP remains opt-in; quality and numeric oracles did not gate rate collection.",
+    "closure_verified": true,
+    "verified_release_record_sha256": "93053d259b4f750e9070628e0c8d070360c812d6d10b654686c985fedf185146"
+  },
+  "source_review": {
+    "focused_ctest": "3/3 passed: glm53_session_lifetime, glm53_executor_contract, glm53_batch_graph",
+    "asan_ubsan": "2/2 passed with ASAN_OPTIONS=detect_leaks=0: glm53_session_lifetime, glm53_executor_contract",
+    "ordinary_ar_memory_or_path_changed": false
+  },
+  "ownership": {
+    "157_accessed": false,
+    "155_protocol": "existing GLM owner reservation and original lease; every run used frozen source/executable hashes, collection and closure",
+    "remote_install_or_service_changes": false
+  }
+}

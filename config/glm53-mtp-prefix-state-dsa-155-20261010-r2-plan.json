@@ -1,0 +1,51 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "run_id": "glm53-mtp-prefix-state-dsa-155-20261010-r2",
+  "comparison_group": "glm53-mtp-prefix-state-history-20261010-r1",
+  "arm": "synthetic-dsa-three-row-state-history-synchronized",
+  "source_revision": "5e26eabbff60b0c166d563e0d05d134653101903",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "d5fb9c2ea05bcab957d878f8e5928bc31da4af4ee7fc404cc448b348b2de8320",
+  "cpu_limit_celsius": 98,
+  "timeout_seconds": 600,
+  "command": [
+    ".deps/glm53-mmq-candidate/test_glm53_dsa_gpu",
+    "--history-only"
+  ],
+  "executable_sha256": "75551c627249c6b6ca9a25dee6604de80e203b8637ccff9f3713e486bbc4fafe",
+  "models": {},
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "physical_prompt_tokens": 0,
+  "context_capacity": 0,
+  "chunk_tokens": 0,
+  "users": 1,
+  "greedy": true,
+  "output_limit": 0,
+  "cache": "off",
+  "warmups": 0,
+  "repetitions": 1,
+  "scope": "Synthetic-only HIP operator fixture for three per-token DSA circular-tail snapshots at position 2051. Compares each snapshot byte-for-byte against original token-wise GPU operations after adding block synchronization. No model read, no quality oracle, no performance claim, no .157 access.",
+  "source": {
+    "src/models/glm53/dsa_batch.hip.inc": "55119196fbd0d1f1a0bb17f40516ba49614a976afd3a6cd09fea2729bdd951d3",
+    "src/models/glm53/executor.c": "5c36e4d0af5f81ef9442adcd476ca125575c686b86625e3e3ff0b2da50127460",
+    "src/models/glm53/gpu.hip.cpp": "6c67c3a3a4a9be89432f9fd1eee8dca02dc54bc705ea971711b45eab13a9d62a",
+    "src/models/glm53/gpu_internal.h": "c5ced598fbf2a8eb5fa374e221df7fd6eb84510fc9935c413cfb25c3259febbf",
+    "src/models/glm53/kda_prefill_kernel.hip.inc": "5d9b154f947cf2a5baa9f6178e22ad3641eed3f664739686b6072f1b2964d0c8",
+    "src/models/glm53/prefill.inc": "115f579da8a1d90d57b1dd1426c6439dd1ea19455d9bbf19e4c8185c8fd48027",
+    "src/models/glm53/session.c": "4d839e0bbed8fc29bc0bd13a7f60a1f1bdbecd04382900cb9ac018bd01d53d06",
+    "tests/glm53_dsa_gpu.c": "62780ed5977f9231cbd5166b446be3036af359e40ee9c5d63d23c6d2e6f2aa81",
+    "tests/glm53_dsa_batch_gpu.inc": "35f58f15585aff0ae9e6e82b50cdf906687587f41eaf76e3fc5c6ec2ecb76989",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "tools/run-glm53-gpu-155.py": "ea61a0c37ff00aa0094a44e38a20c26deb2a8f062a7df896cc6c5d8e89e894cf",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73",
+    ".deps/glm53-mmq-candidate/test_glm53_dsa_gpu": "75551c627249c6b6ca9a25dee6604de80e203b8637ccff9f3713e486bbc4fafe",
+    ".deps/glm53-mmq-candidate/CMakeCache.txt": "8d2b821a398623387a7ecccfa061831aece6cc87aa9dc8a1cc23ba58be4151f4"
+  }
+}

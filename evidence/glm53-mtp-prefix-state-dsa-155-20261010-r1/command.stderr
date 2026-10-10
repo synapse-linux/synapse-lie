@@ -1,0 +1,2 @@
+DSA batch state: capacity2060 position2051 tokens3 split1 amplitude1 nonfinite-low0 nonfinite-index0
+Check failed at 186: !memcmp(actual,other,1024*sizeof(float)) (Invalid Flash batched DSA frontier)

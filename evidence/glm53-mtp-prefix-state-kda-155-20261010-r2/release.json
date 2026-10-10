@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-mtp-prefix-state-kda-155-20261010-r2",
+  "at": "2026-10-10T19:58:35.832098+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "ff87f5b7ec399dca1f2adfd35e22d842d8a0618a648b1f180397d149d8207422"
+}

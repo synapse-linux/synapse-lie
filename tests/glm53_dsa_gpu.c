@@ -192,11 +192,13 @@ static void selector_only(void) {
 #include "glm53_decode_index_gpu.inc"
 int main(int argc,char **argv) {
     int batch=argc==2 && !strcmp(argv[1],"--batch-state-only");
+    int history=argc==2 && !strcmp(argv[1],"--history-only");
     int selectors=argc==2 && !strcmp(argv[1],"--selector-only");
     int decode_index=argc==2 && !strcmp(argv[1],"--decode-index-only");
-    if(argc!=1 && !selectors && !batch && !decode_index) {fprintf(stderr,"Usage: test_glm53_dsa_gpu [--selector-only|--batch-state-only|--decode-index-only]\n");return 2;}
+    if(argc!=1 && !selectors && !batch && !history && !decode_index) {fprintf(stderr,"Usage: test_glm53_dsa_gpu [--selector-only|--batch-state-only|--history-only|--decode-index-only]\n");return 2;}
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
     if(decode_index)decode_index_only();
+    else if(history)dsa_batch_state_case(2060,2051,3,1,1.0f,0,0);
     else if(batch)dsa_batch_states();
     else if(selectors)selector_only();
     else {projections();pooling();selection_attention();}
