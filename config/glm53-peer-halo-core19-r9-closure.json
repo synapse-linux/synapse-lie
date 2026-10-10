@@ -1,0 +1,31 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-peer-closure-notice.v1",
+  "source": "User-delivered Q2/main coordination notice",
+  "run_id": "halo-original-core19-q2-full-20261010-r9",
+  "host": ".157",
+  "manifest_sha256": "a1f094bedff89daa897522d8588cb3e040ae169e4483fd6b24672417192d649c",
+  "reported": {
+    "run_exit_code": 1,
+    "independent_review_exit_code": 0,
+    "receipts": 9,
+    "planned_tasks": 19,
+    "reward1": 8,
+    "exceptions": 1,
+    "collection_hashes_verified": true,
+    "strong_closure_sha256": "a333e31ea66fb301a7af5d047694cc6f020ac4f00a5f5781ebe5a552ee71e27a",
+    "five_fd_release_sha256": "168f9bf3aa3959c716a12174dd189c66b13a6e99e1cde59255caba00787e954e",
+    "owned_processes_and_groups_absent_in_two_scans": true,
+    "owned_containers_absent": true,
+    "kfd_empty": true,
+    "free_ports": [8000, 19880],
+    "unchanged_model_stats": 8,
+    "original_leases_released": 5,
+    "remaining_job_fd_lease_waiter_reservation_or_future_grant": false
+  },
+  "glm_independently_verified_remote_state": false,
+  "glm_remote_operation_started": false,
+  "glm_work_host": ".155 localhost",
+  "future_157_admission": false,
+  "subsequent_157_window_requires_fresh_coordination": true
+}

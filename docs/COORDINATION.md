@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Q2/main reports `halo-original-core19-q2-full-20261010-r9` finished, manifest
+SHA256 `a1f094bedff89daa897522d8588cb3e040ae169e4483fd6b24672417192d649c`.
+The reported workload exits1 with9/19 receipts, eight reward1 outcomes and
+one exception; independent review exits0. Reported strong closure is
+`a333e31ea66fb301a7af5d047694cc6f020ac4f00a5f5781ebe5a552ee71e27a` and
+release of the five original FDs is
+`168f9bf3aa3959c716a12174dd189c66b13a6e99e1cde59255caba00787e954e`.
+The owner reports two scans with owned processes/groups absent, no owned
+containers, empty KFD, free ports8000/19880, eight unchanged model stats and
+five original leases released, with no outstanding job or reservation.
+These are peer-reported facts; GLM has not accessed `.157` to verify them.
+GLM work remains on `.155` localhost. This notice grants no new `.157`
+window; subsequent use requires fresh coordination and admission.
+[Retained notice](../config/glm53-peer-halo-core19-r9-closure.json).
+
 Q2/main reports that `halo-q2-corrections-qual-20261010-r1`, manifest SHA256
 `6580454a96ff3581f7942f6f003317f2b660f06ede3b4c04bf6321c3c0859a75`, is
 finished. The owner reports workload and independent review exit 0, collection
