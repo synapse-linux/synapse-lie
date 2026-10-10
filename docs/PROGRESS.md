@@ -9844,10 +9844,11 @@ the failure and successful rerun are preserved in
 GLM target verification submits two or three proposal rows through
 `prefill_batch`, so it did not use LIE's existing single-query AR split-key
 kernel. Added opt-in `LIE_GLM53_DSA_VERIFY_SPLIT`: for captured MTP verification
-rows past the 2048-token dense prefix it launches 16 key partitions per row
-and head, then combines partial softmax state. AR, ordinary prefill, one-row
+rows past the 2048-token dense prefix it launches 32 two-head CTAs and 12 key
+partitions per row, sharing KV loads before combining partial softmax state.
+AR, ordinary prefill, one-row
 verification and the dense prefix keep their prior dispatch. The batch planner
-reserves 6,316,032 bytes for the maximum three verification rows; it reuses the
+reserves 4,737,024 bytes for the maximum three verification rows; it reuses the
 existing expert workspace after its DSA use. The Kyojin candidate enables this
 source path. Full HIP configure/build, C17 planner/layout CTest and build-info
 all exit0; the fixture reports 5,807 checks. No model or GPU execution was

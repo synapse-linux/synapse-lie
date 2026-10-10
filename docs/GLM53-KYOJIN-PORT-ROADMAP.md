@@ -443,9 +443,10 @@ uses batched DSA and cannot reach the AR split path. Kyojin's pinned DSA source
 has a separate fast configuration for `R >= 2` verification rows and retains
 its ordinary path for `R == 1`. LIE now has the matching opt-in
 `LIE_GLM53_DSA_VERIFY_SPLIT`: for 2–3 captured MTP rows past the dense prefix,
-it splits selected keys into 16 partitions per row and head, then combines
-partial `(m,l,acc)` states. The C17 batch plan reserves scratch for the maximum
-three verification rows. Plain AR, one-row verification, ordinary prefill and
+it uses 32 two-head CTAs and 12 selected-key partitions per row, sharing each
+KV fragment across both heads before combining partial `(m,l,acc)` states.
+The C17 batch plan reserves scratch for the maximum three verification rows.
+Plain AR, one-row verification, ordinary prefill and
 the prefix before sparse indexing retain their existing kernels. The named
 candidate enables the option; its full HIP binary and C17 workspace test build
 locally. No GPU execution or rate result exists, and the earlier single-query

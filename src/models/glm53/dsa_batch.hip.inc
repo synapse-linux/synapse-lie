@@ -462,7 +462,7 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
     if(s!=LIE_OK)return s;
 #if LIE_GLM53_DSA_VERIFY_SPLIT
     if(verify && tokens>=2 && position+tokens>2048) {
-        const size_t scratch=(size_t)tokens*64*16*(512+2)*sizeof(float);
+        const size_t scratch=(size_t)tokens*64*LIE_GLM53_DSA_VERIFY_SPLITS*(512+2)*sizeof(float);
         if(!has(g,b[GB_EXPERT],scratch,true) || overlaps(b[GB_EXPERT],latent) ||
            overlaps(b[GB_EXPERT],pool) || overlaps(b[GB_EXPERT],tail) ||
            overlaps(b[GB_EXPERT],norm) || overlaps(b[GB_EXPERT],bias) || overlaps(b[GB_EXPERT],ape))
@@ -470,7 +470,7 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
         for(unsigned i=0;i<GB_BUFFERS;++i)
             if(i!=GB_EXPERT && overlaps(b[GB_EXPERT],b[i]))
                 return fail(e,LIE_INVALID,"Aliased GLM multi-query DSA partial workspace");
-        hipLaunchKernelGGL(latent_verify_partial,dim3(64,16,tokens),dim3(256),0,g->stream,
+        hipLaunchKernelGGL(latent_verify_partial,dim3(kVerifyHeadPairs,LIE_GLM53_DSA_VERIFY_SPLITS,tokens),dim3(256),0,g->stream,
             b[GB_EXPERT]->data,b[GB_Q_LOW]->data,
             reinterpret_cast<const __half *>(latent->data),
             reinterpret_cast<const int32_t *>(b[GB_SELECTED]->data),position,tokens);

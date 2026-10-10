@@ -7,9 +7,9 @@
   "option": {
     "LIE_GLM53_DSA_VERIFY_SPLIT": true,
     "generic_default": false,
-    "dispatch": "MTP target verification, 2-3 rows, position+rows>2048"
+    "dispatch": "MTP target verification, 2-3 rows, 32 two-head CTAs x 12 splits, position+rows>2048"
   },
-  "workspace_bytes_max_three_rows": 6316032,
+  "workspace_bytes_max_three_rows": 4737024,
   "commands": [
     {
       "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/lie-glm53-kyojin-verify-split-r1 -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release",
@@ -33,9 +33,14 @@
       "command": "cmake -S cmake/glm53 -B /tmp/lie-glm53-kyojin-verify-split-off-r1 -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DLIE_GLM53_HIP=OFF -DLIE_GLM53_DSA_VERIFY_SPLIT=OFF && cmake --build /tmp/lie-glm53-kyojin-verify-split-off-r1 --target test_glm53_batch_layout -j4 && ctest --test-dir /tmp/lie-glm53-kyojin-verify-split-off-r1 -R 'glm53_batch_layout$' --output-on-failure",
       "exit": 0,
       "result": "Generic OFF planner/layout build and CTest pass; cache confirms option OFF"
+    },
+    {
+      "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/lie-glm53-kyojin-verify-split-off-hip-r1 -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DLIE_GLM53_DSA_VERIFY_SPLIT=OFF && cmake --build /tmp/lie-glm53-kyojin-verify-split-off-hip-r1 --target synapse-lie-bench -j4",
+      "exit": 0,
+      "result": "Full HIP fallback build compiles with the split verifier option OFF"
     }
   ],
-  "executable_sha256": "e1e3cd3952abc81a19a67e610e412d1b152990b76abec0054bd0fcdc37bc2a68",
+  "executable_sha256": "b3a039addeb3a8a41a0e189e730c3f58ba7e81df678c3053907198fc16534619",
   "limitations": [
     "No original model was loaded and no kernel was executed.",
     "The split path's performance and model-output impact remain unmeasured.",

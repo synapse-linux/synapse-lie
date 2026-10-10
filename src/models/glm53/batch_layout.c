@@ -35,7 +35,7 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
 #if LIE_GLM53_DSA_VERIFY_SPLIT
     /* Multi-query MTP DSA partials: per token/head/split (m,l,512-D acc). */
     {
-        const size_t verify=(size_t)3*64*16*(512+2)*sizeof(float);
+        const size_t verify=(size_t)3*64*LIE_GLM53_DSA_VERIFY_SPLITS*(512+2)*sizeof(float);
         if(verify>p.bytes[GB_EXPERT])p.bytes[GB_EXPERT]=verify;
     }
 #endif
