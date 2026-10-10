@@ -2,6 +2,28 @@
 
 # Development progress
 
+## EOS and headless-terminal investigation — October 10, 2026
+
+The owner prioritizes premature EOS and the C1 terminal failure; C2/C4 and
+prefetch GPU qualification are deferred. A local paired transport replay
+reproduces the large-heredoc deadlock with official asciinema 2.2.0. The same
+bytes arrive intact with 2.4.0 or without recording. An explicit original-Harbor
+profile disables optional recording while preserving model/task/verifier
+configuration. Its end-to-end task gate remains open; no new task score is
+claimed. See the [transport receipt](development/validation/headless-recorder-local-2026-10-10.json).
+
+The completed `.157` [EOS factorial diagnostic](development/validation/q2-eos-frontier-gpu-2026-10-10.json)
+shows that identical saved physical IDs choose immediate EOS after a 9475-token
+prefill boundary and choose text without that split. Full matched-frontier
+cache/restore logits and tokens are exact. Numerical localization and a repair
+are still required. State diagnostics now retain first-frontier top logits and
+actual terminal IDs; focused ASan/UBSan/LeakSanitizer controls pass. No EOS mask,
+benchmark source modification, merge or push is part of this checkpoint.
+The subsequent [activation diagnostic](development/validation/q2-eos-activations-gpu-2026-10-10.json)
+reproduces both full-logit hashes and locates the first difference at layer 3
+attention; layers 0–2 are exact. Its original-weight window is also strongly
+closed. A sparse-query numerical candidate remains separate and unpromoted.
+
 ## Bounded next-chunk lookahead — October 10, 2026
 
 The core now hints the next known prompt chunk before consuming the current

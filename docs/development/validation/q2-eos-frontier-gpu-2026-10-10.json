@@ -1,0 +1,322 @@
+{
+  "schema": "synapse-lie.eos-frontier-factorial.v1",
+  "state": "DIAGNOSTIC_COMPLETE_CAUSAL_NUMERICAL_REPAIR_OPEN",
+  "window": "halo-q2-eos-diagnostic-20261010-r1",
+  "manifest_sha256": "ef1f64121fb3eef81589f6167996e089cdad79743e1973057e65d64cbc05e9be",
+  "numerical_source": "c9f686f7fdb143220a141cbf2c3f4486a73b9b68",
+  "observational_client_build": "evidence/q2-eos-probe-20261010/build-receipt.json",
+  "matrix": [
+    {
+      "name": "saved-split",
+      "input": {
+        "event": "input",
+        "physical_ids_sha256": "c5197028e356caf267da040e894dd1601c3adb6b74344f2d6440a5dd07965a7c",
+        "prompt_tokens": 9765,
+        "checkpoint_tokens": 9475,
+        "context": 262144,
+        "chunk": 2048,
+        "vocab": 248320,
+        "capture_decode_tokens": 0
+      },
+      "first_frontier": {
+        "event": "first_frontier",
+        "pair": 0,
+        "arm": "fresh",
+        "vocab": 248320,
+        "full_logits_sha256": "263a742610d55b8cbb06df6ebdcca287fc7adcf45a22609eaf22ea51544f7ece",
+        "top_logits": [
+          {
+            "token": 248044,
+            "logit": 17.76272201538086,
+            "is_stop": true
+          },
+          {
+            "token": 760,
+            "logit": 16.283802032470703,
+            "is_stop": false
+          },
+          {
+            "token": 248069,
+            "logit": 15.852675437927246,
+            "is_stop": false
+          },
+          {
+            "token": 248046,
+            "logit": 14.841039657592773,
+            "is_stop": true
+          },
+          {
+            "token": 220,
+            "logit": 12.726227760314941,
+            "is_stop": false
+          },
+          {
+            "token": 1719,
+            "logit": 12.196691513061523,
+            "is_stop": false
+          },
+          {
+            "token": 279,
+            "logit": 11.967315673828125,
+            "is_stop": false
+          },
+          {
+            "token": 33807,
+            "logit": 11.83193588256836,
+            "is_stop": false
+          }
+        ]
+      },
+      "first_stop": {
+        "event": "decode_stop",
+        "pair": 0,
+        "arm": "fresh",
+        "step": 0,
+        "position": 9765,
+        "emitted": 0,
+        "result_token": -1,
+        "terminal_token": 248044
+      },
+      "all_three_pairs_exact": true,
+      "artifact": "evidence/halo-q2-eos-diagnostic-20261010-r1/collected/q2/saved-split.jsonl",
+      "sha256": "f5743d137f1a3f434e56eedb9e6b26357763f37602dedbdb6c5491d97b1f6712"
+    },
+    {
+      "name": "saved-full",
+      "input": {
+        "event": "input",
+        "physical_ids_sha256": "c5197028e356caf267da040e894dd1601c3adb6b74344f2d6440a5dd07965a7c",
+        "prompt_tokens": 9765,
+        "checkpoint_tokens": 9765,
+        "context": 262144,
+        "chunk": 2048,
+        "vocab": 248320,
+        "capture_decode_tokens": 0
+      },
+      "first_frontier": {
+        "event": "first_frontier",
+        "pair": 0,
+        "arm": "fresh",
+        "vocab": 248320,
+        "full_logits_sha256": "f801d6af53cc4c8579b917b792e9d5f5e4c474889b6b6ebe3ac5cbc9d010b177",
+        "top_logits": [
+          {
+            "token": 760,
+            "logit": 17.86941909790039,
+            "is_stop": false
+          },
+          {
+            "token": 248044,
+            "logit": 16.58039093017578,
+            "is_stop": true
+          },
+          {
+            "token": 248069,
+            "logit": 15.662460327148438,
+            "is_stop": false
+          },
+          {
+            "token": 248046,
+            "logit": 14.471182823181152,
+            "is_stop": true
+          },
+          {
+            "token": 24643,
+            "logit": 12.184510231018066,
+            "is_stop": false
+          },
+          {
+            "token": 33807,
+            "logit": 11.810522079467773,
+            "is_stop": false
+          },
+          {
+            "token": 4277,
+            "logit": 11.771200180053711,
+            "is_stop": false
+          },
+          {
+            "token": 7037,
+            "logit": 11.445732116699219,
+            "is_stop": false
+          }
+        ]
+      },
+      "first_stop": null,
+      "all_three_pairs_exact": true,
+      "artifact": "evidence/halo-q2-eos-diagnostic-20261010-r1/collected/q2/saved-full.jsonl",
+      "sha256": "88355b90d3e174e61e0cecdc9fff775cb1cdcb88a001229395570bbe7b8bc39f"
+    },
+    {
+      "name": "canonical-split",
+      "input": {
+        "event": "input",
+        "physical_ids_sha256": "8d9edb841505f9edd7fb50a414913265f69e8e372c80274aa95884bd17bfde1d",
+        "prompt_tokens": 9753,
+        "checkpoint_tokens": 9475,
+        "context": 262144,
+        "chunk": 2048,
+        "vocab": 248320,
+        "capture_decode_tokens": 0
+      },
+      "first_frontier": {
+        "event": "first_frontier",
+        "pair": 0,
+        "arm": "fresh",
+        "vocab": 248320,
+        "full_logits_sha256": "b7fedbb2714c147d35d463fd682155e0f7bf5a4df8e9cefa65733c5bc0ab87dc",
+        "top_logits": [
+          {
+            "token": 20043,
+            "logit": 21.97864532470703,
+            "is_stop": false
+          },
+          {
+            "token": 760,
+            "logit": 21.07198715209961,
+            "is_stop": false
+          },
+          {
+            "token": 33807,
+            "logit": 19.63023567199707,
+            "is_stop": false
+          },
+          {
+            "token": 46348,
+            "logit": 18.208106994628906,
+            "is_stop": false
+          },
+          {
+            "token": 64075,
+            "logit": 17.320018768310547,
+            "is_stop": false
+          },
+          {
+            "token": 21436,
+            "logit": 16.14352798461914,
+            "is_stop": false
+          },
+          {
+            "token": 63,
+            "logit": 15.377134323120117,
+            "is_stop": false
+          },
+          {
+            "token": 61566,
+            "logit": 15.25130558013916,
+            "is_stop": false
+          }
+        ]
+      },
+      "first_stop": null,
+      "all_three_pairs_exact": true,
+      "artifact": "evidence/halo-q2-eos-diagnostic-20261010-r1/collected/q2/canonical-split.jsonl",
+      "sha256": "c10e04c5b5c003a8b4f61f61c6e89b1661dbb7465067ea03b77e6c340bcdf62b"
+    },
+    {
+      "name": "canonical-full",
+      "input": {
+        "event": "input",
+        "physical_ids_sha256": "8d9edb841505f9edd7fb50a414913265f69e8e372c80274aa95884bd17bfde1d",
+        "prompt_tokens": 9753,
+        "checkpoint_tokens": 9753,
+        "context": 262144,
+        "chunk": 2048,
+        "vocab": 248320,
+        "capture_decode_tokens": 0
+      },
+      "first_frontier": {
+        "event": "first_frontier",
+        "pair": 0,
+        "arm": "fresh",
+        "vocab": 248320,
+        "full_logits_sha256": "a31d990e09a2404865938aec1482aa604ce4318ad6c81aa7ff75b459da32d9a9",
+        "top_logits": [
+          {
+            "token": 760,
+            "logit": 22.333782196044922,
+            "is_stop": false
+          },
+          {
+            "token": 20043,
+            "logit": 21.012968063354492,
+            "is_stop": false
+          },
+          {
+            "token": 33807,
+            "logit": 18.355266571044922,
+            "is_stop": false
+          },
+          {
+            "token": 64075,
+            "logit": 16.837188720703125,
+            "is_stop": false
+          },
+          {
+            "token": 46348,
+            "logit": 16.445446014404297,
+            "is_stop": false
+          },
+          {
+            "token": 21436,
+            "logit": 16.26271629333496,
+            "is_stop": false
+          },
+          {
+            "token": 61566,
+            "logit": 15.912528991699219,
+            "is_stop": false
+          },
+          {
+            "token": 63343,
+            "logit": 14.623498916625977,
+            "is_stop": false
+          }
+        ]
+      },
+      "first_stop": null,
+      "all_three_pairs_exact": true,
+      "artifact": "evidence/halo-q2-eos-diagnostic-20261010-r1/collected/q2/canonical-full.jsonl",
+      "sha256": "f90938477274c176e278085f32b0e3189bf5ea2082ce4962c73110df32c388ba"
+    }
+  ],
+  "conclusions": [
+    "Identical saved IDs produce immediate EOS only after split9475, not full frontier",
+    "Full matched-frontier logits and tokens are exact for fresh/restored/capture-only arms",
+    "Canonical input also changes greedy output across prefill partitions",
+    "Neither KV corruption nor a kernel root cause is established by this diagnostic"
+  ],
+  "limits": [
+    "No task-quality score",
+    "No throughput claim",
+    "No EOS mask or forced answer applied",
+    "C2/C4 deferred by owner"
+  ],
+  "receipts": {
+    "independent-review": {
+      "path": "evidence/halo-q2-eos-diagnostic-20261010-r1/independent-review.json",
+      "sha256": "370dacfc045e06d20b0d6d1cfec3c33febf1cbe06ecec3010b3b1a114f621ad0"
+    },
+    "strong-closure": {
+      "path": "evidence/halo-q2-eos-diagnostic-20261010-r1/strong-closure.json",
+      "sha256": "554a99395cc760b733529f7947337061965485a77382e1a8e8d023292b7d270a"
+    },
+    "release": {
+      "path": "evidence/halo-q2-eos-diagnostic-20261010-r1/release.json",
+      "sha256": "9b901cab2b3cd95ff048da1ec1664cb0af370f381b5fff5716d39c1f7a599133"
+    },
+    "workload-strong-closure": {
+      "path": "evidence/halo-q2-eos-diagnostic-20261010-r1/workload-strong-closure.json",
+      "sha256": "1b42f429ae7b01cd023510baa6f872f59cdd052b0a3f4aa6ec3847916bb6696d"
+    },
+    "watcher-result": {
+      "path": "evidence/halo-q2-eos-diagnostic-20261010-r1/watcher-result.json",
+      "sha256": "b2f920c7ab122e034ecd8f60aa35c8bc29dd81cd517872a429868c9b82b9ab65"
+    },
+    "final-notifications": {
+      "path": "evidence/halo-q2-eos-diagnostic-20261010-r1/final-notifications.json",
+      "sha256": "24be18cc1b801cb46c0f0ec9067673a9ddd08eb6d903bd74d75b4d901a745453"
+    }
+  },
+  "future_grant": false
+}

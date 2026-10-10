@@ -28,14 +28,40 @@ manifest; this is not an independent upstream package provenance check.
 **91 observations repeat the same terminal screen.** The verifier eventually
 reports an unimportable `headless_terminal` module in all seven checks.
 
-The [offline receipt](validation/core19-r9-headless-offline-2026-10-10.json)
-narrows the investigation to terminal delivery/observation and generated task
-actions. It does not prove which caused the stuck state. A raw PTY recording is
-absent. A separately scoped, non-scoring terminal replay must inspect the
-delivered bytes, pane/process state and response to recovery before any repair
-is justified. Do not truncate commands, add a task-specific prompt or change
-the benchmark to obtain a pass. Token penalties would not by themselves detect
-repeated *tool observations* across requests.
+The subsequent [local transport replay](validation/headless-recorder-local-2026-10-10.json)
+reproduces a recorder deadlock with the same heredoc. It uses private tmux 3.5a
+and official, unmodified asciinema sources; only the destination filename is
+relocated. The quoted body is written as data and never executed.
+
+| Recorder | Exact 27,294-byte body received | Terminal responds after Ctrl-C |
+| --- | --- | --- |
+| None | Yes | Yes |
+| asciinema 2.2.0 | No | No |
+| asciinema 2.4.0 | Yes | Yes |
+
+Asciinema 2.2.0 can block writing pasted input while the child blocks writing
+echoed output. Upstream [PR 556](https://github.com/asciinema/asciinema/pull/556)
+fixes this mutual PTY blockage; [PR 569](https://github.com/asciinema/asciinema/pull/569)
+handles a subsequent nonblocking-write race. Original r9 logs confirm that
+recording started after an apt installation in a Bookworm task image.
+[Bookworm supplies 2.2.0](https://packages.debian.org/bookworm/asciinema), but
+r9 did not retain the installed version: attribution to that exact historical
+binary remains an inference. The local reproduction and its paired controls
+are direct evidence. All private processes and sockets were retired.
+
+The prepared [Harbor profile](../../config/core19-headless-no-recording.json)
+sets its existing `record_terminal_session=false` option. This removes the
+recorder and its installation from this path; pane logs and the native agent
+trajectory remain available. Model kwargs, summarization, command delivery,
+deadlines, task and verifier are preserved. The profile relocates only job
+output and the pinned task source. Mini's pinned CLI has no agent-kwargs
+passthrough, so this profile is consumed by the **original Harbor** command
+`harbor run --config PROFILE --yes`, under a newly admitted supervisor.
+It must be labeled as a recorder-disabled profile, not as the identical r9
+configuration. No new task run or score is claimed. No dependency was installed
+or benchmark source patched. Re-enabling recording requires a separately
+qualified fixed recorder; neither command truncation nor task-specific prompts
+are a remedy. Token penalties do not detect repeated tool observations.
 
 Core counters show 69,511 new PP tokens in 72.029 seconds and 260,626 TG tokens
 in 9,471.273 seconds. The 4,328-token difference from native completion usage
@@ -46,7 +72,7 @@ lifetime rate; a raw token/duration ratio is diagnostic only. Prometheus and
 core counters agree. Six additional thought-only empty completions and three
 loop log records also remain in this task's evidence. The final cancellation is
 the only recorded failed decode; it does not establish a preceding executor
-fault. The causal replay and terminal-state analysis remain open.
+fault. End-to-end verification of the recorder-disabled profile remains open.
 
 Sources retained locally under
 `evidence/halo-original-core19-q2-full-20261010-r9/`: independent review,
@@ -103,21 +129,44 @@ remains optional: reasoning still reaches its ceiling. Observed decode is
 quality and a repeatable cost estimate remain unassessed. No generated command
 is executed by the offline parser check.
 
-SQLite remains a distinct issue. With the saved **9765 physical IDs**, all
-nine fresh/restored/capture-only arms stop on their first decode without output,
-with identical full logits at matched 9475-token frontiers. The test does not
-retain the selected terminal ID or recreate the original generated checkpoint
-history. Cold HTTP uses **9753 IDs** and produces a nonempty answer with either
-binary. Offline decoding proves that both input vectors contain exactly the
-same rendered bytes: the first differing token spelling is at index 844,
-where two separate newlines correspond to one combined newline token.
+SQLite remains a distinct issue. The later
+[four-arm EOS diagnostic](validation/q2-eos-frontier-gpu-2026-10-10.json)
+varies token spelling and prefill boundary separately using unchanged c9f
+numerical libraries on `.157`. Chunk capacity is 2048 throughout.
 
-Token spelling and prefill boundaries must therefore be varied separately
-before attributing early EOS to either. Fresh/restored parity does not establish
-all cache histories are correct. Both short SQLite HTTP controls truncate their
-JSON at the deliberately reduced 256-token output cap; this does not qualify
-JSON behavior at Mini's original 16,384-token cap. The original Mini and Harbor
-remain unchanged. See the [source-bound receipt and raw evidence](validation/q2-corrections-gpu-2026-10-10.json).
+| Physical input | Intermediate boundary | First greedy token | Result |
+| --- | ---: | ---: | --- |
+| Saved 9765 IDs | 9475 | EOS 248044 | Immediate empty stop |
+| Same saved IDs | Full frontier | 760 | Nonempty 16-token prefix |
+| Canonical 9753 IDs | 9475 | 20043 | Nonempty 16-token prefix |
+| Same canonical IDs | Full frontier | 760 | Nonempty 16-token prefix |
+
+All three fresh/restored/capture-only pairs have exact full logits and tokens
+at matched frontiers in each arm. EOS is observed, never inferred from an empty
+array or masked. The saved full frontier selects token 760 at logit 17.8694,
+above EOS at 16.5804. Splitting at 9475 instead selects EOS at 17.7627, above
+token 760 at 16.2838. Thus prefill partition changes the numerical result before
+sampling; this evidence does not identify a faulty kernel or prove KV corruption.
+Canonicalization alone is not established as a repair, and compatible generated
+BPE history must not be discarded without qualification.
+
+The two spellings decode to exactly the same rendered bytes; their first
+difference is at index 844, where two separate newlines correspond to one
+combined newline token. Full task output and other generated cache histories
+remain unqualified. The earlier short SQLite HTTP controls truncated JSON at a
+deliberately reduced 256-token cap; neither those controls nor the new 16-token
+diagnostic qualifies Mini's 16,384-token answer contract. The four diagnostic
+commands, independent review, strong closure and three notices are complete.
+
+The [activation localization](validation/q2-eos-activations-gpu-2026-10-10.json)
+uses the retained observer ABI without changing numerical libraries. All
+attention and FFN rows for layers 0–2 are byte-identical. The first differing
+row is layer 3 attention: maximum absolute delta `1.3113e-6`, RMS delta
+`3.0523e-7`. By layer 47's FFN residual, the maximum delta is `1.2292`.
+Both final full-logit hashes exactly reproduce the previous factorial run,
+so the observation itself did not change those outcomes. This narrows the
+numerical investigation to attention before downstream amplification. The
+local sparse-query-isolation candidate is not promoted by this diagnostic.
 
 ## Completion evidence and prefill timer correction — October 9
 

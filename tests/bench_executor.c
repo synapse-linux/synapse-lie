@@ -100,7 +100,9 @@ lie_status lie_sequence_create(lie_model *m,lie_sequence **s,lie_error *e) {
 }
 lie_status lie_sequence_close(lie_sequence **s,lie_error *e) { (void)e; free((*s)->prompt);free(*s); *s=NULL; return LIE_OK; }
 lie_status lie_sequence_terminal_token(lie_sequence *s,int32_t *out,lie_error *e){
-    (void)s;(void)out;(void)e;return LIE_UNSUPPORTED;
+    (void)e;
+    if(s&&out&&s->m->mode==1){*out=s->step==7&&s->eos_policy==LIE_EOS_STOP?255:-1;return LIE_OK;}
+    return LIE_UNSUPPORTED;
 }
 lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *p,size_t n,lie_error *e) {
     (void)e; (void)p;
@@ -170,7 +172,9 @@ lie_status lie_sequence_configure(lie_sequence *s,const lie_generation_options *
     return o->abi_version==LIE_GENERATION_ABI?LIE_OK:LIE_INVALID;
 }
 lie_status lie_model_token_is_stop(lie_model *m, int32_t token, uint32_t *out, lie_error *e) {
-    (void)m; (void)token; (void)out; (void)e; return LIE_UNSUPPORTED;
+    (void)e;
+    if(m&&out&&m->mode==1){*out=token==255;return LIE_OK;}
+    return LIE_UNSUPPORTED;
 }
 lie_status lie_model_get_reasoning_format(lie_model *m, lie_reasoning_format *f, lie_error *e) {
     (void)m; (void)f; (void)e; return LIE_UNSUPPORTED;

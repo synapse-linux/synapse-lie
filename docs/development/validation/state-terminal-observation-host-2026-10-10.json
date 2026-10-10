@@ -1,0 +1,185 @@
+{
+  "schema": "synapse-lie.state-terminal-observation-host.v1",
+  "scope": "CPU-only C17 client and synthetic provider; ASan/UBSan/LeakSanitizer, no inference",
+  "sources": {
+    "tools/state-bench.c": "10b929bdaa2125c42e18009bd2a9d53241373dc0cc199e080257eaab306c3e75",
+    "tests/bench_executor.c": "daac6974e3fbbe24b984d8a69ffdce08d03954fb352d9498701e2d74c5fbee33",
+    "tests/test_state_bench_native.c": "e6ea7480cb269d223c282199cb1a90eea295312903f37241fd547f31ed6dd89c"
+  },
+  "commands": [
+    {
+      "path": "evidence/eos-frontier-host-20261010/build-walk/result.json",
+      "result": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build-penalties",
+          "--target",
+          "test-walk-bench",
+          "test-synthetic-gufo-bench-reference",
+          "-j2"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 53.625
+        },
+        "elapsed_s": 1.0585164856165648
+      }
+    },
+    {
+      "path": "evidence/eos-frontier-host-20261010/build01/result.json",
+      "result": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build-penalties",
+          "--target",
+          "test-synthetic-lie-bench",
+          "test-state-bench-native",
+          "--parallel",
+          "2"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 87.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 87.25
+        },
+        "elapsed_s": 2.1374454274773598
+      }
+    },
+    {
+      "path": "evidence/eos-frontier-host-20261010/build02/result.json",
+      "result": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build-penalties",
+          "--target",
+          "test-state-bench-native",
+          "--parallel",
+          "2"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 94.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 93.75
+        },
+        "elapsed_s": 1.0237872935831547
+      }
+    },
+    {
+      "path": "evidence/eos-frontier-host-20261010/test-walk/result.json",
+      "result": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build-penalties",
+          "-R",
+          "^corpus-walk-native-contract$",
+          "--output-on-failure"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 63.625
+        },
+        "elapsed_s": 3.2149884393438697
+      }
+    },
+    {
+      "path": "evidence/eos-frontier-host-20261010/test01/result.json",
+      "result": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build-penalties",
+          "--output-on-failure",
+          "-R",
+          "^state-capture-controls-native$"
+        ],
+        "child_exit_code": 8,
+        "exit_code": 8,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 56.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 59.875
+        },
+        "elapsed_s": 1.1251899162307382
+      }
+    },
+    {
+      "path": "evidence/eos-frontier-host-20261010/test02/result.json",
+      "result": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build-penalties",
+          "--output-on-failure",
+          "-R",
+          "^state-capture-controls-native$"
+        ],
+        "child_exit_code": 8,
+        "exit_code": 8,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 87.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 90.5
+        },
+        "elapsed_s": 1.0245723351836205
+      }
+    },
+    {
+      "path": "evidence/eos-frontier-host-20261010/test03/result.json",
+      "result": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build-penalties",
+          "--output-on-failure",
+          "-R",
+          "^state-capture-controls-native$"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 53.0
+        },
+        "elapsed_s": 1.1241209311410785
+      }
+    }
+  ],
+  "initial_failures_retained": [
+    "test01: LeakSanitizer sandbox ptrace restriction; rerun in permitted CPU environment",
+    "test02: descending-logit oracle omitted deliberately mutated token 23 in the negative capture fixture; corrected oracle"
+  ],
+  "final_checks": [
+    "test03: state-capture-controls-native passed",
+    "test-walk: corpus-walk-native-contract passed"
+  ],
+  "GPU_used": false
+}

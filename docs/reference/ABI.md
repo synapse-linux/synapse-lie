@@ -1883,6 +1883,20 @@ fields mean `stop`. Current host checks do not qualify original-weight fixed
 TG128 or change the retained physical 1M failure.
 
 
+## State diagnostic terminal observations
+
+The `--suite state` JSONL stream additionally emits `first_frontier` once for
+each pair/arm, before its first sample: full-logit SHA-256, vocabulary size and
+up to eight descending raw logits with token IDs and `is_stop`. A provider
+without stop-token metadata reports JSON null, not false. Ties retain ascending
+token ID. `decode_stop` records pair, arm, step, completed position, emitted count,
+result token and the actual observed `terminal_token` (null if unavailable).
+Matched state arms compare terminal identity as well as full logits and tokens.
+An exact restored pair can legitimately stop immediately; parity is not an
+answer-quality verdict. Observations neither mask EOS nor modify sampling and
+their work is outside the measured prefill interval. These additive diagnostic
+events do not change the executor or persisted-state ABI.
+
 ## Optional C17 SSD store contract
 
 `lie/store.h` owns a versioned prefix file representation and one asynchronous

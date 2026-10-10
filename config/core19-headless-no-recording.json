@@ -1,0 +1,38 @@
+{
+  "job_name": "lie-core19-headless-recorder-off",
+  "jobs_dir": "jobs",
+  "n_attempts": 1,
+  "n_concurrent_trials": 1,
+  "environment": {
+    "type": "docker",
+    "delete": true
+  },
+  "agents": [
+    {
+      "name": "terminus-2",
+      "model_name": "openai/qwen3.8-flash-next",
+      "override_timeout_sec": 10800,
+      "kwargs": {
+        "api_base": "http://127.0.0.1:8000/v1",
+        "enable_summarize": true,
+        "proactive_summarization_threshold": 8000,
+        "model_info": {
+          "max_input_tokens": 262144
+        },
+        "llm_kwargs": {
+          "api_key": "local",
+          "timeout": 10800
+        },
+        "record_terminal_session": false
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/smoke-r1/benchmark/tasks",
+      "task_names": [
+        "headless-terminal"
+      ]
+    }
+  ]
+}

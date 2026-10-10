@@ -44,6 +44,41 @@ static bool frontier(lie_sequence *s,float *out,unsigned vocab,lie_error *e){
     for(unsigned i=0;i<vocab;++i)if(!isfinite(out[i]))return false;
     return true;
 }
+/* A stopped pair can be numerically equal while producing no answer. Retain
+ * the actual first frontier and observed terminal ID instead of inferring EOS
+ * from an empty output array. This diagnostic never modifies the logits. */
+static const char *arm_name(unsigned arm){return arm==0?"fresh":arm==1?"restore":"capture_only";}
+static bool first_frontier(FILE *f,lie_model *m,const float *row,unsigned vocab,
+                           unsigned pair,unsigned arm){
+    unsigned top[8],count=0;
+    for(unsigned i=0;i<vocab;++i){
+        unsigned at=0;while(at<count&&row[top[at]]>=row[i])++at;
+        if(at==8)continue;
+        if(count<8)++count;
+        for(unsigned k=count-1;k>at;--k)top[k]=top[k-1];
+        top[at]=i;
+    }
+    char digest[65];if(!hash(row,(size_t)vocab*sizeof(*row),digest))return false;
+    json_object *j=event("first_frontier");num(j,"pair",pair);str(j,"arm",arm_name(arm));
+    num(j,"vocab",vocab);str(j,"full_logits_sha256",digest);
+    json_object *values=json_object_new_array();
+    for(unsigned k=0;k<count;++k){
+        json_object *v=json_object_new_object();num(v,"token",top[k]);
+        json_object_object_add(v,"logit",json_object_new_double(row[top[k]]));
+        uint32_t stop=0;lie_status rc=lie_model_token_is_stop(m,(int32_t)top[k],&stop,NULL);
+        json_object_object_add(v,"is_stop",rc==LIE_OK&&stop<=1?json_object_new_boolean(stop):NULL);
+        json_object_array_add(values,v);
+    }
+    json_object_object_add(j,"top_logits",values);return emit(f,j);
+}
+static bool stopped(FILE *f,unsigned pair,unsigned arm,unsigned step,
+                    const lie_decode_result *d,int32_t terminal){
+    json_object *j=event("decode_stop");num(j,"pair",pair);str(j,"arm",arm_name(arm));
+    num(j,"step",step);num(j,"position",d->position);num(j,"emitted",d->emitted);
+    json_object_object_add(j,"result_token",json_object_new_int(d->token));
+    json_object_object_add(j,"terminal_token",terminal>=0?json_object_new_int(terminal):NULL);
+    return emit(f,j);
+}
 static bool compare_frontier(FILE *f,const float *reference,const float *observed,
                              unsigned vocab,unsigned pair,unsigned arm,unsigned step){
     if(!memcmp(reference,observed,(size_t)vocab*sizeof(float)))return true;
@@ -201,7 +236,9 @@ int lie_state_bench_main(int argc,char **argv){
     for(unsigned pair=0;pair<3;++pair){
         bool sampled=pair==1&&!capture_decode;
         lie_generation_options gen={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(gen),.temperature=sampled?.7:0,.top_p=.9,.seed=123,.frequency_penalty=sampled?.1:0,.presence_penalty=sampled?.1:0};
-        lie_decode_result expected[STEPS]={0};unsigned count=0;uint64_t pp_ns=0,restore_ns=0,tail_ns=0,replay_ns=0,control_capture_ns=0;char hashes[3][65];
+        lie_decode_result expected[STEPS]={0};int32_t expected_terminal[STEPS];
+        for(unsigned k=0;k<STEPS;++k)expected_terminal[k]=-1;
+        unsigned count=0;uint64_t pp_ns=0,restore_ns=0,tail_ns=0,replay_ns=0,control_capture_ns=0;char hashes[3][65];
         for(unsigned arm=0;arm<(capture_control?3u:2u);++arm){
             bool restored=arm==1;
             if(lie_sequence_create(m,&s,&e)!=LIE_OK||lie_sequence_configure(s,&gen,&e)!=LIE_OK)goto done;
@@ -229,11 +266,19 @@ int lie_state_bench_main(int argc,char **argv){
             if(restored)tail_ns=ns()-start;else if(!arm)pp_ns+=ns()-start;
             for(unsigned step=0;step<=STEPS;++step){
                 if(interrupted||!frontier(s,row,mi.vocab_tokens,&e))goto done;
+                if(!step&&!first_frontier(f,m,row,mi.vocab_tokens,pair,arm))goto done;
                 float *reference=witness+(size_t)step*mi.vocab_tokens;
                 if(!arm)memcpy(reference,row,(size_t)mi.vocab_tokens*sizeof(float));
                 else if(!compare_frontier(f,reference,row,mi.vocab_tokens,pair,arm,step)){snprintf(e.message,sizeof(e.message),"state logits mismatch pair=%u arm=%u step=%u",pair,arm,step);goto done;}
                 if(step==STEPS||(step&&expected[step-1].stop)){if(!hash(witness,(size_t)(step+1)*mi.vocab_tokens*sizeof(float),hashes[arm]))goto done;break;}
                 lie_decode_result d={0};if(lie_sequence_decode(s,&d,&e)!=LIE_OK||d.emitted>1||d.stop>1||(!d.emitted&&!d.stop))goto done;
+                if(d.stop){
+                    int32_t terminal=-1;
+                    if(lie_sequence_terminal_token(s,&terminal,NULL)!=LIE_OK)terminal=-1;
+                    if(!stopped(f,pair,arm,step,&d,terminal))goto done;
+                    if(!arm)expected_terminal[step]=terminal;
+                    else if(terminal!=expected_terminal[step]){snprintf(e.message,sizeof(e.message),"state terminal token mismatch");goto done;}
+                }
                 if(!arm){expected[step]=d;count=step+1;}
                 else if(d.token!=expected[step].token||d.position!=expected[step].position||d.emitted!=expected[step].emitted||d.stop!=expected[step].stop){snprintf(e.message,sizeof(e.message),"state decode mismatch");goto done;}
             }
