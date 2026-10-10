@@ -1,0 +1,71 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-dsa-score-backing-performance.v1",
+  "recorded_at": "2026-10-10T09:30:00+00:00",
+  "host": "192.168.5.155",
+  "comparison": "One same-input original-Q2 C1 128K attempt comparing direct DSA top-k with a full-chunk score allocation against the same path with a 512-query score slab. The candidate did not produce a timed completion within the bench core deadline; there is no PP/TG result.",
+  "candidate": {
+    "run_id": "glm53-dsa-direct-topk-score512-core128k-155-20261010-r1",
+    "plan": "config/glm53-dsa-direct-topk-score512-core128k-155-20261010-r1-plan.json",
+    "plan_sha256": "b505679e692f90a2c9a60a1a381b32b87106fbacadd4ad7bb481fef8c5724aaa",
+    "build_record": "evidence/glm53-dsa-direct-topk-score512-r1-build.json",
+    "executable": ".deps/glm53-kyojin-kda-pair-bm256-r1/synapse-lie-bench",
+    "executable_sha256": "0cdbc71216def9686c704f33ef2fa506c46cc4a8b695fdea85f4b6500e34269b",
+    "comparison_executable_sha256": "289f198f883f4367515e87dbe0b4ff3c2ca3c7f481b0813c324d5a3fb9b962ab",
+    "geometry": {
+      "context_tokens": 131072,
+      "context_capacity": 131200,
+      "chunk_tokens": 2048,
+      "score_tile_queries": 512,
+      "score_passes_per_full_chunk": 4,
+      "score_workspace_bytes": 67174400,
+      "full_chunk_score_workspace_bytes": 268697600,
+      "score_workspace_reduction_percent": 75.0,
+      "tg_tokens": 128,
+      "cache": "off",
+      "repetitions": 1
+    },
+    "dispatch": "Direct existing F32 radix top-k remains active; each 2048-query chunk is scored and selected in four 512-query slabs. No numerical comparison is used to decide eligibility.",
+    "core_deadline_seconds": 900,
+    "admission_to_exit_seconds": 965.6,
+    "completed_parent_total_seconds": 478.725964214,
+    "lower_bound_candidate_total_latency_ratio": 1.8799899468,
+    "lower_bound_candidate_total_latency_increase_percent": 87.99899468,
+    "exit_code": 1,
+    "bench_error": "interrupted or core deadline exceeded",
+    "cpu_peak_celsius": 95.5,
+    "model_stats_unchanged": true,
+    "release_sha256": "a10bad8d175997894d36fbe5c3ff66084c4348200c0065158af44f7616427efb",
+    "collection_sha256": "b6c9caa424e25a73f7b960b074a8a7ef9313ef39daa58674f6a6cd3f84af54d1",
+    "strong_closure_file_sha256": "d8686fee68d8b54e62b68c73bf8e5ecaa519e3401b5408161f7503ae55a049bf",
+    "strong_closure_release_sha256": "a10bad8d175997894d36fbe5c3ff66084c4348200c0065158af44f7616427efb",
+    "artifacts": {
+      "bench": "evidence/glm53-dsa-direct-topk-score512-core128k-155-20261010-r1/bench.jsonl",
+      "bench_sha256": "119ef70b6ea1c1f65e5496ef3d8792c8dcf857877385c4a45b588b096b73f1e5",
+      "command": "evidence/glm53-dsa-direct-topk-score512-core128k-155-20261010-r1/command.json",
+      "postflight": "evidence/glm53-dsa-direct-topk-score512-core128k-155-20261010-r1/postflight.json",
+      "collection": "evidence/glm53-dsa-direct-topk-score512-core128k-155-20261010-r1/collection.json",
+      "release": "evidence/glm53-dsa-direct-topk-score512-core128k-155-20261010-r1/release.json",
+      "strong_closure": "evidence/glm53-dsa-direct-topk-score512-core128k-155-20261010-r1/strong-closure.json"
+    }
+  },
+  "result": "incomplete-benchmark-no-throughput-value",
+  "performance_screen": "Not retained as a measured speedup: the candidate failed to finish inside the 900-second core deadline, while the full-score direct-top-k parent completed in 478.725964214 seconds. Under the same submit-to-completion scope, candidate latency is therefore more than 1.8799 times the parent (>87.99% slower); this is a runtime/performance outcome, not a numerical-correctness rejection.",
+  "task_quality": "unassessed",
+  "numerical_diagnostics_binding": false,
+  "statistical_qualification": false,
+  "strong_closure": {
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true
+  },
+  "coordination": {
+    "host": ".155",
+    "host_strongly_closed": true,
+    "157_used": false,
+    "157_future_grant": false
+  }
+}

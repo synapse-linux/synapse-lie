@@ -9066,3 +9066,16 @@ retained as a diagnostic, not a performance gate. Task quality is unassessed,
 and this one sample is not statistical qualification. Keep the direct path
 opt-in and proceed to bounded score backing; final task evaluation remains at
 the end. [Exact timings, plan, raw output and closure](../config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json).
+
+## GLM Kyojin port: bounded DSA score backing did not complete — 2026-10-10 UTC
+
+A 512-query score slab cuts the planned 128K F32 score buffer from 268.7 MB
+to 67.2 MB, but splits each 2048-query chunk into four score/select passes.
+The original-Q2 C1 request exceeded its 900-second core deadline and exited
+1 before producing a timed result, so there is no PP/TG value. The saved
+full-score direct-top-k parent completed in 478.726 seconds, making this
+candidate's total latency greater than 1.88x the parent under the same scope.
+This is a runtime/performance outcome, not a correctness-filter decision; keep score tiling disabled in the
+composite. `.155` closure verified no KFD clients, released lease and unchanged
+model stats; `.157` was not used. Continue with Kyojin's split-key DSA decode,
+which targets the unchanged TG path. [Plan and raw timeout/closure record](../config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json).

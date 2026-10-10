@@ -293,3 +293,30 @@ NON USE of `.157` for Q2/main's `halo-original-core19-q2-full-20261010-r9`
 only; this grants no future access. The
 [machine-readable roadmap](../config/glm53-kyojin-port-roadmap.json) records
 source-to-LIE mappings, dependencies and the nonbinding diagnostic policy.
+
+## Bounded DSA score backing attempt — 2026-10-10 UTC
+
+The direct-top-k path was rebuilt with a 512-query score slab for the fixed
+128K C1 input. This reduces the planned F32 score allocation from 268,697,600
+to 67,174,400 bytes (75%), while scoring and selecting each 2048-query chunk
+in four slabs. The original-model request did not finish within the bench's
+900-second core deadline (`interrupted or core deadline exceeded`, exit 1),
+so it supplies no PP/TG value. The full-score direct-top-k parent completed in
+478.726 seconds; therefore the slab candidate's total latency is over 1.88x
+the parent under the same submit-to-completion scope. This is a
+performance/runtime screen of the memory policy, not
+a numerical rejection; keep the 512-query option off and do not use this
+candidate as the composite. Strong closure on `.155` passed, KFD was empty,
+the original lease is free, and model stats did not change. `.157` was not
+used. [Plan, raw timeout, collection and closure](../config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json).
+
+Next source import moves to Kyojin's split-key DSA decode. Its useful
+shape-specific idea is to divide one token's selected-key set across programs,
+write per-split softmax `(m,l,acc)` state, and combine it, rather than making
+one CTA per head walk all selected keys serially. LIE can keep its original
+F16 latent/selection contract and C17-owned scratch/state while adapting the
+key split and reduction. The first original-model screen stays on `.155`,
+using the fixed 128K C1/TG128 profile and the saved direct-top-k binary as
+the prefill-compatible control. Output differences remain diagnostic; only
+a completed timed request yields performance numbers. Source targets are
+`dsa.hip.inc`, `session.c`, and the GLM decode scratch layout.

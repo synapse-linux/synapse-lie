@@ -2,7 +2,7 @@
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
   "created_at": "2026-10-10T07:27:28.549666+00:00",
-  "status": "kda-moe-dsa-direct-topk-measured-next-bounded-score-backing",
+  "status": "kda-moe-dsa-direct-topk-measured-score512-timeout-next-decode-split",
   "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
   "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
   "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
@@ -108,7 +108,7 @@
     {
       "id": "long_context_dsa",
       "order": 3,
-      "status": "partial-positive-single-sample-quality-unassessed",
+      "status": "direct-topk-positive-bounded-score-timeout-quality-unassessed",
       "phase": "prefill",
       "depends_on": [
         "composite_kda",
@@ -126,8 +126,8 @@
         "src/models/glm53/qwen_latent_prefill.hip.cpp"
       ],
       "deliverable": "Larger reusable query/key score tile and bounded score/select/attention pipeline for fixed 128K.",
-      "present_state": "Original-format 64x128 WMMA score tile and direct existing F32 radix top-k are connected. The direct path skips WMMA preview, key-max threshold and exact F32 score recomputation. On .155, one 128K C1 sample gives PP +8.04%, TTFT -7.34% and total -7.14% versus the same tile with preview/refinement; decode source is unchanged. First generated-token difference is index78, diagnostic only; task quality is unassessed. Bounded score backing and final task evaluation remain.",
-      "measurement": "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json; one complete original-model C1 sample at128K against the saved same-host 64x128 scorer with exact refinement; not statistical qualification.",
+      "present_state": "Original-format 64x128 WMMA score tile and direct existing F32 radix top-k are connected. The direct path skips WMMA preview, key-max threshold and exact F32 score recomputation. On .155, one 128K C1 sample gives PP +8.04%, TTFT -7.34% and total -7.14% versus the same tile with preview/refinement; decode source is unchanged. First generated-token difference is index78, diagnostic only; task quality is unassessed. A 512-query score slab reduced the planned score allocation 75% but exceeded the 900-second core deadline without a timed completion; leave it disabled. Move next to split-key DSA decode; final task evaluation remains at the end.",
+      "measurement": "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json records the completed 128K direct-top-k gain. config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json records the separate 512-query backing timeout; neither run is statistical qualification.",
       "evidence": [
         "cmake/glm53/CMakeLists.txt",
         "src/models/glm53/index_scores_wmma.hip.inc",
@@ -137,13 +137,16 @@
         "config/glm53-dsa-m64n128-155-20261010-r1-results.json",
         "src/models/glm53/index_select_batch.hip.inc",
         "evidence/glm53-dsa-direct-topk-r1-build.json",
-        "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json"
+        "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json",
+        "config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json",
+        "evidence/glm53-dsa-direct-topk-score512-r1-build.json",
+        "config/glm53-dsa-direct-topk-score512-core128k-155-20261010-r1-plan.json"
       ]
     },
     {
       "id": "decode_verify_kernels",
       "order": 4,
-      "status": "planned",
+      "status": "next-source-import",
       "phase": "decode-and-short-query-verify",
       "depends_on": [
         "composite_kda"
@@ -163,8 +166,8 @@
         "src/models/glm53/qwen_dense.hip.cpp"
       ],
       "deliverable": "Separate short-query split-key attention and useful original-weight projection/shape policies.",
-      "present_state": "Native Q8 integer arithmetic already present; no decode change in measured matrix/IQ2 candidate.",
-      "measurement": "AR TG against saved AR reference; report PP separately; do not count speculative output as AR."
+      "present_state": "Native Q8 integer arithmetic already present; no decode change in measured matrix/IQ2 candidate. Kyojin's DSA split kernel spreads one token's selected keys over programs, writes per-split softmax max/normalizer/latent accumulator and combines them. LIE currently uses one CTA per head to walk selected keys serially in src/models/glm53/dsa.hip.inc. Next port keeps the original F16 latent and selected-ID representation and adds bounded C-owned split scratch.",
+      "measurement": "One completed original-Q2 128K C1/TG128 screen on .155 against the saved direct-top-k profile; report PP and TG separately. Numerical/output differences are diagnostics, not eligibility gates. Do not count speculative output as AR."
     },
     {
       "id": "glm_mtp",
@@ -234,7 +237,8 @@
       "glm53-q2down-bm256-core16k-155-20261010-r1",
       "glm53-q2down-bm256-core128k-155-20261010-r1",
       "glm53-dsa-m64n128-core128k-155-20261010-r1",
-      "glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1"
+      "glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1",
+      "glm53-dsa-direct-topk-score512-core128k-155-20261010-r1"
     ],
     "performance_windows_strongly_closed": true,
     "future_157_grant": false
@@ -242,6 +246,7 @@
   "new_inference_code": true,
   "new_gpu_result": true,
   "latest_result": "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json",
+  "latest_experiment": "config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json",
   "same_host_porting_checkpoint": {
     "host": ".155",
     "candidate_binary_sha256": "289f198f883f4367515e87dbe0b4ff3c2ca3c7f481b0813c324d5a3fb9b962ab",
