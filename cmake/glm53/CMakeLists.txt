@@ -38,7 +38,7 @@ option(LIE_GLM53_INDEX_KEYMAX_PARALLEL "Experimental parallel pooled-key maximum
 option(LIE_GLM53_INDEX_SCORE_TILE512 "Experimental bounded long-context DSA score backing" OFF)
 option(LIE_GLM53_Q8_PLACEMENT_FIXTURE "Build original-weight Q8 placement component" OFF)
 option(LIE_GLM53_INDEX_ROW4 "Experimental exact-order F32 four-row DSA prefill scorer" OFF)
-option(LIE_GLM53_DECODE_INDEX_WAVE "Experimental exact-order wave index scorer for decode" OFF)
+option(LIE_GLM53_DECODE_INDEX_WAVE "Measured eight-wave F32 head scorer for single-token DSA decode (OFF selects scalar control)" ON)
 option(LIE_GLM53_DSA_DECODE_SPLIT "Experimental split-key DSA latent decode with partial softmax combine" OFF)
 option(LIE_GLM53_PV_SUM_IN_PV "Experimental sparse attention PV normalization reuse" OFF)
 option(LIE_GLM53_PV_PACKED_PROBS "Experimental paired F16 sparse PV probability stores" OFF)

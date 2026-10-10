@@ -2,7 +2,7 @@
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
   "created_at": "2026-10-10T07:27:28.549666+00:00",
-  "status": "decode-index-wave-promising-single-sample; imports-not-yet-composed",
+  "status": "decode-index-wave-default-on-after-promising-single-sample; imports-not-yet-composed",
   "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
   "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
   "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
@@ -146,7 +146,7 @@
     {
       "id": "decode_verify_kernels",
       "order": 4,
-      "status": "split-key-measured-flat; wave-scorer-promising-single-sample",
+      "status": "wave-scorer-default-on-after-one-shot; split-key-measured-flat",
       "phase": "decode-and-short-query-verify",
       "depends_on": [
         "composite_kda"
@@ -168,7 +168,7 @@
         "src/models/glm53/qwen_dense.hip.cpp"
       ],
       "deliverable": "Separate short-query split-key attention and useful original-weight projection/shape policies.",
-      "present_state": "The opt-in split-key latent-attention port is built and measured: at 128K its one-shot TG change is +0.31% and total time +0.81% versus the saved direct-top-k parent, so this sample shows no practical gain. The separate existing eight-wave index scorer was then measured alone with split-key OFF: TG +12.00%, PP +0.55%, TTFT -0.53%, total -0.76%. All 128 output IDs matched in the wave sample as a diagnostic only; task quality remains unassessed. Keep the wave profile as the leading opt-in decode candidate and compose selected prefill imports before final integration. Numerical/ID checks do not decide performance eligibility.",
+      "present_state": "The opt-in split-key latent-attention port is built and measured: at128K its one-shot TG change is +0.31% and total time +0.81% versus the saved direct-top-k parent, so this sample shows no practical gain. The separate existing eight-wave index scorer was measured alone with split-key OFF: TG +12.00%, PP +0.55%, TTFT -0.53%, total -0.76%. All128 output IDs matched in the wave sample as a diagnostic only; task quality remains unassessed. The GLM CMake default now selects the wave path, and LIE_GLM53_DECODE_INDEX_WAVE=OFF retains the scalar control. One sample does not establish the full context curve; compose selected imports before final integration. A fresh Release build with no wave override confirms that new CMake builds select wave ON; its executable is byte-identical to the measured binary.",
       "measurement": "Split-key: config/glm53-dsa-decode-split-155-20261010-r1-results.json. Wave scorer: config/glm53-dsa-decode-wave-155-20261010-r2-results.json, one original-antirez-Q2 C1 128K sample on .155 against saved direct-top-k with identical physical IDs, chunk2048/TG128/cache off. Both windows have independent strong closure. One sample is not statistical qualification."
     },
     {
@@ -258,7 +258,8 @@
   "latest_result": "config/glm53-dsa-decode-wave-155-20261010-r2-results.json",
   "latest_experiment": "config/glm53-dsa-decode-wave-155-20261010-r2-results.json",
   "candidate_under_test": {
-    "build": "evidence/glm53-dsa-decode-wave-r1-build.json",
+    "build": "evidence/glm53-dsa-decode-wave-default-r1-build.json",
+    "build_record_sha256": "29a7c8791bc6df9b1b9f52c5f1f9a0580de27fb338e3850057a35ad783550921",
     "binary_sha256": "f1296708a046304c7f3027751f7446f4bd5acbdcc74e7b6013551a3d01e7afbf",
     "plan": "config/glm53-dsa-decode-wave-core128k-155-20261010-r2-plan.json",
     "result": "config/glm53-dsa-decode-wave-155-20261010-r2-results.json"

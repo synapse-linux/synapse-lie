@@ -107,5 +107,14 @@
   },
   "task_quality": "unassessed",
   "statistical_qualification": false,
-  "numerical_diagnostics_binding": false
+  "numerical_diagnostics_binding": false,
+  "configuration_promotion": {
+    "cmake_default": "ON",
+    "override": "LIE_GLM53_DECODE_INDEX_WAVE=OFF selects the scalar control",
+    "fresh_default_build_record": "evidence/glm53-dsa-decode-wave-default-r1-build.json",
+    "fresh_default_build_record_sha256": "29a7c8791bc6df9b1b9f52c5f1f9a0580de27fb338e3850057a35ad783550921",
+    "fresh_default_executable_sha256": "f1296708a046304c7f3027751f7446f4bd5acbdcc74e7b6013551a3d01e7afbf",
+    "byte_identical_to_measured_executable": true,
+    "integration_tests_run": false
+  }
 }

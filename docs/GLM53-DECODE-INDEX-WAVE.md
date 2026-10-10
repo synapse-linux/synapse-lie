@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM decode index-score wave candidate
 
-`LIE_GLM53_DECODE_INDEX_WAVE` is an explicit default-OFF candidate for the
-single-token DSA index-score step. It reuses LIE's existing F32 prefill wave
-scorer with a one-token launch. The C17 session and its score/selection
-buffers are unchanged; the original scalar scorer remains the control.
+`LIE_GLM53_DECODE_INDEX_WAVE` selects the eight-wave scorer for the
+single-token DSA index-score step and is now ON by default in the GLM CMake
+profile after an original-model performance screen. Set it OFF to select the
+scalar control. It reuses LIE's existing F32 prefill wave scorer with a
+one-token launch; the C17 session and score/selection buffers are unchanged.
 Kyojin's pinned few-query indexer motivates moving work across heads, but its
 F16 query, head weights and score boundary are not imported here.
 
@@ -27,9 +28,16 @@ At 128K, the single sample produced 289.671 PP and 9.008 TG tok/s, TTFT
 observed +0.55% PP, +12.00% TG, −0.53% TTFT and −0.76% total time. This is a
 promising decode result, not statistical qualification. All 128 output IDs
 matched the parent in this sample; that remains a diagnostic, and task quality
-is unassessed. The scorer remains opt-in until it is composed with the other
-selected imports and evaluated at the final integration stage. Numerical and
-fixture results are retained for diagnosis, not used as performance vetoes.
+is unassessed. This one-shot result supports the current GLM CMake default but
+does not establish performance at every context. The scalar path remains
+selectable with `OFF`; the final curve will show whether a context-specific
+dispatch is useful. Numerical and fixture results are retained for diagnosis,
+not used as performance vetoes.
+
+A fresh GLM CMake configure with no wave override now resolves the option to
+ON. Its compile-only Release executable is byte-identical to the explicitly
+ON binary used for the rate sample.
+[Default-build record](../evidence/glm53-dsa-decode-wave-default-r1-build.json).
 
 The first sandboxed runner attempt exited 1 before lease acquisition because
 that namespace hid `/dev/kfd`; it started no model process and did not advance
@@ -49,10 +57,11 @@ and 18 rather than 9 VGPRs. Occupancy, shuffles, selector cost and memory
 traffic still determine the measured result.
 
 A read-only SSH probe to `.155` and two later retries all exited 255 with port
-22 `Connection refused`.
-The fixture was therefore neither staged nor run; no GPU lease or model was
-opened. The local fixture executable and assembly remain under the persistent
-ignored `.deps/` and `run/` trees for the next coordinated functional window.
+22 `Connection refused`, so the exact score-buffer fixture remains unrun. The
+separate original-model rate sample above was run and strongly closed on
+`.155`; it is not an exact score-buffer comparison. The local fixture
+executable and assembly remain under the persistent ignored `.deps/` and
+`run/` trees for the final functional/integration stage.
 
 For long-context decode, the selector has a separate boundary: at 131,076
 visible tokens it switches from resident 32,768-key radix selection to a

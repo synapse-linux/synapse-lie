@@ -9102,10 +9102,13 @@ change against the saved direct-top-k parent, with identical 128K physical
 input IDs. One C1 sample gives TG 9.008 versus 8.043 tok/s (+12.00%), PP
 +0.55%, TTFT −0.53% and total time −0.76%. All128 sampled output IDs match,
 which is recorded only as a diagnostic; task quality remains unassessed and
-the result is not statistical qualification. Keep wave scoring as the leading
-opt-in decode profile and combine it with selected prefill imports before the
-final integration/task stage. The first sandbox invocation exited 1 before
-lease acquisition because `/dev/kfd` was hidden; the frozen host-level r2
+the result is not statistical qualification. The GLM CMake default now uses
+the wave scorer, with `LIE_GLM53_DECODE_INDEX_WAVE=OFF` retaining the scalar
+control. A fresh Release configure with no override produces an executable
+byte-identical to the measured explicit-ON binary. Combine it with selected
+prefill imports before the final integration/task stage. The first sandbox
+invocation exited 1 before lease acquisition because `/dev/kfd` was hidden;
+the frozen host-level r2
 retry completed and independently closed with KFD empty and the original
 lease free. `.157` was not used. [Build, exact plans, raw timings and
 closures](../config/glm53-dsa-decode-wave-155-20261010-r2-results.json).

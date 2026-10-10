@@ -176,9 +176,12 @@ with lane shuffles. The matched 128K C1 sample against the saved direct-top-k
 parent observed TG 9.008 versus 8.043 tok/s (+12.00%), PP +0.55%, TTFT −0.53%
 and total time −0.76%. All128 output IDs matched in this run, as a diagnostic
 only. This is the strongest decode result so far, but one sample cannot
-separate kernel gain from run variation. Keep the wave path as the leading
-opt-in decode candidate for the next composite; defer statistical repetition,
-full-curve work and task evaluation until the source imports are composed.
+separate kernel gain from run variation. The GLM CMake profile now selects the
+wave path by default, with the scalar control available through
+`LIE_GLM53_DECODE_INDEX_WAVE=OFF`. Use the wave path in the next composite;
+defer statistical repetition, full-curve work and task evaluation until the
+source imports are composed. A fresh no-override Release configure resolves
+wave ON and reproduces the measured executable byte-for-byte.
 [Result, exact plans, raw sample and closures](../config/glm53-dsa-decode-wave-155-20261010-r2-results.json).
 
 ## What is actually connected
@@ -188,7 +191,7 @@ full-curve work and task evaluation until the source imports are composed.
 | BF16 and F32 router matrices | Matrix paths enabled for prefill; decode uses its existing entries | Preserve these imports in one reproducible candidate profile; select dense tiles by the actual original-weight shapes. |
 | IQ2 gate/up and Q2 down | IQ2 paired gate/up BM256 and opt-in single-matrix Q2-down BM256 are connected. The latter is mixed by context (PP −3.19% at 16K, +1.06% at 128K in one sample). | Complete the routed bundle and choose the context/shape dispatch only after the other prefill imports; decode remains separate. |
 | Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point | Keep it in the composite while importing the native MoE schedule; retain the separate decode route and measure both rates. |
-| DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep both score/refinement policies opt-in; retain split-key as a measured alternative, and compose the wave scorer with the selected prefill imports before final integration/task evaluation. |
+| DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep score/refinement policies independently selectable; retain split-key as a measured alternative, and compose the default wave scorer with selected prefill imports before final integration/task evaluation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
 | mHC / residual operations | Owned graph and decode numerical ports connected | Fold only remaining demonstrated adjacent work while preserving the original weights and phase policy. |
 | GLM MTP | Original embedded layer 45 is catalogued; provider entries return `LIE_UNSUPPORTED` | Predictor, target verification, accepted-prefix state commit and benchmark integration remain to implement. |
