@@ -978,9 +978,9 @@ prefill timer and TTFT. The runner exited0, independent rate review exited0,
 and closure verified the lease release and collected hashes. This is much
 slower than earlier 128K observations and is only the first arm, so it does
 not establish a chunk effect. Output IDs are retained as diagnostics without
-a quality gate. GPU edge reached97 C in manual samples; the runner only
-monitored CPU temperature, so its thermal guard is being extended to AMD
-hwmon before the paired 4096 arm. The pair uses the frozen 131,072 IDs, the same
+a quality gate. GPU edge reached97 C in manual samples. The runner now polls
+both k10temp and all amdgpu hwmon inputs against the same 98 C guard, and its
+new fixture covers both sensors. The paired 4096 arm uses the frozen 131,072 IDs, the same
 executable, C1, TG128, warmups0, repetitions1 and cache RAM0. The matched
 4096 arm remains to be run on `.155` under the current GLM reservation.
 [First-arm receipt and rates](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-2048/summary.json).

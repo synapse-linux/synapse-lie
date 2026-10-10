@@ -54,6 +54,19 @@ def identity(pid):
         return dict(pid=pid,start=int(s[19]),group=int(s[2]),state=s[0])
     except FileNotFoundError:return None
 
+def read_thermal_sensors(root=Path('/sys/class/hwmon')):
+    """Return all CPU package and AMD GPU temperature readings in Celsius."""
+    cpu=[];gpu=[]
+    for device in sorted(root.glob('hwmon*')):
+        try:name=(device/'name').read_text().strip()
+        except OSError:continue
+        target=cpu if name=='k10temp' else gpu if name=='amdgpu' else None
+        if target is None:continue
+        for sensor in sorted(device.glob('temp*_input')):
+            try:target.append(int(sensor.read_text().strip())/1000.0)
+            except (OSError,ValueError):continue
+    return cpu,gpu
+
 def validate_command(p):
     """Keep the historic short-window contract; pin the new long C1 workload."""
     assert p['host']=='192.168.5.155'
@@ -129,11 +142,11 @@ def main():
         accessible_render=[str(node) for node in render_nodes if node.is_char_device() and os.access(node,os.R_OK|os.W_OK)]
         assert accessible_render, 'DRM render device is absent or inaccessible'
         owners=sorted(int(x) for x in os.listdir('/sys/class/kfd/kfd/proc'))
-        temps=[]
-        for d in Path('/sys/class/hwmon').glob('hwmon*'):
-            if (d/'name').read_text().strip()=='k10temp':temps += [int(t.read_text())/1000 for t in d.glob('temp*_input')]
-        assert temps and max(temps)<=p['cpu_limit_celsius'],('Thermal guard',temps)
-        return dict(at=now(),boot=boot,kfd_device=str(kfd),render_devices=accessible_render,kfd_clients=owners,cpu_celsius=temps)
+        cpu_temps,gpu_temps=read_thermal_sensors()
+        assert cpu_temps and max(cpu_temps)<=p['cpu_limit_celsius'],('CPU thermal guard',cpu_temps)
+        assert gpu_temps and max(gpu_temps)<=p['cpu_limit_celsius'],('GPU thermal guard',gpu_temps)
+        return dict(at=now(),boot=boot,kfd_device=str(kfd),render_devices=accessible_render,
+                    kfd_clients=owners,cpu_celsius=cpu_temps,gpu_celsius=gpu_temps)
     pre=probe();save('preflight.json',pre);assert not pre['kfd_clients']
     for name,h in p['source'].items():assert digest(ROOT/name)==h,name
     for name,h in p.get('external_source',{}).items():assert digest(Path(name))==h,name
@@ -157,13 +170,13 @@ def main():
             with registry.open('a') as f:f.write(json.dumps(obj,separators=(',',':'))+'\n');f.flush();os.fsync(f.fileno())
         admit=dict(event='admit',run_id=p['run_id'],at=now(),boot=p['boot'],lease=lease,supervisor=identity(os.getpid()),plan_sha256=digest(plan_path),preflight=current)
         save('admission.json',admit);event(admit)
-        reason=None;cpu=[]
+        reason=None;cpu=[];gpu=[]
         with (out/'command.stdout').open('xb') as stdout,(out/'command.stderr').open('xb') as stderr:
             child=subprocess.Popen(command,cwd=ROOT,stdout=stdout,stderr=stderr,start_new_session=True,env=os.environ|p.get('environment',{}))
             ident=identity(child.pid);save('child.json',ident);start=time.monotonic()
             try:
                 while child.poll() is None:
-                    obs=probe();cpu+=obs['cpu_celsius']
+                    obs=probe();cpu+=obs['cpu_celsius'];gpu+=obs['gpu_celsius']
                     assert all(pid==child.pid for pid in obs['kfd_clients']),'Foreign KFD owner observed'
                     if time.monotonic()-start>p['timeout_seconds']:raise TimeoutError('GLM GPU window timeout')
                     time.sleep(0.1)
@@ -178,7 +191,8 @@ def main():
         save('command.json',dict(command=command,environment=p.get('environment',{}),
                                  instrumentation=p.get('instrumentation','none'),
                                  exit_code=rc,guard_reason=reason,
-                                 cpu_peak=max(cpu) if cpu else None,finished=now()))
+                                 cpu_peak=max(cpu) if cpu else None,
+                                 gpu_peak=max(gpu) if gpu else None,finished=now()))
         assert identity(child.pid) is None
         groups=[x for d in Path('/proc').iterdir() if d.name.isdecimal() if (x:=identity(int(d.name))) and x['group']==child.pid];assert not groups
         after=probe();save('postflight.json',after)

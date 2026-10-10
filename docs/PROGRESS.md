@@ -9906,6 +9906,6 @@ TTFT 915.42 s, total 931.87 s and the gap from prefill timing to TTFT was 221.82
 Workload and independent review both exit0, the exact physical IDs and all
 closure hashes verify, and no output-quality gate was applied. This is not a
 chunk comparison: the 4096 arm remains. Manual GPU edge samples peaked at 97 C;
-the runner's original guard monitored CPU only, so AMD hwmon temperature checks
-are being added before the next arm. The first receipt is retained at
+the runner now polls both CPU and AMD GPU hwmon temperatures against the 98 C
+guard, with a unit fixture for those inputs. The first receipt is retained at
 [`glm53-kyojin-chunk-128k-155-20261010-r1-2048`](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-2048/summary.json).

@@ -6,6 +6,7 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import tempfile
 import unittest
 
 
@@ -58,6 +59,23 @@ def chunk_compare_plan(chunk):
 
 
 class LongPlanTest(unittest.TestCase):
+    def test_thermal_reader_collects_cpu_and_all_gpu_inputs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            cpu = root / "hwmon0"
+            gpu = root / "hwmon1"
+            unrelated = root / "hwmon2"
+            for directory, name in ((cpu, "k10temp"), (gpu, "amdgpu"),
+                                    (unrelated, "nvme")):
+                directory.mkdir()
+                (directory / "name").write_text(name)
+            (cpu / "temp1_input").write_text("95750\n")
+            (gpu / "temp1_input").write_text("97000\n")
+            (gpu / "temp2_input").write_text("98000\n")
+            (unrelated / "temp1_input").write_text("50000\n")
+            self.assertEqual(RUNNER.read_thermal_sensors(root),
+                             ([95.75], [97.0, 98.0]))
+
     def test_both_frozen_points(self):
         for point in RUNNER.LONG_POINTS:
             with self.subTest(point=point):
