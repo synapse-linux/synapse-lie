@@ -7,11 +7,15 @@ Kyojin's inter-off tile. It stages Q/K gate-rebased vectors in 32-dimension
 segments, computes four diagonal and six off-diagonal 16x16 tiles, and performs
 block-16 inversion in the same CTA. It replaces three launches with one per
 KDA operator invocation (not per 64-token chunk); F32 lower workspace and the
-2048-token outer chunk remain unchanged. The code uses scalar float4 FMA,
-not WMMA/MFMA, and applies diagonal beta after the dot as upstream does; both
-the numerical delta and roughly 34 KiB LDS requirement are recorded. The
-candidate is default OFF, unbuilt and unmeasured. No integration or GPU tests
-were run before the import bundle is complete.
+2048-token outer chunk remain unchanged. A source-only review found that the
+first draft reused the left gate factor for right-hand diagonal keys and read
+128 dimensions through a 36-float LDS row. Both are corrected: diagonal dots
+now stage reciprocal gate factors and consume one 32-dimension segment at a
+time. The code still uses scalar float4 FMA rather than WMMA/MFMA and applies
+diagonal beta after the dot as upstream does; the remaining arithmetic drift
+and roughly 34 KiB LDS requirement are recorded. The candidate is default OFF,
+unbuilt and unmeasured. No integration or GPU tests were run before the import
+bundle is complete.
 
 ## GLM MTP predictor weight views imported — 2026-10-10 UTC
 

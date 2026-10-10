@@ -360,14 +360,17 @@ computes all six off-diagonal tiles, then overlays LDS for the block-16 solve.
 It replaces separate `intra`, `kda_inter_off_kernel`, and `inverse_block16`
 launches with one CTA per (head, 64-token chunk). The 2048-token outer chunk,
 F32 lower workspace and decode path remain unchanged. Its LDS union is about
-34 KiB. This source has not been
-compiled or measured; it uses scalar float4 FMA accumulation rather than
+34 KiB. A static review caught and fixed two source issues before compilation:
+the first draft used the same gate direction on both diagonal operands, and
+read the 128-wide vector through a 36-float LDS row. The current candidate
+stages reciprocal left/right gate factors one 32-dimension segment at a time.
+It remains uncompiled and unmeasured, uses scalar float4 FMA rather than
 WMMA/MFMA, and applies diagonal beta after the dot as upstream does while the
-baseline applies it inside each dimension product. That arithmetic difference
-is a diagnostic, not a reason to skip performance measurement. The expected
-two-launch reduction is per KDA operator invocation, since each grid already
-covers all 64-token chunks. Measure the fixed 16K/128K points after the source
-bundle is complete; runtime benefit remains unknown.
+baseline applies it inside each dimension product. Those arithmetic and
+performance differences remain diagnostics. The expected two-launch reduction
+is per KDA operator invocation, since each grid already covers all 64-token
+chunks. Measure the fixed 16K/128K points after the source bundle is complete;
+runtime benefit remains unknown.
 
 Keep the original antirez inputs and LIE's BF16 `Aqk`/`Akk` output boundaries.
 Review the tiled source translation as a bundle before compiling it. Keep the

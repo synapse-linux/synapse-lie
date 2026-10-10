@@ -53,12 +53,9 @@ __global__ __launch_bounds__(NTH) void kda_intra_off_inverse_kernel(
     beta += bos * HV + i_hv;
 
     __shared__ KdaFusedPrepUnion shared;
-    float (*sA)[16][LDP] = shared.prep.sA; // off blocks use slots 0..5; diagonal block 0 uses 6..7
-    float (*sB)[LDP] = shared.prep.sB;     // earlier rows for the six off-diagonal tiles
+    float (*sA)[16][LDP] = shared.prep.sA; // six off-diagonal rows, then four diagonal Q/K pairs
+    float (*sB)[LDP] = shared.prep.sB;     // off-diagonal key rows, then diagonal key rows
     const int tid = threadIdx.x;
-    const int r = tid >> 2, p = tid & 3;
-    const int row = tc0 + r;
-    const bool rv = row < T;
 
     // one wave instruction reads whole rows: lane covers k = 4*lane .. +3, wave w rows w, w+8, ..
     const int lane = tid & 31, wv = tid >> 5;
@@ -79,9 +76,11 @@ __global__ __launch_bounds__(NTH) void kda_intra_off_inverse_kernel(
     }
     const int x = tid >> 4, jj = tid & 15;
     // blocks: 0:(1,0) 1:(2,0) 2:(2,1) 3:(3,0) 4:(3,1) 5:(3,2)
-    float aq[6], ak[6];
+    float aq[6], ak[6], aqd[4], akd[4];
 #pragma unroll
     for (int b = 0; b < 6; ++b) { aq[b] = 0.f; ak[b] = 0.f; }
+#pragma unroll
+    for (int I = 0; I < 4; ++I) { aqd[I] = 0.f; akd[I] = 0.f; }
 
 #pragma unroll
     for (int c = 0; c < NSC; ++c) {
@@ -94,17 +93,6 @@ __global__ __launch_bounds__(NTH) void kda_intra_off_inverse_kernel(
                 const float gq[4] = {G4[i].x, G4[i].y, G4[i].z, G4[i].w};
                 const float kq[4] = {kio_bf2f(K4[i].x & 0xffff), kio_bf2f(K4[i].x >> 16), kio_bf2f(K4[i].y & 0xffff), kio_bf2f(K4[i].y >> 16)};
                 const float qq[4] = {kio_bf2f(Q4[i].x & 0xffff), kio_bf2f(Q4[i].x >> 16), kio_bf2f(Q4[i].y & 0xffff), kio_bf2f(Q4[i].y >> 16)};
-                if (tc0 < T && rr < 16) {
-                    const float gn0[4] = {GNf[0].x, GNf[0].y, GNf[0].z, GNf[0].w};
-                    float4 vq0, vk0; float* pq0 = (float*)&vq0; float* pk0 = (float*)&vk0;
-#pragma unroll
-                    for (int e = 0; e < 4; ++e) {
-                        const float ex = rvv ? __builtin_amdgcn_exp2f(gq[e] - gn0[e]) : 0.f;
-                        pq0[e] = qq[e] * ex; pk0[e] = kq[e] * ex;
-                    }
-                    *(float4*)&sA[6][rr][ko] = vq0;
-                    *(float4*)&sA[7][rr][ko] = vk0;
-                }
 #pragma unroll
                 for (int I = 1; I <= 3; ++I) {
                     if (tc0 + 16 * I < T && rr < 16 * I + 16) {
@@ -154,6 +142,68 @@ __global__ __launch_bounds__(NTH) void kda_intra_off_inverse_kernel(
                 *Kp = __builtin_fmaf(Kx.z, B.z, *Kp); *Kp = __builtin_fmaf(Kx.w, B.w, *Kp);
             }
         }
+
+        /* The off-diagonal reads of sA/sB are complete. Reuse those same LDS
+         * banks to stage all four diagonal tiles for this KC segment. Keeping
+         * only one KC segment live avoids reading past LDP and preserves the
+         * bounded shared-memory footprint. */
+        __syncthreads();
+        if ((lane >> 3) == c) {
+            const int ko = (lane & 7) * 4;
+#pragma unroll
+            for (int i = 0; i < 8; ++i) {
+                const int rr = wv + 8 * i;
+                if (tc0 + rr >= T) continue;
+                const float gg[4] = {G4[i].x, G4[i].y, G4[i].z, G4[i].w};
+                const float kv[4] = {kio_bf2f(K4[i].x & 0xffff),
+                    kio_bf2f(K4[i].x >> 16), kio_bf2f(K4[i].y & 0xffff),
+                    kio_bf2f(K4[i].y >> 16)};
+                const float qv[4] = {kio_bf2f(Q4[i].x & 0xffff),
+                    kio_bf2f(Q4[i].x >> 16), kio_bf2f(Q4[i].y & 0xffff),
+                    kio_bf2f(Q4[i].y >> 16)};
+#pragma unroll
+                for (int I = 0; I < 4; ++I) {
+                    const int base = 16 * I;
+                    if (rr < base || rr >= base + 16 || tc0 + base >= T) continue;
+                    const float4 gn4 = GNf[I];
+                    const float gn[4] = {gn4.x, gn4.y, gn4.z, gn4.w};
+                    float4 left_q, left_k, right_k;
+                    float* plq = (float*)&left_q;
+                    float* plk = (float*)&left_k;
+                    float* prk = (float*)&right_k;
+#pragma unroll
+                    for (int e = 0; e < 4; ++e) {
+                        const float from_base = __builtin_amdgcn_exp2f(gg[e] - gn[e]);
+                        const float to_base = __builtin_amdgcn_exp2f(gn[e] - gg[e]);
+                        plq[e] = qv[e] * from_base;
+                        plk[e] = kv[e] * from_base;
+                        prk[e] = kv[e] * to_base;
+                    }
+                    const int local = rr - base;
+                    *(float4*)&sA[I * 2][local][ko] = left_q;
+                    *(float4*)&sA[I * 2 + 1][local][ko] = left_k;
+                    *(float4*)&sB[I * 16 + local][ko] = right_k;
+                }
+            }
+        }
+        __syncthreads();
+#pragma unroll
+        for (int I = 0; I < 4; ++I) {
+#pragma unroll 1
+            for (int kk = 0; kk < KC; kk += 4) {
+                const float4 qi = *(const float4*)&sA[I * 2][x][kk];
+                const float4 ki = *(const float4*)&sA[I * 2 + 1][x][kk];
+                const float4 kj = *(const float4*)&sB[I * 16 + jj][kk];
+                aqd[I] = __builtin_fmaf(qi.x,kj.x,aqd[I]);
+                aqd[I] = __builtin_fmaf(qi.y,kj.y,aqd[I]);
+                aqd[I] = __builtin_fmaf(qi.z,kj.z,aqd[I]);
+                aqd[I] = __builtin_fmaf(qi.w,kj.w,aqd[I]);
+                akd[I] = __builtin_fmaf(ki.x,kj.x,akd[I]);
+                akd[I] = __builtin_fmaf(ki.y,kj.y,akd[I]);
+                akd[I] = __builtin_fmaf(ki.z,kj.z,akd[I]);
+                akd[I] = __builtin_fmaf(ki.w,kj.w,akd[I]);
+            }
+        }
         __syncthreads();
     }
 
@@ -167,29 +217,16 @@ __global__ __launch_bounds__(NTH) void kda_intra_off_inverse_kernel(
         }
     }
 
-    /* Diagonal tiles use the same chunk-local gate rebasing as Kyojin's
-     * _diag_block: q_i and k_i share exp2(g_i - g_block), while k_j uses
-     * exp2(g_block - g_j). Each staged value is reused across the 16x16 dot. */
-    __syncthreads();
+    /* Diagonal dots use q_i/k_i * exp2(g_i-g_block) on the left and
+     * k_j * exp2(g_block-g_j) on the right, so the original exp2(g_i-g_j)
+     * relation is preserved. Apply beta_i after the F32 dot as upstream. */
     for (int I = 0; I < 4; ++I) {
-        const int diag_slot = I == 0 ? 6 : (I - 1) * 2;
-        float aqd = 0.f, akd = 0.f;
-#pragma unroll 1
-        for (int kk = 0; kk < KD; kk += 4) {
-            const float4 qi = *(const float4*)&sA[diag_slot][x][kk];
-            const float4 ki = *(const float4*)&sA[diag_slot + 1][x][kk];
-            const float4 kj = *(const float4*)&sA[diag_slot + 1][jj][kk];
-            aqd = __builtin_fmaf(qi.x,kj.x,aqd); aqd = __builtin_fmaf(qi.y,kj.y,aqd);
-            aqd = __builtin_fmaf(qi.z,kj.z,aqd); aqd = __builtin_fmaf(qi.w,kj.w,aqd);
-            akd = __builtin_fmaf(ki.x,kj.x,akd); akd = __builtin_fmaf(ki.y,kj.y,akd);
-            akd = __builtin_fmaf(ki.z,kj.z,akd); akd = __builtin_fmaf(ki.w,kj.w,akd);
-        }
         const int ro = tc0 + 16 * I + x;
         if (ro < T) {
             const long out_row = (long)ro * sa;
             const int col = 16 * I + jj;
-            Aqk[out_row + col] = kio_f2bf(jj <= x ? aqd * scale : 0.f);
-            Aoff[out_row + col] = jj < x ? akd * kio_bf2f(beta[(long)ro * HV]) : 0.f;
+            Aqk[out_row + col] = kio_f2bf(jj <= x ? aqd[I] * scale : 0.f);
+            Aoff[out_row + col] = jj < x ? akd[I] * kio_bf2f(beta[(long)ro * HV]) : 0.f;
         }
     }
 

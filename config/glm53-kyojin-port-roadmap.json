@@ -51,7 +51,7 @@
     {
       "id": "composite_kda",
       "order": 1,
-      "status": "block16-measured; staged-fused-kda-source-wired-unbuilt",
+      "status": "block16-measured; staged-fused-kda-source-reviewed-wired-unbuilt",
       "phase": "prefill",
       "depends_on": [],
       "upstream": [
@@ -68,7 +68,7 @@
         "src/models/glm53/kda_chunk_layout.c"
       ],
       "deliverable": "Preserve the measured block-16 KDA candidate as a control, then fuse diagonal, off-diagonal and triangular chunk preparation without changing the 2048-token outer chunk or decode dispatch.",
-      "present_state": "Connected in original-Q2 prefill for chunks >=512 using the block-16 inverse. Separate decode remains unchanged. Same-host .155 C1 samples show PP +4.27% at 16K and +10.28% at 128K; TG changed -6.79% and -2.56%. Task quality unassessed. An opt-in staged fusion source now reuses the imported Kyojin off-diagonal tile schedule, adds four staged diagonal tiles, and composes them with the block-16 inverse in the same CTA. It is not built or measured; accumulation uses scalar float4 FMA rather than WMMA/MFMA, and diagonal beta association follows upstream rather than baseline LIE. The measured block-16 path remains the control and default.",
+      "present_state": "Connected in original-Q2 prefill for chunks >=512 using the block-16 inverse. Separate decode remains unchanged. Same-host .155 C1 samples show PP +4.27% at 16K and +10.28% at 128K; TG changed -6.79% and -2.56%. Task quality unassessed. An opt-in staged fusion source now reuses the imported Kyojin off-diagonal tile schedule, adds four staged diagonal tiles, and composes them with the block-16 inverse in the same CTA. Static source review corrected the diagonal gate factorization and replaced an out-of-range 128-wide LDS read with 32-dimension staged accumulation. It remains unbuilt and unmeasured; accumulation uses scalar float4 FMA rather than WMMA/MFMA, and diagonal beta association follows upstream rather than baseline LIE. The measured block-16 path remains the control and default.",
       "measurement": "config/glm53-kda-block16-155-20261010-r1-results.json; one complete original-model C1 run at each context against same-host, same-input saved matrix+IQ2 controls; not statistical qualification.",
       "evidence": [
         "cmake/glm53/CMakeLists.txt",
