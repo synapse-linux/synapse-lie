@@ -1,0 +1,51 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "control": {
+      "_ZL10bf16_groupILj4EEvPfPKhPKfjjj": {
+        "bytes": 1472,
+        "sha256": "85c49e2f7bf40cb4b63c2e4c0702280a0e5919bc3bc4848eeae6139ba87cfce6"
+      },
+      "_ZL10bf16_groupILj4EEvPfPKhPKfjjj.kd": {
+        "bytes": 64,
+        "sha256": "f27c4a7a680f816516451b05b1ac40c1a3e97f5347b836ba4687b67b8e067dd9"
+      },
+      "_ZL13matrix_vectorPfPKhPKfjjjmi": {
+        "bytes": 2192,
+        "sha256": "e71663761529df124418442019934197cf2719f90257000b3f11b5283e59522d"
+      },
+      "_ZL13matrix_vectorPfPKhPKfjjjmi.kd": {
+        "bytes": 64,
+        "sha256": "acc4ff0f87381918679a6fedbdfef035705588fc189e07f7e7d3f83a3dd0061b"
+      }
+    },
+    "index8": {
+      "_ZL10bf16_groupILj4EEvPfPKhPKfjjj": {
+        "bytes": 1472,
+        "sha256": "85c49e2f7bf40cb4b63c2e4c0702280a0e5919bc3bc4848eeae6139ba87cfce6"
+      },
+      "_ZL10bf16_groupILj4EEvPfPKhPKfjjj.kd": {
+        "bytes": 64,
+        "sha256": "3903365698ae974c101a90c8ec323f229ec5006c35ad494526968cc0d718e784"
+      },
+      "_ZL10bf16_groupILj8EEvPfPKhPKfjjj": {
+        "bytes": 2564,
+        "sha256": "a5458546d7c5646f4e412e71faa784b9be4393c763cd063db257cb8b7f714a17"
+      },
+      "_ZL10bf16_groupILj8EEvPfPKhPKfjjj.kd": {
+        "bytes": 64,
+        "sha256": "ad3d8ab8aa933d81d0bb62292dd2c600b76ffa4949b3d5ea7c1df124b0dd3732"
+      },
+      "_ZL13matrix_vectorPfPKhPKfjjjmi": {
+        "bytes": 2192,
+        "sha256": "3a41c86361a2709a395d95b3aa2d33917bd2048ff897ff65accc4d6418e944f6"
+      },
+      "_ZL13matrix_vectorPfPKhPKfjjjmi.kd": {
+        "bytes": 64,
+        "sha256": "3b22cbd1741609219a7f85f32350be6deb2f5220d67599bd030746822015975a"
+      }
+    }
+  },
+  "schema": "synapse-lie.glm53-bf16-index-group8-code-bodies.v1",
+  "scope": "Masked gfx1151 compiled function bodies; no runtime rate"
+}

@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-10T03:51:54.723037+00:00",
+  "artifacts": {
+    "preflight.json": "a354033f6044549d3d2adebede5a11adf1b8b22f8f3d3e47d2cab53f83d8dd01",
+    "admission.json": "f6d596a1f264270e0b71c78f19854c9a7cd8fe3bacda75aef0f7ba063ec30f37",
+    "command.stdout": "28e4557029c796afa58a17691f6ff2f45ac0dabbd4b5abc4704b226231325eec",
+    "command.stderr": "4a6c82ac30010ba95f249260a28fdbda6a629582728488b9983d0d0cb9954cc7",
+    "child.json": "153e2e1c8ef37f2415bea291bee644884a6389a795f9453480c35c0ffd623363",
+    "glm53-bf16-group4-profile-full-155-20261010-r1-trace_kernel_stats.csv": "f728bab128e89238af68a23fd241b70ca2293369c787803fab073a8e7da88ab4",
+    "glm53-bf16-group4-profile-full-155-20261010-r1-trace_kernel_trace.csv": "7f65c7d234f3d9129ccdc6d48cf097e120014ec21bed4ec5256b028ea33b64a8",
+    "glm53-bf16-group4-profile-full-155-20261010-r1-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-bf16-group4-profile-full-155-20261010-r1-trace_domain_stats.csv": "6400e6edda0ef36221c1298a1257be86fefabae936d1d3706ac3f986aee51731",
+    "command.json": "17569fcc02714deb94b2022dff4b1e36ef808df8359b41ed5c8fc315bae0f3a0",
+    "postflight.json": "dc8d3ec2e1af68d2344b5c86fc631bd8945dfa33661c127ade03ca1645a4c81c"
+  },
+  "verified": true,
+  "model_stats_unchanged": true
+}

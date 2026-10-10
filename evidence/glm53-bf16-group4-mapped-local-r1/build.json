@@ -1,0 +1,12 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    ".deps/glm53-bf16-group4-mapped-local-r1",
+    "-j2",
+    "--target",
+    "test_glm53_numeric_gpu"
+  ],
+  "gpu_visible": false,
+  "exit_code": 0
+}

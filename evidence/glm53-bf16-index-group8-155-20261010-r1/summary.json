@@ -1,0 +1,177 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate_binary_sha256": "430903a186dd7968b8569b28fad48df1d82a211b0e1ac42096aca32edb9d76b4",
+  "candidate_vs_control_median_latency_pct": {
+    "1536x4096": -6.832429177344301,
+    "16384x24": -0.6117980320888505,
+    "4096x128": -9.696649081069319,
+    "4096x32": 3.9046133018207696
+  },
+  "control_binary_sha256": "90f189d098d88e42618e782a2684f8237896fb20329f6260db307e8388408f3a",
+  "full_shape_numerical": {
+    "closure_sha256": "8e25c9f4e0c595c7343cb918a9779d81cb787ce84c491560f4f7f8be2a43ee29",
+    "run": "glm53-bf16-index-group8-full-numeric-155-20261010-r1",
+    "stdout_sha256": "28e4557029c796afa58a17691f6ff2f45ac0dabbd4b5abc4704b226231325eec"
+  },
+  "graph_sha256": {
+    "png": "dddc0d979911cdf24e1773a4a5fd2771167f6b74d260de4611865c3913991a66",
+    "svg": "750a05df947ddfe102e716a5f44b4dae0e59d10d69c39c0549cfa39d3417c016"
+  },
+  "host": "192.168.5.155",
+  "limits": [
+    "One host-mapped synthetic campaign per binary with nine correlated repetitions per role; no independent model rate or confidence interval.",
+    "Mapped anonymous synthetic weights reproduce access placement but are not the original GGUF tensors.",
+    "The unchanged mHC kernel must not be credited for its sub-percent timing difference.",
+    "Earlier all-role group8 profiles included a transient unmodified matrix_vector slowdown and cannot establish model gain."
+  ],
+  "profiles": {
+    "candidate": {
+      "1536x4096": {
+        "mapped_weight_bytes": 12582912,
+        "median_ms": 49.137243,
+        "seconds": [
+          0.049641025,
+          0.048967024,
+          0.048976643,
+          0.049137243,
+          0.048952176,
+          0.048781608,
+          0.050221159,
+          0.051966223,
+          0.050212964
+        ]
+      },
+      "16384x24": {
+        "mapped_weight_bytes": 786432,
+        "median_ms": 6.931528999999999,
+        "seconds": [
+          0.006900672,
+          0.006922344,
+          0.00695815,
+          0.007042467,
+          0.006933925,
+          0.006884141,
+          0.006984699,
+          0.006930208,
+          0.006931529
+        ]
+      },
+      "4096x128": {
+        "mapped_weight_bytes": 1048576,
+        "median_ms": 7.10797,
+        "seconds": [
+          0.007114873,
+          0.007275985,
+          0.007244535,
+          0.007045371,
+          0.007077924,
+          0.00710797,
+          0.007153836,
+          0.006993636,
+          0.007056775
+        ]
+      },
+      "4096x32": {
+        "mapped_weight_bytes": 262144,
+        "median_ms": 1.811286,
+        "seconds": [
+          0.001787492,
+          0.001806257,
+          0.0018343,
+          0.001838839,
+          0.001815825,
+          0.001780558,
+          0.001842245,
+          0.001801768,
+          0.001811286
+        ]
+      },
+      "_receipt": {
+        "closure_sha256": "55a51f2ccf48cf1169b1b9226f0f4104ad7c7768501f4c8e3b6c4220f2fc1104",
+        "run_id": "glm53-bf16-index-group8-mapped-rate-155-20261010-r1",
+        "stdout_sha256": "99ee0088b11a35f237d4bb3c4abc7e63e98d3149a9efcb5547b8fa21842543c3"
+      }
+    },
+    "control": {
+      "1536x4096": {
+        "mapped_weight_bytes": 12582912,
+        "median_ms": 52.740715,
+        "seconds": [
+          0.052904652,
+          0.051981908,
+          0.051525384,
+          0.052391564,
+          0.054918047,
+          0.05337367,
+          0.053286507,
+          0.052740715,
+          0.052259718
+        ]
+      },
+      "16384x24": {
+        "mapped_weight_bytes": 786432,
+        "median_ms": 6.974196999999999,
+        "seconds": [
+          0.006933343,
+          0.006997601,
+          0.006948931,
+          0.006981513,
+          0.006974197,
+          0.006926048,
+          0.006992913,
+          0.0069534,
+          0.007010937
+        ]
+      },
+      "4096x128": {
+        "mapped_weight_bytes": 1048576,
+        "median_ms": 7.871213999999999,
+        "seconds": [
+          0.007819167,
+          0.007897083,
+          0.007825759,
+          0.007857589,
+          0.007982764,
+          0.007878197,
+          0.007871214,
+          0.007892837,
+          0.007825349
+        ]
+      },
+      "4096x32": {
+        "mapped_weight_bytes": 262144,
+        "median_ms": 1.74322,
+        "seconds": [
+          0.001799364,
+          0.00174322,
+          0.001727519,
+          0.00172253,
+          0.001737388,
+          0.001715637,
+          0.001760141,
+          0.001801266,
+          0.001767184
+        ]
+      },
+      "_receipt": {
+        "closure_sha256": "621230aefdcb92285bfc0b96712d205c216d18e91341a52e8f5d5922658e6b58",
+        "run_id": "glm53-bf16-index-group4-mapped-rate-155-20261010-r1",
+        "stdout_sha256": "b20d7d350909c832505cd5c80fb0193c3b9635f1674e25c26fbfa189d571c8ba"
+      }
+    }
+  },
+  "ragged_numerical": {
+    "closure_sha256": "40b49f601b0be8ada35a37611790d3a4d779289bd67d5e68b65595bc25bfecc2",
+    "run": "glm53-bf16-index-group8-ragged-numeric-155-20261010-r1",
+    "stdout_sha256": "aede60e18db45a9f7584416af511edcd876950ff7c3d8b054defc6f7384a9f4d"
+  },
+  "same_original_per_token_output_bytes": true,
+  "schema": "synapse-lie.glm53-bf16-index-group8-component.v1",
+  "scope": "Synthetic 2048-token operator with original-like read-only host-mapped BF16 weights, not model PP/TG or original GGUF numerical qualification",
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "ef84f63883344573192a46fb27fac556fedf6e183dfc65200b9ef9cb5ee710e8",
+    "src/models/glm53/hc_batch.hip.inc": "fee94fb9c302318a7a85ef916d0b2e4a9f3fe7956e041760ed18c681799e1ed0",
+    "tests/glm53_bf16_mapped_group_gpu.inc": "1ddd6769fa5824cb493557463ad6072303da0e0be0c62274426c153e7fa9c705",
+    "tests/glm53_numeric_gpu.c": "3a19b9282c809ca6bdf413372fd23efb0871a9f94c8605ca494efa82f2b60bdd"
+  }
+}

@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM BF16 index-only group8 component on .155 — 2026-10-10 UTC
+
+The opt-in, default-OFF BF16 group8 candidate now dispatches eight-token
+groups only for index projection shapes and preserves the original four-token
+mHC path. A read-only host-mapped synthetic component with nine calls per
+shape measures index query 52.741→49.137 ms (−6.832%) and index key/pool
+7.871→7.108 ms (−9.697%); the small index-weight shape regresses 3.905%.
+All complete output arrays, the full 2048-token HC composition and ragged
+token lengths match the original GPU path byte-for-byte. Commands and strong
+closures exit 0; the original `.155` lease is free. Earlier whole-BF16
+group8 traces had a transient slowdown in an unchanged kernel, which prevents
+attributing that pair's timing difference to BF16 grouping. The component results
+do not establish an original-model prefill or decode change.
+[Source, graph, evidence and limits](GLM53-BF16-INDEX-GROUP8.md).
+
 ## GLM original-model 256K DPP/cap256 B-A-B on .155 — 2026-10-10 UTC
 
 The exact uncached C1/TG128 256K request completed a chronological

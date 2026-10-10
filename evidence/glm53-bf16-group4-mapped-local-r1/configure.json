@@ -1,0 +1,22 @@
+{
+  "command": [
+    "cmake",
+    "-S",
+    "cmake/glm53",
+    "-B",
+    ".deps/glm53-bf16-group4-mapped-local-r1",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+    "-DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++",
+    "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+    "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+    "-DLIE_GLM53_HIP=ON",
+    "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+    "-DLIE_GLM53_GPU_SCOPES=ON",
+    "-DLIE_GLM53_QWEN_MMQ=ON",
+    "-DLIE_GLM53_BATCH_PREFILL=ON",
+    "-DLIE_GLM53_BF16_GROUP8=OFF"
+  ],
+  "gpu_visible": false,
+  "exit_code": 0
+}

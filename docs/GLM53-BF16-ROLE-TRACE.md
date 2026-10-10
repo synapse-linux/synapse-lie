@@ -35,9 +35,10 @@ eight-token group would halve the requested weight loads across the saved
 256K call geometry, from 13.950 to 6.975 TiB, while each token could retain
 its own F32 FMA order and warp reduction. These counts are HIP operand
 requests, not DRAM bytes: caching, extra registers and longer CTA work may
-erase the gain. No eight-token kernel or GPU rate has been qualified. The
-existing `--hc-batch-only` and `--hc-full-only` numerical fixture modes cover
-short tails and complete 2K-token BF16 shapes before a model run.
+erase the gain. A subsequent [index-only group-8 component](GLM53-BF16-INDEX-GROUP8.md)
+is byte-exact on mapped-weight, short-tail and complete 2K-token synthetic
+fixtures, and reduces the index-query mapped-weight median by 6.832% on
+`.155`. It has no original-model PP/TG result or long-context F32 oracle.
 [Source arithmetic](../evidence/glm53-bf16-group8-offline-r1/opportunity.json),
 [baseline machine resources](../evidence/glm53-bf16-group8-offline-r1/baseline-isa.json).
 

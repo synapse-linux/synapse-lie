@@ -1,0 +1,30 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "command": [
+    ".deps/glm53-bf16-group8-local-r1/test_glm53_numeric_gpu",
+    "--hc-batch-only"
+  ],
+  "cpu_limit_celsius": 98,
+  "environment": {},
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "executable_sha256": "dc86a9dc9b44d08b56a952a5a4a94abc127b1eb9cf71dbefd3a4905d32283941",
+  "host": "192.168.5.155",
+  "host_checks": [],
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "models": {},
+  "previous_registry_sha256": "ec4bc7d0de642674a999ff6f1c683be1668a552052e273ec43b63bdce699d237",
+  "run_id": "glm53-bf16-group8-numeric-short-155-20261010-r1",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "scope": "Original .155 lease; synthetic BF16 group8 ragged projection and HC numerical fixture only, no original-weight inference or performance claim",
+  "source": {
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "src/models/glm53/hc_batch.hip.inc": "803150c4092c6da34c196465005b78d94c1ebde52271a9ef35dba09d27b3e8a4",
+    "tests/glm53_numeric_gpu.c": "943b961580d328b79c0e767e77e16422ee5b70db320b78d91b9b28f5d2c39b4f",
+    "tools/run-glm53-gpu-155.py": "4cc56dbaf75b65997904417e322eebf1b9b18d3aa93a1d29b0deb73ebcea15f4"
+  },
+  "timeout_seconds": 300
+}

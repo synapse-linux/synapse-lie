@@ -1,0 +1,98 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "git_diff_check_exit_code": 0,
+  "masked_gfx1151_builds": {
+    "glm53-bf16-group4-control-local-r1": {
+      "build": 0,
+      "configure": 0
+    },
+    "glm53-bf16-group4-mapped-local-r1": {
+      "build": 0,
+      "configure": 0
+    },
+    "glm53-bf16-group8-local-r1": {
+      "build": 0,
+      "configure": 0
+    },
+    "glm53-bf16-group8-mapped-local-r1": {
+      "build": 0,
+      "configure": 0
+    },
+    "glm53-bf16-index-group4-local-r1": {
+      "build": 0,
+      "configure": 0
+    },
+    "glm53-bf16-index-group8-local-r1": {
+      "build": 0,
+      "configure": 0
+    }
+  },
+  "note": "The first global group8 short fixture was not independently strongly closed before the next window; its runner release and later registry/current idle state exist. All subsequent listed runs have independent strong closures.",
+  "plot_exit_code": 0,
+  "python_compile_exit_code": 0,
+  "read_only_hostname_dash_I_probe_exit_code": 64,
+  "read_only_hostname_dash_I_probe_reason": "The installed hostname command does not accept -I; boot and KFD were checked directly instead.",
+  "runs": {
+    "glm53-bf16-group4-mapped-rate-155-20261010-r1": {
+      "command_exit": 0,
+      "release_sha256": "ab6ff028e711a53acac2037b5d23003d9d6ea23d0d75604565a804dccd520608",
+      "strong_closure_sha256": "48dfed87eb45a769829f05091812e8d55bf668249ddd003041b8b7f8c80c6b2e"
+    },
+    "glm53-bf16-group4-profile-full-155-20261010-r1": {
+      "command_exit": 0,
+      "release_sha256": "c10a16e80ddfc5c75b77e90d3468504f77de7b656fa52cdaf533f5a93bd99fc7",
+      "strong_closure_sha256": "b193b9c03d7d7005561fc1da1ca879540dec97ab74bd208a3907eb3a46d00d82"
+    },
+    "glm53-bf16-group4-profile-full-155-20261010-r2": {
+      "command_exit": 0,
+      "release_sha256": "6f9cfcb494426c92f4183e884ea85de3903cf7c55e3c94af68d3135cde9a5771",
+      "strong_closure_sha256": "be7c89523c88f47743dd8b2ec0168d9e9870d2fae48cba71e7e2941d9317a3f2"
+    },
+    "glm53-bf16-group8-mapped-rate-155-20261010-r1": {
+      "command_exit": 0,
+      "release_sha256": "17d2f8a393fbfa6641d67bbe4bd0492f78580a14ff0dfdffca419684381d95ac",
+      "strong_closure_sha256": "ac3881f9111b01ac12616e24400ea19b76d6e510f1871a4e5e3ef50969f8a4cd"
+    },
+    "glm53-bf16-group8-numeric-full-155-20261010-r1": {
+      "command_exit": 0,
+      "release_sha256": "cc3583bae8d631d1fb58d1693d00d59155ad719c9fe024059abc58838503eedd",
+      "strong_closure_sha256": "d3fb7e2e44f010ff93c695b3182818a459edc0db6d912292d4395257864a48ca"
+    },
+    "glm53-bf16-group8-numeric-short-155-20261010-r1": {
+      "command_exit": 0,
+      "release_sha256": "988b593e5461d35983d9835b1a095edd5eaebbe6f34b5abf1ff3eb5ab732744a",
+      "strong_closure_sha256": null
+    },
+    "glm53-bf16-group8-profile-full-155-20261010-r1": {
+      "command_exit": 0,
+      "release_sha256": "96532bee9a652f685f287ebf79fa2aa75c12e20edcf6185470ebe7376da82b95",
+      "strong_closure_sha256": "c49f5334917c159bbf0ee422ab095757423a80b71a5a13de7b0f9fa2de1c130b"
+    },
+    "glm53-bf16-group8-profile-full-155-20261010-r2": {
+      "command_exit": 0,
+      "release_sha256": "ca38d33ee611d044560049760e8f7aed85e20db4410f42451122886d46ef2715",
+      "strong_closure_sha256": "cccecdc473a8139486c975fec2668992dc6c34d1fe2fb4183335063b15f8b157"
+    },
+    "glm53-bf16-index-group4-mapped-rate-155-20261010-r1": {
+      "command_exit": 0,
+      "release_sha256": "e4587d8220eb0cf34391a99626a6a3302bfb033f0c5f4cd2462a8e7e19fe3a1c",
+      "strong_closure_sha256": "621230aefdcb92285bfc0b96712d205c216d18e91341a52e8f5d5922658e6b58"
+    },
+    "glm53-bf16-index-group8-full-numeric-155-20261010-r1": {
+      "command_exit": 0,
+      "release_sha256": "e80e0899d42d1dd061ffce7d3885e4acb755abf12170e3beadfc7c0f1a0f757c",
+      "strong_closure_sha256": "8e25c9f4e0c595c7343cb918a9779d81cb787ce84c491560f4f7f8be2a43ee29"
+    },
+    "glm53-bf16-index-group8-mapped-rate-155-20261010-r1": {
+      "command_exit": 0,
+      "release_sha256": "e00dd41f02a96fdcb03108966e9ee380297201cb4b225c3c49de6d27f9f14590",
+      "strong_closure_sha256": "55a51f2ccf48cf1169b1b9226f0f4104ad7c7768501f4c8e3b6c4220f2fc1104"
+    },
+    "glm53-bf16-index-group8-ragged-numeric-155-20261010-r1": {
+      "command_exit": 0,
+      "release_sha256": "439db10c61e6c2c8d80db7a2261ab0dea6389cb07b63bd4f6725475572421e76",
+      "strong_closure_sha256": "40b49f601b0be8ada35a37611790d3a4d779289bd67d5e68b65595bc25bfecc2"
+    }
+  },
+  "schema": "synapse-lie.glm53-bf16-index-group8-validation.v1"
+}

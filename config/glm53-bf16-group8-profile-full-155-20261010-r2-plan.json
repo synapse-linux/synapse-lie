@@ -1,0 +1,47 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "command": [
+    ".deps/glm53-bf16-group8-local-r1/test_glm53_numeric_gpu",
+    "--hc-full-only"
+  ],
+  "cpu_limit_celsius": 98,
+  "environment": {
+    "LC_ALL": "C",
+    "LD_PRELOAD": "/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so:/opt/rocm/lib/librocprofiler-sdk.so",
+    "ROCPROFILER_LIBRARY_CTOR": "1",
+    "ROCPROF_KERNEL_TRACE": "1",
+    "ROCPROF_OUTPUT_FILE_NAME": "glm53-bf16-group8-profile-full-155-20261010-r2-trace",
+    "ROCPROF_OUTPUT_FORMAT": "csv",
+    "ROCPROF_OUTPUT_PATH": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-bf16-group8-profile-full-155-20261010-r2",
+    "ROCPROF_STATS": "1",
+    "ROCP_TOOL_LIBRARIES": "/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so",
+    "TZ": "UTC"
+  },
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "executable_sha256": "dc86a9dc9b44d08b56a952a5a4a94abc127b1eb9cf71dbefd3a4905d32283941",
+  "external_source": {
+    "/opt/rocm/lib/librocprofiler-sdk.so": "88bec357fc33c6a3c2a1dd3f795d2bfe6e22247cc471c02aeff581b54e08889f",
+    "/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so": "c2e55f35aced8b1e6908b5efe6ad6adbd0ef64d2ea263d51ba13e09586ff19f1"
+  },
+  "host": "192.168.5.155",
+  "host_checks": [],
+  "instrumentation": "rocprofiler-kernel-csv",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "models": {},
+  "previous_registry_sha256": "2c0140bba79b5f364a865897f754857b555d7714d707304c6062dcd20a791114",
+  "run_id": "glm53-bf16-group8-profile-full-155-20261010-r2",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "scope": "Synthetic 2048-token BF16 group8 numerical fixture with ROCm kernel trace for component timing; not original-model inference or PP/TG",
+  "source": {
+    "cmake/glm53/CMakeLists.txt": "89a3c36de2e3fdd011bc93e2e38173ce727d97cd79fe6eacde0fdba59b550ff0",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "src/models/glm53/hc_batch.hip.inc": "803150c4092c6da34c196465005b78d94c1ebde52271a9ef35dba09d27b3e8a4",
+    "tests/glm53_numeric_gpu.c": "943b961580d328b79c0e767e77e16422ee5b70db320b78d91b9b28f5d2c39b4f",
+    "tools/run-glm53-gpu-155.py": "4cc56dbaf75b65997904417e322eebf1b9b18d3aa93a1d29b0deb73ebcea15f4"
+  },
+  "timeout_seconds": 300
+}

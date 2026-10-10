@@ -4,21 +4,22 @@
  * lane/column order, zero-initialized collapse and exact20-pass split body.
  * Gufo's fused RMS tree and initial-product collapse are not substituted.
  * These source candidates have no GPU/numerical/performance qualification. */
+template<unsigned GROUP_TOKENS>
 __global__ static void bf16_group(float *out,const unsigned char *w,
     const float *x,unsigned k,unsigned m,unsigned tokens) {
     unsigned lane=threadIdx.x&31,row=blockIdx.x*8+(threadIdx.x>>5);
     if(row>=m)return;
-    unsigned first=blockIdx.y*4;
+    unsigned first=blockIdx.y*GROUP_TOKENS;
     const unsigned char *weight=w+(size_t)row*k*2;
-    float sum[4]={0,0,0,0};
+    float sum[GROUP_TOKENS]={};
     for(unsigned i=lane;i<k;i+=32) {
         float v=original_value(weight,30,i);
 #pragma unroll
-        for(unsigned token=0;token<4;++token)if(first+token<tokens)
+        for(unsigned token=0;token<GROUP_TOKENS;++token)if(first+token<tokens)
             sum[token]=fmaf(v,x[(size_t)(first+token)*k+i],sum[token]);
     }
 #pragma unroll
-    for(unsigned token=0;token<4;++token) {
+    for(unsigned token=0;token<GROUP_TOKENS;++token) {
         float result=warp_sum_f32(sum[token]);
         if(!lane && first+token<tokens)out[(size_t)(first+token)*m+row]=result;
     }
@@ -34,8 +35,16 @@ extern "C" lie_status lie_glm53_gpu_bf16_batch(lie_glm53_gpu *g,
        overlaps(out,w) || overlaps(out,x) || overlaps(out,g->routes_buffer) ||
        overlaps(w,g->routes_buffer) || overlaps(x,g->routes_buffer))
         return fail(e,LIE_INVALID,"Invalid Flash grouped BF16 projection");
-    hipLaunchKernelGGL(bf16_group,dim3((m+7)/8,(tokens+3)/4),dim3(256),0,g->stream,
-        out->data,reinterpret_cast<const unsigned char *>(w->data),x->data,k,m,tokens);
+#if LIE_GLM53_BF16_GROUP8
+    const bool index_shape=(k==1536 && m==4096) ||
+        (k==4096 && (m==128 || m==32));
+    if(index_shape) {
+        hipLaunchKernelGGL(bf16_group<8>,dim3((m+7)/8,(tokens+7)/8),dim3(256),0,g->stream,
+            out->data,reinterpret_cast<const unsigned char *>(w->data),x->data,k,m,tokens);
+    } else
+#endif
+        hipLaunchKernelGGL(bf16_group<4>,dim3((m+7)/8,(tokens+3)/4),dim3(256),0,g->stream,
+            out->data,reinterpret_cast<const unsigned char *>(w->data),x->data,k,m,tokens);
     return complete(g,e);
 }
 extern "C" lie_status lie_glm53_gpu_bf16_matrix(lie_glm53_gpu *g,

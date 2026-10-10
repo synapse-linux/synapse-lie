@@ -1,0 +1,10 @@
+"Name","Calls","TotalDurationNs","AverageNs","Percentage","MinNs","MaxNs","StdDev"
+"matrix_vector(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int, unsigned long, int)",4,431166355,107791588.750000,71.38,2259170,406604953,199279409.324263
+"bf16_group(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int)",4,158176682,39544170.500000,26.19,2050096,121214721,55527277.679363
+"hc_expand(float*, float const*, float const*, float const*, unsigned int)",2048,6707495,3275.144043,1.11,1684,107042,2866.118624
+"__amd_rocclr_fillBufferAligned",24,4915086,204795.250000,0.8137,1282,878177,301768.073907
+"hc_expand_vec4(float*, float const*, float const*, float const*)",1,1416985,1416985.000000,0.2346,1416985,1416985,0.00000000e+00
+"hc_split_collapse(float*, float*, float const*, float const*, float const*, float const*)",1,800187,800187.000000,0.1325,800187,800187,0.00000000e+00
+"hc_collapse(float*, float const*, float const*, unsigned int, int)",1,777745,777745.000000,0.1288,777745,777745,0.00000000e+00
+"hc_split(float*, float const*, float const*, float const*)",1,104677,104677.000000,0.0173,104677,104677,0.00000000e+00
+"__amd_rocclr_copyBuffer",2,3327,1663.500000,5.508e-04,1203,2124,651.245345

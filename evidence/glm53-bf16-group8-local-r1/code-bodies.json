@@ -1,0 +1,42 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "kernels": {
+    "group4": {
+      "_ZL10bf16_groupPfPKhPKfjjj": {
+        "bytes": 1472,
+        "sha256": "85c49e2f7bf40cb4b63c2e4c0702280a0e5919bc3bc4848eeae6139ba87cfce6"
+      },
+      "_ZL10bf16_groupPfPKhPKfjjj.kd": {
+        "bytes": 64,
+        "sha256": "d6560ab891b3fda6a76f3c84f609ef122e197dafeb07f68a0cac9c05b649cc99"
+      },
+      "_ZL13matrix_vectorPfPKhPKfjjjmi": {
+        "bytes": 2192,
+        "sha256": "e71663761529df124418442019934197cf2719f90257000b3f11b5283e59522d"
+      },
+      "_ZL13matrix_vectorPfPKhPKfjjjmi.kd": {
+        "bytes": 64,
+        "sha256": "acc4ff0f87381918679a6fedbdfef035705588fc189e07f7e7d3f83a3dd0061b"
+      }
+    },
+    "group8": {
+      "_ZL10bf16_groupPfPKhPKfjjj": {
+        "bytes": 2564,
+        "sha256": "a5458546d7c5646f4e412e71faa784b9be4393c763cd063db257cb8b7f714a17"
+      },
+      "_ZL10bf16_groupPfPKhPKfjjj.kd": {
+        "bytes": 64,
+        "sha256": "947e372ad57788e61f4119aebce87d803a7ffe1f668a638ce6a39663c6222549"
+      },
+      "_ZL13matrix_vectorPfPKhPKfjjjmi": {
+        "bytes": 2192,
+        "sha256": "e71663761529df124418442019934197cf2719f90257000b3f11b5283e59522d"
+      },
+      "_ZL13matrix_vectorPfPKhPKfjjjmi.kd": {
+        "bytes": 64,
+        "sha256": "acc4ff0f87381918679a6fedbdfef035705588fc189e07f7e7d3f83a3dd0061b"
+      }
+    }
+  },
+  "schema": "synapse-lie.glm53-bf16-group8-code-bodies.v1"
+}

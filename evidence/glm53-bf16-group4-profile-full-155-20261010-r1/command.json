@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-bf16-group4-control-local-r1/test_glm53_numeric_gpu",
+    "--hc-full-only"
+  ],
+  "environment": {
+    "LC_ALL": "C",
+    "LD_PRELOAD": "/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so:/opt/rocm/lib/librocprofiler-sdk.so",
+    "ROCPROFILER_LIBRARY_CTOR": "1",
+    "ROCPROF_KERNEL_TRACE": "1",
+    "ROCPROF_OUTPUT_FILE_NAME": "glm53-bf16-group4-profile-full-155-20261010-r1-trace",
+    "ROCPROF_OUTPUT_FORMAT": "csv",
+    "ROCPROF_OUTPUT_PATH": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-bf16-group4-profile-full-155-20261010-r1",
+    "ROCPROF_STATS": "1",
+    "ROCP_TOOL_LIBRARIES": "/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so",
+    "TZ": "UTC"
+  },
+  "instrumentation": "rocprofiler-kernel-csv",
+  "exit_code": 0,
+  "guard_reason": null,
+  "cpu_peak": 59.625,
+  "finished": "2026-10-10T03:51:54.691870+00:00"
+}

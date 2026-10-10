@@ -14,6 +14,9 @@ core rates per point with cache off, not HTTP or a statistical speedup claim.
 [Candidate result and evidence](docs/GLM53-INDEX-DPP-CAP256-155.md). The separate
 [256K kernel profile and graph](docs/GLM53-256K-PROFILE.md) attributes the
 long-context cost; `.157` was not used for these points.
+An opt-in [BF16 index-only group8 component](docs/GLM53-BF16-INDEX-GROUP8.md)
+reduces host-mapped synthetic index-query latency by 6.832% on `.155` with
+byte-exact F32 outputs. It has no original-model PP/TG result and remains OFF.
 The [128K original-model candidate diagnostic](docs/GLM53-INDEX-128K-CANDIDATES.md)
 shows only 5.814% of visible index scores require exact F32 rescoring; its
 paired 256-CTA grid improves one sparse component but regresses the full
