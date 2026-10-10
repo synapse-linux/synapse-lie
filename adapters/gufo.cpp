@@ -68,6 +68,10 @@ struct Runtime {
     struct StateFile { int fd;struct stat stat; };
     std::vector<StateFile> state_files;
     std::shared_ptr<const gufo::sampling::ConstraintVocabulary> vocabulary;
+#if defined(LIE_GUFO_STATE_ACCESS) && LIE_C17_SAMPLING
+    lie_penalty_options dry_breaker_key{};
+    std::shared_ptr<const std::vector<lie_dry_breaker>> dry_breakers;
+#endif
     Runtime(){
         lie_attention_dispatch_init(&attention_dispatch,
 #if defined(LIE_GUFO_STATE_ACCESS) && LIE_ATTENTION_DISPATCH_STATS
@@ -650,9 +654,60 @@ extern "C" lie_status lie_sequence_set_eos_policy(lie_sequence *s,lie_eos_policy
     s->stop_at_eos=p==LIE_EOS_STOP;
     return LIE_OK;
 }
+#if defined(LIE_GUFO_STATE_ACCESS) && LIE_C17_SAMPLING
+namespace {
+struct DryTokenizerContext {
+  qfn::Model *model;
+  std::string piece;
+  std::exception_ptr error;
+};
+int dry_piece(void *raw, uint32_t id, const char **bytes, size_t *size) {
+  auto &c=*static_cast<DryTokenizerContext *>(raw);
+  try {c.piece=c.model->TokenText(static_cast<int32_t>(id));*bytes=c.piece.data();*size=c.piece.size();return 0;}
+  catch (...) {c.error=std::current_exception();return 1;}
+}
+int dry_tail(void *raw, const char *bytes, size_t size, uint32_t *ids, size_t cap, size_t *used) {
+  auto &c=*static_cast<DryTokenizerContext *>(raw);
+  try {
+    gufo::tokenization::TokenizerOptions o;
+    o.add_bos=false;o.add_eos=false;o.parse_special_tokens=false;
+    auto tokens=c.model->tokenizer().Encode(std::string_view(bytes,size),o);
+    *used=std::min(cap,tokens.size());
+    for(size_t i=0;i<*used;++i)ids[i]=static_cast<uint32_t>(tokens[i]);
+    return 0;
+  } catch (...) {c.error=std::current_exception();return 1;}
+}
+std::shared_ptr<const lie_gufo::DryConfig> dry_config(Runtime &r,const lie_penalty_options &p) {
+  if(!lie_dry_enabled(&p.dry))return {};
+  if(!r.dry_breakers || r.dry_breaker_key.breaker_count!=p.breaker_count ||
+     std::memcmp(r.dry_breaker_key.breakers,p.breakers,p.breaker_count*sizeof(p.breakers[0]))) {
+    const char *strings[LIE_DRY_BREAKERS_MAX];
+    for(size_t i=0;i<p.breaker_count;++i)strings[i]=p.breakers[i];
+    DryTokenizerContext context{r.model.get(),{}, {}};
+    lie_dry_breaker *records=nullptr;size_t count=0;
+    auto rc=lie_dry_compile_breakers(r.model->VocabSize(),strings,p.breaker_count,
+        dry_piece,dry_tail,&context,8u*1024u*1024u,&records,&count);
+    std::unique_ptr<lie_dry_breaker,decltype(&lie_dry_breakers_free)> owned(records,lie_dry_breakers_free);
+    if(context.error)std::rethrow_exception(context.error);
+    lie_gufo::dry_check(rc);
+    auto compiled=std::make_shared<std::vector<lie_dry_breaker>>();
+    if(count)compiled->assign(records,records+count);
+    r.dry_breakers=std::move(compiled);r.dry_breaker_key=p;
+  }
+  auto c=std::make_shared<lie_gufo::DryConfig>();
+  c->options=p.dry;c->vocabulary=r.model->VocabSize();c->breakers=r.dry_breakers;
+  return c;
+}
+}
+#endif
 extern "C" lie_status lie_sequence_configure(lie_sequence *s,const lie_generation_options *o,lie_error *e) {
     if (!s || !o) return error(e,LIE_INVALID,"invalid generation controls");
     auto rc=owner(s->runtime,e); if (rc!=LIE_OK) return rc;
+    if(o->abi_version!=LIE_GENERATION_ABI || o->struct_bytes!=sizeof(*o))
+        return error(e,LIE_INVALID,"generation ABI mismatch");
+    lie_penalty_options penalties;
+    if(!lie_penalty_options_resolve(nullptr,&o->penalties,&penalties))
+        return error(e,LIE_INVALID,"invalid repetition or DRY controls");
     if (o->abi_version!=LIE_GENERATION_ABI || o->struct_bytes!=sizeof(*o) || s->session->Position() ||
         !std::isfinite(o->temperature) || o->temperature<0 || o->temperature>2 ||
         !std::isfinite(o->top_p) || o->top_p<=0 || o->top_p>1 ||
@@ -666,6 +721,12 @@ extern "C" lie_status lie_sequence_configure(lie_sequence *s,const lie_generatio
         c.top_k=o->top_k; c.min_p=static_cast<float>(o->min_p);
         c.frequency_penalty=static_cast<float>(o->frequency_penalty); c.presence_penalty=static_cast<float>(o->presence_penalty);
         c.seed = o->seed;
+        c.repeat_penalty=penalties.repeat_penalty;c.repeat_last_n=penalties.repeat_last_n;
+#if defined(LIE_GUFO_STATE_ACCESS) && LIE_C17_SAMPLING
+        c.dry=dry_config(*s->runtime,penalties);
+#else
+        if(lie_dry_enabled(&penalties.dry))return error(e,LIE_UNSUPPORTED,"DRY requires the C17 sampler variant");
+#endif
 #ifdef LIE_GUFO_STATE_ACCESS
         if (o->logit_bias_count) {
           if (!o->logit_bias || o->logit_bias_count > LIE_LOGIT_BIAS_MAX)

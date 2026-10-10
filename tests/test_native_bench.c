@@ -571,6 +571,10 @@ static void core_sampling_contract(char *bench, char *tokens, char *greedy) {
                  "--warmups", "1", "--repetitions", "2", "--temperature", ".75",
                  "--top-p", ".9", "--top-k", "5", "--min-p", ".05", "--frequency-penalty", ".25",
                  "--presence-penalty", "-.5", "--seed", "9223372036854775807",
+                 "--repeat-penalty", "1.25", "--repeat-last-n", "128",
+                 "--dry-multiplier", ".8", "--dry-base", "1.75",
+                 "--dry-allowed-length", "128", "--dry-penalty-last-n", "4096",
+                 "--dry-sequence-breaker", "none", "--dry-sequence-breaker", "END",
                  "--kv-cache-ram-mb", "0", "--output", output, "--graphs", graphs, NULL};
   run(args, 0); /* The fixture refuses configuration unless all seven controls arrive. */
   graph_files("sampled-core-graphs");
@@ -581,6 +585,16 @@ static void core_sampling_contract(char *bench, char *tokens, char *greedy) {
           json_object_get_double(nb_get(nb_get(point, "generation"), "min_p")) == .05 &&
           json_object_get_double(nb_get(nb_get(point, "generation"), "temperature")) == .75,
           "sampling controls missing from summary");
+  json_object *penalties = nb_get(point, "generation");
+  require(json_object_get_double(nb_get(penalties, "repeat_penalty")) == 1.25 &&
+          nb_number(penalties, "repeat_last_n") == 128 &&
+          json_object_get_double(nb_get(penalties, "dry_multiplier")) == (double).8f &&
+          nb_number(penalties, "dry_allowed_length") == 128 &&
+          nb_number(penalties, "dry_penalty_last_n") == 4096 &&
+          json_object_array_length(nb_get(penalties, "dry_sequence_breakers")) == 1 &&
+          !strcmp(json_object_get_string(json_object_array_get_idx(
+            nb_get(penalties, "dry_sequence_breakers"), 0)), "END"),
+          "penalty controls missing from native summary");
   json_object_put(summary);
   const char *bad[][2] = {{"--temperature", "NaN"}, {"--temperature", "0x1p-1"},
                          {"--temperature", "2.01"}, {"--temperature", ".8"},
@@ -591,7 +605,10 @@ static void core_sampling_contract(char *bench, char *tokens, char *greedy) {
                          {"--min-p", "NaN"}, {"--min-p", "0x1p-1"}, {"--min-p", "null"},
                          {"--frequency-penalty", "-2.1"}, {"--presence-penalty", "3"},
                          {"--seed", "9223372036854775808"}, {"--seed", "-1"},
-                         {"--seed", ""}};
+                         {"--seed", ""}, {"--repeat-penalty", "0"},
+                         {"--repeat-last-n", "-1"}, {"--dry-multiplier", "-1"},
+                         {"--dry-base", ".5"}, {"--dry-allowed-length", "1048577"},
+                         {"--dry-penalty-last-n", "-1"}, {"--dry-sequence-breaker", ""}};
   for (size_t i = 0; i < sizeof(bad) / sizeof(*bad); ++i) {
     char *invalid[] = {bench, "--suite", "core", "--build-info", (char *)bad[i][0], (char *)bad[i][1], NULL};
     run(invalid, 2);
@@ -613,6 +630,25 @@ static void core_sampling_contract(char *bench, char *tokens, char *greedy) {
   require(nb_report(output, rope_refused, "native", rope_changed, "yarn4", false, &rope_error) != 0,
           "different RoPE profiles accepted as matched comparison");
   nb_str(identity, "rope_scaling", "native");
+  const char *penalty_keys[] = {"repeat_penalty", "repeat_last_n", "dry_multiplier",
+                                "dry_base", "dry_allowed_length", "dry_penalty_last_n",
+                                "dry_sequence_breakers"};
+  for (size_t i = 0; i < sizeof(penalty_keys) / sizeof(*penalty_keys); ++i) {
+    json_object *saved = json_object_get(nb_get(generation, penalty_keys[i]));
+    if (i == 6) json_object_object_add(generation, penalty_keys[i], json_object_new_array());
+    else if (i == 1 || i == 4 || i == 5) nb_num(generation, penalty_keys[i], 32);
+    else nb_real(generation, penalty_keys[i], 1.5);
+    char name[128], changed_penalty[2400], refused_penalty[2400];
+    snprintf(name, sizeof(name), "sampled-other-%s.jsonl", penalty_keys[i]);
+    save_rows(name, rows); path(changed_penalty, name);
+    snprintf(name, sizeof(name), "sampled-other-%s-graphs", penalty_keys[i]);
+    path(refused_penalty, name);
+    nb_error penalty_error = {0};
+    require(nb_report(output, refused_penalty, "primary", changed_penalty,
+                      "other penalty", false, &penalty_error) != 0,
+            "different penalties accepted as matched comparison");
+    json_object_object_add(generation, penalty_keys[i], saved);
+  }
   const char *filter_keys[] = {"top_k", "min_p"};
   for (size_t i = 0; i < 2; ++i) {
     char name[128], changed_filter[2400], refused_filter[2400];
@@ -661,6 +697,8 @@ static void core_sampling_contract(char *bench, char *tokens, char *greedy) {
   json_object_put(rows);
   rows = read_json("core.jsonl", true);
   generation = nb_get(json_object_array_get_idx(rows, 0), "generation");
+  for (size_t i = 0; i < sizeof(penalty_keys) / sizeof(*penalty_keys); ++i)
+    json_object_object_del(generation, penalty_keys[i]);
   json_object_object_del(generation, "top_k");
   json_object_object_del(generation, "min_p");
   save_rows("historical-five-control-core.jsonl", rows);

@@ -2,6 +2,7 @@
 #ifndef LIE_FAKE_EXECUTOR_H
 #define LIE_FAKE_EXECUTOR_H
 #include <stdbool.h>
+#include "lie/executor.h"
 /* Test process only: deterministic dispatch barriers, never a model. */
 typedef enum { FAKE_PREFILL, FAKE_DECODE, FAKE_CAPTURE, FAKE_RESTORE, FAKE_CLOSE, FAKE_STEERING_OPEN, FAKE_STEERING_CHANGE } fake_phase;
 typedef struct { unsigned prefill, decode, text, create, close, batch, capture, restore; } fake_calls;
@@ -18,5 +19,6 @@ void fake_state_fault(unsigned); /* 1 invalid layout, 2 read fault, 3 mutating w
 void fake_steering_fault(unsigned); /* 1 pure refusal; 2 mutating backend failure. */
 void fake_state_padding(unsigned); /* Extra deterministic bytes; set between requests only. */
 fake_calls fake_calls_snapshot(void);
+lie_generation_options fake_generation_snapshot(void);
 void fake_tokenizer_merge(bool);
 #endif

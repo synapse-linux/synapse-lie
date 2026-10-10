@@ -222,12 +222,14 @@ lie_sampling_status lie_sampling_distribution_ranked(
   lie_sampling_status rc = reserve(w, r->count);
   if (rc != LIE_SAMPLING_OK)
     return rc;
+  lie_dry_prepare(r->dry);
   size_t n = 0;
   for (size_t i = 0; i < r->count; ++i) {
     if (!isfinite(r->logits[i]))
       continue;
     double value = r->logits[i];
     uint32_t token = r->token_ids ? r->token_ids[i] : (uint32_t)i;
+    if (r->dry && token>=lie_dry_vocabulary(r->dry)) return LIE_SAMPLING_INVALID;
     size_t at = lower(r->penalties, r->penalty_count, token);
     if (at < r->penalty_count && r->penalties[at].token == token) {
       const lie_sampling_penalty *p = r->penalties + at;
@@ -235,6 +237,8 @@ lie_sampling_status lie_sampling_distribution_ranked(
                                     o->frequency_penalty, o->presence_penalty,
                                     p->repeated, p->generated_count);
     }
+    if (r->dry) value = lie_dry_adjust(r->dry, token, (float)value);
+    if (r->dry && value == -INFINITY) continue;
     if (!isfinite(value))
       return LIE_SAMPLING_NONFINITE;
     w->entries[n++] = (lie_sampling_probability){(uint32_t)i, value};

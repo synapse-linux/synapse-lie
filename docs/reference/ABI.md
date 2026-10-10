@@ -1,5 +1,41 @@
 # Experimental transitional execution ABI 5
 
+## Repetition and DRY controls
+
+Generation ABI **4**, core request ABI **11**, generation-policy ABI **3** and
+dense/ranked sampler ABIs **2** append repetition/DRY state and controls.
+Executor ABI 5 and event ABI 3 remain unchanged. Recompile source consumers and
+providers together; old generation/request structures are refused before their
+new fields are accessed. The DS4KVC wire format and numerical KV identity are
+unchanged.
+
+`lie/penalties.h` owns fixed-size options and inline breaker strings. `set` bits
+select overrides; an all-zero object inherits neutral defaults. Initialize a
+policy before setting it. Admission snapshots policy, resolves request overrides
+and copies every string. Frequency/presence bits distinguish explicit zero from
+an omitted value; existing direct callers with nonzero generation values still
+override defaults. Changes to a core policy affect later admissions only.
+HTTP is a projection of these same controls, with no network-owned sampler state.
+
+`lie/dry.h` ABI 1 owns bounded token history, reverse-Z scratch, compiled breaker
+records and per-token penalties. It accepts prompt and committed generated IDs,
+checks IDs before history mutation, allocates no memory per accepted token and
+deep-clones speculative state. The provider rebuilds prompt history on prefix
+restore instead of persisting sampler state in KV. Grammar masks remain binding;
+dense/compact selection and reported logprobs consume the same adjusted logits.
+Disabled DRY allocates no state and leaves existing numerical paths selected.
+
+The transitional adapter caches one immutable compiled breaker table per model,
+with at most 8 MiB of requested record capacity, and limits each DRY state to
+32 MiB of requested object/array/record bytes. Allocator metadata, tokenizer
+scratch, transient realloc/copy storage and concurrent speculative copies are
+outside those per-object limits; these are not a process-wide memory ceiling or
+the KV retention budget. Invalid controls and allocation refusal do not mutate
+another sequence. C17-sampler OFF refuses enabled DRY rather than ignoring it.
+
+The algorithm/reference pin, neutral defaults, history differences and pending
+GPU gates are recorded in [C17 sampling](../development/C17-SAMPLING.md#dry-and-repetition-controls).
+
 ## C17 sequence admission and completed frontiers
 
 `lie/sequence_policy.h` adds an allocation-free, owner-only policy library.
@@ -67,7 +103,7 @@ Diagnostic replay cannot infer the original ID sequence from normalized text.
 
 ## Reasoning and generation policy
 
-Executor ABI **5**, core request ABI **10** and event ABI **3** require providers
+Executor ABI **5**, core request ABI **11** and event ABI **3** require providers
 and clients to be recompiled together. `lie_chat_template.reasoning` contains
 thinking mode, effort and history policy; assistant-only
 `lie_chat_details.reasoning_content` is copied at admission. Core/job snapshots
@@ -89,7 +125,8 @@ reasoning separate from final answers/tools and credit accounting.
 
 ## Reasoning budget and generation policy ABI 2
 
-Generation policy ABI **2** adds `reasoning.budget_tokens` and `budget_set`.
+Generation policy ABI **2** introduced `reasoning.budget_tokens` and `budget_set`;
+current ABI **3** also includes the penalty defaults described above.
 Zero disables forced closure. Requests inherit the captured core budget unless
 `budget_set=1` explicitly selects their value, including zero. Positive budgets
 require thinking ON and a chat request; they are counted in accepted tokens,

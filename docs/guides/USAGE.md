@@ -337,6 +337,67 @@ Native benchmark profiles retain explicit greedy/thinking OFF controls.
 Basic reasoning/EOS passes the selected original-Q2 first task. Forced reasoning
 closure remains CPU-qualified only; the other 18 Core-19 tasks are pending.
 
+## Repetition and DRY penalties
+
+The server and `synapse-lie-bench --suite core` accept the following llama.cpp
+flag spellings. The default corpus-walk workload is unchanged. Server flags set
+shared-core defaults for newly admitted requests; existing jobs retain their
+captured values. Direct clients use `lie_generation_policy` and
+`lie_generation_options.penalties` without an HTTP server.
+
+| CLI flag | Chat/Responses field | Default |
+|---|---|---:|
+| `--repeat-penalty` | `repeat_penalty` | 1, disabled |
+| `--repeat-last-n` | `repeat_last_n` | 64 |
+| `--frequency-penalty` | `frequency_penalty` | 0 |
+| `--presence-penalty` | `presence_penalty` | 0 |
+| `--dry-multiplier` | `dry_multiplier` | 0, disabled |
+| `--dry-base` | `dry_base` | 1.75 |
+| `--dry-allowed-length` | `dry_allowed_length` | 2 |
+| `--dry-penalty-last-n` | `dry_penalty_last_n` | 64 |
+| `--dry-sequence-breaker` | `dry_sequence_breakers` | newline, `:`, `"`, `*` |
+
+Repeat penalizes individual tokens in the most recent prompt/output window.
+DRY penalizes candidate tokens that would extend a repeated sequence beyond
+the allowed length. It searches the selected history window, including matches
+that are not consecutive. Both affect greedy decoding too. DRY is a soft penalty,
+not a guarantee that a sequence cannot recur or that a response will end.
+It does not repair malformed JSON, an early EOS or an unclosed reasoning frame.
+
+For example, these request fields select a 4096-token DRY window, allow the
+first 128 tokens of a matching sequence and disable breaker strings:
+
+```json
+{"dry_multiplier":0.8,"dry_base":1.75,"dry_allowed_length":128,
+ "dry_penalty_last_n":4096,"dry_sequence_breakers":[]}
+```
+
+Equivalent server flags are `--dry-multiplier 0.8 --dry-base 1.75
+--dry-allowed-length 128 --dry-penalty-last-n 4096 --dry-sequence-breaker none`.
+These are example settings, not a qualified quality preset. The default window
+of 64 cannot cover the observed 69- or 174-token loops. Breakers reset matching
+across their tokenized boundaries, so default newline breakers also matter for
+multiline output. The first explicit CLI breaker replaces the default list;
+additional occurrences append, and `none` clears it. In JSON, use an array;
+`"none"` inside that array is a literal breaker. Explicit request values,
+including zero, override server defaults.
+
+Windows and allowed length accept 0..1048576; a zero window disables its
+penalty. Negative windows are rejected, matching the pinned llama.cpp version.
+The repeat multiplier must be positive and finite with a finite reciprocal;
+DRY multiplier must be nonnegative, and base must be at least 1.
+Breakers are limited to 16 strings of 1..40 UTF-8 bytes, without embedded NUL.
+Frequency/presence retain LIE's existing -2..2 range and count all generated
+tokens, excluding the prompt; they do not adopt llama.cpp's windowed history.
+The full sampling chains are therefore not interchangeable numerical controls.
+
+DRY requires `LIE_C17_SAMPLING=ON` (the default build option); the OFF provider
+rejects enabled DRY explicitly. State is separate per sequence, rebuilt from
+physical prompt IDs on cache reuse and cloned for speculative proposals. It
+is not KV state and does not change the SSD format. CPU tests cover these
+contracts; enabled-penalty GPU quality, cost and cache/MTP acceptance remain
+pending. See the [sampler contract](../reference/ABI.md#repetition-and-dry-controls).
+
 ## MTP with images
 
 Configure both sidecars to use MTP verification on image-bearing requests:

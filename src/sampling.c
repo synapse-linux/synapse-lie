@@ -40,6 +40,7 @@ static lie_sampling_status validate(const lie_sampling_row *r,
       !r->logits || !r->count || r->count > UINT32_MAX ||
       (r->penalty_count && !r->penalties) || (r->bias_count && !r->bias) ||
       r->bias_count > r->count ||
+      (r->dry && lie_dry_vocabulary(r->dry)!=r->count) ||
       (r->allowed ? r->allowed_count != r->count : r->allowed_count != 0))
     return LIE_SAMPLING_INVALID;
   for (size_t i = 0; i < r->penalty_count; ++i)
@@ -64,6 +65,7 @@ static double adjusted(const lie_sampling_row *r, const lie_sampling_options *o,
                                  o->frequency_penalty, o->presence_penalty,
                                  p->repeated, p->generated_count);
   }
+  if (r->dry) value = lie_dry_adjust(r->dry, (uint32_t)token, (float)value);
   return value + (token < r->bias_count ? r->bias[token] : 0);
 }
 static bool eligible(const lie_sampling_row *r, size_t i) {
@@ -88,16 +90,17 @@ lie_sampling_status lie_sampling_greedy(const lie_sampling_row *r,
   if (!token) return LIE_SAMPLING_INVALID;
   lie_sampling_status rc = validate(r, o);
   if (rc != LIE_SAMPLING_OK) return rc;
+  lie_dry_prepare(r->dry);
   /* Keep mask-free reduction separate so an optional grammar branch does
    * not inhibit the compiler's ordinary argmax reduction optimization. */
-  if (!r->penalty_count && !r->bias_count && !r->allowed)
+  if (!r->dry && !r->penalty_count && !r->bias_count && !r->allowed)
     return greedy_unmasked(r->logits, r->count, token)
       ? LIE_SAMPLING_OK : LIE_SAMPLING_NO_FINITE;
   bool found = false;
   double maximum = -INFINITY;
   uint32_t best = 0;
   /* Ordinary greedy needs no scratch allocation or penalty lookup. */
-  if (!r->penalty_count && !r->bias_count) {
+  if (!r->dry && !r->penalty_count && !r->bias_count) {
     float max_float = -INFINITY;
     for (size_t i = 0; i < r->count; ++i)
       if (r->logits[i] > max_float && eligible(r, i)) {
@@ -106,6 +109,7 @@ lie_sampling_status lie_sampling_greedy(const lie_sampling_row *r,
   } else for (size_t i = 0; i < r->count; ++i) {
     if (!eligible(r, i)) continue;
     double value = adjusted(r, o, i);
+    if (r->dry && value == -INFINITY) continue;
     if (!isfinite(value)) return LIE_SAMPLING_NONFINITE;
     if (!found || value > maximum) {
       maximum = value; best = (uint32_t)i; found = true;
@@ -204,6 +208,7 @@ static lie_sampling_status select_best(const lie_sampling_row *r,
   for (size_t i = 0; i < r->count; ++i) {
     if (!eligible(r, i)) continue;
     double value = adjusted(r, o, i);
+    if (r->dry && value == -INFINITY) continue;
     if (!isfinite(value)) return LIE_SAMPLING_NONFINITE;
     lie_sampling_probability p = {(uint32_t)i, value};
     if (n < limit) { w->entries[n] = p; up(w->entries, n++); }
@@ -225,6 +230,7 @@ static lie_sampling_status select_all(const lie_sampling_row *r,
   for (size_t i = 0; i < r->count; ++i) {
     if (!eligible(r, i)) continue;
     double value = adjusted(r, o, i);
+    if (r->dry && value == -INFINITY) continue;
     if (!isfinite(value)) return LIE_SAMPLING_NONFINITE;
     w->entries[n++] = (lie_sampling_probability){(uint32_t)i, value};
     if (maximum && value > *maximum) *maximum = value;
@@ -246,6 +252,7 @@ lie_sampling_status lie_sampling_build(const lie_sampling_row *r,
   if (!w || (w->capacity && !w->entries)) return LIE_SAMPLING_INVALID;
   lie_sampling_status rc = validate(r, o);
   if (rc != LIE_SAMPLING_OK) return rc;
+  lie_dry_prepare(r->dry);
   if (o->temperature == 0) {
     uint32_t best;
     rc = lie_sampling_greedy(r, o, &best);
@@ -272,6 +279,7 @@ lie_sampling_status lie_sampling_build(const lie_sampling_row *r,
     bool found = false;
     for (size_t i = 0; i < r->count; ++i) if (eligible(r, i)) {
       double value = adjusted(r, o, i);
+      if (r->dry && value == -INFINITY) continue;
       if (!isfinite(value)) return LIE_SAMPLING_NONFINITE;
       if (value > maximum) maximum = value;
       found = true;

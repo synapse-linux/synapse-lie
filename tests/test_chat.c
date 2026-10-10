@@ -48,6 +48,56 @@ static void rejected_parameter(void) {
     }
     free(r);
 }
+static void penalty_controls(void) {
+    const char *base[]={"{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}]}",
+                        "{\"model\":\"m\",\"input\":\"x\"}"};
+    const char *bad[]={"\"repeat_penalty\":0","\"repeat_penalty\":1e99","\"repeat_last_n\":-1",
+      "\"repeat_last_n\":1.0","\"repeat_last_n\":1048577","\"dry_multiplier\":-1",
+      "\"dry_multiplier\":null","\"dry_base\":0.5","\"dry_allowed_length\":-1",
+      "\"dry_penalty_last_n\":true","\"dry_sequence_breakers\":\"none\"",
+      "\"dry_sequence_breakers\":[\"\"]"};
+    lie_chat_request *r=malloc(sizeof(*r));assert(r);
+    for(unsigned api=0;api<2;++api) {
+      char body[4096],error[256];char *param=NULL;
+      snprintf(body,sizeof(body),"%.*s,\"repeat_penalty\":1.2,\"repeat_last_n\":128,"
+        "\"dry_multiplier\":0.8,\"dry_base\":1.75,\"dry_allowed_length\":128,"
+        "\"dry_penalty_last_n\":4096,\"dry_sequence_breakers\":[\"\\n\",\"END\"],\"frequency_penalty\":0}",
+        (int)strlen(base[api])-1,base[api]);
+      assert(api?lie_responses_parse(body,strlen(body),"m",r,error):lie_chat_parse(body,strlen(body),"m",r,error));
+      lie_core_request original,copy;lie_chat_core_request(r,&original);void *storage=NULL;
+      assert(lie_core_input_copy(&original,&copy,&storage));
+      lie_chat_free(r);memset(body,0,sizeof(body));
+      lie_penalty_options effective;
+      assert(lie_penalty_options_resolve(NULL,&copy.generation.penalties,&effective));
+      assert(effective.repeat_penalty==1.2f && effective.repeat_last_n==128 &&
+        effective.dry.multiplier==.8f && effective.dry.allowed_length==128 &&
+        effective.dry.penalty_last_n==4096 && effective.breaker_count==2 &&
+        !strcmp(effective.breakers[1],"END") && (effective.set&LIE_PENALTY_FREQUENCY));
+      free(storage);
+      for(size_t i=0;i<sizeof(bad)/sizeof(*bad);++i) {
+        snprintf(body,sizeof(body),"%.*s,%s}",(int)strlen(base[api])-1,base[api],bad[i]);
+        bool ok=api?lie_responses_parse_history_detailed(body,strlen(body),"m",NULL,r,error,&param):
+                    lie_chat_parse_detailed(body,strlen(body),"m",r,error,&param);
+        if(ok || strcmp(error,"invalid_sampling") || !param) fprintf(stderr,"penalty refusal api=%u field=%s accepted=%d error=%s param=%s\n",api,bad[i],ok,error,param?param:"(null)");
+        assert(!ok && !strcmp(error,"invalid_sampling") && param);
+        size_t key_bytes=strcspn(bad[i]+1,"\"");
+        assert(strlen(param)==key_bytes && !memcmp(param,bad[i]+1,key_bytes));
+        assert(!r->json_owner);free(param);param=NULL;
+      }
+      /* The shared JSON parser rejects embedded NUL before field dispatch. */
+      snprintf(body,sizeof(body),"%.*s,\"dry_sequence_breakers\":[\"a\\u0000b\"]}",
+               (int)strlen(base[api])-1,base[api]);
+      assert(!(api?lie_responses_parse_history_detailed(body,strlen(body),"m",NULL,r,error,&param):
+                   lie_chat_parse_detailed(body,strlen(body),"m",r,error,&param)));
+      assert(!strcmp(error,api?"invalid_responses_request":"invalid_json") &&
+             !param && !r->json_owner);
+      snprintf(body,sizeof(body),"%.*s,\"dry_sequence_breakers\":[]}",(int)strlen(base[api])-1,base[api]);
+      assert(api?lie_responses_parse(body,strlen(body),"m",r,error):lie_chat_parse(body,strlen(body),"m",r,error));
+      assert((r->generation.penalties.set&LIE_PENALTY_DRY_BREAKERS) && !r->generation.penalties.breaker_count);
+      lie_chat_free(r);
+    }
+    free(r);
+}
 static void sampling_filters(void) {
     const char *prefixes[] = {
         "{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}]}",
@@ -214,6 +264,7 @@ int main(void) {
   reasoning_requests();
   sampling_filters();
   seeded_generation_controls();
+  penalty_controls();
   automatic_output_limits();
   lie_chat_request r;
   char error[256];

@@ -2,12 +2,13 @@
 /* Model-neutral, caller-owned dense sampling. No device or protocol dependency. */
 #ifndef LIE_SAMPLING_H
 #define LIE_SAMPLING_H
+#include "lie/dry.h"
 #include <stddef.h>
 #include <stdint.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_SAMPLING_ABI 1u
+#define LIE_SAMPLING_ABI 2u
 typedef enum {
   LIE_SAMPLING_OK, LIE_SAMPLING_INVALID, LIE_SAMPLING_NO_FINITE,
   LIE_SAMPLING_RESOURCE, LIE_SAMPLING_NONFINITE
@@ -47,6 +48,7 @@ typedef struct {
   /* Optional already-compiled grammar mask: zero forbids that vocabulary ID. */
   const uint8_t *allowed;
   size_t allowed_count;
+  lie_dry_state *dry; /* Optional sequence-owned state, prepared by the sampler. */
 } lie_sampling_row;
 /* Growth preserves existing entries and returns live, suitably aligned storage.
  * The callback must not throw or retain a pointer borrowed from a row. Clients

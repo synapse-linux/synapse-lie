@@ -38,6 +38,10 @@ struct lie_sequence {
 };
 static pthread_mutex_t gate=PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t condition=PTHREAD_COND_INITIALIZER;
+static lie_generation_options last_generation;
+lie_generation_options fake_generation_snapshot(void) {
+  pthread_mutex_lock(&gate);lie_generation_options o=last_generation;pthread_mutex_unlock(&gate);return o;
+}
 static bool held, entered;
 static fake_phase held_phase;
 static atomic_uint prefill_calls, decode_calls, text_calls, create_calls, close_calls, batch_calls, capture_calls, restore_calls, state_fault;
@@ -382,6 +386,9 @@ lie_status lie_sequence_configure(lie_sequence *s,const lie_generation_options *
     (void)e; owner(s->model); assert(!s->position);
     /* Internal synthetic submissions historically use an all-zero request. */
     assert(!o->abi_version || (o->abi_version==LIE_GENERATION_ABI && o->struct_bytes==sizeof(*o)));
+    assert(lie_penalty_options_valid(&o->penalties));
+    pthread_mutex_lock(&gate);last_generation=*o;last_generation.logit_bias=NULL;
+    last_generation.logit_bias_count=0;pthread_mutex_unlock(&gate);
     for (size_t i = 0; i < o->logit_bias_count; ++i) {
       if (o->logit_bias[i].token >= 2048)
         return LIE_INVALID;

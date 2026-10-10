@@ -4,6 +4,7 @@
  * Evolve behind LIE-owned contracts: see docs/BACKEND.md and docs/reference/ABI.md. */
 #ifndef LIE_EXECUTOR_H
 #define LIE_EXECUTOR_H
+#include "lie/penalties.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "lie/rope.h"
@@ -107,7 +108,7 @@ typedef struct {
 } lie_chat_template;
 /* Additive generation controls; default initialization is greedy. The caller
  * supplies ABI/version size; configuration occurs before any prefill/dispatch. */
-#define LIE_GENERATION_ABI 3u
+#define LIE_GENERATION_ABI 4u
 #define LIE_LOGIT_BIAS_MAX 1024u
 #define LIE_TOP_LOGPROBS_MAX 20u
 typedef struct {
@@ -129,6 +130,7 @@ typedef struct {
   uint32_t logprobs, top_logprobs;
   int32_t top_k; /* Zero disables; a positive value caps candidate count. */
   double min_p; /* 0..1; relative to the most probable retained candidate. */
+  lie_penalty_options penalties;
 } lie_generation_options;
 lie_status lie_sequence_configure(lie_sequence *,
                                   const lie_generation_options *, lie_error *);

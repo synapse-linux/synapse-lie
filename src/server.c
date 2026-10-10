@@ -628,6 +628,8 @@ static json_object *stored_options(lie_chat_request *request, bool responses) {
                         "seed",
                         "frequency_penalty",
                         "presence_penalty",
+                        "repeat_penalty", "repeat_last_n", "dry_multiplier", "dry_base",
+                        "dry_allowed_length", "dry_penalty_last_n", "dry_sequence_breakers",
                         "top_p",
                         "max_output_tokens",
                         "text",
@@ -3026,6 +3028,12 @@ int main(int argc, char **argv) {
   int timeout_ms = (int)(INFERENCE_TIMEOUT_NS / 1000000);
   for (int i = 1; i < argc; ++i) {
     const char *key = lie_cache_option_name(argv[i]);
+    int penalty_arg=lie_penalty_cli(&generation_policy.penalties,
+        &generation_policy.frequency_penalty,&generation_policy.presence_penalty,
+        key,i+1<argc?argv[i+1]:NULL);
+    if (penalty_arg<0) {fprintf(stderr,"Invalid value for %s\n",key);return 2;}
+    if (penalty_arg) {++i;continue;}
+
     if (!strcmp(key, "--build-info")) {
       printf(
           "{\"build_id\":\"%s\",\"engine\":\"%s\",\"source_pin\":\"%s\","
@@ -3041,6 +3049,7 @@ int main(int argc, char **argv) {
       return 0;
     }
     if (!strcmp(key, "--help")) {
+      puts(lie_penalty_cli_help());
       puts(
           "Usage: synapse-lie-server [--host IPv4] [--port N] "
           "[--management-host IPv4] [--management-port N]\n  [--model "

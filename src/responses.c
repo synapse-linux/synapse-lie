@@ -178,6 +178,8 @@ bool lie_responses_parse_history_detailed(const char *body, size_t bytes,
                                  "seed",
                                  "frequency_penalty",
                                  "presence_penalty",
+                        "repeat_penalty", "repeat_last_n", "dry_multiplier", "dry_base",
+                        "dry_allowed_length", "dry_penalty_last_n", "dry_sequence_breakers",
                                  "stream",
                                  "store",
                                  "text",
@@ -231,6 +233,8 @@ bool lie_responses_parse_history_detailed(const char *body, size_t bytes,
                         "seed",
                         "frequency_penalty",
                         "presence_penalty",
+                        "repeat_penalty", "repeat_last_n", "dry_multiplier", "dry_base",
+                        "dry_allowed_length", "dry_penalty_last_n", "dry_sequence_breakers",
                         "stream",
                         "store",
                         "parallel_tool_calls",
@@ -248,6 +252,8 @@ bool lie_responses_parse_history_detailed(const char *body, size_t bytes,
         (v || !strcmp(keys[i], "top_k") || !strcmp(keys[i], "min_p") ||
          !strcmp(keys[i], "seed") || !strcmp(keys[i], "frequency_penalty") ||
          !strcmp(keys[i], "presence_penalty") ||
+         !strcmp(keys[i], "repeat_penalty") || !strcmp(keys[i], "repeat_last_n") ||
+         !strncmp(keys[i], "dry_", 4) ||
          !strcmp(keys[i], "dir_steering_plan") || !strcmp(keys[i], "reasoning_budget")))
       json_object_object_add(chat, keys[i], json_object_get(v));
   if ((v = get(root, "reasoning"))) {
@@ -543,7 +549,8 @@ bool lie_responses_parse_history_detailed(const char *body, size_t bytes,
   }
   const char *normalized =
       json_object_to_json_string_ext(chat, JSON_C_TO_STRING_PLAIN);
-  ok = lie_chat_parse(normalized, strlen(normalized), model, out, error);
+  ok = lie_chat_parse_detailed(normalized, strlen(normalized), model, out, error,
+                               parameter);
   if (ok)
     out->truncate_oldest = literal(get(root, "truncation"), "auto");
   if (ok) {

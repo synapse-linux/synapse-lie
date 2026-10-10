@@ -7,6 +7,12 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Add optional repeat and DRY penalties in the C17 sampler, with llama.cpp CLI
+  spellings, shared-core defaults and Chat/Responses overrides. Defaults preserve
+  existing sampling; original-model quality and cost remain unqualified.
+  Clients/providers must rebuild for generation/request/policy ABI 4/11/3 and
+  dense/ranked sampler ABI 2. Responses preserves parameter names on normalized
+  sampling errors.
 - Prefill timing excludes the metadata lock and trace publication before the
   executor call. Optional diagnostics separate full chunks from shorter calls.
 - Shared-core completion snapshots retain the selected terminal token when

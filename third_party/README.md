@@ -56,6 +56,14 @@ qualify original-weight tokens, cache continuation or performance. See the
 [source and command receipt](../docs/development/validation/c17-qwen-chat-host-2026-10-09.json).
 
 First-party runtime, tools, tests, ABI and adapter use MIT (`../LICENSE`). The
+new C17 DRY component derives its algorithm and breaker behavior from official
+llama.cpp at `f2918cabbffe8abf8e2a90c1c089085fa116c2cf`; its
+[MIT notice and credits](llama.cpp-NOTICE) are retained. This is source-level
+algorithm provenance, not a runtime/library dependency. No AGPL ancestor or
+DS4 source was imported. Owned storage/limits, request policy and CLI/API
+integration are implemented in LIE; the [sampler record](../docs/development/C17-SAMPLING.md#dry-and-repetition-controls)
+states the remaining semantic differences and qualification scope.
+The
 owned dense sampler is an attributed C17 port of independently fetched official
 Gufo, with its [MIT notice](gufo-NOTICE) and [license](gufo-LICENSE) retained.
 The request-history C17 component implements the same pinned Gufo semantics

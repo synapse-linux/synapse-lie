@@ -22,7 +22,7 @@
 #define LIE_CORE_DEFAULT_OUTPUT 16384u
 #define LIE_CORE_TOKEN_BYTES 256u
 #define LIE_CORE_INPUT_BYTES (32u * 1024u * 1024u)
-#define LIE_CORE_REQUEST_ABI 10u
+#define LIE_CORE_REQUEST_ABI 11u
 #define LIE_STOP_MAX 4u
 #define LIE_STOP_BYTES 256u
 #define LIE_PREFIX_CACHE_DEFAULT_BYTES (UINT64_C(4) * 1024u * 1024u * 1024u)
@@ -111,10 +111,12 @@ typedef struct {
 } lie_core_options;
 /* RAM enabled by default; independent SSD persistence is opt-in. */
 void lie_core_options_init(lie_core_options *);
-#define LIE_GENERATION_POLICY_ABI 2u
+#define LIE_GENERATION_POLICY_ABI 3u
 typedef struct {
   uint32_t abi_version, struct_bytes, max_output_tokens;
   lie_reasoning_options reasoning;
+    lie_penalty_options penalties;
+    double frequency_penalty, presence_penalty;
 } lie_generation_policy;
 void lie_generation_policy_init(lie_generation_policy *);
 /* Captured for subsequently admitted jobs, including queued jobs. No provider

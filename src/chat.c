@@ -24,6 +24,45 @@ static bool literal(json_object *j, const char *value) {
            (size_t)json_object_get_string_len(j) == strlen(value) &&
            !memcmp(json_object_get_string(j), value, strlen(value));
 }
+static const char *const penalty_keys[] = {
+  "repeat_penalty", "repeat_last_n", "dry_multiplier", "dry_base",
+  "dry_allowed_length", "dry_penalty_last_n", "dry_sequence_breakers"
+};
+static bool penalty_key(const char *key) {
+  for (size_t i=0;i<sizeof(penalty_keys)/sizeof(*penalty_keys);++i)
+    if (!strcmp(key,penalty_keys[i])) return true;
+  return false;
+}
+static bool parse_penalties(json_object *root, lie_generation_options *g, const char **bad) {
+  const char *flags[]={"--repeat-penalty","--repeat-last-n","--dry-multiplier",
+                       "--dry-base","--dry-allowed-length","--dry-penalty-last-n"};
+  for (size_t i=0;i<6;++i) {
+    json_object *v=NULL;
+    if (!json_object_object_get_ex(root,penalty_keys[i],&v)) continue;
+    *bad=penalty_keys[i];
+    bool integer=i==1 || i==4 || i==5;
+    if ((!json_object_is_type(v,json_type_int) &&
+         (integer || !json_object_is_type(v,json_type_double))) ||
+        lie_penalty_cli(&g->penalties,&g->frequency_penalty,&g->presence_penalty,
+                        flags[i],json_object_get_string(v))!=1) return false;
+  }
+  json_object *v=NULL;
+  if (json_object_object_get_ex(root,"dry_sequence_breakers",&v)) {
+    *bad="dry_sequence_breakers";
+    if (!json_object_is_type(v,json_type_array) ||
+        json_object_array_length(v)>LIE_DRY_BREAKERS_MAX) return false;
+    g->penalties.set|=LIE_PENALTY_DRY_BREAKERS;
+    g->penalties.breaker_count=(uint32_t)json_object_array_length(v);
+    for (size_t i=0;i<g->penalties.breaker_count;++i) {
+      json_object *x=json_object_array_get_idx(v,i);
+      if (!lie_json_text(x) || !json_object_get_string_len(x) ||
+          (unsigned)json_object_get_string_len(x)>LIE_DRY_BREAKER_BYTES) return false;
+      memcpy(g->penalties.breakers[i],json_object_get_string(x),
+             (size_t)json_object_get_string_len(x)+1);
+    }
+  }
+  return lie_penalty_options_valid(&g->penalties);
+}
 bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_id,
                     lie_chat_request *out, char error[256], char **parameter) {
   if (parameter)
@@ -64,7 +103,7 @@ bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_i
         strcmp(name, "user") && strcmp(name, "safety_identifier") &&
         strcmp(name, "service_tier") && strcmp(name, "reasoning_effort") &&
         strcmp(name, "reasoning_budget") &&
-        strcmp(name, "dir_steering_plan")) {
+        strcmp(name, "dir_steering_plan") && !penalty_key(name)) {
       if (parameter && !(*parameter = strdup(name)))
         why = "allocation_failed";
       goto fail;
@@ -91,7 +130,14 @@ bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_i
       if (x < lo[i] || x > hi[i] || (i == 1 && x == 0))
         goto fail;
       *values[i] = x;
+      if (i==2) out->generation.penalties.set|=LIE_PENALTY_FREQUENCY;
+      if (i==3) out->generation.penalties.set|=LIE_PENALTY_PRESENCE;
     }
+  const char *bad_penalty=NULL;
+  if (!parse_penalties(root,&out->generation,&bad_penalty)) {
+    if (parameter && bad_penalty && !(*parameter=strdup(bad_penalty))) why="allocation_failed";
+    goto fail;
+  }
   if (json_object_object_get_ex(root, "top_k", &v)) {
     if (!json_object_is_type(v, json_type_int) || json_object_get_int64(v) < 0 ||
         json_object_get_uint64(v) > INT32_MAX)

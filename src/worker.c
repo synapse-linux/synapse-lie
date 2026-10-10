@@ -1828,7 +1828,7 @@ void lie_generation_policy_init(lie_generation_policy *p) {
         sizeof(*p),
         LIE_CORE_DEFAULT_OUTPUT,
         {lie_backend_is_synthetic() ? LIE_THINKING_OFF : LIE_THINKING_ON,
-         LIE_REASONING_XHIGH, 0, 0, 0}};
+         LIE_REASONING_XHIGH, 0, 0, 0}, {0}, 0, 0};
 }
 void lie_job_completion_info_init(lie_job_completion_info *i){
   if(i)*i=(lie_job_completion_info){.abi_version=LIE_COMPLETION_ABI,
@@ -1882,6 +1882,9 @@ lie_status lie_core_set_generation_policy(lie_core *w,
   if (!w || !p || p->abi_version != LIE_GENERATION_POLICY_ABI ||
       p->struct_bytes != sizeof(*p) || !p->max_output_tokens ||
       p->max_output_tokens > LIE_CORE_MAX_OUTPUT ||
+      !lie_penalty_options_valid(&p->penalties) ||
+      !isfinite(p->frequency_penalty) || fabs(p->frequency_penalty)>2 ||
+      !isfinite(p->presence_penalty) || fabs(p->presence_penalty)>2 ||
       (p->reasoning.mode != LIE_THINKING_ON &&
        p->reasoning.mode != LIE_THINKING_OFF) ||
       p->reasoning.effort > LIE_REASONING_XHIGH ||
@@ -2144,6 +2147,16 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
       !lie_core_input_copy_sized(request, &j->request, &j->request_storage,
                                  &j->request_bytes))
     goto prepare_failed;
+  if (!lie_penalty_options_resolve(&policy.penalties, &request->generation.penalties,
+                                   &j->request.generation.penalties)) goto prepare_failed;
+  if (!(request->generation.penalties.set & LIE_PENALTY_FREQUENCY) &&
+      request->generation.frequency_penalty == 0)
+    j->request.generation.frequency_penalty = policy.frequency_penalty;
+  if (!(request->generation.penalties.set & LIE_PENALTY_PRESENCE) &&
+      request->generation.presence_penalty == 0)
+    j->request.generation.presence_penalty = policy.presence_penalty;
+  /* Effective fields travel through the executor independently of HTTP. */
+  j->request.generation.penalties.set |= LIE_PENALTY_FIELDS;
   j->loop_options=loop_options;lie_loop_report_init(&j->loop_report);
   lie_job_completion_info_init(&j->completion);
   if(loop_options.mode!=LIE_LOOP_OFF&&!(j->loop_detector=lie_loop_detector_create(&loop_options)))

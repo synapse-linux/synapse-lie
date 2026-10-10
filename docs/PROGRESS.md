@@ -1,6 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Shared-core repetition/DRY controls — October 10, 2026
+
+The optional C17 DRY sampler and repetition controls now reach the provider
+through the shared generation contract. Server CLI defaults, direct-core
+policy/request overrides and Chat/Responses use the same values; fixed-size
+strings are copied at admission. CLI spellings match the pinned llama.cpp
+reference. Default repeat=1 and DRY=0 preserve existing selection. Frequency
+and presence retain LIE's existing generated-only semantics. This is soft
+suppression, not a hard consecutive-sequence ban or a repair for empty/JSON
+answers.
+
+Thirteen focused native CTest checks pass under ASan/UBSan/LeakSanitizer, covering
+parser errors, policy inheritance, state ownership, history, dense/compact
+sampling, core OpenAI/reasoning, provider provenance and native benchmark reports.
+Eleven provider host checks pass under the same sanitizers: complete neutral
+probability/RNG/history/compact witnesses match independent pinned Gufo and
+C17-OFF controls; enabled DRY covers greedy, grammar, logprobs, clone/reset and
+synthetic MTP, while C17-OFF explicitly refuses it. Normal CPU sampler/core/
+parser checks and the composed adapter syntax check also pass. Native reports
+record all penalty controls and refuse mismatched comparisons; historical
+neutral reports normalize compatibly.
+
+Generation/request/policy ABI is 4/11/3; dense/ranked sampler ABI is 2.
+Provider receipts bind the exact DRY recipe and 129 owned sampling files.
+The [receipt](development/validation/sampling-penalties-host-2026-10-10.json)
+retains commands, source hashes, initial failures and temperature observations.
+One check is refused before launch at 94.25 C, then passes later; no thermal
+termination or tuning occurs. There is no GPU run or remote build, and the
+live original Core-19 configuration remains unchanged. Enabled-penalty quality,
+cost, actual cache/MTP behavior and the C2 numerical drift require later gates.
+
 ## Completion observations and corrected prefill clocks — October 9, 2026
 
 Core prefill timing now excludes the metadata gate and begin-trace publication,
