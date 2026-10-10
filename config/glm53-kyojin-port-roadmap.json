@@ -2,7 +2,7 @@
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
   "created_at": "2026-10-10T07:27:28.549666+00:00",
-  "status": "kda-block16-measured-next-native-moe",
+  "status": "kda-and-iq2-pair-bm256-measured-next-q2-down",
   "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
   "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
   "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
@@ -80,7 +80,7 @@
     {
       "id": "native_moe",
       "order": 2,
-      "status": "planned",
+      "status": "partial-measured-single-sample",
       "phase": "prefill",
       "depends_on": [
         "composite_kda"
@@ -96,8 +96,15 @@
         "src/models/glm53/batch.hip.inc"
       ],
       "deliverable": "Original IQ2/Q2 two-output-tile scheduling with adapted addressing, gate/up epilogue and coalesced layout.",
-      "present_state": "Compact grouping and IQ2 wave pipeline connected; two-tile mechanism not implemented.",
-      "measurement": "Complete PP/TG for coherent expert bundle; no source/resource-only speed claim."
+      "present_state": "Compact IQ2 grouping, activation prefetch and paired BM256 gate/up are connected. On .155, one C1 sample per context gives PP +5.80% at 16K and -0.18% at 128K; TG +0.43% and -0.96%. Q2 down remains BM128; task quality unassessed.",
+      "measurement": "config/glm53-kda-pair-bm256-155-20261010-r1-results.json; one complete original-model C1 sample at 16K and 128K against saved same-host KDA-only inputs; not statistical qualification.",
+      "evidence": [
+        "cmake/glm53/CMakeLists.txt",
+        "src/models/glm53/qwen_routed.hip.cpp",
+        "src/models/glm53/qwen_routed_body.hip.inc",
+        "evidence/glm53-kda-pair-bm256-core16k-155-20261010-r1-build.json",
+        "config/glm53-kda-pair-bm256-155-20261010-r1-results.json"
+      ]
     },
     {
       "id": "long_context_dsa",
@@ -220,22 +227,22 @@
   },
   "new_inference_code": true,
   "new_gpu_result": true,
-  "latest_result": "config/glm53-kda-block16-155-20261010-r1-results.json",
+  "latest_result": "config/glm53-kda-pair-bm256-155-20261010-r1-results.json",
   "same_host_porting_checkpoint": {
     "host": ".155",
-    "candidate_binary_sha256": "666d7fcb0f66f455d9e26a24c61c0716ddba40520ecaa4d7d4d724ad03ee4fc2",
-    "result": "config/glm53-kda-block16-155-20261010-r1-results.json",
+    "candidate_binary_sha256": "639e97ab70c3184638bee93488d9af65fb177ab8cdb54708723a353b330cea2b",
+    "result": "config/glm53-kda-pair-bm256-155-20261010-r1-results.json",
     "context_tokens": [
       16384,
       131072
     ],
     "pp_tokens_per_second": [
-      286.3494989414391,
-      265.3216855043081
+      302.95146723887063,
+      264.8442773025652
     ],
     "tg_tokens_per_second": [
-      9.600782378556909,
-      8.020934072453251
+      9.642150221941598,
+      7.943672804794504
     ],
     "chunk_tokens": 2048,
     "concurrency": 1,

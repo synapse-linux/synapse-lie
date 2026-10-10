@@ -9,6 +9,9 @@
 #include <cstdint>
 #include <type_traits>
 #include "ggml-common.h"
+#ifndef LIE_GLM53_IQ2_PAIR_BM256
+#define LIE_GLM53_IQ2_PAIR_BM256 0
+#endif
 
 namespace glm53_qwen_routed {
 enum class WeightType : std::uint32_t {
@@ -77,6 +80,14 @@ static int prepare(hipStream_t stream,const lie_glm53_routed_plan &p,
 template<int BN> static void pair(hipStream_t stream,const lie_glm53_routed_plan &p,
     const void *gate,const void *up,const __half *input,const int32_t *tiles,
     const int32_t *bounds,const int32_t *tokens,const int32_t *slots,float *out) {
+#if LIE_GLM53_IQ2_PAIR_BM256
+    if constexpr(BN==64) {
+        hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS,256,BN,2,true>),
+            dim3((p.ff+127)/128,p.pair_capacity),dim3(256),0,stream,
+            gate,input,tiles,bounds,tokens,slots,nullptr,out,nullptr,p.ff,p.hidden,up);
+        return;
+    }
+#endif
     hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS,128,BN,2,true>),
         dim3((p.ff+63)/64,p.pair_capacity),dim3(256),0,stream,
         gate,input,tiles,bounds,tokens,slots,nullptr,out,nullptr,p.ff,p.hidden,up);

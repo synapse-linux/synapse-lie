@@ -133,7 +133,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
     __half* __restrict__ out_half, std::size_t m, std::size_t k,
     const void* __restrict__ w_up) {
   static_assert(BM == 128 || BM == 256, "eight waves, 16-row tiles");
-  static_assert(!kPair || BM == 128);
+  static_assert(!kPair || BM == 128 || BM == 256);
   static_assert(BN % 16 == 0 && BN / 16 <= 8);
   static_assert(BK == 2, "one stage is one 32-byte Q4_K nibble group");
   constexpr int kTokTiles = BN / 16;
@@ -213,12 +213,12 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   uint4 f_header[kWaveRowTiles];
 #pragma unroll
   for (int u = 0; u < kWaveRowTiles; ++u) {
-    const int r =
-        r_block + (kPair ? (tid >> 1) % kRows : (tid >> 1) + (u * 128));
+    const int flat_row = (tid >> 1) + (u * 128);
+    const int r = r_block + (kPair ? flat_row % kRows : flat_row);
     f_live[u] = r < m_i;
     const std::uint8_t* weights = w_expert;
     if constexpr (kPair) {
-      if ((tid >> 1) >= kRows) {
+      if (flat_row >= kRows) {
         weights = static_cast<const std::uint8_t*>(w_up) +
                   static_cast<std::size_t>(expert) * m * row_bytes;
       }
@@ -813,24 +813,28 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   }
 
   if constexpr (kPair) {
-    // Four waves compute gate rows and four compute the matching up rows.
-    // Pair them in the existing LDS allocation, keeping the K accumulation
-    // order and avoiding the gate's F32 write/read between projections.
+    // Keep matching gate/up accumulators in one launch. BM256 assigns two
+    // adjacent 128-row projection tiles to each block; BM128 keeps the
+    // original 64-row gate/up pair.
     // Two padding floats keep the accumulator scatter off repeated banks.
     constexpr unsigned stride = 18;
     constexpr unsigned plane = 16 * stride;
-    static_assert(8 * plane * sizeof(float) <= kLdsBytes);
+    constexpr unsigned projection_row_tiles = kRows / 16;
+    static_assert(2 * projection_row_tiles * plane * sizeof(float) <= kLdsBytes);
     float* base = reinterpret_cast<float*>(lds);
-    float* scratch = base + wave_id * plane;
 #pragma unroll
     for (int j = 0; j < kTokTiles; ++j) {
 #pragma unroll
-      for (int l = 0; l < 8; ++l) {
-        scratch[sub_lane * stride + 2 * l + half_id] = acc[0][j][l];
+      for (int u = 0; u < kWaveRowTiles; ++u) {
+        float* scratch = base + (u * projection_row_tiles + wave_id) * plane;
+#pragma unroll
+        for (int l = 0; l < 8; ++l) {
+          scratch[sub_lane * stride + 2 * l + half_id] = acc[u][j][l];
+        }
       }
       __syncthreads();
 #pragma unroll
-      for (int unit = 0; unit < 2; ++unit) {
+      for (int unit = 0; unit < kRows / 32; ++unit) {
         const int flat = (unit * 256 + tid) * 2;
         const int t = t_local + j * 16 + flat / kRows;
         const int r = flat % kRows;
@@ -849,7 +853,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
               // Flash retains its original asymmetric gate and symmetric up
               // clamps, then the same F32 (gate / (1 + exp(-gate))) * up.
               const float gate = fminf(base[idx + v], 10.0F);
-              const float up = fmaxf(-10.0F, fminf(base[idx + v + 4 * plane], 10.0F));
+              const float up = fmaxf(-10.0F, fminf(base[idx + v + projection_row_tiles * plane], 10.0F));
 #if LIE_GLM53_ROUTED_FAST_SWIGLU
               const float exponent = __expf(-gate);
 #else

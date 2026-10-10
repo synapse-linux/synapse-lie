@@ -9013,3 +9013,16 @@ strong closure receipts are retained in the
 [KDA result record](../config/glm53-kda-block16-155-20261010-r1-results.json).
 The next port is Kyojin's two-output-tile routed MoE schedule adapted to the
 original IQ2/Q2 weight readers. `.157` remains under exact Q2 r9 NON USE.
+
+## GLM Kyojin port: paired IQ2 BM256 measured — 2026-10-10 UTC
+
+Connected Kyojin's two-output-tile schedule to the original IQ2 gate/up
+projection while leaving Q2 down at BM128. On `.155`, one same-input C1
+sample versus the saved KDA-only candidate raises PP 5.80% at 16K, but is
+flat at 128K (-0.18%). TG changes +0.43%/-0.96%; total time changes
+-4.04%/+0.25%. All 128 sampled output IDs match the parent at both points,
+which is recorded only as a diagnostic. Task quality is unassessed and the
+samples are not statistically qualified. Retain the candidate, with no
+long-context gain claim, and continue to the single-matrix Q2 down BM256
+variant. Full timings, raw outputs, plans, build and closure receipts are in
+[the BM256 result record](../config/glm53-kda-pair-bm256-155-20261010-r1-results.json).
