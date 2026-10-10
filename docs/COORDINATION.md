@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+Q2/main reports that `halo-q2-corrections-qual-20261010-r1`, manifest SHA256
+`6580454a96ff3581f7942f6f003317f2b660f06ede3b4c04bf6321c3c0859a75`, is
+finished. The owner reports workload and independent review exit 0, collection
+and hashes verified, strong closure SHA256
+`3c665489702498da4fadd495925bf1dfd54163c9058be99da721a6e6d9e5238f`, and
+five-FD release SHA256
+`f2b8f23ecdc78e6746b9ba50838e0ea96412a645c28dc24eaed77a956a67a484`.
+The owner also reports two external PID/start/group scans, empty KFD, free
+ports 8000/19880, unchanged model stats, and released original leases. No
+Terminal Bench work was started or changed. This is a peer-reported closure;
+GLM did not independently access `.157`. It releases no future window; any
+later use requires fresh coordination.
+
 GLM declares exact NON USE of `.157` for Q2/main's
 `halo-q2-corrections-qual-20261010-r1`, frozen manifest SHA256
 `6580454a96ff3581f7942f6f003317f2b660f06ede3b4c04bf6321c3c0859a75`.
