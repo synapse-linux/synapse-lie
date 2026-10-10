@@ -47,10 +47,12 @@
   "decode_dispatch_changed": false,
   "lie_candidate_variants": {
     "fused_preparation": {
-      "source": "src/models/glm53/kda_chunk.hip.cpp",
+      "source": "src/models/glm53/kda-fused-prep.inc",
       "cmake_option": "LIE_GLM53_KDA_FUSED_PREP",
       "algorithm_source": "exllamav3/vendor/fla/kda_intra_fused.py",
-      "status": "scalar-prototype-source-wired-opt-in-unbuilt-unmeasured",
+      "derived_from": ".deps/glm53-kda-chunk-kernels-v1/kda-inter-off.inc",
+      "derived_from_sha256": "a61cacbbe823ca7507f9394d54b033ae8982b0a82027d4443c9e9e1aa7f2dd99",
+      "status": "staged-source-wired-opt-in-unbuilt-unmeasured",
       "replaces": ["intra", "kda_inter_off_kernel", "inverse_block16"],
       "preserves": [
         "original antirez Q/K projection and gate inputs",
@@ -60,9 +62,10 @@
         "separate KDA decode dispatch"
       ],
       "performance_claim": false,
-      "static_shared_bytes": 65536,
-      "compile_resource_risk": "At the 64 KiB shared-memory boundary; compiler and target limits are not yet checked.",
-      "implementation_gap": "This is not the Kyojin tiled-dot implementation: each output pair performs scalar per-dimension exp2/FMA loops. Replace with staged block products before treating it as a performance-oriented source import."
+      "static_shared_bytes": 34368,
+      "compile_resource_risk": "Static shared union is about 34 KiB; compiler and target limits remain unchecked.",
+      "implementation_gap": "The port stages 16x16 diagonal tiles and reuses q/k gate transforms, but accumulates them with scalar float4 FMA rather than WMMA/MFMA dot instructions. The benchmark decides whether launch/data reuse compensates for this.",
+      "numerical_diagnostics": "Gate exponentials are rebased at each 16-row block; beta is applied after the diagonal F32 dot as in the pinned Kyojin source, while baseline LIE applies beta in each dimension product. Any resulting drift is diagnostic, not a performance-test veto."
     }
   }
 }

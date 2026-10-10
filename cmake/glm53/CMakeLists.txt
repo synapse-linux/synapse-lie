@@ -13,7 +13,7 @@ option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical ca
 option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
 option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
 option(LIE_GLM53_KDA_BLOCK_INVERSE "Experimental Kyojin-style block-16 KDA triangular solve" OFF)
-option(LIE_GLM53_KDA_FUSED_PREP "Experimental scalar one-CTA KDA preparation and block-16 solve prototype" OFF)
+option(LIE_GLM53_KDA_FUSED_PREP "Experimental staged one-CTA KDA intra/off-diagonal preparation and block-16 solve" OFF)
 option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
 option(LIE_GLM53_BF16_GROUP8 "Experimental eight-token original-order BF16 grouping for index roles only" OFF)
 option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
