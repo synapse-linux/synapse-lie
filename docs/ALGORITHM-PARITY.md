@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **27 checked, 21 open**. Two checks expose previously
+Current checklist: **28 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,12 +12,10 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update: the selected MLX capacity receipt and idle prompt
-workspace decision have direct source-level correspondence. The C17 receipt
-uses resident weights plus the maximum of startup staging and serving cache
-workspace, and the eligible GB10 prompt choice adds the same 2048-row
-workspace before re-evaluating that maximum. Installed allocation peak and
-fit remain open.
+Latest checkbox update: the selected collective AR State commit has a direct
+source-level review of decode and prompt positions, GDN convolution-window
+acceptance, PLE tail/history advancement and KV-cache validity frontiers.
+It does not close mixed-request or high-context numerical acceptance.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -217,6 +215,15 @@ and the text frontend on their separate tracks.
   the implemented operator, not whole-model concurrent/high-context acceptance.
   [Direct operator qualification](CUDA-ATTN-MULTI.md#current-qualification),
   [matrix source mapping](CUDA-ATTENTION-MATRIX-SOURCE.md).
+- [x] Match selected collective AR cache/State commit ordering at source level.
+  Pinned `gdn_multi.keep` accepts the decode GDN rows before `forward.commit`
+  advances positions; prompt GDN windows are shifted during prefill, then
+  prompt `commit` shifts the PLE tail. Native `lie_qcol_accept_prefix`
+  submits the GDN cycle's accepted convolution shift, `commit_role` shifts
+  each staged PLE tail and enqueues the new position, and `finish_commit`
+  advances HOST history/positions only after completion. KV8 K/V/indexer
+  writes retain the same accepted prefix frontier. This is caller/source
+  order, not a current mixed-request or long-context numerical witness.
 - [ ] Match KV-cache position/commit transitions across mixed concurrent
   requests and the selected long contexts in the current original-weight
   build. The direct attention operator comparison supplies cache inputs and

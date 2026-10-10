@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX collective State commit source gate — 2026-10-10
+
+The [active 1:1 roadmap](ALGORITHM-PARITY.md) now checks the selected
+collective AR cache/State commit caller order at source level. Decode GDN
+accepted convolution rows, prompt GDN window shifts, staged PLE tail shifts,
+position writes and completed HOST history/position updates follow the pinned
+`gdn_multi.keep`/`forward.commit` frontiers. This does not establish numerical
+equality for mixed requests or long contexts. The roadmap is **28 checked,
+21 open**; no build, CTest, GPU command or benchmark was run.
+
 ## Patched MLX capacity source gate — 2026-10-10
 
 The [active 1:1 roadmap](ALGORITHM-PARITY.md) now distinguishes the already
