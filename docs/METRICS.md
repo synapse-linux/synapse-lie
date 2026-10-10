@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+Shared GDN source admission (2026-10-10) now budgets two concurrent DEVICE
+round-table sets, two pinned cycle controls and three cached HOST table blocks
+per power-of-two size bin. These are planned upper bounds, not observed GPU
+allocations or throughput. The collective still uses one cycle and one
+completion FD; no new runtime counter is exposed. Build and resource checks
+are deferred.
+
 The ModelOpt benchmark plan JSONL records `prefill_fp8` as `0` or `1` and
 `kv_bits` as external `16`, `8` or `4`. With FP8 selected, the estimated weight
 and cache-workspace bytes include resident BF16 group scales and FP8 row

@@ -70,13 +70,18 @@ Whole fixed/transient/pinned/metadata budgets precede backend work. Fixed
 Scratch bytes now cover only the original five tensors. Maximum table loans,
 transient Y and borrowed window bytes are distinct; borrowed tensors stay
 charged by the group. Pinned admission includes private count/status controls
-and a conservative cache ceiling of two blocks per power-of-two bin through
-the maximum table size. This is a resource bound, not a physical-fit result.
+and a conservative cache ceiling of three blocks per power-of-two bin through
+the maximum table size. Two separate cycle controls and two simultaneous
+DEVICE table sets are admitted for an old queued result and its successor.
+The collective still selects only the primary cycle, so this is a resource
+bound and source ownership step, not overlap or a physical-fit result.
 The private event/status controls and bounded C17 packing metadata remain LIE
 auxiliary storage. Holds preserve all resources; close refuses active/ready
 frontiers before waiting and retains partial drain/free/unpin failures. Group
 and allocator cannot close while this owner retains them.
 
+The following qualification belongs to the earlier single-cycle source
+checkpoint; the current two-cycle increment has not been built or run.
 Eighteen selected CTests pass in GCC Debug, Clang Release and GCC
 ASan/UBSan/LeakSanitizer: 54 executions. Existing legacy/separate-field owners
 and new factory owners run reordered cohorts, pending replay, zero counts,

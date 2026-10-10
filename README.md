@@ -14,9 +14,11 @@ and [remaining gates](docs/ALGORITHM-PARITY.md).
 
 Current unbuilt source publishes accepted GDN replay prefix/parity after the
 ordered commit is queued, retaining its GPU fault result until checked
-retirement. The collective still waits before starting the next round; the
-active [1:1 roadmap](docs/ALGORITHM-PARITY.md) records **33 checked, 21 open**
-source and qualification items. No new GPU or throughput result follows.
+retirement. A second GDN cycle now owns separate controls, event and table
+loans, but the collective still selects the first cycle and waits before
+starting the next round. The active [1:1 roadmap](docs/ALGORITHM-PARITY.md)
+records **34 checked, 24 open** source and qualification items. No new GPU or
+throughput result follows.
 
 The newer `f61688ac` build has one SSD-to-SSD 8K/2048-output correctness
 comparison: every generated ID matches; native/original prefill is 2346/2068

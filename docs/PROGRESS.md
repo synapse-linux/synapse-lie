@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Two GDN cycle records — 2026-10-10
+
+The shared GDN owner now constructs two cycles against the same pending-row
+core, fixed numerical Scratch and ordered CUDA stream. Each cycle has its own
+HOST control, event, binding, ticket and transient table loans. Resource
+admission covers two DEVICE table sets, two pinned controls and three cached
+HOST blocks per power-of-two size bin; close and output-alias checks inspect
+both records. The collective still selects its primary cycle and one
+completion FD, so successor queueing, independent wake ownership and fault
+propagation remain open. Source checkpoint: `98597923`; the active roadmap is
+**34 checked, 24 open**. Build, CTest, sanitizers and GPU/model checks remain
+deferred as requested. There is no new performance claim.
+
 ## Queued GDN replay metadata — 2026-10-10
 
 The GDN acceptance path now publishes frozen kept rows and scratch parity

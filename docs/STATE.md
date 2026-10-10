@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state and RAM cache
 
+Shared GDN source ownership update (2026-10-10): two private cycle records
+borrow the same pending-row core, numerical Scratch and ordered CUDA stream.
+The core still permits at most one unsettled queued acceptance. The second
+cycle has not been selected by the collective, so State publication and
+prefix/KV formats retain their current behavior. Its separate table and
+status loans must remain owned until their own checked completion once
+successor queueing is connected. Build and fault checks are deferred.
+
 FP8 and NVFP4 table owners retain encoded source mappings by shard. NVFP4
 retains a second mapping for each shard's E4M3 block scales; the host gather
 loans temporary encoded rows and publishes BF16 rows to the existing reactive

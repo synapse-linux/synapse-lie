@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **33 checked, 21 open**. Two checks expose previously
+Current checklist: **34 checked, 24 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,13 +12,13 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update (`d96f15aa`): the GDN core publishes frozen accepted
-prefixes and scratch parity after the ordered commit and its completion proof
-are queued. It retains one independently settled GPU result; a failed result
-poisons dependent work. The collective still waits for checked retirement
-before the next round, so overlap and speedup remain open. The preceding
-ownership refinement (`b1c8023e`) grouped ticket, tables, counts, event,
-status and transient loans in one round record.
+Latest checkbox update (`98597923`): the shared GDN owner now reserves two
+separate cycle records, each with its own HOST controls, event, binding,
+ticket and table loans, while sharing the fixed numerical Scratch and ordered
+CUDA stream. The collective still selects only the primary cycle and waits
+for checked retirement before another round, so overlap and speedup remain
+open. The preceding queued-acceptance change (`d96f15aa`) publishes replay
+metadata before its earlier GPU result is settled.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -27,6 +27,7 @@ runtime qualifications still open):
 
 | Commit | Checked item | Remaining gate |
 | --- | --- | --- |
+| `98597923` | Reserve independent GDN successor-cycle controls and resource ceilings | Select it in the collective; independent FD/completion, fault handling and current-build values |
 | `d96f15aa` | Publish queued GDN replay prefix/parity while retaining one checked GPU result | Independent successor cycle/FD ownership, fault propagation and current-build values |
 | `c15ebf05` | Publish decode HOST State at accepted commit enqueue, once per round | Current-build values/faults; per-round GDN ownership to overlap the next round |
 | `f0f5b91d` | Publish checked prompt HOST State before first-token sampling, once per piece | Current-build State/first-token values and cancellation behavior |
@@ -144,6 +145,25 @@ and the text frontend on their separate tracks.
   waits for the old cycle/FD completion before starting the successor, so
   concurrent round queueing, fault-path execution and numerical values are
   open. Commit `d96f15aa` checks this source-level metadata boundary only.
+- [x] Reserve a second GDN cycle with an independent ticket, HOST control,
+  CUDA event, binding and round-table loans. Both cycles share the fixed
+  numerical Scratch and the same ordered CUDA stream. The shared admission
+  counts two simultaneous DEVICE table sets, two pinned controls and up to
+  three cached HOST table blocks per size class; close inspects both cycles.
+  This is an unbuilt source-level ownership step. The collective still uses
+  its primary cycle only, so it does not yet enqueue a successor while the
+  previous result is unsettled. Commit `98597923`.
+- [ ] Select the free GDN cycle for the next cohort after queued acceptance,
+  retain the earlier ticket and table loans until checked retirement, and
+  prevent a second unsettled acceptance. Preserve original same-stream
+  ordering while the two rounds share fixed numerical Scratch.
+- [ ] Give each in-flight GDN round its own reactive completion ownership and
+  wake path; route forward, commit and polling through that round's selected
+  cycle instead of the primary-cycle field. Keep the old FD valid until its
+  ticket is retired.
+- [ ] Propagate an earlier GDN GPU failure into a dependent queued successor,
+  then close and cancel both rounds without releasing shared Scratch, State,
+  table or FD loans early. This source fault path precedes GPU fault tests.
 - [x] Preserve one C1 admission/`make_room` decision across consecutive
   standalone fill passes and the first joined decode in the comparison
   benchmark, matching patched `MultiDecoder.round` (`4e886be9`). This closes
@@ -457,7 +477,7 @@ and the text frontend on their separate tracks.
   `MultiDecoder.round` can enter its next round after queuing
   `forward.commit` and advancing HOST State on the ordered CUDA queue. LIE
   now advances HOST State at that enqueue point, but retains a second checked
-  GDN/FD completion before another round can borrow its single cycle and
+  GDN/FD completion before another round can borrow a selected cycle and
   buffers. The extra per-round frontier is a latency hypothesis,
   not an attributed measurement. Any change must retain the pending GDN
   table/count loans, fault result and same-queue State ordering until GPU
@@ -478,9 +498,10 @@ rows without a checked lifetime. These steps are still open and are not a
 measured explanation of the C1 decode gap. The GDN ticket, event, status,
 tables and transient loans now live in one `lie_cuda_gdn_round`; the core
 publishes the accepted replay metadata at ordered acceptance enqueue and
-settles its one outstanding GPU result later. Only one cycle/FD bridge is
-active in the collective, so independent successor ownership and ordered
-fault propagation remain required before overlap is enabled.
+settles its one outstanding GPU result later. Two cycle records exist, but
+only the primary cycle and one FD bridge are selected in the collective.
+Successor selection, independent completion and ordered fault propagation
+remain required before overlap is enabled.
 [Ownership detail](INFERENCE-REACTIVE.md).
 
 

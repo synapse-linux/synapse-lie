@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Experimental transitional execution ABI 2
 
+Shared GDN source ownership update (2026-10-10): the public
+`lie_cuda_qwen_gdn_view` layout and ABI remain unchanged and still expose the
+primary cycle. The shared owner privately retains a second cycle with its own
+round controls, event and tables. The collective has not selected that cycle
+or published a second completion FD. No new client ABI is active; build and
+lifetime checks for this source increment are deferred.
+
 ModelOpt step ABI 5 (2026-10-09) adds `fault_series` for ordinary full-keep
 prompt chunks. `SINGLE` keeps the one-window completion contract. `FIRST` and
 `MIDDLE` return queue-only descriptors after their work is submitted on the
