@@ -106,10 +106,13 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
             future[j]=(lie_cuda_qwen_collective_window){piece.slot,1,piece.rows,piece.logits,ids+piece.start};
         }
         uint64_t round_start=now_ns();COLLECT(lie_cuda_qwen_collective_begin_prefetched(*owner,windows,wn,future,fn,&error),"collective begin with original read-ahead");
+        lie_cuda_qwen_collective_prompt_failure prompt_failure={0};
         for(;;) {
             COLLECT(lie_cuda_qwen_collective_step(*owner,&error),"collective forward");COLLECT(lie_cuda_qwen_collective_snapshot(*owner,&snapshot,&error),"collective progress");
-            if(snapshot.phase==LIE_QCOL_READY ||
-               (snapshot.phase==LIE_QCOL_IDLE && snapshot.failed_prompt_mask))break;
+            if(snapshot.phase==LIE_QCOL_READY || snapshot.phase==LIE_QCOL_IDLE) {
+                COLLECT(lie_cuda_qwen_collective_prompt_failure_snapshot(*owner,&prompt_failure,&error),"collective prompt failure status");
+                if(snapshot.phase==LIE_QCOL_READY || prompt_failure.failed_prompt_mask)break;
+            }
             if(interrupted || now_ns()-start>(uint64_t)o->timeout*1000000000) {status=interrupted?130:124;goto done;}
             if(snapshot.phase==LIE_QCOL_IO || snapshot.phase==LIE_QCOL_DEVICE ||
                snapshot.phase==LIE_QCOL_PROMPT_CANCEL || snapshot.phase==LIE_QCOL_PROMPT_DRAIN) {
@@ -117,7 +120,7 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
                 if(wait_for(fds,2,10)<0) {status=3;goto done;}lie_wake_events events;COLLECT(lie_wake_drain(notice,&events,&error),"collective I/O wake");
             }
         }
-        uint32_t failed_prompts=snapshot.failed_prompt_mask;
+        uint32_t failed_prompts=prompt_failure.failed_prompt_mask;
         if(failed_prompts) {
             uint32_t selected_mask=0;
             for(uint32_t j=0;j<pieces_n;++j)selected_mask|=1u<<pieces[j].slot;

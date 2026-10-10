@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared collective Qwen executor
 
+The selected no-MTP HOST PLE failure path now has two C17 reactive phases:
+`PROMPT_CANCEL` retires the current PLE loan and `PROMPT_DRAIN` waits for
+already submitted copies on the existing queue. The additive
+`lie_cuda_qwen_collective_prompt_failure_snapshot` reports the selected
+failed-slot mask and captured error until those slots are reset. The existing
+collective status structure and options ABI2 layout are unchanged. A mixed
+round continues its decode batch; a prompt-only failure returns to idle.
+CUDA submission and numerical failures remain terminal. This source is
+unbuilt and untested under the owner's conversion freeze; the complete
+failure-path correspondence is still open.
+
 Current unbuilt source reserves two GDN cycle records and routes successive
 cohorts alternately through them. GDN acceptance uses a distinct CUDA
 completion bridge; the borrowed reactive FD aggregates both bridges' notice

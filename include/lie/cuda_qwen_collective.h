@@ -45,12 +45,14 @@ typedef struct {
     lie_cuda_span logits[2]; /* DECODE then PREFILL, valid only at READY. */
     uint32_t positions[16];
     uint64_t rounds,mixed_layers,moe_launches;
-    /* Selected prompt-stage HOST failure, retained until each failed slot is
-     * reset. Decode windows may continue in the same round. */
+} lie_cuda_qwen_collective_status;
+/* Additive snapshot: existing collective status layout remains unchanged.
+ * Failed selected prompt slots remain visible until each one is reset. */
+typedef struct {
     uint32_t failed_prompt_mask;
     lie_status prompt_failure_status;
     lie_error prompt_failure_error;
-} lie_cuda_qwen_collective_status;
+} lie_cuda_qwen_collective_prompt_failure;
 typedef struct {
     uint32_t detached_mask,rows[16];
     uint64_t device_bytes,peak_device_bytes,detached,restored,copy_submissions,copy_bytes;
@@ -241,6 +243,7 @@ lie_status lie_cuda_qwen_collective_prefetch(lie_cuda_qwen_collective *,const li
  * READY exposes completed logits, not accepted state. */
 lie_status lie_cuda_qwen_collective_step(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_cuda_qwen_collective_snapshot(lie_cuda_qwen_collective *,lie_cuda_qwen_collective_status *,lie_error *);
+lie_status lie_cuda_qwen_collective_prompt_failure_snapshot(lie_cuda_qwen_collective *,lie_cuda_qwen_collective_prompt_failure *,lie_error *);
 /* READY logits use original absolute sampling positions, independent of
  * output ordinals. role0 is each DECODE row; role1 is each selected PREFILL
  * ending. Refusal preserves *position; no model mutation or device copy. */

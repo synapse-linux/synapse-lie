@@ -555,10 +555,14 @@ lie_status lie_cuda_qwen_collective_accept(lie_cuda_qwen_collective *p,lie_error
     return lie_qcol_accept_prefix(p,e);
 }
 lie_status lie_cuda_qwen_collective_snapshot(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_status *s,lie_error *e) {
-    TRY(lie_qcol_owner(p,1,e));if(!s)return LIE_INVALID;*s=(lie_cuda_qwen_collective_status){.phase=p->phase,.layer=p->layer,.decode_rows=p->batch[0].rows,.prefill_rows=p->batch[1].rows,.rounds=p->rounds,.mixed_layers=p->mixed_layers,.moe_launches=p->moe_launches,
-        .failed_prompt_mask=p->failed_prompt_mask,.prompt_failure_status=p->prompt_failure_status,.prompt_failure_error=p->prompt_failure_error};
+    TRY(lie_qcol_owner(p,1,e));if(!s)return LIE_INVALID;*s=(lie_cuda_qwen_collective_status){.phase=p->phase,.layer=p->layer,.decode_rows=p->batch[0].rows,.prefill_rows=p->batch[1].rows,.rounds=p->rounds,.mixed_layers=p->mixed_layers,.moe_launches=p->moe_launches};
     for(unsigned i=0;i<2;++i)if(p->phase==LIE_QCOL_READY) {s->logits_rows[i]=p->head_rows[i];s->logits[i]=lie_qcol_slice(p->batch[i].b.tensors[LIE_QWB_LOGITS],0,(uint64_t)p->head_rows[i]*p->c->vocab*2);}
     memcpy(s->positions,p->positions,sizeof(s->positions));return LIE_OK;
+}
+lie_status lie_cuda_qwen_collective_prompt_failure_snapshot(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_prompt_failure *s,lie_error *e) {
+    TRY(lie_qcol_owner(p,1,e));if(!s)return LIE_INVALID;
+    *s=(lie_cuda_qwen_collective_prompt_failure){p->failed_prompt_mask,p->prompt_failure_status,p->prompt_failure_error};
+    return LIE_OK;
 }
 int lie_cuda_qwen_collective_fd(const lie_cuda_qwen_collective *p) {return p?p->completion_mux_fd:-1;}
 lie_status lie_cuda_qwen_collective_sizes_get(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_sizes *out,lie_error *e) {

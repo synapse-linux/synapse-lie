@@ -21,8 +21,10 @@ PLE gather, forecast and completed-read failures through `prompt_fail`.
 `LIE_QCOL_PROMPT_DRAIN` waits on the existing CUDA queue before the pinned
 prompt buffer can be reused. It marks all selected prompt slots retired,
 discards their batch without State/KV/PLE publication and either resumes the
-already staged decode batch or returns idle. `failed_prompt_mask` and the
-captured status/error survive until each failed slot is reset. Both C
+already staged decode batch or returns idle. The additive
+`lie_cuda_qwen_collective_prompt_failure_snapshot` exposes the failed mask
+and captured status/error until each failed slot is reset, without changing
+the existing collective status layout. Both C
 benchmark clients consume that mask, mark the associated requests failed,
 skip their prompt rows/sampling, and reset their slots after the surviving
 decode round retires. The original-request client also marks its `Stream`

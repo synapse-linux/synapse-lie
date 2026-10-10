@@ -64,6 +64,16 @@ static int original_emit(void *context,const int32_t *tokens,uint32_t count) {
     if(!n)b->prefill_ns[user]=now;
     b->counts[user]+=count;return 0;
 }
+static lie_status original_forward_boundary(lie_cuda_qwen_collective *p,lie_cuda_qwen_collective_phase target,
+    const lie_cuda_qwen_collective_status *state,uint32_t *ready,lie_error *e) {
+    *ready=state->phase==target;
+    if(!*ready && target==LIE_QCOL_READY && state->phase==LIE_QCOL_IDLE) {
+        lie_cuda_qwen_collective_prompt_failure failure;
+        lie_status r=lie_cuda_qwen_collective_prompt_failure_snapshot(p,&failure,e);if(r!=LIE_OK)return r;
+        *ready=failure.failed_prompt_mask!=0;
+    }
+    return LIE_OK;
+}
 static lie_status original_drive(lie_cuda_qwen_collective *p,lie_original_bench *b,lie_wake *notice,
     uint32_t request,lie_cuda_qwen_collective_phase target,lie_error *e) {
     for(;;) {
@@ -74,11 +84,11 @@ static lie_status original_drive(lie_cuda_qwen_collective *p,lie_original_bench 
             capture_wait=s.phase==LIE_QREQUEST_CAPTURE || s.phase==LIE_QREQUEST_PROMPT_CAPTURE || s.phase==LIE_QREQUEST_PROMPT_MASK;}
         else {
             r=lie_cuda_qwen_collective_snapshot(p,&state,e);if(r!=LIE_OK)return r;
-            if(state.phase==target || (target==LIE_QCOL_READY && state.phase==LIE_QCOL_IDLE && state.failed_prompt_mask))return LIE_OK;
+            r=original_forward_boundary(p,target,&state,&ready,e);if(r!=LIE_OK)return r;if(ready)return LIE_OK;
             r=lie_cuda_qwen_collective_step(p,e);if(r!=LIE_OK)return r;
         }
         r=lie_cuda_qwen_collective_snapshot(p,&state,e);if(r!=LIE_OK)return r;
-        if(!request && (state.phase==target || (target==LIE_QCOL_READY && state.phase==LIE_QCOL_IDLE && state.failed_prompt_mask)))return LIE_OK;
+        if(!request){r=original_forward_boundary(p,target,&state,&ready,e);if(r!=LIE_OK)return r;if(ready)return LIE_OK;}
         if(capture_wait || state.phase==LIE_QCOL_IO || state.phase==LIE_QCOL_DEVICE || state.phase==LIE_QCOL_COMMIT ||
            state.phase==LIE_QCOL_PROMPT_CANCEL || state.phase==LIE_QCOL_PROMPT_DRAIN ||
            state.phase==LIE_QCOL_SAMPLING || state.phase==LIE_QCOL_GRAMMAR || state.phase==LIE_QCOL_DRAFT_DEVICE || state.phase==LIE_QCOL_RESUME_DEVICE) {
@@ -288,7 +298,9 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
         else ORIGINAL(lie_cuda_qwen_collective_begin_prefetched(*owner,windows,wn,future,fn,&error),"original collective read-ahead");
         ORIGINAL(original_drive(*owner,b,notice,0,LIE_QCOL_READY,&error),"original collective forward");
         ORIGINAL(lie_cuda_qwen_collective_snapshot(*owner,&snapshot,&error),"original prompt failure boundary");
-        uint32_t failed_prompts=snapshot.failed_prompt_mask;
+        lie_cuda_qwen_collective_prompt_failure prompt_failure;
+        ORIGINAL(lie_cuda_qwen_collective_prompt_failure_snapshot(*owner,&prompt_failure,&error),"original selected prompt failure status");
+        uint32_t failed_prompts=prompt_failure.failed_prompt_mask;
         if(failed_prompts) {
             uint32_t selected_mask=0;
             for(uint32_t j=0;j<pn;++j)selected_mask|=1u<<pieces[j].slot;
