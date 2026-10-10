@@ -12,6 +12,12 @@ performance parity remain open. [Long-context receipt](docs/benchmarks/2026-10-0
 [8K/64K receipt](docs/benchmarks/2026-10-09/mlx-current-original-group-464292c4.json)
 and [remaining gates](docs/ALGORITHM-PARITY.md).
 
+Current unbuilt source publishes accepted GDN replay prefix/parity after the
+ordered commit is queued, retaining its GPU fault result until checked
+retirement. The collective still waits before starting the next round; the
+active [1:1 roadmap](docs/ALGORITHM-PARITY.md) records **33 checked, 21 open**
+source and qualification items. No new GPU or throughput result follows.
+
 The newer `f61688ac` build has one SSD-to-SSD 8K/2048-output correctness
 comparison: every generated ID matches; native/original prefill is 2346/2068
 tokens/s and decode is 27.70/32.75 tokens/s. This single run does not establish

@@ -6,7 +6,7 @@ stream identities, accepted prefixes and scratch parity independently of HTTP,
 the model family and device platform. `lie_core` publicly links this component
 for future engine clients. The separate C17 `lie_cuda_gdn_pending` boundary maps
 those prefixes to the exact original TensorFold Tables representation. Neither
-component is selected by the current CUDA model graph yet.
+component is used by the selected collective CUDA model path.
 
 The additive [C17 CUDA cycle](CUDA-GDN-CYCLE.md) now retains both original
 scratch banks, performs actual table uploads and manages two completion frontiers
@@ -62,17 +62,23 @@ The core enforces its metadata budget; the CUDA boundary separately admits its
 worst-case padded table storage. Creation includes no device allocations.
 Creator-thread checks introduce no thread, mutex, worker or wait. Metadata holds
 pin the core allocation; they do not prove completion or authorize bank publication.
-Close refuses active work and outstanding metadata holds.
+Close refuses active work, unsettled queued acceptance and outstanding
+metadata holds.
 
 `prepare_accept` freezes validated prefix counts in private bounded storage
 before admitting an irreversible in-place acceptance commit. COMMITTING rejects
 cancellation/discard/another preparation/close and keeps the preceding accepted
-labels/parity unchanged. After actual commit completion/drain, `finish_accept(1)`
-publishes the frozen counts and flips parity, including all-zero counts;
-`finish_accept(0)` poisons without publishing or replaying. Direct `accept` is
-for an acceptance frontier already proved complete by the caller. Asynchronous
-in-place commit must use the two-phase API. Subsequent generation/output
-cancellation remains independent.
+labels/parity unchanged. For callers that wait at this frontier,
+`finish_accept(1)` publishes after actual completion; `finish_accept(0)`
+poisons without publishing. The selected GDN cycle instead calls
+`publish_queued_accept` after queuing the complete commit and event. This
+publishes the frozen prefixes/parity, including all-zero counts, for the next
+ordered GPU round while retaining one unsettled generation. The next cohort
+may begin, but another acceptance and close refuse until
+`settle_queued_accept` observes the prior GPU result. A failed result poisons
+all dependent work without rollback. `queued_generation` exposes the pending
+receipt separately from the current cohort phase. Direct `accept` is for a
+frontier already proved complete. Output cancellation remains independent.
 
 ## Numerical-boundary tables
 

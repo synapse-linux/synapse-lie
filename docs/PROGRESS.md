@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Queued GDN replay metadata — 2026-10-10
+
+The GDN acceptance path now publishes frozen kept rows and scratch parity
+after submitting its ordered commit and recording the event. A separate
+generation ticket keeps the GPU result and table loans unsettled until the
+checked poll. The shared pending core can begin a dependent cohort meanwhile,
+refuses a second acceptance until settlement, and poisons dependent work if
+the earlier GPU result fails. The collective still has one cycle/FD bridge
+and waits for that poll before another forward, so there is no overlap or
+performance claim. Code checkpoint: `d96f15aa`; the active roadmap is
+**33 checked, 21 open**. Build, CTest, sanitizers and GPU/model checks remain
+deferred as requested.
+
 ## Per-round GDN owner grouping — 2026-10-10
 
 The GDN cycle now groups its mutable ticket, pending table view, HOST/DEVICE
@@ -7100,12 +7113,13 @@ model integration and complete numerical/performance gates remain open.
 
 ## C17 CUDA cycle and irrevocable acceptance linked on Spark — 2026-10-05
 
-The actual CUDA host owner now retains original two-bank K/V/G/B scratch,
+At this earlier checkpoint, the CUDA host owner retained original two-bank K/V/G/B scratch,
 per-layer P and sealed tables, submits the complete qualified front/tree/back
 round, and manages numerical and accepted-commit completion via one event on
 the borrowed stream. Generic core two-phase acceptance privately freezes kept
 counts before in-place commits, refuses cancellation/discard after admission
-and publishes parity only after successful completion. Partial failures retain
+and published parity only after successful completion. The current queued
+publication path is described at the top of this file. Partial failures retain
 loans and require actual drain before poison/retirement. No worker, compute
 stream, per-round allocation or changed upstream numerical kernel is introduced.
 

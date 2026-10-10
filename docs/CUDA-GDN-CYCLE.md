@@ -182,12 +182,16 @@ outer generation policy.
 
 The caller may submit the original convolution commit once through
 `accept_convolution`. PLE/KV/history producers and consumers still belong to
-the model owner and must be queued on the same stream. `accept_seal` copies propagated
-commit status and records the same event after its first frontier retired.
-`accept_poll` publishes the frozen accepted prefixes and flips scratch parity
-only after successful completion and zero status, including all-zero counts.
-A failed/uncertain commit preserves preceding labels/parity and poisons the
-owner; committed state is never automatically rolled back or replayed.
+the model owner and must be queued on the same stream. `accept_seal` copies
+propagated commit status and records the same event after its first frontier
+retired. It then publishes frozen accepted prefixes and flips scratch parity
+for the next ordered round, including all-zero counts, while retaining the
+queued generation and all GPU loans. `accept_poll` checks the actual GPU
+result, retires table loans and settles that generation. A failed/uncertain
+result poisons the owner and every dependent round; committed state is never
+automatically rolled back or replayed. The current collective still waits
+for this poll before starting another round because it has only one cycle and
+completion bridge.
 
 Close permits idle or poisoned cycles only. Failed paths first drain the borrowed
 stream successfully before poisoning the core and retiring retained loans.

@@ -1706,6 +1706,16 @@ acceptance freezes counts before irreversible commit. Executor/generation/
 session/metrics layouts are unchanged. Host fixtures and actual SDK linking
 pass; real GPU cycle and selected-model gates remain open.
 
+The pending-row ABI1 now adds `publish_queued_accept`,
+`settle_queued_accept` and `queued_generation` without changing public
+structure layouts or existing enum values. The opaque owner retains at most
+one unresolved accepted generation while its current phase may be IDLE or a
+successor cohort. A failed GPU result poisons that cohort and any dependent
+work. The selected GDN cycle calls these operations after ordered commit
+enqueue and at checked completion respectively; the collective still waits
+for completion before another round because its cycle/FD owner is singular.
+Source and fixture changes are not current-build GPU qualification.
+
 The additive [pending-row ABI1](PENDING-ROWS.md) has opaque shared-core and
 CUDA metadata owners, creator-thread tickets and copied/immutable HOST views.
 The generic owner has no model, platform, CUDA or HTTP type. The numerical

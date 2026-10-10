@@ -886,11 +886,13 @@ contexts. Equality, guard suppression and graph replay do not establish PP/TG,
 reactive acceleration or selected-model performance.
 
 The [CUDA cycle](CUDA-GDN-CYCLE.md) adds no production metric, worker, compute
-stream or throughput claim. Its core snapshot exposes COMMITTING with old parity
-and accepted-round count until the second actual completion frontier publishes
-the frozen prefix. CPU numerical enqueue callbacks and simulated event counts
-are lifecycle controls, not GPU timings or served tokens. Actual SDK linking and
-ARM64 ASan/UBSan/LSan do not extend previous model/performance measurements.
+stream or throughput claim. Its core snapshot now shows the accepted parity
+and prefix after ordered acceptance enqueue; the additive
+`queued_generation` query identifies the one GPU result still awaiting checked
+settlement. CPU numerical enqueue callbacks and simulated event counts are
+lifecycle controls, not GPU timings or served tokens. Earlier SDK/sanitizer
+receipts do not qualify this changed source or extend model/performance
+measurements.
 
 The [shared pending-row owner](PENDING-ROWS.md) exposes bounded owner snapshots:
 phase, generation, accepted rounds, registered/pending streams, current cohort

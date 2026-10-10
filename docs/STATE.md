@@ -604,10 +604,12 @@ or active frontiers prevent close even after numerical consumers release their
 external hold. Physical state layouts/banks remain unchanged; original five-slot
 construction and collective model selection are still open. [Scope](CUDA-QWEN-GDN.md).
 
-The additive separate-field GDN cycle excludes every complete borrowed scratch/
+At this earlier source checkpoint, the additive separate-field GDN cycle
+excluded every complete borrowed scratch/
 projection/intermediate span from committed state loans, including backing
 suffixes. Scratch parity and selected recurrent-state pointers remain separate;
-acceptance publishes parity only after the second event completes. Existing
+acceptance published parity only after the second event completed. The current
+queued-acceptance boundary is described above. Existing
 state layouts/physical banks remain unchanged. Thirty focused HOST CTests pass;
 the original collective five-state construction and fresh GPU qualification
 remain open. [Current cycle boundary](GDN-FIELDS.md).
@@ -782,11 +784,14 @@ GPU witness passes complete fields, pending metadata and3060 current DEVICE
 table checks. Mixed batching, cache growth and model fault/replay gates remain
 open; no broader accepted-state contract is inferred from this single case.
 
-The cycle's convolution acceptance method now seals its privately frozen counts
-into a separate bounded DEVICE slice, preserving the original pending Tables.
-Submission does not publish parity or prefixes. A duplicate refuses; partial
-upload/kernel failure retains all loans and COMMITTING metadata until actual
-drain/poison. Other PLE/KV/history writes still precede the second event. GPU
+The cycle's convolution acceptance method seals privately frozen counts into
+a separate bounded DEVICE slice, preserving the original pending Tables.
+`accept_begin` and convolution submission do not publish parity or prefixes;
+after the complete commit and event are queued, `accept_seal` publishes them
+for the ordered successor while retaining one unsettled GPU ticket. A
+duplicate refuses; partial upload/kernel failure retains all loans and
+COMMITTING metadata until actual drain/poison. Other PLE/KV/history writes
+still precede the second event. GPU
 cycle/commit and selected-model state qualification remain pending.
 
 The shared [original window commit](CUDA-WINDOW-SHIFT.md) copies accepted
@@ -800,9 +805,11 @@ prefill/decode transitions still require integration with the cycle owner.
 The additive [CUDA cycle](CUDA-GDN-CYCLE.md) retains original two-bank,
 per-layer scratch/projections and sealed selected-state tables until numerical
 completion and acceptance/discard. READY → COMMITTING privately freezes accepted
-counts before in-place convolution/PLE commit; only the second successful event
-and zero propagated status publish prefixes/parity. The admitted commit cannot
-be cancelled/discarded. Failure requires successful drain and poison/retirement,
+counts before in-place convolution/PLE commit. After the complete ordered
+commit and event enqueue, the core publishes prefix/parity with a separate
+unsettled generation; the second checked event settles its GPU fault and
+retires its loans. The admitted commit cannot be cancelled/discarded. Failure
+poisons dependent rounds after successful drain and retirement,
 without rollback or replay. These lifetimes are host-qualified with actual SDK
 linking; the selected model still needs real GPU cycle and commit integration.
 
