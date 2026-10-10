@@ -1,0 +1,151 @@
+{
+  "schema": "synapse-lie.glm53-bf16-aligned-distribution.v1",
+  "aligned_frontiers": 20,
+  "mean_tv": 0.02987496312462563,
+  "max_tv": 0.14824280198176334,
+  "mean_kl": 0.012305226252873256,
+  "max_kl": 0.09902370134700085,
+  "frontiers": [
+    {
+      "frontier": 0,
+      "tv": 0.14824280198176334,
+      "kl_control_to_candidate": 0.08884454806452809,
+      "control_argmax_prob": 0.2810437626945412,
+      "candidate_argmax_prob": 0.3819183532010799
+    },
+    {
+      "frontier": 1,
+      "tv": 0.13890288356946648,
+      "kl_control_to_candidate": 0.09902370134700085,
+      "control_argmax_prob": 0.7304364785229388,
+      "candidate_argmax_prob": 0.8657204474144005
+    },
+    {
+      "frontier": 2,
+      "tv": 0.04947689041367408,
+      "kl_control_to_candidate": 0.014493047185498825,
+      "control_argmax_prob": 0.7500719309847781,
+      "candidate_argmax_prob": 0.7979367183673305
+    },
+    {
+      "frontier": 3,
+      "tv": 0.029901264948454707,
+      "kl_control_to_candidate": 0.006703521681565692,
+      "control_argmax_prob": 0.7121634701945784,
+      "candidate_argmax_prob": 0.7208776692847355
+    },
+    {
+      "frontier": 4,
+      "tv": 0.0095095931442672,
+      "kl_control_to_candidate": 0.001523569888490227,
+      "control_argmax_prob": 0.9549520515893555,
+      "candidate_argmax_prob": 0.9644575528908159
+    },
+    {
+      "frontier": 5,
+      "tv": 0.00015907947267421307,
+      "kl_control_to_candidate": 9.238791701285527e-05,
+      "control_argmax_prob": 0.9996223070075703,
+      "candidate_argmax_prob": 0.9997737149288547
+    },
+    {
+      "frontier": 6,
+      "tv": 0.022360375861656408,
+      "kl_control_to_candidate": 0.0017447659543332317,
+      "control_argmax_prob": 0.5762959270440522,
+      "candidate_argmax_prob": 0.5628668188140588
+    },
+    {
+      "frontier": 7,
+      "tv": 0.0134481059959498,
+      "kl_control_to_candidate": 0.0011345320190279794,
+      "control_argmax_prob": 0.8818291583330943,
+      "candidate_argmax_prob": 0.8952754976645202
+    },
+    {
+      "frontier": 8,
+      "tv": 0.01616998243225024,
+      "kl_control_to_candidate": 0.0022898108092314407,
+      "control_argmax_prob": 0.9485211140839835,
+      "candidate_argmax_prob": 0.9324947172294085
+    },
+    {
+      "frontier": 9,
+      "tv": 7.126701743873559e-05,
+      "kl_control_to_candidate": 9.834598340833304e-06,
+      "control_argmax_prob": 0.9996739818150097,
+      "candidate_argmax_prob": 0.9997451010741658
+    },
+    {
+      "frontier": 10,
+      "tv": 0.04331688695361215,
+      "kl_control_to_candidate": 0.005379742848629188,
+      "control_argmax_prob": 0.7445330676726498,
+      "candidate_argmax_prob": 0.7878490855479312
+    },
+    {
+      "frontier": 11,
+      "tv": 0.007143938089185564,
+      "kl_control_to_candidate": 0.0013441134705914517,
+      "control_argmax_prob": 0.890222689543981,
+      "candidate_argmax_prob": 0.8849422536150017
+    },
+    {
+      "frontier": 12,
+      "tv": 0.02826219818355668,
+      "kl_control_to_candidate": 0.0046031201174222365,
+      "control_argmax_prob": 0.37209573933198664,
+      "candidate_argmax_prob": 0.37286804097706816
+    },
+    {
+      "frontier": 13,
+      "tv": 4.5028308267536875e-06,
+      "kl_control_to_candidate": 6.574655650307836e-07,
+      "control_argmax_prob": 0.999796692433699,
+      "candidate_argmax_prob": 0.9997985215993629
+    },
+    {
+      "frontier": 14,
+      "tv": 0.005235407747606636,
+      "kl_control_to_candidate": 0.00046556811689532493,
+      "control_argmax_prob": 0.9658200474046783,
+      "candidate_argmax_prob": 0.971051842390288
+    },
+    {
+      "frontier": 15,
+      "tv": 7.700971135518668e-06,
+      "kl_control_to_candidate": 2.341113402255939e-06,
+      "control_argmax_prob": 0.9999803202202358,
+      "candidate_argmax_prob": 0.9999880117596461
+    },
+    {
+      "frontier": 16,
+      "tv": 9.893231717064813e-07,
+      "kl_control_to_candidate": 1.7163039939632185e-07,
+      "control_argmax_prob": 0.9999949264792811,
+      "candidate_argmax_prob": 0.9999939626415109
+    },
+    {
+      "frontier": 17,
+      "tv": 4.612053937063235e-06,
+      "kl_control_to_candidate": 1.2373811722621204e-06,
+      "control_argmax_prob": 0.9999811016650519,
+      "candidate_argmax_prob": 0.999985582405735
+    },
+    {
+      "frontier": 18,
+      "tv": 0.016694715993525847,
+      "kl_control_to_candidate": 0.0026218770645965494,
+      "control_argmax_prob": 0.9494468913184313,
+      "candidate_argmax_prob": 0.933165583702805
+    },
+    {
+      "frontier": 19,
+      "tv": 0.0685860655083595,
+      "kl_control_to_candidate": 0.0158259763837614,
+      "control_argmax_prob": 0.3605457294060628,
+      "candidate_argmax_prob": 0.37465353725814676
+    }
+  ],
+  "quality_threshold_applied": false
+}

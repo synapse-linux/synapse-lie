@@ -1,0 +1,63 @@
+{
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "command": [
+    ".deps/glm53-bf16-lossless-isolated-r1/synapse-lie-bench",
+    "--suite",
+    "glm-quality",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    ".deps/glm53-source-import-functional-155-r1/physical-ids.json",
+    "--context",
+    "32768",
+    "--chunk",
+    "2048",
+    "--tg",
+    "128",
+    "--output",
+    "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality.jsonl",
+    "--logits-file",
+    "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality.bin"
+  ],
+  "cpu_limit_celsius": 98,
+  "environment": {
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  },
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "executable_sha256": "f88d126888d095a8c7c64d47c3c68046407f878ad9c706f011f2ba74a35f6685",
+  "headline_eligible": false,
+  "host": "192.168.5.155",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_atime_ns": 1791587598000000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_mtime_ns": 1788618853720000000,
+      "st_size": 96505816384
+    }
+  },
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "previous_registry_sha256": "7bdd1ed9b57a49315052c3d300a83fa5cd89e403230f2296d1c801d7d25c46d3",
+  "quality_control": "evidence/glm53-functional-155-quality-lossless-head64-r1/quality.jsonl",
+  "run_id": "glm53-bf16-lossless-quality-155-20261010-r1",
+  "saved_control_sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "scope": "One isolated BF16 prefill quality run on owner-reserved .155, original GLM-5.3-Flash-Q2, frozen 16K physical IDs, chunk2048/TG128, compare against retained lossless-head64 control; no .157 use or performance qualification",
+  "source": {
+    ".deps/glm53-bf16-lossless-isolated-r1/CMakeCache.txt": "aa25c8dcd6bb1242cf645dec9c5b89336c9fb84b8121e9b22ab73bc1d21ccf82",
+    ".deps/glm53-source-import-functional-155-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "cmake/glm53/CMakeLists.txt": "cf7cce506f629dda7206580a14c8074eb909bf722100e1eabbb82a1999128423",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "evidence/glm53-bf16-lossless-isolated-build-r1/static-diff.json": "c7dce20246ae3e75e578bb52cc0214255142976afc44d490ae0f0a5e9551666c",
+    "src/models/glm53/bf16_matrix.hip.cpp": "874fb65fc5c7cc2ec966192acac6658f9066e8b45ce3d8c0669233cb057f4a82",
+    "src/models/glm53/prefill.inc": "b5168af58a1893d18d8f8d62d42d8989134b0ac0bc2ee14a018897096d42a809",
+    "tools/run-glm53-gpu-155.py": "c0575327cfa6c6e45abade670f917f89bbdfd2056385b21824aee9078cf3a4e7"
+  },
+  "timeout_seconds": 1200
+}

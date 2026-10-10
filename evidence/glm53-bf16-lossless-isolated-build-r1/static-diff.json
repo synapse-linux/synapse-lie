@@ -1,0 +1,37 @@
+{
+  "schema": "synapse-lie.glm53-bf16-static-diff.v1",
+  "binaries": {
+    "frozen": {
+      "sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+      "bundles": 10,
+      "symbol_count": 147
+    },
+    "control": {
+      "sha256": "7eeae2eaff3aad2cda320c45d72de001649bec75a637d8be754ee6fb29ee726a",
+      "bundles": 10,
+      "symbol_count": 147
+    },
+    "bf16": {
+      "sha256": "f88d126888d095a8c7c64d47c3c68046407f878ad9c706f011f2ba74a35f6685",
+      "bundles": 10,
+      "symbol_count": 147
+    }
+  },
+  "comparisons": {
+    "frozen_vs_control": {
+      "common": 147,
+      "equal": 147,
+      "different": [],
+      "only_frozen": [],
+      "only_control": []
+    },
+    "control_vs_bf16": {
+      "common": 147,
+      "equal": 147,
+      "different": [],
+      "only_control": [],
+      "only_bf16": []
+    }
+  },
+  "gpu_run": false
+}

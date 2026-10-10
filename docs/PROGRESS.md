@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM isolated BF16 lossless quality on .155 — 2026-10-10 UTC
+
+An original-model 16K `glm-quality` run enabled only BF16 matrix prefill
+against the frozen `lossless-head64` configuration. The candidate first
+diverges at generated ID 19; the 20 aligned full-F32 frontiers have RMSE
+0.2807 and maximum total-variation distance 0.1482. All 147 compiled GPU
+function bodies match the frozen baseline; C17 dispatch selects the already
+linked BF16 matrix kernel. The command and independent strong closure exit0,
+with KFD empty and the original `.155` lease free. No canonical PP/TG rate or
+task-quality verdict follows. BF16 remains OFF in the qualified binary.
+[Full isolation and evidence](GLM53-BF16-LOSSLESS-ISOLATION.md).
+
 ## GLM original-model 128K candidate counts and paired grid on .155 — 2026-10-10 UTC
 
 The diagnostic-ON bounded indexer completed the exact 128K C1/TG128 physical

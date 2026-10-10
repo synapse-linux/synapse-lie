@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-bf16-lossless-quality-155-20261010-r1",
+  "at": "2026-10-10T01:42:36.524598+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 197805,
+    "start": 503828569,
+    "group": 197805,
+    "state": "R"
+  },
+  "plan_sha256": "c4603ab768578a8f5f1891cce40823a9adf38acb8300b21147dcbd81dfa8752d",
+  "preflight": {
+    "at": "2026-10-10T01:42:36.524591+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      47.5
+    ]
+  }
+}
