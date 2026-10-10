@@ -285,7 +285,9 @@ lie_status lie_cuda_qwen_collective_begin_prefetched(lie_cuda_qwen_collective *p
     return begin(p,windows,count,future,future_count,1,NULL,0,0,e);
 }
 lie_status lie_cuda_qwen_collective_begin_absorbing(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_window *future,uint32_t future_count,const lie_cuda_qwen_collective_absorb *absorb,uint32_t absorb_count,lie_error *e) {
-    return begin(p,windows,count,future,future_count,future_count!=0,absorb,absorb_count,1,e);
+    /* The selected MultiDecoder._read_ahead path forecasts every unfinished
+     * PLE prompt piece, including when no future was supplied by the caller. */
+    return begin(p,windows,count,future,future_count,1,absorb,absorb_count,1,e);
 }
 static lie_status prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,uint32_t *accepted,lie_error *e) {
     *accepted=0;if(!p->c->ple_count)return LIE_OK;

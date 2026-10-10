@@ -248,6 +248,8 @@ and the text frontend on their separate tracks.
   inverse copies after the reads finish. In a mixed round both paths stage the
   decode window before forecasting the next prompt piece, then stage current
   prompt segments; a prompt-only pass forecasts before its current stage.
+  The MTP-absorbing entry now rejects a missing forecast for an unfinished
+  PLE prompt piece, keeping that source ordering mandatory for text requests.
   The native stage uploads IDs first, fills all three HOST planes per segment,
   then enqueues their DEVICE copies. The existing G1–G3 source/caller ledger
   and 16 original-body forecast cases below cover these selected decisions;

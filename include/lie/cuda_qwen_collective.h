@@ -152,7 +152,8 @@ lie_status lie_cuda_qwen_collective_begin_prefetched(lie_cuda_qwen_collective *,
  * Each absorb follows a selected prompt in the same order, with its shifted
  * next-token IDs: all piece rows when unfinished (including one lookahead),
  * or piece rows-1 at prompt end. One-row endings need no absorb. Tokens are
- * copied before return. Optional forecasts follow begin_prefetched's rule.
+ * copied before return. Every unfinished PLE prompt piece needs a forecast,
+ * following begin_prefetched's rule; completed pieces need none.
  * Saves main last streams, stages and runs MTP without logits before the
  * existing candidate completion/commit; accepted MTP positions publish only
  * after checked commit. This is not chained drafting or prefix restoration. */

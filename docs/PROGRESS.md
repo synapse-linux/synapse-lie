@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX absorbing prompt read-ahead contract — 2026-10-10
+
+The selected MTP-absorbing collective entry now requires one forecast for
+each unfinished PLE prompt piece. Previously an empty forecast disabled that
+check and silently skipped the next-piece read, although patched
+`MultiDecoder._read_ahead` submits it for every such piece. The original
+benchmark and warm clients already pass the forecast. The active roadmap
+remains **28 checked, 21 open**; this source correction has not been built or
+GPU-tested under the owner's deferred test campaign.
+
 ## Collective GDN status ownership without duplicate readback — 2026-10-10
 
 When a selected collective round has an active GDN cycle, its numerical and
