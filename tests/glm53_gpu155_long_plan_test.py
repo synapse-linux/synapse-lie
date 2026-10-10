@@ -222,6 +222,16 @@ class LongPlanTest(unittest.TestCase):
             with self.assertRaises((AssertionError, KeyError)):
                 RUNNER.validate_command(bad)
 
+    def test_kyojin_startup_diagnostic_pins_instrumented_binary(self):
+        plan = chunk_compare_plan(4096)
+        plan['schema'] = RUNNER.CHUNK_STARTUP_DIAGNOSTIC_SCHEMA
+        plan['executable_sha256'] = RUNNER.CHUNK_STARTUP_DIAGNOSTIC_SHA256
+        self.assertEqual(RUNNER.validate_command(plan).name, 'synapse-lie-bench')
+        bad = copy.deepcopy(plan)
+        bad['executable_sha256'] = RUNNER.CHUNK_COMPARE_SHA256
+        with self.assertRaises(AssertionError):
+            RUNNER.validate_command(bad)
+
 
 if __name__ == "__main__":
     unittest.main()
