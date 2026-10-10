@@ -23,6 +23,10 @@ The next source fix separates an already-settled GDN result from a completion
 bridge still awaiting retirement. A retry now handles only the bridge, while
 checked close aborts the old generation only if that GDN result is unsettled.
 It remains unbuilt and does not change the **36 checked, 22 open** count.
+Checked close also marks the collective terminal before its first drain: if
+cleanup later fails, the surviving handle can retry close but cannot start a
+new round from partially retired ownership. This too is unbuilt source work;
+the fault/cancel checkbox remains open.
 
 ## Distinct acceptance wake owner — 2026-10-10
 

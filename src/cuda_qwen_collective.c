@@ -564,6 +564,10 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     if(!out)return LIE_INVALID;
     lie_cuda_qwen_collective *p=*out;if(!p)return LIE_OK;TRY(lie_qcol_owner(p,1,e));
     if(p->phase!=LIE_QCOL_IDLE && p->phase!=LIE_QCOL_FAILED)return fail(e,LIE_INVALID,"Collective still has an active round");
+    /* Checked close may fail after draining or partially retiring owners.
+     * Keep the handle retryable for close, but never admit another inference
+     * round from that partial state or after discovering a queued GPU fault. */
+    p->phase=LIE_QCOL_FAILED;
     if(p->stream && !p->drained) {TRY(result(cudaStreamSynchronize(p->stream),e));p->drained=1;}
     if(p->queued_gdn_active) {
         lie_status prior=retire_queued_gdn(p,e);

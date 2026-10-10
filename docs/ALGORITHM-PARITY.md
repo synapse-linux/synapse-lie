@@ -12,10 +12,12 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Status after `bfc4c540` and the subsequent bridge-retirement source fix:
+Status after `bfc4c540` and the subsequent bridge/close source fixes:
 **no additional checkbox is complete**. The first fixes checked close after a
 queued GDN table-retirement failure; the second records that the GDN result
 was already settled if only its completion bridge still needs retirement.
+Checked close now also makes the handle terminal before draining, so a partial
+close cannot admit another round after an old GPU fault.
 The GDN fault/cancel item below remains `[ ]` until the dependent successor,
 both cycle owners and all shared loans are reviewed end to end. The next
 source-conversion items that can advance before the deferred build/GPU tests
@@ -169,8 +171,8 @@ and the text frontend on their separate tracks.
   counts two simultaneous DEVICE table sets, two pinned controls and up to
   three cached HOST table blocks per size class; close inspects both cycles.
   This is an unbuilt source-level ownership step. The collective now routes
-  completed rounds alternately through the two records (`993bde5a`), but it
-  does not yet enqueue a successor while the previous result is unsettled.
+  completed rounds alternately through the two records (`993bde5a`) and can
+  enqueue a successor while the previous result is unsettled (`95592392`).
   Commit `98597923` established the two records and their resource budget.
 - [x] Select the free GDN cycle for the next cohort after queued acceptance,
   retain the earlier ticket and table loans until checked retirement, and
@@ -196,8 +198,9 @@ and the text frontend on their separate tracks.
   drained close now aborts a prior cycle whose table retirement failed before
   reporting `done` (`bfc4c540`). It also tracks a settled GDN cycle separately
   from an unretired completion bridge, so a close retry cannot abort that
-  already-settled generation. Full source-path review and GPU fault tests remain
-  open.
+  already-settled generation. Checked close poisons its handle before draining,
+  preventing reuse after any partial retirement. Full source-path review and
+  GPU fault tests remain open.
 - [x] Preserve one C1 admission/`make_room` decision across consecutive
   standalone fill passes and the first joined decode in the comparison
   benchmark, matching patched `MultiDecoder.round` (`4e886be9`). This closes
