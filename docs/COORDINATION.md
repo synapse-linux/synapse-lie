@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
+## Dedicated `.158` direct HC up/mix operator windows closed — 2026-10-10
+
+Pinned Python/Triton up/mix and direct native/original CUDA comparisons used
+only synthetic buffers under the original nonblocking `.158` lease
+`66306/35395086`. Both row-specific numerical arms exited 0; the Python
+container was removed and every supervised child is absent. Postflight found
+no GPU compute client and reacquired the original free lease. No model,
+performance benchmark or `.157` job ran; these closed windows grant no future
+admission. [Exact receipt](../benchmarks/2026-10-10/hc-direct-upmix-exact.json).
+
 ## Dedicated `.158` direct HC-down operator windows closed — 2026-10-10
 
 The pinned Python/Triton reference and direct native/original HC-down

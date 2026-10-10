@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # HC paired raw-input prefetch
 
+## Direct original/native HC up/mix boundary — 2026-10-10
+
+Pinned Python/Triton selected separate N=10240/K=320, four-stream GPI2
+SM121 up/mix cubins for rows 1 and 5. A direct CUDA comparator launches those
+exact cubins and the selected `lie_hc_tiled::upmix<false,false>` on the same
+synthetic ACT, ACT_SUMS, tiled affine4 words, BF16 scale/bias and NORMED
+buffers. Every MIXED BF16 element and every mixed group-sum F32 element
+matches bit for bit at both row counts. Three original repetitions per count
+are stable, and a separate Python/Triton launch confirms the selected cubin
+hashes and stable outputs. This is a numerical boundary for that specialization,
+not whole-model or throughput qualification. Inject, other shapes and model
+State/logits remain open. [Exact receipt](../benchmarks/2026-10-10/hc-direct-upmix-exact.json).
+
 ## Direct original/native HC-down boundary — 2026-10-10
 
 The pinned Python/Triton runtime compiled separate N=320, SK32, GPI2,

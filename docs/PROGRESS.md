@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Roadmap update: direct HC up/mix boundary qualified — 2026-10-10
+
+Checkpoint `1d0e058c` compares pinned Python/Triton row-specific SM121
+up/mix cubins with the selected native CUDA kernel on identical synthetic
+ACT, group sums, affine4 words, scales, biases and normalized values. For
+rows 1 and 5, every `MIXED` BF16 and mixed group-sum F32 bit matches; three
+original repeats per shape are stable. The HC up/mix substep is now checked in
+the [active checklist](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10).
+The top-level roadmap remains **40 checked, 21 open** because inject, model
+intermediates, other shapes and performance are still unqualified.
+[Exact receipt](../benchmarks/2026-10-10/hc-direct-upmix-exact.json).
+
 ## Roadmap update: direct HC-down boundary qualified — 2026-10-10
 
 The [active 1:1 checklist](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10)
