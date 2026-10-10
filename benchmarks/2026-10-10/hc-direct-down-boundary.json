@@ -1,0 +1,54 @@
+{
+  "schema": "synapse-lie.hc-direct-down-boundary.v1",
+  "date": "2026-10-10",
+  "scope": "Synthetic direct CUDA comparison; no model or performance run",
+  "host": "192.168.5.158",
+  "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "test_source": "tests/cuda_hc_tiled_original_compare.cu",
+  "test_source_sha256": "4f8f5f65bccecf4ff411c35aaebd86e98277b9c2cb23616282ab984955023662",
+  "reference_cubin_sha256": "f3c0874e0a698457971ee7316b3742c1383bcdc9cb691289dcd484700473e31d",
+  "reference_ptx_sha256": "349a9264d1286261206413328af19895a2b8116745f7e05691522a2f3df7bb9c",
+  "specialization": {
+    "n": 320,
+    "k": 10240,
+    "sk": 32,
+    "gpi": 2,
+    "inject": false,
+    "rows": [1, 5],
+    "native_entry": "lie_hc_tiled::down<false,false>",
+    "reference_dynamic_shared_bytes": 12800
+  },
+  "local_raw_evidence": "evidence/hc-direct-compare-20261010-r1/",
+  "supervisor_exits": {
+    "build_r1": 2,
+    "build_r2_to_r8": [0, 0, 0, 0, 0, 0, 0],
+    "run_r1": 2,
+    "run_r2_to_r7": [1, 1, 1, 1, 1, 1]
+  },
+  "setup_failures": [
+    "First build: invalid grouped auto declarations in comparator source.",
+    "First run: pinned PTX 9.3 rejected by installed driver with CUDA_ERROR_UNSUPPORTED_PTX_VERSION.",
+    "Runs r2-r4: comparator used N=324/inject native specialization against N=320/no-inject reference cubin."
+  ],
+  "matched_shape_observation": {
+    "normed_bf16": "bitwise equal in one-row and five-row bias-only, dot-only and combined arms",
+    "partial_f32": "some slices bitwise equal; intermittent zero reference partials cause comparator exit 1",
+    "run_r6_first_zero": "bias-only rows=1 slice 10, native 0xbdda0c00, reference 0x00000000",
+    "run_r7_first_zero": "bias-only rows=1 slice 9, native 0xbdafe600, reference 0x00000000",
+    "setup_reset_copy_sync": "explicit cudaDeviceSynchronize in r7; first zero still changed between r6 and r7",
+    "run_r6_log_sha256": "6dc0129521cbfe3fce8f1e7e8be4c36f5bc2e7c5aed2df07626dadfccb97a49f",
+    "run_r7_log_sha256": "bd15f56e43c54e0cc49fd4440db78c8af05b242386cc6019211648563b799eb5"
+  },
+  "closure": {
+    "all_supervised_children_absent": true,
+    "postflight_gpu_compute_clients": 0,
+    "original_lease_reacquired_free": true,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "used_157": false
+  },
+  "algorithmic_parity_accepted": false,
+  "performance_parity_accepted": false,
+  "roadmap_top_level_checked": 40,
+  "roadmap_top_level_open": 21
+}

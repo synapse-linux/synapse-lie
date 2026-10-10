@@ -18,6 +18,26 @@ in `556172f0` was rejected and changed **no checkbox**. The count is a count
 of scoped items, not a claim that the engine is 40/61 algorithmically complete.
 The later C17 `_fill` continuation extraction below is a partial C1 source
 step; it also changes **no checkbox**.
+Latest investigation: the direct HC-down comparator now selects the pinned
+N=320/no-inject cubin and matching native specialization. Its NORMED BF16
+outputs match, and several F32 partial slices match bit for bit, but the
+reference cubin yields intermittent zero partials on the synthetic input in
+two separate supervised runs. This is an unresolved comparison boundary, not
+proof of a native arithmetic defect or HC parity. The top-level count is
+unchanged. [Focused receipt](../benchmarks/2026-10-10/hc-direct-down-boundary.json).
+
+Current substeps of the two active open items (these do **not** add to the
+40 checked top-level items):
+
+| Parent | Substep | State | Next acceptance action |
+| --- | --- | --- | --- |
+| 3 — C1 prompt scheduling | Shared C17 `_fill` continuation decision | [x] | Already matched seven Python boundaries; preserve in both clients. |
+| 3 — C1 prompt scheduling | Multi-request admission, pass/order/end cap and forecast | [ ] | Compare decisions and State under competing requests. |
+| 8 — HC decode | Shared B publication/`ldmatrix` and coordinate mapping | [x] | Source and static checks complete; keep selected path. |
+| 8 — HC decode | Exact N=320 original/native test specialization | [x] | Cubin/PTX constants and selected native dispatch aligned. |
+| 8 — HC decode | All synthetic F32 partials, including intermittent zero slices | [ ] | Resolve reference launch or generated-path cause, then repeat. |
+| 8 — HC decode | Up/mix, inject form, model State/logits and other row counts | [ ] | Compare matched intermediate values after the down boundary. |
+
 The detailed checked/open criteria are in the active checklist below. This
 compact view names every open item so the remaining work is visible without
 searching the historical record:

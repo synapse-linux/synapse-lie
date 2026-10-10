@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # HC paired raw-input prefetch
 
+## Direct original/native HC-down boundary — 2026-10-10
+
+The retained pinned SM121 cubin is N=320, SK=32, GPI2, no-inject. Its PTX
+uses 6400 bytes of BF16 scale/bias per ten-group slice; the first comparator
+attempt incorrectly used the native N=324 inject specialization and is
+preserved as a failed setup. The corrected test uses `down<false,false>` and
+launches the original cubin with its recorded 12,800-byte dynamic shared
+memory. The retained PTX cannot load on the installed `.158` driver
+(`CUDA_ERROR_UNSUPPORTED_PTX_VERSION`); the pinned cubin loads.
+
+With identical synthetic inputs, all NORMED BF16 values match and several
+HC-down F32 slices match bit for bit in the bias-only, dot-only and combined
+arms for one and five rows. The original cubin sometimes writes zero partials
+at later slice/row positions while the native kernel writes nonzero values;
+the first zero position varies across repeated supervised runs even after
+explicit CUDA setup/reset synchronization. The cause is unclassified. No
+algorithmic or performance acceptance is claimed; the HC decode parent item
+remains open. The executable and all failed build/run receipts are retained
+under local `evidence/hc-direct-compare-20261010-r1/`.
+[Focused receipt](../benchmarks/2026-10-10/hc-direct-down-boundary.json).
+
 ## Selected B transport source increment — 2026-10-10
 
 The selected tiled down and up/mix kernels now publish every dequantized
