@@ -168,6 +168,15 @@ so the observation itself did not change those outcomes. This narrows the
 numerical investigation to attention before downstream amplification. The
 local sparse-query-isolation candidate is not promoted by this diagnostic.
 
+The subsequent [query-isolation gate](validation/q2-eos-query-isolation-gpu-2026-10-10.json)
+removes that partition drift on the saved 9765-token case: all 96 observed rows
+and both final full-logit hashes are byte-identical. Both arms still select
+natural EOS 248044, so the gate fails and stops before the remaining boundaries,
+state controls and performance measurements. The candidate changes sparse
+query grouping and causal partial-tile accumulation; it is not promoted and
+is not an EOS repair. A separate precision diagnostic compares the existing
+F32 attention path without suppressing EOS or changing the input history.
+
 ## Completion evidence and prefill timer correction — October 9
 
 The r6 suite is now closed at the owner's request after **two passes**. The
@@ -825,3 +834,20 @@ The [source-bound analysis receipt](validation/core19-failure-analysis-2026-10-0
 records hashes, counts, source URLs, actual exits and retained diagnostic-helper
 failures. The [model-switch receipt](validation/core19-model-switch-2026-10-09.json)
 preserves the original start witnesses and final Q2 outcome.
+
+## Precision repair for the retained immediate EOS — October 10
+
+The [F32 attention diagnostic](validation/q2-eos-f32-attention-gpu-2026-10-10.json)
+replaces only half-WMMA attention with the existing F32 HIP attention path.
+Both the saved 9765-token input and canonical 9753-token input have byte-exact
+full/split activations at all 96 observed rows and identical final logits.
+Both choose token 760 instead of EOS at the 9475-token boundary. All nine
+fresh/restore/capture-only arms then emit the same 16 IDs, without masking EOS.
+This identifies attention arithmetic as a sufficient repair for the reproduced
+case. It does not establish that every empty response has the same cause.
+
+The owned source enables this policy through the default-ON compile option
+`LIE_QWEN_F32_PREFILL_ATTENTION`. OFF retains the previous numerical control;
+SSD identities prevent mixing its checkpoints with F32 attention. Full-response
+and task qualification and the prefill cost remain open. The diagnostic window
+is reviewed and strongly closed; no new task score is claimed.

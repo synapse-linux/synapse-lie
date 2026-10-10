@@ -28,6 +28,7 @@ if(NOT DEFINED LIE_QWEN_Q2_FORMATS)
 endif()
 lie_qwen_q2_selection("${LIE_GUFO_STATE_ACCESS}" q2_formats)
 lie_qwen_q2_optimized_selection("${LIE_GUFO_STATE_ACCESS}" q2_optimized)
+lie_qwen_f32_prefill_selection("${LIE_GUFO_STATE_ACCESS}" f32_prefill)
 if(NOT DEFINED LIE_VISION_WEIGHT_DECODE)
   set(LIE_VISION_WEIGHT_DECODE ON)
 endif()
@@ -165,6 +166,7 @@ run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}/cmake/gufo-runt
   "-DLIE_LONG_CONTEXT_WMMA=${LIE_LONG_CONTEXT_WMMA}"
   "-DLIE_QWEN_Q2_FORMATS=${q2_formats}"
   "-DLIE_QWEN_Q2_OPTIMIZED=${q2_optimized}"
+  "-DLIE_QWEN_F32_PREFILL_ATTENTION=${f32_prefill}"
   "-DCMAKE_CXX_FLAGS=-include chrono" "-DCMAKE_HIP_FLAGS=-include chrono" "-DGUFO_REVISION=${LIE_GUFO_PIN}")
 run_recorded(build "${CMAKE_COMMAND}" --build "${build}" --target gufo_qwen38_flash_next --parallel 1)
 lie_verify_files("${source}" "${files}")
@@ -174,6 +176,13 @@ foreach(name IN ITEMS libgufo_core.a src/models/qwen38_flash_next/libgufo_qwen38
   string(JSON libraries SET "${libraries}" "${name}" "\"${hash}\"")
 endforeach()
 string(JSON receipt SET "${receipt}" libraries "${libraries}")
+if(f32_prefill)
+  string(JSON receipt SET "${receipt}" qwen_f32_prefill_attention true)
+  file(SHA256 "${LIE_SOURCE_ROOT}/adapters/gufo-state/qwen-f32-prefill-attention-edits.json" hash)
+  string(JSON receipt SET "${receipt}" qwen_f32_prefill_edits_sha256 "\"${hash}\"")
+else()
+  string(JSON receipt SET "${receipt}" qwen_f32_prefill_attention false)
+endif()
 foreach(pair IN ITEMS "source_manifest_sha256|third_party/gufo-source.json" "subset_cmake_sha256|cmake/gufo-runtime/CMakeLists.txt")
   string(REPLACE "|" ";" parts "${pair}")
   list(GET parts 0 field)

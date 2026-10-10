@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "F32 prefill attention; sampling/EOS policy and stored KV types unchanged",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "  if (refusal) *refusal = LIE_ATTENTION_REFUSAL_NONE;\n",
+      "new": "  if (refusal) *refusal = LIE_ATTENTION_REFUSAL_NONE;\n  // LIE F32 prefill attention policy: preserve float Q, probabilities\n  // and context accumulation; retain F16 KV storage and scalar decode.\n  // The half WMMA path changes EOS on a retained Q2 conversation.\n  if (n_tokens > 0) return false;\n"
+    }
+  ]
+}

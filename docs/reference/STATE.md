@@ -18,6 +18,9 @@ parity until original-model execution passes. Normal cache policy is unchanged.
 ## Numerical provider identity
 
 SSD identity includes `numerical=q2-format-only-v1` or `q2-optimized-<recipe-sha256>`.
+The default F32 prefill attention policy appends `/attention-f32-<recipe-sha256>`;
+turning it off retains the historical numerical identity. Old half-WMMA prefixes
+cannot be restored into the F32 attention provider, even with identical weights.
 Switching to the retained optimized provider, or changing its composition recipe,
 cannot reuse a prefix calculated by a different numerical implementation. RAM
 checkpoints remain confined to the loaded model's state domain. DS4KVC framing

@@ -104,6 +104,17 @@ does not enable its MTP execution. The [format contract](../Q2-FORMAT-CONTRACT.m
 states the supported geometry; current-provider GPU quality/performance remain
 under qualification.
 
+`LIE_QWEN_F32_PREFILL_ATTENTION` defaults to `ON` in the owned Qwen provider.
+It retains F32 query, softmax and context arithmetic in prefill attention, using
+the existing HIP fallback. This repairs a reproduced cache-boundary-dependent
+premature EOS; KV storage and scalar decode are unchanged. Prefill can be slower.
+Pass `-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF` to the provider build and application
+configure commands to retain the previous half-WMMA control for comparison.
+Rebuild explicitly: archive verification rejects mixed selections, and SSD
+prefix identities separate the two arithmetic policies. The independent upstream
+reference remains unchanged. See the [retained diagnostic](../development/validation/q2-eos-f32-attention-gpu-2026-10-10.json)
+for the tested scope; full task quality and performance qualification are pending.
+
 Prefill attention observation is default ON. To disable it, pass
 `-DLIE_ATTENTION_DISPATCH_STATS=OFF` to **both provider build commands and the
 application configure command**. Rebuild the complete private providers and
@@ -182,6 +193,7 @@ cmake --build build/core -j2
 | `LIE_VISION_WEIGHT_DECODE` | `ON` | Decode F16/Q8_0 projector weights once for the BF16 GPU encoder. OFF accepts BF16 dense weights only; provider and application builds must agree. |
 | `LIE_DIRECTIONAL_STEERING` | `ON` | Build experimental activation operators; requires the verified state-access provider variant and matching archive selection. Public controls/GPU qualification remain pending. |
 | `LIE_LONG_CONTEXT_WMMA` | `ON` | Enable a separate sparse-WMMA workspace through 1M visible tokens. Requires the owned source variant and matching provider/application selection. OFF retains the 262k WMMA limit and scalar fallback. Long-depth GPU qualification remains pending. |
+| `LIE_QWEN_F32_PREFILL_ATTENTION` | `ON` | Use F32 Q/softmax/context arithmetic in Qwen prefill attention. Bypasses half-WMMA attention, including its long-context workspace; preserves F16 KV storage. Provider/application selections must match. |
 | `LIE_CORE_ONLY` | `OFF` | Build the engine without HTTP or provider integration. |
 | `LIE_DS4_CACHE_POLICY` | `ON` | Use progressive checkpoints and text-prefix matching by default. |
 | `LIE_DS4_RUNTIME_CACHE` | `ON` | Use DS4 model payloads for runtime checkpoints; requires KVC interchange. |

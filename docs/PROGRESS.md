@@ -15,14 +15,24 @@ claimed. See the [transport receipt](development/validation/headless-recorder-lo
 The completed `.157` [EOS factorial diagnostic](development/validation/q2-eos-frontier-gpu-2026-10-10.json)
 shows that identical saved physical IDs choose immediate EOS after a 9475-token
 prefill boundary and choose text without that split. Full matched-frontier
-cache/restore logits and tokens are exact. Numerical localization and a repair
-are still required. State diagnostics now retain first-frontier top logits and
+cache/restore logits and tokens are exact. State diagnostics now retain first-frontier top logits and
 actual terminal IDs; focused ASan/UBSan/LeakSanitizer controls pass. No EOS mask,
 benchmark source modification, merge or push is part of this checkpoint.
 The subsequent [activation diagnostic](development/validation/q2-eos-activations-gpu-2026-10-10.json)
 reproduces both full-logit hashes and locates the first difference at layer 3
 attention; layers 0–2 are exact. Its original-weight window is also strongly
-closed. A sparse-query numerical candidate remains separate and unpromoted.
+closed. Query-isolated WMMA removes the split difference but still chooses EOS,
+so that candidate is rejected. The subsequent
+[F32 attention control](development/validation/q2-eos-f32-attention-gpu-2026-10-10.json)
+has exact full/split activations and logits for both physical tokenizations and
+starts nonempty output. All nine fresh/restore/capture-only arms emit the same
+16 tokens. This is a reproduced numerical repair, not a full task quality result.
+
+The source recipe now selects F32 prefill attention by default through
+`LIE_QWEN_F32_PREFILL_ATTENTION`; OFF preserves the former comparison path.
+Build provenance and SSD identity bind this precision choice. KV storage,
+scalar decode and EOS policy are unchanged. Canonical executable qualification,
+the matched PP/TG cost and original headless task gate remain open.
 
 ## Bounded next-chunk lookahead — October 10, 2026
 

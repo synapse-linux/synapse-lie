@@ -1,0 +1,60 @@
+{
+  "schema": "synapse-lie.q2-eos-query-isolation.v1",
+  "classification": "ORIGINAL_MODEL_GPU_DIAGNOSTIC_FAILED_EOS_GATE",
+  "manifest_sha256": "02c881036d2cb3b52577eabac616143bb9bf304944d408b16298a128fb0ea5f8",
+  "host": "192.168.5.157",
+  "input": {
+    "event": "input",
+    "prompt_tokens": 9765,
+    "split": 9475,
+    "physical_ids_sha256": "c5197028e356caf267da040e894dd1601c3adb6b74344f2d6440a5dd07965a7c",
+    "layers": 48,
+    "width": 2560,
+    "branches": 4
+  },
+  "frontiers": [
+    {
+      "event": "frontier",
+      "arm": "full",
+      "full_logits_sha256": "7111aacb5c36d1fed7c5facd5e3b8cd0c5a872035eb5715cf1e6304e5b03d34b",
+      "argmax": 248044,
+      "argmax_is_stop": 1,
+      "rows": 96
+    },
+    {
+      "event": "frontier",
+      "arm": "split",
+      "full_logits_sha256": "7111aacb5c36d1fed7c5facd5e3b8cd0c5a872035eb5715cf1e6304e5b03d34b",
+      "argmax": 248044,
+      "argmax_is_stop": 1,
+      "rows": 96
+    }
+  ],
+  "activation_rows": 96,
+  "all_activation_rows_byte_exact": true,
+  "natural_EOS": true,
+  "accepted_as_EOS_fix": false,
+  "canonical_source_changed": false,
+  "performance_assessed": false,
+  "unattempted": [
+    "activation-9472",
+    "activation-9473",
+    "activation-9474",
+    "activation-9764",
+    "state-split",
+    "core-control",
+    "core-candidate"
+  ],
+  "failure": "AssertionError('Early EOS persists')",
+  "evidence_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/evidence/halo-q2-eos-query-isolation-20261010-r1",
+  "artifacts": {
+    "candidate-edits.json": "c85a74ff4f6df005788aaae1267add2a1fe310b075e82dbf559c5a653063bb9f",
+    "build-receipt.json": "6b26c50154046d7fc0a31c69acae70c333e1f2632a7b99a80a99c35df34b01a8",
+    "collected/q2/activation-9475.log": "af142d53dfde206f5bf43d944d67bff61207188fbe24895522ca541f9430f7cb",
+    "independent-review.json": "bdbf001a7753f4a4226dd019ecb2fc8a489e678d222734589f0571c01e0346fb",
+    "strong-closure.json": "25a9a9d3120ee9e2c9add55ab0bc5033edd999ee4e242319514d8c4f9956bdbd",
+    "release.json": "3742692d47ec41e9bbd91629d9b7193759a2ffc2f10237aac2cd89e5d39b688c",
+    "final-notifications.json": "b67251eca54bf322ace6773a58d6f1ebbdb74f439e6bd6e4bb56c4ac6e520414",
+    "watcher-result.json": "8c9fdd685dc6a81d5517109020304ec8dd41fb5c0cf30552f72b1ccf338fbaca"
+  }
+}
