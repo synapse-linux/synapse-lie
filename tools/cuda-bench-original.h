@@ -235,6 +235,7 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
         lie_cuda_qwen_collective_window windows[BENCH_USERS];uint32_t wn=0,live[BENCH_USERS],live_n=0;
         lie_cuda_qwen_request decode[BENCH_USERS];
         ORIGINAL(lie_cuda_qwen_collective_decode_select(*owner,live,BENCH_USERS,&live_n,&error),"original live-stream selection");
+        uint32_t selected_live=live_n;
         uint32_t kept_live=0;
         for(uint32_t j=0;j<live_n;++j) {
             uint32_t i=b->user_for_slot[live[j]];if(i>=o->users || b->done[i] || !b->requests[i]){status=3;goto done;}
@@ -247,6 +248,13 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             windows[wn++]=window;decode[kept_live++]=(lie_cuda_qwen_request){.slot=live[j],.stream=b->requests[i]};
         }
         live_n=kept_live;
+        if(selected_live && !live_n) {
+            /* Pinned MultiDecoder.round returns failed streams when grammar
+             * preparation removes every live decoder. It does not select a
+             * prompt pass until the next round has run _make_room again. */
+            filling_round=0;
+            continue;
+        }
         lie_prompt_policy_piece pieces[BENCH_USERS];uint32_t pn;
         ORIGINAL(lie_cuda_qwen_collective_prompt_select(*owner,pieces,BENCH_USERS,&pn,&error),"original prompt selection");
         lie_cuda_qwen_collective_absorb absorb[BENCH_USERS];uint32_t an=0;

@@ -41,6 +41,7 @@ Current substeps of the two active open items (these do **not** add to the
 | --- | --- | --- | --- |
 | 3 — C1 prompt scheduling | Shared C17 `_fill` continuation decision | [x] | `95d10b48`: seven pinned Python boundaries match; both clients use the shared decision. |
 | 3 — C1 prompt scheduling | Pass length, stable order, 16-ending cap and selected-piece forecast on multiple synthetic requests | [x] | `56904418`, `305bdfa1`, `95d10b48`: 16 cases match unchanged pinned Python bodies; normal and ASan/UBSan focused CTests pass. |
+| 3 — C1 prompt scheduling | All live grammar windows fail before a mixed prompt pass | [x] | [Source receipt](../benchmarks/2026-10-10/c1-grammar-empty-source.json): the original-request client returns to admission/`_make_room` without selecting a pass, matching pinned `MultiDecoder.round`; both focused client objects compile. Runtime mixed-request evidence remains open. |
 | 3 — C1 prompt scheduling | Admission and State decisions under competing original-weight requests | [ ] | Compare actual admission, pass choices, position/cache transitions and retirement. |
 | 8 — HC decode | Shared B publication/`ldmatrix` and coordinate mapping | [x] | Source and static checks complete; keep selected path. |
 | 8 — HC decode | Exact N=320 original/native test specialization | [x] | Cubin/PTX constants and selected native dispatch aligned. |
@@ -230,7 +231,10 @@ and the text frontend on their separate tracks.
   The `_fill` continuation after a pass now lives in shared C17
   `prompt_policy.c` and is called by both benchmark clients. Seven boundary
   observations match the pinned unchanged Python `_fill` body, including a
-  held NoRoom request versus a new queued foreground request. This does not
+  held NoRoom request versus a new queued foreground request. The original-
+  request client now also returns after all live grammar windows fail, before
+  selecting any mixed prompt pass; pinned `MultiDecoder.round` returns at that
+  same boundary and runs `_make_room` on its next call. This does not
   cover multi-request GPU admission/order, so the parent item stays open.
   [Focused receipt](../benchmarks/2026-10-10/c1-fill-core-source.json).
 - [x] Queue every selected prompt GPU commit before first-token sampling.

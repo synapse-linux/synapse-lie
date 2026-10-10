@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Roadmap update: all-live grammar failure returns before C1 prompt selection — 2026-10-10
+
+The original-request comparison client previously selected a prompt piece
+after grammar preparation failed every live decode stream. Pinned
+`MultiDecoder.round` returns those failed streams immediately; the next call
+runs `_make_room` before another prompt choice. The client now follows that
+control boundary. The source substep is checked in the
+[active C1 roadmap](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10).
+The focused client object compiles in normal and ASan/UBSan builds. No
+original-weight mixed-request run was made; admission/State parity and the
+top-level **40 checked, 21 open** count remain unchanged.
+[Source receipt](../benchmarks/2026-10-10/c1-grammar-empty-source.json).
+
 ## Roadmap update: C1 scheduling source decisions are visible — 2026-10-10
 
 The [active 1:1 checklist](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10)
