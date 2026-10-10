@@ -48,8 +48,12 @@ recorded. Update `ALGORITHM-PARITY.md` and `PROGRESS.md` whenever a box changes.
     pinned staging wait and consume its result once at matching `begin`.
     Source-only [ordering ledger](STAGING-LIFETIME-SOURCE.md); unbuilt and
     untested.
-  - [ ] Align the mixed decode-stage/read-ahead order and warmup read-ahead;
-    finish the segment, plane, cut and ending-row operation ledger.
+  - [x] Keep the synthetic warmup's selected window and forecast in its C17
+    owner across reactive staging retries; start read-ahead before that wait
+    and consume it in the matching prompt begin. Source-only
+    [ordering ledger](STAGING-LIFETIME-SOURCE.md); unbuilt and untested.
+  - [ ] Align the mixed decode-stage/read-ahead order; finish the segment,
+    plane, cut and ending-row operation ledger.
 - [ ] GDN: map decode chain/replay and prompt cuts, intermediate precision,
   bank/snapshot order and queued successor to native kernels and State
   publication; correct source mismatches.

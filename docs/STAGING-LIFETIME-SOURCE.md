@@ -11,4 +11,6 @@ For a prompt-only selected AR pass, `lie_cuda_qwen_collective_prompt_read_ahead`
 
 Both benchmark clients use a distinct forecast array: `prompt_forecast` overwrites its output, while later join and failure bookkeeping still needs the original selected pieces. The early read-ahead therefore receives next-piece windows without replacing the selected cohort.
 
-The mixed round still needs decode `stage` completion before its selected prompt read-ahead, and warmup still uses the later internal prefetch. These remain open. No build, test or GPU run is permitted before the complete source-conversion gate closes, and none was run for this change.
+The synthetic warmup now owns its selected window, future window and absorb descriptor in `lie_qcol_warm`. `prepare_fill` selects and forecasts once, submits the same prompt-only read-ahead before querying the prompt staging event, and keeps those borrowed descriptors stable while reactive progress retries. `fill` passes their exact identities into `begin_absorbing` after the event is ready. This matches the warmup's `_fill`/`_pass` read-ahead-before-`stage` ordering; the warmup retains its existing terminal-failure policy if the prepared read reports an error at `begin`.
+
+The mixed round still needs decode `stage` completion before its selected prompt read-ahead. Its segment, plane, cut and ending-row ledger remains open. No build, test or GPU run is permitted before the complete source-conversion gate closes, and none was run for this change.

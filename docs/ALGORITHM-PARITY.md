@@ -15,8 +15,8 @@ in that checklist, with its [failure ledger](PROMPT-FAILURE-SOURCE-DELTA.md).
 The prompt-preparation pinned-staging lifetime **source substep** is checked
 with its [frontier ledger](STAGING-LIFETIME-SOURCE.md). The remaining
 prompt-preparation mapping stays open.
-The selected AR prompt-only read-ahead-before-staging **source substep** is
-also checked there; mixed and warmup ordering remain open. No runtime or
+The selected AR prompt-only and synthetic-warm read-ahead-before-staging
+**source substeps** are also checked there; mixed ordering remains open. No runtime or
 top-level 40/21 item is closed by this source change.
 The code is unbuilt and untested under the conversion freeze; the complete
 failure-path source box and mixed 40/21 acceptance count remain open.

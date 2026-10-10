@@ -15,6 +15,10 @@ struct lie_qcol_warm {
     lie_draft_sampling saved[LIE_QCOL_SLOTS];
     lie_stream *request;
     int32_t *prompt;
+    /* The selected prompt/forecast survives reactive staging retries. */
+    lie_cuda_qwen_collective_window window,future;
+    lie_cuda_qwen_collective_absorb absorb;
+    uint32_t future_count,absorb_count,fill_prepared,fill_ending;
     uint32_t filling,ending,limit,cached,admission_timed;
     uint64_t bytes,stream_bytes,stream_base_bytes,prompt_bytes,last_ns,decode_started,prefill_started;
 };
@@ -92,23 +96,32 @@ lie_status lie_cuda_qwen_warm_begin(lie_cuda_qwen_collective *p,const lie_cuda_q
     p->warm_call=0;
     if(r!=LIE_OK){p->phase=LIE_QCOL_FAILED;w->status.phase=LIE_QWARM_FAILED;}return r;
 }
-static lie_status fill(lie_cuda_qwen_collective *p,lie_error *e) {
+static lie_status prepare_fill(lie_cuda_qwen_collective *p,lie_error *e) {
     lie_qcol_warm *w=p->warm;lie_prompt_policy_piece selected[16],forecast[16];uint32_t n,f;
     TRY(lie_cuda_qwen_collective_prompt_select(p,selected,16,&n,e));
     if(n!=1 || selected[0].slot!=w->status.slot)return fail(e,LIE_BACKEND_FAILED,"Original warm pass has an unexpected State selection");
     lie_prompt_policy_piece piece=selected[0];
-    lie_cuda_qwen_collective_window window={piece.slot,1,piece.rows,piece.logits,w->prompt+piece.start};
-    lie_cuda_qwen_collective_absorb absorb;uint32_t count=0;
+    w->window=(lie_cuda_qwen_collective_window){piece.slot,1,piece.rows,piece.logits,w->prompt+piece.start};
+    w->absorb_count=0;
     if(p->options.depth && p->sizes.slots.state.has_mtp && piece.rows>piece.logits) {
-        absorb=(lie_cuda_qwen_collective_absorb){piece.slot,piece.rows-piece.logits,w->prompt+piece.start+1};count=1;
+        w->absorb=(lie_cuda_qwen_collective_absorb){piece.slot,piece.rows-piece.logits,w->prompt+piece.start+1};w->absorb_count=1;
     }
     TRY(lie_cuda_qwen_collective_prompt_forecast(p,forecast,16,&f,e));
     if(f>1)return fail(e,LIE_BACKEND_FAILED,"Original warm forecast contains more than one State");
-    lie_cuda_qwen_collective_window future;
-    if(f)future=(lie_cuda_qwen_collective_window){forecast[0].slot,1,forecast[0].rows,forecast[0].logits,w->prompt+forecast[0].start};
-    TRY(lie_cuda_qwen_collective_begin_absorbing(p,&window,1,f?&future:NULL,f,count?&absorb:NULL,count,e));
-    w->filling=1;w->ending=piece.logits;
-    if(p->checkpoints[piece.slot] && p->checkpoints[piece.slot]->interior)++w->status.interior_cuts;
+    w->future_count=f;
+    if(f) {
+        w->future=(lie_cuda_qwen_collective_window){forecast[0].slot,1,forecast[0].rows,forecast[0].logits,w->prompt+forecast[0].start};
+        TRY(lie_cuda_qwen_collective_prompt_read_ahead(p,&w->window,1,&w->future,1,e));
+    }
+    w->fill_ending=piece.logits;w->fill_prepared=1;return LIE_OK;
+}
+static lie_status fill(lie_cuda_qwen_collective *p,lie_error *e) {
+    lie_qcol_warm *w=p->warm;
+    TRY(lie_cuda_qwen_collective_begin_absorbing(p,&w->window,1,w->future_count?&w->future:NULL,w->future_count,
+        w->absorb_count?&w->absorb:NULL,w->absorb_count,e));
+    w->fill_prepared=0;w->filling=1;w->ending=w->fill_ending;
+    uint32_t slot=w->window.slot;
+    if(p->checkpoints[slot] && p->checkpoints[slot]->interior)++w->status.interior_cuts;
     w->status.phase=LIE_QWARM_FORWARD;return LIE_OK;
 }
 static lie_status decode(lie_cuda_qwen_collective *p,uint64_t now,lie_error *e) {
@@ -133,8 +146,9 @@ static lie_status progress(lie_cuda_qwen_collective *p,uint64_t now,lie_error *e
     switch(w->status.phase) {
     case LIE_QWARM_FILL:
         if(!w->admission_timed){TRY(lie_stream_prefill(w->request,(double)now/1e9-(double)w->status.started_ns/1e9,0,e));w->admission_timed=1;}
+        if(!w->fill_prepared){w->prefill_started=now;TRY(prepare_fill(p,e));}
         {uint32_t staging_ready=0;TRY(lie_cuda_qwen_collective_stage_ready(p,2,&staging_ready,e));if(!staging_ready)return LIE_OK;}
-        w->prefill_started=now;return fill(p,e);
+        return fill(p,e);
     case LIE_QWARM_FORWARD:
         if(p->phase!=LIE_QCOL_READY)return lie_cuda_qwen_collective_step(p,e);
         TRY(lie_cuda_qwen_collective_sample_begin(p,e));w->status.phase=LIE_QWARM_SAMPLE;return LIE_OK;
