@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected prompt PLE HOST failure recovery — 2026-10-10
+
+The pinned `MultiDecoder` fails all selected prompt pieces on a HOST
+read-ahead/stage error and keeps a mixed round's decode windows. The C17
+collective now records the selected prompt-slot mask and the read error,
+cancels/releases its PLE loan, waits for already queued prompt copies on the
+existing CUDA queue, discards the failed prompt batch without publishing its
+State, and continues decode-only or returns idle. The HOST-comparison and
+original-request benchmark clients mark those requests failed and retire
+their slots. CUDA submission and numerical failures retain terminal owner
+behavior. The [source ledger](PROMPT-FAILURE-SOURCE-DELTA.md) records the
+boundary.
+
+The named HOST PLE recovery substep is checked in the
+[source-conversion gate](SOURCE-CONVERSION-GATE.md); the encompassing failure
+path, other source boxes and 40/21 mixed source/runtime count remain open.
+This code has **not** been built or tested. The owner forbids all builds and
+tests until the complete 1:1 source conversion is closed.
+
 ## Final projection source mapping — 2026-10-10
 
 The first box in the source-only conversion gate is checked: the pinned
@@ -12,11 +31,9 @@ HC/QMM numerical bodies and all runtime acceptance remain separate open
 items. No build, test or GPU work was performed for this source review; the
 40/21 mixed acceptance count is unchanged.
 
-The [prompt-stage failure source delta](PROMPT-FAILURE-SOURCE-DELTA.md) is now
-explicit: one selected prompt PLE read failure currently poisons the native
-collective, while pinned `MultiDecoder` fails the selected prompt pieces and
-continues unrelated streams. This is an open C17 conversion task, not a
-qualification issue; it did not close a checkbox.
+The [prompt-stage failure source delta](PROMPT-FAILURE-SOURCE-DELTA.md) was
+recorded here before the subsequent source correction above. Its wider
+compute/grammar/GPU fault correspondence remains open.
 
 ## Source conversion before all testing — 2026-10-10
 

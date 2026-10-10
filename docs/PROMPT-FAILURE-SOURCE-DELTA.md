@@ -13,16 +13,22 @@ In a converged `round`, a prompt `stage`/cut exception likewise fails only
 selected pieces; the live decode window continues through `compute` without
 the prompt pass. The caller subsequently retires the failed requests' slots.
 
-The current native `src/cuda_qwen_collective.c::stage` processes each PLE
-segment in order. If `lie_qwen_ple_pipeline_observe` reports a failed or
-cancelled read, it returns `LIE_BACKEND_FAILED`. `lie_cuda_qwen_collective_step`
-then sets `LIE_QCOL_FAILED`; `lie_qcol_owner` rejects further ordinary
-progress. Thus a single selected prompt read error stops unrelated decode
-and filling streams. Native sticky GPU faults and checked close are deliberate
-additional safeguards, but this HOST prompt-I/O failure scope is a concrete
-algorithmic control mismatch.
+Before this correction, `src/cuda_qwen_collective.c::stage` returned a failed
+PLE read to `lie_cuda_qwen_collective_step`, which set `LIE_QCOL_FAILED` and
+stopped unrelated streams. The selected no-MTP source path now routes HOST
+PLE gather, forecast and completed-read failures through `prompt_fail`.
+`LIE_QCOL_PROMPT_CANCEL` retires the active read loan;
+`LIE_QCOL_PROMPT_DRAIN` waits on the existing CUDA queue before the pinned
+prompt buffer can be reused. It marks all selected prompt slots retired,
+discards their batch without State/KV/PLE publication and either resumes the
+already staged decode batch or returns idle. `failed_prompt_mask` and the
+captured status/error survive until each failed slot is reset. Both C
+benchmark clients consume that mask, mark the associated requests failed,
+skip their prompt rows/sampling, and reset their slots after the surviving
+decode round retires. The original-request client also marks its `Stream`
+failed. No new inference queue, worker or HTTP-specific recovery is added.
 
-The source correction must preserve the original boundary:
+The source correction follows this boundary:
 
 1. Snapshot the current selected prompt slots and `_note_passed` decision
    before stage, keeping unselected filling requests and live decode intact.
@@ -36,8 +42,11 @@ The source correction must preserve the original boundary:
    round. A prompt-only round returns the failed requests without poisoning
    the owner.
 4. Let the client retire failed slots and continue admission/round selection.
-   Preserve the existing terminal collective behavior for a shared GPU
-   numerical fault, which is a different failure class.
+   A CUDA submission, numerical, or completion error still poisons the owner:
+   its completion is uncertain and cannot be treated as a HOST read error.
 
-No checkbox closes until the complete C17 owner/client path above is wired.
-No build or test is authorized before the source-conversion gate closes.
+This checks only the named HOST PLE source substep in
+`SOURCE-CONVERSION-GATE.md`. Prompt compute/absorb, grammar and shared GPU
+fault correspondence remain open. No build or test is authorized before the
+whole source-conversion gate closes; this new code has not been compiled or
+run.

@@ -5,6 +5,9 @@ Current owner sequencing: [finish the patched MLX algorithmic source
 conversion](docs/SOURCE-CONVERSION-GATE.md) before any further build, test or
 benchmark. The 40/21 source-and-qualification checklist is not a conversion
 percentage; earlier results below retain only their recorded scope.
+The selected no-MTP HOST PLE prompt-failure recovery is now wired in the
+C17 core and both benchmark clients. It is source-only and unbuilt under this
+freeze; the complete failure-path and end-to-end import remain open.
 
 The owned C17/CUDA patched MLX text AR path has scoped original-weight
 comparisons on dedicated `.158`: identical 2048-token outputs at physical 8K,

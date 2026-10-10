@@ -80,6 +80,9 @@ struct lie_cuda_qwen_collective {
     uint32_t checkpoint_prepared,checkpoint_boundaries,resume_slot,resume_position,resume_mtp,resume_staged;
     int32_t resume_token;
     uint32_t prompt_rows[LIE_QCOL_SLOTS],output_limits[LIE_QCOL_SLOTS],ended_mask;
+    uint32_t failed_prompt_mask,prompt_cancel_requested;
+    lie_status prompt_failure_status;
+    lie_error prompt_failure_error;
     uint64_t next_stream_id;
     uint64_t passed[LIE_QCOL_SLOTS],timed_round;
     uint32_t background[LIE_QCOL_SLOTS];double decode_share;

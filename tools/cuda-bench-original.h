@@ -73,12 +73,14 @@ static lie_status original_drive(lie_cuda_qwen_collective *p,lie_original_bench 
             lie_cuda_qwen_request_status s;r=lie_cuda_qwen_requests_snapshot(p,&s,e);if(r!=LIE_OK)return r;
             capture_wait=s.phase==LIE_QREQUEST_CAPTURE || s.phase==LIE_QREQUEST_PROMPT_CAPTURE || s.phase==LIE_QREQUEST_PROMPT_MASK;}
         else {
-            r=lie_cuda_qwen_collective_snapshot(p,&state,e);if(r!=LIE_OK)return r;if(state.phase==target)return LIE_OK;
+            r=lie_cuda_qwen_collective_snapshot(p,&state,e);if(r!=LIE_OK)return r;
+            if(state.phase==target || (target==LIE_QCOL_READY && state.phase==LIE_QCOL_IDLE && state.failed_prompt_mask))return LIE_OK;
             r=lie_cuda_qwen_collective_step(p,e);if(r!=LIE_OK)return r;
         }
         r=lie_cuda_qwen_collective_snapshot(p,&state,e);if(r!=LIE_OK)return r;
-        if(!request && state.phase==target)return LIE_OK;
+        if(!request && (state.phase==target || (target==LIE_QCOL_READY && state.phase==LIE_QCOL_IDLE && state.failed_prompt_mask)))return LIE_OK;
         if(capture_wait || state.phase==LIE_QCOL_IO || state.phase==LIE_QCOL_DEVICE || state.phase==LIE_QCOL_COMMIT ||
+           state.phase==LIE_QCOL_PROMPT_CANCEL || state.phase==LIE_QCOL_PROMPT_DRAIN ||
            state.phase==LIE_QCOL_SAMPLING || state.phase==LIE_QCOL_GRAMMAR || state.phase==LIE_QCOL_DRAFT_DEVICE || state.phase==LIE_QCOL_RESUME_DEVICE) {
             struct pollfd fds[2]={{lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0},{lie_cuda_qwen_collective_fd(p),POLLIN,0}};
             if(wait_for(fds,2,10)<0)return LIE_BACKEND_FAILED;
@@ -285,8 +287,31 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
         if(o->draft)ORIGINAL(lie_cuda_qwen_collective_begin_absorbing(*owner,windows,wn,future,fn,absorb,an,&error),"original prompt MTP absorption");
         else ORIGINAL(lie_cuda_qwen_collective_begin_prefetched(*owner,windows,wn,future,fn,&error),"original collective read-ahead");
         ORIGINAL(original_drive(*owner,b,notice,0,LIE_QCOL_READY,&error),"original collective forward");
+        ORIGINAL(lie_cuda_qwen_collective_snapshot(*owner,&snapshot,&error),"original prompt failure boundary");
+        uint32_t failed_prompts=snapshot.failed_prompt_mask;
+        if(failed_prompts) {
+            uint32_t selected_mask=0;
+            for(uint32_t j=0;j<pn;++j)selected_mask|=1u<<pieces[j].slot;
+            if(failed_prompts!=selected_mask){status=3;goto done;}
+            for(uint32_t j=0;j<pn;++j) {
+                uint32_t slot=pieces[j].slot,i=b->user_for_slot[slot];
+                if(!(failed_prompts&(1u<<slot)) || i>=o->users || b->done[i]){status=3;goto done;}
+                ORIGINAL(lie_stream_fail(b->requests[i],&error),"original selected prompt failure");
+                b->done[i]=b->request_failed[i]=1;b->finish[i]=3;b->end_ns[i]=now_ns()-b->start;++finished;
+            }
+            pn=jn=0;
+            if(snapshot.phase==LIE_QCOL_IDLE) {
+                for(uint32_t i=0;i<o->users;++i)if(b->admitted[i] && (failed_prompts&(1u<<b->slot[i])))
+                    ORIGINAL(lie_cuda_qwen_collective_reset(*owner,b->slot[i],&error),"original failed prompt State retirement");
+                lie_prompt_policy_piece remaining[BENCH_USERS];uint32_t remaining_n=0,waiting=0;
+                ORIGINAL(lie_cuda_qwen_collective_prompt_select(*owner,remaining,BENCH_USERS,&remaining_n,&error),"remaining original prompt selection");
+                for(uint32_t i=0;i<o->users;++i)if(!b->done[i] && bench_user_arrived(o,i,b->counts[0],b->done[0]) && !b->admitted[i])++waiting;
+                ORIGINAL(lie_prompt_policy_fill_continue(0,remaining_n,0,waiting,held_request,&filling_round,&error),"failed original prompt fill continuation");
+                continue;
+            }
+        }
         uint64_t forward=now_ns();
-        for(uint32_t j=0;j<wn;++j){uint32_t i=b->user_for_slot[windows[j].slot];if(windows[j].prefill){b->prompt[i]+=windows[j].rows;b->pp_ns[i]+=forward-round_start;}else b->tg_ns[i]+=forward-round_start;}
+        for(uint32_t j=0;j<wn;++j){uint32_t i=b->user_for_slot[windows[j].slot];if(windows[j].prefill){if(failed_prompts&(1u<<windows[j].slot))continue;b->prompt[i]+=windows[j].rows;b->pp_ns[i]+=forward-round_start;}else b->tg_ns[i]+=forward-round_start;}
         ORIGINAL(lie_cuda_qwen_collective_sample_begin(*owner,&error),"original main sampling");
         ORIGINAL(original_drive(*owner,b,notice,0,LIE_QCOL_SAMPLED,&error),"original sampled rows");
         if(live_n) {
@@ -309,6 +334,8 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             ORIGINAL(lie_cuda_qwen_prompts_begin(*owner,joins,jn,o->confidence,&error),"original serial prompt joining");
             ORIGINAL(original_drive(*owner,b,notice,1,LIE_QCOL_IDLE,&error),"original first take and initial drafting");
         }
+        for(uint32_t i=0;i<o->users;++i)if(b->admitted[i] && (failed_prompts&(1u<<b->slot[i])))
+            ORIGINAL(lie_cuda_qwen_collective_reset(*owner,b->slot[i],&error),"original failed prompt State retirement");
         if(b->emission_failed){status=3;goto done;}
         ORIGINAL(lie_cuda_qwen_collective_snapshot(*owner,&snapshot,&error),"original completed round");
         for(uint32_t i=0;i<o->users;++i)if(b->admitted[i] && !b->done[i]) {

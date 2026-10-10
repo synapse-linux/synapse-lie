@@ -10,6 +10,10 @@ The 40/21 count below tracks mixed source/runtime acceptance, not import
 completion or a percentage. No box is closed by the aborted 2026-10-10 build.
 The final-projection **source caller** box is now checked in the separate
 source-only checklist, with its [operation ledger](FINAL-PROJECTION-SOURCE.md).
+The selected no-MTP HOST PLE prompt-failure **source substep** is also checked
+in that checklist, with its [failure ledger](PROMPT-FAILURE-SOURCE-DELTA.md).
+The code is unbuilt and untested under the conversion freeze; the complete
+failure-path source box and mixed 40/21 acceptance count remain open.
 The mixed 40/21 acceptance count is unchanged.
 
 Current checklist: **40 checked, 21 open**. Two checks expose previously

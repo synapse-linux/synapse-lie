@@ -108,15 +108,39 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
         uint64_t round_start=now_ns();COLLECT(lie_cuda_qwen_collective_begin_prefetched(*owner,windows,wn,future,fn,&error),"collective begin with original read-ahead");
         for(;;) {
             COLLECT(lie_cuda_qwen_collective_step(*owner,&error),"collective forward");COLLECT(lie_cuda_qwen_collective_snapshot(*owner,&snapshot,&error),"collective progress");
-            if(snapshot.phase==LIE_QCOL_READY)break;
+            if(snapshot.phase==LIE_QCOL_READY ||
+               (snapshot.phase==LIE_QCOL_IDLE && snapshot.failed_prompt_mask))break;
             if(interrupted || now_ns()-start>(uint64_t)o->timeout*1000000000) {status=interrupted?130:124;goto done;}
-            if(snapshot.phase==LIE_QCOL_IO || snapshot.phase==LIE_QCOL_DEVICE) {
+            if(snapshot.phase==LIE_QCOL_IO || snapshot.phase==LIE_QCOL_DEVICE ||
+               snapshot.phase==LIE_QCOL_PROMPT_CANCEL || snapshot.phase==LIE_QCOL_PROMPT_DRAIN) {
                 struct pollfd fds[2]={{lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0},{lie_cuda_qwen_collective_fd(*owner),POLLIN,0}};
                 if(wait_for(fds,2,10)<0) {status=3;goto done;}lie_wake_events events;COLLECT(lie_wake_drain(notice,&events,&error),"collective I/O wake");
             }
         }
+        uint32_t failed_prompts=snapshot.failed_prompt_mask;
+        if(failed_prompts) {
+            uint32_t selected_mask=0;
+            for(uint32_t j=0;j<pieces_n;++j)selected_mask|=1u<<pieces[j].slot;
+            if(failed_prompts!=selected_mask){status=3;goto done;}
+            for(uint32_t j=0;j<pieces_n;++j) {
+                uint32_t i=user_for_slot[pieces[j].slot];
+                if(!(failed_prompts&(1u<<pieces[j].slot)) || i>=o->users || done[i]){status=3;goto done;}
+                done[i]=request_failed[i]=1;finish[i]=3;end_ns[i]=now_ns()-start;++finished;
+            }
+            pieces_n=0;role_rows[1]=0;
+            if(snapshot.phase==LIE_QCOL_IDLE) {
+                for(uint32_t i=0;i<o->users;++i)if(admitted[i] && (failed_prompts&(1u<<slot[i])))
+                    COLLECT(lie_cuda_qwen_collective_reset(*owner,slot[i],&error),"failed prompt State retirement");
+                lie_prompt_policy_piece remaining[BENCH_USERS];uint32_t remaining_n=0,waiting=0;
+                COLLECT(lie_cuda_qwen_collective_prompt_select(*owner,remaining,BENCH_USERS,&remaining_n,&error),"remaining original prompt selection");
+                for(uint32_t i=0;i<o->users;++i)waiting+=bench_user_arrived(o,i,counts[0],done[0]) && !done[i] && !admitted[i];
+                COLLECT(lie_prompt_policy_fill_continue(0,remaining_n,0,waiting,held_request,&filling_round,&error),"failed prompt fill continuation");
+                continue;
+            }
+        }
         uint64_t forward_end=now_ns();uint32_t sample_slots[BENCH_USERS],sn=0;
         for(uint32_t j=0;j<wn;++j) {lie_cuda_qwen_collective_window w=windows[j];uint32_t i=user_for_slot[w.slot];
+            if(w.prefill && (failed_prompts&(1u<<w.slot)))continue;
             if(w.prefill) {prompt[i]+=w.rows;pp_ns[i]+=forward_end-round_start;}else tg_ns[i]+=forward_end-round_start;
             if(!w.logits)continue;
             sample_slots[sn++]=i;
@@ -202,6 +226,8 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
             if(!role && role_rows[0])COLLECT(lie_cuda_qwen_collective_prompt_timed(*owner,now_ns()-round_start,&error),"original decode/mixed round timing");
         }
         for(uint32_t i=0;i<o->users;++i)if(pending_reset[i])COLLECT(lie_cuda_qwen_collective_reset(*owner,slot[i],&error),"completed slot retirement");
+        for(uint32_t i=0;i<o->users;++i)if(admitted[i] && (failed_prompts&(1u<<slot[i])))
+            COLLECT(lie_cuda_qwen_collective_reset(*owner,slot[i],&error),"failed prompt State retirement");
         uint32_t waiting=0,ready_slots[BENCH_USERS],joined_live=0;
         for(uint32_t i=0;i<o->users;++i)waiting+=bench_user_arrived(o,i,counts[0],done[0]) && !done[i] && !admitted[i];
         COLLECT(lie_cuda_qwen_collective_decode_select(*owner,ready_slots,BENCH_USERS,&joined_live,&error),"joined live selection");

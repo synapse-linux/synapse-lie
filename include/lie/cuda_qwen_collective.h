@@ -36,7 +36,8 @@ typedef enum {
     LIE_QCOL_READY,LIE_QCOL_COMMIT,LIE_QCOL_FAILED,
     LIE_QCOL_DRAFT_STAGE,LIE_QCOL_DRAFT_DEVICE,LIE_QCOL_DRAFT_PICKS,
     LIE_QCOL_SAMPLING,LIE_QCOL_SAMPLED,
-    LIE_QCOL_RESUME_STAGE,LIE_QCOL_RESUME_DEVICE,LIE_QCOL_GRAMMAR
+    LIE_QCOL_RESUME_STAGE,LIE_QCOL_RESUME_DEVICE,LIE_QCOL_GRAMMAR,
+    LIE_QCOL_PROMPT_CANCEL,LIE_QCOL_PROMPT_DRAIN
 } lie_cuda_qwen_collective_phase;
 typedef struct {
     lie_cuda_qwen_collective_phase phase;
@@ -44,6 +45,11 @@ typedef struct {
     lie_cuda_span logits[2]; /* DECODE then PREFILL, valid only at READY. */
     uint32_t positions[16];
     uint64_t rounds,mixed_layers,moe_launches;
+    /* Selected prompt-stage HOST failure, retained until each failed slot is
+     * reset. Decode windows may continue in the same round. */
+    uint32_t failed_prompt_mask;
+    lie_status prompt_failure_status;
+    lie_error prompt_failure_error;
 } lie_cuda_qwen_collective_status;
 typedef struct {
     uint32_t detached_mask,rows[16];

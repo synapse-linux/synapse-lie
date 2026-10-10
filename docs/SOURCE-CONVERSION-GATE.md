@@ -70,10 +70,17 @@ recorded. Update `ALGORITHM-PARITY.md` and `PROGRESS.md` whenever a box changes.
 - [ ] Failure path: map original per-request prompt/grammar errors and shared
   GPU faults to native cancellation, other-request continuation and exact
   resource retirement; document deliberate stronger C17 guards separately.
-  A [confirmed selected-path delta](PROMPT-FAILURE-SOURCE-DELTA.md) is that a
-  failed prompt PLE read currently poisons the whole native collective,
-  whereas patched Python fails the selected prompt pieces and continues
-  unrelated streams. This needs C17 owner/client correction before closure.
+  The [selected prompt-stage ledger](PROMPT-FAILURE-SOURCE-DELTA.md) separates
+  the implemented HOST PLE recovery from the still-open compute, grammar and
+  shared-GPU fault branches:
+  - [x] Selected no-MTP HOST PLE read/prefetch failure: C17 owner marks every
+    selected prompt piece, drains the loan and queued copies, keeps the mixed
+    decode batch; both benchmark clients retire failed slots. Source only,
+    unbuilt and untested under the owner's conversion freeze.
+  - [ ] Complete selected prompt compute/absorb failure correspondence and
+    exact State rollback/resource retirement across every branch.
+  - [ ] Complete per-request grammar failure and shared GPU fault mapping;
+    record where the C17 safety boundary deliberately differs.
 - [ ] End-to-end ledger: record every selected branch/caller in execution
   order with pinned original and native source anchors, explicit BF16/F32
   conversions and intentional reactive additions. Resolve every concrete
