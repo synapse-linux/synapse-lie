@@ -193,38 +193,64 @@ static void prepared_binding(qwen::NgramTable &table, size_t dim) {
     lie_qwen_preparation_options_init(&o);
     o.model = 92; o.context = 16384; o.vocabulary = 1000; o.max_chunk = 2048;
     o.reader = table.RowReader(); o.stage = table.RowStage();
-    o.ngram.order = 2; o.ngram.heads_per_order = 1; o.ngram.eos_token = 77;
-    o.ngram.multipliers[0] = 1; o.ngram.vocab[0] = 997;
+    qwen::Config config;
+    config.ple_ngram_size = o.ngram.order = 3;
+    config.ple_heads_per_ngram = o.ngram.heads_per_order = 1;
+    config.ple_heads = 2;
+    config.ple_eos_token = o.ngram.eos_token = 77;
+    for (unsigned i = 0; i < 3; ++i)
+        config.ple_multipliers[i] = o.ngram.multipliers[i] = 1 + i * 37;
+    for (unsigned i = 0; i < 2; ++i) {
+        config.ple_head_vocab[i] = o.ngram.vocab[i] = 997;
+        config.ple_head_offsets[i] = o.ngram.offsets[i] = i * 997;
+    }
     lie_qwen_preparation *p = nullptr;
     assert(lie_qwen_preparation_create(&o, &p, nullptr) == LIE_OK);
     lie_qwen_preparation_sequence seq{};
     assert(lie_qwen_preparation_sequence_open(p, &seq, nullptr) == LIE_OK);
-    std::array<int32_t, 3> physical{19, 41, 73};
-    int32_t history = -1; uint64_t ticket = 0;
-    assert(lie_qwen_preparation_submit(p, &seq, 0, &history, 1, physical.data(),
-                                     physical.size(), &ticket, nullptr) == LIE_OK);
-    bool ready = false;
-    for (unsigned i = 0; i < 30 && !ready; ++i) {
-        uint32_t outstanding;
-        assert(lie_qwen_preparation_progress(p, &outstanding, nullptr) == LIE_OK && outstanding == 1);
-        assert(lie_qwen_preparation_ready(p, ticket, &ready, nullptr) == LIE_OK);
-        if (!ready) { pollfd fd{table.RowReadyFd(), POLLIN, 0}; assert(poll(&fd, 1, 1000) > 0); }
+    std::array<int32_t, 6> physical{19, 77, 73, 23, 47, 79};
+    qwen::NgramHistory expected_history;
+    expected_history.prev = {-1, -1};
+    std::array<int32_t, 2> history{-1, -1};
+    std::array<uint32_t, 6> physical_rows;
+    expected.resize(6 * dim); actual.resize(expected.size());
+    for (unsigned chunk = 0; chunk < 2; ++chunk) {
+        uint64_t ticket = 0;
+        assert(lie_qwen_preparation_submit(p, &seq, chunk * 3, history.data(), history.size(),
+            physical.data() + chunk * 3, 3, &ticket, nullptr) == LIE_OK);
+        bool ready = false;
+        for (unsigned i = 0; i < 30 && !ready; ++i) {
+            uint32_t outstanding;
+            assert(lie_qwen_preparation_progress(p, &outstanding, nullptr) == LIE_OK && outstanding == 1);
+            assert(lie_qwen_preparation_ready(p, ticket, &ready, nullptr) == LIE_OK);
+            if (!ready) { pollfd fd{table.RowReadyFd(), POLLIN, 0}; assert(poll(&fd, 1, 1000) > 0); }
+        }
+        assert(ready);
+        if (!chunk) assert(lie_qwen_preparation_lookahead(p, &seq, ticket, physical.data(),
+            physical.size(), nullptr) == LIE_OK);
+        qwen::HashNgramRows(config, expected_history, {physical.data() + chunk * 3, 3}, physical_rows);
+        assert(table.Read(physical_rows, expected)); // Independent direct gather remains usable.
+        lie_row_stage_key key{}; lie_row_ticket row{};
+        assert(lie_qwen_preparation_select(p, &seq, chunk * 3, history.data(), history.size(),
+            ticket, &key, &row, nullptr) == LIE_OK);
+        assert(table.BindPrepared(row, key) == LIE_ROW_OK);
+        assert(lie_qwen_preparation_match(p, &seq, chunk * 3, history.data(), history.size(),
+            physical.data() + chunk * 3, 3, nullptr) == LIE_OK);
+        assert(table.Read(physical_rows, actual));
+        assert(!memcmp(expected.data(), actual.data(), actual.size() * sizeof(float)));
+        history = expected_history.prev;
+        assert(lie_qwen_preparation_confirm(p, &seq, (chunk + 1) * 3, history.data(),
+            history.size(), nullptr) == LIE_OK);
+        assert(lie_qwen_preparation_release(p, ticket, nullptr) == LIE_OK);
     }
-    assert(ready);
-    lie_row_stage_key key{}; lie_row_ticket row{};
-    assert(lie_qwen_preparation_select(p, &seq, 0, &history, 1, ticket, &key, &row, nullptr) == LIE_OK);
-    assert(table.BindPrepared(row, key) == LIE_ROW_OK);
-    assert(lie_qwen_preparation_match(p, &seq, 0, &history, 1, physical.data(), physical.size(), nullptr) == LIE_OK);
-    assert(table.Read(ids, actual));
-    assert(!memcmp(expected.data(), actual.data(), actual.size() * sizeof(float)));
-    history = physical.back();
-    assert(lie_qwen_preparation_confirm(p, &seq, physical.size(), &history, 1, nullptr) == LIE_OK);
-    assert(lie_qwen_preparation_release(p, ticket, nullptr) == LIE_OK);
+    lie_qwen_preparation_info preparation;
+    assert(lie_qwen_preparation_describe(p, &preparation) == LIE_OK &&
+           preparation.submitted == 2 && preparation.consumed == 2 && !preparation.discarded);
     uint32_t outstanding = 91;
     assert(lie_qwen_preparation_progress(p, &outstanding, nullptr) == LIE_OK && !outstanding);
     assert(lie_qwen_preparation_sequence_close(p, &seq, nullptr) == LIE_OK);
     lie_qwen_preparation_destroy(p);
-    puts("production consumer with C17 physical-plan lifecycle: exact bytes and confirmed history pass");
+    puts("production consumer with C17 lookahead: two chunks, exact bytes and order3/EOS history pass");
 }
 #endif
 static void tables(lie_weight_encoding encoding, gufo::core::GgmlType type) {

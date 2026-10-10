@@ -2,6 +2,34 @@
 
 # Development progress
 
+## Bounded next-chunk lookahead — October 10, 2026
+
+The core now hints the next known prompt chunk before consuming the current
+prepared chunk. C17 derives its n-gram history from the parent's copied tail,
+retains a future revision and promotes only the exact next demand. Live history,
+the pinned numerical buffer and the single inference owner are preserved.
+The same bounded reader/stage pool handles both chunks; there is no new thread.
+
+Current peer demands take priority, immediate cache/steering boundaries stop
+lookahead, and runtime chunk changes still affect only later jobs. Restore,
+cancellation and a failed parent retire dependent hints; issued I/O remains
+charged and late errors are reported after the sequence has closed.
+The next phase clock starts on demand/promotion, so speculative I/O overlapping
+the preceding chunk cannot inflate summed PP time. Preparation bytes/waits
+include hints; promotion does not count as another read.
+
+Preparation ABI is now 3; info ABI 1, numerical execution and persisted state
+contracts are unchanged. The [host receipt](development/validation/qwen-lookahead-host-2026-10-10.json)
+records ASan/UBSan controls, actual command exits and the production row consumer
+with order-3/EOS history. Expanded steering checks exposed an older fixture
+assumption that every pair of short MTP replies must batch. The previous worker
+reproduces that failure. Controls now cover both fair and sweep scheduling,
+retaining the explicit simultaneous-row assertion under sweep.
+These CPU fixtures do not establish GPU parity or a
+prefill speedup. Full-model continuation/cache/restore, C2 drift, R3 device
+completion and the default corpus-walk migration remain open. No Terminal Bench,
+GPU workload, merge or push was performed.
+
 ## Qwen preparation connected to the core — October 10, 2026
 
 The actual Qwen n-gram reader now implements the shared owner's preparation
@@ -23,8 +51,8 @@ ON/OFF host syntax checks and actual failures. Provider verification also had a
 stale sampling inventory count (129 versus 135 actual inputs) and obsolete
 synthetic manifests; both are corrected without weakening hash/refusal checks.
 These are local CPU checks, not original-weight or performance qualification.
-Next-chunk lookahead, GPU continuation/cache/restore, C2 numerical drift and R2/R3
-executor ownership/completion remain open. Default corpus-walk remains direct
+The later lookahead slice is recorded above. GPU continuation/cache/restore,
+C2 numerical drift and R2/R3 executor ownership/completion remain open. Default corpus-walk remains direct
 backend; only the core suite traverses this path. No new Terminal Bench run,
 GPU job, merge or push was performed.
 
@@ -53,7 +81,7 @@ detaching a pending preparation; retained I/O drains independently.
 The [host receipt](development/validation/core-preparation-host-2026-10-10.json)
 retains sanitizer controls and command exits. At this earlier checkpoint Gufo
 returned unsupported and used its existing synchronous path. The model binding
-is covered above; next-chunk prefetch and original-model qualification remain
+and subsequent lookahead are covered above; original-model qualification remains
 open. No GPU use, Terminal Bench restart, merge or push occurred.
 
 ## Refuse known unrepresentable schema strings before inference — October 10, 2026

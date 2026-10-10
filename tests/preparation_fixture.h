@@ -9,4 +9,10 @@ unsigned preparation_fixture_submitted(unsigned tag);
 unsigned preparation_fixture_outstanding(void);
 unsigned preparation_fixture_polls(void);
 void preparation_fixture_complete(unsigned tag, bool failed);
+void preparation_fixture_lookahead(bool ready_immediately);
+unsigned preparation_fixture_hints(unsigned tag);
+unsigned preparation_fixture_hint_attempts(unsigned tag);
+unsigned preparation_fixture_promotions(unsigned tag);
+void preparation_fixture_hold_forward(bool);
+bool preparation_fixture_forward_waiting(void);
 #endif

@@ -188,10 +188,19 @@ static void live_case(const char *bank,const char *store,bool mtp,bool vision,
   lie_job_release(j);if(fault==2)wait_state(c,LIE_FAILED);stop(c);fake_steering_fault(0);
   if(store)clean(store);
 }
-static void live_peers(const char *bank){
+static void peer_dispatch(lie_core *c,lie_schedule_mode mode){
+  lie_core_info info;lie_core_snapshot(c,&info);
+  assert(info.decode_started==info.decode_batches+info.decode_single_calls&&info.decode_started);
+  assert(info.decode_batch_rows>=2*info.decode_batches);
+  /* Fair dispatch may finish these four-token MTP replies before the peer's
+   * prompt is ready. Sweep is the explicit simultaneous-row control. */
+  if(mode==LIE_SCHEDULE_SWEEP)assert(info.decode_batches&&info.decode_batch_rows>=2);
+}
+static void live_peers(const char *bank,lie_schedule_mode mode){
   lie_core_options o=options(NULL,LIE_MTP!=0);o.prefix_cache_bytes=0;
   lie_steering_model_options so;lie_steering_model_options_init(&so);so.file=bank;
   lie_core *c=lie_core_create_steered(&o,&so);assert(c);wait_state(c,LIE_READY);
+  assert(lie_core_set_schedule_mode(c,mode,NULL)==LIE_OK);
   lie_core_request r;lie_core_request_init(&r);r.kind=LIE_INPUT_TEXT;r.text="abcdefgh";r.text_bytes=8;r.max_tokens=4;
   lie_job *a=NULL,*b=NULL;fake_barrier_arm_phase(FAKE_PREFILL);
   assert(!lie_core_submit(c,&r,&a));fake_barrier_wait();assert(!lie_core_submit(c,&r,&b));
@@ -203,7 +212,7 @@ static void live_peers(const char *bank){
   assert(!sb.submitted&&!sb.pending&&sb.policy.settings.ffn==1&&sb.policy.history_epochs==1);
   assert(sa.policy.completed_positions==12&&sb.policy.completed_positions==12);
   assert(memcmp(sa.combined_scope,sb.combined_scope,32));
-  lie_core_info info;lie_core_snapshot(c,&info);assert(info.decode_batches&&info.decode_batch_rows>=2);
+  peer_dispatch(c,mode);
   lie_job_release(a);lie_job_release(b);stop(c);
 }
 static lie_steering_schedule_info plan_snapshot(lie_job *j){
@@ -267,10 +276,11 @@ static void scheduled_case(const char *bank,const char *store,bool mtp,bool visi
   lie_job_release(j);if(fault==2)wait_state(c,LIE_FAILED);stop(c);fake_steering_fault(0);
   if(store)clean(store);
 }
-static void scheduled_peers(const char *bank){
+static void scheduled_peers(const char *bank,lie_schedule_mode mode){
   lie_core_options o=options(NULL,LIE_MTP!=0);o.prefix_cache_bytes=0;
   lie_steering_model_options so;lie_steering_model_options_init(&so);so.file=bank;
   lie_core *c=lie_core_create_steered(&o,&so);assert(c);wait_state(c,LIE_READY);
+  assert(lie_core_set_schedule_mode(c,mode,NULL)==LIE_OK);
   lie_core_request r;lie_core_request_init(&r);r.kind=LIE_INPUT_TEXT;r.text="abcdefgh";r.text_bytes=8;r.max_tokens=4;
   lie_steering_step step={.position=9};lie_steering_settings_init(&step.settings,true);step.settings.ffn=-2;
   lie_steering_schedule plan={LIE_STEERING_SCHEDULE_ABI,sizeof(plan),1,&step};lie_job *a=NULL,*b=NULL;
@@ -280,7 +290,7 @@ static void scheduled_peers(const char *bank){
   assert(sa.applied==1&&sa.results[0].actual_position==9&&sb.count==0&&sb.terminal);
   lie_job_steering_info pa=job_policy(a),pb=job_policy(b);
   assert(pa.policy.settings.ffn==-2&&pa.policy.history_epochs==2&&pb.policy.settings.ffn==1&&pb.policy.history_epochs==1);
-  lie_core_info info;lie_core_snapshot(c,&info);assert(info.decode_batches&&info.decode_batch_rows>=2);
+  peer_dispatch(c,mode);
   lie_job_release(a);lie_job_release(b);stop(c);
 }
 static void scheduled_bounds(const char *bank){
@@ -422,7 +432,7 @@ int main(int argc,char **argv){
   live_case(a,NULL,LIE_MTP!=0,false,0,true,false);
   live_case(a,NULL,false,false,1,false,false);
   live_case(a,NULL,LIE_MTP!=0,false,2,false,false);
-  live_peers(a);
+  live_peers(a,LIE_SCHEDULE_FAIR);live_peers(a,LIE_SCHEDULE_SWEEP);
   for(unsigned k=0;k<4;++k){if((k&1)&&!LIE_MTP)continue;if(k>=2&&!LIE_VISION)continue;
     snprintf(store,sizeof(store),"%s/plan-store-%u",base,k);
     scheduled_case(a,store,(k&1)!=0,k>=2,0,false);
@@ -430,7 +440,8 @@ int main(int argc,char **argv){
   scheduled_case(a,NULL,LIE_MTP!=0,false,0,true);
   scheduled_case(a,NULL,false,false,1,false);
   scheduled_case(a,NULL,LIE_MTP!=0,false,2,false);
-  scheduled_peers(a);scheduled_bounds(a);scheduled_choices(a);
+  scheduled_peers(a,LIE_SCHEDULE_FAIR);scheduled_peers(a,LIE_SCHEDULE_SWEEP);
+  scheduled_bounds(a);scheduled_choices(a);
   snprintf(store,sizeof(store),"%s/text-plan-store",base);scheduled_text_restart(a,store);
   assert(fake_calls_snapshot().create==fake_calls_snapshot().close);
   lie_steering_model_options_init(&so);so.file=a;so.vector_budget_bytes=15;

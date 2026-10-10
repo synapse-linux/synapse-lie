@@ -63,17 +63,19 @@ policy, scheduling, state and metrics contracts.
    The [C17 row-preparation slice](development/validation/ngram-reader-host-2026-10-10.json)
    now passes CPU parity/lifetime controls and is bound to the provider. A
    [bounded staging owner](development/validation/row-stage-host-2026-10-10.json)
-   and explicit prepared-row consumer also pass CPU checks. Next:
-   retain next-chunk plans through sequence changes and consume I/O/GPU
-   completion in the shared owner without a blocking join.
+   and explicit prepared-row consumer also pass CPU checks. The shared owner
+   now consumes I/O readiness; GPU submission/completion is a separate step.
    A [tested interval ledger](development/validation/work-clock-host-2026-10-10.json)
    now feeds the optional owner preparation capability, with completion wakeups,
    cancellation/drain and phase-union metrics passing
    [CPU controls](development/validation/core-preparation-host-2026-10-10.json).
    The [Qwen binding](development/validation/qwen-preparation-host-2026-10-10.json)
    now connects current-chunk staged rows, authoritative generation/revision
-   keys and byte/wait accounting. CPU checks pass. Next: qualify original-model
-   continuation and cache/restore, then add bounded next-chunk lookahead.
+   keys and byte/wait accounting. Bounded next-chunk lookahead now derives
+   history from the current plan, promotes exact matches and gives current
+   peer demands priority. Its [CPU controls](development/validation/qwen-lookahead-host-2026-10-10.json)
+   cover cancellation/restore and overlapping timing. Next: qualify original-model
+   continuation, cache/restore, physical outputs and cost.
    Phase wall time remains separate from owner service time; actual GPU
    submission/completion is still synchronous.
    The inference owner remains one thread. An I/O pool may overlap reads with
@@ -113,7 +115,7 @@ does not close original-model or performance gates.
 | G1 | Mid-conversation system/developer messages ([#449](https://github.com/gufo-org/gufo/pull/449)). | **Implemented locally; CPU/sanitizer controls pass.** Qwen selects stable leading-system order; Chat/Responses preserve late instructions, tool groups, reasoning and media indices. The pristine byte/refusal oracle passes 11,796 cases. Rebuilt original-model continuation remains open. |
 | G2 | Constrained tools in native model syntax ([#441](https://github.com/gufo-org/gufo/pull/441)); literal markers inside reasoning ([#361](https://github.com/gufo-org/gufo/pull/361)). | **Supported native generation is integrated and CPU-qualified.** Core admission, renderer and sampler share one C17 selector; full JSON constraints cover other strict schema shapes. Required/named non-strict calls constrain the envelope, retaining final argument checks. Literal/cache protection, reserved-marker handling, reasoning composition and JSON/SSE reconstruction pass host controls. Broader native shapes, escaped-NUL alignment, image literal protection and original-model continuation remain open. |
 | G3 | Sampling boundaries and faster penalty/vocabulary scans ([#332](https://github.com/gufo-org/gufo/pull/332), [#415](https://github.com/gufo-org/gufo/pull/415)). | **CPU implementation and parity controls pass.** `top_p=0`, ordered penalty scans and safe block skipping are implemented; wire doubles are checked before narrowing, standard nullable controls agree across APIs and errors name the parameter. Full distribution/draw/history/RNG witnesses match the reference in the shared domain; DRY, masks and tie tests pass. GPU penalty reduction and measured cost remain open. |
-| G4 | Next-chunk n-gram prefetch and selective reader wakeups ([#470](https://github.com/gufo-org/gufo/pull/470)). | **C17 planning, row I/O, selective wakeups, retained staging and its private consumer pass CPU qualification.** Next implement the [reactive prefetch slice](INFERENCE-REACTIVE.md#next-chunk-prefetch-in-the-shared-core), with bounded memory, ready notifications and stale-state rejection. Measure exposed I/O waits and mixed-request latency; keep physical outputs unchanged. |
+| G4 | Next-chunk n-gram prefetch and selective reader wakeups ([#470](https://github.com/gufo-org/gufo/pull/470)). | **Shared-core lookahead, C17 row I/O, retained staging and the private consumer pass CPU controls.** The [reactive prefetch slice](INFERENCE-REACTIVE.md#next-chunk-prefetch-in-the-shared-core) bounds memory, prioritizes current demands and rejects stale state. Original-model parity, exposed I/O waits, PP/TG and mixed-request latency remain to qualify. |
 | G5 | Faster prefill projections/attention/indexer; AR final-layer pruning; chunk-boundary correction; mapped n-gram staging and GDN/SSM reductions ([#421](https://github.com/gufo-org/gufo/pull/421), [#463](https://github.com/gufo-org/gufo/pull/463), [#470](https://github.com/gufo-org/gufo/pull/470), [#485](https://github.com/gufo-org/gufo/pull/485)). | Preserve runtime `--prefill-chunk`. Correct dense/sparse boundaries before qualifying 4096-token chunks. Check full logits/IDs at boundaries and tails, restore and C1/C2/C4, then repeated matched PP/TG and memory. AR already exists in LIE; these optimize its execution. |
 | G6 | Reduced checkpoint copying and correct borrowed live frontiers ([#445](https://github.com/gufo-org/gufo/pull/445), [#476](https://github.com/gufo-org/gufo/pull/476)). | Audit equivalent lifetimes in LIE's own cache, then add asynchronous capture/borrowing where useful. Keep DS4-compatible state identity/serialization and optional SSD persistence; test cancellation, restore, eviction and buffer retirement. |
 | G7 | Seeded MTP replay, residual validity and catch-up boundaries ([#330](https://github.com/gufo-org/gufo/pull/330), [#485](https://github.com/gufo-org/gufo/pull/485)). | Extend owned state contracts for valid residuals, rewind and predictor catch-up. Qualify seeded RAM/SSD restart, rejection/rollback and AR/MTP transitions. The current AR-only task run cannot exercise this change. |

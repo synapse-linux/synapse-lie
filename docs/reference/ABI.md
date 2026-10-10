@@ -1,11 +1,12 @@
 # Experimental transitional execution ABI 5
 
-## Owner preparation ABI 2
+## Owner preparation ABI 3
 
 `lie/preparation.h` adds an optional capability queried once on the inference
 owner. A supported provider supplies a borrowed completion fd and bounded,
-nonblocking submit/ready/bind/release/progress callbacks. ABI 2 adds an optional
-copied accounting snapshot (info ABI 1); rebuild providers and clients together.
+nonblocking submit/ready/bind/release/progress callbacks. ABI 2 added an optional
+copied accounting snapshot (info ABI 1). ABI 3 adds an optional one-chunk
+lookahead callback; rebuild providers and clients together.
 Submit copies the
 physical prefix and binds a unique ticket to its sequence generation and
 frontier. Bind must reject stale input. No callback performs numerical forward.
@@ -21,6 +22,24 @@ Release detaches all sequence/input pointers before sequence destruction;
 retained I/O buffers outlive cancellation. The core drains outstanding I/O
 before model close and reports late read failures.
 
+After the current chunk becomes ready, the core may hint the known next chunk
+before numerical prefill. The same bounded provider pool retains copied data;
+no second numerical owner is created. The core skips a hint across an immediate
+cache/steering boundary or when a peer is waiting to prepare its current chunk.
+An ordinary later submit promotes only an exact frontier/history/token match
+after successful parent consumption and release. Capacity refusal declines
+the optional hint; other callback errors propagate. An accepted read's failure
+is never hidden by falling back to synchronous I/O.
+
+Nonconsumed parent release, sequence mutation and close discard dependent hints.
+Already-issued reads still drain independently, and progress/accounting include
+their storage even before the core owns a demanded ticket. A hint is not another
+timed prefill phase: the next phase starts on demand/promotion. Its earlier I/O
+may overlap the current phase and appears in the separate observed-wait counters.
+The [lookahead host controls](../development/validation/qwen-lookahead-host-2026-10-10.json)
+check promotion, boundaries, peer priority, cancellation and no double-counted
+overlap. These are CPU lifecycle controls, not original-model qualification.
+
 The [CPU receipt](../development/validation/core-preparation-host-2026-10-10.json)
 covers both scheduler policies, C2 peer progress, C4 overlap accounting,
 capacity, changing chunk defaults, cancellation, shutdown and late I/O errors.
@@ -29,8 +48,8 @@ The Qwen binding below now implements this capability when state access,
 DS4-format runtime state and the C17 row reader are enabled and the complete
 prefill reservation fits its bounded reader/stage. It returns `LIE_UNSUPPORTED`
 before admission for unsupported geometry; accepted work never silently falls
-back to unprepared rows. Next-chunk lookahead and asynchronous GPU completion
-remain separate steps. The original-model gate has not run for this binding.
+back to unprepared rows. Bounded next-chunk hints are implemented; asynchronous
+GPU completion remains separate. The original-model gate has not run for this binding.
 
 ### Qwen preparation ABI 1
 
@@ -48,6 +67,13 @@ rows. Confirm checks the completed frontier/history and consumed stage ticket
 before advancing the revision. Numerical execution and history updates remain
 in the existing executor. The thin private binding borrows those values and
 does not implement scheduling or forward policy.
+
+The additive lookahead function checks the ready parent's physical IDs, derives
+the next history from its expected tail and reserves revision + 1. At most one
+future plan per sequence is allowed. It has no public demanded ticket until
+the next submit promotes it; speculative planning never publishes a live
+revision. A mismatched history, token or frontier is rejected, including row-hash
+collisions. Releasing an unconsumed parent also discards its dependent plan.
 
 Preparation owns at most 8 MiB by default for registry/plans/token copies and
 transient row IDs. Stage storage defaults to 64 MiB including IDs/F32 and pool
@@ -149,7 +175,8 @@ adds a host copy whose model cost remains unmeasured. The normal unselected
 read path remains available. CPU tests exercise both paths and the pristine
 control. The core now submits/selects the current chunk, polls this completion
 fd and derives generation keys through the Qwen preparation registry above.
-Next-chunk lookahead, full-model continuation and performance are separate gates.
+It can also hint the next known chunk through that registry. Full-model
+continuation and performance remain separate gates.
 
 ## Model-declared reasoning format
 

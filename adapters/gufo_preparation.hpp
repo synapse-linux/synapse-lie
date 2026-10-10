@@ -68,6 +68,18 @@ static lie_status ready_preparation(lie_model *m, uint64_t t, bool *ready, lie_e
     auto rc = owner(m->runtime, e); if (rc != LIE_OK) return rc;
     return preparation_status(*m->runtime, lie_qwen_preparation_ready(m->runtime->preparation, t, ready, e));
 }
+static lie_status lookahead_preparation(lie_sequence *s, uint64_t parent,
+                                        const int32_t *prefix, size_t n, lie_error *e) noexcept {
+    if (!s || !s->runtime->preparation || !prefix)
+        return error(e, LIE_INVALID, "invalid preparation lookahead");
+    auto rc = owner(s->runtime, e); if (rc != LIE_OK) return rc;
+    if (s->cancelled.load()) return error(e, LIE_CANCELLED, "cancelled before lookahead");
+    /* Parent submission already validated the historical prefix. The core
+     * keeps it immutable until bind/forward; C checks its exact current chunk
+     * and derives the next history. Do not walk the entire context again. */
+    return preparation_status(*s->runtime, lie_qwen_preparation_lookahead(
+        s->runtime->preparation, &s->preparation, parent, prefix, n, e));
+}
 static lie_status bind_preparation(lie_sequence *s, uint64_t t, lie_error *e) noexcept {
     if (!s || !s->runtime->preparation) return error(e, LIE_INVALID, "invalid preparation sequence");
     auto rc = owner(s->runtime, e); if (rc != LIE_OK) return rc;
@@ -141,7 +153,8 @@ extern "C" lie_status lie_model_preparation(lie_model *m, lie_preparation_api *o
         if (rc != LIE_OK) return rc;
     }
     *out = {LIE_PREPARATION_ABI, sizeof(*out), table->RowReadyFd(), submit_preparation,
-        ready_preparation, bind_preparation, release_preparation, progress_preparation, snapshot_preparation};
+        ready_preparation, bind_preparation, release_preparation, progress_preparation,
+        snapshot_preparation, lookahead_preparation};
     return LIE_OK;
 #else
     return LIE_UNSUPPORTED;

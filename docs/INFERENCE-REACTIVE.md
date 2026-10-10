@@ -187,10 +187,9 @@ The local C17 slice now provides immutable n-gram plans, exact BF16/IQ4_NL row
 expansion and a bounded resident reader with demand/prefetch priority, generation
 tickets and eventfd completion. The production binding and independent pristine
 oracle pass [CPU controls](development/validation/ngram-reader-host-2026-10-10.json).
-The held-read fixture proves that another I/O request can complete; it does not
-prove progress of the inference owner. The adapter currently preserves its
-single-gather interface and blocking wait. Live history is committed only by the
-existing call site; no speculative next-chunk plan is submitted yet.
+Those initial held-read fixtures prove that another I/O request can complete.
+The later owner and lookahead integration below connects this readiness to core
+scheduling. Live history is still committed only by the numerical call site.
 
 The subsequent [staging slice](development/validation/row-stage-host-2026-10-10.json)
 retains two copied row plans in C17, independently of executor scratch. It checks
@@ -198,9 +197,9 @@ caller-supplied model/sequence/generation/revision/frontier keys and exact rows
 at claim. A discarded plan remains charged until its issued I/O retires. The
 private binding can copy an explicitly selected ready plan into the existing
 pinned executor buffer; required reads keep their own admission slot. This
-consumer is CPU-tested. The Qwen integration below now supplies authoritative
-keys and current-chunk wakeup handling. Sequence changes invalidate those keys
-before a stale plan can be selected; next-chunk lookahead is still pending.
+consumer is CPU-tested. The Qwen integration below supplies authoritative
+keys, current-chunk wakeups and one bounded future plan. Sequence changes
+invalidate those keys before a stale plan can be selected.
 
 The owner integration must also preserve the canonical PP ledger: moving demand
 reads outside `lie_sequence_prefill` cannot silently remove their exposed wait
@@ -218,7 +217,7 @@ valid measurements. Read-only snapshots do not advance or reset the ledger.
 An independent unit-cell coverage oracle and serial-throughput parity pass
 [host checks](development/validation/work-clock-host-2026-10-10.json).
 The inference owner now uses it for the optional
-[preparation capability](reference/ABI.md#owner-preparation-abi-2), tested with
+[preparation capability](reference/ABI.md#owner-preparation-abi-3), tested with
 synthetic eventfd completions. Pending preparation permits peer progress;
 cancelled reads retain storage until retirement, including late I/O failures.
 Its wall-time union must **not** replace the serial service-time
@@ -234,7 +233,7 @@ now connects the actual n-gram reader to this owner capability. C17 owns bounded
 plans, copied physical IDs/history, authoritative sequence identity and retirement.
 The private consumer keeps its pinned address and numerical forward. Pending
 reads allow peer dispatch; no additional inference owner or per-request thread
-is created. Preparation ABI 2 publishes read/byte/memory accounting to direct
+is created. Preparation info ABI 1 publishes read/byte/memory accounting to direct
 clients and the server from the same core snapshot. Observed read wait includes
 planning and owner dispatch delay, can overlap compute, and must not be added
 to the cohort union or serial call service.
@@ -243,25 +242,42 @@ The host gate covers the real private row consumer, pristine byte oracles,
 held reads, exact token checks despite hash collisions, stale restore identities,
 cancellation and late errors. The provider reservation must fit bounded reader
 and stage limits before enabling the capability. GPU/model quality and cost,
-including the additional staging copy, remain unmeasured. This prepares the
-current chunk; it does not yet overlap the following chunk of a single request.
+including the additional staging copy, remain unmeasured.
+
+Preparation ABI 3 adds a next-chunk hint issued by the core after the current
+chunk is ready and before its numerical call. The C17 manager derives the
+future history from the copied parent's expected tail and retains revision + 1
+without changing live state. Only one chunk may be ahead. An exact next demand
+promotes it after successful parent confirmation and release; no repeated
+planning/read is needed. Current peer demands take priority. Immediate cache
+and steering boundaries suppress the hint; later mutations invalidate it.
+Cancelled or failed parents discard dependent plans but keep issued buffers
+until I/O completion, including late errors.
+
+The hinted read is included in preparation bytes/wait/storage, but does not
+open a second timed phase. The next demanded phase starts at submit/promotion;
+remaining I/O wait is included, and overlap with the preceding phase is not
+summed twice. [CPU controls](development/validation/qwen-lookahead-host-2026-10-10.json)
+cover chained promotion, immutable chunk settings, pending peer priority,
+cache boundaries, restored identities, parent failure and cancellation.
+The production row consumer also checks two chunks with order-3/EOS history.
+No GPU speedup or original-model parity is established by these controls.
+
 Default corpus-walk still calls the backend directly; only `--suite core`
 exercises this owner path. Its future phased core migration remains open.
 
 The upstream implementation retains blocking `WaitRead()`/`FinishPrefetch()`
-joins. The current LIE `lie_sequence_prefill()` also returns after completion.
-Porting the reader alone can improve overlap inside that call, but the shared
-owner needs an explicit pending/ready boundary to serve other ready work while
-data is unavailable. Build the CPU planning, ownership and I/O fixtures alongside
-R2; connect completion through the R3 ticket contract. This slice does not
-require completing every model port first and does not by itself complete R3.
+joins. Current LIE numerical `lie_sequence_prefill()` also returns after GPU
+completion. Its prepared rows are already ready at bind; the shared owner can
+dispatch other ready jobs while waiting for row I/O. This completes the CPU
+readiness path, while asynchronous device submission/completion remains R3.
 
-| Responsibility | Planned contract |
+| Responsibility | Contract |
 | --- | --- |
 | Model planning | Produce an immutable, bounded row-read plan from physical tokens and n-gram history. Bind weight identity and required output geometry; do not mutate live sequence history when speculation starts. |
 | Core admission | Reserve staging bytes and a ticket before reads begin. Start with one bounded next-chunk buffer per admitted executor operation and one compute batch in flight. No per-request thread creation or unbounded read-ahead. |
 | I/O completion | A shared, bounded pool posts completion to the core wakeup queue. Readers perform I/O and byte preparation only. Model execution, state mutation and GPU submission remain with the single inference owner. |
-| Consumption | Claim rows only when tokens, history, weight identity and ticket generation match. A late prefetch makes that job pending; unrelated ready work can progress. An absent or mismatched prefetch uses the ordinary demand-read path. |
+| Consumption | Claim rows only when tokens, history, weight identity and ticket generation match. A late prefetch makes that job pending; unrelated ready work can progress. An absent hint uses normal current-chunk preparation; an accepted mismatched plan is rejected. Providers without the capability retain their synchronous path. |
 | Cancellation and restore | Invalidate the claim on cancellation, rewind, restore or model replacement. Retain buffers until in-flight reads and device consumers retire; discard stale completions without changing current state. |
 | Budget and fairness | Demand reads take precedence over optional lookahead. Preserve decode progress and runtime chunk changes. A cache hit or changed next chunk must not leave a speculative buffer indefinitely charged. |
 

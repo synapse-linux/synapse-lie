@@ -188,7 +188,7 @@ phase service; the next completed call starts a new interval. A single prefill
 call may itself exceed one second. Idle wall time changes neither rate.
 
 Throughput ABI 2 also admits `scope=prepared_phase_union` on the prefill
-record when a provider implements owner preparation ABI 2. The outer scope is
+record when a provider implements owner preparation ABI 3. The outer scope is
 then `per_phase`; decode retains `completed_executor_calls`. Both records expose
 `active`. The prepared interval starts at accepted I/O submission and ends at
 completed prefill or job cancellation. The core publishes complete overlapping
@@ -199,6 +199,14 @@ times, which must not be summed. Initial request/capacity queues, cache transfer
 and post-cancellation buffer draining are excluded. Ready dispatch delay is
 included. Optional pipeline diagnostics continue measuring serial call service,
 so their prefill time can differ from the prepared-phase union.
+
+An optional next-chunk hint does not start another timed phase. It issues while
+the current chunk's phase is active; the next phase starts at demanded submit
+or promotion and includes any remaining exposed read wait. Its early I/O can
+overlap the current chunk and must not be counted a second time in the next
+chunk. Cache or steering work between phases remains outside PP. Prepared-row
+wait/bytes below include hints, even when discarded; promotion is not a second
+read/submission. The owner, API, stdout and core bench share these counters.
 
 Prometheus `llm_prefill_prepared_scope` is 1 for this mode and 0 for completed
 calls; `llm_prefill_active` counts unfinished phases. API, gauges and readable

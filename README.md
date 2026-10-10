@@ -11,9 +11,9 @@ The current numerical backend is an embedded Gufo adapter using C++ and HIP,
 with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md),
 a [native C17 Qwen text renderer](docs/guides/USAGE.md#chat-template), and
 [C17 n-gram row preparation](docs/reference/ABI.md#row-preparation-abi-1) with bounded staging.
-The [owner readiness contract](docs/reference/ABI.md#owner-preparation-abi-2)
-now binds Qwen row preparation to the core; CPU checks pass, while GPU
-qualification and next-chunk lookahead remain pending.
+The [owner readiness contract](docs/reference/ABI.md#owner-preparation-abi-3)
+binds Qwen row preparation and bounded next-chunk prefetch to the core.
+CPU checks pass; original-model GPU qualification remains pending.
 Model modules declare their [reasoning format](docs/reference/ABI.md#model-declared-reasoning-format)
 for the shared parser and complete forced-close path. The C17 text path keeps
 literal message content separate from model control tokens, including cache reuse.

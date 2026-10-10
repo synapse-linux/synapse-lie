@@ -804,6 +804,40 @@ static size_t steering_restore_limit(const lie_job *j){
     uint64_t boundary=steering_boundary(j);
     return boundary<j->tokens?(size_t)boundary:j->tokens;
 }
+static size_t prefill_add(const lie_core *w, const lie_job *j, size_t fed) {
+    if (fed >= j->tokens || steering_boundary(j) <= fed) return 0;
+    size_t add = j->tokens - fed;
+    if (add > j->prefill.chunk_tokens) add = j->prefill.chunk_tokens;
+    uint64_t boundary = steering_boundary(j);
+    if (boundary - fed < add) add = (size_t)(boundary - fed);
+    if (w->options.cache_policy.enabled) {
+        if (j->checkpoint > fed && j->checkpoint - fed < add) add = j->checkpoint - fed;
+        if (j->next_continued > fed && j->next_continued - fed < add) add = j->next_continued - fed;
+    }
+    return add;
+}
+static size_t prefill_lookahead(lie_core *w, const lie_job *j, size_t next) {
+    size_t add = prefill_add(w, j, next);
+    if (!add) return 0;
+    /* Do not predict across a cache or scheduled mutation boundary. Its next
+     * frontier is chosen after the corresponding owner action has completed. */
+    if (w->options.cache_policy.enabled &&
+        (next == j->checkpoint || next == j->next_continued)) return 0;
+    pthread_mutex_lock(&w->gate);
+    for (size_t i = 0; i < LIE_CORE_JOBS; ++i) {
+        const lie_job *peer = w->jobs[i];
+        if (!peer || peer == j || atomic_load(&peer->cancel)) continue;
+        /* A current demand takes precedence over speculative I/O. Queued
+         * work matters only when there is an available active sequence slot. */
+        if ((!peer->sequence && w->info.active < w->options.max_active) ||
+            (peer->sequence && peer->fed < peer->tokens && !peer->preparation_ticket)) {
+            add = 0;
+            break;
+        }
+    }
+    pthread_mutex_unlock(&w->gate);
+    return add;
+}
 static lie_status cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_reason reason,lie_error *error) {
     if(!restore){lie_status checked=steering_refresh(j,error);if(checked!=LIE_OK)return checked;}
     size_t frontier=restore?j->tokens:j->position;
@@ -1380,17 +1414,7 @@ static bool step(lie_core *w, size_t index) {
   }
   }
   if (j->fed < j->tokens) {
-    size_t add = j->tokens - j->fed;
-    if (add > j->prefill.chunk_tokens)
-      add = j->prefill.chunk_tokens;
-    uint64_t boundary=steering_boundary(j);
-    if(boundary-j->fed<add)add=(size_t)(boundary-j->fed);
-    if (w->options.cache_policy.enabled) {
-      if (j->checkpoint > j->fed && j->checkpoint - j->fed < add)
-        add = j->checkpoint - j->fed;
-      if (j->next_continued > j->fed && j->next_continued - j->fed < add)
-        add = j->next_continued - j->fed;
-    }
+    size_t add = prefill_add(w, j, j->fed);
     if (w->preparation.submit) {
       if (!j->preparation_ticket) {
         if (w->prefill_clock.serial==UINT64_MAX) {
@@ -1418,6 +1442,17 @@ static bool step(lie_core *w, size_t index) {
       bool ready=false;
       lie_status rc=w->preparation.ready(w->model,j->preparation_ticket,&ready,&error);
       if (rc==LIE_OK && !ready) return changed;
+      if (rc==LIE_OK && w->preparation.lookahead && !atomic_load(&j->cancel)) {
+        size_t next= j->fed + add;
+        size_t ahead=prefill_lookahead(w,j,next);
+        if(ahead) {
+          lie_error hint_error={0};
+          lie_status hint=w->preparation.lookahead(j->sequence,j->preparation_ticket,
+              j->prompt,next+ahead,&hint_error);
+          if(hint==LIE_OK) ++w->preparation_outstanding;
+          else if(hint!=LIE_RESOURCE_LIMIT) {rc=hint;error=hint_error;}
+        }
+      }
       if (rc==LIE_OK) rc=w->preparation.bind(j->sequence,j->preparation_ticket,&error);
       if (rc!=LIE_OK) {
         if (rc!=LIE_CANCELLED) poison(w,&error);

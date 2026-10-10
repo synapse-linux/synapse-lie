@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_PREPARATION_ABI 2u
+#define LIE_PREPARATION_ABI 3u
 #define LIE_PREPARATION_INFO_ABI 1u
 typedef struct {
     uint32_t abi_version, struct_bytes;
@@ -63,6 +63,19 @@ typedef struct {
      * Reader allocations exclude thread stacks and allocator/driver overhead;
      * reader_output_bytes is a borrow of staged bytes, not additional memory. */
     lie_status (*snapshot)(lie_model *, lie_preparation_info *, lie_error *);
+    /* Optional one-chunk hint, issued only after the parent is ready and before
+     * its numerical prefill. Copies the next immutable prefix and retains no
+     * caller pointers. The provider derives history from the parent's copied
+     * plan; it must not advance live state. A later submit promotes an exact
+     * match after successful parent consumption. Nonconsumed parent release,
+     * sequence mutation/close invalidate the hint and retain issued I/O until
+     * completion. progress/snapshot include this storage even without a core
+     * ticket. RESOURCE_LIMIT declines the hint without mutation; other errors
+     * are fatal. No extra inference worker or unbounded speculative queue.
+     * Hint I/O may overlap the current phase; the next demanded phase starts
+     * at submit/promotion, not at hint creation. */
+    lie_status (*lookahead)(lie_sequence *, uint64_t parent,
+                            const int32_t *prefix, size_t count, lie_error *);
 } lie_preparation_api;
 /* Caller initializes ABI/size. Unsupported leaves the destination unchanged.
  * A supported table is immutable for the model lifetime. This contract does

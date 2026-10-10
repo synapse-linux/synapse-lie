@@ -55,6 +55,16 @@ lie_status lie_qwen_preparation_sequence_close(lie_qwen_preparation *,
 lie_status lie_qwen_preparation_submit(lie_qwen_preparation *,
     const lie_qwen_preparation_sequence *, uint32_t begin, const int32_t *history,
     size_t history_count, const int32_t *tokens, size_t count, uint64_t *, lie_error *);
+/* One optional next chunk, using the ready parent's expected tail/revision.
+ * prefix is the FULL physical prefix through the next chunk. Validate its
+ * historical prefix in the executor first; this checks the parent's exact IDs.
+ * No public ticket until submit promotes the exact frontier/history/IDs after
+ * parent confirmation and release. Mutation/close/nonconsumed parent release
+ * invalidates the hint; pending reads retain independently owned storage.
+ * RESOURCE_LIMIT declines the hint; an accepted hint's I/O errors propagate. */
+lie_status lie_qwen_preparation_lookahead(lie_qwen_preparation *,
+    const lie_qwen_preparation_sequence *, uint64_t parent,
+    const int32_t *prefix, size_t count, lie_error *);
 lie_status lie_qwen_preparation_ready(lie_qwen_preparation *, uint64_t, bool *, lie_error *);
 /* Select returns only copied keys/tickets. Exactly one selected numerical
  * consumer at a time. match checks exact physical IDs too, not only row hashes. */

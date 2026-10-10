@@ -7,11 +7,16 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Prepare one known prompt chunk ahead through the shared C17 owner. Reuse exact
+  physical-token/history plans, prioritize current peer demands and retire
+  cancelled reads safely. Preparation ABI 3 adds the optional lookahead callback;
+  speculative waits do not inflate the next chunk's measured prefill time.
+  CPU fixtures pass; original-model GPU parity and performance remain unqualified.
 - Connect Qwen row preparation to the shared C17 owner, with authoritative
   sequence generations, exact physical-token checks and bounded I/O retirement.
   Publish preparation bytes, memory and observed wait through the core, API,
-  Prometheus, readable logs and core bench. Preparation ABI 2 requires rebuilt
-  consumers. CPU checks pass; GPU qualification and next-chunk lookahead remain.
+  Prometheus, readable logs and core bench. Rebuild providers and consumers
+  together. CPU checks pass; GPU qualification remains.
 - Fix provider verification's obsolete sampling inventory count (129 versus
   135 inputs) and update its synthetic manifests and refusal controls.
 
@@ -30,16 +35,15 @@ stable release is declared. Detailed validation history is in
   string/history support is still pending. No schema is silently rewritten.
 - Retain prepared n-gram rows in bounded C17 staging with sequence/frontier keys,
   exact-row validation and cancellation-safe retirement. The private consumer
-  preserves the existing pinned executor address. CPU checks pass; automatic
-  next-chunk prefetch and original-model qualification remain open. The owner now
+  preserves the existing pinned executor address. CPU checks pass; original-model
+  qualification remains open. The owner now
   consumes the overlap ledger for optional preparation capabilities; the
   previously qualified Gufo binary retains its existing public PP/TG clocks.
 
 - Move n-gram row planning, compressed-row caching and bounded asynchronous file
   reads into reusable C17 components. `LIE_C17_ROW_READER` defaults ON; OFF keeps
   the original provider path. CPU parity and lifetime checks pass. Rebuild the
-  provider and consumers together; core/GPU prefetch and model qualification
-  remain pending.
+  provider and consumers together; original-model prefetch qualification remains pending.
 
 - Share tool-format selection between core admission, prompt rendering and the
   sampler. Supported strict schemas use native calls; remaining strict schemas
