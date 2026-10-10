@@ -1,0 +1,106 @@
+{
+  "schema": "synapse-lie.core19-r8-host-corrections.v1",
+  "at_utc": "2026-10-09T22:21:42.653416+00:00",
+  "scope": "CPU fixtures and tokenizer metadata; no model forward, GPU, remote build or numerical qualification",
+  "tests": {
+    "ctest-host-final": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/host",
+        "--output-on-failure",
+        "-R",
+        "^(core-completion-observations|state-capture-controls-native|core-reasoning-channel-history|cache-ds4-policy|openai-generation-state-http|openai-generation-state-mtp-http|token-loop-stop-http)$"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 57.25,
+      "elapsed_s": 18.52046533022076,
+      "log_sha256": "50c7abfb6c496c5d18641f9eb0e44cacc76ca872af3c7295f2877d0b65df8c02"
+    },
+    "ctest-asan-final": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        "build/asan",
+        "--output-on-failure",
+        "-R",
+        "^(core-completion-observations|state-capture-controls-native|core-reasoning-channel-history|cache-ds4-policy|openai-generation-state-http|openai-generation-state-mtp-http|token-loop-stop-http)$"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 82.5,
+      "elapsed_s": 19.020725367590785,
+      "log_sha256": "f4f61eb7f85a0d0220731f04ad0be13b6c8274957c3a3805ea45da50c07fc8b1"
+    },
+    "tokenizer-run": {
+      "command": [
+        "evidence/core19-r8-corrections/tokenizer-inputs",
+        "/run/media/paperboy/models/models/gguf/antirez/qwen3.8-flash-next-gguf/Qwen3.8-Flash-Next-Q2.gguf",
+        "evidence/halo-original-core19-q2-full-20261009-r7/diagnosis-early-stop/first-user.txt",
+        "evidence/core19-r8-corrections"
+      ],
+      "child_exit_code": 0,
+      "reason": null,
+      "peak_cpu_c": 51.0,
+      "elapsed_s": 0.25034916680306196,
+      "log_sha256": "ad31ac6fec41252d90fae00f5e24da0bed7df87c12aa623e2d6962f162f24f79"
+    }
+  },
+  "r7_stop": {
+    "owner_requested": true,
+    "watcher": {
+      "state": "COLLECTED_REVIEWED_STRONGLY_CLOSED_THREE_NOTICES_SENT",
+      "actual_exit_code": 0,
+      "at_utc": "2026-10-09T22:02:59.294931+00:00",
+      "manifest_sha256": "4f0d9eec63bcb2267e6de4530f4570f3e4def9104519a9c995aa6fade9a20b8d",
+      "strong_sha256": "a92f503de4795221e7d8b1eaac0bad8609ae28ac01c801fd0175d6a8a146257a"
+    },
+    "review": {
+      "sha256": "aec5fbaf27553d25628daef711d5a1d35d41d81c246670f7bed3fa9feef1f3fc",
+      "completed_trial_receipts": 0,
+      "reward_pass_count": 0,
+      "exception_count": 0
+    },
+    "interrupted_task": "break-filter-js-from-html",
+    "completed_tasks": 0
+  },
+  "changes": [
+    "Completion ABI2 whitespace-only diagnostics from shared core",
+    "Inherited reasoning budget fits smaller request without changing explicit client validation",
+    "Optional accepted HTTP request and physical token witnesses",
+    "Non-aligned state checkpoint, identical PP boundaries, extra capture-only arm and first full-logit divergence"
+  ],
+  "unchanged": [
+    "DS4 text-prefix policy and payload",
+    "numerical provider and model",
+    "Terminal Bench Mini, Harbor client, tasks, grader"
+  ],
+  "open": [
+    "Early-EOS cause unproven",
+    "Matched original-model capture/restore qualification pending",
+    "Native tool implicit reasoning-close support remains separate",
+    "C2 numerical drift remains unqualified"
+  ],
+  "tokenizer_control": {
+    "scope": "CPU tokenizer metadata only; first ATIF user plus synthetic continuation, not recovered wire history",
+    "first_tokens": 920,
+    "cold_tokens": 945,
+    "warm_tokens": 946,
+    "first_mismatch": 919
+  },
+  "input_ids": {
+    "first.ids.json": {
+      "sha256": "faefd96138d8d4c5c167a82f9e062e10a5b35bf6627f7600b67373154b373331",
+      "tokens": 920
+    },
+    "continued-text.ids.json": {
+      "sha256": "5d63e71e981806d4330e49e3fc0467d01e941df75ac58a732db6ed90950ceac0",
+      "tokens": 946
+    },
+    "continued-cold.ids.json": {
+      "sha256": "eefa1830d2f8d7181ff1c4ca58d49a9cafb0fc91679cad05487a36cb0d7be385",
+      "tokens": 945
+    }
+  }
+}

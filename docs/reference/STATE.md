@@ -1,5 +1,20 @@
 # C17 prefix state, RAM cache and optional SSD
 
+## Matched capture and restore checks
+
+`synapse-lie-bench --suite state --verify-capture` adds a third RAM arm to each
+greedy/seeded/clone comparison: capture the checkpoint and continue in the same
+sequence, without restoring it. Fresh, capture-only and restored arms visit
+identical prefill frontiers. `--pp` may select a non-aligned checkpoint, including
+the boundary between a cached chat prefix and its new suffix. Generated-frontier
+controls keep decode replay separate from prefill timing.
+
+Each step compares all F32 logits and confirmed output IDs. Failure records the
+first differing step/arm, number of different logits, both argmax IDs and maximum
+absolute delta. `capture_only_checked` and its hash identify the extra control.
+This is a qualification tool; adding controls does not establish numerical
+parity until original-model execution passes. Normal cache policy is unchanged.
+
 ## Numerical provider identity
 
 SSD identity includes `numerical=q2-format-only-v1` or `q2-optimized-<recipe-sha256>`.

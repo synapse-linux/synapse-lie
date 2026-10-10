@@ -156,6 +156,11 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
     if(!strcmp(text,"TOOL-JSON"))mode=109;
     if(!strcmp(text,"TOKEN-LOOP"))mode=114;
     if(!strcmp(text,"REASONING-CLOSED-EMPTY"))mode=115;
+    if(!strcmp(text,"REASONING-WHITESPACE"))mode=116;
+    if(!strcmp(text,"REASONING-WHITESPACE-TEXT"))mode=117;
+    if(!strcmp(text,"WHITESPACE"))mode=118;
+    if(!strcmp(text,"WHITESPACE-STOP"))mode=119;
+    if(!strcmp(text,"REASONING-UTF8-SPACE"))mode=120;
     const char *reasoning_modes[] = {"REASONING", "REASONING-TOOL",
                                      "REASONING-UNCLOSED", "REASONING-PARTIAL"};
     for (unsigned i = 0; i < 4; ++i)
@@ -293,8 +298,13 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
       }
       return LIE_OK;
     }
-    if (s->mode >= 110 && s->mode <= 115) {
-      const char *text = s->mode==115?"Done.</think>":reasoning_outputs[s->mode - 110];
+    if (s->mode >= 110 && s->mode <= 120) {
+      const char *text = s->mode==115?"Done.</think>":
+        s->mode==116?"Done.</think>\n\t \r\n":
+        s->mode==117?"Done.</think> \nFinal":
+        s->mode==118?" \t\n\v\f\r":
+        s->mode==119?" \tSTOPignored":
+        s->mode==120?"Done.</think>\xc2\xa0":reasoning_outputs[s->mode - 110];
       bool done = s->step == strlen(text);
       *out = (lie_decode_result){.stop = done, .position = s->position};
       if (!done) {

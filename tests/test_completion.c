@@ -42,17 +42,20 @@ static void run(bool mtp) {
                         "EMPTY",
                         "EMPTY",
                         "REASONING",
-                        "REASONING"};
-  for (unsigned k = 0; k < 8; ++k) {
+                        "REASONING",
+                        "REASONING-WHITESPACE", "REASONING-WHITESPACE-TEXT",
+                        "WHITESPACE", "WHITESPACE-STOP", "REASONING-UTF8-SPACE"};
+  for (unsigned k = 0; k < sizeof(text)/sizeof(*text); ++k) {
     lie_core_request r;
     lie_core_request_init(&r);
     lie_chat_message m = {LIE_CHAT_USER, text[k], strlen(text[k])};
     r.chat.messages = &m;
     r.chat.count = 1;
-    r.chat.reasoning.mode = k == 5 ? LIE_THINKING_OFF : LIE_THINKING_ON;
+    bool thinking = k != 5 && k != 10 && k != 11;
+    r.chat.reasoning.mode = thinking ? LIE_THINKING_ON : LIE_THINKING_OFF;
     r.max_tokens = k == 6 ? 4 : 512;
-    if (k == 7) {
-      r.stop[0] = "Final";
+    if (k == 7 || k == 11) {
+      r.stop[0] = k == 7 ? "Final" : "STOP";
       r.stop_count = 1;
     }
     lie_job *j = NULL;
@@ -85,13 +88,15 @@ static void run(bool mtp) {
         break;
       pause_short();
     }
-    assert(v.retired && v.job_id && v.thinking == (k != 5));
+    assert(v.retired && v.job_id && v.thinking == thinking);
     assert(v.reasoning_open == (k == 1 || k == 2 || k == 4 || k == 6));
-    assert(v.close_seen == (k == 0 || k == 3 || k == 7));
+    assert(v.close_seen == (k == 0 || k == 3 || k == 7 || k == 8 || k == 9 || k == 12));
     assert(v.pending_close_bytes == (k == 2 ? 5u : 0u));
     assert(v.finish == (k == 6 ? LIE_FINISH_LENGTH : LIE_FINISH_STOP));
-    assert(v.terminal_token == (k < 6 ? 2047 : -1) &&
-           v.stop_string == (k == 7));
+    assert(v.terminal_token == (k != 6 && k != 7 && k != 11 ? 2047 : -1) &&
+           v.stop_string == (k == 7 || k == 11));
+    assert(v.answer_whitespace_only == (k == 8 || k == 10 || k == 11));
+    if(k >= 8)assert(v.has_answer);
     if (k == 0)
       assert(v.has_answer && v.output_tokens > v.reasoning_tokens);
     if (k >= 1 && k <= 5)
@@ -121,7 +126,8 @@ static void run(bool mtp) {
   lie_completion_info_init(&i);
   assert(lie_core_completion_snapshot(c, &i, NULL) == LIE_OK);
   assert(i.empty_open == 3 && i.empty_closed == 1 && i.empty_no_reasoning == 1);
-  assert(i.stop_token_known == 6 && !i.stop_token_unknown);
+  assert(i.stop_token_known == 10 && !i.stop_token_unknown);
+  assert(i.whitespace_only == 2); /* Stop-filtered whitespace is not a natural stop. */
   lie_diagnostics_info d;
   lie_diagnostics_info_init(&d);
   assert(lie_core_diagnostics_snapshot(c, &d, NULL) == LIE_OK && d.valid);

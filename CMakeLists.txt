@@ -948,6 +948,11 @@ if(BUILD_TESTING)
   add_executable(test-synthetic-lie-bench tools/lie-bench.c tools/core-bench.c tools/state-bench.c tests/bench_executor.c)
   target_include_directories(test-synthetic-lie-bench PRIVATE include)
   target_link_libraries(test-synthetic-lie-bench PRIVATE lie_core lie_bench_native PkgConfig::JSON OpenSSL::Crypto m)
+  add_executable(test-state-bench-native tests/test_state_bench_native.c)
+  target_link_libraries(test-state-bench-native PRIVATE lie_bench_native)
+  add_test(NAME state-capture-controls-native COMMAND test-state-bench-native
+    $<TARGET_FILE:test-synthetic-lie-bench> "${CMAKE_CURRENT_BINARY_DIR}/state-CPU-XXXXXX")
+  set_tests_properties(state-capture-controls-native PROPERTIES TIMEOUT 60)
   # Compile the separate reference CLI contract without a model or GPU provider.
   add_executable(test-synthetic-gufo-bench-reference tools/lie-bench.c tests/bench_executor.c)
   target_compile_definitions(test-synthetic-gufo-bench-reference PRIVATE LIE_BENCH_REFERENCE=1)

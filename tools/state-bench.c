@@ -44,6 +44,24 @@ static bool frontier(lie_sequence *s,float *out,unsigned vocab,lie_error *e){
     for(unsigned i=0;i<vocab;++i)if(!isfinite(out[i]))return false;
     return true;
 }
+static bool compare_frontier(FILE *f,const float *reference,const float *observed,
+                             unsigned vocab,unsigned pair,unsigned arm,unsigned step){
+    if(!memcmp(reference,observed,(size_t)vocab*sizeof(float)))return true;
+    unsigned first=vocab,different=0,ref_top=0,got_top=0;double max_delta=0;
+    for(unsigned i=0;i<vocab;++i){
+        if(memcmp(reference+i,observed+i,sizeof(float))){if(first==vocab)first=i;++different;}
+        double delta=fabs((double)reference[i]-observed[i]);if(delta>max_delta)max_delta=delta;
+        if(reference[i]>reference[ref_top])ref_top=i;
+        if(observed[i]>observed[got_top])got_top=i;
+    }
+    json_object *j=event("logits_mismatch");num(j,"pair",pair);num(j,"step",step);
+    str(j,"arm",arm==1?"restore":"capture_only");num(j,"different_logits",different);
+    num(j,"first_different_token",first);num(j,"reference_argmax",ref_top);num(j,"observed_argmax",got_top);
+    json_object_object_add(j,"max_absolute_delta",json_object_new_double(max_delta));
+    json_object_object_add(j,"first_reference_logit",json_object_new_double(reference[first]));
+    json_object_object_add(j,"first_observed_logit",json_object_new_double(observed[first]));
+    (void)emit(f,j);return false;
+}
 static bool store_wait(lie_store *store,lie_store_result *result){
     uint64_t start=ns();
     while(!interrupted&&ns()-start<UINT64_C(300)*1000000000){
@@ -69,11 +87,12 @@ static bool store_checkpoint(lie_model *model,lie_store *store,lie_state *state,
     ok=ok&&lie_store_write_ex(store,state,&meta);free(text);return ok;
 }
 int lie_state_bench_main(int argc,char **argv){
-    const char *model=NULL,*output=NULL,*input=NULL;unsigned context=262144,chunk=2048,checkpoint=0,capture_decode=0;bool info=false;unsigned seen=0;
+    const char *model=NULL,*output=NULL,*input=NULL;unsigned context=262144,chunk=2048,checkpoint=0,capture_decode=0;bool info=false,capture_control=false;unsigned seen=0;
     const char *ssd_mode=NULL;lie_store_options ssd={0};
     for(int i=1;i<argc;++i){
         if(!strcmp(argv[i],"--build-info")){info=true;continue;}
-        if(!strcmp(argv[i],"--help")){puts("Usage: synapse-lie-bench --suite state --model FIRST-SHARD --output NEW-JSONL --tokens-file JSON-IDS --pp CHECKPOINT [--context 262144] [--chunk 2048]\nThree fresh/restored pairs: greedy, seeded sampling, independent greedy clone; full logits at every step.\nOptional KV disk persistence: --kv-disk-mode write|read --kv-disk-dir PRIVATE-PATH --kv-disk-space-mb N --kv-disk-staging-mb N.\nWrite requires an empty store and durably saves one checkpoint; read requires an exact checkpoint from an earlier process and runs the three pairs.\nPrefix checkpoint must align to chunks unless it is the whole prompt. Optional RAM-only --capture-decode 1..256 captures after generated tokens; requires --pp equal to the input length and runs three greedy replay/restore pairs. Replay time is separate from prefill. RAM capture budget: 4 GiB. MTP/vision unsupported. Shared GPU requires leased supervisor.");return 0;}
+        if(!strcmp(argv[i],"--verify-capture")){if(capture_control)goto usage;capture_control=true;continue;}
+        if(!strcmp(argv[i],"--help")){puts("Usage: synapse-lie-bench --suite state --model FIRST-SHARD --output NEW-JSONL --tokens-file JSON-IDS --pp CHECKPOINT [--context 262144] [--chunk 2048]\nThree fresh/restored pairs: greedy, seeded sampling, independent greedy clone; full logits at every step.\nOptional KV disk persistence: --kv-disk-mode write|read --kv-disk-dir PRIVATE-PATH --kv-disk-space-mb N --kv-disk-staging-mb N.\nWrite requires an empty store and durably saves one checkpoint; read requires an exact checkpoint from an earlier process and runs the three pairs.\nFresh and restored arms use identical prefill frontiers, including non-aligned checkpoints. RAM-only --verify-capture adds an in-place capture control and reports the first full-logit divergence. Optional RAM-only --capture-decode 1..256 captures after generated tokens; requires --pp equal to the input length and runs three greedy replay/restore pairs. Replay time is separate from prefill. RAM capture budget: 4 GiB. MTP/vision unsupported. Shared GPU requires leased supervisor.");return 0;}
         if(i+1==argc)goto usage;
         const char *k=lie_cache_option_name(argv[i]),*v=argv[++i];unsigned bit=0;
         if(!strcmp(k,"--suite")){bit=1;if(strcmp(v,"state"))goto usage;}
@@ -94,7 +113,7 @@ int lie_state_bench_main(int argc,char **argv){
     }
     if((seen&1920)&&((seen&1920)!=1920))goto usage;
     if(info)return emit(stdout,identity())?0:1;
-    if(!model||!output||!input||!checkpoint||context<=STEPS+capture_decode||!lie_backend_prefix_state_supported()||(capture_decode&&ssd_mode))goto usage;
+    if(!model||!output||!input||!checkpoint||context<=STEPS+capture_decode||!lie_backend_prefix_state_supported()||((capture_decode||capture_control)&&ssd_mode))goto usage;
     int fd=open(input,O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);struct stat sb;
     if(fd<0)return 2;
     if(fstat(fd,&sb)||!S_ISREG(sb.st_mode)||sb.st_size<=0||sb.st_size>8*1024*1024){close(fd);return 2;}
@@ -105,7 +124,7 @@ int lie_state_bench_main(int argc,char **argv){
     bool valid=at==(size_t)sb.st_size&&json_tokener_get_error(parser)==json_tokener_success&&json_object_is_type(array,json_type_array);
     size_t end=json_tokener_get_parse_end(parser);while(end<at&&strchr(" \t\r\n",raw[end]))++end;
     valid=valid&&(end==at||end==at+1);unsigned n=valid?(unsigned)json_object_array_length(array):0;
-    valid=valid&&n&&n<=context-STEPS-capture_decode&&checkpoint<=n&&(checkpoint==n||checkpoint%chunk==0)&&(!capture_decode||checkpoint==n);
+    valid=valid&&n&&n<=context-STEPS-capture_decode&&checkpoint<=n&&(!capture_decode||checkpoint==n);
     int32_t *tokens=valid?malloc((size_t)n*sizeof(*tokens)):NULL;valid=valid&&tokens;
     for(unsigned i=0;valid&&i<n;++i){json_object *v=json_object_array_get_idx(array,i);int64_t x=json_object_get_int64(v);valid=json_object_is_type(v,json_type_int)&&x>=0&&x<=INT32_MAX;if(valid)tokens[i]=(int32_t)x;}
     json_object_put(array);json_tokener_free(parser);free(raw);if(!valid){free(tokens);goto usage;}
@@ -182,34 +201,48 @@ int lie_state_bench_main(int argc,char **argv){
     for(unsigned pair=0;pair<3;++pair){
         bool sampled=pair==1&&!capture_decode;
         lie_generation_options gen={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(gen),.temperature=sampled?.7:0,.top_p=.9,.seed=123,.frequency_penalty=sampled?.1:0,.presence_penalty=sampled?.1:0};
-        lie_decode_result expected[STEPS]={0};unsigned count=0;uint64_t pp_ns=0,restore_ns=0,tail_ns=0,replay_ns=0;char hashes[2][65];
-        for(unsigned restored=0;restored<2;++restored){
+        lie_decode_result expected[STEPS]={0};unsigned count=0;uint64_t pp_ns=0,restore_ns=0,tail_ns=0,replay_ns=0,control_capture_ns=0;char hashes[3][65];
+        for(unsigned arm=0;arm<(capture_control?3u:2u);++arm){
+            bool restored=arm==1;
             if(lie_sequence_create(m,&s,&e)!=LIE_OK||lie_sequence_configure(s,&gen,&e)!=LIE_OK)goto done;
             start=ns();if(restored&&lie_state_restore(s,state,&e)!=LIE_OK)goto done;
             if(restored)restore_ns=ns()-start;
-            start=ns();if(!prefill(s,tokens,restored?checkpoint:0,!restored&&capture_decode?original_prompt:n,chunk,&e))goto done;
-            if(restored)tail_ns=ns()-start;else pp_ns=ns()-start;
+            /* Fresh and captured arms visit exactly the same frontier as the
+             * restored checkpoint, including non-aligned chat boundaries. */
+            start=ns();if(!restored&&!prefill(s,tokens,0,capture_decode?original_prompt:checkpoint,chunk,&e))goto done;
+            if(!arm)pp_ns=ns()-start;
             if(!restored&&capture_decode){start=ns();
                 for(unsigned k=original_prompt;k<n;++k){lie_decode_result d={0};
                     if(lie_sequence_decode(s,&d,&e)!=LIE_OK||d.stop||d.emitted!=1||d.position!=k+1||d.token!=tokens[k]){
                         snprintf(e.message,sizeof(e.message),"generated checkpoint replay drift");goto done;}
                 }
-                replay_ns=ns()-start;
+                if(!arm)replay_ns=ns()-start;
             }
+            if(arm==2){
+                lie_state *temporary=NULL;lie_state_layout control_layout;uint64_t control_bytes=0;
+                start=ns();lie_status captured=lie_state_plan(s,&control_layout,&control_bytes,&e);
+                if(captured==LIE_OK)captured=lie_state_capture(s,&control_layout,UINT64_C(4)*1024*1024*1024,&temporary,&e);
+                control_capture_ns=ns()-start;lie_state_destroy(&temporary);
+                if(captured!=LIE_OK)goto done;
+            }
+            start=ns();if(!prefill(s,tokens,checkpoint,n,chunk,&e))goto done;
+            if(restored)tail_ns=ns()-start;else if(!arm)pp_ns+=ns()-start;
             for(unsigned step=0;step<=STEPS;++step){
                 if(interrupted||!frontier(s,row,mi.vocab_tokens,&e))goto done;
                 float *reference=witness+(size_t)step*mi.vocab_tokens;
-                if(!restored)memcpy(reference,row,(size_t)mi.vocab_tokens*sizeof(float));
-                else if(memcmp(reference,row,(size_t)mi.vocab_tokens*sizeof(float))){snprintf(e.message,sizeof(e.message),"state logits mismatch pair=%u step=%u",pair,step);goto done;}
-                if(step==STEPS||(step&&expected[step-1].stop)){if(!hash(witness,(size_t)(step+1)*mi.vocab_tokens*sizeof(float),hashes[restored]))goto done;break;}
+                if(!arm)memcpy(reference,row,(size_t)mi.vocab_tokens*sizeof(float));
+                else if(!compare_frontier(f,reference,row,mi.vocab_tokens,pair,arm,step)){snprintf(e.message,sizeof(e.message),"state logits mismatch pair=%u arm=%u step=%u",pair,arm,step);goto done;}
+                if(step==STEPS||(step&&expected[step-1].stop)){if(!hash(witness,(size_t)(step+1)*mi.vocab_tokens*sizeof(float),hashes[arm]))goto done;break;}
                 lie_decode_result d={0};if(lie_sequence_decode(s,&d,&e)!=LIE_OK||d.emitted>1||d.stop>1||(!d.emitted&&!d.stop))goto done;
-                if(!restored){expected[step]=d;count=step+1;}
+                if(!arm){expected[step]=d;count=step+1;}
                 else if(d.token!=expected[step].token||d.position!=expected[step].position||d.emitted!=expected[step].emitted||d.stop!=expected[step].stop){snprintf(e.message,sizeof(e.message),"state decode mismatch");goto done;}
             }
             if(lie_sequence_close(&s,&e)!=LIE_OK)goto done;
         }
         j=event("pair");num(j,"pair",pair);num(j,"decode_calls",count);num(j,"fresh_prefill_ns",pp_ns);num(j,"restore_ns",restore_ns);num(j,"tail_prefill_ns",tail_ns);num(j,"reused_tokens",checkpoint);num(j,"new_tokens",n-checkpoint);
         num(j,"fresh_decode_replay_ns",replay_ns);str(j,"generation",sampled?"seeded-sampling":"greedy");str(j,"full_logits_sha256",hashes[0]);num(j,"exact_logits_and_tokens",1);
+        json_object_object_add(j,"capture_only_checked",json_object_new_boolean(capture_control));
+        if(capture_control){num(j,"capture_only_ns",control_capture_ns);str(j,"capture_only_logits_sha256",hashes[2]);}
         json_object *ids=json_object_new_array();for(unsigned i=0;i<count;++i)if(expected[i].emitted)json_object_array_add(ids,json_object_new_int(expected[i].token));json_object_object_add(j,"output_ids",ids);
         if(!emit(f,j))goto done;
     }

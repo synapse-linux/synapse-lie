@@ -306,6 +306,31 @@ static void budgets(lie_core *core) {
   assert(total.forced_reasoning_tokens == 24);
   assert(total.reasoning_only_stops >= 2 && total.length_in_reasoning >= 1);
 }
+static void inherited_budget_limits(lie_core *core, unsigned close_count){
+  lie_generation_policy p;lie_generation_policy_init(&p);
+  p.reasoning.mode=LIE_THINKING_ON;
+  const unsigned caps[]={close_count-1,close_count,64};
+  const unsigned limits[]={1,close_count-1,close_count,close_count+1,16};
+  for(size_t cap=0;cap<sizeof(caps)/sizeof(*caps);++cap){
+  p.reasoning.budget_tokens=caps[cap];
+  assert(lie_core_set_generation_policy(core,&p,NULL)==LIE_OK);
+  for(size_t k=0;k<sizeof(limits)/sizeof(*limits);++k){
+    lie_chat_message message;lie_core_request r=request("REASONING",&message,limits[k]);
+    lie_job *job=NULL;assert(!lie_core_submit(core,&r,&job));
+    for(;;){lie_event event=next_event(job);if(event.kind==LIE_EVENT_TURN_END)break;
+      if(event.tokens){lie_flow_status rc=lie_job_event_request(job,event.tokens);assert(rc==LIE_FLOW_OK||rc==LIE_FLOW_CLOSED);}
+      assert(lie_job_event_release(job,event.ticket)==LIE_FLOW_OK);
+    }
+    lie_job_info i;lie_job_snapshot(job,&i);
+    assert(i.finish==LIE_FINISH_LENGTH&&!i.error[0]&&i.output_tokens==limits[k]);
+    unsigned expected=caps[cap]<limits[k]?caps[cap]:limits[k]-1;
+    if(expected<close_count)expected=0;
+    assert(i.reasoning_token_limit==expected);
+    assert(i.forced_reasoning_tokens==(expected?close_count:0));
+    lie_job_release(job);
+  }
+  }
+}
 static void budget_lifetimes(lie_core *core) {
   lie_chat_message message;
   lie_core_request r = request("REASONING", &message, 128);
@@ -485,6 +510,7 @@ static void complete_suffix(lie_core_options options) {
   (void)budget_result(core, 10, 128, false, true, NULL);
   suffix_credits_and_cancel(core, true);
   suffix_credits_and_cancel(core, false);
+  inherited_budget_limits(core, 11);
   lie_core_stop(core);
   wait_state(core, LIE_STOPPED);
   lie_core_destroy(core);
@@ -513,6 +539,7 @@ int main(void) {
     cancelled_reasoning(core);
     collected(core, mtp != 0);
     budgets(core);
+    inherited_budget_limits(core, 8);
     budget_lifetimes(core);
     lie_core_stop(core);
     wait_state(core, LIE_STOPPED);

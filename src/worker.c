@@ -45,7 +45,7 @@ struct lie_job {
   lie_loop_report loop_report; /* Job gate; accepted physical output only. */
   int32_t reasoning_close[LIE_REASONING_CLOSE_MAX];
   size_t reasoning_close_count, reasoning_close_offset;
-  bool forcing_reasoning, has_answer;
+  bool forcing_reasoning, has_answer, answer_non_whitespace, reasoning_budget_inherited;
   lie_flow *flow;
   lie_event_stream *events;
   unsigned
@@ -559,7 +559,8 @@ static void finish_job(lie_core *w, size_t index, lie_job_finish finish,
     .retired=true,.thinking=j->thinking_started,
     .reasoning_open=j->reasoning.active,
     .close_seen=j->thinking_started&&!j->reasoning.active,
-    .has_answer=j->has_answer,.stop_string=j->stop.matched,.terminal_token=terminal_token};
+    .has_answer=j->has_answer,.stop_string=j->stop.matched,.terminal_token=terminal_token,
+    .answer_whitespace_only=j->has_answer&&!j->answer_non_whitespace};
   if (message)
     snprintf(j->info.error, sizeof(j->info.error), "%s", message);
   pthread_mutex_unlock(&j->gate);
@@ -588,6 +589,7 @@ static void finish_job(lie_core *w, size_t index, lie_job_finish finish,
       else if(j->thinking_started)++w->completions.empty_closed;
       else ++w->completions.empty_no_reasoning;
     }
+    if(j->completion.answer_whitespace_only)++w->completions.whitespace_only;
   }
   if (finish == LIE_FINISH_STOP || finish == LIE_FINISH_LENGTH)
     ++w->info.completed_requests;
@@ -985,9 +987,26 @@ static bool step(lie_core *w, size_t index) {
       unsigned budget = r->chat.reasoning.budget_tokens;
       rc = lie_model_reasoning_close_tokens(w->model, j->reasoning_close,
           LIE_REASONING_CLOSE_MAX, &j->reasoning_close_count, &error);
-      if (rc != LIE_OK || !j->reasoning_close_count ||
+      /* A server default is an upper bound. A smaller request/output context
+       * must not become invalid merely because it inherited that default.
+       * Explicit client budgets retain their strict validation below. */
+      if (rc == LIE_OK && j->reasoning_close_count &&
+          j->reasoning_close_count <= LIE_REASONING_CLOSE_MAX &&
+          j->reasoning_budget_inherited) {
+        if (budget >= j->output_limit)
+          budget = j->output_limit - 1;
+        /* A model may declare more than the closing marker: its full answer
+         * separator must also fit the inherited ceiling. Never turn a server
+         * default into an invalid request or force only part of that sequence. */
+        if (budget < j->reasoning_close_count) {
+          budget = 0;
+          j->reasoning_close_count = 0;
+        }
+        j->request.chat.reasoning.budget_tokens = budget;
+      }
+      if (rc != LIE_OK || (budget&&!j->reasoning_close_count) ||
           j->reasoning_close_count > LIE_REASONING_CLOSE_MAX ||
-          budget < j->reasoning_close_count || budget >= j->output_limit) {
+          (budget&&(budget < j->reasoning_close_count || budget >= j->output_limit))) {
         if (vision) (void)lie_vision_prompt_close(&vision, NULL);
         if (rc == LIE_BACKEND_FAILED) poison(w, &error);
         finish_job(w, index, rc == LIE_BACKEND_FAILED ? LIE_FINISH_BACKEND
@@ -1575,6 +1594,15 @@ static bool decode_ready(lie_core *w) {
         j->forcing_reasoning = false;
     }
     j->has_answer |= answer_bytes[i] != 0;
+    /* Count only released answer bytes, after reasoning and stop filtering.
+     * Use locale-neutral ASCII whitespace; UTF-8 content is not discarded. */
+    if(answer_bytes[i]&&!j->answer_non_whitespace){
+      const unsigned char *answer = (const unsigned char *)r->reservation.data +
+                                    bytes[i] - answer_bytes[i];
+      for(size_t k=0;k<answer_bytes[i]&&!j->answer_non_whitespace;++k)
+        j->answer_non_whitespace=answer[k]!=' '&&answer[k]!='\t'&&answer[k]!='\r'&&
+                                answer[k]!='\n'&&answer[k]!='\v'&&answer[k]!='\f';
+    }
     bool end = d.stop || j->info.output_tokens >= j->output_limit;
     bool loop_cancel=loop_events&&j->loop_options.mode==LIE_LOOP_STOP&&!end;
     if(loop_cancel)j->loop_report.stopped=true;
@@ -2189,8 +2217,10 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
       j->request.chat.reasoning.effort = policy.reasoning.effort;
     if (j->request.chat.reasoning.mode == LIE_THINKING_ON &&
         !j->request.chat.reasoning.budget_set &&
-        !j->request.chat.reasoning.budget_tokens)
+        !j->request.chat.reasoning.budget_tokens){
       j->request.chat.reasoning.budget_tokens = policy.reasoning.budget_tokens;
+      j->reasoning_budget_inherited=policy.reasoning.budget_tokens!=0;
+    }
     j->request.chat.reasoning.budget_set = 1;
     if (j->request.chat.reasoning.budget_tokens &&
         j->request.chat.reasoning.mode != LIE_THINKING_ON)

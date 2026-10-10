@@ -9,10 +9,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <sys/stat.h>
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
 static pid_t owned = -1;
+static char witness_directory[4096];
 static void require(bool ok, const char *why) {
   if (!ok) {
     fprintf(stderr, "OpenAI HTTP: %s\n", why);
@@ -727,6 +729,54 @@ static void completion_http(const char *api,const char *management){
   require(strstr(prom,expected)!=NULL,"Prometheus and prefill shape API share token counts");
   free(prom);json_object_put(after);
 }
+static void whitespace_http(const char *api,const char *management){
+  json_object *before=json_transfer(management,"/actuator/llm","GET",NULL,200);
+  uint64_t prior=json_object_get_uint64(field(field(before,"completions"),"whitespace_only"));
+  json_object_put(before);
+  for(unsigned responses=0;responses<2;++responses){
+    json_object *reply=json_transfer(api,responses?"/responses":"/chat/completions","POST",
+      responses?"{\"model\":\"cpu-test-fixture\",\"input\":\"REASONING-WHITESPACE\",\"reasoning\":{\"effort\":\"medium\"},\"max_output_tokens\":128}":
+      "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":\"user\",\"content\":\"REASONING-WHITESPACE\"}],\"reasoning_effort\":\"medium\",\"max_tokens\":128}",200);
+    json_object_put(reply);
+    json_object *after=json_transfer(management,"/actuator/llm","GET",NULL,200);
+    json_object *i=field(after,"completions"),*last=field(i,"last");
+    require(json_object_get_uint64(field(i,"whitespace_only"))==prior+responses+1,"whitespace-only answer counter");
+    require(json_object_get_boolean(field(last,"has_answer"))&&
+      json_object_get_boolean(field(last,"answer_whitespace_only"))&&
+      json_object_get_boolean(field(last,"close_seen")),"separate byte presence and whitespace content");
+    char expected[160];snprintf(expected,sizeof(expected),"llm_completion_observations_total{kind=\"whitespace_only\"} %llu\n",(unsigned long long)(prior+responses+1));
+    char *prom=transfer(management,"/actuator/prometheus","GET",NULL,200);
+    require(strstr(prom,expected)!=NULL,"whitespace API and Prometheus share the core counter");
+    free(prom);json_object_put(after);
+  }
+}
+static void request_witness_http(const char *api){
+  const char *body="{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":\"user\",\"content\":\"REASONING-WHITESPACE\"}],\"reasoning_effort\":\"medium\",\"max_tokens\":128}";
+  json_object *reply=json_transfer(api,"/chat/completions","POST",body,200);
+  const char *id=json_object_get_string(field(reply,"id"));
+  char path[4400];snprintf(path,sizeof(path),"%s/%s.0.witness.json",witness_directory,id);
+  json_object *witness=NULL;
+  for(unsigned i=0;i<500&&!witness;++i){
+    if(!access(path,R_OK))witness=json_object_from_file(path);
+    if(!witness)pause_ms();
+  }
+  require(witness&&json_object_get_boolean(field(witness,"retired"))&&
+    json_object_get_boolean(field(witness,"physical_ids_complete")),"retired physical request witness");
+  require(json_object_get_uint64(field(witness,"output_tokens"))==
+    json_object_get_uint64(field(field(reply,"usage"),"completion_tokens")),"witness and API physical usage");
+  require(json_object_get_int(field(witness,"terminal_token"))==2047,"witness terminal observation");
+  snprintf(path,sizeof(path),"%s/%s.request.json",witness_directory,id);
+  struct stat st;require(!stat(path,&st)&&(st.st_mode&0777)==0600,"private witness file");
+  FILE *f=fopen(path,"r");char saved[1024];require(f!=NULL,"raw request");
+  size_t n=fread(saved,1,sizeof(saved)-1,f);saved[n]=0;require(fclose(f)==0&&!strcmp(saved,body),"exact HTTP request bytes");
+  snprintf(path,sizeof(path),"%s/%s.0.prompt.json",witness_directory,id);
+  json_object *ids=json_object_from_file(path);
+  require(ids&&json_object_is_type(ids,json_type_array)&&json_object_array_length(ids)==4,"complete physical prompt");json_object_put(ids);
+  snprintf(path,sizeof(path),"%s/%s.0.output.json",witness_directory,id);ids=json_object_from_file(path);
+  require(ids&&json_object_is_type(ids,json_type_array)&&json_object_array_length(ids)==
+    json_object_get_uint64(field(witness,"output_tokens")),"complete physical output excluding EOS");
+  json_object_put(ids);json_object_put(witness);json_object_put(reply);
+}
 static size_t abandon_collect(char *p, size_t s, size_t n, void *arg) {
   size_t bytes = collect(p, s, n, arg);
   buffer *b = arg;
@@ -891,6 +941,9 @@ int main(int argc, char **argv) {
           "server path and optional mtp13 or loop-stop");
   bool loop_stop=argc==3&&!strcmp(argv[2],"loop-stop");
   atexit(cleanup);
+  require(getcwd(witness_directory,sizeof(witness_directory)-32)!=NULL,"witness base directory");
+  strcat(witness_directory,"/request-witness-XXXXXX");
+  require(mkdtemp(witness_directory)!=NULL,"private witness directory");
   int a, b;
   unsigned ap = reserve(&a), mp = reserve(&b);
   char api[128], health[128], aps[16], mps[16];
@@ -910,14 +963,14 @@ int main(int argc, char **argv) {
             ":wide-fixture:", "--model-id", "cpu-test-fixture", "--host",
             "127.0.0.1", "--port", aps, "--management-port", mps, "--context",
             "2048", "--prefill-chunk", "16", "--max-active", "8",
-            "--kv-cache-ram-mb", "0", "--diagnostics", (char *)NULL);
+            "--kv-cache-ram-mb", "0", "--diagnostics", "--debug-request-dir",witness_directory,(char *)NULL);
       _exit(127);
     }
     execl(argv[1], argv[1], "--model", ":fixture:", "--model-id",
           "cpu-test-fixture", "--host", "127.0.0.1", "--port", aps,
           "--management-port", mps, "--context", "2048", "--prefill-chunk",
           "16", "--max-active", "8", "--kv-cache-ram-mb", "0",
-          "--loop-detection",loop_stop?"stop":"report","--debug-loops","--debug-completions","--diagnostics",(char *)NULL);
+          "--loop-detection",loop_stop?"stop":"report","--debug-loops","--debug-completions","--diagnostics","--debug-request-dir",witness_directory,(char *)NULL);
     _exit(127);
   }
   bool ready = false;
@@ -937,6 +990,8 @@ int main(int argc, char **argv) {
   loop_http(api,management,loop_stop);
   if(loop_stop){cleanup();puts("PASS: explicit token loop cancellation and shared metrics (CPU fixture).");return 0;}
   completion_http(api,management);
+  whitespace_http(api,management);
+  request_witness_http(api);
   budget_http(api, management);
   reasoning_http(api);
   thought_only_http(api);

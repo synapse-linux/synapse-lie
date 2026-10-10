@@ -75,13 +75,14 @@ typedef enum { LIE_EXECUTOR_IDLE, LIE_EXECUTOR_PREFILL, LIE_EXECUTOR_DECODE,
                LIE_EXECUTOR_CAPTURE, LIE_EXECUTOR_RESTORE } lie_executor_phase;
 typedef enum { LIE_FINISH_NONE, LIE_FINISH_STOP, LIE_FINISH_LENGTH, LIE_FINISH_CANCEL,
                LIE_FINISH_INVALID, LIE_FINISH_BACKEND } lie_job_finish;
-#define LIE_COMPLETION_ABI 1u
+#define LIE_COMPLETION_ABI 2u
 typedef struct {
     uint32_t abi_version, struct_bytes;
     uint64_t job_id;
     lie_job_finish finish;
     uint32_t output_tokens, reasoning_tokens, pending_close_bytes;
     bool retired, thinking, reasoning_open, close_seen, has_answer, stop_string;
+    bool answer_whitespace_only; /* Nonempty answer, exclusively ASCII whitespace. */
     int32_t terminal_token; /* -1: unavailable or no selected terminal ID. */
 } lie_job_completion_info;
 typedef struct {
@@ -90,6 +91,7 @@ typedef struct {
     /* Natural stops only; tools count as answer bytes at this layer. */
     uint64_t empty_open, empty_closed, empty_no_reasoning;
     uint64_t stop_token_known, stop_token_unknown;
+    uint64_t whitespace_only; /* Natural stop, nonempty ASCII-whitespace answer. */
     lie_job_completion_info last;
 } lie_completion_info;
 void lie_job_completion_info_init(lie_job_completion_info *);

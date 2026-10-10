@@ -57,7 +57,7 @@ This is a control extraction. Gufo still owns session storage, forward execution
 and numerical synchronization. No async completion, kernel change, C2 parity
 repair or GPU-performance improvement is claimed by these CPU checks.
 
-## Completion observation ABI 1
+## Completion observation ABI 2
 
 `lie_job_completion_info` and `lie_completion_info` are additive tagged C17
 snapshots, initialized with their corresponding `_init` functions. Invalid
@@ -65,6 +65,10 @@ destinations remain unchanged. The per-job snapshot is final at retirement;
 its lifetime follows the retained job, independently of provider destruction.
 The core retains one latest job and aggregate counters for all jobs. These
 describe physical retirement, not subsequent consumer-side validation.
+Completion ABI 2 adds `answer_whitespace_only` and the `whitespace_only`
+natural-stop counter. Recompile callers; ABI 1 destinations are refused without
+mutation. `has_answer` still means byte presence. Only the six ASCII whitespace
+bytes count as whitespace; UTF-8 bytes remain content. No output is removed.
 
 `lie_sequence_terminal_token` is an owner-only additive provider query. It
 returns the actually selected terminal ID, or -1 when none was observed.

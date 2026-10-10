@@ -17,6 +17,15 @@ stable release is declared. Detailed validation history is in
   Clients/providers must rebuild for generation/request/policy ABI 4/11/3 and
   dense/ranked sampler ABI 2. Responses preserves parameter names on normalized
   sampling errors.
+- Inherited reasoning caps now fit smaller per-request output limits; explicit
+  incompatible client budgets remain rejected. An inherited cap shorter than
+  the model's complete close sequence disables forced closing for that request.
+- Completion observations distinguish whitespace-only answers across the core,
+  management API, Prometheus and readable logs. Optional `--debug-request-dir`
+  saves exact accepted bodies and physical token IDs for replay.
+- State qualification accepts non-aligned checkpoints with matched prefill
+  frontiers. `--verify-capture` adds an in-place capture control and reports the
+  first full-logit mismatch separately from restoration.
 - Prefill timing excludes the metadata lock and trace publication before the
   executor call. Optional diagnostics separate full chunks from shorter calls.
 - Shared-core completion snapshots retain the selected terminal token when

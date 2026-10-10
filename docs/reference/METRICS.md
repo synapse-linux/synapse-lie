@@ -87,13 +87,19 @@ null when unavailable and is never added to generated-token usage.
 without answer bytes, separating an unclosed thought, a seen closing marker,
 and disabled reasoning. Immediate EOS is included, even with zero output.
 `pending_close_bytes` identifies an incomplete closing marker.
+`last.answer_whitespace_only` distinguishes a nonempty answer containing only
+ASCII space, tab, CR, LF, vertical tab or form feed. `has_answer` retains its
+byte-presence meaning. The `whitespace_only` aggregate counts natural stops
+with that property; user stop strings, cancellation and length exhaustion are
+excluded from this aggregate. Split output and MTP bursts use the same core
+classification after reasoning and stop-string filtering.
 `stop_token_known`/`stop_token_unknown` classify native STOP observations;
 stop-string matches, length limits and cancellation are excluded. An unknown
 ID can mean an unsupported provider or a non-token provider stop such as a
 capacity boundary; it is not proof of a tokenizer failure.
 
 Prometheus exports these five counters as
-`llm_completion_observations_total{kind="empty_open"}` (and the other four
+`llm_completion_observations_total{kind="empty_open"}` (and the other five
 names). Logs, API and metrics share the core snapshot. The log prints the
 latest record at each update, not a lossless per-request journal. No output
 text, sampling override or extra inference worker is introduced.

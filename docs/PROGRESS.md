@@ -1,5 +1,47 @@
 <!-- SPDX-License-Identifier: MIT -->
+
 # Development progress
+
+## Compose sampling corrections with the r8 core — October 10, 2026
+
+The sampling branch now includes the runtime corrections from `b4ecfc87`,
+retaining inherited reasoning ceilings, whitespace-only completion observations,
+request/physical-ID witnesses and matched state-capture controls alongside
+repetition/DRY and complete reasoning-close sequences. A new boundary regression
+finds one additional refusal: an inherited cap shorter than a model's full close
+sequence. It now disables forced closing for that request; explicit incompatible
+client budgets still fail. No answer or EOS is fabricated.
+
+Seven focused CTest checks pass under ASan/UBSan/LeakSanitizer after composition:
+reasoning, completion observations, core OpenAI controls, lifecycle, state
+capture and HTTP AR/MTP. The reasoning fixture covers both 8- and 11-ID closing
+sequences, caps below/equal/above the sequence length, short output limits and
+reactive cancellation/credits. The prior assertion failure is retained in the
+[composition receipt](development/validation/penalties-r8-composition-2026-10-10.json).
+Provider archives compile locally for gfx1151 with GPU visibility masked,
+including the complete optimized Q2 chain and MMQ. No GPU or model runs here.
+Original-weight suffix/penalty quality and cost, early EOS and C2 parity remain
+open; malformed prompt-only JSON is not repaired by this host qualification.
+
+## Original Mini stopped; bounded-reasoning and replay diagnostics — October 10, 2026
+
+At the owner's request, r7 closes during its first task without a verifier
+receipt. Collection/review and all five original lease releases pass; three
+peer notices complete at 22:02:59 UTC on October 9. Strong closure is `a92f503d`.
+The interruption is not a failed or successful task score.
+
+Inherited reasoning caps now fit smaller request limits. Completion ABI 2
+separates whitespace-only answers from byte presence across core/API/Prometheus
+and readable logs. Optional HTTP request witnesses retain original bodies and
+physical prompt/output IDs without modifying the reference client. State
+qualification adds matched non-aligned frontiers and an in-place capture control.
+Seven native tests pass normally and with ASan/UBSan/LeakSanitizer, including an
+injected mutating-capture failure. [Host receipt](development/validation/core19-r8-host-corrections-2026-10-10.json).
+
+Original-model qualification and a new Mini restart are pending. The next run
+uses an explicit 8192-token reasoning ceiling inside 16384 total tokens, unchanged
+DS4 text-prefix caching and report-only loop detection. This bounds length
+exhaustion; no early-EOS causal repair or C2 parity is claimed.
 
 ## Complete model-declared reasoning close — October 10, 2026
 

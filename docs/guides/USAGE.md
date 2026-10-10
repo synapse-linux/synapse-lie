@@ -112,6 +112,24 @@ The prefill diagnostics also separate `full_chunk` from `remainder` calls.
 Compare their weighted rates before comparing an agent workload with a walk
 that always appends 2048 tokens. Restore/checkpoint durations remain separate.
 
+## Request replay diagnostics
+
+Create a private directory (`mkdir -m 700 /absolute/path/request-debug`) and
+start the server with `--debug-request-dir /absolute/path/request-debug` to
+retain accepted request bodies and physical token IDs. This is off by default.
+For each foreground request, `.request.json` preserves the HTTP body. The
+`.0.prompt.json` and `.0.output.json` arrays contain IDs copied from the retained
+core job; `.0.witness.json` records its terminal observation, resolved limits
+and phase timings. Additional choices use their own numeric suffix.
+
+Files use mode 0600. They contain conversation content; headers are omitted.
+Writes run on the HTTP thread and add diagnostic I/O outside PP/TG timing.
+Use a fresh directory per run and account for its disk usage. A disconnect or
+background request that outlives its connection records unavailable physical
+IDs rather than presenting a partial capture as complete. The files are replay
+evidence, not an exact-session checkpoint. The shared core still owns all token
+and timing observations.
+
 ## Token-loop diagnostics
 
 The shared core checks consecutive **generated token IDs** for exact periodic
@@ -304,7 +322,11 @@ For an explicit reasoning cap, add `--reasoning-budget 4096` to the server or
 top-level `"reasoning_budget":4096` to a Chat/Responses request. The default is
 zero (disabled); explicit request zero overrides a server cap. The cap includes
 the model's closing tokens and must leave at least one token under the resolved
-total-output limit. Too-small caps and thinking-OFF combinations are refused.
+total-output limit. Explicit incompatible caps and thinking-OFF combinations
+are refused. An inherited server cap is reduced to fit a smaller request's
+resolved output limit. If the inherited cap cannot accommodate the complete
+closing sequence, forced closing is disabled for that request. Explicit zero
+still disables the cap. Resolved limits and forced-token counts remain observable.
 The shared core evaluates the complete closing sequence through inference,
 including the model's answer separator after `</think>`. Qwen uses the same
 `\n</think>\n\n` text as its chat renderer. Post-close separator tokens count

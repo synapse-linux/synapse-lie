@@ -10,6 +10,7 @@
 #include "output_json.h"
 #include <errno.h>
 #include <json-c/json.h>
+#include <fcntl.h>
 #include <llhttp.h>
 #include <locale.h>
 #include <math.h>
@@ -18,6 +19,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
 #include <uv.h>
@@ -90,6 +92,7 @@ struct connection {
   json_object *wire_options;
   bool buffer_tool_turn, responses;
   bool semantic_streamed, response_text_started;
+  bool debug_request_recorded;
   size_t tool_start_count;
   bool await_cancel;
   bool replay, replay_started;
@@ -141,7 +144,8 @@ struct server {
   lie_meter loop_counters[6],loop_last[3];
   bool debug_completions;
   lie_completion_info completions_seen;
-  lie_meter completion_counters[5],diagnostic_shape[2][3];
+  lie_meter completion_counters[6],diagnostic_shape[2][3];
+  int debug_request_fd; /* Explicit private artifact directory; -1 disables. */
 };
 struct stored_request {
   server *owner;
@@ -156,6 +160,66 @@ struct stored_request {
   unsigned choices;
   lie_job *steering_choices[LIE_CORE_JOBS]; /* Retained extra choices; record owns 0. */
 };
+static FILE *debug_request_file(connection *c,const char *suffix){
+  char name[160];
+  int n=snprintf(name,sizeof(name),"%s.%s.json",c->request_id,suffix);
+  if(n<0||(size_t)n>=sizeof(name))return NULL;
+  int fd=openat(c->owner->debug_request_fd,name,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC|O_NOFOLLOW,0600);
+  if(fd<0)return NULL;
+  FILE *f=fdopen(fd,"w");if(!f)close(fd);return f;
+}
+static void debug_request_begin(connection *c){
+  if(c->owner->debug_request_fd<0)return;
+  FILE *f=debug_request_file(c,"request");bool ok=false;
+  if(f){ok=fwrite(c->body,1,c->body_size,f)==c->body_size;if(fclose(f))ok=false;}
+  c->debug_request_recorded=ok;
+  if(!ok)fprintf(stderr,"LIE request witness: %s | request write failed\n",c->request_id);
+}
+static bool debug_request_ids(connection *c,lie_job *job,bool prompt,unsigned choice){
+  size_t needed=0;lie_status rc=prompt?lie_job_prompt_tokens(job,NULL,0,&needed):lie_job_output_tokens(job,NULL,0,&needed);
+  if((rc!=LIE_OK&&rc!=LIE_BUFFER_SMALL)||needed>1048576)return false;
+  int32_t *ids=needed?malloc(needed*sizeof(*ids)):NULL;if(needed&&!ids)return false;
+  rc=prompt?lie_job_prompt_tokens(job,ids,needed,&needed):lie_job_output_tokens(job,ids,needed,&needed);
+  if(rc!=LIE_OK){free(ids);return false;}
+  char suffix[48];snprintf(suffix,sizeof(suffix),"%u.%s",choice,prompt?"prompt":"output");
+  FILE *f=debug_request_file(c,suffix);bool ok=f&&fputc('[',f)!=EOF;
+  for(size_t i=0;ok&&i<needed;++i)ok=fprintf(f,"%s%d",i?",":"",ids[i])>=0;
+  if(ok)ok=fputs("]\n",f)>=0;
+  if(f&&fclose(f))ok=false;
+  free(ids);return ok;
+}
+static void debug_request_end(connection *c){
+  if(!c->debug_request_recorded)return;
+  unsigned count=c->choices?c->choice_count:c->job?1:0;
+  for(unsigned k=0;k<count;++k){
+    lie_job *job=c->choices?lie_choices_job(c->choices,k):c->job;
+    lie_job_info i;lie_job_snapshot(job,&i);
+    lie_job_completion_info completion;lie_job_completion_info_init(&completion);
+    bool retired=i.retired&&lie_job_completion_snapshot(job,&completion,NULL)==LIE_OK&&completion.retired;
+    bool ids=retired&&i.prepared&&debug_request_ids(c,job,true,k)&&debug_request_ids(c,job,false,k);
+    json_object *j=json_object_new_object();
+    json_object_object_add(j,"schema",json_object_new_string("synapse-lie.request-witness.v1"));
+    json_object_object_add(j,"request_id",json_object_new_string(c->request_id));
+    json_object_object_add(j,"route",json_object_new_string(c->url));
+    json_object_object_add(j,"retired",json_object_new_boolean(retired));
+    json_object_object_add(j,"physical_ids_complete",json_object_new_boolean(ids));
+    json_object_object_add(j,"job_id",json_object_new_uint64(completion.job_id));
+    json_object_object_add(j,"terminal_token",completion.terminal_token>=0?json_object_new_int(completion.terminal_token):NULL);
+#define WITNESS_FIELD(name) json_object_object_add(j,#name,json_object_new_uint64(i.name))
+    WITNESS_FIELD(prompt_tokens);WITNESS_FIELD(cached_tokens);WITNESS_FIELD(output_tokens);
+    WITNESS_FIELD(output_token_limit);WITNESS_FIELD(reasoning_tokens);WITNESS_FIELD(reasoning_token_limit);
+    WITNESS_FIELD(forced_reasoning_tokens);WITNESS_FIELD(prefill_tokens);WITNESS_FIELD(prefill_calls);
+    WITNESS_FIELD(prefill_ns);WITNESS_FIELD(decode_ns);WITNESS_FIELD(cache_restore_ns);WITNESS_FIELD(cache_capture_ns);
+#undef WITNESS_FIELD
+    json_object_object_add(j,"finish",json_object_new_int(i.finish));
+    char suffix[48];snprintf(suffix,sizeof(suffix),"%u.witness",k);
+    FILE *f=debug_request_file(c,suffix);bool ok=f&&fputs(json_object_to_json_string_ext(j,JSON_C_TO_STRING_PLAIN),f)>=0;
+    if(f&&fclose(f))ok=false;
+    json_object_put(j);
+    printf("LIE request witness: %s | choice %u | retired %s | physical IDs %s | metadata %s\n",
+      c->request_id,k,retired?"yes":"no",ids?"saved":"unavailable",ok?"saved":"write failed");fflush(stdout);
+  }
+}
 static bool output_append(char **p, size_t *capacity, size_t *used,
                           const char *text, size_t bytes) {
   if (bytes > MAX_TEXT - *used)
@@ -1689,6 +1753,7 @@ static void submit_chat(connection *c) {
                                  : "backend_unavailable");
     return;
   }
+  debug_request_begin(c);
   if (stored) {
     if (c->choices)
       lie_job_retain(c->job);
@@ -2040,18 +2105,19 @@ static const char *const pipeline_phase_names[]={"owner.other", "poll.active", "
     "decode.gap", "gap.other_service", "output.blocked", "cache.restore", "cache.capture"};
 static const char *const diagnostic_buckets[]={"1-32", "33-128", "129-512", "513+"};
 static const char *const diagnostic_shapes[]={"full_chunk","remainder"};
-static const char *const completion_kinds[]={"empty_open","empty_closed","empty_no_reasoning","stop_token_known","stop_token_unknown"};
+static const char *const completion_kinds[]={"empty_open","empty_closed","empty_no_reasoning","stop_token_known","stop_token_unknown","whitespace_only"};
 static const char *completion_finish(lie_job_finish f){
     const char *names[]={"none","stop","length","cancel","invalid","backend"};
     return f>=LIE_FINISH_NONE&&f<=LIE_FINISH_BACKEND?names[f]:"unknown";
 }
-static void completion_counts(const lie_completion_info *i,uint64_t v[5]){
+static void completion_counts(const lie_completion_info *i,uint64_t v[6]){
     v[0]=i->empty_open;v[1]=i->empty_closed;v[2]=i->empty_no_reasoning;
     v[3]=i->stop_token_known;v[4]=i->stop_token_unknown;
+    v[5]=i->whitespace_only;
 }
 static void publish_completions(server *s,const lie_completion_info *i){
-    uint64_t v[5],old[5];completion_counts(i,v);completion_counts(&s->completions_seen,old);
-    for(unsigned k=0;k<5;++k)if(v[k]>old[k])
+    uint64_t v[6],old[6];completion_counts(i,v);completion_counts(&s->completions_seen,old);
+    for(unsigned k=0;k<6;++k)if(v[k]>old[k])
         (void)lie_counter_add(s->metrics,s->completion_counters[k],(double)(v[k]-old[k]));
     if(s->debug_completions&&i->retired_jobs!=s->completions_seen.retired_jobs){
         const lie_job_completion_info *r=&i->last;char token[32]="unavailable";
@@ -2059,15 +2125,15 @@ static void publish_completions(server *s,const lie_completion_info *i){
         printf("LIE completion: job %llu | finish %s | output %u | reasoning %u (%s) | close marker %s | pending close bytes %u | answer %s | stop string %s | terminal token %s | retired total %llu; latest snapshot\n",
             (unsigned long long)r->job_id,completion_finish(r->finish),r->output_tokens,r->reasoning_tokens,
             r->reasoning_open?"open":r->thinking?"closed":"disabled",r->close_seen?"seen":"not seen",
-            r->pending_close_bytes,r->has_answer?"present":"empty",r->stop_string?"matched":"none",token,
+            r->pending_close_bytes,r->answer_whitespace_only?"whitespace-only":r->has_answer?"present":"empty",r->stop_string?"matched":"none",token,
             (unsigned long long)i->retired_jobs);fflush(stdout);
     }
     s->completions_seen=*i;
 }
 static json_object *completions_json(const lie_completion_info *i){
-    json_object *j=json_object_new_object();uint64_t values[5];completion_counts(i,values);
+    json_object *j=json_object_new_object();uint64_t values[6];completion_counts(i,values);
     json_object_object_add(j,"retired_jobs",json_object_new_uint64(i->retired_jobs));
-    for(unsigned k=0;k<5;++k)json_object_object_add(j,completion_kinds[k],json_object_new_uint64(values[k]));
+    for(unsigned k=0;k<6;++k)json_object_object_add(j,completion_kinds[k],json_object_new_uint64(values[k]));
     json_object *last=NULL;
     if(i->last.retired){
         const lie_job_completion_info *r=&i->last;last=json_object_new_object();
@@ -2077,6 +2143,7 @@ static json_object *completions_json(const lie_completion_info *i){
 #undef COMPLETE_UINT
 #define COMPLETE_BOOL(name) json_object_object_add(last,#name,json_object_new_boolean(r->name))
         COMPLETE_BOOL(thinking);COMPLETE_BOOL(reasoning_open);COMPLETE_BOOL(close_seen);COMPLETE_BOOL(has_answer);COMPLETE_BOOL(stop_string);
+        COMPLETE_BOOL(answer_whitespace_only);
 #undef COMPLETE_BOOL
         json_object_object_add(last,"terminal_token",r->terminal_token>=0?json_object_new_int(r->terminal_token):NULL);
     }
@@ -2706,6 +2773,7 @@ static void closed(uv_handle_t *h) {
     return;
   if (c->writing || c->loan)
     abort();
+  debug_request_end(c);
   if (c->stored) {
     stored_request *r = c->stored;
     r->foreground = NULL;
@@ -2973,7 +3041,7 @@ static bool init_metrics(server *s) {
         lie_tag tag={"input_tokens",diagnostic_buckets[i]};
         if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->diagnostic_bucket[i][k]))return false;
     }
-    for(unsigned i=0;i<5;++i){
+    for(unsigned i=0;i<6;++i){
         spec=(lie_metric_spec){"llm.completion.observations","Natural-stop observations from the shared core","responses",LIE_COUNTER,NULL,0};
         lie_tag tag={"kind",completion_kinds[i]};
         if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->completion_counters[i]))return false;
@@ -3012,6 +3080,7 @@ int main(int argc, char **argv) {
   const char *host = "127.0.0.1", *management_host = "127.0.0.1";
   bool debug_timings=false;
   bool diagnostics=false,debug_pipeline=false,debug_loops=false,debug_completions=false;
+  const char *debug_request_dir=NULL;
   lie_loop_options loop_options;lie_loop_options_init(&loop_options);
   const char *model_id =
       lie_backend_is_synthetic() ? "cpu-test-fixture" : "qwen3.8-flash-next";
@@ -3059,7 +3128,7 @@ int main(int argc, char **argv) {
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
           "[--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms "
           "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] "
-          "[--loop-detection off|report|stop] [--loop-max-period 256] "
+          "[--debug-request-dir PRIVATE-DIRECTORY] [--loop-detection off|report|stop] [--loop-max-period 256] "
           "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
           "[--kv-cache-ram-mb 4096] "
@@ -3115,7 +3184,9 @@ int main(int argc, char **argv) {
       fputs("Missing option value\n", stderr);
       return 2;
     }
-    if(!strcmp(key,"--loop-detection")){
+    if(!strcmp(key,"--debug-request-dir")){
+      debug_request_dir=argv[++i];if(*debug_request_dir!='/')return 2;
+    }else if(!strcmp(key,"--loop-detection")){
       const char *mode=argv[++i];
       if(!strcmp(mode,"off"))loop_options.mode=LIE_LOOP_OFF;
       else if(!strcmp(mode,"report"))loop_options.mode=LIE_LOOP_REPORT;
@@ -3276,7 +3347,7 @@ int main(int argc, char **argv) {
           stderr);
     return 2;
   }
-  server s = {0};
+  server s = {.debug_request_fd=-1};
   s.records = lie_records_create(&record_options);
   if (!s.records)
     return 1;
@@ -3288,6 +3359,15 @@ int main(int argc, char **argv) {
   s.debug_loops=debug_loops||debug_pipeline;
   s.debug_completions=debug_completions||debug_pipeline;
   s.diagnostics_enabled=diagnostics;
+  if(debug_request_dir){
+    s.debug_request_fd=open(debug_request_dir,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
+    struct stat st;
+    if(s.debug_request_fd<0||fstat(s.debug_request_fd,&st)||st.st_uid!=geteuid()||(st.st_mode&077)){
+      fputs("Debug request directory must exist, be owner-only, and belong to the server user\n",stderr);
+      if(s.debug_request_fd>=0)close(s.debug_request_fd);
+      lie_records_destroy(s.records);return 2;
+    }
+  }
   s.inference_timeout_ns = (uint64_t)timeout_ms * 1000000;
   snprintf(s.instance, sizeof(s.instance), "%ld-%llu", (long)getpid(),
            (unsigned long long)s.started);
@@ -3377,5 +3457,6 @@ int main(int argc, char **argv) {
   if (s.worker)
     lie_worker_destroy(s.worker);
   lie_metrics_destroy(s.metrics);
+  if(s.debug_request_fd>=0)close(s.debug_request_fd);
   return rc ? 1 : 0;
 }
