@@ -3,9 +3,9 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **39 checked, 21 open**. Two checks expose previously
+Current checklist: **40 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
-the final-row, sampler, HC prompt-dispatch, router/MoE and text
+the decode/timing/prompt-join, final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
 chunk/merge check uses an earlier direct original/native CUDA operator
 comparison as well as source correspondence; it does not qualify the full
@@ -47,6 +47,16 @@ values, intermediate State/logits, other shapes and matched performance; no
 completion count is added by this partial source correction.
 [Source/build/smoke receipt](../benchmarks/2026-10-10/hc-bshared-source-smoke.json).
 
+The comparison client's mixed C1 round now reads and publishes completed
+decode samples, calls the prompt timing update, then joins and publishes
+finished prompt samples. Terminal decode slots retire after that join so the
+sampler can still read the round. This matches the pinned `MultiDecoder.round`
+control order at source level; the focused C17 client-object compile and two
+HOST sampler/client tests pass in ordinary and ASan/UBSan builds. The fixture
+now accepts the core's queued-acceptance `IDLE` phase and reads decode samples
+before prompt join. Mixed-request execution and timing parity are still open.
+[Source-order receipt](../benchmarks/2026-10-10/c1-sample-timing-source.json).
+
 The previous queued-successor update (`95592392`): the collective publishes its
 accepted round after the ordered GDN commit/event is queued, retains that
 cycle's ticket, table loans and fault result, and permits the next cohort to
@@ -66,6 +76,7 @@ runtime qualifications still open):
 
 | Commit | Checked item | Remaining gate |
 | --- | --- | --- |
+| Current source checkpoint | C1 decode publication, timing update and prompt join order in the comparison client | Multi-request GPU witness, matched scheduling choices and timing |
 | `2698a2dd` | Native selected CUDA benchmark build and focused HOST CTest/ASan/UBSan | Original-weight values, GPU faults, HTTP protocol and matched performance |
 | Source review after `621288b6` | Interior kept-point snapshot, prefix fork/copy and MTP resume source order | Current-build successful reuse, mixed resume, cancellation and numerical values |
 | `621288b6` | Source ownership for old GDN failure, dependent successor, cancel and retryable checked close | Current-build GPU fault injection, loan/FD retirement and numerical outcomes |
@@ -238,6 +249,15 @@ and the text frontend on their separate tracks.
   benchmark, matching patched `MultiDecoder.round` (`4e886be9`). This closes
   the source control-flow substep; a current multi-request execution witness
   is still required for the prompt-ordering item above.
+- [x] Publish C1 decode samples, update the mixed-round timing estimate, then
+  join and publish finished prompt samples in the comparison client. Pinned
+  `MultiDecoder.round` calls `s.take` for decode before `_timed` and `_joined`.
+  Native device sampling reads the checked decode prefix before prompt join;
+  both sampling modes call `prompt_timed` after decode publication and before
+  prompt sampling. Terminal decode slots retire only after join, preserving
+  sampler ownership. The focused C17 client-object compile and two HOST
+  sampler/client tests pass in ordinary and ASan/UBSan builds. This is a
+  source-control mark, not a multi-request GPU or timing witness.
 - [x] Match the selected mixed-layer source order for two or more active
   streams. `compute_mixed` embeds decode then prompt rows, runs decode and
   prompt pre-MoE separately per layer, appends decode `mixed` after the

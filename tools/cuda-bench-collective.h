@@ -144,43 +144,63 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
             }
         } while(snapshot.phase!=LIE_QCOL_IDLE);
         if(device_sample) {
-            COLLECT(lie_cuda_qwen_collective_sample_join_begin(*owner,&error),"original prompt sampling");
-            for(;;) {
-                COLLECT(lie_cuda_qwen_collective_snapshot(*owner,&snapshot,&error),"prompt sampling progress");
-                if(snapshot.phase==LIE_QCOL_IDLE)break;
-                COLLECT(lie_cuda_qwen_collective_step(*owner,&error),"prompt sampling step");
-                if(interrupted || now_ns()-start>(uint64_t)o->timeout*1000000000) {status=interrupted?130:124;goto done;}
-                struct pollfd fd={lie_cuda_qwen_collective_fd(*owner),POLLIN,0};if(wait_for(&fd,1,10)<0) {status=3;goto done;}
-            }
+            /* MultiDecoder.round consumes and emits decode samples before
+             * _timed, then _joined samples prompt endings. Preserve that
+             * boundary even when both roles shared the same forward. */
             const lie_cuda_qwen_collective_sample *picks;uint32_t picked;
-            COLLECT(lie_cuda_qwen_collective_sample_get(*owner,&picks,&picked,&error),"completed original sampling");
-            if(picked!=sn){status=3;goto done;}
+            COLLECT(lie_cuda_qwen_collective_sample_get(*owner,&picks,&picked,&error),"completed decode sampling");
+            if(picked!=role_rows[0]){status=3;goto done;}
             uint32_t seen=0;
             for(uint32_t j=0;j<picked;++j) {
+                if(picks[j].slot>=plan->collective.slots){status=3;goto done;}
                 uint32_t i=user_for_slot[picks[j].slot];
-                if(i>=o->users || (seen&(1u<<i)) || picks[j].token<0 || (uint32_t)picks[j].token>=c->vocab || picks[j].position!=sample_positions[i]){status=3;goto done;}
+                if(i>=o->users || slot_role[i]!=0 || (seen&(1u<<i)) || picks[j].token<0 ||
+                   (uint32_t)picks[j].token>=c->vocab || picks[j].position!=sample_positions[i]){status=3;goto done;}
                 seen|=1u<<i;sampled_tokens[i]=picks[j].token;
             }
         }
-        uint64_t published=now_ns()-start;uint32_t timed=0;
-        for(uint32_t j=0;j<sn;++j) {uint32_t i=sample_slots[j];int32_t token;
-            if(slot_role[i]==1 && role_rows[0] && !timed) {
-                COLLECT(lie_cuda_qwen_collective_prompt_timed(*owner,now_ns()-round_start,&error),"original mixed round timing");timed=1;
+        uint32_t pending_reset[BENCH_USERS]={0};
+        for(uint32_t role=0;role<2;++role) {
+            if(role && device_sample) {
+                COLLECT(lie_cuda_qwen_collective_sample_join_begin(*owner,&error),"original prompt sampling");
+                for(;;) {
+                    COLLECT(lie_cuda_qwen_collective_snapshot(*owner,&snapshot,&error),"prompt sampling progress");
+                    if(snapshot.phase==LIE_QCOL_IDLE)break;
+                    COLLECT(lie_cuda_qwen_collective_step(*owner,&error),"prompt sampling step");
+                    if(interrupted || now_ns()-start>(uint64_t)o->timeout*1000000000) {status=interrupted?130:124;goto done;}
+                    struct pollfd fd={lie_cuda_qwen_collective_fd(*owner),POLLIN,0};if(wait_for(&fd,1,10)<0) {status=3;goto done;}
+                }
+                const lie_cuda_qwen_collective_sample *picks;uint32_t picked;
+                COLLECT(lie_cuda_qwen_collective_sample_get(*owner,&picks,&picked,&error),"completed original sampling");
+                if(picked!=sn){status=3;goto done;}
+                uint32_t seen=0;
+                for(uint32_t j=0;j<picked;++j) {
+                    if(picks[j].slot>=plan->collective.slots){status=3;goto done;}
+                    uint32_t i=user_for_slot[picks[j].slot];
+                    if(i>=o->users || (seen&(1u<<i)) || picks[j].token<0 || (uint32_t)picks[j].token>=c->vocab ||
+                       picks[j].position!=sample_positions[i] || (slot_role[i]==0 && sampled_tokens[i]!=picks[j].token)){status=3;goto done;}
+                    seen|=1u<<i;sampled_tokens[i]=picks[j].token;
+                }
             }
-            if(device_sample)token=sampled_tokens[i];
-            else COLLECT(lie_sampler_bf16(sampler,(uint16_t *)sample_host+(size_t)i*c->vocab,c->vocab,sample_positions[i],&token,&error),"host sampling");
-            if(!counts[i])prefill_ns[i]=published;
-            uint32_t eos=0;
-            if(!o->ignore_eos)for(uint32_t k=0;k<c->eos_count;++k)eos|=token==(int32_t)c->eos[k];
-            /* Stream.take appends and emits the terminal EOS before it marks
-             * the request done. Keep that physical ID in comparison output. */
-            outputs[(size_t)i*o->outputs+counts[i]]=token;
-            times[(size_t)i*o->outputs+counts[i]]=published;
-            next[i]=token;++counts[i];
-            positions[i]=snapshot.positions[slot[i]];
-            if(counts[i]==limits[i] || eos) {done[i]=1;finish[i]=eos?1:2;end_ns[i]=published;++finished;COLLECT(lie_cuda_qwen_collective_reset(*owner,slot[i],&error),"completed slot retirement");}
+            uint64_t published=now_ns()-start;
+            for(uint32_t j=0;j<sn;++j) {uint32_t i=sample_slots[j];int32_t token;
+                if(slot_role[i]!=role)continue;
+                if(device_sample)token=sampled_tokens[i];
+                else COLLECT(lie_sampler_bf16(sampler,(uint16_t *)sample_host+(size_t)i*c->vocab,c->vocab,sample_positions[i],&token,&error),"host sampling");
+                if(!counts[i])prefill_ns[i]=published;
+                uint32_t eos=0;
+                if(!o->ignore_eos)for(uint32_t k=0;k<c->eos_count;++k)eos|=token==(int32_t)c->eos[k];
+                /* Stream.take appends and emits the terminal EOS before it
+                 * marks the request done. Retire its slot after _joined. */
+                outputs[(size_t)i*o->outputs+counts[i]]=token;
+                times[(size_t)i*o->outputs+counts[i]]=published;
+                next[i]=token;++counts[i];
+                positions[i]=snapshot.positions[slot[i]];
+                if(counts[i]==limits[i] || eos) {done[i]=1;finish[i]=eos?1:2;end_ns[i]=published;++finished;pending_reset[i]=1;}
+            }
+            if(!role && role_rows[0])COLLECT(lie_cuda_qwen_collective_prompt_timed(*owner,now_ns()-round_start,&error),"original decode/mixed round timing");
         }
-        if(role_rows[0] && !timed)COLLECT(lie_cuda_qwen_collective_prompt_timed(*owner,now_ns()-round_start,&error),"original decode round timing");
+        for(uint32_t i=0;i<o->users;++i)if(pending_reset[i])COLLECT(lie_cuda_qwen_collective_reset(*owner,slot[i],&error),"completed slot retirement");
         uint32_t waiting=0,ready_slots[BENCH_USERS],joined_live=0;
         for(uint32_t i=0;i<o->users;++i)waiting+=!done[i] && !admitted[i];
         COLLECT(lie_cuda_qwen_collective_decode_select(*owner,ready_slots,BENCH_USERS,&joined_live,&error),"joined live selection");

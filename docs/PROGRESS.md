@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## C1 decode and prompt join source order — 2026-10-10
+
+The comparison client's mixed C1 round now publishes decode samples before
+updating the round-time estimate, then joins and publishes finished prompt
+samples, matching the pinned patched `MultiDecoder.round` control order.
+Terminal decode slots retire after prompt join to preserve the sampler's
+round data. The focused C17 client-object compile exits 0. The sampling fixture
+now accepts queued acceptance's immediate `IDLE` state and checks that decode
+samples remain readable before prompt join; two focused HOST tests pass in
+ordinary and ASan/UBSan builds (LeakSanitizer disabled under ptrace). This checks one
+source-control substep; mixed-request GPU execution, scheduling decisions and
+timing parity remain open. The [active roadmap](ALGORITHM-PARITY.md) is now
+**40 checked, 21 open**.
+[Receipt](../benchmarks/2026-10-10/c1-sample-timing-source.json).
+
 ## Selected HC decode B shared transport — 2026-10-10
 
 The pinned patched TensorFold decode converts each affine4 B group into a
