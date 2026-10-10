@@ -9625,3 +9625,23 @@ SSH endpoint refused the connection during a read-only preflight. No GPU job,
 model load or `.157` access occurred. The next required evidence is the fixture
 and canonical 2K C1/TG128/cache0 original-Q2 performance measurement on `.155`;
 do not infer a benefit from the launch reduction or compile result.
+
+### GLM Kyojin attention-apply / FFN-mix fusion import — 2026-10-10
+
+Added Kyojin's single-chunk `hc_pf_apply_mix_norm_1pass` idea to the owned
+prefill graph. For batches of at least512 rows, the fused kernel reads the
+previous attention mHC coefficients, computes each expanded stream on demand,
+projects those values through the original BF16 FFN mHC matrix, updates the
+split coefficients in place, then collapses and applies the FFN consumer RMS.
+The graph bypasses the 16K expanded-attention write/read and the separate FFN
+mix/norm launches. Smaller batches retain the existing route; the new path
+remains behind `LIE_GLM53_HC_FUSED_PREFILL` and runs only when its chunk planner
+selects one projection chunk.
+
+The synthetic A/B fixture now compares the full previous sequence
+`attention expand → FFN mHC mix/collapse/RMS` with the fused call at2048 rows.
+Its numerical deltas are diagnostic only. The candidate HIP build and benchmark
+link pass after wiring. No GPU execution or original-model performance claim
+is recorded: `.155` was unreachable in the last read-only probe, and `.157` is
+outside this GLM work window. The combined fixture and the canonical 2K C1
+performance request remain for an admitted `.155` run.

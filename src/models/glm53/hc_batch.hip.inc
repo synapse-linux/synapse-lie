@@ -196,6 +196,101 @@ __global__ static void hc_fused_onepass(float *out,float *split,const float *res
         out[(size_t)token*4096+d]=v*inv_norm*norm[d];
     }
 }
+/* Kyojin's single-chunk apply+next-mix fusion. The previous attention split
+ * is copied to shared memory before the same per-token split row is replaced
+ * by the FFN mHC coefficients. Expanded streams are computed on demand, so
+ * no 16K intermediate is written or reread. */
+__global__ static void hc_apply_fused_onepass(float *out,float *split,
+    const float *residual,const float *block,const unsigned char *fn,
+    const float *scale,const float *base,const float *norm) {
+    const unsigned token=blockIdx.x,tid=threadIdx.x,lane=tid&31,warp=tid>>5;
+    __shared__ float apply_coeff[24],projection_waves[2][25];
+    __shared__ float mix[24],coeff[24],rms_waves[8],inv_norm;
+    if(!tid)for(unsigned j=0;j<24;++j)apply_coeff[j]=split[(size_t)token*24+j];
+    __syncthreads();
+    if(tid<64) {
+        float acc[25];
+#pragma unroll
+        for(unsigned j=0;j<25;++j)acc[j]=0.0f;
+        for(unsigned c=tid;c<4096;c+=64) {
+            const unsigned h=c/1024,d=(c%1024)*4;
+            const size_t row=(size_t)token*16384+d;
+            float4 old[4];
+#pragma unroll
+            for(unsigned g=0;g<4;++g)
+                old[g]=*reinterpret_cast<const float4 *>(residual+row+(size_t)g*4096);
+            const float4 y=*reinterpret_cast<const float4 *>(block+(size_t)token*4096+d);
+            float4 v=make_float4(y.x*apply_coeff[4+h],y.y*apply_coeff[4+h],
+                y.z*apply_coeff[4+h],y.w*apply_coeff[4+h]);
+#pragma unroll
+            for(unsigned g=0;g<4;++g) {
+                const float k=apply_coeff[8+g*4+h];
+                v.x=fmaf(k,old[g].x,v.x);v.y=fmaf(k,old[g].y,v.y);
+                v.z=fmaf(k,old[g].z,v.z);v.w=fmaf(k,old[g].w,v.w);
+            }
+            acc[24]=fmaf(v.x,v.x,acc[24]);acc[24]=fmaf(v.y,v.y,acc[24]);
+            acc[24]=fmaf(v.z,v.z,acc[24]);acc[24]=fmaf(v.w,v.w,acc[24]);
+#pragma unroll
+            for(unsigned j=0;j<24;++j) {
+                const float4 w=hc_fused_bf16x4(fn,j,c);
+                acc[j]+=fmaf(v.x,w.x,fmaf(v.y,w.y,fmaf(v.z,w.z,v.w*w.w)));
+            }
+        }
+#pragma unroll
+        for(unsigned j=0;j<25;++j) {
+            float v=warp_sum_f32(acc[j]);
+            if(!lane)projection_waves[warp][j]=v;
+        }
+    }
+    __syncthreads();
+    if(!tid) {
+        float sums[25];
+        for(unsigned j=0;j<25;++j)sums[j]=projection_waves[0][j]+projection_waves[1][j];
+        float inv=rsqrtf(sums[24]/16384.0f+1.0e-5f);
+        for(unsigned j=0;j<24;++j)mix[j]=sums[j]*inv;
+        hc_coefficients(coeff,mix,scale,base);
+        for(unsigned j=0;j<24;++j)split[(size_t)token*24+j]=coeff[j];
+    }
+    __syncthreads();
+    const float *r=residual+(size_t)token*16384;
+    const float *y=block+(size_t)token*4096;
+    float local_sq=0.0f;
+    if(tid<256)for(unsigned d=tid;d<4096;d+=256) {
+        float collapsed=0.0f;
+#pragma unroll
+        for(unsigned h=0;h<4;++h) {
+            float v=y[d]*apply_coeff[4+h];
+#pragma unroll
+            for(unsigned g=0;g<4;++g)
+                v=fmaf(apply_coeff[8+g*4+h],r[(size_t)g*4096+d],v);
+            collapsed+=v*coeff[h];
+        }
+        local_sq=fmaf(collapsed,collapsed,local_sq);
+    }
+    if(tid<256) {
+        const float wave=warp_sum_f32(local_sq);
+        if(!lane)rms_waves[warp]=wave;
+    }
+    __syncthreads();
+    if(!tid) {
+        float total=0.0f;
+        for(unsigned w=0;w<8;++w)total+=rms_waves[w];
+        inv_norm=rsqrtf(total/4096.0f+1.0e-5f);
+    }
+    __syncthreads();
+    if(tid<256)for(unsigned d=tid;d<4096;d+=256) {
+        float collapsed=0.0f;
+#pragma unroll
+        for(unsigned h=0;h<4;++h) {
+            float v=y[d]*apply_coeff[4+h];
+#pragma unroll
+            for(unsigned g=0;g<4;++g)
+                v=fmaf(apply_coeff[8+g*4+h],r[(size_t)g*4096+d],v);
+            collapsed+=v*coeff[h];
+        }
+        out[(size_t)token*4096+d]=collapsed*inv_norm*norm[d];
+    }
+}
 __global__ static void hc_fused_finalize(float *out,float *split,const float *residual,
     const float *partials,uint32_t chunks,const float *scale,const float *base,
     const float *norm) {
@@ -234,6 +329,40 @@ __global__ static void hc_fused_finalize(float *out,float *split,const float *re
         y[d]=v*inv_norm*norm[d];
     }
 }
+#if LIE_GLM53_HC_FUSED_PREFILL
+extern "C" lie_status lie_glm53_gpu_hc_apply_fused_prefill(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *split,
+    const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *block,
+    const lie_glm53_gpu_buffer *fn,const lie_glm53_gpu_buffer *scale,
+    const lie_glm53_gpu_buffer *base,const lie_glm53_gpu_buffer *norm,
+    uint32_t tokens,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    if(!tokens || tokens>2048)
+        return fail(e,LIE_INVALID,"Invalid fused mHC apply token count");
+    uint32_t target=512u/tokens;
+    if(!target)target=1;if(target>128)target=128;
+    uint32_t target_cols=(16384u+target-1)/target;
+    uint32_t chunk_cols=((target_cols+255u)/256u)*256u;
+    uint32_t chunks=(16384u+chunk_cols-1)/chunk_cols;
+    if(chunks!=1)return fail(e,LIE_UNSUPPORTED,"Fused mHC apply requires one projection chunk");
+    const lie_glm53_gpu_buffer *b[]={out,split,residual,block,fn,scale,base,norm};
+    const size_t bytes[]={tokens*16384ull,tokens*96ull,tokens*65536ull,
+        tokens*16384ull,24ull*16384ull*2ull,12ull,96ull,4096ull*4ull};
+    for(unsigned i=0;i<8;++i) {
+        const uintptr_t alignment=(i==0 || i==2 || i==3)?15u:(i==4?7u:3u);
+        if(!has(g,b[i],bytes[i],i<2) ||
+           (reinterpret_cast<uintptr_t>(b[i]->data)&alignment) ||
+           overlaps(b[i],g->routes_buffer))
+            return fail(e,LIE_INVALID,"Invalid fused mHC apply extent");
+        for(unsigned j=0;j<i;++j)if(overlaps(b[i],b[j]))
+            return fail(e,LIE_INVALID,"Aliased fused mHC apply buffers");
+    }
+    hipLaunchKernelGGL(hc_apply_fused_onepass,dim3(tokens),dim3(288),0,g->stream,
+        out->data,split->data,residual->data,block->data,
+        reinterpret_cast<const unsigned char *>(fn->data),scale->data,base->data,norm->data);
+    return complete(g,e);
+}
+#endif
 #endif
 extern "C" lie_status lie_glm53_gpu_hc_pre_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *split,const lie_glm53_gpu_buffer *mix,

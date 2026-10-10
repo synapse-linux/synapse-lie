@@ -29,6 +29,14 @@ fixture reports latency and numerical delta without using output agreement as
 a performance gate. HIP builds and C17 workspace tests pass; original-model
 performance has not yet been measured.
 
+For single-chunk batches of at least 512 rows, the same opt-in now also fuses
+attention-site stream expansion with the following FFN-site mHC projection,
+collapse and consumer RMS. It avoids materializing and rereading the expanded
+16K attention result and removes the separate FFN mix/norm launches. A synthetic
+whole-sequence A/B fixture is prepared; it reports timing and output deltas,
+with no numerical pass threshold. Neither synthetic nor original-model GPU
+execution has yet been recorded for this inter-site path.
+
 ## Current composed checkpoint: 2K on localhost `.155`
 
 The recent fused-KDA control/candidate pair used a partial profile: IQ2
@@ -385,7 +393,7 @@ wave ON and reproduces the measured executable byte-for-byte.
 | Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point. Staged fusion has one-shot matched 2K/16K/128K results above. | Keep fusion selectable and default OFF pending repetition or a measured composite; its 16K and 128K total-time effects are mixed. Retain standalone kernels as the control and keep decode separate. |
 | DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep score/refinement policies independently selectable; retain split-key as a measured alternative, and compose the default wave scorer with selected prefill imports before final integration/task evaluation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
-| mHC / residual operations | Owned graph and decode numerical ports; opt-in Kyojin two-pass fused prefill now connected | Measure the fused path on canonical 2K C1 before deciding whether it belongs in the composed default; keep decode and original BF16 weights unchanged. |
+| mHC / residual operations | Owned graph and decode numerical ports; opt-in Kyojin one-pass/two-pass fused mHC and single-chunk attention-apply→FFN-mix fusion are connected | Measure the composed path on canonical 2K C1; keep decode and original BF16 weights unchanged. |
 | GLM MTP | Original embedded layer45, target capture/replay, GPU-side shifted-prompt cache priming, one-position predictor forward, verified greedy burst/correction/bonus and predictor reconciliation are source-connected to the existing ABI; draft and verification greedy reductions run on GPU | Two original-model C1 screens at2K show no TG benefit over the saved AR sample. Moving argmax off-host reduced transfer volume but TG was4.945 tok/s versus10.431 AR; target-state restore/replay remains the larger source-level cost. Keep opt-in; require a no-replay design or phase attribution before another MTP model run. |
 
 The starting KDA finding is verified from the **actual saved build and link
