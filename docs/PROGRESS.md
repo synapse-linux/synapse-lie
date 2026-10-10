@@ -9218,3 +9218,22 @@ This is a source checkpoint, not a qualification: no build, integration test,
 model test or GPU run was performed. The next stage remains the grouped final
 build/integration bundle after the remaining source imports, with task checks
 reported separately from performance and never used as a performance veto.
+
+## GLM MTP host integration bundle — 2026-10-10 UTC
+
+The grouped host build found that the provider referenced a missing tracked
+`lie/mtp.h` contract. Adding the LIE-owned public MTP ABI then exposed a
+duplicate predictor-tail checkpoint name, a missing forward declaration for
+the batched cache-prime routine, and missing fake-GPU stubs in the session
+lifetime fixture. The provider contract fixture now covers complete three
+draft acceptance plus bonus, mismatch correction, EOS suppression, the
+single-token API, stop at the final prompt frontier, and pre-cancelled decode.
+The host C17 executor, actual session source and batch graph compile; the
+focused executor, session-lifetime and batch-graph tests pass 3/3 under
+ASan/UBSan. LeakSanitizer is disabled for this CTest invocation because its
+runtime reports that it cannot operate under `ptrace`; this does not disable
+ASan or UBSan. The fixture uses literal mock logits and fake GPU handles and
+does not execute the MTP session's GPU checkpoint/replay path. No HIP build,
+model run, task-quality check or performance test was made. Failed commands and
+their exit codes are retained in
+[`glm53-mtp-host-bundle-20261010-r1.json`](../evidence/glm53-mtp-host-bundle-20261010-r1.json).

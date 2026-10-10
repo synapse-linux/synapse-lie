@@ -4,22 +4,32 @@
 #define _XOPEN_SOURCE 700
 #include "lie/glm53_session.h"
 #include "lie/glm53_tokenizer.h"
+#include "lie/mtp.h"
 #include <pthread.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-struct lie_glm53_session {unsigned position, cancelled;};
+#include <unistd.h>
+struct lie_glm53_session {
+    unsigned position, cancelled, mtp, predictor_position, pending_valid;
+    int32_t pending_token;
+    unsigned target_checkpoint, target_pending, predictor_checkpoint, predictor_active;
+};
 struct lie_glm53_model {unsigned unused;};
 struct lie_glm53_tokenizer {unsigned unused;};
 struct lie_gguf_catalog {unsigned unused;};
 static struct lie_glm53_model weights;
 static struct lie_glm53_tokenizer tokenizer;
 static struct lie_gguf_catalog catalog;
-static const lie_glm53_info info={.vocab=8,.all_weights_bytes=123456};
+static const lie_glm53_info info={.vocab=8,.all_weights_bytes=123456,.ar_ready=1,.mtp_ready=1};
 static unsigned checks,steps,opens,closes,live_sessions,tokenizer_calls;
 static unsigned prefill_steps,decode_steps;
 static unsigned prefill_calls;
+static int32_t mtp_proposals[3],mtp_target_after[3],mtp_extra_after;
+static unsigned mtp_step_count,mtp_capture_count,mtp_reconciled_count;
+static int32_t mtp_reconciled_tokens[4];
+static float mtp_reconciled_hidden[4];
 static unsigned fail_on_step;
 static int failure,stop_next,cancel_on_step;
 static void *library_stack;
@@ -64,6 +74,11 @@ lie_status lie_glm53_session_open(const lie_glm53_model *m,uint32_t context,lie_
     if(failure==3)return LIE_BACKEND_FAILED;
     *out=calloc(1,sizeof(**out));CHECK(*out!=NULL);++live_sessions;return LIE_OK;
 }
+lie_status lie_glm53_session_open_mtp(const lie_glm53_model *m,uint32_t context,lie_glm53_session **out,lie_error *e){
+    lie_status status=lie_glm53_session_open(m,context,out,e);
+    if(status==LIE_OK)(*out)->mtp=1;
+    return status;
+}
 lie_status lie_glm53_session_close(lie_glm53_session **s,lie_error *e){
     (void)e;if(!s || !*s)return LIE_OK;free(*s);*s=NULL;++closes;--live_sessions;return LIE_OK;
 }
@@ -75,6 +90,7 @@ lie_status lie_glm53_session_step_phase(lie_glm53_session *s,lie_glm53_phase pha
     if(s->cancelled)return LIE_CANCELLED;
     static const float fixture[]={0,0,2,0,0,0,0,0};memcpy(out,fixture,sizeof(fixture));
     if(stop_next){out[7]=3;stop_next=0;}++s->position;
+    if(s->mtp){s->pending_valid=1;s->pending_token=token;s->predictor_position=s->position-1;}
     if(cancel_on_step)lie_sequence_cancel(shared);
     return LIE_OK;
 }
@@ -88,10 +104,130 @@ lie_status lie_glm53_session_prefill(lie_glm53_session *s,const int32_t *tokens,
     }
     return LIE_OK;
 }
+static void mtp_set_logits(float *out,size_t capacity,int32_t best){
+    for(size_t i=0;i<capacity;++i)out[i]=-8.0f;
+    if(best>=0 && (size_t)best<capacity)out[best]=8.0f;
+}
+lie_status lie_glm53_session_mtp_draft_begin(lie_glm53_session *s,lie_error *e){
+    (void)e;CHECK(s&&s->mtp&&!s->predictor_active);s->predictor_active=1;
+    s->predictor_checkpoint=s->predictor_position;mtp_step_count=0;return LIE_OK;
+}
+lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
+    const float *input_hidden,size_t input_hidden_count,float *logits,
+    size_t logits_capacity,float *output_hidden,size_t output_hidden_count,lie_error *e){
+    (void)e;CHECK(s&&s->predictor_active&&logits&&output_hidden);
+    CHECK(logits_capacity==154880&&output_hidden_count==4096);
+    if(!mtp_step_count){CHECK(!input_hidden&&!input_hidden_count&&s->pending_valid&&token==s->pending_token);}
+    else CHECK(input_hidden&&input_hidden_count>=4096&&token==mtp_proposals[mtp_step_count-1]);
+    mtp_set_logits(logits,logits_capacity,mtp_proposals[mtp_step_count]);
+    for(size_t i=0;i<output_hidden_count;++i)output_hidden[i]=(float)(mtp_step_count+1u);
+    s->pending_valid=0;++s->predictor_position;++mtp_step_count;return LIE_OK;
+}
+lie_status lie_glm53_session_prefill_mtp_capture(lie_glm53_session *s,
+    const int32_t *tokens,size_t count,float *position_logits,size_t logits_capacity,
+    float *target_hidden,size_t hidden_capacity,lie_error *e){
+    (void)e;CHECK(s&&s->mtp&&tokens&&count&&position_logits&&target_hidden);
+    CHECK(!s->target_pending&&logits_capacity>=count*8&&hidden_capacity>=count*4096);
+    s->target_checkpoint=s->position;s->target_pending=(unsigned)count;
+    for(size_t row=0;row<count;++row){
+        int32_t best=count==1?mtp_extra_after:mtp_target_after[row];
+        mtp_set_logits(position_logits+row*8,8,best);
+        for(size_t i=0;i<4096;++i)target_hidden[row*4096+i]=(float)(tokens[row]+10);
+    }
+    s->position+=(unsigned)count;++mtp_capture_count;return LIE_OK;
+}
+lie_status lie_glm53_session_mtp_commit_prefix(lie_glm53_session *s,
+    uint32_t accepted,lie_error *e){
+    (void)e;CHECK(s&&s->mtp&&s->target_pending&&accepted<=s->target_pending);
+    s->position=s->target_checkpoint+accepted;s->target_pending=0;return LIE_OK;
+}
+lie_status lie_glm53_session_mtp_reconcile_verified(lie_glm53_session *s,
+    const int32_t *tokens,size_t count,const float *hidden,size_t hidden_count,lie_error *e){
+    (void)e;CHECK(s&&s->mtp&&s->predictor_active&&!s->target_pending);
+    CHECK(count<=4&&hidden_count>=count*4096&&(!count||(tokens&&hidden)));
+    CHECK(s->position==s->predictor_checkpoint+1u+count);
+    mtp_reconciled_count=(unsigned)count;
+    for(size_t i=0;i<count;++i){mtp_reconciled_tokens[i]=tokens[i];mtp_reconciled_hidden[i]=hidden[i*4096];}
+    s->predictor_position=s->position-1u;s->pending_valid=count!=0;
+    if(count)s->pending_token=tokens[count-1];
+    s->predictor_active=0;return s->cancelled?LIE_CANCELLED:LIE_OK;
+}
 void lie_glm53_session_cancel(lie_glm53_session *s){if(s)s->cancelled=1;}
 static lie_model *model(lie_error *e,unsigned context,unsigned chunk){
     lie_model *m=NULL;lie_model_options o={LIE_EXECUTOR_ABI,sizeof(o),context,chunk};
     CHECK(lie_backend_open("synthetic-only",&o,&m,e)==LIE_OK && m);return m;
+}
+static void mtp_reset(void){
+    memset(mtp_proposals,0,sizeof(mtp_proposals));
+    memset(mtp_target_after,0,sizeof(mtp_target_after));
+    mtp_extra_after=4;mtp_step_count=mtp_capture_count=mtp_reconciled_count=0;
+    memset(mtp_reconciled_tokens,0,sizeof(mtp_reconciled_tokens));
+    memset(mtp_reconciled_hidden,0,sizeof(mtp_reconciled_hidden));
+}
+static void mtp_prepare(lie_error *e,lie_model **m,lie_sequence **s){
+    char path[]="/tmp/lie-glm53-mtp-contract-XXXXXX";
+    int fd=mkstemp(path);CHECK(fd>=0);CHECK(close(fd)==0);
+    lie_model_options o={LIE_EXECUTOR_ABI,sizeof(o),32,8};
+    CHECK(lie_backend_open_mtp(path,&o,1,path,0,m,e)==LIE_OK && *m);
+    CHECK(unlink(path)==0);
+    lie_model_info model_info;lie_mtp_info mtp_info;
+    CHECK(lie_model_get_info(*m,&model_info,e)==LIE_OK && model_info.speculative_supported==1);
+    CHECK(lie_model_mtp_info(*m,&mtp_info,e)==LIE_OK && mtp_info.max_draft_tokens==3 &&
+          mtp_info.max_output_tokens==4 && !mtp_info.prefix_state_supported);
+    CHECK(lie_sequence_create(*m,s,e)==LIE_OK && *s);
+    int32_t prompt[]={1,2,3};CHECK(lie_sequence_prefill(*s,prompt,3,e)==LIE_OK);
+}
+static void mtp_close(lie_error *e,lie_model **m,lie_sequence **s){
+    CHECK(lie_sequence_close(s,e)==LIE_OK && !*s);
+    CHECK(lie_model_close(m,e)==LIE_OK && !*m);
+}
+static void mtp_contract_tests(lie_error *e){
+#if LIE_GLM53_BATCH_PREFILL
+    lie_model *m=NULL;lie_sequence *s=NULL;lie_mtp_outcome out;uint32_t limit;
+    mtp_reset();mtp_proposals[0]=mtp_proposals[1]=mtp_proposals[2]=2;
+    mtp_target_after[0]=mtp_target_after[1]=2;mtp_target_after[2]=4;mtp_extra_after=5;
+    mtp_prepare(e,&m,&s);limit=4;
+    CHECK(lie_sequences_decode_mtp(&s,&limit,1,&out,e)==LIE_OK);
+    CHECK(out.status==LIE_OK&&out.emitted==4&&!out.stop&&out.drafted==3&&out.accepted==3&&out.position==7);
+    CHECK(out.tokens[0]==2&&out.tokens[1]==2&&out.tokens[2]==2&&out.tokens[3]==4);
+    CHECK(mtp_reconciled_count==4&&mtp_reconciled_tokens[3]==4);
+    CHECK(mtp_reconciled_hidden[0]==12&&mtp_reconciled_hidden[3]==14);
+    mtp_close(e,&m,&s);
+
+    mtp_reset();mtp_proposals[0]=2;mtp_proposals[1]=1;mtp_proposals[2]=2;
+    mtp_target_after[0]=3;mtp_target_after[1]=2;mtp_target_after[2]=2;mtp_extra_after=6;
+    mtp_prepare(e,&m,&s);limit=4;
+    CHECK(lie_sequences_decode_mtp(&s,&limit,1,&out,e)==LIE_OK);
+    CHECK(out.emitted==2&&!out.stop&&out.drafted==3&&out.accepted==1&&out.position==5);
+    CHECK(out.tokens[0]==2&&out.tokens[1]==3&&mtp_reconciled_count==2);
+    CHECK(mtp_reconciled_hidden[0]==12&&mtp_reconciled_hidden[1]==13);
+    mtp_close(e,&m,&s);
+
+    mtp_reset();mtp_proposals[0]=2;mtp_proposals[1]=7;mtp_proposals[2]=1;
+    mtp_target_after[0]=7;mtp_target_after[1]=2;mtp_target_after[2]=2;
+    mtp_prepare(e,&m,&s);limit=4;
+    CHECK(lie_sequences_decode_mtp(&s,&limit,1,&out,e)==LIE_OK);
+    CHECK(out.emitted==1&&out.stop&&out.drafted==2&&out.accepted==1&&out.position==4);
+    CHECK(out.tokens[0]==2&&mtp_reconciled_count==1&&mtp_reconciled_tokens[0]==2);
+    mtp_close(e,&m,&s);
+
+    mtp_reset();mtp_prepare(e,&m,&s);lie_decode_result single={0};
+    CHECK(lie_sequence_decode(s,&single,e)==LIE_OK&&single.emitted==1&&single.token==2&&single.position==4);
+    CHECK(mtp_reconciled_count==1&&mtp_reconciled_tokens[0]==2);
+    mtp_close(e,&m,&s);
+
+    mtp_reset();mtp_prepare(e,&m,&s);int32_t stop_frontier[]={1,2,3,4};
+    stop_next=1;CHECK(lie_sequence_prefill(s,stop_frontier,4,e)==LIE_OK);limit=4;
+    CHECK(lie_sequences_decode_mtp(&s,&limit,1,&out,e)==LIE_OK);
+    CHECK(out.status==LIE_OK&&!out.emitted&&out.stop&&out.position==4&&!mtp_step_count&&!mtp_capture_count);
+    mtp_close(e,&m,&s);
+
+    mtp_reset();mtp_prepare(e,&m,&s);lie_sequence_cancel(s);limit=4;
+    CHECK(lie_sequences_decode_mtp(&s,&limit,1,&out,e)==LIE_OK&&out.status==LIE_CANCELLED);
+    mtp_close(e,&m,&s);
+#else
+    (void)e;
+#endif
 }
 static void *other_thread(void *arg){
     lie_model *m=arg;lie_error e={{0}};lie_model_info i;lie_model *copy=m;lie_sequence *s=shared;
@@ -213,6 +349,8 @@ int main(void){
     failure=0;
     CHECK(!pthread_create(&thread,NULL,stack_replacement_thread,NULL));CHECK(!pthread_join(thread,NULL));
     CHECK(!library_stack && !live_sessions && opens==closes+3);
+    mtp_contract_tests(&e);
+    CHECK(!live_sessions);
     printf("CPU GLM executor ABI fixture: %u checks pass; literal mock logits, no model forward or GPU access\n",checks);
     return 0;
 }

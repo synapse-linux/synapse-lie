@@ -38,7 +38,7 @@ struct lie_glm53_session {
     buffer *mapping,*weights[LIE_GLM53_LAYERS][LIE_GLM53_ROLE_COUNT],*global[LIE_GLM53_ROLE_COUNT];
     buffer *conv[LIE_GLM53_TRUNK],*recurrent[LIE_GLM53_TRUNK];
     buffer *latent[LIE_GLM53_TRUNK],*pool[LIE_GLM53_TRUNK],*tail[LIE_GLM53_TRUNK];
-    buffer *mtp_latent,*mtp_pool,*mtp_tail,*mtp_checkpoint_tail,*mtp_carry;
+    buffer *mtp_latent,*mtp_pool,*mtp_tail,*mtp_predictor_checkpoint_tail,*mtp_carry;
     buffer *mtp_pending_hidden;
     float *mtp_step_logits,*mtp_step_hidden;
     uint32_t mtp_position,mtp_predictor_checkpoint_position;
@@ -148,7 +148,7 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
         ALLOC(mtp_latent,(uint64_t)context*512*2);
         ALLOC(mtp_pool,(uint64_t)(context/4?context/4:1)*128*2);
         ALLOC(mtp_tail,2*4*128*4);
-        ALLOC(mtp_checkpoint_tail,2*4*128*4);
+        ALLOC(mtp_predictor_checkpoint_tail,2*4*128*4);
         ALLOC(mtp_carry,4096*4);
         ALLOC(mtp_pending_hidden,4096*4);
         if(status==LIE_OK) {
@@ -264,8 +264,8 @@ static lie_status mtp_predictor_checkpoint_copy(lie_glm53_session *s,
     lie_status status=lie_glm53_gpu_scope_begin(s->gpu,e);
     int scope=status==LIE_OK;
     if(status==LIE_OK)status=lie_glm53_gpu_copy(s->gpu,
-        restore?s->mtp_tail:s->mtp_checkpoint_tail,
-        restore?s->mtp_checkpoint_tail:s->mtp_tail,2*4*128*4,e);
+        restore?s->mtp_tail:s->mtp_predictor_checkpoint_tail,
+        restore?s->mtp_predictor_checkpoint_tail:s->mtp_tail,2*4*128*4,e);
     if(scope) {
         lie_status drained=lie_glm53_gpu_scope_end(s->gpu,status==LIE_OK?e:NULL);
         if(status==LIE_OK)status=drained;
@@ -537,6 +537,9 @@ lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
     ++s->mtp_position;
     return LIE_OK;
 }
+#if LIE_GLM53_BATCH_PREFILL
+static lie_status mtp_prime_batch(lie_glm53_session *,uint32_t,uint32_t,lie_error *);
+#endif
 lie_status lie_glm53_session_mtp_prime(lie_glm53_session *s,
     const int32_t *tokens,size_t count,const float *input_hidden,
     size_t hidden_count,lie_error *e) {

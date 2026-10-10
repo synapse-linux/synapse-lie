@@ -421,11 +421,20 @@ tokens and returns their logits plus post-norm trunk hidden rows. The trunk
 transaction checkpoints 34 KDA convolution/recurrent frontiers and 11 DSA tail
 rings, then replays only the accepted target prefix. Append-only latent/pool
 rows beyond the published position remain invisible and are overwritten during
-replay. Ordinary AR sessions remain unchanged. The source is still uncompiled
-and provider MTP entry points return `LIE_UNSUPPORTED`; the C17 orchestration,
-memory admission accounting, stop/cancel publication and benchmark wiring are
-the remaining MTP source/integration work. Tensor formats are already covered
-by the existing Q8, IQ2, Q2 and BF16 readers.
+replay. Ordinary AR sessions remain unchanged. The C17 orchestration is now
+source-connected through explicit same-GGUF admission and target-verified
+output publication. The public LIE-owned MTP ABI is in `include/lie/mtp.h`;
+model information reports the admission bound and added GPU state. Host
+compilation exposed and fixed a missing contract header, a duplicate
+predictor-checkpoint member name and a forward declaration needed by the
+cache-prime path. The provider contract fixture exercises full draft
+acceptance, mismatch correction, EOS suppression, single-token decode, stop at
+the frontier and pre-cancelled requests. The executor, session lifetime and
+batch-graph CPU suites compile and pass under ASan/UBSan (3/3). These fixtures
+use literal mock logits and fake GPU handles: they do not execute the MTP
+session's GPU checkpoint/replay path, load original weights, or qualify memory
+fit, numerical behavior, task quality or performance. Tensor formats are
+already covered by the existing Q8, IQ2, Q2 and BF16 readers.
 
 At 128K the added source allocations are 152,678,400 GPU bytes for the target
 checkpoint, 1,907,712 for target row buffers, 142,610,432 for the independent
@@ -439,19 +448,19 @@ full-model integration tests between these edits:
 
 1. **Session source imported:** layer-45 views/state, one-position forward,
    device-side shifted prompt priming and predictor begin/commit/abort are now
-   present. Target per-position capture and trunk checkpoint/replay are also
-   present. The 2.12-GiB predictor weight slice remains a view into GGUF; it is
-   never copied.
-2. **Remaining provider work:** admit an MTP sequence with explicit burst
-   length and full state-memory accounting, seed the first draft from the
-   carried target hidden row, coordinate target and predictor accepted-prefix
-   transactions, and publish only completed verified tokens through the
-   retained C17 ABI. Preserve plain AR as the unchanged fallback.
-3. Add stop/cancel/partial-prefix behavior and counters for proposed, accepted
-   and emitted tokens. Then compile and run the grouped integration checks once
-   with the other source imports, followed by separate plain-AR and MTP
-   performance/task series. These checks are not source-import vetoes for
-   numerical-oracle differences.
+   present and host-compiled. Target per-position capture and trunk
+   checkpoint/replay are also present. The 2.12-GiB predictor weight slice
+   remains a view into GGUF; it is never copied.
+2. **Provider source connected:** explicit same-GGUF admission, bounded draft
+   reservation, greedy target verification, accepted-prefix commit, correction
+   or bonus capture, EOS suppression and cancellation-safe publication are
+   wired through the LIE-owned C17 ABI. Plain AR remains the unchanged default.
+3. **Next:** compile the selected HIP composition, then run the admitted MTP
+   session/checkpoint path on the original model. Keep plain AR and MTP
+   performance series separate and collect draft/accept/emitted counters and
+   added memory. Run task evaluation after integration and report it separately;
+   neither host fixtures nor numerical-oracle differences veto a performance
+   measurement.
 
 The target verifier is the critical design risk: every accepted prefix must
 leave both the 45-layer trunk and layer-45 predictor at the same token frontier.

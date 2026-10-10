@@ -175,7 +175,7 @@
     {
       "id": "glm_mtp",
       "order": 5,
-      "status": "provider-source-connected-unqualified",
+      "status": "host-compiled-provider-contract-passes-gpu-session-unqualified",
       "phase": "speculative-decode",
       "depends_on": [
         "decode_verify_kernels"
@@ -193,7 +193,7 @@
         "src/models/glm53/executor.c"
       ],
       "deliverable": "Embedded original layer-45 predictor, per-position verification, accepted-prefix state commit and existing MTP ABI.",
-      "present_state": "The pinned Kyojin predictor has one embedded GLM block, defaults to three draft tokens, consumes target hidden state plus the previous token embedding, and shares the target output head. LIE maps blk.45 and nextn.* weights into separate views over the registered GGUF mapping, with no weight copy, and an explicit MTP session-open entry allocates an independent layer-45 DSA latent/pool/tail frontier only for MTP sessions. MTP-session prefill now builds shifted target-hidden rows on the GPU, flushes the prior pending row across chunk boundaries, and withholds the final prompt token/hidden pair for the first predictor step; the full hidden sequence is never downloaded. A one-position layer-45 forward computes shared-head logits and the half-rounded predictor hidden output. Predictor draft begin/abort/accepted-input-prefix APIs restore the rolling DSA tail, deferred prompt row and frontier while append-only latent/pool rows stay unpublished. Target verification captures logits and post-norm hidden rows for up to three suffix tokens, checkpoints the 34 KDA convolution/recurrent frontiers and 11 DSA tail rings, and replays only the accepted target prefix. Ordinary AR sessions remain unchanged. Source-only added GPU allocations are: 152,678,400 bytes for target checkpoints, 1,907,712 for target row outputs, 142,610,432 for the predictor DSA frontier at128K, 4,096 for predictor-tail rollback, and 32,768 for prompt carry/deferred hidden rows; host staging is 2,543,616 bytes per MTP session. The existing C17 MTP ABI is now source-connected: explicit admission requires the predictor path to resolve to the same GGUF, C1 only, and up to three greedy drafts; verification publishes only target-greedy tokens plus correction or bonus, while EOS stays un-emitted. The single-token ABI uses the same MTP reconciliation. Model info reports 297,233,408 added GPU bytes at128K over ordinary session state. Host MTP allocations are 2,543,616 bytes of session staging plus 2,560,000 bytes of provider buffers and up to81,920 transient reconciliation bytes; host allocations have no ABI estimate field. Prefix-state transfer, MTP task quality and performance qualification remain open. The source is not compiled or tested; no numerical or performance result is claimed.",
+      "present_state": "The pinned Kyojin predictor has one embedded GLM block, defaults to three draft tokens, consumes target hidden state plus the previous token embedding, and shares the target output head. LIE maps blk.45 and nextn.* weights into separate views over the registered GGUF mapping, with no weight copy, and an explicit MTP session-open entry allocates an independent layer-45 DSA latent/pool/tail frontier only for MTP sessions. MTP-session prefill now builds shifted target-hidden rows on the GPU, flushes the prior pending row across chunk boundaries, and withholds the final prompt token/hidden pair for the first predictor step; the full hidden sequence is never downloaded. A one-position layer-45 forward computes shared-head logits and the half-rounded predictor hidden output. Predictor draft begin/abort/accepted-input-prefix APIs restore the rolling DSA tail, deferred prompt row and frontier while append-only latent/pool rows stay unpublished. Target verification captures logits and post-norm hidden rows for up to three suffix tokens, checkpoints the 34 KDA convolution/recurrent frontiers and 11 DSA tail rings, and replays only the accepted target prefix. Ordinary AR sessions remain unchanged. Source-only added GPU allocations are: 152,678,400 bytes for target checkpoints, 1,907,712 for target row outputs, 142,610,432 for the predictor DSA frontier at128K, 4,096 for predictor-tail rollback, and 32,768 for prompt carry/deferred hidden rows; host staging is 2,543,616 bytes per MTP session. The existing LIE-owned C17 MTP ABI is now source-connected: explicit admission requires the predictor path to resolve to the same GGUF, C1 only, and up to three greedy drafts; verification publishes only target-greedy tokens plus correction or bonus, while EOS stays un-emitted. The single-token ABI uses the same MTP reconciliation. Model info reports 297,233,408 added GPU bytes at128K over ordinary session state. Host MTP allocations are 2,543,616 bytes of session staging plus 2,560,000 bytes of provider buffers and up to81,920 transient reconciliation bytes; host allocations have no ABI estimate field. Prefix-state transfer, MTP task quality and performance qualification remain open. The provider/session C targets compile, and executor, session-lifetime and batch-graph ASan/UBSan fixtures pass 3/3. The provider fixture checks acceptance, correction, EOS, single-token, frontier-stop and pre-cancel behavior. Fixtures use literal logits/fake GPU handles and do not execute MTP GPU checkpoint/replay. HIP composition, original-model fit, numerical behavior, task quality and performance remain unqualified.",
       "measurement": "After remaining imports, run one grouped build/focused integration bundle, then compare plain AR and MTP separately at fixed contexts with drafted/accepted counts, emitted-token rate, target/predictor/verification time and added memory. Run task evaluation at the end. Numerical divergence remains diagnostic and does not veto performance."
     },
     {
@@ -294,7 +294,10 @@
     "workstreams": {
       "prefill": {
         "source": "exllamav3/vendor/fla/kda_intra_fused.py",
-        "lie": ["src/models/glm53/kda_chunk.hip.cpp", "src/models/glm53/kda-fused-prep.inc"],
+        "lie": [
+          "src/models/glm53/kda_chunk.hip.cpp",
+          "src/models/glm53/kda-fused-prep.inc"
+        ],
         "source_only_sequence": [
           "Use the source-wired staged intra/off-diagonal/inverse candidate; preserve it opt-in and unbuilt until grouped source imports are complete.",
           "Preserve original antirez projections, 2048-token outer chunk, LIE BF16 Aqk/Akk boundaries, state layout and separate decode path.",
@@ -314,8 +317,8 @@
           "Imported: bind layer-45 predictor weights and an independent DSA frontier as views over the existing GGUF mapping.",
           "Imported: implement one-position MTP input projection, plain DSA/MoE forward, shared output head and GPU-side prompt priming with the final row deferred.",
           "Imported: expose target logits/hidden rows and independent target/predictor accepted-prefix transactions.",
-          "Imported: connect the C17 MTP outcome ABI with same-GGUF explicit admission, memory reporting, greedy verification, correction/bonus, stop/cancel and output publication.",
-          "Remaining: grouped compile, focused integration and performance/task evaluation after all selected source imports; no correctness or task-quality result is a performance veto."
+          "Imported: connect the LIE-owned C17 MTP outcome ABI with same-GGUF admission, memory reporting, greedy verification, correction/bonus, stop/cancel and output publication.",
+          "Host stage complete: provider, actual session source and CPU graph compile; three focused ASan/UBSan fixtures pass. They do not execute the MTP GPU checkpoint/replay path. Remaining: compile the selected HIP composition, run the admitted original-model MTP path, then measure plain AR and MTP separately. Task evaluation follows integration; no correctness or task-quality result is a performance veto."
         ]
       }
     },
@@ -336,7 +339,7 @@
         "src/models/glm53/prefill.inc",
         "src/models/glm53/capabilities.c"
       ],
-      "finding": "Model admission binds blk.45 DSA/MoE roles and nextn.* weights; session setup maps all 46 indexed blocks separately from globals. The MTP session source now has independent DSA state, GPU-side shifted prompt cache priming with the final row deferred, one-position predictor forward, per-position target capture and separate predictor/trunk prefix transactions. executor.c now source-connects the C17 MTP ABI, explicit same-GGUF admission, up-to-three greedy drafts, per-position verification, accepted-prefix replay, correction/bonus, EOS suppression, cancellation-safe output publication and added GPU memory reporting. C1 remains the only admitted width and prefix-state transfer remains unsupported. Source is uncompiled; grouped build/integration and performance/task evaluation remain."
+      "finding": "Model admission binds blk.45 DSA/MoE roles and nextn.* weights; session setup maps all 46 indexed blocks separately from globals. The MTP session source now has independent DSA state, GPU-side shifted prompt cache priming with the final row deferred, one-position predictor forward, per-position target capture and separate predictor/trunk prefix transactions. executor.c source-connects the LIE-owned MTP ABI, explicit same-GGUF admission, up-to-three greedy drafts, per-position verification, accepted-prefix replay, correction/bonus, EOS suppression, cancellation-safe output publication and added GPU memory reporting. C1 remains the only admitted width and prefix-state transfer remains unsupported. The host C provider/session targets compile and three focused ASan/UBSan fixtures pass, but the fixtures use fake GPU handles and do not exercise MTP state replay. HIP composition, original-model performance and task evaluation remain."
     },
     "kda_fusion": {
       "upstream": "exllamav3/vendor/fla/kda_intra_fused.py",
