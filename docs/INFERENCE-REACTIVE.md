@@ -37,11 +37,12 @@ and retains its State/source loans through completion. It does not change the
 reactive completion frontier or establish a measured latency gain.
 
 Prompt GPU State commit now follows the pinned `_absorb` order for every
-selected prompt, even with drafting disabled. A prompt-only round publishes
-HOST State after the first checked DEVICE completion, which already covers
-its queued commit; it no longer arms a second status copy/event at acceptance.
-Mixed decode retains its GDN acceptance completion. This removes a redundant
-prompt-only reactive frontier at source level; latency is unmeasured.
+selected prompt, even with drafting disabled. After the first checked DEVICE
+completion, prompt-only and mixed rounds publish prompt HOST position, PLE
+history and absorbed MTP length before first-token sampling. A prompt-only
+round no longer arms a second status copy/event at acceptance. Mixed decode
+retains its GDN acceptance completion for decode State. This removes a
+redundant prompt-only reactive frontier at source level; latency is unmeasured.
 
 For decode, the pinned Python round can queue its successor after submitting
 commit and advancing HOST State. The C collective currently publishes those

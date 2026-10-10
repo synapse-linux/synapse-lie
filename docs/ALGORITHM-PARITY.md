@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **30 checked, 21 open**. Two checks expose previously
+Current checklist: **31 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,11 +12,12 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update: every selected prompt piece now queues its GPU State
-commit before first-token sampling, including no-drafting text. A prompt-only
-round needs no second completion after the first checked DEVICE frontier.
-Current-build values and timing remain open; HOST State publication for mixed
-decode still follows its checked acceptance frontier.
+Latest checkbox update: after the checked first DEVICE frontier, the
+collective publishes each prompt piece's HOST position, PLE history and MTP
+length before first-token sampling. The same piece is not advanced again at
+acceptance. This applies to prompt-only and mixed rounds; decode HOST State
+still follows its checked acceptance frontier. Current-build values and
+timing remain open.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -25,6 +26,7 @@ runtime qualifications still open):
 
 | Commit | Checked item | Remaining gate |
 | --- | --- | --- |
+| `f0f5b91d` | Publish checked prompt HOST State before first-token sampling, once per piece | Current-build State/first-token values and cancellation behavior |
 | `f6f2aa37` | Queue prompt State commit before sampling; retire checked prompt-only round without a second event | Current-build State/first-token values and latency |
 | `6204e1a1` | Direct guarded single-State GDN/PLE window shift | Current-build cut/resume values and measured launches/latency |
 | `6d09ea88` | Collective State/KV commit order | Mixed-request and long-context values |
@@ -105,6 +107,15 @@ and the text frontend on their separate tracks.
   acceptance publishes HOST State without a second status copy/event. Mixed
   decode still uses its checked GDN acceptance frontier. This is source
   queueing parity, not current-build numerical or latency acceptance.
+- [x] Publish prompt HOST State before first-token sampling after its checked
+  GPU commit. Pinned `forward.commit` advances prompt position, PLE history
+  and absorbed MTP length inside `_absorb`, before `_joined` samples. Native
+  `publish_role` now advances those fields at the first checked DEVICE
+  frontier in prompt-only and mixed rounds; `finish_commit` avoids advancing
+  them twice. Prompt logit positions use the newly published position, while
+  decode positions wait for accepted GDN retirement. The HOST fixture records
+  the READY-stage values and cancellation state. Current-build numerical,
+  fault and first-token sampling acceptance remain open.
 - [x] Preserve one C1 admission/`make_room` decision across consecutive
   standalone fill passes and the first joined decode in the comparison
   benchmark, matching patched `MultiDecoder.round` (`4e886be9`). This closes

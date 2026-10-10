@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Prompt HOST State before first-token sampling — 2026-10-10
+
+After the first checked DEVICE completion, the collective now publishes
+prompt position, PLE history and absorbed MTP length before sampling the
+first token. It publishes once, including when decode and prompt rows share
+the round; decode positions still wait for their GDN acceptance completion.
+The HOST fixture now expects the updated READY-stage positions, MTP length
+and failed/cancelled mixed-round state. This is source-level ordering work;
+build, CTest, sanitizers and GPU/model checks remain deferred as requested.
+The active roadmap is **31 checked, 21 open**. Whole-engine 1:1 and
+performance acceptance remain open.
+
 ## Prompt commit before first-token sampling — 2026-10-10
 
 The selected collective now queues the GPU prompt State commit after forward
