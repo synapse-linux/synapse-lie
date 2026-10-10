@@ -188,7 +188,7 @@ phase service; the next completed call starts a new interval. A single prefill
 call may itself exceed one second. Idle wall time changes neither rate.
 
 Throughput ABI 2 also admits `scope=prepared_phase_union` on the prefill
-record when a provider implements owner preparation ABI 1. The outer scope is
+record when a provider implements owner preparation ABI 2. The outer scope is
 then `per_phase`; decode retains `completed_executor_calls`. Both records expose
 `active`. The prepared interval starts at accepted I/O submission and ends at
 completed prefill or job cancellation. The core publishes complete overlapping
@@ -202,9 +202,10 @@ so their prefill time can differ from the prepared-phase union.
 
 Prometheus `llm_prefill_prepared_scope` is 1 for this mode and 0 for completed
 calls; `llm_prefill_active` counts unfinished phases. API, gauges and readable
-stdout use the same core snapshot. The Gufo adapter does not yet admit this
-capability: its qualified PP/TG clock remains unchanged. No model prefetch
-speedup is established by the synthetic CPU fixture.
+stdout use the same core snapshot. The Qwen binding now admits this capability
+when its reservation fits bounded row staging. Previously qualified binaries
+retain their recorded clocks; the new binding has only CPU qualification.
+Compare equal scopes before claiming a model prefetch speedup.
 
 Empty, zero-time or invalid intervals render JSON `null`, Prometheus `NaN` and
 stdout `n/a`, never an invented zero. Counters saturate; overflow, invalid clock
@@ -224,6 +225,39 @@ checks raw core counts, weighted arithmetic, shared batch duration, queue/credit
 exclusion, RAM/SSD reuse, invalid clocks/overflow, unavailable gauges and
 API/stdout parity. These fixtures are NOT-INFERENCE. Original-weight cost and
 numerical qualification remain pending; Core-19 uses its frozen earlier binary.
+
+## Prepared-row accounting
+
+`lie_core_preparation_snapshot` (preparation info ABI 1) returns a copy published
+by the existing inference owner. The `preparation` field of `/actuator/llm`, Prometheus,
+`--debug-timings` / `--debug-pipeline` stdout and the core bench use this copy.
+An unavailable provider reports `available=false`; zero counters in this state
+do not mean measured zero I/O. A server without a core reports JSON `null`.
+
+| Metric family | Meaning |
+| --- | --- |
+| `llm.preparation.available`, `.valid` | Capability availability and counter/clock validity |
+| `llm.preparation.io_pending`, `.tickets` | Actual reads awaiting retirement and retained logical plans |
+| `llm.preparation.volume{kind}` | Cumulative prepared, consumed or discarded F32 bytes; `read` counts encoded physical read bytes |
+| `llm.preparation.memory{kind}` | Current owned plan/stage/reader allocations; `reader_output_borrow` aliases stage storage and must not be added again |
+| `llm.preparation.wait` | Seconds summed from accepted submission to the first observation of completion, including discarded reads |
+
+Prometheus maps dots to underscores, appends byte/second units and adds `_total`
+to counters (for example, `llm_preparation_wait_seconds_total`). JSON and
+core bench additionally expose submitted/bound/consumed/discarded plans, I/O
+failures, encoded read calls/cache hits, allocation peaks and observed wait in
+nanoseconds. Counts are cumulative over the core lifetime, including warmups.
+Memory excludes thread stacks, allocator overhead and device/runtime allocations.
+Peaks include reserved allocation attempts and are not process RSS.
+
+Observed wait includes row planning, dispatch and owner observation delay. It
+can overlap another request's compute and other reads: never add this sum to
+prefill phase-union or serial executor-service time. A discarded plan retains
+its memory and wait accounting until actual completion, even after its sequence
+is gone. Counter overflow or invalid clocks make `timing_valid=false`; known
+counts remain visible. This is host resource accounting, not a GPU kernel timer.
+The [CPU receipt](../development/validation/qwen-preparation-host-2026-10-10.json)
+does not establish original-weight performance or model continuation.
 
 ## Scheduler observations
 

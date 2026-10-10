@@ -115,11 +115,22 @@ static lie_status prepare_progress(lie_model *m,uint32_t *remaining,lie_error *e
     *remaining=outstanding();pthread_mutex_unlock(&prep_gate);
     return failed?error(e,LIE_BACKEND_FAILED,"asynchronous preparation I/O failure"):LIE_OK;
 }
+static lie_status prepare_snapshot(lie_model *m,lie_preparation_info *out,lie_error *e) {
+    (void)e;owner(m);
+    lie_preparation_info i;lie_preparation_info_init(&i);
+    i.available=i.timing_valid=true;i.owned_bytes=sizeof(requests);
+    pthread_mutex_lock(&prep_gate);
+    for(unsigned n=0;n<capacity;++n)if(requests[n].ticket){
+        i.tickets+=!requests[n].released;i.io_outstanding+=!requests[n].done;
+    }
+    for(unsigned n=0;n<16;++n)i.submitted+=submitted[n];
+    pthread_mutex_unlock(&prep_gate);*out=i;return LIE_OK;
+}
 lie_status lie_model_preparation(lie_model *m,lie_preparation_api *out,lie_error *e) {
     (void)e;owner(m);assert(ready_fd==-1);
     ready_fd=eventfd(0,EFD_CLOEXEC|EFD_NONBLOCK);assert(ready_fd>=0);
     *out=(lie_preparation_api){LIE_PREPARATION_ABI,sizeof(*out),ready_fd,
-        prepare_submit,prepare_ready,prepare_bind,prepare_release,prepare_progress};
+        prepare_submit,prepare_ready,prepare_bind,prepare_release,prepare_progress,prepare_snapshot};
     return LIE_OK;
 }
 lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *tokens,size_t count,lie_error *e) {

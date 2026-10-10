@@ -63,6 +63,9 @@ static void overlap(lie_schedule_mode mode) {
     unsigned polls=preparation_fixture_polls();
     for(unsigned n=0;n<20;++n)tick();
     assert(preparation_fixture_polls()==polls); /* No polling spin/thread per request. */
+    lie_preparation_info prepared;lie_preparation_info_init(&prepared);
+    assert(lie_core_preparation_snapshot(c,&prepared,NULL)==LIE_OK&&prepared.available&&
+           prepared.timing_valid&&prepared.tickets==2&&prepared.io_outstanding==2&&prepared.submitted==2);
     lie_throughput_info p=rates(c);double rate=42;
     assert(p.prefill.scope==LIE_TIMING_PREPARED_PHASES&&p.prefill.active==2);
     assert(!p.prefill.calls&&!lie_throughput_rate(&p.prefill,false,&rate)&&rate==42);

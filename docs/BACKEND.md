@@ -70,9 +70,12 @@ policy, scheduling, state and metrics contracts.
    now feeds the optional owner preparation capability, with completion wakeups,
    cancellation/drain and phase-union metrics passing
    [CPU controls](development/validation/core-preparation-host-2026-10-10.json).
-   Gufo does not yet admit that capability. Connect its staged row plans and
-   authoritative generation keys, account staged bytes, then qualify the model.
-   Phase wall time remains separate from owner service time.
+   The [Qwen binding](development/validation/qwen-preparation-host-2026-10-10.json)
+   now connects current-chunk staged rows, authoritative generation/revision
+   keys and byte/wait accounting. CPU checks pass. Next: qualify original-model
+   continuation and cache/restore, then add bounded next-chunk lookahead.
+   Phase wall time remains separate from owner service time; actual GPU
+   submission/completion is still synchronous.
    The inference owner remains one thread. An I/O pool may overlap reads with
    GPU work; forwarding a blocking `WaitRead()` through a future does not complete
    the asynchronous contract. The admitted synchronous path remains a reference.

@@ -422,5 +422,18 @@ NgramTable binding expose that owned staging without copying model forward or
 session control. Prepared F32 rows are copied into the pinned upstream staging
 address; existing numerical code and the retained Q2 recipe are unchanged.
 CPU synthetic oracles exercise the real private consumer and independent
-f783fedb control. Automatic core prefetch and GPU/performance acceptance remain
+f783fedb control. Next-chunk prefetch and GPU/performance acceptance remain
 open; this does not complete ownership of the model/session/executor.
+
+C17 Qwen preparation owner binding
+---------------------------------
+qwen_preparation.c/.h implement first-party MIT physical-token/history plans,
+authoritative identity, resource admission and cancellation accounting over the
+existing C17 row stage. gufo_preparation.hpp and LieStateAccess only borrow the
+actual table/history and connect callbacks to the C owner; they do not copy or
+replace upstream numerical forward. The row recipe adds access to the existing
+reader. No new upstream source or sibling artifacts are imported. The same
+independent f783fedb source and MIT notice above apply. Provider verification
+binds the new C files, preparation ABI, private binding and access header.
+Core scheduling/API/accounting are owned C17; GPU/model execution remains the
+transitional C++/HIP path pending separate qualification and replacement.

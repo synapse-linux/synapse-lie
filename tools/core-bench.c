@@ -366,6 +366,21 @@ static bool sample(lie_core *c,const lie_core_request *r,unsigned users,unsigned
             json_object_array_add(sizes,b);}
         json_object_object_add(d,"prefill_sizes",sizes);json_object_object_add(point,"diagnostics",d);
     }
+    lie_preparation_info preparation;lie_preparation_info_init(&preparation);
+    if(lie_core_preparation_snapshot(c,&preparation,NULL)==LIE_OK){
+        json_object *p=json_object_new_object();
+        text(p,"scope","core lifetime including warmups; observed read wait overlaps compute; reader output borrows stage");
+        json_object_object_add(p,"available",json_object_new_boolean(preparation.available));
+        json_object_object_add(p,"timing_valid",json_object_new_boolean(preparation.available&&preparation.timing_valid));
+#define PREP_FIELD(name) number(p,#name,preparation.name)
+        PREP_FIELD(tickets);PREP_FIELD(io_outstanding);PREP_FIELD(owned_bytes);PREP_FIELD(peak_owned_bytes);
+        PREP_FIELD(staged_bytes);PREP_FIELD(peak_staged_bytes);PREP_FIELD(reader_owned_bytes);PREP_FIELD(reader_output_bytes);
+        PREP_FIELD(submitted);PREP_FIELD(bound);PREP_FIELD(consumed);PREP_FIELD(discarded);PREP_FIELD(io_failures);
+        PREP_FIELD(prepared_bytes);PREP_FIELD(consumed_bytes);PREP_FIELD(discarded_bytes);PREP_FIELD(observed_wait_ns);
+        PREP_FIELD(read_calls);PREP_FIELD(read_bytes);PREP_FIELD(cache_hits);
+#undef PREP_FIELD
+        json_object_object_add(point,"preparation",p);
+    }
     ok=emit(f,point);
 done:
     if(progress_ms&&!progress(c,rows,users,rep,warmup,begin,true)){

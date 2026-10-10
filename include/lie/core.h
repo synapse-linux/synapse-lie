@@ -12,6 +12,7 @@
 #include "lie/diagnostics.h"
 #include "lie/token_loop.h"
 #include "lie/throughput.h"
+#include "lie/preparation.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -214,6 +215,9 @@ lie_status lie_core_schedule_snapshot(lie_core *, lie_schedule_info *, lie_error
  * Copied under the core gate, in any state; invalid tags preserve output.
  * Does not reset intervals, synchronize devices or sum overlapping job timers. */
 lie_status lie_core_throughput_snapshot(lie_core *, lie_throughput_info *, lie_error *);
+/* Immutable owner-published row preparation counters; no executor call on the
+ * reader's thread. available=false when the provider exposes no accounting. */
+lie_status lie_core_preparation_snapshot(lie_core *, lie_preparation_info *, lie_error *);
 lie_status lie_core_trace_enable(lie_core *, bool, lie_error *);
 /* Disabled by default; change only with no admitted/preparing jobs. Totals
  * retain earlier enabled intervals. Snapshots never enable/reset diagnostics. */

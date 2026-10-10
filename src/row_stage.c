@@ -241,6 +241,18 @@ lie_row_status lie_row_stage_describe(const lie_row_stage *p, lie_row_stage_info
     *out = p->info;
     return LIE_ROW_OK;
 }
+size_t lie_row_stage_max_rows(const lie_row_stage *p) {
+    return p ? (p->options.max_bytes - sizeof(*p)) /
+                   (sizeof(uint32_t) + (size_t)p->elements * sizeof(float)) : 0;
+}
+bool lie_row_stage_uses_reader(const lie_row_stage *p, const lie_row_reader *r) {
+    return p && r && p->options.reader == r;
+}
+bool lie_row_stage_retained(const lie_row_stage *p, lie_row_ticket t) {
+    if (p) for (unsigned i = 0; i < p->options.slots; ++i)
+        if (p->slots[i].phase != EMPTY && same(p->slots[i].ticket, t)) return true;
+    return false;
+}
 void lie_row_stage_destroy(lie_row_stage *p) {
     if (!p)
         return;

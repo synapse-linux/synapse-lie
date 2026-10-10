@@ -3,10 +3,25 @@
 #define LIE_PREPARATION_H
 #include "lie/executor.h"
 #include <stdbool.h>
+#include <string.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_PREPARATION_ABI 1u
+#define LIE_PREPARATION_ABI 2u
+#define LIE_PREPARATION_INFO_ABI 1u
+typedef struct {
+    uint32_t abi_version, struct_bytes;
+    bool available, timing_valid;
+    uint32_t tickets, io_outstanding;
+    uint64_t owned_bytes, peak_owned_bytes, staged_bytes, peak_staged_bytes;
+    uint64_t reader_owned_bytes, reader_output_bytes;
+    uint64_t submitted, bound, consumed, discarded, io_failures;
+    uint64_t prepared_bytes, consumed_bytes, discarded_bytes, observed_wait_ns;
+    uint64_t read_calls, read_bytes, cache_hits;
+} lie_preparation_info;
+static inline void lie_preparation_info_init(lie_preparation_info *i) {
+    if (i) { memset(i, 0, sizeof(*i)); i->abi_version=LIE_PREPARATION_INFO_ABI; i->struct_bytes=sizeof(*i); }
+}
 /* Optional model capability, queried and called only by the existing owner.
  * No numerical forward may occur in these callbacks. All calls are bounded
  * and nonblocking, including release/progress after cancellation or failure.
@@ -42,6 +57,12 @@ typedef struct {
     lie_status (*bind)(lie_sequence *, uint64_t, lie_error *);
     lie_status (*release)(lie_model *, uint64_t, lie_error *);
     lie_status (*progress)(lie_model *, uint32_t *outstanding, lie_error *);
+    /* Optional copied counters. Read-only; no clock or I/O progress. Observed
+     * wait sums submit-to-completion-observation across reads, including owner
+     * delay. It may overlap GPU work and is never added to phase/owner times.
+     * Reader allocations exclude thread stacks and allocator/driver overhead;
+     * reader_output_bytes is a borrow of staged bytes, not additional memory. */
+    lie_status (*snapshot)(lie_model *, lie_preparation_info *, lie_error *);
 } lie_preparation_api;
 /* Caller initializes ABI/size. Unsupported leaves the destination unchanged.
  * A supported table is immutable for the model lifetime. This contract does

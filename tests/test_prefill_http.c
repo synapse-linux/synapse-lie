@@ -85,6 +85,8 @@ static void prometheus(unsigned port,bool measured,double rate[2][2],unsigned re
     require(strstr(b.data,"llm_prefill_prepared_scope 0\n")&&
             strstr(b.data,"llm_prefill_active 0\n"),
             "synchronous or absent core exports finite preparation metadata");
+    require(strstr(b.data,"llm_preparation_available 0\n")&&
+            strstr(b.data,"llm_preparation_io_pending 0\n"),"unavailable preparation counters are explicit");
     const char *phase[]={"prefill","decode"};
     for(unsigned k=0;k<2;++k){
         for(unsigned n=0;n<2;++n){
@@ -174,6 +176,9 @@ static void unavailable(unsigned p,bool model){
             require(json_object_object_get_ex(stats,"instant_tokens_per_second",&v)&&json_object_is_type(v,json_type_null),"idle chunk is unavailable");
         }
     }else require(json_object_is_type(t,json_type_null),"no model throughput is null");
+    json_object *preparation=nb_get(j,"preparation");
+    if(model)require(preparation&&!json_object_get_boolean(nb_get(preparation,"available")),
+                     "provider without preparation accounting is explicitly unavailable");
     json_object_put(j);
     const char *metric[]={"llm.prefill.throughput","llm.decode.throughput","llm.prefill.throughput.instant","llm.decode.throughput.instant"};
     for(unsigned k=0;k<4;++k){

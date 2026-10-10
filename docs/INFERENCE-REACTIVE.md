@@ -198,9 +198,9 @@ caller-supplied model/sequence/generation/revision/frontier keys and exact rows
 at claim. A discarded plan remains charged until its issued I/O retires. The
 private binding can copy an explicitly selected ready plan into the existing
 pinned executor buffer; required reads keep their own admission slot. This
-consumer is CPU-tested, but the shared owner has not yet supplied authoritative
-keys, next-chunk submissions or wakeup handling. Sequence changes must invalidate
-those keys before a stale plan can be selected.
+consumer is CPU-tested. The Qwen integration below now supplies authoritative
+keys and current-chunk wakeup handling. Sequence changes invalidate those keys
+before a stale plan can be selected; next-chunk lookahead is still pending.
 
 The owner integration must also preserve the canonical PP ledger: moving demand
 reads outside `lie_sequence_prefill` cannot silently remove their exposed wait
@@ -218,17 +218,35 @@ valid measurements. Read-only snapshots do not advance or reset the ledger.
 An independent unit-cell coverage oracle and serial-throughput parity pass
 [host checks](development/validation/work-clock-host-2026-10-10.json).
 The inference owner now uses it for the optional
-[preparation capability](reference/ABI.md#owner-preparation-abi-1), tested with
+[preparation capability](reference/ABI.md#owner-preparation-abi-2), tested with
 synthetic eventfd completions. Pending preparation permits peer progress;
 cancelled reads retain storage until retirement, including late I/O failures.
-The Gufo binding does not yet admit the capability, so its current API PP/TG
-values retain their completed-call scope. Its wall-time union must **not** replace the serial service-time
+Its wall-time union must **not** replace the serial service-time
 sum in `diagnostics_service`: an I/O interval may span other jobs' compute.
 The owner must publish preparation wait, numerical service and their overlap
 as distinct observations before a model enables the prepared path. Core cohort
-union and serial call service are now distinct; per-read wait and staging byte
-accounting still require the model binding. This also
+union and serial call service are now distinct. The model binding below adds
+per-read observed wait and staging byte accounting. This also
 prevents a faster-looking PP value caused only by moving reads outside a call.
+
+The [Qwen preparation binding](development/validation/qwen-preparation-host-2026-10-10.json)
+now connects the actual n-gram reader to this owner capability. C17 owns bounded
+plans, copied physical IDs/history, authoritative sequence identity and retirement.
+The private consumer keeps its pinned address and numerical forward. Pending
+reads allow peer dispatch; no additional inference owner or per-request thread
+is created. Preparation ABI 2 publishes read/byte/memory accounting to direct
+clients and the server from the same core snapshot. Observed read wait includes
+planning and owner dispatch delay, can overlap compute, and must not be added
+to the cohort union or serial call service.
+
+The host gate covers the real private row consumer, pristine byte oracles,
+held reads, exact token checks despite hash collisions, stale restore identities,
+cancellation and late errors. The provider reservation must fit bounded reader
+and stage limits before enabling the capability. GPU/model quality and cost,
+including the additional staging copy, remain unmeasured. This prepares the
+current chunk; it does not yet overlap the following chunk of a single request.
+Default corpus-walk still calls the backend directly; only `--suite core`
+exercises this owner path. Its future phased core migration remains open.
 
 The upstream implementation retains blocking `WaitRead()`/`FinishPrefetch()`
 joins. The current LIE `lie_sequence_prefill()` also returns after completion.

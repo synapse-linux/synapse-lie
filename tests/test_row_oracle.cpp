@@ -2,6 +2,7 @@
 /* Independent pristine Gufo comparison and production binding checks on
  * synthetic byte rows/physical IDs only. No model payload or forward. */
 #include "lie/qwen_ngram.h"
+#include "lie/qwen_preparation.h"
 #include "lie/row_reader.h"
 #include "src/core/quant/ggml_dequant.hpp"
 #include "src/models/qwen38_flash_next/ngram.hpp"
@@ -188,6 +189,42 @@ static void prepared_binding(qwen::NgramTable &table, size_t dim) {
     assert(!info.active && info.consumed == 1 && info.discarded == 1);
     puts("production staging binding: exact consume, independent demand, no fallback on "
          "identity/row mismatch, retirement pass");
+    lie_qwen_preparation_options o;
+    lie_qwen_preparation_options_init(&o);
+    o.model = 92; o.context = 16384; o.vocabulary = 1000; o.max_chunk = 2048;
+    o.reader = table.RowReader(); o.stage = table.RowStage();
+    o.ngram.order = 2; o.ngram.heads_per_order = 1; o.ngram.eos_token = 77;
+    o.ngram.multipliers[0] = 1; o.ngram.vocab[0] = 997;
+    lie_qwen_preparation *p = nullptr;
+    assert(lie_qwen_preparation_create(&o, &p, nullptr) == LIE_OK);
+    lie_qwen_preparation_sequence seq{};
+    assert(lie_qwen_preparation_sequence_open(p, &seq, nullptr) == LIE_OK);
+    std::array<int32_t, 3> physical{19, 41, 73};
+    int32_t history = -1; uint64_t ticket = 0;
+    assert(lie_qwen_preparation_submit(p, &seq, 0, &history, 1, physical.data(),
+                                     physical.size(), &ticket, nullptr) == LIE_OK);
+    bool ready = false;
+    for (unsigned i = 0; i < 30 && !ready; ++i) {
+        uint32_t outstanding;
+        assert(lie_qwen_preparation_progress(p, &outstanding, nullptr) == LIE_OK && outstanding == 1);
+        assert(lie_qwen_preparation_ready(p, ticket, &ready, nullptr) == LIE_OK);
+        if (!ready) { pollfd fd{table.RowReadyFd(), POLLIN, 0}; assert(poll(&fd, 1, 1000) > 0); }
+    }
+    assert(ready);
+    lie_row_stage_key key{}; lie_row_ticket row{};
+    assert(lie_qwen_preparation_select(p, &seq, 0, &history, 1, ticket, &key, &row, nullptr) == LIE_OK);
+    assert(table.BindPrepared(row, key) == LIE_ROW_OK);
+    assert(lie_qwen_preparation_match(p, &seq, 0, &history, 1, physical.data(), physical.size(), nullptr) == LIE_OK);
+    assert(table.Read(ids, actual));
+    assert(!memcmp(expected.data(), actual.data(), actual.size() * sizeof(float)));
+    history = physical.back();
+    assert(lie_qwen_preparation_confirm(p, &seq, physical.size(), &history, 1, nullptr) == LIE_OK);
+    assert(lie_qwen_preparation_release(p, ticket, nullptr) == LIE_OK);
+    uint32_t outstanding = 91;
+    assert(lie_qwen_preparation_progress(p, &outstanding, nullptr) == LIE_OK && !outstanding);
+    assert(lie_qwen_preparation_sequence_close(p, &seq, nullptr) == LIE_OK);
+    lie_qwen_preparation_destroy(p);
+    puts("production consumer with C17 physical-plan lifecycle: exact bytes and confirmed history pass");
 }
 #endif
 static void tables(lie_weight_encoding encoding, gufo::core::GgmlType type) {

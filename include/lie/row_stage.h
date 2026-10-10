@@ -57,6 +57,13 @@ lie_row_status lie_row_stage_release(lie_row_stage *, lie_row_ticket);
  * reported even after cancellation; *io_errno names the first newly seen one. */
 lie_row_status lie_row_stage_reap(lie_row_stage *, int *io_errno);
 lie_row_status lie_row_stage_describe(const lie_row_stage *, lie_row_stage_info *);
+/* Immutable limits for admission before enabling a preparation capability.
+ * max_rows includes copied IDs/F32 and metadata, assuming an empty pool. */
+size_t lie_row_stage_max_rows(const lie_row_stage *);
+bool lie_row_stage_uses_reader(const lie_row_stage *, const lie_row_reader *);
+/* Includes discarded storage still owned by an issued read. Observation only;
+ * false after release/reap retires the actual request, not at cancellation. */
+bool lie_row_stage_retained(const lie_row_stage *, lie_row_ticket);
 /* Final compatibility drain, may wait for issued reads. Retire claimed GPU
  * consumers first. Destroy this pool BEFORE destroying its borrowed reader. */
 void lie_row_stage_destroy(lie_row_stage *);

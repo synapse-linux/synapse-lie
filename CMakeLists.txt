@@ -219,11 +219,12 @@ target_compile_options(lie_weight_decode PRIVATE -fno-fast-math -ffp-contract=of
 add_library(lie_row_reader STATIC src/row_reader.c src/row_stage.c)
 target_include_directories(lie_row_reader PUBLIC include)
 target_link_libraries(lie_row_reader PUBLIC lie_weight_decode Threads::Threads)
-add_library(lie_qwen_ngram STATIC src/models/qwen_ngram.c)
+add_library(lie_qwen_ngram STATIC src/models/qwen_ngram.c src/models/qwen_preparation.c)
 target_include_directories(lie_qwen_ngram PUBLIC include)
+target_link_libraries(lie_qwen_ngram PUBLIC lie_row_reader)
 if(BUILD_TESTING)
   add_executable(test-row-reader tests/test_row_reader.c)
-  target_link_libraries(test-row-reader PRIVATE lie_row_reader)
+  target_link_libraries(test-row-reader PRIVATE lie_row_reader lie_qwen_ngram)
   target_link_options(test-row-reader PRIVATE -Wl,--wrap=malloc,--wrap=calloc,--wrap=posix_memalign,--wrap=pthread_create,--wrap=pthread_join,--wrap=pread)
   add_test(NAME core-row-reader-reactive COMMAND test-row-reader)
   set_tests_properties(core-row-reader-reactive PROPERTIES TIMEOUT 30)
@@ -787,7 +788,7 @@ if(LIE_GUFO_RUNTIME)
   # State-access headers also expose the private C17 sampling bridge headers.
   target_include_directories(lie_gufo PRIVATE include adapters "${GUFO_SOURCE}")
   target_link_libraries(lie_gufo PUBLIC lie_sequence_policy lie_chat_history lie_qwen_chat lie_rope lie_vision lie_steering_state lie_dispatch
-    lie_qwen_state lie_store
+    lie_qwen_state lie_qwen_ngram lie_store
     "-Wl,--start-group"
     "${GUFO_BUILD}/src/models/qwen38_flash_next/libgufo_qwen38_flash_next.a"
     "${GUFO_BUILD}/src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a"

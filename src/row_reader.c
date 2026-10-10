@@ -50,7 +50,7 @@ struct lie_row_reader {
     lie_row_reader_info info;
     uint64_t instance, generation;
     int fd, wake_fd;
-    size_t scratch_bytes, cache_count;
+    size_t scratch_bytes, cache_count, base_owned_bytes;
     unsigned started;
     bool closing, mutex_ready, wake_ready, done_ready;
     pthread_mutex_t mutex;
@@ -317,6 +317,7 @@ lie_row_status lie_row_reader_create(const lie_row_reader_options *o, lie_row_re
     r->fd = r->wake_fd = -1;
     r->cache_count = cache_count;
     r->scratch_bytes = scratch;
+    r->base_owned_bytes = bytes;
     r->info = (lie_row_reader_info){.readers = readers,
                                     .row_bytes = row_bytes,
                                     .owned_bytes = bytes,
@@ -575,3 +576,15 @@ lie_row_status lie_row_reader_describe(lie_row_reader *r, lie_row_reader_info *o
 uint32_t lie_row_reader_elements(const lie_row_reader *r) { return r ? r->options.elements : 0; }
 
 uint32_t lie_row_reader_capacity(const lie_row_reader *r) { return r ? r->options.requests : 0; }
+bool lie_row_reader_admits(const lie_row_reader *r, size_t n) {
+    if (!r || !n || n > r->options.max_rows ||
+        n > r->options.max_output_bytes / sizeof(float) / r->options.elements)
+        return false;
+    /* max_rows is at most 1M, so all products below fit size_t. The hash
+     * allocation is transient but must fit at the admission peak too. */
+    size_t hash_count = 1;
+    while (hash_count < n * 2) hash_count *= 2;
+    size_t budget = r->options.max_owned_bytes - r->base_owned_bytes;
+    size_t plan_bytes = n * (sizeof(row_job) + sizeof(row_copy));
+    return plan_bytes <= budget && hash_count * sizeof(uint32_t) <= budget - plan_bytes;
+}

@@ -78,6 +78,9 @@ int lie_row_reader_fd(const lie_row_reader *);
 /* Immutable output geometry for reusable staging allocators. */
 uint32_t lie_row_reader_elements(const lie_row_reader *);
 uint32_t lie_row_reader_capacity(const lie_row_reader *);
+/* Empty-reader admission, including transient ID/hash planning and borrowed
+ * output limits. Does not reserve memory or inspect mutable queue state. */
+bool lie_row_reader_admits(const lie_row_reader *, size_t rows);
 lie_row_status lie_row_reader_drain(lie_row_reader *);
 lie_row_status lie_row_reader_describe(lie_row_reader *, lie_row_reader_info *);
 /* No concurrent API callers on destroy. Cancels queued reads, joins only its

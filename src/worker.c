@@ -121,6 +121,7 @@ struct lie_core {
   lie_diagnostics_info diagnostics; /* Optional, core gate; no extra owner. */
   uint64_t diagnostics_revision;
   lie_preparation_api preparation; /* Owner-only immutable capability. */
+  lie_preparation_info preparation_info; /* Owner-published under core gate. */
   uint32_t preparation_outstanding;
   lie_work_clock prefill_clock; /* Owner only; public counters use the gate. */
   lie_work_clock_info prefill_published;
@@ -2016,6 +2017,16 @@ static void *work(void *arg) {
             lie_error prep_error={0};
             lie_status prep_rc=w->preparation.progress(w->model,&w->preparation_outstanding,&prep_error);
             if (prep_rc!=LIE_OK) poison(w,&prep_error);
+            if(w->preparation.snapshot){
+                lie_preparation_info info;lie_preparation_info_init(&info);
+                prep_rc=w->preparation.snapshot(w->model,&info,&prep_error);
+                if(prep_rc!=LIE_OK||info.abi_version!=LIE_PREPARATION_INFO_ABI||info.struct_bytes!=sizeof(info)){
+                    if(!prep_error.message[0])snprintf(prep_error.message,sizeof(prep_error.message),"invalid preparation accounting snapshot");
+                    poison(w,&prep_error);
+                }else{
+                    pthread_mutex_lock(&w->gate);w->preparation_info=info;pthread_mutex_unlock(&w->gate);
+                }
+            }
         }
         if(mode==LIE_SCHEDULE_SWEEP){
             /* Preserve the original live slot sweep for a matched control. */
@@ -2242,6 +2253,14 @@ lie_status lie_core_throughput_snapshot(lie_core *w,lie_throughput_info *out,lie
     pthread_mutex_lock(&w->gate);*out=w->throughput;pthread_mutex_unlock(&w->gate);
     return LIE_OK;
 }
+lie_status lie_core_preparation_snapshot(lie_core *w,lie_preparation_info *out,lie_error *e){
+    if(!w||!out||out->abi_version!=LIE_PREPARATION_INFO_ABI||out->struct_bytes!=sizeof(*out)){
+        if(e)snprintf(e->message,sizeof(e->message),"invalid preparation snapshot");
+        return LIE_INVALID;
+    }
+    pthread_mutex_lock(&w->gate);*out=w->preparation_info;pthread_mutex_unlock(&w->gate);
+    return LIE_OK;
+}
 lie_status lie_core_trace_enable(lie_core *w,bool enabled,lie_error *e){
     if(!w)return LIE_INVALID;
     pthread_mutex_lock(&w->gate);w->scheduler.info.trace_enabled=enabled;pthread_mutex_unlock(&w->gate);
@@ -2333,6 +2352,7 @@ lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_op
     lie_generation_policy_init(&w->generation_policy);
     lie_scheduler_init(&w->scheduler);
     lie_throughput_info_init(&w->throughput);
+    lie_preparation_info_init(&w->preparation_info);
     lie_diagnostics_info_init(&w->diagnostics);
     lie_loop_info_init(&w->loops);
     lie_completion_info_init(&w->completions);

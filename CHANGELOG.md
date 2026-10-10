@@ -7,6 +7,14 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Connect Qwen row preparation to the shared C17 owner, with authoritative
+  sequence generations, exact physical-token checks and bounded I/O retirement.
+  Publish preparation bytes, memory and observed wait through the core, API,
+  Prometheus, readable logs and core bench. Preparation ABI 2 requires rebuilt
+  consumers. CPU checks pass; GPU qualification and next-chunk lookahead remain.
+- Fix provider verification's obsolete sampling inventory count (129 versus
+  135 inputs) and update its synthetic manifests and refusal controls.
+
 - Fix native monitor validation of unavailable loop gauges and newer completion
   and prefill-shape counters. Use the registry's 64-family bound; keep malformed
   values and unknown unavailable gauges rejected.
@@ -14,7 +22,7 @@ stable release is declared. Detailed validation history is in
 - Add nonblocking preparation to the shared inference owner, with peer progress,
   cancellation-safe I/O draining and explicit overlap timing. Throughput ABI 2
   and diagnostics ABI 3 distinguish prepared phases from serial call service.
-  CPU controls pass; Gufo keeps its synchronous path pending model integration.
+  CPU controls pass; providers without this capability keep their synchronous path.
 
 - Refuse schemas containing decoded U+0000 before core admission and tool
   grammar selection. The current semantic/history representation cannot retain
@@ -23,9 +31,9 @@ stable release is declared. Detailed validation history is in
 - Retain prepared n-gram rows in bounded C17 staging with sequence/frontier keys,
   exact-row validation and cancellation-safe retirement. The private consumer
   preserves the existing pinned executor address. CPU checks pass; automatic
-  core prefetch and original-model qualification remain open. The owner now
+  next-chunk prefetch and original-model qualification remain open. The owner now
   consumes the overlap ledger for optional preparation capabilities; the
-  qualified Gufo path retains its existing public PP/TG clocks.
+  previously qualified Gufo binary retains its existing public PP/TG clocks.
 
 - Move n-gram row planning, compressed-row caching and bounded asynchronous file
   reads into reusable C17 components. `LIE_C17_ROW_READER` defaults ON; OFF keeps

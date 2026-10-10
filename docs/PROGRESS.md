@@ -2,6 +2,32 @@
 
 # Development progress
 
+## Qwen preparation connected to the core — October 10, 2026
+
+The actual Qwen n-gram reader now implements the shared owner's preparation
+capability. C17 retains exact physical tokens/history, authoritative sequence
+generations and revisions, and bounded plans. Restore and other mutations
+invalidate stale plans. Cancellation frees sequence references immediately but
+retains issued I/O storage through completion and reports late read failures.
+Empty-reader geometry is checked before enabling the capability; permanent
+allocation failures cannot become endless capacity waits.
+
+Preparation ABI 2 adds owner-published accounting. API, Prometheus, human-readable
+logs and core bench expose the same read/byte/memory counters. Observed wait
+includes planning and dispatch delay and can overlap GPU work; core phase-union
+and executor-service timers remain distinct. No inference thread is added.
+
+The [host receipt](development/validation/qwen-preparation-host-2026-10-10.json)
+retains focused sanitizer tests, independent pristine and bound-consumer oracles,
+ON/OFF host syntax checks and actual failures. Provider verification also had a
+stale sampling inventory count (129 versus 135 actual inputs) and obsolete
+synthetic manifests; both are corrected without weakening hash/refusal checks.
+These are local CPU checks, not original-weight or performance qualification.
+Next-chunk lookahead, GPU continuation/cache/restore, C2 numerical drift and R2/R3
+executor ownership/completion remain open. Default corpus-walk remains direct
+backend; only the core suite traverses this path. No new Terminal Bench run,
+GPU job, merge or push was performed.
+
 ## Core preparation readiness and retirement — October 10, 2026
 
 The C17 inference owner now supports optional nonblocking preparation tickets.
@@ -25,10 +51,10 @@ Shutdown checkpoint capture still records the last completed frontier after
 detaching a pending preparation; retained I/O drains independently.
 
 The [host receipt](development/validation/core-preparation-host-2026-10-10.json)
-retains sanitizer controls and command exits. Gufo still returns unsupported
-for this capability and uses its existing synchronous path. Binding its staged
-rows and generation keys, next-chunk prefetch and original-model qualification
-remain open. No GPU use, Terminal Bench restart, merge or push occurs.
+retains sanitizer controls and command exits. At this earlier checkpoint Gufo
+returned unsupported and used its existing synchronous path. The model binding
+is covered above; next-chunk prefetch and original-model qualification remain
+open. No GPU use, Terminal Bench restart, merge or push occurred.
 
 ## Refuse known unrepresentable schema strings before inference — October 10, 2026
 
@@ -73,9 +99,9 @@ the existing worker/API timing contract still passes. See the
 
 At this earlier checkpoint it was only a tested timing primitive.
 The owner integration above now uses it for the optional preparation capability;
-the production Gufo path still uses completed-call clocks. Model integration must expose
-preparation wait and phase overlap separately from owner service, bind row
-completion wakeups and preserve authoritative sequence/restore identities.
+the later Qwen binding above publishes preparation wait separately from owner
+service, binds row completion wakeups and preserves authoritative sequence and
+restore identities. Earlier qualified Gufo binaries keep their recorded clocks.
 No model inference, GPU test, merge or push was performed for this slice.
 
 ## Original Mini r9 closed at the first failed task — October 10, 2026

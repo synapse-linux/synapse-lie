@@ -142,6 +142,7 @@ static bool verify(json_object *bundle, lie_scrape *scrape, char *error, size_t 
             "llm.loop.tokens","llm.loop.jobs","llm.loop.episodes","llm.loop.stopped","llm.loop.reasoning","llm.loop.answer",
             "llm.completion.observations","llm.diagnostic.prefill_shape.calls",
             "llm.diagnostic.prefill_shape.tokens","llm.diagnostic.prefill_shape.duration"};
+        if(!strcmp(name,"llm.preparation.volume")||!strcmp(name,"llm.preparation.wait"))counter=true;
         for(size_t k=0;k<sizeof(additional_counters)/sizeof(*additional_counters);++k)
             if(!strcmp(name,additional_counters[k]))counter=true;
         if (count != (timer ? 3U : 1U)) goto fail;

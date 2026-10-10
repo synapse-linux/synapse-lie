@@ -131,6 +131,10 @@ struct server {
   uint64_t reasoning_diagnostics_seen[4];
   lie_meter phase_tokens[2], phase_duration[2], phase_mean[2], phase_chunk[2];
   lie_meter preparation_scope, preparation_active;
+  lie_meter preparation_available, preparation_valid, preparation_io, preparation_tickets;
+  lie_meter preparation_bytes[4], preparation_memory[4], preparation_wait;
+  lie_preparation_info preparation_seen;
+  uint64_t preparation_last_ns;
   lie_throughput_info throughput_seen;
   uint64_t debug_calls[2], debug_last_ns, settled_seen;
   bool debug_timings;
@@ -2069,9 +2073,56 @@ static bool read_throughput(server *s,lie_throughput_info *info){
     lie_throughput_info_init(info);
     return s->worker&&lie_core_throughput_snapshot(s->worker,info,NULL)==LIE_OK;
 }
+static void publish_preparation(server *s,const lie_preparation_info *i,bool force){
+    (void)lie_gauge_set(s->metrics,s->preparation_available,i->available);
+    (void)lie_gauge_set(s->metrics,s->preparation_valid,i->available&&i->timing_valid);
+    (void)lie_gauge_set(s->metrics,s->preparation_io,i->io_outstanding);
+    (void)lie_gauge_set(s->metrics,s->preparation_tickets,i->tickets);
+    const lie_preparation_info *old=&s->preparation_seen;
+    uint64_t bytes[]={i->prepared_bytes,i->consumed_bytes,i->discarded_bytes,i->read_bytes};
+    uint64_t seen[]={old->prepared_bytes,old->consumed_bytes,old->discarded_bytes,old->read_bytes};
+    uint64_t memory[]={i->owned_bytes,i->staged_bytes,i->reader_owned_bytes,i->reader_output_bytes};
+    for(unsigned k=0;k<4;++k){
+        if(bytes[k]>seen[k])(void)lie_counter_add(s->metrics,s->preparation_bytes[k],(double)(bytes[k]-seen[k]));
+        (void)lie_gauge_set(s->metrics,s->preparation_memory[k],(double)memory[k]);
+    }
+    if(i->observed_wait_ns>old->observed_wait_ns)
+        (void)lie_counter_add(s->metrics,s->preparation_wait,(double)(i->observed_wait_ns-old->observed_wait_ns)/1e9);
+    uint64_t now=(s->debug_timings||s->debug_pipeline)?lie_monotonic_ns():0;
+    if(i->available&&(s->debug_timings||s->debug_pipeline)&&
+       (i->submitted!=old->submitted||i->io_outstanding!=old->io_outstanding||force)&&
+       (force||!s->preparation_last_ns||now-s->preparation_last_ns>=UINT64_C(1000000000))){
+        printf("LIE preparation: reads pending %u | tickets %u | prepared %llu B | consumed %llu B | discarded %llu B | observed read wait sum %.6f s | plan/stage/reader memory %llu/%llu/%llu B | %s; wait includes owner delay and may overlap compute\n",
+            i->io_outstanding,i->tickets,(unsigned long long)i->prepared_bytes,(unsigned long long)i->consumed_bytes,
+            (unsigned long long)i->discarded_bytes,(double)i->observed_wait_ns/1e9,(unsigned long long)i->owned_bytes,
+            (unsigned long long)i->staged_bytes,(unsigned long long)i->reader_owned_bytes,i->timing_valid?"valid":"invalid counters");
+        s->preparation_last_ns=now;fflush(stdout);
+    }
+    s->preparation_seen=*i;
+}
+static json_object *preparation_json(const lie_preparation_info *i){
+    json_object *j=json_object_new_object();
+    json_object_object_add(j,"available",json_object_new_boolean(i->available));
+    json_object_object_add(j,"timing_valid",json_object_new_boolean(i->available&&i->timing_valid));
+    json_object_object_add(j,"wait_scope",json_object_new_string("sum_submit_to_completion_observed; includes_owner_delay; overlaps_compute"));
+    json_object_object_add(j,"memory_scope",json_object_new_string("plan+stage+reader allocations; reader_output borrows stage; excludes stacks and allocator/driver overhead"));
+#define PREPARATION_FIELD(name) json_object_object_add(j,#name,json_object_new_uint64(i->name))
+    PREPARATION_FIELD(tickets);PREPARATION_FIELD(io_outstanding);PREPARATION_FIELD(owned_bytes);
+    PREPARATION_FIELD(peak_owned_bytes);PREPARATION_FIELD(staged_bytes);PREPARATION_FIELD(peak_staged_bytes);
+    PREPARATION_FIELD(reader_owned_bytes);PREPARATION_FIELD(reader_output_bytes);
+    PREPARATION_FIELD(submitted);PREPARATION_FIELD(bound);PREPARATION_FIELD(consumed);PREPARATION_FIELD(discarded);
+    PREPARATION_FIELD(io_failures);PREPARATION_FIELD(prepared_bytes);PREPARATION_FIELD(consumed_bytes);
+    PREPARATION_FIELD(discarded_bytes);PREPARATION_FIELD(observed_wait_ns);
+    PREPARATION_FIELD(read_calls);PREPARATION_FIELD(read_bytes);PREPARATION_FIELD(cache_hits);
+#undef PREPARATION_FIELD
+    return j;
+}
 static void update_throughput(server *s,bool force){
     lie_throughput_info info;
     if(read_throughput(s,&info))publish_throughput(s,&info,force);
+    lie_preparation_info preparation;lie_preparation_info_init(&preparation);
+    if(s->worker&&lie_core_preparation_snapshot(s->worker,&preparation,NULL)==LIE_OK)
+        publish_preparation(s,&preparation,force);
     lie_loop_info loops;lie_loop_info_init(&loops);
     if(s->worker&&lie_core_loop_snapshot(s->worker,&loops,NULL)==LIE_OK)publish_loops(s,&loops);
     lie_completion_info completions;lie_completion_info_init(&completions);
@@ -2327,6 +2378,11 @@ static char *llm_json(server *s) {
     if(s->worker&&lie_core_completion_snapshot(s->worker,&completions,NULL)==LIE_OK){
         publish_completions(s,&completions);json_object_object_add(j,"completions",completions_json(&completions));
     }else json_object_object_add(j,"completions",NULL);
+    lie_preparation_info preparation;lie_preparation_info_init(&preparation);
+    if(s->worker&&lie_core_preparation_snapshot(s->worker,&preparation,NULL)==LIE_OK){
+        publish_preparation(s,&preparation,false);
+        json_object_object_add(j,"preparation",preparation_json(&preparation));
+    }else json_object_object_add(j,"preparation",NULL);
     const char *unknown[]={"memory","speculation","latency"};
     for (size_t i=0;i<sizeof(unknown)/sizeof(*unknown);++i) json_object_object_add(j,unknown[i],NULL);
     return json_text(j);
@@ -3026,6 +3082,24 @@ static bool init_metrics(server *s) {
     spec=(lie_metric_spec){"llm.prefill.active","Accepted prefill phases still preparing or executing; rates unavailable until cohort retirement",NULL,LIE_GAUGE,NULL,0};
     if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->preparation_active)||
        lie_gauge_set(s->metrics,s->preparation_active,0))return false;
+    const char *prep_gauges[]={"llm.preparation.available","llm.preparation.valid","llm.preparation.io_pending","llm.preparation.tickets"};
+    lie_meter *prep_meters[]={&s->preparation_available,&s->preparation_valid,&s->preparation_io,&s->preparation_tickets};
+    for(unsigned k=0;k<4;++k){
+        spec=(lie_metric_spec){prep_gauges[k],"Owner-published preparation state; unavailable providers expose available=0",NULL,LIE_GAUGE,NULL,0};
+        if(lie_metrics_register(s->metrics,&spec,NULL,0,prep_meters[k])||lie_gauge_set(s->metrics,*prep_meters[k],0))return false;
+    }
+    const char *prep_kinds[]={"prepared","consumed","discarded","read"};
+    const char *prep_memory[]={"plan","stage","reader","reader_output_borrow"};
+    for(unsigned k=0;k<4;++k){
+        lie_tag tag={"kind",prep_kinds[k]};
+        spec=(lie_metric_spec){"llm.preparation.volume","Prepared/consumed/discarded F32 row bytes and encoded physical read bytes","bytes",LIE_COUNTER,NULL,0};
+        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->preparation_bytes[k]))return false;
+        tag.value=prep_memory[k];
+        spec=(lie_metric_spec){"llm.preparation.memory","Owned plan/stage/reader allocations; reader output borrows stage, do not add it again","bytes",LIE_GAUGE,NULL,0};
+        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->preparation_memory[k])||lie_gauge_set(s->metrics,s->preparation_memory[k],0))return false;
+    }
+    spec=(lie_metric_spec){"llm.preparation.wait","Sum submit-to-completion-observed; includes owner delay and may overlap compute","seconds",LIE_COUNTER,NULL,0};
+    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->preparation_wait))return false;
     for(unsigned n=0;n<2;++n){
         const char *phase=n?"decode":"prefill";
         const char *suffix[]={"tokens","duration","throughput","throughput.instant"};

@@ -25,7 +25,7 @@
     {
       "path": "src/models/qwen38_flash_next/ngram.hpp",
       "old": "  [[nodiscard]] std::size_t RowBytes() const noexcept { return row_bytes_; }",
-      "new": "  [[nodiscard]] std::size_t RowBytes() const noexcept { return row_bytes_; }\n#if LIE_C17_ROW_READER\n  // Existing inference owner only. Staging policy/storage is entirely C17.\n  [[nodiscard]] lie_row_stage* RowStage() noexcept { return stage_; }\n  [[nodiscard]] int RowReadyFd() const noexcept { return lie_row_reader_fd(reader_); }\n  [[nodiscard]] lie_row_status BindPrepared(lie_row_ticket, const lie_row_stage_key&);\n  void UnbindPrepared() noexcept;\n#endif"
+      "new": "  [[nodiscard]] std::size_t RowBytes() const noexcept { return row_bytes_; }\n#if LIE_C17_ROW_READER\n  // Existing inference owner only. Staging policy/storage is entirely C17.\n  [[nodiscard]] lie_row_stage* RowStage() noexcept { return stage_; }\n  [[nodiscard]] lie_row_reader* RowReader() noexcept { return reader_; }\n  [[nodiscard]] int RowReadyFd() const noexcept { return lie_row_reader_fd(reader_); }\n  [[nodiscard]] lie_row_status BindPrepared(lie_row_ticket, const lie_row_stage_key&);\n  void UnbindPrepared() noexcept;\n#endif"
     }
   ]
 }

@@ -1,10 +1,12 @@
 # Experimental transitional execution ABI 5
 
-## Owner preparation ABI 1
+## Owner preparation ABI 2
 
 `lie/preparation.h` adds an optional capability queried once on the inference
 owner. A supported provider supplies a borrowed completion fd and bounded,
-nonblocking submit/ready/bind/release/progress callbacks. Submit copies the
+nonblocking submit/ready/bind/release/progress callbacks. ABI 2 adds an optional
+copied accounting snapshot (info ABI 1); rebuild providers and clients together.
+Submit copies the
 physical prefix and binds a unique ticket to its sequence generation and
 frontier. Bind must reject stale input. No callback performs numerical forward.
 Unsupported providers preserve their synchronous path; no fake asynchronous
@@ -23,9 +25,45 @@ The [CPU receipt](../development/validation/core-preparation-host-2026-10-10.jso
 covers both scheduler policies, C2 peer progress, C4 overlap accounting,
 capacity, changing chunk defaults, cancellation, shutdown and late I/O errors.
 These are synthetic ownership controls, not numerical C2/C4 qualification.
-The Gufo capability still returns `LIE_UNSUPPORTED`: connecting its retained
-row plans, authoritative generation keys and byte accounting remains open.
-Next-chunk lookahead and asynchronous GPU completion are separate steps.
+The Qwen binding below now implements this capability when state access,
+DS4-format runtime state and the C17 row reader are enabled and the complete
+prefill reservation fits its bounded reader/stage. It returns `LIE_UNSUPPORTED`
+before admission for unsupported geometry; accepted work never silently falls
+back to unprepared rows. Next-chunk lookahead and asynchronous GPU completion
+remain separate steps. The original-model gate has not run for this binding.
+
+### Qwen preparation ABI 1
+
+`lie/qwen_preparation.h` owns a registry of at most 64 live sequence identities
+and four plan metadata slots; the borrowed stage defaults to two storage slots.
+Model/sequence/generation/revision keys contain no session addresses. Every
+mutation outside a selected prefill invalidates the revision; restore also
+advances generation. Stale copied identities cannot submit new work or close
+another sequence. IDs are never recycled during the model lifetime.
+
+Submit retains the next chunk's exact physical token IDs, actual n-gram history
+and expected tail. Select checks frontier/history; match checks the physical
+IDs again immediately before forward, even when different IDs hash to the same
+rows. Confirm checks the completed frontier/history and consumed stage ticket
+before advancing the revision. Numerical execution and history updates remain
+in the existing executor. The thin private binding borrows those values and
+does not implement scheduling or forward policy.
+
+Preparation owns at most 8 MiB by default for registry/plans/token copies and
+transient row IDs. Stage storage defaults to 64 MiB including IDs/F32 and pool
+metadata; reader storage is separate. Admission checks the empty reader's ID,
+transient hash and output limits too. Occupied capacity defers admission; an
+allocation failure on an empty, admitted pool is an error, not an endless wait.
+Release drops token/history borrows immediately. Discarded metadata and buffers
+remain charged until actual read completion, even after sequence close.
+
+`lie_core_preparation_snapshot` returns the owner's copied counters under the
+core gate; callers never enter the executor. The same copy feeds HTTP,
+Prometheus, stdout and `synapse-lie-bench --suite core`. See the
+[metrics contract](METRICS.md#prepared-row-accounting) and
+[host qualification](../development/validation/qwen-preparation-host-2026-10-10.json).
+These CPU checks cover the real row consumer and lifecycle rules, not model
+continuation, GPU faults, C2 numerical parity or throughput gains.
 
 ## Row preparation ABI 1
 
@@ -109,10 +147,9 @@ row list; there is no automatic fallback after selection. `WaitRead` retires
 that CPU staging claim. This preserves the old numerical staging address and
 adds a host copy whose model cost remains unmeasured. The normal unselected
 read path remains available. CPU tests exercise both paths and the pristine
-control. The core does not yet submit/select next-chunk plans, poll this
-completion fd or derive generation keys on sequence changes. Full-model
-continuation and performance are separate gates. The generic owner completion
-and timing contract above is CPU-tested; this Qwen binding is not connected yet.
+control. The core now submits/selects the current chunk, polls this completion
+fd and derives generation keys through the Qwen preparation registry above.
+Next-chunk lookahead, full-model continuation and performance are separate gates.
 
 ## Model-declared reasoning format
 
