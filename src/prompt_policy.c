@@ -87,3 +87,17 @@ lie_status lie_prompt_policy_timed(lie_prompt_policy_timing *t,double seconds,ui
     } else {next.round_seconds=t->has_round?0.7*t->round_seconds+0.3*seconds:seconds;next.has_round=1;}
     *t=next;return LIE_OK;
 }
+lie_status lie_prompt_policy_fill_continue(uint32_t live_before,uint32_t selected_pieces,
+    uint32_t live_after,uint32_t waiting_foreground,uint32_t held_foreground,
+    uint32_t *continue_round,lie_error *e) {
+    if(!continue_round || live_before>1 || live_after>1 || held_foreground>1 ||
+       held_foreground>waiting_foreground)
+        return fail(e,"Invalid original prompt-fill continuation state");
+    /* Selected converged C1 enters _fill only without a live decoder. _fill
+     * stops after a pass when a stream joined or Scheduler.arrived()
+     * sees a queued foreground request. Scheduler.held is outside that queue.
+     * A newly joined stream then decodes in this same MultiDecoder.round. */
+    *continue_round=!live_before && selected_pieces &&
+        (live_after || waiting_foreground==held_foreground);
+    return LIE_OK;
+}

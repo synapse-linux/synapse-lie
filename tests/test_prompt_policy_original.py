@@ -31,11 +31,34 @@ namespace['np'] = SimpleNamespace(int64=int, asarray=lambda x, dtype: list(x),
 function(upstream/'prompt_plan.py', 'pass_limit', namespace)
 for name in ['_pass_rows', '_order', '_pieces', '_timed', '_read_ahead']:
     function(upstream/'multi.py', name, namespace)
+function(upstream/'multi.py', '_fill', namespace)
 records = [json.loads(line) for line in subprocess.check_output(
     [sys.argv[1], '--observations'], text=True).splitlines()]
 timing_owner = SimpleNamespace(round_s=None, row_s=None)
-selected = timed = forecasted = 0
+selected = timed = forecasted = filled = 0
 for record in records:
+    if 'fill' in record:
+        live_before, pieces = record['live_before'], record['selected']
+        if not live_before and pieces:
+            owner = SimpleNamespace(filling=[1], streams={}, arrived=lambda: record['waiting'] > record['held'])
+            passes = [0]
+            def one_pass():
+                passes[0] += 1
+                if record['live_after'] and passes[0] == 1:
+                    owner.streams[1] = SimpleNamespace(done=False, waiting=False)
+                if passes[0] == 2:
+                    owner.filling.clear()
+                return []
+            owner._pass = one_pass
+            namespace['_fill'](owner)
+            original_continues = passes[0] == 2 or bool(owner.streams)
+        else:
+            # MultiDecoder.round skips _fill with a live decoder only on the
+            # converged mixed path; an empty filling queue has no pass.
+            original_continues = False
+        assert original_continues == bool(record['continue']), record
+        filled += 1
+        continue
     if 'timed' in record:
         namespace['_timed'](timing_owner, record['seconds'], record['rows'])
         assert timing_owner.round_s == record['round_seconds']
@@ -75,5 +98,5 @@ for record in records:
     assert forecasts == record['forecast'], (record['case'], forecasts, record['forecast'])
     forecasted += 1
     selected += 1
-assert selected == forecasted == 16 and timed == 6
-print(f'{selected} original pass selections, {forecasted} original read-ahead forecasts and {timed} original EWMA observations match')
+assert selected == forecasted == 16 and timed == 6 and filled == 7
+print(f'{selected} original pass selections, {forecasted} original read-ahead forecasts, {timed} original EWMA and {filled} original fill-boundary observations match')

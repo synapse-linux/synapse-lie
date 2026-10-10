@@ -321,7 +321,8 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             if(!b->admitted[i])++waiting;
         }
         ORIGINAL(lie_cuda_qwen_collective_decode_select(*owner,ready_slots,BENCH_USERS,&joined_live,&error),"original joined live selection");
-        filling_round=!live_n && pn && (joined_live || waiting==held_request);
+        ORIGINAL(lie_prompt_policy_fill_continue(live_n!=0,pn,joined_live!=0,
+            waiting,held_request,&filling_round,&error),"original prompt-fill continuation");
     }
     if(memory_ends)status=3;
     ORIGINAL(lie_cuda_qwen_collective_admission_snapshot(*owner,&admission,&error),"original final admission");

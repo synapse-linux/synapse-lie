@@ -33,6 +33,10 @@ memory and `ldmatrix` as in the pinned path. The updated CUDA build and one
 8K/256 C1 run pass, with all 256 IDs unchanged. Intermediate numerical,
 multi-request and repeatable performance acceptance remain open.
 [HC transport receipt](benchmarks/2026-10-10/hc-bshared-source-smoke.json).
+Both benchmark clients now use the shared C17 prompt-fill continuation
+decision, checked against seven pinned Python `_fill` boundaries. Mixed-request
+GPU scheduling and timing are still open.
+[Source receipt](benchmarks/2026-10-10/c1-fill-core-source.json).
 
 The newer `f61688ac` build has one SSD-to-SSD 8K/2048-output correctness
 comparison: every generated ID matches; native/original prefill is 2346/2068

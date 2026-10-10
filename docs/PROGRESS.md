@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## C1 fill continuation moved to the shared core — 2026-10-10
+
+The C1 comparison and original-request benchmark clients now call one C17
+`lie_prompt_policy_fill_continue` decision. It retains pinned
+`MultiDecoder.round/_fill` behavior: a newly joined stream stays in the
+current round, a newly queued foreground request yields after the pass, and
+the scheduler's held NoRoom request alone does not yield. Seven boundary
+observations are checked against the unchanged Python `_fill` body; the two
+focused CTests pass in ordinary and ASan/UBSan builds. Both client objects
+compile. Local LeakSanitizer cannot run under ptrace, so the sanitizer CTest
+used `ASAN_OPTIONS=detect_leaks=0`. No original-weight GPU or performance run
+was made. C1 multi-request admission/order remains open and the active roadmap
+stays **40 checked, 21 open**.
+[Receipt](../benchmarks/2026-10-10/c1-fill-core-source.json).
+
 The current [1:1 roadmap and all 21 open items](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10)
 are at the top of the parity document. **40 scoped items are checked; 21 are
 open.** The last checkbox changed in `f9dbaa9b` on 2026-10-10. The later

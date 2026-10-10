@@ -16,6 +16,8 @@ Last checkbox update: **2026-10-10, `f9dbaa9b`** — C1 decode publication,
 timing update and prompt join source order. The subsequent HC packed-FMA trial
 in `556172f0` was rejected and changed **no checkbox**. The count is a count
 of scoped items, not a claim that the engine is 40/61 algorithmically complete.
+The later C17 `_fill` continuation extraction below is a partial C1 source
+step; it also changes **no checkbox**.
 The detailed checked/open criteria are in the active checklist below. This
 compact view names every open item so the remaining work is visible without
 searching the historical record:
@@ -194,6 +196,12 @@ and the text frontend on their separate tracks.
   packed bytes, scheduling and peak allocation still require qualification.
 - [ ] Match C1 prompt ordering, admission, fill guard, pass length, end-row
   limit and read-ahead decisions across more than the observed request.
+  The `_fill` continuation after a pass now lives in shared C17
+  `prompt_policy.c` and is called by both benchmark clients. Seven boundary
+  observations match the pinned unchanged Python `_fill` body, including a
+  held NoRoom request versus a new queued foreground request. This does not
+  cover multi-request GPU admission/order, so the parent item stays open.
+  [Focused receipt](../benchmarks/2026-10-10/c1-fill-core-source.json).
 - [x] Queue every selected prompt GPU commit before first-token sampling.
   Pinned `MultiDecoder._pass` and mixed `round` call `_absorb`, which commits
   each prompt piece before `_joined` samples its ending row. The collective

@@ -1,0 +1,27 @@
+{
+  "schema": "synapse-lie-c1-fill-core-source-v1",
+  "date": "2026-10-10",
+  "branch": "feature/dgx-spark",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_multi_py_sha256": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+  "source_sha256": {
+    "include/lie/prompt_policy.h": "6aa6ea2c65dc9025067fce1a5803e79a18f9b9f15c695d2fe8c5e5ef418c269f",
+    "src/prompt_policy.c": "1a80bd39155995e017e5d4f5194320da2284ae921d87ae905618241596db1d53",
+    "tools/cuda-bench-collective.h": "b221ccfc861ab33f36902a34ea9c733a52989a850584319cdea9109db5c6076f",
+    "tools/cuda-bench-original.h": "678d4cbedfa7420e9c9b4fa73c13448394a6249d1a6cd67dfc5ee2bbe0503d64",
+    "tests/test_prompt_policy.c": "c97935cabb659df97873d911c09badfe218ba97a57575641b51fb355c3e19358",
+    "tests/test_prompt_policy_original.py": "65098e44d624d2b1cfc74727e3b3e19d79cd8a0d33f2f4ae830a6c792452b8ec"
+  },
+  "focused_verification": {
+    "client_object_compile_normal_exit": 0,
+    "client_object_compile_asan_ubsan_exit": 0,
+    "prompt_policy_ctest_normal_exit": 0,
+    "prompt_policy_ctest_asan_ubsan_exit": 0,
+    "focused_ctests_per_build": 2,
+    "pinned_original_fill_boundary_observations": 7,
+    "initial_sanitizer_ctest_exit": 8,
+    "initial_sanitizer_failure": "LeakSanitizer cannot run under the local ptrace supervisor; successful ASan/UBSan CTest used ASAN_OPTIONS=detect_leaks=0."
+  },
+  "roadmap": "40 checked, 21 open; C1 multi-request acceptance is not closed",
+  "limits": "C17 scheduling-source and local object/CPU checks only. No current-build CUDA link, original-weight mixed-request execution, intermediate State/logit comparison or throughput measurement."
+}

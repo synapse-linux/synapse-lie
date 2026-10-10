@@ -204,7 +204,8 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
         uint32_t waiting=0,ready_slots[BENCH_USERS],joined_live=0;
         for(uint32_t i=0;i<o->users;++i)waiting+=!done[i] && !admitted[i];
         COLLECT(lie_cuda_qwen_collective_decode_select(*owner,ready_slots,BENCH_USERS,&joined_live,&error),"joined live selection");
-        filling_round=!live_n && pieces_n && (joined_live || waiting==held_request);
+        COLLECT(lie_prompt_policy_fill_continue(live_n!=0,pieces_n,joined_live!=0,
+            waiting,held_request,&filling_round,&error),"original prompt-fill continuation");
     }
     if(memory_ends)status=3;
     end=now_ns();rounds=snapshot.rounds-initial.rounds;moes=snapshot.moe_launches-initial.moe_launches;mixed=snapshot.mixed_layers-initial.mixed_layers;

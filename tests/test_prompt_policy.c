@@ -57,5 +57,24 @@ int main(int argc,char **argv) {
         if(dump)printf("{\"timed\":%u,\"seconds\":%.17g,\"rows\":%u,\"round_seconds\":%.17g,\"row_seconds\":%.17g}\n",i,seconds[i],rows[i],t.round_seconds,t.row_seconds);
     }
     lie_prompt_policy_timing saved=t;assert(lie_prompt_policy_timed(&t,NAN,0,&e)==LIE_INVALID && !memcmp(&t,&saved,sizeof(t)));
+    uint32_t again=99;
+    assert(lie_prompt_policy_fill_continue(0,1,0,0,0,&again,&e)==LIE_OK && again==1);
+    assert(lie_prompt_policy_fill_continue(0,1,1,0,0,&again,&e)==LIE_OK && again==1);
+    assert(lie_prompt_policy_fill_continue(0,1,0,1,0,&again,&e)==LIE_OK && again==0);
+    assert(lie_prompt_policy_fill_continue(0,1,0,1,1,&again,&e)==LIE_OK && again==1);
+    assert(lie_prompt_policy_fill_continue(0,1,0,2,1,&again,&e)==LIE_OK && again==0);
+    assert(lie_prompt_policy_fill_continue(1,1,1,0,0,&again,&e)==LIE_OK && again==0);
+    assert(lie_prompt_policy_fill_continue(0,0,0,0,0,&again,&e)==LIE_OK && again==0);
+    again=99;assert(lie_prompt_policy_fill_continue(0,1,0,0,1,&again,&e)==LIE_INVALID && again==99);
+    if(dump) {
+        static const uint32_t cases[][5]={{0,1,0,0,0},{0,1,1,0,0},
+            {0,1,0,1,0},{0,1,0,1,1},{0,1,0,2,1},{1,1,1,0,0},{0,0,0,0,0}};
+        for(uint32_t i=0;i<sizeof(cases)/sizeof(cases[0]);++i) {
+            const uint32_t *v=cases[i];
+            assert(lie_prompt_policy_fill_continue(v[0],v[1],v[2],v[3],v[4],&again,&e)==LIE_OK);
+            printf("{\"fill\":%u,\"live_before\":%u,\"selected\":%u,\"live_after\":%u,\"waiting\":%u,\"held\":%u,\"continue\":%u}\n",
+                i,v[0],v[1],v[2],v[3],v[4],again);
+        }
+    }
     return 0;
 }
