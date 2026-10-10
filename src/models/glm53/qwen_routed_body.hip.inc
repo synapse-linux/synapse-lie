@@ -148,14 +148,17 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
   static_assert(!kStoreHalf || kScaled);
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
   // Kyojin's grouped MoE pipeline keeps each wave's weights private and
-  // ping-pongs only the shared activation tile. Restrict the first port to
-  // the paired IQ2 body selected by full 2048-token GLM prefill chunks.
-  constexpr bool kWavePipeline = kIQ2 && kPair && BN == 64;
+  // ping-pongs only the shared activation tile. The Q2 down extension also
+  // keeps its original two-bit codes packed until the consuming wave reads
+  // them, offsetting most of the second activation bank's LDS footprint.
+  constexpr bool kPackedQ2Stage =
+      LIE_GLM53_Q2_DOWN_PACKED_PIPELINE && kQ2 && kScaled && BN == 48;
+  constexpr bool kWavePipeline = (kIQ2 && kPair && BN == 64) || kPackedQ2Stage;
   constexpr bool kSigned = kQ8 || kIQ2;
   [[maybe_unused]] constexpr bool kKQuant = kType == WeightType::kQ4_K || kQ5K;
   // 16-byte code chunks per row and stage: Q4_K's nibble pair and Q5_1's
   // two nibble blocks are two, Q8_0's two byte blocks are four.
-  constexpr int kChunks = (kSigned || kQ2) ? 2 * BK : BK;
+  constexpr int kChunks = kPackedQ2Stage ? BK : (kSigned || kQ2) ? 2 * BK : BK;
 
   // LDS plan (bytes): the code plane holds BM rows x kChunks 16-byte chunks
   // with the chunks of nearby rows permuted so a fragment read (one row per
@@ -362,19 +365,32 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
         const int sb32 = kb0 + f_c;
         const auto* blk = f_ptr[u] + ((sb32 / 8) * 84);
         const auto* codes = blk + 16 + ((sb32 % 8) / 4) * 32;
-        __builtin_memcpy(&f_codes[u], codes, 16);
-        __builtin_memcpy(&f_codes_hi[u], codes + 16, 16);
-        __builtin_memcpy(&f_dm[u], blk + 80, 4);
+        if constexpr (kPackedQ2Stage) {
+          // The two row-loader lanes own different 16-byte halves, rather
+          // than each reloading all32 bytes for a different two-bit shift.
+          // One raw code plane serves two BK=2 stages. Its superblock scale
+          // is unchanged across all four stages and remains in a register.
+          if (kb0 % 4 == 0)
+            __builtin_memcpy(&f_codes[u], codes + 16 * f_c, 16);
+          if (kb0 % 8 == 0)
+            __builtin_memcpy(&f_dm[u], blk + 80, 4);
+        } else {
+          __builtin_memcpy(&f_codes[u], codes, 16);
+          __builtin_memcpy(&f_codes_hi[u], codes + 16, 16);
+          __builtin_memcpy(&f_dm[u], blk + 80, 4);
+        }
         f_high[u] = blk[2 * (sb32 % 8)] |
                     (std::uint32_t(blk[2 * (sb32 % 8) + 1]) << 8U);
-        const unsigned shift = 2U * unsigned(sb32 % 4);
-        const auto unpack = [shift](uint4 v) {
-          return make_uint4(
-              (v.x >> shift) & 0x03030303U, (v.y >> shift) & 0x03030303U,
-              (v.z >> shift) & 0x03030303U, (v.w >> shift) & 0x03030303U);
-        };
-        f_codes[u] = unpack(f_codes[u]);
-        f_codes_hi[u] = unpack(f_codes_hi[u]);
+        if constexpr (!kPackedQ2Stage) {
+          const unsigned shift = 2U * unsigned(sb32 % 4);
+          const auto unpack = [shift](uint4 v) {
+            return make_uint4(
+                (v.x >> shift) & 0x03030303U, (v.y >> shift) & 0x03030303U,
+                (v.z >> shift) & 0x03030303U, (v.w >> shift) & 0x03030303U);
+          };
+          f_codes[u] = unpack(f_codes[u]);
+          f_codes_hi[u] = unpack(f_codes_hi[u]);
+        }
       } else if constexpr (kQ8) {
         // block_q8_0 is 34 bytes, so the code loads are 2-byte aligned.
         const auto* blk = f_ptr[u] + ((kb0 + f_c) * 34);
@@ -502,7 +518,9 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
         scale_bias = f_live[u] ? dm : 0U;
       } else
 #endif
-      if constexpr (kSigned || kQ2) {
+      if constexpr (kPackedQ2Stage) {
+        s_codes[swizzle(row, f_c)] = f_codes[u];
+      } else if constexpr (kSigned || kQ2) {
         s_codes[swizzle(row, 2 * f_c)] = f_codes[u];
         s_codes[swizzle(row, (2 * f_c) + 1)] = f_codes_hi[u];
         scale_bias = f_live[u] ? f_dm[u] : 0U;  // half2 (d, 0)
@@ -586,7 +604,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
 
   const __half2 magic = __floats2half2_rn(kSigned ? -1152.0F : -1024.0F,
                                           kSigned ? -1152.0F : -1024.0F);
-  const auto compute_stage = [&](int bank) {
+  const auto compute_stage = [&](int bank, int kb0) {
     uint4 raw[kWaveRowTiles][BK];
     if constexpr (!kSigned && !kQ2) {
 #pragma unroll
@@ -615,17 +633,22 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
           // Q8_0: the block's 32 signed bytes are chunks 2 kb and 2 kb + 1;
           // flipping the sign bit carries q + 128, which the 1152 magic
           // takes back out.
-          const uint4 c0 = s_codes[swizzle(row, 2 * kb)];
-          const uint4 c1 = s_codes[swizzle(row, (2 * kb) + 1)];
+          const uint4 c0 = s_codes[swizzle(row, kPackedQ2Stage ? 0 : 2 * kb)];
+          const uint4 c1 = s_codes[swizzle(row, kPackedQ2Stage ? 1 : (2 * kb) + 1)];
           const std::uint32_t words[8] = {c0.x, c0.y, c0.z, c0.w,
                                           c1.x, c1.y, c1.z, c1.w};
 #pragma unroll
           for (int i = 0; i < 8; ++i) {
+            if constexpr (kPackedQ2Stage) {
+              const unsigned shift = 2U * unsigned((kb0 + kb) % 4);
+              nib[i] = (words[i] >> shift) & 0x03030303U;
+            } else {
 #if LIE_GLM53_IQ2_COMPACT_PREFETCH
-            nib[i] = (kSigned && !kIQ2) ? words[i] ^ 0x80808080U : words[i];
+              nib[i] = (kSigned && !kIQ2) ? words[i] ^ 0x80808080U : words[i];
 #else
-            nib[i] = kSigned ? words[i] ^ 0x80808080U : words[i];
+              nib[i] = kSigned ? words[i] ^ 0x80808080U : words[i];
 #endif
+            }
           }
         } else if constexpr (kQ5) {
           // Q5_1: K block kb's 16 bytes are chunk kb; elements 0-15 take
@@ -786,7 +809,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
         commit_activations(bank ^ 1);
       }
       if (kb0 + 2 * BK < num_kb) fetch_activations(kb0 + 2 * BK);
-      compute_stage(bank);
+      compute_stage(bank, kb0);
     }
     // The epilogue reuses both activation banks and the weight stage.
     __syncthreads();
@@ -799,7 +822,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
         fetch_weights(kb0 + BK);
         fetch_activations(kb0 + BK);
       }
-      compute_stage(0);
+      compute_stage(0, kb0);
       __syncthreads();
     }
   }

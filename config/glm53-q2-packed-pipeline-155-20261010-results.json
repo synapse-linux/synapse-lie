@@ -1,0 +1,362 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q2-packed-pipeline-results.v1",
+  "recorded_at": "2026-10-10T15:02:50.907127+00:00",
+  "host": ".155 localhost",
+  "157_used": false,
+  "workload": {
+    "suite": "existing synapse-lie-bench core",
+    "model": "original antirez GLM-5.3-Flash-Q2.gguf",
+    "physical_prompt_tokens": 2048,
+    "context_capacity": 4096,
+    "chunk": 2048,
+    "users": 1,
+    "output_tokens": 128,
+    "cache": "off",
+    "warmups": 0,
+    "repetitions_per_run": 1,
+    "mode": "AR greedy",
+    "input_file_sha256": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5"
+  },
+  "source_work": {
+    "option": "LIE_GLM53_Q2_DOWN_PACKED_PIPELINE",
+    "default": "OFF; excluded from the named measured composite",
+    "scope": "Original Q2_K scaled down, BN48 only; original F32 affine, four-entry F16 palette, WMMA accumulation order and decode paths preserved",
+    "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
+    "upstream_source": {
+      "path": ".deps/kyojin-review-9b43d671640f/exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu",
+      "sha256": "09a88fb976c6ee0005878ac056addcea7da6aeab71027798ebf80d0811c24309"
+    },
+    "adaptation": "First-party extension of existing IQ2 wave-private staging to Q2; no EXL3 decoder copied",
+    "logical_weight_bytes_per_row_per_256_weights": {
+      "raw_code_fetch_before": 256,
+      "raw_code_fetch_after": 64,
+      "global_scale_fetch_before": 32,
+      "global_scale_fetch_after": 8,
+      "affine_scale_bytes_before_and_after": 16,
+      "limit": "Issued bytes derived from source; not measured DRAM traffic or a throughput prediction"
+    }
+  },
+  "build": {
+    "path": "evidence/glm53-q2-packed-pipeline-build-20261010-r1/build.json",
+    "sha256": "09f5e47fb83282ce7e02a3d37d34f2791a1385b8efec6ab15e90d4e2d886629a"
+  },
+  "static_audit": {
+    "path": "evidence/glm53-q2-packed-pipeline-build-20261010-r1/device-audit.json",
+    "sha256": "8611e37c37a425228228c9e98dc0fc9a819eaa987af49ed9b6960b9f90dce225"
+  },
+  "offload_bundle_comparison": {
+    "path": "evidence/glm53-q2-packed-pipeline-build-20261010-r1/device-bundles.json",
+    "sha256": "b2b3264c8bf7b57a5d0e377be3fe07b2c1e0e40332f8b50833200aa0ed7c6072"
+  },
+  "saved_reference": {
+    "run_id": "glm53-composed-core2k-155-20261010-r2",
+    "plan": {
+      "path": "config/glm53-composed-core2k-155-20261010-r2-plan.json",
+      "sha256": "cae669ccdc2f72f7e827f3c92fe4c6932f6df059173b7d33a936f2ca28cec027"
+    },
+    "binary": ".deps/glm53-composed-mtp-admission-20261010-r1/synapse-lie-bench",
+    "binary_sha256": "6d9ee278625c97a80c37828bf91a669b3c52360b16ec18774ec16f2452c7c7ba",
+    "bench": {
+      "path": "evidence/glm53-composed-core2k-155-20261010-r2/bench.jsonl",
+      "sha256": "fcafccc722cd5179addd55947d4a73075efc9bcc8b780891c5daf0524106b4c3"
+    },
+    "exit_code": 0,
+    "cpu_peak_celsius": 85.0,
+    "metrics": {
+      "prefill_tokens": 2048,
+      "output_tokens": 128,
+      "prefill_ns": 5643320207,
+      "decode_ns": 12271440843,
+      "first_token_ns": 11111655800,
+      "total_ns": 26098918684,
+      "prefill_tps": 362.9069279924346,
+      "decode_tps": 10.430722980098547,
+      "first_token_s": 11.1116558,
+      "total_s": 26.098918684
+    },
+    "receipts": {
+      "collection": {
+        "path": "evidence/glm53-composed-core2k-155-20261010-r2/collection.json",
+        "sha256": "664897e8b8317b4ad7eb8759d90ad4ccfe19132d6b99c2953e3a70f8730eec54"
+      },
+      "release": {
+        "path": "evidence/glm53-composed-core2k-155-20261010-r2/release.json",
+        "sha256": "34393b0028225b748a51f12f4bced48ea600d0fe0d1bf3b6a3b3622c5cda778a"
+      },
+      "strong-closure": {
+        "path": "evidence/glm53-composed-core2k-155-20261010-r2/strong-closure.json",
+        "sha256": "56439033ae4e4cb21f1ec688335e201753f2c039289a0cfab6cd04f23e2bc58a"
+      }
+    },
+    "rebuilt": false,
+    "rerun": false
+  },
+  "uninstrumented_runs": [
+    {
+      "run_id": "glm53-q2-packed-core2k-155-20261010-r1",
+      "plan": {
+        "path": "config/glm53-q2-packed-core2k-155-20261010-r1-plan.json",
+        "sha256": "30e4db913c36b73afcd16764d6b0e5022b4046c3b55d7734c12bc63e89cbff36"
+      },
+      "binary": ".deps/glm53-q2-packed-pipeline-20261010-r1/synapse-lie-bench",
+      "binary_sha256": "5630e7f42713371e2ff8db3b34602cb3a9c861ce9bef0a2740eab434725107ef",
+      "bench": {
+        "path": "evidence/glm53-q2-packed-core2k-155-20261010-r1/bench.jsonl",
+        "sha256": "50110cd9ee69fccf9b3c4685ab6287ab9674fa09d54ee67cb3c1f74bb0e5e645"
+      },
+      "exit_code": 0,
+      "cpu_peak_celsius": 85.375,
+      "metrics": {
+        "prefill_tokens": 2048,
+        "output_tokens": 128,
+        "prefill_ns": 8070507466,
+        "decode_ns": 12120285450,
+        "first_token_ns": 13581321434,
+        "total_ns": 28347495117,
+        "prefill_tps": 253.763472573188,
+        "decode_tps": 10.560807377684327,
+        "first_token_s": 13.581321434,
+        "total_s": 28.347495117
+      },
+      "receipts": {
+        "collection": {
+          "path": "evidence/glm53-q2-packed-core2k-155-20261010-r1/collection.json",
+          "sha256": "ac07a040347cc906b48ed631ca3e368d02e3011d6af1c1c4027a5e2f74f43ef2"
+        },
+        "release": {
+          "path": "evidence/glm53-q2-packed-core2k-155-20261010-r1/release.json",
+          "sha256": "44523d26db98433e8e89615e12fdb8690309ae81bf0fa2b6a79d0d6bd9d610c8"
+        },
+        "strong-closure": {
+          "path": "evidence/glm53-q2-packed-core2k-155-20261010-r1/strong-closure.json",
+          "sha256": "b0c6604aba65af6d448b198429a9909551b337436e8c931646ca447ad63ab332"
+        }
+      },
+      "change_vs_saved_composite_percent": {
+        "prefill_tps": -30.07477868306826,
+        "decode_tps": 1.2471273356024826,
+        "first_token_s": 22.225901147873927,
+        "total_s": 8.615592317157938
+      },
+      "diagnostic": {
+        "all_128_output_ids_equal_to_reference": true,
+        "binding_for_performance": false
+      }
+    },
+    {
+      "run_id": "glm53-q2-packed-core2k-155-20261010-r2",
+      "plan": {
+        "path": "config/glm53-q2-packed-core2k-155-20261010-r2-plan.json",
+        "sha256": "2d21563b5e3e319c0deb29afeee505defa7e3f60d52900c21e28448de261bace"
+      },
+      "binary": ".deps/glm53-q2-packed-pipeline-20261010-r1/synapse-lie-bench",
+      "binary_sha256": "5630e7f42713371e2ff8db3b34602cb3a9c861ce9bef0a2740eab434725107ef",
+      "bench": {
+        "path": "evidence/glm53-q2-packed-core2k-155-20261010-r2/bench.jsonl",
+        "sha256": "9fbee6caa5e18d1326890fefa2df6ac72d693cd3035af61d3aa462cba3e34e17"
+      },
+      "exit_code": 0,
+      "cpu_peak_celsius": 86.875,
+      "metrics": {
+        "prefill_tokens": 2048,
+        "output_tokens": 128,
+        "prefill_ns": 5577320480,
+        "decode_ns": 19369105561,
+        "first_token_ns": 19539816796,
+        "total_ns": 34644032209,
+        "prefill_tps": 367.2014199908412,
+        "decode_tps": 6.608462099444076,
+        "first_token_s": 19.539816796,
+        "total_s": 34.644032209
+      },
+      "receipts": {
+        "collection": {
+          "path": "evidence/glm53-q2-packed-core2k-155-20261010-r2/collection.json",
+          "sha256": "03d00cf70d8adcbd440f82cf9c5e8b8f04960ecf2d89218e13d71ff27bc51f32"
+        },
+        "release": {
+          "path": "evidence/glm53-q2-packed-core2k-155-20261010-r2/release.json",
+          "sha256": "e32726fde102233a38ce4a1c9f0af54a8520916d31cb6ac381099ea7734e6b81"
+        },
+        "strong-closure": {
+          "path": "evidence/glm53-q2-packed-core2k-155-20261010-r2/strong-closure.json",
+          "sha256": "4e3e2e564504eb936a26fbaaf45245f175916778d7f225f9c8b8092d0b2ee230"
+        }
+      },
+      "change_vs_saved_composite_percent": {
+        "prefill_tps": 1.1833590563187446,
+        "decode_tps": -36.64425647145658,
+        "first_token_s": 75.84973065850366,
+        "total_s": 32.74125502463288
+      },
+      "diagnostic": {
+        "all_128_output_ids_equal_to_reference": true,
+        "binding_for_performance": false
+      }
+    }
+  ],
+  "diagnostic_profile": {
+    "run_id": "glm53-q2-packed-profile2k-155-20261010-r1",
+    "plan": {
+      "path": "config/glm53-q2-packed-profile2k-155-20261010-r1-plan.json",
+      "sha256": "4ac75c873690cfbf38e06ad3f5af52b2da61a0215d2500410ec0f0a8712ea125"
+    },
+    "binary": ".deps/glm53-q2-packed-pipeline-20261010-r1/synapse-lie-bench",
+    "binary_sha256": "5630e7f42713371e2ff8db3b34602cb3a9c861ce9bef0a2740eab434725107ef",
+    "bench": {
+      "path": "evidence/glm53-q2-packed-profile2k-155-20261010-r1/bench.jsonl",
+      "sha256": "1f9d3a42cba0bf08f66d8e3d9b38ca2063390d60669a01bf499c3809b75643d7"
+    },
+    "exit_code": 0,
+    "cpu_peak_celsius": 89.25,
+    "metrics": {
+      "prefill_tokens": 2048,
+      "output_tokens": 128,
+      "prefill_ns": 8002058782,
+      "decode_ns": 12595821376,
+      "first_token_ns": 26164262363,
+      "total_ns": 41185687816,
+      "prefill_tps": 255.93413592597125,
+      "decode_tps": 10.162100285408176,
+      "first_token_s": 26.164262363,
+      "total_s": 41.185687816
+    },
+    "receipts": {
+      "collection": {
+        "path": "evidence/glm53-q2-packed-profile2k-155-20261010-r1/collection.json",
+        "sha256": "604d25abc254d4145ac35e3db285d94c1236be26dc017abec46ab74de0b59d98"
+      },
+      "release": {
+        "path": "evidence/glm53-q2-packed-profile2k-155-20261010-r1/release.json",
+        "sha256": "ebe37cd325178c06ebd65e4c5ba4f3a86dd025f9e084158d1335151a744e02cf"
+      },
+      "strong-closure": {
+        "path": "evidence/glm53-q2-packed-profile2k-155-20261010-r1/strong-closure.json",
+        "sha256": "96a23b499ba99018ed6becb41bc84e72a81b5a4aa1bd0ce9b92ac95be09e9700"
+      }
+    },
+    "headline_eligible": false,
+    "trace": {
+      "path": "evidence/glm53-q2-packed-profile2k-155-20261010-r1/glm53-q2-packed-profile2k-155-20261010-r1-trace_kernel_trace.csv",
+      "sha256": "d9c596c6209c586839558d8059e3ae19b06b5cc3cb6b9effe8250bc3a1b96b4b"
+    },
+    "stage_review": {
+      "path": "evidence/glm53-q2-packed-pipeline-build-20261010-r1/profile-stages.json",
+      "sha256": "11685bdbc5f9ac7d7864eb85f11cdd72fb1cc96742388aba59ce8164a483d024"
+    },
+    "outlier_review": {
+      "path": "evidence/glm53-q2-packed-pipeline-build-20261010-r1/profile-mmq-outlier.json",
+      "sha256": "be25b10fe01bf0206d5f16efae09bdc54b5be034c62ce39fe3e4883043719fc3"
+    },
+    "prefill_q2_down": {
+      "calls": 42,
+      "total_ns": 827649212,
+      "min_ns": 18367017,
+      "max_ns": 20654513
+    },
+    "unchanged_q4_mmq": {
+      "calls": 68,
+      "max_ns": 2277587295,
+      "second_highest_ns": 8027356,
+      "min_ns": 6520407,
+      "cause": "Unknown. No memory-fault or migration counters were collected. The numerical body is unchanged; no causal attribution of uninstrumented variation follows."
+    }
+  },
+  "numerical_operator": {
+    "run_id": "glm53-q2-packed-numeric-155-20261010-r1",
+    "plan": {
+      "path": "config/glm53-q2-packed-numeric-155-20261010-r1-plan.json",
+      "sha256": "71cd218aaf87c666970e87533bb982d4217c1386a7a51fb1c5b866f4fa332371"
+    },
+    "exit_code": 0,
+    "receipts": {
+      "collection": {
+        "path": "evidence/glm53-q2-packed-numeric-155-20261010-r1/collection.json",
+        "sha256": "4a71449f02e07285817c180c7f1d5d1dc9504a224956f3f91a8b814a4379078b"
+      },
+      "release": {
+        "path": "evidence/glm53-q2-packed-numeric-155-20261010-r1/release.json",
+        "sha256": "4e92f56b89cfb2c8e76c7ac9054458dc234be197ce73b68f740b15eb2da5ba25"
+      },
+      "strong-closure": {
+        "path": "evidence/glm53-q2-packed-numeric-155-20261010-r1/strong-closure.json",
+        "sha256": "4a88642b65752d33d605073ec0466c7f82b77698db1fb68c1cf825cf7917582e"
+      }
+    },
+    "cases": [
+      {
+        "event": "compact_expert_case",
+        "tokens": 1024,
+        "hidden": 256,
+        "ff": 256,
+        "experts": 8,
+        "slots": 8,
+        "pattern": 0,
+        "pair_tile": 64,
+        "down_tile": 48,
+        "full_small_dots": false,
+        "mid_dots": 68,
+        "down_dots": 68,
+        "fusion_exact": true,
+        "fast_exp_diagnostic": false,
+        "fusion_differences": 0,
+        "fusion_outside": 0,
+        "fusion_max_abs": 0,
+        "legacy_FP64_outside": 0
+      },
+      {
+        "event": "compact_expert_case",
+        "tokens": 2048,
+        "hidden": 4096,
+        "ff": 2048,
+        "experts": 288,
+        "slots": 8,
+        "pattern": 0,
+        "pair_tile": 64,
+        "down_tile": 48,
+        "full_small_dots": false,
+        "mid_dots": 68,
+        "down_dots": 68,
+        "fusion_exact": true,
+        "fast_exp_diagnostic": false,
+        "fusion_differences": 0,
+        "fusion_outside": 0,
+        "fusion_max_abs": 0,
+        "legacy_FP64_outside": 0
+      },
+      {
+        "checks": 613295843,
+        "compact_experts": true,
+        "cases": 2,
+        "max_abs_error": 2.9325485229492188e-05,
+        "fusion_exact": true,
+        "fast_exp_diagnostic": false,
+        "fusion_differences": 0,
+        "fusion_outside": 0,
+        "fusion_max_abs": 0,
+        "legacy_FP64_outside": 0,
+        "original_weights": false,
+        "model_forward": false,
+        "pass": true
+      }
+    ],
+    "scope": "Existing original-format synthetic T1024/T2048 operator fixtures, full guards/maps/finite and sampled software-half/FP64 dots; no model/task quality proof; performance ran first."
+  },
+  "decision": {
+    "candidate_retained": true,
+    "promoted_to_measured_composite": false,
+    "discarded_for_correctness": false,
+    "attributable_new_speedup": false,
+    "reason": "Prefill observations span253.76 to367.20 tok/s; unchanged decode spans10.56 to6.61. The profiled unchanged MMQ outlier motivates keeping the source experiment and diagnosing variability, not promoting the best sample or attributing the worst to Q2. No outliers, samples or tokens removed.",
+    "reference_checkpoint": "362.9069279924346 PP / 10.430722980098547 plain TG tok/s",
+    "no_statistical_or_long_context_or_task_quality_claim": true
+  },
+  "next_source_focus": [
+    "Use native expert and dense Q8 source paths as already planned; preserve the packed option for later composition.",
+    "For Q8, inspect K4096/M8192 and K8192/M4096 rather than focusing only on K16384/M4096; the latest profiled decode remains dominated by Q8 vectors (4.253962 seconds).",
+    "Attribute isolated stalls with existing trace evidence before treating single-sample swings as source effects. Keep canonical benchmark/input unchanged.",
+    "Keep original-model MTP and task integration grouped at the end of source import."
+  ],
+  "all_four_local_windows_strongly_closed": true
+}

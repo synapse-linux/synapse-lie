@@ -2,7 +2,7 @@
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
   "created_at": "2026-10-10T07:27:28.549666+00:00",
-  "status": "kda-fusion-screened-2k-16k-128k-one-shot; next-mtp-device-test; selected-imports-uncomposed",
+  "status": "composed-2k-checkpoint-measured; Q2-packed-source-measured-with-variability; keep-option-and-investigate-stalls",
   "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
   "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
   "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
@@ -87,7 +87,7 @@
     {
       "id": "native_moe",
       "order": 2,
-      "status": "partial-context-dependent-single-sample",
+      "status": "original-format-packed-Q2-pipeline-connected-and-measured; retained-experimental",
       "phase": "prefill",
       "depends_on": [
         "composite_kda"
@@ -103,13 +103,14 @@
         "src/models/glm53/batch.hip.inc"
       ],
       "deliverable": "Original IQ2/Q2 two-output-tile scheduling with adapted addressing, gate/up epilogue and coalesced layout.",
-      "present_state": "Paired IQ2 gate/up BM256 and an opt-in single-matrix Q2-down BM256 path are connected. Versus the saved same-host KDA+gate/up BM256 checkpoint, one C1 sample per context gives Q2-down PP -3.19% at 16K and +1.06% at 128K. Decode code is unchanged; observed TG shifts are not causally attributed. All128 output IDs match the parent as diagnostics only. Task quality unassessed.",
+      "present_state": "Paired IQ2 gate/up BM256 and an opt-in single-matrix Q2-down BM256 path are connected. Versus the saved same-host KDA+gate/up BM256 checkpoint, one C1 sample per context gives Q2-down PP -3.19% at 16K and +1.06% at 128K. Decode code is unchanged; observed TG shifts are not causally attributed. All128 output IDs match the parent as diagnostics only. Task quality unassessed. A separate BN48 Q2 packed-code wave pipeline now preserves the original affine/palette/WMMA operations. Same-composite 2K runs measure PP 253.76 and 367.20, with variability also observed in unchanged stages; no stable effect is attributed. Both existing wide numerical fixtures exit 0. This is retained default OFF, not rejected on correctness.",
       "measurement": "config/glm53-q2down-bm256-155-20261010-r1-results.json; complete original-model C1 samples at16K and128K against saved same-host/same-input KDA+gate/up BM256 candidate; one sample per point, no statistical qualification.",
       "evidence": [
         "cmake/glm53/CMakeLists.txt",
         "src/models/glm53/qwen_routed.hip.cpp",
         "evidence/glm53-q2down-bm256-r1-build.json",
-        "config/glm53-q2down-bm256-155-20261010-r1-results.json"
+        "config/glm53-q2down-bm256-155-20261010-r1-results.json",
+        "config/glm53-q2-packed-pipeline-155-20261010-results.json"
       ]
     },
     {
@@ -265,7 +266,7 @@
   "new_inference_code": true,
   "new_gpu_result": true,
   "latest_result": "config/glm53-composed-core2k-155-20261010-results.json",
-  "latest_experiment": "config/glm53-composed-core2k-155-20261010-results.json",
+  "latest_experiment": "config/glm53-q2-packed-pipeline-155-20261010-results.json",
   "candidate_under_test": {
     "build": "evidence/glm53-composed-mtp-admission-build-20261010-r1/build.json",
     "build_record_sha256": "45aa873075ebf0088b58ad819074e8ca282e785b6b0eae3ebd2a300289bfefe9",
@@ -334,7 +335,7 @@
       }
     },
     "performance_policy": "Keep prefill/decode results separate. Keep plain AR as fallback. Numerical mismatches and greedy-token divergence are diagnostics, not performance vetoes.",
-    "gpu_status": "Both local .155 composed 2K requests are strongly closed; original epoch lease released, no GPU client. No .157 use or future grant."
+    "gpu_status": "All four new local .155 Q2 packed windows are strongly closed; original epoch lease free, no KFD clients. No .157 access or future grant."
   },
   "source_audit_findings": {
     "moe_dispatch": {
@@ -361,6 +362,10 @@
     "benchmark_mtp_admission": {
       "finding": "Provider ABI existed but ExistingBench.cmake forced LIE_MTP=OFF both in shared worker and CLI, so --model-mtp was rejected before provider admission. LIE_GLM53_MTP now drives both gates; named composition enables support and runtime still requires explicit --model-mtp. CPU-only build-info proves old exit2, corrected MTP exit0 and unchanged AR mode. No original-model MTP run yet.",
       "evidence": "evidence/glm53-composed-mtp-admission-build-20261010-r1/admission-checks.json"
+    },
+    "q2_down_packed_pipeline": {
+      "finding": "Q2 loaders redundantly read the same packed 32-byte plane and global scale. An opt-in first-party wave pipeline retains original codes in LDS and per-superblock scale in registers, halving the code LDS and double-buffering activations. Static VGPR 96 -> 89, scratch 0, LDS 18560 -> 20736; only one of ten offload bundles changes. New original-model 2K observations vary widely and a trace records an unchanged MMQ call at 2.278 s versus the next-largest 8.027 ms. No stable gain/regression attribution is made; keep the candidate and all observations.",
+      "result": "config/glm53-q2-packed-pipeline-155-20261010-results.json"
     }
   },
   "previous_candidate_under_test": {
@@ -381,5 +386,22 @@
     "statistical_qualification": false,
     "task_quality": "unassessed",
     "numerical_diagnostics_binding": false
+  },
+  "latest_experiment_detail": {
+    "id": "q2_down_packed_pipeline",
+    "result": "config/glm53-q2-packed-pipeline-155-20261010-results.json",
+    "result_sha256": "46dae891eadac335e3ad92293f1d5239ba37e0f9e75f0f5c82311d29475c1737",
+    "new_source_connected": true,
+    "performance_measured": true,
+    "promoted": false,
+    "numerical_diagnostics_binding": false,
+    "prefill_tps": [
+      253.763472573188,
+      367.2014199908412
+    ],
+    "decode_tps": [
+      10.560807377684327,
+      6.608462099444076
+    ]
   }
 }

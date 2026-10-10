@@ -10,6 +10,13 @@ rebuilding/rerunning the control. This is a short-context screening result,
 not a new long-context curve or statistical/task qualification.
 [Complete measurements and receipts](config/glm53-composed-core2k-155-20261010-results.json).
 
+The subsequent [packed Q2 down experiment](docs/GLM53-Q2-PACKED-PIPELINE.md)
+retains compressed codes and reuses the wave pipeline. Two unchanged 2K
+requests measure 253.76 and 367.20 PP tok/s, with 10.56 and 6.61 plain TG.
+A diagnostic trace exposes a 2.278-second call in an unchanged projection;
+the cause of the variation is unresolved. All samples remain visible, and
+the option stays experimental rather than replacing the reference above.
+
 The explicit [CMake profile](cmake/glm53/KyojinCandidate.cmake) combines KDA
 block inversion, paired IQ2 BM256, 64x128 direct DSA scoring and wave decode
 with the existing Qwen/matrix/PV paths. It overrides stale experiment flags.

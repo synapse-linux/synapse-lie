@@ -9,6 +9,13 @@ verified. No EXL3 dequantizer or upstream numerical body is copied; the
 existing attributed LIE/Qwen original-format reader, WMMA products and
 copyright notices remain. [Implementation and source receipt](docs/GLM53-IQ2-WAVE-PIPELINE.md).
 
+The opt-in Q2 down packed pipeline extends that first-party scheduling
+adaptation to the existing original Q2_K reader. It keeps raw two-bit planes
+in LDS, reuses global scales and double-buffers activations; it copies no
+EXL3 decoding code or upstream numerical body. The pinned native-MoE source
+and all existing LIE/Qwen notices remain the provenance boundary.
+[Source and measured limits](docs/GLM53-Q2-PACKED-PIPELINE.md).
+
 The default-OFF GLM Q2 F16-output port adapts a retained first-party
 LIE/Qwen producer/consumer experiment to the existing attributed Q2_K
 expert body. It copies no Kyojin, sibling DS4, model or new upstream code.

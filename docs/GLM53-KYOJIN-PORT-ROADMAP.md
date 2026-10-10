@@ -62,6 +62,24 @@ body near0.3% of total kernel time, so that body cannot close the broad gap.
 Keep the context curve and original-model AR/MTP/task evaluation grouped at
 the end of the import work; the 2K result does not substitute for them.
 
+## Next connected source slice: Q2 down packed pipeline
+
+The Q2 BN48 down path now has an opt-in packed-code, wave-private pipeline
+with two activation banks. It reduces duplicate encoded-weight reads while
+preserving the original affine, palette and WMMA arithmetic. It is an
+extension of the already imported native-MoE scheduling idea, not another
+tile-size sweep. The current composed binary and fixed benchmark are retained.
+
+Two new 2K observations measure PP 253.76 and 367.20 versus 362.91 for the saved
+composite; plain TG is 10.56 and 6.61 versus 10.43. A diagnostic trace identifies
+a 2.278-second call in an unchanged MMQ projection, with the other 67 calls
+at 6.520–8.027 ms. The source experiment remains available and default OFF:
+these results establish neither a stable gain nor an attributable regression.
+Both wide operator fixtures pass after performance, and output identity is a
+nonbinding diagnostic. No numerical gate discarded the change. All raw
+observations remain, without averaging or subtracting stalls.
+[Implementation, full table and next source focus](GLM53-Q2-PACKED-PIPELINE.md).
+
 ## Fixed starting point
 
 | Context | Current candidate PP | Current candidate plain TG | Saved parent PP | Saved parent plain TG |

@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM packed Q2 down import and measured variability — 2026-10-10 UTC
+
+Added an opt-in original-Q2 BN48 down pipeline: retain packed codes in LDS,
+reuse the superblock scale and double-buffer shared activations while weights
+stay wave-private. F32 affine coefficients, F16 palette and WMMA product order
+are unchanged. The saved binary changes one routed specialization; VGPR use
+is 96 to 89 with no scratch/spills, LDS is 18,560 to 20,736 bytes. The
+implementation extends the existing first-party Kyojin scheduling adaptation.
+
+The saved 362.907 PP / 10.431 TG composite was not rebuilt or rerun. The
+new binary measures 253.763 / 10.561 and 367.201 / 6.608 at canonical 2K,
+with total times 28.347 and 34.644 seconds versus the saved 26.099. A single
+diagnostic trace records a 2.277587-second unchanged MMQ call; the next
+largest of its 68 calls is 8.027 milliseconds. This motivated the exact
+candidate repeat, not an outlier subtraction or benchmark change. The trace
+cannot establish the cause or explain an uninstrumented run retroactively.
+No attributable new gain/regression is claimed. Keep the candidate available
+and OFF in the named composite; all observations and failures are retained.
+
+Both existing wide operator fixtures exit 0 after the first performance run;
+all 128 output IDs match the saved reference in both model observations.
+Numerical diagnostics remain nonbinding and task quality remains unassessed.
+All four `.155` windows are strongly closed and the original lease released;
+`.157` was not used. [Source, measurements and trace](GLM53-Q2-PACKED-PIPELINE.md).
+
 ## GLM cumulative 2K checkpoint and MTP admission fix — 2026-10-10 UTC
 
 The named `cmake/glm53/KyojinCandidate.cmake` profile composes existing

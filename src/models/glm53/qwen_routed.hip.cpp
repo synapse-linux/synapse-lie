@@ -15,6 +15,9 @@
 #ifndef LIE_GLM53_Q2_DOWN_BM256
 #define LIE_GLM53_Q2_DOWN_BM256 0
 #endif
+#ifndef LIE_GLM53_Q2_DOWN_PACKED_PIPELINE
+#define LIE_GLM53_Q2_DOWN_PACKED_PIPELINE 0
+#endif
 
 namespace glm53_qwen_routed {
 enum class WeightType : std::uint32_t {
