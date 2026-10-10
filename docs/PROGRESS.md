@@ -30,6 +30,13 @@ prefill speedup. Full-model continuation/cache/restore, C2 drift, R3 device
 completion and the default corpus-walk migration remain open. No Terminal Bench,
 GPU workload, merge or push was performed.
 
+The subsequent [local gfx1151 build](development/validation/reactive-prefetch-halo-build-2026-10-10.json)
+compiles and links the provider, server and benchmark from `ac40d155`, including
+the complete optimized Q2 composition and its separate MMQ archive. Model-free
+build identities and ELF dependencies pass inspection with GPU visibility masked.
+This supplies candidate executables for the original-weight gates above; no
+remote stage or GPU admission occurred.
+
 ## Qwen preparation connected to the core — October 10, 2026
 
 The actual Qwen n-gram reader now implements the shared owner's preparation
