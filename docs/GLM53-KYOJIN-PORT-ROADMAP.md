@@ -599,6 +599,14 @@ This confirms reproducible compilation only. `.155` currently refuses SSH,
 so the corrected 128K workload remains unmeasured; keep score512 out of the
 composed profile until that run is possible. [Fresh-build receipt](../evidence/glm53-dsa-score512-fix-r1/reproduction-r2.json).
 
+Separately, a fresh full `KyojinCandidate.cmake` composition now builds with
+both single-site mHC fusion and attention-apply→FFN-mix fusion enabled. The
+candidate executable SHA256 is
+`ba0ec24b2c0073713102b1c71360a54d016039bfc1c2ba54483eb1c298d827af`.
+This checks that the imported paths coexist at compile/link time; it does not
+qualify their runtime interaction. The local build receipt records every
+effective option. [Composed build receipt](../evidence/glm53-kyojin-candidate-complete-r1/build.json).
+
 ## Connected source candidates awaiting device evaluation
 
 ### Prefill: fuse the KDA chunk preparation

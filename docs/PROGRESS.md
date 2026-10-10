@@ -9692,3 +9692,14 @@ launched by LIE's `kda_chunk_launch`, including the output computation. This
 narrows remaining source work to applicable paths rather than copying a
 similarly named but structurally different kernel. No runtime or GPU test was
 performed for this source review.
+
+### Full Kyojin candidate composition build — 2026-10-10
+
+Configured a clean HIP build from `cmake/glm53/KyojinCandidate.cmake` and
+linked the complete `synapse-lie-bench` candidate with the current imports,
+including both mHC fused-prefill switches. Build exit 0; executable SHA256
+`ba0ec24b2c0073713102b1c71360a54d016039bfc1c2ba54483eb1c298d827af`.
+Score512 remains excluded from this profile. This proves compile/link
+coexistence only: no model was loaded and no GPU kernel or performance test was
+run. The complete effective CMake profile is retained in
+[the local build receipt](../evidence/glm53-kyojin-candidate-complete-r1/build.json).
