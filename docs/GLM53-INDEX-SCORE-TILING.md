@@ -70,11 +70,14 @@ bound and multiply long-pool reads.
 The named Kyojin composition now uses the 1,024-row slab beginning at 128K.
 This halves the nominal 128K score backing (about 128 MiB saved at the 131,200
 physical context used by the current C1 benchmark), while adding an estimated
-4,158 WMMA pack/index launches for a full 128K prefill. The matched GPU rate
-test is pending; no speedup is assumed. A one-shot 128K C1 control at chunk
-2,048 measured 294.44 PP t/s, 9.33 TG t/s, with 256.25 MiB score backing.
-The candidate will be useful only if the allocation reduction outweighs the
-extra launch and packing work.
+4,158 WMMA pack/index launches for a full 128K prefill. One C1 candidate sample
+measured 292.954 PP t/s and 9.282 TG t/s, against the preceding same-geometry
+sample at 294.438 PP and 9.328 TG. The differences are -0.504% and -0.494%; a
+single pair cannot establish a throughput change. The planner confirms the
+smaller score allocation, but GPU allocation peaks were not instrumented, so
+this remains an opt-in memory-footprint experiment with no demonstrated rate
+gain. The sample deliberately used no quality gate. See the
+[candidate receipt](../evidence/glm53-dsa-score-tile128k-gpu-155-20261011-r2/summary.json).
 
 Rows marked * are counterfactual slab sizes; the active policy does not select
 them at those capacities.

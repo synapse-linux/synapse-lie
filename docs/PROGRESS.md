@@ -10014,5 +10014,11 @@ bytes in the control (128.125 MiB saved). This adds an estimated4,158 WMMA
 pack/index launches over a full 128K prompt, so it is only a performance
 hypothesis. Candidate binary `492df591`; the original one-shot baseline is
 PP294.438/TG9.328 on the same 131072 IDs, context131200, TG128 and no cache.
-One canonical candidate request is being prepared without a quality gate; a
-slower result will keep score tiling out of the preferred 128K composition.
+The candidate completed one request at PP292.954/TG9.282 with no quality gate.
+That is -0.504% PP and -0.494% TG versus the single baseline sample, too small
+to establish either a gain or loss. Keep this as an opt-in memory-footprint
+experiment only: the planner predicts a 128.125 MiB score reduction, but GPU
+allocation peaks were not measured and there is no demonstrated throughput
+gain. The candidate reached CPU94.875 C and GPU edge100 C; run exit0, rate
+review exit0, model metadata unchanged, KFD empty and strong closure verified.
+Receipt: [score-tile comparison](../evidence/glm53-dsa-score-tile128k-gpu-155-20261011-r2/summary.json).
