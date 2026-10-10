@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched MLX capacity source gate — 2026-10-10
+
+The [active 1:1 roadmap](ALGORITHM-PARITY.md) now distinguishes the already
+translated capacity arithmetic from installed memory acceptance. C17
+`lie_capacity_get_receipt` uses the pinned `resident + max(staging, serving)`
+receipt, and `lie_qwen_capacity_prompt_choose` follows the patched GB10
+2048-row extra-workspace and 4096-row selection rule. The active roadmap is
+**27 checked, 21 open**. Actual allocations, mapped-page residency and fit
+still need qualification; this source review ran no build, CTest, GPU command
+or benchmark.
+
 ## Patched MLX MoE cold-source lifetime — 2026-10-10
 
 Selected native MoE preparation now retires each routed/shared source triple

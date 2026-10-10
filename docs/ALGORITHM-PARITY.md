@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **26 checked, 21 open**. Two checks expose previously
+Current checklist: **27 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,13 +12,12 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update: selected MLX MoE cold preparation now retires each
-routed/shared source triple immediately after its ordered GPU concatenation,
-as Python's `table(...)` stops retaining those input tensors before forming
-the next projection. The three concatenated gate/up/down tables still stay
-live through the original pack and stack order. This is a source-level
-lifetime correction; installed allocation peak and GPU acceptance remain
-open.
+Latest checkbox update: the selected MLX capacity receipt and idle prompt
+workspace decision have direct source-level correspondence. The C17 receipt
+uses resident weights plus the maximum of startup staging and serving cache
+workspace, and the eligible GB10 prompt choice adds the same 2048-row
+workspace before re-evaluating that maximum. Installed allocation peak and
+fit remain open.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -55,6 +54,14 @@ and the text frontend on their separate tracks.
   consumer and ordered retirement preserve the queued copies. The three
   concatenated tables remain live through pack/stack as in `experts.make`.
   This checks source lifetimes, not measured allocation peak or timing.
+- [x] Match the selected capacity receipt and idle prompt-workspace choice
+  at source level. Pinned `capacity.Plan.receipt` uses
+  `resident + max(staging, geometry.needed(window))`; C17 `lie_capacity_get_receipt`
+  uses that same maximum. Pinned `prompt_plan.choose` adds the 2048-row
+  indexed workspace to serving, rechecks the maximum against budget and
+  selects 4096 rows only when it fits; `lie_qwen_capacity_prompt_choose`
+  follows those operations. This does not qualify actual CUDA allocations,
+  mapped-page residency or startup/serving timing.
 - [ ] Match cold-load calibration, two-layer read-ahead and layer preparation
   order, including resident HC parameters and startup memory peak. Installed
   packed bytes, scheduling and peak allocation still require qualification.
@@ -2899,8 +2906,10 @@ CUDA/C++ ports remain isolated from C17 control; full CUDA removal is not claime
   event ring throughout cold loading.
 - [ ] Exact fine-grained HC/GDN/MoE/PLE/MTP component loading/calibration order
   and FP64-to-F32 RoPE preparation before MTP loading.
-- [ ] Original max(startup_peak,serving_peak) capacity estimator and equivalent
-  separate-array mapping/partial physical page-lock ownership.
+- [x] Original `max(startup_peak,serving_peak)` capacity receipt and GB10
+  idle prompt-workspace source formulas; physical allocation remains below.
+- [ ] Equivalent installed separate-array mapping, actual startup/serving
+  peaks and partial physical page-lock ownership.
 - [ ] Current installed tokenizer/template-marker, generated Triton LSE and
   XGrammar artifact/version integration; source ports alone are insufficient.
 - [ ] Whole current serial/collective State/logit/token parity, nonzero-
