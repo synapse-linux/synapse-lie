@@ -9818,8 +9818,15 @@ The experimental 512-row score slab now starts at 256K capacity instead of
 including) 512K capacity, then 512 rows from 512K upward. This trades a
 256 MiB score backing at 256K for two scorer/selector rounds rather than four;
 at 1M the cap remains 512 MiB instead of 2 GiB. The 128K canonical point keeps
-full backing and avoids tiling. The option remains disabled in the composed
-profile; this source-level memory/launch tradeoff is not a performance claim.
+full backing and avoids tiling. The generic option remains disabled, but the
+named `KyojinCandidate` profile now enables the bounded path so the long-context
+composition has the 1M score-memory cap. This is a source/resource choice, not
+a performance claim; the earlier score512 128K timeout used a prior threshold
+and a duplicate-selection defect, and does not measure the current 256K+ route.
+The named candidate composition compiles with the bounded path enabled;
+focused planner/layout tests pass 2/2. The build identity and exact commands
+are recorded in
+[`evidence/glm53-kyojin-longctx-compose-r1/build.json`](../evidence/glm53-kyojin-longctx-compose-r1/build.json).
 Ragged final batches reserve `min(batch rows, slab rows)`, avoiding a 1024-row
 reservation for a 513-query tail at 256K. Focused C17 planner and layout tests
 pass with the option ON in Release and ASan/UBSan builds. The updated HIP

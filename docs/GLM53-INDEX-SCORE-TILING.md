@@ -6,7 +6,8 @@
 `LIE_GLM53_INDEX_SCORE_TILE512` now implements a default-OFF source candidate
 for sparse DSA chunks with more than 512 queries at capacities of at least
 256K. Its slab is 1024 query rows below 512K capacity and 512 rows at and
-above 512K. C17 owns the bounded score allocation and per-tile offsets/selector
+above 512K. It is enabled in `KyojinCandidate.cmake` for the long-context
+composition; generic builds remain OFF. C17 owns the bounded score allocation and per-tile offsets/selector
 policy; HIP reuses the existing numerical kernel bodies. The original WMMA
 candidate and control compile with GPU masked. Focused C17 geometry tests
 pass in normal and ASan/UBSan builds; their device `.text` sections are

@@ -1,0 +1,35 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-longctx-compose.v1",
+  "date": "2026-10-10",
+  "branch": "feature/glm53-dsa-decode-split",
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "options": {
+    "LIE_GLM53_INDEX_SCORE_TILE512": true,
+    "LIE_GLM53_Q8_DENSE_I8_BK4": true,
+    "LIE_GLM53_Q2_DOWN_PACKED_PIPELINE": true,
+    "LIE_GLM53_ROUTED_SKIP_PADDED_ACT": true
+  },
+  "commands": [
+    {
+      "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/lie-glm53-kyojin-compose-next -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release && cmake --build /tmp/lie-glm53-kyojin-compose-next --target test_glm53_batch_layout test_glm53_index_plan synapse-lie-bench -j4",
+      "exit": 0,
+      "result": "Full candidate profile configured; focused geometry tests and HIP synapse-lie-bench compile/link succeeded."
+    },
+    {
+      "command": "ctest --test-dir /tmp/lie-glm53-kyojin-compose-next -R 'glm53_(batch_layout|index_plan)$' --output-on-failure",
+      "exit": 0,
+      "result": "C17 index planner and batch workspace tests pass 2/2 with score tiling enabled."
+    },
+    {
+      "command": "/tmp/lie-glm53-kyojin-compose-next/synapse-lie-bench --build-info",
+      "exit": 0,
+      "result": "Build identity reported; command performs no model or GPU execution."
+    }
+  ],
+  "executable_sha256": "6f8c7f51802fcf9000d6df8d946211615ec37a857543fc43a508e9f1af08b763",
+  "limitations": [
+    "No original GGUF was loaded and no GPU kernel was run.",
+    "The score-memory plan does not establish that a 1M model session fits or performs well.",
+    "The previous 128K score512 timeout used an older threshold and duplicate selector; it does not qualify this 256K+ route."
+  ]
+}
