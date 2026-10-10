@@ -378,7 +378,11 @@ and the text frontend on their separate tracks.
   acceptance retire. The extra per-round frontier is a latency hypothesis,
   not an attributed measurement. Any change must retain the pending GDN
   table/count loans, fault result and same-queue State ordering until GPU
-  completion; source parity alone cannot justify retiring them early.
+  completion; source parity alone cannot justify retiring them early. GDN-active
+  rounds now avoid the duplicate sticky-status D2H copy at each completion,
+  using the GDN owner's checked pinned result while retaining the bridge's
+  event/FD wake and the post-commit frontier. Current-build and timing effects
+  remain unmeasured.
 
 
 ## Confirmed patched MLX baseline and completion checklist — 2026-10-09

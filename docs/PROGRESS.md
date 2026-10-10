@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Collective GDN status ownership without duplicate readback — 2026-10-10
+
+When a selected collective round has an active GDN cycle, its numerical and
+acceptance polls already observe the sticky CUDA status through that cycle's
+own pinned result. The completion bridge still records an event and wakes the
+reactive owner, but the collective no longer copies the same four-byte status
+into a second pinned result. Rounds without a GDN cycle retain that copy and
+validation. The second post-commit completion frontier remains; no build,
+CTest, GPU run or throughput claim is made. The active 1:1 checklist remains
+**28 checked, 21 open**.
+
 ## Shared cache-prefix copy in patched MLX collective fork — 2026-10-10
 
 The collective fork and independent serial kept-State copy now submit valid

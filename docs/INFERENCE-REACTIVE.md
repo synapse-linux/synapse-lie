@@ -22,6 +22,12 @@ updates those positions and releases the GDN cycle's table/count loans.
 This is a specific extra latency frontier to measure when the deferred matched
 campaign resumes. Removing it without preserving fault publication and loan
 retirement would break the reactive ownership contract; no speedup is claimed.
+The GDN-active path now avoids one duplicate four-byte status readback at each
+numerical and acceptance frontier: the GDN owner already copies and validates
+that same sticky status, while the completion bridge still records its event
+and signals its FD. Prompt-only/no-cycle work keeps its own readback. This is
+source-level removal of redundant transfer, not removal of the second frontier
+or a measured decode improvement.
 
 ## Actual pending-model equality passes; C1 rates measured without causal isolation
 

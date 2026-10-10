@@ -343,7 +343,11 @@ static lie_status stage(lie_cuda_qwen_collective *p,lie_qcol_batch *b,uint32_t *
 }
 static lie_cuda_span final_status(lie_cuda_qwen_collective *p) {return lie_qcol_slice(p->batch[p->batch[0].rows?0:1].flags[0],0,4);}
 static lie_status arm(lie_cuda_qwen_collective *p,lie_error *e) {
-    TRY(result(cudaMemcpyAsync(p->pinned.data,final_status(p).data,4,cudaMemcpyDeviceToHost,p->stream),e));
+    /* The active GDN cycle has already copied this same sticky status to its
+     * own pinned word and will reject a nonzero value at poll/accept_poll.
+     * Keep the completion bridge's event/FD wake, but avoid a second D2H. */
+    if(!p->cycle_active)
+        TRY(result(cudaMemcpyAsync(p->pinned.data,final_status(p).data,4,cudaMemcpyDeviceToHost,p->stream),e));
     return lie_cuda_completion_arm(p->completion,&p->completion_ticket,e);
 }
 static lie_status finish_commit(lie_cuda_qwen_collective *p,lie_error *e) {
@@ -391,7 +395,8 @@ static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
         uint32_t done=0;TRY(lie_cuda_completion_observe(p->completion,p->completion_ticket,&done,e));if(!done)return LIE_OK;
         if(p->cycle_active) {done=0;TRY(p->phase==LIE_QCOL_COMMIT?lie_cuda_gdn_cycle_accept_poll(p->view.gdn.cycle,p->ticket,&done,e):lie_cuda_gdn_cycle_poll(p->view.gdn.cycle,p->ticket,&done,e));if(!done)return LIE_OK;}
         TRY(lie_cuda_completion_retire(p->completion,p->completion_ticket,e));p->completion_ticket=(lie_cuda_completion_ticket){0};
-        if(*(uint32_t *)p->pinned.data)return fail(e,LIE_BACKEND_FAILED,"Collective numerical validation failed");
+        if(!p->cycle_active && *(uint32_t *)p->pinned.data)
+            return fail(e,LIE_BACKEND_FAILED,"Collective numerical validation failed");
         if(p->phase==LIE_QCOL_COMMIT)return finish_commit(p,e);
         p->phase=LIE_QCOL_READY;return LIE_OK;
     }
