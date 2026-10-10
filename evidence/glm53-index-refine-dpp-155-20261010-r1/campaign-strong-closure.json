@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "eight_owned_groups_retired": true,
+  "eight_owned_supervisors_and_children_retired": true,
+  "independent_review_sha256": "9e0207c51f5790bb1e81b025f85da479188b65ea45f0fb951ebc854de5879f2d",
+  "kfd_clients": [],
+  "last_release_sha256": "bf684f13f48cc00c5f2d841f37c303bf40676f323aa4c86a6fc96063c951dc2f",
+  "model_stats_unchanged": true,
+  "original_lease_free": true,
+  "schema": "synapse-lie.glm53-dpp-155-campaign-strong-closure.v1"
+}

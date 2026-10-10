@@ -1,0 +1,59 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "all_f32_dumps_equal": true,
+  "campaign_plan_sha256": "1c6e97ddb8c2d153317f3e83619a544f26c5ec7000cf4dd51d64ecb7900db8b3",
+  "campaign_review_sha256": "6b33018f74fb982dd3e27d478d6fd7bf7ee43b610be496c5853067942fea2b1b",
+  "case_sha256": {
+    "FALLBACK.bin": "44fa0f7d96cb22e4a7c0814182d255944031f4ba7d7331953c27c9db2f47e850",
+    "FINITE.bin": "4f5138740dc8522e7b734f45674966dc15a5ebbf34f5dbda0afd6444203a679b",
+    "FLOOR.bin": "f4bf2af006a7f51ad4b91e6ecf877bab613fcf93a365b0aeafcb2164aa23985e"
+  },
+  "eight_runs_and_closures_verified": true,
+  "gpu_model_performance": false,
+  "overall_arm_medians": [
+    {
+      "cap": "cap1024",
+      "case": "FINITE.bin",
+      "off_ms": 0.40818651,
+      "on_ms": 0.3582330045,
+      "on_over_off": 0.8776208809546401
+    },
+    {
+      "cap": "cap256",
+      "case": "FINITE.bin",
+      "off_ms": 0.363863006,
+      "on_ms": 0.325491503,
+      "on_over_off": 0.8945440938835096
+    },
+    {
+      "cap": "cap1024",
+      "case": "FALLBACK.bin",
+      "off_ms": 0.231413998,
+      "on_ms": 0.172824502,
+      "on_over_off": 0.7468195679329648
+    },
+    {
+      "cap": "cap256",
+      "case": "FALLBACK.bin",
+      "off_ms": 0.26577849649999996,
+      "on_ms": 0.204223506,
+      "on_over_off": 0.7683974011795195
+    },
+    {
+      "cap": "cap1024",
+      "case": "FLOOR.bin",
+      "off_ms": 0.199414499,
+      "on_ms": 0.189135,
+      "on_over_off": 0.9484515967918662
+    },
+    {
+      "cap": "cap256",
+      "case": "FLOOR.bin",
+      "off_ms": 0.1918400005,
+      "on_ms": 0.1826430035,
+      "on_over_off": 0.9520590232692374
+    }
+  ],
+  "raw_timing_samples_verified": 144,
+  "schema": "synapse-lie.glm53-dpp-155-independent-review.v1"
+}

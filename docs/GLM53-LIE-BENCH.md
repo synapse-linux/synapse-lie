@@ -193,6 +193,14 @@ ratio is not a controlled context-only comparison.
 [128K raw JSONL and independent review](../evidence/glm53-long-128k-155-20261010-r1/review.json),
 [128K strong closure](../evidence/glm53-long-128k-155-20261010-r1/strong-closure.json).
 
+A later opt-in exact-index DPP/256-CTA candidate, using the same original
+model, physical IDs and capacity on `.155`, measured **194.931311 PP /
+8.549416 TG tokens/s** at 128K versus the saved 183.666371/8.379656
+control. All 128 output IDs match. Its 16K quality run has 129 byte-exact
+F32 frontiers; no 128K F32 oracle or repeated model rate is available.
+The candidate has not been measured at 256K.
+[Candidate rate, component checks and limits](GLM53-INDEX-DPP-CAP256-155.md).
+
 The exact 256K point subsequently completed on `.155` with the same binary,
 262,144 physical IDs, capacity 262,272, 128 prefill chunks and TG128. It
 measured **159.703423 prefill tokens/s** over 1,641.442584524 executor seconds

@@ -1,0 +1,36 @@
+{
+  "schema": "synapse-lie.glm53-index-dpp-cap256-static-diff.v1",
+  "SPDX-License-Identifier": "MIT",
+  "gpu_run": false,
+  "binaries": {
+    "frozen": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+    "control": "7eeae2eaff3aad2cda320c45d72de001649bec75a637d8be754ee6fb29ee726a",
+    "candidate": "6caffe506d309da53163c1411822b17ec85cdbff8f64161405b084594b317b0c"
+  },
+  "comparisons": {
+    "frozen_vs_control": {
+      "common": 147,
+      "equal": 147,
+      "different": [],
+      "only_left": [],
+      "only_right": []
+    },
+    "control_vs_candidate": {
+      "common": 147,
+      "equal": 138,
+      "different": [
+        "_ZL19index_refine_scoresPfPK6__halfPKfS4_S4_jj",
+        "_ZN11glm53_indexL12partial_topkILj0ELj512ELb0ELb0EEEvPiPfjj",
+        "_ZN11glm53_indexL12partial_topkILj0ELj512ELb0ELb1EEEvPiPfjj",
+        "_ZN11glm53_indexL12partial_topkILj16384ELj256ELb1ELb0EEEvPiPfjj",
+        "_ZN11glm53_indexL12partial_topkILj16384ELj256ELb1ELb1EEEvPiPfjj",
+        "_ZN11glm53_indexL12partial_topkILj32768ELj512ELb1ELb0EEEvPiPfjj",
+        "_ZN11glm53_indexL12partial_topkILj32768ELj512ELb1ELb1EEEvPiPfjj",
+        "_ZN11glm53_indexL12partial_topkILj8192ELj256ELb1ELb0EEEvPiPfjj",
+        "_ZN11glm53_indexL12partial_topkILj8192ELj256ELb1ELb1EEEvPiPfjj"
+      ],
+      "only_left": [],
+      "only_right": []
+    }
+  }
+}

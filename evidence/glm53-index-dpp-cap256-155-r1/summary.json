@@ -1,0 +1,91 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate_binary_sha256": "6caffe506d309da53163c1411822b17ec85cdbff8f64161405b084594b317b0c",
+  "component": {
+    "raw_f32_equal": true,
+    "raw_timings_verified": 144,
+    "rows": [
+      {
+        "baseline_off_cap1024_ms": 0.40818651,
+        "candidate_on_cap256_ms": 0.325491503,
+        "case": "FINITE.bin",
+        "time_change_percent": -20.259122968076525
+      },
+      {
+        "baseline_off_cap1024_ms": 0.231413998,
+        "candidate_on_cap256_ms": 0.204223506,
+        "case": "FALLBACK.bin",
+        "time_change_percent": -11.749717923286562
+      },
+      {
+        "baseline_off_cap1024_ms": 0.199414499,
+        "candidate_on_cap256_ms": 0.1826430035,
+        "case": "FLOOR.bin",
+        "time_change_percent": -8.410369147731823
+      }
+    ],
+    "runs": 8
+  },
+  "control_binary_sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+  "core128k": {
+    "candidate": {
+      "decode_ns": 14971782965,
+      "decode_tps": 8.549415944595882,
+      "prefill_ns": 672400955078,
+      "prefill_tps": 194.93131145953734
+    },
+    "control": {
+      "decode_ns": 15275089680,
+      "decode_tps": 8.379656203759845,
+      "prefill_ns": 713641801292,
+      "prefill_tps": 183.666371228119
+    },
+    "input_ids_sha256": "f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5",
+    "output_ids_sha256": "8e216084c34de336da8e93937a2b4dc0733f0cf26d1491438b47e5e01ef5a24d",
+    "output_tokens": 128,
+    "prompt_tokens": 131072,
+    "same_output_ids_as_control": true,
+    "throughput_change_percent": {
+      "decode": 2.0258556760343938,
+      "prefill": 6.133371153408884
+    }
+  },
+  "evidence_sha256": {
+    "evidence/glm53-index-dpp-cap256-build-r1/static-diff.json": "1d0a26737fb407ad91ac1bb27e13a787ef6c997f1e1aeeb0d4df4b508bb8979c",
+    "evidence/glm53-index-dpp-cap256-build-r1/topk-literal-diff.json": "0f72af35bb706397492a599d442bc5b2274861f025f0fd2f56aa7273cf2c214a",
+    "evidence/glm53-index-dpp-cap256-core128k-155-20261010-r1/review.json": "50a37fa9244e36533442859724dc0d7a07a27de3d502aee792bd2d08409f23f3",
+    "evidence/glm53-index-dpp-cap256-core128k-155-20261010-r1/strong-closure.json": "df1bdccd5738307d9543c7a6be1cd07b0159ae1634d39bedf0f5b2ea0c01ff31",
+    "evidence/glm53-index-dpp-cap256-quality16k-155-20261010-r1/quality-comparison.json": "a374cadf1128eca1cbf1cb8af5568733d268e6b744ab994dccf96f035c3ea297",
+    "evidence/glm53-index-dpp-cap256-quality16k-155-20261010-r1/strong-closure.json": "190a731893f50c9c0a5a99e6e2a73c5387bae22b3c00bca0df06bd39fc09fd5e",
+    "evidence/glm53-index-refine-dpp-155-20261010-r1/campaign-strong-closure.json": "6155a8573077bd8ce4e7cc93ac50ca15bd9d2f5f93447e32dd579cb9d1c098b7",
+    "evidence/glm53-index-refine-dpp-155-20261010-r1/independent-review.json": "9e0207c51f5790bb1e81b025f85da479188b65ea45f0fb951ebc854de5879f2d",
+    "evidence/glm53-long-128k-155-20261010-r1/review.json": "d7b6b77d4c512d217db24d4bad50a9d6e72b85b5f074a7558e6918efdebc0f1f"
+  },
+  "host": "192.168.5.155",
+  "limitations": [
+    "one original-model rate sample per binary at 128K",
+    "DPP and CTA cap are combined in the model comparison, so individual contributions are not identified",
+    "full F32 frontier comparison was run at 16K, not 128K",
+    "the candidate has no original-model 256K rate or long-context independent quality oracle"
+  ],
+  "model": "original antirez GLM-5.3-Flash-Q2.gguf",
+  "plans": {
+    "glm53-index-dpp-cap256-core128k-155-20261010-r1-plan.json": "7da913bd29c6b1f0383a19ba84dbd5fc58ca6fe05ecf6aafd5c386dd4ccda5fd",
+    "glm53-index-dpp-cap256-quality16k-155-20261010-r1-plan.json": "b8b453ddaa562db4440188271c03892d6b3049faf8a3dcc289c601b6e0482c9f",
+    "glm53-index-refine-dpp-155-20261010-r1-plan.json": "1c6e97ddb8c2d153317f3e83619a544f26c5ec7000cf4dd51d64ecb7900db8b3"
+  },
+  "quality16k": {
+    "aligned_f32_frontiers": 129,
+    "exact": true,
+    "max_abs": 0.0,
+    "rmse": 0.0,
+    "same_output_ids": true
+  },
+  "reference256k_control_only": {
+    "candidate_256k_tested": false,
+    "decode_tps": 6.394098,
+    "prefill_tps": 159.703423
+  },
+  "schema": "synapse-lie.glm53-index-dpp-cap256-155-result.v1",
+  "scope": "one original-model C1 128K pair on same saved physical IDs; 16K F32 quality; synthetic 128K-shaped component campaign; no .157 use"
+}

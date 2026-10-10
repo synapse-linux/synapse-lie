@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-index-dpp-cap256-quality16k-155-20261010-r1",
+  "at": "2026-10-10T02:03:44.997188+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 208525,
+    "start": 503955419,
+    "group": 208525,
+    "state": "R"
+  },
+  "plan_sha256": "b8b453ddaa562db4440188271c03892d6b3049faf8a3dcc289c601b6e0482c9f",
+  "preflight": {
+    "at": "2026-10-10T02:03:44.997182+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      47.875
+    ]
+  }
+}

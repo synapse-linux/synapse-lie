@@ -8798,3 +8798,20 @@ tests pass again. The 2K-boundary GPU fixture is compiled but unrun.
 The C17 graph fixture also now executes an irregular 2040+32-token boundary
 sequence: all 11 diagnostic records have the expected 12,354 live rows;
 the focused normal and ASan/UBSan graph tests pass.
+
+## GLM exact-index DPP/cap256 measured on .155 — 2026-10-10 UTC
+
+An eight-run balanced synthetic 128K-shaped component campaign verified
+byte-exact complete F32 output across DPP OFF/ON and 144 raw timings. The
+composed DPP-ON/cap256 finite-cutoff kernel median is 0.325492 ms versus
+0.408187 ms for OFF/cap1024; the fallback and exact-floor cases also improve.
+The original antirez GLM Q2 model's 16K quality run matches all 129 saved
+F32 frontiers and 128 output IDs exactly. On the same .155 host, the one
+canonical 128K C1/TG128 core candidate measures 194.931311 PP and 8.549416
+TG tokens/s against the saved same-input control's 183.666371/8.379656:
++6.133% PP and +2.026% TG. Its 128 output IDs match. The two source options
+are composed, so their separate contributions and run variance are unknown;
+the candidate has no 256K model result. All commands exited 0, independent
+review and strong closures passed, KFD is empty and the original lease is
+free. .157 was not used. The option remains experimental and default OFF.
+[Complete result and evidence](GLM53-INDEX-DPP-CAP256-155.md).

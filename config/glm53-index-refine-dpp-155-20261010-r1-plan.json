@@ -1,0 +1,59 @@
+{
+  "binaries": {
+    "OFF": {
+      "path": ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu",
+      "sha256": "25f2a135b0c679bfe5b568a613940f90e1dea7da3717ac423d8c18d760dad3b8"
+    },
+    "ON": {
+      "path": ".deps/glm53-index-refine-dpp-155-on/test_glm53_index_wmma_gpu",
+      "sha256": "a8dea815863ccb8e10d98598685d25f4a6eca78232e1f773d8e5850c9973ce82"
+    }
+  },
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "context_capacity": 131200,
+  "cpu_limit_celsius": 98,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "fixture_contract": "config/glm53-index-refine-dpp-fixture-r4.json",
+  "fixture_contract_sha256": "a83daf581ab4bd69bdbcddd65d90f419d8b6ae5e1cd57daf63f2a9fd784504ff",
+  "host": "192.168.5.155",
+  "initial_registry_sha256": "5c63da7c6d73b6f6095e7de39e54d3e13e1dbe0f76169df1d076e731d7a06f95",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": {
+    "st_atime_ns": 1791587598000000000,
+    "st_ctime_ns": 1788618853720000000,
+    "st_dev": 2051,
+    "st_ino": 219741,
+    "st_mtime_ns": 1788618853720000000,
+    "st_size": 96505816384
+  },
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "result_contract": "All eight command and closure exits zero; three F32 dumps byte equal across all arms; 24 JSON rows and 144 finite positive raw samples; medians checked; no model PP/TG claim",
+  "run_id": "glm53-index-refine-dpp-155-20261010-r1",
+  "run_order": [
+    "OFF",
+    "ON",
+    "ON",
+    "OFF",
+    "ON",
+    "OFF",
+    "OFF",
+    "ON"
+  ],
+  "schema": "synapse-lie.glm53-index-refine-dpp-155-campaign.v1",
+  "scope": "Eight position-balanced synthetic 128K-shaped DPP OFF/ON component runs on owner-reserved .155, exact F32 dump comparison, no original-weight inference, no canonical model PP/TG, no .157 use",
+  "score_stride": 32800,
+  "source_sha256": {
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "config/glm53-index-refine-dpp-fixture-r4.json": "a83daf581ab4bd69bdbcddd65d90f419d8b6ae5e1cd57daf63f2a9fd784504ff",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "b7d3da937ebd4ee3b6028c0da909f46f29638aa885caade9fadb735500948bea",
+    "tools/glm53-index-refine-dpp-155-campaign.py": "f27d8ff60b06772ca6a57aafe2038757489a31f8d67f9c36e418a3d7c70d1fd3",
+    "tools/run-glm53-gpu-155.py": "c0575327cfa6c6e45abade670f917f89bbdfd2056385b21824aee9078cf3a4e7",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73"
+  },
+  "timeout_seconds_each": 300
+}

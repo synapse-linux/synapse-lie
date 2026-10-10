@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-refine-dpp-155-on/test_glm53_index_wmma_gpu",
+    "--refine-dpp-dump",
+    "evidence/glm53-index-refine-dpp-155-20261010-r1-03-on/FINITE.bin",
+    "evidence/glm53-index-refine-dpp-155-20261010-r1-03-on/FALLBACK.bin",
+    "evidence/glm53-index-refine-dpp-155-20261010-r1-03-on/FLOOR.bin"
+  ],
+  "environment": {
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  },
+  "instrumentation": "none",
+  "exit_code": 0,
+  "guard_reason": null,
+  "cpu_peak": 52.75,
+  "finished": "2026-10-10T02:01:00.575267+00:00"
+}

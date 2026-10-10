@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-index-refine-dpp-155-20261010-r1-02-on",
+  "at": "2026-10-10T02:01:00.262592+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "cbcea414362faccc5c69c824e18a9803c9bf8f0cfdaaf42f0217743d6196690e"
+}
