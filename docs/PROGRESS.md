@@ -14,6 +14,10 @@ checkpoint: `95592392`; the active roadmap is **36 checked, 22 open**.
 The current source has not been built or tested, and no GPU value, fault-path
 acceptance or throughput benefit is claimed. Build, CTest, sanitizers and
 GPU/model checks remain deferred as requested.
+Close refinement `bfc4c540` handles a prior acceptance whose table retirement
+poisoned its cycle before `accept_poll` could report `done`: after the shared
+stream drain it aborts that generation and continues with the retained bridge
+and cycle owners. Fault-path qualification remains open.
 
 ## Distinct acceptance wake owner — 2026-10-10
 

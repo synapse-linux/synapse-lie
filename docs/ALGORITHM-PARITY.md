@@ -180,7 +180,10 @@ and the text frontend on their separate tracks.
   `95592392`; wake/fault behavior remains untested in the current build.
 - [ ] Propagate an earlier GDN GPU failure into a dependent queued successor,
   then close and cancel both rounds without releasing shared Scratch, State,
-  table or FD loans early. This source fault path precedes GPU fault tests.
+  table or FD loans early. The nonblocking prior poll poisons the collective;
+  drained close now aborts a prior cycle whose table retirement failed before
+  reporting `done` (`bfc4c540`). Full source-path review and GPU fault tests
+  remain open.
 - [x] Preserve one C1 admission/`make_room` decision across consecutive
   standalone fill passes and the first joined decode in the comparison
   benchmark, matching patched `MultiDecoder.round` (`4e886be9`). This closes
