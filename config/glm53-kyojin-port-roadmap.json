@@ -2,7 +2,7 @@
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
   "created_at": "2026-10-10T07:27:28.549666+00:00",
-  "status": "kda-fusion-prefill-and-mtp-decode-source-imports-next; selected-imports-uncomposed",
+  "status": "kda-fusion-screened-2k-16k-128k-one-shot; next-mtp-device-test; selected-imports-uncomposed",
   "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
   "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
   "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
@@ -51,7 +51,7 @@
     {
       "id": "composite_kda",
       "order": 1,
-      "status": "block16-measured; staged-fused-kda-source-reviewed-wired-unbuilt",
+      "status": "fused-prep-measured-2k-16k-128k-one-shot-mixed-context; experimental-default-off",
       "phase": "prefill",
       "depends_on": [],
       "upstream": [
@@ -68,13 +68,20 @@
         "src/models/glm53/kda_chunk_layout.c"
       ],
       "deliverable": "Preserve the measured block-16 KDA candidate as a control, then fuse diagonal, off-diagonal and triangular chunk preparation without changing the 2048-token outer chunk or decode dispatch.",
-      "present_state": "Connected in original-Q2 prefill for chunks >=512 using the block-16 inverse. Separate decode remains unchanged. Same-host .155 C1 samples show PP +4.27% at 16K and +10.28% at 128K; TG changed -6.79% and -2.56%. Task quality unassessed. An opt-in staged fusion source now reuses the imported Kyojin off-diagonal tile schedule, adds four staged diagonal tiles, and composes them with the block-16 inverse in the same CTA. Static source review corrected the diagonal gate factorization and replaced an out-of-range 128-wide LDS read with 32-dimension staged accumulation. It remains unbuilt and unmeasured; accumulation uses scalar float4 FMA rather than WMMA/MFMA, and diagonal beta association follows upstream rather than baseline LIE. The measured block-16 path remains the control and default.",
-      "measurement": "config/glm53-kda-block16-155-20261010-r1-results.json; one complete original-model C1 run at each context against same-host, same-input saved matrix+IQ2 controls; not statistical qualification.",
+      "present_state": "Connected and built for gfx1151 with only LIE_GLM53_KDA_FUSED_PREP differing between arms. Direct original-Q2 C1 tests used matched canonical physical IDs at 2K/16K/128K. Candidate PP deltas are +0.66%/\u22120.74%/+2.53%; total-time deltas +4.32%/+1.08%/\u22122.04%. Single samples are not statistical qualification; TG shifts are observational because this is prefill-only. Retain as an experimental option; no token/oracle gate was applied. The candidate uses scalar float4 FMA instead of WMMA/MFMA and changes diagonal beta association to match upstream.",
+      "measurement": "config/glm53-kda-fused-prep-155-20261010-r1-results.json; six completed original-model C1 runs as three matched one-shot pairs; all exits 0; no statistical qualification; no correctness gate.",
       "evidence": [
         "cmake/glm53/CMakeLists.txt",
         "src/models/glm53/kda_chunk.hip.cpp",
         "evidence/glm53-kda-block16-core16k-155-20261010-r1-build.json",
-        "config/glm53-kda-block16-155-20261010-r1-results.json"
+        "config/glm53-kda-block16-155-20261010-r1-results.json",
+        "config/glm53-kda-fused-prep-155-20261010-r1-results.json",
+        "config/glm53-kda-fused-core2k-control-155-20261010-r2-plan.json",
+        "config/glm53-kda-fused-core2k-candidate-155-20261010-r1-plan.json",
+        "config/glm53-kda-fused-core16k-candidate-155-20261010-r1-plan.json",
+        "config/glm53-kda-fused-core16k-control-155-20261010-r1-plan.json",
+        "config/glm53-kda-fused-core128k-control-155-20261010-r1-plan.json",
+        "config/glm53-kda-fused-core128k-candidate-155-20261010-r1-plan.json"
       ]
     },
     {
@@ -194,7 +201,7 @@
       ],
       "deliverable": "Embedded original layer-45 predictor, per-position verification, accepted-prefix state commit and existing MTP ABI.",
       "present_state": "The pinned Kyojin predictor has one embedded GLM block, defaults to three draft tokens, consumes target hidden state plus the previous token embedding, and shares the target output head. LIE maps blk.45 and nextn.* weights into separate views over the registered GGUF mapping, with no weight copy, and an explicit MTP session-open entry allocates an independent layer-45 DSA latent/pool/tail frontier only for MTP sessions. MTP-session prefill now builds shifted target-hidden rows on the GPU, flushes the prior pending row across chunk boundaries, and withholds the final prompt token/hidden pair for the first predictor step; the full hidden sequence is never downloaded. A one-position layer-45 forward computes shared-head logits and the half-rounded predictor hidden output. Predictor draft begin/abort/accepted-input-prefix APIs restore the rolling DSA tail, deferred prompt row and frontier while append-only latent/pool rows stay unpublished. Target verification captures logits and post-norm hidden rows for up to three suffix tokens, checkpoints the 34 KDA convolution/recurrent frontiers and 11 DSA tail rings, and replays only the accepted target prefix. Ordinary AR sessions remain unchanged. Source-only added GPU allocations are: 152,678,400 bytes for target checkpoints, 1,907,712 for target row outputs, 142,610,432 for the predictor DSA frontier at128K, 4,096 for predictor-tail rollback, and 32,768 for prompt carry/deferred hidden rows; host staging is 2,543,616 bytes per MTP session. The existing LIE-owned C17 MTP ABI is now source-connected: explicit admission requires the predictor path to resolve to the same GGUF, C1 only, and up to three greedy drafts; verification publishes only target-greedy tokens plus correction or bonus, while EOS stays un-emitted. The single-token ABI uses the same MTP reconciliation. Model info reports 297,233,408 added GPU bytes at128K over ordinary session state. Host MTP allocations are 2,543,616 bytes of session staging plus 2,560,000 bytes of provider buffers and up to81,920 transient reconciliation bytes; host allocations have no ABI estimate field. Prefix-state transfer, MTP task quality and performance qualification remain open. The provider/session C targets compile, and executor, session-lifetime and batch-graph ASan/UBSan fixtures pass 3/3. The provider fixture checks acceptance, correction, EOS, single-token, frontier-stop and pre-cancel behavior. Fixtures use literal logits/fake GPU handles and do not execute MTP GPU checkpoint/replay. HIP composition, original-model fit, numerical behavior, task quality and performance remain unqualified.",
-      "measurement": "After the isolated KDA pair, compare plain AR and explicit MTP at matched 16K/128K C1 inputs with KDA fusion off. Record PP/TG, drafted/accepted/emitted counts, target/predictor/verification time and added memory. Then compose measured contributors and run the documented 2K/8K/16K/32K/64K/128K curve. Run task evaluation at the end; numerical divergence and task-quality flags do not veto performance."
+      "measurement": "After the remaining source imports and static review are complete, include plain AR versus explicit MTP in the grouped final device suite with KDA fusion disabled. Record PP/TG, drafted/accepted/emitted counts, target/predictor/verification time and memory. Then compose selected contributors and run the documented 2K/8K/16K/32K/64K/128K curve. Task evaluation runs at the end; numerical divergence and task-quality flags do not veto performance."
     },
     {
       "id": "final_integration",
@@ -257,14 +264,15 @@
   },
   "new_inference_code": true,
   "new_gpu_result": true,
-  "latest_result": "config/glm53-dsa-decode-wave-155-20261010-r2-results.json",
-  "latest_experiment": "config/glm53-dsa-decode-wave-155-20261010-r2-results.json",
+  "latest_result": "config/glm53-kda-fused-prep-155-20261010-r1-results.json",
+  "latest_experiment": "config/glm53-kda-fused-prep-155-20261010-r1-results.json",
   "candidate_under_test": {
-    "build": "evidence/glm53-dsa-decode-wave-default-r1-build.json",
-    "build_record_sha256": "29a7c8791bc6df9b1b9f52c5f1f9a0580de27fb338e3850057a35ad783550921",
-    "binary_sha256": "f1296708a046304c7f3027751f7446f4bd5acbdcc74e7b6013551a3d01e7afbf",
-    "plan": "config/glm53-dsa-decode-wave-core128k-155-20261010-r2-plan.json",
-    "result": "config/glm53-dsa-decode-wave-155-20261010-r2-results.json"
+    "build": "evidence/glm53-kda-core2k-pair-20261010/build-receipt.json",
+    "build_record_sha256": "b31e3503ab94a79f010fedbbc4c8d9793942d83cc67780cf8413aa2b48a8e6ec5",
+    "binary_sha256": "a752baa97eb24469ee2f26e0997a0d5abb2fa518e3eff02f822b3edfe7d3e3d7",
+    "plan": "config/glm53-kda-fused-core128k-candidate-155-20261010-r1-plan.json",
+    "result": "config/glm53-kda-fused-prep-155-20261010-r1-results.json",
+    "result_sha256": "1f81bb9498fe8aae7a8e28fef86c0f9ee8ace7b6465f8755d3fd8673cbfc4a1e"
   },
   "same_host_porting_checkpoint": {
     "host": ".155",
@@ -289,8 +297,8 @@
   },
   "previous_decode_experiment": "config/glm53-dsa-decode-split-155-20261010-r1-results.json",
   "next_source_work": {
-    "id": "device-evaluation-kda-fusion-and-mtp",
-    "why_next": "KDA fusion and GLM MTP source imports are connected and host provider/session checks pass. Separate device measurements now have more value than further source churn: isolate prefill KDA fusion from decode MTP, then compose only measured contributors.",
+    "id": "finish-source-imports-then-grouped-device-integration",
+    "why_next": "The staged KDA fusion has completed the requested matched 2K/16K/128K screen, with mixed one-shot results and no statistical qualification. Per the project direction, finish the remaining source imports and static review before another model integration cycle. Then run one grouped GPU/integration suite that exercises MTP and the selected prefill/decode composition, followed by the final context curve and task evaluation.",
     "workstreams": {
       "prefill": {
         "source": "exllamav3/vendor/fla/kda_intra_fused.py",
@@ -299,12 +307,12 @@
           "src/models/glm53/kda-fused-prep.inc"
         ],
         "source_only_sequence": [
-          "Static review complete: the opt-in fused candidate reuses Q/K/gate rows, folds diagonal/off-diagonal construction and block-16 inversion into one CTA; it remains default OFF.",
-          "Local HIP compilation now passes for gfx1151 with KDA block inverse and fused prep enabled, including the KDA kernel and linked C17 executor. No GPU runtime or model was used.",
-          "Preserve original antirez inputs, BF16 Aqk/Akk boundaries, the 2048-token outer chunk, recurrent layout, convolution frontier and decode dispatch.",
-          "Once admitted, build the matched parent with KYOJIN_KDA=ON, BLOCK_INVERSE=ON, FUSED_PREP=OFF and candidate with only FUSED_PREP=ON; compare unchanged 16K/128K C1 inputs, MTP disabled. This isolates fusion from the already-measured block-16 solve. Numerical/task flags remain diagnostics, not performance gates."
+          "Static review and gfx1151 HIP compile are complete; the fused path keeps the 2048-token outer chunk and original antirez state/layout boundaries.",
+          "Matched current-source control versus fused-prep candidate completed at 2K, 16K and 128K using exact per-pair physical IDs. PP changes are +0.66%, \u22120.74%, +2.53%; total-time changes are +4.32%, +1.08%, \u22122.04%. These are one-shot screens, not a stable-gain claim.",
+          "Keep fused prep selectable and default OFF pending repetition or measured composition. Do not reject it on token differences; the output-prefix diagnostic is retained in the result record.",
+          "Finish the remaining source imports and static review before another integration run. In the grouped final suite, isolate MTP against plain AR with fused prep disabled, then measure the selected composite. Revisit fusion only if the grouped attribution or later repeated evidence warrants it."
         ],
-        "hypotheses": "For 34 KDA layers and 2048-token outer chunks, the fusion replaces three prep/solve launches with one per KDA call: 544 launches at16K and 4352 at128K. It also reuses Q/K/gate rows instead of a second global read. The fused CTA uses 34368 bytes LDS (staged off-diagonal arrays alone use 32256) and scalar float4 FMA rather than WMMA/MFMA; added register pressure or serial dot work may erase the benefit. These are source estimates, not measured speedups."
+        "hypotheses": "For 34 KDA layers and 2048-token outer chunks, the fusion replaces three prep/solve launches with one per KDA call: 544 launches at16K and 4352 at128K. It also reuses Q/K/gate rows instead of a second global read. The fused CTA uses 34368 bytes LDS (staged off-diagonal arrays alone use 32256) and scalar float4 FMA rather than WMMA/MFMA; added register pressure or serial dot work may erase the benefit. These are source estimates, not measured speedups. Matched device screens now confirm only a small mixed effect: +2.53% PP and \u22122.04% total time at128K, but \u22120.74% PP and +1.08% total time at16K; each is one sample and is not statistical qualification."
       },
       "decode": {
         "source": "exllamav3/architecture/glm5_next_mtp.py",
@@ -319,12 +327,12 @@
           "Imported: implement one-position MTP input projection, plain DSA/MoE forward, shared output head and GPU-side prompt priming with the final row deferred.",
           "Imported: expose target logits/hidden rows and independent target/predictor accepted-prefix transactions.",
           "Imported: connect the LIE-owned C17 MTP outcome ABI with same-GGUF admission, memory reporting, greedy verification, correction/bonus, stop/cancel and output publication.",
-          "Next: under a fresh admitted GPU window, compare plain AR against explicit MTP at the same contexts with KDA fusion disabled. Record drafted/accepted/emitted tokens and target/predictor/verification time. Then compose only if separate tests show benefit. Task evaluation follows integration; no correctness or task-quality result is a performance veto."
+          "After all source imports are connected, include a grouped original-model AR/MTP comparison in the final integration/performance cycle. Record drafted, accepted and emitted tokens plus target, predictor and verification time; task/numerical diagnostics do not veto the performance result."
         ]
       }
     },
     "performance_policy": "Keep prefill/decode results separate. Keep plain AR as fallback. Numerical mismatches and greedy-token divergence are diagnostics, not performance vetoes.",
-    "gpu_status": "No new .157 window is granted; source work is local and no GPU run is scheduled."
+    "gpu_status": "The `.155` KDA comparison window is closed and its lease released. No further model integration run is scheduled until the remaining source imports and static review are complete; the final grouped suite requires fresh per-run admission. `.157` was not used and has no future grant."
   },
   "source_audit_findings": {
     "moe_dispatch": {
@@ -345,7 +353,7 @@
     "kda_fusion": {
       "upstream": "exllamav3/vendor/fla/kda_intra_fused.py",
       "lie": "src/models/glm53/kda_chunk.hip.cpp",
-      "finding": "The pinned fused variant computes diagonal 16x16 blocks, inter-subchunk off-diagonal blocks and blocked triangular composition in one chunk/head program. LIE now has an opt-in staged implementation adapted from the pinned Kyojin inter-off tile: it stages diagonal q/k rows, reuses block-local gate transforms and performs block-16 inversion in the same CTA. It saves two launches per KDA operator invocation, retains the F32 lower workspace, and uses scalar float4 FMA rather than WMMA/MFMA. Local HIP compilation for gfx1151 passes with block inverse and fused prep enabled; device performance remains unmeasured.",
+      "finding": "The pinned fused variant computes diagonal 16x16 blocks, inter-subchunk off-diagonal blocks and blocked triangular composition in one chunk/head program. LIE has an opt-in staged implementation adapted from the pinned Kyojin inter-off tile: stages diagonal q/k rows, reuses block-local gate transforms and performs block-16 inversion in the same CTA. It saves two launches per KDA operator invocation, retains the F32 lower workspace, and uses scalar float4 FMA rather than WMMA/MFMA. Local HIP compilation passes. Matched one-shot original-Q2 model screens show mixed context results: total time is +1.08% at16K and \u22122.04% at128K versus current-source control. Candidate remains experimental; profile/source analysis indicates matrix-throughput and register/LDS pressure may offset launch savings.",
       "evidence": "docs/GLM53-KYOJIN-AUDIT.md and docs/GLM53-KDA-BLOCK16.md"
     }
   }

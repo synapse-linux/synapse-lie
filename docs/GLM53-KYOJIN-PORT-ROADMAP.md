@@ -51,6 +51,31 @@ The executable, build flags, full raw outputs, timing derivations, release and
 independent strong-closure receipts are in the
 [KDA result record](../config/glm53-kda-block16-155-20261010-r1-results.json).
 
+## Staged KDA fusion: matched 2K/16K/128K screen
+
+The fused preparation candidate was built from the same current source and
+profile as its control. The only build-option change is
+`LIE_GLM53_KDA_FUSED_PREP=ON` versus `OFF`; KDA block inversion stays enabled
+in both. Each pair uses the same canonical physical token IDs, original Q2
+weights, C1, 2048-token chunks, TG128 and cache off. The requested 2K screen
+ran first, followed by the roadmap's 16K and 128K points.
+
+| Context | Control PP | Fused PP | PP change | Control TG | Fused TG | TG change | Control total | Fused total | Total change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2K | 257.37 | 259.05 | +0.66% | 10.114 | 10.151 | +0.37% | 30.99 s | 32.33 s | +4.32% |
+| 16K | 302.77 | 300.51 | −0.74% | 10.057 | 10.255 | +1.97% | 74.93 s | 75.73 s | +1.08% |
+| 128K | 257.16 | 263.66 | +2.53% | 7.953 | 8.165 | +2.68% | 537.80 s | 526.82 s | −2.04% |
+
+These are one-shot screening samples, not statistical qualification. The
+prefill-only source cannot explain the observed TG shifts. Total time is
+slower at 2K and 16K and modestly faster at 128K, so the candidate remains
+experimental; this comparison neither rejects nor qualifies it. Greedy
+output prefixes matched for 49/128, 41/128 and 47/128 tokens respectively;
+these are diagnostics only and do not gate the performance measurements.
+The previous copied-binary attempt failed before child/model launch and is not
+a performance sample. Full plans, raw runs, build provenance and closure
+receipts are indexed in the [fused-prep result record](../config/glm53-kda-fused-prep-155-20261010-r1-results.json).
+
 ## Second conversion result: paired IQ2 BM256
 
 The Kyojin two-output-tile schedule is connected to the original IQ2 gate/up
@@ -190,7 +215,7 @@ wave ON and reproduces the measured executable byte-for-byte.
 | --- | --- | --- |
 | BF16 and F32 router matrices | Matrix paths enabled for prefill; decode uses its existing entries | Preserve these imports in one reproducible candidate profile; select dense tiles by the actual original-weight shapes. |
 | IQ2 gate/up and Q2 down | IQ2 paired gate/up BM256 and opt-in single-matrix Q2-down BM256 are connected. The latter is mixed by context (PP −3.19% at 16K, +1.06% at 128K in one sample). | Complete the routed bundle and choose the context/shape dispatch only after the other prefill imports; decode remains separate. |
-| Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point | The opt-in staged intra/off-diagonal/inverse candidate now compiles locally for `gfx1151` with both block inverse and fused prep enabled. It remains unmeasured, uses scalar float4 accumulation rather than WMMA/MFMA, and stays OFF by default; retain standalone kernels as a control and keep decode separate. |
+| Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point. Staged fusion has one-shot matched 2K/16K/128K results above. | Keep fusion selectable and default OFF pending repetition or a measured composite; its 16K and 128K total-time effects are mixed. Retain standalone kernels as the control and keep decode separate. |
 | DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep score/refinement policies independently selectable; retain split-key as a measured alternative, and compose the default wave scorer with selected prefill imports before final integration/task evaluation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
 | mHC / residual operations | Owned graph and decode numerical ports connected | Fold only remaining demonstrated adjacent work while preserving the original weights and phase policy. |
@@ -207,17 +232,19 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 
 | Order | Deliverable | Concrete source work | Completion evidence |
 | --- | --- | --- | --- |
-| 1 | **Complete the KDA prefill source import** | Preserve the measured block-16 candidate as the control, then measure the new staged intra/off-diagonal/inverse candidate. Keep the 2048-token outer chunk and decode dispatch unchanged. | The block-16 control is measured at 16K/128K (+4.27%/+10.28% PP in one sample each). The staged candidate compiles locally for `gfx1151` with block inverse and fused prep enabled, but remains unmeasured. It uses scalar float4 FMA instead of matrix instructions and changes diagonal beta association to match upstream. This milestone remains open until the matched 16K/128K performance points. Quality drift remains diagnostic, not a performance veto. |
+| 1 | **Complete the KDA prefill source import** | Preserve the measured block-16 candidate as the control, then fuse diagonal, off-diagonal and triangular chunk preparation without changing the 2048-token outer chunk or decode dispatch. | Matched one-shot 2K/16K/128K points are now recorded. This completes the performance screen, not statistical qualification: total time is +4.32%/+1.08%/−2.04% versus the matched control. The candidate uses scalar float4 FMA instead of matrix instructions and changes diagonal beta association to match upstream. Keep it experimental; token/output differences remain diagnostic and cannot veto performance. |
 | 2 | **Complete native MoE tile reuse for original IQ2/Q2** | Adapt `mpw2` scheduling to two output tiles per wave. Change weight addressing, gate/up ownership and the epilogue together; share activation fragments and keep coalesced stores. Carry useful output-row policies into the original Q2 down shape. | IQ2 gate/up BM256 and Q2-down BM256 are connected and measured in complete original-model runs. Down-tile PP is −3.19% at 16K and +1.06% at 128K in one sample each; the combined routed candidate still needs bundle-level attribution and later integrated evaluation. |
 | 3 | **Complete DSA prefill at 128K** | Port the query/key tile reuse and bounded score/top-k slab from `dsa_triton.py` and `mla_attn.py`; integrate scoring, selection and sparse attention as one stage. Reuse the existing QK/PV bodies where already equivalent. | Direct top-k is connected and measured: PP +8.04%, total −7.14% in one 128K sample versus exact F32 refinement, with first output difference at token78. The bounded score slab and final task evaluation remain. |
 | 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination, few-query head-wave indexer and short-row projection policy to original weights. Reuse native I8 Q8 readers and keep prefill/decode dispatch independent. | Split-key has a neutral one-shot TG result (+0.31%); wave scoring has a promising +12.00% one-shot TG result with prefill nearly flat. Compose these with the other selected imports before spending another full-model cycle. |
-| 5 | **GLM MTP through the existing LIE ABI** | Source now connects explicit same-GGUF predictor admission, up to three greedy proposals, target verification, accepted-prefix replay, correction/bonus selection, EOS suppression, cancellation-aware publication and added GPU memory reporting. Single-token decode also keeps the predictor frontier aligned. | Host provider contract and fake-GPU session lifecycle fixtures pass under ASan/UBSan; the C17 executor and linked HIP static libraries compile locally. The session fixture checks allocation/close and late allocation cleanup, not GPU state replay. C1 only; prefix transfer unsupported. The final grouped integration bundle must still cover stop at frontier/proposal/correction, mismatch at each draft position, full acceptance plus bonus, partial accept, cancellation and context edges. Then compare AR/MTP rates, drafted/accepted counts, verification work and memory. Correctness/task-quality signals stay diagnostic rather than performance vetoes. |
+| 5 | **GLM MTP through the existing LIE ABI** | Source now connects explicit same-GGUF predictor admission, up to three greedy proposals, target verification, accepted-prefix replay, correction/bonus selection, EOS suppression, cancellation-aware publication and added GPU memory reporting. Single-token decode also keeps the predictor frontier aligned. | Host provider contract and fake-GPU session lifecycle fixtures pass under ASan/UBSan; the C17 executor and linked HIP static libraries compile locally. The session fixture checks allocation/close and late allocation cleanup, not GPU state replay. C1 only; prefix transfer unsupported. After the remaining imports are finished, run one grouped integration/device bundle covering stop at frontier/proposal/correction, mismatch at each draft position, full acceptance plus bonus, partial accept, cancellation and context edges; compare AR/MTP rates, drafted/accepted counts, verification work and memory. Correctness/task-quality signals stay diagnostic rather than performance vetoes. |
 | 6 | **One integrated candidate and final evaluation** | Compose the beneficial prefill and decode selections; wire the same provider into existing bench/server paths. Finish integration and task evaluation after the source imports. | Full 2K/8K/16K/32K/64K/128K PP/TG table and graph, plus separately reported task outcomes and MTP results. |
 
-Milestones 1–3 are the prefill track; milestone 1 remains open for the fused
-KDA import, while the current block-16 result is its measured control.
-Milestones 4–5 cover short-query decode and MTP; they do not wait for a full
-context sweep. The MTP state interface was specified alongside the session import. Grouped builds and integration/task tests stay at the end of source conversion. Each milestone ends in a recoverable
+Milestones 1–3 are the prefill track. Milestone 1's matched performance screen
+is now complete but remains unqualified statistically; the next device
+measurement isolates AR versus MTP with KDA fusion disabled.
+Milestones 4–5 cover short-query decode and MTP. The MTP state interface was
+specified alongside the session import. Grouped builds and integration/task
+tests stay at the end of source conversion. Each milestone ends in a recoverable
 commit with a retained candidate. Small measured benefits remain composable;
 no arbitrary minimum percentage is used to discard them.
 

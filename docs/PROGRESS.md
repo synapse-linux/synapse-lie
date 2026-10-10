@@ -9286,3 +9286,50 @@ All failures release every owned handle. The focused ASan/UBSan bundle passes
 and cleanup only—the GPU checkpoint/replay and numerical MTP path remain
 unexecuted. The result remains in
 [`glm53-mtp-host-bundle-20261010-r1.json`](../evidence/glm53-mtp-host-bundle-20261010-r1.json).
+
+## KDA fused-prep matched GPU screen and roadmap audit — 2026-10-10 UTC
+
+Used `synapse-lie-bench` directly on the user's local `.155` GPU with the
+original antirez Q2 model. Candidate and control binaries share the same
+current source/profile; the only build-option difference is fused KDA
+preparation ON versus OFF, with block-16 inversion ON in both. Each C1 pair
+uses identical canonical physical token IDs, chunk2048, TG128, cache off and
+one repetition. The 2K screen was followed by the roadmap's 16K/128K points.
+
+| Context | Control PP/TG | Fused PP/TG | PP/TG change | Total-time change |
+| --- | ---: | ---: | ---: | ---: |
+| 2K | 257.37 / 10.114 | 259.05 / 10.151 | +0.66% / +0.37% | +4.32% |
+| 16K | 302.77 / 10.057 | 300.51 / 10.255 | −0.74% / +1.97% | +1.08% |
+| 128K | 257.16 / 7.953 | 263.66 / 8.165 | +2.53% / +2.68% | −2.04% |
+
+These are one sample per arm, not statistical qualification. The source is
+prefill-only, so TG deltas are run observations and cannot be attributed to
+fusion. The 16K and 128K total-time effects are mixed; retain the candidate as
+an experimental option, without claiming a stable gain or rejecting it.
+Output-ID prefixes (49/128, 41/128 and 47/128) are recorded only as
+diagnostics. The first copied-binary attempt exited before child/model launch
+and is explicitly not counted as a performance sample. All six completed
+commands exited 0; independent strong closures passed, KFD was empty after
+each run, and the original lease was released each time. `.157` was not used.
+
+The roadmap audit finds **zero GLM/Kyojin candidates discarded because of
+token-ID or numerical-oracle flags**. The actual weak spots were disposition
+labels based on one-shot screens: Q2-down BM256 was left outside the default
+composite after mixed context results, while the wave scorer was promoted to
+default after one promising decode sample. Neither is statistically
+qualified. Split-key remains available after a flat sample. The bounded
+score512 attempt is a separate real runtime timeout with no completed rate,
+not a correctness rejection. Keep these distinctions explicit in future
+decisions.
+
+The small fused-KDA gain has a source-level explanation consistent with the
+measurements: the port saves launches and rereads, but uses scalar float4 FMA
+where the upstream Triton code expresses matrix dot work through `tl.dot`;
+register/LDS pressure may consume the saved overhead. More generally, these
+are isolated imports, not Kyojin's complete EXL3 inference and speculative
+MTP engine. LIE is still running the original antirez Q2 GGUF, and the GLM MTP
+path has only host/compile evidence, not GPU performance. Next isolate AR vs
+MTP with KDA fusion disabled, then compose only measured contributors.
+
+Plans, exact IDs, raw one-shot samples, build provenance and closure hashes:
+[`glm53-kda-fused-prep-155-20261010-r1-results.json`](../config/glm53-kda-fused-prep-155-20261010-r1-results.json).
