@@ -84,6 +84,12 @@ int main(){
   assert(!accepts(p,"<tool_call>\n<function=read>\n<parameter=path>\nwrong\n</parameter>\n</function>\n</tool_call>"));
   tool.parameters_json=R"({"type":"object","properties":{"path":{"type":"string","minLength":2,"maxLength":1}},"additionalProperties":false,"required":["path"]})";
   bool refused=false;try{(void)lie_gufo::generation_grammar(c,lie_qwen_tool_syntax());}catch(const std::invalid_argument&){refused=true;}assert(refused);
+  tool.parameters_json=R"({"type":"object","properties":{"path":{"const":"\u0000"}},"required":["path"],"additionalProperties":false})";
+  lie_tool_format_plan before; lie_tool_format_plan_init(&before); auto unchanged=before; lie_error error{};
+  assert(lie_gufo::select_tool_format(&tool,1,true,lie_qwen_tool_syntax(),&before,&error)==LIE_UNSUPPORTED);
+  assert(std::memcmp(&before,&unchanged,sizeof(before))==0);
+  assert(std::string(error.message)=="tool schema contains unsupported U+0000");
+  refused=false;try{(void)lie_gufo::generation_grammar(c,lie_qwen_tool_syntax());}catch(const std::invalid_argument&){refused=true;}assert(refused);
   // A non-strict peer selects JSON without weakening the strict tool's schema.
   lie_chat_tool mixed[]={{"read","Read",schema,strict},{"other","Other",R"({"type":"object"})",loose}};
   c.tools=mixed;c.tool_count=2;

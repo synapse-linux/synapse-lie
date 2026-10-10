@@ -2,6 +2,7 @@
 #include "lie/tool_format.h"
 #include "lie/json_value.h"
 #include "lie/schema_frontend.h"
+#include "schema_text_policy.h"
 #include <stdio.h>
 #include <string.h>
 _Static_assert(LIE_CHAT_MAX_TOOLS <= 128u, "tool strictness mask capacity");
@@ -62,6 +63,10 @@ lie_status lie_tool_format_select(const lie_chat_tool *tools, size_t count,
     native &= strict && lie_tool_name_valid((const uint8_t *)tool->name, strlen(tool->name));
     lie_json_value *schema = NULL; lie_status rc = parse(tool->parameters_json, &schema, e);
     if (rc != LIE_OK) return rc;
+    if (lie_schema_text_has_nul(tool->parameters_json, strlen(tool->parameters_json))) {
+      lie_json_value_release(schema);
+      return refuse(e, LIE_UNSUPPORTED, "tool schema contains unsupported U+0000");
+    }
     native &= syntax && lie_schema_frontend_native_shape(schema, syntax);
     lie_json_value_release(schema);
   }

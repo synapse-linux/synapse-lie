@@ -1,0 +1,170 @@
+{
+  "schema": "synapse-lie.host-qualification.v1",
+  "classification": "HOST_NOT_INFERENCE",
+  "scope": "Early refusal of schema text containing U+0000 in C17 core admission and shared tool-format policy",
+  "created_at_utc": "2026-10-10T14:49:47.768425+00:00",
+  "host": "cachyos-x8664",
+  "base_commit": "bff85ddd7efa75438340329ab4e81cf0ad439d99",
+  "branch": "feature/sampling-penalties",
+  "source_file_sha256": {
+    "src/schema_text_policy.h": "c62145b3059fd15b7cccc87584f6b74c602e5a9147b1f402486b53148c696972",
+    "src/tool_format.c": "fdd35f4b041d9fe2cbbdb401a4d55f96504af0f4aa077f75759b301da86d8e6c",
+    "src/core_input.c": "42062cdad88b15ebb5b930bfd3c275935f5e3cad6056cd1ed16b8f0c81993f5c",
+    "include/lie/tool_format.h": "67788cbeb304cc28dc199a53e34f47a85c4bb06d0dfa9062155fd0efd7d20f88",
+    "tests/test_tool_format.c": "57f8f17cb064a4810c150477b84aa6c847e9ec381a2b309be7a047b221ed8a32",
+    "tests/test_core_events.c": "92df434429019d313b9648424008b263604276a2d1bca4e697b9296da70fd58b",
+    "tests/sampling/tool_format.cpp": "7a74b176dd806abaf8d62d13911ca0a9bdb7a25a853cdf3dcd451298ac23acfc",
+    "tests/test_chat.c": "c40828b7cbb23419e00ed18e5ad38dfb13a3f4b300af2e0dc9d5a827bbd78004",
+    "tests/fake_executor.c": "1d4499a8fe2be47ecf65849bcfd92b9fde9f999c2ca716e8b447abab551c0ce2",
+    "tests/fake_executor.h": "c5cbfd9f207e67866367531fdf086a762e3482192e6d570a16718df457a5db07",
+    "adapters/gufo_tool_constraints.hpp": "5998c3784920937bcda87f72a333f29712aec72c7973ee22d2766b7561b67d16",
+    "src/output_json.c": "ecab6537052e7a5eafd89d57b0209491ac96c44e5872b59f9a2011fc8b783f11",
+    "CMakeLists.txt": "917c3b9881c619a22fbe9681041ae26d06aca63e13b709f48efb561e022e31fd",
+    "tests/sampling/CMakeLists.txt": "d94d3f8b7620bf80b5cab5830e7369ce64565ea4d6e5d22083531250f913b137",
+    "cmake/provider/Build.cmake": "1c21151cce88ad7ac5a1c42429f61fb9e18d125f3858d6a51818b47f4533939c",
+    "cmake/provider/Verify.cmake": "49c71442501014a6ee66806cf199ef214a53f9b9d9737c798114adafceba9ebf"
+  },
+  "provider_owned_inventory_mirrored": true,
+  "q2_numerical_recipe_sha256": "1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--parallel",
+        "2",
+        "--target",
+        "test-tool-format",
+        "test-core-events",
+        "test-chat"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 59.375
+      },
+      "elapsed_s": 2.176727839745581,
+      "evidence": "evidence/schema-nul-admission-host-20261010/build-core01",
+      "log_sha256": "b3aa4816a14aef6a65f6b015480f14257ed60b9be3559f6b09f0a872ceb921de",
+      "plan_sha256": "13872cc8160113ffc0f22085177ebc057589f191d1a9ab77e500bef1cfaecaa7",
+      "result_sha256": "415409c62dccd09c6474d548a37b886ff55bd53f111b5fc882d29bbbfb4e82c6"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "--output-on-failure",
+        "-R",
+        "^(core-tool-format-selection|core-semantic-events|chat-parser-wire)$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 51.0
+      },
+      "elapsed_s": 6.325816032476723,
+      "evidence": "evidence/schema-nul-admission-host-20261010/test-core01",
+      "log_sha256": "40fc6e04b9090d5a5bedbd5445be871913d143a248fbd5f629491ae4d0261ce3",
+      "plan_sha256": "76f4cecd68c044222f3f708cf642b842615ecaa8c146f051c2c1141fb5d63551",
+      "result_sha256": "59a585c3e711966904a5dd45440330d5ee70f85e3359f3251ed241965b89e280"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties-host",
+        "--parallel",
+        "2",
+        "--target",
+        "candidate-tool-format",
+        "fallback-tool-format"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 79.125
+      },
+      "elapsed_s": 17.61382566858083,
+      "evidence": "evidence/schema-nul-admission-host-20261010/build-host01",
+      "log_sha256": "b1be8f1cff63586243f8de588e84dc5c3ddcda6167371bf04605b7bbbe04e1b2",
+      "plan_sha256": "ff72a55990322c7b622cb897e06825a6870e0f4c21e7ed7848c4f9fb2a2ef10c",
+      "result_sha256": "6a1a57bcf5cbce10c3a3825661d7f4b249ffc95820b9063e0637985fd9768ffc"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties-host",
+        "--output-on-failure",
+        "-R",
+        "^(candidate|fallback)-tool-format-roundtrip$"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.0
+      },
+      "elapsed_s": 1.0900759436190128,
+      "evidence": "evidence/schema-nul-admission-host-20261010/test-host01",
+      "log_sha256": "19a0487d1393e0ae5de3218cb93a4cd9c33e615955e5bd70853f6187cb2d331d",
+      "plan_sha256": "5852ce805d7d95f91e6f61f98474898fd598c9c74a3663ac6b26ea0ae8c59adb",
+      "result_sha256": "c6e90f15dbd045d2bed3e589c6243385cd1386545e150a2e35ba14244afbca6a"
+    }
+  ],
+  "qualification": {
+    "focused_ctest_pass": 5,
+    "asan": true,
+    "ubsan": true,
+    "leak_sanitizer": true,
+    "gpu_visibility": "masked",
+    "controls": [
+      "550 valid JSON texts compared against the independent length-aware decoded-value oracle",
+      "Bounded nonterminated spans and incomplete escapes under ASan; literal backslashes are preserved",
+      "All AUTO/JSON/NATIVE, required/optional and strict/non-strict tool policies refuse known unrepresentable literals atomically",
+      "Renderer preserves output and required size on refusal",
+      "Core JSON-schema/tool inputs refuse before sequence/tokenization/prefill/decode/constraint dispatch",
+      "Core refusal leaves copied input, size, storage and job pointers untouched",
+      "C17 and compatibility sampler bindings refuse before grammar construction; existing round trips pass",
+      "Existing Chat/Responses parser and semantic lifecycle tests pass"
+    ]
+  },
+  "thermal": {
+    "cpu_limit_c": 100,
+    "peak_cpu_c": 79.125,
+    "guard_stops": []
+  },
+  "binaries": {
+    "build-penalties/test-tool-format": "1c638325d2a0dc0d2777b031300bf283fa569333017af5835d2c4657a5ae28db",
+    "build-penalties/test-core-events": "94fe73eb3841b64d6a9183dc94a8b76e2f3ea5cc897a51da11e177d2cdcb7e6a",
+    "build-penalties/test-chat": "dddc38071bf6a6f5c97ccdf9b4ea585b893601d26df5a0ff44a65c4dd8a2a8b3",
+    "build-penalties-host/candidate-tool-format": "a0a543a9b0eb273c922c62f2dfa7253d00ad780bcbe580aefc1b90c9f9559edb",
+    "build-penalties-host/fallback-tool-format": "9e98c99f4fea80e8cf66590c65b84ee3285fe6f4c65eb74c65f3c06c516c3adf"
+  },
+  "limitations": [
+    "Known schema literals are refused; this does not add full embedded-NUL output/history support",
+    "Generic string schemas still allow U+0000; final semantic validation rejects it",
+    "JSON/grammar primitive languages, numerical kernels, normal sampling and threading unchanged",
+    "No original model, GPU run, remote build, benchmark execution or performance claim",
+    "No Terminal Bench/Harbor modification; no evidence this defect caused headless-terminal r9",
+    "Provider consumers require rebuilding together; full HIP/model qualification remains pending",
+    "No merge or push"
+  ]
+}

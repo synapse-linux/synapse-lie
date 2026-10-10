@@ -7,6 +7,10 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Refuse schemas containing decoded U+0000 before core admission and tool
+  grammar selection. The current semantic/history representation cannot retain
+  that value. Literal backslash-u0000 text remains valid; full length-aware
+  string/history support is still pending. No schema is silently rewritten.
 - Retain prepared n-gram rows in bounded C17 staging with sequence/frontier keys,
   exact-row validation and cancellation-safe retirement. The private consumer
   preserves the existing pinned executor address. CPU checks pass; automatic

@@ -21,6 +21,9 @@ void lie_tool_format_plan_init(lie_tool_format_plan *);
  * schema constraints. Non-strict tools constrain the call envelope and generic
  * JSON object only; final tool argument validation remains mandatory. Explicit
  * NATIVE refuses unsupported lists; it never silently relaxes strict schemas.
+ * Schemas containing decoded U+0000 refuse in every mode: current output and
+ * history strings cannot represent that value. Literal backslash-u0000 text
+ * remains valid. Generic JSON/grammar primitives retain their wider domain.
  * No compilation, model access, threads or global state. Tools/syntax borrow
  * immutable normalized inputs. Output is tagged/initialized by the caller;
  * failures preserve it and publish an English error when supplied. */

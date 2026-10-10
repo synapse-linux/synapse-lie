@@ -16,7 +16,9 @@ for the shared parser and complete forced-close path. The C17 text path keeps
 literal message content separate from model control tokens, including cache reuse.
 The [native tool grammar compiler](docs/reference/ABI.md#native-tool-grammar-construction)
 now shares format selection between the core, prompt renderer and sampler.
-Supported strict tools use native calls; other schemas retain JSON constraints.
+Supported strict tools use native calls; other supported schemas retain JSON
+constraints. [Schema limits](docs/reference/ABI.md#shared-tool-format-policy-abi-1)
+apply consistently to direct-core clients, rendering and sampling.
 This integration passes CPU checks; original-model qualification remains pending.
 Tool parsing preserves literal tags inside quoted JSON arguments, including streaming.
 Gufo still owns model execution and controller state. The current

@@ -423,6 +423,23 @@ may refuse an invalid or unsupported schema. Explicit NATIVE refuses rather
 than falling back. The compatibility sampler switch forces JSON in rendering
 and generation together, including the legacy/image renderer binding.
 
+Current semantic output/history strings are NUL-free. A schema containing
+decoded U+0000 in a key or string value now refuses before core queue admission
+(`lie_core_submit` returns its existing invalid-input code 3, leaving the job
+NULL). The shared selector/renderer reports `LIE_UNSUPPORTED` with
+`tool schema contains unsupported U+0000`, preserving output buffers/plans.
+This includes nested const/enum/definition values and every syntax preference;
+literal backslash-u0000 text is unaffected. The bounded scan adds no allocation
+or thread. Generic C17 JSON and grammar primitives retain their wider domain.
+
+This is an early refusal of known unrepresentable schema text, not complete
+NUL support. Generic string schemas can still allow such output; final semantic
+validation continues to reject it. End-to-end support requires length-aware
+output values, tool history and transport validation together. The
+[CPU receipt](../development/validation/schema-nul-admission-host-2026-10-10.json)
+covers current admission and unchanged ordinary tool behavior; no model
+qualification or performance claim follows from it.
+
 Required/named non-strict tools use a JSON object grammar for their arguments,
 with a constrained envelope/name and mandatory final argument validation.
 Mixed lists retain exact strict constraints for their strict members. Optional

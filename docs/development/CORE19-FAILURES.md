@@ -67,11 +67,15 @@ A separate CPU diagnostic confirms an existing limitation: a strict JSON
 schema with a string constant `\u0000` compiles and accepts that escaped value,
 but the semantic output parser rejects its decoded NUL. Its output is retained
 in `evidence/gufo-native-tools-20261010/format-nul-diagnosis01/command.log`.
-Exit 0 confirms the discrepancy, not a successful repair. Raw native parameters
-now reject NUL consistently; the JSON/history path still needs a bounded,
-length-aware representation or explicit admission refusal of unsupported
-schemas. Do not weaken a strict schema to work around the mismatch. There is
-no evidence connecting this diagnostic to an observed Core-19 failure.
+Exit 0 confirms the discrepancy at that checkpoint. Raw native parameters
+reject NUL consistently. A later
+[host-qualified admission guard](validation/schema-nul-admission-host-2026-10-10.json)
+now refuses schemas containing decoded U+0000 before queue/format selection;
+literal backslash text remains supported. No strict schema is rewritten.
+This fixes known unrepresentable literals, not the full JSON/history domain:
+generic string schemas still permit U+0000, so length-aware output, history and
+transport representation remain open. There is no evidence connecting this
+diagnostic to an observed Core-19 failure.
 
 The [host receipt](validation/native-tool-format-host-2026-10-10.json) records
 the fixes, diagnostic, initial failures and uncompleted original-model gates.

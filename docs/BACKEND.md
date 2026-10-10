@@ -50,6 +50,9 @@ policy, scheduling, state and metrics contracts.
    [sampler/cache controls](development/validation/native-tool-provider-host-2026-10-10.json).
    Shared format selection now binds core admission, renderer and sampler in
    [host controls](development/validation/native-tool-format-host-2026-10-10.json).
+   [Known unrepresentable NUL-literal schemas](development/validation/schema-nul-admission-host-2026-10-10.json)
+   now refuse admission before inference; full length-aware output/history
+   support remains open.
    Remaining native schema shapes, GPU penalty reduction
    and original-model qualification remain open. Keep neutral repeat/DRY defaults and model-declared
    reasoning formats. Rebuild consumers together before model checks; keep

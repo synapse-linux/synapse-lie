@@ -2,6 +2,23 @@
 
 # Development progress
 
+## Refuse known unrepresentable schema strings before inference — October 10, 2026
+
+Core input admission and shared tool-format selection now reject schemas
+containing decoded U+0000. The previous literal/enum case could reach grammar
+construction even though semantic output and tool history cannot represent its
+value. Refusal preserves caller output, creates no sequence and performs no
+prefill/decode. Escaped backslash text remains valid; schemas are not rewritten.
+
+Five focused CTest controls pass ASan/UBSan/LeakSanitizer, including an
+independent decoded-JSON oracle, bounded spans, nested keys/values, direct core,
+rendering and both C17/compatibility sampler bindings. The
+[host receipt](development/validation/schema-nul-admission-host-2026-10-10.json)
+retains commands and source hashes. Generic string output can still produce
+U+0000; complete support needs length-aware output/history and transport changes.
+This partial compatibility fix is unrelated to the unproved r9 terminal cause.
+No GPU test, benchmark modification, merge or push occurs.
+
 ## Headless-terminal r9: locate the first stuck observation — October 10, 2026
 
 Read-only evidence analysis finds a 27,343-byte heredoc before 91 identical

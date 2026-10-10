@@ -2,6 +2,7 @@
 /* Headless semantic lifecycle/parser contracts; fixtures only, NOT-INFERENCE.
  */
 #include "../src/output_json.h"
+#include "../src/core_input.h"
 #include "fake_executor.h"
 #include "lie/events.h"
 #include "lie/output.h"
@@ -314,6 +315,44 @@ static void required_dispatch(lie_core *c) {
     assert(!strcmp(after.first_name,named?"read":"other"));
   }
 }
+static void unrepresentable_schema_admission(lie_core *c) {
+  const char *bad[] = {
+    "{\"type\":\"object\",\"properties\":{\"x\":{\"const\":\"\\u0000\"}}}",
+    "{\"type\":\"object\",\"properties\":{\"x\\u0000y\":{\"type\":\"string\"}}}",
+    "{\"$defs\":{\"x\":{\"enum\":[\"a\",\"b\\u0000c\"]}},\"$ref\":\"#/$defs/x\"}"
+  };
+  lie_chat_message m = {LIE_CHAT_USER, "normal", 6};
+  lie_chat_tool tool = {"read", "Read", NULL, "{\"function\":{\"strict\":true}}"};
+  fake_calls before = fake_calls_snapshot();
+  fake_constraints constrained = fake_constraints_snapshot();
+  for (unsigned as_tool = 0; as_tool < 2; ++as_tool)
+    for (size_t i = 0; i < sizeof(bad)/sizeof(*bad); ++i) {
+      lie_core_request r; lie_core_request_init(&r);
+      r.chat.messages = &m; r.chat.count = 1;
+      if (as_tool) {
+        tool.parameters_json = bad[i];
+        r.chat.tools = &tool; r.chat.tool_count = 1;
+        r.tool_choice = LIE_TOOLS_REQUIRED;
+      } else {
+        r.format = LIE_FORMAT_JSON_SCHEMA; r.strict = true; r.schema_json = bad[i];
+      }
+      lie_core_request copy; memset(&copy, 0xa5, sizeof(copy));
+      lie_core_request saved = copy; void *storage = NULL; size_t bytes = 77;
+      assert(!lie_core_input_copy_sized(&r, &copy, &storage, &bytes));
+      assert(!memcmp(&saved, &copy, sizeof(copy)) && !storage && bytes == 77);
+      lie_job *job = NULL; assert(lie_core_submit(c, &r, &job) == 3 && !job);
+      /* A literal backslash spelling is ordinary text, not a decoded NUL. */
+      const char *literal = "{\"type\":\"object\",\"properties\":{\"x\":{\"const\":\"\\\\u0000\"}}}";
+      if (as_tool) tool.parameters_json = literal;
+      else r.schema_json = literal;
+      assert(lie_core_input_copy_sized(&r, &copy, &storage, &bytes));
+      assert(storage && bytes); free(storage);
+    }
+  fake_calls after = fake_calls_snapshot();
+  assert(before.prefill == after.prefill && before.decode == after.decode &&
+         before.text == after.text && before.create == after.create);
+  assert(fake_constraints_snapshot().calls == constrained.calls);
+}
 static void family(const char *predictor) {
   lie_core_options o = {.model_path = ":fixture:",
                         .context = 1024,
@@ -322,6 +361,8 @@ static void family(const char *predictor) {
                         .mtp_model_path = predictor};
   lie_core *c = lie_core_create(&o);
   assert(c);
+  state(c, LIE_READY);
+  unrepresentable_schema_admission(c);
   state(c, LIE_READY);
   consume(submit(c, "normal", false, 32, LIE_TOOLS_AUTO), LIE_TURN_STOP, 0,
           false);
