@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **37 checked, 22 open**. Two checks expose previously
+Current checklist: **38 checked, 22 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,15 +12,15 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-The queued GDN fault/cancel **source-ownership review** is now checked after
+The queued GDN fault/cancel **source-ownership review** is checked after
 `bfc4c540`, `6385f13f` and `621288b6`. A failed prior result poisons the
 collective, a settled GDN cycle cannot be aborted again if only its completion
 bridge remains, and checked close makes the handle terminal before draining.
 The separate GPU fault and cancellation qualification remains `[ ]`; this
 source review does not prove runtime behavior or performance. The next
 source-conversion items that can advance before the deferred build/GPU tests
-are the cold-load order, C1 multi-request prompt decisions, HC decode
-specialization and kept-point resume. The remaining
+are the cold-load order, C1 multi-request prompt decisions and HC decode
+specialization. The remaining
 open items also include installed-byte, numerical, lifecycle, 256K and
 performance acceptance. Do not count a partial fix as a completed item.
 
@@ -43,6 +43,7 @@ runtime qualifications still open):
 
 | Commit | Checked item | Remaining gate |
 | --- | --- | --- |
+| Source review after `621288b6` | Interior kept-point snapshot, prefix fork/copy and MTP resume source order | Current-build successful reuse, mixed resume, cancellation and numerical values |
 | `621288b6` | Source ownership for old GDN failure, dependent successor, cancel and retryable checked close | Current-build GPU fault injection, loan/FD retirement and numerical outcomes |
 | `95592392` | Queue a successor using the other GDN cycle while one old acceptance remains unsettled | Current-build fault/cancellation, values and timing |
 | `95592392` | Keep old acceptance and new numerical completions independent behind one reactive FD | Current-build wake/fault lifecycle and measured benefit |
@@ -499,14 +500,25 @@ and the text frontend on their separate tracks.
 - [ ] Qualify actual GPU pressure, waiting-stream resume, newest-request error
   publication and complete sampler/grammar/Stream retirement in the current
   model/client path; the HOST metadata comparison cannot establish these.
-- [ ] Match interior kept-point snapshot, prefix reuse and resume transitions.
-  Fork failure now attempts to return the spare slot and force-shrink it, then
-  drops the protected snapshot reference as pinned `prefixes.slot_for` does;
-  cleanup failure remains observable. Collective and independent serial forks
-  now call the shared C17 cache-prefix operation used by other model families:
-  it validates all source/destination planes before queuing copies and keeps
-  Python's FLOOR complete-pooled-block boundary. Successful
-  reuse, mixed-request resume and GPU/error-path qualification remain open.
+- [x] Match interior kept-point snapshot, prefix reuse and resume order at
+  source level. The pinned `cut_snapshot` captures the cut recurrent bank,
+  convolution window, PLE tail/history and MTP length before prompt commit;
+  native `checkpoints_prepare/boundary` retains those operands and the
+  `point-1` MTP tail. Pinned `prefixes.slot_for` chooses the longest matching
+  entry, forks a busy/longer chain into a spare when it fits, otherwise
+  consumes an idle match or evicts the oldest idle kept slot. Native
+  `slot_for` follows those choices, protects the source snapshot across
+  grow/copy, and returns plus force-shrinks a failed fork's spare. The shared
+  C17 cache-prefix enqueue checks all six source/destination planes before
+  copying valid rows and only `pos//ratio` complete pooled rows. Native
+  `restore/resume_step` restores recurrent/conv/PLE State, resets the rotary
+  delta and optionally absorbs the saved MTP tail before the next prompt
+  piece, matching pinned `prefill_begin`. This is source correspondence,
+  unbuilt after the latest changes.
+- [ ] Qualify successful interior kept-point reuse, mixed-request resume and
+  fork/copy failure retirement on the current original-weight GPU build.
+  Compare restored State, cache rows, first-token logits and accepted IDs;
+  source correspondence alone does not establish those values or lifetimes.
 - [ ] Build the entire current source coherently, then run focused CTest and
   ASan/UBSan for changed lifetime, parser and metrics boundaries.
 - [ ] Compare matched State/logits/IDs on additional prepared inputs and

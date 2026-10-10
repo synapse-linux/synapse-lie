@@ -3,6 +3,11 @@
 
 ## Ordered successor before GDN retirement — 2026-10-10
 
+The active roadmap now has **38 checked, 22 open** after separating and
+checking the kept-prefix snapshot/fork/resume source correspondence. Its
+successful GPU reuse and failure-path qualification remains open; no new
+build, sanitizer, model run or performance result is claimed.
+
 The collective now queues GDN acceptance and its completion event, publishes
 the accepted HOST State/replay metadata, and returns to IDLE while retaining
 the old cycle, generation ticket, tables and fault result. A subsequent cohort
