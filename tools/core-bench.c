@@ -208,6 +208,7 @@ static bool progress(lie_core *core,const consumer *rows,unsigned users,
         number(row,"prefill_tokens",job.prefill_tokens);number(row,"prefill_calls",job.prefill_calls);
         number(row,"output_tokens",job.output_tokens);number(row,"consumer_tokens",rows[i].tokens);
         number(row,"decode_calls",job.decode_calls);number(row,"prefill_ns",job.prefill_ns);number(row,"decode_ns",job.decode_ns);
+        text(row,"prefill_scope",job.prefill_timing_scope==LIE_TIMING_PREPARED_PHASES?"prepared_phase_elapsed":"completed_executor_calls");
         if(job.error[0])text(row,"error",job.error);
         if(rows[i].scheduled){bool complete=false;json_object_object_add(row,"steering_schedule",schedule_result(rows[i].job,&complete));}
         json_object_array_add(jobs,row);
@@ -307,6 +308,7 @@ static bool sample(lie_core *c,const lie_core_request *r,unsigned users,unsigned
         number(job,"prefill_chunk",prefill.chunk_tokens);number(job,"prefill_capacity",prefill.capacity_tokens);number(job,"prefill_revision",prefill.revision);
         number(job,"prompt_tokens",info.prompt_tokens);number(job,"output_tokens",info.output_tokens);number(job,"output_bytes",rows[i].bytes);
         number(job,"prefill_tokens",info.prefill_tokens);number(job,"prefill_ns",info.prefill_ns);number(job,"decode_ns",info.decode_ns);
+        text(job,"prefill_scope",info.prefill_timing_scope==LIE_TIMING_PREPARED_PHASES?"prepared_phase_elapsed":"completed_executor_calls");
         number(job,"cached_tokens",info.cached_tokens);number(job,"cache_capture_ns",info.cache_capture_ns);number(job,"cache_restore_ns",info.cache_restore_ns);
         number(job,"ssd_cached_tokens",info.ssd_cached_tokens);number(job,"ssd_read_ns",info.ssd_read_ns);
         number(job,"max_decode_output_tokens",info.max_decode_output_tokens);

@@ -110,7 +110,7 @@ text, sampling override or extra inference worker is introduced.
 `--debug-pipeline` enables the same ledger and readable stdout summaries,
 including normal `--debug-timings`. Both default off. Direct clients use
 `lie_core_diagnostics_enable` / `lie_core_diagnostics_snapshot` (diagnostics ABI
-2); changing mode requires no admitted or preparing jobs. Snapshots do not
+3); changing mode requires no admitted or preparing jobs. Snapshots do not
 reset counters. The mode can change only across job boundaries; incomplete
 owner turns/polls crossing a mode change are excluded.
 
@@ -186,6 +186,25 @@ tokens divided by total phase service time since core creation. The current
 interval accumulates completed calls until reaching at least one second of
 phase service; the next completed call starts a new interval. A single prefill
 call may itself exceed one second. Idle wall time changes neither rate.
+
+Throughput ABI 2 also admits `scope=prepared_phase_union` on the prefill
+record when a provider implements owner preparation ABI 1. The outer scope is
+then `per_phase`; decode retains `completed_executor_calls`. Both records expose
+`active`. The prepared interval starts at accepted I/O submission and ends at
+completed prefill or job cancellation. The core publishes complete overlapping
+cohorts, counting their interval union once. Until all phases in a cohort end,
+prior cohort counters remain visible and rates are unavailable. Per-job
+`lie_timings.prefill_scope=prepared_phase_elapsed` identifies individual elapsed
+times, which must not be summed. Initial request/capacity queues, cache transfers
+and post-cancellation buffer draining are excluded. Ready dispatch delay is
+included. Optional pipeline diagnostics continue measuring serial call service,
+so their prefill time can differ from the prepared-phase union.
+
+Prometheus `llm_prefill_prepared_scope` is 1 for this mode and 0 for completed
+calls; `llm_prefill_active` counts unfinished phases. API, gauges and readable
+stdout use the same core snapshot. The Gufo adapter does not yet admit this
+capability: its qualified PP/TG clock remains unchanged. No model prefetch
+speedup is established by the synthetic CPU fixture.
 
 Empty, zero-time or invalid intervals render JSON `null`, Prometheus `NaN` and
 stdout `n/a`, never an invented zero. Counters saturate; overflow, invalid clock
@@ -518,13 +537,19 @@ HELP text escapes backslash/newline. No exemplar/timestamp/OpenMetrics claim.
 Content-Type is exactly `text/plain; version=0.0.4; charset=utf-8`.
 Explicitly unavailable gauges emit `NaN`; finite updates make them available
 again. Counters/timers retain their existing finite-value requirements.
-The native monitor accepts canonical `NaN` only in these four optional
-throughput series with `TYPE gauge` metadata, and JSON null only in their VALUE
+The native monitor accepts canonical `NaN` only in the four optional
+throughput series and the three latest-loop series with `TYPE gauge` metadata,
+and JSON null only in their VALUE
 measurements. Required readiness, uptime, counters and histograms remain finite;
 negative rates, infinities, payload NaNs and incorrect types refuse. The new
-phase token/duration meters are recognized as counters. NaN-to-finite changes
+phase token/duration, loop, completion and prefill-shape meters are recognized
+as counters. Inventory validation uses the registry's bounded 64-family limit.
+NaN-to-finite changes
 retain the series layout identity. Both formats and the complete live native
 monitor path have [focused host/sanitizer coverage](../development/validation/prometheus-throughput-host-2026-10-09.json).
+The [October 10 controls](../development/validation/core-preparation-host-2026-10-10.json)
+also cover the expanded inventory and unavailable loop gauges. The rejected
+scrape and original command failures are retained in that receipt.
 
 ## Instrumentation actually wired now
 

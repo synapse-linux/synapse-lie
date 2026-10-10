@@ -2,6 +2,34 @@
 
 # Development progress
 
+## Core preparation readiness and retirement — October 10, 2026
+
+The C17 inference owner now supports optional nonblocking preparation tickets.
+Pending reads leave other jobs runnable; completion joins the existing poll
+set. Cancellation detaches the sequence, retains independent I/O buffers and
+drains them before model close. Late I/O failure remains observable. The owner
+stays a single thread. Chunk frontiers remain immutable through preparation.
+
+The overlap ledger is integrated for this capability: per-job elapsed time
+includes preparation, while core PP counts the interval union once per completed
+cohort. Pending phases make rates unavailable rather than hiding I/O. Serial
+execution diagnostics remain separate. API, stdout and Prometheus share this
+ledger; throughput ABI is 2 and diagnostics ABI is 3.
+
+The live HTTP control also exposed stale monitor validation: three intentional
+unavailable loop gauges were rejected, the inventory was capped at 32 instead
+of the registry's 64 families, and newer counter families were not recognized.
+These are corrected with strict negative parser controls. Newly added
+preparation indicators initialize to finite zero even without a loaded model.
+Shutdown checkpoint capture still records the last completed frontier after
+detaching a pending preparation; retained I/O drains independently.
+
+The [host receipt](development/validation/core-preparation-host-2026-10-10.json)
+retains sanitizer controls and command exits. Gufo still returns unsupported
+for this capability and uses its existing synchronous path. Binding its staged
+rows and generation keys, next-chunk prefetch and original-model qualification
+remain open. No GPU use, Terminal Bench restart, merge or push occurs.
+
 ## Refuse known unrepresentable schema strings before inference — October 10, 2026
 
 Core input admission and shared tool-format selection now reject schemas
@@ -43,8 +71,9 @@ coverage oracle and serial-throughput controls pass ASan/UBSan/LeakSanitizer;
 the existing worker/API timing contract still passes. See the
 [host receipt](development/validation/work-clock-host-2026-10-10.json).
 
-This is a tested timing primitive, not an activated asynchronous prefill path.
-`worker.c` still uses completed-call clocks. The next integration must expose
+At this earlier checkpoint it was only a tested timing primitive.
+The owner integration above now uses it for the optional preparation capability;
+the production Gufo path still uses completed-call clocks. Model integration must expose
 preparation wait and phase overlap separately from owner service, bind row
 completion wakeups and preserve authoritative sequence/restore identities.
 No model inference, GPU test, merge or push was performed for this slice.

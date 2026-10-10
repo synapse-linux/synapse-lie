@@ -7,6 +7,15 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Fix native monitor validation of unavailable loop gauges and newer completion
+  and prefill-shape counters. Use the registry's 64-family bound; keep malformed
+  values and unknown unavailable gauges rejected.
+
+- Add nonblocking preparation to the shared inference owner, with peer progress,
+  cancellation-safe I/O draining and explicit overlap timing. Throughput ABI 2
+  and diagnostics ABI 3 distinguish prepared phases from serial call service.
+  CPU controls pass; Gufo keeps its synchronous path pending model integration.
+
 - Refuse schemas containing decoded U+0000 before core admission and tool
   grammar selection. The current semantic/history representation cannot retain
   that value. Literal backslash-u0000 text remains valid; full length-aware
@@ -14,9 +23,9 @@ stable release is declared. Detailed validation history is in
 - Retain prepared n-gram rows in bounded C17 staging with sequence/frontier keys,
   exact-row validation and cancellation-safe retirement. The private consumer
   preserves the existing pinned executor address. CPU checks pass; automatic
-  core prefetch, timing integration and original-model qualification remain open.
-  An internal interval ledger now supports counting overlapping work once;
-  existing public PP/TG clocks are unchanged.
+  core prefetch and original-model qualification remain open. The owner now
+  consumes the overlap ledger for optional preparation capabilities; the
+  qualified Gufo path retains its existing public PP/TG clocks.
 
 - Move n-gram row planning, compressed-row caching and bounded asynchronous file
   reads into reusable C17 components. `LIE_C17_ROW_READER` defaults ON; OFF keeps

@@ -9,7 +9,10 @@
 #include "scheduler.h"
 #include "throughput.h"
 #include "diagnostics.h"
+#include "work_clock.h"
+#include "lie/preparation.h"
 _Static_assert(LIE_CORE_JOBS==LIE_SCHEDULER_ROWS,"scheduler row capacity must match the core");
+_Static_assert(LIE_CORE_JOBS<=LIE_WORK_CLOCK_SLOTS,"preparation clock must fit all admitted jobs");
 #include "lie/reasoning.h"
 #include <errno.h>
 #include <math.h>
@@ -60,6 +63,10 @@ struct lie_job {
   lie_job_info info;
   lie_prefill_info prefill; /* Immutable job admission configuration. */
   lie_sequence *sequence; /* worker only */
+  uint64_t preparation_ticket;
+  size_t preparation_count;
+  lie_work_ticket preparation_clock;
+  bool preparation_timed;
   unsigned char cache_scope[32];
   unsigned char semantic_scope[32]; /* Image/chunk identity before steering composition. */
   lie_job_steering_info steering; /* Copied requests/snapshots under job gate. */
@@ -110,11 +117,68 @@ struct lie_core {
   char *ssd_path;
   lie_job *dispatch; /* Pinned worker job, protected by owner gate. */
   lie_scheduler scheduler; /* State/trace protected by the core gate. */
-  lie_throughput_info throughput; /* Same completed-call clocks; core gate. */
+  lie_throughput_info throughput; /* Canonical scoped timing; core gate. */
   lie_diagnostics_info diagnostics; /* Optional, core gate; no extra owner. */
   uint64_t diagnostics_revision;
+  lie_preparation_api preparation; /* Owner-only immutable capability. */
+  uint32_t preparation_outstanding;
+  lie_work_clock prefill_clock; /* Owner only; public counters use the gate. */
+  lie_work_clock_info prefill_published;
 };
 static bool clock_ns(uint64_t *);
+static void poison(lie_core *, const lie_error *);
+static atomic_uint_fast64_t preparation_domain=1;
+static bool preparation_clock_init(lie_work_clock *clock) {
+    uint_fast64_t domain=atomic_load(&preparation_domain);
+    while (domain && domain<UINT64_MAX) {
+        if (atomic_compare_exchange_weak(&preparation_domain,&domain,domain+1))
+            return lie_work_clock_init(clock,domain);
+    }
+    return false;
+}
+
+static void preparation_end(lie_job *j, lie_status status, uint64_t units,
+                             uint64_t now, bool valid) {
+    if (!j->preparation_timed) return;
+    lie_core *w=j->owner;
+    lie_work_elapsed elapsed;
+    lie_work_outcome outcome=status==LIE_OK?LIE_WORK_COMPLETE:
+        status==LIE_CANCELLED?LIE_WORK_CANCELLED:LIE_WORK_FAILED;
+    if (!lie_work_clock_end(&w->prefill_clock,j->preparation_clock,now,valid,
+                            outcome,units,&elapsed)) abort();
+    j->preparation_timed=false;
+    pthread_mutex_lock(&j->gate);
+    j->info.prefill_timing_scope=LIE_TIMING_PREPARED_PHASES;
+    if (!elapsed.valid || elapsed.elapsed_ns>UINT64_MAX-j->info.prefill_ns)
+        j->info.timing_valid=false;
+    else j->info.prefill_ns+=elapsed.elapsed_ns;
+    pthread_mutex_unlock(&j->gate);
+    pthread_mutex_lock(&w->gate);
+    const lie_work_clock_info *i=&w->prefill_clock.info;
+    w->throughput.prefill.active=i->active;
+    /* Only publish whole overlapping cohorts. Neither a sum of request
+     * timers nor partial time with fully credited tokens is a valid rate. */
+    if (!i->active) {
+        const lie_work_clock_info *old=&w->prefill_published;
+        lie_throughput_record_many(&w->throughput.prefill,i->completed-old->completed,
+            i->units-old->units,i->union_ns-old->union_ns,i->valid,
+            i->failed-old->failed+i->cancelled-old->cancelled);
+        w->prefill_published=*i;
+    }
+    pthread_mutex_unlock(&w->gate);
+}
+static lie_status preparation_release(lie_job *j, lie_status status, lie_error *error) {
+    if (!j->preparation_ticket) return LIE_OK;
+    if (j->preparation_timed) {
+        uint64_t now=0;bool valid=clock_ns(&now);
+        preparation_end(j,status,0,now,valid);
+    }
+    lie_core *w=j->owner;
+    lie_status rc=w->preparation.release(w->model,j->preparation_ticket,error);
+    j->preparation_ticket=0;
+    j->preparation_count=0;
+    return rc;
+}
 static void trace_job_locked(lie_core *,lie_job *,lie_trace_kind,lie_status,
                               uint32_t,uint32_t,uint64_t,bool);
 static void set_output_blocked(lie_core *w, lie_job *j, bool value) {
@@ -191,11 +255,13 @@ static void record_call(lie_job *j, bool prefill, bool started_ok, uint64_t star
     /* Read before taking the metadata gate: gate, token rendering, flow credit
      * stalls and other sessions are not part of these executor-call durations. */
     uint64_t ended=0; bool ended_ok=clock_ns(&ended);
+    bool prepared=prefill&&j->preparation_ticket;
+    if (prepared) preparation_end(j,status,completed_input,ended,ended_ok);
     pthread_mutex_lock(&j->gate);
     uint64_t *total=prefill?&j->info.prefill_ns:&j->info.decode_ns;
-    if (!started_ok || !ended_ok || ended<started || ended-started>UINT64_MAX-*total)
+    if (!prepared && (!started_ok || !ended_ok || ended<started || ended-started>UINT64_MAX-*total))
         j->info.timing_valid=false;
-    else *total+=ended-started;
+    else if (!prepared) *total+=ended-started;
     if (prefill) { ++j->info.prefill_calls; j->info.prefill_tokens+=completed_input; }
     else ++j->info.decode_calls;
     pthread_mutex_unlock(&j->gate);
@@ -204,7 +270,7 @@ static void record_call(lie_job *j, bool prefill, bool started_ok, uint64_t star
     if (w->dispatch!=j) abort();
     if (prefill) ++w->info.prefill_returned;
     else ++w->info.decode_returned;
-    lie_throughput_record(prefill?&w->throughput.prefill:&w->throughput.decode,
+    if (!prepared) lie_throughput_record(prefill?&w->throughput.prefill:&w->throughput.decode,
                           completed_input,
                           started_ok&&ended_ok&&ended>=started?ended-started:0,
                           started_ok&&ended_ok&&ended>=started,status!=LIE_OK);
@@ -566,9 +632,14 @@ static void publish_outcome(lie_job *j, lie_job_finish finish, const char *messa
 static void finish_job(lie_core *w, size_t index, lie_job_finish finish,
                        const char *message) {
   lie_job *j = w->jobs[index];
-  lie_error error = {0};
+  lie_error error = {0}, preparation_error={0};
   if (j->ssd_ticket)
     lie_store_cancel(w->store, j->ssd_ticket);
+  if (preparation_release(j,finish==LIE_FINISH_CANCEL?LIE_CANCELLED:LIE_BACKEND_FAILED,&preparation_error)!=LIE_OK) {
+    poison(w,&preparation_error);
+    finish=LIE_FINISH_BACKEND;
+    message=preparation_error.message;
+  }
   set_output_blocked(w, j, false);
   /* Detach under the cancellation gate. An external latch call cannot race
    * sequence destruction; no backend work runs while holding this gate. */
@@ -939,6 +1010,14 @@ static bool step(lie_core *w, size_t index) {
   lie_error error = {0};
   lie_core_info wi;
   lie_core_snapshot(w, &wi);
+  if (j->preparation_ticket && (atomic_load(&j->cancel)||atomic_load(&w->stop)||wi.state==LIE_FAILED)) {
+    lie_status retiring=wi.state==LIE_FAILED?LIE_BACKEND_FAILED:LIE_CANCELLED;
+    if (preparation_release(j,retiring,&error)!=LIE_OK) {
+      poison(w,&error);finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;
+    }
+    /* Detaching the pending plan permits the existing shutdown capture of
+     * the last completed frontier. Independent I/O storage still drains. */
+  }
   if (j->capture_pending && !atomic_load(&j->cancel) &&
       wi.state != LIE_FAILED) {
     lie_store_info store;
@@ -1226,6 +1305,7 @@ static bool step(lie_core *w, size_t index) {
     j->info.prompt_tokens = (unsigned)j->tokens;
     j->info.output_token_limit = j->output_limit;
     j->info.prepared = true;
+    j->info.prefill_timing_scope=w->preparation.submit?LIE_TIMING_PREPARED_PHASES:LIE_TIMING_EXECUTOR_CALLS;
     changed=true;
     checkpoint_targets(w, j);
     pthread_mutex_unlock(&j->gate);
@@ -1288,6 +1368,7 @@ static bool step(lie_core *w, size_t index) {
       return changed;      /* Other rows may still prefill/decode. */
     j->ssd_checked = true; /* Allocation/budget refusal before any mutation. */
   }
+  if(!j->preparation_ticket) {
   if(steering_apply(j,&error)!=LIE_OK){
     poison(w,&error);finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;
   }
@@ -1295,6 +1376,7 @@ static bool step(lie_core *w, size_t index) {
   if(planned!=LIE_OK){
     if(planned==LIE_BACKEND_FAILED)poison(w,&error);
     finish_job(w,index,planned==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:planned==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return true;
+  }
   }
   if (j->fed < j->tokens) {
     size_t add = j->tokens - j->fed;
@@ -1308,6 +1390,40 @@ static bool step(lie_core *w, size_t index) {
       if (j->next_continued > j->fed && j->next_continued - j->fed < add)
         add = j->next_continued - j->fed;
     }
+    if (w->preparation.submit) {
+      if (!j->preparation_ticket) {
+        if (w->prefill_clock.serial==UINT64_MAX) {
+          snprintf(error.message,sizeof(error.message),"prefill_preparation_identity_exhausted");
+          poison(w,&error);finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;
+        }
+        uint64_t start=0,ticket=0;bool valid=clock_ns(&start);
+        lie_status rc=w->preparation.submit(j->sequence,j->prompt,j->fed+add,&ticket,&error);
+        if (rc==LIE_RESOURCE_LIMIT && w->preparation_outstanding) return changed;
+        if (rc!=LIE_OK || !ticket) {
+          if (!error.message[0]) snprintf(error.message,sizeof(error.message),"prefill_preparation_admission_failed");
+          poison(w,&error);finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;
+        }
+        j->preparation_ticket=ticket;j->preparation_count=add;
+        ++w->preparation_outstanding;
+        if (!lie_work_clock_begin(&w->prefill_clock,start,valid,&j->preparation_clock)) abort();
+        j->preparation_timed=true;
+        pthread_mutex_lock(&w->gate);
+        w->throughput.prefill.active=w->prefill_clock.info.active;
+        pthread_mutex_unlock(&w->gate);
+        /* Give other ready jobs a turn even for an already cached row. */
+        return true;
+      }
+      add=j->preparation_count;
+      bool ready=false;
+      lie_status rc=w->preparation.ready(w->model,j->preparation_ticket,&ready,&error);
+      if (rc==LIE_OK && !ready) return changed;
+      if (rc==LIE_OK) rc=w->preparation.bind(j->sequence,j->preparation_ticket,&error);
+      if (rc!=LIE_OK) {
+        if (rc!=LIE_CANCELLED) poison(w,&error);
+        finish_job(w,index,rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_BACKEND,error.message);
+        return true;
+      }
+    }
     begin_call(w, j, true);
     pthread_mutex_lock(&w->gate);
     trace_job_locked(w,j,LIE_TRACE_PREFILL_BEGIN,LIE_OK,j->position,
@@ -1318,6 +1434,10 @@ static bool step(lie_core *w, size_t index) {
     lie_status rc =
         lie_sequence_prefill(j->sequence, j->prompt, j->fed + add, &error);
     record_call(j, true, started_ok, started, (unsigned)add,rc == LIE_OK ? (unsigned)add : 0,rc);
+    lie_error release_error={0};
+    if (preparation_release(j,rc,&release_error)!=LIE_OK) {
+      rc=LIE_BACKEND_FAILED;error=release_error;
+    }
     publish_attention_dispatch(w);
     if (rc != LIE_OK) {
       if (rc != LIE_CANCELLED) {
@@ -1797,6 +1917,23 @@ static void *work(void *arg) {
         lie_backend_open_batch(w->path,&options,w->options.max_active,&w->model,&error);
     if (rc==LIE_OK) rc=lie_model_get_info(w->model,&model,&error);
     if (rc==LIE_OK) {
+        lie_preparation_api api={.abi_version=LIE_PREPARATION_ABI,.struct_bytes=sizeof(api),.ready_fd=-1};
+        lie_status prepared=lie_model_preparation(w->model,&api,&error);
+        if (prepared==LIE_OK) {
+            if (api.abi_version!=LIE_PREPARATION_ABI || api.struct_bytes!=sizeof(api) ||
+                api.ready_fd<0 || !api.submit || !api.ready || !api.bind || !api.release ||
+                !api.progress || !preparation_clock_init(&w->prefill_clock)) {
+                rc=LIE_BACKEND_FAILED;
+                snprintf(error.message,sizeof(error.message),"invalid preparation capability");
+            } else {
+                w->preparation=api;
+                pthread_mutex_lock(&w->gate);
+                w->throughput.prefill.scope=LIE_TIMING_PREPARED_PHASES;
+                pthread_mutex_unlock(&w->gate);
+            }
+        } else if (prepared!=LIE_UNSUPPORTED) rc=prepared;
+    }
+    if (rc==LIE_OK) {
         lie_error format_error={0};
         lie_status format_rc=lie_model_get_reasoning_format(w->model,&reasoning_format,&format_error);
         if(format_rc==LIE_UNSUPPORTED)lie_reasoning_format_init(&reasoning_format);
@@ -1875,6 +2012,11 @@ static void *work(void *arg) {
         lie_scheduler_count(&w->scheduler,&w->scheduler.info.turns);
         pthread_mutex_unlock(&w->gate);
         bool progress=ssd_collect(w); size_t present=0;
+        if (w->preparation.progress) {
+            lie_error prep_error={0};
+            lie_status prep_rc=w->preparation.progress(w->model,&w->preparation_outstanding,&prep_error);
+            if (prep_rc!=LIE_OK) poison(w,&prep_error);
+        }
         if(mode==LIE_SCHEDULE_SWEEP){
             /* Preserve the original live slot sweep for a matched control. */
             for(size_t i=0;i<LIE_CORE_JOBS;++i){
@@ -1931,11 +2073,12 @@ static void *work(void *arg) {
                 lie_diagnostics_turn(&w->diagnostics,valid?end-turn_start:0,service_before,valid);
             pthread_mutex_unlock(&w->gate);
         }
-        if (atomic_load(&w->stop) && !present && !store.pending) break;
+        if (atomic_load(&w->stop) && !present && !store.pending && !w->preparation_outstanding) break;
         if (progress) continue;
-        struct pollfd fds[LIE_CORE_JOBS+2]; size_t count=1;
+        struct pollfd fds[LIE_CORE_JOBS+3]; size_t count=1;
         fds[0]=(struct pollfd){w->wake,POLLIN,0};
         if(w->store)fds[count++]=(struct pollfd){lie_store_fd(w->store),POLLIN,0};
+        if(w->preparation.progress)fds[count++]=(struct pollfd){w->preparation.ready_fd,POLLIN,0};
         pthread_mutex_lock(&w->gate);
         bool poll_active=w->info.active||w->info.queued;
         for (size_t i=0;i<LIE_CORE_JOBS;++i) if (w->jobs[i]) {
@@ -1953,7 +2096,8 @@ static void *work(void *arg) {
             pthread_mutex_unlock(&w->gate);
         }
         if (result<0) abort();
-        for (size_t i=0;i<count;++i) if ((fds[i].revents&POLLIN)&&fds[i].fd!=lie_store_fd(w->store)) drain_fd(fds[i].fd);
+        for (size_t i=0;i<count;++i) if ((fds[i].revents&POLLIN)&&fds[i].fd!=lie_store_fd(w->store)&&
+            (!w->preparation.progress||fds[i].fd!=w->preparation.ready_fd)) drain_fd(fds[i].fd);
     }
     /* Drain the bounded independent writer before reporting STOPPED. */
     lie_store_close(&w->store);

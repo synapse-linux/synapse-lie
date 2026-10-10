@@ -1,6 +1,12 @@
 /* SPDX-License-Identifier: MIT */
 /* Small deterministic capture fixture. NOT-INFERENCE; no weights or device. */
 #include "lie/executor.h"
+#include "lie/preparation.h"
+lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_error *e) {
+    (void)m; (void)out; (void)e;
+    /* Synchronous provider until the prepared-row binding is qualified. */
+    return LIE_UNSUPPORTED;
+}
 #include "lie/sampling.h"
 #include "lie/sampling_distribution.h"
 #include "lie/sampling_observer.h"

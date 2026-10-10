@@ -166,8 +166,10 @@ typedef struct {
     bool prepared, retired;
     bool semantic_checked, output_invalid;
     unsigned tool_calls;
-    /* Completed executor-call wall durations. Shared batch durations overlap
-     * across jobs; they exclude queue/flow/client waits and are not GPU-only. */
+    /* Completed executor-call wall durations, or per-job preparation-through-
+     * prefill elapsed time selected by prefill_timing_scope. Shared batch and
+     * prepared-job times overlap across jobs; never sum them for core rates.
+     * Queue-before-admission/flow/client waits are excluded. Not GPU-only. */
     bool timing_valid;
     unsigned prefill_tokens, prefill_calls, decode_calls;
     uint32_t max_decode_output_tokens; /* Admitted completed burst, AR = 1. */
@@ -178,6 +180,7 @@ typedef struct {
     unsigned ssd_cached_tokens;
     uint64_t ssd_read_ns; /* File read/validation, excludes owner GPU upload. */
     char error[256];
+    uint32_t prefill_timing_scope; /* lie_timing_scope; phases include preparation wait. */
 } lie_job_info;
 
 /* One device owner; cancellation is a lifetime-protected cross-thread latch.
@@ -206,8 +209,9 @@ lie_status lie_core_set_prefill_chunk(lie_core *, uint32_t tokens, lie_error *);
  * records; it never blocks inference. Existing request/info layouts unchanged. */
 lie_status lie_core_set_schedule_mode(lie_core *, lie_schedule_mode, lie_error *);
 lie_status lie_core_schedule_snapshot(lie_core *, lie_schedule_info *, lie_error *);
-/* Completed phase counters and current/total rates share the existing executor
- * clocks. Copied under the core gate, in any state; invalid tags preserve output.
+/* Phase counters and rates use the same monotonic source and explicit scopes.
+ * Prepared-phase cohorts include I/O; serial call diagnostics stay separate.
+ * Copied under the core gate, in any state; invalid tags preserve output.
  * Does not reset intervals, synchronize devices or sum overlapping job timers. */
 lie_status lie_core_throughput_snapshot(lie_core *, lie_throughput_info *, lie_error *);
 lie_status lie_core_trace_enable(lie_core *, bool, lie_error *);

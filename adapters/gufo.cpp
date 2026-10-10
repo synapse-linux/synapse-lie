@@ -7,6 +7,12 @@
 #error "Gufo adapter requires explicit opt-in; see docs/BACKEND.md"
 #endif
 #include "lie/executor.h"
+#include "lie/preparation.h"
+extern "C" lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_error *e) {
+    (void)m; (void)out; (void)e;
+    /* Synchronous provider until the prepared-row binding is qualified. */
+    return LIE_UNSUPPORTED;
+}
 #include "lie/sequence_policy.h"
 #include "lie/prefill.h"
 #include "lie/qwen_chat.h"

@@ -130,6 +130,7 @@ struct server {
   lie_meter reasoning_diagnostics[4];
   uint64_t reasoning_diagnostics_seen[4];
   lie_meter phase_tokens[2], phase_duration[2], phase_mean[2], phase_chunk[2];
+  lie_meter preparation_scope, preparation_active;
   lie_throughput_info throughput_seen;
   uint64_t debug_calls[2], debug_last_ns, settled_seen;
   bool debug_timings;
@@ -2026,6 +2027,8 @@ static json_object *prefix_cache_json(const lie_prefix_cache_info *i,const lie_s
 /* Only the core owns timing and rate arithmetic. Wall time here throttles
  * printing; it never contributes to a throughput numerator or denominator. */
 static void publish_throughput(server *s, const lie_throughput_info *info, bool force) {
+    (void)lie_gauge_set(s->metrics,s->preparation_scope,info->prefill.scope==LIE_TIMING_PREPARED_PHASES);
+    (void)lie_gauge_set(s->metrics,s->preparation_active,info->prefill.active);
     const lie_phase_throughput *phase[]={&info->prefill,&info->decode};
     const lie_phase_throughput *seen[]={&s->throughput_seen.prefill,&s->throughput_seen.decode};
     uint64_t now=s->debug_timings?lie_monotonic_ns():0;
@@ -2053,7 +2056,9 @@ static void publish_throughput(server *s, const lie_throughput_info *info, bool 
                 (unsigned long long)p->calls,(double)p->duration_ns/1e9,(unsigned long long)p->failed_calls);
             if(!n)printf(" | cached %llu%s",(unsigned long long)info->cached_tokens,
                 info->cache_count_valid?"":" (invalid count)");
-            puts(" | executor time; avg since core creation");
+            if(p->scope==LIE_TIMING_PREPARED_PHASES)
+                printf(" | preparation + prefill interval union | active %u; avg since core creation\n",p->active);
+            else puts(" | executor time; avg since core creation");
             s->debug_calls[n]=p->calls;printed=true;
         }
     }
@@ -2083,8 +2088,11 @@ static json_object *phase_throughput_json(const lie_phase_throughput *p){
 #define PHASE_FIELD(name) json_object_object_add(j,#name,json_object_new_uint64(p->name))
     PHASE_FIELD(calls);PHASE_FIELD(tokens);PHASE_FIELD(duration_ns);PHASE_FIELD(failed_calls);
     PHASE_FIELD(chunk_calls);PHASE_FIELD(chunk_tokens);PHASE_FIELD(chunk_ns);
+    PHASE_FIELD(active);
 #undef PHASE_FIELD
     json_object_object_add(j,"valid",json_object_new_boolean(p->valid));
+    json_object_object_add(j,"scope",json_object_new_string(p->scope==LIE_TIMING_PREPARED_PHASES?
+        "prepared_phase_union":"completed_executor_calls"));
     double rate;
     json_object_object_add(j,"instant_tokens_per_second",lie_throughput_rate(p,true,&rate)?json_object_new_double(rate):NULL);
     json_object_object_add(j,"mean_tokens_per_second",lie_throughput_rate(p,false,&rate)?json_object_new_double(rate):NULL);
@@ -2092,7 +2100,8 @@ static json_object *phase_throughput_json(const lie_phase_throughput *p){
 }
 static json_object *throughput_json(const lie_throughput_info *info){
     json_object *j=json_object_new_object();
-    json_object_object_add(j,"scope",json_object_new_string("completed_executor_calls"));
+    json_object_object_add(j,"scope",json_object_new_string(info->prefill.scope==LIE_TIMING_PREPARED_PHASES?
+        "per_phase":"completed_executor_calls"));
     json_object_object_add(j,"mean_scope",json_object_new_string("core_lifetime"));
     json_object_object_add(j,"instant_scope",json_object_new_string("current_one_second_service_chunk"));
     json_object_object_add(j,"prefill",phase_throughput_json(&info->prefill));
@@ -3011,13 +3020,19 @@ static bool init_metrics(server *s) {
       if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->loop_last[i])||
          lie_gauge_unset(s->metrics,s->loop_last[i]))return false;
     }
+    spec=(lie_metric_spec){"llm.prefill.prepared_scope","1 selects preparation/prefill interval union; 0 completed executor calls",NULL,LIE_GAUGE,NULL,0};
+    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->preparation_scope)||
+       lie_gauge_set(s->metrics,s->preparation_scope,0))return false;
+    spec=(lie_metric_spec){"llm.prefill.active","Accepted prefill phases still preparing or executing; rates unavailable until cohort retirement",NULL,LIE_GAUGE,NULL,0};
+    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->preparation_active)||
+       lie_gauge_set(s->metrics,s->preparation_active,0))return false;
     for(unsigned n=0;n<2;++n){
         const char *phase=n?"decode":"prefill";
         const char *suffix[]={"tokens","duration","throughput","throughput.instant"};
         const char *description[]={"Confirmed executor tokens; prefill excludes restored prefixes",
-            "Completed executor call time; shared batch duration counted once",
-            "Total confirmed tokens / total executor time since core creation",
-            "Confirmed tokens / executor time in the current service chunk"};
+            "Canonical phase time; prefill prepared_scope selects interval union, otherwise completed calls",
+            "Total confirmed tokens / canonical phase time since core creation",
+            "Confirmed tokens / canonical phase time in the current completed chunk"};
         lie_meter *meter[]={&s->phase_tokens[n],&s->phase_duration[n],&s->phase_mean[n],&s->phase_chunk[n]};
         const char *unit[]={"tokens","seconds","tokens_per_second","tokens_per_second"};
         for(unsigned k=0;k<4;++k){

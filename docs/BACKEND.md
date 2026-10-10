@@ -67,8 +67,12 @@ policy, scheduling, state and metrics contracts.
    retain next-chunk plans through sequence changes and consume I/O/GPU
    completion in the shared owner without a blocking join.
    A [tested interval ledger](development/validation/work-clock-host-2026-10-10.json)
-   is ready to measure overlap; phase wall time must remain separate from
-   owner service time. Its integration and the completion wakeups remain open.
+   now feeds the optional owner preparation capability, with completion wakeups,
+   cancellation/drain and phase-union metrics passing
+   [CPU controls](development/validation/core-preparation-host-2026-10-10.json).
+   Gufo does not yet admit that capability. Connect its staged row plans and
+   authoritative generation keys, account staged bytes, then qualify the model.
+   Phase wall time remains separate from owner service time.
    The inference owner remains one thread. An I/O pool may overlap reads with
    GPU work; forwarding a blocking `WaitRead()` through a future does not complete
    the asynchronous contract. The admitted synchronous path remains a reference.

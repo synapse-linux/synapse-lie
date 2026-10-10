@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_PREPARATION_H
+#define LIE_PREPARATION_H
+#include "lie/executor.h"
+#include <stdbool.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+#define LIE_PREPARATION_ABI 1u
+/* Optional model capability, queried and called only by the existing owner.
+ * No numerical forward may occur in these callbacks. All calls are bounded
+ * and nonblocking, including release/progress after cancellation or failure.
+ * ready_fd is borrowed until model close. progress drains its notification
+ * BEFORE inspecting authoritative completions, and reports all outstanding
+ * tickets/storage (including released reads still retiring). A transition that
+ * enables progress must notify that fd; the core never reads/closes it.
+ *
+ * submit copies everything needed from the immutable physical prefix. Tickets
+ * are nonzero, unique for the model lifetime, and include sequence generation,
+ * frontier and exact input identity in the provider's retained plan. Success
+ * owns one ticket even when already ready. RESOURCE_LIMIT is a temporary full
+ * queue, with no mutation/ticket; all other refusals are errors. No silent
+ * fallback after successful admission of this capability.
+ *
+ * ready never consumes a ticket. bind validates the same sequence/frontier,
+ * selects the prepared data for exactly the next synchronous prefill call,
+ * and must reject stale plans. The core permits no intervening sequence
+ * mutation. release follows that call (success or failure), or cancels pending
+ * preparation, and detaches ALL sequence/input pointers before returning. It
+ * retains independently owned buffers until their actual I/O completion.
+ * Model close is called only after progress reports zero outstanding work.
+ * Even on an I/O error, progress MUST update outstanding accurately and remain
+ * callable for retirement. It reports failures from discarded reads too.
+ * release always detaches borrowed pointers, including on an error return.
+ * Cancellation is not an I/O completion. No per-request worker is allowed.
+ */
+typedef struct {
+    uint32_t abi_version, struct_bytes;
+    int ready_fd;
+    lie_status (*submit)(lie_sequence *, const int32_t *, size_t, uint64_t *, lie_error *);
+    lie_status (*ready)(lie_model *, uint64_t, bool *, lie_error *);
+    lie_status (*bind)(lie_sequence *, uint64_t, lie_error *);
+    lie_status (*release)(lie_model *, uint64_t, lie_error *);
+    lie_status (*progress)(lie_model *, uint32_t *outstanding, lie_error *);
+} lie_preparation_api;
+/* Caller initializes ABI/size. Unsupported leaves the destination unchanged.
+ * A supported table is immutable for the model lifetime. This contract does
+ * not imply GPU async execution or numerical qualification of a provider. */
+lie_status lie_model_preparation(lie_model *, lie_preparation_api *, lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

@@ -2,7 +2,7 @@
 #ifndef LIE_DIAGNOSTICS_H
 #define LIE_DIAGNOSTICS_H
 #include "lie/throughput.h"
-#define LIE_DIAGNOSTICS_ABI 2u
+#define LIE_DIAGNOSTICS_ABI 3u
 #define LIE_DIAGNOSTICS_PREFILL_BUCKETS 4u
 /* Opt-in owner observations, independent of HTTP. Completed calls use the same
  * clocks as throughput. Owner-other includes preparation, rendering and any

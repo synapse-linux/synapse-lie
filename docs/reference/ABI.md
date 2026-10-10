@@ -1,5 +1,32 @@
 # Experimental transitional execution ABI 5
 
+## Owner preparation ABI 1
+
+`lie/preparation.h` adds an optional capability queried once on the inference
+owner. A supported provider supplies a borrowed completion fd and bounded,
+nonblocking submit/ready/bind/release/progress callbacks. Submit copies the
+physical prefix and binds a unique ticket to its sequence generation and
+frontier. Bind must reject stale input. No callback performs numerical forward.
+Unsupported providers preserve their synchronous path; no fake asynchronous
+wrapper or thread per request is introduced.
+
+The core freezes a chunk between submission and its completed prefill. It can
+dispatch another ready job while that ticket waits. Steering and further
+sequence mutations wait until the current chunk has completed. Preparation
+completion joins the existing owner poll set. Progress drains the notification
+before inspecting the authoritative queue, including discarded reads.
+Release detaches all sequence/input pointers before sequence destruction;
+retained I/O buffers outlive cancellation. The core drains outstanding I/O
+before model close and reports late read failures.
+
+The [CPU receipt](../development/validation/core-preparation-host-2026-10-10.json)
+covers both scheduler policies, C2 peer progress, C4 overlap accounting,
+capacity, changing chunk defaults, cancellation, shutdown and late I/O errors.
+These are synthetic ownership controls, not numerical C2/C4 qualification.
+The Gufo capability still returns `LIE_UNSUPPORTED`: connecting its retained
+row plans, authoritative generation keys and byte accounting remains open.
+Next-chunk lookahead and asynchronous GPU completion are separate steps.
+
 ## Row preparation ABI 1
 
 `lie/row_reader.h` is a model-neutral C17 component shared by the core and the
@@ -84,7 +111,8 @@ adds a host copy whose model cost remains unmeasured. The normal unselected
 read path remains available. CPU tests exercise both paths and the pristine
 control. The core does not yet submit/select next-chunk plans, poll this
 completion fd or derive generation keys on sequence changes. Full-model
-continuation, wakeup/timing integration and performance are separate gates.
+continuation and performance are separate gates. The generic owner completion
+and timing contract above is CPU-tested; this Qwen binding is not connected yet.
 
 ## Model-declared reasoning format
 
@@ -259,7 +287,7 @@ the target stop predicate in both prepare and verification paths; a bounded
 scoped mapping keeps scalar/batch/MTP rows separate without changing selection.
 Its header and exact edit recipe are part of provider build provenance.
 
-Completion observations and [prefill diagnostics ABI 2](METRICS.md#optional-pipeline-diagnostics)
+Completion observations and [prefill diagnostics ABI 3](METRICS.md#optional-pipeline-diagnostics)
 have CPU fixture/sanitizer coverage. Original-weight observation and overhead
 still require qualification; they are not repairs for Q2 numerical drift.
 
@@ -341,7 +369,7 @@ still ends the response; budgeting does not guarantee a valid answer.
 DS4KVC framing and persisted model state do not change. CPU fixtures and masked
 adapter compilation do not qualify original-weight AR/MTP/cache quality.
 
-## Diagnostic ABI 1 and retained output capacity
+## Diagnostic ABI 3 and retained output capacity
 
 `lie/diagnostics.h` defines an additive tagged snapshot, independent of the
 executor/request ABIs. `lie_core_diagnostics_enable` is default-off and refuses
@@ -358,20 +386,33 @@ charges the actual admitted job and journal atomically. Failure leaves the
 record, quota and caller's job reference intact. HTTP's earlier explicit budget
 resolution remains supported. Stored request AUTO semantics are preserved.
 
-## Throughput ABI 1
+## Throughput ABI 2
 
 `lie/throughput.h` is an additive C17 observation contract. Initialize
 `lie_throughput_info` before `lie_core_throughput_snapshot`; invalid tags, sizes
 or pointers refuse without changing output. The borrowed core must remain alive
 through the call. Its existing gate serializes completed updates and snapshot
-copying; a snapshot never waits for or includes an in-flight executor result.
-No existing core/job, executor or checkpoint layout changes.
+copying; a snapshot never waits for an executor or I/O result. Phase records now
+include `scope` and `active`. Diagnostics ABI 3 embeds the updated phase type;
+`lie_job_info` appends `prefill_timing_scope`. Rebuild static clients together.
+Execution/request/checkpoint layouts and persisted cache bytes are unchanged.
+
+`LIE_TIMING_EXECUTOR_CALLS` retains the existing completed-call clock.
+`LIE_TIMING_PREPARED_PHASES` measures accepted preparation through completed
+prefill or job cancellation, including I/O wait and ready dispatch delay. The
+core publishes the interval union once a whole overlapping cohort closes;
+rates are unavailable while `active` is nonzero. Completed cohort counters stay
+visible. Job timings retain individual elapsed intervals and cannot be summed
+for core throughput. I/O buffer draining after job cancellation is a lifetime
+obligation, not confirmed prefill work. Serial call diagnostics retain their
+own boundaries and never include the overlapping phase union.
 
 `lie_throughput_rate` is the shared API/stdout arithmetic: `chunk=false` selects
 the core-lifetime weighted mean, `true` selects the current service interval.
 Unavailable rates return false and leave the output double unchanged. The
-ledger reads no additional inference clock, allocates no per-token storage and
-creates no thread. Counters saturate; validity identifies overflow, invalid
+ledger uses the same monotonic source, allocates no per-token storage and
+creates no thread. Unsupported providers take the original timing path without
+additional clock samples. Counters saturate; validity identifies overflow, invalid
 clocks or unknown work from failed calls. A failed/unknown interval permanently
 invalidates that phase's rates for this core instance. Raw counts remain visible.
 See [measurement semantics](METRICS.md#shared-core-throughput).

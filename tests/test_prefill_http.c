@@ -79,7 +79,12 @@ static json_object *exchange(unsigned port,const char *path,const char *method,
 static void prometheus(unsigned port,bool measured,double rate[2][2],unsigned requests){
     buffer b={0};transfer(port,"/actuator/prometheus","GET",NULL,200,&b);
     lie_scrape scrape;char error[256];
-    require(!lie_prometheus_check(b.data,&scrape,error,sizeof(error)),error);
+    int checked=lie_prometheus_check(b.data,&scrape,error,sizeof(error));
+    if(checked)fprintf(stderr,"Rejected synthetic scrape:\n%.*s\n",(int)b.bytes,b.data);
+    require(!checked,error);
+    require(strstr(b.data,"llm_prefill_prepared_scope 0\n")&&
+            strstr(b.data,"llm_prefill_active 0\n"),
+            "synchronous or absent core exports finite preparation metadata");
     const char *phase[]={"prefill","decode"};
     for(unsigned k=0;k<2;++k){
         for(unsigned n=0;n<2;++n){
@@ -153,6 +158,8 @@ static void inference(unsigned p,unsigned calls) {
         "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":\"user\",\"content\":\"normal\"}],\"max_tokens\":2}",200);
     require(nb_number(nb_get(j,"usage"),"prompt_tokens")==4&&
             nb_number(nb_get(j,"lie_timings"),"prefill_calls")==calls,"chosen chunk reached the shared core");
+    require(!strcmp(nb_string(nb_get(j,"lie_timings"),"prefill_scope"),"completed_executor_calls"),
+            "job timing declares synchronous scope");
     json_object_put(j);
 }
 static void unavailable(unsigned p,bool model){
@@ -190,6 +197,8 @@ static void rates(unsigned p,unsigned completed,unsigned prefill_calls,double ra
     const char *phase[]={"prefill","decode"};
     for(unsigned k=0;k<2;++k){
         json_object *v=nb_get(t,phase[k]);
+        require(v&&!strcmp(nb_string(v,"scope"),"completed_executor_calls")&&nb_number(v,"active")==0,
+                "API phase scope and active count match Prometheus metadata");
         require(v&&nb_number(v,"tokens")==completed*(k?2:4)&&
             nb_number(v,"calls")== (k?completed*2:prefill_calls),"core confirmed phase counts");
         require(nb_number(v,"duration_ns")>0&&json_object_get_boolean(nb_get(v,"valid")),"phase timing available");

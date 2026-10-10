@@ -217,11 +217,17 @@ cancelled work retain their time, and invalid samples/overflow cannot become
 valid measurements. Read-only snapshots do not advance or reset the ledger.
 An independent unit-cell coverage oracle and serial-throughput parity pass
 [host checks](development/validation/work-clock-host-2026-10-10.json).
-It is not yet called by the inference owner and does not change current API
-PP/TG values. Its wall-time union must **not** replace the serial service-time
+The inference owner now uses it for the optional
+[preparation capability](reference/ABI.md#owner-preparation-abi-1), tested with
+synthetic eventfd completions. Pending preparation permits peer progress;
+cancelled reads retain storage until retirement, including late I/O failures.
+The Gufo binding does not yet admit the capability, so its current API PP/TG
+values retain their completed-call scope. Its wall-time union must **not** replace the serial service-time
 sum in `diagnostics_service`: an I/O interval may span other jobs' compute.
 The owner must publish preparation wait, numerical service and their overlap
-as distinct observations before a model enables the prepared path. This also
+as distinct observations before a model enables the prepared path. Core cohort
+union and serial call service are now distinct; per-read wait and staging byte
+accounting still require the model binding. This also
 prevents a faster-looking PP value caused only by moving reads outside a call.
 
 The upstream implementation retains blocking `WaitRead()`/`FinishPrefetch()`
