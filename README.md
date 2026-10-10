@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # synapse-lie — Local Inference Engine
 
+Current owner sequencing: [finish the patched MLX algorithmic source
+conversion](docs/SOURCE-CONVERSION-GATE.md) before any further build, test or
+benchmark. The 40/21 source-and-qualification checklist is not a conversion
+percentage; earlier results below retain only their recorded scope.
+
 The owned C17/CUDA patched MLX text AR path has scoped original-weight
 comparisons on dedicated `.158`: identical 2048-token outputs at physical 8K,
 64K, 128K and 260095-token prompts against pinned TensorFold v0.6.1. At 128K

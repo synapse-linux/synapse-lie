@@ -3,6 +3,12 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
+**Source-conversion freeze:** the owner forbids all builds and tests until the
+patched selected-path algorithmic import is complete. The granular
+[source-only checklist](SOURCE-CONVERSION-GATE.md) is the current working gate.
+The 40/21 count below tracks mixed source/runtime acceptance, not import
+completion or a percentage. No box is closed by the aborted 2026-10-10 build.
+
 Current checklist: **40 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the decode/timing/prompt-join, final-row, sampler, HC prompt-dispatch, router/MoE and text

@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Source conversion before all testing — 2026-10-10
+
+The owner stopped the premature C1 comparison build and explicitly forbids
+all builds and tests until the selected patched TensorFold algorithmic import
+is complete. The supervised `.158` build was interrupted with exit 125 before
+any model/GPU arm. Its result records no GPU client, the original lease is
+free, its owned supervisor/container are absent, and the source/build capsule
+was removed after collecting the failed-run logs under local
+`evidence/c1-stagger-b1329ee0-r1/`. No performance or numerical result came
+from this attempt. The uncommitted C1 test controller was removed from tools.
+
+The [source-conversion checklist](SOURCE-CONVERSION-GATE.md) now separates
+specific remaining implementation/correspondence tasks from later numerical,
+fault and performance acceptance. **No conversion checkbox was closed and no
+percentage is asserted.** The 40/21 mixed acceptance count remains unchanged.
+
 ## C1 mixed-request comparison control prepared — 2026-10-10
 
 `synapse-lie-bench --stagger-after-first-output` and the pinned Python-engine
