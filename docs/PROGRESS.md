@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Roadmap update: C1 scheduling source decisions are visible — 2026-10-10
+
+The [active 1:1 checklist](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10)
+now separates two checked C1 source substeps from the open multi-request
+admission/State gate. The unchanged pinned Python bodies and C17 policy agree
+on 16 synthetic multi-request pass-length, stable-order, ending-cap and
+selected-piece forecast cases. The existing shared `_fill` decision matches
+seven pinned boundaries. The two focused prompt-policy CTests pass again in
+ordinary and ASan/UBSan builds (`ASAN_OPTIONS=detect_leaks=0` locally).
+This records the already implemented source behavior from `56904418`,
+`305bdfa1` and `95d10b48`; it adds no new inference code or GPU evidence.
+The **top-level** roadmap remains **40 checked, 21 open**. The latest HC
+substep is the injected down comparison in `5ee169a8`; the latest top-level
+checkbox remains `f9dbaa9b`.
+
 ## Roadmap update: injected HC-down boundary qualified — 2026-10-10
 
 Checkpoint `5ee169a8` selects the pinned Python/Triton N=324/with-inject
@@ -60,9 +75,10 @@ stays **40 checked, 21 open**.
 [Receipt](../benchmarks/2026-10-10/c1-fill-core-source.json).
 
 The current [1:1 roadmap and all 21 open items](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10)
-are at the top of the parity document. **40 scoped items are checked; 21 are
-open.** The last checkbox changed in `f9dbaa9b` on 2026-10-10. The later
-HC packed-FMA experiment was rejected, so it did not change the count.
+are at the top of the parity document. **40 top-level scoped items are checked;
+21 are open.** The latest top-level checkbox changed in `f9dbaa9b` on
+2026-10-10; the separate C1/HC substeps are listed above. The HC packed-FMA
+experiment was rejected and did not change the count.
 
 ## HC decode packed-FMA experiment rejected — 2026-10-10
 

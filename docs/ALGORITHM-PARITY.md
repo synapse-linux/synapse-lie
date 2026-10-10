@@ -12,12 +12,11 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Last checkbox update: **2026-10-10, `f9dbaa9b`** — C1 decode publication,
-timing update and prompt join source order. The subsequent HC packed-FMA trial
-in `556172f0` was rejected and changed **no checkbox**. The count is a count
-of scoped items, not a claim that the engine is 40/61 algorithmically complete.
-The later C17 `_fill` continuation extraction below is a partial C1 source
-step; it also changes **no checkbox**.
+Last **top-level** checkbox update: **2026-10-10, `f9dbaa9b`** — C1 decode
+publication, timing update and prompt join source order. The top-level count is
+a count of scoped items, not a claim that the engine is 40/61 algorithmically
+complete. The HC and C1 substeps below have their own checkboxes and do not
+alter that count. The rejected HC packed-FMA trial `556172f0` checked nothing.
 Latest HC decode substep updates: `150429bf`, `1d0e058c` and `5ee169a8`. Pinned
 Python/Triton selected **different original
 cubins for rows 1 and 5**. The previously retained NX37 cubin was the wrong
@@ -40,8 +39,9 @@ Current substeps of the two active open items (these do **not** add to the
 
 | Parent | Substep | State | Next acceptance action |
 | --- | --- | --- | --- |
-| 3 — C1 prompt scheduling | Shared C17 `_fill` continuation decision | [x] | Already matched seven Python boundaries; preserve in both clients. |
-| 3 — C1 prompt scheduling | Multi-request admission, pass/order/end cap and forecast | [ ] | Compare decisions and State under competing requests. |
+| 3 — C1 prompt scheduling | Shared C17 `_fill` continuation decision | [x] | `95d10b48`: seven pinned Python boundaries match; both clients use the shared decision. |
+| 3 — C1 prompt scheduling | Pass length, stable order, 16-ending cap and selected-piece forecast on multiple synthetic requests | [x] | `56904418`, `305bdfa1`, `95d10b48`: 16 cases match unchanged pinned Python bodies; normal and ASan/UBSan focused CTests pass. |
+| 3 — C1 prompt scheduling | Admission and State decisions under competing original-weight requests | [ ] | Compare actual admission, pass choices, position/cache transitions and retirement. |
 | 8 — HC decode | Shared B publication/`ldmatrix` and coordinate mapping | [x] | Source and static checks complete; keep selected path. |
 | 8 — HC decode | Exact N=320 original/native test specialization | [x] | Cubin/PTX constants and selected native dispatch aligned. |
 | 8 — HC decode | All N=320/no-inject synthetic F32 partials at rows 1 and 5 | [x] | `150429bf`: six arms and three original repeats per arm match bit for bit. |
@@ -77,7 +77,7 @@ searching the historical record:
 | 20 | GPU faults | Qualify numerical faults, cancellation and lease/resource retirement. |
 | 21 | Repeated performance | Compare storage-matched prefill/decode through 256K after correctness gates. |
 
-The next source-first work is the cold-load and multi-request C1 decision
+The next source-first work is the cold-load and multi-request C1 admission/State
 review, followed by HC decode generated-path matching. GPU fault, value and
 performance gates remain separate. Whenever a box below is checked, update
 this compact view, count, commit reference and `docs/PROGRESS.md` in the same
