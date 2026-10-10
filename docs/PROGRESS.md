@@ -10032,6 +10032,11 @@ through a small shared helper. The planner and pointer-rotation fixture pass;
 the HIP-linked session code compiles with ASan/UBSan, and the ASan batch-layout
 fixture passes. This removes one separate 128 MiB allocation at chunk2048 (or
 256 MiB at chunk4096) without adding kernels. Candidate binary
-`92a3f9f7`; a single canonical 128K C1 run is being frozen against the
-existing 2048 control with score tiling disabled, so the only runtime change is
-this buffer reuse.
+`92a3f9f7`; the one-shot canonical 128K C1 run completed against the existing
+2048 control with score tiling disabled. It measured PP293.963/TG9.471 against
+PP294.438/TG9.328: -0.161% PP and +1.527% TG. This does not establish a speed
+gain or loss, but shows no measurable prefill regression in the single pair.
+The planned allocation savings are not yet GPU peak measurements, so keep the
+alias as an opt-in memory-footprint candidate. No quality gate was used; run
+exit0, rate review exit0, model metadata unchanged, KFD empty and strong
+closure verified. Receipt: [flat/HC2 alias comparison](../evidence/glm53-flat-hc2-alias-gpu-155-20261011-r1/summary.json).
