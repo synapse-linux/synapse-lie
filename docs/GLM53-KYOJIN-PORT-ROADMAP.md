@@ -323,10 +323,11 @@ compact expert assignments on device, publish a valid tile count, launch a
 capacity-bounded grid and retire excess CTAs. LIE's Q2-down BM256 remains
 context-mixed and opt-in; the 512-query score slab timed out and stays off.
 
-The next prefill source import is Kyojin's fused KDA chunk preparation; the
-next decode source import is the embedded GLM MTP predictor and target
-verifier. The published 30–32 tok/s remains speculative and is not a matched
-LIE target. No new `.157` window is granted by its closure. The
+The KDA fusion and embedded GLM MTP source imports are now connected. The
+MTP provider/session host bundle compiles and its focused ASan/UBSan tests pass;
+the HIP KDA candidate and GPU MTP checkpoint/replay still need an admitted
+device build/run. The published 30–32 tok/s remains speculative and is not a
+matched LIE target. No new `.157` window is granted by its closure. The
 [machine-readable roadmap](../config/glm53-kyojin-port-roadmap.json) records
 the source comparison, ordered imports and nonbinding diagnostic policy.
 
@@ -346,7 +347,7 @@ candidate as the composite. Strong closure on `.155` passed, KFD was empty,
 the original lease is free, and model stats did not change. `.157` was not
 used. [Plan, raw timeout, collection and closure](../config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json).
 
-## Next source imports by phase: fused KDA prefill and GLM MTP decode
+## Connected source candidates awaiting device evaluation
 
 ### Prefill: fuse the KDA chunk preparation
 
@@ -363,21 +364,30 @@ F32 lower workspace and decode path remain unchanged. Its LDS union is about
 the first draft used the same gate direction on both diagonal operands, and
 read the 128-wide vector through a 36-float LDS row. The current candidate
 stages reciprocal left/right gate factors one 32-dimension segment at a time.
-It remains uncompiled and unmeasured, uses scalar float4 FMA rather than
-WMMA/MFMA, and applies diagonal beta after the dot as upstream does while the
-baseline applies it inside each dimension product. Those arithmetic and
-performance differences remain diagnostics. The expected two-launch reduction
-is per KDA operator invocation, since each grid already covers all 64-token
-chunks. Measure the fixed 16K/128K points after the source bundle is complete;
-runtime benefit remains unknown.
+The HIP candidate remains uncompiled and unmeasured; the passing host bundle
+does not compile it. It uses scalar float4 FMA rather than WMMA/MFMA and applies
+diagonal beta after the dot as upstream does while the baseline applies it
+inside each dimension product. Those arithmetic and performance differences
+remain diagnostics. The expected two-launch reduction is per KDA operator
+invocation: the current 16K prompt has 272 calls and could remove 544 launches;
+128K has 2,176 calls and could remove 4,352. This count assumes the existing
+34 KDA layers and 2048-token outer chunks. The likely larger opportunity is
+reusing Q/K/gate rows instead of reading them again in separate intra and
+off-diagonal kernels. The principal risk is the fused CTA's scalar dot work and
+register pressure erasing that saving; LDS is 34,368 bytes versus 32,256 bytes
+for the staged off-diagonal arrays. These are source-derived estimates, not
+measured speedups. Compare `KYOJIN_KDA=ON, BLOCK_INVERSE=ON,
+FUSED_PREP=OFF` against the same build with only `FUSED_PREP=ON` at fixed
+16K/128K inputs after the GPU build is admitted; this isolates fusion from the
+already-measured block-16 solve. Keep task/numerical flags diagnostic.
 
 Keep the original antirez inputs and LIE's BF16 `Aqk`/`Akk` output boundaries.
-Review the tiled source translation as a bundle before compiling it. Keep the
-2048-token outer chunk, recurrent state layout, convolution frontier and decode
-dispatch unchanged. Measure the fixed 16K and 128K C1 points after all selected
-source imports are connected, not after each algebraic edit. Existing numeric
-flags and changed greedy IDs remain diagnostics, not gates for that performance
-run.
+Keep the 2048-token outer chunk, recurrent state layout, convolution frontier
+and decode dispatch unchanged. The next measurements should isolate source
+families: first plain-AR parent versus KDA fusion with MTP disabled, then the
+same plain-AR path versus explicit MTP with KDA fusion disabled. Only compose
+them after both separate runs finish. Existing numeric flags and changed
+greedy IDs remain diagnostics, not gates for either performance run.
 
 The saved `.155` stage profile is old and cannot predict the current fused
 gain. It assigns about 6.5 seconds of a 63-second 16K prefill to all KDA

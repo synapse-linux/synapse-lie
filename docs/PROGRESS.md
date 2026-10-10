@@ -9237,3 +9237,28 @@ does not execute the MTP session's GPU checkpoint/replay path. No HIP build,
 model run, task-quality check or performance test was made. Failed commands and
 their exit codes are retained in
 [`glm53-mtp-host-bundle-20261010-r1.json`](../evidence/glm53-mtp-host-bundle-20261010-r1.json).
+
+## KDA fusion source audit resumed — 2026-10-10 UTC
+
+The KDA fusion candidate has now had a full static pass against the pinned
+Kyojin kernel and LIE's current chunk geometry. It replaces `intra`,
+`kda_inter_off_kernel` and `inverse_block16` with one CTA per head/64-token
+chunk while leaving the 2048-token outer chunk intact. At 34 KDA layers, that
+means up to 544 fewer launches at16K and 4,352 at128K; it also reuses Q/K/gate
+rows rather than loading them in separate intra and off-diagonal passes. These
+counts and traffic reduction are source analysis, not a speedup claim.
+
+The main performance risk is now explicit: the fused path carries scalar
+float4 FMA accumulators where Kyojin's Triton source expresses the dot products
+through `tl.dot`, and its union requires 34,368 bytes LDS versus 32,256 bytes
+for the staged off-diagonal arrays. Register pressure and compute throughput
+could erase launch/load savings. The candidate stays opt-in and default OFF
+until measured. The next pair isolates plain-AR parent versus KDA fusion at
+16K/128K with MTP disabled; a second pair isolates AR versus MTP with KDA
+fusion disabled. Compose only contributors with measured benefit. Numeric and
+task-quality flags remain diagnostic and cannot veto the performance runs.
+
+The local MCP thread-list request failed before any remote coordination because
+the thread transport endpoint at `127.0.0.1:35765` was unavailable. No remote
+build, model access or GPU run was started. The next device work therefore
+still needs a reachable coordinator and a fresh admitted `.155` window.

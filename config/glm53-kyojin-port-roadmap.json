@@ -289,8 +289,8 @@
   },
   "previous_decode_experiment": "config/glm53-dsa-decode-split-155-20261010-r1-results.json",
   "next_source_work": {
-    "id": "prefill-kda-fusion-and-decode-mtp",
-    "why_next": "Complete source review of the staged KDA fusion for prefill, while continuing the separate embedded GLM MTP predictor import for decode. The compact MoE tile-list strategy is already mirrored, so neither path duplicates that work.",
+    "id": "device-evaluation-kda-fusion-and-mtp",
+    "why_next": "KDA fusion and GLM MTP source imports are connected and host provider/session checks pass. Separate device measurements now have more value than further source churn: isolate prefill KDA fusion from decode MTP, then compose only measured contributors.",
     "workstreams": {
       "prefill": {
         "source": "exllamav3/vendor/fla/kda_intra_fused.py",
@@ -299,11 +299,11 @@
           "src/models/glm53/kda-fused-prep.inc"
         ],
         "source_only_sequence": [
-          "Use the source-wired staged intra/off-diagonal/inverse candidate; preserve it opt-in and unbuilt until grouped source imports are complete.",
-          "Preserve original antirez projections, 2048-token outer chunk, LIE BF16 Aqk/Akk boundaries, state layout and separate decode path.",
-          "Keep current standalone kernels as a control; after all selected imports are connected, measure the fixed 16K and 128K C1 points."
+          "Static review complete: the opt-in fused candidate reuses Q/K/gate rows, folds diagonal/off-diagonal construction and block-16 inversion into one CTA; it remains default OFF and has not had HIP compilation.",
+          "Preserve original antirez inputs, BF16 Aqk/Akk boundaries, the 2048-token outer chunk, recurrent layout, convolution frontier and decode dispatch.",
+          "Once admitted, build the matched parent with KYOJIN_KDA=ON, BLOCK_INVERSE=ON, FUSED_PREP=OFF and candidate with only FUSED_PREP=ON; compare unchanged 16K/128K C1 inputs, MTP disabled. This isolates fusion from the already-measured block-16 solve. Numerical/task flags remain diagnostics, not performance gates."
         ],
-        "hypotheses": "The candidate replaces three intra/inter-off/inverse launches with one after gate-prefix, saving two launches per KDA operator invocation (the grid already covers all 64-token chunks); it still writes/reloads the F32 lower matrix. A single CTA per head/chunk and scalar float4 FMA may limit throughput despite shared data reuse."
+        "hypotheses": "For 34 KDA layers and 2048-token outer chunks, the fusion replaces three prep/solve launches with one per KDA call: 544 launches at16K and 4352 at128K. It also reuses Q/K/gate rows instead of a second global read. The fused CTA uses 34368 bytes LDS (staged off-diagonal arrays alone use 32256) and scalar float4 FMA rather than WMMA/MFMA; added register pressure or serial dot work may erase the benefit. These are source estimates, not measured speedups."
       },
       "decode": {
         "source": "exllamav3/architecture/glm5_next_mtp.py",
@@ -318,7 +318,7 @@
           "Imported: implement one-position MTP input projection, plain DSA/MoE forward, shared output head and GPU-side prompt priming with the final row deferred.",
           "Imported: expose target logits/hidden rows and independent target/predictor accepted-prefix transactions.",
           "Imported: connect the LIE-owned C17 MTP outcome ABI with same-GGUF admission, memory reporting, greedy verification, correction/bonus, stop/cancel and output publication.",
-          "Host stage complete: provider, actual session source and CPU graph compile; three focused ASan/UBSan fixtures pass. They do not execute the MTP GPU checkpoint/replay path. Remaining: compile the selected HIP composition, run the admitted original-model MTP path, then measure plain AR and MTP separately. Task evaluation follows integration; no correctness or task-quality result is a performance veto."
+          "Next: under a fresh admitted GPU window, compare plain AR against explicit MTP at the same contexts with KDA fusion disabled. Record drafted/accepted/emitted tokens and target/predictor/verification time. Then compose only if separate tests show benefit. Task evaluation follows integration; no correctness or task-quality result is a performance veto."
         ]
       }
     },
