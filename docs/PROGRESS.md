@@ -19,6 +19,10 @@ poisoned its cycle before `accept_poll` could report `done`: after the shared
 stream drain it aborts that generation and continues with the retained bridge
 and cycle owners. This is a partial fix: **no new roadmap box is checked**;
 fault/cancel source review and GPU fault-path qualification remain open.
+The next source fix separates an already-settled GDN result from a completion
+bridge still awaiting retirement. A retry now handles only the bridge, while
+checked close aborts the old generation only if that GDN result is unsettled.
+It remains unbuilt and does not change the **36 checked, 22 open** count.
 
 ## Distinct acceptance wake owner — 2026-10-10
 

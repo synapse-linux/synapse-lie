@@ -13,13 +13,19 @@ static lie_status fail(lie_error *e,lie_status s,const char *m) {if(e)snprintf(e
 static lie_status result(cudaError_t ce,lie_error *e) {return ce==cudaSuccess?LIE_OK:fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(ce));}
 static lie_status retire_queued_gdn(lie_cuda_qwen_collective *p,lie_error *e) {
     if(!p->queued_gdn_active)return LIE_OK;
-    uint32_t done=0;lie_status r=lie_cuda_completion_observe(p->gdn_completion,p->gdn_completion_ticket,&done,e);
-    if(r!=LIE_OK || !done)return r;
-    done=0;lie_status accepted=lie_cuda_gdn_cycle_accept_poll(p->queued_gdn_cycle,p->queued_gdn_ticket,&done,e);
-    if(!done)return accepted;
+    lie_status accepted=LIE_OK,r;
+    if(!p->queued_gdn_settled) {
+        uint32_t done=0;r=lie_cuda_completion_observe(p->gdn_completion,p->gdn_completion_ticket,&done,e);
+        if(r!=LIE_OK || !done)return r;
+        done=0;accepted=lie_cuda_gdn_cycle_accept_poll(p->queued_gdn_cycle,p->queued_gdn_ticket,&done,e);
+        if(!done)return accepted;
+        /* The GDN result and its table loans are already settled. If bridge
+         * retirement fails, a later close must retry only that bridge. */
+        p->queued_gdn_ticket=(lie_pending_rows_ticket){0};p->queued_gdn_cycle=NULL;p->queued_gdn_settled=1;
+    }
     r=lie_cuda_completion_retire(p->gdn_completion,p->gdn_completion_ticket,e);if(r!=LIE_OK)return r;
     p->gdn_completion_ticket=(lie_cuda_completion_ticket){0};
-    p->queued_gdn_ticket=(lie_pending_rows_ticket){0};p->queued_gdn_cycle=NULL;p->queued_gdn_active=0;
+    p->queued_gdn_active=p->queued_gdn_settled=0;
     return accepted;
 }
 static uint64_t aligned(uint64_t x) {return (x+15)&~UINT64_C(15);}
@@ -180,8 +186,8 @@ lie_status lie_qcol_tables(lie_cuda_qwen_collective *p,lie_error *e) {
         p->attn_segments[i]=(lie_row_tables_segment){p->positions[s.slot],s.rows,{p->cache[i],(uint64_t)na*6*sizeof(lie_row_pointer_loan)},{0}};
         p->attn_positions[i]=st->pos;p->attn_capacities[i]=p->capacities[s.slot];
     }
-    /* Consecutive cohorts use independent round-control records. The
-     * collective still retires each acceptance before starting another. */
+    /* Consecutive cohorts use independent round-control records. One earlier
+     * acceptance may still own its result while this cohort begins. */
     p->active_gdn_cycle=p->next_gdn_cycle?p->slots->gdn->secondary_cycle:p->view.gdn.cycle;
     if(!p->active_gdn_cycle)return fail(e,LIE_BACKEND_FAILED,"Original shared GDN has no selected cycle");
     TRY(lie_pending_rows_begin(p->view.gdn.core,inputs,b->count,&p->ticket,e));p->cycle_active=1;
@@ -477,7 +483,7 @@ lie_status lie_qcol_accept_prefix(lie_cuda_qwen_collective *p,lie_error *e) {
         /* Same-queue commit and event are submitted. The original can build
          * the next cohort from published HOST State and replay metadata; this
          * owner retains the old ticket, tables and fault result separately. */
-        p->queued_gdn_cycle=p->active_gdn_cycle;p->queued_gdn_ticket=p->ticket;p->queued_gdn_active=1;
+        p->queued_gdn_cycle=p->active_gdn_cycle;p->queued_gdn_ticket=p->ticket;p->queued_gdn_settled=0;p->queued_gdn_active=1;
         return finish_commit(p,e);
     }
     p->phase=LIE_QCOL_COMMIT;return LIE_OK;
@@ -565,9 +571,11 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
             if(prior==LIE_OK)return fail(e,LIE_INVALID,"Queued GDN completion has not retired after drain");
             /* A failed table retirement can poison the cycle before its
              * acceptance poll sets done. The drained queue lets close abort
-             * that generation and continue checked retirement in one pass. */
-            TRY(lie_cuda_gdn_cycle_abort(p->queued_gdn_cycle,p->queued_gdn_ticket,e));
-            p->queued_gdn_cycle=NULL;p->queued_gdn_ticket=(lie_pending_rows_ticket){0};p->queued_gdn_active=0;
+             * only an unsettled generation. A settled GDN result retains
+             * only its separate completion bridge. */
+            if(!p->queued_gdn_settled)TRY(lie_cuda_gdn_cycle_abort(p->queued_gdn_cycle,p->queued_gdn_ticket,e));
+            p->queued_gdn_cycle=NULL;p->queued_gdn_ticket=(lie_pending_rows_ticket){0};
+            p->queued_gdn_active=p->queued_gdn_settled=0;
         }
         if(prior!=LIE_OK && prior!=LIE_BACKEND_FAILED && prior!=LIE_INVALID)return prior;
     }

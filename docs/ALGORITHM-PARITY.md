@@ -12,9 +12,11 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Status after `bfc4c540`: **no additional checkbox is complete**. That commit
-fixes one checked-close branch after a queued GDN table-retirement failure;
-the GDN fault/cancel item below remains `[ ]` until the dependent successor,
+Status after `bfc4c540` and the subsequent bridge-retirement source fix:
+**no additional checkbox is complete**. The first fixes checked close after a
+queued GDN table-retirement failure; the second records that the GDN result
+was already settled if only its completion bridge still needs retirement.
+The GDN fault/cancel item below remains `[ ]` until the dependent successor,
 both cycle owners and all shared loans are reviewed end to end. The next
 source-conversion items that can advance before the deferred build/GPU tests
 are the cold-load order, C1 multi-request prompt decisions, GDN fault/cancel
@@ -192,8 +194,10 @@ and the text frontend on their separate tracks.
   then close and cancel both rounds without releasing shared Scratch, State,
   table or FD loans early. The nonblocking prior poll poisons the collective;
   drained close now aborts a prior cycle whose table retirement failed before
-  reporting `done` (`bfc4c540`). Full source-path review and GPU fault tests
-  remain open.
+  reporting `done` (`bfc4c540`). It also tracks a settled GDN cycle separately
+  from an unretired completion bridge, so a close retry cannot abort that
+  already-settled generation. Full source-path review and GPU fault tests remain
+  open.
 - [x] Preserve one C1 admission/`make_room` decision across consecutive
   standalone fill passes and the first joined decode in the comparison
   benchmark, matching patched `MultiDecoder.round` (`4e886be9`). This closes
