@@ -9703,3 +9703,13 @@ Score512 remains excluded from this profile. This proves compile/link
 coexistence only: no model was loaded and no GPU kernel or performance test was
 run. The complete effective CMake profile is retained in
 [the local build receipt](../evidence/glm53-kyojin-candidate-complete-r1/build.json).
+
+After the isolated KDA fused-preparation screen completed, promoted that
+prefill-only path into the explicit candidate profile. The 128K one-shot
+showed PP +2.53% and total time −2.04%, while 2K/16K effects were mixed; no
+numerical or token-ID diagnostic vetoed collection. Generic profiles still
+leave it off. Rebuilt the complete composition with KDA fused prep and both
+mHC fusions enabled; exit 0, executable SHA256
+`9589cffe8b7a07c07caaa188bf9e1a6cb1db51784f79fce7950917371247eb51`. This is
+compile/link evidence only; integrated model performance remains pending.
+[KDA-enabled build receipt](../evidence/glm53-kyojin-candidate-complete-r2/build.json).

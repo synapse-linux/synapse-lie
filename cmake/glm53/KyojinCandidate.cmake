@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: MIT
 # Explicit original-GGUF candidate, not a quality-qualified default.
+# Include the screened KDA fused-prep variant: its isolated 128K sample improved
+# prefill and total time; keep generic/default profiles unchanged pending the
+# integrated model run.
 # Apply with cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B <build>.
 # FORCE is deliberate: an existing experiment cache must not silently retain
 # scalar decode or disable contributors selected by this named composition.
@@ -7,14 +10,14 @@
 foreach(option IN ITEMS
     HIP BENCH MTP QWEN_PROJECTIONS GPU_SCOPES QWEN_MMQ BATCH_PREFILL HC_FUSED_PREFILL HC_APPLY_FUSED_PREFILL
     BF16_MATRIX ROUTER_MATRIX IQ2_COMPACT_PREFETCH
-    KYOJIN_KDA KDA_BLOCK_INVERSE IQ2_PAIR_BM256
+    KYOJIN_KDA KDA_BLOCK_INVERSE KDA_FUSED_PREP IQ2_PAIR_BM256
     INDEX_WMMA INDEX_WMMA_BOUND INDEX_REFINE_DPP
     INDEX_WMMA_M64N128 INDEX_WMMA_DIRECT_TOPK
     PV_PACKED_PROBS PV_HEAD64 DECODE_INDEX_WAVE)
   set(LIE_GLM53_${option} ON CACHE BOOL "Explicit Kyojin candidate composition" FORCE)
 endforeach()
 foreach(option IN ITEMS
-    KDA_FUSED_PREP BF16_GROUP8 Q8_WIDE_F16 Q8_WIDE_I8_BK4 Q8_DECODE_PIPELINE
+    BF16_GROUP8 Q8_WIDE_F16 Q8_WIDE_I8_BK4 Q8_DECODE_PIPELINE
     IQ2_SCALE_REUSE IQ2_PAIR80 Q2_DOWN_BM256 Q2_DOWN_PACKED_PIPELINE Q2_HALF_OUTPUT
     ROUTED_SKIP_PADDED_ACT ROUTED_FAST_SWIGLU
     INDEX_CANDIDATE_DIAG INDEX_KEYMAX_PARALLEL INDEX_SCORE_TILE512 INDEX_ROW4

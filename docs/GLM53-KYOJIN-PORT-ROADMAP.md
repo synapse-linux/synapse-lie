@@ -607,6 +607,15 @@ This checks that the imported paths coexist at compile/link time; it does not
 qualify their runtime interaction. The local build receipt records every
 effective option. [Composed build receipt](../evidence/glm53-kyojin-candidate-complete-r1/build.json).
 
+The isolated KDA fused-preparation screen is now complete at 2K/16K/128K.
+Its 128K observation improved PP by 2.53% and reduced total time by 2.04%,
+with mixed results at shorter contexts; output-ID differences remained
+diagnostic. The explicit candidate profile now includes this prefill-only
+path, while generic builds remain unchanged. A fresh full composition with
+KDA fused preparation and both mHC fusions compiles and links at SHA256
+`9589cffe8b7a07c07caaa188bf9e1a6cb1db51784f79fce7950917371247eb51`.
+Runtime composition remains unmeasured. [KDA-enabled build receipt](../evidence/glm53-kyojin-candidate-complete-r2/build.json).
+
 ## Connected source candidates awaiting device evaluation
 
 ### Prefill: fuse the KDA chunk preparation
