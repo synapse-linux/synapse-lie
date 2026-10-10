@@ -20,6 +20,11 @@ reactive cancellation/credits. The prior assertion failure is retained in the
 [composition receipt](development/validation/penalties-r8-composition-2026-10-10.json).
 Provider archives compile locally for gfx1151 with GPU visibility masked,
 including the complete optimized Q2 chain and MMQ. No GPU or model runs here.
+Server and benchmark executables are linked from source `c9f686f7` and retain
+matching build identities. Model-free `--build-info` exits 0 for both; ELF
+dependency names match the saved r8 binaries, without establishing remote
+runtime compatibility. The [linked-build receipt](development/validation/penalties-halo-build-2026-10-10.json)
+binds exact executable/provider hashes and CPU observations (peak 85.5 C).
 Original-weight suffix/penalty quality and cost, early EOS and C2 parity remain
 open; malformed prompt-only JSON is not repaired by this host qualification.
 
