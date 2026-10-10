@@ -1,0 +1,5 @@
+checkpoint,prompt_tokens,output_tokens,prompt_to_sample_tps,inter_output_tps,ttft_seconds,scope
+native_previous,8192,256,2296.657586127773,21.180169491276345,3.566922666,single observed trial; full parity unaccepted
+native_admission,8192,256,2312.4265115469884,22.544791198770614,3.542599066,single observed trial; full parity unaccepted
+original_retained,8192,256,2722.830250477363,33.100344568408225,3.008634122,single observed trial; full parity unaccepted
+native_absolute_position,8192,256,2315.072925653441,31.050548657642214,3.538549438,single observed trial; full parity unaccepted

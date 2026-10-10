@@ -1,0 +1,26 @@
+{
+  "schema": "synapse-lie.attn-prep-bf16-publication-source.v1",
+  "date": "2026-10-09",
+  "scope": "Selected one-GPU MLX text attention preparation, MODE0/BITS8 index-key and index-query publication; source correction only",
+  "reference": {
+    "tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py::_prep_row",
+    "index_keys": "The head after NQ+NKV+NI loads projected BF16 raw and stores raw to IKC without arithmetic.",
+    "index_queries": "The index query computes rot, rounds once to BF16 as out, and stores out to IQ."
+  },
+  "native_before": {
+    "source_sha256": "03093b742c0bc6d0bb7b30cb91c9d5e6e86d8d189e3b9d925963eac05115412d",
+    "selected_prep_ptx_sha256": "67fdfdd436c486b44ca052b10467e4c734a378fc5afdf447afae8c5712adfb2c",
+    "index_keys": "BF16 projected values were converted to FP32 for the fault check and converted back to BF16 for four scalar stores.",
+    "index_queries": "Packed final BF16 results were converted to FP32 for the fault check and individually rounded again for IQ stores."
+  },
+  "native_after": {
+    "source_sha256": "ec07bfd573d8307e1e65ad94b6340751eef7e7ea4f80e06b741ab93617576916",
+    "index_keys": "Load one raw four-BF16 word pair, check BF16 exponent bits for infinity/NaN, and store the same word pair.",
+    "index_queries": "Keep the two final packed BF16 words through the fault check and store each once with the shared aligned-four-byte helper.",
+    "unchanged": "KV8 Q h32 and second BF16 boundary, KV8 K/V quantization, normalization, RoPE arithmetic, cache positions, nonfinite failure policy and C17 reactive ownership",
+    "git_diff_check_exit_code": 0,
+    "cuda_build_or_execution": false
+  },
+  "limitations": "The referenced PTX predates this source edit. CUDA compilation, generated instructions, values, State/logits, injected faults and throughput remain unverified."
+}

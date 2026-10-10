@@ -1,0 +1,39 @@
+{
+  "scope": "Original diagnostic bank-label correction only; unchanged native SDK and full 984-field gate",
+  "r1_exit_code": 125,
+  "r1_arms": [
+    {
+      "name": "observer-build",
+      "exit_code": 0
+    },
+    {
+      "name": "native",
+      "exit_code": 0
+    },
+    {
+      "name": "original-v061",
+      "exit_code": 1
+    }
+  ],
+  "r1_original_failure": "Assertion on absolute scratch parity after original synthetic warmup",
+  "r1_supervisor_retired": true,
+  "r1_postflight_preserved": true,
+  "native_numerical_runtime_changed": false,
+  "original_numerical_runtime_changed": false,
+  "original_state_reset_for_capture": false,
+  "comparison": "All984 whole fields unchanged; scratch parity compared relative to actual original initial parity; physical labels recorded separately and checked on every255 acceptance",
+  "r2_capsule": "12932e54437d80dd",
+  "performance_capsule": "0f9cd2d7e0926838",
+  "complete_model_qualified": false,
+  "performance_accepted": false,
+  "complete_conversion_accepted": false,
+  "proof_sha256": {
+    "evidence/dgx-qwen-cycle-model-parity-read-r1-terminal-01/raw/result.json": "1303d2f01510768f7ff6ea66ac8e978e7114bea64dbcc9d39bdb901f347c639b",
+    "evidence/dgx-qwen-cycle-model-parity-read-r1-terminal-01/raw/original-v061/command.log": "9c254812f05823457667a03486be1921eabcad2a1b4675325ec54f6518f046d1",
+    "evidence/dgx-qwen-cycle-model-parity-read-r1-terminal-01/raw/native.jsonl": "590b552eaa50f38e4de3eef518a9fa5b22141b3a02367b780d214a4452a566ca",
+    "evidence/dgx-qwen-cycle-model-parity-status-r1-05/status-stdout.log": "025eca0b7bfd8d86078def031595973a913e298905d8a23b0d1727e0edc8ce65",
+    "evidence/qwen-cycle-warm-bank-observer-r1/result.json": "7dfe1b92006da051413a41a6a72f94087821c3ea191eff1918cd56d07d169bdd",
+    "evidence/dgx-qwen-cycle-model-parity-upload-r2/source.json": "ee8183cc6a2ce9e7bbac7a986cd9d8caf7e78e7976597af052f55d02f08d42d9",
+    "evidence/dgx-qwen-cycle-performance-upload-r1-model-r2/source.json": "f5171788ec1bf10fcd3bf284978f4811ea8e8f08b625cea4d2a6dd1edec44262"
+  }
+}

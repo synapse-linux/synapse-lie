@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T06:47:21.681614+00:00",
+  "source_parent": "d23e40cee89e137e3f0e713f0c2b98a54452e766",
+  "branch": "feature/dgx-spark",
+  "status": "functional-source-wip-unqualified",
+  "scope": [
+    "shared C17 original incremental CopyIndex with frozen keys and chronological occurrence chains",
+    "Stream-owned finite metadata, temporary accepted context and max(room,8) clipping",
+    "actual request/controller query after first MTP enqueue/length updates before head selection",
+    "startup/default0 configuration, warmup ownership and collective device bench opt-in",
+    "pure plan and observed retained per-Stream metadata events"
+  ],
+  "source_archive": "evidence/copy-drafting-dev-r1/source-checkpoint-r1/manifest.json",
+  "source_archive_files": 21,
+  "commands": [
+    {
+      "record": "evidence/copy-drafting-dev-r1/source-format-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "source whitespace only"
+    },
+    {
+      "record": "evidence/copy-drafting-dev-r1/archive-source-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "persistent local source archive only"
+    }
+  ],
+  "failures": "evidence/copy-drafting-dev-r1/source-read-patch-failures-r1.json",
+  "compiled": false,
+  "tests_run": false,
+  "test_source_prepared": false,
+  "sanitizers_run": false,
+  "cuda_sdk_build": false,
+  "device_math_accepted": false,
+  "model_state_logit_token_accepted": false,
+  "fault_pressure_accepted": false,
+  "native_memory_fit_accepted": false,
+  "performance_accepted": false,
+  "numerical_cuda_bodies_modified": false,
+  "upstream_fetched": false,
+  "model_hash_conversion_download": false,
+  "sequencing": "Complete remaining functional blocks, grouped coherent build/control/lifetime/metric/sanitizer checks, integrated original-weight GPU, matched repeated performance, Terminal Bench last.",
+  "remaining": [
+    "concrete logprob/grammar providers and pre-forward constraint.window/decode masking",
+    "single-engine/unmapped/configurable-head branches",
+    "grouped checks including preceding unqualified prompt/prefix/warm/preservation source",
+    "coherent installed SDK/vendor/link rebuild including lie_copy_index",
+    "integrated original-weight State/logit/token parity and pressure/fault/native-fit acceptance",
+    "matched repeated startup/warmup/performance and Terminal Bench last"
+  ],
+  "own_remote_state": {
+    "jobs": [],
+    "builds": [],
+    "clients": [],
+    "live_handles": [],
+    "leases": [],
+    "windows": [],
+    "waiters": [],
+    "reservations": []
+  },
+  "notes": [
+    "No build/test/sanitizer/benchmark campaign in this source block.",
+    "CopyIndex queries do not skip initial MTP absorption, and introduce no extra queue/event/worker/synchronization.",
+    "Bounded upfront metadata reservation differs from populated Python dictionary storage; native fit/performance remain open.",
+    "Original copy default0 is retained, separate from KV/SSD caching and GDN accepted operand preservation.",
+    "All frozen source/license and CUDA numerical bodies remain unchanged.",
+    "Receipt follows the21-file archive and is not self-hashed within it."
+  ]
+}

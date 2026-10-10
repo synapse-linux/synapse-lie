@@ -1,0 +1,184 @@
+{
+  "C17_source_or_public_abi_layout_changed": false,
+  "actual_composition_source": [
+    "src/cuda_hc.c",
+    "src/cuda_hc_prompt.c",
+    "src/cuda_qwen_collective_forward.c"
+  ],
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "base_commit": "7fe93b1a15addfa0d57e418552bb4d4db565a9b8",
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-HC-FUSED-SOURCE.md",
+  "current_launch_geometry_and_shared_declaration_changed": false,
+  "current_original_HC_generated_artifact_read_this_turn": false,
+  "current_prefill_conversion": {
+    "MMA_pair_producer": "row=wm*16+lane/4+h*8; col=wn*32+j*8+(lane%4)*2",
+    "STORE_UP_false_true_and_masked_padded_rows_preserved": true,
+    "barrier_delta": "Adds one conversion publication per stream; removes preceding final F32 mixed-tile barrier",
+    "blocked_vector4_producer": "row=warp*4+lane/8; col=j*32+(lane%8)*4",
+    "channels_per_thread": 16,
+    "complete_BF16_tile": [
+      32,
+      128
+    ],
+    "existing_arena_declaration_bytes": 16384,
+    "final_F32_scratch_exchange_removed": true,
+    "original_MMA_layout": "NVMMADistributedLayout([2,0],[2,4],[16,8])",
+    "original_blocked_layout": "BlockedLayout([1,4],[4,8],[8,1],[1,0])",
+    "original_group_layout": "BlockedLayout([1,1,4],[4,1,8],[8,1,1],[2,1,0])",
+    "selected_model_constants": {
+      "dims": 2560,
+      "low": 320,
+      "streams": 4
+    },
+    "shared_BF16_tile_bytes": 8192,
+    "shared_four_channel_load_alignment_bytes": 8,
+    "shared_lifetime": "Prior MMA/stage readers retire; all BF16 pairs publish; blocked readers retire before next stream stages",
+    "stream_count_constants": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "vector_wave_columns": 32,
+    "vector_waves": 4
+  },
+  "decode_constants": {
+    "actual_original_generated_decode_producer_identity_accepted": false,
+    "down_BM_BN_warps_stages": [
+      16,
+      64,
+      4,
+      3
+    ],
+    "existing_packed_padded_weights_scalar_norm_producers_MMA_mix_and_async_stage_mapping_remain": true,
+    "rounded_F32_boundaries": "Explicit ordered PSS addition, normalization multiplies, gate product and stream addition",
+    "selected_dims_streams_low": [
+      2560,
+      4,
+      320
+    ],
+    "selected_down_injection": [
+      0,
+      1
+    ],
+    "selected_down_slices": 32,
+    "up_BM_DB_warps_stages": [
+      16,
+      32,
+      4,
+      3
+    ]
+  },
+  "fused_write_norm": {
+    "alignment": "Existing two-byte BF16/four-byte F32 fallback; H/HOUT/NORMED alignment16",
+    "complete_producers": [
+      "branch",
+      "ordered F32 partials",
+      "ordered weighted BF16/F32 slots",
+      "raw H",
+      "F32 scale"
+    ],
+    "mask": "Whole-vector live test before pointer formation; admitted D divisible by256",
+    "numerical_stages": "Per-channel ascending F32 partial add/slot FMA, BF16 branch and residual FMA, original PSS square-FMA and ordered totals/inverse/group sums",
+    "packed_outputs": [
+      "HOUT",
+      "NORMED"
+    ]
+  },
+  "generated_resource_footprint_accepted": false,
+  "historical_qualification_receipts_modified": false,
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/MiaAI-TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "loose_local_original_HC_cache_discovery": "No matching TTGIR/PTX/JSON files; includes no-ignore discovery; archives not read or modified",
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original_bodies": [
+    "hc_upmix._upmix/prefill_upmix",
+    "hc_fused._write_norm/write_norm",
+    "qmm._qmm_hcdown/hc_down",
+    "qmm._qmm_upmix/hc_upmix",
+    "forward.hc_block/_readout_fused/_readout_plain"
+  ],
+  "original_source": [
+    {
+      "bytes": 4164,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/hc_upmix.py",
+      "sha256": "e2d0a75c4b080e511fdb14f67786b7b90a18c762b4644b45feefc8f1f7afb577"
+    },
+    {
+      "bytes": 3669,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/hc_fused.py",
+      "sha256": "0cedb247eb4269e218dc61eb7edabe56e19a54fb98120bd39c1c961bd8b95994"
+    },
+    {
+      "bytes": 18236,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/qmm.py",
+      "sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11"
+    },
+    {
+      "bytes": 31141,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+      "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+    }
+  ],
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "preceding_prefill_difference": "Gate/mix remained in MMA registers; only final F32 mixed tile exchanged for original ordered group sums",
+  "preserved": [
+    "Existing numerical K/MMA/scale/bias group order and BF16 boundaries",
+    "All current launch grids/thread counts and source shared declarations",
+    "Original model eligibility, startup byte checks, cached fallback and failed-drain refusal",
+    "Existing guard and borrowed span/stream completion lifetime",
+    "Generic admitted shape fallback and optional UP validity contract",
+    "Public ABI layouts, State, C17 scheduling/resource/metrics owners and HOST worker counts",
+    "Allocations, queues/events/waits and separate MTP/vision integration",
+    "Existing global two/four/eight/sixteen-byte BF16/F32 transport fallbacks",
+    "Historical source-bound GPU results and immutable artifacts"
+  ],
+  "private_transport_spdx": "MIT",
+  "reactive_ownership_host_gpu_workers_changed": false,
+  "remaining": [
+    "Actual original/native generated conversion addresses, synchronization, math/FTZ and full operand pipeline",
+    "Compiler acceptance, registers/spills, resource footprint/hazards and graph replay",
+    "Original byte self-check/fallback, generic geometry, STORE_UP and masked-row acceptance",
+    "Whole current model State/logit/token parity and matched repeated long-context prefill/decode performance",
+    "Remaining engine/frontend conversion and separate MTP/vision integration"
+  ],
+  "schema": 1,
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "targets": [
+    {
+      "bytes": 3677,
+      "path": "kernels/cuda/bf16_vector.cuh",
+      "sha256": "f1df1214c4553e127cc0cc4d57e253bb273eb8e93e4e198d0898fb58ee36a6b6"
+    },
+    {
+      "bytes": 7629,
+      "path": "kernels/cuda/hc_prefill_upmix.cu",
+      "sha256": "4f9efaf55dd506d2dd0ce888093a9af685b450506c7ce96a6aecd709f2b686e2"
+    },
+    {
+      "bytes": 9510,
+      "path": "kernels/cuda/hc_write_norm.cu",
+      "sha256": "9d1eee15b51c62be36d11b6b036724de987fc781344efe890dafc30292d35d55"
+    },
+    {
+      "bytes": 11549,
+      "path": "kernels/cuda/hc_fused.cu",
+      "sha256": "c2e78736816284034dc59d46754b215f286d7ea9614639f175474aa48ceb573d"
+    },
+    {
+      "bytes": 2027,
+      "path": "include/lie/cuda_hc_prefill.h",
+      "sha256": "10c64c4061906037f035543ae7bcd92c730eef2b99d01645e87b41d45e3e9657"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_engine_algorithmic_parity_accepted": false
+}

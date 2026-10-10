@@ -1,0 +1,25 @@
+{
+  "C17_reactive_State_ownership_changed": false,
+  "algorithmic_parity_accepted": false,
+  "base_commit": "27f29b7b5a0055158f065e4a82ddd63187e2fafc",
+  "branch": "feature/dgx-spark",
+  "builds_tests_preparation_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-HC-DECODE-TILED-SOURCE.md",
+  "files": 21,
+  "git_diff_name_command": {
+    "actual_exit_code": 0
+  },
+  "kind": "source_only_checkpoint",
+  "local_evidence": "evidence/native-hc-decode-tiled-source-r1",
+  "old_binary_qualification_applies": false,
+  "owned_hosts_tb_handles_leases_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "recorded_at": "2026-10-08T13:53:08.330163+00:00",
+  "schema": 1,
+  "source_ABI_layout_changed": true,
+  "source_audit": "third_party/tensorfold-hc-decode-tiled-source-audit.json",
+  "source_manifest_sha256": "e077aa5072b1e27941dafb28d6cb231b4501e544509999a9d518f6dbc3a5ca66",
+  "tests_deferred_by_owner": true,
+  "whole_changed_text_snapshot_bytes": 1365543,
+  "work": "Actual original HC decode tiled weight/parameter selection, raw operand mapping and omission of internal-only global UP/XS writes. Frontend remains separate."
+}

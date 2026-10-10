@@ -1,0 +1,77 @@
+{
+  "schema": "synapse-lie.ple-host-flow-source-audit.v1",
+  "scope": "Source inspection plus separately source-bound synthetic HOST controls; no actual model/GPU/performance claim",
+  "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_sha256": {
+    "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+    "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+    "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b"
+  },
+  "native_sha256": {
+    "src/io_pool.c": "f0cc3a5db8f2bb540bded1036c3d868f4108b8360f34b46cf3cbfc0c2866fbad",
+    "src/models/qwen_ple_pipeline.c": "98ba3be598ca95eebb4d971ae86f4331e40c2b25539e51d74f19c5b7a7a79508",
+    "src/affine4.c": "6963fffa82e45d416f35e0da6cf365b227ceafe904daffb5ee5d0ab6c5da7eb1",
+    "src/cuda_qwen_session.c": "607abefc92ec9a3479a447f80e5dd6b4d94fc0c3da8867b6bb09535b02f630da",
+    "tools/cuda-bench.c": "5a416a9aefbf2c78e4017bde3a1abbb2cc98101cf6708c77707d598e926438eb",
+    "include/lie/weights.h": "00075fbedb92cf93d5d0176cf7e96e0121ca713f7a790cd2828dc5d58291c94a"
+  },
+  "findings": [
+    {
+      "id": "raw-to-pinned-copy",
+      "original": {
+        "path": "src/tensorfold/families/qwen4_exp/cuda/forward.py",
+        "line": 298,
+        "behavior": "gather allocates raw arrays, then copies words/scales/biases into pinned HOST buffers before three nonblocking device copies"
+      },
+      "native": {
+        "path": "src/cuda_qwen_session.c",
+        "line": 156,
+        "behavior": "completed shared raw rows are copied into owned pinned current staging"
+      },
+      "decision": "The raw-to-pinned step exists in both paths. The preceding description of an automatically additional native copy was incorrect. Five complete synthetic staging boundaries match per compiler, using unchanged original method; whole allocation/layout/transfer placement remains open."
+    },
+    {
+      "id": "shared-table-gather-pool",
+      "original": {
+        "path": "src/tensorfold/families/qwen4_exp/host_table.py",
+        "line": 94,
+        "behavior": "one lazy sixteen-worker gather pool per table, shared by synchronous ordinary gathers and the one-worker ReadAhead future executor"
+      },
+      "native": {
+        "path": "src/models/qwen_ple_pipeline.c",
+        "behavior": "one single-worker future queue and one shared lazy W-worker gather pool per table, with ordinary/current reads offloaded onto a separate direct dispatch queue"
+      },
+      "decision": "Pool sharing, lazy worker bound and inline n<1024/W1 choice are restored. One additional direct worker keeps I/O off the inference creator. Exact task partition and whole model performance remain open."
+    },
+    {
+      "id": "row-gather-algorithm",
+      "original": {
+        "path": "src/tensorfold/families/qwen4_exp/host_table.py",
+        "line": 94,
+        "behavior": "group destination indices by underlying file in file order; preserve repeated rows; split each file into max(1,min(16,len(at)//512)) balanced parts for n>=1024; each item copies words/scales/biases"
+      },
+      "native": {
+        "path": "src/affine4.c",
+        "line": 174,
+        "behavior": "heap-sort selected rows by shard/local row; coalesce adjacent unique rows; dispatch separate component reads in a bounded one-MiB window, scatter repeats back"
+      },
+      "decision": "Algorithms differ despite equal selected bytes. Original uncoalesced per-file balanced parts and mapped source access must replace this selected PLE gather path before whole algorithm acceptance."
+    },
+    {
+      "id": "transfer-order-and-memory",
+      "original": {
+        "path": "src/tensorfold/families/qwen4_exp/cuda/forward.py",
+        "line": 454,
+        "behavior": "wait for previous pinned consumers, upload IDs and stage PLE rows before numerical forward"
+      },
+      "native": {
+        "path": "src/cuda_qwen_session.c",
+        "behavior": "reactive current gathers and per-layer graph demand/transfer with explicit event retirement; fixed raw/scratch pools and per-session pinned staging"
+      },
+      "decision": "Whole transfer placement, physical allocations and batching need direct actual-model evidence; existing numerical/selected launch comparisons do not close these boundaries."
+    }
+  ],
+  "algorithmic_parity_accepted": false,
+  "performance_comparison_ready": false
+}

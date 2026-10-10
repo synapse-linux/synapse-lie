@@ -1,0 +1,47 @@
+{
+  "schema": "synapse-lie.mlx-bf16-guard-build.v1",
+  "date": "2026-10-09",
+  "checkpoint": "9abb55bc8d1a65dfbbdb9ebc0fd51f38cfd1410f",
+  "scope": "Dedicated .158 CUDA compilation of the final QSA BF16 guard and preparation BF16-promotion source; no model or benchmark run",
+  "host": "paperboy@192.168.5.158",
+  "remote_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark",
+  "lease_device_inode": [66306, 35395086],
+  "source_sha256": {
+    "qsa_score_before": "e29830b16fd1b35d98391faf60eb8eaa5617555e81735dc62a8f0f96662b2c2c",
+    "qsa_score_after": "5978d5c520736e730b5c17e506b37b6b8a915f2c6985bd11b2dbce3d5c9ca148",
+    "attn_prep_before": "76e215c9234806059eaa5563aecfd014712d1713990aa61a249b92e1a284db2e",
+    "attn_prep_after": "545bbb5da514e64230c0b58405696e2090963b9bf215288f03d308be6df76027"
+  },
+  "command": "cmake --build build/modelopt-source-c5a0f0dd --target synapse-lie-bench --parallel 2, with CUDA_VISIBLE_DEVICES=-1 under tools/spark-run.py",
+  "exit_codes": {
+    "initial_supervisor": 2,
+    "initial_child": 2,
+    "corrected_supervisor": 0,
+    "corrected_child": 0,
+    "cmake_build": 0,
+    "independent_postflight": 0
+  },
+  "initial_failure": "scp staged the capsule as capsules/capsule; build.py was not found, and the remote source hashes remained unchanged",
+  "generated_sha256": {
+    "synapse_lie_bench": "085f0fd70cb2eea3cd118c8bfa20222b38c87737ee0fe04f5336d800425c7432"
+  },
+  "thermal_and_closure": {
+    "build_observations": 8,
+    "thermal_violations": 0,
+    "max_gpu_c": 42.0,
+    "gpu_client_samples": 0,
+    "owned_live_processes_two_scans": [0, 0],
+    "lease_free": true,
+    "independent_source_and_binary_hash_match": true
+  },
+  "local_evidence": {
+    "directory": "evidence/mlx-bf16-guard-build-r1",
+    "initial_result_sha256": "322b842b2f0572d7fac32506cd395a076d066a5bea4077b64c524ad743cb60b1",
+    "corrected_result_sha256": "d59415ddd513b069cb1054d776569a4f4e65a769d32d670a5e5da0a247737d69",
+    "corrected_command_log_sha256": "4384de35791575479040ca0a4ff6157bdbeb8585b6cf2700402e6861b28cf854",
+    "corrected_observations_sha256": "12b2a28f27f9eec422ffc3f888fa7e57bc5c8b24adf4b238b1916c88b13d90a4",
+    "postflight_sha256": "6c521365d5c598f83b3847816635d7ad0e08aeb86dba7391f87e2fe4dd2ab5f5",
+    "build_receipt_sha256": "2be492ec5785cf12147a8345b8845e974ea9444b16d9842bb44a7c595c96b824"
+  },
+  "limitations": "Only the two changed CUDA sources were hash-pinned against the remote base. The reused CMake tree retains its previous configured build label. No GPU model, fault, State/logit or performance evidence follows from compilation."
+}

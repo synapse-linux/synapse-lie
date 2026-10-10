@@ -1,0 +1,22 @@
+{
+  "C17_ABI_State_reactive_ownership_changed": false,
+  "base_commit": "0fbe2ed37845e1beafb5570e2f75f373584b8eea",
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "files": 7,
+  "frontend_completion_excluded_from_prepared_ID_engine_conversion": true,
+  "generated_code_identity_accepted": false,
+  "kind": "source_only_checkpoint",
+  "local_evidence": "evidence/native-qmm-expert-selected-source-r1",
+  "owned_hosts_tb_handles_leases_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "production_numerical_source_changed": false,
+  "recorded_at": "2026-10-08T15:29:26.992628+00:00",
+  "schema": 1,
+  "source_audit": "third_party/tensorfold-qmm-expert-selected-source-audit.json",
+  "source_manifest_sha256": "aff15fce91609c46f2e6aea68c50c6579a78aa6ba960b3f15ec3b43974e3e201",
+  "tested": false,
+  "tests_deferred_by_owner": true,
+  "whole_algorithmic_parity_accepted": false,
+  "whole_changed_text_snapshot_bytes": 822423
+}

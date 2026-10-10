@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "verified_ns": 1791077830438801837,
+  "archive_sha256": "28956530b495831cd978f102779a942d4a2546710e33f17c7939b8d08fefb519",
+  "archive_bytes": 20351349,
+  "files_verified": 2921,
+  "owned_identities_absent": 393,
+  "owned_identities_absent_including_collector": 394
+}

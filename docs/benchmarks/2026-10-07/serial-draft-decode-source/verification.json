@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T17:04:26.053040+00:00",
+  "branch": "feature/dgx-spark",
+  "parent_checkpoint": "1cc8f9a2cbc8a3c037dc51aff6eded8a28f0db7c",
+  "scope": "Actual shared C17 original absorb/chained draft and serial_decode/mtp_decode outer control, full keep/grammar/output order, callback stop, returned/committed prefixes and end-clock-before-final-unused-absorb; source only",
+  "original_tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_license": "Apache-2.0 with retained MIT and third-party notices; see LICENSE, NOTICE, LICENSES",
+  "original_reference_sha256": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "74b59811a5ebc3c28e7fc89f8f189854b6ca6d44392a98394950b24ba3c1b8e7",
+    "LICENSES/MIT.txt": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e",
+    "src/tensorfold/families/qwen4_exp/cuda/state.py": "e37bdf97b2b04d2ad53242394a575bad4af3a4cc6ffd6d1e6189db0653d6868c",
+    "src/tensorfold/families/qwen4_exp/cuda/gdn.py": "7f4f7deed17e0d0e764828a543be29b140476714f0f85992507a8b2dfd31f0a6",
+    "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+    "src/tensorfold/families/qwen4_exp/cuda/decode.py": "9415e0a5a463245266dedc441f69720ec8aea0a784306db8cc268197835633f0",
+    "src/tensorfold/families/qwen4_exp/cuda/engine.py": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d",
+    "src/tensorfold/families/qwen4_exp/cuda/graphs.py": "dc8b583b55e8c9bbc21b0100c0a24c68747027551ce52dc60e2db69508be647f",
+    "src/tensorfold/families/qwen4_exp/cuda/mtp.py": "f30169ad2053e17d557bb84b40f11be240ec70a63ce6a2f2ec996380ec08abd7",
+    "src/tensorfold/cuda/markers.py": "6bacc2d9536a4339cd16d1066d54efb84d1c5eec41aa875283f3e8bc603e6f24",
+    "src/tensorfold/engine/prefill_plan.py": "28f917f14f9e33ffa4e88c4ec81267bde99cb1520633e9718f3a14d1d7625c1d",
+    "src/tensorfold/cuda/sampling.py": "3b1ca5ff6f034a97dc0166fdc525d81c928c96d2b09d18f04b7e58c4e8ffdd7b",
+    "src/tensorfold/cuda/logprobs.py": "bc1681e7c53a6a322cb3b12ff0c3a208b17456662d84a822279de49e84ee3d42",
+    "src/tensorfold/engine/probabilities.py": "5dd98df214ee4a477db38f7503d79b3eac153e2c1e0a356e513c56428741bb90"
+  },
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "sdk_initialized": false,
+  "gpu_run": false,
+  "model_payload_read": false,
+  "performance_qualified": false,
+  "original_sample_rows_single_all_main_windows_source_selected": true,
+  "original_first_token_and_final_remember_order_source_selected": true,
+  "original_serial_none_mask_after_forward_source_selected": true,
+  "original_speculative_chain_grammar_before_forward_source_selected": true,
+  "original_direct_capture_prefix_before_commit_source_selected": true,
+  "original_full_keep_grammar_overshoot_advance_source_selected": true,
+  "actual_existing_consumer_completion_retirement_source_present": true,
+  "partial_profile_reservation_and_reply_holds_source_present": true,
+  "complete_draft_decode_last_absorb_timing_source_selected": true,
+  "original_confidence0_mapped_or_all_source_selected": true,
+  "original_initial_packet_full_positive_top_k0_source_selected": true,
+  "original_lazy_device_map_host_frontier_source_selected": true,
+  "original_initial_draft_before_eos_count1_source_selected": true,
+  "original_serial_vs_mtp_advance_output_order_source_selected": true,
+  "original_callback_stop_and_hidden_overshoot_source_selected": true,
+  "original_device_sync_and_clock_before_final_absorb_source_selected": true,
+  "same_queue_final_scratch_eligibility_with_retained_source_present": true,
+  "actual_decode_consumer_holds_and_callback_reentry_refusal_present": true,
+  "whole_engine_algorithmic_parity_verified": false,
+  "independent_no_draft_fallback_selected": false,
+  "original_synthetic_prompt_warm_selected": false,
+  "complete_request_graph_client_selected": false,
+  "new_queue_worker_completion_event": false,
+  "remaining": [
+    "Complete lazy independent serial fallback, original synthetic warm/reset and actual constructor/request/client/default selection",
+    "One grouped coherent build/focused actual-controller lifetime/fault/order/alias/cancel/partial-close controls, CTest/ASan/UBSan",
+    "Installed original SDK/tokenizer/LSE artifacts and Torch graph differences under fresh admission",
+    "Actual original-weight full State/logit/token/grammar/failure parity",
+    "Matched repeated original/native performance",
+    "Terminal Bench last"
+  ],
+  "source_read_and_patch_observations": [
+    {
+      "kind": "previous_goal_turn",
+      "classification": "progress",
+      "evidence": "evidence/local-cleanup-r1/result.json",
+      "actual_cleanup_exit_code": 0,
+      "net_freed_GiB": 22.223,
+      "source_preserved_exact": true
+    },
+    {
+      "kind": "retained_cleanup_failure",
+      "evidence": "evidence/local-cleanup-r1/failed-r1-result.json",
+      "actual_exit_code": 125,
+      "cause": "Open own retained cleanup log was unnecessarily treated as a conflicting build/evidence process reference; corrected scope, rerun succeeded; no deletion in failed attempt"
+    },
+    {
+      "kind": "apply_patch_failure",
+      "os_exit_code": null,
+      "tool_error": "invalid patch: multiple operations target src/cuda_qwen_serial.c",
+      "source_mutated": false,
+      "recovery": "Combined the two hunks under one file operation and applied successfully"
+    },
+    {
+      "kind": "source_review_changes",
+      "detail": "Frozen committed count, exact own main/draft/source teardown, callback refusal even for failed-state release APIs, child-aware family scratch preflight, same-queue final eligibility retaining actual source"
+    },
+    {
+      "kind": "scope",
+      "compiled": false,
+      "tests_run": false,
+      "sanitizers_run": false,
+      "sdk_initialized": false,
+      "gpu_run": false,
+      "model_payload_read": false,
+      "remote_activity": false,
+      "no_peer_artifact_import": true
+    },
+    {
+      "kind": "preserved_prior_source_observations",
+      "evidence": "evidence/serial-sample-dev-r1/source-observations.json"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T11:59:30.869947+00:00",
+  "branch": "feature/dgx-spark",
+  "parent_checkpoint": "4d39906eb84f64496d51d2cf1b7530cbf1de777f",
+  "scope": "Original selected MLX world1 draft default/prefix/file/ALL, unmapped initial sampler and depth0..15; source only",
+  "original_tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_license": "Apache-2.0 with retained MIT and third-party notices; see LICENSE, NOTICE, LICENSES",
+  "original_reference_sha256": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "74b59811a5ebc3c28e7fc89f8f189854b6ca6d44392a98394950b24ba3c1b8e7",
+    "LICENSES/MIT.txt": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e",
+    "src/tensorfold/families/qwen4_exp/cuda/weight_types.py": "41585ad8c4688d01f372f75c4495ad224d067fa0d66343a8ae9e2c1148fe1553",
+    "src/tensorfold/families/qwen4_exp/cuda/weights.py": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6",
+    "src/tensorfold/families/qwen4_exp/cuda/mtp.py": "f30169ad2053e17d557bb84b40f11be240ec70a63ce6a2f2ec996380ec08abd7",
+    "src/tensorfold/families/qwen4_exp/cuda/decode.py": "9415e0a5a463245266dedc441f69720ec8aea0a784306db8cc268197835633f0",
+    "src/tensorfold/families/qwen4_exp/cuda/engine.py": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d"
+  },
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "sdk_initialized": false,
+  "gpu_run": false,
+  "model_payload_read": false,
+  "performance_qualified": false,
+  "prepared_controls": [
+    "tests/test_token_ids.c",
+    "tests/test_qwen_draft_weights.c",
+    "tests/test_qwen_collective.c"
+  ],
+  "admission_boundaries": [
+    "ASCII integer tables <=16MiB and <=1048576 input IDs",
+    "Negative physical IDs and deprecated float literals explicitly unsupported",
+    "Selected physical vocabulary <=1048576; empty clipped selection refused"
+  ],
+  "remaining": [
+    "Original dedicated SingleEngine/twin and remaining constructor/startup source",
+    "One grouped coherent build/focused CTest/ASan/UBSan",
+    "Installed original SDK/tokenizer/LSE artifacts under fresh admission",
+    "Actual original-weight State/logit/token/grammar/failure parity",
+    "Matched repeated original/native performance",
+    "Terminal Bench last"
+  ],
+  "source_read_and_patch_observations": [
+    {
+      "kind": "missing_guessed_read_paths",
+      "paths": [
+        "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/weight_types.py",
+        "src/draft_sampler.c",
+        "src/draft_initial_sampler.c",
+        "src/cuda_qwen_mtp.c",
+        "tests/test_draft_weights.c"
+      ],
+      "details": "Read-only discovery warnings retained from compound tool reads. The read ending in the tests/test_draft_weights.c rg returned command exit2; earlier compound reads ended exit0. Authoritative paths were then found with rg --files."
+    },
+    {
+      "kind": "failed_source_patch",
+      "tool": "apply_patch",
+      "exit_code": null,
+      "tool_status": "error",
+      "details": "Client options patch verification failed at a redundant trailing static void usage(void) anchor; no patch mutation was applied. This is a tool verification error, not a compiler/test/process exit. Corrected patch follows."
+    },
+    {
+      "kind": "missing_guessed_read_path",
+      "path": "third_party/tensorfold-v061-path/source.json",
+      "command_exit": 2,
+      "details": "Read-only sed discovery failed; rg --files found the authoritative manifest.json. No source mutation or build/test failure."
+    }
+  ]
+}

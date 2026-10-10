@@ -1,0 +1,198 @@
+// SPDX-License-Identifier: MIT AND Apache-2.0
+// Copyright (c) 2026 TensorFold contributors.
+// Selected numerical port from 191188075bca56a7c71074a79375eb4c1cb22e1c.
+// Complete prefill tile dispatch/bounds from v0.6.1 at
+// 17c73e189f5e6a5304cda7ea37f086f9c49b4788; source-only, unqualified.
+// See third_party/TensorFold-LICENSE and third_party/tensorfold-v061-path/
+// LICENSE, LICENSES/MIT.txt and NOTICE. C launch wrappers are LIE-owned (MIT).
+// Prefill: w = bf16(fma(q, s, b)), one fp32 chain over K; chunk-invariant bits, not decode's (replies prefill again).
+
+#include "qmm_internal.cuh"
+#include <algorithm>
+#include <cuda_bf16.h>
+#include <cuda_runtime.h>
+
+#include "qmm_frag.cuh"
+
+namespace {
+
+using namespace qmm_frag;
+
+// Tile shapes: BM rows by BN columns a block, WM x WN warps, each warp (BM / WM) x (BN / WN).
+template <int GS, int BM, int BN, int WM, int WN, int STAGES>
+struct Tile {
+    static constexpr int THREADS = WM * WN * 32;
+    static constexpr int MT = BM / WM / 16;               // m16 tiles a warp
+    static constexpr int NT = BN / WN / 8;                // n8 tiles a warp
+    static constexpr int ROW = GS * 2;                    // bytes of one input row a group
+    static constexpr int CHUNKS = ROW / 16;
+    static constexpr int X = BM * ROW;                    // stage bytes: inputs,
+    static constexpr int W = BN * GS / 2;                 // weights,
+    static constexpr int S = BN * 2;                      // scales and biases (bf16)
+    static constexpr int STAGE = X + W + 2 * S;
+    static constexpr int SMEM = STAGES * STAGE;
+};
+
+__device__ __forceinline__ uint32_t fma2(uint32_t a, uint32_t b, uint32_t c) {
+    uint32_t d;
+    asm("fma.rn.bf16x2 %0, %1, %2, %3;\n" : "=r"(d) : "r"(a), "r"(b), "r"(c));
+    return d;
+}
+
+template <int GS, int BM, int BN, int WM, int WN, int STAGES, bool F32, bool GUARDED=false>
+__global__ void __launch_bounds__(WM * WN * 32) prefill_kernel(
+        const __nv_bfloat16* __restrict__ x, const uint32_t* __restrict__ w, const __nv_bfloat16* __restrict__ scales,
+        const __nv_bfloat16* __restrict__ biases, void* __restrict__ out, int M, int N, int K, int npad, int ldx,
+        int group, const unsigned *guard) {
+    if constexpr (GUARDED) { if (*guard) return; }
+    using T = Tile<GS, BM, BN, WM, WN, STAGES>;
+    extern __shared__ __align__(128) unsigned char buf[];
+    const int tid = threadIdx.x, lane = tid & 31, warp = tid >> 5;
+    const int wm = warp / WN, wn = warp % WN;
+    const int KG = K / GS, per = KG, g0 = 0;
+    const int2 at = tile_of(blockIdx.x, M, N, BM, BN, group);
+    const int m0 = at.x, n0 = at.y;
+
+    auto stage = [&](int s) { return buf + s * T::STAGE; };
+    // one group's inputs, weights, scales and biases into stage s
+    auto load = [&](int s, int g) {
+        unsigned char* p = stage(s);
+        for (int c = tid; c < BM * T::CHUNKS; c += T::THREADS) {
+            const int r = c / T::CHUNKS, ch = c % T::CHUNKS;
+            const int row = min(m0 + r, M - 1);
+            cp16z(p + r * T::ROW + swz<T::CHUNKS>(r, ch) * 16, x + static_cast<size_t>(row) * ldx + g * GS + ch * 8,
+                  m0 + r < M);
+        }
+        unsigned char* pw = p + T::X;
+        constexpr int TILE_BYTES = 64 * GS / 2;           // one stored 64-column tile's group block
+        for (int c = tid; c < T::W / 16; c += T::THREADS) {
+            const int t = c / (TILE_BYTES / 16), off = c % (TILE_BYTES / 16);
+            const size_t tile = static_cast<size_t>(n0 / 64 + t) * KG + g;
+            if (n0 + t * 64 < npad)                       // original bound for 256-wide final blocks
+                cp16(pw + c * 16, reinterpret_cast<const unsigned char*>(w) + tile * TILE_BYTES + off * 16);
+        }
+        unsigned char* ps = pw + T::W;
+        for (int c = tid; c < 2 * (T::S / 16); c += T::THREADS) {
+            const int which = c / (T::S / 16), off = c % (T::S / 16);
+            const __nv_bfloat16* src = (which ? biases : scales) + static_cast<size_t>(g) * npad + n0 + off * 8;
+            if (n0 + off * 8 < npad) cp16(ps + which * T::S + off * 16, src);
+        }
+    };
+
+    float acc[T::MT][T::NT][4];
+#pragma unroll
+    for (int i = 0; i < T::MT; ++i)
+#pragma unroll
+        for (int j = 0; j < T::NT; ++j)
+#pragma unroll
+            for (int e = 0; e < 4; ++e) acc[i][j][e] = 0.0f;
+#pragma unroll
+    for (int s = 0; s < STAGES - 1; ++s) {
+        if (s < per) load(s, g0 + s);
+        commit();
+    }
+    for (int it = 0; it < per; ++it) {
+        wait<STAGES - 2>();
+        __syncthreads();
+        const int next = it + STAGES - 1;
+        if (next < per) load(next % STAGES, g0 + next);
+        commit();
+        const unsigned char* p = stage(it % STAGES);
+        const uint32_t* pw = reinterpret_cast<const uint32_t*>(p + T::X);
+        const uint16_t* ps = reinterpret_cast<const uint16_t*>(p + T::X + T::W);
+        uint32_t words[T::NT][GS / 32], sv[T::NT], bv[T::NT];
+#pragma unroll
+        for (int j = 0; j < T::NT; ++j) {
+#pragma unroll
+            for (int v = 0; v < GS / 32; ++v) words[j][v] = pw[((wn * T::NT + j) * 32 + lane) * (GS / 32) + v];
+            const int col = wn * (BN / WN) + j * 8 + (lane >> 2);             // this lane's B-fragment column
+            sv[j] = ps[col] * 0x10001u;                                       // (s, s) and (b, b) as bf16 pairs
+            bv[j] = ps[BN + col] * 0x10001u;
+        }
+#pragma unroll
+        for (int kt = 0; kt < GS / 16; ++kt) {
+            uint32_t a[T::MT][4];
+#pragma unroll
+            for (int i = 0; i < T::MT; ++i) {
+                const int r = wm * (BM / WM) + i * 16 + (lane & 7) + ((lane >> 3) & 1) * 8;
+                const int ch = kt * 2 + (lane >> 4);
+                ldmatrix4(a[i], p + r * T::ROW + swz<T::CHUNKS>(r, ch) * 16);
+            }
+#pragma unroll
+            for (int j = 0; j < T::NT; ++j) {
+                const uint32_t b0 = fma2(pair(words[j][kt / 2], (kt & 1) * 8), sv[j], bv[j]);
+                const uint32_t b1 = fma2(pair(words[j][kt / 2], (kt & 1) * 8 + 4), sv[j], bv[j]);
+#pragma unroll
+                for (int i = 0; i < T::MT; ++i) mma(acc[i][j], a[i], b0, b1);
+            }
+        }
+    }
+    wait<0>();
+    __syncthreads();
+#pragma unroll
+    for (int i = 0; i < T::MT; ++i)
+#pragma unroll
+        for (int j = 0; j < T::NT; ++j) {
+            const int col = n0 + wn * (BN / WN) + j * 8 + (lane & 3) * 2;
+#pragma unroll
+            for (int h = 0; h < 2; ++h) {
+                const int row = m0 + wm * (BM / WM) + i * 16 + (lane >> 2) + h * 8;
+                if (row >= M) continue;
+                const float v0 = acc[i][j][2 * h], v1 = acc[i][j][2 * h + 1];
+                if (F32) {
+                    float* dst = reinterpret_cast<float*>(out) + static_cast<size_t>(row) * N + col;
+                    if (col < N) dst[0] = v0;
+                    if (col + 1 < N) dst[1] = v1;
+                } else {
+                    __nv_bfloat16* dst = reinterpret_cast<__nv_bfloat16*>(out) + static_cast<size_t>(row) * N + col;
+                    if (col + 1 < N && (N & 1) == 0)
+                        *reinterpret_cast<__nv_bfloat162*>(dst) = __floats2bfloat162_rn(v0, v1);
+                    else {
+                        if (col < N) dst[0] = __float2bfloat16_rn(v0);
+                        if (col + 1 < N) dst[1] = __float2bfloat16_rn(v1);
+                    }
+                }
+            }
+        }
+}
+
+template <int BM,int BN,int WM,int WN,int STAGES,bool F32,bool GUARDED=false>
+lie_status launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,lie_error *e,const unsigned *guard=nullptr) {
+    using T=Tile<32,BM,BN,WM,WN,STAGES>;
+    auto kernel=prefill_kernel<32,BM,BN,WM,WN,STAGES,F32,GUARDED>;
+    lie_status result=lie_qmm_configure(a,reinterpret_cast<const void *>(kernel),T::SMEM,e);
+    if(result!=LIE_OK)return result;
+    const int M=a.m,N=a.n,K=a.k;
+    int row_tiles=(M+BM-1)/BM;
+    int group=std::max(1,std::min(row_tiles,static_cast<int>((12LL<<20)/(static_cast<long long>(BM)*K*2))));
+    kernel<<<row_tiles*((N+BN-1)/BN),T::THREADS,T::SMEM,static_cast<cudaStream_t>(a.stream)>>>(
+        static_cast<const __nv_bfloat16*>(a.x.data),static_cast<const uint32_t*>(a.words.data),
+        static_cast<const __nv_bfloat16*>(a.scales.data),static_cast<const __nv_bfloat16*>(a.biases.data),
+        a.output.data,M,N,K,static_cast<int>(s.padded_n),static_cast<int>(a.input_stride),group,guard);
+    return lie_qmm_cuda_result(cudaGetLastError(),e);
+}
+template <bool F32, bool GUARDED=false>
+lie_status dispatch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,lie_error *e,const unsigned *guard=nullptr) {
+    switch (a.tile) {
+    case 0:return launch<128,128,2,4,3,F32,GUARDED>(a,s,e,guard);
+    case 1:return launch<64,128,1,4,4,F32,GUARDED>(a,s,e,guard);
+    case 2:return launch<128,64,2,2,4,F32,GUARDED>(a,s,e,guard);
+    case 3:return launch<64,64,1,4,4,F32,GUARDED>(a,s,e,guard);
+    case 5:return launch<128,128,2,2,3,F32,GUARDED>(a,s,e,guard);
+    case 6:return launch<128,128,2,2,4,F32,GUARDED>(a,s,e,guard);
+    case 7:return launch<128,256,2,4,3,F32,GUARDED>(a,s,e,guard);
+    case 8:return launch<64,256,1,4,4,F32,GUARDED>(a,s,e,guard);
+    case 9:return launch<128,128,2,2,2,F32,GUARDED>(a,s,e,guard);
+    case 10:return launch<64,128,1,2,2,F32,GUARDED>(a,s,e,guard);
+    case 11:return launch<128,256,2,4,2,F32,GUARDED>(a,s,e,guard);
+    default:return launch<128,128,2,4,4,F32,GUARDED>(a,s,e,guard);
+    }
+}
+} // namespace
+lie_status lie_qmm_prefill_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,lie_error *e) {
+    return a.output_f32?dispatch<true>(a,s,e):dispatch<false>(a,s,e);
+}
+
+lie_status lie_qmm_prefill_guarded_launch(const lie_cuda_qmm_args& a,const lie_cuda_qmm_sizes& s,const unsigned *guard,lie_error *e) {
+    return a.output_f32?dispatch<true,true>(a,s,e,guard):dispatch<false,true>(a,s,e,guard);
+}

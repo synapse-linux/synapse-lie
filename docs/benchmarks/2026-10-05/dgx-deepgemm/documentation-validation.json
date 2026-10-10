@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "scope": "Documentation and static source inspection only",
+  "exit_code": 0,
+  "local_links_verified": 6,
+  "source_verification_exit_code": 0,
+  "verified_files": 26,
+  "verified_git_blobs": 17,
+  "dispatch_checks": 12,
+  "git_diff_check_exit_code": 0,
+  "gpu_run": false,
+  "performance_measured": false
+}

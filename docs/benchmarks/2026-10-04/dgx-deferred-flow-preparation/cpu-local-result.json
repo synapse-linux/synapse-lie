@@ -1,0 +1,78 @@
+{
+  "scope": "CPU-only GPU qualification preparation, catalogue fixtures and unchanged reactive flow contracts",
+  "started_ns": 1791144721425445678,
+  "commands": [
+    {
+      "variant": "debug",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+        "--parallel",
+        "2",
+        "--target",
+        "test-linear-layer",
+        "test-attn-layer",
+        "test-ple",
+        "test-qwen-graph-owner",
+        "test-model-io",
+        "test-hc-prompt",
+        "test-hc",
+        "test-qwen-model-weights",
+        "test-round",
+        "test-flow",
+        "test-generation"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "debug",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-debug-r2",
+        "--output-on-failure",
+        "-R",
+        "^(linear-layer-contract-cpu|attn-layer-contract-cpu|ple-contract-cpu|qwen-graph-owner-cpu|model-io-contract-cpu|hc-prompt-contract-cpu|hc-contract-cpu|qwen-model-weight-catalogue-cpu|reactive-round-cpu|reactive-flow|reactive-generation-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-asan-r1",
+        "--parallel",
+        "2",
+        "--target",
+        "test-linear-layer",
+        "test-attn-layer",
+        "test-ple",
+        "test-qwen-graph-owner",
+        "test-model-io",
+        "test-hc-prompt",
+        "test-hc",
+        "test-qwen-model-weights",
+        "test-round",
+        "test-flow",
+        "test-generation"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/hc-write-norm-asan-r1",
+        "--output-on-failure",
+        "-R",
+        "^(linear-layer-contract-cpu|attn-layer-contract-cpu|ple-contract-cpu|qwen-graph-owner-cpu|model-io-contract-cpu|hc-prompt-contract-cpu|hc-contract-cpu|qwen-model-weight-catalogue-cpu|reactive-round-cpu|reactive-flow|reactive-generation-cpu)$"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "ended_ns": 1791144726848805639,
+  "exit_code": 0
+}

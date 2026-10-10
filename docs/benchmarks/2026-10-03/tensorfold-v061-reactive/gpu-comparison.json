@@ -1,0 +1,65 @@
+{
+  "started_ns": 1791059715369922069,
+  "supervisor": {
+    "pid": 1116455,
+    "start_ticks": 75626412,
+    "group": 1116455,
+    "parent": 1116454,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/028fa7ca6f4db4fc",
+  "reactive_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f5831a6e60a3dcca",
+  "control_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82",
+  "numerical_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+  "exit_code": 0,
+  "errors": [],
+  "arms": [
+    {
+      "name": "zero-demand",
+      "exit_code": 0,
+      "exact_witnesses": 7,
+      "groups": 4,
+      "full_or_prefix": "prefix"
+    },
+    {
+      "name": "partial-demand",
+      "exit_code": 0,
+      "exact_witnesses": 7,
+      "groups": 4,
+      "full_or_prefix": "prefix"
+    },
+    {
+      "name": "reactive",
+      "exit_code": 0,
+      "exact_witnesses": 61,
+      "groups": 37,
+      "full_or_prefix": "full"
+    },
+    {
+      "name": "control",
+      "exit_code": 0,
+      "exact_witnesses": 61,
+      "groups": 37,
+      "full_or_prefix": "full"
+    }
+  ],
+  "scope": "C17 demand gates complete original numerical rounds; whole-batch selection; matched full-ID witnesses and CPU metadata separate from GPU evidence",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/028fa7ca6f4db4fc": 4,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f5831a6e60a3dcca": 328,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82": 321,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849
+  },
+  "binary_sha256": "cf0c0cc390f2ff8920dc11a5313e5115a67976e4b09e753754a1d52ca5df44c8",
+  "bridge_sha256": "6e5140238a182d39718dd991265b9dfeb7decb7f546fadd883ed2da798dbeadd",
+  "control_binary_sha256": "929d59e009f988a1088aadc23af62b30de4ef8b78b289723739ab5366a7493f9",
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791063535190898577
+}

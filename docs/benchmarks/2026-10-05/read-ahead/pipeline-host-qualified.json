@@ -1,0 +1,1421 @@
+{
+  "schema": "synapse-lie.ple-pipeline-host-qualification.v1",
+  "scope": "Synthetic sparse HOST I/O and fake CUDA ownership boundary only; no CPU model forward, GPU/model numerical or performance qualification",
+  "branch": "feature/dgx-spark",
+  "preceding_commit": "ec843fb3b34f1dc62d8f9c3785481171a43628af",
+  "exit_code": 0,
+  "source_sha256": {
+    "CMakeLists.txt": "9f5323ce289e6bb93c6140bf9992589aeeb820b8e29a9689d3de6ac813875a28",
+    "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+    "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+    "include/lie/io.h": "df004f5306e8f144fd5c8399d00736d075449413d2ce0995334df39dc1d5cab8",
+    "src/io.c": "f6a1200c08380379dff97a932558162e90658c18b825660e15f7fac59b107061",
+    "include/lie/wake.h": "0afea4dc10c8e15996617cf5125048c2b913a3afbad25ce9cef8eca4bcdd5d8d",
+    "src/wake.c": "0f5843cc02f80f60190c3d1a6270d4ce1baccaeca66cf71a0a84d165a7366c91",
+    "include/lie/qwen_ple_pipeline.h": "d7ea96971ad2b9c1d48c3d283d89c1b1e49312eb9743f39eba749dfaac489e5e",
+    "src/models/qwen_ple_pipeline.c": "d87034811b61e3dfc145638eb5e66da91bce5c0ac853a6edc8bd1ba0bc7cb89b",
+    "include/lie/generation.h": "86ec0c7e8149401b229aa516342d939c7a220de6e538720c01fc7de641f2197a",
+    "src/generation.c": "b7b00f06e5d059393979d6ef74a8c8028c930fc26ef3fc1cc3a4a7f7946dfe47",
+    "include/lie/cuda_qwen_session.h": "714aaa1873f5fbe3fd30d2803f4a90683daa51c699d6363d7d11cb90c0818328",
+    "src/cuda_qwen_session.c": "607abefc92ec9a3479a447f80e5dd6b4d94fc0c3da8867b6bb09535b02f630da",
+    "include/lie/cuda_qwen_execution.h": "72839b9a3326543d639fb3b1c301f3b8d48e1e3bf30d08827df16ab8ad437129",
+    "src/cuda_qwen_execution.c": "4c037e7d47714672bfbae3a28d03ac5158f7ee836d6506e96db2c33b99856461",
+    "src/models/qwen_ple_io.c": "24c4742cd8be3c30171a12b9a9af35bcbd695147c80303ffa8d0d5ab0a3ea52c",
+    "src/models/qwen_ple_weights.c": "2af10f1ede5cf6a7c1af47ef99a66aa72b52e70523bcda07a00b90f8c9cbcd9f",
+    "src/models/qwen_ngram.c": "94a9f26a15fc8527b50a335beafdbf207184f5277afa216db083775fc2bbc1b1",
+    "src/models/qwen_model_weights.c": "925e38e8bd2cf81bf8e165c70c39650d2222f9f497eec7896a2e1bb475efe217",
+    "tests/test_io.c": "0902a85ebf7b86265da454ee6dd2229871ba8e079ca534cc1d647fe43e2bbafa",
+    "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+    "tests/test_ple_pipeline.c": "b0725bd5a80cfdea8c97eff7665e27919b4018dcf81472a2c539649a666fa58b",
+    "tests/test_generation.c": "b60a0a0edb23ad3e1a95c75c4a4797e1e7f1344357406ece86c4884f406e53e4",
+    "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+    "tests/test_cuda_generation.c": "9c4d2980e7fc1906694f7170b7084a6d22017f3c7e32e947fa7ec24c90a6bf7f",
+    "tests/test_cuda_bench.c": "3e0f8b586e7420329e02be2ac363300f638efff663c42451197d6f2e97bb8e24",
+    "tests/cuda_session_stub/runtime.c": "8c70f3d9931265fc3dec98bcdbfc3e218c92da3e55586807232f1e6a91ad6759",
+    "tests/cuda_session_stub/cuda_runtime_api.h": "32d7c50bbd0caef6997da3131c94b9ef32e050212146862b3721bb3ef8dbc63e",
+    "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+    "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+    "tools/cuda-bench.c": "ca16dcdc100ca2b902a2d2ff0ef43010f8401583b7d596d7320c94da9de4b854",
+    "tools/check-read-ahead-original.py": "816cc23920ce53576894966c213011393b534d56c8e42565bb1187ab191af5a2",
+    "tools/check-ple-pipeline-original.py": "87133253f62d20f6cc310d34fa7287a093cef77bfe6e007047037d32ca359182",
+    "tools/run-ple-pipeline-host.py": "e6604de66dc3042ce14f428bbe4029826e105ade55abf2139fe31207dc63d4bc"
+  },
+  "sources_unchanged": true,
+  "matrices": [
+    {
+      "scope": "Synthetic HOST/STUB only; no GPU/model or performance qualification",
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-pipeline-host-r1",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-pipeline-host-r1",
+            "--target",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-pipeline-host-r1",
+            "--output-on-failure",
+            "-R",
+            "^(ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-pipeline-host-r1/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-pipeline-host-r1/debug-read-ahead-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-pipeline-host-r1/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-pipeline-host-r1/debug-pipeline-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-pipeline-host-r1",
+            "-DCMAKE_C_COMPILER=clang",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-pipeline-host-r1",
+            "--target",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-pipeline-host-r1",
+            "--output-on-failure",
+            "-R",
+            "^(ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-pipeline-host-r1/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-pipeline-host-r1/release-read-ahead-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-pipeline-host-r1/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-pipeline-host-r1/release-pipeline-original"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "focused_ctest_count": 7,
+      "source_sha256": {
+        "CMakeLists.txt": "9f5323ce289e6bb93c6140bf9992589aeeb820b8e29a9689d3de6ac813875a28",
+        "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+        "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+        "include/lie/io.h": "df004f5306e8f144fd5c8399d00736d075449413d2ce0995334df39dc1d5cab8",
+        "src/io.c": "f6a1200c08380379dff97a932558162e90658c18b825660e15f7fac59b107061",
+        "include/lie/wake.h": "0afea4dc10c8e15996617cf5125048c2b913a3afbad25ce9cef8eca4bcdd5d8d",
+        "src/wake.c": "0f5843cc02f80f60190c3d1a6270d4ce1baccaeca66cf71a0a84d165a7366c91",
+        "include/lie/qwen_ple_pipeline.h": "d7ea96971ad2b9c1d48c3d283d89c1b1e49312eb9743f39eba749dfaac489e5e",
+        "src/models/qwen_ple_pipeline.c": "d87034811b61e3dfc145638eb5e66da91bce5c0ac853a6edc8bd1ba0bc7cb89b",
+        "include/lie/generation.h": "86ec0c7e8149401b229aa516342d939c7a220de6e538720c01fc7de641f2197a",
+        "src/generation.c": "b7b00f06e5d059393979d6ef74a8c8028c930fc26ef3fc1cc3a4a7f7946dfe47",
+        "include/lie/cuda_qwen_session.h": "714aaa1873f5fbe3fd30d2803f4a90683daa51c699d6363d7d11cb90c0818328",
+        "src/cuda_qwen_session.c": "607abefc92ec9a3479a447f80e5dd6b4d94fc0c3da8867b6bb09535b02f630da",
+        "include/lie/cuda_qwen_execution.h": "72839b9a3326543d639fb3b1c301f3b8d48e1e3bf30d08827df16ab8ad437129",
+        "src/cuda_qwen_execution.c": "4c037e7d47714672bfbae3a28d03ac5158f7ee836d6506e96db2c33b99856461",
+        "src/models/qwen_ple_io.c": "24c4742cd8be3c30171a12b9a9af35bcbd695147c80303ffa8d0d5ab0a3ea52c",
+        "src/models/qwen_ple_weights.c": "2af10f1ede5cf6a7c1af47ef99a66aa72b52e70523bcda07a00b90f8c9cbcd9f",
+        "src/models/qwen_ngram.c": "94a9f26a15fc8527b50a335beafdbf207184f5277afa216db083775fc2bbc1b1",
+        "src/models/qwen_model_weights.c": "925e38e8bd2cf81bf8e165c70c39650d2222f9f497eec7896a2e1bb475efe217",
+        "tests/test_io.c": "0902a85ebf7b86265da454ee6dd2229871ba8e079ca534cc1d647fe43e2bbafa",
+        "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+        "tests/test_ple_pipeline.c": "b0725bd5a80cfdea8c97eff7665e27919b4018dcf81472a2c539649a666fa58b",
+        "tests/test_generation.c": "b60a0a0edb23ad3e1a95c75c4a4797e1e7f1344357406ece86c4884f406e53e4",
+        "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+        "tests/test_cuda_generation.c": "9c4d2980e7fc1906694f7170b7084a6d22017f3c7e32e947fa7ec24c90a6bf7f",
+        "tests/test_cuda_bench.c": "3e0f8b586e7420329e02be2ac363300f638efff663c42451197d6f2e97bb8e24",
+        "tests/cuda_session_stub/runtime.c": "8c70f3d9931265fc3dec98bcdbfc3e218c92da3e55586807232f1e6a91ad6759",
+        "tests/cuda_session_stub/cuda_runtime_api.h": "32d7c50bbd0caef6997da3131c94b9ef32e050212146862b3721bb3ef8dbc63e",
+        "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+        "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+        "tools/cuda-bench.c": "ca16dcdc100ca2b902a2d2ff0ef43010f8401583b7d596d7320c94da9de4b854",
+        "tools/check-read-ahead-original.py": "816cc23920ce53576894966c213011393b534d56c8e42565bb1187ab191af5a2",
+        "tools/check-ple-pipeline-original.py": "87133253f62d20f6cc310d34fa7287a093cef77bfe6e007047037d32ca359182",
+        "tools/run-ple-pipeline-host.py": "e6604de66dc3042ce14f428bbe4029826e105ade55abf2139fe31207dc63d4bc"
+      }
+    },
+    {
+      "scope": "Synthetic HOST/STUB only; no GPU/model or performance qualification",
+      "commands": [
+        {
+          "configuration": "san",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-pipeline-san-r1",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON",
+            "-DLIE_SANITIZERS=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-pipeline-san-r1",
+            "--target",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-pipeline-san-r1",
+            "--output-on-failure",
+            "-R",
+            "^(ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-pipeline-san-r1/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-pipeline-san-r1/san-read-ahead-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-pipeline-san-r1/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-pipeline-san-r1/san-pipeline-original"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "focused_ctest_count": 7,
+      "source_sha256": {
+        "CMakeLists.txt": "9f5323ce289e6bb93c6140bf9992589aeeb820b8e29a9689d3de6ac813875a28",
+        "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+        "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+        "include/lie/io.h": "df004f5306e8f144fd5c8399d00736d075449413d2ce0995334df39dc1d5cab8",
+        "src/io.c": "f6a1200c08380379dff97a932558162e90658c18b825660e15f7fac59b107061",
+        "include/lie/wake.h": "0afea4dc10c8e15996617cf5125048c2b913a3afbad25ce9cef8eca4bcdd5d8d",
+        "src/wake.c": "0f5843cc02f80f60190c3d1a6270d4ce1baccaeca66cf71a0a84d165a7366c91",
+        "include/lie/qwen_ple_pipeline.h": "d7ea96971ad2b9c1d48c3d283d89c1b1e49312eb9743f39eba749dfaac489e5e",
+        "src/models/qwen_ple_pipeline.c": "d87034811b61e3dfc145638eb5e66da91bce5c0ac853a6edc8bd1ba0bc7cb89b",
+        "include/lie/generation.h": "86ec0c7e8149401b229aa516342d939c7a220de6e538720c01fc7de641f2197a",
+        "src/generation.c": "b7b00f06e5d059393979d6ef74a8c8028c930fc26ef3fc1cc3a4a7f7946dfe47",
+        "include/lie/cuda_qwen_session.h": "714aaa1873f5fbe3fd30d2803f4a90683daa51c699d6363d7d11cb90c0818328",
+        "src/cuda_qwen_session.c": "607abefc92ec9a3479a447f80e5dd6b4d94fc0c3da8867b6bb09535b02f630da",
+        "include/lie/cuda_qwen_execution.h": "72839b9a3326543d639fb3b1c301f3b8d48e1e3bf30d08827df16ab8ad437129",
+        "src/cuda_qwen_execution.c": "4c037e7d47714672bfbae3a28d03ac5158f7ee836d6506e96db2c33b99856461",
+        "src/models/qwen_ple_io.c": "24c4742cd8be3c30171a12b9a9af35bcbd695147c80303ffa8d0d5ab0a3ea52c",
+        "src/models/qwen_ple_weights.c": "2af10f1ede5cf6a7c1af47ef99a66aa72b52e70523bcda07a00b90f8c9cbcd9f",
+        "src/models/qwen_ngram.c": "94a9f26a15fc8527b50a335beafdbf207184f5277afa216db083775fc2bbc1b1",
+        "src/models/qwen_model_weights.c": "925e38e8bd2cf81bf8e165c70c39650d2222f9f497eec7896a2e1bb475efe217",
+        "tests/test_io.c": "0902a85ebf7b86265da454ee6dd2229871ba8e079ca534cc1d647fe43e2bbafa",
+        "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+        "tests/test_ple_pipeline.c": "b0725bd5a80cfdea8c97eff7665e27919b4018dcf81472a2c539649a666fa58b",
+        "tests/test_generation.c": "b60a0a0edb23ad3e1a95c75c4a4797e1e7f1344357406ece86c4884f406e53e4",
+        "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+        "tests/test_cuda_generation.c": "9c4d2980e7fc1906694f7170b7084a6d22017f3c7e32e947fa7ec24c90a6bf7f",
+        "tests/test_cuda_bench.c": "3e0f8b586e7420329e02be2ac363300f638efff663c42451197d6f2e97bb8e24",
+        "tests/cuda_session_stub/runtime.c": "8c70f3d9931265fc3dec98bcdbfc3e218c92da3e55586807232f1e6a91ad6759",
+        "tests/cuda_session_stub/cuda_runtime_api.h": "32d7c50bbd0caef6997da3131c94b9ef32e050212146862b3721bb3ef8dbc63e",
+        "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+        "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+        "tools/cuda-bench.c": "ca16dcdc100ca2b902a2d2ff0ef43010f8401583b7d596d7320c94da9de4b854",
+        "tools/check-read-ahead-original.py": "816cc23920ce53576894966c213011393b534d56c8e42565bb1187ab191af5a2",
+        "tools/check-ple-pipeline-original.py": "87133253f62d20f6cc310d34fa7287a093cef77bfe6e007047037d32ca359182",
+        "tools/run-ple-pipeline-host.py": "e6604de66dc3042ce14f428bbe4029826e105ade55abf2139fe31207dc63d4bc"
+      }
+    }
+  ],
+  "focused_ctest_executions": 21,
+  "unchanged_original_comparisons": 15,
+  "original_comparison_receipts": [
+    {
+      "path": "evidence/ple-pipeline-host-r1/debug-pipeline-original/result.json",
+      "sha256": "f06e131df6b713379d20b102a31c8f228137f1c7da18f484595ed0b5c91da42e",
+      "cases": 2,
+      "comparisons": [
+        {
+          "native": {
+            "scope": "ple-predictive-history-host",
+            "history": [
+              99,
+              99
+            ],
+            "current": [
+              7,
+              6,
+              5,
+              99,
+              3,
+              4,
+              1
+            ],
+            "predicted": [
+              4,
+              1
+            ],
+            "next": [
+              2,
+              99,
+              8,
+              9,
+              4,
+              7,
+              6
+            ],
+            "ngram_size": 3,
+            "prefill_rows": 7
+          },
+          "original": [
+            {
+              "predicted": [
+                4,
+                1
+              ],
+              "next": [
+                2,
+                99,
+                8,
+                9,
+                4,
+                7,
+                6
+              ]
+            }
+          ],
+          "equal": true
+        },
+        {
+          "native": {
+            "scope": "ple-predictive-history-host",
+            "history": [
+              4,
+              1
+            ],
+            "current": [
+              2,
+              99,
+              8,
+              9,
+              4,
+              7,
+              6
+            ],
+            "predicted": [
+              7,
+              6
+            ],
+            "next": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "ngram_size": 3,
+            "prefill_rows": 7
+          },
+          "original": [
+            {
+              "predicted": [
+                7,
+                6
+              ],
+              "next": [
+                1,
+                2,
+                5,
+                6
+              ]
+            }
+          ],
+          "equal": true
+        }
+      ],
+      "original_source_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+        "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+      }
+    },
+    {
+      "path": "evidence/ple-pipeline-host-r1/debug-read-ahead-original/result.json",
+      "sha256": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+      "cases": 3,
+      "comparisons": [
+        {
+          "native": {
+            "case": "eviction",
+            "calls": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "values": [
+              3,
+              6,
+              15,
+              0
+            ]
+          },
+          "original": {
+            "case": "eviction",
+            "calls": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "values": [
+              3,
+              6,
+              15,
+              0
+            ]
+          },
+          "equal": true
+        },
+        {
+          "native": {
+            "case": "flatten",
+            "calls": [
+              [
+                3,
+                7,
+                9,
+                1
+              ],
+              [
+                3,
+                7,
+                9,
+                1
+              ]
+            ],
+            "values": [
+              9,
+              21,
+              27,
+              3,
+              9,
+              21,
+              27,
+              3
+            ]
+          },
+          "original": {
+            "case": "flatten",
+            "calls": [
+              [
+                3,
+                7,
+                9,
+                1
+              ],
+              [
+                3,
+                7,
+                9,
+                1
+              ]
+            ],
+            "values": [
+              9,
+              21,
+              27,
+              3,
+              9,
+              21,
+              27,
+              3
+            ]
+          },
+          "equal": true
+        },
+        {
+          "native": {
+            "case": "independent-lanes",
+            "calls": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ],
+            "values": [
+              15,
+              9
+            ]
+          },
+          "original": {
+            "case": "independent-lanes",
+            "calls": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ],
+            "values": [
+              15,
+              9
+            ]
+          },
+          "equal": true
+        }
+      ],
+      "original_source_sha256": {
+        "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+      }
+    },
+    {
+      "path": "evidence/ple-pipeline-host-r1/release-pipeline-original/result.json",
+      "sha256": "f06e131df6b713379d20b102a31c8f228137f1c7da18f484595ed0b5c91da42e",
+      "cases": 2,
+      "comparisons": [
+        {
+          "native": {
+            "scope": "ple-predictive-history-host",
+            "history": [
+              99,
+              99
+            ],
+            "current": [
+              7,
+              6,
+              5,
+              99,
+              3,
+              4,
+              1
+            ],
+            "predicted": [
+              4,
+              1
+            ],
+            "next": [
+              2,
+              99,
+              8,
+              9,
+              4,
+              7,
+              6
+            ],
+            "ngram_size": 3,
+            "prefill_rows": 7
+          },
+          "original": [
+            {
+              "predicted": [
+                4,
+                1
+              ],
+              "next": [
+                2,
+                99,
+                8,
+                9,
+                4,
+                7,
+                6
+              ]
+            }
+          ],
+          "equal": true
+        },
+        {
+          "native": {
+            "scope": "ple-predictive-history-host",
+            "history": [
+              4,
+              1
+            ],
+            "current": [
+              2,
+              99,
+              8,
+              9,
+              4,
+              7,
+              6
+            ],
+            "predicted": [
+              7,
+              6
+            ],
+            "next": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "ngram_size": 3,
+            "prefill_rows": 7
+          },
+          "original": [
+            {
+              "predicted": [
+                7,
+                6
+              ],
+              "next": [
+                1,
+                2,
+                5,
+                6
+              ]
+            }
+          ],
+          "equal": true
+        }
+      ],
+      "original_source_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+        "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+      }
+    },
+    {
+      "path": "evidence/ple-pipeline-host-r1/release-read-ahead-original/result.json",
+      "sha256": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+      "cases": 3,
+      "comparisons": [
+        {
+          "native": {
+            "case": "eviction",
+            "calls": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "values": [
+              3,
+              6,
+              15,
+              0
+            ]
+          },
+          "original": {
+            "case": "eviction",
+            "calls": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "values": [
+              3,
+              6,
+              15,
+              0
+            ]
+          },
+          "equal": true
+        },
+        {
+          "native": {
+            "case": "flatten",
+            "calls": [
+              [
+                3,
+                7,
+                9,
+                1
+              ],
+              [
+                3,
+                7,
+                9,
+                1
+              ]
+            ],
+            "values": [
+              9,
+              21,
+              27,
+              3,
+              9,
+              21,
+              27,
+              3
+            ]
+          },
+          "original": {
+            "case": "flatten",
+            "calls": [
+              [
+                3,
+                7,
+                9,
+                1
+              ],
+              [
+                3,
+                7,
+                9,
+                1
+              ]
+            ],
+            "values": [
+              9,
+              21,
+              27,
+              3,
+              9,
+              21,
+              27,
+              3
+            ]
+          },
+          "equal": true
+        },
+        {
+          "native": {
+            "case": "independent-lanes",
+            "calls": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ],
+            "values": [
+              15,
+              9
+            ]
+          },
+          "original": {
+            "case": "independent-lanes",
+            "calls": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ],
+            "values": [
+              15,
+              9
+            ]
+          },
+          "equal": true
+        }
+      ],
+      "original_source_sha256": {
+        "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+      }
+    },
+    {
+      "path": "evidence/ple-pipeline-san-r1/san-pipeline-original/result.json",
+      "sha256": "f06e131df6b713379d20b102a31c8f228137f1c7da18f484595ed0b5c91da42e",
+      "cases": 2,
+      "comparisons": [
+        {
+          "native": {
+            "scope": "ple-predictive-history-host",
+            "history": [
+              99,
+              99
+            ],
+            "current": [
+              7,
+              6,
+              5,
+              99,
+              3,
+              4,
+              1
+            ],
+            "predicted": [
+              4,
+              1
+            ],
+            "next": [
+              2,
+              99,
+              8,
+              9,
+              4,
+              7,
+              6
+            ],
+            "ngram_size": 3,
+            "prefill_rows": 7
+          },
+          "original": [
+            {
+              "predicted": [
+                4,
+                1
+              ],
+              "next": [
+                2,
+                99,
+                8,
+                9,
+                4,
+                7,
+                6
+              ]
+            }
+          ],
+          "equal": true
+        },
+        {
+          "native": {
+            "scope": "ple-predictive-history-host",
+            "history": [
+              4,
+              1
+            ],
+            "current": [
+              2,
+              99,
+              8,
+              9,
+              4,
+              7,
+              6
+            ],
+            "predicted": [
+              7,
+              6
+            ],
+            "next": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "ngram_size": 3,
+            "prefill_rows": 7
+          },
+          "original": [
+            {
+              "predicted": [
+                7,
+                6
+              ],
+              "next": [
+                1,
+                2,
+                5,
+                6
+              ]
+            }
+          ],
+          "equal": true
+        }
+      ],
+      "original_source_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+        "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+      }
+    },
+    {
+      "path": "evidence/ple-pipeline-san-r1/san-read-ahead-original/result.json",
+      "sha256": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+      "cases": 3,
+      "comparisons": [
+        {
+          "native": {
+            "case": "eviction",
+            "calls": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "values": [
+              3,
+              6,
+              15,
+              0
+            ]
+          },
+          "original": {
+            "case": "eviction",
+            "calls": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "values": [
+              3,
+              6,
+              15,
+              0
+            ]
+          },
+          "equal": true
+        },
+        {
+          "native": {
+            "case": "flatten",
+            "calls": [
+              [
+                3,
+                7,
+                9,
+                1
+              ],
+              [
+                3,
+                7,
+                9,
+                1
+              ]
+            ],
+            "values": [
+              9,
+              21,
+              27,
+              3,
+              9,
+              21,
+              27,
+              3
+            ]
+          },
+          "original": {
+            "case": "flatten",
+            "calls": [
+              [
+                3,
+                7,
+                9,
+                1
+              ],
+              [
+                3,
+                7,
+                9,
+                1
+              ]
+            ],
+            "values": [
+              9,
+              21,
+              27,
+              3,
+              9,
+              21,
+              27,
+              3
+            ]
+          },
+          "equal": true
+        },
+        {
+          "native": {
+            "case": "independent-lanes",
+            "calls": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ],
+            "values": [
+              15,
+              9
+            ]
+          },
+          "original": {
+            "case": "independent-lanes",
+            "calls": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ],
+            "values": [
+              15,
+              9
+            ]
+          },
+          "equal": true
+        }
+      ],
+      "original_source_sha256": {
+        "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+      }
+    }
+  ],
+  "preparation_attempts": [
+    {
+      "path": "evidence/ple-pipeline-build-preparation-r1/result.json",
+      "sha256": "9ff03f96e745ef13f277b198151f66b4aa334fea3aab79b8fcb17b26f056ba65",
+      "exit_code": 2,
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            ".",
+            "-B",
+            "build/read-ahead-debug-read-ahead-host-r2"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "build/read-ahead-debug-read-ahead-host-r2",
+            "--target",
+            "lie_qwen_ple_pipeline",
+            "-j",
+            "4"
+          ],
+          "exit_code": 2
+        }
+      ]
+    },
+    {
+      "path": "evidence/ple-pipeline-build-preparation-r2/result.json",
+      "sha256": "beda8b7e53bcf937d579e709a06440819f804d31bff96f6a2aa5ba972263d8a9",
+      "exit_code": 0,
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            ".",
+            "-B",
+            "build/read-ahead-debug-read-ahead-host-r2"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "build/read-ahead-debug-read-ahead-host-r2",
+            "--target",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "test-generation",
+            "test-read-ahead",
+            "test-io",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/read-ahead-debug-read-ahead-host-r2",
+            "--output-on-failure",
+            "-R",
+            "^(read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+          ],
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "path": "evidence/ple-pipeline-build-preparation-r3/result.json",
+      "sha256": "8bf8d340b1d80f138c1d2ad9bfd1761e41c65f26f08e7a258b9f3c6789b09b24",
+      "exit_code": 2,
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            ".",
+            "-B",
+            "build/read-ahead-debug-read-ahead-host-r2",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "build/read-ahead-debug-read-ahead-host-r2",
+            "--target",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-qwen-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 2
+        }
+      ]
+    },
+    {
+      "path": "evidence/ple-pipeline-build-preparation-r4/result.json",
+      "sha256": "8bf8d340b1d80f138c1d2ad9bfd1761e41c65f26f08e7a258b9f3c6789b09b24",
+      "exit_code": 2,
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            ".",
+            "-B",
+            "build/read-ahead-debug-read-ahead-host-r2",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "build/read-ahead-debug-read-ahead-host-r2",
+            "--target",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-qwen-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 2
+        }
+      ]
+    },
+    {
+      "path": "evidence/ple-pipeline-build-preparation-r5/result.json",
+      "sha256": "07b08bca63afb3f2191d3692e46917bc8f2808cd826383549efd01c84d8070fd",
+      "exit_code": 0,
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "build/read-ahead-debug-read-ahead-host-r2",
+            "--target",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "build/read-ahead-debug-read-ahead-host-r2",
+            "--output-on-failure",
+            "-R",
+            "^(ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+          ],
+          "exit_code": 0
+        }
+      ]
+    }
+  ],
+  "raw_sha256": {
+    "evidence/ple-pipeline-host-r1/debug-0.log": "8db875c1f1bfea6db80dca9dfd87950c8f97569339d53006001c04fd14b3e3d3",
+    "evidence/ple-pipeline-host-r1/debug-1.log": "4a29dfa424107e0a84595c549b44cf1d88a3e12e46fde19957d57ea8889c2d3a",
+    "evidence/ple-pipeline-host-r1/debug-2.log": "1823881e7f5ffb0c79c8fd4eab512ce58f379b31da87770aaa953da95bdec6e6",
+    "evidence/ple-pipeline-host-r1/debug-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/ple-pipeline-host-r1/debug-4.log": "e009a0f2d06baf067533c16202b447dc749b7ca17f62e709fea9b946f4c07554",
+    "evidence/ple-pipeline-host-r1/debug-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-pipeline-host-r1/debug-pipeline-original/native-stdout.log": "7580cdeaef89f65e39222a7dfc6397f2f9cc319c3bc43d7b6ef1199df29afcd8",
+    "evidence/ple-pipeline-host-r1/debug-pipeline-original/result.json": "f06e131df6b713379d20b102a31c8f228137f1c7da18f484595ed0b5c91da42e",
+    "evidence/ple-pipeline-host-r1/debug-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-pipeline-host-r1/debug-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/ple-pipeline-host-r1/debug-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/ple-pipeline-host-r1/release-0.log": "b4cb84cebfa4bf3692929fc0af15507375a85ae6fb8f9b1f01c8f5a12499da68",
+    "evidence/ple-pipeline-host-r1/release-1.log": "2e7c954bec9653d1a287eed92508a5c7e3ec7554da39ec44c6a8fdbf50d39e36",
+    "evidence/ple-pipeline-host-r1/release-2.log": "29ede594e79b53f5f3001bb55e603ff10acc2f0d2e6bf702bbe2a56bc95c8bd7",
+    "evidence/ple-pipeline-host-r1/release-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/ple-pipeline-host-r1/release-4.log": "e009a0f2d06baf067533c16202b447dc749b7ca17f62e709fea9b946f4c07554",
+    "evidence/ple-pipeline-host-r1/release-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-pipeline-host-r1/release-pipeline-original/native-stdout.log": "7580cdeaef89f65e39222a7dfc6397f2f9cc319c3bc43d7b6ef1199df29afcd8",
+    "evidence/ple-pipeline-host-r1/release-pipeline-original/result.json": "f06e131df6b713379d20b102a31c8f228137f1c7da18f484595ed0b5c91da42e",
+    "evidence/ple-pipeline-host-r1/release-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-pipeline-host-r1/release-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/ple-pipeline-host-r1/release-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/ple-pipeline-host-r1/result.json": "2370302c15f73e69a5551146610887c99e66bf6d0bb66b7e7ef750975aadcc92",
+    "evidence/ple-pipeline-san-r1/result.json": "ca4da1438b52d17dc39b49c07abe65a2e79dcf546ddba89a1cbd0de01abfaa97",
+    "evidence/ple-pipeline-san-r1/san-0.log": "6af5a3c305e6e853517df027bc77c7968bafa05b3db2546de1907fc1752c955c",
+    "evidence/ple-pipeline-san-r1/san-1.log": "87bda0468f1fd53ff02deabd3e537ea8f580c6d32c7e9b8658127948e7e01f9e",
+    "evidence/ple-pipeline-san-r1/san-2.log": "afa7dbee2c41548b53bd0f9b7597415b63428245b2023f21d2e19b0764e6a2d5",
+    "evidence/ple-pipeline-san-r1/san-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/ple-pipeline-san-r1/san-4.log": "e009a0f2d06baf067533c16202b447dc749b7ca17f62e709fea9b946f4c07554",
+    "evidence/ple-pipeline-san-r1/san-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-pipeline-san-r1/san-pipeline-original/native-stdout.log": "7580cdeaef89f65e39222a7dfc6397f2f9cc319c3bc43d7b6ef1199df29afcd8",
+    "evidence/ple-pipeline-san-r1/san-pipeline-original/result.json": "f06e131df6b713379d20b102a31c8f228137f1c7da18f484595ed0b5c91da42e",
+    "evidence/ple-pipeline-san-r1/san-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-pipeline-san-r1/san-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/ple-pipeline-san-r1/san-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/ple-pipeline-build-preparation-r1/0.log": "8ebcad391e811efbd7d8d9cd0226c66ac8f05a6d016237a03dd1bc80280bea2b",
+    "evidence/ple-pipeline-build-preparation-r1/1.log": "5b4341fd067a1b9984e17216dab5b3e3c9618a43aafb5f68729e1a523ae176e9",
+    "evidence/ple-pipeline-build-preparation-r1/result.json": "9ff03f96e745ef13f277b198151f66b4aa334fea3aab79b8fcb17b26f056ba65",
+    "evidence/ple-pipeline-build-preparation-r2/0.log": "8ebcad391e811efbd7d8d9cd0226c66ac8f05a6d016237a03dd1bc80280bea2b",
+    "evidence/ple-pipeline-build-preparation-r2/1.log": "5ab5a7ffd658e30c20e0438971e9666381e83d254d7cfddb27908c2d68f0b83c",
+    "evidence/ple-pipeline-build-preparation-r2/2.log": "c0f4da9115ab41dc1cda2b1c942bb9fc87d1c79cff5dde2808b9912f428bc2c9",
+    "evidence/ple-pipeline-build-preparation-r2/result.json": "beda8b7e53bcf937d579e709a06440819f804d31bff96f6a2aa5ba972263d8a9",
+    "evidence/ple-pipeline-build-preparation-r3/0.log": "8ebcad391e811efbd7d8d9cd0226c66ac8f05a6d016237a03dd1bc80280bea2b",
+    "evidence/ple-pipeline-build-preparation-r3/1.log": "84b8fc6a57557f82aefb8c1b31577781d4c8f75437bcc5b2af8041ab1f96e449",
+    "evidence/ple-pipeline-build-preparation-r3/result.json": "8bf8d340b1d80f138c1d2ad9bfd1761e41c65f26f08e7a258b9f3c6789b09b24",
+    "evidence/ple-pipeline-build-preparation-r4/0.log": "8ebcad391e811efbd7d8d9cd0226c66ac8f05a6d016237a03dd1bc80280bea2b",
+    "evidence/ple-pipeline-build-preparation-r4/1.log": "3021865c554bb8584a60e56bfdbd8c9304ab9d541dade14fdc9516bc31826de0",
+    "evidence/ple-pipeline-build-preparation-r4/result.json": "8bf8d340b1d80f138c1d2ad9bfd1761e41c65f26f08e7a258b9f3c6789b09b24",
+    "evidence/ple-pipeline-build-preparation-r5/0.log": "23db1cc892782e820d62e490b138ac0caf0d79441b5a93ca8ff1b5532632f200",
+    "evidence/ple-pipeline-build-preparation-r5/1.log": "9f3d109229bcdc6c6724afd0c631f3965d7f707687bbb06b26607a9d2c0fd3a4",
+    "evidence/ple-pipeline-build-preparation-r5/result.json": "07b08bca63afb3f2191d3692e46917bc8f2808cd826383549efd01c84d8070fd"
+  },
+  "raw_files": 51,
+  "leak_detection_enabled": true,
+  "sanitizers": [
+    "ASan",
+    "UBSan",
+    "LeakSanitizer"
+  ],
+  "sanitizer_execution": "Outside sandbox ptrace; previous owner checkpoint retained the LSan ptrace exit8",
+  "qualified": [
+    "exact depth2 duplicate/eviction/pop-once ownership",
+    "complete synthetic sparse raw bytes versus ordinary gather",
+    "actual generator current/next piece and accepted-tail prediction versus unchanged multi._read_ahead",
+    "current progress while next read is blocked",
+    "cancellation and deferred failed-read retirement without premature accepted history/output",
+    "budget and physical pressure refusal",
+    "consumer pin/loan close refusal",
+    "common queue notice completion/retirement and failed rollback lifetime"
+  ],
+  "pending": [
+    "fresh source-bound ARM64/SM121 build",
+    "fresh actual native and original complete model witness",
+    "original lazy gather/future pool versus fixed native future/shared-direct pool alignment",
+    "extra raw-to-pinned copy and overlapping storage alignment",
+    "physical cache reserve/stride/workspace/memory parity",
+    "broader batching and dynamic cache growth",
+    "wider stage/shape and whole-engine algorithm acceptance",
+    "matched uninstrumented performance and production backend/client qualification"
+  ]
+}

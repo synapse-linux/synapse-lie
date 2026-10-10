@@ -1,0 +1,50 @@
+{
+  "exit_code": 0,
+  "saved_local_reports_equal": true,
+  "checks": {
+    "prose": {
+      "native": {
+        "prefill": {
+          "kernel_sum_minus_union_ns": 0
+        },
+        "decode": {
+          "kernel_sum_minus_union_ns": 0
+        }
+      },
+      "original-v061": {
+        "prefill": {
+          "kernel_sum_minus_union_ns": 0
+        },
+        "decode": {
+          "kernel_sum_minus_union_ns": 0
+        }
+      }
+    },
+    "128k": {
+      "native": {
+        "prefill": {
+          "kernel_sum_minus_union_ns": 0
+        },
+        "decode": {
+          "kernel_sum_minus_union_ns": 5792
+        }
+      },
+      "original-v061": {
+        "prefill": {
+          "kernel_sum_minus_union_ns": 0
+        },
+        "decode": {
+          "kernel_sum_minus_union_ns": 0
+        }
+      }
+    }
+  },
+  "thermal": {
+    "samples": 585,
+    "gpu_peak_c": 76.0,
+    "acpi_peak_c": 86.9,
+    "minimum_firmware_margin_c": 10.0,
+    "violations": 0
+  },
+  "report_source_sha256": "c6575b897ddcd0207a5be6419387be980313aa466cccefb87189b85fb8e1b398"
+}

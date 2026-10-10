@@ -1,10 +1,86 @@
+<!-- SPDX-License-Identifier: MIT -->
 # Backend evolution — bootstrap, then requirement-driven refactoring
+
+The owner requires algorithm parity before the next TensorFold performance
+comparison. Exact outputs and pending-state equality alone do not accept the
+conversion. The [source-bound parity gate](ALGORITHM-PARITY.md) records the
+remaining execution differences and the required algorithm, numerical and
+performance validation order. Shared C17 reactive ownership remains required.
+
+The ModelOpt text startup now has a C17 owner connecting cold weights,
+verified mapped tables, same-queue serial resources, completion, fresh text
+prefill and decode. It waits for table-page and CUDA-initialization frontiers
+before exposing either consumer and the serial autoregressive request owner.
+The prompt path has chunk/read-ahead/final sample control; the request path
+joins it to one-row decode under client token demand. A text-only retained
+point now connects interior GDN cuts, PLE/history snapshots and same-State
+resume in source, with exact token-prefix validation and completed stop-point
+callbacks. A shared cache-prefix copy primitive and ModelOpt resource wrapper
+are connected in source. Durable multi-point cache ownership and
+full OpenAI request control still remain open alongside MTP/vision,
+graph qualification and measured parity. Its startup synthetic warm follows the
+original zero-token/Cut/first-sample/reset sequence in source.
+Decode now routes the numerical forward through the shared CUDA graph context
+with original row/parity/context keys. Startup warms both recurrent parities
+and widths 1 through `depth+1` before the synthetic prompt. Model readiness
+waits for the final State reset. CUDA graph/eager equality remains a
+qualification gate.
+
+The ModelOpt serial resource owner now allocates independent State, both
+Buffer modes, numerical scratch and retained fault collection on the shared
+CUDA queue. Its exclusive window binder supplies the existing reactive
+single-window flow with owned descriptors and prepared numerical launches.
+Cold model/table construction, client selection and multi-window policy remain the
+outer integration gate; source syntax alone does not satisfy GPU parity.
+
+The native cold-loading coordinator is now connected in source to the SDK
+serial benchmark. It owns Reader/ReadAhead, GPU calibration/preparation,
+two-layer event policy, original shard/cache retirement and deferred checked
+PLE startup, independently of HTTP. No build or test was run for this change;
+the owner's deferral applies until remaining functional conversion is complete.
+Native table component mapping and forward lock rollback are connected in source
+with retained partial owners. Original fixed-parameter capacity/fit/receipt
+source selects native context admission and table lock room. Automatic idle
+workspace is connected in shared source and actual native resource/prefill
+wiring. GPU parameter/shared-frequency ownership, physical OS locks and installed SDK artifact/capture
+acceptance remain. [Contract](CUDA-NATIVE-WEIGHT-LOADING.md).
+
+## Original C1 Qwen execution increment — 2026-10-05
+
+The opt-in cycle is owned by CUDA model state and borrowed by the native graph;
+session/execution/shared generation handle asynchronous acceptance independently
+of HTTP. Bench exercises that same C17 execution/generation contract. Original
+numerical kernels and pending-fold semantics remain; no whole-engine conversion
+or batching/MTP/vision acceptance is implied. [Model integration gates](CUDA-QWEN-CYCLE.md).
 
 The destination is **an autonomous Synapse LIE inference backend**, primarily in
 C. The user also permits an initial embedded Gufo adapter to establish real
 inference before completing that reimplementation. This supersedes the previous
 blanket exclusion of an in-process adapter, not the owned-backend objective.
 Historical source, failed checks and qualification receipts remain unchanged.
+
+For TensorFold, the owner subsequently directs **complete unchanged path
+import and performance baseline before conversion or reordering**. The explicit
+`LIE_TENSORFOLD_PATH` experimental build follows that order: all upstream sources
+and the eight reference recipe patches, in-process Python embedding through a
+small C17 benchmark API. It preserves the original inference scheduler and
+numerical path for measurement. It is delegation, has process-lifetime daemon
+ownership, and does not replace the production generation/state/reactive API.
+The [baseline contract](TENSORFOLD-PATH.md) records these limits; final shared
+C17 ownership and reactive scheduling remain acceptance requirements.
+
+The original speculative path is now measured through both benchmark entries
+with `--drafts on`: 55.58/55.66 token/s on short prose and 102.73/102.87 on
+predictable counting at128K. MTP6/confidence0.6 and upstream prompt lookup are
+active; these are different workloads. This extends the imported performance
+reference without claiming a C17 reactive or custom MTP implementation. See
+[the complete decode contract and results](TENSORFOLD-DECODE.md).
+
+The complete imported path has fixed AR baselines at 8K and 128K on .158.
+These retain the original GPU kernels; they do not establish autonomous C17 or
+MTP-enabled throughput parity. Maximum fan power triggers closer telemetry,
+not automatic inference retirement. TensorFold remains stopped between tests
+under the owner's latest direction. See [128K scope and complete values](TENSORFOLD-PATH.md#128k-complete-path-baseline).
 
 A C ABI over Gufo Model/Session is still delegation, not reimplementation. It is
 acceptable as an **explicit transitional implementation**, not something to

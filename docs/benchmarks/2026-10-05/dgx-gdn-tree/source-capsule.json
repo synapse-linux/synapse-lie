@@ -1,0 +1,14 @@
+{
+  "capsule": "5d28654e6f10704b",
+  "manifest": {
+    "include/lie/cuda_gdn_tree.h": "98cdd65cb45b694e652eea396a5101145c9c69b4c9d7c110dab2de3189b5bf08",
+    "src/cuda_gdn_tree_contract.c": "bc4e80c62e96a6fb75a234ab1e4c2cd29ebd5d5323b24ea569af5a818982ace3",
+    "kernels/cuda/gdn_tree.cu": "b2ab6ea935565bab192154efd77d85c4f539d2a53ad8a835fa32a9d1801736cb",
+    "tests/test_gdn_tree_contract.c": "5b46eac6ac14a7e2aa7b491b7e01b347cd61a1aece6b9f441c7ea114a56afd35",
+    "tools/import-gdn-tree-kernels.py": "a37bc97c5eebabcc84acace97c2d65e04204bf6e81cfd6f0b7439ff52ee3186b",
+    "tools/tensorfold-v061/run-gdn-tree-build.py": "7ef2ae171876c64cbdc736d144a2c010cf47f8622c626629e37e8a1e55298822",
+    "CMakeLists.txt": "0bba68be5747adbdcbbf27798aa3529de5c4431900053ca34354bc7152519344"
+  },
+  "archive_bytes": 27981,
+  "archive_sha256": "5cc4b33f0a533358d8b238b62a6b481782db275b804c13fa9f327bf13d6e5adc"
+}

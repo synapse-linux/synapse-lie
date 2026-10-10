@@ -1,0 +1,13 @@
+{
+  "capsule": "a6e9482b97a3a69d",
+  "manifest": {
+    "include/lie/cuda_gdn_tree.h": "98cdd65cb45b694e652eea396a5101145c9c69b4c9d7c110dab2de3189b5bf08",
+    "src/cuda_gdn_tree_contract.c": "bc4e80c62e96a6fb75a234ab1e4c2cd29ebd5d5323b24ea569af5a818982ace3",
+    "kernels/cuda/gdn_tree.cu": "b2ab6ea935565bab192154efd77d85c4f539d2a53ad8a835fa32a9d1801736cb",
+    "tests/cuda_gdn_tree_equal_input.c": "6ce9c306c7c8230e00323e2da29df96f5cfbbb5a7388145f77d75d72458f5b91",
+    "tools/tensorfold-v061/probe-gdn-tree.py": "46908933a60035b5e19e073cc8893301c559749ab277871c4aa9858483c6f447",
+    "tools/tensorfold-v061/run-gdn-tree-qualification.py": "7c748fcec53e42cd711f4a559166dfef4f8058501601fd18af22f365a5ab7259"
+  },
+  "archive_bytes": 21993,
+  "archive_sha256": "0f620bd2bf6059170704f7487def02c3108fbab10741a8de3df4e3c22a0d726d"
+}

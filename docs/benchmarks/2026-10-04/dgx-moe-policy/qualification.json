@@ -1,0 +1,644 @@
+{
+  "native-moe-decode-r1": {
+    "started_ns": 1791075789596394125,
+    "supervisor": {
+      "pid": 1546453,
+      "start_ticks": 77233834,
+      "group": 1546453,
+      "parent": 1546452,
+      "state": "R"
+    },
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/035dc6c79ac3a324",
+    "scope": "Native and unchanged original v0.6.1 first AR decode MoE/writeback at position65 after one identical generated token; GPU diagnostic only, no full sequence/performance qualification",
+    "position": 65,
+    "ordinal": 1,
+    "exit_code": 125,
+    "errors": [
+      {
+        "type": "RuntimeError",
+        "message": "Logits diagnostic arm failed: original-v061"
+      }
+    ],
+    "arms": [
+      {
+        "name": "build",
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/035dc6c79ac3a324', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-moe-decode-r1/release', '-DLIE_CORE_ONLY=ON', '-DLIE_TARGET_PLATFORM=dgx-spark', '-DLIE_CUDA_KERNELS=ON', '-DCMAKE_CUDA_ARCHITECTURES=121', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-moe-decode-r1/release', '--parallel', '2', '--target', 'test-cuda-forward-capture']]\nfor argv in commands:\n r=subprocess.run(argv)\n print(json.dumps({\"command\":argv,\"exit_code\":r.returncode}),flush=True)\n if r.returncode:sys.exit(r.returncode)\n"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-moe-decode-r1/release/test-cuda-forward-capture",
+          "--model",
+          "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+          "--tokens",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-moe-decode-r1/prose.tokens",
+          "--output",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-moe-decode-r1/native.jsonl",
+          "--context",
+          "262144",
+          "--chunk",
+          "2048",
+          "--output-tokens",
+          "2",
+          "--concurrency",
+          "1",
+          "--kv-bits",
+          "8",
+          "--io-workers",
+          "16",
+          "--memory-budget-mib",
+          "112640",
+          "--warmups",
+          "0",
+          "--repetitions",
+          "1",
+          "--temperature",
+          "1",
+          "--top-k",
+          "20",
+          "--top-p",
+          ".95",
+          "--seed",
+          "1234",
+          "--sampling",
+          "host"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "original-v061",
+        "argv": [
+          "python3",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/035dc6c79ac3a324/tools/tensorfold-v061/capture-original-decode.py",
+          "--adapter-root",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/035dc6c79ac3a324",
+          "--source-root",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+          "--model",
+          "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+          "--output",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-moe-decode-r1",
+          "--moe"
+        ],
+        "exit_code": 1
+      }
+    ],
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "source_files_verified": {
+      "035dc6c79ac3a324": 383,
+      "801f56ba21ff5eba": 849,
+      "923c0991fb3c05ce": 377
+    },
+    "compiled_runtime_files_identical": 178,
+    "cmake_change": "Diagnostic target interposition only; production targets unchanged",
+    "retained_decode_capture_files_verified": 1774,
+    "retained_jsonl_sha256": {
+      "native": "e4971a41056d917e39b9e2db9e9b5fafc49bf5ccb1100f75ee7851a9337329f5",
+      "original": "0eb28036c0f44606389239548e78d78ce905612a3126b79cdd430787a20595a1"
+    },
+    "prompt_sha256": "57240133c192a5afb25d24ea6e5d701ef9a9188a6a2b59cbf954c33a2cc3395f",
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "ended_ns": 1791075988243595646
+  },
+  "native-moe-policy-r1": {
+    "started_ns": 1791076755503614878,
+    "supervisor": {
+      "pid": 1584647,
+      "start_ticks": 77330425,
+      "group": 1584647,
+      "parent": 1584646,
+      "state": "R"
+    },
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d5a2758463e55513",
+    "scope": "Independent layer/MoE mode contracts in CPU fixtures, followed by GPU guards; no full-model quality or performance claim",
+    "exit_code": 125,
+    "errors": [
+      {
+        "type": "RuntimeError",
+        "message": "Focused CPU qualification failed: debug"
+      }
+    ],
+    "arms": [
+      {
+        "name": "debug",
+        "exit_code": 2
+      }
+    ],
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "source_files_verified": 384,
+    "original_source_files_verified": 849,
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "ended_ns": 1791076759141737236
+  },
+  "native-moe-policy-r2": {
+    "started_ns": 1791076850210482694,
+    "supervisor": {
+      "pid": 1589573,
+      "start_ticks": 77339896,
+      "group": 1589573,
+      "parent": 1589572,
+      "state": "R"
+    },
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/40a0ef04e4f8f47d",
+    "scope": "Independent layer/MoE mode contracts in CPU fixtures, followed by GPU guards; no full-model quality or performance claim",
+    "exit_code": 0,
+    "errors": [],
+    "arms": [
+      {
+        "name": "debug",
+        "exit_code": 0
+      },
+      {
+        "name": "asan",
+        "exit_code": 0
+      },
+      {
+        "name": "release",
+        "exit_code": 0
+      },
+      {
+        "name": "cuda-build",
+        "exit_code": 0
+      },
+      {
+        "name": "guards",
+        "exit_code": 0
+      },
+      {
+        "name": "guards-memcheck",
+        "exit_code": 0
+      },
+      {
+        "name": "guards-initcheck",
+        "exit_code": 0
+      }
+    ],
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "source_files_verified": 384,
+    "original_source_files_verified": 849,
+    "artifacts_sha256": {
+      "synapse-lie-bench": "310196d3ddf3f75374aa57e99e2efa8a1caa5629dd1cc5e13c56d1605813ae56",
+      "test-cuda-forward-capture": "011a8612c487d3bc53cc15e7019c01a4aad4db1ae4a3e6f29613523374c0724e",
+      "test-cuda-layer-guards": "149f481de435c2d9b313fa9d375f9079c74ddcb0a993d7039c1286c948a1dd4b"
+    },
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "ended_ns": 1791076990934826059
+  },
+  "native-moe-decode-r2": {
+    "started_ns": 1791077019551962795,
+    "supervisor": {
+      "pid": 1634850,
+      "start_ticks": 77356831,
+      "group": 1634850,
+      "parent": 1634849,
+      "state": "R"
+    },
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/40a0ef04e4f8f47d",
+    "scope": "Native and unchanged original v0.6.1 first AR decode MoE/writeback at position65 after one identical generated token; GPU diagnostic only, no full sequence/performance qualification",
+    "position": 65,
+    "ordinal": 1,
+    "exit_code": 0,
+    "errors": [],
+    "arms": [
+      {
+        "name": "native",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-moe-policy-r2/cuda/test-cuda-forward-capture",
+          "--model",
+          "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+          "--tokens",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-moe-decode-r2/prose.tokens",
+          "--output",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-moe-decode-r2/native.jsonl",
+          "--context",
+          "262144",
+          "--chunk",
+          "2048",
+          "--output-tokens",
+          "2",
+          "--concurrency",
+          "1",
+          "--kv-bits",
+          "8",
+          "--io-workers",
+          "16",
+          "--memory-budget-mib",
+          "112640",
+          "--warmups",
+          "0",
+          "--repetitions",
+          "1",
+          "--temperature",
+          "1",
+          "--top-k",
+          "20",
+          "--top-p",
+          ".95",
+          "--seed",
+          "1234",
+          "--sampling",
+          "host"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "original-v061",
+        "argv": [
+          "python3",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/40a0ef04e4f8f47d/tools/tensorfold-v061/capture-original-decode.py",
+          "--adapter-root",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/40a0ef04e4f8f47d",
+          "--source-root",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+          "--model",
+          "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+          "--output",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-moe-decode-r2",
+          "--moe"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "source_files_verified": {
+      "40a0ef04e4f8f47d": 384,
+      "801f56ba21ff5eba": 849,
+      "923c0991fb3c05ce": 377
+    },
+    "compiled_runtime_files_identical": 175,
+    "explicit_runtime_policy_changes": [
+      "src/cuda_qwen_graph_contract.c",
+      "src/cuda_linear_contract.c",
+      "src/cuda_attn_layer_contract.c"
+    ],
+    "qualified_artifacts_sha256": {
+      "synapse-lie-bench": "310196d3ddf3f75374aa57e99e2efa8a1caa5629dd1cc5e13c56d1605813ae56",
+      "test-cuda-forward-capture": "011a8612c487d3bc53cc15e7019c01a4aad4db1ae4a3e6f29613523374c0724e",
+      "test-cuda-layer-guards": "149f481de435c2d9b313fa9d375f9079c74ddcb0a993d7039c1286c948a1dd4b"
+    },
+    "cmake_change": "Diagnostic target interposition only; production targets unchanged",
+    "retained_decode_capture_files_verified": 1774,
+    "retained_jsonl_sha256": {
+      "native": "e4971a41056d917e39b9e2db9e9b5fafc49bf5ccb1100f75ee7851a9337329f5",
+      "original": "0eb28036c0f44606389239548e78d78ce905612a3126b79cdd430787a20595a1"
+    },
+    "prompt_sha256": "57240133c192a5afb25d24ea6e5d701ef9a9188a6a2b59cbf954c33a2cc3395f",
+    "counts": {
+      "event": "capture_counts",
+      "hc": 194,
+      "ple": 2,
+      "gdn": 72,
+      "position": 65,
+      "vocab": 248320
+    },
+    "moe_dispatch": {
+      "event": "moe_capture",
+      "rows": 1,
+      "dims": 2560,
+      "width": 640,
+      "slots": 11,
+      "experts": 513,
+      "ordinal": 48,
+      "expert_prefill": 1,
+      "y_dtype": "bf16"
+    },
+    "captured_prefixes_reproduce_current_controls": true,
+    "output_ids": {
+      "native": [
+        1596,
+        1144
+      ],
+      "original_v061": [
+        1596,
+        1144
+      ]
+    },
+    "logits_comparison": {
+      "elements": 248320,
+      "exact_elements": 248320,
+      "exact": true,
+      "max_abs": 0.0,
+      "rms": 0.0,
+      "native_sha256": "48a8d84e7105b4086605bc0b9597a5d934f2a21f55574953cd2dee18a26e0dbb",
+      "original_sha256": "48a8d84e7105b4086605bc0b9597a5d934f2a21f55574953cd2dee18a26e0dbb",
+      "selected_tokens": [
+        {
+          "token": 1144,
+          "native": 24.75,
+          "original": 24.75
+        }
+      ],
+      "native_top20": [
+        1144,
+        513,
+        599,
+        1902,
+        1220,
+        1132,
+        2582,
+        998,
+        628,
+        1467,
+        1066,
+        1381,
+        14235,
+        4221,
+        1318,
+        4021,
+        4777,
+        1156,
+        1990,
+        22916
+      ],
+      "original_top20": [
+        1144,
+        513,
+        599,
+        1902,
+        1220,
+        1132,
+        2582,
+        998,
+        628,
+        1467,
+        1066,
+        1381,
+        14235,
+        4221,
+        1318,
+        4021,
+        4777,
+        1156,
+        1990,
+        22916
+      ]
+    },
+    "retained_decode_changed_fields": 859,
+    "retained_decode_field_count": 1774,
+    "all_retained_decode_fields_preserved": false,
+    "historical_decode_comparison_scope": "Historical wrong-dispatch witnesses retained; corrected policy can change native fields. Fresh unchanged v0.6.1 remains authority.",
+    "moe_comparison": {
+      "moe-000-x.bf16": {
+        "elements": 2560,
+        "exact_elements": 2560,
+        "exact": true,
+        "native_sha256": "05a19859927d4720fb62c5e4a1201cc8cd20c8210fb486b30a28d3a0247a3cfa",
+        "original_sha256": "05a19859927d4720fb62c5e4a1201cc8cd20c8210fb486b30a28d3a0247a3cfa"
+      },
+      "moe-000-logits.f32": {
+        "elements": 513,
+        "exact_elements": 513,
+        "exact": true,
+        "native_sha256": "70957e2b3456bd8a3698ac88d540d3d1b43802c9446f9b9a63dee99ed70f2619",
+        "original_sha256": "70957e2b3456bd8a3698ac88d540d3d1b43802c9446f9b9a63dee99ed70f2619"
+      },
+      "moe-000-picks.i32": {
+        "elements": 11,
+        "exact_elements": 11,
+        "exact": true,
+        "native_sha256": "f7b556b1901b44d917ae80ba18e6987a052dd4697c43f1eb593654ab597b2225",
+        "original_sha256": "f7b556b1901b44d917ae80ba18e6987a052dd4697c43f1eb593654ab597b2225"
+      },
+      "moe-000-weights.f32": {
+        "elements": 11,
+        "exact_elements": 11,
+        "exact": true,
+        "native_sha256": "3d8d70d00734cc4ce21103925541b10a457ff1f99c66c32befa7ed7e06f7668b",
+        "original_sha256": "3d8d70d00734cc4ce21103925541b10a457ff1f99c66c32befa7ed7e06f7668b"
+      },
+      "moe-000-act.bf16": {
+        "elements": 7040,
+        "exact_elements": 7040,
+        "exact": true,
+        "native_sha256": "5cd87fd1f1cbdc4be01b1ae450de3f87d5d0942ea75c586a6fdb063b057ee07b",
+        "original_sha256": "5cd87fd1f1cbdc4be01b1ae450de3f87d5d0942ea75c586a6fdb063b057ee07b"
+      },
+      "moe-000-y.bf16": {
+        "elements": 28160,
+        "exact_elements": 28160,
+        "exact": true,
+        "native_sha256": "e613b6cf7b91adb20b50ae96eb6c6cf0812602f224334f30430df9545233a124",
+        "original_sha256": "e613b6cf7b91adb20b50ae96eb6c6cf0812602f224334f30430df9545233a124"
+      },
+      "moe-wb-000-h.bf16": {
+        "elements": 10240,
+        "exact_elements": 10240,
+        "exact": true,
+        "native_sha256": "83b7b2d9301896cbfb11b53e6f702b3fae55156b33e4aaab2beadea3404f4fd4",
+        "original_sha256": "83b7b2d9301896cbfb11b53e6f702b3fae55156b33e4aaab2beadea3404f4fd4"
+      },
+      "moe-wb-000-inject.bf16": {
+        "elements": 4,
+        "exact_elements": 4,
+        "exact": true,
+        "native_sha256": "789e3b1fa7c0e379a466f6d5d1a67098a077843b826289eba9aea9326e06d9a8",
+        "original_sha256": "789e3b1fa7c0e379a466f6d5d1a67098a077843b826289eba9aea9326e06d9a8"
+      },
+      "moe-wb-000-hout.bf16": {
+        "elements": 10240,
+        "exact_elements": 10240,
+        "exact": true,
+        "native_sha256": "7325ed87b7fab77170920b66329a578626d2c42a561e4d62742e8d0103d19d83",
+        "original_sha256": "7325ed87b7fab77170920b66329a578626d2c42a561e4d62742e8d0103d19d83"
+      },
+      "moe-wb-000-pss.f32": {
+        "elements": 40,
+        "exact_elements": 40,
+        "exact": true,
+        "native_sha256": "729181ff80c2f7199813a08979274415fd4ab256008fd7babe43047dd22ed4f5",
+        "original_sha256": "729181ff80c2f7199813a08979274415fd4ab256008fd7babe43047dd22ed4f5"
+      }
+    },
+    "first_nonexact_moe_field": null,
+    "computed_fields_compared": 897,
+    "exact_fields": 897,
+    "all_fields_exact": true,
+    "first_nonexact_hc": null,
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "ended_ns": 1791077194513764820
+  },
+  "native-moe-parity-prose-r1": {
+    "started_ns": 1791077215777134386,
+    "supervisor": {
+      "pid": 1642653,
+      "start_ticks": 77376452,
+      "group": 1642653,
+      "parent": 1642652,
+      "state": "R"
+    },
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/db3ee4d96c5cdc83",
+    "scope": "Matched native C17/CUDA and unchanged original v0.6.1 AR output/performance controls; no CPU model forward, MTP/vision port, batching or production-provider acceptance",
+    "workload": "prose",
+    "exit_code": 125,
+    "errors": [
+      {
+        "type": "RuntimeError",
+        "message": "Complete generated sequence differs from current original v0.6.1 AR control"
+      }
+    ],
+    "arms": [
+      {
+        "name": "native",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-moe-policy-r2/cuda/synapse-lie-bench",
+          "--model",
+          "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+          "--tokens",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-moe-parity-prose-r1/prompt.tokens",
+          "--output",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-moe-parity-prose-r1/native.jsonl",
+          "--context",
+          "262144",
+          "--chunk",
+          "2048",
+          "--output-tokens",
+          "256",
+          "--concurrency",
+          "1",
+          "--kv-bits",
+          "8",
+          "--io-workers",
+          "16",
+          "--memory-budget-mib",
+          "112640",
+          "--timeout",
+          "1800",
+          "--warmups",
+          "1",
+          "--repetitions",
+          "5",
+          "--temperature",
+          "1",
+          "--top-k",
+          "20",
+          "--top-p",
+          ".95",
+          "--seed",
+          "1234",
+          "--sampling",
+          "device"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "original-v061",
+        "argv": [
+          "python3",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/db3ee4d96c5cdc83/tools/tensorfold-path-bench.py",
+          "--root",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/db3ee4d96c5cdc83",
+          "--source-root",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+          "--model",
+          "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+          "--tokens",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-moe-parity-prose-r1/prompt.tokens",
+          "--output",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-moe-parity-prose-r1/original.jsonl",
+          "--engine-version",
+          "v0.6.1",
+          "--vision",
+          "on",
+          "--context",
+          "262144",
+          "--slots",
+          "5",
+          "--depth",
+          "6",
+          "--drafts",
+          "off",
+          "--concurrency",
+          "1",
+          "--output-tokens",
+          "256",
+          "--warmups",
+          "1",
+          "--repetitions",
+          "5",
+          "--temperature",
+          "1",
+          "--top-k",
+          "20",
+          "--top-p",
+          ".95",
+          "--seed",
+          "1234"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "serial_arm_order": [
+      "native",
+      "original-v061"
+    ],
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "source_files_verified": {
+      "db3ee4d96c5cdc83": 385,
+      "801f56ba21ff5eba": 849,
+      "40a0ef04e4f8f47d": 384
+    },
+    "compiled_runtime_files_identical": 179,
+    "first_decode_parity_fields": 897,
+    "retained_ar_jsonl_sha256": "e2a22b2215ccd7a25006ecce4adcdd65f56e70890e4943079ebd6b53a52182eb",
+    "physical_prompt_tokens": 64,
+    "prompt_file_sha256": "57240133c192a5afb25d24ea6e5d701ef9a9188a6a2b59cbf954c33a2cc3395f",
+    "output_tokens": 256,
+    "context_capacity": 262144,
+    "chunk_limit": 2048,
+    "kv_bits": 8,
+    "concurrency": 1,
+    "native_io_workers": 16,
+    "drafts": false,
+    "sampling_backend": "device",
+    "native_executable_sha256": "310196d3ddf3f75374aa57e99e2efa8a1caa5629dd1cc5e13c56d1605813ae56",
+    "warmups": 1,
+    "repetitions": 5,
+    "temperature": 1.0,
+    "seed": 1234,
+    "top_k": 20,
+    "top_p": 0.95,
+    "full_output_witnesses": 12,
+    "all_full_ids_equal": false,
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "ended_ns": 1791077488715248978
+  }
+}

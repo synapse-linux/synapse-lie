@@ -1,0 +1,83 @@
+{
+  "aggregate_spdx": "MIT AND Apache-2.0",
+  "common_fragment_header": {
+    "bytes": 5847,
+    "path": "kernels/cuda/qmm_frag.cuh",
+    "sha256": "7d34ab1356f8062c26c154be12ea6b8e7b591785df48db6fa32af38a1cb5baf0"
+  },
+  "compiled": false,
+  "contract": "docs/CUDA-QMM-PREFILL-V061.md",
+  "current_source_dependencies": [
+    {
+      "bytes": 4504,
+      "path": "kernels/cuda/qmm_api.cu",
+      "sha256": "cbbba4b0366c5875e9296181c189722161bb14ffcb8ee24fb5415a38b8e10151"
+    },
+    {
+      "bytes": 14566,
+      "path": "kernels/cuda/qmm_decode.cu",
+      "sha256": "ce8a6a406bfa07b57210884297e303d76b57b656c7abfc9df80f68e3c0bbd012"
+    },
+    {
+      "bytes": 913,
+      "path": "kernels/cuda/qmm_internal.cuh",
+      "sha256": "f5037caf2134edeb2ce413155908a7ac0ba8793be0b4eeca9ee13c26fee9a4da"
+    },
+    {
+      "bytes": 2313,
+      "path": "include/lie/kernel_setup.h",
+      "sha256": "3e4d1f8a000a1350f231243283a571bb6ab476539583a128b79d2c9ba9e4bfab"
+    },
+    {
+      "bytes": 6946,
+      "path": "src/kernel_setup.c",
+      "sha256": "bd28c0c8746ccd94a56bf4a1c58e3a839e86d2e5719a7b57b33b659eac973f20"
+    }
+  ],
+  "decode_and_helper_provenance": "third_party/tensorfold-qmm-decode-v061-audit.json",
+  "derivation": "Original group32 numerical prefill body and full tile0..11 dispatch, with original final-column copy bounds; raw C ABI wrappers, immutable guards and parent-scoped C17 setup reuse remain LIE-owned additions",
+  "earlier_mit_license_path": "third_party/TensorFold-LICENSE",
+  "explicit_prefill_tile_range": [
+    0,
+    11
+  ],
+  "first_party_controls_and_wrappers_license": "MIT",
+  "full_model_qualified": false,
+  "gpu_qualification_complete": false,
+  "initial_mit_source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "license_path": "third_party/tensorfold-v061-path/LICENSE",
+  "manual_source_comparison": "diff -u original native; actual exit1 denotes source differences, not a test failure",
+  "native_sha256": "a11d736caa9f3d2097ba685d6dae5cee31b4e312186d56a5d0a1acf5630ef48c",
+  "notice_path": "third_party/tensorfold-v061-path/NOTICE",
+  "one_time_attribute_configuration_parity": false,
+  "one_time_configuration_in_selected_source": true,
+  "original_setup_references": [
+    {
+      "bytes": 15062,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm.cu",
+      "sha256": "8aa8a7c554959e9fa1ae812f3597f1480d5c47f607593a19332341437130b45e"
+    },
+    {
+      "bytes": 9991,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm_prefill.cu",
+      "sha256": "be112df7a73c47530f998caaf44fd75a8490e59ec1152f89d170d72f10c13f9b"
+    }
+  ],
+  "performance_accepted": false,
+  "previous_native_sha256_at_683e314c": "8fe4c6bcbf5a143d5eeff560ca4336614287001c3199580b498d36562c562a56",
+  "retained_path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm_prefill.cu",
+  "schema": 1,
+  "selected_group_size": 32,
+  "selected_model_default_tile": 0,
+  "selected_path": "kernels/cuda/qmm_prefill.cu",
+  "setup_contract": "docs/KERNEL-SETUP.md",
+  "setup_scope": "Once per opaque kernel/property/value and pinned CUDA memory-parent context/module lifetime; no unique CUcontext probe; NULL standalone bindings retain per-call setup",
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "upstream_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "upstream_license": "Apache-2.0 with retained earlier MIT notices",
+  "upstream_path": "src/tensorfold/cuda/kernels/qmm_prefill.cu",
+  "upstream_repository": "https://github.com/ashhart/TensorFold.git",
+  "upstream_sha256": "be112df7a73c47530f998caaf44fd75a8490e59ec1152f89d170d72f10c13f9b",
+  "upstream_version": "v0.6.1"
+}

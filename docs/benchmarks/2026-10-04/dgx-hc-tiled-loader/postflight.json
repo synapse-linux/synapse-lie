@@ -1,0 +1,114 @@
+{
+  "started_ns": 1791117550137452427,
+  "supervisor": {
+    "pid": 2555215,
+    "start_ticks": 81409890,
+    "group": 2555214,
+    "parent": 2555214,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "postflight": true,
+  "performance_accepted": false,
+  "conversion_one_to_one_accepted": false,
+  "model_forward_accepted": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "original_layout_files_verified": 1164,
+  "original_layout_bytes": 866304000,
+  "comparison_reports": {
+    "all97-host-packing": {
+      "scope": "original-HC-host-byte-layout",
+      "fields": 1164,
+      "bytes_compared": 866304000,
+      "all_fields_exact": true,
+      "exit_code": 0
+    },
+    "all97-host-asan": {
+      "scope": "original-HC-host-byte-layout",
+      "fields": 1164,
+      "bytes_compared": 866304000,
+      "all_fields_exact": true,
+      "exit_code": 0
+    },
+    "selected-device-loads": {
+      "scope": "original-HC-device-byte-layout",
+      "fields": 108,
+      "bytes_compared": 80076800,
+      "all_fields_exact": true,
+      "exit_code": 0
+    },
+    "selected-device-asan": {
+      "scope": "original-HC-device-byte-layout",
+      "fields": 108,
+      "bytes_compared": 80076800,
+      "all_fields_exact": true,
+      "exit_code": 0
+    },
+    "selected-device-memcheck": {
+      "scope": "original-HC-device-byte-layout",
+      "fields": 108,
+      "bytes_compared": 80076800,
+      "all_fields_exact": true,
+      "exit_code": 0
+    },
+    "selected-device-initcheck": {
+      "scope": "original-HC-device-byte-layout",
+      "fields": 108,
+      "bytes_compared": 80076800,
+      "all_fields_exact": true,
+      "exit_code": 0
+    },
+    "selected-device-racecheck": {
+      "scope": "original-HC-device-byte-layout",
+      "fields": 108,
+      "bytes_compared": 80076800,
+      "all_fields_exact": true,
+      "exit_code": 0
+    },
+    "selected-device-synccheck": {
+      "scope": "original-HC-device-byte-layout",
+      "fields": 108,
+      "bytes_compared": 80076800,
+      "all_fields_exact": true,
+      "exit_code": 0
+    }
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "sources_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/63938847657c4421": 14,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/e9b64519004f7140": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/664f8844cc2a1a64": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-router-qualification-r1/source": 391,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r2/source": 403
+  },
+  "compiled_source_manifest_sha256": "23096ea65eec20897a3df270436b6962a0392d5a9e7dc44476baf106acc77244",
+  "preceding_artifacts_sha256": {
+    "synapse-lie-bench": "63298ec25a50ee80f90205023fe075eaaf8ac48405aff1e7378792ad5a1c5b00",
+    "test-cuda-forward-capture": "91bce9bf429726f919435f15cedef96330f58f2293dd745d2da71977ef3403ab",
+    "test-cuda-layer-guards": "695f4948684daf8b82ee15915e5cf2a2251db4db740841218dfdfdafb170e1be",
+    "test-cuda-qsa-score": "4c9cd58900e252763d146d25305a73ed01201b607154b2ac4c7b27d9f83cab35",
+    "test-cuda-moe": "6ce1dfc0566cc9d66acd7931a42278820b7a2739388c1a996461f29491710d6d"
+  },
+  "artifacts_sha256": {
+    "synapse-lie-bench": "47cb4bf8de7f3c88f57b8b4a0acafee61915a0f34a90988b75163ae6ec6eab85",
+    "test-cuda-hc-tiled-weights": "5f7b96d1b6463a7b3b73ea7ac15d45157ebd5d72a0a556c745575d0894b9fbc4",
+    "test-cuda-layer-guards": "4942d5c0b326bb73698fd6e9f64716826e57391f71459cb5cb501dd8d5db225e",
+    "test-cuda-forward-capture": "e28d0093f4474d467805f927d2851e1a83d382ee707c1d76742b85b8b14a3c79",
+    "test-cuda-qsa-score": "d04d29bfcbd681ff703de211596c86e450a2844dc423286f8c6887e53dfd015e",
+    "test-cuda-moe": "48c25fe10e73a402d6102af8d0c36b048fc34e9aec50fa85e4c9cb10467d3991"
+  },
+  "archive_sha256": "08efff80b0102ccb214fff183a63c3aa0f9b675c118b53c2de190951ca17d6fc",
+  "archive_bytes": 718817033,
+  "owned_identities_absent": 251,
+  "files_verified": 1224,
+  "ended_ns": 1791117551579849463
+}

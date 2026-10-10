@@ -1,0 +1,159 @@
+{
+  "C17_source_or_public_abi_layout_changed": false,
+  "actual_composition_source": [
+    "src/cuda_hc.c",
+    "src/cuda_hc_prompt.c",
+    "src/cuda_qwen_collective_forward.c"
+  ],
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "archive_hashes_recomputed_or_binary_artifacts_extracted": false,
+  "archive_member_discovery": [
+    {
+      "bytes": 718817033,
+      "matching_HC_decode_compiler_text": 0,
+      "path": "evidence/native-hc-tiled-archive-r1/evidence.tar.gz"
+    },
+    {
+      "bytes": 48227,
+      "matching_HC_decode_compiler_text": 0,
+      "path": "evidence/native-hc-tiled-performance-collection-r1/archive/evidence.tar.gz"
+    },
+    {
+      "bytes": 132449,
+      "compiler_text_members": 0,
+      "path": "evidence/dgx-hc-fusion-r1/collected-evidence.tar.gz"
+    }
+  ],
+  "base_commit": "657606b1542ab99ce71a4836ce10f01f3fca1d93",
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-HC-DECODE-PRODUCERS-SOURCE.md",
+  "down_producer": {
+    "first": "(lane%8)*4",
+    "per_lane_adjacent_values": 4,
+    "row": "warp*4+lane/8",
+    "source_grids_shared_arrays_barriers_changed": false,
+    "source_phases": [
+      "full H and F32 scale vector",
+      "ordered scalar F32 normalization and BF16 once",
+      "same raw BF16 NORMED and swizzled shared MMA vector",
+      "decoded same BF16 bits for adjacent-four/XOR4/2/1 XS"
+    ],
+    "tensor": [
+      16,
+      32
+    ]
+  },
+  "final_mix_transport": {
+    "columns": 32,
+    "compiled_footprint_accepted": false,
+    "current": "retained BF16 shared tensor",
+    "current_transport_bytes": 1024,
+    "declared_shared_arena_changed": false,
+    "preceding": "F32 shared tensor",
+    "preceding_transport_bytes": 2048,
+    "rows": 16
+  },
+  "generated_resource_footprint_accepted": false,
+  "historical_qualification_receipts_modified": false,
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original_archived_HC_decode_compiler_text_read": false,
+  "original_bodies": [
+    "qmm._qmm_hcdown/hc_down",
+    "qmm._qmm_upmix/hc_upmix",
+    "qmm._bsig/gpi_for/SHAPES16"
+  ],
+  "original_source": [
+    {
+      "bytes": 18236,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/qmm.py",
+      "sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11"
+    }
+  ],
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "padding_corrections": [
+    "masked PSS contributes zero but inverse is computed from epsilon",
+    "original padded XS other=0 instead of native last-row copy"
+  ],
+  "performance_accepted": false,
+  "preserved": [
+    "ordered PSS/inverse helper",
+    "BF16 boundaries and ordered per-group MMA/scale/bias FMA",
+    "ascending streams/ordered partials",
+    "native optional UP and NORM_SUMS intermediates",
+    "existing B-fragment weight/parameter representation",
+    "existing cp.async stage transport",
+    "current grids/shared declarations/barriers",
+    "whole-vector masks before global pointer formation",
+    "eligibility and startup gates/fallback",
+    "immutable guard and borrowed stream/span completion",
+    "ABI1/State and C17 reactive resource/worker ownership"
+  ],
+  "private_transport": [
+    "global BF16 pair load/store and raw packing with two-byte fallback",
+    "caller-aligned shared BF16 pair/vector stores",
+    "existing shared vector4 load"
+  ],
+  "private_transport_spdx": "MIT",
+  "reactive_ownership_host_gpu_workers_changed": false,
+  "remaining": [
+    "original/native packed-weight/padded-parameter/swizzle/staging and implicit register correspondence",
+    "current generated order/math/register/spill/resource/hazard acceptance",
+    "installed artifact/SDK/private-pool acceptance",
+    "native text frontend and original-model client/HTTP integration",
+    "whole-model State/logit/token/branch/fault correctness",
+    "matched repeated cold/warm long-context performance"
+  ],
+  "schema": 1,
+  "selected_GPI": {
+    "GPI": 2,
+    "dims": 2560,
+    "down_outputs": [
+      320,
+      324
+    ],
+    "down_parts": 32,
+    "generic_preceding_GPI1_preserved": true,
+    "groups_per_down_slice_and_up_projection": 10,
+    "inner_groups_statically_unrolled": true,
+    "low": 320,
+    "outer_iterations": 5,
+    "streams": 4
+  },
+  "separate_MTP_vision_integration_changed_or_accepted": false,
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "targets": [
+    {
+      "bytes": 13976,
+      "path": "kernels/cuda/hc_fused.cu",
+      "sha256": "123168d2a6dd24bfe9fa361f3207a385d710bde17aec45651966768b5fc5aa73"
+    },
+    {
+      "bytes": 5300,
+      "path": "kernels/cuda/bf16_vector.cuh",
+      "sha256": "ce1260c2639645151897f504ccae135af01b29a0140aefe611d1ba0b162209ef"
+    },
+    {
+      "bytes": 4254,
+      "path": "include/lie/cuda_hc.h",
+      "sha256": "badf774a17675790302264ae3fcbe6d20c9ab8c296405ab7bf1c05ae9fb085d0"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "up_producer_phases": [
+    "whole MMA accumulator rounded once to four BF16 registers",
+    "two full adjacent-pair NORMED loads before gate consumers",
+    "raw native UP scratch stores",
+    "complete BF16 sigmoid/product producers",
+    "ascending stream F32 addition",
+    "mixed BF16 once and raw global/shared pair stores",
+    "existing barrier before four-value shared readers and group32 sums"
+  ],
+  "whole_engine_algorithmic_parity_accepted": false
+}

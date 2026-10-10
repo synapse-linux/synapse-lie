@@ -1,0 +1,1196 @@
+{
+  "schema": "synapse-lie.cuda-report-verification.v1",
+  "date": "2026-10-03",
+  "base_commit": "3192ac3",
+  "branch": "feature/dgx-spark",
+  "scope": "Offline CUDA-v1 JSONL validation, exact raw CSV/JSON and optional Matplotlib figures. Native ARM64 CPU report checks; no new GPU model/operator execution. Existing synthetic GPU evidence and newly emitted CPU-stub ASan evidence stay separate.",
+  "capsules": {
+    "935e75da53e44d76": {
+      "files": 594,
+      "sha256": "935e75da53e44d76e46f912ed67fbe2b3de3c03a43ab18072123af52e12f00ff"
+    },
+    "ffdfed7cf5c26329": {
+      "files": 594,
+      "sha256": "ffdfed7cf5c263292e8c5f4ad52ab8b307a92f6328ada5426fc52b65d0455841"
+    }
+  },
+  "native_source_sha256": {
+    "CMakeLists.txt": "f853abb0080d24cf1bd92c83b457a8e57ba06ff9049a77d682dc742257fa80ed",
+    "tools/bench-report.py": "d4c0ed9844a5ae7e8c7c5c25457eddca1972139cb7c2f50fe5cb1ec897c82044",
+    "tests/test_cuda_bench_report.py": "e33377f3cff0d281677f12b71a49e69faec5f64088fd9cddaf13096dcf871176"
+  },
+  "final_source_sha256": {
+    "CMakeLists.txt": "f853abb0080d24cf1bd92c83b457a8e57ba06ff9049a77d682dc742257fa80ed",
+    "tools/bench-report.py": "622a57e47a159bf7d8beae8613de35e9d10f2ffdbc5841652c35438eb6762967",
+    "tests/test_cuda_bench_report.py": "e33377f3cff0d281677f12b71a49e69faec5f64088fd9cddaf13096dcf871176"
+  },
+  "final_source_delta": "Only export_cuda plot styling changed after native tests; parser, metrics, dispatch and comparison function ASTs unchanged. Final local CSV is byte-identical to native CSV. Final SVG/PNG inspected locally; no native plotting pass claimed.",
+  "checks": {
+    "native_ctest": "1/1 focused CTest; 13 Python cases: 12 pass, optional Matplotlib case skipped. Not a 41-test full-suite claim.",
+    "input_validation": "Complete ordered run groups, metadata-only/failure/partial refusal, strict integer/bool/finite settings and duplicate keys, token/count/frontier/budget/timing consistency, 128-run/128-MiB bounds, zero/one-output EOS handling.",
+    "metrics": "Known arithmetic vectors distinguish prefill-to-sample, inter-output and generation-wall rates. Seed uint64 and exact raw IDs/times retained; no averaging or inferred warmups/repetitions.",
+    "legacy": "Fabricated simplified/core/state JSON data passes existing readers; no new legacy C executable test pass claimed.",
+    "asan_ubsan": "Existing qualified C17 CPU-stub benchmark executed with detect_leaks=1/abort_on_error=1 and UBSAN halt_on_error=1, exit0; emitted C1/C2 JSONL accepted/exported by new reporter. Python itself is not sanitizer-instrumented.",
+    "gpu_evidence": "Historical qualified synthetic GPU client log filtered to JSON records in original order; two runs/three requests exported natively. No new GPU run or original payload read.",
+    "plots": "Optional Matplotlib unavailable on .158. Offline local SVG/PNG rendered from collected synthetic records, inspected; CSV byte-identical to native export. Explicit unclassified provenance and NOT MODEL PERFORMANCE label.",
+    "comparison": "CUDA-v1 lacks checkpoint/build/synthetic identity; automatic ranking and cross-schema comparison refuse before output creation. Existing output directory refused."
+  },
+  "native_results": {
+    "cuda-report-r2/protocol-configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-protocol"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/935e75da53e44d76",
+      "supervisor": {
+        "pid": 26550,
+        "start_ticks": 69349988,
+        "group": 26450,
+        "state": "R"
+      },
+      "started_ns": 1790996951122849170,
+      "memory_budget_mib": 2048,
+      "exclusive_model": false,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 26555,
+        "start_ticks": 69349997,
+        "group": 26555,
+        "state": "R"
+      },
+      "exit_code": 1,
+      "child_exit_code": 1,
+      "reason": null,
+      "elapsed_s": 1.1861209939233959,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790996952308924388
+    },
+    "cuda-report-r2/ctest-report": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/dgx-spark-core",
+        "--output-on-failure",
+        "-R",
+        "^cuda-bench-report-cpu$"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/935e75da53e44d76",
+      "supervisor": {
+        "pid": 26533,
+        "start_ticks": 69349869,
+        "group": 26450,
+        "state": "R"
+      },
+      "started_ns": 1790996949923549252,
+      "memory_budget_mib": 2048,
+      "exclusive_model": false,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 26538,
+        "start_ticks": 69349876,
+        "group": 26538,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1782288469839841,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790996951101742835
+    },
+    "cuda-report-r2/configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/935e75da53e44d76",
+      "supervisor": {
+        "pid": 26451,
+        "start_ticks": 69349747,
+        "group": 26450,
+        "state": "R"
+      },
+      "started_ns": 1790996948724753535,
+      "memory_budget_mib": 2048,
+      "exclusive_model": false,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 26456,
+        "start_ticks": 69349757,
+        "group": 26456,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1780274629127234,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790996949902745430
+    },
+    "cuda-report-r3/native-csv-export": {
+      "argv": [
+        "python3",
+        "-B",
+        "build/dgx-spark-core/synapse-lie-bench-report.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/cuda-report-r3/synthetic-gpu.jsonl",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/cuda-report-r3/tables",
+        "--label",
+        "Synthetic GPU fixture - NOT MODEL PERFORMANCE",
+        "--no-plots"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ffdfed7cf5c26329",
+      "supervisor": {
+        "pid": 27330,
+        "start_ticks": 69373816,
+        "group": 27213,
+        "state": "R"
+      },
+      "started_ns": 1790997189411606184,
+      "memory_budget_mib": 2048,
+      "exclusive_model": false,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 27335,
+        "start_ticks": 69373826,
+        "group": 27335,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1799839820014313,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790997190591527926
+    },
+    "cuda-report-r3/ctest-report": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/dgx-spark-core",
+        "--output-on-failure",
+        "-R",
+        "^cuda-bench-report-cpu$"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ffdfed7cf5c26329",
+      "supervisor": {
+        "pid": 27296,
+        "start_ticks": 69373576,
+        "group": 27213,
+        "state": "R"
+      },
+      "started_ns": 1790997186998634439,
+      "memory_budget_mib": 2048,
+      "exclusive_model": false,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 27301,
+        "start_ticks": 69373584,
+        "group": 27301,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1800839790375903,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790997188178691362
+    },
+    "cuda-report-r3/asan-client": {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:abort_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/b1ff8f8f8c3a3bba/build/dgx-spark-core-asan/test-cuda-bench-owner"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ffdfed7cf5c26329",
+      "supervisor": {
+        "pid": 27313,
+        "start_ticks": 69373696,
+        "group": 27213,
+        "state": "R"
+      },
+      "started_ns": 1790997188198637443,
+      "memory_budget_mib": 2048,
+      "exclusive_model": false,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 27318,
+        "start_ticks": 69373704,
+        "group": 27318,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1784199039684609,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790997189377032259
+    },
+    "cuda-report-r3/asan-csv-export": {
+      "argv": [
+        "python3",
+        "-B",
+        "build/dgx-spark-core/synapse-lie-bench-report.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/cuda-report-r3/synthetic-asan.jsonl",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/cuda-report-r3/asan-tables",
+        "--no-plots",
+        "--label",
+        "CPU STUB - NOT INFERENCE"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ffdfed7cf5c26329",
+      "supervisor": {
+        "pid": 27344,
+        "start_ticks": 69373938,
+        "group": 27213,
+        "state": "R"
+      },
+      "started_ns": 1790997190621205679,
+      "memory_budget_mib": 2048,
+      "exclusive_model": false,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 27349,
+        "start_ticks": 69373944,
+        "group": 27349,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1492091179825366,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790997191770392621
+    },
+    "cuda-report-r3/configure": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "dgx-spark-core"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ffdfed7cf5c26329",
+      "supervisor": {
+        "pid": 27214,
+        "start_ticks": 69373454,
+        "group": 27213,
+        "state": "R"
+      },
+      "started_ns": 1790997185789252862,
+      "memory_budget_mib": 2048,
+      "exclusive_model": false,
+      "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "sensors": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1"
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2"
+        }
+      ],
+      "child": {
+        "pid": 27219,
+        "start_ticks": 69373463,
+        "group": 27219,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "reason": null,
+      "elapsed_s": 1.1867768010124564,
+      "child_absent": true,
+      "remaining_owned_identities": [],
+      "ended_ns": 1790997186976012895
+    }
+  },
+  "binaries": {
+    "capsules/b1ff8f8f8c3a3bba/build/dgx-spark-core-asan/test-cuda-bench-owner": {
+      "sha256": "5e575e45f7c3933ee630a28915d30bb2e1a14ca313b48fde71e3b948b5a75e6c",
+      "bytes": 4489776
+    }
+  },
+  "python_version": "Python 3.12.3\n",
+  "retained_failures": [
+    {
+      "arm": "cuda-report-r2/protocol-configure",
+      "exit_code": 1,
+      "reason": "libuv development metadata unavailable; no dependency installed. Historical schema reader regression covered by fabricated data instead."
+    }
+  ],
+  "controller_errors": [
+    {
+      "attempt": "r1",
+      "exit_code": 1,
+      "phase": "read-only staging before native arms",
+      "error": "No prebuilt CPU benchmark fixture available; next attempt builds own fixture under lease."
+    }
+  ],
+  "local_render": {
+    "scope": "Local offline Matplotlib artifact rendering from existing synthetic .158 evidence; no model or inference test",
+    "exit_code": 0,
+    "native_csv_exact": true,
+    "changed_since_native_tests": "Plot styling in export_cuda only: integer prompt ticks, hollow markers with explicit colored edges, shorter multiline y labels. Final CSV matches native CSV exactly.",
+    "source_sha256": "622a57e47a159bf7d8beae8613de35e9d10f2ffdbc5841652c35438eb6762967",
+    "files": {
+      "local-graphs-r3/summary.json": "aa5d5f7f7b094d9996cb43edb5eb9ab133ea96cfe5318297677afabc9a64bf51",
+      "local-graphs-r3/summary.csv": "53de9e2560efbfd4b54eb37ab6ca2a5951ee2a2e25a8a45a93f5a5dab38f0ab9",
+      "local-graphs-r3/runs.csv": "81ebe8dc8699b781c417ac450e6687815b7e99f226005e4b1a89b95cfc5e7bb4",
+      "local-graphs-r3/benchmark.svg": "401e90dd6058b016ad719d132edc4ec4876d07a351d541fb12ea583515e9a9f8",
+      "local-graphs-r3/benchmark.png": "f0ebf2a099cb7646e3c766b49e8e95ed069849e59c20c6f1095bd13afdd64887"
+    },
+    "retained_visual_attempts": [
+      {
+        "path": "local-graphs",
+        "issue": "Fractional prompt ticks and overlong y-axis labels; refined."
+      },
+      {
+        "path": "local-graphs-final",
+        "issue": "Hollow scatter markers had no explicit edge color and were invisible; corrected after image inspection."
+      }
+    ]
+  },
+  "thermal": {
+    "samples": 24,
+    "gpu_peak_c": 45.0,
+    "platform_peak_c": 47.7,
+    "minimum_available_bytes": 14315552768
+  },
+  "postflight": {
+    "utc": "2026-10-03T03:14:21.478639984+00:00",
+    "owned_processes": [
+      {
+        "pid": 26451,
+        "start_ticks": 69349747,
+        "group": 26450,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 26456,
+        "start_ticks": 69349757,
+        "group": 26456,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 26533,
+        "start_ticks": 69349869,
+        "group": 26450,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 26538,
+        "start_ticks": 69349876,
+        "group": 26538,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 26550,
+        "start_ticks": 69349988,
+        "group": 26450,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 26555,
+        "start_ticks": 69349997,
+        "group": 26555,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 27313,
+        "start_ticks": 69373696,
+        "group": 27213,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 27318,
+        "start_ticks": 69373704,
+        "group": 27318,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 27344,
+        "start_ticks": 69373938,
+        "group": 27213,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 27349,
+        "start_ticks": 69373944,
+        "group": 27349,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 27214,
+        "start_ticks": 69373454,
+        "group": 27213,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 27219,
+        "start_ticks": 69373463,
+        "group": 27219,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 27296,
+        "start_ticks": 69373576,
+        "group": 27213,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 27301,
+        "start_ticks": 69373584,
+        "group": 27301,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 27330,
+        "start_ticks": 69373816,
+        "group": 27213,
+        "state": "R",
+        "absent": true
+      },
+      {
+        "pid": 27335,
+        "start_ticks": 69373826,
+        "group": 27335,
+        "state": "R",
+        "absent": true
+      }
+    ],
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "lease_free": true,
+    "observation": {
+      "time_ns": 1790997261514450830,
+      "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+      "gpu_c": 45.0,
+      "gpu_utilization": 0,
+      "temperatures": [
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp1_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 47.7
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp2_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.8
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp3_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.9
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp4_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 44.9
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp5_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 45.2
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp6_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 47.7
+        },
+        {
+          "name": "acpitz",
+          "path": "/sys/class/hwmon/hwmon0/temp7_input",
+          "limit_c": 85.0,
+          "label": null,
+          "value_c": 45.7
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp1_input",
+          "limit_c": 82.85,
+          "label": "Composite",
+          "value_c": 42.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp2_input",
+          "limit_c": 85.0,
+          "label": "Sensor 1",
+          "value_c": 45.85
+        },
+        {
+          "name": "nvme",
+          "path": "/sys/class/hwmon/hwmon1/temp3_input",
+          "limit_c": 85.0,
+          "label": "Sensor 2",
+          "value_c": 42.85
+        }
+      ],
+      "clients": [
+        {
+          "pid": 2423815,
+          "start_ticks": 49904449,
+          "group": 2423815,
+          "state": "S",
+          "memory_mib": "105353",
+          "reference": true,
+          "owned": false
+        }
+      ],
+      "violations": [],
+      "available_bytes": 14421475328
+    },
+    "reference": {
+      "id": "5917f7e59b320cd4a75ca30a31cc01f49987f3ccc1f59d811e0f65a10bb6660a",
+      "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 2423815,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-09-30T21:08:15.686315592Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "config_sha256": "a4de4624a2ab3346504c48585a7dff773839b7e9804f07f4fad990922448c2a7"
+    }
+  },
+  "evidence": {
+    "local_root": "evidence/dgx-cuda-report-r1/collected",
+    "verified_files": {
+      "evidence/cuda-report-r1/input-origin.json": "6ffc3cb2b04ec7fe42ca6edbab8778b38fe6865448acab6519bb8a7ebc2b91be",
+      "evidence/cuda-report-r1/synthetic-gpu.jsonl": "bc40ad323ee6819839c59bbf258614427c007ab1840c2a77181699b4d696bacb",
+      "evidence/cuda-report-r2/configure/command.log": "a9d1cb60bda3aa67dda0f496914fb4931c46d4a4549470d308b2b88c397ae9d1",
+      "evidence/cuda-report-r2/configure/observations.jsonl": "6b3a12dd9c4b5711c8dab6779f9cf4bf290fa494056e7069c7917c5978c13186",
+      "evidence/cuda-report-r2/configure/result.json": "2bfe4f04a9b0b85adb85e79f53dbb44a9b8908224ffe6a6705e4aa37f1d406af",
+      "evidence/cuda-report-r2/configure/start.json": "140a713ca99c45789f3beffc930e390d10a9c7906b49a53791762a41e8a8db00",
+      "evidence/cuda-report-r2/controller.log": "7e3c85bf77a74da3accf2bd0aba137ad56c07eda3417b2d5ea610ae6433db5e1",
+      "evidence/cuda-report-r2/ctest-report/command.log": "4d49c8f159774ddf5b4e01e79d4b8daff22126981b48e338d8e30d2f1765cd93",
+      "evidence/cuda-report-r2/ctest-report/observations.jsonl": "d2dd113d8307ff0bfc34c7914e456d33cc4e3f06da9332ccdf9a4cb5ddaa0180",
+      "evidence/cuda-report-r2/ctest-report/result.json": "cc1b2ad33ca2747958cddf52898e7cf2b6b348061b91f77152101372e625e168",
+      "evidence/cuda-report-r2/ctest-report/start.json": "751428a671b54dbd9099bcd14cf09b74438571ea4f51de7a49d93671662a435b",
+      "evidence/cuda-report-r2/input-origin.json": "6ffc3cb2b04ec7fe42ca6edbab8778b38fe6865448acab6519bb8a7ebc2b91be",
+      "evidence/cuda-report-r2/protocol-configure/command.log": "36833f97a454ad652ae67914b9a3e8ad62901349c64b39889a8fe12ff78dc49a",
+      "evidence/cuda-report-r2/protocol-configure/observations.jsonl": "dcbcac2371e0ab26f092f3f22d8ace95b93ce84d6d82f339ab69ee5439b8a1c1",
+      "evidence/cuda-report-r2/protocol-configure/result.json": "56cadbcbdaa1099c902b49a01c48531a1f785d880dbe0f96d55d3a04ed78e3e6",
+      "evidence/cuda-report-r2/protocol-configure/start.json": "2c257d5181d6342c3882589355619b915298b08e04436f0b55d40d03723ac522",
+      "evidence/cuda-report-r2/synthetic-gpu.jsonl": "bc40ad323ee6819839c59bbf258614427c007ab1840c2a77181699b4d696bacb",
+      "evidence/cuda-report-r3/asan-binary.json": "60c55664ff63ccf766f0861975c857ae1fa646c4a0050ffa3e40301a6e406108",
+      "evidence/cuda-report-r3/asan-client/command.log": "e3a734ec540f926256fdb33ae1c1c0eb3b48178bda7daf203a75798483301f4f",
+      "evidence/cuda-report-r3/asan-client/observations.jsonl": "986adb98f6f3f605b7e41fe0ae2b051d6092e8d35bf17b0f42ba98d5f2e8d3c4",
+      "evidence/cuda-report-r3/asan-client/result.json": "bda5359070e38bb59e50d7ec783f2ae542c3b45fc4c8d6d88a80bf438def2323",
+      "evidence/cuda-report-r3/asan-client/start.json": "e4689d419ce6fbff9f30c7a9f1d0019d7934c02558ccdbc0108a3e992b6ddc84",
+      "evidence/cuda-report-r3/asan-csv-export/command.log": "f2a3fd7cebc0d75f619612f00784771ca5a9b32bfc66686e5ffb64b250a2b0d4",
+      "evidence/cuda-report-r3/asan-csv-export/observations.jsonl": "989a4c2bd27ce174848b55279a426863026611113373a0aad30b0eaad01c33eb",
+      "evidence/cuda-report-r3/asan-csv-export/result.json": "e0187e3fa893435d22275e48a06d88267c8da7206f264ff07ae186818f60dc53",
+      "evidence/cuda-report-r3/asan-csv-export/start.json": "a6d701caeab1dbdda84a03edd2aa4322f85fefaf0a4e22637828a2601ad16412",
+      "evidence/cuda-report-r3/asan-tables/runs.csv": "942543d29b5a409b4fd4e4fbf8cda0a442914b90e05b068c7be554c050313971",
+      "evidence/cuda-report-r3/asan-tables/summary.csv": "e643e6838b5b552bd89a79ec3227bd3aa6593a14866f9ec545da28add9f247bf",
+      "evidence/cuda-report-r3/asan-tables/summary.json": "6ef06e6704de56e013bcb77eb514398f7e0f8f9a38b11e219ec6e3a1adfa766a",
+      "evidence/cuda-report-r3/configure/command.log": "fc571858e371e8be2a949a992cfdc296af4cd6a10ec702af012903cf7657f354",
+      "evidence/cuda-report-r3/configure/observations.jsonl": "28c1bae2e6712afa57fe7f51669a9fd8f461eb24654b9033fd3eec18bc9e7bff",
+      "evidence/cuda-report-r3/configure/result.json": "09d624a55d3582a31021b6743ac152f86cc5700d7d4b147010c033138be96dbe",
+      "evidence/cuda-report-r3/configure/start.json": "ada6d58a6e94ce81157f066a2f743fe625a64938bb4d1a81649fc849f80bd575",
+      "evidence/cuda-report-r3/controller.log": "8a1600c9e3133c7395e8603cb59c5a1d9468ab4735754e9e1c3e43481eae6a56",
+      "evidence/cuda-report-r3/ctest-report/command.log": "96c6779e78f99659a4d1ed9b1804bb56353f9e897c24b58cdde020e2af9afc61",
+      "evidence/cuda-report-r3/ctest-report/observations.jsonl": "1cf9debaa11db6fa8529ca17aba095b742eedf56816b1c87ea62efa959bbb830",
+      "evidence/cuda-report-r3/ctest-report/result.json": "ae0f22cd8a7ccc72fd493c9870f073060b56989a92d8d3536929ab253d7d2903",
+      "evidence/cuda-report-r3/ctest-report/start.json": "024d536e010a6b3cb567f71892e0469ec73a734f21179465c7b345e2aa19b027",
+      "evidence/cuda-report-r3/final-LastTest.log": "2ac9bb66fe343600e3e2b9a7ea54da1399805f47e081853b92fe39430ee25e14",
+      "evidence/cuda-report-r3/initial-LastTest.log": "abbca0f72213cb1271290b8e58da5577ff5e81764a11e61aa38f6ed84ed003ab",
+      "evidence/cuda-report-r3/input-origin.json": "6ffc3cb2b04ec7fe42ca6edbab8778b38fe6865448acab6519bb8a7ebc2b91be",
+      "evidence/cuda-report-r3/native-csv-export/command.log": "505342ac293190f8a455f9307f9f49b6362d2aaccbeb10cf19c80f7fb72076f6",
+      "evidence/cuda-report-r3/native-csv-export/observations.jsonl": "520183b7673dcaffe5c8d1b1901691fdbe7e832000b1e6b211d69e52bb7559e3",
+      "evidence/cuda-report-r3/native-csv-export/result.json": "9584bfa348f58b1959617f7085a2fa3eb88bde4de4d85caa79035d8b2bcdd136",
+      "evidence/cuda-report-r3/native-csv-export/start.json": "17d9256bc6a8c17072df37e880755338dadf4fb60e7ff3b78e2dc95eab39c9d7",
+      "evidence/cuda-report-r3/postflight.json": "c0d9586466b9d32249503346cbc3817c2d7556a0124b62f686634821852df8c3",
+      "evidence/cuda-report-r3/synthetic-asan.jsonl": "b534dfcd5cb080084b9bbccba35db891185152d253264e5f2cd8d97cf100ba16",
+      "evidence/cuda-report-r3/synthetic-gpu.jsonl": "bc40ad323ee6819839c59bbf258614427c007ab1840c2a77181699b4d696bacb",
+      "evidence/cuda-report-r3/tables/runs.csv": "81ebe8dc8699b781c417ac450e6687815b7e99f226005e4b1a89b95cfc5e7bb4",
+      "evidence/cuda-report-r3/tables/summary.csv": "53de9e2560efbfd4b54eb37ab6ca2a5951ee2a2e25a8a45a93f5a5dab38f0ab9",
+      "evidence/cuda-report-r3/tables/summary.json": "422c62f8ae4be2ca5075aeff891668133e79e08fbb7510141a0149da205fcee6"
+    },
+    "archive_sha256": "737b64a02a3e97e4a317e259bbf46b6437280ac01c340688fd65626962f01163",
+    "example_sha256": {
+      "fixture-example/summary.json": "aa5d5f7f7b094d9996cb43edb5eb9ab133ea96cfe5318297677afabc9a64bf51",
+      "fixture-example/summary.csv": "53de9e2560efbfd4b54eb37ab6ca2a5951ee2a2e25a8a45a93f5a5dab38f0ab9",
+      "fixture-example/runs.csv": "81ebe8dc8699b781c417ac450e6687815b7e99f226005e4b1a89b95cfc5e7bb4",
+      "fixture-example/benchmark.svg": "401e90dd6058b016ad719d132edc4ec4876d07a351d541fb12ea583515e9a9f8",
+      "fixture-example/benchmark.png": "f0ebf2a099cb7646e3c766b49e8e95ed069849e59c20c6f1095bd13afdd64887"
+    }
+  },
+  "limitations": [
+    "No original-model LIE output or performance established. Full-model service window still awaits explicit stop/restore authorization.",
+    "No benchmark repetitions/warmups, statistical matching or qualified comparator added; raw run/request observations only.",
+    "Matplotlib remains optional on the reporting client, absent on .158; no package installation, service change, host tuning or deployment."
+  ]
+}

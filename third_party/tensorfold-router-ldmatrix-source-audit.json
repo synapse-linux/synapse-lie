@@ -1,0 +1,206 @@
+{
+  "additional_verbatim_compiler_sources": [
+    {
+      "bytes": 64134,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/include/triton/Dialect/TritonGPU/IR/TritonGPUAttrDefs.td",
+      "sha256": "c20d97ada9681d4c2ad2a0a4e07017438cfd2023037ba2aa22b2bf0597eca1bf",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/include/triton/Dialect/TritonGPU/IR/TritonGPUAttrDefs.td"
+    },
+    {
+      "bytes": 35862,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Pipeliner/PipeliningUtility.cpp",
+      "sha256": "c3dbd3c43930544d7174a02564eb9e0e11305fed4084022d17a8356a3b88c82c",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/lib/Dialect/TritonGPU/Transforms/Pipeliner/PipeliningUtility.cpp"
+    },
+    {
+      "bytes": 15814,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/ConvertLayoutOpToLLVM.cpp",
+      "sha256": "1384b0d43ef4f7190bf087476e19f4f9a19a902b32212d8e0d5e4f81e8a7787d",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/ConvertLayoutOpToLLVM.cpp"
+    },
+    {
+      "bytes": 40840,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/DotOpToLLVM/MMAv2.cpp",
+      "sha256": "eb6faea424942a5952a623bbfb6d05c0ea3a6ce0445d20a4e811ea16aeea5132",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/DotOpToLLVM/MMAv2.cpp"
+    },
+    {
+      "bytes": 65057,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Utility.cpp",
+      "sha256": "f1f91035a0889613bdbf9dadf50f1781e2024b5090467939a194dedfe1bba22d",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/lib/Dialect/TritonGPU/Transforms/Utility.cpp"
+    }
+  ],
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "base_commit": "cb011295af26769811f3c29e8dfa4234089846b7",
+  "compiled": false,
+  "compiler_commit": "f797708c0626e5f9840ca5b0a98790e2c7cb09ad",
+  "compiler_reference": {
+    "bytes": 4971,
+    "path": "third_party/triton-f797708c-pipeline/provenance.json",
+    "sha256": "8670148a5b899eab93ec6e084f488edb48549409753ddb150b2d797f7a7c8951"
+  },
+  "compiler_rules_are_source_inference_not_installed_wheel_identity": true,
+  "contract": "docs/CUDA-ROUTER-PIPELINE.md",
+  "first_party_control_spdx": "MIT",
+  "historical_qualification_receipts_modified": false,
+  "initial_mit_source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE",
+    "third_party/triton-f797708c-pipeline/LICENSE"
+  ],
+  "new_allocation_stream_event_device_wait_or_cpu_model_forward": false,
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original": {
+    "bytes": 8022,
+    "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/moe.py",
+    "sha256": "32c16689dad01b7e10ba8b6a80bec24ad856406c3ee2c13da9f3600f89319e7e"
+  },
+  "original_generated_router_artifact_captured_or_accepted": false,
+  "performance_accepted": false,
+  "preserved": [
+    "BF16 input and F32 ordered MMA accumulation",
+    "Global addressing and output bounds",
+    "Original requested tile/warp/stage geometry",
+    "Copy zero-fill/commit/wait and shared-buffer lifetime",
+    "Existing guard and numerical refusal policy",
+    "Actual shared serial/collective/graph dispatch and parent setup loan",
+    "C17 reactive scheduling/resource/completion ownership and HOST workers",
+    "Public ABI/HTTP/persisted State for this increment"
+  ],
+  "public_abi_layout_changed_this_increment": false,
+  "remaining": [
+    "Actual original shared-layout propagation and matrix instruction packing",
+    "Original post-expansion wait optimization and instruction schedule",
+    "Installed NVIDIA wheel differences, generated registers/spills",
+    "Finish selected-path numerical/launch source conversion",
+    "Deferred grouped build/ABI/lifetime/race/numerical/original-weight/performance acceptance"
+  ],
+  "schema": 1,
+  "selected": {
+    "bytes": 16219,
+    "path": "kernels/cuda/moe.cu",
+    "sha256": "84e41daebc6d0c3f13284211180390d4f365476d0bb67a35f6cde4887e169a9b"
+  },
+  "separate_mtp_fork_integration_changed_or_accepted": false,
+  "source_mapping": {
+    "A": {
+      "address_col": "16*kk + (lane/16)*8",
+      "address_row": "16*(m*WM+warp_m) + lane%16",
+      "sectors": [
+        "M0/K0",
+        "M8/K0",
+        "M0/K8",
+        "M8/K8"
+      ]
+    },
+    "B": {
+      "address_col": "16*kk + (lane/8)*8; kk += 2",
+      "address_row": "8*(nt*WN+warp_n) + lane%8",
+      "packing": "First two words for kk; last two for kk+1",
+      "sectors": [
+        "N0/K0",
+        "N0/K8",
+        "N0/K16",
+        "N0/K24"
+      ]
+    },
+    "block_barriers_per_k_tile": 2,
+    "complete_operands_loaded_before_mma": true,
+    "copy_bytes": 16,
+    "dot_kWidth": 2,
+    "final_speculative_copy_drain_wait0": true,
+    "geometry": [
+      {
+        "bk": 256,
+        "bm": 16,
+        "bn": 32,
+        "buffers": 3,
+        "shared_bytes": 73728,
+        "stages": 4,
+        "wait_groups": 4,
+        "wm": 1,
+        "wn": 4
+      },
+      {
+        "bk": 64,
+        "bm": 32,
+        "bn": 64,
+        "buffers": 2,
+        "shared_bytes": 24576,
+        "stages": 3,
+        "wait_groups": 2,
+        "wm": 1,
+        "wn": 4
+      },
+      {
+        "bk": 64,
+        "bm": 64,
+        "bn": 64,
+        "buffers": 2,
+        "shared_bytes": 32768,
+        "stages": 3,
+        "wait_groups": 2,
+        "wm": 2,
+        "wn": 2
+      },
+      {
+        "bk": 64,
+        "bm": 128,
+        "bn": 64,
+        "buffers": 2,
+        "shared_bytes": 49152,
+        "stages": 3,
+        "wait_groups": 2,
+        "wm": 2,
+        "wn": 2
+      }
+    ],
+    "gpu_threads_per_block": 128,
+    "matrix_instruction": "ldmatrix.sync.aligned.m8n8.x4.shared.b16",
+    "mma_iteration": "K then M then N",
+    "nonselected_admitted_shapes": "Existing generic runtime geometry fallback",
+    "operand_commit_groups_per_tile": 2,
+    "operand_load_iteration": "Outer tile then K",
+    "parent_setup_capacity": 128,
+    "qmm_and_moe_setup_envelope": 76,
+    "selected_model_constants": {
+      "D": 2560,
+      "NE": 513,
+      "includes_shared_expert": true
+    },
+    "setup_key_variants": [
+      "selected unguarded",
+      "selected guarded",
+      "generic unguarded",
+      "generic guarded"
+    ],
+    "setup_keys_max": 4,
+    "shared_index_bf16": "row*BK + (col XOR ((row%8)*8))",
+    "shared_maxPhase": 8,
+    "shared_perPhase": 1,
+    "shared_vec": 8
+  },
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "unused_investigation_not_retained": [
+    {
+      "bytes": 65458,
+      "http_status": 200,
+      "path": "third_party/triton-f797708c-pipeline/lib/Conversion/TritonGPUToLLVM/Utility.cpp",
+      "reason": "Unused investigation reference removed before checkpoint",
+      "retained": false,
+      "sha256": "c5454f4647fbe6d556ad2c515caa3203c6e614b3f0679d4089d93a8453b87401",
+      "url": "https://raw.githubusercontent.com/triton-lang/triton/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/lib/Conversion/TritonGPUToLLVM/Utility.cpp"
+    }
+  ],
+  "upstream_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "whole_algorithmic_parity": false
+}

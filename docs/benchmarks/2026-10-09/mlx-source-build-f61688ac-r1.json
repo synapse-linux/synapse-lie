@@ -1,0 +1,86 @@
+{
+  "schema": "synapse-lie.mlx-source-build.v1",
+  "date": "2026-10-09",
+  "scope": "Dedicated .158, device-hidden source build of patched MLX C17/CUDA benchmark; no model execution or benchmark",
+  "source_commit": "f61688acef243f5bbf140825fec7264664b76e74",
+  "previous_remote_checkpoint": "464292c454b57753fb46e8858ba9280257945bb0",
+  "remote_source_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark",
+  "source_sync": {
+    "changed_files_verified_before_and_after": 26,
+    "source_mismatches": [],
+    "archive_sha256": "129f02704e1edf3a7d19ad39fbf899585731c6e97599639d54ca1d0594bb9298",
+    "unchanged_files_rehashed": false
+  },
+  "build": {
+    "tree": "build/modelopt-source-c5a0f0dd",
+    "command": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/build/modelopt-source-c5a0f0dd",
+      "--target",
+      "synapse-lie-bench",
+      "--parallel",
+      "2"
+    ],
+    "cuda_visible_devices": "-1",
+    "supervisor_exit_code": 0,
+    "child_exit_code": 0,
+    "build_exit_code": 0,
+    "duration_seconds": 832.578055607999,
+    "compiled_cuda_units": [
+      "rmsnorm.cu",
+      "hc_prefill_upmix.cu",
+      "attn_prep.cu",
+      "attention.cu",
+      "qsa_score.cu",
+      "qwen_graph_copy.cu",
+      "hc.cu",
+      "hc_fused.cu",
+      "hc_write_norm.cu",
+      "attn_check.cu",
+      "attn_layer_check.cu"
+    ],
+    "samples": 788,
+    "samples_with_violations": 0,
+    "maximum_observed_gpu_c": 43.0,
+    "maximum_observed_platform_c": 56.8,
+    "minimum_observed_available_bytes": 121095585792,
+    "executable_sha256": "c57411601426dde9b3f9723f15f2a787f7863efe8b91958d6ead54fd1dec67af"
+  },
+  "postflight": {
+    "exit_code": 0,
+    "source_files_checked": 26,
+    "lease_free": true,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "owned_processes_live": 0,
+    "executable_hash_matches_build": true,
+    "errors": []
+  },
+  "command_exit_codes": {
+    "remote_capsule_mkdir": 0,
+    "source_transfer": 0,
+    "supervised_build": 0,
+    "evidence_copy": 0,
+    "postflight_script_transfer": 0,
+    "postflight_first_ssh_timeout": 255,
+    "postflight_retry": 0
+  },
+  "local_evidence_sha256": {
+    "evidence/mlx-source-build-f61688ac-r1/manifest.json": "d322fcac8f993d772250fd813ee6baa4397cf20bccbbafd082926a00b69fc39d",
+    "evidence/mlx-source-build-f61688ac-r1/delta.tar.gz": "129f02704e1edf3a7d19ad39fbf899585731c6e97599639d54ca1d0594bb9298",
+    "evidence/mlx-source-build-f61688ac-r1/apply-and-build.py": "7db94f5a46773898eda3368f38c431498a988d39b879d95dafab1b7de4e73c54",
+    "evidence/mlx-source-build-f61688ac-r1/result.json": "9257a2d641ddad2a93bf31aa9cbd8ad0abb9fe5719e934e0e2b046842fbfa55f",
+    "evidence/mlx-source-build-f61688ac-r1/command.log": "c47cd6223ca775da7145aff127c15c5e43dee92ca81417e91a47dbfff469467b",
+    "evidence/mlx-source-build-f61688ac-r1/observations.jsonl": "543d572459b889ca164e17f58d0666aeb641f52b75075de68460b6423ea4c440",
+    "evidence/mlx-source-build-f61688ac-r1/build-receipt.json": "bc819bf453750bc74bc09605c9150cd9a172a7f10a0dacfab3de214df0e10d89",
+    "evidence/mlx-source-build-f61688ac-r1/postflight.py": "790e7c4881466457ecbc4fba8d6e7510cff47c31f606035e9158d7fc02012b64",
+    "evidence/mlx-source-build-f61688ac-r1/postflight-attempt1.txt": "548a62f73eb7c1225d6fba8bee48079d90dd6904f3b30b4a84d991f96135243d",
+    "evidence/mlx-source-build-f61688ac-r1/postflight.json": "5e747bfa908a8d8b573ac19747cafa2a5156ba03a1d50c03c3b37961857772c7"
+  },
+  "limitation": "Only the 26 changed files were rehashed in this increment. The reusable configured tree retains its older embedded build ID. Successful compilation/link does not establish original/native numerical parity, GPU fault behavior, thermal fitness under model load, or performance.",
+  "tests_run": false,
+  "gpu_model_execution": false,
+  "algorithmic_parity_accepted": false,
+  "performance_parity_accepted": false
+}

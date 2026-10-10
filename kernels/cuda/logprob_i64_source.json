@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "pin": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "license": "MIT AND BSD-3-Clause",
+  "notice": "third_party/pytorch-9186a08b2c-candidates/LICENSE",
+  "original_files": [
+    {
+      "path": "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/SortingRadixSelect.cuh",
+      "sha256": "2c2cfe4c299d776dc3e9b35a75958ced6aa7b9c2bc99ba7241c7231530e376d9",
+      "bytes": 42167,
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/SortingRadixSelect.cuh"
+    },
+    {
+      "path": "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/NumericUtils.h",
+      "sha256": "2ac2aec325c036bdca70db9d9eac6103a6c4fae44d8f632edc75c82f3dc40af7",
+      "bytes": 5137,
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/NumericUtils.h"
+    },
+    {
+      "path": "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/native/cuda/Sort.cu",
+      "sha256": "c86fc6cb4eebd24c78cdeb4bdc352b852c273d9577a0d83c1ea9396863c03984",
+      "bytes": 12890,
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/native/cuda/Sort.cu"
+    },
+    {
+      "path": "third_party/pytorch-9186a08b2c-candidates/aten/src/ATen/cuda/NumericLimits.cuh",
+      "sha256": "2f424b0c2f8a18936a1b8eba0175e507bb7057b2d1c8c463dea1e4a7eff901b1",
+      "bytes": 1343,
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/NumericLimits.cuh"
+    }
+  ],
+  "selected": {
+    "signed_i64_radix_trait_sha256": "06970799bf6528aab81b6843e24768dbbdb5753ba1c47be514597c99602ced4f",
+    "integral_isnan_sha256": "91fe84f409e2f363b71474a8bdce8cd7f0dcc3601503910d8592b01737edbfa9"
+  },
+  "transforms": [
+    "original I64 trait placed in existing isolated top-k namespace",
+    "original integral _isnan placed before sort definitions; C10_HOST_DEVICE annotation expanded",
+    "original integer min/max padding selected through constexpr host binding; floating expressions retained"
+  ],
+  "source_only": true,
+  "compiled": false,
+  "tests_run": false,
+  "cuda_sdk_accepted": false,
+  "gpu_accepted": false
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "synapse-lie.deferred-flow.model.v1",
+  "scope": "Read-only original-weight full BF16 logits for all256 outputs, committed prefill state and equivalent late decode state; diagnostic waits only, no performance or complete execution acceptance",
+  "model_exit_code": 0,
+  "arms": [
+    {
+      "name": "observer-build",
+      "exit_code": 0
+    },
+    {
+      "name": "native",
+      "exit_code": 0
+    },
+    {
+      "name": "original-v061",
+      "exit_code": 0
+    }
+  ],
+  "compiled_source_manifest_sha256": "abea718ee917b778c9642928a9c05b54f1da05be9bc91a4c6b84dd308e483c12",
+  "native_executable_sha256": "049832d82892435479a148cb3bf18362737ed42ccca99272e7ad0c16648ff07e",
+  "observer_executable_sha256": "e2d9aa894678b3ab56ee8211589e5fd8dfe51ee5bf129c075ecfd92238e8afa9",
+  "physical_prompt_tokens": 131072,
+  "context_capacity": 262144,
+  "output_tokens": 256,
+  "chunk_limit": 2048,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "native_io_workers": 16,
+  "drafts": false,
+  "fields_compared": 548,
+  "exact_fields": 548,
+  "captured_bytes": 5154648640,
+  "all256_logits_equal": true,
+  "all256_outputs_equal": true,
+  "upmix_submissions": 6144,
+  "write_norm_submissions": 6144,
+  "deferred_flow_selections": {
+    "linear_calls": 11484,
+    "attention_calls": 3828,
+    "incoming_branches": 14674,
+    "no_logits_readouts": 63,
+    "expected_window_count": 319,
+    "all_expected_selections": true
+  },
+  "prefill_state_frontier": 131072,
+  "decode_input_frontier": 131326,
+  "decode_cache_frontier": 131327,
+  "pending_last_recurrent_row_excluded": true,
+  "model_capture_complete": true,
+  "raw_collections_complete": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "files_sha256": {
+    "state-logits.json": "2e985e40ebdbc28198d23d6c2d49ae2bb390b6e1e0edbe0186983787c506e01a",
+    "model-field-comparison.json": "8feb8409007a6143dac177343cd4762b5d15af8d7943aea8f42d89e289941116",
+    "model-output-comparison.json": "902c611128b926dd7e429cb538a7f319e02a2b33f9c72589a8ee71f8c6e5c3b6",
+    "model-activation-manifest.json": "324fa1745ccd38e3f4cd2e79983edcfe50e91efbc50193f45e792d91987188fd",
+    "model-original-header.json": "ccd3e038997c826b7dfc4952578a0aebb2238db3c1a8a88d88f0a09b6cfbee44",
+    "model-original-capture.json": "c36800195fd4c853da50c3a58486e966e0e05ce5fdeb382a51d7989637036ae5",
+    "model-original.json": "dd489a91121d4f635e8f42679375ce4adc699fbd467ad94ffe897fab66dd4610",
+    "model-native.jsonl": "894493d74f16814b483da2f8ce895acf54c3c552ebd96ae1ee520e644374dac9",
+    "model-metadata-audit.json": "d15ecf6584dea8ea418289d2359dca7880566808e0918662d863dabc7640e57e",
+    "model-hc-created.json": "b34909f310a8e413ec5697a4aeceb3572e8cc93d2b18bac674c924d531c67bb3",
+    "model-hc-final.json": "f24cd3ef55c7e31704956b5b0dfcc66616cb464f7e59ad8fe699bd90431c5340",
+    "model-write-norm-created.json": "c4eed53891c3e2c48a590484f644d7d0e1bb91fba77c10c6f035f69faf0278f4",
+    "model-write-norm-final.json": "76299f4f1d3982411eff927cb8692a1d31a300916bd3df57303ce6ca17f853e2",
+    "model-deferred-flow.json": "d4991496a1eb3ab43e8eb449bce618e3555d23b83a5b4e4cd5ded6cb313619e5"
+  }
+}

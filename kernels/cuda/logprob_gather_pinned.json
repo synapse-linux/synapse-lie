@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "definitions": [
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh",
+      "needle": "template <typename T>\n__inline__ size_t get_alignment",
+      "kernel_guard_added": false,
+      "original_sha256": "f186525054815f56377efc132622079d365f3878525470cc5e196c4346625838",
+      "materialized_sha256": "f186525054815f56377efc132622079d365f3878525470cc5e196c4346625838"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh",
+      "needle": "template <>\n__inline__ size_t get_alignment<size_t>",
+      "kernel_guard_added": false,
+      "original_sha256": "d1358381878a6e9842c190f6b775b0378bd6d565542ab4133189bf7f7501cfd8",
+      "materialized_sha256": "d1358381878a6e9842c190f6b775b0378bd6d565542ab4133189bf7f7501cfd8"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh",
+      "needle": "template <bool Value, class... Args>",
+      "kernel_guard_added": false,
+      "original_sha256": "823e7822926c29ea6626802d0d8ca1f05c370f1655e8070d2344b79bb03e30ef",
+      "materialized_sha256": "823e7822926c29ea6626802d0d8ca1f05c370f1655e8070d2344b79bb03e30ef"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh",
+      "needle": "template <>\nunion Vec<4>",
+      "kernel_guard_added": false,
+      "original_sha256": "fe1aebbbc4fd3b6c89a9e0c67885617cfca0294eb835ae7481e6f228c58116f4",
+      "materialized_sha256": "fe1aebbbc4fd3b6c89a9e0c67885617cfca0294eb835ae7481e6f228c58116f4"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh",
+      "needle": "template <>\nunion Vec<8>",
+      "kernel_guard_added": false,
+      "original_sha256": "1931a3d66b11336dc5948dd50a8c852189731555cb66d1867c884db2d1276f6a",
+      "materialized_sha256": "1931a3d66b11336dc5948dd50a8c852189731555cb66d1867c884db2d1276f6a"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh",
+      "needle": "template <>\nunion alignas(16) Vec<16>",
+      "kernel_guard_added": false,
+      "original_sha256": "5b018e9d499479e87760f984b991b4777379e6d68a2375cef5ac47469495c671",
+      "materialized_sha256": "5b018e9d499479e87760f984b991b4777379e6d68a2375cef5ac47469495c671"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh",
+      "needle": "template <int Alignment, typename T>\n__device__ __inline__ Vec<Alignment> ld_vec",
+      "kernel_guard_added": false,
+      "original_sha256": "2cd1f001eb1b6b81f73df8c10203c71e52292ac684b45ed78b1cab211e34cc2e",
+      "materialized_sha256": "2cd1f001eb1b6b81f73df8c10203c71e52292ac684b45ed78b1cab211e34cc2e"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh",
+      "needle": "template <int Alignment, typename T>\n__device__ __inline__ void st_vec",
+      "kernel_guard_added": false,
+      "original_sha256": "8dc1d9a887e144d3713a45d6696d1a7535544b2d59ba4c5ba0ee854d3345e354",
+      "materialized_sha256": "8dc1d9a887e144d3713a45d6696d1a7535544b2d59ba4c5ba0ee854d3345e354"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/native/cuda/IndexKernelUtils.h",
+      "needle": "template<int alignment>\ninline bool fast_gather_kernel_eligible",
+      "kernel_guard_added": false,
+      "original_sha256": "06cab3687d01675f0512b49bc5ef87f4bccd76b2925f8d013c2a76ed2f1c67c2",
+      "materialized_sha256": "06cab3687d01675f0512b49bc5ef87f4bccd76b2925f8d013c2a76ed2f1c67c2"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-index-gather",
+      "path": "aten/src/ATen/native/cuda/IndexKernelUtils.cu",
+      "needle": "template <int Alignment, typename index_t>\n__global__ void vectorized_gather_kernel",
+      "kernel_guard_added": true,
+      "original_sha256": "b9402fd66c23a84e7207babb36e88d378417180493c23457b2748019267e6b4f",
+      "materialized_sha256": "3e45206814baa66bb2a52368cf8996777b6266d46b7d0184b991c2b795a88846"
+    }
+  ],
+  "header_sha256": "4fa878eb6df83c315d7bcac257e2da4d16add85f8087f0a59ce63ed69a82572a",
+  "original_launch_source_sha256": "ceeb3f2ad7a6893394b7002b1e33c2c6fff96ee560ce7ef64ab3acc9b1ca1fce",
+  "scope": "Original first-dimension vectorized16 gather; C17 owns exact original launch geometry",
+  "compiled": false,
+  "tested": false,
+  "gpu_numerical_accepted": false
+}

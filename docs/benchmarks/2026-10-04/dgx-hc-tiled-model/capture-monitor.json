@@ -1,0 +1,8 @@
+{
+  "scope": "Read-only model numerical capture; separate uninstrumented monitor still pending",
+  "samples": 411,
+  "gpu_peak_c": 76.0,
+  "acpi_peak_c": 87.0,
+  "violations": 0,
+  "fan_max_level": 12
+}

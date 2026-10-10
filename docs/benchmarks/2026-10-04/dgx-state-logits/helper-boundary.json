@@ -1,0 +1,116 @@
+{
+  "exit_code": 0,
+  "cases": [
+    {
+      "case": "parent-source",
+      "exit_code": 2,
+      "command": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "upload",
+        "--source",
+        "../AGENTS.md",
+        "--output",
+        "evidence/native-state-logits-local-r1/boundary/parent-source"
+      ]
+    },
+    {
+      "case": "absolute-source",
+      "exit_code": 2,
+      "command": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "upload",
+        "--source",
+        "/etc/passwd",
+        "--output",
+        "evidence/native-state-logits-local-r1/boundary/absolute-source"
+      ]
+    },
+    {
+      "case": "non-source",
+      "exit_code": 2,
+      "command": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "upload",
+        "--source",
+        "docs/ABI.md",
+        "--output",
+        "evidence/native-state-logits-local-r1/boundary/non-source"
+      ]
+    },
+    {
+      "case": "parent-attempt",
+      "exit_code": 2,
+      "command": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "read",
+        "--attempt",
+        "..",
+        "--output",
+        "evidence/native-state-logits-local-r1/boundary/parent-attempt"
+      ]
+    },
+    {
+      "case": "outside-output",
+      "exit_code": 2,
+      "command": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "read",
+        "--attempt",
+        "native-router-weights-r1",
+        "--output",
+        "/tmp/dgx-helper-output-refused"
+      ]
+    },
+    {
+      "case": "wrong-postflight",
+      "exit_code": 2,
+      "command": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "launch",
+        "--capsule",
+        "f236d680bbf1b2cf",
+        "--controller",
+        "run-router-weights.py",
+        "--postflight",
+        "--attempt",
+        "unused",
+        "--output",
+        "evidence/native-state-logits-local-r1/boundary/wrong-postflight"
+      ]
+    },
+    {
+      "case": "unknown-controller",
+      "exit_code": 2,
+      "command": [
+        "python3",
+        "-B",
+        "tools/dgx-parity-remote.py",
+        "launch",
+        "--capsule",
+        "f236d680bbf1b2cf",
+        "--controller",
+        "unowned.py",
+        "--attempt",
+        "unused",
+        "--output",
+        "evidence/native-state-logits-local-r1/boundary/unknown-controller"
+      ]
+    }
+  ],
+  "controller_allowlists_identical": true,
+  "scope": "Local helper boundary rejection, no SSH/GPU execution",
+  "initial_harness_exit_code": 1,
+  "initial_harness_failure": "The diagnostic AST selector included the distinct postflight equality assertion; corrected to select only membership allowlists."
+}

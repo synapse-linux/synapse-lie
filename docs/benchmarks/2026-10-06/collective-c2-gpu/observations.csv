@@ -1,0 +1,4 @@
+metric,native_3f242,original_v061,native_change_percent,trials_per_arm,prompt_tokens_per_request,output_tokens_per_request,concurrency
+common_active_decode_aggregate_tps,50.19448140789719,49.294789341490215,1.8251261003964236,1,8192,256,2
+cumulative_prefill_to_last_first_output_tps,2290.4492828190473,2643.869549050106,-13.367537984543754,1,8192,256,2
+whole_generation_output_tps,29.620027612030402,30.98033548933015,-4.390875230412695,1,8192,256,2

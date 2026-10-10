@@ -1,0 +1,166 @@
+{
+  "schema": "synapse-lie.ple-bf16-source.v1",
+  "date_utc": "2026-10-08T22:51:00.036011+00:00",
+  "parent_checkpoint": "462b96c2fde89659db9ca1171676a9fca5205005",
+  "branch": "feature/dgx-spark",
+  "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "status": "source_connected_unbuilt_unexecuted",
+  "scope": "G4 BF16 PLE table subset; original algorithm/dispatch correspondence and actual C17/CUDA callers.",
+  "operation_mapping": "docs/ALGORITHM-PARITY.md#bf16-ple-source-conversion--2026-10-09",
+  "source_manifest": {
+    "path": "third_party/tensorfold-v061-path/manifest.json",
+    "sha256": "2da038a3ccd060553ae7dd95e89cb2533cbd0c2d15b4667cf4bdd21d1710823e"
+  },
+  "source_anchors": [
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/host_table.py",
+      "sha256": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+      "import_manifest_sha256": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+      "matches_import_manifest": true,
+      "anchors": {
+        "class BF16Table:": [
+          153
+        ],
+        "def open_table(": [
+          304
+        ],
+        "def _copy_rows(": [
+          365
+        ]
+      }
+    },
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+      "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+      "import_manifest_sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+      "matches_import_manifest": true,
+      "anchors": {
+        "def ple_block(": [
+          268
+        ],
+        "def stage_ple_rows(": [
+          298
+        ]
+      }
+    },
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+      "import_manifest_sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff",
+      "matches_import_manifest": true,
+      "anchors": {
+        "def _ple_embed_bf16(": [
+          441
+        ],
+        "def ple_embed_bf16(": [
+          459
+        ]
+      }
+    },
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/engine.py",
+      "sha256": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d",
+      "import_manifest_sha256": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d",
+      "matches_import_manifest": true,
+      "anchors": {
+        "if prefetch and not ple_on_ssd:": [
+          171
+        ],
+        "table_reads=reads if prefetch and not ple_on_ssd else None)": [
+          125
+        ]
+      }
+    },
+    {
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/weights.py",
+      "sha256": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6",
+      "import_manifest_sha256": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6",
+      "matches_import_manifest": true,
+      "anchors": {
+        "if table_reads is not None and not ple_on_ssd:": [
+          360
+        ]
+      }
+    }
+  ],
+  "converted": [
+    "BF16 metadata binding and homogeneous shard geometry",
+    "one BF16 component mmap per shard",
+    "one-plane shared gather with shard partitions and duplicate order",
+    "effective mapped access and no future lookup for BF16",
+    "original requested-SSD cold prefetch/lock skip",
+    "serial/collective single-plane segment staging",
+    "ABI3 BF16 embedding with optional BF16-rounded scale and F32 group sums",
+    "actual client effective storage/forecast reports"
+  ],
+  "intentional_native_work": [
+    "bounded C17 queues and admitted scratch",
+    "checked mapping/descriptor identity and lifetime",
+    "asynchronous current gather and GPU retirement",
+    "explicit fault/alias/shape guards"
+  ],
+  "limits": [
+    "full-model linear/configuration admission remains affine4/group32",
+    "legacy pread-only gather and non-pipeline sessions refuse BF16",
+    "original compiler reduction lowering correspondence not yet qualified",
+    "G4 FP8/NVFP4/EXL3 table decoders absent",
+    "G5 alternative linears/checkpoints absent",
+    "G6 TP2/broader geometry absent",
+    "HC/attention/rotary/normalization correspondence remains open",
+    "MTP and vision separately owned"
+  ],
+  "prepared_unexecuted_checks": [
+    "single-plane gather thresholds/duplicates/lifetime",
+    "BF16 same-file shards and startup with/without requested SSD",
+    "no future submission and borrowed-row close refusal",
+    "collective per-segment staging and cancellation",
+    "PLE ABI3 span/alias validation and old ABI rejection",
+    "report requested versus effective storage identity"
+  ],
+  "build_run": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "gpu_run": false,
+  "benchmark_run": false,
+  "source_diff_check_exit_code": 0,
+  "changed_files_sha256": {
+    "README.md": "24f5891fbf63f0901b2cbc124440d1a837241744e557c97e2911e30197da99dc",
+    "docs/ABI.md": "60c406172a5c3af8f18191d92e4af29006f010e63259ebddd468e6cef8a9b88e",
+    "docs/ALGORITHM-PARITY.md": "c4b54dc1c065ec2cf68856f26ce0d597007966ddd81c49f606c4bce6dba55b5f",
+    "docs/CUDA-NATIVE-WEIGHT-LOADING.md": "9eb7aca6452357cf8a6b2c244181cb117764b0f95c9e04b4e5a6a628156db121",
+    "docs/CUDA-PLE.md": "d00b38b9cc9eeb45cc12e660736bc76e3afeb19b7aaedace3927c5585ecc7821",
+    "docs/METRICS.md": "64a6214f1c92584e11459b171f49109784ba83d303663dc7f7690f1721be76df",
+    "docs/PROGRESS.md": "17a5a8b3a049797d7146389f1ca08169990b3370a9a671e2fde5f700a816914f",
+    "docs/STATE.md": "0a0a0eaa2bcb8b271e2ba89affeaaa1179947fc36a46b06dd0fbf926fafb3289",
+    "include/lie/cuda_ple.h": "70f23a362325950fa45902a84c60583edb099b713b20b871808fb29cc4ebce34",
+    "include/lie/qwen_ple_host.h": "2f9ead841d1e89aa24a0165bd8e3fc608b701c09fbd138d5c5fe90a1bfa2ff85",
+    "include/lie/qwen_ple_pipeline.h": "ea635128af3c17ffa10a72addaa44d66288228e2e86fcacc4ce5bf35a930bf4b",
+    "include/lie/qwen_ple_weights.h": "64bea13dd3a348df9184d6062145cadc624b568a131c4316f414acd15c31237f",
+    "include/lie/row_gather.h": "30dff2a9c9fe8ca2f866addadd0eadc81947824b65dc8e6fc75917d6c4fb5d92",
+    "kernels/cuda/ple.cu": "448c0dc4f8a05973b624a9ac0bc596cc90e3d4811bda6d56a451f664e3710f71",
+    "src/cuda_ple_contract.c": "94cf32059ecef8ed6a92f35a7d60891962d6696960ef16ff2830bcba2bb2d235",
+    "src/cuda_qwen_collective.c": "bd21cff321e9374bb1fdb58f7abcc96f9148350e609d8eced139200292255ed8",
+    "src/cuda_qwen_collective_forward.c": "f0ce57356e0da0eaa6eaa888adb98d32e47267fe93af78d591e9d57297196119",
+    "src/cuda_qwen_graph_contract.c": "dd1022a62b1da09a45f1de328c03dda19e747d26baa1c802895f7ce22bf839e0",
+    "src/cuda_qwen_serial.c": "a467dc6422074bf6355aa48b3c8b01bcf5ae076e83a63656bf8aace68c3dff7d",
+    "src/cuda_qwen_session.c": "28dfa2c5016fde61018a3f43ed27d5d3f9f625e5993e1aea393fe78079778e42",
+    "src/models/qwen_ple_pipeline.c": "901a66f374249f47e68d5e2b521ee33f86f5c7cb0e0afa36026272882637f246",
+    "src/models/qwen_ple_weights.c": "69eeecb7e8bac84f36aca43f7cf99d1099ef1cb4ca8eaa3d6562ed0f8e3dbefc",
+    "src/row_gather.c": "0847be9dab3f468dc7c68dfc45a853485fd8cc517be1c01115fcceeba32d6b74",
+    "tests/qwen_model_fixture.c": "43f2926022f71ed6b86c6d8f2870098efb41e5ea50aa85159448e914b7acf398",
+    "tests/qwen_model_fixture.h": "cdfd7cc9af6eb91b3b82f3e83ee99c5028949b73751df2a4f3d7019cbec13560",
+    "tests/test_cuda_bench_report.py": "bb116e1854cbb7cda52b3d8813c68b5b95ef9033ab85dc02281337c8e3340b31",
+    "tests/test_ple.c": "abe97c4e1ead741e9444b9fd00b0015bfc0749009b26488ba32e3cd7f17da120",
+    "tests/test_ple_pipeline.c": "e0dd21c99aa349a931b165862e5ded9b5a82b90c86f839a180c515ed0769e594",
+    "tests/test_qwen_collective.c": "6ad522a86a6e7e2607cee0104ee3a61d802129445d72a157fec21e4624e28cf2",
+    "tests/test_row_gather.c": "d91b5877cbf869485f7ee8e3c24a4f697a2d44e44758d3211f689f169dbe720b",
+    "third_party/README.md": "f4943e9d412ec5d9b2babb43fd1cf60948d7d179c77a841239f2972ee3db03a4",
+    "tools/bench-report.py": "7cae5f65e59d46f933f263e5fe4daba7cca4896f270723742fdb93b2c3ca5dac",
+    "tools/cuda-bench-collective.h": "be595fd0bafd1316dda52a73a9b62a3d5128462244f9fd37ea66f933e127d15a",
+    "tools/cuda-bench-original.h": "912c264bd0f0eb1d2ae388968337cc150d74276a1497c7af053b2844de3339b9",
+    "tools/cuda-bench-serial.h": "748e7c9a8b60e8cd0d2a7243c61f4c3ee93cc4b06225a9f6c5aa1aeb8643446b",
+    "tools/cuda-bench.c": "07947a330138219dbe1269c20a94e137d60dc1ddcb554d5de26002bbcb66713b"
+  },
+  "source_receipt_issues": []
+}

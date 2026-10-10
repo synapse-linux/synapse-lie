@@ -1,0 +1,246 @@
+{
+  "status": "ORIGINAL_TEXT_AR_SMOKE_PASS_MATCHED_PERFORMANCE_PENDING",
+  "scope": "First original-model LIE AR smoke; exact acquired-reference token match. Single observation, no repeated matched performance qualification.",
+  "host": "192.168.5.158",
+  "source_capsule": {
+    "capsule": "92af78173a7660c1",
+    "files": 601,
+    "manifest_sha256": "92af78173a7660c1a569fdbc84d6e947188dc8cc86c0694e7786cca8cdaecc0b"
+  },
+  "binary_sha256": "c473ed777e018bd24780bc1ea60a4d3f818bd6f58e0e69de5bd122d25d54c7a1",
+  "model": "Vontra/Qwen3.8-Flash-Next-MLX-4bit-MTP",
+  "revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "model_payload_read": true,
+  "tensorfold_stop_restore_authorized": true,
+  "window_exit_code": 0,
+  "model_exit_code": 0,
+  "reference_restored": true,
+  "reference_configuration_preserved": true,
+  "reference_before": {
+    "pid": 2423815,
+    "start_ticks": 49904449,
+    "group": 2423815,
+    "state": "S"
+  },
+  "reference_after": {
+    "pid": 70545,
+    "start_ticks": 69629084,
+    "group": 70545,
+    "state": "S"
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free": true,
+  "owned_absent": true,
+  "postflight_ns": 1790999919522891222,
+  "comparison": {
+    "scope": "First original-model LIE AR smoke; exact acquired-reference token match. Single observation, no repeated matched performance qualification.",
+    "physical_prompt_ids": [
+      248045,
+      846,
+      198,
+      826,
+      279,
+      24959,
+      494,
+      220,
+      16,
+      310,
+      220,
+      16,
+      15,
+      15,
+      11,
+      18101,
+      539,
+      73982,
+      13,
+      3054,
+      524,
+      884,
+      866,
+      15673,
+      13,
+      248046,
+      198,
+      248045,
+      74455,
+      198,
+      248068,
+      271,
+      248069,
+      271
+    ],
+    "physical_prompt_sha256": "f90af67de2997980d7b2aff8e319f511da9c3d6d9a16079e89868287d3badc9b",
+    "output_ids": [
+      16,
+      11,
+      220,
+      17,
+      11,
+      220,
+      18,
+      11,
+      220,
+      19,
+      11,
+      220,
+      20,
+      11,
+      220,
+      21,
+      11,
+      220,
+      22,
+      11,
+      220,
+      23,
+      11,
+      220,
+      24,
+      11,
+      220,
+      16,
+      15,
+      11,
+      220,
+      16
+    ],
+    "output_ids_equal": true,
+    "output_count": 32,
+    "output_ids_sha256_le_i32": "dc526bca085330bafecd54bd4852e71d055f9ad5aee6d2830d4910888d2921e6",
+    "reference_token_sha12": "dd0d5da06234",
+    "lie": {
+      "load_s": 124.666292108,
+      "setup_s": 0.014580054,
+      "prefill_to_sample_s": 0.492638955,
+      "ttft_s": 0.492638955,
+      "prefill_to_sample_tps": 69.01606065642942,
+      "decode_inter_output_s": 1.393623061,
+      "decode_inter_output_tps": 22.24417840628715,
+      "generation_wall_s": 1.886262624,
+      "generation_wall_output_tps": 16.964763863125775,
+      "plan": {
+        "event": "plan",
+        "schema": "synapse-lie.cuda-bench.v1",
+        "engine": "lie-owned-cuda",
+        "prompt_tokens": 34,
+        "output_limit": 32,
+        "context": 512,
+        "chunk": 34,
+        "concurrency": 1,
+        "kv_bits": 8,
+        "weights_bytes": 78721167360,
+        "loading_peak_device_bytes": 78721167360,
+        "loading_staging_bytes": 794624000,
+        "session_device_bytes": 260675692,
+        "session_pinned_bytes": 551184,
+        "session_host_bytes": 1111496,
+        "accounted_bytes": 79778198780,
+        "memory_budget_bytes": 85899345920,
+        "metadata_only": false
+      }
+    },
+    "reference": {
+      "response": {
+        "id": "cmpl-eb8ff8afb6a9472a8f54327f",
+        "object": "text_completion",
+        "created": 1790995506,
+        "model": "Qwen3.8-Flash-Next",
+        "choices": [
+          {
+            "index": 0,
+            "text": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1",
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 34,
+          "completion_tokens": 32,
+          "total_tokens": 66
+        },
+        "tensorfold": {
+          "prefill_s": 0.8164,
+          "decode_s": 3.4669,
+          "rounds": 31,
+          "drafts": false,
+          "drafted": 0,
+          "accepted": 0,
+          "cached": 0,
+          "min_rows": 1,
+          "token_sha": "dd0d5da06234"
+        }
+      },
+      "request": {
+        "model": "Qwen3.8-Flash-Next",
+        "prompt": "<|im_start|>user\nList the integers from 1 to 100, separated by commas. Do not add any explanation.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "max_tokens": 32,
+        "temperature": 0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "seed": 1234,
+        "draft": false,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "capacity": 262144,
+      "configured_slots": 5,
+      "prefill_chunk_limit": 2048
+    },
+    "files": {
+      "evidence/dgx-original-model-r1/collected/evidence/original-model-r1/lie.jsonl": "abf3521c228958f6cf36ba25346fc08477853b24d63c55ac13afe6d02383836e",
+      "evidence/dgx-original-ar-r1/collected/evidence/original-ar-r3/reference-data/response.json": "1ae13083c0f1702b5224a54c0c43992320faf79f763e1c189672ac1e9e4ac8a6",
+      "evidence/dgx-original-ar-r1/collected/evidence/original-ar-r3/reference-data/request.json": "0d85d469bfe76ce6cbd00a4e7166fb55801650ba1effd5f317b4b7086ffeb243",
+      "evidence/dgx-original-ar-r1/collected/evidence/original-ar-r3/reference-data/tokenizer-result.json": "76ba63af6e8769aba87b2832d0e4d19389be1c74ee6a46a318a1365234ca7ec5",
+      "evidence/dgx-original-ar-r1/collected/evidence/original-ar-r5/reference-output-ids.json": "7423ff9c44f84df2fe0d18a7b5ae63beb177404293940782ceb6598350848155"
+    },
+    "limitations": [
+      "LIE capacity512 versus reference262144; one LIE session versus five configured reference slots.",
+      "Reference server times and LIE generator times have different boundaries; no speedup ratio asserted.",
+      "One short prompt and 32 greedy tokens do not establish full-logit parity, sampled equivalence, quality or long-context performance.",
+      "No warmups/repetitions or filesystem-cache reset; load is separate but storage-cache state is uncontrolled.",
+      "Reference IDs are reconstructed from returned text and corroborated by count/48-bit server fingerprint; no raw server token stream or reference logits."
+    ]
+  },
+  "collection": {
+    "files": 16,
+    "archive_sha256": "73d7c7359b2c80013cb4520d690fb4f592957410adfbdb96802b4bf0ec84ffae"
+  },
+  "raw_evidence": "evidence/dgx-original-model-r1",
+  "reference_restart_supervisor": {
+    "scope": "Read-only pinned container PID rediscovery; 9 runner and 9 admission fixture tests",
+    "arms": {
+      "runner-tests": {
+        "exit_code": 0,
+        "child_exit_code": 0,
+        "reference_processes": {
+          "70545": 69629084
+        }
+      },
+      "admission-tests": {
+        "exit_code": 0,
+        "child_exit_code": 0,
+        "reference_processes": {
+          "70545": 69629084
+        }
+      }
+    },
+    "sources": {
+      "f880fe8f777e93bd": {
+        "files": 603,
+        "sha256": "f880fe8f777e93bd2b6c68ffa89b5a7559f8928e1c0c96eeceda4c7ea6147aa3"
+      }
+    },
+    "postflight_ns": 1791000687152694527,
+    "owned_absent": true,
+    "collection": {
+      "files": 10,
+      "archive_sha256": "9ccc74462013a269bb48e45d06289006d3ab63360ebf6897c115fa6033b2a4e8"
+    }
+  }
+}

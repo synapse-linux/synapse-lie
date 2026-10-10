@@ -1,0 +1,916 @@
+{
+  "branch": "feature/dgx-spark",
+  "commands": {
+    "debug-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-cuda-reduce",
+          "test-cuda-row-reduce",
+          "test-cuda-topk",
+          "test-qwen-collective",
+          "test-cuda-collective-client-compile",
+          "test-draft",
+          "test-nucleus",
+          "test-sampling-groups",
+          "--parallel",
+          "2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:54:14.177170+00:00"
+      },
+      "exit": 2,
+      "log_sha256": "9a2fc794cff3f5a71257101de572c26d48365de412eef8d2802310697ecee9e5"
+    },
+    "debug-build-r2": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-cuda-reduce",
+          "test-cuda-row-reduce",
+          "test-cuda-topk",
+          "test-qwen-collective",
+          "test-cuda-collective-client-compile",
+          "test-draft",
+          "test-nucleus",
+          "test-sampling-groups",
+          "--parallel",
+          "2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:54:40.828133+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "fd10d0920c65130a9a86474a7e8a524d993cda60570541b1fba8a1218a57ed1a"
+    },
+    "debug-build-r3": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-cuda-reduce",
+          "--parallel",
+          "2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T23:00:01.218925+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "760071a07d867f83c30f59381700a16877ff5f22f5acb30e876b7285dc736143"
+    },
+    "debug-build-r4": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-cuda-reduce",
+          "test-cuda-row-reduce",
+          "test-cuda-topk",
+          "test-qwen-collective",
+          "test-cuda-collective-client-compile",
+          "test-draft",
+          "test-nucleus",
+          "test-sampling-groups",
+          "--parallel",
+          "2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T23:08:47.615928+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "8c262b42c89e52a122c6f93f279c2bde5067b145a7d7aa6c3519cbf22ba39ed3"
+    },
+    "debug-configure": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-dev-r1",
+          "-DCMAKE_BUILD_TYPE=Debug",
+          "-DBUILD_TESTING=ON",
+          "-DLIE_SANITIZERS=OFF"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:54:40.353384+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "fbcff6fa3eaaac3122eb334c07f75e27d3f2a31d02f2ed4b4f805e264e550511"
+    },
+    "debug-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(cuda-topk-owner-cpu|cuda-row-reduce-owner-cpu|cuda-reduce-typed-owner-cpu|original-draft-policy-cpu|original-nucleus-consumer-cpu|original-sampling-groups-cpu|qwen-collective-.*-cpu)$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:56:07.420736+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "206a822fd2f1d28a5a16ea70d53ea7da3f2a59fe0b1e9492dce1e90c3ca3343b"
+    },
+    "debug-test-r2": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(cuda-topk-owner-cpu|cuda-row-reduce-owner-cpu|cuda-reduce-typed-owner-cpu|original-draft-policy-cpu|original-nucleus-consumer-cpu|original-sampling-groups-cpu|qwen-collective-.*-cpu)$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T23:09:16.582568+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "7c2c2f6b2a6abfa0494462672882ab7a597e2e006d1e100fa5bf9c3f43414e09"
+    },
+    "fetch-metadata": {
+      "command": {
+        "argv": [
+          "python3",
+          "evidence/reduce-typed-dev-r1/fetch-metadata.py"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:49:00.401163+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "658ac6045c3037b17d9b6ce97ed4e6b782bd50da33cf911823e5bc1002df5d69"
+    },
+    "fetch-source": {
+      "command": {
+        "argv": [
+          "python3",
+          "evidence/reduce-typed-dev-r1/fetch-source.py"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:47:49.211686+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "f8c79415c8ecd239426c419406e96791dae7bbbda8ab85f47725ae8de2dc8329"
+    },
+    "materialize": {
+      "command": {
+        "argv": [
+          "python3",
+          "tools/tensorfold-v061/extract-pytorch-reduce.py"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:52:49.264022+00:00"
+      },
+      "exit": 1,
+      "log_sha256": "4664065b30d1c856fc5f6140e2cf04f886ce75a56a29504dac65558b0cc3e87c"
+    },
+    "materialize-r2": {
+      "command": {
+        "argv": [
+          "python3",
+          "tools/tensorfold-v061/extract-pytorch-reduce.py"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:52:58.564544+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "05521ae36a69c766a0e425562191bb8f6c44f148ef5698a11f9d35dc2b7e7f35"
+    },
+    "materialize-r3": {
+      "command": {
+        "argv": [
+          "python3",
+          "tools/tensorfold-v061/extract-pytorch-reduce.py"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:54:14.042900+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "a2ea9ba59e18733bb7af55cdbe0f9ab317f0fc5b7b84f486173f75f3b0eb1752"
+    },
+    "materialize-r4": {
+      "command": {
+        "argv": [
+          "python3",
+          "tools/tensorfold-v061/extract-pytorch-reduce.py"
+        ],
+        "environment": {},
+        "started": "2026-10-06T23:03:13.738621+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "05521ae36a69c766a0e425562191bb8f6c44f148ef5698a11f9d35dc2b7e7f35"
+    },
+    "materialize-r5": {
+      "command": {
+        "argv": [
+          "python3",
+          "tools/tensorfold-v061/extract-pytorch-reduce.py"
+        ],
+        "environment": {},
+        "started": "2026-10-06T23:08:32.638446+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "05521ae36a69c766a0e425562191bb8f6c44f148ef5698a11f9d35dc2b7e7f35"
+    },
+    "original-f32": {
+      "command": {
+        "argv": [
+          "python3",
+          "tools/tensorfold-v061/check-pytorch-row-reduce-host.py",
+          "--binary",
+          "build/collective-dev-r1/test-cuda-row-reduce",
+          "--output",
+          "evidence/reduce-typed-dev-r1/original-f32.json"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:58:07.842018+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "53c1bdcc531f4e796771bbaeeea76bda829cdea0d77108a98222d6c24bdc897e"
+    },
+    "original-f32-r2": {
+      "command": {
+        "argv": [
+          "python3",
+          "tools/tensorfold-v061/check-pytorch-row-reduce-host.py",
+          "--binary",
+          "build/collective-dev-r1/test-cuda-row-reduce",
+          "--output",
+          "evidence/reduce-typed-dev-r1/original-f32-r2.json"
+        ],
+        "environment": {},
+        "started": "2026-10-06T23:09:21.983474+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "53c1bdcc531f4e796771bbaeeea76bda829cdea0d77108a98222d6c24bdc897e"
+    },
+    "original-typed": {
+      "command": {
+        "argv": [
+          "python3",
+          "tools/tensorfold-v061/check-pytorch-row-reduce-host.py",
+          "--typed",
+          "--binary",
+          "build/collective-dev-r1/test-cuda-reduce",
+          "--output",
+          "evidence/reduce-typed-dev-r1/original-typed.json"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:56:07.422951+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "eeeda401d721b519e557c208feaa3d0eb98b7e0cd502c67daac36d817013bffa"
+    },
+    "original-typed-r2": {
+      "command": {
+        "argv": [
+          "python3",
+          "tools/tensorfold-v061/check-pytorch-row-reduce-host.py",
+          "--typed",
+          "--binary",
+          "build/collective-dev-r1/test-cuda-reduce",
+          "--output",
+          "evidence/reduce-typed-dev-r1/original-typed-r2.json"
+        ],
+        "environment": {},
+        "started": "2026-10-06T23:00:01.431234+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "eeeda401d721b519e557c208feaa3d0eb98b7e0cd502c67daac36d817013bffa"
+    },
+    "original-typed-r3": {
+      "command": {
+        "argv": [
+          "python3",
+          "tools/tensorfold-v061/check-pytorch-row-reduce-host.py",
+          "--typed",
+          "--binary",
+          "build/collective-dev-r1/test-cuda-reduce",
+          "--output",
+          "evidence/reduce-typed-dev-r1/original-typed-r3.json"
+        ],
+        "environment": {},
+        "started": "2026-10-06T23:09:21.984837+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "eeeda401d721b519e557c208feaa3d0eb98b7e0cd502c67daac36d817013bffa"
+    },
+    "preserve": {
+      "command": {
+        "argv": [
+          "python3",
+          "evidence/reduce-typed-dev-r1/preserve.py"
+        ],
+        "environment": {},
+        "started": "2026-10-06T23:12:09.619033+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "2e74aeebe55c0c50db9f9209326b8648f3a4faf74f5e4778aea7deafcdd42632"
+    },
+    "san-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "--target",
+          "test-cuda-reduce",
+          "test-cuda-row-reduce",
+          "test-cuda-topk",
+          "test-qwen-collective",
+          "test-cuda-collective-client-compile",
+          "test-draft",
+          "test-nucleus",
+          "test-sampling-groups",
+          "--parallel",
+          "2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:58:08.090392+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "e6cfadae6dfb3670b2fd56665dad7528c2cee92a3b9f05c78133932679cc6c0b"
+    },
+    "san-build-r2": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "--target",
+          "test-cuda-reduce",
+          "test-cuda-row-reduce",
+          "test-cuda-topk",
+          "test-qwen-collective",
+          "test-cuda-collective-client-compile",
+          "test-draft",
+          "test-nucleus",
+          "test-sampling-groups",
+          "--parallel",
+          "2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T23:08:47.615103+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "dcf3d8ade9ca660fb00748be44afb3397368d7d92053e4bf62e8437782fc638a"
+    },
+    "san-configure": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-san-r1",
+          "-DCMAKE_BUILD_TYPE=Debug",
+          "-DBUILD_TESTING=ON",
+          "-DLIE_SANITIZERS=ON"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:54:40.352724+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "d1705113b4398d8ccb43acbd1e7d6cc97bc0da1313227caf29033615dfac5294"
+    },
+    "san-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^(cuda-topk-owner-cpu|cuda-row-reduce-owner-cpu|cuda-reduce-typed-owner-cpu|original-draft-policy-cpu|original-nucleus-consumer-cpu|original-sampling-groups-cpu|qwen-collective-.*-cpu)$"
+        ],
+        "environment": {
+          "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "started": "2026-10-06T23:09:21.035833+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "ca2ad86fc079eedfbf2eaeda8c302ff6a08c3701dd39e83c3b196e9e73179e8d"
+    },
+    "source-check": {
+      "command": {
+        "argv": [
+          "python3",
+          "tools/tensorfold-v061/extract-pytorch-reduce.py",
+          "--check"
+        ],
+        "environment": {},
+        "started": "2026-10-06T22:58:07.845374+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "a2ea9ba59e18733bb7af55cdbe0f9ab317f0fc5b7b84f486173f75f3b0eb1752"
+    },
+    "source-check-r2": {
+      "command": {
+        "argv": [
+          "python3",
+          "tools/tensorfold-v061/extract-pytorch-reduce.py",
+          "--check"
+        ],
+        "environment": {},
+        "started": "2026-10-06T23:08:47.617452+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "05521ae36a69c766a0e425562191bb8f6c44f148ef5698a11f9d35dc2b7e7f35"
+    }
+  },
+  "evidence": "evidence/reduce-typed-dev-r1",
+  "final_files": 1142,
+  "final_manifest_sha256": "c179d3b6378537f7c85683fe0b240cdfc97220ce3a1106add823d2be8fdc3fb8",
+  "full_case_reports_preserved_under_local_evidence": true,
+  "original_f32_report": {
+    "cohort_rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "columns": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      31,
+      32,
+      63,
+      64,
+      127,
+      128,
+      129,
+      511,
+      512,
+      2048,
+      79591,
+      248320,
+      262144,
+      1048576,
+      33554431
+    ],
+    "compile_command": [
+      "g++",
+      "-std=c++17",
+      "-O0",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/reduce-typed-dev-r1/original-f32-r2.original.cpp",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/reduce-typed-dev-r1/original-f32-r2.original"
+    ],
+    "compile_exit": 0,
+    "cuda_compiled": false,
+    "device_attributes": [
+      [
+        1,
+        512
+      ],
+      [
+        48,
+        1536
+      ],
+      [
+        132,
+        2048
+      ]
+    ],
+    "gpu_arithmetic_tested": false,
+    "host_geometry_matches": 960,
+    "native_binary_sha256": "bac1e4d9c55454bf1ea0b4deb34fe59dc82a2f3a1e364445ed6e08c58d84f291",
+    "original_binary_sha256": "af8d6922862fcb843e7e7c218682d12d089256fe4366f4846f9aa0669c79adb4",
+    "original_definition_sha256": [
+      "c9cfddfa61aa711e1eeed405d8b191d3c6a5946acb49dd38030cfdf71738be09",
+      "7ba1aa559940ed52ff93b5993284cefa5ce786a75c44fa920386537ef230d17d",
+      "ca4161e344bcd9db85fb407cf57fa7b644cbc842ec825746220382a7825d7d31",
+      "0c8b662abb3b7698cc530aaf7ef107a90e503e80cdc1454c78cb98fa5159ac8a",
+      "6c40e7a3f24cfc8586928841194521808b6480265da1694b230e53eb4100eb21",
+      "fbb68bf9d91906466f9df6a04a021de8cda41dfdf81d001080287ae7d8d4e827",
+      "5f3b78db26c35e627a3b33152cf4871b7d14f1f97d6f45052e6b9a2f5132f3b2",
+      "56824fdc77c5271dbee21d7a97504080416fdf452bff695d322790182ef02d6a"
+    ],
+    "original_fixture_sha256": "6afbedb46c0acd3da358274905b5cc8c8e7daa99b93ab752a853a2782aea0b5f",
+    "original_weight_inference": false,
+    "performance_parity": false,
+    "schema": 1,
+    "typed_bf16_f64_i64": false,
+    "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+    "whole_algorithm_parity": false
+  },
+  "original_f32_report_sha256": "712243bf5fe26dd51a2f451e4c515806edf7f702a94478feddc17e73f6a1ce6b",
+  "original_numerical_source": {
+    "cuda_compiled": false,
+    "definitions": [
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "fa91df9487e4f878ffd0d95f1da6bb93840939e07abc0397b39a2bfca38dbcc6",
+        "needle": "template <typename T>\nstruct function_traits :",
+        "original_sha256": "fa91df9487e4f878ffd0d95f1da6bb93840939e07abc0397b39a2bfca38dbcc6",
+        "path": "aten/src/ATen/detail/FunctionTraits.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "5376ce918f14d03bc3fa9d3344b7417ab0e9a2c3ced4ff6d7f766b5454e5ade5",
+        "needle": "template <typename ClassType, typename T>\nstruct function_traits<T ClassType::*>",
+        "original_sha256": "5376ce918f14d03bc3fa9d3344b7417ab0e9a2c3ced4ff6d7f766b5454e5ade5",
+        "path": "aten/src/ATen/detail/FunctionTraits.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "1fc389ce1ff98e6dece5cb517b7020b3ae99063a0e53495b8cf1ddaa31dc77f8",
+        "needle": "template <typename ClassType, typename ReturnType, typename... Args>\nstruct function_traits<ReturnType(ClassType::*)(Args...) const>",
+        "original_sha256": "1fc389ce1ff98e6dece5cb517b7020b3ae99063a0e53495b8cf1ddaa31dc77f8",
+        "path": "aten/src/ATen/detail/FunctionTraits.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "bf188c75f003152baaea153a38b071e8b0b277732e5cdea2eb0b3d1b19ed3c01",
+        "needle": "template <typename T>\nstruct function_traits<T&>",
+        "original_sha256": "bf188c75f003152baaea153a38b071e8b0b277732e5cdea2eb0b3d1b19ed3c01",
+        "path": "aten/src/ATen/detail/FunctionTraits.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "fb446b0f0ff649e45580b808e0c7d595e0d99433da5e972ba9109afb1e42198c",
+        "needle": "template <typename T>\nstruct function_traits<T*>",
+        "original_sha256": "fb446b0f0ff649e45580b808e0c7d595e0d99433da5e972ba9109afb1e42198c",
+        "path": "aten/src/ATen/detail/FunctionTraits.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "b3b230544149451f9327ac0f7a738ec49b6666dd10ef8dab85bfacaf6531f1eb",
+        "needle": "template <typename ReturnType, typename... Args>\nstruct function_traits<ReturnType(Args...)>",
+        "original_sha256": "b3b230544149451f9327ac0f7a738ec49b6666dd10ef8dab85bfacaf6531f1eb",
+        "path": "aten/src/ATen/detail/FunctionTraits.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "ec3f1f8628b713bc68409a0a98a0e4ab690719de710b2b6d36e21bbb4f35c0e9",
+        "needle": "template <typename T>\nstruct binary_function_traits",
+        "original_sha256": "ec3f1f8628b713bc68409a0a98a0e4ab690719de710b2b6d36e21bbb4f35c0e9",
+        "path": "aten/src/ATen/detail/FunctionTraits.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "27e03761c59c2851d876b7e556b824c500945250c3b61ea403a1bc51e149b031",
+        "needle": "template <typename T>\n__device__ __forceinline__ T WARP_SHFL_DOWN(",
+        "original_sha256": "27e03761c59c2851d876b7e556b824c500945250c3b61ea403a1bc51e149b031",
+        "path": "aten/src/ATen/cuda/DeviceUtils.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "7f31d06b9875fc68a9ce5ca535ed504a6bdf0b1fc7067b74290c06eea8e28fd8",
+        "needle": "template <typename T>\nstruct LoadImpl",
+        "original_sha256": "7f31d06b9875fc68a9ce5ca535ed504a6bdf0b1fc7067b74290c06eea8e28fd8",
+        "path": "c10/util/Load.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "d21a9d0cb5c35b8f7086e95ad7a64651290ee20816d8802a17fd35829be67354",
+        "needle": "template <typename scalar_t>\nC10_HOST_DEVICE constexpr scalar_t load(",
+        "original_sha256": "d21a9d0cb5c35b8f7086e95ad7a64651290ee20816d8802a17fd35829be67354",
+        "path": "c10/util/Load.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "4fa28c4443540fb4d08de7ba3c2b873dc3183e884366686c533686b35794de47",
+        "needle": "template <typename T, std::enable_if_t<std::is_floating_point_v<T>, int> = 0>\ninline C10_HOST_DEVICE bool _isnan(",
+        "original_sha256": "4fa28c4443540fb4d08de7ba3c2b873dc3183e884366686c533686b35794de47",
+        "path": "aten/src/ATen/NumericUtils.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "f8da6b17a31962de6cb4246a01be6aa2ff67c04fda06992f729de57670245872",
+        "needle": "template <typename Value>\nstruct DivMod",
+        "original_sha256": "f8da6b17a31962de6cb4246a01be6aa2ff67c04fda06992f729de57670245872",
+        "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "a63416ddaa997a4a5be8ce4c28b8a285851669d773417d50ec3f0103fc2462b8",
+        "needle": "template <typename Value>\nstruct IntDivider",
+        "original_sha256": "a63416ddaa997a4a5be8ce4c28b8a285851669d773417d50ec3f0103fc2462b8",
+        "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "dd1ec63e69ecd2eb0c2bf8bd30af09529fc3d1a4121ca20218d342c93ffa056e",
+        "needle": "template <>\nstruct IntDivider<unsigned int>",
+        "original_sha256": "dd1ec63e69ecd2eb0c2bf8bd30af09529fc3d1a4121ca20218d342c93ffa056e",
+        "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "4c1b8595a01367e21026a994aad4d8990f12d2bdb1faf3580600cc6cc626cc8c",
+        "needle": "template <int NARGS, typename index_t = uint32_t, bool signed_strides = false>\nstruct OffsetCalculator",
+        "original_sha256": "4c1b8595a01367e21026a994aad4d8990f12d2bdb1faf3580600cc6cc626cc8c",
+        "path": "aten/src/ATen/cuda/detail/OffsetCalculator.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "356103148481c247d28c32cd587fa36df7769118dfbaadd588a0d899e4c0e85f",
+        "needle": "template<typename scalar_t, int vec_size>\nstruct alignas(sizeof(scalar_t) * vec_size) aligned_vector",
+        "original_sha256": "356103148481c247d28c32cd587fa36df7769118dfbaadd588a0d899e4c0e85f",
+        "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "c3e0d1ae44e6a1e4ae3c9719af9a03bcba004a6cce3518bc1935a00ca38dc1f3",
+        "needle": "template <int vec_size, typename scalar_t>\n__device__ aligned_vector<scalar_t, vec_size> load_vector(",
+        "original_sha256": "c3e0d1ae44e6a1e4ae3c9719af9a03bcba004a6cce3518bc1935a00ca38dc1f3",
+        "path": "aten/src/ATen/native/cuda/MemoryAccess.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "5550251cf537902b152b25eb986a50dc49ea49b5eaaca092344bd4c3e82344ed",
+        "needle": "template <typename scalar_t>\nstruct GreaterOrNan",
+        "original_sha256": "5550251cf537902b152b25eb986a50dc49ea49b5eaaca092344bd4c3e82344ed",
+        "path": "aten/src/ATen/native/SharedReduceOps.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "50786d2f80a3ccdb6445b69e52f2fef26a35ef4434c961f386c65007dbf86a72",
+        "needle": "template <typename comp_t>\nstruct MinMaxReductionOps",
+        "original_sha256": "50786d2f80a3ccdb6445b69e52f2fef26a35ef4434c961f386c65007dbf86a72",
+        "path": "aten/src/ATen/native/SharedReduceOps.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "d5ee5ff91bb722ef9dcbd13b789a92eb64a406a3c0970bf4f8ece93ba2fb76a1",
+        "needle": "template <typename comp_t>\nstruct ArgReductionOps",
+        "original_sha256": "d5ee5ff91bb722ef9dcbd13b789a92eb64a406a3c0970bf4f8ece93ba2fb76a1",
+        "path": "aten/src/ATen/native/SharedReduceOps.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "3c0cfeda2dd3d42bdf5d8f0510129cdcc504ad65a1d68085191bf88e98a9bfe4",
+        "needle": "template <typename scalar_t>\nstruct ArgMaxOps",
+        "original_sha256": "3c0cfeda2dd3d42bdf5d8f0510129cdcc504ad65a1d68085191bf88e98a9bfe4",
+        "path": "aten/src/ATen/native/SharedReduceOps.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "db53fc955b23628d3a7c65699a2e009bad80fa64d75cdc925ac3d75c9b00f6ab",
+        "needle": "template <typename scalar_t>\nstruct MaxOps",
+        "original_sha256": "db53fc955b23628d3a7c65699a2e009bad80fa64d75cdc925ac3d75c9b00f6ab",
+        "path": "aten/src/ATen/native/SharedReduceOps.h"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "2ed77a7e99f656e5b8d396954cfcdb568519b1a9826595961de78b22386c0375",
+        "needle": "template <typename acc_t>\nstruct MaxNanFunctor",
+        "original_sha256": "2ed77a7e99f656e5b8d396954cfcdb568519b1a9826595961de78b22386c0375",
+        "path": "aten/src/ATen/native/cuda/ReduceMaxValuesKernel.cu"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "c9cfddfa61aa711e1eeed405d8b191d3c6a5946acb49dd38030cfdf71738be09",
+        "needle": "static inline int64_t div_up(",
+        "original_sha256": "c9cfddfa61aa711e1eeed405d8b191d3c6a5946acb49dd38030cfdf71738be09",
+        "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "7ba1aa559940ed52ff93b5993284cefa5ce786a75c44fa920386537ef230d17d",
+        "needle": "static inline int last_pow2(",
+        "original_sha256": "7ba1aa559940ed52ff93b5993284cefa5ce786a75c44fa920386537ef230d17d",
+        "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "3231b36eb2d369e1ada8757643e448e25bed4df52b5790c999d1426fc6a79b98",
+        "needle": "C10_HOST_DEVICE static void reduce_fraction(",
+        "original_sha256": "3231b36eb2d369e1ada8757643e448e25bed4df52b5790c999d1426fc6a79b98",
+        "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "ca4161e344bcd9db85fb407cf57fa7b644cbc842ec825746220382a7825d7d31",
+        "needle": "template <typename T>\nstruct mnt_wrapper",
+        "original_sha256": "ca4161e344bcd9db85fb407cf57fa7b644cbc842ec825746220382a7825d7d31",
+        "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "0c8b662abb3b7698cc530aaf7ef107a90e503e80cdc1454c78cb98fa5159ac8a",
+        "needle": "struct ReduceConfig {",
+        "original_sha256": "0c8b662abb3b7698cc530aaf7ef107a90e503e80cdc1454c78cb98fa5159ac8a",
+        "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "bf4ca3abe27f830613854084c44026432ad5494eca8412c4852eb1f7b3a35e0d",
+        "needle": "template <typename out_scalar_t, typename func_t>\nstruct func_wrapper_t",
+        "original_sha256": "bf4ca3abe27f830613854084c44026432ad5494eca8412c4852eb1f7b3a35e0d",
+        "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "29945788d333d8e9229823eef6102382adf67883a5763a27270feaf42545e048",
+        "needle": "template <typename scalar_t, typename func_t>\nfunc_wrapper_t<scalar_t, func_t> func_wrapper(",
+        "original_sha256": "29945788d333d8e9229823eef6102382adf67883a5763a27270feaf42545e048",
+        "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "c6bbdf38e35394a2180f749c2946aaa4d69984511ea7b7214d719578663e9438",
+        "needle": "template <typename scalar_t, typename ops_t, typename index_t, typename out_scalar_t=scalar_t, int vt0=4, int input_vec_size=vt0>\nstruct ReduceOp",
+        "original_sha256": "c6bbdf38e35394a2180f749c2946aaa4d69984511ea7b7214d719578663e9438",
+        "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+      },
+      {
+        "kernel_guard_added": true,
+        "materialized_sha256": "5642738a6138d296afed9e123bd8665cb255f2ecc4a5e27db6e56f7801883935",
+        "needle": "template<int nt, int output_vec_size, typename R>\nC10_LAUNCH_BOUNDS_2(nt, 4)",
+        "original_sha256": "277d69bbcd1bd11956f35063ad147c289fd74e2238369ecdf8b33e2a465a3ed8",
+        "path": "aten/src/ATen/native/cuda/Reduce.cuh"
+      },
+      {
+        "kernel_guard_added": false,
+        "materialized_sha256": "46df457921f2c1bcd81b89358636c9550c4e9adda889e924e38d0a488d5216ce",
+        "needle": "[] GPU_LAMBDA(acc_t a, acc_t b) -> acc_t ",
+        "original_sha256": "46df457921f2c1bcd81b89358636c9550c4e9adda889e924e38d0a488d5216ce",
+        "path": "aten/src/ATen/native/cuda/ReduceSumProdKernel.cu"
+      }
+    ],
+    "gpu_arithmetic_tested": false,
+    "header_sha256": "5aa82c32005828fc3f7a48a5e9989b294b608505438793f9abc283fa135008bb",
+    "schema": 1,
+    "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+    "whole_algorithm_parity": false
+  },
+  "original_typed_report": {
+    "cohort_rows": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      16,
+      21,
+      35,
+      80,
+      199,
+      800,
+      4001,
+      65535
+    ],
+    "columns": [
+      1,
+      2,
+      31,
+      32,
+      33,
+      127,
+      128,
+      129,
+      1023,
+      1024,
+      1025,
+      79591,
+      248320,
+      1048576
+    ],
+    "compile_command": [
+      "g++",
+      "-std=c++17",
+      "-O0",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/reduce-typed-dev-r1/original-typed-r3.original.cpp",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/reduce-typed-dev-r1/original-typed-r3.original"
+    ],
+    "compile_exit": 0,
+    "cuda_compiled": false,
+    "device_attributes": [
+      [
+        1,
+        1024
+      ],
+      [
+        48,
+        2048
+      ],
+      [
+        132,
+        2048
+      ],
+      [
+        65535,
+        1024
+      ]
+    ],
+    "gpu_arithmetic_tested": false,
+    "host_geometry_matches": 2060,
+    "native_binary_sha256": "8d03848e8966b810b3334b28e04aebdd2beb0fef6d0190943effc5968cf4903b",
+    "original_binary_sha256": "bd67f034c0e25772410ae84b716f2da6d40e644a35f00b9e6571de694de7b2c2",
+    "original_definition_sha256": [
+      "c9cfddfa61aa711e1eeed405d8b191d3c6a5946acb49dd38030cfdf71738be09",
+      "7ba1aa559940ed52ff93b5993284cefa5ce786a75c44fa920386537ef230d17d",
+      "ca4161e344bcd9db85fb407cf57fa7b644cbc842ec825746220382a7825d7d31",
+      "0c8b662abb3b7698cc530aaf7ef107a90e503e80cdc1454c78cb98fa5159ac8a",
+      "6c40e7a3f24cfc8586928841194521808b6480265da1694b230e53eb4100eb21",
+      "fbb68bf9d91906466f9df6a04a021de8cda41dfdf81d001080287ae7d8d4e827",
+      "5f3b78db26c35e627a3b33152cf4871b7d14f1f97d6f45052e6b9a2f5132f3b2",
+      "56824fdc77c5271dbee21d7a97504080416fdf452bff695d322790182ef02d6a"
+    ],
+    "original_fixture_sha256": "74ad74f39edac6d52ac9dab2a05ffdcd7f1df4f3a2bdad79569bd5b761bc49b8",
+    "original_weight_inference": false,
+    "performance_parity": false,
+    "schema": 1,
+    "typed_bf16_f64_i64": true,
+    "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+    "whole_algorithm_parity": false
+  },
+  "original_typed_report_sha256": "4ab634b59a1b62a4a57e879520ded7d7b7f69f53bdb1cea990645497ad55ddbb",
+  "preserved_failures": [
+    {
+      "command": "materialize",
+      "exit": 1,
+      "reason": "Wrong template whitespace needle",
+      "source_sha256": "518898b8eca7af85e0e88156f6eaf5b466002dae940b52e09cbf34eba2067b29"
+    },
+    {
+      "command": "debug-build",
+      "exit": 2,
+      "reason": "New target not configured; no target build performed"
+    },
+    {
+      "header_sha256": "fcc584522623eab5685272f81e66e28ba5d7098dd85ccde6ea4ad6fb31beab9b",
+      "kind": "source_review",
+      "reason": "Superseded ROCM-only shuffle, never CUDA compiled"
+    },
+    {
+      "kind": "source_review",
+      "manifest_sha256": "82771fc8997d9c6e1c4dea71248b58aa8131c49c81197a2fe7fbc4fc892b4fc8",
+      "reason": "Generic brace extraction counts both USE_ROCM/NVIDIA loop-open alternatives and overruns original ReduceOp class into ATen runtime functions. Detected by source review; never CUDA compiled or GPU qualified."
+    },
+    {
+      "kind": "tool_patch",
+      "reason": "Documentation heading mismatch; atomic patch failed before changes; corrected",
+      "record_sha256": "72b95b5b21de5938927a661e84cfca030b221f3f8c83917c01d096e8729d77d8"
+    }
+  ],
+  "qualification": {
+    "accepted_state_publication": false,
+    "asan_ubsan_lsan_tests": 12,
+    "benchmark_request_selection": "AR",
+    "complete_original_reduceop_source": true,
+    "cuda_sdk_compiled": false,
+    "debug_tests": 12,
+    "execution_allocations": 0,
+    "execution_queries": 0,
+    "existing_f32_public_layouts_unchanged": true,
+    "f32_original_host_configurations": 960,
+    "gpu_arithmetic": false,
+    "installed_vendor_equivalence": false,
+    "main_gpu_producer_selected": false,
+    "neural_cpu_forward": false,
+    "new_events": 0,
+    "new_explicit_synchronizations": 0,
+    "new_readbacks": 0,
+    "new_workers": 0,
+    "performance_parity": false,
+    "same_original_reduceop_selected_for_existing_f32": true,
+    "shared_c17_typed_reduction_control": true,
+    "typed_original_host_configurations": 2060,
+    "whole_algorithm_parity": false
+  },
+  "remaining": [
+    "BF16 argmax columns1 original fill branch",
+    "main numerical mass/shares/small/large sort/readbacks/retry producer and request output",
+    "copy-index/single-engine/nondefault-vocabulary/warm/cut/prefix/pressure branches",
+    "coherent SDK/vendor and integrated GPU State/logit/token/stochastic/mixed/long/fault acceptance",
+    "matched repeated original/native performance"
+  ],
+  "schema": "synapse-lie.reduce-typed-host.v1",
+  "source_parent": "d61a44c4d2118729405ee08208c00b4163bb12f6"
+}

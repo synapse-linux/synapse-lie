@@ -1,0 +1,195 @@
+{
+  "repository": "https://github.com/dmlc/dlpack",
+  "commit": "bbd2f4d32427e548797929af08cfe2a9cbb3cf12",
+  "gitlink_parent": "97787376faee5ed8466cfad57c99855e4ce2f6aa",
+  "archive_url": "https://codeload.github.com/dmlc/dlpack/tar.gz/bbd2f4d32427e548797929af08cfe2a9cbb3cf12",
+  "archive_sha256": "f5dcb30f8a3d1a41d48b5d5b3fe1631dfce11de76f9e7e5bd22c6dc75a758885",
+  "source_unmodified": true,
+  "inventory": [
+    {
+      "path": ".github/workflows/deploy.yml",
+      "bytes": 1004,
+      "sha256": "063507f1bf4c2f2cbf73220640876f1b74bf3c83b66903691a7882febe1a2d68"
+    },
+    {
+      "path": ".github/workflows/docs.yaml",
+      "bytes": 998,
+      "sha256": "113e4c2544ea9f677f13fc950aa1d5d9642db94ce3e3660aaaad5f00757eb51f"
+    },
+    {
+      "path": ".github/workflows/main.yaml",
+      "bytes": 648,
+      "sha256": "58f07a8cf0f4b277dfb45aeb748c1338e6b9e383ed0bd5d36ae7b85fb387eb2c"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 262,
+      "sha256": "1907916965e996781db330c01c427ffb1dc3fe3fce5a8c90a0d0e054bf070c93"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 3752,
+      "sha256": "0154e2711d7fd9037194d720b5fdebf621013e708d80a40ed39f7f70e9fa9e83"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11345,
+      "sha256": "3e8f6bc39276a586d60c8c5aaece2ff989262181cf2b3d2a128db58f97a9300c"
+    },
+    {
+      "path": "Makefile",
+      "bytes": 950,
+      "sha256": "c12058162130be8c24060f69269740423fe51e36f63deecbc104cb2a4767d061"
+    },
+    {
+      "path": "NEWS.md",
+      "bytes": 1168,
+      "sha256": "583979cde8879854f5c688e03a45f509df3f4e7934e213b13007ef162a883865"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1349,
+      "sha256": "a205367779a47f05bfa966b0c1a32d9ecdf5cfcbfbd6da72a336640d8c2b9359"
+    },
+    {
+      "path": "apps/numpy_dlpack/.gitignore",
+      "bytes": 12,
+      "sha256": "ef8a1af1847c80dc4ac41ea50ada2a9a0b41db1a599d6339dfd42c978c08fe58"
+    },
+    {
+      "path": "apps/numpy_dlpack/README.md",
+      "bytes": 1103,
+      "sha256": "854cde50137dd2d9042a649947bfe8ef6fc45028a8f3921d08df6bacedb0b326"
+    },
+    {
+      "path": "apps/numpy_dlpack/dlpack/__init__.py",
+      "bytes": 66,
+      "sha256": "0808f0b3370b5ed1a351bcdb626eeeb07bca40483774b0176b8285b0052e8e58"
+    },
+    {
+      "path": "apps/numpy_dlpack/dlpack/dlpack.py",
+      "bytes": 4321,
+      "sha256": "3f7a2f7430a39b5e02e336c70397c673db5584fdd1971e7b5c1379b23763d98e"
+    },
+    {
+      "path": "apps/numpy_dlpack/dlpack/from_numpy.py",
+      "bytes": 3706,
+      "sha256": "794734f66441b08a2fe9f7536997d7d3a17e6a5256cdb1c7eb84b309bf605258"
+    },
+    {
+      "path": "apps/numpy_dlpack/dlpack/to_numpy.py",
+      "bytes": 2675,
+      "sha256": "a1c2697349493fbcb3fa32586893d85241bcc2ea1af95972a26ef817b1cc530c"
+    },
+    {
+      "path": "apps/numpy_dlpack/test.py",
+      "bytes": 1080,
+      "sha256": "65b6914665a6dc13faacdc7b706f2ad538cc4a8e4655ab79cdbcaddeec23aa1b"
+    },
+    {
+      "path": "apps/numpy_dlpack/test_pure_numpy.py",
+      "bytes": 1293,
+      "sha256": "98b50532999e1765874d64e9e27ba628e2fd7d0f6cb1122bdff80d92e04348f3"
+    },
+    {
+      "path": "cmake/template/Config.cmake.in",
+      "bytes": 125,
+      "sha256": "e154a6716c7bfb80534ad6e59c8c89a2d53ed4c2c84e703e0477454cb5c8ad5c"
+    },
+    {
+      "path": "contrib/dlpack/dlpackcpp.h",
+      "bytes": 1614,
+      "sha256": "cd92470253eb6fe507a7c9f49649fc72350a34183577904ed2ff97e343a49f58"
+    },
+    {
+      "path": "contrib/mock_c.c",
+      "bytes": 166,
+      "sha256": "f72870ebe847699ced1d2bb3856fd58738c61b881d0e79c80e1fc13a2fcb681d"
+    },
+    {
+      "path": "contrib/mock_main.cc",
+      "bytes": 288,
+      "sha256": "ee1eb8e5e1be8a9766b7a51a086835eb7164f89c8f8a227be8f4e56acff9b831"
+    },
+    {
+      "path": "doc_requirements.txt",
+      "bytes": 55,
+      "sha256": "7c3b02d4fe6ed2c90d7aaeeda7bec2847e36ea5ae5d941feed4f71a1d4564717"
+    },
+    {
+      "path": "docs/.gitignore",
+      "bytes": 8,
+      "sha256": "b08064b79f6b117b1c2768ecf29638af50138e7b7fb9907dcf1c815b5b3915a3"
+    },
+    {
+      "path": "docs/CMakeLists.txt",
+      "bytes": 1251,
+      "sha256": "592e0697708eb690803ba1b991bccd6e7da26de22046e9067665a1537cc71797"
+    },
+    {
+      "path": "docs/Doxyfile",
+      "bytes": 101740,
+      "sha256": "7c331b35c6653f3276acef450ef6784cd75e6b802f0cdb998aefa5c1f2289168"
+    },
+    {
+      "path": "docs/Doxyfile.in",
+      "bytes": 789,
+      "sha256": "bcbc7a081d836f412f74c34f2b0f02a9635104561161e3f8dc8529831e1481d7"
+    },
+    {
+      "path": "docs/Makefile",
+      "bytes": 703,
+      "sha256": "791c087b27326880474e21710183d2f719cc9f299a9b62f6b5ebb25889ed6198"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 723,
+      "sha256": "5e21217cab5482a2bce51d95e6f81fad0e53b88805f2bea9344ad2b240301d85"
+    },
+    {
+      "path": "docs/make.bat",
+      "bytes": 885,
+      "sha256": "3d4958b26376de8c34e21e7526903aedb4a3453e204f2a51224d79932c992d52"
+    },
+    {
+      "path": "docs/source/_static/images/DLPack_diagram.png",
+      "bytes": 157918,
+      "sha256": "48d8c057f46ccda0d39338e97b142205a4b4612e2ec60af8ac4736ff812ee926"
+    },
+    {
+      "path": "docs/source/c_api.rst",
+      "bytes": 708,
+      "sha256": "bb08348412138c7f7facc63c502b90bb352ed3559c5543a0ecbc4cb4bfb5154f"
+    },
+    {
+      "path": "docs/source/conf.py",
+      "bytes": 2808,
+      "sha256": "8e4f7e5be794dbc13c79b8797aa414e2397cbe8a343e77bfa053cd10914b101d"
+    },
+    {
+      "path": "docs/source/index.rst",
+      "bytes": 3263,
+      "sha256": "2da5bef080df862e5e8494a2573144a7c7570de62d1a21f649121d8b2a5057b5"
+    },
+    {
+      "path": "docs/source/python_spec.rst",
+      "bytes": 9706,
+      "sha256": "621131d66e3ac0ddd8149a36414b56d71a9387caa9680012a02b7177fbb643e1"
+    },
+    {
+      "path": "include/dlpack/dlpack.h",
+      "bytes": 10258,
+      "sha256": "99996dc5c822604961efa190a033f146bfcb8d81d664005a402e0d976b56f600"
+    },
+    {
+      "path": "tests/scripts/task_build.sh",
+      "bytes": 88,
+      "sha256": "10822ef45afc2ed279bf665b54955c6f1a655b424c1057dc5a292a864bb72a26"
+    },
+    {
+      "path": "tests/scripts/task_lint.sh",
+      "bytes": 646,
+      "sha256": "79e2575a703cf589dd94acf801f81841faf8168db5e157c6b44e711a8b5960e8"
+    }
+  ]
+}

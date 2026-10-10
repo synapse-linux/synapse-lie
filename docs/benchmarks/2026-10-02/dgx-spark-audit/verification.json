@@ -1,0 +1,325 @@
+{
+  "scope": "local x86 synthetic checks; no ARM or CUDA execution",
+  "source_inputs": {
+    "CMakeLists.txt": "b53f5be0b48fc92358e8abc4c6b9b6ed4b4cd8eb80e676beaf16324b1e32555d",
+    "CMakePresets.json": "1fb6427bf43556d2db01e130aaaf9e4e417e4237bd78468e93efd7811fa15deb",
+    "cmake/LiePlatform.cmake": "f3ddd06c930bfe8bc0958cc4df8921b1dba3cd7474a65554e47751f13bc67d15",
+    "tools/inspect-safetensors.py": "d6c5b8e9e3b1c483d1f45d672d0bc6f0e5cb7f37ed44f8a1db02b26fd3428fc0",
+    "tests/test_platform_config.py": "c627f8c69f902cc90ed2a3e11f8005d980071ed6d7e3a1115647d4ce058cc8a6",
+    "tests/test_safetensors_inventory.py": "a9a8c90b7b7a1caeeaf6ac9659be9d676f1017201e9853b98ca94fae8e11103a"
+  },
+  "thermal_supervisor_sha256": "12b1957337e8cbe3f33d5e8329c5d57178a4718d642d90c4573278e6cee0425b",
+  "commands": {
+    "evidence/dgx-local-r1/asan-build/result.json": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "host-core-asan"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 57.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 68.75
+      },
+      "elapsed_s": 1.1237872736528516
+    },
+    "evidence/dgx-local-r1/asan-configure/result.json": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "host-core-asan"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 57.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.875
+      },
+      "elapsed_s": 1.118531578220427
+    },
+    "evidence/dgx-local-r1/asan-test/result.json": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "host-core-asan"
+      ],
+      "child_exit_code": 8,
+      "exit_code": 8,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 57.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 68.875
+      },
+      "elapsed_s": 1.1310114674270153
+    },
+    "evidence/dgx-local-r1/core-build/result.json": {
+      "argv": [
+        "cmake",
+        "--build",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 57.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.0
+      },
+      "elapsed_s": 1.1317284302785993
+    },
+    "evidence/dgx-local-r1/core-configure/result.json": {
+      "argv": [
+        "cmake",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 58.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.0
+      },
+      "elapsed_s": 1.2032040683552623
+    },
+    "evidence/dgx-local-r1/core-test/result.json": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "host-core"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 57.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.5
+      },
+      "elapsed_s": 1.1344466609880328
+    },
+    "evidence/dgx-local-r1/metadata/result.json": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/test_safetensors_inventory.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 55.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 64.875
+      },
+      "elapsed_s": 1.054930865764618
+    },
+    "evidence/dgx-local-r1/platform/result.json": {
+      "argv": [
+        "python3",
+        "-B",
+        "tests/test_platform_config.py",
+        "evidence/dgx-local-r1/platform-cases"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 56.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 67.25
+      },
+      "elapsed_s": 1.1281556291505694
+    },
+    "evidence/dgx-local-r1/platform-cases/run-rwxdrkcj/result.json": [
+      {
+        "case": "portable",
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dgx-local-r1/platform-cases/run-rwxdrkcj/portable",
+          "-G",
+          "Ninja",
+          "-DLIE_CORE_ONLY=ON",
+          "-DBUILD_TESTING=OFF",
+          "-DLIE_GUFO_RUNTIME=OFF",
+          "-DLIE_GUFO_HEADER_CHECK=OFF",
+          "-DLIE_TARGET_PLATFORM=portable"
+        ],
+        "exit_code": 0,
+        "expected_refusal": null,
+        "passed": true
+      },
+      {
+        "case": "unknown-profile",
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dgx-local-r1/platform-cases/run-rwxdrkcj/unknown-profile",
+          "-G",
+          "Ninja",
+          "-DLIE_CORE_ONLY=ON",
+          "-DBUILD_TESTING=OFF",
+          "-DLIE_GUFO_RUNTIME=OFF",
+          "-DLIE_GUFO_HEADER_CHECK=OFF",
+          "-DLIE_TARGET_PLATFORM=unknown"
+        ],
+        "exit_code": 1,
+        "expected_refusal": "Unknown LIE_TARGET_PLATFORM",
+        "passed": true
+      },
+      {
+        "case": "spark-hip",
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dgx-local-r1/platform-cases/run-rwxdrkcj/spark-hip",
+          "-G",
+          "Ninja",
+          "-DLIE_CORE_ONLY=ON",
+          "-DBUILD_TESTING=OFF",
+          "-DLIE_GUFO_RUNTIME=OFF",
+          "-DLIE_GUFO_HEADER_CHECK=OFF",
+          "-DLIE_TARGET_PLATFORM=dgx-spark",
+          "-DLIE_GUFO_RUNTIME=ON"
+        ],
+        "exit_code": 1,
+        "expected_refusal": "DGX Spark cannot use the pinned gfx1151 Gufo provider",
+        "passed": true
+      },
+      {
+        "case": "spark-header",
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dgx-local-r1/platform-cases/run-rwxdrkcj/spark-header",
+          "-G",
+          "Ninja",
+          "-DLIE_CORE_ONLY=ON",
+          "-DBUILD_TESTING=OFF",
+          "-DLIE_GUFO_RUNTIME=OFF",
+          "-DLIE_GUFO_HEADER_CHECK=OFF",
+          "-DLIE_TARGET_PLATFORM=dgx-spark",
+          "-DLIE_GUFO_HEADER_CHECK=ON"
+        ],
+        "exit_code": 1,
+        "expected_refusal": "DGX Spark cannot use the pinned gfx1151 Gufo provider",
+        "passed": true
+      },
+      {
+        "case": "wrong-host",
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dgx-local-r1/platform-cases/run-rwxdrkcj/wrong-host",
+          "-G",
+          "Ninja",
+          "-DLIE_CORE_ONLY=ON",
+          "-DBUILD_TESTING=OFF",
+          "-DLIE_GUFO_RUNTIME=OFF",
+          "-DLIE_GUFO_HEADER_CHECK=OFF",
+          "-DLIE_TARGET_PLATFORM=dgx-spark"
+        ],
+        "exit_code": 1,
+        "expected_refusal": "The dgx-spark profile requires a Linux AArch64",
+        "passed": true
+      },
+      {
+        "case": "wrong-compiler",
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dgx-local-r1/platform-cases/run-rwxdrkcj/wrong-compiler",
+          "-G",
+          "Ninja",
+          "-DLIE_CORE_ONLY=ON",
+          "-DBUILD_TESTING=OFF",
+          "-DLIE_GUFO_RUNTIME=OFF",
+          "-DLIE_GUFO_HEADER_CHECK=OFF",
+          "-DLIE_TARGET_PLATFORM=dgx-spark",
+          "-DCMAKE_TOOLCHAIN_FILE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dgx-local-r1/platform-cases/run-rwxdrkcj/wrong-compiler.cmake"
+        ],
+        "exit_code": 1,
+        "expected_refusal": "The selected compiler does not target AArch64 Linux LP64",
+        "passed": true
+      },
+      {
+        "case": "hip-on-arm-target",
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dgx-local-r1/platform-cases/run-rwxdrkcj/hip-on-arm-target",
+          "-G",
+          "Ninja",
+          "-DLIE_CORE_ONLY=ON",
+          "-DBUILD_TESTING=OFF",
+          "-DLIE_GUFO_RUNTIME=OFF",
+          "-DLIE_GUFO_HEADER_CHECK=OFF",
+          "-DLIE_GUFO_RUNTIME=ON",
+          "-DCMAKE_TOOLCHAIN_FILE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dgx-local-r1/platform-cases/run-rwxdrkcj/wrong-compiler.cmake"
+        ],
+        "exit_code": 1,
+        "expected_refusal": "The pinned Gufo HIP runtime requires Linux x86-64/gfx1151",
+        "passed": true
+      }
+    ],
+    "evidence/dgx-local-r2/asan-test/result.json": {
+      "argv": [
+        "ctest",
+        "--preset",
+        "host-core-asan"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 56.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.875
+      },
+      "elapsed_s": 1.088384872302413
+    }
+  },
+  "pass": {
+    "metadata_tests": 8,
+    "platform_configure_cases": 7,
+    "headless_ctest": 3,
+    "asan_ubsan_ctest": 3
+  },
+  "retained_failure": "dgx-local-r1/asan-test: exit8, LeakSanitizer cannot run under sandbox ptrace; unchanged binaries pass outside tracing in r2",
+  "gpu_model_execution": false,
+  "hardware_performance_measured": false
+}

@@ -1,0 +1,14 @@
+test_activation_rejects_incomplete_or_different_execution (__main__.Evidence.test_activation_rejects_incomplete_or_different_execution) ... ok
+test_actual_graph_report_coverage_is_independently_required (__main__.Evidence.test_actual_graph_report_coverage_is_independently_required) ... ok
+test_archive_coverage_corruption_and_path_refusals (__main__.Evidence.test_archive_coverage_corruption_and_path_refusals) ... ok
+test_archive_rejects_stale_postflight_and_transport (__main__.Evidence.test_archive_rejects_stale_postflight_and_transport) ... ok
+test_full_field_names_are_required (__main__.Evidence.test_full_field_names_are_required) ... ok
+test_pair_checks_actual_bytes_and_both_manifests (__main__.Evidence.test_pair_checks_actual_bytes_and_both_manifests) ... ok
+test_performance_recomputes_actual_intervals_and_complete_output (__main__.Evidence.test_performance_recomputes_actual_intervals_and_complete_output) ... ok
+test_sampling_requires_actual_eight_byte_token_status (__main__.Evidence.test_sampling_requires_actual_eight_byte_token_status) ... ok
+test_terminal_and_scope_rejections (__main__.Evidence.test_terminal_and_scope_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.022s
+
+OK

@@ -1,0 +1,43 @@
+{
+  "schema": "synapse-lie.mlx-hc-tail-build.v1",
+  "date": "2026-10-09",
+  "scope": "Device-hidden incremental CUDA build/link of the selected HC async input-class and masked-tail source on dedicated .158; no model or GPU kernel execution",
+  "source_commit": "a7a3a844a3ddc71bfefe027ef23e8cf6782f60d5",
+  "remote_base_commit": "4f63be95",
+  "source_sha256": {
+    "kernels/cuda/hc_tiled.cuh": "a8dd7f7cb3f254a19d80e2a339edfa46920772cf72956bf6295a4ce41c7240b1",
+    "kernels/cuda/qmm_tiled_pipeline.cuh": "376650d0a16e380944ab558372d280259b27c29973431c07206082894a92017d"
+  },
+  "build": {
+    "target": "synapse-lie-bench",
+    "cuda_visible_devices": "-1",
+    "supervisor_exit_code": 0,
+    "child_exit_code": 0,
+    "build_exit_code": 0,
+    "elapsed_seconds": 4.412058184010675,
+    "binary_sha256": "81c32677494826783fb2f3ce078fce241b1153aeae1ac8056d5ad7e9ac91b604",
+    "configured_build_label": "stale from reused tree"
+  },
+  "postflight": {
+    "lease_identity": [66306, 35395086],
+    "lease_free": true,
+    "owned_processes_live": [],
+    "gpu_clients": "",
+    "gpu_query_exit_code": 0,
+    "telemetry_samples": 6,
+    "telemetry_violations": 0,
+    "gpu_c_max": 41.0,
+    "platform_c_max": 49.5,
+    "errors": []
+  },
+  "local_evidence": "evidence/mlx-hc-tail-build-a7a3a844-r1",
+  "collected_sha256": {
+    "command.log": "92a76394c647fb1d40dc915410f11433d75d0ba8a8d1e0c620b0054dd0d4bf63",
+    "observations.jsonl": "45bdc6d2c9e9d7e7b31e3bb3377b003423fcd93ba674c8ef15d0a9b3ca5cf36c",
+    "result.json": "3172f388f21071e42b74318643190406e399315fda388c71ab44efce74d03937",
+    "start.json": "1cd4a8756f4836b9f2a8455fdd9d34317fb29d501cd49f2b1a2227d8cea21d34",
+    "build-receipt.json": "3928d1a2302850ee2ffc9104f0f145f7f334c4f2f1f5355df66949bc71e0a6ce",
+    "postflight.json": "7c02355d190dd3c7c9f6e5acc814dcaead29fa214d663654716a5d782fe22a1b"
+  },
+  "limits": "Compilation and linkage only. Current HC generated scheduling/register layout, model State/logits, injected faults and performance are not qualified."
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "synapse-lie-c1-sample-timing-source-v1",
+  "date": "2026-10-10",
+  "branch": "feature/dgx-spark",
+  "base_commit": "7b7162e65e5eebdcf655ab9fccaafaac9837cb60",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "source_sha256": {
+    "tools/cuda-bench-collective.h": "efa4e56898867c6f264b00db6b2ebcea58a86cd9a7944791952697466bd38c35",
+    "tests/sampling_streams_collective_fixture.h": "570a84d55e2334fefd4f0d845353d5fa2e2a9f3dba3174f82b26c169a9504c40",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b"
+  },
+  "focus": "C1 decode sample publication before prompt_timed, prompt join and first-token publication; terminal slot reset after join",
+  "local_commands": {
+    "normal_client_object_compile_exit": 0,
+    "asan_ubsan_client_object_compile_exit": 0,
+    "initial_normal_ctest_exit": 8,
+    "initial_asan_ubsan_ctest_exit": 8,
+    "rebuilt_normal_ctest_exit": 8,
+    "rebuilt_asan_ubsan_ctest_exit": 8,
+    "updated_normal_ctest_exit": 0,
+    "updated_asan_ubsan_ctest_exit": 0,
+    "focused_tests_per_final_ctest": 2
+  },
+  "initial_failures": "The sampling fixture required COMMIT after queued GDN acceptance, but the source now allows immediate IDLE with HOST State published. The sanitizer runner also could not launch LeakSanitizer under ptrace; final ASan/UBSan uses ASAN_OPTIONS=detect_leaks=0.",
+  "local_evidence": "evidence/c1-sample-timing-20261010-r1",
+  "limits": "Source-control and HOST stub checks only. No current-build CUDA link, mixed-request original-weight execution, scheduling/timing parity, State/logit comparison or performance claim."
+}

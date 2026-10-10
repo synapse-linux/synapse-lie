@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "scope": "Local audit harness only; no GPU/model operation or proof mutation",
+  "error": "SyntaxError: arguments cannot follow var-keyword argument",
+  "statement": "Path.read_text=lambda self,*a,**kw,t=target,v=replacement:v if self==t else read_text(self,*a,**kw)"
+}

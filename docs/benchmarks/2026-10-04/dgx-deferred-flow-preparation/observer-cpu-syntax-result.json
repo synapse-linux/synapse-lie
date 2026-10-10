@@ -1,0 +1,16 @@
+{
+  "scope": "CPU syntax only with the existing private CUDA declarations; no link, CUDA build or model qualification",
+  "argv": [
+    "cc",
+    "-std=c17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Iinclude",
+    "-Itests/cuda_session_stub",
+    "-fsyntax-only",
+    "tests/cuda_deferred_flow_state_logits_capture.c"
+  ],
+  "exit_code": 0,
+  "ended_ns": 1791145632444680746
+}

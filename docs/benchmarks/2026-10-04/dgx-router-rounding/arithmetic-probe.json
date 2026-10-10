@@ -1,0 +1,103 @@
+{
+  "started_ns": 1791107835637420320,
+  "supervisor": {
+    "pid": 2291092,
+    "start_ticks": 80438438,
+    "group": 2291091,
+    "parent": 2291091,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "arms": [
+    {
+      "name": "probe-build",
+      "exit_code": 0
+    },
+    {
+      "name": "native-alternatives",
+      "exit_code": 0
+    },
+    {
+      "name": "original-replay",
+      "exit_code": 0
+    }
+  ],
+  "production_files_changed": 0,
+  "scope": "GPU arithmetic alternatives on actual layer35 equal logits; no model load or performance acceptance",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "f236d680bbf1b2cf": 3,
+    "801f56ba21ff5eba": 849,
+    "6c592c7d38d9b314": 391
+  },
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "7c3ee215348a4e9da6e869032e46d5b4ed50cac58651bbfa76451b3eead66538",
+    "test-cuda-forward-capture": "5dacd0a419743177ac2fee7c4888a66336cbbd67a8b08b3cef484593b84344a1",
+    "test-cuda-layer-guards": "7244b218389307011dc73a7fcd71fe90fbe2383411f17bbffd166d3bf89923e3",
+    "test-cuda-qsa-score": "74884abcf2835e25ce3f29d8e1d0e9e290dbcaed8d61badea8fb92a0a8b2aee0"
+  },
+  "actual_inputs_sha256": {
+    "native-activations/moe-083-logits.bin": "7f5896b8eace44cc30e3ca27946870eaf0f74db7e78484683dd4e75f5e860176",
+    "native-activations/moe-083-weights.bin": "9a487875c4c46d96edafb4975431bf747fe4793df1df651226e0312e7c9b7a44",
+    "native-activations/moe-083-picks.bin": "6a1e3764e7017ced3e5689b34ff8c1b9428e390a5e06d86a6b4e1ec21b1fce44",
+    "original-activations/moe-083-logits.bin": "7f5896b8eace44cc30e3ca27946870eaf0f74db7e78484683dd4e75f5e860176",
+    "original-activations/moe-083-weights.bin": "d0d858a0e1b22635492bf51eb6c31e69600fff2c014c4d4af0ebc48087d45143",
+    "original-activations/moe-083-picks.bin": "6a1e3764e7017ced3e5689b34ff8c1b9428e390a5e06d86a6b4e1ec21b1fce44"
+  },
+  "probe_executable_sha256": "3b1a3050537277bd8b679f867d05f10b0160b9e5fa6a7493f1eda8f66c70dae3",
+  "variants": [
+    {
+      "variant": 0,
+      "weights_sha256": "9a487875c4c46d96edafb4975431bf747fe4793df1df651226e0312e7c9b7a44",
+      "exact": false,
+      "mismatching_weights": 1,
+      "first_weight_mismatch": 9901
+    },
+    {
+      "variant": 1,
+      "weights_sha256": "d0d858a0e1b22635492bf51eb6c31e69600fff2c014c4d4af0ebc48087d45143",
+      "exact": true,
+      "mismatching_weights": 0,
+      "first_weight_mismatch": null
+    },
+    {
+      "variant": 2,
+      "weights_sha256": "d0d858a0e1b22635492bf51eb6c31e69600fff2c014c4d4af0ebc48087d45143",
+      "exact": true,
+      "mismatching_weights": 0,
+      "first_weight_mismatch": null
+    },
+    {
+      "variant": 3,
+      "weights_sha256": "9a487875c4c46d96edafb4975431bf747fe4793df1df651226e0312e7c9b7a44",
+      "exact": false,
+      "mismatching_weights": 1,
+      "first_weight_mismatch": 9901
+    },
+    {
+      "variant": 4,
+      "weights_sha256": "d0d858a0e1b22635492bf51eb6c31e69600fff2c014c4d4af0ebc48087d45143",
+      "exact": true,
+      "mismatching_weights": 0,
+      "first_weight_mismatch": null
+    },
+    {
+      "variant": 5,
+      "weights_sha256": "5ed53fda6651664f94f8b8dd4f5d566fbe987c85196290fbc774488e9105fec3",
+      "exact": false,
+      "mismatching_weights": 3,
+      "first_weight_mismatch": 7783
+    }
+  ],
+  "native_capture_reproduced": true,
+  "original_capture_reproduced": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791107844130242087
+}

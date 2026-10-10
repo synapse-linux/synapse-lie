@@ -1,0 +1,14 @@
+{
+  "capsule": "e9b64519004f7140",
+  "manifest": {
+    "include/lie/cuda_hc_prefill.h": "a7a81dc448cd091c2c119420cc4bbbcece98ae821f73678b7f9f412bc22a856a",
+    "src/cuda_hc_prefill_contract.c": "6e16d2c04224c1a910892d8b78214c0bcfe0014bde6a2b785fd0399f4295563e",
+    "kernels/cuda/hc_prefill_upmix.cu": "3af16f9dc8747484b5dd6105b10ba5e626382b97a4c0adb0ca4c4276d4d443f3",
+    "tests/test_hc_prefill_upmix_contract.c": "2ce6280e66e5d7d7e7cbdf97a0c916be11f03412329d27cfed8af6cf3b655489",
+    "tests/cuda_hc_prefill_upmix_equal_input.c": "06c1a9149babf386a8f9629c37906f229b427116d30ca0d63dd5925f883356df",
+    "tools/tensorfold-v061/probe-prefill-upmix.py": "90514a64154d8f615d572a55ae94472e3ead82a59bb089e30423757dcce93964",
+    "tools/tensorfold-v061/run-prefill-upmix-qualification.py": "af5cd74232b86a6106421ff1daf3c490dfc9ff543166f1f1ec10afd322137000"
+  },
+  "archive_bytes": 12963,
+  "archive_sha256": "29a8b35054bd27191c011aa6f0f3c1c4be78640adb19f4f21ee84bc10f332ca4"
+}

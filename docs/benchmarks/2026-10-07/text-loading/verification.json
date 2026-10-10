@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T20:53:35.807831+00:00",
+  "parent_checkpoint": "a31705a1835bf8f3d489b6171738719e416552c0",
+  "scope": "Shared explicit MTP load selection and original outer text-loading order; HOST controls only",
+  "branch": "feature/dgx-spark",
+  "original_tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_license": "Apache-2.0 with retained MIT and third-party notices; see LICENSE, NOTICE, LICENSES",
+  "original_frozen_source_files_verified": 815,
+  "original_frozen_manifest_sha256": "2da038a3ccd060553ae7dd95e89cb2533cbd0c2d15b4667cf4bdd21d1710823e",
+  "source_manifest_sha256": "cb03ccd9b6d36ff25997b0d69dac89cc8c4376c2398a343c8af9a2301fbe9817",
+  "host_compiler": "Clang",
+  "ordinary_build_type": "",
+  "sanitizer_build_type": "Debug",
+  "focused_host_pass": 7,
+  "focused_asan_ubsan_pass": 7,
+  "asan_options": "detect_leaks=1:abort_on_error=1",
+  "ubsan_options": "print_stacktrace=1:halt_on_error=1",
+  "base_resident_spans_exact_host_fixture": 98,
+  "mtp_resident_spans_exact_host_fixture": 159,
+  "named_stage_cancel_copy_drain_faults": 39,
+  "actual_synthetic_file_pread_order_verified": true,
+  "loaded_mtp_selection_in_core": true,
+  "original_outer_weight_order_selected": true,
+  "whole_cold_loader_selected": false,
+  "original_direct_reader_gpu_overlap_selected": false,
+  "cpu_neural_forward": false,
+  "gpu_run": false,
+  "model_payload_read": false,
+  "installed_sdk_qualified": false,
+  "physical_fit_qualified": false,
+  "whole_engine_algorithmic_parity_verified": false,
+  "performance_qualified": false,
+  "failures_preserved": true,
+  "commands": {
+    "ordinary-build.json": {
+      "sha256": "a5ed9ca135a0d061f48f4145bf9cd284d6d63b1ad4c86ef48e31d7832ab12812",
+      "record": {
+        "started_utc": "2026-10-07T20:41:58.290281+00:00",
+        "mode": "ordinary-build",
+        "command": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "-j2",
+          "--target",
+          "test-qwen-model-weights",
+          "test-qwen-mtp-weights",
+          "test-qwen-draft-weights",
+          "test-cuda-weight-owner",
+          "test-cuda-bench-owner",
+          "test-qwen-serial-owner",
+          "test-qwen-serial-resources",
+          "test-cuda-collective-client-compile"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "head_before": "a31705a1835bf8f3d489b6171738719e416552c0",
+        "host_only": true,
+        "gpu_model_performance_qualification": false,
+        "exit_code": 0,
+        "elapsed_seconds": 3.5856613675132394,
+        "ended_utc": "2026-10-07T20:42:01.875945+00:00"
+      }
+    },
+    "san-build.json": {
+      "sha256": "945836cb83f3d3a03b23687179cce4f486146f75c73e95ef5849a8803e75a2fa",
+      "record": {
+        "started_utc": "2026-10-07T20:42:29.702273+00:00",
+        "mode": "san-build",
+        "command": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "-j2",
+          "--target",
+          "test-qwen-model-weights",
+          "test-qwen-mtp-weights",
+          "test-qwen-draft-weights",
+          "test-cuda-weight-owner",
+          "test-cuda-bench-owner",
+          "test-qwen-serial-owner",
+          "test-qwen-serial-resources",
+          "test-cuda-collective-client-compile"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "head_before": "a31705a1835bf8f3d489b6171738719e416552c0",
+        "host_only": true,
+        "gpu_model_performance_qualification": false,
+        "exit_code": 0,
+        "elapsed_seconds": 5.150387270376086,
+        "ended_utc": "2026-10-07T20:42:34.852664+00:00"
+      }
+    },
+    "ordinary-bench-build-r2.json": {
+      "sha256": "98b87d9036933c0f1d2246b42274aa0ef8a222224897c1146482b296b3182f8b",
+      "record": {
+        "started_utc": "2026-10-07T20:44:27.406628+00:00",
+        "mode": "ordinary-build",
+        "command": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "-j2",
+          "--target",
+          "test-cuda-bench-owner"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "head_before": "a31705a1835bf8f3d489b6171738719e416552c0",
+        "host_only": true,
+        "gpu_model_performance_qualification": false,
+        "exit_code": 0,
+        "elapsed_seconds": 0.44450343027710915,
+        "ended_utc": "2026-10-07T20:44:27.851133+00:00"
+      }
+    },
+    "san-bench-build-r2.json": {
+      "sha256": "cbae70a8ca29d6f133f5e6a16d5611f1ab353f03b774ef56aad19b3970e0146b",
+      "record": {
+        "started_utc": "2026-10-07T20:44:40.307262+00:00",
+        "mode": "san-build",
+        "command": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "-j2",
+          "--target",
+          "test-cuda-bench-owner"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "head_before": "a31705a1835bf8f3d489b6171738719e416552c0",
+        "host_only": true,
+        "gpu_model_performance_qualification": false,
+        "exit_code": 0,
+        "elapsed_seconds": 0.5529505340382457,
+        "ended_utc": "2026-10-07T20:44:40.860219+00:00"
+      }
+    },
+    "ordinary-bench-test-r2.json": {
+      "sha256": "82850143d8fd366defa7ca50a487f939e3ec814818224f3fd7e99aac59e549b2",
+      "record": {
+        "started_utc": "2026-10-07T20:44:40.307015+00:00",
+        "mode": "ordinary-test",
+        "command": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^cuda-bench-owner-cpu$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/text-loading-dev-r1/ordinary-bench-test-r2-ctest.xml"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "head_before": "a31705a1835bf8f3d489b6171738719e416552c0",
+        "host_only": true,
+        "gpu_model_performance_qualification": false,
+        "exit_code": 0,
+        "elapsed_seconds": 0.044874721206724644,
+        "ended_utc": "2026-10-07T20:44:40.351887+00:00"
+      }
+    },
+    "san-test.json": {
+      "sha256": "6f163521c2b597841e54e7e215dcaef18e9619a11a9660ff24ba4413bc900b7b",
+      "record": {
+        "started_utc": "2026-10-07T20:45:01.521294+00:00",
+        "mode": "san-test",
+        "command": [
+          "env",
+          "ASAN_OPTIONS=detect_leaks=1:abort_on_error=1",
+          "UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1",
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-model-weight-catalogue-cpu|qwen-mtp-weight-catalogue-cpu|qwen-draft-weight-catalogue-cpu|cuda-weight-owner-cpu-fixture|cuda-bench-owner-cpu|qwen-serial-owner-lifetimes-cpu|qwen-serial-resources-owner-cpu)$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/text-loading-dev-r1/san-test-ctest.xml"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "head_before": "a31705a1835bf8f3d489b6171738719e416552c0",
+        "host_only": true,
+        "gpu_model_performance_qualification": false,
+        "exit_code": 0,
+        "elapsed_seconds": 6.74218310136348,
+        "ended_utc": "2026-10-07T20:45:08.263480+00:00"
+      }
+    },
+    "ordinary-test.json": {
+      "sha256": "a96c48053b5400c56e7b9a8c08769902400104324e14a208e90797261ee2cd37",
+      "record": {
+        "started_utc": "2026-10-07T20:42:29.703368+00:00",
+        "mode": "ordinary-test",
+        "command": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-model-weight-catalogue-cpu|qwen-mtp-weight-catalogue-cpu|qwen-draft-weight-catalogue-cpu|cuda-weight-owner-cpu-fixture|cuda-bench-owner-cpu|qwen-serial-owner-lifetimes-cpu|qwen-serial-resources-owner-cpu)$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/text-loading-dev-r1/ordinary-test-ctest.xml"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "head_before": "a31705a1835bf8f3d489b6171738719e416552c0",
+        "host_only": true,
+        "gpu_model_performance_qualification": false,
+        "exit_code": 8,
+        "elapsed_seconds": 1.931688935495913,
+        "ended_utc": "2026-10-07T20:42:31.635062+00:00"
+      }
+    }
+  },
+  "remaining": [
+    "Owned overlapping table prefetch and failed-load retirement",
+    "Conditional page locking after complete State and before graph warm",
+    "Original O_DIRECT/read-ahead/two-stage pinned reader and two-layer GPU overlap",
+    "Finer component loading/packing and RoPE placement",
+    "Installed original tokenizer/LSE/XGrammar and numerical SDK identity",
+    "Full original-weight State/logit/token/grammar/failure parity",
+    "Repeated matched original/native performance; Terminal Bench last"
+  ]
+}

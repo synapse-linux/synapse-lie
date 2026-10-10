@@ -1,0 +1,503 @@
+{
+  "spdx_license_identifier": "MIT",
+  "schema_version": 1,
+  "date": "2026-10-05",
+  "base_commit": "f861b1b",
+  "scope": "Shared C17 keyed read-ahead owner, synthetic HOST and unchanged original ReadAhead/_key bodies only; not selected-model inference",
+  "gpu_model_forward": false,
+  "model_pipeline_integrated": false,
+  "algorithmic_parity_accepted": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "timings_usable": false,
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_source_sha256": {
+    "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+    "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+    "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "b9fbe1fd6e04081b7906a37ebdea6ce5828220fd31d9b4c7d1b07b873c6a48ab",
+    "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+    "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+    "include/lie/io.h": "44a9656f0529e5aa86f32d5f48dae8d7e1a31f5a86913427b96c101daf8fcacc",
+    "src/io.c": "6ea8f1ce308daf3a47743842a783a61317a74248e91b647fb4083449fea0a9fd",
+    "tests/test_io.c": "a7c03de1164cec2cbb5baf2b24b4cb50ef226b3d74738eaf387a94512b39a708",
+    "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+    "tools/check-read-ahead-original.py": "816cc23920ce53576894966c213011393b534d56c8e42565bb1187ab191af5a2",
+    "tools/run-read-ahead-host.py": "02315033a4ee8e052061a1638feecfa28a49aa91b6448e0942e44953439b9d13"
+  },
+  "depth": 2,
+  "configurations": [
+    "GCC Debug",
+    "Clang Release",
+    "GCC ASan/UBSan/LSan"
+  ],
+  "focused_ctests_per_configuration": 2,
+  "focused_ctest_executions": 6,
+  "original_reference_cases_per_configuration": 3,
+  "original_reference_comparisons": 9,
+  "reference_comparisons": [
+    {
+      "native": {
+        "case": "eviction",
+        "calls": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ],
+          [
+            0
+          ]
+        ],
+        "values": [
+          3,
+          6,
+          15,
+          0
+        ]
+      },
+      "original": {
+        "case": "eviction",
+        "calls": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ],
+          [
+            0
+          ]
+        ],
+        "values": [
+          3,
+          6,
+          15,
+          0
+        ]
+      },
+      "equal": true
+    },
+    {
+      "native": {
+        "case": "flatten",
+        "calls": [
+          [
+            3,
+            7,
+            9,
+            1
+          ],
+          [
+            3,
+            7,
+            9,
+            1
+          ]
+        ],
+        "values": [
+          9,
+          21,
+          27,
+          3,
+          9,
+          21,
+          27,
+          3
+        ]
+      },
+      "original": {
+        "case": "flatten",
+        "calls": [
+          [
+            3,
+            7,
+            9,
+            1
+          ],
+          [
+            3,
+            7,
+            9,
+            1
+          ]
+        ],
+        "values": [
+          9,
+          21,
+          27,
+          3,
+          9,
+          21,
+          27,
+          3
+        ]
+      },
+      "equal": true
+    },
+    {
+      "native": {
+        "case": "independent-lanes",
+        "calls": [
+          [
+            3
+          ],
+          [
+            5
+          ]
+        ],
+        "values": [
+          15,
+          9
+        ]
+      },
+      "original": {
+        "case": "independent-lanes",
+        "calls": [
+          [
+            3
+          ],
+          [
+            5
+          ]
+        ],
+        "values": [
+          15,
+          9
+        ]
+      },
+      "equal": true
+    }
+  ],
+  "candidate_records": [
+    {
+      "scope": "Synthetic HOST only; no GPU/model or performance qualification",
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-debug-read-ahead-host-r2",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-debug-read-ahead-host-r2",
+            "--target",
+            "test-read-ahead",
+            "test-io",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-debug-read-ahead-host-r2",
+            "--output-on-failure",
+            "-R",
+            "^(read-ahead-owner-cpu|bounded-io-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-debug-read-ahead-host-r2/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/read-ahead-host-r2/debug-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-release-read-ahead-host-r2",
+            "-DCMAKE_C_COMPILER=clang",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-release-read-ahead-host-r2",
+            "--target",
+            "test-read-ahead",
+            "test-io",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-release-read-ahead-host-r2",
+            "--output-on-failure",
+            "-R",
+            "^(read-ahead-owner-cpu|bounded-io-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-release-read-ahead-host-r2/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/read-ahead-host-r2/release-original"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "source_sha256": {
+        "CMakeLists.txt": "b9fbe1fd6e04081b7906a37ebdea6ce5828220fd31d9b4c7d1b07b873c6a48ab",
+        "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+        "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+        "include/lie/io.h": "44a9656f0529e5aa86f32d5f48dae8d7e1a31f5a86913427b96c101daf8fcacc",
+        "src/io.c": "6ea8f1ce308daf3a47743842a783a61317a74248e91b647fb4083449fea0a9fd",
+        "tests/test_io.c": "a7c03de1164cec2cbb5baf2b24b4cb50ef226b3d74738eaf387a94512b39a708",
+        "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+        "tools/check-read-ahead-original.py": "816cc23920ce53576894966c213011393b534d56c8e42565bb1187ab191af5a2",
+        "tools/run-read-ahead-host.py": "02315033a4ee8e052061a1638feecfa28a49aa91b6448e0942e44953439b9d13"
+      }
+    },
+    {
+      "scope": "Synthetic HOST only; no GPU/model or performance qualification",
+      "commands": [
+        {
+          "configuration": "san",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-san-read-ahead-san-r2",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON",
+            "-DLIE_SANITIZERS=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-san-read-ahead-san-r2",
+            "--target",
+            "test-read-ahead",
+            "test-io",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-san-read-ahead-san-r2",
+            "--output-on-failure",
+            "-R",
+            "^(read-ahead-owner-cpu|bounded-io-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-san-read-ahead-san-r2/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/read-ahead-san-r2/san-original"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "source_sha256": {
+        "CMakeLists.txt": "b9fbe1fd6e04081b7906a37ebdea6ce5828220fd31d9b4c7d1b07b873c6a48ab",
+        "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+        "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+        "include/lie/io.h": "44a9656f0529e5aa86f32d5f48dae8d7e1a31f5a86913427b96c101daf8fcacc",
+        "src/io.c": "6ea8f1ce308daf3a47743842a783a61317a74248e91b647fb4083449fea0a9fd",
+        "tests/test_io.c": "a7c03de1164cec2cbb5baf2b24b4cb50ef226b3d74738eaf387a94512b39a708",
+        "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+        "tools/check-read-ahead-original.py": "816cc23920ce53576894966c213011393b534d56c8e42565bb1187ab191af5a2",
+        "tools/run-read-ahead-host.py": "02315033a4ee8e052061a1638feecfa28a49aa91b6448e0942e44953439b9d13"
+      }
+    }
+  ],
+  "retained_sanitizer_environment_failure": {
+    "exit_code": 8,
+    "record": {
+      "scope": "Synthetic HOST only; no GPU/model or performance qualification",
+      "commands": [
+        {
+          "configuration": "san",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-san-read-ahead-san-r1",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON",
+            "-DLIE_SANITIZERS=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-san-read-ahead-san-r1",
+            "--target",
+            "test-read-ahead",
+            "test-io",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/read-ahead-san-read-ahead-san-r1",
+            "--output-on-failure",
+            "-R",
+            "^(read-ahead-owner-cpu|bounded-io-cpu)$"
+          ],
+          "exit_code": 8
+        }
+      ],
+      "exit_code": 8,
+      "sources_unchanged": true,
+      "source_sha256": {
+        "CMakeLists.txt": "b9fbe1fd6e04081b7906a37ebdea6ce5828220fd31d9b4c7d1b07b873c6a48ab",
+        "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+        "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+        "include/lie/io.h": "44a9656f0529e5aa86f32d5f48dae8d7e1a31f5a86913427b96c101daf8fcacc",
+        "src/io.c": "6ea8f1ce308daf3a47743842a783a61317a74248e91b647fb4083449fea0a9fd",
+        "tests/test_io.c": "a7c03de1164cec2cbb5baf2b24b4cb50ef226b3d74738eaf387a94512b39a708",
+        "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+        "tools/check-read-ahead-original.py": "816cc23920ce53576894966c213011393b534d56c8e42565bb1187ab191af5a2",
+        "tools/run-read-ahead-host.py": "02315033a4ee8e052061a1638feecfa28a49aa91b6448e0942e44953439b9d13"
+      }
+    },
+    "reason": "LeakSanitizer fatal: unsupported sandbox ptrace environment; same-source out-of-sandbox run passes with detect_leaks=1"
+  },
+  "raw_evidence_sha256": {
+    "evidence/read-ahead-host-r2/debug-0.log": "73076217c92b1f77d88dc5483494e1f1871637e05b8d535abbaafc6b8a515dd6",
+    "evidence/read-ahead-host-r2/debug-1.log": "1dfb7cfcae52587b050ef3e0f9c0a919b97fe8d20a6d5d6d7142dc21a8e9300d",
+    "evidence/read-ahead-host-r2/debug-2.log": "40aed1a94ca53b338b7ffc07dbce2878156a87fccb28fbe0f055187bc820089b",
+    "evidence/read-ahead-host-r2/debug-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/read-ahead-host-r2/debug-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/read-ahead-host-r2/debug-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/read-ahead-host-r2/debug-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/read-ahead-host-r2/release-0.log": "672466ebaf31fa98d7c664cc8feddac1e7db4a886e95a715d7afe94ccc711d19",
+    "evidence/read-ahead-host-r2/release-1.log": "1dfb7cfcae52587b050ef3e0f9c0a919b97fe8d20a6d5d6d7142dc21a8e9300d",
+    "evidence/read-ahead-host-r2/release-2.log": "4fd2e465edab2f28b5af940958a7ed7da2d52d5730d5f0ab042ce4ea9066e52d",
+    "evidence/read-ahead-host-r2/release-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/read-ahead-host-r2/release-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/read-ahead-host-r2/release-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/read-ahead-host-r2/release-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/read-ahead-host-r2/result.json": "cf8a1dee9103fa25f711f189359c67ae1c0446ec73b8b724726a23a53e6e40bd",
+    "evidence/read-ahead-san-r2/result.json": "24daa860750f9db66d1ebf207a4033f113fa9451e34910753493061f8f3bf0cb",
+    "evidence/read-ahead-san-r2/san-0.log": "b7b3f678ecbf740ac3c0e4ac6ebdb95a7a4032e29db432a717d4026b69a592d3",
+    "evidence/read-ahead-san-r2/san-1.log": "1dfb7cfcae52587b050ef3e0f9c0a919b97fe8d20a6d5d6d7142dc21a8e9300d",
+    "evidence/read-ahead-san-r2/san-2.log": "47b38475c77e49782e6f7f89b43a90e32d474c5f4992ae78782c638f72f1cdae",
+    "evidence/read-ahead-san-r2/san-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/read-ahead-san-r2/san-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/read-ahead-san-r2/san-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/read-ahead-san-r2/san-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/read-ahead-san-r1/result.json": "f951d88671a315f782401724b33e90bbbb98ebb4ae4084f3ce18ac0bcd5e3042",
+    "evidence/read-ahead-san-r1/san-0.log": "b3c25bc15a052b551de67952d8bc3eb2bb7a98ac8501dcab90db6a73354e8ad1",
+    "evidence/read-ahead-san-r1/san-1.log": "1dfb7cfcae52587b050ef3e0f9c0a919b97fe8d20a6d5d6d7142dc21a8e9300d",
+    "evidence/read-ahead-san-r1/san-2.log": "682095e8153297043863c9ed3b7d118de41aaed9456a81dec1a571aa6f25d4b5",
+    "evidence/read-ahead-host-build-r1/0.log": "b6f6a3c77e3028f4ddf2b430293d92dc7f334454bcb49899015e8f27ad4a40f5",
+    "evidence/read-ahead-host-build-r1/1.log": "341a96c8d6c9bed8224001b67de8f2e7a23494a5687451d4b2b4ec41fca688d8",
+    "evidence/read-ahead-host-build-r1/2.log": "b12fea5efd976e1bbc337a47b47afb49018f7368fb075aa139c4a898c5eea854",
+    "evidence/read-ahead-host-build-r1/result.json": "f2cd9f152bdf34df7e49a889f64edb8bd49711987469ae03df5e5245149a36eb"
+  },
+  "contracts": [
+    "Exact byte/length key comparison; shape flattening belongs to model adapter",
+    "Duplicate anticipation leaves insertion order unchanged",
+    "Successful new prefetch evicts oldest eligible future at depth2; no cancellation on eviction",
+    "Matching gather pops future once; miss invokes same reader through ordinary lane",
+    "Evicted/read/consumer keys and buffers remain retained through actual completion and explicit release",
+    "Split caller-owned fixed future/direct queues preserve independent progress",
+    "Finite unadmitted pressure never evicts or grants an invalid consumer ticket",
+    "Only creator mutates owner; stopped/pending/failed cleanup never abandons I/O"
+  ],
+  "remaining": [
+    "Model-level shared per-table reader/buffer binding and exact budget/thread planning",
+    "Current+next prompt-piece prediction from actual accepted history, including EOS",
+    "Session/generation/client integration with both I/O readiness sources",
+    "Original complete GPU/model/dispatch witness after source-bound ARM64/SM121 build",
+    "Whole-engine algorithm/memory/batch acceptance and matched uninstrumented performance"
+  ]
+}

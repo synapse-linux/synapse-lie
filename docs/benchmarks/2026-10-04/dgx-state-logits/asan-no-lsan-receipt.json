@@ -1,0 +1,14 @@
+{
+  "command": [
+    "ctest",
+    "--test-dir",
+    "build/host-core-asan",
+    "--output-on-failure",
+    "-R",
+    "^(qwen-mlx-config-cpu|state-components|gdn-contract-cpu|qsa-contract-cpu|core-headless-lifecycle)$"
+  ],
+  "exit_code": 0,
+  "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+  "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+  "limitation": "Local ptrace sandbox prevents LeakSanitizer startup. The initial exit8 is preserved; actual remote observer retains detect_leaks=1."
+}

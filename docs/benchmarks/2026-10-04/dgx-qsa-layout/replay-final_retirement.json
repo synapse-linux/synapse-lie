@@ -1,0 +1,19 @@
+{
+  "exit_code": 0,
+  "time_ns": 1791100965271822089,
+  "postflight_supervisor_absent": {
+    "pid": 2216598,
+    "start_ticks": 79744595,
+    "group": 2216598,
+    "parent": 2216597,
+    "state": "R"
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "gpu_free": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true
+}

@@ -1,0 +1,68 @@
+{
+  "time_ns": 1791035724779671775,
+  "exit_code": 0,
+  "supervisor": {
+    "pid": 660423,
+    "start_ticks": 73227354,
+    "group": 660423,
+    "parent": 660422,
+    "state": "R"
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free_before_acquire": true,
+  "archive": {
+    "archive": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-sampling-collection-r1/evidence.tar.gz",
+    "sha256": "f2e8bd83186fb139fbf8adf13b5419bf19ca99407f1e9dd4c3a746b0e905ba42",
+    "files": 151,
+    "identities_absent": 387,
+    "collector": {
+      "pid": 659831,
+      "start_ticks": 73214925,
+      "group": 659831,
+      "parent": 659830,
+      "state": "R"
+    },
+    "exit_code": 0
+  },
+  "owned_identities_absent": 387,
+  "collector_absent": true,
+  "capsules": [
+    {
+      "id": "fdc0b38ba69f4c18",
+      "files": 1248,
+      "unchanged": true
+    },
+    {
+      "id": "c96f78d2659355ce",
+      "files": 1248,
+      "unchanged": true
+    },
+    {
+      "id": "9cb960fce77656b6",
+      "files": 1248,
+      "unchanged": true
+    },
+    {
+      "id": "7bb63eb5f36c6b09",
+      "files": 1249,
+      "unchanged": true
+    },
+    {
+      "id": "4bf53b550b682db8",
+      "files": 1249,
+      "unchanged": true
+    }
+  ],
+  "collected_files_verified": 151,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "reference_container": "5917f7e59b320cd4a75ca30a31cc01f49987f3ccc1f59d811e0f65a10bb6660a",
+  "reference_image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+  "gpu_free": true,
+  "gpu_uuid": "GPU-3c776c03-84d7-ca7e-5851-643dbf837f3c",
+  "ended_ns": 1791035724976765650
+}

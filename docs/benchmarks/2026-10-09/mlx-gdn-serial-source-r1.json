@@ -1,0 +1,13 @@
+{
+  "schema": "synapse-lie.mlx-gdn-serial-source.v1",
+  "date": "2026-10-09",
+  "scope": "Pinned TensorFold v0.6.1 serial GDN update, chain and replay CUDA numerical source versus the current native source; no CUDA build, GPU values or performance claim",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_gdn_source_sha256": "9c280d8389c8732d709e2786e99c44d70b66621f95a23909f28a3c0439314bbd",
+  "native_gdn_source_sha256": "3204c4d923fe8fd7dd448496c2d7124ea65807309471f776974ad0a99ae8077c",
+  "verifier_sha256": "d7ce3b9c27b22c26b4985524d0389555a7c05e52670b156203d196edeb921451",
+  "command": "python3 -B tools/verify_gdn_serial_source.py",
+  "exit_code": 0,
+  "mutated_update_arithmetic_rejected": true,
+  "finding": "The update routine is text-identical. Chain and replay bodies become text-identical after removal of only native upstream guards, nonfinite observations and sticky status writes. The selected NK16/NV48 launch retains one 1024-thread block per value head. This does not certify generated instructions, runtime State values, other GDN paths or whole-model parity."
+}

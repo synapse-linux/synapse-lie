@@ -1,0 +1,811 @@
+{
+  "schema": "synapse-lie.tensorfold-prefill-repeat.v1",
+  "scope": "Reverse Python/C order; six distinct 8192-token physical inputs per entry, 16 output tokens; fresh model prefix state, uncontrolled OS page cache",
+  "baseline_sha256": "c0081a279d57d2afb22b0bcfb4555cbd5d6128fef43984c10162514aa35b6f1b",
+  "controller": {
+    "started_ns": 1791054933205825895,
+    "supervisor": {
+      "pid": 1032423,
+      "start_ticks": 75148196,
+      "group": 1032423,
+      "parent": 1032422,
+      "state": "R"
+    },
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/2fe7bd52b616e578",
+    "entry_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82",
+    "numerical_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+    "scope": "Fresh 8192-token prompts; original numerical engine and qualified C executable unchanged; reverse Python/C order; OS page cache uncontrolled",
+    "exit_code": 0,
+    "errors": [],
+    "arms": [
+      {
+        "name": "python",
+        "exit_code": 0
+      },
+      {
+        "name": "c17",
+        "exit_code": 0
+      }
+    ],
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "source_files_verified": {
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/2fe7bd52b616e578": 4,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82": 321,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849
+    },
+    "binary_sha256": "929d59e009f988a1088aadc23af62b30de4ef8b78b289723739ab5366a7493f9",
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "ended_ns": 1791055413924521070
+  },
+  "entries": {
+    "python": {
+      "groups": [
+        {
+          "stage": "occupied-context-long-output",
+          "clients": 1,
+          "context": 8192,
+          "requests": 3,
+          "trials": 3,
+          "prefill_s": {
+            "median": 4.3083,
+            "min": 4.29,
+            "max": 4.3239,
+            "all": [
+              4.3239,
+              4.3083,
+              4.29
+            ]
+          },
+          "prefill_tps": {
+            "median": 1901.4460460042244,
+            "min": 1894.58590624205,
+            "max": 1909.5571095571095,
+            "all": [
+              1894.58590624205,
+              1901.4460460042244,
+              1909.5571095571095
+            ]
+          },
+          "decode_s": {
+            "median": 0.3406,
+            "min": 0.2957,
+            "max": 0.4291,
+            "all": [
+              0.4291,
+              0.3406,
+              0.2957
+            ]
+          },
+          "decode_tps": {
+            "median": 46.97592483852026,
+            "min": 37.287345607084596,
+            "max": 54.108894149475816,
+            "all": [
+              37.287345607084596,
+              46.97592483852026,
+              54.108894149475816
+            ]
+          },
+          "outputs": {
+            "median": 16,
+            "min": 16,
+            "max": 16,
+            "all": [
+              16,
+              16,
+              16
+            ]
+          },
+          "cached": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "all": [
+              0,
+              0,
+              0
+            ]
+          },
+          "first_sample_s": {
+            "median": 4.364128357,
+            "min": 4.344538599,
+            "max": 4.378246403,
+            "all": [
+              4.378246403,
+              4.364128357,
+              4.344538599
+            ]
+          },
+          "request_wall_s": {
+            "median": 4.705133591,
+            "min": 4.640044439,
+            "max": 4.807210291,
+            "all": [
+              4.807210291,
+              4.705133591,
+              4.640044439
+            ]
+          },
+          "aggregate_tps": {
+            "median": 3.4005335502175495,
+            "min": 3.3283230623200883,
+            "max": 3.448235690866321,
+            "all": [
+              3.3283230623200883,
+              3.4005335502175495,
+              3.448235690866321
+            ]
+          },
+          "drafted": 37,
+          "accepted": 22,
+          "acceptance": 0.5945945945945946
+        },
+        {
+          "stage": "prefill",
+          "clients": 1,
+          "context": 8192,
+          "requests": 3,
+          "trials": 3,
+          "prefill_s": {
+            "median": 4.5471,
+            "min": 4.2034,
+            "max": 4.5711,
+            "all": [
+              4.2034,
+              4.5711,
+              4.5471
+            ]
+          },
+          "prefill_tps": {
+            "median": 1801.5878252072748,
+            "min": 1792.1288092581653,
+            "max": 1948.8985107294095,
+            "all": [
+              1948.8985107294095,
+              1792.1288092581653,
+              1801.5878252072748
+            ]
+          },
+          "decode_s": {
+            "median": 0.2869,
+            "min": 0.2775,
+            "max": 0.3159,
+            "all": [
+              0.2869,
+              0.2775,
+              0.3159
+            ]
+          },
+          "decode_tps": {
+            "median": 55.76856047403277,
+            "min": 50.648939537828426,
+            "max": 57.65765765765765,
+            "all": [
+              55.76856047403277,
+              57.65765765765765,
+              50.648939537828426
+            ]
+          },
+          "outputs": {
+            "median": 16,
+            "min": 16,
+            "max": 16,
+            "all": [
+              16,
+              16,
+              16
+            ]
+          },
+          "cached": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "all": [
+              0,
+              0,
+              0
+            ]
+          },
+          "first_sample_s": {
+            "median": 4.601745853,
+            "min": 4.25813632,
+            "max": 4.625510119,
+            "all": [
+              4.25813632,
+              4.625510119,
+              4.601745853
+            ]
+          },
+          "request_wall_s": {
+            "median": 4.902708051,
+            "min": 4.545152355,
+            "max": 4.917406152,
+            "all": [
+              4.545152355,
+              4.902708051,
+              4.917406152
+            ]
+          },
+          "aggregate_tps": {
+            "median": 3.2634947609750995,
+            "min": 3.2537418881754085,
+            "max": 3.5202243660762638,
+            "all": [
+              3.5202243660762638,
+              3.2634947609750995,
+              3.2537418881754085
+            ]
+          },
+          "drafted": 45,
+          "accepted": 26,
+          "acceptance": 0.5777777777777777
+        }
+      ],
+      "all_source_and_profile_fields_equal_baseline": true,
+      "requests": 7,
+      "runner": {
+        "supervisor": {
+          "pid": 1032423,
+          "start_ticks": 75148196,
+          "group": 1032423,
+          "parent": 1032422,
+          "state": "R"
+        },
+        "started_ns": 1791054933270565725,
+        "argv": [
+          "python3",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82/tools/tensorfold-path-bench.py",
+          "--root",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82",
+          "--source-root",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+          "--model",
+          "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+          "--engine-version",
+          "v0.6.1",
+          "--vision",
+          "on",
+          "--context",
+          "262144",
+          "--slots",
+          "5",
+          "--depth",
+          "6",
+          "--drafts",
+          "on",
+          "--workload-plan",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-prefill-repeat-r1/workload-plan.tsv",
+          "--top-k",
+          "20",
+          "--top-p",
+          ".95",
+          "--output",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-prefill-repeat-r1/python.jsonl"
+        ],
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu": true,
+        "memory_budget_mib": 112640,
+        "environment": {
+          "LC_ALL": "C",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "TOKENIZERS_PARALLELISM": "false",
+          "PYTHONPATH": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba/third_party/tensorfold-v061-path/src",
+          "TORCH_EXTENSIONS_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/torch",
+          "TRITON_CACHE_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton",
+          "MAX_JOBS": "2",
+          "TENSORFOLD_PREFILL_ROWS": "2048",
+          "TENSORFOLD_MTP_COPY": "1",
+          "TENSORFOLD_NO_UPDATE_CHECK": "1",
+          "TENSORFOLD_MEMORY_RESERVE_GIB": "2",
+          "TENSORFOLD_VISION_WORKSPACE_MIB": "0",
+          "TENSORFOLD_IMAGE_TOKENS": "16384",
+          "TENSORFOLD_VIDEO_TOKENS": "16384"
+        },
+        "mounts": [
+          [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/2fe7bd52b616e578",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/2fe7bd52b616e578",
+            false
+          ],
+          [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82",
+            false
+          ],
+          [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+            false
+          ],
+          [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-v061-c-entry-r3",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-v061-c-entry-r3",
+            false
+          ],
+          [
+            "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+            "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+            false
+          ],
+          [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-prefill-repeat-r1",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-prefill-repeat-r1",
+            true
+          ],
+          [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1",
+            true
+          ]
+        ],
+        "thermal_profile": "fan-controller-firmware-margin-v1",
+        "exit_code": 0,
+        "errors": [],
+        "lease": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+          "device": 66306,
+          "inode": 35395086
+        },
+        "container": "4548be6df18690d7c2c72f71a7a94dd66cdb183cdabd045f7febc694f7545361",
+        "child": {
+          "pid": 1032528,
+          "start_ticks": 75148235,
+          "group": 1032528,
+          "parent": 1032505,
+          "state": "R"
+        },
+        "state_after": {
+          "Status": "exited",
+          "Running": false,
+          "Paused": false,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 0,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-10-03T19:15:33.541851649Z",
+          "FinishedAt": "2026-10-03T19:19:33.38188356Z"
+        },
+        "container_exit_code": 0,
+        "owned_processes": [
+          {
+            "pid": 1032528,
+            "start_ticks": 75148235,
+            "group": 1032528,
+            "parent": 1032505,
+            "state": "R"
+          },
+          {
+            "pid": 1033078,
+            "start_ticks": 75150481,
+            "group": 1032528,
+            "parent": 1032528,
+            "state": "S"
+          },
+          {
+            "pid": 1033096,
+            "start_ticks": 75150483,
+            "group": 1032528,
+            "parent": 1033078,
+            "state": "S"
+          },
+          {
+            "pid": 1033097,
+            "start_ticks": 75150483,
+            "group": 1033097,
+            "parent": 1033096,
+            "state": "S"
+          },
+          {
+            "pid": 1033098,
+            "start_ticks": 75150484,
+            "group": 1033097,
+            "parent": 1033097,
+            "state": "R"
+          }
+        ],
+        "container_removed": true,
+        "ended_ns": 1791055173892632061,
+        "signals": []
+      }
+    },
+    "c17": {
+      "groups": [
+        {
+          "stage": "occupied-context-long-output",
+          "clients": 1,
+          "context": 8192,
+          "requests": 3,
+          "trials": 3,
+          "prefill_s": {
+            "median": 4.309,
+            "min": 4.3076,
+            "max": 4.3121,
+            "all": [
+              4.309,
+              4.3076,
+              4.3121
+            ]
+          },
+          "prefill_tps": {
+            "median": 1901.1371547922952,
+            "min": 1899.7704134876278,
+            "max": 1901.755037607949,
+            "all": [
+              1901.1371547922952,
+              1901.755037607949,
+              1899.7704134876278
+            ]
+          },
+          "decode_s": {
+            "median": 0.344,
+            "min": 0.2968,
+            "max": 0.4247,
+            "all": [
+              0.4247,
+              0.344,
+              0.2968
+            ]
+          },
+          "decode_tps": {
+            "median": 46.51162790697675,
+            "min": 37.673651989639744,
+            "max": 53.908355795148246,
+            "all": [
+              37.673651989639744,
+              46.51162790697675,
+              53.908355795148246
+            ]
+          },
+          "outputs": {
+            "median": 16,
+            "min": 16,
+            "max": 16,
+            "all": [
+              16,
+              16,
+              16
+            ]
+          },
+          "cached": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "all": [
+              0,
+              0,
+              0
+            ]
+          },
+          "first_sample_s": {
+            "median": 4.364070429,
+            "min": 4.364007458,
+            "max": 4.366347021,
+            "all": [
+              4.364070429,
+              4.364007458,
+              4.366347021
+            ]
+          },
+          "request_wall_s": {
+            "median": 4.708496663,
+            "min": 4.663489136,
+            "max": 4.788774517,
+            "all": [
+              4.788774517,
+              4.708496663,
+              4.663489136
+            ]
+          },
+          "aggregate_tps": {
+            "median": 3.398107602413961,
+            "min": 3.3411371347616545,
+            "max": 3.4309030114425245,
+            "all": [
+              3.3411371347616545,
+              3.398107602413961,
+              3.4309030114425245
+            ]
+          },
+          "drafted": 37,
+          "accepted": 22,
+          "acceptance": 0.5945945945945946
+        },
+        {
+          "stage": "prefill",
+          "clients": 1,
+          "context": 8192,
+          "requests": 3,
+          "trials": 3,
+          "prefill_s": {
+            "median": 4.5481,
+            "min": 4.2124,
+            "max": 4.5957,
+            "all": [
+              4.2124,
+              4.5957,
+              4.5481
+            ]
+          },
+          "prefill_tps": {
+            "median": 1801.1917064268596,
+            "min": 1782.535848728159,
+            "max": 1944.734593106068,
+            "all": [
+              1944.734593106068,
+              1782.535848728159,
+              1801.1917064268596
+            ]
+          },
+          "decode_s": {
+            "median": 0.2837,
+            "min": 0.2818,
+            "max": 0.3179,
+            "all": [
+              0.2837,
+              0.2818,
+              0.3179
+            ]
+          },
+          "decode_tps": {
+            "median": 56.39760310186817,
+            "min": 50.33029254482541,
+            "max": 56.777856635911995,
+            "all": [
+              56.39760310186817,
+              56.777856635911995,
+              50.33029254482541
+            ]
+          },
+          "outputs": {
+            "median": 16,
+            "min": 16,
+            "max": 16,
+            "all": [
+              16,
+              16,
+              16
+            ]
+          },
+          "cached": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "all": [
+              0,
+              0,
+              0
+            ]
+          },
+          "first_sample_s": {
+            "median": 4.602713653,
+            "min": 4.267544921,
+            "max": 4.649898018,
+            "all": [
+              4.267544921,
+              4.649898018,
+              4.602713653
+            ]
+          },
+          "request_wall_s": {
+            "median": 4.920598406,
+            "min": 4.551202533,
+            "max": 4.932090313,
+            "all": [
+              4.551202533,
+              4.932090313,
+              4.920598406
+            ]
+          },
+          "aggregate_tps": {
+            "median": 3.2516292508862676,
+            "min": 3.2440550395218057,
+            "max": 3.5155462973380147,
+            "all": [
+              3.5155462973380147,
+              3.2440550395218057,
+              3.2516292508862676
+            ]
+          },
+          "drafted": 45,
+          "accepted": 26,
+          "acceptance": 0.5777777777777777
+        }
+      ],
+      "all_source_and_profile_fields_equal_baseline": true,
+      "requests": 7,
+      "runner": {
+        "supervisor": {
+          "pid": 1032423,
+          "start_ticks": 75148196,
+          "group": 1032423,
+          "parent": 1032422,
+          "state": "R"
+        },
+        "started_ns": 1791055173895675003,
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-v061-c-entry-r3/release/synapse-lie-bench",
+          "--root",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82",
+          "--source-root",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+          "--model",
+          "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+          "--engine-version",
+          "v0.6.1",
+          "--vision",
+          "on",
+          "--context",
+          "262144",
+          "--slots",
+          "5",
+          "--depth",
+          "6",
+          "--drafts",
+          "on",
+          "--workload-plan",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-prefill-repeat-r1/workload-plan.tsv",
+          "--top-k",
+          "20",
+          "--top-p",
+          ".95",
+          "--output",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-prefill-repeat-r1/c17.jsonl"
+        ],
+        "image": "sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a",
+        "gpu": true,
+        "memory_budget_mib": 112640,
+        "environment": {
+          "LC_ALL": "C",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "TOKENIZERS_PARALLELISM": "false",
+          "PYTHONPATH": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba/third_party/tensorfold-v061-path/src",
+          "TORCH_EXTENSIONS_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/torch",
+          "TRITON_CACHE_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton",
+          "MAX_JOBS": "2",
+          "TENSORFOLD_PREFILL_ROWS": "2048",
+          "TENSORFOLD_MTP_COPY": "1",
+          "TENSORFOLD_NO_UPDATE_CHECK": "1",
+          "TENSORFOLD_MEMORY_RESERVE_GIB": "2",
+          "TENSORFOLD_VISION_WORKSPACE_MIB": "0",
+          "TENSORFOLD_IMAGE_TOKENS": "16384",
+          "TENSORFOLD_VIDEO_TOKENS": "16384"
+        },
+        "mounts": [
+          [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/2fe7bd52b616e578",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/2fe7bd52b616e578",
+            false
+          ],
+          [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82",
+            false
+          ],
+          [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+            false
+          ],
+          [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-v061-c-entry-r3",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-v061-c-entry-r3",
+            false
+          ],
+          [
+            "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+            "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+            false
+          ],
+          [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-prefill-repeat-r1",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-prefill-repeat-r1",
+            true
+          ],
+          [
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1",
+            true
+          ]
+        ],
+        "thermal_profile": "fan-controller-firmware-margin-v1",
+        "exit_code": 0,
+        "errors": [],
+        "lease": {
+          "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+          "device": 66306,
+          "inode": 35395086
+        },
+        "container": "df20f8953c68d4c433c13b72f23eb75f5b4452bf222e8da1b597c85913e212ac",
+        "child": {
+          "pid": 1037264,
+          "start_ticks": 75172298,
+          "group": 1037264,
+          "parent": 1037242,
+          "state": "R"
+        },
+        "state_after": {
+          "Status": "exited",
+          "Running": false,
+          "Paused": false,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 0,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-10-03T19:19:34.174306142Z",
+          "FinishedAt": "2026-10-03T19:23:32.723187888Z"
+        },
+        "container_exit_code": 0,
+        "owned_processes": [
+          {
+            "pid": 1037264,
+            "start_ticks": 75172298,
+            "group": 1037264,
+            "parent": 1037242,
+            "state": "R"
+          },
+          {
+            "pid": 1037781,
+            "start_ticks": 75174453,
+            "group": 1037264,
+            "parent": 1037264,
+            "state": "S"
+          },
+          {
+            "pid": 1037796,
+            "start_ticks": 75174455,
+            "group": 1037264,
+            "parent": 1037781,
+            "state": "S"
+          },
+          {
+            "pid": 1037797,
+            "start_ticks": 75174455,
+            "group": 1037797,
+            "parent": 1037796,
+            "state": "S"
+          },
+          {
+            "pid": 1037798,
+            "start_ticks": 75174455,
+            "group": 1037797,
+            "parent": 1037797,
+            "state": "R"
+          }
+        ],
+        "container_removed": true,
+        "ended_ns": 1791055413896179001,
+        "signals": []
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "stage": "prefill",
+      "context": 8192,
+      "outputs": 16,
+      "c_relative_prefill_speed_percent": -0.021987203447582093
+    },
+    {
+      "stage": "occupied-context-long-output",
+      "context": 8192,
+      "outputs": 16,
+      "c_relative_prefill_speed_percent": -0.016245068461362422
+    }
+  ],
+  "all_original_http_ids_exact": true
+}

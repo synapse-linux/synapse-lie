@@ -1,0 +1,363 @@
+{
+  "scope": "Complete unchanged-original GDN tree/replay operator GPU byte/guard/capture/sanitizer qualification only",
+  "goal": "garantire la parita numerica con il porting 1:1",
+  "goal_complete": false,
+  "operator_qualification_passed": true,
+  "production_model_selected": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "native_library_sha256": "790d0d3fdb1f437cfcc6771b909c5f9bd6c5de1eaa1e5fd2c22e8f0954e8fba1",
+  "qualification_capsule": "071816ac0e263ea3",
+  "collector_capsule": "0eed3d28acf87e90",
+  "cases": 154,
+  "tree_cases": 114,
+  "replay_cases": 40,
+  "real_live_slot_cases": 12,
+  "highest_slot_read_and_written": 31,
+  "controls": {
+    "ordinary": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0a3eee211e0cdecb08f46841e3d3e9c184265d0d079a34f964403dc012608bfa"
+    },
+    "asan": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0a3eee211e0cdecb08f46841e3d3e9c184265d0d079a34f964403dc012608bfa"
+    },
+    "memcheck": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0ed4a5f35dfddc114687ecb9e2a272fd66c013b2e24d2a18eaa1eee378d72b94"
+    },
+    "initcheck": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0ed4a5f35dfddc114687ecb9e2a272fd66c013b2e24d2a18eaa1eee378d72b94"
+    },
+    "racecheck": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "c2f0429c51b4a3dac8650370ea0da4fb9dd92dddf55ef6de328735e77d0159b5"
+    },
+    "synccheck": {
+      "exit_code": 0,
+      "cases": 154,
+      "passes": 1540,
+      "fields_exact": 22700,
+      "bytes_compared": 3332654480,
+      "command_log_sha256": "0ed4a5f35dfddc114687ecb9e2a272fd66c013b2e24d2a18eaa1eee378d72b94"
+    }
+  },
+  "negative_comparison_exit_code": 99,
+  "preceding_operand_output_pairs_unchanged": 142,
+  "raw_local_verification": {
+    "local-raw-r1.json": {
+      "scope": "Local archive, full serialized operands and complete GPU original/native byte verification; no model forward",
+      "exit_code": 0,
+      "errors": [],
+      "archive_sha256": "2a2232a953340ca5399c33284e14f1f9162cab7e0133b610a2cd67331b5a77cc",
+      "archive_members_verified": 468,
+      "archive_uncompressed_bytes": 1284030283,
+      "complete_raw_pairs_verified": 142,
+      "numerical_raw_bytes_compared": 637525728,
+      "production_model_selected": false,
+      "complete_conversion_accepted": false,
+      "performance_accepted": false
+    },
+    "local-raw-r2.json": {
+      "scope": "Local archive, full serialized operands and complete GPU original/native byte verification; no model forward",
+      "exit_code": 0,
+      "errors": [],
+      "preceding_operand_output_pairs_unchanged": 142,
+      "archive_sha256": "8cb4e37f4e67e44b2d58377b4ca257de937ba31815b2de8dee3a88d7f94a3d70",
+      "archive_members_verified": 504,
+      "archive_uncompressed_bytes": 1301616400,
+      "complete_raw_pairs_verified": 154,
+      "numerical_raw_bytes_compared": 645710688,
+      "production_model_selected": false,
+      "complete_conversion_accepted": false,
+      "performance_accepted": false
+    }
+  },
+  "collections": {
+    "collection-r1.json": {
+      "started_ns": 1791156435907732808,
+      "supervisor": {
+        "pid": 3326416,
+        "start_ticks": 85298465,
+        "group": 3326415,
+        "parent": 3326415,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "errors": [],
+      "scope": "Immutable evidence, artifact and process-retirement verification only",
+      "postflight": false,
+      "production_model_selection": false,
+      "complete_conversion_accepted": false,
+      "performance_accepted": false,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "operator_cases_exact": 142,
+      "original_native_raw_pairs_verified": 142,
+      "original_fixture_files_verified": 286,
+      "qualification_sha256": "00841d6d2be1bcc40540035a72d4234efc8185c8f11fc96ee843028a0633fd59",
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true,
+      "owned_identities_absent": 63,
+      "files_verified": 468,
+      "archive_bytes": 1122421510,
+      "archive_sha256": "2a2232a953340ca5399c33284e14f1f9162cab7e0133b610a2cd67331b5a77cc",
+      "ended_ns": 1791156467141583658
+    },
+    "collection-r2.json": {
+      "started_ns": 1791156940256572113,
+      "supervisor": {
+        "pid": 3359523,
+        "start_ticks": 85348901,
+        "group": 3359522,
+        "parent": 3359522,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "errors": [],
+      "scope": "Immutable evidence, artifact and process-retirement verification only",
+      "postflight": false,
+      "production_model_selection": false,
+      "complete_conversion_accepted": false,
+      "performance_accepted": false,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "preceding_operand_output_pairs_unchanged": 142,
+      "actual_live_slot_cases_exact": 12,
+      "operator_cases_exact": 154,
+      "original_native_raw_pairs_verified": 154,
+      "original_fixture_files_verified": 310,
+      "qualification_sha256": "730d95c1fb70ba79cacc067ff4d2fbab4774f88ce1d5809cfcefd1cefec0214b",
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true,
+      "owned_identities_absent": 56,
+      "files_verified": 504,
+      "archive_bytes": 1138344999,
+      "archive_sha256": "8cb4e37f4e67e44b2d58377b4ca257de937ba31815b2de8dee3a88d7f94a3d70",
+      "ended_ns": 1791156972306189932
+    },
+    "collection-postflight-r1.json": {
+      "started_ns": 1791156498520821940,
+      "supervisor": {
+        "pid": 3326638,
+        "start_ticks": 85304728,
+        "group": 3326637,
+        "parent": 3326637,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "errors": [],
+      "scope": "Immutable evidence, artifact and process-retirement verification only",
+      "postflight": true,
+      "production_model_selection": false,
+      "complete_conversion_accepted": false,
+      "performance_accepted": false,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "operator_cases_exact": 142,
+      "original_native_raw_pairs_verified": 142,
+      "original_fixture_files_verified": 286,
+      "qualification_sha256": "00841d6d2be1bcc40540035a72d4234efc8185c8f11fc96ee843028a0633fd59",
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true,
+      "archive_bytes": 1122421510,
+      "archive_sha256": "2a2232a953340ca5399c33284e14f1f9162cab7e0133b610a2cd67331b5a77cc",
+      "owned_identities_absent": 64,
+      "files_verified": 468,
+      "ended_ns": 1791156500464437297
+    },
+    "collection-postflight-r2.json": {
+      "started_ns": 1791157080567869581,
+      "supervisor": {
+        "pid": 3359924,
+        "start_ticks": 85362932,
+        "group": 3359923,
+        "parent": 3359923,
+        "state": "R"
+      },
+      "exit_code": 0,
+      "errors": [],
+      "scope": "Immutable evidence, artifact and process-retirement verification only",
+      "postflight": true,
+      "production_model_selection": false,
+      "complete_conversion_accepted": false,
+      "performance_accepted": false,
+      "lease": {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+        "device": 66306,
+        "inode": 35395086
+      },
+      "preceding_operand_output_pairs_unchanged": 142,
+      "actual_live_slot_cases_exact": 12,
+      "operator_cases_exact": 154,
+      "original_native_raw_pairs_verified": 154,
+      "original_fixture_files_verified": 310,
+      "qualification_sha256": "730d95c1fb70ba79cacc067ff4d2fbab4774f88ce1d5809cfcefd1cefec0214b",
+      "reference_stopped": true,
+      "reference_configuration_preserved": true,
+      "gpu_free": true,
+      "archive_bytes": 1138344999,
+      "archive_sha256": "8cb4e37f4e67e44b2d58377b4ca257de937ba31815b2de8dee3a88d7f94a3d70",
+      "owned_identities_absent": 57,
+      "files_verified": 504,
+      "ended_ns": 1791157082849120386
+    }
+  },
+  "local_checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/import-gdn-tree-kernels.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "new_source_sha256": {
+    "tools/dgx-parity-remote.py": "c04161a8967317ad0e32cb38ab89a9fa18f40d6399bae93db5b8eb604ae022df",
+    "tests/cuda_gdn_tree_equal_input.c": "de54996284ede0d7f5ae9e4ebef9c9f1025ee152c1183f4ba2041dbc4b3fdfad",
+    "tools/tensorfold-v061/probe-gdn-tree.py": "d0625f0f009e4136e941d802af1c8539854d03fb5a5f6aaea7b4d375e397299c",
+    "tools/tensorfold-v061/run-gdn-tree-qualification.py": "6a70f69fce334b7b5803fc748424b35011c9daf90c450c54ab69a3b635b233b6",
+    "tools/tensorfold-v061/collect-gdn-tree.py": "0568d098e5396ac188f26685f4032d4253f7356532b12e1230d206f8f159d94b",
+    "tools/tensorfold-v061/verify-gdn-tree-archive.py": "4b9a1b65a20baa2cde9d12b13cbac5f097aaff100808c1e9c05c261f921e7334"
+  },
+  "receipt_sha256": {
+    "collection-postflight-r1.json": "b6ed94b6de96d8f13b885baffcdbf4cecec8aae57fdaf007d2847909eda6e051",
+    "collection-postflight-r2.json": "ffef51c321cfbc1ea57691612e9fd2f796c4dc56dde43ab9b4f55eba04b7dd35",
+    "collection-r1.json": "c6bf26fc9d0b4929581096d571671bacc1a9d9e95f9ac905e9f746c90cd47241",
+    "collection-r2.json": "aeffc00bce340a772de7aeebf73400017b96508734d06036c298d397321dca62",
+    "collector-source-r1.json": "2d168a207447a0e3d6e1ed2dfa34a57cb601692d6b29b22d9fd8c73e5e925a78",
+    "collector-source-r2.json": "735fbda1406efec7c0cb18beed13bcf1a627d741551a71d4975dd52541156e82",
+    "local-diagnostic.json": "120199ffe0d54bd0185d7a40a8b4cca33afca084649e1c4113711203d9b6b331",
+    "local-host.json": "61cf6e7c634b306b4168389c4e74c51ed502d62d01b2cc257695705af0bc5e11",
+    "local-raw-r1.json": "2fe0c15e41610c2c61fb8c2a73ee75e19d87b75b8b7d7abbaf48799dc7693157",
+    "local-raw-r2.json": "2ce83b45b01a7ce775818351774f829d9314337dc555e112421fdf07466caf37",
+    "native-build.json": "6d6472a269d26658f776b9b9f46a807d65bc93ab7c95a704e71f49abafab6073",
+    "operator-source-r1.json": "69c92b0d94d5b3afeb355739ad394f550de77286cbe0832b7a2b013e1a2863bf",
+    "operator-source-r2.json": "9827cad221651f10c2dcbce7bd76d50b702e7502ea23f4fb30329e392978f6e8",
+    "operator-terminal-r1.json": "19e9092dbcc0b4040f7f49082145cd6eac936abefd57c5f8be8f59d8569f6226",
+    "operator-terminal-r2.json": "63aba0a4ef5a72a07449082b1a68094a7ee3935e216ca5e61912087ee4c4e403",
+    "original-fixtures-r2.json": "1a248dceb4b67e6f006f2bdd87d4bf8dd729c04e4967af4c194341183d5d2eae",
+    "preparation.json": "2c593cfca2cdba5ee2f2d02515aade75c95056ccd231fb37d89bb47cb5d5b038",
+    "qualification-r1.json": "00841d6d2be1bcc40540035a72d4234efc8185c8f11fc96ee843028a0633fd59",
+    "qualification-r2.json": "730d95c1fb70ba79cacc067ff4d2fbab4774f88ce1d5809cfcefd1cefec0214b",
+    "source-capsule.json": "a0a26564d34136b4e6efc4588fa35a824d835303de23e618cc867942e86ac526",
+    "terminal-status.json": "3e8d44820ca8b9b117d61886e0d381f44226ef2fe37154793b0bd3c9afbd983b",
+    "local-archive-negative.json": "03e24fc02c102cda60c480f927e991e6b0ec010e80a789ba6025913ec2ba2c00"
+  },
+  "unchanged_numerical_source": true,
+  "gpu_free_after_campaign": true,
+  "persistent_lease_released": true,
+  "live_remote_gpu_jobs": 0,
+  "remaining": [
+    "Original C17 model-owner sealing, accepted-row banks and delayed pending recurrent publication",
+    "Original multi-stream front/back I/O and prefill dispatch integration",
+    "Original attention multi/tree execution",
+    "Batched forwarding, context growth and PLE read-ahead",
+    "Model CUDA Graph preparation/selection/fallback",
+    "Complete combined original/native model output/state/performance requalification, including last pending recurrent row",
+    "Final256K/1M/context/output/concurrency/quality admission and execution"
+  ],
+  "preserved_local_failures": [
+    {
+      "path": "evidence/native-gdn-tree-diagnostic-local-r1/result.json",
+      "exit_code": 1,
+      "scope": "Initial GCC syntax-only diagnostic indentation warnings"
+    },
+    {
+      "path": "evidence/native-gdn-tree-collector-local-r1/result.json",
+      "exit_code": 1,
+      "scope": "Initial helper allowlist occurrence-count assertion; no write occurred"
+    }
+  ],
+  "exit_code": 0,
+  "local_archive_negative_controls": [
+    {
+      "kind": "archive-identity",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/tensorfold-v061/verify-gdn-tree-archive.py",
+        "--archive",
+        "evidence/native-gdn-tree-collection-r2/download/evidence.tar.gz",
+        "--verification",
+        "evidence/native-gdn-tree-local-archive-negative-r1/archive-identity.json",
+        "--output",
+        "evidence/native-gdn-tree-local-archive-negative-r1/archive-identity-result"
+      ],
+      "actual_exit_code": 125,
+      "expected_exit_code": 125,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Archive identity differs"
+        }
+      ]
+    },
+    {
+      "kind": "member-identity",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/tensorfold-v061/verify-gdn-tree-archive.py",
+        "--archive",
+        "evidence/native-gdn-tree-collection-r2/download/evidence.tar.gz",
+        "--verification",
+        "evidence/native-gdn-tree-local-archive-negative-r1/member-identity.json",
+        "--output",
+        "evidence/native-gdn-tree-local-archive-negative-r1/member-identity-result"
+      ],
+      "actual_exit_code": 125,
+      "expected_exit_code": 125,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Archive member identity differs"
+        }
+      ]
+    }
+  ]
+}

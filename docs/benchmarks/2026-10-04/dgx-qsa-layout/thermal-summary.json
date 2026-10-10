@@ -1,0 +1,9 @@
+{
+  "samples": 1557,
+  "monitor_violations": 0,
+  "gpu_peak_c": 77.0,
+  "acpi_peak_c": 87.6,
+  "minimum_reported_gpu_thermal_margin_c": 9.0,
+  "minimum_observed_acpi_critical_headroom_c": 17.200000000000003,
+  "scope": "Saved monitor observations only; CPU fixture samples included; no power tuning"
+}

@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T20:14:59.234053+00:00",
+  "parent_checkpoint": "6502e84ff3f1da460b1c419b94e5d67cd422f666",
+  "scope": "Shared generic original mapped-table prefetch/lock helpers and PLE component projection; not the complete cold loader",
+  "original_tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_license": "Apache-2.0 with retained MIT and third-party notices; see LICENSE, NOTICE, LICENSES",
+  "original_reference_sha256": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "74b59811a5ebc3c28e7fc89f8f189854b6ca6d44392a98394950b24ba3c1b8e7",
+    "LICENSES/MIT.txt": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e",
+    "src/tensorfold/families/qwen4_exp/cuda/engine.py": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d",
+    "src/tensorfold/families/qwen4_exp/cuda/weights.py": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6",
+    "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+  },
+  "host_compiler": "Clang",
+  "host_compiled": true,
+  "focused_host_pass": 4,
+  "focused_asan_ubsan_pass": 4,
+  "commands": {
+    "build-r2-result.json": {
+      "sha256": "86eece3a38d3b284d40635cc71dd334e3805f0f27af557fa61d52ee232a4f756",
+      "record": {
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "-S",
+              ".",
+              "-B",
+              "build/collective-dev-r1"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "build/collective-dev-r1",
+              "--target",
+              "test-table-pages",
+              "test-weights",
+              "test-qwen-ple-weights",
+              "test-qwen-serial-owner",
+              "test-cuda-collective-client-compile",
+              "-j",
+              "2"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "cmake",
+              "-S",
+              ".",
+              "-B",
+              "build/collective-san-r1"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "build/collective-san-r1",
+              "--target",
+              "test-table-pages",
+              "test-weights",
+              "test-qwen-ple-weights",
+              "test-qwen-serial-owner",
+              "-j",
+              "2"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0
+      }
+    },
+    "build-r3-result.json": {
+      "sha256": "2906ec918eacb102d9135705341f91b5c01d4570b6d6c33bff4c69f957812711",
+      "record": {
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "build/collective-dev-r1",
+              "--target",
+              "test-table-pages",
+              "test-weights",
+              "test-qwen-ple-weights",
+              "test-qwen-serial-owner",
+              "-j",
+              "2"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "build/collective-san-r1",
+              "--target",
+              "test-table-pages",
+              "test-weights",
+              "test-qwen-ple-weights",
+              "test-qwen-serial-owner",
+              "-j",
+              "2"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0
+      }
+    },
+    "ctest-result.json": {
+      "sha256": "087454acdeeae44a0d24d585a25c83ceb6628d33fbebb38f6f315065ecc06667",
+      "record": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(table-pages-original-startup-cpu|weights-synthetic|qwen-ple-weights-cpu|qwen-serial-owner-lifetimes-cpu)$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/table-pages-dev-r1/ctest.xml"
+        ],
+        "exit_code": 0
+      }
+    },
+    "san-ctest-result.json": {
+      "sha256": "f285aa81b56be856e3e95193af05c9b6dfab9bf2ea8717dadf6d980951e96ff2",
+      "record": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^(table-pages-original-startup-cpu|weights-synthetic|qwen-ple-weights-cpu|qwen-serial-owner-lifetimes-cpu)$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/table-pages-dev-r1/san-ctest.xml"
+        ],
+        "exit_code": 0,
+        "ASAN_OPTIONS": "detect_leaks=1:abort_on_error=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
+        "scope": "Synthetic mapped-page I/O, actual eight-reader pool, lock refusal/rollback controls and actual serial owner lifetimes; no model/SDK/GPU execution"
+      }
+    }
+  },
+  "junit": {
+    "ctest.xml": {
+      "sha256": "849925aa5a502b2af550bd0ab50979c625dba586a26b3f3a5ebbb880d62173aa",
+      "passing_cases": [
+        "qwen-serial-owner-lifetimes-cpu",
+        "qwen-ple-weights-cpu",
+        "weights-synthetic",
+        "table-pages-original-startup-cpu"
+      ]
+    },
+    "san-ctest.xml": {
+      "sha256": "c278e0d373a25043f3e2c7cb2ced024c0fe642a881737e8b047558f49bb6a96a",
+      "passing_cases": [
+        "qwen-serial-owner-lifetimes-cpu",
+        "qwen-ple-weights-cpu",
+        "weights-synthetic",
+        "table-pages-original-startup-cpu"
+      ]
+    }
+  },
+  "original_prefetch_span_bytes": 16777216,
+  "original_max_readers": 8,
+  "actual_bounded_io_pool_used_in_host_control": true,
+  "per_job_allocation": false,
+  "helper_creates_threads": false,
+  "mapping_and_ple_parent_lock_close_refusal": true,
+  "partial_rollback_preserves_held_prefix": true,
+  "inert_mlock_munlock_fixture": true,
+  "synthetic_file_io_only": true,
+  "cpu_neural_forward": false,
+  "complete_overlapping_cold_loader_selected": false,
+  "shared_mtp_load_selection_complete": false,
+  "installed_sdk_qualified": false,
+  "gpu_run": false,
+  "model_payload_read": false,
+  "physical_fit_or_os_pinning_qualified": false,
+  "whole_engine_algorithmic_parity_verified": false,
+  "performance_qualified": false,
+  "initial_build_failure_preserved": {
+    "sha256": "3e2c1ab12b6e7ec789cd02e83ff37798d27a138645d5c9d94f6ab0dcdfc64b1a",
+    "record": {
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "build/collective-dev-r1",
+            "--target",
+            "test-table-pages",
+            "test-weights",
+            "test-qwen-ple-weights",
+            "test-qwen-serial-owner",
+            "test-cuda-collective-client-compile",
+            "-j",
+            "2"
+          ],
+          "exit_code": 2
+        }
+      ],
+      "exit_code": 2
+    }
+  },
+  "documentation_patch_failure": {
+    "operation": "apply_patch documentation",
+    "tool_report": "verification failed: missing expected README title # Synapse LIE",
+    "actual_shell_exit_code": null,
+    "new_code_qualification_unchanged": true
+  },
+  "previous_goal_turn_classification": "progress: owner-authorized cleanup reclaimed space with exact source preservation",
+  "remaining": [
+    "Admit and select whole cold-load buffers/stacks in the shared engine loader",
+    "Overlap original full table reads with actual weight loading and retire all producers on failure",
+    "Explicit loaded-MTP/depth0 selection in the shared loader",
+    "Conditional page locking after complete State and before graph warm",
+    "Installed tokenizer/LSE/XGrammar artifacts and hot-controller qualification",
+    "Actual full original-weight State/logit/token/grammar/failure parity",
+    "Matched repeated original/native performance under fresh coordination/original host lease",
+    "Terminal Bench last"
+  ]
+}

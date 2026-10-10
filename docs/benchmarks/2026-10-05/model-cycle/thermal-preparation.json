@@ -1,0 +1,53 @@
+{
+  "scope": "Retained actual thermal stop; qualified model remains unchanged; native full control retained, original fresh retry pending",
+  "attempt": "native-qwen-cycle-performance-r1",
+  "exit_code": 125,
+  "native_arm_exit_code": 0,
+  "original_arm_exit_code": 125,
+  "original_container_exit_code": 137,
+  "guard_violation": [
+    {
+      "type": "RuntimeError",
+      "message": "GPU firmware thermal margin reached or invalid reading"
+    }
+  ],
+  "last_gpu_c": 80.0,
+  "last_gpu_firmware_margin_c": 5.0,
+  "guard_margin_c": 5.0,
+  "fan": {
+    "level": 12,
+    "maximum": 12,
+    "hottest_c": 90.0,
+    "full_speed": true
+  },
+  "native_complete_trials": 4,
+  "original_complete_trials": 3,
+  "original_completed_warmups": 1,
+  "original_completed_measured_trials": 2,
+  "postflight": {
+    "sources_and_artifacts_preserved": true,
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true
+  },
+  "supervisor_retired": true,
+  "complete_performance_control": false,
+  "complete_model_qualified": true,
+  "performance_accepted": false,
+  "complete_conversion_accepted": false,
+  "r2_capsule": "d8c2b3ede4e98399",
+  "r2_plan": "Reuse frozen complete native R1 by identity; rerun all original four trials from GPU<=50C/platform<=60C/firmware margin>=30C with30000ms idle outside requests",
+  "hardware_power_limits_fans_changed": false,
+  "numerical_parameters_source_changed": false,
+  "history_matched": false,
+  "proof_sha256": {
+    "evidence/dgx-qwen-cycle-performance-read-r1-terminal-01/raw/result.json": "1bc8e2429079bb2df49340fb1760c111f70b11a7f06e45bf78211caf1d602841",
+    "evidence/dgx-qwen-cycle-performance-read-r1-terminal-01/raw/native.jsonl": "d8c3248a4ba0927bf0ee8ed46aa00ab8d4f6be3026a82d158d59014edcf9e7fa",
+    "evidence/dgx-qwen-cycle-performance-read-r1-terminal-01/raw/native/result.json": "eeaccdd17798b17a829f7787a3926d54397fa8ca60e5d81b04c7058ffcbebdd7",
+    "evidence/dgx-qwen-cycle-performance-read-r1-terminal-01/raw/original-v061/result.json": "99fc1e64bc7b6cf9cf9ce7a1cc987c37dc68ebce2cc1baf45919703a05995dc0",
+    "evidence/dgx-qwen-cycle-performance-read-r1-terminal-01/raw/original-v061/observations.jsonl": "6ef24316c28b90e15be3ea43be759545bd0d87505595fb8e38a90715c0ae72a0",
+    "evidence/dgx-qwen-cycle-performance-read-r1-terminal-01/raw/original.jsonl": "1bcb82b942900a7bbacf43500d64e455bf8d0c3c1bbad88aa78c59271b6c9cb9",
+    "evidence/dgx-qwen-cycle-performance-status-r1-04/status-stdout.log": "239e1c3d7f6208bef9a5ee524fb1501cd1b45a4abf68d13f80db5b44743b54c4",
+    "evidence/dgx-qwen-cycle-performance-upload-r2/source.json": "dbf911211f83415a37c6d47b99a4b11b9a62ac8e99e20d06da678085b336f977"
+  }
+}

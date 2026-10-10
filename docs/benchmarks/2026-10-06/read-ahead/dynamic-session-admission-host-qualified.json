@@ -1,0 +1,1958 @@
+{
+  "schema": 1,
+  "scope": "HOST selected dynamic original-cycle/session/execution/bench and whole-request admission; byte/lifetime/metadata controls only, no original-weight numerical model",
+  "parent_checkpoint": "e78c3bbb32685ffa1186b2edbd8898fd0646fd66",
+  "source_sha256": {
+    "CMakeLists.txt": "75f8cd81904d34afd0cd47d58e55f342b4b54c4a61af328c5c33a96aac8ae3fc",
+    "include/lie/cache_extent.h": "1367709c67f0a66d6b1d4583d6efab61d9749012aca463c573056ac7d30cd84c",
+    "include/lie/cache_pool.h": "42aade25cc623efab567d06185c870b301fe3aa35abdd14bf093552c5c49885a",
+    "include/lie/cache_storage.h": "3f92004219e6758ccb0bb345e239d06f812744b0313fb35c66431d7d587b1ffb",
+    "include/lie/cuda_attention.h": "5fff2ca8bf322bcc418e4b14a959bea58e7c42997390358688e5759d2120b231",
+    "include/lie/cuda_attn_block.h": "a344874e10bd11cbd807280c4da2d235b0333c208d02cb3c5a12f96721c8d6f1",
+    "include/lie/cuda_attn_layer.h": "534163271e3867a49687aaf2e74f1793477eeafcfbb02353514a1e56540e8ebd",
+    "include/lie/cuda_attn_multi.h": "2e714e6d5035b7aee41f092dde5f2ab053fa0dbac2671018033f6f7fa38028de",
+    "include/lie/cuda_attn_prep.h": "d0d1b4e186813aefeb1a487a502c4088d27afe89e320373d42677fcdf60b7382",
+    "include/lie/cuda_cache_extent.h": "a927ebb106c5696e2dc1d30b7e4191ee3e88deee665f35171cfa3db608a19983",
+    "include/lie/cuda_experts.h": "b69d33be50d24b10d6fb50157120c5efe94cf53429aba93ea150b69f78a18de8",
+    "include/lie/cuda_hc.h": "1f4a86c5b96b2b7d856ede8e0c99dcf48c494774c8e5dd88919259cd2b59d024",
+    "include/lie/cuda_hc_prompt.h": "061b71529615819376f7c13e5400b4b7ef36fd89b316af605ff5442ce195afac",
+    "include/lie/cuda_hc_write_norm.h": "268fca0188fcd6d3fd0364ab70a07718013ebb3f8e4ce0894a88a226df2896c6",
+    "include/lie/cuda_moe.h": "9500cc7a64487992c78de8c4792d80b5e9ee3ed66f9567f7fbeeec39c338b51a",
+    "include/lie/cuda_qmm.h": "cbb94615abeab5239512e86d8b7dd34fc80c3fbc7ed1a786536e5cc22b469bb5",
+    "include/lie/cuda_qsa.h": "a837c4666543e9f8f86f118ac3d87cd885c1a624b15fada219448ad07380bf95",
+    "include/lie/cuda_qsa_score.h": "2a9154a41e72d087c5c5f3a3c675eedf520db4f0057e10691274cd638751b9f9",
+    "include/lie/cuda_qwen_cycle.h": "d393bb7976681f81207e415591d9f96241f69aa84849aa4b01abede4b8e670e5",
+    "include/lie/cuda_qwen_execution.h": "df896addd77e92586c12a58bab644ff697d64b56c6c80a5b89cc1f4d35574ea3",
+    "include/lie/cuda_qwen_graph.h": "a774f7a7269422fbb261e8be5f163350b319cc3a6363e07a9e6e67399718fbbd",
+    "include/lie/cuda_qwen_session.h": "7e852ca0a5ab0051a04f86bedb37966fdc50609720bef9633e489d9025d5a73c",
+    "include/lie/cuda_qwen_state.h": "b1f8ad075ecee33e864e803b61761341ac539b1e3551a17fcc4acc18d7e0e133",
+    "include/lie/executor.h": "b899e6d8334c466adb81bc5bbe6bd3c3696c32cce25046f57ddda828527ddfb7",
+    "include/lie/generation.h": "3649df0b5b84294e811728c8fc55dab4a730faa25282a02c8d7177082a8fb2ad",
+    "include/lie/row_tables.h": "20689b0699261a80c3fd61e4379346238e20926cc297423130d6ebb386b373a5",
+    "kernels/cuda/attention.cu": "54f34af1d08d335ddfe0a2a3ee7cee6b6284b477c0440b080fb7c742af5ea6d7",
+    "kernels/cuda/attn_check.cu": "6f24f2c94c3a82e2185dfd69556a4fb9f13de1eba3cd92ded7a0f70383a99804",
+    "kernels/cuda/attn_multi_tables.cuh": "bbb6cf507d89c8542843a960074310a80d3abb27860de938d232c0e9828b614d",
+    "kernels/cuda/attn_prep.cu": "c71851cde690e9f9ef9a00987eab25f23c58aec7a9c6cb649c50b4e9939c37fb",
+    "kernels/cuda/qsa_score.cu": "1c32331260015f44b175dbd21715fecd63ec43a0f9b6bf80c4e05216c49457b6",
+    "src/cache_extent.c": "d6f560f01af24ad1c9fa44e05ae6e5cd4ecb01a0cafa7f959744209651a3ba11",
+    "src/cache_pool.c": "f4f9eae68d6cd6027a25743c4d912cecf6a2990a0ddc35fc2cd4bf34f97c296e",
+    "src/cache_storage.c": "01f0f74c56d8fe6b85e4fe181ede3e6a0c727b0d7c71b41748b7a535475ce0e3",
+    "src/cuda_attention_contract.c": "138b3561cac5931bb20aceafbf7ac17eda94c48b1c2210d91a36703da2fc17b2",
+    "src/cuda_attn_block.c": "f82ecd8b5e746e4d6ef259e8a966a684e353372d49eea776a35c5569f6c31b53",
+    "src/cuda_attn_block_contract.c": "13170b480ba9955a1e29d2c0422c5f5164dde99edfa52e97474c27a4d84cb000",
+    "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+    "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+    "src/cuda_attn_block_multi_storage.c": "4933cd1fe8e4b82c8c36381e2a3c73f84c55471e1d3b2fa3e7abfd8e05b77f35",
+    "src/cuda_attn_block_multi_storage_contract.c": "17e8de86f15e90ba4967bf18c87035906ffa0ca11764389af044ea3b5553d093",
+    "src/cuda_attn_internal.h": "53a07894d6e6e9810226dcc38f7e3e9339e797e38d266159fcf3899a8328c4f9",
+    "src/cuda_attn_layer.c": "9679b31118c819f0ac032d4ca74c83a17a92d7b323d7aeb39cb852cbcffdbaaf",
+    "src/cuda_attn_layer_contract.c": "6e2998d0600d7e47388d1140d35bba9745a569966f22abd9dcec83dcce9abf71",
+    "src/cuda_attn_layer_internal.h": "05c7a7c9c2a7b6f6de2448d74801569f7354fc2fb546222ec5e35a9735409cd7",
+    "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+    "src/cuda_attn_layer_multi_storage.c": "39c722864f825cc6ca9436b7c132460aa0ecb7eaa236f8bb90e16b04613a5648",
+    "src/cuda_attn_layer_prefill_storage.c": "4c1d6190ed041dbf0b48c15e1af67748aeea07f395dc20dac53c6f184b5105ca",
+    "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+    "src/cuda_attn_multi_contract.c": "bc901ed57437ab5fd996dd11772dc7234aae72762fc920f75488364a112bcbae",
+    "src/cuda_attn_multi_internal.h": "604b95353ae3fdc9bf33e1312553641cd69472330fde200e1ecfca961fdaa1f0",
+    "src/cuda_attn_multi_storage.c": "4e5ebd9be6395c83d93208e9af0545bfbcd68c11301805daf1c05ddc251da3c7",
+    "src/cuda_attn_prefill_storage.c": "ddb0cf8d0c68e1bb9804d11c2ed7a1c4d758e239d426a0e27a6835086f1063ac",
+    "src/cuda_attn_prefill_storage_contract.c": "96618e64c1e6e837cf669ab532d0db8c05b88c0e06e61c9ea8b3caa4c86a0e5e",
+    "src/cuda_attn_prep_contract.c": "70e0786b2a54fd8d4c0689cc137087ac79d98fb543426939a9efc6883fd8508e",
+    "src/cuda_deferred_internal.h": "8bce846a5e4781ed4210dc6fd8f06c493cb7d4d102a7c893fa8ae237e94c1643",
+    "src/cuda_expert_contract.c": "e2bf86a0967a708eacac2fd63be3d4037122a09aaf281232936aee2fe35977cc",
+    "src/cuda_gdn_cycle.c": "2af00741e246c984a76f64a4755ac7ce55ab9f0c9d30093a0c018818ce783f69",
+    "src/cuda_gdn_cycle_contract.c": "6b89d48e2dfa335bd33dde65a4b7f10a098b9e8f7486e031efa8d7048ef576d6",
+    "src/cuda_gdn_round.c": "41cebaa2b68e46db0fd9d78497a482dc347b5507762b1ccf9df4149bb65bcc22",
+    "src/cuda_guard.h": "95925659396d8c2e81101027387bc0197d72af09704f873b3400fa7e429653a6",
+    "src/cuda_hc_contract.c": "ec5a09bbc6de4fd42f517f9ffbadb9b4d01134b3cfe62d3396ebff3d495a3cb6",
+    "src/cuda_hc_prompt_contract.c": "920b2a719d2fee87adca791b9a07f4ae63563d0035d2535f07a80915fa883d98",
+    "src/cuda_hc_write_norm_contract.c": "514a1c308c56fe799eb908e5487db3775c6aed40de14ba8a99320ff2402c88bc",
+    "src/cuda_moe_contract.c": "b61ecf9c754d276e90aba84a1efb4ae0445ff7530c206054b1390a7223efa63d",
+    "src/cuda_output_projection.h": "94d2a096a9ff0d63bec965e4ceb981eb7a3e932605e0896cbd2e656a85027547",
+    "src/cuda_qmm_contract.c": "e708fcff8714458ae7dd234e8d377a7466b3f1a443379d389751337c1f66f7a0",
+    "src/cuda_qsa_contract.c": "72cf1d02eb4b5738a1250f6c99d0ea2435792476edf3c54d601cebe3b2a4d748",
+    "src/cuda_qsa_score_contract.c": "f860e877781aae190b9155372bbc8d72675e3ba5833fda715a22d55688e8ea22",
+    "src/cuda_qwen_cycle.c": "d17b138be77d5b95658e1d371dd95e78e239e6bc9931b427707f7270145f0f49",
+    "src/cuda_qwen_cycle_contract.c": "8ae841108b648f65b8c40a735bf4e0f9b6607b3393867223035c2a6d5270e0d7",
+    "src/cuda_qwen_cycle_internal.h": "27a709040e42a2fb6e143e3bb53f445134166f0ab8e50f78952ab6f54a722858",
+    "src/cuda_qwen_execution.c": "6537935dfa3f30fabb5de01274a5d836c7544836c0cb4cf0cd12e9fc8db03a0e",
+    "src/cuda_qwen_graph.c": "f1aa14b203d7c26140ed12b02b4e83f702718ef652ab7236cbbf996d811ab393",
+    "src/cuda_qwen_graph_contract.c": "1a3942a6f580cc3555b41914fcbfa179fc373a648888186a95d5dd6745b64084",
+    "src/cuda_qwen_graph_internal.h": "bd71657cf97011b321307c48fa93b6a9e4355ba156931797e99f654ce7224985",
+    "src/cuda_qwen_graph_tables.c": "08e78c6c06f016d216fd848c0a5e7b32b47d98e062cae51e7d3b9fd670a04e24",
+    "src/cuda_qwen_session.c": "eeb4045752788ce7b862d307d0fbd7dd1603927d6a451175e6905ce2d896e432",
+    "src/cuda_qwen_state.c": "7a4b5631d86c9080ba0e47ef7d58061daffb221cde856767d2c5457b0ce5f240",
+    "src/cuda_qwen_state_contract.c": "087bc4dfc4317c08069d535547d23e86011d085237b13da2491698f4fd41a753",
+    "src/cuda_qwen_state_internal.h": "7dbf3ccca10388d9df6aa2fdb3746e81b787ed9b179e48cdfda2335f08272676",
+    "src/generation.c": "de5bed81b0e279c26c01fb4c76bf6a147464c98d6de1cc3c96879e58562632d8",
+    "src/row_tables.c": "99a1fc7f6c4c8a1a1c137f40c537d33f933e354e0634c42e6d1480c160d34b34",
+    "tests/attn_block_fixture.h": "7668d964133f1798eeacd43c98fabeb0465b23ab8dbb6395567601ff38ac4d66",
+    "tests/attn_layer_fixture.h": "fdaeb7e38d6affb9c32391992c12bd3645e85203d90ee229c0a9b7b7f20bd694",
+    "tests/cuda_graph_stub/cuda_runtime_api.h": "b847aed3a5fc3fa61a4a05759e83a6e3de8af349f4ff6f1de4e575fc4ae468df",
+    "tests/cuda_session_stub/cuda_runtime_api.h": "32d7c50bbd0caef6997da3131c94b9ef32e050212146862b3721bb3ef8dbc63e",
+    "tests/cuda_session_stub/runtime.c": "8a12f52d259e09b75ee584c7c99e6974ec4fb642b6b53b76c21c0c9dbb5ae0e9",
+    "tests/cuda_state_cycle_stubs.c": "447efb8431b738ea0734e840c4b342893a372e368e5a6f07be99265e7bea1140",
+    "tests/cuda_state_stub/cuda_runtime_api.h": "5edeff950eeca81764eeb5a2c394f997dde5fd89ac0535b1873490c83a2d421d",
+    "tests/prefill_storage_fixture.h": "0955a0beadcd4df8e68505de72ba40f70cc6c783efc0e15399675c36de3a87cd",
+    "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+    "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+    "tests/test_attention.c": "47e0d34982648ef65e5e9ddf12b5f369309d8604beaba1ce0761158d4fb502e5",
+    "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+    "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+    "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+    "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+    "tests/test_attn_multi_storage.c": "2d53ded68601d6cceeb90b26ef898f35df2b8662a59ac6130e6604db9d93cdf0",
+    "tests/test_attn_multi_storage_composition.c": "58127e58d4b5a429c5dabfb6e382dceff20f70eddc105c05a379ac31b629e086",
+    "tests/test_cache_extent.c": "8fd5f0d664e48f1f6410fe9a8dff7a4b89c37f99e219b691821523ad312795f3",
+    "tests/test_cache_pool.c": "273fce0ee50f089d50a5d1e0ed30422ee14a1018020da4f9ae199e9e001e1f83",
+    "tests/test_cache_storage.c": "3e536a01812eb2c60f274a01ed48a67edd0deb738aa6272dcaa0ecbff4a8b01c",
+    "tests/test_cuda_bench.c": "29d41ef389ecbf862aab87a8aaf5c7fb5d5f1b7563e9b36dd5f5fa833fb31a6e",
+    "tests/test_cuda_generation.c": "9c4d2980e7fc1906694f7170b7084a6d22017f3c7e32e947fa7ec24c90a6bf7f",
+    "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+    "tests/test_cuda_qwen_state.c": "c46b599729024f7a523e6b94ab6508083bd317b06fe4507f83bb195868ffea6a",
+    "tests/test_generation.c": "7f358d792a2135dd1a935499b79ed99c7f21b3d22b1032fe1c58a0f88b766ad3",
+    "tests/test_ple_pipeline.c": "cb1f89c68e519050bc3f0bad632ff5b4ea107b15fd19e850e53fb48feff96dc8",
+    "tests/test_prefill_layer_storage.c": "fc7c181a62f813425edc199bf906d7180b5da3fede2f9539f9589cead014622f",
+    "tests/test_prefill_storage.c": "16f00add87083b4d242405a7dc599f77f1a7296eeade5ec63d0257efd2cbbdae",
+    "tests/test_qsa_score.c": "f918114a9ccdcd8bae987d9fdbb4c0917b4db9d40a5650c41510b956604d7032",
+    "tests/test_qsa_storage.c": "5c2f00c9ba8e099dbf5f281d6edea50712b1982ad82270cd79ca0a7bf034e21b",
+    "tests/test_qwen_graph_owner.c": "c37ca7d421437551fcea4fad8c88616490bb6edebdddafeafb7de32dc99dabbd",
+    "tests/test_row_tables.c": "8e0e9ee15037e848a6b6c71868355ab66c4558f1722c101d4ce625d03316a54e",
+    "third_party/tensorfold-v061-path/manifest.json": "2da038a3ccd060553ae7dd95e89cb2533cbd0c2d15b4667cf4bdd21d1710823e",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+    "tools/check-dynamic-admission-original.py": "4ce9f5f3585cbfb74fbaf89c3c84a3aee5cda3e1cbcd936d8af0922edcf31409",
+    "tools/check-multi-storage-original.py": "0bfd7c94a877f21bdc9c79be0df3b80f4d7dab1b9e857e971a76b9ea08d5d372",
+    "tools/check-prefill-storage-original.py": "28e2ab410d1c8318676836ef892de4ee3a1b404a94610ddbe42125197026fa72",
+    "tools/check-qsa-storage-original.py": "cc064f45c99406f2776ef7f158d3c5d634d10780a6f19b645f3081cdc4ef585d",
+    "tools/cuda-bench.c": "832ad15e8a70a18b0d078a0f8d2eb4c18ab9f78f6e3c67c4f6688f805945ee52",
+    "tools/run-dynamic-cache-host.py": "dd2e409ae4bf612446dab7db4ecab3d960f438a4c82520e8d4b65576ec1a80a3",
+    "tools/run-multi-storage-composition-host.py": "6a92b0b277b7271815e5d7b6675114f65854a13c979548f7692d9e7139b62833",
+    "tools/run-multi-storage-host.py": "6bb79269bc5cf8685fde1051ffe02138ff0c3dd14485ab2998e16bc7b9b3e259",
+    "tools/run-prefill-storage-host.py": "1cd41798973cd0e3910fba7413b53f98a164a1363be2b31236851542aa4abe33",
+    "tools/run-qsa-storage-host.py": "897ae3882e20700e142bde907d4c0f234f68651e21424b328b1b7cb82aab4478",
+    "tools/run-qwen-multi-graph-host.py": "6ae52970c0ae7ca54288ec446e4e44f8e8beeba7df4602de80068f6e1cd9e6fc",
+    "third_party/pytorch-9186a08b2c-caching/AllocatorConfig.cpp": "c54938d0b03ef62786dbdf5d441c1b0df6b41079fada102059311cc72d8d4979",
+    "third_party/pytorch-9186a08b2c-caching/AllocatorConfig.h": "c41e7400e0ef4a464cb5aeeee128d308d6d4691ac91876257e7fbb035249d7c2",
+    "third_party/pytorch-9186a08b2c-caching/CUDACachingAllocator.cpp": "53e1b9ae36357051c458ad425dff7fd4394293a3a4bd5fe5e3bea35125ecb878",
+    "third_party/pytorch-9186a08b2c-caching/CUDACachingAllocator.h": "58bf419e7584e405f880ea1d07222e2101738f07e83a44572122f57d4c538c48",
+    "third_party/pytorch-9186a08b2c-caching/CachingDeviceAllocator.h": "7df9fa8884e235c85cef0ae32df3dc7376be935512a8e183a45a85c6c6ad39a4",
+    "third_party/pytorch-9186a08b2c-caching/LICENSE": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+    "third_party/pytorch-9186a08b2c-caching/source.json": "e80e6ff63a3a6c41b2756d53b3d8d0731daaaf584e024c271c5a71089e1db330"
+  },
+  "source_count": 135,
+  "records": {
+    "dynamic-session-host-r4": {
+      "scope": "HOST C17 byte/metadata/lifetime only; deferred fake CUDA, synthetic addresses, no GPU numerical model or performance evidence",
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/dynamic-cache-debug-dynamic-session-host-r4",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/dynamic-cache-debug-dynamic-session-host-r4",
+            "--target",
+            "lie_core",
+            "test-cache-pool",
+            "test-cache-extent",
+            "test-cache-storage",
+            "test-cuda-state-owner",
+            "test-qwen-graph-owner",
+            "test-qwen-session-owner",
+            "test-ple-pipeline",
+            "test-attn-multi-composition",
+            "test-attn-multi",
+            "test-row-tables",
+            "test-prefill-storage",
+            "test-prefill-layer-storage",
+            "test-generation",
+            "test-cuda-bench-owner",
+            "test-cuda-generation-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/dynamic-cache-debug-dynamic-session-host-r4",
+            "--output-on-failure",
+            "-V",
+            "-R",
+            "^(cache-pool-owner-cpu|cache-extent-contract-cpu|cache-storage-owner-cpu|cuda-state-owner-cpu|qwen-graph-owner-cpu|qwen-session-owner-cpu|ple-pipeline-owner-cpu|attn-multi-composition-contract-cpu|attn-multi-contract-cpu|row-tables-contract-cpu|prefill-storage-contract-cpu|prefill-layer-storage-contract-cpu|reactive-generation-cpu|cuda-bench-owner-cpu|cuda-generation-owner-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-dynamic-admission-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/dynamic-cache-debug-dynamic-session-host-r4/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dynamic-session-host-r4/debug-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/dynamic-cache-release-dynamic-session-host-r4",
+            "-DCMAKE_C_COMPILER=clang",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/dynamic-cache-release-dynamic-session-host-r4",
+            "--target",
+            "lie_core",
+            "test-cache-pool",
+            "test-cache-extent",
+            "test-cache-storage",
+            "test-cuda-state-owner",
+            "test-qwen-graph-owner",
+            "test-qwen-session-owner",
+            "test-ple-pipeline",
+            "test-attn-multi-composition",
+            "test-attn-multi",
+            "test-row-tables",
+            "test-prefill-storage",
+            "test-prefill-layer-storage",
+            "test-generation",
+            "test-cuda-bench-owner",
+            "test-cuda-generation-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/dynamic-cache-release-dynamic-session-host-r4",
+            "--output-on-failure",
+            "-V",
+            "-R",
+            "^(cache-pool-owner-cpu|cache-extent-contract-cpu|cache-storage-owner-cpu|cuda-state-owner-cpu|qwen-graph-owner-cpu|qwen-session-owner-cpu|ple-pipeline-owner-cpu|attn-multi-composition-contract-cpu|attn-multi-contract-cpu|row-tables-contract-cpu|prefill-storage-contract-cpu|prefill-layer-storage-contract-cpu|reactive-generation-cpu|cuda-bench-owner-cpu|cuda-generation-owner-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-dynamic-admission-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/dynamic-cache-release-dynamic-session-host-r4/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dynamic-session-host-r4/release-original"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "source_sha256": {
+        "CMakeLists.txt": "75f8cd81904d34afd0cd47d58e55f342b4b54c4a61af328c5c33a96aac8ae3fc",
+        "include/lie/cache_extent.h": "1367709c67f0a66d6b1d4583d6efab61d9749012aca463c573056ac7d30cd84c",
+        "include/lie/cache_pool.h": "42aade25cc623efab567d06185c870b301fe3aa35abdd14bf093552c5c49885a",
+        "include/lie/cache_storage.h": "3f92004219e6758ccb0bb345e239d06f812744b0313fb35c66431d7d587b1ffb",
+        "include/lie/cuda_attention.h": "5fff2ca8bf322bcc418e4b14a959bea58e7c42997390358688e5759d2120b231",
+        "include/lie/cuda_attn_block.h": "a344874e10bd11cbd807280c4da2d235b0333c208d02cb3c5a12f96721c8d6f1",
+        "include/lie/cuda_attn_layer.h": "534163271e3867a49687aaf2e74f1793477eeafcfbb02353514a1e56540e8ebd",
+        "include/lie/cuda_attn_multi.h": "2e714e6d5035b7aee41f092dde5f2ab053fa0dbac2671018033f6f7fa38028de",
+        "include/lie/cuda_attn_prep.h": "d0d1b4e186813aefeb1a487a502c4088d27afe89e320373d42677fcdf60b7382",
+        "include/lie/cuda_cache_extent.h": "a927ebb106c5696e2dc1d30b7e4191ee3e88deee665f35171cfa3db608a19983",
+        "include/lie/cuda_experts.h": "b69d33be50d24b10d6fb50157120c5efe94cf53429aba93ea150b69f78a18de8",
+        "include/lie/cuda_hc.h": "1f4a86c5b96b2b7d856ede8e0c99dcf48c494774c8e5dd88919259cd2b59d024",
+        "include/lie/cuda_hc_prompt.h": "061b71529615819376f7c13e5400b4b7ef36fd89b316af605ff5442ce195afac",
+        "include/lie/cuda_hc_write_norm.h": "268fca0188fcd6d3fd0364ab70a07718013ebb3f8e4ce0894a88a226df2896c6",
+        "include/lie/cuda_moe.h": "9500cc7a64487992c78de8c4792d80b5e9ee3ed66f9567f7fbeeec39c338b51a",
+        "include/lie/cuda_qmm.h": "cbb94615abeab5239512e86d8b7dd34fc80c3fbc7ed1a786536e5cc22b469bb5",
+        "include/lie/cuda_qsa.h": "a837c4666543e9f8f86f118ac3d87cd885c1a624b15fada219448ad07380bf95",
+        "include/lie/cuda_qsa_score.h": "2a9154a41e72d087c5c5f3a3c675eedf520db4f0057e10691274cd638751b9f9",
+        "include/lie/cuda_qwen_cycle.h": "d393bb7976681f81207e415591d9f96241f69aa84849aa4b01abede4b8e670e5",
+        "include/lie/cuda_qwen_execution.h": "df896addd77e92586c12a58bab644ff697d64b56c6c80a5b89cc1f4d35574ea3",
+        "include/lie/cuda_qwen_graph.h": "a774f7a7269422fbb261e8be5f163350b319cc3a6363e07a9e6e67399718fbbd",
+        "include/lie/cuda_qwen_session.h": "7e852ca0a5ab0051a04f86bedb37966fdc50609720bef9633e489d9025d5a73c",
+        "include/lie/cuda_qwen_state.h": "b1f8ad075ecee33e864e803b61761341ac539b1e3551a17fcc4acc18d7e0e133",
+        "include/lie/executor.h": "b899e6d8334c466adb81bc5bbe6bd3c3696c32cce25046f57ddda828527ddfb7",
+        "include/lie/generation.h": "3649df0b5b84294e811728c8fc55dab4a730faa25282a02c8d7177082a8fb2ad",
+        "include/lie/row_tables.h": "20689b0699261a80c3fd61e4379346238e20926cc297423130d6ebb386b373a5",
+        "kernels/cuda/attention.cu": "54f34af1d08d335ddfe0a2a3ee7cee6b6284b477c0440b080fb7c742af5ea6d7",
+        "kernels/cuda/attn_check.cu": "6f24f2c94c3a82e2185dfd69556a4fb9f13de1eba3cd92ded7a0f70383a99804",
+        "kernels/cuda/attn_multi_tables.cuh": "bbb6cf507d89c8542843a960074310a80d3abb27860de938d232c0e9828b614d",
+        "kernels/cuda/attn_prep.cu": "c71851cde690e9f9ef9a00987eab25f23c58aec7a9c6cb649c50b4e9939c37fb",
+        "kernels/cuda/qsa_score.cu": "1c32331260015f44b175dbd21715fecd63ec43a0f9b6bf80c4e05216c49457b6",
+        "src/cache_extent.c": "d6f560f01af24ad1c9fa44e05ae6e5cd4ecb01a0cafa7f959744209651a3ba11",
+        "src/cache_pool.c": "f4f9eae68d6cd6027a25743c4d912cecf6a2990a0ddc35fc2cd4bf34f97c296e",
+        "src/cache_storage.c": "01f0f74c56d8fe6b85e4fe181ede3e6a0c727b0d7c71b41748b7a535475ce0e3",
+        "src/cuda_attention_contract.c": "138b3561cac5931bb20aceafbf7ac17eda94c48b1c2210d91a36703da2fc17b2",
+        "src/cuda_attn_block.c": "f82ecd8b5e746e4d6ef259e8a966a684e353372d49eea776a35c5569f6c31b53",
+        "src/cuda_attn_block_contract.c": "13170b480ba9955a1e29d2c0422c5f5164dde99edfa52e97474c27a4d84cb000",
+        "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+        "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+        "src/cuda_attn_block_multi_storage.c": "4933cd1fe8e4b82c8c36381e2a3c73f84c55471e1d3b2fa3e7abfd8e05b77f35",
+        "src/cuda_attn_block_multi_storage_contract.c": "17e8de86f15e90ba4967bf18c87035906ffa0ca11764389af044ea3b5553d093",
+        "src/cuda_attn_internal.h": "53a07894d6e6e9810226dcc38f7e3e9339e797e38d266159fcf3899a8328c4f9",
+        "src/cuda_attn_layer.c": "9679b31118c819f0ac032d4ca74c83a17a92d7b323d7aeb39cb852cbcffdbaaf",
+        "src/cuda_attn_layer_contract.c": "6e2998d0600d7e47388d1140d35bba9745a569966f22abd9dcec83dcce9abf71",
+        "src/cuda_attn_layer_internal.h": "05c7a7c9c2a7b6f6de2448d74801569f7354fc2fb546222ec5e35a9735409cd7",
+        "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+        "src/cuda_attn_layer_multi_storage.c": "39c722864f825cc6ca9436b7c132460aa0ecb7eaa236f8bb90e16b04613a5648",
+        "src/cuda_attn_layer_prefill_storage.c": "4c1d6190ed041dbf0b48c15e1af67748aeea07f395dc20dac53c6f184b5105ca",
+        "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+        "src/cuda_attn_multi_contract.c": "bc901ed57437ab5fd996dd11772dc7234aae72762fc920f75488364a112bcbae",
+        "src/cuda_attn_multi_internal.h": "604b95353ae3fdc9bf33e1312553641cd69472330fde200e1ecfca961fdaa1f0",
+        "src/cuda_attn_multi_storage.c": "4e5ebd9be6395c83d93208e9af0545bfbcd68c11301805daf1c05ddc251da3c7",
+        "src/cuda_attn_prefill_storage.c": "ddb0cf8d0c68e1bb9804d11c2ed7a1c4d758e239d426a0e27a6835086f1063ac",
+        "src/cuda_attn_prefill_storage_contract.c": "96618e64c1e6e837cf669ab532d0db8c05b88c0e06e61c9ea8b3caa4c86a0e5e",
+        "src/cuda_attn_prep_contract.c": "70e0786b2a54fd8d4c0689cc137087ac79d98fb543426939a9efc6883fd8508e",
+        "src/cuda_deferred_internal.h": "8bce846a5e4781ed4210dc6fd8f06c493cb7d4d102a7c893fa8ae237e94c1643",
+        "src/cuda_expert_contract.c": "e2bf86a0967a708eacac2fd63be3d4037122a09aaf281232936aee2fe35977cc",
+        "src/cuda_gdn_cycle.c": "2af00741e246c984a76f64a4755ac7ce55ab9f0c9d30093a0c018818ce783f69",
+        "src/cuda_gdn_cycle_contract.c": "6b89d48e2dfa335bd33dde65a4b7f10a098b9e8f7486e031efa8d7048ef576d6",
+        "src/cuda_gdn_round.c": "41cebaa2b68e46db0fd9d78497a482dc347b5507762b1ccf9df4149bb65bcc22",
+        "src/cuda_guard.h": "95925659396d8c2e81101027387bc0197d72af09704f873b3400fa7e429653a6",
+        "src/cuda_hc_contract.c": "ec5a09bbc6de4fd42f517f9ffbadb9b4d01134b3cfe62d3396ebff3d495a3cb6",
+        "src/cuda_hc_prompt_contract.c": "920b2a719d2fee87adca791b9a07f4ae63563d0035d2535f07a80915fa883d98",
+        "src/cuda_hc_write_norm_contract.c": "514a1c308c56fe799eb908e5487db3775c6aed40de14ba8a99320ff2402c88bc",
+        "src/cuda_moe_contract.c": "b61ecf9c754d276e90aba84a1efb4ae0445ff7530c206054b1390a7223efa63d",
+        "src/cuda_output_projection.h": "94d2a096a9ff0d63bec965e4ceb981eb7a3e932605e0896cbd2e656a85027547",
+        "src/cuda_qmm_contract.c": "e708fcff8714458ae7dd234e8d377a7466b3f1a443379d389751337c1f66f7a0",
+        "src/cuda_qsa_contract.c": "72cf1d02eb4b5738a1250f6c99d0ea2435792476edf3c54d601cebe3b2a4d748",
+        "src/cuda_qsa_score_contract.c": "f860e877781aae190b9155372bbc8d72675e3ba5833fda715a22d55688e8ea22",
+        "src/cuda_qwen_cycle.c": "d17b138be77d5b95658e1d371dd95e78e239e6bc9931b427707f7270145f0f49",
+        "src/cuda_qwen_cycle_contract.c": "8ae841108b648f65b8c40a735bf4e0f9b6607b3393867223035c2a6d5270e0d7",
+        "src/cuda_qwen_cycle_internal.h": "27a709040e42a2fb6e143e3bb53f445134166f0ab8e50f78952ab6f54a722858",
+        "src/cuda_qwen_execution.c": "6537935dfa3f30fabb5de01274a5d836c7544836c0cb4cf0cd12e9fc8db03a0e",
+        "src/cuda_qwen_graph.c": "f1aa14b203d7c26140ed12b02b4e83f702718ef652ab7236cbbf996d811ab393",
+        "src/cuda_qwen_graph_contract.c": "1a3942a6f580cc3555b41914fcbfa179fc373a648888186a95d5dd6745b64084",
+        "src/cuda_qwen_graph_internal.h": "bd71657cf97011b321307c48fa93b6a9e4355ba156931797e99f654ce7224985",
+        "src/cuda_qwen_graph_tables.c": "08e78c6c06f016d216fd848c0a5e7b32b47d98e062cae51e7d3b9fd670a04e24",
+        "src/cuda_qwen_session.c": "eeb4045752788ce7b862d307d0fbd7dd1603927d6a451175e6905ce2d896e432",
+        "src/cuda_qwen_state.c": "7a4b5631d86c9080ba0e47ef7d58061daffb221cde856767d2c5457b0ce5f240",
+        "src/cuda_qwen_state_contract.c": "087bc4dfc4317c08069d535547d23e86011d085237b13da2491698f4fd41a753",
+        "src/cuda_qwen_state_internal.h": "7dbf3ccca10388d9df6aa2fdb3746e81b787ed9b179e48cdfda2335f08272676",
+        "src/generation.c": "de5bed81b0e279c26c01fb4c76bf6a147464c98d6de1cc3c96879e58562632d8",
+        "src/row_tables.c": "99a1fc7f6c4c8a1a1c137f40c537d33f933e354e0634c42e6d1480c160d34b34",
+        "tests/attn_block_fixture.h": "7668d964133f1798eeacd43c98fabeb0465b23ab8dbb6395567601ff38ac4d66",
+        "tests/attn_layer_fixture.h": "fdaeb7e38d6affb9c32391992c12bd3645e85203d90ee229c0a9b7b7f20bd694",
+        "tests/cuda_graph_stub/cuda_runtime_api.h": "b847aed3a5fc3fa61a4a05759e83a6e3de8af349f4ff6f1de4e575fc4ae468df",
+        "tests/cuda_session_stub/cuda_runtime_api.h": "32d7c50bbd0caef6997da3131c94b9ef32e050212146862b3721bb3ef8dbc63e",
+        "tests/cuda_session_stub/runtime.c": "8a12f52d259e09b75ee584c7c99e6974ec4fb642b6b53b76c21c0c9dbb5ae0e9",
+        "tests/cuda_state_cycle_stubs.c": "447efb8431b738ea0734e840c4b342893a372e368e5a6f07be99265e7bea1140",
+        "tests/cuda_state_stub/cuda_runtime_api.h": "5edeff950eeca81764eeb5a2c394f997dde5fd89ac0535b1873490c83a2d421d",
+        "tests/prefill_storage_fixture.h": "0955a0beadcd4df8e68505de72ba40f70cc6c783efc0e15399675c36de3a87cd",
+        "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+        "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+        "tests/test_attention.c": "47e0d34982648ef65e5e9ddf12b5f369309d8604beaba1ce0761158d4fb502e5",
+        "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+        "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+        "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+        "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+        "tests/test_attn_multi_storage.c": "2d53ded68601d6cceeb90b26ef898f35df2b8662a59ac6130e6604db9d93cdf0",
+        "tests/test_attn_multi_storage_composition.c": "58127e58d4b5a429c5dabfb6e382dceff20f70eddc105c05a379ac31b629e086",
+        "tests/test_cache_extent.c": "8fd5f0d664e48f1f6410fe9a8dff7a4b89c37f99e219b691821523ad312795f3",
+        "tests/test_cache_pool.c": "273fce0ee50f089d50a5d1e0ed30422ee14a1018020da4f9ae199e9e001e1f83",
+        "tests/test_cache_storage.c": "3e536a01812eb2c60f274a01ed48a67edd0deb738aa6272dcaa0ecbff4a8b01c",
+        "tests/test_cuda_bench.c": "29d41ef389ecbf862aab87a8aaf5c7fb5d5f1b7563e9b36dd5f5fa833fb31a6e",
+        "tests/test_cuda_generation.c": "9c4d2980e7fc1906694f7170b7084a6d22017f3c7e32e947fa7ec24c90a6bf7f",
+        "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+        "tests/test_cuda_qwen_state.c": "c46b599729024f7a523e6b94ab6508083bd317b06fe4507f83bb195868ffea6a",
+        "tests/test_generation.c": "7f358d792a2135dd1a935499b79ed99c7f21b3d22b1032fe1c58a0f88b766ad3",
+        "tests/test_ple_pipeline.c": "cb1f89c68e519050bc3f0bad632ff5b4ea107b15fd19e850e53fb48feff96dc8",
+        "tests/test_prefill_layer_storage.c": "fc7c181a62f813425edc199bf906d7180b5da3fede2f9539f9589cead014622f",
+        "tests/test_prefill_storage.c": "16f00add87083b4d242405a7dc599f77f1a7296eeade5ec63d0257efd2cbbdae",
+        "tests/test_qsa_score.c": "f918114a9ccdcd8bae987d9fdbb4c0917b4db9d40a5650c41510b956604d7032",
+        "tests/test_qsa_storage.c": "5c2f00c9ba8e099dbf5f281d6edea50712b1982ad82270cd79ca0a7bf034e21b",
+        "tests/test_qwen_graph_owner.c": "c37ca7d421437551fcea4fad8c88616490bb6edebdddafeafb7de32dc99dabbd",
+        "tests/test_row_tables.c": "8e0e9ee15037e848a6b6c71868355ab66c4558f1722c101d4ce625d03316a54e",
+        "third_party/tensorfold-v061-path/manifest.json": "2da038a3ccd060553ae7dd95e89cb2533cbd0c2d15b4667cf4bdd21d1710823e",
+        "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "tools/check-dynamic-admission-original.py": "4ce9f5f3585cbfb74fbaf89c3c84a3aee5cda3e1cbcd936d8af0922edcf31409",
+        "tools/check-multi-storage-original.py": "0bfd7c94a877f21bdc9c79be0df3b80f4d7dab1b9e857e971a76b9ea08d5d372",
+        "tools/check-prefill-storage-original.py": "28e2ab410d1c8318676836ef892de4ee3a1b404a94610ddbe42125197026fa72",
+        "tools/check-qsa-storage-original.py": "cc064f45c99406f2776ef7f158d3c5d634d10780a6f19b645f3081cdc4ef585d",
+        "tools/cuda-bench.c": "832ad15e8a70a18b0d078a0f8d2eb4c18ab9f78f6e3c67c4f6688f805945ee52",
+        "tools/run-dynamic-cache-host.py": "dd2e409ae4bf612446dab7db4ecab3d960f438a4c82520e8d4b65576ec1a80a3",
+        "tools/run-multi-storage-composition-host.py": "6a92b0b277b7271815e5d7b6675114f65854a13c979548f7692d9e7139b62833",
+        "tools/run-multi-storage-host.py": "6bb79269bc5cf8685fde1051ffe02138ff0c3dd14485ab2998e16bc7b9b3e259",
+        "tools/run-prefill-storage-host.py": "1cd41798973cd0e3910fba7413b53f98a164a1363be2b31236851542aa4abe33",
+        "tools/run-qsa-storage-host.py": "897ae3882e20700e142bde907d4c0f234f68651e21424b328b1b7cb82aab4478",
+        "tools/run-qwen-multi-graph-host.py": "6ae52970c0ae7ca54288ec446e4e44f8e8beeba7df4602de80068f6e1cd9e6fc",
+        "third_party/pytorch-9186a08b2c-caching/AllocatorConfig.cpp": "c54938d0b03ef62786dbdf5d441c1b0df6b41079fada102059311cc72d8d4979",
+        "third_party/pytorch-9186a08b2c-caching/AllocatorConfig.h": "c41e7400e0ef4a464cb5aeeee128d308d6d4691ac91876257e7fbb035249d7c2",
+        "third_party/pytorch-9186a08b2c-caching/CUDACachingAllocator.cpp": "53e1b9ae36357051c458ad425dff7fd4394293a3a4bd5fe5e3bea35125ecb878",
+        "third_party/pytorch-9186a08b2c-caching/CUDACachingAllocator.h": "58bf419e7584e405f880ea1d07222e2101738f07e83a44572122f57d4c538c48",
+        "third_party/pytorch-9186a08b2c-caching/CachingDeviceAllocator.h": "7df9fa8884e235c85cef0ae32df3dc7376be935512a8e183a45a85c6c6ad39a4",
+        "third_party/pytorch-9186a08b2c-caching/LICENSE": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+        "third_party/pytorch-9186a08b2c-caching/source.json": "e80e6ff63a3a6c41b2756d53b3d8d0731daaaf584e024c271c5a71089e1db330"
+      },
+      "sources_unchanged": true,
+      "legacy_device_body_sha256": {
+        "kernels/cuda/attn_prep.cu:prep_row": "dad62a21eb08c959c6f40fe54d7d3dfad1d10fc41aaca23cddeb2c6948cc9623",
+        "kernels/cuda/attn_prep.cu:prep": "726b30aad9d55f2b352552e90b98e7f9f24f21cfb293ac977bb184ed78784f32",
+        "kernels/cuda/attn_prep.cu:prep_multi": "b1846ef13a59bf714adacfea4ba1f8432ee2c6e7d70cd21f897ed1c3e699d69c",
+        "kernels/cuda/qsa_score.cu:pool_block": "2df63b2efaf0a9670d5c2ad75dd8311fa1fc242d49b7e8487d087760b34404d0",
+        "kernels/cuda/qsa_score.cu:pool": "de0ad81db592de56a006c50fdc09261c57ad0541dd6fd2f9e80188a3065514c7",
+        "kernels/cuda/qsa_score.cu:pool_multi": "815eae051385178e27bcfb452814085187cd0f7a9ab454bf708d9e630450796c",
+        "kernels/cuda/qsa_score.cu:scores": "af87769cc418b0b163e62bfbb718949e02a0ff6f18b273d00e6624e613dae91e",
+        "kernels/cuda/attention.cu:chunk_row": "782296eb59a27198f8c043b73cc8dc9d8c34b4b066f941e616691254a93e572c",
+        "kernels/cuda/attention.cu:plan": "07914d1f0b00aed7ab1955b922a509583f244c78e50e69a5d918c2cf8682f0d2",
+        "kernels/cuda/attention.cu:chunks": "bb52e9c5e80cad260d68cce602aedaeeb7c239170e6979a37b925861483f2949",
+        "kernels/cuda/attention.cu:merge": "3a20e5d0d42bcc7a13b74f5eb096a5751c9115680699daddf6abe463fc136444",
+        "kernels/cuda/attention.cu:chunks_multi": "b6f174e3fe86abac7a857974d5dfe539ba6f6d743965c525bec958a00b6806b2",
+        "kernels/cuda/attention.cu:merge_multi": "622c4f122e0d6b89e5454db4db8143a06cb859bf365ff73615d3fc24332b69d5",
+        "kernels/cuda/attention.cu:plan_multi": "c37d866f5a8a63701c0891a620187f91f82f9fa012820268313c8dc2d2071668",
+        "kernels/cuda/attention.cu:gate": "13c9ebfc110061bc6e074be61e57a17d9a334e84c9b814ece43861c7db1af7a3",
+        "kernels/cuda/attn_check.cu:tile_control": "22f087f7b921550502cb2889174f667e6dfbae0b8da03b481b0f326a57b96d1b",
+        "kernels/cuda/attn_check.cu:check": "6049572f778cf3b477bfc655af398b2b6de9d84b15bc9ed37cb3eeb5d23fa088"
+      },
+      "legacy_device_bodies_unchanged_from": "6d9544b",
+      "legacy_runtime_sha256": {
+        "src/cuda_attn_block.c": "f82ecd8b5e746e4d6ef259e8a966a684e353372d49eea776a35c5569f6c31b53",
+        "src/cuda_attn_layer.c": "9679b31118c819f0ac032d4ca74c83a17a92d7b323d7aeb39cb852cbcffdbaaf",
+        "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+        "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+        "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526"
+      },
+      "legacy_runtime_unchanged_from": "c0dd5eb",
+      "focused_ctest_count": 15,
+      "exit_code": 0
+    },
+    "dynamic-session-san-r2": {
+      "scope": "HOST C17 byte/metadata/lifetime only; deferred fake CUDA, synthetic addresses, no GPU numerical model or performance evidence",
+      "commands": [
+        {
+          "configuration": "san",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/dynamic-cache-san-dynamic-session-san-r2",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON",
+            "-DLIE_SANITIZERS=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/dynamic-cache-san-dynamic-session-san-r2",
+            "--target",
+            "lie_core",
+            "test-cache-pool",
+            "test-cache-extent",
+            "test-cache-storage",
+            "test-cuda-state-owner",
+            "test-qwen-graph-owner",
+            "test-qwen-session-owner",
+            "test-ple-pipeline",
+            "test-attn-multi-composition",
+            "test-attn-multi",
+            "test-row-tables",
+            "test-prefill-storage",
+            "test-prefill-layer-storage",
+            "test-generation",
+            "test-cuda-bench-owner",
+            "test-cuda-generation-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/dynamic-cache-san-dynamic-session-san-r2",
+            "--output-on-failure",
+            "-V",
+            "-R",
+            "^(cache-pool-owner-cpu|cache-extent-contract-cpu|cache-storage-owner-cpu|cuda-state-owner-cpu|qwen-graph-owner-cpu|qwen-session-owner-cpu|ple-pipeline-owner-cpu|attn-multi-composition-contract-cpu|attn-multi-contract-cpu|row-tables-contract-cpu|prefill-storage-contract-cpu|prefill-layer-storage-contract-cpu|reactive-generation-cpu|cuda-bench-owner-cpu|cuda-generation-owner-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-dynamic-admission-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/dynamic-cache-san-dynamic-session-san-r2/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/dynamic-session-san-r2/san-original"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "source_sha256": {
+        "CMakeLists.txt": "75f8cd81904d34afd0cd47d58e55f342b4b54c4a61af328c5c33a96aac8ae3fc",
+        "include/lie/cache_extent.h": "1367709c67f0a66d6b1d4583d6efab61d9749012aca463c573056ac7d30cd84c",
+        "include/lie/cache_pool.h": "42aade25cc623efab567d06185c870b301fe3aa35abdd14bf093552c5c49885a",
+        "include/lie/cache_storage.h": "3f92004219e6758ccb0bb345e239d06f812744b0313fb35c66431d7d587b1ffb",
+        "include/lie/cuda_attention.h": "5fff2ca8bf322bcc418e4b14a959bea58e7c42997390358688e5759d2120b231",
+        "include/lie/cuda_attn_block.h": "a344874e10bd11cbd807280c4da2d235b0333c208d02cb3c5a12f96721c8d6f1",
+        "include/lie/cuda_attn_layer.h": "534163271e3867a49687aaf2e74f1793477eeafcfbb02353514a1e56540e8ebd",
+        "include/lie/cuda_attn_multi.h": "2e714e6d5035b7aee41f092dde5f2ab053fa0dbac2671018033f6f7fa38028de",
+        "include/lie/cuda_attn_prep.h": "d0d1b4e186813aefeb1a487a502c4088d27afe89e320373d42677fcdf60b7382",
+        "include/lie/cuda_cache_extent.h": "a927ebb106c5696e2dc1d30b7e4191ee3e88deee665f35171cfa3db608a19983",
+        "include/lie/cuda_experts.h": "b69d33be50d24b10d6fb50157120c5efe94cf53429aba93ea150b69f78a18de8",
+        "include/lie/cuda_hc.h": "1f4a86c5b96b2b7d856ede8e0c99dcf48c494774c8e5dd88919259cd2b59d024",
+        "include/lie/cuda_hc_prompt.h": "061b71529615819376f7c13e5400b4b7ef36fd89b316af605ff5442ce195afac",
+        "include/lie/cuda_hc_write_norm.h": "268fca0188fcd6d3fd0364ab70a07718013ebb3f8e4ce0894a88a226df2896c6",
+        "include/lie/cuda_moe.h": "9500cc7a64487992c78de8c4792d80b5e9ee3ed66f9567f7fbeeec39c338b51a",
+        "include/lie/cuda_qmm.h": "cbb94615abeab5239512e86d8b7dd34fc80c3fbc7ed1a786536e5cc22b469bb5",
+        "include/lie/cuda_qsa.h": "a837c4666543e9f8f86f118ac3d87cd885c1a624b15fada219448ad07380bf95",
+        "include/lie/cuda_qsa_score.h": "2a9154a41e72d087c5c5f3a3c675eedf520db4f0057e10691274cd638751b9f9",
+        "include/lie/cuda_qwen_cycle.h": "d393bb7976681f81207e415591d9f96241f69aa84849aa4b01abede4b8e670e5",
+        "include/lie/cuda_qwen_execution.h": "df896addd77e92586c12a58bab644ff697d64b56c6c80a5b89cc1f4d35574ea3",
+        "include/lie/cuda_qwen_graph.h": "a774f7a7269422fbb261e8be5f163350b319cc3a6363e07a9e6e67399718fbbd",
+        "include/lie/cuda_qwen_session.h": "7e852ca0a5ab0051a04f86bedb37966fdc50609720bef9633e489d9025d5a73c",
+        "include/lie/cuda_qwen_state.h": "b1f8ad075ecee33e864e803b61761341ac539b1e3551a17fcc4acc18d7e0e133",
+        "include/lie/executor.h": "b899e6d8334c466adb81bc5bbe6bd3c3696c32cce25046f57ddda828527ddfb7",
+        "include/lie/generation.h": "3649df0b5b84294e811728c8fc55dab4a730faa25282a02c8d7177082a8fb2ad",
+        "include/lie/row_tables.h": "20689b0699261a80c3fd61e4379346238e20926cc297423130d6ebb386b373a5",
+        "kernels/cuda/attention.cu": "54f34af1d08d335ddfe0a2a3ee7cee6b6284b477c0440b080fb7c742af5ea6d7",
+        "kernels/cuda/attn_check.cu": "6f24f2c94c3a82e2185dfd69556a4fb9f13de1eba3cd92ded7a0f70383a99804",
+        "kernels/cuda/attn_multi_tables.cuh": "bbb6cf507d89c8542843a960074310a80d3abb27860de938d232c0e9828b614d",
+        "kernels/cuda/attn_prep.cu": "c71851cde690e9f9ef9a00987eab25f23c58aec7a9c6cb649c50b4e9939c37fb",
+        "kernels/cuda/qsa_score.cu": "1c32331260015f44b175dbd21715fecd63ec43a0f9b6bf80c4e05216c49457b6",
+        "src/cache_extent.c": "d6f560f01af24ad1c9fa44e05ae6e5cd4ecb01a0cafa7f959744209651a3ba11",
+        "src/cache_pool.c": "f4f9eae68d6cd6027a25743c4d912cecf6a2990a0ddc35fc2cd4bf34f97c296e",
+        "src/cache_storage.c": "01f0f74c56d8fe6b85e4fe181ede3e6a0c727b0d7c71b41748b7a535475ce0e3",
+        "src/cuda_attention_contract.c": "138b3561cac5931bb20aceafbf7ac17eda94c48b1c2210d91a36703da2fc17b2",
+        "src/cuda_attn_block.c": "f82ecd8b5e746e4d6ef259e8a966a684e353372d49eea776a35c5569f6c31b53",
+        "src/cuda_attn_block_contract.c": "13170b480ba9955a1e29d2c0422c5f5164dde99edfa52e97474c27a4d84cb000",
+        "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+        "src/cuda_attn_block_multi_contract.c": "bd7932f81661e13c78500f43f549ed88ae772f921a19b5eec06da871b38706ea",
+        "src/cuda_attn_block_multi_storage.c": "4933cd1fe8e4b82c8c36381e2a3c73f84c55471e1d3b2fa3e7abfd8e05b77f35",
+        "src/cuda_attn_block_multi_storage_contract.c": "17e8de86f15e90ba4967bf18c87035906ffa0ca11764389af044ea3b5553d093",
+        "src/cuda_attn_internal.h": "53a07894d6e6e9810226dcc38f7e3e9339e797e38d266159fcf3899a8328c4f9",
+        "src/cuda_attn_layer.c": "9679b31118c819f0ac032d4ca74c83a17a92d7b323d7aeb39cb852cbcffdbaaf",
+        "src/cuda_attn_layer_contract.c": "6e2998d0600d7e47388d1140d35bba9745a569966f22abd9dcec83dcce9abf71",
+        "src/cuda_attn_layer_internal.h": "05c7a7c9c2a7b6f6de2448d74801569f7354fc2fb546222ec5e35a9735409cd7",
+        "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+        "src/cuda_attn_layer_multi_storage.c": "39c722864f825cc6ca9436b7c132460aa0ecb7eaa236f8bb90e16b04613a5648",
+        "src/cuda_attn_layer_prefill_storage.c": "4c1d6190ed041dbf0b48c15e1af67748aeea07f395dc20dac53c6f184b5105ca",
+        "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526",
+        "src/cuda_attn_multi_contract.c": "bc901ed57437ab5fd996dd11772dc7234aae72762fc920f75488364a112bcbae",
+        "src/cuda_attn_multi_internal.h": "604b95353ae3fdc9bf33e1312553641cd69472330fde200e1ecfca961fdaa1f0",
+        "src/cuda_attn_multi_storage.c": "4e5ebd9be6395c83d93208e9af0545bfbcd68c11301805daf1c05ddc251da3c7",
+        "src/cuda_attn_prefill_storage.c": "ddb0cf8d0c68e1bb9804d11c2ed7a1c4d758e239d426a0e27a6835086f1063ac",
+        "src/cuda_attn_prefill_storage_contract.c": "96618e64c1e6e837cf669ab532d0db8c05b88c0e06e61c9ea8b3caa4c86a0e5e",
+        "src/cuda_attn_prep_contract.c": "70e0786b2a54fd8d4c0689cc137087ac79d98fb543426939a9efc6883fd8508e",
+        "src/cuda_deferred_internal.h": "8bce846a5e4781ed4210dc6fd8f06c493cb7d4d102a7c893fa8ae237e94c1643",
+        "src/cuda_expert_contract.c": "e2bf86a0967a708eacac2fd63be3d4037122a09aaf281232936aee2fe35977cc",
+        "src/cuda_gdn_cycle.c": "2af00741e246c984a76f64a4755ac7ce55ab9f0c9d30093a0c018818ce783f69",
+        "src/cuda_gdn_cycle_contract.c": "6b89d48e2dfa335bd33dde65a4b7f10a098b9e8f7486e031efa8d7048ef576d6",
+        "src/cuda_gdn_round.c": "41cebaa2b68e46db0fd9d78497a482dc347b5507762b1ccf9df4149bb65bcc22",
+        "src/cuda_guard.h": "95925659396d8c2e81101027387bc0197d72af09704f873b3400fa7e429653a6",
+        "src/cuda_hc_contract.c": "ec5a09bbc6de4fd42f517f9ffbadb9b4d01134b3cfe62d3396ebff3d495a3cb6",
+        "src/cuda_hc_prompt_contract.c": "920b2a719d2fee87adca791b9a07f4ae63563d0035d2535f07a80915fa883d98",
+        "src/cuda_hc_write_norm_contract.c": "514a1c308c56fe799eb908e5487db3775c6aed40de14ba8a99320ff2402c88bc",
+        "src/cuda_moe_contract.c": "b61ecf9c754d276e90aba84a1efb4ae0445ff7530c206054b1390a7223efa63d",
+        "src/cuda_output_projection.h": "94d2a096a9ff0d63bec965e4ceb981eb7a3e932605e0896cbd2e656a85027547",
+        "src/cuda_qmm_contract.c": "e708fcff8714458ae7dd234e8d377a7466b3f1a443379d389751337c1f66f7a0",
+        "src/cuda_qsa_contract.c": "72cf1d02eb4b5738a1250f6c99d0ea2435792476edf3c54d601cebe3b2a4d748",
+        "src/cuda_qsa_score_contract.c": "f860e877781aae190b9155372bbc8d72675e3ba5833fda715a22d55688e8ea22",
+        "src/cuda_qwen_cycle.c": "d17b138be77d5b95658e1d371dd95e78e239e6bc9931b427707f7270145f0f49",
+        "src/cuda_qwen_cycle_contract.c": "8ae841108b648f65b8c40a735bf4e0f9b6607b3393867223035c2a6d5270e0d7",
+        "src/cuda_qwen_cycle_internal.h": "27a709040e42a2fb6e143e3bb53f445134166f0ab8e50f78952ab6f54a722858",
+        "src/cuda_qwen_execution.c": "6537935dfa3f30fabb5de01274a5d836c7544836c0cb4cf0cd12e9fc8db03a0e",
+        "src/cuda_qwen_graph.c": "f1aa14b203d7c26140ed12b02b4e83f702718ef652ab7236cbbf996d811ab393",
+        "src/cuda_qwen_graph_contract.c": "1a3942a6f580cc3555b41914fcbfa179fc373a648888186a95d5dd6745b64084",
+        "src/cuda_qwen_graph_internal.h": "bd71657cf97011b321307c48fa93b6a9e4355ba156931797e99f654ce7224985",
+        "src/cuda_qwen_graph_tables.c": "08e78c6c06f016d216fd848c0a5e7b32b47d98e062cae51e7d3b9fd670a04e24",
+        "src/cuda_qwen_session.c": "eeb4045752788ce7b862d307d0fbd7dd1603927d6a451175e6905ce2d896e432",
+        "src/cuda_qwen_state.c": "7a4b5631d86c9080ba0e47ef7d58061daffb221cde856767d2c5457b0ce5f240",
+        "src/cuda_qwen_state_contract.c": "087bc4dfc4317c08069d535547d23e86011d085237b13da2491698f4fd41a753",
+        "src/cuda_qwen_state_internal.h": "7dbf3ccca10388d9df6aa2fdb3746e81b787ed9b179e48cdfda2335f08272676",
+        "src/generation.c": "de5bed81b0e279c26c01fb4c76bf6a147464c98d6de1cc3c96879e58562632d8",
+        "src/row_tables.c": "99a1fc7f6c4c8a1a1c137f40c537d33f933e354e0634c42e6d1480c160d34b34",
+        "tests/attn_block_fixture.h": "7668d964133f1798eeacd43c98fabeb0465b23ab8dbb6395567601ff38ac4d66",
+        "tests/attn_layer_fixture.h": "fdaeb7e38d6affb9c32391992c12bd3645e85203d90ee229c0a9b7b7f20bd694",
+        "tests/cuda_graph_stub/cuda_runtime_api.h": "b847aed3a5fc3fa61a4a05759e83a6e3de8af349f4ff6f1de4e575fc4ae468df",
+        "tests/cuda_session_stub/cuda_runtime_api.h": "32d7c50bbd0caef6997da3131c94b9ef32e050212146862b3721bb3ef8dbc63e",
+        "tests/cuda_session_stub/runtime.c": "8a12f52d259e09b75ee584c7c99e6974ec4fb642b6b53b76c21c0c9dbb5ae0e9",
+        "tests/cuda_state_cycle_stubs.c": "447efb8431b738ea0734e840c4b342893a372e368e5a6f07be99265e7bea1140",
+        "tests/cuda_state_stub/cuda_runtime_api.h": "5edeff950eeca81764eeb5a2c394f997dde5fd89ac0535b1873490c83a2d421d",
+        "tests/prefill_storage_fixture.h": "0955a0beadcd4df8e68505de72ba40f70cc6c783efc0e15399675c36de3a87cd",
+        "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+        "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+        "tests/test_attention.c": "47e0d34982648ef65e5e9ddf12b5f369309d8604beaba1ce0761158d4fb502e5",
+        "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+        "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+        "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+        "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+        "tests/test_attn_multi_storage.c": "2d53ded68601d6cceeb90b26ef898f35df2b8662a59ac6130e6604db9d93cdf0",
+        "tests/test_attn_multi_storage_composition.c": "58127e58d4b5a429c5dabfb6e382dceff20f70eddc105c05a379ac31b629e086",
+        "tests/test_cache_extent.c": "8fd5f0d664e48f1f6410fe9a8dff7a4b89c37f99e219b691821523ad312795f3",
+        "tests/test_cache_pool.c": "273fce0ee50f089d50a5d1e0ed30422ee14a1018020da4f9ae199e9e001e1f83",
+        "tests/test_cache_storage.c": "3e536a01812eb2c60f274a01ed48a67edd0deb738aa6272dcaa0ecbff4a8b01c",
+        "tests/test_cuda_bench.c": "29d41ef389ecbf862aab87a8aaf5c7fb5d5f1b7563e9b36dd5f5fa833fb31a6e",
+        "tests/test_cuda_generation.c": "9c4d2980e7fc1906694f7170b7084a6d22017f3c7e32e947fa7ec24c90a6bf7f",
+        "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+        "tests/test_cuda_qwen_state.c": "c46b599729024f7a523e6b94ab6508083bd317b06fe4507f83bb195868ffea6a",
+        "tests/test_generation.c": "7f358d792a2135dd1a935499b79ed99c7f21b3d22b1032fe1c58a0f88b766ad3",
+        "tests/test_ple_pipeline.c": "cb1f89c68e519050bc3f0bad632ff5b4ea107b15fd19e850e53fb48feff96dc8",
+        "tests/test_prefill_layer_storage.c": "fc7c181a62f813425edc199bf906d7180b5da3fede2f9539f9589cead014622f",
+        "tests/test_prefill_storage.c": "16f00add87083b4d242405a7dc599f77f1a7296eeade5ec63d0257efd2cbbdae",
+        "tests/test_qsa_score.c": "f918114a9ccdcd8bae987d9fdbb4c0917b4db9d40a5650c41510b956604d7032",
+        "tests/test_qsa_storage.c": "5c2f00c9ba8e099dbf5f281d6edea50712b1982ad82270cd79ca0a7bf034e21b",
+        "tests/test_qwen_graph_owner.c": "c37ca7d421437551fcea4fad8c88616490bb6edebdddafeafb7de32dc99dabbd",
+        "tests/test_row_tables.c": "8e0e9ee15037e848a6b6c71868355ab66c4558f1722c101d4ce625d03316a54e",
+        "third_party/tensorfold-v061-path/manifest.json": "2da038a3ccd060553ae7dd95e89cb2533cbd0c2d15b4667cf4bdd21d1710823e",
+        "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "tools/check-dynamic-admission-original.py": "4ce9f5f3585cbfb74fbaf89c3c84a3aee5cda3e1cbcd936d8af0922edcf31409",
+        "tools/check-multi-storage-original.py": "0bfd7c94a877f21bdc9c79be0df3b80f4d7dab1b9e857e971a76b9ea08d5d372",
+        "tools/check-prefill-storage-original.py": "28e2ab410d1c8318676836ef892de4ee3a1b404a94610ddbe42125197026fa72",
+        "tools/check-qsa-storage-original.py": "cc064f45c99406f2776ef7f158d3c5d634d10780a6f19b645f3081cdc4ef585d",
+        "tools/cuda-bench.c": "832ad15e8a70a18b0d078a0f8d2eb4c18ab9f78f6e3c67c4f6688f805945ee52",
+        "tools/run-dynamic-cache-host.py": "dd2e409ae4bf612446dab7db4ecab3d960f438a4c82520e8d4b65576ec1a80a3",
+        "tools/run-multi-storage-composition-host.py": "6a92b0b277b7271815e5d7b6675114f65854a13c979548f7692d9e7139b62833",
+        "tools/run-multi-storage-host.py": "6bb79269bc5cf8685fde1051ffe02138ff0c3dd14485ab2998e16bc7b9b3e259",
+        "tools/run-prefill-storage-host.py": "1cd41798973cd0e3910fba7413b53f98a164a1363be2b31236851542aa4abe33",
+        "tools/run-qsa-storage-host.py": "897ae3882e20700e142bde907d4c0f234f68651e21424b328b1b7cb82aab4478",
+        "tools/run-qwen-multi-graph-host.py": "6ae52970c0ae7ca54288ec446e4e44f8e8beeba7df4602de80068f6e1cd9e6fc",
+        "third_party/pytorch-9186a08b2c-caching/AllocatorConfig.cpp": "c54938d0b03ef62786dbdf5d441c1b0df6b41079fada102059311cc72d8d4979",
+        "third_party/pytorch-9186a08b2c-caching/AllocatorConfig.h": "c41e7400e0ef4a464cb5aeeee128d308d6d4691ac91876257e7fbb035249d7c2",
+        "third_party/pytorch-9186a08b2c-caching/CUDACachingAllocator.cpp": "53e1b9ae36357051c458ad425dff7fd4394293a3a4bd5fe5e3bea35125ecb878",
+        "third_party/pytorch-9186a08b2c-caching/CUDACachingAllocator.h": "58bf419e7584e405f880ea1d07222e2101738f07e83a44572122f57d4c538c48",
+        "third_party/pytorch-9186a08b2c-caching/CachingDeviceAllocator.h": "7df9fa8884e235c85cef0ae32df3dc7376be935512a8e183a45a85c6c6ad39a4",
+        "third_party/pytorch-9186a08b2c-caching/LICENSE": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+        "third_party/pytorch-9186a08b2c-caching/source.json": "e80e6ff63a3a6c41b2756d53b3d8d0731daaaf584e024c271c5a71089e1db330"
+      },
+      "sources_unchanged": true,
+      "legacy_device_body_sha256": {
+        "kernels/cuda/attn_prep.cu:prep_row": "dad62a21eb08c959c6f40fe54d7d3dfad1d10fc41aaca23cddeb2c6948cc9623",
+        "kernels/cuda/attn_prep.cu:prep": "726b30aad9d55f2b352552e90b98e7f9f24f21cfb293ac977bb184ed78784f32",
+        "kernels/cuda/attn_prep.cu:prep_multi": "b1846ef13a59bf714adacfea4ba1f8432ee2c6e7d70cd21f897ed1c3e699d69c",
+        "kernels/cuda/qsa_score.cu:pool_block": "2df63b2efaf0a9670d5c2ad75dd8311fa1fc242d49b7e8487d087760b34404d0",
+        "kernels/cuda/qsa_score.cu:pool": "de0ad81db592de56a006c50fdc09261c57ad0541dd6fd2f9e80188a3065514c7",
+        "kernels/cuda/qsa_score.cu:pool_multi": "815eae051385178e27bcfb452814085187cd0f7a9ab454bf708d9e630450796c",
+        "kernels/cuda/qsa_score.cu:scores": "af87769cc418b0b163e62bfbb718949e02a0ff6f18b273d00e6624e613dae91e",
+        "kernels/cuda/attention.cu:chunk_row": "782296eb59a27198f8c043b73cc8dc9d8c34b4b066f941e616691254a93e572c",
+        "kernels/cuda/attention.cu:plan": "07914d1f0b00aed7ab1955b922a509583f244c78e50e69a5d918c2cf8682f0d2",
+        "kernels/cuda/attention.cu:chunks": "bb52e9c5e80cad260d68cce602aedaeeb7c239170e6979a37b925861483f2949",
+        "kernels/cuda/attention.cu:merge": "3a20e5d0d42bcc7a13b74f5eb096a5751c9115680699daddf6abe463fc136444",
+        "kernels/cuda/attention.cu:chunks_multi": "b6f174e3fe86abac7a857974d5dfe539ba6f6d743965c525bec958a00b6806b2",
+        "kernels/cuda/attention.cu:merge_multi": "622c4f122e0d6b89e5454db4db8143a06cb859bf365ff73615d3fc24332b69d5",
+        "kernels/cuda/attention.cu:plan_multi": "c37d866f5a8a63701c0891a620187f91f82f9fa012820268313c8dc2d2071668",
+        "kernels/cuda/attention.cu:gate": "13c9ebfc110061bc6e074be61e57a17d9a334e84c9b814ece43861c7db1af7a3",
+        "kernels/cuda/attn_check.cu:tile_control": "22f087f7b921550502cb2889174f667e6dfbae0b8da03b481b0f326a57b96d1b",
+        "kernels/cuda/attn_check.cu:check": "6049572f778cf3b477bfc655af398b2b6de9d84b15bc9ed37cb3eeb5d23fa088"
+      },
+      "legacy_device_bodies_unchanged_from": "6d9544b",
+      "legacy_runtime_sha256": {
+        "src/cuda_attn_block.c": "f82ecd8b5e746e4d6ef259e8a966a684e353372d49eea776a35c5569f6c31b53",
+        "src/cuda_attn_layer.c": "9679b31118c819f0ac032d4ca74c83a17a92d7b323d7aeb39cb852cbcffdbaaf",
+        "src/cuda_attn_block_multi.c": "4ebf864b1e6e5295bd153d18bdeac86caaaa017976f378aceb2e128f63527a4d",
+        "src/cuda_attn_layer_multi.c": "880c307732ccdab7fceb561c9e522615e4d5de95927ccb171915040e21d97a20",
+        "src/cuda_attn_multi.c": "64e655117f88fa0521dae2d5c7bdff30c632596f8ac5862a8137206069e3f526"
+      },
+      "legacy_runtime_unchanged_from": "c0dd5eb",
+      "focused_ctest_count": 15,
+      "exit_code": 0
+    }
+  },
+  "original_control_comparisons": [
+    {
+      "scope": "HOST frozen source control/admission only; no model, allocator, global memory gate, GPU, timing or numerical equivalence",
+      "binary_exit_code": 0,
+      "exit_code": 0,
+      "native": {
+        "scope": "dynamic-admission",
+        "logical_limit": 8192,
+        "physical_limit": 8199,
+        "prompt_tokens": 8184,
+        "outputs": 3,
+        "chunk": 33,
+        "needed": [
+          8192,
+          8192,
+          8193
+        ],
+        "resized": [
+          8192,
+          8199
+        ],
+        "version": 2
+      },
+      "original": {
+        "needed": [
+          8192,
+          8192,
+          8193
+        ],
+        "resized": [
+          8192,
+          8199
+        ],
+        "empty_cache_calls": 2
+      },
+      "frozen_source_sha256": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+      "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+      "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+      "original_ast_methods": [
+        "_grow",
+        "_make_room",
+        "_slot_for",
+        "admit"
+      ],
+      "binary_sha256": "434d974a0ae59faee4f050b2e8704aeefdb7b025e08b025c9fd60c28855d277f"
+    },
+    {
+      "scope": "HOST frozen source control/admission only; no model, allocator, global memory gate, GPU, timing or numerical equivalence",
+      "binary_exit_code": 0,
+      "exit_code": 0,
+      "native": {
+        "scope": "dynamic-admission",
+        "logical_limit": 8192,
+        "physical_limit": 8199,
+        "prompt_tokens": 8184,
+        "outputs": 3,
+        "chunk": 33,
+        "needed": [
+          8192,
+          8192,
+          8193
+        ],
+        "resized": [
+          8192,
+          8199
+        ],
+        "version": 2
+      },
+      "original": {
+        "needed": [
+          8192,
+          8192,
+          8193
+        ],
+        "resized": [
+          8192,
+          8199
+        ],
+        "empty_cache_calls": 2
+      },
+      "frozen_source_sha256": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+      "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+      "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+      "original_ast_methods": [
+        "_grow",
+        "_make_room",
+        "_slot_for",
+        "admit"
+      ],
+      "binary_sha256": "0a02aea23f9cdec3711a5f42e4cf48810b32acec04c0a5a279edb03ddfe5f97f"
+    },
+    {
+      "scope": "HOST frozen source control/admission only; no model, allocator, global memory gate, GPU, timing or numerical equivalence",
+      "binary_exit_code": 0,
+      "exit_code": 0,
+      "native": {
+        "scope": "dynamic-admission",
+        "logical_limit": 8192,
+        "physical_limit": 8199,
+        "prompt_tokens": 8184,
+        "outputs": 3,
+        "chunk": 33,
+        "needed": [
+          8192,
+          8192,
+          8193
+        ],
+        "resized": [
+          8192,
+          8199
+        ],
+        "version": 2
+      },
+      "original": {
+        "needed": [
+          8192,
+          8192,
+          8193
+        ],
+        "resized": [
+          8192,
+          8199
+        ],
+        "empty_cache_calls": 2
+      },
+      "frozen_source_sha256": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+      "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+      "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+      "original_ast_methods": [
+        "_grow",
+        "_make_room",
+        "_slot_for",
+        "admit"
+      ],
+      "binary_sha256": "27dd9bb6c782eefcced724c4b4cf6201d86b27a09e2a53eaf0ffbbdd56f49e60"
+    }
+  ],
+  "raw": {
+    "evidence/dynamic-session-host-r4/debug-0.log": {
+      "bytes": 697,
+      "sha256": "de2dca61dc124531f064b0167f2d7e6dbe527fb91d86bacb2de38b711127445c"
+    },
+    "evidence/dynamic-session-host-r4/debug-1.log": {
+      "bytes": 28071,
+      "sha256": "dbb3a6afae5849876f0888386cdb46996d5cc2a8c517eae79a6801d3ab26b11e"
+    },
+    "evidence/dynamic-session-host-r4/debug-2.log": {
+      "bytes": 39716,
+      "sha256": "fcd87e98a2822cb91d96f353ba7064e06908a107bb3480de0cce060fdc73e3f6"
+    },
+    "evidence/dynamic-session-host-r4/debug-3.log": {
+      "bytes": 72,
+      "sha256": "649ae7f500924bc2836a097d34acbc8ff4c0bf4c8bfcc8c25e5a792ed4d89c6b"
+    },
+    "evidence/dynamic-session-host-r4/debug-original/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/dynamic-session-host-r4/debug-original/native.stdout": {
+      "bytes": 4329,
+      "sha256": "9d3b168a8b2d8973e904f6420a87c415abf6540d06ac85a85db0d82375a3ebaa"
+    },
+    "evidence/dynamic-session-host-r4/debug-original/result.json": {
+      "bytes": 1020,
+      "sha256": "7b60ca1c4c674ff68d16fa8459319d23089c57f150a6c1d15136100783057a0d"
+    },
+    "evidence/dynamic-session-host-r4/release-0.log": {
+      "bytes": 703,
+      "sha256": "fdfb9f4aa451a3203e8af1569ff3522efe9f423af89d00c46d7bcc76e9c3a381"
+    },
+    "evidence/dynamic-session-host-r4/release-1.log": {
+      "bytes": 28071,
+      "sha256": "a270e484371ef89ce29c80130124de0049263e5f9518e19bc22c976e12d1c2aa"
+    },
+    "evidence/dynamic-session-host-r4/release-2.log": {
+      "bytes": 39800,
+      "sha256": "8c1b814c71ac0830972d125260bc1d6b23a2fab89c933ee1f0a106d4da90e44a"
+    },
+    "evidence/dynamic-session-host-r4/release-3.log": {
+      "bytes": 72,
+      "sha256": "649ae7f500924bc2836a097d34acbc8ff4c0bf4c8bfcc8c25e5a792ed4d89c6b"
+    },
+    "evidence/dynamic-session-host-r4/release-original/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/dynamic-session-host-r4/release-original/native.stdout": {
+      "bytes": 4329,
+      "sha256": "9d3b168a8b2d8973e904f6420a87c415abf6540d06ac85a85db0d82375a3ebaa"
+    },
+    "evidence/dynamic-session-host-r4/release-original/result.json": {
+      "bytes": 1020,
+      "sha256": "7e70d05375e3ee92da42f5c42d6e2cdeded54bda857d960bcf150a1ca92267ea"
+    },
+    "evidence/dynamic-session-host-r4/result.json": {
+      "bytes": 22341,
+      "sha256": "75ee44074bfb2cf0c35e334f94e0c3cad6aca2eec7fe1a40af3497e443cd090c"
+    },
+    "evidence/dynamic-session-san-r2/result.json": {
+      "bytes": 19703,
+      "sha256": "b6cdf0d4d0cc18bc441072efc6ee36f0e9254055be26d2ab4c86c3b225d6a2db"
+    },
+    "evidence/dynamic-session-san-r2/san-0.log": {
+      "bytes": 694,
+      "sha256": "a04ac766b2a8f94b2706f6e57cec2191c7de568150d74e4f850936ab53132462"
+    },
+    "evidence/dynamic-session-san-r2/san-1.log": {
+      "bytes": 28071,
+      "sha256": "8bfa0c0f69e8465ff27a3e746a9260fee051e8c43f6ffcf652cd81f455fcc205"
+    },
+    "evidence/dynamic-session-san-r2/san-2.log": {
+      "bytes": 39646,
+      "sha256": "21fec9e37b9b8824fe92994904b3d69e637ce224db8da323d8ee94021a19c79e"
+    },
+    "evidence/dynamic-session-san-r2/san-3.log": {
+      "bytes": 72,
+      "sha256": "649ae7f500924bc2836a097d34acbc8ff4c0bf4c8bfcc8c25e5a792ed4d89c6b"
+    },
+    "evidence/dynamic-session-san-r2/san-original/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/dynamic-session-san-r2/san-original/native.stdout": {
+      "bytes": 4329,
+      "sha256": "9d3b168a8b2d8973e904f6420a87c415abf6540d06ac85a85db0d82375a3ebaa"
+    },
+    "evidence/dynamic-session-san-r2/san-original/result.json": {
+      "bytes": 1020,
+      "sha256": "0e89a3fe2bc44173934ea643f4681d9f0a43324587f49b36e637f83e279437df"
+    }
+  },
+  "artifacts": {
+    "build/dynamic-cache-debug-dynamic-session-host-r4/CMakeCache.txt": {
+      "bytes": 18340,
+      "sha256": "980a6dbfeb736b12a1d079c017a9001e03f3f1042f39f14590576ac947848ed2"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cache_extent.a": {
+      "bytes": 5444,
+      "sha256": "b2872739bf7e559b3648aa3600bb886aa2b621baf699c776b0f684b34cb042b9"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cache_pool.a": {
+      "bytes": 18286,
+      "sha256": "ac7f8adb0afe50dd14387446cd02c3339401749250f8a07b712a39b1d151215a"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cache_storage.a": {
+      "bytes": 27468,
+      "sha256": "00aad9318d32f547b15b3a8c08ba44a7da55425356a3f3ce9f71de90803164c1"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_core.a": {
+      "bytes": 93752,
+      "sha256": "104bc22200c7133d18f655f13c69d176bb21d80872419e557798839129821a4a"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_attention_contract.a": {
+      "bytes": 14072,
+      "sha256": "00c924b69f12b3de6c4893ec37bee451d0037b3f4d32a8979ce138d4aff09237"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_attn_block_contract.a": {
+      "bytes": 76470,
+      "sha256": "fdf73e6878b5c30f25fea9e169e8addb07d718bb7586a8cc405436932b6bf286"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_attn_layer_contract.a": {
+      "bytes": 47446,
+      "sha256": "4cfa7b5650e39033302951f438e9ff44cfa75ac76743a3ea36fe58d4d25801c6"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_attn_multi_contract.a": {
+      "bytes": 46132,
+      "sha256": "841804b2f6e89ff5e08b51e0970bac6b12220bb8d357304f199c1efef78d162f"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_attn_prep_contract.a": {
+      "bytes": 12442,
+      "sha256": "5e9ddb7e28f75c4f52d2b0e78c2835800c35cda4f32ac9335c90cf55a1980359"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_embedding_contract.a": {
+      "bytes": 8668,
+      "sha256": "a57ca9cbd644c0363b6dab981da7665323bffb973cf53fd5325f9928420cf5e9"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_expert_contract.a": {
+      "bytes": 13746,
+      "sha256": "4d6480eeccfb117f63741ce9cd37afb286d922c61ffbedbeb86daae2dd1c0965"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_gdn_contract.a": {
+      "bytes": 23768,
+      "sha256": "26b65f3a6e9333c53ab6b4d9f034c86b3d0931d148480b969473c960691b21b6"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_gdn_cycle_contract.a": {
+      "bytes": 10310,
+      "sha256": "a40bab578b122083d5873ae54aac3f0f9af35e9a077a8daabd7d81954e45d5c8"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_gdn_io_contract.a": {
+      "bytes": 14734,
+      "sha256": "e8b8226d6f9196ecf2e6772d08baef02a66d9fac29cdb9fea5a74b971fbd5148"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_gdn_pending.a": {
+      "bytes": 21426,
+      "sha256": "27090d64e72b31a8a6568e7bee2d6dd28b480faa8fed5d94929f1331cdfd5017"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_gdn_round.a": {
+      "bytes": 18366,
+      "sha256": "68ac9136916ddd3d61182887b0370eda81508353c539df492217063ce7f78b15"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_gdn_tables.a": {
+      "bytes": 20922,
+      "sha256": "12fd83c26d22a38cec21321ad809f36432e1b9c00d8b9be3c0618f1b2381dfc9"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_gdn_tree_contract.a": {
+      "bytes": 31668,
+      "sha256": "def71375135906cf263467a991d04213f296ed191b89c6b190d7a1f8750af548"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_hc_contract.a": {
+      "bytes": 19574,
+      "sha256": "6d0b1648133a864d426c786e7bc8b778d1d64e1f742bd02b12dcc0b2ce338e68"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_hc_prompt_contract.a": {
+      "bytes": 16352,
+      "sha256": "4d3ad8ecf5255ad026db75632b022284433bb2bd597a9ec2fccd5f8d8598c4b0"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_hc_write_norm_contract.a": {
+      "bytes": 11058,
+      "sha256": "d993333ad53eb49a5760d2e5cd36a1b80f6376c5d66580292ed4953370687a0b"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_head_contract.a": {
+      "bytes": 11902,
+      "sha256": "fb2ec374b65d9ab4020fce0e2a6e59a4e3bb17e5fea5c4a40ee2d7255c7ef12f"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_linear_contract.a": {
+      "bytes": 27298,
+      "sha256": "d0e29dbafb8fcbd381fb2da84446af1125f27709fa6d3551431952ef1ab44487"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_linear_cycle_contract.a": {
+      "bytes": 32304,
+      "sha256": "66467d6626853d20fd6e971754fa67a88784f3b76a97bb4cd1126fd5d903166b"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_moe_contract.a": {
+      "bytes": 15782,
+      "sha256": "4aa5dfa918c9d4d39144628496b260490b72b8d5885497e7b210ee426ba1da4a"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_ple_contract.a": {
+      "bytes": 16934,
+      "sha256": "b039857690542b352347d97bbba6d35fae839f79ede4c2425978850cece1359e"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_qmm_contract.a": {
+      "bytes": 13332,
+      "sha256": "3c000d6bcba17976bfe45d7469daf8d08ab9567dcc4b5d155caf67daf68cdb3a"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_qsa_contract.a": {
+      "bytes": 26354,
+      "sha256": "da7f1b844e9ab3ce3cb8c8130a6fb4e797069f6b126b1676e84abef91331c8b5"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_qwen_cycle_contract.a": {
+      "bytes": 11720,
+      "sha256": "8ac434c949d1539c3f527a91f708897d8ca0dfc70018bc00d6887519d036eb9b"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_qwen_graph_contract.a": {
+      "bytes": 95658,
+      "sha256": "a3b3590c61baef3ac784f6ff5dfcd6d3bb7dc4dcee699b1a3bef3a99e34c3040"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_qwen_state_contract.a": {
+      "bytes": 19386,
+      "sha256": "4d30c2c39917efc73991cebc983a4f624e70e53837a551044a4bb10683f34d4e"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_sampling_contract.a": {
+      "bytes": 9374,
+      "sha256": "a6da4e0e67a5255c913f6730e23b4169237ad3e2d402ce8a44f9e2ee39a47f9e"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_cuda_window_shift_contract.a": {
+      "bytes": 16726,
+      "sha256": "681377507036ae98d75f64a0f4baf09f01db01722ac5b7de5bf7f0c4ce904b41"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_flow.a": {
+      "bytes": 24208,
+      "sha256": "71c88eb2c7c91fe7006ffed9fee3e849f8f3b3c0b17903e674277ed344470559"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_generation.a": {
+      "bytes": 35090,
+      "sha256": "54bd2f5f0958451e7b802caef1dd81bebcc59d9925c35748efa41877f606840f"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_inference.a": {
+      "bytes": 11116,
+      "sha256": "7db805ba84a16863524462a431890711470282377bdda29ec787fafee2e3de44"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_io.a": {
+      "bytes": 37324,
+      "sha256": "905087f00a9475bab0daabd5622b87a67aeb7ceaeb42136245591c9ff86435a1"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_io_pool.a": {
+      "bytes": 23826,
+      "sha256": "fb90ae8b4ce0af314ae10d38e204128b00a9ef6b61113b2bd8e9694ae571ea4e"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_pending_rows.a": {
+      "bytes": 25488,
+      "sha256": "d3547eacc93596d8db27fddac400cb22fcb31a8068d0216bc393f5cd0cbfa6dc"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_qwen_attn_weights.a": {
+      "bytes": 20230,
+      "sha256": "b2ee144618acca992bf3935c8629997318be8359e752907be3a225b1fae6775f"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_qwen_gdn_weights.a": {
+      "bytes": 18944,
+      "sha256": "1c349cad4a468b5254942f101e3ecd2530d804de8a5961fbfe098964a5be57b0"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_qwen_hc_weights.a": {
+      "bytes": 24502,
+      "sha256": "d899d1a94d62f66981f42b68af0a61323f7ace14d09e976c04b1dc5372d3f338"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_qwen_io_weights.a": {
+      "bytes": 12382,
+      "sha256": "3eb4664353b9e0dd04b435cbf1441eb1718ba1c4ddee924330bebae48548f60c"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_qwen_mlx_config.a": {
+      "bytes": 51776,
+      "sha256": "96290d12b2a8732b3a8cf0759428d9dcd4879ff50b4b0d8d0e03e49dd3c1ed8c"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_qwen_model_weights.a": {
+      "bytes": 29758,
+      "sha256": "deba3e1748035cfe5aa058fcfd570a6618787c53e007e651bfe4ea49fabb7100"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_qwen_moe_weights.a": {
+      "bytes": 19536,
+      "sha256": "079b58ef235b871e976f8a22aba2c538c0eb0bc21942bbe289f92705d18f7268"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_qwen_ple_io.a": {
+      "bytes": 6774,
+      "sha256": "63d7c03d10beb5dca5d1c8a4bcdae3d14b612da5fd009b27e6e0ac76902cc85a"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_qwen_ple_pipeline.a": {
+      "bytes": 43558,
+      "sha256": "65444ea26b12a35ba75ef4e48e39494ca344efb37898ae0c89f022370a429163"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_qwen_ple_weights.a": {
+      "bytes": 60400,
+      "sha256": "1086d647e712b6960f3fa010962074411a4e45be6d578c8661a0e74762608f44"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_read_ahead.a": {
+      "bytes": 27746,
+      "sha256": "a067c2dc2b6c636a5368560d6a005f89caac7a1e4cdbde40bcb704d5a43525eb"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_round.a": {
+      "bytes": 18018,
+      "sha256": "8dc9c7378709312e3b43445d1385cd1475d76d6f6525042a929653c953e4fcab"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_row_gather.a": {
+      "bytes": 19170,
+      "sha256": "7727d2ced682b934e7d668d8b709e3dbcd10c138965eb5993e3946754a8707d9"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_row_tables.a": {
+      "bytes": 15614,
+      "sha256": "701f95690ad294afa8c455d333edaca759754a555f74812f3aed9bd842cabfc8"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_sampling.a": {
+      "bytes": 23208,
+      "sha256": "0c7f2ad9dbd628035a5ba426f7ece7946a4e95aed076a0a13e329cc9d70afa3d"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_state.a": {
+      "bytes": 16432,
+      "sha256": "b7c294adba0df5b1a5094253e296a98ae3f4d6b18e458d40b78bf04a025457b0"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_wake.a": {
+      "bytes": 13688,
+      "sha256": "b0cccf4b24204324f70627dcaecc62a1c275fcfb3ffae8b84980b4d6a09b0e5a"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/liblie_weights.a": {
+      "bytes": 102620,
+      "sha256": "b1c237619e2ae1af487c2d011533ba46a9e41614cf3ff4a09e442f86a603845c"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-attn-multi": {
+      "bytes": 144840,
+      "sha256": "0c8b6b9003ababc8f7e71c1600ed551d5ab68f6d84047d46196024f106546c62"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-attn-multi-composition": {
+      "bytes": 314544,
+      "sha256": "dcf4000647ea9cb8a3b047ff5571b38ca4fdd2ce48d2bc13c9627c1fd1e9a46e"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-cache-extent": {
+      "bytes": 114840,
+      "sha256": "c5f85479ccaac3c4d27355c960e68b0c6d40ecfbbed2e473c2c689ff535442e8"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-cache-pool": {
+      "bytes": 43944,
+      "sha256": "c268a67710674f3dff2c4aa17a02f11bb1eeffc1e9e4a6c4c2982d314c129c29"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-cache-storage": {
+      "bytes": 80976,
+      "sha256": "2a2ecfc35a2d1707e33deb928c281ccbcc5912808e556411c385dca40013d19d"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-cuda-bench-owner": {
+      "bytes": 953008,
+      "sha256": "4311d02c1573dfc5f871bf116c48d542d58542c6b72845261a3efe69f617d44c"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-cuda-generation-owner": {
+      "bytes": 871376,
+      "sha256": "dce22ef289d039c95e95dc51923000589f242b06277c0dc93591a946d34f19be"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-cuda-state-owner": {
+      "bytes": 369624,
+      "sha256": "666ccb4bc4691a2cf84fcae3b9b8a566329add3a87fba5e3a238945a1bd5fa5e"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-generation": {
+      "bytes": 166808,
+      "sha256": "c02f7f5d2560e8044b90df473a6e4a4ba9fdc62709fcb0c26ddf55e5a0768b5e"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-ple-pipeline": {
+      "bytes": 895200,
+      "sha256": "434d974a0ae59faee4f050b2e8704aeefdb7b025e08b025c9fd60c28855d277f"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-prefill-layer-storage": {
+      "bytes": 310392,
+      "sha256": "562a2a7d59bc99e2c9fb6624b904cb9f2a72f1132b242e5714827f16ed3b6cb4"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-prefill-storage": {
+      "bytes": 134824,
+      "sha256": "b502a23f02ad587d0c3bbbb0cabdbe1ebe9a784fb0466e583a93256dfe07fb99"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-qwen-graph-owner": {
+      "bytes": 821240,
+      "sha256": "2389b087cb7c153ca554e9140b9c7f7d9998462be3a2c90e757e24be20b1bd23"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-qwen-session-owner": {
+      "bytes": 821504,
+      "sha256": "1f45f72e32ee5069896213953c8099e8df4c5d552578a1d3b138e828ead0f2e1"
+    },
+    "build/dynamic-cache-debug-dynamic-session-host-r4/test-row-tables": {
+      "bytes": 41536,
+      "sha256": "0c407caf6066b375ce20831f69cb7389d2ebb9f5fd9a7f353da128e3b42a4a2a"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/CMakeCache.txt": {
+      "bytes": 18492,
+      "sha256": "1bed7b791bf104a36f6702376af9cec47ba4bd53f4ed00e99eaea4fd112a38a2"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cache_extent.a": {
+      "bytes": 1620,
+      "sha256": "824db3c9f7f6261aceb2d2ae44ab72fc2b1721621a18030caf5d27156a50007e"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cache_pool.a": {
+      "bytes": 9094,
+      "sha256": "baa95f30ea8d4d0e70a6c91e6004cea5040300459dba90b1adb83def98e6696c"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cache_storage.a": {
+      "bytes": 17428,
+      "sha256": "987a9168643ecc2fec21b52f15a18424dc16377ed05b3702691acbf930e5ef1e"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_core.a": {
+      "bytes": 45808,
+      "sha256": "1803da7267ab069f82aa1bf4f06339aa838831e7e2e31b2cde71d938fee0c5d5"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_attention_contract.a": {
+      "bytes": 5672,
+      "sha256": "7a3858a2c210ae768e35fa8b069a1d561aafbf0d415bb1d428bb18f9e2f28473"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_attn_block_contract.a": {
+      "bytes": 26806,
+      "sha256": "c8b5ff090da3770296ceb9b6322ca0802c49417f43a78e26ff46834b04a2d120"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_attn_layer_contract.a": {
+      "bytes": 22422,
+      "sha256": "871fe622848fbd73100616d4010e0068620308d7bd6e1a3f8fa8b56462513651"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_attn_multi_contract.a": {
+      "bytes": 27676,
+      "sha256": "1dd16b15a4209c4411b61ac6b8435a97892fbbfcdad1ad75924b1043be8642c3"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_attn_prep_contract.a": {
+      "bytes": 5426,
+      "sha256": "47521ef6c78541ea75cda75198ab7409d6f780ed5c0cf84d129d856a59ba4325"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_embedding_contract.a": {
+      "bytes": 3972,
+      "sha256": "9fd01594615ea2a5ca4fba858e13156d2110a0bf04c1aebe4f4461090cbc0b6a"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_expert_contract.a": {
+      "bytes": 7250,
+      "sha256": "e0c6fa4f2b7d793c54da862d0522d9a7a9b2084fff5822f466009d1cee6767f5"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_gdn_contract.a": {
+      "bytes": 9640,
+      "sha256": "ebb8d9166b6dc16614035f3223b0d21f84f7c9220f6730f77a9fa43d03207873"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_gdn_cycle_contract.a": {
+      "bytes": 3062,
+      "sha256": "63fc5e7a97f6f8c973d6a4629bee9b5c5830e6060546156496c129ac09479680"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_gdn_io_contract.a": {
+      "bytes": 7318,
+      "sha256": "13b4e47e1a16bcd84061397868f23de29001c9bdfd58d0a82fae1ee61c253609"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_gdn_pending.a": {
+      "bytes": 9130,
+      "sha256": "1dccb583edddd5f95c8c05123b033326f19937551742d9c5d7e4385047f307bb"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_gdn_round.a": {
+      "bytes": 12310,
+      "sha256": "f88168d152f9764847233f47a19400008958bdca58aaabffe4d9771990bdc6c6"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_gdn_tables.a": {
+      "bytes": 10498,
+      "sha256": "866d18217027da90cf4c1abd91982f94531f36dc7516db2f09ce2b2b55d8a508"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_gdn_tree_contract.a": {
+      "bytes": 23028,
+      "sha256": "580c82ba17b31f81b9269f81a888dd5ac1b3753f5e6737f995dc069984d68489"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_hc_contract.a": {
+      "bytes": 9510,
+      "sha256": "721bbcc9d362cb7ff3aaf963e8170f6a5fac0d7a5989f760dc6edf9db2260a7d"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_hc_prompt_contract.a": {
+      "bytes": 11704,
+      "sha256": "ffe52f1d11df4fb5a32c82773f6f6caa8f8abf5e12909e8e860a814aa8c2d087"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_hc_write_norm_contract.a": {
+      "bytes": 4698,
+      "sha256": "bda92841cb953e13cad0c6db6fe039a002ed2220f7cbac9ea407b00d5c5a80d2"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_head_contract.a": {
+      "bytes": 3614,
+      "sha256": "1f22c2b2b37f546e1348cd223df4d8431a8dd55b6d76dce5850697bd7a710fce"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_linear_contract.a": {
+      "bytes": 9946,
+      "sha256": "0950d3d49fa844cd0182bf901db7744a1fcb35c4b0eb71a5f6d90e9e6a54f689"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_linear_cycle_contract.a": {
+      "bytes": 10688,
+      "sha256": "33bfaee331092e6e6aba4e64d5576c685d4e9df13f8c6f9f08ce47151c5cf838"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_moe_contract.a": {
+      "bytes": 5766,
+      "sha256": "63a02c26289a0e5fc1caa019c56981f02c8d75898ce3439897d4871f50f1303a"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_ple_contract.a": {
+      "bytes": 10382,
+      "sha256": "fdbcf46492a9c546c7307f57e1e7dc96f3c9a505fd3e1f1d577b2857544b29ab"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_qmm_contract.a": {
+      "bytes": 6404,
+      "sha256": "074f96d0ead11ca02616aba284ca9d37f707371f9f4997b1183e818e15dab98c"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_qsa_contract.a": {
+      "bytes": 12090,
+      "sha256": "76a0b7b5829f84c8d6e1302cb54f974b90465ebabb662305cc1b5ba1d72a4a9f"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_qwen_cycle_contract.a": {
+      "bytes": 3896,
+      "sha256": "ba0efea25def9e3b13abe6aa9cc3f243892904820da707457ec2b4fb3f04bbae"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_qwen_graph_contract.a": {
+      "bytes": 36706,
+      "sha256": "fbc14c28c1789b3facaaacb4975daa2163a9af08ac230b13d41ae31113bd00eb"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_qwen_state_contract.a": {
+      "bytes": 7346,
+      "sha256": "c6a35627e9f277f7b67e5407f1a865029872cdd4f045244cacaefd07709135a6"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_sampling_contract.a": {
+      "bytes": 3598,
+      "sha256": "2be24b68eb8cc49fcddfb75aaef1cdfeefe00c5a942ffd8e0296fbf1ecab69b5"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_cuda_window_shift_contract.a": {
+      "bytes": 9302,
+      "sha256": "e9cb3376723b75f67360318defcba65ea157f6f296c9e3094b16492e18ec5053"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_flow.a": {
+      "bytes": 11696,
+      "sha256": "3c813e3ed547b3605bdf89f8f13b764579392172e58e7980d9aecfa0a6b305e6"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_generation.a": {
+      "bytes": 17890,
+      "sha256": "da084edb83559f759e2afa6ef98a020dff4b8af83df99fb96c200cecda43a73e"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_inference.a": {
+      "bytes": 5172,
+      "sha256": "63ec671fcebcc240da43c751e75b0b1e859de4cf1ceb8e6069dc9d941461cac9"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_io.a": {
+      "bytes": 15300,
+      "sha256": "b7685b296f2afa4286774a15de62019aa96d85d5554db515b147e9ec49b0c440"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_io_pool.a": {
+      "bytes": 11474,
+      "sha256": "572eac6e25ace2f86df4c1004b4b005ba73140af1bcfb5c03d4d8561678bdfe8"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_pending_rows.a": {
+      "bytes": 20408,
+      "sha256": "c18b69879d0bc09b2a37abedc4e5978e7fb7ef4d5fe6aefbcbf7aabd73d6d416"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_qwen_attn_weights.a": {
+      "bytes": 11222,
+      "sha256": "ad5471cbef163ba2a36c21ab8209b1ce080e02fe355e4f06ab025c16629bbe20"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_qwen_gdn_weights.a": {
+      "bytes": 9320,
+      "sha256": "6983ff05b576d30b918e6150751fb0e6214cdab21465a5e261b8ece235b4a981"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_qwen_hc_weights.a": {
+      "bytes": 11814,
+      "sha256": "46874dab5b286eb5ad33d0011fabc327b750141a5f108a1492b5c91448718c9a"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_qwen_io_weights.a": {
+      "bytes": 4342,
+      "sha256": "8d8aafd80b230c3787eb228e8b7fa6d84e67f16764b485fdd296696066b9eb8b"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_qwen_mlx_config.a": {
+      "bytes": 33424,
+      "sha256": "5bee31c4e267adf544942522fe2203500861c4877f163e8e6334c88673192c93"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_qwen_model_weights.a": {
+      "bytes": 11374,
+      "sha256": "b37240db031d49bfdf9bc05977fe3b348c3e6c86fa5d4dc42d50e0d75e847cf7"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_qwen_moe_weights.a": {
+      "bytes": 10720,
+      "sha256": "f424f1cc792c36f5b26d12befff3a87771e473f20acfc6e0f9991cf240746b83"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_qwen_ple_io.a": {
+      "bytes": 1878,
+      "sha256": "15152b414a561196620b2c72e2a5aa093b0934cef9659996823039500ac8adfe"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_qwen_ple_pipeline.a": {
+      "bytes": 22046,
+      "sha256": "646e0a1ef5cebcc0f6dcf674e8b3fe69dfe262928c0e39e870d835387be63470"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_qwen_ple_weights.a": {
+      "bytes": 31560,
+      "sha256": "f60b739880eb55b0b82a8a22d37545092cad60c3eef98907d43245316fbb4a92"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_read_ahead.a": {
+      "bytes": 16818,
+      "sha256": "e0b112efe99e73276c514757349966af9541498c7d78e91ce55f798eaeebece6"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_round.a": {
+      "bytes": 7874,
+      "sha256": "01eee6f053d3aaf1c208969c678dc325b6670a5c4ede8874d501723ee51081d8"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_row_gather.a": {
+      "bytes": 9594,
+      "sha256": "c470436d3b35311ff8c3b32ba847cb044e321e76115fdd8919ca90ab1bbedb3d"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_row_tables.a": {
+      "bytes": 6686,
+      "sha256": "dafcf3696f6601959b86a039b24d9b437e4161821704050b81a5681c22f618e2"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_sampling.a": {
+      "bytes": 12176,
+      "sha256": "64039210e146394d38afeb1bcbbd85470664362219c434c0d6511dd45198d81c"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_state.a": {
+      "bytes": 7432,
+      "sha256": "5cfbfbfd28570fe4c9de96d6c0d7debf0af1db0d862a03a983294bb55a9e846d"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_wake.a": {
+      "bytes": 6400,
+      "sha256": "6d888a0b65f2303d4482852b09a2125d049e654b4bb71c0123bb053ee8f3bc03"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/liblie_weights.a": {
+      "bytes": 58436,
+      "sha256": "d7c1d2e49e887da2b9185365c8e36cfa8486a4aae4909c1be16505f71e4f6b86"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-attn-multi": {
+      "bytes": 77440,
+      "sha256": "9dfcbb73c816ff90762d8bc45a55481945b192ce8cbde16c14e35afe307e6c60"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-attn-multi-composition": {
+      "bytes": 147304,
+      "sha256": "a6ab9f6101206575554468f331dd22a71699d5072fc78ef5372f6d6edb6dafc4"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-cache-extent": {
+      "bytes": 56776,
+      "sha256": "232aa4dd9c0d5820a0c68533773a2fd3fbf100b39a007ee2bdf1221814be08e8"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-cache-pool": {
+      "bytes": 29248,
+      "sha256": "991b582103e109ad78ff79134cb8497c44e13f112640a3ad96d135d9c4212fec"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-cache-storage": {
+      "bytes": 51144,
+      "sha256": "eb62435d1951b0b1a78dcd9c4be843d6cb855fddaeb4cb432c97db8ebb479cbe"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-cuda-bench-owner": {
+      "bytes": 429592,
+      "sha256": "b8c8425fdb7f430f56757a5071634bb68bd8167d3df5b7225b156a75259309c9"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-cuda-generation-owner": {
+      "bytes": 386256,
+      "sha256": "6201eaf40d1f3c66461f86bb97b78c47e44165aa5d2c62e3e3bdde3d905209fb"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-cuda-state-owner": {
+      "bytes": 194792,
+      "sha256": "48e5bc27849b0728d5d8df931ef627f0c9c37e0729e100bfcd16634ea58fff37"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-generation": {
+      "bytes": 83184,
+      "sha256": "13357ef5439dd2a0f871c3f9fe43750167df57f9cc287a2664e64f6e9ef1280d"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-ple-pipeline": {
+      "bytes": 399456,
+      "sha256": "0a02aea23f9cdec3711a5f42e4cf48810b32acec04c0a5a279edb03ddfe5f97f"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-prefill-layer-storage": {
+      "bytes": 143512,
+      "sha256": "45e920cb16408ac21c4afa6b0fa6d5344d50d44d8d3e97723d89413a0d329d7d"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-prefill-storage": {
+      "bytes": 61384,
+      "sha256": "17e3994b0987c43d41afbe8baf70bf97f4f4bc89c97d2000a29adc03ec206805"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-qwen-graph-owner": {
+      "bytes": 360304,
+      "sha256": "212585ea1cf0a3b629516ce8b645416085ed38707c44af1c260da19466f4b188"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-qwen-session-owner": {
+      "bytes": 380016,
+      "sha256": "145c53109ade10b5c49c5107c6bddfea890f39e8c09c7bf3743cc3226db3c9ad"
+    },
+    "build/dynamic-cache-release-dynamic-session-host-r4/test-row-tables": {
+      "bytes": 28816,
+      "sha256": "0f33bfec71508082386970e66b0e20f1fbb6d706648e95312269e0aad2a8d6ea"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/CMakeCache.txt": {
+      "bytes": 18327,
+      "sha256": "386712d7c68f372c91baaaf78a4713875230cca6d6acfda7b8640ebf6d14b405"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cache_extent.a": {
+      "bytes": 10172,
+      "sha256": "99e5cb989dc98c9cd3a54548361df3059540f363109a4993acf50d75e61257bd"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cache_pool.a": {
+      "bytes": 190038,
+      "sha256": "def6cae54790e473a46620c0965b19679dec975a9b9efd45a7e5d39901c66131"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cache_storage.a": {
+      "bytes": 258284,
+      "sha256": "edddc3846b4ff3f4520045d67b37e61ca25f73f6d8ccfc7ec9461a3c37e115b5"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_core.a": {
+      "bytes": 755504,
+      "sha256": "b89ccef5447e9aa02737b125a19cc2155a0043e7e29c0a22d6dfe941f032b08c"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_attention_contract.a": {
+      "bytes": 104352,
+      "sha256": "2ddc3af6d0067444ec73291dc191404737a41ef56f0fa6387c835048c0cdd98e"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_attn_block_contract.a": {
+      "bytes": 426158,
+      "sha256": "b5e3014dc7b985b134148eb4fbdd6ef93bfd8edf89690a5b95d0715d9833c4bb"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_attn_layer_contract.a": {
+      "bytes": 327862,
+      "sha256": "0cf5a638a45706dd1b64db4846dc92fecd79a26553ba9ce713f762c083f066b2"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_attn_multi_contract.a": {
+      "bytes": 441884,
+      "sha256": "c50fd8b204b3134e2c9b38a76d6051dcb74b46255ad283184a8b2eb98311d284"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_attn_prep_contract.a": {
+      "bytes": 96258,
+      "sha256": "7e48abe664749ec55add929190d6c29b85f2a5093c99b7965af74083dde71ab1"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_embedding_contract.a": {
+      "bytes": 59164,
+      "sha256": "b18d9977bda68fa31742a69caa6e3aa3ed4db42e78a0b343c5b51ba16537d8d2"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_expert_contract.a": {
+      "bytes": 120650,
+      "sha256": "23d1f0a2cdcedd12638b2b2f7136b04b0f653c0d6d1ce97ae07076759245fdef"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_gdn_contract.a": {
+      "bytes": 140552,
+      "sha256": "fe8ea870d622c9cbb25d37887fb619eb472901fc45e50cf4cfb38ee715c5fa62"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_gdn_cycle_contract.a": {
+      "bytes": 20318,
+      "sha256": "05d6ab9298172697d6bbddbe49669ee62398d1aca3fcce07216b212141dfbe49"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_gdn_io_contract.a": {
+      "bytes": 89974,
+      "sha256": "291b1487185e2fa8e56074f21d841104f97d58edb7189237a238ef2bb6f1eb5d"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_gdn_pending.a": {
+      "bytes": 140970,
+      "sha256": "eac889cfd8baae85aa4d340b8afc72044bf9acfd098111d49a1d0ad283ef3c7c"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_gdn_round.a": {
+      "bytes": 102662,
+      "sha256": "f9bcad7adbb845258cc45e5913c24ba2f24d0ab91f56fc9df20994ac71c6dfbe"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_gdn_tables.a": {
+      "bytes": 140378,
+      "sha256": "c8fd26787a22260af4306409908254f526965686fbb0cd1885672be8bfd67531"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_gdn_tree_contract.a": {
+      "bytes": 244388,
+      "sha256": "0f510d0a747775e400d8d056a8867fbba4d519913aad20d83d3bfc3df543e974"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_hc_contract.a": {
+      "bytes": 186046,
+      "sha256": "0ed5f983f1b14f519ad1817c56e4e639310b4fd92d227fa7641a98a4b88bc766"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_hc_prompt_contract.a": {
+      "bytes": 96056,
+      "sha256": "3b42612add6f142fc8d2d16f41ed49c4d8ebb7482fa287f3e702fed0a46d8761"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_hc_write_norm_contract.a": {
+      "bytes": 49330,
+      "sha256": "a9a48253bb7cbb0320c690c30e5c70b983f26a36d44bcda92d1f1e50b8de6be1"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_head_contract.a": {
+      "bytes": 65422,
+      "sha256": "cb1180974f0432e0bf7b8ebb626f5cca4999c3d0be25d5206b6fac4bfd92832d"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_linear_contract.a": {
+      "bytes": 223122,
+      "sha256": "b1b2e55cebc2a40f23d97478d25614c0261afe60493abc715f788fb7a84fa17b"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_linear_cycle_contract.a": {
+      "bytes": 296120,
+      "sha256": "8fae7a027b387ed7ff8c05ee60dabba4fa25e3a4d4a6073105b0aca90d542ccf"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_moe_contract.a": {
+      "bytes": 120574,
+      "sha256": "bf81e2b0121a6c3bd704c65d64f1543e81c0ebef9df204b1faeb4275277b6ad7"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_ple_contract.a": {
+      "bytes": 141862,
+      "sha256": "cb94551eaa76f6ee43d0c71a1744bcce66a5cb5dc640607b9f7bed302e6d93b1"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_qmm_contract.a": {
+      "bytes": 105956,
+      "sha256": "63b18fecc66072c4517df6c9545a455f3e76ec152eca0dcb027e74d256e69b89"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_qsa_contract.a": {
+      "bytes": 198306,
+      "sha256": "aa3cf7be2a49d27cbbf8eea32240b5682643032568206e9bb191c65e523455b3"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_qwen_cycle_contract.a": {
+      "bytes": 23120,
+      "sha256": "d8b9275a7af90aab50a2c2dea5c7fc86b58c8d52e97d8d56987133641990bc66"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_qwen_graph_contract.a": {
+      "bytes": 638842,
+      "sha256": "6790c8f5b0079287213523a8dade9fb51e6685ecb5d6a491915c5bb0aca74e27"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_qwen_state_contract.a": {
+      "bytes": 128690,
+      "sha256": "7c5bc81af43baf0311648ef55347b905f865837dcf4b165ca4c59dbd926a98f9"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_sampling_contract.a": {
+      "bytes": 39270,
+      "sha256": "d27a65699748a00feff6f59fcfe85516fef4ab94f2d68083f2425ad43d6df036"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_cuda_window_shift_contract.a": {
+      "bytes": 128102,
+      "sha256": "b3c21c03bbb4d952a26573e1111bc03f24349ff11bd4340424591126b26a5826"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_flow.a": {
+      "bytes": 235448,
+      "sha256": "6ddc7210f063dce7d264bc47f03ba8898f2edf0c965ffe1fd9d91cc30a75ae8b"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_generation.a": {
+      "bytes": 282274,
+      "sha256": "3a6d9cba8046f9067e789b4ee563de1764375a4c89e2fbd0c90d7c2777ef1cfd"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_inference.a": {
+      "bytes": 72940,
+      "sha256": "208aae8f86258b9b0cf76ebe618e2090ab840246ebb886eeb5ceb8b5dd558e6f"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_io.a": {
+      "bytes": 292364,
+      "sha256": "cd85d3311ed8d801d8e5ef01f1e27b6f7a8f2f947286edb7f0e62a8f218602ef"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_io_pool.a": {
+      "bytes": 182402,
+      "sha256": "340406810038898a046ef38bf24e879e1c08b8f7724a9b3779a8ac87edc8a6b1"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_pending_rows.a": {
+      "bytes": 179936,
+      "sha256": "681282f33c17d15a8ae6b0202fc33c9f400b4dad2c36897f082781ec2b0b78a1"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_qwen_attn_weights.a": {
+      "bytes": 105574,
+      "sha256": "6d1f90e721409aeb4bd4f35577989a570bef5c79768f878847935f86163b3e1a"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_qwen_gdn_weights.a": {
+      "bytes": 115208,
+      "sha256": "c1708fb1610fd1d9ecfdfdf89d9e8763369da60caab080268481b8da71c745ff"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_qwen_hc_weights.a": {
+      "bytes": 139358,
+      "sha256": "3b0f1daeda270da599672d93979ff520eec8b00284638ed360361e5b002da2a1"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_qwen_io_weights.a": {
+      "bytes": 42910,
+      "sha256": "fa54778ef74b4aec6c0fae40f54cc3f125f8805bf14c2207ea3c958595219570"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_qwen_mlx_config.a": {
+      "bytes": 270768,
+      "sha256": "2fad813ab57a337ece1f68c23c1ed94e18b26675c6e2ad0dc2025ca75dc627e6"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_qwen_model_weights.a": {
+      "bytes": 172542,
+      "sha256": "1b4c6e661eaf131d29a6ff82e7d27e20dc65a9a9868ea62967623301bc5d9f84"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_qwen_moe_weights.a": {
+      "bytes": 99672,
+      "sha256": "a731f219716663a4ff9450374e522d104d2f9397a069f7328e1f9960840f5b7c"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_qwen_ple_io.a": {
+      "bytes": 16342,
+      "sha256": "5d4c556a060c155d6ba30c72ed557e29c083c4a991636013d9297911ba0acfd0"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_qwen_ple_pipeline.a": {
+      "bytes": 267734,
+      "sha256": "df627d37fc3da92307a9943cf429f69b893fe87c4a950c900f29774c32f0accf"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_qwen_ple_weights.a": {
+      "bytes": 393616,
+      "sha256": "7768d6ff46251b3c02ec1c2d5010503357122ceffa13def1b6d8d381138c7766"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_read_ahead.a": {
+      "bytes": 158826,
+      "sha256": "450a185c68924238aa43ac0dbce5be4f9d35d641a0a80d7373432d45d6979761"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_round.a": {
+      "bytes": 140810,
+      "sha256": "f008e4c5a66a6083e0048490350613a026c9967d845a492f53a528411cf45bdc"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_row_gather.a": {
+      "bytes": 115626,
+      "sha256": "70f399d94962da14bff8fb2b0a76f7b55a9ac203dfa71d919246640a61c11d44"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_row_tables.a": {
+      "bytes": 118182,
+      "sha256": "956ecf0dfbbbc2f141162bef8c0c261b0932d4fff96491c7f1c21eb303b33f3d"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_sampling.a": {
+      "bytes": 150256,
+      "sha256": "d9e8fc9f46c92cf306f22b2189e818ba466eacba898e7086c2f55d584a058020"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_state.a": {
+      "bytes": 113120,
+      "sha256": "07c3680c83214b46b207cff7630b603918044b3576db0a22e2a43529ca5e3d00"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_wake.a": {
+      "bytes": 49232,
+      "sha256": "2b6eceab25ee4f432adab8249ae1c8960e61839a712a9c79e3ab28537a3f5624"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/liblie_weights.a": {
+      "bytes": 628092,
+      "sha256": "baf3f4d271bc7bd779235f7169478a55fbe182d91a2d5d4dde4904a2886ce5eb"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-attn-multi": {
+      "bytes": 1088320,
+      "sha256": "2c552aac02961d352a48b2915aab63f1044fe8688a95783a386b9318e5bf593e"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-attn-multi-composition": {
+      "bytes": 2338352,
+      "sha256": "f4811de5fdbcabedd8e1e018b0c8df520edf992b3aadb6e77f7acf4508ffa6f9"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-cache-extent": {
+      "bytes": 864184,
+      "sha256": "31e7d1262b535560a1e167c20bb2c1062a469912253a6afda95c7dce295720a8"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-cache-pool": {
+      "bytes": 239856,
+      "sha256": "6bd743a08cf8d1eacf9b251e6c8f8bee34f8d325823b60083987855dbaa7c51e"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-cache-storage": {
+      "bytes": 432440,
+      "sha256": "dae00d79203593357b5ef9360aa078b38fb51eda23ce11362c72bbf2f64a5be6"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-cuda-bench-owner": {
+      "bytes": 6969080,
+      "sha256": "ad57f51a4a933e4781b7432be15517e1255199e95ce7f4c6c776e00fa424acc8"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-cuda-generation-owner": {
+      "bytes": 6440064,
+      "sha256": "f187b28f1392125afafd247aa13b0074b90428787532d581252793d9fd67cba6"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-cuda-state-owner": {
+      "bytes": 2423576,
+      "sha256": "640ac59b1a13febb86064dccb6ddbf567366c308c8e0fab9741027aa6b25f60c"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-generation": {
+      "bytes": 1039136,
+      "sha256": "39df36c93dbfecf766fceba46b0c4c624c134f690c2b7179e395fce5c9363208"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-ple-pipeline": {
+      "bytes": 6479008,
+      "sha256": "27dd9bb6c782eefcced724c4b4cf6201d86b27a09e2a53eaf0ffbbdd56f49e60"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-prefill-layer-storage": {
+      "bytes": 2370128,
+      "sha256": "c2db1d9f608f0941bd3833551ee13429703a33882f01676e722e067292404a6f"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-prefill-storage": {
+      "bytes": 991056,
+      "sha256": "b48bcc73654651e694c7f91940829b441e8b88452fc8ab2398f78b031de410fe"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-qwen-graph-owner": {
+      "bytes": 5940888,
+      "sha256": "3c8264798965640cb436a4bf51153154323df806714c160998bac0a9c52e9056"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-qwen-session-owner": {
+      "bytes": 5942032,
+      "sha256": "879b21bc790001776b19d9c18be277470838ddd58e48ddcc3fff6924a5a3c17d"
+    },
+    "build/dynamic-cache-san-dynamic-session-san-r2/test-row-tables": {
+      "bytes": 204088,
+      "sha256": "b38da4eeffec051c6c77704ebe68bbb7cd80ffa43f38bdb0488b8dce6a08e172"
+    }
+  },
+  "preparation": {
+    "evidence/dynamic-session-host-r1/debug-0.log": {
+      "bytes": 697,
+      "sha256": "ca4c887b7d6b4fb4602ed30793cd71c877e09904bbd2543b1ebf00558c665efe"
+    },
+    "evidence/dynamic-session-host-r1/debug-1.log": {
+      "bytes": 3327,
+      "sha256": "6d83fc7f3ffdf8a298fec92ced141c1854def8a8ceff670d70c591a1a1c3563d"
+    },
+    "evidence/dynamic-session-host-r1/result.json": {
+      "bytes": 17984,
+      "sha256": "50ea0a078a946d7b63b13b85212c9c7332d14ebfa04f52c1243b6dd00e833577"
+    },
+    "evidence/dynamic-session-host-r2/debug-0.log": {
+      "bytes": 697,
+      "sha256": "2f358c9b76f6a7ab3bd1d83ab7ce4c1f4f3bda028f6a0bf986edc484e4b1a477"
+    },
+    "evidence/dynamic-session-host-r2/debug-1.log": {
+      "bytes": 28071,
+      "sha256": "12fb68eae352ba4b2eb954badcc1b461d3145cdc42c0f092dc678a0d0912d5f6"
+    },
+    "evidence/dynamic-session-host-r2/debug-2.log": {
+      "bytes": 38842,
+      "sha256": "0837f2ab1086f0625d90fb4fbbcc60bff2574f1d1803ad4a1143e74cbafe7839"
+    },
+    "evidence/dynamic-session-host-r2/release-0.log": {
+      "bytes": 703,
+      "sha256": "ed4325a5fd242dcd29057b465e40004c759beb02850b5468e250ed076b9c44f2"
+    },
+    "evidence/dynamic-session-host-r2/release-1.log": {
+      "bytes": 28071,
+      "sha256": "fa6a9a2b533bb968db015abf4dd45c846ad2e40b7680aac358c18d46b5385260"
+    },
+    "evidence/dynamic-session-host-r2/release-2.log": {
+      "bytes": 38907,
+      "sha256": "ad0a78b6d9665b5bfd7c1dd32d2aec630aa1bd94a13079f3953198e8a362d0e1"
+    },
+    "evidence/dynamic-session-host-r2/result.json": {
+      "bytes": 20752,
+      "sha256": "7dc426bb731b00b66074a8863b565ceff8ae046528785bec47a0b5a3adedf861"
+    },
+    "evidence/dynamic-session-host-r3/debug-0.log": {
+      "bytes": 697,
+      "sha256": "3e2f8f2aab0439e02e3f36c26e7506597e8c4805a80bb6cf2137f599803f36c0"
+    },
+    "evidence/dynamic-session-host-r3/debug-1.log": {
+      "bytes": 28071,
+      "sha256": "e2752081e9ae6e037b13c81557a641896ea3f1c946e7d38d614f5e5d461ff51b"
+    },
+    "evidence/dynamic-session-host-r3/debug-2.log": {
+      "bytes": 39594,
+      "sha256": "6a3663428d3455f16f88765fe4c7d3e77bdb839ef3a6c5168943e0b0c60a265b"
+    },
+    "evidence/dynamic-session-host-r3/debug-3.log": {
+      "bytes": 72,
+      "sha256": "649ae7f500924bc2836a097d34acbc8ff4c0bf4c8bfcc8c25e5a792ed4d89c6b"
+    },
+    "evidence/dynamic-session-host-r3/debug-original/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/dynamic-session-host-r3/debug-original/native.stdout": {
+      "bytes": 4329,
+      "sha256": "9d3b168a8b2d8973e904f6420a87c415abf6540d06ac85a85db0d82375a3ebaa"
+    },
+    "evidence/dynamic-session-host-r3/debug-original/result.json": {
+      "bytes": 1020,
+      "sha256": "6753b16b65ae1ad77a91315202b26276e912b8a4e0f66cc5497923b338fec58e"
+    },
+    "evidence/dynamic-session-host-r3/release-0.log": {
+      "bytes": 703,
+      "sha256": "e3c48557c925fc7d249730274d0bc36a8edab534fccd7545a15e50933ad567a6"
+    },
+    "evidence/dynamic-session-host-r3/release-1.log": {
+      "bytes": 28071,
+      "sha256": "eeba68290d62c829ddb108735c74ce6275622cd13697fb1178207acf609c384d"
+    },
+    "evidence/dynamic-session-host-r3/release-2.log": {
+      "bytes": 39682,
+      "sha256": "402530e0e2d9765f6e2c1a3e3124b2859ed8b25a776583573e543e051f5a8b5c"
+    },
+    "evidence/dynamic-session-host-r3/release-3.log": {
+      "bytes": 72,
+      "sha256": "649ae7f500924bc2836a097d34acbc8ff4c0bf4c8bfcc8c25e5a792ed4d89c6b"
+    },
+    "evidence/dynamic-session-host-r3/release-original/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/dynamic-session-host-r3/release-original/native.stdout": {
+      "bytes": 4329,
+      "sha256": "9d3b168a8b2d8973e904f6420a87c415abf6540d06ac85a85db0d82375a3ebaa"
+    },
+    "evidence/dynamic-session-host-r3/release-original/result.json": {
+      "bytes": 1020,
+      "sha256": "138133c0019867c20cc0b09f352449de71c19b2e9047536b2d8f2c1ac7b99871"
+    },
+    "evidence/dynamic-session-host-r3/result.json": {
+      "bytes": 22341,
+      "sha256": "5cbef36f2da1dc252ccaa048b6ea6e0bd61610a428a333a22c9d64737f98303b"
+    },
+    "evidence/dynamic-session-san-r1/result.json": {
+      "bytes": 19703,
+      "sha256": "342a8924025a518494c38c7a62a4d417871348a94355fbccaf99000d6e1966c2"
+    },
+    "evidence/dynamic-session-san-r1/san-0.log": {
+      "bytes": 694,
+      "sha256": "b972e9950b9465d10606745eb2a7d3fdff4deb569be310b167fefa6c50c8eb33"
+    },
+    "evidence/dynamic-session-san-r1/san-1.log": {
+      "bytes": 28071,
+      "sha256": "c31ac01744a6c7f96c5b33f0bcafbd2ab68c37633e9cc4a3d2706d31e2ed539e"
+    },
+    "evidence/dynamic-session-san-r1/san-2.log": {
+      "bytes": 39543,
+      "sha256": "e9568d012ef304e827e2573cfcd43cef4f9379ae5b4b68510eeaf0369e89f790"
+    },
+    "evidence/dynamic-session-san-r1/san-3.log": {
+      "bytes": 72,
+      "sha256": "649ae7f500924bc2836a097d34acbc8ff4c0bf4c8bfcc8c25e5a792ed4d89c6b"
+    },
+    "evidence/dynamic-session-san-r1/san-original/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/dynamic-session-san-r1/san-original/native.stdout": {
+      "bytes": 4329,
+      "sha256": "9d3b168a8b2d8973e904f6420a87c415abf6540d06ac85a85db0d82375a3ebaa"
+    },
+    "evidence/dynamic-session-san-r1/san-original/result.json": {
+      "bytes": 1020,
+      "sha256": "d2befc53fc74c00b537d16b8cfeed4e2ae1bd04ccad4d1573aad4210466a8e2a"
+    }
+  },
+  "acceptance": {
+    "selected_in_c_bench_source": true,
+    "focused_host_ctest_executions": 45,
+    "original_ast_control_comparisons": 3,
+    "dynamic_cycle_creation_failures_per_configuration": 41,
+    "lsan_enabled": true,
+    "gpu_compilation": false,
+    "new_gpu_operator_or_model_witness": false,
+    "whole_algorithm_parity": false,
+    "whole_allocator_memory_gate_or_batch_equivalence": false,
+    "matched_pp_tg": false,
+    "actual_1m_fit_or_quality": false,
+    "reactive_speedup": false
+  },
+  "next": "Fresh leased ARM64/SM121 SDK and unchanged-original/native model comparison on current source; shared buffers/banks/transfers/global memory gate/converged batching remain.",
+  "exit_code": 0
+}

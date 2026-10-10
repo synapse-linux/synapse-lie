@@ -1,0 +1,30 @@
+{
+  "schema": "synapse-lie.attention-output-or-add-source-proof.v1",
+  "date": "2026-10-09",
+  "scope": "Selected 24-head, two-KV-head, NCH=5 quantized attention partial-output global head addresses; no GPU execution",
+  "original_ptx": {
+    "path": "evidence/attention-ptx-f61688ac-r1/original/_chunks.ptx",
+    "sha256": "23a1377df1c8f8ac72f97ef34e128913b5e838c9897da5686a6a895583cd06ff",
+    "row_chunk": "r1842 = row*5 + chunk (lines 4200-4201)",
+    "base": "r1843 = r1842*24 + kv_head*12 (lines 4202-4203)",
+    "first_two_heads": "r1844 = r1843 | (threadIdx.x >> 6 & 1); r1845 = r1843 | ((threadIdx.x >> 6 & 1) | 2) (lines 4204-4205)",
+    "other_heads": "r1846..r1851 use base plus ((threadIdx.x >> 6 & 1) | 4), |6, |8, |10, |12, |14 (lines 4206-4211)",
+    "byte_stride": "Each head is shifted left by 8 and multiplied by four bytes; the lane offset is ((threadIdx.x << 2) & 252)*4 (lines 4222-4240, 121-125)"
+  },
+  "native": {
+    "source": "kernels/cuda/attention.cu:584",
+    "source_sha256": "c715d88f1aff1ec81a0622258d403379cce885db6d5bf0cb177eecd85f3dadf2",
+    "ptx_sha256": "ab99c52e65a00425cd6d0f3751b9a646e58356409d205aa01f3c8d9fd285b4dd",
+    "formula": "float partial_o[((row*5+chunk)*24+kv_head*12+head)*256+(threadIdx.x&63)*4]",
+    "heads": "head=(threadIdx.x>>6)+2*j for j=0..3, plus 8 for the second vector when j<2"
+  },
+  "proof": {
+    "base_mod_4": "Both 24 and 12 are divisible by four, so base & 3 == 0 for every admitted row, chunk and KV head.",
+    "or_equals_add": "The two OR operands are in {0,1} and {2,3}; they occupy only the two low zero bits of base. Therefore base|operand == base+operand exactly.",
+    "remaining_heads": "The original already uses addition for the other head offsets. Native j and the plus-eight second vector cover the same 0..11 live heads exactly once per KV head.",
+    "byte_offsets": "Original head*256*4 + ((threadIdx.x<<2)&252)*4 equals native head*256*4 + (threadIdx.x&63)*4*4.",
+    "bounds": "For row<65535, chunk<5 and KV head<2, base+11 is at most 7864199, so the original signed 32-bit head index does not overflow."
+  },
+  "conclusion": "The original PTX OR instructions and native additive partial-output addresses are identical for the admitted selected geometry; the apparent first-two-head difference is not an output-address mismatch.",
+  "limits": "This proves only these global addresses. It does not prove generated shared-register mapping, numerical values, fault behavior, original/native full-kernel equivalence or throughput."
+}

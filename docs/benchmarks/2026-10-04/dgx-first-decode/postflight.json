@@ -1,0 +1,23 @@
+{
+  "scope": "Independent first-decode post-collection retirement/lease/reference/artifact verification; no model forward",
+  "started_ns": 1791074996212820451,
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_available": true,
+  "owned_identities_absent": 169,
+  "collector_absent": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "artifacts": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-first-decode-r1/release/test-cuda-forward-capture": "1580378ffcc525acfb27d45da80eae30940ce5b88a4f4414288345b041fb5d6b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-forward-norm-r1/release/synapse-lie-bench": "7b96b3066cc8d8b3def86aa77d20f68320f5a128add114871bb93db7121ca63a"
+  },
+  "archive_sha256": "183b43b7a77f700dcebbdf830e5a14c559e11e9096f2cb4f470c7151a05fecb1",
+  "ended_ns": 1791074996291602647
+}

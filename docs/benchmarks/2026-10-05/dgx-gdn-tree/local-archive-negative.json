@@ -1,0 +1,50 @@
+{
+  "scope": "Local raw-evidence corruption controls only",
+  "controls": [
+    {
+      "kind": "archive-identity",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/tensorfold-v061/verify-gdn-tree-archive.py",
+        "--archive",
+        "evidence/native-gdn-tree-collection-r2/download/evidence.tar.gz",
+        "--verification",
+        "evidence/native-gdn-tree-local-archive-negative-r1/archive-identity.json",
+        "--output",
+        "evidence/native-gdn-tree-local-archive-negative-r1/archive-identity-result"
+      ],
+      "actual_exit_code": 125,
+      "expected_exit_code": 125,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Archive identity differs"
+        }
+      ]
+    },
+    {
+      "kind": "member-identity",
+      "argv": [
+        "python3",
+        "-B",
+        "tools/tensorfold-v061/verify-gdn-tree-archive.py",
+        "--archive",
+        "evidence/native-gdn-tree-collection-r2/download/evidence.tar.gz",
+        "--verification",
+        "evidence/native-gdn-tree-local-archive-negative-r1/member-identity.json",
+        "--output",
+        "evidence/native-gdn-tree-local-archive-negative-r1/member-identity-result"
+      ],
+      "actual_exit_code": 125,
+      "expected_exit_code": 125,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "Archive member identity differs"
+        }
+      ]
+    }
+  ],
+  "exit_code": 0
+}

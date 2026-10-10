@@ -1,0 +1,25 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      "build/host-core",
+      "--target",
+      "test-hc-prefill-upmix-contract",
+      "test-hc",
+      "test-round"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "build/host-core",
+      "--output-on-failure",
+      "-R",
+      "^(hc-prefill-upmix-contract-cpu|hc-contract-cpu|reactive-round-cpu)$"
+    ],
+    "exit_code": 0
+  }
+]

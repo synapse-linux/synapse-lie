@@ -1,0 +1,26 @@
+{
+  "C17_reactive_State_ownership_changed": false,
+  "algorithmic_parity_accepted": false,
+  "base_commit": "b2097e060c28db84a26fbccf89e233d6ea2641f1",
+  "branch": "feature/dgx-spark",
+  "builds_tests_preparation_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-TRITON-F32-SOURCE.md",
+  "files": 18,
+  "frontend_Jinja_in_inference_conversion_denominator": false,
+  "kind": "source_only_checkpoint",
+  "local_evidence": "evidence/native-triton-f32-source-r1",
+  "non_use_scopes": {
+    ".157": "halo-r70-build-20261008-r1 ab7184848f6a512ed72f290ab44429002f10bbbef28d0447deaba9c1becd4d25 through build, collection/hash, independent full process-group closure, original five lease release and all four final notices",
+    ".161": "recall-yarn4-1048064-s77-ar-20261008-r1 57e76ff82c844e75b8c43990fea7a2cf7534b203801cfea6e459bd2aeefc9132 through full closure/release/all final notices"
+  },
+  "old_binary_qualification_applies": false,
+  "owned_hosts_tb_handles_leases_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "recorded_at": "2026-10-08T15:02:40.578862+00:00",
+  "schema": 1,
+  "source_ABI_layout_changed": false,
+  "source_audit": "third_party/tensorfold-triton-f32-source-audit.json",
+  "source_manifest_sha256": "a6a6516ede01347806129b87b6fb5013998db40cdba308a62dacc98598c90869",
+  "tests_deferred_by_owner": true,
+  "whole_changed_text_snapshot_bytes": 1245276
+}

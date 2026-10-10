@@ -1,0 +1,8 @@
+{
+  "capsule": "d5c9d839286d57a6",
+  "manifest": {
+    "tools/tensorfold-v061/collect-hc-check-rng.py": "f86a5746d1101c0d012299117046e33dee43dd24aaab4823f29feb695add7e98"
+  },
+  "archive_bytes": 3754,
+  "archive_sha256": "12dc05b6082563b68fcdd028593f7f4906aa507a727cefdfb463e9d81d799704"
+}

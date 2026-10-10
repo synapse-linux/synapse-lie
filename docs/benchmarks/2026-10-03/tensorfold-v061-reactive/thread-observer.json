@@ -1,0 +1,15 @@
+{
+  "supervisor": {
+    "pid": 1132370,
+    "start_ticks": 75702505,
+    "group": 1132370,
+    "parent": 1132369,
+    "state": "R"
+  },
+  "started_ns": 1791060476308153825,
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Read-only Linux task snapshot of recorded owned container init; no inference worker or GPU client added",
+  "samples": 10,
+  "ended_ns": 1791063535382515074
+}

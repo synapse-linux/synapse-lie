@@ -1,0 +1,80 @@
+{
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "configuration_build_ctest_sanitizer_remote_gpu_runs": [],
+  "current_goal_turn": "progress: complete native cold-loader and SDK serial client wiring in source",
+  "matched_performance_acceptance": false,
+  "metadata_commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "-m",
+        "-o",
+        "--exclude-standard",
+        "-z"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "original_model_numerical_parity": false,
+  "original_pytorch_pin": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "own_remote_handles": {
+    ".155": "NONE",
+    ".157": "NONE",
+    ".158": "NONE",
+    ".161": "NONE",
+    "Terminal Bench": "NONE"
+  },
+  "parent": "82badd35c4d7cc14e8ad2123c3259f542f35bdbd",
+  "previous_goal_turn": "progress: 82badd35 source checkpoint observed clean before changes",
+  "recorded_at_utc": "2026-10-08T00:57:23.161416+00:00",
+  "remaining": [
+    "exact original capacity formulas versus conservative native cold bound",
+    "separate-array mapping, shared frequency/parameters and partial-lock ownership",
+    "SDK capture/private pools and numerical launch/intermediate acceptance",
+    "installed CPU pow, tokenizer, Triton LSE and XGrammar integration acceptance",
+    "deferred grouped HOST/sanitizer/SDK/model and repeated matched long-context performance qualification"
+  ],
+  "resident_loader_execution_qualified": false,
+  "resident_loader_selection_in_source": true,
+  "schema": 1,
+  "scope": "source-only complete native GPU cold weight loading and client integration",
+  "source_bytes": 1192154,
+  "source_files": 33,
+  "source_implemented": [
+    "complete C17 native coordinator selecting GPU norm calibration before timed original Reader embedding",
+    "independent current/next ReadAhead queue domains, two-layer events and all typed GPU preparation",
+    "unused-key dropping, completed source retirement, touched-shard DONTNEED and original empty-cache points",
+    "mixer/head/draft reread, global RoPE and configured MTP ordering",
+    "deferred PLE mapping/page startup after concrete GPU constant checks, actual mapping snapshots",
+    "retained failed take retirement before read-worker joins and source parent unpins",
+    "successful recorded-event destruction without extra HOST compute fence and strict failed closure",
+    "all-group publication after checked cold closure and GPU calibration acceptance",
+    "SDK serial client selects queued native memory and native loader without CPU packing fallback",
+    "common plus maximum cold/serving admission with explicit conservative all-runs cold bounds",
+    "native cold-resource metrics distinguish original timed load, named gets and I/O workers"
+  ],
+  "source_manifest_sha256": "0064ce54a0d9a416164b4341f572a83d3d4c9c2621f402c434b26ad6f0263341",
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_algorithmic_parity": false
+}

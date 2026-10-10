@@ -1,0 +1,17 @@
+{
+  "exit_code": 1,
+  "command": [
+    "python3",
+    "-B",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-hc-prompt-historical-audit-r1/view/tools/tensorfold-execution-audit.py",
+    "--hc-check-rng",
+    "--output",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-hc-prompt-historical-audit-r1/audit.json"
+  ],
+  "ancestor_commit": "0867fc5",
+  "ancestor_auditor_sha256": "aa07cc4715367474f41b250476ae0b42bc18a89f0b52ac206c1a3b18304929a9",
+  "ancestor_build_sha256": "2301c1255894f19f9831cf758aaa5c0d61b6206f906745b9e87b9b6f48d8d28c",
+  "preceding_runtime_files_reconstructed": 183,
+  "changed_preceding_blobs_verified": 13,
+  "scope": "Complete historical gate in a separately reconstructed hash-verified source view; current source is not exempted"
+}

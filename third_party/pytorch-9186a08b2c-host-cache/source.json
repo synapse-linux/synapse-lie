@@ -1,0 +1,22 @@
+{
+  "upstream": "pytorch/pytorch",
+  "commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "scope": "Read-only original default pinned rounding/cache reference; no compiled dependency",
+  "files": {
+    "CachingHostAllocator.h": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/core/CachingHostAllocator.h",
+      "sha256": "2714f3ba9f4bd1785a80e89f9569fe1fc30b360c68b3137430ff20cf68d30036",
+      "bytes": 42672
+    },
+    "CachingHostAllocator.cpp": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/aten/src/ATen/cuda/CachingHostAllocator.cpp",
+      "sha256": "ff5d1578c1fd7f607b87bb57de41ff7e77cb3bcfac376fa7507f05b586093ae0",
+      "bytes": 10136
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/pytorch/pytorch/9186a08b2c12b534aa935ca92e3f94834939c06a/LICENSE",
+      "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+      "bytes": 3464
+    }
+  }
+}

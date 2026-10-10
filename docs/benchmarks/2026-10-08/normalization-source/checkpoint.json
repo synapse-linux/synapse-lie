@@ -1,0 +1,21 @@
+{
+  "C17_ABI_State_reactive_ownership_changed": false,
+  "base_commit": "50c9cca7a53638e1e70c2be371be7017974ba338",
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "files": 12,
+  "kind": "source_only_checkpoint",
+  "local_evidence": "evidence/native-normalization-source-r1",
+  "native_arithmetic_sequence_intentionally_changed": false,
+  "new_generated_math_correspondence_proven": false,
+  "owned_hosts_tb_handles_leases_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "recorded_at": "2026-10-08T15:13:23.407101+00:00",
+  "schema": 1,
+  "source_audit": "third_party/tensorfold-normalization-source-audit.json",
+  "source_manifest_sha256": "7731e02ac8128172c68b36ad7ada81bb0208353cc370f712a480f8ae7878d522",
+  "tested": false,
+  "tests_deferred_by_owner": true,
+  "whole_algorithmic_parity_accepted": false,
+  "whole_changed_text_snapshot_bytes": 861665
+}

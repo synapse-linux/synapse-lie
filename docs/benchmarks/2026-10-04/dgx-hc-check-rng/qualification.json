@@ -1,0 +1,169 @@
+{
+  "started_ns": 1791122309757010214,
+  "supervisor": {
+    "pid": 2607628,
+    "start_ticks": 81885850,
+    "group": 2607627,
+    "parent": 2607627,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7336b51df651e5b0",
+  "scope": "Private RNG/counter and GPU byte-layout diagnostic only; no model forward, self-check activation or performance acceptance",
+  "production_files_changed": 0,
+  "production_model_selection": false,
+  "exit_code": 0,
+  "errors": [],
+  "arms": [
+    {
+      "name": "build",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,subprocess,sys\nfrom pathlib import Path\ncap=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7336b51df651e5b0');source=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r2/source');build=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-check-rng-r2')\ncommon=['-O3','-g','-Wall','-Wextra','-Wpedantic','-Werror','-std=c17','-UNDEBUG','-D_POSIX_C_SOURCE=200809L',\n        '-I'+str(cap/'include'),'-I'+str(source/'include'),'-I/usr/local/cuda/include']\ncommands=[['cc',*common,'-fPIC','-c',str(cap/'src/cuda_hc_check_rng_contract.c'),'-o',str(build/'contract.o')],\n          ['nvcc','-O3','--fmad=true','-std=c++17','-arch=sm_121','-lineinfo','-Xptxas=-v','-Xcompiler=-fPIC',\n           '-I'+str(cap/'include'),'-I'+str(source/'include'),'-c',str(cap/'kernels/cuda/hc_check_rng.cu'),'-o',str(build/'rng.o')],\n          ['nvcc','--shared','--cudart=shared',str(build/'contract.o'),str(build/'rng.o'),'-o',str(build/'libhc-check-rng.so')]]\nfor sanitized in (False,True):\n    flags=['-fsanitize=address,undefined','-fno-omit-frame-pointer'] if sanitized else [];suffix='asan' if sanitized else 'ordinary'\n    commands.append(['cc',*common,*flags,str(cap/'src/cuda_hc_check_rng_contract.c'),str(cap/'tests/test_hc_check_rng_contract.c'),'-o',str(build/('contract-'+suffix))])\n    commands.append(['cc',*common,*flags,str(cap/'tests/cuda_hc_check_rng_equal_input.c'),'-L'+str(build),'-lhc-check-rng',\n                     '-L/usr/local/cuda/lib64','-lcudart','-Wl,-rpath,'+str(build),'-Wl,-rpath,/usr/local/cuda/lib64','-o',str(build/('equal-input-'+suffix))])\nfor argv in commands:\n    code=subprocess.run(argv).returncode;print(json.dumps({'argv':argv,'exit_code':code}),flush=True)\n    if code:sys.exit(code)\n"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-contract-ordinary",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-check-rng-r2/contract-ordinary"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-contract-asan",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-check-rng-r2/contract-asan"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "original-private-rng",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7336b51df651e5b0/tools/tensorfold-v061/probe-hc-check-rng.py",
+        "--original-root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+        "--library",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-check-rng-r2/libhc-check-rng.so",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-check-rng-r2/original-fixtures",
+        "--frozen-fixtures",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-prefill-upmix-qualification-r1/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-ordinary",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-check-rng-r2/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-check-rng-r2/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-asan",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-check-rng-r2/equal-input-asan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-check-rng-r2/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-memcheck",
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-check-rng-r2/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-check-rng-r2/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-initcheck",
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "initcheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-check-rng-r2/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-check-rng-r2/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-racecheck",
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-check-rng-r2/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-check-rng-r2/original-fixtures"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-synccheck",
+      "argv": [
+        "compute-sanitizer",
+        "--tool",
+        "synccheck",
+        "--error-exitcode",
+        "99",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-check-rng-r2/equal-input-ordinary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-hc-check-rng-r2/original-fixtures"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7336b51df651e5b0": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r2/source": 403
+  },
+  "compiled_source_manifest_sha256": "23096ea65eec20897a3df270436b6962a0392d5a9e7dc44476baf106acc77244",
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "47cb4bf8de7f3c88f57b8b4a0acafee61915a0f34a90988b75163ae6ec6eab85",
+    "test-cuda-hc-tiled-weights": "5f7b96d1b6463a7b3b73ea7ac15d45157ebd5d72a0a556c745575d0894b9fbc4",
+    "test-cuda-layer-guards": "4942d5c0b326bb73698fd6e9f64716826e57391f71459cb5cb501dd8d5db225e",
+    "test-cuda-forward-capture": "e28d0093f4474d467805f927d2851e1a83d382ee707c1d76742b85b8b14a3c79",
+    "test-cuda-qsa-score": "d04d29bfcbd681ff703de211596c86e450a2844dc423286f8c6887e53dfd015e",
+    "test-cuda-moe": "48c25fe10e73a402d6102af8d0c36b048fc34e9aec50fa85e4c9cb10467d3991"
+  },
+  "frozen_fixture_report_sha256": "9f7c511260fccdefa2c0cd44a25c5e9a37ea57f6f5f2f2d59463925c864bbdaf",
+  "free_disk_bytes_before": 2459856244736,
+  "candidate_artifacts_sha256": {
+    "equal-input-ordinary": "8d5d7c27c45b66bed698bfe9cd8f89b4664d2c5017124dade9c4c6f3811169f4",
+    "equal-input-asan": "254333642a97baab2bcd4c4be3015bb11d146e64256887d2c9205948a8e50253",
+    "libhc-check-rng.so": "31a7fa65cb8b4f477a0e121ef9c9a0f26f906a3724aa8e1f767613b22341e0dc",
+    "rng.o": "615183bbe4192516f76d2852e3031c1ed0c12c2422c9290f94f43f22d4b57456",
+    "contract.o": "fedc6972e59f2634fd8d14178fdfed053b0123954d135ea036be9fc06181858d",
+    "contract-ordinary": "11dddc5d497819e77a96d25866c9970ac692344ac9c5f2e0e8f73b1b2f8cb498",
+    "contract-asan": "71733a8431f8714feaba741a40d6da31cca5a520985f7eea4d19ef32183313e5"
+  },
+  "rng_fields_exact": 64,
+  "counter_transitions_exact": 64,
+  "packing_fields_exact": 6,
+  "frozen_original_fields_exact": 10,
+  "fixture_report_sha256": "1419841f5953172c067b5877c60314dc2b71671438900ae5a4bee9adc86ec731",
+  "fixture_files_verified": 141,
+  "all_fields_exact": true,
+  "sources_and_artifacts_preserved": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791122329271553783
+}

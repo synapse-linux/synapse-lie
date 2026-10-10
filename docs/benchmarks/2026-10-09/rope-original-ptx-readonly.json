@@ -1,0 +1,55 @@
+{
+  "schema": "synapse-lie.rope-original-ptx-readonly.v1",
+  "date": "2026-10-09",
+  "source_checkpoint": "5392f648f82701e64420bf036567bafaf3034907",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "host": "192.168.5.158",
+  "cache_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton",
+  "operation": "Read existing compiler metadata and PTX only; no build, GPU execution, model read or benchmark",
+  "connection_attempts": [
+    {"exit_code": 255, "result": "Local system ssh_config permissions refused the first invocation"},
+    {"exit_code": 255, "result": "Sandbox denied the network socket with -F /dev/null"},
+    {"exit_code": 0, "result": "Read-only SSH through reviewed network escalation; subsequent seven read-only SSH commands also exited 0"},
+    {"exit_code": 255, "result": "Later read-only native-binary presence probe timed out connecting to SSH"},
+    {"exit_code": 0, "result": "Presence probe retry found old 54544296-byte native binary; cuobjdump was not on PATH; no binary extraction ran"}
+  ],
+  "compiled_metadata": {
+    "backend": "cuda",
+    "arch": "sm121",
+    "triton_version": "3.7.1",
+    "enable_fp_fusion": true,
+    "enable_reflect_ftz": true,
+    "libdevice": "/usr/local/lib/python3.12/dist-packages/triton/backends/nvidia/lib/libdevice.10.bc"
+  },
+  "artifacts": [
+    {
+      "cache_key": "2BDTQOTP2CMSU2FZC3SYYNOF6RFHMZ4YWPWGZYFUW6YNN4V7UONQ",
+      "name": "_attn_prep",
+      "ptx_sha256": "26f435fc506f03257d65d203b543c03d02535cb4f516bb6481548a5373f0e041",
+      "metadata_sha256": "76c9cfcf64b50e26da704f06258c7d43fa552e1068ec97f2a17e8998f8fcab23",
+      "libdevice_sin_cos_exit_labels": 8,
+      "direct_sin_cos_approx_instructions": 0,
+      "sample_cos_exit_line": 637,
+      "sample_sin_exit_line": 1132
+    },
+    {
+      "cache_key": "AJNL4VQTOHU4Q2LGHSL723XVBW6ZJNSPX7DFHKJNHF2ZYXQODQMQ",
+      "name": "_attn_prep",
+      "ptx_sha256": "a2228d121b447161c9e566d427621ef1f691c16f085f1b322c34c9f0aac160f5",
+      "libdevice_sin_cos_exit_labels": 8,
+      "direct_sin_cos_approx_instructions": 0
+    },
+    {
+      "cache_key": "K3H4YTT3PQNAQ4KQ4FY7YJEGOHDGT6GMCEWIT5VAWPG6H7C3N3OA",
+      "name": "_pool",
+      "ptx_sha256": "681dd818c817e33c2867a3d77ea31b8d96c1444f4de4a0a47391dc2c3faa6173",
+      "metadata_sha256": "fca8e14696a348ba1f69f1e11e4cb9ac4f93306c150f56eeeb1dee1111e9e4aa",
+      "libdevice_sin_cos_exit_labels": 8,
+      "direct_sin_cos_approx_instructions": 0,
+      "sample_cos_exit_line": 435,
+      "sample_sin_exit_line": 948
+    }
+  ],
+  "finding": "These cached original specializations inline libdevice __nv_cosf and __nv_sinf with argument reduction; a direct sin.approx/cos.approx replacement would change the algorithm. Native rope_math.cuh calls sinf/cosf, but its current compiled instruction path, FTZ policy and numerical correspondence are not established by this read-only observation.",
+  "not_qualified": ["current native binary", "complete set of original specializations", "numerical equality", "throughput"]
+}

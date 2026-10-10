@@ -1,0 +1,71 @@
+{
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "configuration_build_ctest_sanitizer_remote_gpu_runs": [],
+  "current_goal_turn": "progress: shared native weight allocation, GPU source and typed preparation source",
+  "matched_performance_acceptance": false,
+  "metadata_commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "-m",
+        "-o",
+        "--exclude-standard",
+        "-z"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "original_model_numerical_parity": false,
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "own_remote_handles": {
+    ".155": "NONE",
+    ".157": "NONE",
+    ".158": "NONE",
+    ".161": "NONE",
+    "Terminal Bench": "NONE"
+  },
+  "parent": "12694687df2981c528c8688524f7b23a8d0109af",
+  "recorded_at_utc": "2026-10-07T23:33:00.802911+00:00",
+  "remaining": [
+    "attention, MoE and PLE GPU preparation consumers",
+    "full resident loader selection, current/next queue and two-layer event retirement",
+    "fine calibration / draft reread-selection / global original RoPE order",
+    "original capacity, mapping, partial-lock and capture semantics",
+    "deferred grouped HOST/sanitizer/SDK/model and repeated long-context performance qualification"
+  ],
+  "resident_loader_selection": false,
+  "schema": 1,
+  "scope": "source-only native shared weight allocator, typed GPU consumers and HC/GDN/MTP FC preparation",
+  "source_bytes": 1364590,
+  "source_files": 38,
+  "source_implemented": [
+    "native cached stream pools, registration tie ordering and record_stream event retirement",
+    "bounded reusable CUDA event tokens and explicit preparation worker borrows",
+    "whole checkpoint tensor / selected plane metadata for all six typed Qwen bindings",
+    "original named ReadAhead get and direct Reader GPU fallback",
+    "GPU HC ordering, GDN ordering and both MTP norms before FC projections"
+  ],
+  "source_manifest_sha256": "454a44be661d4044b6655527cbf0ff877531caa2e9a58a9cfcea3f10ead06841",
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_algorithmic_parity": false
+}

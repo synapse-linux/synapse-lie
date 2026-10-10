@@ -1,0 +1,115 @@
+{
+  "started_ns": 1791099489418237065,
+  "supervisor": {
+    "pid": 2209752,
+    "start_ticks": 79603815,
+    "group": 2209752,
+    "parent": 2209751,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/6671bda122c2f6e7",
+  "scope": "Equal-input actual original128K QSA query/pooled prefix/score replay; no model load, CPU forward, upstream-model parity or timing acceptance",
+  "exit_code": 0,
+  "errors": [],
+  "arms": [
+    {
+      "name": "build",
+      "exit_code": 0
+    },
+    {
+      "name": "actual-input-release",
+      "exit_code": 0
+    },
+    {
+      "name": "actual-input-asan",
+      "exit_code": 0
+    },
+    {
+      "name": "actual-input-memcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "actual-input-initcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "actual-input-racecheck",
+      "exit_code": 0
+    },
+    {
+      "name": "actual-input-synccheck",
+      "exit_code": 0
+    }
+  ],
+  "build_subdir": "cuda",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": 398,
+  "production_files_identical": 179,
+  "production_changes": [],
+  "reactive_runtime_preserved": true,
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "7c3ee215348a4e9da6e869032e46d5b4ed50cac58651bbfa76451b3eead66538",
+    "test-cuda-forward-capture": "5dacd0a419743177ac2fee7c4888a66336cbbd67a8b08b3cef484593b84344a1",
+    "test-cuda-layer-guards": "7244b218389307011dc73a7fcd71fe90fbe2383411f17bbffd166d3bf89923e3",
+    "test-cuda-qsa-score": "74884abcf2835e25ce3f29d8e1d0e9e290dbcaed8d61badea8fb92a0a8b2aee0"
+  },
+  "original_inputs_sha256": {
+    "layer-00-query.bin": "2de7203b89d932c9f3c6b2f6501be18ac1db21211c608e73e61b7bdd60062b23",
+    "layer-00-pooled.bin": "c6248a458efc55a1121f46fef801513befb38ee872c68193d5a88ffdb1a5a967",
+    "layer-00-scores.bin": "93b5764c4a71b700b2c0fa3004261e9342414ee3424fbf49548f9afe3da3c079",
+    "layer-01-query.bin": "8c9c011deeb160eab9a00914ac69bff30ba6f9b0b4a5910edd952691e7af33a2",
+    "layer-01-pooled.bin": "776382f16f6d18ec7653a25b5f1c33d41850730174abc6ba216fe7466dbee3cd",
+    "layer-01-scores.bin": "a4a4a3442bc3c5412f728a2ae5a54a985d098157a2258faad56ef60fbcfe27d9",
+    "layer-02-query.bin": "49ff205d1ed3c3cc16e254b8099cadc89384898d160a8b0f0e52e14637d04de5",
+    "layer-02-pooled.bin": "20cc3f1f3fcbf2fe4d11b6b80e669046c409999e0440062f8d774a8b893119da",
+    "layer-02-scores.bin": "b01db638484005323070fcf3349977f564ba358adaf4fde28137773c36a48e58",
+    "layer-03-query.bin": "0021d7ccd73bca818839189163be6cf4d3087f7d73f58d773b0cd8a877fc5efc",
+    "layer-03-pooled.bin": "f2425905086a764a3eb748acd3568cb0eef7712a4c443a3dad3b6a09b04c95be",
+    "layer-03-scores.bin": "14c57b7b3e5548058d368c9763bcc6702e4c0618391cf88260c47890d8dde56b",
+    "layer-04-query.bin": "ef8265672362f6b575730fc721b2f450a3bc80528951ec0bb3035014ad7eb8a8",
+    "layer-04-pooled.bin": "8316d4cfed35e7383f3abc9a4200d21ff8e2d01339864e6446162dd8cce0d216",
+    "layer-04-scores.bin": "82f54f9481bc4f7eb116ad779d4ede72b1011cc664312dc455610fd53e070bd7",
+    "layer-05-query.bin": "74797bd75e9a7f147ea3d3db2b70739c89c3030049330b4931a63a06777ba10c",
+    "layer-05-pooled.bin": "19fc9be5538c35ce9c002a1744f8c26709287ab06866b28a27525f7765594360",
+    "layer-05-scores.bin": "f2f7e36113f57d6f831201c3e7b6de218663853340a5784b5b05f3f9f59586a9",
+    "layer-06-query.bin": "7f00338c2658d735a414bc70ed75af9935611b221bce50b37f3a0388adcd680e",
+    "layer-06-pooled.bin": "4536b2f9de2cae085ad58971054f9c40204ea566b1881467deba1d4e273ecbdc",
+    "layer-06-scores.bin": "0cc7b862271dc15bc255da4bd7459928a26b6cf2cdf1114ae9db4fe87f04e73e",
+    "layer-07-query.bin": "bcd877ecd2956f98c54b53f51d28eb9eb5018acacf0c3be103c2fbf46fe9377d",
+    "layer-07-pooled.bin": "109d1576cdf73d40d7c964b62296537cd2fafc0975037d0885d6eefdf8550cfb",
+    "layer-07-scores.bin": "6d8a3c398a7bfa844fcdb6cb12cfc5f0585fa5db4fd54189300fc21fdf9f76aa",
+    "layer-08-query.bin": "a62e9bf3f155c9a954ee9c7a6bc8d553e55b1e8962faf130dc88cf475141ec80",
+    "layer-08-pooled.bin": "6f6218379c0e2c67f0deaa981c7db97743e86a4c8edf0b9c30919d29578987d0",
+    "layer-08-scores.bin": "523da097e0f3daa4cd51324a2fcc4fa5d5f7d56ece271385d6115944ff40cb9c",
+    "layer-09-query.bin": "9a5a98c1a913aa1cd6d2d297a7976867ab097d0931f10cfa920e148f9b1942c5",
+    "layer-09-pooled.bin": "1b95d61973d05153c19b8b9d72c9398522d42d61b66a6ff931a3cf3ad53107c8",
+    "layer-09-scores.bin": "9b3c8048e9b0c5df1b21ec2f034a2950ec68cefb23ad864f6a05c37e9ddb920b",
+    "layer-10-query.bin": "6ed2a23b4f474eb44c3ac4df666f1072b37453cf2f00c11f369982d487c92990",
+    "layer-10-pooled.bin": "e52ec531db05824ac9f4cf564cdbb00fff1f055d158ba3953a59f3d6b9ac7617",
+    "layer-10-scores.bin": "1541db39014c56507277b39c9db740a6f952155592e100e6521c3df4c3d3ddba",
+    "layer-11-query.bin": "cedf810254c81dd404c8c0164df8f9f9e6b3d704677bdaa3f0cf36d0f7f23a95",
+    "layer-11-pooled.bin": "8b32c19b30e984647ad443bfafbb162ad1b4f15ac2eb4f3a2e94d491f3a0d756",
+    "layer-11-scores.bin": "34e1d59cd1df16ad867558d5bd9e30780ed261ece59e519be54db027d2a3c200"
+  },
+  "actual_original_capture_controller_exit_code": 125,
+  "original_model_row_position": 131071,
+  "replay_position": 131072,
+  "complete_blocks": 32768,
+  "pool_stage": "No newly complete block; imported original pooled keys remain unchanged",
+  "selection_replayed": false,
+  "original_source_files_verified": 849,
+  "original_cubin_sha256": "6319c27fd36505b2e82c4e314fffb389e742ca89a58e42e7e60b62006c417d6d",
+  "actual_score_values_per_arm": 393216,
+  "artifacts_sha256": {
+    "test-cuda-qsa-equal-input-release": "b3e2f38b225a012394b1b4a8fdd55167cec66cb01b65336dbb64d1d22ca0c1bb",
+    "test-cuda-qsa-equal-input-asan": "722e2eb9e4f7baa0123b742e2b3460b3a49863560691889dfdaf8721481d2814"
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791099508353328304
+}

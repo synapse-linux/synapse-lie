@@ -1,0 +1,232 @@
+{
+  "branch": "feature/dgx-spark",
+  "commands": {
+    "debug-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-draft",
+          "test-sampling",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T19:39:54.575717+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "e5511a831dda7fcfa14b6ae733ec2ba030108ea048ae7ad8483400e11ec5d6b9"
+    },
+    "debug-build-r2": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-draft",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T19:42:56.519457+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "73de8ae6fbf30e4b6aa09c006115c9230f74590d208d540861caf051704a9f8d"
+    },
+    "debug-configure": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-dev-r1"
+        ],
+        "environment": {},
+        "started": "2026-10-06T19:39:49.172130+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "fbcff6fa3eaaac3122eb334c07f75e27d3f2a31d02f2ed4b4f805e264e550511"
+    },
+    "debug-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(keyed-sampling|original-draft-policy)-cpu$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T19:39:58.982606+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "be049af7d70c08afd410dcfbcc8ff391b0cc416333c2252e93da9ecdef915012"
+    },
+    "debug-test-r2": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(keyed-sampling|original-draft-policy)-cpu$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T19:46:57.569889+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "1828693c3251b0e1b8b7f11d03cb47b7422f7f453160d940cfd944ca4633a809"
+    },
+    "final-preserve": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "evidence/collective-draft-policy-dev-r1/capture.py",
+          "final",
+          "dev",
+          "san"
+        ],
+        "environment": {},
+        "started": "2026-10-06T19:50:23.195039+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "980e1e15ffc57818dbaa4914c48884093bbe88fef51a2ffddd7a26deffcabdf9"
+    },
+    "original-policy": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "tools/tensorfold-v061/check-draft-policy-host.py",
+          "--binary",
+          "build/collective-dev-r1/test-draft",
+          "--output",
+          "evidence/collective-draft-policy-dev-r1/original-policy.json"
+        ],
+        "environment": {},
+        "started": "2026-10-06T19:43:05.487706+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "0ec1c47a97fca27e3d80e836a4edbc8c479012baebf1c55ef73d91caf3383a9f"
+    },
+    "san-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "--target",
+          "test-draft",
+          "test-sampling",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T19:46:57.568683+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "e5511a831dda7fcfa14b6ae733ec2ba030108ea048ae7ad8483400e11ec5d6b9"
+    },
+    "san-configure": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-san-r1"
+        ],
+        "environment": {},
+        "started": "2026-10-06T19:42:56.518195+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "387cf60ad3a83dc0a34289eecb1885c2cd4e11fb9bb99ae369873d66c1898522"
+    },
+    "san-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^(keyed-sampling|original-draft-policy)-cpu$"
+        ],
+        "environment": {
+          "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "started": "2026-10-06T19:47:06.164652+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "7e5f2aa99e0ed690acab765244b2433c2352b4421fbbf247d778c534c1a06167"
+    }
+  },
+  "evidence": "evidence/collective-draft-policy-dev-r1",
+  "original_policy": {
+    "binary_sha256": "2fdf8a853ec0e41a0655b5a7aea529bd8092c82cce32fdf4823ab54e42086f08",
+    "bit_exact_confidences": 128,
+    "choice_frames": 64,
+    "full_algorithm_parity": false,
+    "gpu_candidate_extraction": false,
+    "matching_chain_frames": 8,
+    "matching_physical_tokens": 128,
+    "maximum_confidence_ulp": 0,
+    "numpy_version": "2.5.3",
+    "original_sha256": {
+      "engine/exact_sampling.py": "2c48ecd6ae129e5c08706cd7a1508893c0772e995914af1c02e4b5aa6053c8d8",
+      "families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b"
+    },
+    "performance_evidence": false,
+    "real_model_inference": false,
+    "schema": "synapse-lie.original-draft-policy-host.v1",
+    "scope": "unchanged original methods over symbolic residuals/completed candidate packets; HOST policy/sampling only",
+    "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788"
+  },
+  "original_policy_sha256": "c25232da2ead7b9048fdb4732254e31c10433598e69462a64c25c457d078dd35",
+  "qualification": {
+    "asan_ubsan_lsan_tests": 2,
+    "benchmark_request_selection": "AR",
+    "copy_index_producer": false,
+    "cpu_model_forward": false,
+    "debug_tests": 2,
+    "execution_allocations": 0,
+    "full_algorithm_parity": false,
+    "gpu_arithmetic": false,
+    "gpu_candidate_extraction": false,
+    "live_collective_draft_binding": false,
+    "local_bit_exact_confidences": 128,
+    "matching_physical_tokens": 128,
+    "maximum_observed_confidence_ulp": 0,
+    "new_completion_events": 0,
+    "new_workers": 0,
+    "original_packet_cohorts": 64,
+    "original_symbolic_chain_traces": 8,
+    "performance_parity": false,
+    "real_model_inference": false,
+    "remote_cuda_build": false,
+    "shared_model_platform_independent_c17_policy_consumer": true,
+    "unchanged_existing_sampling_layouts_behavior": true
+  },
+  "remaining": [
+    "original GPU candidate production and live collective draft/verification binding",
+    "copy-index producer, kept snapshots, partial cuts and constructor synthetic warm-up",
+    "prefix snapshot/restore, resume-tail absorption and pending-stream pressure",
+    "nondefault vocabulary and single-engine original branches",
+    "fresh source-bound CUDA build and integrated State/logit/stochastic/mixed/long-context/fault acceptance",
+    "matched repeated original/native performance comparisons"
+  ],
+  "schema": "synapse-lie.original-draft-policy-host.v1",
+  "snapshot": {
+    "artifact_files": 46,
+    "files": 69,
+    "manifest_sha256": "ef198b00aedfe6d2e8090c6540855bc872b1ac2f2b7f7d5efdc173fce4f5c5e9",
+    "source_files": 23
+  },
+  "source_parent": "3a1242dad84b3897f5c9632a738597229ab797ee",
+  "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788"
+}

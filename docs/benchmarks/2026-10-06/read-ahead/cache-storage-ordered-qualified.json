@@ -1,0 +1,383 @@
+{
+  "spdx_license_identifier": "MIT",
+  "scope": "Assemble separate original CUDA storage and native C17 HOST evidence.",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "source_sha256": {
+    "CMakeLists.txt": "54099446b8ce7aede9d7b44e674254e6e0decb55c974f61b8e9dbdb4e6a2d3e7",
+    "include/lie/executor.h": "b899e6d8334c466adb81bc5bbe6bd3c3696c32cce25046f57ddda828527ddfb7",
+    "include/lie/cache_storage.h": "3f92004219e6758ccb0bb345e239d06f812744b0313fb35c66431d7d587b1ffb",
+    "src/cache_storage.c": "01f0f74c56d8fe6b85e4fe181ede3e6a0c727b0d7c71b41748b7a535475ce0e3",
+    "tests/test_cache_storage.c": "3e536a01812eb2c60f274a01ed48a67edd0deb738aa6272dcaa0ecbff4a8b01c",
+    "tools/check-cache-storage-original.py": "6f4fbffa9cf2c16a0dcff4d312c9969acea714fb2e5ec2418b827b20232a7386",
+    "tools/run-cache-storage-host.py": "0bcb220ee87d1ffd49b32b6cdd46c7b17001ce8c21c0bf9dca3c8163e99f8161",
+    "include/lie/cache_extent.h": "1367709c67f0a66d6b1d4583d6efab61d9749012aca463c573056ac7d30cd84c",
+    "src/cache_extent.c": "d6f560f01af24ad1c9fa44e05ae6e5cd4ecb01a0cafa7f959744209651a3ba11",
+    "tests/test_cache_extent.c": "8fd5f0d664e48f1f6410fe9a8dff7a4b89c37f99e219b691821523ad312795f3"
+  },
+  "diagnostic_source_sha256": {
+    "tools/tensorfold-v061/run-original-cache-cuda.py": "22ba5f1cf865c71275e2f9271758bc14eb7122f924e2c969eaa39b142ca8cd9b",
+    "tools/tensorfold-v061/capture-original-cache-cuda.py": "fb9825a61d4d30e3db6449c201cdf12f78c5af23ff3dffa6eb8d931ac5c8e121"
+  },
+  "original_cuda": {
+    "capsule": "33d478da289f6057",
+    "result_sha256": "f0a4b695b26161ee203cf5991d897e82a14325b073049043cf7f16aa66e8c491",
+    "capture_sha256": "22947fc75b36e551490eb940913784c0dd6c877220156c18f565cac0f2560ed5",
+    "allocator_backend": "native",
+    "python": "3.12",
+    "cases": [
+      {
+        "mode": "ensure",
+        "needed": 257,
+        "kept": 251,
+        "capacity": 8192,
+        "version": 1,
+        "physical_payload_bytes": 138412032,
+        "cache_accounted_bytes": 138412032,
+        "dtype": "int8",
+        "source_operations": 288,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "grow",
+        "needed": 8193,
+        "kept": 8189,
+        "capacity": 16384,
+        "version": 2,
+        "physical_payload_bytes": 276824064,
+        "cache_accounted_bytes": 276824064,
+        "dtype": "int8",
+        "source_operations": 290,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "grow",
+        "needed": 131079,
+        "kept": 16379,
+        "capacity": 139264,
+        "version": 3,
+        "physical_payload_bytes": 2353004544,
+        "cache_accounted_bytes": 2353004544,
+        "dtype": "int8",
+        "source_operations": 290,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "grow",
+        "needed": 262151,
+        "kept": 131071,
+        "capacity": 262151,
+        "version": 4,
+        "physical_payload_bytes": 4429304064,
+        "cache_accounted_bytes": 4429304064,
+        "dtype": "int8",
+        "source_operations": 290,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "resize",
+        "needed": 8192,
+        "kept": 257,
+        "capacity": 8192,
+        "version": 5,
+        "physical_payload_bytes": 138412032,
+        "cache_accounted_bytes": 138412032,
+        "dtype": "int8",
+        "source_operations": 288,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "resize",
+        "needed": 8192,
+        "kept": 257,
+        "capacity": 8192,
+        "version": 6,
+        "physical_payload_bytes": 138412032,
+        "cache_accounted_bytes": 138412032,
+        "dtype": "int8",
+        "source_operations": 288,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "ensure",
+        "needed": 8192,
+        "kept": 257,
+        "capacity": 8192,
+        "version": 6,
+        "physical_payload_bytes": 138412032,
+        "cache_accounted_bytes": 138412032,
+        "dtype": "int8",
+        "source_operations": 0,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "ensure",
+        "needed": 257,
+        "kept": 251,
+        "capacity": 8192,
+        "version": 1,
+        "physical_payload_bytes": 232783920,
+        "cache_accounted_bytes": 232783872,
+        "dtype": "bf16",
+        "source_operations": 264,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "grow",
+        "needed": 8193,
+        "kept": 8189,
+        "capacity": 16384,
+        "version": 2,
+        "physical_payload_bytes": 465567792,
+        "cache_accounted_bytes": 465567744,
+        "dtype": "bf16",
+        "source_operations": 266,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "grow",
+        "needed": 131079,
+        "kept": 16379,
+        "capacity": 139264,
+        "version": 3,
+        "physical_payload_bytes": 3957325872,
+        "cache_accounted_bytes": 3957325824,
+        "dtype": "bf16",
+        "source_operations": 266,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "grow",
+        "needed": 262151,
+        "kept": 131071,
+        "capacity": 262151,
+        "version": 4,
+        "physical_payload_bytes": 7449283632,
+        "cache_accounted_bytes": 7449283584,
+        "dtype": "bf16",
+        "source_operations": 266,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "resize",
+        "needed": 8192,
+        "kept": 257,
+        "capacity": 8192,
+        "version": 5,
+        "physical_payload_bytes": 232783920,
+        "cache_accounted_bytes": 232783872,
+        "dtype": "bf16",
+        "source_operations": 264,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "resize",
+        "needed": 8192,
+        "kept": 257,
+        "capacity": 8192,
+        "version": 6,
+        "physical_payload_bytes": 232783920,
+        "cache_accounted_bytes": 232783872,
+        "dtype": "bf16",
+        "source_operations": 264,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      },
+      {
+        "mode": "ensure",
+        "needed": 8192,
+        "kept": 257,
+        "capacity": 8192,
+        "version": 6,
+        "physical_payload_bytes": 232783920,
+        "cache_accounted_bytes": 232783872,
+        "dtype": "bf16",
+        "source_operations": 0,
+        "observed_retirement": [
+          "k",
+          "v",
+          "ks",
+          "vs",
+          "index",
+          "pool"
+        ],
+        "complete_fields": 72
+      }
+    ],
+    "original_source_and_allocator_order_checked": true,
+    "native_cuda_storage_compared": false,
+    "actual_model_forward": false,
+    "retirement": {
+      "attempt": "original-cache-cuda-r1",
+      "supervisor": {
+        "pid": 875308,
+        "same_identity": false,
+        "missing": true
+      },
+      "recorded_exit_code": 0,
+      "ended_ns": 1791256536256333856,
+      "errors": [],
+      "arms": [
+        {
+          "name": "upstream-storage",
+          "exit_code": 0
+        }
+      ],
+      "container_inspect_exit_code": 1
+    }
+  },
+  "native_host": {
+    "controls": [
+      {
+        "configuration": "debug",
+        "focused_ctest_executions": 2,
+        "retained_original_comparisons": 36,
+        "new_ordered_failures": 72,
+        "result_sha256": "7989e523c11af9c5b7206eee1b0d4bc68a8b79556618f9c41f93ba37c62ddf0a",
+        "original_result_sha256": "719d877749b74aee20a5cd0509b693d428dbb9b57890e694fe23b6bc7cafa793"
+      },
+      {
+        "configuration": "release",
+        "focused_ctest_executions": 2,
+        "retained_original_comparisons": 36,
+        "new_ordered_failures": 72,
+        "result_sha256": "7989e523c11af9c5b7206eee1b0d4bc68a8b79556618f9c41f93ba37c62ddf0a",
+        "original_result_sha256": "91798d7681b371304dc3babd4448b177a6b76c79eaca9f729a977068c2c4699f"
+      },
+      {
+        "configuration": "san",
+        "focused_ctest_executions": 2,
+        "retained_original_comparisons": 36,
+        "new_ordered_failures": 72,
+        "result_sha256": "27c81ec4159f84b23990b389730bcfef82404e512d86f91b939b4be39468aecf",
+        "original_result_sha256": "e75ae17c7fbf845ebba791ed1f08abeda1817ea9216737663233258aed3207f5"
+      }
+    ],
+    "queued_copy_and_deferred_reclamation": true,
+    "no_group_fence_or_poll": true,
+    "close_drains_before_and_after_retirement": true,
+    "selected_by_model": false
+  },
+  "raw_metadata_sha256": {
+    "cooling.json": "d8540ac7143c623d23e4ce7399e150cfcf051f93281b50e51b3567b604bf36dd",
+    "reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "result.json": "f0a4b695b26161ee203cf5991d897e82a14325b073049043cf7f16aa66e8c491",
+    "capture/storage.json": "22947fc75b36e551490eb940913784c0dd6c877220156c18f565cac0f2560ed5",
+    "upstream-storage/command.log": "e15c26ba220a7015823bac0eb6e463eaa0326a120a3efe368283989399fd92e9",
+    "upstream-storage/observations.jsonl": "4039a8dd12666c675366796162993571336ba35af02b731e09f4adc54d135208",
+    "upstream-storage/result.json": "970421224b88ef46390603b04a163ccc75e9d61e77bc1ca0a385450cb42ced28",
+    "upstream-storage/start.json": "e88c9fb27aef603acbc9dee0de87bbb734f6167d52764c9ac37c330f386b8109"
+  },
+  "algorithmic_parity_accepted": false,
+  "performance_accepted": false,
+  "dynamic_model_qualified": false,
+  "open_gates": [
+    "Native CUDA allocator/memory gate and eviction",
+    "Dynamic state/graph/session selection and current DEVICE capacity publication",
+    "Original shared buffers/physical banks/whole transfers/converged batching",
+    "Fresh whole-model and matched uninstrumented performance"
+  ]
+}

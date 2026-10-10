@@ -1,0 +1,34 @@
+{
+  "schema": "synapse-lie.attn-normalization-ptx-readonly.v1",
+  "date": "2026-10-09",
+  "scope": "One retained TensorFold SM121 _attn_prep specialization; read-only PTX/cubin disassembly, no build, GPU execution, model read, or numerical test",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "host": "192.168.5.158",
+  "cache_key": "2BDTQOTP2CMSU2FZC3SYYNOF6RFHMZ4YWPWGZYFUW6YNN4V7UONQ",
+  "ptx_sha256": "26f435fc506f03257d65d203b543c03d02535cb4f516bb6481548a5373f0e041",
+  "sass_disassembly_sha256": "535ad7aeda8dd970336e6ed5a90e6c8ab01a496fb3e72538de23ef26302b8b6a",
+  "previous_hash_record": "docs/benchmarks/2026-10-09/rope-original-ptx-readonly.json",
+  "ptx_dataflow": [
+    "lines 174-248: projected BF16 squares, warp and two-warp reduction, final mean numerator in %r143",
+    "line 1019: dynamic head width 128 or 256 in %r144",
+    "line 1099: div.full.f32 %r145, %r143, %r144",
+    "line 1120: add.f32 %r146, %r98, %r145, with epsilon parameter %r98",
+    "line 1133: sqrt.approx.ftz.f32 %r147, %r146",
+    "line 1215: div.full.f32 %r22, 1, %r147; line 1240 reuses %r22"
+  ],
+  "native_source": "kernels/cuda/attn_prep.cu calls lie_triton_f32::inverse_rms_divide in kernels/cuda/triton_f32.cuh, spelling the same PTX-level division/addition/root/division sequence",
+  "original_local_square_sass": "Offsets 0x0350-0x0380 execute FMUL x1*x1, FFMA x0*x0, FFMA x2*x2, FFMA x3*x3 after the projected BF16 unpack; offsets 0x0390-0x0480 perform butterfly reductions 16,8,4,2,1. The PTX projected-value unpack and square-sum dataflow establish the x1/x0/x2/x3 source order.",
+  "native_square_correction": "kernels/cuda/attn_prep.cu previously used FMUL x1, FFMA x0, FFMA x2, then a separate FMUL/FADD x3; it now uses FFMA x3 as in the original cubin. Current native compilation and values are unverified.",
+  "original_normalization_sass": "UR11 originates from selected head width 128/256 at offsets 0x0100-0x0120 and UI2FP at 0x2750; UR12 receives the reduced square sum at 0x0520-0x0530; UR5 loads epsilon at 0x2c70. PTXAS scales numerator and denominator together by 0.25 when needed, uses MUFU.RCP for width at 0x2d60, UFMUL plus UFADD at 0x2dd0-0x2de0, MUFU.SQRT at 0x2df0, then MUFU.RCP for the root at 0x32d0. Trigonometric work is interleaved but does not own this square root.",
+  "command_exit_codes": {
+    "read_only_cubin_sqrt_disassembly": 0,
+    "read_only_cubin_reciprocal_disassembly": 0,
+    "read_only_ptx_search": 0,
+    "read_only_ptx_copy": 0,
+    "read_only_full_cubin_disassembly": 0,
+    "local_ptx_gzip": 0,
+    "local_probe_of_uncompressed_path_after_gzip": 2
+  },
+  "retained_failure": "A local rg/sed probe used the removed .ptx filename after gzip replaced it with .ptx.gz; shell exit 2. The subsequent zcat verification returned the previously recorded PTX SHA-256 and did not change the original artifact.",
+  "acceptance": "PTX and original-cubin preparation normalization/local-square contraction for this specialization are source-mapped; current native SASS, BF16 values, State/logits/tokens, and performance remain unverified"
+}

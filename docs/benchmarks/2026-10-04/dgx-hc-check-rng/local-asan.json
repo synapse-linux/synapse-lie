@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "evidence/native-hc-check-rng-cpu-r1/contract-asan"
+  ],
+  "exit_code": 0,
+  "asan_options": "detect_leaks=0:halt_on_error=1",
+  "ubsan_options": "halt_on_error=1:print_stacktrace=1",
+  "scope": "Local ASan/UBSan only; ptrace prevents LeakSanitizer. Dedicated-container qualification requires detect_leaks=1."
+}

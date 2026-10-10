@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "scope": "Complete original GDN tree/replay source fidelity, CPU metadata and native SM121 compilation only",
+  "complete_numerical_body_equal_after_guard_removal": true,
+  "original_dispatch_and_rounding_flags_verified": true,
+  "local_focused_ctest_suites": 3,
+  "local_tests_per_suite": 5,
+  "contract_geometries_per_run": 297,
+  "contract_refusals_per_run": 153,
+  "source_mutation_refusals": 6,
+  "public_cxx_header_exit_code": 0,
+  "local_sanitizer_leak_detection": false,
+  "dedicated_sanitizer_leak_detection": true,
+  "remote_attempt": "native-gdn-tree-build-r1",
+  "source_capsule": "5d28654e6f10704b",
+  "remote_arms": [
+    {
+      "name": "cuda-build",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-contract-ordinary",
+      "exit_code": 0
+    },
+    {
+      "name": "cpu-contract-asan",
+      "exit_code": 0
+    }
+  ],
+  "remote_controller_exit_code": 0,
+  "remote_collected_files_verified": 15,
+  "remote_collected_files_sha256": {
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/cpu-contract-asan/command.log": "9b63ac90705b2caa44025aba1fb3aa1ef17e79f4e05c8b89e1c0c5cbe84db81c",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/cpu-contract-asan/observations.jsonl": "ddceb026c87873afddf5222072e4eda0f08188eaa950f699820fdcac12d62218",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/cpu-contract-asan/result.json": "28ea75a97287e33ad9b7b211c9489dd4bb9e24236728bf486a243805904e427a",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/cpu-contract-asan/start.json": "3ce064bf34a604f1a40d934e1ecca182d7910c96a5b374a5fa533aa254f21b05",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/cpu-contract-ordinary/command.log": "9b63ac90705b2caa44025aba1fb3aa1ef17e79f4e05c8b89e1c0c5cbe84db81c",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/cpu-contract-ordinary/observations.jsonl": "04c73531f671933a6c605bc2f9fac8b2ea50874bed1c63d9e1ffc23eceef6017",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/cpu-contract-ordinary/result.json": "edb80372dd25e9fba49bf202febce265785b711b5b8c9be1ddada778ea8f49d8",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/cpu-contract-ordinary/start.json": "d7fa2acfea8dc85833db8fe5c9b89688bec29478e4fc0bb785a64b232630b8a7",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/cuda-build/command.log": "53b117cf56867f5d862d2efe504c83daecf8cda54873197aa0a55bec9250e7eb",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/cuda-build/observations.jsonl": "a49aac5643090d83c5c1e1184d0e7d930c5520fce7996680c8c9cbbc96c1bbdd",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/cuda-build/result.json": "e899ff4265011aa2e57bbc5898d65b7f9c80cf62d04f409e76044983533c2ea0",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/cuda-build/start.json": "3f1da9aaa703660ea1b4f3c6c47f0c6d724bb68b15f8608e929acb057a7be689",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "evidence/native-gdn-tree-build-r1/read-r1/raw/result.json": "6d6472a269d26658f776b9b9f46a807d65bc93ab7c95a704e71f49abafab6073"
+  },
+  "source_sha256": {
+    "include/lie/cuda_gdn_tree.h": "98cdd65cb45b694e652eea396a5101145c9c69b4c9d7c110dab2de3189b5bf08",
+    "src/cuda_gdn_tree_contract.c": "bc4e80c62e96a6fb75a234ab1e4c2cd29ebd5d5323b24ea569af5a818982ace3",
+    "kernels/cuda/gdn_tree.cu": "b2ab6ea935565bab192154efd77d85c4f539d2a53ad8a835fa32a9d1801736cb",
+    "tools/import-gdn-tree-kernels.py": "a37bc97c5eebabcc84acace97c2d65e04204bf6e81cfd6f0b7439ff52ee3186b",
+    "tests/test_gdn_tree_contract.c": "5b46eac6ac14a7e2aa7b491b7e01b347cd61a1aece6b9f441c7ea114a56afd35",
+    "tests/test_gdn_tree_source.py": "b8822d6e6cf706af435fe22902ad6ee61b28111d2ec5b485a43a2ba32bfb7fbc",
+    "CMakeLists.txt": "0bba68be5747adbdcbbf27798aa3529de5c4431900053ca34354bc7152519344"
+  },
+  "candidate_artifacts_sha256": {
+    "libgdn-tree.so": "790d0d3fdb1f437cfcc6771b909c5f9bd6c5de1eaa1e5fd2c22e8f0954e8fba1",
+    "tree.o": "469d48fc00e8658d35daea2f9a522640e78e75331747e8a8fa598baf9b87f448",
+    "contract.o": "4eebfc90d7d74d0fdf030cd16eaebea54f3ccd376bc64e23f794515f2894c7f6",
+    "contract-ordinary": "a938f76ac0ee331cedc6781d955a671c96de6f76112f61abc81cdaa2c38384b6",
+    "contract-asan": "295fbcc13ae8c3fbbe8451b0c5581748f3f4693e8ea61932026d425664657094"
+  },
+  "qualified_artifacts_preserved": true,
+  "original_source_files_preserved": 849,
+  "preceding_source_files_preserved": 437,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free_at_build_postflight": true,
+  "supervisor_absent_at_subsequent_status": true,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "gpu_numerical_run": false,
+  "numerical_qualified": false,
+  "production_model_selection": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "initial_signature_import_exit_code": 1,
+  "initial_public_receipt_export_exit_code": 1,
+  "remaining": [
+    "GPU original/native output/state and guard comparison",
+    "CUDA Graph and all CUDA sanitizers",
+    "Original front/back/prefill and multi attention dispatch",
+    "Owner sealing/accepted-row banks/pending-state publication",
+    "Batching/context growth/PLE read-ahead and graph selection",
+    "Full-model and final broader numerical/performance gates"
+  ],
+  "receipt_sha256": {
+    "local-host.json": "61cf6e7c634b306b4168389c4e74c51ed502d62d01b2cc257695705af0bc5e11",
+    "native-build.json": "6d6472a269d26658f776b9b9f46a807d65bc93ab7c95a704e71f49abafab6073",
+    "source-capsule.json": "a0a26564d34136b4e6efc4588fa35a824d835303de23e618cc867942e86ac526",
+    "terminal-status.json": "3e8d44820ca8b9b117d61886e0d381f44226ef2fe37154793b0bd3c9afbd983b"
+  },
+  "exit_code": 0
+}

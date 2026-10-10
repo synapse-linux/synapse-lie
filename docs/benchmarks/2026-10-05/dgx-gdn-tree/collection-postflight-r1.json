@@ -1,0 +1,91 @@
+{
+  "started_ns": 1791156498520821940,
+  "supervisor": {
+    "pid": 3326638,
+    "start_ticks": 85304728,
+    "group": 3326637,
+    "parent": 3326637,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "postflight": true,
+  "production_model_selection": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/5d28654e6f10704b": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a6e9482b97a3a69d": 6,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cca4e1b0dc689520": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source": 437
+  },
+  "actual_controls": {
+    "ordinary": {
+      "exit_code": 0,
+      "cases": 142,
+      "passes": 1420,
+      "fields_exact": 20660,
+      "bytes_compared": 3279733520,
+      "command_log_sha256": "7837f3548a06a56718213585b12414c30a08e55d91f3fd721f2c676e3b2145e7"
+    },
+    "asan": {
+      "exit_code": 0,
+      "cases": 142,
+      "passes": 1420,
+      "fields_exact": 20660,
+      "bytes_compared": 3279733520,
+      "command_log_sha256": "7837f3548a06a56718213585b12414c30a08e55d91f3fd721f2c676e3b2145e7"
+    },
+    "memcheck": {
+      "exit_code": 0,
+      "cases": 142,
+      "passes": 1420,
+      "fields_exact": 20660,
+      "bytes_compared": 3279733520,
+      "command_log_sha256": "6911c4d6f59b693979526b2a42c6afb9afa1dbf60303b00a1a35bea7c5d90f1f"
+    },
+    "initcheck": {
+      "exit_code": 0,
+      "cases": 142,
+      "passes": 1420,
+      "fields_exact": 20660,
+      "bytes_compared": 3279733520,
+      "command_log_sha256": "6911c4d6f59b693979526b2a42c6afb9afa1dbf60303b00a1a35bea7c5d90f1f"
+    },
+    "racecheck": {
+      "exit_code": 0,
+      "cases": 142,
+      "passes": 1420,
+      "fields_exact": 20660,
+      "bytes_compared": 3279733520,
+      "command_log_sha256": "cde29b28b8eb46a53b0abb25fc799c3f0153a2a5843715eca651a81b7ce10167"
+    },
+    "synccheck": {
+      "exit_code": 0,
+      "cases": 142,
+      "passes": 1420,
+      "fields_exact": 20660,
+      "bytes_compared": 3279733520,
+      "command_log_sha256": "6911c4d6f59b693979526b2a42c6afb9afa1dbf60303b00a1a35bea7c5d90f1f"
+    }
+  },
+  "operator_cases_exact": 142,
+  "original_native_raw_pairs_verified": 142,
+  "original_fixture_files_verified": 286,
+  "qualification_sha256": "00841d6d2be1bcc40540035a72d4234efc8185c8f11fc96ee843028a0633fd59",
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "archive_bytes": 1122421510,
+  "archive_sha256": "2a2232a953340ca5399c33284e14f1f9162cab7e0133b610a2cd67331b5a77cc",
+  "owned_identities_absent": 64,
+  "files_verified": 468,
+  "ended_ns": 1791156500464437297
+}

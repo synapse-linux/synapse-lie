@@ -1,0 +1,16 @@
+{
+  "exit_code": 0,
+  "errors": [],
+  "started_ns": 1791115076135082798,
+  "command": [
+    "python3",
+    "-B",
+    "tools/tensorfold-v061/verify-prefill-upmix-archive.py"
+  ],
+  "scope": "Every owned HC primitive tar member SHA-256, size and name; no extraction or model inference",
+  "members_verified": 110,
+  "uncompressed_bytes": 277606752,
+  "archive_sha256": "e1418e5caa839c39575a9d21e6db78b9b726d3a5d3ccf36238b5ff68b3934960",
+  "archive_bytes": 220009908,
+  "ended_ns": 1791115077125699999
+}

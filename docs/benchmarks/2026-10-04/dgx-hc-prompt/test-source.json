@@ -1,0 +1,16 @@
+{
+  "capsule": "8da0d3b2344ad47b",
+  "manifest": {
+    "tests/cuda_graph_stub/cuda_runtime_api.h": "1eacaad1dca57291fc94154bc18db9abfcecf51b4b894cd08c34985dac8efef0",
+    "tests/test_linear_layer.c": "a20c79f3ac89221c8ad65e201eb64f8b95b10b508dd76b96d6f8ef710b14a87e",
+    "tests/test_attn_layer.c": "d9eff90e7f2dde3860d36f50df1d32fafed048d56d5157193ae435836445b489",
+    "tests/test_model_io.c": "fdc1bbc435339bbe7a8aa80007646c54776bc73103f2c0b7bc03fe9f47bac6d0",
+    "tests/test_qwen_graph_owner.c": "24a9d0ebd7f62a87690e41e16943941e72e34e237b952636cbdc7416ba7c0447",
+    "tests/cuda_hc_check_stub/cuda_runtime_api.h": "92757e135737e997bc0601a0885abbf3c32867dc649b57e246f6dd6310c86799",
+    "tests/test_hc_prompt.c": "2cf04ea4c8fd6f7119a82ae8a17d1331f65c930a43973fe76159e79abd149c82",
+    "tests/test_hc_selfcheck_owner.c": "11cbb46158cb654ba04fc5a28e9d1750eef78dab8dd8d36c166fb42823f70d4a",
+    "tests/cuda_hc_prompt_qualification.c": "d4de84cc2c82eda95408f7f8e97306867442e415c4817f1e507ccc800d8efe01"
+  },
+  "archive_bytes": 15175,
+  "archive_sha256": "d96b0fd7b453add732b8b0967c8dcb11f3384ea1bded7cd58d5cf41a76a8f3b4"
+}

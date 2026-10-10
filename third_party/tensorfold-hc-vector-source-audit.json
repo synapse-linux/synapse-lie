@@ -1,0 +1,87 @@
+{
+  "aggregate_hc_spdx": "MIT AND Apache-2.0",
+  "compiled": false,
+  "contract": "docs/CUDA-HC.md",
+  "helper_spdx": "MIT",
+  "initial_mit_source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "performance_accepted": false,
+  "preserved": [
+    "Fused norm/down and up/mix numerical bodies",
+    "Writeback body",
+    "Existing inverse-RMS helper/shared inverse barrier",
+    "Shape/slice policy",
+    "Public ABI/borrowed spans/guards",
+    "C17 reactive ownership/HOST workers"
+  ],
+  "remaining": [
+    "Other-low/parts activation fallback correspondence",
+    "Generated layout, instruction and transcendental identity",
+    "Deferred grouped SDK/build/lifetime/original-model numerical acceptance",
+    "Repeated matched long-context performance acceptance"
+  ],
+  "schema": 1,
+  "selected_shape": {
+    "decode_parts": 32,
+    "dims": 2560,
+    "low": 320,
+    "streams": 4
+  },
+  "separate_mapping": {
+    "act": {
+      "gpu_threads": 128,
+      "padded_values": 512,
+      "values_per_lane": 4
+    },
+    "mix": {
+      "block_values": 256,
+      "gpu_threads": 64,
+      "selected_blocks_per_row": 10
+    },
+    "norm": {
+      "block_values": 512,
+      "gpu_threads": 128,
+      "selected_blocks_per_row": 20
+    }
+  },
+  "source_identities": [
+    {
+      "bytes": 27255,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff"
+    },
+    {
+      "bytes": 12673,
+      "path": "kernels/cuda/hc.cu",
+      "sha256": "7601964bae4fcdebf8658eb719447481b4d1de913b1645ab976847ff92e14080"
+    },
+    {
+      "bytes": 2267,
+      "path": "kernels/cuda/hc_reduce.cuh",
+      "sha256": "d1d426955028d46805de7fed8c32d8af073e6013184a9b98c710decc81c4e95e"
+    },
+    {
+      "bytes": 7207,
+      "path": "src/cuda_hc_contract.c",
+      "sha256": "f7b9d45f84aa32af7bda79acc3061f46a2eb374d8c4c1a46d84c7f359a48603c"
+    }
+  ],
+  "source_implemented": [
+    "Constant selected norm dimensions/streams",
+    "Selected prefill and SK32/injection specialization",
+    "Ordered decode F32 accumulation then BF16 division/SiLU stages",
+    "Ordered constant stream specialization1/2/4/8",
+    "Vector4 group32 accumulation with eight-lane4/2/1 butterfly",
+    "Removal of unused norm256 under unchanged D%512 checked contract"
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "upstream_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "upstream_repository": "https://github.com/ashhart/TensorFold.git",
+  "upstream_version": "v0.6.1",
+  "whole_algorithmic_parity": false
+}

@@ -1,0 +1,526 @@
+{
+  "schema": "synapse-lie.safetensors-metadata.v1",
+  "observed_at": "2026-10-02T06:39:00.241673+00:00",
+  "snapshot": "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+  "tensor_payload_read": false,
+  "whole_weight_hashes": false,
+  "index_sha256": "8848503860c7da8619fdc8d5e65201868f8f1d21d69d2e21166c95522379ff77",
+  "index_stat": {
+    "device": 66306,
+    "inode": 3441106,
+    "bytes": 420813,
+    "mtime_ns": 1790753024105989787,
+    "ctime_ns": 1790753024107414142
+  },
+  "index_bytes_read": 420813,
+  "files": [
+    {
+      "name": "model-00001-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441031,
+        "bytes": 5283195887,
+        "mtime_ns": 1790746980556779987,
+        "ctime_ns": 1790746980574155699
+      },
+      "header_bytes": 54111,
+      "header_sha256": "30d077c917fdf3943a7eb2b25d2f1503c7bf391c41e91dd83eb804fd43047147",
+      "tensor_count": 450
+    },
+    {
+      "name": "model-00002-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441030,
+        "bytes": 5250035137,
+        "mtime_ns": 1790745917731325193,
+        "ctime_ns": 1790745917907038823
+      },
+      "header_bytes": 9929,
+      "header_sha256": "1adb24a4c2fcc3d97cd7c92a1145e450c047d8197c9ddc45b936a8af789f02b9",
+      "tensor_count": 63
+    },
+    {
+      "name": "model-00003-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441043,
+        "bytes": 5250035154,
+        "mtime_ns": 1790745714530082654,
+        "ctime_ns": 1790745714595081154
+      },
+      "header_bytes": 9946,
+      "header_sha256": "ade5224a58540154fc7215d4c3a4458604bd2baaf540126c5152009bc3867575",
+      "tensor_count": 63
+    },
+    {
+      "name": "model-00004-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441051,
+        "bytes": 5250035160,
+        "mtime_ns": 1790746040949782938,
+        "ctime_ns": 1790746040967393197
+      },
+      "header_bytes": 9952,
+      "header_sha256": "4a8ee1990f05afd878b3f9edcf4e21bfd97942ca51bb006248191ae29c4ebc9c",
+      "tensor_count": 63
+    },
+    {
+      "name": "model-00005-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441054,
+        "bytes": 5250035164,
+        "mtime_ns": 1790745808471128136,
+        "ctime_ns": 1790745808515776326
+      },
+      "header_bytes": 9956,
+      "header_sha256": "b6e41286b5ae8667ec653144186d8538dbdcce659e59233a355246e45f014d70",
+      "tensor_count": 63
+    },
+    {
+      "name": "model-00006-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441055,
+        "bytes": 5250035184,
+        "mtime_ns": 1790746068440498672,
+        "ctime_ns": 1790746068459498482
+      },
+      "header_bytes": 9976,
+      "header_sha256": "b2d4e46a82a7c1b77726f2519bfc03662e6aa7739aee2b30ff7f35d91535b97d",
+      "tensor_count": 63
+    },
+    {
+      "name": "model-00007-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441058,
+        "bytes": 5067850140,
+        "mtime_ns": 1790746315967701131,
+        "ctime_ns": 1790746316040216260
+      },
+      "header_bytes": 16404,
+      "header_sha256": "bf204e8e7ab220b6fbf4d46a4cf2f147cf9fa02473f20e1b3718a0472d4dc792",
+      "tensor_count": 110
+    },
+    {
+      "name": "model-00008-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441061,
+        "bytes": 5337131618,
+        "mtime_ns": 1790746595897836778,
+        "ctime_ns": 1790746596028866144
+      },
+      "header_bytes": 26138,
+      "header_sha256": "89f4e61dfd10c99d3fa05e505ff60e1ca2b892e11bcbb9e7cc1bde0f30ac32c5",
+      "tensor_count": 185
+    },
+    {
+      "name": "model-00009-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441064,
+        "bytes": 5337131558,
+        "mtime_ns": 1790751533316225956,
+        "ctime_ns": 1790751533584212378
+      },
+      "header_bytes": 26078,
+      "header_sha256": "4ac470f055e9d538cb86a3b67640e2e9cbf7303f8ad7d72ad8f3b0faebb97025",
+      "tensor_count": 185
+    },
+    {
+      "name": "model-00010-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441067,
+        "bytes": 4970130103,
+        "mtime_ns": 1790751786610641301,
+        "ctime_ns": 1790751786625770380
+      },
+      "header_bytes": 26223,
+      "header_sha256": "3f13ca97e2b1381defe879e050e031900da558c6f50d3d4e1640b97b72e738dc",
+      "tensor_count": 185
+    },
+    {
+      "name": "model-00011-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441070,
+        "bytes": 5341257482,
+        "mtime_ns": 1790752204126495769,
+        "ctime_ns": 1790752204309029282
+      },
+      "header_bytes": 26370,
+      "header_sha256": "9e15f342104d6174b8b1481eba83685018e9ac575b489403697723bdd668f286",
+      "tensor_count": 185
+    },
+    {
+      "name": "model-00012-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441073,
+        "bytes": 4967968541,
+        "mtime_ns": 1790753023143998783,
+        "ctime_ns": 1790753023226394780
+      },
+      "header_bytes": 33493,
+      "header_sha256": "02bd70c9d75d3b00da7785db048c420687f74ebf426067e1a21494c97698e613",
+      "tensor_count": 236
+    },
+    {
+      "name": "model-00013-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441076,
+        "bytes": 5337131651,
+        "mtime_ns": 1790752455671025335,
+        "ctime_ns": 1790752455716167941
+      },
+      "header_bytes": 26171,
+      "header_sha256": "3a0f84c6973a8575dc18bb0a907a62bbbc38689fb920638b4a9af86e5a38d82a",
+      "tensor_count": 185
+    },
+    {
+      "name": "model-00014-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441079,
+        "bytes": 5337131799,
+        "mtime_ns": 1790752662102624470,
+        "ctime_ns": 1790752662115154494
+      },
+      "header_bytes": 26319,
+      "header_sha256": "2895a04251dda964852ade0b658974ee4f8e54088ad969e7cc4fcfd281f31f17",
+      "tensor_count": 185
+    },
+    {
+      "name": "model-00015-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441082,
+        "bytes": 4970130195,
+        "mtime_ns": 1790752674205492810,
+        "ctime_ns": 1790752674241142968
+      },
+      "header_bytes": 26315,
+      "header_sha256": "07f859034b1a72e0379b561ebe866889dbbff680fd2271fa0cee52cee8dafc7e",
+      "tensor_count": 185
+    },
+    {
+      "name": "model-00016-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441085,
+        "bytes": 5341257440,
+        "mtime_ns": 1790753447119702443,
+        "ctime_ns": 1790753447229489169
+      },
+      "header_bytes": 26328,
+      "header_sha256": "84485b2bc6e9518bb37b32a7a915ab8a132c7eaeb906b1cab760dee5e2a1c812",
+      "tensor_count": 185
+    },
+    {
+      "name": "model-00017-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441088,
+        "bytes": 4967968481,
+        "mtime_ns": 1790755069762302075,
+        "ctime_ns": 1790755069774673564
+      },
+      "header_bytes": 33433,
+      "header_sha256": "6969048bc6346f735f20f1ed48f7b629d33ca1498173db3aaa39e7a398a0fba8",
+      "tensor_count": 236
+    },
+    {
+      "name": "model-00018-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441123,
+        "bytes": 5337131695,
+        "mtime_ns": 1790766728139489375,
+        "ctime_ns": 1790766728321141509
+      },
+      "header_bytes": 26215,
+      "header_sha256": "7991cccbc5110688d564b3c5572853218555015b7108c4b178c6f32317b7b480",
+      "tensor_count": 185
+    },
+    {
+      "name": "model-00019-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441126,
+        "bytes": 5337131801,
+        "mtime_ns": 1790766731225415934,
+        "ctime_ns": 1790766731277733748
+      },
+      "header_bytes": 26321,
+      "header_sha256": "f36b2c053ea91f944f8cbe60be9d6277897b82b68a075070fca234c466ea6674",
+      "tensor_count": 185
+    },
+    {
+      "name": "model-00020-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441097,
+        "bytes": 4970130135,
+        "mtime_ns": 1790766591021082599,
+        "ctime_ns": 1790766591160611946
+      },
+      "header_bytes": 26255,
+      "header_sha256": "762d0d98e9d6003ac8eb764545841bbea18b9afc83255de537147706c07efad0",
+      "tensor_count": 185
+    },
+    {
+      "name": "model-00021-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441103,
+        "bytes": 5341257436,
+        "mtime_ns": 1790766547340380178,
+        "ctime_ns": 1790766547367553841
+      },
+      "header_bytes": 26324,
+      "header_sha256": "e29cafe5027de18ccb9f4fae2f54f2e21a568cec389d1fd925e659669e3f456b",
+      "tensor_count": 185
+    },
+    {
+      "name": "model-00022-of-00022.safetensors",
+      "stat": {
+        "device": 66306,
+        "inode": 3441127,
+        "bytes": 3715570974,
+        "mtime_ns": 1790766020857522156,
+        "ctime_ns": 1790766020859283981
+      },
+      "header_bytes": 25174,
+      "header_sha256": "64bb40bbf368873f00a66b4f74603df8d110826e63a6527c492a0df01f869665",
+      "tensor_count": 180
+    }
+  ],
+  "tensor_categories": {
+    "other": 78679807000,
+    "ple_table": 32000153600,
+    "vision": 897862112,
+    "mtp": 1631332416
+  },
+  "dtypes": {
+    "BF16": 23467042848,
+    "U32": 89742112000,
+    "I64": 280
+  },
+  "sample_tensors": [
+    {
+      "name": "language_model.model.embed_tokens.biases",
+      "file": "model-00001-of-00022.safetensors",
+      "data_offsets": [
+        4875187752,
+        4914918952
+      ],
+      "dtype": "BF16",
+      "shape": [
+        248320,
+        80
+      ]
+    },
+    {
+      "name": "language_model.model.embed_tokens.scales",
+      "file": "model-00001-of-00022.safetensors",
+      "data_offsets": [
+        4956730056,
+        4996461256
+      ],
+      "dtype": "BF16",
+      "shape": [
+        248320,
+        80
+      ]
+    },
+    {
+      "name": "language_model.model.embed_tokens.weight",
+      "file": "model-00001-of-00022.safetensors",
+      "data_offsets": [
+        2410546600,
+        2728396200
+      ],
+      "dtype": "U32",
+      "shape": [
+        248320,
+        320
+      ]
+    },
+    {
+      "name": "language_model.model.layers.0.attn_hyper_connection.block_inject_weight.biases",
+      "file": "model-00001-of-00022.safetensors",
+      "data_offsets": [
+        1421094056,
+        1421096616
+      ],
+      "dtype": "BF16",
+      "shape": [
+        4,
+        320
+      ]
+    },
+    {
+      "name": "language_model.model.layers.1.ple.ple_embedding.ngram_embedding.shard_0.biases",
+      "file": "model-00001-of-00022.safetensors",
+      "data_offsets": [
+        1358103440,
+        1383103560
+      ],
+      "dtype": "BF16",
+      "shape": [
+        2500012,
+        5
+      ]
+    },
+    {
+      "name": "language_model.model.layers.1.ple.ple_embedding.ngram_embedding.shard_0.scales",
+      "file": "model-00001-of-00022.safetensors",
+      "data_offsets": [
+        500002400,
+        525002520
+      ],
+      "dtype": "BF16",
+      "shape": [
+        2500012,
+        5
+      ]
+    },
+    {
+      "name": "language_model.model.layers.1.ple.ple_embedding.ngram_embedding.shard_0.weight",
+      "file": "model-00001-of-00022.safetensors",
+      "data_offsets": [
+        525002520,
+        725003480
+      ],
+      "dtype": "U32",
+      "shape": [
+        2500012,
+        20
+      ]
+    },
+    {
+      "name": "language_model.model.layers.1.ple.ple_embedding.ngram_embedding.shard_1.biases",
+      "file": "model-00001-of-00022.safetensors",
+      "data_offsets": [
+        250001200,
+        275001320
+      ],
+      "dtype": "BF16",
+      "shape": [
+        2500012,
+        5
+      ]
+    },
+    {
+      "name": "vision_tower.blocks.0.attn.proj.bias",
+      "file": "model-00001-of-00022.safetensors",
+      "data_offsets": [
+        5263325832,
+        5263328136
+      ],
+      "dtype": "BF16",
+      "shape": [
+        1152
+      ]
+    },
+    {
+      "name": "vision_tower.blocks.0.attn.proj.weight",
+      "file": "model-00001-of-00022.safetensors",
+      "data_offsets": [
+        5210676872,
+        5213331080
+      ],
+      "dtype": "BF16",
+      "shape": [
+        1152,
+        1152
+      ]
+    },
+    {
+      "name": "vision_tower.blocks.0.attn.qkv.bias",
+      "file": "model-00001-of-00022.safetensors",
+      "data_offsets": [
+        5176545096,
+        5176552008
+      ],
+      "dtype": "BF16",
+      "shape": [
+        3456
+      ]
+    },
+    {
+      "name": "vision_tower.blocks.0.attn.qkv.weight",
+      "file": "model-00001-of-00022.safetensors",
+      "data_offsets": [
+        3131849288,
+        3139811912
+      ],
+      "dtype": "BF16",
+      "shape": [
+        3456,
+        1152
+      ]
+    },
+    {
+      "name": "language_model.mtp.fc_embedding.biases",
+      "file": "model-00022-of-00022.safetensors",
+      "data_offsets": [
+        615121824,
+        615531424
+      ],
+      "dtype": "BF16",
+      "shape": [
+        2560,
+        80
+      ]
+    },
+    {
+      "name": "language_model.mtp.fc_embedding.scales",
+      "file": "model-00022-of-00022.safetensors",
+      "data_offsets": [
+        615531424,
+        615941024
+      ],
+      "dtype": "BF16",
+      "shape": [
+        2560,
+        80
+      ]
+    },
+    {
+      "name": "language_model.mtp.fc_embedding.weight",
+      "file": "model-00022-of-00022.safetensors",
+      "data_offsets": [
+        615941024,
+        619217824
+      ],
+      "dtype": "U32",
+      "shape": [
+        2560,
+        320
+      ]
+    },
+    {
+      "name": "language_model.mtp.fc_hidden.biases",
+      "file": "model-00022-of-00022.safetensors",
+      "data_offsets": [
+        603571104,
+        603980704
+      ],
+      "dtype": "BF16",
+      "shape": [
+        2560,
+        80
+      ]
+    }
+  ],
+  "header_bytes_read": 527431,
+  "tensor_count": 3747,
+  "tensor_bytes": 113209155128
+}

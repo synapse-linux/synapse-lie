@@ -1,0 +1,106 @@
+{
+  "schema": "synapse-lie.mlx-hc-upmix-masked-zero-fill.v1",
+  "date": "2026-10-09",
+  "source_commit": "47728279597ce5dd07189a01fe48f509c6637e93",
+  "scope": "Selected affine4/group32 one-GPU HC tiled text path; compile/link and static generated-code inspection only; no GPU model/kernel inference or performance benchmark",
+  "source_sha256": {
+    "kernels/cuda/hc_tiled.cuh": "d1db413050427c3144f205117ce3bdfb85e1c74a3e0b16e9225e8bd898afbb38",
+    "kernels/cuda/qmm_tiled_pipeline.cuh": "dfeb4c4e26700ded8557aea16f35e23acdbbcd7601d1957239a565629bcc331b"
+  },
+  "reason": "Original selected upmix SASS emitted 16 four-byte masked tail zero-fill async copies (!PT) that the previous native source omitted. Native now submits copy4_zero with a valid admitted base and source-size zero for masked groups. The earlier broader down change reduced down static eight-byte copy count and was reverted.",
+  "build": {
+    "target": "synapse-lie-bench",
+    "cuda_visible_devices": "-1",
+    "supervisor_exit_code": 0,
+    "child_exit_code": 0,
+    "build_exit_code": 0,
+    "elapsed_seconds": 4.423211621993687,
+    "binary_sha256": "ded0bd77f1e635d5aa54b60be755424fe50e2b53cfd6e921cc676a1a180a55fb",
+    "hc_object_sha256": "52e63f293dc7c585d52ec5f8192441476b3b8553404c430026d56ae66f1a3adb",
+    "configured_build_label": "stale from reused tree"
+  },
+  "postflight": {
+    "source_sha256": {
+      "hc_tiled.cuh": "d1db413050427c3144f205117ce3bdfb85e1c74a3e0b16e9225e8bd898afbb38",
+      "qmm_tiled_pipeline.cuh": "dfeb4c4e26700ded8557aea16f35e23acdbbcd7601d1957239a565629bcc331b"
+    },
+    "binary_sha256": "ded0bd77f1e635d5aa54b60be755424fe50e2b53cfd6e921cc676a1a180a55fb",
+    "lease_identity": [
+      66306,
+      35395086
+    ],
+    "lease_free": true,
+    "owned_processes_live": [],
+    "gpu_clients": "",
+    "gpu_query_exit_code": 0,
+    "telemetry_samples": 6,
+    "telemetry_violations": 0,
+    "gpu_c_max": 41.0,
+    "platform_c_max": 50.0,
+    "errors": []
+  },
+  "sass_static_counts": {
+    "original_down": {
+      "LDGSTS.E": 6,
+      "LDGSTS.E.64": 12,
+      "LDGDEPBAR": 18,
+      "DEPBAR.LE": 2,
+      "BAR.SYNC.DEFER_BLOCKING": 12,
+      "LDSM.16.M88.4": 8,
+      "HMMA.16816.F32.BF16": 8,
+      "masked_word_zero_fill": 0,
+      "masked_act_zero_fill": 0
+    },
+    "current_down_unguarded": {
+      "LDGSTS.E": 6,
+      "LDGSTS.E.64": 12,
+      "LDGDEPBAR": 18,
+      "DEPBAR.LE": 2,
+      "BAR.SYNC.DEFER_BLOCKING": 8,
+      "LDSM.16.M88.4": 4,
+      "HMMA.16816.F32.BF16": 8,
+      "masked_word_zero_fill": 0,
+      "masked_act_zero_fill": 0
+    },
+    "original_upmix": {
+      "LDGSTS.E": 56,
+      "LDGSTS.E.64": 56,
+      "LDGDEPBAR": 112,
+      "DEPBAR.LE": 24,
+      "BAR.SYNC.DEFER_BLOCKING": 99,
+      "LDSM.16.M88.4": 120,
+      "HMMA.16816.F32.BF16": 80,
+      "masked_word_zero_fill": 16,
+      "masked_act_zero_fill": 16
+    },
+    "current_upmix_unguarded": {
+      "LDGSTS.E": 56,
+      "LDGSTS.E.64": 56,
+      "LDGDEPBAR": 112,
+      "DEPBAR.LE": 24,
+      "BAR.SYNC.DEFER_BLOCKING": 89,
+      "LDSM.16.M88.4": 80,
+      "HMMA.16816.F32.BF16": 80,
+      "masked_word_zero_fill": 16,
+      "masked_act_zero_fill": 16
+    }
+  },
+  "source_coordinate_receipt_sha256": "771f426a4f0547c420995b8b7f6e3b5191718424b1c05461a82796924247d430",
+  "original_sass_sha256": {
+    "original-hcdown.sass": "22fea48da8fde9e459ce2b0053020a314fa6b4bf10668e85bcb04fd503f6939f",
+    "original-upmix.sass": "947a8aed6ca43981dea7c43bee12855e0db56c4c4fc2e8bb787ac97410e7b0f0"
+  },
+  "local_evidence": "evidence/mlx-hc-upmix-zerofill-build-r1",
+  "local_evidence_sha256": {
+    "hc-fused.sass": "88bd049c552d67b2b06220bd62ce36fc9fccd681b11ac0fc682ba1c1762c3fa4",
+    "hc-fused.ptx": "7e25cfd1c64263d3940f674e8e27ca50327be8ec6317acff448a59529ca9d074",
+    "postflight.json": "fbecf18a5e4a1e80378d6de956d24582153f8ef3992e42c29508d3753eeaa7f9",
+    "command.log": "d1e4e6afdcaad605968750ee18fdf8d7ce6678d209a8ff84c35d78d23cd43708",
+    "observations.jsonl": "5a939652776d74a2315a2f2e15257e3d8e8e6dde355aef8b1afe11d92e41bfb1",
+    "result.json": "e9bc37e1448396f099dff04143d82876d2e6654a50b446cc34151cd5cb59a0b5",
+    "start.json": "173df2ed1e117f4fa24c6042f1ea75051f4d342ac5fbea034ebd6f9cb2c2d5da",
+    "build-receipt.json": "16afc77c510ebf51bace8fe6d8141cd4743c676f1e2b5293570bd80b0b1c1267"
+  },
+  "exploratory_attempt": "evidence/mlx-hc-zerofill-build-r1/command-exits.json",
+  "limitations": "Static copy, wait and MMA counts match. Native retains different LDSM/barrier counts and shared/register payloads. Dynamic instruction paths, State/logits, GPU fault behavior and repeated matched throughput are not qualified."
+}

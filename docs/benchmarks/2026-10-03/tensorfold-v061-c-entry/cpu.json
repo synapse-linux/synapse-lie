@@ -1,0 +1,62 @@
+{
+  "schema": "synapse-lie.tensorfold-c-entry-cpu.v1",
+  "scope": "CPU fixtures only; no model readiness or performance evidence",
+  "native": {
+    "started_ns": 1791048801182895957,
+    "supervisor": {
+      "pid": 886703,
+      "start_ticks": 74534993,
+      "group": 886703,
+      "parent": 886702,
+      "state": "R"
+    },
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82",
+    "original_source_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+    "stage": "cpu",
+    "scope": "Complete original v0.6.1 engine delegated through C17 and matched direct control; no numerical conversion",
+    "exit_code": 0,
+    "errors": [],
+    "arms": [
+      {
+        "name": "debug",
+        "exit_code": 0
+      },
+      {
+        "name": "asan",
+        "exit_code": 0
+      },
+      {
+        "name": "release",
+        "exit_code": 0
+      }
+    ],
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "source_files_verified": {
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82": 321,
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849
+    },
+    "binary_sha256": "929d59e009f988a1088aadc23af62b30de4ef8b78b289723739ab5366a7493f9",
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "ended_ns": 1791048808711951589
+  },
+  "metadata_only_followup": {
+    "scope": "CPU METADATA FIXTURES ONLY; no model, GPU, kernel, build or fan action",
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1b1407dca7d55a9e",
+    "source_files_verified": 3,
+    "argv": [
+      "python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1b1407dca7d55a9e/tests/test_tensorfold_metadata.py"
+    ],
+    "exit_code": 0,
+    "ended_ns": 1791049646228980697
+  },
+  "profile_sha256": "1180484a91b49a50c711f13041fe7e95142a483f70f013d0871c237a4659705e",
+  "gpu_gate": "Pending complete paired C17/direct model campaign; earlier interrupted attempt retained separately"
+}

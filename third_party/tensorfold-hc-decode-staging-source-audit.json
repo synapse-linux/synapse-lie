@@ -1,0 +1,117 @@
+{
+  "abandoned_uncommitted_experiment": "Asynchronous parameter copying was rejected during source review: plain original loops do not explicitly request pipelining non-dot loads. No such helper/selected copy remains.",
+  "base_commit": "d921ce854cf6b680f2ec2cbd27fe4bf1e5844bbe",
+  "compiled": false,
+  "compiler_code_linked_into_engine": false,
+  "compiler_reference_commit": "f797708c0626e5f9840ca5b0a98790e2c7cb09ad",
+  "compiler_references": [
+    {
+      "bytes": 41749,
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/AccelerateMatmul.cpp",
+      "sha256": "2298884da8aa061734498da3c38b5a43507c3d8e0272a7a89c2474373cf2fea7"
+    },
+    {
+      "bytes": 71645,
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/IR/LinearLayoutConversions.cpp",
+      "sha256": "2edc22ede48447a614a08421b9a93d9c73b610bdccd3927bb536ae6b02b2bf4b"
+    },
+    {
+      "bytes": 14285,
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Pipeliner/AssignLatencies.cpp",
+      "sha256": "217b2a11dbfab1fb0db7490f3a4a9f3055cfcf39293654407687263f06f165e6"
+    },
+    {
+      "bytes": 43607,
+      "path": "third_party/triton-f797708c-pipeline/lib/Dialect/TritonGPU/Transforms/Pipeliner/LowerLoops.cpp",
+      "sha256": "c1b246c2352fe971766b2ed1c7f9a22e3b86343db1f058fa89a354cbec35c9ac"
+    },
+    {
+      "bytes": 40840,
+      "path": "third_party/triton-f797708c-pipeline/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/DotOpToLLVM/MMAv2.cpp",
+      "sha256": "eb6faea424942a5952a623bbfb6d05c0ea3a6ce0445d20a4e811ea16aeea5132"
+    }
+  ],
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "declared_shared_bytes_not_compiled": {
+    "down_after": 6400,
+    "down_before": 7168,
+    "up_after": 4608,
+    "up_before": 5184
+  },
+  "deferred": [
+    "Native per-group ring versus original outer-GPI2 scheduled prefetch and buffer distance",
+    "Actual installed shared/register conversions and commit/wait placement",
+    "Current instructions/math/resources/spills/hazards",
+    "Whole State/logit/token parity and grouped HOST/SDK/model checks",
+    "Matched repeated cold/warm long-context PP/TG"
+  ],
+  "historical_qualified_receipts_modified": false,
+  "installed_wheel_equivalence_accepted": false,
+  "kind": "manual_source_correspondence_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE",
+    "third_party/triton-f797708c-pipeline/LICENSE"
+  ],
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "numerical_spdx": "MIT AND Apache-2.0",
+  "original_source": [
+    {
+      "bytes": 18236,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/qmm.py",
+      "sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11"
+    }
+  ],
+  "owned_hosts_tb_handles_leases_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "preserved": [
+    "Per-output increasing K MMA/FMA order and BF16 boundaries",
+    "GPI2 group arithmetic and 32 down slices",
+    "C17 public ABI/State/reactive resources/credits/workers",
+    "Borrowed streams/guards/span completion and drain",
+    "Fragment representation/arena/grid contract"
+  ],
+  "schema": 1,
+  "scope": {
+    "GPI": 2,
+    "dims": 2560,
+    "down_grid": "[1,ceil(N/64),32]",
+    "down_outputs": [
+      320,
+      324
+    ],
+    "down_parts": 32,
+    "low": 320,
+    "rows": [
+      1,
+      16
+    ],
+    "streams": 4,
+    "threads_per_CTA": 128,
+    "up_grid": "[1,80,1]",
+    "warps": 4
+  },
+  "source_changes": [
+    "Complete raw column/B/A producers before ordered two-k16 dot consumers",
+    "Down N-first register repetition: warp*8+j*32 consistently in raw operands, parameters and output writers",
+    "Direct masked post-dot unpadded BF16 parameters and direct masked up/mix XS",
+    "Selected parameter/XS stage scratch omitted",
+    "Original launch coordinates and grid axes"
+  ],
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "targets": [
+    {
+      "bytes": 17432,
+      "path": "kernels/cuda/hc_fused.cu",
+      "sha256": "a19eccb7472d7cd0fedd3c075e791efcc3c8dfe88645a59ef329396bd666b256"
+    },
+    {
+      "bytes": 2806,
+      "path": "kernels/cuda/qmm_tiled_operand.cuh",
+      "sha256": "532f051187696e400b40e95a6c1ef28448948112ba7fab7e2d835b065457c136"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_engine_algorithmic_parity_accepted": false
+}

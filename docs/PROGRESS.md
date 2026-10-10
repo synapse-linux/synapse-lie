@@ -8826,3 +8826,12 @@ records the exact revisions, source hashes, commands and exits. Core/adapter
 sources are unchanged from `d22265e9`; CPU peak is 71.875 C with no guard trip.
 These checks use synthetic fixtures and private loopback children only. No
 GPU window, runtime replacement, push or gh-pages publication is performed.
+
+## 2026-10-10: DGX Spark build entry
+
+Added `make spark` for a local ARM64/CUDA build at SM 12.1. It retains the
+recorded build receipt and artifacts under `evidence/spark-build` and `build/spark`;
+`make strix-halo` and `make strix-point` keep their HIP provider path. The Spark
+target compiles the headless CUDA inference client only. The Antirez Q2 weight
+binding and HTTP backend connection remain open. No build, test or model run was
+started while algorithmic conversion is frozen.

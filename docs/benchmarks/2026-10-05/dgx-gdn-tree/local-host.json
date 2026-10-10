@@ -1,0 +1,260 @@
+{
+  "scope": "CPU metadata/source tests only; no numerical model forward or GPU execution",
+  "started_ns": 1791154295912302826,
+  "gpu_run": false,
+  "numerical_qualified": false,
+  "production_dispatch_selected": false,
+  "variants": [
+    {
+      "name": "gcc-debug",
+      "sanitizers": false,
+      "leak_detection": false,
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-gdn-tree-local-r2/gcc-debug/build",
+            "-DLIE_CORE_ONLY=ON",
+            "-DLIE_CUDA_KERNELS=OFF",
+            "-DLIE_TENSORFOLD_PATH=OFF",
+            "-DLIE_GUFO_RUNTIME=OFF",
+            "-DBUILD_TESTING=ON",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_SANITIZERS=OFF"
+          ],
+          "exit_code": 0,
+          "log": "evidence/native-gdn-tree-local-r2/gcc-debug/0.log"
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-gdn-tree-local-r2/gcc-debug/build",
+            "--parallel",
+            "2",
+            "--target",
+            "test-gdn-tree-contract",
+            "test-gdn",
+            "test-gdn-block"
+          ],
+          "exit_code": 0,
+          "log": "evidence/native-gdn-tree-local-r2/gcc-debug/1.log"
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-gdn-tree-local-r2/gcc-debug/build",
+            "--output-on-failure",
+            "-R",
+            "^gdn-(tree-.*|block-contract-cpu|contract-cpu)$"
+          ],
+          "exit_code": 0,
+          "log": "evidence/native-gdn-tree-local-r2/gcc-debug/2.log"
+        }
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clang-release",
+      "sanitizers": false,
+      "leak_detection": false,
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-gdn-tree-local-r2/clang-release/build",
+            "-DLIE_CORE_ONLY=ON",
+            "-DLIE_CUDA_KERNELS=OFF",
+            "-DLIE_TENSORFOLD_PATH=OFF",
+            "-DLIE_GUFO_RUNTIME=OFF",
+            "-DBUILD_TESTING=ON",
+            "-DCMAKE_C_COMPILER=clang",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DLIE_SANITIZERS=OFF"
+          ],
+          "exit_code": 0,
+          "log": "evidence/native-gdn-tree-local-r2/clang-release/0.log"
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-gdn-tree-local-r2/clang-release/build",
+            "--parallel",
+            "2",
+            "--target",
+            "test-gdn-tree-contract",
+            "test-gdn",
+            "test-gdn-block"
+          ],
+          "exit_code": 0,
+          "log": "evidence/native-gdn-tree-local-r2/clang-release/1.log"
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-gdn-tree-local-r2/clang-release/build",
+            "--output-on-failure",
+            "-R",
+            "^gdn-(tree-.*|block-contract-cpu|contract-cpu)$"
+          ],
+          "exit_code": 0,
+          "log": "evidence/native-gdn-tree-local-r2/clang-release/2.log"
+        }
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "asan-ubsan",
+      "sanitizers": true,
+      "leak_detection": false,
+      "commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-gdn-tree-local-r2/asan-ubsan/build",
+            "-DLIE_CORE_ONLY=ON",
+            "-DLIE_CUDA_KERNELS=OFF",
+            "-DLIE_TENSORFOLD_PATH=OFF",
+            "-DLIE_GUFO_RUNTIME=OFF",
+            "-DBUILD_TESTING=ON",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_SANITIZERS=ON"
+          ],
+          "exit_code": 0,
+          "log": "evidence/native-gdn-tree-local-r2/asan-ubsan/0.log"
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-gdn-tree-local-r2/asan-ubsan/build",
+            "--parallel",
+            "2",
+            "--target",
+            "test-gdn-tree-contract",
+            "test-gdn",
+            "test-gdn-block"
+          ],
+          "exit_code": 0,
+          "log": "evidence/native-gdn-tree-local-r2/asan-ubsan/1.log"
+        },
+        {
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-gdn-tree-local-r2/asan-ubsan/build",
+            "--output-on-failure",
+            "-R",
+            "^gdn-(tree-.*|block-contract-cpu|contract-cpu)$"
+          ],
+          "exit_code": 0,
+          "log": "evidence/native-gdn-tree-local-r2/asan-ubsan/2.log"
+        }
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "include/lie/cuda_gdn_tree.h": "98cdd65cb45b694e652eea396a5101145c9c69b4c9d7c110dab2de3189b5bf08",
+    "src/cuda_gdn_tree_contract.c": "bc4e80c62e96a6fb75a234ab1e4c2cd29ebd5d5323b24ea569af5a818982ace3",
+    "kernels/cuda/gdn_tree.cu": "b2ab6ea935565bab192154efd77d85c4f539d2a53ad8a835fa32a9d1801736cb",
+    "tools/import-gdn-tree-kernels.py": "a37bc97c5eebabcc84acace97c2d65e04204bf6e81cfd6f0b7439ff52ee3186b",
+    "tests/test_gdn_tree_contract.c": "5b46eac6ac14a7e2aa7b491b7e01b347cd61a1aece6b9f441c7ea114a56afd35",
+    "tests/test_gdn_tree_source.py": "b8822d6e6cf706af435fe22902ad6ee61b28111d2ec5b485a43a2ba32bfb7fbc",
+    "CMakeLists.txt": "0bba68be5747adbdcbbf27798aa3529de5c4431900053ca34354bc7152519344"
+  },
+  "source_audit": {
+    "argv": [
+      "python3",
+      "-B",
+      "tools/import-gdn-tree-kernels.py"
+    ],
+    "exit_code": 0,
+    "receipt": {
+      "complete_body_equal_after_guard_removal": true,
+      "destination_sha256": "b2ab6ea935565bab192154efd77d85c4f539d2a53ad8a835fa32a9d1801736cb",
+      "dispatch": [
+        [
+          0,
+          8,
+          4,
+          true
+        ],
+        [
+          2,
+          4,
+          4,
+          false
+        ],
+        [
+          4,
+          2,
+          4,
+          false
+        ],
+        [
+          8,
+          2,
+          4,
+          false
+        ],
+        [
+          16,
+          2,
+          2,
+          false
+        ],
+        [
+          32,
+          2,
+          1,
+          false
+        ]
+      ],
+      "dispatch_verified_against_original": true,
+      "exit_code": 0,
+      "gpu_run": false,
+      "guard_additions": 4,
+      "guarded_body_sha256": "62f08d8fb53224a957a0b543eb6324cb47cf8f48d5ba8941e21981e2258fa943",
+      "numerical_qualified": false,
+      "original_body_sha256": "5d026b25b1c3fbc4127122130f7108d9ee27b7dde6401dce2087e243263b0863",
+      "scope": "Complete numerical body source comparison only",
+      "separate_operation_rounding_flags_verified": true,
+      "upstream_path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/gdn.cu",
+      "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+      "upstream_sha256": "06347072707ee342e4bc45b2f3e9d8fea2042802745c79fd7a038e3d15a1e6e9"
+    }
+  },
+  "public_cxx_header": {
+    "argv": [
+      "g++",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-gdn-tree-local-r2/header.cpp",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/native-gdn-tree-local-r2/header.o"
+    ],
+    "exit_code": 0
+  },
+  "exit_code": 0,
+  "ended_ns": 1791154297252778337
+}

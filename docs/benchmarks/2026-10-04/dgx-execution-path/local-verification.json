@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "files_verified": 50,
+  "archive_bytes": 126140623,
+  "archive_sha256": "5ccd2222f21c5fb4a15e61226e3aa44fa47a218954a66c90a013e48247dadf2b",
+  "postflight_owned_identities_absent": 61,
+  "capsules_verified": 6
+}

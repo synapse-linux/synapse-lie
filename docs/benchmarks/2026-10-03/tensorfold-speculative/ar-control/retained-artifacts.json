@@ -1,0 +1,54 @@
+{
+  "ar-control/prose-result.json": {
+    "source": "tensorfold-ar-controls-r1/prose-c17-embedded/result.json",
+    "sha256": "8646d3687017545589ee9a1155f91864de6790448c6980324a3be121a8b7dd69"
+  },
+  "ar-control/prose-command.log": {
+    "source": "tensorfold-ar-controls-r1/prose-c17-embedded/command.log",
+    "sha256": "84c2599c9fd522b6ebd6741f26f62e99604487a970b7054e156fc4c4d29c907f"
+  },
+  "ar-control/prose.jsonl": {
+    "source": "tensorfold-ar-controls-r1/prose-c17-embedded.jsonl",
+    "sha256": "e2a22b2215ccd7a25006ecce4adcdd65f56e70890e4943079ebd6b53a52182eb"
+  },
+  "ar-control/128k-result.json": {
+    "source": "tensorfold-ar-controls-r1/128k-c17-embedded/result.json",
+    "sha256": "43f46f80e173cee6e87eea3c510160332f6f0117f335f19ead50ef751fe7f9d2"
+  },
+  "ar-control/128k-command.log": {
+    "source": "tensorfold-ar-controls-r1/128k-c17-embedded/command.log",
+    "sha256": "7923579181bb3a1687cc192d2cada356b9b360e84f55d0f72854582f0de28c77"
+  },
+  "ar-control/128k.jsonl": {
+    "source": "tensorfold-ar-controls-r1/128k-c17-embedded.jsonl",
+    "sha256": "4c93c4fef281de8b9be8aaca68e4abccb6a90bf2919ef2cfc8fc4d77ae89a375"
+  },
+  "ar-control/result.json": {
+    "source": "tensorfold-ar-controls-r1/result.json",
+    "sha256": "32a536bc5a5fda8f75ee6495d8be1869b16d41b481347fed412a9edce5c190f1"
+  },
+  "ar-control/comparison.json": {
+    "source": "tensorfold-ar-controls-r1/comparison.json",
+    "sha256": "4a942941d6899a1efb3c85d2738bd7b9da2faabb3efceb58ae86c619d8330362"
+  },
+  "ar-control/postflight-final.json": {
+    "source": "tensorfold-ar-controls-r1/postflight-final.json",
+    "sha256": "0256af727040fa059a23fcb23b137b4e662fd3622847b97236266c09f97a56c0"
+  },
+  "ar-control/collection-final-manifest.json": {
+    "source": "tensorfold-ar-controls-r1/collection-final-manifest.json",
+    "sha256": "68d2a865d8ed03ce463c0a88546dfee2817badcaffc08f9f1ab567939a267805"
+  },
+  "ar-control/controllers/model-window.py": {
+    "source": "tensorfold-ar-driver-r1/model-window.py",
+    "sha256": "731fff8382705e340e80687d4bed3b8fa5d4767ccb5f95c9616457b041b32108"
+  },
+  "ar-control/controllers/collect.py": {
+    "source": "tensorfold-ar-driver-r1/collect.py",
+    "sha256": "8b2aac9ae85b9763b3ed510ef665b225363c6210261612a05d5fca7cb963d369"
+  },
+  "ar-control/controllers/postflight.py": {
+    "source": "tensorfold-ar-driver-r1/postflight.py",
+    "sha256": "2086f1a7d6b09c52ecd6f05cf13df6be8cfdc8aa0d6e6785c312d1f41de7d5d6"
+  }
+}

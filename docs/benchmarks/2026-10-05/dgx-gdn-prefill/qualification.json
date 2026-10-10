@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "scope": "Completed selected original prefill operator qualification and independent immutable evidence verification; model/performance not accepted",
+  "date": "2026-10-05",
+  "source_checkpoint": "13edbb8",
+  "source_restoration_checkpoint": "632582d",
+  "qualification_attempt": "native-gdn-prefill-restore-r1",
+  "qualification_capsule": "1c4d8732a97940f1",
+  "collector_capsule": "26e3fdaefe7bf1b5",
+  "collection_attempt": "native-gdn-prefill-collection-r1",
+  "source_manifest_sha256": "40f9b3bd1d560a4b61f687732ce1a9e83a3ec87648bfeebdfeef9aa6fd670a9c",
+  "source_files_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/1c4d8732a97940f1": 5,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source": 437,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/source": 441
+  },
+  "runtime_files_verified": 200,
+  "runtime_changes": [
+    "kernels/cuda/gdn_prefill.cu"
+  ],
+  "selected_artifacts_sha256": {
+    "synapse-lie-bench": "2ad3c2121fe33dffad6051804d656fe16f9a8f8df2150bd935e6b8d5be3b6608",
+    "test-cuda-qwen-graph": "3e8cb5b0b845d925a026472688cfd1d961a2de1319f7dfe68ca0b73c84344b72",
+    "test-cuda-layer-guards": "d332f70b29c999eed735d9888fc0027502594117f9f45017966fd2b022457c5c",
+    "liblie_cuda_gdn.a": "fd0a84b211f0982b67c0094dc9e2089707fca1f102fcf4d45dbcb7b9ef75f66b"
+  },
+  "diagnostic_artifacts_sha256": {
+    "equal-input-ordinary": "d29cc53c27ddfa5c3de66f39880993ae1949dbfc77d750bcf817f63157bc8ce2",
+    "equal-input-asan": "9c3ae11ed7906b3738f3659cc1ba23519fddcf19cedba60422ad9a1dd4c00007"
+  },
+  "controller_exit_code": 0,
+  "arms": [
+    {
+      "name": "native-build",
+      "exit_code": 0
+    },
+    {
+      "name": "unchanged-original",
+      "exit_code": 0
+    },
+    {
+      "name": "comparison-negative",
+      "exit_code": 99
+    },
+    {
+      "name": "equal-input-ordinary",
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-asan",
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-memcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-initcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-racecheck",
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-synccheck",
+      "exit_code": 0
+    },
+    {
+      "name": "synthetic-model-graph",
+      "exit_code": 0
+    },
+    {
+      "name": "cross-layer-guards",
+      "exit_code": 0
+    }
+  ],
+  "actual_controls": {
+    "ordinary": {
+      "exit_code": 0,
+      "cases": 24,
+      "passes": 240,
+      "fields_exact": 4152,
+      "bytes_compared": 4543835040,
+      "command_log_sha256": "7fb44bc31cc7d53dbfb98ab435be62b98f271e82d3efed68f9f7bf0e68610254"
+    },
+    "asan": {
+      "exit_code": 0,
+      "cases": 24,
+      "passes": 240,
+      "fields_exact": 4152,
+      "bytes_compared": 4543835040,
+      "command_log_sha256": "7fb44bc31cc7d53dbfb98ab435be62b98f271e82d3efed68f9f7bf0e68610254"
+    },
+    "memcheck": {
+      "exit_code": 0,
+      "cases": 24,
+      "passes": 240,
+      "fields_exact": 4152,
+      "bytes_compared": 4543835040,
+      "command_log_sha256": "030cd1bc5c001d671a526d9cf06b5ca59bc6a6ab1a5d97edc04addc62896a370"
+    },
+    "initcheck": {
+      "exit_code": 0,
+      "cases": 24,
+      "passes": 240,
+      "fields_exact": 4152,
+      "bytes_compared": 4543835040,
+      "command_log_sha256": "030cd1bc5c001d671a526d9cf06b5ca59bc6a6ab1a5d97edc04addc62896a370"
+    },
+    "racecheck": {
+      "exit_code": 0,
+      "cases": 24,
+      "passes": 240,
+      "fields_exact": 4152,
+      "bytes_compared": 4543835040,
+      "command_log_sha256": "2496d1df6f242c8d944fec0b2a5963cc1d589b5b64daff2950463713dc6dee09"
+    },
+    "synccheck": {
+      "exit_code": 0,
+      "cases": 24,
+      "passes": 240,
+      "fields_exact": 4152,
+      "bytes_compared": 4543835040,
+      "command_log_sha256": "030cd1bc5c001d671a526d9cf06b5ca59bc6a6ab1a5d97edc04addc62896a370"
+    }
+  },
+  "operator_cases_exact": 24,
+  "operator_numerical_qualified": true,
+  "compiled_native_prefill_selected": true,
+  "service_selection_changed": false,
+  "complete_model_qualified": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "reactive_runtime_preserved": true,
+  "qualification_sha256": "c17dbc899db2ed57d6d7a405ff03b2ce2ad4ed6e0a5642d9df366c225c3bbd54",
+  "archive_sha256": "6233bfc728a23083eb24ded018a59c29787add0d30a0bae233eeacdb1956323a",
+  "archive_bytes": 866078234,
+  "archive_members_verified": 123,
+  "archive_uncompressed_bytes": 1322391567,
+  "complete_raw_pairs_verified": 24,
+  "complete_raw_bytes_compared_including_both_sides": 559851648,
+  "collection_exit_code": 0,
+  "independent_postflight_exit_code": 0,
+  "local_archive_exit_code": 0,
+  "retired_owned_identities": {
+    "collection": 191,
+    "independent_postflight": 192
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free_at_independent_postflight": true,
+  "proof_files": {
+    "evidence/native-gdn-prefill-restore-r1/metadata-r2/raw/result.json": "c17dbc899db2ed57d6d7a405ff03b2ce2ad4ed6e0a5642d9df366c225c3bbd54",
+    "evidence/native-gdn-prefill-collection-r1/metadata-r1/raw/verification.json": "75079075358d73935f1e7e434e7e2790220ffbb0874b8248b852d838e2fa1072",
+    "evidence/native-gdn-prefill-collection-r1/metadata-r1/raw/postflight.json": "fdd61ba96f5563b14b662a3b325c57f93750db92255fc532bb771771f077700f",
+    "evidence/native-gdn-prefill-collection-r1/local-raw-r1/result.json": "21a17fa7f584a52b82c1f0ace10c119c80c0a3406e84463e95b531c1ff4f7b84",
+    "evidence/native-gdn-prefill-restore-r1/terminal-log-validation-failed-r1.json": "35d75498e6621b41d38b6753c8fae316750fcf3caa28462b844e7343b27eba47",
+    "evidence/native-gdn-prefill-restore-r1/terminal-log-validation-r2.json": "3fcbee685e022d6d789488d12c603abf164dd52c8f51863ae41bee22f96908d9"
+  },
+  "failure_preservation": {
+    "early_local_metadata_read_exit_code": 1,
+    "corrected_complete_terminal_log_validation_exit_code": 0,
+    "gpu_action_depended_on_incomplete_read": false
+  },
+  "next_gate": {
+    "model_capsule": "f794ab895b78e8a1",
+    "attempt": "native-gdn-prefill-state-logits-r1",
+    "status": "active",
+    "observer_build_exit_code": 0,
+    "actual_model_numerics_accepted": false,
+    "last_original_pending_recurrent_candidate_excluded": true,
+    "performance_controller_launched": false
+  }
+}

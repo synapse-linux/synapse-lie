@@ -1,0 +1,8 @@
+{
+  "scope": "Separate uninstrumented AR control, no established causal gain",
+  "samples": 380,
+  "gpu_peak_c": 78.0,
+  "acpi_peak_c": 88.2,
+  "violations": 0,
+  "fan_max_level": 12
+}

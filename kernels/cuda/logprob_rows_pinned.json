@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "definitions": [
+    {
+      "capsule": "pytorch-9186a08b2c-candidates",
+      "path": "aten/src/ATen/cuda/detail/TensorInfo.cuh",
+      "needle": "template <typename T, typename IndexType, int Dims>\nstruct IndexToOffset",
+      "kernel_guard_added": false,
+      "original_sha256": "734b320defb77c634f7c0230af073ad060fb881f2d6495d5c2d41b1ca9b934ca",
+      "materialized_sha256": "734b320defb77c634f7c0230af073ad060fb881f2d6495d5c2d41b1ca9b934ca"
+    },
+    {
+      "capsule": "pytorch-9186a08b2c-logprobs",
+      "path": "aten/src/ATen/native/cuda/Indexing.cu",
+      "needle": "template <typename T, typename IndicesType, typename IndexType, int DstDim, int SrcDim, int IdxDim>\n__global__ void indexSelectSmallIndex",
+      "kernel_guard_added": true,
+      "original_sha256": "8f8799f2c4ed9432ac8dbc3287cc30a79ca8c9e79bafc74f9a8c0f9d74d6e049",
+      "materialized_sha256": "0c4867d6661218cbb11eacebfce82aff38ce98230a96a14565e8701cbb6ac526"
+    }
+  ],
+  "header_sha256": "2c93eafd3d39d5d86c65f6fc068440de6e9f92fd00326fb5cf94af55f79fa595",
+  "scope": "Original first-dimension contiguous BF16 index_select <=16 rows",
+  "compiled": false,
+  "tested": false,
+  "gpu_numerical_accepted": false
+}

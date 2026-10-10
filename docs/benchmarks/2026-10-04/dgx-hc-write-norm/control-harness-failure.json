@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "scope": "Static predicate harness only; no GPU work",
+  "error": "Harness required result identity True although Python or returns a nonzero exit_code; corrected harness checks truth value"
+}

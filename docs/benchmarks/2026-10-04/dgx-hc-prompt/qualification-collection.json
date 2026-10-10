@@ -1,0 +1,5643 @@
+{
+  "started_ns": 1791130057444975382,
+  "supervisor": {
+    "pid": 2784121,
+    "start_ticks": 82660620,
+    "group": 2784120,
+    "parent": 2784120,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "scope": "Immutable evidence, artifact and process-retirement verification only",
+  "postflight": false,
+  "arm": "qualification",
+  "conversion_one_to_one_accepted": false,
+  "performance_accepted": false,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "compiled_source_manifest_sha256": "a4c5fb1e539c8a164aee45f0153d33cd66c097920b6d29abcff90528f8306f46",
+  "production_files_verified": 192,
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "f4cb56fa998084901cf363dbe1457359665ae4e3e1297728b6273904a3b1ee1c",
+    "test-cuda-hc-prompt-qualification": "d9a348fa1fb245376adccb6736dd0c00bea6b422535396ef82c385cbebfebd5f",
+    "test-cuda-hc-tiled-weights": "b8ed0988150a0d8a8a12ffecf5400290af33ee023a84c6cb97d592a3f488aae8",
+    "test-cuda-layer-guards": "7ee812e2f7063205a2f5db4e5bc0a242eec6a62f6fa51bf3cdc82110d6d75fe2",
+    "test-cuda-forward-capture": "4e4f5a6b858ef9f6604ffc61044e349853e86c27ccce4c3949d5dcaf82cd52d2",
+    "test-cuda-qsa-score": "d1ef417cc0fe5342ce079bc0b45491d3a66dcf700d30a8a7aa72b49be738a1f4",
+    "test-cuda-moe": "6be23c1462a6248dcb3915e1edfa9d5560c5469ccae04ce7f51960bd5ce8e4be"
+  },
+  "preceding_artifacts_sha256": {
+    "synapse-lie-bench": "47cb4bf8de7f3c88f57b8b4a0acafee61915a0f34a90988b75163ae6ec6eab85",
+    "test-cuda-hc-tiled-weights": "5f7b96d1b6463a7b3b73ea7ac15d45157ebd5d72a0a556c745575d0894b9fbc4",
+    "test-cuda-layer-guards": "4942d5c0b326bb73698fd6e9f64716826e57391f71459cb5cb501dd8d5db225e",
+    "test-cuda-forward-capture": "e28d0093f4474d467805f927d2851e1a83d382ee707c1d76742b85b8b14a3c79",
+    "test-cuda-qsa-score": "d04d29bfcbd681ff703de211596c86e450a2844dc423286f8c6887e53dfd015e",
+    "test-cuda-moe": "48c25fe10e73a402d6102af8d0c36b048fc34e9aec50fa85e4c9cb10467d3991"
+  },
+  "preserved_initial_exit_code": 125,
+  "raw_selfcheck_witnesses_verified": 180,
+  "original_fields_exact": 30,
+  "guard_cases_passed": 6,
+  "comparison_reports": {
+    "ordinary": {
+      "fields": [
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "act",
+          "reference": "act",
+          "bytes": 10880,
+          "exact": true,
+          "first_mismatch": 10880
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "act",
+          "reference": "act",
+          "bytes": 20480,
+          "exact": true,
+          "first_mismatch": 20480
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        }
+      ],
+      "guards": [
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        }
+      ],
+      "qualification": {
+        "event": "qualification",
+        "passed": 1,
+        "checked": 1,
+        "cached": 0,
+        "mismatch": 0,
+        "backend_failed": 0,
+        "fields": 30,
+        "unequal": 0
+      },
+      "completion": {
+        "event": "complete",
+        "exit_code": 0,
+        "fields_exact": 30,
+        "private_draws": 7,
+        "comparison_rounds": 4,
+        "guard_cases": 6,
+        "device_decision_cached": true
+      },
+      "command_log_sha256": "b414e1489da7dabc46b89bab94f361b58099e20c5b4487670dc7bd52b862a398"
+    },
+    "asan": {
+      "fields": [
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "act",
+          "reference": "act",
+          "bytes": 10880,
+          "exact": true,
+          "first_mismatch": 10880
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "act",
+          "reference": "act",
+          "bytes": 20480,
+          "exact": true,
+          "first_mismatch": 20480
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        }
+      ],
+      "guards": [
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        }
+      ],
+      "qualification": {
+        "event": "qualification",
+        "passed": 1,
+        "checked": 1,
+        "cached": 0,
+        "mismatch": 0,
+        "backend_failed": 0,
+        "fields": 30,
+        "unequal": 0
+      },
+      "completion": {
+        "event": "complete",
+        "exit_code": 0,
+        "fields_exact": 30,
+        "private_draws": 7,
+        "comparison_rounds": 4,
+        "guard_cases": 6,
+        "device_decision_cached": true
+      },
+      "command_log_sha256": "b414e1489da7dabc46b89bab94f361b58099e20c5b4487670dc7bd52b862a398"
+    },
+    "memcheck": {
+      "fields": [
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "act",
+          "reference": "act",
+          "bytes": 10880,
+          "exact": true,
+          "first_mismatch": 10880
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "act",
+          "reference": "act",
+          "bytes": 20480,
+          "exact": true,
+          "first_mismatch": 20480
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        }
+      ],
+      "guards": [
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        }
+      ],
+      "qualification": {
+        "event": "qualification",
+        "passed": 1,
+        "checked": 1,
+        "cached": 0,
+        "mismatch": 0,
+        "backend_failed": 0,
+        "fields": 30,
+        "unequal": 0
+      },
+      "completion": {
+        "event": "complete",
+        "exit_code": 0,
+        "fields_exact": 30,
+        "private_draws": 7,
+        "comparison_rounds": 4,
+        "guard_cases": 6,
+        "device_decision_cached": true
+      },
+      "command_log_sha256": "c2b75350f28ad00adf93bf3dd8fc3415dd65951e9e73ab1aec99e1292b097e9d"
+    },
+    "initcheck": {
+      "fields": [
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "act",
+          "reference": "act",
+          "bytes": 10880,
+          "exact": true,
+          "first_mismatch": 10880
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "act",
+          "reference": "act",
+          "bytes": 20480,
+          "exact": true,
+          "first_mismatch": 20480
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        }
+      ],
+      "guards": [
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        }
+      ],
+      "qualification": {
+        "event": "qualification",
+        "passed": 1,
+        "checked": 1,
+        "cached": 0,
+        "mismatch": 0,
+        "backend_failed": 0,
+        "fields": 30,
+        "unequal": 0
+      },
+      "completion": {
+        "event": "complete",
+        "exit_code": 0,
+        "fields_exact": 30,
+        "private_draws": 7,
+        "comparison_rounds": 4,
+        "guard_cases": 6,
+        "device_decision_cached": true
+      },
+      "command_log_sha256": "c2b75350f28ad00adf93bf3dd8fc3415dd65951e9e73ab1aec99e1292b097e9d"
+    },
+    "racecheck": {
+      "fields": [
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "act",
+          "reference": "act",
+          "bytes": 10880,
+          "exact": true,
+          "first_mismatch": 10880
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "act",
+          "reference": "act",
+          "bytes": 20480,
+          "exact": true,
+          "first_mismatch": 20480
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        }
+      ],
+      "guards": [
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        }
+      ],
+      "qualification": {
+        "event": "qualification",
+        "passed": 1,
+        "checked": 1,
+        "cached": 0,
+        "mismatch": 0,
+        "backend_failed": 0,
+        "fields": 30,
+        "unequal": 0
+      },
+      "completion": {
+        "event": "complete",
+        "exit_code": 0,
+        "fields_exact": 30,
+        "private_draws": 7,
+        "comparison_rounds": 4,
+        "guard_cases": 6,
+        "device_decision_cached": true
+      },
+      "command_log_sha256": "df42d24ccbf9ebd091b76186e7cb0e869fcc69bc91a7019eed24a778c7a9a2bb"
+    },
+    "synccheck": {
+      "fields": [
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "tiled-words",
+          "reference": "tiled-words",
+          "bytes": 1638400,
+          "exact": true,
+          "first_mismatch": 1638400
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "scales",
+          "reference": "scales",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "biases",
+          "reference": "biases",
+          "bytes": 204800,
+          "exact": true,
+          "first_mismatch": 204800
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "act",
+          "reference": "act",
+          "bytes": 10880,
+          "exact": true,
+          "first_mismatch": 10880
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 348160,
+          "exact": true,
+          "first_mismatch": 348160
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 87040,
+          "exact": true,
+          "first_mismatch": 87040
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 17,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 5440,
+          "exact": true,
+          "first_mismatch": 5440
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "act",
+          "reference": "act",
+          "bytes": 20480,
+          "exact": true,
+          "first_mismatch": 20480
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "normed",
+          "reference": "normed",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-up",
+          "reference": "original-up",
+          "bytes": 655360,
+          "exact": true,
+          "first_mismatch": 655360
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-1-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-mixed",
+          "reference": "original-mixed",
+          "bytes": 163840,
+          "exact": true,
+          "first_mismatch": 163840
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-released-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        },
+        {
+          "event": "field",
+          "rows": 32,
+          "name": "store-0-fused-sums",
+          "reference": "original-sums",
+          "bytes": 10240,
+          "exact": true,
+          "first_mismatch": 10240
+        }
+      ],
+      "guards": [
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 512,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 1,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 8,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        },
+        {
+          "event": "guard",
+          "rows": 2048,
+          "value": 2147483648,
+          "outputs_untouched": 9,
+          "operands_uninitialized": true,
+          "guard_preserved": true
+        }
+      ],
+      "qualification": {
+        "event": "qualification",
+        "passed": 1,
+        "checked": 1,
+        "cached": 0,
+        "mismatch": 0,
+        "backend_failed": 0,
+        "fields": 30,
+        "unequal": 0
+      },
+      "completion": {
+        "event": "complete",
+        "exit_code": 0,
+        "fields_exact": 30,
+        "private_draws": 7,
+        "comparison_rounds": 4,
+        "guard_cases": 6,
+        "device_decision_cached": true
+      },
+      "command_log_sha256": "c2b75350f28ad00adf93bf3dd8fc3415dd65951e9e73ab1aec99e1292b097e9d"
+    }
+  },
+  "sources_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/2702f2979ce88e89": 20,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/8da0d3b2344ad47b": 9,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7336b51df651e5b0": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/ec62c48e39d81c51": 1,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-prompt-qualification-r2/source": 421,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-hc-tiled-loader-r2/source": 403
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "owned_identities_absent": 436,
+  "files_verified": 249,
+  "files": {
+    "native-hc-prompt-qualification-r1/cpu-asan/command.log": "ba1fbf979dd972ec5fd4e31ebb4be27e956cbc3337f1162127dcf7886468b49f",
+    "native-hc-prompt-qualification-r1/cpu-asan/observations.jsonl": "5becdaf985344dc13f57f521bf38ededc924f72c1b573156f3f4f975c873ffbb",
+    "native-hc-prompt-qualification-r1/cpu-asan/result.json": "3f7a1e5cd3f9517ed9afb4b846959641b7831a9d9a77d5cf11e6d4e101cd0fea",
+    "native-hc-prompt-qualification-r1/cpu-asan/start.json": "b800871f9e9c78f629b4ea444328a6ac20dad2de8637304d6afa990cc8ca3fb0",
+    "native-hc-prompt-qualification-r1/cpu-debug/command.log": "c7302344a60d10d09dee193ac54eb17058daa3f46c2118095b803a656d63e2bd",
+    "native-hc-prompt-qualification-r1/cpu-debug/observations.jsonl": "c5cb4e28e0488b791b9db99a2cbb0f20943b640b1a08ebc78c0c471d2263f0ad",
+    "native-hc-prompt-qualification-r1/cpu-debug/result.json": "fe40e9e8863bba15f5090ae4e64ecfa31c030e65d82d3d3ac8a37c0bd82c84b4",
+    "native-hc-prompt-qualification-r1/cpu-debug/start.json": "243f2e6b0352d2c0957cf820aa094dea450bdacac32b9557ee945f93cc408aaa",
+    "native-hc-prompt-qualification-r1/cpu-release/command.log": "6711bc369ff1f688bfb7160481060657bcd72ecd7adadfce9db04316e56816ab",
+    "native-hc-prompt-qualification-r1/cpu-release/observations.jsonl": "35838009c80af5257ef610242a9445aae5ccb303546e274a7aebf9b3ffc8e2d6",
+    "native-hc-prompt-qualification-r1/cpu-release/result.json": "45a78c94d2b5a8f05217f3dcfdb9b43eaab9dad45612491757d1eb0ae7795a55",
+    "native-hc-prompt-qualification-r1/cpu-release/start.json": "252f9a3582397fdef306b1e13ba0c3a76d0f503e6bac9787e12c8d9052462adb",
+    "native-hc-prompt-qualification-r1/cuda-build/command.log": "95db80d29b3448d2e5005c542a3f8e6d5796b7a1c81aef15a874ade6eaafbc3d",
+    "native-hc-prompt-qualification-r1/cuda-build/observations.jsonl": "a1b94b7418fec7db430406b0394169199977211697843296b56cee2d14d288ca",
+    "native-hc-prompt-qualification-r1/cuda-build/result.json": "c5d861915237728122e87199793574c0bc22a9dfecf0231191a1ce86999547e5",
+    "native-hc-prompt-qualification-r1/cuda-build/start.json": "b5e4529d012f89fee8a217136e67a9273bd5a1db0b005aabaf9f9a346aee9eb8",
+    "native-hc-prompt-qualification-r1/reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-hc-prompt-qualification-r1/reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-hc-prompt-qualification-r1/result.json": "e77001959c9940b208e31d6d1271f82f62ecdc95cbef80990246a13ddbb3a5f2",
+    "native-hc-prompt-qualification-r2/asan-driver-build/command.log": "22c4c71d18f6b8b6e26e07c16022fca72f6d94277f68c49538a32b0becb7e0c0",
+    "native-hc-prompt-qualification-r2/asan-driver-build/observations.jsonl": "c5f3ec8f51bc7cd2fcd3ccf4de17196cd81e62974b67130c38c84724d84af055",
+    "native-hc-prompt-qualification-r2/asan-driver-build/result.json": "6597432e2265d6ab6f44f84b595265344a7cb0cbb32ae0ddb141cad6467cab4b",
+    "native-hc-prompt-qualification-r2/asan-driver-build/start.json": "588e3c54bc4e2025b49bed5cf282a345a405b49101ff2b77a76be12d1d9d6b37",
+    "native-hc-prompt-qualification-r2/cpu-asan/command.log": "924c0e0d46a05c29e7b001d118ea02285c82a84e1286947f49f690c3a29dcbb8",
+    "native-hc-prompt-qualification-r2/cpu-asan/observations.jsonl": "98498f0a07b373ef959f39d0c37b5de61789b95bbab2680268528372c4423b4d",
+    "native-hc-prompt-qualification-r2/cpu-asan/result.json": "82e33cd706306e20035ad8bb6555c14f73c4df54d35b15c3436820c399e36b50",
+    "native-hc-prompt-qualification-r2/cpu-asan/start.json": "7c717f0b9b34b4788b985fa082e53d2a315e53e4075b81c2c7eb37b59bcc5c3e",
+    "native-hc-prompt-qualification-r2/cpu-debug/command.log": "a514adfbed79a563b3671fcba274647de66cf1f6bbd04259084947f699a08075",
+    "native-hc-prompt-qualification-r2/cpu-debug/observations.jsonl": "2c24599947d6f2940f7eb9d645907a472ba9fa6ec5bc5273bc7b726712e7932c",
+    "native-hc-prompt-qualification-r2/cpu-debug/result.json": "92a440997179ee2f5a79dc85f605cb55112d3555b358c29ae62a683f0adb60c9",
+    "native-hc-prompt-qualification-r2/cpu-debug/start.json": "22fa39619dcd1eb0fad4f5dea996bd5343811d14b16ac42d9acd84242926248a",
+    "native-hc-prompt-qualification-r2/cpu-release/command.log": "7fa5a10567449e4a780ac5662e331ac1c6b6611afa837e5585263463ce37c019",
+    "native-hc-prompt-qualification-r2/cpu-release/observations.jsonl": "f056915dbc4e5196f08ece4fe78c4d99a2f7117fc02d1275a7e6e52273190b89",
+    "native-hc-prompt-qualification-r2/cpu-release/result.json": "a72b7fb4d1c0d2fa6ac1eb9f32aff7f26fc46fdce06e3c078f65f6c6e130ce45",
+    "native-hc-prompt-qualification-r2/cpu-release/start.json": "8c8e7311a75aff95458049fb10913b87932848a4eebf44dc7635ced195a999fc",
+    "native-hc-prompt-qualification-r2/cuda-build/command.log": "5054b072ed8fddd70ed3c01f62755d3178149bea8aed673511d3babb477c66ae",
+    "native-hc-prompt-qualification-r2/cuda-build/observations.jsonl": "8909c9034653b79c916c4487319309319bca02ef771b443a5f8de5503fa187c3",
+    "native-hc-prompt-qualification-r2/cuda-build/result.json": "2f923899aa5bb79a3086825aba0c7f57d761955921bf2e21aa2dc0a34ba420ca",
+    "native-hc-prompt-qualification-r2/cuda-build/start.json": "fe007b1a258d2e90e8d6d195ed988e6ab88e46ebff1d716ce67c090be7774f08",
+    "native-hc-prompt-qualification-r2/field-manifest.json": "cb0b9f0badf55627c11bec71962b9d97599f1eed81d2c00fec6f19f8552cab6e",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-act.bin": "541651b80be986ceb08d064e8f3d1a019d6e80dd6a4900cca95ba9ea45b79cef",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-normed.bin": "e6a975044c29fd785a4e693434ca27e68b60d8ea53189c9c1a9459681492f669",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-store-0-fused-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-store-0-fused-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-store-0-released-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-store-0-released-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-store-1-fused-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-store-1-fused-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-store-1-fused-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-store-1-released-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-store-1-released-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-store-1-released-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-17-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-act.bin": "99f0336165144e8e422326b9c75d1e55033d45ebe1d96c90d3126bc06ed744f2",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-normed.bin": "25071ec9e90696b51b6c3fb8e2444e122d43628f03a4a9b5ec57bf4cc1aa5c7c",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-store-0-fused-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-store-0-fused-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-store-0-released-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-store-0-released-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-store-1-fused-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-store-1-fused-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-store-1-fused-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-store-1-released-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-store-1-released-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-store-1-released-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-hc-prompt-qualification-r2/fields-asan/rows-32-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-act.bin": "541651b80be986ceb08d064e8f3d1a019d6e80dd6a4900cca95ba9ea45b79cef",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-normed.bin": "e6a975044c29fd785a4e693434ca27e68b60d8ea53189c9c1a9459681492f669",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-store-0-fused-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-store-0-fused-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-store-0-released-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-store-0-released-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-store-1-fused-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-store-1-fused-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-store-1-fused-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-store-1-released-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-store-1-released-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-store-1-released-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-17-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-act.bin": "99f0336165144e8e422326b9c75d1e55033d45ebe1d96c90d3126bc06ed744f2",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-normed.bin": "25071ec9e90696b51b6c3fb8e2444e122d43628f03a4a9b5ec57bf4cc1aa5c7c",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-store-0-fused-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-store-0-fused-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-store-0-released-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-store-0-released-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-store-1-fused-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-store-1-fused-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-store-1-fused-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-store-1-released-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-store-1-released-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-store-1-released-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-hc-prompt-qualification-r2/fields-initcheck/rows-32-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-act.bin": "541651b80be986ceb08d064e8f3d1a019d6e80dd6a4900cca95ba9ea45b79cef",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-normed.bin": "e6a975044c29fd785a4e693434ca27e68b60d8ea53189c9c1a9459681492f669",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-store-0-fused-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-store-0-fused-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-store-0-released-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-store-0-released-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-store-1-fused-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-store-1-fused-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-store-1-fused-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-store-1-released-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-store-1-released-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-store-1-released-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-17-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-act.bin": "99f0336165144e8e422326b9c75d1e55033d45ebe1d96c90d3126bc06ed744f2",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-normed.bin": "25071ec9e90696b51b6c3fb8e2444e122d43628f03a4a9b5ec57bf4cc1aa5c7c",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-store-0-fused-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-store-0-fused-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-store-0-released-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-store-0-released-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-store-1-fused-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-store-1-fused-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-store-1-fused-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-store-1-released-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-store-1-released-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-store-1-released-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-hc-prompt-qualification-r2/fields-memcheck/rows-32-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-act.bin": "541651b80be986ceb08d064e8f3d1a019d6e80dd6a4900cca95ba9ea45b79cef",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-normed.bin": "e6a975044c29fd785a4e693434ca27e68b60d8ea53189c9c1a9459681492f669",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-store-0-fused-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-store-0-fused-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-store-0-released-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-store-0-released-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-store-1-fused-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-store-1-fused-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-store-1-fused-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-store-1-released-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-store-1-released-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-store-1-released-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-17-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-act.bin": "99f0336165144e8e422326b9c75d1e55033d45ebe1d96c90d3126bc06ed744f2",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-normed.bin": "25071ec9e90696b51b6c3fb8e2444e122d43628f03a4a9b5ec57bf4cc1aa5c7c",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-store-0-fused-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-store-0-fused-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-store-0-released-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-store-0-released-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-store-1-fused-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-store-1-fused-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-store-1-fused-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-store-1-released-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-store-1-released-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-store-1-released-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-hc-prompt-qualification-r2/fields-ordinary/rows-32-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-act.bin": "541651b80be986ceb08d064e8f3d1a019d6e80dd6a4900cca95ba9ea45b79cef",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-normed.bin": "e6a975044c29fd785a4e693434ca27e68b60d8ea53189c9c1a9459681492f669",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-store-0-fused-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-store-0-fused-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-store-0-released-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-store-0-released-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-store-1-fused-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-store-1-fused-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-store-1-fused-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-store-1-released-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-store-1-released-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-store-1-released-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-17-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-act.bin": "99f0336165144e8e422326b9c75d1e55033d45ebe1d96c90d3126bc06ed744f2",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-normed.bin": "25071ec9e90696b51b6c3fb8e2444e122d43628f03a4a9b5ec57bf4cc1aa5c7c",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-store-0-fused-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-store-0-fused-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-store-0-released-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-store-0-released-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-store-1-fused-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-store-1-fused-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-store-1-fused-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-store-1-released-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-store-1-released-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-store-1-released-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-hc-prompt-qualification-r2/fields-racecheck/rows-32-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-act.bin": "541651b80be986ceb08d064e8f3d1a019d6e80dd6a4900cca95ba9ea45b79cef",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-normed.bin": "e6a975044c29fd785a4e693434ca27e68b60d8ea53189c9c1a9459681492f669",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-store-0-fused-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-store-0-fused-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-store-0-released-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-store-0-released-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-store-1-fused-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-store-1-fused-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-store-1-fused-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-store-1-released-mixed.bin": "ec27495914e07a418267b2297eb152c78602a926477b669c456f16900b6faa57",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-store-1-released-sums.bin": "5beb2803afcf76965d38e8a7a5b6b4af9d1479b9ce80ae79f0407075b5c5a21b",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-store-1-released-up.bin": "350451a764cf2e96cac5b32b27d20e6236965465591cccdfb31342f5bab01199",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-17-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-act.bin": "99f0336165144e8e422326b9c75d1e55033d45ebe1d96c90d3126bc06ed744f2",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-biases.bin": "5dae61dc5d132906fb3a70f123ab5ad6f51ca38ed7131f1efcd498e646d62a6b",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-normed.bin": "25071ec9e90696b51b6c3fb8e2444e122d43628f03a4a9b5ec57bf4cc1aa5c7c",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-scales.bin": "4d99e4ba097de00ac8a9dc62b07d17cb0f4ae2fd8492ca60088b75c763ab0358",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-store-0-fused-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-store-0-fused-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-store-0-released-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-store-0-released-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-store-1-fused-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-store-1-fused-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-store-1-fused-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-store-1-released-mixed.bin": "65162864babcff001cc505c35513e6b0cc9c43734fa0701160bafba07cf964bf",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-store-1-released-sums.bin": "0d0931c03ff47e716d2ffbdf6a8463355eaa7f245dbe5a7fa16718f5ebd81ddd",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-store-1-released-up.bin": "8b78095bbf80c3529dadb67e8e518c8973af196da26178f4dc16ed8affd0a47e",
+    "native-hc-prompt-qualification-r2/fields-synccheck/rows-32-tiled-words.bin": "3086d0aa00b3e80493b6649c42ec17c25d40457f5f48d5d9d98325584f867f73",
+    "native-hc-prompt-qualification-r2/original-selfcheck-asan/command.log": "b414e1489da7dabc46b89bab94f361b58099e20c5b4487670dc7bd52b862a398",
+    "native-hc-prompt-qualification-r2/original-selfcheck-asan/observations.jsonl": "41b2b60d4bd3760a9c74b0b46b537a78adabc1c5e0b128800eed03fbbf722074",
+    "native-hc-prompt-qualification-r2/original-selfcheck-asan/result.json": "fb5f6a7c8a402c83430fad169347f8fb11dbff19ad8d27c8a1a5c9441af54c30",
+    "native-hc-prompt-qualification-r2/original-selfcheck-asan/start.json": "26ec812524500a3a45e88ffb72f1de61c7dea483e22e2bd18c6af951be7b8b35",
+    "native-hc-prompt-qualification-r2/original-selfcheck-initcheck/command.log": "c2b75350f28ad00adf93bf3dd8fc3415dd65951e9e73ab1aec99e1292b097e9d",
+    "native-hc-prompt-qualification-r2/original-selfcheck-initcheck/observations.jsonl": "3e1f5353c1fda91da5cc5437b84b28307e9774750403b65022380959bce5b586",
+    "native-hc-prompt-qualification-r2/original-selfcheck-initcheck/result.json": "7144c317c198ceb3c7a7ff5585ca7eaf228dc15e4177af23dcb5ef990fc379eb",
+    "native-hc-prompt-qualification-r2/original-selfcheck-initcheck/start.json": "c34322a481d955d91de2e4ac657b8d5bcdaf10d426e8b4b2fd2fb9e48155bc51",
+    "native-hc-prompt-qualification-r2/original-selfcheck-memcheck/command.log": "c2b75350f28ad00adf93bf3dd8fc3415dd65951e9e73ab1aec99e1292b097e9d",
+    "native-hc-prompt-qualification-r2/original-selfcheck-memcheck/observations.jsonl": "8260968dc9bf7a01e0df4140e65d368f4cfb569ae6285dc746ea006d30bad22b",
+    "native-hc-prompt-qualification-r2/original-selfcheck-memcheck/result.json": "39e3e9b108fb365bfcb40c9b3c6286881578704dec5b36235497408a1df742f4",
+    "native-hc-prompt-qualification-r2/original-selfcheck-memcheck/start.json": "b318e96619810d64d336932d93e99e8e5f6e5dab9323d12f3bf1ea7b9d4717ef",
+    "native-hc-prompt-qualification-r2/original-selfcheck-ordinary/command.log": "b414e1489da7dabc46b89bab94f361b58099e20c5b4487670dc7bd52b862a398",
+    "native-hc-prompt-qualification-r2/original-selfcheck-ordinary/observations.jsonl": "c0f88a3505a473d2e2fee487a1bfd1117ad30ba0c559fca1e7061365eedda471",
+    "native-hc-prompt-qualification-r2/original-selfcheck-ordinary/result.json": "6bae3eeb45fdfc5a91c526792f142f140df2cda4c0c47dfd154793dce820747c",
+    "native-hc-prompt-qualification-r2/original-selfcheck-ordinary/start.json": "c3fe275d0948dd5c5561c2047a1eebdb2dc8a9a0463f7b7d849854392c951990",
+    "native-hc-prompt-qualification-r2/original-selfcheck-racecheck/command.log": "df42d24ccbf9ebd091b76186e7cb0e869fcc69bc91a7019eed24a778c7a9a2bb",
+    "native-hc-prompt-qualification-r2/original-selfcheck-racecheck/observations.jsonl": "cd52f46a5c9c7a6023a36c7cec15a2f0f747f6ac3fd71c54d4cc39b4c98188a7",
+    "native-hc-prompt-qualification-r2/original-selfcheck-racecheck/result.json": "0dbecb2e0f052da1c789c0b3452db17034a18668af54bec22b18ecdc8e406b27",
+    "native-hc-prompt-qualification-r2/original-selfcheck-racecheck/start.json": "9cf506bd8c173f8af79d169758ee3e3addea4d6f9ccda5993fbd755ad9e9b709",
+    "native-hc-prompt-qualification-r2/original-selfcheck-synccheck/command.log": "c2b75350f28ad00adf93bf3dd8fc3415dd65951e9e73ab1aec99e1292b097e9d",
+    "native-hc-prompt-qualification-r2/original-selfcheck-synccheck/observations.jsonl": "a884d077301250747f3bb179056cb4a6fdc8ef0fc52e1ac5c0bf4de5236f78bf",
+    "native-hc-prompt-qualification-r2/original-selfcheck-synccheck/result.json": "5d04f4023b5a1a204677340caee957dab843b6e3e77197213490323388e607db",
+    "native-hc-prompt-qualification-r2/original-selfcheck-synccheck/start.json": "dbe4667789de48966507d186343dbb3c5d15eef2b56ef4d880c92c1c6232e805",
+    "native-hc-prompt-qualification-r2/reference-after.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-hc-prompt-qualification-r2/reference-before.json": "49990e3875c076bf294a3e787a7d30c1ef9dd76ce9fd594d98d673cbf66ffe38",
+    "native-hc-prompt-qualification-r2/result.json": "c680a4e445a295233262d229da5542e0abb0f0c9f6d9cef719ff10a48a279315",
+    "native-hc-prompt-qualification-collection-r1/compiled-source.json": "a4c5fb1e539c8a164aee45f0153d33cd66c097920b6d29abcff90528f8306f46",
+    "native-hc-prompt-qualification-collection-r1/preceding-runtime-blobs.json": "72a3ae434c140aa32c41554ac30aac38d23c88c5efd8a4429d734bc3f856fa7a"
+  },
+  "identities": [
+    {
+      "pid": 2666615,
+      "start_ticks": 82457927,
+      "group": 2666614,
+      "parent": 2666614,
+      "state": "R"
+    },
+    {
+      "pid": 2683858,
+      "start_ticks": 82459870,
+      "group": 2683858,
+      "parent": 2683835,
+      "state": "R"
+    },
+    {
+      "pid": 2683858,
+      "start_ticks": 82459870,
+      "group": 2683858,
+      "parent": 2683835,
+      "state": "R"
+    },
+    {
+      "pid": 2684120,
+      "start_ticks": 82459935,
+      "group": 2683858,
+      "parent": 2683858,
+      "state": "S"
+    },
+    {
+      "pid": 2684121,
+      "start_ticks": 82459941,
+      "group": 2683858,
+      "parent": 2684120,
+      "state": "S"
+    },
+    {
+      "pid": 2684123,
+      "start_ticks": 82459942,
+      "group": 2683858,
+      "parent": 2684121,
+      "state": "S"
+    },
+    {
+      "pid": 2684126,
+      "start_ticks": 82459943,
+      "group": 2683858,
+      "parent": 2684123,
+      "state": "S"
+    },
+    {
+      "pid": 2684615,
+      "start_ticks": 82459988,
+      "group": 2683858,
+      "parent": 2684126,
+      "state": "S"
+    },
+    {
+      "pid": 2684646,
+      "start_ticks": 82459989,
+      "group": 2683858,
+      "parent": 2684126,
+      "state": "S"
+    },
+    {
+      "pid": 2686073,
+      "start_ticks": 82460095,
+      "group": 2683858,
+      "parent": 2684126,
+      "state": "S"
+    },
+    {
+      "pid": 2686104,
+      "start_ticks": 82460096,
+      "group": 2683858,
+      "parent": 2684126,
+      "state": "S"
+    },
+    {
+      "pid": 2686145,
+      "start_ticks": 82460099,
+      "group": 2683858,
+      "parent": 2686104,
+      "state": "S"
+    },
+    {
+      "pid": 2686161,
+      "start_ticks": 82460103,
+      "group": 2683858,
+      "parent": 2686145,
+      "state": "R"
+    },
+    {
+      "pid": 2687409,
+      "start_ticks": 82460214,
+      "group": 2683858,
+      "parent": 2684126,
+      "state": "S"
+    },
+    {
+      "pid": 2687410,
+      "start_ticks": 82460214,
+      "group": 2683858,
+      "parent": 2687409,
+      "state": "S"
+    },
+    {
+      "pid": 2687411,
+      "start_ticks": 82460214,
+      "group": 2683858,
+      "parent": 2687409,
+      "state": "S"
+    },
+    {
+      "pid": 2688267,
+      "start_ticks": 82460302,
+      "group": 2683858,
+      "parent": 2684121,
+      "state": "S"
+    },
+    {
+      "pid": 2688270,
+      "start_ticks": 82460302,
+      "group": 2683858,
+      "parent": 2688267,
+      "state": "S"
+    },
+    {
+      "pid": 2688775,
+      "start_ticks": 82460325,
+      "group": 2683858,
+      "parent": 2688270,
+      "state": "S"
+    },
+    {
+      "pid": 2689743,
+      "start_ticks": 82460426,
+      "group": 2683858,
+      "parent": 2684121,
+      "state": "S"
+    },
+    {
+      "pid": 2689746,
+      "start_ticks": 82460426,
+      "group": 2683858,
+      "parent": 2689743,
+      "state": "S"
+    },
+    {
+      "pid": 2689805,
+      "start_ticks": 82460429,
+      "group": 2683858,
+      "parent": 2689746,
+      "state": "D"
+    },
+    {
+      "pid": 2689962,
+      "start_ticks": 82460437,
+      "group": 2683858,
+      "parent": 2689746,
+      "state": "S"
+    },
+    {
+      "pid": 2689965,
+      "start_ticks": 82460437,
+      "group": 2683858,
+      "parent": 2689962,
+      "state": "S"
+    },
+    {
+      "pid": 2690909,
+      "start_ticks": 82460530,
+      "group": 2683858,
+      "parent": 2684121,
+      "state": "S"
+    },
+    {
+      "pid": 2690912,
+      "start_ticks": 82460531,
+      "group": 2683858,
+      "parent": 2690909,
+      "state": "S"
+    },
+    {
+      "pid": 2691000,
+      "start_ticks": 82460538,
+      "group": 2683858,
+      "parent": 2690912,
+      "state": "S"
+    },
+    {
+      "pid": 2691664,
+      "start_ticks": 82460641,
+      "group": 2683858,
+      "parent": 2684121,
+      "state": "S"
+    },
+    {
+      "pid": 2691667,
+      "start_ticks": 82460641,
+      "group": 2683858,
+      "parent": 2691664,
+      "state": "S"
+    },
+    {
+      "pid": 2691816,
+      "start_ticks": 82460649,
+      "group": 2683858,
+      "parent": 2691667,
+      "state": "S"
+    },
+    {
+      "pid": 2691845,
+      "start_ticks": 82460652,
+      "group": 2683858,
+      "parent": 2691816,
+      "state": "S"
+    },
+    {
+      "pid": 2691846,
+      "start_ticks": 82460652,
+      "group": 2683858,
+      "parent": 2691845,
+      "state": "R"
+    },
+    {
+      "pid": 2691885,
+      "start_ticks": 82460659,
+      "group": 2683858,
+      "parent": 2691667,
+      "state": "R"
+    },
+    {
+      "pid": 2692231,
+      "start_ticks": 82460712,
+      "group": 2683858,
+      "parent": 2683858,
+      "state": "S"
+    },
+    {
+      "pid": 2692251,
+      "start_ticks": 82460753,
+      "group": 2683858,
+      "parent": 2692231,
+      "state": "R"
+    },
+    {
+      "pid": 2666615,
+      "start_ticks": 82457927,
+      "group": 2666614,
+      "parent": 2666614,
+      "state": "R"
+    },
+    {
+      "pid": 2666719,
+      "start_ticks": 82457984,
+      "group": 2666719,
+      "parent": 2666695,
+      "state": "S"
+    },
+    {
+      "pid": 2666719,
+      "start_ticks": 82457984,
+      "group": 2666719,
+      "parent": 2666695,
+      "state": "S"
+    },
+    {
+      "pid": 2666731,
+      "start_ticks": 82457989,
+      "group": 2666719,
+      "parent": 2666719,
+      "state": "R"
+    },
+    {
+      "pid": 2666980,
+      "start_ticks": 82458052,
+      "group": 2666719,
+      "parent": 2666719,
+      "state": "S"
+    },
+    {
+      "pid": 2666981,
+      "start_ticks": 82458058,
+      "group": 2666719,
+      "parent": 2666980,
+      "state": "S"
+    },
+    {
+      "pid": 2666983,
+      "start_ticks": 82458059,
+      "group": 2666719,
+      "parent": 2666981,
+      "state": "S"
+    },
+    {
+      "pid": 2666986,
+      "start_ticks": 82458059,
+      "group": 2666719,
+      "parent": 2666983,
+      "state": "S"
+    },
+    {
+      "pid": 2667521,
+      "start_ticks": 82458094,
+      "group": 2666719,
+      "parent": 2666986,
+      "state": "S"
+    },
+    {
+      "pid": 2669463,
+      "start_ticks": 82458215,
+      "group": 2666719,
+      "parent": 2666986,
+      "state": "S"
+    },
+    {
+      "pid": 2670422,
+      "start_ticks": 82458301,
+      "group": 2666719,
+      "parent": 2666981,
+      "state": "S"
+    },
+    {
+      "pid": 2670425,
+      "start_ticks": 82458302,
+      "group": 2666719,
+      "parent": 2670422,
+      "state": "S"
+    },
+    {
+      "pid": 2672311,
+      "start_ticks": 82458427,
+      "group": 2666719,
+      "parent": 2666981,
+      "state": "S"
+    },
+    {
+      "pid": 2672314,
+      "start_ticks": 82458428,
+      "group": 2666719,
+      "parent": 2672311,
+      "state": "S"
+    },
+    {
+      "pid": 2672466,
+      "start_ticks": 82458441,
+      "group": 2666719,
+      "parent": 2672314,
+      "state": "S"
+    },
+    {
+      "pid": 2672467,
+      "start_ticks": 82458441,
+      "group": 2666719,
+      "parent": 2672466,
+      "state": "S"
+    },
+    {
+      "pid": 2672468,
+      "start_ticks": 82458441,
+      "group": 2666719,
+      "parent": 2672466,
+      "state": "S"
+    },
+    {
+      "pid": 2673752,
+      "start_ticks": 82458540,
+      "group": 2666719,
+      "parent": 2666981,
+      "state": "S"
+    },
+    {
+      "pid": 2673755,
+      "start_ticks": 82458541,
+      "group": 2666719,
+      "parent": 2673752,
+      "state": "S"
+    },
+    {
+      "pid": 2673843,
+      "start_ticks": 82458548,
+      "group": 2666719,
+      "parent": 2673755,
+      "state": "S"
+    },
+    {
+      "pid": 2674508,
+      "start_ticks": 82458631,
+      "group": 2666719,
+      "parent": 2666981,
+      "state": "S"
+    },
+    {
+      "pid": 2674511,
+      "start_ticks": 82458632,
+      "group": 2666719,
+      "parent": 2674508,
+      "state": "S"
+    },
+    {
+      "pid": 2666615,
+      "start_ticks": 82457927,
+      "group": 2666614,
+      "parent": 2666614,
+      "state": "R"
+    },
+    {
+      "pid": 2675267,
+      "start_ticks": 82458817,
+      "group": 2675267,
+      "parent": 2675244,
+      "state": "S"
+    },
+    {
+      "pid": 2675267,
+      "start_ticks": 82458817,
+      "group": 2675267,
+      "parent": 2675244,
+      "state": "S"
+    },
+    {
+      "pid": 2675289,
+      "start_ticks": 82458823,
+      "group": 2675267,
+      "parent": 2675267,
+      "state": "R"
+    },
+    {
+      "pid": 2675537,
+      "start_ticks": 82458878,
+      "group": 2675267,
+      "parent": 2675267,
+      "state": "S"
+    },
+    {
+      "pid": 2675538,
+      "start_ticks": 82458884,
+      "group": 2675267,
+      "parent": 2675537,
+      "state": "S"
+    },
+    {
+      "pid": 2675540,
+      "start_ticks": 82458885,
+      "group": 2675267,
+      "parent": 2675538,
+      "state": "S"
+    },
+    {
+      "pid": 2675543,
+      "start_ticks": 82458885,
+      "group": 2675267,
+      "parent": 2675540,
+      "state": "S"
+    },
+    {
+      "pid": 2675607,
+      "start_ticks": 82458888,
+      "group": 2675267,
+      "parent": 2675543,
+      "state": "S"
+    },
+    {
+      "pid": 2675906,
+      "start_ticks": 82458928,
+      "group": 2675267,
+      "parent": 2675543,
+      "state": "S"
+    },
+    {
+      "pid": 2675939,
+      "start_ticks": 82458934,
+      "group": 2675267,
+      "parent": 2675607,
+      "state": "R"
+    },
+    {
+      "pid": 2677336,
+      "start_ticks": 82459038,
+      "group": 2675267,
+      "parent": 2675543,
+      "state": "S"
+    },
+    {
+      "pid": 2677391,
+      "start_ticks": 82459040,
+      "group": 2675267,
+      "parent": 2677336,
+      "state": "S"
+    },
+    {
+      "pid": 2677394,
+      "start_ticks": 82459041,
+      "group": 2675267,
+      "parent": 2677391,
+      "state": "R"
+    },
+    {
+      "pid": 2677412,
+      "start_ticks": 82459042,
+      "group": 2675267,
+      "parent": 2675543,
+      "state": "S"
+    },
+    {
+      "pid": 2677441,
+      "start_ticks": 82459045,
+      "group": 2675267,
+      "parent": 2677412,
+      "state": "S"
+    },
+    {
+      "pid": 2677442,
+      "start_ticks": 82459045,
+      "group": 2675267,
+      "parent": 2677441,
+      "state": "R"
+    },
+    {
+      "pid": 2678702,
+      "start_ticks": 82459151,
+      "group": 2675267,
+      "parent": 2675543,
+      "state": "S"
+    },
+    {
+      "pid": 2678731,
+      "start_ticks": 82459154,
+      "group": 2675267,
+      "parent": 2678702,
+      "state": "S"
+    },
+    {
+      "pid": 2678732,
+      "start_ticks": 82459154,
+      "group": 2675267,
+      "parent": 2678731,
+      "state": "R"
+    },
+    {
+      "pid": 2678997,
+      "start_ticks": 82459217,
+      "group": 2675267,
+      "parent": 2675538,
+      "state": "S"
+    },
+    {
+      "pid": 2679000,
+      "start_ticks": 82459217,
+      "group": 2675267,
+      "parent": 2678997,
+      "state": "S"
+    },
+    {
+      "pid": 2680899,
+      "start_ticks": 82459383,
+      "group": 2675267,
+      "parent": 2675538,
+      "state": "S"
+    },
+    {
+      "pid": 2682142,
+      "start_ticks": 82459492,
+      "group": 2675267,
+      "parent": 2675538,
+      "state": "S"
+    },
+    {
+      "pid": 2682145,
+      "start_ticks": 82459493,
+      "group": 2675267,
+      "parent": 2682142,
+      "state": "S"
+    },
+    {
+      "pid": 2682899,
+      "start_ticks": 82459604,
+      "group": 2675267,
+      "parent": 2675538,
+      "state": "S"
+    },
+    {
+      "pid": 2682902,
+      "start_ticks": 82459605,
+      "group": 2675267,
+      "parent": 2682899,
+      "state": "S"
+    },
+    {
+      "pid": 2683649,
+      "start_ticks": 82459719,
+      "group": 2675267,
+      "parent": 2675267,
+      "state": "R"
+    },
+    {
+      "pid": 2666615,
+      "start_ticks": 82457927,
+      "group": 2666614,
+      "parent": 2666614,
+      "state": "R"
+    },
+    {
+      "pid": 2693603,
+      "start_ticks": 82466485,
+      "group": 2693603,
+      "parent": 2693579,
+      "state": "R"
+    },
+    {
+      "pid": 2693603,
+      "start_ticks": 82466485,
+      "group": 2693603,
+      "parent": 2693579,
+      "state": "R"
+    },
+    {
+      "pid": 2693627,
+      "start_ticks": 82466492,
+      "group": 2693603,
+      "parent": 2693603,
+      "state": "S"
+    },
+    {
+      "pid": 2693861,
+      "start_ticks": 82466536,
+      "group": 2693603,
+      "parent": 2693627,
+      "state": "S"
+    },
+    {
+      "pid": 2694150,
+      "start_ticks": 82466601,
+      "group": 2693603,
+      "parent": 2693861,
+      "state": "S"
+    },
+    {
+      "pid": 2694178,
+      "start_ticks": 82466603,
+      "group": 2693603,
+      "parent": 2694150,
+      "state": "S"
+    },
+    {
+      "pid": 2694179,
+      "start_ticks": 82466603,
+      "group": 2693603,
+      "parent": 2694178,
+      "state": "R"
+    },
+    {
+      "pid": 2694507,
+      "start_ticks": 82466707,
+      "group": 2693603,
+      "parent": 2693603,
+      "state": "S"
+    },
+    {
+      "pid": 2694508,
+      "start_ticks": 82466713,
+      "group": 2693603,
+      "parent": 2694507,
+      "state": "S"
+    },
+    {
+      "pid": 2694510,
+      "start_ticks": 82466713,
+      "group": 2693603,
+      "parent": 2694508,
+      "state": "S"
+    },
+    {
+      "pid": 2694513,
+      "start_ticks": 82466714,
+      "group": 2693603,
+      "parent": 2694510,
+      "state": "S"
+    },
+    {
+      "pid": 2694577,
+      "start_ticks": 82466717,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2694579,
+      "start_ticks": 82466717,
+      "group": 2693603,
+      "parent": 2694577,
+      "state": "R"
+    },
+    {
+      "pid": 2694590,
+      "start_ticks": 82466718,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2694594,
+      "start_ticks": 82466718,
+      "group": 2693603,
+      "parent": 2694590,
+      "state": "S"
+    },
+    {
+      "pid": 2695501,
+      "start_ticks": 82466786,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2695805,
+      "start_ticks": 82466820,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2695894,
+      "start_ticks": 82466830,
+      "group": 2693603,
+      "parent": 2695501,
+      "state": "S"
+    },
+    {
+      "pid": 2695896,
+      "start_ticks": 82466830,
+      "group": 2693603,
+      "parent": 2695894,
+      "state": "R"
+    },
+    {
+      "pid": 2695897,
+      "start_ticks": 82466830,
+      "group": 2693603,
+      "parent": 2695805,
+      "state": "S"
+    },
+    {
+      "pid": 2696886,
+      "start_ticks": 82466918,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2696915,
+      "start_ticks": 82466920,
+      "group": 2693603,
+      "parent": 2696886,
+      "state": "S"
+    },
+    {
+      "pid": 2697064,
+      "start_ticks": 82466933,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2697079,
+      "start_ticks": 82466934,
+      "group": 2693603,
+      "parent": 2696915,
+      "state": "S"
+    },
+    {
+      "pid": 2697112,
+      "start_ticks": 82466935,
+      "group": 2693603,
+      "parent": 2697064,
+      "state": "S"
+    },
+    {
+      "pid": 2697135,
+      "start_ticks": 82466936,
+      "group": 2693603,
+      "parent": 2697079,
+      "state": "R"
+    },
+    {
+      "pid": 2697152,
+      "start_ticks": 82466939,
+      "group": 2693603,
+      "parent": 2697112,
+      "state": "S"
+    },
+    {
+      "pid": 2697180,
+      "start_ticks": 82466941,
+      "group": 2693603,
+      "parent": 2697152,
+      "state": "R"
+    },
+    {
+      "pid": 2697517,
+      "start_ticks": 82467029,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2697546,
+      "start_ticks": 82467031,
+      "group": 2693603,
+      "parent": 2697517,
+      "state": "S"
+    },
+    {
+      "pid": 2697634,
+      "start_ticks": 82467046,
+      "group": 2693603,
+      "parent": 2697546,
+      "state": "R"
+    },
+    {
+      "pid": 2697667,
+      "start_ticks": 82467057,
+      "group": 2693603,
+      "parent": 2697112,
+      "state": "S"
+    },
+    {
+      "pid": 2697703,
+      "start_ticks": 82467059,
+      "group": 2693603,
+      "parent": 2697546,
+      "state": "R"
+    },
+    {
+      "pid": 2697884,
+      "start_ticks": 82467114,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2697913,
+      "start_ticks": 82467116,
+      "group": 2693603,
+      "parent": 2697884,
+      "state": "S"
+    },
+    {
+      "pid": 2698029,
+      "start_ticks": 82467158,
+      "group": 2693603,
+      "parent": 2697913,
+      "state": "R"
+    },
+    {
+      "pid": 2698252,
+      "start_ticks": 82467221,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2698281,
+      "start_ticks": 82467224,
+      "group": 2693603,
+      "parent": 2698252,
+      "state": "S"
+    },
+    {
+      "pid": 2698397,
+      "start_ticks": 82467280,
+      "group": 2693603,
+      "parent": 2698281,
+      "state": "R"
+    },
+    {
+      "pid": 2698530,
+      "start_ticks": 82467344,
+      "group": 2693603,
+      "parent": 2697546,
+      "state": "R"
+    },
+    {
+      "pid": 2698648,
+      "start_ticks": 82467368,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2698677,
+      "start_ticks": 82467371,
+      "group": 2693603,
+      "parent": 2698648,
+      "state": "S"
+    },
+    {
+      "pid": 2698794,
+      "start_ticks": 82467398,
+      "group": 2693603,
+      "parent": 2698677,
+      "state": "S"
+    },
+    {
+      "pid": 2698954,
+      "start_ticks": 82467432,
+      "group": 2693603,
+      "parent": 2698648,
+      "state": "S"
+    },
+    {
+      "pid": 2699155,
+      "start_ticks": 82467508,
+      "group": 2693603,
+      "parent": 2698954,
+      "state": "R"
+    },
+    {
+      "pid": 2699197,
+      "start_ticks": 82467512,
+      "group": 2693603,
+      "parent": 2697517,
+      "state": "S"
+    },
+    {
+      "pid": 2699435,
+      "start_ticks": 82467553,
+      "group": 2693603,
+      "parent": 2698648,
+      "state": "S"
+    },
+    {
+      "pid": 2699664,
+      "start_ticks": 82467601,
+      "group": 2693603,
+      "parent": 2699435,
+      "state": "R"
+    },
+    {
+      "pid": 2699782,
+      "start_ticks": 82467622,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2699823,
+      "start_ticks": 82467625,
+      "group": 2693603,
+      "parent": 2699782,
+      "state": "S"
+    },
+    {
+      "pid": 2699824,
+      "start_ticks": 82467625,
+      "group": 2693603,
+      "parent": 2699823,
+      "state": "R"
+    },
+    {
+      "pid": 2699951,
+      "start_ticks": 82467648,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2700598,
+      "start_ticks": 82467735,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2700634,
+      "start_ticks": 82467738,
+      "group": 2693603,
+      "parent": 2699951,
+      "state": "S"
+    },
+    {
+      "pid": 2700636,
+      "start_ticks": 82467738,
+      "group": 2693603,
+      "parent": 2700598,
+      "state": "R"
+    },
+    {
+      "pid": 2701479,
+      "start_ticks": 82467826,
+      "group": 2693603,
+      "parent": 2700598,
+      "state": "S"
+    },
+    {
+      "pid": 2701480,
+      "start_ticks": 82467826,
+      "group": 2693603,
+      "parent": 2700598,
+      "state": "S"
+    },
+    {
+      "pid": 2701543,
+      "start_ticks": 82467829,
+      "group": 2693603,
+      "parent": 2701479,
+      "state": "S"
+    },
+    {
+      "pid": 2701596,
+      "start_ticks": 82467831,
+      "group": 2693603,
+      "parent": 2701543,
+      "state": "D"
+    },
+    {
+      "pid": 2701597,
+      "start_ticks": 82467840,
+      "group": 2693603,
+      "parent": 2701480,
+      "state": "S"
+    },
+    {
+      "pid": 2701625,
+      "start_ticks": 82467842,
+      "group": 2693603,
+      "parent": 2701597,
+      "state": "R"
+    },
+    {
+      "pid": 2701758,
+      "start_ticks": 82467938,
+      "group": 2693603,
+      "parent": 2701479,
+      "state": "R"
+    },
+    {
+      "pid": 2701786,
+      "start_ticks": 82467959,
+      "group": 2693603,
+      "parent": 2701480,
+      "state": "R"
+    },
+    {
+      "pid": 2701891,
+      "start_ticks": 82468057,
+      "group": 2693603,
+      "parent": 2701479,
+      "state": "R"
+    },
+    {
+      "pid": 2702019,
+      "start_ticks": 82468077,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2702662,
+      "start_ticks": 82468170,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2702691,
+      "start_ticks": 82468172,
+      "group": 2693603,
+      "parent": 2702662,
+      "state": "S"
+    },
+    {
+      "pid": 2702840,
+      "start_ticks": 82468187,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2702842,
+      "start_ticks": 82468187,
+      "group": 2693603,
+      "parent": 2702691,
+      "state": "S"
+    },
+    {
+      "pid": 2702898,
+      "start_ticks": 82468189,
+      "group": 2693603,
+      "parent": 2702842,
+      "state": "R"
+    },
+    {
+      "pid": 2702899,
+      "start_ticks": 82468189,
+      "group": 2693603,
+      "parent": 2702840,
+      "state": "S"
+    },
+    {
+      "pid": 2703653,
+      "start_ticks": 82468295,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2703760,
+      "start_ticks": 82468302,
+      "group": 2693603,
+      "parent": 2703653,
+      "state": "S"
+    },
+    {
+      "pid": 2703794,
+      "start_ticks": 82468303,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2703795,
+      "start_ticks": 82468303,
+      "group": 2693603,
+      "parent": 2703794,
+      "state": "S"
+    },
+    {
+      "pid": 2703908,
+      "start_ticks": 82468312,
+      "group": 2693603,
+      "parent": 2703794,
+      "state": "S"
+    },
+    {
+      "pid": 2704342,
+      "start_ticks": 82468398,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2704402,
+      "start_ticks": 82468405,
+      "group": 2693603,
+      "parent": 2704342,
+      "state": "S"
+    },
+    {
+      "pid": 2704432,
+      "start_ticks": 82468407,
+      "group": 2693603,
+      "parent": 2704402,
+      "state": "S"
+    },
+    {
+      "pid": 2704460,
+      "start_ticks": 82468409,
+      "group": 2693603,
+      "parent": 2704432,
+      "state": "R"
+    },
+    {
+      "pid": 2704466,
+      "start_ticks": 82468416,
+      "group": 2693603,
+      "parent": 2703908,
+      "state": "S"
+    },
+    {
+      "pid": 2704633,
+      "start_ticks": 82468448,
+      "group": 2693603,
+      "parent": 2703794,
+      "state": "S"
+    },
+    {
+      "pid": 2704852,
+      "start_ticks": 82468523,
+      "group": 2693603,
+      "parent": 2704402,
+      "state": "S"
+    },
+    {
+      "pid": 2704859,
+      "start_ticks": 82468523,
+      "group": 2693603,
+      "parent": 2704633,
+      "state": "R"
+    },
+    {
+      "pid": 2704900,
+      "start_ticks": 82468525,
+      "group": 2693603,
+      "parent": 2704852,
+      "state": "R"
+    },
+    {
+      "pid": 2705094,
+      "start_ticks": 82468561,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2705228,
+      "start_ticks": 82468570,
+      "group": 2693603,
+      "parent": 2705094,
+      "state": "S"
+    },
+    {
+      "pid": 2705310,
+      "start_ticks": 82468574,
+      "group": 2693603,
+      "parent": 2705094,
+      "state": "S"
+    },
+    {
+      "pid": 2705490,
+      "start_ticks": 82468615,
+      "group": 2693603,
+      "parent": 2705310,
+      "state": "R"
+    },
+    {
+      "pid": 2705601,
+      "start_ticks": 82468638,
+      "group": 2693603,
+      "parent": 2705228,
+      "state": "S"
+    },
+    {
+      "pid": 2705629,
+      "start_ticks": 82468640,
+      "group": 2693603,
+      "parent": 2705601,
+      "state": "R"
+    },
+    {
+      "pid": 2705909,
+      "start_ticks": 82468689,
+      "group": 2693603,
+      "parent": 2705094,
+      "state": "S"
+    },
+    {
+      "pid": 2706081,
+      "start_ticks": 82468731,
+      "group": 2693603,
+      "parent": 2705909,
+      "state": "R"
+    },
+    {
+      "pid": 2706168,
+      "start_ticks": 82468756,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "R"
+    },
+    {
+      "pid": 2706207,
+      "start_ticks": 82468759,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2706301,
+      "start_ticks": 82468765,
+      "group": 2693603,
+      "parent": 2706207,
+      "state": "S"
+    },
+    {
+      "pid": 2706864,
+      "start_ticks": 82468842,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2706957,
+      "start_ticks": 82468853,
+      "group": 2693603,
+      "parent": 2706301,
+      "state": "S"
+    },
+    {
+      "pid": 2707011,
+      "start_ticks": 82468856,
+      "group": 2693603,
+      "parent": 2706864,
+      "state": "S"
+    },
+    {
+      "pid": 2707012,
+      "start_ticks": 82468856,
+      "group": 2693603,
+      "parent": 2706957,
+      "state": "R"
+    },
+    {
+      "pid": 2707071,
+      "start_ticks": 82468865,
+      "group": 2693603,
+      "parent": 2707011,
+      "state": "S"
+    },
+    {
+      "pid": 2707099,
+      "start_ticks": 82468867,
+      "group": 2693603,
+      "parent": 2707071,
+      "state": "R"
+    },
+    {
+      "pid": 2707929,
+      "start_ticks": 82468947,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2708015,
+      "start_ticks": 82468952,
+      "group": 2693603,
+      "parent": 2707929,
+      "state": "S"
+    },
+    {
+      "pid": 2708177,
+      "start_ticks": 82468977,
+      "group": 2693603,
+      "parent": 2708015,
+      "state": "R"
+    },
+    {
+      "pid": 2708216,
+      "start_ticks": 82468979,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2708648,
+      "start_ticks": 82469043,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2708736,
+      "start_ticks": 82469050,
+      "group": 2693603,
+      "parent": 2708648,
+      "state": "S"
+    },
+    {
+      "pid": 2708942,
+      "start_ticks": 82469076,
+      "group": 2693603,
+      "parent": 2708736,
+      "state": "R"
+    },
+    {
+      "pid": 2709315,
+      "start_ticks": 82469174,
+      "group": 2693603,
+      "parent": 2694513,
+      "state": "S"
+    },
+    {
+      "pid": 2666615,
+      "start_ticks": 82457927,
+      "group": 2666614,
+      "parent": 2666614,
+      "state": "R"
+    },
+    {
+      "pid": 2711180,
+      "start_ticks": 82493212,
+      "group": 2711179,
+      "parent": 2711179,
+      "state": "R"
+    },
+    {
+      "pid": 2763105,
+      "start_ticks": 82505656,
+      "group": 2763105,
+      "parent": 2763082,
+      "state": "S"
+    },
+    {
+      "pid": 2763105,
+      "start_ticks": 82505656,
+      "group": 2763105,
+      "parent": 2763082,
+      "state": "S"
+    },
+    {
+      "pid": 2763123,
+      "start_ticks": 82505662,
+      "group": 2763105,
+      "parent": 2763105,
+      "state": "S"
+    },
+    {
+      "pid": 2763124,
+      "start_ticks": 82505662,
+      "group": 2763105,
+      "parent": 2763123,
+      "state": "R"
+    },
+    {
+      "pid": 2711180,
+      "start_ticks": 82493212,
+      "group": 2711179,
+      "parent": 2711179,
+      "state": "R"
+    },
+    {
+      "pid": 2728446,
+      "start_ticks": 82495272,
+      "group": 2728446,
+      "parent": 2728422,
+      "state": "S"
+    },
+    {
+      "pid": 2728446,
+      "start_ticks": 82495272,
+      "group": 2728446,
+      "parent": 2728422,
+      "state": "S"
+    },
+    {
+      "pid": 2728460,
+      "start_ticks": 82495277,
+      "group": 2728446,
+      "parent": 2728446,
+      "state": "R"
+    },
+    {
+      "pid": 2728710,
+      "start_ticks": 82495337,
+      "group": 2728446,
+      "parent": 2728446,
+      "state": "S"
+    },
+    {
+      "pid": 2728711,
+      "start_ticks": 82495344,
+      "group": 2728446,
+      "parent": 2728710,
+      "state": "S"
+    },
+    {
+      "pid": 2728713,
+      "start_ticks": 82495345,
+      "group": 2728446,
+      "parent": 2728711,
+      "state": "S"
+    },
+    {
+      "pid": 2728716,
+      "start_ticks": 82495345,
+      "group": 2728446,
+      "parent": 2728713,
+      "state": "S"
+    },
+    {
+      "pid": 2728775,
+      "start_ticks": 82495348,
+      "group": 2728446,
+      "parent": 2728716,
+      "state": "S"
+    },
+    {
+      "pid": 2729172,
+      "start_ticks": 82495390,
+      "group": 2728446,
+      "parent": 2728716,
+      "state": "R"
+    },
+    {
+      "pid": 2729185,
+      "start_ticks": 82495391,
+      "group": 2728446,
+      "parent": 2728775,
+      "state": "S"
+    },
+    {
+      "pid": 2730622,
+      "start_ticks": 82495495,
+      "group": 2728446,
+      "parent": 2728716,
+      "state": "S"
+    },
+    {
+      "pid": 2730706,
+      "start_ticks": 82495499,
+      "group": 2728446,
+      "parent": 2728716,
+      "state": "S"
+    },
+    {
+      "pid": 2730735,
+      "start_ticks": 82495502,
+      "group": 2728446,
+      "parent": 2730706,
+      "state": "R"
+    },
+    {
+      "pid": 2730736,
+      "start_ticks": 82495502,
+      "group": 2728446,
+      "parent": 2730735,
+      "state": "Z"
+    },
+    {
+      "pid": 2731876,
+      "start_ticks": 82495593,
+      "group": 2728446,
+      "parent": 2728716,
+      "state": "S"
+    },
+    {
+      "pid": 2731937,
+      "start_ticks": 82495616,
+      "group": 2728446,
+      "parent": 2731876,
+      "state": "S"
+    },
+    {
+      "pid": 2732857,
+      "start_ticks": 82495715,
+      "group": 2728446,
+      "parent": 2728711,
+      "state": "S"
+    },
+    {
+      "pid": 2732860,
+      "start_ticks": 82495716,
+      "group": 2728446,
+      "parent": 2732857,
+      "state": "S"
+    },
+    {
+      "pid": 2734061,
+      "start_ticks": 82495818,
+      "group": 2728446,
+      "parent": 2728711,
+      "state": "S"
+    },
+    {
+      "pid": 2734064,
+      "start_ticks": 82495818,
+      "group": 2728446,
+      "parent": 2734061,
+      "state": "S"
+    },
+    {
+      "pid": 2734210,
+      "start_ticks": 82495831,
+      "group": 2728446,
+      "parent": 2734064,
+      "state": "S"
+    },
+    {
+      "pid": 2734285,
+      "start_ticks": 82495840,
+      "group": 2728446,
+      "parent": 2734210,
+      "state": "S"
+    },
+    {
+      "pid": 2735500,
+      "start_ticks": 82495949,
+      "group": 2728446,
+      "parent": 2728711,
+      "state": "S"
+    },
+    {
+      "pid": 2735503,
+      "start_ticks": 82495950,
+      "group": 2728446,
+      "parent": 2735500,
+      "state": "S"
+    },
+    {
+      "pid": 2735504,
+      "start_ticks": 82495950,
+      "group": 2728446,
+      "parent": 2735503,
+      "state": "S"
+    },
+    {
+      "pid": 2735505,
+      "start_ticks": 82495950,
+      "group": 2728446,
+      "parent": 2735504,
+      "state": "R"
+    },
+    {
+      "pid": 2736072,
+      "start_ticks": 82496035,
+      "group": 2728446,
+      "parent": 2728711,
+      "state": "R"
+    },
+    {
+      "pid": 2736075,
+      "start_ticks": 82496036,
+      "group": 2728446,
+      "parent": 2736072,
+      "state": "Z"
+    },
+    {
+      "pid": 2736823,
+      "start_ticks": 82496142,
+      "group": 2728446,
+      "parent": 2728446,
+      "state": "S"
+    },
+    {
+      "pid": 2736839,
+      "start_ticks": 82496158,
+      "group": 2728446,
+      "parent": 2736823,
+      "state": "R"
+    },
+    {
+      "pid": 2736860,
+      "start_ticks": 82496184,
+      "group": 2728446,
+      "parent": 2736823,
+      "state": "R"
+    },
+    {
+      "pid": 2711180,
+      "start_ticks": 82493212,
+      "group": 2711179,
+      "parent": 2711179,
+      "state": "R"
+    },
+    {
+      "pid": 2711291,
+      "start_ticks": 82493270,
+      "group": 2711291,
+      "parent": 2711269,
+      "state": "R"
+    },
+    {
+      "pid": 2711291,
+      "start_ticks": 82493270,
+      "group": 2711291,
+      "parent": 2711269,
+      "state": "R"
+    },
+    {
+      "pid": 2711554,
+      "start_ticks": 82493342,
+      "group": 2711291,
+      "parent": 2711291,
+      "state": "S"
+    },
+    {
+      "pid": 2711555,
+      "start_ticks": 82493348,
+      "group": 2711291,
+      "parent": 2711554,
+      "state": "S"
+    },
+    {
+      "pid": 2711557,
+      "start_ticks": 82493348,
+      "group": 2711291,
+      "parent": 2711555,
+      "state": "S"
+    },
+    {
+      "pid": 2711560,
+      "start_ticks": 82493349,
+      "group": 2711291,
+      "parent": 2711557,
+      "state": "S"
+    },
+    {
+      "pid": 2712034,
+      "start_ticks": 82493380,
+      "group": 2711291,
+      "parent": 2711560,
+      "state": "S"
+    },
+    {
+      "pid": 2712106,
+      "start_ticks": 82493384,
+      "group": 2711291,
+      "parent": 2711560,
+      "state": "S"
+    },
+    {
+      "pid": 2712168,
+      "start_ticks": 82493389,
+      "group": 2711291,
+      "parent": 2712034,
+      "state": "S"
+    },
+    {
+      "pid": 2712183,
+      "start_ticks": 82493389,
+      "group": 2711291,
+      "parent": 2712106,
+      "state": "S"
+    },
+    {
+      "pid": 2712184,
+      "start_ticks": 82493390,
+      "group": 2711291,
+      "parent": 2712168,
+      "state": "R"
+    },
+    {
+      "pid": 2713947,
+      "start_ticks": 82493499,
+      "group": 2711291,
+      "parent": 2711560,
+      "state": "S"
+    },
+    {
+      "pid": 2714004,
+      "start_ticks": 82493502,
+      "group": 2711291,
+      "parent": 2713947,
+      "state": "S"
+    },
+    {
+      "pid": 2714005,
+      "start_ticks": 82493502,
+      "group": 2711291,
+      "parent": 2714004,
+      "state": "R"
+    },
+    {
+      "pid": 2714006,
+      "start_ticks": 82493502,
+      "group": 2711291,
+      "parent": 2711560,
+      "state": "S"
+    },
+    {
+      "pid": 2714007,
+      "start_ticks": 82493502,
+      "group": 2711291,
+      "parent": 2714006,
+      "state": "R"
+    },
+    {
+      "pid": 2714998,
+      "start_ticks": 82493601,
+      "group": 2711291,
+      "parent": 2711555,
+      "state": "S"
+    },
+    {
+      "pid": 2715001,
+      "start_ticks": 82493601,
+      "group": 2711291,
+      "parent": 2714998,
+      "state": "S"
+    },
+    {
+      "pid": 2715176,
+      "start_ticks": 82493610,
+      "group": 2711291,
+      "parent": 2715001,
+      "state": "S"
+    },
+    {
+      "pid": 2716441,
+      "start_ticks": 82493698,
+      "group": 2711291,
+      "parent": 2711555,
+      "state": "S"
+    },
+    {
+      "pid": 2716444,
+      "start_ticks": 82493699,
+      "group": 2711291,
+      "parent": 2716441,
+      "state": "S"
+    },
+    {
+      "pid": 2716764,
+      "start_ticks": 82493723,
+      "group": 2711291,
+      "parent": 2716444,
+      "state": "S"
+    },
+    {
+      "pid": 2716821,
+      "start_ticks": 82493726,
+      "group": 2711291,
+      "parent": 2716764,
+      "state": "S"
+    },
+    {
+      "pid": 2718144,
+      "start_ticks": 82493835,
+      "group": 2711291,
+      "parent": 2711555,
+      "state": "S"
+    },
+    {
+      "pid": 2718147,
+      "start_ticks": 82493835,
+      "group": 2711291,
+      "parent": 2718144,
+      "state": "S"
+    },
+    {
+      "pid": 2718184,
+      "start_ticks": 82493838,
+      "group": 2711291,
+      "parent": 2718147,
+      "state": "S"
+    },
+    {
+      "pid": 2719084,
+      "start_ticks": 82493946,
+      "group": 2711291,
+      "parent": 2711555,
+      "state": "S"
+    },
+    {
+      "pid": 2719087,
+      "start_ticks": 82493947,
+      "group": 2711291,
+      "parent": 2719084,
+      "state": "S"
+    },
+    {
+      "pid": 2719159,
+      "start_ticks": 82493950,
+      "group": 2711291,
+      "parent": 2719087,
+      "state": "S"
+    },
+    {
+      "pid": 2719160,
+      "start_ticks": 82493950,
+      "group": 2711291,
+      "parent": 2719159,
+      "state": "S"
+    },
+    {
+      "pid": 2719163,
+      "start_ticks": 82493950,
+      "group": 2711291,
+      "parent": 2719087,
+      "state": "S"
+    },
+    {
+      "pid": 2719652,
+      "start_ticks": 82494003,
+      "group": 2711291,
+      "parent": 2711291,
+      "state": "S"
+    },
+    {
+      "pid": 2719667,
+      "start_ticks": 82494017,
+      "group": 2711291,
+      "parent": 2719652,
+      "state": "R"
+    },
+    {
+      "pid": 2711180,
+      "start_ticks": 82493212,
+      "group": 2711179,
+      "parent": 2711179,
+      "state": "R"
+    },
+    {
+      "pid": 2719856,
+      "start_ticks": 82494214,
+      "group": 2719856,
+      "parent": 2719831,
+      "state": "R"
+    },
+    {
+      "pid": 2719856,
+      "start_ticks": 82494214,
+      "group": 2719856,
+      "parent": 2719831,
+      "state": "R"
+    },
+    {
+      "pid": 2720118,
+      "start_ticks": 82494278,
+      "group": 2719856,
+      "parent": 2719856,
+      "state": "S"
+    },
+    {
+      "pid": 2720119,
+      "start_ticks": 82494284,
+      "group": 2719856,
+      "parent": 2720118,
+      "state": "S"
+    },
+    {
+      "pid": 2720121,
+      "start_ticks": 82494285,
+      "group": 2719856,
+      "parent": 2720119,
+      "state": "S"
+    },
+    {
+      "pid": 2720124,
+      "start_ticks": 82494286,
+      "group": 2719856,
+      "parent": 2720121,
+      "state": "S"
+    },
+    {
+      "pid": 2720185,
+      "start_ticks": 82494289,
+      "group": 2719856,
+      "parent": 2720124,
+      "state": "S"
+    },
+    {
+      "pid": 2720487,
+      "start_ticks": 82494330,
+      "group": 2719856,
+      "parent": 2720124,
+      "state": "S"
+    },
+    {
+      "pid": 2721801,
+      "start_ticks": 82494427,
+      "group": 2719856,
+      "parent": 2720124,
+      "state": "S"
+    },
+    {
+      "pid": 2721931,
+      "start_ticks": 82494439,
+      "group": 2719856,
+      "parent": 2721801,
+      "state": "S"
+    },
+    {
+      "pid": 2721932,
+      "start_ticks": 82494439,
+      "group": 2719856,
+      "parent": 2721931,
+      "state": "R"
+    },
+    {
+      "pid": 2721976,
+      "start_ticks": 82494444,
+      "group": 2719856,
+      "parent": 2720124,
+      "state": "S"
+    },
+    {
+      "pid": 2721977,
+      "start_ticks": 82494444,
+      "group": 2719856,
+      "parent": 2721976,
+      "state": "S"
+    },
+    {
+      "pid": 2723284,
+      "start_ticks": 82494546,
+      "group": 2719856,
+      "parent": 2720124,
+      "state": "S"
+    },
+    {
+      "pid": 2723313,
+      "start_ticks": 82494549,
+      "group": 2719856,
+      "parent": 2723284,
+      "state": "S"
+    },
+    {
+      "pid": 2723314,
+      "start_ticks": 82494549,
+      "group": 2719856,
+      "parent": 2723313,
+      "state": "R"
+    },
+    {
+      "pid": 2724274,
+      "start_ticks": 82494671,
+      "group": 2719856,
+      "parent": 2720119,
+      "state": "S"
+    },
+    {
+      "pid": 2725470,
+      "start_ticks": 82494779,
+      "group": 2719856,
+      "parent": 2720119,
+      "state": "S"
+    },
+    {
+      "pid": 2725473,
+      "start_ticks": 82494780,
+      "group": 2719856,
+      "parent": 2725470,
+      "state": "S"
+    },
+    {
+      "pid": 2725510,
+      "start_ticks": 82494783,
+      "group": 2719856,
+      "parent": 2725473,
+      "state": "S"
+    },
+    {
+      "pid": 2726725,
+      "start_ticks": 82494890,
+      "group": 2719856,
+      "parent": 2720119,
+      "state": "S"
+    },
+    {
+      "pid": 2726728,
+      "start_ticks": 82494891,
+      "group": 2719856,
+      "parent": 2726725,
+      "state": "S"
+    },
+    {
+      "pid": 2727483,
+      "start_ticks": 82495006,
+      "group": 2719856,
+      "parent": 2720119,
+      "state": "S"
+    },
+    {
+      "pid": 2727486,
+      "start_ticks": 82495007,
+      "group": 2719856,
+      "parent": 2727483,
+      "state": "S"
+    },
+    {
+      "pid": 2727523,
+      "start_ticks": 82495010,
+      "group": 2719856,
+      "parent": 2727486,
+      "state": "S"
+    },
+    {
+      "pid": 2727690,
+      "start_ticks": 82495039,
+      "group": 2719856,
+      "parent": 2720119,
+      "state": "S"
+    },
+    {
+      "pid": 2711180,
+      "start_ticks": 82493212,
+      "group": 2711179,
+      "parent": 2711179,
+      "state": "R"
+    },
+    {
+      "pid": 2738020,
+      "start_ticks": 82501991,
+      "group": 2738020,
+      "parent": 2737996,
+      "state": "R"
+    },
+    {
+      "pid": 2738020,
+      "start_ticks": 82501991,
+      "group": 2738020,
+      "parent": 2737996,
+      "state": "R"
+    },
+    {
+      "pid": 2738044,
+      "start_ticks": 82501997,
+      "group": 2738020,
+      "parent": 2738020,
+      "state": "S"
+    },
+    {
+      "pid": 2738278,
+      "start_ticks": 82502038,
+      "group": 2738020,
+      "parent": 2738044,
+      "state": "S"
+    },
+    {
+      "pid": 2738567,
+      "start_ticks": 82502106,
+      "group": 2738020,
+      "parent": 2738278,
+      "state": "S"
+    },
+    {
+      "pid": 2738924,
+      "start_ticks": 82502216,
+      "group": 2738020,
+      "parent": 2738020,
+      "state": "R"
+    },
+    {
+      "pid": 2738939,
+      "start_ticks": 82502223,
+      "group": 2738020,
+      "parent": 2738924,
+      "state": "S"
+    },
+    {
+      "pid": 2738941,
+      "start_ticks": 82502224,
+      "group": 2738020,
+      "parent": 2738939,
+      "state": "S"
+    },
+    {
+      "pid": 2738946,
+      "start_ticks": 82502225,
+      "group": 2738020,
+      "parent": 2738941,
+      "state": "S"
+    },
+    {
+      "pid": 2740039,
+      "start_ticks": 82502306,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2741354,
+      "start_ticks": 82502433,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2741413,
+      "start_ticks": 82502436,
+      "group": 2738020,
+      "parent": 2741354,
+      "state": "S"
+    },
+    {
+      "pid": 2741437,
+      "start_ticks": 82502437,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2741477,
+      "start_ticks": 82502439,
+      "group": 2738020,
+      "parent": 2741413,
+      "state": "S"
+    },
+    {
+      "pid": 2741485,
+      "start_ticks": 82502439,
+      "group": 2738020,
+      "parent": 2741437,
+      "state": "S"
+    },
+    {
+      "pid": 2741537,
+      "start_ticks": 82502442,
+      "group": 2738020,
+      "parent": 2741477,
+      "state": "R"
+    },
+    {
+      "pid": 2741540,
+      "start_ticks": 82502443,
+      "group": 2738020,
+      "parent": 2741485,
+      "state": "S"
+    },
+    {
+      "pid": 2741568,
+      "start_ticks": 82502445,
+      "group": 2738020,
+      "parent": 2741540,
+      "state": "R"
+    },
+    {
+      "pid": 2741933,
+      "start_ticks": 82502545,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2741962,
+      "start_ticks": 82502548,
+      "group": 2738020,
+      "parent": 2741933,
+      "state": "S"
+    },
+    {
+      "pid": 2742021,
+      "start_ticks": 82502559,
+      "group": 2738020,
+      "parent": 2741962,
+      "state": "S"
+    },
+    {
+      "pid": 2742044,
+      "start_ticks": 82502560,
+      "group": 2738020,
+      "parent": 2741485,
+      "state": "S"
+    },
+    {
+      "pid": 2742127,
+      "start_ticks": 82502580,
+      "group": 2738020,
+      "parent": 2741962,
+      "state": "R"
+    },
+    {
+      "pid": 2742302,
+      "start_ticks": 82502619,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2742331,
+      "start_ticks": 82502622,
+      "group": 2738020,
+      "parent": 2742302,
+      "state": "S"
+    },
+    {
+      "pid": 2742448,
+      "start_ticks": 82502666,
+      "group": 2738020,
+      "parent": 2742331,
+      "state": "R"
+    },
+    {
+      "pid": 2742670,
+      "start_ticks": 82502732,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2742699,
+      "start_ticks": 82502734,
+      "group": 2738020,
+      "parent": 2742670,
+      "state": "S"
+    },
+    {
+      "pid": 2742787,
+      "start_ticks": 82502762,
+      "group": 2738020,
+      "parent": 2742699,
+      "state": "R"
+    },
+    {
+      "pid": 2742947,
+      "start_ticks": 82502853,
+      "group": 2738020,
+      "parent": 2741962,
+      "state": "R"
+    },
+    {
+      "pid": 2743065,
+      "start_ticks": 82502879,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2743094,
+      "start_ticks": 82502881,
+      "group": 2738020,
+      "parent": 2743065,
+      "state": "S"
+    },
+    {
+      "pid": 2743182,
+      "start_ticks": 82502897,
+      "group": 2738020,
+      "parent": 2743094,
+      "state": "S"
+    },
+    {
+      "pid": 2743373,
+      "start_ticks": 82502944,
+      "group": 2738020,
+      "parent": 2743065,
+      "state": "S"
+    },
+    {
+      "pid": 2743546,
+      "start_ticks": 82502991,
+      "group": 2738020,
+      "parent": 2743373,
+      "state": "R"
+    },
+    {
+      "pid": 2743603,
+      "start_ticks": 82503007,
+      "group": 2738020,
+      "parent": 2741933,
+      "state": "S"
+    },
+    {
+      "pid": 2743633,
+      "start_ticks": 82503010,
+      "group": 2738020,
+      "parent": 2743603,
+      "state": "S"
+    },
+    {
+      "pid": 2743673,
+      "start_ticks": 82503012,
+      "group": 2738020,
+      "parent": 2743633,
+      "state": "R"
+    },
+    {
+      "pid": 2743881,
+      "start_ticks": 82503065,
+      "group": 2738020,
+      "parent": 2743065,
+      "state": "S"
+    },
+    {
+      "pid": 2744082,
+      "start_ticks": 82503109,
+      "group": 2738020,
+      "parent": 2743881,
+      "state": "R"
+    },
+    {
+      "pid": 2744200,
+      "start_ticks": 82503119,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2744229,
+      "start_ticks": 82503122,
+      "group": 2738020,
+      "parent": 2744200,
+      "state": "S"
+    },
+    {
+      "pid": 2744230,
+      "start_ticks": 82503122,
+      "group": 2738020,
+      "parent": 2744229,
+      "state": "R"
+    },
+    {
+      "pid": 2745092,
+      "start_ticks": 82503238,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2746015,
+      "start_ticks": 82503333,
+      "group": 2738020,
+      "parent": 2745092,
+      "state": "S"
+    },
+    {
+      "pid": 2746076,
+      "start_ticks": 82503335,
+      "group": 2738020,
+      "parent": 2746015,
+      "state": "S"
+    },
+    {
+      "pid": 2746106,
+      "start_ticks": 82503337,
+      "group": 2738020,
+      "parent": 2746076,
+      "state": "R"
+    },
+    {
+      "pid": 2746197,
+      "start_ticks": 82503348,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2746669,
+      "start_ticks": 82503415,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2746698,
+      "start_ticks": 82503417,
+      "group": 2738020,
+      "parent": 2746669,
+      "state": "S"
+    },
+    {
+      "pid": 2746757,
+      "start_ticks": 82503431,
+      "group": 2738020,
+      "parent": 2746015,
+      "state": "R"
+    },
+    {
+      "pid": 2746843,
+      "start_ticks": 82503463,
+      "group": 2738020,
+      "parent": 2746698,
+      "state": "R"
+    },
+    {
+      "pid": 2747065,
+      "start_ticks": 82503533,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2747094,
+      "start_ticks": 82503535,
+      "group": 2738020,
+      "parent": 2747065,
+      "state": "S"
+    },
+    {
+      "pid": 2747153,
+      "start_ticks": 82503547,
+      "group": 2738020,
+      "parent": 2746015,
+      "state": "R"
+    },
+    {
+      "pid": 2747210,
+      "start_ticks": 82503559,
+      "group": 2738020,
+      "parent": 2747094,
+      "state": "R"
+    },
+    {
+      "pid": 2747760,
+      "start_ticks": 82503666,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2747820,
+      "start_ticks": 82503671,
+      "group": 2738020,
+      "parent": 2745092,
+      "state": "S"
+    },
+    {
+      "pid": 2747884,
+      "start_ticks": 82503674,
+      "group": 2738020,
+      "parent": 2747760,
+      "state": "S"
+    },
+    {
+      "pid": 2747967,
+      "start_ticks": 82503685,
+      "group": 2738020,
+      "parent": 2747820,
+      "state": "S"
+    },
+    {
+      "pid": 2747995,
+      "start_ticks": 82503687,
+      "group": 2738020,
+      "parent": 2747967,
+      "state": "R"
+    },
+    {
+      "pid": 2747996,
+      "start_ticks": 82503688,
+      "group": 2738020,
+      "parent": 2747884,
+      "state": "S"
+    },
+    {
+      "pid": 2748024,
+      "start_ticks": 82503690,
+      "group": 2738020,
+      "parent": 2747996,
+      "state": "R"
+    },
+    {
+      "pid": 2748214,
+      "start_ticks": 82503791,
+      "group": 2738020,
+      "parent": 2747884,
+      "state": "S"
+    },
+    {
+      "pid": 2748242,
+      "start_ticks": 82503793,
+      "group": 2738020,
+      "parent": 2748214,
+      "state": "R"
+    },
+    {
+      "pid": 2748243,
+      "start_ticks": 82503800,
+      "group": 2738020,
+      "parent": 2747820,
+      "state": "R"
+    },
+    {
+      "pid": 2749128,
+      "start_ticks": 82503914,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2749142,
+      "start_ticks": 82503914,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2749184,
+      "start_ticks": 82503916,
+      "group": 2738020,
+      "parent": 2749128,
+      "state": "S"
+    },
+    {
+      "pid": 2749186,
+      "start_ticks": 82503916,
+      "group": 2738020,
+      "parent": 2749184,
+      "state": "R"
+    },
+    {
+      "pid": 2749192,
+      "start_ticks": 82503917,
+      "group": 2738020,
+      "parent": 2749142,
+      "state": "S"
+    },
+    {
+      "pid": 2749194,
+      "start_ticks": 82503917,
+      "group": 2738020,
+      "parent": 2749192,
+      "state": "R"
+    },
+    {
+      "pid": 2749599,
+      "start_ticks": 82503970,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2749659,
+      "start_ticks": 82503980,
+      "group": 2738020,
+      "parent": 2749599,
+      "state": "S"
+    },
+    {
+      "pid": 2749860,
+      "start_ticks": 82504020,
+      "group": 2738020,
+      "parent": 2749659,
+      "state": "R"
+    },
+    {
+      "pid": 2750024,
+      "start_ticks": 82504039,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2750142,
+      "start_ticks": 82504048,
+      "group": 2738020,
+      "parent": 2750024,
+      "state": "S"
+    },
+    {
+      "pid": 2750320,
+      "start_ticks": 82504070,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2750439,
+      "start_ticks": 82504083,
+      "group": 2738020,
+      "parent": 2750320,
+      "state": "S"
+    },
+    {
+      "pid": 2750612,
+      "start_ticks": 82504136,
+      "group": 2738020,
+      "parent": 2750142,
+      "state": "R"
+    },
+    {
+      "pid": 2750640,
+      "start_ticks": 82504140,
+      "group": 2738020,
+      "parent": 2750439,
+      "state": "R"
+    },
+    {
+      "pid": 2750831,
+      "start_ticks": 82504166,
+      "group": 2738020,
+      "parent": 2750320,
+      "state": "S"
+    },
+    {
+      "pid": 2750957,
+      "start_ticks": 82504191,
+      "group": 2738020,
+      "parent": 2750024,
+      "state": "S"
+    },
+    {
+      "pid": 2751120,
+      "start_ticks": 82504235,
+      "group": 2738020,
+      "parent": 2750957,
+      "state": "R"
+    },
+    {
+      "pid": 2751177,
+      "start_ticks": 82504256,
+      "group": 2738020,
+      "parent": 2750831,
+      "state": "S"
+    },
+    {
+      "pid": 2751368,
+      "start_ticks": 82504282,
+      "group": 2738020,
+      "parent": 2750320,
+      "state": "S"
+    },
+    {
+      "pid": 2751545,
+      "start_ticks": 82504307,
+      "group": 2738020,
+      "parent": 2750320,
+      "state": "S"
+    },
+    {
+      "pid": 2751727,
+      "start_ticks": 82504349,
+      "group": 2738020,
+      "parent": 2751545,
+      "state": "R"
+    },
+    {
+      "pid": 2751801,
+      "start_ticks": 82504363,
+      "group": 2738020,
+      "parent": 2751368,
+      "state": "S"
+    },
+    {
+      "pid": 2751829,
+      "start_ticks": 82504365,
+      "group": 2738020,
+      "parent": 2751801,
+      "state": "R"
+    },
+    {
+      "pid": 2752464,
+      "start_ticks": 82504478,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2752465,
+      "start_ticks": 82504478,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2752528,
+      "start_ticks": 82504483,
+      "group": 2738020,
+      "parent": 2752465,
+      "state": "S"
+    },
+    {
+      "pid": 2753188,
+      "start_ticks": 82504577,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2753275,
+      "start_ticks": 82504582,
+      "group": 2738020,
+      "parent": 2753188,
+      "state": "S"
+    },
+    {
+      "pid": 2753336,
+      "start_ticks": 82504596,
+      "group": 2738020,
+      "parent": 2753275,
+      "state": "S"
+    },
+    {
+      "pid": 2753734,
+      "start_ticks": 82504698,
+      "group": 2738020,
+      "parent": 2738946,
+      "state": "S"
+    },
+    {
+      "pid": 2753763,
+      "start_ticks": 82504700,
+      "group": 2738020,
+      "parent": 2753734,
+      "state": "S"
+    },
+    {
+      "pid": 2753764,
+      "start_ticks": 82504700,
+      "group": 2738020,
+      "parent": 2753763,
+      "state": "R"
+    },
+    {
+      "pid": 2754088,
+      "start_ticks": 82504781,
+      "group": 2738020,
+      "parent": 2738939,
+      "state": "S"
+    },
+    {
+      "pid": 2754091,
+      "start_ticks": 82504783,
+      "group": 2738020,
+      "parent": 2754088,
+      "state": "S"
+    },
+    {
+      "pid": 2754701,
+      "start_ticks": 82504817,
+      "group": 2738020,
+      "parent": 2754091,
+      "state": "S"
+    },
+    {
+      "pid": 2755635,
+      "start_ticks": 82504897,
+      "group": 2738020,
+      "parent": 2738939,
+      "state": "S"
+    },
+    {
+      "pid": 2755638,
+      "start_ticks": 82504899,
+      "group": 2738020,
+      "parent": 2755635,
+      "state": "S"
+    },
+    {
+      "pid": 2757405,
+      "start_ticks": 82505009,
+      "group": 2738020,
+      "parent": 2738939,
+      "state": "S"
+    },
+    {
+      "pid": 2757408,
+      "start_ticks": 82505010,
+      "group": 2738020,
+      "parent": 2757405,
+      "state": "S"
+    },
+    {
+      "pid": 2758323,
+      "start_ticks": 82505052,
+      "group": 2738020,
+      "parent": 2757408,
+      "state": "S"
+    },
+    {
+      "pid": 2758326,
+      "start_ticks": 82505052,
+      "group": 2738020,
+      "parent": 2758323,
+      "state": "S"
+    },
+    {
+      "pid": 2760800,
+      "start_ticks": 82505164,
+      "group": 2738020,
+      "parent": 2757408,
+      "state": "S"
+    },
+    {
+      "pid": 2760801,
+      "start_ticks": 82505164,
+      "group": 2738020,
+      "parent": 2760800,
+      "state": "S"
+    },
+    {
+      "pid": 2761141,
+      "start_ticks": 82505215,
+      "group": 2738020,
+      "parent": 2738939,
+      "state": "S"
+    },
+    {
+      "pid": 2761144,
+      "start_ticks": 82505216,
+      "group": 2738020,
+      "parent": 2761141,
+      "state": "S"
+    },
+    {
+      "pid": 2761290,
+      "start_ticks": 82505230,
+      "group": 2738020,
+      "parent": 2761144,
+      "state": "S"
+    },
+    {
+      "pid": 2761347,
+      "start_ticks": 82505233,
+      "group": 2738020,
+      "parent": 2761290,
+      "state": "S"
+    },
+    {
+      "pid": 2761494,
+      "start_ticks": 82505264,
+      "group": 2738020,
+      "parent": 2761290,
+      "state": "S"
+    },
+    {
+      "pid": 2761553,
+      "start_ticks": 82505275,
+      "group": 2738020,
+      "parent": 2761494,
+      "state": "S"
+    },
+    {
+      "pid": 2761563,
+      "start_ticks": 82505275,
+      "group": 2738020,
+      "parent": 2761347,
+      "state": "S"
+    },
+    {
+      "pid": 2761918,
+      "start_ticks": 82505342,
+      "group": 2738020,
+      "parent": 2738939,
+      "state": "S"
+    },
+    {
+      "pid": 2761921,
+      "start_ticks": 82505343,
+      "group": 2738020,
+      "parent": 2761918,
+      "state": "S"
+    },
+    {
+      "pid": 2762299,
+      "start_ticks": 82505366,
+      "group": 2738020,
+      "parent": 2761921,
+      "state": "S"
+    },
+    {
+      "pid": 2762356,
+      "start_ticks": 82505369,
+      "group": 2738020,
+      "parent": 2762299,
+      "state": "S"
+    },
+    {
+      "pid": 2762360,
+      "start_ticks": 82505369,
+      "group": 2738020,
+      "parent": 2762299,
+      "state": "S"
+    },
+    {
+      "pid": 2762362,
+      "start_ticks": 82505369,
+      "group": 2738020,
+      "parent": 2762360,
+      "state": "R"
+    },
+    {
+      "pid": 2762417,
+      "start_ticks": 82505384,
+      "group": 2738020,
+      "parent": 2762356,
+      "state": "S"
+    },
+    {
+      "pid": 2762445,
+      "start_ticks": 82505386,
+      "group": 2738020,
+      "parent": 2762417,
+      "state": "R"
+    },
+    {
+      "pid": 2711180,
+      "start_ticks": 82493212,
+      "group": 2711179,
+      "parent": 2711179,
+      "state": "R"
+    },
+    {
+      "pid": 2763556,
+      "start_ticks": 82505989,
+      "group": 2763556,
+      "parent": 2763532,
+      "state": "R"
+    },
+    {
+      "pid": 2763556,
+      "start_ticks": 82505989,
+      "group": 2763556,
+      "parent": 2763532,
+      "state": "R"
+    },
+    {
+      "pid": 2711180,
+      "start_ticks": 82493212,
+      "group": 2711179,
+      "parent": 2711179,
+      "state": "R"
+    },
+    {
+      "pid": 2764160,
+      "start_ticks": 82506547,
+      "group": 2764160,
+      "parent": 2764136,
+      "state": "S"
+    },
+    {
+      "pid": 2764160,
+      "start_ticks": 82506547,
+      "group": 2764160,
+      "parent": 2764136,
+      "state": "S"
+    },
+    {
+      "pid": 2764231,
+      "start_ticks": 82506556,
+      "group": 2764160,
+      "parent": 2764160,
+      "state": "S"
+    },
+    {
+      "pid": 2764232,
+      "start_ticks": 82506556,
+      "group": 2764160,
+      "parent": 2764231,
+      "state": "R"
+    },
+    {
+      "pid": 2764233,
+      "start_ticks": 82506556,
+      "group": 2764160,
+      "parent": 2764231,
+      "state": "S"
+    },
+    {
+      "pid": 2764234,
+      "start_ticks": 82506556,
+      "group": 2764160,
+      "parent": 2764231,
+      "state": "S"
+    },
+    {
+      "pid": 2764256,
+      "start_ticks": 82506559,
+      "group": 2764160,
+      "parent": 2764160,
+      "state": "S"
+    },
+    {
+      "pid": 2764257,
+      "start_ticks": 82506559,
+      "group": 2764257,
+      "parent": 2764256,
+      "state": "S"
+    },
+    {
+      "pid": 2764258,
+      "start_ticks": 82506559,
+      "group": 2764257,
+      "parent": 2764257,
+      "state": "R"
+    },
+    {
+      "pid": 2764290,
+      "start_ticks": 82506599,
+      "group": 2764160,
+      "parent": 2764160,
+      "state": "S"
+    },
+    {
+      "pid": 2764296,
+      "start_ticks": 82506599,
+      "group": 2764160,
+      "parent": 2764290,
+      "state": "Z"
+    },
+    {
+      "pid": 2711180,
+      "start_ticks": 82493212,
+      "group": 2711179,
+      "parent": 2711179,
+      "state": "R"
+    },
+    {
+      "pid": 2763831,
+      "start_ticks": 82506269,
+      "group": 2763831,
+      "parent": 2763807,
+      "state": "S"
+    },
+    {
+      "pid": 2763831,
+      "start_ticks": 82506269,
+      "group": 2763831,
+      "parent": 2763807,
+      "state": "S"
+    },
+    {
+      "pid": 2763904,
+      "start_ticks": 82506278,
+      "group": 2763831,
+      "parent": 2763831,
+      "state": "S"
+    },
+    {
+      "pid": 2763905,
+      "start_ticks": 82506278,
+      "group": 2763831,
+      "parent": 2763904,
+      "state": "Z"
+    },
+    {
+      "pid": 2763906,
+      "start_ticks": 82506278,
+      "group": 2763831,
+      "parent": 2763904,
+      "state": "S"
+    },
+    {
+      "pid": 2763907,
+      "start_ticks": 82506278,
+      "group": 2763831,
+      "parent": 2763904,
+      "state": "S"
+    },
+    {
+      "pid": 2763927,
+      "start_ticks": 82506281,
+      "group": 2763831,
+      "parent": 2763831,
+      "state": "S"
+    },
+    {
+      "pid": 2763929,
+      "start_ticks": 82506281,
+      "group": 2763929,
+      "parent": 2763927,
+      "state": "S"
+    },
+    {
+      "pid": 2763930,
+      "start_ticks": 82506281,
+      "group": 2763929,
+      "parent": 2763929,
+      "state": "R"
+    },
+    {
+      "pid": 2763962,
+      "start_ticks": 82506323,
+      "group": 2763831,
+      "parent": 2763831,
+      "state": "S"
+    },
+    {
+      "pid": 2763968,
+      "start_ticks": 82506324,
+      "group": 2763831,
+      "parent": 2763962,
+      "state": "Z"
+    },
+    {
+      "pid": 2711180,
+      "start_ticks": 82493212,
+      "group": 2711179,
+      "parent": 2711179,
+      "state": "R"
+    },
+    {
+      "pid": 2763302,
+      "start_ticks": 82505813,
+      "group": 2763302,
+      "parent": 2763278,
+      "state": "R"
+    },
+    {
+      "pid": 2763302,
+      "start_ticks": 82505813,
+      "group": 2763302,
+      "parent": 2763278,
+      "state": "R"
+    },
+    {
+      "pid": 2711180,
+      "start_ticks": 82493212,
+      "group": 2711179,
+      "parent": 2711179,
+      "state": "R"
+    },
+    {
+      "pid": 2764491,
+      "start_ticks": 82506824,
+      "group": 2764491,
+      "parent": 2764467,
+      "state": "S"
+    },
+    {
+      "pid": 2764491,
+      "start_ticks": 82506824,
+      "group": 2764491,
+      "parent": 2764467,
+      "state": "S"
+    },
+    {
+      "pid": 2764588,
+      "start_ticks": 82506841,
+      "group": 2764491,
+      "parent": 2764491,
+      "state": "S"
+    },
+    {
+      "pid": 2764590,
+      "start_ticks": 82506841,
+      "group": 2764590,
+      "parent": 2764588,
+      "state": "S"
+    },
+    {
+      "pid": 2764591,
+      "start_ticks": 82506841,
+      "group": 2764590,
+      "parent": 2764590,
+      "state": "R"
+    },
+    {
+      "pid": 2764624,
+      "start_ticks": 82506886,
+      "group": 2764491,
+      "parent": 2764491,
+      "state": "S"
+    },
+    {
+      "pid": 2764630,
+      "start_ticks": 82506886,
+      "group": 2764491,
+      "parent": 2764624,
+      "state": "R"
+    },
+    {
+      "pid": 2711180,
+      "start_ticks": 82493212,
+      "group": 2711179,
+      "parent": 2711179,
+      "state": "R"
+    },
+    {
+      "pid": 2764925,
+      "start_ticks": 82507721,
+      "group": 2764925,
+      "parent": 2764901,
+      "state": "S"
+    },
+    {
+      "pid": 2764925,
+      "start_ticks": 82507721,
+      "group": 2764925,
+      "parent": 2764901,
+      "state": "S"
+    },
+    {
+      "pid": 2765020,
+      "start_ticks": 82507738,
+      "group": 2764925,
+      "parent": 2764925,
+      "state": "S"
+    },
+    {
+      "pid": 2765021,
+      "start_ticks": 82507738,
+      "group": 2765021,
+      "parent": 2765020,
+      "state": "S"
+    },
+    {
+      "pid": 2765022,
+      "start_ticks": 82507738,
+      "group": 2765021,
+      "parent": 2765021,
+      "state": "R"
+    },
+    {
+      "pid": 2711180,
+      "start_ticks": 82493212,
+      "group": 2711179,
+      "parent": 2711179,
+      "state": "R"
+    }
+  ],
+  "archive_bytes": 43004265,
+  "archive_sha256": "eb32c8928371af3ea9f55b80fad496147fc847e4bcf45456a3ec138cf08e37a0",
+  "ended_ns": 1791130059481299999
+}

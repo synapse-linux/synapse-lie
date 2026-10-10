@@ -1,0 +1,165 @@
+{
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "artifact_texts_reexecuted": false,
+  "base_commit": "539423becb63af72ce19f4f1cc5447e279482861",
+  "compiled": false,
+  "contract": "docs/CUDA-PLE-ATTN-SOURCE.md",
+  "current_original_serial_artifact_newly_captured": false,
+  "explicit_guard_change": "PLE embedding rejects complete gathered head before output stores on nonfinite unpacked values; failed candidates remain unpublished",
+  "first_party_control_spdx": "MIT",
+  "historical_artifact_text_identities": [
+    {
+      "bytes": 22897,
+      "path": "evidence/dgx-ple-r1/references/J4Q6RONPHO34VHV6VZ2GV5EIRTAJB5XCG2OGGPJ7MDPZ6YQO6L7Q/_ple_embed.ttgir",
+      "sha256": "55282fd63b07447f5a9d0908e5892bb39e5723a3491b027bcda9b18d9f780283"
+    },
+    {
+      "bytes": 29764,
+      "path": "evidence/dgx-ple-r1/references/J4Q6RONPHO34VHV6VZ2GV5EIRTAJB5XCG2OGGPJ7MDPZ6YQO6L7Q/_ple_embed.ptx",
+      "sha256": "f06d6468d919446ac5a115f048381664b6b6ca1a1986c5a9ddd80c5f5da1eccb"
+    },
+    {
+      "bytes": 54456,
+      "path": "evidence/dgx-ple-r1/references/MEEKMVZSZLX7TYPDCDHOATQ3575S43FGSIKFLP3V6EJS4SNGH4BQ/_ple_gate.ttgir",
+      "sha256": "16327b976453114f14ecec91c0643b9aa95de8d78a04746ffbd0dd089a62cbb4"
+    },
+    {
+      "bytes": 100065,
+      "path": "evidence/dgx-ple-r1/references/MEEKMVZSZLX7TYPDCDHOATQ3575S43FGSIKFLP3V6EJS4SNGH4BQ/_ple_gate.ptx",
+      "sha256": "023ccee3b483534c8b234894d6b118c9053347c49680e25b2b0b8a574a3d29a6"
+    },
+    {
+      "bytes": 30491,
+      "path": "evidence/dgx-ple-r1/references/CNFB54PRHO55JDIHR7J74BQ4WH57AKWCBM3JCKFGZBRLNIQXRWAQ/_ple_conv.ttgir",
+      "sha256": "9621cba22a6b24533b975aba49aae218b8bcbf351db2632a295368dfaa15ed88"
+    },
+    {
+      "bytes": 35756,
+      "path": "evidence/dgx-ple-r1/references/CNFB54PRHO55JDIHR7J74BQ4WH57AKWCBM3JCKFGZBRLNIQXRWAQ/_ple_conv.ptx",
+      "sha256": "5e1823ee49c63f708eb965681e643494738797ba481a4b7cea2aa19aacd9b817"
+    },
+    {
+      "bytes": 45393,
+      "path": "evidence/attention-multi-compiler-read-r3/_chunks_multi.ttgir",
+      "sha256": "5ac3c2a3b8fbbbe2331a4948dc37c80ecd11cd5bf51821cb5015bdcf7110bc21"
+    },
+    {
+      "bytes": 77777,
+      "path": "evidence/attention-multi-compiler-read-r3/_chunks_multi.ptx",
+      "sha256": "862dee40622abb1d8dd848754a1995d225103ae5f2c9d1bbc5a3905d9ffe34df"
+    }
+  ],
+  "historical_qualification_receipts_modified": false,
+  "initial_mit_source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original": [
+    {
+      "bytes": 27255,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff"
+    },
+    {
+      "bytes": 20842,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+      "sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692"
+    },
+    {
+      "bytes": 9422,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attn_multi.py",
+      "sha256": "c075cf5e9c3dbf80a7ae2eaf3a6af4105d4efb23d78dc58721bb73636406cac7"
+    },
+    {
+      "bytes": 2742,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/image_rows.py",
+      "sha256": "43122f4b5b9a309a7625b3a3f2cdcf7622374b3ddedc7db186bf44b5b8536422"
+    }
+  ],
+  "outside_selected_slice": [
+    "PLE BF16 tables/nonunit scaling",
+    "KV4",
+    "EXL3",
+    "NVFP4",
+    "TP",
+    "Vision and separately developed MTP integration"
+  ],
+  "performance_accepted": false,
+  "preserved": [
+    "C17 reactive stream/loan/completion/resource ownership",
+    "HOST worker count and HTTP/State layouts",
+    "PLE selected per-component tap arithmetic and BF16 boundaries",
+    "Existing QSA stable ties/scans/tail and score body",
+    "KV8 chunk operand order and legacy standalone attention order"
+  ],
+  "remaining": [
+    "Selected-path numerical and launch audit",
+    "Actual current serial compiler layout and whole-model BF16 acceptance",
+    "Actual router generated shared layout/ldmatrix/waits/instruction correspondence",
+    "Installed tokenizer/XGrammar/LSE/capture/private-pool acceptance",
+    "Grouped deferred build/HOST/sanitizer/SDK/original-weight/performance campaign"
+  ],
+  "schema": 1,
+  "selected": [
+    {
+      "bytes": 11708,
+      "path": "kernels/cuda/ple.cu",
+      "sha256": "36d7e85648bba976b63fff2eb3125159928f7d2ad9152b4fb5ed3c9b3eabd3a9"
+    },
+    {
+      "bytes": 11393,
+      "path": "kernels/cuda/attn_prep.cu",
+      "sha256": "316a1566f16f58ea0f84c0d8cdcb2b1b141cf0688d1296cc08af3a7a85cd340d"
+    },
+    {
+      "bytes": 15783,
+      "path": "kernels/cuda/qsa_score.cu",
+      "sha256": "99e499ff8f7a72251265292b0938f3cae685077dc5e3df673213eb7b98b7e6dc"
+    },
+    {
+      "bytes": 11328,
+      "path": "kernels/cuda/qsa_select.cu",
+      "sha256": "cdbb1a227c79f49e73f600ac27fc9099815071e85fd1348c2af31f3d7ab1ad03"
+    },
+    {
+      "bytes": 32213,
+      "path": "kernels/cuda/attention.cu",
+      "sha256": "3fd9bace49a57e9aec368b75476b651f593a6cbcc983f9a4009fe0fd1ee6feed"
+    }
+  ],
+  "selected_constants": {
+    "attention_bits": [
+      0,
+      8
+    ],
+    "multi_admitted_rotary_modes": [
+      0
+    ],
+    "ple": {
+      "dilation": 3,
+      "dims": 2560,
+      "head_dim": 160,
+      "heads": 16,
+      "streams": 4,
+      "taps": 4
+    },
+    "qsa": {
+      "id_width": 2052,
+      "ratio": 4,
+      "top": 512
+    },
+    "rotary_modes": [
+      0,
+      1,
+      2
+    ]
+  },
+  "serial_bf16_operand_order_mapping": "Source inference from shared _chunk/_tile and existing current multi TTGIR/PTX; actual installed serial specialization remains open",
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "upstream_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "whole_algorithmic_parity": false
+}

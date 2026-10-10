@@ -1,0 +1,13 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/cache-policy-cache-policy-host-r1-debug
+    Start 22: memory-gate-owner-cpu
+1/4 Test #22: memory-gate-owner-cpu ............   Passed    0.00 sec
+    Start 23: cache-policy-owner-cpu
+2/4 Test #23: cache-policy-owner-cpu ...........   Passed    0.00 sec
+    Start 82: memory-gate-original-cpu
+3/4 Test #82: memory-gate-original-cpu .........   Passed    0.03 sec
+    Start 83: cache-policy-original-cpu
+4/4 Test #83: cache-policy-original-cpu ........   Passed    0.05 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   0.08 sec

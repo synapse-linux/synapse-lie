@@ -1,0 +1,90 @@
+{
+  "scope": "Serial native/original AR controls; uncontrollable filesystem/thermal history, no MTP comparison or established scheduler gain",
+  "quality_qualified": true,
+  "arms": {
+    "native": {
+      "values": [
+        {
+          "trial": 0,
+          "warmup": true,
+          "prefill_token_s": 254.22293389814044,
+          "decode_token_s": 29.020929257427127
+        },
+        {
+          "trial": 1,
+          "warmup": false,
+          "prefill_token_s": 313.4040712765673,
+          "decode_token_s": 30.22983347984309
+        },
+        {
+          "trial": 2,
+          "warmup": false,
+          "prefill_token_s": 339.03472670725876,
+          "decode_token_s": 30.193674365235715
+        },
+        {
+          "trial": 3,
+          "warmup": false,
+          "prefill_token_s": 335.23407210995936,
+          "decode_token_s": 30.11226011761002
+        },
+        {
+          "trial": 4,
+          "warmup": false,
+          "prefill_token_s": 302.91760534640105,
+          "decode_token_s": 30.31563225737846
+        },
+        {
+          "trial": 5,
+          "warmup": false,
+          "prefill_token_s": 341.12723244654273,
+          "decode_token_s": 30.24028748862125
+        }
+      ],
+      "prefill_median_token_s": 335.23407210995936,
+      "decode_median_token_s": 30.22983347984309
+    },
+    "original-v061": {
+      "values": [
+        {
+          "trial": 0,
+          "warmup": true,
+          "prefill_token_s": 298.51384230608886,
+          "decode_token_s": 33.603944753949364
+        },
+        {
+          "trial": 1,
+          "warmup": false,
+          "prefill_token_s": 347.82158985020516,
+          "decode_token_s": 35.875033564804504
+        },
+        {
+          "trial": 2,
+          "warmup": false,
+          "prefill_token_s": 338.35012464554256,
+          "decode_token_s": 35.53144824171953
+        },
+        {
+          "trial": 3,
+          "warmup": false,
+          "prefill_token_s": 333.83641786012316,
+          "decode_token_s": 35.676987537451964
+        },
+        {
+          "trial": 4,
+          "warmup": false,
+          "prefill_token_s": 339.83388654130636,
+          "decode_token_s": 35.64224799376631
+        },
+        {
+          "trial": 5,
+          "warmup": false,
+          "prefill_token_s": 336.36336813296185,
+          "decode_token_s": 36.17134872588151
+        }
+      ],
+      "prefill_median_token_s": 338.35012464554256,
+      "decode_median_token_s": 35.676987537451964
+    }
+  }
+}

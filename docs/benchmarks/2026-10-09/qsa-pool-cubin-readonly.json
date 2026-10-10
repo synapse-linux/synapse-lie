@@ -1,0 +1,25 @@
+{
+  "schema": "synapse-lie.qsa-pool-cubin-readonly.v1",
+  "date": "2026-10-09",
+  "scope": "One retained TensorFold SM121 _pool specialization; read-only original cubin disassembly and local source comparison, no build, GPU execution, model read, or numerical test",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "host": "192.168.5.158",
+  "cache_key": "K3H4YTT3PQNAQ4KQ4FY7YJEGOHDGT6GMCEWIT5VAWPG6H7C3N3OA",
+  "ptx_sha256": "681dd818c817e33c2867a3d77ea31b8d96c1444f4de4a0a47391dc2c3faa6173",
+  "sass_disassembly_sha256": "a29c13cdb9812704f261ad6b877bc49289de73552adb4cd49bd87208272c219e",
+  "sass_disassembly_bytes": 56573,
+  "previous_hash_record": "docs/benchmarks/2026-10-09/rope-original-ptx-readonly.json",
+  "original_source": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py::_pool_block casts each input to FP32, adds four rows in order, divides by RATIO and casts to BF16; it squares the rounded means, reduces over DI, divides by DI, adds epsilon, takes the root and reciprocal",
+  "original_mean_ptx": "Lines 115-148 use add.rn.f32.bf16 for each of the three ordered additions: FP32 result and one BF16 source operand. Lines 151-167 divide by four with div.full.f32, round once to BF16 and convert back to FP32. The cubin FHADD.BF16 mnemonic alone does not demonstrate a BF16 accumulator.",
+  "original_local_square_sass": "Offsets 0x06a0-0x06f0 show FMUL R27*R27, then dependent FFMA R28*R28, R29*R29 and R30*R30; offsets 0x0700-0x0810 begin the 16/8/4/2/1 butterfly. The input to the first square comes from the BF16 mean path at 0x05c0-0x0690.",
+  "original_normalization_sass": "The reduced square sum enters R33 via FADD at 0x1da0; epsilon is loaded into R6 at 0x2440; 0x24e0 executes FFMA R33,R33,0.0078125,R6; 0x24f0 executes MUFU.SQRT R22,R33; 0x29b0 executes MUFU.RCP R22,R22 after reciprocal-range handling.",
+  "native_correction": "kernels/cuda/qsa_score.cu::pool_block now contracts its final square with __fmaf_rn and selects lie_triton_f32::inverse_rms_fma(ss,1.f/128.f,a.epsilon), matching these executed original contraction patterns at source level",
+  "open_correspondence": "The original Python and original PTX agree on FP32-result mean accumulation; current native generated instructions and output values require the postponed grouped campaign. This receipt does not qualify parity.",
+  "command_exit_codes": {
+    "read_only_original_cubin_disassembly": 0,
+    "read_only_original_ptx_copy": 0,
+    "local_ptx_sha256_match": 0,
+    "local_sass_hash_and_source_inspection": 0
+  },
+  "acceptance": "Original local-square and RMS mean contraction are source-mapped for one cached specialization; current native SASS, numerical values, State/logits/tokens and performance remain unverified"
+}

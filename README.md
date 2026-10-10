@@ -156,7 +156,7 @@ explicit positive output budgets remain exact.
 | System | Linux, a C17 compiler, Make, Ninja, CMake 3.21 or newer, and pkg-config. |
 | C libraries | OpenSSL Crypto, json-c, llhttp, libcurl and libpng development files; Zstandard for the default checkpoint build. |
 | Event loop | **libuv 1.52.1 is included** and linked statically. A system-library option is available. |
-| GPU backend | AMD Strix Halo or Strix Point, C++20, ROCm/HIP, hipBLAS, hipBLASLt, rocBLAS, hipCUB/rocPRIM, ICU, PNG and JPEG. |
+| GPU backend | AMD Strix Halo or Strix Point: C++20 and ROCm/HIP libraries. DGX Spark engine build: ARM64, CUDA 13+ and `nvcc`. |
 
 Build, server, benchmarks, graphs and the default tests run without Python.
 `libsynapse-core` is not currently linked. Detailed dependencies and build options are in the
@@ -175,6 +175,8 @@ its programs are in `build/strix-point/`. The command fetches the pinned provide
 source, builds the HIP backend and LIE, and reuses a verified provider on repeat
 builds. It does not download model weights. See [build instructions](docs/guides/BUILD.md)
 for dependencies, advanced options, the Gufo comparison control and CPU tests.
+On DGX Spark, `make spark` compiles the headless CUDA inference client for SM
+12.1 into `build/spark/`; it does not run a model or build the HTTP server.
 
 ## Run
 

@@ -1,0 +1,75 @@
+{
+  "aggregate_spdx": "MIT AND Apache-2.0",
+  "common_header_consumers": [
+    "kernels/cuda/qmm_decode.cu",
+    "kernels/cuda/qmm_prefill.cu",
+    "kernels/cuda/hc_fused.cu",
+    "kernels/cuda/hc_prefill_upmix.cu"
+  ],
+  "compiled": false,
+  "complete_shared_helper_body_in_source": true,
+  "contract": "docs/CUDA-QMM-DECODE-V061.md",
+  "derivation": "Complete original fragment helper body; selected group32 decode body retains original LaneTile, architecture branches and numerical chain; LIE guards/raw launch ownership remain explicit",
+  "earlier_mit_license_path": "third_party/TensorFold-LICENSE",
+  "first_party_controls_license": "MIT",
+  "full_model_qualified": false,
+  "gpu_qualification_complete": false,
+  "initial_mit_source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "license_path": "third_party/tensorfold-v061-path/LICENSE",
+  "notice_path": "third_party/tensorfold-v061-path/NOTICE",
+  "numerical_sources": [
+    {
+      "original": {
+        "bytes": 15062,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm.cu",
+        "sha256": "8aa8a7c554959e9fa1ae812f3597f1480d5c47f607593a19332341437130b45e"
+      },
+      "selected": {
+        "bytes": 14566,
+        "path": "kernels/cuda/qmm_decode.cu",
+        "sha256": "ce8a6a406bfa07b57210884297e303d76b57b656c7abfc9df80f68e3c0bbd012"
+      }
+    },
+    {
+      "original": {
+        "bytes": 5588,
+        "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/qmm_frag.cuh",
+        "sha256": "476da5f919b1593375faab72c4c6c75f7620b78ae0a85f60856c80102e715833"
+      },
+      "selected": {
+        "bytes": 5847,
+        "path": "kernels/cuda/qmm_frag.cuh",
+        "sha256": "7d34ab1356f8062c26c154be12ea6b8e7b591785df48db6fa32af38a1cb5baf0"
+      }
+    }
+  ],
+  "performance_accepted": false,
+  "schema": 1,
+  "selected_architecture": 121,
+  "selected_decode_body_manual_source_correspondence": true,
+  "selected_group_size": 32,
+  "source_additions": [
+    "LIE immutable device guard",
+    "raw C/SDK numerical launcher",
+    "pinned parent setup registry"
+  ],
+  "source_comparison": [
+    {
+      "actual_exit_code": 1,
+      "meaning": "fragment diff: added provenance lines only, not a runtime test",
+      "tool_chunk": "fe5357"
+    },
+    {
+      "actual_exit_code": 1,
+      "meaning": "decode diff: provenance/includes, immutable guard and raw launcher, not a runtime test",
+      "tool_chunk": "dcb9b0"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "upstream_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "upstream_license": "Apache-2.0 with retained earlier MIT notices",
+  "upstream_repository": "https://github.com/ashhart/TensorFold.git",
+  "upstream_version": "v0.6.1",
+  "whole_algorithmic_parity": false
+}

@@ -1,0 +1,55 @@
+{
+  "initial": {
+    "id": "78e78c898d4bf7c9",
+    "files": 849,
+    "archive_sha256": "d05fed42cab803dae9cc78db10ab313adb71cf91bb2f26b51fa0916bd61159c9",
+    "bytes": 17182720
+  },
+  "baseline": {
+    "id": "801f56ba21ff5eba",
+    "files": 849,
+    "archive_sha256": "fbf51d6fcaf5c5ef29a6a3c940c2b88e17a929086ff776e4f71be7ad131c96dc",
+    "bytes": 17182720,
+    "all_engine_recipe_runner_bytes_unchanged": true,
+    "reuses_private_r1_compiler_cache": true,
+    "requested_output_tokens": 2048,
+    "physical_contexts": [
+      8192,
+      16384,
+      32768,
+      65536
+    ],
+    "trials": 5,
+    "clients": [
+      1,
+      2,
+      4
+    ]
+  },
+  "occupied-context": {
+    "id": "a87530cbc12b4dd9",
+    "files": 5,
+    "archive_sha256": "f71f5fdaaab5bfe7ade2c46156f5eca4bbc5ca186c31d3c0daa327c578341ecc",
+    "engine_capsule": "801f56ba21ff5eba",
+    "contexts": [
+      8192,
+      16384,
+      32768,
+      65536
+    ],
+    "occupied_context_trials": 3,
+    "occupied_context_max_tokens": 2048,
+    "original_code_control_thinking_off": {
+      "trials": 5,
+      "max_tokens": 2048
+    },
+    "unchanged_original_suite": {
+      "clients": 5,
+      "seed": 1,
+      "max_tokens": 512
+    },
+    "new_prompt_scope": "Only occupied-context long-answer instruction; not an original benchmark prompt",
+    "not_run_yet": false,
+    "exit_code": 0
+  }
+}

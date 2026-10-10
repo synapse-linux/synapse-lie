@@ -1,0 +1,24 @@
+{
+  "actual_prior_record_schemas": 2,
+  "complete_conversion_accepted": false,
+  "complete_model_qualified": false,
+  "cycle_attempt": "native-gdn-cycle-qualification-r6",
+  "cycle_capsule": "9a53fe232a9e8621",
+  "cycle_phase": "ordinary0/memcheck0/initcheck active",
+  "malformed_records_refused": 6,
+  "metadata_parser_exit_code": 0,
+  "model_capsule": "20b54f30ae1c33aa",
+  "new_gpu_measurement": false,
+  "performance_accepted": false,
+  "performance_capsule": "1e8d6c0912eb9aba",
+  "proof_sha256": {
+    "evidence/dgx-gdn-cycle-qualification-status-r6-07/status-stdout.log": "f0c4eebe935308b95aea3a3c80701d8c386cf08be38ff96d73f8cb672fe28f21",
+    "evidence/dgx-qwen-cycle-performance-upload-r1-timing/source.json": "d9d473487ef5c823c338a9b8554edc13d1cb88dfc9efc0cc3e3c6936a82aa9f7",
+    "evidence/qwen-cycle-timing-parser-r1/result.json": "84fa2d2e44dadcb7891ae59ec568c7d70aba959336b28570744aeb9ea628fed9"
+  },
+  "scope": "Prepare actual callback timing parser for matched performance; GPU cycle still active, complete model/performance gates not run",
+  "source_sha256": {
+    "tools/tensorfold-v061/qwen-cycle-timing.py": "45404548b19a96299020bddbcb9a465c3e747876060513e8540f6372f200c873",
+    "tools/tensorfold-v061/run-qwen-cycle-performance.py": "705918358698b11ceb232d34be5ec34462ec8a437561c1ad8537d94887f19bd8"
+  }
+}

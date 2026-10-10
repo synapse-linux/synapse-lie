@@ -1,0 +1,176 @@
+{
+  "base_commit": "02b961bd6b12205b011d09d392ab5c4932fd2eab",
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/KERNEL-SETUP.md",
+  "cuda_parameter_encoding": "U64(block_threads)<<32 | U32(dynamic_shared_bytes)",
+  "decode_queries": [
+    {
+      "block_threads": 128,
+      "d": 2,
+      "dynamic_shared_bytes": 0,
+      "epilogue": 0,
+      "gs": 32,
+      "m": 1,
+      "warps": 4
+    },
+    {
+      "block_threads": 128,
+      "d": 2,
+      "dynamic_shared_bytes": 0,
+      "epilogue": 2,
+      "gs": 32,
+      "m": 2,
+      "warps": 4
+    }
+  ],
+  "first_party_control_spdx": "MIT",
+  "gdn_setter_left_unchanged": {
+    "native": {
+      "bytes": 19648,
+      "path": "kernels/cuda/gdn_tree.cu",
+      "sha256": "b2ab6ea935565bab192154efd77d85c4f539d2a53ad8a835fa32a9d1801736cb"
+    },
+    "reason": "Frozen original sets attribute each launch when shared bytes exceed48KiB; size depends on max_rows",
+    "source": {
+      "bytes": 17068,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/kernels/gdn.cu",
+      "sha256": "06347072707ee342e4bc45b2f3e9d8fea2042802745c79fd7a038e3d15a1e6e9"
+    }
+  },
+  "historical_qualification_receipts_modified": false,
+  "initial_mit_port_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "new_owner_device_allocation_stream_event_wait_cpu_forward": false,
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "numerical_port_spdx": "MIT",
+  "operator_contract": "docs/CUDA-EXPERTS.md",
+  "original": [
+    {
+      "bytes": 14809,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.cu",
+      "sha256": "d59f7a410794a8a58ef9c7ebb4ba392dac2d4dffaed5d2ece83f872793f8530c"
+    }
+  ],
+  "original_and_native_capacity_formula": "max(1, active_blocks_per_SM) * SM_count",
+  "original_and_native_grid_formula": "min(ceil(max_units/4), capacity)",
+  "partial_or_failed_query_output_published": false,
+  "performance_accepted": false,
+  "preserved": [
+    "Selected decode numerical templates and arithmetic",
+    "128 block threads and zero dynamic shared bytes for both decode kernels",
+    "Ordered F32-down then BF16-SwiGLU preparation and three prefill setter order",
+    "Prepared descriptor only published after complete success",
+    "Existing enqueue grid calculation and device checks",
+    "Actual collective/serial/pinned graph parent loan wiring",
+    "Legacy NULL fresh-query behavior",
+    "Public structures/ABI version-size checks and persisted State/HTTP",
+    "Reactive resource/scheduling/completion ownership and existing HOST/GPU workers"
+  ],
+  "private_metadata": {
+    "charged_by": "lie_kernel_setup_plan using sizeof(entry)",
+    "cuda_admission_read_sources": [
+      {
+        "bytes": 2359,
+        "path": "src/cuda_memory_contract.c",
+        "sha256": "ab6532e23f4628257fcd9c2ddbc5ab8ddcdbfffb09af16a3e398f360a6c4be16"
+      },
+      {
+        "bytes": 14599,
+        "path": "src/cuda_memory.c",
+        "sha256": "59dc777f7337d38179ca111ca501531df6bf8a6f6ff2181858047de7f89f433c"
+      }
+    ],
+    "entry_adds": "one U64 launch parameter",
+    "intended_128_entry_reserved_byte_increase": 1024,
+    "intended_64_bit_entry_byte_increase": 8,
+    "layout_values_are_source_inference_not_compilation": true
+  },
+  "public_abi_layout_changed": false,
+  "query_callback_result_pointer_or_context_retained": false,
+  "query_key": "opaque kernel symbol/property with immutable launch parameter",
+  "query_property": "LIE_KERNEL_SETUP_LAUNCH_CAPACITY",
+  "query_result": "positive U64 in generic core; CUDA binding requires U32 representability",
+  "registry_envelope": {
+    "capacity": 128,
+    "combined": 81,
+    "grouped_decode_queries": 2,
+    "grouped_prefill_setters": 3,
+    "qmm_setters": 72,
+    "router_setters": 4
+  },
+  "remaining": [
+    "Finish selected numerical/launch source audit",
+    "Query output/error/metadata alias, creator/reentry, parameter, partial/zero/failure and counter acceptance",
+    "Changed private metadata and tight-budget/partial allocation acceptance",
+    "Actual SDK occupancy/result/function identity and parent/context/module/capture lifetimes",
+    "Installed original frontend/artifact/math and whole-model intermediate/token acceptance",
+    "Deferred repeated matched PP/TG long-context performance"
+  ],
+  "remaining_native_differences": [
+    "Eager preparation and per-parent lifetime versus original lazy/process-static state",
+    "Checked SDK failures and retained parent poison versus original unchecked decode query",
+    "First capacity miss obtains current-device SM count separately for each symbol; hits do not query SDK",
+    "Current-device getter remains per prepared owner",
+    "Positive/U32/budget refusal and deterministic diagnostics are explicit LIE additions"
+  ],
+  "schema": 1,
+  "separate_mtp_vision_fork_integration_changed_or_accepted": false,
+  "source_changes": [
+    "Backend-neutral C17 synchronous result queries share existing parent creator/failure/counter ownership",
+    "Exact grouped decode occupancy capacities reused on matching parent preparations",
+    "SDK occupancy/current-device/SM-count queries live in common C17 CUDA binding",
+    "Private numerical port lends exact kernel symbols; existing public prepared descriptor stays",
+    "Private registry entry adds a U64 immutable parameter and planners charge actual sizeof"
+  ],
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "targets": [
+    {
+      "bytes": 3194,
+      "path": "include/lie/kernel_setup.h",
+      "sha256": "534dd146dc77ae8dd52b9ae1d94a17e16def6b0568600134b8851920783d9985"
+    },
+    {
+      "bytes": 8807,
+      "path": "src/kernel_setup.c",
+      "sha256": "8a6204bbdcd7b600582d9f4cbf4b29efaedfe94cbd75a8c0d7981a9355c20fbb"
+    },
+    {
+      "bytes": 1109,
+      "path": "include/lie/cuda_kernel_setup.h",
+      "sha256": "5871189860ca2b40fe7d28aa28facf495db3b960fb6769d762c2442a45b345a4"
+    },
+    {
+      "bytes": 3302,
+      "path": "src/cuda_kernel_setup.c",
+      "sha256": "111d1d9d36c8beac34c51a225c86b6d4d891c73e995b9f4d7d3a446539772d58"
+    },
+    {
+      "bytes": 2575,
+      "path": "include/lie/cuda_experts.h",
+      "sha256": "fadbe1692821c18f99c8d59a0d01f0e23d6ebf800b0c15600fe97b3c4cb05cf1"
+    },
+    {
+      "bytes": 1945,
+      "path": "src/cuda_experts.c",
+      "sha256": "1693974007429c43a1f709ad05483ae62a7a7cdc7455922a373c2b56202f4fc3"
+    },
+    {
+      "bytes": 767,
+      "path": "src/cuda_experts_internal.h",
+      "sha256": "db3f4196a26203424b1a1b75d729e816415f1ee5a0659766b3b5ef6d0809ca73"
+    },
+    {
+      "bytes": 14384,
+      "path": "kernels/cuda/experts.cu",
+      "sha256": "ccdd5cc3190bf943c84c977a70e7d326706245d420dbfc03b7fb5e2e5c7fa674"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_engine_algorithmic_parity_accepted": false
+}

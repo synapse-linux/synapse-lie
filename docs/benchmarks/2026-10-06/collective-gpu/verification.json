@@ -1,0 +1,99 @@
+{
+  "scope": "Shared collective C17 executor: actual CUDA build and one C1 8K/256 greedy-ID comparison; full numerical/algorithm/performance acceptance remains open",
+  "source_checkpoint": "7cb4366df3ea63f628078d47d58ecc47393d4822",
+  "source_capsule": "5436d1f0c3008357",
+  "source_files": 317,
+  "source_manifest_sha256": "f47c4ed23b89de63808c5ef907b0eb50883cb5f17fd17d4c3f13e71e62efd121",
+  "binary_sha256": "9def631a32609990fd64d37046dadaca25271b2c493cab102ec7b46ceed2632b",
+  "gpu": "GB10 SM121 on dedicated .158",
+  "parameters": {
+    "prompt_tokens": 8192,
+    "output_tokens": 256,
+    "context": 262144,
+    "chunk": 2048,
+    "concurrency": 1,
+    "kv_bits": 8,
+    "io_workers": 16,
+    "temperature": 0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "seed": 1234,
+    "ignore_eos": true,
+    "prompt_sha256": "413a60b55883c02adc481f3dbe6ec2010c4b3c404c07e624b6529d2388826516"
+  },
+  "upstream_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "model_metadata_sha256": {
+    "config.json": "4efd5f41c47e8de9f55c678df4a237cbbc78e4d517dad42a906889f7d94f79a2",
+    "model.safetensors.index.json": "8848503860c7da8619fdc8d5e65201868f8f1d21d69d2e21166c95522379ff77"
+  },
+  "greedy_ids_equal": true,
+  "matched_ids": 256,
+  "full_logits_compared": false,
+  "full_state_compared": false,
+  "full_algorithm_parity_accepted": false,
+  "performance_accepted": false,
+  "host_checks": {
+    "focused_owner_debug_exit": 0,
+    "focused_owner_asan_ubsan_lsan_exit": 0,
+    "report_cases_passed": 22,
+    "actual_native_json_report_exit": 0
+  },
+  "actual_exits": {
+    "sdk_r1_configure": 1,
+    "sdk_r2_supervisor_intentionally_interrupted": 125,
+    "sdk_r2_owned_container": 137,
+    "sdk_r3_root_owned_file_write_refusal": 125,
+    "sdk_r4_build": 0,
+    "sdk_r4_controller_mount_order_check": 125,
+    "native_8k_256": 0,
+    "original_8k_256": 0
+  },
+  "sdk_correction": "Reused identical qualified hc_write_norm.cu.o after six project dependency hashes, CUDA options and pinned image match; current C17 and new control CUDA compiled. Retained controller 125 was Docker Mounts list order only; canonical mounts and all104 artifacts verified before model run.",
+  "first_trial_observations": {
+    "repetitions": 1,
+    "additional_request_warmups": 0,
+    "original_constructor_warmup_preserved": true,
+    "warmup_policy_matched": false,
+    "run_order": [
+      "native",
+      "original"
+    ],
+    "native": {
+      "ttft_s": 3.566922666,
+      "prefill_to_sample_tps": 2296.657586127773,
+      "inter_output_tps": 21.180169491276345,
+      "inter_output_s": 12.039563711
+    },
+    "original": {
+      "ttft_s": 3.008634122,
+      "prefill_to_sample_tps": 2722.830250477363,
+      "inter_output_tps": 33.100344568408225,
+      "inter_output_s": 7.703847296
+    },
+    "limitations": [
+      "Single first trial, fixed order and different loading/cache history",
+      "Original synthetic startup and shared request/memory policy are not yet aligned",
+      "Native physical cache limit262144, original262151",
+      "C1 cannot establish collective concurrency/reactive gain"
+    ]
+  },
+  "retained_evidence_sha256": {
+    "evidence/collective-model-r1/collected/raw/result.json": "c9ef0e2e1bfa5344fb292f5e360211f3c26bbfddb783e3c32ec7d626aedb0960",
+    "evidence/collective-model-r1/collected/raw/native.jsonl": "994b3c07495c04a76cd94a48cc2394af2478add8f196fb00bf6e349efb4c7355",
+    "evidence/collective-model-r1/collected/raw/sdk-acceptance.json": "d0255b8e1d3cf2c0ed43bb9c72e157ac34d94c32f334e4b4d57bce7cccf3359e",
+    "evidence/collective-model-r1/collected/raw/native/result.json": "f16ec5f91b54bb835c430c584f2f1decf332b57d1a78d9a1672682c2c978e48a",
+    "evidence/collective-original-r1/collected/raw/result.json": "2af8b21a8b4c46cef5e9e375d84f497eb5d1c6365f900ee5549aeb639ef5fba8",
+    "evidence/collective-original-r1/collected/raw/original.jsonl": "7a5e961078a8f8c7b90555508d6cf37f29d67c8f76d694e1966adda0745490bb",
+    "evidence/collective-original-r1/collected/raw/comparison.json": "aff7284346ff174a0dea487fb9d7ee8604ea6d83921a49f054e3c80a0a070d3f",
+    "evidence/collective-original-r1/collected/raw/original/result.json": "2182f9c0b51d3718102f44ceb975d251c9c2f5493a16e39099e9750938565a1e",
+    "evidence/collective-sdk-r4/collected/raw/result.json": "c7715b4c1b5c78648761257e8411a3095e4f5c2eab539bf6d9eae814e8daef96",
+    "evidence/collective-sdk-r4/collected/raw/artifacts.json": "111a246054cbfd02b7afab93c0ac87078ecab83d24e79eb32141a6dacb43d4b5",
+    "evidence/collective-sdk-r4/collected/raw/reused-object.json": "71992539528ab43145998ec8d0a9114a19918cb2f332ebf79d9906a3ede39503",
+    "evidence/collective-sdk-r4/collected/raw/sdk/result.json": "2279da289d54cf5a74d47ee8a08771d6796c180d40896c774e297067e55ee9c7",
+    "evidence/collective-sdk-r4/collected/raw/sdk/command.log": "27922b3b931bb8ee36bde2bfc060750cffb7c009b79bc23e3638a0f4fc67bff9",
+    "evidence/collective-sdk-r2/collected/raw/result.json": "6a85d5cf52f60fcbcf0a7a075271c22bd22815eb97e44895a8125927e85fc05c",
+    "evidence/collective-sdk-r3/collected/raw/result.json": "566e820726dcb21397f589fc4dca0dce791bf08e63b14772ba69a2ae6092e624",
+    "evidence/collective-sdk-r1/collected/raw/result.json": "3fe3d664209fa45228d187d168317ba4f01d253b9cd0ce30e024b63491d86983",
+    "evidence/collective-integration-dev-r1/checkpoint/receipt.json": "649387e5b05602c6d815e93d55fb2a67e070feaeab2763157cf4e554173b5c15"
+  }
+}

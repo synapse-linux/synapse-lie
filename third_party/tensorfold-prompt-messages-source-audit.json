@@ -1,0 +1,153 @@
+{
+  "actual_template_probe_executed_or_client_selected": false,
+  "base_commit": "195f6eb67fc0ec2b6fb815a1e404fbcab2dacc40",
+  "branch": "feature/dgx-spark",
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_SDK_GPU_model_remote_host_execution": false,
+  "contract": "docs/PROMPT-MESSAGES-SOURCE.md",
+  "derived_normalizer_spdx": "MIT AND Apache-2.0",
+  "extracted_native_source": {
+    "actual_git_show_exit_code": 0,
+    "bytes": 28689,
+    "commit": "195f6eb67fc0ec2b6fb815a1e404fbcab2dacc40",
+    "path": "src/grammar_request.c",
+    "sha256": "0ee1eb065e3268649863a05fee2c8efc706350a556ec0959591a76f60669c0a9"
+  },
+  "forced_JSON_serialization_reparse_in_native_rendering": false,
+  "grammar_decoded_ceiling_and_request_precedence_changed": false,
+  "historical_qualification_receipts_modified": false,
+  "implemented": [
+    "truthy media and exact text-only modalities request guards",
+    "full role/content/text-part/optional visual-user guards",
+    "leading instruction merge with first metadata and two-newline joining",
+    "later instruction role from actual-template probe result",
+    "immutable native metadata projections without caller mutation",
+    "argument dictionary parsing and function/call copies after message normalization",
+    "malformed or non-object argument string retention",
+    "exact sentinel probe and generation-prompt=false/caught-refusal user fallback",
+    "shared existing syntax/Unicode/stable duplicate/number/JSON reader and serializer",
+    "direct immutable native graph loan for future rendering",
+    "optional disabled-or-lazy JSON export only on explicit client get",
+    "bounded owned arenas and original numerical temporary scratch"
+  ],
+  "kind": "manual_source_conversion_and_extraction_not_qualification",
+  "native_Jinja_prompt_encoder_or_complete_reply_integration_done": false,
+  "native_admission": [
+    "finite body/nodes/depth/decoded/optional-output/number/metadata/float-scratch ceilings",
+    "lone surrogates explicitly unsupported, as existing native grammar ABI",
+    "resource/unsupported embedded-argument failure aborts instead of masquerading as invalid JSON",
+    "creator-owned operations and disjoint output loans",
+    "render callback loan held through complete synchronous probe",
+    "native value projections preserve JSON values rather than Python object identity"
+  ],
+  "native_contract_parser_ownership_spdx": "MIT",
+  "new_additive_prompt_ABI": 1,
+  "new_interpreter_JSONC_SDK_model_HTTP_dependency_worker_wait_or_State_commit": false,
+  "original_bodies": [
+    "server.messages.validate_modalities",
+    "server.messages.normalize_messages",
+    "server.messages._normalize_tool_call_arguments",
+    "server.messages.late_system_role"
+  ],
+  "original_license_notice": [
+    {
+      "bytes": 11358,
+      "path": "third_party/tensorfold-v061-path/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 356,
+      "path": "third_party/tensorfold-v061-path/NOTICE",
+      "sha256": "74b59811a5ebc3c28e7fc89f8f189854b6ca6d44392a98394950b24ba3c1b8e7"
+    }
+  ],
+  "original_number_algorithms_changed": false,
+  "original_source": [
+    {
+      "bytes": 5688,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/server/messages.py",
+      "sha256": "5b2a704429c58a4d9b489a97352307956f01700fa8bcb5d2c628d35bbc1b9142"
+    },
+    {
+      "bytes": 2721,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/chat_template.py",
+      "sha256": "d46def84be31053c2d1ce05ee79251e3149492ff702c96b1c382b9b28e47155a"
+    }
+  ],
+  "original_tensorfold_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "owned_hosts_tb_handles_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "public_existing_grammar_model_HTTP_State_layout_changed": false,
+  "remaining": [
+    "actual checkpoint/template metadata and probe binding",
+    "complete native Jinja rendering and prompt encoding",
+    "real model/serial/HTTP frontend and token-by-token stopping/reply selection",
+    "full selected numerical/layout/launch audit",
+    "grouped HOST/ASan/UBSan/corpus/alias/budget/lifetime/original-model/SDK/performance acceptance"
+  ],
+  "schema": 1,
+  "separate_MTP_vision_execution_changed_or_accepted": false,
+  "shared_core_binding": "lie_core PUBLIC lie_prompt_messages; grammar/prompt input share lie_json_document and original lie_json_float",
+  "targets": [
+    {
+      "bytes": 139971,
+      "path": "CMakeLists.txt",
+      "sha256": "065cb25bb412797ce928584aeb2515fc2ff5369ea99b24bed3f4f6d956a22ec7"
+    },
+    {
+      "bytes": 15886,
+      "path": "src/grammar_request.c",
+      "sha256": "d8bbd26861cffd0412907bb27b4b3f71f3baf97906a60de36d5575fcb0546880"
+    },
+    {
+      "bytes": 15503,
+      "path": "src/json_document.c",
+      "sha256": "2990c8f9a10891a8397fb4d8717523bd08eb4e7209ddc578388e5df5f4d9c126"
+    },
+    {
+      "bytes": 1961,
+      "path": "src/json_document_internal.h",
+      "sha256": "0a74934a107fb22fd31e7755457411adf82194c51c378ca01b8347a1c0fefb55"
+    },
+    {
+      "bytes": 3378,
+      "path": "include/lie/prompt_messages.h",
+      "sha256": "9e0efe6dc5bcae3b9785309537efe75176c51455f267f997053b21d2d360a0a7"
+    },
+    {
+      "bytes": 20198,
+      "path": "src/prompt_messages.c",
+      "sha256": "1f48003ab84b0bdab776f93a9d7482935e4538e8b30fbcaacb54863234af09c4"
+    },
+    {
+      "bytes": 518,
+      "path": "src/prompt_messages_internal.h",
+      "sha256": "93e31dc437b0a378b10fe3e73ee550c0b8952c1989b21dfa92bb160bd1fa8839"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "unchanged_original_number_bindings": [
+    {
+      "bytes": 4641,
+      "path": "src/json_float.c",
+      "sha256": "a0f56fb5415398bae093527c6fbe41595e63a77b60dc6476df081c755a5fce50"
+    },
+    {
+      "bytes": 11811,
+      "path": "src/json_float_pinned.c",
+      "sha256": "39b282dd07b869e1efc53112e5291a882533c5936cf7f0295c539cfa4a721f9e"
+    },
+    {
+      "bytes": 79568,
+      "path": "third_party/cpython-f6650f9ad7-json-float/Python/dtoa.c",
+      "sha256": "2072ee790e50a0caf134ec0227b549d11c38c8f8073694fdac824d08b5e63804"
+    },
+    {
+      "bytes": 13936,
+      "path": "third_party/cpython-f6650f9ad7-json-float/LICENSE",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    }
+  ],
+  "whole_engine_algorithmic_parity_accepted": false
+}

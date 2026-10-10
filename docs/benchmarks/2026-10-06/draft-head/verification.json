@@ -1,0 +1,304 @@
+{
+  "branch": "feature/dgx-spark",
+  "capture_verifier_failure": "verify exited1: preserved copyfile artifacts lack executable mode; final verifier executes the byte-identical build binary after hash comparison",
+  "commands": {
+    "debug-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-qwen-draft-weights",
+          "test-qwen-mtp-weights",
+          "test-cuda-weight-owner",
+          "test-qwen-model-weights",
+          "test-cuda-collective-client-compile",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:24:46.317098+00:00"
+      },
+      "exit": 2,
+      "log_sha256": "23d6a11ad2661e0a5d9c025b92fceb0d32ebd42fed524dcc320afc1f2184bfe4"
+    },
+    "debug-build-r2": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-qwen-draft-weights",
+          "test-qwen-mtp-weights",
+          "test-cuda-weight-owner",
+          "test-qwen-model-weights",
+          "test-cuda-collective-client-compile",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:25:20.538820+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "62f5dcabf972e47e3dc47b020993919b5be658987cee7641064c7b8f33714ccf"
+    },
+    "debug-build-r3": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "--target",
+          "test-qwen-draft-weights",
+          "test-qwen-mtp-weights",
+          "test-cuda-weight-owner",
+          "test-qwen-model-weights",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:27:41.034578+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "057bcec15cf12591c3a9198a3a8451080966ce24ccb01deace46911174d251d4"
+    },
+    "debug-configure": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-dev-r1"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:25:11.544660+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "d34b1209118c560fc8f135c8120d08749e38e0f9fe3fb1a2deb41b570ebf9714"
+    },
+    "debug-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-draft-weight-catalogue-cpu|qwen-draft-vocab-original-cpu|qwen-mtp-weight-catalogue-cpu|qwen-model-weight-catalogue-cpu|cuda-weight-owner-cpu-fixture)$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:25:33.261433+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "14592576c4a916555525919000315fa48acb7cfab3ea2de5e433bbd6f01120b5"
+    },
+    "debug-test-r2": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-draft-weight-catalogue-cpu|qwen-draft-vocab-original-cpu|qwen-mtp-weight-catalogue-cpu|qwen-model-weight-catalogue-cpu|cuda-weight-owner-cpu-fixture)$"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:28:11.583687+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "60e4d7970c6721048cf01b458d0575b3f766b670eec491ca87f3e3540e56348f"
+    },
+    "generate": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "tools/tensorfold-v061/generate-draft-vocab.py"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:21:58.805307+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "75ac51b87d5d0c423935233f72f79fb7d37bc7b09cca01e094d2489cd11e1fd4"
+    },
+    "san-build": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "--target",
+          "test-qwen-draft-weights",
+          "test-qwen-mtp-weights",
+          "test-cuda-weight-owner",
+          "test-qwen-model-weights",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:25:40.708812+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "c378291b9700aef36533b343e5e38a1a6bf5e129f7f4dcd25e2ebaf42c09b710"
+    },
+    "san-build-r2": {
+      "command": {
+        "argv": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "--target",
+          "test-qwen-draft-weights",
+          "test-qwen-mtp-weights",
+          "test-cuda-weight-owner",
+          "test-qwen-model-weights",
+          "-j2"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:28:11.582197+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "e8fbe46fac5f4e91760b2013d47ce6ec3cad7e04a1c44a5e840a132f617e77b6"
+    },
+    "san-configure": {
+      "command": {
+        "argv": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-san-r1"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:25:33.262012+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "d1705113b4398d8ccb43acbd1e7d6cc97bc0da1313227caf29033615dfac5294"
+    },
+    "san-test": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-draft-weight-catalogue-cpu|qwen-draft-vocab-original-cpu|qwen-mtp-weight-catalogue-cpu|qwen-model-weight-catalogue-cpu|cuda-weight-owner-cpu-fixture)$"
+        ],
+        "environment": {
+          "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "started": "2026-10-06T18:25:51.605617+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "43c15ba363ca3a2e0295aa988a46a94a7062410527a92cbcddac9e20ef279ec5"
+    },
+    "san-test-r2": {
+      "command": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-draft-weight-catalogue-cpu|qwen-draft-vocab-original-cpu|qwen-mtp-weight-catalogue-cpu|qwen-model-weight-catalogue-cpu|cuda-weight-owner-cpu-fixture)$"
+        ],
+        "environment": {
+          "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "halt_on_error=1"
+        },
+        "started": "2026-10-06T18:28:26.546139+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "6efec8ee6f6c2d78b32de42098505ad67f6a228a4cc3e075f0c19b40bf7d6b50"
+    },
+    "snapshot-before-alias": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "evidence/collective-draft-head-dev-r1/snapshot.py",
+          "before-alias"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:27:13.993931+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "23b2758a8ed56d9bee20c05a4f24bdf2935d53a3b00cf471f87f417d3e950f1a"
+    },
+    "snapshot-final": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "evidence/collective-draft-head-dev-r1/snapshot.py",
+          "final"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:30:46.646646+00:00"
+      },
+      "exit": 0,
+      "log_sha256": "9f0a622a1a28746af8c2bca36affb052c43f0540ed28333976b05e5cc6064c88"
+    },
+    "verify": {
+      "command": {
+        "argv": [
+          "python3",
+          "-B",
+          "evidence/collective-draft-head-dev-r1/verify.py"
+        ],
+        "environment": {},
+        "started": "2026-10-06T18:31:33.112039+00:00"
+      },
+      "exit": 1,
+      "log_sha256": "648e94c4d8006d89b8138ea4edca918b1b9fb6d6e0957820e2d5bccde24a2631"
+    }
+  },
+  "default_vocabulary": {
+    "clipping_cases": 12,
+    "last_id": 248076,
+    "prefix_rows": 73620,
+    "rows": 79591,
+    "source_sha256": "88d5b483a849ae9245b78b69f41f11cdfc8b5c024f0786c1c8196263857cc93e",
+    "tail_rows": 5971
+  },
+  "evidence": "evidence/collective-draft-head-dev-r1",
+  "initial_failure": "debug-build exited2: new target absent before explicit CMake generation",
+  "preserved_snapshots": {
+    "before-alias": {
+      "files": 56,
+      "manifest_sha256": "de0cef2fadb15c53e1965aedf9e1aff5e640ccf2d34787c2adc4b52fb135347f"
+    },
+    "final": {
+      "files": 66,
+      "manifest_sha256": "e08eff3e761fd61234486c645007d2e9a6322a95f15d8bb921c1214b63a9f7f7"
+    }
+  },
+  "qualification": {
+    "actual_c17_deferred_loader_fixture": true,
+    "asan_ubsan_lsan_tests": 5,
+    "collective_client_object_compiled": true,
+    "cpu_model_forward": false,
+    "debug_tests": 5,
+    "default_metadata_and_sparse_bytes": true,
+    "full_algorithm_parity": false,
+    "gpu_arithmetic": false,
+    "mtp_collective_selected": false,
+    "performance_parity": false,
+    "real_model_load": false,
+    "remote_cuda_build": false,
+    "warm_cut_parity": false
+  },
+  "remaining": [
+    "complete MTP attention/MoE/mixer/head forward and actual selection",
+    "default draft sampling/acceptance and original synthetic warmup/cut",
+    "original nondefault vocabulary override branches",
+    "remembered-prefix State snapshot/restore and speculative acceptance",
+    "pending-stream suspension/resume and GPU memory-pressure qualification",
+    "current-source equal-input intermediate State/logit/stochastic/mixed/long-context checks",
+    "matched repeated performance qualification"
+  ],
+  "schema": "synapse-lie.cuda-draft-head-host.v1",
+  "source_parent": "d33c8d5245c19558711518d1b54798de32686779",
+  "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788"
+}

@@ -1,0 +1,256 @@
+{
+  "cuda_compiled": false,
+  "definitions": [
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "b1669be34be7f76b379b794d8f87ad5a7c20aab50fba9c3c0eda9f3abfce46da",
+      "needle": "__device__ __forceinline__ unsigned int WARP_BALLOT(",
+      "original_sha256": "b1669be34be7f76b379b794d8f87ad5a7c20aab50fba9c3c0eda9f3abfce46da",
+      "path": "aten/src/ATen/cuda/DeviceUtils.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "27e03761c59c2851d876b7e556b824c500945250c3b61ea403a1bc51e149b031",
+      "needle": "template <typename T>\n__device__ __forceinline__ T WARP_SHFL_DOWN(",
+      "original_sha256": "27e03761c59c2851d876b7e556b824c500945250c3b61ea403a1bc51e149b031",
+      "path": "aten/src/ATen/cuda/DeviceUtils.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "33fa2e0cfdca16a250c6f6f98b57444fbfb9689f367d0a3ad1edf588c201fe86",
+      "needle": "template <typename T>\n__device__ __forceinline__ T doLdg(",
+      "original_sha256": "33fa2e0cfdca16a250c6f6f98b57444fbfb9689f367d0a3ad1edf588c201fe86",
+      "path": "aten/src/ATen/cuda/DeviceUtils.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "f4456b0582159e6870c00ee9b678e9a538100a02bf19bab8df75d57b395de245",
+      "needle": "template <typename T, typename = std::enable_if_t<std::is_integral_v<T>>>",
+      "original_sha256": "f4456b0582159e6870c00ee9b678e9a538100a02bf19bab8df75d57b395de245",
+      "path": "aten/src/ATen/ceil_div.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "b27576909bcba95b06295dea75f7168bc4a44317b2eb13dc2f6036047f0e7c9f",
+      "needle": "template <typename T>\nC10_ALWAYS_INLINE C10_HOST_DEVICE T round_up(",
+      "original_sha256": "b27576909bcba95b06295dea75f7168bc4a44317b2eb13dc2f6036047f0e7c9f",
+      "path": "aten/src/ATen/ceil_div.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "dbedc967362d6c4a611366b286949507bc532defa965b9daf7194e6bdf8f103d",
+      "needle": "template <typename T>\nstruct Bitfield",
+      "original_sha256": "dbedc967362d6c4a611366b286949507bc532defa965b9daf7194e6bdf8f103d",
+      "path": "aten/src/ATen/cuda/AsmUtils.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "22dabd9f68e768e3bbfc42889277eb1a4dfec0866ca5ebeb41fb15abc115ec3f",
+      "needle": "template <>\nstruct Bitfield<unsigned int>",
+      "original_sha256": "22dabd9f68e768e3bbfc42889277eb1a4dfec0866ca5ebeb41fb15abc115ec3f",
+      "path": "aten/src/ATen/cuda/AsmUtils.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "58c8ede92811de9e1214a61453a7ea87552f3ecfeb70b66fcab723c7e65fd6a2",
+      "needle": "template <>\nstruct Bitfield<uint64_t>",
+      "original_sha256": "58c8ede92811de9e1214a61453a7ea87552f3ecfeb70b66fcab723c7e65fd6a2",
+      "path": "aten/src/ATen/cuda/AsmUtils.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "9039a06b22dffa65d6e51f3b76c74c8539d189b1736992b87db5917fb94bc240",
+      "needle": "__device__ __forceinline__ int getLaneId()",
+      "original_sha256": "9039a06b22dffa65d6e51f3b76c74c8539d189b1736992b87db5917fb94bc240",
+      "path": "aten/src/ATen/cuda/AsmUtils.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "f01f192a93c4802e41f59e1a36529c567588572c2e5e311dab0ba3196fa6577a",
+      "needle": "__device__ __forceinline__ unsigned getLaneMaskLe()",
+      "original_sha256": "f01f192a93c4802e41f59e1a36529c567588572c2e5e311dab0ba3196fa6577a",
+      "path": "aten/src/ATen/cuda/AsmUtils.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "dd0db57989595e592d445a9ac2a4607b2d521c0f081865d0657694f23b2a6f5b",
+      "needle": "template <typename T, bool KillWARDependency, class BinaryFunction>\n__device__ void inclusiveBinaryPrefixScan(",
+      "original_sha256": "dd0db57989595e592d445a9ac2a4607b2d521c0f081865d0657694f23b2a6f5b",
+      "path": "aten/src/ATen/cuda/ScanUtils.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "bf957721c34b4290dac26697b5b7276ce45823b9531fbb609decc5fc5600a510",
+      "needle": "template <typename T, bool KillWARDependency, class BinaryFunction>\n__device__ void exclusiveBinaryPrefixScan(",
+      "original_sha256": "bf957721c34b4290dac26697b5b7276ce45823b9531fbb609decc5fc5600a510",
+      "path": "aten/src/ATen/cuda/ScanUtils.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "734b320defb77c634f7c0230af073ad060fb881f2d6495d5c2d41b1ca9b934ca",
+      "needle": "template <typename T, typename IndexType, int Dims>\nstruct IndexToOffset",
+      "original_sha256": "734b320defb77c634f7c0230af073ad060fb881f2d6495d5c2d41b1ca9b934ca",
+      "path": "aten/src/ATen/cuda/detail/TensorInfo.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "fa553ad1fa08f4f89c02c059e74c1eb6600de768603fc8c47fdf0342d2c41450",
+      "needle": "template <typename T, typename IndexType>\nstruct IndexToOffset<T, IndexType, -1>",
+      "original_sha256": "fa553ad1fa08f4f89c02c059e74c1eb6600de768603fc8c47fdf0342d2c41450",
+      "path": "aten/src/ATen/cuda/detail/TensorInfo.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "4627fe92841c3a453b53a871ef77c33804d86759123e4c4c322b0287f47506ef",
+      "needle": "template<typename T>\nstruct cuda_type",
+      "original_sha256": "4627fe92841c3a453b53a871ef77c33804d86759123e4c4c322b0287f47506ef",
+      "path": "aten/src/ATen/cuda/cub.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "0af0b2d1b3edcdd7df413889b6dc7968070748c5c5d99bfcc1bc87fa0bec8d5b",
+      "needle": "template <typename scalar_t>\nstruct TopKTypeConfig",
+      "original_sha256": "0af0b2d1b3edcdd7df413889b6dc7968070748c5c5d99bfcc1bc87fa0bec8d5b",
+      "path": "aten/src/ATen/native/cuda/SortingRadixSelect.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "d424ec36aa7bd4b9efb4e4bcdc189d42419163605e1519eb9eb98a89f2c2d2c4",
+      "needle": "template <>\nstruct TopKTypeConfig<float>",
+      "original_sha256": "d424ec36aa7bd4b9efb4e4bcdc189d42419163605e1519eb9eb98a89f2c2d2c4",
+      "path": "aten/src/ATen/native/cuda/SortingRadixSelect.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "b589b23e2f31239d06ccafe8de1a622f99b2163eccd3da7f7efa243e88377016",
+      "needle": "template <>\nstruct TopKTypeConfig<double>",
+      "original_sha256": "b589b23e2f31239d06ccafe8de1a622f99b2163eccd3da7f7efa243e88377016",
+      "path": "aten/src/ATen/native/cuda/SortingRadixSelect.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "72a2355aedff97b91f7ec9cea1d4906f47e490072d02bf4c087f34a8ab95e41a",
+      "needle": "template <\n    typename scalar_t,\n    typename bitwise_t,\n    typename index_t,\n    typename CountType,\n    int RadixSize,\n    int RadixBits>",
+      "original_sha256": "72a2355aedff97b91f7ec9cea1d4906f47e490072d02bf4c087f34a8ab95e41a",
+      "path": "aten/src/ATen/native/cuda/SortingRadixSelect.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "85d58b70f51f232351d539d45b61f9cdf2515e8b59e6e4990336bdabdd3ec10e",
+      "needle": "template <typename scalar_t, typename bitwise_t, typename index_t>\n__device__ scalar_t findPattern(",
+      "original_sha256": "85d58b70f51f232351d539d45b61f9cdf2515e8b59e6e4990336bdabdd3ec10e",
+      "path": "aten/src/ATen/native/cuda/SortingRadixSelect.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "f1d4caf06513282ae7bf912bf17059b40105a25cf26f0875520c90d81e69e97e",
+      "needle": "template <typename scalar_t, typename bitwise_t, typename index_t>\n__device__ void radixSelect(",
+      "original_sha256": "f1d4caf06513282ae7bf912bf17059b40105a25cf26f0875520c90d81e69e97e",
+      "path": "aten/src/ATen/native/cuda/SortingRadixSelect.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "580ada0f9976942b3124d98d85854c6432c20d8b0edff9a357761c8c172ee337",
+      "needle": "template <typename index_t>\n__device__ __forceinline__ index_t getLinearBlockId()",
+      "original_sha256": "580ada0f9976942b3124d98d85854c6432c20d8b0edff9a357761c8c172ee337",
+      "path": "aten/src/ATen/native/cuda/SortingCommon.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "7e23e14ef4529173cedde62f27489e4386dd0ee587f7dd2b7226d209cd9b68a1",
+      "needle": "template <typename T>\nstruct AddOp",
+      "original_sha256": "7e23e14ef4529173cedde62f27489e4386dd0ee587f7dd2b7226d209cd9b68a1",
+      "path": "aten/src/ATen/native/cuda/TensorTopK.cu"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "f4fc21b5cee573031d9438ec36f433e469c421ae7a105e4d3182ef9aff7aa35c",
+      "needle": "template <typename T, typename IndexType, int Dim, bool WithKthValues>",
+      "original_sha256": "219eca39208d6c2e42de6658be3b6e36fd886622399e824d7a9aa65b9d96b063",
+      "path": "aten/src/ATen/native/cuda/TensorTopK.cu"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "8a11f1e7fdf0e5a1f7042a877d2e96517508d1e78ef819cf47607a4d87e1a81c",
+      "needle": "template <typename T, typename IndexType>\n__global__ void fill(",
+      "original_sha256": "4789f83ee7e95e4fc5183622e30a3858790e30ad1612a09ab89064883e5392cb",
+      "path": "aten/src/ATen/native/cuda/TensorTopK.cu"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "2d436cf63f5645ddf0a9f5cc3761188d2151cdcd47ac999724795da79da996f8",
+      "needle": "template <typename T, typename IndexType, typename Bitwise, int Dim>",
+      "original_sha256": "eaaff3315de4263184dc819667741929cb6f9fe170ef64202530f89ca73f1f3a",
+      "path": "aten/src/ATen/native/cuda/TensorTopK.cu"
+    },
+    {
+      "internal_linkage_added": true,
+      "kernel_guard_added": true,
+      "materialized_sha256": "28ea3d7e00e771268bdc6b17b8e8f214b358bbc769441bda374a193c3a722982",
+      "needle": "__global__ void computeDigitCumSum(",
+      "original_sha256": "7fd088812c59eacaafc7452be815c2e2139c11b4daf112d4d599e765669e03d9",
+      "path": "aten/src/ATen/native/cuda/TensorTopK.cu"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "ca8c54cce554cf08201a3f31ea769977016221602612e4d5f2cbf33ee97cdf10",
+      "needle": "template <typename Bitwise, typename T>\nC10_LAUNCH_BOUNDS_1(RADIX_DIGITS)",
+      "original_sha256": "2016ac286d274c23339b68fb1c9a01bd9e26c20c2a95e4041c508c2196aee846",
+      "path": "aten/src/ATen/native/cuda/TensorTopK.cu"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "b774be4424ede92cf61ea9dfb8e482689029012542ea68c391a8e6eadf747171",
+      "needle": "template <typename Bitwise>\n__global__ void computeBlockwiseKthCounts(",
+      "original_sha256": "a6400c356d2fd9ce2368b6965e2e1f92da50b1a4b60a130b1b9b058e4a80d4f9",
+      "path": "aten/src/ATen/native/cuda/TensorTopK.cu"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "a790745d8a7027d4912f7ba26d2269d505c5e20d031e4ff56e3753b189b78488",
+      "needle": "template <typename T, typename IndexType, int Dim>\nC10_LAUNCH_BOUNDS_1(BLOCK_THREADS)\n__global__ void gatherTopK(",
+      "original_sha256": "1e8c7e982afd9ce0cc6b600214e40b9caf04763f6285b94180c604a5a03162a7",
+      "path": "aten/src/ATen/native/cuda/TensorTopK.cu"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "0ea1ede30216ac12eb7b65d2a43b6ea39e8777fcc1f314ecf143a47c5394aac1",
+      "needle": "class BlockIdxToKey {",
+      "original_sha256": "0ea1ede30216ac12eb7b65d2a43b6ea39e8777fcc1f314ecf143a47c5394aac1",
+      "path": "aten/src/ATen/native/cuda/TensorTopK.cu"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "f0bfb09eb230e71b96d9a768c14c2c71108c9eea21aec6a96096e9ec17346256",
+      "needle": "template <typename T>\nstruct DefaultPtrTraits",
+      "original_sha256": "f0bfb09eb230e71b96d9a768c14c2c71108c9eea21aec6a96096e9ec17346256",
+      "path": "aten/src/ATen/native/StridedRandomAccessor.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "e81f962ca3b86729c2fbc0eefa5f0338b62e536cb81c59e36a2e119199a1c8f5",
+      "needle": "template <\n  typename T,\n  typename index_t = int64_t,\n  template <typename U> class PtrTraits = DefaultPtrTraits\n>\nclass ConstStridedRandomAccessor",
+      "original_sha256": "e81f962ca3b86729c2fbc0eefa5f0338b62e536cb81c59e36a2e119199a1c8f5",
+      "path": "aten/src/ATen/native/StridedRandomAccessor.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "e73f0899de26192f555e39b1dfecd0c1375a01c792cb05ecc5fb2a726c53898e",
+      "needle": "template <\n  typename T,\n  typename index_t = int64_t,\n  template <typename U> class PtrTraits = DefaultPtrTraits\n>\nclass StridedRandomAccessor",
+      "original_sha256": "e73f0899de26192f555e39b1dfecd0c1375a01c792cb05ecc5fb2a726c53898e",
+      "path": "aten/src/ATen/native/StridedRandomAccessor.h"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "d37dd2514ae526067286b0dd8bd6fd9fe4758bd6fcc4634cc4d26784f7bfe4e6",
+      "needle": "template <int KeyDims, int ValueDims,\n          int block_size, int items_per_thread,\n          typename K, typename V, typename IndexType>",
+      "original_sha256": "e9c436ca4692c3a1c3d8254b205e8723f67e9d32da9c325336a67eaf139dae73",
+      "path": "aten/src/ATen/native/cuda/SortUtils.cuh"
+    }
+  ],
+  "gpu_arithmetic_tested": false,
+  "header_sha256": "7ab43b2f4bc0c53294c514cbfe450032e21495f32d41673cbf3520d70d26e057",
+  "schema": 1,
+  "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "whole_algorithm_parity": false
+}

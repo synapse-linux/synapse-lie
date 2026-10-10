@@ -1,0 +1,24 @@
+{
+  "schema": "synapse-lie.all-attention-merge-source.v1",
+  "date": "2026-10-09",
+  "scope": "Source-only reuse of the translated TensorFold _merge_row by standalone BF16, KV8 and KV4 attention",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "reference_python_attention_sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692",
+  "native_base_commit": "380421b85c3d6a6b9133e610e858af40172eb946",
+  "file": "kernels/cuda/attention.cu",
+  "before_sha256": "a99aea87c3df514a3de2e4d50fcef0d39b960f312387ca9ec35bab25380fad7e",
+  "after_sha256": "7db964dd094ec88d1ca4aaceaebf9f8e26861a386acb5c127f137c5a1c6a79da",
+  "source_selection": {
+    "python_standalone_and_multi_call_same_merge_row": true,
+    "native_standalone_storage_and_multi_call_same_merge_row": true,
+    "standalone_key_count_from_validated_dense_or_qsa_counts": true,
+    "standalone_merge_grid_rows_by_two_kv_heads_four_warps": true,
+    "old_scalar_merge_and_partial_h32_helper_removed": true,
+    "public_abi_or_reactive_ownership_changed": false
+  },
+  "cuda_compiled": false,
+  "model_output_tested": false,
+  "fault_equivalence_tested": false,
+  "performance_measured": false,
+  "no_future_gpu_grant_inferred": true
+}

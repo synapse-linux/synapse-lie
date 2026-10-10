@@ -1,0 +1,1134 @@
+{
+  "attempts": [
+    {
+      "actual_commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/e1b415cfadbd8212",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-numerical-sdk-r1/cuda",
+            "-DLIE_CORE_ONLY=ON",
+            "-DLIE_CUDA_KERNELS=ON",
+            "-DBUILD_TESTING=OFF",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DLIE_TARGET_PLATFORM=dgx-spark",
+            "-DCMAKE_CUDA_ARCHITECTURES=121",
+            "-DLIE_BUILD_ID=c308b6f1-sampling-sdk-r1"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-numerical-sdk-r1/cuda",
+            "--parallel",
+            "2",
+            "--target",
+            "lie_cuda_reduce",
+            "lie_cuda_row_reduce",
+            "lie_cuda_topk",
+            "lie_cuda_draft_packet"
+          ],
+          "exit_code": 2
+        }
+      ],
+      "attempt": 1,
+      "collected_tar_sha256": "8487cb2db8a7184059390f7da9edc58a294c245ef53c590b2fb0a3d22c2e4d33",
+      "command_log_sha256": "e694d6aa67a836385e9ab1dce90ad3935196a1444b28e26c71c36fcadceaac67",
+      "container_result_sha256": "7ac3e5a164550e707cca93f7225b73a3d8c97a16b5c09142d83393d65ce46e36",
+      "exit": 2,
+      "partial_or_final_actual_objects": 5,
+      "result_sha256": "e228b607019444550b6144059f3c3a2f07429001c82ab54ea66e78227dca0fa2",
+      "source_capsule": "e1b415cfadbd8212",
+      "source_manifest_sha256": "99738a9da5037355edfae339007cd0371ccb04164d5895fbf784c477ffc0fcd5",
+      "status": {
+        "container_inspect_exit": 1,
+        "container_inspect_stderr": "error: no such object: da26843674f148c0cdc8ec97713ada089ac9cddf3233f2d368408042569bb8a9\n",
+        "gpu_clients": "",
+        "lease_observed_free": true,
+        "owned_processes": [
+          {
+            "pid": 1703237,
+            "same_identity": false
+          },
+          {
+            "pid": 1703262,
+            "same_identity": false
+          },
+          {
+            "pid": 1703495,
+            "same_identity": false
+          },
+          {
+            "pid": 1703668,
+            "same_identity": false
+          },
+          {
+            "pid": 1703696,
+            "same_identity": false
+          },
+          {
+            "pid": 1704146,
+            "same_identity": false
+          },
+          {
+            "pid": 1704151,
+            "same_identity": false
+          },
+          {
+            "pid": 1704153,
+            "same_identity": false
+          },
+          {
+            "pid": 1704156,
+            "same_identity": false
+          },
+          {
+            "pid": 1704428,
+            "same_identity": false
+          },
+          {
+            "pid": 1704487,
+            "same_identity": false
+          }
+        ],
+        "result_exit": 2,
+        "supervisor": {
+          "pid": 1703117,
+          "same_identity": false
+        },
+        "time_ns": 1791328575246966785
+      },
+      "warnings": []
+    },
+    {
+      "actual_commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/9460846e3e05e701",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-numerical-sdk-r2/cuda",
+            "-DLIE_CORE_ONLY=ON",
+            "-DLIE_CUDA_KERNELS=ON",
+            "-DBUILD_TESTING=OFF",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DLIE_TARGET_PLATFORM=dgx-spark",
+            "-DCMAKE_CUDA_ARCHITECTURES=121",
+            "-DLIE_BUILD_ID=c308b6f1-sampling-sdk-r2"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-numerical-sdk-r2/cuda",
+            "--parallel",
+            "2",
+            "--target",
+            "lie_cuda_reduce",
+            "lie_cuda_row_reduce",
+            "lie_cuda_topk",
+            "lie_cuda_draft_packet"
+          ],
+          "exit_code": 2
+        }
+      ],
+      "attempt": 2,
+      "collected_tar_sha256": "569707f5ced8b39b5b520a7b91203f0c96b9a89f6ba8b98a57fab3de6f36da20",
+      "command_log_sha256": "c06843f9d7e5718f824434f8d082fa0414d05b110e45b44e2d0d2608c2c39f79",
+      "container_result_sha256": "fdb94e2997ad96ecf2a33f4de679ccfc150c57f278e85ba0c86d562e880bfe28",
+      "exit": 2,
+      "partial_or_final_actual_objects": 5,
+      "result_sha256": "c91d960cbd2905c312ca459abeb8a5d4e8ab723b0d85b7f5b97dcb32a2edd3b6",
+      "source_capsule": "9460846e3e05e701",
+      "source_manifest_sha256": "45bc24ec3e21f886f0cbfff072e94d418ad4d6de3297f56273ccac2c29de0a76",
+      "status": {
+        "container_inspect_exit": 1,
+        "container_inspect_stderr": "error: no such object: 68db7b5bafd4841c0d628d37a2c95fd4f7792a252282c4c1f7c0effc591fccb0\n",
+        "gpu_clients": "",
+        "lease_observed_free": true,
+        "owned_processes": [
+          {
+            "pid": 1705448,
+            "same_identity": false
+          },
+          {
+            "pid": 1705467,
+            "same_identity": false
+          },
+          {
+            "pid": 1705707,
+            "same_identity": false
+          },
+          {
+            "pid": 1705996,
+            "same_identity": false
+          },
+          {
+            "pid": 1706024,
+            "same_identity": false
+          },
+          {
+            "pid": 1706025,
+            "same_identity": false
+          },
+          {
+            "pid": 1706343,
+            "same_identity": false
+          },
+          {
+            "pid": 1706344,
+            "same_identity": false
+          },
+          {
+            "pid": 1706346,
+            "same_identity": false
+          },
+          {
+            "pid": 1706349,
+            "same_identity": false
+          },
+          {
+            "pid": 1706483,
+            "same_identity": false
+          },
+          {
+            "pid": 1706484,
+            "same_identity": false
+          },
+          {
+            "pid": 1706641,
+            "same_identity": false
+          },
+          {
+            "pid": 1706699,
+            "same_identity": false
+          },
+          {
+            "pid": 1706789,
+            "same_identity": false
+          }
+        ],
+        "result_exit": 2,
+        "supervisor": {
+          "pid": 1705333,
+          "same_identity": false
+        },
+        "time_ns": 1791328673857920347
+      },
+      "warnings": []
+    },
+    {
+      "actual_commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/8d4263181b7922be",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-numerical-sdk-r3/cuda",
+            "-DLIE_CORE_ONLY=ON",
+            "-DLIE_CUDA_KERNELS=ON",
+            "-DBUILD_TESTING=OFF",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DLIE_TARGET_PLATFORM=dgx-spark",
+            "-DCMAKE_CUDA_ARCHITECTURES=121",
+            "-DLIE_BUILD_ID=c308b6f1-sampling-sdk-r3"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-numerical-sdk-r3/cuda",
+            "--parallel",
+            "2",
+            "--target",
+            "lie_cuda_reduce",
+            "lie_cuda_row_reduce",
+            "lie_cuda_topk",
+            "lie_cuda_draft_packet"
+          ],
+          "exit_code": 2
+        }
+      ],
+      "attempt": 3,
+      "collected_tar_sha256": "b0094c7adae6e3b4e1a14835673960bf7b7ab403eb0fcfd7e0e07e91b343f8c4",
+      "command_log_sha256": "bd4d7ab8ab06a4aab53246892564612ed594e539d96d2a573f755e294f062b8d",
+      "container_result_sha256": "138f20960b9a97071d2ca62b17dab865e511db2a25119b351cabefafd7716b9c",
+      "exit": 2,
+      "partial_or_final_actual_objects": 5,
+      "result_sha256": "bb3167e9495d526e958db04a8efd3b715121a3775fee6a8b1dac535cf63111c2",
+      "source_capsule": "8d4263181b7922be",
+      "source_manifest_sha256": "928f34d7e7e0a3be40e2ecdeffe44e54742df6400a5a5d7fea78335d1c243c95",
+      "status": {
+        "container_inspect_exit": 1,
+        "container_inspect_stderr": "error: no such object: 84cd2376ccebf6b86d6c9ef7976baf56c95484c26443bf0a49340bf3a5f43cd8\n",
+        "gpu_clients": "",
+        "lease_observed_free": true,
+        "owned_processes": [
+          {
+            "pid": 1707479,
+            "same_identity": false
+          },
+          {
+            "pid": 1707503,
+            "same_identity": false
+          },
+          {
+            "pid": 1708373,
+            "same_identity": false
+          },
+          {
+            "pid": 1708374,
+            "same_identity": false
+          },
+          {
+            "pid": 1708376,
+            "same_identity": false
+          },
+          {
+            "pid": 1708379,
+            "same_identity": false
+          },
+          {
+            "pid": 1708507,
+            "same_identity": false
+          },
+          {
+            "pid": 1708508,
+            "same_identity": false
+          },
+          {
+            "pid": 1708671,
+            "same_identity": false
+          },
+          {
+            "pid": 1708730,
+            "same_identity": false
+          },
+          {
+            "pid": 1708819,
+            "same_identity": false
+          }
+        ],
+        "result_exit": 2,
+        "supervisor": {
+          "pid": 1707361,
+          "same_identity": false
+        },
+        "time_ns": 1791328723349510671
+      },
+      "warnings": []
+    },
+    {
+      "actual_commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d9311b3cda45381d",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-numerical-sdk-r4/cuda",
+            "-DLIE_CORE_ONLY=ON",
+            "-DLIE_CUDA_KERNELS=ON",
+            "-DBUILD_TESTING=OFF",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DLIE_TARGET_PLATFORM=dgx-spark",
+            "-DCMAKE_CUDA_ARCHITECTURES=121",
+            "-DLIE_BUILD_ID=c308b6f1-sampling-sdk-r4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-numerical-sdk-r4/cuda",
+            "--parallel",
+            "2",
+            "--target",
+            "lie_cuda_reduce",
+            "lie_cuda_row_reduce",
+            "lie_cuda_topk",
+            "lie_cuda_draft_packet"
+          ],
+          "exit_code": 2
+        }
+      ],
+      "attempt": 4,
+      "collected_tar_sha256": "b69ce75bd4b71d8c21cccff6f8ca5b7249277ea2ab2c3719302635cb43729306",
+      "command_log_sha256": "a316235984e9a12eb0e658e9f8fbf3e7e3872e3d560f011c7188077f510375ab",
+      "container_result_sha256": "e8944d82cb9e27e1765a3a84963aefcce3544eca298e7d93d7a99afb73d34c8b",
+      "exit": 2,
+      "partial_or_final_actual_objects": 11,
+      "result_sha256": "8c02e85bf3625d08f78da6dde4643159760ff28f0ded23f2c89796aec53bd160",
+      "source_capsule": "d9311b3cda45381d",
+      "source_manifest_sha256": "dfbcf953c65098e052f476ea36bc7fb18a6c06397a5999d1369bd9fa340b8cc6",
+      "status": {
+        "container_inspect_exit": 1,
+        "container_inspect_stderr": "error: no such object: a8327e296b5b65579bdadc92091898878a34be30739c8d2b97cdf0c4ab21c7f1\n",
+        "gpu_clients": "",
+        "lease_observed_free": true,
+        "owned_processes": [
+          {
+            "pid": 1709501,
+            "same_identity": false
+          },
+          {
+            "pid": 1709520,
+            "same_identity": false
+          },
+          {
+            "pid": 1710084,
+            "same_identity": false
+          },
+          {
+            "pid": 1710085,
+            "same_identity": false
+          },
+          {
+            "pid": 1710086,
+            "same_identity": false
+          },
+          {
+            "pid": 1710126,
+            "same_identity": false
+          },
+          {
+            "pid": 1710402,
+            "same_identity": false
+          },
+          {
+            "pid": 1710403,
+            "same_identity": false
+          },
+          {
+            "pid": 1710405,
+            "same_identity": false
+          },
+          {
+            "pid": 1710408,
+            "same_identity": false
+          },
+          {
+            "pid": 1710559,
+            "same_identity": false
+          },
+          {
+            "pid": 1710700,
+            "same_identity": false
+          },
+          {
+            "pid": 1710759,
+            "same_identity": false
+          },
+          {
+            "pid": 1710876,
+            "same_identity": false
+          },
+          {
+            "pid": 1711007,
+            "same_identity": false
+          },
+          {
+            "pid": 1711082,
+            "same_identity": false
+          },
+          {
+            "pid": 1711110,
+            "same_identity": false
+          },
+          {
+            "pid": 1711193,
+            "same_identity": false
+          },
+          {
+            "pid": 1711196,
+            "same_identity": false
+          },
+          {
+            "pid": 1711405,
+            "same_identity": false
+          },
+          {
+            "pid": 1711463,
+            "same_identity": false
+          },
+          {
+            "pid": 1711600,
+            "same_identity": false
+          },
+          {
+            "pid": 1711709,
+            "same_identity": false
+          },
+          {
+            "pid": 1711785,
+            "same_identity": false
+          },
+          {
+            "pid": 1711813,
+            "same_identity": false
+          },
+          {
+            "pid": 1711895,
+            "same_identity": false
+          },
+          {
+            "pid": 1711898,
+            "same_identity": false
+          },
+          {
+            "pid": 1712049,
+            "same_identity": false
+          },
+          {
+            "pid": 1712118,
+            "same_identity": false
+          },
+          {
+            "pid": 1712120,
+            "same_identity": false
+          },
+          {
+            "pid": 1712188,
+            "same_identity": false
+          },
+          {
+            "pid": 1712216,
+            "same_identity": false
+          },
+          {
+            "pid": 1712237,
+            "same_identity": false
+          },
+          {
+            "pid": 1712285,
+            "same_identity": false
+          }
+        ],
+        "result_exit": 2,
+        "supervisor": {
+          "pid": 1709381,
+          "same_identity": false
+        },
+        "time_ns": 1791328783498260589
+      },
+      "warnings": [
+        "ptxas warning : Value of threads per SM for entry _ZN17lie_reduce_pinned2at6native13reduce_kernelILi512ELi1ENS1_8ReduceOpIlNS1_14func_wrapper_tIlZNS1_21with_original_sum_opsIlN41_GLOBAL__N__cd786430_9_reduce_cu_4f0424619SumSubmitEEEvRKT0_EUlllE_EEjlLi4ELi4EEEEEvPKjT1_ is out of range. .minnctapersm will be ignored",
+        "ptxas warning : Value of threads per SM for entry _ZN17lie_reduce_pinned2at6native13reduce_kernelILi512ELi1ENS1_8ReduceOpIdNS1_6MaxOpsIdEEjdLi4ELi4EEEEEvPKjT1_ is out of range. .minnctapersm will be ignored",
+        "ptxas warning : Value of threads per SM for entry _ZN17lie_reduce_pinned2at6native13reduce_kernelILi512ELi1ENS1_8ReduceOpI13__nv_bfloat16NS1_9ArgMaxOpsIfEEjlLi4ELi4EEEEEvPKjT1_ is out of range. .minnctapersm will be ignored",
+        "ptxas warning : Value of threads per SM for entry _ZN17lie_reduce_pinned2at6native13reduce_kernelILi512ELi1ENS1_8ReduceOpIfNS1_14func_wrapper_tIfZNS1_21with_original_sum_opsIfN46_GLOBAL__N__28a5fead_13_row_reduce_cu_ab05cc5a9SumSubmitEEEvRKT0_EUlffE_EEjfLi4ELi4EEEEEvPKjT1_ is out of range. .minnctapersm will be ignored",
+        "ptxas warning : Value of threads per SM for entry _ZN17lie_reduce_pinned2at6native13reduce_kernelILi512ELi1ENS1_8ReduceOpIfNS1_14func_wrapper_tIfNS1_13MaxNanFunctorIfEEEEjfLi4ELi4EEEEEvPKjT1_ is out of range. .minnctapersm will be ignored",
+        "ptxas warning : Value of threads per SM for entry _ZN17lie_reduce_pinned2at6native13reduce_kernelILi512ELi1ENS1_8ReduceOpIfNS1_6MaxOpsIfEEjfLi4ELi4EEEEEvPKjT1_ is out of range. .minnctapersm will be ignored"
+      ]
+    },
+    {
+      "actual_commands": [
+        {
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/f4d93a4d6b5884f3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-numerical-sdk-r5/cuda",
+            "-DLIE_CORE_ONLY=ON",
+            "-DLIE_CUDA_KERNELS=ON",
+            "-DBUILD_TESTING=OFF",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DLIE_TARGET_PLATFORM=dgx-spark",
+            "-DCMAKE_CUDA_ARCHITECTURES=121",
+            "-DLIE_BUILD_ID=c308b6f1-sampling-sdk-r5"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-sampling-numerical-sdk-r5/cuda",
+            "--parallel",
+            "2",
+            "--target",
+            "lie_cuda_reduce",
+            "lie_cuda_row_reduce",
+            "lie_cuda_topk",
+            "lie_cuda_draft_packet"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "attempt": 5,
+      "collected_tar_sha256": "5339978c6f5b02e58248219e857b09915fc74459a4d42bbff4d2638212dcdc92",
+      "command_log_sha256": "7be796077ddf4e9ac5347a755c0f8e2d42ed67de4489fd155fc5f7b073d6123f",
+      "container_result_sha256": "e32a25c685aaa5e9d94e545769d7bad8b699b5d0a5b98772f1caade29205e5ee",
+      "exit": 0,
+      "partial_or_final_actual_objects": 25,
+      "result_sha256": "199fcaf63703f1efb8b62aed17a521fcda09a1561572aff571576b1966e24bed",
+      "source_capsule": "f4d93a4d6b5884f3",
+      "source_manifest_sha256": "608ad60753b4cc7bf9a8abaaa56cc96cbfdfdc80ca2d8ca22e61a7c627d3df08",
+      "status": {
+        "container_inspect_exit": 1,
+        "container_inspect_stderr": "error: no such object: 6eb8ec1b271b63ee8dbfee8becf42b76fc2e75b261a218125c4411bb5f2dad87\n",
+        "gpu_clients": "",
+        "lease_observed_free": true,
+        "owned_processes": [
+          {
+            "pid": 1712950,
+            "same_identity": false
+          },
+          {
+            "pid": 1712974,
+            "same_identity": false
+          },
+          {
+            "pid": 1713527,
+            "same_identity": false
+          },
+          {
+            "pid": 1713529,
+            "same_identity": false
+          },
+          {
+            "pid": 1713530,
+            "same_identity": false
+          },
+          {
+            "pid": 1713536,
+            "same_identity": false
+          },
+          {
+            "pid": 1713843,
+            "same_identity": false
+          },
+          {
+            "pid": 1713844,
+            "same_identity": false
+          },
+          {
+            "pid": 1713846,
+            "same_identity": false
+          },
+          {
+            "pid": 1713849,
+            "same_identity": false
+          },
+          {
+            "pid": 1714001,
+            "same_identity": false
+          },
+          {
+            "pid": 1714007,
+            "same_identity": false
+          },
+          {
+            "pid": 1714142,
+            "same_identity": false
+          },
+          {
+            "pid": 1714201,
+            "same_identity": false
+          },
+          {
+            "pid": 1714330,
+            "same_identity": false
+          },
+          {
+            "pid": 1714445,
+            "same_identity": false
+          },
+          {
+            "pid": 1714521,
+            "same_identity": false
+          },
+          {
+            "pid": 1714549,
+            "same_identity": false
+          },
+          {
+            "pid": 1714631,
+            "same_identity": false
+          },
+          {
+            "pid": 1714634,
+            "same_identity": false
+          },
+          {
+            "pid": 1714843,
+            "same_identity": false
+          },
+          {
+            "pid": 1714902,
+            "same_identity": false
+          },
+          {
+            "pid": 1714962,
+            "same_identity": false
+          },
+          {
+            "pid": 1714990,
+            "same_identity": false
+          },
+          {
+            "pid": 1715038,
+            "same_identity": false
+          },
+          {
+            "pid": 1715145,
+            "same_identity": false
+          },
+          {
+            "pid": 1715221,
+            "same_identity": false
+          },
+          {
+            "pid": 1715249,
+            "same_identity": false
+          },
+          {
+            "pid": 1715332,
+            "same_identity": false
+          },
+          {
+            "pid": 1715335,
+            "same_identity": false
+          },
+          {
+            "pid": 1715486,
+            "same_identity": false
+          },
+          {
+            "pid": 1715545,
+            "same_identity": false
+          },
+          {
+            "pid": 1715575,
+            "same_identity": false
+          },
+          {
+            "pid": 1715604,
+            "same_identity": false
+          },
+          {
+            "pid": 1715667,
+            "same_identity": false
+          },
+          {
+            "pid": 1715721,
+            "same_identity": false
+          },
+          {
+            "pid": 1715810,
+            "same_identity": false
+          },
+          {
+            "pid": 1715904,
+            "same_identity": false
+          },
+          {
+            "pid": 1715932,
+            "same_identity": false
+          },
+          {
+            "pid": 1715984,
+            "same_identity": false
+          },
+          {
+            "pid": 1716031,
+            "same_identity": false
+          },
+          {
+            "pid": 1716034,
+            "same_identity": false
+          },
+          {
+            "pid": 1717209,
+            "same_identity": false
+          },
+          {
+            "pid": 1717272,
+            "same_identity": false
+          }
+        ],
+        "result_exit": 0,
+        "supervisor": {
+          "pid": 1712835,
+          "same_identity": false
+        },
+        "time_ns": 1791328893961406092
+      },
+      "warnings": [
+        "ptxas warning : Value of threads per SM for entry _ZN17lie_reduce_pinned2at6native13reduce_kernelILi512ELi1ENS1_8ReduceOpIlNS1_14func_wrapper_tIlZNS1_21with_original_sum_opsIlN41_GLOBAL__N__cf328845_9_reduce_cu_4f0424619SumSubmitEEEvRKT0_EUlllE_EEjlLi4ELi4EEEEEvPKjT1_ is out of range. .minnctapersm will be ignored",
+        "ptxas warning : Value of threads per SM for entry _ZN17lie_reduce_pinned2at6native13reduce_kernelILi512ELi1ENS1_8ReduceOpIdNS1_6MaxOpsIdEEjdLi4ELi4EEEEEvPKjT1_ is out of range. .minnctapersm will be ignored",
+        "ptxas warning : Value of threads per SM for entry _ZN17lie_reduce_pinned2at6native13reduce_kernelILi512ELi1ENS1_8ReduceOpI13__nv_bfloat16NS1_9ArgMaxOpsIfEEjlLi4ELi4EEEEEvPKjT1_ is out of range. .minnctapersm will be ignored",
+        "ptxas warning : Value of threads per SM for entry _ZN17lie_reduce_pinned2at6native13reduce_kernelILi512ELi1ENS1_8ReduceOpIfNS1_14func_wrapper_tIfZNS1_21with_original_sum_opsIfN46_GLOBAL__N__30244164_13_row_reduce_cu_ab05cc5a9SumSubmitEEEvRKT0_EUlffE_EEjfLi4ELi4EEEEEvPKjT1_ is out of range. .minnctapersm will be ignored",
+        "ptxas warning : Value of threads per SM for entry _ZN17lie_reduce_pinned2at6native13reduce_kernelILi512ELi1ENS1_8ReduceOpIfNS1_14func_wrapper_tIfNS1_13MaxNanFunctorIfEEEEjfLi4ELi4EEEEEvPKjT1_ is out of range. .minnctapersm will be ignored",
+        "ptxas warning : Value of threads per SM for entry _ZN17lie_reduce_pinned2at6native13reduce_kernelILi512ELi1ENS1_8ReduceOpIfNS1_6MaxOpsIfEEjfLi4ELi4EEEEEvPKjT1_ is out of range. .minnctapersm will be ignored"
+      ]
+    }
+  ],
+  "branch": "feature/dgx-spark",
+  "evidence": "evidence/reduce-sdk-r1..r5",
+  "final_source_capsule": "f4d93a4d6b5884f3",
+  "final_source_files": 377,
+  "preserved_files": 1545,
+  "preserved_manifest_sha256": "b2dabb3af99eabd1c1d989b9f967c9043dbabc38614ea56b5fceae8087015456",
+  "qualification": {
+    "archives": 14,
+    "benchmark_requests": "AR",
+    "c17_objects": 21,
+    "component_sdk_compiled": true,
+    "cuda_objects": 4,
+    "gcc_version": "13.3.0",
+    "gpu_arithmetic_tested": false,
+    "gpu_devices_requested": false,
+    "installed_vendor_equivalence": false,
+    "main_gpu_producer_selected": false,
+    "nvcc_version": "13.3.73",
+    "original_reduction_definition_hashes_unchanged": 33,
+    "original_topk_definition_hashes_unchanged": 35,
+    "original_weight_inference": false,
+    "performance_parity": false,
+    "target": "aarch64/sm121",
+    "whole_algorithm_parity": false,
+    "whole_engine_linked": false
+  },
+  "remaining": [
+    "Equal-input original/native GPU component arithmetic and actual CUB queries",
+    "Main mass/shares/sorts/fallback/readbacks/request producer and output",
+    "Coherent full provider/core/consumer rebuild and integrated State/logit/token/stochastic/mixed/long/fault acceptance",
+    "Copy-index/single-engine/warm/cut/prefix/pressure",
+    "Matched repeated original/native performance"
+  ],
+  "schema": "synapse-lie.sampling-numerical-sdk.v1",
+  "sdk_artifacts": {
+    "CMakeCache.txt": "64f60f989fa8c7d409897c2015407242af070ad6d45a1539927dfe319a42d485",
+    "CMakeFiles/3.31.6/CompilerIdCUDA/tmp/CMakeCUDACompilerId.o": "f8b9cc7513718efaee4e4b9b61fd3bc2b21193fc2f8a144d576204f1a9d1b6a9",
+    "CMakeFiles/3.31.6/CompilerIdCUDA/tmp/a_dlink.o": "405fde42716cb352732a88c0d46df4469d5a30057bd3d7af818a6db8614dcc4b",
+    "CMakeFiles/lie_cache_extent.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cache_extent.dir/link.txt": "1aeb586d9c0e935390400f099ea8a8370262c5134bd9ad7c1e3f59073b5bc05b",
+    "CMakeFiles/lie_cache_policy.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cache_policy.dir/link.txt": "61b953f4bfec74ec17050dd6da11a30f48818413f16fe30d62e5626d7074613a",
+    "CMakeFiles/lie_cache_pool.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cache_pool.dir/link.txt": "57309ce85a933f9b20f2c7ac87fd21072080f9eceed4eb646c9e96d707289eb6",
+    "CMakeFiles/lie_cache_pool.dir/src/cache_pool.c.o": "41cb0730be82081280d466530f0a9f0736d33eb92ef60c0e8f536bc5f5053abd",
+    "CMakeFiles/lie_cache_pool.dir/src/cache_pool.c.o.d": "089a8df2888649b85f56757ec64cc11464987e7fa0934c4cf2d0abe9be0a4b9d",
+    "CMakeFiles/lie_cache_storage.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cache_storage.dir/link.txt": "ae5e091c35600ceef4f7bd213551bf518d5c67cb6892ee8140ad0bfd37f90f55",
+    "CMakeFiles/lie_core.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_core.dir/link.txt": "7d3cea4745ef27b86e697ac61ef15d25a52fb22226112ee7577546c42f9f7f3a",
+    "CMakeFiles/lie_cuda_affine4.dir/flags.make": "da00e17cff9ec77bfea4ff9e86ccfd574a178e9a82fb20d53807fed4d44ce1d2",
+    "CMakeFiles/lie_cuda_affine4.dir/link.txt": "f1f31e23173cefc1c51ccffc25731e896a9d966e59408e3d1f7199efa4e8125c",
+    "CMakeFiles/lie_cuda_affine4_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_affine4_contract.dir/link.txt": "92c27000cb476a6334bd70af74d0eb1da6d990328389b61ef902d73afef882de",
+    "CMakeFiles/lie_cuda_attention.dir/flags.make": "311344e478ba93b23eff3708bea34dea16e9a154ac0ad832cb2feb67aae33ad5",
+    "CMakeFiles/lie_cuda_attention.dir/link.txt": "d342b9be865a245cdfd1356875f475c84f7bcd6365b7c56f9e411d6f10fce044",
+    "CMakeFiles/lie_cuda_attention_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_attention_contract.dir/link.txt": "a7a15b2cf297dcd3a8df616ce6959e7adfe3489673a3a1e533afe7c83db6c974",
+    "CMakeFiles/lie_cuda_attn_block.dir/flags.make": "c981be045c0a9e7e84e9d58b50d84501b6beaee065fa92d044553e1d0db3e16f",
+    "CMakeFiles/lie_cuda_attn_block.dir/link.txt": "1d730f8130c1f268a4d155c4218dc108a165771562ca28debe84347cc35a9eda",
+    "CMakeFiles/lie_cuda_attn_block_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_attn_block_contract.dir/link.txt": "42374725daada79a808afcce5feee457acb4a1734b613c333bdb9c7288c5cd6e",
+    "CMakeFiles/lie_cuda_attn_layer.dir/flags.make": "f83587230a88a43b49b3def61a9e77843039aad84aa88d67f060874da7da8f4b",
+    "CMakeFiles/lie_cuda_attn_layer.dir/link.txt": "3655c0e54d83c07e305dcf4b688232a2ae1a2cbfcd2914cecd6168e091797852",
+    "CMakeFiles/lie_cuda_attn_layer_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_attn_layer_contract.dir/link.txt": "c36859105a80281cc5f8dec35374f5798944b983e95c7c5e97915b6297aaf8e6",
+    "CMakeFiles/lie_cuda_attn_multi.dir/flags.make": "30ea6439956615a6f52ee2e4fc1043d1eab56f9c0aa948430c73df77b6442194",
+    "CMakeFiles/lie_cuda_attn_multi.dir/link.txt": "c47bbf76bab961f86aa47da4f9d20cef96307dec4806625585ae6201b17ec901",
+    "CMakeFiles/lie_cuda_attn_multi_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_attn_multi_contract.dir/link.txt": "ea9b7cae5262f1342468b9bfdcd6dde7489c7e5154ca47344b6a8d759aa949a7",
+    "CMakeFiles/lie_cuda_attn_prep.dir/flags.make": "cb1a905f7b0943ec55772096eb977e25925993b6ff16ac71d2669c591f80a3e8",
+    "CMakeFiles/lie_cuda_attn_prep.dir/link.txt": "713d076c13dc60f0cfb0d6d9d43112525850434a4925741157f0775661bfb022",
+    "CMakeFiles/lie_cuda_attn_prep_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_attn_prep_contract.dir/link.txt": "f6f05adb38137716f526c8d61b200b6465a96f7721c5ded3ee93d556daea4d78",
+    "CMakeFiles/lie_cuda_completion.dir/flags.make": "30ea6439956615a6f52ee2e4fc1043d1eab56f9c0aa948430c73df77b6442194",
+    "CMakeFiles/lie_cuda_completion.dir/link.txt": "7a15d2a9974adffd5c91503e05fe075d9e980a26edb3d6b6908094b7e60890f3",
+    "CMakeFiles/lie_cuda_copy.dir/flags.make": "5fb18d5a9deffddda990e2404e65f407182706eb0984a4b2d7edf8d78d7f5240",
+    "CMakeFiles/lie_cuda_copy.dir/link.txt": "3c7eb8d205a7e74e7bd7b8e5d8e9360b6c18d678eb790bc061f50e70a4248029",
+    "CMakeFiles/lie_cuda_copy_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_copy_contract.dir/link.txt": "42434edf2bfc5869d156936e8cec673886451ba15f9330bb547871a6e1f52376",
+    "CMakeFiles/lie_cuda_draft_packet.dir/flags.make": "a3b191f6ca11bf7c0ab89c30608f2e26c27ba0f0735c90eb684c414078364a85",
+    "CMakeFiles/lie_cuda_draft_packet.dir/kernels/cuda/draft_packet.cu.o": "2a8af20f9481c5ebf8526b3566703243f16b960278d9f6f49ebb415db5031ed2",
+    "CMakeFiles/lie_cuda_draft_packet.dir/kernels/cuda/draft_packet.cu.o.d": "0022810350f17472801455f1e9024a627e0ef764fcc24c4c2964c7476c836fe8",
+    "CMakeFiles/lie_cuda_draft_packet.dir/link.txt": "d2cfff7f3fbf3b5e7305de10fe2e41d968616cd9b0cd2bae33adb02d35f2fb20",
+    "CMakeFiles/lie_cuda_draft_packet.dir/src/cuda_draft_packet.c.o": "359c5ef8e0dcf8ea380292439c2b5f60c465d706e1edcada43f09766129de53f",
+    "CMakeFiles/lie_cuda_draft_packet.dir/src/cuda_draft_packet.c.o.d": "6aecd184b2f9a2d959c8d0f1a0b9c3fa5e193e348b6ff4d87d1fddd40579e00c",
+    "CMakeFiles/lie_cuda_draft_packet.dir/src/cuda_draft_packet_storage.c.o": "882f86c01d901c676d496babab03e8ef92df4b605f35f97e6e7a59260b3a5c90",
+    "CMakeFiles/lie_cuda_draft_packet.dir/src/cuda_draft_packet_storage.c.o.d": "ce6e67e7a2f8a122b2e3f09c69174ceae0aa29a834b3104bb45d11c347d9dbec",
+    "CMakeFiles/lie_cuda_draft_packet_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_draft_packet_contract.dir/link.txt": "1b3ca466aaa48186646ea2504f37e55a35394d8cd42772172aa6c18ec363af7c",
+    "CMakeFiles/lie_cuda_draft_packet_contract.dir/src/cuda_draft_packet_contract.c.o": "77189761a316a26f9bb0e3413028790f91202d20215fc300d2435b8fc9d8e1ed",
+    "CMakeFiles/lie_cuda_draft_packet_contract.dir/src/cuda_draft_packet_contract.c.o.d": "6759d691237bdea3449ef734803a8261d8c66a1842fdcbd2ebeeaef2ff087240",
+    "CMakeFiles/lie_cuda_embedding.dir/flags.make": "5462033d072494fdebca8f19d608210cc59ada399c2e4241cb02cace861f96a8",
+    "CMakeFiles/lie_cuda_embedding.dir/link.txt": "87ca84143651c0680a6a24570fb6eb51b2ea495fe65f2018eb8604bf8719633e",
+    "CMakeFiles/lie_cuda_embedding_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_embedding_contract.dir/link.txt": "f0f349fdd9fc986b80d2e3154ef5332b15c7884d7c9d120886e335059eddb17d",
+    "CMakeFiles/lie_cuda_expert_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_expert_contract.dir/link.txt": "bf9a428712f5b39875436d8df481de51eb9aefb9891bb7e9c05e825b6d5be09e",
+    "CMakeFiles/lie_cuda_experts.dir/flags.make": "87f65ed20563b3ccd6721119a9d1ad4040ac211f33a94794ec9e0dc001cc3e00",
+    "CMakeFiles/lie_cuda_experts.dir/link.txt": "d0a8e5924870d9d0bf30506e7c24a4b7a568e2dd8f326e39e2cee9cfa2af333c",
+    "CMakeFiles/lie_cuda_gdn.dir/flags.make": "4eee86268667ef72a73038c6ba82b7e060e22bd9c5bb1dca5ccb5c65c3d4891f",
+    "CMakeFiles/lie_cuda_gdn.dir/link.txt": "4df0fef624a8b59c3313d320d598fcc8eb8dac5077d6a3cc23ee4c76000cf952",
+    "CMakeFiles/lie_cuda_gdn_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_gdn_contract.dir/link.txt": "56d80817b5cd5d1089a3ae272f81f5328dd50591dcb9d75409503a3a1c0f5d3b",
+    "CMakeFiles/lie_cuda_gdn_cycle.dir/flags.make": "30ea6439956615a6f52ee2e4fc1043d1eab56f9c0aa948430c73df77b6442194",
+    "CMakeFiles/lie_cuda_gdn_cycle.dir/link.txt": "68de0fa5dd83da1f1b3d3fe1bf1edb6c64b52666f1c3c5658395fef6548b9717",
+    "CMakeFiles/lie_cuda_gdn_cycle_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_gdn_cycle_contract.dir/link.txt": "1ddf7146e1a613c2769d05e7ad7591ad916b7cb310ad5db4ef6207e6f6dcdfcc",
+    "CMakeFiles/lie_cuda_gdn_io.dir/flags.make": "1c8698c8b3d02543a7194ce6eb8112af8246e8354a2355ed9ed645c465869f8a",
+    "CMakeFiles/lie_cuda_gdn_io.dir/link.txt": "0763847f61a734b25044c05859d8fbf9eea26626cb63e6138a03f6185a05adc4",
+    "CMakeFiles/lie_cuda_gdn_io_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_gdn_io_contract.dir/link.txt": "b58172d38d60e8b8eacb23c3ab6f70ba722b4d8cceeab4ec695e069efdeae56b",
+    "CMakeFiles/lie_cuda_gdn_pending.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_gdn_pending.dir/link.txt": "9d1a2111327c60e5cd2e8531b792ebfc6522bbe2678e3f3dea3d514ac0ddc1e3",
+    "CMakeFiles/lie_cuda_gdn_round.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_gdn_round.dir/link.txt": "afd83cde089808f789e648c13d649c7e3a0b44d26792d7811ec8d0cb8b1e1e06",
+    "CMakeFiles/lie_cuda_gdn_tables.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_gdn_tables.dir/link.txt": "e7783744fab5245a094406320a79df312a48c340cb5ac5e4445e76aad61e4a00",
+    "CMakeFiles/lie_cuda_gdn_tree.dir/flags.make": "6e5dfd587945dd36e6b364de34c5774922c2b4771b0192f62d8a8992c849d953",
+    "CMakeFiles/lie_cuda_gdn_tree.dir/link.txt": "b1abdfd49a3116926fa36bc7a76e98fa88354e15e6f524a9e172f47c558e7510",
+    "CMakeFiles/lie_cuda_gdn_tree_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_gdn_tree_contract.dir/link.txt": "378276b81b8a25431336e476f57f0eec8b9e3ac491b5ce5a03530483b605e3db",
+    "CMakeFiles/lie_cuda_hc.dir/flags.make": "35474fba5087d98bc75ca8fc3d2efa5b6ca881f80fe859ddfc09881135646e9e",
+    "CMakeFiles/lie_cuda_hc.dir/link.txt": "3e89f28c0dfc884313c4f64f23692dd0851b351c7977b4e2e636c0f4aa56cac0",
+    "CMakeFiles/lie_cuda_hc_byte_compare.dir/flags.make": "38eca9f21da1aac1caffa968d7c1725e793d05c5f4d7c73020cf506247f47e43",
+    "CMakeFiles/lie_cuda_hc_byte_compare.dir/link.txt": "974b88e7ef07b75af9ef218fbbad6c8b8def167fefe07f963be9f52b8de27871",
+    "CMakeFiles/lie_cuda_hc_check_rng_candidate.dir/flags.make": "c80a9ded375b6093de2d7a29f98a006b49c40a475976ee3651726ef2d600218e",
+    "CMakeFiles/lie_cuda_hc_check_rng_candidate.dir/link.txt": "5aab7c29edac685846f795c0d4222957f7a0e02462535e45acaca32115d2483a",
+    "CMakeFiles/lie_cuda_hc_check_rng_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_hc_check_rng_contract.dir/link.txt": "4d6445f7dbcaa2aecbf012391f525744a844a4812e9e8fb61167768d17acd2b2",
+    "CMakeFiles/lie_cuda_hc_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_hc_contract.dir/link.txt": "c05d3841aa70513385fe49fba43bb5cbb492dc44f8c2f9b7ba8e18ef660fdd3e",
+    "CMakeFiles/lie_cuda_hc_prefill_candidate.dir/flags.make": "8bea49409106a60e10554330c50af51f26ec13e70bccebb77f00edc1be88fe07",
+    "CMakeFiles/lie_cuda_hc_prefill_candidate.dir/link.txt": "2f2ec439a125a7fbd63d6abd7e334391488aa2ed53cb9747f15791af6b70ccab",
+    "CMakeFiles/lie_cuda_hc_prefill_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_hc_prefill_contract.dir/link.txt": "61fee2b4bedb8d5ca38b50bab8ce29f4edebbf2a97d35cebc88add3e77c2e0dd",
+    "CMakeFiles/lie_cuda_hc_prompt.dir/flags.make": "925c3b05e849aa79c357533790d168a1dbf32464f32881efd6906ab8096dc1d3",
+    "CMakeFiles/lie_cuda_hc_prompt.dir/link.txt": "ac3990fc996fb566a94692bdf387ea4a92dac25b004a9d61836269332447fbf8",
+    "CMakeFiles/lie_cuda_hc_prompt_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_hc_prompt_contract.dir/link.txt": "f92682970ddf31817a5035a4b2e034a58f0445199d5369433127aee94b54162d",
+    "CMakeFiles/lie_cuda_hc_write_norm.dir/flags.make": "5c5d6562f56adcd8ed99b24a705edb76d3fcaab5db00b8dd1631eb6f9f8df966",
+    "CMakeFiles/lie_cuda_hc_write_norm.dir/link.txt": "d5b284a8afbe507adbae1f0640931143965b6b93685a472a2fb088b73d9691d2",
+    "CMakeFiles/lie_cuda_hc_write_norm_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_hc_write_norm_contract.dir/link.txt": "4c576b69f364e0e6fc6a2d48fb31fadbb99d3b8f804d1b5c2a8b0a1c6a2edf24",
+    "CMakeFiles/lie_cuda_head.dir/flags.make": "74894c658f07f28f141458bb464e712280fd939e884b8e1b558f2727b1b0aa2c",
+    "CMakeFiles/lie_cuda_head.dir/link.txt": "1cc1e9241f17696dff00b72ebbd7f4794b91334b6007f49eea421eddfb2e184e",
+    "CMakeFiles/lie_cuda_head_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_head_contract.dir/link.txt": "0d925b4ece87e7323edda0a39d09ee4282692f04513b8f898c3a942ddae80a6a",
+    "CMakeFiles/lie_cuda_linear.dir/flags.make": "dbe178e50769abd5369b64fa34b7230a757b5bd4da951c8f0d07f43daab09ce1",
+    "CMakeFiles/lie_cuda_linear.dir/link.txt": "81d820a99ca7c577795266667d435651641cd617e2634b1fc495825160617f7f",
+    "CMakeFiles/lie_cuda_linear_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_linear_contract.dir/link.txt": "ba0f2a80f0b25065f759d05a61b570e0dffeaff9356c90e184de36bbd6c37bc2",
+    "CMakeFiles/lie_cuda_linear_cycle.dir/flags.make": "8a293dbbc195e965552bc33d10a95b2d50781d9939c9083fbb943cbacca1f007",
+    "CMakeFiles/lie_cuda_linear_cycle.dir/link.txt": "67f269121249305055f4663900f40cb0f3c4c5d85c1c1b7299502ba1d3ebd3c8",
+    "CMakeFiles/lie_cuda_linear_cycle_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_linear_cycle_contract.dir/link.txt": "b0913924ac3eb61a5d37a4e6cf0d690167cfe6066f4fb3ce0b2c4d686a6b3756",
+    "CMakeFiles/lie_cuda_memory.dir/flags.make": "30ea6439956615a6f52ee2e4fc1043d1eab56f9c0aa948430c73df77b6442194",
+    "CMakeFiles/lie_cuda_memory.dir/link.txt": "389f5616d9f67e7d8e7d5f3b43d1ba35963a565373d0aa24a01bf56a539294c8",
+    "CMakeFiles/lie_cuda_memory.dir/src/cuda_memory.c.o": "f638f4070929b5233c59bbfa7fc07f68d0bcbbeb085788162f4854740986db54",
+    "CMakeFiles/lie_cuda_memory.dir/src/cuda_memory.c.o.d": "b12247fd5557abd5dec0f8674cc3501e89c8199da7a4db7d6ea6180eb51c0332",
+    "CMakeFiles/lie_cuda_memory_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_memory_contract.dir/link.txt": "aa745f93c17a598c8f6dffe3a10d15318b70da51f5c4d6bcf8450d5fc692955d",
+    "CMakeFiles/lie_cuda_memory_contract.dir/src/cuda_memory_contract.c.o": "4db2cffacb278cc0fda814d6a2e0158fe69667f5c5834a24375737696a4b4b52",
+    "CMakeFiles/lie_cuda_memory_contract.dir/src/cuda_memory_contract.c.o.d": "8a44ef4b1c44187f5e35c6b031b5ce4cb45d5aad6e3442ecdead96c9169fa225",
+    "CMakeFiles/lie_cuda_memory_live.dir/flags.make": "30ea6439956615a6f52ee2e4fc1043d1eab56f9c0aa948430c73df77b6442194",
+    "CMakeFiles/lie_cuda_memory_live.dir/link.txt": "1c7c730ee6ef2725c51c7afd58fba2a88c8d242891f7f428095731f078efa171",
+    "CMakeFiles/lie_cuda_moe.dir/flags.make": "ec57529013314799f1cc27448219aefac6dbdcfa258b5d4ebd4d1e69ea7db715",
+    "CMakeFiles/lie_cuda_moe.dir/link.txt": "d3be93ff1800f754f3a42e0fd53f676c8eb98fd288850596a645d75afa78b17a",
+    "CMakeFiles/lie_cuda_moe_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_moe_contract.dir/link.txt": "6ce0b39d699ff07349d5aeed3b7c264da712248acdc2b735470c7b35b8dcb97d",
+    "CMakeFiles/lie_cuda_moe_mixed.dir/flags.make": "925c3b05e849aa79c357533790d168a1dbf32464f32881efd6906ab8096dc1d3",
+    "CMakeFiles/lie_cuda_moe_mixed.dir/link.txt": "492dd3b4985834d95e1cccc2b7b988c5edbd636b354912c03abde90f30313118",
+    "CMakeFiles/lie_cuda_moe_mixed_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_moe_mixed_contract.dir/link.txt": "26125d3a3309af1ab2698ba85a2406d14cf227c36fa6830def6c8b9a6196d1e7",
+    "CMakeFiles/lie_cuda_mtp_input.dir/flags.make": "30ea6439956615a6f52ee2e4fc1043d1eab56f9c0aa948430c73df77b6442194",
+    "CMakeFiles/lie_cuda_mtp_input.dir/link.txt": "dd3d680fafc2cebddfcdd9858dc79b9688df05752a98040f0b591a5510bdda18",
+    "CMakeFiles/lie_cuda_mtp_input_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_mtp_input_contract.dir/link.txt": "27bf213c58c452fd83ef48a2e2f420070fc58576d33003e362f89de66946ebdb",
+    "CMakeFiles/lie_cuda_ple.dir/flags.make": "8ffc3e64fdbcd5329590f9607c09d0cd168dfc1b16ade04859bd14996d810abd",
+    "CMakeFiles/lie_cuda_ple.dir/link.txt": "b44e7d0655007eda644b41649df4627a3e6ff02bfe57fe28520f853ad258c68c",
+    "CMakeFiles/lie_cuda_ple_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_ple_contract.dir/link.txt": "7ad336638ef5efd62342c721440280a81e225f294089322abd01073e02da6678",
+    "CMakeFiles/lie_cuda_qmm.dir/flags.make": "cc963c1be603556304fe082a780cf5dd76b60a65ff6d7df8a0572cbe60bffef9",
+    "CMakeFiles/lie_cuda_qmm.dir/link.txt": "bd4052c56cafe8f3b1e4a6a4bad2931c9ec1d90ff20d135faa25356a449d054d",
+    "CMakeFiles/lie_cuda_qmm_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_qmm_contract.dir/link.txt": "d08c7a41e9653ad8170fc4053fad7294f1e1bcfa9bc28deea4167fbbd755debf",
+    "CMakeFiles/lie_cuda_qsa.dir/flags.make": "233dc1efb38e34cb17cfc3c0fc6e38c82e96a907454533fb47eb040a5e4af50a",
+    "CMakeFiles/lie_cuda_qsa.dir/link.txt": "650519584f1603f490d9dac2a614e5d57ca79ea0a79d3c1dd81c581be99c80fb",
+    "CMakeFiles/lie_cuda_qsa_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_qsa_contract.dir/link.txt": "47d5f3af48f937c22a95f0751603bd9c40aa439784b979487a1b912ecf1cf00f",
+    "CMakeFiles/lie_cuda_qwen_buffers.dir/flags.make": "1bb8d4b7d76a8bdb01654a65d14cbe20e926009d32eebf8d6648a2fc56f8670b",
+    "CMakeFiles/lie_cuda_qwen_buffers.dir/link.txt": "420e1d7718ef0020e52c19f37db691657bfef881bbfb6e36ba4d2b897a77ef64",
+    "CMakeFiles/lie_cuda_qwen_buffers_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_qwen_buffers_contract.dir/link.txt": "92b6b0229b4c736222ce5a6e8de747906472d5f917c342e510b846073011bec9",
+    "CMakeFiles/lie_cuda_qwen_collective.dir/flags.make": "8a2cdf1f12a24766377d7540a07dbdf7e8ed02150a5800e62bdab5b68da36d7e",
+    "CMakeFiles/lie_cuda_qwen_collective.dir/link.txt": "0cf79d365f9e0b595795d1c853803c766a5980fcc39fa162ae3ce5b8639a40a4",
+    "CMakeFiles/lie_cuda_qwen_cycle_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_qwen_cycle_contract.dir/link.txt": "3c98a0cab3b25030f135009ccf40c59f7de562d6a2c2fb912c53c0fbad16a1da",
+    "CMakeFiles/lie_cuda_qwen_execution.dir/flags.make": "30ea6439956615a6f52ee2e4fc1043d1eab56f9c0aa948430c73df77b6442194",
+    "CMakeFiles/lie_cuda_qwen_execution.dir/link.txt": "52caed8ef0f52664a285d9e5d29491950e800e5dc0c766a49c432244f5f4186c",
+    "CMakeFiles/lie_cuda_qwen_gdn.dir/flags.make": "925c3b05e849aa79c357533790d168a1dbf32464f32881efd6906ab8096dc1d3",
+    "CMakeFiles/lie_cuda_qwen_gdn.dir/link.txt": "c65e0728825f8557748288659e913b9091b5369fc309084d4440411b35f2643c",
+    "CMakeFiles/lie_cuda_qwen_gdn_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_qwen_gdn_contract.dir/link.txt": "28c384b053a5280818f0ddc6870cbfea5ea4a641fc59d4b7bd376faecbd7a0a3",
+    "CMakeFiles/lie_cuda_qwen_graph.dir/flags.make": "925c3b05e849aa79c357533790d168a1dbf32464f32881efd6906ab8096dc1d3",
+    "CMakeFiles/lie_cuda_qwen_graph.dir/link.txt": "cd1429498517799ed254ea9abe73f2e941d58c3c643ce0dea7f8e3f1d040c608",
+    "CMakeFiles/lie_cuda_qwen_graph_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_qwen_graph_contract.dir/link.txt": "36fa0fad8021b1b5e506947ce73994e1530f28565c2ba486eb27affef89dedb4",
+    "CMakeFiles/lie_cuda_qwen_session.dir/flags.make": "30ea6439956615a6f52ee2e4fc1043d1eab56f9c0aa948430c73df77b6442194",
+    "CMakeFiles/lie_cuda_qwen_session.dir/link.txt": "01254c951dcd3626364c34f61a2413d7a8d980ab123f2ee64e5cfa6afc98227f",
+    "CMakeFiles/lie_cuda_qwen_slots.dir/flags.make": "925c3b05e849aa79c357533790d168a1dbf32464f32881efd6906ab8096dc1d3",
+    "CMakeFiles/lie_cuda_qwen_slots.dir/link.txt": "e9ec2ebb7e9116b87f8885843a1e9fb03a637dd8673051353672f257f30b9c18",
+    "CMakeFiles/lie_cuda_qwen_slots_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_qwen_slots_contract.dir/link.txt": "9c42f1b69f0ef437137684640de129855f254a3365bbc4ffa7f37a31c140400a",
+    "CMakeFiles/lie_cuda_qwen_state.dir/flags.make": "30ea6439956615a6f52ee2e4fc1043d1eab56f9c0aa948430c73df77b6442194",
+    "CMakeFiles/lie_cuda_qwen_state.dir/link.txt": "4c1235790eab002e1925c033dd14b7102cea6024bf90ec4c09ab3f3f87fb1c4d",
+    "CMakeFiles/lie_cuda_qwen_state_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_qwen_state_contract.dir/link.txt": "448688567e761536f441cc9f8b683f34f6d13c426519467944612068aaa76ef4",
+    "CMakeFiles/lie_cuda_qwen_weights.dir/flags.make": "30ea6439956615a6f52ee2e4fc1043d1eab56f9c0aa948430c73df77b6442194",
+    "CMakeFiles/lie_cuda_qwen_weights.dir/link.txt": "a89604961130016d19ca3cf9057ed0dedfe57694751ff1959ebd3c8b6bfcff28",
+    "CMakeFiles/lie_cuda_reduce.dir/flags.make": "c9c7af9282bc9bd8699aa7a6a57df1f189f9c701a2931eb7a9ed0056a9db755a",
+    "CMakeFiles/lie_cuda_reduce.dir/kernels/cuda/reduce.cu.o": "d06d00dd78c19b4b2daa1b555f41ffc3ad29287f3dca155d763295f6e218da73",
+    "CMakeFiles/lie_cuda_reduce.dir/kernels/cuda/reduce.cu.o.d": "7bf230311192447c9d97fa316e720956caa2a9aad80f05308aaf354aa9573a3a",
+    "CMakeFiles/lie_cuda_reduce.dir/link.txt": "c4384bb099a7dff83570757d559bafd2347f0fac4f3b572cd4d8af9a4ea10aed",
+    "CMakeFiles/lie_cuda_reduce.dir/src/cuda_reduce.c.o": "266031fa154cd1f99acdde9f5163a8e75076339b25d6568e93fe99e158ab8657",
+    "CMakeFiles/lie_cuda_reduce.dir/src/cuda_reduce.c.o.d": "19298115481b78b02234e979ef5112b70d822f55528e532a14908225bbb40a84",
+    "CMakeFiles/lie_cuda_reduce_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_reduce_contract.dir/link.txt": "21bce4c49de21969302967f8be07a1920b659de239d8142e925dca7c565b5a98",
+    "CMakeFiles/lie_cuda_reduce_contract.dir/src/cuda_reduce_contract.c.o": "daaaf91168c4ce6a54a5dcfcbbedb3442587f21fd1fce401aed1280203d5232c",
+    "CMakeFiles/lie_cuda_reduce_contract.dir/src/cuda_reduce_contract.c.o.d": "700e45bb3762567e5efd4bf195b079f9e9a1c541db98ff6673115d5deda0f210",
+    "CMakeFiles/lie_cuda_reduce_geometry.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_reduce_geometry.dir/link.txt": "c91a4e69f05a34eb87e1d7ec5a435b3022659d0784b2c32a94cc12b314ada25c",
+    "CMakeFiles/lie_cuda_reduce_geometry.dir/src/cuda_reduce_geometry.c.o": "f659f3f9351c602b1ef373881d70c79c63d81246c5c17f5a5debf4311ecd30b3",
+    "CMakeFiles/lie_cuda_reduce_geometry.dir/src/cuda_reduce_geometry.c.o.d": "5e9657754a547dda62d223656d41e0bce048847508cba30bef84b4749f180d72",
+    "CMakeFiles/lie_cuda_rmsnorm.dir/flags.make": "b2f8fe711a2f4097548a8029325362a40fe074f7cd54e467212e2e9859f3b6b1",
+    "CMakeFiles/lie_cuda_rmsnorm.dir/link.txt": "6db4e08b029964cd74db06ce987a89a50f1a4ea9d8c6876187440e45412fd387",
+    "CMakeFiles/lie_cuda_rmsnorm_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_rmsnorm_contract.dir/link.txt": "f62b2370d1cd06658811fdc29df5d6c6ce3c238f2c2b0b9cd09a5f0356bb081e",
+    "CMakeFiles/lie_cuda_row_reduce.dir/flags.make": "30a221421977d0bdcad4c60a0c7b03ec5bbf3a109e4dc40ad411f040df5a1d02",
+    "CMakeFiles/lie_cuda_row_reduce.dir/kernels/cuda/row_reduce.cu.o": "e3ea92aa36ec9ba53ae78dda99f175a73b2aebe0234332b86a100885ca6879e1",
+    "CMakeFiles/lie_cuda_row_reduce.dir/kernels/cuda/row_reduce.cu.o.d": "86b1a83459255a792265f7a3ba5575ae16a76eb6f05fbf3ab13d962c8998079c",
+    "CMakeFiles/lie_cuda_row_reduce.dir/link.txt": "901f94e60de7270bc632b48a228b710bf119c63ad8a1bf50b1c9537f1eade291",
+    "CMakeFiles/lie_cuda_row_reduce.dir/src/cuda_row_reduce.c.o": "5ea7733df8d56c7a5e2d2a354f4fc21ff2b8f70ecdab525148c22a14b259d342",
+    "CMakeFiles/lie_cuda_row_reduce.dir/src/cuda_row_reduce.c.o.d": "a49ae9c015d6fb320e82433ce392d87dc3be38825421edf510bbbfcd506b5209",
+    "CMakeFiles/lie_cuda_row_reduce_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_row_reduce_contract.dir/link.txt": "8cc6764fc9ac0bfa3f74903008540058a8e0ab68475fc8a478be60f4ce35a506",
+    "CMakeFiles/lie_cuda_row_reduce_contract.dir/src/cuda_row_reduce_contract.c.o": "4b479c1ae11b03fb90d1e4a0e068c21b102f6509566c1bc533646ae6ce7d2e14",
+    "CMakeFiles/lie_cuda_row_reduce_contract.dir/src/cuda_row_reduce_contract.c.o.d": "2d654ab873720f90b63ab7dcb7d5324001a63477c03cbc458634c1b599663424",
+    "CMakeFiles/lie_cuda_sampling.dir/flags.make": "1d52d3fb4b46993256f1b13633d46fb38c949098dd73e9262d7b53751079c65b",
+    "CMakeFiles/lie_cuda_sampling.dir/link.txt": "565aa7acf4d9091cd00f9adfd6dcbbf74f936dda5b0a465869bcba5700c33c42",
+    "CMakeFiles/lie_cuda_sampling_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_sampling_contract.dir/link.txt": "84bcbbe2f17e37644268676eae177ccdb1da370c12e7685c161bd0cab10aeef9",
+    "CMakeFiles/lie_cuda_topk.dir/flags.make": "057034708b6972a4b107e8305efcc4a561604020bad63ea00236cf7104065451",
+    "CMakeFiles/lie_cuda_topk.dir/kernels/cuda/topk.cu.o": "267bda13f653d83f83115c717d1c3a6c585e1f6039b346075bf15c05168b7972",
+    "CMakeFiles/lie_cuda_topk.dir/kernels/cuda/topk.cu.o.d": "3f615998df864e053856baec7ebc17bad17af9423c36d15a48f83d4a30ca3cea",
+    "CMakeFiles/lie_cuda_topk.dir/link.txt": "577aa481af46c55364c8657ea147317b4dd1570944026542133e6c658f3002ae",
+    "CMakeFiles/lie_cuda_topk.dir/src/cuda_topk.c.o": "079c1e3e7abbc149f351ef9039a6a4338b87d34a57e8852edad1f1f6122c5e9d",
+    "CMakeFiles/lie_cuda_topk.dir/src/cuda_topk.c.o.d": "7bce5cc27e9607ee7c557c3e50a7ec2873d77b74f93e703bf1bbfd77e78eaec2",
+    "CMakeFiles/lie_cuda_topk_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_topk_contract.dir/link.txt": "d23dec04b7550ff42a1687996e1c5e41fb4e0b6a018fa650942303253c61b7d9",
+    "CMakeFiles/lie_cuda_topk_contract.dir/src/cuda_topk_contract.c.o": "d19731810bcfa11a35e7d438800b3ab04ff76c35137ad0cb1a7b63791c8cc0f2",
+    "CMakeFiles/lie_cuda_topk_contract.dir/src/cuda_topk_contract.c.o.d": "fe13930214a16a53eadd8efc7f82f4a067ef88a75d01731cad27c5df4ec96f00",
+    "CMakeFiles/lie_cuda_window_shift.dir/flags.make": "af4f51c5ccf13f3210e24b325c02795a379de8ae54e4ff60ac8f3f9a5b8f803e",
+    "CMakeFiles/lie_cuda_window_shift.dir/link.txt": "528a6672c90cf80dd5ebe9b45536c8fdece3a9597386ec9dbeb0b964eaa5906f",
+    "CMakeFiles/lie_cuda_window_shift_contract.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_cuda_window_shift_contract.dir/link.txt": "051bbd0d263ec9fad0330b52e5e90853b60415414cd8dd25ed81f2470fc1902b",
+    "CMakeFiles/lie_draft.dir/flags.make": "9073596fc6095e904d17988c9d053b52d9b56871c3a643dfbd0a3d2bc4324c22",
+    "CMakeFiles/lie_draft.dir/link.txt": "bf1c3a02baf8d7ab64f55c937baf4894da49031e1baaad533d3c55fab7c5d424",
+    "CMakeFiles/lie_draft.dir/src/draft_accept.c.o": "8261e61acbd5995d1cd47f0361951891a18a279960d494d1c2ef91cc953e938b",
+    "CMakeFiles/lie_draft.dir/src/draft_accept.c.o.d": "59b743b8c8caf17395f46ae4ad122a75a494dd6285e7206a783c280929c46510",
+    "CMakeFiles/lie_draft.dir/src/draft_chain.c.o": "4d205bdff3b86d8b07f32d49f61ee96ed77af613f53f54f0c4dedf99623bf04b",
+    "CMakeFiles/lie_draft.dir/src/draft_chain.c.o.d": "174f62a5ac5474db9ccde3b84f5e275e24ce78a705febcd538336d25f919186d",
+    "CMakeFiles/lie_draft.dir/src/draft_sampling.c.o": "fa364c44b748305a4e11f98555b36ce4a2b269d93420c62880e2221242abdd11",
+    "CMakeFiles/lie_draft.dir/src/draft_sampling.c.o.d": "355f6ef0a9d08c1aece8ddfb999e9b333d4b026d04b1ab648a939608672ce621",
+    "CMakeFiles/lie_draft.dir/src/sampling_groups.c.o": "ee2cb351b4e2b8b56b62342e818fe41b50723f9ab41d405c11b0fed05a78e01b",
+    "CMakeFiles/lie_draft.dir/src/sampling_groups.c.o.d": "0c1a9ead1a9bb0f1657b1e113925bcf21fcadbdf8baf0effc054188f8c7db18c",
+    "CMakeFiles/lie_flow.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_flow.dir/link.txt": "cb92ae5f781258d288f826db849800d8a4f32e01b91d5669ff1cd3432ede7b5c",
+    "CMakeFiles/lie_generation.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_generation.dir/link.txt": "d2cba690d553efe7887e96da18348699e0cbab60978678ffe6127a6fd5dc3600",
+    "CMakeFiles/lie_inference.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_inference.dir/link.txt": "0d2622a088d3192e7e7cce7886b481aa4492518c662b4677240adabd4f57f220",
+    "CMakeFiles/lie_io.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_io.dir/link.txt": "2b908b0b70924bf276949f753fe87d13190e311fb0ad9af7b809af1340621271",
+    "CMakeFiles/lie_io_pool.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_io_pool.dir/link.txt": "81bc2ac715a52e6d3516c7c2999d41be9e201c5f144f6c757970bb92f4caa0d6",
+    "CMakeFiles/lie_memory_gate.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_memory_gate.dir/link.txt": "c27c38fccc6af343daecddb078cd23292e575828e8254b14cc9261181b08710e",
+    "CMakeFiles/lie_memory_live.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_memory_live.dir/link.txt": "c94ce1e144bf95659c710d3ed8dd586e5ebf0dba4347db8feb69d966b401d69a",
+    "CMakeFiles/lie_memory_live_linux.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_memory_live_linux.dir/link.txt": "99e81d26b82f10dddcdc131576bd8f92c2ea0142b20a3ea4666cd90716e5cbf5",
+    "CMakeFiles/lie_pending_rows.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_pending_rows.dir/link.txt": "d1d09c2a31a23ecb785ec987e30ebeb35fe6826fb344bc701b432890964f390b",
+    "CMakeFiles/lie_prompt_policy.dir/flags.make": "9073596fc6095e904d17988c9d053b52d9b56871c3a643dfbd0a3d2bc4324c22",
+    "CMakeFiles/lie_prompt_policy.dir/link.txt": "02aeaf5510e01c97ea5b95501301c9c92acb31a5a3dfa9f80e7e253c75038ee4",
+    "CMakeFiles/lie_qwen_attn_weights.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_qwen_attn_weights.dir/link.txt": "ff9ee66ab79bf18c1bfa7fa71b41ae669e6181d55dbb8e5b2047ef269c12b329",
+    "CMakeFiles/lie_qwen_gdn_weights.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_qwen_gdn_weights.dir/link.txt": "13c72dc0dd300c8b0fa8aca8c5e3291d24a142d5c04f0d13e863c01f3c97cece",
+    "CMakeFiles/lie_qwen_hc_weights.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_qwen_hc_weights.dir/link.txt": "ef445f0f237cc8f5eee61e47840baccfb227ad8bfb3c8c3a984a728f97fa1f37",
+    "CMakeFiles/lie_qwen_io_weights.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_qwen_io_weights.dir/link.txt": "c83d782acfb92bb3d58c3f7bef035e99fc73ca922398414ca3c6a1a719be9b3e",
+    "CMakeFiles/lie_qwen_mlx_config.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_qwen_mlx_config.dir/link.txt": "32c0776b1b78b239715f677c48290abbeb2b7e7510361090fbc4b63e25573a9b",
+    "CMakeFiles/lie_qwen_model_weights.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_qwen_model_weights.dir/link.txt": "944cf2e95757a727e5b07a1dc835612c6cf55c4b059e7aafca26efeba5fe8fdd",
+    "CMakeFiles/lie_qwen_moe_weights.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_qwen_moe_weights.dir/link.txt": "be53a3f6ed1c30e3a5543de37b5f74e7cfb6fbe85be007d38326908435031831",
+    "CMakeFiles/lie_qwen_ple_io.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_qwen_ple_io.dir/link.txt": "d488c5da841003b07acc13489c2980fbad7791c4c7b049dbd132b88b9109879d",
+    "CMakeFiles/lie_qwen_ple_pipeline.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_qwen_ple_pipeline.dir/link.txt": "ecfe3ea9b082255d1d7209bbf1011f997d9d30abd4ebcadf91bdae80a5da78c8",
+    "CMakeFiles/lie_qwen_ple_weights.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_qwen_ple_weights.dir/link.txt": "d77bcd78878c6e6a25675dffdd542fe8a39938a262673a0d6bb6205002974610",
+    "CMakeFiles/lie_qwen_state.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_qwen_state.dir/link.txt": "9d0c2cc9903aae700b02b6abef6b41f5326d7d8b4a2be35255e2b23966eb84cc",
+    "CMakeFiles/lie_read_ahead.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_read_ahead.dir/link.txt": "59fe3a0b942e2df499373b0e5d61cca9d1f414051d8cad476e93b46dfc00dd26",
+    "CMakeFiles/lie_round.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_round.dir/link.txt": "a4edc532f2a25256c19257494dadb73fdca02b12277d8654cd085da0c2b2562f",
+    "CMakeFiles/lie_row_gather.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_row_gather.dir/link.txt": "e90ba2cfd39b3c8dd64a18b18b924a361b8ae735ccfbf9bdd457ac598d7fdbbe",
+    "CMakeFiles/lie_row_tables.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_row_tables.dir/link.txt": "31d5cc278b8b6f1874ee54ebcf3a25abab8ab35f2e85430b088a9d05c4a14612",
+    "CMakeFiles/lie_sampling.dir/flags.make": "9073596fc6095e904d17988c9d053b52d9b56871c3a643dfbd0a3d2bc4324c22",
+    "CMakeFiles/lie_sampling.dir/link.txt": "5fc1490a5bfb2e74b806bffe38982653180c5574b2564259c3503a10bc44b873",
+    "CMakeFiles/lie_sampling.dir/src/nucleus.c.o": "ae7c1f18e2b26d2f78e3c07f6fe5fb674935b03738f39d9becfa01893d22d9d3",
+    "CMakeFiles/lie_sampling.dir/src/nucleus.c.o.d": "3bd55046a0a4900af41be7638c93bbfa6f460ffbc9ddc6b1c938350c9a40ca23",
+    "CMakeFiles/lie_sampling.dir/src/sampling.c.o": "7c977bcf2b919609b2190a02f2be9850b56f0f4e7b165593cca9047ba54ef031",
+    "CMakeFiles/lie_sampling.dir/src/sampling.c.o.d": "d04e4153da76f1b43a392c63ab063ab50029fad24c1df9acd7a4f71619ee79ea",
+    "CMakeFiles/lie_state.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_state.dir/link.txt": "a53fbe0c17426cbd177f979c8152539e6fef7b6f6d3bf017ed5a94e23244ac92",
+    "CMakeFiles/lie_wake.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_wake.dir/link.txt": "2197504f8ef4477e2b021795bad6cb803ec7ef2e484a187255054c67456755b5",
+    "CMakeFiles/lie_weights.dir/flags.make": "95a3763e3c9d9a58307afceffc96ffe9a31f4ff909ec177b94288f287f6f8154",
+    "CMakeFiles/lie_weights.dir/link.txt": "f551a453ea857d4bb17483d5191289579910ae6aacfeefd639ab780a37f66c7b",
+    "CMakeFiles/synapse-lie-bench.dir/flags.make": "9ec4278c9f79a01183d3b0caeb95efaee035442baf7a0713996e6ec8fe187899",
+    "CMakeFiles/synapse-lie-bench.dir/link.txt": "938badcd0dbc0395be676e73e1f2018dfa5fb2990cff6b08f936477330cfb4db",
+    "liblie_cache_pool.a": "199695fef693c018987915b1ada0522a9bf9ea118ade112c6b0f467fe600b154",
+    "liblie_cuda_draft_packet.a": "9550a72b8411c10b26ab577b9a01db53efa83a0703203a6b1df3cca31e81dd58",
+    "liblie_cuda_draft_packet_contract.a": "b5e9f9fef497def808d43d1ce2d91e4b96822b76d50940eb0903c0e99f3313cd",
+    "liblie_cuda_memory.a": "4ebc71dc64ecc36a92fc506aff1388e499b1df5d77ecc91e624a025b48dea99e",
+    "liblie_cuda_memory_contract.a": "53d6ed15c1b554dc0738f88bf3f2c38bf010670a916bb1f1c15aede084d220d2",
+    "liblie_cuda_reduce.a": "936a754741a721d6bd33a8a4e84cda186871e49c0764440ca2080aea84016204",
+    "liblie_cuda_reduce_contract.a": "8e583b326325f3f18b02eb5cba36b56d3dcf0003652eecd2faa9767f3a5ee7e9",
+    "liblie_cuda_reduce_geometry.a": "f0cfd64f2ae13c5cea9a08a2fd0728407a599dbeda99e8f5fcb780e6806856fb",
+    "liblie_cuda_row_reduce.a": "e8086a49262153aa4655d9472a5704cb6fe8a2961cd53f60ec3ad8aeb7a1f195",
+    "liblie_cuda_row_reduce_contract.a": "c695d53ad35c2f032698ddfdd07f51d6bb62f2616cc2aee3781189a781a4f241",
+    "liblie_cuda_topk.a": "6b12aa5c72e3e31baba53d5118c94662856bfdae7a091bad0f936d94e03fa086",
+    "liblie_cuda_topk_contract.a": "fc35794e6278b7ec67d80558aca019d13355df686bd9df3e40f4fc98c770e029",
+    "liblie_draft.a": "d9851fe81f98016beef5029435cf867cff4eabaceb11287742daf029d7f02ea2",
+    "liblie_sampling.a": "12ab6823bca2f6970f7bfc21532d81e43e871403ef6a4e67263c2963c141bc48"
+  },
+  "source_parent": "c308b6f10156b8c2ff53e291fa0da9a769a4f091"
+}

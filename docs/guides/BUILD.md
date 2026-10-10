@@ -23,7 +23,7 @@ manager. Package names vary; CMake checks the dependencies below.
 | Dependency | Used by | Required when |
 | --- | --- | --- |
 | C17 compiler, CMake ≥ 3.21, Threads and libm | Shared engine and tools. | Always. |
-| Make and Ninja | Single-command GPU build. | `make strix-halo` or `make strix-point`. |
+| Make and Ninja | Single-command HIP build. | `make strix-halo` or `make strix-point`; Spark uses Make only. |
 | OpenSSL Crypto | State identity, integrity and KVC interchange. | Always. |
 | Zstandard | Lossless checkpoint blocks. | `LIE_CHECKPOINT_COMPRESSION=ON` (default). |
 | pkg-config, json-c and llhttp (`libllhttp.pc`) | HTTP parsing, protocol and tools. | Full build. |
@@ -33,6 +33,7 @@ manager. Package names vary; CMake checks the dependencies below.
 | C++20, ROCm/HIP, hipBLAS, hipBLASLt, rocBLAS and hipCUB/rocPRIM | Transitional GPU provider. | `LIE_GUFO_RUNTIME=ON`. |
 | ICU `uc` | Reusable C17 Unicode-set registry and UTF8 input decoding. | `LIE_UNICODE_ICU=ON` (default). |
 | ICU `i18n` and JPEG | Coupled provider components. | GPU provider build. |
+| ARM64 and CUDA 13+ with `nvcc` | DGX Spark SM 12.1 engine compilation. | `make spark`. |
 
 `libsynapse-core` is not currently a dependency. Source/archive verification
 uses CMake. All benchmark clients, CSV/JSON reports and SVG/PNG exports use C17.
@@ -63,6 +64,14 @@ the provider only after verifying source, build options, archives and GPU
 target. A changed provider gets a new build directory; old build and failure
 logs remain intact in `build/` and `evidence/`. Run logs and actual child exit
 codes are in `evidence/strix-halo-build/` or `evidence/strix-point-build/`.
+
+On a local DGX Spark shell, `make spark` configures `LIE_TARGET_PLATFORM=dgx-spark`
+and compiles the headless CUDA Qwen client for SM 12.1 into `build/spark/`.
+It records configure/build exits under `evidence/spark-build/`, does not execute
+the model, and does not build the HTTP server. The Antirez Q2 weight binding and
+HTTP backend integration are still in progress. CUDA compilation requires the
+existing CUDA 13+ toolkit; the target does not install dependencies. Remote
+builds remain subject to the coordination gate.
 
 The normal build omits the separate Gufo comparison executable. To build that
 control or select other CMake options, use the advanced recipe below.

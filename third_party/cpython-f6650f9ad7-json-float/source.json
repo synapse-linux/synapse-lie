@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "upstream": "python/cpython",
+  "commit": "f6650f9ad73359051f3e558c2431a109bc016664",
+  "created_utc": "2026-10-07T10:29:05.964790+00:00",
+  "files": {
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/python/cpython/f6650f9ad73359051f3e558c2431a109bc016664/LICENSE",
+      "bytes": 13936,
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    "Python/dtoa.c": {
+      "url": "https://raw.githubusercontent.com/python/cpython/f6650f9ad73359051f3e558c2431a109bc016664/Python/dtoa.c",
+      "bytes": 79568,
+      "sha256": "2072ee790e50a0caf134ec0227b549d11c38c8f8073694fdac824d08b5e63804"
+    },
+    "Python/pystrtod.c": {
+      "url": "https://raw.githubusercontent.com/python/cpython/f6650f9ad73359051f3e558c2431a109bc016664/Python/pystrtod.c",
+      "bytes": 41061,
+      "sha256": "ee2682937b45e61b707819e614d7581dc669a9cd0c5a2e097a0f675ac5a06f1a"
+    },
+    "Include/internal/pycore_dtoa.h": {
+      "url": "https://raw.githubusercontent.com/python/cpython/f6650f9ad73359051f3e558c2431a109bc016664/Include/internal/pycore_dtoa.h",
+      "bytes": 1626,
+      "sha256": "a67261c7187a02a6d2ef7fef8207acb85ce5906f4ee970f4f06822f695f489ad"
+    },
+    "Include/internal/pycore_pystate.h": {
+      "url": "https://raw.githubusercontent.com/python/cpython/f6650f9ad73359051f3e558c2431a109bc016664/Include/internal/pycore_pystate.h",
+      "bytes": 4982,
+      "sha256": "c06823811bf5dd3d84f40d6a087452da5915e3ad277afef2202c9e86e833ce00"
+    },
+    "Modules/_json.c": {
+      "url": "https://raw.githubusercontent.com/python/cpython/f6650f9ad73359051f3e558c2431a109bc016664/Modules/_json.c",
+      "bytes": 57033,
+      "sha256": "6a0eaa8a82a30d5e35b47bda64c0a9741924c0b925fa6a9445addb3a61a5b5b9"
+    },
+    "Include/pystrtod.h": {
+      "url": "https://raw.githubusercontent.com/python/cpython/f6650f9ad73359051f3e558c2431a109bc016664/Include/pystrtod.h",
+      "bytes": 1557,
+      "sha256": "8c8e9d1d279216f1c08f0aedac5de49a9b8852a3f838f21e298300e969474ef4"
+    },
+    "Include/pymath.h": {
+      "url": "https://raw.githubusercontent.com/python/cpython/f6650f9ad73359051f3e558c2431a109bc016664/Include/pymath.h",
+      "bytes": 1688,
+      "sha256": "eeea8396e1acd271ba83a568ba572ead47493e492ce998756fe1256bf917b3f9"
+    },
+    "Include/internal/pycore_pymath.h": {
+      "url": "https://raw.githubusercontent.com/python/cpython/f6650f9ad73359051f3e558c2431a109bc016664/Include/internal/pycore_pymath.h",
+      "bytes": 8600,
+      "sha256": "6dd3ea0f9a84bfa3a2eb0a2b7fa1af1dc8aadad3e74305e13f194a1586815376"
+    },
+    "Objects/floatobject.c": {
+      "url": "https://raw.githubusercontent.com/python/cpython/f6650f9ad73359051f3e558c2431a109bc016664/Objects/floatobject.c",
+      "bytes": 72465,
+      "sha256": "6bc6b846a56f2663a9acf6c0e7f528427756f2fc9e4a7046886c1a9ffd9340a6"
+    }
+  },
+  "complete": true,
+  "errors": [],
+  "scope": "Original CPython3.12.3 JSON shortest-number serialization; source only"
+}

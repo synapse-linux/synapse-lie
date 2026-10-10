@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-lie.hc-direct-upmix-exact.v1",
+  "date": "2026-10-10",
+  "scope": "Pinned TensorFold versus selected native CUDA HC up/mix; synthetic operand values only",
+  "host": "192.168.5.158",
+  "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "pinned_qmm_source_sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11",
+  "python_reference_script_sha256": "a2b4a30184462fb80b4914b7ecfe9a8da101b09ce621d310348efcd2893dfa0a",
+  "direct_comparator_source_sha256": "4872b1e3760333b3ed523a75c5cddce62e88ae4931ebb2a8ce7390968c6acfc2",
+  "reference_cubins": {
+    "rows_1": {
+      "triton_cache_key": "C7LHVYKWOHHL4LAN2ZB2SQM2XNWS52T6HKSJXYEEXSQ4X5QOSIQA",
+      "sha256": "a8656bbc392ad92aab979b02a8c61e17a41151823e28e64152a7ed79aeba68c2"
+    },
+    "rows_5": {
+      "triton_cache_key": "SQTNEY6NH3BRPN7HC5QORF7RQWFJ4MI2Z7EUCNNRQI76CQ6WZ7OQ",
+      "sha256": "90f98a6b6eca8aa4bbef4b0d6a433f4ee77be8f7ddfa71ecb01b2597f92aaf93"
+    }
+  },
+  "specialization": {
+    "n": 10240,
+    "k": 320,
+    "d": 2560,
+    "streams": 4,
+    "gpi": 2,
+    "rows": [1, 5],
+    "native_entry": "lie_hc_tiled::upmix<false,false>",
+    "reference_dynamic_shared_bytes": 8192
+  },
+  "repetitions_per_row_count": 3,
+  "python_reference": {
+    "supervisor_exit_code": 0,
+    "container_exit_code": 0,
+    "bit_drift_between_repetitions": false,
+    "command_log_sha256": "8775621d3ab3c5481e22419d1af310e1960531ea47298a4e3408e02309f120cf"
+  },
+  "direct_comparator": {
+    "build_exit_code": 0,
+    "run_exit_code": 0,
+    "mixed_bf16_bits_equal": true,
+    "mixed_group_sums_f32_bits_equal": true,
+    "rows_1_mixed_and_sums": [2560, 80],
+    "rows_5_mixed_and_sums": [12800, 400],
+    "bit_drift_between_repetitions": false,
+    "command_log_sha256": "e8d09ca107bdaffd15f136b07dbc31594dc42d44b53553a5024617b42bfa3409"
+  },
+  "local_raw_evidence": "evidence/hc-upmix-compare-20261010-r1/",
+  "local_reference_cubins": "evidence/hc-original-upmix-matched-cubins-20261010-r1/",
+  "closure": {
+    "container_removed": true,
+    "supervised_children_absent": true,
+    "postflight_gpu_compute_clients": 0,
+    "original_lease_reacquired_free": true,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "used_157": false
+  },
+  "qualified_boundary": "HC up/mix synthetic operands at rows 1 and 5",
+  "whole_hc_decode_accepted": false,
+  "performance_parity_accepted": false,
+  "roadmap_top_level_checked": 40,
+  "roadmap_top_level_open": 21
+}

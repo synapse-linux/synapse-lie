@@ -1,0 +1,173 @@
+{
+  "exit_code": 0,
+  "position": 65,
+  "ordinal": 1,
+  "output_ids": {
+    "native": [
+      1596,
+      1144
+    ],
+    "original_v061": [
+      1596,
+      1144
+    ]
+  },
+  "counts": {
+    "event": "capture_counts",
+    "hc": 194,
+    "ple": 2,
+    "gdn": 72,
+    "position": 65,
+    "vocab": 248320
+  },
+  "moe_dispatch": {
+    "event": "moe_capture",
+    "rows": 1,
+    "dims": 2560,
+    "width": 640,
+    "slots": 11,
+    "experts": 513,
+    "ordinal": 48,
+    "expert_prefill": 1,
+    "y_dtype": "bf16"
+  },
+  "computed_fields_compared": 897,
+  "exact_fields": 897,
+  "all_fields_exact": true,
+  "first_nonexact_moe_field": null,
+  "first_nonexact_hc": null,
+  "moe_comparison": {
+    "moe-000-x.bf16": {
+      "elements": 2560,
+      "exact_elements": 2560,
+      "exact": true,
+      "native_sha256": "05a19859927d4720fb62c5e4a1201cc8cd20c8210fb486b30a28d3a0247a3cfa",
+      "original_sha256": "05a19859927d4720fb62c5e4a1201cc8cd20c8210fb486b30a28d3a0247a3cfa"
+    },
+    "moe-000-logits.f32": {
+      "elements": 513,
+      "exact_elements": 513,
+      "exact": true,
+      "native_sha256": "70957e2b3456bd8a3698ac88d540d3d1b43802c9446f9b9a63dee99ed70f2619",
+      "original_sha256": "70957e2b3456bd8a3698ac88d540d3d1b43802c9446f9b9a63dee99ed70f2619"
+    },
+    "moe-000-picks.i32": {
+      "elements": 11,
+      "exact_elements": 11,
+      "exact": true,
+      "native_sha256": "f7b556b1901b44d917ae80ba18e6987a052dd4697c43f1eb593654ab597b2225",
+      "original_sha256": "f7b556b1901b44d917ae80ba18e6987a052dd4697c43f1eb593654ab597b2225"
+    },
+    "moe-000-weights.f32": {
+      "elements": 11,
+      "exact_elements": 11,
+      "exact": true,
+      "native_sha256": "3d8d70d00734cc4ce21103925541b10a457ff1f99c66c32befa7ed7e06f7668b",
+      "original_sha256": "3d8d70d00734cc4ce21103925541b10a457ff1f99c66c32befa7ed7e06f7668b"
+    },
+    "moe-000-act.bf16": {
+      "elements": 7040,
+      "exact_elements": 7040,
+      "exact": true,
+      "native_sha256": "5cd87fd1f1cbdc4be01b1ae450de3f87d5d0942ea75c586a6fdb063b057ee07b",
+      "original_sha256": "5cd87fd1f1cbdc4be01b1ae450de3f87d5d0942ea75c586a6fdb063b057ee07b"
+    },
+    "moe-000-y.bf16": {
+      "elements": 28160,
+      "exact_elements": 28160,
+      "exact": true,
+      "native_sha256": "e613b6cf7b91adb20b50ae96eb6c6cf0812602f224334f30430df9545233a124",
+      "original_sha256": "e613b6cf7b91adb20b50ae96eb6c6cf0812602f224334f30430df9545233a124"
+    },
+    "moe-wb-000-h.bf16": {
+      "elements": 10240,
+      "exact_elements": 10240,
+      "exact": true,
+      "native_sha256": "83b7b2d9301896cbfb11b53e6f702b3fae55156b33e4aaab2beadea3404f4fd4",
+      "original_sha256": "83b7b2d9301896cbfb11b53e6f702b3fae55156b33e4aaab2beadea3404f4fd4"
+    },
+    "moe-wb-000-inject.bf16": {
+      "elements": 4,
+      "exact_elements": 4,
+      "exact": true,
+      "native_sha256": "789e3b1fa7c0e379a466f6d5d1a67098a077843b826289eba9aea9326e06d9a8",
+      "original_sha256": "789e3b1fa7c0e379a466f6d5d1a67098a077843b826289eba9aea9326e06d9a8"
+    },
+    "moe-wb-000-hout.bf16": {
+      "elements": 10240,
+      "exact_elements": 10240,
+      "exact": true,
+      "native_sha256": "7325ed87b7fab77170920b66329a578626d2c42a561e4d62742e8d0103d19d83",
+      "original_sha256": "7325ed87b7fab77170920b66329a578626d2c42a561e4d62742e8d0103d19d83"
+    },
+    "moe-wb-000-pss.f32": {
+      "elements": 40,
+      "exact_elements": 40,
+      "exact": true,
+      "native_sha256": "729181ff80c2f7199813a08979274415fd4ab256008fd7babe43047dd22ed4f5",
+      "original_sha256": "729181ff80c2f7199813a08979274415fd4ab256008fd7babe43047dd22ed4f5"
+    }
+  },
+  "logits_comparison": {
+    "elements": 248320,
+    "exact_elements": 248320,
+    "exact": true,
+    "max_abs": 0.0,
+    "rms": 0.0,
+    "native_sha256": "48a8d84e7105b4086605bc0b9597a5d934f2a21f55574953cd2dee18a26e0dbb",
+    "original_sha256": "48a8d84e7105b4086605bc0b9597a5d934f2a21f55574953cd2dee18a26e0dbb",
+    "selected_tokens": [
+      {
+        "token": 1144,
+        "native": 24.75,
+        "original": 24.75
+      }
+    ],
+    "native_top20": [
+      1144,
+      513,
+      599,
+      1902,
+      1220,
+      1132,
+      2582,
+      998,
+      628,
+      1467,
+      1066,
+      1381,
+      14235,
+      4221,
+      1318,
+      4021,
+      4777,
+      1156,
+      1990,
+      22916
+    ],
+    "original_top20": [
+      1144,
+      513,
+      599,
+      1902,
+      1220,
+      1132,
+      2582,
+      998,
+      628,
+      1467,
+      1066,
+      1381,
+      14235,
+      4221,
+      1318,
+      4021,
+      4777,
+      1156,
+      1990,
+      22916
+    ]
+  },
+  "retained_decode_changed_fields": 859,
+  "historical_decode_comparison_scope": "Historical wrong-dispatch witnesses retained; corrected policy can change native fields. Fresh unchanged v0.6.1 remains authority."
+}

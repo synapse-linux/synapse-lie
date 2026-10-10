@@ -1,0 +1,125 @@
+{
+  "started_ns": 1791023501535047758,
+  "supervisor": {
+    "pid": 378956,
+    "start_ticks": 72005004,
+    "group": 378956,
+    "parent": 378955,
+    "state": "R"
+  },
+  "authorization": "Owner authorizes dedicated .158 experiments and pinned TensorFold stop/restore; complete path baseline before conversion",
+  "source_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/39d6a2b094e6993b",
+  "executable_sha256": "06124aa3e80c074c8932dee0b1e821dc6054672d44b0f3e05dab3b43faab01b0",
+  "driver_sha256": "226144ceb9adc7d44bde16f6151e65d9752abc88c454e81b67fece7cf41071d3",
+  "scope": "Complete recipe-patched upstream path; 128K C1, fresh prefix, greedy AR, draft off; each arm one load and one completed measurement, no request warmup; upstream kernels warm at startup",
+  "arms": [
+    {
+      "name": "python-direct",
+      "command": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/39d6a2b094e6993b/tools/tensorfold-path-bench.py",
+        "--root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/39d6a2b094e6993b",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--tokens",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-path-long-r1/131072.tokens",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-path-long-r1/python-direct.jsonl",
+        "--context",
+        "262144",
+        "--slots",
+        "5",
+        "--depth",
+        "6",
+        "--concurrency",
+        "1",
+        "--output-tokens",
+        "32",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--temperature",
+        "0",
+        "--top-k",
+        "20",
+        "--top-p",
+        ".95",
+        "--seed",
+        "1234"
+      ],
+      "exit_code": 125
+    }
+  ],
+  "errors": [
+    {
+      "phase": "prepare-or-run",
+      "type": "RuntimeError",
+      "message": "Complete-path model arm failed: python-direct"
+    }
+  ],
+  "restored": true,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "reference_before": {
+    "pid": 350162,
+    "start_ticks": 71932520,
+    "group": 350162,
+    "parent": 350138,
+    "state": "S"
+  },
+  "prompt_sha256_i32_le": "5c9e6a9f230b5311c0f68891bbfbf342788a01c9cfbfc25aea8aa36e749ecda1",
+  "environment": {
+    "TENSORFOLD_PREFILL_ROWS": "2048",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LC_ALL": "C",
+    "MAX_JOBS": "2",
+    "TORCH_EXTENSIONS_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/torch",
+    "TRITON_CACHE_DIR": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton"
+  },
+  "mounts": [
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/39d6a2b094e6993b",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/39d6a2b094e6993b",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-path-r1/release",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/tensorfold-path-r1/release",
+      false
+    ],
+    [
+      "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+      "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP",
+      false
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-path-long-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-path-long-r1",
+      true
+    ],
+    [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1",
+      true
+    ]
+  ],
+  "reference_after": {
+    "pid": 382238,
+    "start_ticks": 72024797,
+    "group": 382238,
+    "parent": 382214,
+    "state": "S"
+  },
+  "ended_ns": 1791023842665881074,
+  "signals": [],
+  "exit_code": 125
+}

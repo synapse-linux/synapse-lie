@@ -1,0 +1,77 @@
+{
+  "scope": "One fresh native admission trial versus retained same-input native/original controls; unchanged greedy IDs, observational timings only",
+  "algorithmic_parity_accepted": false,
+  "performance_parity_accepted": false,
+  "cases": {
+    "native_previous": {
+      "path": "evidence/collective-model-r1/collected/raw/native.jsonl",
+      "sha256": "994b3c07495c04a76cd94a48cc2394af2478add8f196fb00bf6e349efb4c7355",
+      "prompt_tokens": 8192,
+      "output_tokens": 256,
+      "ttft_ns": 3566922666,
+      "prompt_to_sample_tps": 2296.657586127773,
+      "inter_output_ns": 12039563711,
+      "inter_output_tps": 21.180169491276345,
+      "interval_median_ns": 46685523,
+      "run_status": 0,
+      "admission": null,
+      "prefill_window_ns": 3556647847,
+      "decode_window_ns": 11997196213,
+      "physical_positions": 262144
+    },
+    "native_admission": {
+      "path": "evidence/collective-admission-model-r1/collected/raw/native.jsonl",
+      "sha256": "059e403e47b6620a12d57989f4c8a3c5fcd222323a9dea01c19c4462b00f2287",
+      "prompt_tokens": 8192,
+      "output_tokens": 256,
+      "ttft_ns": 3542599066,
+      "prompt_to_sample_tps": 2312.4265115469884,
+      "inter_output_ns": 11310816665,
+      "inter_output_tps": 22.544791198770614,
+      "interval_median_ns": 44927353,
+      "run_status": 0,
+      "admission": {
+        "policy": "original-cache-policy",
+        "room_bytes": 41227132928,
+        "reserve_bytes": 2147483648,
+        "held_bytes": 0,
+        "peak_held_bytes": 295206912,
+        "waits": 0,
+        "ends": 0,
+        "free_slots": 5,
+        "peak_capacity": 16384
+      },
+      "prefill_window_ns": 3528840206,
+      "decode_window_ns": 11271700492,
+      "physical_positions": 262151
+    },
+    "original_retained": {
+      "path": "evidence/collective-original-r1/collected/raw/original.jsonl",
+      "sha256": "7a5e961078a8f8c7b90555508d6cf37f29d67c8f76d694e1966adda0745490bb",
+      "prompt_tokens": 8192,
+      "output_tokens": 256,
+      "ttft_ns": 3008634122,
+      "prompt_to_sample_tps": 2722.830250477363,
+      "inter_output_ns": 7703847296,
+      "inter_output_tps": 33.100344568408225,
+      "interval_median_ns": 29861139,
+      "upstream_stats": {
+        "prefill_s": 2.4913,
+        "decode_s": 7.6988,
+        "rounds": 255,
+        "drafts": false,
+        "cached": 0,
+        "min_rows": 1,
+        "drafted": 0,
+        "accepted": 0
+      }
+    }
+  },
+  "same_native_prompt": true,
+  "output_ids_equal_original": true,
+  "output_ids_equal_previous_native": true,
+  "compared_outputs": 256,
+  "first_mismatch": null,
+  "prompt_to_sample_tps_change_percent": 0.6866032409211797,
+  "inter_output_tps_change_percent": 6.442921564231718
+}

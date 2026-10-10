@@ -1,0 +1,27 @@
+{
+  "scope": "Thresholded OS runtime trace; recorded pread calls only, buffered I/O including page cache. Thread sums are not wall time or physical SSD bandwidth. CUDA/OS tracing overhead included.",
+  "phases": {
+    "prefill": {
+      "elapsed_ns": 4179073824,
+      "recorded_pread_calls": 3589,
+      "read_threads": 16,
+      "peak_recorded_read_concurrency": 16,
+      "sum_pread_ns": 802201264,
+      "union_pread_ns": 83243440,
+      "pread_overlapping_kernel_ns": 28145728,
+      "pread_outside_kernel_ns": 55097712,
+      "max_pread_ns": 10697536
+    },
+    "decode": {
+      "elapsed_ns": 1149123872,
+      "recorded_pread_calls": 1487,
+      "read_threads": 16,
+      "peak_recorded_read_concurrency": 16,
+      "sum_pread_ns": 601932912,
+      "union_pread_ns": 56247392,
+      "pread_overlapping_kernel_ns": 9420688,
+      "pread_outside_kernel_ns": 46826704,
+      "max_pread_ns": 10381744
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "Actual sampled container qualification telemetry; not a model performance benchmark",
+  "samples": 38,
+  "gpu_peak_c": 52.0,
+  "acpitz_peak_c": 77.8,
+  "sampled_temperature_limit_violations": 0,
+  "firmware_margin_c_min": 10.0,
+  "arms_exit_codes": {
+    "build": 0,
+    "cpu-contract-ordinary": 0,
+    "cpu-contract-asan": 0,
+    "original-selfcheck": 0,
+    "equal-input-ordinary": 0,
+    "equal-input-asan": 0,
+    "equal-input-memcheck": 0,
+    "equal-input-initcheck": 0,
+    "equal-input-racecheck": 0,
+    "equal-input-synccheck": 0
+  },
+  "exit_code": 0
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T06:21:33.724812+00:00",
+  "source_parent": "e0e43377f7e5038e03c7120e734648c901ea7bb0",
+  "branch": "feature/dgx-spark",
+  "status": "functional-source-wip-unqualified",
+  "scope": [
+    "shared C17 accepted replay detach/attach ownership with nonwrapping serials",
+    "same-queue exact original GDN K/V/G/beta capture/restore for omitted/waiting cohorts",
+    "capture all resident sources before packed restoration in original decode order",
+    "normal all-selected/prompt-only path adds no preservation DEVICE submissions",
+    "budget/failure/resource accounting and State reset/restore/close retirement",
+    "device bench pending_replay observation and submitted copy counters"
+  ],
+  "source_archive": "evidence/pending-preservation-dev-r1/source-checkpoint-r1/manifest.json",
+  "source_archive_files": 21,
+  "commands": [
+    {
+      "record": "evidence/pending-preservation-dev-r1/source-format-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "source whitespace only"
+    },
+    {
+      "record": "evidence/pending-preservation-dev-r1/archive-source-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "persistent local source archive only"
+    }
+  ],
+  "failures": "evidence/pending-preservation-dev-r1/source-read-failures-r1.json",
+  "compiled": false,
+  "tests_run": false,
+  "test_source_prepared": true,
+  "sanitizers_run": false,
+  "cuda_sdk_build": false,
+  "device_bit_copy_accepted": false,
+  "device_math_accepted": false,
+  "model_state_logit_token_accepted": false,
+  "fault_pressure_accepted": false,
+  "performance_accepted": false,
+  "numerical_cuda_bodies_modified": false,
+  "upstream_fetched": false,
+  "model_hash_conversion_download": false,
+  "sequencing": "Complete remaining functional blocks, grouped build/control/lifetime/metric/sanitizer checks, integrated original-weight GPU, matched repeated performance, Terminal Bench last.",
+  "remaining": [
+    "concrete optional grammar/logprob/copy providers",
+    "single-engine/unmapped/configurable-head branches",
+    "grouped checks for new source plus preceding unqualified prompt/prefix/warm/config/statistics blocks",
+    "coherent installed SDK/vendor build",
+    "actual bit preservation, wait/rejoin and pressure/fault/drain acceptance",
+    "integrated original-weight State/logit/token parity and matched repeated performance",
+    "Terminal Bench last"
+  ],
+  "own_remote_state": {
+    "jobs": [],
+    "builds": [],
+    "clients": [],
+    "live_handles": [],
+    "leases": [],
+    "windows": [],
+    "waiters": [],
+    "reservations": []
+  },
+  "notes": [
+    "No build/test/sanitizer/benchmark campaign in this functional source block.",
+    "Operand preservation extends waiting-context lifetime; it does not claim identical behavior to unsafe overwritten upstream banks.",
+    "Potential original waiting-bank limitation is source-derived, not a reproduced GPU failure.",
+    "CPU fixture changes check metadata/symbolic loan/queue control only; DEVICE payload is not dereferenced.",
+    "Extra waiting loans can affect memory fit; this remains an explicit qualification gate.",
+    "All frozen source/license bytes and CUDA numerical bodies remain unchanged.",
+    "Receipt follows the21-file archive and is not self-hashed within it."
+  ]
+}

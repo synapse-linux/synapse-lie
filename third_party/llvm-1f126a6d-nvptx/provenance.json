@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "bytes": 15141,
+      "path": "third_party/llvm-1f126a6d-nvptx/llvm/LICENSE.TXT",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/llvm/LICENSE.TXT"
+    },
+    {
+      "bytes": 100387,
+      "path": "third_party/llvm-1f126a6d-nvptx/llvm/lib/Target/NVPTX/NVPTXInstrInfo.td",
+      "sha256": "ac0013dfe07f85775bdb3ca505697d36e0b3488eb8aeddfaaa69f271e10c82f7",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/llvm/lib/Target/NVPTX/NVPTXInstrInfo.td"
+    },
+    {
+      "bytes": 20604,
+      "path": "third_party/llvm-1f126a6d-nvptx/mlir/lib/Conversion/MathToLLVM/MathToLLVM.cpp",
+      "sha256": "e9c49899fd517c455d80c0c68d018f857d0658baf28f6b27d8f2e364eea03bdd",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/mlir/lib/Conversion/MathToLLVM/MathToLLVM.cpp"
+    },
+    {
+      "bytes": 37735,
+      "path": "third_party/llvm-1f126a6d-nvptx/mlir/include/mlir/Dialect/Math/IR/MathOps.td",
+      "sha256": "3186f063976485ec46ebbf5385d535c9c87c254a155732670ea3d119c8c2b6ac",
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/1f126a6dea50d185c0781743a667390037ae88bd/mlir/include/mlir/Dialect/Math/IR/MathOps.td"
+    }
+  ],
+  "installed_nvidia_wheel_identity_established": false,
+  "pin_source": "https://github.com/triton-lang/triton/blob/f797708c0626e5f9840ca5b0a98790e2c7cb09ad/cmake/llvm-hash.txt",
+  "purpose": "Read-only pinned math/attribute/NVPTX instruction reference; not linked or executed",
+  "schema": 1,
+  "source_spdx": "Apache-2.0 WITH LLVM-exception",
+  "upstream_commit": "1f126a6dea50d185c0781743a667390037ae88bd",
+  "upstream_repository": "https://github.com/llvm/llvm-project.git"
+}

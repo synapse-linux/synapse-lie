@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "archive_sha256": "eaac09fca7617931eb3c49792f84d3323f8274f524dae44c2f6b4b69b5b14be9",
+  "archive_bytes": 3329164926,
+  "members_verified": 4865,
+  "uncompressed_bytes_verified": 4272648031,
+  "started_ns": 1791110252832501280,
+  "ended_ns": 1791110265464956286,
+  "scope": "Every archived raw member verified locally, without extraction or model forward"
+}

@@ -1,0 +1,7 @@
+{
+  "samples": 585,
+  "gpu_peak_c": 76.0,
+  "acpi_peak_c": 86.9,
+  "minimum_firmware_margin_c": 10.0,
+  "violations": 0
+}

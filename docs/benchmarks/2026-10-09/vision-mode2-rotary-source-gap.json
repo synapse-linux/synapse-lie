@@ -1,0 +1,21 @@
+{
+  "schema": "synapse-lie.vision-mode2-rotary-source-gap.v1",
+  "date": "2026-10-09",
+  "scope": "Read-only source handoff to the separately owned vision fork; not selected by the text-only MODE0 baseline",
+  "original_source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "source_sha256": {
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/image_rows.py": "43122f4b5b9a309a7625b3a3f2cdcf7622374b3ddedc7db186bf44b5b8536422",
+    "kernels/cuda/attn_prep.cu": "03093b742c0bc6d0bb7b30cb91c9d5e6e86d8d189e3b9d925963eac05115412d",
+    "kernels/cuda/qsa_score.cu": "7f4d8eae528efcdcd677bde53b192cbdc0d828babc245b7b27f1a7080bf8deb1",
+    "src/cuda_attn_prep_contract.c": "0d4f5eac5dbf80b6dff871a13e50c03a5b915d914ca65684088933ab928437b8",
+    "src/cuda_qsa_score_contract.c": "f860e877781aae190b9155372bbc8d72675e3ba5833fda715a22d55688e8ea22"
+  },
+  "original_mode2": "Use image t/h/w while pos < length; otherwise use pos + DELTA",
+  "current_mode2_preparation": "Always load a.rope[pos*3+i]; contract requires no delta span",
+  "current_mode2_pooling": "Always load a.rope[first*3+i]; contract requires no delta span",
+  "equivalent_suffix_coordinate_binding_found": false,
+  "runtime_effect_verified": false,
+  "gpu_run": false,
+  "vision_code_changed": false,
+  "handoff_thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+}

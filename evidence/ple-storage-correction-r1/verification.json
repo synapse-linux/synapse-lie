@@ -1,0 +1,68 @@
+{
+  "schema": "synapse-lie.local-source-verification.v1",
+  "scope": "PLE storage CLI default, parser fixture and historical receipt correction; no GPU or model run",
+  "commands": [
+    {
+      "command": "cc -std=c17 -Wall -Wextra -Werror -fsyntax-only -D_GNU_SOURCE -DLIE_SESSION_STUB -Iinclude -Isrc tools/cuda-bench.c",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -m json.tool docs/benchmarks/2026-10-09/mlx-current-original-group-464292c4.json >/dev/null; python3 -m json.tool docs/benchmarks/2026-10-09/mlx-current-original-long-464292c4.json >/dev/null",
+      "exit_codes": [0, 0]
+    },
+    {
+      "command": "cmake --build build/collective-dev-r1 --target test-cuda-bench-owner -j2",
+      "exit_code": 2,
+      "phase": "before fixture repair",
+      "reason": "The pre-existing CUDA session stub lacked capture-mode and event API declarations used by cuda_memory.c"
+    },
+    {
+      "command": "cmake --build build/collective-san-r1 --target test-cuda-bench-owner -j2",
+      "exit_code": 2,
+      "phase": "before fixture repair",
+      "reason": "The pre-existing CUDA session stub lacked capture-mode and event API declarations used by cuda_memory.c"
+    },
+    {
+      "command": "cmake --build build/collective-dev-r1 --target test-cuda-bench-owner -j2",
+      "exit_code": 2,
+      "phase": "after stub repair, before link repair",
+      "reason": "The test target lacked the lie_original_artifacts library required by the included bench client"
+    },
+    {
+      "command": "cmake --build build/collective-san-r1 --target test-cuda-bench-owner -j2",
+      "exit_code": 2,
+      "phase": "after stub repair, before link repair",
+      "reason": "The test target lacked the lie_original_artifacts library required by the included bench client"
+    },
+    {
+      "command": "cmake --build build/collective-dev-r1 --target test-cuda-bench-owner -j2",
+      "exit_code": 0,
+      "phase": "final"
+    },
+    {
+      "command": "cmake --build build/collective-san-r1 --target test-cuda-bench-owner -j2",
+      "exit_code": 0,
+      "phase": "final"
+    },
+    {
+      "command": "ctest --test-dir build/collective-dev-r1 --output-on-failure -R '^cuda-bench-owner-cpu$'",
+      "exit_code": 0,
+      "tests_passed": 1
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=1 ctest --test-dir build/collective-san-r1 --output-on-failure -R '^cuda-bench-owner-cpu$'",
+      "exit_code": 8,
+      "reason": "LeakSanitizer fatal environment error: ptrace is unavailable here; its diagnostic says it requires ptrace_scope to be disabled"
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/collective-san-r1 --output-on-failure -R '^cuda-bench-owner-cpu$'",
+      "exit_code": 0,
+      "tests_passed": 1,
+      "limitation": "ASan and UBSan ran; LeakSanitizer was disabled because ptrace is unavailable in this environment"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ]
+}

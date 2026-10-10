@@ -1,0 +1,55 @@
+{
+  "complete_conversion_accepted": false,
+  "complete_model_qualified": false,
+  "gpu_model_forward": false,
+  "integration_checkpoint": "0f432ee",
+  "model_comparison": {
+    "admitted": false,
+    "attempt": "native-qwen-cycle-model-parity-r1",
+    "capsule": "49ca6569390cd557",
+    "device_token_status_records": 256,
+    "expected_fields": 984,
+    "full_bf16_vocab_rows": 256,
+    "includes_final_pending_state": true
+  },
+  "performance_accepted": false,
+  "performance_comparison": {
+    "admitted": false,
+    "attempt": "native-qwen-cycle-performance-r1",
+    "capsule": "d54dc8a22fb74c72",
+    "capture_enabled": false,
+    "concurrency": 1,
+    "drafts": false,
+    "kv_bits": 8,
+    "native_io_workers": 16,
+    "output_tokens": 256,
+    "physical_prompt_tokens": 131072,
+    "repetitions": 3,
+    "warmups": 1
+  },
+  "proof_sha256": {
+    "evidence/dgx-qwen-cycle-model-parity-upload-r1-final/source.json": "82d2e0a5d5860d021af94d580e0705adb5a98f925cf63ae7aaa114d6018431ca",
+    "evidence/dgx-qwen-cycle-model-status-r2-15/status-stdout.log": "ccffba8c30b38c4be4a34e4c4060804afa2de88b8afdacd7768466dbd5980a5c",
+    "evidence/dgx-qwen-cycle-performance-upload-r1/source.json": "d9bad9723fd6e303011e9bbee6094581952a70c4f66df22fe38962a25a233db4",
+    "evidence/qwen-cycle-integration-model-controllers-r2/result.json": "d42aa23ce777b7d988fed57ca6793dbde8de604f5d21202cc559dc3ffddeee4a"
+  },
+  "reactive_speedup_established": false,
+  "scope": "Source-bound preparation only; full CUDA model build still active, no new GPU model or performance qualification",
+  "sdk_build": {
+    "attempt": "native-qwen-cycle-model-build-r2",
+    "phase": "active at this preparation",
+    "supervisor": {
+      "pid": 3851418,
+      "same_identity": true,
+      "start_ticks": 88822505,
+      "state": "S"
+    }
+  },
+  "source_sha256": {
+    "tests/cuda_qwen_cycle_model_capture.c": "4baea736c7e936b76c3ea82e4c4d1874bbe920a48a0709971e16df24284b510a",
+    "tools/dgx-parity-remote.py": "bf22372dcdacd6876c2fe126c633e2e87bd9d75089d5b35acb9fa3f2852b83b2",
+    "tools/tensorfold-v061/capture-original-cycle-state-logits.py": "e53957b6fc758722ece43890358f251faa96e226a48c5cb37ed14d7233707388",
+    "tools/tensorfold-v061/run-qwen-cycle-model-parity.py": "8bf0dede3e5e6e2d03584cca6dbb016a14089abbc3bafc72a0e043b38cfce067",
+    "tools/tensorfold-v061/run-qwen-cycle-performance.py": "11ef046bda94f9e6a4ee3f4ab66e78fdcd8afcb2ed44afebf514f1e0daa69542"
+  }
+}

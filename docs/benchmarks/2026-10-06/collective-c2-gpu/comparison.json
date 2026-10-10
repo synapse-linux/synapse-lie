@@ -1,0 +1,160 @@
+{
+  "scope": "Single native3f242 and unchanged original TensorFold v0.6.1 C2 observations; identical greedy outputs, differing startup/cache histories",
+  "prompt_tokens_per_request": 8192,
+  "output_tokens_per_request": 256,
+  "concurrency": 2,
+  "logical_context": 262144,
+  "physical_context": 262151,
+  "common_interval_definition": "start=max(first output timestamps), end=min(last output timestamps); sum counts(start < token_ns <= end)/(end-start)",
+  "common_interval_scope": "Excludes prefill and final solo tail; original sequential callback and native cohort timestamps retain actual boundary counts",
+  "prefill_definition": "16384 prompt tokens/max(first output timestamps), measured from common generation clock through sampling",
+  "whole_generation_definition": "512 output tokens/generation wall time, including both prefills and final solo tail, excluding loading/startup",
+  "request_order": "Original request1 reaches first output first; native request0 does. Per-request IDs match; first/second join roles differ.",
+  "output_ids_equal": true,
+  "compared_outputs": 512,
+  "cases": {
+    "native": {
+      "common_active_decode": {
+        "start_ns": 7153181746,
+        "end_ns": 17154281188,
+        "duration_ns": 10001099442,
+        "outputs_after_start_through_end": [
+          251,
+          251
+        ],
+        "aggregate_tps": 50.19448140789719
+      },
+      "cumulative_prefill_to_last_first_output_tps": 2290.4492828190473,
+      "whole_generation_ns": 17285601712,
+      "whole_generation_output_tps": 29.620027612030402,
+      "requests": [
+        {
+          "request": 0,
+          "first_output_ns": 3536775806,
+          "last_output_ns": 17154281188,
+          "prompt_to_first_output_tps": 2316.2338947531243,
+          "inter_output_tps": 18.725896766456664,
+          "output_ids_sha256": "b9e7383dd48197ab0574d307fca37de350e7d498ce7ccefc2d3aef8c99cf5d4b"
+        },
+        {
+          "request": 1,
+          "first_output_ns": 7153181746,
+          "last_output_ns": 17284309842,
+          "prompt_to_first_output_tps": 1145.2246414095237,
+          "inter_output_tps": 25.169951221984824,
+          "output_ids_sha256": "b9e7383dd48197ab0574d307fca37de350e7d498ce7ccefc2d3aef8c99cf5d4b"
+        }
+      ]
+    },
+    "original": {
+      "common_active_decode": {
+        "start_ns": 6196977459,
+        "end_ns": 16400895697,
+        "duration_ns": 10203918238,
+        "outputs_after_start_through_end": [
+          251,
+          252
+        ],
+        "aggregate_tps": 49.294789341490215
+      },
+      "cumulative_prefill_to_last_first_output_tps": 2643.869549050106,
+      "whole_generation_ns": 16526612508,
+      "whole_generation_output_tps": 30.98033548933015,
+      "requests": [
+        {
+          "request": 0,
+          "first_output_ns": 6196977459,
+          "last_output_ns": 16521728513,
+          "prompt_to_first_output_tps": 1321.934774525053,
+          "inter_output_tps": 24.697932053403676,
+          "output_ids_sha256": "b9e7383dd48197ab0574d307fca37de350e7d498ce7ccefc2d3aef8c99cf5d4b"
+        },
+        {
+          "request": 1,
+          "first_output_ns": 3052435960,
+          "last_output_ns": 16400895697,
+          "prompt_to_first_output_tps": 2683.758187673821,
+          "inter_output_tps": 19.103327651592405,
+          "output_ids_sha256": "b9e7383dd48197ab0574d307fca37de350e7d498ce7ccefc2d3aef8c99cf5d4b"
+        }
+      ]
+    }
+  },
+  "native_vs_original_changes_percent": {
+    "common_active_decode_aggregate_tps": 1.8251261003964236,
+    "cumulative_prefill_to_last_first_output_tps": -13.367537984543754,
+    "whole_generation_output_tps": -4.390875230412695
+  },
+  "native_worker_observations": {
+    "gather_pool_started": 16,
+    "gather_pool_maximum": 16,
+    "direct_io_workers": 1,
+    "future_io_workers": 1,
+    "equal_retained_native_c1": true,
+    "compute_queue": "shared-ordered",
+    "inference_owner_count_from_core_contract": 1,
+    "raw_plan_io_workers_field_scope": "Direct I/O queue; CLI --io-workers16 configures the separate gather pool"
+  },
+  "native_submission_counters": {
+    "collective_rounds": 263,
+    "mixed_layers": 192,
+    "moe_launches": 12624
+  },
+  "native_admission": {
+    "policy": "original-cache-policy",
+    "room_bytes": 41285259264,
+    "reserve_bytes": 2147483648,
+    "held_bytes": 0,
+    "peak_held_bytes": 590413824,
+    "waits": 0,
+    "ends": 0,
+    "free_slots": 5,
+    "peak_capacity": 16384
+  },
+  "native_ple_read_ahead": {
+    "event": "ple_read_ahead",
+    "submitted": 267,
+    "hits": 6,
+    "misses": 261,
+    "duplicates": 0,
+    "evicted": 0,
+    "source_bytes": 27030400,
+    "staged_bytes": 27030400
+  },
+  "native_memory": {
+    "event": "native_memory",
+    "allocated_bytes": 0,
+    "reserved_bytes": 82382422016,
+    "peak_reserved_bytes": 82382422016,
+    "queue_pins": 0,
+    "failed": 0
+  },
+  "original_source": {
+    "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+    "source_version": "v0.6.1",
+    "patches": [
+      {
+        "path": "patches/0002-flash-next-v061.patch",
+        "sha256": "797af1d9df4dbee6e85f59fa2e5989cf9b1b645cdc6b739d17c0ccc064d058d8"
+      }
+    ],
+    "profile_id": "qwen38-flash-next-v061-spark-recipe",
+    "profile_environment": {
+      "TENSORFOLD_PREFILL_ROWS": "2048",
+      "TENSORFOLD_MTP_COPY": "1",
+      "TENSORFOLD_NO_UPDATE_CHECK": "1",
+      "TENSORFOLD_MEMORY_RESERVE_GIB": "2",
+      "TENSORFOLD_VISION_WORKSPACE_MIB": "0",
+      "TENSORFOLD_IMAGE_TOKENS": "16384",
+      "TENSORFOLD_VIDEO_TOKENS": "16384"
+    }
+  },
+  "startup_limit": "Original constructor retains synthetic MTP warm/cut; native has no equivalent startup. Both measured requests use draft=False/AR, with no user-request warmups.",
+  "algorithmic_parity_accepted": false,
+  "performance_parity_accepted": false,
+  "repeatability_accepted": false,
+  "reactive_speedup_accepted": false,
+  "full_state_logit_parity_accepted": false,
+  "stochastic_sampling_accepted": false
+}

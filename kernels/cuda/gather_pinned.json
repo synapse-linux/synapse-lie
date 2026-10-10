@@ -1,0 +1,96 @@
+{
+  "cuda_compiled": false,
+  "definitions": [
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "f8da6b17a31962de6cb4246a01be6aa2ff67c04fda06992f729de57670245872",
+      "needle": "template <typename Value>\nstruct DivMod",
+      "nvidia_section": false,
+      "original_sha256": "f8da6b17a31962de6cb4246a01be6aa2ff67c04fda06992f729de57670245872",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "a63416ddaa997a4a5be8ce4c28b8a285851669d773417d50ec3f0103fc2462b8",
+      "needle": "template <typename Value>\nstruct IntDivider",
+      "nvidia_section": false,
+      "original_sha256": "a63416ddaa997a4a5be8ce4c28b8a285851669d773417d50ec3f0103fc2462b8",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "dd1ec63e69ecd2eb0c2bf8bd30af09529fc3d1a4121ca20218d342c93ffa056e",
+      "needle": "template <>\nstruct IntDivider<unsigned int>",
+      "nvidia_section": false,
+      "original_sha256": "dd1ec63e69ecd2eb0c2bf8bd30af09529fc3d1a4121ca20218d342c93ffa056e",
+      "path": "aten/src/ATen/cuda/detail/IntegerDivider.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "4c1b8595a01367e21026a994aad4d8990f12d2bdb1faf3580600cc6cc626cc8c",
+      "needle": "template <int NARGS, typename index_t = uint32_t, bool signed_strides = false>",
+      "nvidia_section": false,
+      "original_sha256": "4c1b8595a01367e21026a994aad4d8990f12d2bdb1faf3580600cc6cc626cc8c",
+      "path": "aten/src/ATen/cuda/detail/OffsetCalculator.cuh"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "47a0ac6561f00c8a9d652268b840e14e1f841b6baa75f3534369c911746ab33f",
+      "needle": "constexpr uint32_t num_threads()",
+      "nvidia_section": true,
+      "original_sha256": "47a0ac6561f00c8a9d652268b840e14e1f841b6baa75f3534369c911746ab33f",
+      "path": "aten/src/ATen/native/cuda/thread_constants.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "5802e744406b032182dcaf2769809bfc8d024274928071dbc2076bad39b5ba4f",
+      "needle": "constexpr int thread_work_size()",
+      "nvidia_section": true,
+      "original_sha256": "5802e744406b032182dcaf2769809bfc8d024274928071dbc2076bad39b5ba4f",
+      "path": "aten/src/ATen/native/cuda/thread_constants.h"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "cef882f60c5896d3d6d73b74156690660d656a1e7397411e75003b5e544e4ab9",
+      "needle": "class TensorAssign {",
+      "nvidia_section": false,
+      "original_sha256": "cef882f60c5896d3d6d73b74156690660d656a1e7397411e75003b5e544e4ab9",
+      "path": "aten/src/ATen/native/cuda/ScatterGatherKernel.cu"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "e4fa25a20a7489f937602de24471d2430fa035979c9a039dc6a76c4b644af785",
+      "needle": "template <int N> struct alignas(N) OpaqueType",
+      "nvidia_section": false,
+      "original_sha256": "e4fa25a20a7489f937602de24471d2430fa035979c9a039dc6a76c4b644af785",
+      "path": "aten/src/ATen/native/cuda/ScatterGatherKernel.cu"
+    },
+    {
+      "kernel_guard_added": true,
+      "materialized_sha256": "bb868739fa7eb31e937ebe960b26b3f906f470cdcd0931460b1184675c4f0eab",
+      "needle": "template <int nt, int vt, typename func_t>\nC10_LAUNCH_BOUNDS_2(nt, vt)",
+      "nvidia_section": false,
+      "original_sha256": "1fa6cf5cec6474f0fd6d375311a47a1c3ed14f1612a13ac815c55d40397ea72b",
+      "path": "aten/src/ATen/native/cuda/ScatterGatherKernel.cu"
+    },
+    {
+      "kernel_guard_added": false,
+      "materialized_sha256": "cedf595248d323c33176f0921358e22575b5dd3e6c877355cd5c6896b1a2d511",
+      "needle": "auto loop = [=]C10_DEVICE(int i)",
+      "nvidia_section": false,
+      "original_sha256": "cedf595248d323c33176f0921358e22575b5dd3e6c877355cd5c6896b1a2d511",
+      "path": "aten/src/ATen/native/cuda/ScatterGatherKernel.cu"
+    }
+  ],
+  "gpu_arithmetic_tested": false,
+  "header_sha256": "3470e85eae76cdb3cf4aed7417cb780248efd3d689b4962f829569eac34ad37c",
+  "launch_bounds": [
+    128,
+    8
+  ],
+  "main_sampler_selected": false,
+  "schema": 1,
+  "scope": "NVIDIA contiguous last-dimension I64/BF16 gather",
+  "upstream_commit": "9186a08b2c12b534aa935ca92e3f94834939c06a",
+  "whole_algorithm_parity": false
+}

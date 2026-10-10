@@ -1,0 +1,72 @@
+{
+  "scope": "Nine current diagnostic attempts only; excludes collector default historical C-entry campaigns",
+  "attempts": {
+    "native-norm-order-r1": {
+      "observations": 18,
+      "gpu_peak_c": 43.0,
+      "acpi_peak_c": 53.4,
+      "minimum_gpu_firmware_margin_c": 52.0,
+      "violations": 0
+    },
+    "native-norm-inspect-r1": {
+      "observations": 7,
+      "gpu_peak_c": 41.0,
+      "acpi_peak_c": 44.7,
+      "minimum_gpu_firmware_margin_c": null,
+      "violations": 0
+    },
+    "native-hc-norm-r1": {
+      "observations": 51,
+      "gpu_peak_c": 45.0,
+      "acpi_peak_c": 59.3,
+      "minimum_gpu_firmware_margin_c": 51.0,
+      "violations": 0
+    },
+    "native-norm-order-r2": {
+      "observations": 17,
+      "gpu_peak_c": 43.0,
+      "acpi_peak_c": 51.8,
+      "minimum_gpu_firmware_margin_c": 52.0,
+      "violations": 0
+    },
+    "native-forward-norm-r1": {
+      "observations": 154,
+      "gpu_peak_c": 46.0,
+      "acpi_peak_c": 56.3,
+      "minimum_gpu_firmware_margin_c": 50.0,
+      "violations": 0
+    },
+    "original-forward-norm-r1": {
+      "observations": 111,
+      "gpu_peak_c": 52.0,
+      "acpi_peak_c": 60.2,
+      "minimum_gpu_firmware_margin_c": 41.0,
+      "violations": 0
+    },
+    "original-forward-norm-v061-r1": {
+      "observations": 25,
+      "gpu_peak_c": 49.0,
+      "acpi_peak_c": 58.7,
+      "minimum_gpu_firmware_margin_c": 29.0,
+      "violations": 0
+    },
+    "native-parity-prose-r1": {
+      "observations": 244,
+      "gpu_peak_c": 62.0,
+      "acpi_peak_c": 69.6,
+      "minimum_gpu_firmware_margin_c": 22.0,
+      "violations": 0
+    },
+    "native-decode-logits-r1": {
+      "observations": 182,
+      "gpu_peak_c": 50.0,
+      "acpi_peak_c": 60.5,
+      "minimum_gpu_firmware_margin_c": 25.0,
+      "violations": 0
+    }
+  },
+  "gpu_peak_c": 62.0,
+  "acpi_peak_c": 69.6,
+  "minimum_gpu_firmware_margin_c": 22.0,
+  "violations": 0
+}

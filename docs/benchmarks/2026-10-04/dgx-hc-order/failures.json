@@ -1,0 +1,64 @@
+{
+  "build_profile": {
+    "started_ns": 1791065319539328657,
+    "supervisor": {
+      "pid": 1275579,
+      "start_ticks": 76186830,
+      "group": 1275579,
+      "parent": 1275578,
+      "state": "R"
+    },
+    "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/dfec699310f87be5",
+    "scope": "Native HC operators and first original-weight HC on retained original GPU activations; no CPU model forward, full-model numerical or performance qualification",
+    "exit_code": 125,
+    "errors": [
+      {
+        "type": "RuntimeError",
+        "message": "Native HC qualification failed: build"
+      }
+    ],
+    "arms": [
+      {
+        "name": "build",
+        "exit_code": 1
+      }
+    ],
+    "lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+      "device": 66306,
+      "inode": 35395086
+    },
+    "source_files_verified": 369,
+    "retained_native_capture_failure": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-forward-diagnostic-r1",
+      "controller": 125,
+      "native": 3,
+      "reason": "Observer expected four PLE calls but original model has one; all 97 HC captures completed before this injected sampler failure"
+    },
+    "capture_files_verified": {
+      "original-activations/hc-000-h.bf16": "7306db13a7f22dc356907747a063ee529bcd99d789995e28efe1b0c08ffb861d",
+      "original-activations/hc-000-pss.f32": "99705bd76f916c32866b1c6e8e26f5c148d20a2e812904679e1a5d11e23c1bc3",
+      "original-activations/hc-000-normed.bf16": "96d307f09ca8b0bd849727d6fc0d420d5674931113d43b39256e04c0d9abf67c",
+      "original-activations/hc-000-norm_sums.f32": "86c1819cbe1714d1be230a5fe8074fd3d652fb25d5d9d871340c4572ebd0dd9b",
+      "original-activations/hc-000-down.bf16": "22a582388ba79bb3965f8462e8d48f83e1dabd8d73e003722b3a80a407162c6c",
+      "original-activations/hc-000-act.bf16": "f3de42f255635f0bede31630a52ae693be282629bad570edc036694b8e1a0331",
+      "original-activations/hc-000-act_sums.f32": "ac34c0dc9c8b5c4d748f6411c8fb44308ac3268af01f24b09f8125854c909368",
+      "original-activations/hc-000-inject.bf16": "1b60d692ec30e96491d4b931cd11214a084987168406b9f06b8015fb4d4d75a0",
+      "original-activations/hc-000-up.bf16": "51b7aee4dbc7675b45575da4e5cfd4ef3417c124c9eda9d08f72a29573260bf9",
+      "original-activations/hc-000-mixed.bf16": "8bb125bf0624e776aeeef7c88183715a52bfecf8e866d1a6722011672bb6937c",
+      "original-activations/hc-000-mix_sums.f32": "77d955fd70405dc6364f8bc0f0950bb438bde0a0fed1bf1a7c656eff2be23a87"
+    },
+    "reference_stopped": true,
+    "reference_configuration_preserved": true,
+    "gpu_free": true,
+    "ended_ns": 1791065321076666918
+  },
+  "host_introspection": {
+    "remote_exit_code": 1,
+    "local_dependent_parse_exit_code": 1,
+    "reason": "cuobjdump is installed in the pinned build image, not exposed on the remote host PATH; the redirected file is empty",
+    "gpu_work": false
+  },
+  "intermediate_capture_all_exact": false,
+  "intermediate_scope": "Native operators and PSS passed; downstream norm/HC fields still differed, so no full HC parity was claimed"
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "Independent native expert dispatch; CPU fixtures separate from GPU numeric captures and complete output/performance",
+  "first_decode_all_fields_exact": true,
+  "cpu_tests_per_mode": 8,
+  "cpu_modes": [
+    "Debug",
+    "ASan/UBSan",
+    "Release"
+  ],
+  "gpu_guard_cases_per_arm": 24,
+  "thermal": {
+    "native-moe-decode-r1": {
+      "gpu_peak_c": 59.0,
+      "acpi_peak_c": 59.7,
+      "minimum_gpu_firmware_margin_c": 25.0
+    },
+    "native-moe-policy-r1": {
+      "gpu_peak_c": 41.0,
+      "acpi_peak_c": 44.5,
+      "minimum_gpu_firmware_margin_c": null
+    },
+    "native-moe-policy-r2": {
+      "gpu_peak_c": 45.0,
+      "acpi_peak_c": 56.9,
+      "minimum_gpu_firmware_margin_c": 51.0
+    },
+    "native-moe-decode-r2": {
+      "gpu_peak_c": 63.0,
+      "acpi_peak_c": 60.1,
+      "minimum_gpu_firmware_margin_c": 45.0
+    },
+    "native-moe-parity-prose-r1": {
+      "gpu_peak_c": 63.0,
+      "acpi_peak_c": 70.4,
+      "minimum_gpu_firmware_margin_c": 33.0
+    }
+  },
+  "thermal_violations": [],
+  "reference_stopped": true,
+  "reactive_contracts_preserved": true,
+  "native_batching_and_production_provider_qualified": false,
+  "full_output_witnesses": 12,
+  "all_full_ids_equal": false,
+  "full_output_controller_exit": 125
+}

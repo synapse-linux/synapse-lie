@@ -1,0 +1,8 @@
+{
+  "capsule": "eac7166e7f21d30d",
+  "manifest": {
+    "tools/tensorfold-v061/collect-prefill-upmix.py": "4107ebaa7acf5dd6dc875905d2c900f3e31c15695f97d5143183d711db29fb00"
+  },
+  "archive_bytes": 3293,
+  "archive_sha256": "ea3b25fe6ee41ed4ff3533c8efafedf5f383979c40d68df5dcc76fe29ea94e74"
+}

@@ -1,0 +1,201 @@
+{
+  "C17_control_spdx": "MIT",
+  "actual_bindings": [
+    "original graph HC and mixer",
+    "serial/collective HC readout and final mixer",
+    "original buffer window binding",
+    "deferred writeback/guard topology"
+  ],
+  "base_commit": "27f29b7b5a0055158f065e4a82ddd63187e2fafc",
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "deferred": [
+    "Original/native implicit register layout and asynchronous staging correspondence",
+    "Actual generated instructions/math/resources/spills/hazards",
+    "HOST/sanitizer/SDK/model State/logit/token and branch/fault checks",
+    "Matched repeated cold/warm long-context PP/TG"
+  ],
+  "frontend_is_inference_baseline_prerequisite": false,
+  "historical_qualified_receipts_modified": false,
+  "internal_only_global_intermediates": [
+    "NORM_SUMS",
+    "UP"
+  ],
+  "kind": "manual_source_correspondence_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "new_BPE_WIP": "Preserved ignored local evidence; uncompiled/unselected/uncommitted as engine conversion",
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "numerical_spdx": "MIT AND Apache-2.0",
+  "original_bodies": [
+    "weights.hc",
+    "forward._readout/_readout_fused",
+    "qmm.tile_words/make_q4/stack_q4/_deq",
+    "qmm.hc_down/_qmm_hcdown/hc_upmix/_qmm_upmix"
+  ],
+  "original_source": [
+    {
+      "bytes": 18236,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/qmm.py",
+      "sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11"
+    },
+    {
+      "bytes": 26799,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/weights.py",
+      "sha256": "7d765c4106584ae688bec4f4ff6888e1defc1bf06689a1ee8dab48d21938a9e6"
+    },
+    {
+      "bytes": 31141,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/forward.py",
+      "sha256": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+    },
+    {
+      "bytes": 10723,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/weight_types.py",
+      "sha256": "41585ad8c4688d01f372f75c4495ad224d067fa0d66343a8ae9e2c1148fe1553"
+    }
+  ],
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "preserved": [
+    "Already resident tiled loading/ownership",
+    "Ordered PSS, inverse and BF16 normalization",
+    "Original selected GPI2 and 32 ordered down slices",
+    "Activation/injection and ascending-stream BF16 product/mix",
+    "Declared shared arenas and existing cp.async ring/barriers",
+    "Immutable guards, borrowed stream/span completion/drain",
+    "C17 reactive resources, credits, workers and State/KV contracts"
+  ],
+  "public_inactive_spans": "empty; C17 size and validation agree",
+  "representation": {
+    "MMA_B_column": "lane/4",
+    "MMA_B_first_K": "2*(lane%4)+16*k16",
+    "MMA_B_second_K": "first_K+8",
+    "N324_row_alignment_bytes": 8,
+    "N324_stride_bytes": 648,
+    "cold_fragment_permutation_in_selected_branch": false,
+    "down_parameter_producer": "Complete masked BF16 vector4; final four real columns and zero padded lanes",
+    "parameters": "[K/32,N] unpadded BF16",
+    "words": "[ceil(N/64),K/32,64,4] raw consecutive nibbles"
+  },
+  "retained_reference_targets": [
+    {
+      "bytes": 2474,
+      "path": "src/affine4_tiled.c",
+      "sha256": "599a7384cb736dbc2a217e6d7b94ded98c277896ae200d934903e3478da43452"
+    },
+    {
+      "bytes": 50651,
+      "path": "src/cuda_qwen_weight_prepare.c",
+      "sha256": "0cd3b1dc35e5d6534e2b69d2e1d4dc24246a51b4e0c609c1e2d802c0a3204bf0"
+    },
+    {
+      "bytes": 29214,
+      "path": "src/cuda_qwen_weight_loading.c",
+      "sha256": "307952772984eaa6480b0b6c5944b92a4a65791abc49298cf8a39be67319d2ae"
+    },
+    {
+      "bytes": 10603,
+      "path": "kernels/cuda/weight_pack.cu",
+      "sha256": "8c6f6181bfb1b6bac6a587044761fb772b3cd26349c249e8a1f414a602f5e911"
+    },
+    {
+      "bytes": 5847,
+      "path": "kernels/cuda/qmm_frag.cuh",
+      "sha256": "7d34ab1356f8062c26c154be12ea6b8e7b591785df48db6fa32af38a1cb5baf0"
+    },
+    {
+      "bytes": 5300,
+      "path": "kernels/cuda/bf16_vector.cuh",
+      "sha256": "ce1260c2639645151897f504ccae135af01b29a0140aefe611d1ba0b162209ef"
+    },
+    {
+      "bytes": 2267,
+      "path": "kernels/cuda/hc_reduce.cuh",
+      "sha256": "d1d426955028d46805de7fed8c32d8af073e6013184a9b98c710decc81c4e95e"
+    }
+  ],
+  "schema": 1,
+  "selection": {
+    "GPI": 2,
+    "dims": 2560,
+    "down_outputs": [
+      320,
+      324
+    ],
+    "down_parts": 32,
+    "low": 320,
+    "non_prefill": true,
+    "rows": [
+      1,
+      16
+    ],
+    "scope": "Selected original fused affine4 text decode; wider/plain/other-shape dispatch remains separate.",
+    "source_rows_or_grids_changed": false,
+    "streams": 4
+  },
+  "source_abi_change": "Append weight_layout to HC args and containing source structures; coherent HOST/CUDA rebuild required. Old binary objects incompatible.",
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "targets": [
+    {
+      "bytes": 139983,
+      "path": "CMakeLists.txt",
+      "sha256": "c1926b98439bea3dd9a2cf16949a065caa33f246371ee5d6617ec5eff09db5ae"
+    },
+    {
+      "bytes": 5118,
+      "path": "include/lie/cuda_hc.h",
+      "sha256": "cf2eb1bc59d490686b9dbcbde95ce9f627eb26cf8830971e3beff1bd9600b1a2"
+    },
+    {
+      "bytes": 11573,
+      "path": "include/lie/cuda_qwen_weights.h",
+      "sha256": "773551d684411b6c3cb1bc492c8c90b708ac8ecde056ec6b9bcd27903bf9809a"
+    },
+    {
+      "bytes": 15757,
+      "path": "kernels/cuda/hc_fused.cu",
+      "sha256": "fa621ab3361b600bb69a5407d55d6ba133444c8ce395445490afe9293e1f10fd"
+    },
+    {
+      "bytes": 1020,
+      "path": "kernels/cuda/qmm_tiled_operand.cuh",
+      "sha256": "348a44e7d78c1e3fd16ffa72f50b2e5aea8c1dde12543ed41eb3abf6845f3270"
+    },
+    {
+      "bytes": 8412,
+      "path": "src/cuda_hc_contract.c",
+      "sha256": "629fdb4615a1f82c4edaccc7d1a3b16656420bac0dbd6888ca125ac71a7e8383"
+    },
+    {
+      "bytes": 1359,
+      "path": "src/cuda_hc_internal.h",
+      "sha256": "18915e11ff8cf298c3c466007e8132c3644534dc98a698e917ffb5c2ce7f938f"
+    },
+    {
+      "bytes": 5528,
+      "path": "src/cuda_hc_prompt_contract.c",
+      "sha256": "982f8e35cd28c54710b3c3e907ce791d8f7cff5281f2488bb7c92cbf4ec053c8"
+    },
+    {
+      "bytes": 13092,
+      "path": "src/cuda_qwen_buffers_contract.c",
+      "sha256": "6c5f1eef92d2edb5bc240a742f00ae80a2350a31363140311fac70e51fb30746"
+    },
+    {
+      "bytes": 43471,
+      "path": "src/cuda_qwen_collective_forward.c",
+      "sha256": "ea8e422f43b24949ad6f8c006e48574ec2b9c424e5876d26b7304bfbbe9fc2ab"
+    },
+    {
+      "bytes": 21944,
+      "path": "src/cuda_qwen_graph_contract.c",
+      "sha256": "ce14a24bc9334df652feee7ca24d1464bcf57738b3d81b962bbe9a3dd2ee03ea"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_engine_algorithmic_parity_accepted": false
+}

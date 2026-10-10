@@ -1,0 +1,1578 @@
+{
+  "schema": "synapse-lie.ple-shared-pool-host-qualification.v1",
+  "scope": "Synthetic HOST I/O/worker loans and fake CUDA ownership/transfer boundary only; no CPU model forward, actual GPU/model or performance acceptance",
+  "branch": "feature/dgx-spark",
+  "preceding_commit": "eae8dadbc7a1364598ea421438a71ca69c86ddab",
+  "exit_code": 0,
+  "source_sha256": {
+    "CMakeLists.txt": "5482c3a79240cc0a524bb7d59bc063c1e46f7f1a36f2b182063dc6f8aa9a3cff",
+    "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+    "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+    "include/lie/io.h": "df004f5306e8f144fd5c8399d00736d075449413d2ce0995334df39dc1d5cab8",
+    "src/io.c": "f6a1200c08380379dff97a932558162e90658c18b825660e15f7fac59b107061",
+    "include/lie/wake.h": "0afea4dc10c8e15996617cf5125048c2b913a3afbad25ce9cef8eca4bcdd5d8d",
+    "src/wake.c": "0f5843cc02f80f60190c3d1a6270d4ce1baccaeca66cf71a0a84d165a7366c91",
+    "include/lie/io_pool.h": "c52b2f58ba30ca465a8ff926dafbff72139cf933051bd72c1f76399cce524586",
+    "src/io_pool.c": "f0cc3a5db8f2bb540bded1036c3d868f4108b8360f34b46cf3cbfc0c2866fbad",
+    "tests/test_io_pool.c": "67a156966d3b5aaebe34564a716aab31add9b49a3ecdc8e608469164e5af577f",
+    "include/lie/qwen_ple_pipeline.h": "32968a5060b6dfbd992a79eaf4d91b7575371d2787de7afb05c11376ebc2d04a",
+    "src/models/qwen_ple_pipeline.c": "98ba3be598ca95eebb4d971ae86f4331e40c2b25539e51d74f19c5b7a7a79508",
+    "include/lie/generation.h": "86ec0c7e8149401b229aa516342d939c7a220de6e538720c01fc7de641f2197a",
+    "src/generation.c": "b7b00f06e5d059393979d6ef74a8c8028c930fc26ef3fc1cc3a4a7f7946dfe47",
+    "include/lie/cuda_qwen_session.h": "714aaa1873f5fbe3fd30d2803f4a90683daa51c699d6363d7d11cb90c0818328",
+    "src/cuda_qwen_session.c": "607abefc92ec9a3479a447f80e5dd6b4d94fc0c3da8867b6bb09535b02f630da",
+    "include/lie/cuda_qwen_execution.h": "72839b9a3326543d639fb3b1c301f3b8d48e1e3bf30d08827df16ab8ad437129",
+    "src/cuda_qwen_execution.c": "4c037e7d47714672bfbae3a28d03ac5158f7ee836d6506e96db2c33b99856461",
+    "src/models/qwen_ple_io.c": "24c4742cd8be3c30171a12b9a9af35bcbd695147c80303ffa8d0d5ab0a3ea52c",
+    "src/models/qwen_ple_weights.c": "2af10f1ede5cf6a7c1af47ef99a66aa72b52e70523bcda07a00b90f8c9cbcd9f",
+    "src/models/qwen_ngram.c": "94a9f26a15fc8527b50a335beafdbf207184f5277afa216db083775fc2bbc1b1",
+    "src/models/qwen_model_weights.c": "925e38e8bd2cf81bf8e165c70c39650d2222f9f497eec7896a2e1bb475efe217",
+    "tests/test_io.c": "0902a85ebf7b86265da454ee6dd2229871ba8e079ca534cc1d647fe43e2bbafa",
+    "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+    "tests/test_ple_pipeline.c": "388b016fe5107ded3e2cc8521a75f0ad836c50664440cea489663eaaaa74d358",
+    "tests/test_generation.c": "b60a0a0edb23ad3e1a95c75c4a4797e1e7f1344357406ece86c4884f406e53e4",
+    "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+    "tests/test_cuda_generation.c": "9c4d2980e7fc1906694f7170b7084a6d22017f3c7e32e947fa7ec24c90a6bf7f",
+    "tests/test_cuda_bench.c": "3e0f8b586e7420329e02be2ac363300f638efff663c42451197d6f2e97bb8e24",
+    "tests/cuda_session_stub/runtime.c": "8c70f3d9931265fc3dec98bcdbfc3e218c92da3e55586807232f1e6a91ad6759",
+    "tests/cuda_session_stub/cuda_runtime_api.h": "32d7c50bbd0caef6997da3131c94b9ef32e050212146862b3721bb3ef8dbc63e",
+    "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+    "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+    "tools/cuda-bench.c": "5a416a9aefbf2c78e4017bde3a1abbb2cc98101cf6708c77707d598e926438eb",
+    "tools/check-read-ahead-original.py": "816cc23920ce53576894966c213011393b534d56c8e42565bb1187ab191af5a2",
+    "tools/check-ple-pipeline-original.py": "ce42f043cc13d26a343cbeec54f55709096e96afa86f8475b7d1d3e751f39ddc",
+    "tools/run-ple-pipeline-host.py": "68caf83ac996a6d0305c5f7821d8dddfe57fe8b46d94225f96a3ce58b5fd6689"
+  },
+  "sources_unchanged": true,
+  "matrices": [
+    {
+      "scope": "Synthetic HOST/STUB only; no GPU/model or performance qualification",
+      "commands": [
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-shared-pool-host-r1",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-shared-pool-host-r1",
+            "--target",
+            "test-io-pool",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-shared-pool-host-r1",
+            "--output-on-failure",
+            "-R",
+            "^(shared-io-pool-cpu|ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-shared-pool-host-r1/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-shared-pool-host-r1/debug-read-ahead-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "debug",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-debug-ple-shared-pool-host-r1/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-shared-pool-host-r1/debug-pipeline-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-shared-pool-host-r1",
+            "-DCMAKE_C_COMPILER=clang",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-shared-pool-host-r1",
+            "--target",
+            "test-io-pool",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-shared-pool-host-r1",
+            "--output-on-failure",
+            "-R",
+            "^(shared-io-pool-cpu|ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-shared-pool-host-r1/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-shared-pool-host-r1/release-read-ahead-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "release",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-release-ple-shared-pool-host-r1/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-shared-pool-host-r1/release-pipeline-original"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "focused_ctest_count": 8,
+      "source_sha256": {
+        "CMakeLists.txt": "5482c3a79240cc0a524bb7d59bc063c1e46f7f1a36f2b182063dc6f8aa9a3cff",
+        "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+        "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+        "include/lie/io.h": "df004f5306e8f144fd5c8399d00736d075449413d2ce0995334df39dc1d5cab8",
+        "src/io.c": "f6a1200c08380379dff97a932558162e90658c18b825660e15f7fac59b107061",
+        "include/lie/wake.h": "0afea4dc10c8e15996617cf5125048c2b913a3afbad25ce9cef8eca4bcdd5d8d",
+        "src/wake.c": "0f5843cc02f80f60190c3d1a6270d4ce1baccaeca66cf71a0a84d165a7366c91",
+        "include/lie/io_pool.h": "c52b2f58ba30ca465a8ff926dafbff72139cf933051bd72c1f76399cce524586",
+        "src/io_pool.c": "f0cc3a5db8f2bb540bded1036c3d868f4108b8360f34b46cf3cbfc0c2866fbad",
+        "tests/test_io_pool.c": "67a156966d3b5aaebe34564a716aab31add9b49a3ecdc8e608469164e5af577f",
+        "include/lie/qwen_ple_pipeline.h": "32968a5060b6dfbd992a79eaf4d91b7575371d2787de7afb05c11376ebc2d04a",
+        "src/models/qwen_ple_pipeline.c": "98ba3be598ca95eebb4d971ae86f4331e40c2b25539e51d74f19c5b7a7a79508",
+        "include/lie/generation.h": "86ec0c7e8149401b229aa516342d939c7a220de6e538720c01fc7de641f2197a",
+        "src/generation.c": "b7b00f06e5d059393979d6ef74a8c8028c930fc26ef3fc1cc3a4a7f7946dfe47",
+        "include/lie/cuda_qwen_session.h": "714aaa1873f5fbe3fd30d2803f4a90683daa51c699d6363d7d11cb90c0818328",
+        "src/cuda_qwen_session.c": "607abefc92ec9a3479a447f80e5dd6b4d94fc0c3da8867b6bb09535b02f630da",
+        "include/lie/cuda_qwen_execution.h": "72839b9a3326543d639fb3b1c301f3b8d48e1e3bf30d08827df16ab8ad437129",
+        "src/cuda_qwen_execution.c": "4c037e7d47714672bfbae3a28d03ac5158f7ee836d6506e96db2c33b99856461",
+        "src/models/qwen_ple_io.c": "24c4742cd8be3c30171a12b9a9af35bcbd695147c80303ffa8d0d5ab0a3ea52c",
+        "src/models/qwen_ple_weights.c": "2af10f1ede5cf6a7c1af47ef99a66aa72b52e70523bcda07a00b90f8c9cbcd9f",
+        "src/models/qwen_ngram.c": "94a9f26a15fc8527b50a335beafdbf207184f5277afa216db083775fc2bbc1b1",
+        "src/models/qwen_model_weights.c": "925e38e8bd2cf81bf8e165c70c39650d2222f9f497eec7896a2e1bb475efe217",
+        "tests/test_io.c": "0902a85ebf7b86265da454ee6dd2229871ba8e079ca534cc1d647fe43e2bbafa",
+        "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+        "tests/test_ple_pipeline.c": "388b016fe5107ded3e2cc8521a75f0ad836c50664440cea489663eaaaa74d358",
+        "tests/test_generation.c": "b60a0a0edb23ad3e1a95c75c4a4797e1e7f1344357406ece86c4884f406e53e4",
+        "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+        "tests/test_cuda_generation.c": "9c4d2980e7fc1906694f7170b7084a6d22017f3c7e32e947fa7ec24c90a6bf7f",
+        "tests/test_cuda_bench.c": "3e0f8b586e7420329e02be2ac363300f638efff663c42451197d6f2e97bb8e24",
+        "tests/cuda_session_stub/runtime.c": "8c70f3d9931265fc3dec98bcdbfc3e218c92da3e55586807232f1e6a91ad6759",
+        "tests/cuda_session_stub/cuda_runtime_api.h": "32d7c50bbd0caef6997da3131c94b9ef32e050212146862b3721bb3ef8dbc63e",
+        "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+        "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+        "tools/cuda-bench.c": "5a416a9aefbf2c78e4017bde3a1abbb2cc98101cf6708c77707d598e926438eb",
+        "tools/check-read-ahead-original.py": "816cc23920ce53576894966c213011393b534d56c8e42565bb1187ab191af5a2",
+        "tools/check-ple-pipeline-original.py": "ce42f043cc13d26a343cbeec54f55709096e96afa86f8475b7d1d3e751f39ddc",
+        "tools/run-ple-pipeline-host.py": "68caf83ac996a6d0305c5f7821d8dddfe57fe8b46d94225f96a3ce58b5fd6689"
+      }
+    },
+    {
+      "scope": "Synthetic HOST/STUB only; no GPU/model or performance qualification",
+      "commands": [
+        {
+          "configuration": "san",
+          "argv": [
+            "cmake",
+            "-S",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-shared-pool-san-r1",
+            "-DCMAKE_C_COMPILER=gcc",
+            "-DCMAKE_BUILD_TYPE=Debug",
+            "-DLIE_CORE_ONLY=ON",
+            "-DBUILD_TESTING=ON",
+            "-DLIE_SANITIZERS=ON"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "cmake",
+            "--build",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-shared-pool-san-r1",
+            "--target",
+            "test-io-pool",
+            "test-ple-pipeline",
+            "test-read-ahead",
+            "test-io",
+            "test-generation",
+            "test-qwen-session-owner",
+            "test-cuda-generation-owner",
+            "test-cuda-bench-owner",
+            "-j",
+            "4"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "ctest",
+            "--test-dir",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-shared-pool-san-r1",
+            "--output-on-failure",
+            "-R",
+            "^(shared-io-pool-cpu|ple-pipeline-owner-cpu|read-ahead-owner-cpu|bounded-io-cpu|reactive-generation-cpu|qwen-session-owner-cpu|cuda-generation-owner-cpu|cuda-bench-owner-cpu)$"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-read-ahead-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-shared-pool-san-r1/test-read-ahead",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-shared-pool-san-r1/san-read-ahead-original"
+          ],
+          "exit_code": 0
+        },
+        {
+          "configuration": "san",
+          "argv": [
+            "python3",
+            "-B",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-ple-pipeline-original.py",
+            "--binary",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/ple-pipeline-san-ple-shared-pool-san-r1/test-ple-pipeline",
+            "--output",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/ple-shared-pool-san-r1/san-pipeline-original"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "exit_code": 0,
+      "sources_unchanged": true,
+      "focused_ctest_count": 8,
+      "source_sha256": {
+        "CMakeLists.txt": "5482c3a79240cc0a524bb7d59bc063c1e46f7f1a36f2b182063dc6f8aa9a3cff",
+        "include/lie/read_ahead.h": "21d090372ff1b334d20faf94a25d25f20b95c62287727d68155d1091ff631b31",
+        "src/read_ahead.c": "b2d83d6520fe3b2126b169455fd9407622053c6cad7e2051c5f286d93e78dc47",
+        "include/lie/io.h": "df004f5306e8f144fd5c8399d00736d075449413d2ce0995334df39dc1d5cab8",
+        "src/io.c": "f6a1200c08380379dff97a932558162e90658c18b825660e15f7fac59b107061",
+        "include/lie/wake.h": "0afea4dc10c8e15996617cf5125048c2b913a3afbad25ce9cef8eca4bcdd5d8d",
+        "src/wake.c": "0f5843cc02f80f60190c3d1a6270d4ce1baccaeca66cf71a0a84d165a7366c91",
+        "include/lie/io_pool.h": "c52b2f58ba30ca465a8ff926dafbff72139cf933051bd72c1f76399cce524586",
+        "src/io_pool.c": "f0cc3a5db8f2bb540bded1036c3d868f4108b8360f34b46cf3cbfc0c2866fbad",
+        "tests/test_io_pool.c": "67a156966d3b5aaebe34564a716aab31add9b49a3ecdc8e608469164e5af577f",
+        "include/lie/qwen_ple_pipeline.h": "32968a5060b6dfbd992a79eaf4d91b7575371d2787de7afb05c11376ebc2d04a",
+        "src/models/qwen_ple_pipeline.c": "98ba3be598ca95eebb4d971ae86f4331e40c2b25539e51d74f19c5b7a7a79508",
+        "include/lie/generation.h": "86ec0c7e8149401b229aa516342d939c7a220de6e538720c01fc7de641f2197a",
+        "src/generation.c": "b7b00f06e5d059393979d6ef74a8c8028c930fc26ef3fc1cc3a4a7f7946dfe47",
+        "include/lie/cuda_qwen_session.h": "714aaa1873f5fbe3fd30d2803f4a90683daa51c699d6363d7d11cb90c0818328",
+        "src/cuda_qwen_session.c": "607abefc92ec9a3479a447f80e5dd6b4d94fc0c3da8867b6bb09535b02f630da",
+        "include/lie/cuda_qwen_execution.h": "72839b9a3326543d639fb3b1c301f3b8d48e1e3bf30d08827df16ab8ad437129",
+        "src/cuda_qwen_execution.c": "4c037e7d47714672bfbae3a28d03ac5158f7ee836d6506e96db2c33b99856461",
+        "src/models/qwen_ple_io.c": "24c4742cd8be3c30171a12b9a9af35bcbd695147c80303ffa8d0d5ab0a3ea52c",
+        "src/models/qwen_ple_weights.c": "2af10f1ede5cf6a7c1af47ef99a66aa72b52e70523bcda07a00b90f8c9cbcd9f",
+        "src/models/qwen_ngram.c": "94a9f26a15fc8527b50a335beafdbf207184f5277afa216db083775fc2bbc1b1",
+        "src/models/qwen_model_weights.c": "925e38e8bd2cf81bf8e165c70c39650d2222f9f497eec7896a2e1bb475efe217",
+        "tests/test_io.c": "0902a85ebf7b86265da454ee6dd2229871ba8e079ca534cc1d647fe43e2bbafa",
+        "tests/test_read_ahead.c": "f92bd507a38fb55fab528fb0cea0fa180143c71bfe98b25917534c9d5732d502",
+        "tests/test_ple_pipeline.c": "388b016fe5107ded3e2cc8521a75f0ad836c50664440cea489663eaaaa74d358",
+        "tests/test_generation.c": "b60a0a0edb23ad3e1a95c75c4a4797e1e7f1344357406ece86c4884f406e53e4",
+        "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+        "tests/test_cuda_generation.c": "9c4d2980e7fc1906694f7170b7084a6d22017f3c7e32e947fa7ec24c90a6bf7f",
+        "tests/test_cuda_bench.c": "3e0f8b586e7420329e02be2ac363300f638efff663c42451197d6f2e97bb8e24",
+        "tests/cuda_session_stub/runtime.c": "8c70f3d9931265fc3dec98bcdbfc3e218c92da3e55586807232f1e6a91ad6759",
+        "tests/cuda_session_stub/cuda_runtime_api.h": "32d7c50bbd0caef6997da3131c94b9ef32e050212146862b3721bb3ef8dbc63e",
+        "tests/qwen_model_fixture.c": "646827e5c08c14b8b75cd9b29c757172f6cc6eccb55f140d73f36f0c1bad3cc5",
+        "tests/qwen_model_fixture.h": "cb4f74653fc37f724bc6d0054e247f4999d028530e42f27f5154cb0089148df7",
+        "tools/cuda-bench.c": "5a416a9aefbf2c78e4017bde3a1abbb2cc98101cf6708c77707d598e926438eb",
+        "tools/check-read-ahead-original.py": "816cc23920ce53576894966c213011393b534d56c8e42565bb1187ab191af5a2",
+        "tools/check-ple-pipeline-original.py": "ce42f043cc13d26a343cbeec54f55709096e96afa86f8475b7d1d3e751f39ddc",
+        "tools/run-ple-pipeline-host.py": "68caf83ac996a6d0305c5f7821d8dddfe57fe8b46d94225f96a3ce58b5fd6689"
+      }
+    }
+  ],
+  "focused_ctest_executions": 24,
+  "unchanged_original_comparisons": 30,
+  "original_comparison_receipts": [
+    {
+      "path": "evidence/ple-shared-pool-host-r1/debug-pipeline-original/result.json",
+      "sha256": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+      "cases": 7,
+      "comparisons": [
+        {
+          "native": {
+            "scope": "ple-predictive-history-host",
+            "history": [
+              99,
+              99
+            ],
+            "current": [
+              7,
+              6,
+              5,
+              99,
+              3,
+              4,
+              1
+            ],
+            "predicted": [
+              4,
+              1
+            ],
+            "next": [
+              2,
+              99,
+              8,
+              9,
+              4,
+              7,
+              6
+            ],
+            "ngram_size": 3,
+            "prefill_rows": 7
+          },
+          "original": [
+            {
+              "predicted": [
+                4,
+                1
+              ],
+              "next": [
+                2,
+                99,
+                8,
+                9,
+                4,
+                7,
+                6
+              ]
+            }
+          ],
+          "equal": true
+        },
+        {
+          "native": {
+            "scope": "ple-predictive-history-host",
+            "history": [
+              4,
+              1
+            ],
+            "current": [
+              2,
+              99,
+              8,
+              9,
+              4,
+              7,
+              6
+            ],
+            "predicted": [
+              7,
+              6
+            ],
+            "next": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "ngram_size": 3,
+            "prefill_rows": 7
+          },
+          "original": [
+            {
+              "predicted": [
+                7,
+                6
+              ],
+              "next": [
+                1,
+                2,
+                5,
+                6
+              ]
+            }
+          ],
+          "equal": true
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc",
+            "pinned": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc"
+          },
+          "original_pinned": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc",
+            "pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc"
+          },
+          "original_pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc",
+            "pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc"
+          },
+          "original_pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b00bc00bc",
+            "pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b00bc00bc"
+          },
+          "original_pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b00bc00bc",
+            "pinned": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b00bc00bc"
+          },
+          "original_pinned": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        }
+      ],
+      "original_source_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+        "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+      }
+    },
+    {
+      "path": "evidence/ple-shared-pool-host-r1/debug-read-ahead-original/result.json",
+      "sha256": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+      "cases": 3,
+      "comparisons": [
+        {
+          "native": {
+            "case": "eviction",
+            "calls": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "values": [
+              3,
+              6,
+              15,
+              0
+            ]
+          },
+          "original": {
+            "case": "eviction",
+            "calls": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "values": [
+              3,
+              6,
+              15,
+              0
+            ]
+          },
+          "equal": true
+        },
+        {
+          "native": {
+            "case": "flatten",
+            "calls": [
+              [
+                3,
+                7,
+                9,
+                1
+              ],
+              [
+                3,
+                7,
+                9,
+                1
+              ]
+            ],
+            "values": [
+              9,
+              21,
+              27,
+              3,
+              9,
+              21,
+              27,
+              3
+            ]
+          },
+          "original": {
+            "case": "flatten",
+            "calls": [
+              [
+                3,
+                7,
+                9,
+                1
+              ],
+              [
+                3,
+                7,
+                9,
+                1
+              ]
+            ],
+            "values": [
+              9,
+              21,
+              27,
+              3,
+              9,
+              21,
+              27,
+              3
+            ]
+          },
+          "equal": true
+        },
+        {
+          "native": {
+            "case": "independent-lanes",
+            "calls": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ],
+            "values": [
+              15,
+              9
+            ]
+          },
+          "original": {
+            "case": "independent-lanes",
+            "calls": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ],
+            "values": [
+              15,
+              9
+            ]
+          },
+          "equal": true
+        }
+      ],
+      "original_source_sha256": {
+        "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+      }
+    },
+    {
+      "path": "evidence/ple-shared-pool-host-r1/release-pipeline-original/result.json",
+      "sha256": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+      "cases": 7,
+      "comparisons": [
+        {
+          "native": {
+            "scope": "ple-predictive-history-host",
+            "history": [
+              99,
+              99
+            ],
+            "current": [
+              7,
+              6,
+              5,
+              99,
+              3,
+              4,
+              1
+            ],
+            "predicted": [
+              4,
+              1
+            ],
+            "next": [
+              2,
+              99,
+              8,
+              9,
+              4,
+              7,
+              6
+            ],
+            "ngram_size": 3,
+            "prefill_rows": 7
+          },
+          "original": [
+            {
+              "predicted": [
+                4,
+                1
+              ],
+              "next": [
+                2,
+                99,
+                8,
+                9,
+                4,
+                7,
+                6
+              ]
+            }
+          ],
+          "equal": true
+        },
+        {
+          "native": {
+            "scope": "ple-predictive-history-host",
+            "history": [
+              4,
+              1
+            ],
+            "current": [
+              2,
+              99,
+              8,
+              9,
+              4,
+              7,
+              6
+            ],
+            "predicted": [
+              7,
+              6
+            ],
+            "next": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "ngram_size": 3,
+            "prefill_rows": 7
+          },
+          "original": [
+            {
+              "predicted": [
+                7,
+                6
+              ],
+              "next": [
+                1,
+                2,
+                5,
+                6
+              ]
+            }
+          ],
+          "equal": true
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc",
+            "pinned": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc"
+          },
+          "original_pinned": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc",
+            "pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc"
+          },
+          "original_pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc",
+            "pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc"
+          },
+          "original_pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b00bc00bc",
+            "pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b00bc00bc"
+          },
+          "original_pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b00bc00bc",
+            "pinned": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b00bc00bc"
+          },
+          "original_pinned": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        }
+      ],
+      "original_source_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+        "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+      }
+    },
+    {
+      "path": "evidence/ple-shared-pool-host-r1/release-read-ahead-original/result.json",
+      "sha256": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+      "cases": 3,
+      "comparisons": [
+        {
+          "native": {
+            "case": "eviction",
+            "calls": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "values": [
+              3,
+              6,
+              15,
+              0
+            ]
+          },
+          "original": {
+            "case": "eviction",
+            "calls": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "values": [
+              3,
+              6,
+              15,
+              0
+            ]
+          },
+          "equal": true
+        },
+        {
+          "native": {
+            "case": "flatten",
+            "calls": [
+              [
+                3,
+                7,
+                9,
+                1
+              ],
+              [
+                3,
+                7,
+                9,
+                1
+              ]
+            ],
+            "values": [
+              9,
+              21,
+              27,
+              3,
+              9,
+              21,
+              27,
+              3
+            ]
+          },
+          "original": {
+            "case": "flatten",
+            "calls": [
+              [
+                3,
+                7,
+                9,
+                1
+              ],
+              [
+                3,
+                7,
+                9,
+                1
+              ]
+            ],
+            "values": [
+              9,
+              21,
+              27,
+              3,
+              9,
+              21,
+              27,
+              3
+            ]
+          },
+          "equal": true
+        },
+        {
+          "native": {
+            "case": "independent-lanes",
+            "calls": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ],
+            "values": [
+              15,
+              9
+            ]
+          },
+          "original": {
+            "case": "independent-lanes",
+            "calls": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ],
+            "values": [
+              15,
+              9
+            ]
+          },
+          "equal": true
+        }
+      ],
+      "original_source_sha256": {
+        "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+      }
+    },
+    {
+      "path": "evidence/ple-shared-pool-san-r1/san-pipeline-original/result.json",
+      "sha256": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+      "cases": 7,
+      "comparisons": [
+        {
+          "native": {
+            "scope": "ple-predictive-history-host",
+            "history": [
+              99,
+              99
+            ],
+            "current": [
+              7,
+              6,
+              5,
+              99,
+              3,
+              4,
+              1
+            ],
+            "predicted": [
+              4,
+              1
+            ],
+            "next": [
+              2,
+              99,
+              8,
+              9,
+              4,
+              7,
+              6
+            ],
+            "ngram_size": 3,
+            "prefill_rows": 7
+          },
+          "original": [
+            {
+              "predicted": [
+                4,
+                1
+              ],
+              "next": [
+                2,
+                99,
+                8,
+                9,
+                4,
+                7,
+                6
+              ]
+            }
+          ],
+          "equal": true
+        },
+        {
+          "native": {
+            "scope": "ple-predictive-history-host",
+            "history": [
+              4,
+              1
+            ],
+            "current": [
+              2,
+              99,
+              8,
+              9,
+              4,
+              7,
+              6
+            ],
+            "predicted": [
+              7,
+              6
+            ],
+            "next": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "ngram_size": 3,
+            "prefill_rows": 7
+          },
+          "original": [
+            {
+              "predicted": [
+                7,
+                6
+              ],
+              "next": [
+                1,
+                2,
+                5,
+                6
+              ]
+            }
+          ],
+          "equal": true
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc",
+            "pinned": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc"
+          },
+          "original_pinned": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc",
+            "pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc"
+          },
+          "original_pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc",
+            "pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc"
+          },
+          "original_pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547684a6547684a6547684a6547684a6547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b803b803b803b803b803b803b00bc00bc00bc00bc00bc00bc00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b00bc00bc",
+            "pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b00bc00bc"
+          },
+          "original_pinned": "87a5547687a5547687a5547687a5547687a5547687a5547687a5547687a55476803b803b00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        },
+        {
+          "native": {
+            "scope": "ple-host-staging",
+            "columns": 32,
+            "raw": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b00bc00bc",
+            "pinned": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b00bc00bc"
+          },
+          "original_pinned": "84a6547684a6547684a6547684a6547687a5547687a5547687a5547687a55476803b803b00bc00bc",
+          "original_copy_order": [
+            "words",
+            "scales",
+            "biases"
+          ],
+          "original_non_blocking": true,
+          "equal": true,
+          "scope": "Complete HOST raw-to-pinned bytes; recorded fake transfer boundary only"
+        }
+      ],
+      "original_source_sha256": {
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a",
+        "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00"
+      }
+    },
+    {
+      "path": "evidence/ple-shared-pool-san-r1/san-read-ahead-original/result.json",
+      "sha256": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+      "cases": 3,
+      "comparisons": [
+        {
+          "native": {
+            "case": "eviction",
+            "calls": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "values": [
+              3,
+              6,
+              15,
+              0
+            ]
+          },
+          "original": {
+            "case": "eviction",
+            "calls": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                5
+              ],
+              [
+                0
+              ]
+            ],
+            "values": [
+              3,
+              6,
+              15,
+              0
+            ]
+          },
+          "equal": true
+        },
+        {
+          "native": {
+            "case": "flatten",
+            "calls": [
+              [
+                3,
+                7,
+                9,
+                1
+              ],
+              [
+                3,
+                7,
+                9,
+                1
+              ]
+            ],
+            "values": [
+              9,
+              21,
+              27,
+              3,
+              9,
+              21,
+              27,
+              3
+            ]
+          },
+          "original": {
+            "case": "flatten",
+            "calls": [
+              [
+                3,
+                7,
+                9,
+                1
+              ],
+              [
+                3,
+                7,
+                9,
+                1
+              ]
+            ],
+            "values": [
+              9,
+              21,
+              27,
+              3,
+              9,
+              21,
+              27,
+              3
+            ]
+          },
+          "equal": true
+        },
+        {
+          "native": {
+            "case": "independent-lanes",
+            "calls": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ],
+            "values": [
+              15,
+              9
+            ]
+          },
+          "original": {
+            "case": "independent-lanes",
+            "calls": [
+              [
+                3
+              ],
+              [
+                5
+              ]
+            ],
+            "values": [
+              15,
+              9
+            ]
+          },
+          "equal": true
+        }
+      ],
+      "original_source_sha256": {
+        "src/tensorfold/families/qwen4_exp/host_table.py": "6ebca08380e3a63b13094efa5da3294d984b6c7482231bbb3848973b213b4a00",
+        "src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+        "src/tensorfold/families/qwen4_exp/cuda/forward.py": "f0c89a55f101cac9491c2f948be701003e003e343642b70686f463d60639a28a"
+      }
+    }
+  ],
+  "preparation_attempts": [
+    {
+      "path": "evidence/ple-shared-pool-preparation-r1/result.json",
+      "sha256": "453d4b99155465942afe7337d05dca0be9e3d29452bdc6c5f51df217066e9b96",
+      "record": {
+        "scope": "HOST only",
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "-S",
+              ".",
+              "-B",
+              "build/ple-pipeline-debug-ple-pipeline-host-r1",
+              "-DCMAKE_C_COMPILER=gcc",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "build/ple-pipeline-debug-ple-pipeline-host-r1",
+              "--target",
+              "test-io-pool",
+              "test-ple-pipeline",
+              "test-cuda-bench-owner",
+              "-j",
+              "4"
+            ],
+            "exit_code": 2
+          }
+        ],
+        "exit_code": 2
+      }
+    },
+    {
+      "path": "evidence/ple-shared-pool-preparation-r2/result.json",
+      "sha256": "4a7ebdea7c4d04ff7d3fdbeb3bd2aac3d32364d2d57109f1720b73e1d20c10f8",
+      "record": {
+        "scope": "HOST only",
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "build/ple-pipeline-debug-ple-pipeline-host-r1",
+              "--target",
+              "test-io-pool",
+              "test-ple-pipeline",
+              "test-cuda-bench-owner",
+              "-j",
+              "4"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "build/ple-pipeline-debug-ple-pipeline-host-r1",
+              "--output-on-failure",
+              "-R",
+              "^(shared-io-pool-cpu|ple-pipeline-owner-cpu|cuda-bench-owner-cpu)$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "path": "evidence/ple-host-flow-audit-preparation-r1/result.json",
+      "sha256": "294c2b2b05190994f4bfe9f95ed3493d60b9a72e222de2d6451f0b8e5134102a",
+      "record": {
+        "scope": "Source-audit preparation only",
+        "exit_code": 1,
+        "error": "AssertionError: line marker for flat IDs occurs in multiple table methods; no audit receipt was written"
+      }
+    }
+  ],
+  "raw_sha256": {
+    "evidence/ple-shared-pool-host-r1/debug-0.log": "e8af6c6fdc868228d03fd29c8ad957745a8fe3e7da9d53c33e1b95071438a379",
+    "evidence/ple-shared-pool-host-r1/debug-1.log": "349652daa2b31da2e59668790b86a4edd829d82a5c3889d4a14b4633914064b2",
+    "evidence/ple-shared-pool-host-r1/debug-2.log": "19f7c40186c4ec40b157c629291090797bf8007b862179d158a4c843e85ef585",
+    "evidence/ple-shared-pool-host-r1/debug-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/ple-shared-pool-host-r1/debug-4.log": "ac405bca96af36ef2ea63b9c6d4f02d941fb86b39c96f12f629cd562c4d3911a",
+    "evidence/ple-shared-pool-host-r1/debug-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-shared-pool-host-r1/debug-pipeline-original/native-stdout.log": "1e856c1354621e436fd52cfad6b80614e3fb12b119176505b32a2f654620ffef",
+    "evidence/ple-shared-pool-host-r1/debug-pipeline-original/result.json": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+    "evidence/ple-shared-pool-host-r1/debug-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-shared-pool-host-r1/debug-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/ple-shared-pool-host-r1/debug-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/ple-shared-pool-host-r1/release-0.log": "31c13b32d6c9b994b9023ed1d2c50779290b010f96076bfff219be7448619111",
+    "evidence/ple-shared-pool-host-r1/release-1.log": "a145d8645f504a318c3a43b5428e7565c1355904bb6d7259e805941856022695",
+    "evidence/ple-shared-pool-host-r1/release-2.log": "ead6c8c517a47be1375870f9255389437f73610d9ed43f41b72ed2e0173a9605",
+    "evidence/ple-shared-pool-host-r1/release-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/ple-shared-pool-host-r1/release-4.log": "ac405bca96af36ef2ea63b9c6d4f02d941fb86b39c96f12f629cd562c4d3911a",
+    "evidence/ple-shared-pool-host-r1/release-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-shared-pool-host-r1/release-pipeline-original/native-stdout.log": "1e856c1354621e436fd52cfad6b80614e3fb12b119176505b32a2f654620ffef",
+    "evidence/ple-shared-pool-host-r1/release-pipeline-original/result.json": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+    "evidence/ple-shared-pool-host-r1/release-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-shared-pool-host-r1/release-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/ple-shared-pool-host-r1/release-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/ple-shared-pool-host-r1/result.json": "f55b97e53b7c9ff72ca8329732396372a8b6ef8d52c8e9bc275081760acb56f6",
+    "evidence/ple-shared-pool-san-r1/result.json": "a2b7d8ad2c42f9716d164ec39abf88e92dcbc39e935da6bf0a1d2e3dd62226eb",
+    "evidence/ple-shared-pool-san-r1/san-0.log": "f15db20a219c1cb0602b16a18c7c2ab9e1940c2d759e49962895e0b9e4a0f42c",
+    "evidence/ple-shared-pool-san-r1/san-1.log": "64ee03647214115b528b3accab10e049f903d5a8c3cd0394676eb03794197d71",
+    "evidence/ple-shared-pool-san-r1/san-2.log": "e4bd522112826c0c23d9b6427cdea0582c3a2548e07a63e04a7c94596528ef29",
+    "evidence/ple-shared-pool-san-r1/san-3.log": "2aa16f3826e92629624a706753fc35c9fc7f5bbd487a9d9a9e37708071c09da2",
+    "evidence/ple-shared-pool-san-r1/san-4.log": "ac405bca96af36ef2ea63b9c6d4f02d941fb86b39c96f12f629cd562c4d3911a",
+    "evidence/ple-shared-pool-san-r1/san-pipeline-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-shared-pool-san-r1/san-pipeline-original/native-stdout.log": "1e856c1354621e436fd52cfad6b80614e3fb12b119176505b32a2f654620ffef",
+    "evidence/ple-shared-pool-san-r1/san-pipeline-original/result.json": "bd5ca882d3f2bf03f2819204d9ccd7ecdae1ac01ec631aa2b3c3cca484e0511e",
+    "evidence/ple-shared-pool-san-r1/san-read-ahead-original/native-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/ple-shared-pool-san-r1/san-read-ahead-original/native-stdout.log": "6b26a55ffc86c42efc36252d4fc1b996ec7d7a931238cb5434618a76ec674887",
+    "evidence/ple-shared-pool-san-r1/san-read-ahead-original/result.json": "5373d58ed508fb680fd60fbdd97c9dfa85b38b523778af34d7e7a033244fa563",
+    "evidence/ple-shared-pool-preparation-r1/0.log": "0facac00099ab0015dd59f65bffc779496fb44c0c30dcb0244f5e77985fd7ae6",
+    "evidence/ple-shared-pool-preparation-r1/1.log": "42e6df543581de9369540227e6c035b32997731ce43c800415a459f6f83d63a6",
+    "evidence/ple-shared-pool-preparation-r1/result.json": "453d4b99155465942afe7337d05dca0be9e3d29452bdc6c5f51df217066e9b96",
+    "evidence/ple-shared-pool-preparation-r2/0.log": "3e92d77ae13c839d2295b17f60e91c3614d8241b066fd757670a1460522735bf",
+    "evidence/ple-shared-pool-preparation-r2/1.log": "5618f9c0824e15269b8d905b5114c487f6cb9e29ac27119f60df6b0b2678b8ba",
+    "evidence/ple-shared-pool-preparation-r2/result.json": "4a7ebdea7c4d04ff7d3fdbeb3bd2aac3d32364d2d57109f1720b73e1d20c10f8",
+    "evidence/ple-host-flow-audit-preparation-r1/result.json": "294c2b2b05190994f4bfe9f95ed3493d60b9a72e222de2d6451f0b8e5134102a"
+  },
+  "raw_files": 42,
+  "source_audit": {
+    "path": "docs/benchmarks/2026-10-05/read-ahead/host-flow-audit.json",
+    "sha256": "d1598e9b3825ecd780515944ff70cef73ef6972afa80c9bc96704e10170a32d7"
+  },
+  "leak_detection_enabled": true,
+  "sanitizers": [
+    "ASan",
+    "UBSan",
+    "LeakSanitizer"
+  ],
+  "sanitizer_execution": "Outside known unsupported sandbox ptrace, detect_leaks=1",
+  "qualified": [
+    "two I/O callers share lazy1/4/16-worker ceiling without creator copying",
+    "lazy metadata-only construction and budget refusal",
+    "FIFO work submission, deterministic first error after all invoked work finishes, reuse without new metadata allocation",
+    "partial lazy worker creation and failed-join retention through actual producer retirement",
+    "one future worker and one lazy shared gather pool per model table",
+    "inline small-row/W1 choice and actual-vs-maximum worker accounting",
+    "exact depth2 read-ahead, actual next-piece forecast and controlled current progress/cancellation/failure",
+    "five complete raw-to-pinned byte boundaries versus unchanged original stage_ple_rows, per compiler"
+  ],
+  "correction": "Original Python copies gathered raw arrays into pinned HOST staging too. The native raw-to-pinned step is not automatically an additional algorithm step.",
+  "algorithmic_parity_accepted": false,
+  "performance_comparison_ready": false,
+  "pending": [
+    "replace selected coalesced/sorted pread gather with original mapped per-file duplicate-preserving balanced row jobs",
+    "audit/align full transfer placement and physical allocation/layout",
+    "original cache reserve/stride/workspaces, broader batching and growth",
+    "fresh source-bound ARM64/SM121 build and fresh actual-model comparison",
+    "wider whole-engine algorithm and matched uninstrumented performance",
+    "production backend/client qualification"
+  ]
+}

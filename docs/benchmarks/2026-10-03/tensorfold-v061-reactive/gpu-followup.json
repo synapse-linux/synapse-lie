@@ -1,0 +1,43 @@
+{
+  "started_ns": 1791063839193750490,
+  "supervisor": {
+    "pid": 1236763,
+    "start_ticks": 76038795,
+    "group": 1236763,
+    "parent": 1236762,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a52f28d77a56e8b1",
+  "reactive_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a52f28d77a56e8b1",
+  "control_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82",
+  "numerical_capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+  "exit_code": 0,
+  "errors": [],
+  "arms": [
+    {
+      "name": "reactive",
+      "exit_code": 0,
+      "exact_witnesses": 10,
+      "groups": 10,
+      "full_or_prefix": "full"
+    }
+  ],
+  "scope": "Focused complete original-weight C1/8K/64K full-ID control after adapter error retirement and help changes; prior matched performance remains separate",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/a52f28d77a56e8b1": 332,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/297a3bccbb062d82": 321,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849
+  },
+  "binary_sha256": "8b8b3b8e27dd0789f03ed7518d08981d162952ee88b4d266eeb61a51c2bf47f2",
+  "bridge_sha256": "6e5140238a182d39718dd991265b9dfeb7decb7f546fadd883ed2da798dbeadd",
+  "control_binary_sha256": "929d59e009f988a1088aadc23af62b30de4ef8b78b289723739ab5366a7493f9",
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791064289728234024
+}

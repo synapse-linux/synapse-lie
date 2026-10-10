@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "created_utc": "2026-10-07T05:52:38.966946+00:00",
+  "source_parent": "f0410d7c1f7131471d3fa845d853c06dc856f600",
+  "branch": "feature/dgx-spark",
+  "status": "functional-source-wip-unqualified",
+  "scope": [
+    "original world1 MultiDecoder.warm on actual shared collective owners",
+    "absent/greedy zero prompt, original prefill/cut/initial MTP/at-most-one decode/drop/reset",
+    "retired-round per-Stream sampling profile re-admission without State/model/shared-buffer reset",
+    "original rounded Stream statistics and independently retained continued carry",
+    "device bench warmup metadata, original_stats and pre-join timing frontier"
+  ],
+  "source_archive": "evidence/warm-startup-dev-r1/source-checkpoint-r1/manifest.json",
+  "source_archive_files": 22,
+  "commands": [
+    {
+      "record": "evidence/warm-startup-dev-r1/source-format-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "source whitespace only"
+    },
+    {
+      "record": "evidence/warm-startup-dev-r1/archive-source-r1.command.json",
+      "actual_exit_code": 0,
+      "scope": "persistent source archive only"
+    }
+  ],
+  "failures": "evidence/warm-startup-dev-r1/source-read-and-patch-failures-r1.json",
+  "compiled": false,
+  "tests_run": false,
+  "sanitizers_run": false,
+  "cuda_sdk_build": false,
+  "device_math_accepted": false,
+  "model_state_logit_token_accepted": false,
+  "fault_pressure_accepted": false,
+  "performance_accepted": false,
+  "numerical_cuda_bodies_modified": false,
+  "upstream_fetched": false,
+  "model_hash_conversion_download": false,
+  "sequencing": "Complete remaining functional blocks, grouped build/control/sanitizer checks, integrated original-weight GPU, matched repeated performance, Terminal Bench last.",
+  "remaining": [
+    "waiting-State GDN operand ownership across skipped collective rounds",
+    "concrete optional grammar/logprob/copy providers",
+    "single-engine/unmapped/configurable-head branches",
+    "grouped lifetime/statistics/source controls and coherent SDK/vendor rebuild",
+    "integrated original-weight State/logit/token/fault/pressure acceptance",
+    "matched repeated performance; Terminal Bench last"
+  ],
+  "own_remote_state": {
+    "jobs": [],
+    "builds": [],
+    "clients": [],
+    "live_handles": [],
+    "leases": [],
+    "windows": [],
+    "waiters": [],
+    "reservations": []
+  },
+  "notes": [
+    "No compilation/test/benchmark campaign in this functional source block.",
+    "Root r45 qualification remains peer-owned; own-state messages confer no grant/admission/reservation.",
+    "Waiting-State limitation is inferred from frozen two-bank/held-index source, not a reproduced GPU failure. Existing refusal remains.",
+    "All source references are local frozen pins; no third-party byte/license changes.",
+    "Receipt follows the22-file archive and is not self-hashed within it."
+  ]
+}

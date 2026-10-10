@@ -1,0 +1,141 @@
+# SPDX-License-Identifier: MIT
+"""Qualify one independent original-layout prefill HC primitive on the dedicated .158 GPU."""
+from pathlib import Path
+import argparse
+import fcntl
+import hashlib
+import importlib.util
+import json
+import os
+import time
+
+p=argparse.ArgumentParser(description=__doc__)
+for key in ('capsule','attempt'):p.add_argument('--'+key,required=True)
+a=p.parse_args()
+for value in (a.capsule,a.attempt):
+    if not value or value in ('.','..') or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.' for c in value):
+        p.error('Expected a single owned directory name')
+ROOT=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
+CAP=ROOT/'capsules'/a.capsule;BASE=ROOT/'capsules/801f56ba21ff5eba'
+SOURCE=ROOT/'builds/native-router-qualification-r1/source';QUALIFIED=ROOT/'builds/native-router-qualification-r1/cuda'
+OUT=ROOT/'evidence'/a.attempt;OUT.mkdir(exist_ok=False)
+BUILD=ROOT/'builds'/a.attempt;CACHE=ROOT/'cache/tensorfold-v061-baseline-r1'
+
+def module(name,path):
+    spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+def save(name,value):(OUT/name).write_text(json.dumps(value,indent=2)+'\n')
+def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+
+o=module('owned_upmix_observer',SOURCE/'tools/spark-run.py')
+r=module('owned_upmix_runner',SOURCE/'tools/spark-container.py')
+fd=os.open(ROOT/'coordination/gpu.lock',os.O_RDWR|os.O_NOFOLLOW)
+record={'started_ns':time.time_ns(),'supervisor':o.identity(os.getpid()),'capsule':str(CAP),
+        'scope':'Original self-check and equal-input C/CUDA prefill HC primitive only; no model forward or full-engine acceptance',
+        'production_model_selection':False,'production_files_changed':0,'exit_code':125,'errors':[],'arms':[]}
+before=None;qualified=None
+try:
+    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    record['lease']=o.check_lease(fd,ROOT/'coordination/gpu.lock')
+    if (record['lease']['device'],record['lease']['inode'])!=(66306,35395086):raise RuntimeError('Lease identity changed')
+    for source in (CAP,BASE,SOURCE):
+        manifest=json.loads((source/'source-manifest.json').read_text())
+        for name,h in manifest.items():
+            if digest(source/name)!=h:raise RuntimeError('Immutable source changed: '+name)
+        record.setdefault('source_files_verified',{})[str(source)]=len(manifest)
+    qualified=json.loads((ROOT/'evidence/native-router-qualification-r1/result.json').read_text())
+    if qualified['exit_code'] or len(qualified['arms'])!=13 or any(v['exit_code'] for v in qualified['arms']):
+        raise RuntimeError('Current production qualification is incomplete')
+    if qualified['compiled_source']!=str(SOURCE) or digest(SOURCE/'source-manifest.json')!=qualified['compiled_source_manifest_sha256']:
+        raise RuntimeError('Qualified compiled source binding differs')
+    if qualified.get('production_files_verified')!=179 or qualified.get('runtime_changes')!=['kernels/cuda/moe.cu']:
+        raise RuntimeError('Current production scope differs')
+    for name,h in qualified['artifacts_sha256'].items():
+        if digest(QUALIFIED/name)!=h:raise RuntimeError('Qualified production artifact changed: '+name)
+    record['qualified_artifacts_sha256']=qualified['artifacts_sha256']
+    record['compiled_source_manifest_sha256']=qualified['compiled_source_manifest_sha256']
+    if o.reference_processes():raise RuntimeError('Reference is active')
+    before=json.loads(o.query(['docker','inspect',o.REFERENCE_CONTAINER]))[0];save('reference-before.json',before)
+    if before['State']['Running'] or before['State']['Pid']:raise RuntimeError('Reference must remain stopped')
+    if o.query(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits']).strip():raise RuntimeError('GPU already occupied')
+    free=os.statvfs(ROOT);record['free_disk_bytes_before']=free.f_bavail*free.f_frsize
+    if record['free_disk_bytes_before']<2*1024**3:raise RuntimeError('Insufficient persistent fixture space')
+    BUILD.mkdir(exist_ok=False)
+    mounts=[(str(path),str(path),False) for path in (CAP,BASE,SOURCE,QUALIFIED)]+[
+        (str(OUT),str(OUT),True),(str(BUILD),str(BUILD),True),(str(CACHE),str(CACHE),True)]
+    env={'LC_ALL':'C','PYTHONDONTWRITEBYTECODE':'1','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1',
+         'TENSORFOLD_NO_UPDATE_CHECK':'1','TORCH_EXTENSIONS_DIR':str(CACHE/'torch'),'TRITON_CACHE_DIR':str(CACHE/'triton'),
+         'MAX_JOBS':'2','ASAN_OPTIONS':'detect_leaks=1:halt_on_error=1','UBSAN_OPTIONS':'halt_on_error=1:print_stacktrace=1'}
+    body="""import json,subprocess,sys
+from pathlib import Path
+cap=Path(CAP_VALUE);source=Path(SOURCE_VALUE);build=Path(BUILD_VALUE)
+common=['-O3','-g','-Wall','-Wextra','-Wpedantic','-Werror','-std=c17','-UNDEBUG','-D_POSIX_C_SOURCE=200809L',
+        '-I'+str(cap/'include'),'-I'+str(source/'include'),'-I/usr/local/cuda/include']
+commands=[['cc',*common,'-fPIC','-c',str(cap/'src/cuda_hc_prefill_contract.c'),'-o',str(build/'contract.o')],
+          ['nvcc','-O3','--fmad=false','-std=c++17','-arch=sm_121','-lineinfo','-Xptxas=-v','-Xcompiler=-fPIC',
+           '-I'+str(cap/'include'),'-I'+str(source/'include'),'-I'+str(source/'kernels/cuda'),'-c',
+           str(cap/'kernels/cuda/hc_prefill_upmix.cu'),'-o',str(build/'upmix.o')],
+          ['nvcc','--shared','--cudart=shared',str(build/'contract.o'),str(build/'upmix.o'),'-o',str(build/'libhc-prefill-upmix.so')]]
+for sanitized in (False,True):
+    flags=['-fsanitize=address,undefined','-fno-omit-frame-pointer'] if sanitized else []
+    suffix='asan' if sanitized else 'ordinary'
+    commands.append(['cc',*common,*flags,str(cap/'src/cuda_hc_prefill_contract.c'),
+                     str(cap/'tests/test_hc_prefill_upmix_contract.c'),'-o',str(build/('contract-'+suffix))])
+    commands.append(['cc',*common,*flags,str(cap/'tests/cuda_hc_prefill_upmix_equal_input.c'),
+                     '-L'+str(build),'-lhc-prefill-upmix','-L/usr/local/cuda/lib64','-lcudart',
+                     '-Wl,-rpath,'+str(build),'-Wl,-rpath,/usr/local/cuda/lib64','-o',str(build/('equal-input-'+suffix))])
+for argv in commands:
+    code=subprocess.run(argv).returncode;print(json.dumps({'argv':argv,'exit_code':code}),flush=True)
+    if code:sys.exit(code)
+""".replace('CAP_VALUE',repr(str(CAP))).replace('SOURCE_VALUE',repr(str(SOURCE))).replace('BUILD_VALUE',repr(str(BUILD)))
+    def arm(name,argv,gpu):
+        proof=OUT/name;proof.mkdir();record['arms'].append({'name':name,'argv':argv});save('result.json',record)
+        code=r.run(ROOT,SOURCE,proof,argv,mounts=mounts,env=env if gpu else dict(env,CUDA_VISIBLE_DEVICES=''),
+                   gpu=gpu,budget_mib=4096,timeout=1800,lease_fd=fd,thermal_profile='fan-controller-firmware-margin-v1')
+        record['arms'][-1]['exit_code']=code;save('result.json',record)
+        if code:raise RuntimeError('Primitive qualification failed: '+name)
+    arm('build',['python3','-B','-c',body],False)
+    record['candidate_artifacts_sha256']={path.name:digest(path) for path in BUILD.iterdir() if path.is_file()}
+    for suffix in ('ordinary','asan'):arm('cpu-contract-'+suffix,[str(BUILD/('contract-'+suffix))],False)
+    fixtures=OUT/'original-fixtures'
+    arm('original-selfcheck',['python3','-B',str(CAP/'tools/tensorfold-v061/probe-prefill-upmix.py'),
+        '--original-root',str(BASE),'--library',str(BUILD/'libhc-prefill-upmix.so'),'--output',str(fixtures)],True)
+    result=json.loads((fixtures/'result.json').read_text())
+    if result['exit_code'] or result.get('cases_count')!=12 or result.get('guards_count')!=24 or not result.get('all_fields_exact'):
+        raise RuntimeError('Original/native primitive gate incomplete')
+    record['primitive_fields_compared']=sum(len(case['fields']) for case in result['cases'])
+    record['primitive_fields_exact']=record['primitive_fields_compared'];record['original_selfcheck_passed']=result['native_original_selfcheck_passed']
+    command=[str(BUILD/'equal-input-ordinary'),str(fixtures)]
+    arm('equal-input-ordinary',command,True)
+    arm('equal-input-asan',[str(BUILD/'equal-input-asan'),str(fixtures)],True)
+    for tool in ('memcheck','initcheck','racecheck','synccheck'):
+        arm('equal-input-'+tool,['compute-sanitizer','--tool',tool,'--error-exitcode','99']+command,True)
+    for name,item in result['fixture_manifest'].items():
+        path=fixtures/name
+        if path.stat().st_size!=item['bytes'] or digest(path)!=item['sha256']:raise RuntimeError('Fixture witness changed: '+name)
+    record.update(fixture_files_verified=len(result['fixture_manifest']),fixtures_sha256=digest(fixtures/'result.json'),
+                  all_fields_exact=True,all_guards_passed=True,exit_code=0)
+except BaseException as error:record['errors'].append({'type':type(error).__name__,'message':str(error)})
+finally:
+    try:
+        o.check_lease(fd,ROOT/'coordination/gpu.lock')
+        after=json.loads(o.query(['docker','inspect',o.REFERENCE_CONTAINER]))[0];save('reference-after.json',after)
+        if after['State']['Running'] or after['State']['Pid']:raise RuntimeError('Reference state changed')
+        if before:
+            for key in ('Config','HostConfig','Image','Id'):
+                if before[key]!=after[key]:raise RuntimeError('Reference configuration changed: '+key)
+            canon=lambda xs:sorted(json.dumps(x,sort_keys=True,separators=(',',':')) for x in xs)
+            if canon(before['Mounts'])!=canon(after['Mounts']):raise RuntimeError('Reference mounts changed')
+        for source in (CAP,BASE,SOURCE):
+            for name,h in json.loads((source/'source-manifest.json').read_text()).items():
+                if digest(source/name)!=h:raise RuntimeError('Immutable source changed after qualification: '+name)
+        if qualified:
+            for name,h in qualified['artifacts_sha256'].items():
+                if digest(QUALIFIED/name)!=h:raise RuntimeError('Qualified artifact changed after qualification: '+name)
+        for name,h in record.get('candidate_artifacts_sha256',{}).items():
+            if digest(BUILD/name)!=h:raise RuntimeError('Candidate artifact changed after qualification: '+name)
+        if o.query(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits']).strip():raise RuntimeError('GPU clients remain')
+        record.update(sources_and_artifacts_preserved=True,reference_stopped=True,reference_configuration_preserved=True,gpu_free=True)
+    except BaseException as error:
+        record['errors'].append({'phase':'postflight','type':type(error).__name__,'message':str(error)});record['exit_code']=125
+    record['ended_ns']=time.time_ns();save('result.json',record);os.close(fd)
+print(json.dumps(record),flush=True);raise SystemExit(record['exit_code'])

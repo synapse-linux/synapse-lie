@@ -1,0 +1,135 @@
+{
+  "started_ns": 1791105488507121181,
+  "supervisor": {
+    "pid": 2250200,
+    "start_ticks": 80203725,
+    "group": 2250199,
+    "parent": 2250199,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d1144167a2a6f3d4",
+  "scope": "Read-only selected global-layer36 DeltaNet in both2048-row chunks and full second-chunk entering HC; actual4096-token qualified prompt prefix, native ASan/UBSan observer, actual device-selected EOS; no production change or performance gate",
+  "exit_code": 125,
+  "errors": [
+    {
+      "type": "RuntimeError",
+      "message": "Actual4K prefix fields differ; numerical conversion gate remains open"
+    }
+  ],
+  "arms": [
+    {
+      "name": "observer-build",
+      "exit_code": 0
+    },
+    {
+      "name": "native-asan",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefix-capture-r1/test-cuda-qsa-prefix-capture",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--tokens",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-prefix-capture-r1/prompt.tokens",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-prefix-capture-r1/native.jsonl",
+        "--context",
+        "262144",
+        "--chunk",
+        "2048",
+        "--output-tokens",
+        "1",
+        "--concurrency",
+        "1",
+        "--kv-bits",
+        "8",
+        "--io-workers",
+        "16",
+        "--memory-budget-mib",
+        "112640",
+        "--timeout",
+        "1800",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--temperature",
+        "0",
+        "--top-k",
+        "20",
+        "--top-p",
+        ".95",
+        "--seed",
+        "1234",
+        "--sampling",
+        "device"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "original-v061",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/d1144167a2a6f3d4/tools/tensorfold-v061/capture-original-qsa-prefix.py",
+        "--adapter-root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/6c592c7d38d9b314",
+        "--source-root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-prefix-capture-r1"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "production_files_changed": 0,
+  "compiled_runtime_files_identical": 179,
+  "physical_prompt_tokens": 4096,
+  "context_capacity": 262144,
+  "chunk_limit": 2048,
+  "output_tokens": 1,
+  "drafts": false,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "native_io_workers": 16,
+  "sampling_backend": "device",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "d1144167a2a6f3d4": 3,
+    "6c592c7d38d9b314": 391,
+    "801f56ba21ff5eba": 849
+  },
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "7c3ee215348a4e9da6e869032e46d5b4ed50cac58651bbfa76451b3eead66538",
+    "test-cuda-forward-capture": "5dacd0a419743177ac2fee7c4888a66336cbbd67a8b08b3cef484593b84344a1",
+    "test-cuda-layer-guards": "7244b218389307011dc73a7fcd71fe90fbe2383411f17bbffd166d3bf89923e3",
+    "test-cuda-qsa-score": "74884abcf2835e25ce3f29d8e1d0e9e290dbcaed8d61badea8fb92a0a8b2aee0"
+  },
+  "preceding_128k_gate": {
+    "sha256": "282ab98cdd15776aab9738d33a64ead514666e01ce1846ee2c02a82f88bd1ac6",
+    "exit_code": 125,
+    "accepted": false
+  },
+  "prompt_file_sha256": "9e7cc32e8557b2b939b3941b94fdab6751bba545f2033d4a99a772479d9d49a7",
+  "retained_128k_prompt_sha256": "a558fc0029d4c9fc36bfa900507aafb2fe5d3e68cc60ef69bca4d3e10e6186ce",
+  "observer_executable_sha256": "5f71e6adeb0c7b08f08dc26d05f6a721e3c47ed16b05a475a205d3e051c160c1",
+  "activation_files_verified": 89,
+  "native_selected_ids": [
+    248046
+  ],
+  "native_visible_ids": [],
+  "original_selected_ids": [
+    248046
+  ],
+  "first_output_equal": true,
+  "all_fields_exact": false,
+  "fields_compared": 44,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791105676053511123
+}

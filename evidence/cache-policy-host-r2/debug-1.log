@@ -1,0 +1,66 @@
+Building C object CMakeFiles/lie_memory_gate.dir/src/memory_gate.c.o
+Linking C static library liblie_memory_gate.a
+Built target lie_memory_gate
+Building C object CMakeFiles/lie_cache_policy.dir/src/cache_policy.c.o
+Linking C static library liblie_cache_policy.a
+Built target lie_cache_policy
+Building C object CMakeFiles/test-cache-policy.dir/tests/test_cache_policy.c.o
+Linking C executable test-cache-policy
+Built target test-cache-policy
+[  0%] Built target lie_memory_gate
+[100%] Building C object CMakeFiles/test-memory-gate.dir/tests/test_memory_gate.c.o
+[100%] Linking C executable test-memory-gate
+[100%] Built target test-memory-gate
+[  0%] Building C object CMakeFiles/lie_cache_storage.dir/src/cache_storage.c.o
+[  0%] Building C object CMakeFiles/lie_cache_extent.dir/src/cache_extent.c.o
+[  8%] Linking C static library liblie_cache_extent.a
+[  8%] Built target lie_cache_extent
+[  8%] Linking C static library liblie_cache_storage.a
+[  8%] Building C object CMakeFiles/lie_cache_pool.dir/src/cache_pool.c.o
+[  8%] Built target lie_cache_storage
+[  8%] Built target lie_memory_gate
+[ 16%] Linking C static library liblie_cache_pool.a
+[ 16%] Building C object CMakeFiles/lie_sampling.dir/src/sampling.c.o
+[ 16%] Built target lie_cache_pool
+[ 25%] Building C object CMakeFiles/lie_wake.dir/src/wake.c.o
+[ 33%] Linking C static library liblie_sampling.a
+[ 33%] Linking C static library liblie_wake.a
+[ 33%] Built target lie_sampling
+[ 33%] Building C object CMakeFiles/lie_flow.dir/src/flow.c.o
+[ 33%] Built target lie_wake
+[ 41%] Building C object CMakeFiles/lie_pending_rows.dir/src/pending_rows.c.o
+[ 50%] Linking C static library liblie_flow.a
+[ 50%] Linking C static library liblie_pending_rows.a
+[ 50%] Built target lie_flow
+[ 50%] Building C object CMakeFiles/lie_row_tables.dir/src/row_tables.c.o
+[ 50%] Built target lie_pending_rows
+[ 58%] Building C object CMakeFiles/lie_io_pool.dir/src/io_pool.c.o
+[ 58%] Linking C static library liblie_row_tables.a
+[ 58%] Linking C static library liblie_io_pool.a
+[ 58%] Built target lie_row_tables
+[ 58%] Building C object CMakeFiles/lie_state.dir/src/state.c.o
+[ 58%] Built target lie_io_pool
+[ 58%] Building C object CMakeFiles/lie_row_gather.dir/src/row_gather.c.o
+[ 58%] Linking C static library liblie_state.a
+[ 66%] Linking C static library liblie_row_gather.a
+[ 66%] Built target lie_state
+[ 66%] Built target lie_row_gather
+[ 66%] Built target lie_cache_policy
+[ 66%] Building C object CMakeFiles/lie_io.dir/src/io.c.o
+[ 66%] Building C object CMakeFiles/lie_inference.dir/src/inference.c.o
+[ 75%] Linking C static library liblie_inference.a
+[ 75%] Linking C static library liblie_io.a
+[ 75%] Built target lie_inference
+[ 75%] Built target lie_io
+[ 83%] Building C object CMakeFiles/lie_round.dir/src/round.c.o
+[ 83%] Building C object CMakeFiles/lie_generation.dir/src/generation.c.o
+[ 83%] Linking C static library liblie_round.a
+[ 83%] Built target lie_round
+[ 83%] Linking C static library liblie_generation.a
+[ 83%] Built target lie_generation
+[ 91%] Building C object CMakeFiles/lie_core.dir/src/worker.c.o
+[ 91%] Building C object CMakeFiles/lie_core.dir/src/core_input.c.o
+[ 91%] Building C object CMakeFiles/lie_core.dir/src/text.c.o
+[ 91%] Building C object CMakeFiles/lie_core.dir/src/prefix_cache.c.o
+[100%] Linking C static library liblie_core.a
+[100%] Built target lie_core

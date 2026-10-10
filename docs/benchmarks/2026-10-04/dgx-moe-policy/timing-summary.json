@@ -1,0 +1,90 @@
+{
+  "scope": "Serial native/original AR controls; uncontrollable filesystem/thermal history, no MTP comparison or established scheduler gain",
+  "quality_qualified": false,
+  "arms": {
+    "native": {
+      "values": [
+        {
+          "trial": 0,
+          "warmup": true,
+          "prefill_token_s": 254.9323078043921,
+          "decode_token_s": 29.069984803956142
+        },
+        {
+          "trial": 1,
+          "warmup": false,
+          "prefill_token_s": 352.0124911632489,
+          "decode_token_s": 30.2303471363328
+        },
+        {
+          "trial": 2,
+          "warmup": false,
+          "prefill_token_s": 362.5988015871652,
+          "decode_token_s": 30.341816017484632
+        },
+        {
+          "trial": 3,
+          "warmup": false,
+          "prefill_token_s": 340.3901983259557,
+          "decode_token_s": 30.307505455621968
+        },
+        {
+          "trial": 4,
+          "warmup": false,
+          "prefill_token_s": 322.25481857685634,
+          "decode_token_s": 30.06544185913202
+        },
+        {
+          "trial": 5,
+          "warmup": false,
+          "prefill_token_s": 331.25242458012445,
+          "decode_token_s": 30.29060685270255
+        }
+      ],
+      "prefill_median_token_s": 340.3901983259557,
+      "decode_median_token_s": 30.29060685270255
+    },
+    "original-v061": {
+      "values": [
+        {
+          "trial": 0,
+          "warmup": true,
+          "prefill_token_s": 294.5213090861057,
+          "decode_token_s": 32.627092793087606
+        },
+        {
+          "trial": 1,
+          "warmup": false,
+          "prefill_token_s": 344.122444831029,
+          "decode_token_s": 36.19140618647654
+        },
+        {
+          "trial": 2,
+          "warmup": false,
+          "prefill_token_s": 343.4572657375661,
+          "decode_token_s": 36.11151025344345
+        },
+        {
+          "trial": 3,
+          "warmup": false,
+          "prefill_token_s": 340.71210341523744,
+          "decode_token_s": 36.09307121379849
+        },
+        {
+          "trial": 4,
+          "warmup": false,
+          "prefill_token_s": 346.85011482527244,
+          "decode_token_s": 35.274606522522994
+        },
+        {
+          "trial": 5,
+          "warmup": false,
+          "prefill_token_s": 324.21108538794465,
+          "decode_token_s": 35.91636794117325
+        }
+      ],
+      "prefill_median_token_s": 343.4572657375661,
+      "decode_median_token_s": 36.09307121379849
+    }
+  }
+}

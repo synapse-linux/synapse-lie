@@ -1,0 +1,179 @@
+{
+  "actual_selected_scope": "Complete KV8 producer in shared private chunk_row; actual current serial storage, multi and standalone KV8 entries",
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "base_commit": "7cea2b50bb0cbb4a5d13b5b3ef2145830924f9fc",
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-ATTENTION-MATRIX-SOURCE.md",
+  "dequantization": {
+    "instructions": [
+      "add.f32x2",
+      "mul.f32x2",
+      "mul.f32x2",
+      "cvt.rn.bf16x2.f32"
+    ],
+    "invalid_rows": "Zero code and scale, no invalid sparse/cache address formed",
+    "native_guard_differences": "Finite/nonnegative scales, BF16 finite results and uniform fault barriers; failed candidate is unpublished",
+    "no_fused_multiply_or_ftz_modifier_introduced": true,
+    "ordered_operations": "(signed int8 code + 0.5) * F16 scale * 0.0078125"
+  },
+  "global_inputs": {
+    "codes": "Eight uint4 vectors per lane, key=base+t/16+8*i, column=(t&15)*16; full inputs precede shared stores",
+    "four_byte_aligned_public_loans_preserved": true,
+    "q": "Four uint4 vectors per lane, head=warp+4*i, column=lane*8; head<12 mask",
+    "scales": "Four F16 values per lane, key=base+t/2, first group=(t&1)*4; masks precede ID/address/load"
+  },
+  "historical_artifact_metadata": {
+    "arch": "sm121",
+    "enable_fp_fusion": true,
+    "enable_reflect_ftz": true,
+    "num_stages": 1,
+    "num_warps": 4,
+    "ptx_target": "sm_121a",
+    "shared_bytes": 24576,
+    "triton_version": "3.7.1"
+  },
+  "historical_artifact_scope": "Old MIT KV8 _chunks producer text; not accepted current v0.6.1 serial/multi generated specialization",
+  "historical_mit_source": [
+    {
+      "bytes": 19497,
+      "path": "third_party/tensorfold-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+      "sha256": "d42e396557397f29e110fe7705daf749d16531ab11f0a57f468e95a228a4a7ac"
+    },
+    {
+      "bytes": 3042,
+      "path": "third_party/tensorfold-path/src/tensorfold/families/qwen4_exp/cuda/kvquant.py",
+      "sha256": "b893b9841117629f3e6f37eb9e3c3994242bf8d3476657f7cc6885d3bb6c8123"
+    }
+  ],
+  "historical_mit_source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "historical_original_compiler_text_read_only": [
+    {
+      "bytes": 47185,
+      "path": "evidence/dgx-attention-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.ttgir",
+      "sha256": "ba7d852c873a97ddc7e2e3cc796d3ca32ba605674229e9874188eebf0d26aa0c"
+    },
+    {
+      "bytes": 203117,
+      "path": "evidence/dgx-attention-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.ptx",
+      "sha256": "ac2636dd8f8ec17b9b0fa8f7552bab5e798dbc4c49b6cb8f262791129674a017"
+    },
+    {
+      "bytes": 1095,
+      "path": "evidence/dgx-attention-r1/AXC4AAMQ6EVOFB5GFHKRAPMOYVVQT2DLBLUTH3KFFUTB5UXGCEFQ/_chunks.json",
+      "sha256": "7d4bc3b1118ac302ecc14c7ab2e6a6169d318874788563764c411489279a8a79"
+    }
+  ],
+  "historical_qualification_receipts_modified": false,
+  "isa_documentation_read": {
+    "fact": "FP32x2 add/multiply introduced in PTX8.6, require SM100+; selected source target is SM121",
+    "scope": "Official documentation lookup only, not installed SDK or generated acceptance; no older-platform claim",
+    "url": "https://docs.nvidia.com/cuda/parallel-thread-execution/"
+  },
+  "k_raw_conversion": {
+    "matrix_byte_address": "(read XOR (sector*64))+half*512",
+    "passes": 2,
+    "read_byte_base": "((t&7)<<10)|((((t&7)<<4)|((t&96)<<2)) XOR ((t<<1)&48))",
+    "store_byte_address": "write+i*128, input[pass*4+i]",
+    "vectors_per_lane_per_pass": 4,
+    "write_byte_base": "(((t<<6)&7680)|((t&7)<<4)) XOR (t&112)",
+    "x4_matrix_reads_per_lane_per_pass": 4
+  },
+  "kind": "manual_source_derivation_not_qualification",
+  "legacy_standalone_bf16_producer_changed": false,
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original_source": [
+    {
+      "bytes": 20842,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+      "sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692"
+    },
+    {
+      "bytes": 3042,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/kvquant.py",
+      "sha256": "b893b9841117629f3e6f37eb9e3c3994242bf8d3476657f7cc6885d3bb6c8123"
+    }
+  ],
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "preceding_frozen_source_derivation": "third_party/tensorfold-attention-cache-source-audit.json",
+  "preserved": [
+    "QK/PV MMA numerical order and selected kWidth4 visits",
+    "Chunk512/tile64/128 launched threads and grids",
+    "Same score scale, F32 softmax, partials and BF16 output",
+    "Cache/causal/sparse IDs and public span alignment",
+    "Public ABI/persisted State, allocation/stream/event owners, HOST/GPU workers",
+    "C17 reactive scheduling/resource/completion ownership"
+  ],
+  "public_abi_layout_changed": false,
+  "q_p_operands": {
+    "coordinates": "g=lane/4,u=lane%4; rows g,g+8, columns K32_base+4*u and +16",
+    "p_store": [
+      "cvt.rn.bf16x2.f32",
+      "stmatrix.x4.shared.b16"
+    ],
+    "read_instruction": "ld.shared.v2.b32",
+    "register_order": "Even then odd K16 fragment in each K32 group",
+    "shared_index_bf16_elements": "row*width + (column XOR ((row&3)<<4))"
+  },
+  "raw_conversion_sequence": [
+    "K scales: st.shared.v4.b16 and retained ld.shared.v4.b32 scale vectors",
+    "V scales: two stmatrix.x1.shared.b16 exchanges and retained vector scale tile",
+    "K codes: two N32 shared exchanges and x4 ldmatrix reads of raw bytes",
+    "V codes: full st.shared.v4.b8 transpose and ordered scalar word reads",
+    "Final K/V operand dequantization in registers, before QK",
+    "Final fault/CTA retirement before P reuses raw shared bytes"
+  ],
+  "reactive_ownership_host_gpu_workers_changed": false,
+  "remaining": [
+    "Actual current v0.6.1 serial/multi original/native KV8 specialization and complete matrix address/register/global/shared correspondence",
+    "Generated ordering/math/FTZ and real register/local/shared footprint, races and guarded tails",
+    "Whole-model intermediate/token correctness and repeated matched prefill/decode performance"
+  ],
+  "schema": 1,
+  "separate_mtp_vision_fork_integration_changed_or_accepted": false,
+  "shared_source_declarations": {
+    "actual_compiled_allocation_or_occupancy_accepted": false,
+    "before_kv8_arena_bytes": 43008,
+    "current_bf16_total_declared_bytes": 43456,
+    "current_kv8_arena_bytes": 24576,
+    "current_kv8_total_declared_bytes": 25024,
+    "explicit_reduction_softmax_bytes": 448,
+    "kv8_declared_byte_reduction": 18432,
+    "original_reduction_aliasing_reproduced": false,
+    "persistent_q_byte_extent": [
+      16384,
+      24576
+    ],
+    "raw_arena_byte_extent": [
+      0,
+      16384
+    ],
+    "retirement": "CTA barriers between raw exchanges; final raw-reader fault barrier before P; end-tile barriers before next raw producer",
+    "reused_p_byte_extent": [
+      0,
+      2048
+    ]
+  },
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "target": {
+    "bytes": 49681,
+    "path": "kernels/cuda/attention.cu",
+    "sha256": "d5f786c6031424cd4468ca9c84dc3d9ae9e4736f8f43cbe0eda2ac6800600ede"
+  },
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "v_raw_conversion": {
+    "byte_store_address": "(write XOR (parity*64+low*4))+parity*1024+low*2048+high*256",
+    "read_byte_base": "(((t<<9)&15360)|((t&3)<<5)) XOR (t&92) OR ((t&32)<<3)",
+    "register_b_pairs": "Same even/odd kWidth4 order and scale groups as retained original PTX",
+    "source_bytes": "column=low+high*8, input[parity+row*2], row0..3",
+    "word_addresses": "at=read XOR (j*4); at,at+128,(at XOR32)+512,(at XOR32)+640",
+    "write_byte_base": "((((t&16)?544:0)|((t<<1)&28)) XOR ((t&64)>>1))|((t&1)<<6)|((t&32)<<2)"
+  },
+  "whole_engine_algorithmic_parity_accepted": false
+}

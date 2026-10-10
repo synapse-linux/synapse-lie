@@ -1,0 +1,10 @@
+{
+  "scope": "First CUDA trace analyzer only; both GPU measurements and output controls remain qualified",
+  "exit_code": 1,
+  "capsule": "14751277d4be1310",
+  "log_sha256": "162bee87c1a719220ffd8a3d39b0474b41774f7ea66f9d7ebad8091e39eef7aa",
+  "error": "Native lookup rows are on gridY; initial analyzer incorrectly selected gridX",
+  "corrected_source_capsule": "bf0dad1d0401ce73",
+  "corrected_exit_code": 0,
+  "gpu_rerun": false
+}

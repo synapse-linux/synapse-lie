@@ -1,0 +1,188 @@
+{
+  "base_commit": "6a81cbd8181d4e0d37de420c9e12bff6481bfeff",
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/KERNEL-SETUP.md",
+  "cpu_fixture_changes": "Linkage stubs only; no execution or registry-reuse acceptance",
+  "first_party_control_spdx": "MIT",
+  "grouped_prefill_setup_symbols": [
+    {
+      "epilogue": 0,
+      "group_size": 32,
+      "m": 1,
+      "rt": 2,
+      "shared_bytes": 39936,
+      "stages": 3,
+      "wm": 2,
+      "wn": 4
+    },
+    {
+      "epilogue": 3,
+      "group_size": 32,
+      "m": 1,
+      "rt": 2,
+      "shared_bytes": 39936,
+      "stages": 3,
+      "wm": 2,
+      "wn": 4
+    },
+    {
+      "epilogue": 2,
+      "group_size": 32,
+      "m": 2,
+      "rt": 2,
+      "shared_bytes": 36864,
+      "stages": 2,
+      "wm": 2,
+      "wn": 4
+    }
+  ],
+  "historical_qualification_receipts_modified": false,
+  "initial_numerical_port_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "kind": "manual_source_derivation_not_qualification",
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "native_differences_retained": [
+    "Grouped prepare still eagerly configures all three prefill symbols in the same order",
+    "Two decode occupancy queries and multiprocessor query remain per prepare",
+    "Successful setter reuse is per memory parent/module/context lifetime, not process static",
+    "Failures retain and poison the existing parent registry rather than allowing automatic retry",
+    "Shared setup errors use the common deterministic CUDA kernel setup failed prefix"
+  ],
+  "new_owner_allocation_stream_event_wait_or_cpu_model_forward": false,
+  "new_public_symbols": [
+    "lie_cuda_experts_prepare_shared",
+    "lie_cuda_kernel_setup_shared"
+  ],
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "null_registry_retains_per_call_setup": true,
+  "numerical_port_spdx": "MIT",
+  "operator_contract": "docs/CUDA-EXPERTS.md",
+  "original": [
+    {
+      "bytes": 14809,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.cu",
+      "sha256": "d59f7a410794a8a58ef9c7ebb4ba392dac2d4dffaed5d2ece83f872793f8530c"
+    },
+    {
+      "bytes": 8947,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts_prefill.cu",
+      "sha256": "b5457cbdd750edd93381eea8f5a09eef5a2882596525e6cf0850e17af615e3c3"
+    },
+    {
+      "bytes": 4226,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/cuda/experts.cuh",
+      "sha256": "8de734885943e6f547feae4796aa1d7bdacf119494c99c776e4d0cc165d1fec0"
+    }
+  ],
+  "original_source_facts": [
+    "Grouped prefill calls a checked setter once per template at lazy first use, including attributes below 48 KiB",
+    "Decode caches occupancy and multiprocessor count in static template state"
+  ],
+  "performance_accepted": false,
+  "prepared_descriptor_published_only_after_success": true,
+  "preserved": [
+    "Numerical kernel bodies and exact symbol/shared-byte selection",
+    "Plan validation/layout and planning submission order",
+    "Device refusal and prepared descriptor layout",
+    "Epilogue dispatch, geometry, streams, operand spans and numerical cast boundaries",
+    "C17 reactive scheduling/resource/completion ownership and existing worker counts"
+  ],
+  "public_abi_layout_changed": false,
+  "registry_envelope": {
+    "combined": 79,
+    "existing_capacity": 128,
+    "grouped_prefill": 3,
+    "qmm": 72,
+    "reserved_metadata_changed": false,
+    "router": 4
+  },
+  "remaining": [
+    "Finish selected-path numerical and launch source conversion/audit",
+    "C17/CUDA SDK linkage and private symbol ABI acceptance",
+    "Grouped setup failure/creator/lifetime/capacity and warm/capture acceptance",
+    "Installed original artifact/frontend/math acceptance",
+    "Deferred whole-model intermediate/token identity and repeated matched PP/TG acceptance"
+  ],
+  "removed_cpp_control": {
+    "base_commit": "6a81cbd8181d4e0d37de420c9e12bff6481bfeff",
+    "path": "kernels/cuda/experts_api.cu",
+    "replacement": "src/cuda_experts.c"
+  },
+  "schema": 1,
+  "source_changes": [
+    "Grouped prepare/admission/current-device checks/route and numerical dispatch move into C17",
+    "Private numerical entry points use C linkage and pointer operands",
+    "Common C17 cudaFuncSetAttribute binding replaces QMM/router duplicate C++ callbacks",
+    "Three eagerly prepared grouped-prefill symbols borrow the existing memory-parent setup registry",
+    "Actual collective/serial and pinned graph constructors use additive shared preparation"
+  ],
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "targets": [
+    {
+      "bytes": 2545,
+      "path": "include/lie/cuda_experts.h",
+      "sha256": "f4911df00258988561354958ef5a368d17d21dd0bf00794e4fdfed52e0e9aaa0"
+    },
+    {
+      "bytes": 687,
+      "path": "include/lie/cuda_kernel_setup.h",
+      "sha256": "68674f586ba83c1a2b05e138d3ee4194d474781615aaa6361a7904c52883101a"
+    },
+    {
+      "bytes": 2051,
+      "path": "src/cuda_experts.c",
+      "sha256": "d5ef7e95370ac7fedd77cb505c56a5b5bef167709df27022a95a3f7feb3b82c4"
+    },
+    {
+      "bytes": 741,
+      "path": "src/cuda_experts_internal.h",
+      "sha256": "f91b8714719e1fae364325e96b84bada44bd3499bd04b6e5ecb8716553c885d1"
+    },
+    {
+      "bytes": 1240,
+      "path": "src/cuda_kernel_setup.c",
+      "sha256": "07e70028e4e6125672032861765df9cdc9f1f0585961f92fc2b7244b3d54235d"
+    },
+    {
+      "bytes": 14274,
+      "path": "kernels/cuda/experts.cu",
+      "sha256": "2cdc6d13fc37e1d13651cdfdc33c4edd6d33361d6bbc4d4c4fedaa4d120b0b9e"
+    },
+    {
+      "bytes": 106,
+      "path": "kernels/cuda/experts_internal.cuh",
+      "sha256": "935a1f5bc69c32e0b769c9203fcf3fc66b441183ae40bb239688545720865f5e"
+    },
+    {
+      "bytes": 8230,
+      "path": "kernels/cuda/experts_prefill.cu",
+      "sha256": "0c6e01eaa2491f66ec421696e244db2a13a822c9b9eae94a604c1f69da3bee62"
+    },
+    {
+      "bytes": 15656,
+      "path": "kernels/cuda/moe.cu",
+      "sha256": "c0e76bed90cd272fb1815f5f7ec61c944b7802e0aee64845632ba6df6021ae25"
+    },
+    {
+      "bytes": 3879,
+      "path": "kernels/cuda/qmm_api.cu",
+      "sha256": "e8f8689e723efae33452be1d620044dda3523fb2ab9d6c9b4ee6166009dc80f4"
+    },
+    {
+      "bytes": 45038,
+      "path": "src/cuda_qwen_collective.c",
+      "sha256": "4e28adde67ff1a93a9a67059fc1f52f3acb082ba05a62e15df333a6b9a48a0b3"
+    },
+    {
+      "bytes": 28016,
+      "path": "src/cuda_qwen_graph.c",
+      "sha256": "b8ba8a451b0e876a6edad47d863795490b5702f86baa6c73a1fc218b63b95f12"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_engine_algorithmic_parity_accepted": false
+}

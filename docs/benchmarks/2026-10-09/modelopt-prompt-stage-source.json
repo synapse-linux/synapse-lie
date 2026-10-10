@@ -1,0 +1,33 @@
+{
+  "scope": "TensorFold v0.6.1 source-only ModelOpt CUDA comparison; no GPU execution",
+  "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "bodies": [
+    {
+      "name": "NVFP4/FP8/MXFP8 prompt GEMM device body",
+      "original": "third_party/tensorfold-v061-path/src/tensorfold/cuda/nvfp4/prompt.cu",
+      "original_sha256": "89275c250aec25c6fe2abe02ca596c96b0e797d3191e0d4aef176c3b22dc0155",
+      "native": "kernels/cuda/nvfp4_prompt.cu",
+      "native_sha256": "9c39aad9c8cfe86efb37e813a274336eb9f8ec2c760f13385d4df87f3668e765",
+      "start": "enum Mode : int { FP4 = 0, FP8 = 1, MXFP8 = 2 };",
+      "original_end_before": "template <int MODE, int BM, int BN, int WM, int WN, int STAGES, bool F32>\nvoid launch",
+      "native_end_before": "template <int MODE, int BM, int BN, int WM, int WN, int STAGES, bool F32>\nlie_status launch",
+      "bytes": 8689,
+      "body_sha256": "fe0ec5506d5c55f18b4b7fd6f7a0241850d1ae1a842afbd62cc1380bedae736c",
+      "byte_identical": true
+    },
+    {
+      "name": "NVFP4 to FP8 prompt weight staging device body",
+      "original": "third_party/tensorfold-v061-path/src/tensorfold/cuda/nvfp4/qmmf.cu",
+      "original_sha256": "934925e487830a39fc657ceb474abb2a12a1ec7584aed97203e25785f7eb6bc5",
+      "native": "kernels/cuda/nvfp4_qmmf.cu",
+      "native_sha256": "e910973569f4e9ad9e287ef94719fcc95e36a0e07c42828002415b6877bfec8a",
+      "start": "__global__ void __launch_bounds__(256) stage_fp4_kernel",
+      "end_before": "\n}\n\n}  // namespace",
+      "end_included_bytes": 2,
+      "bytes": 2473,
+      "body_sha256": "966355b93fa725a714b7cf07ef94c711dc4243a7b847fd829c9bb789a7c845a1",
+      "byte_identical": true
+    }
+  ],
+  "limits": "C17 argument/shape selection, actual checkpoint branch, compilation, numerical output and performance are separate gates"
+}

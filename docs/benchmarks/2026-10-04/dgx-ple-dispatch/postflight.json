@@ -1,0 +1,78 @@
+{
+  "started_ns": 1791085187180827331,
+  "exit_code": 0,
+  "errors": [],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free_before_acquisition": true,
+  "owned_identities_absent_including_collector": 514,
+  "qualified_artifacts_sha256": {
+    "synapse-lie-bench": "310196d3ddf3f75374aa57e99e2efa8a1caa5629dd1cc5e13c56d1605813ae56",
+    "test-cuda-forward-capture": "011a8612c487d3bc53cc15e7019c01a4aad4db1ae4a3e6f29613523374c0724e",
+    "test-cuda-layer-guards": "149f481de435c2d9b313fa9d375f9079c74ddcb0a993d7039c1286c948a1dd4b"
+  },
+  "additional_qualifications_verified": {
+    "native-qmm-policy-r1": {
+      "artifacts_sha256": {
+        "synapse-lie-bench": "234092053e8e5ab56440426f9435c81cf44ca71bea78e079c51c9d0290b02ec4",
+        "test-cuda-forward-capture": "9f9b0528c38de8fad6ee99487180a8b53b33c6c370ab8bbee5eae420d0bb8d17",
+        "test-cuda-layer-guards": "0707dee8e9aa9acd6850f2413e92c5b5a1d9df027ad6839f1132d9e672ceea60",
+        "test-cuda-qmm": "d0712aa25c5ff0c40cdaa714afaa990d9a83a8fa0d11ef36485909aa0b15c1c0"
+      },
+      "source_files_verified": 389,
+      "reactive_runtime_preserved": true
+    }
+  },
+  "observer_artifacts_verified": {
+    "native-gdn1-mid112-r1": {
+      "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn1-state-r1/release/test-cuda-forward-capture",
+      "sha256": "785aa97ca23b53946085f60396407e559cffb55bcb7617f95e205de7cb00e2d6",
+      "source_files_verified": 386
+    },
+    "native-frontier-trace-r1": {
+      "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-frontier-trace-r1/release/test-cuda-forward-capture",
+      "sha256": "cf02606999125b5bf110e8d6bb132e99373080957eb485142c5c79e4463a1002",
+      "source_files_verified": 388
+    },
+    "native-gdn1-onset119-r1": {
+      "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn1-state-r1/release/test-cuda-forward-capture",
+      "sha256": "785aa97ca23b53946085f60396407e559cffb55bcb7617f95e205de7cb00e2d6",
+      "source_files_verified": 386
+    },
+    "native-ple-onset119-r1": {
+      "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-ple-onset119-r1/release/test-cuda-forward-capture",
+      "sha256": "3217e220ee46ec2a5f7783ff1cfacc727edc21faca69b358f4edd24ac32142f5",
+      "source_files_verified": 388
+    },
+    "native-qmm-frontier-r1": {
+      "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-qmm-policy-r1/cuda/test-cuda-forward-capture",
+      "sha256": "9f9b0528c38de8fad6ee99487180a8b53b33c6c370ab8bbee5eae420d0bb8d17",
+      "source_files_verified": 390
+    }
+  },
+  "parity_artifacts_verified": {
+    "native-qmm-parity-prose-r1": {
+      "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-qmm-policy-r1/cuda/synapse-lie-bench",
+      "sha256": "234092053e8e5ab56440426f9435c81cf44ca71bea78e079c51c9d0290b02ec4",
+      "quality_qualified": true,
+      "controller_exit": 0
+    },
+    "native-qmm-parity-128k-r1": {
+      "executable": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-qmm-policy-r1/cuda/synapse-lie-bench",
+      "sha256": "234092053e8e5ab56440426f9435c81cf44ca71bea78e079c51c9d0290b02ec4",
+      "quality_qualified": true,
+      "controller_exit": 0
+    }
+  },
+  "previous_native_executable_sha256": "7b96b3066cc8d8b3def86aa77d20f68320f5a128add114871bb93db7121ca63a",
+  "archive_sha256": "5843beba9c292010a78608d8e1687c9b4323863d1e7683f02570c5ac2972e72d",
+  "gpu_free": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "files_verified": 19001,
+  "capsules_verified": 13,
+  "ended_ns": 1791085189139687611
+}

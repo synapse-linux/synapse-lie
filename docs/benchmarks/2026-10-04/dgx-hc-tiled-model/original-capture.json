@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "counts": {
+    "logits": 256,
+    "prefill": 1,
+    "decode": 1,
+    "linear_inputs": 36
+  },
+  "prefill_state_frontier": 131072,
+  "decode_input_frontier": 131326,
+  "decode_cache_frontier": 131327,
+  "pending_last_recurrent_row_excluded": true,
+  "timings_usable": false
+}

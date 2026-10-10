@@ -1,0 +1,69 @@
+{
+  "scope": "Read-only machine-instruction diagnosis from completed CPU-only artifact inspection; no GPU initialization or compilation",
+  "source": "evidence/native-norm-inspect-r1/inspection.json",
+  "source_sha256": "53ce0dfe65fac2e2a98ec652099c928b132072cddf27de0b6328e4cc39b6e3b4",
+  "inspected_artifacts": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-norm-order-r1/release/liblie_cuda_hc.a": "81ac3689fe9939113704643638e695b25df31427c8d085cda1074dcf76d8a2b5",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton/YF2SWMDSQFUTEAIFCMVP7BAPEDFPGT2RC7AO7HWUKZQYHS6H4YHQ/_hc_normed.cubin": "83bd96fd09333070e1ebcc0d11e53f8bd60c33ff27219041d4d0a03a3231a85f",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/IK32XPXAM7QVRIZ4JGYLUGBFPAZFJW4HJQE2B753OLTW357I5TWQ/_hc_normed.cubin": "3f613dfbd093d85d48a901d93f754e4befe9378838aae4fa54ed6ef526192f8d",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-path-r1/triton/YF2SWMDSQFUTEAIFCMVP7BAPEDFPGT2RC7AO7HWUKZQYHS6H4YHQ/_hc_normed.ptx": "cd55b1ea06cbe1efad810781d8f36d6186f2f05448a3ddafcc133bf7119b677f",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/cache/tensorfold-v061-baseline-r1/triton/IK32XPXAM7QVRIZ4JGYLUGBFPAZFJW4HJQE2B753OLTW357I5TWQ/_hc_normed.ptx": "fffd5867b60f2307e0e718ee95ded302f31f5ca88d7b1289e01a964adce337bf"
+  },
+  "files": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-norm-inspect-r1/native-sass/command.log",
+      "sha256": "e8d26f158dba6b29f00a7d3722a5413136883ae5b631f3a00c42d25712d4f4c6",
+      "function": "Function : _ZN37_GLOBAL__N__c73aef1a_5_hc_cu_9825ea784normILb1EEEvPK13__nv_bfloat16PKfS5_PS1_PfjjfPKj",
+      "mean_and_root_instructions": [
+        "        /*0d40*/                   FMUL R3, R12, R6 ;                                                  /* 0x000000060c037220 */",
+        "                                                                                                       /* 0x004fc80000400000 */",
+        "        /*0d50*/                   FADD R3, R3, UR4 ;                                                  /* 0x0000000403037e21 */",
+        "                                                                                                       /* 0x001fe20008000000 */",
+        "        /*0d60*/                   UMOV UR4, 0x400 ;                                                   /* 0x0000040000047882 */",
+        "                                                                                                       /* 0x000fe40000000000 */",
+        "        /*0d70*/                   ULEA UR4, UR5, UR4, 0x18 ;                                          /* 0x0000000405047291 */",
+        "                                                                                                       /* 0x002fe2000f8ec0ff */",
+        "        /*0d80*/                   MUFU.SQRT R4, R3 ;                                                  /* 0x0000000300047308 */",
+        "                                                                                                       /* 0x000e240000002000 */",
+        "        /*0d90*/                   FSETP.GT.AND P0, PT, |R4|.reuse, 8.50705917302346158658e+37, PT ;   /* 0x7e8000000400780b */"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-norm-inspect-r1/original-sass/command.log",
+      "sha256": "875563205c769c40b7c1c3ff906efe5078235da23dbc82344702cddbc3da45af",
+      "function": "Function : _hc_normed",
+      "mean_and_root_instructions": [
+        "        /*0340*/                   HFMA2 R15, -RZ, RZ, 1.625, 0 ;                                      /* 0x3e800000ff0f7431 */",
+        "                                                                                                       /* 0x000fc600000001ff */",
+        "        /*0350*/                   FADD R13, R14, R13 ;                                                /* 0x0000000d0e0d7221 */",
+        "                                                                                                       /* 0x000fc80000000000 */",
+        "        /*0360*/                   FADD R13, R13, R18 ;                                                /* 0x000000120d0d7221 */",
+        "                                                                                                       /* 0x000fc80000000000 */",
+        "        /*0370*/                   FFMA R13, R13, 0.00039062500582076609135, R16 ;                     /* 0x39cccccd0d0d7823 */",
+        "                                                                                                       /* 0x001fc80000000010 */",
+        "        /*0380*/                   MUFU.SQRT R12, R13 ;                                                /* 0x0000000d000c7308 */",
+        "                                                                                                       /* 0x0000620000002000 */",
+        "        /*0390*/                   PRMT R14, R2.reuse, 0x7632, R14 ;                                   /* 0x00007632020e7816 */"
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-norm-inspect-r1/modern-sass/command.log",
+      "sha256": "875563205c769c40b7c1c3ff906efe5078235da23dbc82344702cddbc3da45af",
+      "function": "Function : _hc_normed",
+      "mean_and_root_instructions": [
+        "        /*0340*/                   HFMA2 R15, -RZ, RZ, 1.625, 0 ;                                      /* 0x3e800000ff0f7431 */",
+        "                                                                                                       /* 0x000fc600000001ff */",
+        "        /*0350*/                   FADD R13, R14, R13 ;                                                /* 0x0000000d0e0d7221 */",
+        "                                                                                                       /* 0x000fc80000000000 */",
+        "        /*0360*/                   FADD R13, R13, R18 ;                                                /* 0x000000120d0d7221 */",
+        "                                                                                                       /* 0x000fc80000000000 */",
+        "        /*0370*/                   FFMA R13, R13, 0.00039062500582076609135, R16 ;                     /* 0x39cccccd0d0d7823 */",
+        "                                                                                                       /* 0x001fc80000000010 */",
+        "        /*0380*/                   MUFU.SQRT R12, R13 ;                                                /* 0x0000000d000c7308 */",
+        "                                                                                                       /* 0x0000620000002000 */",
+        "        /*0390*/                   PRMT R14, R2.reuse, 0x7632, R14 ;                                   /* 0x00007632020e7816 */"
+      ]
+    }
+  ],
+  "root_cause": "Original assembler folds dimension reciprocal and epsilon into one FP32 FFMA; native emitted FMUL then FADD, crossing one BF16 midpoint on identical H/PSS/scale."
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "selected affine4/group32 MLX text AR PLE gate four-channel input/output transport and gated BF16 product",
+  "result": "source correction; no current CUDA build or model run",
+  "original_ptx_sequence": "ld.global.v2.b32 for four BF16 key/hidden/value channels, ld.global.v4.b32 for four FP32 norms, BF16-by-BF16 gated products, st.global.v2.b32 for four gated BF16 channels",
+  "native_after": "load4 BF16 key/hidden/value; load_float4 norm with aligned fast path and scalar fallback; two mul.bf16x2 gated products; store4 packed BF16",
+  "selected_alignment": "PLE contract guarantees 16-byte key/hidden/value/gated bases; dimensions are multiples of 512 and each lane offset is four BF16 elements. Norm bases are only guaranteed four-byte aligned, so load_float4 checks 16-byte alignment.",
+  "sha256": {
+    "historical_original_gate_ptx": "023ccee3b483534c8b234894d6b118c9053347c49680e25b2b0b8a574a3d29a6",
+    "native_ple_before": "e6bd868a1fb97261bd02285f6fad2be787c5690c1cce54bf05a36a5a6a2b4cf2",
+    "native_ple_after": "59164b76dbaf59603ecb60e0c8eb8bb5e4acc7e0c2c710400006924fc061e561",
+    "native_bf16_vector": "ead7aea6edcbcb8b550a95410da5579f8848c60a26bb5e9e7e6a0dea690e649b",
+    "native_ple_contract": "94cf32059ecef8ed6a92f35a7d60891962d6696960ef16ff2830bcba2bb2d235"
+  },
+  "local_evidence": "evidence/dgx-ple-r1/references/MEEKMVZSZLX7TYPDCDHOATQ3575S43FGSIKFLP3V6EJS4SNGH4BQ/_ple_gate.ptx",
+  "limitation": "Native generated vector instructions, exact BF16 values and throughput are not yet verified. The historical original PTX has an AST-identical gate function body at the current pin."
+}

@@ -1,0 +1,163 @@
+{
+  "exit_code": 0,
+  "scope": "Prepared diagnostic controller predicates and AST only; no GPU/model qualification",
+  "cases": [
+    {
+      "controller": "tools/tensorfold-v061/run-hc-write-norm-128k-parity.py",
+      "case": "actual-frozen-write-norm-scope",
+      "refused": false
+    },
+    {
+      "controller": "tools/tensorfold-v061/run-hc-write-norm-128k-parity.py",
+      "case": "invalid-scope-0",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/run-hc-write-norm-128k-parity.py",
+      "case": "invalid-scope-1",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/run-hc-write-norm-128k-parity.py",
+      "case": "invalid-scope-2",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/run-hc-write-norm-128k-parity.py",
+      "case": "invalid-scope-3",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/run-hc-write-norm-128k-parity.py",
+      "case": "invalid-scope-4",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/run-hc-write-norm-state-logits.py",
+      "case": "actual-frozen-write-norm-scope",
+      "refused": false
+    },
+    {
+      "controller": "tools/tensorfold-v061/run-hc-write-norm-state-logits.py",
+      "case": "invalid-scope-0",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/run-hc-write-norm-state-logits.py",
+      "case": "invalid-scope-1",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/run-hc-write-norm-state-logits.py",
+      "case": "invalid-scope-2",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/run-hc-write-norm-state-logits.py",
+      "case": "invalid-scope-3",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/run-hc-write-norm-state-logits.py",
+      "case": "invalid-scope-4",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "valid-same-binary-activation-fixture",
+      "refused": false
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "performance-prefill_write_norm_model_selected",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "performance-write_norm_submissions",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "performance-all_full_ids_equal",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "performance-arms",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-exit_code",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-ended_ns",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-all_fields_exact",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-fields_compared",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-all256_logits_equal",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-all256_outputs_equal",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-model_fusion_activation_qualified",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-upmix_submissions",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-prefill_write_norm_model_selected",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-write_norm_submissions",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-compiled_source_manifest_sha256",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-native_executable_sha256",
+      "refused": true
+    },
+    {
+      "controller": "tools/tensorfold-v061/collect-hc-write-norm.py",
+      "case": "activation-report-hash",
+      "refused": true
+    }
+  ],
+  "case_count": 30,
+  "actual_live_scope_sha256": "c0ae814035700834e71b62a88e7bae1d2c5837927986b820d14109fb1085f492",
+  "source_sha256": {
+    "tools/tensorfold-v061/run-hc-write-norm-128k-parity.py": "96dd2ba92a74cee389c24063ff7b57e0a9275bd7c506a866c589f0609b93f663",
+    "tools/tensorfold-v061/run-hc-write-norm-state-logits.py": "5d85cd1b5a20befbfaad4a0080c3e2ada812f6b648515f3a6674d0f91642759b",
+    "tools/tensorfold-v061/collect-hc-write-norm.py": "5e090c978fa42d168b96d3ba0bf2e065670cb4ed1a0eb0d5ae2427aa3b8972a2"
+  }
+}

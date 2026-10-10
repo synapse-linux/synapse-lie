@@ -1,0 +1,103 @@
+{
+  "base_commit": "50c9cca7a53638e1e70c2be371be7017974ba338",
+  "bindings": {
+    "HC_RMS_PLE": "RN fma(total, existing FP32 reciprocal, epsilon); sqrt.approx.ftz.f32; div.full.f32(1, root)",
+    "PLE_gate_signed_root": "Existing approximate FTZ root delegates; constant sqrtf(dims) remains separate",
+    "QSA_mean_and_score": "Existing full division now delegates to shared helper",
+    "preparation_pooling": "div.full.f32(total, existing width); RN add epsilon; sqrt.approx.ftz.f32; div.full.f32(1, root)"
+  },
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-TRITON-F32-SOURCE.md#shared-normalization-extraction",
+  "deferred": [
+    "Remaining whole selected-path operation/launch source review",
+    "Actual installed original/native contraction, FTZ, PTX/SASS and resources",
+    "Grouped build, HOST/sanitizer/SDK/GPU model and fault campaign",
+    "Current State/logit/token identity and matched repeated long-context PP/TG"
+  ],
+  "derived_caller_licenses": "Original MIT or MIT AND Apache-2.0 markers and notices retained",
+  "historical_cache_lookup": {
+    "archive_payload_extracted": false,
+    "loose_local_pool_prep_PTX_SASS_matches_found": false,
+    "recorded_remote_cache_path_missing_locally": true,
+    "remote_lookup_or_new_compiler_execution": false
+  },
+  "kind": "manual_source_extraction_not_qualification",
+  "native_arithmetic_sequence_intentionally_changed": false,
+  "native_changed_sources": [
+    {
+      "bytes": 1981,
+      "path": "kernels/cuda/triton_f32.cuh",
+      "sha256": "3504019bdc4ffc98a46d460671f636a500d8c91457298a3df20cb54ba6c416fe"
+    },
+    {
+      "bytes": 2138,
+      "path": "kernels/cuda/hc_reduce.cuh",
+      "sha256": "1d11d1658f7dddcd5ce27b09b7cb151a5431e058f8e903014cd9b3c22be62c8c"
+    },
+    {
+      "bytes": 12293,
+      "path": "kernels/cuda/attn_prep.cu",
+      "sha256": "1f60d6ea5e43500544767fc85264332ed6a4b43d387c6bc596c3bf388621a237"
+    },
+    {
+      "bytes": 17945,
+      "path": "kernels/cuda/qsa_score.cu",
+      "sha256": "8ea541146bd12bb98a939a9b841a164d76aeae3139619717886a281c35c177ea"
+    },
+    {
+      "bytes": 11629,
+      "path": "kernels/cuda/ple.cu",
+      "sha256": "797d15073d5f4a999b154c307f103f87102080c996f9356b5aa4598517882464"
+    }
+  ],
+  "new_original_generated_math_correspondence_proven": false,
+  "performance_accepted": false,
+  "preserved": [
+    "Ordered square reductions and BF16 primary/partner/activation boundaries",
+    "Existing reciprocal formation and dynamic128/256 preparation width",
+    "Complete operand producers, guards, launch dimensions and score ordering",
+    "C17 ABI, persistent State/KV, reactive scheduling/credits/resources/workers",
+    "Original CUDA GDN/expert numerical bodies"
+  ],
+  "previous_goal_turn_classification": "progress",
+  "read_only_references": [
+    {
+      "bytes": 9102,
+      "path": "kernels/cuda/rmsnorm.cu",
+      "sha256": "061ca65efd9442df20437945bd8b49e9fac1dc28020a7648b1483a50cbef3b97"
+    },
+    {
+      "bytes": 27255,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/glue.py",
+      "sha256": "6934d5de5919ee222b347d5841036c2c4ea28784d7f5419f93128f9ff099e5ff"
+    },
+    {
+      "bytes": 20842,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+      "sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692"
+    },
+    {
+      "bytes": 11358,
+      "path": "third_party/tensorfold-v061-path/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 356,
+      "path": "third_party/tensorfold-v061-path/NOTICE",
+      "sha256": "74b59811a5ebc3c28e7fc89f8f189854b6ca6d44392a98394950b24ba3c1b8e7"
+    },
+    {
+      "bytes": 1080,
+      "path": "third_party/TensorFold-LICENSE",
+      "sha256": "be6a9ee4462784a762b21790954b8e76c4dcacc9fb6da2a40d03a8a9bddec93e"
+    }
+  ],
+  "recipe_commit": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "schema": 1,
+  "source_helper_license": "MIT",
+  "tensorfold_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "tested": false,
+  "tests_deferred_by_owner": true,
+  "whole_algorithmic_parity_accepted": false
+}

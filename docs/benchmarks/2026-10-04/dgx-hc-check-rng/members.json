@@ -1,0 +1,16 @@
+{
+  "exit_code": 0,
+  "errors": [],
+  "started_ns": 1791123046483202003,
+  "command": [
+    "python3",
+    "-B",
+    "tools/tensorfold-v061/verify-hc-check-rng-archive.py"
+  ],
+  "scope": "Every owned HC private RNG tar member SHA-256, size and name; no extraction or model inference",
+  "members_verified": 356,
+  "uncompressed_bytes": 82091325,
+  "archive_sha256": "7331e841b92deb1e29f1be7f857f5573ad94f06860757c94ee07b4be59f21ff4",
+  "archive_bytes": 73111427,
+  "ended_ns": 1791123046709891814
+}

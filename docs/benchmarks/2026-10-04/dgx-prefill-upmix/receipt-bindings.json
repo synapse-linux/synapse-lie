@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "scope": "Immutable copied receipts for the independent HC primitive qualification",
+  "files_sha256": {
+    "qualification.json": "f3fc0b898fdff6711869933bd4dc18bad9efe9653ab9219a70a0e73fa2b2c4bd",
+    "primitive.json": "9f7c511260fccdefa2c0cd44a25c5e9a37ea57f6f5f2f2d59463925c864bbdaf",
+    "source.json": "a5c3da2899db1db940f04bd584dabbe4217c3ae30482d1509d7468239ecfdfd1",
+    "collector-source.json": "7f0e05e95d74f9eabb54707ca3352b1ea55296ca7d1608128b88d67f8d978fdd",
+    "collection.json": "c0dc759b74d4e6bd35fb082122dd0c5daa001a1a238ae1bd58df8e0f7a87b0d0",
+    "postflight.json": "c1590d6dc57966cb1e1d4e611bfad8204313db4af2935a2e89a7580d5f24cdb8",
+    "download.json": "8114d68e20f8b33b949f66578f289650b815c3f7060edabee82a4fe94a8ab4d3",
+    "members.json": "ee7dcd8148a5ca92077964c07f004c1b3eb6a6d0bd8e8be1543e58424d629bf9",
+    "host-cpu.json": "fb0fb8786fac64038cdce8c337ee47595103a484d1bd29a50fe9b35eec088c81",
+    "host-asan.json": "b0da9fed4456ff13909c559a4b9fb5668456232fbe02dff2686d0708caf5ac73",
+    "helper-boundaries.json": "ec9344cc080526a3c624971552fbb689ba345ed038748afbf5cf49538d2b5300",
+    "telemetry.json": "0fa5562e8af737559a23d13c7da3d98d122eb1f37e075c12d3ce7f1e7f6f2876"
+  }
+}

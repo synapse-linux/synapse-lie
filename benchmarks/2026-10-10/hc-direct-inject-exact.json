@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-lie.hc-direct-inject-exact.v1",
+  "date": "2026-10-10",
+  "scope": "Pinned TensorFold versus selected native CUDA HC-down with inject; synthetic operand values only",
+  "host": "192.168.5.158",
+  "upstream_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "pinned_qmm_source_sha256": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11",
+  "python_reference_script_sha256": "8e184abed4176ae58e741f9fe1bb1fcf02fe94d5f9767907ed742a5e06e40b05",
+  "direct_comparator_source_sha256": "27e0bfb0e67c840ee6282430c3d0328414140185031d69c3886d1c17aab1610c",
+  "reference_cubins": {
+    "rows_1": {
+      "triton_cache_key": "WFICSIWAQA63FCL53WRBKHFKO5KB6MSC4QTI2XODD6KK5KYP3JYQ",
+      "sha256": "57823eafdd7e279bdf8c3319dfc9d74d611cfd4728fd2ba11125bb7cd0c07cd6"
+    },
+    "rows_5": {
+      "triton_cache_key": "RHUWWU2F2CKO523JIIBQPQEVLCSXS46AV2OJXMJLWP7E72EUG5UA",
+      "sha256": "0eb4c90de9b9b5d2323d9f961f4a317d32ddf89bcada1e36f48cbc0de4492d70"
+    }
+  },
+  "specialization": {
+    "n": 324,
+    "k": 10240,
+    "sk": 32,
+    "gpi": 2,
+    "inject": true,
+    "rows": [1, 5],
+    "native_entry": "lie_hc_tiled::down<false,true>",
+    "reference_dynamic_shared_bytes": 12800
+  },
+  "arms": ["bias-only", "dot-only", "combined"],
+  "repetitions_per_arm_and_row_count": 3,
+  "python_reference": {
+    "supervisor_exit_code": 0,
+    "container_exit_code": 0,
+    "zero_partials_per_repetition": 0,
+    "bit_drift_between_repetitions": false,
+    "command_log_sha256": "caad0702d58bb9fa3b29bb2e099d192bbb429d1248f39796412a7a34c3615c49"
+  },
+  "direct_comparator": {
+    "build_exit_code": 0,
+    "run_exit_code": 0,
+    "reference_zero_partials_in_all_18_launches": 0,
+    "reference_bit_drift_in_all_18_launches": false,
+    "normed_bf16_and_partial_f32_bits_equal_in_all_6_arms": true,
+    "command_log_sha256": "e9b80b5f432c917805023827858f630b8064a2a9fd3a51d1c4376f6746062ac0"
+  },
+  "local_raw_evidence": "evidence/hc-inject-compare-20261010-r1/",
+  "local_reference_cubins": "evidence/hc-original-inject-matched-cubins-20261010-r1/",
+  "closure": {
+    "container_removed": true,
+    "supervised_children_absent": true,
+    "postflight_gpu_compute_clients": 0,
+    "original_lease_reacquired_free": true,
+    "lease_device": 66306,
+    "lease_inode": 35395086,
+    "used_157": false
+  },
+  "qualified_boundary": "HC-down N=324/with-inject synthetic operands at rows 1 and 5",
+  "whole_hc_decode_accepted": false,
+  "performance_parity_accepted": false,
+  "roadmap_top_level_checked": 40,
+  "roadmap_top_level_open": 21
+}

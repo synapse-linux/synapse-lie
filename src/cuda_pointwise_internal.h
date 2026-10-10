@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_POINTWISE_INTERNAL_H
+#define LIE_CUDA_POINTWISE_INTERNAL_H
+#include "lie/cuda_pointwise.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+lie_status lie_cuda_pointwise_launch(const lie_cuda_pointwise_args *,const lie_cuda_pointwise_sizes *,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

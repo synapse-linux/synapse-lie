@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "archive_sha256": "654d4e05f640b5305dd8eb19a2ecf7f48ed2bb9a04a791186a20295f831bfc93",
+  "archive_bytes": 241919799,
+  "verified_raw_files": 4475,
+  "scope": "Local archive and every extracted regular file verified against independent remote collection manifest"
+}

@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "parent_checkpoint": "905bbc8445c68fecf398098cef4529398ed953f1",
+  "created_utc": "2026-10-07T22:22:48.806877+00:00",
+  "scope": "Original host/device checkpoint Reader and actual raw embedding selection; HOST byte-flow/lifetime controls only",
+  "original_tensorfold_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "original_recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "original_license": "Apache-2.0 with retained MIT and third-party notices; see LICENSE, NOTICE, LICENSES",
+  "original_frozen_source_files_verified": 815,
+  "original_frozen_manifest_sha256": "2da038a3ccd060553ae7dd95e89cb2533cbd0c2d15b4667cf4bdd21d1710823e",
+  "source_manifest_sha256": "efd42551910c4894d95e96e1f33e1362569f2f6c7d00a8ff5da8f6f11630d33a",
+  "sealed_source_files": 23,
+  "focused_host_pass": 6,
+  "focused_asan_ubsan_pass": 6,
+  "asan_options": "detect_leaks=1:abort_on_error=1",
+  "ubsan_options": "print_stacktrace=1:halt_on_error=1",
+  "direct_device_host_reader_implemented": true,
+  "actual_embedding_original_reader_selected": true,
+  "actual_odirect_synthetic_byte_flow_verified": true,
+  "uncertain_copy_record_release_retirement_verified": true,
+  "resident_byte_identity_host_endpoints_verified": true,
+  "actual_serial_client_reader_admission_and_report_compiled": true,
+  "cpu_neural_forward": false,
+  "original_model_payload_read": false,
+  "remote_or_gpu_run": false,
+  "complete_weight_read_ahead_selected": false,
+  "original_whole_weight_gpu_preparation_selected": false,
+  "whole_cold_loader_algorithm_verified": false,
+  "whole_engine_algorithmic_parity_verified": false,
+  "installed_sdk_model_performance_qualified": false,
+  "tests": {
+    "ordinary-test": [
+      "cuda-bench-owner-cpu",
+      "cuda-weight-owner-cpu-fixture",
+      "direct-reader-original-byte-flow-cpu",
+      "qwen-io-weight-binding-cpu",
+      "qwen-serial-owner-lifetimes-cpu",
+      "weights-synthetic"
+    ],
+    "san-test": [
+      "cuda-bench-owner-cpu",
+      "cuda-weight-owner-cpu-fixture",
+      "direct-reader-original-byte-flow-cpu",
+      "qwen-io-weight-binding-cpu",
+      "qwen-serial-owner-lifetimes-cpu",
+      "weights-synthetic"
+    ]
+  },
+  "commands": {
+    "ordinary-configure": {
+      "record": {
+        "command": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-dev-r1"
+        ],
+        "head": "905bbc8445c68fecf398098cef4529398ed953f1",
+        "scope": "HOST actual byte I/O/lifetimes and deferred numerical endpoints only; no GPU/model forward/performance",
+        "started_utc": "2026-10-07T22:16:48.635826+00:00",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T22:16:49.194271+00:00"
+      },
+      "record_sha256": "4046d8711bf6df8d01626a1e0f6a9f4142c07bf1a416e464604df064f2dd287f",
+      "log_sha256": "aed307bdeabc460177b0a5f4cd29dc13419f9899931fc6a4c868fa86ab152911"
+    },
+    "san-configure": {
+      "record": {
+        "command": [
+          "cmake",
+          "-S",
+          ".",
+          "-B",
+          "build/collective-san-r1"
+        ],
+        "head": "905bbc8445c68fecf398098cef4529398ed953f1",
+        "scope": "HOST actual byte I/O/lifetimes and deferred numerical endpoints only; no GPU/model forward/performance",
+        "started_utc": "2026-10-07T22:16:48.637270+00:00",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T22:16:49.216992+00:00"
+      },
+      "record_sha256": "27ade73bd27827caa1cf7d46bc13c46d9363bda8d2767b34e045919aefb51965",
+      "log_sha256": "51e1561a6aa5ddef416df4a0b7c83a3be3a2920f1355bb7cdc889ce3740599a4"
+    },
+    "ordinary-build": {
+      "record": {
+        "command": [
+          "cmake",
+          "--build",
+          "build/collective-dev-r1",
+          "-j2",
+          "--target",
+          "test-direct-reader",
+          "test-cuda-weight-owner",
+          "test-cuda-bench-owner",
+          "test-qwen-serial-owner",
+          "test-weights",
+          "test-qwen-io-weights",
+          "test-cuda-collective-client-compile"
+        ],
+        "head": "905bbc8445c68fecf398098cef4529398ed953f1",
+        "scope": "HOST actual byte I/O/lifetimes and deferred numerical endpoints only; no GPU/model forward/performance",
+        "started_utc": "2026-10-07T22:16:55.857490+00:00",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T22:17:01.051414+00:00"
+      },
+      "record_sha256": "26d1e5c37ee74fb5ab7c3f3b00e66b50b328613894406d16207e6abc2faa3e09",
+      "log_sha256": "3f9734b4d21be9d05e65c9452a723f7b20841bf9fc199237038d48e11bc5ed05"
+    },
+    "ordinary-test": {
+      "record": {
+        "command": [
+          "ctest",
+          "--test-dir",
+          "build/collective-dev-r1",
+          "--output-on-failure",
+          "-R",
+          "^(direct-reader-original-byte-flow-cpu|cuda-weight-owner-cpu-fixture|cuda-bench-owner-cpu|qwen-serial-owner-lifetimes-cpu|weights-synthetic|qwen-io-weight-binding-cpu)$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/direct-reader-dev-r1/ordinary-test.xml"
+        ],
+        "head": "905bbc8445c68fecf398098cef4529398ed953f1",
+        "scope": "HOST actual byte I/O/lifetimes and deferred numerical endpoints only; no GPU/model forward/performance",
+        "started_utc": "2026-10-07T22:17:31.382724+00:00",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T22:17:33.427645+00:00"
+      },
+      "record_sha256": "1110cad802954a81bb4b24888d5c8f2ed9f7839d9f0a4db668f512c324704e4b",
+      "log_sha256": "844657c0036da6c6a081ec28d10a7a821f6d207438306466e74c0d0edc5e40c5"
+    },
+    "san-build": {
+      "record": {
+        "command": [
+          "cmake",
+          "--build",
+          "build/collective-san-r1",
+          "-j2",
+          "--target",
+          "test-direct-reader",
+          "test-cuda-weight-owner",
+          "test-cuda-bench-owner",
+          "test-qwen-serial-owner",
+          "test-weights",
+          "test-qwen-io-weights",
+          "test-cuda-collective-client-compile"
+        ],
+        "head": "905bbc8445c68fecf398098cef4529398ed953f1",
+        "scope": "HOST actual byte I/O/lifetimes and deferred numerical endpoints only; no GPU/model forward/performance",
+        "started_utc": "2026-10-07T22:18:12.052386+00:00",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T22:18:19.254957+00:00"
+      },
+      "record_sha256": "2588316db3a124ba130f512e21ac377de5d0813c28159284779692f648d333c1",
+      "log_sha256": "d01992c1e7f273a18ba77ab72f04daeb248970ac1816b8ff49d8a4012717fc1a"
+    },
+    "san-test": {
+      "record": {
+        "command": [
+          "ctest",
+          "--test-dir",
+          "build/collective-san-r1",
+          "--output-on-failure",
+          "-R",
+          "^(direct-reader-original-byte-flow-cpu|cuda-weight-owner-cpu-fixture|cuda-bench-owner-cpu|qwen-serial-owner-lifetimes-cpu|weights-synthetic|qwen-io-weight-binding-cpu)$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/direct-reader-dev-r1/san-test.xml"
+        ],
+        "head": "905bbc8445c68fecf398098cef4529398ed953f1",
+        "scope": "HOST actual byte I/O/lifetimes and deferred numerical endpoints only; no GPU/model forward/performance",
+        "started_utc": "2026-10-07T22:19:43.452239+00:00",
+        "exit_code": 0,
+        "completed_utc": "2026-10-07T22:19:50.070172+00:00"
+      },
+      "record_sha256": "d87ad785b5064f37b7cd9eab3beaf73dab1bab16edd5d5700bf9439cc1c93b5d",
+      "log_sha256": "a957bef9d6d04d1a640355132ff0e477d28aca9e3ae65a2e2da0b94975d8a6e9"
+    }
+  }
+}

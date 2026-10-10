@@ -1,0 +1,149 @@
+{
+  "actual_scope": "Shared current serial storage/multistream merge; legacy standalone merge unchanged",
+  "aggregate_numerical_spdx": "MIT AND Apache-2.0",
+  "arithmetic": [
+    "paired sub.f32x2 for output maxima differences",
+    "separate paired co*beta mul.f32x2 before o*alpha FMA",
+    "fma.rn.f32x2 output update and original scalar denominator FMA",
+    "div.full.f32 before H32 in current merge",
+    "local H8 ordered RN add/sub, raw shared matrix conversion, high butterflies/lane8 shuffle, reverse conversion",
+    "paired H32 scale mul.f32x2 then cvt.rn.bf16x2.f32; BF16 output omits H32"
+  ],
+  "base_commit": "770bb2ea6bb512f8d6364101229cc3e3fdf5d516",
+  "compiled": false,
+  "configuration_build_preparation_sanitizer_sdk_gpu_model_remote_execution": false,
+  "contract": "docs/CUDA-ATTENTION-MERGE-SOURCE.md",
+  "current_original_serial_multistream_bf16_specializations_accepted": false,
+  "denominator_conversion": {
+    "native_writers": "threads0..15 only; original replicated identical stores",
+    "read_byte_offset": "warp*16",
+    "reader_retirement": "CTA barrier before first H32 arena overwrite",
+    "shared_bytes": 64,
+    "store_byte_offset": "(t&3)*16+(t&12)"
+  },
+  "explicit_native_differences": [
+    "Unique denominator writers rather than replicated identical reference writes",
+    "Padded unused heads divide by1 and form no output address",
+    "Finite/nonpositive guards and uniform twelve-head KV-group suppression",
+    "Public aligned4 input/output loans use word fallback; aligned16 uses uint4",
+    "Independent metadata source operations can be scheduled differently by compiler; current generated ordering unaccepted"
+  ],
+  "historical_kv8_compiler_text_read_only": [
+    {
+      "bytes": 35185,
+      "path": "evidence/dgx-attention-r1/MFUSFLS6FZBZ4LAIT7DUI6XWAU2SLNOID6NXWBXF3GZN2IGEN2KA/_merge.ttgir",
+      "sha256": "45b36ba95de762c6e0b50b416cb98426bc4a909628104917b5a2bcf471fcb3c3"
+    },
+    {
+      "bytes": 48077,
+      "path": "evidence/dgx-attention-r1/MFUSFLS6FZBZ4LAIT7DUI6XWAU2SLNOID6NXWBXF3GZN2IGEN2KA/_merge.ptx",
+      "sha256": "69a1937a0dfb69b0cec5de83344f8cabc20b52e9aa52969753753a368c09252e"
+    },
+    {
+      "bytes": 1093,
+      "path": "evidence/dgx-attention-r1/MFUSFLS6FZBZ4LAIT7DUI6XWAU2SLNOID6NXWBXF3GZN2IGEN2KA/_merge.json",
+      "sha256": "08db096187704fc053367b3dbb4793f2bdbdd9fc58d8f2877cbf943d5b8401d1"
+    }
+  ],
+  "historical_kv8_mapping_source_commit": "191188075bca56a7c71074a79375eb4c1cb22e1c",
+  "historical_qualification_receipts_modified": false,
+  "kind": "manual_source_derivation_not_qualification",
+  "kv8_h32_shared_conversion": {
+    "arena_bytes": 4096,
+    "back": "((t<<4)&1920)|((t&3)<<5)|((t<<2)&16)",
+    "forward": "four head passes, two raw F32 vector stores then two x4 matrix reads per pass",
+    "intermediate_bf16_rounding": false,
+    "read": "((t<<4)&32)+((t<<5)&512)+((((t<<2)&400)|((0-(t&1))&2112)) XOR ((t<<3)&64))",
+    "retirement": "Uniform CTA barriers before each overwrite and before shared-stage reads; final uniform fault barrier before global output",
+    "reverse": "four head passes, two raw x4 matrix stores then two vector reads per pass",
+    "write": "((t<<4)&1952)|((t&1)<<6)|((t<<2)&16)"
+  },
+  "licenses": [
+    "third_party/TensorFold-LICENSE",
+    "third_party/tensorfold-v061-path/LICENSE"
+  ],
+  "notice": "third_party/tensorfold-v061-path/NOTICE",
+  "original_bodies": [
+    "attention.py._merge_row",
+    "attention.py._merge",
+    "attn_multi.py._merge_multi"
+  ],
+  "original_source": [
+    {
+      "bytes": 20842,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+      "sha256": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692"
+    },
+    {
+      "bytes": 9422,
+      "path": "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/attn_multi.py",
+      "sha256": "c075cf5e9c3dbf80a7ae2eaf3a6af4105d4efb23d78dc58721bb73636406cac7"
+    },
+    {
+      "bytes": 19497,
+      "path": "third_party/tensorfold-path/src/tensorfold/families/qwen4_exp/cuda/attention.py",
+      "sha256": "d42e396557397f29e110fe7705daf749d16531ab11f0a57f468e95a228a4a7ac"
+    }
+  ],
+  "owned_hosts_tb_remote_handles_waiters_reservations_future_grants": "NONE",
+  "performance_accepted": false,
+  "preserved": [
+    "Actual current grid(rows,2)/128threads/four warps and original chunk order",
+    "Compact NCH1..5 partial strides and plan/chunk status loans",
+    "Historical standalone merge and normalization body",
+    "Public ABI and persisted State",
+    "Allocation/event/stream owners, C17 reactive scheduling and worker counts",
+    "Separate MTP/vision fork integration"
+  ],
+  "producer_layout": {
+    "global_partial_inputs": "two uint4 vectors per live head; aligned4 fallback unchanged",
+    "live_heads_per_kv_group": 12,
+    "metadata": "independent threadIdx.x%16 head layout",
+    "ordered_chunks": true,
+    "output": "head=warp+4*j, eight contiguous F32 channels at lane*8",
+    "padded_heads": 4
+  },
+  "public_abi_layout_changed": false,
+  "reactive_ownership_host_gpu_workers_changed": false,
+  "reference_compiler_metadata": {
+    "ctas": 1,
+    "fusion_enabled": true,
+    "num_stages": 3,
+    "ptx_version": "9.3",
+    "reflect_ftz_enabled": true,
+    "shared_bytes": 4096,
+    "target": "sm_121a",
+    "triton_version": "3.7.1",
+    "warps": 4
+  },
+  "remaining": [
+    "Actual current original/native generated address/register/instruction and fusion/FTZ correspondence",
+    "Installed shared hazards, alignment cases, register/local/shared footprint and resources",
+    "Full current State/logit/token identity and matched long-context prefill/decode performance",
+    "Remaining complete engine/frontend and separate fork integration scope in ALGORITHM-PARITY.md"
+  ],
+  "schema": 1,
+  "source_commit": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "source_shared_declarations": {
+    "compiled_footprint_accepted": false,
+    "current_bf16_bytes": 64,
+    "current_kv8_bytes": 4096,
+    "preceding_current_bf16_bytes": 0,
+    "preceding_current_kv8_bytes": 0
+  },
+  "targets": [
+    {
+      "bytes": 55357,
+      "path": "kernels/cuda/attention.cu",
+      "sha256": "7e7bd5274216bff81c777c0f7dc0c1a142bdcb835308d53ebf15b36d12511f4d"
+    },
+    {
+      "bytes": 4202,
+      "path": "include/lie/cuda_attention.h",
+      "sha256": "cf627f4ca49482a6b58556e5f65c34ff15d0a273de01c8cad2b16889f817b184"
+    }
+  ],
+  "tested": false,
+  "tests_deferred_by_explicit_owner_instruction": true,
+  "whole_engine_algorithmic_parity_accepted": false
+}

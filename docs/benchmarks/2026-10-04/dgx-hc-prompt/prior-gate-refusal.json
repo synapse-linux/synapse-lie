@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "tools/tensorfold-execution-audit.py",
+    "--hc-check-rng",
+    "--output",
+    "evidence/native-hc-prompt-prior-audit-r1/audit.json"
+  ],
+  "exit_code": 1,
+  "scope": "Prior source-bound GPU gate must refuse changed integration sources; no GPU",
+  "expected_success": false
+}

@@ -1,0 +1,84 @@
+{
+  "acceptance": {
+    "actual_client_host_compilation_exit": 0,
+    "asan_ubsan_lsan_owner_ctests": 1,
+    "debug_owner_ctests": 1,
+    "fabricated_report_cases": 24,
+    "full_algorithm_parity": false,
+    "gpu_for_this_source": null,
+    "performance_parity": false,
+    "sdk_for_this_source": null
+  },
+  "artifacts_sha256": {
+    "evidence/collective-sampling-position-dev-r1/checkpoint/client-host.o": "550fbcc15e3573377cb95885a64e25b6cf0148098d282c61df075e475bc42775",
+    "evidence/collective-sampling-position-dev-r1/checkpoint/test-qwen-collective-debug": "46c0e521e2cd39573324933e45cb387f37d4e274719a12c69264fa7bc298a037",
+    "evidence/collective-sampling-position-dev-r1/checkpoint/test-qwen-collective-sanitized": "323f889c89628a4b0131d3297afaf259f025cf414a44f3e284339bd7cf7673ad"
+  },
+  "base_commit": "569044188beb3b346e83fcfd79656c502739f4d8",
+  "branch": "feature/dgx-spark",
+  "evidence_exits": {
+    "evidence/collective-sampling-position-dev-r1/build.exit": 0,
+    "evidence/collective-sampling-position-dev-r1/report.exit": 0,
+    "evidence/collective-sampling-position-dev-r1/san-build.exit": 0,
+    "evidence/collective-sampling-position-dev-r1/san-test.exit": 0,
+    "evidence/collective-sampling-position-dev-r1/test.exit": 0
+  },
+  "evidence_sha256": {
+    "evidence/collective-sampling-position-dev-r1/build.command.json": "1462b05ab3feab234f4df3c3361a48b60341147ee182658d56c4e86cbb2ae208",
+    "evidence/collective-sampling-position-dev-r1/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-sampling-position-dev-r1/build.log": "c3df477f4d4e76e372bef6bbda468a4d3a43934a0834963f63b6cec864ee3feb",
+    "evidence/collective-sampling-position-dev-r1/report.command.json": "c3c02b72910b0a2bfff96a391d67b482d8b79b0cc4a0efbd1d002d387acfe0b4",
+    "evidence/collective-sampling-position-dev-r1/report.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-sampling-position-dev-r1/report.log": "d3341054d5351199f86d746a7980e39d037df985639ad9d8d5fe438988e30a07",
+    "evidence/collective-sampling-position-dev-r1/run.py": "41fbb4a978f50ed8acff9c5cc82a1d6504d81ea345047743e73c745c00ffdf72",
+    "evidence/collective-sampling-position-dev-r1/san-build.command.json": "f808e508b183b19c8734a763ec7995cd1439f52463dba8450e827c7872eabb78",
+    "evidence/collective-sampling-position-dev-r1/san-build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-sampling-position-dev-r1/san-build.log": "9e219a429fd85db19a0ceed1e59672902ebfb51d7628b705264de1a5791540e1",
+    "evidence/collective-sampling-position-dev-r1/san-test.command.json": "6b45838ed1aaa06023e2b53d75e8cd25d8c428a859c566e26c8f4aeaa1b6440b",
+    "evidence/collective-sampling-position-dev-r1/san-test.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-sampling-position-dev-r1/san-test.log": "403374f09e2d797fef56a307f9f23ce21d7091eb5739e15c592d1717e0b19bf5",
+    "evidence/collective-sampling-position-dev-r1/test.command.json": "807be57805553f5a9251bfbba2caf8016bec5efff0f880cdf40447b8bfc22520",
+    "evidence/collective-sampling-position-dev-r1/test.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/collective-sampling-position-dev-r1/test.log": "716f2253afdae25f0e535ae8e23a01e7bef4706b676eb5b923ba892f0b32c527"
+  },
+  "options_abi": 2,
+  "original_rule": {
+    "decode": "State position+1+row within this State segment",
+    "mixed_positions": [
+      258,
+      4,
+      33
+    ],
+    "multirow_positions": [
+      6,
+      7,
+      8,
+      10,
+      11
+    ],
+    "numerical_cuda_changed": false,
+    "prefill": "Completed prompt length",
+    "sampling_algorithm_changed": false
+  },
+  "original_source_sha256": {
+    "third_party/tensorfold-v061-path/src/tensorfold/cuda/sampling.py": "3b1ca5ff6f034a97dc0166fdc525d81c928c96d2b09d18f04b7e58c4e8ffdd7b",
+    "third_party/tensorfold-v061-path/src/tensorfold/families/qwen4_exp/cuda/multi.py": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b"
+  },
+  "remaining": [
+    "Fresh SDK/model qualification of corrected sampling binding",
+    "Original synthetic warmup/cut and MTP-dependent prefix snapshot integration",
+    "Pending stream suspension and full GPU state/logit/pressure parity",
+    "Matched original performance acceptance"
+  ],
+  "scope": "Original absolute sampling positions in collective core and both benchmark samplers; HOST metadata/lifetime only",
+  "source_sha256": {
+    "include/lie/cuda_qwen_collective.h": "2d8fd431042deaea8a4b1a812e3ca167a54239072fb2546bd6477f920b20c2a6",
+    "src/cuda_qwen_collective.c": "40c786442ccfc5d6ce21096c9b9b036b60ebc000cdb90a60c4403cd5b61ff61a",
+    "tests/test_cuda_bench_report.py": "1bdbf82b97f0acc53debf70c595f093d807f43771ed0ceb9589ecc6195d0b12e",
+    "tests/test_qwen_collective.c": "fcbeff8d54857a942d88d50655fe4886d7c07da380187e5a6a2abf27d013d02e",
+    "tools/bench-report.py": "044f9751c39a753ef2da888fc09af1c8b8d4ef8cfd3f61353f6d3f89124fd260",
+    "tools/cuda-bench-collective.h": "8d17a01077bdcb86c67dbf8448f94482771705a7d93ff3ad06421892e33f1bb0",
+    "tools/cuda-bench.c": "a0a9463621667f4319550151fbb03a80b2443c274273b5b429e0a3f6780fb1f1"
+  },
+  "timestamp": "2026-10-06T16:14:31.016252+00:00"
+}

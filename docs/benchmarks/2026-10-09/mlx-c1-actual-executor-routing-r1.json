@@ -1,0 +1,51 @@
+{
+  "schema": "synapse-lie.algorithm-route-diagnostic.v1",
+  "date": "2026-10-09",
+  "status": "whole_path_algorithm_parity_open",
+  "scope": "Patched TensorFold v0.6.1 MLX affine4 text AR, one active request, draft=false, physical 8192 IDs, requested 256 outputs, logical context 262144, SSD PLE, KV8",
+  "reference": {
+    "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+    "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+    "model_revision": "dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+    "client_path": "adapters/tensorfold/lie_tensorfold_path.py",
+    "client_sha256": "f1d459bbb5ed0719aa7da457ab711ff3080e23e70bf24e4f25a6ef061fa5f31e",
+    "stream_count": 5,
+    "engine_sha256": "5d0f6d58c4f8e879d523f38352e392bcdb77266ba03d01b98a2c2370d05c065d",
+    "multi_sha256": "843ef7122094733abbb1c759324e400319cda4dddb6b61ee489630bdb28a4f5b",
+    "gdn_multi_sha256": "8f9721bf2510b312c475d107637e0ee3fba427205d305947a6031700367e90d4",
+    "routing": "FlashNextEngine sets concurrent=streams>1 and constructs MultiDecoder/Scheduler; generate submits even draft=false. MultiDecoder.round uses gdn_multi.Tables, keeps pending rows, and commits decode with states=False."
+  },
+  "native": {
+    "mode": "--gdn-flow serial",
+    "serial_forward_sha256": "efdc0eca77c94fc00528f2241a5a47bc5939cba6cd9f9a0740856bc0a9582076",
+    "collective_sha256": "bd21cff321e9374bb1fdb58f7abcc96f9148350e609d8eced139200292255ed8",
+    "qualified_binary_sha256": "343ab50809e206fdf7d13e99ba5c53a4e5b959462312ceacc138281d66633052",
+    "routing": "The selected serial engine does not construct the collective scheduler or pending-tree Scratch."
+  },
+  "diagnostic": {
+    "host": "192.168.5.158",
+    "lease_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "local_evidence_prefix": "evidence/mlx-current-state-logits-8k-",
+    "remote_evidence_prefix": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/mlx-current-state-logits-8k-",
+    "attempts": [
+      {"id":"r1","transport_exit_code":125,"failed_arm":"observer-build","arm_exit_code":1,"cause":"Container linker did not contain the old absolute CUDA runtime path."},
+      {"id":"r2","transport_exit_code":125,"failed_arm":"native","arm_exit_code":90,"cause":"Observer asserted 262144 physical positions; selected serial cache has 262145."},
+      {"id":"r3","transport_exit_code":125,"failed_arm":"native","arm_exit_code":90,"cause":"Line-specific observer confirmed physical-capacity assertion."},
+      {"id":"r4","transport_exit_code":255,"failed_arm":null,"arm_exit_code":null,"cause":"SSH timeout before remote admission."},
+      {"id":"r5","transport_exit_code":125,"failed_arm":"original","arm_exit_code":1,"cause":"Reference entered gdn_multi.Tables, rejected by serial-only capture assertion."}
+    ],
+    "r5_remote_run_sha256": "f25d09574a3078736fe9235089f6f3ed4c4e88a726d4bdbef0b63009378cfc40",
+    "r5_local_controller_log_sha256": "9b69e2248f2df0942d1cddb17800551af7421a19b06bfdfb5d3b42a5441b8be3",
+    "r5_controller_sha256": "97e61d34a1c7391b37010736540eea1ad81c87894debd7023fd33330d3342b30",
+    "r5_observer_sha256": "9e591ef066eab23eb1e63cd86625c7885525a57a99eb83d3f6be25fec5822edf",
+    "r5_original_capture_sha256": "11cf995262b8d742bebdf1450b35e900df93c1e3a3e7457cbc981dac68f9e41a",
+    "r5_native_arm_exit_code": 0,
+    "r5_native_fields_captured": 620,
+    "r5_original_arm_exit_code": 1,
+    "fields_compared": 0,
+    "performance_result": false,
+    "postflight": "All admitted attempts reported stopped reference, unchanged model stats and qualified binary, and free GPU before lease release.",
+    "subsequent_source_only_change": "The original capture partner now explicitly selects streams=1/depth=0 to qualify only the serial component. It has not been run and does not repair the five-stream parity gate."
+  },
+  "conclusion": "The matched-output serial/native and default five-stream/original executions do not select the same GDN and State path. Equal output IDs do not qualify 1:1 algorithm parity. Compare the existing native collective C1 path to the exact five-stream original before resuming numerical or performance acceptance."
+}

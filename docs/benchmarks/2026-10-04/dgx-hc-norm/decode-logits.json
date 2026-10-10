@@ -1,0 +1,228 @@
+{
+  "started_ns": 1791073927899183590,
+  "supervisor": {
+    "pid": 1506884,
+    "start_ticks": 77047664,
+    "group": 1506884,
+    "parent": 1506883,
+    "state": "R"
+  },
+  "capsule": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/6795f6d25c257f26",
+  "scope": "Native and unchanged original v0.6.1 AR logits at position84 after20 identical generated tokens; GPU diagnostic only, no full sequence/performance qualification",
+  "position": 84,
+  "ordinal": 20,
+  "exit_code": 0,
+  "errors": [],
+  "arms": [
+    {
+      "name": "build",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,subprocess,sys\ncommands=[['cmake', '-S', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/6795f6d25c257f26', '-B', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-decode-logits-r1/release', '-DLIE_CORE_ONLY=ON', '-DLIE_TARGET_PLATFORM=dgx-spark', '-DLIE_CUDA_KERNELS=ON', '-DCMAKE_CUDA_ARCHITECTURES=121', '-DBUILD_TESTING=ON', '-DCMAKE_BUILD_TYPE=Release'], ['cmake', '--build', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-decode-logits-r1/release', '--parallel', '2', '--target', 'test-cuda-forward-capture']]\nfor argv in commands:\n r=subprocess.run(argv)\n print(json.dumps({\"command\":argv,\"exit_code\":r.returncode}),flush=True)\n if r.returncode:sys.exit(r.returncode)\n"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "native",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-decode-logits-r1/release/test-cuda-forward-capture",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--tokens",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-decode-logits-r1/prose.tokens",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-decode-logits-r1/native.jsonl",
+        "--context",
+        "262144",
+        "--chunk",
+        "2048",
+        "--output-tokens",
+        "21",
+        "--concurrency",
+        "1",
+        "--kv-bits",
+        "8",
+        "--io-workers",
+        "16",
+        "--memory-budget-mib",
+        "112640",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--temperature",
+        "1",
+        "--top-k",
+        "20",
+        "--top-p",
+        ".95",
+        "--seed",
+        "1234",
+        "--sampling",
+        "host"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "original-v061",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/6795f6d25c257f26/tools/tensorfold-v061/capture-original-logits.py",
+        "--adapter-root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/6795f6d25c257f26",
+        "--source-root",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+        "--model",
+        "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-decode-logits-r1"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "source_files_verified": {
+    "6795f6d25c257f26": 380,
+    "801f56ba21ff5eba": 849,
+    "923c0991fb3c05ce": 377
+  },
+  "compiled_runtime_files_identical": 179,
+  "retained_jsonl_sha256": {
+    "native": "e4971a41056d917e39b9e2db9e9b5fafc49bf5ccb1100f75ee7851a9337329f5",
+    "original": "0eb28036c0f44606389239548e78d78ce905612a3126b79cdd430787a20595a1"
+  },
+  "prompt_sha256": "57240133c192a5afb25d24ea6e5d701ef9a9188a6a2b59cbf954c33a2cc3395f",
+  "counts": {
+    "event": "capture_counts",
+    "hc": 2037,
+    "ple": 21,
+    "gdn": 756,
+    "position": 84,
+    "vocab": 248320
+  },
+  "captured_prefixes_reproduce_current_controls": true,
+  "output_ids": {
+    "native": [
+      1596,
+      1144,
+      310,
+      4087,
+      1156,
+      25,
+      328,
+      814,
+      20139,
+      3069,
+      279,
+      12515,
+      369,
+      6105,
+      303,
+      264,
+      2342,
+      41228,
+      13,
+      1165,
+      1144
+    ],
+    "original_v061": [
+      1596,
+      1144,
+      310,
+      4087,
+      1156,
+      25,
+      328,
+      814,
+      20139,
+      3069,
+      279,
+      12515,
+      369,
+      6105,
+      303,
+      264,
+      2342,
+      41228,
+      13,
+      1165,
+      1467
+    ]
+  },
+  "logits_comparison": {
+    "elements": 248320,
+    "exact_elements": 4047,
+    "exact": false,
+    "max_abs": 1.5,
+    "rms": 0.24995563722932207,
+    "native_sha256": "bc7644a8c0b1edfc9a8707495e5d284146b1f4e716351c248a65450b7e6181c4",
+    "original_sha256": "8fafabbbd95a2c8ff5c2036884c89ff12debfaa88023e9d9ad37292796d9fa82",
+    "selected_tokens": [
+      {
+        "token": 1144,
+        "native": 20.75,
+        "original": 20.625
+      },
+      {
+        "token": 1467,
+        "native": 20.375,
+        "original": 20.375
+      }
+    ],
+    "native_top20": [
+      1144,
+      1467,
+      2512,
+      2582,
+      628,
+      3172,
+      1902,
+      599,
+      1066,
+      1220,
+      513,
+      80875,
+      1429,
+      1179,
+      3105,
+      1132,
+      1562,
+      2224,
+      995,
+      1318
+    ],
+    "original_top20": [
+      1144,
+      1467,
+      2512,
+      2582,
+      628,
+      3172,
+      1902,
+      599,
+      1066,
+      1220,
+      513,
+      1429,
+      3105,
+      1179,
+      80875,
+      1132,
+      995,
+      2224,
+      1318,
+      1048
+    ]
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "ended_ns": 1791074129560100492
+}

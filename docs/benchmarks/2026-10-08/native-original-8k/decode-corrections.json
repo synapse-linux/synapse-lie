@@ -1,0 +1,273 @@
+{
+  "schema": "synapse-lie.native-decode-corrections.v1",
+  "date": "2026-10-08",
+  "source_base": "99a13023b72712e416ec92cfd66b18368b58499d",
+  "scope": "Complete uninstrumented8192+2048 AR C1 native requests after focused corrections, versus retained originalr3 and native r12. Single observations; no repeated performance qualification.",
+  "physical_prompt_tokens": 8192,
+  "output_tokens": 2048,
+  "context_window": 262144,
+  "chunk": 2048,
+  "kv_bits": 8,
+  "concurrency": 1,
+  "mtp_depth": 0,
+  "vision": false,
+  "request_graph_replay": false,
+  "original_evidence": "evidence/native-original-530a5a66-r1/r3",
+  "original_rerun": false,
+  "original_prefill_tps": 2208.443414029223,
+  "original_decode_tps": 33.027460823850554,
+  "prior_native_evidence": "evidence/native-original-530a5a66-r1/r12",
+  "prior_native_prefill_tps": 2391.6436712842797,
+  "prior_native_decode_tps": 28.575779726773817,
+  "runs": [
+    {
+      "attempt": "r14",
+      "change": "KV8 bounded finite-check cleanup",
+      "binary_sha256": "11622f8c7e9c7eba27c6175aec8185c8326c24da57643ff932d66b2b04115940",
+      "source_delta": "kernels/cuda/attention.cu ade54af7be57a56dfb7523193387dc7fa9885431a530a09d5d6f5de14cadb7f1: eliminate redundant finite tests after admitted finite FP16 scales and int8 codes; arithmetic/scale admission/score-output checks/shared retirement preserved",
+      "native_output_sha256": "0f9e3b645f347f82d013885acc9d3abf71daf0b1b7b65839c81a4077c96394a7",
+      "outputs": 2048,
+      "all_ids_equal": true,
+      "exit_code": 0,
+      "prefill_s": 3.363681198,
+      "decode_s": 72.14577151600001,
+      "prefill_tps": 2435.4269973239,
+      "inter_output_tps": 28.373381395850245,
+      "ttft_s": 3.571664246,
+      "prefill_vs_original_percent": 10.277989549234334,
+      "decode_vs_original_percent": -14.091544768828845,
+      "decode_vs_previous_native_percent": -0.7082862930033573,
+      "closure": {
+        "lease_free": true,
+        "lease": [
+          66306,
+          35395086
+        ],
+        "clients": "",
+        "owned_identities_live": []
+      }
+    },
+    {
+      "attempt": "r15",
+      "change": "KV8 cleanup and single-row HC register operands",
+      "binary_sha256": "b79ba9a404f671f70c1f1dac9b89bd16b2ac7dff5dcde14b1e91ccd2c7a67c9b",
+      "source_delta": {
+        "kernels/cuda/attention.cu": "ade54af7be57a56dfb7523193387dc7fa9885431a530a09d5d6f5de14cadb7f1",
+        "kernels/cuda/hc_tiled.cuh": "9d6692c0232fd600ee3d67ea095ce90facfe94a5867a61b27a5509125c92ca17",
+        "kernels/cuda/hc_fused.cu": "0d2dced9b10b537242eff7aad932ad44eb7de603de8e5abff8d1167a13359311"
+      },
+      "native_output_sha256": "bf5752fc21f93fd7ef609b8226486d20e15750cd3c745e004b52d7b191c23c67",
+      "outputs": 2048,
+      "all_ids_equal": true,
+      "exit_code": 0,
+      "prefill_s": 3.57790977,
+      "decode_s": 70.098349169,
+      "prefill_tps": 2289.6049723467454,
+      "inter_output_tps": 29.201901745151403,
+      "ttft_s": 3.834381637,
+      "prefill_vs_original_percent": 3.675057182898178,
+      "decode_vs_original_percent": -11.582964549114083,
+      "decode_vs_previous_native_percent": 2.1910933817527622,
+      "closure": {
+        "lease_free": true,
+        "lease": [
+          66306,
+          35395086
+        ],
+        "clients": "",
+        "owned_identities_live": []
+      }
+    }
+  ],
+  "diagnosis_after_corrections": {
+    "evidence": "evidence/native-original-530a5a66-r1/r16",
+    "original_profile_reused": "evidence/native-original-530a5a66-r1/r13/original",
+    "first3_logits": [
+      {
+        "position": 8192,
+        "elements": 248320,
+        "all_bits_equal": true,
+        "native_sha256": "5e8cb6251a8449f2d0db21d6a058c5ffab9a095dd82ab2a8e8ec865318070c46",
+        "original_sha256": "5e8cb6251a8449f2d0db21d6a058c5ffab9a095dd82ab2a8e8ec865318070c46"
+      },
+      {
+        "position": 8193,
+        "elements": 248320,
+        "all_bits_equal": true,
+        "native_sha256": "2e41e5ca4cbcad8574f6a38578cd63642688821e104c4520148a8bd14939e79a",
+        "original_sha256": "2e41e5ca4cbcad8574f6a38578cd63642688821e104c4520148a8bd14939e79a"
+      },
+      {
+        "position": 8194,
+        "elements": 248320,
+        "all_bits_equal": true,
+        "native_sha256": "8924e6c4d264cd616149bfea8a300c7f972516d9e6894a0f6b72737657ac7bf7",
+        "original_sha256": "8924e6c4d264cd616149bfea8a300c7f972516d9e6894a0f6b72737657ac7bf7"
+      }
+    ],
+    "all2048_ids_equal": true,
+    "traces": [
+      {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-original-530a5a66-r1/r16/native/cuda-trace.sqlite",
+        "bytes": 5148672,
+        "sha256": "db559d350da65f3d42469ec071f07ab5c32c4e9b4b5b56026ccf03aaad003198"
+      },
+      {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-original-530a5a66-r1/r16/native/cuda-trace.nsys-rep",
+        "bytes": 2140190,
+        "sha256": "4dede6b411c2fed43548f58d3732d3ed9fa723ac727bbfe0d0c29548b223e0d3"
+      },
+      {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-original-530a5a66-r1/r13/original/cuda-trace.sqlite",
+        "bytes": 3657728,
+        "sha256": "136bfe54fd6d55fdd3f159b89e7981f9fea0d13d7d71ae8474023e3cda26cfc3"
+      },
+      {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-original-530a5a66-r1/r13/original/cuda-trace.nsys-rep",
+        "bytes": 1465047,
+        "sha256": "d156b0f98e232e55a01f2febbd1da823660bd6ee1bbd6855ad9c01282458a5de"
+      }
+    ],
+    "before_after": {
+      "native_before": {
+        "wall_ns": 32620402.580645163,
+        "kernel_busy_ns": 27985409.032258064,
+        "device_uncovered_ns": 4579038.9677419355,
+        "kernel_calls": 999.0,
+        "memset_calls": 115.0,
+        "complete_intervals": 31,
+        "hc_upmix_ms": 2.8916830967741936,
+        "attention_chunks_ms": 1.2317491612903226,
+        "qmm_ms": 9.467838967741935,
+        "experts_ms": 8.258208
+      },
+      "native_after": {
+        "wall_ns": 32837526.70967742,
+        "kernel_busy_ns": 27624910.451612905,
+        "device_uncovered_ns": 5154298.838709678,
+        "kernel_calls": 999.0,
+        "memset_calls": 115.0,
+        "complete_intervals": 31,
+        "hc_upmix_ms": 2.6660593548387097,
+        "attention_chunks_ms": 1.1407690322580646,
+        "qmm_ms": 9.446201806451613,
+        "experts_ms": 8.254267870967743
+      },
+      "original": {
+        "wall_ns": 27831173.16129032,
+        "kernel_busy_ns": 25203741.93548387,
+        "device_uncovered_ns": 2618944.0,
+        "kernel_calls": 875.0,
+        "memset_calls": 2.0,
+        "complete_intervals": 31,
+        "hc_upmix_ms": 1.9436851612903228,
+        "attention_chunks_ms": 0.5262038709677419,
+        "qmm_ms": 9.498211096774194,
+        "experts_ms": 8.279333161290323
+      }
+    },
+    "resource_observations": {
+      "r13/native": [
+        {
+          "name": "void lie_hc_tiled::down<(bool)1, (bool)1>(lie_cuda_hc_args, const unsigned int *)",
+          "registersPerThread": 56,
+          "staticSharedMemory": 9856,
+          "dynamicSharedMemory": 0,
+          "localMemoryPerThread": 0,
+          "localMemoryTotal": 75497472
+        },
+        {
+          "name": "void lie_hc_tiled::upmix<(bool)1>(lie_cuda_hc_args, const unsigned int *)",
+          "registersPerThread": 56,
+          "staticSharedMemory": 6144,
+          "dynamicSharedMemory": 0,
+          "localMemoryPerThread": 0,
+          "localMemoryTotal": 75497472
+        },
+        {
+          "name": "void <unnamed>::chunks_storage<(bool)1, (unsigned int)5, (bool)1>(lie_cuda_attention_args)",
+          "registersPerThread": 255,
+          "staticSharedMemory": 25024,
+          "dynamicSharedMemory": 0,
+          "localMemoryPerThread": 0,
+          "localMemoryTotal": 75497472
+        },
+        {
+          "name": "void lie_hc_tiled::down<(bool)1, (bool)0>(lie_cuda_hc_args, const unsigned int *)",
+          "registersPerThread": 56,
+          "staticSharedMemory": 9856,
+          "dynamicSharedMemory": 0,
+          "localMemoryPerThread": 0,
+          "localMemoryTotal": 75497472
+        }
+      ],
+      "r13/original": [
+        {
+          "name": "_qmm_hcdown",
+          "registersPerThread": 80,
+          "staticSharedMemory": 0,
+          "dynamicSharedMemory": 12800,
+          "localMemoryPerThread": 0,
+          "localMemoryTotal": 75497472
+        },
+        {
+          "name": "_qmm_upmix",
+          "registersPerThread": 108,
+          "staticSharedMemory": 0,
+          "dynamicSharedMemory": 8192,
+          "localMemoryPerThread": 0,
+          "localMemoryTotal": 75497472
+        },
+        {
+          "name": "_chunks",
+          "registersPerThread": 254,
+          "staticSharedMemory": 0,
+          "dynamicSharedMemory": 24576,
+          "localMemoryPerThread": 0,
+          "localMemoryTotal": 75497472
+        }
+      ],
+      "r16/native": [
+        {
+          "name": "void lie_hc_tiled::down<(bool)1, (bool)1>(lie_cuda_hc_args, const unsigned int *)",
+          "registersPerThread": 56,
+          "staticSharedMemory": 9856,
+          "dynamicSharedMemory": 0,
+          "localMemoryPerThread": 0,
+          "localMemoryTotal": 75497472
+        },
+        {
+          "name": "void lie_hc_tiled::upmix<(bool)1, (bool)1>(lie_cuda_hc_args, const unsigned int *)",
+          "registersPerThread": 85,
+          "staticSharedMemory": 1024,
+          "dynamicSharedMemory": 0,
+          "localMemoryPerThread": 0,
+          "localMemoryTotal": 75497472
+        },
+        {
+          "name": "void <unnamed>::chunks_storage<(bool)1, (unsigned int)5, (bool)1>(lie_cuda_attention_args)",
+          "registersPerThread": 230,
+          "staticSharedMemory": 25024,
+          "dynamicSharedMemory": 0,
+          "localMemoryPerThread": 0,
+          "localMemoryTotal": 75497472
+        },
+        {
+          "name": "void lie_hc_tiled::down<(bool)1, (bool)0>(lie_cuda_hc_args, const unsigned int *)",
+          "registersPerThread": 56,
+          "staticSharedMemory": 9856,
+          "dynamicSharedMemory": 0,
+          "localMemoryPerThread": 0,
+          "localMemoryTotal": 75497472
+        }
+      ]
+    },
+    "interpretation": "Kernel GPU cost decreases for both modified kernels. The traced wall interval is slightly longer due to larger uncovered intervals. No sustained whole-engine gain or causal reactive speedup is established by these single captures."
+  },
+  "invariants": [
+    "Same integer KV8 codes, FP16 scales, dequantization expressions, and BF16 casts. Both scale planes still pass block-wide finite/nonnegative checks; scores and outputs retain finite checks.",
+    "Single-row HC changes operand transport only: original BM16/DB32 grid, four warps, four-group lookahead, group order, two k16 MMAs per group, scale/bias FMAs, per-stream BF16 casts and stream reduction stay.",
+    "Multirow HC retains shared-memory staging. The single-row path retains the final shared-memory barrier for mixed tensor/group sums.",
+    "No public ABI, State/KV representation, C17 reactive resource ownership, CPU worker count, client policy, precision or numerical formula changes."
+  ]
+}

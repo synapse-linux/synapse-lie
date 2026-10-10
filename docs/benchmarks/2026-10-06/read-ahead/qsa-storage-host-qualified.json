@@ -1,0 +1,288 @@
+{
+  "schema": "synapse-lie.qsa-storage.host-qualified.v1",
+  "scope": "HOST primitive storage/score/launch/alias controls only; CUDA wrapper source is uncompiled here and no model selects it",
+  "source_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "recipe_pin": "4c0dea8ebe93a1d445d6a716b5a38995ff6e9362",
+  "source_sha256": {
+    "CMakeLists.txt": "f455df4d312dfc8a93f16960a71b7bf19e7bcfb2e2295834fbfb18ea00b9b875",
+    "include/lie/executor.h": "b899e6d8334c466adb81bc5bbe6bd3c3696c32cce25046f57ddda828527ddfb7",
+    "include/lie/cuda_qsa_score.h": "2a9154a41e72d087c5c5f3a3c675eedf520db4f0057e10691274cd638751b9f9",
+    "include/lie/cuda_qsa.h": "a837c4666543e9f8f86f118ac3d87cd885c1a624b15fada219448ad07380bf95",
+    "include/lie/cuda_cache_extent.h": "a927ebb106c5696e2dc1d30b7e4191ee3e88deee665f35171cfa3db608a19983",
+    "src/cuda_qsa_score_contract.c": "f860e877781aae190b9155372bbc8d72675e3ba5833fda715a22d55688e8ea22",
+    "src/cuda_qsa_contract.c": "72cf1d02eb4b5738a1250f6c99d0ea2435792476edf3c54d601cebe3b2a4d748",
+    "kernels/cuda/qsa_score.cu": "f908b83d5f77c372cae6a09b9761924d84f13e795696c6eda28bf31cb3da80d2",
+    "tests/test_qsa_storage.c": "5c2f00c9ba8e099dbf5f281d6edea50712b1982ad82270cd79ca0a7bf034e21b",
+    "tests/test_qsa_score.c": "f918114a9ccdcd8bae987d9fdbb4c0917b4db9d40a5650c41510b956604d7032",
+    "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+    "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+    "tools/check-qsa-storage-original.py": "cc064f45c99406f2776ef7f158d3c5d634d10780a6f19b645f3081cdc4ef585d",
+    "tools/run-qsa-storage-host.py": "33d602f2e0fd4c6fc822b1e96754b80001f3e2c2eb66c6ebc47e5afb463212f7"
+  },
+  "original_source_sha256": {
+    "src/tensorfold/families/qwen4_exp/cuda/kvcache.py": "091bb547edfe75612f098cbd54af581dd4274c84df9551112084365bc4ce3f19",
+    "src/tensorfold/families/qwen4_exp/cuda/state.py": "e37bdf97b2b04d2ad53242394a575bad4af3a4cc6ffd6d1e6189db0653d6868c",
+    "src/tensorfold/families/qwen4_exp/cuda/attention.py": "ab41744715725efb604a95be94c02ed5699e3dcb0148e5c1909ec8db1fa84692"
+  },
+  "artifact_sha256": {
+    "build/qsa-storage-debug-qsa-storage-host-r1/test-qsa-storage": "77163a3961ef1444ad65c8e6b02068ce41e14927c9453bf85075397270164ac1",
+    "build/qsa-storage-debug-qsa-storage-host-r1/test-qsa-score": "670b672039838b0c7890a19c3914ae0383068f4d2bf7e995b1667f75914c3a8d",
+    "build/qsa-storage-debug-qsa-storage-host-r1/test-attn-multi": "a68795760b1451e272e5a5ef073ea40021569789bfbfe244e4b6680512b745bf",
+    "build/qsa-storage-debug-qsa-storage-host-r1/test-attn-multi-composition": "0e2e208946b223693c20aa0efdc26783a15428b50197ee2bfa21c415e587a628",
+    "build/qsa-storage-debug-qsa-storage-host-r1/liblie_cuda_qsa_contract.a": "c840926164157454ffa003438ef73ba976f5b024afcddcb00b11dccab0be7da6",
+    "build/qsa-storage-debug-qsa-storage-host-r1/CMakeCache.txt": "9aec0d256dd4dcee37fa4b21142add13fa79c66ce0773951a4f803e31f635c63",
+    "build/qsa-storage-debug-qsa-storage-host-r1/CMakeFiles/test-qsa-storage.dir/flags.make": "5161ab3c59dc737b9f87483090817ac8c2d95e470b81129848e6b0924369de19",
+    "build/qsa-storage-debug-qsa-storage-host-r1/CMakeFiles/test-qsa-storage.dir/link.txt": "07d138303e512649db3534674c2723ee972e6d42b004a6d9b56d7349601caffd",
+    "build/qsa-storage-release-qsa-storage-host-r1/test-qsa-storage": "d2dd7d92b659a9e940b5a0dc314ecf6109c9c559f56ea53de6ee403be6fafbf8",
+    "build/qsa-storage-release-qsa-storage-host-r1/test-qsa-score": "747fb5801b227f500af64c59a5691cc13a9a57682e97b863898f2b43ae2508ab",
+    "build/qsa-storage-release-qsa-storage-host-r1/test-attn-multi": "63c1674d8aa19915097a863f956bb54d3b8dcc2bed5d7e9fd0af027b09127b1e",
+    "build/qsa-storage-release-qsa-storage-host-r1/test-attn-multi-composition": "7b5b2859f901502808c651ede6196aea5915ecbf72e1b6ad163f2d108003a82f",
+    "build/qsa-storage-release-qsa-storage-host-r1/liblie_cuda_qsa_contract.a": "76a0b7b5829f84c8d6e1302cb54f974b90465ebabb662305cc1b5ba1d72a4a9f",
+    "build/qsa-storage-release-qsa-storage-host-r1/CMakeCache.txt": "36db67c5cd8cdc2ba7fd602fb440176d0553de7c59ba19eb9a4f07f9f8ac9fd4",
+    "build/qsa-storage-release-qsa-storage-host-r1/CMakeFiles/test-qsa-storage.dir/flags.make": "bb16e644e47758977dbacded7b911244dad43cca6d03b99bdff3e0e0f0a5c771",
+    "build/qsa-storage-release-qsa-storage-host-r1/CMakeFiles/test-qsa-storage.dir/link.txt": "82be41fe74722ae0843c75c7b0c604b2b88d7ca6fc8c13e3857ddcdff49c8616",
+    "build/qsa-storage-san-qsa-storage-san-r1/test-qsa-storage": "07da2370ef1e8e043cd763b29db81b83d75d4e2469ac322fedbba3c5e886e980",
+    "build/qsa-storage-san-qsa-storage-san-r1/test-qsa-score": "4fb5d2653a2cc611e1b6444a77fe8f0d393e732ebcdcd67099a704827fdd695b",
+    "build/qsa-storage-san-qsa-storage-san-r1/test-attn-multi": "e8bef5a36e974603e37c89197e2bb7cd5d1ec421a606da703e50bfdfb50c3408",
+    "build/qsa-storage-san-qsa-storage-san-r1/test-attn-multi-composition": "2ab8a640296675f58857221b63d191ab7abd3b271b2d42269b6ef9316bc5a946",
+    "build/qsa-storage-san-qsa-storage-san-r1/liblie_cuda_qsa_contract.a": "303943b8842f374b8d463a096bdae6be216061d00b70f215ea849288ac42c6b1",
+    "build/qsa-storage-san-qsa-storage-san-r1/CMakeCache.txt": "ae7f837c862c678a41af64d8a05e8fbdd2694bed03e842addeb3fb944f50f505",
+    "build/qsa-storage-san-qsa-storage-san-r1/CMakeFiles/test-qsa-storage.dir/flags.make": "5b91d74eb2debece3355db982f63d2bf917a58b2f6e8017154dd90548031230a",
+    "build/qsa-storage-san-qsa-storage-san-r1/CMakeFiles/test-qsa-storage.dir/link.txt": "be222878e3178e506f8d4005f93ca653bf23974000b6ee9f3805b932bdcdfb4a"
+  },
+  "raw_sha256": {
+    "evidence/qsa-storage-host-r1/debug-0.log": "76e48093e8946f1df34a711e6045f13229fc7e74b7c529cd083f2b0cc90664aa",
+    "evidence/qsa-storage-host-r1/debug-1.log": "f522da8dbcfae48273fb036249f4df66e1247d7a7ad5d1c4e490076ef0a4e985",
+    "evidence/qsa-storage-host-r1/debug-2.log": "295ca6810dd912b02a19ce98d79b3cc0e8b7e8495e0b3db2395b858a4a856cde",
+    "evidence/qsa-storage-host-r1/debug-3.log": "3ee0930f514fcc7487f202e3f2ac6e911fab5b77c095d1e46765655796912c63",
+    "evidence/qsa-storage-host-r1/release-0.log": "cd946a6e7604b9a0f82b29291b282f7716dacf1fe8ef7a3454894ff0c8bf3202",
+    "evidence/qsa-storage-host-r1/release-1.log": "e3f2b3d4c8bbf76623ae2f10a8b9db636d540f19976891a0f1e9beabb5cca362",
+    "evidence/qsa-storage-host-r1/release-2.log": "9e81e34f609dc21c5c7316943a667ba55085a52356ba1023534060de577d4e3e",
+    "evidence/qsa-storage-host-r1/release-3.log": "3ee0930f514fcc7487f202e3f2ac6e911fab5b77c095d1e46765655796912c63",
+    "evidence/qsa-storage-host-r1/result.json": "ea448e309742a4b889e8ea42f0d51e942ae331d1971da9c94cc292eb66cab327",
+    "evidence/qsa-storage-host-r1/debug-original/native.stdout": "9f032dc7292578e092b85e7aed0786b5d9af0a1e0690fe48b6f2136f13658ed4",
+    "evidence/qsa-storage-host-r1/debug-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/qsa-storage-host-r1/debug-original/result.json": "120240fbfcb74737fe30676006a7b6cc7220eb3595939a6578046b3fb3bd19d9",
+    "evidence/qsa-storage-host-r1/release-original/native.stdout": "9f032dc7292578e092b85e7aed0786b5d9af0a1e0690fe48b6f2136f13658ed4",
+    "evidence/qsa-storage-host-r1/release-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/qsa-storage-host-r1/release-original/result.json": "08b6109a95abba40df191813f7ecaa5c62c97377b87f636290c1b8be0983e8cd",
+    "evidence/qsa-storage-san-r1/san-0.log": "54c8b3f591ef2674807cf8661934a7f5b55cef6e4f98197e554476309a68f9fe",
+    "evidence/qsa-storage-san-r1/san-1.log": "5b0ad7ba652e76006f16628c9c10ae40547d5d48b671e19a31312a0ba4fd19c0",
+    "evidence/qsa-storage-san-r1/san-2.log": "0249cf6a41dd3798cefd8731bfce1588e373b8a6d16626e34f978abec027063e",
+    "evidence/qsa-storage-san-r1/san-3.log": "3ee0930f514fcc7487f202e3f2ac6e911fab5b77c095d1e46765655796912c63",
+    "evidence/qsa-storage-san-r1/result.json": "d108b8a5b619e6e7bd45743757b7154e8b81068b648941220c67511f6f66d444",
+    "evidence/qsa-storage-san-r1/san-original/native.stdout": "9f032dc7292578e092b85e7aed0786b5d9af0a1e0690fe48b6f2136f13658ed4",
+    "evidence/qsa-storage-san-r1/san-original/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/qsa-storage-san-r1/san-original/result.json": "3211e95227b6b7e673d792091c266702459f53a8251d3aad405be615f3ed6a2f"
+  },
+  "commands": [
+    {
+      "configuration": "debug",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qsa-storage-debug-qsa-storage-host-r1",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qsa-storage-debug-qsa-storage-host-r1",
+        "--target",
+        "test-qsa-storage",
+        "test-qsa-score",
+        "test-attn-multi",
+        "test-attn-multi-composition",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qsa-storage-debug-qsa-storage-host-r1",
+        "--output-on-failure",
+        "-V",
+        "-R",
+        "^(qsa-storage-contract-cpu|qsa-score-contract-cpu|attn-multi-contract-cpu|attn-multi-composition-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "debug",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-qsa-storage-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qsa-storage-debug-qsa-storage-host-r1/test-qsa-storage",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/qsa-storage-host-r1/debug-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qsa-storage-release-qsa-storage-host-r1",
+        "-DCMAKE_C_COMPILER=clang",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qsa-storage-release-qsa-storage-host-r1",
+        "--target",
+        "test-qsa-storage",
+        "test-qsa-score",
+        "test-attn-multi",
+        "test-attn-multi-composition",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qsa-storage-release-qsa-storage-host-r1",
+        "--output-on-failure",
+        "-V",
+        "-R",
+        "^(qsa-storage-contract-cpu|qsa-score-contract-cpu|attn-multi-contract-cpu|attn-multi-composition-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "release",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-qsa-storage-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qsa-storage-release-qsa-storage-host-r1/test-qsa-storage",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/qsa-storage-host-r1/release-original"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qsa-storage-san-qsa-storage-san-r1",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qsa-storage-san-qsa-storage-san-r1",
+        "--target",
+        "test-qsa-storage",
+        "test-qsa-score",
+        "test-attn-multi",
+        "test-attn-multi-composition",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qsa-storage-san-qsa-storage-san-r1",
+        "--output-on-failure",
+        "-V",
+        "-R",
+        "^(qsa-storage-contract-cpu|qsa-score-contract-cpu|attn-multi-contract-cpu|attn-multi-composition-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "configuration": "san",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/tools/check-qsa-storage-original.py",
+        "--binary",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qsa-storage-san-qsa-storage-san-r1/test-qsa-storage",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/evidence/qsa-storage-san-r1/san-original"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "controls": [
+    {
+      "configuration": "debug",
+      "ctests": 4,
+      "original_shapes": 144
+    },
+    {
+      "configuration": "release",
+      "ctests": 4,
+      "original_shapes": 144
+    },
+    {
+      "configuration": "san",
+      "ctests": 4,
+      "original_shapes": 144
+    }
+  ],
+  "binding_scope": "Fourteen pre/post-hashed direct files; not a complete dependency-tree qualification",
+  "numerical_source_body_sha256": "949a61046dbb02454e3597613a19d7ff61cf821b7e56004f4c5e6eb39e2d2a88",
+  "numerical_source_body_unchanged_from": "a8fbe3d",
+  "focused_ctest_executions": 12,
+  "original_shape_executions": 432,
+  "unique_original_shapes": 144,
+  "existing_public_layouts_unchanged": true,
+  "model_selected": false,
+  "cuda_wrapper_compiled": false,
+  "gpu_model_performance_admissible": false,
+  "whole_algorithm_parity": false,
+  "next_gates": [
+    "Actual per-stream cache extents across multi prep/pool/chunks guards and whole validation",
+    "Prefill/block/deferred-layer and dynamic state/graph/session integration",
+    "Original allocator/event, memory-gate/eviction, shared buffers/transfers/batching",
+    "Fresh ARM64/SM121/full-model/fault and matched uninstrumented performance"
+  ],
+  "assembler_sha256": "54ee244f3fd3ed449f3ed4cf1ab8ca18c30d46e9e4f8db91120be3f3d8c38705",
+  "exit_code": 0
+}

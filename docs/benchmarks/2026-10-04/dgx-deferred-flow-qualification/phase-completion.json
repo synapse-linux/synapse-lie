@@ -1,0 +1,144 @@
+{
+  "schema": "synapse-lie.deferred-flow.phase.v1",
+  "scope": "Frozen437-source/200-runtime deferred branch/shared-buffer/in-place PLE/final-readout qualification, same-binary full128K equivalent-frontier capture and one uninstrumented paired AR control",
+  "qualification_exit_code": 0,
+  "qualification_arms": 28,
+  "model_exit_code": 0,
+  "model_arms": 3,
+  "performance_exit_code": 0,
+  "performance_arms": 2,
+  "compiled_source_manifest_sha256": "abea718ee917b778c9642928a9c05b54f1da05be9bc91a4c6b84dd308e483c12",
+  "native_executable_sha256": "049832d82892435479a148cb3bf18362737ed42ccca99272e7ad0c16648ff07e",
+  "observed_fields_exact": 548,
+  "full_vocab_logit_vectors": 256,
+  "actual_sampled_ids_verified": 256,
+  "raw_witness_files_verified": 1352,
+  "captured_bytes": 5154648640,
+  "field_representation_scope": "Exact raw computed GPU bytes; host physical history is represented as lossless signed64 IDs in both witnesses. Full prompt cache prefix and complete pools, decode cache append and equivalent previous-row-folded GDN input. Last pending original recurrent candidate is excluded.",
+  "host_physical_history_fields": [
+    "decode-history.bin",
+    "prefill-history.bin"
+  ],
+  "deferred_flow_selections": {
+    "linear_calls": 11484,
+    "attention_calls": 3828,
+    "incoming_branches": 14674,
+    "no_logits_readouts": 63,
+    "expected_window_count": 319,
+    "all_expected_selections": true
+  },
+  "original_private_fields_per_control": 47,
+  "guard_cases_per_control": 60,
+  "private_raw_byte_witnesses": 282,
+  "source_files_verified": 437,
+  "production_files_verified": 200,
+  "source_numerical_kernels_preserved": true,
+  "reactive_runtime_preserved": true,
+  "collections": {
+    "qualification": {
+      "collection_exit_code": 0,
+      "postflight_exit_code": 0,
+      "download_exit_code": 0,
+      "archive_audit_exit_code": 0,
+      "archive_bytes": 21006115,
+      "archive_sha256": "5b31e873e27af23f507b78561ca12a5c2060b0579aa276f87560075108f40beb",
+      "members_verified": 448,
+      "collection_identities_absent": 374,
+      "postflight_identities_absent": 375,
+      "files_sha256": {
+        "qualification-collection-final.json": "ae3a6fcd7901ee4a04493018f5a268b29774c24d2b685dea691e3ba6f23dab76",
+        "qualification-postflight-final.json": "7a4690d61817bbaeacc5cf43c1ec789ff91d44bfc157fb6303f41f33fd998b02",
+        "qualification-archive-audit-final.json": "2f300deedd69447870e48acd9e6433553483455bac68fecd40641d24d549caac",
+        "qualification-download-final.json": "c8cb54b20192084ba5a5ca03392f9f9e68b565dc86c372b26edb97266d6ae5f6"
+      }
+    },
+    "native": {
+      "collection_exit_code": 0,
+      "postflight_exit_code": 0,
+      "download_exit_code": 0,
+      "archive_audit_exit_code": 0,
+      "archive_bytes": 2272239417,
+      "archive_sha256": "2447ba083e197ceff62e4d9c48aed09a502fab589c00e8eee4f694dda5fbb988",
+      "members_verified": 832,
+      "collection_identities_absent": 6,
+      "postflight_identities_absent": 7,
+      "files_sha256": {
+        "native-collection-final.json": "f14a0514e925c2aaf09fda55b032ab4185ff5a552f4fc6401d12fee104af65e1",
+        "native-postflight-final.json": "2a74ed22141690d1bfc1842c6282772cc1ecda0dc6cd2d0ec84ec4eff976758c",
+        "native-archive-audit-final.json": "3a4b6d82ce6f1dd1777e5233ca862a7ee3b6e249c5b7b8253b5598a138bf82bf",
+        "native-download-final.json": "b75f4d3b0d37111ff1bd429de4aaa0820ecfeb4e8785cc8308a5a54481e225b1"
+      }
+    },
+    "original": {
+      "collection_exit_code": 0,
+      "postflight_exit_code": 0,
+      "download_exit_code": 0,
+      "archive_audit_exit_code": 0,
+      "archive_bytes": 2272232948,
+      "archive_sha256": "62f7cbd9d85a13c1ec523a16626ddb002e9b1649af45fb239e20746b7e69dabc",
+      "members_verified": 571,
+      "collection_identities_absent": 6,
+      "postflight_identities_absent": 7,
+      "files_sha256": {
+        "original-collection-final.json": "d328b24e88139a5687abd8cfb812782122045bd337c7e3cdc8522c205cfb7cb9",
+        "original-postflight-final.json": "5b5c014c09a3e37ae213fdb16525e0520b977f40079069c0914e5fa43690dc98",
+        "original-archive-audit-final.json": "c5a29dc917764f7a542a7091c8daa46dfe33262927cab99ce67f04bfe4ea6a52",
+        "original-download-final.json": "063d26fd4928f505b8cd2da6e35a7c75260a44f878b7c1cd4edd242b14ead262"
+      }
+    },
+    "performance": {
+      "collection_exit_code": 0,
+      "postflight_exit_code": 0,
+      "download_exit_code": 0,
+      "archive_audit_exit_code": 0,
+      "archive_bytes": 48269,
+      "archive_sha256": "0f25dde0aded886799eff47ead3bc6aedf283023a6a426d473b311191ea61153",
+      "members_verified": 16,
+      "collection_identities_absent": 3,
+      "postflight_identities_absent": 4,
+      "files_sha256": {
+        "performance-collection-final.json": "e898f63a9b1c991532d80c66d2a965438c2c583e4e4732e130de381471bbeaf3",
+        "performance-postflight-final.json": "bb0da115aa0e5231c11efd1c639ba41cea82680fd16a36634249331ed4584b91",
+        "performance-archive-audit-final.json": "b610132f7df8e9fb206f3d4de8209f2eb4d1f76f16efbdc80584c4e5b567d058",
+        "performance-download-final.json": "d5f628ce575fa42a51f83babf8076fb0a17ddd2ceb3f55c3a51fbd653773146d"
+      }
+    }
+  },
+  "members_verified_total": 1867,
+  "local_direct_byte_audit_exit_code": 0,
+  "model_raw_archives_verified": true,
+  "performance_raw_archive_verified": true,
+  "qualification_group_complete": true,
+  "pending_last_recurrent_row_excluded": true,
+  "prefill_state_frontier": 131072,
+  "decode_input_frontier": 131326,
+  "decode_cache_frontier": 131327,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free_at_final_postflight": true,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "remaining_execution_groups": [
+    "GDN/attention multi/tree/prefill and pending replay publication",
+    "Batched forward/context growth/PLE read-ahead",
+    "CUDA Graph preparation/selection/fallback"
+  ],
+  "remaining_final_acceptance": [
+    "256K/1M actual model admission",
+    "2048 outputs",
+    "Concurrency",
+    "Broader quality and performance"
+  ],
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "files_sha256": {
+    "qualification-summary.json": "8337e4765ac87d39a919cf379d036abb2aae9a059d39dedaceef42e4f2d4d4b1",
+    "model-summary.json": "336688a4409f2de44e7956568fd0e9f4b45875557fccd00cb72b247131375a75",
+    "performance-summary.json": "f1f7389c77abefa856a7164c8c4940b440ef1c45264e1b034612a9cd15614080",
+    "model-archives-byte-audit.json": "8be4a4476b542e19e4894f1435706139b35cf1f392f5fe52f77bc10d9a49ca58",
+    "model-archives-byte-audit.py": "358fc9bb4bff530adca72d4c39621f8e6fd15388377f2a9369b35f6f75302ae0"
+  }
+}

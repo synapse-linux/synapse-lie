@@ -1,0 +1,63 @@
+{
+  "started_ns": 1791100897192597301,
+  "supervisor": {
+    "pid": 2216598,
+    "start_ticks": 79744595,
+    "group": 2216598,
+    "parent": 2216597,
+    "state": "R"
+  },
+  "exit_code": 0,
+  "errors": [],
+  "postflight": true,
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "lease_free_before_acquisition": true,
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free": true,
+  "capsules": {
+    "801f56ba21ff5eba": {
+      "verified_files": 849,
+      "manifest_sha256": "8185bc33ecd17b4434bb32f5653c8ab5e54605bbb832fa6290c3acbea745e285"
+    },
+    "6c592c7d38d9b314": {
+      "verified_files": 391,
+      "manifest_sha256": "dfcc2935672478f3c282a399c2171c82d3e8b4675285aabbecab2ea8cfd35d47"
+    },
+    "6671bda122c2f6e7": {
+      "verified_files": 398,
+      "manifest_sha256": "462ab29c6fa243a463285d0b6efff45d6e7b90d2621e21237aeb6ecb6f5b1500"
+    },
+    "d111eddc2fde39f4": {
+      "verified_files": 398,
+      "manifest_sha256": "fcc0f5d81826a557c68ab3d5af25defc853cd76549c4afa89c0e763e3521ec47"
+    },
+    "04b5f274bc006ada": {
+      "verified_files": 1,
+      "manifest_sha256": "1e2f455bab6976a227a14385b3cee4ba02598c2a41ad770a6b7243b749777019"
+    }
+  },
+  "artifacts_sha256": {
+    "test-cuda-qsa-equal-input-release": "0e84372a103fea1a19ec8b75b5fa212f77990fdb4c086d938e21e6eaa86c77fb",
+    "test-cuda-qsa-equal-input-asan": "15897db40d053e4248b9fe7417817236b4c8c6783b24d13fb80dec3450d2bd94"
+  },
+  "referenced_collection": {
+    "verification_sha256": "b9a8c0de73987ae55cd1dfc168c30dfde060f6e9050dadf3546dc2b11d6d8069",
+    "postflight_sha256": "aa2c522c86725b55dff8d9c9c739300273cb72b7f46353a2e4c076836bfc58da",
+    "archive_sha256": "dc4c1a734b282cfabb5ec0e55c5c027b7862924cdc7e23f0eb42b31ccde9ff60",
+    "files_verified": 435,
+    "actual_model_parity_qualified": false
+  },
+  "actual_equal_input_score_values": 393216,
+  "original_inputs_verified": 72,
+  "actual_selected_ids_per_arm": 24576,
+  "actual_selection_exact": true,
+  "archive_sha256": "efc6c1252c871d24e1d266b98415bf498af81e47796078cd10b5331539ae2d42",
+  "owned_identities_absent": 62,
+  "files_verified": 62,
+  "ended_ns": 1791100897331756188
+}

@@ -1,0 +1,82 @@
+{
+  "input_sha256": {
+    "native_moe": "9335fcfe5387d71502256c548868cb5131a01bd9e7f6242f45342a3908dd123b",
+    "original_generated_receipt": "17933511eb7bf4a63f1ff17beea79ee83772e4bda1da958c8dac7dcf6e7538e6",
+    "original_moe": "32c16689dad01b7e10ba8b6a80bec24ad856406c3ee2c13da9f3600f89319e7e"
+  },
+  "limitations": "Pinned source and original generated-shape receipt; no current native PTX/SASS, actual register bits, asynchronous timing, numerical values or throughput",
+  "ptx_isa": "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html",
+  "result": "pass",
+  "scope": "selected MLX router source/ISA cp.async, ldmatrix.x4 and MMA coordinates",
+  "shapes": [
+    {
+      "a_mma_bf16_coordinates": 16384,
+      "a_stage_cells": 4096,
+      "b_mma_bf16_coordinates": 8192,
+      "b_stage_cells": 8192,
+      "bk": 256,
+      "bm": 16,
+      "bn": 32,
+      "final_expert_tile_live": 1,
+      "final_expert_tile_zero_filled_b_cells": 7936,
+      "ldmatrix_provider_bf16_reads": 24576,
+      "ordered_k_steps_per_output": 160,
+      "output_coordinates_once": 512,
+      "stages": 4,
+      "wm": 1,
+      "wn": 4
+    },
+    {
+      "a_mma_bf16_coordinates": 8192,
+      "a_stage_cells": 2048,
+      "b_mma_bf16_coordinates": 8192,
+      "b_stage_cells": 4096,
+      "bk": 64,
+      "bm": 32,
+      "bn": 64,
+      "final_expert_tile_live": 1,
+      "final_expert_tile_zero_filled_b_cells": 4032,
+      "ldmatrix_provider_bf16_reads": 16384,
+      "ordered_k_steps_per_output": 160,
+      "output_coordinates_once": 2048,
+      "stages": 3,
+      "wm": 1,
+      "wn": 4
+    },
+    {
+      "a_mma_bf16_coordinates": 8192,
+      "a_stage_cells": 4096,
+      "b_mma_bf16_coordinates": 16384,
+      "b_stage_cells": 4096,
+      "bk": 64,
+      "bm": 64,
+      "bn": 64,
+      "final_expert_tile_live": 1,
+      "final_expert_tile_zero_filled_b_cells": 4032,
+      "ldmatrix_provider_bf16_reads": 24576,
+      "ordered_k_steps_per_output": 160,
+      "output_coordinates_once": 4096,
+      "stages": 3,
+      "wm": 2,
+      "wn": 2
+    },
+    {
+      "a_mma_bf16_coordinates": 16384,
+      "a_stage_cells": 8192,
+      "b_mma_bf16_coordinates": 32768,
+      "b_stage_cells": 4096,
+      "bk": 64,
+      "bm": 128,
+      "bn": 64,
+      "final_expert_tile_live": 1,
+      "final_expert_tile_zero_filled_b_cells": 4032,
+      "ldmatrix_provider_bf16_reads": 49152,
+      "ordered_k_steps_per_output": 160,
+      "output_coordinates_once": 8192,
+      "stages": 3,
+      "wm": 2,
+      "wn": 2
+    }
+  ],
+  "verifier_sha256": "89d3d1b0aca7ac9fba71824fb78e8662a0910ecb86cd22d1957f165f57b319a7"
+}

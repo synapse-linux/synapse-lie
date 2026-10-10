@@ -1,0 +1,68 @@
+{
+  "scope": "CPU C17 fixtures only; no GPU/kernel build/model run",
+  "local_leak_detection": false,
+  "tests_per_variant": 9,
+  "steps": [
+    {
+      "variant": "debug",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/native-hc-prompt-local-r2/debug",
+        "--parallel",
+        "4",
+        "--target",
+        "test-hc-selfcheck-owner",
+        "test-hc-prompt",
+        "test-linear-layer",
+        "test-attn-layer",
+        "test-model-io",
+        "test-qwen-graph-owner"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "debug",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/native-hc-prompt-local-r2/debug",
+        "--output-on-failure",
+        "-R",
+        "^(qwen-graph-owner|linear-layer-contract|attn-layer-contract|model-io-contract|hc-contract|hc-prompt-contract|hc-selfcheck-owner|hc-check-rng-contract|hc-prefill-upmix-contract)-cpu$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/native-hc-prompt-local-r2/asan",
+        "--parallel",
+        "4",
+        "--target",
+        "test-hc-selfcheck-owner",
+        "test-hc-prompt",
+        "test-linear-layer",
+        "test-attn-layer",
+        "test-model-io",
+        "test-qwen-graph-owner"
+      ],
+      "exit_code": 0
+    },
+    {
+      "variant": "asan",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/native-hc-prompt-local-r2/asan",
+        "--output-on-failure",
+        "-R",
+        "^(qwen-graph-owner|linear-layer-contract|attn-layer-contract|model-io-contract|hc-contract|hc-prompt-contract|hc-selfcheck-owner|hc-check-rng-contract|hc-prefill-upmix-contract)-cpu$"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_manifest_sha256": "2be41a83789b93e879b9eddcc33b25929e19384827323121e3f98f877d4341a4"
+}

@@ -1,0 +1,3005 @@
+{
+  "schema": 1,
+  "date": "2026-10-05",
+  "scope": "Complete original multi GPU operator bytes only; no model-owner/full-model/performance acceptance",
+  "preceding_checkpoint": "99403d3",
+  "original_pin": "17c73e189f5e6a5304cda7ea37f086f9c49b4788",
+  "source_sha256": {
+    "CMakeLists.txt": "fc50a5b4d9bf9aa6e29c6810c3f536727f3fbfa4483ef0353af6c426e615ae30",
+    "include/lie/cuda_gdn_io.h": "6f5d7b6ebf1cb38adc10c3b75c7ca113ea39d414be05d301ec4cbfd8de2ff5a0",
+    "include/lie/cuda_gdn_round.h": "034b8ab1c255ddd4e830d333196cefbc452dc7b6502530e5ac2c518fa34620ef",
+    "include/lie/cuda_gdn_tables.h": "751c6c09721d4ec4a25fb95c3c06784b4381a872f2527dd52dbf0bfab1495786",
+    "include/lie/cuda_gdn_tree.h": "98cdd65cb45b694e652eea396a5101145c9c69b4c9d7c110dab2de3189b5bf08",
+    "kernels/cuda/gdn_multi_io.cu": "4b5b3299521a247ae32b18f586e0bba9ea73024fd765d48a8c01922d272254b1",
+    "kernels/cuda/gdn_tree.cu": "b2ab6ea935565bab192154efd77d85c4f539d2a53ad8a835fa32a9d1801736cb",
+    "src/cuda_gdn_io_contract.c": "1eec2cb14be6308ed8f2f22826a40634e9d5ed9182d21097cf44e2bae4a97b0f",
+    "src/cuda_gdn_round.c": "41cebaa2b68e46db0fd9d78497a482dc347b5507762b1ccf9df4149bb65bcc22",
+    "src/cuda_gdn_tables.c": "1ac12ea1c61f11d3d7474f79a5d1074497d502ac570601bca75751e0188852d7",
+    "tests/cuda_gdn_multi_equal_input.c": "57f544ecd1f1bc792672cdbd5c26ce230c1fd42163defea001f02a6d23e27349",
+    "tests/cuda_gdn_multi_stub/cuda_runtime_api.h": "4bb9c1e0d9e4313ed05f593bc8006a208c35934449117f5b7c0e1789886229d7",
+    "tests/test_gdn_multi_archive.py": "c315354aac319e44b23b64af99775da3ef2ad2203e3ffa8afb428cd16d6dae7d",
+    "tests/test_gdn_multi_fixture.c": "a8b61019935d292b29f70bc12df7a5a655564f51e8ed20599225cc886aebf93b",
+    "tools/dgx-parity-remote.py": "9eb873b59730e818ed27e1f87162aacd34b9721f60daca20727c0d91898daebd",
+    "tools/tensorfold-v061/collect-gdn-multi.py": "42a014d297585a05dbe4cad1f1f405d231b704ed6e47b2141bccb9573671cf8b",
+    "tools/tensorfold-v061/probe-gdn-multi.py": "c97587ba67783afba1a7c972fc21d79bf086a1a49ecefe803f17caf83096096c",
+    "tools/tensorfold-v061/run-gdn-multi-qualification.py": "beb92f957fec8ce5ac21eed233debc02dbc25c605e25760803891025d900c2f0",
+    "tools/tensorfold-v061/verify-gdn-multi-archive.py": "8acc69379598ce33dd626ce81f77db0584f534b8e5a3dd938d470bd50e844b4b"
+  },
+  "qualification_attempt": "native-gdn-multi-qualification-r2",
+  "qualification_capsule": "047c6896b0b0fe7f",
+  "qualification_sha256": "bad66faf4aed5a202e8a121b310561e18de1f6ccf60220e8627a44d40c5b9c23",
+  "qualification_controller_exit_code": 0,
+  "qualification_arms": [
+    {
+      "name": "diagnostic-build",
+      "exit_code": 0
+    },
+    {
+      "name": "preserved-original-verification",
+      "exit_code": 0
+    },
+    {
+      "name": "comparison-negative",
+      "exit_code": 99
+    },
+    {
+      "name": "equal-input-ordinary",
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-asan",
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-memcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-initcheck",
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-racecheck",
+      "exit_code": 0
+    },
+    {
+      "name": "equal-input-synccheck",
+      "exit_code": 0
+    }
+  ],
+  "actual_controls": {
+    "ordinary": {
+      "exit_code": 0,
+      "cases": 34,
+      "passes": 442,
+      "fields_exact": 8364,
+      "bytes_compared": 22347925584,
+      "command_log_sha256": "ebab8662798d409bc0aade9c9af58d21b12ae207ff61ec51ccf95aa1cde11063"
+    },
+    "asan": {
+      "exit_code": 0,
+      "cases": 34,
+      "passes": 442,
+      "fields_exact": 8364,
+      "bytes_compared": 22347925584,
+      "command_log_sha256": "ebab8662798d409bc0aade9c9af58d21b12ae207ff61ec51ccf95aa1cde11063"
+    },
+    "memcheck": {
+      "exit_code": 0,
+      "cases": 34,
+      "passes": 442,
+      "fields_exact": 8364,
+      "bytes_compared": 22347925584,
+      "command_log_sha256": "e1e5127e319928651fae6d075cb4e29b65d7adb1cda8e07ba9c4c8ba811c08bf"
+    },
+    "initcheck": {
+      "exit_code": 0,
+      "cases": 34,
+      "passes": 442,
+      "fields_exact": 8364,
+      "bytes_compared": 22347925584,
+      "command_log_sha256": "e1e5127e319928651fae6d075cb4e29b65d7adb1cda8e07ba9c4c8ba811c08bf"
+    },
+    "racecheck": {
+      "exit_code": 0,
+      "cases": 34,
+      "passes": 442,
+      "fields_exact": 8364,
+      "bytes_compared": 22347925584,
+      "command_log_sha256": "5280e3823c08c69e5e1d1002a6b24c6e0f9ae1e3954598dc8ce63cd2ba59969b"
+    },
+    "synccheck": {
+      "exit_code": 0,
+      "cases": 34,
+      "passes": 442,
+      "fields_exact": 8364,
+      "bytes_compared": 22347925584,
+      "command_log_sha256": "e1e5127e319928651fae6d075cb4e29b65d7adb1cda8e07ba9c4c8ba811c08bf"
+    }
+  },
+  "original_compiler": {
+    "gdn": {
+      "extension_sha256": "9a479c425640ad25128cd55e589fdc26c3997d5fc229def7143b38048d96ee78",
+      "ninja_sha256": "9d58a3e546ab0fa5a13f3a28c89c724c71f7c912a0f8555a556a86c3d9ba0629"
+    },
+    "io": {
+      "extension_sha256": "5192028e02606baeded960daa397596caff775b6e714240e7d2fccdbac244103",
+      "ninja_sha256": "b6f93624811eca7ee08fe2f391e125c73888a820c3531272762844e5ad5ccab3"
+    }
+  },
+  "original_fixture_report_sha256": "3d11ad03382c2da6e2fd340c8aaf4968a8aeb134dc68b9f9f1058ca72f416fb7",
+  "original_fixture_manifest": {
+    "original-gdn-build.ninja": {
+      "bytes": 2181,
+      "sha256": "9d58a3e546ab0fa5a13f3a28c89c724c71f7c912a0f8555a556a86c3d9ba0629"
+    },
+    "original-io-build.ninja": {
+      "bytes": 2031,
+      "sha256": "b6f93624811eca7ee08fe2f391e125c73888a820c3531272762844e5ad5ccab3"
+    },
+    "case-000.bin": {
+      "bytes": 7342952,
+      "sha256": "a396d158b508bd10b84ecdaee0dc39bfd3c847870b7511b5465742ff4685f710"
+    },
+    "case-000-original.bin": {
+      "bytes": 3671384,
+      "sha256": "b2329d49aafb47c11d46116cc189a7ec1249dd61379f6cd9ddabd9dc6901dc0d"
+    },
+    "case-001.bin": {
+      "bytes": 7342960,
+      "sha256": "d1d9e8513d80f95971101725525938f43947ef9a8604fb498783284e8ecfb86c"
+    },
+    "case-001-original.bin": {
+      "bytes": 3671388,
+      "sha256": "0422707cc382cb382247760ec3fb3e0064475bc9fe30b823e29306af643e0299"
+    },
+    "case-002.bin": {
+      "bytes": 7342960,
+      "sha256": "81bf1679328dba4ec0fb127f23d0e6e3c6c88f9062ff9bcd03ad2386d98eb5ba"
+    },
+    "case-002-original.bin": {
+      "bytes": 3671388,
+      "sha256": "4fa8175f3e716e9f7e59e852a43a7a1ed76901d923edcce96a847835b7e1863a"
+    },
+    "case-003.bin": {
+      "bytes": 40541392,
+      "sha256": "cb801947b2129a5dddc40e01b0a92762a80cc41dbc08b27e720db9b63fd4c11a"
+    },
+    "case-003-original.bin": {
+      "bytes": 20270604,
+      "sha256": "a8d3eec8c4e53e2b989b4e5f0d16c235121e02126bb139e05dd8d051fd995c71"
+    },
+    "case-004.bin": {
+      "bytes": 40541416,
+      "sha256": "4540d4f35a78d8cf78629c04e5d9378070cc9f2a5ef4553a8b25a0a4dcf3a587"
+    },
+    "case-004-original.bin": {
+      "bytes": 20270616,
+      "sha256": "52a4b8748083bc2c8681359c4cfb5f48fe034afe284479a203fbcacb9065fd00"
+    },
+    "case-005.bin": {
+      "bytes": 40541440,
+      "sha256": "da523f1d61467f32f423e69e92aa32e0554f14dd0de6986b33e3b8d450530035"
+    },
+    "case-005-original.bin": {
+      "bytes": 20270628,
+      "sha256": "2e95afd552e152c00c5e2b61be641d16120ea6c07536172eab8ba67dabbb71f1"
+    },
+    "case-006.bin": {
+      "bytes": 7342952,
+      "sha256": "ad911b9383e9859949b762f8979440cab4c88183591da35f73d09fb8e7dc44dd"
+    },
+    "case-006-original.bin": {
+      "bytes": 3671384,
+      "sha256": "7af6688e0a0a38b5cb80222a018c887bc90a5c0f916545111a0e6ec8b25144fb"
+    },
+    "case-007.bin": {
+      "bytes": 7342960,
+      "sha256": "670581169de7aaf775740fc0549dde3c9cbdcfe7d77bc4998a0f72abf99e0999"
+    },
+    "case-007-original.bin": {
+      "bytes": 3671388,
+      "sha256": "1b623225e23993245dae12c5a0ba7d832d27567f5b34b63a6895f68cf21ccf47"
+    },
+    "case-008.bin": {
+      "bytes": 7342960,
+      "sha256": "4b79b9ff38462a869ddfc5f14dc120b49de0f565a6289df6c55bf67cea0b7066"
+    },
+    "case-008-original.bin": {
+      "bytes": 3671388,
+      "sha256": "00deb9ad0446863a2e15c15aa9239d8dd8d717065d25e8dccc004522b0405375"
+    },
+    "case-009.bin": {
+      "bytes": 40541392,
+      "sha256": "3a8eac3ce916d99a065b8a91dac528ec6de3b30a48963bbefd42aa1e557a9655"
+    },
+    "case-009-original.bin": {
+      "bytes": 20270604,
+      "sha256": "c3c2d741b3c24dd56cc5d0331f89e90d20cdc6860fb0ec13ff5d658fb0db36a8"
+    },
+    "case-010.bin": {
+      "bytes": 40541416,
+      "sha256": "c07572ed37d5d34a9145dafdca499ef38769871c44c59622e56c5262d04fd205"
+    },
+    "case-010-original.bin": {
+      "bytes": 20270616,
+      "sha256": "65c14f9a3db673ece7011c7d4e4854b96875ecbd36d50ea941b0680e59492364"
+    },
+    "case-011.bin": {
+      "bytes": 40541440,
+      "sha256": "16947e794edac36a84c83f628f903b3118ae0387836b124b07901fb30a31c14e"
+    },
+    "case-011-original.bin": {
+      "bytes": 20270628,
+      "sha256": "22f4c1c96df11126582bb1fff5276e36e1cf2193f117f5d96c346bf2d59ae59f"
+    },
+    "case-012.bin": {
+      "bytes": 40541440,
+      "sha256": "3141576b41ac97c708537cd1ddcaf8c6cbbf5af0b0645f355078896123e4f782"
+    },
+    "case-012-original.bin": {
+      "bytes": 20270628,
+      "sha256": "bc98f4cab8f2cd3b259ee5ed55e963e735109e2dd3cc6431729cb844c6ac41a7"
+    },
+    "case-013.bin": {
+      "bytes": 51824192,
+      "sha256": "de04c56833d79ac8e1fda4bcd967e768c37329ec945e95d09adc3f0b966e201a"
+    },
+    "case-013-original.bin": {
+      "bytes": 25912004,
+      "sha256": "8b4352328f6e5206a80d40fa06b53f78eafbc5a52deea78a464d8c0b4a56d28e"
+    },
+    "case-014.bin": {
+      "bytes": 65364992,
+      "sha256": "ae2e7ff299c9c1c109edb72785d2d33f4603b487c5398ac3ca72e225bc5738e4"
+    },
+    "case-014-original.bin": {
+      "bytes": 32682404,
+      "sha256": "ddf2d568b84e7dea250978eb22346e2d43f6b9e4ad01ffa11b20dcdce70e0a02"
+    },
+    "case-015.bin": {
+      "bytes": 439511032,
+      "sha256": "fe964723c0609f1937aa9397cc467b161ba7a1d080781a31dce837e68ce66642"
+    },
+    "case-015-original.bin": {
+      "bytes": 219755424,
+      "sha256": "1af8c124c7abc42fc76858774f767f2a99598b976f51937ac621de9415bdc522"
+    },
+    "case-016.bin": {
+      "bytes": 261560968,
+      "sha256": "d20e779c32e24b3e99f1089e95f5e2b4220cb2c6a3702a343eb17a803531fbad"
+    },
+    "case-016-original.bin": {
+      "bytes": 130780392,
+      "sha256": "f99ede7ca063cd9cfbc3f6784dae8953473e0166e8c4c91a85ddd897ebc5a8e6"
+    },
+    "case-017.bin": {
+      "bytes": 14685096,
+      "sha256": "280130ad8504c8ce5107740d728e44432bdbcbdc7bd81047b86bb09d0b92e106"
+    },
+    "case-017-original.bin": {
+      "bytes": 7342456,
+      "sha256": "8c93948eef40c1654a4b3c89ebf926de324c877b2bc346108cec5cd2f6015b67"
+    },
+    "case-018.bin": {
+      "bytes": 14685104,
+      "sha256": "d5baee778d7791322a393656bf7456fd91ea336c1301a3f552be87b9ef07f99f"
+    },
+    "case-018-original.bin": {
+      "bytes": 7342460,
+      "sha256": "378ea5595bd029d7d236011bdaf045426c244a0f24909cbda5d9782a9a7a3b97"
+    },
+    "case-019.bin": {
+      "bytes": 14685104,
+      "sha256": "23fe8d668e235df2d3b6946e4833c5e7032d45a3df0d2bec51479eb5dd21d2e7"
+    },
+    "case-019-original.bin": {
+      "bytes": 7342460,
+      "sha256": "691afb0db3fe602264cb19f759dbb71a8d4d0d56ea34f4ade87ce01a84c70f56"
+    },
+    "case-020.bin": {
+      "bytes": 81081040,
+      "sha256": "2255458328e4daa3c08390fe9ada80e57a0575377fab35e2442d86c03ca704a9"
+    },
+    "case-020-original.bin": {
+      "bytes": 40540428,
+      "sha256": "997c4bef91260aa31305dc73ff9fcff8ab692aaba346e41dbf828805003999c0"
+    },
+    "case-021.bin": {
+      "bytes": 81081064,
+      "sha256": "7b1ac8b220e78ee356e901d8ffe997c46af6585474afae541e6df4e982a91c8c"
+    },
+    "case-021-original.bin": {
+      "bytes": 40540440,
+      "sha256": "5f3217557cca1745d95d9b17b73ba0b46986208b38f5fd02f4e5767390cb41b7"
+    },
+    "case-022.bin": {
+      "bytes": 81081088,
+      "sha256": "8167c68e8647c321eabed67b62b81d27056746648fbb54860227656c47d9c385"
+    },
+    "case-022-original.bin": {
+      "bytes": 40540452,
+      "sha256": "ad1bfbc340541bbec5d731789eb6703874c7d2fcf81fb2163790c60e2ec61715"
+    },
+    "case-023.bin": {
+      "bytes": 14685096,
+      "sha256": "46145575a01d635657a63f3293adeeb724695c98db71bb02a4e070620165865e"
+    },
+    "case-023-original.bin": {
+      "bytes": 7342456,
+      "sha256": "84669f4694abb009374b2cdf74970ec95e8c81de467b2fd1f4dd3ae6435e1b37"
+    },
+    "case-024.bin": {
+      "bytes": 14685104,
+      "sha256": "42cec61af79e1571aa36e81b34be104840a73c73ca5a3c7f36343709fedb096a"
+    },
+    "case-024-original.bin": {
+      "bytes": 7342460,
+      "sha256": "06c4c13368df0538a1d785eefac70e59c33f8287ca0904961947012de85b73dc"
+    },
+    "case-025.bin": {
+      "bytes": 14685104,
+      "sha256": "b1e164681fcbac473fb071c0822c2924cc1bca8f98d881359268cf6ef75f982f"
+    },
+    "case-025-original.bin": {
+      "bytes": 7342460,
+      "sha256": "37c523c08a089de9ea121dab3a120a343f4d563fddf43d2b8483834b04187c7f"
+    },
+    "case-026.bin": {
+      "bytes": 81081040,
+      "sha256": "5e2488f359fb3897a383fb408ea5240e7667cde51f1cb0842cec616c9bfded2e"
+    },
+    "case-026-original.bin": {
+      "bytes": 40540428,
+      "sha256": "5321a5855aaf56ad70d6752bbb589076e41cff8432fb3d4030e75e1e5e639180"
+    },
+    "case-027.bin": {
+      "bytes": 81081064,
+      "sha256": "5c9c720be92f8328df3493d0d18626e8bdfc38d7cd0d5560f2ac075d30cd9010"
+    },
+    "case-027-original.bin": {
+      "bytes": 40540440,
+      "sha256": "e16d0ef44266d6a39e1fc72d12efaf0cc1ff140d063b3aa8e159c6f187c770bf"
+    },
+    "case-028.bin": {
+      "bytes": 81081088,
+      "sha256": "7aa933d579ead39b9e6890ee233f182871db3716901508a70cf4072655ea4fe1"
+    },
+    "case-028-original.bin": {
+      "bytes": 40540452,
+      "sha256": "694c51fc2a5e2738684c3bcff0c98502331c90c7fdaaffb2946bd02bedb47efe"
+    },
+    "case-029.bin": {
+      "bytes": 81081088,
+      "sha256": "3856355ed74c64d0116826ba2fd7fec71357dd45f5b4dfd447e208e7322d8407"
+    },
+    "case-029-original.bin": {
+      "bytes": 40540452,
+      "sha256": "a63ed59e814ba5344c53c10603a4fca5c18aba301e7fdc514090b1371837ce43"
+    },
+    "case-030.bin": {
+      "bytes": 103642816,
+      "sha256": "e7ff405db7c29ea800ceed692ce3d5cdd367e21ec7f8a5849f0deb058491ad92"
+    },
+    "case-030-original.bin": {
+      "bytes": 51821316,
+      "sha256": "a139f99cddc75717f38f9a7108a7cd781e2ae1f2d2a2e370e72a56daf0757780"
+    },
+    "case-031.bin": {
+      "bytes": 130720256,
+      "sha256": "dc07766cc58cb0187eb963bbed7d39a91d002cdd42ba8d720b026666f0e9d549"
+    },
+    "case-031-original.bin": {
+      "bytes": 65360036,
+      "sha256": "8891b1d3bf644a24be4595cb9921dd81a9214523f9161d931b2a0a21af9bd38b"
+    },
+    "case-032.bin": {
+      "bytes": 878889720,
+      "sha256": "de93816c083b7a6800721e9a4d811ac2ec0291de9f97f476ff5e3759f775ea62"
+    },
+    "case-032-original.bin": {
+      "bytes": 439444768,
+      "sha256": "3799ab190a3016949952e836d384c573ff026292080bda5c80f85e0a249fb825"
+    },
+    "case-033.bin": {
+      "bytes": 523102856,
+      "sha256": "efe2fcf7f93acd98483ed0eca0ece409c261f5c10f7813aee0f6b01bb31956f3"
+    },
+    "case-033-original.bin": {
+      "bytes": 261551336,
+      "sha256": "6adac9b974850ddd482244b5165590ccd26229f942e80a1b32dbfc2db2a1d5b3"
+    },
+    "suite.txt": {
+      "bytes": 3,
+      "sha256": "ea243e5457028e97f9bc93b37a72f8e80ea61ae081911bb037765590ee6aa435"
+    }
+  },
+  "original_cases": [
+    {
+      "index": 0,
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        8,
+        24,
+        17,
+        0,
+        925353388,
+        1
+      ],
+      "lengths": [
+        1
+      ],
+      "pending": [
+        []
+      ],
+      "pending_mode": "none",
+      "layers": 1,
+      "selected_banks": [
+        0
+      ],
+      "expected_bytes": 3671384,
+      "sha256": "b2329d49aafb47c11d46116cc189a7ec1249dd61379f6cd9ddabd9dc6901dc0d",
+      "field_bytes": [
+        16480,
+        30720,
+        3145728,
+        40960,
+        96,
+        96,
+        256,
+        69632,
+        139264,
+        208896,
+        3264,
+        3264,
+        6144,
+        6144,
+        384,
+        48,
+        8
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 1,
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        8,
+        24,
+        17,
+        0,
+        925353388,
+        2
+      ],
+      "lengths": [
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "mixed",
+      "layers": 1,
+      "selected_banks": [
+        0
+      ],
+      "expected_bytes": 3671388,
+      "sha256": "0422707cc382cb382247760ec3fb3e0064475bc9fe30b823e29306af643e0299",
+      "field_bytes": [
+        16480,
+        30720,
+        3145728,
+        40960,
+        96,
+        96,
+        256,
+        69632,
+        139264,
+        208896,
+        3264,
+        3264,
+        6144,
+        6144,
+        384,
+        52,
+        8
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 2,
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        8,
+        24,
+        17,
+        0,
+        925353388,
+        2
+      ],
+      "lengths": [
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 1,
+      "selected_banks": [
+        0
+      ],
+      "expected_bytes": 3671388,
+      "sha256": "4fa8175f3e716e9f7e59e852a43a7a1ed76901d923edcce96a847835b7e1863a",
+      "field_bytes": [
+        16480,
+        30720,
+        3145728,
+        40960,
+        96,
+        96,
+        256,
+        69632,
+        139264,
+        208896,
+        3264,
+        3264,
+        6144,
+        6144,
+        384,
+        52,
+        8
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 3,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        8,
+        24,
+        17,
+        0,
+        925353388,
+        1
+      ],
+      "lengths": [
+        2,
+        3,
+        1
+      ],
+      "pending": [
+        [],
+        [],
+        []
+      ],
+      "pending_mode": "none",
+      "layers": 2,
+      "selected_banks": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "expected_bytes": 20270604,
+      "sha256": "a8d3eec8c4e53e2b989b4e5f0d16c235121e02126bb139e05dd8d051fd995c71",
+      "field_bytes": [
+        197760,
+        184320,
+        18874368,
+        81920,
+        192,
+        192,
+        512,
+        69632,
+        278528,
+        417792,
+        6528,
+        6528,
+        73728,
+        73728,
+        4608,
+        232,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 4,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        8,
+        24,
+        17,
+        0,
+        925353388,
+        2
+      ],
+      "lengths": [
+        2,
+        3,
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ],
+        [],
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "mixed",
+      "layers": 2,
+      "selected_banks": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "expected_bytes": 20270616,
+      "sha256": "52a4b8748083bc2c8681359c4cfb5f48fe034afe284479a203fbcacb9065fd00",
+      "field_bytes": [
+        197760,
+        184320,
+        18874368,
+        81920,
+        192,
+        192,
+        512,
+        69632,
+        278528,
+        417792,
+        6528,
+        6528,
+        73728,
+        73728,
+        4608,
+        244,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 5,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        8,
+        24,
+        17,
+        0,
+        925353388,
+        3
+      ],
+      "lengths": [
+        2,
+        3,
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 2,
+      "selected_banks": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "expected_bytes": 20270628,
+      "sha256": "2e95afd552e152c00c5e2b61be641d16120ea6c07536172eab8ba67dabbb71f1",
+      "field_bytes": [
+        197760,
+        184320,
+        18874368,
+        81920,
+        192,
+        192,
+        512,
+        69632,
+        278528,
+        417792,
+        6528,
+        6528,
+        73728,
+        73728,
+        4608,
+        256,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 6,
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        8,
+        24,
+        17,
+        1,
+        897988541,
+        1
+      ],
+      "lengths": [
+        1
+      ],
+      "pending": [
+        []
+      ],
+      "pending_mode": "none",
+      "layers": 1,
+      "selected_banks": [
+        1
+      ],
+      "expected_bytes": 3671384,
+      "sha256": "7af6688e0a0a38b5cb80222a018c887bc90a5c0f916545111a0e6ec8b25144fb",
+      "field_bytes": [
+        16480,
+        30720,
+        3145728,
+        40960,
+        96,
+        96,
+        256,
+        69632,
+        139264,
+        208896,
+        3264,
+        3264,
+        6144,
+        6144,
+        384,
+        48,
+        8
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 7,
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        8,
+        24,
+        17,
+        1,
+        897988541,
+        2
+      ],
+      "lengths": [
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "mixed",
+      "layers": 1,
+      "selected_banks": [
+        1
+      ],
+      "expected_bytes": 3671388,
+      "sha256": "1b623225e23993245dae12c5a0ba7d832d27567f5b34b63a6895f68cf21ccf47",
+      "field_bytes": [
+        16480,
+        30720,
+        3145728,
+        40960,
+        96,
+        96,
+        256,
+        69632,
+        139264,
+        208896,
+        3264,
+        3264,
+        6144,
+        6144,
+        384,
+        52,
+        8
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 8,
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        8,
+        24,
+        17,
+        1,
+        897988541,
+        2
+      ],
+      "lengths": [
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 1,
+      "selected_banks": [
+        1
+      ],
+      "expected_bytes": 3671388,
+      "sha256": "00deb9ad0446863a2e15c15aa9239d8dd8d717065d25e8dccc004522b0405375",
+      "field_bytes": [
+        16480,
+        30720,
+        3145728,
+        40960,
+        96,
+        96,
+        256,
+        69632,
+        139264,
+        208896,
+        3264,
+        3264,
+        6144,
+        6144,
+        384,
+        52,
+        8
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 9,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        8,
+        24,
+        17,
+        1,
+        897988541,
+        1
+      ],
+      "lengths": [
+        2,
+        3,
+        1
+      ],
+      "pending": [
+        [],
+        [],
+        []
+      ],
+      "pending_mode": "none",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected_bytes": 20270604,
+      "sha256": "c3c2d741b3c24dd56cc5d0331f89e90d20cdc6860fb0ec13ff5d658fb0db36a8",
+      "field_bytes": [
+        197760,
+        184320,
+        18874368,
+        81920,
+        192,
+        192,
+        512,
+        69632,
+        278528,
+        417792,
+        6528,
+        6528,
+        73728,
+        73728,
+        4608,
+        232,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 10,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        8,
+        24,
+        17,
+        1,
+        897988541,
+        2
+      ],
+      "lengths": [
+        2,
+        3,
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ],
+        [],
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "mixed",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected_bytes": 20270616,
+      "sha256": "65c14f9a3db673ece7011c7d4e4854b96875ecbd36d50ea941b0680e59492364",
+      "field_bytes": [
+        197760,
+        184320,
+        18874368,
+        81920,
+        192,
+        192,
+        512,
+        69632,
+        278528,
+        417792,
+        6528,
+        6528,
+        73728,
+        73728,
+        4608,
+        244,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 11,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        8,
+        24,
+        17,
+        1,
+        897988541,
+        3
+      ],
+      "lengths": [
+        2,
+        3,
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected_bytes": 20270628,
+      "sha256": "22f4c1c96df11126582bb1fff5276e36e1cf2193f117f5d96c346bf2d59ae59f",
+      "field_bytes": [
+        197760,
+        184320,
+        18874368,
+        81920,
+        192,
+        192,
+        512,
+        69632,
+        278528,
+        417792,
+        6528,
+        6528,
+        73728,
+        73728,
+        4608,
+        256,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 12,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        8,
+        24,
+        17,
+        1,
+        897988541,
+        3
+      ],
+      "lengths": [
+        1,
+        2,
+        3
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected_bytes": 20270628,
+      "sha256": "bc98f4cab8f2cd3b259ee5ed55e963e735109e2dd3cc6431729cb844c6ac41a7",
+      "field_bytes": [
+        197760,
+        184320,
+        18874368,
+        81920,
+        192,
+        192,
+        512,
+        69632,
+        278528,
+        417792,
+        6528,
+        6528,
+        73728,
+        73728,
+        4608,
+        256,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 13,
+      "params": [
+        1,
+        65,
+        3,
+        2,
+        8,
+        24,
+        65,
+        1,
+        897988541,
+        3
+      ],
+      "lengths": [
+        31,
+        1,
+        33
+      ],
+      "pending": [
+        [
+          64,
+          0
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          64,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected_bytes": 25912004,
+      "sha256": "8b4352328f6e5206a80d40fa06b53f78eafbc5a52deea78a464d8c0b4a56d28e",
+      "field_bytes": [
+        2142400,
+        184320,
+        18874368,
+        81920,
+        192,
+        192,
+        512,
+        266240,
+        1064960,
+        1597440,
+        24960,
+        24960,
+        798720,
+        798720,
+        49920,
+        2144,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 14,
+      "params": [
+        1,
+        130,
+        3,
+        2,
+        8,
+        24,
+        130,
+        1,
+        897988541,
+        3
+      ],
+      "lengths": [
+        63,
+        65,
+        2
+      ],
+      "pending": [
+        [
+          129,
+          0
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          129,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected_bytes": 32682404,
+      "sha256": "ddf2d568b84e7dea250978eb22346e2d43f6b9e4ad01ffa11b20dcdce70e0a02",
+      "field_bytes": [
+        4284800,
+        184320,
+        18874368,
+        81920,
+        192,
+        192,
+        512,
+        532480,
+        2129920,
+        3194880,
+        49920,
+        49920,
+        1597440,
+        1597440,
+        99840,
+        4224,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 15,
+      "params": [
+        1,
+        2048,
+        1,
+        2,
+        8,
+        24,
+        2048,
+        1,
+        897988541,
+        2
+      ],
+      "lengths": [
+        2048
+      ],
+      "pending": [
+        [
+          2047,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0
+      ],
+      "expected_bytes": 219755424,
+      "sha256": "1af8c124c7abc42fc76858774f767f2a99598b976f51937ac621de9415bdc522",
+      "field_bytes": [
+        67502080,
+        61440,
+        6291456,
+        81920,
+        192,
+        192,
+        512,
+        8388608,
+        33554432,
+        50331648,
+        786432,
+        786432,
+        25165824,
+        25165824,
+        1572864,
+        65556,
+        12
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 16,
+      "params": [
+        1,
+        2,
+        1,
+        36,
+        8,
+        24,
+        17,
+        0,
+        925353388,
+        2
+      ],
+      "lengths": [
+        2
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 36,
+      "selected_banks": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "expected_bytes": 130780392,
+      "sha256": "f99ede7ca063cd9cfbc3f6784dae8953473e0166e8c4c91a85ddd897ebc5a8e6",
+      "field_bytes": [
+        1186560,
+        1105920,
+        113246208,
+        1474560,
+        3456,
+        3456,
+        9216,
+        69632,
+        5013504,
+        7520256,
+        117504,
+        117504,
+        442368,
+        442368,
+        27648,
+        84,
+        148
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 17,
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        16,
+        48,
+        17,
+        0,
+        925353388,
+        1
+      ],
+      "lengths": [
+        1
+      ],
+      "pending": [
+        []
+      ],
+      "pending_mode": "none",
+      "layers": 1,
+      "selected_banks": [
+        0
+      ],
+      "expected_bytes": 7342456,
+      "sha256": "8c93948eef40c1654a4b3c89ebf926de324c877b2bc346108cec5cd2f6015b67",
+      "field_bytes": [
+        32960,
+        61440,
+        6291456,
+        81920,
+        192,
+        192,
+        256,
+        139264,
+        278528,
+        417792,
+        6528,
+        6528,
+        12288,
+        12288,
+        768,
+        48,
+        8
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 18,
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        16,
+        48,
+        17,
+        0,
+        925353388,
+        2
+      ],
+      "lengths": [
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "mixed",
+      "layers": 1,
+      "selected_banks": [
+        0
+      ],
+      "expected_bytes": 7342460,
+      "sha256": "378ea5595bd029d7d236011bdaf045426c244a0f24909cbda5d9782a9a7a3b97",
+      "field_bytes": [
+        32960,
+        61440,
+        6291456,
+        81920,
+        192,
+        192,
+        256,
+        139264,
+        278528,
+        417792,
+        6528,
+        6528,
+        12288,
+        12288,
+        768,
+        52,
+        8
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 19,
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        16,
+        48,
+        17,
+        0,
+        925353388,
+        2
+      ],
+      "lengths": [
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 1,
+      "selected_banks": [
+        0
+      ],
+      "expected_bytes": 7342460,
+      "sha256": "691afb0db3fe602264cb19f759dbb71a8d4d0d56ea34f4ade87ce01a84c70f56",
+      "field_bytes": [
+        32960,
+        61440,
+        6291456,
+        81920,
+        192,
+        192,
+        256,
+        139264,
+        278528,
+        417792,
+        6528,
+        6528,
+        12288,
+        12288,
+        768,
+        52,
+        8
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 20,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        16,
+        48,
+        17,
+        0,
+        925353388,
+        1
+      ],
+      "lengths": [
+        2,
+        3,
+        1
+      ],
+      "pending": [
+        [],
+        [],
+        []
+      ],
+      "pending_mode": "none",
+      "layers": 2,
+      "selected_banks": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "expected_bytes": 40540428,
+      "sha256": "997c4bef91260aa31305dc73ff9fcff8ab692aaba346e41dbf828805003999c0",
+      "field_bytes": [
+        395520,
+        368640,
+        37748736,
+        163840,
+        384,
+        384,
+        512,
+        139264,
+        557056,
+        835584,
+        13056,
+        13056,
+        147456,
+        147456,
+        9216,
+        232,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 21,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        16,
+        48,
+        17,
+        0,
+        925353388,
+        2
+      ],
+      "lengths": [
+        2,
+        3,
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ],
+        [],
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "mixed",
+      "layers": 2,
+      "selected_banks": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "expected_bytes": 40540440,
+      "sha256": "5f3217557cca1745d95d9b17b73ba0b46986208b38f5fd02f4e5767390cb41b7",
+      "field_bytes": [
+        395520,
+        368640,
+        37748736,
+        163840,
+        384,
+        384,
+        512,
+        139264,
+        557056,
+        835584,
+        13056,
+        13056,
+        147456,
+        147456,
+        9216,
+        244,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 22,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        16,
+        48,
+        17,
+        0,
+        925353388,
+        3
+      ],
+      "lengths": [
+        2,
+        3,
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 2,
+      "selected_banks": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "expected_bytes": 40540452,
+      "sha256": "ad1bfbc340541bbec5d731789eb6703874c7d2fcf81fb2163790c60e2ec61715",
+      "field_bytes": [
+        395520,
+        368640,
+        37748736,
+        163840,
+        384,
+        384,
+        512,
+        139264,
+        557056,
+        835584,
+        13056,
+        13056,
+        147456,
+        147456,
+        9216,
+        256,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 23,
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        16,
+        48,
+        17,
+        1,
+        897988541,
+        1
+      ],
+      "lengths": [
+        1
+      ],
+      "pending": [
+        []
+      ],
+      "pending_mode": "none",
+      "layers": 1,
+      "selected_banks": [
+        1
+      ],
+      "expected_bytes": 7342456,
+      "sha256": "84669f4694abb009374b2cdf74970ec95e8c81de467b2fd1f4dd3ae6435e1b37",
+      "field_bytes": [
+        32960,
+        61440,
+        6291456,
+        81920,
+        192,
+        192,
+        256,
+        139264,
+        278528,
+        417792,
+        6528,
+        6528,
+        12288,
+        12288,
+        768,
+        48,
+        8
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 24,
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        16,
+        48,
+        17,
+        1,
+        897988541,
+        2
+      ],
+      "lengths": [
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "mixed",
+      "layers": 1,
+      "selected_banks": [
+        1
+      ],
+      "expected_bytes": 7342460,
+      "sha256": "06c4c13368df0538a1d785eefac70e59c33f8287ca0904961947012de85b73dc",
+      "field_bytes": [
+        32960,
+        61440,
+        6291456,
+        81920,
+        192,
+        192,
+        256,
+        139264,
+        278528,
+        417792,
+        6528,
+        6528,
+        12288,
+        12288,
+        768,
+        52,
+        8
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 25,
+      "params": [
+        1,
+        1,
+        1,
+        1,
+        16,
+        48,
+        17,
+        1,
+        897988541,
+        2
+      ],
+      "lengths": [
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 1,
+      "selected_banks": [
+        1
+      ],
+      "expected_bytes": 7342460,
+      "sha256": "37c523c08a089de9ea121dab3a120a343f4d563fddf43d2b8483834b04187c7f",
+      "field_bytes": [
+        32960,
+        61440,
+        6291456,
+        81920,
+        192,
+        192,
+        256,
+        139264,
+        278528,
+        417792,
+        6528,
+        6528,
+        12288,
+        12288,
+        768,
+        52,
+        8
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 26,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        16,
+        48,
+        17,
+        1,
+        897988541,
+        1
+      ],
+      "lengths": [
+        2,
+        3,
+        1
+      ],
+      "pending": [
+        [],
+        [],
+        []
+      ],
+      "pending_mode": "none",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected_bytes": 40540428,
+      "sha256": "5321a5855aaf56ad70d6752bbb589076e41cff8432fb3d4030e75e1e5e639180",
+      "field_bytes": [
+        395520,
+        368640,
+        37748736,
+        163840,
+        384,
+        384,
+        512,
+        139264,
+        557056,
+        835584,
+        13056,
+        13056,
+        147456,
+        147456,
+        9216,
+        232,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 27,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        16,
+        48,
+        17,
+        1,
+        897988541,
+        2
+      ],
+      "lengths": [
+        2,
+        3,
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ],
+        [],
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "mixed",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected_bytes": 40540440,
+      "sha256": "e16d0ef44266d6a39e1fc72d12efaf0cc1ff140d063b3aa8e159c6f187c770bf",
+      "field_bytes": [
+        395520,
+        368640,
+        37748736,
+        163840,
+        384,
+        384,
+        512,
+        139264,
+        557056,
+        835584,
+        13056,
+        13056,
+        147456,
+        147456,
+        9216,
+        244,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 28,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        16,
+        48,
+        17,
+        1,
+        897988541,
+        3
+      ],
+      "lengths": [
+        2,
+        3,
+        1
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected_bytes": 40540452,
+      "sha256": "694c51fc2a5e2738684c3bcff0c98502331c90c7fdaaffb2946bd02bedb47efe",
+      "field_bytes": [
+        395520,
+        368640,
+        37748736,
+        163840,
+        384,
+        384,
+        512,
+        139264,
+        557056,
+        835584,
+        13056,
+        13056,
+        147456,
+        147456,
+        9216,
+        256,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 29,
+      "params": [
+        1,
+        6,
+        3,
+        2,
+        16,
+        48,
+        17,
+        1,
+        897988541,
+        3
+      ],
+      "lengths": [
+        1,
+        2,
+        3
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected_bytes": 40540452,
+      "sha256": "a63ed59e814ba5344c53c10603a4fca5c18aba301e7fdc514090b1371837ce43",
+      "field_bytes": [
+        395520,
+        368640,
+        37748736,
+        163840,
+        384,
+        384,
+        512,
+        139264,
+        557056,
+        835584,
+        13056,
+        13056,
+        147456,
+        147456,
+        9216,
+        256,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 30,
+      "params": [
+        1,
+        65,
+        3,
+        2,
+        16,
+        48,
+        65,
+        1,
+        897988541,
+        3
+      ],
+      "lengths": [
+        31,
+        1,
+        33
+      ],
+      "pending": [
+        [
+          64,
+          0
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          64,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected_bytes": 51821316,
+      "sha256": "a139f99cddc75717f38f9a7108a7cd781e2ae1f2d2a2e370e72a56daf0757780",
+      "field_bytes": [
+        4284800,
+        368640,
+        37748736,
+        163840,
+        384,
+        384,
+        512,
+        532480,
+        2129920,
+        3194880,
+        49920,
+        49920,
+        1597440,
+        1597440,
+        99840,
+        2144,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 31,
+      "params": [
+        1,
+        130,
+        3,
+        2,
+        16,
+        48,
+        130,
+        1,
+        897988541,
+        3
+      ],
+      "lengths": [
+        63,
+        65,
+        2
+      ],
+      "pending": [
+        [
+          129,
+          0
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          129,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "expected_bytes": 65360036,
+      "sha256": "8891b1d3bf644a24be4595cb9921dd81a9214523f9161d931b2a0a21af9bd38b",
+      "field_bytes": [
+        8569600,
+        368640,
+        37748736,
+        163840,
+        384,
+        384,
+        512,
+        1064960,
+        4259840,
+        6389760,
+        99840,
+        99840,
+        3194880,
+        3194880,
+        199680,
+        4224,
+        36
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 32,
+      "params": [
+        1,
+        2048,
+        1,
+        2,
+        16,
+        48,
+        2048,
+        1,
+        897988541,
+        2
+      ],
+      "lengths": [
+        2048
+      ],
+      "pending": [
+        [
+          2047,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 2,
+      "selected_banks": [
+        1,
+        0
+      ],
+      "expected_bytes": 439444768,
+      "sha256": "3799ab190a3016949952e836d384c573ff026292080bda5c80f85e0a249fb825",
+      "field_bytes": [
+        135004160,
+        122880,
+        12582912,
+        163840,
+        384,
+        384,
+        512,
+        16777216,
+        67108864,
+        100663296,
+        1572864,
+        1572864,
+        50331648,
+        50331648,
+        3145728,
+        65556,
+        12
+      ],
+      "all_buffers_included": true
+    },
+    {
+      "index": 33,
+      "params": [
+        1,
+        2,
+        1,
+        36,
+        16,
+        48,
+        17,
+        0,
+        925353388,
+        2
+      ],
+      "lengths": [
+        2
+      ],
+      "pending": [
+        [
+          16,
+          0
+        ]
+      ],
+      "pending_mode": "all",
+      "layers": 36,
+      "selected_banks": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "expected_bytes": 261551336,
+      "sha256": "6adac9b974850ddd482244b5165590ccd26229f942e80a1b32dbfc2db2a1d5b3",
+      "field_bytes": [
+        2373120,
+        2211840,
+        226492416,
+        2949120,
+        6912,
+        6912,
+        9216,
+        139264,
+        10027008,
+        15040512,
+        235008,
+        235008,
+        884736,
+        884736,
+        55296,
+        84,
+        148
+      ],
+      "all_buffers_included": true
+    }
+  ],
+  "retained_artifacts_sha256": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/synapse-lie-bench": "049832d82892435479a148cb3bf18362737ed42ccca99272e7ad0c16648ff07e",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-deferred-flow": "f9d25d72c3b92d79b0fd7aa42db150c84383f2f557815c6f59c31521176831ec",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-qwen-graph": "ee55279699aa53b8e4fc5b7f4c882780af9643ea74bdbe8e28742b1c5a28a915",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-hc-write-norm-qualification": "4ce188decda6b48f377a9f743e025f91ea2178b547ce79d11be6755300deefe3",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-hc-tiled-weights": "47b44c9638257d09e958c12b7cb6b2236fbba23271458ccf6d1f9083601123ac",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-layer-guards": "e444019299d1bafc7e1f6ec3a395ec04ff9adaf74573bbe7c54a3061556d7083",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-forward-capture": "6c0703faa2bf9245edf6efaa37873ba0448197a84eaa234b0d75f1e685a42ad9",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-qsa-score": "aa6bcfb989e5ec9abdb5300893f042a7031cfb442dd7423b2497080e7222276b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/cuda/test-cuda-moe": "e142aeb4e2eb21da5a2be0265cb54a5d5b3d3019f836b251c2a78819c3c9105b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/cuda/synapse-lie-bench": "2ad3c2121fe33dffad6051804d656fe16f9a8f8df2150bd935e6b8d5be3b6608",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/cuda/test-cuda-qwen-graph": "3e8cb5b0b845d925a026472688cfd1d961a2de1319f7dfe68ca0b73c84344b72",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/cuda/test-cuda-layer-guards": "d332f70b29c999eed735d9888fc0027502594117f9f45017966fd2b022457c5c",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/cuda/liblie_cuda_gdn.a": "fd0a84b211f0982b67c0094dc9e2089707fca1f102fcf4d45dbcb7b9ef75f66b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/libgdn-tree.so": "790d0d3fdb1f437cfcc6771b909c5f9bd6c5de1eaa1e5fd2c22e8f0954e8fba1",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/tree.o": "469d48fc00e8658d35daea2f9a522640e78e75331747e8a8fa598baf9b87f448",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/contract.o": "4eebfc90d7d74d0fdf030cd16eaebea54f3ccd376bc64e23f794515f2894c7f6",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/contract-ordinary": "a938f76ac0ee331cedc6781d955a671c96de6f76112f61abc81cdaa2c38384b6",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1/contract-asan": "295fbcc13ae8c3fbbe8451b0c5581748f3f4693e8ea61932026d425664657094",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/tables-ordinary": "d3cff836fc8c43c50e0f3baf674066d14fac61729d891ecc1224994cd38a4a81",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/io.o": "e106176aeea16f504b9333f08bf15afaaef22882b658590ce18f23cad73ae681",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/cuda_gdn_round.o": "7a954f11f1e36bee9d039f773196a190f10dd7db828a7149d08021d9f9d7949f",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/libgdn-multi.so": "2afcc0a477abc6a18429291ab312226eab4a27318c6e27d3bbc2bdffffbc50a5",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/round-asan": "ec7491a20ac1145980a7e9f03f661ba68ccb6ca56162eb63c260199afcf7c904",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/cuda_gdn_tables.o": "74c273cea4ed049d885609abb5a77f19cba8a7a23a9e3eac893867707e530d67",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/tables-asan": "2bb74467afb3eff31c2eefa5c9ca971664e92b540d7b6993c1b4bf231756b439",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/cuda_gdn_io_contract.o": "94c8e9f149d4b32c2ebca0d9d7a77483019f60118a9bc4cad838ffa6c3c7ba81",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1/round-ordinary": "272f99c16bbecab9f6841bb377582356a53c678710d56e88ab6b734d3027c1ec",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/equal-input-ordinary": "63abc22f12ff67c5b546f5eaf26c8b2e1e103f475f639bebdf572ca920c54af7",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/equal-input-asan": "0900bbbcb27b971719ac53184b174c18e8d499433e5b8731dec35f6e7bbe2dce",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/cache/torch/tensorfold_gdn_v2/tensorfold_gdn_v2.so": "9a479c425640ad25128cd55e589fdc26c3997d5fc229def7143b38048d96ee78",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/cache/torch/tensorfold_gdn_v2/build.ninja": "9d58a3e546ab0fa5a13f3a28c89c724c71f7c912a0f8555a556a86c3d9ba0629",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/cache/torch/tensorfold_qwen4_exp_gdn_io/tensorfold_qwen4_exp_gdn_io.so": "5192028e02606baeded960daa397596caff775b6e714240e7d2fccdbac244103",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/cache/torch/tensorfold_qwen4_exp_gdn_io/build.ninja": "b6f93624811eca7ee08fe2f391e125c73888a820c3531272762844e5ad5ccab3"
+  },
+  "diagnostic_artifacts_sha256": {
+    "equal-input-ordinary": "8424e7d373498a2a7a40991967d1806d943e7a6b1a1e6124afe2a5e90b1ad3ab",
+    "equal-input-asan": "6af03c84b77907d38984d9aa560e695fd467395ba17008f4ffd9cef00612f600"
+  },
+  "source_files_verified": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/047c6896b0b0fe7f": 10,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/cbd628562405cd9b": 12,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba": 849,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source": 437,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-prefill-restore-r1/source": 441,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/5d28654e6f10704b": 7,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/071816ac0e263ea3": 6,
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7ca968784f61c0fd": 10
+  },
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "local_commands": [
+    {
+      "name": "gcc-debug-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-gcc-debug",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Debug"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcc-debug-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-gcc-debug",
+        "--parallel",
+        "2",
+        "--target",
+        "test-gdn-multi-fixture",
+        "test-gdn-io-round",
+        "test-gdn-tables",
+        "test-gdn-tree-contract",
+        "test-gdn",
+        "test-gdn-block"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcc-debug-ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-gcc-debug",
+        "--output-on-failure",
+        "-R",
+        "^(gdn-io-.*-cpu|gdn-tables-contract-cpu|gdn-multi-fixture-r2-parser-cpu|gdn-tree-.*-cpu|gdn-contract-cpu|gdn-block-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcc-debug-round-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-gcc-debug/test-gdn-io-round"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcc-debug-tables-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-gcc-debug/test-gdn-tables"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "gcc-debug-parser-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-gcc-debug/test-gdn-multi-fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clang-release-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-clang-release",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_COMPILER=clang",
+        "-DCMAKE_CXX_COMPILER=clang++"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clang-release-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-clang-release",
+        "--parallel",
+        "2",
+        "--target",
+        "test-gdn-multi-fixture",
+        "test-gdn-io-round",
+        "test-gdn-tables",
+        "test-gdn-tree-contract",
+        "test-gdn",
+        "test-gdn-block"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clang-release-ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-clang-release",
+        "--output-on-failure",
+        "-R",
+        "^(gdn-io-.*-cpu|gdn-tables-contract-cpu|gdn-multi-fixture-r2-parser-cpu|gdn-tree-.*-cpu|gdn-contract-cpu|gdn-block-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clang-release-round-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-clang-release/test-gdn-io-round"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clang-release-tables-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-clang-release/test-gdn-tables"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clang-release-parser-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-clang-release/test-gdn-multi-fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "asan-ubsan-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-asan-ubsan",
+        "-DLIE_CORE_ONLY=ON",
+        "-DBUILD_TESTING=ON",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "asan-ubsan-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-asan-ubsan",
+        "--parallel",
+        "2",
+        "--target",
+        "test-gdn-multi-fixture",
+        "test-gdn-io-round",
+        "test-gdn-tables",
+        "test-gdn-tree-contract",
+        "test-gdn",
+        "test-gdn-block"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "asan-ubsan-ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-asan-ubsan",
+        "--output-on-failure",
+        "-R",
+        "^(gdn-io-.*-cpu|gdn-tables-contract-cpu|gdn-multi-fixture-r2-parser-cpu|gdn-tree-.*-cpu|gdn-contract-cpu|gdn-block-contract-cpu)$"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "asan-ubsan-round-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-asan-ubsan/test-gdn-io-round"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "asan-ubsan-tables-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-asan-ubsan/test-gdn-tables"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "asan-ubsan-parser-fixture",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/gdn-multi-fixture-r2-asan-ubsan/test-gdn-multi-fixture"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "c17-syntax",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Iinclude",
+        "-Itests/cuda_gdn_multi_stub",
+        "-fsyntax-only",
+        "src/cuda_gdn_io_contract.c",
+        "src/cuda_gdn_round.c",
+        "src/cuda_gdn_tables.c",
+        "tests/test_gdn_io_round.c",
+        "tests/test_gdn_tables.c",
+        "tests/test_gdn_multi_fixture.c"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cpp-headers",
+      "argv": [
+        "c++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-Iinclude",
+        "-x",
+        "c++",
+        "-fsyntax-only",
+        "include/lie/cuda_gdn_round.h",
+        "include/lie/cuda_gdn_tables.h"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "focused_ctest": [
+    {
+      "name": "gcc-debug",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/gdn-multi-fixture-r2-gcc-debug",
+        "--output-on-failure",
+        "-R",
+        "^(gdn-io-.*-cpu|gdn-tables-contract-cpu|gdn-multi-fixture-parser-cpu|gdn-tree-.*-cpu|gdn-contract-cpu|gdn-block-contract-cpu)$"
+      ],
+      "exit_code": 0,
+      "suites": 10
+    },
+    {
+      "name": "clang-release",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/gdn-multi-fixture-r2-clang-release",
+        "--output-on-failure",
+        "-R",
+        "^(gdn-io-.*-cpu|gdn-tables-contract-cpu|gdn-multi-fixture-parser-cpu|gdn-tree-.*-cpu|gdn-contract-cpu|gdn-block-contract-cpu)$"
+      ],
+      "exit_code": 0,
+      "suites": 10
+    },
+    {
+      "name": "asan-ubsan",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/gdn-multi-fixture-r2-asan-ubsan",
+        "--output-on-failure",
+        "-R",
+        "^(gdn-io-.*-cpu|gdn-tables-contract-cpu|gdn-multi-fixture-parser-cpu|gdn-tree-.*-cpu|gdn-contract-cpu|gdn-block-contract-cpu)$"
+      ],
+      "exit_code": 0,
+      "suites": 10
+    }
+  ],
+  "local_leak_detection": false,
+  "dedicated_leak_detection": true,
+  "cpu_parser_malformed_packets_refused": 19,
+  "cpu_parser_seal_refusals": 5,
+  "archive_parser_passing_controls": 3,
+  "archive_parser_corruptions_refused": 35,
+  "collections": {
+    "packets": {
+      "files_verified": 96,
+      "archive_bytes": 2853353704,
+      "archive_sha256": "1989969f4ff56c72c40bb240226011fc3d482d3064e88c3035ca9dad5ecc41f6",
+      "owned_identities_absent": 68,
+      "postflight_owned_identities_absent": 69,
+      "transport_exit_code": 0
+    },
+    "original": {
+      "files_verified": 96,
+      "archive_bytes": 1508243098,
+      "archive_sha256": "7b07746df3d1a35ce221f7f5bf8d7e973a3f6dd834991131a926be4beee1d24b",
+      "owned_identities_absent": 68,
+      "postflight_owned_identities_absent": 69,
+      "transport_exit_code": 0
+    },
+    "native": {
+      "files_verified": 128,
+      "archive_bytes": 2415942368,
+      "archive_sha256": "8bf31d9d0cd38276d6d25b996d4e65a81796676901288220ff6b164dd80bc521",
+      "owned_identities_absent": 68,
+      "postflight_owned_identities_absent": 69,
+      "transport_exit_code": 0
+    }
+  },
+  "archive_members_verified": 320,
+  "local_raw_verification": {
+    "packets": {
+      "exit_code": 0,
+      "complete_packets_verified": 34,
+      "complete_expected_fields_reconstructed": 34,
+      "packet_bytes_verified": 3438142592,
+      "mode": "packets",
+      "archive_sha256": "1989969f4ff56c72c40bb240226011fc3d482d3064e88c3035ca9dad5ecc41f6",
+      "archive_members_verified": 96,
+      "qualification_sha256": "bad66faf4aed5a202e8a121b310561e18de1f6ccf60220e8627a44d40c5b9c23",
+      "fixture_report_sha256": "3d11ad03382c2da6e2fd340c8aaf4968a8aeb134dc68b9f9f1058ca72f416fb7",
+      "archive_uncompressed_bytes": 3439861191,
+      "production_model_selected": false,
+      "complete_conversion_accepted": false,
+      "performance_accepted": false
+    },
+    "original": {
+      "exit_code": 0,
+      "complete_original_witnesses_verified": 34,
+      "original_raw_bytes_verified": 1719068168,
+      "mode": "original",
+      "archive_sha256": "7b07746df3d1a35ce221f7f5bf8d7e973a3f6dd834991131a926be4beee1d24b",
+      "archive_members_verified": 96,
+      "qualification_sha256": "bad66faf4aed5a202e8a121b310561e18de1f6ccf60220e8627a44d40c5b9c23",
+      "fixture_report_sha256": "3d11ad03382c2da6e2fd340c8aaf4968a8aeb134dc68b9f9f1058ca72f416fb7",
+      "archive_uncompressed_bytes": 1720786767,
+      "production_model_selected": false,
+      "complete_conversion_accepted": false,
+      "performance_accepted": false
+    },
+    "native": {
+      "exit_code": 0,
+      "complete_raw_pairs_verified": 34,
+      "complete_packet_output_pairs_verified": 34,
+      "preceding_raw_pairs_preserved": 32,
+      "direct_raw_bytes_compared_including_all_three_sources": 5157204504,
+      "preceding_raw_bytes_compared_including_both_sides": 2036144128,
+      "direct_raw_bytes_compared_including_all_sources_and_prior": 7193348632,
+      "mode": "native",
+      "archive_sha256": "8bf31d9d0cd38276d6d25b996d4e65a81796676901288220ff6b164dd80bc521",
+      "archive_members_verified": 128,
+      "qualification_sha256": "bad66faf4aed5a202e8a121b310561e18de1f6ccf60220e8627a44d40c5b9c23",
+      "fixture_report_sha256": "3d11ad03382c2da6e2fd340c8aaf4968a8aeb134dc68b9f9f1058ca72f416fb7",
+      "archive_uncompressed_bytes": 2738858831,
+      "production_model_selected": false,
+      "complete_conversion_accepted": false,
+      "performance_accepted": false
+    }
+  },
+  "reference_stopped": true,
+  "reference_configuration_preserved": true,
+  "gpu_free_at_independent_postflights": true,
+  "owned_qualification_supervisors_absent": true,
+  "all_fields_exact": true,
+  "gpu_operator_numerical_qualified": true,
+  "current_model_selection_changed": false,
+  "pending_model_owner_implemented": false,
+  "final_original_pending_model_state_qualified": false,
+  "complete_conversion_accepted": false,
+  "performance_accepted": false,
+  "failures_preserved": {
+    "qualification_r1_exit_code": 125,
+    "qualification_r1_actual_arms": [
+      {
+        "name": "diagnostic-build",
+        "argv": [
+          "python3",
+          "-B",
+          "-c",
+          "import json, subprocess, sys\nfrom pathlib import Path\ncap=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7ca968784f61c0fd'); source=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-deferred-flow-qualification-r2/source'); build=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1'); candidate=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-io-build-r1'); tree=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-tree-build-r1')\ncommon=['-std=c17','-O3','-g','-UNDEBUG','-Wall','-Wextra','-Wpedantic','-Werror',\n '-I'+str(cap/'include'),'-I'+str(source/'include'),'-I/usr/local/cuda/include']\nfor sanitized in (False,True):\n flags=['-fsanitize=address,undefined','-fno-omit-frame-pointer'] if sanitized else []\n suffix='asan' if sanitized else 'ordinary'\n argv=['cc',*common,*flags,str(cap/'tests/cuda_gdn_multi_equal_input.c'),'-L'+str(candidate),'-lgdn-multi',\n  '-L'+str(tree),'-lgdn-tree','-L/usr/local/cuda/lib64','-lcudart',\n  '-Wl,-rpath,'+str(candidate),'-Wl,-rpath,'+str(tree),'-Wl,-rpath,/usr/local/cuda/lib64',\n  '-o',str(build/('equal-input-'+suffix))]\n code=subprocess.run(argv).returncode\n print(json.dumps({'argv':argv,'exit_code':code}),flush=True)\n if code: sys.exit(code)\n"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "unchanged-original",
+        "argv": [
+          "python3",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/7ca968784f61c0fd/tools/tensorfold-v061/probe-gdn-multi.py",
+          "--original-root",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/capsules/801f56ba21ff5eba",
+          "--output",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-multi-qualification-r1/original-fixtures"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "comparison-negative",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/equal-input-ordinary",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-multi-qualification-r1/original-fixtures",
+          "--corrupt-expected"
+        ],
+        "exit_code": 99
+      },
+      {
+        "name": "equal-input-ordinary",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/builds/native-gdn-multi-qualification-r1/equal-input-ordinary",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-multi-qualification-r1/original-fixtures",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/native-gdn-multi-qualification-r1/native-fields"
+        ],
+        "exit_code": 125
+      }
+    ],
+    "qualification_r1_ordinary_completion": {
+      "exit_code": 125,
+      "cases": 32,
+      "passes": 416,
+      "fields_exact": 7872,
+      "bytes_compared": 13234968832
+    },
+    "qualification_r1_reason": "256MiB full-field parser cap refused439444768-byte geometry before GPU allocation",
+    "correction": "512MiB diagnostic cap plus allocation-free geometry regression; all original operands/libraries reused unchanged",
+    "initial_ctest_regex_incorrect": true,
+    "initial_ctest_suites": 9,
+    "parser_executable_passed_directly": true,
+    "corrected_ctest_suites": 10,
+    "archive_fixture_setup_failures": [
+      [
+        {
+          "type": "FileExistsError",
+          "message": "[Errno 17] File exists: 'evidence/native-gdn-multi-archive-parser-local-r1/archive-hash'"
+        }
+      ],
+      [
+        {
+          "type": "ValueError",
+          "message": "fileobj not provided for non zero-size regular file"
+        }
+      ]
+    ]
+  },
+  "proof_files": {
+    "docs/benchmarks/2026-10-05/dgx-gdn-multi/preparation.json": "91442a172138b424841ec89272ebb21c208d212a255f33923deb843190c4d3ba",
+    "evidence/native-gdn-multi-qualification-r1/metadata-terminal-r1/read-receipt.json": "1cac6ff4dbd16ec47a5a6e4ba6e6112ffbe71cd32efdad0f469dcb2ad60bac44",
+    "evidence/native-gdn-multi-qualification-r1/metadata-terminal-r1/raw/result.json": "59dce26e4651f31a7c492a4486c4e4d1d92aa8a96b6b08a43c348e55183d007e",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/read-receipt.json": "3192ea56084a11a606cf6fc9a0c53ff694e70e0a6c5f07f2a7ad73a338448b8c",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/result.json": "bad66faf4aed5a202e8a121b310561e18de1f6ccf60220e8627a44d40c5b9c23",
+    "evidence/native-gdn-multi-qualification-r1/metadata-terminal-r1/raw/original-fixtures/result.json": "3d11ad03382c2da6e2fd340c8aaf4968a8aeb134dc68b9f9f1058ca72f416fb7",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/equal-input-ordinary/command.log": "ebab8662798d409bc0aade9c9af58d21b12ae207ff61ec51ccf95aa1cde11063",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/equal-input-asan/command.log": "ebab8662798d409bc0aade9c9af58d21b12ae207ff61ec51ccf95aa1cde11063",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/equal-input-memcheck/command.log": "e1e5127e319928651fae6d075cb4e29b65d7adb1cda8e07ba9c4c8ba811c08bf",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/equal-input-initcheck/command.log": "e1e5127e319928651fae6d075cb4e29b65d7adb1cda8e07ba9c4c8ba811c08bf",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/equal-input-racecheck/command.log": "5280e3823c08c69e5e1d1002a6b24c6e0f9ae1e3954598dc8ce63cd2ba59969b",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/equal-input-synccheck/command.log": "e1e5127e319928651fae6d075cb4e29b65d7adb1cda8e07ba9c4c8ba811c08bf",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/diagnostic-build/result.json": "f7022fc2d422e4b091601472586d32c58a606d1139708ba8f1037645abf0153c",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/preserved-original-verification/result.json": "c47c69eb900b4ae3c74c692a2d7af65b5fbabf6667cfe48a49ed572000e4f655",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/comparison-negative/result.json": "225fb255061465837b0d6fc7d30903c06867bcc2c897b4b6c95b814cb6462f57",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/equal-input-ordinary/result.json": "8c710a7966055601dd1d52496c0e0326bbbb0a22468ccf23d6b152e3b3d33f86",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/equal-input-asan/result.json": "e85b2b74ec722c065cab0fc561564d8824b94ed0413d86ec91b301b676ccd0f5",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/equal-input-memcheck/result.json": "8e0d98d850a137e91bac7f8a5af4b5921c4b22aa456caedbd3b8a8db83e7e930",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/equal-input-initcheck/result.json": "9cddbc67bca3946e322bcc7483d991bd3376255e758b8ddb5026c3f775ddc090",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/equal-input-racecheck/result.json": "8273f84d40a4e2db099c00a0881bb69072a92a3dd37fe21334a0903c710f4cfe",
+    "evidence/native-gdn-multi-qualification-r2/metadata-terminal-r1/raw/equal-input-synccheck/result.json": "6a3f87187092dd6d4790142f152f7985372f480670b0c8f277c6325a45b38117",
+    "evidence/native-gdn-multi-qualification-r2/upload-r1/source.json": "db425c0d9873461e22b562d4666746226c961675eb9dbe2f7fe384a88398d162",
+    "evidence/native-gdn-multi-collection-source-r1/source.json": "52e3bf32cd2cf904ccdda4f5a776d6864bd0070a42ac76d6bc4d1bea50f8eaa8",
+    "evidence/native-gdn-multi-fixture-local-r2/result.json": "1f4eb4406aaf23b980ad6b9dd0eff788cac4ae94e52296edcb1b792542c49286",
+    "evidence/native-gdn-multi-fixture-local-r2/focused-ctest-r1/result.json": "eaa9f7469a98bc7517af25e554ee4b870adf40545bfb3b6ebf1ad6a9ae2e6236",
+    "evidence/native-gdn-multi-archive-parser-local-r4/result.json": "4f76cbf74fee98c85fd04e2db5d02d2526e5514d6695a12205d54c7856c715b3",
+    "evidence/native-gdn-multi-archive-parser-local-r4/source-manifest.json": "22c4c52c793912f38c29a70bcfaf615276f574a42b7127f8434215437b8c0f61",
+    "evidence/native-gdn-multi-archive-parser-local-r1/result.json": "459d23be61e86036ef5ade0af93cdd9e3fdd7056c9f87c64b04f5936b8b0352a",
+    "evidence/native-gdn-multi-archive-parser-local-r2/result.json": "83c8c34d4379965cde0e75b6773c5199c9cb5f785716fc03bbecfb192ed396d4",
+    "evidence/native-gdn-multi-packets-collection-r1/launch-r1/launch-receipt.json": "92ba608194c41aeac6a2412c4f5f942e699d3ac3cc095f38c3ccd58f13b947dd",
+    "evidence/native-gdn-multi-packets-collection-r1/postflight-r1/launch-receipt.json": "92ba608194c41aeac6a2412c4f5f942e699d3ac3cc095f38c3ccd58f13b947dd",
+    "evidence/native-gdn-multi-packets-collection-r1/metadata-r1/read-receipt.json": "a32d5b1b35f6d2c0a71db059ca589e101e94ee6f1673a8979077b9a952fe4d0a",
+    "evidence/native-gdn-multi-packets-collection-r1/metadata-r1/raw/verification.json": "3a1a88dd300ea9c061cbdfe007059151248a44f4b486cf6c2e68789324da83cc",
+    "evidence/native-gdn-multi-packets-collection-r1/metadata-r1/raw/postflight.json": "fcfbf86d9395149edd7b605299fb09a833597e6fe5411aef04ec8e6a73b1d36b",
+    "evidence/native-gdn-multi-packets-collection-r1/download-r1/download-receipt.json": "3b93d684ceaa5b40b655aeb9f2624c4d9f3981eeee225c7276057fcd72880912",
+    "evidence/native-gdn-multi-packets-collection-r1/verified-r1/result.json": "31c0c9b870f49d3fa3d0f9a28bc86d848affc7196b84db6bc19c293fa544b971",
+    "evidence/native-gdn-multi-packets-collection-r1/verify-command.json": "d110dba375ebc0db91224c77c08c886c4e25a4f7779e6098f5128bbd7cf04568",
+    "evidence/native-gdn-multi-original-collection-r1/launch-r1/launch-receipt.json": "b53d3d32bc0df37a44bd449ce45d6ab39fd1dfa8a0daca8f18a77096da844ea0",
+    "evidence/native-gdn-multi-original-collection-r1/postflight-r1/launch-receipt.json": "b53d3d32bc0df37a44bd449ce45d6ab39fd1dfa8a0daca8f18a77096da844ea0",
+    "evidence/native-gdn-multi-original-collection-r1/metadata-r1/read-receipt.json": "77441e429ad229036895bbf4356a74b46a1291e7dc99ba36fa7b1c416124f7af",
+    "evidence/native-gdn-multi-original-collection-r1/metadata-r1/raw/verification.json": "8a18f68ca6da294a80c089fd95674ee172004711bddcb9a7f03b60a572aa5296",
+    "evidence/native-gdn-multi-original-collection-r1/metadata-r1/raw/postflight.json": "29277e79130accb9d71187283128adc1ba040b560b0c5ea5a7e5427c21e1643b",
+    "evidence/native-gdn-multi-original-collection-r1/download-r1/download-receipt.json": "54972f631db9d77f60f753ef1d91f07183288a7c0cd2cfa9b3320d27a8c32fdc",
+    "evidence/native-gdn-multi-original-collection-r1/verified-r1/result.json": "c13578ea32ba59f5bba85554fe233b2f40d7e9c7c4e4fee23abd4051d0652f39",
+    "evidence/native-gdn-multi-original-collection-r1/verify-command.json": "694cbde387e6fb402760cc0b3ac414b9a63a3878ddc07fe0a389ed7aac7ca362",
+    "evidence/native-gdn-multi-native-collection-r1/launch-r1/launch-receipt.json": "57b4e2a8a1068ddf8de3821aa8f0fdab5209d0c9baf2b1e66b6ad2135eadee2b",
+    "evidence/native-gdn-multi-native-collection-r1/postflight-r1/launch-receipt.json": "57b4e2a8a1068ddf8de3821aa8f0fdab5209d0c9baf2b1e66b6ad2135eadee2b",
+    "evidence/native-gdn-multi-native-collection-r1/metadata-r1/read-receipt.json": "f40e5614512a66667fff83f041dcb4782e7e0f56844a64fd41c65df08b9f869c",
+    "evidence/native-gdn-multi-native-collection-r1/metadata-r1/raw/verification.json": "19e748fc47dceff75216b737041fbef34a5157c4c4f89f6b6ce02f1d63dae98c",
+    "evidence/native-gdn-multi-native-collection-r1/metadata-r1/raw/postflight.json": "3d167611df44acfd4c087726c1e4522ebf62ef851d308f80a2d34a382745ec23",
+    "evidence/native-gdn-multi-native-collection-r1/download-r1/download-receipt.json": "86038ea80f50820d82380ec5b852a57e879ca4b3d93eb143e029f654807742b2",
+    "evidence/native-gdn-multi-native-collection-r1/verified-r1/result.json": "cf25d934bf465c93c54c6242a230093575e319df2bddfb90f60836a78db153b4",
+    "evidence/native-gdn-multi-native-collection-r1/verify-command.json": "0a26a6e04b8e9da65cba44ec9cc560c03a412ce060f466522cad1986df80df35"
+  },
+  "remaining": [
+    "Actual model owner sealed tables, two scratch banks, per-layer selected committed state, stable stream IDs and completion-bound accepted pending ownership",
+    "Full original final pending model state and fresh full-model logits/outputs/PP/TG qualification",
+    "Attention multi/tree, batching/context growth, PLE read-ahead, model graphs and broader context/output/quality/concurrency/performance acceptance"
+  ]
+}

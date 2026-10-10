@@ -1,0 +1,468 @@
+{
+  "spdx_license_identifier": "MIT",
+  "schema_version": 1,
+  "date": "2026-10-05",
+  "base_commit": "f037be8",
+  "scope": "HOST table/cache mapping, graph/session admission, asynchronous loan lifetimes and stage selection only",
+  "cpu_metadata_only": true,
+  "gpu_execution": false,
+  "remote_connection": false,
+  "throughput_admitted": false,
+  "model_selection_implemented": true,
+  "model_gpu_qualified": false,
+  "existing_public_layouts_unchanged": true,
+  "focused_tests": [
+    "qwen-graph-owner-cpu",
+    "qwen-session-owner-cpu",
+    "attn-layer-contract-cpu",
+    "attn-block-contract-cpu",
+    "row-tables-contract-cpu",
+    "attn-multi-composition-contract-cpu",
+    "attn-multi-contract-cpu"
+  ],
+  "configurations": [
+    "GCC Debug",
+    "Clang Release",
+    "GCC Debug ASan/UBSan/LSan"
+  ],
+  "matrix": {
+    "cache_bits": [
+      0,
+      8
+    ],
+    "modes": [
+      "prefill",
+      "decode"
+    ],
+    "rows": [
+      1,
+      33,
+      257,
+      513
+    ],
+    "capacity": 8192,
+    "streams": 1,
+    "attention_layers": 2,
+    "cases": 16,
+    "failure_controls": 32,
+    "reused_rows": 3,
+    "reused_position": 7,
+    "moved_cache_loan": "layer1.K"
+  },
+  "retained_failures": [
+    {
+      "path": "evidence/qwen-multi-graph-host-r1/result.json",
+      "exit_code": 2,
+      "reason": "GCC misleading indentation in fake cudaFreeHost"
+    },
+    {
+      "path": "evidence/qwen-multi-graph-host-r2/result.json",
+      "exit_code": 2,
+      "reason": "Clang unused completion counter in fixture; Debug 7/7 passed"
+    }
+  ],
+  "admitted_work": "Original cycle sessions select the additive multi graph; legacy sessions retain the old constructor. Two exact prefix uploads precede embedding on the borrowed stream. No begin/step allocation, wait, new worker/stream or accepted-state publication.",
+  "limits": [
+    "No actual GPU build, model arithmetic or thermal/residency qualification in this increment",
+    "One sequence per graph/state owner; broader batch/mixed forward remains open",
+    "Full admitted decode row scratch is conservative versus separate original prompt/decode workspaces",
+    "Source-bound SM121 SDK linking and complete 128K numerical/dispatch/model comparison required",
+    "PLE next-piece read-ahead, dynamic cache growth, whole-model CUDA graphs, wider reviews and matched performance remain open"
+  ],
+  "receipts": [
+    {
+      "path": "evidence/qwen-multi-graph-host-r3/result.json",
+      "sha256": "e367b412abf72a8185cd49e69bbef5c15b35ea828d8b8c77010fb4a36c0bae3e",
+      "result": {
+        "commands": [
+          {
+            "configuration": "debug",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-debug-qwen-multi-graph-host-r3",
+              "-DCMAKE_C_COMPILER=gcc",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "debug",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-debug-qwen-multi-graph-host-r3",
+              "--target",
+              "test-qwen-graph-owner",
+              "test-qwen-session-owner",
+              "test-attn-multi-composition",
+              "test-attn-multi",
+              "test-row-tables",
+              "test-attn-layer",
+              "test-attn-block",
+              "-j",
+              "4"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "debug",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-debug-qwen-multi-graph-host-r3",
+              "--output-on-failure",
+              "-R",
+              "^(qwen-(graph|session)-owner-cpu|row-tables-contract-cpu|(attn-multi-composition|attn-multi|attn-layer|attn-block)-contract-cpu)$"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "release",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-release-qwen-multi-graph-host-r3",
+              "-DCMAKE_C_COMPILER=clang",
+              "-DCMAKE_BUILD_TYPE=Release",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "release",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-release-qwen-multi-graph-host-r3",
+              "--target",
+              "test-qwen-graph-owner",
+              "test-qwen-session-owner",
+              "test-attn-multi-composition",
+              "test-attn-multi",
+              "test-row-tables",
+              "test-attn-layer",
+              "test-attn-block",
+              "-j",
+              "4"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "release",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-release-qwen-multi-graph-host-r3",
+              "--output-on-failure",
+              "-R",
+              "^(qwen-(graph|session)-owner-cpu|row-tables-contract-cpu|(attn-multi-composition|attn-multi|attn-layer|attn-block)-contract-cpu)$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "cpu_metadata_only": true,
+        "sources_unchanged": true,
+        "source_sha256": {
+          "include/lie/cuda_qwen_graph.h": "de31f2bad869b2d027badd0fc12daf9804b429d94947acbd5e81e1ea9f4623e7",
+          "src/cuda_qwen_graph_internal.h": "88938e9c09046dad683de54af14e4fcd99404fcc202b4016f742434a0d9e1d47",
+          "src/cuda_qwen_graph_tables.c": "82086a97e07eb407f141c8b1ddf201fc302b71702b8b78b9ad21edae6422675a",
+          "src/cuda_qwen_graph_contract.c": "4503fb23c7520819d003fd29dc31d407e12a3fbe2434bd5ca3dc67b3113fb664",
+          "src/cuda_qwen_graph.c": "f7bd048e02de1a34d5898a1f9a867b9c2d7cb732e49641656517d3b5fd86a863",
+          "src/cuda_qwen_session.c": "83188bb8b370f23eea9b12d8e7e1c0c584e91fc1df3cead96ff3e22390c35803",
+          "tests/cuda_graph_stub/cuda_runtime_api.h": "b847aed3a5fc3fa61a4a05759e83a6e3de8af349f4ff6f1de4e575fc4ae468df",
+          "tests/test_qwen_graph_owner.c": "861caf5bf7624be02000f289a04e7e6ace492337d18945fdadee1e6a734bbfb6",
+          "tests/cuda_session_stub/runtime.c": "bd471cd4c5918c2215c23bf375cf2892d47b2b00e71e285ef7812282f47301f5",
+          "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+          "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+          "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+          "tests/test_row_tables.c": "8e0e9ee15037e848a6b6c71868355ab66c4558f1722c101d4ce625d03316a54e",
+          "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+          "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+          "CMakeLists.txt": "d84f1cac6faf9f64d6dc0074f06e0c8099a4e1212b720f00bc536fd14d6e870c",
+          "tools/run-qwen-multi-graph-host.py": "6ae52970c0ae7ca54288ec446e4e44f8e8beeba7df4602de80068f6e1cd9e6fc"
+        }
+      }
+    },
+    {
+      "path": "evidence/qwen-multi-graph-san-r1/result.json",
+      "sha256": "b621ec3035e283d35d6baa0337f7de57c03143b3688325bfc3a76390169fb265",
+      "result": {
+        "commands": [
+          {
+            "configuration": "san",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-san-qwen-multi-graph-san-r1",
+              "-DCMAKE_C_COMPILER=gcc",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON",
+              "-DLIE_SANITIZERS=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "san",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-san-qwen-multi-graph-san-r1",
+              "--target",
+              "test-qwen-graph-owner",
+              "test-qwen-session-owner",
+              "test-attn-multi-composition",
+              "test-attn-multi",
+              "test-row-tables",
+              "test-attn-layer",
+              "test-attn-block",
+              "-j",
+              "4"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "san",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-san-qwen-multi-graph-san-r1",
+              "--output-on-failure",
+              "-R",
+              "^(qwen-(graph|session)-owner-cpu|row-tables-contract-cpu|(attn-multi-composition|attn-multi|attn-layer|attn-block)-contract-cpu)$"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "exit_code": 0,
+        "cpu_metadata_only": true,
+        "sources_unchanged": true,
+        "source_sha256": {
+          "include/lie/cuda_qwen_graph.h": "de31f2bad869b2d027badd0fc12daf9804b429d94947acbd5e81e1ea9f4623e7",
+          "src/cuda_qwen_graph_internal.h": "88938e9c09046dad683de54af14e4fcd99404fcc202b4016f742434a0d9e1d47",
+          "src/cuda_qwen_graph_tables.c": "82086a97e07eb407f141c8b1ddf201fc302b71702b8b78b9ad21edae6422675a",
+          "src/cuda_qwen_graph_contract.c": "4503fb23c7520819d003fd29dc31d407e12a3fbe2434bd5ca3dc67b3113fb664",
+          "src/cuda_qwen_graph.c": "f7bd048e02de1a34d5898a1f9a867b9c2d7cb732e49641656517d3b5fd86a863",
+          "src/cuda_qwen_session.c": "83188bb8b370f23eea9b12d8e7e1c0c584e91fc1df3cead96ff3e22390c35803",
+          "tests/cuda_graph_stub/cuda_runtime_api.h": "b847aed3a5fc3fa61a4a05759e83a6e3de8af349f4ff6f1de4e575fc4ae468df",
+          "tests/test_qwen_graph_owner.c": "861caf5bf7624be02000f289a04e7e6ace492337d18945fdadee1e6a734bbfb6",
+          "tests/cuda_session_stub/runtime.c": "bd471cd4c5918c2215c23bf375cf2892d47b2b00e71e285ef7812282f47301f5",
+          "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+          "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+          "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+          "tests/test_row_tables.c": "8e0e9ee15037e848a6b6c71868355ab66c4558f1722c101d4ce625d03316a54e",
+          "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+          "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+          "CMakeLists.txt": "d84f1cac6faf9f64d6dc0074f06e0c8099a4e1212b720f00bc536fd14d6e870c",
+          "tools/run-qwen-multi-graph-host.py": "6ae52970c0ae7ca54288ec446e4e44f8e8beeba7df4602de80068f6e1cd9e6fc"
+        }
+      }
+    },
+    {
+      "path": "evidence/qwen-multi-graph-host-r1/result.json",
+      "sha256": "0859c3eab48ab4a3ddf2bf7d418b650a3d9a2df728a71af4372d6d37cff1f92d",
+      "result": {
+        "commands": [
+          {
+            "configuration": "debug",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-debug-qwen-multi-graph-host-r1",
+              "-DCMAKE_C_COMPILER=gcc",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "debug",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-debug-qwen-multi-graph-host-r1",
+              "--target",
+              "test-qwen-graph-owner",
+              "test-qwen-session-owner",
+              "test-attn-multi-composition",
+              "test-attn-multi",
+              "test-row-tables",
+              "test-attn-layer",
+              "test-attn-block",
+              "-j",
+              "4"
+            ],
+            "exit_code": 2
+          }
+        ],
+        "exit_code": 2,
+        "cpu_metadata_only": true,
+        "sources_unchanged": true,
+        "source_sha256": {
+          "include/lie/cuda_qwen_graph.h": "de31f2bad869b2d027badd0fc12daf9804b429d94947acbd5e81e1ea9f4623e7",
+          "src/cuda_qwen_graph_internal.h": "88938e9c09046dad683de54af14e4fcd99404fcc202b4016f742434a0d9e1d47",
+          "src/cuda_qwen_graph_tables.c": "82086a97e07eb407f141c8b1ddf201fc302b71702b8b78b9ad21edae6422675a",
+          "src/cuda_qwen_graph_contract.c": "4503fb23c7520819d003fd29dc31d407e12a3fbe2434bd5ca3dc67b3113fb664",
+          "src/cuda_qwen_graph.c": "c4e447069d0c35c4ee7ee8358e9243cb06ae0ea5e7114e0a81a0607e18ac571a",
+          "src/cuda_qwen_session.c": "83188bb8b370f23eea9b12d8e7e1c0c584e91fc1df3cead96ff3e22390c35803",
+          "tests/cuda_graph_stub/cuda_runtime_api.h": "b847aed3a5fc3fa61a4a05759e83a6e3de8af349f4ff6f1de4e575fc4ae468df",
+          "tests/test_qwen_graph_owner.c": "138d95c47f6526d5e5f96497f6477c60767396cba04aa2b9332a5a6396d2aea0",
+          "tests/cuda_session_stub/runtime.c": "bd471cd4c5918c2215c23bf375cf2892d47b2b00e71e285ef7812282f47301f5",
+          "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+          "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+          "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+          "tests/test_row_tables.c": "8e0e9ee15037e848a6b6c71868355ab66c4558f1722c101d4ce625d03316a54e",
+          "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+          "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+          "CMakeLists.txt": "d84f1cac6faf9f64d6dc0074f06e0c8099a4e1212b720f00bc536fd14d6e870c",
+          "tools/run-qwen-multi-graph-host.py": "6ae52970c0ae7ca54288ec446e4e44f8e8beeba7df4602de80068f6e1cd9e6fc"
+        }
+      }
+    },
+    {
+      "path": "evidence/qwen-multi-graph-host-r2/result.json",
+      "sha256": "b357d68c58a9eda53ab233df099e116060e938aecbfb8a9eedeaac7641ec6497",
+      "result": {
+        "commands": [
+          {
+            "configuration": "debug",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-debug-qwen-multi-graph-host-r2",
+              "-DCMAKE_C_COMPILER=gcc",
+              "-DCMAKE_BUILD_TYPE=Debug",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "debug",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-debug-qwen-multi-graph-host-r2",
+              "--target",
+              "test-qwen-graph-owner",
+              "test-qwen-session-owner",
+              "test-attn-multi-composition",
+              "test-attn-multi",
+              "test-row-tables",
+              "test-attn-layer",
+              "test-attn-block",
+              "-j",
+              "4"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "debug",
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-debug-qwen-multi-graph-host-r2",
+              "--output-on-failure",
+              "-R",
+              "^(qwen-(graph|session)-owner-cpu|row-tables-contract-cpu|(attn-multi-composition|attn-multi|attn-layer|attn-block)-contract-cpu)$"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "release",
+            "argv": [
+              "cmake",
+              "-S",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark",
+              "-B",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-release-qwen-multi-graph-host-r2",
+              "-DCMAKE_C_COMPILER=clang",
+              "-DCMAKE_BUILD_TYPE=Release",
+              "-DLIE_CORE_ONLY=ON",
+              "-DBUILD_TESTING=ON"
+            ],
+            "exit_code": 0
+          },
+          {
+            "configuration": "release",
+            "argv": [
+              "cmake",
+              "--build",
+              "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/dgx-spark/build/qwen-multi-graph-release-qwen-multi-graph-host-r2",
+              "--target",
+              "test-qwen-graph-owner",
+              "test-qwen-session-owner",
+              "test-attn-multi-composition",
+              "test-attn-multi",
+              "test-row-tables",
+              "test-attn-layer",
+              "test-attn-block",
+              "-j",
+              "4"
+            ],
+            "exit_code": 2
+          }
+        ],
+        "exit_code": 2,
+        "cpu_metadata_only": true,
+        "sources_unchanged": true,
+        "source_sha256": {
+          "include/lie/cuda_qwen_graph.h": "de31f2bad869b2d027badd0fc12daf9804b429d94947acbd5e81e1ea9f4623e7",
+          "src/cuda_qwen_graph_internal.h": "88938e9c09046dad683de54af14e4fcd99404fcc202b4016f742434a0d9e1d47",
+          "src/cuda_qwen_graph_tables.c": "82086a97e07eb407f141c8b1ddf201fc302b71702b8b78b9ad21edae6422675a",
+          "src/cuda_qwen_graph_contract.c": "4503fb23c7520819d003fd29dc31d407e12a3fbe2434bd5ca3dc67b3113fb664",
+          "src/cuda_qwen_graph.c": "f7bd048e02de1a34d5898a1f9a867b9c2d7cb732e49641656517d3b5fd86a863",
+          "src/cuda_qwen_session.c": "83188bb8b370f23eea9b12d8e7e1c0c584e91fc1df3cead96ff3e22390c35803",
+          "tests/cuda_graph_stub/cuda_runtime_api.h": "b847aed3a5fc3fa61a4a05759e83a6e3de8af349f4ff6f1de4e575fc4ae468df",
+          "tests/test_qwen_graph_owner.c": "75273d445cd42070d02b09f01310a09d6bc4b4ab64d2c00b627db7b88d2bd0fa",
+          "tests/cuda_session_stub/runtime.c": "bd471cd4c5918c2215c23bf375cf2892d47b2b00e71e285ef7812282f47301f5",
+          "tests/test_cuda_qwen_session.c": "cb57403e39ffc490bd7b19d51d67189d01b9e6b92bcc02edc8b43579c74d3a79",
+          "tests/test_attn_multi_composition.c": "8252eeea4d2a6e9df36cb3a8fc673170fce20b1b728dbe0305b5a7a14336b201",
+          "tests/test_attn_multi.c": "496b365a717235f3aa664bebd73247ca5ab2dbab9e07e51213c42b40cd08890d",
+          "tests/test_row_tables.c": "8e0e9ee15037e848a6b6c71868355ab66c4558f1722c101d4ce625d03316a54e",
+          "tests/test_attn_layer.c": "1b1a751a6da02b0cc477a4cf1360720eb5cc8d6034f3720e1561574c32925dff",
+          "tests/test_attn_block.c": "ae625d9326613d01789ddd062deb636821541796c2bbce465efa74467def62a8",
+          "CMakeLists.txt": "d84f1cac6faf9f64d6dc0074f06e0c8099a4e1212b720f00bc536fd14d6e870c",
+          "tools/run-qwen-multi-graph-host.py": "6ae52970c0ae7ca54288ec446e4e44f8e8beeba7df4602de80068f6e1cd9e6fc"
+        }
+      }
+    }
+  ],
+  "raw_log_sha256": {
+    "evidence/qwen-multi-graph-host-r1/debug-0.log": "e05960ec97a2a97e3bee812eb99558b0feff525fab8231c89d62ff1229480350",
+    "evidence/qwen-multi-graph-host-r1/debug-1.log": "1252ebd623a98cb15bb5e38ff17514ef173c22bbe6740e1851fb5038d21f4999",
+    "evidence/qwen-multi-graph-host-r2/debug-0.log": "43a07bd8ad7b7e9d32d880e3294e7c0f06a26303a790781b240ce8b2003da950",
+    "evidence/qwen-multi-graph-host-r2/debug-1.log": "ffd185cc5024a6f52d993896d7dec28864d0068a4ede55417e941455d187d5b0",
+    "evidence/qwen-multi-graph-host-r2/debug-2.log": "4fe4b4605fe7ceb8cf5d240259482f215cde3bfc97da93c2c15723183bd5d54f",
+    "evidence/qwen-multi-graph-host-r2/release-0.log": "62178fdeb761ce7309c8b638669bb9faf324cb4563422507ec518b0c0383286e",
+    "evidence/qwen-multi-graph-host-r2/release-1.log": "21520827c3ca0cab6ea5e2c5452b517253fbaae5994e4ee8a23f1534c416dc90",
+    "evidence/qwen-multi-graph-host-r3/debug-0.log": "2dc442b3c27a391c1d9ba1af46bef4fcc93e70f957620d081bd20ce877c96b03",
+    "evidence/qwen-multi-graph-host-r3/debug-1.log": "e45b414262b6139fb7f30846c4dd0e290b2636170695066fe539ecc847c8ab54",
+    "evidence/qwen-multi-graph-host-r3/debug-2.log": "ca414e41771bdf4068ef77cccb7e561f44b1a490421a7d5140e463864003cf48",
+    "evidence/qwen-multi-graph-host-r3/debug-ctest-full.log": "89cbe1ceeea8017e3041574bd9cc8e546cc87b8acf1b584307dfd29c94c3725d",
+    "evidence/qwen-multi-graph-host-r3/release-0.log": "696ca7a14fac2b57fc21264c968e07b623d386f8c9c130d1b5b85d142970a308",
+    "evidence/qwen-multi-graph-host-r3/release-1.log": "957b558d45458489efd60887ba7744906e7225ba8353873c2593d9f9f14c7b8b",
+    "evidence/qwen-multi-graph-host-r3/release-2.log": "53a5cbead2c75b86d55fe299fe9691e99f8e0dd6e8b022a510d3c356942b1988",
+    "evidence/qwen-multi-graph-host-r3/release-ctest-full.log": "24e75e553510d9c643ac99517d76e4e665891324e7847b703a804b2a42c69b13",
+    "evidence/qwen-multi-graph-san-r1/san-0.log": "c00ff65890a19a6b96b55633755f2104b99ab2f00c05e904ac88416171f9a60e",
+    "evidence/qwen-multi-graph-san-r1/san-1.log": "40f8b94d7ee82410294329171f7adfced66be0162a5c3a59ecf489ff0989e626",
+    "evidence/qwen-multi-graph-san-r1/san-2.log": "f452e3c5bb47b4261112489ab77ee32073fc11f4bdb7ed261905ba08f9a28226",
+    "evidence/qwen-multi-graph-san-r1/san-ctest-full.log": "981f1f04e275db6209281a59b10b28204cd3228555632ce647af33d172db04b7"
+  }
+}

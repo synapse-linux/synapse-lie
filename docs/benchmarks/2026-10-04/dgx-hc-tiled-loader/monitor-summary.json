@@ -1,0 +1,7 @@
+{
+  "samples": 109,
+  "gpu_peak_c": 46.0,
+  "acpi_peak_c": 59.1,
+  "violations": 0,
+  "fan_max_level": 5
+}

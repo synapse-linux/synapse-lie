@@ -1,0 +1,60 @@
+{
+  "native_binary_sha256": "b06507baeafdefd8485bdc23b3a23a5c06b834af3c6b9d88e46fb9a51cd12524",
+  "native_output_sha256": "af712efc8f63d610e0d968ae497964c6de7578f1fce27097fcaed76fb63c5a4d",
+  "original_output_sha256": "109b78306d1cdb3e908b238658d0181bc8734efc54a3221425cb0205937fc23c",
+  "outputs": [
+    2048,
+    2048
+  ],
+  "matching_prefix": 2048,
+  "exact": true,
+  "first_difference": null,
+  "native_prefill_s": 3.425259414,
+  "native_prefill_tps": 2391.6436712842797,
+  "native_decode_s": 71.634090813,
+  "native_decode_tps": 28.575779726773817,
+  "native_ttft_s": 3.621339707,
+  "original_prefill_tps": 2208.443414029223,
+  "original_decode_tps": 33.027460823850554,
+  "original_rerun": false,
+  "native_exit": 0,
+  "diagnostic_instrumentation": false,
+  "schema": "synapse-lie.corrected-native-original-comparison.v1",
+  "date": "2026-10-08",
+  "scope": "Single uninstrumented corrected-native request versus retained unchanged-original r3. All2048 generated IDs match. First3 full BF16 logit vectors also match in separate read-only r11 observation. No extended-context, concurrency or repeated performance qualification.",
+  "source_base": "fa93a3045c59852fdf1e495349a54a0713112d80",
+  "source_delta": {
+    "kernels/cuda/attention.cu": "41d5c268a0eed87a211a5f130640acf111bbec055926bf8b4318d07da9a028b6"
+  },
+  "physical_prompt_tokens": 8192,
+  "context_window": 262144,
+  "chunk": 2048,
+  "concurrency": 1,
+  "kv_bits": 8,
+  "mtp_depth": 0,
+  "vision": false,
+  "graphs_configured": true,
+  "request_graph_replay": false,
+  "temperature": 1,
+  "top_k": 20,
+  "top_p": 0.95,
+  "seed": 1234,
+  "cached_tokens": 0,
+  "native_evidence": "evidence/native-original-530a5a66-r1/r12",
+  "original_evidence": "evidence/native-original-530a5a66-r1/r3",
+  "logits_evidence": "evidence/native-original-530a5a66-r1/r11",
+  "original_prefill_s": 3.7094,
+  "original_decode_s": 61.9787,
+  "original_ttft_s": 3.896699314,
+  "closure": {
+    "lease_free": true,
+    "lease": [
+      66306,
+      35395086
+    ],
+    "clients": "",
+    "owned_identities_live": []
+  },
+  "prefill_change_percent": 8.29544719557993,
+  "decode_change_percent": -13.478726447726153
+}

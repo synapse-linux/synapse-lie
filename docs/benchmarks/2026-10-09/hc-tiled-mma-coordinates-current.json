@@ -1,0 +1,58 @@
+{
+  "async_schedule": {
+    "down": {
+      "final_wait": 0,
+      "masked_future_groups": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "pairs": 5,
+      "prologue_commits": 12,
+      "wait_per_pair": 6
+    },
+    "upmix": {
+      "final_wait": 0,
+      "masked_future_groups": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "pairs": 5,
+      "prologue_commits": 8,
+      "wait_per_pair": 4
+    }
+  },
+  "down": {
+    "a_operand_values": 20480,
+    "a_provider_values": 20480,
+    "a_shared_values_per_group": 512,
+    "b_operand_values": 20480,
+    "unique_c_outputs": 1024
+  },
+  "isa": "ldmatrix.x4 and mma.m16n8k16 BF16 fragment coordinates",
+  "limits": "symbolic source/ISA mapping only; no installed CUDA register bits, actual async scheduling, arithmetic, faults or performance",
+  "schema": "synapse-lie.hc-tiled-mma-coordinates.v1",
+  "scope": "selected affine4/group32 D2560/S4 BM16 HC down/upmix, groups 0..9, four warps",
+  "source": "TensorFold qmm.py _deq and _qmm_hcdown/_qmm_upmix",
+  "source_sha256": {
+    "native_frag": "7d34ab1356f8062c26c154be12ea6b8e7b591785df48db6fa32af38a1cb5baf0",
+    "native_hc": "a8dd7f7cb3f254a19d80e2a339edfa46920772cf72956bf6295a4ce41c7240b1",
+    "native_operand": "4c8448757956018e3970de4254cbc629a6e3f9e8a8c568b002e898248cdbd569",
+    "native_pipeline": "376650d0a16e380944ab558372d280259b27c29973431c07206082894a92017d",
+    "original_down_ptx": "349a9264d1286261206413328af19895a2b8116745f7e05691522a2f3df7bb9c",
+    "original_down_ttgir": "20955df68e74b1089c7faeb17e45568a2406f36885966e38a1b4336c03d18e60",
+    "original_qmm": "772123811351485844054504ecd27c3398cef8d043420c000b16b26d3a986e11",
+    "original_up_ptx": "ade1d473c0fa3fa4c487ede9f12eacb3a1af1d5e27b8cfc8756c3aebcc4e920b",
+    "original_up_ttgir": "d064ac18d6bab9770894618e0988b2296319d819231ec8bb62431c98d4cd26ec"
+  },
+  "upmix": {
+    "a_operand_values": 20480,
+    "a_provider_values": 20480,
+    "a_shared_values_per_group": 512,
+    "b_operand_values": 40960,
+    "unique_c_outputs": 2048
+  }
+}
