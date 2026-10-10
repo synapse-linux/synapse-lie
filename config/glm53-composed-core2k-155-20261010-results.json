@@ -1,0 +1,207 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-composed-performance.v1",
+  "recorded_at": "2026-10-10T14:06:22.580063+00:00",
+  "host": ".155 localhost",
+  "157_used": false,
+  "workload": {
+    "suite": "existing synapse-lie-bench core",
+    "model": "original antirez GLM-5.3-Flash-Q2.gguf",
+    "physical_prompt_tokens": 2048,
+    "context_capacity": 4096,
+    "chunk": 2048,
+    "users": 1,
+    "output_tokens": 128,
+    "cache": "off",
+    "warmups": 0,
+    "repetitions_per_run": 1,
+    "mode": "AR greedy",
+    "input_file_sha256": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5"
+  },
+  "control": {
+    "run_id": "glm53-kda-fused-core2k-control-155-20261010-r2",
+    "plan": "config/glm53-kda-fused-core2k-control-155-20261010-r2-plan.json",
+    "plan_sha256": "43c419a67ae17aaa3c06e14f5dd0d7685ceac20ef22bc2f4d0b5486160ab745e",
+    "binary": ".deps/glm53-kda-core2k-pair/control/synapse-lie-bench",
+    "binary_sha256": "e71b935c897185b64aec631e2c99b14314f19a00152e60bfe7574f63bbe1587d",
+    "bench": "evidence/glm53-kda-fused-core2k-control-155-20261010-r2/bench.jsonl",
+    "bench_sha256": "ad128a5c6231976e1592b89c73895fda007c593abc8fcbcc6020930096793daf",
+    "exit_code": 0,
+    "cpu_peak_celsius": 85.375,
+    "metrics": {
+      "prefill_tokens": 2048,
+      "output_tokens": 128,
+      "prefill_ns": 7957493719,
+      "decode_ns": 12656259579,
+      "first_token_ns": 15694623692,
+      "total_ns": 30989043482,
+      "prefill_tps": 257.3674667326495,
+      "decode_tps": 10.11357259236252,
+      "first_token_s": 15.694623692,
+      "total_s": 30.989043482
+    },
+    "receipts": {
+      "collection": {
+        "path": "evidence/glm53-kda-fused-core2k-control-155-20261010-r2/collection.json",
+        "sha256": "737085cf00beaa7c3e4ae04ff172c973360fb4a8e0c8c4e10ab8553d943b95fb"
+      },
+      "release": {
+        "path": "evidence/glm53-kda-fused-core2k-control-155-20261010-r2/release.json",
+        "sha256": "e3fb7605e6940a97f98d9d3ba1c3e459539290910b5e1f110f141b1c5ab68eed"
+      },
+      "strong-closure": {
+        "path": "evidence/glm53-kda-fused-core2k-control-155-20261010-r2/strong-closure.json",
+        "sha256": "69ab716423db9ad924019cc890a1a81db11e65a4cb445dedad8a3cdfaa326c04"
+      }
+    },
+    "diagnostic": {
+      "output_ids_equal_to_saved_control": true,
+      "matching_output_prefix": 128,
+      "binding_for_performance": false
+    }
+  },
+  "composed_before_mtp_build_fix": {
+    "run_id": "glm53-composed-core2k-155-20261010-r1",
+    "plan": "config/glm53-composed-core2k-155-20261010-r1-plan.json",
+    "plan_sha256": "04b6cafc2beaa87660211ac72301dc4bb2fe95a04fb1a90147d57be22a212193",
+    "binary": ".deps/glm53-composed-core2k-20261010-r1/synapse-lie-bench",
+    "binary_sha256": "759c2074e3605a6dee2fabab6826f8aae4c6fd1558b6882e69da71ca1c1e6a21",
+    "bench": "evidence/glm53-composed-core2k-155-20261010-r1/bench.jsonl",
+    "bench_sha256": "ffd828b532d55f9dd3581470bbb61940f2b2db10ee8cdef6b9a0fb884b2488d1",
+    "exit_code": 0,
+    "cpu_peak_celsius": 85.25,
+    "metrics": {
+      "prefill_tokens": 2048,
+      "output_tokens": 128,
+      "prefill_ns": 5555941617,
+      "decode_ns": 12624542281,
+      "first_token_ns": 11038355871,
+      "total_ns": 26329975702,
+      "prefill_tps": 368.6143845956832,
+      "decode_tps": 10.138981449857445,
+      "first_token_s": 11.038355871,
+      "total_s": 26.329975702
+    },
+    "receipts": {
+      "collection": {
+        "path": "evidence/glm53-composed-core2k-155-20261010-r1/collection.json",
+        "sha256": "597b4548196b96bf496e99ac6e5808cf3253a3c6c175b19797ee38870d10cc2e"
+      },
+      "release": {
+        "path": "evidence/glm53-composed-core2k-155-20261010-r1/release.json",
+        "sha256": "4cd397a27b8c2426e2ea8f589762f86d0bf7e52f3f3c2baa1bae6851210cfc6f"
+      },
+      "strong-closure": {
+        "path": "evidence/glm53-composed-core2k-155-20261010-r1/strong-closure.json",
+        "sha256": "a4a2781a5a7344f16cb78e337d4fc9ad72288fca167bb3c1790a247190300d92"
+      }
+    },
+    "diagnostic": {
+      "output_ids_equal_to_saved_control": true,
+      "matching_output_prefix": 128,
+      "binding_for_performance": false
+    },
+    "change_vs_saved_control_percent": {
+      "prefill_tps": 43.22493408951169,
+      "decode_tps": 0.2512352312981303,
+      "first_token_s": -29.667916302914822,
+      "total_s": -15.034564660591165
+    }
+  },
+  "composed_final": {
+    "run_id": "glm53-composed-core2k-155-20261010-r2",
+    "plan": "config/glm53-composed-core2k-155-20261010-r2-plan.json",
+    "plan_sha256": "cae669ccdc2f72f7e827f3c92fe4c6932f6df059173b7d33a936f2ca28cec027",
+    "binary": ".deps/glm53-composed-mtp-admission-20261010-r1/synapse-lie-bench",
+    "binary_sha256": "6d9ee278625c97a80c37828bf91a669b3c52360b16ec18774ec16f2452c7c7ba",
+    "bench": "evidence/glm53-composed-core2k-155-20261010-r2/bench.jsonl",
+    "bench_sha256": "fcafccc722cd5179addd55947d4a73075efc9bcc8b780891c5daf0524106b4c3",
+    "exit_code": 0,
+    "cpu_peak_celsius": 85.0,
+    "metrics": {
+      "prefill_tokens": 2048,
+      "output_tokens": 128,
+      "prefill_ns": 5643320207,
+      "decode_ns": 12271440843,
+      "first_token_ns": 11111655800,
+      "total_ns": 26098918684,
+      "prefill_tps": 362.9069279924346,
+      "decode_tps": 10.430722980098547,
+      "first_token_s": 11.1116558,
+      "total_s": 26.098918684
+    },
+    "receipts": {
+      "collection": {
+        "path": "evidence/glm53-composed-core2k-155-20261010-r2/collection.json",
+        "sha256": "664897e8b8317b4ad7eb8759d90ad4ccfe19132d6b99c2953e3a70f8730eec54"
+      },
+      "release": {
+        "path": "evidence/glm53-composed-core2k-155-20261010-r2/release.json",
+        "sha256": "34393b0028225b748a51f12f4bced48ea600d0fe0d1bf3b6a3b3622c5cda778a"
+      },
+      "strong-closure": {
+        "path": "evidence/glm53-composed-core2k-155-20261010-r2/strong-closure.json",
+        "sha256": "56439033ae4e4cb21f1ec688335e201753f2c039289a0cfab6cd04f23e2bc58a"
+      }
+    },
+    "diagnostic": {
+      "output_ids_equal_to_saved_control": true,
+      "matching_output_prefix": 128,
+      "binding_for_performance": false
+    },
+    "change_vs_saved_control_percent": {
+      "prefill_tps": 41.0073046914738,
+      "decode_tps": 3.1358887755997378,
+      "first_token_s": -29.200877841601713,
+      "total_s": -15.78017340496627
+    }
+  },
+  "profile": {
+    "path": "cmake/glm53/KyojinCandidate.cmake",
+    "sha256": "0be33228b40a3f09c4050b8163aee9a9c0e8c20db1f0c60cce839ae73fc6333a",
+    "numerical_changes_from_saved_control": {
+      "LIE_GLM53_IQ2_PAIR_BM256": "OFF -> ON",
+      "LIE_GLM53_INDEX_WMMA_M64N128": "OFF -> ON",
+      "LIE_GLM53_INDEX_WMMA_DIRECT_TOPK": "OFF -> ON",
+      "LIE_GLM53_DECODE_INDEX_WAVE": "OFF -> ON"
+    },
+    "unmodified_contributors": [
+      "Qwen Q8 projections and batched MMQ",
+      "BF16/router matrix paths",
+      "IQ2 compact wave pipeline",
+      "Kyojin KDA with block16 inverse",
+      "head64 sparse PV"
+    ],
+    "fused_kda_prep": false,
+    "final_build_only_change": "LIE_GLM53_MTP=ON exposes explicit admission in both CLI and worker; neither run requests MTP."
+  },
+  "builds": {
+    "composed": {
+      "path": "evidence/glm53-composed-core2k-build-20261010-r1/build.json",
+      "sha256": "2b445e05e1b61cdde02b384b4d4630314a452e9a540b008a91fc77b964c2a91c"
+    },
+    "final": {
+      "path": "evidence/glm53-composed-mtp-admission-build-20261010-r1/build.json",
+      "sha256": "45aa873075ebf0088b58ad819074e8ca282e785b6b0eae3ebd2a300289bfefe9"
+    },
+    "mtp_admission_cpu": {
+      "path": "evidence/glm53-composed-mtp-admission-build-20261010-r1/admission-checks.json",
+      "sha256": "723c40db3cfa2711cffe0202c6fc523e734cd8d3ec5d5f573024239a357332ff"
+    }
+  },
+  "limitations": {
+    "reference_rebuilt": false,
+    "reference_rerun": false,
+    "paired_interleaved_repetition": false,
+    "statistical_qualification": false,
+    "task_quality": "unassessed",
+    "mtp_gpu_performance": "unmeasured",
+    "attribution": "A composed profile comparison, not an isolated estimate of each contributor. No claim about 16K/128K or cross-host parity.",
+    "reported_aggregation": "None: all three individual observations retained."
+  },
+  "closure": {
+    "both_new_runs_strongly_closed": true,
+    "local_original_lease_released": true,
+    "gpu_clients": []
+  }
+}

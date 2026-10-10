@@ -1,20 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-The [GLM Kyojin port roadmap](docs/GLM53-KYOJIN-PORT-ROADMAP.md) now fixes
-the conversion order: connect and complete chunk KDA, finish native IQ2/Q2
-tile reuse, complete long-context DSA, then dedicated decode and GLM MTP.
-Source review finds Kyojin's compact MoE tile-list dispatch already mirrored
-in LIE. An opt-in staged KDA fusion candidate now combines intra/off-diagonal
-preparation and block-16 inversion in one CTA; it remains unbuilt and
-unmeasured, with scalar float4 accumulation instead of WMMA/MFMA. The decode
-import is the embedded GLM MTP predictor and accepted-prefix verifier. Its C17
-provider path is now source-connected with explicit same-GGUF admission and
-greedy correction/bonus handling; it remains uncompiled and unqualified. Grouped
-integration and task evaluation stay at the end of the imports.
-The saved 371/331 tok/s candidate still has Kyojin KDA disabled; the build
-and link audit records this explicitly. Numerical mismatches are diagnostic
-and do not veto candidate performance runs. Integration and task evaluation
-follow the completed imports.
+The current [GLM Kyojin composition](docs/GLM53-KYOJIN-PORT-ROADMAP.md)
+measures **362.91 prefill tok/s at 2K on `.155` localhost**, versus **257.37**
+for the saved same-input control (**+41.01%**). Plain decode measures
+10.43 versus 10.11 tok/s; total request time is 26.10 versus 30.99 seconds.
+The first composed build measured 368.61 PP before the MTP build-admission
+fix. All individual observations are retained, without averaging or
+rebuilding/rerunning the control. This is a short-context screening result,
+not a new long-context curve or statistical/task qualification.
+[Complete measurements and receipts](config/glm53-composed-core2k-155-20261010-results.json).
+
+The explicit [CMake profile](cmake/glm53/KyojinCandidate.cmake) combines KDA
+block inversion, paired IQ2 BM256, 64x128 direct DSA scoring and wave decode
+with the existing Qwen/matrix/PV paths. It overrides stale experiment flags.
+The recent fused-KDA tests had the last four selections disabled and were
+isolated fusion screens, not the cumulative candidate. Fused preparation
+remains selectable after mixed measurements. MTP provider code is compiled;
+the benchmark's previously disabled CLI/worker admission is now connected
+through `LIE_GLM53_MTP`. Runtime use still requires explicit `--model-mtp`.
+Original-model MTP and grouped integration/task evaluation remain pending.
+Numerical differences do not veto performance runs. The next source work
+targets dense Q8 and routed expert bodies, rather than the small KDA off-diagonal
+kernel. `.157` measurements below remain separate historical references.
 
 The latest **`.157`** matched original-GLM Q2 comparison measures **371.247
 prefill tok/s at 16K**, against 261.577 for the saved parent (**+41.926%**),

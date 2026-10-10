@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# Explicit original-GGUF candidate, not a quality-qualified default.
+# Apply with cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B <build>.
+# FORCE is deliberate: an existing experiment cache must not silently retain
+# scalar decode or disable contributors selected by this named composition.
+# Subsequent command-line -D options can still select an isolated experiment.
+foreach(option IN ITEMS
+    HIP BENCH MTP QWEN_PROJECTIONS GPU_SCOPES QWEN_MMQ BATCH_PREFILL
+    BF16_MATRIX ROUTER_MATRIX IQ2_COMPACT_PREFETCH
+    KYOJIN_KDA KDA_BLOCK_INVERSE IQ2_PAIR_BM256
+    INDEX_WMMA INDEX_WMMA_BOUND INDEX_REFINE_DPP
+    INDEX_WMMA_M64N128 INDEX_WMMA_DIRECT_TOPK
+    PV_PACKED_PROBS PV_HEAD64 DECODE_INDEX_WAVE)
+  set(LIE_GLM53_${option} ON CACHE BOOL "Explicit Kyojin candidate composition" FORCE)
+endforeach()
+foreach(option IN ITEMS
+    KDA_FUSED_PREP BF16_GROUP8 Q8_WIDE_F16 Q8_WIDE_I8_BK4
+    IQ2_SCALE_REUSE IQ2_PAIR80 Q2_DOWN_BM256 Q2_HALF_OUTPUT
+    ROUTED_SKIP_PADDED_ACT ROUTED_FAST_SWIGLU
+    INDEX_CANDIDATE_DIAG INDEX_KEYMAX_PARALLEL INDEX_SCORE_TILE512 INDEX_ROW4
+    DSA_DECODE_SPLIT PV_SUM_IN_PV PV_LDS_DOUBLE Q8_PLACEMENT_FIXTURE)
+  set(LIE_GLM53_${option} OFF CACHE BOOL "Excluded from this measured composition" FORCE)
+endforeach()
+set(LIE_GLM53_INDEX_REFINE_CTA_CAP 256 CACHE STRING "Saved refinement fallback" FORCE)

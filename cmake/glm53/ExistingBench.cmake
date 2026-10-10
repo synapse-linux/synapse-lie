@@ -16,7 +16,10 @@ endforeach()
 set(LIE_CORE_ONLY ON CACHE BOOL "" FORCE)
 set(LIE_GUFO_RUNTIME OFF CACHE BOOL "" FORCE)
 set(LIE_GUFO_HEADER_CHECK OFF CACHE BOOL "" FORCE)
-set(LIE_MTP OFF CACHE BOOL "" FORCE)
+# Both the frozen CLI and shared worker gate admission with LIE_MTP. The
+# provider's implemented ABI is unreachable if only its archive is linked.
+# Enabling support still requires --model-mtp at runtime; AR remains AR.
+set(LIE_MTP "${LIE_GLM53_MTP}" CACHE BOOL "" FORCE)
 set(LIE_VISION OFF CACHE BOOL "" FORCE)
 set(LIE_KVC_INTERCHANGE OFF CACHE BOOL "" FORCE)
 set(LIE_DS4_RUNTIME_CACHE OFF CACHE BOOL "" FORCE)
@@ -71,6 +74,6 @@ add_executable(synapse-lie-bench "${LIE_ROOT}/tools/glm53_bench_quality.c"
   "${glm_bench_core}/tools/lie-bench.c"
   "${glm_bench_core}/tools/core-bench.c" "${glm_bench_core}/tools/state-bench.c")
 target_compile_definitions(synapse-lie-bench PRIVATE _POSIX_C_SOURCE=200809L
-  LIE_BUILD_ID="${LIE_BUILD_ID}" LIE_MTP=0 LIE_VISION=0)
+  LIE_BUILD_ID="${LIE_BUILD_ID}" LIE_MTP=$<BOOL:${LIE_GLM53_MTP}> LIE_VISION=0)
 target_link_libraries(synapse-lie-bench PRIVATE lie_core lie_glm53_provider
   lie_glm53_bench_native)

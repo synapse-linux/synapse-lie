@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM-5.3-Flash MTP decode boundary
 
+Current status, 2026-10-10: the historical inventory below predates the
+implemented layer45 predictor and target/predictor transactions. The source
+now compiles and `LIE_GLM53_MTP` connects its explicit admission through the
+existing benchmark CLI and core worker. The previous benchmark had forced
+MTP OFF even with the provider ABI present. CPU build-info confirms the
+connection; no original-model MTP performance or quality is claimed.
+[Current roadmap and measured AR composition](GLM53-KYOJIN-PORT-ROADMAP.md).
+
 This is an offline catalog and execution-contract audit. It neither executes
 the original model nor establishes a speculative speedup or task quality.
 The retained LIE `.157` 16K/TG128 result is **11.889 tokens/s plain greedy

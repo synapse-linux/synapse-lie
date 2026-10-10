@@ -1,5 +1,38 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM cumulative 2K checkpoint and MTP admission fix — 2026-10-10 UTC
+
+The named `cmake/glm53/KyojinCandidate.cmake` profile composes existing
+KDA/block16, IQ2 BM256, index64x128/direct top-k and wave decode with the
+Qwen projections, BF16/router matrices and sparse PV path. The recent KDA
+fusion screens had IQ2 BM256, both new index selections and wave decode OFF;
+their results were not the cumulative implementation.
+
+Two new `.155` localhost original-Q2 core requests measure PP368.61 and362.91
+tok/s at the same physical2K input. The final row is +41.01% versus the
+saved control257.37; TG10.431 versus10.114 and total26.099 versus30.989s.
+Neither control binary nor its workload was rebuilt/rerun. C1/chunk2048/TG128,
+cache0 and every raw token/timer remain unchanged; both new outputs match
+all128 control IDs as a nonbinding diagnostic. The samples remain separate,
+with no statistical, long-context or task-quality claim. Both GPU windows
+are strongly closed and the original local epoch lease is released. No
+`.157` activity occurred.
+[Full comparison](../config/glm53-composed-core2k-155-20261010-results.json).
+
+MTP source and HIP compilation were already present, but the benchmark build
+forced `LIE_MTP=OFF` in both CLI and shared-worker admission. The owned
+`LIE_GLM53_MTP` option now controls both. CPU-only build-info reproduces
+old MTP exit2, corrected MTP exit0, and AR exit0 without any model opened.
+The final GPU measurement above remains AR; embedded-predictor performance
+and quality are still unmeasured. These findings supersede the older
+source-slice descriptions below, not their retained historical evidence.
+
+Also corrected the derived fused-KDA TG JSON to use128 output tokens over
+the recorded128 decode calls; it had subtracted one. Raw runs and PP were
+not altered or repeated. The roadmap's16K/128K TG cells now follow the
+existing benchmark convention and the previous derived values remain in
+the correction receipt.
+
 ## GLM MTP per-position target capture source slice — 2026-10-10 UTC
 
 The explicit MTP session can now capture target logits and post-output-norm

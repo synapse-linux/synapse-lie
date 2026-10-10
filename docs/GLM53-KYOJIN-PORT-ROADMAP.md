@@ -12,6 +12,56 @@ on the complete model. Imported files, compiled kernels and isolated
 instruction-count reductions are intermediate work. Numerical diagnostics
 do not decide whether a candidate gets a performance run.
 
+## Current composed checkpoint: 2K on localhost `.155`
+
+The recent fused-KDA control/candidate pair used a partial profile: IQ2
+BM256, index 64x128/direct top-k and wave decode were all OFF. Those runs
+measured fusion in isolation and must not represent cumulative progress.
+`cmake/glm53/KyojinCandidate.cmake` now selects the composed numerical paths
+explicitly, including when reusing a build directory with stale cache flags.
+KDA fused prep, Q2 down BM256 and split-key decode remain separate experiments.
+
+| Saved / new executable | PP tok/s | Plain TG tok/s | First token (s) | Total (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Saved current-source 2K control | 257.37 | 10.114 | 15.695 | 30.989 |
+| Composed numerical profile | 368.61 | 10.139 | 11.038 | 26.330 |
+| Final build, MTP support exposed, runtime AR | 362.91 | 10.431 | 11.112 | 26.099 |
+
+The final build observes **+41.01% PP**, +3.14% TG and **−15.78% total time**
+against the saved control. Both new observations use the same 2048 physical
+IDs, original antirez Q2 GGUF, capacity4096, C1, chunk2048, TG128, cache0,
+warmups0 and repetitions1. All128 emitted IDs equal the control in both new
+runs, as a diagnostic only. The reference was neither rebuilt nor rerun;
+there is no interleaved control, statistical qualification, per-kernel
+attribution or long-context claim. The two samples are shown individually,
+not as a median. The final build changes only MTP build admission relative
+to the first composition and does not request speculative execution.
+[Raw runs, exact flags, build hashes and closure](../config/glm53-composed-core2k-155-20261010-results.json).
+
+The build audit also found a real missing connection: `ExistingBench.cmake`
+forced `LIE_MTP=OFF` for the core worker and `LIE_MTP=0` for the CLI despite
+the implemented GLM provider ABI. `--model-mtp` could never reach the provider.
+The new `LIE_GLM53_MTP` option drives both gates. CPU-only `--build-info`
+reproduces the old exit2 and the corrected MTP exit0; ordinary AR remains AR.
+No GPU/model arithmetic occurs in this check. The embedded predictor still
+requires a separate original-model measurement in the grouped final suite.
+
+Reproduce the current candidate with the existing pinned dependencies:
+
+```sh
+cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B .deps/glm53-mmq-candidate -DCMAKE_BUILD_TYPE=Release
+cmake --build .deps/glm53-mmq-candidate --target synapse-lie-bench -j4
+```
+
+This profile does not load a model or grant GPU admission. The saved executable
+used for the final row is `.deps/glm53-composed-mtp-admission-20261010-r1/synapse-lie-bench`
+at SHA256 `6d9ee278625c97a80c37828bf91a669b3c52360b16ec18774ec16f2452c7c7ba`.
+The next source review targets native expert computation and dense Q8 at
+K4096/M8192 and K8192/M4096. A retained historical trace puts KDA's off-diagonal
+body near0.3% of total kernel time, so that body cannot close the broad gap.
+Keep the context curve and original-model AR/MTP/task evaluation grouped at
+the end of the import work; the 2K result does not substitute for them.
+
 ## Fixed starting point
 
 | Context | Current candidate PP | Current candidate plain TG | Saved parent PP | Saved parent plain TG |
@@ -63,8 +113,15 @@ ran first, followed by the roadmap's 16K and 128K points.
 | Context | Control PP | Fused PP | PP change | Control TG | Fused TG | TG change | Control total | Fused total | Total change |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2K | 257.37 | 259.05 | +0.66% | 10.114 | 10.151 | +0.37% | 30.99 s | 32.33 s | +4.32% |
-| 16K | 302.77 | 300.51 | −0.74% | 10.057 | 10.255 | +1.97% | 74.93 s | 75.73 s | +1.08% |
-| 128K | 257.16 | 263.66 | +2.53% | 7.953 | 8.165 | +2.68% | 537.80 s | 526.82 s | −2.04% |
+| 16K | 302.77 | 300.51 | −0.74% | 10.136 | 10.335 | +1.97% | 74.93 s | 75.73 s | +1.08% |
+| 128K | 257.16 | 263.66 | +2.53% | 8.015 | 8.230 | +2.68% | 537.80 s | 526.82 s | −2.04% |
+
+TG accounting correction: the derived result JSON previously divided 127
+by the time for 128 decode calls. It now follows the existing core benchmark's
+`output_tokens / decode_ns` convention. Raw evidence, PP, percent changes and
+the workload are unchanged; all six JSONL records were independently reread,
+without rerunning the models. The previous values and result hash remain in
+the [correction receipt](../evidence/glm53-kda-rate-accounting-correction-20261010-r1/correction.json).
 
 These are one-shot screening samples, not statistical qualification. The
 prefill-only source cannot explain the observed TG shifts. Total time is
