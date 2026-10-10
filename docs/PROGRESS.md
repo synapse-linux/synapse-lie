@@ -1,19 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
-## Roadmap update: direct HC-down boundary — 2026-10-10
+## Roadmap update: direct HC-down boundary qualified — 2026-10-10
 
 The [active 1:1 checklist](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10)
 now shows checked and open substeps for C1 prompt scheduling and HC decode.
+The exact HC-down comparator and pinned reference evidence are saved in
+`150429bf`.
 The top-level count remains **40 checked, 21 open**: neither parent item has
-met its full acceptance criterion. The new comparator runs the pinned
-TensorFold N=320/no-inject SM121 cubin and native tiled HC-down on identical
-synthetic BF16/F32/affine4 buffers. NORMED BF16 matches and several F32
-partial slices match bit for bit. The original cubin returns intermittent
-zero partials on later slices even after explicit setup/reset copy fences;
-two supervised runs fail at different slices. This comparison remains
-unresolved, so no HC conversion box is closed and no performance conclusion
-follows. [Focused receipt](../benchmarks/2026-10-10/hc-direct-down-boundary.json).
+met its full acceptance criterion. The pinned Python/Triton runtime selected
+different N=320/no-inject cubins for one and five rows. Using those same
+original binaries, the native tiled HC-down matches every NORMED BF16 and F32
+partial bit in bias-only, dot-only and combined synthetic arms at both row
+counts; all 18 original repetitions are stable. The prior intermittent zeros
+came from directly launching a cached cubin that Python did not select for
+those `M` values. The HC-down substep is now checked in the roadmap, while
+up/mix, inject, model intermediates and other row counts remain open. No
+performance conclusion follows. [Exact receipt](../benchmarks/2026-10-10/hc-direct-down-exact.json).
 
 ## C1 fill continuation moved to the shared core — 2026-10-10
 

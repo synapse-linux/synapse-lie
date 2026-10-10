@@ -1,17 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # DS4 / synapse-lie coordination
 
-## Dedicated `.158` direct HC-down operator window closed — 2026-10-10
+## Dedicated `.158` direct HC-down operator windows closed — 2026-10-10
 
-The direct pinned-cubin/native HC-down comparator ran only on synthetic
-buffers under the worktree's original nonblocking `.158` lease
-`66306/35395086`; no model, benchmark or `.157` job ran. Failed setup and
-comparison exits are preserved with actual codes in the local evidence.
-Every supervised child is absent, a read-only postflight reports no GPU
-compute client, and the original lease was reacquired free. The comparison
-is unresolved because later original-cubin partials sometimes become zero;
-this closed window grants no future admission.
-[Focused receipt](../benchmarks/2026-10-10/hc-direct-down-boundary.json).
+The pinned Python/Triton reference and direct native/original HC-down
+comparisons ran only on synthetic buffers under the worktree's original
+nonblocking `.158` lease `66306/35395086`; no model, performance benchmark
+or `.157` job ran. The row-specific original cubins produced stable exact
+NORMED BF16/F32 partial matches with native for the six admitted arms.
+Failed earlier specialization attempts and actual exits remain preserved.
+The Python container was removed, every supervised child is absent, a
+read-only postflight reports no GPU compute client, and the original lease
+was reacquired free. These closed windows grant no future admission.
+[Exact receipt](../benchmarks/2026-10-10/hc-direct-down-exact.json).
 
 ## Dedicated `.158` HC B transport window closed — 2026-10-10
 

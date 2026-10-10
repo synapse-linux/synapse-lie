@@ -3,24 +3,27 @@
 
 ## Direct original/native HC-down boundary — 2026-10-10
 
-The retained pinned SM121 cubin is N=320, SK=32, GPI2, no-inject. Its PTX
-uses 6400 bytes of BF16 scale/bias per ten-group slice; the first comparator
-attempt incorrectly used the native N=324 inject specialization and is
-preserved as a failed setup. The corrected test uses `down<false,false>` and
-launches the original cubin with its recorded 12,800-byte dynamic shared
-memory. The retained PTX cannot load on the installed `.158` driver
-(`CUDA_ERROR_UNSUPPORTED_PTX_VERSION`); the pinned cubin loads.
+The pinned Python/Triton runtime compiled separate N=320, SK32, GPI2,
+no-inject SM121 cubins for `M=1` and `M=5`. The earlier direct C test had
+used a retained NX37 cubin selected in a different `M` situation; it produced
+intermittent zero partials when passed those row counts. The first test had
+also mixed native N=324/inject with original N=320/no-inject. Both failed
+setups and their exact exits remain in the
+[earlier boundary receipt](../benchmarks/2026-10-10/hc-direct-down-boundary.json).
+The original PTX 9.3 itself could not load on the `.158` driver, so the
+comparison uses the pinned Python-selected cubins and their recorded
+12,800-byte dynamic shared-memory requirement.
 
-With identical synthetic inputs, all NORMED BF16 values match and several
-HC-down F32 slices match bit for bit in the bias-only, dot-only and combined
-arms for one and five rows. The original cubin sometimes writes zero partials
-at later slice/row positions while the native kernel writes nonzero values;
-the first zero position varies across repeated supervised runs even after
-explicit CUDA setup/reset synchronization. The cause is unclassified. No
-algorithmic or performance acceptance is claimed; the HC decode parent item
-remains open. The executable and all failed build/run receipts are retained
-under local `evidence/hc-direct-compare-20261010-r1/`.
-[Focused receipt](../benchmarks/2026-10-10/hc-direct-down-boundary.json).
+The corrected direct comparator launches `down<false,false>` and the matching
+row-specific original cubin on identical synthetic H, PSS, norm scale,
+affine4 words, BF16 scales and biases. The one-row and five-row bias-only,
+dot-only and combined arms match every NORMED BF16 and F32 partial bit. All
+18 original launches are stable and produce zero unexpected zero partials;
+the separate Python/Triton launcher also repeats each row case three times
+with stable results. This qualifies that specific HC-down numerical boundary.
+It does not qualify up/mix, inject, other row shapes, original-weight State or
+logits, or performance. The HC decode parent item remains open.
+[Exact receipt](../benchmarks/2026-10-10/hc-direct-down-exact.json).
 
 ## Selected B transport source increment — 2026-10-10
 

@@ -18,13 +18,15 @@ in `556172f0` was rejected and changed **no checkbox**. The count is a count
 of scoped items, not a claim that the engine is 40/61 algorithmically complete.
 The later C17 `_fill` continuation extraction below is a partial C1 source
 step; it also changes **no checkbox**.
-Latest investigation: the direct HC-down comparator now selects the pinned
-N=320/no-inject cubin and matching native specialization. Its NORMED BF16
-outputs match, and several F32 partial slices match bit for bit, but the
-reference cubin yields intermittent zero partials on the synthetic input in
-two separate supervised runs. This is an unresolved comparison boundary, not
-proof of a native arithmetic defect or HC parity. The top-level count is
-unchanged. [Focused receipt](../benchmarks/2026-10-10/hc-direct-down-boundary.json).
+Latest substep update: `150429bf` — pinned Python/Triton selected **different original
+cubins for rows 1 and 5**. The previously retained NX37 cubin was the wrong
+`M` specialization for those direct launches and produced intermittent zero
+partials. With the two actual pinned Python-selected cubins, the native tiled
+HC-down N=320/no-inject path matches every NORMED BF16 and F32 partial bit in
+three synthetic arms at both row counts, with three stable original repeats
+per arm. This checks one HC-down numerical boundary; the top-level 40/21
+count is unchanged because up/mix, inject, model intermediates and other
+shapes remain open. [Exact receipt](../benchmarks/2026-10-10/hc-direct-down-exact.json).
 
 Current substeps of the two active open items (these do **not** add to the
 40 checked top-level items):
@@ -35,7 +37,7 @@ Current substeps of the two active open items (these do **not** add to the
 | 3 — C1 prompt scheduling | Multi-request admission, pass/order/end cap and forecast | [ ] | Compare decisions and State under competing requests. |
 | 8 — HC decode | Shared B publication/`ldmatrix` and coordinate mapping | [x] | Source and static checks complete; keep selected path. |
 | 8 — HC decode | Exact N=320 original/native test specialization | [x] | Cubin/PTX constants and selected native dispatch aligned. |
-| 8 — HC decode | All synthetic F32 partials, including intermittent zero slices | [ ] | Resolve reference launch or generated-path cause, then repeat. |
+| 8 — HC decode | All N=320/no-inject synthetic F32 partials at rows 1 and 5 | [x] | `150429bf`: six arms and three original repeats per arm match bit for bit. |
 | 8 — HC decode | Up/mix, inject form, model State/logits and other row counts | [ ] | Compare matched intermediate values after the down boundary. |
 
 The detailed checked/open criteria are in the active checklist below. This
