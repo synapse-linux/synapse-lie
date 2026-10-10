@@ -30,6 +30,16 @@ checkbox is now checked; the protocol server, numerical, GPU fault and matched
 performance gates remain separate.
 [Compact receipt](../benchmarks/2026-10-10/mlx-selected-current-build.json).
 
+One later bounded original-weight C1 collective run on the current binary used
+the existing physical 8K input, context 262144, chunk 2048, KV8, no MTP and
+device sampling. It exited 0; all 256 generated IDs match the first 256 of
+the pinned-original 2048-ID reference. The exclusive supervised window closed
+with no remaining owned processes or thermal violations (observed GPU maximum
+60 C). This is a short correctness witness only; it does not close another
+roadmap box or establish intermediate State/logits, concurrency, 256K, faults
+or repeatable throughput.
+[GPU smoke receipt](../benchmarks/2026-10-10/mlx-selected-8k256-smoke.json).
+
 ## Ordered successor before GDN retirement — 2026-10-10
 
 The active roadmap now has **38 checked, 22 open** after separating and

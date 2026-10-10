@@ -19,6 +19,11 @@ ownership/request CTests pass in ordinary and ASan/UBSan builds. This checks
 build coherence and the changed lifetime boundaries only; it does not test
 original-weight arithmetic, GPU faults, HTTP parser/metrics or performance.
 [Build/control receipt](../benchmarks/2026-10-10/mlx-selected-current-build.json).
+One bounded current-build 8K/256 C1 collective run then exited 0 and matched
+all 256 physical IDs against the pinned-original 8K output prefix. It does not
+close an additional box: State/logits, mixed requests, long context, faults and
+repeated performance remain open.
+[Raw-output comparison receipt](../benchmarks/2026-10-10/mlx-selected-8k256-smoke.json).
 
 The queued GDN fault/cancel **source-ownership review** is checked after
 `bfc4c540`, `6385f13f` and `621288b6`. A failed prior result poisons the
@@ -522,8 +527,9 @@ and the text frontend on their separate tracks.
   copying valid rows and only `pos//ratio` complete pooled rows. Native
   `restore/resume_step` restores recurrent/conv/PLE State, resets the rotary
   delta and optionally absorbs the saved MTP tail before the next prompt
-  piece, matching pinned `prefill_begin`. This is source correspondence,
-  unbuilt after the latest changes.
+  piece, matching pinned `prefill_begin`. This is source correspondence;
+  the current CUDA build and one C1 short-output witness do not exercise
+  interior kept-point reuse.
 - [ ] Qualify successful interior kept-point reuse, mixed-request resume and
   fork/copy failure retirement on the current original-weight GPU build.
   Compare restored State, cache rows, first-token logits and accepted IDs;

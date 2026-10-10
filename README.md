@@ -21,8 +21,11 @@ bridges feed one reactive FD. The active [1:1 roadmap](docs/ALGORITHM-PARITY.md)
 records **39 checked, 21 open** source and qualification items. The current
 selected inference source builds as native CUDA `synapse-lie-bench` on `.158`,
 and five focused HOST ownership tests pass in ordinary and ASan/UBSan builds.
-This build has no new original-weight, GPU fault or throughput result.
+The build receipt alone contains no original-weight, GPU fault or throughput result.
 [Current build receipt](benchmarks/2026-10-10/mlx-selected-current-build.json).
+A subsequent C1 collective 8K/256 original-weight smoke matches all 256 IDs
+against the pinned-original output prefix; the remaining gates stay open.
+[Smoke receipt](benchmarks/2026-10-10/mlx-selected-8k256-smoke.json).
 
 The newer `f61688ac` build has one SSD-to-SSD 8K/2048-output correctness
 comparison: every generated ID matches; native/original prefill is 2346/2068
