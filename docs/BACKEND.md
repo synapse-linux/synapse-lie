@@ -11,7 +11,18 @@ acceptable as an **explicit transitional implementation**, not something to
 rename and claim as an owned backend. Do not require a big-bang rewrite before
 learning from real workloads; do not let the prototype define the final limits.
 
-## Current roadmap — 2026-10-08 UTC
+## Current roadmap — 2026-10-10 UTC
+
+The correction branch `feature/sampling-penalties` now passes selected original
+Q2 C1 core/cache/state and HTTP gates on `.157`. Completing the model-declared
+reasoning suffix turns the selected long malformed replay into a response
+accepted by Harbor. Optional DRY removes the observed exact loops in that replay;
+default sampling is unchanged. [Results and limits](development/CORE19-FAILURES.md#reasoning-close-repair-and-remaining-empty-replies--october-10).
+The next gates are premature-EOS controls separating physical token spelling
+from prefill boundaries, unchanged Mini task qualification, and optimized-provider
+C2/C4 parity. The branch is not merged or published by this qualification.
+
+The earlier implementation and qualification history follows.
 
 The October 9 [reactive completion plan](INFERENCE-REACTIVE.md#completion-plan--source-audit-of-develop-october-9-2026)
 turns the internal-forward investigation into ordered slices: completion

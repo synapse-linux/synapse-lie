@@ -1,0 +1,619 @@
+{
+  "schema": "synapse-lie.q2-corrections-gpu.v1",
+  "recorded_at_utc": "2026-10-10T07:45:27.660648+00:00",
+  "window": "halo-q2-corrections-qual-20261010-r1",
+  "manifest_sha256": "6580454a96ff3581f7942f6f003317f2b660f06ede3b4c04bf6321c3c0859a75",
+  "host": "192.168.5.157",
+  "branch": "feature/sampling-penalties",
+  "runtime_source_commit": "c9f686f7fdb143220a141cbf2c3f4486a73b9b68",
+  "binaries": {
+    "synapse-lie-server": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-corrections-qual-20261010-r1/synapse-lie-server",
+      "bytes": 51651136,
+      "sha256": "23031196a49dfcbbe1532ed06dfd4c5205a6d137be20995f9661f58d946d229d"
+    },
+    "synapse-lie-bench": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-corrections-qual-20261010-r1/synapse-lie-bench",
+      "bytes": 51552704,
+      "sha256": "b34ca592dcb66bdfd59fdc0f399b50d09e9857604403c100e19efcbac456fbaf"
+    },
+    "parent-server": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-original-core19-q2-full-20261010-r8/synapse-lie-server",
+      "bytes": 51523728,
+      "sha256": "455710b2f999edb9a31edcddb0aef10fa73e4830d82eef533fe9e796a0eb4f91"
+    }
+  },
+  "scope": "Original Qwen3.8 Flash Next Q2, scalar C1 AR; core/cache/state and cold HTTP correction replay. No Terminal Bench task or task quality score.",
+  "original_mini_unchanged": true,
+  "default_penalties_unchanged": true,
+  "runner_exit_code": 0,
+  "session_exit_code": 0,
+  "independent_review_exit_code": 0,
+  "files_verified": 97,
+  "neutral_core": {
+    "context_tokens": 133760,
+    "prompt_tokens": 8192,
+    "chunk": 2048,
+    "output_tokens": 128,
+    "concurrency": 1,
+    "saved_optimized_output_ids_exact": true,
+    "ram_hot_reused_tokens": 8192,
+    "measurements": [
+      {
+        "name": "core-neutral",
+        "warmup": false,
+        "prompt_tokens": 8192,
+        "prefill_tokens": 8192,
+        "cached_tokens": 0,
+        "prefill_ns": 11971533790,
+        "decode_ns": 4663290869,
+        "prefill_tps": 684.2899284002272,
+        "decode_tps": 27.44842721497414
+      },
+      {
+        "name": "core-ram",
+        "warmup": true,
+        "prompt_tokens": 8192,
+        "prefill_tokens": 8192,
+        "cached_tokens": 0,
+        "prefill_ns": 5382712084,
+        "decode_ns": 4582376909,
+        "prefill_tps": 1521.9093780532216,
+        "decode_tps": 27.933101650499783
+      },
+      {
+        "name": "core-ram",
+        "warmup": false,
+        "prompt_tokens": 8192,
+        "prefill_tokens": 0,
+        "cached_tokens": 8192,
+        "prefill_ns": 0,
+        "decode_ns": 4582013590,
+        "prefill_tps": null,
+        "decode_tps": 27.93531653405681
+      }
+    ],
+    "measurement_limit": "First fresh arm was cold; second fresh arm is the RAM test warmup. Preserve both. No statistical performance claim."
+  },
+  "matched_state": {
+    "input_tokens": 9765,
+    "checkpoint_tokens": 9475,
+    "tail_tokens": 290,
+    "chunk": 2048,
+    "pairs": [
+      {
+        "event": "pair",
+        "pair": 0,
+        "decode_calls": 1,
+        "fresh_prefill_ns": 7048783351,
+        "restore_ns": 7377504,
+        "tail_prefill_ns": 407347982,
+        "reused_tokens": 9475,
+        "new_tokens": 290,
+        "fresh_decode_replay_ns": 0,
+        "generation": "greedy",
+        "full_logits_sha256": "bdc80255482abf3ef6eeb657bcb7fac69338a6c0424b665a25bb4a681c31d030",
+        "exact_logits_and_tokens": 1,
+        "capture_only_checked": true,
+        "capture_only_ns": 36812650,
+        "capture_only_logits_sha256": "bdc80255482abf3ef6eeb657bcb7fac69338a6c0424b665a25bb4a681c31d030",
+        "output_ids": []
+      },
+      {
+        "event": "pair",
+        "pair": 1,
+        "decode_calls": 1,
+        "fresh_prefill_ns": 7015662118,
+        "restore_ns": 7468461,
+        "tail_prefill_ns": 406681292,
+        "reused_tokens": 9475,
+        "new_tokens": 290,
+        "fresh_decode_replay_ns": 0,
+        "generation": "seeded-sampling",
+        "full_logits_sha256": "bdc80255482abf3ef6eeb657bcb7fac69338a6c0424b665a25bb4a681c31d030",
+        "exact_logits_and_tokens": 1,
+        "capture_only_checked": true,
+        "capture_only_ns": 32351537,
+        "capture_only_logits_sha256": "bdc80255482abf3ef6eeb657bcb7fac69338a6c0424b665a25bb4a681c31d030",
+        "output_ids": []
+      },
+      {
+        "event": "pair",
+        "pair": 2,
+        "decode_calls": 1,
+        "fresh_prefill_ns": 7035130831,
+        "restore_ns": 7653777,
+        "tail_prefill_ns": 411117470,
+        "reused_tokens": 9475,
+        "new_tokens": 290,
+        "fresh_decode_replay_ns": 0,
+        "generation": "greedy",
+        "full_logits_sha256": "bdc80255482abf3ef6eeb657bcb7fac69338a6c0424b665a25bb4a681c31d030",
+        "exact_logits_and_tokens": 1,
+        "capture_only_checked": true,
+        "capture_only_ns": 32097933,
+        "capture_only_logits_sha256": "bdc80255482abf3ef6eeb657bcb7fac69338a6c0424b665a25bb4a681c31d030",
+        "output_ids": []
+      }
+    ],
+    "all_nine_arms_full_logits_and_outputs_exact": true,
+    "all_nine_arms_stop_on_first_decode_without_output": true,
+    "selected_terminal_id_retained": false,
+    "limit": "Fresh prefills visit identical physical frontiers; the original historical generated/prefilled checkpoint construction is not recreated."
+  },
+  "http": {
+    "context_tokens": 262144,
+    "chunk": 2048,
+    "concurrency": 1,
+    "ram_cache_mb": 0,
+    "paired_inputs_identical": true,
+    "requests": [
+      {
+        "name": "forced-close",
+        "source": "forced-close.request.json",
+        "max_completion_tokens": 256,
+        "reasoning_budget": 32
+      },
+      {
+        "name": "empty",
+        "source": "empty.request.json",
+        "max_completion_tokens": 256,
+        "reasoning_budget": 128
+      },
+      {
+        "name": "loop174",
+        "source": "loop174.request.json",
+        "max_completion_tokens": 10240,
+        "reasoning_budget": 8192
+      }
+    ],
+    "penalty_request": {
+      "name": "loop174-dry",
+      "source": "loop174.request.json",
+      "max_completion_tokens": 10240,
+      "reasoning_budget": 8192,
+      "repeat_penalty": 1.0,
+      "repeat_last_n": 64,
+      "dry_multiplier": 1.0,
+      "dry_base": 1.75,
+      "dry_allowed_length": 128,
+      "dry_penalty_last_n": 4096,
+      "dry_sequence_breakers": []
+    },
+    "cases": [
+      {
+        "arm": "parent",
+        "name": "forced-close",
+        "output_tokens": 213,
+        "reasoning_tokens": 32,
+        "forced_tokens": 1,
+        "finish": "stop",
+        "elapsed_s": 17.983311860996764,
+        "strict_whole_content_json": true,
+        "retained_harbor_parse_error": "",
+        "retained_harbor_parse_warning": "",
+        "parsed_commands": 2,
+        "task_complete_claim": false,
+        "empty_answer": false,
+        "output_sha256": "aaac18e016a972b3092cb0ccc3fe3e594b878d7b1becd7d067c08eabaf550a36",
+        "response_sha256": "c68b35c815d4a671893a49500405fc36935f81282cc003da80d20fbac29cf737",
+        "close_marker_offsets": [
+          31
+        ],
+        "full_close_offsets": [],
+        "prefill_tps": 1141.8589271080853,
+        "decode_tps": 27.719107921712208,
+        "loops": {
+          "scope": "Offline exact consecutive physical IDs; shared C17 detector, phase unassessed",
+          "tokens": 213,
+          "episodes": [],
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        }
+      },
+      {
+        "arm": "parent",
+        "name": "empty",
+        "output_tokens": 256,
+        "reasoning_tokens": 128,
+        "forced_tokens": 1,
+        "finish": "length",
+        "elapsed_s": 16.261470801982796,
+        "strict_whole_content_json": false,
+        "retained_harbor_parse_error": "No valid JSON found in response",
+        "retained_harbor_parse_warning": "- No valid JSON object found",
+        "parsed_commands": 0,
+        "task_complete_claim": false,
+        "empty_answer": false,
+        "output_sha256": "15ead026dffd8ba3b0c502680c9a65ed9b83539d321e3ae345003cd03ab8d060",
+        "response_sha256": "efd491aeaf4c2b7080e5f933bf1af9c811bf38f6beb27282113eb9f9f213fc10",
+        "close_marker_offsets": [
+          127
+        ],
+        "full_close_offsets": [],
+        "prefill_tps": 1446.1975296800845,
+        "decode_tps": 27.52987027730158,
+        "loops": {
+          "scope": "Offline exact consecutive physical IDs; shared C17 detector, phase unassessed",
+          "tokens": 256,
+          "episodes": [],
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        }
+      },
+      {
+        "arm": "parent",
+        "name": "loop174",
+        "output_tokens": 10240,
+        "reasoning_tokens": 8192,
+        "forced_tokens": 1,
+        "finish": "length",
+        "elapsed_s": 370.6284462950134,
+        "strict_whole_content_json": false,
+        "retained_harbor_parse_error": "No valid JSON found in response",
+        "retained_harbor_parse_warning": "- No valid JSON object found",
+        "parsed_commands": 0,
+        "task_complete_claim": false,
+        "empty_answer": false,
+        "output_sha256": "3d108fdabb2516e19e08968c5638dbc7b6f4b256a8a5e2acafcfbb223fe078df",
+        "response_sha256": "8f7ee14275fdfc6846e5dda4f968ca2bbb8a3699e6afcab5b7b9ab4a8c16a223",
+        "close_marker_offsets": [
+          8191
+        ],
+        "full_close_offsets": [],
+        "prefill_tps": 905.1599488216505,
+        "decode_tps": 27.83974076356016,
+        "loops": {
+          "scope": "Offline exact consecutive physical IDs; shared C17 detector, phase unassessed",
+          "tokens": 10240,
+          "episodes": [
+            {
+              "detected_at": 4498,
+              "start": 4186,
+              "period": 78,
+              "end": 4650,
+              "repetitions": 5,
+              "active_at_end": false
+            },
+            {
+              "detected_at": 5431,
+              "start": 4747,
+              "period": 171,
+              "end": 5598,
+              "repetitions": 4,
+              "active_at_end": false
+            },
+            {
+              "detected_at": 8654,
+              "start": 8194,
+              "period": 115,
+              "end": 8663,
+              "repetitions": 4,
+              "active_at_end": false
+            },
+            {
+              "detected_at": 9126,
+              "start": 8666,
+              "period": 115,
+              "end": 10240,
+              "repetitions": 13,
+              "active_at_end": true
+            }
+          ],
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        }
+      },
+      {
+        "arm": "candidate",
+        "name": "forced-close",
+        "output_tokens": 168,
+        "reasoning_tokens": 31,
+        "forced_tokens": 3,
+        "finish": "stop",
+        "elapsed_s": 14.37213184099528,
+        "strict_whole_content_json": true,
+        "retained_harbor_parse_error": "",
+        "retained_harbor_parse_warning": "",
+        "parsed_commands": 1,
+        "task_complete_claim": false,
+        "empty_answer": false,
+        "output_sha256": "6ca52c7b696cccf1bb74f2d1c9931528191fe0548e2c8356c1d446e63183b1c7",
+        "response_sha256": "c666e53585be42c319f5e61d8f64252b52b0ecde1033e6c14015bf2ec8b50431",
+        "close_marker_offsets": [
+          30
+        ],
+        "full_close_offsets": [
+          29
+        ],
+        "prefill_tps": 1443.3379383180225,
+        "decode_tps": 27.181658409206747,
+        "loops": {
+          "scope": "Offline exact consecutive physical IDs; shared C17 detector, phase unassessed",
+          "tokens": 168,
+          "episodes": [],
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        }
+      },
+      {
+        "arm": "candidate",
+        "name": "empty",
+        "output_tokens": 256,
+        "reasoning_tokens": 127,
+        "forced_tokens": 3,
+        "finish": "length",
+        "elapsed_s": 16.173382570996182,
+        "strict_whole_content_json": false,
+        "retained_harbor_parse_error": "No valid JSON found in response",
+        "retained_harbor_parse_warning": "- No valid JSON object found",
+        "parsed_commands": 0,
+        "task_complete_claim": false,
+        "empty_answer": false,
+        "output_sha256": "796f23ebb263d5354f9546aa7dc5d70a722e34b98cbcc05dc0d4b54541ed41a5",
+        "response_sha256": "5e9d82b6e452a5f8e2ee559afba55554962b3cf260cce9ea943ead4d9de92a4a",
+        "close_marker_offsets": [
+          126
+        ],
+        "full_close_offsets": [
+          125
+        ],
+        "prefill_tps": 1443.784949313343,
+        "decode_tps": 27.806470893719535,
+        "loops": {
+          "scope": "Offline exact consecutive physical IDs; shared C17 detector, phase unassessed",
+          "tokens": 256,
+          "episodes": [],
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        }
+      },
+      {
+        "arm": "candidate",
+        "name": "loop174",
+        "output_tokens": 8646,
+        "reasoning_tokens": 8191,
+        "forced_tokens": 3,
+        "finish": "stop",
+        "elapsed_s": 311.0971774480131,
+        "strict_whole_content_json": false,
+        "retained_harbor_parse_error": "",
+        "retained_harbor_parse_warning": "- Extra text detected before JSON object\n- Extra text detected after JSON object",
+        "parsed_commands": 3,
+        "task_complete_claim": false,
+        "empty_answer": false,
+        "output_sha256": "0374fd288ca81f194d4ec887a74899b9ce2274ff13d8656c5c56dcd5031e788a",
+        "response_sha256": "23047b5a0d82112f2a59a07611496301769b57a106f556b4915d35f625dda5e9",
+        "close_marker_offsets": [
+          8190
+        ],
+        "full_close_offsets": [
+          8189
+        ],
+        "prefill_tps": 1350.6263379218278,
+        "decode_tps": 27.967110616119967,
+        "loops": {
+          "scope": "Offline exact consecutive physical IDs; shared C17 detector, phase unassessed",
+          "tokens": 8646,
+          "episodes": [
+            {
+              "detected_at": 4498,
+              "start": 4186,
+              "period": 78,
+              "end": 4650,
+              "repetitions": 5,
+              "active_at_end": false
+            },
+            {
+              "detected_at": 5431,
+              "start": 4747,
+              "period": 171,
+              "end": 5598,
+              "repetitions": 4,
+              "active_at_end": false
+            }
+          ],
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        }
+      },
+      {
+        "arm": "candidate",
+        "name": "loop174-dry",
+        "output_tokens": 8570,
+        "reasoning_tokens": 8191,
+        "forced_tokens": 3,
+        "finish": "stop",
+        "elapsed_s": 313.47887964197434,
+        "strict_whole_content_json": true,
+        "retained_harbor_parse_error": "",
+        "retained_harbor_parse_warning": "",
+        "parsed_commands": 3,
+        "task_complete_claim": false,
+        "empty_answer": false,
+        "output_sha256": "b08472cd146e80f44fbd396d3d85008cee34ecee60daae3994d90763bf1ad894",
+        "response_sha256": "0b493e4a8093d92b437a8b5d46463e76f5ef972f8f38210a4c777e60a7dd309c",
+        "close_marker_offsets": [
+          8190
+        ],
+        "full_close_offsets": [
+          8189
+        ],
+        "prefill_tps": 1361.4551242184148,
+        "decode_tps": 27.5077035463888,
+        "loops": {
+          "scope": "Offline exact consecutive physical IDs; shared C17 detector, phase unassessed",
+          "tokens": 8570,
+          "episodes": [],
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        }
+      }
+    ],
+    "parent_candidate_equal_prefix_tokens": {
+      "forced-close": 29,
+      "empty": 125,
+      "loop174": 8189
+    },
+    "neutral_dry_first_different_output": 4076,
+    "parser_source_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "task_quality_assessed": false,
+    "parsing_limit": "Raw whole-content JSON and the retained original Harbor parser are separate checks. Markdown fences are a warning, not a parser failure."
+  },
+  "tokenizer": {
+    "offline_metadata_only": true,
+    "report": {
+      "scope": "Offline tokenizer metadata and native/pristine renderer only; no weights/GPU/model forward",
+      "native_pristine_bytes_equal": true,
+      "saved_ids_decode_to_rendered_bytes": true,
+      "saved_physical_tokens": 9765,
+      "canonical_tokens": 9753,
+      "first_physical_difference": 844,
+      "first_different_pieces": [
+        {
+          "index": 844,
+          "saved_id": 198,
+          "cold_id": 271,
+          "saved_piece": "\n",
+          "cold_piece": "\n\n"
+        },
+        {
+          "index": 845,
+          "saved_id": 198,
+          "cold_id": 248069,
+          "saved_piece": "\n",
+          "cold_piece": "</think>"
+        },
+        {
+          "index": 846,
+          "saved_id": 248069,
+          "cold_id": 271,
+          "saved_piece": "</think>",
+          "cold_piece": "\n\n"
+        },
+        {
+          "index": 847,
+          "saved_id": 271,
+          "cold_id": 90,
+          "saved_piece": "\n\n",
+          "cold_piece": "{"
+        },
+        {
+          "index": 848,
+          "saved_id": 90,
+          "cold_id": 198,
+          "saved_piece": "{",
+          "cold_piece": "\n"
+        },
+        {
+          "index": 849,
+          "saved_id": 198,
+          "cold_id": 220,
+          "saved_piece": "\n",
+          "cold_piece": " "
+        }
+      ],
+      "full_close_tokens": 3,
+      "close_pieces": [
+        {
+          "id": 198,
+          "piece": "\n"
+        },
+        {
+          "id": 248069,
+          "piece": "</think>"
+        },
+        {
+          "id": 271,
+          "piece": "\n\n"
+        }
+      ]
+    },
+    "canonical_ids_match_cold_http": true,
+    "physical_difference_causal_proof": false
+  },
+  "conclusions": [
+    "Full reasoning-close [198,248069,271] is observed on original weights. Neutral parent/candidate IDs match until the forced suffix.",
+    "Long cold replay: old parent reaches output cap with unparseable repeated text; candidate stops with three commands accepted by the retained Harbor parser.",
+    "DRY configuration removes the exact detector episodes in this one cold replay; reasoning still consumes its cap. No universal loop prevention or task-quality claim.",
+    "SQLite native saved IDs stop without output under both fresh and restored matched-frontier execution. Cold HTTP canonical IDs emit an answer. Token spelling and prefill schedule are separate unresolved variables.",
+    "SQLite HTTP output256 truncates JSON for both binaries; this bounded diagnostic does not demonstrate a regression at the original 16384-token limit."
+  ],
+  "pending": [
+    "Factorial saved-vs-canonical physical IDs and prefill frontiers, with original generation history where required, to isolate premature EOS.",
+    "Unchanged original Mini task qualification with the corrected binary; optional DRY is a separately declared generation profile.",
+    "C2/C4 numerical parity of the complete optimized provider.",
+    "Enabled-penalty quality, measured cost, MTP and larger context qualification."
+  ],
+  "limits": [
+    "Parser execution is offline and does not test command success or task quality.",
+    "SQLite output256 and reasoning128 are bounded diagnostic overrides, not the original Mini limits.",
+    "All HTTP cases are cold; original saved cache history and generated-state construction are not replayed.",
+    "Loop counts cover exact physical IDs only; semantic repetition can remain.",
+    "One ordered measurement per arm does not establish a statistical cost or speedup."
+  ],
+  "temperatures": {
+    "cpu_limit_c": 100,
+    "cpu_peak_c": 86.5,
+    "gpu_peak_c": 84.0,
+    "gpu_observation_only": true,
+    "thermal_stop": false,
+    "all_sensors": {
+      "/sys/class/hwmon/hwmon1/temp1_input": 50.85,
+      "/sys/class/hwmon/hwmon1/temp2_input": 65.85,
+      "/sys/class/hwmon/hwmon1/temp3_input": 48.85,
+      "/sys/class/hwmon/hwmon1/temp4_input": 50.85,
+      "/sys/class/hwmon/hwmon1/temp6_input": 49.85,
+      "/sys/class/hwmon/hwmon1/temp7_input": 48.85,
+      "/sys/class/hwmon/hwmon1/temp8_input": 50.85,
+      "/sys/class/hwmon/hwmon1/temp9_input": 49.85,
+      "/sys/class/hwmon/hwmon2/temp1_input": 84.0,
+      "/sys/class/hwmon/hwmon3/temp1_input": 86.5
+    }
+  },
+  "offline_analysis": {
+    "sanitized_shared_C17_detector": true,
+    "asan_ubsan_lsan_exit_code": 0,
+    "analysis": {
+      "path": "evidence/halo-q2-corrections-qual-20261010-r1/analysis.json",
+      "sha256": "e4e1033bd40288e54222ed7644aeb9766222c5657850df4350e2cd7ad7dffafe",
+      "bytes": 12868
+    },
+    "guard": {
+      "path": "evidence/halo-q2-corrections-qual-20261010-r1/analysis-guard/result.json",
+      "sha256": "bd49daece6fdba7f160c82f14857597ad1505c58ebcc3328183ea5a8e59a6e41",
+      "bytes": 421
+    },
+    "original_loop_control": {
+      "path": "evidence/halo-q2-corrections-qual-20261010-r1/loops-control.json",
+      "sha256": "e381162eafd5a097eaa6d48eeeb128c1c8bb0eb16d09309c858fddf7601396e1",
+      "bytes": 573
+    }
+  },
+  "closure": {
+    "review_sha256": "56cb0d1b7eb879d651a11ab69b2d9f90a59ace9480529996cd7ff06a08d567df",
+    "collection_sha256": "c90004ffa9247fec96241aa79444dfff02b70b5c83af649af0a8216f739ef923",
+    "workload_strong_while_original_five_fds_held_sha256": "85a9439c89b4ae65fa5978211ceda667ce6ab10718913df1bbc6558d836610d7",
+    "strong_sha256": "3c665489702498da4fadd495925bf1dfd54163c9058be99da721a6e6d9e5238f",
+    "release_sha256": "f2b8f23ecdc78e6746b9ba50838e0ea96412a645c28dc24eaed77a956a67a484",
+    "KFD_empty": true,
+    "ports_8000_19880_free": true,
+    "original_models_unchanged": true,
+    "original_five_leases_released": true,
+    "three_final_notices_exit_zero": true,
+    "future_grant": false
+  },
+  "raw_archive": {
+    "path": "raw/q2-corrections-gpu-2026-10-10.tar.gz",
+    "sha256": "85323b3253b4f955bb24a0ce83600b4ecf61fbba8f3908fc42e5c8200b66b074",
+    "bytes": 429223,
+    "verified_members": 138
+  }
+}

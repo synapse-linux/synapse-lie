@@ -2,6 +2,29 @@
 
 # Development progress
 
+## Q2 corrections checked on the Halo GPU — October 10, 2026
+
+Source `c9f686f7` passes the admitted `.157` C1 core/cache/state checks and seven
+cold HTTP diagnostic requests. Neutral 8K output remains identical to the
+qualified optimized provider; the RAM repeat reuses all 8192 tokens. Fresh,
+restored and capture-only SQLite arms have identical full logits and outputs.
+All three pairs stop without emitting a token, so premature EOS remains open.
+
+The long HTTP replay now completes the three-token reasoning suffix and stops
+with three commands accepted by the retained original Harbor parser. The old
+server instead reaches 10,240 tokens with unparseable repetitive text. DRY
+removes the exact repetition episodes in this selected replay, but still uses
+the reasoning ceiling; task quality and general loop prevention are unproven.
+
+The first cold 8K prefill records **684.29 token/s**; the next fresh prefill,
+used as the RAM warmup, records **1521.91 token/s**. Decode records 27.45–27.94
+token/s. These ordered samples are not a statistical performance comparison.
+CPU/GPU peaks are 86.5/84 C with the explicit CPU ceiling at 100 C. All 97
+collected files verify; review, workload closure, five-FD release, external
+retirement checks and three notices complete. No Mini task runs in this window.
+The [receipt and raw evidence](development/validation/q2-corrections-gpu-2026-10-10.json)
+retain exact inputs, output IDs, rates, parser checks and remaining limits.
+
 ## Compose sampling corrections with the r8 core — October 10, 2026
 
 The sampling branch now includes the runtime corrections from `b4ecfc87`,

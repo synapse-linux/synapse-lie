@@ -1,6 +1,45 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Core-19 failure analysis
 
+## Reasoning-close repair and remaining empty replies — October 10
+
+The `.157` correction replay qualifies source `c9f686f7` in
+`feature/sampling-penalties`, with original Q2 weights, C1, greedy AR and cache
+disabled for HTTP. The same captured request bodies and physical input IDs
+reach both binaries. This is a diagnostic replay, not a Terminal Bench score.
+
+| Long replay | Output tokens | Finish | Retained Harbor parser | Exact repeated periods |
+| --- | ---: | --- | --- | --- |
+| Old r8 server | 10,240 | Length limit | No JSON object | 78, 171 and 115 tokens; final 115-token run has 13 copies |
+| Complete reasoning close | 8,646 | Stop | Three commands; Markdown fence warnings | 78 and 171 tokens during reasoning |
+| Complete close plus optional DRY | 8,570 | Stop | Three commands; no warnings | None at detector thresholds |
+
+Neutral outputs are identical through token 8188 (zero-based); the first
+difference is the forced close. The new core accepts the complete physical
+sequence `[198, 248069, 271]` for `\n</think>\n\n`. This prevents the observed
+post-close repetition in this replay. DRY uses multiplier 1, base 1.75, allowed
+length 128, history 4096 and no sequence breakers. It is soft suppression and
+remains optional: reasoning still reaches its ceiling. Observed decode is
+27.97 token/s neutral and 27.51 with DRY in this single ordered pair; task
+quality and a repeatable cost estimate remain unassessed. No generated command
+is executed by the offline parser check.
+
+SQLite remains a distinct issue. With the saved **9765 physical IDs**, all
+nine fresh/restored/capture-only arms stop on their first decode without output,
+with identical full logits at matched 9475-token frontiers. The test does not
+retain the selected terminal ID or recreate the original generated checkpoint
+history. Cold HTTP uses **9753 IDs** and produces a nonempty answer with either
+binary. Offline decoding proves that both input vectors contain exactly the
+same rendered bytes: the first differing token spelling is at index 844,
+where two separate newlines correspond to one combined newline token.
+
+Token spelling and prefill boundaries must therefore be varied separately
+before attributing early EOS to either. Fresh/restored parity does not establish
+all cache histories are correct. Both short SQLite HTTP controls truncate their
+JSON at the deliberately reduced 256-token output cap; this does not qualify
+JSON behavior at Mini's original 16,384-token cap. The original Mini and Harbor
+remain unchanged. See the [source-bound receipt and raw evidence](validation/q2-corrections-gpu-2026-10-10.json).
+
 ## Completion evidence and prefill timer correction — October 9
 
 The r6 suite is now closed at the owner's request after **two passes**. The

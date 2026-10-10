@@ -11,6 +11,8 @@ stable release is declared. Detailed validation history is in
   ordinary decoding, including separators after the close marker. Qwen shares
   its renderer's full close text with the provider. Forced separators count as
   answer output; CPU regressions cover cache, credits, cancellation and MTP.
+  Selected original-Q2 C1 GPU replays also pass; the long malformed continuation
+  becomes parseable by Harbor. Early EOS and full task quality remain open.
 - Add optional repeat and DRY penalties in the C17 sampler, with llama.cpp CLI
   spellings, shared-core defaults and Chat/Responses overrides. Defaults preserve
   existing sampling; original-model quality and cost remain unqualified.
