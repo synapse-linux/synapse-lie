@@ -12,6 +12,15 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
+Latest checkbox change: **C1 / all live grammar windows fail**, checked in
+`f8a138e1` after the shared-core change in `3d3b071a`. The pinned
+`MultiDecoder.round` and the original-request client now return before prompt
+selection at that boundary. **No top-level box closed:** C1 multi-request
+admission, State transitions and original-weight evidence remain open. The
+next checkbox is reported here and in the owner update in the same work turn
+that it is checked; source audits without a completed criterion change no
+count.
+
 Last **top-level** checkbox update: **2026-10-10, `f9dbaa9b`** — C1 decode
 publication, timing update and prompt join source order. The top-level count is
 a count of scoped items, not a claim that the engine is 40/61 algorithmically
@@ -41,7 +50,7 @@ Current substeps of the two active open items (these do **not** add to the
 | --- | --- | --- | --- |
 | 3 — C1 prompt scheduling | Shared C17 `_fill` continuation decision | [x] | `95d10b48`: seven pinned Python boundaries match; both clients use the shared decision. |
 | 3 — C1 prompt scheduling | Pass length, stable order, 16-ending cap and selected-piece forecast on multiple synthetic requests | [x] | `56904418`, `305bdfa1`, `95d10b48`: 16 cases match unchanged pinned Python bodies; normal and ASan/UBSan focused CTests pass. |
-| 3 — C1 prompt scheduling | All live grammar windows fail before a mixed prompt pass | [x] | [Source receipt](../benchmarks/2026-10-10/c1-grammar-empty-source.json): shared C17 policy returns to admission/`_make_room` without selecting a pass, matching pinned `MultiDecoder.round`; focused tests and client objects pass. Runtime mixed-request evidence remains open. |
+| 3 — C1 prompt scheduling | All live grammar windows fail before a mixed prompt pass | [x] | `3d3b071a`, `f8a138e1`: [source receipt](../benchmarks/2026-10-10/c1-grammar-empty-source.json); shared C17 policy returns to admission/`_make_room` without selecting a pass, matching pinned `MultiDecoder.round`. Runtime mixed-request evidence remains open. |
 | 3 — C1 prompt scheduling | Admission and State decisions under competing original-weight requests | [ ] | Compare actual admission, pass choices, position/cache transitions and retirement. |
 | 8 — HC decode | Shared B publication/`ldmatrix` and coordinate mapping | [x] | Source and static checks complete; keep selected path. |
 | 8 — HC decode | Exact N=320 original/native test specialization | [x] | Cubin/PTX constants and selected native dispatch aligned. |
