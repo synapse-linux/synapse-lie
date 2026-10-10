@@ -103,6 +103,56 @@ extern "C" lie_status lie_glm53_gpu_matvec(lie_glm53_gpu *g,lie_glm53_gpu_buffer
         reinterpret_cast<const unsigned char *>(w->data)+stride*m*bank,x->data,type,k,m,stride,round_x);
     return complete(g,e);
 }
+__global__ static void greedy_argmax_rows(const float *logits,int32_t *result,
+    uint32_t width) {
+    __shared__ float best_values[256];
+    __shared__ uint32_t best_ids[256];
+    __shared__ uint32_t invalid_rows[256];
+    const uint32_t lane=threadIdx.x;
+    const float *row=logits+static_cast<size_t>(blockIdx.x)*width;
+    float best=-INFINITY;
+    uint32_t best_id=UINT32_MAX;
+    uint32_t invalid=0;
+    for(uint32_t i=lane;i<width;i+=blockDim.x) {
+        const float value=row[i];
+        if(!isfinite(value)) {invalid=1;continue;}
+        if(best_id==UINT32_MAX || value>best || (value==best && i<best_id)) {
+            best=value;best_id=i;
+        }
+    }
+    best_values[lane]=best;best_ids[lane]=best_id;invalid_rows[lane]=invalid;
+    __syncthreads();
+    for(uint32_t stride=blockDim.x/2;stride;stride>>=1) {
+        if(lane<stride) {
+            const float other=best_values[lane+stride];
+            const uint32_t other_id=best_ids[lane+stride];
+            if(other_id!=UINT32_MAX && (best_ids[lane]==UINT32_MAX ||
+               other>best_values[lane] || (other==best_values[lane] && other_id<best_ids[lane]))) {
+                best_values[lane]=other;best_ids[lane]=other_id;
+            }
+            invalid_rows[lane]|=invalid_rows[lane+stride];
+        }
+        __syncthreads();
+    }
+    if(!lane) {
+        result[2*blockIdx.x]=best_ids[0]==UINT32_MAX?-1:static_cast<int32_t>(best_ids[0]);
+        result[2*blockIdx.x+1]=invalid_rows[0] || best_ids[0]==UINT32_MAX;
+    }
+}
+extern "C" lie_status lie_glm53_gpu_argmax(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *result,const lie_glm53_gpu_buffer *logits,
+    uint32_t width,uint32_t rows,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    const size_t input_bytes=static_cast<size_t>(width)*rows*sizeof(float);
+    const size_t result_bytes=static_cast<size_t>(rows)*2*sizeof(int32_t);
+    if(!width || width>154880 || !rows || rows>16 ||
+       !has(g,logits,input_bytes) || !has(g,result,result_bytes,true) ||
+       overlaps(result,logits))
+        return fail(e,LIE_INVALID,"Invalid GLM greedy argmax buffers or geometry");
+    hipLaunchKernelGGL(greedy_argmax_rows,dim3(rows),dim3(256),0,g->stream,
+        logits->data,reinterpret_cast<int32_t *>(result->data),width);
+    return complete(g,e);
+}
 __global__ static void embedding_vector(float *out,const unsigned char *w,uint32_t type,uint32_t width) {
     unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
     if (i<width) out[i]=original_value(w,type,i);

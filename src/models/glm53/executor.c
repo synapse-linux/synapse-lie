@@ -35,8 +35,8 @@ struct lie_sequence {
     lie_glm53_session *session;
     int32_t *prefix;
     float *logits;
-    float *mtp_step_logits,*mtp_step_hidden;
-    float *mtp_target_logits,*mtp_target_hidden;
+    float *mtp_step_hidden,*mtp_target_hidden;
+    int32_t mtp_target_tokens[LIE_GLM53_MTP_MAX_DRAFT];
     size_t tokens;
     atomic_bool cancelled;
     lie_glm53_stack_guard caller_stack;
@@ -289,15 +289,13 @@ lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
     s->prefix=malloc((size_t)m->options.context_tokens*sizeof(*s->prefix));
     s->logits=malloc((size_t)lie_glm53_model_info(m->weights)->vocab*sizeof(*s->logits));
     if(m->mtp) {
-        s->mtp_step_logits=malloc((size_t)GLM53_VOCAB*sizeof(*s->mtp_step_logits));
         s->mtp_step_hidden=malloc((size_t)GLM53_HIDDEN*sizeof(*s->mtp_step_hidden));
-        s->mtp_target_logits=malloc((size_t)LIE_GLM53_MTP_MAX_DRAFT*GLM53_VOCAB*sizeof(*s->mtp_target_logits));
         s->mtp_target_hidden=malloc((size_t)(LIE_GLM53_MTP_MAX_DRAFT+1u)*GLM53_HIDDEN*sizeof(*s->mtp_target_hidden));
     }
-    if(!s->prefix || !s->logits || (m->mtp&&(!s->mtp_step_logits||!s->mtp_step_hidden||
-       !s->mtp_target_logits||!s->mtp_target_hidden))) {
-        free(s->prefix);free(s->logits);free(s->mtp_step_logits);free(s->mtp_step_hidden);
-        free(s->mtp_target_logits);free(s->mtp_target_hidden);free(s);
+    if(!s->prefix || !s->logits || (m->mtp&&(!s->mtp_step_hidden||
+       !s->mtp_target_hidden))) {
+        free(s->prefix);free(s->logits);free(s->mtp_step_hidden);
+        free(s->mtp_target_hidden);free(s);
         return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM sequence buffers");
     }
     if(lie_glm53_stack_save(&s->caller_stack)!=0)
@@ -309,8 +307,8 @@ lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
         if(lie_glm53_stack_restore(&s->caller_stack)!=0)
             status=fail(e,LIE_BACKEND_FAILED,"Cannot restore GLM caller signal stack");
         if(status==LIE_BACKEND_FAILED)m->failed=1;
-        free(s->prefix);free(s->logits);free(s->mtp_step_logits);free(s->mtp_step_hidden);
-        free(s->mtp_target_logits);free(s->mtp_target_hidden);free(s);return status;
+        free(s->prefix);free(s->logits);free(s->mtp_step_hidden);
+        free(s->mtp_target_hidden);free(s);return status;
     }
     ++m->sequences; *out=s; return LIE_OK;
 }
@@ -321,8 +319,8 @@ lie_status lie_sequence_close(lie_sequence **out, lie_error *e) {
     if(lie_glm53_stack_restore(&s->caller_stack)!=0)
         status=fail(e,LIE_BACKEND_FAILED,"Cannot restore GLM caller signal stack");
     if(status!=LIE_OK)s->model->failed=1;
-    --s->model->sequences; free(s->prefix);free(s->logits);free(s->mtp_step_logits);
-    free(s->mtp_step_hidden);free(s->mtp_target_logits);free(s->mtp_target_hidden);
+    --s->model->sequences; free(s->prefix);free(s->logits);
+    free(s->mtp_step_hidden);free(s->mtp_target_hidden);
     free(s);*out=NULL;return status;
 }
 static lie_status completed(lie_sequence *s,lie_status status,const int32_t *tokens,size_t count,lie_error *e) {
@@ -391,18 +389,19 @@ static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
     for(uint32_t i=0;i<draft_limit;++i) {
         const int32_t input_token=i?proposals[i-1]:s->prefix[s->tokens-1];
         const float *input_hidden=i?s->mtp_step_hidden:NULL;
+        int32_t proposed=-1;
         status=lie_glm53_session_mtp_step(s->session,input_token,input_hidden,
-            input_hidden?GLM53_HIDDEN:0,s->mtp_step_logits,GLM53_VOCAB,
-            s->mtp_step_hidden,GLM53_HIDDEN,e);
+            input_hidden?GLM53_HIDDEN:0,&proposed,s->mtp_step_hidden,
+            GLM53_HIDDEN,e);
         if(status!=LIE_OK)goto failed;
-        proposals[i]=greedy_token(s->mtp_step_logits,vocab);
+        proposals[i]=proposed;
         draft_count=i+1u;
         if(lie_glm53_is_stop(s->model->weights,(uint32_t)proposals[i]))break;
     }
 
     if(draft_count) {
-        status=lie_glm53_session_prefill_mtp_capture(s->session,proposals,draft_count,
-            s->mtp_target_logits,(size_t)draft_count*vocab,s->mtp_target_hidden,
+        status=lie_glm53_session_prefill_mtp_verify(s->session,proposals,draft_count,
+            s->mtp_target_tokens,LIE_GLM53_MTP_MAX_DRAFT,s->mtp_target_hidden,
             (size_t)draft_count*GLM53_HIDDEN,e);
         if(status!=LIE_OK)goto failed;
         result.drafted=draft_count;
@@ -414,9 +413,8 @@ static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
     int mismatch=0;
     if(draft_count) {
         for(uint32_t i=0;i<draft_count;++i) {
-            const float *target_logits=i?
-                s->mtp_target_logits+(size_t)(i-1u)*vocab:s->logits;
-            const int32_t target_best=greedy_token(target_logits,vocab);
+            const int32_t target_best=i?s->mtp_target_tokens[i-1u]:
+                greedy_token(s->logits,vocab);
             if(target_best!=proposals[i]) {
                 extra_token=target_best;mismatch=1;
                 if(lie_glm53_is_stop(s->model->weights,(uint32_t)target_best))stop=1;
@@ -430,9 +428,8 @@ static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
         }
     }
     if(!mismatch && !stop && accepted==draft_count) {
-        const float *bonus_logits=draft_count?
-            s->mtp_target_logits+(size_t)(draft_count-1u)*vocab:s->logits;
-        extra_token=greedy_token(bonus_logits,vocab);
+        extra_token=draft_count?s->mtp_target_tokens[draft_count-1u]:
+            greedy_token(s->logits,vocab);
         if(lie_glm53_is_stop(s->model->weights,(uint32_t)extra_token))stop=1;
     }
     result.accepted=accepted;
@@ -444,18 +441,14 @@ static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
                 (void)lie_glm53_session_mtp_reconcile_verified(s->session,NULL,0,NULL,0,NULL);
             goto failed;
         }
-        if(accepted)memcpy(s->logits,
-            s->mtp_target_logits+(size_t)(accepted-1u)*vocab,
-            (size_t)vocab*sizeof(*s->logits));
     }
 
     if(extra_token>=0 && !stop) {
         status=lie_glm53_session_prefill_mtp_capture(s->session,&extra_token,1,
-            s->mtp_step_logits,vocab,s->mtp_target_hidden+(size_t)accepted*GLM53_HIDDEN,
+            s->logits,vocab,s->mtp_target_hidden+(size_t)accepted*GLM53_HIDDEN,
             (size_t)(LIE_GLM53_MTP_MAX_DRAFT+1u-accepted)*GLM53_HIDDEN,e);
         if(status==LIE_OK)status=lie_glm53_session_mtp_commit_prefix(s->session,1,e);
         if(status!=LIE_OK)goto failed;
-        memcpy(s->logits,s->mtp_step_logits,(size_t)vocab*sizeof(*s->logits));
         result.tokens[result.emitted++]=extra_token;
     }
     result.stop=(uint32_t)stop;

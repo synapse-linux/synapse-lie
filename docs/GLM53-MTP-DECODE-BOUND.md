@@ -3,10 +3,11 @@
 
 Current status, 2026-10-10: the historical inventory below predates the
 implemented layer45 predictor and target/predictor transactions. The source
-now compiles and `LIE_GLM53_MTP` connects its explicit admission through the
-existing benchmark CLI and core worker. The previous benchmark had forced
-MTP OFF even with the provider ABI present. CPU build-info confirms the
-connection; no original-model MTP performance or quality is claimed.
+compiles and `LIE_GLM53_MTP` connects explicit admission through the existing
+benchmark CLI and core worker. Two original-Q2 C1 screens at 2K found no MTP
+decode gain; GPU-side greedy reduction lowered host transfer volume but did
+not change decode throughput materially. Keep MTP opt-in. These runs are
+performance observations, not quality qualification.
 [Current roadmap and measured AR composition](GLM53-KYOJIN-PORT-ROADMAP.md).
 
 This is an offline catalog and execution-contract audit. It neither executes
@@ -18,7 +19,7 @@ does not measure a kernel or an MTP speedup.
 [LIE same-window result](../config/glm53-lossless-rate-157-r3-results.json),
 [Kyojin method and rates](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/doc/benchmarks.md).
 
-## Original weights are present; execution is absent
+## Original weights and predictor execution
 
 The original catalog fixture has 29 tensors in embedded layer 45, totaling
 **2,276,813,952 bytes (2.120 GiB)**. They are included in the full mapped
@@ -36,12 +37,11 @@ original encoded formats:
 | BF16 (30) | 6 | 82,052,096 |
 
 The existing HIP numerical readers cover these types, but the MTP layer is
-not a 46th trunk step. Session setup binds its views, and an explicit MTP open
-allocates a separate predictor DSA frontier. Session source now includes the
-layer-45 forward, prompt-cache priming and transactional predictor state; the
-provider still iterates only layers 0–44 and returns `LIE_UNSUPPORTED` for the
-MTP ABI. Weight-format compatibility therefore does not constitute a completed
-serving implementation. [Catalog fixture](../tests/data/glm53-tensors.json),
+not a 46th trunk step. An explicit MTP open allocates a separate predictor DSA
+frontier. Session source includes layer-45 forward, prompt-cache priming and
+transactional predictor state; the benchmark worker now admits it through an
+explicit opt-in and otherwise retains ordinary AR. This is a connected
+experimental path, not a promoted decode optimization. [Catalog fixture](../tests/data/glm53-tensors.json),
 [session](../src/models/glm53/session.c),
 [capability stubs](../src/models/glm53/capabilities.c),
 [retained C17 MTP ABI pin](../config/glm53-lie-bench-source.json)
@@ -55,9 +55,11 @@ rows on the GPU and primes layer 45's DSA latent/index cache in each existing
 prompt chunk. One carry vector bridges chunk boundaries; the final prompt
 token/hidden pair remains pending for the first predictor step, matching
 Kyojin's cache frontier. The prompt hidden sequence never crosses to host
-memory. MTP target capture evaluates shared
-output norm/head rows for up to three proposed tokens and returns each
-position's target logits and post-output-norm hidden state. The one-position
+memory. MTP target verification evaluates shared
+output norm/head rows for up to three proposed tokens. The current executor
+uses a GPU greedy reduction to return each target token ID and transfers the
+post-output-norm hidden rows for predictor reconciliation; the session's full
+logit capture entry point remains available to callers that need it. The one-position
 predictor applies `enorm`/`hnorm`, concatenation, `eh_proj`, layer-45 DSA/MoE
 and the shared half-rounded output norm/head.
 
@@ -68,24 +70,26 @@ accepted target prefix. The append-only DSA latent and pool rows beyond the
 published position remain invisible and are overwritten on replay. The exact
 checkpoint allocation is 152,678,400 bytes (145.606 MiB); the source-level
 copy set excludes transient mHC scratch. Target capture adds 1,907,712 GPU
-bytes and 1,907,712 host bytes for row outputs. At 128K, the predictor adds
+bytes and 1,907,712 host bytes for row outputs in the original full-logit
+capture design; the executor's current ID-only verification avoids that
+host-logit staging. At 128K, the predictor adds
 142,610,432 GPU bytes for its DSA frontier, 4,096 bytes for rolling-tail
 rollback, 32,768 bytes for prompt carry plus the deferred row, and 635,904
 host bytes for one-step output staging. Total added host staging is 2,543,616
-bytes. These are source
-allocation sizes, not measured memory fit or copy bandwidth; MTP admission
-memory reporting is not yet connected.
+bytes. These are source allocation sizes, not measured memory fit or copy
+bandwidth. MTP memory reporting is connected, but no high-context MTP fit has
+been measured.
 
 The session source now has explicit predictor draft begin, abort and
 accepted-input-prefix commit. Commit restores the saved rolling tail and
 frontier, then primes only caller-aligned accepted rows through the cache-only
 DSA path; it does not rerun predictor MoE. The target transaction separately
-restores/replays accepted target tokens. This source bundle remains uncompiled
-and is not provider-connected. C17 MTP burst orchestration, admission memory
-reporting, stop/cancel publication and benchmark integration remain absent; a
-stub or serial draft loop is not a completed MTP implementation. The retained
-C17 ABI already represents a completed target-verified burst and
-accepted/drafted counts.
+restores/replays accepted target tokens. C17 burst orchestration,
+stop/cancel publication and benchmark integration are connected and compile.
+The host contract fixture covers full acceptance, partial acceptance, stop and
+cancellation; it does not validate device-state replay. Original-model
+measurements remain one-shot performance screens and do not qualify output
+quality.
 [Current prefill](../src/models/glm53/prefill.inc),
 [C17 MTP ABI pin](../config/glm53-lie-bench-source.json).
 
@@ -109,8 +113,8 @@ scratch. It also allocates 1,907,712 GPU bytes for target row outputs and
 does not include MTP predictor state, per-draft predictor workspaces or the
 layer-45 frontier. The append-only DSA latent/pool rows beyond the published
 frontier are hidden by position and overwritten during accepted-prefix replay.
-The checkpoint source is uncompiled; memory fit and copy bandwidth remain
-unmeasured.
+The checkpoint copy size is source-derived; memory fit and copy bandwidth
+remain unmeasured.
 
 Layer 45 is a DSA layer. If its predictor state uses the current DSA latent,
 pool and tail representation, its **own** capacity would add 142,610,432
@@ -133,12 +137,17 @@ using LIE's one saved rate, not Kyojin acceptance measurements. Different
 weights, request timing and verification geometry make a direct attribution
 invalid.
 
-The target-capture, layer-45 forward, GPU prompt-cache priming and both
-accepted-prefix source paths are now present but uncompiled and
-provider-unconnected. The next implementation gate is C17 MTP burst
-orchestration and admission accounting. Report draft acceptance, target-pass
-width, memory peak and rate separately; preserve plain AR as an unchanged
-fallback and retain the canonical plain PP/TG comparison as a distinct series.
+The target-capture, layer-45 forward, GPU prompt-cache priming, accepted-prefix
+transactions and GPU argmax path are compiled and connected to the benchmark
+worker. The `.155` screen measured 157 drafted/75 accepted over53 calls at
+TG4.945 tok/s; the saved same-composition AR sample is10.431 tok/s. Target
+verification still snapshots roughly145.6 MiB and replays the accepted KDA
+prefix after partial acceptance. The next implementation gate is an explicit
+phase profile and a bounded way to keep accepted target state without replay;
+do not add one full KDA snapshot per draft position without measuring memory
+and copy costs. Report acceptance, target-pass width, memory peak and rate
+separately; preserve plain AR as the unchanged fallback and keep its canonical
+PP/TG series separate.
 
 Reproduce the catalog and frontier arithmetic from the read-only fixture and
 `session.c`; no model payload or GPU is needed. Input SHA256s at this audit:

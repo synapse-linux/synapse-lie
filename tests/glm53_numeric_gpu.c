@@ -458,6 +458,36 @@ static void hc_full_comparison(void) {
     bf16_batch_projection_lengths(4096,32,ts,1,2048);
     bf16_batch_projection_lengths(1536,4096,ts,1,2048);
 }
+static void greedy_argmax_cases(void) {
+    enum { WIDTH=154880,ROWS=4 };
+    const uint32_t width=WIDTH,rows=ROWS;
+    float *host=malloc((size_t)width*rows*sizeof(*host));
+    CHECK(host!=NULL);
+    for(uint32_t i=0;i<width;++i) {
+        host[i]=-1.0f;
+        host[width+i]=(float)i;
+        host[2*width+i]=-3.0f;
+        host[3*width+i]=2.0f;
+    }
+    host[17]=9.0f;host[256]=9.0f; /* tie must keep the lowest token ID */
+    host[3*width+5]=NAN;          /* any non-finite logit must be reported */
+    host[2*width+90]=-2.0f;host[2*width+3]=-2.0f;
+    lie_glm53_gpu_buffer *logits=alloc((size_t)width*rows*sizeof(*host),host);
+    lie_glm53_gpu_buffer *result=alloc(rows*2*sizeof(int32_t),NULL);
+    lie_glm53_gpu_buffer *small=alloc(sizeof(int32_t),NULL);
+    int32_t actual[ROWS*2]={0};
+    CHECK(lie_glm53_gpu_argmax(gpu,result,logits,width,rows,&error)==LIE_OK);
+    CHECK(lie_glm53_gpu_read(gpu,result,actual,sizeof(actual),&error)==LIE_OK);
+    CHECK(actual[0]==17&&actual[1]==0);
+    CHECK(actual[2]==width-1&&actual[3]==0);
+    CHECK(actual[4]==3&&actual[5]==0);
+    CHECK(actual[6]==0&&actual[7]==1);
+    CHECK(lie_glm53_gpu_argmax(gpu,small,logits,width,rows,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_argmax(gpu,result,logits,0,rows,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_argmax(gpu,result,logits,width,0,&error)==LIE_INVALID);
+    CHECK(lie_glm53_gpu_argmax(gpu,logits,logits,width,rows,&error)==LIE_INVALID);
+    free(host);
+}
 /* Prepared synthetic direct-projection comparison only. No benchmark, model
  * forward or CTest GPU admission. All arrays/red zones compare to the original
  * separately launched matrix body; sampled FP64 dots are an additional check. */
@@ -553,11 +583,12 @@ int main(int argc,char **argv) {
     int mmq_only=argc==2 && !strcmp(argv[1],"--mmq-only");
     int direct_only=argc==2 && !strcmp(argv[1],"--direct-batch-only");
     int hc_only=argc==2 && !strcmp(argv[1],"--hc-batch-only");
+    int argmax_only=argc==2 && !strcmp(argv[1],"--argmax-only");
     int scopes_only=argc==2 && !strcmp(argv[1],"--scopes-only");
     int q2_down_only=argc==2 && !strcmp(argv[1],"--qwen-q2-down");
     int flash_extra=argc==2 && !strcmp(argv[1],"--qwen-flash-extra");
     int qwen_only=flash_extra || q2_down_only || (argc==2 && !strcmp(argv[1],"--qwen-only"));
-    CHECK(argc==1 || qwen_only || scopes_only || hc_only || direct_only || mmq_only || decode_only || decode_heads_only || lowrank_only || hc_full_only || full_index>=0 || routed_grid_only || compact_only || dense_only || dense_wide_only || mha_only || latent_only || hc_decode_only);
+    CHECK(argc==1 || qwen_only || scopes_only || hc_only || argmax_only || direct_only || mmq_only || decode_only || decode_heads_only || lowrank_only || hc_full_only || full_index>=0 || routed_grid_only || compact_only || dense_only || dense_wide_only || mha_only || latent_only || hc_decode_only);
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
     if(hc_decode_only)hc_decode_comparison();
     else if(latent_only)latent_comparisons();
@@ -579,6 +610,7 @@ int main(int argc,char **argv) {
         direct_batch_projection(0,256,13);
     }
     else if(hc_only)hc_batch_composition();
+    else if(argmax_only)greedy_argmax_cases();
     else if(scopes_only)submission_scopes();
     else {
         projections(qwen_only,q2_down_only,flash_extra);
@@ -596,7 +628,7 @@ int main(int argc,char **argv) {
             hc_decode_reference_seconds,hc_decode_candidate_seconds);
         return 0;
     }
-    if(!qwen_only && !scopes_only && !hc_only && !direct_only && !mmq_only && !decode_only && !decode_heads_only && !lowrank_only && !hc_full_only && full_index<0 && !routed_grid_only && !compact_only && !dense_only && !dense_wide_only && !mha_only && !latent_only)
+    if(!qwen_only && !scopes_only && !hc_only && !argmax_only && !direct_only && !mmq_only && !decode_only && !decode_heads_only && !lowrank_only && !hc_full_only && full_index<0 && !routed_grid_only && !compact_only && !dense_only && !dense_wide_only && !mha_only && !latent_only)
         CHECK(munmap(registered_host,registered_bytes)==0);
     if(latent_only) {
         printf("{\"checks\":%zu,\"sparse_prefill\":true,\"cases\":4,\"FP64_checks\":%zu,"
@@ -604,6 +636,12 @@ int main(int argc,char **argv) {
             "\"original_model\":false,\"quality_qualified\":false,\"pass\":%s}\n",
             checks,latent_fp64_checks,peak,latent_outside,latent_query_rounding_peak,latent_outside?"false":"true");
         return latent_outside?1:0;
+    }
+    if(argmax_only) {
+        printf("{\"checks\":%zu,\"greedy_argmax\":true,\"rows\":4,\"width\":154880,"
+            "\"lowest_index_tie\":true,\"nonfinite_reported\":true,"
+            "\"original_model\":false,\"pass\":true}\n",checks);
+        return 0;
     }
     if(mha_only) {
         printf("{\"checks\":%zu,\"dense_mha\":true,\"cases\":4,\"max_abs_error\":%.17g,"

@@ -113,13 +113,13 @@ lie_status lie_glm53_session_mtp_draft_begin(lie_glm53_session *s,lie_error *e){
     s->predictor_checkpoint=s->predictor_position;mtp_step_count=0;return LIE_OK;
 }
 lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
-    const float *input_hidden,size_t input_hidden_count,float *logits,
-    size_t logits_capacity,float *output_hidden,size_t output_hidden_count,lie_error *e){
-    (void)e;CHECK(s&&s->predictor_active&&logits&&output_hidden);
-    CHECK(logits_capacity==154880&&output_hidden_count==4096);
+    const float *input_hidden,size_t input_hidden_count,int32_t *next_token,
+    float *output_hidden,size_t output_hidden_count,lie_error *e){
+    (void)e;CHECK(s&&s->predictor_active&&next_token&&output_hidden);
+    CHECK(output_hidden_count==4096);
     if(!mtp_step_count){CHECK(!input_hidden&&!input_hidden_count&&s->pending_valid&&token==s->pending_token);}
     else CHECK(input_hidden&&input_hidden_count>=4096&&token==mtp_proposals[mtp_step_count-1]);
-    mtp_set_logits(logits,logits_capacity,mtp_proposals[mtp_step_count]);
+    *next_token=mtp_proposals[mtp_step_count];
     for(size_t i=0;i<output_hidden_count;++i)output_hidden[i]=(float)(mtp_step_count+1u);
     s->pending_valid=0;++s->predictor_position;++mtp_step_count;return LIE_OK;
 }
@@ -132,6 +132,19 @@ lie_status lie_glm53_session_prefill_mtp_capture(lie_glm53_session *s,
     for(size_t row=0;row<count;++row){
         int32_t best=count==1?mtp_extra_after:mtp_target_after[row];
         mtp_set_logits(position_logits+row*8,8,best);
+        for(size_t i=0;i<4096;++i)target_hidden[row*4096+i]=(float)(tokens[row]+10);
+    }
+    s->position+=(unsigned)count;++mtp_capture_count;return LIE_OK;
+}
+lie_status lie_glm53_session_prefill_mtp_verify(lie_glm53_session *s,
+    const int32_t *tokens,size_t count,int32_t *target_tokens,
+    size_t target_token_capacity,float *target_hidden,size_t hidden_capacity,
+    lie_error *e){
+    (void)e;CHECK(s&&s->mtp&&tokens&&count&&target_tokens&&target_hidden);
+    CHECK(!s->target_pending&&target_token_capacity>=count&&hidden_capacity>=count*4096);
+    s->target_checkpoint=s->position;s->target_pending=(unsigned)count;
+    for(size_t row=0;row<count;++row){
+        target_tokens[row]=mtp_target_after[row];
         for(size_t i=0;i<4096;++i)target_hidden[row*4096+i]=(float)(tokens[row]+10);
     }
     s->position+=(unsigned)count;++mtp_capture_count;return LIE_OK;

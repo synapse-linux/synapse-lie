@@ -58,6 +58,12 @@ lie_status lie_glm53_session_prefill_mtp_capture(lie_glm53_session *,
     const int32_t *tokens,size_t count,float *position_logits,
     size_t logits_capacity,float *target_hidden,size_t hidden_capacity,
     lie_error *);
+/* MTP verification variant: reduces each target logit row on the GPU and
+ * returns only its deterministic greedy token ID plus target hidden rows. */
+lie_status lie_glm53_session_prefill_mtp_verify(lie_glm53_session *,
+    const int32_t *tokens,size_t count,int32_t *target_tokens,
+    size_t target_token_capacity,float *target_hidden,size_t hidden_capacity,
+    lie_error *);
 /* Commit the accepted target prefix after MTP capture. A partial or empty
  * prefix restores KDA state and the DSA rolling tail, then replays only the
  * accepted target tokens. */
@@ -90,15 +96,14 @@ lie_status lie_glm53_session_mtp_reconcile_verified(lie_glm53_session *,
 /* Discard all predictor cache writes made by the current draft burst. */
 lie_status lie_glm53_session_mtp_abort_draft(lie_glm53_session *,lie_error *);
 /* One embedded layer-45 predictor position. Consumes the token embedding and
- * supplied target/predictor hidden row, returns its post-shared-head-norm
- * hidden row plus shared-head logits, and advances only the predictor DSA
+ * supplied target/predictor hidden row, returns the deterministic greedy token
+ * and post-shared-head-norm hidden row, and advances only the predictor DSA
  * frontier. It is valid only inside an explicit draft transaction. A NULL
  * input_hidden consumes the withheld final prompt row, once, and token must
  * match that row; later positions supply the preceding predictor hidden row. */
 lie_status lie_glm53_session_mtp_step(lie_glm53_session *,int32_t token,
-    const float *input_hidden,size_t input_hidden_count,float *logits,
-    size_t logits_capacity,float *output_hidden,size_t output_hidden_count,
-    lie_error *);
+    const float *input_hidden,size_t input_hidden_count,int32_t *next_token,
+    float *output_hidden,size_t output_hidden_count,lie_error *);
 uint32_t lie_glm53_session_position(const lie_glm53_session *);
 /* The only cross-thread operation; close/step remain on the opening thread.
  * Cancellation is observed between layers. Admitted device work drains before

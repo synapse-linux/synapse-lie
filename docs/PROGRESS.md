@@ -9559,3 +9559,28 @@ Strong closure passed on `.155`; `.157` was not used. The initial CMake
 configure exposed a stale adaptive-tile cache flag, forced off before rebuilding
 in the existing directory; an initial AR-only review-command invocation used
 the wrong CLI form and read no data. [Plan, raw run, closure and rates](../config/glm53-kyojin-mtp-core2k-155-20261010-r1-results.json).
+
+### GLM Kyojin MTP GPU argmax follow-up — 2026-10-10 UTC
+
+Moved greedy selection for MTP draft logits and batched target-verification
+rows onto a deterministic HIP reduction, returning token IDs rather than
+copying full 154,880-element F32 rows to the host. The four-row synthetic
+operator fixture passed on `.155`, including lowest-ID tie behavior and
+non-finite reporting. The original-Q2 2K/C1/TG128 follow-up exited0 with
+157 drafted/75 accepted over53 decode calls: PP352.46, TG4.945 tok/s,
+first-token11.66s and total39.66s. The saved same-composition AR sample is
+PP362.91/TG10.431, first-token11.11s and total26.10s. Against the first MTP
+sample, decode rate changed−1.75%; against AR it is52.59% slower. The lower
+host transfer volume therefore has no demonstrated decode benefit in this
+screen. Keep it as a functional MTP path improvement, not a performance win;
+MTP remains opt-in.
+
+The stronger source-level cost is still target rollback: partial acceptance
+restores the 34 KDA convolution/recurrent frontiers and 11 DSA tails (145.606
+MiB checkpoint allocation) then recomputes the accepted target prefix. One
+snapshot per proposal would consume hundreds of MiB, so this needs a bounded
+design and phase attribution before another MTP model run. Kyojin's fused
+catch-up concerns predictor-cache maintenance and does not remove target-side
+KDA replay. The MTP decode boundary and ordered roadmap now record this
+distinction. Strong closure passed for both `.155` runs; `.157` was not used.
+[Raw runs, plans, closures and arithmetic](../config/glm53-kyojin-mtp-core2k-155-20261010-r2-results.json).

@@ -55,16 +55,25 @@ from26.10 to42.03s. This is a single MTP screen against the saved AR run, not an
 interleaved/statistical pair, but it gives no evidence of an MTP speedup and
 does not belong in the performance composition yet. Different greedy output
 IDs remain a diagnostic only; they did not gate rate collection. The next MTP
-work is the accepted-prefix transaction: `prefill_mtp_capture` evaluates all
-draft rows, then `mtp_commit_prefix` restores the trunk checkpoint and runs the
-accepted prefix again whenever acceptance is partial. `mtp_reconcile_verified`
-also restores and rebuilds the predictor frontier. These are concrete extra
-execution paths visible in source, but the current run has no phase timers, so
-their time share is not known. Review whether DSA append state can be retired
-by frontier while only compact KDA recurrent state is snapshotted; add bounded
-per-proposal state only if its memory fits. Change this transaction before
-another MTP model run, and keep the measured AR path as the baseline.
-[Raw run, plan, closure and derived rates](../config/glm53-kyojin-mtp-core2k-155-20261010-r1-results.json).
+work reduced logit readback by adding a GPU greedy-argmax operator for draft
+and batched verification rows. The original-model follow-up measured
+PP352.46/TG4.945, first token11.66s and total39.66s: PP was close to the saved
+AR sample, while TG was52.59% lower and total time52.00% higher. Against the
+first MTP screen, TG changed −1.75%; this single observation does not establish
+a speedup. The operator fixture passed on `.155` for four full-vocabulary
+rows, tie-breaking and invalid-logit reporting. The smaller D2H transfer is
+therefore implemented and measured, but it did not remove the dominant cost.
+
+Source review points next to target verification: partial acceptance restores
+the KDA convolution/recurrent frontier and replays the accepted target prefix.
+The recurrent checkpoint is about136 MiB; saving one copy per proposal would
+add hundreds of MiB, and its bandwidth has not been measured. Kyojin's fused
+catch-up mechanism applies to predictor cache maintenance and cannot eliminate
+this target replay. Do not spend another MTP model run on either idea until a
+bounded implementation avoids the trunk replay or phase timing demonstrates
+that another cost dominates. Keep MTP opt-in and the measured AR path as the
+performance baseline. Output-token differences remain diagnostic only.
+[Both MTP plans, raw runs, closures and derived rates](../config/glm53-kyojin-mtp-core2k-155-20261010-r2-results.json).
 
 Reproduce the current candidate with the existing pinned dependencies:
 
@@ -348,7 +357,7 @@ wave ON and reproduces the measured executable byte-for-byte.
 | DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep score/refinement policies independently selectable; retain split-key as a measured alternative, and compose the default wave scorer with selected prefill imports before final integration/task evaluation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
 | mHC / residual operations | Owned graph and decode numerical ports connected | Fold only remaining demonstrated adjacent work while preserving the original weights and phase policy. |
-| GLM MTP | Original embedded layer45, target capture/replay, GPU-side shifted-prompt cache priming, one-position predictor forward, verified greedy burst/correction/bonus and predictor reconciliation are source-connected to the existing ABI | First original-model C1 screen completed at2K: PP−32.17%, TG−51.75%, total time+61.05% versus the saved same-composition AR sample. One shot only; no speedup demonstrated. Keep opt-in and profile verify/replay work before spending another model run. |
+| GLM MTP | Original embedded layer45, target capture/replay, GPU-side shifted-prompt cache priming, one-position predictor forward, verified greedy burst/correction/bonus and predictor reconciliation are source-connected to the existing ABI; draft and verification greedy reductions run on GPU | Two original-model C1 screens at2K show no TG benefit over the saved AR sample. Moving argmax off-host reduced transfer volume but TG was4.945 tok/s versus10.431 AR; target-state restore/replay remains the larger source-level cost. Keep opt-in; require a no-replay design or phase attribution before another MTP model run. |
 
 The starting KDA finding is verified from the **actual saved build and link
 commands**: the pre-KDA combined candidate uses the BF16/router session compiled with

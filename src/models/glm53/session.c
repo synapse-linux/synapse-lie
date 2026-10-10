@@ -43,7 +43,8 @@ struct lie_glm53_session {
     buffer *latent[LIE_GLM53_TRUNK],*pool[LIE_GLM53_TRUNK],*tail[LIE_GLM53_TRUNK];
     buffer *mtp_latent,*mtp_pool,*mtp_tail,*mtp_predictor_checkpoint_tail,*mtp_carry;
     buffer *mtp_pending_hidden;
-    float *mtp_step_logits,*mtp_step_hidden;
+    buffer *mtp_argmax;
+    float *mtp_step_hidden;
     uint32_t mtp_position,mtp_predictor_checkpoint_position;
     int mtp_predictor_checkpoint_active,mtp_predictor_checkpoint_pending_valid;
     int mtp_pending_valid;
@@ -92,7 +93,6 @@ lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
     if(!pthread_equal(s->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
     lie_status status=lie_glm53_gpu_close(&s->gpu,e);
     lie_gguf_payload_close(&s->payload);
-    free(s->mtp_step_logits);
     free(s->mtp_step_hidden);
 #if LIE_GLM53_BATCH_PREFILL
     free(s->pending_logits);
@@ -154,10 +154,10 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
         ALLOC(mtp_predictor_checkpoint_tail,2*4*128*4);
         ALLOC(mtp_carry,4096*4);
         ALLOC(mtp_pending_hidden,4096*4);
+        ALLOC(mtp_argmax,LIE_GLM53_MTP_MAX_DRAFT*2*4);
         if(status==LIE_OK) {
-            s->mtp_step_logits=malloc(154880*sizeof(float));
             s->mtp_step_hidden=malloc(4096*sizeof(float));
-            if(!s->mtp_step_logits || !s->mtp_step_hidden)
+            if(!s->mtp_step_hidden)
                 status=fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM MTP step staging");
         }
     }
@@ -471,10 +471,9 @@ static lie_status feed_forward(lie_glm53_session *s,unsigned layer,lie_error *e)
 }
 #undef DO
 lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
-    const float *input_hidden,size_t input_hidden_count,float *logits,
-    size_t logits_capacity,float *output_hidden,size_t output_hidden_count,
-    lie_error *e) {
-    if(!s || token<0 || token>=154880 || !logits || !output_hidden)
+    const float *input_hidden,size_t input_hidden_count,int32_t *next_token,
+    float *output_hidden,size_t output_hidden_count,lie_error *e) {
+    if(!s || token<0 || token>=154880 || !next_token || !output_hidden)
         return fail(e,LIE_INVALID,"Invalid GLM MTP step input");
     if(!pthread_equal(s->owner,pthread_self()))
         return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
@@ -484,7 +483,7 @@ lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
         return fail(e,LIE_INVALID,"GLM MTP predictor draft transaction is not active");
     if((input_hidden && input_hidden_count<4096) ||
        (!input_hidden && (!s->mtp_pending_valid || input_hidden_count)) ||
-       output_hidden_count<4096 || logits_capacity<154880)
+       output_hidden_count<4096)
         return fail(e,LIE_BUFFER_SMALL,"GLM MTP step buffers are too small");
     if(s->mtp_pending_valid && token!=s->mtp_pending_token)
         return fail(e,LIE_INVALID,"GLM MTP step token does not match the pending prompt row");
@@ -494,10 +493,10 @@ lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
     if(s->mtp_checkpoint_active)
         return fail(e,LIE_INVALID,"GLM MTP accepted-prefix decision is pending");
 #endif
-    const size_t logits_bytes=154880*sizeof(float),hidden_bytes=4096*sizeof(float);
-    uintptr_t logits_begin=(uintptr_t)logits,hidden_begin=(uintptr_t)output_hidden;
-    if(logits_begin>UINTPTR_MAX-logits_bytes || hidden_begin>UINTPTR_MAX-hidden_bytes ||
-       (logits_begin<hidden_begin+hidden_bytes && hidden_begin<logits_begin+logits_bytes))
+    const size_t hidden_bytes=4096*sizeof(float);
+    uintptr_t token_begin=(uintptr_t)next_token,hidden_begin=(uintptr_t)output_hidden;
+    if(token_begin>UINTPTR_MAX-sizeof(*next_token) || hidden_begin>UINTPTR_MAX-hidden_bytes ||
+       (token_begin<hidden_begin+hidden_bytes && hidden_begin<token_begin+sizeof(*next_token)))
         return fail(e,LIE_INVALID,"GLM MTP step outputs overlap");
     for(size_t i=0;input_hidden && i<4096;++i)if(!isfinite(input_hidden[i]))
         return fail(e,LIE_INVALID,"GLM MTP input hidden state is non-finite");
@@ -544,6 +543,8 @@ lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
     if(status==LIE_OK)status=lie_glm53_gpu_round_half(s->gpu,s->norm,4096,e);
     if(status==LIE_OK)status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,
         s->logits,s->norm,0,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_argmax(s->gpu,s->mtp_argmax,
+        s->logits,154880,1,e);
     if(submitted_scope) {
         lie_status drained=lie_glm53_gpu_scope_end(s->gpu,status==LIE_OK?e:NULL);
         if(status==LIE_OK)status=drained;
@@ -559,14 +560,13 @@ lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
     if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
     if(status==LIE_OK && atomic_load_explicit(&s->cancelled,memory_order_acquire))
         status=fail(e,LIE_CANCELLED,"GLM session cancelled before MTP publication");
-    if(status==LIE_OK)status=lie_glm53_gpu_read(s->gpu,s->logits,
-        s->mtp_step_logits,logits_bytes,e);
+    int32_t greedy[2]={-1,1};
+    if(status==LIE_OK)status=lie_glm53_gpu_read(s->gpu,s->mtp_argmax,
+        greedy,sizeof(greedy),e);
     if(status==LIE_OK)status=lie_glm53_gpu_read(s->gpu,s->norm,
         s->mtp_step_hidden,hidden_bytes,e);
-    if(status==LIE_OK)for(size_t i=0;i<154880;++i)
-        if(!isfinite(s->mtp_step_logits[i])) {
-            status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM MTP logits");break;
-        }
+    if(status==LIE_OK && (greedy[1] || greedy[0]<0 || greedy[0]>=154880))
+        status=fail(e,LIE_BACKEND_FAILED,"Invalid or non-finite GLM MTP logits");
     if(status==LIE_OK)for(size_t i=0;i<4096;++i)
         if(!isfinite(s->mtp_step_hidden[i])) {
             status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM MTP hidden state");break;
@@ -576,7 +576,7 @@ lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
         status=fail(e,LIE_CANCELLED,"GLM session cancelled before MTP publication");
     s->phase=previous_phase;
     if(status!=LIE_OK) {s->failed=1;return status;}
-    memcpy(logits,s->mtp_step_logits,logits_bytes);
+    *next_token=greedy[0];
     memcpy(output_hidden,s->mtp_step_hidden,hidden_bytes);
     s->mtp_pending_valid=0;
     ++s->mtp_position;
@@ -903,8 +903,8 @@ lie_status lie_glm53_session_prefill(lie_glm53_session *s,const int32_t *tokens,
     for(size_t i=0;i<count;++i)if(tokens[i]<0 || tokens[i]>=154880)
         return fail(e,LIE_INVALID,"Invalid GLM prefill token");
 #if LIE_GLM53_BATCH_PREFILL
-    if(s->mtp_enabled)return prefill_batch(s,tokens,count,logits,NULL,NULL,1,e);
-    return prefill_batch(s,tokens,count,logits,NULL,NULL,0,e);
+    if(s->mtp_enabled)return prefill_batch(s,tokens,count,logits,NULL,NULL,NULL,1,e);
+    return prefill_batch(s,tokens,count,logits,NULL,NULL,NULL,0,e);
 #else
     if(s->mtp_enabled)
         return fail(e,LIE_UNSUPPORTED,"GLM MTP prefill requires batched projection support");
@@ -942,7 +942,7 @@ lie_status lie_glm53_session_prefill_mtp_capture(lie_glm53_session *s,
     if(s->mtp_checkpoint_active)return fail(e,LIE_INVALID,"GLM MTP accepted-prefix decision is pending");
     lie_status status=mtp_checkpoint_save(s,e);
     if(status!=LIE_OK)return status;
-    status=prefill_batch(s,tokens,count,s->pending_logits,position_logits,
+    status=prefill_batch(s,tokens,count,s->pending_logits,position_logits,NULL,
         target_hidden,0,e);
     if(status!=LIE_OK)return status;
     memcpy(s->mtp_pending_tokens,tokens,count*sizeof(*tokens));
@@ -952,6 +952,43 @@ lie_status lie_glm53_session_prefill_mtp_capture(lie_glm53_session *s,
 #else
     (void)logits_bytes;(void)hidden_bytes;
     return fail(e,LIE_UNSUPPORTED,"GLM MTP target capture requires batched prefill");
+#endif
+}
+lie_status lie_glm53_session_prefill_mtp_verify(lie_glm53_session *s,
+    const int32_t *tokens,size_t count,int32_t *target_tokens,
+    size_t target_token_capacity,float *target_hidden,size_t hidden_capacity,
+    lie_error *e) {
+    if(!s || !tokens || !count || !target_tokens || !target_hidden)
+        return fail(e,LIE_INVALID,"Invalid GLM MTP verification input");
+    if(!pthread_equal(s->owner,pthread_self()))
+        return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
+    if(s->failed)return fail(e,LIE_BACKEND_FAILED,"GLM session is poisoned");
+    if(!s->mtp_enabled)return fail(e,LIE_UNSUPPORTED,"GLM session was not admitted for MTP");
+    if(count>LIE_GLM53_MTP_MAX_DRAFT)
+        return fail(e,LIE_UNSUPPORTED,"GLM MTP target verification is limited to three proposals");
+    if(target_token_capacity<count || hidden_capacity<count*4096)
+        return fail(e,LIE_BUFFER_SMALL,"GLM MTP verification output is too small");
+    const size_t hidden_bytes=count*4096*sizeof(float);
+    uintptr_t token_begin=(uintptr_t)target_tokens,hidden_begin=(uintptr_t)target_hidden;
+    if(token_begin>UINTPTR_MAX-count*sizeof(*target_tokens) ||
+       hidden_begin>UINTPTR_MAX-hidden_bytes ||
+       (token_begin<hidden_begin+hidden_bytes && hidden_begin<token_begin+count*sizeof(*target_tokens)))
+        return fail(e,LIE_INVALID,"GLM MTP verification outputs overlap");
+    if(count>s->context-s->position)return fail(e,LIE_RESOURCE_LIMIT,"GLM MTP verification exceeds context");
+    for(size_t i=0;i<count;++i)if(tokens[i]<0 || tokens[i]>=154880)
+        return fail(e,LIE_INVALID,"Invalid GLM MTP target token");
+#if LIE_GLM53_BATCH_PREFILL
+    if(s->mtp_checkpoint_active)return fail(e,LIE_INVALID,"GLM MTP accepted-prefix decision is pending");
+    lie_status status=mtp_checkpoint_save(s,e);
+    if(status!=LIE_OK)return status;
+    status=prefill_batch(s,tokens,count,NULL,NULL,target_tokens,target_hidden,0,e);
+    if(status!=LIE_OK)return status;
+    memcpy(s->mtp_pending_tokens,tokens,count*sizeof(*tokens));
+    s->mtp_pending_count=(uint32_t)count;
+    s->mtp_checkpoint_active=1;
+    return LIE_OK;
+#else
+    return fail(e,LIE_UNSUPPORTED,"GLM MTP target verification requires batched prefill");
 #endif
 }
 lie_status lie_glm53_session_mtp_commit_prefix(lie_glm53_session *s,
@@ -979,7 +1016,7 @@ lie_status lie_glm53_session_mtp_commit_prefix(lie_glm53_session *s,
         restored=1;
         if(accepted) {
             status=prefill_batch(s,s->mtp_pending_tokens,accepted,
-                s->pending_logits,NULL,NULL,0,e);
+                s->pending_logits,NULL,NULL,NULL,0,e);
             if(status==LIE_OK)restored=0;
         }
     }

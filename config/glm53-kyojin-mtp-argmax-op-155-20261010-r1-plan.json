@@ -1,0 +1,44 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "run_id": "glm53-kyojin-mtp-argmax-op-155-20261010-r1",
+  "comparison_group": "glm53-kyojin-mtp-device-argmax-20261010-r1",
+  "arm": "greedy-argmax-operator-fixture",
+  "source_revision": "cc1ae2c4fabfb4edff526a5e122bba7a90c6e377",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "b7078e75a58366a938321cf69271889ed7c1a0339d7f9a45a76ded60dffdba3c",
+  "cpu_limit_celsius": 98,
+  "timeout_seconds": 120,
+  "command": [
+    ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+    "--argmax-only"
+  ],
+  "executable_sha256": "cfa0ac1789176fa601bf819ab477d44e273cce3a89963a9b8ffd92204b872d6c",
+  "models": {},
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "physical_prompt_tokens": 0,
+  "context_capacity": 0,
+  "chunk_tokens": 0,
+  "users": 1,
+  "greedy": true,
+  "output_limit": 0,
+  "cache": "off",
+  "warmups": 0,
+  "repetitions": 1,
+  "scope": "Synthetic-only HIP argmax fixture on reserved .155. Checks exact lowest-ID ties, 154880-wide F32 rows, all-negative values, non-finite reporting and invalid extents. No model file is opened and no model-forward or performance claim is made.",
+  "source": {
+    "src/models/glm53/gpu_internal.h": "9b4bede944fac8d15bd6db513f8e6e53c8bec143918d3a3355bd740686c4500c",
+    "src/models/glm53/numeric.hip.inc": "6a8a0eb305da1033a4e30ff383c7b59bdc272a712e9cc4f88ffc191cff3934e6",
+    "tests/glm53_numeric_gpu.c": "3bf72a599adfa35c8bae07c9618b56acdb1d5b5a53e0212dc25322480c92e52d",
+    ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu": "cfa0ac1789176fa601bf819ab477d44e273cce3a89963a9b8ffd92204b872d6c",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "tools/run-glm53-gpu-155.py": "ea61a0c37ff00aa0094a44e38a20c26deb2a8f062a7df896cc6c5d8e89e894cf",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73"
+  }
+}

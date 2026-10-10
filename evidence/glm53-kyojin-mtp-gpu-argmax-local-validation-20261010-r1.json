@@ -1,0 +1,37 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.local-validation.v1",
+  "date": "2026-10-10",
+  "worktree": "worktrees/glm53-flash-antirez",
+  "commands": [
+    {
+      "command": "cmake --build .deps/glm53-mmq-candidate --target synapse-lie-bench test_glm53_numeric_gpu test_glm53_executor_contract -j4",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir .deps/glm53-mmq-candidate -R '^glm53_executor_contract$' --output-on-failure",
+      "exit_code": 0,
+      "result": "1/1 passed"
+    },
+    {
+      "command": "cmake --build .deps/glm53-clang-asan-optimized --target test_glm53_executor_contract -j4",
+      "exit_code": 2,
+      "result": "This existing sanitizer tree had LIE_GLM53_BATCH_PREFILL=OFF, so the MTP-only fake fixture helpers became unused under -Werror. No test ran."
+    },
+    {
+      "command": "ctest --test-dir .deps/glm53-mtp-asan -R '^glm53_executor_contract$' --output-on-failure",
+      "exit_code": 8,
+      "result": "LeakSanitizer could not run under the sandbox ptrace environment."
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir .deps/glm53-mtp-asan -R '^glm53_executor_contract$' --output-on-failure",
+      "exit_code": 0,
+      "result": "1/1 passed with AddressSanitizer and UndefinedBehaviorSanitizer; leak detection disabled due to the environment failure above."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "original_model_gpu_runs": "See config/glm53-kyojin-mtp-core2k-155-20261010-r2-results.json; .155 strong closures passed; .157 unused."
+}
