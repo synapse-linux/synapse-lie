@@ -50,6 +50,9 @@ lie_status lie_glm53_gpu_scope_end(lie_glm53_gpu *, lie_error *);
 lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *, size_t, lie_glm53_gpu_buffer **, lie_error *);
 lie_status lie_glm53_gpu_write(lie_glm53_gpu *, lie_glm53_gpu_buffer *, const void *, size_t, lie_error *);
 lie_status lie_glm53_gpu_read(lie_glm53_gpu *, const lie_glm53_gpu_buffer *, void *, size_t, lie_error *);
+/* Enqueue D2H within an active scope. The host destination is valid only after
+ * scope_end; callers retain it and the source buffer until then. */
+lie_status lie_glm53_gpu_read_deferred(lie_glm53_gpu *, const lie_glm53_gpu_buffer *, void *, size_t, lie_error *);
 /* Borrowed subrange of an owned allocation. Shares its lifetime; no new device
  * allocation. Read-only mapped weights cannot be used as mutable output. */
 lie_status lie_glm53_gpu_view(lie_glm53_gpu *, lie_glm53_gpu_buffer *, size_t, size_t,

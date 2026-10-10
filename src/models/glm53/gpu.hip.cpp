@@ -133,6 +133,14 @@ extern "C" lie_status lie_glm53_gpu_write(lie_glm53_gpu *g, lie_glm53_gpu_buffer
 extern "C" lie_status lie_glm53_gpu_read(lie_glm53_gpu *g, const lie_glm53_gpu_buffer *b, void *p, size_t n, lie_error *e) {
     return transfer(g,b,p,n,false,e);
 }
+extern "C" lie_status lie_glm53_gpu_read_deferred(lie_glm53_gpu *g,
+    const lie_glm53_gpu_buffer *b,void *p,size_t n,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    if(!g->submission_scope || !b || b->owner!=g || !p || !n || n>b->bytes)
+        return fail(e,LIE_INVALID,"Invalid deferred GLM GPU read or inactive scope");
+    hipError_t rc=hipMemcpyAsync(p,b->data,n,hipMemcpyDeviceToHost,g->stream);
+    return checked(g,rc,e);
+}
 /* Same explicit four-product association and 32-lane descending sum as the
  * upstream numerical helper dependencies; no fast-math compiler flags. */
 __device__ static float dot4_f32(float4 a, float4 b) {

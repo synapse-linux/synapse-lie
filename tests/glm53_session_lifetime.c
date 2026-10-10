@@ -114,6 +114,7 @@ STUB(lie_glm53_gpu_kda,lie_glm53_gpu *g,lie_glm53_gpu_buffer *const *buffers,uin
 STUB(lie_glm53_gpu_argmax,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *x,uint32_t width,uint32_t rows,lie_error *e)
 STUB(lie_glm53_gpu_read,lie_glm53_gpu *g,const lie_glm53_gpu_buffer *x,void *data,size_t n,lie_error *e)
 #endif
+STUB(lie_glm53_gpu_read_deferred,lie_glm53_gpu *g,const lie_glm53_gpu_buffer *x,void *data,size_t n,lie_error *e)
 #if LIE_GLM53_BATCH_PREFILL && !defined(GLM_BATCH_RECORD)
 STUB(lie_glm53_gpu_copy,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *x,size_t n,lie_error *e)
 STUB(lie_glm53_gpu_qwen_decode_experts,lie_glm53_gpu *g,lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *shared,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *ids,const lie_glm53_gpu_buffer *rw,const lie_glm53_gpu_buffer *const w[3],lie_error *e)

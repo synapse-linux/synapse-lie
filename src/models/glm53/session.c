@@ -559,6 +559,8 @@ lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
 
     const lie_glm53_phase previous_phase=s->phase;
     s->phase=LIE_GLM53_DECODE;
+    int32_t greedy[2]={-1,1};
+    uint32_t fault=0;
     lie_status status=LIE_GLM53_GPU_SCOPES?lie_glm53_gpu_scope_begin(s->gpu,e):LIE_OK;
     const int submitted_scope=LIE_GLM53_GPU_SCOPES && status==LIE_OK;
     if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
@@ -599,26 +601,35 @@ lie_status lie_glm53_session_mtp_step(lie_glm53_session *s,int32_t token,
         s->logits,s->norm,0,e);
     if(status==LIE_OK)status=lie_glm53_gpu_argmax(s->gpu,s->mtp_argmax,
         s->logits,154880,1,e);
+#if LIE_GLM53_BATCH_PREFILL
+    if(status==LIE_OK && submitted_scope)
+        status=lie_glm53_gpu_read_deferred(s->gpu,s->batch[GB_FAULT],
+            &fault,sizeof(fault),e);
+#endif
+    if(status==LIE_OK && submitted_scope)
+        status=lie_glm53_gpu_read_deferred(s->gpu,s->mtp_argmax,greedy,
+            sizeof(greedy),e);
+    if(status==LIE_OK && submitted_scope)
+        status=lie_glm53_gpu_read_deferred(s->gpu,s->norm,s->mtp_step_hidden,
+            hidden_bytes,e);
     if(submitted_scope) {
         lie_status drained=lie_glm53_gpu_scope_end(s->gpu,status==LIE_OK?e:NULL);
         if(status==LIE_OK)status=drained;
     }
 #if LIE_GLM53_BATCH_PREFILL
-    if(status==LIE_OK) {
-        uint32_t fault=0;
+    if(status==LIE_OK && !submitted_scope) {
         status=lie_glm53_gpu_read(s->gpu,s->batch[GB_FAULT],&fault,sizeof(fault),e);
-        if(status==LIE_OK && fault)status=fail(e,LIE_BACKEND_FAILED,
-            "Invalid GLM MTP expert selection");
     }
+    if(status==LIE_OK && fault)status=fail(e,LIE_BACKEND_FAILED,
+        "Invalid GLM MTP expert selection");
 #endif
     if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
     if(status==LIE_OK && atomic_load_explicit(&s->cancelled,memory_order_acquire))
         status=fail(e,LIE_CANCELLED,"GLM session cancelled before MTP publication");
-    int32_t greedy[2]={-1,1};
-    if(status==LIE_OK)status=lie_glm53_gpu_read(s->gpu,s->mtp_argmax,
-        greedy,sizeof(greedy),e);
-    if(status==LIE_OK)status=lie_glm53_gpu_read(s->gpu,s->norm,
-        s->mtp_step_hidden,hidden_bytes,e);
+    if(status==LIE_OK && !submitted_scope)status=lie_glm53_gpu_read(s->gpu,
+        s->mtp_argmax,greedy,sizeof(greedy),e);
+    if(status==LIE_OK && !submitted_scope)status=lie_glm53_gpu_read(s->gpu,
+        s->norm,s->mtp_step_hidden,hidden_bytes,e);
     if(status==LIE_OK && (greedy[1] || greedy[0]<0 || greedy[0]>=154880))
         status=fail(e,LIE_BACKEND_FAILED,"Invalid or non-finite GLM MTP logits");
     if(status==LIE_OK)for(size_t i=0;i<4096;++i)

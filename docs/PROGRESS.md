@@ -9713,3 +9713,17 @@ mHC fusions enabled; exit 0, executable SHA256
 `9589cffe8b7a07c07caaa188bf9e1a6cb1db51784f79fce7950917371247eb51`. This is
 compile/link evidence only; integrated model performance remains pending.
 [KDA-enabled build receipt](../evidence/glm53-kyojin-candidate-complete-r2/build.json).
+
+### MTP host readback batching candidate — 2026-10-10
+
+Imported the applicable host-side idea behind Kyojin `EXL3_HOST_LEAN`: the
+scoped MTP draft now queues fault status, greedy token, and hidden-state D2H
+reads before one stream drain, instead of ending the scope and synchronizing
+three reads individually. The plain AR and non-scoped paths are unchanged.
+HIP compile/link succeeded for `synapse-lie-bench`; the MTP session lifetime
+fixture passed with ASan/UBSan (`ASAN_OPTIONS=detect_leaks=0` because
+LeakSanitizer cannot run under this test harness's ptrace setup). This does not
+yet establish runtime performance: async copies to pageable destinations may
+still stage or block, and MTP previously lost to AR in the measured screen.
+No model/GPU run was performed; keep the change experimental pending a matched
+MTP/AR run under a fresh coordinated window.

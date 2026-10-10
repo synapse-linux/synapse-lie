@@ -786,6 +786,28 @@ the isolated path remains available for a later integrated performance screen. T
 path. The failure and both successful closures are retained in the
 [full result record](../config/glm53-kyojin-kda-decode-group-core16k-155-20261010-r1-results.json).
 
+## MTP host readback batching candidate
+
+Kyojin's `EXL3_HOST_LEAN` batches small completion readbacks and pinned host
+staging. LIE's scoped MTP draft step had three separate `lie_glm53_gpu_read`
+calls after ending the inference scope: fault status, greedy token, and the
+4096-float hidden vector. Each blocking read synchronized the same stream,
+despite all three values being available from the just-completed draft graph.
+The scoped path now enqueues these D2H transfers before one `scope_end` drain;
+the non-scoped path and plain AR path are unchanged. Host buffers remain live
+through the drain, and no value is consumed before it. This removes redundant
+explicit stream synchronizations; pageable destinations mean HIP may still
+stage or block internally, so pinned staging remains a follow-up only if a
+trace shows transfer overhead.
+
+The candidate compiles with the complete HIP profile, and the MTP session
+lifetime fixture passes under ASan/UBSan. This is source/build evidence only:
+there is no original-model performance result yet. The earlier MTP request was
+slower than autoregressive decode, so this change should be evaluated as a
+matched AR/MTP pair only after the separately coordinated MTP window is
+admitted. Do not infer a serving or TG gain from fewer host synchronization
+calls alone.
+
 ## Q8 BK4 same-host full-request screen
 
 Four matched original-antirez Q2 C1 requests were collected on `.155`: two
