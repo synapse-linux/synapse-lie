@@ -646,6 +646,29 @@ source conversion and would need a fresh matched performance result before
 promotion. Avoid reopening it during the MTP import without new trace evidence.
 
 
+## Kyojin KDA decode input-projection grouping
+
+Kyojin's decode path groups `g_a`, `f_a` and `beta` projections that share one
+input activation. The original GLM weights here are Q8_0, so the port keeps LIE's
+Q8_1 packer and Q8 matvec kernels: `LIE_GLM53_KYOJIN_KDA_DECODE_GROUP`
+prepares the shared activation once, dispatches all three original-weight
+projections in one validated GPU scope, and leaves PREFILL and the dependent
+`f_b`/`g_b` projections unchanged. A dedicated 128-float `g_a` buffer keeps
+those live ranges disjoint; the option adds512 GPU bytes only when enabled.
+This adapts the shared-input scheduling, not Kyojin's FP16 fused kernel.
+
+The matched `.155` 16K C1 pair completed with all128 output IDs. TG was
+10.120 tok/s with the option off and10.003 with it on (−1.16%); a preceding
+control sample was9.84 tok/s, so the candidate lies within observed control
+variation. The candidate's apparent +3.37% PP and faster complete wall time are
+not attributable to a decode-only change. This implementation removes two
+Q8_1 activation-pack and ID-clear launches but still dispatches three matrix
+kernels, and this pair establishes no TG gain. Keep generic builds and the current candidate composition OFF for this option;
+the isolated path remains available for a later integrated performance screen. The first runtime attempt exposed an alias check when
+`out_gate` was used for the temporary `g_a`; the dedicated buffer fixed that
+path. The failure and both successful closures are retained in the
+[full result record](../config/glm53-kyojin-kda-decode-group-core16k-155-20261010-r1-results.json).
+
 ## Q8 BK4 same-host full-request screen
 
 Four matched original-antirez Q2 C1 requests were collected on `.155`: two

@@ -20,6 +20,9 @@
 #ifndef LIE_GLM53_KYOJIN_KDA
 #define LIE_GLM53_KYOJIN_KDA 0
 #endif
+#ifndef LIE_GLM53_KYOJIN_KDA_DECODE_GROUP
+#define LIE_GLM53_KYOJIN_KDA_DECODE_GROUP 0
+#endif
 #ifndef LIE_GLM53_INDEX_CANDIDATE_DIAG
 #define LIE_GLM53_INDEX_CANDIDATE_DIAG 0
 #endif
@@ -54,7 +57,7 @@ struct lie_glm53_session {
     int mtp_checkpoint_active;
 #endif
     buffer *hc[3],*flat,*mix,*split,*collapsed,*norm,*attention,*ffn,*zero;
-    buffer *q,*k,*v,*gate,*beta,*out_gate,*kda_out,*lowrank;
+    buffer *q,*k,*v,*gate,*beta,*out_gate,*kda_out,*lowrank,*lowrank_gate;
     buffer *q_rank,*q_rank_norm,*dsa_q,*kv,*kv_norm,*q_low,*attended,*heads;
     buffer *index_raw,*index_gate,*index_q,*index_weights,*scores,*selected;
     buffer *dsa_decode_scratch;
@@ -162,6 +165,9 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
     ALLOC(flat,4*4096*4);ALLOC(mix,24*4);ALLOC(split,24*4);ALLOC(collapsed,4096*4);ALLOC(norm,4096*4);
     ALLOC(attention,4096*4);ALLOC(ffn,4096*4);ALLOC(zero,4096*4);
     ALLOC(q,8192*4);ALLOC(k,8192*4);ALLOC(v,8192*4);ALLOC(gate,8192*4);ALLOC(beta,64*4);ALLOC(out_gate,8192*4);ALLOC(kda_out,8192*4);ALLOC(lowrank,128*4);
+#if LIE_GLM53_KYOJIN_KDA_DECODE_GROUP
+    ALLOC(lowrank_gate,128*4);
+#endif
     ALLOC(q_rank,1536*4);ALLOC(q_rank_norm,1536*4);ALLOC(dsa_q,64*256*4);ALLOC(kv,512*4);ALLOC(kv_norm,512*4);
     ALLOC(q_low,64*512*4);ALLOC(attended,64*512*4);ALLOC(heads,64*256*4);
     ALLOC(index_raw,128*4);ALLOC(index_gate,128*4);ALLOC(index_q,32*128*4);ALLOC(index_weights,32*4);
@@ -357,9 +363,40 @@ static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,in
 }
 static lie_status kda(lie_glm53_session *s,unsigned layer,lie_error *e) {
     DO(matrix_pair(s,layer,LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,s->q,s->k,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_V,s->v,s->norm,0,e));
+#if LIE_GLM53_KYOJIN_KDA_DECODE_GROUP
+    int grouped=0;
+    if(s->phase==LIE_GLM53_DECODE) {
+        const lie_gguf_tensor *fa=lie_glm53_weight(s->model,layer,LIE_GLM53_KDA_F_A);
+        const lie_gguf_tensor *be=lie_glm53_weight(s->model,layer,LIE_GLM53_KDA_BETA);
+        const lie_gguf_tensor *ga=lie_glm53_weight(s->model,layer,LIE_GLM53_KDA_G_A);
+        if(fa && be && ga && fa->rank==2 && be->rank==2 && ga->rank==2 &&
+           fa->type==8 && be->type==8 && ga->type==8 &&
+           fa->ne[0]==4096 && be->ne[0]==4096 && ga->ne[0]==4096 &&
+           fa->ne[1]==128 && be->ne[1]==64 && ga->ne[1]==128) {
+            const lie_glm53_qwen_projection p[3]={
+                {s->lowrank,s->weights[layer][LIE_GLM53_KDA_F_A],8,128,1,0,1},
+                {s->beta,s->weights[layer][LIE_GLM53_KDA_BETA],8,64,1,0,1},
+                {s->lowrank_gate,s->weights[layer][LIE_GLM53_KDA_G_A],8,128,1,0,1}};
+            DO(lie_glm53_gpu_qwen_matvecs_decode(s->gpu,s->qwen_scratch,
+                s->norm,4096,p,3,e));
+            grouped=1;
+        }
+    }
+    if(grouped) {
+        DO(matrix(s,layer,LIE_GLM53_KDA_F_B,s->gate,s->lowrank,0,e));
+        DO(matrix(s,layer,LIE_GLM53_KDA_G_B,s->out_gate,s->lowrank_gate,0,e));
+    } else {
+        DO(matrix(s,layer,LIE_GLM53_KDA_F_A,s->lowrank,s->norm,0,e));
+        DO(matrix(s,layer,LIE_GLM53_KDA_F_B,s->gate,s->lowrank,0,e));
+        DO(matrix(s,layer,LIE_GLM53_KDA_BETA,s->beta,s->norm,0,e));
+        DO(matrix(s,layer,LIE_GLM53_KDA_G_A,s->lowrank,s->norm,0,e));
+        DO(matrix(s,layer,LIE_GLM53_KDA_G_B,s->out_gate,s->lowrank,0,e));
+    }
+#else
     DO(matrix(s,layer,LIE_GLM53_KDA_F_A,s->lowrank,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_F_B,s->gate,s->lowrank,0,e));
     DO(matrix(s,layer,LIE_GLM53_KDA_BETA,s->beta,s->norm,0,e));
     DO(matrix(s,layer,LIE_GLM53_KDA_G_A,s->lowrank,s->norm,0,e));DO(matrix(s,layer,LIE_GLM53_KDA_G_B,s->out_gate,s->lowrank,0,e));
+#endif
     buffer *inputs[GLM_KDA_BUFFERS]={s->kda_out,s->conv[layer],s->recurrent[layer],s->q,s->k,s->v,s->gate,s->beta,s->out_gate,
         s->weights[layer][LIE_GLM53_KDA_Q_CONV],s->weights[layer][LIE_GLM53_KDA_K_CONV],s->weights[layer][LIE_GLM53_KDA_V_CONV],s->weights[layer][LIE_GLM53_KDA_A_LOG],s->weights[layer][LIE_GLM53_KDA_DT_BIAS],s->weights[layer][LIE_GLM53_KDA_O_NORM]};
     DO(lie_glm53_gpu_kda(s->gpu,inputs,64,e));

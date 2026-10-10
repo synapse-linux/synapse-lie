@@ -1,0 +1,132 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-kyojin-kda-decode-group-155-results.v1",
+  "run_id": "glm53-kyojin-kda-decode-group-core16k-155-20261010-r1",
+  "host": {
+    "alias": ".155",
+    "address": "192.168.5.155",
+    "local_host": true,
+    "architecture": "gfx1151",
+    "boot_id": "0313add9-6287-4d22-badd-990e2a37d6fb"
+  },
+  "candidate": {
+    "option": "LIE_GLM53_KYOJIN_KDA_DECODE_GROUP",
+    "default": "OFF",
+    "KyojinCandidate_profile": "OFF pending a positive decode attribution",
+    "scope": "DECODE only; original Q8_0 F_A, G_A, beta projections share one packed Q8_1 activation; three original Q8 matvec launches retained",
+    "weights_converted": false,
+    "extra_gpu_memory_bytes": 512
+  },
+  "contract": {
+    "model": "Original antirez GLM-5.3-Flash Q2",
+    "suite": "synapse-lie-bench core C1",
+    "prompt_tokens": 16384,
+    "context_capacity": 32768,
+    "chunk_tokens": 2048,
+    "prefill_chunks": 8,
+    "tg_tokens": 128,
+    "users": 1,
+    "cache": "off",
+    "warmups": 0,
+    "repetitions": 1,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+  },
+  "matched_runs": [
+    {
+      "run_id": "glm53-kyojin-kda-decode-group-core16k-155-20261010-r4-control",
+      "arm": "OFF control",
+      "plan": "config/glm53-kyojin-kda-decode-group-core16k-155-20261010-r4-control-plan.json",
+      "plan_sha256": "5d6bc32146194dace275395591464df96b0492068ac2221e92ae6bcd59fa8a43",
+      "binary_sha256": "3b36e3e22ecf19ff8b4dc72d41e246531bb472327a068fb6876518ecf309da9b",
+      "bench_sha256": "99212562862e39f706745db9a44f2bebaf10a977e3fa7c265237202c1867734c",
+      "collection_sha256": "556cade07fdb7394d466374bf7d467442896d4475abfca2c8e2a39e7b3b8064e",
+      "strong_closure_sha256": "6eb3859d2ca46b4be4be324a2ac23847a5ecfe4c8120e017397ff6e6743a31c8",
+      "release_sha256": "e241109cd33d85702638b9045d5d889a74f7cc2386bdf3c9b62d010fa6abd92b",
+      "exit_code": 0,
+      "metrics": {
+        "prefill_ns": 79482078979,
+        "decode_ns": 12648581604,
+        "first_token_ns": 88967437708,
+        "total_ns": 104184327902,
+        "prefill_tps": 206.1345174970678,
+        "decode_tps": 10.119711759579522,
+        "output_tokens": 128,
+        "prefill_calls": 8,
+        "decode_calls": 128
+      },
+      "output_ids_sha256": "7508c4af57a9f4ea9e9db143898df37667ab936b5036530c4a9d37af356e3984"
+    },
+    {
+      "run_id": "glm53-kyojin-kda-decode-group-core16k-155-20261010-r5-candidate",
+      "arm": "ON candidate",
+      "plan": "config/glm53-kyojin-kda-decode-group-core16k-155-20261010-r5-candidate-plan.json",
+      "plan_sha256": "eedbda7394243245bd9afc2d924d04b12ea1959c12c9993823689eed8308e340",
+      "binary_sha256": "82be7f40d4b4c7b65885d6ef0f3d4d81b1e7fee8f6f01064e7da9fc53bdcab9e",
+      "bench_sha256": "2c83eea377bfb2bb591431f1d399821aecc4e31cdb9576538bc1885b33118024",
+      "collection_sha256": "648080dcd3b6ded131fe91ace35ba9ccd766938419fcb1761cbdaaec815763b1",
+      "strong_closure_sha256": "4f2d0f64390011e7fefb553b980dd780f8c90c49f63d4f5c3ad80506bd617c9b",
+      "release_sha256": "832699d1974edfb5060c2d969b748c2740d59a762e2d6c784ca7590134ff8b1d",
+      "exit_code": 0,
+      "metrics": {
+        "prefill_ns": 76888128448,
+        "decode_ns": 12796508931,
+        "first_token_ns": 84713162386,
+        "total_ns": 100072676592,
+        "prefill_tps": 213.08881267776752,
+        "decode_tps": 10.002728141728985,
+        "output_tokens": 128,
+        "prefill_calls": 8,
+        "decode_calls": 128
+      },
+      "output_ids_sha256": "7508c4af57a9f4ea9e9db143898df37667ab936b5036530c4a9d37af356e3984"
+    }
+  ],
+  "observed_change_pct": {
+    "prefill_tps": 3.3736684496805,
+    "prefill_time": -3.2633,
+    "decode_tps": -1.15599752868255,
+    "decode_time": 1.1695171176602015,
+    "total_time": -3.946516134238154
+  },
+  "output_ids_equal": true,
+  "output_ids_role": "Diagnostic only; no numerical/output-equality gate.",
+  "interpretation": "This one matched pair demonstrates that the grouped Q8 decode route executes and emits all 128 IDs. The measured TG is 10.003 tok/s ON versus 10.120 OFF (-1.16%). The prefill-only dispatch is unchanged; its apparent +3.37% rate and the first-token/whole-time changes are run variation, not attributed to this decode change. A prior same-profile control sample measured 9.84 TG, so the candidate lies within observed control variation. The Kyojin-inspired adaptation removes two Q8_1 activation-pack launches and groups three projection descriptors, but still issues three Q8 matvec kernels. No repeatable decode benefit is established. Keep this as an opt-in source import; do not claim a TG gain or promote it based on this pair.",
+  "failed_attempts": [
+    {
+      "run_id": "glm53-kyojin-kda-decode-group-core16k-155-20261010-r1-control",
+      "plan": "config/glm53-kyojin-kda-decode-group-core16k-155-20261010-r1-control-plan.json",
+      "plan_sha256": "f681c0f96e76ad7911f9d0f004ec7fd2802ff048233b276764f5d5f3a8ca2b3b",
+      "exit_code": 1,
+      "stage": "restricted local preflight before lease/GPU child",
+      "error": "ROCm KFD device absent or inaccessible",
+      "record": "evidence/glm53-kyojin-kda-decode-group-core16k-155-20261010-r1-control/launch-failure.json",
+      "performance_sample": false,
+      "launch_failure_sha256": "04db16338cf4edafeb5eb793d4a0885d41a867a8122ecae88560c34eea1b730e"
+    },
+    {
+      "run_id": "glm53-kyojin-kda-decode-group-core16k-155-20261010-r3-candidate",
+      "plan": "config/glm53-kyojin-kda-decode-group-core16k-155-20261010-r3-candidate-plan.json",
+      "plan_sha256": "136b8b1174784fb3509bfeefe15b4e81ceb23619dfd6b494fbbdf74d28c96dae",
+      "binary_sha256": "57966f8de72956fab49a2cae48265da35b2e1b83bed23ff866756322b7a0ce30",
+      "exit_code": 1,
+      "error": "KDA layer 0: Invalid Qwen GLM projection buffers when g_a used out_gate as a temporary output",
+      "release_sha256": "bfc487f880b5191adea93a8df132e82cc5f49d18832405f6dfeb6b1167aeab80",
+      "strong_closure_sha256": "3ecc21fb2cb39efb84e8b4bd61cdc6671b39769f8513a0679629c5aa29ca7a42",
+      "performance_sample": false,
+      "resolution": "Dedicated 128-float lowrank_gate output added; r4/r5 rerun with same current source."
+    }
+  ],
+  "prior_control_observation": {
+    "run_id": "glm53-kyojin-kda-decode-group-core16k-155-20261010-r2-control",
+    "prefill_tps": 206.7,
+    "decode_tps": 9.84,
+    "scope": "Earlier option-OFF sample from before the dedicated lowrank_gate buffer was added; not pooled as the exact matched pair.",
+    "plan": "config/glm53-kyojin-kda-decode-group-core16k-155-20261010-r2-control-plan.json",
+    "plan_sha256": "2673e850f6eb70476416622702625732367c299e7a1d774ff1548c98ff79503d",
+    "binary_sha256": "15ce7c244b09a75a9949bbc78d189dd46e5f3dc44ffa0c9fa3ebc4293ea64ba6",
+    "bench_sha256": "1ae8b034ec3ed423209080f016587115cae00ef2c46972f5f538f5772dd10fdd",
+    "collection_sha256": "800f117ec638e12d96133f45704b5aa780a3fe2e1fcef5f261ee2e6fb1cc4277",
+    "exit_code": 0
+  },
+  "closure": "Both matched workload runs exited 0, raw artifact hashes verified, independent strong closures passed, child/group retired, KFD empty and the original .155 lease free after each. .157 was not used."
+}

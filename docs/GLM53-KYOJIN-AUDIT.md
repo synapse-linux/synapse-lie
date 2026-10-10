@@ -51,6 +51,15 @@ numerical and decode-performance candidate after the indexer quality gate.
 [Kyojin decode gate dispatch](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/gated_delta_net.py#L1152),
 [LIE fused KDA epilogue](../src/models/glm53/kda_kernel.hip.inc).
 
+Kyojin also groups its decode `g_a`, `f_a` and `beta` low-rank projections
+behind one shared-input path. LIE now has an opt-in original-Q8 adaptation:
+one Q8_1 activation pack serves three Q8_0 matvecs inside one validated scope,
+with an extra 128-float temporary for the live `g_a` result. It saves two
+activation-pack/ID-clear launches, but does not fuse the three weight kernels.
+The matched 16K TG observation is10.003 tok/s ON vs10.120 OFF, inside the
+observed control spread and not a demonstrated gain. Keep it OFF in both the generic build and current candidate composition;
+reassess only if final integrated evidence gives a reason to restore it. [Source and raw comparison](GLM53-KYOJIN-PORT-ROADMAP.md#kyojin-kda-decode-input-projection-grouping).
+
 The saved 16K trace charges 10.525 s to paired IQ2, 7.543 s to Q2 down,
 and 8.056 s to sparse PV out of 62.902 s of prefill GPU kernel time. These
 are stage costs, not recoverable savings. The older complete mixed Q8 grid

@@ -9521,3 +9521,23 @@ trace isolates the gap. Therefore BK4 is inconclusive rather than a qualified
 gain or confirmed causal regression, and remains default OFF. All runs exited0
 with independent closure and `.155` lease release; `.157` was not used. Raw
 plans, hashes and metrics are indexed in the [result record](../config/glm53-q8-wide-i8-bk4-155-20261010-r1-results.json).
+
+
+### Kyojin KDA Q8 decode projection grouping — 2026-10-10 UTC
+
+Connected an opt-in grouped `f_a`/`g_a`/`beta` decode submission. The path
+uses the existing Q8_1 input pack and original Q8_0 matvec kernels; it removes
+two redundant input-pack/ID-clear launches and shares one completion scope. A
+separate 128-float buffer keeps the temporary `g_a` output live while
+`f_b`/`g_b` consume their respective results. Prefill is unchanged.
+
+The matched `.155` 16K C1 pair exited0 and passed independent strong closure.
+TG was10.120 tok/s OFF and10.003 ON (−1.16%); an earlier control was9.84,
+so this is within observed run variation and establishes no decode gain. PP
+was206.13 vs213.09 tok/s, but that apparent change comes from run variation,
+not this decode-only branch. All128 IDs matched as a diagnostic, not a gate.
+Generic builds and the current Kyojin candidate composition keep the option
+OFF; its source remains available for later integrated measurement if other
+changes shift the decode bottleneck. Initial restricted
+preflight and first buffer-alias failure are preserved with their actual exit
+codes. See the [full plans, timing and closures](../config/glm53-kyojin-kda-decode-group-core16k-155-20261010-r1-results.json).
