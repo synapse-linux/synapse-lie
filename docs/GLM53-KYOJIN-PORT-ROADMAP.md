@@ -970,11 +970,19 @@ canonical benchmark builds have SHA256 `b4e0ad8abf0e5c1c6a56e602d7a2357a4b001916
 hashes in the initial build-only evidence predate this fix.
 [`Capacity-fix evidence`](../evidence/glm53-kyojin-chunk-capacity-r1/results.json).
 
-Next sample: one matched 128K pair using the frozen131,072-token IDs, capacity
-131,200, C1, TG128, warmups0, repetitions1 and cache RAM0. Compare chunk2048
-with4096 using the same candidate composition, collecting PP/TG, first-token,
-total-time and memory observations. Keep output-ID differences as diagnostics,
-not eligibility gates. The recent Q2 closure does not admit this GLM pair; it
-needs a fresh `.157` window.
+The first `.155` arm has now run on the same Kyojin candidate binary intended
+for both chunks. With 131,072 physical IDs, capacity 131,200, chunk 2048, C1,
+TG128 and cache off it measured PP 188.97 and TG 9.03 tok/s. Prefill took
+693.60 s, first token 915.42 s and total 931.87 s; there is a 221.82 s gap between the
+prefill timer and TTFT. The runner exited0, independent rate review exited0,
+and closure verified the lease release and collected hashes. This is much
+slower than earlier 128K observations and is only the first arm, so it does
+not establish a chunk effect. Output IDs are retained as diagnostics without
+a quality gate. GPU edge reached97 C in manual samples; the runner only
+monitored CPU temperature, so its thermal guard is being extended to AMD
+hwmon before the paired 4096 arm. The pair uses the frozen 131,072 IDs, the same
+executable, C1, TG128, warmups0, repetitions1 and cache RAM0. The matched
+4096 arm remains to be run on `.155` under the current GLM reservation.
+[First-arm receipt and rates](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-2048/summary.json).
 [`Core runner evidence`](../evidence/glm53-lie-bench-core-chunk-control-r1/build.json),
 [frozen 128K IDs](../evidence/glm53-existing-bench-input-131072-r1/physical-ids.json).

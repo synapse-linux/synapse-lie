@@ -17,12 +17,15 @@ LONG_SCHEMA='synapse-lie.glm53-gpu155-long-window.v1'
 PROFILE_SCHEMA='synapse-lie.glm53-gpu155-long-profile.v1'
 CANDIDATE_LONG_SCHEMA='synapse-lie.glm53-gpu155-long-dpp-cap256.v1'
 CAP128_LONG_SCHEMA='synapse-lie.glm53-gpu155-long-dpp-cap128.v1'
+CHUNK_COMPARE_SCHEMA='synapse-lie.glm53-gpu155-kyojin-chunk-128k.v1'
 LONG_MODEL='/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf'
 LONG_BINARY_SHA256='039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66'
 CANDIDATE_LONG_EXE='.deps/glm53-index-dpp-cap256-candidate-r1/synapse-lie-bench'
 CANDIDATE_LONG_SHA256='6caffe506d309da53163c1411822b17ec85cdbff8f64161405b084594b317b0c'
 CAP128_LONG_EXE='.deps/glm53-index-dpp-cap128-candidate-r1/synapse-lie-bench'
 CAP128_LONG_SHA256='c0a1d1f66293f83f2dd01228bcf84719b843820970b21bbed051bb8f0556f06d'
+CHUNK_COMPARE_EXE='.deps/glm53-kyojin-chunk-capacity-r1/synapse-lie-bench'
+CHUNK_COMPARE_SHA256='b4e0ad8abf0e5c1c6a56e602d7a2357a4b001916c54368097af33a86c02bb848'
 PROFILE_TOOL='/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so'
 PROFILE_SDK='/opt/rocm/lib/librocprofiler-sdk.so'
 MODEL_FIELDS=('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns','st_atime_ns')
@@ -55,12 +58,19 @@ def validate_command(p):
     """Keep the historic short-window contract; pin the new long C1 workload."""
     assert p['host']=='192.168.5.155'
     command=p['command'];exe=(ROOT/command[0]).resolve()
-    if p['schema'] in (LONG_SCHEMA,PROFILE_SCHEMA,CANDIDATE_LONG_SCHEMA,CAP128_LONG_SCHEMA):
+    if p['schema'] in (LONG_SCHEMA,PROFILE_SCHEMA,CANDIDATE_LONG_SCHEMA,CAP128_LONG_SCHEMA,
+                       CHUNK_COMPARE_SCHEMA):
         assert 1<=p['timeout_seconds']<=3900
         assert p['run_id'] and '/' not in p['run_id'] and p['run_id'] not in ('.','..')
+        point=p['prompt_tokens'];assert point in LONG_POINTS
         if p['schema']==CAP128_LONG_SCHEMA:
             assert exe==ROOT/CAP128_LONG_EXE
             assert p['executable_sha256']==CAP128_LONG_SHA256
+        elif p['schema']==CHUNK_COMPARE_SCHEMA:
+            assert point==131072
+            assert exe==ROOT/CHUNK_COMPARE_EXE
+            assert p['executable_sha256']==CHUNK_COMPARE_SHA256
+            assert type(p['chunk_tokens']) is int and p['chunk_tokens'] in (2048,4096)
         elif p['schema']==CANDIDATE_LONG_SCHEMA:
             assert p['prompt_tokens']==262144
             assert exe==ROOT/CANDIDATE_LONG_EXE
@@ -68,7 +78,6 @@ def validate_command(p):
         else:
             assert exe.is_relative_to(ROOT/'run') and exe.name=='lossless-head64'
             assert p['executable_sha256']==LONG_BINARY_SHA256
-        point=p['prompt_tokens'];assert point in LONG_POINTS
         capacity,tokens_file,tokens_sha256=LONG_POINTS[point]
         assert p['models']=={LONG_MODEL:p['models'][LONG_MODEL]}
         assert set(p['models'][LONG_MODEL])==set(MODEL_FIELDS)
@@ -76,9 +85,10 @@ def validate_command(p):
         assert p['source'][tokens_file]==tokens_sha256
         assert p['source']['tools/run-glm53-gpu-155.py']
         assert 0<p['cpu_limit_celsius']<=98
+        chunk=p['chunk_tokens'] if p['schema']==CHUNK_COMPARE_SCHEMA else 2048
         expected=[command[0],'--suite','core','--model',LONG_MODEL,
                   '--tokens-file',tokens_file,'--context',str(capacity),
-                  '--chunk','2048','--users','1','--tg','128',
+                  '--chunk',str(chunk),'--users','1','--tg','128',
                   '--warmups','0','--repetitions','1','--timeout-ms','3600000',
                   '--kv-cache-ram-mb','0','--output',
                   f"evidence/{p['run_id']}/bench.jsonl"]

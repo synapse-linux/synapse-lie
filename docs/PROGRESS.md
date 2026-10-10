@@ -9900,4 +9900,12 @@ LeakSanitizer disabled because its CTest wrapper uses ptrace. HIP benchmark
 targets rebuild in both profiles. No model/GPU execution or memory-fit claim.
 Updated executable hashes are in the
 [`chunk-capacity evidence`](../evidence/glm53-kyojin-chunk-capacity-r1/results.json);
-the planned matched128K pair still needs a fresh `.157` window.
+the first `.155` 128K arm then measured PP 188.97/TG 9.03 tok/s at chunk 2048
+with the same candidate binary reserved for both arms. Prefill was 693.60 s,
+TTFT 915.42 s, total 931.87 s and the gap from prefill timing to TTFT was 221.82 s.
+Workload and independent review both exit0, the exact physical IDs and all
+closure hashes verify, and no output-quality gate was applied. This is not a
+chunk comparison: the 4096 arm remains. Manual GPU edge samples peaked at 97 C;
+the runner's original guard monitored CPU only, so AMD hwmon temperature checks
+are being added before the next arm. The first receipt is retained at
+[`glm53-kyojin-chunk-128k-155-20261010-r1-2048`](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-2048/summary.json).

@@ -42,6 +42,21 @@ def long_plan(point):
     }
 
 
+def chunk_compare_plan(chunk):
+    plan = long_plan(131072)
+    run_id = f"glm53-kyojin-chunk-128k-155-test-{chunk}"
+    plan.update({
+        "schema": RUNNER.CHUNK_COMPARE_SCHEMA,
+        "run_id": run_id,
+        "chunk_tokens": chunk,
+        "executable_sha256": RUNNER.CHUNK_COMPARE_SHA256,
+    })
+    plan["command"][0] = RUNNER.CHUNK_COMPARE_EXE
+    plan["command"][plan["command"].index("--chunk") + 1] = str(chunk)
+    plan["command"][-1] = f"evidence/{run_id}/bench.jsonl"
+    return plan
+
+
 class LongPlanTest(unittest.TestCase):
     def test_both_frozen_points(self):
         for point in RUNNER.LONG_POINTS:
@@ -171,6 +186,23 @@ class LongPlanTest(unittest.TestCase):
                     bad['environment'] = {'HSA_ENABLE_SDMA': '0'}
                 with self.subTest(point=point, change=change), self.assertRaises(AssertionError):
                     RUNNER.validate_command(bad)
+
+    def test_kyojin_chunk_pair_pins_one_binary_and_canonical_128k_ids(self):
+        for chunk in (2048, 4096):
+            with self.subTest(chunk=chunk):
+                plan = chunk_compare_plan(chunk)
+                self.assertEqual(RUNNER.validate_command(plan).name, "synapse-lie-bench")
+        for mutate in (
+            lambda p: p.update(chunk_tokens=1024),
+            lambda p: p.update(prompt_tokens=262144),
+            lambda p: p.update(executable_sha256=RUNNER.LONG_BINARY_SHA256),
+            lambda p: p["command"].__setitem__(p["command"].index("--tokens-file")+1,"other.json"),
+            lambda p: p.update(environment={"HSA_ENABLE_SDMA":"0"}),
+        ):
+            bad = chunk_compare_plan(4096)
+            mutate(bad)
+            with self.assertRaises((AssertionError, KeyError)):
+                RUNNER.validate_command(bad)
 
 
 if __name__ == "__main__":

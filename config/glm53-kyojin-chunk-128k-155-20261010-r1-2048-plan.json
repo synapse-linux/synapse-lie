@@ -1,0 +1,85 @@
+{
+  "schema": "synapse-lie.glm53-gpu155-kyojin-chunk-128k.v1",
+  "run_id": "glm53-kyojin-chunk-128k-155-20261010-r1-2048",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "scope": "One canonical original antirez GLM-5.3-Flash-Q2 C1 131072-physical-ID request using the same 4096-capable binary reserved for the matched chunk comparison. Chunk2048, capacity131200, TG128, cache off, warmups0, repetitions1. This plan authorizes only this .155 request under the existing exclusive GLM reservation; no .157 use, server, MTP or quality promotion.",
+  "checkpoint": "fde26b05",
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "peer_confirmation_required": false,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "2d08045b5a68e58db9e5d22ba54e93fe9f50b827ad0052f95f50ded39f5f6d9d",
+  "previous_run_id": "glm53-greedy-decode-2k-155-20261010-r3-candidate",
+  "prompt_tokens": 131072,
+  "chunk_tokens": 2048,
+  "timeout_seconds": 3900,
+  "cpu_limit_celsius": 98,
+  "command": [
+    ".deps/glm53-kyojin-chunk-capacity-r1/synapse-lie-bench",
+    "--suite",
+    "core",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+    "--context",
+    "131200",
+    "--chunk",
+    "2048",
+    "--users",
+    "1",
+    "--tg",
+    "128",
+    "--warmups",
+    "0",
+    "--repetitions",
+    "1",
+    "--timeout-ms",
+    "3600000",
+    "--kv-cache-ram-mb",
+    "0",
+    "--output",
+    "evidence/glm53-kyojin-chunk-128k-155-20261010-r1-2048/bench.jsonl"
+  ],
+  "environment": {},
+  "executable_sha256": "b4e0ad8abf0e5c1c6a56e602d7a2357a4b001916c54368097af33a86c02bb848",
+  "source": {
+    "tools/run-glm53-gpu-155.py": "de07d8f73668527a6afd9df0438611f67da67bdc1b2cd1f4bc7c6267ede0fce6",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73",
+    "cmake/glm53/KyojinCandidate.cmake": "085ae1a5bf4649bc1aa12a075e17730db2654fabe23dd5465d272babd761c1cc",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "evidence/glm53-kyojin-chunk-capacity-r1/results.json": "0afa44743696c4b2f019bb2f434fc4efe42d0ecc33c1c0780de80bc97a83d706",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39"
+  },
+  "host_checks": [],
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791587598000000000
+    }
+  },
+  "result_review": "tools/glm53-core-rate-review.py",
+  "result_contract": {
+    "prompt_tokens": 131072,
+    "context_capacity": 131200,
+    "output_tokens": 128,
+    "physical_ids_sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "parent_original_model_stat": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791587598000000000
+    }
+  },
+  "GPU_job_started": false
+}
