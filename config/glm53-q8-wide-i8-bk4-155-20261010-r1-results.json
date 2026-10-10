@@ -1,0 +1,119 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q8-wide-i8-bk4-155-results.v1",
+  "recorded_at": "2026-10-10T18:10:00Z",
+  "host": {
+    "alias": ".155",
+    "address": "192.168.5.155",
+    "local_host": true,
+    "boot_id": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "gpu_architecture": "gfx1151"
+  },
+  "contract": {
+    "model": "Original antirez GLM-5.3-Flash Q2",
+    "suite": "synapse-lie-bench core C1",
+    "context_capacity": 32768,
+    "prompt_tokens": 16384,
+    "chunk_tokens": 2048,
+    "prefill_chunks": 8,
+    "tg_tokens": 128,
+    "cache": "off",
+    "warmups": 0,
+    "repetitions": 1,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+  },
+  "candidate": {
+    "option": "LIE_GLM53_Q8_WIDE_I8_BK4",
+    "default": "OFF",
+    "scope": "K16384/M4096 original-Q8 wide prefill only",
+    "control_binary_sha256": "ece88b30ad8c9e95d9a6c2bf9d40dc9809b40d3e155f17ae833e18c87228cb17",
+    "candidate_binary_sha256": "7f3676c9a857b6bc95b09ff16b2986999c2922ec387daf582db13b4748afb8dd",
+    "control_cmake_cache_sha256": "3edff777b64faf907a19e43a1881336078444bcd8ba664c1a8f5438a637fed6d",
+    "candidate_cmake_cache_sha256": "b2e7187297f7c5160fa2912b99df1ac7c657fc40ddc562d6d74610b2b67630dc",
+    "only_profile_change": "LIE_GLM53_Q8_WIDE_I8_BK4 OFF -> ON"
+  },
+  "runs": [
+    {
+      "run_id": "glm53-q8-wide-i8-bk4-core16k-155-20261010-r2-control",
+      "plan": "config/glm53-q8-wide-i8-bk4-core16k-155-20261010-r2-control-plan.json",
+      "plan_sha256": "a8d21a4e3057fcd3cae64fd81ca7a7169b0a1fbc67204e62610cd3ad4c3a6e18",
+      "binary_sha256": "ece88b30ad8c9e95d9a6c2bf9d40dc9809b40d3e155f17ae833e18c87228cb17",
+      "arm": "BK4 OFF control",
+      "profile": "KyojinCandidate; sole CMake option difference LIE_GLM53_Q8_WIDE_I8_BK4 OFF vs ON",
+      "input_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "bench_path": "evidence/glm53-q8-wide-i8-bk4-core16k-155-20261010-r2-control/bench.jsonl",
+      "bench_sha256": "3531cb211086392bd24bd4766ea01a0cee25896aa1b09fd3ccf4b7a6bc14331c",
+      "collection_sha256": "9ae7d84be03178584168ae5650d53f599039eb864ed60eb23521c3d86981f16c",
+      "release_sha256": "f77341af9b04d5e4bab912f317d2fd0da1e0e5ed62463b335082e7836ec7f798",
+      "strong_closure_sha256": "28af2b93877958452be0211a7c486692d1668b7a50bab757195c268d2fb8b67c",
+      "metrics": {
+        "prompt_tokens": 16384,
+        "output_tokens": 128,
+        "prefill_ns": 51236586370,
+        "decode_ns": 12454783114,
+        "first_token_ns": 56763691173,
+        "total_ns": 71920077825,
+        "wall_ns": 71920078036,
+        "prefill_tps": 319.7714984695613,
+        "decode_tps": 10.277176152198068,
+        "wall_tps": 229.58818247853992,
+        "prefill_calls": 8,
+        "decode_calls": 128
+      },
+      "exit_code": 0
+    },
+    {
+      "run_id": "glm53-q8-wide-i8-bk4-core16k-155-20261010-r1-candidate",
+      "plan": "config/glm53-q8-wide-i8-bk4-core16k-155-20261010-r1-candidate-plan.json",
+      "plan_sha256": "52c467e902fc1e8b3e827968744208549961b974c5bccf547925cad2b7f1714e",
+      "binary_sha256": "7f3676c9a857b6bc95b09ff16b2986999c2922ec387daf582db13b4748afb8dd",
+      "arm": "BK4 ON candidate",
+      "profile": "KyojinCandidate; sole CMake option difference LIE_GLM53_Q8_WIDE_I8_BK4 OFF vs ON",
+      "input_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "bench_path": "evidence/glm53-q8-wide-i8-bk4-core16k-155-20261010-r1-candidate/bench.jsonl",
+      "bench_sha256": "d3ca059fb42a1b08a85af2d769c8813cb63df9eae3f20b0bcfbd64bab7183475",
+      "collection_sha256": "4f1fb6671f04cd237e48c0fa5693853507effa8ebede02d9f6300a4e3aadcbb4",
+      "release_sha256": "fac81f031ba57e1585ed8cfd216888018eebfd9b48e8238a6890f4979aef9b6c",
+      "strong_closure_sha256": "5b61b78ed7a150924a54c68b633e4d4146fcc2a5c1ffcc358134e54ab3382095",
+      "metrics": {
+        "prompt_tokens": 16384,
+        "output_tokens": 128,
+        "prefill_ns": 73815202248,
+        "decode_ns": 26131815274,
+        "first_token_ns": 95780788275,
+        "total_ns": 124116925468,
+        "wall_ns": 124116925688,
+        "prefill_tps": 221.95969801659547,
+        "decode_tps": 4.898243717777782,
+        "wall_tps": 133.03584429336564,
+        "prefill_calls": 8,
+        "decode_calls": 128
+      },
+      "exit_code": 0
+    }
+  ],
+  "candidate_change_pct": {
+    "pp_tps": -30.58802955269525,
+    "tg_tps": -52.33862254340992,
+    "prefill_s": 44.067369584208315,
+    "decode_s": 109.81349120906097,
+    "ttft_s": 68.73601116440209,
+    "total_s": 72.57618348245995,
+    "wall_tps": -42.05457665234979
+  },
+  "output_ids_equal": true,
+  "output_ids_role": "Diagnostic only; not a performance gate.",
+  "interpretation": "One-shot pair is a clear negative screen for promoting BK4: PP is lower 30.59%, total time is higher 72.38%. The very large TG/decode difference cannot be caused by the prefill-only dispatch and is unresolved run variation; do not attribute it to BK4. Keep default OFF and defer another BK4 run pending a concrete source-level explanation. No numerical or output-equality check vetoed the performance sample.",
+  "prior_failed_attempt": {
+    "run_id": "glm53-q8-wide-i8-bk4-core16k-155-20261010-r1-control",
+    "plan": "config/glm53-q8-wide-i8-bk4-core16k-155-20261010-r1-control-plan.json",
+    "plan_sha256": "1dc6ba0e7252c14c2bc48393ac57c5946b5cc6171d9700b575c7e2afee4fa4d4",
+    "binary_sha256": "ece88b30ad8c9e95d9a6c2bf9d40dc9809b40d3e155f17ae833e18c87228cb17",
+    "error": "Copied control binary lacked executable mode bits; PermissionError EACCES before child/model/GPU run. Excluded from performance data.",
+    "launch_error_sha256": "0d1a939ca86ad42b676b06a975bdeddd6269204f557dc860eab590c94b80dcfa",
+    "collection_sha256": "a94f9eeda527fa6dae99f8c84736ff83604cd9a6284388c47665cc16bff2f064",
+    "release_sha256": "6a33c4e152bfa9d2b559211335fab64f0edde70c592c4dbf9476c828f30c6292",
+    "strong_closure_sha256": "1e3c7a5d51ccce904590a12fc6a07ef30127429f432ad4bd830f78a14340815a"
+  },
+  "closure": "Both measured runs exited 0, their collected artifacts verified, independent strong closures passed, KFD was empty, and the original .155 lease was free after each. .157 was not used."
+}

@@ -644,3 +644,29 @@ That means the key Kyojin scheduling mechanism is already present. A smaller
 persistent grid could still be a LIE-specific optimization, but it is not a
 source conversion and would need a fresh matched performance result before
 promotion. Avoid reopening it during the MTP import without new trace evidence.
+
+
+## Q8 BK4 same-host full-request screen
+
+The existing `LIE_GLM53_Q8_WIDE_I8_BK4` switch was tested with a matched
+original-antirez Q2 C1 pair on `.155`. The only profile difference is that
+BK4 is OFF in the control and ON in the candidate for the K16384/M4096 dense
+prefill shape. Both requests used the same 16,384 physical IDs as eight 2,048
+token chunks, followed by TG128, capacity32768 and cache off.
+
+| Arm | PP | TG | Prefill | Decode | TTFT | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Control | 319.77 | 10.277 | 51.237 s | 12.455 s | 56.764 s | 71.920 s |
+| BK4 candidate | 221.96 | 4.898 | 73.815 s | 26.132 s | 95.781 s | 124.117 s |
+
+This one-shot is a clear negative screen for promoting BK4: prefill fell
+30.59% and total request time rose72.58%. The candidate's decode path does
+not dispatch BK4, so its 52.34% observed TG drop is unexplained and not
+causally assigned to the source change. Both runs emitted the same128 IDs,
+only as a diagnostic; output equality does not gate performance. The option
+stays default OFF, and further BK4 GPU runs are deferred absent a concrete
+source-level explanation. Both strong closures passed and the `.155` lease
+was released after each run. The first control attempt failed before child
+start because the copied executable lacked its execute bit; that attempt is
+preserved and excluded from the measurements. See the
+[full result record](../config/glm53-q8-wide-i8-bk4-155-20261010-r1-results.json).

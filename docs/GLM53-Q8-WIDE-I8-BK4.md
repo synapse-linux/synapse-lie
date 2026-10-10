@@ -33,15 +33,31 @@ The offline ROCm7.2.4/gfx1151 build succeeds. The code object has203 VGPR,
 zero spills, zero private segment and36,864 bytes of LDS, versus180/0/0/
 18,432 for the current tile. The larger LDS and register footprint may lower
 occupancy enough to erase the saved barriers, so this static screen establishes
-only a plausible candidate. No GPU numerical, original-model, PP or TG result
-exists yet. The frozen local benchmark is SHA256
+only a plausible candidate. A first original-model full-request screen is now
+complete on `.155` with one same-input control/candidate pair. The candidate
+is substantially slower in this observation, so the option stays default OFF.
+The pair is a one-shot screen; its unusual decode-time change cannot come from
+this prefill-only dispatch and is retained as unresolved run variation rather
+than attributed to BK4. The frozen local benchmark is SHA256
 `9cdd74527ff961f2cef12dedf64b3d4b79d2deea2fa89063843dfc8faee77cd2`.
 [All static fields](../evidence/glm53-q8-wide-i8-bk4-local-r1/static.json).
 
-The next GPU priority is a larger stage, particularly the 18.069 s routed
-IQ2/Q2 expert sum or 8.056 s sparse PV sum. This BK4 candidate remains
-available for a bounded component screen; only a worthwhile component gain
-would justify a same-host 16K/TG128 original-model control/candidate pair.
-That pair must establish full-array numerical behavior, PP, TG and Q8 dense
-kernel attribution before a quality or performance claim. The source remains
-an isolated opt-in until then.
+| Arm | PP (tok/s) | TG (tok/s) | Prefill (s) | Decode (s) | TTFT (s) | Total (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BK4 OFF control | 319.77 | 10.277 | 51.237 | 12.455 | 56.764 | 71.920 |
+| BK4 ON candidate | 221.96 | 4.898 | 73.815 | 26.132 | 95.781 | 124.117 |
+| Candidate change | −30.59% | −52.34% | +44.07% | +109.81% | +68.74% | +72.58% |
+
+Both commands consumed the same 16,384 physical IDs in eight consecutive
+2,048-token prefill chunks, then decoded128 tokens. Capacity was32768, cache
+off, C1, warmups0 and repetitions1. The input SHA256 is
+`5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5`; all128
+output IDs matched, as a diagnostic only. The saved plans, binary hashes,
+raw one-shot outputs and independent closure receipts are indexed in the
+[Q8 BK4 result record](../config/glm53-q8-wide-i8-bk4-155-20261010-r1-results.json).
+
+The next source review should move to the routed IQ2/Q2 expert sum (18.069 s
+in the saved trace) or sparse PV sum (8.056 s). Do not spend another GPU run
+on BK4 without a source explanation for the extreme one-shot regression; the
+decode path is unchanged, so the observed TG/total delta is not attributable
+to the candidate. BK4 remains opt-in and default OFF.

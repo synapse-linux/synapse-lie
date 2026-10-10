@@ -9487,3 +9487,23 @@ source audit moves to original-Q8 W8A8 prefill tile/staging code, beginning
 with the existing BK4 variant and the two frequent shapes. The
 [IQ2 screen record](../config/glm53-iq2-adaptive-155-20261010-r1-results.json)
 contains the exact plans, rates and closure hashes.
+
+
+## GLM Q8 BK4 full-request screen — 2026-10-10 UTC
+
+Completed a same-host `.155` control/candidate pair for the existing wide-Q8
+I8 BK4 prefill option. The 16K prompt was processed as eight 2K chunks, then
+TG128, capacity32768, cache off, C1, no warmup and one repetition. PP was
+319.77 tok/s with BK4 off and 221.96 with it on (−30.59%); TG was 10.277 vs
+4.898 tok/s and total time 71.920 vs 124.117 s (+72.58%). The option remains
+default OFF. BK4 is prefill-only, so the large TG shift is unexplained and is
+not claimed as caused by the candidate. Output IDs matched but are diagnostic
+only. The initial control launch failed before child start because the copied
+binary lacked execute bits; it is retained, and the corrected control and
+candidate both exited0 with independent strong closures. No `.157` use.
+
+The source roadmap now moves to the routed IQ2/Q2 expert sum and sparse PV
+paths. No further BK4 performance run is justified until the measured
+prefill regression and unrelated decode shift have a code-level explanation.
+Exact plans, input and binary hashes, raw metrics and closure receipts are in
+[`glm53-q8-wide-i8-bk4-155-20261010-r1-results.json`](../config/glm53-q8-wide-i8-bk4-155-20261010-r1-results.json).
