@@ -180,6 +180,20 @@ actual exits if it exceeds that bound.
 [Retained parser exits and hashes](../evidence/glm53-long-context-timeout-preflight-r1/receipt.json),
 [selector regime](GLM53-INDEX-128K-WORK-BUDGET.md).
 
+The first original-model 128K point has since completed on `.155` with the
+same frozen binary: **183.666371 prefill tokens/s** for 131,072 physical IDs
+in 713.641801292 executor seconds, followed by **8.379656 decode tokens/s**
+for all 128 greedy tokens in 15.275089680 executor seconds. The complete
+client wall was 941.687013392 seconds because admission and model registration
+are outside the executor prefill timer. The independent reviewer confirmed
+the exact IDs, 64 prefill calls, 128 single-row decode calls, no cache hits and
+`finish=length`; command exit and strong closure are 0. This is one `.155`
+sample, whereas the 16K 284.971193/11.888553 sample is from `.157`; their
+ratio is not a controlled context-only comparison. No 256K rate or memory-fit
+claim follows from the 128K completion.
+[128K raw JSONL and independent review](../evidence/glm53-long-128k-155-20261010-r1/review.json),
+[128K strong closure](../evidence/glm53-long-128k-155-20261010-r1/strong-closure.json).
+
 The `.155` GPU runner now accepts a separate long-window plan schema for
 these **two frozen points only**. It pins `synapse-lie-bench --suite core`, the
 original USB GGUF path, each exact physical-ID file and capacity, 2K chunks,
