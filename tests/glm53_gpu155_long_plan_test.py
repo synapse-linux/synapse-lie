@@ -91,6 +91,42 @@ class LongPlanTest(unittest.TestCase):
         with self.assertRaises(AssertionError):
             RUNNER.validate_command(bad)
 
+    def test_256k_profile_is_explicit_and_cannot_change_workload(self):
+        plan = long_plan(262144)
+        plan['schema'] = RUNNER.PROFILE_SCHEMA
+        plan['instrumentation'] = 'rocprofiler-kernel-csv'
+        plan['headline_eligible'] = False
+        plan['environment'] = RUNNER.profile_environment(plan['run_id'])
+        plan['external_source'] = {
+            RUNNER.PROFILE_TOOL: 'tool-digest',
+            RUNNER.PROFILE_SDK: 'sdk-digest',
+        }
+        self.assertEqual(RUNNER.validate_command(plan).name, 'lossless-head64')
+        for field, value in (('ROCPROF_KERNEL_TRACE', '0'),
+                             ('ROCPROF_OUTPUT_PATH', '/tmp/trace')):
+            bad = copy.deepcopy(plan)
+            bad['environment'][field] = value
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                RUNNER.validate_command(bad)
+        bad = copy.deepcopy(plan)
+        bad['external_source'].pop(RUNNER.PROFILE_SDK)
+        with self.assertRaises(AssertionError):
+            RUNNER.validate_command(bad)
+        bad = copy.deepcopy(plan)
+        bad['prompt_tokens'] = 131072
+        _, old_file, _ = RUNNER.LONG_POINTS[262144]
+        capacity, new_file, new_hash = RUNNER.LONG_POINTS[131072]
+        bad['source'].pop(old_file)
+        bad['source'][new_file] = new_hash
+        bad['command'][bad['command'].index('--tokens-file') + 1] = new_file
+        bad['command'][bad['command'].index('--context') + 1] = str(capacity)
+        with self.assertRaises(AssertionError):
+            RUNNER.validate_command(bad)
+        bad = copy.deepcopy(plan)
+        bad['command'][bad['command'].index('--chunk') + 1] = '1024'
+        with self.assertRaises(AssertionError):
+            RUNNER.validate_command(bad)
+
 
 if __name__ == "__main__":
     unittest.main()

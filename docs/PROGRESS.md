@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM 256K stage-profile plan validation — 2026-10-10 UTC
+
+The 128K/256K canonical rates are complete, but neither run recorded GPU
+kernel families or the streaming selector's cost. The `.155` runner now has
+an explicit **diagnostic-only** 256K schema using the same original model,
+physical IDs, `lossless-head64` binary, C1/TG128, 2K chunks and cache-off
+contract. It pins the installed ROCm profiler libraries and permits only
+kernel-trace CSV output; profiled rates are ineligible as canonical PP/TG.
+Focused local plan tests pass for both canonical points, the strict profile
+environment, the historical short plan and negative workload substitutions.
+The initial negative-test setup error (exit 1) and corrected suite (exit 0)
+are retained. No profile GPU job has started under this schema.
+[Runner validation](../evidence/glm53-256k-profiler-runner-local-r1/receipt.json).
+
 ## GLM original-model 128K and 256K rates on .155 — 2026-10-10 UTC
 
 The frozen `lossless-head64` executable SHA256 `039086e3…` completed one

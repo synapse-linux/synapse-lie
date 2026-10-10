@@ -13,8 +13,11 @@ import subprocess
 import time
 ROOT=Path(__file__).resolve().parents[1]
 LONG_SCHEMA='synapse-lie.glm53-gpu155-long-window.v1'
+PROFILE_SCHEMA='synapse-lie.glm53-gpu155-long-profile.v1'
 LONG_MODEL='/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf'
 LONG_BINARY_SHA256='039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66'
+PROFILE_TOOL='/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so'
+PROFILE_SDK='/opt/rocm/lib/librocprofiler-sdk.so'
 MODEL_FIELDS=('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns','st_atime_ns')
 LONG_POINTS={
     131072: (131200,'evidence/glm53-existing-bench-input-131072-r1/physical-ids.json',
@@ -25,6 +28,16 @@ LONG_POINTS={
 
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def profile_environment(run_id):
+    return {
+        'LC_ALL':'C','TZ':'UTC','ROCPROFILER_LIBRARY_CTOR':'1',
+        'LD_PRELOAD':f'{PROFILE_TOOL}:{PROFILE_SDK}',
+        'ROCP_TOOL_LIBRARIES':PROFILE_TOOL,
+        'ROCPROF_OUTPUT_FILE_NAME':f'{run_id}-trace',
+        'ROCPROF_OUTPUT_PATH':str(ROOT/'evidence'/run_id),
+        'ROCPROF_OUTPUT_FORMAT':'csv','ROCPROF_KERNEL_TRACE':'1',
+        'ROCPROF_STATS':'1',
+    }
 def identity(pid):
     try:
         s=Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split()
@@ -35,7 +48,7 @@ def validate_command(p):
     """Keep the historic short-window contract; pin the new long C1 workload."""
     assert p['host']=='192.168.5.155'
     command=p['command'];exe=(ROOT/command[0]).resolve()
-    if p['schema']==LONG_SCHEMA:
+    if p['schema'] in (LONG_SCHEMA,PROFILE_SCHEMA):
         assert 1<=p['timeout_seconds']<=3900
         assert p['run_id'] and '/' not in p['run_id'] and p['run_id'] not in ('.','..')
         assert exe.is_relative_to(ROOT/'run') and exe.name=='lossless-head64'
@@ -55,7 +68,15 @@ def validate_command(p):
                   '--kv-cache-ram-mb','0','--output',
                   f"evidence/{p['run_id']}/bench.jsonl"]
         assert command==expected,'Long-context command differs from frozen C1 contract'
-        assert p.get('environment',{})=={},'No environment overrides in long-context run'
+        if p['schema']==PROFILE_SCHEMA:
+            assert point==262144,'Only the measured 256K point is profiled'
+            assert p.get('instrumentation')=='rocprofiler-kernel-csv'
+            assert p.get('headline_eligible') is False
+            assert p.get('environment')==profile_environment(p['run_id'])
+            assert set(p.get('external_source',{}))=={PROFILE_TOOL,PROFILE_SDK}
+        else:
+            assert p.get('environment',{})=={},'No environment overrides in long-context run'
+            assert not p.get('external_source')
     else:
         assert p['schema']=='synapse-lie.glm53-gpu155-window.v1'
         assert p['timeout_seconds']<=1200
@@ -84,6 +105,7 @@ def main():
         return dict(at=now(),boot=boot,kfd_clients=owners,cpu_celsius=temps)
     pre=probe();save('preflight.json',pre);assert not pre['kfd_clients']
     for name,h in p['source'].items():assert digest(ROOT/name)==h,name
+    for name,h in p.get('external_source',{}).items():assert digest(Path(name))==h,name
     command=p['command']
     assert digest(exe)==p['executable_sha256'];command=[str(exe),*command[1:]]
     for item in p.get('host_checks',[]):assert json.loads((ROOT/item).read_text())['exit_code']==0,item
@@ -122,7 +144,10 @@ def main():
                     try:child.wait(timeout=3)
                     except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGKILL)
             rc=child.wait()
-        save('command.json',dict(command=command,exit_code=rc,guard_reason=reason,cpu_peak=max(cpu) if cpu else None,finished=now()))
+        save('command.json',dict(command=command,environment=p.get('environment',{}),
+                                 instrumentation=p.get('instrumentation','none'),
+                                 exit_code=rc,guard_reason=reason,
+                                 cpu_peak=max(cpu) if cpu else None,finished=now()))
         assert identity(child.pid) is None
         groups=[x for d in Path('/proc').iterdir() if d.name.isdecimal() if (x:=identity(int(d.name))) and x['group']==child.pid];assert not groups
         after=probe();save('postflight.json',after)

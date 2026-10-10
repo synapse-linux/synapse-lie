@@ -1,0 +1,16 @@
+{
+  "schema": "synapse-lie.glm53-256k-profiler-runner-local.v1",
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-10T00:36:50.625553+00:00",
+  "scope": "Local Python plan-validation tests; no GPU/model inference",
+  "source_sha256": {
+    "tools/run-glm53-gpu-155.py": "c0575327cfa6c6e45abade670f917f89bbdfd2056385b21824aee9078cf3a4e7",
+    "tests/glm53_gpu155_long_plan_test.py": "477ca114bd33a7377958d9b3691a3f24153e515d5ab1ca1e9a98f7979facc1d3"
+  },
+  "test_command": "python3 -m unittest tests.glm53_gpu155_long_plan_test -v",
+  "initial_test_exit_code": 1,
+  "initial_failure": "The new negative test expected AssertionError after changing prompt_tokens only, but omitted the corresponding source key and raised KeyError before the targeted guard. No production command was run.",
+  "corrected_test_exit_code": 0,
+  "corrected_tests": 5,
+  "diff_check_exit_code": 0
+}
