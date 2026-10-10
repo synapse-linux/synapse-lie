@@ -2,7 +2,7 @@
   "schema": "synapse-lie.gufo-state-edits.v1",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
   "license": "MIT",
-  "scope": "Production default-ON Compile/Object use the complete C17 frontend; typed shared-handle/error projection remains private. Original OFF and existing helper probes remain guarded/available.",
+  "scope": "Production default-ON Compile/Object and native parameter/envelope factories use C17 policy; typed shared-handle/error projections remain private. Native generation selection is separate. Original OFF and existing helper probes remain available.",
   "edits": [
     {
       "path": "src/core/json_constraint.cpp",
@@ -12,12 +12,12 @@
     {
       "path": "src/core/json_constraint.hpp",
       "old": "  JsonConstraint() = default;\n",
-      "new": "  JsonConstraint() = default;\n#if LIE_C17_SAMPLING\n  static std::shared_ptr<const JsonConstraint> CompileNative(\n      const json::Value&, bool strict, bool object_only);\n#endif\n"
+      "new": "  JsonConstraint() = default;\n#if LIE_C17_SAMPLING\n  static std::shared_ptr<JsonConstraint> CompileNative(\n      const json::Value&, bool strict, bool object_only, const lie_tool_syntax *syntax = nullptr);\n#endif\n"
     },
     {
       "path": "src/core/json_constraint.cpp",
       "old": "std::shared_ptr<const JsonConstraint> JsonConstraint::Compile(\n",
-      "new": "#if LIE_C17_SAMPLING\nstd::shared_ptr<const JsonConstraint> JsonConstraint::CompileNative(\n    const json::Value& schema, bool strict, bool object_only) {\n  lie_gufo::NativeSchemaFrontend compiled;\n  compiled.compile(schema, strict, object_only);\n  auto grammar = std::shared_ptr<JsonConstraint>(new JsonConstraint());\n  grammar->root_ = compiled.root();\n  grammar->c17_program_ = compiled.take_program();\n  grammar->prompt_ = compiled.take_prompt();\n  grammar->lexemes_ = compiled.take_lexemes();\n  return grammar;\n}\n#endif\n\nstd::shared_ptr<const JsonConstraint> JsonConstraint::Compile(\n"
+      "new": "#if LIE_C17_SAMPLING\nstd::shared_ptr<JsonConstraint> JsonConstraint::CompileNative(\n    const json::Value& schema, bool strict, bool object_only, const lie_tool_syntax *syntax) {\n  lie_gufo::NativeSchemaFrontend compiled;\n  if (syntax) compiled.parameters(schema, strict, *syntax);\n  else compiled.compile(schema, strict, object_only);\n  auto grammar = std::shared_ptr<JsonConstraint>(new JsonConstraint());\n  grammar->root_ = compiled.root();\n  grammar->c17_program_ = compiled.take_program();\n  grammar->prompt_ = compiled.take_prompt();\n  grammar->lexemes_ = compiled.take_lexemes();\n  return grammar;\n}\n#endif\n\nstd::shared_ptr<const JsonConstraint> JsonConstraint::Compile(\n"
     },
     {
       "path": "src/core/json_constraint.cpp",
@@ -28,6 +28,31 @@
       "path": "src/core/json_constraint.cpp",
       "old": "    return JsonConstraintCompiler(schema, false).Compile(true);",
       "new": "#if LIE_C17_SAMPLING\n    return CompileNative(schema, false, true);\n#else\n    return JsonConstraintCompiler(schema, false).Compile(true);\n#endif"
+    },
+    {
+      "path": "src/core/json_constraint.hpp",
+      "old": "#include \"lie/schema_compile.h\"",
+      "new": "#include \"lie/schema_compile.h\"\n#include \"lie/tool_syntax.h\""
+    },
+    {
+      "path": "src/core/json_constraint.hpp",
+      "old": "  [[nodiscard]] State Start() const;",
+      "new": "#if LIE_C17_SAMPLING\n  static std::shared_ptr<const JsonConstraint> ToolParameters(\n      const json::Value&, bool strict, const lie_tool_syntax&);\n  static std::shared_ptr<const JsonConstraint> WithNativeTools(\n      std::shared_ptr<const JsonConstraint> answer, std::vector<Tool> tools,\n      bool required, bool parallel, const lie_tool_syntax&);\n#endif\n  [[nodiscard]] State Start() const;"
+    },
+    {
+      "path": "src/core/json_constraint.hpp",
+      "old": "  std::shared_ptr<const lie_schema_prompt> prompt_;",
+      "new": "  std::shared_ptr<const lie_schema_prompt> prompt_;\n  std::string native_parameter_syntax_;"
+    },
+    {
+      "path": "src/core/json_constraint.cpp",
+      "old": "std::shared_ptr<const JsonConstraint> JsonConstraint::Compile(\n",
+      "new": "#if LIE_C17_SAMPLING\nnamespace {\nstd::string NativeToolSyntaxKey(const lie_tool_syntax& syntax) {\n  uint8_t buffer[LIE_TOOL_SYNTAX_KEY_BYTES]; size_t bytes = 0;\n  if (!lie_tool_syntax_key(&syntax, buffer, &bytes))\n    throw std::invalid_argument(\"invalid native tool syntax\");\n  return {reinterpret_cast<const char *>(buffer), bytes};\n}\n}\nstd::shared_ptr<const JsonConstraint> JsonConstraint::ToolParameters(\n    const json::Value& schema, bool strict, const lie_tool_syntax& syntax) {\n  const auto identity = NativeToolSyntaxKey(syntax);\n  const auto key = std::string(strict ? \"strict:\" : \"schema:\") + identity + schema.dump();\n  if (key.size() > kMaxSchemaBytes) Invalid(\"maximum schema size is 2 MiB\");\n  static lie_gufo::GrammarCache<JsonConstraint> cache;\n  if (auto found = cache.get(key)) return found;\n  auto grammar = CompileNative(schema, strict, false, &syntax);\n  grammar->native_parameter_syntax_ = identity;\n  return cache.put(key, std::move(grammar));\n}\nstd::shared_ptr<const JsonConstraint> JsonConstraint::WithNativeTools(\n    std::shared_ptr<const JsonConstraint> answer, std::vector<Tool> tools,\n    bool required, bool parallel, const lie_tool_syntax& syntax) {\n  const auto identity = NativeToolSyntaxKey(syntax);\n  if (tools.empty()) return answer;\n  if (answer && !answer->native_parameter_syntax_.empty())\n    throw std::invalid_argument(\"native parameters cannot be an answer grammar\");\n  for (const auto& tool : tools)\n    if (!tool.second || tool.second->native_parameter_syntax_ != identity)\n      throw std::invalid_argument(\"native tool parameter syntax mismatch\");\n  using Key = std::tuple<std::string, std::shared_ptr<const JsonConstraint>,\n                         std::vector<Tool>, bool, bool>;\n  static lie_gufo::CompositionCache<Key, JsonConstraint> cache;\n  const Key key{identity, answer, tools, required, parallel};\n  if (auto found = cache.get(key)) return found;\n  const auto base = answer ? answer : Object();\n  auto grammar = std::shared_ptr<JsonConstraint>(new JsonConstraint());\n  grammar->prompt_ = base->prompt_;\n  std::vector<lie_composition_tool> descriptors;\n  std::vector<lie_gufo::CompositionSource> imports;\n  imports.push_back({base->c17_program_.get(), &base->lexemes_});\n  descriptors.reserve(tools.size());\n  for (const auto& [name, arguments] : tools) {\n    descriptors.push_back({reinterpret_cast<const uint8_t *>(name.data()),\n                           name.size(), arguments->c17_program_.get()});\n    imports.push_back({arguments->c17_program_.get(), &arguments->lexemes_});\n  }\n  lie_composition_description description;\n  lie_composition_description_init(&description);\n  lie_grammar_composition *raw = nullptr;\n  lie_gufo::composition_check(lie_composition_native_tools(&description,\n      base->c17_program_.get(), !answer, descriptors.data(), descriptors.size(),\n      required, parallel, &syntax, &raw));\n  lie_gufo::Composition composition(raw, lie_composition_release);\n  grammar->c17_program_ = lie_gufo::composition_finish(composition, imports,\n      grammar->lexemes_, grammar->root_, grammar->stop_only_when_complete_);\n  return cache.put(key, std::move(grammar));\n}\n#endif\n\nstd::shared_ptr<const JsonConstraint> JsonConstraint::Compile(\n"
+    },
+    {
+      "path": "src/core/json_constraint.cpp",
+      "old": "  if (tools.empty())\n    return answer;\n#if LIE_C17_SAMPLING\n  using Key =",
+      "new": "  if (tools.empty())\n    return answer;\n#if LIE_C17_SAMPLING\n  for (const auto& tool : tools)\n    if (!tool.second || !tool.second->native_parameter_syntax_.empty())\n      throw std::invalid_argument(\"JSON tools require JSON parameter grammars\");\n  using Key ="
     }
   ]
 }

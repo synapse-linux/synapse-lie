@@ -79,6 +79,11 @@ public:
     frontend_check(lie_schema_frontend_compile(frontend_, object_only ? nullptr : schema.raw(),
       strict, object_only, &output_, &e), e);
   }
+  void parameters(const SchemaValue &schema, bool strict, const lie_tool_syntax &syntax) {
+    lie_schema_frontend_error e{};
+    frontend_check(lie_schema_frontend_compile_parameters(frontend_, schema.raw(),
+      strict, &syntax, &output_, &e), e);
+  }
   uint32_t root() const noexcept { return output_.compilation.root; }
   std::shared_ptr<const lie_grammar_program> take_program() {
     return {std::exchange(output_.compilation.program, nullptr), lie_grammar_program_release};

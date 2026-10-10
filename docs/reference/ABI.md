@@ -842,6 +842,12 @@ explicit string/type attributes need a further declaration rather than an
 implicit model-name condition. Native identifiers use the documented 128-byte
 ASCII subset.
 
+`lie_tool_syntax_key()` serializes the ABI and nine length-prefixed spellings
+into caller storage bounded by `LIE_TOOL_SYNTAX_KEY_BYTES` (589 bytes). Its
+identity is independent of addresses, padding and locale. Invalid declarations
+preserve both output destinations. This additive entry point leaves ABI 2
+layouts unchanged.
+
 `lie_schema_frontend_compile_parameters()` reuses the existing schema validator
 and publication/lifetime contracts. It supports direct closed object roots with
 at most 128 directly typed properties; nested JSON values retain the existing
@@ -881,6 +887,15 @@ independent composition owns its tables and the caller owns its bound predicates
 The existing JSON composition entry point is unchanged. These are construction
 APIs: the transitional provider has not switched its tool-generation mode.
 See [host controls and limits](../development/validation/native-tool-grammar-host-2026-10-10.json).
+
+The private provider's `ToolParameters` and `WithNativeTools` factories project
+these C17 programs into the existing sampler. They retain compiled parameters
+and compositions in separate existing C17 caches keyed by complete syntax and
+strictness. Mixing JSON parameters or a different native syntax is refused.
+The private C++ handles do not implement schema policy, transitions or eviction.
+The [sampler fixture](../development/validation/native-tool-provider-host-2026-10-10.json)
+checks token masks, EOS, copied state and cache retirement. Request-format
+selection is still pending; these factories do not yet change served output.
 
 `lie/grammar_cache.h` adds separate compiled-schema cache ABI 1: copied byte
 keys, bounded entries, opaque retained values and explicit release. Concurrent

@@ -523,6 +523,11 @@ add_executable(candidate-schema-string-core "${REPO}/tests/test_schema_string.c"
 add_executable(candidate-schema-frontend-core "${REPO}/tests/test_schema_frontend.c")
 target_link_libraries(candidate-schema-frontend-core PRIVATE candidate)
 add_test(NAME candidate-schema-native-frontend COMMAND candidate-schema-frontend-core)
+
+add_executable(candidate-native-tools "${REPO}/tests/sampling/native_tools.cpp")
+target_link_libraries(candidate-native-tools PRIVATE candidate)
+add_test(NAME candidate-native-tool-projection COMMAND candidate-native-tools)
+set_tests_properties(candidate-native-tool-projection PROPERTIES TIMEOUT 180)
 set_tests_properties(candidate-schema-native-frontend PROPERTIES TIMEOUT 180)
 add_executable(candidate-schema-frontend "${REPO}/tests/sampling/schema_frontend.cpp"
   $<TARGET_OBJECTS:candidate-schema-exposure>)

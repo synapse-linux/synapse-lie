@@ -39,6 +39,8 @@ policy, scheduling, state and metrics contracts.
    now pass [host controls](development/validation/native-tool-grammar-host-2026-10-10.json).
    Reserved-delimiter/parser alignment also passes
    [CPU controls](development/validation/native-tool-reserved-markers-host-2026-10-10.json).
+   Private native factories now pass
+   [sampler/cache controls](development/validation/native-tool-provider-host-2026-10-10.json).
    Provider activation, remaining schema shapes, GPU penalty reduction
    and original-model qualification remain open. Keep neutral repeat/DRY defaults and model-declared
    reasoning formats. Rebuild consumers together before model checks; keep

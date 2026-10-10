@@ -15,7 +15,10 @@ Adapted code includes:
   is first-party declarative policy. The raw delimiter predicate independently
   reuses the already attributed C17 quoted-string/Unicode state machine; it
   consumes framing in a bounded state rather than copying the new C++ matcher.
-  Provider activation is separate. No DS4 or sibling source is imported.
+  Private ToolParameters/WithNativeTools factories only project C17 programs
+  and shared owners into the existing sampler. C17 owns syntax cache identity,
+  schema/grammar policy and eviction. Request-format activation is separate.
+  No DS4 or sibling source is imported.
 - Literal/framing segmentation in src/prompt.c follows EncodeRendered in
   src/models/qwen/chat_template.cpp at independently fetched official Gufo
   a41e88da229441f31b49cef5ea1cbfc5f2704dc3 (MIT). C17 owns range validation and

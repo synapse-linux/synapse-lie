@@ -10,6 +10,7 @@ extern "C" {
 #define LIE_TOOL_SYNTAX_ABI 2u
 #define LIE_TOOL_SYNTAX_BYTES 64u
 #define LIE_TOOL_NAME_BYTES 128u
+#define LIE_TOOL_SYNTAX_KEY_BYTES (4u + 9u * (LIE_TOOL_SYNTAX_BYTES + 1u))
 /* Model-declared delimiters, independent of transport and numerical provider.
  * All strings are nonempty, NUL-terminated and at most 64 bytes. No escaping is
  * implicit. The parameter delimiter is consumed by both raw-string and typed
@@ -26,6 +27,12 @@ typedef struct {
   const char *parameter_reserved;
 } lie_tool_syntax;
 bool lie_tool_syntax_valid(const lie_tool_syntax *);
+/* Locale-neutral cache identity: big-endian ABI followed by nine byte-length
+ * prefixed spellings. No addresses, padding, allocation or mutable global state.
+ * The output array must have KEY_BYTES capacity and not overlap inputs/bytes.
+ * False preserves both destinations. The result owns no borrowed storage. */
+bool lie_tool_syntax_key(const lie_tool_syntax *,
+                         uint8_t output[LIE_TOOL_SYNTAX_KEY_BYTES], size_t *bytes);
 /* Conservative identifier subset matching the current native output parser:
  * ASCII letter/underscore first, then letters/digits/underscore/dot/hyphen. */
 bool lie_tool_name_valid(const uint8_t *, size_t);

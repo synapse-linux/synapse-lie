@@ -2,6 +2,27 @@
 
 # Development progress
 
+## Native tool factories reach the sampler — October 10, 2026
+
+The private provider now exposes thin parameter/envelope factories over the C17
+frontend and composition APIs. The existing C17 caches retain their compiled
+programs. A C17 byte key includes every model delimiter and the reserved marker;
+parameters compiled for a different syntax, or for JSON objects, cannot be
+mixed into a native envelope. Schema strictness remains unchanged.
+
+The CPU fixture passes 2,058 token-prefix checks and 2,041 actual greedy sampler
+draws, with invalid continuations ranked above valid tokens before masking.
+It covers EOS, vocabulary pieces, required/automatic/parallel calls, reasoning,
+copied-state rollback, concurrent cache access and use after eviction. Two
+pristine/fallback JSON witnesses remain byte-identical. All three tests pass
+ASan/UBSan/LeakSanitizer; [commands and limits](development/validation/native-tool-provider-host-2026-10-10.json)
+are retained. No GPU or performance result is inferred.
+
+These factories are ready for request-format selection. `lie_sequence_constrain`
+and chat rendering still select their legacy JSON constraint path; changing
+them together, broader native schema shapes and original-model qualification
+remain open. Original Mini r9 continues on its frozen runtime.
+
 ## Align reserved tool markers and JSON output — October 10, 2026
 
 The native parameter compiler and model declaration now distinguish framing
