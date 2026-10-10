@@ -561,7 +561,7 @@ lie_status lie_cuda_gdn_cycle_close(lie_cuda_gdn_cycle **out,lie_error *e) {
     if(p->round.phase==LIE_GDN_CYCLE_FAILED) {
         r=cuda_result(p,cudaStreamSynchronize(p->stream),e);if(r!=LIE_OK)return r;
         uint64_t queued=0;r=lie_pending_rows_queued_generation(p->core,&queued,e);if(r!=LIE_OK)return r;
-        if(queued==p->round.ticket.generation) {
+        if(p->round.ticket.generation && queued==p->round.ticket.generation) {
             r=lie_pending_rows_settle_queued_accept(p->core,p->round.ticket,0,e);
             if(r!=LIE_BACKEND_FAILED)return r==LIE_OK?
                 fail(e,LIE_BACKEND_FAILED,"Failed GDN close did not poison queued acceptance"):r;

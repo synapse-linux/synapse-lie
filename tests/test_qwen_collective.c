@@ -11,6 +11,7 @@
 #define lie_cuda_gdn_io_guard_enqueue prior_io_guard
 #define lie_cuda_gdn_tree_enqueue prior_tree_enqueue
 #define lie_cuda_gdn_tree_guard_enqueue prior_tree_guard
+#define LIE_COLLECTIVE_FIXTURE 1
 #include "test_qwen_gdn.c"
 #undef __wrap_calloc
 #undef cudaMemcpyAsync
@@ -24,6 +25,7 @@
 #include "cuda_qwen_collective_internal.h"
 #include "cuda_output_projection.h"
 #include "lie/cuda_copy.h"
+#include "lie/cuda_qwen_cache_prefix.h"
 #include "lie/cuda_ple.h"
 #include "lie/cuda_mtp_input.h"
 #include "lie/qwen_mtp_weights.h"
@@ -120,6 +122,13 @@ static void require(lie_status r,const lie_error *e) {
     assert(r==LIE_OK);
 }
 static lie_cuda_span fake_span(uint64_t n) {return (lie_cuda_span){fake(n),n};}
+lie_status lie_cuda_qwen_cache_prefix_enqueue(const lie_cuda_qwen_cache_prefix_args *a,lie_error *e) {
+    (void)e;
+    assert(a && a->abi_version==LIE_CUDA_QWEN_CACHE_PREFIX_ABI && a->struct_bytes==sizeof(*a));
+    assert(a->source_layout && a->destination_layout && a->source && a->destination);
+    assert(a->stream==compute_stream && a->position<=a->source_position && a->position<=a->destination_capacity);
+    ++queued;return LIE_OK;
+}
 cudaError_t cudaDeviceGetAttribute(int *out,int kind,int d) {(void)d;if(fault())return cudaErrorUnknown;*out=kind==cudaDevAttrComputeCapabilityMajor?12:kind==cudaDevAttrComputeCapabilityMinor?1:kind==cudaDevAttrMultiProcessorCount?48:kind==cudaDevAttrMaxRegistersPerMultiprocessor?65536:kind==cudaDevAttrMaxBlocksPerMultiprocessor?32:1536;return cudaSuccess;}
 /* Explicit completed packet fixture. Never executes gather, casts, selection,
  * reductions or neural arithmetic on the HOST. DEVICE spans stay inert. */

@@ -76,7 +76,7 @@ lie_status lie_qcol_serial_begin(lie_cuda_qwen_collective *p,uint32_t prefill,co
     b->rows=rows;b->count=1;b->segments[0]=(lie_qcol_segment){0,0,rows,logits};
     b->ends_count=prefill && logits;b->ends[0]=rows-1;
     b->pending_active=b->staged=0;
-    p->kept[0]=(int32_t)rows;p->starts[0][0]=0;p->starts[0][1]=(int32_t)rows;
+    p->kept[0]=(int32_t)rows;
     p->layer=p->linear=p->embedded=p->finished=p->head_rows[0]=p->head_rows[1]=0;
     p->serial_tokens=tokens;p->serial_logits=logits;p->serial_finished=p->serial_committed=0;return LIE_OK;
 }

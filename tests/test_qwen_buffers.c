@@ -13,6 +13,14 @@ static int device;
 static uintptr_t address=UINT64_C(0x100000000);
 static struct { void *p;size_t bytes; } segments_live[512],pinned_live[32];
 static void *compute_stream=(void*)(uintptr_t)0x7000;
+#ifndef LIE_COLLECTIVE_FIXTURE
+cudaError_t cudaThreadExchangeStreamCaptureMode(enum cudaStreamCaptureMode *mode) {
+    assert(mode && *mode==cudaStreamCaptureModeRelaxed);return cudaSuccess;
+}
+cudaError_t cudaEventSynchronize(cudaEvent_t event) {
+    assert(event);return cudaStreamSynchronize(compute_stream);
+}
+#endif
 static int fault(void) { return ++calls==fail_at; }
 void *__real_calloc(size_t,size_t);
 void *__wrap_calloc(size_t n,size_t m) { return fault()?NULL:__real_calloc(n,m); }

@@ -3,7 +3,6 @@
 #ifndef LIE_TEST_COLLECTIVE_CUDA_RUNTIME_API_H
 #define LIE_TEST_COLLECTIVE_CUDA_RUNTIME_API_H
 #include "../cuda_buffers_stub/cuda_runtime_api.h"
-enum cudaStreamCaptureMode { cudaStreamCaptureModeRelaxed=0 };
 enum {cudaDevAttrComputeCapabilityMajor=100,cudaDevAttrComputeCapabilityMinor=101,
       cudaDevAttrMultiProcessorCount=102,cudaDevAttrMaxThreadsPerMultiProcessor=103,
       cudaDevAttrMaxRegistersPerMultiprocessor=104,cudaDevAttrMaxBlocksPerMultiprocessor=105};

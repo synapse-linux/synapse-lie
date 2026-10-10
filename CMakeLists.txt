@@ -1233,6 +1233,7 @@ if(BUILD_TESTING)
   list(REMOVE_ITEM LIE_SERIAL_HOST_SOURCES tests/test_qwen_collective.c tests/cuda_serial_unselected_fixture.c)
   get_target_property(LIE_SERIAL_HOST_LINKS test-qwen-collective LINK_LIBRARIES)
   add_executable(test-qwen-serial-owner tests/test_qwen_serial_owner.c ${LIE_SERIAL_HOST_SOURCES}
+    src/cuda_graph_context.c
     src/cuda_qwen_serial_resources.c src/cuda_qwen_serial_gdn.c src/cuda_qwen_serial_forward.c
     src/cuda_qwen_serial.c src/cuda_qwen_serial_graphs.c src/cuda_qwen_serial_kept.c
     src/cuda_qwen_serial_prefill.c src/cuda_qwen_serial_cache.c src/cuda_qwen_serial_sample.c

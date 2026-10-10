@@ -64,7 +64,7 @@ lie_status lie_cuda_qwen_serial_kept_begin(lie_cuda_qwen_serial *p,lie_cuda_qwen
     lie_cuda_qwen_serial_kept *s=calloc(1,sizeof(*s));if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original serial kept-State metadata");
     s->owner=p;s->next=p->kept;s->sizes=sizes;s->generation=p->generation;s->use_mtp=use_mtp;s->phase=LIE_QKEPT_PLANNED;
     s->value=(lie_qcol_snapshot){.refs=1,.slot=0,.position=p->compute.positions[0]+point,.mtp_length=(uint32_t)mtp,
-        .row=point,.at=0,.interior=point<p->rows,.kept=(int32_t)point,.starts={0,(int32_t)point},.device_bytes=sizes.device_bytes};
+        .row=point,.at=0,.interior=point<p->rows,.device_bytes=sizes.device_bytes};
     base->reserved_device+=sizes.device_bytes;base->reserved_metadata+=sizes.metadata_bytes;
     p->sizes.device_bytes+=sizes.device_bytes;p->sizes.metadata_bytes+=sizes.metadata_bytes;
     p->kept=s;++p->kept_count;p->active_kept=s;p->compute.checkpoints[0]=&s->value;*out=s;return LIE_OK;

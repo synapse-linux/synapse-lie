@@ -80,8 +80,8 @@ static void cleanup(lie_cuda_qwen_gdn **p,lie_cuda_qwen_buffers_group **g,lie_cu
     assert(lie_cuda_qwen_buffers_group_close(g,NULL)==LIE_OK && !*g);clean(m);observed=NULL;
 }
 static void emit_round(lie_cuda_gdn_cycle *p) {
-    const lie_cuda_gdn_tables_args *a=p->tables.args;const lie_cuda_gdn_segment *segs=a->segments.data;
-    printf("{\"rows\":%u,\"layers\":%u,\"nk\":%u,\"nv\":%u,\"parity\":%u,\"segments\":[",p->tables.info.rows,a->layers,a->nk,a->nv,a->current_parity);
+    const lie_cuda_gdn_tables_args *a=p->round.tables.args;const lie_cuda_gdn_segment *segs=a->segments.data;
+    printf("{\"rows\":%u,\"layers\":%u,\"nk\":%u,\"nv\":%u,\"parity\":%u,\"segments\":[",p->round.tables.info.rows,a->layers,a->nk,a->nv,a->current_parity);
     for(unsigned s=0;s<a->streams;++s) {
         printf("%s{\"rows\":%u,\"held\":[",s?",":"",segs[s].rows);
         const int32_t *held=segs[s].pending_rows.data;
@@ -91,10 +91,10 @@ static void emit_round(lie_cuda_gdn_cycle *p) {
         printf("],\"rec\":[");for(unsigned li=0;li<a->layers;++li)printf("%s%llu",li?",":"",(unsigned long long)(uintptr_t)rec[li].data);
         printf("]}");
     }
-    printf("],\"integers\":[");const int32_t *ints=p->table_host[0].data;const int64_t *ptrs=p->table_host[1].data;
-    for(uint64_t i=0;i<p->table_host[0].bytes/4u;++i)printf("%s%d",i?",":"",ints[i]);
-    printf("],\"pointers\":[");for(uint64_t i=0;i<p->table_host[1].bytes/8u;++i)printf("%s%lld",i?",":"",(long long)ptrs[i]);
-    printf("],\"i32_bytes\":%llu,\"i64_bytes\":%llu}\n",(unsigned long long)p->table_host[0].bytes,(unsigned long long)p->table_host[1].bytes);
+    printf("],\"integers\":[");const int32_t *ints=p->round.table_host[0].data;const int64_t *ptrs=p->round.table_host[1].data;
+    for(uint64_t i=0;i<p->round.table_host[0].bytes/4u;++i)printf("%s%d",i?",":"",ints[i]);
+    printf("],\"pointers\":[");for(uint64_t i=0;i<p->round.table_host[1].bytes/8u;++i)printf("%s%lld",i?",":"",(long long)ptrs[i]);
+    printf("],\"i32_bytes\":%llu,\"i64_bytes\":%llu}\n",(unsigned long long)p->round.table_host[0].bytes,(unsigned long long)p->round.table_host[1].bytes);
 }
 static void replay(lie_cuda_qwen_gdn *p) {
     observed=p;lie_cuda_qwen_gdn_view v;assert(lie_cuda_qwen_gdn_hold(p,&v,NULL)==LIE_OK);

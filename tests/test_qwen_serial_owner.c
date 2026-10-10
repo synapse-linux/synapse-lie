@@ -2,7 +2,9 @@
 /* Actual complete C17 owners over inert/refusing DEVICE endpoints. Tests
  * admission, launch/borrow ownership and teardown only, never neural forward. */
 #define LIE_QWEN_COLLECTIVE_FIXTURE_MAIN prior_serial_collective_fixture_main
+#define lie_cuda_window_shift_serial_guard_enqueue prior_serial_shift
 #include "test_qwen_collective.c"
+#undef lie_cuda_window_shift_serial_guard_enqueue
 #include "cuda_qwen_serial_internal.h"
 
 cudaError_t cudaDeviceSynchronize(void) {return cudaStreamSynchronize(compute_stream);}
@@ -10,6 +12,7 @@ cudaError_t cudaStreamBeginCapture(cudaStream_t s,int mode) {(void)s;(void)mode;
 cudaError_t cudaStreamEndCapture(cudaStream_t s,cudaGraph_t *out) {(void)s;*out=NULL;return cudaErrorUnknown;}
 cudaError_t cudaStreamIsCapturing(cudaStream_t s,cudaStreamCaptureStatus *out) {(void)s;*out=cudaStreamCaptureStatusNone;return cudaSuccess;}
 cudaError_t cudaGraphLaunch(cudaGraphExec_t x,cudaStream_t s) {(void)x;(void)s;return cudaErrorUnknown;}
+cudaError_t cudaGraphGetNodes(cudaGraph_t g,void **nodes,size_t *count) {(void)g;(void)nodes;(void)count;return cudaErrorUnknown;}
 cudaError_t cudaGraphInstantiateWithFlags(cudaGraphExec_t *x,cudaGraph_t g,unsigned long long f) {(void)g;(void)f;*x=NULL;return cudaErrorUnknown;}
 cudaError_t cudaGraphDestroy(cudaGraph_t g) {(void)g;return cudaErrorUnknown;}
 cudaError_t cudaGraphExecDestroy(cudaGraphExec_t g) {(void)g;return cudaErrorUnknown;}
@@ -37,13 +40,18 @@ static lie_cuda_qwen_serial_options serial_options(void) {
 static lie_cuda_completion *serial_completion(void) {
     lie_cuda_completion *c=NULL;lie_wake_options o={8,8192};require(lie_cuda_completion_create(compute_stream,&o,&c,NULL),NULL);return c;
 }
+static lie_cuda_memory *serial_memory(void) {
+    lie_cuda_memory_options o={.abi_version=1,.struct_bytes=sizeof(o),
+        .pool={1,sizeof(lie_cache_pool_options),512,128,UINT64_C(64)<<30},.metadata_budget_bytes=UINT64_MAX};
+    lie_cuda_memory *m=NULL;assert(lie_cuda_memory_create_queued(&o,128,&m,NULL)==LIE_OK);return m;
+}
 static void *foreign_serial(void *arg) {
     lie_cuda_qwen_serial_status s;assert(lie_cuda_qwen_serial_snapshot(arg,&s,NULL)==LIE_WRONG_OWNER);return NULL;
 }
 int main(void) {
     model();lie_error e={0};unsigned boundaries=0;
     for(unsigned failed=0;failed<2;++failed) {
-        lie_cuda_memory *m=memory();lie_cuda_completion *completion=serial_completion();lie_cuda_qwen_serial_engine *g=NULL;
+        lie_cuda_memory *m=serial_memory();lie_cuda_completion *completion=serial_completion();lie_cuda_qwen_serial_engine *g=NULL;
         lie_cuda_qwen_serial_engine_options o={.abi_version=1,.struct_bytes=sizeof(o),.serial=serial_options(),.request={1,sizeof(o.request),16,2,.7}};
         pages_ready=0;pages_locked=0;
         assert(lie_cuda_qwen_serial_engine_create_tables((void *)1,m,(void *)2,(void *)3,completion,&o,NULL,100,90,&g,&e)==LIE_INVALID && !g && !weight_pins && !pipeline_pins);
@@ -57,7 +65,7 @@ int main(void) {
         require(lie_cuda_completion_close(&completion,&e),&e);clean(&m);assert(!weight_pins && !pipeline_pins);
     }
     for(unsigned graphs=0;graphs<2;++graphs)for(unsigned steps=0;steps<3;++steps) {
-        lie_cuda_memory *m=memory();lie_cuda_completion *completion=serial_completion();lie_cuda_qwen_serial_engine *g=NULL;
+        lie_cuda_memory *m=serial_memory();lie_cuda_completion *completion=serial_completion();lie_cuda_qwen_serial_engine *g=NULL;
         lie_cuda_qwen_serial_engine_options o={.abi_version=1,.struct_bytes=sizeof(o),.graphs=graphs,
             .serial=serial_options(),.request={1,sizeof(o.request),16,2,.7}};
         require(lie_cuda_qwen_serial_engine_create((void *)1,m,(void *)2,(void *)3,completion,&o,NULL,&g,&e),&e);
@@ -77,7 +85,7 @@ int main(void) {
         assert(!weight_pins && !pipeline_pins && !reads[0].active && !reads[1].active);++boundaries;
     }
     for(unsigned drafts=0;drafts<2;++drafts) {
-        lie_cuda_memory *m=memory();lie_cuda_completion *completion=serial_completion();lie_cuda_qwen_serial *p=NULL,*twin=NULL;
+        lie_cuda_memory *m=serial_memory();lie_cuda_completion *completion=serial_completion();lie_cuda_qwen_serial *p=NULL,*twin=NULL;
         lie_cuda_qwen_serial_options o=serial_options();require(lie_cuda_qwen_serial_create((void *)1,m,(void *)2,(void *)3,completion,&o,&p,&e),&e);
         require(lie_cuda_qwen_serial_twin(p,&twin,&e),&e);
         assert(twin->resources->state_view.states[0].conv.data!=p->resources->state_view.states[0].conv.data);
@@ -101,7 +109,7 @@ int main(void) {
         assert(!weight_pins && !pipeline_pins);
     }
     for(unsigned failure=1;failure<=24;++failure) {
-        lie_cuda_memory *m=memory();lie_cuda_completion *completion=serial_completion();lie_cuda_qwen_serial *p=NULL;
+        lie_cuda_memory *m=serial_memory();lie_cuda_completion *completion=serial_completion();lie_cuda_qwen_serial *p=NULL;
         lie_cuda_qwen_serial_options o=serial_options();calls=0;fail_at=failure;
         lie_status r=lie_cuda_qwen_serial_create((void *)1,m,(void *)2,(void *)3,completion,&o,&p,&e);
         assert(r!=LIE_OK);fail_at=0;

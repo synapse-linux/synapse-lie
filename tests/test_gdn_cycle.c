@@ -276,7 +276,10 @@ static void finish(fixture *f,unsigned outcome) {
     assert(lie_cuda_gdn_cycle_poll(f->cycle,f->ticket,&done,NULL)==LIE_OK && done && status(f).phase==LIE_PENDING_READY);
 }
 static void destroy(fixture *f) {
-    assert(lie_cuda_gdn_cycle_close(&f->cycle,NULL)==LIE_OK && !f->cycle);
+    lie_error e={0};lie_status r=lie_cuda_gdn_cycle_close(&f->cycle,&e);
+    if(r!=LIE_OK)fprintf(stderr,"GDN fixture close: status=%u phase=%u generation=%llu error=%s\n",
+        r,f->cycle?f->cycle->round.phase:0,f->cycle?(unsigned long long)f->cycle->round.ticket.generation:0,e.message);
+    assert(r==LIE_OK && !f->cycle);
     assert(lie_pending_rows_close(&f->core,NULL)==LIE_OK && !f->core);free(f->arena.data);
     for(unsigned i=0;i<LIE_GDN_CYCLE_FIELD_COUNT;++i)free(f->fields.buffers[i].data);
 }
@@ -460,7 +463,9 @@ int main(int argc,char **argv) {
             assert(lie_cuda_gdn_cycle_accept_seal(failed.cycle,failed.ticket,host(&failed.final,4),NULL)==LIE_OK);
             unsigned done=99;
             assert(lie_cuda_gdn_cycle_accept_poll(failed.cycle,failed.ticket,&done,NULL)==LIE_BACKEND_FAILED && done==1);
-            assert(status(&failed).phase==LIE_PENDING_FAILED && !status(&failed).current_parity && !status(&failed).accepted_rounds);
+            /* Queued acceptance publishes replay parity before its GPU fault
+             * is observed; the failed core poisons any dependent successor. */
+            assert(status(&failed).phase==LIE_PENDING_FAILED && status(&failed).current_parity==1 && status(&failed).accepted_rounds==1);
         }
         fail_event_destroy=1;
         assert(lie_cuda_gdn_cycle_close(&failed.cycle,NULL)==LIE_BACKEND_FAILED && failed.cycle && status(&failed).holds==1);
