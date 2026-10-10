@@ -19,6 +19,9 @@
 #endif
 #define GLM53_VOCAB 154880u
 #define GLM53_HIDDEN 4096u
+#ifndef LIE_GLM53_GREEDY_DECODE
+#define LIE_GLM53_GREEDY_DECODE 0
+#endif
 
 struct lie_model {
     lie_glm53_model *weights;
@@ -41,6 +44,8 @@ struct lie_sequence {
     atomic_bool cancelled;
     lie_glm53_stack_guard caller_stack;
     int frontier, stopped, decoding;
+    int logits_valid,frontier_best_valid;
+    int32_t frontier_best;
 };
 static lie_status fail(lie_error *e, lie_status status, const char *message) {
     if (e) snprintf(e->message, sizeof(e->message), "%s", message);
@@ -332,9 +337,30 @@ static lie_status completed(lie_sequence *s,lie_status status,const int32_t *tok
     memmove(s->prefix+s->tokens,tokens,count*sizeof(*tokens));s->tokens+=count;s->frontier=1;return LIE_OK;
 }
 static lie_status step(lie_sequence *s, int32_t token, lie_glm53_phase phase, lie_error *e) {
-    lie_status status=lie_glm53_session_step_phase(s->session,phase,token,s->logits,
-                                           lie_glm53_model_info(s->model->weights)->vocab,e);
-    return completed(s,status,&token,1,e);
+    lie_status status;
+#if LIE_GLM53_GREEDY_DECODE
+    int32_t next_best=-1;
+    if(phase==LIE_GLM53_DECODE && !s->model->mtp)
+        status=lie_glm53_session_step_greedy(s->session,phase,token,&next_best,e);
+    else
+#endif
+        status=lie_glm53_session_step_phase(s->session,phase,token,s->logits,
+            lie_glm53_model_info(s->model->weights)->vocab,e);
+    status=completed(s,status,&token,1,e);
+    if(status==LIE_OK) {
+#if LIE_GLM53_GREEDY_DECODE
+        if(phase==LIE_GLM53_DECODE && !s->model->mtp) {
+            s->frontier_best=next_best;s->frontier_best_valid=1;s->logits_valid=0;
+        } else
+#endif
+        {
+            s->logits_valid=1;
+            s->frontier_best=greedy_token(s->logits,
+                lie_glm53_model_info(s->model->weights)->vocab);
+            s->frontier_best_valid=1;
+        }
+    }
+    return status;
 }
 lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *p, size_t n, lie_error *e) {
     lie_status status=active(s,e);if(status!=LIE_OK)return status;
@@ -348,7 +374,12 @@ lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *p, size_t n, lie
     if(s->tokens==n)return LIE_OK;
     size_t added=n-s->tokens;
     status=lie_glm53_session_prefill(s->session,p+s->tokens,added,s->logits,vocab,e);
-    return completed(s,status,p+s->tokens,added,e);
+    status=completed(s,status,p+s->tokens,added,e);
+    if(status==LIE_OK) {
+        s->logits_valid=1;s->frontier_best=greedy_token(s->logits,vocab);
+        s->frontier_best_valid=1;
+    }
+    return status;
 }
 lie_status lie_sequence_logits(lie_sequence *s,float *out,size_t capacity,size_t *required,lie_error *e) {
     lie_status status=active(s,e);if(status!=LIE_OK)return status;
@@ -356,6 +387,11 @@ lie_status lie_sequence_logits(lie_sequence *s,float *out,size_t capacity,size_t
     *required=lie_glm53_model_info(s->model->weights)->vocab;
     if(!s->frontier)return fail(e,LIE_INVALID,"GLM sequence has no completed frontier");
     if(capacity<*required)return fail(e,LIE_BUFFER_SMALL,"GLM logits output is too small");
+    if(!s->logits_valid) {
+        status=lie_glm53_session_read_logits(s->session,s->logits,*required,e);
+        if(status!=LIE_OK)return status;
+        s->logits_valid=1;
+    }
     memcpy(out,s->logits,*required*sizeof(*out));return LIE_OK;
 }
 static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
@@ -483,7 +519,7 @@ lie_status lie_sequence_decode(lie_sequence *s,lie_decode_result *out,lie_error 
         return status;
     }
     uint32_t vocab=lie_glm53_model_info(s->model->weights)->vocab;
-    int32_t best=0;for(uint32_t i=1;i<vocab;++i)if(s->logits[i]>s->logits[best])best=(int32_t)i;
+    int32_t best=s->frontier_best_valid?s->frontier_best:greedy_token(s->logits,vocab);
     if(s->stopped || lie_glm53_is_stop(s->model->weights,(uint32_t)best)){
         s->decoding=1;s->stopped=1;*out=(lie_decode_result){.stop=1,.position=(uint32_t)s->tokens};return LIE_OK;
     }

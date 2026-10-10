@@ -809,6 +809,26 @@ matched AR/MTP pair only after the separately coordinated MTP window is
 admitted. Do not infer a serving or TG gain from fewer host synchronization
 calls alone.
 
+## Kyojin GPU-side greedy decode candidate
+
+Kyojin samples directly from device logits for greedy decode. LIE's initial
+GLM provider supports greedy generation but used to copy all 154,880 F32 output
+logits (about 605 KiB) to the CPU and scan them for each token. The explicit
+`LIE_GLM53_GREEDY_DECODE` candidate now runs the existing deterministic GPU
+argmax kernel after the output projection and returns only the token ID and a
+non-finite flag. The provider caches that next token for decode; full logits
+remain available through a lazy readback when `lie_sequence_logits` is asked.
+The AR path with this option off and the MTP path are unchanged. The optional
+result buffer adds 8 GPU bytes per session. Ties retain the lowest token ID,
+matching the C17 scan.
+
+The full Kyojin candidate HIP build passes, and the executor contract fixture
+is run with the option ON to cover next-token caching and lazy logits exposure.
+This removes a large transfer and CPU scan in source terms, but the added GPU
+reduction launch and synchronization have not yet been measured on original
+weights. Keep the option in the explicit candidate profile; do not report it
+as a decode improvement before a matched `.155` rate comparison.
+
 ## Q8 BK4 same-host full-request screen
 
 Four matched original-antirez Q2 C1 requests were collected on `.155`: two

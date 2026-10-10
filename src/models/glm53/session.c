@@ -14,6 +14,9 @@
 #ifndef LIE_GLM53_GPU_SCOPES
 #define LIE_GLM53_GPU_SCOPES 0
 #endif
+#ifndef LIE_GLM53_GREEDY_DECODE
+#define LIE_GLM53_GREEDY_DECODE 0
+#endif
 #ifndef LIE_GLM53_BATCH_PREFILL
 #define LIE_GLM53_BATCH_PREFILL 0
 #endif
@@ -43,9 +46,10 @@ struct lie_glm53_session {
     buffer *latent[LIE_GLM53_TRUNK],*pool[LIE_GLM53_TRUNK],*tail[LIE_GLM53_TRUNK];
     buffer *mtp_latent,*mtp_pool,*mtp_tail,*mtp_predictor_checkpoint_tail,*mtp_carry;
     buffer *mtp_pending_hidden;
-    buffer *mtp_argmax;
+    buffer *mtp_argmax,*step_argmax;
     buffer *mtp_step_hidden_mapping;
     float *mtp_step_hidden;
+    int last_logits_device_only;
     uint32_t mtp_position,mtp_predictor_checkpoint_position;
     int mtp_predictor_checkpoint_active,mtp_predictor_checkpoint_pending_valid;
     int mtp_pending_valid;
@@ -182,6 +186,9 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
     ALLOC(q_low,64*512*4);ALLOC(attended,64*512*4);ALLOC(heads,64*256*4);
     ALLOC(index_raw,128*4);ALLOC(index_gate,128*4);ALLOC(index_q,32*128*4);ALLOC(index_weights,32*4);
     ALLOC(scores,(uint64_t)(context/4?context/4:1)*4);ALLOC(selected,2051*4);
+#if LIE_GLM53_GREEDY_DECODE
+    ALLOC(step_argmax,2*sizeof(int32_t));
+#endif
 #if LIE_GLM53_DSA_DECODE_SPLIT
     ALLOC(dsa_decode_scratch,LIE_GLM53_DSA_DECODE_SCRATCH_BYTES);
 #endif
@@ -879,8 +886,11 @@ lie_status lie_glm53_session_mtp_reconcile_verified(lie_glm53_session *s,
 uint32_t lie_glm53_session_position(const lie_glm53_session *s) {return s?s->position:0;}
 void lie_glm53_session_cancel(lie_glm53_session *s) {if(s)atomic_store_explicit(&s->cancelled,1,memory_order_release);}
 static lie_status step_token(lie_glm53_session *s,lie_glm53_phase phase,
-    int32_t token,float *logits,size_t capacity,int need_logits,lie_error *e) {
-    if(!s || (need_logits && !logits) || token<0 || token>=154880)return fail(e,LIE_INVALID,"Invalid GLM token or logits output");
+    int32_t token,float *logits,size_t capacity,int need_logits,
+    int32_t *greedy_token_out,lie_error *e) {
+    if(!s || (need_logits && !logits && !greedy_token_out) ||
+       (logits && greedy_token_out) || token<0 || token>=154880)
+        return fail(e,LIE_INVALID,"Invalid GLM token or logits output");
     if(!pthread_equal(s->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
     if(phase!=LIE_GLM53_PREFILL && phase!=LIE_GLM53_DECODE)return fail(e,LIE_INVALID,"Invalid GLM execution phase");
     if(s->failed)return fail(e,LIE_BACKEND_FAILED,"GLM session is poisoned");
@@ -889,7 +899,7 @@ static lie_status step_token(lie_glm53_session *s,lie_glm53_phase phase,
 #endif
     if(s->mtp_predictor_checkpoint_active)
         return fail(e,LIE_INVALID,"GLM MTP predictor draft transaction is active");
-    if(need_logits && capacity<154880)return fail(e,LIE_BUFFER_SMALL,"GLM logits buffer is too small");
+    if(need_logits && logits && capacity<154880)return fail(e,LIE_BUFFER_SMALL,"GLM logits buffer is too small");
     if(s->position>=s->context)return fail(e,LIE_RESOURCE_LIMIT,"GLM context is full");
     if(atomic_load_explicit(&s->cancelled,memory_order_acquire))return fail(e,LIE_CANCELLED,"GLM session cancelled");
     s->phase=phase;
@@ -899,6 +909,8 @@ static lie_status step_token(lie_glm53_session *s,lie_glm53_phase phase,
 #endif
     lie_status status=LIE_GLM53_GPU_SCOPES?lie_glm53_gpu_scope_begin(s->gpu,e):LIE_OK;
     int submitted_scope=LIE_GLM53_GPU_SCOPES && status==LIE_OK;
+    int32_t greedy_reduced[2]={-1,1};
+    uint32_t fault=0;
     if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
 #if LIE_GLM53_BATCH_PREFILL
     if(status==LIE_OK && deferred_decode)
@@ -923,35 +935,100 @@ static lie_status step_token(lie_glm53_session *s,lie_glm53_phase phase,
     if(status==LIE_OK && need_logits)status=lie_glm53_gpu_hc_collapse(s->gpu,s->collapsed,s->hc[0],NULL,4096,1,e);
     if(status==LIE_OK && need_logits)status=lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->global[LIE_GLM53_OUTPUT_NORM],4096,1e-5f,e);
     if(status==LIE_OK && need_logits)status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,s->logits,s->norm,0,e);
-    if(status==LIE_OK && need_logits && !deferred_decode)status=lie_glm53_gpu_read(s->gpu,s->logits,logits,154880*4,e);
-    if(status==LIE_OK && need_logits && !deferred_decode)for(unsigned i=0;i<154880;++i)if(!isfinite(logits[i])) {status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM logits");break;}
+    if(status==LIE_OK && greedy_token_out)status=lie_glm53_gpu_argmax(s->gpu,
+        s->step_argmax,s->logits,154880,1,e);
+#if LIE_GLM53_BATCH_PREFILL
+    if(status==LIE_OK && deferred_decode && submitted_scope && greedy_token_out)
+        status=lie_glm53_gpu_read_deferred(s->gpu,s->batch[GB_FAULT],
+            &fault,sizeof(fault),e);
+#endif
+    if(status==LIE_OK && greedy_token_out && submitted_scope)
+        status=lie_glm53_gpu_read_deferred(s->gpu,s->step_argmax,
+            greedy_reduced,sizeof(greedy_reduced),e);
+    if(status==LIE_OK && need_logits && logits && !deferred_decode &&
+       !greedy_token_out)
+        status=lie_glm53_gpu_read(s->gpu,s->logits,logits,154880*4,e);
+    if(status==LIE_OK && need_logits && logits && !deferred_decode &&
+       !greedy_token_out)for(unsigned i=0;i<154880;++i)if(!isfinite(logits[i])) {
+        status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM logits");break;
+    }
     if(submitted_scope) {
         lie_status drained=lie_glm53_gpu_scope_end(s->gpu,status==LIE_OK?e:NULL);
         if(status==LIE_OK)status=drained;
     }
 #if LIE_GLM53_BATCH_PREFILL
     if(status==LIE_OK && deferred_decode) {
-        uint32_t fault=0;
-        status=lie_glm53_gpu_read(s->gpu,s->batch[GB_FAULT],&fault,sizeof(fault),e);
+        if(!submitted_scope || !greedy_token_out)
+            status=lie_glm53_gpu_read(s->gpu,s->batch[GB_FAULT],
+                &fault,sizeof(fault),e);
         if(status==LIE_OK && fault)status=fail(e,LIE_BACKEND_FAILED,"Invalid GLM expert selection");
-        if(status==LIE_OK && need_logits)
+        if(status==LIE_OK && need_logits && logits && !greedy_token_out)
             status=lie_glm53_gpu_read(s->gpu,s->logits,s->pending_logits,154880*4,e);
-        if(status==LIE_OK && need_logits)for(unsigned i=0;i<154880;++i)
+        if(status==LIE_OK && need_logits && logits && !greedy_token_out)for(unsigned i=0;i<154880;++i)
             if(!isfinite(s->pending_logits[i])) {
                 status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM logits");break;
             }
         if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
         if(status==LIE_OK && atomic_load_explicit(&s->cancelled,memory_order_acquire))
             status=fail(e,LIE_CANCELLED,"GLM session cancelled before decode publication");
-        if(status==LIE_OK && need_logits)memcpy(logits,s->pending_logits,154880*4);
+        if(status==LIE_OK && need_logits && logits && !greedy_token_out)
+            memcpy(logits,s->pending_logits,154880*4);
     }
 #endif
-    if(status==LIE_OK)++s->position;else s->failed=1;
+    if(status==LIE_OK && greedy_token_out && !submitted_scope)
+        status=lie_glm53_gpu_read(s->gpu,s->step_argmax,greedy_reduced,
+            sizeof(greedy_reduced),e);
+    if(status==LIE_OK && greedy_token_out &&
+       (greedy_reduced[1] || greedy_reduced[0]<0 || greedy_reduced[0]>=154880))
+        status=fail(e,LIE_BACKEND_FAILED,"Invalid or non-finite GLM greedy logits");
+    if(status==LIE_OK && greedy_token_out) {
+        status=lie_gguf_payload_check_identity(s->payload,e);
+        if(status==LIE_OK && atomic_load_explicit(&s->cancelled,memory_order_acquire))
+            status=fail(e,LIE_CANCELLED,"GLM session cancelled before greedy publication");
+    }
+    if(status==LIE_OK) {
+        if(greedy_token_out){*greedy_token_out=greedy_reduced[0];s->last_logits_device_only=1;}
+        else s->last_logits_device_only=0;
+        ++s->position;
+    } else s->failed=1;
     return status;
 }
 lie_status lie_glm53_session_step_phase(lie_glm53_session *s,lie_glm53_phase phase,
     int32_t token,float *logits,size_t capacity,lie_error *e) {
-    return step_token(s,phase,token,logits,capacity,1,e);
+    return step_token(s,phase,token,logits,capacity,1,NULL,e);
+}
+lie_status lie_glm53_session_step_greedy(lie_glm53_session *s,
+    lie_glm53_phase phase,int32_t token,int32_t *next_token,lie_error *e) {
+#if !LIE_GLM53_GREEDY_DECODE
+    (void)s;(void)phase;(void)token;(void)next_token;
+    return fail(e,LIE_UNSUPPORTED,"GPU greedy decode candidate is disabled");
+#else
+    if(s && s->mtp_enabled)
+        return fail(e,LIE_UNSUPPORTED,"GPU greedy step is reserved for plain AR sessions");
+    if(!next_token || phase!=LIE_GLM53_DECODE)
+        return fail(e,LIE_INVALID,"Greedy token output requires decode phase");
+    return step_token(s,phase,token,NULL,0,1,next_token,e);
+#endif
+}
+lie_status lie_glm53_session_read_logits(lie_glm53_session *s,float *logits,
+    size_t capacity,lie_error *e) {
+    if(!s || !logits)return fail(e,LIE_INVALID,"Invalid GLM logits readback");
+    if(!pthread_equal(s->owner,pthread_self()))
+        return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
+    if(s->failed)return fail(e,LIE_BACKEND_FAILED,"GLM session is poisoned");
+    if(!s->last_logits_device_only)
+        return fail(e,LIE_INVALID,"No device-only greedy logits are pending");
+    const uint32_t vocab=lie_glm53_model_info(s->model)->vocab;
+    if(capacity<vocab)return fail(e,LIE_BUFFER_SMALL,"GLM logits buffer is too small");
+    lie_status status=lie_gguf_payload_check_identity(s->payload,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_read(s->gpu,s->logits,logits,
+        (size_t)vocab*sizeof(float),e);
+    if(status==LIE_OK)for(uint32_t i=0;i<vocab;++i)if(!isfinite(logits[i])) {
+        status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM logits");break;
+    }
+    if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
+    if(status==LIE_OK)s->last_logits_device_only=0;else s->failed=1;
+    return status;
 }
 #if LIE_GLM53_BATCH_PREFILL
 #include "prefill.inc"
@@ -971,14 +1048,17 @@ lie_status lie_glm53_session_prefill(lie_glm53_session *s,const int32_t *tokens,
     for(size_t i=0;i<count;++i)if(tokens[i]<0 || tokens[i]>=154880)
         return fail(e,LIE_INVALID,"Invalid GLM prefill token");
 #if LIE_GLM53_BATCH_PREFILL
-    if(s->mtp_enabled)return prefill_batch(s,tokens,count,logits,NULL,NULL,NULL,1,e);
-    return prefill_batch(s,tokens,count,logits,NULL,NULL,NULL,0,e);
+    lie_status status=s->mtp_enabled?
+        prefill_batch(s,tokens,count,logits,NULL,NULL,NULL,1,e):
+        prefill_batch(s,tokens,count,logits,NULL,NULL,NULL,0,e);
+    if(status==LIE_OK)s->last_logits_device_only=0;
+    return status;
 #else
     if(s->mtp_enabled)
         return fail(e,LIE_UNSUPPORTED,"GLM MTP prefill requires batched projection support");
     for(size_t i=0;i<count;++i) {
         int last=i+1==count;
-        lie_status status=step_token(s,LIE_GLM53_PREFILL,tokens[i],last?logits:NULL,last?capacity:0,last,e);
+        lie_status status=step_token(s,LIE_GLM53_PREFILL,tokens[i],last?logits:NULL,last?capacity:0,last,NULL,e);
         if(status!=LIE_OK)return status;
     }
     return LIE_OK;

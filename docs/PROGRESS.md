@@ -9730,3 +9730,17 @@ allocation is freed. The two small outputs may still stage internally. MTP
 previously lost to AR in the measured screen. No model/GPU run was performed;
 keep the change experimental pending a matched MTP/AR run under a fresh
 coordinated window.
+
+### Kyojin GPU-side greedy decode candidate — 2026-10-10
+
+Added an explicit provider path that reduces each decoded GLM output on the
+GPU and returns only the greedy token plus the non-finite status, avoiding the
+605 KiB logits download and host argmax for each decode step. Full logits are
+still materialized on demand through the existing sequence-logits API, and
+plain AR/MTP behavior stays selectable. The composed `KyojinCandidate` HIP
+build passes; the provider contract fixture passes with this option enabled,
+including cached next-token choice and lazy full-logit readback. Lifetime,
+batch-graph and executor-contract tests pass under ASan/UBSan. This is not a
+performance result: the GPU argmax launch and synchronization need a matched
+original-weight decode comparison before claiming a gain. No model/GPU run was
+performed.

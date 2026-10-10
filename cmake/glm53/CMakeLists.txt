@@ -10,6 +10,7 @@ option(LIE_GLM53_BENCH "Link the owned GLM provider into the existing synapse-li
 option(LIE_GLM53_MTP "Expose the embedded GLM predictor through explicit benchmark MTP admission" OFF)
 option(LIE_GLM53_QWEN_PROJECTIONS "Explicit unqualified Qwen Q8_1 projection candidate" OFF)
 option(LIE_GLM53_GPU_SCOPES "Explicit completed-token GPU submission scope candidate" OFF)
+option(LIE_GLM53_GREEDY_DECODE "Reduce greedy decode logits on GPU and return one token" OFF)
 option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical candidate" OFF)
 option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
 option(LIE_GLM53_HC_FUSED_PREFILL "Experimental Kyojin fused original-BF16 mHC prefill" OFF)
@@ -455,7 +456,8 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
     LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
-    LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>)
+    LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>
+    LIE_GLM53_GREEDY_DECODE=$<BOOL:${LIE_GLM53_GREEDY_DECODE}>)
   target_link_libraries(lie_glm53_executor PUBLIC lie_glm53 lie_glm53_gpu Threads::Threads m)
   add_executable(synapse-lie-glm53 "${LIE_ROOT}/tools/glm53_generate.c")
   target_link_libraries(synapse-lie-glm53 PRIVATE lie_glm53_executor)
@@ -561,7 +563,8 @@ if(BUILD_TESTING)
     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
     LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
-    LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>)
+    LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
+    LIE_GLM53_GREEDY_DECODE=$<BOOL:${LIE_GLM53_GREEDY_DECODE}>)
   add_test(NAME glm53_executor_contract COMMAND test_glm53_executor_contract)
   set_tests_properties(glm53_gguf_parser glm53_binding_state PROPERTIES TIMEOUT 120)
   set_tests_properties(glm53_session_lifetime PROPERTIES TIMEOUT 120)

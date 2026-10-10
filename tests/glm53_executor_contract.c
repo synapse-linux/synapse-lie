@@ -25,6 +25,7 @@ static struct lie_gguf_catalog catalog;
 static const lie_glm53_info info={.vocab=8,.all_weights_bytes=123456,.ar_ready=1,.mtp_ready=1};
 static unsigned checks,steps,opens,closes,live_sessions,tokenizer_calls;
 static unsigned prefill_steps,decode_steps;
+static unsigned greedy_steps,lazy_logit_reads;
 static unsigned prefill_calls;
 static int32_t mtp_proposals[3],mtp_target_after[3],mtp_extra_after;
 static unsigned mtp_step_count,mtp_capture_count,mtp_reconciled_count;
@@ -93,6 +94,24 @@ lie_status lie_glm53_session_step_phase(lie_glm53_session *s,lie_glm53_phase pha
     if(s->mtp){s->pending_valid=1;s->pending_token=token;s->predictor_position=s->position-1;}
     if(cancel_on_step)lie_sequence_cancel(shared);
     return LIE_OK;
+}
+lie_status lie_glm53_session_read_logits(lie_glm53_session *s,float *out,
+    size_t n,lie_error *e){(void)e;if(!s||!out||n<8)return LIE_INVALID;
+    ++lazy_logit_reads;
+    for(size_t i=0;i<n;++i)out[i]=-8.0f;
+    out[2]=2.0f;
+    return LIE_OK;}
+lie_status lie_glm53_session_step_greedy(lie_glm53_session *s,
+    lie_glm53_phase phase,int32_t token,int32_t *best,lie_error *e){
+    float logits[8];if(!best)return LIE_INVALID;
+    lie_status status=lie_glm53_session_step_phase(s,phase,token,logits,8,e);
+    if(status==LIE_OK){
+        *best=0;
+        for(int32_t i=1;i<8;++i)
+            if(logits[i]>logits[*best])*best=i;
+        ++greedy_steps;
+    }
+    return status;
 }
 uint32_t lie_glm53_session_position(const lie_glm53_session *s){return s?s->position:0;}
 lie_status lie_glm53_session_prefill(lie_glm53_session *s,const int32_t *tokens,
@@ -306,6 +325,11 @@ int main(void){
     lie_decode_result d={.token=-99,.position=999};
     CHECK(lie_sequence_decode(s,&d,&e)==LIE_OK && d.emitted==1 && !d.stop && d.token==2 && d.position==4);
     CHECK(prefill_steps==3 && decode_steps==1);
+#if LIE_GLM53_GREEDY_DECODE
+    CHECK(greedy_steps==1 && !lazy_logit_reads);
+    CHECK(lie_sequence_logits(s,logits,8,&required,&e)==LIE_OK && logits[2]==2 &&
+          lazy_logit_reads==1);
+#endif
     CHECK(lie_sequence_prefill(s,input,5,&e)==LIE_INVALID);
     CHECK(lie_sequence_close(&s,&e)==LIE_OK && !s && !live_sessions);
     CHECK(lie_model_close(&m,&e)==LIE_OK && !m);

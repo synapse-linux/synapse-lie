@@ -34,6 +34,14 @@ lie_status lie_glm53_session_step(lie_glm53_session *, int32_t token,
  * The Qwen candidate uses its four-row Q2 down kernel only for decode. */
 lie_status lie_glm53_session_step_phase(lie_glm53_session *, lie_glm53_phase,
     int32_t token, float *logits, size_t capacity, lie_error *);
+/* Greedy-only decode result path: computes output logits on device, reduces to
+ * the same lowest-index argmax, and returns the token without copying the full
+ * vocabulary to host memory. The latest logits remain available through
+ * session_read_logits until the next successful step/prefill. */
+lie_status lie_glm53_session_step_greedy(lie_glm53_session *,lie_glm53_phase,
+    int32_t token,int32_t *next_token,lie_error *);
+lie_status lie_glm53_session_read_logits(lie_glm53_session *,float *logits,
+    size_t capacity,lie_error *);
 /* Known causal prompt tokens: validate the entire input before mutation and
  * compute/download logits only for the final token. All 45 trunk layers and
  * state updates still execute for every token. Default composition is the
