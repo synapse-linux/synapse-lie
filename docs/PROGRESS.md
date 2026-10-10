@@ -9782,6 +9782,21 @@ small. The prefill and other format readers are unchanged. The final composed
 GLM run will decide the combined profile's practical value; no new GPU request
 was used for this profile-selection change.
 
+The same profile now includes the original-format Q2 down packed-code staging
+and omission of activation LDS stores for complete unused expert tiles. These
+are both prefill-only Kyojin scheduling transfers; their generic CMake defaults
+remain OFF and decode dispatch is unaffected. Packed Q2 has a marginal,
+inconclusive 2K screen; padded-store omission has static/resource evidence but
+no model-rate measurement. Keep both in the integrated candidate for grouped
+measurement after source imports. No GPU run or model-quality gate was made by
+this profile change. ROCm HIP compile/link and `--build-info` both exit0 with
+both flags verified ON in the effective cache. Executable SHA256 is
+`fafe7b7c7a36bbb76565335baad2c9a373a12d3b3374155154c46f3c0313ce15`; the
+initial superseded build had the packed option OFF due duplicate profile-list
+membership, which was fixed before the recorded build. Exact flags and both
+hashes are in
+[`evidence/glm53-kyojin-compose-moE-r1/build.json`](../evidence/glm53-kyojin-compose-moE-r1/build.json).
+
 ## Bounded DSA score backing threshold
 
 The experimental 512-row score slab now starts at 256K capacity instead of

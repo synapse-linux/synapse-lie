@@ -125,9 +125,13 @@ cmake --build .deps/glm53-mmq-candidate --target synapse-lie-bench -j4
 This profile does not load a model or grant GPU admission. The saved executable
 used for the final row is `.deps/glm53-composed-mtp-admission-20261010-r1/synapse-lie-bench`
 at SHA256 `6d9ee278625c97a80c37828bf91a669b3c52360b16ec18774ec16f2452c7c7ba`.
-The next source review targets native expert computation and dense Q8 at
-K4096/M8192 and K8192/M4096. A retained historical trace puts KDA's off-diagonal
-body near0.3% of total kernel time, so that body cannot close the broad gap.
+The candidate now composes original-format Q2 down packed-code/wave-private
+staging and suppression of unused padded activation stores with the existing
+IQ2/Q2 expert path. Both remain opt-in in generic builds and have no integrated
+performance attribution yet. The next source review targets native expert
+computation and dense Q8 at K4096/M8192 and K8192/M4096. A retained historical
+trace puts KDA's off-diagonal body near0.3% of total kernel time, so that body
+cannot close the broad gap.
 Keep the context curve and original-model AR/MTP/task evaluation grouped at
 the end of the import work; the 2K result does not substitute for them.
 

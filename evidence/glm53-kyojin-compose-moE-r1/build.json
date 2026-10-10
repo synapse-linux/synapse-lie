@@ -1,0 +1,39 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-compose-build.v1",
+  "date": "2026-10-10",
+  "branch": "feature/glm53-dsa-decode-split",
+  "source": "original antirez GLM-5.3-Flash GGUF paths; no model loaded",
+  "cmake_profile": "cmake/glm53/KyojinCandidate.cmake",
+  "configure_command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/lie-glm53-kyojin-compose-next -DCMAKE_BUILD_TYPE=Release",
+  "build_command": "cmake --build /tmp/lie-glm53-kyojin-compose-next --target synapse-lie-bench -j4",
+  "build_exit": 0,
+  "build_info_command": "/tmp/lie-glm53-kyojin-compose-next/synapse-lie-bench --build-info",
+  "build_info_exit": 0,
+  "compiler": "ROCm HIP Clang 22.0.0",
+  "device_execution": false,
+  "model_execution": false,
+  "executable_sha256": "fafe7b7c7a36bbb76565335baad2c9a373a12d3b3374155154c46f3c0313ce15",
+  "selected_options": {
+    "LIE_GLM53_Q2_DOWN_PACKED_PIPELINE": true,
+    "LIE_GLM53_ROUTED_SKIP_PADDED_ACT": true,
+    "LIE_GLM53_Q2_DOWN_BM256": false,
+    "LIE_GLM53_INDEX_SCORE_TILE512": false,
+    "LIE_GLM53_Q8_DECODE_PIPELINE": true,
+    "LIE_GLM53_HC_FUSED_PREFILL": true,
+    "LIE_GLM53_HC_APPLY_FUSED_PREFILL": true,
+    "LIE_GLM53_KDA_FUSED_PREP": true,
+    "LIE_GLM53_INDEX_WMMA_M64N128": true,
+    "LIE_GLM53_INDEX_WMMA_DIRECT_TOPK": true,
+    "LIE_GLM53_PV_HEAD64": true,
+    "LIE_GLM53_DECODE_INDEX_WAVE": true
+  },
+  "superseded_build": {
+    "executable_sha256": "7afd6d7bacdaca513c0dc9417b08fafd985355c98ced8cbfa6fefa793eb3fb5b",
+    "exit": 0,
+    "issue": "Initial profile edit listed Q2_DOWN_PACKED_PIPELINE in both ON and OFF option loops, leaving it OFF. The profile order was fixed and the final executable above was rebuilt with the option ON."
+  },
+  "limitations": [
+    "Compile/link and build-info only; no model, GPU kernel, numerical or performance result.",
+    "The integrated source paths remain experimental and are not default runtime policy."
+  ]
+}
