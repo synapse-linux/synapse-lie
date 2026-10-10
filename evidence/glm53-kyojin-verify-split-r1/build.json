@@ -1,0 +1,44 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-verify-split.v1",
+  "date": "2026-10-10",
+  "branch": "feature/glm53-dsa-decode-split",
+  "source_pin": "Kyojin 9b43d671640f227277dad68002679f9857aba336",
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "option": {
+    "LIE_GLM53_DSA_VERIFY_SPLIT": true,
+    "generic_default": false,
+    "dispatch": "MTP target verification, 2-3 rows, position+rows>2048"
+  },
+  "workspace_bytes_max_three_rows": 6316032,
+  "commands": [
+    {
+      "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/lie-glm53-kyojin-verify-split-r1 -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release",
+      "exit": 0
+    },
+    {
+      "command": "cmake --build /tmp/lie-glm53-kyojin-verify-split-r1 --target test_glm53_batch_layout synapse-lie-bench -j4",
+      "exit": 0
+    },
+    {
+      "command": "ctest --test-dir /tmp/lie-glm53-kyojin-verify-split-r1 -R 'glm53_batch_layout$' --output-on-failure",
+      "exit": 0,
+      "result": "1/1 CTest passed; fixture reported 5807 checks"
+    },
+    {
+      "command": "/tmp/lie-glm53-kyojin-verify-split-r1/synapse-lie-bench --build-info",
+      "exit": 0,
+      "result": "Build identity only; no model or GPU execution"
+    },
+    {
+      "command": "cmake -S cmake/glm53 -B /tmp/lie-glm53-kyojin-verify-split-off-r1 -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DLIE_GLM53_HIP=OFF -DLIE_GLM53_DSA_VERIFY_SPLIT=OFF && cmake --build /tmp/lie-glm53-kyojin-verify-split-off-r1 --target test_glm53_batch_layout -j4 && ctest --test-dir /tmp/lie-glm53-kyojin-verify-split-off-r1 -R 'glm53_batch_layout$' --output-on-failure",
+      "exit": 0,
+      "result": "Generic OFF planner/layout build and CTest pass; cache confirms option OFF"
+    }
+  ],
+  "executable_sha256": "e1e3cd3952abc81a19a67e610e412d1b152990b76abec0054bd0fcdc37bc2a68",
+  "limitations": [
+    "No original model was loaded and no kernel was executed.",
+    "The split path's performance and model-output impact remain unmeasured.",
+    "Ordinary prefill, one-row verification and AR decode keep their prior path."
+  ]
+}

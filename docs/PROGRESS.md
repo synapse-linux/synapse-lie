@@ -9838,3 +9838,19 @@ Earlier Release layout tests pass with the option ON (5657 checks) and OFF
 checks). Default LeakSanitizer exited8 under this host's ptrace setup; both
 the failure and successful rerun are preserved in
 [`evidence/glm53-index-score-tile-threshold-r1/receipt.json`](../evidence/glm53-index-score-tile-threshold-r1/receipt.json).
+
+## Kyojin multi-query DSA verification path imported — 2026-10-10 UTC
+
+GLM target verification submits two or three proposal rows through
+`prefill_batch`, so it did not use LIE's existing single-query AR split-key
+kernel. Added opt-in `LIE_GLM53_DSA_VERIFY_SPLIT`: for captured MTP verification
+rows past the 2048-token dense prefix it launches 16 key partitions per row
+and head, then combines partial softmax state. AR, ordinary prefill, one-row
+verification and the dense prefix keep their prior dispatch. The batch planner
+reserves 6,316,032 bytes for the maximum three verification rows; it reuses the
+existing expert workspace after its DSA use. The Kyojin candidate enables this
+source path. Full HIP configure/build, C17 planner/layout CTest and build-info
+all exit0; the fixture reports 5,807 checks. No model or GPU execution was
+performed, so this records an imported/compiled path, not a rate or quality
+result. Exact binary hash and commands:
+[`evidence/glm53-kyojin-verify-split-r1/build.json`](../evidence/glm53-kyojin-verify-split-r1/build.json).

@@ -365,6 +365,13 @@ lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
     uint32_t capacity,lie_error *);
+lie_status lie_glm53_gpu_dsa_verify_batch(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *const batch[GB_BUFFERS],
+    lie_glm53_gpu_buffer *latent,lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    lie_glm53_gpu_buffer *tail_history,
+    const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
+    const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
+    uint32_t capacity,lie_error *);
 /* MTP prompt/cache priming: publish only layer-45 latent/index state. */
 lie_status lie_glm53_gpu_dsa_cache_batch(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *const batch[GB_BUFFERS],

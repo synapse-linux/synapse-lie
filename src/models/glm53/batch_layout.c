@@ -10,6 +10,9 @@
 #ifndef LIE_GLM53_INDEX_SCORE_TILE512
 #define LIE_GLM53_INDEX_SCORE_TILE512 0
 #endif
+#ifndef LIE_GLM53_DSA_VERIFY_SPLIT
+#define LIE_GLM53_DSA_VERIFY_SPLIT 0
+#endif
 lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
     lie_glm53_batch_plan *out,lie_error *e) {
     if(!out || !context || context>1048576 || !tokens || tokens>2048 || tokens>context) {
@@ -29,6 +32,13 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
         [GB_FF_UP]=16384,[GB_FF_MID]=16384,[GB_SHARED]=4096,[GB_EXPERT]=32768,
         [GB_ROUTE_LOGITS]=288,[GB_ROUTE_IDS]=8,[GB_ROUTE_WEIGHTS]=8,[GB_TOKENS]=1};
     for(unsigned i=0;i<GB_BUFFERS;++i)p.bytes[i]=(size_t)tokens*width[i]*4;
+#if LIE_GLM53_DSA_VERIFY_SPLIT
+    /* Multi-query MTP DSA partials: per token/head/split (m,l,512-D acc). */
+    {
+        const size_t verify=(size_t)3*64*16*(512+2)*sizeof(float);
+        if(verify>p.bytes[GB_EXPERT])p.bytes[GB_EXPERT]=verify;
+    }
+#endif
     uint32_t score_tokens=tokens;
 #if LIE_GLM53_INDEX_SCORE_TILE512
     if(context>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT && score_tokens>512) {

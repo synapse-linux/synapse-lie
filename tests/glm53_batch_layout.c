@@ -23,6 +23,9 @@ int main(void) {
         CHECK(p.tokens==tokens[t] && p.context==contexts[c]);
         CHECK(p.bytes[GB_FF_GATE]==(size_t)tokens[t]*8*2048*4);
         CHECK(p.bytes[GB_EXPERT]>=(size_t)tokens[t]*8*4096*4);
+#if LIE_GLM53_DSA_VERIFY_SPLIT
+        CHECK(p.bytes[GB_EXPERT]>=(size_t)3*64*16*(512+2)*sizeof(float));
+#endif
 #if LIE_GLM53_HC_FUSED_PREFILL
         uint32_t target=512u/tokens[t];if(!target)target=1;if(target>128)target=128;
         uint32_t target_cols=(16384u+target-1u)/target;

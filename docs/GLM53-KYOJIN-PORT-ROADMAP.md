@@ -438,17 +438,19 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 ### Remaining Kyojin DSA decode import: multi-query verification
 
 The current `LIE_GLM53_DSA_DECODE_SPLIT` path is single-query AR decode. GLM
-MTP verification instead calls `prefill_batch` for up to three proposal rows,
-so it uses the batched DSA prefill kernels and cannot reach that split path.
-Kyojin's pinned DSA source has a separate fast configuration for `R >= 2`
-(verification rows), while retaining its ordinary path for `R == 1`. That
-multi-query scheduling is not represented by the current LIE dispatch. Treat
-it as a separate import: give the verification rows a DSA split/partial-combine
-path with row-indexed state and workspace, and leave AR decode and ordinary
-prefill dispatch unchanged. The existing single-query split result (+0.31% TG
-in one sample) does not predict this path's performance. Implement and compile
-the source path during imports; defer full-model verification/performance and
-task evaluation to the grouped integration stage.
+MTP verification calls `prefill_batch` for up to three proposal rows, so it
+uses batched DSA and cannot reach the AR split path. Kyojin's pinned DSA source
+has a separate fast configuration for `R >= 2` verification rows and retains
+its ordinary path for `R == 1`. LIE now has the matching opt-in
+`LIE_GLM53_DSA_VERIFY_SPLIT`: for 2–3 captured MTP rows past the dense prefix,
+it splits selected keys into 16 partitions per row and head, then combines
+partial `(m,l,acc)` states. The C17 batch plan reserves scratch for the maximum
+three verification rows. Plain AR, one-row verification, ordinary prefill and
+the prefix before sparse indexing retain their existing kernels. The named
+candidate enables the option; its full HIP binary and C17 workspace test build
+locally. No GPU execution or rate result exists, and the earlier single-query
+split result (+0.31% TG in one sample) says nothing about this multi-query path.
+Keep its effect diagnostic during the eventual grouped MTP integration.
 
 Milestones 1–3 are the prefill track. Milestone 1's matched performance screen
 is now complete but remains unqualified statistically; the next device
