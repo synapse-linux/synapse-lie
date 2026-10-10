@@ -103,6 +103,8 @@ def validate_command(p):
         assert p['source'][tokens_file]==tokens_sha256
         assert p['source']['tools/run-glm53-gpu-155.py']
         assert 0<p['cpu_limit_celsius']<=98
+        gpu_limit=p.get('gpu_limit_celsius',p['cpu_limit_celsius'])
+        assert type(gpu_limit) is int and 0<gpu_limit<=105
         chunk=(p['chunk_tokens'] if p['schema'] in
                (CHUNK_COMPARE_SCHEMA,CHUNK_STARTUP_DIAGNOSTIC_SCHEMA) else 2048)
         expected=[command[0],'--suite','core','--model',LONG_MODEL,
@@ -149,10 +151,12 @@ def main():
         assert accessible_render, 'DRM render device is absent or inaccessible'
         owners=sorted(int(x) for x in os.listdir('/sys/class/kfd/kfd/proc'))
         cpu_temps,gpu_temps=read_thermal_sensors()
+        gpu_limit=p.get('gpu_limit_celsius',p['cpu_limit_celsius'])
         assert cpu_temps and max(cpu_temps)<=p['cpu_limit_celsius'],('CPU thermal guard',cpu_temps)
-        assert gpu_temps and max(gpu_temps)<=p['cpu_limit_celsius'],('GPU thermal guard',gpu_temps)
+        assert gpu_temps and max(gpu_temps)<=gpu_limit,('GPU thermal guard',gpu_temps)
         return dict(at=now(),boot=boot,kfd_device=str(kfd),render_devices=accessible_render,
-                    kfd_clients=owners,cpu_celsius=cpu_temps,gpu_celsius=gpu_temps)
+                    kfd_clients=owners,cpu_celsius=cpu_temps,gpu_celsius=gpu_temps,
+                    cpu_limit_celsius=p['cpu_limit_celsius'],gpu_limit_celsius=gpu_limit)
     pre=probe();save('preflight.json',pre);assert not pre['kfd_clients']
     for name,h in p['source'].items():assert digest(ROOT/name)==h,name
     for name,h in p.get('external_source',{}).items():assert digest(Path(name))==h,name

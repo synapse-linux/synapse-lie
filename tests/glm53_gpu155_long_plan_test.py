@@ -232,6 +232,17 @@ class LongPlanTest(unittest.TestCase):
         with self.assertRaises(AssertionError):
             RUNNER.validate_command(bad)
 
+    def test_gpu_edge_limit_is_separate_and_bounded(self):
+        plan = chunk_compare_plan(4096)
+        plan['schema'] = RUNNER.CHUNK_STARTUP_DIAGNOSTIC_SCHEMA
+        plan['executable_sha256'] = RUNNER.CHUNK_STARTUP_DIAGNOSTIC_SHA256
+        plan['gpu_limit_celsius'] = 102
+        self.assertEqual(RUNNER.validate_command(plan).name, 'synapse-lie-bench')
+        bad = copy.deepcopy(plan)
+        bad['gpu_limit_celsius'] = 106
+        with self.assertRaises(AssertionError):
+            RUNNER.validate_command(bad)
+
 
 if __name__ == "__main__":
     unittest.main()

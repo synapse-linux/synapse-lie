@@ -9958,3 +9958,12 @@ with the same canonical 128K physical prompt IDs, context131200, C1, chunk4096,
 TG128 and cache off. It is a single failure-resolution measurement; only a
 completed run will justify a same-binary chunk2048 follow-up. It is not matched
 to the older pre-fix 2048 rate.
+
+The first corrected 4096 request reached `core_ready`, but its one-shot 98 C
+GPU ceiling stopped the run at edge99 C (CPU peak94.75 C) before a completed
+job. The runner completed collection and lease release; independent closure
+verification passes and the original model metadata is unchanged. No PP/TG
+rate exists. Because the operator has stated that this host tolerates GPU
+operation above100 C, the next frozen request separates CPU98 C from GPU edge
+102 C. It changes no fan, power or clock controls. Receipt:
+[`thermal-stopped 4096 request`](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r1-4096/summary.json).

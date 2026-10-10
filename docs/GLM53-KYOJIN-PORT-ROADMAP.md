@@ -1022,3 +1022,11 @@ retest is frozen at
 [`the 4096 workspace-fix plan`](../config/glm53-kyojin-packed-query-workspace-128k-155-20261011-r1-4096-plan.json).
 It uses the canonical physical IDs and fixed TG128/cache-off settings. A
 completed result is required before freezing a same-binary 2048 comparison.
+
+The first post-fix 4096 request was stopped by its shared 98 C guard at GPU
+edge99 C (CPU peak94.75 C), before a job receipt. The runner collected and
+released normally and independent closure verification passed. No performance
+number was produced. The next plan keeps CPU at98 C and, following the
+operator's stated thermal allowance, pins a separate 102 C GPU-edge ceiling;
+no fan, power or clock controls are changed.
+[Stopped-run evidence](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r1-4096/summary.json).
