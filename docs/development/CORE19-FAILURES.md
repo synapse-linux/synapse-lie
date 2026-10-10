@@ -11,13 +11,31 @@ request and is not evidence of an HTTP transport failure by itself. The harness
 command exits zero while the window correctly records the failed task and
 exits one. Independent review and strong closure are complete; no restart.
 
-The native trajectory retains 110 steps and 256,298 completion tokens. Late
-steps repeatedly attempt to recover a terminal described by the agent as
-unresponsive. Actual tool arguments include control characters during those
-recovery attempts. The agent's explanation that an earlier heredoc injected
-XOFF is an unverified hypothesis, not a root-cause finding. Compare the original
-response, parsed keystrokes and terminal observations before attributing this
-to a model/template/escaping bug; do not change the benchmark to make it pass.
+The native trajectory retains 110 steps and 256,298 completion tokens. The
+first stuck observation follows step 10's **27,343-byte heredoc**. Its closing
+delimiter is present. The parsed argument contains 564 LF characters and no
+other control characters; its four `\x13` occurrences are literal escape text,
+not XOFF bytes. The assistant history echoed into the next HTTP request matches
+the trajectory's command byte for byte. The agent's subsequent XOFF explanation
+is therefore unsupported by the retained payload. Actual control characters
+appear later during its unsuccessful recovery attempts.
+
+The frozen installed Harbor code routes this oversized argument through
+`tmux paste-buffer`. A local recorder running only its inspected routing and
+construction methods retains the exact bytes through base64. It executes no
+shell or generated command. Both inspected source hashes still match the run
+manifest; this is not an independent upstream package provenance check.
+**91 observations repeat the same terminal screen.** The verifier eventually
+reports an unimportable `headless_terminal` module in all seven checks.
+
+The [offline receipt](validation/core19-r9-headless-offline-2026-10-10.json)
+narrows the investigation to terminal delivery/observation and generated task
+actions. It does not prove which caused the stuck state. A raw PTY recording is
+absent. A separately scoped, non-scoring terminal replay must inspect the
+delivered bytes, pane/process state and response to recovery before any repair
+is justified. Do not truncate commands, add a task-specific prompt or change
+the benchmark to obtain a pass. Token penalties would not by themselves detect
+repeated *tool observations* across requests.
 
 Core counters show 69,511 new PP tokens in 72.029 seconds and 260,626 TG tokens
 in 9,471.273 seconds. The 4,328-token difference from native completion usage
@@ -26,8 +44,9 @@ are separate completed-call observations, not the task wall time. The decode
 ledger ends with one failed/cancelled call and is invalid for its published
 lifetime rate; a raw token/duration ratio is diagnostic only. Prometheus and
 core counters agree. Six additional thought-only empty completions and three
-loop log records also remain in this task's evidence. The causal replay and
-terminal-state analysis remain open.
+loop log records also remain in this task's evidence. The final cancellation is
+the only recorded failed decode; it does not establish a preceding executor
+fault. The causal replay and terminal-state analysis remain open.
 
 Sources retained locally under
 `evidence/halo-original-core19-q2-full-20261010-r9/`: independent review,

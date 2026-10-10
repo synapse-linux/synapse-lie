@@ -29,7 +29,11 @@ policy, scheduling, state and metrics contracts.
    Original Mini Core-19 r9 is strongly closed: eight tasks passed, then
    `headless-terminal` hit Harbor's 10,800-second agent deadline; ten tasks were
    not attempted. Its frozen executable and original harness were unchanged.
-   The timeout traceback alone does not identify the underlying cause.
+   [Offline analysis](development/CORE19-FAILURES.md#original-mini-r9-headless-terminal-agent-deadline--october-10)
+   locates 91 identical terminal observations after a 27 KB heredoc; the HTTP
+   history and parsed command agree. Actual PTY delivery and terminal state
+   remain unobserved, so the cause is not established and no harness repair is
+   qualified.
    Premature EOS remains open. The optimized provider's C2
    output diverges from C1 at token index 22; C4 and dependent controls were not
    reached. A C1 Terminal Bench pass cannot close that parity gate. Keep the

@@ -2,6 +2,21 @@
 
 # Development progress
 
+## Headless-terminal r9: locate the first stuck observation — October 10, 2026
+
+Read-only evidence analysis finds a 27,343-byte heredoc before 91 identical
+terminal observations. The HTTP history and parsed tool argument match byte
+for byte; literal `\x13` text is not an XOFF character. The frozen installed
+Harbor selects `paste-buffer`; its inspected base64 construction preserves the
+payload in a command recorder. No generated command was executed, no terminal
+or benchmark replay was started and no harness was modified.
+
+The [offline receipt](development/validation/core19-r9-headless-offline-2026-10-10.json)
+records hashes, checks and limits. Actual PTY delivery/pane state remains
+unobserved, so this is a narrowed failure investigation, not a proved repair.
+The one failed decode belongs to final deadline cancellation. R9 remains
+closed with eight passes, one timeout and ten unattempted tasks.
+
 ## Overlapping preparation timing prerequisite — October 10, 2026
 
 A bounded C17 interval ledger now distinguishes the union of active work from

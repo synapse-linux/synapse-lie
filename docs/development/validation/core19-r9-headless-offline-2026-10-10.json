@@ -1,0 +1,75 @@
+{
+  "schema": "synapse-lie.offline-diagnostic.v1",
+  "scope": "r9 retained HTTP history, native trajectory and frozen installed Harbor methods; no command execution, tmux replay, model/GPU, harness mutation or new task run",
+  "run": "halo-original-core19-q2-full-20261010-r9",
+  "frozen_source_hashes_match_manifest": true,
+  "sources": [
+    {
+      "path": "evidence/halo-original-core19-q2-full-20261010-r9/manifest.json",
+      "sha256": "a1f094bedff89daa897522d8588cb3e040ae169e4483fd6b24672417192d649c"
+    },
+    {
+      "path": "evidence/halo-original-core19-q2-full-20261010-r9/collected/q2/benchmark/jobs/lie-original-q2-r9-09-headless-terminal/headless-terminal__DfwwdkM/result.json",
+      "sha256": "f95edea84cfde2ff90eb213bd22548d1b30add9753675515a197938770c572ec"
+    },
+    {
+      "path": "evidence/halo-original-core19-q2-full-20261010-r9/collected/q2/benchmark/jobs/lie-original-q2-r9-09-headless-terminal/headless-terminal__DfwwdkM/agent/trajectory.json",
+      "sha256": "229f81c56675916b0a05eb1c6339f458d2d4836d958db338b8422827eb8589d2"
+    },
+    {
+      "path": "evidence/halo-original-core19-q2-full-20261010-r9/collected/q2/request-debug/chatcmpl-579200-178874352947441-149.request.json",
+      "sha256": "fd4cec308dded2304bd915c20cd82a57cff83ca8e8bd6134ebef84e012ebdd35"
+    },
+    {
+      "path": "evidence/halo-original-core19-q2-full-20261010-r9/collected/q2/task-metrics/headless-terminal-audit.json",
+      "sha256": "a5964b34dba11df59333296bffffaa3bc4b1fe39e6d36339bbd56e5fbf1026ef"
+    },
+    {
+      "path": "evidence/headless-r9-offline-20261010/tmux_session.py",
+      "sha256": "38642b794c3358809dabddfb36ea53d57fadf3e1e6fd736d82b39da8f3ce7976"
+    },
+    {
+      "path": "evidence/headless-r9-offline-20261010/terminus_2.py",
+      "sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f"
+    }
+  ],
+  "trigger": {
+    "step_id": 10,
+    "timestamp": "2026-10-10T11:29:09.960244+00:00",
+    "completion_tokens": 13097,
+    "keystrokes_utf8_bytes": 27343,
+    "keystrokes_sha256": "08ad83cacd4f43ae6b9d42686baa187aae080f0a7b14fce41cff6050851c6883",
+    "control_counts": {
+      "10": 564
+    },
+    "literal_backslash_x13_count": 4,
+    "actual_xoff_count": 0,
+    "closing_heredoc_delimiter_present": true,
+    "request149_assistant_history_matches_step10_bytes": true,
+    "frozen_method_route": "paste-buffer",
+    "captured_environment_commands": 3,
+    "base64_payload_roundtrip_exact": true,
+    "environment_commands_executed": 0
+  },
+  "unchanged_terminal_observation": {
+    "occurrences": 91,
+    "first_step": 11,
+    "last_step": 110,
+    "normalized_utf8_sha256": "f3b1f75e7f46335357ce3b58c210d44914cc5ae90d9844a77f40b5dd21fd062d",
+    "normalized_text": "> * typing characters / commands and hitting ``Enter``"
+  },
+  "terminal_recording_present": false,
+  "conclusions": [
+    "No actual XOFF or other non-LF control character exists in the first failing heredoc argument; the agent's explanation is not supported by these bytes.",
+    "HTTP history and Harbor's parsed keystrokes agree; the inspected base64 construction preserves the same bytes.",
+    "The long payload selects the frozen paste-buffer path. This correlation does not establish whether paste/PTY delivery, terminal observation or task actions caused the stuck state.",
+    "Global 10800-second agent deadline cancels the last outstanding generation. One failed decode alone is not proof of a prior GPU or HTTP fault.",
+    "Original task/harness remain unchanged. Real terminal byte delivery, generated actions and recovery behavior need a separately scoped non-scoring diagnosis. Do not truncate or rewrite model commands to obtain a pass."
+  ],
+  "limitations": [
+    "No raw server response body; its retained echo in the next request is compared.",
+    "No PTY input recording or tmux execution in this audit.",
+    "Frozen installed-source hash match is not an independent upstream package provenance check.",
+    "No admission or automatic restart for a future GPU/task window."
+  ]
+}
