@@ -26,7 +26,7 @@ static void compare_one(const lie_chat_template &input, uint32_t context) {
   std::optional<std::string> expected;
   std::string why;
   if (reference && lie_gufo::order_tool_results(*reference, input) &&
-      lie_gufo::guide_constrained_tools(*reference)) {
+      lie_gufo::guide_constrained_tools(*reference, input.require_tool_call != 0)) {
     gufo::tokenization::ChatTemplateOptions options;
     lie_gufo::reasoning_options(options, input);
     options.require_tool_call = input.require_tool_call != 0;
@@ -37,6 +37,7 @@ static void compare_one(const lie_chat_template &input, uint32_t context) {
   }
   lie_qwen_chat_options native;
   lie_qwen_chat_options_init(&native);
+  native.tool_format = LIE_TOOL_FORMAT_JSON; // Exact legacy-format rendering arm.
   native.context_tokens = context;
   size_t bytes = 987;
   lie_error error{};

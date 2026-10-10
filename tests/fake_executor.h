@@ -20,6 +20,8 @@ void fake_steering_fault(unsigned); /* 1 pure refusal; 2 mutating backend failur
 void fake_state_padding(unsigned); /* Extra deterministic bytes; set between requests only. */
 fake_calls fake_calls_snapshot(void);
 lie_generation_options fake_generation_snapshot(void);
+typedef struct { unsigned calls, required, parallel; size_t tools; char first_name[129]; } fake_constraints;
+fake_constraints fake_constraints_snapshot(void);
 void fake_tokenizer_merge(bool);
 void fake_tokenizer_controls(bool);
 #endif

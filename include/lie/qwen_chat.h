@@ -4,26 +4,28 @@
 #include "lie/executor.h"
 #include "lie/prompt.h"
 #include "lie/tool_syntax.h"
+#include "lie/tool_format.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_QWEN_CHAT_ABI 1u
+#define LIE_QWEN_CHAT_ABI 2u
 typedef struct {
     uint32_t abi_version, struct_bytes, context_tokens;
+    lie_tool_format tool_format;
 } lie_qwen_chat_options;
 void lie_qwen_chat_options_init(lie_qwen_chat_options *);
 /* Immutable model-specific reasoning close and answer separator. Providers
  * tokenize this exact text; the core consumes their complete physical IDs. */
 const char *lie_qwen_reasoning_close_text(void);
 const lie_reasoning_format *lie_qwen_reasoning_format(void);
-/* Declared native syntax for the shared grammar compiler. Publishing it does
- * not switch the transitional provider's constrained-generation mode. */
+/* Declared native syntax for shared formatting and grammar policy. */
 const lie_tool_syntax *lie_qwen_tool_syntax(void);
 /* Native Qwen text rendering with explicit reasoning and history controls.
  * Normalized messages/tools are borrowed, unchanged and bounded independently
  * of transport. System messages are stably hoisted before tool correlation;
- * original message/detail/media indices remain intact. Strict tools retain
- * the existing JSON syntax guidance. No tokenizer, model forward or Jinja VM.
+ * original message/detail/media indices remain intact. AUTO shares the tool
+ * format selector with the sampler; JSON is the explicit compatibility format.
+ * No tokenizer, model forward or Jinja VM.
  * Output storage must not overlap any input or the required/error destinations.
  * Success writes exact bytes and a trailing NUL, excluded from required.
  * BUFFER_SMALL updates required only. Other refusals preserve output/required.

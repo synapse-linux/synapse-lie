@@ -77,6 +77,7 @@ static lie_lexeme_status create(const lie_lexeme_description *input,
       p->alphabet[byte / 8] |= (uint8_t)(1u << (byte % 8));
     }
   }
+  if (kind == LIE_LEXEME_RAW_STRING) p->alphabet[0] &= (uint8_t)~1u;
   *out = p; return LIE_LEXEME_OK;
 }
 lie_lexeme_status lie_lexeme_whitespace_create(const lie_lexeme_description *d, lie_grammar_lexeme **out) {
@@ -173,6 +174,9 @@ static bool raw_boundary(const lie_grammar_lexeme *p, uint32_t prefix) {
 static lie_lexeme_status raw_content(const lie_grammar_lexeme *p, uint8_t *state,
     uint8_t byte, uint32_t *reserved_prefix, bool *ok) {
   *ok = false;
+  /* Native text parameters cross the core's NUL-free text contract. Quoted
+   * JSON strings keep their independent escaped-scalar language. */
+  if (!byte) return LIE_LEXEME_OK;
   if (p->reserved_bytes) {
     uint32_t kept = reserved_next(p, *reserved_prefix, byte);
     if (kept == p->reserved_bytes) return LIE_LEXEME_OK;

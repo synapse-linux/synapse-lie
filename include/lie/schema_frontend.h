@@ -51,6 +51,11 @@ typedef struct {
   lie_lexeme_table_info lexemes;
 } lie_schema_frontend_info;
 void lie_schema_frontend_description_init(lie_schema_frontend_description *);
+/* Allocation-free representability probe for a model's native parameter
+ * syntax. This does not validate a schema or weaken strictness: the selected
+ * format must still pass the normal compiler. False selects the JSON form.
+ * Schemas and syntax remain borrowed and immutable for this call. */
+bool lie_schema_frontend_native_shape(const lie_json_value *, const lie_tool_syntax *);
 /* Complete native C17 frontend, no typed schema/regex factory callbacks.
  * Owns compilation state, copied derived roots, predicate registration/memos,
  * temporary body/normalization arenas, leaf policies and diagnostics. Uses

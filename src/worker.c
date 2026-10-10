@@ -4,7 +4,7 @@
 #include "generation.h"
 #include "lie/core.h"
 #include "lie/inference.h"
-#include "output_json.h"
+#include "lie/tool_format.h"
 #include "prefix_cache.h"
 #include "scheduler.h"
 #include "throughput.h"
@@ -1180,19 +1180,18 @@ static bool step(lie_core *w, size_t index) {
           .parallel = r->parallel_tool_calls,
           .thinking = r->kind == LIE_INPUT_MESSAGES &&
                       r->chat.reasoning.mode == LIE_THINKING_ON};
-      bool constrained = false;
-      for (size_t t = 0; t < tool_count; ++t) {
-        oj_node *def = oj_parse(tools[t].definition_json,
-                                strlen(tools[t].definition_json));
-        const oj_node *strict = oj_field(oj_field(def, "function"), "strict");
-        constrained |= strict && strict->type == OJ_BOOL && strict->boolean;
-        oj_free(def);
-      }
-      if (constrained) {
+      /* Share required/strict admission with formatting and the sampler.
+       * Only the provider selects its model syntax; the core needs no model
+       * name, vocabulary or upstream types to decide whether to constrain. */
+      lie_tool_format_plan plan;
+      lie_tool_format_plan_init(&plan);
+      rc = lie_tool_format_select(tools, tool_count, constraints.required, NULL,
+                                  LIE_TOOL_FORMAT_JSON, &plan, &error);
+      if (rc == LIE_OK && plan.constrained) {
         constraints.tools = tools;
         constraints.tool_count = tool_count;
       }
-      if (r->format != LIE_FORMAT_TEXT || constrained)
+      if (rc == LIE_OK && (r->format != LIE_FORMAT_TEXT || plan.constrained))
         rc = lie_sequence_constrain(sequence, &constraints, &error);
     }
     if (rc == LIE_OK && r->generation.logprobs) {

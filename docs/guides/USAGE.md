@@ -184,7 +184,11 @@ The shared C17 core normalizes message/tool history and correlates tool results
 before rendering. HTTP and direct clients use that same contract. The native
 text renderer is now an owned C17 model component (`lie/qwen_chat.h`), selected
 by default with `LIE_C17_CHAT_TEMPLATE=ON`; OFF retains the previous renderer
-as a comparison control. Strict functions keep their JSON syntax guidance.
+as a comparison control. The renderer and sampler share tool-format selection:
+supported strict schemas use native function tags, while other strict schemas
+retain JSON constraints and matching guidance. Required/named non-strict calls
+constrain their envelope and selected function; arguments are validated before
+a complete tool event is published. No extra runtime flag is required.
 Qwen moves late system/developer messages into the leading instruction block,
 preserving their relative order. Tool results remain paired with their calls;
 intervening instructions do not discard pending calls, reasoning or image
@@ -196,14 +200,14 @@ its existing tokenization even when a later message contains such a spelling.
 Textual KV reuse preserves that distinction; byte-identical text with different
 control framing is not substituted for the prepared prompt.
 The tokenizer, GGUF template recognition, image-prompt renderer and model
-execution remain in the transitional provider. The new text path passes exact
-byte/refusal comparison against the pinned renderer on CPU; original-weight
+execution remain in the transitional provider. The JSON compatibility path passes exact
+byte/refusal comparison against the pinned renderer with matching guidance on CPU; original-weight
 token, cache, continuation and performance gates remain pending. Existing
 recorded GPU results use their separately frozen binaries. The current renderer
 passes 11,796 pristine CPU byte/refusal cases, including normalized late-message
-histories; real-model quality and cost remain
-pending. Native constrained tool-argument grammars are the next G2 slice;
-the existing strict-function JSON guidance remains until that path is ready.
+histories. Native/JSON generation also passes CPU sampler and streamed-output
+round trips. Broader native schema shapes and original-model quality/cost
+qualification remain pending.
 
 ## Directional steering
 

@@ -290,14 +290,16 @@ clocks or unknown work from failed calls. A failed/unknown interval permanently
 invalidates that phase's rates for this core instance. Raw counts remain visible.
 See [measurement semantics](METRICS.md#shared-core-throughput).
 
-## Qwen text rendering ABI 1
+## Qwen text rendering ABI 2
 
 `lie/qwen_chat.h` is an additive, transport-independent C17 model component.
 Initialize `lie_qwen_chat_options` with its initializer; the tagged layout and
 configured context (1 through 1,048,576 tokens) must be valid. The renderer
 borrows immutable normalized messages/tools and applies the existing C17
 tool-result correlation. It preserves Qwen thinking ON/OFF, effort and assistant history,
-Unicode stripping, strict-function JSON guidance and generation prefix.
+Unicode stripping and generation prefix. The `tool_format` member defaults to
+AUTO and uses the shared tool policy below; JSON explicitly selects compatibility
+guidance. Rebuild renderer consumers for the new tagged options layout.
 It is a native family renderer, not a general Jinja interpreter or tokenizer.
 
 `lie_qwen_chat_render` measures before writing. `LIE_BUFFER_SMALL` reports the
@@ -314,8 +316,34 @@ The adapter selects this text path with default-ON `LIE_C17_CHAT_TEMPLATE`; OFF
 retains the original control. GGUF recognition, tokenization, image rendering,
 model/session state and numerical execution remain provider responsibilities.
 The CPU pristine-reference check qualifies bytes/refusals only. Existing
-renderer options ABI remains 1. The reasoning increment above changes executor,
+renderer options ABI is 2. This increment does not change executor or request
+layouts. The separate reasoning increment above changes executor,
 request and snapshot layouts; persisted DS4KVC framing remains unchanged.
+
+### Shared tool format policy ABI 1
+
+`lie/tool_format.h` supplies initialized, tagged `lie_tool_format_plan` values.
+`lie_tool_format_select` borrows immutable normalized tools, validates bounded
+definitions and records strictness for up to 128 tools. The core uses this
+decision for required/strict admission; the renderer and sampler pass the same
+model syntax and preference to choose their format. Refusals preserve the plan.
+There is no global state, model access, worker creation or grammar compilation.
+
+AUTO chooses native only for entirely strict lists with representable direct
+object schemas. Other strict shapes use the full JSON schema compiler, without
+relaxing validation. `lie_schema_frontend_native_shape` is a representability
+probe, not schema validation; the selected compiler remains authoritative and
+may refuse an invalid or unsupported schema. Explicit NATIVE refuses rather
+than falling back. The compatibility sampler switch forces JSON in rendering
+and generation together, including the legacy/image renderer binding.
+
+Required/named non-strict tools use a JSON object grammar for their arguments,
+with a constrained envelope/name and mandatory final argument validation.
+Mixed lists retain exact strict constraints for their strict members. Optional
+non-strict text requests remain unconstrained. Named selection filters the tool
+list before both formatting and sampling. This adds no CLI format switch or
+persisted cache layout; [CPU round trips and limitations](../development/validation/native-tool-format-host-2026-10-10.json)
+do not establish original-model quality or performance.
 
 ### Literal content and typed cache continuation
 
@@ -834,7 +862,7 @@ and provider types. Its eight delimiters and reserved parameter marker are
 nonempty and at most 64 bytes each; construction copies their bytes. Rebuild
 consumers of the earlier declaration. `lie_qwen_tool_syntax()` supplies Qwen's
 data. The reserved marker must occur in the parameter's framing delimiter.
-Raw values exclude that marker, including occurrences crossing into framing.
+Raw values exclude NUL and that marker, including occurrences crossing into framing.
 Typed JSON values may contain it inside quoted strings; the complete and
 streaming output parsers apply the same quote/escape-aware scan.
 The current contract describes one envelope per call; grouped envelopes and
@@ -856,7 +884,7 @@ permit any order without duplicates; larger objects retain schema order. Root
 references/unions/finite objects and directly untyped/union/reference parameters
 refuse. Raw strings retain Unicode, length, pattern, format and filtered
 enum/const constraints, intersected with the delimiter's representable language.
-Finite strings containing or overlapping a delimiter or reserved marker refuse. Other schemas
+Finite strings containing NUL or containing/overlapping a delimiter or reserved marker refuse. Other schemas
 requiring reserved delimiters must remain on a separately validated format;
 this compiler does not promise a general emptiness proof for that intersection.
 The retained prompt describes the original schema, not a replacement chat
@@ -864,7 +892,7 @@ template. A failed construction must be retired; outputs publish atomically.
 
 `lie_lexeme_delimited_create()` adds immutable `LIE_LEXEME_RAW_STRING` without
 changing existing ABI layouts. It retains a quoted-string predicate's policy,
-copies a delimiter, and consumes literal UTF-8 plus the first complete delimiter.
+copies a delimiter, and consumes NUL-free literal UTF-8 plus the first complete delimiter.
 Its fixed 24-byte state holds the quoted-string state and pending delimiter
 length; quoted escapes are virtual input to the existing policy, never changes
 to argument text. Scalar limits count content only. DFA scratch and work limits
@@ -884,8 +912,8 @@ explicitly permitted parallel call is accepted. Filtering the tool list selects
 a named function. The normal reasoning composition wraps the result. Source
 programs/tables remain alive until their lexeme origins are retained; then the
 independent composition owns its tables and the caller owns its bound predicates.
-The existing JSON composition entry point is unchanged. These are construction
-APIs: the transitional provider has not switched its tool-generation mode.
+The existing JSON composition entry point is unchanged. The transitional
+provider selects these construction APIs through the shared format policy.
 See [host controls and limits](../development/validation/native-tool-grammar-host-2026-10-10.json).
 
 The private provider's `ToolParameters` and `WithNativeTools` factories project
@@ -894,8 +922,9 @@ and compositions in separate existing C17 caches keyed by complete syntax and
 strictness. Mixing JSON parameters or a different native syntax is refused.
 The private C++ handles do not implement schema policy, transitions or eviction.
 The [sampler fixture](../development/validation/native-tool-provider-host-2026-10-10.json)
-checks token masks, EOS, copied state and cache retirement. Request-format
-selection is still pending; these factories do not yet change served output.
+checks token masks, EOS, copied state and cache retirement. The format-policy
+round trips additionally cover rendering and complete/streamed output parsing.
+Original-model qualification remains pending; the admitted Mini runtime is frozen.
 
 `lie/grammar_cache.h` adds separate compiled-schema cache ABI 1: copied byte
 keys, bounded entries, opaque retained values and explicit release. Concurrent

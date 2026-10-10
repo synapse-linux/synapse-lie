@@ -45,6 +45,10 @@ static lie_generation_options last_generation;
 lie_generation_options fake_generation_snapshot(void) {
   pthread_mutex_lock(&gate);lie_generation_options o=last_generation;pthread_mutex_unlock(&gate);return o;
 }
+static fake_constraints last_constraints;
+fake_constraints fake_constraints_snapshot(void) {
+  pthread_mutex_lock(&gate);fake_constraints o=last_constraints;pthread_mutex_unlock(&gate);return o;
+}
 static bool held, entered;
 static fake_phase held_phase;
 static atomic_uint prefill_calls, decode_calls, text_calls, create_calls, close_calls, batch_calls, capture_calls, restore_calls, state_fault;
@@ -88,6 +92,7 @@ void fake_barrier_arm(void) { fake_barrier_arm_phase(FAKE_DECODE); }
 void fake_barrier_wait(void) { pthread_mutex_lock(&gate); while (!entered) pthread_cond_wait(&condition,&gate); pthread_mutex_unlock(&gate); }
 void fake_barrier_release(void) { pthread_mutex_lock(&gate); held=false; pthread_cond_broadcast(&condition); pthread_mutex_unlock(&gate); }
 void fake_calls_reset(void) {
+    pthread_mutex_lock(&gate);memset(&last_constraints,0,sizeof(last_constraints));pthread_mutex_unlock(&gate);
     atomic_store(&steering_fault,0);
     atomic_store(&capture_calls,0);atomic_store(&restore_calls,0);atomic_store(&state_fault,0);
     atomic_store(&prefill_calls,0); atomic_store(&decode_calls,0); atomic_store(&text_calls,0);
@@ -179,6 +184,7 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
     for (size_t i=0;i<sizeof(tool_modes)/sizeof(*tool_modes);++i) if (!strcmp(text,tool_modes[i])) mode=100+(int)i;
     if(!strcmp(text,"TOOL-TWICE"))mode=108;
     if(!strcmp(text,"TOOL-JSON"))mode=109;
+    if(!strcmp(text,"TOOL-ABSENT"))mode=121;
     if(!strcmp(text,"TOKEN-LOOP"))mode=114;
     if(!strcmp(text,"REASONING-CLOSED-EMPTY"))mode=115;
     if(!strcmp(text,"REASONING-WHITESPACE"))mode=116;
@@ -300,8 +306,9 @@ static lie_status fixture_prefill(lie_sequence *s, const int32_t *tokens, size_t
     s->mode=tokens[0];
     /* Deliberate malformed-output fixtures also bypass a configured grammar,
      * so the core's final required-tool/schema checks are exercised. */
-    if (s->mode == 112 || s->mode == 113)
+    if (s->mode == 112 || s->mode == 113 || s->mode == 121)
       s->constrained_output = NULL;
+    if (s->mode == 121) s->mode = 0; /* Explicit faulty provider: plain output despite required tool. */
     if (s->mode==8) { struct timespec t={0,500000000}; nanosleep(&t,NULL); }
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
     if (s->mode==PREFILL_REFUSAL) return error(e,LIE_INVALID,"synthetic_prefill_refusal");
@@ -470,6 +477,12 @@ lie_status lie_sequence_constrain(lie_sequence *s,
   (void)e;
   owner(s->model);
   assert(!s->position);
+  pthread_mutex_lock(&gate);
+  ++last_constraints.calls;last_constraints.required=o->required;
+  last_constraints.parallel=o->parallel;last_constraints.tools=o->tool_count;
+  snprintf(last_constraints.first_name,sizeof(last_constraints.first_name),"%s",
+      o->tool_count ? o->tools[0].name : "");
+  pthread_mutex_unlock(&gate);
   if (o->format != LIE_FORMAT_TEXT)
     s->constrained_output = "{\"ok\":true}";
   if (o->tool_count)

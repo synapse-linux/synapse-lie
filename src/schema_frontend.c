@@ -330,6 +330,38 @@ static bool ambiguous_value(const char *s, size_t n, const char *close, size_t c
   }
   return false;
 }
+bool lie_schema_frontend_native_shape(const lie_json_value *schema,
+                                      const lie_tool_syntax *syntax) {
+  if (!lie_tool_syntax_valid(syntax) || !string_is(field(schema, "type"), "object") ||
+      field(schema, "$ref") || field(schema, "anyOf") || field(schema, "oneOf") ||
+      field(schema, "allOf") || field(schema, "enum") || field(schema, "const")) return false;
+  const lie_json_value *extra = field(schema, "additionalProperties"), *props = field(schema, "properties");
+  if (lie_json_value_type(extra) != LIE_JSON_VALUE_BOOL || lie_json_value_boolean(extra, true) ||
+      (props && lie_json_value_type(props) != LIE_JSON_VALUE_OBJECT) || lie_json_value_size(props) > 128) return false;
+  for (size_t i = 0; i < lie_json_value_size(props); ++i) {
+    const lie_json_value *p = lie_json_value_at(props, true, i), *type = field(p, "type");
+    size_t n = 0; const char *name = lie_json_value_key(p, &n);
+    if (!lie_tool_name_valid((const uint8_t *)name, n) || field(p, "$ref") ||
+        field(p, "anyOf") || field(p, "oneOf") || field(p, "allOf")) return false;
+    if (!string_is(type, "string")) {
+      if (!string_is(type, "number") && !string_is(type, "integer") && !string_is(type, "boolean") &&
+          !string_is(type, "null") && !string_is(type, "object") && !string_is(type, "array")) return false;
+      continue;
+    }
+    const lie_json_value *finite = field(p, "enum"), *constant = field(p, "const");
+    const size_t count = lie_json_value_size(finite) + (constant ? 1u : 0u);
+    for (size_t j = 0; j < count; ++j) {
+      const lie_json_value *v = j < lie_json_value_size(finite) ? lie_json_value_at(finite, false, j) : constant;
+      const char *s = lie_json_value_string(v, &n);
+      if (s && (memchr(s, 0, n) ||
+          ambiguous_value(s, n, syntax->parameter_close, strlen(syntax->parameter_close),
+                          syntax->parameter_close, strlen(syntax->parameter_close)) ||
+          ambiguous_value(s, n, syntax->parameter_close, strlen(syntax->parameter_close),
+                          syntax->parameter_reserved, strlen(syntax->parameter_reserved)))) return false;
+    }
+  }
+  return true;
+}
 static lie_schema_status native_string(lie_schema_frontend *f,
     const lie_json_value *schema, uint32_t *out) {
   const char *close = f->syntax->parameter_close; const size_t bytes = strlen(close);
@@ -352,7 +384,7 @@ static lie_schema_status native_string(lie_schema_frontend *f,
       }
       bool accepted = false; rc = accept(f, schema, v, &accepted);
       if (rc || !accepted) continue;
-      if (ambiguous_value(text, n, close, bytes, close, bytes) ||
+      if (memchr(text, 0, n) || ambiguous_value(text, n, close, bytes, close, bytes) ||
           ambiguous_value(text, n, close, bytes, f->syntax->parameter_reserved,
                           strlen(f->syntax->parameter_reserved))) {
         rc = native_refuse(f, "native tool string contains its reserved delimiter"); break;

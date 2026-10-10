@@ -20,6 +20,7 @@
 #include "lie/steering.h"
 #include "lie/steering_state.h"
 #include "gufo_chat.hpp"
+#include "gufo_tool_constraints.hpp"
 #include "gufo_prompt.hpp"
 #include "src/models/qwen38_flash_next/engine.hpp"
 #include "src/models/qwen/chat_template.hpp"
@@ -549,6 +550,9 @@ extern "C" lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_temp
     return guarded(m->runtime,e,[&] {
 #if LIE_C17_CHAT_TEMPLATE
         lie_qwen_chat_options native;lie_qwen_chat_options_init(&native);
+#if !LIE_C17_SAMPLING
+        native.tool_format=LIE_TOOL_FORMAT_JSON;
+#endif
         native.context_tokens=m->runtime->model->MaxContext();
         size_t bytes=0,span_count=0;
         auto rc=lie_qwen_chat_render_spans(input,&native,nullptr,0,&bytes,
@@ -570,7 +574,12 @@ extern "C" lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_temp
         if (!chat) return error(e,LIE_INVALID,"invalid/bounded chat template");
         if (!lie_gufo::order_tool_results(*chat,*input))
             return error(e,LIE_INVALID,"invalid tool-result correlation");
-        if (!lie_gufo::guide_constrained_tools(*chat))
+        lie_tool_format_plan format; lie_tool_format_plan_init(&format);
+        auto format_status=lie_gufo::select_tool_format(input->tools,input->tool_count,
+            input->require_tool_call,lie_qwen_tool_syntax(),&format,e);
+        if(format_status!=LIE_OK)return format_status;
+        if (!lie_gufo::guide_constrained_tools(*chat, input->require_tool_call != 0,
+                                              format.format == LIE_TOOL_FORMAT_NATIVE))
             return error(e,LIE_INVALID,"invalid constrained tool definition");
         gufo::tokenization::ChatTemplateOptions options;
         lie_gufo::reasoning_options(options, *input);
@@ -793,32 +802,8 @@ lie_sequence_constrain(lie_sequence *s, const lie_generation_constraints *o,
   if (!s->stop_at_eos)
     return error(e, LIE_INVALID, "fixed-budget decode cannot use constraints");
   try {
-    using gufo::sampling::JsonConstraint;
-    std::shared_ptr<const JsonConstraint> grammar;
-    if (o->format == LIE_FORMAT_JSON_OBJECT)
-      grammar = JsonConstraint::Object();
-    else if (o->format == LIE_FORMAT_JSON_SCHEMA) {
-      if (!o->schema_json)
-        return error(e, LIE_INVALID, "missing JSON schema");
-      grammar = JsonConstraint::Compile(gufo::json::parse(o->schema_json),
-                                        o->strict != 0);
-    }
-    std::vector<JsonConstraint::Tool> tools;
-    for (size_t i = 0; i < o->tool_count; ++i) {
-      auto schema = gufo::json::parse(o->tools[i].parameters_json);
-      auto def = gufo::json::parse(o->tools[i].definition_json);
-      const auto *fn = def.find("function");
-      const auto *strict = fn ? fn->find("strict") : nullptr;
-      tools.emplace_back(
-          o->tools[i].name,
-          JsonConstraint::Compile(schema, strict && strict->as_bool()));
-    }
-    grammar = JsonConstraint::WithTools(grammar, std::move(tools),
-                                        o->required != 0, o->parallel != 0);
-    if (!grammar)
-      return LIE_OK;
-    if (o->thinking)
-      grammar = JsonConstraint::WithReasoning(std::move(grammar));
+    auto grammar = lie_gufo::generation_grammar(*o, lie_qwen_tool_syntax());
+    if (!grammar) return LIE_OK;
     if (!s->runtime->vocabulary) {
       auto model = s->runtime->model;
       s->runtime->vocabulary =
@@ -1342,7 +1327,12 @@ extern "C" lie_status lie_model_prepare_vision(lie_model *m,const lie_chat_templ
             }
             if (!lie_gufo::order_tool_results(*chat,*input))
                 return error(e,LIE_INVALID,"invalid tool-result correlation");
-            if (!lie_gufo::guide_constrained_tools(*chat))
+            lie_tool_format_plan format; lie_tool_format_plan_init(&format);
+            auto format_status=lie_gufo::select_tool_format(input->tools,input->tool_count,
+                input->require_tool_call,lie_qwen_tool_syntax(),&format,e);
+            if(format_status!=LIE_OK)return format_status;
+            if (!lie_gufo::guide_constrained_tools(*chat, input->require_tool_call != 0,
+                                                  format.format == LIE_TOOL_FORMAT_NATIVE))
                 return error(e,LIE_INVALID,"invalid constrained tool definition");
             gufo::tokenization::ChatTemplateOptions opts;
             lie_gufo::reasoning_options(opts, *input);

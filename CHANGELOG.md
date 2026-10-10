@@ -7,6 +7,12 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Share tool-format selection between core admission, prompt rendering and the
+  sampler. Supported strict schemas use native calls; remaining strict schemas
+  retain full JSON constraints. Required/named non-strict calls now constrain
+  the envelope and function name before generation, with final argument checks
+  retained. Rebuild renderer consumers for Qwen options ABI 2. CPU controls pass;
+  original-model qualification is pending.
 - Preserve closing parameter tags inside quoted JSON tool values, including
   escaped quotes and streamed fragments. Native tool declarations now specify
   their reserved marker (tool-syntax ABI 2); raw text refuses ambiguous markers.
@@ -14,8 +20,8 @@ stable release is declared. Detailed validation history is in
   with LF framing. Complete parsing and streamed argument fragments now agree;
   the parameter's closing delimiter remains reserved.
 - Add shared C17 construction APIs for model-declared tool envelopes and typed
-  parameters, preserving strict schema validation. Provider activation and
-  original-model qualification remain separate work.
+  parameters, preserving strict schema validation. Original-model qualification
+  remains separate work.
 - Keep literal token spellings in messages, reasoning history and tools separate
   from model control tokens in the default C17 text path. Ordinary prompts keep
   their existing BPE boundaries; no new runtime flag is required.

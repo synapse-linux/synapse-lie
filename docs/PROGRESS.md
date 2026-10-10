@@ -2,6 +2,29 @@
 
 # Development progress
 
+## Shared tool format reaches request execution — October 10, 2026
+
+The core, Qwen renderer and transitional sampler now use one C17 tool policy.
+Entirely strict, representable tool lists select native calls. Other strict
+schemas keep full JSON constraints; mixed lists preserve each strict schema.
+Required/named non-strict calls constrain the envelope and selected name,
+while complete argument validation remains mandatory. Optional non-strict
+text generation retains its previous behavior.
+
+Host checks exercise the actual renderer, greedy sampler and complete/streaming
+parser in both C17 and compatibility modes. Separate core controls verify
+required/named dispatch, and a deliberately faulty provider keeps testing final
+validation. Qwen rendering options advance to ABI 2; executor/request and
+persisted cache layouts are unchanged. The public output header now exposes
+C linkage to C++ consumers. Commands, sanitizer results and initial failures
+are retained in the [qualification receipt](development/validation/native-tool-format-host-2026-10-10.json).
+
+This activates supported native generation in local source. Broader native
+schema shapes, image literal protection and original-model continuation remain
+open. Escaped NUL in JSON arguments also needs alignment with the semantic
+parser's NUL-free contract. Original Mini r9 uses its frozen runtime; this
+checkpoint changes neither the running server nor the benchmark.
+
 ## Native tool factories reach the sampler — October 10, 2026
 
 The private provider now exposes thin parameter/envelope factories over the C17
@@ -18,8 +41,8 @@ pristine/fallback JSON witnesses remain byte-identical. All three tests pass
 ASan/UBSan/LeakSanitizer; [commands and limits](development/validation/native-tool-provider-host-2026-10-10.json)
 are retained. No GPU or performance result is inferred.
 
-These factories are ready for request-format selection. `lie_sequence_constrain`
-and chat rendering still select their legacy JSON constraint path; changing
+At this checkpoint the factories were ready for request-format selection.
+`lie_sequence_constrain` and chat rendering still selected the JSON path; changing
 them together, broader native schema shapes and original-model qualification
 remain open. Original Mini r9 continues on its frozen runtime.
 

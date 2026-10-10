@@ -135,7 +135,7 @@ static lie_status refuse(lie_error *e,lie_status rc,const char *message){
     return rc;
 }
 static lie_status validate(const lie_chat_template *in,size_t order[LIE_CHAT_MAX_MESSAGES],
-                            bool *guided,size_t *estimate,lie_error *e){
+                            lie_tool_format preference,bool *guided,size_t *estimate,lie_error *e){
   if (!in || !in->messages || !in->count || in->count > LIE_CHAT_MAX_MESSAGES ||
       in->tool_count > LIE_CHAT_MAX_TOOLS || (in->tool_count && !in->tools) ||
       in->reasoning.mode > LIE_THINKING_ON ||
@@ -193,18 +193,12 @@ static lie_status validate(const lie_chat_template *in,size_t order[LIE_CHAT_MAX
            !string_bound(t->parameters_json,&total)||!string_bound(t->definition_json,&total))
             return refuse(e,LIE_INVALID,"invalid/bounded tool definition");
         *estimate+=strlen(t->name)+strlen(t->description)+strlen(t->parameters_json)+2*strlen(t->definition_json)+96;
-        if(*t->definition_json){
-            lie_json_value *v=NULL;
-            lie_json_value_status rc=lie_json_value_parse(t->definition_json,strlen(t->definition_json),NULL,NULL,&v,NULL,NULL);
-            if(rc!=LIE_JSON_VALUE_OK)return refuse(e,rc==LIE_JSON_VALUE_RESOURCE?LIE_RESOURCE_LIMIT:LIE_INVALID,"invalid constrained tool definition");
-            const lie_json_value *function=lie_json_value_find(v,"function",8);
-            const lie_json_value *strict=lie_json_value_find(function,"strict",6);
-            bool invalid=strict&&lie_json_value_type(strict)!=LIE_JSON_VALUE_NULL&&lie_json_value_type(strict)!=LIE_JSON_VALUE_BOOL;
-            if(strict&&lie_json_value_type(strict)==LIE_JSON_VALUE_BOOL)*guided|=lie_json_value_boolean(strict,false);
-            lie_json_value_release(v);
-            if(invalid)return refuse(e,LIE_INVALID,"invalid constrained tool definition");
-        }
     }
+    lie_tool_format_plan plan;lie_tool_format_plan_init(&plan);
+    lie_status status=lie_tool_format_select(in->tools,in->tool_count,in->require_tool_call,
+        lie_qwen_tool_syntax(),preference,&plan,e);
+    if(status!=LIE_OK)return status;
+    *guided=plan.constrained&&plan.format==LIE_TOOL_FORMAT_JSON;
     if(*guided)*estimate+=sizeof(guide)-1+(in->messages[order[0]].role==LIE_CHAT_SYSTEM?2:32);
     return LIE_OK;
 }
@@ -324,7 +318,7 @@ static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool 
     return s->valid;
 }
 void lie_qwen_chat_options_init(lie_qwen_chat_options *o){
-    if(o)*o=(lie_qwen_chat_options){LIE_QWEN_CHAT_ABI,sizeof(*o),4096};
+    if(o)*o=(lie_qwen_chat_options){LIE_QWEN_CHAT_ABI,sizeof(*o),4096,LIE_TOOL_FORMAT_AUTO};
 }
 const char *lie_qwen_reasoning_close_text(void) {
     return lie_qwen_reasoning_format()->close_text;
@@ -344,7 +338,7 @@ static lie_status render_output(const lie_chat_template *in,const lie_qwen_chat_
        (!spans&&span_capacity))
         return refuse(e,LIE_INVALID,"invalid Qwen rendering configuration/output");
     size_t order[LIE_CHAT_MAX_MESSAGES],estimate=0;bool guided=false;
-    lie_status rc=validate(in,order,&guided,&estimate,e);if(rc!=LIE_OK)return rc;
+    lie_status rc=validate(in,order,o->tool_format,&guided,&estimate,e);if(rc!=LIE_OK)return rc;
     size_t bound=(size_t)o->context_tokens*128u;if(bound<1024u*1024u)bound=1024u*1024u;
     if(estimate>bound||estimate>INT32_MAX)return refuse(e,LIE_INVALID,"rendered prompt estimated length exceeds maximum bound");
     sink measure={.limit=bound,.valid=true};

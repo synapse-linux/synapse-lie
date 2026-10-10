@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Core-19 failure analysis
 
+## Local source audit: tool constraints — October 10
+
+The core previously attached tool constraints when a selected tool was strict;
+required/named non-strict calls depended on final output validation. The local
+format-selection change now attaches their envelope/name constraints before
+generation. Renderer and sampler share the same native/JSON decision. CPU
+controls cover actual token masking plus required/named core dispatch; no
+Terminal Bench task or harness is changed by this repair.
+
+A separate CPU diagnostic confirms an existing limitation: a strict JSON
+schema with a string constant `\u0000` compiles and accepts that escaped value,
+but the semantic output parser rejects its decoded NUL. Its output is retained
+in `evidence/gufo-native-tools-20261010/format-nul-diagnosis01/command.log`.
+Exit 0 confirms the discrepancy, not a successful repair. Raw native parameters
+now reject NUL consistently; the JSON/history path still needs a bounded,
+length-aware representation or explicit admission refusal of unsupported
+schemas. Do not weaken a strict schema to work around the mismatch. There is
+no evidence connecting this diagnostic to an observed Core-19 failure.
+
+The [host receipt](validation/native-tool-format-host-2026-10-10.json) records
+the fixes, diagnostic, initial failures and uncompleted original-model gates.
+
 ## Reasoning-close repair and remaining empty replies — October 10
 
 The `.157` correction replay qualifies source `c9f686f7` in

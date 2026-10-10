@@ -17,7 +17,11 @@ Adapted code includes:
   consumes framing in a bounded state rather than copying the new C++ matcher.
   Private ToolParameters/WithNativeTools factories only project C17 programs
   and shared owners into the existing sampler. C17 owns syntax cache identity,
-  schema/grammar policy and eviction. Request-format activation is separate.
+  schema/grammar policy and eviction. Shared tool_format selection and the
+  required/named core admission correction are first-party C17 policy. The
+  adapter only binds selected programs; strict schemas never use a permissive
+  fallback. Non-strict required calls constrain the JSON envelope and keep
+  final argument validation.
   No DS4 or sibling source is imported.
 - Literal/framing segmentation in src/prompt.c follows EncodeRendered in
   src/models/qwen/chat_template.cpp at independently fetched official Gufo

@@ -287,6 +287,33 @@ static void incremental_prefixes(void) {
     lie_output_turn_clear(&validated);
   }
 }
+static void required_dispatch(lie_core *c) {
+  const char *schema = "{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"}},\"required\":[\"path\"]}";
+  lie_chat_tool tools[] = {{"other","Other",schema,"{}"},{"read","Read",schema,"{}"}};
+  lie_chat_message m = {LIE_CHAT_USER,"normal",6};
+  for (unsigned named = 0; named < 2; ++named) {
+    lie_core_request r;lie_core_request_init(&r);
+    r.chat.messages=&m;r.chat.count=1;r.chat.tools=tools;r.chat.tool_count=2;
+    r.tool_choice=named ? LIE_TOOLS_NAMED : LIE_TOOLS_REQUIRED;
+    r.named_tool=named ? "read" : NULL;r.max_tokens=256;
+    fake_constraints before=fake_constraints_snapshot();
+    lie_job *job=NULL;assert(lie_core_submit(c,&r,&job)==LIE_OK);
+    unsigned calls=0;
+    for (;;) {
+      lie_event e=next(job);
+      if(e.kind==LIE_EVENT_TURN_END){assert(e.reason==LIE_TURN_TOOL_CALLS&&calls==1);break;}
+      if(e.kind==LIE_EVENT_TOOL_CALL){
+        ++calls;assert(!strcmp(e.call->name,"read"));
+        assert(!strcmp(e.call->arguments_json,"{\"path\":\"fixture.txt\"}"));
+      }
+      release(job,e);
+    }
+    lie_job_release(job);
+    fake_constraints after=fake_constraints_snapshot();
+    assert(after.calls==before.calls+1 && after.required && after.tools==(named?1u:2u));
+    assert(!strcmp(after.first_name,named?"read":"other"));
+  }
+}
 static void family(const char *predictor) {
   lie_core_options o = {.model_path = ":fixture:",
                         .context = 1024,
@@ -311,8 +338,14 @@ static void family(const char *predictor) {
           false);
   consume(submit(c, "TOOL", true, 512, LIE_TOOLS_NONE), LIE_TURN_ERROR, 0,
           false);
-  consume(submit(c, "normal", true, 32, LIE_TOOLS_REQUIRED), LIE_TURN_ERROR, 0,
+  /* The faulty provider deliberately bypasses the configured required grammar.
+   * Keep testing final validation independently of the real sampler mask. */
+  fake_constraints before = fake_constraints_snapshot();
+  consume(submit(c, "TOOL-ABSENT", true, 32, LIE_TOOLS_REQUIRED), LIE_TURN_ERROR, 0,
           false);
+  fake_constraints after = fake_constraints_snapshot();
+  assert(after.calls == before.calls + 1 && after.required && after.tools == 1 &&
+    !strcmp(after.first_name, "read"));
   consume(submit(c, "TOOL", true, 512, LIE_TOOLS_AUTO), LIE_TURN_CANCELLED, 0,
           true);
   consume(submit(c, "TOOL-TWICE", true, 512, LIE_TOOLS_AUTO),
@@ -322,6 +355,7 @@ static void family(const char *predictor) {
   lie_core_info info;
   lie_core_snapshot(c, &info);
   assert(info.output_validation_errors == 8);
+  required_dispatch(c);
   /* Hold a provisional argument loan while another row completes. */
   lie_job *tool_job = submit(c, "TOOL", true, 512, LIE_TOOLS_AUTO);
   lie_event argument;

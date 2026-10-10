@@ -202,6 +202,12 @@ static void raw_values(void) {
   for (size_t i = 0; i < sizeof(bad) / sizeof(*bad); ++i) {
     lie_lexeme_match m; assert(lie_lexeme_check(p, (const uint8_t *)bad[i], strlen(bad[i]), &m) == LIE_LEXEME_OK && !m.complete && !m.prefix);
   }
+  /* A byte-sized token carrying NUL must not reach the C text/output parser. */
+  const uint8_t nul[] = {'x', 0, '<', 'e', 'n', 'd', '>'};
+  lie_lexeme_match nul_match;
+  assert(!lie_lexeme_allows(p, 0));
+  assert(lie_lexeme_check(p, nul, sizeof(nul), &nul_match) == LIE_LEXEME_OK &&
+    !nul_match.complete && !nul_match.prefix);
   uint8_t output[24]; memset(output, 0x5a, sizeof(output)); size_t n = 999; lie_lexeme_match m = {true, true};
   assert(lie_lexeme_advance(p, NULL, 0, 'a', output, 23, &n, &m) == LIE_LEXEME_RESOURCE);
   assert(n == 999 && m.prefix && m.complete && output[0] == 0x5a);

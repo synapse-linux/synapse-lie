@@ -29,7 +29,7 @@ void lie_lexeme_description_init(lie_lexeme_description *);
 lie_lexeme_status lie_lexeme_whitespace_create(const lie_lexeme_description *, lie_grammar_lexeme **);
 lie_lexeme_status lie_lexeme_number_create(const lie_lexeme_description *, const lie_number_policy *, lie_grammar_lexeme **);
 lie_lexeme_status lie_lexeme_string_create(const lie_lexeme_description *, const lie_string_policy *, lie_grammar_lexeme **);
-/* Raw UTF-8 text followed by an exact, consumed delimiter (1..64 bytes).
+/* NUL-free raw UTF-8 text followed by an exact, consumed delimiter (1..64 bytes).
  * Retains the quoted string's immutable policy and copies the delimiter.
  * Quotes, backslashes and controls in content are literal, never JSON escapes.
  * The first complete delimiter ends the value. A partial delimiter is held in

@@ -36,13 +36,12 @@ inline bool order_tool_results(Chat &chat, const lie_chat_template &input) {
     chat.messages.swap(messages);
     return true;
 }
-// The constrained sampler consumes JSON call frames, while the pinned Qwen
-// template describes XML calls. Align their formats before tokenization, as
-// upstream ConstrainChatRequest does. This guides syntax, never requested
+// The shared C17 plan selects native calls or the JSON compatibility format.
+// Add JSON guidance only for that format. This guides syntax, never requested
 // function names, argument values, call counts or model decisions.
 // Apply after attaching images by their original LIE message indices.
-inline bool guide_constrained_tools(Chat &chat) {
-    bool constrained = false;
+inline bool guide_constrained_tools(Chat &chat, bool required = false, bool native = false) {
+    bool constrained = required;
     try {
         for (const auto &tool : chat.tools) {
             if (tool.definition_json.empty()) continue;
@@ -59,7 +58,7 @@ inline bool guide_constrained_tools(Chat &chat) {
     } catch (const std::runtime_error &) {
         return false;
     }
-    if (!constrained) return true;
+    if (!constrained || native) return true;
     constexpr const char *instruction =
         "For constrained function calls, use the JSON form "
         "<tool_call>{\"name\":\"function_name\",\"arguments\":{...}}</tool_call>. "

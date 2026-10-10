@@ -2,6 +2,9 @@
 #ifndef LIE_OUTPUT_H
 #define LIE_OUTPUT_H
 #include "lie/events.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 /* Model output grammar binding. The currently selected providers use Qwen's
  * function tags. Neutral policy/result contracts permit other model bindings.
  * Bounded complete-turn validation; these helpers do not sample or execute.
@@ -29,4 +32,7 @@ void lie_output_turn_clear(lie_output_turn *);
  * call. Initialize/clear the owned result as for lie_output_parse. */
 bool lie_output_preview(const lie_output_policy *, const char *, size_t,
                         const char *identity, lie_output_turn *);
+#ifdef __cplusplus
+}
+#endif
 #endif
