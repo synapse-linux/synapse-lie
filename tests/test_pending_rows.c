@@ -73,6 +73,50 @@ static void detached_context(void) {
     before=status(p);assert(lie_pending_rows_replay_attach(p,newer,0,NULL)==LIE_INVALID);unchanged(p,before);
     assert(lie_pending_rows_close(&p,NULL)==LIE_OK && !p);
 }
+/* HOST ownership fixture for the ordered GPU queue's speculative successor.
+ * It does not establish CUDA completion or numerical correctness. */
+static void queued_successor(void) {
+    lie_pending_rows_input rows[]={{11,1},{22,1}};
+    int32_t kept[]={1,0};lie_pending_rows_ticket first,next;
+    lie_pending_rows *p=create();
+    assert(lie_pending_rows_add(p,11,NULL)==LIE_OK);
+    assert(lie_pending_rows_add(p,22,NULL)==LIE_OK);
+    assert(lie_pending_rows_begin(p,rows,2,&first,NULL)==LIE_OK);
+    finish(p,first,LIE_PENDING_EXECUTED);
+    assert(lie_pending_rows_prepare_accept(p,first,kept,2,NULL)==LIE_OK);
+    uint64_t queued=99;
+    assert(lie_pending_rows_queued_generation(p,&queued,NULL)==LIE_OK && !queued);
+    assert(lie_pending_rows_publish_queued_accept(p,first,NULL)==LIE_OK);
+    assert(status(p).phase==LIE_PENDING_IDLE && status(p).current_parity==1 && status(p).pending_streams==1);
+    assert(lie_pending_rows_queued_generation(p,&queued,NULL)==LIE_OK && queued==first.generation);
+    assert(lie_pending_rows_close(&p,NULL)==LIE_INVALID && p);
+    assert(lie_pending_rows_settle_queued_accept(p,(lie_pending_rows_ticket){p,first.generation+1},1,NULL)==LIE_INVALID);
+    kept[0]=0; /* The published prefix came from the frozen count. */
+    assert(lie_pending_rows_begin(p,rows,2,&next,NULL)==LIE_OK);
+    lie_pending_rows_view view;assert(lie_pending_rows_borrow(p,next,&view,NULL)==LIE_OK);
+    assert(view.current_parity==1 && view.preceding_rows==2 && view.segments[0].pending_count==1);
+    finish(p,next,LIE_PENDING_EXECUTED);
+    assert(lie_pending_rows_prepare_accept(p,next,kept,2,NULL)==LIE_INVALID);
+    assert(lie_pending_rows_settle_queued_accept(p,first,1,NULL)==LIE_OK);
+    assert(lie_pending_rows_queued_generation(p,&queued,NULL)==LIE_OK && !queued);
+    assert(lie_pending_rows_settle_queued_accept(p,first,1,NULL)==LIE_INVALID);
+    assert(lie_pending_rows_prepare_accept(p,next,kept,2,NULL)==LIE_OK);
+    assert(lie_pending_rows_finish_accept(p,next,1,NULL)==LIE_OK);
+    assert(status(p).current_parity==0 && status(p).accepted_rounds==2);
+    assert(lie_pending_rows_close(&p,NULL)==LIE_OK && !p);
+
+    p=create();assert(lie_pending_rows_add(p,11,NULL)==LIE_OK);
+    assert(lie_pending_rows_add(p,22,NULL)==LIE_OK);
+    kept[0]=1;assert(lie_pending_rows_begin(p,rows,2,&first,NULL)==LIE_OK);
+    finish(p,first,LIE_PENDING_EXECUTED);
+    assert(lie_pending_rows_prepare_accept(p,first,kept,2,NULL)==LIE_OK);
+    assert(lie_pending_rows_publish_queued_accept(p,first,NULL)==LIE_OK);
+    assert(lie_pending_rows_begin(p,rows,2,&next,NULL)==LIE_OK);
+    assert(lie_pending_rows_settle_queued_accept(p,first,0,NULL)==LIE_BACKEND_FAILED);
+    assert(status(p).phase==LIE_PENDING_FAILED);
+    assert(lie_pending_rows_queued_generation(p,&queued,NULL)==LIE_OK && !queued);
+    assert(lie_pending_rows_close(&p,NULL)==LIE_OK && !p);
+}
 static void *foreign(void *arg) {
     lie_pending_rows *p=arg;lie_pending_rows_status out;
     assert(lie_pending_rows_snapshot(p,&out,NULL)==LIE_WRONG_OWNER);
@@ -82,6 +126,7 @@ static void *foreign(void *arg) {
 }
 int main(void) {
     detached_context();
+    queued_successor();
     lie_pending_rows *p=create();assert(lie_pending_rows_add(p,11,NULL)==LIE_OK);
     assert(lie_pending_rows_add(p,22,NULL)==LIE_OK);assert(lie_pending_rows_add(p,33,NULL)==LIE_OK);
     pthread_t thread;assert(!pthread_create(&thread,NULL,foreign,p));assert(!pthread_join(thread,NULL));

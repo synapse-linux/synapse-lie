@@ -144,6 +144,18 @@ lie_status lie_pending_rows_prepare_accept(lie_pending_rows *, lie_pending_rows_
  * No device access or implicit wait is performed by either acceptance API. */
 lie_status lie_pending_rows_finish_accept(lie_pending_rows *, lie_pending_rows_ticket,
                                          uint32_t success, lie_error *);
+/* After an ordered backend has queued the complete acceptance commit and its
+ * completion proof, publish the frozen kept prefixes for a successor on that
+ * same queue. The GPU result is still unsettled: the owner retains the ticket,
+ * device loans and fault result, and must settle it after actual completion.
+ * At most one queued acceptance is allowed. A successor may begin while it is
+ * unsettled, but another acceptance must first settle the older ticket.
+ * Failure poisons all dependent rounds; no rollback is attempted. */
+lie_status lie_pending_rows_publish_queued_accept(lie_pending_rows *,lie_pending_rows_ticket,lie_error *);
+lie_status lie_pending_rows_settle_queued_accept(lie_pending_rows *,lie_pending_rows_ticket,uint32_t success,lie_error *);
+/* Zero when no GPU acceptance result remains outstanding. This is separate
+ * from phase: IDLE may coexist with one queued acceptance. */
+lie_status lie_pending_rows_queued_generation(lie_pending_rows *,uint64_t *,lie_error *);
 /* READY only. EXECUTED clears preceding rows whose folds completed; SUPPRESSED
  * retains them. Never accepts current rows or flips parity. Cancellation by
  * itself does not permit this operation before device completion. */

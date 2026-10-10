@@ -351,9 +351,13 @@ int main(int argc,char **argv) {
         assert(window_calls==windows_before+1 && copy_calls==copies_before+1);
         assert(status(&f).phase==LIE_PENDING_COMMITTING && !status(&f).current_parity);
         assert(lie_cuda_gdn_cycle_accept_seal(f.cycle,f.ticket,host(&f.final,4),NULL)==LIE_OK);
+        uint64_t queued=0;
+        assert(lie_pending_rows_queued_generation(f.core,&queued,NULL)==LIE_OK && queued==f.ticket.generation);
+        assert(status(&f).phase==LIE_PENDING_IDLE && status(&f).current_parity==1 && status(&f).pending_streams==2);
         unsigned done=99;not_ready=1;
-        assert(lie_cuda_gdn_cycle_accept_poll(f.cycle,f.ticket,&done,NULL)==LIE_OK && !done && !status(&f).current_parity);
+        assert(lie_cuda_gdn_cycle_accept_poll(f.cycle,f.ticket,&done,NULL)==LIE_OK && !done && status(&f).current_parity==1);
         assert(lie_cuda_gdn_cycle_accept_poll(f.cycle,f.ticket,&done,NULL)==LIE_OK && done && status(&f).current_parity==1 && status(&f).pending_streams==2);
+        assert(lie_pending_rows_queued_generation(f.core,&queued,NULL)==LIE_OK && !queued);
         begin(&f,1);lie_cuda_gdn_cycle_weights w=weights(nv);lie_cuda_gdn_round_args a;
         assert(lie_cuda_gdn_cycle_layer(f.cycle,f.ticket,0,&w,&a,NULL)==LIE_OK);
         assert(a.tree.pending_nodes==6 && a.tree.pending_width==2 && a.tree.buffers[LIE_GDN_TREE_PENDING_K].data!=a.tree.buffers[LIE_GDN_TREE_K].data);

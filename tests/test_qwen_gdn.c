@@ -267,7 +267,8 @@ static void table_faults(const lie_qwen_mlx_config *c,const lie_cuda_qwen_gdn_op
         }
         lie_status r=attempted_round(p);assert(r==(fail_acquisition?LIE_RESOURCE_LIMIT:LIE_BACKEND_FAILED));
         assert(p->cycle->round.phase==LIE_GDN_CYCLE_FAILED);
-        lie_pending_rows_status state;assert(lie_pending_rows_snapshot(p->core,&state,NULL)==LIE_OK && !state.current_parity);
+        lie_pending_rows_status state;assert(lie_pending_rows_snapshot(p->core,&state,NULL)==LIE_OK &&
+                                             state.current_parity==(state.accepted_rounds&1u));
         if(mode==19 || mode>=22) {
             calls=0;fail_at=2;assert(lie_cuda_qwen_gdn_close(&p,NULL)==LIE_BACKEND_FAILED && p && p->cycle);
             for(unsigned i=0;i<3;++i)assert((actual_host[i].data!=NULL)==(p->cycle->round.table_host[i].data!=NULL));
@@ -278,7 +279,7 @@ static void table_faults(const lie_qwen_mlx_config *c,const lie_cuda_qwen_gdn_op
         for(unsigned i=0;i<3;++i)assert(!actual_host[i].data && !actual_device[i].data);
         ++cases;
     }
-    printf("HOST original round tables: %u acquisition/alias/upload/retirement/drain failures, no bank publication or numerical CPU forward\n",cases);
+    printf("HOST original round tables: %u acquisition/alias/upload/retirement/drain failures, queued bank publication and poison; no numerical CPU forward\n",cases);
 }
 static void factories_refusals(lie_cuda_qwen_gdn *p) {
     lie_cuda_gdn_cycle *other=NULL;unsigned before=calls;

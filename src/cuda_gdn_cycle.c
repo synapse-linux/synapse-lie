@@ -517,17 +517,23 @@ lie_status lie_cuda_gdn_cycle_accept_seal(lie_cuda_gdn_cycle *p,lie_pending_rows
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
     if(!ticket(p,t) || p->round.phase!=LIE_GDN_CYCLE_ACCEPTING || s.phase!=LIE_PENDING_COMMITTING || !scalar(p,status,0))
         return fail(e,LIE_INVALID,"Invalid GDN cycle acceptance completion");
-    r=record(p,status,e);if(r!=LIE_OK)return r;p->round.phase=LIE_GDN_CYCLE_ACCEPT_SEALED;return LIE_OK;
+    r=record(p,status,e);if(r!=LIE_OK)return r;
+    /* The ordered queue now owns the commit. Publish the frozen next-round
+     * replay indices as gdn_multi.keep does, retaining this round's GPU fault
+     * and table loans until accept_poll settles the queued result. */
+    r=lie_pending_rows_publish_queued_accept(p->core,t,e);
+    if(r!=LIE_OK)return poison(p,r,e,"Cannot publish queued GDN acceptance");
+    p->round.phase=LIE_GDN_CYCLE_ACCEPT_SEALED;return LIE_OK;
 }
 lie_status lie_cuda_gdn_cycle_accept_poll(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,uint32_t *done,lie_error *e) {
-    lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
+    lie_pending_rows_status s;lie_status r=check(p,1,&s,e);if(r!=LIE_OK)return r;
     if(!ticket(p,t) || p->round.phase!=LIE_GDN_CYCLE_ACCEPT_SEALED || !loan(done,sizeof(*done),_Alignof(uint32_t)) || internal(p,done,sizeof(*done)) ||
        storage_overlap(p,done,sizeof(*done)) || state_overlap(p,done,sizeof(*done)))
         return fail(e,LIE_INVALID,"GDN cycle has no sealed acceptance completion");
     uint32_t observed=0;r=query(p,&observed,e);if(r!=LIE_OK)return r;
     if(!observed){*done=0;return LIE_OK;}
     r=retire_tables(p,e);if(r!=LIE_OK)return r;
-    r=lie_pending_rows_finish_accept(p->core,t,*status_word(p)==0,e);
+    r=lie_pending_rows_settle_queued_accept(p->core,t,*status_word(p)==0,e);
     p->round.phase=r==LIE_OK?LIE_GDN_CYCLE_IDLE:LIE_GDN_CYCLE_FAILED;*done=1;return r;
 }
 lie_status lie_cuda_gdn_cycle_discard(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,lie_error *e) {
@@ -538,7 +544,9 @@ lie_status lie_cuda_gdn_cycle_discard(lie_cuda_gdn_cycle *p,lie_pending_rows_tic
 }
 lie_status lie_cuda_gdn_cycle_abort(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,1,&s,e);if(r!=LIE_OK)return r;
-    if(t.owner!=p->core || !t.generation || s.generation!=t.generation || s.phase==LIE_PENDING_IDLE)
+    uint64_t queued=0;r=lie_pending_rows_queued_generation(p->core,&queued,e);if(r!=LIE_OK)return r;
+    if(t.owner!=p->core || !t.generation ||
+       !(queued==t.generation || (s.generation==t.generation && s.phase!=LIE_PENDING_IDLE)))
         return fail(e,LIE_INVALID,"Invalid enclosing-model GDN abort");
     p->round.ticket=t;p->round.phase=LIE_GDN_CYCLE_FAILED;return LIE_OK;
 }
@@ -552,6 +560,12 @@ lie_status lie_cuda_gdn_cycle_close(lie_cuda_gdn_cycle **out,lie_error *e) {
         return fail(e,LIE_INVALID,"GDN cycle still retains active borrowers");
     if(p->round.phase==LIE_GDN_CYCLE_FAILED) {
         r=cuda_result(p,cudaStreamSynchronize(p->stream),e);if(r!=LIE_OK)return r;
+        uint64_t queued=0;r=lie_pending_rows_queued_generation(p->core,&queued,e);if(r!=LIE_OK)return r;
+        if(queued==p->round.ticket.generation) {
+            r=lie_pending_rows_settle_queued_accept(p->core,p->round.ticket,0,e);
+            if(r!=LIE_BACKEND_FAILED)return r==LIE_OK?
+                fail(e,LIE_BACKEND_FAILED,"Failed GDN close did not poison queued acceptance"):r;
+        }
         if(p->round.ticket.generation && s.generation==p->round.ticket.generation) {
             if(s.phase==LIE_PENDING_ACTIVE){r=lie_pending_rows_seal(p->core,p->round.ticket,e);if(r!=LIE_OK)return r;s.phase=LIE_PENDING_SEALED;}
             if(s.phase==LIE_PENDING_SEALED)r=lie_pending_rows_complete(p->core,p->round.ticket,LIE_PENDING_UNCERTAIN,e);

@@ -13,7 +13,7 @@ struct lie_pending_rows {
     pthread_t owner;
     lie_pending_rows_options options;
     lie_pending_rows_status status;
-    uint32_t outcome, preceding_rows;uint64_t replay_serial;
+    uint32_t outcome, preceding_rows;uint64_t replay_serial,queued_generation;
     stream_entry *registered;
     lie_pending_rows_segment *active;
     int32_t *prepared;
@@ -226,7 +226,7 @@ static void idle(lie_pending_rows *p) {
 }
 static lie_status acceptance(lie_pending_rows *p, lie_pending_rows_ticket t, const int32_t *kept, uint32_t n, lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
-    if(!ticket(p,t) || p->status.phase!=LIE_PENDING_READY || p->outcome!=LIE_PENDING_EXECUTED || n!=p->status.streams ||
+    if(!ticket(p,t) || p->queued_generation || p->status.phase!=LIE_PENDING_READY || p->outcome!=LIE_PENDING_EXECUTED || n!=p->status.streams ||
        !range(kept,(size_t)n*4,_Alignof(int32_t)) || touches(p,kept,(size_t)n*4) || p->status.accepted_rounds==UINT64_MAX)
         return fail(e,LIE_INVALID,"Pending rows cannot accept this frontier");
     if(p->status.cancelled)return fail(e,LIE_CANCELLED,"Cancelled pending rows cannot be accepted");
@@ -259,6 +259,29 @@ lie_status lie_pending_rows_finish_accept(lie_pending_rows *p,lie_pending_rows_t
     }
     publish(p,p->prepared);return LIE_OK;
 }
+lie_status lie_pending_rows_publish_queued_accept(lie_pending_rows *p,lie_pending_rows_ticket t,lie_error *e) {
+    lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
+    if(!ticket(p,t) || p->status.phase!=LIE_PENDING_COMMITTING || p->queued_generation)
+        return fail(e,LIE_INVALID,"Pending rows have no publishable queued acceptance");
+    publish(p,p->prepared);p->queued_generation=t.generation;return LIE_OK;
+}
+lie_status lie_pending_rows_settle_queued_accept(lie_pending_rows *p,lie_pending_rows_ticket t,uint32_t success,lie_error *e) {
+    lie_status s=check(p,1,e);if(s!=LIE_OK)return s;
+    if(t.owner!=p || !t.generation || t.generation!=p->queued_generation || success>1u)
+        return fail(e,LIE_INVALID,"Pending rows have no matching queued acceptance result");
+    p->queued_generation=0;
+    if(!success) {
+        p->status.phase=LIE_PENDING_FAILED;
+        return fail(e,LIE_BACKEND_FAILED,"Queued acceptance failed; dependent rounds require owner drain");
+    }
+    return LIE_OK;
+}
+lie_status lie_pending_rows_queued_generation(lie_pending_rows *p,uint64_t *out,lie_error *e) {
+    lie_status s=check(p,1,e);if(s!=LIE_OK)return s;
+    if(!range(out,sizeof(*out),_Alignof(uint64_t)) || touches(p,out,sizeof(*out)))
+        return fail(e,LIE_INVALID,"Invalid queued-acceptance generation output");
+    *out=p->queued_generation;return LIE_OK;
+}
 lie_status lie_pending_rows_discard(lie_pending_rows *p, lie_pending_rows_ticket t, lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
     if(!ticket(p,t) || p->status.phase!=LIE_PENDING_READY)return fail(e,LIE_INVALID,"Pending rows are not complete for discard");
@@ -271,7 +294,8 @@ lie_status lie_pending_rows_close(lie_pending_rows **out, lie_error *e) {
     if(!out || !range(out,sizeof(*out),_Alignof(lie_pending_rows *)))return fail(e,LIE_INVALID,"Missing pending-row handle");
     lie_pending_rows *p=*out;if(!p)return LIE_OK;
     lie_status s=check(p,1,e);if(s!=LIE_OK)return s;
-    if(touches(p,out,sizeof(*out)) || p->status.holds || (p->status.phase!=LIE_PENDING_IDLE && p->status.phase!=LIE_PENDING_FAILED))
+    if(touches(p,out,sizeof(*out)) || p->status.holds || p->queued_generation ||
+       (p->status.phase!=LIE_PENDING_IDLE && p->status.phase!=LIE_PENDING_FAILED))
         return fail(e,LIE_INVALID,"Pending-row owner still retains submitted work");
     if(p->status.phase==LIE_PENDING_IDLE)for(uint32_t i=0;i<p->options.max_streams;++i)if(p->registered[i].saved_count)
         return fail(e,LIE_RESOURCE_LIMIT,"Detached accepted replay operands still retain this owner");
