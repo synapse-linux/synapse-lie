@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM MTP per-position target capture source slice — 2026-10-10 UTC
+
+The explicit MTP session can now capture target logits and post-output-norm
+hidden rows for up to three suffix tokens. It reuses batched mean collapse,
+the shared target output norm/head and session-owned staging; ordinary AR
+prefill remains on its existing last-token path. This supplies target-side
+inputs for a verifier but does not draft with layer 45, roll back rejected
+suffix state or publish an accepted prefix. The provider does not call it yet.
+The capture buffers add 1,907,712 GPU bytes plus the same amount of host
+staging to an MTP session; MTP memory reporting is not wired yet.
+The source import bundle is still in progress; no compile, integration or GPU
+tests were run.
+
 ## GLM KDA fused-preparation source candidate wired — 2026-10-10 UTC
 
 Added an opt-in `LIE_GLM53_KDA_FUSED_PREP` staged KDA candidate derived from

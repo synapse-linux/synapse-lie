@@ -14,6 +14,7 @@ typedef struct lie_glm53_session lie_glm53_session;
  * capacity. It is owned until close; prepared groups complete before reuse.
  * Its Q8_1 activation arithmetic requires separate model qualification. */
 typedef enum lie_glm53_phase {LIE_GLM53_PREFILL, LIE_GLM53_DECODE} lie_glm53_phase;
+#define LIE_GLM53_MTP_MAX_DRAFT 3u
 lie_status lie_glm53_session_open(const lie_glm53_model *, uint32_t context_tokens,
                                 lie_glm53_session **, lie_error *);
 /* MTP admission uses the same trunk session plus an independently owned
@@ -42,6 +43,17 @@ lie_status lie_glm53_session_step_phase(lie_glm53_session *, lie_glm53_phase,
  * GPU/model acceptance is separate. */
 lie_status lie_glm53_session_prefill(lie_glm53_session *, const int32_t *tokens,
     size_t count, float *logits, size_t capacity, lie_error *);
+/* MTP target-verification slice. Processes at most three proposed tokens and
+ * returns each position's target logits plus the post-output-norm trunk hidden
+ * rows needed by the embedded predictor. Logit row i predicts after token i;
+ * the first proposal is checked against the frontier logits from before this
+ * call. It advances state through every supplied token; partial rejection
+ * rollback is not yet implemented, so this source-stage primitive must not be
+ * used as a speculative provider path yet. */
+lie_status lie_glm53_session_prefill_mtp_capture(lie_glm53_session *,
+    const int32_t *tokens,size_t count,float *position_logits,
+    size_t logits_capacity,float *target_hidden,size_t hidden_capacity,
+    lie_error *);
 uint32_t lie_glm53_session_position(const lie_glm53_session *);
 /* The only cross-thread operation; close/step remain on the opening thread.
  * Cancellation is observed between layers. Admitted device work drains before

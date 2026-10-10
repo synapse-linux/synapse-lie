@@ -93,6 +93,11 @@ extern "C" lie_status lie_glm53_gpu_hc_batch(lie_glm53_gpu *g,uint32_t op,
         hipLaunchKernelGGL(hc_collapse,dim3(16),dim3(256),0,g->stream,
             out->data,a->data+(size_t)(tokens-1)*16384,nullptr,4096,1);
         return complete(g,e);
+    case GLM_HC_MEAN_BATCH:
+        if(!has(g,out,row,true) || !has(g,a,hc) || b || c)break;
+        hipLaunchKernelGGL(hc_collapse,dim3(16,tokens),dim3(256),0,g->stream,
+            out->data,a->data,nullptr,4096,1);
+        return complete(g,e);
     default:break;
     }
     return fail(e,LIE_INVALID,"Invalid Flash batched mHC buffers or operation");

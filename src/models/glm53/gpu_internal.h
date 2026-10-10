@@ -291,7 +291,7 @@ lie_status lie_glm53_gpu_rms_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
 lie_status lie_glm53_gpu_swiglu_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *,const lie_glm53_gpu_buffer *,uint32_t elements,lie_error *);
 enum {GLM_HC_SPLIT_BATCH,GLM_HC_COLLAPSE_BATCH,GLM_HC_EXPAND_BATCH,GLM_HC_REPEAT_BATCH,
-      GLM_HC_LAST_MEAN};
+      GLM_HC_LAST_MEAN,GLM_HC_MEAN_BATCH};
 lie_status lie_glm53_gpu_hc_batch(lie_glm53_gpu *,uint32_t operation,
     lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,
     const lie_glm53_gpu_buffer *b,const lie_glm53_gpu_buffer *c,

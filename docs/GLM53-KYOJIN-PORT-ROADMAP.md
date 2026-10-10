@@ -405,12 +405,16 @@ maps all 46 indexed blocks to their own views over the already registered GGUF
 mapping, with global tensors in a separate sentinel slot; this adds no weight
 copy. An explicit MTP session-open entry also allocates independent layer-45
 DSA latent/pool/tail state; ordinary AR sessions do not pay that allocation.
-The MTP provider does not call this entry yet, the trunk graph still iterates
-only `0..44`, and provider MTP entry points return `LIE_UNSUPPORTED`. Batched
-trunk prefill also computes only final vocabulary logits and mutates the
-complete suffix state before publishing it. These are the remaining import
-boundaries; tensor formats are already covered by the existing Q8, IQ2, Q2 and
-BF16 readers.
+An MTP-only target-capture source slice now evaluates the shared final norm and
+head over up to three suffix rows and returns their logits plus post-norm trunk
+hidden rows. Ordinary AR prefill remains unchanged. The provider does not call
+MTP session admission or this capture API yet, the trunk graph still iterates
+only `0..44`, and provider MTP entry points return `LIE_UNSUPPORTED`. The
+capture currently advances the whole supplied suffix; transactional rejection
+and accepted-prefix commit are still required before it can serve speculative
+decoding. Its staging adds 1,907,712 GPU bytes plus equal host staging per MTP
+session; MTP memory reporting remains open. Tensor formats are already covered
+by the existing Q8, IQ2, Q2 and BF16 readers.
 
 The implementation should proceed as one source bundle, without inserting
 full-model integration tests between these edits:

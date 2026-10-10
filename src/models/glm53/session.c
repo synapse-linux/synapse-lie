@@ -3,6 +3,7 @@
 #include "gpu_internal.h"
 #include <math.h>
 #include <pthread.h>
+#include <stdint.h>
 #include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -47,11 +48,16 @@ struct lie_glm53_session {
     buffer *qwen_scratch;
 #if LIE_GLM53_BATCH_PREFILL
     buffer *batch[GB_BUFFERS];
+    buffer *mtp_logits,*mtp_hidden;
+    buffer *mtp_logits_rows[LIE_GLM53_MTP_MAX_DRAFT];
+    buffer *mtp_hidden_rows[LIE_GLM53_MTP_MAX_DRAFT];
     lie_glm53_batch_plan batch_plan;
     float *pending_logits;
+    float *pending_mtp_logits,*pending_mtp_hidden;
 #endif
     uint32_t context,position;
     lie_glm53_phase phase;
+    int mtp_enabled;
     pthread_t owner;
     atomic_bool cancelled;
     int failed;
@@ -71,6 +77,8 @@ lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
     lie_gguf_payload_close(&s->payload);
 #if LIE_GLM53_BATCH_PREFILL
     free(s->pending_logits);
+    free(s->pending_mtp_logits);
+    free(s->pending_mtp_hidden);
 #endif
     free(s);*ptr=NULL;return status;
 }
@@ -82,7 +90,8 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
     lie_status status=lie_glm53_state_plan(model,context,&plan,e);if(status!=LIE_OK)return status;
     lie_glm53_session *s=calloc(1,sizeof(*s));
     if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM session");
-    s->owner=pthread_self();s->model=model;s->context=context;atomic_init(&s->cancelled,0);
+    s->owner=pthread_self();s->model=model;s->context=context;s->mtp_enabled=mtp;
+    atomic_init(&s->cancelled,0);
     status=lie_gguf_payload_open(lie_glm53_model_catalog(model),&s->payload,e);
     if(status==LIE_OK)status=lie_glm53_gpu_open(&s->gpu,e);
     size_t map_bytes=0;const void *map=lie_gguf_payload_data(s->payload,&map_bytes);
@@ -145,6 +154,23 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
     if(status==LIE_OK) {
         s->pending_logits=malloc(154880*sizeof(float));
         if(!s->pending_logits)status=fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate completed GLM logits staging");
+    }
+    if(status==LIE_OK && mtp) {
+        const size_t rows=LIE_GLM53_MTP_MAX_DRAFT;
+        status=allocate(s,&s->mtp_logits,rows*154880*sizeof(float),e);
+        if(status==LIE_OK)status=allocate(s,&s->mtp_hidden,rows*4096*sizeof(float),e);
+        if(status==LIE_OK) {
+            s->pending_mtp_logits=malloc(rows*154880*sizeof(float));
+            s->pending_mtp_hidden=malloc(rows*4096*sizeof(float));
+            if(!s->pending_mtp_logits || !s->pending_mtp_hidden)
+                status=fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM MTP verification staging");
+        }
+        for(size_t i=0;status==LIE_OK && i<rows;++i) {
+            status=lie_glm53_gpu_view(s->gpu,s->mtp_logits,
+                i*154880*sizeof(float),154880*sizeof(float),&s->mtp_logits_rows[i],e);
+            if(status==LIE_OK)status=lie_glm53_gpu_view(s->gpu,s->mtp_hidden,
+                i*4096*sizeof(float),4096*sizeof(float),&s->mtp_hidden_rows[i],e);
+        }
     }
 #endif
 #undef ALLOC
@@ -372,7 +398,7 @@ lie_status lie_glm53_session_prefill(lie_glm53_session *s,const int32_t *tokens,
     for(size_t i=0;i<count;++i)if(tokens[i]<0 || tokens[i]>=154880)
         return fail(e,LIE_INVALID,"Invalid GLM prefill token");
 #if LIE_GLM53_BATCH_PREFILL
-    return prefill_batch(s,tokens,count,logits,e);
+    return prefill_batch(s,tokens,count,logits,NULL,NULL,e);
 #else
     for(size_t i=0;i<count;++i) {
         int last=i+1==count;
@@ -380,6 +406,35 @@ lie_status lie_glm53_session_prefill(lie_glm53_session *s,const int32_t *tokens,
         if(status!=LIE_OK)return status;
     }
     return LIE_OK;
+#endif
+}
+lie_status lie_glm53_session_prefill_mtp_capture(lie_glm53_session *s,
+    const int32_t *tokens,size_t count,float *position_logits,
+    size_t logits_capacity,float *target_hidden,size_t hidden_capacity,
+    lie_error *e) {
+    if(!s || !tokens || !count || !position_logits || !target_hidden)
+        return fail(e,LIE_INVALID,"Invalid GLM MTP capture input");
+    if(!pthread_equal(s->owner,pthread_self()))
+        return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
+    if(s->failed)return fail(e,LIE_BACKEND_FAILED,"GLM session is poisoned");
+    if(!s->mtp_enabled)return fail(e,LIE_UNSUPPORTED,"GLM session was not admitted for MTP");
+    if(count>LIE_GLM53_MTP_MAX_DRAFT)
+        return fail(e,LIE_UNSUPPORTED,"GLM MTP target capture is limited to three proposals");
+    if(logits_capacity<count*154880 || hidden_capacity<count*4096)
+        return fail(e,LIE_BUFFER_SMALL,"GLM MTP capture output is too small");
+    const size_t logits_bytes=count*154880*sizeof(float),hidden_bytes=count*4096*sizeof(float);
+    uintptr_t logits_begin=(uintptr_t)position_logits,hidden_begin=(uintptr_t)target_hidden;
+    if(logits_begin>UINTPTR_MAX-logits_bytes || hidden_begin>UINTPTR_MAX-hidden_bytes ||
+       (logits_begin<hidden_begin+hidden_bytes && hidden_begin<logits_begin+logits_bytes))
+        return fail(e,LIE_INVALID,"GLM MTP capture outputs overlap");
+    if(count>s->context-s->position)return fail(e,LIE_RESOURCE_LIMIT,"GLM MTP capture exceeds context");
+    for(size_t i=0;i<count;++i)if(tokens[i]<0 || tokens[i]>=154880)
+        return fail(e,LIE_INVALID,"Invalid GLM MTP target token");
+#if LIE_GLM53_BATCH_PREFILL
+    return prefill_batch(s,tokens,count,s->pending_logits,position_logits,target_hidden,e);
+#else
+    (void)logits_bytes;(void)hidden_bytes;
+    return fail(e,LIE_UNSUPPORTED,"GLM MTP target capture requires batched prefill");
 #endif
 }
 lie_status lie_glm53_session_step(lie_glm53_session *s,int32_t token,

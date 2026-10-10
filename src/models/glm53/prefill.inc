@@ -250,7 +250,12 @@ static lie_status batch_ffn(lie_glm53_session *s,unsigned layer,uint32_t n,lie_e
 #undef BM
 #undef BD
 static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
-    size_t count,float *logits,lie_error *e) {
+    size_t count,float *logits,float *mtp_position_logits,
+    float *mtp_target_hidden,lie_error *e) {
+    const int capture_mtp=mtp_position_logits && mtp_target_hidden;
+    if((mtp_position_logits==NULL)!=(mtp_target_hidden==NULL) ||
+       (capture_mtp && (!s->mtp_enabled || count>LIE_GLM53_MTP_MAX_DRAFT)))
+        return fail(e,LIE_INVALID,"Invalid GLM MTP target-capture request");
     if(atomic_load_explicit(&s->cancelled,memory_order_acquire))
         return fail(e,LIE_CANCELLED,"GLM session cancelled");
     lie_status status=lie_gguf_payload_check_identity(s->payload,e);
@@ -293,19 +298,49 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
             }
         }
         int last=done+n==count;
-        if(status==LIE_OK && last)status=lie_glm53_gpu_hc_batch(s->gpu,GLM_HC_LAST_MEAN,
-            s->collapsed,b[GB_HC0],NULL,NULL,n,e);
-        if(status==LIE_OK && last)status=lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,
-            s->global[LIE_GLM53_OUTPUT_NORM],4096,1e-5f,e);
-        if(status==LIE_OK && last)status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,s->logits,s->norm,0,e);
+        if(status==LIE_OK && last && capture_mtp)
+            status=lie_glm53_gpu_hc_batch(s->gpu,GLM_HC_MEAN_BATCH,
+                b[GB_COLLAPSED],b[GB_HC0],NULL,NULL,n,e);
+        if(status==LIE_OK && last && capture_mtp)
+            status=lie_glm53_gpu_rms_batch(s->gpu,b[GB_NORM],b[GB_COLLAPSED],
+                s->global[LIE_GLM53_OUTPUT_NORM],4096,n,e);
+        if(status==LIE_OK && last && capture_mtp)
+            status=lie_glm53_gpu_copy(s->gpu,s->mtp_hidden,b[GB_NORM],
+                (size_t)n*4096*sizeof(float),e);
+        if(status==LIE_OK && last && capture_mtp) {
+            const lie_gguf_tensor *output=lie_glm53_weight(s->model,
+                LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT);
+            if(!output || output->rank!=2 || output->ne[0]!=4096 || output->ne[1]!=154880)
+                status=fail(e,LIE_BACKEND_FAILED,"Unexpected GLM shared output-head geometry");
+            for(uint32_t i=0;status==LIE_OK && i<n;++i)
+                status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,
+                    s->mtp_logits_rows[i],s->mtp_hidden_rows[i],0,e);
+        }
+        if(status==LIE_OK && last && !capture_mtp)
+            status=lie_glm53_gpu_hc_batch(s->gpu,GLM_HC_LAST_MEAN,
+                s->collapsed,b[GB_HC0],NULL,NULL,n,e);
+        if(status==LIE_OK && last && !capture_mtp)
+            status=lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,
+                s->global[LIE_GLM53_OUTPUT_NORM],4096,1e-5f,e);
+        if(status==LIE_OK && last && !capture_mtp)
+            status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,s->logits,s->norm,0,e);
         if(scope) {
             lie_status drained=lie_glm53_gpu_scope_end(s->gpu,status==LIE_OK?e:NULL);
             if(status==LIE_OK)status=drained;
         }
         if(status==LIE_OK)status=lie_glm53_gpu_read(s->gpu,b[GB_FAULT],&fault,4,e);
         if(status==LIE_OK && fault)status=fail(e,LIE_BACKEND_FAILED,"Invalid batched GLM expert selection");
-        if(status==LIE_OK && last)status=lie_glm53_gpu_read(s->gpu,s->logits,
-            s->pending_logits,154880*sizeof(float),e);
+        if(status==LIE_OK && last && capture_mtp) {
+            status=lie_glm53_gpu_read(s->gpu,s->mtp_logits,s->pending_mtp_logits,
+                n*154880*sizeof(float),e);
+            if(status==LIE_OK)status=lie_glm53_gpu_read(s->gpu,s->mtp_hidden,
+                s->pending_mtp_hidden,n*4096*sizeof(float),e);
+            if(status==LIE_OK)memcpy(s->pending_logits,
+                s->pending_mtp_logits+(size_t)(n-1)*154880,154880*sizeof(float));
+        } else if(status==LIE_OK && last) {
+            status=lie_glm53_gpu_read(s->gpu,s->logits,
+                s->pending_logits,154880*sizeof(float),e);
+        }
         if(status==LIE_OK && atomic_load_explicit(&s->cancelled,memory_order_acquire))
             status=fail(e,LIE_CANCELLED,"GLM session cancelled before completed prefill publication");
         if(status==LIE_OK) {done+=n;position+=n;}
@@ -313,10 +348,24 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
     if(status==LIE_OK)for(unsigned i=0;i<154880;++i)if(!isfinite(s->pending_logits[i])) {
         status=fail(e,LIE_BACKEND_FAILED,"Non-finite batched GLM logits");break;
     }
+    if(status==LIE_OK && capture_mtp) {
+        for(size_t i=0;i<count*154880;++i)if(!isfinite(s->pending_mtp_logits[i])) {
+            status=fail(e,LIE_BACKEND_FAILED,"Non-finite per-position GLM target logits");break;
+        }
+        for(size_t i=0;status==LIE_OK && i<count*4096;++i)
+            if(!isfinite(s->pending_mtp_hidden[i])) {
+                status=fail(e,LIE_BACKEND_FAILED,"Non-finite GLM target hidden state");break;
+            }
+    }
     if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
     if(status==LIE_OK && atomic_load_explicit(&s->cancelled,memory_order_acquire))
         status=fail(e,LIE_CANCELLED,"GLM session cancelled before completed prefill publication");
     if(status!=LIE_OK) {s->failed=1;return status;}
-    memcpy(logits,s->pending_logits,154880*sizeof(float));s->position=position;
+    if(logits!=s->pending_logits)memcpy(logits,s->pending_logits,154880*sizeof(float));
+    if(capture_mtp) {
+        memcpy(mtp_position_logits,s->pending_mtp_logits,count*154880*sizeof(float));
+        memcpy(mtp_target_hidden,s->pending_mtp_hidden,count*4096*sizeof(float));
+    }
+    s->position=position;
     return LIE_OK;
 }
