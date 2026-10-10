@@ -3,6 +3,12 @@
 
 ## File-by-file patched source conversion — 2026-10-10
 
+`qwen4_exp/cuda/reader.py` is represented by the native Safetensors reader,
+`src/models/qwen_weight_ahead.c`, and CUDA weight-source preparation. The
+selected MLX path preserves index insertion order for layer read-ahead,
+excludes n-gram table tensors from those queues, and releases pages after the
+layer consumer. This file is source-mapped; no build or test was run.
+
 `qwen4_exp/cuda/prefixes.py` now has the selected `slot_for` fork fallback
 mapped in `src/cuda_qwen_collective_prefix.c`: after a busy or shorter kept
 prefix cannot be forked, it selects the best idle prefix even with no free
