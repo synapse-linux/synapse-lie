@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1",
+  "at": "2026-10-10T09:09:08.853944+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "e3d6a48ab68e77a0414ba146f4293c20a4879c5ed89c2b5abdfede135cc069d0"
+}

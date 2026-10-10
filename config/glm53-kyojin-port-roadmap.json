@@ -2,7 +2,7 @@
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
   "created_at": "2026-10-10T07:27:28.549666+00:00",
-  "status": "kda-moe-dsa-score-tile-measured-next-direct-topk",
+  "status": "kda-moe-dsa-direct-topk-measured-next-bounded-score-backing",
   "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
   "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
   "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
@@ -108,7 +108,7 @@
     {
       "id": "long_context_dsa",
       "order": 3,
-      "status": "partial-measured-single-sample",
+      "status": "partial-positive-single-sample-quality-unassessed",
       "phase": "prefill",
       "depends_on": [
         "composite_kda",
@@ -126,15 +126,18 @@
         "src/models/glm53/qwen_latent_prefill.hip.cpp"
       ],
       "deliverable": "Larger reusable query/key score tile and bounded score/select/attention pipeline for fixed 128K.",
-      "present_state": "An original-format 64-query x128-key WMMA scorer now reuses each warp-owned key stripe over four query subtiles. It retains the F32 score buffer, preview/final selectors and exact F32 refinement. On .155, one 128K C1 sample gives PP +0.68%, TTFT -0.68% and total time -0.70% versus the saved KDA+IQ2 gate/up BM256 candidate; decode source is unchanged. Output-ID equality is diagnostic only; task quality unassessed.",
-      "measurement": "config/glm53-dsa-m64n128-155-20261010-r1-results.json; one complete original-model C1 sample at128K against the saved same-host/same-input KDA+IQ2 gate/up BM256 candidate; not statistical qualification.",
+      "present_state": "Original-format 64x128 WMMA score tile and direct existing F32 radix top-k are connected. The direct path skips WMMA preview, key-max threshold and exact F32 score recomputation. On .155, one 128K C1 sample gives PP +8.04%, TTFT -7.34% and total -7.14% versus the same tile with preview/refinement; decode source is unchanged. First generated-token difference is index78, diagnostic only; task quality is unassessed. Bounded score backing and final task evaluation remain.",
+      "measurement": "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json; one complete original-model C1 sample at128K against the saved same-host 64x128 scorer with exact refinement; not statistical qualification.",
       "evidence": [
         "cmake/glm53/CMakeLists.txt",
         "src/models/glm53/index_scores_wmma.hip.inc",
         "src/models/glm53/dsa_batch.hip.inc",
         "evidence/glm53-dsa-tile64x128-r1-build.json",
         "evidence/glm53-dsa-tile64x128-build-attempt1.json",
-        "config/glm53-dsa-m64n128-155-20261010-r1-results.json"
+        "config/glm53-dsa-m64n128-155-20261010-r1-results.json",
+        "src/models/glm53/index_select_batch.hip.inc",
+        "evidence/glm53-dsa-direct-topk-r1-build.json",
+        "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json"
       ]
     },
     {
@@ -230,26 +233,27 @@
       "glm53-kda-block16-core128k-155-20261010-r1",
       "glm53-q2down-bm256-core16k-155-20261010-r1",
       "glm53-q2down-bm256-core128k-155-20261010-r1",
-      "glm53-dsa-m64n128-core128k-155-20261010-r1"
+      "glm53-dsa-m64n128-core128k-155-20261010-r1",
+      "glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1"
     ],
     "performance_windows_strongly_closed": true,
     "future_157_grant": false
   },
   "new_inference_code": true,
   "new_gpu_result": true,
-  "latest_result": "config/glm53-dsa-m64n128-155-20261010-r1-results.json",
+  "latest_result": "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json",
   "same_host_porting_checkpoint": {
     "host": ".155",
-    "candidate_binary_sha256": "27025e617d180663629483efc316bd7e2f03ae94a5ccf1476e072aed3422092d",
-    "result": "config/glm53-dsa-m64n128-155-20261010-r1-results.json",
+    "candidate_binary_sha256": "289f198f883f4367515e87dbe0b4ff3c2ca3c7f481b0813c324d5a3fb9b962ab",
+    "result": "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json",
     "context_tokens": [
       131072
     ],
     "pp_tokens_per_second": [
-      266.6334316464387
+      288.07336743627883
     ],
     "tg_tokens_per_second": [
-      8.099817325275477
+      8.042847022883837
     ],
     "chunk_tokens": 2048,
     "concurrency": 1,

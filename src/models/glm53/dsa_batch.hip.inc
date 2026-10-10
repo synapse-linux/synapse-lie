@@ -106,6 +106,7 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
     if(s!=LIE_OK)return s;
     const unsigned key_rows=full.last_pools;
 #if LIE_GLM53_INDEX_WMMA
+#if !LIE_GLM53_INDEX_WMMA_DIRECT_TOPK
     float *threshold=b[GB_ATTENDED]->data;
 #if LIE_GLM53_INDEX_KEYMAX_PARALLEL
     if(key_rows>=8192) {
@@ -125,6 +126,7 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
 
     const unsigned refine_x=std::min<unsigned>((key_rows+7)/8,
         LIE_GLM53_INDEX_REFINE_CTA_CAP);
+#endif
 #endif
     for(unsigned offset=0;offset<tokens;offset+=512) {
         lie_glm53_index_score_tile tile;
@@ -159,6 +161,11 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
             reinterpret_cast<const __half *>(b[GB_EXPERT]->data),weights,
             origin,tile.score_stride,count,key_rows);
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+#if LIE_GLM53_INDEX_WMMA_DIRECT_TOPK
+        s=index_select_batch_checked(g,&selected,b[GB_SCORES],origin,capacity,
+            count,false,false,static_cast<int>(tile.strategy),e);
+        if(s!=LIE_OK)return s;
+#else
         s=index_select_batch_checked(g,&selected,b[GB_SCORES],origin,capacity,
             count,false,true,static_cast<int>(tile.strategy),e);
         if(s!=LIE_OK)return s;
@@ -178,6 +185,7 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
             reinterpret_cast<const __half *>(pool->data),query,weights,
             threshold,origin,tile.score_stride);
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+#endif
 #elif LIE_GLM53_INDEX_ROW4
         hipLaunchKernelGGL(index_scores_prefill_row4,
             dim3((key_rows+3)/4,count),dim3(256),0,g->stream,
@@ -321,6 +329,7 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
 #if LIE_GLM53_INDEX_WMMA
         if(matrix_index) {
+#if !LIE_GLM53_INDEX_WMMA_DIRECT_TOPK
             s=index_select_batch_preview(g,b[GB_SELECTED],b[GB_SCORES],
                 position,capacity,tokens,e);
             if(s!=LIE_OK)return s;
@@ -368,6 +377,7 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
                 b[GB_INDEX_WEIGHTS]->data,b[GB_ATTENDED]->data,
                 position,(unsigned)rows);
             s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+#endif
         }
 #endif
     }

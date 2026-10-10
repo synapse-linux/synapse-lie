@@ -266,7 +266,7 @@ extern "C" lie_status lie_glm53_gpu_index_select_batch_reference(lie_glm53_gpu *
     return index_select_batch_checked(g,selected,scores,position,capacity,tokens,true,false,-1,e);
 }
 #if LIE_GLM53_INDEX_WMMA
-static lie_status index_select_batch_preview(lie_glm53_gpu *g,
+[[maybe_unused]] static lie_status index_select_batch_preview(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *selected,lie_glm53_gpu_buffer *scores,
     uint32_t position,uint32_t capacity,uint32_t tokens,lie_error *e) {
     return index_select_batch_checked(g,selected,scores,position,capacity,tokens,false,true,-1,e);

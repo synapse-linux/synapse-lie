@@ -9053,3 +9053,16 @@ TG +1.97% is observational only. All128 output IDs match, as a diagnostic;
 task quality is unassessed and the sample is not statistically qualified.
 The next DSA candidate screens Kyojin's one-pass approximate top-k policy
 against LIE's preview/refinement sequence. [Full result and receipts](../config/glm53-dsa-m64n128-155-20261010-r1-results.json).
+
+## GLM Kyojin port: direct DSA top-k measured — 2026-10-10 UTC
+
+The original-format 64x128 WMMA score tile now feeds the existing F32 radix
+selector directly, skipping preview, pooled-key bound construction and exact
+F32 score recomputation. Against the same tile with refinement, one same-input
+C1 128K run on `.155` raises PP +8.04%, lowers TTFT 7.34% and total time
+7.14%. The decode path is unchanged; TG -0.70% is an observation, not a
+causal effect. The first generated-token difference is at index78; this is
+retained as a diagnostic, not a performance gate. Task quality is unassessed,
+and this one sample is not statistical qualification. Keep the direct path
+opt-in and proceed to bounded score backing; final task evaluation remains at
+the end. [Exact timings, plan, raw output and closure](../config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json).

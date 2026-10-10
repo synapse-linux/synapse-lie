@@ -137,7 +137,7 @@ __launch_bounds__(256) __global__ static void index_scores_wmma64x128(
  * before any exact scorer writes the score matrix. A non-finite preview uses
  * -Inf to request exact rescoring of every visible pool. */
 #if !LIE_GLM53_INDEX_WMMA_BOUND
-__global__ static void index_refine_threshold(float *threshold,
+[[maybe_unused]] __global__ static void index_refine_threshold(float *threshold,
     const float *scores,const int32_t *selected,unsigned position,
     unsigned score_stride) {
     unsigned t=blockIdx.x;
@@ -152,7 +152,7 @@ __global__ static void index_refine_threshold(float *threshold,
 /* Maximum pooled-key magnitude for the visible chunk. One launch per DSA
  * layer is cheaper than scanning all keys for every query. A non-finite key
  * forces the exact scorer instead of trusting approximate matrix scores. */
-__launch_bounds__(256) __global__ static void index_refine_key_max(
+[[maybe_unused]] __launch_bounds__(256) __global__ static void index_refine_key_max(
     float *out,const __half *pool,unsigned rows) {
     unsigned lane=threadIdx.x;
     float maximum=0;
@@ -211,7 +211,7 @@ __launch_bounds__(256) __global__ static void index_refine_key_max(
  * The coefficient exceeds a γ256 F32 product/sum bound plus the F16 high/low
  * representation residue for finite normal operands. This still needs device
  * validation of the gfx1151 WMMA accumulation contract before qualification. */
-__launch_bounds__(256) __global__ static void index_refine_threshold_bound(
+[[maybe_unused]] __launch_bounds__(256) __global__ static void index_refine_threshold_bound(
     float *threshold,const float *scores,const int32_t *selected,
     const float *query,const float *weights,const float *key_max,
     unsigned position,unsigned score_stride) {
@@ -259,7 +259,7 @@ template<unsigned shift> __device__ __forceinline__ float index_refine_row_shl(f
         __builtin_amdgcn_mov_dpp(bits,0x100+shift,0xf,0xf,true));
 }
 #endif
-__launch_bounds__(256) __global__ static void index_refine_scores(
+[[maybe_unused]] __launch_bounds__(256) __global__ static void index_refine_scores(
     float *scores,const __half *pool,const float *query,const float *weights,
     const float *threshold,unsigned position,unsigned score_stride) {
     unsigned t=blockIdx.y,visible=position+t+1;
