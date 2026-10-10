@@ -90,6 +90,64 @@
         "decode_calls": 128
       },
       "exit_code": 0
+    },
+    {
+      "run_id": "glm53-q8-wide-i8-bk4-core16k-155-20261010-r3-control",
+      "plan": "config/glm53-q8-wide-i8-bk4-core16k-155-20261010-r3-control-plan.json",
+      "plan_sha256": "49ec31dd5ba357ccf490412b0d235b43b2f4b9baa8db8f5af8cd5224ef1cfd4c",
+      "binary_sha256": "ece88b30ad8c9e95d9a6c2bf9d40dc9809b40d3e155f17ae833e18c87228cb17",
+      "arm": "BK4 OFF control repeat",
+      "profile": "KyojinCandidate; sole CMake option difference LIE_GLM53_Q8_WIDE_I8_BK4 OFF vs ON",
+      "input_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "bench_path": "evidence/glm53-q8-wide-i8-bk4-core16k-155-20261010-r3-control/bench.jsonl",
+      "bench_sha256": "905fa704c020cbbb8846a73339114d6f29ea8543bb0b85153f6770dc1366024e",
+      "collection_sha256": "56c47022b9b2c5d0cee0e0ad85ad25b856b16aa2062f4a1861cf31aa4188b849",
+      "release_sha256": "1576f90bc581add2090addc896c5d72e4a9955ea61566f38b4f1fe4942b2b88a",
+      "strong_closure_record_sha256": "bece5b89d60b028ef5de0327d4f116227b1917410a13e101cf34a46485727af3",
+      "metrics": {
+        "prompt_tokens": 16384,
+        "output_tokens": 128,
+        "prefill_ns": 53048793650,
+        "decode_ns": 13732383798,
+        "first_token_ns": 116507447182,
+        "total_ns": 132459121121,
+        "wall_ns": 132459121362,
+        "prefill_tps": 308.848,
+        "decode_tps": 9.321,
+        "wall_tps": 124.66,
+        "prefill_calls": 8,
+        "decode_calls": 128
+      },
+      "exit_code": 0
+    },
+    {
+      "run_id": "glm53-q8-wide-i8-bk4-core16k-155-20261010-r2-candidate",
+      "plan": "config/glm53-q8-wide-i8-bk4-core16k-155-20261010-r2-candidate-plan.json",
+      "plan_sha256": "6ec17ff49a0e799b3066cdf221081d7607c5c18cd174292fbfd74202acc9b7a2",
+      "binary_sha256": "7f3676c9a857b6bc95b09ff16b2986999c2922ec387daf582db13b4748afb8dd",
+      "arm": "BK4 ON candidate repeat",
+      "profile": "KyojinCandidate; sole CMake option difference LIE_GLM53_Q8_WIDE_I8_BK4 OFF vs ON",
+      "input_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "bench_path": "evidence/glm53-q8-wide-i8-bk4-core16k-155-20261010-r2-candidate/bench.jsonl",
+      "bench_sha256": "2b63160cf56db43fcbf5e1cb7668d3bb331ecc60a15d9c7cb06ae8879008a7e4",
+      "collection_sha256": "a0ced2e1a0af5e0fd886bda8ce8624c6e7a27842b34ac4cf54b7b3f44fd7e06d",
+      "release_sha256": "f9d2e3e9ca0b18f14bd1c4589bebe7269ea7b8c3c267639bbba0626882046460",
+      "strong_closure_record_sha256": "3ecc21fb2cb39efb84e8b4bd61cdc6671b39769f8513a0679629c5aa29ca7a42",
+      "metrics": {
+        "prompt_tokens": 16384,
+        "output_tokens": 128,
+        "prefill_ns": 59452157964,
+        "decode_ns": 12320761088,
+        "first_token_ns": 69714506000,
+        "total_ns": 84377372606,
+        "wall_ns": 84377372746,
+        "prefill_tps": 275.583,
+        "decode_tps": 10.389,
+        "wall_tps": 195.69,
+        "prefill_calls": 8,
+        "decode_calls": 128
+      },
+      "exit_code": 0
     }
   ],
   "candidate_change_pct": {
@@ -103,7 +161,7 @@
   },
   "output_ids_equal": true,
   "output_ids_role": "Diagnostic only; not a performance gate.",
-  "interpretation": "One-shot pair is a clear negative screen for promoting BK4: PP is lower 30.59%, total time is higher 72.38%. The very large TG/decode difference cannot be caused by the prefill-only dispatch and is unresolved run variation; do not attribute it to BK4. Keep default OFF and defer another BK4 run pending a concrete source-level explanation. No numerical or output-equality check vetoed the performance sample.",
+  "interpretation": "Four matched one-shot requests (two controls, two BK4 candidates) establish neither a repeatable BK4 speedup nor a causal regression. Control PP samples were 319.77 and 308.85 tok/s; BK4 samples were 221.96 and 275.58. Control TG samples were 10.277 and 9.321; BK4 samples were 4.898 and 10.389, so the original extreme decode loss did not repeat and is run variation, not attributable to the prefill-only dispatch. Mean BK4 prefill time is 27.8% higher across these two noisy samples, but the historical profiler attributes only about 0.979 s to this exact shape and no candidate-side trace isolates the source. TTFT/total also vary widely. Keep BK4 default OFF; disposition is inconclusive pending candidate-side shape profiling, not a performance qualification or a confirmed causal regression. No numerical/output check gated these samples.",
   "prior_failed_attempt": {
     "run_id": "glm53-q8-wide-i8-bk4-core16k-155-20261010-r1-control",
     "plan": "config/glm53-q8-wide-i8-bk4-core16k-155-20261010-r1-control-plan.json",
@@ -115,5 +173,14 @@
     "release_sha256": "6a33c4e152bfa9d2b559211335fab64f0edde70c592c4dbf9476c828f30c6292",
     "strong_closure_sha256": "1e3c7a5d51ccce904590a12fc6a07ef30127429f432ad4bd830f78a14340815a"
   },
-  "closure": "Both measured runs exited 0, their collected artifacts verified, independent strong closures passed, KFD was empty, and the original .155 lease was free after each. .157 was not used."
+  "closure": "All four measured requests exited 0, collected artifacts verified, independent strong closures passed, KFD was empty, and the original .155 lease was released after each. .157 was not used.",
+  "follow_up_runs": {
+    "one_control_repeat_exit_code": 0,
+    "one_candidate_repeat_exit_code": 0,
+    "same_physical_ids": true,
+    "same_request_contract": true,
+    "independent_closures_passed": true,
+    "leases_released": true,
+    "kfd_empty_after_each": true
+  }
 }

@@ -33,31 +33,42 @@ The offline ROCm7.2.4/gfx1151 build succeeds. The code object has203 VGPR,
 zero spills, zero private segment and36,864 bytes of LDS, versus180/0/0/
 18,432 for the current tile. The larger LDS and register footprint may lower
 occupancy enough to erase the saved barriers, so this static screen establishes
-only a plausible candidate. A first original-model full-request screen is now
-complete on `.155` with one same-input control/candidate pair. The candidate
-is substantially slower in this observation, so the option stays default OFF.
-The pair is a one-shot screen; its unusual decode-time change cannot come from
-this prefill-only dispatch and is retained as unresolved run variation rather
-than attributed to BK4. The frozen local benchmark is SHA256
-`9cdd74527ff961f2cef12dedf64b3d4b79d2deea2fa89063843dfc8faee77cd2`.
+only a plausible candidate. Four same-host original-model requests have now been collected: two BK4-OFF
+controls and two BK4-ON candidates, all using the same physical prompt IDs and
+C1 contract. The follow-up control returned to the first control's PP range,
+and the repeated candidate returned to normal TG, so the first candidate's
+large decode penalty was run variation. Across these one-shot samples, control
+PP was 319.77/308.85 tok/s and BK4 PP was 221.96/275.58 tok/s. The mean
+prefill duration is 52.14 s for controls and 66.63 s for candidates, but this
+is not yet causally explained: the historical trace attributes only0.979 s to
+the exact K16384/M4096 shape, and no candidate-side trace isolates it. TTFT
+and total time also vary substantially. The result is inconclusive, not a
+qualified speedup and not a confirmed causal regression. BK4 remains default
+OFF; further GPU measurement should follow a candidate-side shape trace that
+can account for the observed prefill gap.
 [All static fields](../evidence/glm53-q8-wide-i8-bk4-local-r1/static.json).
 
-| Arm | PP (tok/s) | TG (tok/s) | Prefill (s) | Decode (s) | TTFT (s) | Total (s) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| BK4 OFF control | 319.77 | 10.277 | 51.237 | 12.455 | 56.764 | 71.920 |
-| BK4 ON candidate | 221.96 | 4.898 | 73.815 | 26.132 | 95.781 | 124.117 |
-| Candidate change | −30.59% | −52.34% | +44.07% | +109.81% | +68.74% | +72.58% |
+| Run | BK4 | PP (tok/s) | TG (tok/s) | Prefill (s) | Decode (s) | TTFT (s) | Total (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| r1 control | OFF | 319.77 | 10.277 | 51.237 | 12.455 | 56.764 | 71.920 |
+| r1 candidate | ON | 221.96 | 4.898 | 73.815 | 26.132 | 95.781 | 124.117 |
+| r3 control repeat | OFF | 308.85 | 9.321 | 53.049 | 13.732 | 116.507 | 132.459 |
+| r2 candidate repeat | ON | 275.58 | 10.389 | 59.452 | 12.321 | 69.715 | 84.377 |
 
-Both commands consumed the same 16,384 physical IDs in eight consecutive
-2,048-token prefill chunks, then decoded128 tokens. Capacity was32768, cache
-off, C1, warmups0 and repetitions1. The input SHA256 is
-`5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5`; all128
-output IDs matched, as a diagnostic only. The saved plans, binary hashes,
-raw one-shot outputs and independent closure receipts are indexed in the
-[Q8 BK4 result record](../config/glm53-q8-wide-i8-bk4-155-20261010-r1-results.json).
+The first pair's decode and total-time swings were not reproducible. Mean PP
+was314.31 tok/s for controls and248.77 for candidates; mean prefill time was
+52.14 s and66.63 s, respectively. Those two samples per arm are insufficient
+to claim causality, especially because the saved historical trace attributes
+only0.979 s to this exact shape and no candidate-side kernel trace was captured.
+The BK4 candidate is therefore inconclusive and remains default OFF. All four
+runs used the same 16,384 physical IDs, eight2,048-token chunks and TG128;
+all independent closures passed and leases were released. The first failed
+control attempt occurred before child start due to missing execute bits and is
+excluded from performance data.
 
 The next source review should move to the routed IQ2/Q2 expert sum (18.069 s
-in the saved trace) or sparse PV sum (8.056 s). Do not spend another GPU run
-on BK4 without a source explanation for the extreme one-shot regression; the
-decode path is unchanged, so the observed TG/total delta is not attributable
-to the candidate. BK4 remains opt-in and default OFF.
+in the saved trace) or sparse PV sum (8.056 s). Reopen BK4 only after a
+candidate-side shape trace explains why full-request prefill differs by more
+than the historical contribution of the exact kernel. The decode path is
+unchanged; the original extreme TG delta is run variation. BK4 remains opt-in
+and default OFF.

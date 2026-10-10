@@ -648,25 +648,28 @@ promotion. Avoid reopening it during the MTP import without new trace evidence.
 
 ## Q8 BK4 same-host full-request screen
 
-The existing `LIE_GLM53_Q8_WIDE_I8_BK4` switch was tested with a matched
-original-antirez Q2 C1 pair on `.155`. The only profile difference is that
-BK4 is OFF in the control and ON in the candidate for the K16384/M4096 dense
-prefill shape. Both requests used the same 16,384 physical IDs as eight 2,048
-token chunks, followed by TG128, capacity32768 and cache off.
+Four matched original-antirez Q2 C1 requests were collected on `.155`: two
+controls with `LIE_GLM53_Q8_WIDE_I8_BK4=OFF` and two candidates with it `ON`.
+The only configured change is the wide prefill tile for K16384/M4096. Each
+request used the same 16,384 physical IDs as eight 2,048-token chunks, then
+TG128, capacity32768 and cache off.
 
-| Arm | PP | TG | Prefill | Decode | TTFT | Total |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Control | 319.77 | 10.277 | 51.237 s | 12.455 s | 56.764 s | 71.920 s |
-| BK4 candidate | 221.96 | 4.898 | 73.815 s | 26.132 s | 95.781 s | 124.117 s |
+| Run | BK4 | PP | TG | Prefill | Decode | TTFT | Total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| r1 control | OFF | 319.77 | 10.277 | 51.237 s | 12.455 s | 56.764 s | 71.920 s |
+| r1 candidate | ON | 221.96 | 4.898 | 73.815 s | 26.132 s | 95.781 s | 124.117 s |
+| r3 control repeat | OFF | 308.85 | 9.321 | 53.049 s | 13.732 s | 116.507 s | 132.459 s |
+| r2 candidate repeat | ON | 275.58 | 10.389 | 59.452 s | 12.321 s | 69.715 s | 84.377 s |
 
-This one-shot is a clear negative screen for promoting BK4: prefill fell
-30.59% and total request time rose72.58%. The candidate's decode path does
-not dispatch BK4, so its 52.34% observed TG drop is unexplained and not
-causally assigned to the source change. Both runs emitted the same128 IDs,
-only as a diagnostic; output equality does not gate performance. The option
-stays default OFF, and further BK4 GPU runs are deferred absent a concrete
-source-level explanation. Both strong closures passed and the `.155` lease
-was released after each run. The first control attempt failed before child
-start because the copied executable lacked its execute bit; that attempt is
-preserved and excluded from the measurements. See the
+The first candidate's decode collapse did not repeat; TG returned to the
+control range, so that first TG result is run variation and cannot be assigned
+to a prefill-only dispatch. Mean prefill was 52.14 s for controls and66.63 s
+for candidates, but this is not yet causally explained: the historical trace
+attributes only0.979 s to this exact shape, and no candidate-side kernel trace
+isolates it. The four one-shot observations do not qualify BK4 or establish a
+causal regression. Keep it default OFF and revisit only after tracing the
+candidate's exact shape. All four commands exited0, their raw outputs and
+hashes were collected, independent strong closures passed, and the `.155`
+lease was released after each. The first failed control attempt did not start a
+child and is retained but excluded. No `.157` use. See the
 [full result record](../config/glm53-q8-wide-i8-bk4-155-20261010-r1-results.json).

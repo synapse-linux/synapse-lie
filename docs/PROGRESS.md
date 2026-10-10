@@ -9507,3 +9507,17 @@ paths. No further BK4 performance run is justified until the measured
 prefill regression and unrelated decode shift have a code-level explanation.
 Exact plans, input and binary hashes, raw metrics and closure receipts are in
 [`glm53-q8-wide-i8-bk4-155-20261010-r1-results.json`](../config/glm53-q8-wide-i8-bk4-155-20261010-r1-results.json).
+
+
+### GLM Q8 BK4 repeat bracket — 2026-10-10 UTC
+
+Added one BK4-OFF control repeat and one BK4-ON candidate repeat on `.155`
+using the same 16K physical-token request. The original TG collapse did not
+repeat: the candidate repeat measured10.389 tok/s, versus9.321 for the control
+repeat. PP was275.58 vs308.85 tok/s. Across two one-shot samples per arm, mean
+prefill time is66.63 s with BK4 and52.14 s without it, but the historical
+trace assigns only0.979 s to the exact affected shape and no candidate-side
+trace isolates the gap. Therefore BK4 is inconclusive rather than a qualified
+gain or confirmed causal regression, and remains default OFF. All runs exited0
+with independent closure and `.155` lease release; `.157` was not used. Raw
+plans, hashes and metrics are indexed in the [result record](../config/glm53-q8-wide-i8-bk4-155-20261010-r1-results.json).
