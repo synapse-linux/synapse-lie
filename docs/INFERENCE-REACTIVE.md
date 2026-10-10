@@ -29,6 +29,13 @@ and signals its FD. Prompt-only/no-cycle work keeps its own readback. This is
 source-level removal of redundant transfer, not removal of the second frontier
 or a measured decode improvement.
 
+The selected collective now gives each GDN/PLE State window and its accepted
+prefix directly to the existing guarded CUDA shift body. This removes three
+one-thread control launches that previously built an indirect GPU table for
+every individual window; the kernel still runs on the same inference queue
+and retains its State/source loans through completion. It does not change the
+reactive completion frontier or establish a measured latency gain.
+
 ## Actual pending-model equality passes; C1 rates measured without causal isolation
 
 The C17 state/session/execution/shared-generator path now passes the actual

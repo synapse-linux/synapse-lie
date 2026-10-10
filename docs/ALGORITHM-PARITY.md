@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **28 checked, 21 open**. Two checks expose previously
+Current checklist: **29 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,10 +12,12 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update: the selected collective AR State commit has a direct
-source-level review of decode and prompt positions, GDN convolution-window
-acceptance, PLE tail/history advancement and KV-cache validity frontiers.
-It does not close mixed-request or high-context numerical acceptance.
+Latest checkbox update: collective GDN and PLE single-State window shifts now
+pass the old window, accepted count and new rows directly to the existing CUDA
+load/barrier/store body. This removes the per-window indirect table/count/start
+construction at source level. Current-build values, lifetimes and latency
+remain open. The previous State/KV commit-order source review still does not
+close mixed-request or high-context numerical acceptance.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -24,6 +26,7 @@ runtime qualifications still open):
 
 | Commit | Checked item | Remaining gate |
 | --- | --- | --- |
+| `6204e1a1` | Direct guarded single-State GDN/PLE window shift | Current-build cut/resume values and measured launches/latency |
 | `6d09ea88` | Collective State/KV commit order | Mixed-request and long-context values |
 | `727c5518` | Capacity receipt and idle prompt workspace | Installed allocation and peak memory |
 | `df8e688a` | MoE source-tensor retirement between table concatenations | Actual allocation peak and timing |
@@ -101,10 +104,23 @@ and the text frontend on their separate tracks.
   either all rows or prefix then suffix. At an interior cut they copy the
   prefix recurrent bank and convolution window after prefix back, shift the
   copied window by the kept rows, write the suffix to the original bank, flip
-  the selected bank accordingly and shift the full window. The pinned GDN IO
-  and prefill-body source verifiers both exit 0 on this tree; each explicitly
-  excludes GPU/model acceptance. The 8K/64K C1 State/logit witnesses above
-  cover ordinary selected prefill, not every cut or mixed-request branch.
+  the selected bank accordingly and shift the full window. A single-State
+  direct guarded shift now receives the window, source rows and keep count as
+  the pinned `forward.shift_windows` call does, without three DEVICE control
+  fills before each shift. The pinned GDN IO and prefill-body source verifiers
+  exited 0 at their recorded source checkpoint; each explicitly excludes
+  GPU/model acceptance and must be refreshed for this edit. The 8K/64K C1
+  State/logit witnesses above cover ordinary selected prefill, not every cut
+  or mixed-request branch.
+- [x] Replace one-State GDN/PLE window-shift indirection with direct pinned
+  operands. The previous collective launch filled a DEVICE pointer, count and
+  start for each window, then ran the general table kernel with one stream and
+  start zero. The direct guarded kernel already implements the same
+  `[old; new[:keep]]` load/barrier/store sequence; its one-State source offset
+  is zero by construction. The collective now selects it for ordinary State
+  windows, interior GDN cuts and PLE kept snapshots. HOST fixture ownership
+  follows the selected endpoint. This closes the source launch route only;
+  current-build numerical/lifetime qualification and latency remain open.
 - [ ] Qualify GDN prompt interior cuts, boundary snapshots and resumed
   multi-request execution on the current original-weight GPU build, including
   State banks and convolution windows at each accepted frontier.
@@ -275,6 +291,8 @@ and the text frontend on their separate tracks.
   operation on a cloned tail and history at an interior point. The C17
   `finish_commit` and `checkpoints_prepare` use those accepted-row indices;
   `window_shift.cu` copies the same source rows before its in-place stores.
+  The collective now calls its direct single-State body for ordinary tails
+  and interior snapshots, removing the indirect table/count/start fills.
   The per-segment buffers keep mixed streams separate. This is source mapping,
   supported by the existing HOST n-gram/forecast receipts; the C1 witnesses
   cover only ordinary accepted execution.

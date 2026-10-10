@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Direct per-State GDN/PLE window shifts — 2026-10-10
+
+Collective decode and prompt commits, interior GDN cuts and kept-point PLE
+snapshots now call the existing direct CUDA `shift_windows` translation with
+the State window, source rows and accepted `keep` value. For one State this is
+the same `[old; new[:keep]]` load/barrier/store body as the previous indirect
+table route and the pinned Python call. It removes three one-thread control
+kernel launches per shifted window, the unused HOST start descriptors and nine
+unused control slots per batch. The direct path keeps the same guarded ordered
+queue and GPU loan retirement. There is no current-build or throughput
+measurement yet; the source-level direct-shift item is now checked in the
+active 1:1 checklist (**29 checked, 21 open**). Its GPU and timing gates remain
+open. Build, CTest, sanitizers and GPU runs were deferred for this source step
+as requested; `git diff --check` passed.
+
 ## Patched MLX absorbing prompt read-ahead contract — 2026-10-10
 
 The selected MTP-absorbing collective entry now requires one forecast for
