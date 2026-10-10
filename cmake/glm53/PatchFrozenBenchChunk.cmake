@@ -49,6 +49,9 @@ function(lie_glm53_patch_frozen_core_chunk source_path output_path)
     "[--chunk N (up to 4096 in the Kyojin chunk build)]")
   replace_core_exact("integer(value,1,2048,&chunk)"
     "integer(value,1,LIE_GLM53_PREFILL_CHUNK4096?4096:2048,&chunk)")
+  replace_core_exact(
+    "if(!started||!core||!wait_core(core,LIE_READY,started+(uint64_t)timeout*1000000u)){snprintf(error,256,\"core readiness failed\");goto done;}"
+    "if(!started||!core||!wait_core(core,LIE_READY,started+(uint64_t)timeout*1000000u)){if(core){lie_core_info startup_info={0};lie_core_snapshot(core,&startup_info);if(startup_info.error[0])snprintf(error,256,\"core readiness failed (state=%u): %.190s\",(unsigned)startup_info.state,startup_info.error);else snprintf(error,256,\"core readiness failed (state=%u)\",(unsigned)startup_info.state);}else snprintf(error,256,\"core readiness failed (core creation failed)\");goto done;}")
   file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/generated")
   file(WRITE "${output_path}" "${source}")
 endfunction()
