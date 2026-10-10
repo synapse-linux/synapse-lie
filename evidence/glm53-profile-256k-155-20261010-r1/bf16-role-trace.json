@@ -1,0 +1,3245 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "by_chunk": [
+    {
+      "prompt_depth_tokens": 2048,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 104016161
+        },
+        "index_query": {
+          "calls": 0,
+          "duration_ns": 0
+        },
+        "index_weight": {
+          "calls": 0,
+          "duration_ns": 0
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 773946311
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 92595835
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 4096,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 104475022
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 629821476
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28102402
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 785489543
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 100332282
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 6144,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 103897820
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 630657200
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 27740963
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 781463827
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 100489856
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 8192,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 105472614
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 624418237
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 27987584
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 778717981
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96586329
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 10240,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 105255404
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 635085580
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28216818
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 784795950
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99446497
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 12288,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 104595648
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 633983076
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 27578778
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 793354894
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97870698
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 14336,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 106495775
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 638017125
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28519304
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 794984881
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 100631882
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 16384,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 105348259
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 633150227
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28054952
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 808317713
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 100638894
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 18432,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 104420035
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 639703809
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28194291
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 793615865
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99430508
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 20480,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 104816581
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 639495895
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28199069
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 876463907
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96864809
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 22528,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 104044532
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 639656317
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28243786
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 832380363
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 95688279
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 24576,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108181340
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 640735698
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 27715156
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 852279199
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 95922640
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 26624,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109797011
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 651902386
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28900900
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 894899282
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98306115
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 28672,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 112124863
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 642581685
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28999162
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 869630870
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97839798
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 30720,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108068003
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 638181337
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28259817
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 3640986574
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 95232981
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 32768,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108375623
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 643395410
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29123878
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 883078148
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98388065
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 34816,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 111213029
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 655609143
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29324134
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 872871820
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98125694
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 36864,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 112335617
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 646351514
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28747452
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 888493923
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98131825
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 38912,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 112034130
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 644177391
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29391864
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 896350231
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 101438834
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 40960,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 107348132
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 639159927
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28286664
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 814032284
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96005714
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 43008,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 107085039
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 638021832
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 27867920
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 865548184
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96312770
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 45056,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110121018
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 647903343
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28652352
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 826661719
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99019971
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 47104,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 107105192
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 646939575
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28421838
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 885892613
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98741930
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 49152,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 106381073
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 643420483
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28669225
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 871439162
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98566000
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 51200,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109021631
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 643947071
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28052706
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 833822686
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98758240
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 53248,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 107425716
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 632520896
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 27743123
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 814913173
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96662743
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 55296,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 106542256
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 631846908
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 27329544
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 817381135
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96720411
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 57344,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 106568545
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 633968131
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 27781833
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 847029035
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96959982
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 59392,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 106543978
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 636791508
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28346979
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 837184349
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96420529
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 61440,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 107474848
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 641369224
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28270231
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 843305159
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98105052
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 63488,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108988970
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 644352744
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28062525
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 849541666
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98219226
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 65536,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 106327532
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 642136941
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28868718
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 855405598
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96797318
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 67584,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108057779
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 643661523
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28445039
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 835989020
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 100286708
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 69632,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 107155885
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 644349693
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28349826
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 857471071
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99748618
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 71680,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 107412927
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 649324273
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28526796
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 869520378
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99466967
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 73728,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109614183
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 655172453
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29355593
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 855977621
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97714559
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 75776,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108277351
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 647244283
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28896331
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 863547758
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99661093
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 77824,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108763945
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 646669160
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29217654
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 871905325
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96744136
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 79872,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 107705679
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 649428142
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29048696
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 852106589
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98211532
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 81920,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108654859
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 647072879
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28577530
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 862911435
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98608397
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 83968,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108666281
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 650232089
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28589513
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 862263614
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 100354513
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 86016,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108781376
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 654915563
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28989827
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 857415586
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97634165
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 88064,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109249455
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 648425895
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28638805
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 866127149
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98805523
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 90112,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109787263
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 648369026
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28894247
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 865708079
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99281859
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 92160,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109773278
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 651699598
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28614278
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 863222053
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99116788
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 94208,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110558311
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 645216546
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28477262
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 852992370
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98857301
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 96256,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109391040
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 650564907
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28807482
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 867971169
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98942502
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 98304,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108320831
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 648630153
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28576166
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 844837282
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98311473
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 100352,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109271735
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 648267191
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28312631
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 849472266
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98275571
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 102400,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109700541
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 654170593
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29081434
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 855220301
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98501233
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 104448,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110309442
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 648560939
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28588312
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 856764073
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97722934
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 106496,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109943517
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 648628745
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28306902
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 860965164
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98858022
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 108544,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109685594
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 655719575
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28852847
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 854563101
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 100382043
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 110592,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109758128
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 652396099
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28725485
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 852278686
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99249877
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 112640,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108567293
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 656903837
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29150929
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 860474399
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98071665
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 114688,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108924482
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 652335062
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29270953
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 865009672
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98440197
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 116736,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110043903
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 653035735
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28551760
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 866258212
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98145321
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 118784,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109836035
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 651920562
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29107086
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 849372309
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99228356
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 120832,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108852346
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 648219772
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28993631
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 830583025
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96643421
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 122880,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108931815
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 644852247
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28343730
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 837445116
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97724494
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 124928,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109171826
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 649306410
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28778225
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 853242770
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97109460
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 126976,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109031562
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 647423033
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28620289
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 852270058
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98350628
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 129024,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110536909
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 648854319
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28833851
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 1173831774
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98235772
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 131072,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108651612
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 642568234
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28247509
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 840772349
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97166603
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 133120,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109282435
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 646749323
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28162109
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 841182717
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98883707
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 135168,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109527414
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 646651855
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28715589
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 855207932
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98002615
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 137216,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108792913
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 646726597
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28607869
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 850922198
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98182190
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 139264,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108295819
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 647312618
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28845671
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 850870508
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97881387
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 141312,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109577347
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 638474063
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 27901939
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 832454448
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96255852
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 143360,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110062136
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 643967251
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 27765126
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 854311669
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98494497
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 145408,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108667918
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 638092501
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28781070
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 830152248
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96502556
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 147456,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108195990
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 648039941
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28459949
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 851169499
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98260017
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 149504,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108293695
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 643019794
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28060675
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 848357974
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97430138
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 151552,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110147015
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 649044383
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29148762
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 844447360
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98414906
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 153600,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108966238
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 654429215
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28910515
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 833710952
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98279730
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 155648,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110105697
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 650446610
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28619129
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 834620826
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98081560
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 157696,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109626919
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 653126162
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28485996
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 843198536
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98488884
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 159744,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110369274
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 647873418
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28666217
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 836368875
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97478788
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 161792,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109758165
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 644630692
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28770290
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 838773218
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97670628
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 163840,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 111385340
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 652786603
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28931034
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 846741984
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99554685
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 165888,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108322548
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 649284666
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29218292
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 842232831
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98086010
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 167936,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108963793
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 644801086
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28214571
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 848904684
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97854132
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 169984,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109241995
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 648339490
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28180827
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 854730536
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97710701
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 172032,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110415195
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 644536550
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28034109
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 847675324
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98099113
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 174080,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110871453
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 652330381
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28659724
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 855679678
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98586785
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 176128,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109916421
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 653605774
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28976762
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 868454935
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98805879
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 178176,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110670678
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 657035213
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28846396
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 860677581
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99325454
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 180224,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110366425
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 652093016
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28883945
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 865346098
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98462072
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 182272,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109952087
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 652444514
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28982732
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 859889901
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97379360
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 184320,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 111236258
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 657579512
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28904545
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 868664087
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98612718
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 186368,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110907239
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 655734847
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28518703
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 869815010
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98531924
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 188416,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109726822
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 655871183
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28899375
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 875004152
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99645015
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 190464,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110275854
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 660864077
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29200021
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 879752750
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98968625
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 192512,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109940145
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 653359462
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28737515
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 873783775
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98180064
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 194560,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110771303
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 657488459
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29374588
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 875281032
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99867912
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 196608,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109954251
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 653846017
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28853492
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 874751874
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98178300
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 198656,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109653045
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 655311446
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29086410
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 874322188
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98702283
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 200704,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109995406
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 656544923
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29106889
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 871835077
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98972831
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 202752,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109447979
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 653434599
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28902545
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 874029751
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98187716
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 204800,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110980216
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 654673284
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29335520
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 873684986
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99056588
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 206848,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110929560
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 652291535
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29011911
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 873083259
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98208716
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 208896,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110137396
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 653760530
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29387094
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 870192631
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98560416
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 210944,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109943229
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 654697649
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28971472
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 868349126
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98525108
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 212992,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110545920
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 652981145
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29008705
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 867770927
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97963537
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 215040,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109508934
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 649212067
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28451338
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 867706878
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98880696
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 217088,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 111147170
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 652838958
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28919976
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 870392516
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99828037
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 219136,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109625471
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 653869172
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29003055
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 870629722
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98859738
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 221184,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110133745
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 651403863
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28881662
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 871762972
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98191562
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 223232,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109696965
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 652170740
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29126646
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 865190517
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97987739
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 225280,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110831538
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 656911923
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29050302
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 875636446
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99031578
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 227328,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110208444
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 653781364
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28998165
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 865642791
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98580332
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 229376,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109943588
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 651574064
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28805801
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 866332013
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98753700
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 231424,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110367705
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 650514791
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28171850
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 859874446
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99049731
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 233472,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109376566
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 652345150
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29077068
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 870732322
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98155134
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 235520,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110372874
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 657780392
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28660809
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 873676445
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99350615
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 237568,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110157391
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 651549934
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28448809
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 850470784
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98279687
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 239616,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110041012
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 646176964
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28694832
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 854517349
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98381157
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 241664,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110317890
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 649283158
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28479345
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 839780155
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97568715
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 243712,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109553496
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 654180273
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29071298
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 851333920
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98405604
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 245760,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108408667
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 648104102
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28412619
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 844140784
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97450208
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 247808,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108608361
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 647368121
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28171525
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 843953988
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 99657835
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 249856,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109301344
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 643767877
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28760478
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 832054165
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97571437
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 251904,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 111206480
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 650864763
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 29049173
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 849898267
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98190039
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 253952,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 110103610
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 655589953
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28893766
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 864344465
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 98624814
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 256000,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 107638220
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 646736491
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28564868
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 843183988
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97769648
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 258048,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109809815
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 641611149
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 27896531
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 844071166
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 96720800
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 260096,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 109315529
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 644216360
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28390298
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 837346700
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97477140
+        }
+      }
+    },
+    {
+      "prompt_depth_tokens": 262144,
+      "roles": {
+        "index_key": {
+          "calls": 11,
+          "duration_ns": 108774594
+        },
+        "index_query": {
+          "calls": 11,
+          "duration_ns": 644964361
+        },
+        "index_weight": {
+          "calls": 11,
+          "duration_ns": 28350545
+        },
+        "mhc": {
+          "calls": 90,
+          "duration_ns": 849911408
+        },
+        "pool_gate": {
+          "calls": 11,
+          "duration_ns": 97791010
+        }
+      }
+    }
+  ],
+  "checks": {
+    "each_chunk_matches_layer_geometry": true,
+    "index_roles_follow_source_order": true,
+    "mhc_follows_hc_split": true
+  },
+  "limits": [
+    "Five relevant marker families are sorted by GPU start timestamp; the full ROCm CSV is not globally ordered.",
+    "Kernels can overlap; sums are diagnostic and are not wall time.",
+    "The trace has no weights or model-level numerical attribution."
+  ],
+  "prefill_chunks": 128,
+  "prompt_tokens": 262144,
+  "reader_sha256": "de3e17945e94ddb58bfcdc38454d0612b59a5f67530895991dc2995271dbc3ea",
+  "roles": {
+    "index_key": {
+      "calls": 1408,
+      "duration_ns": 13951957522
+    },
+    "index_query": {
+      "calls": 1397,
+      "duration_ns": 82254536999
+    },
+    "index_weight": {
+      "calls": 1397,
+      "duration_ns": 3635883429
+    },
+    "mhc": {
+      "calls": 11520,
+      "duration_ns": 112121755163
+    },
+    "pool_gate": {
+      "calls": 1408,
+      "duration_ns": 12577993793
+    }
+  },
+  "schema": "synapse-lie.glm53-bf16-role-trace.v1",
+  "scope": "Saved original-model ROCm kernel trace; diagnostic GPU time, not canonical PP/TG",
+  "total_calls": 17130,
+  "total_duration_ns": 224542126906,
+  "trace_sha256": "dbcbfee3ee9cef5ed6388584c6e2b37feaf314520447abeb948f60a078de02b6"
+}

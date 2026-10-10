@@ -387,6 +387,8 @@ endif()
 include(CTest)
 if(BUILD_TESTING)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME glm53_bf16_role_trace COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tests/glm53_bf16_role_trace_test.py")
   if(LIE_GLM53_BENCH)
     add_test(NAME glm53_quality_input_cpu COMMAND "${Python3_EXECUTABLE}"
       "${LIE_ROOT}/tests/glm53_quality_input_test.py" $<TARGET_FILE:synapse-lie-bench>)

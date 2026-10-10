@@ -35,8 +35,10 @@ quality command does not produce a canonical PP/TG rate. BF16 stays default
 OFF, and its rate is not added to the qualified curve. The most useful next
 step for this path is to isolate which BF16 projection family accounts for
 the frontier difference before spending a full benchmark window on it.
-Other high-cost families in the 256K profile remain index score/refinement,
-KDA and routed experts.
+The [saved 256K trace attribution](GLM53-BF16-ROLE-TRACE.md) identifies mHC
+and index query as the two material BF16 families; it does not assign
+numerical responsibility to either one. Other high-cost families in the
+256K profile remain index score/refinement, KDA and routed experts.
 
 The [frozen .155 plan](../config/glm53-bf16-lossless-quality-155-20261010-r1-plan.json),
 [compact result with artifact hashes](../config/glm53-bf16-lossless-isolated-result.json),

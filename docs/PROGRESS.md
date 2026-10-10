@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM BF16 cost separated by role in saved 256K trace — 2026-10-10 UTC
+
+An offline source-ordered analysis of the existing `.155` original-model
+trace assigns all 17,130 BF16 group calls: 112.122 GPU seconds to mHC,
+82.255 to index query and 30.165 to the other index roles. The exact call
+and duration totals match the independent stage reader. BF16 costs 112.892
+seconds in the first 128K and 111.650 in the second, so it is not the cause
+of the 76.821-second whole-kernel increase between those halves. The first
+two trace-reader attempts failed on ROCm event ordering assumptions; their
+exits are retained, and the corrected reader validates every chunk.
+Focused CTest passes 2/2 under ASan/UBSan with leak detection disabled; the
+initial LeakSanitizer environment failure is retained with exit 8.
+[Role breakdown and limitations](GLM53-BF16-ROLE-TRACE.md).
+
 ## GLM isolated BF16 lossless quality on .155 — 2026-10-10 UTC
 
 An original-model 16K `glm-quality` run enabled only BF16 matrix prefill

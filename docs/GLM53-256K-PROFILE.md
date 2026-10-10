@@ -34,6 +34,12 @@ GPU gaps would have a strict 0.397% span ceiling.
 | DSA index WMMA scores | 86.098 | 5.68% |
 | Sparse WMMA QK | 67.663 | 4.47% |
 
+The [BF16 source-role attribution](GLM53-BF16-ROLE-TRACE.md) separates the
+224.542-second grouped kernel into 112.122 seconds of mHC, 82.255 seconds of
+index query and 30.165 seconds of the other index roles. Its BF16 total
+falls slightly between the two 128K halves, so it does not explain the
+long-context slope in this request.
+
 The full index path costs **236.685 s (15.625%)** of the 1,514.753 s
 prefill kernel sum. Its preview plus final top-k selection costs only
 **19.892 s**. Even a zero-time replacement for both selectors would save at
