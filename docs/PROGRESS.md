@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected mixed decode/read-ahead/prompt order — 2026-10-10
+
+In pinned `MultiDecoder.round`, the decode `stage` precedes prompt
+`_read_ahead`, which precedes prompt `stage`. For admitted immutable-text
+mixed rounds the C17 owner now completes decode staging first, submits
+next-piece PLE read-ahead from its own source prompt, and waits for the
+previous prompt staging event before writing prompt HOST IDs or starting
+their PLE gather. The original-text benchmark client waits only for decode
+staging before `begin`; the generic non-text collective keeps its eager
+path. This checks the selected mixed-order source substep in the
+[conversion gate](SOURCE-CONVERSION-GATE.md). Segment, plane, cut and
+ending-row correspondence and the complete 1:1 conversion remain open.
+**No build or test was run.**
+
 ## Synthetic warmup read-ahead before staging — 2026-10-10
 
 The C17 warm owner now retains the selected prompt and forecast windows
@@ -9,8 +23,8 @@ querying the previous prompt staging event, then consumes that prepared work
 once at the matching `begin_absorbing`. Its selection and forecast are no
 longer recomputed while the staging event is pending. This checks the
 synthetic-warm source substep in the
-[conversion gate](SOURCE-CONVERSION-GATE.md); mixed-round ordering and the
-complete conversion remain open. **No build or test was run.**
+[conversion gate](SOURCE-CONVERSION-GATE.md); the complete conversion
+remains open. **No build or test was run.**
 
 ## Prompt-only read-ahead before staging — 2026-10-10
 
@@ -26,8 +40,8 @@ The benchmark clients now keep selected pieces separate from the forecast,
 so result and failure bookkeeping retains the actual selected cohort.
 
 This checks one prompt-preparation source substep in the
-[gate](SOURCE-CONVERSION-GATE.md). Mixed decode staging and prompt read-ahead
-remain open, as do the full 1:1 import and runtime gates.
+[gate](SOURCE-CONVERSION-GATE.md). The full 1:1 import and runtime gates
+remain open.
 **No build or test was run** under the owner's conversion freeze.
 
 ## Collective pinned staging reuse boundary — 2026-10-10
@@ -43,7 +57,7 @@ benchmark clients and the synthetic warmup wait/retry at that frontier. The
 [source ledger](STAGING-LIFETIME-SOURCE.md) records the exact boundary.
 
 The corresponding prompt-preparation source substep is checked in the
-[source-conversion gate](SOURCE-CONVERSION-GATE.md). Mixed-round read-ahead ordering,
+[source-conversion gate](SOURCE-CONVERSION-GATE.md). The remaining prompt-preparation mapping,
 remaining prompt preparation, full 1:1 import and runtime acceptance are
 open. **No build or test was run** under the owner's conversion freeze.
 

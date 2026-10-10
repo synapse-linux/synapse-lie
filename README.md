@@ -12,8 +12,9 @@ The collective also guards reuse of each selected role's pinned staging
 buffers with its prior event; callers retry readiness without blocking inside
 the core.
 Selected AR prompt-only and synthetic warmup read-ahead now start before
-that staging wait. Mixed-round ordering and the rest of prompt preparation
-remain open.
+that staging wait. Admitted immutable-text mixed rounds stage decode, start
+prompt read-ahead, then stage prompt. The remaining prompt-preparation
+operation ledger stays open.
 
 The owned C17/CUDA patched MLX text AR path has scoped original-weight
 comparisons on dedicated `.158`: identical 2048-token outputs at physical 8K,

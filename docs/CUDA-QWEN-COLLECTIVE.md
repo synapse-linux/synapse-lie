@@ -16,7 +16,10 @@ The core derives keys without touching pinned staging, retains an error for
 the matching begin, and skips duplicate prefetch after a successful early
 submission. Synthetic warmup now stores its selected window and forecast in
 the C17 warm owner and submits read-ahead before the same staging frontier.
-Mixed-round ordering remains open.
+Admitted immutable-text mixed rounds now defer prompt IDs and PLE gathering
+until decode staging and read-ahead have run. The generic non-text path keeps
+its eager order because it has no owned prompt source across reactive steps.
+The remaining prompt-preparation operation ledger is open.
 
 The selected no-MTP HOST PLE failure path now has two C17 reactive phases:
 `PROMPT_CANCEL` retires the current PLE loan and `PROMPT_DRAIN` waits for

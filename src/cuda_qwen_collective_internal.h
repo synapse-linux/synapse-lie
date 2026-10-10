@@ -89,6 +89,9 @@ struct lie_cuda_qwen_collective {
     uint32_t ahead_count,ahead_future_count,ahead_prepared;
     lie_status ahead_status;
     lie_error ahead_error;
+    /* Selected mixed rounds stage decode before touching prior prompt HOST
+     * staging; their admitted immutable source supplies current/future IDs. */
+    uint32_t mixed_deferred,mixed_ahead_done,mixed_prefetch;
     uint64_t next_stream_id;
     uint64_t passed[LIE_QCOL_SLOTS],timed_round;
     uint32_t background[LIE_QCOL_SLOTS];double decode_share;

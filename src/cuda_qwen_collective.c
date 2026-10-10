@@ -275,6 +275,7 @@ lie_status lie_cuda_qwen_collective_stage_ready(lie_cuda_qwen_collective *p,uint
 static lie_status prompt_fail(lie_cuda_qwen_collective *p,lie_status cause,lie_error *e) {
     lie_qcol_batch *b=p->batch+1;
     if(!b->count || p->absorb_enabled)return cause;
+    p->mixed_deferred=p->mixed_ahead_done=p->mixed_prefetch=0;
     uint32_t mask=0;
     for(uint32_t i=0;i<b->count;++i)mask|=1u<<b->segments[i].slot;
     p->failed_prompt_mask|=mask;p->prompt_failure_status=cause;
@@ -319,13 +320,17 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
         if(!w || !w->prefill || w->logits || f->prefill!=1 || !f->tokens || (future_used&(1u<<f->slot)))return fail(e,LIE_INVALID,"Forecast does not follow a selected unfinished prompt");
         uint32_t left=p->prompt_rows[w->slot]-p->positions[w->slot]-w->rows,take=left<p->options.prefill_rows?left:p->options.prefill_rows;
         if(f->rows!=take || f->logits!=(take==left))return fail(e,LIE_INVALID,"Forecast does not preserve original next-piece width");
+        if(p->source_counts[f->slot] && memcmp(f->tokens,p->source_prompts[f->slot]+p->positions[f->slot]+w->rows,(size_t)take*4))
+            return fail(e,LIE_INVALID,"Forecast differs from admitted immutable prompt");
         for(uint32_t j=0;j<f->rows;++j)if(f->tokens[j]<0 || (uint32_t)f->tokens[j]>=p->c->vocab)return fail(e,LIE_INVALID,"Forecast token is outside vocabulary");
         future_used|=1u<<f->slot;
     }
     /* Python stage synchronizes the previous staged event before it writes
      * pinned ids/PLE planes. Keep that lifetime boundary without blocking
      * the C17 owner; callers observe readiness before invoking begin. */
-    uint32_t staging_ready=0,staging_roles=(rows[0]?1u:0u)|(rows[1]?2u:0u);
+    uint32_t mixed_deferred=rows[0] && rows[1];
+    if(mixed_deferred)for(uint32_t i=0;i<count;++i)if(windows[i].prefill && !p->source_counts[windows[i].slot])mixed_deferred=0;
+    uint32_t staging_ready=0,staging_roles=mixed_deferred?1u:(rows[0]?1u:0u)|(rows[1]?2u:0u);
     TRY(staged_copies_ready(p,staging_roles,&staging_ready,e));
     if(!staging_ready)return fail(e,LIE_RESOURCE_LIMIT,"Previous collective staging copies still borrow HOST buffers");
     /* Everything below can submit ordered copies: uncertain failure poisons. */
@@ -345,20 +350,25 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
     for(uint32_t i=0;i<count;++i) {const lie_cuda_qwen_collective_window *w=windows+i;lie_qcol_batch *b=p->batch+w->prefill;
         b->segments[b->count++]=(lie_qcol_segment){w->slot,b->rows,w->rows,w->logits};
         p->kept[w->slot]=(int32_t)w->rows;
-        memcpy((int32_t *)b->b.tensors[LIE_QWB_IDS_HOST].data+b->rows,w->tokens,(size_t)w->rows*4);b->rows+=w->rows;
+        if(!mixed_deferred || !w->prefill)
+            memcpy((int32_t *)b->b.tensors[LIE_QWB_IDS_HOST].data+b->rows,w->tokens,(size_t)w->rows*4);
+        b->rows+=w->rows;
         if(w->prefill && w->logits)b->ends[b->ends_count++]=b->rows-1;
     }
     TRY(lie_qcol_checkpoints_begin(p,e));
     TRY(gather(p,p->batch,e));
     uint32_t ahead_prepared=p->ahead_prepared;p->ahead_prepared=0;
+    p->mixed_deferred=mixed_deferred;p->mixed_ahead_done=0;p->mixed_prefetch=with_prefetch;
     if(ahead_prepared && p->ahead_status!=LIE_OK) {
         if(e)*e=p->ahead_error;
         return prompt_fail(p,p->ahead_status,e);
     }
-    if(!ahead_prepared)for(uint32_t i=0;i<future_count;++i) {uint32_t accepted;lie_status r=prefetch(p,future+i,1,&accepted,e);
+    if(!mixed_deferred && !ahead_prepared)for(uint32_t i=0;i<future_count;++i) {uint32_t accepted;lie_status r=prefetch(p,future+i,1,&accepted,e);
         if(r!=LIE_OK)return prompt_fail(p,r,e);}
-    lie_status prompt_read=gather(p,p->batch+1,e);
-    if(prompt_read!=LIE_OK)return prompt_fail(p,prompt_read,e);
+    if(!mixed_deferred) {
+        lie_status prompt_read=gather(p,p->batch+1,e);
+        if(prompt_read!=LIE_OK)return prompt_fail(p,prompt_read,e);
+    }
     p->phase=LIE_QCOL_IO;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,lie_error *e) {
@@ -390,6 +400,16 @@ static lie_status prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_colle
         uint32_t yes=0;TRY(lie_qwen_ple_pipeline_prefetch(p->pipeline,0,p->ngram_ids,w->rows*ni.heads,&yes,e));if(!yes)return LIE_OK;
     }
     *accepted=1;return LIE_OK;
+}
+static lie_status prefetch_next(lie_cuda_qwen_collective *p,const lie_qwen_ngram *ng,
+    const lie_qwen_ngram_info *ni,uint32_t slot,const int32_t *current,uint32_t current_rows,
+    const int32_t *future,uint32_t future_rows,lie_error *e) {
+    int32_t history[32];
+    for(uint32_t j=0;j<ni->n-1;++j)history[j]=(int32_t)p->view.states[slot].history[j];
+    TRY(lie_qwen_ngram_history(ng,history,current,current_rows,history,e));
+    TRY(lie_qwen_ngram_ids(ng,history,future,future_rows,p->ngram_ids,(size_t)future_rows*ni->heads,e));
+    uint32_t accepted=0;
+    return lie_qwen_ple_pipeline_prefetch(p->pipeline,0,p->ngram_ids,future_rows*ni->heads,&accepted,e);
 }
 lie_status lie_cuda_qwen_collective_prompt_read_ahead(lie_cuda_qwen_collective *p,
     const lie_cuda_qwen_collective_window *current,uint32_t count,
@@ -441,12 +461,24 @@ lie_status lie_cuda_qwen_collective_prompt_read_ahead(lie_cuda_qwen_collective *
         if(w->logits)continue;
         for(uint32_t j=0;j<future_count;++j)if(future[j].slot==w->slot)f=future+j;
         if(!f){r=fail(e,LIE_INVALID,"Read-ahead selected piece has no future window");break;}
-        int32_t history[32];for(uint32_t j=0;j<ni.n-1;++j)history[j]=(int32_t)p->view.states[w->slot].history[j];
-        r=lie_qwen_ngram_history(ng,history,w->tokens,w->rows,history,e);
-        if(r==LIE_OK)r=lie_qwen_ngram_ids(ng,history,f->tokens,f->rows,p->ngram_ids,(size_t)f->rows*ni.heads,e);
-        if(r==LIE_OK) {uint32_t accepted=0;r=lie_qwen_ple_pipeline_prefetch(p->pipeline,0,p->ngram_ids,f->rows*ni.heads,&accepted,e);}
+        r=prefetch_next(p,ng,&ni,w->slot,w->tokens,w->rows,f->tokens,f->rows,e);
     }
     if(r!=LIE_OK) {p->ahead_status=r;p->ahead_error=e?*e:(lie_error){0};if(e)*e=(lie_error){0};}
+    return LIE_OK;
+}
+static lie_status prefetch_mixed(lie_cuda_qwen_collective *p,lie_error *e) {
+    if(!p->mixed_prefetch || !p->c->ple_count ||
+       lie_qwen_ple_pipeline_table_storage(p->pipeline,0)!=LIE_QWEN_PLE_SSD)return LIE_OK;
+    const lie_qwen_ngram *ng=lie_qwen_ple_weights_ngram(lie_qwen_model_weights_ple(p->host,0));
+    lie_qwen_ngram_info ni;TRY(lie_qwen_ngram_get_info(ng,&ni,e));
+    lie_qcol_batch *b=p->batch+1;
+    for(uint32_t i=0;i<b->count;++i) {
+        lie_qcol_segment s=b->segments[i];if(s.logits)continue;
+        uint32_t start=p->positions[s.slot],left=p->prompt_rows[s.slot]-start-s.rows;
+        uint32_t take=left<p->options.prefill_rows?left:p->options.prefill_rows;
+        const int32_t *source=p->source_prompts[s.slot];
+        TRY(prefetch_next(p,ng,&ni,s.slot,source+start,s.rows,source+start+s.rows,take,e));
+    }
     return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_prefetch(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,uint32_t *accepted,lie_error *e) {
@@ -569,6 +601,26 @@ static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
     if(p->phase==LIE_QCOL_DRAFT_STAGE || p->phase==LIE_QCOL_DRAFT_DEVICE)return lie_qcol_draft_step(p,e);
     if(p->phase==LIE_QCOL_IO) {uint32_t ready[2],host_read_failure=0;
         TRY(stage(p,p->batch,ready,&host_read_failure,e));
+        if(p->mixed_deferred) {
+            if(!ready[0])return LIE_OK;
+            if(!p->mixed_ahead_done) {
+                lie_status read=prefetch_mixed(p,e);
+                if(read!=LIE_OK)return prompt_fail(p,read,e);
+                p->mixed_ahead_done=1;
+            }
+            uint32_t prompt_ready=0;
+            TRY(staged_copies_ready(p,2,&prompt_ready,e));
+            if(!prompt_ready)return LIE_OK;
+            lie_qcol_batch *b=p->batch+1;
+            for(uint32_t i=0;i<b->count;++i) {
+                lie_qcol_segment s=b->segments[i];
+                memcpy((int32_t *)b->b.tensors[LIE_QWB_IDS_HOST].data+s.at,
+                    p->source_prompts[s.slot]+p->positions[s.slot],(size_t)s.rows*4);
+            }
+            lie_status read=gather(p,b,e);
+            if(read!=LIE_OK)return prompt_fail(p,read,e);
+            p->mixed_deferred=p->mixed_ahead_done=p->mixed_prefetch=0;
+        }
         lie_status prompt_read=stage(p,p->batch+1,ready+1,&host_read_failure,e);
         if(prompt_read!=LIE_OK)return host_read_failure?prompt_fail(p,prompt_read,e):prompt_read;
         if(ready[0] && ready[1]) {

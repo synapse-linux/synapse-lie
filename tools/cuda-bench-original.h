@@ -300,7 +300,8 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             ORIGINAL(lie_cuda_qwen_collective_prompt_read_ahead(*owner,windows,wn,future,fn,&error),"original prompt-only read-ahead before staging");
         for(;;) {
             uint32_t staging_ready=0;
-            ORIGINAL(lie_cuda_qwen_collective_stage_ready(*owner,(live_n?1u:0u)|(pn?2u:0u),&staging_ready,&error),"original pinned staging frontier");
+            uint32_t roles=(live_n?1u:0u)|(!live_n && pn?2u:0u);
+            ORIGINAL(lie_cuda_qwen_collective_stage_ready(*owner,roles,&staging_ready,&error),"original pinned staging frontier");
             if(staging_ready)break;
             if(interrupted || now_ns()>b->deadline){status=interrupted?130:124;goto done;}
             struct pollfd fds[2]={{lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0},{lie_cuda_qwen_collective_fd(*owner),POLLIN,0}};

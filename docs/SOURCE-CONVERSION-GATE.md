@@ -52,8 +52,12 @@ recorded. Update `ALGORITHM-PARITY.md` and `PROGRESS.md` whenever a box changes.
     owner across reactive staging retries; start read-ahead before that wait
     and consume it in the matching prompt begin. Source-only
     [ordering ledger](STAGING-LIFETIME-SOURCE.md); unbuilt and untested.
-  - [ ] Align the mixed decode-stage/read-ahead order; finish the segment,
-    plane, cut and ending-row operation ledger.
+  - [x] For admitted immutable-text mixed rounds, stage decode first, then
+    submit each selected prompt's read-ahead, then await prompt staging reuse
+    before copying prompt IDs and gathering PLE rows. Source-only
+    [ordering ledger](STAGING-LIFETIME-SOURCE.md); unbuilt and untested.
+  - [ ] Finish the segment, plane, cut and ending-row operation ledger and
+    resolve any remaining selected-path mismatch.
 - [ ] GDN: map decode chain/replay and prompt cuts, intermediate precision,
   bank/snapshot order and queued successor to native kernels and State
   publication; correct source mismatches.
