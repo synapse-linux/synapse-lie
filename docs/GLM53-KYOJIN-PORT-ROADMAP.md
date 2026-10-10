@@ -435,6 +435,21 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 | 6 | **Fuse mHC prefill preparation** | Port Kyojin's single-chunk one-pass and multi-chunk two-pass projection reduction, residual RMS, coefficient generation, stream collapse and consumer RMS into an opt-in original-BF16/F32 path. | Both dispatches and the diagnostic fixture compile; C17 layout CTest and ASan/UBSan pass. Synthetic and canonical original-Q2 2K C1 measurements are pending. Output deltas are diagnostic only; keep the candidate selectable regardless of them. |
 | 7 | **One integrated candidate and final evaluation** | Compose the beneficial prefill and decode selections; wire the same provider into existing bench/server paths. Finish integration and task evaluation after the source imports. | Full 2K/8K/16K/32K/64K/128K PP/TG table and graph, plus separately reported task outcomes and MTP results. |
 
+### Remaining Kyojin DSA decode import: multi-query verification
+
+The current `LIE_GLM53_DSA_DECODE_SPLIT` path is single-query AR decode. GLM
+MTP verification instead calls `prefill_batch` for up to three proposal rows,
+so it uses the batched DSA prefill kernels and cannot reach that split path.
+Kyojin's pinned DSA source has a separate fast configuration for `R >= 2`
+(verification rows), while retaining its ordinary path for `R == 1`. That
+multi-query scheduling is not represented by the current LIE dispatch. Treat
+it as a separate import: give the verification rows a DSA split/partial-combine
+path with row-indexed state and workspace, and leave AR decode and ordinary
+prefill dispatch unchanged. The existing single-query split result (+0.31% TG
+in one sample) does not predict this path's performance. Implement and compile
+the source path during imports; defer full-model verification/performance and
+task evaluation to the grouped integration stage.
+
 Milestones 1–3 are the prefill track. Milestone 1's matched performance screen
 is now complete but remains unqualified statistically; the next device
 measurement isolates AR versus MTP with KDA fusion disabled.
