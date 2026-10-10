@@ -1006,12 +1006,13 @@ matched chunk result. Details are in
 [`the chunk-admission fix evidence`](../evidence/glm53-kyojin-chunk-admission-fix-r1/results.json).
 [`First admitted 4096 attempt`](../evidence/glm53-kyojin-chunk-admission-fixed-128k-155-20261010-r1-4096/summary.json).
 
-The operator-reported prefill reference is about370 tok/s. The retained local
-128K records do not yet reconcile that number: their maximum found here is
-about290 tok/s on a different candidate, while the Kyojin 2048 sample is189
-tok/s. Keep 370 as the user's reference, but recover its exact command, point
-and binary before treating it as a matched comparison. Do not turn either
-failed 4096 attempt into a performance result.
+The reported ~370 tok/s reference is now traced to the short C1 sample
+`glm53-composed-core2k-155-20261010-r1`: prompt2048, context4096, chunk2048,
+TG128/cache-off, binary `759c2074`, PP368.614/TG10.139. A later composed
+same-geometry point measured PP362.907/TG10.431 on binary `6d9ee278`. This is a
+short-context reference and must not be compared directly with the 128K rows.
+[Retained short-context results](../config/glm53-composed-core2k-155-20261010-results.json).
+The two earlier failed 4096 attempts remain failures, not performance samples.
 [First-arm receipt and rates](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-2048/summary.json).
 [4096 failed-at-readiness receipt](../evidence/glm53-kyojin-chunk-128k-155-20261010-r1-4096/summary.json).
 [`Core runner evidence`](../evidence/glm53-lie-bench-core-chunk-control-r1/build.json),
@@ -1036,9 +1037,9 @@ canonical 131072-token physical prompt at context131200, C1/TG128/cache-off.
 The independent reviewer had hard-coded a 2048 chunk and falsely rejected the
 record; it now accepts an explicit chunk and verifies the 32 prefill calls.
 Strong closure passes. The earlier 2048 sample used another executable and
-cannot establish a chunk-size gain. Next: one 2048 run on this identical
-`f516f294` binary. The reported 370 tok/s reference remains unreconciled until
-its command and binary are recovered.
+cannot establish a chunk-size gain. The same-binary 2048 control has since
+completed. The ~370 tok/s reference is now identified as
+prompt2048/context4096; it is not the 128K comparator.
 [Completed 4096 record](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r2-4096/summary.json).
 
 The exact same-binary chunk2048 control completed at PP294.438/TG9.328 tok/s,
@@ -1048,6 +1049,16 @@ favors4096, but decode should not depend on the prefill chunk; treat it as
 single-run variance, not a decode optimization. No repeated curve was run. The
 next code work should inspect batch-KDA launch/workspace behavior at this fixed
 128K point and preserve the 2048 default until an algorithmic change shows a
-matched PP gain. The user-reported 370 rate remains unqualified pending its
-exact command and binary.
+matched PP gain. The ~370 rate is qualified only for its recovered 2K/4K short-context point;
+it is not a 128K comparison.
 [Matched 2048 receipt](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r3-2048/summary.json).
+
+The same-binary chunk pair and short-context reference are now reconciled.
+At128K, live but untimestamped KFD spot reads suggested allocation of about
+5.07GB at chunk2048 and8.09GB at chunk4096, with evicted-time counters about
+12.6s and56.9s. Treat that as a hypothesis rather than archived measurement.
+The planner's explicit per-token vectors alone scale from2.49GiB to4.98GiB;
+score/scratch/model allocations add to that. Most promising source-level next
+step: map buffer lifetimes across batch stages and test a safe reuse/arena plan
+to reduce peak bytes and memory eviction. Keep2048 for prefill until such a
+change beats the canonical pair.

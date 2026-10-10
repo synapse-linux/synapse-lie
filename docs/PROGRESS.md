@@ -9944,12 +9944,13 @@ still not a performance result. The corrected candidate request is next, then
 a same-binary 2048 sample is required for the chunk comparison. Failure receipt:
 [`4096 workspace guard`](../evidence/glm53-kyojin-chunk-admission-fixed-128k-155-20261010-r1-4096/summary.json).
 
-The operator says the existing prefill reference is about370 tok/s. This value
-is now recorded as the reference to recover exactly; the retained local 128K
-rows found in this audit top out around290 tok/s on different binaries. The
-Kyojin 2048 row measured189 tok/s. Until the 370 run's command, prompt point and
-binary are identified, these values must not be presented as a matched
-comparison or as progress toward the reference.
+The reported ~370 tok/s reference is now traced to the short C1 sample
+`glm53-composed-core2k-155-20261010-r1`: prompt2048, context4096, chunk2048,
+TG128/cache-off, binary `759c2074`, PP368.614/TG10.139. A later same-geometry
+composed run measured PP362.907/TG10.431 on binary `6d9ee278`. This confirms
+what the 370 figure describes; it is not a 128K target or a direct comparison
+to the long-context rows. See
+[`the retained short-context measurements`](../config/glm53-composed-core2k-155-20261010-results.json).
 
 The unrelated DSA query-workspace guard is corrected on the current candidate
 binary (`f516f294`). The exact next request is frozen as
@@ -9977,9 +9978,10 @@ hard-coded chunk2048; after making chunk an explicit review parameter, review
 exit0 confirms 32 prefill calls, zero cached tokens, physical IDs, and timers.
 Strong closure and release both verify. This is above the old pre-fix 2048
 observation, but that is not a causal comparison because its executable differs.
-The user-reported 370 tok/s still lacks its exact command and binary. The next
-single run is chunk2048 on this same `f516f294` executable to form a matched
-pair. [Completed 4096 receipt](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r2-4096/summary.json).
+The exact ~370 tok/s short-context point is now recovered: 2048 prompt tokens
+with context4096, not 128K. The matched 128K chunk2048 run on the same
+`f516f294` executable has since completed.
+[Completed 4096 receipt](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r2-4096/summary.json).
 
 The frozen same-binary 2048 control also completed with exit0 and independent
 review0. At the canonical 128K point it measured PP294.438 tok/s and TG9.328
@@ -9989,5 +9991,17 @@ which is too small and structurally unexpected to attribute to chunk size.
 Both runs used binary `f516f294`, identical physical IDs, TG128, cache off and
 unchanged model stats; strong closures passed. Prefer chunk2048 for PP for now;
 keep decode behavior unchanged pending a decode-focused intervention. Neither
-run matches the unrecovered 370 tok/s reference command. [Matched 2048
+run matches the recovered 2K/4K short-context reference point. [Matched 2048
 receipt](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r3-2048/summary.json).
+
+The short-context reference has been reconciled, and the 128K same-binary pair
+is complete. At 128K, chunk2048 leads prefill by6.96%; the larger chunk did
+not help the prompt-processing path. Live KFD spot reads during those runs
+showed about5.07GB allocated for2048 vs8.09GB for4096, with evicted-time
+counters about12.6s vs56.9s. These were not frozen as timed telemetry, so use
+them only as a lead: the batch planner allocates every per-token buffer at
+full chunk width (about2.49GiB of base vectors at2048 and4.98GiB at4096, before
+scores/scratch/model weights). The next source review should map intermediate
+buffer lifetimes and test whether sequential stages can safely reuse storage
+to reduce peak allocation and eviction. Keep chunk2048 as the prefill default;
+do not treat the small single-sample decode difference as causal.
