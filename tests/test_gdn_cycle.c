@@ -98,7 +98,7 @@ static lie_status acquire_y(void *ctx,uint64_t bytes,lie_cuda_span *out,lie_erro
 }
 static lie_status retire_y(void *ctx,lie_cuda_span y,lie_error *e) {
     (void)e;fixture *f=ctx;++factory_retires;assert(y.data==reported_y.data && y.bytes==reported_y.bytes);
-    assert(numerical_calls%3u==0 || f->cycle->phase==LIE_GDN_CYCLE_FAILED);
+    assert(numerical_calls%3u==0 || f->cycle->round.phase==LIE_GDN_CYCLE_FAILED);
     if(fail_retire)return LIE_BACKEND_FAILED;
     free(live_y.data);live_y=(lie_cuda_span){0};return LIE_OK;
 }
@@ -127,7 +127,7 @@ static lie_status construct(fixture *f,unsigned nv,void *stream,uint64_t metadat
         lie_cuda_gdn_cycle_create_fields(f->core,nv/3u,nv,&copied_fields,stream,metadata,pinned,&f->cycle,NULL);
     memset(&factory,0,sizeof(factory));
     memset(&copied_fields,0,sizeof(copied_fields));
-    if(f->cycle)assert(!memcmp(&f->cycle->fields,&f->fields,sizeof(f->fields)));
+    if(f->cycle)assert(!memcmp(&f->cycle->round.fields,&f->fields,sizeof(f->fields)));
     return r;
 }
 static void fields_create_refusals(fixture *f,unsigned nv) {
@@ -210,7 +210,7 @@ static void bind_refusals(fixture *f) {
     assert(lie_cuda_gdn_cycle_begin(f->cycle,stale,host(f->states,sizeof(f->states)),NULL)==LIE_INVALID);
     lie_pending_rows_status after=status(f);
     assert(original.phase==after.phase && original.generation==after.generation &&
-           !after.layers_attempted && copy_calls==before && f->cycle->phase==LIE_GDN_CYCLE_IDLE);
+           !after.layers_attempted && copy_calls==before && f->cycle->round.phase==LIE_GDN_CYCLE_IDLE);
     assert(lie_cuda_gdn_cycle_begin(f->cycle,f->ticket,host(f->states,sizeof(f->states)),NULL)==LIE_OK);
 }
 static void forward(fixture *f,unsigned nv,lie_cuda_span guard) {
@@ -243,7 +243,7 @@ static void forward(fixture *f,unsigned nv,lie_cuda_span guard) {
         assert(status(f).layers_attempted==li && numerical_calls==3u*li);
         assert(lie_cuda_gdn_cycle_enqueue(f->cycle,f->ticket,li,&a,guard,NULL)==LIE_OK);
         if(transient_y)assert(!live_y.data && last_y_bytes==(uint64_t)a.front.rows*nv*128u*2u &&
-            !f->cycle->temporary_y.data && !f->cycle->fields.buffers[LIE_GDN_CYCLE_Y].data);
+            !f->cycle->round.temporary_y.data && !f->cycle->round.fields.buffers[LIE_GDN_CYCLE_Y].data);
     }
     assert(numerical_calls==6);
 }
@@ -476,7 +476,7 @@ int main(int argc,char **argv) {
             assert(lie_cuda_gdn_cycle_layer(f.cycle,f.ticket,0,&w,&a,NULL)==LIE_OK);
             numerical_calls=0;bad_y=bad;unsigned retired_before=factory_retires;
             assert(lie_cuda_gdn_cycle_enqueue(f.cycle,f.ticket,0,&a,host(&f.guard,4),NULL)==LIE_BACKEND_FAILED);
-            assert(numerical_calls==1 && f.cycle->phase==LIE_GDN_CYCLE_FAILED && status(&f).cancelled);
+            assert(numerical_calls==1 && f.cycle->round.phase==LIE_GDN_CYCLE_FAILED && status(&f).cancelled);
             assert(factory_retires==retired_before);
             fail_drain=1;assert(lie_cuda_gdn_cycle_close(&f.cycle,NULL)==LIE_BACKEND_FAILED && f.cycle);
             assert(factory_retires==retired_before);
@@ -490,7 +490,7 @@ int main(int argc,char **argv) {
             assert(lie_cuda_gdn_cycle_enqueue(f.cycle,f.ticket,0,&a,(lie_cuda_span){0},NULL)==
                 (failure<2?LIE_RESOURCE_LIMIT:LIE_BACKEND_FAILED));
             assert(numerical_calls==(failure<2?1u:3u) && factory_acquires==acquire_before+1u);
-            assert(factory_retires==retire_before+(failure==2) && f.cycle->phase==LIE_GDN_CYCLE_FAILED && status(&f).cancelled);
+            assert(factory_retires==retire_before+(failure==2) && f.cycle->round.phase==LIE_GDN_CYCLE_FAILED && status(&f).cancelled);
             assert((live_y.data!=NULL)==(failure!=0));
             fail_drain=1;assert(lie_cuda_gdn_cycle_close(&f.cycle,NULL)==LIE_BACKEND_FAILED && f.cycle);
             assert(factory_retires==retire_before+(failure==2));

@@ -20,15 +20,15 @@ static int overlap(const void *a,uint64_t n,const void *b,uint64_t m) {
 static int internal(lie_cuda_gdn_cycle *p,const void *data,uint64_t bytes) {
     size_t core=0,binding=0;lie_pending_rows_plan(&p->options,&core,NULL);
     lie_cuda_gdn_pending_plan(&p->options,p->nk,p->nv,&binding,NULL);
-    for(unsigned i=0;i<3;++i)if(loan(p->table_host[i].data,p->table_host[i].bytes,4u) &&
-       overlap(p->table_host[i].data,p->table_host[i].bytes,data,bytes))return 1;
+    for(unsigned i=0;i<3;++i)if(loan(p->round.table_host[i].data,p->round.table_host[i].bytes,4u) &&
+       overlap(p->round.table_host[i].data,p->round.table_host[i].bytes,data,bytes))return 1;
     return overlap(p,sizeof(*p),data,bytes) || overlap(p->core,core,data,bytes) ||
-           (p->binding && overlap(p->binding,binding,data,bytes)) ||
-           (p->host && overlap(p->host,p->layout.sizes.pinned_bytes,data,bytes));
+           (p->round.binding && overlap(p->round.binding,binding,data,bytes)) ||
+           (p->round.host && overlap(p->round.host,p->layout.sizes.pinned_bytes,data,bytes));
 }
 static lie_status poison(lie_cuda_gdn_cycle *p,lie_status status,lie_error *e,const char *message) {
-    p->phase=LIE_GDN_CYCLE_FAILED;
-    if(p->ticket.generation)lie_pending_rows_cancel(p->core,p->ticket,NULL);
+    p->round.phase=LIE_GDN_CYCLE_FAILED;
+    if(p->round.ticket.generation)lie_pending_rows_cancel(p->core,p->round.ticket,NULL);
     return fail(e,status,message);
 }
 static lie_status cuda_result(lie_cuda_gdn_cycle *p,cudaError_t code,lie_error *e) {
@@ -41,31 +41,31 @@ static lie_status check(lie_cuda_gdn_cycle *p,int failed,lie_pending_rows_status
     lie_status r=lie_pending_rows_snapshot(p->core,out,e);if(r!=LIE_OK)return r;
     int device;r=cuda_result(p,cudaGetDevice(&device),e);if(r!=LIE_OK)return r;
     if(device!=p->device)return fail(e,LIE_WRONG_OWNER,"GDN cycle belongs to another device");
-    if(!failed && (p->phase==LIE_GDN_CYCLE_FAILED || out->phase==LIE_PENDING_FAILED))
+    if(!failed && (p->round.phase==LIE_GDN_CYCLE_FAILED || out->phase==LIE_PENDING_FAILED))
         return fail(e,LIE_BACKEND_FAILED,"GDN cycle owner is poisoned");
     return LIE_OK;
 }
 static int ticket(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t) {
-    return t.owner==p->ticket.owner && t.generation && t.generation==p->ticket.generation;
+    return t.owner==p->round.ticket.owner && t.generation && t.generation==p->round.ticket.generation;
 }
 static lie_cuda_span span(lie_cuda_gdn_cycle *p,unsigned field,uint64_t offset,uint64_t bytes) {
-    return bytes?(lie_cuda_span){(char *)p->fields.buffers[field].data+offset,bytes}:(lie_cuda_span){0};
+    return bytes?(lie_cuda_span){(char *)p->round.fields.buffers[field].data+offset,bytes}:(lie_cuda_span){0};
 }
 static int storage_overlap(lie_cuda_gdn_cycle *p,const void *data,uint64_t bytes) {
-    if(loan(p->temporary_y.data,p->temporary_y.bytes,2u) &&
-       overlap(p->temporary_y.data,p->temporary_y.bytes,data,bytes))return 1;
+    if(loan(p->round.temporary_y.data,p->round.temporary_y.bytes,2u) &&
+       overlap(p->round.temporary_y.data,p->round.temporary_y.bytes,data,bytes))return 1;
     if(p->arena.data)return overlap(p->arena.data,p->layout.sizes.device_bytes,data,bytes);
     for(unsigned i=0;i<LIE_GDN_CYCLE_FIELD_COUNT;++i)
-        if(loan(p->fields.buffers[i].data,p->fields.buffers[i].bytes,2u) &&
-           overlap(p->fields.buffers[i].data,p->fields.buffers[i].bytes,data,bytes))return 1;
+        if(loan(p->round.fields.buffers[i].data,p->round.fields.buffers[i].bytes,2u) &&
+           overlap(p->round.fields.buffers[i].data,p->round.fields.buffers[i].bytes,data,bytes))return 1;
     return 0;
 }
 static uint64_t pointer_offset(lie_cuda_gdn_cycle *p) {return (p->layout.i32_bytes+7u)&~UINT64_C(7);}
-static int32_t *counts(lie_cuda_gdn_cycle *p) {return p->table_factory.acquire?p->host:(int32_t *)((char *)p->host+pointer_offset(p)+p->layout.i64_bytes);}
+static int32_t *counts(lie_cuda_gdn_cycle *p) {return p->table_factory.acquire?p->round.host:(int32_t *)((char *)p->round.host+pointer_offset(p)+p->layout.i64_bytes);}
 static uint32_t *status_word(lie_cuda_gdn_cycle *p) {return (uint32_t *)(counts(p)+p->options.max_streams);}
 static int state_overlap(lie_cuda_gdn_cycle *p,const void *data,uint64_t bytes) {
-    const lie_cuda_span *cs=p->tables.convolution.data,*rs=p->tables.recurrent.data;
-    for(uint64_t i=0;i<(uint64_t)p->tables.info.layers*p->tables.info.streams;++i)
+    const lie_cuda_span *cs=p->round.tables.convolution.data,*rs=p->round.tables.recurrent.data;
+    for(uint64_t i=0;i<(uint64_t)p->round.tables.info.layers*p->round.tables.info.streams;++i)
         if(overlap(cs[i].data,3u*(2u*p->nk+p->nv)*128u*2u,data,bytes) ||
            overlap(rs[i].data,(uint64_t)p->nv*128u*128u*4u,data,bytes))return 1;
     return 0;
@@ -88,19 +88,19 @@ static lie_status create_owner(lie_pending_rows *core,const lie_pending_rows_opt
     int device;cudaError_t ce=cudaGetDevice(&device);
     if(ce!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,"Cannot determine GDN cycle device");
     lie_cuda_gdn_cycle *p=calloc(1,sizeof(*p));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GDN cycle metadata");
-    p->core=core;p->options=*o;p->nk=nk;p->nv=nv;p->arena=arena;p->fields=*fields;
+    p->core=core;p->options=*o;p->nk=nk;p->nv=nv;p->arena=arena;p->round.fields=*fields;
     if(factory)p->factory=*factory;
     if(table_factory)p->table_factory=*table_factory;
-    p->layout=*layout;p->stream=stream;p->device=device;p->phase=LIE_GDN_CYCLE_FAILED;
-    lie_status r=lie_cuda_gdn_pending_create(core,nk,nv,(size_t)layout->sizes.metadata_bytes,&p->binding,e);
+    p->layout=*layout;p->stream=stream;p->device=device;p->round.phase=LIE_GDN_CYCLE_FAILED;
+    lie_status r=lie_cuda_gdn_pending_create(core,nk,nv,(size_t)layout->sizes.metadata_bytes,&p->round.binding,e);
     if(r!=LIE_OK){free(p);return r;}
     *out=p;
     r=lie_cuda_gdn_io_prepare(&p->io_launch,e);if(r!=LIE_OK)return r;
     r=lie_cuda_gdn_tree_prepare(&p->tree_launch,e);if(r!=LIE_OK)return r;
     r=lie_cuda_window_shift_prepare(&p->window_launch,e);if(r!=LIE_OK)return r;
-    cudaEvent_t event=NULL;r=cuda_result(p,cudaEventCreateWithFlags(&event,cudaEventDisableTiming),e);p->event=event;if(r!=LIE_OK)return r;
-    r=cuda_result(p,cudaMallocHost(&p->host,(size_t)layout->sizes.pinned_bytes),e);if(r!=LIE_OK)return r;
-    memset(p->host,0,(size_t)layout->sizes.pinned_bytes);p->phase=LIE_GDN_CYCLE_IDLE;return LIE_OK;
+    cudaEvent_t event=NULL;r=cuda_result(p,cudaEventCreateWithFlags(&event,cudaEventDisableTiming),e);p->round.event=event;if(r!=LIE_OK)return r;
+    r=cuda_result(p,cudaMallocHost(&p->round.host,(size_t)layout->sizes.pinned_bytes),e);if(r!=LIE_OK)return r;
+    memset(p->round.host,0,(size_t)layout->sizes.pinned_bytes);p->round.phase=LIE_GDN_CYCLE_IDLE;return LIE_OK;
 }
 static int destination(lie_cuda_gdn_cycle **out,void *stream) {
     return loan(out,sizeof(*out),_Alignof(lie_cuda_gdn_cycle *)) && !*out && stream &&
@@ -211,34 +211,34 @@ static lie_status upload_table(lie_cuda_gdn_cycle *p,unsigned field,lie_cuda_spa
     }
     /* Retain even malformed partial loans for the provider's checked retirement
      * after a real failure drain. Never write/upload an unvalidated HOST loan. */
-    p->table_host[slot]=host;p->fields.buffers[field]=device;
+    p->round.table_host[slot]=host;p->round.fields.buffers[field]=device;
     if(r!=LIE_OK)return poison(p,r==LIE_INVALID?LIE_BACKEND_FAILED:r,e,"Cannot acquire original GDN round tables");
     memcpy(host.data,source.data,(size_t)source.bytes);
     return cuda_result(p,cudaMemcpyAsync(device.data,host.data,(size_t)source.bytes,cudaMemcpyHostToDevice,p->stream),e);
 }
 static lie_status retire_table_hosts(lie_cuda_gdn_cycle *p,lie_error *e) {
     if(!p->table_factory.acquire)return LIE_OK;
-    for(unsigned i=0;i<3;++i)if(p->table_host[i].data) {
+    for(unsigned i=0;i<3;++i)if(p->round.table_host[i].data) {
         p->factory_active=1;
-        lie_status r=p->table_factory.retire_host(p->table_factory.context,(lie_cuda_gdn_cycle_field)(LIE_GDN_CYCLE_INTEGERS+i),p->table_host[i],e);
+        lie_status r=p->table_factory.retire_host(p->table_factory.context,(lie_cuda_gdn_cycle_field)(LIE_GDN_CYCLE_INTEGERS+i),p->round.table_host[i],e);
         p->factory_active=0;
         if(r!=LIE_OK)return poison(p,r==LIE_INVALID?LIE_BACKEND_FAILED:r,e,"Cannot retire completed original GDN pinned tables");
-        p->table_host[i]=(lie_cuda_span){0};
+        p->round.table_host[i]=(lie_cuda_span){0};
     }
     return LIE_OK;
 }
 static lie_status retire_tables(lie_cuda_gdn_cycle *p,lie_error *e) {
     lie_status r=retire_table_hosts(p,e);if(r!=LIE_OK || !p->table_factory.acquire)return r;
-    for(unsigned i=LIE_GDN_CYCLE_FIELD_COUNT;i-->LIE_GDN_CYCLE_INTEGERS;)if(p->fields.buffers[i].data) {
-        p->factory_active=1;r=p->table_factory.retire_device(p->table_factory.context,(lie_cuda_gdn_cycle_field)i,p->fields.buffers[i],e);p->factory_active=0;
+    for(unsigned i=LIE_GDN_CYCLE_FIELD_COUNT;i-->LIE_GDN_CYCLE_INTEGERS;)if(p->round.fields.buffers[i].data) {
+        p->factory_active=1;r=p->table_factory.retire_device(p->table_factory.context,(lie_cuda_gdn_cycle_field)i,p->round.fields.buffers[i],e);p->factory_active=0;
         if(r!=LIE_OK)return poison(p,r==LIE_INVALID?LIE_BACKEND_FAILED:r,e,"Cannot retire completed original GDN DEVICE tables");
-        p->fields.buffers[i]=(lie_cuda_span){0};
+        p->round.fields.buffers[i]=(lie_cuda_span){0};
     }
     return LIE_OK;
 }
 lie_status lie_cuda_gdn_cycle_begin(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,lie_cuda_span states,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
-    if(p->phase!=LIE_GDN_CYCLE_IDLE || s.phase!=LIE_PENDING_ACTIVE || s.layers_attempted || s.cancelled ||
+    if(p->round.phase!=LIE_GDN_CYCLE_IDLE || s.phase!=LIE_PENDING_ACTIVE || s.layers_attempted || s.cancelled ||
        t.owner!=p->core || t.generation!=s.generation)
         return fail(e,LIE_INVALID,"GDN cycle cannot bind this core cohort");
     uint64_t bytes=(uint64_t)s.streams*sizeof(lie_cuda_gdn_pending_state),meta=(uint64_t)p->options.layers*sizeof(lie_cuda_span);
@@ -271,18 +271,18 @@ lie_status lie_cuda_gdn_cycle_begin(lie_cuda_gdn_cycle *p,lie_pending_rows_ticke
                 return fail(e,LIE_INVALID,"GDN cycle contexts or layers share mutable committed state");
         }
     }
-    r=lie_cuda_gdn_pending_bind(p->binding,t,states,&p->tables,e);if(r!=LIE_OK)return r;
-    p->ticket=t;p->phase=LIE_GDN_CYCLE_ACTIVE;p->same_guard=1;p->common_guard=(lie_cuda_span){0};
+    r=lie_cuda_gdn_pending_bind(p->round.binding,t,states,&p->round.tables,e);if(r!=LIE_OK)return r;
+    p->round.ticket=t;p->round.phase=LIE_GDN_CYCLE_ACTIVE;p->round.same_guard=1;p->round.common_guard=(lie_cuda_span){0};
     if(p->table_factory.acquire) {
-        r=upload_table(p,LIE_GDN_CYCLE_INTEGERS,p->tables.integers,e);if(r!=LIE_OK)return r;
-        return upload_table(p,LIE_GDN_CYCLE_POINTERS,p->tables.pointers,e);
+        r=upload_table(p,LIE_GDN_CYCLE_INTEGERS,p->round.tables.integers,e);if(r!=LIE_OK)return r;
+        return upload_table(p,LIE_GDN_CYCLE_POINTERS,p->round.tables.pointers,e);
     }
-    memcpy(p->host,p->tables.integers.data,(size_t)p->tables.integers.bytes);
-    memcpy((char *)p->host+pointer_offset(p),p->tables.pointers.data,(size_t)p->tables.pointers.bytes);
-    r=cuda_result(p,cudaMemcpyAsync(span(p,LIE_GDN_CYCLE_INTEGERS,0,p->tables.integers.bytes).data,p->host,
-        (size_t)p->tables.integers.bytes,cudaMemcpyHostToDevice,p->stream),e);if(r!=LIE_OK)return r;
-    return cuda_result(p,cudaMemcpyAsync(span(p,LIE_GDN_CYCLE_POINTERS,0,p->tables.pointers.bytes).data,
-        (char *)p->host+pointer_offset(p),(size_t)p->tables.pointers.bytes,cudaMemcpyHostToDevice,p->stream),e);
+    memcpy(p->round.host,p->round.tables.integers.data,(size_t)p->round.tables.integers.bytes);
+    memcpy((char *)p->round.host+pointer_offset(p),p->round.tables.pointers.data,(size_t)p->round.tables.pointers.bytes);
+    r=cuda_result(p,cudaMemcpyAsync(span(p,LIE_GDN_CYCLE_INTEGERS,0,p->round.tables.integers.bytes).data,p->round.host,
+        (size_t)p->round.tables.integers.bytes,cudaMemcpyHostToDevice,p->stream),e);if(r!=LIE_OK)return r;
+    return cuda_result(p,cudaMemcpyAsync(span(p,LIE_GDN_CYCLE_POINTERS,0,p->round.tables.pointers.bytes).data,
+        (char *)p->round.host+pointer_offset(p),(size_t)p->round.tables.pointers.bytes,cudaMemcpyHostToDevice,p->stream),e);
 }
 static lie_status layer(lie_cuda_gdn_cycle *p,uint32_t li,const lie_cuda_gdn_cycle_weights *w,
                         lie_cuda_gdn_round_args *out,lie_error *e) {
@@ -290,7 +290,7 @@ static lie_status layer(lie_cuda_gdn_cycle *p,uint32_t li,const lie_cuda_gdn_cyc
        storage_overlap(p,w,sizeof(*w)) || state_overlap(p,w,sizeof(*w)) ||
        overlap(w,sizeof(*w),out,sizeof(*out)))
         return fail(e,LIE_INVALID,"Invalid GDN cycle HOST weight descriptor");
-    const lie_cuda_gdn_tables_info *info=&p->tables.info;
+    const lie_cuda_gdn_tables_info *info=&p->round.tables.info;
     uint32_t rows=info->rows,n=info->streams;uint64_t index=(uint64_t)info->current_parity*p->options.layers+li;
     lie_cuda_gdn_round_args a={.abi_version=LIE_CUDA_GDN_ROUND_ABI,.struct_bytes=sizeof(a)};
     a.front=(lie_cuda_gdn_io_args){.abi_version=1,.struct_bytes=sizeof(a.front),.kind=LIE_GDN_IO_FRONT,.rows=rows,
@@ -300,7 +300,7 @@ static lie_status layer(lie_cuda_gdn_cycle *p,uint32_t li,const lie_cuda_gdn_cyc
     a.tree=(lie_cuda_gdn_tree_args){.abi_version=1,.struct_bytes=sizeof(a.tree),.nodes=rows,.streams=n,
         .max_rows=info->max_rows,.hk=p->nk,.hv=p->nv,.dv=128,.key_type=LIE_GDN_TREE_F32,.table_mode=1,
         .launch=p->tree_launch,.stream=p->stream};
-    if(info->folds) {a.tree.pending_nodes=p->tables.args->saved_nodes;a.tree.pending_width=info->width;
+    if(info->folds) {a.tree.pending_nodes=p->round.tables.args->saved_nodes;a.tree.pending_width=info->width;
         a.tree.pending_row_stride=info->width;a.tree.pending_count_stride=1;}
     lie_cuda_gdn_io_sizes f,b;lie_cuda_gdn_tree_sizes z;
     lie_status r=lie_cuda_gdn_io_layout(&a.front,&f,e);if(r!=LIE_OK)return r;
@@ -337,8 +337,8 @@ static lie_status layer(lie_cuda_gdn_cycle *p,uint32_t li,const lie_cuda_gdn_cyc
         tp[LIE_GDN_TREE_PENDING_ROWS]=span(p,LIE_GDN_CYCLE_INTEGERS,info->held*4u,z.bytes[LIE_GDN_TREE_PENDING_ROWS]);
         tp[LIE_GDN_TREE_PENDING_COUNTS]=span(p,LIE_GDN_CYCLE_INTEGERS,info->counts*4u,z.bytes[LIE_GDN_TREE_PENDING_COUNTS]);
     }
-    a.front.conv_loans=(lie_cuda_span){(lie_cuda_span *)p->tables.convolution.data+(uint64_t)li*n,(uint64_t)n*sizeof(lie_cuda_span)};
-    a.tree.state_loans=(lie_cuda_span){(lie_cuda_span *)p->tables.recurrent.data+(uint64_t)li*n,(uint64_t)n*sizeof(lie_cuda_span)};
+    a.front.conv_loans=(lie_cuda_span){(lie_cuda_span *)p->round.tables.convolution.data+(uint64_t)li*n,(uint64_t)n*sizeof(lie_cuda_span)};
+    a.tree.state_loans=(lie_cuda_span){(lie_cuda_span *)p->round.tables.recurrent.data+(uint64_t)li*n,(uint64_t)n*sizeof(lie_cuda_span)};
     r=p->factory.acquire?lie_cuda_gdn_round_factory_validate(&a,e):lie_cuda_gdn_round_validate(&a,e);
     if(r==LIE_OK)*out=a;
     return r;
@@ -346,7 +346,7 @@ static lie_status layer(lie_cuda_gdn_cycle *p,uint32_t li,const lie_cuda_gdn_cyc
 lie_status lie_cuda_gdn_cycle_layer(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,uint32_t li,
                                    const lie_cuda_gdn_cycle_weights *w,lie_cuda_gdn_round_args *out,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
-    if(!ticket(p,t) || p->phase!=LIE_GDN_CYCLE_ACTIVE || s.phase!=LIE_PENDING_ACTIVE ||
+    if(!ticket(p,t) || p->round.phase!=LIE_GDN_CYCLE_ACTIVE || s.phase!=LIE_PENDING_ACTIVE ||
        li!=s.layers_attempted || li>=p->options.layers || !loan(out,sizeof(*out),_Alignof(lie_cuda_gdn_round_args)) ||
        internal(p,out,sizeof(*out)) || storage_overlap(p,out,sizeof(*out)) ||
        state_overlap(p,out,sizeof(*out)))
@@ -356,22 +356,22 @@ lie_status lie_cuda_gdn_cycle_layer(lie_cuda_gdn_cycle *p,lie_pending_rows_ticke
 }
 static int exact(lie_cuda_span a,lie_cuda_span b) {return a.data==b.data && a.bytes==b.bytes;}
 static lie_status retire_y(lie_cuda_gdn_cycle *p,lie_error *e) {
-    p->factory_active=1;lie_status r=p->factory.retire(p->factory.context,p->temporary_y,e);p->factory_active=0;
-    if(r==LIE_OK)p->temporary_y=(lie_cuda_span){0};
+    p->factory_active=1;lie_status r=p->factory.retire(p->factory.context,p->round.temporary_y,e);p->factory_active=0;
+    if(r==LIE_OK)p->round.temporary_y=(lie_cuda_span){0};
     return r;
 }
 static lie_status factory_run(lie_cuda_gdn_cycle *p,const lie_cuda_gdn_round_args *a,lie_cuda_span guard,lie_error *e) {
     lie_status r=guard.data?lie_cuda_gdn_io_guard_enqueue(&a->front,guard,e):lie_cuda_gdn_io_enqueue(&a->front,e);
     if(r!=LIE_OK)return r;
     uint64_t bytes=(uint64_t)a->front.rows*p->nv*128u*2u;
-    p->factory_active=1;r=p->factory.acquire(p->factory.context,bytes,&p->temporary_y,e);p->factory_active=0;
+    p->factory_active=1;r=p->factory.acquire(p->factory.context,bytes,&p->round.temporary_y,e);p->factory_active=0;
     if(r!=LIE_OK)return r;
-    lie_cuda_span y=p->temporary_y;
+    lie_cuda_span y=p->round.temporary_y;
     if(y.bytes<bytes || !loan(y.data,y.bytes,2u) || internal(p,y.data,y.bytes) || state_overlap(p,y.data,y.bytes) ||
        overlap(y.data,y.bytes,a,sizeof(*a)) || overlap(y.data,y.bytes,guard.data,guard.bytes))
         return fail(e,LIE_INVALID,"Invalid original GDN factory Y loan");
     for(unsigned i=0;i<LIE_GDN_CYCLE_FIELD_COUNT;++i)
-        if(overlap(y.data,y.bytes,p->fields.buffers[i].data,p->fields.buffers[i].bytes))
+        if(overlap(y.data,y.bytes,p->round.fields.buffers[i].data,p->round.fields.buffers[i].bytes))
             return fail(e,LIE_INVALID,"Original GDN factory Y overlaps a complete retained field");
     for(unsigned i=0;i<LIE_GDN_IO_BUFFER_COUNT;++i)
         if(overlap(y.data,y.bytes,a->front.buffers[i].data,a->front.buffers[i].bytes) ||
@@ -389,7 +389,7 @@ lie_status lie_cuda_gdn_cycle_enqueue(lie_cuda_gdn_cycle *p,lie_pending_rows_tic
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
     if(!loan(a,sizeof(*a),_Alignof(lie_cuda_gdn_round_args)) || internal(p,a,sizeof(*a)) ||
        storage_overlap(p,a,sizeof(*a)) ||
-       !ticket(p,t) || p->phase!=LIE_GDN_CYCLE_ACTIVE || s.phase!=LIE_PENDING_ACTIVE ||
+       !ticket(p,t) || p->round.phase!=LIE_GDN_CYCLE_ACTIVE || s.phase!=LIE_PENDING_ACTIVE ||
        li!=s.layers_attempted || li>=p->options.layers || !scalar(p,guard,1))
         return fail(e,LIE_INVALID,"Invalid GDN cycle numerical submission");
     if(p->factory.acquire)r=guard.data?lie_cuda_gdn_round_factory_guard_validate(a,guard,e):lie_cuda_gdn_round_factory_validate(a,e);
@@ -415,8 +415,8 @@ lie_status lie_cuda_gdn_cycle_enqueue(lie_cuda_gdn_cycle *p,lie_pending_rows_tic
     for(unsigned i=0;i<LIE_GDN_TREE_BUFFER_COUNT;++i)if(!exact(a->tree.buffers[i],canonical.tree.buffers[i]))
         return fail(e,LIE_INVALID,"GDN cycle tree descriptor differs from retained scratch banks");
     r=lie_pending_rows_attempt(p->core,t,li,e);if(r!=LIE_OK)return r;
-    if(!s.layers_attempted)p->common_guard=guard;
-    p->same_guard&=guard.data && exact(guard,p->common_guard);
+    if(!s.layers_attempted)p->round.common_guard=guard;
+    p->round.same_guard&=guard.data && exact(guard,p->round.common_guard);
     if(p->factory.acquire)r=factory_run(p,a,guard,e);
     else r=guard.data?lie_cuda_gdn_round_guard_enqueue(a,guard,e):lie_cuda_gdn_round_enqueue(a,e);
     return r==LIE_OK?r:poison(p,r==LIE_INVALID?LIE_BACKEND_FAILED:r,e,"GDN cycle numerical submission failed; retain loans for drain");
@@ -426,22 +426,22 @@ static lie_status record(lie_cuda_gdn_cycle *p,lie_cuda_span status,lie_error *e
     lie_status r=LIE_OK;
     if(status.data)r=cuda_result(p,cudaMemcpyAsync(status_word(p),status.data,4,cudaMemcpyDeviceToHost,p->stream),e);
     if(r!=LIE_OK)return r;
-    return cuda_result(p,cudaEventRecord(p->event,p->stream),e);
+    return cuda_result(p,cudaEventRecord(p->round.event,p->stream),e);
 }
 lie_status lie_cuda_gdn_cycle_seal(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,lie_cuda_span status,
                                   uint32_t outcome,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
-    if(!ticket(p,t) || p->phase!=LIE_GDN_CYCLE_ACTIVE || s.phase!=LIE_PENDING_ACTIVE || outcome>LIE_PENDING_UNCERTAIN ||
+    if(!ticket(p,t) || p->round.phase!=LIE_GDN_CYCLE_ACTIVE || s.phase!=LIE_PENDING_ACTIVE || outcome>LIE_PENDING_UNCERTAIN ||
        !scalar(p,status,outcome!=LIE_PENDING_EXECUTED) ||
        (outcome==LIE_PENDING_EXECUTED && s.layers_attempted!=p->options.layers) ||
-       (outcome==LIE_PENDING_SUPPRESSED && s.layers_attempted && (!p->same_guard || !exact(status,p->common_guard))))
+       (outcome==LIE_PENDING_SUPPRESSED && s.layers_attempted && (!p->round.same_guard || !exact(status,p->round.common_guard))))
         return fail(e,LIE_INVALID,"Invalid GDN cycle completion frontier");
     r=record(p,status,e);if(r!=LIE_OK)return r;
     r=lie_pending_rows_seal(p->core,t,e);if(r!=LIE_OK)return poison(p,r,e,"Core refused recorded GDN cycle frontier");
-    p->outcome=outcome;p->phase=LIE_GDN_CYCLE_SEALED;return LIE_OK;
+    p->round.outcome=outcome;p->round.phase=LIE_GDN_CYCLE_SEALED;return LIE_OK;
 }
 static lie_status query(lie_cuda_gdn_cycle *p,uint32_t *done,lie_error *e) {
-    cudaError_t ce=cudaEventQuery(p->event);
+    cudaError_t ce=cudaEventQuery(p->round.event);
     if(ce==cudaErrorNotReady){*done=0;return LIE_OK;}
     lie_status r=cuda_result(p,ce,e);if(r==LIE_OK)*done=1;return r;
 }
@@ -449,22 +449,22 @@ lie_status lie_cuda_gdn_cycle_poll(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
     if(!ticket(p,t) || !loan(done,sizeof(*done),_Alignof(uint32_t)) || internal(p,done,sizeof(*done)) ||
        storage_overlap(p,done,sizeof(*done)) || state_overlap(p,done,sizeof(*done)) ||
-       !(p->phase==LIE_GDN_CYCLE_SEALED || p->phase==LIE_GDN_CYCLE_READY))
+       !(p->round.phase==LIE_GDN_CYCLE_SEALED || p->round.phase==LIE_GDN_CYCLE_READY))
         return fail(e,LIE_INVALID,"GDN cycle has no sealed numerical completion");
-    if(p->phase==LIE_GDN_CYCLE_READY){*done=1;return LIE_OK;}
+    if(p->round.phase==LIE_GDN_CYCLE_READY){*done=1;return LIE_OK;}
     uint32_t observed=0;r=query(p,&observed,e);if(r!=LIE_OK)return r;
     if(!observed){*done=0;return LIE_OK;}
-    uint32_t outcome=p->outcome;
+    uint32_t outcome=p->round.outcome;
     if((outcome==LIE_PENDING_EXECUTED && *status_word(p)) ||
        (outcome==LIE_PENDING_SUPPRESSED && s.layers_attempted && !*status_word(p)))outcome=LIE_PENDING_UNCERTAIN;
     r=retire_table_hosts(p,e);if(r!=LIE_OK)return r;
     r=lie_pending_rows_complete(p->core,t,outcome,e);
-    p->phase=r==LIE_OK?LIE_GDN_CYCLE_READY:LIE_GDN_CYCLE_FAILED;*done=1;return r;
+    p->round.phase=r==LIE_OK?LIE_GDN_CYCLE_READY:LIE_GDN_CYCLE_FAILED;*done=1;return r;
 }
 lie_status lie_cuda_gdn_cycle_accept_begin(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,const int32_t *kept,
                                           uint32_t n,lie_cuda_gdn_cycle_commit *out,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
-    if(!ticket(p,t) || p->phase!=LIE_GDN_CYCLE_READY || n!=p->tables.info.streams ||
+    if(!ticket(p,t) || p->round.phase!=LIE_GDN_CYCLE_READY || n!=p->round.tables.info.streams ||
        !loan(kept,(uint64_t)n*4u,_Alignof(int32_t)) || internal(p,kept,(uint64_t)n*4u) ||
        !loan(out,sizeof(*out),_Alignof(lie_cuda_gdn_cycle_commit)) || internal(p,out,sizeof(*out)) ||
        storage_overlap(p,kept,(uint64_t)n*4u) ||
@@ -473,25 +473,25 @@ lie_status lie_cuda_gdn_cycle_accept_begin(lie_cuda_gdn_cycle *p,lie_pending_row
        state_overlap(p,out,sizeof(*out)))
         return fail(e,LIE_INVALID,"Invalid GDN cycle acceptance counts or frontier");
     r=lie_pending_rows_prepare_accept(p->core,t,kept,n,e);if(r!=LIE_OK)return r;
-    memcpy(counts(p),kept,(size_t)n*4u);p->phase=LIE_GDN_CYCLE_ACCEPTING;p->convolution_attempted=0;
+    memcpy(counts(p),kept,(size_t)n*4u);p->round.phase=LIE_GDN_CYCLE_ACCEPTING;p->round.convolution_attempted=0;
     *out=(lie_cuda_gdn_cycle_commit){{counts(p),(uint64_t)n*4u},
         span(p,LIE_GDN_CYCLE_PROJECTION,0,(uint64_t)p->options.layers*p->layout.projection_bytes),
-        span(p,LIE_GDN_CYCLE_POINTERS,p->tables.info.conv*8u,(uint64_t)p->options.layers*n*8u),
-        span(p,LIE_GDN_CYCLE_INTEGERS,p->tables.info.starts*4u,((uint64_t)n+1u)*4u),
-        n,p->options.layers,p->tables.info.rows,p->options.max_rows,p->nk,p->nv};
+        span(p,LIE_GDN_CYCLE_POINTERS,p->round.tables.info.conv*8u,(uint64_t)p->options.layers*n*8u),
+        span(p,LIE_GDN_CYCLE_INTEGERS,p->round.tables.info.starts*4u,((uint64_t)n+1u)*4u),
+        n,p->options.layers,p->round.tables.info.rows,p->options.max_rows,p->nk,p->nv};
     return LIE_OK;
 }
 lie_status lie_cuda_gdn_cycle_accept_convolution(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
-    if(!ticket(p,t) || p->phase!=LIE_GDN_CYCLE_ACCEPTING || s.phase!=LIE_PENDING_COMMITTING || p->convolution_attempted)
+    if(!ticket(p,t) || p->round.phase!=LIE_GDN_CYCLE_ACCEPTING || s.phase!=LIE_PENDING_COMMITTING || p->round.convolution_attempted)
         return fail(e,LIE_INVALID,"GDN cycle has no unsubmitted admitted convolution commit");
-    const lie_cuda_gdn_tables_info *info=&p->tables.info;
+    const lie_cuda_gdn_tables_info *info=&p->round.tables.info;
     uint32_t n=info->streams,c=(2u*p->nk+p->nv)*128u,pw=c+p->nv*128u+2u*p->nv;
     lie_cuda_window_shift_args a={.abi_version=1,.struct_bytes=sizeof(a),.layers=p->options.layers,.streams=n,
         .rows=info->rows,.max_rows=p->options.max_rows,.channels=c,.taps=3,.row_stride=pw,
         .layer_stride=p->layout.projection_bytes/2u,.launch=p->window_launch,.stream=p->stream,
-        .window_loans=p->tables.convolution,.kept={counts(p),(uint64_t)n*4u},
-        .starts={(int32_t *)p->tables.integers.data+info->starts,((uint64_t)n+1u)*4u}};
+        .window_loans=p->round.tables.convolution,.kept={counts(p),(uint64_t)n*4u},
+        .starts={(int32_t *)p->round.tables.integers.data+info->starts,((uint64_t)n+1u)*4u}};
     a.buffers[LIE_WINDOW_SHIFT_NEW]=span(p,LIE_GDN_CYCLE_PROJECTION,0,(uint64_t)p->options.layers*p->layout.projection_bytes);
     a.buffers[LIE_WINDOW_SHIFT_TABLE]=span(p,LIE_GDN_CYCLE_POINTERS,info->conv*8u,(uint64_t)p->options.layers*n*8u);
     /* Factory counts stay genuinely absent until after complete preflight. */
@@ -502,7 +502,7 @@ lie_status lie_cuda_gdn_cycle_accept_convolution(lie_cuda_gdn_cycle *p,lie_pendi
         lie_cuda_window_shift_validate(&a,&sizes,e);if(r!=LIE_OK)return r;
     /* Original Tables remain sealed through retirement. Acceptance counts
      * have their own bounded slice, reused only after the second event retires. */
-    p->convolution_attempted=1;
+    p->round.convolution_attempted=1;
     if(p->table_factory.acquire) {
         r=upload_table(p,LIE_GDN_CYCLE_COMMIT_COUNTS,(lie_cuda_span){counts(p),(uint64_t)n*4u},e);
         a.buffers[LIE_WINDOW_SHIFT_COUNTS]=span(p,LIE_GDN_CYCLE_COMMIT_COUNTS,0,(uint64_t)n*4u);
@@ -515,54 +515,54 @@ lie_status lie_cuda_gdn_cycle_accept_convolution(lie_cuda_gdn_cycle *p,lie_pendi
 }
 lie_status lie_cuda_gdn_cycle_accept_seal(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,lie_cuda_span status,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
-    if(!ticket(p,t) || p->phase!=LIE_GDN_CYCLE_ACCEPTING || s.phase!=LIE_PENDING_COMMITTING || !scalar(p,status,0))
+    if(!ticket(p,t) || p->round.phase!=LIE_GDN_CYCLE_ACCEPTING || s.phase!=LIE_PENDING_COMMITTING || !scalar(p,status,0))
         return fail(e,LIE_INVALID,"Invalid GDN cycle acceptance completion");
-    r=record(p,status,e);if(r!=LIE_OK)return r;p->phase=LIE_GDN_CYCLE_ACCEPT_SEALED;return LIE_OK;
+    r=record(p,status,e);if(r!=LIE_OK)return r;p->round.phase=LIE_GDN_CYCLE_ACCEPT_SEALED;return LIE_OK;
 }
 lie_status lie_cuda_gdn_cycle_accept_poll(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,uint32_t *done,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
-    if(!ticket(p,t) || p->phase!=LIE_GDN_CYCLE_ACCEPT_SEALED || !loan(done,sizeof(*done),_Alignof(uint32_t)) || internal(p,done,sizeof(*done)) ||
+    if(!ticket(p,t) || p->round.phase!=LIE_GDN_CYCLE_ACCEPT_SEALED || !loan(done,sizeof(*done),_Alignof(uint32_t)) || internal(p,done,sizeof(*done)) ||
        storage_overlap(p,done,sizeof(*done)) || state_overlap(p,done,sizeof(*done)))
         return fail(e,LIE_INVALID,"GDN cycle has no sealed acceptance completion");
     uint32_t observed=0;r=query(p,&observed,e);if(r!=LIE_OK)return r;
     if(!observed){*done=0;return LIE_OK;}
     r=retire_tables(p,e);if(r!=LIE_OK)return r;
     r=lie_pending_rows_finish_accept(p->core,t,*status_word(p)==0,e);
-    p->phase=r==LIE_OK?LIE_GDN_CYCLE_IDLE:LIE_GDN_CYCLE_FAILED;*done=1;return r;
+    p->round.phase=r==LIE_OK?LIE_GDN_CYCLE_IDLE:LIE_GDN_CYCLE_FAILED;*done=1;return r;
 }
 lie_status lie_cuda_gdn_cycle_discard(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,0,&s,e);if(r!=LIE_OK)return r;
-    if(!ticket(p,t) || p->phase!=LIE_GDN_CYCLE_READY)return fail(e,LIE_INVALID,"GDN cycle is not ready for discard");
+    if(!ticket(p,t) || p->round.phase!=LIE_GDN_CYCLE_READY)return fail(e,LIE_INVALID,"GDN cycle is not ready for discard");
     r=retire_tables(p,e);if(r!=LIE_OK)return r;
-    r=lie_pending_rows_discard(p->core,t,e);if(r==LIE_OK)p->phase=LIE_GDN_CYCLE_IDLE;return r;
+    r=lie_pending_rows_discard(p->core,t,e);if(r==LIE_OK)p->round.phase=LIE_GDN_CYCLE_IDLE;return r;
 }
 lie_status lie_cuda_gdn_cycle_abort(lie_cuda_gdn_cycle *p,lie_pending_rows_ticket t,lie_error *e) {
     lie_pending_rows_status s;lie_status r=check(p,1,&s,e);if(r!=LIE_OK)return r;
     if(t.owner!=p->core || !t.generation || s.generation!=t.generation || s.phase==LIE_PENDING_IDLE)
         return fail(e,LIE_INVALID,"Invalid enclosing-model GDN abort");
-    p->ticket=t;p->phase=LIE_GDN_CYCLE_FAILED;return LIE_OK;
+    p->round.ticket=t;p->round.phase=LIE_GDN_CYCLE_FAILED;return LIE_OK;
 }
 lie_status lie_cuda_gdn_cycle_close(lie_cuda_gdn_cycle **out,lie_error *e) {
     if(!loan(out,sizeof(*out),_Alignof(lie_cuda_gdn_cycle *)))return fail(e,LIE_INVALID,"Missing GDN cycle handle");
     lie_cuda_gdn_cycle *p=*out;if(!p)return LIE_OK;
     lie_pending_rows_status s;lie_status r=check(p,1,&s,e);if(r!=LIE_OK)return r;
     if(internal(p,out,sizeof(*out)) || storage_overlap(p,out,sizeof(*out)) ||
-       (p->phase!=LIE_GDN_CYCLE_IDLE && p->phase!=LIE_GDN_CYCLE_FAILED) ||
-       (p->phase==LIE_GDN_CYCLE_IDLE && p->ticket.generation && s.phase!=LIE_PENDING_IDLE && s.phase!=LIE_PENDING_FAILED))
+       (p->round.phase!=LIE_GDN_CYCLE_IDLE && p->round.phase!=LIE_GDN_CYCLE_FAILED) ||
+       (p->round.phase==LIE_GDN_CYCLE_IDLE && p->round.ticket.generation && s.phase!=LIE_PENDING_IDLE && s.phase!=LIE_PENDING_FAILED))
         return fail(e,LIE_INVALID,"GDN cycle still retains active borrowers");
-    if(p->phase==LIE_GDN_CYCLE_FAILED) {
+    if(p->round.phase==LIE_GDN_CYCLE_FAILED) {
         r=cuda_result(p,cudaStreamSynchronize(p->stream),e);if(r!=LIE_OK)return r;
-        if(p->ticket.generation && s.generation==p->ticket.generation) {
-            if(s.phase==LIE_PENDING_ACTIVE){r=lie_pending_rows_seal(p->core,p->ticket,e);if(r!=LIE_OK)return r;s.phase=LIE_PENDING_SEALED;}
-            if(s.phase==LIE_PENDING_SEALED)r=lie_pending_rows_complete(p->core,p->ticket,LIE_PENDING_UNCERTAIN,e);
-            else if(s.phase==LIE_PENDING_COMMITTING)r=lie_pending_rows_finish_accept(p->core,p->ticket,0,e);
+        if(p->round.ticket.generation && s.generation==p->round.ticket.generation) {
+            if(s.phase==LIE_PENDING_ACTIVE){r=lie_pending_rows_seal(p->core,p->round.ticket,e);if(r!=LIE_OK)return r;s.phase=LIE_PENDING_SEALED;}
+            if(s.phase==LIE_PENDING_SEALED)r=lie_pending_rows_complete(p->core,p->round.ticket,LIE_PENDING_UNCERTAIN,e);
+            else if(s.phase==LIE_PENDING_COMMITTING)r=lie_pending_rows_finish_accept(p->core,p->round.ticket,0,e);
             if(r!=LIE_OK && r!=LIE_BACKEND_FAILED)return r;
         }
     }
-    if(p->temporary_y.data) {r=retire_y(p,e);if(r!=LIE_OK)return poison(p,r,e,"Cannot retire failed original GDN Y loan");}
+    if(p->round.temporary_y.data) {r=retire_y(p,e);if(r!=LIE_OK)return poison(p,r,e,"Cannot retire failed original GDN Y loan");}
     r=retire_tables(p,e);if(r!=LIE_OK)return r;
-    if(p->host){r=cuda_result(p,cudaFreeHost(p->host),e);if(r!=LIE_OK)return r;p->host=NULL;}
-    if(p->event){r=cuda_result(p,cudaEventDestroy(p->event),e);if(r!=LIE_OK)return r;p->event=NULL;}
-    r=lie_cuda_gdn_pending_close(&p->binding,e);if(r!=LIE_OK)return r;
+    if(p->round.host){r=cuda_result(p,cudaFreeHost(p->round.host),e);if(r!=LIE_OK)return r;p->round.host=NULL;}
+    if(p->round.event){r=cuda_result(p,cudaEventDestroy(p->round.event),e);if(r!=LIE_OK)return r;p->round.event=NULL;}
+    r=lie_cuda_gdn_pending_close(&p->round.binding,e);if(r!=LIE_OK)return r;
     free(p);*out=NULL;return LIE_OK;
 }

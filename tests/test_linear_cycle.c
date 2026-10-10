@@ -147,10 +147,10 @@ static void cohort(void) {
         lie_status r=split?lie_cuda_linear_cycle_pre_moe_enqueue(&a,f.cycle,f.ticket,0,NULL,NULL,0,host(&f.guard,4),&e):
             lie_cuda_linear_cycle_enqueue(&a,f.cycle,f.ticket,0,NULL,NULL,0,host(&f.guard,4),&out,&e);
         assert(r==LIE_BACKEND_FAILED && trace_calls==stage && !memcmp(&out,&sentinel,sizeof(out)));
-        if(f.cycle->phase==LIE_GDN_CYCLE_ACTIVE) {
+        if(f.cycle->round.phase==LIE_GDN_CYCLE_ACTIVE) {
             assert(lie_cuda_gdn_cycle_seal(f.cycle,f.ticket,(lie_cuda_span){0},LIE_PENDING_UNCERTAIN,&e)==LIE_OK);
             uint32_t done=0;assert(lie_cuda_gdn_cycle_poll(f.cycle,f.ticket,&done,&e)==LIE_BACKEND_FAILED && done);
-        } else assert(f.cycle->phase==LIE_GDN_CYCLE_FAILED);
+        } else assert(f.cycle->round.phase==LIE_GDN_CYCLE_FAILED);
         destroy(&f);
     }
     create(&f,24);begin(&f,0);numerical_calls=0;fail_stage=UINT_MAX;
@@ -211,7 +211,7 @@ int main(int argc,char **argv) {
         assert(trace_calls==stage && !memcmp(&result,&sentinel,sizeof(result)) && status(&f).layers_attempted==(stage>=3));
         /* Failure never fabricates a successful model frontier. Drain/poison
          * the real owner; retained loans remain alive through retirement. */
-        if(f.cycle->phase==LIE_GDN_CYCLE_ACTIVE) {
+        if(f.cycle->round.phase==LIE_GDN_CYCLE_ACTIVE) {
             assert(lie_cuda_gdn_cycle_seal(f.cycle,f.ticket,(lie_cuda_span){0},LIE_PENDING_UNCERTAIN,NULL)==LIE_OK);
             unsigned done=0;assert(lie_cuda_gdn_cycle_poll(f.cycle,f.ticket,&done,NULL)==LIE_BACKEND_FAILED && done);
         }

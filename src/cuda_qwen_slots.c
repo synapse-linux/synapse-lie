@@ -157,10 +157,10 @@ lie_status lie_cuda_qwen_slots_close(lie_cuda_qwen_slots **handle,lie_error *e) 
     lie_cuda_qwen_slots *p=*handle;if(!p)return LIE_OK;lie_status r=check(p,1,e);if(r!=LIE_OK)return r;
     if(!destination(p,handle,sizeof(*handle),_Alignof(lie_cuda_qwen_slots *)) || p->holds)
         return fail(e,LIE_INVALID,"Original slots retain consumers or an overlapping handle");
-    if(p->gdn && p->gdn->cycle && p->gdn->cycle->phase!=LIE_GDN_CYCLE_IDLE && p->gdn->cycle->phase!=LIE_GDN_CYCLE_FAILED)
+    if(p->gdn && p->gdn->cycle && p->gdn->cycle->round.phase!=LIE_GDN_CYCLE_IDLE && p->gdn->cycle->round.phase!=LIE_GDN_CYCLE_FAILED)
         return fail(e,LIE_INVALID,"Original slots retain an active GDN frontier");
     /* The core can be begun before the DEVICE cycle; refuse it too. */
-    if(p->gdn && p->gdn->core && (!p->gdn->cycle || p->gdn->cycle->phase==LIE_GDN_CYCLE_IDLE)) {
+    if(p->gdn && p->gdn->core && (!p->gdn->cycle || p->gdn->cycle->round.phase==LIE_GDN_CYCLE_IDLE)) {
         lie_pending_rows_status st;r=lie_pending_rows_snapshot(p->gdn->core,&st,e);if(r!=LIE_OK)return r;
         if(st.phase!=LIE_PENDING_IDLE && st.phase!=LIE_PENDING_FAILED)return fail(e,LIE_INVALID,"Original slots retain an active pending core");
     }
