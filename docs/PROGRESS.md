@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Patched-source scheduling audit — 2026-10-10
+
+The current MLX cold loader has the pinned two-layer event/queue/prepare/drop
+order at source level. The C17 prompt policy also matches the pinned
+pass-limit, ordering, fill-guard, ending-row and forecast decisions. Neither
+review qualifies installed weight bytes, multi-request execution or startup
+memory peak, so the active 1:1 checklist remains 29 checked and 21 open.
+
+One selected decode difference remains: patched Python can enqueue the next
+round after it submits commit and advances HOST State, while the collective C
+owner waits for a second checked completion before publishing those positions.
+The roadmap now spells out the per-round loan/fault ownership needed to remove
+that delay without discarding the reactive completion path. This is a source
+finding, not an attributed performance measurement. No build, test or GPU run
+was performed in this audit, following the requested conversion-first order.
+
 ## Direct per-State GDN/PLE window shifts — 2026-10-10
 
 Collective decode and prompt commits, interior GDN cuts and kept-point PLE

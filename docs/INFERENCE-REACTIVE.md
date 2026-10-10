@@ -36,6 +36,16 @@ every individual window; the kernel still runs on the same inference queue
 and retains its State/source loans through completion. It does not change the
 reactive completion frontier or establish a measured latency gain.
 
+For decode, the pinned Python round can queue its successor after submitting
+commit and advancing HOST State. The C collective currently publishes those
+positions only after its second completion and GDN acceptance retirement.
+To preserve reactive fault handling while matching the original queueing,
+each outstanding round needs its own GDN ticket, pending table/count loans and
+fault result until the FD-driven retirement. The next round may then reuse the
+ordered CUDA stream without overwriting the prior round's ownership. This
+remains an implementation and measurement task; simply skipping the event is
+not a valid lifetime change.
+
 ## Actual pending-model equality passes; C1 rates measured without causal isolation
 
 The C17 state/session/execution/shared-generator path now passes the actual

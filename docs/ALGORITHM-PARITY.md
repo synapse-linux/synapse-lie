@@ -36,6 +36,19 @@ When another box changes, add its commit and remaining gate here in the same
 work turn and report the change to the owner. A documentation-only status edit
 does not count as a completed conversion step.
 
+Source audit after `6204e1a1` (no new checkbox): patched `weights.load` and
+native `lie_cuda_qwen_weights_load_native` both calibrate the HC norm before
+the embedding/layer loop, wait for the oldest event when two layer submissions
+are outstanding, queue the current and following layer separately, prepare
+the current layer, record its event, drop its read-ahead names, release shard
+pages and empty the allocator cache every eighth layer. The installed packed
+bytes, actual overlap and memory peak remain unqualified. Patched
+`MultiDecoder._pass_rows/_order/_pieces/_note_passed/_read_ahead` and C17
+`prompt_policy` plus the collective caller use the same 2048-row live cap,
+128-row minimum, overdue/background/remaining-row order, 16-ending cap,
+passed counter and next-piece forecast. Multi-request execution remains open.
+Neither source review changes the 29/21 count.
+
 This short list is the working gate for the pinned patched MLX model on one
 Spark GPU, physical text IDs, five-stream collective AR, affine4/group32,
 SSD PLE, KV8 and no drafting. The detailed historical receipts below do not
@@ -403,6 +416,16 @@ and the text frontend on their separate tracks.
   using the GDN owner's checked pinned result while retaining the bridge's
   event/FD wake and the post-commit frontier. Current-build and timing effects
   remain unmeasured.
+
+For that decode frontier, the next implementation steps are explicit: retain
+each submitted round's GDN ticket, pending table/count loans and fault result
+independently of the next round's buffers; publish accepted HOST positions and
+PLE history in the original enqueue order; allow the next round to use the
+same CUDA queue while the previous commit is pending; then retire each round
+through the existing reactive completion/FD and prove cancellation and fault
+propagation. Removing the event alone would leave borrowed State and pending
+rows without a checked lifetime. These steps are still open and are not a
+measured explanation of the C1 decode gap.
 
 
 ## Confirmed patched MLX baseline and completion checklist — 2026-10-09
