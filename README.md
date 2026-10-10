@@ -18,7 +18,9 @@ retirement. A second GDN cycle now owns separate controls, event and table
 loans. After queuing the accepted commit, the collective may start the next
 round on that second cycle while the first result remains owned; two completion
 bridges feed one reactive FD. The active [1:1 roadmap](docs/ALGORITHM-PARITY.md)
-records **40 checked, 21 open** source and qualification items. The current
+records **40 checked, 21 open** source and qualification items, with all open
+steps listed at the top. Its last checkbox update was `f9dbaa9b` on
+2026-10-10; the later HC packed-FMA trial was rejected. The current
 selected inference source builds as native CUDA `synapse-lie-bench` on `.158`,
 and five focused HOST ownership tests pass in ordinary and ASan/UBSan builds.
 The build receipt alone contains no original-weight, GPU fault or throughput result.

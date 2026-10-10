@@ -12,6 +12,44 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
+Last checkbox update: **2026-10-10, `f9dbaa9b`** — C1 decode publication,
+timing update and prompt join source order. The subsequent HC packed-FMA trial
+in `556172f0` was rejected and changed **no checkbox**. The count is a count
+of scoped items, not a claim that the engine is 40/61 algorithmically complete.
+The detailed checked/open criteria are in the active checklist below. This
+compact view names every open item so the remaining work is visible without
+searching the historical record:
+
+| # | Open item | Evidence needed to close it |
+| --- | --- | --- |
+| 1 | Installed affine4 weights | Compare packed bytes and parameter offsets with pinned cold load. |
+| 2 | Cold load and read-ahead | Confirm calibration, two-layer scheduling, HC residence and memory peak. |
+| 3 | C1 prompt scheduling | Compare admission, fill, pass/order/end cap and forecast with multiple requests. |
+| 4 | Queued GDN failure | Qualify dependent successor, cancel, checked close and resource retirement. |
+| 5 | GDN prompt cuts | Compare interior cuts, snapshots, banks and convolution windows on GPU. |
+| 6 | GDN wait/rejoin | Compare replay, kept rows, prefix acceptance and retirement in mixed rounds. |
+| 7 | HC prefill | Verify generated arithmetic and values for ordinary, fused and tiled rows. |
+| 8 | HC decode | Match generated shared/register payload and selected specialization. |
+| 9 | QMM | Verify group sums, slice reductions and projection values on more inputs. |
+| 10 | QSA | Verify generated reductions, selected blocks and sparse values at high context. |
+| 11 | KV cache | Compare position/commit transitions in mixed and long-context runs. |
+| 12 | SSD PLE reads | Qualify overlap, short reads, cancellation and pinned-buffer lifetime. |
+| 13 | PLE rollback | Compare tail/history, kept-point reuse and asynchronous mixed-stream ownership. |
+| 14 | Final projection | Compare mixer/head boundaries and greedy/stochastic outcomes beyond C1. |
+| 15 | Grammar/logprobs | Verify masked IDs, accepted probabilities, emission and failure retirement. |
+| 16 | GPU memory pressure | Qualify waiting/resume, newest-request error and complete retirement. |
+| 17 | Prefix reuse | Compare restored State/cache/logits/IDs and failed fork/copy cleanup. |
+| 18 | Additional inputs | Compare intermediate State/logits/IDs on prepared and concurrent mixed inputs. |
+| 19 | Near 256K | Compare intermediate State/logits/IDs near 262144 tokens. |
+| 20 | GPU faults | Qualify numerical faults, cancellation and lease/resource retirement. |
+| 21 | Repeated performance | Compare storage-matched prefill/decode through 256K after correctness gates. |
+
+The next source-first work is the cold-load and multi-request C1 decision
+review, followed by HC decode generated-path matching. GPU fault, value and
+performance gates remain separate. Whenever a box below is checked, update
+this compact view, count, commit reference and `docs/PROGRESS.md` in the same
+commit, then report the change to the owner.
+
 The current selected inference source now builds as native CUDA
 `synapse-lie-bench` on `.158` at SM 12.1 after the serial field fixes in
 `2698a2dd`. The supervised incremental build exited 0, and five focused HOST
@@ -76,7 +114,7 @@ runtime qualifications still open):
 
 | Commit | Checked item | Remaining gate |
 | --- | --- | --- |
-| Current source checkpoint | C1 decode publication, timing update and prompt join order in the comparison client | Multi-request GPU witness, matched scheduling choices and timing |
+| `f9dbaa9b` | C1 decode publication, timing update and prompt join order in the comparison client | Multi-request GPU witness, matched scheduling choices and timing |
 | `2698a2dd` | Native selected CUDA benchmark build and focused HOST CTest/ASan/UBSan | Original-weight values, GPU faults, HTTP protocol and matched performance |
 | Source review after `621288b6` | Interior kept-point snapshot, prefix fork/copy and MTP resume source order | Current-build successful reuse, mixed resume, cancellation and numerical values |
 | `621288b6` | Source ownership for old GDN failure, dependent successor, cancel and retryable checked close | Current-build GPU fault injection, loan/FD retirement and numerical outcomes |

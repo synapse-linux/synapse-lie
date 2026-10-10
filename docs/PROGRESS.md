@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+The current [1:1 roadmap and all 21 open items](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10)
+are at the top of the parity document. **40 scoped items are checked; 21 are
+open.** The last checkbox changed in `f9dbaa9b` on 2026-10-10. The later
+HC packed-FMA experiment was rejected, so it did not change the count.
+
 ## HC decode packed-FMA experiment rejected — 2026-10-10
 
 The pinned TensorFold HC decode PTX uses `fma.rn.f32x2` for adjacent F32
