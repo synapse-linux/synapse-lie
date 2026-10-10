@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## File-by-file patched source conversion — 2026-10-10
+
+`qwen4_exp/cuda/prompt_plan.py` now has both selected functions mapped to the
+existing C17 capacity and prompt-policy owners. `src/prompt_policy.c` applies
+integer truncation before 64-row grouping in `pass_limit`, matching the pinned
+Python order at floating-point boundaries. This is source correspondence only;
+no build, test or GPU run was performed under the owner's conversion freeze.
+
 ## Selected prompt segment and PLE-plane source ledger — 2026-10-10
 
 The [prompt staging ledger](PROMPT-STAGE-SOURCE.md) now maps segment offsets,

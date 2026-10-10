@@ -23,7 +23,10 @@ lie_status lie_prompt_policy_limit(const lie_prompt_policy_options *o,const lie_
     if(!isfinite(denominator) || denominator<=0)return fail(e,"Prompt share timing is outside the finite range");
     double ratio=t->round_seconds/denominator;
     if(!isfinite(ratio))return fail(e,"Prompt share row estimate is outside the finite range");
-    double chosen=floor(ratio/64)*64;
+    /* Python first applies int(ratio), then integer // 64. Dividing the
+     * floating ratio by 64 first can round up across an exact 64-row edge. */
+    if(ratio>=(double)UINT64_MAX) {*out=limit;return LIE_OK;}
+    uint64_t chosen=((uint64_t)ratio/64u)*64u;
     if(chosen<o->minimum)chosen=o->minimum;
     *out=chosen>=limit?limit:(uint32_t)chosen;return LIE_OK;
 }
