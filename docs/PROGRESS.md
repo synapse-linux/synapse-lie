@@ -9675,4 +9675,8 @@ and also copied to the local evidence bundle. The generic `KyojinCandidate`
 profile keeps score512 disabled pending a corrected `.155` screen. No new GPU
 run occurred; the `.155` host was last confirmed to refuse SSH, and `.157` was
 not used. Source diff and executable hashes are in the local DSA correction
-audit.
+audit. A second, independent CMake build tree now compiles the corrected source
+with the exact saved profile and reproduces the same executable SHA256. This
+removes ambiguity from the historical build directory, whose benchmark path
+was deliberately restored to the defective binary for replay. Performance
+still awaits a reachable `.155` host. [Reproduction receipt](../evidence/glm53-dsa-score512-fix-r1/reproduction-r2.json).

@@ -579,6 +579,14 @@ single-select slab design. The duplicate call is removed in the current source
 and fixed candidate build; the option stays out of the composed profile until
 the corrected candidate is screened.
 
+The corrected candidate has now been rebuilt from the current worktree in a
+separate CMake tree using the exact saved score512 option profile. The fresh
+executable matches the retained corrected binary at SHA256
+`9896d8d9e346817c202fbc44ed8dd852ea0a6ab2f5bafcfb2d5b0180053916d8`.
+This confirms reproducible compilation only. `.155` currently refuses SSH,
+so the corrected 128K workload remains unmeasured; keep score512 out of the
+composed profile until that run is possible. [Fresh-build receipt](../evidence/glm53-dsa-score512-fix-r1/reproduction-r2.json).
+
 ## Connected source candidates awaiting device evaluation
 
 ### Prefill: fuse the KDA chunk preparation
