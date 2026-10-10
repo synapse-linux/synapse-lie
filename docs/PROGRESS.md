@@ -9607,14 +9607,15 @@ frozen plans are retained in the
 [result bundle](../config/glm53-kyojin-mtp-prefix-history-core2k-155-20261010-results.json).
 ### GLM Kyojin fused mHC prefill import — 2026-10-10
 
-Connected an opt-in two-pass fused prefill operator adapted from Kyojin's
-`hc_mix_partials` and `hc_mix_finalize_norm`. It keeps the model's original
+Connected an opt-in fused prefill operator adapted from Kyojin's
+`hc_mix_norm_1pass` and `hc_mix_partials`/`hc_mix_finalize_norm`. It keeps the model's original
 BF16 mHC projection weights and F32 activations, outputs and RMS weights. The
-first pass accumulates projection and flattened residual-square partials; the
-second computes mHC coefficients, collapses the streams, and performs the
-consumer RMS directly. A C17 workspace formula reserves the bounded per-token
-partials. `KyojinCandidate.cmake` selects this path, while generic builds and
-the regular path remain unchanged.
+For one-chunk row plans (including 2K), one CTA per token performs the full
+projection reduction, mHC coefficient generation, stream collapse and
+consumer RMS in one launch, without a global ticket. Smaller batches use the
+two-pass partial/finalize path. The C17 workspace formula reserves bounded
+per-token partials only for that fallback. `KyojinCandidate.cmake` selects
+these paths, while generic builds and regular execution remain unchanged.
 
 The full candidate HIP library, GPU diagnostic executable and
 `synapse-lie-bench` compile. The batch-layout CTest passes in the normal and

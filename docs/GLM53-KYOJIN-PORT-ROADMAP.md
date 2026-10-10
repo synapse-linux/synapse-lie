@@ -14,18 +14,20 @@ do not decide whether a candidate gets a performance run.
 
 ### Active import: fused mHC prefill
 
-LIE now has an opt-in two-pass Kyojin mHC path in `LIE_GLM53_HC_FUSED_PREFILL`.
-The first kernel reduces the original BF16 `hc_*_fn` projection and F32
-residual RMS sums into per-row partials; the second derives coefficients,
-collapses the four streams and applies the consumer's F32 RMS norm. It uses
-LIE-owned buffers and the antirez GGUF weights. The candidate composition
-enables it; the general build and default execution keep it disabled. It
-removes the separate 16K RMS, BF16 projection, coefficient/collapse and 4K RMS
-launches from each attention/FFN mHC site. Its scalar partial projection may
-also lose matrix throughput, so launch reduction alone is not evidence of a
-gain. A focused synthetic GPU A/B fixture reports latency and numerical delta
-without using output agreement as a performance gate. Build and C17 workspace
-layout tests pass; original-model performance has not yet been measured.
+LIE now has an opt-in fused Kyojin mHC path in `LIE_GLM53_HC_FUSED_PREFILL`.
+For one-chunk row plans (including the canonical 2K batch), one CTA per token
+reduces the original BF16 `hc_*_fn` projection and F32 residual RMS sums,
+derives coefficients, collapses the streams and applies the consumer RMS. For
+smaller batches that need several projection chunks, the two-pass partials and
+finalize path avoids grid-wide coordination. Both paths use LIE-owned buffers
+and antirez GGUF weights. The candidate composition enables them; generic
+builds and default execution keep them disabled. The one-pass route removes
+the separate 16K RMS/projection/collapse/4K RMS launches and partial workspace
+for one-chunk batches. Its scalar projection may still lose matrix throughput,
+so launch reduction alone is not evidence of a gain. The synthetic GPU A/B
+fixture reports latency and numerical delta without using output agreement as
+a performance gate. HIP builds and C17 workspace tests pass; original-model
+performance has not yet been measured.
 
 ## Current composed checkpoint: 2K on localhost `.155`
 
@@ -402,7 +404,7 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 | 3 | **Complete DSA prefill at 128K** | Port the query/key tile reuse and bounded score/top-k slab from `dsa_triton.py` and `mla_attn.py`; integrate scoring, selection and sparse attention as one stage. Reuse the existing QK/PV bodies where already equivalent. | Direct top-k is connected and measured: PP +8.04%, total −7.14% in one 128K sample versus exact F32 refinement, with first output difference at token78. The bounded score slab and final task evaluation remain. |
 | 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination, few-query head-wave indexer and short-row projection policy to original weights. Reuse native I8 Q8 readers and keep prefill/decode dispatch independent. | Split-key has a neutral one-shot TG result (+0.31%); wave scoring has a promising +12.00% one-shot TG result with prefill nearly flat. Compose these with the other selected imports before spending another full-model cycle. |
 | 5 | **GLM MTP through the existing LIE ABI** | Source now connects explicit same-GGUF predictor admission, up to three greedy proposals, target verification, accepted-prefix replay, correction/bonus selection, EOS suppression, cancellation-aware publication and added GPU memory reporting. Single-token decode also keeps the predictor frontier aligned. | Host provider contract and fake-GPU session lifecycle fixtures pass under ASan/UBSan; the C17 executor and linked HIP static libraries compile locally. The session fixture checks allocation/close and late allocation cleanup, not GPU state replay. C1 only; prefix transfer unsupported. After the remaining imports are finished, run one grouped integration/device bundle covering stop at frontier/proposal/correction, mismatch at each draft position, full acceptance plus bonus, partial accept, cancellation and context edges; compare AR/MTP rates, drafted/accepted counts, verification work and memory. Correctness/task-quality signals stay diagnostic rather than performance vetoes. |
-| 6 | **Fuse mHC prefill preparation** | Port Kyojin's two-pass projection partials, residual RMS, coefficient generation, stream collapse and consumer RMS into an opt-in original-BF16/F32 path with C17-sized partial storage. | Source and profile wiring compile; C17 layout CTest and ASan/UBSan pass. Synthetic and canonical original-Q2 2K C1 measurements are pending. Output deltas are diagnostic only; keep the candidate selectable regardless of them. |
+| 6 | **Fuse mHC prefill preparation** | Port Kyojin's single-chunk one-pass and multi-chunk two-pass projection reduction, residual RMS, coefficient generation, stream collapse and consumer RMS into an opt-in original-BF16/F32 path. | Both dispatches and the diagnostic fixture compile; C17 layout CTest and ASan/UBSan pass. Synthetic and canonical original-Q2 2K C1 measurements are pending. Output deltas are diagnostic only; keep the candidate selectable regardless of them. |
 | 7 | **One integrated candidate and final evaluation** | Compose the beneficial prefill and decode selections; wire the same provider into existing bench/server paths. Finish integration and task evaluation after the source imports. | Full 2K/8K/16K/32K/64K/128K PP/TG table and graph, plus separately reported task outcomes and MTP results. |
 
 Milestones 1–3 are the prefill track. Milestone 1's matched performance screen

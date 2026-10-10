@@ -26,7 +26,8 @@ int main(void) {
         uint32_t target_cols=(16384u+target-1u)/target;
         uint32_t chunk_cols=((target_cols+255u)/256u)*256u;
         uint32_t chunks=(16384u+chunk_cols-1u)/chunk_cols;
-        CHECK(p.bytes[GB_SCRATCH]>=(size_t)tokens[t]*chunks*25u*4u);
+        size_t hc_partials=chunks>1?(size_t)tokens[t]*chunks*25u*4u:0;
+        CHECK(p.bytes[GB_SCRATCH]>=hc_partials);
 #endif
         if(tokens[t]>16) {
             uint32_t prefix=contexts[c]<2048?contexts[c]:2048;
