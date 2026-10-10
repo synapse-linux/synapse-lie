@@ -3,6 +3,10 @@
 The [GLM Kyojin port roadmap](docs/GLM53-KYOJIN-PORT-ROADMAP.md) now fixes
 the conversion order: connect and complete chunk KDA, finish native IQ2/Q2
 tile reuse, complete long-context DSA, then dedicated decode and GLM MTP.
+Source review finds Kyojin's compact MoE tile-list dispatch already mirrored
+in LIE. The next prefill import is a fused KDA chunk-preparation path; the
+next decode import is the embedded GLM MTP predictor and accepted-prefix
+verifier. Integration and task evaluation stay at the end of the imports.
 The saved 371/331 tok/s candidate still has Kyojin KDA disabled; the build
 and link audit records this explicitly. Numerical mismatches are diagnostic
 and do not veto candidate performance runs. Integration and task evaluation

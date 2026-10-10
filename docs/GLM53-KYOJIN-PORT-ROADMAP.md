@@ -190,7 +190,7 @@ wave ON and reproduces the measured executable byte-for-byte.
 | --- | --- | --- |
 | BF16 and F32 router matrices | Matrix paths enabled for prefill; decode uses its existing entries | Preserve these imports in one reproducible candidate profile; select dense tiles by the actual original-weight shapes. |
 | IQ2 gate/up and Q2 down | IQ2 paired gate/up BM256 and opt-in single-matrix Q2-down BM256 are connected. The latter is mixed by context (PP −3.19% at 16K, +1.06% at 128K in one sample). | Complete the routed bundle and choose the context/shape dispatch only after the other prefill imports; decode remains separate. |
-| Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point | Keep it in the composite while importing the native MoE schedule; retain the separate decode route and measure both rates. |
+| Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point | Import the fused diagonal/off-diagonal/triangular preparation described below. Keep the standalone kernels as a control and preserve the separate decode route. |
 | DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep score/refinement policies independently selectable; retain split-key as a measured alternative, and compose the default wave scorer with selected prefill imports before final integration/task evaluation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
 | mHC / residual operations | Owned graph and decode numerical ports connected | Fold only remaining demonstrated adjacent work while preserving the original weights and phase policy. |
@@ -207,17 +207,18 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 
 | Order | Deliverable | Concrete source work | Completion evidence |
 | --- | --- | --- | --- |
-| 1 | **One reproducible composite profile, with chunk KDA connected** | Carry the current matrix/IQ2 flags and saved archives into an explicit build profile. Enable KDA only in eligible prefill calls. Use the block-16 diagonal/triangular preparation and keep decode separate. | Measured at 16K and 128K against same-host, same-input saved controls. PP changes +4.27%/+10.28%; raw receipts retained. Single samples; task quality unassessed. |
+| 1 | **Complete the KDA prefill source import** | Preserve the measured block-16 candidate as the control, then fuse diagonal 16x16 products, off-diagonal preparation and triangular composition in the chunk path. Keep the 2048-token outer chunk and decode dispatch unchanged. | The block-16 control is measured at 16K/128K (+4.27%/+10.28% PP in one sample each). This milestone remains open until the fused candidate is connected and gets the fixed 16K and 128K performance points; task quality is separate. |
 | 2 | **Complete native MoE tile reuse for original IQ2/Q2** | Adapt `mpw2` scheduling to two output tiles per wave. Change weight addressing, gate/up ownership and the epilogue together; share activation fragments and keep coalesced stores. Carry useful output-row policies into the original Q2 down shape. | IQ2 gate/up BM256 and Q2-down BM256 are connected and measured in complete original-model runs. Down-tile PP is −3.19% at 16K and +1.06% at 128K in one sample each; the combined routed candidate still needs bundle-level attribution and later integrated evaluation. |
 | 3 | **Complete DSA prefill at 128K** | Port the query/key tile reuse and bounded score/top-k slab from `dsa_triton.py` and `mla_attn.py`; integrate scoring, selection and sparse attention as one stage. Reuse the existing QK/PV bodies where already equivalent. | Direct top-k is connected and measured: PP +8.04%, total −7.14% in one 128K sample versus exact F32 refinement, with first output difference at token78. The bounded score slab and final task evaluation remain. |
 | 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination, few-query head-wave indexer and short-row projection policy to original weights. Reuse native I8 Q8 readers and keep prefill/decode dispatch independent. | Split-key has a neutral one-shot TG result (+0.31%); wave scoring has a promising +12.00% one-shot TG result with prefill nearly flat. Compose these with the other selected imports before spending another full-model cycle. |
 | 5 | **GLM MTP through the existing LIE ABI** | Connect embedded layer 45, shared embedding/head and hidden-state input. Add per-position target logits and transactional KDA/DSA state; commit the accepted prefix. Then batch verification and avoid unprofitable draft lengths. | Separate AR/MTP rates, accepted/drafted counts, verification width, draft/verify time and memory. A stub or serial draft loop is not completed MTP. |
 | 6 | **One integrated candidate and final evaluation** | Compose the beneficial prefill and decode selections; wire the same provider into existing bench/server paths. Finish integration and task evaluation after the source imports. | Full 2K/8K/16K/32K/64K/128K PP/TG table and graph, plus separately reported task outcomes and MTP results. |
 
-Milestones 1–3 complete the main prefill conversion. Milestones 4–5 complete
-the decode conversion; they do not wait for a full context sweep. The MTP
-state interface can be specified while importing prefill, but there is no
-new parallel agent or GPU reservation. Each milestone ends in a recoverable
+Milestones 1–3 are the prefill track; milestone 1 remains open for the fused
+KDA import, while the current block-16 result is its measured control.
+Milestones 4–5 cover short-query decode and MTP; they do not wait for a full
+context sweep. The MTP state interface can be specified while importing
+prefill, but there is no new parallel agent or GPU reservation. Each milestone ends in a recoverable
 commit with a retained candidate. Small measured benefits remain composable;
 no arbitrary minimum percentage is used to discard them.
 
@@ -314,13 +315,21 @@ chosen median. MTP has its own labelled series. Existing lifetime/parser
 tests still run when those components change; their results do not turn
 an arithmetic disagreement into a task-quality verdict.
 
-The block-16 KDA milestone is implemented and measured; the native MoE tile
-conversion is next. The KDA numbers remain single-sample performance evidence,
-not statistical qualification or a task-quality result. GLM declared exact
-NON USE of `.157` for Q2/main's `halo-original-core19-q2-full-20261010-r9`
-only; this grants no future access. The
+KDA block-16, paired IQ2 BM256, the 64x128 DSA scorer/direct top-k, split-key
+decode and the wave scorer are now connected; the wave scorer is the measured
+default for new builds. These remain one-shot performance observations, not
+statistical qualification or task-quality results. The native MoE grouped
+tile-list strategy is not an open source import: both pinned Kyojin and LIE
+compact expert assignments on device, publish a valid tile count, launch a
+capacity-bounded grid and retire excess CTAs. LIE's Q2-down BM256 remains
+context-mixed and opt-in; the 512-query score slab timed out and stays off.
+
+The next prefill source import is Kyojin's fused KDA chunk preparation; the
+next decode source import is the embedded GLM MTP predictor and target
+verifier. The published 30–32 tok/s remains speculative and is not a matched
+LIE target. No new `.157` window is granted by its closure. The
 [machine-readable roadmap](../config/glm53-kyojin-port-roadmap.json) records
-source-to-LIE mappings, dependencies and the nonbinding diagnostic policy.
+the source comparison, ordered imports and nonbinding diagnostic policy.
 
 ## Bounded DSA score backing attempt — 2026-10-10 UTC
 
@@ -338,14 +347,95 @@ candidate as the composite. Strong closure on `.155` passed, KFD was empty,
 the original lease is free, and model stats did not change. `.157` was not
 used. [Plan, raw timeout, collection and closure](../config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json).
 
-The next source import, Kyojin's split-key DSA decode, is now connected as an
-opt-in route. It divides one token's selected-key set across 16 programs per
-head, keeps each warp's loads contiguous across the 512-value latent row,
-writes per-split softmax `(m,l,acc)` state, then combines it. LIE retains its
-original F16 latent/selection contract and C17-owned 2.1 MiB scratch. The HIP
-candidate builds, and the focused session-lifetime CTest passes; original-model
-performance is pending. The frozen `.155` screen uses the fixed 128K C1/TG128
-profile and the saved direct-top-k binary as the prefill-compatible control.
-Output differences remain diagnostic; only a completed timed request yields
-performance numbers. Source targets are `dsa.hip.inc`, `session.c`, the
-internal GPU contract and decode scratch layout.
+## Next source imports by phase: fused KDA prefill and GLM MTP decode
+
+### Prefill: fuse the KDA chunk preparation
+
+The pinned `kda_intra_fused.py` provides a one-program-per-(chunk,head) path
+that computes the diagonal 16x16 blocks, inter-subchunk off-diagonal blocks,
+and triangular composition in one kernel. The current LIE path launches
+`intra`, `kda_inter_off_kernel`, and `inverse_block16` separately after the
+gate-prefix scan. Only the block-16 inverse has been ported from this part of
+the Kyojin algorithm. A full fusion can remove two launches per KDA chunk and
+may avoid storing/reloading the temporary F32 lower matrix; these gains are
+hypotheses because the fused CTA also reduces token-level parallelism and may
+raise VGPR pressure.
+
+Keep the original antirez inputs and LIE's BF16 `Aqk`/`Akk` output boundaries.
+Port the blocked diagonal/off-diagonal dependency graph into the existing
+`kda_chunk.hip.cpp` path, with the current standalone kernels retained as a
+control. Do not change the 2048-token outer chunk, recurrent state layout,
+convolution frontier or decode dispatch. This is a source import first; the
+fixed 16K and 128K C1 points are measured after the KDA source bundle is
+connected, not after each algebraic edit. Existing numerical flags and changed
+greedy IDs remain diagnostics, not gates for that performance run.
+
+The saved `.155` stage profile is old and cannot predict the current fused
+gain. It assigns about 6.5 seconds of a 63-second 16K prefill to all KDA
+kernels, with roughly 2.9 seconds in diagonal/inverse work in that historical
+build. These are source-priority clues only, not current stage shares or a
+speedup forecast. See the [historical source comparison](GLM53-LIE-KYOJIN-COMPARISON.md)
+and [KDA source audit](GLM53-KYOJIN-AUDIT.md). Collect one attribution for the
+completed composite only if its result needs diagnosis.
+
+### Decode: GLM MTP predictor and target verification
+
+Kyojin's pinned `glm5_next_mtp.py` defines one embedded predictor layer with a
+default draft size of three. It normalizes and concatenates the target hidden
+state with the embedding of the previous token, applies `nextn.eh_proj`, runs a
+plain DSA/MoE block without the trunk's mHC stage, then uses the shared output
+norm/head. Its generator exports a target hidden state for every position,
+shifts that state against prompt tokens, and verifies proposed tokens using
+per-position target logits. The published speculative rate depends on this
+whole loop, not just on the predictor GEMM.
+
+LIE already catalogs the predictor's original weights. `lie_glm53_model_admit`
+binds regular DSA/MoE roles for `blk.45` and the four `nextn.*` roles, and the
+GGUF mapping includes them without a second model copy. The execution session
+does not yet consume them: its open loop routes index 45 to the global-weight
+array, its graph iterates only `0..44`, and provider MTP entry points return
+`LIE_UNSUPPORTED`. The batched trunk prefill also computes/downloads only the
+final vocabulary logits and mutates all suffix state before publishing it.
+These are the concrete import boundaries; tensor formats are already covered
+by the existing Q8, IQ2, Q2 and BF16 readers.
+
+The implementation should proceed as one source bundle, without inserting
+full-model integration tests between these edits:
+
+1. Add a separate predictor weight view for layer 45 and its DSA
+   latent/pool/tail state. Reuse the mapped GGUF; do not copy the 2.12-GiB
+   predictor slice. Its DSA state is a separate frontier from trunk layer 43.
+2. Import the one-position MTP forward: normalized token embedding plus target
+   hidden concatenation, `eh_proj`, plain residual DSA/MoE, shared-head norm,
+   and the already shared output head. Keep plain AR decode as the fallback.
+3. Extend target verification to expose logits for every proposed position.
+   Keep speculative latent/pool rows beyond the published frontier invisible;
+   make KDA recurrent/convolution state and the DSA rolling tail transactional.
+   A first bounded design uses one private mutable-state checkpoint per burst
+   and replays only the accepted prefix after a partial rejection, avoiding a
+   copy of the context-sized latent cache. The current state-size audit bounds
+   that checkpoint at about 146 MiB before allocator overhead.
+4. Publish only a completed target-verified burst through the existing C17
+   MTP ABI, including accepted/drafted counts and stop/cancel behavior. Measure
+   MTP separately from plain AR; defer integration/task evaluation until the
+   source bundle is connected.
+
+The target verifier is the critical design risk: every accepted prefix must
+leave both the 45-layer trunk and layer-45 predictor at the same token frontier.
+This is an execution-state requirement, not a numerical-oracle pass condition.
+Output mismatches, FP64 flags and greedy-token divergence remain recorded
+diagnostics and cannot veto a performance run. The existing state arithmetic
+shows a separate predictor DSA allocation of 136.0 MiB at 128K and 1.06 GiB at
+1M; capacity-fit evidence belongs with the eventual runtime admission, not with
+this source import.
+
+### Why the MoE task queue is not the next Kyojin import
+
+At the pinned Kyojin source, `mpw_metadata_kernel` writes an expert-sorted tile
+list and `num_tiles_out`; `mpw2_gemm_kernel` launches against a bounded grid
+and returns for `blockIdx.y >= *num_tiles`. LIE's `compact_bounds` and routed
+GEMM use the same device-built list plus bounded capacity and sentinel return.
+That means the key Kyojin scheduling mechanism is already present. A smaller
+persistent grid could still be a LIE-specific optimization, but it is not a
+source conversion and would need a fresh matched performance result before
+promotion. Avoid reopening it during the MTP import without new trace evidence.

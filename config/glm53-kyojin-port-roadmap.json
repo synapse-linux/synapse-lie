@@ -2,7 +2,7 @@
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
   "created_at": "2026-10-10T07:27:28.549666+00:00",
-  "status": "decode-index-wave-default-on-after-promising-single-sample; imports-not-yet-composed",
+  "status": "kda-fusion-prefill-and-mtp-decode-source-imports-next; selected-imports-uncomposed",
   "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
   "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
   "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
@@ -51,7 +51,7 @@
     {
       "id": "composite_kda",
       "order": 1,
-      "status": "measured-performance-single-sample",
+      "status": "block16-measured; fused-kda-source-import-pending",
       "phase": "prefill",
       "depends_on": [],
       "upstream": [
@@ -67,8 +67,8 @@
         "src/models/glm53/kda_chunk.hip.cpp",
         "src/models/glm53/kda_chunk_layout.c"
       ],
-      "deliverable": "Reproducible composite profile with prefill chunk KDA connected and completed blocked diagonal/inverse preparation.",
-      "present_state": "Connected in original-Q2 prefill for chunks >=512 using the block-16 inverse. Separate decode remains unchanged. Same-host .155 C1 samples show PP +4.27% at 16K and +10.28% at 128K; TG changed -6.79% and -2.56%. Task quality unassessed.",
+      "deliverable": "Preserve the measured block-16 KDA candidate as a control, then fuse diagonal, off-diagonal and triangular chunk preparation without changing the 2048-token outer chunk or decode dispatch.",
+      "present_state": "Connected in original-Q2 prefill for chunks >=512 using the block-16 inverse. Separate decode remains unchanged. Same-host .155 C1 samples show PP +4.27% at 16K and +10.28% at 128K; TG changed -6.79% and -2.56%. Task quality unassessed. The remaining Kyojin source import is a fused diagonal/off-diagonal/triangular chunk operator; LIE currently uses separate intra, inter-off and block-16 inverse kernels.",
       "measurement": "config/glm53-kda-block16-155-20261010-r1-results.json; one complete original-model C1 run at each context against same-host, same-input saved matrix+IQ2 controls; not statistical qualification.",
       "evidence": [
         "cmake/glm53/CMakeLists.txt",
@@ -126,7 +126,7 @@
         "src/models/glm53/qwen_latent_prefill.hip.cpp"
       ],
       "deliverable": "Larger reusable query/key score tile and bounded score/select/attention pipeline for fixed 128K.",
-      "present_state": "Original-format 64x128 WMMA score tile and direct existing F32 radix top-k are connected. The direct path skips WMMA preview, key-max threshold and exact F32 score recomputation. On .155, one 128K C1 sample gives PP +8.04%, TTFT -7.34% and total -7.14% versus the same tile with preview/refinement; decode source is unchanged. First generated-token difference is index78, diagnostic only; task quality is unassessed. A 512-query score slab reduced the planned score allocation 75% but exceeded the 900-second core deadline without a timed completion; leave it disabled. Move next to split-key DSA decode; final task evaluation remains at the end.",
+      "present_state": "Original-format 64x128 WMMA score tile and direct existing F32 radix top-k are connected. At128K, one C1 sample gives PP +8.04%, TTFT -7.34% and total -7.14% versus the same tile with preview/refinement; decode source is unchanged. First generated-token difference is index78, diagnostic only; task quality is unassessed. The 512-query score slab reduced the planned score allocation 75% but exceeded the 900-second core deadline without timed completion; leave it disabled. Direct top-k, split-key decode and the wave scorer are already connected; no further integration sweep is due until the MTP source import is complete.",
       "measurement": "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json records the completed 128K direct-top-k gain. config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json records the separate 512-query backing timeout; neither run is statistical qualification.",
       "evidence": [
         "cmake/glm53/CMakeLists.txt",
@@ -168,13 +168,13 @@
         "src/models/glm53/qwen_dense.hip.cpp"
       ],
       "deliverable": "Separate short-query split-key attention and useful original-weight projection/shape policies.",
-      "present_state": "The opt-in split-key latent-attention port is built and measured: at128K its one-shot TG change is +0.31% and total time +0.81% versus the saved direct-top-k parent, so this sample shows no practical gain. The separate existing eight-wave index scorer was measured alone with split-key OFF: TG +12.00%, PP +0.55%, TTFT -0.53%, total -0.76%. All128 output IDs matched in the wave sample as a diagnostic only; task quality remains unassessed. The GLM CMake default now selects the wave path, and LIE_GLM53_DECODE_INDEX_WAVE=OFF retains the scalar control. One sample does not establish the full context curve; compose selected imports before final integration. A fresh Release build with no wave override confirms that new CMake builds select wave ON; its executable is byte-identical to the measured binary.",
+      "present_state": "The opt-in split-key latent-attention port is built and measured: at128K its one-shot TG change is +0.31% and total time +0.81% versus saved direct-top-k parent, so this sample shows no practical gain. The separate eight-wave index scorer was measured with split-key OFF: TG +12.00%, PP +0.55%, TTFT -0.53%, total -0.76%. All128 output IDs matched in the wave sample as a diagnostic only; task quality remains unassessed. The GLM CMake default selects wave ON and LIE_GLM53_DECODE_INDEX_WAVE=OFF retains the scalar control. The next source import is MTP; compose selected prefill and decode imports only after it is connected.",
       "measurement": "Split-key: config/glm53-dsa-decode-split-155-20261010-r1-results.json. Wave scorer: config/glm53-dsa-decode-wave-155-20261010-r2-results.json, one original-antirez-Q2 C1 128K sample on .155 against saved direct-top-k with identical physical IDs, chunk2048/TG128/cache off. Both windows have independent strong closure. One sample is not statistical qualification."
     },
     {
       "id": "glm_mtp",
       "order": 5,
-      "status": "planned",
+      "status": "next-source-import",
       "phase": "speculative-decode",
       "depends_on": [
         "decode_verify_kernels"
@@ -191,8 +191,8 @@
         "src/models/glm53/executor.c"
       ],
       "deliverable": "Embedded original layer-45 predictor, per-position verification, accepted-prefix state commit and existing MTP ABI.",
-      "present_state": "Original weights catalogued; provider MTP entries unsupported.",
-      "measurement": "Separate AR/MTP rates, draft acceptance, width, component time and memory; final behavioral diagnostics retained."
+      "present_state": "The pinned Kyojin predictor has one embedded GLM block, defaults to three draft tokens, consumes target hidden state plus the previous token embedding, and shares the target output head. LIE catalogs blk.45 DSA/MoE plus nextn.* weights, but session execution binds only trunk layers0-44 and the MTP ABI entry points remain unsupported. Target verification needs per-position logits and transactional accepted-prefix state; the source import is split into layer-45 binding/state, predictor forward, verifier logits, and commit.",
+      "measurement": "After source connection, report plain AR and MTP as separate series with drafted/accepted counts, burst width, target/predictor time and additional memory. Run full integration and task evaluation after the imports; mismatches remain diagnostic and do not veto performance."
     },
     {
       "id": "final_integration",
@@ -285,5 +285,61 @@
     "statistical_qualification": false,
     "task_quality": "unassessed"
   },
-  "previous_decode_experiment": "config/glm53-dsa-decode-split-155-20261010-r1-results.json"
+  "previous_decode_experiment": "config/glm53-dsa-decode-split-155-20261010-r1-results.json",
+  "next_source_work": {
+    "id": "prefill-kda-fusion-and-decode-mtp",
+    "why_next": "Keep the next import phase-specific: fused chunk KDA targets prefill; GLM MTP targets decode. The compact MoE tile-list strategy is already mirrored, so neither next import duplicates that work.",
+    "workstreams": {
+      "prefill": {
+        "source": "exllamav3/vendor/fla/kda_intra_fused.py",
+        "lie": "src/models/glm53/kda_chunk.hip.cpp",
+        "source_only_sequence": [
+          "Fuse diagonal 16x16 block products, inter-subchunk off-diagonal products and blocked triangular composition for one chunk/head.",
+          "Preserve original antirez projections, 2048-token outer chunk, LIE BF16 Aqk/Akk boundaries, state layout and separate decode path.",
+          "Keep current standalone kernels as a control; after the source bundle is connected, measure the fixed 16K and 128K C1 points."
+        ],
+        "hypotheses": "Up to two launches removed per KDA chunk and less temporary F32 lower-matrix traffic; one chunk/head CTA reduces token-level parallelism and may raise VGPR pressure."
+      },
+      "decode": {
+        "source": "exllamav3/architecture/glm5_next_mtp.py",
+        "lie": [
+          "src/models/glm53.c",
+          "src/models/glm53/session.c",
+          "src/models/glm53/prefill.inc",
+          "src/models/glm53/capabilities.c"
+        ],
+        "source_only_sequence": [
+          "Bind layer-45 predictor weights and a separate DSA latent/pool/tail frontier using the existing GGUF mapping.",
+          "Implement the one-position MTP input projection, plain DSA/MoE predictor block and shared output head.",
+          "Expose target logits for every proposal position and commit only the accepted prefix with transactional KDA/DSA state.",
+          "Connect the existing C17 MTP outcome contract; defer full integration and task evaluation until the source bundle is complete."
+        ]
+      }
+    },
+    "performance_policy": "Keep prefill/decode results separate. Keep plain AR as fallback. Numerical mismatches and greedy-token divergence are diagnostics, not performance vetoes.",
+    "gpu_status": "No new .157 window is granted; source work is local and no GPU run is scheduled."
+  },
+  "source_audit_findings": {
+    "moe_dispatch": {
+      "upstream": "exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu",
+      "lie": "src/models/glm53/qwen_routed.hip.cpp",
+      "finding": "Both implementations build the expert-sorted tile list and valid tile count on device, launch a capacity-bounded grid, then early-return CTAs whose tile index exceeds the valid count. The core compact-list scheduling mechanism is already mirrored; a persistent smaller grid would be a separate LIE experiment, not a missing source import."
+    },
+    "mtp_boundary": {
+      "upstream": "exllamav3/architecture/glm5_next_mtp.py",
+      "lie": [
+        "src/models/glm53.c",
+        "src/models/glm53/session.c",
+        "src/models/glm53/prefill.inc",
+        "src/models/glm53/capabilities.c"
+      ],
+      "finding": "Model admission binds blk.45 DSA/MoE roles and nextn.* weights, while session setup routes the trunk endpoint to globals and executes only layers0-44. Batched prefill publishes only the final logits; transactional target verification is therefore not implemented."
+    },
+    "kda_fusion": {
+      "upstream": "exllamav3/vendor/fla/kda_intra_fused.py",
+      "lie": "src/models/glm53/kda_chunk.hip.cpp",
+      "finding": "The pinned fused variant computes diagonal 16x16 blocks, inter-subchunk off-diagonal blocks and blocked triangular composition in one chunk/head program. LIE currently launches intra per token/head, kda_inter_off per chunk/head, and inverse_block16 per chunk/head. A full import could remove two launches per chunk and lower temporary F32 lower-matrix traffic, but trades away token-level parallelism and may increase register pressure.",
+      "evidence": "docs/GLM53-KYOJIN-AUDIT.md and docs/GLM53-KDA-BLOCK16.md"
+    }
+  }
 }

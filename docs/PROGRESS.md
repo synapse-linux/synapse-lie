@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Kyojin source-roadmap resumption — 2026-10-10 UTC
+
+The pinned MoE source review shows that Kyojin and LIE both compact expert
+assignments into a device-side tile list, publish its valid length, and guard
+capacity-bounded launches. No distinct dynamic dispatcher remains to import.
+The roadmap now keeps the next prefill and decode imports independent. For
+prefill, Kyojin's fused KDA implementation combines diagonal-block work,
+off-diagonal preparation and triangular solve; LIE's KDA candidate currently
+launches those as three kernels. For decode, GLM's embedded MTP predictor is
+still absent:
+the catalog binds `blk.45` DSA/MoE and `nextn.*` weights, but the active session
+allocates only layers 0–44 and batch prefill returns only final logits. The
+MTP source import is split into layer-45 weight/state binding, predictor
+forward, per-position target verification and accepted-prefix state commit.
+Full integration and task evaluation remain after those imports; numerical
+diagnostics do not veto performance eligibility.
+[Detailed source map and transaction design](GLM53-KYOJIN-PORT-ROADMAP.md#next-source-imports-by-phase-fused-kda-prefill-and-glm-mtp-decode).
+
 ## GLM Kyojin conversion roadmap and nonbinding diagnostics — 2026-10-10 UTC
 
 The owner requests a systematic porting roadmap and explicitly excludes
