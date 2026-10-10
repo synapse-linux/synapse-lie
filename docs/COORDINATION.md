@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The user-requested GLM packed-Q2 `.157` windows r1 and r2 are strongly closed.
+`glm53-q2-packed-157-20261010-r1`, plan SHA256
+`3f155e6fc8b3bc89eabaa76c2d9ed278f03919f92c79fec908cf611ce94c597f`,
+ran two saved-binary 2K requests after three exact owner declarations and
+original-five-FD admission at16:03:05.936471UTC. Both requests and the separate
+CPU review exit0;36 artifact hashes verify remotely and locally. Strong
+closure SHA256 is `6ddd98a3e86af63170a618c2b1b49c229f302acdcf7da14a051f737dd2aef4f3`,
+release5FD is `ebc47fffa3a9d5a34b0ab3f21d73c5c8acb39005db64e3475c761b2d3f18d239`,
+and external closure is `957d762c4799a797972d616407d42f59564db1867133fbe01313390b073c3f30`.
+Initial queued coordination and START messages were delivered late; the root
+owner explicitly acknowledged that this did not reopen the closed r1.
+
+Its first-control timing anomaly motivated a separately frozen, declared and
+admitted unchanged-control-only repeat, `glm53-q2-packed-157-20261010-r2`.
+Plan SHA256 is `7db86595ced6c9691c3de01cccf2257e078126947fe55e253761844a9d30dd2a`;
+admission is16:17:55.964775UTC, with five original FDs acquired before stage.
+The one model request and CPU review exit0;26 artifact hashes verify. Strong
+closure SHA256 is `20c1f166401e49db53ad5a5c27888d8baf335187654fc6ab6d50bd1a7ec710f0`,
+release5FD is `6dfa14c0979a591a9b1c167e024fede5eb248526ccb0b8b50321e99178b5d9b2`,
+and external closure is `15c9e545df0fef70595accd27bd798ebadb65750647d121b048f67967d8670d8`.
+Both external closures verify two scans, retired keeper/workload/reviewer
+identities and groups, empty KFD, free ports8000/19880, unchanged original
+model stat and all five original leases free/released. Three final notices
+are sent for each window. No GLM GPU job/FD/lease/waiter/reservation remains;
+later work needs fresh coordination and admission. No build, conversion,
+installation, service/tuning change or remote cleanup occurs.
+[All measurements and frozen identities](../config/glm53-q2-packed-157-20261010-results.json).
+
 Q2/main reports `halo-original-core19-q2-full-20261010-r9` finished, manifest
 SHA256 `a1f094bedff89daa897522d8588cb3e040ae169e4483fd6b24672417192d649c`.
 The reported workload exits1 with9/19 receipts, eight reward1 outcomes and

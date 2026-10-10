@@ -2,10 +2,13 @@
 # Original Q2 down: packed weights and wave pipeline
 
 The opt-in `LIE_GLM53_Q2_DOWN_PACKED_PIPELINE` path is connected, compiled
-and measured on `.155` localhost. It remains available and default OFF.
-The two original-model observations do not establish an attributable gain or
-regression. The saved composite remains the reference; it was not rebuilt
-or rerun. [Full measurements, frozen plans and receipts](../config/glm53-q2-packed-pipeline-155-20261010-results.json).
+and measured on `.155` localhost and `.157`. It remains available and default
+OFF. On `.157`, the retained candidate measures 350.103 PP / 12.101 plain TG
+against 347.775 / 12.142 for an unchanged-control repeat: an observed +0.67%
+PP and −0.34% TG. This small difference is not statistically qualified.
+An initial slow control is also retained; it does not establish a doubling
+from the patch. [All `.157` observations and receipts](../config/glm53-q2-packed-157-20261010-results.json),
+[earlier `.155` measurements](../config/glm53-q2-packed-pipeline-155-20261010-results.json).
 
 ## Source change
 
@@ -37,7 +40,7 @@ with no scratch allocation or spills in either binary. LDS rises from
 18,560 to 20,736 bytes; static instructions rise from 2,916 to 2,965.
 Resource counts neither qualify nor veto a performance run.
 
-## Canonical 2K observations
+## Canonical 2K observations on `.155`
 
 All rows use the existing `synapse-lie-bench --suite core`, the original
 antirez GLM-5.3-Flash Q2 GGUF, the same 2,048 physical IDs, capacity 4,096,
@@ -56,6 +59,44 @@ repeat's decode is slower despite unchanged decode instructions, and both
 total request times are worse. Neither the best nor the worst row establishes
 the effect of the Q2 patch. All 128 generated IDs match the reference in
 both observations; this is a diagnostic, not a task-quality qualification.
+
+## Canonical 2K observations on `.157`
+
+The user-requested `.157` check reuses both saved binaries without compiling
+them. It uses the same physical 2048-token input and all parameters above.
+The first window runs control then candidate. Its control has a large initial
+delay and low PP, warranting a separate window that repeats only that exact
+control. The candidate is not rerun. The table preserves execution order.
+
+| Observation | PP tok/s | Plain TG tok/s | Prefill (s) | Decode (s) | First token (s) | Total (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Saved composite, initial control | 175.504 | 12.134 | 11.669 | 10.549 | 254.956 | 266.271 |
+| Packed Q2 candidate | 350.103 | 12.101 | 5.850 | 10.578 | 15.959 | 27.247 |
+| Same composite binary, control repeat | 347.775 | 12.142 | 5.889 | 10.542 | 16.642 | 27.938 |
+
+The initial control spends 244.053 seconds outside executor PP/TG; the
+candidate and control repeat spend 10.820 and 11.508 seconds respectively.
+The same control binary's PP changes from 175.504 to 347.775. Consequently,
+the initial pair's apparent +99.48% PP cannot be attributed to the Q2 patch.
+The cause of the initial delay is unproven: no page-fault/migration or clock
+trace was collected during it. All timers remain unmodified, and no sample
+is removed, averaged or corrected by subtracting a stall.
+
+Against the repeat, the candidate's prefill is 39.165 ms shorter (+0.67%
+throughput), while decode is 35.900 ms longer (−0.34%). Decode code is
+unchanged. The 2.47% reduction in total request time is mostly outside those
+two phases and is not an attributed kernel gain. One candidate and one
+follow-up control cannot establish a repeatable sub-one-percent benefit.
+All 128 output IDs match in all three observations, as a nonbinding diagnostic.
+
+Both frozen windows complete with exit 0 and separate CPU input/timing/hash
+review exit 0. All 36 and 26 collected artifacts verify remotely and locally.
+Strong closure holds the original five FDs through two workload retirement
+scans; external checks then verify keeper/group retirement, empty KFD, free
+ports, unchanged model metadata and release of all five original leases.
+All three final notices are sent for each window. There is no remaining GLM
+GPU job or reservation, and no model conversion, build, service/tuning change,
+installation or remote cleanup occurred.
 
 ## Why the first result was investigated
 
@@ -88,11 +129,13 @@ These are synthetic operator diagnostics; original-model performance ran
 first and was not conditional on them. Task integration remains grouped at
 the end of the source import.
 
-All four local windows are strongly closed, their artifacts verified, owned
-groups retired and the original epoch lease released. No `.157` access,
-service change, installation, model conversion or cleanup occurred.
+All four earlier `.155` windows are strongly closed, their artifacts verified,
+owned groups retired and the original epoch lease released. Those windows
+made no `.157` access, service change, installation, model conversion or cleanup.
 
 Keep this candidate available without promoting it into the measured
 composition. Continue the existing native-expert and dense-Q8 source work,
-while treating isolated stalls as an unresolved measurement issue. The
-saved composite is still **362.907 PP / 10.431 plain TG tok/s at 2K**.
+while treating isolated stalls as an unresolved measurement issue. The saved
+composite measures **362.907 PP / 10.431 plain TG on `.155`** and **347.775 /
+12.142 on the `.157` repeat**, at 2K. These hosts and observations remain
+separate; neither is a new long-context or task-quality qualification.

@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-10T16:25:52.167027+00:00",
+  "exit_code": 0,
+  "verified_collection_artifacts": 62,
+  "original_model_requests": 3,
+  "frozen_source_binary_input_hashes_valid": true,
+  "reported_rates_equal_canonical_raw_timers": true,
+  "all_samples_retained": true,
+  "model_task_quality_assessed": false,
+  "gpu_used_in_this_audit": false,
+  "files": {
+    "config/glm53-q2-packed-157-20261010-r1-plan.json": "3f155e6fc8b3bc89eabaa76c2d9ed278f03919f92c79fec908cf611ce94c597f",
+    "config/glm53-q2-packed-157-20261010-r1-coordination.json": "d29a37ccc39434b4f9984d19305f436d26be26687ce7416f098b731d9e8afb79",
+    "config/glm53-q2-packed-157-20261010-r1-results.json": "fe6174f712cc36b422ef900f5e6bcc61c29d13cfecbd011739bc2c7df3f664c3",
+    "config/glm53-q2-packed-157-20261010-r2-plan.json": "7db86595ced6c9691c3de01cccf2257e078126947fe55e253761844a9d30dd2a",
+    "config/glm53-q2-packed-157-20261010-r2-coordination.json": "cb63a4607a72ce4c81ef7f4244b78cb010d919a6294f0a924ef78c258b9ce4f9",
+    "config/glm53-q2-packed-157-20261010-results.json": "ba50fe054299208430b4b2624701126da5602eddaaaeb6a849f0749c8b984347",
+    "README.md": "aa7e8d5f4018dd5e651982ce83211a58016b3a504ad0b4c84fee362ec76d66ca",
+    "docs/GLM53-Q2-PACKED-PIPELINE.md": "a00927d3deaf9c5516d79a25d081b848ebeb4f7ae7deea40a27cb8f0f02fdb19",
+    "docs/GLM53-KYOJIN-PORT-ROADMAP.md": "25bc877af147bb9963947202d41b7f5db0d157ac771d65cb6091096d0892db50",
+    "docs/PROGRESS.md": "ca5c0b8921e57e19089b8b4033cf8fead91792d84012b61b9c4fbb6ef9eeed8e",
+    "docs/COORDINATION.md": "9cff75d69eb7ed9abe33e43c07de1fc37d10cd013e8e58b3bec4afc24b017faa"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-10T15:40:00.207885+00:00",
+  "exit_code": 0,
+  "plan_sha256": "3f155e6fc8b3bc89eabaa76c2d9ed278f03919f92c79fec908cf611ce94c597f",
+  "hashes": {
+    "src/models/glm53/qwen_routed_body.hip.inc": "b9ca3945e9089337fe44fd0cff2d0d507c906b7fec52cfb9bede4139fc9c79e2",
+    "src/models/glm53/qwen_routed.hip.cpp": "2294b1f061dd1c9456e5885940ad0dc752e667b60eb51d5811e653fe44a705a7",
+    "cmake/glm53/KyojinCandidate.cmake": "31ef37dddfe7cbdae5ff57840f72796b8f150dd1705eec3407a7b3e9139f9dce",
+    "config/glm53-q2-packed-pipeline-155-20261010-results.json": "46dae891eadac335e3ad92293f1d5239ba37e0f9e75f0f5c82311d29475c1737",
+    "evidence/glm53-q2-packed-pipeline-build-20261010-r1/build.json": "09f5e47fb83282ce7e02a3d37d34f2791a1385b8efec6ab15e90d4e2d886629a",
+    "evidence/glm53-composed-mtp-admission-build-20261010-r1/build.json": "45aa873075ebf0088b58ad819074e8ca282e785b6b0eae3ebd2a300289bfefe9",
+    "tools/glm53-matrix-iq2-157-window.py": "6886e121b70a414058e7c583262c3c83fac186423610ea4884de13e5d11e211d",
+    "tools/review-glm53-matrix-iq2-157.py": "d08e513166262382a94f98a3fe24520db748a9361ef53c9f9984fe250adfeca0",
+    "evidence/glm53-q2-packed-157-preparation-r1/prepare.py": "4852c153679435bd42032ba9da949eee628cfc63ddf4ca976dd2599f0fe3eb5b",
+    ".deps/glm53-composed-mtp-admission-20261010-r1/synapse-lie-bench": "6d9ee278625c97a80c37828bf91a669b3c52360b16ec18774ec16f2452c7c7ba",
+    ".deps/glm53-q2-packed-pipeline-20261010-r1/synapse-lie-bench": "5630e7f42713371e2ff8db3b34602cb3a9c861ce9bef0a2740eab434725107ef",
+    "evidence/glm53-existing-bench-input-2048-r1/physical-ids.json": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5",
+    "evidence/glm53-q2-packed-157-preparation-r1/window.py": "dc7a94cee13aded708ef85085466276d1681b11ebeb0f7f1ba3d1130a9bb17f2",
+    "evidence/glm53-q2-packed-157-preparation-r1/review.py": "cf2b80f62576a5ee59779ec81e4eecca61331be09f88bb7ad1f669e268fc2b95"
+  },
+  "python_syntax_valid": true,
+  "gpu_used": false,
+  "model_inference": false
+}

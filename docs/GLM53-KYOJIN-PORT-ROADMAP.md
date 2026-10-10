@@ -80,6 +80,17 @@ nonbinding diagnostic. No numerical gate discarded the change. All raw
 observations remain, without averaging or subtracting stalls.
 [Implementation, full table and next source focus](GLM53-Q2-PACKED-PIPELINE.md).
 
+The subsequent user-requested `.157` check reuses the two binaries at 2K.
+Candidate PP350.103/TG12.101 compares with an identical-control repeat at
+347.775/12.142: observed +0.67% PP and −0.34% TG. The first control's
+PP175.504 and 254.956-second first token remain in the report; repeating
+that control alone exposes the initial pair's misleading apparent doubling.
+No candidate rerun, rebuild, changed physical tokens or numerical veto occurs.
+This is a marginal, unqualified difference, so retain the opt-in path without
+promoting it. The next source priority remains dense Q8 and native experts;
+the full context curve and task integration remain grouped at the end.
+[Every `.157` sample, timer and closure](../config/glm53-q2-packed-157-20261010-results.json).
+
 ## Fixed starting point
 
 | Context | Current candidate PP | Current candidate plain TG | Saved parent PP | Saved parent plain TG |
@@ -91,7 +102,7 @@ These are the completed `.157` single-sample comparisons: identical physical
 IDs, original weights, C1, full 2048-token chunks, TG128 and cache off. The
 current candidate is executable SHA256
 `7920241125382e8119a75627a4d0c458d288a22c0241571ac4e981257520d1f3`.
-It remains the `.157` target reference. The new `.155` KDA candidate below is
+It remains the `.157` 16K/128K target reference. The new `.155` KDA candidate below is
 the same-host porting checkpoint for the next imports. Its earlier parent and
 all timings remain available; no reference rebuild is required.
 [Exact results](../config/glm53-matrix-iq2-157-20261010-r1-results.json).

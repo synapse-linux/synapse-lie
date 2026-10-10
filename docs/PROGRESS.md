@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM packed Q2 on `.157`: marginal observed PP difference — 2026-10-10 UTC
+
+Reused the saved composite and packed-Q2 binaries with existing
+`synapse-lie-bench --suite core`, original GLM Q2, identical physical2K IDs,
+capacity4096, C1/chunk2048/TG128/cache0, warmups0/repetitions1. The first
+ordered pair measures control175.504/12.134 and candidate350.103/12.101 PP/TG.
+The control's first token takes254.956s, with244.053s outside executor PP/TG.
+Its anomalous PP warrants one separately coordinated repeat of only that
+identical saved control: **347.775 PP / 12.142 TG**, first token16.642s,
+total27.938s. No binary is rebuilt, candidate rerun or input/parameter changed.
+
+Candidate versus control repeat is **+0.67% PP, −0.34% TG**:39.165ms less
+prefill and35.900ms more decode. The initial apparent doubling is not an
+attributable speedup. Every observation remains visible, without median,
+outlier removal or stall subtraction. The cause of the initial delay is not
+established. All three128-token outputs match as a nonbinding diagnostic;
+task quality and statistical repeatability remain unassessed. The option
+stays available and default OFF, and larger source-import work continues.
+
+Both windows complete with runner/review exit0;36+26 artifacts verify
+remotely and locally. Original-five-FD custody spans collection, review and
+strong workload closure. External two-scan checks verify keeper/group
+retirement, empty KFD, free ports, unchanged model metadata and all original
+leases free/released; all three final notices are sent per window. No GPU
+reservation, model conversion, build, dependency/service/tuning change or
+remote cleanup remains. [Full table](GLM53-Q2-PACKED-PIPELINE.md),
+[exact measurements and receipts](../config/glm53-q2-packed-157-20261010-results.json).
+
 ## GLM packed Q2 down import and measured variability — 2026-10-10 UTC
 
 Added an opt-in original-Q2 BN48 down pipeline: retain packed codes in LDS,

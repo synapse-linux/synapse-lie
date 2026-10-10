@@ -17,6 +17,14 @@ A diagnostic trace exposes a 2.278-second call in an unchanged projection;
 the cause of the variation is unresolved. All samples remain visible, and
 the option stays experimental rather than replacing the reference above.
 
+The same saved binaries have now been measured at 2K on **`.157`**. The
+packed candidate reaches **350.10 PP / 12.10 plain TG**, versus **347.77 /
+12.14** for an unchanged-control repeat: **+0.67% PP, −0.34% TG**, without
+statistical qualification. The initial control (175.50 PP, 254.96-second first
+token) is retained in the complete table; its large initial delay does not
+establish a doubled kernel speed. No binary was rebuilt and the candidate
+was not repeated. [All three observations and closure receipts](config/glm53-q2-packed-157-20261010-results.json).
+
 The explicit [CMake profile](cmake/glm53/KyojinCandidate.cmake) combines KDA
 block inversion, paired IQ2 BM256, 64x128 direct DSA scoring and wave decode
 with the existing Qwen/matrix/PV paths. It overrides stale experiment flags.
@@ -28,9 +36,9 @@ through `LIE_GLM53_MTP`. Runtime use still requires explicit `--model-mtp`.
 Original-model MTP and grouped integration/task evaluation remain pending.
 Numerical differences do not veto performance runs. The next source work
 targets dense Q8 and routed expert bodies, rather than the small KDA off-diagonal
-kernel. `.157` measurements below remain separate historical references.
+kernel. The `.157` 16K/128K measurements below remain separate historical references.
 
-The latest **`.157`** matched original-GLM Q2 comparison measures **371.247
+The saved **`.157`** 16K/128K original-GLM Q2 comparison measures **371.247
 prefill tok/s at 16K**, against 261.577 for the saved parent (**+41.926%**),
 and **330.537 at 128K**, against 264.387 (**+25.020%**). Decode stays near
 11.82 / 10.13 tok/s respectively. The same saved binaries and physical IDs

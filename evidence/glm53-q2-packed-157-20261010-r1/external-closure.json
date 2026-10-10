@@ -1,0 +1,99 @@
+{
+  "at": "2026-10-10T16:10:12.307495+00:00",
+  "run_id": "glm53-q2-packed-157-20261010-r1",
+  "passed": true,
+  "two_scans": [
+    {
+      "at": "2026-10-10T16:10:11.870154+00:00",
+      "state": {
+        "utc": "2026-10-10T16:10:11.868523+00:00",
+        "kfd": [],
+        "cpu_c": [
+          39.75
+        ],
+        "mem_available": 131155558400,
+        "model_stat": [
+          53,
+          786094,
+          96505816384,
+          1787989371366313995,
+          1787989421761133727,
+          1787939182094821252
+        ]
+      },
+      "all_owned_identities_and_groups_retired": true,
+      "all_five_original_leases_verified_free": true,
+      "ports_free": true
+    },
+    {
+      "at": "2026-10-10T16:10:12.107126+00:00",
+      "state": {
+        "utc": "2026-10-10T16:10:12.105529+00:00",
+        "kfd": [],
+        "cpu_c": [
+          39.75
+        ],
+        "mem_available": 131155558400,
+        "model_stat": [
+          53,
+          786094,
+          96505816384,
+          1787989371366313995,
+          1787989421761133727,
+          1787939182094821252
+        ]
+      },
+      "all_owned_identities_and_groups_retired": true,
+      "all_five_original_leases_verified_free": true,
+      "ports_free": true
+    }
+  ],
+  "retired_identities": [
+    {
+      "pgrp": 722671,
+      "pid": 722674,
+      "start": 20781872,
+      "state": "R"
+    },
+    {
+      "pgrp": 722675,
+      "pid": 722675,
+      "start": 20781986,
+      "state": "R"
+    },
+    {
+      "pgrp": 722676,
+      "pid": 722676,
+      "start": 20782088,
+      "state": "R"
+    },
+    {
+      "pgrp": 722677,
+      "pid": 722677,
+      "start": 20782189,
+      "state": "R"
+    },
+    {
+      "pgrp": 722753,
+      "pid": 722753,
+      "start": 20808911,
+      "state": "R"
+    },
+    {
+      "pgrp": 722761,
+      "pid": 722761,
+      "start": 20811715,
+      "state": "R"
+    }
+  ],
+  "collection_sha256": "6a2fe8571bf6313a65c78821f219cc33ef6e875f893cd67a4e8add946416064b",
+  "strong_closure_sha256": "6ddd98a3e86af63170a618c2b1b49c229f302acdcf7da14a051f737dd2aef4f3",
+  "release_sha256": "ebc47fffa3a9d5a34b0ab3f21d73c5c8acb39005db64e3475c761b2d3f18d239",
+  "verified_remote_artifacts": 36,
+  "independent_review_exit_code": 0,
+  "containers_created": false,
+  "future_grant": false,
+  "gpu_reserved": false,
+  "verified_local_artifacts": 36,
+  "local_verified_at": "2026-10-10T16:10:14.297351+00:00"
+}

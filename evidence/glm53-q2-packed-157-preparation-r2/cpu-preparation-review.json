@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-10T16:14:05.427172+00:00",
+  "exit_code": 0,
+  "unchanged_control_command_binary_input": true,
+  "source_hashes_valid": true,
+  "syntax_valid": true,
+  "gpu_used": false,
+  "model_inference": false,
+  "plan_sha256": "7db86595ced6c9691c3de01cccf2257e078126947fe55e253761844a9d30dd2a"
+}
