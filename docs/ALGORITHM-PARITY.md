@@ -15,10 +15,11 @@ These do not change whole-engine parity acceptance.
 Latest checkbox update (`98597923`): the shared GDN owner now reserves two
 separate cycle records, each with its own HOST controls, event, binding,
 ticket and table loans, while sharing the fixed numerical Scratch and ordered
-CUDA stream. The collective still selects only the primary cycle and waits
-for checked retirement before another round, so overlap and speedup remain
-open. The preceding queued-acceptance change (`d96f15aa`) publishes replay
-metadata before its earlier GPU result is settled.
+CUDA stream. Source refinement `993bde5a` routes complete consecutive GDN
+rounds alternately through those records. The collective still waits for
+checked retirement before another round, so overlap and speedup remain open.
+The preceding queued-acceptance change (`d96f15aa`) publishes replay metadata
+before its earlier GPU result is settled.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -150,9 +151,10 @@ and the text frontend on their separate tracks.
   numerical Scratch and the same ordered CUDA stream. The shared admission
   counts two simultaneous DEVICE table sets, two pinned controls and up to
   three cached HOST table blocks per size class; close inspects both cycles.
-  This is an unbuilt source-level ownership step. The collective still uses
-  its primary cycle only, so it does not yet enqueue a successor while the
-  previous result is unsettled. Commit `98597923`.
+  This is an unbuilt source-level ownership step. The collective now routes
+  completed rounds alternately through the two records (`993bde5a`), but it
+  does not yet enqueue a successor while the previous result is unsettled.
+  Commit `98597923` established the two records and their resource budget.
 - [ ] Select the free GDN cycle for the next cohort after queued acceptance,
   retain the earlier ticket and table loans until checked retirement, and
   prevent a second unsettled acceptance. Preserve original same-stream
@@ -477,7 +479,7 @@ and the text frontend on their separate tracks.
   `MultiDecoder.round` can enter its next round after queuing
   `forward.commit` and advancing HOST State on the ordered CUDA queue. LIE
   now advances HOST State at that enqueue point, but retains a second checked
-  GDN/FD completion before another round can borrow a selected cycle and
+  GDN/FD completion before another round can borrow its selected cycle and
   buffers. The extra per-round frontier is a latency hypothesis,
   not an attributed measurement. Any change must retain the pending GDN
   table/count loans, fault result and same-queue State ordering until GPU
@@ -498,10 +500,11 @@ rows without a checked lifetime. These steps are still open and are not a
 measured explanation of the C1 decode gap. The GDN ticket, event, status,
 tables and transient loans now live in one `lie_cuda_gdn_round`; the core
 publishes the accepted replay metadata at ordered acceptance enqueue and
-settles its one outstanding GPU result later. Two cycle records exist, but
-only the primary cycle and one FD bridge are selected in the collective.
-Successor selection, independent completion and ordered fault propagation
-remain required before overlap is enabled.
+settles its one outstanding GPU result later. Two cycle records exist and
+complete rounds use them alternately, but one FD bridge remains in the
+collective. Successor selection before earlier retirement, independent
+completion and ordered fault propagation remain required before overlap is
+enabled.
 [Ownership detail](INFERENCE-REACTIVE.md).
 
 

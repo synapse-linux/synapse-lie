@@ -64,11 +64,13 @@ scratch parity when `accept_seal` has queued the complete commit and its
 event (`d96f15aa`). Its `queued_generation` retains the unresolved GPU result
 while a successor cohort may begin on the same ordered queue. A second
 acceptance refuses until `accept_poll` retires the first round's tables and
-settles that result; failure poisons dependent work. The current collective
-still owns only one GDN cycle and one `lie_cuda_completion` bridge, so it
-waits at the second FD frontier before starting another round. The remaining
-implementation must retain distinct cycle/FD records across a successor
-forward and retire each exactly once, including cancellation and fault paths.
+settles that result; failure poisons dependent work. The shared owner now
+retains two cycle records (`98597923`), and the collective routes complete
+cohorts through them alternately (`993bde5a`). It still has one
+`lie_cuda_completion` bridge and waits at the second FD frontier before the
+next round. The remaining implementation must retain distinct cycle/FD
+records across a successor forward and retire each exactly once, including
+cancellation and fault paths.
 GPU performance and failure behavior remain unverified.
 
 ## Actual pending-model equality passes; C1 rates measured without causal isolation

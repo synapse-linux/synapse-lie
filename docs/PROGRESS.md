@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Selected GDN cycle routing — 2026-10-10
+
+The collective now retains a pointer to its selected GDN cycle for a whole
+cohort. Begin, layer submission, numerical seal/poll, acceptance and failure
+close use that same pointer. Successfully retired GDN cohorts alternate
+between the two distinct cycle records; prompt-only rounds do not change
+the selection. This exercises both records in source control flow but still
+waits for acceptance completion before starting another round. Source
+checkpoint: `993bde5a`. The active roadmap remains **34 checked, 24 open**:
+the before-retirement successor, independent FD/wake owner and dependent
+fault path are open. Build, CTest, sanitizers and GPU/model checks remain
+deferred as requested; there is no new performance result.
+
 ## Two GDN cycle records — 2026-10-10
 
 The shared GDN owner now constructs two cycles against the same pending-row
@@ -8,10 +21,10 @@ core, fixed numerical Scratch and ordered CUDA stream. Each cycle has its own
 HOST control, event, binding, ticket and transient table loans. Resource
 admission covers two DEVICE table sets, two pinned controls and three cached
 HOST blocks per power-of-two size bin; close and output-alias checks inspect
-both records. The collective still selects its primary cycle and one
-completion FD, so successor queueing, independent wake ownership and fault
-propagation remain open. Source checkpoint: `98597923`; the active roadmap is
-**34 checked, 24 open**. Build, CTest, sanitizers and GPU/model checks remain
+both records. At this checkpoint the collective still selected its primary
+cycle and one completion FD, so successor queueing, independent wake ownership
+and fault propagation remained open. Source checkpoint: `98597923`; the roadmap
+was **34 checked, 24 open**. Build, CTest, sanitizers and GPU/model checks remain
 deferred as requested. There is no new performance claim.
 
 ## Queued GDN replay metadata — 2026-10-10
@@ -21,9 +34,9 @@ after submitting its ordered commit and recording the event. A separate
 generation ticket keeps the GPU result and table loans unsettled until the
 checked poll. The shared pending core can begin a dependent cohort meanwhile,
 refuses a second acceptance until settlement, and poisons dependent work if
-the earlier GPU result fails. The collective still has one cycle/FD bridge
-and waits for that poll before another forward, so there is no overlap or
-performance claim. Code checkpoint: `d96f15aa`; the active roadmap is
+the earlier GPU result fails. At that checkpoint the collective still had one
+cycle/FD bridge and waited for that poll before another forward, so there was
+no overlap or performance claim. Code checkpoint: `d96f15aa`; the roadmap was
 **33 checked, 21 open**. Build, CTest, sanitizers and GPU/model checks remain
 deferred as requested.
 

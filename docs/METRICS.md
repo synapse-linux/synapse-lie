@@ -4,8 +4,9 @@
 Shared GDN source admission (2026-10-10) now budgets two concurrent DEVICE
 round-table sets, two pinned cycle controls and three cached HOST table blocks
 per power-of-two size bin. These are planned upper bounds, not observed GPU
-allocations or throughput. The collective still uses one cycle and one
-completion FD; no new runtime counter is exposed. Build and resource checks
+allocations or throughput. The collective alternates complete rounds between
+two cycles but still uses one completion FD; no new runtime counter is exposed.
+Build and resource checks
 are deferred.
 
 The ModelOpt benchmark plan JSONL records `prefill_fp8` as `0` or `1` and

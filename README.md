@@ -15,7 +15,7 @@ and [remaining gates](docs/ALGORITHM-PARITY.md).
 Current unbuilt source publishes accepted GDN replay prefix/parity after the
 ordered commit is queued, retaining its GPU fault result until checked
 retirement. A second GDN cycle now owns separate controls, event and table
-loans, but the collective still selects the first cycle and waits before
+loans; completed rounds alternate between the two, with a checked wait before
 starting the next round. The active [1:1 roadmap](docs/ALGORITHM-PARITY.md)
 records **34 checked, 24 open** source and qualification items. No new GPU or
 throughput result follows.

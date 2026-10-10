@@ -3,9 +3,10 @@
 
 Shared GDN source ownership update (2026-10-10): two private cycle records
 borrow the same pending-row core, numerical Scratch and ordered CUDA stream.
-The core still permits at most one unsettled queued acceptance. The second
-cycle has not been selected by the collective, so State publication and
-prefix/KV formats retain their current behavior. Its separate table and
+The core still permits at most one unsettled queued acceptance. The collective
+selects the two cycle records in succession only after checked retirement,
+so State publication and prefix/KV formats retain their current behavior.
+Each record's separate table and
 status loans must remain owned until their own checked completion once
 successor queueing is connected. Build and fault checks are deferred.
 
