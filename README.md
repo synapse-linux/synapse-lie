@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The latest [original-Q8 decode experiment](docs/GLM53-Q8-DECODE-PIPELINE.md)
+loads two independent K groups per iteration and keeps prefill on its existing
+path. On `.157`, fixed 2K/C1/chunk2048/TG128/cache0 with `synapse-lie-bench`,
+revision r2 observes **12.224 TG tok/s** versus the saved **12.142** (+0.68%).
+Prefill measures **295.477 versus 347.775 tok/s**; this unexplained slowdown
+is retained. Revision r1 measured 347.743 PP / 11.311 TG. These single
+observations establish no substantial or repeatable gain, so the option stays
+OFF. Both source revisions and measurements remain available. Three focused
+CPU fixtures pass in Release and ASan/UBSan; task evaluation remains grouped
+at the end. [Complete timings and closed GPU windows](config/glm53-q8-pipeline-157-20261010-results.json).
+
 The current [GLM Kyojin composition](docs/GLM53-KYOJIN-PORT-ROADMAP.md)
 measures **362.91 prefill tok/s at 2K on `.155` localhost**, versus **257.37**
 for the saved same-input control (**+41.01%**). Plain decode measures

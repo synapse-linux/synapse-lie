@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-10T16:51:28.302875+00:00",
+  "plan_sha256": "dacbc7a1a3f10d8c21c87296f42de53c7baf42655d4e633f69212299e4d19761",
+  "pins": {
+    "src/models/glm53/session.c": true,
+    "src/models/glm53/qwen_quant.hip.cpp": true,
+    "src/models/glm53/qwen_quant_internal.h": true,
+    "src/models/glm53/qwen_quant_wrapper.hip.inc": true,
+    "src/models/glm53/q8_decode_pipeline.hip.inc": true,
+    "src/models/glm53/gpu_internal.h": true,
+    "cmake/glm53/CMakeLists.txt": true,
+    "cmake/glm53/KyojinCandidate.cmake": true,
+    "evidence/glm53-q8-pipeline-build-20261010-r2/build.json": true,
+    "evidence/glm53-q8-pipeline-build-20261010-r1/ctest.json": true,
+    ".deps/glm53-q8-decode-pipeline-20261010-r2/CMakeCache.txt": true
+  },
+  "passed": true,
+  "gpu_access": false
+}

@@ -91,6 +91,29 @@ promoting it. The next source priority remains dense Q8 and native experts;
 the full context curve and task integration remain grouped at the end.
 [Every `.157` sample, timer and closure](../config/glm53-q2-packed-157-20261010-results.json).
 
+## Q8 decode source slice: independent K-group loads
+
+The user-requested Q8 work now has a private decode-only projection entry.
+It adapts the pinned INT8 GEMV load scheduling to original Q8_0 weights and
+the existing Q8_1 activation pack. Revision r1 uses four row waves per CTA;
+r2 restores one row wave and loads two K groups before either dot. The
+prefill route, including its final vocabulary head, keeps the prior kernel.
+
+On `.157`, the same physical2K/C1/chunk2048/TG128/cache0 contract gives
+r1 PP347.743/TG11.311 and r2 PP295.477/TG12.224, against the saved composite
+PP347.775/TG12.142. The control is neither rebuilt nor rerun. R2's observed
+TG+0.68% remains marginal and its slower prefill is unexplained and retained;
+the shorter overall wall time is not a Q8 kernel speedup. Both candidates
+remain available, default OFF. No numerical diagnostic vetoed a run.
+[Implementation, exact observations and completed closure](GLM53-Q8-DECODE-PIPELINE.md).
+
+The remaining Q8 source work needs a mechanism that reduces repeated weight
+or activation delivery for the measured expensive shapes; fewer static
+instructions alone have not produced a substantial model gain. Do not repeat
+the already measured row-width or mapped/device placement experiments.
+Keep phase-specific prefill changes separate from decode and group the full
+context curve, original-model MTP and task integration at the end.
+
 ## Fixed starting point
 
 | Context | Current candidate PP | Current candidate plain TG | Saved parent PP | Saved parent plain TG |

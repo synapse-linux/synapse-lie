@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-10T16:45:53.467453+00:00",
+  "thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "source": "https://learn.chatgpt.com/docs/app-server#steer-an-active-turn",
+  "new_thread_created": false,
+  "turn_interrupt_called": false,
+  "owner_status": {
+    "type": "active",
+    "activeFlags": []
+  },
+  "latest_turn": {
+    "id": "01a1269a-3875-72b0-8400-73bfacc9fca3",
+    "status": "inProgress"
+  },
+  "delivery_method": "turn/steer",
+  "accepted": {
+    "turnId": "01a1269a-3875-72b0-8400-73bfacc9fca3"
+  },
+  "message": "READ ACK GLM: all three exact NON USE declarations read and retained for glm53-q8-pipeline-157-20261010-r1 plan SHA256 ce130a2b5c610cea6c55a6cac73cd8b0d27429faa3671e24780e5f6d78233ce8. Fresh admission follows; no GPU job or original FD acquired yet. Full scope remains frozen through strong closure, five-FD release, external verification and three final notices. No future grant.\n"
+}

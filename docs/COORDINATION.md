@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The GLM Q8 decode `.157` windows r1 and r2 are strongly closed. Each used
+fresh exact declarations from the three owners, five original FDs before
+stage, one masked input preflight and one original-model2K request. All
+input/model/independent-review exits are0;26 collected hashes per window
+verify locally. Both retain the five FDs through collection/review and strong
+workload closure, then release and pass two external retirement scans.
+
+For `glm53-q8-pipeline-157-20261010-r1`, plan SHA256 is
+`ce130a2b5c610cea6c55a6cac73cd8b0d27429faa3671e24780e5f6d78233ce8`.
+Strong closure is `36e64f8be234d184e945c83566f7a0bdf2ffeed95ac5ab7d163f2a227065b577`,
+release5FD `896cb27c248204036689a7835695db006102a192692f7e1092df1edf61489513`,
+and external closure `bbda31dc3284a0e3f92ea49f6f1711edf65f1e494a22ae1b03a3f7c651d5497e`.
+The first external checker failed on a copied predecessor SHA; the corrected
+read-only checker passes, with the failure preserved and no inference replay.
+
+For `glm53-q8-pipeline-157-20261010-r2`, plan SHA256 is
+`dacbc7a1a3f10d8c21c87296f42de53c7baf42655d4e633f69212299e4d19761`.
+Strong closure is `f538ece8365142f0a4f74ee630d236b5086c15ec9ba4824de74f564f310d88c1`,
+release5FD `66ec0cc8250489d53db2443929eda194e13b21f730962d4153407a411bcebdf9`,
+and external closure `0a437925970d79524c25cb06debcf55a24029ae3788675e08bf5dbf845653409`.
+Its external checker passes on the first invocation. Both verify retired
+owned PID/start/groups, empty KFD, free ports8000/19880, unchanged original
+model metadata and all five original lease identities free. All three final
+notices were sent for each window; Q2/main explicitly ACKed both closures.
+No GLM `.157` job, FD, lease, waiter, reservation or future grant remains.
+No remote build, conversion, installation, tuning or cleanup occurred.
+[Plans, exact declarations, measurements and receipts](../config/glm53-q8-pipeline-157-20261010-results.json).
+
 The user-requested GLM packed-Q2 `.157` windows r1 and r2 are strongly closed.
 `glm53-q2-packed-157-20261010-r1`, plan SHA256
 `3f155e6fc8b3bc89eabaa76c2d9ed278f03919f92c79fec908cf611ce94c597f`,

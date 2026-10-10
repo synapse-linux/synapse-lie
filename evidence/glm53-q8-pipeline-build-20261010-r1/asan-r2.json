@@ -1,0 +1,41 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "-C",
+      "cmake/glm53/KyojinCandidate.cmake",
+      "-S",
+      "cmake/glm53",
+      "-B",
+      ".deps/glm53-dsa-decode-split-asan-r1",
+      "-DLIE_SANITIZERS=ON",
+      "-DLIE_GLM53_Q8_DECODE_PIPELINE=ON"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      ".deps/glm53-dsa-decode-split-asan-r1",
+      "--target",
+      "test_glm53_batch_graph",
+      "test_glm53_session_lifetime",
+      "test_glm53_executor_contract",
+      "-j",
+      "4"
+    ],
+    "exit_code": 0
+  },
+  {
+    "argv": [
+      "ctest",
+      "--test-dir",
+      ".deps/glm53-dsa-decode-split-asan-r1",
+      "-R",
+      "^glm53_(batch_graph|session_lifetime|executor_contract)$",
+      "--output-on-failure"
+    ],
+    "exit_code": 8
+  }
+]

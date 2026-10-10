@@ -1,0 +1,57 @@
+{
+  "at": "2026-10-10T16:46:26.836016+00:00",
+  "original_fds": [
+    {
+      "device": 53,
+      "fd": 3,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t4486194\nlock:\t1: FLOCK  ADVISORY  WRITE 723103 00:21:4486194 0 EOF\n",
+      "inode": 4486194,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock"
+    },
+    {
+      "device": 53,
+      "fd": 4,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t3232146\nlock:\t1: FLOCK  ADVISORY  WRITE 723103 00:21:3232146 0 EOF\n",
+      "inode": 3232146,
+      "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock"
+    },
+    {
+      "device": 53,
+      "fd": 5,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t3206482\nlock:\t1: FLOCK  ADVISORY  WRITE 723103 00:21:3206482 0 EOF\n",
+      "inode": 3206482,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock"
+    },
+    {
+      "device": 53,
+      "fd": 6,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t3228451\nlock:\t1: FLOCK  ADVISORY  WRITE 723103 00:21:3228451 0 EOF\n",
+      "inode": 3228451,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock"
+    },
+    {
+      "device": 53,
+      "fd": 7,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t5078770\nlock:\t1: FLOCK  ADVISORY  WRITE 723103 00:21:5078770 0 EOF\n",
+      "inode": 5078770,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock"
+    }
+  ],
+  "owned": [],
+  "state": {
+    "cpu_c": [
+      55.875
+    ],
+    "kfd": [],
+    "mem_available": 131165777920,
+    "model_stat": [
+      53,
+      786094,
+      96505816384,
+      1787989371366313995,
+      1787989421761133727,
+      1787939182094821252
+    ],
+    "utc": "2026-10-10T16:46:26.835990+00:00"
+  }
+}

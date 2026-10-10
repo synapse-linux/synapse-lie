@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-mmq-candidate",
+    "-R",
+    "^glm53_(batch_graph|session_lifetime|executor_contract)$",
+    "--output-on-failure"
+  ],
+  "exit_code": 0
+}

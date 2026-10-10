@@ -1,5 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Q8 decode load scheduling measured on `.157` — 2026-10-10 UTC
+
+Connected a private, phase-specific original-Q8 decode entry inspired by the
+pinned Kyojin INT8 load schedule, retaining Qwen's Q8_0/Q8_1 readers, dot4,
+scale, accumulation and reduction order. PREFILL, including the one-token
+vocabulary head, retains its old dispatch. No new quantization, persistent
+weight copy, cache or reactive scheduling is introduced.
+
+The first revision uses four row waves per CTA and a source prefetch stage;
+the emitted code does not establish sustained load/compute overlap. The
+second uses one row wave and loads two independent K groups before consuming
+them. Static instructions fall151→117, with19 versus18 VGPR and no spill/LDS;
+these counts do not predict throughput. Original Q8 vector bytes stay exact.
+
+Using the existing core bench and physical2048 IDs, C1/chunk2048/TG128/cache0,
+the two new-only requests measure347.743/11.311 and295.477/12.224 PP/TG tok/s.
+The saved same-host control is347.775/12.142 and was neither rebuilt nor rerun.
+Revision r1 regresses TG6.84%; r2 observes+0.68% TG and−15.04% PP. R2 saves
+71.159ms decode but adds1.042s prefill, despite the unchanged prefill dispatch.
+No causal or statistical gain is established. Both candidates remain saved,
+the option stays OFF, and all128 output IDs match as a nonbinding diagnostic.
+
+Three focused Release and ASan/UBSan/LSan CPU fixtures pass. The stale-cache
+sanitizer link failure and sandbox LSan/ptrace failure remain alongside the
+passing host rerun. Both GPU windows complete input/model/review exit0 with
+26 artifact hashes each verified, original-five-FD strong closure, release,
+external two-scan verification and all three final notices. The first r1
+external checker failed on a stale plan SHA; its corrected read-only rerun
+passes without model replay. No GPU work or reservation remains.
+[Implementation and every observation](GLM53-Q8-DECODE-PIPELINE.md),
+[result index](../config/glm53-q8-pipeline-157-20261010-results.json).
+
 ## GLM packed Q2 on `.157`: marginal observed PP difference — 2026-10-10 UTC
 
 Reused the saved composite and packed-Q2 binaries with existing

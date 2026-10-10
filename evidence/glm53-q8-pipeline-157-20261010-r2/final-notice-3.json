@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-10T16:55:24.051392+00:00",
+  "thread_id": "01a0fb73-1367-7313-b771-6e721a4155bc",
+  "source": "https://learn.chatgpt.com/docs/app-server#steer-an-active-turn",
+  "new_thread_created": false,
+  "turn_interrupt_called": false,
+  "owner_status": {
+    "type": "idle"
+  },
+  "delivery_method": "codex queue (owner not active)",
+  "accepted": {
+    "exit_code": 0,
+    "stdout": "Queued message 01a126bd-a0b0-7c61-b79e-2767957e593e for thread 01a0fb73-1367-7313-b771-6e721a4155bc.\n",
+    "stderr": ""
+  },
+  "message": "FINE glm53-q8-pipeline-157-20261010-r2 SHA dacbc7a1a3f10d8c21c87296f42de53c7baf42655d4e633f69212299e4d19761. Single canonical Q8 candidate exits0; independent CPU review0;26 artifacts collected/hash-verified. PP295.476792 TG12.224475, all128 IDs match saved control; TG+0.68% one-shot, unchanged prefill path is slower in this observation. Strong closure f538ece8365142f0a4f74ee630d236b5086c15ec9ba4824de74f564f310d88c1; release5FD 66ec0cc8250489d53db2443929eda194e13b21f730962d4153407a411bcebdf9; external closure 0a437925970d79524c25cb06debcf55a24029ae3788675e08bf5dbf845653409. Two external scans verify owned PID/start/groups absent, KFD empty, ports8000/19880 free, original model stat unchanged and five original leases free/released. No containers. No GLM job/FD/lease/waiter/reservation/future grant. No inference repeated. New GPU work requires fresh specific coordination.\n"
+}

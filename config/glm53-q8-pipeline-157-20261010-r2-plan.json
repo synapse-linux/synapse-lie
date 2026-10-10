@@ -1,0 +1,156 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q8-pipeline-157-plan.v1",
+  "run_id": "glm53-q8-pipeline-157-20261010-r2",
+  "host": "192.168.5.157",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "created_at": "2026-10-10T16:50:36.551723+00:00",
+  "source_commit": "253c21f9ae6b",
+  "scope": "One new-only original GLM Q2 canonical 2K request of the Q8 paired-load revision. Restore one row wave per CTA and issue two independent K-group loads per loop, keeping the original dot/scale/sum/reduction order and all other dispatch. Reuse the same saved control; no reference or r1 repeat.",
+  "model": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "runner": "evidence/glm53-q8-pipeline-157-preparation-r2/window.py",
+  "runner_sha256": "422bba30eac270612e7efd4dca644369f196a059d191621daa3f9d988c9564b1",
+  "reviewer": "evidence/glm53-q8-pipeline-157-preparation-r2/review.py",
+  "reviewer_sha256": "5175bdeb830789768a9f16407c12ba8766cdd4d2ba1f60dc257712dce5f028ec",
+  "controller_provenance": "Closed r2 five-original-FD keeper/controller and independent CPU reviewer, specialized to one candidate command and previous r2 strong closure.",
+  "binaries": {
+    "candidate": {
+      "path": ".deps/glm53-q8-decode-pipeline-20261010-r2/synapse-lie-bench",
+      "staged_path": "candidate/synapse-lie-bench",
+      "sha256": "482a391348557e4e6b3f3bba1501712965da8207572a5fac66465efe3d3b7f50"
+    }
+  },
+  "inputs": {
+    "2k": {
+      "path": "evidence/glm53-existing-bench-input-2048-r1/physical-ids.json",
+      "staged_path": "inputs/2k.json",
+      "sha256": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5",
+      "physical_prompt_tokens": 2048,
+      "context_capacity": 4096,
+      "physical_ids_sha256": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f"
+    }
+  },
+  "commands": [
+    {
+      "tag": "01-candidate-2k",
+      "arm": "candidate",
+      "input": "2k",
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "inputs/2k.json",
+        "--context",
+        "4096",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1080000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/01-candidate-2k.bench.jsonl"
+      ]
+    }
+  ],
+  "input_preflights": [
+    {
+      "tag": "input-01-candidate-2k",
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "glm-quality",
+        "--tokens-file",
+        "inputs/2k.json",
+        "--context",
+        "4096",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--validate-input-only"
+      ]
+    }
+  ],
+  "command_timeout_seconds_each": 300,
+  "maximum_window_seconds": 600,
+  "window_timeout_policy": "One model command at most 300 seconds, one GPU-masked input preflight at most 30 seconds, collection/hash/independent CPU review, owned process and group strong closure under the five original FDs, release, external keeper closure verification and three final notices. No automatic future window.",
+  "cpu_limit_celsius": 98,
+  "minimum_mem_available_bytes": 17179869184,
+  "fixed_parameters": {
+    "chunk": 2048,
+    "users": 1,
+    "tg": 128,
+    "warmups": 0,
+    "repetitions": 1,
+    "kv_cache_ram_mb": 0,
+    "timeout_ms": 1080000
+  },
+  "peer_threads": [
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+    "01a0fb73-1367-7313-b771-6e721a4155bc"
+  ],
+  "reply_thread": "01a1173b-a1f8-7012-a112-37039d798596",
+  "coordination_file": "config/glm53-q8-pipeline-157-20261010-r2-coordination.json",
+  "predecessor": {
+    "label": "glm53-q8-pipeline-157-20261010-r1",
+    "release_sha256": "896cb27c248204036689a7835695db006102a192692f7e1092df1edf61489513",
+    "strong_closure_sha256": "36e64f8be234d184e945c83566f7a0bdf2ffeed95ac5ab7d163f2a227065b577",
+    "external_closure_sha256": "bbda31dc3284a0e3f92ea49f6f1711edf65f1e494a22ae1b03a3f7c651d5497e"
+  },
+  "coordination": {
+    "fresh_exact_nonuse_from_all_three_peers": true,
+    "all_five_original_fds_before_first_stage": true,
+    "custody_until_collection_hash_review_and_owned_workload_strong_closure": true,
+    "two_retirement_scans": true,
+    "external_supervisor_retirement_and_five_original_lease_release_verification": true,
+    "three_final_notices": true,
+    "no_future_grant": true
+  },
+  "task_quality_assessed": false,
+  "statistical_qualification": false,
+  "sequence_equality_required": false,
+  "performance_contract": "Only new candidate at fixed 2048 physical input IDs, chunk2048, C1, TG128, cache0, warmups0, repetitions1. Compare PP/TG canonical timers with saved same-host control 347.774988 PP / 12.141959 TG. This is not a contemporaneous/statistical pair. Keep all timings and output diagnostics; no new median or normalization.",
+  "forbidden_actions": [
+    "dependency installation",
+    "service change",
+    "GPU/CPU tuning",
+    "foreign process termination",
+    "model payload hashing",
+    "model conversion",
+    "remote GPU build",
+    "remote cleanup"
+  ],
+  "source_pins": {
+    "src/models/glm53/session.c": "fb71cd3d8f3f45363875413c8f05c343bd3bb6fb14949039417713c059077501",
+    "src/models/glm53/qwen_quant.hip.cpp": "6585a74230b7293d8980ea23cd78d6402ef51a380f112a30dd671f11310328c4",
+    "src/models/glm53/qwen_quant_internal.h": "f8cdd72c7f0da423b9f25986fae202995d0468db132835ef7dc54ca5b8d56436",
+    "src/models/glm53/qwen_quant_wrapper.hip.inc": "d5aacb50b37340094c02194766456bc128dc0fac673cb30731843d593fa0db48",
+    "src/models/glm53/q8_decode_pipeline.hip.inc": "8bae131d48f61a2e931e18aaa88d094a63f215596162c2a3dc4642eae215a274",
+    "src/models/glm53/gpu_internal.h": "02dc14e69b110c845e23d2d64d988b2e077a0058b7906070dab1d7b650889a53",
+    "cmake/glm53/CMakeLists.txt": "8cb908390787125b410125ee3537765b5815c9b9013d2db8f73259c5f395b2ac",
+    "cmake/glm53/KyojinCandidate.cmake": "c023ddd1c215bbed80847e2e38d047b169e9855c056dd99cdbcae79b7bef0391",
+    "evidence/glm53-q8-pipeline-build-20261010-r2/build.json": "0946f3c6014e025009d151d95234990c593e515c0407252b3b06a301f74d50aa",
+    "evidence/glm53-q8-pipeline-build-20261010-r1/ctest.json": "58d34556f481ef265dabd6380d830c9bab3c9f143480b62b0d107f7156c48d9e",
+    ".deps/glm53-q8-decode-pipeline-20261010-r2/CMakeCache.txt": "de2b48d82a64e47a62f43127f47f237b7aaa708a0a37d318d4b08b1dc3db6648"
+  },
+  "saved_reference": {
+    "run_id": "glm53-q2-packed-157-20261010-r2",
+    "plan_sha256": "7db86595ced6c9691c3de01cccf2257e078126947fe55e253761844a9d30dd2a",
+    "binary_sha256": "6d9ee278625c97a80c37828bf91a669b3c52360b16ec18774ec16f2452c7c7ba",
+    "result_path": "evidence/glm53-q2-packed-157-20261010-r2/remote/evidence/01-parent-2k.bench.jsonl",
+    "result_sha256": "f83c96e5c63121ed3396ed07993e7cedeb096b583fb45ebcf63d67ab8b92af11"
+  }
+}

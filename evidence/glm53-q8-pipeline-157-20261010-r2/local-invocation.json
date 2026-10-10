@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-10T16:52:52.102129+00:00",
+  "plan_sha256": "dacbc7a1a3f10d8c21c87296f42de53c7baf42655d4e633f69212299e4d19761",
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-pipeline-157-20261010-r2",
+  "runner_sha256": "422bba30eac270612e7efd4dca644369f196a059d191621daa3f9d988c9564b1",
+  "scope": "One new-only original GLM Q2 canonical 2K request of the Q8 paired-load revision. Restore one row wave per CTA and issue two independent K-group loads per loop, keeping the original dot/scale/sum/reduction order and all other dispatch. Reuse the same saved control; no reference or r1 repeat."
+}

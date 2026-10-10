@@ -11,6 +11,23 @@ namespace glm53_qwen {
 #undef HIP_QUANTIZE_BLOCK_SIZE
 #include "vector.inc"
 #include "down_rows4.inc"
+#include "q8_decode_pipeline.hip.inc"
+}
+extern "C" int lie_glm53_qwen_q8_pipeline_launch(void *stream,
+    const void *weights,const void *packed,float *out,uint32_t columns,
+    uint32_t rows) {
+    if(!stream || !weights || !packed || !out || !rows || rows>154880)
+        return static_cast<int>(hipErrorInvalidValue);
+#define Q8_PIPE(K) case K: hipLaunchKernelGGL((glm53_qwen::q8_decode_pipeline<K>), \
+    dim3(rows),dim3(32),0,static_cast<hipStream_t>(stream), \
+    static_cast<const glm53_qwen::block_q8_0 *>(weights), \
+    static_cast<const glm53_qwen::block_q8_1 *>(packed),out,rows);break
+    switch(columns) {
+    Q8_PIPE(2048);Q8_PIPE(4096);Q8_PIPE(8192);Q8_PIPE(16384);
+    default:return static_cast<int>(hipErrorInvalidValue);
+    }
+#undef Q8_PIPE
+    return static_cast<int>(hipGetLastError());
 }
 extern "C" int lie_glm53_qwen_pack_decode_down_launch(void *stream,
     const float *x,void *packed) {

@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: MIT */
-extern "C" lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *g,
+static lie_status qwen_matvecs(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,uint32_t k,
-    const lie_glm53_qwen_projection *p,uint32_t count,lie_error *e) {
+    const lie_glm53_qwen_projection *p,uint32_t count,bool decode,lie_error *e) {
+    (void)decode;
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
     if(!p || !count || count>16 || !k || k>16384 || (k%256 && k!=128))
         return fail(e,LIE_INVALID,"Invalid Qwen GLM projection geometry");
@@ -42,11 +43,30 @@ extern "C" lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *g,
         const auto &d=p[i];
         const unsigned char *weight=reinterpret_cast<const unsigned char *>(d.weights->data)+
             row_bytes(d.type,k)*d.rows*d.bank;
+#if LIE_GLM53_Q8_DECODE_PIPELINE
+        if(decode && d.type==8 && d.rows_per_wave==1 && d.rows>=2048 &&
+           (k==2048 || k==4096 || k==8192 || k==16384)) {
+            s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_q8_pipeline_launch(
+                g->stream,weight,scratch->data,d.out->data,k,d.rows)),e);
+            if(s!=LIE_OK)return s;
+            continue;
+        }
+#endif
         s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_project_launch(g->stream,
             weight,scratch->data,ids,d.out->data,d.type,k,d.rows,d.rows_per_wave)),e);
         if(s!=LIE_OK)return s;
     }
     return complete(g,e);
+}
+extern "C" lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,uint32_t k,
+    const lie_glm53_qwen_projection *p,uint32_t count,lie_error *e) {
+    return qwen_matvecs(g,scratch,x,k,p,count,false,e);
+}
+extern "C" lie_status lie_glm53_gpu_qwen_matvecs_decode(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,uint32_t k,
+    const lie_glm53_qwen_projection *p,uint32_t count,lie_error *e) {
+    return qwen_matvecs(g,scratch,x,k,p,count,true,e);
 }
 extern "C" lie_status lie_glm53_gpu_qwen_matvec(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *scratch,

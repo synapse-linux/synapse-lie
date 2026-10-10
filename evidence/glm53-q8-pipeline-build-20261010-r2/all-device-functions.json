@@ -1,0 +1,18 @@
+{
+  "reference_functions": 156,
+  "candidate_functions": 160,
+  "common_functions_byte_identical": 154,
+  "changed_common": [
+    "_ZN10glm53_qwenL16Q2DownRowsKernelILNS_9ggml_typeE16ELi4ELb0EEEvPKvS3_PKiPfjjjjjjjjjS3_",
+    "_ZN10glm53_qwenL17mul_mat_vec_q_moeILNS_9ggml_typeE16ELi1ELb0EEEvPKvS3_PKiPfjjjjjjjjjS3_"
+  ],
+  "added": [
+    "_ZN10glm53_qwenL18q8_decode_pipelineILj16384EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj",
+    "_ZN10glm53_qwenL18q8_decode_pipelineILj2048EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj",
+    "_ZN10glm53_qwenL18q8_decode_pipelineILj4096EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj",
+    "_ZN10glm53_qwenL18q8_decode_pipelineILj8192EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj"
+  ],
+  "removed": [],
+  "gpu_access": false,
+  "limits": "Instruction-byte equality of common device functions does not establish host scheduling, residency, clock or elapsed-time equivalence."
+}

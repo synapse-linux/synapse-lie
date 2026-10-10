@@ -1,0 +1,11 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-dsa-decode-split-asan-r1
+    Start 19: glm53_session_lifetime
+1/3 Test #19: glm53_session_lifetime ...........   Passed    0.15 sec
+    Start 20: glm53_executor_contract
+2/3 Test #20: glm53_executor_contract ..........   Passed    0.01 sec
+    Start 21: glm53_batch_graph
+3/3 Test #21: glm53_batch_graph ................   Passed    0.24 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =   0.40 sec

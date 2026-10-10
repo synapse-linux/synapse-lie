@@ -20,6 +20,7 @@ option(LIE_GLM53_BF16_GROUP8 "Experimental eight-token original-order BF16 group
 option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
 option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the wide GLM Q8 prefill projection" OFF)
+option(LIE_GLM53_Q8_DECODE_PIPELINE "Experimental original-Q8 decode with two independent K-group loads" OFF)
 option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock scale reuse" OFF)
 option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half bytes and raw prefetch" OFF)
 option(LIE_GLM53_IQ2_PAIR80 "Experimental 80-token paired IQ2 expert tile" OFF)
@@ -242,6 +243,7 @@ if(LIE_GLM53_HIP)
   find_package(Threads REQUIRED)
   target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
   target_compile_definitions(lie_glm53_gpu PRIVATE
+    LIE_GLM53_Q8_DECODE_PIPELINE=$<BOOL:${LIE_GLM53_Q8_DECODE_PIPELINE}>
     LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>
     LIE_GLM53_BF16_GROUP8=$<BOOL:${LIE_GLM53_BF16_GROUP8}>
     LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>

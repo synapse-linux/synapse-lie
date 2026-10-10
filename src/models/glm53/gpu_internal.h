@@ -98,6 +98,12 @@ lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *,
     lie_glm53_gpu_buffer *scratch, const lie_glm53_gpu_buffer *x,
     uint32_t columns, const lie_glm53_qwen_projection *, uint32_t count,
     lie_error *);
+/* Same validated group contract, explicitly selected only in DECODE. The
+ * experimental Q8 pipeline keeps one-token PREFILL vocabulary heads separate. */
+lie_status lie_glm53_gpu_qwen_matvecs_decode(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,
+    uint32_t columns,const lie_glm53_qwen_projection *,uint32_t count,
+    lie_error *);
 /* Explicit scoped Flash decode candidate. Reuses existing batch buffers,
  * original MMVQ bodies and scalar epilogues. Safe IDs and sticky fault stay
  * on device; caller checks fault after drain before publishing logits/frontier. */

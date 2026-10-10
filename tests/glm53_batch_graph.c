@@ -133,6 +133,16 @@ lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *g,
     }
     ++numeric_calls;GO("lie_glm53_gpu_qwen_matvecs");return LIE_OK;
 }
+lie_status lie_glm53_gpu_qwen_matvecs_decode(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,uint32_t k,
+    const lie_glm53_qwen_projection *p,uint32_t count,lie_error *e) {
+    /* A one-token prefill tail/head must retain the prefill dispatch. */
+    CHECK(!inventory_prefill && scope_active && count>=1 && count<=2);
+    if(count==1)return lie_glm53_gpu_qwen_matvec(g,p[0].out,scratch,
+        p[0].weights,p[0].type,k,p[0].rows,p[0].banks,p[0].bank,x,
+        p[0].rows_per_wave,e);
+    return lie_glm53_gpu_qwen_matvecs(g,scratch,x,k,p,count,e);
+}
 static void remember_state(lie_glm53_gpu_buffer **saved,lie_glm53_gpu_buffer *current) {
     CHECK(current);
     if(*saved)CHECK(*saved==current);else *saved=current;

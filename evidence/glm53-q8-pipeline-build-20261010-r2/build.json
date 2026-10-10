@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-10T16:49:29.100836+00:00",
+  "gpu_masked": true,
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-candidate",
+        "--target",
+        "synapse-lie-bench",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "saved": {
+    ".deps/glm53-q8-decode-pipeline-20261010-r2/synapse-lie-bench": "482a391348557e4e6b3f3bba1501712965da8207572a5fac66465efe3d3b7f50",
+    ".deps/glm53-q8-decode-pipeline-20261010-r2/CMakeCache.txt": "de2b48d82a64e47a62f43127f47f237b7aaa708a0a37d318d4b08b1dc3db6648"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-10T16:52:52.069075+00:00",
+  "thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "source": "https://learn.chatgpt.com/docs/app-server#steer-an-active-turn",
+  "new_thread_created": false,
+  "turn_interrupt_called": false,
+  "owner_status": {
+    "type": "active",
+    "activeFlags": []
+  },
+  "latest_turn": {
+    "id": "01a1269a-3875-72b0-8400-73bfacc9fca3",
+    "status": "inProgress"
+  },
+  "delivery_method": "turn/steer",
+  "accepted": {
+    "turnId": "01a1269a-3875-72b0-8400-73bfacc9fca3"
+  },
+  "message": "READ ACK GLM: all three exact NON USE declarations read/retained for glm53-q8-pipeline-157-20261010-r2 SHA dacbc7a1a3f10d8c21c87296f42de53c7baf42655d4e633f69212299e4d19761. Fresh admission follows. Full frozen scope through strong closure, release5FD, external verification and three final notices; no future grant.\n"
+}

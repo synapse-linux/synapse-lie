@@ -2,7 +2,7 @@
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
   "created_at": "2026-10-10T07:27:28.549666+00:00",
-  "status": "composed-2k-checkpoint-measured; Q2-packed-source-measured-with-variability; keep-option-and-investigate-stalls",
+  "status": "composed-2k-checkpoint-measured; Q8-decode-r1-r2-measured; marginal-r2-TG-and-slower-PP-retained-default-off",
   "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
   "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
   "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
@@ -174,11 +174,35 @@
         "src/models/glm53/decode_heads.hip.inc",
         "src/models/glm53/decode_experts.hip.inc",
         "src/models/glm53/qwen_quant.hip.cpp",
-        "src/models/glm53/qwen_dense.hip.cpp"
+        "src/models/glm53/qwen_dense.hip.cpp",
+        "src/models/glm53/q8_decode_pipeline.hip.inc"
       ],
       "deliverable": "Separate short-query split-key attention and useful original-weight projection/shape policies.",
-      "present_state": "The opt-in split-key latent-attention port is built and measured: at128K its one-shot TG change is +0.31% and total time +0.81% versus saved direct-top-k parent, so this sample shows no practical gain. The separate eight-wave index scorer was measured with split-key OFF: TG +12.00%, PP +0.55%, TTFT -0.53%, total -0.76%. All128 output IDs matched in the wave sample as a diagnostic only; task quality remains unassessed. The GLM CMake default selects wave ON and LIE_GLM53_DECODE_INDEX_WAVE=OFF retains the scalar control. The next source import is MTP; compose selected prefill and decode imports only after it is connected.",
-      "measurement": "Split-key: config/glm53-dsa-decode-split-155-20261010-r1-results.json. Wave scorer: config/glm53-dsa-decode-wave-155-20261010-r2-results.json, one original-antirez-Q2 C1 128K sample on .155 against saved direct-top-k with identical physical IDs, chunk2048/TG128/cache off. Both windows have independent strong closure. One sample is not statistical qualification."
+      "present_state": "The opt-in split-key latent-attention port is built and measured: at128K its one-shot TG change is +0.31% and total time +0.81% versus saved direct-top-k parent, so this sample shows no practical gain. The separate eight-wave index scorer was measured with split-key OFF: TG +12.00%, PP +0.55%, TTFT -0.53%, total -0.76%. All128 output IDs matched in the wave sample as a diagnostic only; task quality remains unassessed. The GLM CMake default selects wave ON and LIE_GLM53_DECODE_INDEX_WAVE=OFF retains the scalar control. MTP source and CLI admission are now connected; original-model MTP evaluation remains grouped at the end.",
+      "measurement": "Split-key: config/glm53-dsa-decode-split-155-20261010-r1-results.json. Wave scorer: config/glm53-dsa-decode-wave-155-20261010-r2-results.json, one original-antirez-Q2 C1 128K sample on .155 against saved direct-top-k with identical physical IDs, chunk2048/TG128/cache off. Both windows have independent strong closure. One sample is not statistical qualification.",
+      "q8_projection_experiment": {
+        "id": "q8_decode_pipeline",
+        "result": "config/glm53-q8-pipeline-157-20261010-results.json",
+        "result_sha256": "1e5abf63dc2f54df045eadfaa55323be812d9ac5f5092d2707556b0c61bed07b",
+        "new_source_connected": true,
+        "performance_measured": true,
+        "promoted": false,
+        "numerical_diagnostics_binding": false,
+        "host": ".157",
+        "reference_prefill_tps": 347.77498830897406,
+        "reference_decode_tps": 12.141958585681568,
+        "prefill_tps": [
+          347.74347585174127,
+          295.4767921826485
+        ],
+        "decode_tps": [
+          11.31141367853475,
+          12.224474727280821
+        ],
+        "statistical_qualification": false,
+        "reference_rebuilt_or_rerun": false,
+        "interpretation": "r2 observes TG+0.68% and PP-15.04%, with preceding prefill dispatch retained. No substantial or repeatable speedup is established. Keep r1/r2 source and saved binaries; option default OFF."
+      }
     },
     {
       "id": "glm_mtp",
@@ -240,9 +264,7 @@
   ],
   "source_audit": "evidence/glm53-kyojin-port-roadmap-r1/dispatch-audit.json",
   "coordination": {
-    "no_157_use": "halo-original-core19-q2-full-20261010-r9",
-    "no_157_use_declaration": "evidence/coordination/halo-original-core19-q2-full-20261010-r9-glm-exact-non-use.txt",
-    "performance_host": ".155",
+    "performance_host": ".157 for latest Q8 screen; .155 historical windows retained",
     "performance_runs": [
       "glm53-kda-block16-core16k-155-20261010-r2",
       "glm53-kda-block16-core128k-155-20261010-r1",
@@ -251,22 +273,27 @@
       "glm53-dsa-m64n128-core128k-155-20261010-r1",
       "glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1",
       "glm53-dsa-direct-topk-score512-core128k-155-20261010-r1",
-      "glm53-dsa-decode-wave-core128k-155-20261010-r2"
+      "glm53-dsa-decode-wave-core128k-155-20261010-r2",
+      "glm53-q8-pipeline-157-20261010-r1",
+      "glm53-q8-pipeline-157-20261010-r2"
     ],
     "performance_windows_strongly_closed": true,
     "future_157_grant": false,
     "last_strongly_closed_performance_run": {
-      "run_id": "glm53-composed-core2k-155-20261010-r2",
-      "result": "config/glm53-composed-core2k-155-20261010-results.json",
-      "release_sha256": "34393b0028225b748a51f12f4bced48ea600d0fe0d1bf3b6a3b3622c5cda778a",
-      "host": ".155",
-      "157_used": false
-    }
+      "run_id": "glm53-q8-pipeline-157-20261010-r2",
+      "result": "config/glm53-q8-pipeline-157-20261010-r2-results.json",
+      "release_sha256": "66ec0cc8250489d53db2443929eda194e13b21f730962d4153407a411bcebdf9",
+      "strong_closure_sha256": "f538ece8365142f0a4f74ee630d236b5086c15ec9ba4824de74f564f310d88c1",
+      "host": ".157",
+      "157_used": true
+    },
+    "historical_no_157_use": "halo-original-core19-q2-full-20261010-r9",
+    "historical_no_157_use_declaration": "evidence/coordination/halo-original-core19-q2-full-20261010-r9-glm-exact-non-use.txt"
   },
   "new_inference_code": true,
   "new_gpu_result": true,
   "latest_result": "config/glm53-composed-core2k-155-20261010-results.json",
-  "latest_experiment": "config/glm53-q2-packed-pipeline-155-20261010-results.json",
+  "latest_experiment": "config/glm53-q8-pipeline-157-20261010-results.json",
   "candidate_under_test": {
     "build": "evidence/glm53-composed-mtp-admission-build-20261010-r1/build.json",
     "build_record_sha256": "45aa873075ebf0088b58ad819074e8ca282e785b6b0eae3ebd2a300289bfefe9",
@@ -335,7 +362,8 @@
       }
     },
     "performance_policy": "Keep prefill/decode results separate. Keep plain AR as fallback. Numerical mismatches and greedy-token divergence are diagnostics, not performance vetoes.",
-    "gpu_status": "All four new local .155 Q2 packed windows are strongly closed; original epoch lease free, no KFD clients. No .157 access or future grant."
+    "gpu_status": "All GLM .155 and .157 windows in this roadmap are closed. Latest .157 Q8 r2 has collection/hash/review, strong workload closure under five original FDs, release, external two-scan verification and three final notices. No job/lease/reservation or future grant.",
+    "q8_decode_status": "Two phase-specific source revisions connected and measured. r2 shows only marginal TG, with slower PP retained. Future Q8 changes need a concrete repeated-read or scheduling mechanism beyond static instruction reduction; do not repeat measured row-width or mapped/device placement screens."
   },
   "source_audit_findings": {
     "moe_dispatch": {
@@ -366,6 +394,12 @@
     "q2_down_packed_pipeline": {
       "finding": "Q2 loaders redundantly read the same packed 32-byte plane and global scale. An opt-in first-party wave pipeline retains original codes in LDS and per-superblock scale in registers, halving the code LDS and double-buffering activations. Static VGPR 96 -> 89, scratch 0, LDS 18560 -> 20736; only one of ten offload bundles changes. New original-model 2K observations vary widely and a trace records an unchanged MMQ call at 2.278 s versus the next-largest 8.027 ms. No stable gain/regression attribution is made; keep the candidate and all observations.",
       "result": "config/glm53-q2-packed-pipeline-155-20261010-results.json"
+    },
+    "q8_decode_loads": {
+      "finding": "Original Q8 already uses native I8 dot4. New r2 loads two original eight-block K groups before four dot4 operations, retains half scales until consumption and preserves the sum/reduction order. Static instructions 151 to 117, VGPR 18 to 19, no spill/LDS. The phase-specific entry prevents the single-token PREFILL vocabulary head entering this decode kernel.",
+      "result": "config/glm53-q8-pipeline-157-20261010-results.json",
+      "source": "config/glm53-q8-decode-pipeline-source.json",
+      "bandwidth_measured": false
     }
   },
   "previous_candidate_under_test": {
@@ -388,6 +422,29 @@
     "numerical_diagnostics_binding": false
   },
   "latest_experiment_detail": {
+    "id": "q8_decode_pipeline",
+    "result": "config/glm53-q8-pipeline-157-20261010-results.json",
+    "result_sha256": "1e5abf63dc2f54df045eadfaa55323be812d9ac5f5092d2707556b0c61bed07b",
+    "new_source_connected": true,
+    "performance_measured": true,
+    "promoted": false,
+    "numerical_diagnostics_binding": false,
+    "host": ".157",
+    "reference_prefill_tps": 347.77498830897406,
+    "reference_decode_tps": 12.141958585681568,
+    "prefill_tps": [
+      347.74347585174127,
+      295.4767921826485
+    ],
+    "decode_tps": [
+      11.31141367853475,
+      12.224474727280821
+    ],
+    "statistical_qualification": false,
+    "reference_rebuilt_or_rerun": false,
+    "interpretation": "r2 observes TG+0.68% and PP-15.04%, with preceding prefill dispatch retained. No substantial or repeatable speedup is established. Keep r1/r2 source and saved binaries; option default OFF."
+  },
+  "previous_experiment_detail": {
     "id": "q2_down_packed_pipeline",
     "result": "config/glm53-q2-packed-pipeline-155-20261010-results.json",
     "result_sha256": "46dae891eadac335e3ad92293f1d5239ba37e0f9e75f0f5c82311d29475c1737",
