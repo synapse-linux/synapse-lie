@@ -2,6 +2,21 @@
 
 # Development progress
 
+## Correct long reasoning markers in grammar construction — October 10, 2026
+
+The model-format API added at `b1c69c2d` admits 64-byte markers, but its grammar
+builder retained work buffers sized for the old 11-byte tool prefix. A new
+12-byte fixture reproduces an out-of-bounds transition access under UBSan.
+Admission and both buffers now use the same public 64-byte bound.
+
+Six focused core/HTTP controls and two pristine/fallback grammar and cache
+comparisons pass with sanitizers. Lengths 1, 8, 11, 12, 13, 63 and 64, overlapping
+prefixes, copied marker lifetimes and partial-construction work-budget refusal
+are covered. The [receipt](development/validation/reasoning-marker-bounds-host-2026-10-10.json)
+retains the original exit8 and the corrected checks. The frozen Qwen benchmark
+uses an 8-byte marker; this finding does not establish a cause for its anomalies.
+Native constrained tool arguments remain a separate open integration.
+
 ## Gufo functional updates in the shared C17 path — October 10, 2026
 
 G1 and the CPU part of G3 are implemented locally. Qwen now renders late

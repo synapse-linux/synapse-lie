@@ -38,7 +38,11 @@ Invalid initialization and short-buffer refusals preserve decoder state.
 
 `lie_composition_reasoning_marker` lets model providers construct the C17
 reasoning-to-answer grammar with their declared marker. Construction copies
-the marker into the automaton. The original composition entry point and the
+the marker into the automaton. Admission and transition/candidate work buffers
+share `LIE_COMPOSITION_MARKER_BYTES` (64). The long-marker
+[sanitizer regression](../development/validation/reasoning-marker-bounds-host-2026-10-10.json)
+covers the old 11-byte boundary, the maximum and bounded-work retirement.
+The original composition entry point and the
 transitional Qwen `WithReasoning` binding retain their Qwen spelling; new model
 bindings must use the marker-aware entry point and include marker identity in
 any grammar cache key. The complete chat/tool renderer is still a model-family

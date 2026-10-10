@@ -6,6 +6,7 @@
 extern "C" {
 #endif
 #define LIE_GRAMMAR_COMPOSITION_ABI 1u
+#define LIE_COMPOSITION_MARKER_BYTES 64u
 typedef enum {
   LIE_COMPOSITION_OK, LIE_COMPOSITION_INVALID, LIE_COMPOSITION_RESOURCE,
   LIE_COMPOSITION_TABLE_LIMIT, LIE_COMPOSITION_WORK_LIMIT
@@ -45,8 +46,8 @@ lie_composition_status lie_composition_reasoning(
   const lie_composition_description *, const lie_grammar_program *, bool,
   lie_grammar_composition **output);
 /* Model-supplied marker, normally format.close_marker. Copies the marker into
- * the automaton; 1..64 bytes, no tokenization/model calls. The older entry point
- * is the Qwen compatibility spelling with </think>. */
+ * the automaton; 1..LIE_COMPOSITION_MARKER_BYTES, no tokenization/model calls.
+ * The older entry point is the Qwen compatibility spelling with </think>. */
 lie_composition_status lie_composition_reasoning_marker(
   const lie_composition_description *, const lie_grammar_program *, bool,
   const char *marker, size_t marker_bytes, lie_grammar_composition **output);

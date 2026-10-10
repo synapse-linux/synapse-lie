@@ -169,14 +169,17 @@ static bool literal(lie_grammar_composition *c, const uint8_t *bytes, size_t cou
 }
 static bool marker(lie_grammar_composition *c, const char *text, size_t n,
                    uint32_t target, bool nullable, uint32_t *out) {
+  if (!text || !n || n > LIE_COMPOSITION_MARKER_BYTES)
+    return fail(c, LIE_COMPOSITION_INVALID);
   if (!capacity(c, n, nullable ? n * 256 : 0, 0)) return false;
   uint32_t base = (uint32_t)c->rules.count;
   for (size_t i = 0; i < n; ++i) if (new_rule(c) == NONE) return false;
   for (size_t prefix = 0; prefix < n; ++prefix) {
     if (nullable && !append(c, base + (uint32_t)prefix, NULL, 0)) return false;
-    uint8_t transitions[12][32] = {{0}};
+    uint8_t transitions[LIE_COMPOSITION_MARKER_BYTES + 1][32];
+    memset(transitions, 0, (n + 1) * sizeof(*transitions));
     for (unsigned byte = 0; byte < 256; ++byte) {
-      uint8_t candidate[11];
+      uint8_t candidate[LIE_COMPOSITION_MARKER_BYTES];
       memcpy(candidate, text, prefix); candidate[prefix] = (uint8_t)byte;
       size_t matched = prefix + 1;
       while (matched) {
@@ -303,7 +306,7 @@ lie_composition_status lie_composition_reasoning(const lie_composition_descripti
 lie_composition_status lie_composition_reasoning_marker(const lie_composition_description *d,
   const lie_grammar_program *base, bool stop, const char *close, size_t bytes,
   lie_grammar_composition **out) {
-  if (!valid(d) || !base || !out || !close || !bytes || bytes > 64)
+  if (!valid(d) || !base || !out || !close || !bytes || bytes > LIE_COMPOSITION_MARKER_BYTES)
     return LIE_COMPOSITION_INVALID;
   lie_grammar_composition *c = create(d);
   if (!c) return LIE_COMPOSITION_RESOURCE;
