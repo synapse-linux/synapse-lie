@@ -28,27 +28,44 @@ original encoded formats:
 | BF16 (30) | 6 | 82,052,096 |
 
 The existing HIP numerical readers cover these types, but the MTP layer is
-not a 46th trunk step. `session_open` binds its views, then allocates
-recurrent/DSA state and iterates only layers 0–44. The provider returns
-`LIE_UNSUPPORTED` for the MTP ABI. No draft tokens, MTP state or acceptance
-are computed. Weight-format compatibility therefore does not constitute an
-MTP implementation. [Catalog fixture](../tests/data/glm53-tensors.json),
+not a 46th trunk step. Session setup binds its views, and an explicit MTP open
+allocates a separate predictor DSA frontier; execution still iterates only
+layers 0–44. A target-side source slice can capture per-position logits and
+hidden rows, then restore/replay the trunk accepted prefix, but no layer-45
+draft is computed and the provider returns `LIE_UNSUPPORTED` for the MTP ABI.
+Weight-format compatibility therefore does not constitute a completed MTP
+implementation. [Catalog fixture](../tests/data/glm53-tensors.json),
 [session](../src/models/glm53/session.c),
 [capability stubs](../src/models/glm53/capabilities.c),
 [retained C17 MTP ABI pin](../config/glm53-lie-bench-source.json)
 (`.deps/glm53-lie-bench-core/include/lie/mtp.h` locally).
 
-## Why the existing batched prefill cannot verify drafts
+## Target verification source slice
 
-`prefill_batch` runs all 45 trunk layers for a suffix, reads only its **last**
-vocabulary logits and advances `position` by the full suffix after success.
-KDA convolution/recurrent buffers and DSA latent/pool/tail are mutated during
-the run; an admitted failure poisons the session. A speculative verifier needs
-target logits at every proposed position and must publish only the accepted
-prefix. Calling the current prefill with draft tokens, then discarding a
-rejected suffix, would leave future state contaminated. The C17 MTP ABI
-already represents a completed target-verified burst and accepted/drafted
-counts, but GLM does not implement its provider entry points.
+Ordinary `prefill_batch` still reads only its **last** vocabulary logits. An
+explicit MTP-session capture path now evaluates shared output norm/head rows
+for up to three proposed tokens and returns each position's target logits and
+post-output-norm hidden state. It uses the existing row projection per token,
+so it does not substitute a different batched output-head arithmetic path.
+This source slice has not been compiled or used by the provider.
+
+The session now checkpoints the 34 KDA convolution/recurrent frontiers and 11
+DSA tail rings before verification. If fewer than all proposals are accepted,
+`lie_glm53_session_mtp_commit_prefix` restores that state and replays only the
+accepted target prefix. The append-only DSA latent and pool rows beyond the
+published position remain invisible and are overwritten on replay. The exact
+checkpoint allocation is 152,678,400 bytes (145.606 MiB); the source-level
+copy set excludes transient mHC scratch. Capture adds 1,907,712 GPU bytes and
+1,907,712 host bytes for row outputs. At 128K,
+the separate predictor DSA frontier projects to another 142,610,432 bytes.
+These are source allocation sizes, not measured memory fit or copy bandwidth;
+MTP admission memory reporting is not yet connected.
+
+This commits only the target-side transactional slice. Layer-45 predictor
+forward, predictor-state commit, C17 MTP provider entry points and benchmark
+integration remain absent. A stub or serial draft loop is not a completed MTP
+implementation. The C17 MTP ABI already represents a completed
+target-verified burst and accepted/drafted counts.
 [Current prefill](../src/models/glm53/prefill.inc),
 [C17 MTP ABI pin](../config/glm53-lie-bench-source.json).
 
@@ -63,13 +80,17 @@ DSA-tail buffers alone are:
 | Three mHC scratch buffers | 3 × 4 × 4096 × F32 | 196,608 |
 | **Naive full-frontier snapshot** | These four allocations | **152,875,008 (145.793 MiB)** |
 
-This is a source-level copy-size example, **not** a required MTP allocation,
-measured bandwidth or full state inventory. A shadow/recompute design may
-avoid a full snapshot. Conversely it excludes MTP predictor state, per-draft
-logits and temporary verification arrays. DSA prefix rows are append-only
-under a correct visible-frontier policy, but overwritten tail slots and every
-KDA recurrent frontier still need transactional handling. At 128K–1M, all
-additional allocations require a measured memory-fit gate.
+This is a conservative source-level full-frontier example, not the exact MTP
+checkpoint allocation or a measured bandwidth. The current target-side source
+checkpoint copies KDA recurrence, KDA convolution history and DSA tail only:
+152,678,400 bytes (145.606 MiB), excluding the 196,608 bytes of transient mHC
+scratch. It also allocates 1,907,712 GPU bytes for target row outputs and
+1,907,712 host bytes for output staging. This
+does not include MTP predictor state, per-draft predictor workspaces or the
+layer-45 frontier. The append-only DSA latent/pool rows beyond the published
+frontier are hidden by position and overwritten during accepted-prefix replay.
+The checkpoint source is uncompiled; memory fit and copy bandwidth remain
+unmeasured.
 
 Layer 45 is a DSA layer. If its predictor state uses the current DSA latent,
 pool and tail representation, its **own** capacity would add 142,610,432
@@ -92,13 +113,13 @@ using LIE's one saved rate, not Kyojin acceptance measurements. Different
 weights, request timing and verification geometry make a direct attribution
 invalid.
 
-The next implementation gate is a state-correct, bounded target verifier that
-returns logits per proposed position and commits an accepted prefix, with
-the original ordinary decode as an unchanged fallback. Then connect the
-embedded MTP layer under the existing C17 ABI, qualify rejected/partial
-bursts and cancellation against exact plain greedy output, and report draft
-acceptance, target-pass width, memory peak and rate separately. Preserve the
-canonical plain PP/TG comparison; a speculative rate is a distinct series.
+The target-capture and trunk accepted-prefix source path is now present but
+uncompiled and not provider-connected. The next implementation gate is the
+one-position layer-45 predictor and its independent DSA state, then predictor
+accepted-prefix state, MTP ABI wiring and integration after the source bundle.
+Report draft acceptance, target-pass width, memory peak and rate separately;
+preserve plain AR as an unchanged fallback and retain the canonical plain
+PP/TG comparison as a distinct series.
 
 Reproduce the catalog and frontier arithmetic from the read-only fixture and
 `session.c`; no model payload or GPU is needed. Input SHA256s at this audit:

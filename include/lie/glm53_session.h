@@ -47,13 +47,19 @@ lie_status lie_glm53_session_prefill(lie_glm53_session *, const int32_t *tokens,
  * returns each position's target logits plus the post-output-norm trunk hidden
  * rows needed by the embedded predictor. Logit row i predicts after token i;
  * the first proposal is checked against the frontier logits from before this
- * call. It advances state through every supplied token; partial rejection
- * rollback is not yet implemented, so this source-stage primitive must not be
- * used as a speculative provider path yet. */
+ * call. It advances state through every supplied token and holds a pending
+ * decision; call `lie_glm53_session_mtp_commit_prefix` before any later step
+ * or prefill. Partial acceptance restores KDA state and the DSA tail, then
+ * replays only the accepted target prefix. */
 lie_status lie_glm53_session_prefill_mtp_capture(lie_glm53_session *,
     const int32_t *tokens,size_t count,float *position_logits,
     size_t logits_capacity,float *target_hidden,size_t hidden_capacity,
     lie_error *);
+/* Commit the accepted target prefix after MTP capture. A partial or empty
+ * prefix restores KDA state and the DSA rolling tail, then replays only the
+ * accepted target tokens. */
+lie_status lie_glm53_session_mtp_commit_prefix(lie_glm53_session *,
+    uint32_t accepted_tokens,lie_error *);
 uint32_t lie_glm53_session_position(const lie_glm53_session *);
 /* The only cross-thread operation; close/step remain on the opening thread.
  * Cancellation is observed between layers. Admitted device work drains before

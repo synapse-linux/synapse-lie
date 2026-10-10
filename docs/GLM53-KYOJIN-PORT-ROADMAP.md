@@ -194,7 +194,7 @@ wave ON and reproduces the measured executable byte-for-byte.
 | DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep score/refinement policies independently selectable; retain split-key as a measured alternative, and compose the default wave scorer with selected prefill imports before final integration/task evaluation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
 | mHC / residual operations | Owned graph and decode numerical ports connected | Fold only remaining demonstrated adjacent work while preserving the original weights and phase policy. |
-| GLM MTP | Original embedded layer 45 is catalogued; provider entries return `LIE_UNSUPPORTED` | Predictor, target verification, accepted-prefix state commit and benchmark integration remain to implement. |
+| GLM MTP | Original embedded layer45 is catalogued; target-logit/hidden capture and trunk accepted-prefix replay now exist as source slices; provider entries remain `LIE_UNSUPPORTED` | Layer-45 predictor forward/state commit, provider ABI wiring and benchmark integration remain. |
 
 The starting KDA finding is verified from the **actual saved build and link
 commands**: the pre-KDA combined candidate uses the BF16/router session compiled with
@@ -410,11 +410,17 @@ head over up to three suffix rows and returns their logits plus post-norm trunk
 hidden rows. Ordinary AR prefill remains unchanged. The provider does not call
 MTP session admission or this capture API yet, the trunk graph still iterates
 only `0..44`, and provider MTP entry points return `LIE_UNSUPPORTED`. The
-capture currently advances the whole supplied suffix; transactional rejection
-and accepted-prefix commit are still required before it can serve speculative
-decoding. Its staging adds 1,907,712 GPU bytes plus equal host staging per MTP
-session; MTP memory reporting remains open. Tensor formats are already covered
-by the existing Q8, IQ2, Q2 and BF16 readers.
+capture advances the whole supplied suffix, then holds later session calls
+until a prefix decision. `lie_glm53_session_mtp_commit_prefix` now restores 34
+KDA convolution/recurrent frontiers and 11 DSA tail rings, and replays only the
+accepted target prefix. DSA latent/pool rows beyond the published position
+remain invisible and are overwritten during replay. Cancellation restores the
+original frontier before publication. This target-side source transaction is
+not compiled and the provider does not call it. The checkpoint adds
+152,678,400 GPU bytes; target row buffers add 1,907,712 GPU bytes; host
+staging adds 1,907,712 bytes. Layer-45 predictor forward and predictor-state
+commit remain absent, as does MTP memory reporting. Tensor formats are already
+covered by the existing Q8, IQ2, Q2 and BF16 readers.
 
 The implementation should proceed as one source bundle, without inserting
 full-model integration tests between these edits:
@@ -425,13 +431,11 @@ full-model integration tests between these edits:
 2. Import the one-position MTP forward: normalized token embedding plus target
    hidden concatenation, `eh_proj`, plain residual DSA/MoE, shared-head norm,
    and the already shared output head. Keep plain AR decode as the fallback.
-3. Extend target verification to expose logits for every proposed position.
-   Keep speculative latent/pool rows beyond the published frontier invisible;
-   make KDA recurrent/convolution state and the DSA rolling tail transactional.
-   A first bounded design uses one private mutable-state checkpoint per burst
-   and replays only the accepted prefix after a partial rejection, avoiding a
-   copy of the context-sized latent cache. The current state-size audit bounds
-   that checkpoint at about 146 MiB before allocator overhead.
+3. Connect the new target-capture and trunk checkpoint/replay source slices to
+   the verifier. Keep speculative latent/pool rows beyond the published
+   frontier invisible. The source checkpoint is 152,678,400 bytes (145.606
+   MiB) and replays only the accepted prefix after partial rejection, avoiding
+   a copy of the context-sized latent cache. It is not compiled yet.
 4. Publish only a completed target-verified burst through the existing C17
    MTP ABI, including accepted/drafted counts and stop/cancel behavior. Measure
    MTP separately from plain AR; defer integration/task evaluation until the
