@@ -18,10 +18,13 @@ static bool ident(const char **input, char *out, size_t cap) {
     while (isalnum((unsigned char)*p) || *p == '_') { if (n + 1 == cap) return false; out[n++] = *p++; }
     out[n] = 0; *input = p; return true;
 }
-static int optional_rate(const char *name){
+#define OPTIONAL_GAUGES 7u
+static int optional_gauge(const char *name){
     const char *names[]={"llm_prefill_throughput","llm_decode_throughput",
-        "llm_prefill_throughput_instant","llm_decode_throughput_instant"};
-    for(unsigned n=0;n<4;++n)if(!strcmp(name,names[n]))return (int)n;
+        "llm_prefill_throughput_instant","llm_decode_throughput_instant",
+        "llm_loop_last_period","llm_loop_last_repetitions","llm_loop_last_tokens"};
+    _Static_assert(sizeof(names)/sizeof(*names)==OPTIONAL_GAUGES,"optional gauge inventory");
+    for(unsigned n=0;n<OPTIONAL_GAUGES;++n)if(!strcmp(name,names[n]))return (int)n;
     return -1;
 }
 static bool parse(const char *p, sample *s) {
@@ -51,7 +54,7 @@ static bool parse(const char *p, sample *s) {
     while(*p==' '||*p=='\t')++p;
     char *end; s->value = strtod(p, &end);
     if(p==end)return false;
-    if(!isfinite(s->value)&&!(isnan(s->value)&&optional_rate(s->name)>=0&&
+    if(!isfinite(s->value)&&!(isnan(s->value)&&optional_gauge(s->name)>=0&&
         end-p==3&&!memcmp(p,"NaN",3)))return false;
     while (*end == ' ' || *end == '\t') ++end;
     if (*end) return false; /* No timestamps/exemplars in this subset. */
@@ -88,7 +91,7 @@ int lie_prometheus_check(const char *text, lie_scrape *out, char *error, size_t 
     if (!samples || !copy) { free(samples); free(copy); snprintf(error, cap, "allocation failure"); return -1; }
     memset(out, 0, sizeof(*out)); out->layout_hash = 1469598103934665603ULL;
     size_t n = 0; bool have_tokens = false, have_uptime = false, have_ready = false;
-    bool rate_gauge[4]={0};
+    bool known_gauge[OPTIONAL_GAUGES]={0};
     char *save = NULL;
     for (char *line = strtok_r(copy, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
         if (*line == '#') {
@@ -98,10 +101,10 @@ int lie_prometheus_check(const char *text, lie_scrape *out, char *error, size_t 
             if (!strncmp(line, "# TYPE ", 7) && strcmp(p, "counter") && strcmp(p, "gauge") && strcmp(p, "histogram") && strcmp(p, "summary")) {
                 failure = "unsupported metric type"; goto fail;
             }
-            int rate=optional_rate(name);
+            int rate=optional_gauge(name);
             if(rate>=0&&!strncmp(line,"# TYPE ",7)){
-                if(strcmp(p,"gauge")){failure="throughput type must be gauge";goto fail;}
-                rate_gauge[rate]=true;
+                if(strcmp(p,"gauge")){failure="optional metric type must be gauge";goto fail;}
+                known_gauge[rate]=true;
             }
             continue;
         }
@@ -109,10 +112,10 @@ int lie_prometheus_check(const char *text, lie_scrape *out, char *error, size_t 
         if (n == SAMPLE_LIMIT || !parse(line, &samples[n])) { failure = "invalid sample grammar/bound"; goto fail; }
         sample *s = &samples[n];
         if(isnan(s->value)){
-            int rate=optional_rate(s->name);
-            if(rate<0||!rate_gauge[rate]){failure="unavailable rate lacks gauge metadata";goto fail;}
+            int rate=optional_gauge(s->name);
+            if(rate<0||!known_gauge[rate]){failure="unavailable value lacks gauge metadata";goto fail;}
         }
-        if(optional_rate(s->name)>=0&&s->value<0){failure="negative throughput";goto fail;}
+        if(optional_gauge(s->name)>=0&&s->value<0){failure="negative optional gauge";goto fail;}
         for (size_t i = 0; i < n; ++i) if (!strcmp(samples[i].name, s->name) && same_labels(&samples[i], s, false)) { failure = "duplicate series"; goto fail; }
         unsigned long long sh = hash(1469598103934665603ULL, s->name);
         for (size_t i = 0; i < s->nlabels; ++i) { sh = hash(sh, s->labels[i].key); sh = hash(sh, "="); sh = hash(sh, s->labels[i].value); sh = hash(sh, "\xff"); }

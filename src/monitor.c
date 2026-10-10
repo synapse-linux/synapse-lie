@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/prometheus.h"
+#include "lie/metrics.h"
 #include <curl/curl.h>
 #include <json-c/json.h>
 #include <errno.h>
@@ -76,7 +77,7 @@ static json_object *capture(const char *base) {
         if (i == 2) json_object_object_add(bundle, "readiness_http_status", json_object_new_int((int)status));
     }
     json_object *names_doc = field(bundle, "names", json_type_object), *names = field(names_doc, "names", json_type_array);
-    if (!names || json_object_array_length(names) > 32) goto fail;
+    if (!names || json_object_array_length(names) > LIE_MAX_METERS) goto fail;
     json_object *details = json_object_new_object(); json_object_object_add(bundle, "details", details);
     for (size_t i = 0; i < json_object_array_length(names); ++i) {
         json_object *item = json_object_array_get_idx(names, i);
@@ -116,7 +117,7 @@ static bool verify(json_object *bundle, lie_scrape *scrape, char *error, size_t 
         if (!link || !string(link, "href") || !field(link, "templated", json_type_boolean)) { failure = "discovery link missing/invalid"; goto fail; }
     }
     bool required[6] = {0}; const char *required_names[] = {"runtime.ready", "runtime.uptime", "http.connections.active", "llm.requests.rejected", "llm.tokens.generated", "http.server.requests"};
-    size_t n = json_object_array_length(names); if (!n || n > 32) goto fail;
+    size_t n = json_object_array_length(names); if (!n || n > LIE_MAX_METERS) goto fail;
     for (size_t i = 0; i < n; ++i) {
         json_object *item = json_object_array_get_idx(names, i); if (!json_object_is_type(item, json_type_string)) goto fail;
         const char *name = json_object_get_string(item);
@@ -128,14 +129,19 @@ static bool verify(json_object *bundle, lie_scrape *scrape, char *error, size_t 
         json_object *a = field(detail, "measurements", json_type_array), *tags = field(detail, "availableTags", json_type_array);
         if (!a || !tags || json_object_array_length(tags) > 4) goto fail;
         size_t count = json_object_array_length(a);
-        bool optional_rate=!strcmp(name,"llm.prefill.throughput")||!strcmp(name,"llm.decode.throughput")||
-            !strcmp(name,"llm.prefill.throughput.instant")||!strcmp(name,"llm.decode.throughput.instant");
+        bool optional_gauge=!strcmp(name,"llm.prefill.throughput")||!strcmp(name,"llm.decode.throughput")||
+            !strcmp(name,"llm.prefill.throughput.instant")||!strcmp(name,"llm.decode.throughput.instant")||
+            !strcmp(name,"llm.loop.last.period")||!strcmp(name,"llm.loop.last.repetitions")||
+            !strcmp(name,"llm.loop.last.tokens");
         bool phase_counter=!strcmp(name,"llm.prefill.tokens")||!strcmp(name,"llm.decode.tokens")||
             !strcmp(name,"llm.prefill.duration")||!strcmp(name,"llm.decode.duration");
         bool timer = !strcmp(name, "http.server.requests"), counter = phase_counter || !strcmp(name, "llm.tokens.generated") || !strcmp(name, "llm.requests.rejected") || !strcmp(name, "llm.responses.tool_errors");
         const char *additional_counters[]={"llm.tokens.reasoning","llm.tokens.reasoning_forced",
             "llm.responses.reasoning_only","llm.responses.length_reasoning","llm.responses.length_answer",
-            "llm.diagnostic.time","llm.diagnostic.prefill.calls","llm.diagnostic.prefill.tokens","llm.diagnostic.prefill.duration"};
+            "llm.diagnostic.time","llm.diagnostic.prefill.calls","llm.diagnostic.prefill.tokens","llm.diagnostic.prefill.duration",
+            "llm.loop.tokens","llm.loop.jobs","llm.loop.episodes","llm.loop.stopped","llm.loop.reasoning","llm.loop.answer",
+            "llm.completion.observations","llm.diagnostic.prefill_shape.calls",
+            "llm.diagnostic.prefill_shape.tokens","llm.diagnostic.prefill_shape.duration"};
         for(size_t k=0;k<sizeof(additional_counters)/sizeof(*additional_counters);++k)
             if(!strcmp(name,additional_counters[k]))counter=true;
         if (count != (timer ? 3U : 1U)) goto fail;
@@ -144,7 +150,7 @@ static bool verify(json_object *bundle, lie_scrape *scrape, char *error, size_t 
             json_object *m = json_object_array_get_idx(a, k), *v = NULL;
             const char *statistic = string(m, "statistic"); double value;
             if (!statistic || strcmp(statistic, statistics[k]) || !json_object_object_get_ex(m, "value", &v)) goto fail;
-            if(optional_rate&&json_object_is_type(v,json_type_null))continue;
+            if(optional_gauge&&json_object_is_type(v,json_type_null))continue;
             if(!number(v,&value)||value<0)goto fail;
         }
         if (timer && (!base || strcmp(json_object_get_string(base), "seconds"))) goto fail;

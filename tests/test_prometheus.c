@@ -33,6 +33,22 @@ int main(void) {
     snprintf(extended,sizeof(extended),"%s# TYPE llm_prefill_throughput gauge\nllm_prefill_throughput 1000\n",valid);
     CHECK(!lie_prometheus_check(extended,&b,error,sizeof(error)));
     CHECK(a.layout_hash==b.layout_hash&&lie_scrape_token_rate(&a,&b,1,1,&rate));
+    const char *loops[]={"llm_loop_last_period","llm_loop_last_repetitions","llm_loop_last_tokens"};
+    for(unsigned k=0;k<3;++k){
+        snprintf(extended,sizeof(extended),"%s# TYPE %s gauge\n%s NaN\n",valid,loops[k],loops[k]);
+        CHECK(!lie_prometheus_check(extended,&a,error,sizeof(error)));
+        snprintf(extended,sizeof(extended),"%s# TYPE %s gauge\n%s 128\n",valid,loops[k],loops[k]);
+        CHECK(!lie_prometheus_check(extended,&b,error,sizeof(error))&&a.layout_hash==b.layout_hash);
+        const char *bad_values[]={"-1","+Inf","nan","NaN(payload)"};
+        for(unsigned j=0;j<4;++j){
+            snprintf(extended,sizeof(extended),"%s# TYPE %s gauge\n%s %s\n",valid,loops[k],loops[k],bad_values[j]);
+            CHECK(lie_prometheus_check(extended,&a,error,sizeof(error)));
+        }
+        snprintf(extended,sizeof(extended),"%s%s NaN\n",valid,loops[k]);
+        CHECK(lie_prometheus_check(extended,&a,error,sizeof(error)));
+        snprintf(extended,sizeof(extended),"%s# TYPE %s counter\n%s NaN\n",valid,loops[k],loops[k]);
+        CHECK(lie_prometheus_check(extended,&a,error,sizeof(error)));
+    }
     const char *unavailable_bad[]={"llm_prefill_throughput NaN\n",
         "# TYPE llm_prefill_throughput counter\nllm_prefill_throughput NaN\n",
         "# TYPE other gauge\nother NaN\n",

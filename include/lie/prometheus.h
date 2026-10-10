@@ -3,7 +3,7 @@
 #define LIE_PROMETHEUS_H
 #include <stddef.h>
 /* Strict validator for OUR 0.0.4 subset: finite values except explicit NaN
- * in the four optional throughput gauges with TYPE gauge metadata. Not a
+ * in the four throughput and three latest-loop gauges with TYPE gauge metadata. Not a
  * PromQL engine or substitute for promtool; independent of the exporter. */
 typedef struct {
     double generated_tokens, uptime_seconds, ready;
