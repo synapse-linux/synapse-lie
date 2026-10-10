@@ -1,0 +1,24 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-direct-f32-group8-build.v1",
+  "scope": "Masked gfx1151 Release local builds; no GPU execution",
+  "builds": {
+    "group4": {
+      "cmake_build_type": "Release",
+      "configure_exit_code": 0,
+      "build_exit_code": 0,
+      "binary_sha256": "bbde62ada61a315535a8c81ca50ed28916f8ed773eadd58a627d6f30cd8b9630",
+      "cmake_cache_sha256": "610b204db88a98fc987f30f703df6e42e4b5626b0f9324e386c2127094c7ced0"
+    },
+    "group8": {
+      "cmake_build_type": "Release",
+      "configure_exit_code": 0,
+      "build_exit_code": 0,
+      "binary_sha256": "27b6ce86a398b9a029b618ad75b59944403bd2852d61487a461535049f47e12c",
+      "cmake_cache_sha256": "b63bb8226e309347f3d62d0a73d7bb2e939404a3c5ca1c4600018fcfc269b9ba"
+    }
+  },
+  "nonrelease_first_pass": "The initial builds omitted CMAKE_BUILD_TYPE; those ISA readings in isa.json are ineligible. isa-release.json supersedes them.",
+  "static_inspection_first_attempt_exit_code": 1,
+  "static_inspection_corrected_exit_code": 0
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-direct-f32-group8-local-r1/test_glm53_numeric_gpu",
+    "--f32-router-mapped-group-only"
+  ],
+  "environment": {},
+  "instrumentation": "none",
+  "exit_code": 0,
+  "guard_reason": null,
+  "cpu_peak": 52.125,
+  "finished": "2026-10-10T04:52:44.465542+00:00"
+}

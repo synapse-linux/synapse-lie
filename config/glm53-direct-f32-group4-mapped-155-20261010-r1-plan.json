@@ -1,0 +1,34 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "run_id": "glm53-direct-f32-group4-mapped-155-20261010-r1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "702ed92a7e6958d691e244e9913f03de684f2425ac97a1e2eec27aad1677c285",
+  "cpu_limit_celsius": 98,
+  "timeout_seconds": 300,
+  "command": [
+    ".deps/glm53-direct-f32-group4-local-r1/test_glm53_numeric_gpu",
+    "--f32-router-mapped-group-only"
+  ],
+  "executable_sha256": "bbde62ada61a315535a8c81ca50ed28916f8ed773eadd58a627d6f30cd8b9630",
+  "environment": {},
+  "models": {},
+  "host_checks": [],
+  "scope": "Original F32 router group4 mapped-weight component baseline; full F32 output equality and raw call timings; no model PP/TG",
+  "source": {
+    "cmake/glm53/CMakeLists.txt": "3c3af4686983bb07232344c86732b71bb29af89c109c4c06bc713def75db9fa8",
+    ".deps/glm53-direct-f32-group4-local-r1/CMakeCache.txt": "610b204db88a98fc987f30f703df6e42e4b5626b0f9324e386c2127094c7ced0",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "config/glm53-direct-f32-group8-screen-contract.json": "3680b519f81b074bd1d6f8de3dfaa8fac384280e032436c8d1f93276f7f04662",
+    "src/models/glm53/direct_batch.hip.inc": "cd07204db90354d9b3996a6c05d54860d59794d081ebaeef61fa0277e4a5bb96",
+    "tests/glm53_numeric_gpu.c": "79d1b97aa0dd45276d7dadc9470e28e868e119e6cad35c4b30ed6bd5f19bbb15",
+    "tests/glm53_f32_router_mapped_group_gpu.inc": "95e7aa5bf7117881e71b505d959a6a32ea12457c1412172157991578f737f37b",
+    "tools/run-glm53-gpu-155.py": "55165e046d734a2951ce47088069291937e65b989f04590b94af24c7b9800677"
+  }
+}

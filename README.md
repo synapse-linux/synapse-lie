@@ -21,6 +21,15 @@ and all-pass cases. The original-model cap128 16K quality frontiers are
 byte-exact. The canonical cap128 model run measured **169.559 PP / 6.660 TG
 tok/s at 256K**, below both saved cap256 prefill samples; this failed its
 frozen performance screen, so cap128 was not promoted.
+An [exact F32 router group8 screen](docs/GLM53-DIRECT-F32-GROUP8.md) also
+failed its paired component gate: 16.583 ms versus a 16.524 ms rechecked
+group4 control. It did not trigger a model run, and the active code remains
+the measured group4 version.
+An [LDS key-tile screen](docs/GLM53-INDEX-SCORE-LDSKEY.md) increased index
+WMMA scorer register use on gfx1151, so it stopped before a GPU test.
+The [256K priority analysis](docs/GLM53-256K-NEXT-PRIORITIES.md) ranks
+remaining work by measured kernel time and the minimum stage reduction
+needed to move complete prefill by 2%.
 An opt-in [BF16 index-only group8 component](docs/GLM53-BF16-INDEX-GROUP8.md)
 reduces host-mapped synthetic index-query latency by 6.832% on `.155` with
 byte-exact F32 outputs. It has no original-model PP/TG result and remains OFF.

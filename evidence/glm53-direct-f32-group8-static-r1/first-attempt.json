@@ -1,0 +1,7 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "scope": "First masked gfx1151 direct-group ISA inspection",
+  "exit_code": 1,
+  "error": "RuntimeError: ('_ZL12direct_groupILj0ELj4EEvPfPKhPKfjjjm.kd', 0)",
+  "cause": "The first symbol filter also selected a .kd kernel-descriptor symbol with no separate metadata record; the corrected inspection excludes .kd symbols."
+}

@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM 128K and 256K index work budget
 
+The later [original-model 256K trace](GLM53-256K-PROFILE.md) resolves the
+measurement proposed below: score generation costs 86.098 GPU seconds,
+exact refinement 119.726 seconds, and preview plus final selection only
+19.892 seconds. The two index producer stages account for 76.738 of the
+76.821 seconds of added kernel time between the first and second 128K halves.
+The source-level selector reread upper bound below is therefore not a
+measured bottleneck. The later [cap128 model screen](GLM53-INDEX-REFINE-CAP128-155.md)
+failed to improve prefill, so its synthetic kernel gain cannot be applied to
+this work budget as a model speedup.
+
 The current sparse prefill indexer materializes one F32 approximate score for
 every visible pool row. For a complete physical prompt of `N` tokens, the
 source-level count is `11 × sum(floor(v/4), v=2049..N)`: 11 DSA layers and

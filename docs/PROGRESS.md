@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM index-score LDS key tile screened offline — 2026-10-10 UTC
+
+The 256K index WMMA scorer costs 86.098 GPU seconds in the saved trace.
+Staging its F16 key tile in LDS was compiled with GPU visibility masked,
+but raised the scorer from 247 to 254 VGPR and added 4 KiB LDS per CTA and
+175 static instructions, with no spill reduction. This layout was stopped
+before GPU measurement, retained as a reapplicable patch, and the active
+source restored. The [updated 256K priority screen](GLM53-256K-NEXT-PRIORITIES.md)
+now quantifies how large a family-level gain is needed to affect complete
+prefill. [Static evidence and limits](GLM53-INDEX-SCORE-LDSKEY.md).
+
+## GLM F32 router group8 component rejected on .155 — 2026-10-10 UTC
+
+A default-OFF eight-token F32 router candidate compiled in gfx1151 Release
+without spills and kept every output byte equal to the original per-token
+GPU projection on a 2,048-token read-only mapped-weight fixture. The ordered
+group4/group8/group4 medians were 17.953 / 16.583 / 16.524 ms: the first
+control drifted, and group8 was 0.361% slower than the recheck. It failed
+the frozen 5% component screen, so no model request was run. All three
+`.155` GPU windows and independent closures exited 0; `.157` was not used.
+The active source was restored and the patch retained for review.
+[Full evidence and limits](GLM53-DIRECT-F32-GROUP8.md).
+
 ## GLM exact-index cap128/cap64 component on .155 — 2026-10-10 UTC
 
 With DPP held ON, cap128 reduced exact-refinement component latency against

@@ -1,0 +1,95 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-direct-f32-group8-release-static.v1",
+  "scope": "Release gfx1151 code-object resource inspection only; no GPU execution or model result",
+  "source_sha256": "cd07204db90354d9b3996a6c05d54860d59794d081ebaeef61fa0277e4a5bb96",
+  "builds": {
+    "group4": {
+      "binary_sha256": "673a14ff18e0e37d627f77693fb4cf6c6dfa340cb29c4db9b3126ed052b5238f",
+      "cmake_cache_sha256": "610b204db88a98fc987f30f703df6e42e4b5626b0f9324e386c2127094c7ced0",
+      "kernels": {
+        "_ZL12direct_groupILj0ELj4EEvPfPKhPKfjjjm": {
+          "resources": {
+            "group_segment_fixed_size": 0,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 26,
+            "vgpr_count": 20,
+            "sgpr_spill_count": 0,
+            "vgpr_spill_count": 0,
+            "wavefront_size": 32
+          },
+          "static_instructions": 280,
+          "static_global_loads": 5,
+          "static_scratch_loads": 0,
+          "static_scratch_stores": 0
+        },
+        "_ZL12direct_groupILj8ELj4EEvPfPKhPKfjjjm": {
+          "resources": {
+            "group_segment_fixed_size": 0,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 26,
+            "vgpr_count": 14,
+            "sgpr_spill_count": 0,
+            "vgpr_spill_count": 0,
+            "wavefront_size": 32
+          },
+          "static_instructions": 287,
+          "static_global_loads": 6,
+          "static_scratch_loads": 0,
+          "static_scratch_stores": 0
+        }
+      }
+    },
+    "group8": {
+      "binary_sha256": "190d2794d2751f4e1d4ee5882d39d25ee804039c4b1ca148b62797c6c02de918",
+      "cmake_cache_sha256": "b63bb8226e309347f3d62d0a73d7bb2e939404a3c5ca1c4600018fcfc269b9ba",
+      "kernels": {
+        "_ZL12direct_groupILj0ELj8EEvPfPKhPKfjjjm": {
+          "resources": {
+            "group_segment_fixed_size": 0,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 38,
+            "vgpr_count": 18,
+            "sgpr_spill_count": 0,
+            "vgpr_spill_count": 0,
+            "wavefront_size": 32
+          },
+          "static_instructions": 509,
+          "static_global_loads": 9,
+          "static_scratch_loads": 0,
+          "static_scratch_stores": 0
+        },
+        "_ZL12direct_groupILj0ELj4EEvPfPKhPKfjjjm": {
+          "resources": {
+            "group_segment_fixed_size": 0,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 26,
+            "vgpr_count": 20,
+            "sgpr_spill_count": 0,
+            "vgpr_spill_count": 0,
+            "wavefront_size": 32
+          },
+          "static_instructions": 280,
+          "static_global_loads": 5,
+          "static_scratch_loads": 0,
+          "static_scratch_stores": 0
+        },
+        "_ZL12direct_groupILj8ELj4EEvPfPKhPKfjjjm": {
+          "resources": {
+            "group_segment_fixed_size": 0,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 26,
+            "vgpr_count": 14,
+            "sgpr_spill_count": 0,
+            "vgpr_spill_count": 0,
+            "wavefront_size": 32
+          },
+          "static_instructions": 287,
+          "static_global_loads": 6,
+          "static_scratch_loads": 0,
+          "static_scratch_stores": 0
+        }
+      }
+    }
+  }
+}

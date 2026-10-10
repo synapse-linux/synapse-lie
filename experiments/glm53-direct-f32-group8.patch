@@ -1,0 +1,194 @@
+diff --git a/cmake/glm53/CMakeLists.txt b/cmake/glm53/CMakeLists.txt
+index 76698406..5b418700 100644
+--- a/cmake/glm53/CMakeLists.txt
++++ b/cmake/glm53/CMakeLists.txt
+@@ -14,6 +14,7 @@ option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill ca
+ option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
+ option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
+ option(LIE_GLM53_BF16_GROUP8 "Experimental eight-token original-order BF16 grouping for index roles only" OFF)
++option(LIE_GLM53_DIRECT_F32_GROUP8 "Experimental eight-token original-order F32 router grouping" OFF)
+ option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
+ option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill projection" OFF)
+ option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the wide GLM Q8 prefill projection" OFF)
+@@ -41,6 +42,9 @@ option(LIE_GLM53_PV_LDS_DOUBLE "Experimental double-buffered sparse PV LDS stagi
+ if(LIE_GLM53_BF16_GROUP8 AND NOT LIE_GLM53_BATCH_PREFILL)
+   message(FATAL_ERROR "Eight-token BF16 grouping requires batched prefill")
+ endif()
++if(LIE_GLM53_DIRECT_F32_GROUP8 AND NOT LIE_GLM53_BATCH_PREFILL)
++  message(FATAL_ERROR "Eight-token F32 router grouping requires batched prefill")
++endif()
+ if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
+   message(FATAL_ERROR "Input-scaled index refinement requires matrix scorer")
+ endif()
+@@ -204,6 +208,7 @@ if(LIE_GLM53_HIP)
+   target_compile_definitions(lie_glm53_gpu PRIVATE
+     LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>
+     LIE_GLM53_BF16_GROUP8=$<BOOL:${LIE_GLM53_BF16_GROUP8}>
++    LIE_GLM53_DIRECT_F32_GROUP8=$<BOOL:${LIE_GLM53_DIRECT_F32_GROUP8}>
+     LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
+     LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>
+     LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
+diff --git a/src/models/glm53/direct_batch.hip.inc b/src/models/glm53/direct_batch.hip.inc
+index be833e71..8bddb9b8 100644
+--- a/src/models/glm53/direct_batch.hip.inc
++++ b/src/models/glm53/direct_batch.hip.inc
+@@ -4,23 +4,25 @@
+  * dot4 tree; its F16 WMMA router narrows inputs. The selected MMQ loader reads
+  * eight Q8 blocks/K256. None replaces this original F32 body silently.
+  * No upstream context, allocator, new encoding or global scratch is imported.
+- * Compiled candidate only: GPU numerical/model/performance remain unproven. */
+-template<uint32_t TYPE>
++ * Group eight is an opt-in router-only experiment; each token retains the
++ * original ascending F32 FMA sequence and warp reduction. */
++template<uint32_t TYPE,unsigned GROUP>
+ __global__ static void direct_group(float *out,const unsigned char *w,
+     const float *x,unsigned k,unsigned m,unsigned tokens,size_t stride) {
++    static_assert(GROUP==4 || GROUP==8);
+     unsigned lane=threadIdx.x&31,row=blockIdx.x*8+(threadIdx.x>>5);
+     if(row>=m)return;
+-    unsigned first=blockIdx.y*4;
++    unsigned first=blockIdx.y*GROUP;
+     const unsigned char *weight=w+(size_t)row*stride;
+-    float sum[4]={0,0,0,0};
++    float sum[GROUP]={};
+     for(unsigned i=lane;i<k;i+=32) {
+         float v=original_value(weight,TYPE,i);
+ #pragma unroll
+-        for(unsigned token=0;token<4;++token)if(first+token<tokens)
++        for(unsigned token=0;token<GROUP;++token)if(first+token<tokens)
+             sum[token]=fmaf(v,x[(size_t)(first+token)*k+i],sum[token]);
+     }
+ #pragma unroll
+-    for(unsigned token=0;token<4;++token) {
++    for(unsigned token=0;token<GROUP;++token) {
+         float result=warp_sum_f32(sum[token]);
+         if(!lane && first+token<tokens)out[(size_t)(first+token)*m+row]=result;
+     }
+@@ -40,10 +42,22 @@ extern "C" lie_status lie_glm53_gpu_direct_batch(lie_glm53_gpu *g,
+        overlaps(out,g->routes_buffer) || overlaps(w,g->routes_buffer) ||
+        overlaps(x,g->routes_buffer))
+         return fail(e,LIE_INVALID,"Invalid Flash direct batch projection buffers");
+-    if(type==0)hipLaunchKernelGGL((direct_group<0>),dim3((m+7)/8,(tokens+3)/4),
+-        dim3(256),0,g->stream,out->data,reinterpret_cast<const unsigned char *>(w->data),
+-        x->data,k,m,tokens,stride);
+-    else hipLaunchKernelGGL((direct_group<8>),dim3((m+7)/8,(tokens+3)/4),
++    if(type==0) {
++#if LIE_GLM53_DIRECT_F32_GROUP8
++        if(k==4096 && m==288 && tokens>=8) {
++            hipLaunchKernelGGL((direct_group<0,8>),dim3((m+7)/8,(tokens+7)/8),
++                dim3(256),0,g->stream,out->data,
++                reinterpret_cast<const unsigned char *>(w->data),
++                x->data,k,m,tokens,stride);
++            return complete(g,e);
++        }
++#endif
++        hipLaunchKernelGGL((direct_group<0,4>),dim3((m+7)/8,(tokens+3)/4),
++            dim3(256),0,g->stream,out->data,
++            reinterpret_cast<const unsigned char *>(w->data),
++            x->data,k,m,tokens,stride);
++    }
++    else hipLaunchKernelGGL((direct_group<8,4>),dim3((m+7)/8,(tokens+3)/4),
+         dim3(256),0,g->stream,out->data,reinterpret_cast<const unsigned char *>(w->data),
+         x->data,k,m,tokens,stride);
+     return complete(g,e);
+diff --git a/tests/glm53_numeric_gpu.c b/tests/glm53_numeric_gpu.c
+index 05f24676..e6c632ee 100644
+--- a/tests/glm53_numeric_gpu.c
++++ b/tests/glm53_numeric_gpu.c
+@@ -526,10 +526,12 @@ static void direct_batch_projection(unsigned type,unsigned k,unsigned m) {
+ #include "glm53_decode_lowrank_gpu.inc"
+ #include "glm53_hc_decode_gpu.inc"
+ #include "glm53_bf16_mapped_group_gpu.inc"
++#include "glm53_f32_router_mapped_group_gpu.inc"
+ #include "glm53_bf16_matrix_gpu.inc"
+ #include "glm53_router_matrix_gpu.inc"
+ int main(int argc,char **argv) {
+     if(argc==2 && !strcmp(argv[1],"--bf16-mapped-group-only"))return bf16_mapped_group_rate();
++    if(argc==2 && !strcmp(argv[1],"--f32-router-mapped-group-only"))return f32_router_mapped_group_rate();
+     if(argc==2 && !strcmp(argv[1],"--router-matrix-only"))return router_matrix_comparisons();
+     if(argc==2 && !strcmp(argv[1],"--bf16-matrix-only"))return bf_matrix_comparisons();
+     int hc_decode_only=argc==2 && !strcmp(argv[1],"--hc-decode-only");
+diff --git a/tests/glm53_runtime_trace_test.py b/tests/glm53_runtime_trace_test.py
+index 28221678..ec9f096a 100644
+--- a/tests/glm53_runtime_trace_test.py
++++ b/tests/glm53_runtime_trace_test.py
+@@ -23,6 +23,15 @@ def row(start, end, grid=256):
+ 
+ 
+ class TraceIntervals(unittest.TestCase):
++    def test_direct_group_template_names_preserve_stage_attribution(self):
++        for name in ('void direct_group<0u>(...)',
++                     'void direct_group<0u, 4u>(...)',
++                     'void direct_group<0u, 8u>(...)'):
++            self.assertEqual(MODULE.category(name), 'Original F32 router groups')
++        for name in ('void direct_group<8u>(...)',
++                     'void direct_group<8u, 4u>(...)'):
++            self.assertEqual(MODULE.category(name), 'Original Q8 K128 groups')
++
+     def test_index_wmma_requires_new_prefill_path_only(self):
+         names = {'DSA index F32 query packing': 77,
+                  'DSA index WMMA scores': 77,
+diff --git a/tools/analyze-glm53-runtime-trace.py b/tools/analyze-glm53-runtime-trace.py
+index 5fffc49b..a029d30a 100644
+--- a/tools/analyze-glm53-runtime-trace.py
++++ b/tools/analyze-glm53-runtime-trace.py
+@@ -98,9 +98,9 @@ def category(name):
+         return 'Compensated BF16 matrix'
+     if 'glm53_router_matrix::project<' in name:
+         return 'Compensated F32 router matrix'
+-    if name.startswith('void direct_group<8u>'):
++    if name.startswith('void direct_group<8u'):
+         return 'Original Q8 K128 groups'
+-    if name.startswith('void direct_group<0u>'):
++    if name.startswith('void direct_group<0u'):
+         return 'Original F32 router groups'
+     if 'glm53_rocm_kda_' in name:
+         return 'Flash KDA'
+diff --git a/tests/glm53_f32_router_mapped_group_gpu.inc b/tests/glm53_f32_router_mapped_group_gpu.inc
+new file mode 100644
+index 00000000..c9cbe851
+--- /dev/null
++++ b/tests/glm53_f32_router_mapped_group_gpu.inc
+@@ -0,0 +1,42 @@
++/* SPDX-License-Identifier: MIT */
++/* Original-format F32 router component, using the read-only host mapping of
++ * model weights. Each complete GPU output must equal the per-token kernel. */
++static int f32_router_mapped_group_rate(void) {
++    enum {K=4096,M=288,TOKENS=2048,WARMUPS=3,REPETITIONS=9};
++    const size_t wb=(size_t)K*M*4,xb=(size_t)TOKENS*K*4,yb=(size_t)TOKENS*M*4;
++    float *w=mmap(NULL,wb,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
++    float *x=malloc(xb),*control=malloc(yb),*actual=malloc(yb);
++    CHECK(w!=MAP_FAILED && x && control && actual);
++    for(size_t i=0;i<wb/4;++i)w[i]=value((unsigned)i*31+3)/31;
++    for(size_t i=0;i<xb/4;++i)x[i]=value((unsigned)i*17+5)/11;
++    CHECK(mprotect(w,wb,PROT_READ)==0);
++    CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
++    lie_glm53_gpu_buffer *dw=NULL;
++    CHECK(lie_glm53_gpu_register(gpu,w,wb,&dw,&error)==LIE_OK);
++    lie_glm53_gpu_buffer *dx=alloc(xb,x),*reference=alloc(yb,NULL),*grouped=alloc(yb,NULL);
++    CHECK(lie_glm53_gpu_matrix_batch(gpu,reference,dw,0,K,M,1,dx,TOKENS,&error)==LIE_OK);
++    CHECK(lie_glm53_gpu_direct_batch(gpu,grouped,dw,0,K,M,dx,TOKENS,&error)==LIE_OK);
++    CHECK(lie_glm53_gpu_read(gpu,reference,control,yb,&error)==LIE_OK);
++    CHECK(lie_glm53_gpu_read(gpu,grouped,actual,yb,&error)==LIE_OK);
++    CHECK(memcmp(control,actual,yb)==0);
++    for(unsigned i=0;i<WARMUPS;++i)
++        CHECK(lie_glm53_gpu_direct_batch(gpu,grouped,dw,0,K,M,dx,TOKENS,&error)==LIE_OK);
++    double seconds[REPETITIONS];
++    for(unsigned i=0;i<REPETITIONS;++i) {
++        double start=hc_decode_clock();
++        CHECK(lie_glm53_gpu_direct_batch(gpu,grouped,dw,0,K,M,dx,TOKENS,&error)==LIE_OK);
++        seconds[i]=hc_decode_clock()-start;
++        CHECK(isfinite(seconds[i]) && seconds[i]>0);
++    }
++    printf("{\"event\":\"f32_router_mapped_group\",\"columns\":%u,\"rows\":%u,"
++        "\"tokens\":%u,\"mapped_weight_bytes\":%zu,\"warmups\":%u,"
++        "\"original_gpu_bytes_equal\":true,\"seconds\":[",
++        K,M,TOKENS,wb,WARMUPS);
++    for(unsigned i=0;i<REPETITIONS;++i)printf("%s%.9f",i?",":"",seconds[i]);
++    printf("],\"original_model\":false,\"model_throughput\":false}\n");fflush(stdout);
++    CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
++    CHECK(munmap(w,wb)==0);
++    free(x);free(control);free(actual);
++    printf("{\"event\":\"complete\",\"checks\":%zu,\"pass\":true}\n",checks);
++    return 0;
++}

@@ -1,0 +1,2 @@
+{"event":"f32_router_mapped_group","columns":4096,"rows":288,"tokens":2048,"mapped_weight_bytes":4718592,"warmups":3,"original_gpu_bytes_equal":true,"seconds":[0.017953012,0.018038462,0.017992857,0.017466508,0.015447773,0.015490764,0.017382329,0.018007885,0.018066054],"original_model":false,"model_throughput":false}
+{"event":"complete","checks":54,"pass":true}

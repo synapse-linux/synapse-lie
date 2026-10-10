@@ -1,0 +1,100 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-direct-f32-group8-static.v1",
+  "scope": "Masked gfx1151 code-object resources; no GPU run or model rate",
+  "source_sha256": "cd07204db90354d9b3996a6c05d54860d59794d081ebaeef61fa0277e4a5bb96",
+  "builds": {
+    "group4": {
+      "binary_sha256": "c7ed3a4126263020483d4270d61c2bb91af37e6a554a264ee539753525e28750",
+      "cmake_cache_sha256": "6418d1190136eae92be500bc98e00656bdee5a7dc610910d995207f4a67915aa",
+      "kernels": {
+        "_ZL12direct_groupILj0ELj4EEvPfPKhPKfjjjm": {
+          "resources": {
+            "group_segment_fixed_size": 0,
+            "private_segment_fixed_size": 568,
+            "sgpr_count": 51,
+            "vgpr_count": 57,
+            "sgpr_spill_count": 89,
+            "vgpr_spill_count": 27,
+            "wavefront_size": 32
+          },
+          "function_bytes": 6784,
+          "function_sha256": "dd1650433955a886cb50007b359c752ee8c4fbe6d69428f6ecfd28c47df7e047",
+          "static_instructions": 1217,
+          "static_global_loads": 0,
+          "static_ds_reads": 0
+        },
+        "_ZL12direct_groupILj8ELj4EEvPfPKhPKfjjjm": {
+          "resources": {
+            "group_segment_fixed_size": 0,
+            "private_segment_fixed_size": 568,
+            "sgpr_count": 51,
+            "vgpr_count": 57,
+            "sgpr_spill_count": 89,
+            "vgpr_spill_count": 26,
+            "wavefront_size": 32
+          },
+          "function_bytes": 6768,
+          "function_sha256": "cb6dd42f7e07fd0026c639f0940d261e9065b64354dec3fc6d84b9ca08544802",
+          "static_instructions": 1215,
+          "static_global_loads": 0,
+          "static_ds_reads": 0
+        }
+      }
+    },
+    "group8": {
+      "binary_sha256": "817517fc27e746d24e6264fb4b3de726cccfd8230c4e4b456bdc192320b4a98f",
+      "cmake_cache_sha256": "d61c76b64ce981ad0f3081069bb0c3e87e0fe36718b07be948c11e4b177b1658",
+      "kernels": {
+        "_ZL12direct_groupILj0ELj8EEvPfPKhPKfjjjm": {
+          "resources": {
+            "group_segment_fixed_size": 0,
+            "private_segment_fixed_size": 584,
+            "sgpr_count": 51,
+            "vgpr_count": 57,
+            "sgpr_spill_count": 89,
+            "vgpr_spill_count": 27,
+            "wavefront_size": 32
+          },
+          "function_bytes": 6820,
+          "function_sha256": "f26ac0493598af59c3ac82ad8bc7b6ef6fa76b5bcda720a5703477dc82b63012",
+          "static_instructions": 1225,
+          "static_global_loads": 0,
+          "static_ds_reads": 0
+        },
+        "_ZL12direct_groupILj0ELj4EEvPfPKhPKfjjjm": {
+          "resources": {
+            "group_segment_fixed_size": 0,
+            "private_segment_fixed_size": 568,
+            "sgpr_count": 51,
+            "vgpr_count": 57,
+            "sgpr_spill_count": 89,
+            "vgpr_spill_count": 27,
+            "wavefront_size": 32
+          },
+          "function_bytes": 6784,
+          "function_sha256": "f39502cd5b9098d8edc2a3c34c5288c074dc18438fc7b3075cf15d3e24119250",
+          "static_instructions": 1217,
+          "static_global_loads": 0,
+          "static_ds_reads": 0
+        },
+        "_ZL12direct_groupILj8ELj4EEvPfPKhPKfjjjm": {
+          "resources": {
+            "group_segment_fixed_size": 0,
+            "private_segment_fixed_size": 568,
+            "sgpr_count": 51,
+            "vgpr_count": 57,
+            "sgpr_spill_count": 89,
+            "vgpr_spill_count": 26,
+            "wavefront_size": 32
+          },
+          "function_bytes": 6768,
+          "function_sha256": "956d29738b59875dd3a661e257a5225b4ce4db4b493243b96d179ebc2152603d",
+          "static_instructions": 1215,
+          "static_global_loads": 0,
+          "static_ds_reads": 0
+        }
+      }
+    }
+  }
+}

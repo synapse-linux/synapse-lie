@@ -69,6 +69,15 @@ diverged; they need an independent quality decision before promotion. Q8
 already uses native AMD integer WMMA here, and its 96.987 s is not the main
 long-context slope. A separate model-level Q8 placement experiment found no
 consistent kernel benefit from copying the mapped weights.
+The later [exact F32 router group8 component](GLM53-DIRECT-F32-GROUP8.md)
+failed its rechecked performance screen despite byte-exact output; its
+apparent first-control gain was temporal drift. The later
+[cap128 exact-refinement model screen](GLM53-INDEX-REFINE-CAP128-155.md)
+also failed to exceed either saved cap256 prefill point. Neither result
+changes the measured need to optimize index score generation at high depth.
+An [offline LDS key-tile variant](GLM53-INDEX-SCORE-LDSKEY.md) increased
+the scorer's VGPR count from 247 to 254 and added 4 KiB LDS; it was stopped
+before GPU measurement.
 
 This is one original-model profiled run, not a variance study, server test,
 MTP test or long-context quality oracle. Its raw 189,350,048-byte kernel CSV
