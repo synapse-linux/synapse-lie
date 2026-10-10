@@ -9177,3 +9177,23 @@ the frozen host-level r2
 retry completed and independently closed with KFD empty and the original
 lease free. `.157` was not used. [Build, exact plans, raw timings and
 closures](../config/glm53-dsa-decode-wave-155-20261010-r2-results.json).
+
+## GLM MTP session source import resumed — 2026-10-10 UTC
+
+Added the layer-45 predictor's one-position forward, shared-head output,
+batched DSA cache-only projection, and a GPU-side hidden-row shift for MTP
+prompt priming. Comparing the pinned generator's prompt/cache frontier showed
+that its last prompt token remains unprocessed by the predictor; LIE now keeps
+that token and its shifted hidden row pending for the first predictor step,
+including across prefill-chunk boundaries. Draft begin/abort/commit restores
+the predictor tail and frontier, while accepted cache rows are rebuilt without
+rerunning predictor MoE. This sits beside the previously imported target
+capture and trunk accepted-prefix replay. The work is session source only:
+provider MTP ABI, memory admission, stop/cancel publication and benchmark
+integration remain. Added MTP GPU allocation at128K is approximately
+297,233,408 bytes over an ordinary session, plus 2,543,616 bytes of host
+staging; these are source-size sums, not fit or bandwidth measurements.
+
+No compile, integration, model or GPU tests were run during this source-import
+bundle, per the request to group integration at the end. `git diff --check`
+and `jq empty config/glm53-kyojin-port-roadmap.json` both exit0.

@@ -115,6 +115,91 @@ extern "C" lie_status lie_glm53_gpu_embedding(lie_glm53_gpu *g,lie_glm53_gpu_buf
     hipLaunchKernelGGL(embedding_vector,dim3((width+255)/256),dim3(256),0,g->stream,out->data,reinterpret_cast<const unsigned char *>(w->data)+stride*token,type,width);
     return complete(g,e);
 }
+__global__ static void concat_vector(float *out,const float *first,
+    const float *second,uint32_t width) {
+    unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i<width) {out[i]=first[i];out[width+i]=second[i];}
+}
+extern "C" lie_status lie_glm53_gpu_concat(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *first,
+    const lie_glm53_gpu_buffer *second,uint32_t width,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    size_t row=(size_t)width*4;
+    if(!width || width>4096 || !has(g,out,row*2,true) || !has(g,first,row) ||
+       !has(g,second,row) || overlaps(out,first) || overlaps(out,second) ||
+       overlaps(first,second))
+        return fail(e,LIE_INVALID,"Invalid GLM concatenation buffers");
+    hipLaunchKernelGGL(concat_vector,dim3((width+255)/256),dim3(256),0,
+        g->stream,out->data,first->data,second->data,width);
+    return complete(g,e);
+}
+__global__ static void concat_batch(float *out,const float *first,
+    const float *second,uint32_t width,uint32_t tokens) {
+    size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;
+    size_t total=(size_t)tokens*width*2;
+    if(i<total) {
+        size_t column=i%(2u*(size_t)width),row=i/(2u*(size_t)width);
+        out[i]=column<width?first[row*width+column]:
+            second[row*width+column-width];
+    }
+}
+extern "C" lie_status lie_glm53_gpu_concat_batch(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *first,
+    const lie_glm53_gpu_buffer *second,uint32_t width,uint32_t tokens,
+    lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    size_t row=(size_t)width*4,input=(size_t)tokens*row;
+    if(!width || width>4096 || !tokens || tokens>2048 ||
+       !has(g,out,input*2,true) || !has(g,first,input) || !has(g,second,input) ||
+       overlaps(out,first) || overlaps(out,second) || overlaps(first,second))
+        return fail(e,LIE_INVALID,"Invalid GLM batched concatenation buffers");
+    size_t elements=(size_t)tokens*width*2;
+    hipLaunchKernelGGL(concat_batch,dim3((elements+255)/256),dim3(256),0,
+        g->stream,out->data,first->data,second->data,width,tokens);
+    return complete(g,e);
+}
+__global__ static void shift_hidden_rows(float *out,const float *target,
+    const float *carry,uint32_t width,uint32_t tokens) {
+    size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;
+    size_t elements=(size_t)tokens*width;
+    if(i<elements) {
+        size_t row=i/width,column=i%width;
+        out[i]=row?target[i-width]:carry[column];
+    }
+}
+__global__ static void store_hidden_carry(float *carry,const float *target,
+    uint32_t width,uint32_t tokens) {
+    unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i<width)carry[i]=target[(size_t)(tokens-1)*width+i];
+}
+__global__ static void store_pending_hidden(float *pending,const float *shifted,
+    uint32_t width,uint32_t tokens) {
+    unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i<width)pending[i]=shifted[(size_t)(tokens-1)*width+i];
+}
+extern "C" lie_status lie_glm53_gpu_shift_hidden(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *target,
+    lie_glm53_gpu_buffer *carry,lie_glm53_gpu_buffer *pending,
+    uint32_t width,uint32_t tokens,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    size_t bytes=(size_t)tokens*width*4,carry_bytes=(size_t)width*4;
+    if(!width || width>4096 || !tokens || tokens>2048 ||
+       !has(g,out,bytes,true) || !has(g,target,bytes) ||
+       !has(g,carry,carry_bytes,true) || overlaps(out,target) ||
+       !has(g,pending,carry_bytes,true) || overlaps(out,carry) ||
+       overlaps(out,pending) || overlaps(target,carry) ||
+       overlaps(target,pending) || overlaps(carry,pending))
+        return fail(e,LIE_INVALID,"Invalid GLM MTP hidden shift buffers");
+    hipLaunchKernelGGL(shift_hidden_rows,dim3((tokens*width+255)/256),dim3(256),
+        0,g->stream,out->data,target->data,carry->data,width,tokens);
+    s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    hipLaunchKernelGGL(store_hidden_carry,dim3((width+255)/256),dim3(256),
+        0,g->stream,carry->data,target->data,width,tokens);
+    s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    hipLaunchKernelGGL(store_pending_hidden,dim3((width+255)/256),dim3(256),
+        0,g->stream,pending->data,out->data,width,tokens);
+    return complete(g,e);
+}
 __global__ static void rms_vector(float *out,const float *x,const float *weight,uint32_t n,float epsilon) {
     out+=static_cast<size_t>(blockIdx.x)*n;x+=static_cast<size_t>(blockIdx.x)*n;
     __shared__ float partial[8];
@@ -133,6 +218,19 @@ extern "C" lie_status lie_glm53_gpu_rms(lie_glm53_gpu *g,lie_glm53_gpu_buffer *o
     if (!n || n>16384 || !(epsilon>0) || !std::isfinite(epsilon) || !has(g,out,bytes,true) || !has(g,x,bytes) || (w && !has(g,w,bytes)) || overlaps(out,w) || (out!=x && overlaps(out,x)))
         return fail(e,LIE_INVALID,"Invalid GLM RMS vector");
     hipLaunchKernelGGL(rms_vector,dim3(1),dim3(256),0,g->stream,out->data,x->data,w?w->data:nullptr,n,epsilon);
+    return complete(g,e);
+}
+__global__ static void round_half_vector(float *x,uint32_t n) {
+    unsigned i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i<n)x[i]=__half2float(__float2half_rn(x[i]));
+}
+extern "C" lie_status lie_glm53_gpu_round_half(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *x,uint32_t elements,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    if(!elements || elements>2048u*4096u || !has(g,x,(size_t)elements*4,true))
+        return fail(e,LIE_INVALID,"Invalid GLM half-round buffer");
+    hipLaunchKernelGGL(round_half_vector,dim3((elements+255)/256),dim3(256),0,
+        g->stream,x->data,elements);
     return complete(g,e);
 }
 __global__ static void swiglu_vector(float *out,const float *gate,const float *up,uint32_t n,float limit) {

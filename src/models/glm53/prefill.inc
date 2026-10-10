@@ -106,6 +106,34 @@ static lie_status batch_heads(lie_glm53_session *s,unsigned layer,lie_glm53_role
 }
 #define BD(call) do {lie_status bs=(call);if(bs!=LIE_OK)return bs;} while(0)
 #define BM(role,out,x) batch_matrix(s,layer,(role),b[(out)],b[(x)],n,0,0,NULL,e)
+static lie_status mtp_prime_batch(lie_glm53_session *s,uint32_t position,
+    uint32_t n,lie_error *e) {
+    buffer **b=s->batch;
+    lie_status status=lie_glm53_gpu_embedding_batch(s->gpu,b[GB_COLLAPSED],
+        s->global[LIE_GLM53_TOKEN_EMBD],b[GB_TOKENS],n,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_rms_batch(s->gpu,b[GB_HC0],
+        b[GB_COLLAPSED],s->weights[45][LIE_GLM53_NEXTN_ENORM],4096,n,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_concat_batch(s->gpu,b[GB_FLAT],
+        b[GB_COLLAPSED],b[GB_HC1],4096,n,e);
+    if(status==LIE_OK)status=batch_matrix(s,45,LIE_GLM53_NEXTN_EH_PROJ,
+        b[GB_COLLAPSED],b[GB_FLAT],n,0,0,NULL,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_rms_batch(s->gpu,b[GB_NORM],
+        b[GB_COLLAPSED],s->weights[45][LIE_GLM53_ATTN_NORM],4096,n,e);
+    if(status==LIE_OK)status=batch_matrix(s,45,LIE_GLM53_ATTN_KV_A_MQA,
+        b[GB_KV],b[GB_NORM],n,0,0,NULL,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_rms_batch(s->gpu,b[GB_KV_NORM],
+        b[GB_KV],s->weights[45][LIE_GLM53_ATTN_KV_A_NORM],512,n,e);
+    if(status==LIE_OK)status=batch_matrix(s,45,LIE_GLM53_INDEXER_ATTN_K,
+        b[GB_INDEX_RAW],b[GB_NORM],n,0,0,NULL,e);
+    if(status==LIE_OK)status=batch_matrix(s,45,LIE_GLM53_INDEXER_POOL_GATE,
+        b[GB_INDEX_GATE],b[GB_NORM],n,0,0,NULL,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_dsa_cache_batch(s->gpu,b,
+        s->mtp_latent,s->mtp_pool,s->mtp_tail,
+        s->weights[45][LIE_GLM53_INDEXER_K_NORM],
+        s->weights[45][LIE_GLM53_INDEXER_K_NORM_BIAS],
+        s->weights[45][LIE_GLM53_INDEXER_POOL_APE],position,n,s->context,e);
+    return status;
+}
 static lie_status batch_hc_pre(lie_glm53_session *s,unsigned layer,
     buffer *residual,int ffn,uint32_t n,lie_error *e) {
     buffer **b=s->batch;
@@ -251,11 +279,15 @@ static lie_status batch_ffn(lie_glm53_session *s,unsigned layer,uint32_t n,lie_e
 #undef BD
 static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
     size_t count,float *logits,float *mtp_position_logits,
-    float *mtp_target_hidden,lie_error *e) {
+    float *mtp_target_hidden,int prime_predictor,lie_error *e) {
     const int capture_mtp=mtp_position_logits && mtp_target_hidden;
     if((mtp_position_logits==NULL)!=(mtp_target_hidden==NULL) ||
-       (capture_mtp && (!s->mtp_enabled || count>LIE_GLM53_MTP_MAX_DRAFT)))
+       (capture_mtp && (!s->mtp_enabled || count>LIE_GLM53_MTP_MAX_DRAFT)) ||
+       (capture_mtp && prime_predictor) || (prime_predictor && !s->mtp_enabled))
         return fail(e,LIE_INVALID,"Invalid GLM MTP target-capture request");
+    if(prime_predictor && (s->mtp_predictor_checkpoint_active ||
+       s->mtp_checkpoint_active || s->mtp_position+(s->mtp_pending_valid?1u:0u)!=s->position))
+        return fail(e,LIE_INVALID,"GLM MTP prompt and predictor frontiers are not aligned");
     if(atomic_load_explicit(&s->cancelled,memory_order_acquire))
         return fail(e,LIE_CANCELLED,"GLM session cancelled");
     lie_status status=lie_gguf_payload_check_identity(s->payload,e);
@@ -269,6 +301,23 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
         buffer **b=s->batch;
         if(atomic_load_explicit(&s->cancelled,memory_order_acquire)) {
             status=fail(e,LIE_CANCELLED,"GLM session cancelled before batched suffix admission");break;
+        }
+        if(prime_predictor && s->mtp_pending_valid) {
+            status=lie_glm53_gpu_write(s->gpu,b[GB_TOKENS],
+                &s->mtp_pending_token,sizeof(s->mtp_pending_token),e);
+            if(status==LIE_OK)status=lie_glm53_gpu_copy(s->gpu,b[GB_HC1],
+                s->mtp_pending_hidden,4096*sizeof(float),e);
+            if(status==LIE_OK)status=lie_glm53_gpu_scope_begin(s->gpu,e);
+            int pending_scope=status==LIE_OK;
+            if(status==LIE_OK)status=mtp_prime_batch(s,s->mtp_position,1,e);
+            if(pending_scope) {
+                lie_status drained=lie_glm53_gpu_scope_end(s->gpu,
+                    status==LIE_OK?e:NULL);
+                if(status==LIE_OK)status=drained;
+            }
+            if(status!=LIE_OK)break;
+            ++s->mtp_position;
+            s->mtp_pending_valid=0;
         }
         status=lie_gguf_payload_check_identity(s->payload,e);
         if(status==LIE_OK)status=lie_glm53_gpu_write(s->gpu,b[GB_TOKENS],tokens+done,(size_t)n*4,e);
@@ -298,6 +347,34 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
             }
         }
         int last=done+n==count;
+        if(status==LIE_OK && last && !capture_mtp)
+            status=lie_glm53_gpu_hc_batch(s->gpu,GLM_HC_LAST_MEAN,
+                s->collapsed,b[GB_HC0],NULL,NULL,n,e);
+        if(status==LIE_OK && last && !capture_mtp)
+            status=lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,
+                s->global[LIE_GLM53_OUTPUT_NORM],4096,1e-5f,e);
+        if(status==LIE_OK && last && !capture_mtp)
+            status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,
+                s->logits,s->norm,0,e);
+        if(status==LIE_OK && prime_predictor)
+            status=lie_glm53_gpu_hc_batch(s->gpu,GLM_HC_MEAN_BATCH,
+                b[GB_COLLAPSED],b[GB_HC0],NULL,NULL,n,e);
+        if(status==LIE_OK && prime_predictor)
+            status=lie_glm53_gpu_rms_batch(s->gpu,b[GB_NORM],b[GB_COLLAPSED],
+                s->global[LIE_GLM53_OUTPUT_NORM],4096,n,e);
+        if(status==LIE_OK && prime_predictor)
+            status=lie_glm53_gpu_round_half(s->gpu,b[GB_NORM],n*4096,e);
+        if(status==LIE_OK && prime_predictor)
+            status=lie_glm53_gpu_shift_hidden(s->gpu,b[GB_HC1],b[GB_NORM],
+                s->mtp_carry,s->mtp_pending_hidden,4096,n,e);
+        const uint32_t prime_count=last && n?n-1:n;
+        if(status==LIE_OK && prime_predictor && prime_count)
+            status=mtp_prime_batch(s,s->mtp_position,prime_count,e);
+        if(status==LIE_OK && prime_predictor) {
+            s->mtp_position+=prime_count;
+            s->mtp_pending_valid=last;
+            if(last)s->mtp_pending_token=tokens[done+n-1];
+        }
         if(status==LIE_OK && last && capture_mtp)
             status=lie_glm53_gpu_hc_batch(s->gpu,GLM_HC_MEAN_BATCH,
                 b[GB_COLLAPSED],b[GB_HC0],NULL,NULL,n,e);
@@ -316,14 +393,8 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
                 status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,
                     s->mtp_logits_rows[i],s->mtp_hidden_rows[i],0,e);
         }
-        if(status==LIE_OK && last && !capture_mtp)
-            status=lie_glm53_gpu_hc_batch(s->gpu,GLM_HC_LAST_MEAN,
-                s->collapsed,b[GB_HC0],NULL,NULL,n,e);
-        if(status==LIE_OK && last && !capture_mtp)
-            status=lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,
-                s->global[LIE_GLM53_OUTPUT_NORM],4096,1e-5f,e);
-        if(status==LIE_OK && last && !capture_mtp)
-            status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,s->logits,s->norm,0,e);
+        if(status==LIE_OK && last && capture_mtp)
+            status=lie_glm53_gpu_round_half(s->gpu,s->mtp_hidden,n*4096,e);
         if(scope) {
             lie_status drained=lie_glm53_gpu_scope_end(s->gpu,status==LIE_OK?e:NULL);
             if(status==LIE_OK)status=drained;

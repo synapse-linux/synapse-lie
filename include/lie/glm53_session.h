@@ -38,7 +38,10 @@ lie_status lie_glm53_session_step_phase(lie_glm53_session *, lie_glm53_phase,
  * compute/download logits only for the final token. All 45 trunk layers and
  * state updates still execute for every token. Default composition is the
  * token loop; explicit unqualified BATCH_PREFILL evaluates up to2048 tokens
- * layer-wise with owned scratch and causal state. It drains the whole suffix
+ * layer-wise with owned scratch and causal state. On an MTP-open session this
+ * also primes the independent layer-45 cache from shifted, post-norm target
+ * hidden rows, carrying one row across chunks and withholding the final prompt
+ * row for the first predictor step. It drains the whole suffix
  * before publishing position/logits. A partial failure poisons the session.
  * GPU/model acceptance is separate. */
 lie_status lie_glm53_session_prefill(lie_glm53_session *, const int32_t *tokens,
@@ -60,6 +63,34 @@ lie_status lie_glm53_session_prefill_mtp_capture(lie_glm53_session *,
  * accepted target tokens. */
 lie_status lie_glm53_session_mtp_commit_prefix(lie_glm53_session *,
     uint32_t accepted_tokens,lie_error *);
+/* Prime only the embedded predictor's DSA latent/index cache from caller-owned
+ * rows. Each hidden row is already the MTP input paired with its token; the
+ * prompt shift/carry convention remains caller-owned. Batch build: count must
+ * fit one configured prefill chunk. */
+lie_status lie_glm53_session_mtp_prime(lie_glm53_session *,const int32_t *tokens,
+    size_t count,const float *input_hidden,size_t hidden_count,lie_error *);
+/* Start a speculative predictor burst. The rolling DSA tail and predictor
+ * position are checkpointed; append-only latent/pool rows remain unpublished
+ * by restoring the position. Finish with commit_input_prefix or abort_draft. */
+lie_status lie_glm53_session_mtp_draft_begin(lie_glm53_session *,lie_error *);
+/* Rebuild predictor cache from the exact accepted (token, hidden) input rows.
+ * These rows are caller-aligned; target-token acceptance alignment is not
+ * inferred here. An empty prefix restores the pre-draft frontier. */
+lie_status lie_glm53_session_mtp_commit_input_prefix(lie_glm53_session *,
+    const int32_t *tokens,size_t count,const float *input_hidden,
+    size_t hidden_count,lie_error *);
+/* Discard all predictor cache writes made by the current draft burst. */
+lie_status lie_glm53_session_mtp_abort_draft(lie_glm53_session *,lie_error *);
+/* One embedded layer-45 predictor position. Consumes the token embedding and
+ * supplied target/predictor hidden row, returns its post-shared-head-norm
+ * hidden row plus shared-head logits, and advances only the predictor DSA
+ * frontier. It is valid only inside an explicit draft transaction. A NULL
+ * input_hidden consumes the withheld final prompt row, once, and token must
+ * match that row; later positions supply the preceding predictor hidden row. */
+lie_status lie_glm53_session_mtp_step(lie_glm53_session *,int32_t token,
+    const float *input_hidden,size_t input_hidden_count,float *logits,
+    size_t logits_capacity,float *output_hidden,size_t output_hidden_count,
+    lie_error *);
 uint32_t lie_glm53_session_position(const lie_glm53_session *);
 /* The only cross-thread operation; close/step remain on the opening thread.
  * Cancellation is observed between layers. Admitted device work drains before

@@ -194,7 +194,7 @@ wave ON and reproduces the measured executable byte-for-byte.
 | DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep score/refinement policies independently selectable; retain split-key as a measured alternative, and compose the default wave scorer with selected prefill imports before final integration/task evaluation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
 | mHC / residual operations | Owned graph and decode numerical ports connected | Fold only remaining demonstrated adjacent work while preserving the original weights and phase policy. |
-| GLM MTP | Original embedded layer45 is catalogued; target-logit/hidden capture and trunk accepted-prefix replay now exist as source slices; provider entries remain `LIE_UNSUPPORTED` | Layer-45 predictor forward/state commit, provider ABI wiring and benchmark integration remain. |
+| GLM MTP | Original embedded layer45 is catalogued; target capture/replay, GPU-side shifted-prompt cache priming, one-position predictor forward and predictor accepted-input rollback now exist as session source | Provider burst orchestration, C17 MTP ABI wiring, memory admission reporting, stop/cancel publication and benchmark integration remain. |
 
 The starting KDA finding is verified from the **actual saved build and link
 commands**: the pre-KDA combined candidate uses the BF16/router session compiled with
@@ -211,7 +211,7 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 | 2 | **Complete native MoE tile reuse for original IQ2/Q2** | Adapt `mpw2` scheduling to two output tiles per wave. Change weight addressing, gate/up ownership and the epilogue together; share activation fragments and keep coalesced stores. Carry useful output-row policies into the original Q2 down shape. | IQ2 gate/up BM256 and Q2-down BM256 are connected and measured in complete original-model runs. Down-tile PP is −3.19% at 16K and +1.06% at 128K in one sample each; the combined routed candidate still needs bundle-level attribution and later integrated evaluation. |
 | 3 | **Complete DSA prefill at 128K** | Port the query/key tile reuse and bounded score/top-k slab from `dsa_triton.py` and `mla_attn.py`; integrate scoring, selection and sparse attention as one stage. Reuse the existing QK/PV bodies where already equivalent. | Direct top-k is connected and measured: PP +8.04%, total −7.14% in one 128K sample versus exact F32 refinement, with first output difference at token78. The bounded score slab and final task evaluation remain. |
 | 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination, few-query head-wave indexer and short-row projection policy to original weights. Reuse native I8 Q8 readers and keep prefill/decode dispatch independent. | Split-key has a neutral one-shot TG result (+0.31%); wave scoring has a promising +12.00% one-shot TG result with prefill nearly flat. Compose these with the other selected imports before spending another full-model cycle. |
-| 5 | **GLM MTP through the existing LIE ABI** | Connect embedded layer 45, shared embedding/head and hidden-state input. Add per-position target logits and transactional KDA/DSA state; commit the accepted prefix. Then batch verification and avoid unprofitable draft lengths. | Separate AR/MTP rates, accepted/drafted counts, verification width, draft/verify time and memory. A stub or serial draft loop is not completed MTP. |
+| 5 | **GLM MTP through the existing LIE ABI** | Session source now contains layer-45 forward and DSA cache priming, plus independent trunk and predictor transactions. Next compose these into the existing sequence/provider ABI, expose memory cost at admission, and publish only fully verified output. | Not provider-connected or compiled. Keep separate AR/MTP rates, accepted/drafted counts, verification width, draft/verify time and memory. A stub or serial draft loop is not completed MTP. |
 | 6 | **One integrated candidate and final evaluation** | Compose the beneficial prefill and decode selections; wire the same provider into existing bench/server paths. Finish integration and task evaluation after the source imports. | Full 2K/8K/16K/32K/64K/128K PP/TG table and graph, plus separately reported task outcomes and MTP results. |
 
 Milestones 1–3 are the prefill track; milestone 1 remains open for the fused
@@ -405,41 +405,54 @@ maps all 46 indexed blocks to their own views over the already registered GGUF
 mapping, with global tensors in a separate sentinel slot; this adds no weight
 copy. An explicit MTP session-open entry also allocates independent layer-45
 DSA latent/pool/tail state; ordinary AR sessions do not pay that allocation.
-An MTP-only target-capture source slice now evaluates the shared final norm and
-head over up to three suffix rows and returns their logits plus post-norm trunk
-hidden rows. Ordinary AR prefill remains unchanged. The provider does not call
-MTP session admission or this capture API yet, the trunk graph still iterates
-only `0..44`, and provider MTP entry points return `LIE_UNSUPPORTED`. The
-capture advances the whole supplied suffix, then holds later session calls
-until a prefix decision. `lie_glm53_session_mtp_commit_prefix` now restores 34
-KDA convolution/recurrent frontiers and 11 DSA tail rings, and replays only the
-accepted target prefix. DSA latent/pool rows beyond the published position
-remain invisible and are overwritten during replay. Cancellation restores the
-original frontier before publication. This target-side source transaction is
-not compiled and the provider does not call it. The checkpoint adds
-152,678,400 GPU bytes; target row buffers add 1,907,712 GPU bytes; host
-staging adds 1,907,712 bytes. Layer-45 predictor forward and predictor-state
-commit remain absent, as does MTP memory reporting. Tensor formats are already
-covered by the existing Q8, IQ2, Q2 and BF16 readers.
+The MTP session source now includes more than the target verifier. MTP-session
+prefill streams shifted, post-norm target hidden rows directly into the
+layer-45 DSA cache, carries the previous target row across prompt chunks, and
+withholds the final prompt token/hidden pair for the first predictor step; the
+full hidden sequence never crosses to host memory. The one-position predictor
+normalizes the token embedding/hidden pair, applies `eh_proj`, executes the
+plain DSA/MoE residual block and shared head, and returns its half-rounded
+predictor hidden row plus logits. An explicit draft transaction snapshots the
+predictor tail and position; commit restores that frontier and rebuilds the
+accepted input rows, while abort discards speculative writes. The cache-only
+rebuild reuses the batched DSA projections and does not rerun predictor MoE.
+
+Target capture evaluates shared final norm/head rows for up to three suffix
+tokens and returns their logits plus post-norm trunk hidden rows. The trunk
+transaction checkpoints 34 KDA convolution/recurrent frontiers and 11 DSA tail
+rings, then replays only the accepted target prefix. Append-only latent/pool
+rows beyond the published position remain invisible and are overwritten during
+replay. Ordinary AR sessions remain unchanged. The source is still uncompiled
+and provider MTP entry points return `LIE_UNSUPPORTED`; the C17 orchestration,
+memory admission accounting, stop/cancel publication and benchmark wiring are
+the remaining MTP source/integration work. Tensor formats are already covered
+by the existing Q8, IQ2, Q2 and BF16 readers.
+
+At 128K the added source allocations are 152,678,400 GPU bytes for the target
+checkpoint, 1,907,712 for target row buffers, 142,610,432 for the independent
+predictor DSA frontier, 4,096 for predictor-tail rollback, and 32,768 for
+prompt carry plus the deferred final row. Host staging is 2,543,616 bytes. These are source sizes,
+not memory-fit or copy-bandwidth measurements; admission reporting is still
+needed before enabling provider MTP.
 
 The implementation should proceed as one source bundle, without inserting
 full-model integration tests between these edits:
 
-1. Connect MTP admission to the new layer-45 views and MTP-only session state.
-   Do not copy the 2.12-GiB predictor slice. Its DSA frontier is separate from
-   trunk layer 43; expose its memory cost in MTP admission before runtime use.
-2. Import the one-position MTP forward: normalized token embedding plus target
-   hidden concatenation, `eh_proj`, plain residual DSA/MoE, shared-head norm,
-   and the already shared output head. Keep plain AR decode as the fallback.
-3. Connect the new target-capture and trunk checkpoint/replay source slices to
-   the verifier. Keep speculative latent/pool rows beyond the published
-   frontier invisible. The source checkpoint is 152,678,400 bytes (145.606
-   MiB) and replays only the accepted prefix after partial rejection, avoiding
-   a copy of the context-sized latent cache. It is not compiled yet.
-4. Publish only a completed target-verified burst through the existing C17
-   MTP ABI, including accepted/drafted counts and stop/cancel behavior. Measure
-   MTP separately from plain AR; defer integration/task evaluation until the
-   source bundle is connected.
+1. **Session source imported:** layer-45 views/state, one-position forward,
+   device-side shifted prompt priming and predictor begin/commit/abort are now
+   present. Target per-position capture and trunk checkpoint/replay are also
+   present. The 2.12-GiB predictor weight slice remains a view into GGUF; it is
+   never copied.
+2. **Remaining provider work:** admit an MTP sequence with explicit burst
+   length and full state-memory accounting, seed the first draft from the
+   carried target hidden row, coordinate target and predictor accepted-prefix
+   transactions, and publish only completed verified tokens through the
+   retained C17 ABI. Preserve plain AR as the unchanged fallback.
+3. Add stop/cancel/partial-prefix behavior and counters for proposed, accepted
+   and emitted tokens. Then compile and run the grouped integration checks once
+   with the other source imports, followed by separate plain-AR and MTP
+   performance/task series. These checks are not source-import vetoes for
+   numerical-oracle differences.
 
 The target verifier is the critical design risk: every accepted prefix must
 leave both the 45-layer trunk and layer-45 predictor at the same token frontier.

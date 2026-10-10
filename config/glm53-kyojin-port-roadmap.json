@@ -174,7 +174,7 @@
     {
       "id": "glm_mtp",
       "order": 5,
-      "status": "next-source-import",
+      "status": "session-source-imported-provider-unwired",
       "phase": "speculative-decode",
       "depends_on": [
         "decode_verify_kernels"
@@ -191,7 +191,7 @@
         "src/models/glm53/executor.c"
       ],
       "deliverable": "Embedded original layer-45 predictor, per-position verification, accepted-prefix state commit and existing MTP ABI.",
-      "present_state": "The pinned Kyojin predictor has one embedded GLM block, defaults to three draft tokens, consumes target hidden state plus the previous token embedding, and shares the target output head. LIE maps blk.45 and nextn.* weights into separate views over the registered GGUF mapping, with no weight copy, and an explicit MTP session-open entry allocates an independent layer-45 DSA latent/pool/tail frontier only for MTP sessions. MTP-only source slices compute shared-head logits and post-norm hidden rows for up to three suffix tokens, then checkpoint/restore the 34 KDA convolution/recurrent frontiers and 11 DSA tail rings and replay an accepted target prefix; cancellation restores the original frontier. Ordinary AR prefill is unchanged. The source checkpoint adds 152,678,400 GPU bytes, target row outputs add 1,907,712 GPU bytes, and host staging adds 1,907,712 bytes per MTP session. These slices remain uncompiled and provider-unconnected; execution remains layers0-44 and MTP ABI entries remain unsupported. Layer-45 predictor forward/state commit and MTP memory reporting remain.",
+      "present_state": "The pinned Kyojin predictor has one embedded GLM block, defaults to three draft tokens, consumes target hidden state plus the previous token embedding, and shares the target output head. LIE maps blk.45 and nextn.* weights into separate views over the registered GGUF mapping, with no weight copy, and an explicit MTP session-open entry allocates an independent layer-45 DSA latent/pool/tail frontier only for MTP sessions. MTP-session prefill now builds shifted target-hidden rows on the GPU, flushes the prior pending row across chunk boundaries, and withholds the final prompt token/hidden pair for the first predictor step; the full hidden sequence is never downloaded. A one-position layer-45 forward computes shared-head logits and the half-rounded predictor hidden output. Predictor draft begin/abort/accepted-input-prefix APIs restore the rolling DSA tail, deferred prompt row and frontier while append-only latent/pool rows stay unpublished. Target verification captures logits and post-norm hidden rows for up to three suffix tokens, checkpoints the 34 KDA convolution/recurrent frontiers and 11 DSA tail rings, and replays only the accepted target prefix. Ordinary AR sessions remain unchanged. Source-only added GPU allocations are: 152,678,400 bytes for target checkpoints, 1,907,712 for target row outputs, 142,610,432 for the predictor DSA frontier at128K, 4,096 for predictor-tail rollback, and 32,768 for prompt carry/deferred hidden rows; host staging is 2,543,616 bytes per MTP session. These slices are uncompiled and provider-unconnected; execution remains layers0-44 through the provider and MTP ABI entries remain unsupported. Provider burst orchestration, memory admission reporting, stop/cancel publication and benchmark integration remain.",
       "measurement": "After source connection, report plain AR and MTP as separate series with drafted/accepted counts, burst width, target/predictor time and additional memory. Run full integration and task evaluation after the imports; mismatches remain diagnostic and do not veto performance."
     },
     {
@@ -309,10 +309,10 @@
           "src/models/glm53/capabilities.c"
         ],
         "source_only_sequence": [
-          "Bind layer-45 predictor weights and a separate DSA latent/pool/tail frontier using the existing GGUF mapping.",
-          "Implement the one-position MTP input projection, plain DSA/MoE predictor block and shared output head.",
-          "Expose target logits for every proposal position and commit only the accepted prefix with transactional KDA/DSA state.",
-          "Connect the existing C17 MTP outcome contract; defer full integration and task evaluation until the source bundle is complete."
+          "Imported: bind layer-45 predictor weights and an independent DSA frontier as views over the existing GGUF mapping.",
+          "Imported: implement one-position MTP input projection, plain DSA/MoE forward, shared output head and GPU-side prompt priming with the final row deferred.",
+          "Imported: expose target logits/hidden rows and independent target/predictor accepted-prefix transactions.",
+          "Remaining: connect the existing C17 MTP outcome contract, explicit memory admission, stop/cancel and output publication; defer integration and task evaluation until the source bundle is complete."
         ]
       }
     },
@@ -333,7 +333,7 @@
         "src/models/glm53/prefill.inc",
         "src/models/glm53/capabilities.c"
       ],
-      "finding": "Model admission binds blk.45 DSA/MoE roles and nextn.* weights; session setup maps all 46 indexed blocks separately from globals. MTP-only session open allocates its own layer-45 DSA latent/pool/tail state, but no provider invokes it and execution still iterates only layers0-44. Batched prefill publishes only final logits, so transactional target verification is not implemented."
+      "finding": "Model admission binds blk.45 DSA/MoE roles and nextn.* weights; session setup maps all 46 indexed blocks separately from globals. The MTP session source now has independent DSA state, GPU-side shifted prompt cache priming with the final row deferred, one-position predictor forward, per-position target capture and separate predictor/trunk prefix transactions. It remains uncompiled and no provider invokes it; provider MTP still iterates only layers0-44 and returns unsupported. C17 burst orchestration, full memory admission accounting, stop/cancel publication and benchmark integration remain."
     },
     "kda_fusion": {
       "upstream": "exllamav3/vendor/fla/kda_intra_fused.py",

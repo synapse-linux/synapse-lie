@@ -91,6 +91,46 @@ __global__ static void batch_pool_tail(float *tail,const float *raw,const float 
         }
     }
 }
+extern "C" lie_status lie_glm53_gpu_dsa_cache_batch(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
+    lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
+    const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
+    uint32_t capacity,lie_error *e) {
+    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
+    if(!b || !batch_count(tokens) || !capacity || capacity>1048576 ||
+       position>=capacity || tokens>capacity-position)
+        return fail(e,LIE_INVALID,"Invalid Flash MTP DSA cache frontier");
+    const size_t rows=capacity/4?capacity/4:1;
+    const lie_glm53_gpu_buffer *all[]={latent,pool,tail,b[GB_KV_NORM],
+        b[GB_INDEX_RAW],b[GB_INDEX_GATE],norm,bias,ape};
+    const size_t bytes[]={(size_t)capacity*1024,rows*256,4096,
+        (size_t)tokens*512*4,(size_t)tokens*128*4,(size_t)tokens*128*4,
+        128*4,128*4,4*128*2};
+    const unsigned alignment[]={1,1,3,3,3,3,3,3,1};
+    for(unsigned i=0;i<9;++i) {
+        if(!has(g,all[i],bytes[i],i<3) ||
+           (reinterpret_cast<uintptr_t>(all[i]->data)&alignment[i]))
+            return fail(e,LIE_INVALID,"Invalid or unaligned Flash MTP cache buffer");
+        for(unsigned j=0;j<i;++j)if(overlaps(all[i],all[j]))
+            return fail(e,LIE_INVALID,"Aliased Flash MTP cache buffers");
+    }
+    hipLaunchKernelGGL(latent_store,dim3(tokens),dim3(512),0,g->stream,
+        reinterpret_cast<__half *>(latent->data),b[GB_KV_NORM]->data,position);
+    s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    const unsigned groups=(position+tokens)/4-position/4;
+    if(groups) {
+        hipLaunchKernelGGL(batch_pool,dim3(groups),dim3(128),0,g->stream,
+            reinterpret_cast<__half *>(pool->data),tail->data,
+            b[GB_INDEX_RAW]->data,b[GB_INDEX_GATE]->data,norm->data,bias->data,
+            reinterpret_cast<const uint16_t *>(ape->data),position);
+        s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    }
+    hipLaunchKernelGGL(batch_pool_tail,dim3(1),dim3(128),0,g->stream,
+        tail->data,b[GB_INDEX_RAW]->data,b[GB_INDEX_GATE]->data,position,tokens);
+    s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+    return complete(g,e);
+}
 #if LIE_GLM53_INDEX_SCORE_TILE512
 /* The score allocation holds only 512 query rows. Every tile keeps the
  * original capacity stride, absolute causal positions and full-chunk top-k

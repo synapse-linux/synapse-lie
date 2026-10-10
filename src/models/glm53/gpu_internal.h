@@ -165,9 +165,24 @@ lie_status lie_glm53_gpu_qwen_routed_projections(lie_glm53_gpu *,const lie_glm53
 lie_status lie_glm53_gpu_embedding(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *, uint32_t type, uint32_t width,
     uint32_t vocab, uint32_t token, lie_error *);
+/* MTP input fusion: output is [first | second], both F32 vectors of width. */
+lie_status lie_glm53_gpu_concat(lie_glm53_gpu *,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *first,const lie_glm53_gpu_buffer *second,
+    uint32_t width,lie_error *);
+lie_status lie_glm53_gpu_concat_batch(lie_glm53_gpu *,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *first,const lie_glm53_gpu_buffer *second,
+    uint32_t width,uint32_t tokens,lie_error *);
+/* MTP prompt shift: row zero consumes carry, later rows consume the previous
+ * target row; save the last shifted row as pending and update carry on-stream. */
+lie_status lie_glm53_gpu_shift_hidden(lie_glm53_gpu *,lie_glm53_gpu_buffer *out,
+    const lie_glm53_gpu_buffer *target_rows,lie_glm53_gpu_buffer *carry,
+    lie_glm53_gpu_buffer *pending,uint32_t width,uint32_t tokens,lie_error *);
 lie_status lie_glm53_gpu_rms(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *, const lie_glm53_gpu_buffer *weight,
     uint32_t width, float epsilon, lie_error *);
+/* Round an F32 activation through the source model's F16 output dtype. */
+lie_status lie_glm53_gpu_round_half(lie_glm53_gpu *,lie_glm53_gpu_buffer *,
+    uint32_t elements,lie_error *);
 lie_status lie_glm53_gpu_swiglu(lie_glm53_gpu *, lie_glm53_gpu_buffer *,
     const lie_glm53_gpu_buffer *, const lie_glm53_gpu_buffer *, uint32_t width,
     float limit, lie_error *);
@@ -323,6 +338,13 @@ lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *,
     const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
     const lie_glm53_gpu_buffer *ape,uint32_t position,uint32_t tokens,
     uint32_t capacity,lie_error *);
+/* MTP prompt/cache priming: publish only layer-45 latent/index state. */
+lie_status lie_glm53_gpu_dsa_cache_batch(lie_glm53_gpu *,
+    lie_glm53_gpu_buffer *const batch[GB_BUFFERS],
+    lie_glm53_gpu_buffer *latent,lie_glm53_gpu_buffer *pool,
+    lie_glm53_gpu_buffer *tail,const lie_glm53_gpu_buffer *norm,
+    const lie_glm53_gpu_buffer *bias,const lie_glm53_gpu_buffer *ape,
+    uint32_t position,uint32_t tokens,uint32_t capacity,lie_error *);
 /* Sparse prefill only. The standalone entry consumes selected IDs without
  * mutating the cache; the graph composition also retains original pooling. */
 lie_status lie_glm53_gpu_latent_prefill(lie_glm53_gpu *,lie_glm53_gpu_buffer *out,
