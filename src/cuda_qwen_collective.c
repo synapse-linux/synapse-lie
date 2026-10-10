@@ -363,7 +363,7 @@ static void publish_role(lie_cuda_qwen_collective *p,unsigned role) {
     if(role && p->absorb_complete)for(uint32_t i=0;i<p->absorb.count;++i) {uint32_t slot=p->absorb.segments[i].slot;p->mtp_positions[slot]=p->absorb_next[slot];}
 }
 static lie_status finish_commit(lie_cuda_qwen_collective *p,lie_error *e) {
-    publish_role(p,0);
+    if(!p->decode_published)publish_role(p,0);
     if(!p->prompt_published)publish_role(p,1);
     lie_qcol_batch *b=p->batch+1;
     for(uint32_t i=0;i<b->count;++i) {lie_qcol_segment s=b->segments[i];
@@ -430,7 +430,11 @@ lie_status lie_qcol_accept_prefix(lie_cuda_qwen_collective *p,lie_error *e) {
         return finish_commit(p,e);
     if(p->cycle_active) {int32_t counts[LIE_QCOL_SLOTS];for(uint32_t i=0;i<p->batch[0].count;++i)counts[i]=p->kept[p->batch[0].segments[i].slot];
         lie_cuda_gdn_cycle_commit commit;TRY(lie_cuda_gdn_cycle_accept_begin(p->view.gdn.cycle,p->ticket,counts,p->batch[0].count,&commit,e));TRY(lie_cuda_gdn_cycle_accept_convolution(p->view.gdn.cycle,p->ticket,e));}
-    TRY(lie_qcol_commit(p,e));if(p->cycle_active)TRY(lie_cuda_gdn_cycle_accept_seal(p->view.gdn.cycle,p->ticket,final_status(p),e));
+    TRY(lie_qcol_commit(p,e));
+    /* The pinned round advances HOST State in forward.commit immediately
+     * after queueing the ordered DEVICE work, before its next draft/pass. */
+    publish_role(p,0);p->decode_published=1;
+    if(p->cycle_active)TRY(lie_cuda_gdn_cycle_accept_seal(p->view.gdn.cycle,p->ticket,final_status(p),e));
     TRY(arm(p,e));p->phase=LIE_QCOL_COMMIT;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_accept(lie_cuda_qwen_collective *p,lie_error *e) {

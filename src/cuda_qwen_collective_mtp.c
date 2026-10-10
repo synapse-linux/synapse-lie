@@ -77,7 +77,7 @@ lie_status lie_qcol_absorb_validate(lie_cuda_qwen_collective *p,const lie_cuda_q
 lie_status lie_qcol_absorb_begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collective_window *windows,uint32_t count,const lie_cuda_qwen_collective_absorb *absorb,uint32_t n,lie_error *e) {
     for(uint32_t i=0;i<p->options.slots;++i)TRY(lie_qcol_retire(p,p->prompt_lasts+i,e));
     p->absorb=(lie_qcol_batch){.b=p->batch[1].b,.mtp=1};memcpy(p->absorb.flags,p->batch[1].flags,sizeof(p->absorb.flags));
-    p->finished=p->absorb_saved=p->absorb_staged=p->absorb_complete=p->prompt_committed=p->prompt_published=0;
+    p->finished=p->absorb_saved=p->absorb_staged=p->absorb_complete=p->prompt_committed=p->prompt_published=p->decode_published=0;
     uint32_t source=0,a=0;
     for(uint32_t j=0;j<count;++j)if(windows[j].prefill) {
         if(n)memcpy(p->prompt_tokens+source,windows[j].tokens,(size_t)windows[j].rows*4);
@@ -118,7 +118,7 @@ lie_status lie_qcol_absorb_finish(lie_cuda_qwen_collective *p,uint32_t *ready,li
     }
     TRY(lie_qcol_mtp_compute(p,b,1,0,e));
     /* Original set_mtp_len queues each device fill before the main commit.
-     * Keep accepted HOST metadata separate until the checked commit retires. */
+     * The checked first DEVICE frontier publishes its HOST counterpart. */
     for(uint32_t i=0;i<b->count;++i) {uint32_t slot=b->segments[i].slot;
         TRY(lie_qcol_fill(p->view.states[slot].mtp_pos,p->absorb_next[slot],4,p->stream,e));
     }

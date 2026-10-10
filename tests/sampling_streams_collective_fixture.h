@@ -78,7 +78,7 @@ static void main_sampling_controls(void) {
         const uint32_t expected_slots[]={a,a,a,b,b,c};const uint64_t expected_positions[]={4,5,6,3,4,2};
         for(uint32_t i=0;i<6;++i)assert(samples[i].slot==expected_slots[i] && !samples[i].role && samples[i].position==expected_positions[i] && samples[i].token>=0);
         lie_cuda_qwen_collective_verification verify[]={{a,3,5,0,NULL,NULL},{b,2,5,0,NULL,NULL},{c,1,5,0,NULL,NULL}};
-        require(lie_cuda_qwen_collective_verify_sampled(p,verify,3,&e),&e);assert(p->phase==LIE_QCOL_COMMIT && p->positions[a]==3);
+        require(lie_cuda_qwen_collective_verify_sampled(p,verify,3,&e),&e);assert(p->phase==LIE_QCOL_COMMIT && p->decode_published && p->positions[a]==3+(uint32_t)p->kept[a]);
         advance(p,LIE_QCOL_IDLE);const lie_cuda_qwen_collective_verified *verified;require(lie_cuda_qwen_collective_verified_get(p,&verified,&count,&e),&e);assert(count==3);
         for(uint32_t i=0;i<3;++i)assert(verified[i].kept>=1 && verified[i].kept<=decode[i].rows);
         require(lie_cuda_qwen_collective_sample_join_begin(p,&e),&e);assert(p->phase==LIE_QCOL_IDLE);

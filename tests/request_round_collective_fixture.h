@@ -44,7 +44,7 @@ static void request_round_controls(unsigned traces){lie_error e={0};
         if(kind==5){assert(lie_cuda_qwen_requests_begin(p,requests,2,.6,&e)==LIE_BACKEND_FAILED && p->phase==LIE_QCOL_FAILED);
             assert(p->positions[a]==3 && p->positions[b]==2 && fixtures[0].emits==1 && fixtures[1].emits==1 && p->request_retained);
             assert(lie_stream_close(&fixtures[0].stream,&e)==LIE_INVALID);}
-        else {require(lie_cuda_qwen_requests_begin(p,requests,2,.6,&e),&e);assert(p->phase==LIE_QCOL_COMMIT && p->positions[a]==3);
+        else {require(lie_cuda_qwen_requests_begin(p,requests,2,.6,&e),&e);assert(p->phase==LIE_QCOL_COMMIT && p->decode_published && p->positions[a]==3+(uint32_t)p->kept[a]);
             assert(request_trace_n==2 && request_trace[0]==100+a && request_trace[1]==100+b);wait_gpu=1;uint32_t ready=99;draft_owner=p;mtp_active=&p->mtp;
             for(uint32_t step=0;step<128;++step){if(p->phase==LIE_QCOL_DRAFT_STAGE){packet_op_count=packet_reads=draft_source_count=mtp_mm_count=0;mtp_norms=mtp_adds=mtp_readouts=mtp_f32=mtp_selections=0;watched_stage=p->mtp.b.staged_event;
                     const lie_draft_chain_window *cw;uint32_t cn;require(lie_draft_chain_next(p->draft_chain,&cw,&cn,&e),&e);

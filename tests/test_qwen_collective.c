@@ -866,7 +866,7 @@ static void verification_controls(unsigned quiet) {
         require(lie_cuda_qwen_collective_make_room(p,&e),&e);require(lie_cuda_qwen_collective_begin(p,windows,2,&e),&e);advance(p,LIE_QCOL_READY);
         lie_pending_rows_status before;require(lie_pending_rows_snapshot(p->view.gdn.core,&before,&e),&e);
         int64_t prior_history[16][2];for(unsigned slot=0;slot<2;++slot)memcpy(prior_history[slot],p->slots->states[slot].history,16);
-        uint32_t old_a=p->positions[a],old_b=p->positions[b],pending_a=p->pending_kept[a],pending_b=p->pending_kept[b];
+        uint32_t old_a=p->positions[a],old_b=p->positions[b],pending_b=p->pending_kept[b];
         lie_cuda_qwen_collective_verification requests[]={{a,rows_a,room_a,1,sample_a,eos},{b,3,room_b,0,sample_b,NULL}};
         const lie_cuda_qwen_collective_verified *results=(void *)(uintptr_t)1;uint32_t n=99;
         assert(lie_cuda_qwen_collective_verified_get(p,&results,&n,&e)==LIE_INVALID && n==99 && results==(void *)(uintptr_t)1);
@@ -889,8 +889,10 @@ static void verification_controls(unsigned quiet) {
         /* Original GDN count-table allocation remains part of acceptance;
          * this new metadata verifier itself adds no allocation or completion. */
         sample_a[0]=0;sample_b[0]=0;eos[0]=0;
-        assert(p->positions[a]==old_a && p->positions[b]==old_b && p->pending_kept[a]==pending_a && p->pending_kept[b]==pending_b);
-        wait_gpu=1;require(lie_cuda_qwen_collective_step(p,&e),&e);assert(p->phase==LIE_QCOL_COMMIT && p->positions[a]==old_a);
+        assert(p->decode_published && p->positions[a]==old_a+(uint32_t)p->kept[a] && p->pending_kept[a]==(uint32_t)p->kept[a]);
+        if(kind==9)assert(p->positions[b]==old_b && p->pending_kept[b]==pending_b);
+        else assert(p->positions[b]==old_b+(uint32_t)p->kept[b] && p->pending_kept[b]==(uint32_t)p->kept[b]);
+        wait_gpu=1;require(lie_cuda_qwen_collective_step(p,&e),&e);assert(p->phase==LIE_QCOL_COMMIT && p->positions[a]==old_a+(uint32_t)p->kept[a]);
         assert(lie_cuda_qwen_collective_verified_get(p,&results,&n,&e)==LIE_INVALID && n==99);
         advance(p,LIE_QCOL_IDLE);require(lie_cuda_qwen_collective_verified_get(p,&results,&n,&e),&e);assert(n==count);
         lie_pending_rows_status after;require(lie_pending_rows_snapshot(p->view.gdn.core,&after,&e),&e);
@@ -941,7 +943,8 @@ static void verification_controls(unsigned quiet) {
         }
         const lie_cuda_qwen_collective_verified *out=(void *)(uintptr_t)1;uint32_t n=99;
         assert(lie_cuda_qwen_collective_verified_get(p,&out,&n,&e)==LIE_BACKEND_FAILED && out==(void *)(uintptr_t)1 && n==99);
-        assert(p->positions[a]==5 && p->positions[b]==6 && !p->verify_valid);
+        assert(p->positions[a]==5+(p->decode_published?(uint32_t)p->kept[a]:0u) &&
+               p->positions[b]==6+(p->decode_published?(uint32_t)p->kept[b]:0u) && !p->verify_valid);
         fail_fill=fail_completion_arm=fail_completion_observe=fail_query_frontier=0;observed=NULL;
         require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
     }
