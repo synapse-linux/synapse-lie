@@ -1,0 +1,37 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "decode_use": "Descriptive only because numerical code is unchanged and observed rate varied; report all raw samples.",
+  "directional_success_rule": "Both candidate prefill rates must exceed the intervening control rate; report each raw sample and percent, no median substituted for an individual point.",
+  "forbidden_claims": [
+    "Do not call the old baseline 159.703 comparison a causal +11.906% gain.",
+    "Do not call component kernel timing model throughput."
+  ],
+  "host": "192.168.5.155",
+  "known_at_freeze": {
+    "candidate_first": {
+      "decode_tps": 6.458699250014269,
+      "prefill_tps": 178.71776487836405,
+      "review_sha256": "14bc4deb8f3cbece812ed2acf7df5a6de73a364f925be9454c20f55d27a4c198"
+    },
+    "control_recheck": {
+      "decode_tps": 6.842333779465737,
+      "prefill_tps": 173.83740429448216,
+      "review_sha256": "4c7cbcb88a0c3110af0f56c7a49303e98e6cac7bc3f9fa340eca42edba676420"
+    }
+  },
+  "old_control_use": "Descriptive temporal drift only; do not use old159.703 tok/s as the current improvement denominator.",
+  "order": [
+    "candidate_first",
+    "control_recheck",
+    "candidate_recheck"
+  ],
+  "pending_candidate_plan_sha256": "ee954d6b28d22e411ddbefe0b4e8f38cc6c5f85ab6ce22c44ac6c1972771318b",
+  "primary_comparisons": [
+    "candidate_first vs intervening control_recheck",
+    "candidate_recheck vs intervening control_recheck"
+  ],
+  "prompt_tokens": 262144,
+  "same_physical_ids_and_output_ids_required": true,
+  "schema": "synapse-lie.glm53-dpp-cap256-bab-analysis-contract.v1",
+  "statistical_limit": "A B-A-B sequence of three single samples cannot estimate a confidence interval or qualify a stable production speedup."
+}

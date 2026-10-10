@@ -2,11 +2,15 @@
 
 The GLM-5.3-Flash antirez Q2 `lossless-head64` binary completed C1/TG128
 benchmarks on `.155`: at 128K, **183.666 PP / 8.380 TG tok/s**; at 256K,
-**159.703 PP / 6.394 TG tok/s**. A separate opt-in DPP/256-CTA candidate
-measured **194.931 PP / 8.549 TG tok/s at 128K** on the same physical IDs;
-all 128 output IDs match and its 16K F32 quality frontiers are byte-exact.
-These are one-sample core rates with cache off, not HTTP or a repeatability
-claim. The candidate has no 256K original-model rate yet.
+**159.703 PP / 6.394 TG tok/s** in the earlier control. A separate opt-in
+DPP/256-CTA candidate measured **194.931 PP / 8.549 TG tok/s at 128K**.
+At 256K, chronological candidate/control/candidate prefill samples are
+**178.718 / 173.837 / 178.813 tok/s** (candidate +2.807% and +2.862%
+against the intervening control); decode is **6.459 / 6.842 / 6.326 tok/s**.
+The older control rose 8.850% on repetition, so its difference from the
+candidate is not an attributable speedup. All 128 output IDs match, and the
+candidate's 16K F32 quality frontiers are byte-exact. These are one-sample
+core rates per point with cache off, not HTTP or a statistical speedup claim.
 [Candidate result and evidence](docs/GLM53-INDEX-DPP-CAP256-155.md). The separate
 [256K kernel profile and graph](docs/GLM53-256K-PROFILE.md) attributes the
 long-context cost; `.157` was not used for these points.

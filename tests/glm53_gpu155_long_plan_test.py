@@ -127,6 +127,30 @@ class LongPlanTest(unittest.TestCase):
         with self.assertRaises(AssertionError):
             RUNNER.validate_command(bad)
 
+    def test_dpp_cap256_256k_window_pins_candidate_and_physical_ids(self):
+        plan = long_plan(262144)
+        plan['schema'] = RUNNER.CANDIDATE_LONG_SCHEMA
+        plan['command'][0] = RUNNER.CANDIDATE_LONG_EXE
+        plan['executable_sha256'] = RUNNER.CANDIDATE_LONG_SHA256
+        self.assertEqual(RUNNER.validate_command(plan).name, 'synapse-lie-bench')
+        for change in ('binary', 'binary_hash', 'tokens', 'context',
+                       'point', 'environment'):
+            bad = copy.deepcopy(plan)
+            if change == 'binary':
+                bad['command'][0] = 'run/other/lossless-head64'
+            elif change == 'binary_hash':
+                bad['executable_sha256'] = RUNNER.LONG_BINARY_SHA256
+            elif change == 'tokens':
+                bad['command'][bad['command'].index('--tokens-file') + 1] = 'other.json'
+            elif change == 'context':
+                bad['command'][bad['command'].index('--context') + 1] = '262144'
+            elif change == 'point':
+                bad['prompt_tokens'] = 131072
+            else:
+                bad['environment'] = {'HSA_ENABLE_SDMA': '0'}
+            with self.subTest(change=change), self.assertRaises(AssertionError):
+                RUNNER.validate_command(bad)
+
 
 if __name__ == "__main__":
     unittest.main()

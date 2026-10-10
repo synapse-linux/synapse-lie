@@ -37,10 +37,29 @@ dumps. Comparing the composed OFF/cap1024 and ON/cap256 medians gives:
 
 These timings cover a single kernel, not model prefill. The production
 comparison combines the DPP reduction and CTA cap, so it cannot attribute
-the model gain to either change alone. The saved 256K control remains
-159.703423 PP / 6.394098 TG tokens/s; this candidate has **no 256K model
-result**. One sample per model arm cannot establish variance or a stable
-speedup. The 16K quality check is stronger than output-ID equality but does
+the model gain to either change alone.
+
+The exact 256K C1/TG128 request was then measured on `.155` in a chronological
+candidate/control/candidate sequence, using the same 262,144 physical IDs,
+capacity 262,272, cache off and both frozen binaries. The earlier control
+sample is shown to expose temporal drift, not used as the current improvement
+denominator. The comparison rule was frozen before the last candidate ran.
+
+| Original-model 256K, chronological | Prefill tokens/s | Decode tokens/s | PP vs intervening control |
+| --- | ---: | ---: | ---: |
+| Older control | 159.703423 | 6.394098 | Temporal reference only |
+| DPP + cap256, first | 178.717765 | 6.458699 | +2.807% |
+| Control recheck | 173.837404 | 6.842334 | Reference |
+| DPP + cap256, recheck | 178.813295 | 6.326482 | +2.862% |
+
+The control rose 8.850% from its older sample with no binary change. Thus
+the candidate's 11.9% difference from that older point cannot be attributed
+to DPP/cap256. Both candidates exceed the intervening control in prefill,
+while their decode is 5.607% and 7.539% lower respectively. All four runs
+have identical physical input and all 128 generated IDs; commands, independent
+reviews and strong closures exited 0. Three single-sample B-A-B points show a
+directional prefill advantage, not a confidence interval or stable production
+gain. The 16K quality check is stronger than output-ID equality but does
 not substitute for a long-context F32 oracle. The eight other changed
 `partial_topk` machine bodies differ by one scalar-add literal each; the
 static audit did not independently prove the address semantics of these
@@ -51,10 +70,12 @@ The candidate and control binaries have SHA256
 and `039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66`.
 All model and component commands exited 0. Independent strong closure found
 no owned GPU process or KFD client and the original .155 lease free after
-each window. No .157 work was performed. The logical next performance
-check is a matched repeat at 128K, followed by 256K only if the effect
-persists; the next kernel analysis target is the high-register index WMMA
-scorer, whose saved 256K trace costs 86.098 s.
+each window. No .157 work was performed. The next isolated optimization
+target is the BF16 grouped prefill GEMV, which costs 224.542 GPU seconds in
+the saved 256K trace; its proposed group-8 source patch remains untested.
+The high-register index WMMA scorer costs 86.098 s. A separate-half scorer
+trial reduced VGPR only 247 to 244 while adding instructions, so it has not
+been dispatched or GPU tested.
 
 [Compact result and source hashes](../evidence/glm53-index-dpp-cap256-155-r1/summary.json),
 [component plan](../config/glm53-index-refine-dpp-155-20261010-r1-plan.json),
@@ -62,5 +83,8 @@ scorer, whose saved 256K trace costs 86.098 s.
 [16K quality comparison](../evidence/glm53-index-dpp-cap256-quality16k-155-20261010-r1/quality-comparison.json),
 [128K core review](../evidence/glm53-index-dpp-cap256-core128k-155-20261010-r1/review.json),
 [128K strong closure](../evidence/glm53-index-dpp-cap256-core128k-155-20261010-r1/strong-closure.json),
+[256K chronological PP/TG graph](figures/glm53-256k-rate-sequence.png),
+[256K B-A-B summary and source hashes](../evidence/glm53-index-dpp-cap256-256k-bab-r1/summary.json),
+[256K frozen comparison contract](../config/glm53-index-dpp-cap256-256k-bab-contract.json),
 [gfx1151 static diff](../evidence/glm53-index-dpp-cap256-build-r1/static-diff.json),
 [256K control and attribution](GLM53-256K-PROFILE.md).

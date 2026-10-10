@@ -1,0 +1,82 @@
+diff --git a/cmake/glm53/CMakeLists.txt b/cmake/glm53/CMakeLists.txt
+index 6176b9f0..cd3bc5f0 100644
+--- a/cmake/glm53/CMakeLists.txt
++++ b/cmake/glm53/CMakeLists.txt
+@@ -26,6 +26,7 @@ option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer"
+ option(LIE_GLM53_INDEX_WMMA_BOUND "Conservative input-scaled F32 refinement threshold" OFF)
+ option(LIE_GLM53_INDEX_CANDIDATE_DIAG "Count bound-passing DSA index rows; diagnostic timing only" OFF)
+ option(LIE_GLM53_INDEX_REFINE_DPP "Experimental DPP row shifts in exact DSA index refinement" OFF)
++option(LIE_GLM53_INDEX_SCORE_SEPARATE_HALVES "Experimental separate high/low F16 WMMA index-score loops" OFF)
+ set(LIE_GLM53_INDEX_REFINE_CTA_CAP 1024 CACHE STRING "Maximum CTAs per query for exact DSA index refinement (256, 512 or 1024)")
+ set_property(CACHE LIE_GLM53_INDEX_REFINE_CTA_CAP PROPERTY STRINGS 256 512 1024)
+ option(LIE_GLM53_INDEX_KEYMAX_PARALLEL "Experimental parallel pooled-key maximum at deep context" OFF)
+@@ -46,6 +47,9 @@ endif()
+ if(LIE_GLM53_INDEX_REFINE_DPP AND NOT LIE_GLM53_INDEX_WMMA_BOUND)
+   message(FATAL_ERROR "DPP index refinement requires bounded matrix refinement")
+ endif()
++if(LIE_GLM53_INDEX_SCORE_SEPARATE_HALVES AND NOT LIE_GLM53_INDEX_WMMA)
++  message(FATAL_ERROR "Separate index-score halves require matrix scorer")
++endif()
+ if(NOT LIE_GLM53_INDEX_REFINE_CTA_CAP MATCHES "^(256|512|1024)$")
+   message(FATAL_ERROR "Index refinement CTA cap must be 256, 512 or 1024")
+ endif()
+@@ -204,6 +208,7 @@ if(LIE_GLM53_HIP)
+     LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
+     LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
+     LIE_GLM53_INDEX_REFINE_DPP=$<BOOL:${LIE_GLM53_INDEX_REFINE_DPP}>
++    LIE_GLM53_INDEX_SCORE_SEPARATE_HALVES=$<BOOL:${LIE_GLM53_INDEX_SCORE_SEPARATE_HALVES}>
+     LIE_GLM53_INDEX_REFINE_CTA_CAP=${LIE_GLM53_INDEX_REFINE_CTA_CAP}
+     LIE_GLM53_INDEX_KEYMAX_PARALLEL=$<BOOL:${LIE_GLM53_INDEX_KEYMAX_PARALLEL}>
+     LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>
+@@ -223,6 +228,7 @@ if(LIE_GLM53_HIP)
+       LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
+       LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
+       LIE_GLM53_INDEX_REFINE_DPP=$<BOOL:${LIE_GLM53_INDEX_REFINE_DPP}>
++      LIE_GLM53_INDEX_SCORE_SEPARATE_HALVES=$<BOOL:${LIE_GLM53_INDEX_SCORE_SEPARATE_HALVES}>
+       LIE_GLM53_INDEX_REFINE_CTA_CAP=${LIE_GLM53_INDEX_REFINE_CTA_CAP}
+       LIE_GLM53_INDEX_KEYMAX_PARALLEL=$<BOOL:${LIE_GLM53_INDEX_KEYMAX_PARALLEL}>)
+   endif()
+diff --git a/src/models/glm53/index_scores_wmma.hip.inc b/src/models/glm53/index_scores_wmma.hip.inc
+index 9ccd7538..bbf845bb 100644
+--- a/src/models/glm53/index_scores_wmma.hip.inc
++++ b/src/models/glm53/index_scores_wmma.hip.inc
+@@ -39,6 +39,31 @@ __launch_bounds__(32) __global__ static void index_scores_wmma16(
+ #pragma clang loop unroll(disable)
+     for(unsigned h=0;h<32;++h) {
+         index_v8f high={},low={};
++#if LIE_GLM53_INDEX_SCORE_SEPARATE_HALVES
++        /* Keep the two ordered eight-step WMMA chains, but shorten the
++         * lifetime of their query fragments. The final high+low and head
++         * association below retain the existing score order. */
++#pragma unroll
++        for(unsigned d=0;d<8;++d) {
++            index_v16h qhi={};
++            unsigned t=t0+sub;
++            if(t<tokens) {
++                size_t at=(size_t)t*4096+h*128+d*16;
++                __builtin_memcpy(&qhi,query+at,sizeof(index_v16h));
++            }
++            high=__builtin_amdgcn_wmma_f32_16x16x16_f16_w32(qhi,key[d],high);
++        }
++#pragma unroll
++        for(unsigned d=0;d<8;++d) {
++            index_v16h qlo={};
++            unsigned t=t0+sub;
++            if(t<tokens) {
++                size_t at=(size_t)t*4096+h*128+d*16;
++                __builtin_memcpy(&qlo,query+query_count+at,sizeof(index_v16h));
++            }
++            low=__builtin_amdgcn_wmma_f32_16x16x16_f16_w32(qlo,key[d],low);
++        }
++#else
+ #pragma unroll
+         for(unsigned d=0;d<8;++d) {
+             index_v16h qhi={},qlo={};
+@@ -51,6 +76,7 @@ __launch_bounds__(32) __global__ static void index_scores_wmma16(
+             high=__builtin_amdgcn_wmma_f32_16x16x16_f16_w32(qhi,key[d],high);
+             low=__builtin_amdgcn_wmma_f32_16x16x16_f16_w32(qlo,key[d],low);
+         }
++#endif
+ #pragma unroll
+         for(unsigned i=0;i<8;++i) {
+             unsigned t=t0+2*i+half;

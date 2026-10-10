@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-model 256K DPP/cap256 B-A-B on .155 — 2026-10-10 UTC
+
+The exact uncached C1/TG128 256K request completed a chronological
+candidate/control/candidate sequence on `.155`. Prefill rates were
+178.717765 / 173.837404 / 178.813295 tokens/s: both candidate samples were
+above the intervening control by +2.807% and +2.862%. Decode rates were
+6.458699 / 6.842334 / 6.326482, so there is no decode gain. The older
+control was 159.703423 PP and rose 8.850% when repeated unchanged; an 11.9%
+comparison to that old point is not causal evidence. All four 256K requests
+used identical physical input and generated all 128 identical greedy IDs.
+Each command, independent review and strong closure exited 0, with the
+original lease free and KFD empty. Three single-sample B-A-B points cannot
+establish a confidence interval or stable production speedup.
+[Full rates, graph and limits](GLM53-INDEX-DPP-CAP256-155.md),
+[frozen comparison contract](../config/glm53-index-dpp-cap256-256k-bab-contract.json),
+[machine-readable result](../evidence/glm53-index-dpp-cap256-256k-bab-r1/summary.json).
+
 ## GLM BF16 cost separated by role in saved 256K trace — 2026-10-10 UTC
 
 An offline source-ordered analysis of the existing `.155` original-model

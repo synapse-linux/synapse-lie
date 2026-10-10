@@ -29,6 +29,18 @@ the useful BF16 targets; optimizing the 4096×32 index-weight projection alone
 can save at most its 3.636 measured GPU seconds in this trace, before any
 overhead or numerical effects.
 
+The current `bf16_group` reuses each stored BF16 weight across four tokens;
+its measured gfx1151 body uses 20 VGPR per lane and no spill. A source-level
+eight-token group would halve the requested weight loads across the saved
+256K call geometry, from 13.950 to 6.975 TiB, while each token could retain
+its own F32 FMA order and warp reduction. These counts are HIP operand
+requests, not DRAM bytes: caching, extra registers and longer CTA work may
+erase the gain. No eight-token kernel or GPU rate has been qualified. The
+existing `--hc-batch-only` and `--hc-full-only` numerical fixture modes cover
+short tails and complete 2K-token BF16 shapes before a model run.
+[Source arithmetic](../evidence/glm53-bf16-group8-offline-r1/opportunity.json),
+[baseline machine resources](../evidence/glm53-bf16-group8-offline-r1/baseline-isa.json).
+
 The recent BF16-ON quality run changes all four index roles and mHC together
 and diverges at generated output 19. This role attribution cannot identify
 which projection causes that difference. A later role-specific numerical

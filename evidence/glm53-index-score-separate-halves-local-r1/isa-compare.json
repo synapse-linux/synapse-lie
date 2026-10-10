@@ -1,0 +1,61 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "gpu_run": false,
+  "rows": {
+    "baseline": {
+      "binary_sha256": "a8dea815863ccb8e10d98598685d25f4a6eca78232e1f773d8e5850c9973ce82",
+      "function_bytes": 3964,
+      "function_sha256": "871fa09febd8db10177ac0e2b45ebd3d01f76333d4a47f29d35205e0cdcd80f0",
+      "resources": {
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 31,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 247,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      },
+      "sampled_static_counts": {
+        "ds_bpermute_b32": 0,
+        "global_load_b32": 8,
+        "global_load_d16_b16": 0,
+        "global_load_d16_hi_b16": 0,
+        "v_add_f32_dpp": 0,
+        "v_add_f32_e32": 8,
+        "v_dual_add_f32": 0,
+        "v_dual_mul_f32": 0,
+        "v_mov_b32_dpp": 0
+      },
+      "static_instructions_total": 661
+    },
+    "split_halves": {
+      "binary_sha256": "2820579264d02f2e0c55336e9dd032fe3a37b4966e7c4679bf7b19baafca9b6f",
+      "function_bytes": 4012,
+      "function_sha256": "1960a73d8e34cc2dcc00e252abac9cf29face7c76a151b4e6d00c3126e821ef7",
+      "resources": {
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 24,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 244,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      },
+      "sampled_static_counts": {
+        "ds_bpermute_b32": 0,
+        "global_load_b32": 8,
+        "global_load_d16_b16": 0,
+        "global_load_d16_hi_b16": 0,
+        "v_add_f32_dpp": 0,
+        "v_add_f32_e32": 8,
+        "v_dual_add_f32": 0,
+        "v_dual_mul_f32": 0,
+        "v_mov_b32_dpp": 0
+      },
+      "static_instructions_total": 690
+    }
+  },
+  "schema": "synapse-lie.glm53-index-score-separate-halves-local-isa.v1",
+  "score_symbol": "_ZL19index_scores_wmma16PfPK6__halfS2_PKfjjj",
+  "source_sha256": "4b504232029db7c36247824198f3630efca50d92463ea2157aa4a97257ecd497"
+}

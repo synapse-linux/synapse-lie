@@ -198,7 +198,13 @@ model, physical IDs and capacity on `.155`, measured **194.931311 PP /
 8.549416 TG tokens/s** at 128K versus the saved 183.666371/8.379656
 control. All 128 output IDs match. Its 16K quality run has 129 byte-exact
 F32 frontiers; no 128K F32 oracle or repeated model rate is available.
-The candidate has not been measured at 256K.
+The candidate subsequently completed two 256K C1/TG128 samples at
+178.717765 and 178.813295 PP tokens/s, bracketing an unchanged-control
+recheck at 173.837404. The two relative prefill differences are +2.807% and
++2.862%; candidate decode is lower than the rechecked control in both runs.
+The older 159.703423 PP control rose 8.850% on recheck, so it cannot support
+an 11.9% causal claim. All 256K input and generated IDs match; the sequence
+is three individual samples, without a confidence interval.
 [Candidate rate, component checks and limits](GLM53-INDEX-DPP-CAP256-155.md).
 
 The exact 256K point subsequently completed on `.155` with the same binary,
@@ -218,12 +224,15 @@ time by family and depth; it does not count actual streaming radix iterations.
 [256K strong closure](../evidence/glm53-long-256k-155-20261010-r1/strong-closure.json),
 [diagnostic profile and graph](GLM53-256K-PROFILE.md).
 
-The `.155` GPU runner now accepts a separate long-window plan schema for
-these **two frozen points only**. It pins `synapse-lie-bench --suite core`, the
+The `.155` GPU runner accepts a long-window control schema for the **two
+frozen input lengths** and a separate candidate schema pinned to the exact
+DPP/cap256 executable at 256K. Both pin `synapse-lie-bench --suite core`, the
 original USB GGUF path, each exact physical-ID file and capacity, 2K chunks,
 C1, TG128, cache off, no warmup, one repetition, a 3,600,000 ms client timeout
 and a supervisor limit of at most 3,900 seconds. The executable must be the
-SHA-checked `lossless-head64` staged under this repository's `run/`, and the
+SHA-checked `lossless-head64` staged under this repository's `run/` for the
+control, or the SHA-checked candidate executable under `.deps` for its schema.
+The
 physical-ID file and runner must be included in the plan's source hashes. The
 historic short-window schema retains its `.deps` executable and 1,200-second
 limit; its earlier SHA-frozen plans are historical evidence, not reruns under

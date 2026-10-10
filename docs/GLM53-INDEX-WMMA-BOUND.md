@@ -428,6 +428,21 @@ state bounded, compare code-object spill/resources, then measure the component.
 [audit script](../tools/glm53-index-wmma-query-traffic.py),
 [three-image ISA comparison](../config/glm53-index-wmma-isa-three-image-compare.json).
 
+A 2026-10-10 masked-gfx1151 screen tried separating each head's high and low
+F16 WMMA chains while keeping both eight-step accumulation orders and their
+final F32 sum. The experiment reduced the scorer from 247 to 244 VGPR and
+31 to 24 SGPR, with no spills, but increased static instructions from 661
+to 690 and function size from 3,964 to 4,012 bytes. It still requests the
+same query and pooled-key fragments, so this is not the key-reuse transfer
+suggested by Kyojin's wider tile. The candidate was not run on the GPU and
+is not applied to the branch. The first masked configure exited 1 because
+the Qwen MMQ/projections/GPU-scope prerequisites were omitted; the corrected
+configure and fixture build exited 0. This static result is too small to
+justify a full original-model run. The source patch and raw command exits
+remain local.
+[ISA comparison](../evidence/glm53-index-score-separate-halves-local-r1/isa-compare.json),
+[candidate patch](../evidence/glm53-index-score-separate-halves-local-r1/candidate.patch).
+
 The saved same-binary 16K prefill took 63.044243293 s. Its WMMA score stage
 took 0.322103732 s and the complete index family 2.698000470 s. Removing
 either stage with **zero replacement cost** would raise that one run's

@@ -1,0 +1,33 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "asan_ubsan_ctest_after_rebuild": {
+    "environment": "ASAN_OPTIONS=detect_leaks=0",
+    "exit_code": 0,
+    "passed": 2,
+    "total": 2
+  },
+  "asan_ubsan_ctest_initial": {
+    "error": "The stale tokenizer executable rejected --file and printed its old usage. No source failure was diagnosed.",
+    "exit_code": 8,
+    "passed": 1,
+    "total": 2
+  },
+  "asan_ubsan_fixture_rebuild_exit_code": 0,
+  "candidate_recheck_independent_closure_exit_code": 0,
+  "candidate_recheck_review_exit_code": 0,
+  "git_diff_check_exit_code": 0,
+  "note": "The parser/runner code changed only in Python; focused C parser/tokenizer sanitizer tests were rebuilt from current source and passed. The initial failure and actual exit code are retained.",
+  "plot_render_exit_code": 0,
+  "python_compile_exit_code": 0,
+  "run_exit_codes": {
+    "candidate_first": 0,
+    "candidate_recheck": 0,
+    "control_recheck": 0,
+    "old_control": 0
+  },
+  "runner_unit_tests": {
+    "count": 6,
+    "exit_code": 0
+  },
+  "schema": "synapse-lie.glm53-dpp-cap256-256k-bab-validation.v1"
+}

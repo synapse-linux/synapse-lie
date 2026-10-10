@@ -1,0 +1,13 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-score-separate-halves-local-r1",
+    "--target",
+    "test_glm53_index_wmma_gpu",
+    "-j",
+    "4"
+  ],
+  "exit_code": 0,
+  "gpu_visible": false
+}

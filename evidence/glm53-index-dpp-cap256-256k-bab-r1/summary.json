@@ -1,0 +1,85 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "analysis_contract_sha256": "233fdc47a62dd3593e009e03f370deb3025d9a467ff30839f6ed71087a9bbafb",
+  "chronological_order": [
+    "old_control",
+    "candidate_first",
+    "control_recheck",
+    "candidate_recheck"
+  ],
+  "chunk_tokens": 2048,
+  "comparison_to_intervening_control": {
+    "candidate_first": {
+      "decode_pct": -5.6067789414597,
+      "prefill_pct": 2.807428357371533
+    },
+    "candidate_recheck": {
+      "decode_pct": -7.5391259559099755,
+      "prefill_pct": 2.8623820417679635
+    }
+  },
+  "context_capacity": 262272,
+  "directional_prefill_rule_met": true,
+  "host": "192.168.5.155",
+  "kv_cache_ram_mb": 0,
+  "older_to_recheck_control_prefill_pct": 8.850142742949775,
+  "output_tokens": 128,
+  "plot": {
+    "glm53-256k-rate-sequence.png": "6da76d15eb87bffb9ebdd3ebbc92d42807afff67dca6a067a5fb59a56c6bbda7",
+    "glm53-256k-rate-sequence.svg": "917f7e11ff405e03e167b47a912650d2468fd76b6dfb01a8ab57cbbc7df5aa21"
+  },
+  "prompt_tokens": 262144,
+  "runs": {
+    "candidate_first": {
+      "closure_sha256": "d365b07be17b2a7edb63a68fb96278baf2f006364e95697a08b9f9a52bac17ed",
+      "decode_s": 19.818231976,
+      "decode_tps": 6.458699250014269,
+      "exit_code": 0,
+      "input_ids_sha256": "93cd3bf44d6a3ad2200f60d6980b12d99658095fdcd634d9200af46e645c80ac",
+      "output_ids_sha256": "0255362287a5f30e073378d9fedadadf31e495d6f1fdfa1c1861ff1c5974c910",
+      "prefill_s": 1466.80437828,
+      "prefill_tps": 178.71776487836405,
+      "review_sha256": "14bc4deb8f3cbece812ed2acf7df5a6de73a364f925be9454c20f55d27a4c198",
+      "run": "glm53-index-dpp-cap256-core256k-155-20261010-r1"
+    },
+    "candidate_recheck": {
+      "closure_sha256": "508df922ac2bad92ae07f84c5db95c4227158c238b936681ff802b2963dce750",
+      "decode_s": 20.232414751,
+      "decode_tps": 6.32648161750804,
+      "exit_code": 0,
+      "input_ids_sha256": "93cd3bf44d6a3ad2200f60d6980b12d99658095fdcd634d9200af46e645c80ac",
+      "output_ids_sha256": "0255362287a5f30e073378d9fedadadf31e495d6f1fdfa1c1861ff1c5974c910",
+      "prefill_s": 1466.020745787,
+      "prefill_tps": 178.81329493688298,
+      "review_sha256": "0b93c6edc364a360bac28260e2506176d2ca3b70c196c555555284cf9b791925",
+      "run": "glm53-index-dpp-cap256-candidate256k-recheck-155-20261010-r1"
+    },
+    "control_recheck": {
+      "closure_sha256": "f65d5ac0fbabfcc9997e45c707f99862c447afdf5076602b3ffe1451c6ff4b46",
+      "decode_s": 18.707067519,
+      "decode_tps": 6.842333779465737,
+      "exit_code": 0,
+      "input_ids_sha256": "93cd3bf44d6a3ad2200f60d6980b12d99658095fdcd634d9200af46e645c80ac",
+      "output_ids_sha256": "0255362287a5f30e073378d9fedadadf31e495d6f1fdfa1c1861ff1c5974c910",
+      "prefill_s": 1507.983860343,
+      "prefill_tps": 173.83740429448216,
+      "review_sha256": "4c7cbcb88a0c3110af0f56c7a49303e98e6cac7bc3f9fa340eca42edba676420",
+      "run": "glm53-index-dpp-cap256-control256k-recheck-155-20261010-r1"
+    },
+    "old_control": {
+      "closure_sha256": "bc08a3b8e61ce89f57e773b6dcc6311daebe9b40ee859417714c9b9d876caf69",
+      "decode_s": 20.018461211,
+      "decode_tps": 6.3940978605121215,
+      "exit_code": 0,
+      "input_ids_sha256": "93cd3bf44d6a3ad2200f60d6980b12d99658095fdcd634d9200af46e645c80ac",
+      "output_ids_sha256": "0255362287a5f30e073378d9fedadadf31e495d6f1fdfa1c1861ff1c5974c910",
+      "prefill_s": 1641.442584524,
+      "prefill_tps": 159.7034233616029,
+      "review_sha256": "45433ac652285617500ee5c073ef6b1ff368881cdd9c8c549ddea419d6abce61",
+      "run": "glm53-long-256k-155-20261010-r1"
+    }
+  },
+  "schema": "synapse-lie.glm53-dpp-cap256-256k-bab-summary.v1",
+  "statistical_limit": "Three ordered single-sample B-A-B points show directional prefill advantage only; no confidence interval or stable production speedup. Older control drift prevents using it as causal baseline. Decode is lower than the intervening control in both candidate samples.",
+  "users": 1
+}
