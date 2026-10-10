@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-model 128K rate on .155 — 2026-10-09 UTC
+
+The frozen `lossless-head64` executable SHA256 `039086e3…` completed one
+uncached C1 original-Q2 core job with exactly 131,072 physical input IDs,
+64 x 2,048 prefill chunks, 128 greedy output tokens and capacity 131,200.
+Executor prefill was 713.641801292 s (**183.666371 tokens/s**); executor
+decode was 15.275089680 s (**8.379656 tokens/s**). Complete client wall was
+941.687013392 s, including model admission/registration; it is not the
+executor prefill denominator. The independent reviewer checked IDs, all
+128 decode calls, timers, cache-off and `finish=length`. The GPU command
+exited 0, CPU peak was 96.125 C, and independent strong closure verified
+the child/group retired, KFD empty, artifact hashes and original lease free.
+This is one sample on `.155`; the earlier 284.971193 PP / 11.888553 TG at
+16K was measured on `.157`, so their ratio is not a controlled context-only
+effect. [Raw job and review](../evidence/glm53-long-128k-155-20261010-r1/review.json),
+[strong closure](../evidence/glm53-long-128k-155-20261010-r1/strong-closure.json).
+
 ## GLM .155 local admission discovered — 2026-10-09 UTC
 
 The current workspace is on `.155` itself: outside the command sandbox,
