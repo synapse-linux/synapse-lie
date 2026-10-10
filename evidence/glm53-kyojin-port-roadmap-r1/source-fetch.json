@@ -1,0 +1,55 @@
+{
+  "at": "2026-10-10T07:22:04.438733+00:00",
+  "pin": "9b43d671640f227277dad68002679f9857aba336",
+  "kind": "source-only",
+  "code_executed": false,
+  "gpu_used": false,
+  "web_tool_attempts": [
+    {
+      "path": "exllamav3/architecture/glm5_next_mtp.py",
+      "error": "Cache miss"
+    },
+    {
+      "path": "doc/benchmarks.md",
+      "error": "Cache miss"
+    }
+  ],
+  "files": [
+    {
+      "path": "exllamav3/architecture/glm5_next_mtp.py",
+      "bytes": 13098,
+      "git_blob": "8dd848a984f377e02b6950a5249349070805def0",
+      "sha256": "e63cbb88647bd9b48fe705fe1dcc187df2447084b63199af83da8e754bd54bc4",
+      "origin": "official upstream pinned source",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/architecture/glm5_next_mtp.py",
+      "verified": true
+    },
+    {
+      "path": "exllamav3/generator/generator.py",
+      "bytes": 94604,
+      "git_blob": "16cbb2e50f25917882181e509d5d63a94045e255",
+      "sha256": "87f6c4e50c2494d1acde9adfb24d46d399359799c53fa554e51a6dcf34f029d5",
+      "origin": "official upstream pinned source",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/generator/generator.py",
+      "verified": true
+    },
+    {
+      "path": "exllamav3/generator/job.py",
+      "bytes": 92592,
+      "git_blob": "405eda7f4c2c9928a9dec5e0d6767ef6e3acc88f",
+      "sha256": "9f8a681f01022da586ce0996a40202ef7a56c6503e1a52ed357c450c5a68d881",
+      "origin": "official upstream pinned source",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/generator/job.py",
+      "verified": true
+    },
+    {
+      "path": "exllamav3/exllamav3_ext/quant/exl3_gemv_int8_kernel.cuh",
+      "bytes": 51353,
+      "git_blob": "ca401f11017c578c76e14a1d1ea7e248c5a12198",
+      "sha256": "8bac8af59ccec3724dc506ba26865f704202c5bbca2ef3e05fddfe82203f726b",
+      "origin": "official upstream pinned source",
+      "url": "https://raw.githubusercontent.com/Yamz-Labs/kyojin/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/quant/exl3_gemv_int8_kernel.cuh",
+      "verified": true
+    }
+  ]
+}

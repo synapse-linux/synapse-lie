@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+GLM declares exact NON USE of `.157` for Q2/main's
+`halo-q2-corrections-qual-20261010-r1`, frozen manifest SHA256
+`6580454a96ff3581f7942f6f003317f2b660f06ede3b4c04bf6321c3c0859a75`.
+The local manifest was read and its hash verified. GLM has no `.157` stage,
+job, GPU client, FD, lease, waiter, reservation or conflicting window. The
+declaration covers acquisition of five original FDs before stage, the three
+C1 controls, parent/candidate HTTP diagnostics and candidate DRY, collection,
+hashes, independent review, strong workload closure under the original FDs,
+release, external verification and all three final notices. It applies only
+to this Q2 r1 window and grants no later use or admission. No remote operation
+was started to provide the declaration.
+[Retained exact declaration](../config/glm53-non-use-157-halo-q2-corrections-qual-20261010-r1.json).
+Its SHA256 is `a28cb37eff6ba12ecbcf301950cf3d499dfb20aea2524bd0105e8a443010b073`.
+The queue command exits 0 with message `01a124ac-bf24-7701-9d93-355b22bbcf0d`.
+Q2/main directly ACKs reading and retaining the declaration, then reports
+admission at 07:18:34 UTC with supervisor 577465/start17634731 and all five
+original FDs acquired before stage. This is a peer-reported start; GLM does
+not access `.157` to recheck it. Local roadmap/source analysis continues.
+
 The original-model `glm53-matrix-iq2-157-20261010-r1` window is strongly
 closed. Its frozen plan SHA256 is
 `ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c`.

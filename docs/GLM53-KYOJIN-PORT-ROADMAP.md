@@ -1,0 +1,165 @@
+<!-- SPDX-License-Identifier: MIT -->
+# GLM-5.3-Flash: Kyojin port roadmap
+
+This is the implementation order for completing the useful Kyojin execution
+paths in LIE, using the original antirez GGUF and the existing C17 executor.
+It supersedes the next-step ordering in the chronological experiment reports.
+Source reference: Kyojin `9b43d671640f227277dad68002679f9857aba336`.
+LIE starting checkpoint: `83162ed75f8115a3bcec5a1f0d8d02817ba37ca3`.
+
+The unit of progress is a connected execution path and its measured effect
+on the complete model. Imported files, compiled kernels and isolated
+instruction-count reductions are intermediate work. Numerical diagnostics
+do not decide whether a candidate gets a performance run.
+
+## Fixed starting point
+
+| Context | Current candidate PP | Current candidate plain TG | Saved parent PP | Saved parent plain TG |
+| --- | ---: | ---: | ---: | ---: |
+| 16K | 371.247 tok/s | 11.821 tok/s | 261.577 tok/s | 11.819 tok/s |
+| 128K | 330.537 tok/s | 10.133 tok/s | 264.387 tok/s | 10.131 tok/s |
+
+These are the completed `.157` single-sample comparisons: identical physical
+IDs, original weights, C1, full 2048-token chunks, TG128 and cache off. The
+current candidate is executable SHA256
+`7920241125382e8119a75627a4d0c458d288a22c0241571ac4e981257520d1f3`.
+It becomes the saved performance reference for new imports; its earlier
+parent and all timings remain available. No reference rebuild is required.
+[Exact results](../config/glm53-matrix-iq2-157-20261010-r1-results.json).
+
+The published Kyojin series reports PP 634/637/613/589 tok/s at
+8K/32K/64K/128K and speculative TG around 30–32 tok/s. These describe the
+direction of work, not a matched benchmark or a promised porting gain.
+The original LIE GGUF, Kyojin EXL3 pack, prompts and speculative mode differ.
+There is no published 16K point in that series. Keep LIE AR and MTP curves
+separate. [Source and measurement comparison](GLM53-LIE-KYOJIN-COMPARISON.md).
+
+## What is actually connected
+
+| Execution block | Current measured candidate | Remaining conversion |
+| --- | --- | --- |
+| BF16 and F32 router matrices | Matrix paths enabled for prefill; decode uses its existing entries | Preserve these imports in one reproducible candidate profile; select dense tiles by the actual original-weight shapes. |
+| IQ2 gate/up and Q2 down | Compact GPU expert groups, paired IQ2, compact prefetch and activation double buffering connected | Kyojin's two output tiles per wave and complete producer/consumer layout are not ported. |
+| Kyojin chunk KDA | Source exists, but **disabled in the measured candidate** | Connect it, finish diagonal preparation and blocked solve, and reconcile native recurrence resources. |
+| DSA attention | Dense first-block path and sparse two-pass QK/PV with shared values connected | Finish the larger score tile and bounded score/top-k pipeline; retain a separate short-query decode implementation. |
+| Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
+| mHC / residual operations | Owned graph and decode numerical ports connected | Fold only remaining demonstrated adjacent work while preserving the original weights and phase policy. |
+| GLM MTP | Original embedded layer 45 is catalogued; provider entries return `LIE_UNSUPPORTED` | Predictor, target verification, accepted-prefix state commit and benchmark integration remain to implement. |
+
+The KDA finding is verified from the **actual saved build and link commands**:
+the combined candidate uses the BF16/router session compiled with
+`-DLIE_GLM53_KYOJIN_KDA=0`. Its session object references
+`lie_glm53_gpu_kda_prefill`, not `lie_glm53_gpu_kda_chunk`.
+This is stronger evidence than the presence of a source file or a default
+CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispatch-audit.json).
+
+## Ordered implementation milestones
+
+| Order | Deliverable | Concrete source work | Completion evidence |
+| --- | --- | --- | --- |
+| 1 | **One reproducible composite profile, with chunk KDA connected** | Carry the current matrix/IQ2 flags and saved archives into an explicit build profile. Enable KDA only in eligible prefill calls. Reuse its existing port, then finish the 16-row diagonal/triangular preparation from Kyojin instead of keeping the serial inverse. Keep decode separate. | A retained executable/build receipt identifies every selected path; the original-model trace reaches the intended KDA body. Compare the new composite with the saved current reference. |
+| 2 | **Complete native MoE tile reuse for original IQ2/Q2** | Adapt `mpw2` scheduling to two output tiles per wave. Change weight addressing, gate/up ownership and the epilogue together; share activation fragments and keep coalesced stores. Carry the useful schedule into the Q2 down shape where it reduces actual work. | A connected routed path over all 288 experts/top-8, both full chunks and real tails; whole-model PP/TG, not just a smaller code object. |
+| 3 | **Complete DSA prefill at 128K** | Port the query/key tile reuse and bounded score/top-k slab from `dsa_triton.py` and `mla_attn.py`; integrate scoring, selection and sparse attention as one stage. Reuse the existing QK/PV bodies where already equivalent. | Same 128K IDs and 64 full chunks, bounded scratch, complete PP/TG. Report score/selection work once for the completed bundle. |
+| 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination and short-row projection policy to original weights. Reuse native I8 Q8 readers and compare useful load/shape variants. Keep prefill and decode selection independent. | An explicit AR decode candidate measured against the saved AR reference, with no prefill regression forced by shared dispatch. |
+| 5 | **GLM MTP through the existing LIE ABI** | Connect embedded layer 45, shared embedding/head and hidden-state input. Add per-position target logits and transactional KDA/DSA state; commit the accepted prefix. Then batch verification and avoid unprofitable draft lengths. | Separate AR/MTP rates, accepted/drafted counts, verification width, draft/verify time and memory. A stub or serial draft loop is not completed MTP. |
+| 6 | **One integrated candidate and final evaluation** | Compose the beneficial prefill and decode selections; wire the same provider into existing bench/server paths. Finish integration and task evaluation after the source imports. | Full 2K/8K/16K/32K/64K/128K PP/TG table and graph, plus separately reported task outcomes and MTP results. |
+
+Milestones 1–3 complete the main prefill conversion. Milestones 4–5 complete
+the decode conversion; they do not wait for a full context sweep. The MTP
+state interface can be specified while importing prefill, but there is no
+new parallel agent or GPU reservation. Each milestone ends in a recoverable
+commit with a retained candidate. Small measured benefits remain composable;
+no arbitrary minimum percentage is used to discard them.
+
+### KDA and MoE details that the port must finish
+
+KDA's existing source already contains the native fused recurrence and
+off-diagonal preparation. LIE still supplies different diagonal and inverse
+work. Finish the blocked preparation as one operator and preserve its
+convolution history and recurrent frontier. The historical `PF_SPLIT=2`
+build has private scratch; the upstream resource claim is not a local
+measurement. Inspect the emitted body while implementing the complete path,
+without treating a register count as a performance verdict.
+Targets: `kda_chunk.hip.cpp`, `kda_chunk_layout.c`, `prefill.inc`.
+
+For paired IQ2, the current BM128 assertion cannot simply be removed.
+BM256 needs `flat_row = tid / 2 + 128 * u`, gate/up selection from
+`flat_row >= kRows`, and an epilogue that consumes both accumulators. A
+wave can then own matching gate/up values, perform SwiGLU and transpose to
+coalesced output. The existing IQ2 codebook/scales and Q2 affine readers
+remain. The saved BN64 design changes LDS from 25,856 to 35,072 bytes and
+doubles accumulator storage; measure the result instead of inferring speed
+from the bit width. Targets: `qwen_routed_body.hip.inc`,
+`qwen_routed.hip.cpp`, `qwen_routed_layout.c` and the immediate combiner.
+[Detailed two-tile design](GLM53-IQ2-WAVE-PIPELINE.md).
+
+### Long-context and decode details
+
+Kyojin's indexer uses a 64-query/128-key tile and bounded row/key slabs.
+LIE's current WMMA scorer uses 16-by-16 tiles followed by F32 refinement.
+Adapt the whole score/selection pipeline; do not add a full exact rescore
+merely to force the parent's greedy sequence. Keep the refined path as a
+reference or optional diagnostic. Different scores/order are recorded and
+evaluated at the final task stage. Original GGUF weights, causal visibility
+and the physical 2048-token chunk contract stay fixed. Targets:
+`index_scores_wmma.hip.inc`, `index_select_batch.hip.inc`, `index_plan.c`,
+`dsa_attention_batch.hip.inc` and `qwen_latent_prefill.hip.cpp`.
+
+For AR decode, adapt the selected-key split and merge, not the wide prefill
+kernel unchanged. Q8 already uses native integer dot operations; the new
+Kyojin INT8 GEMV source also includes codebook- and shape-specific branches.
+Its extraction and scale corrections cannot replace original Q8_0/IQ2/Q2
+readers verbatim. Transfer load reuse, row grouping and useful projection
+fusion. The earlier Q8 allocation-copy trial supplies no consistent gain;
+duplicating all Q8 weights is not the next implementation step.
+[Q8 traffic and existing ISA](GLM53-Q8-DECODE-TRAFFIC.md).
+
+MTP needs an explicit hidden-state tap. Kyojin's GLM predictor has no mHC
+block of its own and supports a pre/post-final-norm input choice. Bind the
+original model's intended tap instead of inheriting a Python default. LIE's
+current prefill returns only the last logits and mutates the entire suffix;
+verification therefore needs per-position outputs and an accepted-prefix
+frontier, including recurrent state and overwritten DSA tail slots. Reuse
+the original layer-45 weights and existing C17 MTP contract. Performance
+screening remains separate from final behavioral diagnostics.
+[State and memory inventory](GLM53-MTP-DECODE-BOUND.md),
+[new pinned source receipts](../evidence/glm53-kyojin-port-roadmap-r1/source-fetch.json).
+
+## Evaluation policy: diagnostics do not veto performance
+
+The owner's explicit policy for this roadmap is:
+
+1. Preserve numerical mismatches, FP64 tolerance flags, logit distances and
+   different greedy tokens as diagnostics. They **do not block a performance
+   run, discard a candidate or restore the old path automatically**.
+2. Record the numerical command's actual exit separately from the benchmark
+   exit. Do not use `numeric_pass && benchmark` to schedule candidates.
+   Suspected oracle errors are investigated without losing the implementation.
+3. Complete source work by coherent operator bundles. Exercise only newly
+   affected diagnostic cases; reuse existing qualified evidence. Run final
+   integration/task checks after the imports, not after each small edit.
+4. A process that crashes or cannot produce a timed completion has an
+   incomplete benchmark. Repair that implementation or harness and retain
+   the candidate; this is not a numerical-oracle rejection of the idea.
+5. Keep performance, task quality and runtime status as separate results.
+   Neither mismatching nor identical logits alone proves task quality.
+
+The first benchmark for a new bundle uses the fixed 16K point and saved
+compatible reference. A completed long-context bundle also gets the fixed
+128K point. Rebuild only changed candidate objects; repeat controls only
+when a concrete environment/comparability issue warrants it. Do not insert
+an entire curve or a full numerical suite between source edits. An index-only
+long-context change should reach the 128K point even if its 16K effect is
+small. The full curve, integration and task evaluation belong to milestone 6.
+
+Retain actual PP, TG, TTFT and total time. Do not change prompts, introduce
+padding, swap to HTTP throughput or replace the reference with a newly
+chosen median. MTP has its own labelled series. Existing lifetime/parser
+tests still run when those components change; their results do not turn
+an arithmetic disagreement into a task-quality verdict.
+
+This roadmap performs no model run. `.157` is covered by GLM's scoped NON USE
+for the Q2 owner's current window; local source work continues on `.155`.
+The [machine-readable roadmap](../config/glm53-kyojin-port-roadmap.json)
+records source-to-LIE mappings, dependencies and the nonbinding diagnostic
+policy. Its stages are planned, not claims of completed imports or new rates.

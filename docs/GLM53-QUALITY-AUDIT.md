@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM numerical and task-quality audit — 2026-10-10
 
+The owner explicitly directs that correctness diagnostics must not be binding
+vetoes during source conversion. Numerical tolerance flags, logit drift and
+greedy divergence do not prevent a performance run or automatically discard a
+candidate. Record numerical and benchmark exits separately; do not schedule
+the latter conditionally on the former passing. Retain the implementation
+and investigate suspected oracle errors. Final integration/task evaluation
+follows the coherent source imports. This policy does not rewrite historical
+failures or certify quality. The [port roadmap](GLM53-KYOJIN-PORT-ROADMAP.md)
+defines the current work order and reporting contract.
+
 The existing GLM checks establish numerical differences and, for some fixtures,
 operator accuracy. They do **not** establish task-quality degradation. The
 earlier fast-exp rejection used a changed greedy token as sufficient evidence

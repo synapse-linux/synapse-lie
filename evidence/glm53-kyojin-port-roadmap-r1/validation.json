@@ -1,0 +1,126 @@
+{
+  "at": "2026-10-10T07:28:41.232423+00:00",
+  "kind": "documentation-and-source-reference-validation",
+  "exit_code": 0,
+  "upstream_sources": [
+    {
+      "path": "exllamav3/architecture/glm5_next_mtp.py",
+      "git_blob": "8dd848a984f377e02b6950a5249349070805def0",
+      "sha256": "e63cbb88647bd9b48fe705fe1dcc187df2447084b63199af83da8e754bd54bc4"
+    },
+    {
+      "path": "exllamav3/exllamav3_ext/quant/exl3_gemv_int8_kernel.cuh",
+      "git_blob": "ca401f11017c578c76e14a1d1ea7e248c5a12198",
+      "sha256": "8bac8af59ccec3724dc506ba26865f704202c5bbca2ef3e05fddfe82203f726b"
+    },
+    {
+      "path": "exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu",
+      "git_blob": "d25f4d322c2b85dbc29b08bc97ad5c9c9f74aa1c",
+      "sha256": "09a88fb976c6ee0005878ac056addcea7da6aeab71027798ebf80d0811c24309"
+    },
+    {
+      "path": "exllamav3/generator/generator.py",
+      "git_blob": "16cbb2e50f25917882181e509d5d63a94045e255",
+      "sha256": "87f6c4e50c2494d1acde9adfb24d46d399359799c53fa554e51a6dcf34f029d5"
+    },
+    {
+      "path": "exllamav3/generator/job.py",
+      "git_blob": "405eda7f4c2c9928a9dec5e0d6767ef6e3acc88f",
+      "sha256": "9f8a681f01022da586ce0996a40202ef7a56c6503e1a52ed357c450c5a68d881"
+    },
+    {
+      "path": "exllamav3/modules/attention_fn/dsa_triton.py",
+      "git_blob": "5f175ccf4a84ca72a5438ec755f5f80b21d8929c",
+      "sha256": "08cd276eb0cda9d4dff1cb65cadcd7284f77f06f53f7f59581ca754c6c15570d"
+    },
+    {
+      "path": "exllamav3/modules/block_sparse_mlp.py",
+      "git_blob": "0ca8800b63d963ccf4dc0da6ec2a6ba2e483ffad",
+      "sha256": "fb84774d9c6dd6300a55f98ea844be10ed564cf71375865cce2cd559670cff69"
+    },
+    {
+      "path": "exllamav3/modules/gated_delta_net.py",
+      "git_blob": "4fda7548c47d7fafb9beaa3ccdbefb9836f5ddb1",
+      "sha256": "81ab6cc85c809907a4d6539b3db18bc1bb00f4627cd02ae43b163804ea67b06a"
+    },
+    {
+      "path": "exllamav3/modules/mla_attn.py",
+      "git_blob": "771f92fe0c62f22d0635206d67a62e541541dfa3",
+      "sha256": "fa1cf02ac834ab4fb77d8b6d8e67ea08f822fee19a48628925069fb3f441e44d"
+    },
+    {
+      "path": "exllamav3/vendor/fla/__init__.py",
+      "git_blob": "d71590fd655384817ce9abb0391776b1538da75a",
+      "sha256": "e0c8f273d6d9deef3db455f089ece40b7d9a6d90e3bc2a82b356a3371d7ee34c"
+    },
+    {
+      "path": "exllamav3/vendor/fla/hip/kda_fused_h.hip",
+      "git_blob": "cbfbda9f70c1845a413a440dd5705dc6f81d767a",
+      "sha256": "18c5c927d886fae5a34a1b3b5f46e92e032831497211051bb1192409d484586a"
+    },
+    {
+      "path": "exllamav3/vendor/fla/kda_chunk_intra.py",
+      "git_blob": "add2a9572e30f9d99ab6d81d0da00a45765cac6b",
+      "sha256": "7dd6543b3cb0f7cf63b8439399aa712f81b521ac7f2c9beede87c0f147d90546"
+    },
+    {
+      "path": "exllamav3/vendor/fla/kda_intra_fused.py",
+      "git_blob": "5b8bba82c7ab590140644bcda0c180fc723e5df9",
+      "sha256": "46bf7b77c3c3abc327a64ef26dd3f93c34f1b0730a40ad41b5889d87bac7645c"
+    }
+  ],
+  "modules": 6,
+  "relative_links_verified": [
+    {
+      "document": "docs/GLM53-KYOJIN-PORT-ROADMAP.md",
+      "target": "../config/glm53-matrix-iq2-157-20261010-r1-results.json"
+    },
+    {
+      "document": "docs/GLM53-KYOJIN-PORT-ROADMAP.md",
+      "target": "GLM53-LIE-KYOJIN-COMPARISON.md"
+    },
+    {
+      "document": "docs/GLM53-KYOJIN-PORT-ROADMAP.md",
+      "target": "../evidence/glm53-kyojin-port-roadmap-r1/dispatch-audit.json"
+    },
+    {
+      "document": "docs/GLM53-KYOJIN-PORT-ROADMAP.md",
+      "target": "GLM53-IQ2-WAVE-PIPELINE.md"
+    },
+    {
+      "document": "docs/GLM53-KYOJIN-PORT-ROADMAP.md",
+      "target": "GLM53-Q8-DECODE-TRAFFIC.md"
+    },
+    {
+      "document": "docs/GLM53-KYOJIN-PORT-ROADMAP.md",
+      "target": "GLM53-MTP-DECODE-BOUND.md"
+    },
+    {
+      "document": "docs/GLM53-KYOJIN-PORT-ROADMAP.md",
+      "target": "../evidence/glm53-kyojin-port-roadmap-r1/source-fetch.json"
+    },
+    {
+      "document": "docs/GLM53-KYOJIN-PORT-ROADMAP.md",
+      "target": "../config/glm53-kyojin-port-roadmap.json"
+    },
+    {
+      "document": "docs/GLM53-QUALITY-AUDIT.md",
+      "target": "GLM53-KYOJIN-PORT-ROADMAP.md"
+    },
+    {
+      "document": "docs/GLM53-QUALITY-AUDIT.md",
+      "target": "../config/q2-rejected-test-reaudit-oracle-update.json"
+    },
+    {
+      "document": "docs/GLM53-QUALITY-AUDIT.md",
+      "target": "../config/glm53-quality-audit-20261010-r1.json"
+    },
+    {
+      "document": "docs/GLM53-QUALITY-AUDIT.md",
+      "target": "../evidence/glm53-quality-audit-20261010-r1/offline-reanalysis.json"
+    }
+  ],
+  "no_numerical_veto_policy": true,
+  "frozen_non_use_unchanged": true,
+  "inference_or_gpu_test_run": false
+}

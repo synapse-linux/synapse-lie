@@ -1,5 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+The [GLM Kyojin port roadmap](docs/GLM53-KYOJIN-PORT-ROADMAP.md) now fixes
+the conversion order: connect and complete chunk KDA, finish native IQ2/Q2
+tile reuse, complete long-context DSA, then dedicated decode and GLM MTP.
+The saved 371/331 tok/s candidate still has Kyojin KDA disabled; the build
+and link audit records this explicitly. Numerical mismatches are diagnostic
+and do not veto candidate performance runs. Integration and task evaluation
+follow the completed imports.
+
 The latest **`.157`** matched original-GLM Q2 comparison measures **371.247
 prefill tok/s at 16K**, against 261.577 for the saved parent (**+41.926%**),
 and **330.537 at 128K**, against 264.387 (**+25.020%**). Decode stays near

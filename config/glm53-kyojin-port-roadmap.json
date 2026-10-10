@@ -1,0 +1,210 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
+  "created_at": "2026-10-10T07:27:28.549666+00:00",
+  "status": "roadmap-recorded-implementation-pending",
+  "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
+  "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
+  "source_root": ".deps/kyojin-review-9b43d671640f",
+  "reference": {
+    "host": ".157",
+    "candidate_binary_sha256": "7920241125382e8119a75627a4d0c458d288a22c0241571ac4e981257520d1f3",
+    "result": "config/glm53-matrix-iq2-157-20261010-r1-results.json",
+    "context_tokens": [
+      16384,
+      131072
+    ],
+    "pp_tokens_per_second": [
+      371.2468536540816,
+      330.5366290506005
+    ],
+    "tg_tokens_per_second": [
+      11.821458462919741,
+      10.132857055022235
+    ],
+    "chunk_tokens": 2048,
+    "concurrency": 1,
+    "tg_tokens": 128,
+    "cache_reuse": false,
+    "sampling": "greedy AR",
+    "repetitions": 1,
+    "statistical_qualification": false,
+    "task_quality": "unassessed",
+    "rebuild_control": false
+  },
+  "evaluation_policy": {
+    "numerical_diagnostics_binding": false,
+    "performance_requires_numeric_pass": false,
+    "greedy_identity_required_for_performance": false,
+    "preserve_mismatches_and_actual_exits": true,
+    "discard_candidate_on_oracle_flag": false,
+    "final_task_evaluation_after_imports": true,
+    "rerun_unchanged_qualified_cases": false,
+    "rebuild_saved_reference": false,
+    "full_curve_after_each_edit": false,
+    "small_measured_gains_retained": true,
+    "execution_crash": "Incomplete run; retain and repair candidate, not a numerical-oracle rejection.",
+    "profile_scope": "One attribution for a completed bundle when needed; old profiles are not current stage shares."
+  },
+  "modules": [
+    {
+      "id": "composite_kda",
+      "order": 1,
+      "status": "planned",
+      "phase": "prefill",
+      "depends_on": [],
+      "upstream": [
+        "exllamav3/vendor/fla/__init__.py",
+        "exllamav3/vendor/fla/kda_chunk_intra.py",
+        "exllamav3/vendor/fla/kda_intra_fused.py",
+        "exllamav3/vendor/fla/hip/kda_fused_h.hip"
+      ],
+      "lie": [
+        "cmake/glm53/CMakeLists.txt",
+        "cmake/glm53/ExistingBench.cmake",
+        "src/models/glm53/prefill.inc",
+        "src/models/glm53/kda_chunk.hip.cpp",
+        "src/models/glm53/kda_chunk_layout.c"
+      ],
+      "deliverable": "Reproducible composite profile with prefill chunk KDA connected and completed blocked diagonal/inverse preparation.",
+      "present_state": "KDA source imported; measured candidate compiles its dispatch out.",
+      "measurement": "New composite versus saved current executable at fixed 16K; reachability witness and complete PP/TG."
+    },
+    {
+      "id": "native_moe",
+      "order": 2,
+      "status": "planned",
+      "phase": "prefill",
+      "depends_on": [
+        "composite_kda"
+      ],
+      "upstream": [
+        "exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu",
+        "exllamav3/modules/block_sparse_mlp.py"
+      ],
+      "lie": [
+        "src/models/glm53/qwen_routed_body.hip.inc",
+        "src/models/glm53/qwen_routed.hip.cpp",
+        "src/models/glm53/qwen_routed_layout.c",
+        "src/models/glm53/batch.hip.inc"
+      ],
+      "deliverable": "Original IQ2/Q2 two-output-tile scheduling with adapted addressing, gate/up epilogue and coalesced layout.",
+      "present_state": "Compact grouping and IQ2 wave pipeline connected; two-tile mechanism not implemented.",
+      "measurement": "Complete PP/TG for coherent expert bundle; no source/resource-only speed claim."
+    },
+    {
+      "id": "long_context_dsa",
+      "order": 3,
+      "status": "planned",
+      "phase": "prefill",
+      "depends_on": [
+        "composite_kda",
+        "native_moe"
+      ],
+      "upstream": [
+        "exllamav3/modules/attention_fn/dsa_triton.py",
+        "exllamav3/modules/mla_attn.py"
+      ],
+      "lie": [
+        "src/models/glm53/index_scores_wmma.hip.inc",
+        "src/models/glm53/index_select_batch.hip.inc",
+        "src/models/glm53/index_plan.c",
+        "src/models/glm53/dsa_attention_batch.hip.inc",
+        "src/models/glm53/qwen_latent_prefill.hip.cpp"
+      ],
+      "deliverable": "Larger reusable query/key score tile and bounded score/select/attention pipeline for fixed 128K.",
+      "present_state": "Dense first-block and sparse QK/PV connected; small WMMA score tile plus exact refinement remain.",
+      "measurement": "Fixed 16K and 128K complete PP/TG; scratch and executed score/selection accounting; numeric diagnostics do not veto."
+    },
+    {
+      "id": "decode_verify_kernels",
+      "order": 4,
+      "status": "planned",
+      "phase": "decode-and-short-query-verify",
+      "depends_on": [
+        "composite_kda"
+      ],
+      "upstream": [
+        "exllamav3/modules/attention_fn/dsa_triton.py",
+        "exllamav3/modules/mla_attn.py",
+        "exllamav3/modules/gated_delta_net.py",
+        "exllamav3/exllamav3_ext/quant/exl3_gemv_int8_kernel.cuh"
+      ],
+      "lie": [
+        "src/models/glm53/session.c",
+        "src/models/glm53/decode.inc",
+        "src/models/glm53/decode_heads.hip.inc",
+        "src/models/glm53/decode_experts.hip.inc",
+        "src/models/glm53/qwen_quant.hip.cpp",
+        "src/models/glm53/qwen_dense.hip.cpp"
+      ],
+      "deliverable": "Separate short-query split-key attention and useful original-weight projection/shape policies.",
+      "present_state": "Native Q8 integer arithmetic already present; no decode change in measured matrix/IQ2 candidate.",
+      "measurement": "AR TG against saved AR reference; report PP separately; do not count speculative output as AR."
+    },
+    {
+      "id": "glm_mtp",
+      "order": 5,
+      "status": "planned",
+      "phase": "speculative-decode",
+      "depends_on": [
+        "decode_verify_kernels"
+      ],
+      "upstream": [
+        "exllamav3/architecture/glm5_next_mtp.py",
+        "exllamav3/generator/generator.py",
+        "exllamav3/generator/job.py"
+      ],
+      "lie": [
+        "src/models/glm53/session.c",
+        "src/models/glm53/prefill.inc",
+        "src/models/glm53/capabilities.c",
+        "src/models/glm53/executor.c"
+      ],
+      "deliverable": "Embedded original layer-45 predictor, per-position verification, accepted-prefix state commit and existing MTP ABI.",
+      "present_state": "Original weights catalogued; provider MTP entries unsupported.",
+      "measurement": "Separate AR/MTP rates, draft acceptance, width, component time and memory; final behavioral diagnostics retained."
+    },
+    {
+      "id": "final_integration",
+      "order": 6,
+      "status": "planned",
+      "phase": "prefill-decode-and-serving",
+      "depends_on": [
+        "native_moe",
+        "long_context_dsa",
+        "decode_verify_kernels",
+        "glm_mtp"
+      ],
+      "upstream": [],
+      "lie": [
+        "src/models/glm53/executor.c",
+        "src/models/glm53/capabilities.c",
+        "cmake/glm53/ExistingBench.cmake"
+      ],
+      "deliverable": "Integrated candidate on the existing bench/server provider with complete curve and separate task evaluation.",
+      "present_state": "Pending completed source imports.",
+      "measurement": "2K/8K/16K/32K/64K/128K PP/TG graph and full table; labelled MTP series; final task/integration results."
+    }
+  ],
+  "full_curve_context_tokens": [
+    2048,
+    8192,
+    16384,
+    32768,
+    65536,
+    131072
+  ],
+  "diagnostic_context_tokens": [
+    16384,
+    131072
+  ],
+  "source_audit": "evidence/glm53-kyojin-port-roadmap-r1/dispatch-audit.json",
+  "coordination": {
+    "no_157_use": "halo-q2-corrections-qual-20261010-r1",
+    "gpu_window_started": false
+  },
+  "new_inference_code": false,
+  "new_gpu_result": false
+}

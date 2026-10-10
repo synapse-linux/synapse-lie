@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM Kyojin conversion roadmap and nonbinding diagnostics — 2026-10-10 UTC
+
+The owner requests a systematic porting roadmap and explicitly excludes
+numerical correctness diagnostics as performance vetoes. The roadmap maps
+the upstream execution blocks to current LIE calls and defines six ordered
+deliverables: composite profile/chunk KDA, complete IQ2/Q2 tile reuse,
+long-context DSA, short-query decode, GLM MTP and final integration/evaluation.
+The current `.157` 371.247/330.537 PP and 11.821/10.133 AR TG remain the
+16K/128K references; no benchmark or baseline changes.
+
+The saved BF16/router session build explicitly sets
+`LIE_GLM53_KYOJIN_KDA=0`, and that session archive is used by the measured
+combined matrix/IQ2 binary. Offline symbol inspection confirms the chunk-KDA
+entry is not called. Source presence had not established an active port.
+Four additional official pinned MTP/generator/INT8-GEMV files are independently
+fetched and verified against their retained Git blob IDs, without executing
+upstream code. The initial web cache misses are preserved in the receipt.
+No GPU, model, remote stage, build or dependency change occurs for this work.
+
+The policy keeps numerical flags and actual command exits visible while
+allowing performance runs; final task quality is a separate result. This
+entry records a roadmap and dispatch finding, not new implementation or speed.
+GLM has declared NON USE for the Q2 corrections window, with a direct owner
+read ACK and subsequent start notice; no `.157` access is made here.
+[Roadmap](GLM53-KYOJIN-PORT-ROADMAP.md),
+[dispatch audit](../evidence/glm53-kyojin-port-roadmap-r1/dispatch-audit.json).
+
 ## GLM matrix/IQ2 matched .157 benchmark — 2026-10-10 UTC
 
 The saved DPP/cap256 parent and combined matrix/IQ2 candidate complete four
