@@ -76,6 +76,18 @@ int main(void) {
   }
   assert(text(p, "<</thi</think>A") && !text(p, "</think>B") && !text(p, "thinking")); oracles += 3;
   lie_grammar_program_release(p);
+  char close[] = "[[/reason]]";
+  assert(lie_composition_reasoning_marker(&d, base, true, close, strlen(close), &c) == LIE_COMPOSITION_OK);
+  memset(close, 'x', sizeof(close)); /* Construction owns its marker automaton. */
+  p = runtime(c, NULL); lie_composition_release(c);
+  assert(text(p, "Literal </think>.[[/reason]]A"));
+  assert(!text(p, "</think>A") && !text(p, "[[/reason]]B"));
+  lie_grammar_program_release(p); oracles += 3;
+  c = (lie_grammar_composition *)&d;
+  assert(lie_composition_reasoning_marker(&d, base, true, NULL, 1, &c) == LIE_COMPOSITION_INVALID);
+  assert(lie_composition_reasoning_marker(&d, base, true, "", 0, &c) == LIE_COMPOSITION_INVALID);
+  assert(lie_composition_reasoning_marker(&d, base, true, "x", 65, &c) == LIE_COMPOSITION_INVALID);
+  assert(c == (lie_grammar_composition *)&d); refusals += 3;
   const lie_composition_tool tools[] = {{(const uint8_t *)"run", 3, arg}, {(const uint8_t *)"same", 4, arg}};
   const char *call = "<tool_call>{\"name\":\"run\",\"arguments\":B}</tool_call>";
   char twice[256]; (void)snprintf(twice, sizeof(twice), "%s%s", call, call);

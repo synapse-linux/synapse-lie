@@ -1,5 +1,56 @@
 # Experimental transitional execution ABI 5
 
+## Model-declared reasoning format
+
+`lie/reasoning_format.h` ABI **1** declares three bounded UTF-8 strings:
+`open_text`, `close_marker` and `close_text`. The first belongs to prompt/history
+rendering; the second ends the first active reasoning frame; the third is the
+entire forced sequence, including leading bytes and answer separators. For Qwen
+these are `<think>\n`, `</think>` and `\n</think>\n\n`. Other model modules supply
+their own immutable description. An empty forced suffix allows natural framing
+but does not authorize budget-forced closure. An unsupported description has
+all three strings empty. Marker/opening bounds are 64 bytes; the full suffix is
+bounded at 256 bytes. An enabled full suffix must contain the channel marker.
+
+The additive owner-only `lie_model_get_reasoning_format` query runs once during
+model loading, without forward computation. The core validates and publishes
+the copied description with READY, then copies it into each admitted job. The
+physical usage decoder and semantic-event decoder consume the same immutable
+format. Unsupported thinking requests refuse; explicitly thinking-OFF and raw
+token/text requests do not interpret markers. A malformed provider description
+fails model readiness. Provider calls remain on the device owner.
+
+When a reasoning budget is requested, the core checks that the complete
+provider-declared token sequence contains no stop token and decodes to exactly
+`close_text`, before sequence creation or prefill. The existing one-token
+reactive forced-decode path, cancellation and credits remain authoritative.
+Separators after the first close marker belong to answer usage. The Qwen
+renderer and provider share `lie_qwen_reasoning_format`, preserving normal
+prompt bytes; no format lookup, allocation or provider call is added per token.
+
+The stream decoder moves from `src/models/qwen_reasoning.c` to shared
+`src/reasoning.c`. Decoder ABI **2** expands its copied marker/pending storage
+and replaces the old initializer with `lie_reasoning_decoder_init_format`.
+Rebuild users of `lie/reasoning.h` and all core/provider source consumers;
+the new symbol prevents an old two-argument initializer from binding silently.
+Executor/request/generation/event layouts and their versions are unchanged.
+Invalid initialization and short-buffer refusals preserve decoder state.
+
+`lie_composition_reasoning_marker` lets model providers construct the C17
+reasoning-to-answer grammar with their declared marker. Construction copies
+the marker into the automaton. The original composition entry point and the
+transitional Qwen `WithReasoning` binding retain their Qwen spelling; new model
+bindings must use the marker-aware entry point and include marker identity in
+any grammar cache key. The complete chat/tool renderer is still a model-family
+component. This contract covers one reasoning frame already opened by the
+prepared prompt, not arbitrary Jinja, nested/reopened frames or token-only
+channel protocols. Those formats must not claim this capability silently.
+
+Model declarations are immutable for a core lifetime; there is no HTTP or
+runtime file override. A provider adding configurable templates must bind the
+format to its state/cache identity before enabling reuse. DS4KVC wire framing
+and the current Qwen numerical cache identity are unchanged.
+
 ## Repetition and DRY controls
 
 Generation ABI **4**, core request ABI **11**, generation-policy ABI **3** and

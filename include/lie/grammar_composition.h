@@ -44,6 +44,12 @@ void lie_composition_description_init(lie_composition_description *);
 lie_composition_status lie_composition_reasoning(
   const lie_composition_description *, const lie_grammar_program *, bool,
   lie_grammar_composition **output);
+/* Model-supplied marker, normally format.close_marker. Copies the marker into
+ * the automaton; 1..64 bytes, no tokenization/model calls. The older entry point
+ * is the Qwen compatibility spelling with </think>. */
+lie_composition_status lie_composition_reasoning_marker(
+  const lie_composition_description *, const lie_grammar_program *, bool,
+  const char *marker, size_t marker_bytes, lie_grammar_composition **output);
 /* base is the answer, or the caller's generic object grammar when plain=true.
  * Nonempty tools are required. The base's first256 classes must be literal
  * byte singletons. Repeated argument program identities are imported once;

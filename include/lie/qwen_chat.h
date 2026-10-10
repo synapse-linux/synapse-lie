@@ -13,6 +13,7 @@ void lie_qwen_chat_options_init(lie_qwen_chat_options *);
 /* Immutable model-specific reasoning close and answer separator. Providers
  * tokenize this exact text; the core consumes their complete physical IDs. */
 const char *lie_qwen_reasoning_close_text(void);
+const lie_reasoning_format *lie_qwen_reasoning_format(void);
 /* Native Qwen text rendering with explicit reasoning and history controls.
  * Normalized messages/tools are borrowed, unchanged and bounded independently
  * of transport. Correlation is applied before rendering; strict tools retain

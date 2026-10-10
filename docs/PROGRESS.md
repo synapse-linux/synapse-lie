@@ -2,6 +2,28 @@
 
 # Development progress
 
+## Model-declared reasoning formats — October 10, 2026
+
+The correction branch adds a bounded C17 model description for reasoning
+opening text, the channel-close marker and the complete forced suffix. Both
+physical usage accounting and semantic events copy it at admission. The
+stream decoder is now shared code rather than a Qwen module; the Qwen renderer
+and provider consume the same declaration. Inconsistent closing token IDs
+refuse before sequence creation or prefill. The C17 grammar builder also
+accepts a model-supplied marker; its existing Qwen compatibility call remains.
+
+Twelve focused CTest checks pass with ASan/UBSan/LeakSanitizer, including
+alternative/UTF-8/max-length markers, every byte split, copied lifetimes,
+AR/MTP, RAM reuse, structured output, HTTP and unavailable-provider refusal.
+All 11,028 pristine Qwen renderer byte/refusal cases remain exact. Both native
+and fallback adapter syntax checks pass with GPU visibility masked. Initial
+fixture/link failures and the sandbox LeakSanitizer refusal are retained in the
+[host receipt](development/validation/model-reasoning-format-host-2026-10-10.json).
+There is no new model or GPU qualification. Decoder ABI 2 requires rebuilding
+its consumers; full message/tool rendering remains model-specific and there
+is no arbitrary-template file/HTTP override. The already admitted r9 continues
+with its frozen `c9f686f7` executable and original Mini/Harbor.
+
 ## Original Mini r9 started with the qualified correction — October 10, 2026
 
 R9 is admitted on `.157` at **08:00:40 UTC** after all three exact peer

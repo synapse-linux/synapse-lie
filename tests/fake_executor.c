@@ -18,6 +18,8 @@
 #include <time.h>
 struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state;
   bool reasoning_suffix;
+  bool reasoning_alternative, reasoning_mismatch;
+  lie_reasoning_format reasoning_format;
   lie_steering_bank *steering_bank;
   lie_steering_settings steering_defaults;
 };
@@ -124,11 +126,24 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,uint64_t
     id->bytes[21]^=(unsigned char)m->vision;*domain=m->domain;return LIE_OK;
 }
 lie_status lie_gufo_open(const char *path, const lie_model_options *o, lie_model **out, lie_error *e) {
-    if ((strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")&&strcmp(path,":fixture-reasoning-suffix:")) || o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
+    if ((strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")&&strcmp(path,":fixture-reasoning-suffix:")&&
+         strcmp(path,":fixture-reasoning-alt:")&&strcmp(path,":fixture-reasoning-none:")&&
+         strcmp(path,":fixture-reasoning-invalid:")&&strcmp(path,":fixture-reasoning-mismatch:")) ||
+        o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
     lie_model *m=calloc(1,sizeof(*m)); assert(m);
     m->domain=atomic_fetch_add(&domain_counter,1);m->owner=pthread_self(); m->width=1; m->context=o->context_tokens; m->chunk=o->prefill_chunk_tokens;
     if(!strcmp(path,":fixture-prefill-limit:")&&m->chunk>8)m->chunk=8;
     m->reasoning_suffix = !strcmp(path, ":fixture-reasoning-suffix:");
+    m->reasoning_alternative = !strcmp(path, ":fixture-reasoning-alt:");
+    m->reasoning_mismatch = !strcmp(path, ":fixture-reasoning-mismatch:");
+    lie_reasoning_format_init(&m->reasoning_format);
+    m->reasoning_format.supported = 1;
+    strcpy(m->reasoning_format.open_text, m->reasoning_alternative ? "[[reason]]\n" : "<think>\n");
+    strcpy(m->reasoning_format.close_marker, m->reasoning_alternative ? "[[/reason]]" : "</think>");
+    strcpy(m->reasoning_format.close_text, m->reasoning_alternative ? "\n[[/reason]]\n\n" :
+        m->reasoning_suffix ? "\n</think>\n\n" : "</think>");
+    if(!strcmp(path, ":fixture-reasoning-none:"))lie_reasoning_format_init(&m->reasoning_format);
+    if(!strcmp(path, ":fixture-reasoning-invalid:"))m->reasoning_format.supported = 2;
     *out=m; return LIE_OK;
 }
 lie_status lie_model_get_info(lie_model *m, lie_model_info *out, lie_error *e) {
@@ -206,6 +221,11 @@ lie_status lie_model_tokenize(lie_model *m, const char *s, size_t n, int32_t *ou
     for(size_t i=merged?2:0;i<n;++i)out[i-(merged?1:0)]=128+(unsigned char)s[i];
     return LIE_OK;
 }
+lie_status lie_model_token_is_stop(lie_model *m, int32_t token, uint32_t *out, lie_error *e) {
+    owner(m);
+    if(!out || token < 0 || token >= 2048)return error(e,LIE_INVALID,"invalid fixture token");
+    *out = token == 2047; return LIE_OK;
+}
 lie_status lie_model_token_text(lie_model *m, int32_t token, char *out, size_t capacity, size_t *required, lie_error *e) {
     owner(m); assert(!m->failed); atomic_fetch_add(&text_calls,1);
     if (token==1010 || token==1011) {
@@ -270,7 +290,12 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
       s->prompt[s->position++] = s->forced_token;
       *out = (lie_decode_result){s->forced_token, 1, 0, s->position};
       /* Synthetic model continuation after a real accepted close marker. */
-      if (s->forced_token == 128 + '>') {
+      size_t close_bytes = strlen(s->model->reasoning_format.close_marker);
+      bool closed = close_bytes && s->position >= close_bytes;
+      for(size_t k = 0; closed && k < close_bytes; ++k)
+        closed = s->prompt[s->position - close_bytes + k] ==
+                 128 + (unsigned char)s->model->reasoning_format.close_marker[k];
+      if (closed) {
         s->constrained_output = s->constrained_output && strstr(s->constrained_output, "{\"ok\":true}")
             ? "{\"ok\":true}" : "Budget answer.";
         s->step = 0;
@@ -299,7 +324,9 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
       return LIE_OK;
     }
     if (s->mode >= 110 && s->mode <= 120) {
-      const char *text = s->mode==115?"Done.</think>":
+      const char *text = s->mode==110 && s->model->reasoning_alternative
+        ? "Check </think> literally.[[/reason]]Final answer."
+        : s->mode==115?"Done.</think>":
         s->mode==116?"Done.</think>\n\t \r\n":
         s->mode==117?"Done.</think> \nFinal":
         s->mode==118?" \t\n\v\f\r":
@@ -420,6 +447,12 @@ lie_status lie_sequence_constrain(lie_sequence *s,
     s->constrained_output = "<tool_call>{\"name\":\"read\",\"arguments\":{"
                             "\"path\":\"fixture.txt\"}}</tool_call>";
   if (o->thinking && s->constrained_output) {
+    if (s->model->reasoning_alternative) {
+      s->constrained_output = o->tool_count
+        ? "Check </think> literally.[[/reason]]<tool_call>{\"name\":\"read\",\"arguments\":{\"path\":\"fixture.txt\"}}</tool_call>"
+        : "Check </think> literally.[[/reason]]{\"ok\":true}";
+      return LIE_OK;
+    }
     s->constrained_output =
         o->tool_count ? "Check "
                         "constraints.</"
@@ -429,10 +462,19 @@ lie_status lie_sequence_constrain(lie_sequence *s,
   }
   return LIE_OK;
 }
+lie_status lie_model_get_reasoning_format(lie_model *m, lie_reasoning_format *out,
+    lie_error *e) {
+  owner(m);
+  if (!out || out->abi_version != LIE_REASONING_FORMAT_ABI || out->struct_bytes != sizeof(*out))
+    return error(e, LIE_INVALID, "invalid fixture reasoning format");
+  *out = m->reasoning_format;
+  return LIE_OK;
+}
 lie_status lie_model_reasoning_close_tokens(lie_model *m, int32_t *p,
     size_t capacity, size_t *required, lie_error *e) {
   owner(m);
-  const char *close = m->reasoning_suffix ? "\n</think>\n\n" : "</think>";
+  if (!m->reasoning_format.close_text[0]) return LIE_UNSUPPORTED;
+  const char *close = m->reasoning_mismatch ? "<wrong>" : m->reasoning_format.close_text;
   *required = strlen(close);
   if (capacity < *required) return error(e, LIE_BUFFER_SMALL, "fixture close capacity");
   for (size_t i = 0; i < *required; ++i) p[i] = 128 + close[i];

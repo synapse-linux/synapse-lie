@@ -172,6 +172,14 @@ templates refuse model readiness. Its native renderer formats messages and tools
 with thinking enabled by default for model serving. This is not a general Jinja
 interpreter, and there is currently no arbitrary-template override.
 
+Reasoning framing is declared by each model module using the shared C17
+[`lie_reasoning_format` contract](../reference/ABI.md#model-declared-reasoning-format).
+It separates opening text, the marker that ends the reasoning channel and the
+complete forced suffix, including answer separators. The core's physical-token
+accounting and semantic events use an admission-time copy of that description.
+A new model can use different markers without adding model-name conditions to
+the scheduler. The current Qwen declaration preserves its existing prompt bytes.
+
 The shared C17 core normalizes message/tool history and correlates tool results
 before rendering. HTTP and direct clients use that same contract. The native
 text renderer is now an owned C17 model component (`lie/qwen_chat.h`), selected

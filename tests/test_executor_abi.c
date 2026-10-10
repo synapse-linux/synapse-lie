@@ -4,7 +4,7 @@
 #include "lie/activation_observer.h"
 #include <string.h>
 #include <stddef.h>
-_Static_assert(LIE_EXECUTOR_ABI == 4, "ABI marker");
+_Static_assert(LIE_EXECUTOR_ABI == 5, "ABI marker");
 _Static_assert(sizeof(lie_model_options) == 20, "versioned profile options layout");
 _Static_assert(offsetof(lie_model_options, rope_profile) == 16, "profile alignment");
 _Static_assert(sizeof(lie_decode_result) == 16, "fixed result layout");
@@ -35,5 +35,12 @@ int main(void) {
     if (lie_sequence_prefill_observed(NULL, NULL, 1, NULL, &error) != LIE_UNSUPPORTED ||
         !error.message[0])
         return 6;
+    lie_reasoning_format format, saved;
+    memset(&format, 0xa5, sizeof(format));
+    format.abi_version = LIE_REASONING_FORMAT_ABI;
+    format.struct_bytes = sizeof(format); saved = format;
+    if (lie_model_get_reasoning_format(NULL, &format, &error) != LIE_UNSUPPORTED ||
+        memcmp(&format, &saved, sizeof(format)) || !error.message[0])
+        return 7;
     return 0;
 }

@@ -10,6 +10,8 @@ the previous sweep policy and bounded diagnostic traces to direct clients.
 The current numerical backend is an embedded Gufo adapter using C++ and HIP,
 with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md)
 and a [native C17 Qwen text renderer](docs/guides/USAGE.md#chat-template).
+Model modules declare their [reasoning format](docs/reference/ABI.md#model-declared-reasoning-format)
+for the shared parser and complete forced-close path.
 Gufo still owns model execution and controller state. The current
 [backend roadmap](docs/BACKEND.md#current-roadmap--2026-10-08-utc) covers the
 sampler integration and qualification; full executor ownership is the

@@ -38,6 +38,7 @@ struct lie_job {
   float *reporting_logits;
   lie_stop_state stop;
   lie_reasoning_decoder reasoning;
+  lie_reasoning_format reasoning_format; /* Immutable admission copy. */
   bool thinking_started;
   lie_job_completion_info completion; /* Job gate; final physical observation. */
   lie_loop_options loop_options;
@@ -89,6 +90,7 @@ struct lie_core {
   lie_attention_dispatch_info attention_dispatch;
   lie_core_options options;
   lie_generation_policy generation_policy;
+  lie_reasoning_format reasoning_format; /* Published with READY. */
   lie_loop_info loops; /* Core gate; shared authoritative observations. */
   lie_completion_info completions; /* Core gate; one latest record, all counts. */
   lie_prefill_info prefill; /* Configuration protected by the core gate. */
@@ -835,6 +837,34 @@ static bool truncate_turn(lie_core_request *r) {
     r->images = NULL;
   return true;
 }
+/* Verify the provider's physical suffix against the same description used by
+ * both channel decoders. Admission-only metadata work, before any sequence or
+ * prefill; token IDs and stop semantics remain the provider's responsibility. */
+static lie_status validate_reasoning_close(lie_core *w, lie_job *j, lie_error *e) {
+  const char *expected = j->reasoning_format.close_text;
+  size_t expected_bytes = strlen(expected), matched = 0;
+  if (!expected_bytes || !j->reasoning_close_count ||
+      j->reasoning_close_count > LIE_REASONING_CLOSE_MAX) goto mismatch;
+  for (size_t i = 0; i < j->reasoning_close_count; ++i) {
+    int32_t token = j->reasoning_close[i];
+    if (token < 0 || (uint32_t)token >= w->info.model.vocab_tokens) goto mismatch;
+    uint32_t stop = 0;
+    lie_status rc = lie_model_token_is_stop(w->model, token, &stop, e);
+    if (rc != LIE_OK) return rc;
+    if (stop) goto mismatch;
+    char text[LIE_REASONING_CLOSE_BYTES + 1];
+    size_t bytes = 0;
+    rc = lie_model_token_text(w->model, token, text, sizeof(text), &bytes, e);
+    if (rc != LIE_OK) return rc;
+    if (!bytes || bytes > expected_bytes - matched ||
+        memcmp(expected + matched, text, bytes)) goto mismatch;
+    matched += bytes;
+  }
+  if (matched == expected_bytes) return LIE_OK;
+mismatch:
+  snprintf(e->message, sizeof(e->message), "model_reasoning_close_format_mismatch");
+  return LIE_UNSUPPORTED;
+}
 static bool step(lie_core *w, size_t index) {
   lie_job *j = w->jobs[index];
   if (!j)
@@ -987,6 +1017,7 @@ static bool step(lie_core *w, size_t index) {
       unsigned budget = r->chat.reasoning.budget_tokens;
       rc = lie_model_reasoning_close_tokens(w->model, j->reasoning_close,
           LIE_REASONING_CLOSE_MAX, &j->reasoning_close_count, &error);
+      if (rc == LIE_OK) rc = validate_reasoning_close(w, j, &error);
       /* A server default is an upper bound. A smaller request/output context
        * must not become invalid merely because it inherited that default.
        * Explicit client budgets retain their strict validation below. */
@@ -1475,7 +1506,8 @@ static bool decode_ready(lie_core *w) {
           size_t thought = 0, answer = 0;
           if (!lie_reasoning_feed(
                   &j->reasoning, (char *)r->reservation.data + bytes[i], part,
-                  false, NULL, NULL, part + 8, &thought, &answer))
+                  false, NULL, NULL, part + LIE_REASONING_MARKER_BYTES,
+                  &thought, &answer))
             abort();
           if (active)
             ++reasoning_tokens[i];
@@ -1685,6 +1717,7 @@ static void *work(void *arg) {
     lie_core *w=arg; lie_error error={0};
     lie_model_options options={LIE_EXECUTOR_ABI,sizeof(options),w->options.context,w->prefill.capacity_tokens,w->options.rope_profile};
     lie_model_info model={0};lie_mtp_info mtp={.abi_version=LIE_MTP_ABI,.struct_bytes=sizeof(mtp)};
+    lie_reasoning_format reasoning_format;lie_reasoning_format_init(&reasoning_format);
     lie_vision_info vision={.abi_version=LIE_VISION_ABI,.struct_bytes=sizeof(vision)};
     lie_steering_model_info steering={.abi_version=LIE_STEERING_MODEL_ABI,.struct_bytes=sizeof(steering)};
     steering.bank.abi_version=LIE_STEERING_ABI;steering.bank.struct_bytes=sizeof(steering.bank);
@@ -1698,6 +1731,16 @@ static void *work(void *arg) {
         w->mtp_path?lie_backend_open_mtp(w->path,&options,w->options.max_active,w->mtp_path,w->options.mtp_draft_tokens,&w->model,&error):
         lie_backend_open_batch(w->path,&options,w->options.max_active,&w->model,&error);
     if (rc==LIE_OK) rc=lie_model_get_info(w->model,&model,&error);
+    if (rc==LIE_OK) {
+        lie_error format_error={0};
+        lie_status format_rc=lie_model_get_reasoning_format(w->model,&reasoning_format,&format_error);
+        if(format_rc==LIE_UNSUPPORTED)lie_reasoning_format_init(&reasoning_format);
+        else if(format_rc!=LIE_OK){rc=format_rc;error=format_error;}
+        else if(!lie_reasoning_format_valid(&reasoning_format)){
+            rc=LIE_BACKEND_FAILED;
+            snprintf(error.message,sizeof(error.message),"invalid model reasoning format");
+        }
+    }
     if (rc==LIE_OK && model.prefill_capacity <
         (w->prefill.capacity_tokens < model.context_tokens ?
          w->prefill.capacity_tokens : model.context_tokens)) {
@@ -1750,6 +1793,7 @@ static void *work(void *arg) {
     lie_store_info initial_store;lie_store_snapshot(w->store,&initial_store);
     pthread_mutex_lock(&w->gate);
     w->info.model=model;w->info.mtp=mtp;w->info.vision=vision;
+    w->reasoning_format=reasoning_format;
     w->steering_info=steering;
     w->info.ssd=initial_store;
     w->info.state=atomic_load(&w->stop)?LIE_STOPPING:rc==LIE_OK?LIE_READY:LIE_FAILED;
@@ -2165,6 +2209,7 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
       (!w->vision_path || request->image_count > w->info.vision.max_images))
     result = 3;
   lie_generation_policy policy = w->generation_policy;
+  lie_reasoning_format reasoning_format = w->reasoning_format;
   lie_loop_options loop_options=w->loops.policy;
   if (!result && request->max_tokens > policy.max_output_tokens)
     result = 3;
@@ -2226,9 +2271,11 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
         j->request.chat.reasoning.mode != LIE_THINKING_ON)
       goto prepare_failed;
   }
-  lie_reasoning_decoder_init(
+  j->reasoning_format = reasoning_format;
+  if (!lie_reasoning_decoder_init_format(
       &j->reasoning, j->request.kind == LIE_INPUT_MESSAGES &&
-                         j->request.chat.reasoning.mode == LIE_THINKING_ON);
+                         j->request.chat.reasoning.mode == LIE_THINKING_ON,
+      &j->reasoning_format)) goto prepare_failed;
   j->thinking_started=j->reasoning.active;
   j->automatic_output = !j->request.max_tokens;
   if (j->automatic_output)
@@ -2323,7 +2370,8 @@ lie_flow *lie_job_flow(lie_job *j) {
 static bool semantic_mode(lie_job *j) {
     if(!j||j->output_mode==1)return false;
     if(!j->events){lie_job_info info;lie_job_snapshot(j,&info);
-        j->events=lie_event_stream_create(j,j->flow,&j->request,info.max_decode_output_tokens,j->output_identity);}
+        j->events=lie_event_stream_create(j,j->flow,&j->request,info.max_decode_output_tokens,
+            j->output_identity,&j->reasoning_format);}
     if(!j->events)return false;
     j->output_mode=2;atomic_store(&j->semantic_active,true);return true;
 }

@@ -24,12 +24,15 @@ static void wait_state(lie_core *core, lie_core_state wanted) {
   assert(!"core deadline");
 }
 static void framing(void) {
+  const lie_reasoning_format format = {
+    .abi_version=LIE_REASONING_FORMAT_ABI, .struct_bytes=sizeof(format),
+    .supported=1, .close_marker="</think>", .close_text="</think>"};
   const char *input = "Check </thinX> 🙂.</think>Answer </think> literal.";
   const char *thought = "Check </thinX> 🙂.",
              *answer = "Answer </think> literal.";
   for (size_t split = 0; split <= strlen(input); ++split) {
     lie_reasoning_decoder d;
-    lie_reasoning_decoder_init(&d, true);
+    assert(lie_reasoning_decoder_init_format(&d, true, &format));
     char t[256] = {0}, a[256] = {0};
     size_t tn = 0, an = 0, x = 0, y = 0;
     assert(
@@ -45,7 +48,7 @@ static void framing(void) {
   }
   for (size_t length = 0; length < 8; ++length) {
     lie_reasoning_decoder d;
-    lie_reasoning_decoder_init(&d, true);
+    assert(lie_reasoning_decoder_init_format(&d, true, &format));
     char t[32] = {0}, a[32] = {0};
     size_t tn = 0, an = 0;
     assert(lie_reasoning_feed(&d, "</think>", length, true, t, a, sizeof(t),
@@ -53,7 +56,7 @@ static void framing(void) {
     assert(d.active && tn == length && !an && !memcmp(t, "</think>", length));
   }
   lie_reasoning_decoder d;
-  lie_reasoning_decoder_init(&d, false);
+  assert(lie_reasoning_decoder_init_format(&d, false, NULL));
   char t[32], a[32];
   size_t tn, an;
   assert(

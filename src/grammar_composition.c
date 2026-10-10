@@ -298,11 +298,17 @@ static lie_composition_status seal(lie_grammar_composition *c, uint32_t root,
 }
 lie_composition_status lie_composition_reasoning(const lie_composition_description *d,
   const lie_grammar_program *base, bool stop, lie_grammar_composition **out) {
-  if (!valid(d) || !base || !out) return LIE_COMPOSITION_INVALID;
+  return lie_composition_reasoning_marker(d, base, stop, "</think>", 8, out);
+}
+lie_composition_status lie_composition_reasoning_marker(const lie_composition_description *d,
+  const lie_grammar_program *base, bool stop, const char *close, size_t bytes,
+  lie_grammar_composition **out) {
+  if (!valid(d) || !base || !out || !close || !bytes || bytes > 64)
+    return LIE_COMPOSITION_INVALID;
   lie_grammar_composition *c = create(d);
   if (!c) return LIE_COMPOSITION_RESOURCE;
   uint32_t answer = 0, root = 0;
-  if (!import(c, base, &answer) || !marker(c, "</think>", 8, answer, false, &root)) {
+  if (!import(c, base, &answer) || !marker(c, close, bytes, answer, false, &root)) {
     lie_composition_status rc = c->status; lie_composition_release(c); return rc;
   }
   return seal(c, root, stop, base, out);

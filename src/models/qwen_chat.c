@@ -280,7 +280,7 @@ static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool 
         const lie_chat_details *d=in->details?&in->details[order[i]]:NULL;
         if (m->role == LIE_CHAT_ASSISTANT &&
             (!in->reasoning.discard_history || i > last_user)) {
-          text(s, "<think>\n");
+          text(s, lie_qwen_reasoning_format()->open_text);
           if (d && d->reasoning_content) {
             span thought = strip(
                 (span){d->reasoning_content, strlen(d->reasoning_content)});
@@ -292,7 +292,8 @@ static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool 
         if(m->role==LIE_CHAT_ASSISTANT&&d&&d->call_count){if(c.n)text(s,"\n\n");calls(s,d);}
         text(s,"<|im_end|>\n");
     }
-    text(s, "<|im_start|>assistant\n<think>\n");
+    text(s, "<|im_start|>assistant\n");
+    text(s, lie_qwen_reasoning_format()->open_text);
     if (!thinking)
       text(s, lie_qwen_reasoning_close_text());
     return s->valid;
@@ -301,7 +302,14 @@ void lie_qwen_chat_options_init(lie_qwen_chat_options *o){
     if(o)*o=(lie_qwen_chat_options){LIE_QWEN_CHAT_ABI,sizeof(*o),4096};
 }
 const char *lie_qwen_reasoning_close_text(void) {
-    return "\n</think>\n\n";
+    return lie_qwen_reasoning_format()->close_text;
+}
+const lie_reasoning_format *lie_qwen_reasoning_format(void) {
+    static const lie_reasoning_format format = {
+        .abi_version = LIE_REASONING_FORMAT_ABI, .struct_bytes = sizeof(format),
+        .supported = 1, .open_text = "<think>\n", .close_marker = "</think>",
+        .close_text = "\n</think>\n\n"};
+    return &format;
 }
 lie_status lie_qwen_chat_render(const lie_chat_template *in,const lie_qwen_chat_options *o,
     char *output,size_t capacity,size_t *required,lie_error *e){

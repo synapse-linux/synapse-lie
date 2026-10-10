@@ -5,6 +5,7 @@
 #ifndef LIE_EXECUTOR_H
 #define LIE_EXECUTOR_H
 #include "lie/penalties.h"
+#include "lie/reasoning_format.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "lie/rope.h"
@@ -79,6 +80,12 @@ typedef struct {
   uint32_t budget_tokens; /* Includes closing tokens; zero disables the cap. */
   uint32_t budget_set; /* Request override; zero inherits the core policy. */
 } lie_reasoning_options;
+/* Additive owner-only metadata, no numerical work. Caller initializes the
+ * tagged destination. Success copies a valid immutable model format; an
+ * unsupported provider leaves it unchanged and the core refuses thinking
+ * requests. Ordinary text/token requests remain available. */
+lie_status lie_model_get_reasoning_format(lie_model *, lie_reasoning_format *,
+                                           lie_error *);
 /* Complete model-declared close sequence, including any answer separator
  * after the close marker; never guessed by the scheduler. Read-only on the
  * device owner; unsupported models must refuse. No numerical forward. Once

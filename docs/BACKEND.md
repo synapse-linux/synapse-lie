@@ -13,6 +13,13 @@ learning from real workloads; do not let the prototype define the final limits.
 
 ## Current roadmap — 2026-10-10 UTC
 
+The current correction branch also replaces the Qwen-specific reasoning stream
+decoder with a [model-declared C17 format](reference/ABI.md#model-declared-reasoning-format).
+Opening, channel-close and full forced-suffix strings are owned by the model
+module and copied into the shared core. CPU/sanitizer and pristine-renderer
+checks pass; this local extraction does not alter the frozen r9 GPU binary or
+qualify an additional model family.
+
 The correction branch `feature/sampling-penalties` now passes selected original
 Q2 C1 core/cache/state and HTTP gates on `.157`. Completing the model-declared
 reasoning suffix turns the selected long malformed replay into a response

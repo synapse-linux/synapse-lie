@@ -7,6 +7,12 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Add a model-declared C17 reasoning format: opening text, channel-close marker
+  and complete forced suffix. Physical accounting and semantic events copy the
+  same declaration; inconsistent closing IDs refuse before prefill. The Qwen
+  renderer retains its bytes, while other providers can declare different
+  markers. The decoder ABI changes to 2; rebuild source consumers. This does
+  not add a general Jinja interpreter or arbitrary HTTP template override.
 - Complete the provider-declared reasoning close sequence before resuming
   ordinary decoding, including separators after the close marker. Qwen shares
   its renderer's full close text with the provider. Forced separators count as

@@ -846,6 +846,16 @@ extern "C" lie_status lie_sequence_sampling_logits(lie_sequence *s, float *out,
                "logprobs require verified sampling variant");
 #endif
 }
+extern "C" lie_status lie_model_get_reasoning_format(lie_model *m,
+    lie_reasoning_format *out, lie_error *e) {
+  if (!m || !out || out->abi_version != LIE_REASONING_FORMAT_ABI ||
+      out->struct_bytes != sizeof(*out))
+    return error(e, LIE_INVALID, "invalid reasoning format destination");
+  return guarded(m->runtime, e, [&] {
+    *out = *lie_qwen_reasoning_format();
+    return LIE_OK;
+  });
+}
 extern "C" lie_status lie_model_reasoning_close_tokens(lie_model *m,
     int32_t *out, size_t capacity, size_t *required, lie_error *e) {
   if (!m || !required || (!out && capacity))

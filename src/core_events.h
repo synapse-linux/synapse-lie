@@ -5,7 +5,7 @@
 typedef struct lie_event_stream lie_event_stream;
 lie_event_stream *lie_event_stream_create(lie_job *, lie_flow *,
                                           const lie_core_request *, unsigned,
-                                          const char *);
+                                          const char *, const lie_reasoning_format *);
 void lie_event_stream_destroy(lie_event_stream *);
 bool lie_event_stream_done(const lie_event_stream *);
 lie_flow_status lie_event_stream_next(lie_event_stream *, lie_event *);

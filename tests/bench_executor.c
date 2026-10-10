@@ -157,6 +157,12 @@ lie_status lie_sequence_configure(lie_sequence *s,const lie_generation_options *
         return LIE_INVALID;
     return o->abi_version==LIE_GENERATION_ABI?LIE_OK:LIE_INVALID;
 }
+lie_status lie_model_token_is_stop(lie_model *m, int32_t token, uint32_t *out, lie_error *e) {
+    (void)m; (void)token; (void)out; (void)e; return LIE_UNSUPPORTED;
+}
+lie_status lie_model_get_reasoning_format(lie_model *m, lie_reasoning_format *f, lie_error *e) {
+    (void)m; (void)f; (void)e; return LIE_UNSUPPORTED;
+}
 lie_status lie_model_reasoning_close_tokens(lie_model *m, int32_t *p, size_t c, size_t *n, lie_error *e) {
     (void)m; (void)p; (void)c; (void)n; (void)e; return LIE_UNSUPPORTED;
 }

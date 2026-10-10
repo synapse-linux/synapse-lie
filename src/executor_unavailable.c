@@ -15,6 +15,8 @@ static lie_status unavailable(lie_error *e) {
     return LIE_UNSUPPORTED;
 }
 lie_status lie_sequence_terminal_token(lie_sequence *s UNUSED,int32_t *t UNUSED,lie_error *e) { return unavailable(e); }
+lie_status lie_model_get_reasoning_format(lie_model *m UNUSED,
+    lie_reasoning_format *f UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_reasoning_close_tokens(lie_model *m UNUSED, int32_t *p UNUSED,
     size_t c UNUSED, size_t *n UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_sequence_force_next_token(lie_sequence *s UNUSED, int32_t t UNUSED,
