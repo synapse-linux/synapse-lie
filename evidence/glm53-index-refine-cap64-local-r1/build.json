@@ -1,0 +1,12 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    ".deps/glm53-index-refine-cap64-local-r1",
+    "-j2",
+    "--target",
+    "test_glm53_index_wmma_gpu"
+  ],
+  "gpu_visible": false,
+  "exit_code": 0
+}

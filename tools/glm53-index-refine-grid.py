@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CHUNK = 2048
 LAYERS = 11
-CAPS = (256, 512, 1024, 2048, 4096)
+CAPS = (64, 128, 256, 512, 1024, 2048, 4096)
 PROMPTS = (16384, 131072, 262144, 1048576)
 
 
@@ -32,7 +32,7 @@ def check_source():
     if any(re.search(pattern, batch) is None for pattern in required):
         raise RuntimeError("GLM WMMA launch geometry changed; revise this audit")
     if "set(LIE_GLM53_INDEX_REFINE_CTA_CAP 1024 CACHE STRING" not in cmake or \
-       "^(256|512|1024)$" not in cmake:
+       "^(128|256|512|1024)$" not in cmake:
         raise RuntimeError("GLM WMMA refinement cap contract changed; revise this audit")
     if "row=blockIdx.x*8+wave;row<visible/4;row+=gridDim.x*8" not in kernel:
         raise RuntimeError("GLM refinement row ownership changed; revise this audit")
@@ -84,11 +84,12 @@ def main():
     hashes = check_source()
     check_ownership()
     result = {
-        "schema": "synapse-lie.glm53-index-refine-grid-audit.v1",
+        "schema": "synapse-lie.glm53-index-refine-grid-audit.v2",
         "scope": "Source launch counts for 2K-aligned WMMA sparse prefill and 11 DSA layers; no GPU execution, candidate count, DRAM traffic, or speed claim",
         "source_sha256": hashes,
         "current_cap": 1024,
-        "selectable_caps_are_unmeasured": [256, 512, 1024],
+        "selectable_caps": [128, 256, 512, 1024],
+        "fixture_only_caps": [64],
         "analytical_only_caps": [2048, 4096],
         "prompts": {},
     }

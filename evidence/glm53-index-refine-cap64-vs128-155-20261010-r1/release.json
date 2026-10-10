@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-index-refine-cap64-vs128-155-20261010-r1",
+  "at": "2026-10-10T04:06:04.708374+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "cecfe455dc2ca206cf24ea66263fcc367c62ecbc03e548274672fe6b9f2efde9"
+}

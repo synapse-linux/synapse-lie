@@ -83,12 +83,16 @@ static void run_candidate_count_cases() {
  * This is a component fixture, not an original-weight quality witness. */
 enum class RefinePattern { Mixed, Fallback, Floor };
 static void run_refine_cap_128k(unsigned position,unsigned tokens,RefinePattern pattern,
-    const char *dump_path=nullptr) {
+    const char *dump_path=nullptr,unsigned capacity=131200,
+    unsigned first_cap=1024,unsigned second_cap=256) {
     const bool fallback=pattern==RefinePattern::Fallback;
     const bool floor=pattern==RefinePattern::Floor;
-    /* Physical prompt 131072 plus TG128 uses context 131200. The production
-     * score stride is context/4, not the last visible pooled-row count. */
-    const unsigned stride=131200/4,key_rows=(position+tokens)/4;
+    /* Production score stride is context/4, not the last visible row count. */
+    const unsigned stride=capacity/4,key_rows=(position+tokens)/4;
+    if((capacity!=131200 && capacity!=262272) ||
+       (first_cap!=1024 && first_cap!=256 && first_cap!=128) ||
+       (second_cap!=256 && second_cap!=128 && second_cap!=64) ||
+       first_cap<=second_cap || key_rows%32768)std::exit(3);
     const size_t cells=(size_t)tokens*stride;
     std::vector<__half> keys((size_t)key_rows*128);
     std::vector<float> query((size_t)tokens*4096),weights((size_t)tokens*32);
@@ -124,8 +128,8 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,RefinePattern 
             if(row<rows)passing+=!(score<cuts[t] && std::isfinite(score));
         }
     }
-    if(floor && passing!=(uint64_t)tokens*512) {
-        std::fprintf(stderr,"Invalid 128K refinement floor fixture\n");
+    if(floor && passing!=(uint64_t)tokens*(key_rows/32768)*512) {
+        std::fprintf(stderr,"Invalid refinement floor fixture\n");
         std::exit(3);
     }
     __half *dk=device(keys);
@@ -136,7 +140,7 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,RefinePattern 
     check(hipEventCreate(&start),"refine cap start event");
     check(hipEventCreate(&stop),"refine cap stop event");
     for(unsigned arm=0;arm<2;++arm) {
-        unsigned cap=arm?256:1024;
+        unsigned cap=arm?second_cap:first_cap;
         float *out=arm?db:da;
         hipLaunchKernelGGL(index_refine_scores,
             dim3(std::min((key_rows+7)/8,cap),tokens),dim3(256),0,0,
@@ -147,7 +151,7 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,RefinePattern 
     float times[2][3]={};
     for(unsigned rep=0;rep<3;++rep)for(unsigned order=0;order<2;++order) {
         unsigned arm=(rep+order)&1;
-        unsigned cap=arm?256:1024;
+        unsigned cap=arm?second_cap:first_cap;
         float *out=arm?db:da;
         check(hipMemcpy(out,scores.data(),cells*sizeof(float),hipMemcpyHostToDevice),
             "restore approximate scores");
@@ -163,7 +167,7 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,RefinePattern 
             hipMemcpyDeviceToHost),"download refined scores");
     }
     if(std::memcmp(a.data(),b.data(),cells*sizeof(float))) {
-        std::fprintf(stderr,"128K refinement cap outputs differ: position=%u tokens=%u\n",
+        std::fprintf(stderr,"Refinement cap outputs differ: position=%u tokens=%u\n",
             position,tokens);
         std::exit(3);
     }
@@ -186,16 +190,16 @@ static void run_refine_cap_128k(unsigned position,unsigned tokens,RefinePattern 
     std::sort(times[1],times[1]+3);
     std::printf("{\"position\":%u,\"tokens\":%u,\"score_stride\":%u,\"fallback\":%s,\"floor\":%s,"
         "\"passing_rows\":%llu,\"live_rows\":%llu,"
-        "\"equal_f32_bytes\":true,\"cap1024_ms_median\":%.9g,"
-        "\"cap256_ms_median\":%.9g,"
-        "\"cap1024_ms_raw\":[%.9g,%.9g,%.9g],"
-        "\"cap256_ms_raw\":[%.9g,%.9g,%.9g],"
+        "\"equal_f32_bytes\":true,\"cap%u_ms_median\":%.9g,"
+        "\"cap%u_ms_median\":%.9g,"
+        "\"cap%u_ms_raw\":[%.9g,%.9g,%.9g],"
+        "\"cap%u_ms_raw\":[%.9g,%.9g,%.9g],"
         "\"original_weights\":false}\n",
         position,tokens,stride,fallback?"true":"false",floor?"true":"false",
         (unsigned long long)passing,(unsigned long long)live,
-        times[0][1],times[1][1],
-        raw_times[0][0],raw_times[0][1],raw_times[0][2],
-        raw_times[1][0],raw_times[1][1],raw_times[1][2]);
+        first_cap,times[0][1],second_cap,times[1][1],
+        first_cap,raw_times[0][0],raw_times[0][1],raw_times[0][2],
+        second_cap,raw_times[1][0],raw_times[1][1],raw_times[1][2]);
     check(hipEventDestroy(start),"destroy refine cap start");
     check(hipEventDestroy(stop),"destroy refine cap stop");
     check(hipFree(dk),"free refine cap keys");
@@ -476,6 +480,30 @@ int main(int argc,char **argv) {
         run_refine_cap_128k(131055,17,RefinePattern::Mixed,argv[2]);
         run_refine_cap_128k(131071,1,RefinePattern::Fallback,argv[3]);
         run_refine_cap_128k(131055,17,RefinePattern::Floor,argv[4]);
+        return 0;
+    }
+    if(argc==2 && !std::strcmp(argv[1],"--refine-cap-128-vs-256")) {
+        for(unsigned capacity: {131200u,262272u}) {
+            unsigned last=capacity-128;
+            run_refine_cap_128k(last-17,17,RefinePattern::Mixed,
+                nullptr,capacity,256,128);
+            run_refine_cap_128k(last-1,1,RefinePattern::Fallback,
+                nullptr,capacity,256,128);
+            run_refine_cap_128k(last-17,17,RefinePattern::Floor,
+                nullptr,capacity,256,128);
+        }
+        return 0;
+    }
+    if(argc==2 && !std::strcmp(argv[1],"--refine-cap-64-vs-128")) {
+        for(unsigned capacity: {131200u,262272u}) {
+            unsigned last=capacity-128;
+            run_refine_cap_128k(last-17,17,RefinePattern::Mixed,
+                nullptr,capacity,128,64);
+            run_refine_cap_128k(last-1,1,RefinePattern::Fallback,
+                nullptr,capacity,128,64);
+            run_refine_cap_128k(last-17,17,RefinePattern::Floor,
+                nullptr,capacity,128,64);
+        }
         return 0;
     }
 #endif

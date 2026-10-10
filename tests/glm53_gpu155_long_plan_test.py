@@ -151,6 +151,27 @@ class LongPlanTest(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(AssertionError):
                 RUNNER.validate_command(bad)
 
+    def test_dpp_cap128_both_canonical_points_pin_binary_and_ids(self):
+        for point in RUNNER.LONG_POINTS:
+            plan = long_plan(point)
+            plan['schema'] = RUNNER.CAP128_LONG_SCHEMA
+            plan['command'][0] = RUNNER.CAP128_LONG_EXE
+            plan['executable_sha256'] = RUNNER.CAP128_LONG_SHA256
+            with self.subTest(point=point):
+                self.assertEqual(RUNNER.validate_command(plan).name, 'synapse-lie-bench')
+            for change in ('binary', 'hash', 'tokens', 'environment'):
+                bad = copy.deepcopy(plan)
+                if change == 'binary':
+                    bad['command'][0] = RUNNER.CANDIDATE_LONG_EXE
+                elif change == 'hash':
+                    bad['executable_sha256'] = RUNNER.CANDIDATE_LONG_SHA256
+                elif change == 'tokens':
+                    bad['command'][bad['command'].index('--tokens-file')+1] = 'other.json'
+                else:
+                    bad['environment'] = {'HSA_ENABLE_SDMA': '0'}
+                with self.subTest(point=point, change=change), self.assertRaises(AssertionError):
+                    RUNNER.validate_command(bad)
+
 
 if __name__ == "__main__":
     unittest.main()

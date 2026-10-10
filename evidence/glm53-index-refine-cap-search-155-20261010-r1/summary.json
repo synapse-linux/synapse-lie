@@ -1,0 +1,329 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "comparisons": [
+    {
+      "candidate_cap": 128,
+      "candidate_latency_change_pct": -6.25076461040025,
+      "candidate_median_ms": 0.311944008,
+      "candidate_raw_ms": [
+        0.404756993,
+        0.306414008,
+        0.311944008
+      ],
+      "context_capacity": 131200,
+      "equal_f32_bytes": true,
+      "live_rows": 557016,
+      "passing_rows": 31518,
+      "pattern": "mixed",
+      "position": 131055,
+      "reference_cap": 256,
+      "reference_median_ms": 0.332742989,
+      "reference_raw_ms": [
+        0.416860998,
+        0.327582985,
+        0.332742989
+      ],
+      "run_id": "glm53-index-refine-cap128-vs256-155-20261010-r1",
+      "tokens": 17
+    },
+    {
+      "candidate_cap": 128,
+      "candidate_latency_change_pct": -6.0468314860855354,
+      "candidate_median_ms": 0.189916,
+      "candidate_raw_ms": [
+        0.189916,
+        0.188953996,
+        0.190637007
+      ],
+      "context_capacity": 131200,
+      "equal_f32_bytes": true,
+      "live_rows": 32768,
+      "passing_rows": 32768,
+      "pattern": "fallback",
+      "position": 131071,
+      "reference_cap": 256,
+      "reference_median_ms": 0.202139005,
+      "reference_raw_ms": [
+        0.203582004,
+        0.202139005,
+        0.201377004
+      ],
+      "run_id": "glm53-index-refine-cap128-vs256-155-20261010-r1",
+      "tokens": 1
+    },
+    {
+      "candidate_cap": 128,
+      "candidate_latency_change_pct": -6.224224279406321,
+      "candidate_median_ms": 0.170278996,
+      "candidate_raw_ms": [
+        0.170199007,
+        0.170278996,
+        0.170599997
+      ],
+      "context_capacity": 131200,
+      "equal_f32_bytes": true,
+      "live_rows": 557016,
+      "passing_rows": 8704,
+      "pattern": "floor",
+      "position": 131055,
+      "reference_cap": 256,
+      "reference_median_ms": 0.181581005,
+      "reference_raw_ms": [
+        0.185027003,
+        0.179575995,
+        0.181581005
+      ],
+      "run_id": "glm53-index-refine-cap128-vs256-155-20261010-r1",
+      "tokens": 17
+    },
+    {
+      "candidate_cap": 128,
+      "candidate_latency_change_pct": -13.377143355640264,
+      "candidate_median_ms": 0.664846003,
+      "candidate_raw_ms": [
+        0.664846003,
+        0.648976028,
+        0.675907016
+      ],
+      "context_capacity": 262272,
+      "equal_f32_bytes": true,
+      "live_rows": 1114072,
+      "passing_rows": 62987,
+      "pattern": "mixed",
+      "position": 262127,
+      "reference_cap": 256,
+      "reference_median_ms": 0.767517984,
+      "reference_raw_ms": [
+        0.749083996,
+        0.767517984,
+        0.801461995
+      ],
+      "run_id": "glm53-index-refine-cap128-vs256-155-20261010-r1",
+      "tokens": 17
+    },
+    {
+      "candidate_cap": 128,
+      "candidate_latency_change_pct": -4.244429534772099,
+      "candidate_median_ms": 0.415899009,
+      "candidate_raw_ms": [
+        0.424075007,
+        0.415899009,
+        0.413574994
+      ],
+      "context_capacity": 262272,
+      "equal_f32_bytes": true,
+      "live_rows": 65536,
+      "passing_rows": 65536,
+      "pattern": "fallback",
+      "position": 262143,
+      "reference_cap": 256,
+      "reference_median_ms": 0.43433401,
+      "reference_raw_ms": [
+        0.43393299,
+        0.43433401,
+        0.437258989
+      ],
+      "run_id": "glm53-index-refine-cap128-vs256-155-20261010-r1",
+      "tokens": 1
+    },
+    {
+      "candidate_cap": 128,
+      "candidate_latency_change_pct": -5.3495905685223555,
+      "candidate_median_ms": 0.346729994,
+      "candidate_raw_ms": [
+        0.346729994,
+        0.337673008,
+        0.352299988
+      ],
+      "context_capacity": 262272,
+      "equal_f32_bytes": true,
+      "live_rows": 1114072,
+      "passing_rows": 17408,
+      "pattern": "floor",
+      "position": 262127,
+      "reference_cap": 256,
+      "reference_median_ms": 0.366326988,
+      "reference_raw_ms": [
+        0.372738004,
+        0.365965992,
+        0.366326988
+      ],
+      "run_id": "glm53-index-refine-cap128-vs256-155-20261010-r1",
+      "tokens": 17
+    },
+    {
+      "candidate_cap": 64,
+      "candidate_latency_change_pct": 4.2301975210038645,
+      "candidate_median_ms": 0.323886991,
+      "candidate_raw_ms": [
+        0.317874998,
+        0.336309999,
+        0.323886991
+      ],
+      "context_capacity": 131200,
+      "equal_f32_bytes": true,
+      "live_rows": 557016,
+      "passing_rows": 31518,
+      "pattern": "mixed",
+      "position": 131055,
+      "reference_cap": 128,
+      "reference_median_ms": 0.310741991,
+      "reference_raw_ms": [
+        0.307615995,
+        0.323325992,
+        0.310741991
+      ],
+      "run_id": "glm53-index-refine-cap64-vs128-155-20261010-r1",
+      "tokens": 17
+    },
+    {
+      "candidate_cap": 64,
+      "candidate_latency_change_pct": 58.95527873818818,
+      "candidate_median_ms": 0.308378011,
+      "candidate_raw_ms": [
+        0.308378011,
+        0.30765599,
+        0.311744004
+      ],
+      "context_capacity": 131200,
+      "equal_f32_bytes": true,
+      "live_rows": 32768,
+      "passing_rows": 32768,
+      "pattern": "fallback",
+      "position": 131071,
+      "reference_cap": 128,
+      "reference_median_ms": 0.194003001,
+      "reference_raw_ms": [
+        0.194003001,
+        0.193884,
+        0.194284007
+      ],
+      "run_id": "glm53-index-refine-cap64-vs128-155-20261010-r1",
+      "tokens": 1
+    },
+    {
+      "candidate_cap": 64,
+      "candidate_latency_change_pct": -25.04391287351132,
+      "candidate_median_ms": 0.136135995,
+      "candidate_raw_ms": [
+        0.184367001,
+        0.130325004,
+        0.136135995
+      ],
+      "context_capacity": 131200,
+      "equal_f32_bytes": true,
+      "live_rows": 557016,
+      "passing_rows": 8704,
+      "pattern": "floor",
+      "position": 131055,
+      "reference_cap": 128,
+      "reference_median_ms": 0.181621,
+      "reference_raw_ms": [
+        0.181621,
+        0.194646001,
+        0.175009996
+      ],
+      "run_id": "glm53-index-refine-cap64-vs128-155-20261010-r1",
+      "tokens": 17
+    },
+    {
+      "candidate_cap": 64,
+      "candidate_latency_change_pct": 64.62048986117395,
+      "candidate_median_ms": 1.02520204,
+      "candidate_raw_ms": [
+        0.975669026,
+        1.21174204,
+        1.02520204
+      ],
+      "context_capacity": 262272,
+      "equal_f32_bytes": true,
+      "live_rows": 1114072,
+      "passing_rows": 62987,
+      "pattern": "mixed",
+      "position": 262127,
+      "reference_cap": 128,
+      "reference_median_ms": 0.622766972,
+      "reference_raw_ms": [
+        0.622766972,
+        0.626976013,
+        0.617156982
+      ],
+      "run_id": "glm53-index-refine-cap64-vs128-155-20261010-r1",
+      "tokens": 17
+    },
+    {
+      "candidate_cap": 64,
+      "candidate_latency_change_pct": 53.845878053814,
+      "candidate_median_ms": 0.642064989,
+      "candidate_raw_ms": [
+        0.631223977,
+        0.642064989,
+        0.650180995
+      ],
+      "context_capacity": 262272,
+      "equal_f32_bytes": true,
+      "live_rows": 65536,
+      "passing_rows": 65536,
+      "pattern": "fallback",
+      "position": 262143,
+      "reference_cap": 128,
+      "reference_median_ms": 0.417342991,
+      "reference_raw_ms": [
+        0.39834699,
+        0.417342991,
+        0.424475998
+      ],
+      "run_id": "glm53-index-refine-cap64-vs128-155-20261010-r1",
+      "tokens": 1
+    },
+    {
+      "candidate_cap": 64,
+      "candidate_latency_change_pct": -19.473932215646737,
+      "candidate_median_ms": 0.274915993,
+      "candidate_raw_ms": [
+        0.274915993,
+        0.273232013,
+        0.282770008
+      ],
+      "context_capacity": 262272,
+      "equal_f32_bytes": true,
+      "live_rows": 1114072,
+      "passing_rows": 17408,
+      "pattern": "floor",
+      "position": 262127,
+      "reference_cap": 128,
+      "reference_median_ms": 0.341399997,
+      "reference_raw_ms": [
+        0.352261007,
+        0.338153988,
+        0.341399997
+      ],
+      "run_id": "glm53-index-refine-cap64-vs128-155-20261010-r1",
+      "tokens": 17
+    }
+  ],
+  "graph_sha256": {
+    "png": "23e14ab5e8e65fd560702cdec1a77835a2d139a427e31480f295dce7163a900c",
+    "svg": "55878f8c6759ebfa6278fb34b42dbb241c2445a901c00b26e9fb7a9b9954c553"
+  },
+  "host": "192.168.5.155",
+  "limits": [
+    "One GPU window per comparison pair; three ordered device-event timings per arm per pattern are not a confidence interval.",
+    "The mixed synthetic passing fraction is near the saved 128K overall fraction, but does not reproduce original score positions or model state.",
+    "A kernel time percentage cannot be applied to full-model throughput without a canonical original-model run."
+  ],
+  "runs": {
+    "glm53-index-refine-cap128-vs256-155-20261010-r1": {
+      "closure_sha256": "2b8f6df194d97b3731545eb50016ac8371c203023a7364815d889ec056d66bfa",
+      "plan_sha256": "ab4a139341bcf3c484b7a35ce517d50ef2687ab6ae66e3f062388ea26ac8c0d9",
+      "stdout_sha256": "e8f512def0d4bd2443dc5aae349e5f1a601fe59eb2731834e3346aeea0470a50"
+    },
+    "glm53-index-refine-cap64-vs128-155-20261010-r1": {
+      "closure_sha256": "b46780d3f0edbc87a920bc7672cddade48471c2d432cbbd557ba570141c36c58",
+      "plan_sha256": "fa8aa2138970c6b143365ee52cc8c1acc445689e3d356415af6ba8aab8f8b8db",
+      "stdout_sha256": "eccb06a92890c6c4688301759ff2a13cb4b4f56ab9df1d28c7d816e35ea8d152"
+    }
+  },
+  "schema": "synapse-lie.glm53-index-refine-cap-search.v1",
+  "scope": "Synthetic 128K/256K-shaped exact-index DPP kernel component, not original-model PP/TG"
+}

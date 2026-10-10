@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-refine-cap128-local-r1/test_glm53_index_wmma_gpu",
+    "--refine-cap-128-vs-256"
+  ],
+  "environment": {},
+  "instrumentation": "none",
+  "exit_code": 0,
+  "guard_reason": null,
+  "cpu_peak": 48.875,
+  "finished": "2026-10-10T04:05:21.316444+00:00"
+}

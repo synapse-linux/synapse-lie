@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM index refinement CTA cap
 
+For the current cap128/cap64 GPU measurements and original-model quality
+check, see [the .155 cap search](GLM53-INDEX-REFINE-CAP128-155.md). The
+preparation notes below describe an earlier checkpoint; their statements
+about unrun GPU tests and selectable cap values have been superseded.
+
 The [128K-shaped paired GPU component](GLM53-INDEX-128K-CANDIDATES.md)
 measured cap256 as 11.000% faster than cap1024 with 5.658% passing rows,
 but 18.822% slower in a full-refinement fallback. Both F32 outputs are

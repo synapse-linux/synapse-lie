@@ -1,0 +1,7 @@
+{
+  "command": [
+    "python3",
+    "tools/glm53-index-refine-grid.py"
+  ],
+  "exit_code": 0
+}

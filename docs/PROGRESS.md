@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM exact-index cap128/cap64 component on .155 — 2026-10-10 UTC
+
+With DPP held ON, cap128 reduced exact-refinement component latency against
+cap256 in all three synthetic patterns at both 128K and 256K shapes: 4.24–
+13.38%, with every complete F32 score buffer byte-identical. Cap64 improved
+only the sparse-floor pattern, while mixed and full-fallback cases regressed
+by up to 64.62%, so cap64 remains fixture-only. A separate original-model
+16K check found all 129 full-F32 frontiers and 128 output IDs byte-exact
+between cap128 and cap256. The canonical original-model 256K C1/TG128
+screen then measured **169.559 PP / 6.660 TG tok/s**, with the same physical
+IDs and all 128 output IDs as the saved cap256 samples at 178.718 and
+178.813 PP. Cap128 is 5.125–5.176% below those older samples; drift means
+this is not a causal slowdown estimate. The frozen screen required cap128
+to beat both before a same-window control, so no additional full-model run
+was justified and cap128 was not promoted. The command, review and strong
+closure all exited 0; `.157` was not used.
+[Full measurements, graph and limits](GLM53-INDEX-REFINE-CAP128-155.md).
+
 ## GLM BF16 index-only group8 component on .155 — 2026-10-10 UTC
 
 The opt-in, default-OFF BF16 group8 candidate now dispatches eight-token

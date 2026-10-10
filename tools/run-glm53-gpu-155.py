@@ -15,10 +15,13 @@ ROOT=Path(__file__).resolve().parents[1]
 LONG_SCHEMA='synapse-lie.glm53-gpu155-long-window.v1'
 PROFILE_SCHEMA='synapse-lie.glm53-gpu155-long-profile.v1'
 CANDIDATE_LONG_SCHEMA='synapse-lie.glm53-gpu155-long-dpp-cap256.v1'
+CAP128_LONG_SCHEMA='synapse-lie.glm53-gpu155-long-dpp-cap128.v1'
 LONG_MODEL='/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf'
 LONG_BINARY_SHA256='039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66'
 CANDIDATE_LONG_EXE='.deps/glm53-index-dpp-cap256-candidate-r1/synapse-lie-bench'
 CANDIDATE_LONG_SHA256='6caffe506d309da53163c1411822b17ec85cdbff8f64161405b084594b317b0c'
+CAP128_LONG_EXE='.deps/glm53-index-dpp-cap128-candidate-r1/synapse-lie-bench'
+CAP128_LONG_SHA256='c0a1d1f66293f83f2dd01228bcf84719b843820970b21bbed051bb8f0556f06d'
 PROFILE_TOOL='/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so'
 PROFILE_SDK='/opt/rocm/lib/librocprofiler-sdk.so'
 MODEL_FIELDS=('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns','st_atime_ns')
@@ -51,10 +54,13 @@ def validate_command(p):
     """Keep the historic short-window contract; pin the new long C1 workload."""
     assert p['host']=='192.168.5.155'
     command=p['command'];exe=(ROOT/command[0]).resolve()
-    if p['schema'] in (LONG_SCHEMA,PROFILE_SCHEMA,CANDIDATE_LONG_SCHEMA):
+    if p['schema'] in (LONG_SCHEMA,PROFILE_SCHEMA,CANDIDATE_LONG_SCHEMA,CAP128_LONG_SCHEMA):
         assert 1<=p['timeout_seconds']<=3900
         assert p['run_id'] and '/' not in p['run_id'] and p['run_id'] not in ('.','..')
-        if p['schema']==CANDIDATE_LONG_SCHEMA:
+        if p['schema']==CAP128_LONG_SCHEMA:
+            assert exe==ROOT/CAP128_LONG_EXE
+            assert p['executable_sha256']==CAP128_LONG_SHA256
+        elif p['schema']==CANDIDATE_LONG_SCHEMA:
             assert p['prompt_tokens']==262144
             assert exe==ROOT/CANDIDATE_LONG_EXE
             assert p['executable_sha256']==CANDIDATE_LONG_SHA256

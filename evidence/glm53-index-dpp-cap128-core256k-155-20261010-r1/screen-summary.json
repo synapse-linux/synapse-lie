@@ -1,0 +1,38 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-cap128-256k-screen.v1",
+  "host": "192.168.5.155",
+  "run_id": "glm53-index-dpp-cap128-core256k-155-20261010-r1",
+  "plan_sha256": "1c8cc5651b253520f7be887ca4337b49e60502f30766730b451e0a64bb7acaf4",
+  "screen_contract_sha256": "7f38831863d8e3c67dc571565261b7884ead04424b010e3c681f238e6a7a0cd9",
+  "bench_exit_code": 0,
+  "review_exit_code": 0,
+  "closure_exit_code": 0,
+  "review_sha256": "139b30bc91943de9ea5571c8c3bf477fa094e597959d5436e0371b1072ff530d",
+  "strong_closure_sha256": "dcc72a26fe61c63a325b4d12851d705073f9342e823cbf478030858026c349f3",
+  "prompt_tokens": 262144,
+  "context_capacity": 262272,
+  "output_tokens": 128,
+  "input_ids_sha256": "93cd3bf44d6a3ad2200f60d6980b12d99658095fdcd634d9200af46e645c80ac",
+  "output_ids_sha256": "0255362287a5f30e073378d9fedadadf31e495d6f1fdfa1c1861ff1c5974c910",
+  "candidate_cap128": {
+    "prefill_tps": 169.5585480826274,
+    "decode_tps": 6.660413394976319
+  },
+  "saved_cap256_prefill_tps": [
+    178.71776487836405,
+    178.81329493688298
+  ],
+  "prefill_change_vs_saved_cap256_pct": [
+    -5.125,
+    -5.176
+  ],
+  "screen_passed": false,
+  "decision": "Do not run an extra full-model cap256 control; do not promote cap128. Single candidate sample versus older controls does not establish a causal slowdown.",
+  "cpu_peak_celsius": 95.875,
+  "strong_closure": {
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "model_stats_unchanged": true
+  }
+}

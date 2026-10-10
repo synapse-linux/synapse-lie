@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "command": [
+    ".deps/glm53-index-refine-cap128-local-r1/test_glm53_index_wmma_gpu",
+    "--refine-cap-128-vs-256"
+  ],
+  "cpu_limit_celsius": 98,
+  "environment": {},
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "executable_sha256": "c14153a88992f9f513ce8cb474f2a15f044adadd643fc1cd483235ce59756677",
+  "host": "192.168.5.155",
+  "host_checks": [],
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "models": {},
+  "previous_registry_sha256": "709c2ac271e0a58fd1d3e71cfdf596369c2f2bff50c5af791b184a35b9ba5042",
+  "run_id": "glm53-index-refine-cap128-vs256-155-20261010-r1",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "scope": "128K and 256K shaped synthetic exact-index cap256 vs cap128 DPP component; finite/floor/fallback F32 equality and raw kernel timings, no original-model PP/TG",
+  "source": {
+    "cmake/glm53/CMakeLists.txt": "ef84f63883344573192a46fb27fac556fedf6e183dfc65200b9ef9cb5ee710e8",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "src/models/glm53/dsa_batch.hip.inc": "33ebb8bad6ef05e06304313805700ccbe64912441a80beb292efd2afe4afd880",
+    "src/models/glm53/index_scores_wmma.hip.inc": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "b771ae8b43fe38366345cfc02d0cdd786b0d40a383040ba91eafddefa06e31e6",
+    "tools/run-glm53-gpu-155.py": "4cc56dbaf75b65997904417e322eebf1b9b18d3aa93a1d29b0deb73ebcea15f4"
+  },
+  "timeout_seconds": 300
+}

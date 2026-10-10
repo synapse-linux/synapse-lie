@@ -14,6 +14,13 @@ core rates per point with cache off, not HTTP or a statistical speedup claim.
 [Candidate result and evidence](docs/GLM53-INDEX-DPP-CAP256-155.md). The separate
 [256K kernel profile and graph](docs/GLM53-256K-PROFILE.md) attributes the
 long-context cost; `.157` was not used for these points.
+The [cap128/cap64 component screen on .155](docs/GLM53-INDEX-REFINE-CAP128-155.md)
+finds cap128 4–13% faster than cap256 for exact refinement in six synthetic
+128K/256K cases with complete F32 score equality. Cap64 regresses in mixed
+and all-pass cases. The original-model cap128 16K quality frontiers are
+byte-exact. The canonical cap128 model run measured **169.559 PP / 6.660 TG
+tok/s at 256K**, below both saved cap256 prefill samples; this failed its
+frozen performance screen, so cap128 was not promoted.
 An opt-in [BF16 index-only group8 component](docs/GLM53-BF16-INDEX-GROUP8.md)
 reduces host-mapped synthetic index-query latency by 6.832% on `.155` with
 byte-exact F32 outputs. It has no original-model PP/TG result and remains OFF.
