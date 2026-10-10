@@ -70,6 +70,10 @@ recorded. Update `ALGORITHM-PARITY.md` and `PROGRESS.md` whenever a box changes.
 - [ ] Failure path: map original per-request prompt/grammar errors and shared
   GPU faults to native cancellation, other-request continuation and exact
   resource retirement; document deliberate stronger C17 guards separately.
+  A [confirmed selected-path delta](PROMPT-FAILURE-SOURCE-DELTA.md) is that a
+  failed prompt PLE read currently poisons the whole native collective,
+  whereas patched Python fails the selected prompt pieces and continues
+  unrelated streams. This needs C17 owner/client correction before closure.
 - [ ] End-to-end ledger: record every selected branch/caller in execution
   order with pinned original and native source anchors, explicit BF16/F32
   conversions and intentional reactive additions. Resolve every concrete

@@ -12,6 +12,12 @@ HC/QMM numerical bodies and all runtime acceptance remain separate open
 items. No build, test or GPU work was performed for this source review; the
 40/21 mixed acceptance count is unchanged.
 
+The [prompt-stage failure source delta](PROMPT-FAILURE-SOURCE-DELTA.md) is now
+explicit: one selected prompt PLE read failure currently poisons the native
+collective, while pinned `MultiDecoder` fails the selected prompt pieces and
+continues unrelated streams. This is an open C17 conversion task, not a
+qualification issue; it did not close a checkbox.
+
 ## Source conversion before all testing — 2026-10-10
 
 The owner stopped the premature C1 comparison build and explicitly forbids
