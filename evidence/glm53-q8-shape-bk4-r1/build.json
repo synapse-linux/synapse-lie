@@ -9,7 +9,16 @@
   "candidate_profile_value": true,
   "dispatch": {
     "prefill_tokens_minimum": 96,
-    "shapes_k_m": [[4096,8192],[8192,4096]],
+    "shapes_k_m": [
+      [
+        4096,
+        8192
+      ],
+      [
+        8192,
+        4096
+      ]
+    ],
     "kernel": "W8A8BlockedWmmaGEMMKernel<128,128,4,4,2>",
     "decode_changed": false
   },
@@ -48,5 +57,25 @@
     "not_a_measurement_for_new_shapes": true
   },
   "gpu_or_model_execution": false,
-  "performance_claim": false
+  "performance_claim": false,
+  "executor_contract_tests": {
+    "option_on": {
+      "command": "cmake --build /tmp/lie-glm53-q8-shape-on --target test_glm53_executor_contract -j4 && ctest --test-dir /tmp/lie-glm53-q8-shape-on -R ^glm53_executor_contract$ --output-on-failure",
+      "exit": 0
+    },
+    "option_off": {
+      "command": "cmake --build /tmp/lie-glm53-q8-shape-off --target test_glm53_executor_contract -j4 && ctest --test-dir /tmp/lie-glm53-q8-shape-off -R ^glm53_executor_contract$ --output-on-failure",
+      "exit": 0
+    },
+    "composed_candidate": {
+      "configure": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/lie-glm53-kyojin-compose-next -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release",
+      "command": "cmake --build /tmp/lie-glm53-kyojin-compose-next --target test_glm53_executor_contract -j4 && ctest --test-dir /tmp/lie-glm53-kyojin-compose-next -R ^glm53_executor_contract$ --output-on-failure",
+      "exit": 0
+    },
+    "superseded_attempt": {
+      "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/lie-glm53-kyojin-compose-next -DCMAKE_BUILD_TYPE=Release && cmake --build /tmp/lie-glm53-kyojin-compose-next --target test_glm53_executor_contract -j4",
+      "exit": 2,
+      "result": "That pre-existing candidate build had BUILD_TESTING disabled, so CMake had no test target. It was reconfigured with BUILD_TESTING=ON and the target then built and passed."
+    }
+  }
 }

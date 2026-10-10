@@ -22,7 +22,8 @@ The C17 planner reports a distinct I8-BK4 mode only for the two exact shapes
 and T>=96, preserving I8 scratch sizes. Host geometry tests with the option ON
 and OFF pass; they cover T=95/96/97 and verify all other tested shapes retain
 their prior mode. The full `KyojinCandidate.cmake` HIP benchmark builds and
-reports build info with the option active. The original-weight device fixture
+reports build info with the option active; the executor-contract CTest passes
+both in the composed profile and with the option OFF. The original-weight device fixture
 includes both shapes for the final grouped GPU suite; it has not been run for
 this candidate. Exact build and test records are in
 [`evidence/glm53-q8-shape-bk4-r1/build.json`](../evidence/glm53-q8-shape-bk4-r1/build.json).

@@ -9803,10 +9803,10 @@ existing Q8_0 loader, Q8_1 activation packer and I8 arithmetic; it changes only
 the number of K blocks staged per iteration. The C17 planner exposes a
 distinct mode at T>=96, leaving small batches, all other shapes and decode
 unchanged. The option is default OFF and enabled in `KyojinCandidate.cmake`
-for grouped integration. Compile and geometry tests are pending; no model
-performance claim is made. Geometry CTest passes with the option ON and OFF;
-the full KyojinCandidate HIP benchmark compiles/links and its build identity
-command exits0. No model or GPU execution was performed. Exact build profile,
+for grouped integration. Geometry and executor-contract CTests pass with the
+option ON and OFF; the full KyojinCandidate HIP benchmark compiles/links and
+its build identity command exits0. No model or GPU execution was performed.
+Exact build profile,
 binary hash and commands are in
 [`evidence/glm53-q8-shape-bk4-r1/build.json`](../evidence/glm53-q8-shape-bk4-r1/build.json).
 Details are in [the Q8 BK4 source note](GLM53-Q8-SHAPE-BK4.md).
