@@ -9753,3 +9753,23 @@ environment block, not a negative performance result. The exact failure and
 plan are retained under
 [`evidence/glm53-greedy-decode-2k-155-20261010-r1-control`](../evidence/glm53-greedy-decode-2k-155-20261010-r1-control/failed-attempt.json)
 and [`config/glm53-greedy-decode-2k-155-20261010-r1-control-plan.json`](../config/glm53-greedy-decode-2k-155-20261010-r1-control-plan.json).
+
+The matched `.155` pair completed in r3. Both arms used the same canonical
+2048 physical-token prompt, context4096, chunk2048, TG128, cache off and one
+repetition; the generated token IDs matched. The OFF control recorded PP
+152.96/TG5.304 tok/s, prefill13.389s, decode24.132s, first token80.191s and
+total106.400s. The ON candidate recorded PP271.30/TG10.562 tok/s, prefill
+7.549s, decode12.119s, first token23.848s and total38.521s. Both exits and
+strong closures passed. Keep all performance readings despite the output
+comparison: no quality threshold was used.
+
+TG's observed +99.1% is not attributable to the decode flag: prefill time
+also fell43.6% and first-token latency70.3%, and the pair has no kernel-level
+timestamps. The control/candidate CMake caches differ in the greedy option
+and the generated build ID; the other LIE feature toggles match. Preserve the
+GPU argmax candidate as opt-in and treat this as an unqualified positive
+signal, not a claimed feature gain. The source-level transfer reduction is
+605 KiB per generated token; launch and synchronization overhead remain
+unmeasured in isolation. The complete raw values, binary/plan hashes and
+closure receipts are in
+[`config/glm53-greedy-decode-2k-155-20261010-r3-results.json`](../config/glm53-greedy-decode-2k-155-20261010-r3-results.json).

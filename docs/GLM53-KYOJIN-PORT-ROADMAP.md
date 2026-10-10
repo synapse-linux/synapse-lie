@@ -824,10 +824,10 @@ matching the C17 scan.
 
 The full Kyojin candidate HIP build passes, and the executor contract fixture
 is run with the option ON to cover next-token caching and lazy logits exposure.
-This removes a large transfer and CPU scan in source terms, but the added GPU
-reduction launch and synchronization have not yet been measured on original
-weights. Keep the option in the explicit candidate profile; do not report it
-as a decode improvement before a matched `.155` rate comparison.
+This removes a large transfer and CPU scan in source terms. The original-
+weight one-shot pair below is now available, but its phase timings are
+confounded; keep the option in the explicit candidate profile and do not treat
+the observed whole-request TG difference as a decode-only gain.
 
 A frozen one-shot 2K control plan is ready against the canonical physical IDs:
 same composed Kyojin profile, with only `LIE_GLM53_GREEDY_DECODE=OFF`; the
@@ -840,6 +840,23 @@ do not replace it with CPU timing or change inputs. The failed preflight and
 frozen control plan are retained in
 [`glm53-greedy-decode-2k-155-20261010-r1-control`](../evidence/glm53-greedy-decode-2k-155-20261010-r1-control/failed-attempt.json)
 and [`config/glm53-greedy-decode-2k-155-20261010-r1-control-plan.json`](../config/glm53-greedy-decode-2k-155-20261010-r1-control-plan.json).
+
+The reserved-host one-shot pair has now completed with the same original Q2
+model, 2048 physical IDs, context4096, chunk2048 and TG128. Output IDs match
+exactly. Control GREEDY_DECODE=OFF measured PP152.96/TG5.304 tok/s, prefill
+13.389s, decode24.132s, first-token80.191s, total106.400s. Candidate ON
+measured PP271.30/TG10.562 tok/s, prefill7.549s, decode12.119s,
+first-token23.848s, total38.521s. Both commands and strong-closure receipts
+passed; neither result is rejected on output quality. However, this is not a
+causal estimate of greedy decode: the purported decode-only flag coincides
+with a 43.6% shorter prefill and a 70.3% shorter first-token latency. Control
+and candidate are separate builds/run IDs, and the benchmark exposes no
+per-kernel timestamps. Preserve the observed +99.1% TG as an unqualified
+one-shot signal, not as the feature's gain; the prefill swing makes the pair
+too confounded to establish attribution. The candidate saves about 605 KiB
+per generated token in source-level transfer volume, but its extra GPU argmax
+and synchronization costs still need phase-isolated timing. Full rates and
+artifact hashes are in the [result record](../config/glm53-greedy-decode-2k-155-20261010-r3-results.json).
 
 ## Q8 BK4 same-host full-request screen
 
