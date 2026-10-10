@@ -5,7 +5,7 @@
 
 `LIE_GLM53_INDEX_SCORE_TILE512` now implements a default-OFF source candidate
 for sparse DSA chunks with more than 512 queries at capacities of at least
-128K. C17 owns the bounded score allocation and per-tile offsets/selector
+256K. C17 owns the bounded score allocation and per-tile offsets/selector
 policy; HIP reuses the existing numerical kernel bodies. The original WMMA
 candidate and control compile with GPU masked. Focused C17 geometry tests
 pass in normal and ASan/UBSan builds; their device `.text` sections are
@@ -23,14 +23,18 @@ with leak detection disabled exited 0. The failed exit is retained in the
 [local receipt](../evidence/glm53-index-score-tile512-local-r1/receipt.json).
 
 The unchanged control C17 batch plan allocates `tokens * (context/4) * 4` bytes for
-`GB_SCORES`; a full 2,048-token chunk at 1M reserves exactly 2 GiB. The
+`GB_SCORES`; a full 2,048-token chunk at 128K reserves 256 MiB, at 256K
+512 MiB, and at 1M exactly 2 GiB. The
 same capacity-based row stride is passed to the scalar or WMMA scorer and
 final top-k. WMMA also uses preview top-k, threshold and exact refinement.
 These stages consume one query row independently; the full selected-ID output remains
 2,051 slots per query and is read later by sparse attention. The existing
 one-token decode score buffer is separate.
 
-A query-tiled prefill path reuses a **512-row** score allocation while
+A query-tiled prefill path reuses a **512-row** score allocation from 256K
+capacity upward, preserving full backing at 128K and below to avoid extra
+score/select passes when the 256 MiB allocation is not the limiting resource.
+It reuses the slab while
 keeping that original capacity stride and every numerical kernel body. For
 each tile, it must rebase the query, head-weight and selected-ID views to the
 tile's original token offset, pass `position + offset` as the causal origin,
@@ -49,7 +53,7 @@ must be computed once at the **original full-chunk horizon** and held outside th
 threshold slots; recomputing it at each tile would change the refinement
 bound and multiply long-pool reads.
 
-| Context capacity | Current full-chunk scores | 512-query tile | 256-query tile | Extra WMMA pack and index launches with 512 / 256 tiles over a full-capacity prefill |
+| Context capacity | Full 2,048-query scores | 512-query slab when enabled | 256-query tile | Extra WMMA pack and index launches with 512 / 256 tiles over a full-capacity prefill |
 | ---: | ---: | ---: | ---: | ---: |
 | 16K | 32 MiB | 8 MiB | 4 MiB | 1,386 / 3,234 |
 | 128K | 256 MiB | 64 MiB | 32 MiB | 12,474 / 29,106 |

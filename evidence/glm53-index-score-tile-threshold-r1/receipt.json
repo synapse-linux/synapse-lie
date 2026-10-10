@@ -1,0 +1,133 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.local-test-receipt.v1",
+  "change": "Move optional 512-query DSA score slab activation from capacity 131072 to 262144.",
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-index-score-tile512-scalar-local",
+        "--target",
+        "test_glm53_batch_layout",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "result": "Release fixture build, INDEX_SCORE_TILE512=ON"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-index-score-tile512-scalar-local",
+        "-R",
+        "^glm53_batch_layout$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "result": "1/1 pass; 5657 checks"
+    },
+    {
+      "argv": [
+        ".deps/glm53-index-score-tile512-scalar-local/test_glm53_batch_layout"
+      ],
+      "exit_code": 0,
+      "result": "5657 checks pass"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-index-score-tile512-control",
+        "--target",
+        "test_glm53_batch_layout",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "result": "Release fixture build, INDEX_SCORE_TILE512=OFF"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-index-score-tile512-control",
+        "-R",
+        "^glm53_batch_layout$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "result": "1/1 pass"
+    },
+    {
+      "argv": [
+        ".deps/glm53-index-score-tile512-control/test_glm53_batch_layout"
+      ],
+      "exit_code": 0,
+      "result": "5651 checks pass"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-index-score-tile512-asan-local",
+        "--target",
+        "test_glm53_batch_layout",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "result": "ASan/UBSan fixture build"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-index-score-tile512-local",
+        "--target",
+        "lie_glm53_gpu",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "result": "gfx1151 HIP static GPU library compiled with INDEX_SCORE_TILE512=ON and INDEX_WMMA=ON; no device execution"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-index-score-tile512-asan-local",
+        "-R",
+        "^glm53_batch_layout$",
+        "--output-on-failure"
+      ],
+      "exit_code": 8,
+      "result": "LeakSanitizer fatal: LSan unavailable under ptrace"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-index-score-tile512-asan-local",
+        "-R",
+        "^glm53_batch_layout$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "result": "1/1 pass; 5657 checks; address/undefined sanitizers active; leak detection disabled due ptrace"
+    }
+  ],
+  "geometry": {
+    "capacity_131072_full_score_bytes": 268435456,
+    "capacity_262143_full_score_bytes": 536862720,
+    "capacity_262144_tiled_score_bytes": 134217728,
+    "capacity_262272_tiled_score_bytes": 134283264,
+    "capacity_1048576_tiled_score_bytes": 536870912
+  },
+  "gpu_run": false,
+  "source_sha256": {
+    "src/models/glm53/batch_internal.h": "e286265cf4f953974d1bc7306a51f4be7e9bbb43817dd9338d6f9fc7ee43b707",
+    "src/models/glm53/batch_layout.c": "229cca741b63ea7044b12c738e15e1a13fe0597331a6f4f3137d3db36e6bb634",
+    "src/models/glm53/dsa_batch.hip.inc": "091c2ca496de1a4c2e4460451bfa5574b40c82ca3a6fa6b0f75c72cfa22869cb",
+    "tests/glm53_batch_layout.c": "f76e40c99cfca4ec8871e7ccfbc90aba1e2450c5c99f62146356ca9e63b4395f"
+  }
+}

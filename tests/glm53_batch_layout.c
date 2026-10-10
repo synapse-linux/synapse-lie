@@ -13,7 +13,8 @@ static unsigned checks;
 #define CHECK(x) do{++checks;if(!(x)){fprintf(stderr,"Batch plan check failed at %d\n",__LINE__);exit(1);}}while(0)
 int main(void) {
     lie_error e={{0}};lie_glm53_batch_plan p,prior;
-    const uint32_t contexts[]={1,3,4,7,2048,4096,131072,131200,262272,1048576};
+    const uint32_t contexts[]={1,3,4,7,2048,4096,131072,131200,
+        262143,262144,262272,524288,1048576};
     const uint32_t tokens[]={1,3,4,7,16,33,2048};
     for(unsigned c=0;c<sizeof(contexts)/sizeof(contexts[0]);++c)
     for(unsigned t=0;t<7;++t)if(tokens[t]<=contexts[c]) {
@@ -63,7 +64,8 @@ int main(void) {
         }
         uint32_t score_tokens=tokens[t];
 #if LIE_GLM53_INDEX_SCORE_TILE512
-        if(contexts[c]>=131072 && score_tokens>512)score_tokens=512;
+        if(contexts[c]>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT && score_tokens>512)
+            score_tokens=512;
 #endif
         CHECK(p.bytes[GB_SCORES]==(size_t)score_tokens*(contexts[c]/4?contexts[c]/4:1)*4);
         size_t total=0;for(unsigned i=0;i<GB_BUFFERS;++i) {
@@ -154,6 +156,15 @@ int main(void) {
     CHECK(full256.bytes[GB_SCORES]==UINT64_C(134283264));
 #else
     CHECK(full256.bytes[GB_SCORES]==UINT64_C(537133056));
+#endif
+#if LIE_GLM53_INDEX_SCORE_TILE512
+    lie_glm53_batch_plan below_tile,at_tile;
+    CHECK(lie_glm53_batch_plan_make(131072,2048,&below_tile,&e)==LIE_OK);
+    CHECK(below_tile.bytes[GB_SCORES]==UINT64_C(268435456));
+    CHECK(lie_glm53_batch_plan_make(262143,2048,&below_tile,&e)==LIE_OK);
+    CHECK(below_tile.bytes[GB_SCORES]==UINT64_C(536862720));
+    CHECK(lie_glm53_batch_plan_make(262144,2048,&at_tile,&e)==LIE_OK);
+    CHECK(at_tile.bytes[GB_SCORES]==UINT64_C(134217728));
 #endif
     printf("CPU Flash batch resource fixture: %u checks pass; no GPU or numerical forward; "
         "planned workspace2048/131072=%zu bytes, workspace2048/262272=%zu bytes\n",

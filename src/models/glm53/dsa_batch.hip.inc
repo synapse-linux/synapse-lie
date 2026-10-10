@@ -295,7 +295,8 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
     const size_t rows=capacity/4?capacity/4:1;
     size_t score_tokens=tokens;
 #if LIE_GLM53_INDEX_SCORE_TILE512
-    if((sparse || mha) && capacity>=131072 && score_tokens>512)
+    if((sparse || mha) &&
+       capacity>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT && score_tokens>512)
         score_tokens=512;
 #endif
     const lie_glm53_gpu_buffer *all[]={latent,pool,tail,b[GB_SCORES],b[GB_SELECTED],b[GB_ATTENDED],
@@ -359,7 +360,7 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
     }
 #endif
 #if LIE_GLM53_INDEX_SCORE_TILE512
-    if(sparse && capacity>=131072 && tokens>512) {
+    if(sparse && capacity>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT && tokens>512) {
         s=dsa_index_score_tiles(g,b,pool,position,tokens,capacity,e);
         if(s!=LIE_OK)return s;
         return lie_glm53_gpu_latent_prefill(g,b[GB_ATTENDED],b[GB_Q_LOW],

@@ -9781,3 +9781,16 @@ one-shot TG signal into the final composition instead of dropping it for being
 small. The prefill and other format readers are unchanged. The final composed
 GLM run will decide the combined profile's practical value; no new GPU request
 was used for this profile-selection change.
+
+## Bounded DSA score backing threshold
+
+The experimental 512-row score slab now starts at 256K capacity instead of
+128K. The 128K canonical point therefore keeps its full 256 MiB score backing
+and avoids four scorer/selector rounds; the 256K score buffer falls from
+512 MiB to about 128 MiB, and the 1M buffer from 2 GiB to 512 MiB. The slab
+remains disabled in the composed profile, and this workspace change is not a
+performance claim. Release layout tests pass with the option ON (5657 checks)
+and OFF (5651); the ASan/UBSan layout test passes with leak detection disabled
+(5657 checks). Default LeakSanitizer exited8 under this host's ptrace setup;
+both the failure and successful rerun are preserved in
+[`evidence/glm53-index-score-tile-threshold-r1/receipt.json`](../evidence/glm53-index-score-tile-threshold-r1/receipt.json).
