@@ -11,6 +11,17 @@
 #define TRY(x) do {lie_status r_=(x);if(r_!=LIE_OK)return r_;} while(0)
 static lie_status fail(lie_error *e,lie_status s,const char *m) {if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s;}
 static lie_status result(cudaError_t ce,lie_error *e) {return ce==cudaSuccess?LIE_OK:fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(ce));}
+static lie_status retire_queued_gdn(lie_cuda_qwen_collective *p,lie_error *e) {
+    if(!p->queued_gdn_active)return LIE_OK;
+    uint32_t done=0;lie_status r=lie_cuda_completion_observe(p->gdn_completion,p->gdn_completion_ticket,&done,e);
+    if(r!=LIE_OK || !done)return r;
+    done=0;lie_status accepted=lie_cuda_gdn_cycle_accept_poll(p->queued_gdn_cycle,p->queued_gdn_ticket,&done,e);
+    if(!done)return accepted;
+    r=lie_cuda_completion_retire(p->gdn_completion,p->gdn_completion_ticket,e);if(r!=LIE_OK)return r;
+    p->gdn_completion_ticket=(lie_cuda_completion_ticket){0};
+    p->queued_gdn_ticket=(lie_pending_rows_ticket){0};p->queued_gdn_cycle=NULL;p->queued_gdn_active=0;
+    return accepted;
+}
 static uint64_t aligned(uint64_t x) {return (x+15)&~UINT64_C(15);}
 static uint64_t flag_bytes(const lie_cuda_qwen_buffers_layout *b) {return aligned((uint64_t)(b->options.rows+16)*5*4);}
 static uint64_t table_bytes(const lie_cuda_qwen_slots_layout *s) {
@@ -57,6 +68,8 @@ lie_status lie_qcol_owner(lie_cuda_qwen_collective *p,uint32_t failed,lie_error 
     if(!pthread_equal(p->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Original collective belongs to another thread");
     int d;TRY(result(cudaGetDevice(&d),e));if(d!=p->device)return fail(e,LIE_WRONG_OWNER,"Original collective belongs to another device");
     if(!failed && p->phase==LIE_QCOL_FAILED)return fail(e,LIE_BACKEND_FAILED,"Original collective is poisoned");
+    if(!failed && p->queued_gdn_active) {lie_status r=retire_queued_gdn(p,e);
+        if(r!=LIE_OK){p->phase=LIE_QCOL_FAILED;return r;}}
     if(!failed && p->warm_active && !p->warm_call)return fail(e,LIE_INVALID,"Original warmup exclusively owns inference progress");
     return LIE_OK;
 }
@@ -446,6 +459,7 @@ lie_status lie_cuda_qwen_collective_step(lie_cuda_qwen_collective *p,lie_error *
     TRY(lie_qcol_owner(p,0,e));lie_status r=step(p,e);if(r!=LIE_OK)p->phase=LIE_QCOL_FAILED;return r;
 }
 lie_status lie_qcol_accept_prefix(lie_cuda_qwen_collective *p,lie_error *e) {
+    if(p->queued_gdn_active)return fail(e,LIE_RESOURCE_LIMIT,"Earlier GDN acceptance has not retired");
     p->phase=LIE_QCOL_FAILED;
     /* Prompt-only commit was queued before the first checked DEVICE frontier.
      * No GDN decode cycle or new numerical submission remains at acceptance. */
@@ -458,7 +472,15 @@ lie_status lie_qcol_accept_prefix(lie_cuda_qwen_collective *p,lie_error *e) {
      * after queueing the ordered DEVICE work, before its next draft/pass. */
     publish_role(p,0);p->decode_published=1;
     if(p->cycle_active)TRY(lie_cuda_gdn_cycle_accept_seal(p->active_gdn_cycle,p->ticket,final_status(p),e));
-    TRY(arm(p,1,e));p->phase=LIE_QCOL_COMMIT;return LIE_OK;
+    TRY(arm(p,1,e));
+    if(p->cycle_active) {
+        /* Same-queue commit and event are submitted. The original can build
+         * the next cohort from published HOST State and replay metadata; this
+         * owner retains the old ticket, tables and fault result separately. */
+        p->queued_gdn_cycle=p->active_gdn_cycle;p->queued_gdn_ticket=p->ticket;p->queued_gdn_active=1;
+        return finish_commit(p,e);
+    }
+    p->phase=LIE_QCOL_COMMIT;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_accept(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));if(lie_qcol_request_active(p) || (p->phase!=LIE_QCOL_READY && p->phase!=LIE_QCOL_SAMPLED))return fail(e,LIE_INVALID,"Collective candidate is not ready or requests retain it");
@@ -537,6 +559,15 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     lie_cuda_qwen_collective *p=*out;if(!p)return LIE_OK;TRY(lie_qcol_owner(p,1,e));
     if(p->phase!=LIE_QCOL_IDLE && p->phase!=LIE_QCOL_FAILED)return fail(e,LIE_INVALID,"Collective still has an active round");
     if(p->stream && !p->drained) {TRY(result(cudaStreamSynchronize(p->stream),e));p->drained=1;}
+    if(p->queued_gdn_active) {
+        lie_status prior=retire_queued_gdn(p,e);
+        if(p->queued_gdn_active) {
+            if(prior==LIE_OK)return fail(e,LIE_INVALID,"Queued GDN completion has not retired after drain");
+            TRY(lie_cuda_gdn_cycle_abort(p->queued_gdn_cycle,p->queued_gdn_ticket,e));
+            p->queued_gdn_cycle=NULL;p->queued_gdn_ticket=(lie_pending_rows_ticket){0};p->queued_gdn_active=0;
+        }
+        if(prior!=LIE_OK && prior!=LIE_BACKEND_FAILED)return prior;
+    }
     TRY(lie_qcol_prefix_close(p,e));
     TRY(lie_qcol_requests_release(p,e));
     TRY(lie_qcol_warm_close(p,e));
