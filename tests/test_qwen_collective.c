@@ -433,6 +433,7 @@ static void round_trip(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collectiv
     if(w[0].prefill) {lie_cuda_qwen_collective_window future=w[0];future.rows=1;uint32_t accepted=0;require(lie_cuda_qwen_collective_prefetch(p,&future,1,&accepted,&e),&e);assert(accepted);}
     require(lie_cuda_qwen_collective_step(p,&e),&e);assert(p->phase==LIE_QCOL_IO);
     wait_gpu=1;advance(p,LIE_QCOL_READY);assert(!!p->cycle_active==!!decode);
+    if(!decode)assert(p->prompt_committed);
     uint64_t position=99;
     assert(lie_cuda_qwen_collective_logit_position(p,2,0,&position,&e)==LIE_INVALID && position==99);
     assert(lie_cuda_qwen_collective_logit_position(p,0,p->head_rows[0],&position,&e)==LIE_INVALID && position==99);
@@ -447,7 +448,9 @@ static void round_trip(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collectiv
         require(lie_cuda_qwen_collective_logit_position(p,0,1,&position,&e),&e);assert(position==4);
         require(lie_cuda_qwen_collective_logit_position(p,1,0,&position,&e),&e);assert(position==33);
     }
+    unsigned arms=completion_arms;
     require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);
+    if(!decode)assert(completion_arms==arms);
     position=99;assert(lie_cuda_qwen_collective_logit_position(p,0,0,&position,&e)==LIE_INVALID && position==99);
     forecast_n=99;require(lie_cuda_qwen_collective_prompt_forecast(p,forecast,16,&forecast_n,&e),&e);
 }

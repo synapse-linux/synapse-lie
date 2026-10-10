@@ -389,7 +389,9 @@ static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
         if(!p->finished) {TRY(lie_qcol_finish(p,e));p->finished=1;}
         if(!p->absorb_enabled)TRY(lie_qcol_checkpoints_prepare(p,e));
         uint32_t absorbed;TRY(lie_qcol_absorb_finish(p,&absorbed,e));if(!absorbed)return LIE_OK;
-        if(p->absorb.count && !p->prompt_committed)TRY(lie_qcol_commit_prompt(p,e));
+        /* MultiDecoder._absorb commits every prompt piece before _joined
+         * samples its ending row, including the no-drafting text path. */
+        if(p->batch[1].count && !p->prompt_committed)TRY(lie_qcol_commit_prompt(p,e));
         if(p->cycle_active)TRY(lie_cuda_gdn_cycle_seal(p->view.gdn.cycle,p->ticket,final_status(p),LIE_PENDING_EXECUTED,e));
         TRY(arm(p,e));p->phase=LIE_QCOL_DEVICE;return LIE_OK;
     }
@@ -409,6 +411,10 @@ lie_status lie_cuda_qwen_collective_step(lie_cuda_qwen_collective *p,lie_error *
 }
 lie_status lie_qcol_accept_prefix(lie_cuda_qwen_collective *p,lie_error *e) {
     p->phase=LIE_QCOL_FAILED;
+    /* Prompt-only commit was queued before the first checked DEVICE frontier.
+     * No GDN decode cycle or new numerical submission remains at acceptance. */
+    if(!p->batch[0].count && p->prompt_committed && !p->cycle_active)
+        return finish_commit(p,e);
     if(p->cycle_active) {int32_t counts[LIE_QCOL_SLOTS];for(uint32_t i=0;i<p->batch[0].count;++i)counts[i]=p->kept[p->batch[0].segments[i].slot];
         lie_cuda_gdn_cycle_commit commit;TRY(lie_cuda_gdn_cycle_accept_begin(p->view.gdn.cycle,p->ticket,counts,p->batch[0].count,&commit,e));TRY(lie_cuda_gdn_cycle_accept_convolution(p->view.gdn.cycle,p->ticket,e));}
     TRY(lie_qcol_commit(p,e));if(p->cycle_active)TRY(lie_cuda_gdn_cycle_accept_seal(p->view.gdn.cycle,p->ticket,final_status(p),e));
