@@ -9773,3 +9773,11 @@ signal, not a claimed feature gain. The source-level transfer reduction is
 unmeasured in isolation. The complete raw values, binary/plan hashes and
 closure receipts are in
 [`config/glm53-greedy-decode-2k-155-20261010-r3-results.json`](../config/glm53-greedy-decode-2k-155-20261010-r3-results.json).
+
+The explicit `KyojinCandidate.cmake` profile now also enables the opt-in
+original-Q8 decode load pipeline. Its generic CMake default remains OFF; this
+keeps the imported path limited to decode while carrying the measured +0.68%
+one-shot TG signal into the final composition instead of dropping it for being
+small. The prefill and other format readers are unchanged. The final composed
+GLM run will decide the combined profile's practical value; no new GPU request
+was used for this profile-selection change.

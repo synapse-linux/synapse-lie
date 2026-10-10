@@ -77,10 +77,13 @@ attributed to the Q8 kernel. All 128 IDs also match the saved control.
 [Full r2 result and receipts](../config/glm53-q8-pipeline-157-20261010-r2-results.json).
 
 Neither observation establishes a substantial or repeatable improvement.
-The candidate stays available with the option default OFF; both revisions,
-their source archives and all measurements are retained. No numerical
-diagnostic vetoed either performance run. The saved control and r1 were not
-rerun for r2. [Complete comparison](../config/glm53-q8-pipeline-157-20261010-results.json).
+The generic CMake option remains default OFF. The explicit Kyojin candidate
+profile now enables r2 as a decode-only contributor: its one-shot TG signal
+is marginal (+0.68%), and the user requested that small candidates stay
+available for composition. This is not a promotion to the generic default.
+Both revisions, their source archives and all measurements are retained. No
+numerical diagnostic vetoed either performance run. The saved control and r1
+were not rerun for r2. [Complete comparison](../config/glm53-q8-pipeline-157-20261010-results.json).
 
 ## Validation and evidence limits
 
