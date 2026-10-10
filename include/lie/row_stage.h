@@ -1,0 +1,66 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_ROW_STAGE_H
+#define LIE_ROW_STAGE_H
+#include "lie/row_reader.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+#define LIE_ROW_STAGE_ABI 1u
+#define LIE_ROW_STAGE_MAX_SLOTS 4u
+typedef struct lie_row_stage lie_row_stage;
+/* Keys are copied data, never object pointers. Callers supply nonzero identities
+ * and advance generation after restore/reset; revision binds the retained plan.
+ * Exact row comparison is also mandatory, including hash collisions in tokens. */
+typedef struct {
+    uint64_t model, sequence, generation, revision;
+    uint32_t begin, end;
+} lie_row_stage_key;
+typedef struct {
+    uint32_t abi_version, struct_bytes, slots;
+    size_t max_bytes;
+    lie_row_reader *reader; /* Borrowed until stage destruction completes. */
+} lie_row_stage_options;
+typedef struct {
+    const float *values;
+    const uint32_t *rows;
+    size_t count, elements;
+} lie_row_stage_view;
+typedef struct {
+    uint32_t active, pending, ready, claimed;
+    size_t owned_bytes,
+        peak_owned_bytes; /* Reserved bytes, not RSS; peak includes allocation attempts. */
+    uint64_t submitted, consumed, discarded, io_failures;
+} lie_row_stage_info;
+void lie_row_stage_options_init(lie_row_stage_options *);
+/* Single-owner C17 staging; the reader alone uses I/O threads. No model forward
+ * or session mutation. Default two slots and64MiB, including copied IDs/F32 and
+ * pool metadata; low-level reader storage/thread stacks are accounted separately.
+ * Reader capacity must be at least slots+1. Stage tickets belong exclusively
+ * to this pool: callers must not collect/cancel them through the raw reader.
+ * Optional stage reads use PREFETCH priority, preserving a direct-demand slot. */
+lie_row_status lie_row_stage_create(const lie_row_stage_options *, lie_row_stage **);
+lie_row_status lie_row_stage_submit(lie_row_stage *, const lie_row_stage_key *, const uint32_t *,
+                                    size_t count, lie_row_ticket *);
+/* Poll collects underlying I/O exactly once, retaining staged bytes afterward.
+ * Cancelled/discarded tickets are stale to consumers even while I/O retires. */
+lie_row_status lie_row_stage_poll(lie_row_stage *, lie_row_ticket, int *io_errno);
+/* Claim checks every key field and row ID. Refusal preserves view and state.
+ * A successful claim retains the read-only view until release/destroy. Caller
+ * must retire all consumers, including GPU use, before release or destroy. */
+lie_row_status lie_row_stage_claim(lie_row_stage *, lie_row_ticket, const lie_row_stage_key *,
+                                   const uint32_t *, size_t count, lie_row_stage_view *);
+/* READY/CLAIMED retires immediately. PENDING latches cancellation and returns
+ * PENDING; the pool owns storage until reap observes the actual completion.
+ * No borrowed sequence/session object is needed for draining a discarded plan. */
+lie_row_status lie_row_stage_release(lie_row_stage *, lie_row_ticket);
+/* Collect discarded requests without blocking. Underlying I/O failure is
+ * reported even after cancellation; *io_errno names the first newly seen one. */
+lie_row_status lie_row_stage_reap(lie_row_stage *, int *io_errno);
+lie_row_status lie_row_stage_describe(const lie_row_stage *, lie_row_stage_info *);
+/* Final compatibility drain, may wait for issued reads. Retire claimed GPU
+ * consumers first. Destroy this pool BEFORE destroying its borrowed reader. */
+void lie_row_stage_destroy(lie_row_stage *);
+#ifdef __cplusplus
+}
+#endif
+#endif

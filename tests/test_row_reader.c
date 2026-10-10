@@ -2,6 +2,7 @@
 /* Synthetic files only. No model weights, model forward or GPU. */
 #define _GNU_SOURCE
 #include "lie/row_reader.h"
+#include "lie/row_stage.h"
 #include <assert.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -380,6 +381,188 @@ static void direct_tail(int fd) {
     lie_row_reader_destroy(r);
     puts("Direct-I/O unaligned row at file tail: exact");
 }
+
+static void reap_stage(lie_row_stage *stage, lie_row_reader *reader, lie_row_status expected) {
+    bool saw_error = false;
+    for (unsigned i = 0; i < 20; ++i) {
+        assert(lie_row_reader_drain(reader) == LIE_ROW_OK);
+        int error = 0;
+        lie_row_status rc = lie_row_stage_reap(stage, &error);
+        if (rc == LIE_ROW_IO) {
+            assert(error == EIO);
+            saw_error = true;
+        } else
+            assert(rc == LIE_ROW_OK);
+        lie_row_stage_info info;
+        lie_row_stage_describe(stage, &info);
+        if (!info.pending) {
+            assert(saw_error == (expected == LIE_ROW_IO));
+            return;
+        }
+        struct pollfd p = {lie_row_reader_fd(reader), POLLIN, 0};
+        assert(poll(&p, 1, 5000) > 0);
+    }
+    assert(!"stage drain deadline");
+}
+static void stage_ready(lie_row_stage *stage, lie_row_reader *reader, lie_row_ticket ticket,
+                        lie_row_status expected) {
+    for (unsigned i = 0; i < 20; ++i) {
+        assert(lie_row_reader_drain(reader) == LIE_ROW_OK);
+        int error = 0;
+        lie_row_status rc = lie_row_stage_poll(stage, ticket, &error);
+        if (rc != LIE_ROW_PENDING) {
+            assert(rc == expected);
+            if (rc == LIE_ROW_IO)
+                assert(error == EIO);
+            return;
+        }
+        struct pollfd p = {lie_row_reader_fd(reader), POLLIN, 0};
+        assert(poll(&p, 1, 5000) > 0);
+    }
+    assert(!"stage ready deadline");
+}
+static void *destroy_stage_pending(void *stage) {
+    atomic_store(&destroy_entered, true);
+    lie_row_stage_destroy(stage);
+    atomic_store(&destroy_done, true);
+    return NULL;
+}
+static void staging(int fd) {
+    lie_row_reader_options ro = options(fd);
+    ro.cache_bytes = 0;
+    ro.requests = 3;
+    lie_row_reader *reader = open_reader(ro);
+    lie_row_stage_options o;
+    lie_row_stage_options_init(&o);
+    o.reader = reader;
+    lie_row_stage *stage = NULL;
+    o.slots = 3;
+    assert(lie_row_stage_create(&o, &stage) == LIE_ROW_INVALID && !stage);
+    o.slots = 2;
+    atomic_store(&fault, 1);
+    atomic_store(&attempts, 0);
+    assert(lie_row_stage_create(&o, &stage) == LIE_ROW_LIMIT && !stage);
+    atomic_store(&fault, 0);
+    assert(lie_row_stage_create(&o, &stage) == LIE_ROW_OK);
+    lie_row_stage_info empty, info;
+    lie_row_stage_describe(stage, &empty);
+    lie_row_stage_key a = {1, 7, 1, 3, 0, 1}, b = {1, 7, 1, 3, 1, 2};
+    uint32_t ids[] = {0, 1, 2};
+    lie_row_ticket t[3];
+    float demand[DIM];
+    arm(BASE);
+    assert(lie_row_stage_submit(stage, &a, ids, 1, t) == LIE_ROW_OK);
+    reached();
+    assert(lie_row_stage_submit(stage, &b, ids + 1, 1, t + 1) == LIE_ROW_OK);
+    /* A required legacy read retains its own slot while both prepared plans
+     * exist; the second reader can make unrelated progress with the first held. */
+    assert(lie_row_reader_submit(reader, ids + 2, 1, demand, DIM, LIE_ROW_DEMAND, 0, t + 2) ==
+           LIE_ROW_OK);
+    assert(wait_for(reader, t[2]).status == LIE_ROW_OK);
+    exact(ids + 2, 1, demand);
+    assert(lie_row_stage_poll(stage, t[0], NULL) == LIE_ROW_PENDING);
+    stage_ready(stage, reader, t[1], LIE_ROW_OK);
+    lie_row_stage_view view = {0}, saved = view;
+    lie_row_stage_key bad = b;
+    for (unsigned field = 0; field < 6; ++field) {
+        bad = b;
+        switch (field) {
+        case 0:
+            ++bad.model;
+            break;
+        case 1:
+            ++bad.sequence;
+            break;
+        case 2:
+            ++bad.generation;
+            break;
+        case 3:
+            ++bad.revision;
+            break;
+        case 4:
+            bad.begin = 0;
+            break;
+        default:
+            ++bad.end;
+        }
+        assert(lie_row_stage_claim(stage, t[1], &bad, ids + 1, 1, &view) == LIE_ROW_STALE);
+        assert(!memcmp(&view, &saved, sizeof(view)));
+    }
+    assert(lie_row_stage_claim(stage, t[1], &b, ids + 2, 1, &view) == LIE_ROW_STALE);
+    ids[1] = 91; // The pool copied IDs before submission.
+    uint32_t original = 1;
+    assert(lie_row_stage_claim(stage, t[1], &b, &original, 1, &view) == LIE_ROW_OK);
+    assert(view.count == 1 && view.elements == DIM && view.rows[0] == 1);
+    exact(&original, 1, view.values);
+    assert(lie_row_stage_claim(stage, t[1], &b, &original, 1, &view) == LIE_ROW_STALE);
+    lie_row_stage_describe(stage, &info);
+    assert(info.active == 2 && info.claimed == 1 && info.pending == 1);
+    lie_row_ticket untouched = {77, 88, 99};
+    bad = b;
+    ++bad.sequence;
+    assert(lie_row_stage_submit(stage, &bad, ids + 2, 1, &untouched) == LIE_ROW_LIMIT &&
+           untouched.instance == 77);
+    assert(lie_row_stage_release(stage, t[1]) == LIE_ROW_OK);
+    assert(lie_row_stage_release(stage, t[1]) == LIE_ROW_STALE);
+    assert(lie_row_stage_release(stage, t[0]) == LIE_ROW_PENDING);
+    assert(lie_row_stage_poll(stage, t[0], NULL) == LIE_ROW_STALE);
+    lie_row_stage_describe(stage, &info);
+    assert(info.active == 1 && info.pending == 1 && info.owned_bytes > empty.owned_bytes);
+    release();
+    reap_stage(stage, reader, LIE_ROW_OK);
+    lie_row_stage_describe(stage, &info);
+    assert(!info.active && !info.pending && info.owned_bytes == empty.owned_bytes);
+    assert(info.consumed == 1 && info.discarded == 1);
+    /* Reused keys get distinct reader generations, and all owned allocation
+     * failures (IDs, F32, reader jobs/copies/hash) preserve the admission ticket. */
+    for (int n = 1; n <= 5; ++n) {
+        atomic_store(&fault, n);
+        atomic_store(&attempts, 0);
+        untouched = (lie_row_ticket){77, 88, 99};
+        lie_row_status rc = lie_row_stage_submit(stage, &a, ids + 2, 1, &untouched);
+        atomic_store(&fault, 0);
+        assert(rc == LIE_ROW_LIMIT && untouched.instance == 77 && untouched.generation == 88);
+        lie_row_stage_describe(stage, &info);
+        assert(!info.active && info.owned_bytes == empty.owned_bytes);
+    }
+    atomic_store(&read_fault, 1);
+    assert(lie_row_stage_submit(stage, &a, ids + 2, 1, t) == LIE_ROW_OK);
+    stage_ready(stage, reader, t[0], LIE_ROW_IO);
+    assert(lie_row_stage_claim(stage, t[0], &a, ids + 2, 1, &view) == LIE_ROW_IO);
+    assert(lie_row_stage_release(stage, t[0]) == LIE_ROW_OK);
+    atomic_store(&read_fault, 0);
+    arm(BASE + ids[2] * DIM * 2);
+    assert(lie_row_stage_submit(stage, &a, ids + 2, 1, t) == LIE_ROW_OK);
+    reached();
+    assert(lie_row_stage_release(stage, t[0]) == LIE_ROW_PENDING);
+    atomic_store(&read_fault, 1);
+    release();
+    reap_stage(stage, reader, LIE_ROW_IO);
+    atomic_store(&read_fault, 0);
+    lie_row_stage_describe(stage, &info);
+    assert(!info.active && info.io_failures == 2);
+    lie_row_stage_destroy(stage);
+    o.max_bytes = empty.owned_bytes + DIM * sizeof(float) + sizeof(uint32_t);
+    assert(lie_row_stage_create(&o, &stage) == LIE_ROW_OK);
+    assert(lie_row_stage_submit(stage, &a, ids, 2, &untouched) == LIE_ROW_LIMIT);
+    arm(BASE + ids[2] * DIM * 2);
+    assert(lie_row_stage_submit(stage, &a, ids + 2, 1, t) == LIE_ROW_OK);
+    reached();
+    /* Transfer sole ownership to a closing caller while a real read is held.
+     * No stage API is used by the test thread after that transfer. */
+    atomic_store(&destroy_entered, false);
+    atomic_store(&destroy_done, false);
+    pthread_t closing;
+    assert(!pthread_create(&closing, NULL, destroy_stage_pending, stage));
+    while (!atomic_load(&destroy_entered))
+        sched_yield();
+    assert(!atomic_load(&destroy_done));
+    release();
+    assert(!pthread_join(closing, NULL) && atomic_load(&destroy_done));
+    lie_row_reader_destroy(reader);
+    puts("C17 row staging: identities/frontiers/generations, exact rows, pinned views, "
+         "cancellation retention and faults PASS");
+}
 int main(void) {
     int fd = file();
     gathers(fd);
@@ -388,6 +571,7 @@ int main(void) {
     allocation_failures(fd);
     close_pending(fd);
     direct_tail(fd);
+    staging(fd);
     close(fd);
     assert(atomic_load(&created) == atomic_load(&joined));
     puts("C17 row reader: bounded async tickets, priority, cancellation, faults, stale generations "

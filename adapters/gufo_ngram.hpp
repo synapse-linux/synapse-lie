@@ -28,7 +28,10 @@ void HashNgramRows(const Config &c, NgramHistory &history, std::span<const std::
                              history.prev.size()))
         throw std::invalid_argument("invalid n-gram row plan");
 }
-NgramTable::~NgramTable() { lie_row_reader_destroy(reader_); }
+NgramTable::~NgramTable() {
+    lie_row_stage_destroy(stage_);
+    lie_row_reader_destroy(reader_);
+}
 std::unique_ptr<NgramTable> NgramTable::Open(int fd, std::uint64_t offset, std::uint64_t rows,
                                              std::uint32_t dim, core::GgmlType type,
                                              std::string *error) {
@@ -47,7 +50,17 @@ std::unique_ptr<NgramTable> NgramTable::Open(int fd, std::uint64_t offset, std::
             *error = "unsupported n-gram row geometry";
         return nullptr;
     }
-    o.max_output_bytes = o.max_rows * dim * sizeof(float);
+    lie_row_stage_options staging;
+    lie_row_stage_options_init(&staging);
+    const size_t maximum = o.max_rows * dim * sizeof(float);
+    if (maximum > SIZE_MAX - staging.max_bytes) {
+        if (error)
+            *error = "n-gram staging geometry overflow";
+        return nullptr;
+    }
+    // Two bounded prepared buffers plus an independent legacy demand ticket.
+    o.requests = 3;
+    o.max_output_bytes = maximum + staging.max_bytes;
     o.descriptor = fd;
     o.offset = offset;
     o.rows = rows;
@@ -61,10 +74,32 @@ std::unique_ptr<NgramTable> NgramTable::Open(int fd, std::uint64_t offset, std::
                      std::to_string(static_cast<unsigned>(rc)) + ")";
         return nullptr;
     }
+    staging.reader = table->reader_;
+    if (lie_row_stage_create(&staging, &table->stage_) != LIE_ROW_OK) {
+        if (error)
+            *error = "cannot allocate n-gram staging owner";
+        return nullptr;
+    }
     table->rows_ = rows;
     table->row_dim_ = dim;
     (void)lie_weight_row_bytes(o.encoding, dim, &table->row_bytes_);
     return table;
+}
+lie_row_status NgramTable::BindPrepared(lie_row_ticket ticket, const lie_row_stage_key &key) {
+    std::lock_guard<std::mutex> lock(binding_mutex_);
+    if (active_ || selected_)
+        return LIE_ROW_INVALID;
+    auto rc = lie_row_stage_poll(stage_, ticket, nullptr);
+    if (rc != LIE_ROW_OK)
+        return rc;
+    prepared_ticket_ = ticket;
+    prepared_key_ = key;
+    selected_ = true;
+    return LIE_ROW_OK;
+}
+void NgramTable::UnbindPrepared() noexcept {
+    std::lock_guard<std::mutex> lock(binding_mutex_);
+    selected_ = false; // Does not release an active gather or a caller's stage ticket.
 }
 bool NgramTable::Read(std::span<const std::uint32_t> rows, std::span<float> out) {
     return StartRead(rows, out) && WaitRead();
@@ -75,6 +110,21 @@ bool NgramTable::StartRead(std::span<const std::uint32_t> rows, std::span<float>
     std::lock_guard<std::mutex> lock(binding_mutex_);
     if (active_)
         return false;
+    if (selected_) {
+        selected_ = false;
+        if (rows.size() > out.size() / row_dim_)
+            return false;
+        lie_row_stage_view view{};
+        auto rc = lie_row_stage_claim(stage_, prepared_ticket_, &prepared_key_, rows.data(),
+                                      rows.size(), &view);
+        if (rc != LIE_ROW_OK)
+            return false; // No fallback after explicit selection.
+        // Preserve the pinned/graph-visible upstream address. No GPU retains
+        // this CPU staging view after this copy; WaitRead releases the claim.
+        std::copy_n(view.values, view.elements, out.data());
+        active_ = prepared_active_ = true;
+        return true;
+    }
     active_ = lie_row_reader_submit(reader_, rows.data(), rows.size(), out.data(), out.size(),
                                     LIE_ROW_DEMAND, 0, &ticket_) == LIE_ROW_OK;
     return active_;
@@ -83,6 +133,11 @@ bool NgramTable::WaitRead() {
     std::lock_guard<std::mutex> lock(binding_mutex_);
     if (!active_)
         return false;
+    if (prepared_active_) {
+        auto rc = lie_row_stage_release(stage_, prepared_ticket_);
+        active_ = prepared_active_ = false;
+        return rc == LIE_ROW_OK;
+    }
     lie_row_completion completion{};
     auto rc = lie_row_reader_wait(reader_, ticket_, &completion);
     active_ = false;

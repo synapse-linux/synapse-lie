@@ -2,6 +2,41 @@
 
 # Development progress
 
+## Original Mini r9 closed at the first failed task — October 10, 2026
+
+Eight original Core-19 tasks passed. The ninth, `headless-terminal`, reached
+Harbor's unchanged 10,800-second agent deadline with reward zero; ten tasks
+were not attempted. The traceback cancels an outstanding model request but
+does not establish the cause of the long agent run. The original harness,
+tasks and verifier were unchanged. Independent review verified 1,411 collected
+files; owned workloads, containers and the five original leases are retired.
+No new run has started. Retained local evidence is
+`evidence/halo-original-core19-q2-full-20261010-r9/{independent-review,watcher-result}.json`.
+
+## Retain prepared rows independently of executor scratch — October 10, 2026
+
+The C17 staging pool now retains two immutable row plans with a 64 MiB budget.
+Model/sequence/generation/revision/frontier keys and actual row IDs must match
+before a single consumption loan is issued. Cancellation makes a ticket stale
+without freeing buffers still used by I/O. Allocation refusals, I/O errors and
+destructor draining retain their actual outcomes; a separate reader slot stays
+available to required reads. The reader worker count is unchanged.
+
+The private Qwen binding can explicitly select a ready plan, copy it into the
+existing pinned staging address and retire it through `WaitRead`. Mismatches
+refuse without silently launching a replacement read. The normal path remains
+available. This is an implemented consumer binding, but automatic next-chunk
+submission and owner wakeup handling are not yet wired into `worker.c`.
+Authoritative sequence-generation tracking, cancellation/restore integration
+and canonical PP timing must be connected together in that next step.
+
+Three focused tests pass ASan/UBSan/LeakSanitizer, including the pristine and
+bound consumers, exact F32 values, held I/O, required-read progress, stale
+identity/rows, injected allocation/read failures and destruction while a real
+read is held. The [host receipt](development/validation/row-stage-host-2026-10-10.json)
+retains commands and limits. No GPU/model/performance claim is made; the frozen
+original Mini r9 executable and harness were unchanged.
+
 ## C17 n-gram planning and bounded row I/O — October 10, 2026
 
 The transitional provider now calls a C17 physical-row planner and a reusable

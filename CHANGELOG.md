@@ -7,6 +7,11 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Retain prepared n-gram rows in bounded C17 staging with sequence/frontier keys,
+  exact-row validation and cancellation-safe retirement. The private consumer
+  preserves the existing pinned executor address. CPU checks pass; automatic
+  core prefetch, timing integration and original-model qualification remain open.
+
 - Move n-gram row planning, compressed-row caching and bounded asynchronous file
   reads into reusable C17 components. `LIE_C17_ROW_READER` defaults ON; OFF keeps
   the original provider path. CPU parity and lifetime checks pass. Rebuild the

@@ -9,10 +9,12 @@
 #include <array>
 #include <bit>
 #include <cassert>
+#include <cerrno>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <fcntl.h>
+#include <poll.h>
 #include <random>
 #include <unistd.h>
 #include <vector>
@@ -125,6 +127,69 @@ static void codec() {
     assert(actual == expected);
     std::puts("BF16 all65536 bit patterns and IQ4_NL all65536 F16 scales/all16 codes: byte-exact");
 }
+
+#if LIE_C17_ROW_READER
+static void staged_ready(qwen::NgramTable &table, lie_row_ticket ticket) {
+    int fd = table.RowReadyFd();
+    for (unsigned i = 0; i < 20; ++i) {
+        uint64_t event;
+        while (read(fd, &event, sizeof(event)) > 0) {
+        }
+        assert(errno == EAGAIN);
+        auto rc = lie_row_stage_poll(table.RowStage(), ticket, nullptr);
+        if (rc == LIE_ROW_OK)
+            return;
+        assert(rc == LIE_ROW_PENDING);
+        pollfd p{fd, POLLIN, 0};
+        assert(poll(&p, 1, 5000) > 0);
+    }
+    assert(!"prepared binding deadline");
+}
+static void prepared_binding(qwen::NgramTable &table, size_t dim) {
+    std::array<uint32_t, 3> ids{19, 41, 73};
+    std::vector<float> expected(ids.size() * dim), actual(expected.size());
+    assert(table.Read(ids, expected));
+    auto pool = table.RowStage();
+    assert(pool);
+    lie_row_stage_key a{91, 3, 9, 1, 0, 3}, b{91, 4, 9, 1, 0, 3};
+    lie_row_ticket first, second;
+    assert(lie_row_stage_submit(pool, &a, ids.data(), ids.size(), &first) == LIE_ROW_OK);
+    assert(lie_row_stage_submit(pool, &b, ids.data(), ids.size(), &second) == LIE_ROW_OK);
+    staged_ready(table, first);
+    staged_ready(table, second);
+    assert(table.Read(ids, actual)); // Ordinary read remains available.
+    assert(!memcmp(expected.data(), actual.data(), actual.size() * sizeof(float)));
+    assert(table.BindPrepared(first, a) == LIE_ROW_OK);
+    assert(table.BindPrepared(second, b) == LIE_ROW_INVALID);
+    assert(table.StartRead(ids, actual));
+    assert(!table.StartRead(ids, actual));
+    lie_row_stage_info info;
+    lie_row_stage_describe(pool, &info);
+    assert(info.claimed == 1 && info.active == 2 && info.consumed == 1);
+    assert(table.WaitRead());
+    assert(!memcmp(expected.data(), actual.data(), actual.size() * sizeof(float)));
+    assert(lie_row_stage_poll(pool, first, nullptr) == LIE_ROW_STALE);
+    auto wrong = b;
+    ++wrong.generation;
+    assert(table.BindPrepared(second, wrong) == LIE_ROW_OK);
+    std::fill(actual.begin(), actual.end(), 91.0f);
+    assert(!table.StartRead(ids, actual)); // Refuses mismatched retained identity.
+    assert(std::all_of(actual.begin(), actual.end(), [](float x) { return x == 91.0f; }));
+    assert(!table.WaitRead());
+    assert(table.BindPrepared(second, b) == LIE_ROW_OK);
+    auto changed = ids;
+    ++changed[1];
+    assert(!table.StartRead(changed, actual)); // Refuses mismatched actual hashed rows.
+    assert(std::all_of(actual.begin(), actual.end(), [](float x) { return x == 91.0f; }));
+    assert(table.BindPrepared(second, b) == LIE_ROW_OK);
+    table.UnbindPrepared(); // Failure/early exit before the numerical call.
+    assert(lie_row_stage_release(pool, second) == LIE_ROW_OK);
+    lie_row_stage_describe(pool, &info);
+    assert(!info.active && info.consumed == 1 && info.discarded == 1);
+    puts("production staging binding: exact consume, independent demand, no fallback on "
+         "identity/row mismatch, retirement pass");
+}
+#endif
 static void tables(lie_weight_encoding encoding, gufo::core::GgmlType type) {
     constexpr size_t dim = 160, nrows = 2048, base = 29;
     size_t width;
@@ -181,6 +246,9 @@ static void tables(lie_weight_encoding encoding, gufo::core::GgmlType type) {
             assert(!std::memcmp(actual.data() + i * dim, decoded.data(), dim * sizeof(float)));
         }
     }
+#if LIE_C17_ROW_READER
+    prepared_binding(*table, dim);
+#endif
     uint32_t invalid = nrows;
     std::array<float, dim> out{};
     assert(!table->StartRead(std::span(&invalid, 1), out));

@@ -571,3 +571,7 @@ lie_row_status lie_row_reader_describe(lie_row_reader *r, lie_row_reader_info *o
     pthread_mutex_unlock(&r->mutex);
     return LIE_ROW_OK;
 }
+
+uint32_t lie_row_reader_elements(const lie_row_reader *r) { return r ? r->options.elements : 0; }
+
+uint32_t lie_row_reader_capacity(const lie_row_reader *r) { return r ? r->options.requests : 0; }

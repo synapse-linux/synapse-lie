@@ -50,6 +50,42 @@ and OFF sampler. Execution/request/event ABIs and persisted KV bytes do not
 change. [CPU qualification](../development/validation/ngram-reader-host-2026-10-10.json)
 is separate from original-weight and performance acceptance.
 
+### Retained row staging ABI 1
+
+`lie/row_stage.h` owns copied row IDs and F32 staging independently of the
+numerical executor's reused buffer. It is single-owner C17 code; only its
+borrowed reader uses I/O threads. Defaults reserve two plans within 64 MiB,
+including pool metadata. Reader capacity must be at least `slots + 1`, leaving
+an independent demand slot. The Qwen binding configures three reader tickets
+without increasing its worker count. Its reader output budget covers the
+maximum normal gather plus staging; allocated stage memory remains separately
+bounded. Byte counters are reservation accounting, not process RSS; the peak
+includes allocation attempts that later refuse.
+
+A copied key binds model, sequence, generation, plan revision and absolute
+begin/end positions. Claim also compares every actual row ID. Key fields are
+caller-supplied; the integration must derive them from authoritative state and
+invalidate generation on restore/reset. This module alone does not observe
+sequence mutation. The stage ticket is exclusively owned by the pool; callers
+must not collect or cancel it directly through the low-level reader. Poll
+collects I/O once but retains ready storage. Claim returns a read-only loan;
+release is required only after every consumer, including any device consumer,
+has retired. A discarded pending plan becomes stale immediately, while its
+storage remains charged until `reap` observes completion. I/O failure is still
+reported after cancellation. Destroy performs a final blocking drain and must
+precede destruction of the reader.
+
+The private Qwen `NgramTable` now has owner-only staging/bind/unbind entries.
+After an explicit selection, `StartRead` validates and copies the prepared rows
+into the existing pinned, graph-visible buffer. It refuses a mismatched key or
+row list; there is no automatic fallback after selection. `WaitRead` retires
+that CPU staging claim. This preserves the old numerical staging address and
+adds a host copy whose model cost remains unmeasured. The normal unselected
+read path remains available. CPU tests exercise both paths and the pristine
+control. The core does not yet submit/select next-chunk plans, poll this
+completion fd or derive generation keys on sequence changes. Full-model
+continuation, wakeup/timing integration and performance are separate gates.
+
 ## Model-declared reasoning format
 
 `lie/reasoning_format.h` ABI **1** declares three bounded UTF-8 strings:

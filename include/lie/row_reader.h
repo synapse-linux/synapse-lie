@@ -75,6 +75,9 @@ lie_row_status lie_row_reader_cancel(lie_row_reader *, lie_row_ticket);
 /* Eventfd wakeups coalesce; the queue/tickets are authoritative. Drain before
  * scanning pending tickets. The borrowed fd must never be closed by callers. */
 int lie_row_reader_fd(const lie_row_reader *);
+/* Immutable output geometry for reusable staging allocators. */
+uint32_t lie_row_reader_elements(const lie_row_reader *);
+uint32_t lie_row_reader_capacity(const lie_row_reader *);
 lie_row_status lie_row_reader_drain(lie_row_reader *);
 lie_row_status lie_row_reader_describe(lie_row_reader *, lie_row_reader_info *);
 /* No concurrent API callers on destroy. Cancels queued reads, joins only its

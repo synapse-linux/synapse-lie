@@ -1,0 +1,270 @@
+{
+  "schema": "synapse-lie.host-qualification.v1",
+  "classification": "HOST_NOT_INFERENCE",
+  "scope": "C17 retained row staging and explicit private consumer",
+  "created_at_utc": "2026-10-10T14:12:16.462988+00:00",
+  "branch": "feature/sampling-penalties",
+  "base_commit": "e301e0b2fb02ba69239e7cae7790fe5969404bcb",
+  "host": "cachyos-x8664",
+  "source_file_sha256": {
+    "CMakeLists.txt": "893ecc7092a996ed00aa5ce9cf0d8a051d4f13b856d165820539b9d3c9b59eb8",
+    "adapters/gufo-state/ngram-reader-edits.json": "57e1594fb47226f35a044c4d91178b181f174195c1ca94e948ad265f4f605cdf",
+    "adapters/gufo_ngram.hpp": "d826938b70017c9383e07c3bb9c0be5fda70f19c3078ca736891621c84d9b327",
+    "cmake/gufo-runtime/CMakeLists.txt": "c0f1f379a80fe9c991bed5226c14eb21205373dc112ce0706de08c81777727d7",
+    "cmake/provider/Build.cmake": "fecee26a1cd156e6e62a102d8d19fec72955b0cad0921f8055a99ce5af487f20",
+    "cmake/provider/Verify.cmake": "5b21ded69bb56314e4ae681249dcb53453dc22a96fa47193890bd460765025c6",
+    "cmake/row-reader-oracle.cmake": "050e61e071f3aca89c478511d63e755716a2630119afec0eb673c8a0d32718f7",
+    "include/lie/row_reader.h": "49c71754b6fcf151db5106e89321145f1f8f413b785ed493781099096bdf22ca",
+    "include/lie/row_stage.h": "f954a52f122a178867d02d5db6ddef5c77337d69bb68a838b1deb6b114402e2c",
+    "src/row_reader.c": "225f992a1301bd370d7f521cb01d76fa91bc6e5462f12d646834e6b4c541a360",
+    "src/row_stage.c": "9efa6fac11ba6bc7a5fd86874e045220eb5cbcf62f36cf40bc871dab94e7941e",
+    "tests/test_row_oracle.cpp": "47ba4320af1bbbe882dfb41e7fc0f2e9b8a6f7f89a37b54bea83b63c9420a870",
+    "tests/test_row_reader.c": "d9e855ceaeaad1540536224ffa90a03f9023319a7ae1b4e1ca4aa872b854d0f5",
+    "third_party/gufo-NOTICE": "c71d4bf136ae623a7dbbb621b8dd94b728e8bcbad4a6b242cb50734ebce33ba6"
+  },
+  "provider_inventory": [
+    "include/lie/row_stage.h",
+    "src/row_stage.c",
+    "include/lie/prefill.h",
+    "include/lie/qwen_ngram.h",
+    "include/lie/row_reader.h",
+    "src/models/qwen_ngram.c",
+    "src/row_reader.c",
+    "adapters/gufo_ngram.hpp",
+    "adapters/gufo-state/ngram-reader-edits.json"
+  ],
+  "provider_inventory_mirrored": true,
+  "upstream": {
+    "repository": "https://github.com/gufo-org/gufo",
+    "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "pristine_inventory_sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51",
+    "source": "Independently pinned official source; no sibling/DS4 imports"
+  },
+  "q2_numerical_recipe": {
+    "path": "adapters/gufo-state/qwen-q2-optimized-edits.json",
+    "sha256": "1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+    "modified": false
+  },
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-row-reader",
+        "test-row-pristine-oracle",
+        "test-row-bound-oracle",
+        "-j",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 78.0
+      },
+      "elapsed_s": 7.244698440656066,
+      "evidence": "evidence/row-stage-host-20261010/build-01",
+      "log_sha256": "9bfd916a5ac325c184b3527e0f7284a0161419ef32af697f5abb9b6b270af7fa",
+      "plan_sha256": "f71f7c04569eea99361d085621bb4de747b1655b10ad4cb078e7b943ba1ce30e"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-row-bound-oracle",
+        "test-row-pristine-oracle",
+        "-j",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 61.75
+      },
+      "elapsed_s": 2.1388400001451373,
+      "evidence": "evidence/row-stage-host-20261010/build-02",
+      "log_sha256": "bc8c5ebc9fd66a1a4e90bdb643afc89ef758212bc59c7073e3e26a039834c3cb",
+      "plan_sha256": "0f4f04fa33d7993e3a91c656197059c5cee760b4609e49cce5f86b33ee4de1a0"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-row-reader",
+        "test-row-bound-oracle",
+        "test-row-pristine-oracle",
+        "-j",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.625
+      },
+      "elapsed_s": 2.032925607636571,
+      "evidence": "evidence/row-stage-host-20261010/build-03",
+      "log_sha256": "ad7f7ffc8dc36992dd94f08025e06e5e4a57473f703928a8199e5750ef7baffc",
+      "plan_sha256": "08337ecb3c0f617f510ef2c92cda1a451cf313041bcf380592683002fc18de19"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-row-reader",
+        "test-row-bound-oracle",
+        "test-row-pristine-oracle",
+        "-j",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 62.5
+      },
+      "elapsed_s": 2.1033475436270237,
+      "evidence": "evidence/row-stage-host-20261010/build-04",
+      "log_sha256": "857f3d4fc6f48a41147fd255d70251caf8f66e9cb04ee9f8cecee9309fdcff62",
+      "plan_sha256": "08337ecb3c0f617f510ef2c92cda1a451cf313041bcf380592683002fc18de19"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^core-row-reader-reactive$",
+        "-V"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 47.875
+      },
+      "elapsed_s": 1.0546548701822758,
+      "evidence": "evidence/row-stage-host-20261010/test-01",
+      "log_sha256": "d199165b67d494ce15119c473677ab8ef3a67d317ca843182e359e6f2da1f309",
+      "plan_sha256": "dd8be19f12ebfafe347f7446ed7c7a9fe8be0e73d407dde999dcf6447829cfcf"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^c17-row-(pristine|bound)-oracle$",
+        "-V"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 52.375
+      },
+      "elapsed_s": 1.1226650336757302,
+      "evidence": "evidence/row-stage-host-20261010/test-02",
+      "log_sha256": "a59c5db3e09601bdde4e5ec0f533ec7d5bc7d442c1204726378d79d525f43464",
+      "plan_sha256": "3237fbe32e281eaee85770aa16ab417236e506e008d2cbb8ed126c195a86a5ec"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^(core-row-reader-reactive|c17-row-(pristine|bound)-oracle)$",
+        "-V"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 52.125
+      },
+      "elapsed_s": 1.130880719050765,
+      "evidence": "evidence/row-stage-host-20261010/test-03",
+      "log_sha256": "a68ea5d4f38aff91059e50e204b2e149d22ec1274bac4301bf364e3810bb27f5",
+      "plan_sha256": "0e832c1dedfc846b1b0fe62fcdac53f1b57955f4f7aa3fa18ab9f848e5bd4462"
+    }
+  ],
+  "qualification": {
+    "focused_ctest_pass": 3,
+    "asan": true,
+    "ubsan": true,
+    "leak_sanitizer": true,
+    "pristine_and_bound": true,
+    "physical_rows": 666144,
+    "codec_bf16_patterns": 65536,
+    "codec_iq4_nl_scale_patterns": 65536,
+    "codec_iq4_nl_codes": 16,
+    "controls": [
+      "two independently retained plans and separate required-read progress",
+      "copied row IDs and exact F32 data",
+      "model/sequence/generation/revision/begin/end mismatch refusal",
+      "actual row mismatch refusal, without replacement I/O",
+      "single consumption loan and stale reuse",
+      "cancelled issued I/O retains charged buffers until reaped",
+      "EIO remains visible after cancellation",
+      "five allocation-failure sites before admission",
+      "pool allocation and capacity refusal",
+      "bounded reservation accounting and optional lookahead backpressure",
+      "destruction while a real read is held; output alive until I/O joins",
+      "prepared private consumer preserves pinned output destination",
+      "explicit unbind before numerical entry; prepared resource released separately",
+      "original unselected path and independent pristine path remain exact"
+    ]
+  },
+  "thermal": {
+    "cpu_limit_c": 100,
+    "peak_cpu_c": 78.0,
+    "guard_stops": []
+  },
+  "binaries": {
+    "test-row-reader": "9af43325d1b6a343de7051b60336ac87144f092923fea4ec486f650fa0d40583",
+    "test-row-bound-oracle": "7122bcdaf6f1c9f034598f0195a27e49459af4d25ca9db6f13eb33847a339241",
+    "test-row-pristine-oracle": "d9a463f127c06df2149897b48ec1fb0ab4de06a5c69b4678398528ecc47b1eb0"
+  },
+  "limitations": [
+    "CPU synthetic byte preparation only; no model forward or GPU use",
+    "Staging identity is caller-supplied; authoritative sequence epochs/restore/chunk binding in the adapter/core are still required",
+    "worker.c does not yet submit/select next-chunk plans or poll row completion",
+    "GPU numerical execution remains completed-return and controller state remains delegated",
+    "Prepared rows currently copy to the old pinned staging address; cost and model parity are unmeasured",
+    "Canonical PP timing must include the agreed preparation/exposed-wait scope without double-counting overlap",
+    "Three reader tickets do not change the resident reader thread count",
+    "Full provider rebuild, original Q2/UD continuation, cache/restore and C2/C4 parity/performance remain open",
+    "Frozen original Mini r9 binary and harness unchanged; no new remote job or admission"
+  ]
+}

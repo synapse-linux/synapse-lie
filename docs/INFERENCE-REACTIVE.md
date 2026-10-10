@@ -192,6 +192,24 @@ prove progress of the inference owner. The adapter currently preserves its
 single-gather interface and blocking wait. Live history is committed only by the
 existing call site; no speculative next-chunk plan is submitted yet.
 
+The subsequent [staging slice](development/validation/row-stage-host-2026-10-10.json)
+retains two copied row plans in C17, independently of executor scratch. It checks
+caller-supplied model/sequence/generation/revision/frontier keys and exact rows
+at claim. A discarded plan remains charged until its issued I/O retires. The
+private binding can copy an explicitly selected ready plan into the existing
+pinned executor buffer; required reads keep their own admission slot. This
+consumer is CPU-tested, but the shared owner has not yet supplied authoritative
+keys, next-chunk submissions or wakeup handling. Sequence changes must invalidate
+those keys before a stale plan can be selected.
+
+The owner integration must also preserve the canonical PP ledger: moving demand
+reads outside `lie_sequence_prefill` cannot silently remove their exposed wait
+from the reported prefill scope. Track prepared/consumed/discarded bytes and I/O
+wait separately, and do not add overlapping preparation and GPU intervals.
+The core and the planned phased corpus-walk probe must use the same timing
+contract. GPU execution remains synchronous until the separate R3 submission/
+completion boundary is qualified.
+
 The upstream implementation retains blocking `WaitRead()`/`FinishPrefetch()`
 joins. The current LIE `lie_sequence_prefill()` also returns after completion.
 Porting the reader alone can improve overlap inside that call, but the shared

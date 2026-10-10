@@ -26,8 +26,11 @@ policy, scheduling, state and metrics contracts.
 ### Work order and remaining gates
 
 1. **Finish the admitted Q2 task qualification and resolve existing failures.**
-   Original Mini Core-19 r9 is running with its frozen executable and stops at
-   the first failure. Premature EOS remains open. The optimized provider's C2
+   Original Mini Core-19 r9 is strongly closed: eight tasks passed, then
+   `headless-terminal` hit Harbor's 10,800-second agent deadline; ten tasks were
+   not attempted. Its frozen executable and original harness were unchanged.
+   The timeout traceback alone does not identify the underlying cause.
+   Premature EOS remains open. The optimized provider's C2
    output diverges from C1 at token index 22; C4 and dependent controls were not
    reached. A C1 Terminal Bench pass cannot close that parity gate. Keep the
    complete qualified Q2 optimization chain in every candidate composition.
@@ -51,7 +54,9 @@ policy, scheduling, state and metrics contracts.
    the [reactive plan](INFERENCE-REACTIVE.md#ordered-implementation-slices) and implement
    the completion boundary needed by G4 prefetch, with bounded buffer ownership.
    The [C17 row-preparation slice](development/validation/ngram-reader-host-2026-10-10.json)
-   now passes CPU parity/lifetime controls and is bound to the provider. Next:
+   now passes CPU parity/lifetime controls and is bound to the provider. A
+   [bounded staging owner](development/validation/row-stage-host-2026-10-10.json)
+   and explicit prepared-row consumer also pass CPU checks. Next:
    retain next-chunk plans through sequence changes and consume I/O/GPU
    completion in the shared owner without a blocking join.
    The inference owner remains one thread. An I/O pool may overlap reads with
@@ -59,7 +64,7 @@ policy, scheduling, state and metrics contracts.
    the asynchronous contract. The admitted synchronous path remains a reference.
 4. **Port numerical and state improvements selectively.** G5–G7 use narrow
    model/device operations under C17 ownership. Preserve the Q2 kernels and
-   qualify Q2 and UD-Q4 separately. CPU implementation can advance during r9;
+   qualify Q2 and UD-Q4 separately. CPU implementation can advance locally;
    original-weight, GPU and performance acceptance requires a subsequent
    coordinated window. Source-only work does not qualify a speedup.
 5. **Move the primary corpus-walk through the shared core.** Add a core probe
@@ -91,7 +96,7 @@ does not close original-model or performance gates.
 | G1 | Mid-conversation system/developer messages ([#449](https://github.com/gufo-org/gufo/pull/449)). | **Implemented locally; CPU/sanitizer controls pass.** Qwen selects stable leading-system order; Chat/Responses preserve late instructions, tool groups, reasoning and media indices. The pristine byte/refusal oracle passes 11,796 cases. Rebuilt original-model continuation remains open. |
 | G2 | Constrained tools in native model syntax ([#441](https://github.com/gufo-org/gufo/pull/441)); literal markers inside reasoning ([#361](https://github.com/gufo-org/gufo/pull/361)). | **Supported native generation is integrated and CPU-qualified.** Core admission, renderer and sampler share one C17 selector; full JSON constraints cover other strict schema shapes. Required/named non-strict calls constrain the envelope, retaining final argument checks. Literal/cache protection, reserved-marker handling, reasoning composition and JSON/SSE reconstruction pass host controls. Broader native shapes, escaped-NUL alignment, image literal protection and original-model continuation remain open. |
 | G3 | Sampling boundaries and faster penalty/vocabulary scans ([#332](https://github.com/gufo-org/gufo/pull/332), [#415](https://github.com/gufo-org/gufo/pull/415)). | **CPU implementation and parity controls pass.** `top_p=0`, ordered penalty scans and safe block skipping are implemented; wire doubles are checked before narrowing, standard nullable controls agree across APIs and errors name the parameter. Full distribution/draw/history/RNG witnesses match the reference in the shared domain; DRY, masks and tie tests pass. GPU penalty reduction and measured cost remain open. |
-| G4 | Next-chunk n-gram prefetch and selective reader wakeups ([#470](https://github.com/gufo-org/gufo/pull/470)). | **C17 planning, row I/O, selective wakeups and private binding pass CPU qualification.** Next implement the [reactive prefetch slice](INFERENCE-REACTIVE.md#next-chunk-prefetch-in-the-shared-core), with bounded memory, ready notifications and stale-state rejection. Measure exposed I/O waits and mixed-request latency; keep physical outputs unchanged. |
+| G4 | Next-chunk n-gram prefetch and selective reader wakeups ([#470](https://github.com/gufo-org/gufo/pull/470)). | **C17 planning, row I/O, selective wakeups, retained staging and its private consumer pass CPU qualification.** Next implement the [reactive prefetch slice](INFERENCE-REACTIVE.md#next-chunk-prefetch-in-the-shared-core), with bounded memory, ready notifications and stale-state rejection. Measure exposed I/O waits and mixed-request latency; keep physical outputs unchanged. |
 | G5 | Faster prefill projections/attention/indexer; AR final-layer pruning; chunk-boundary correction; mapped n-gram staging and GDN/SSM reductions ([#421](https://github.com/gufo-org/gufo/pull/421), [#463](https://github.com/gufo-org/gufo/pull/463), [#470](https://github.com/gufo-org/gufo/pull/470), [#485](https://github.com/gufo-org/gufo/pull/485)). | Preserve runtime `--prefill-chunk`. Correct dense/sparse boundaries before qualifying 4096-token chunks. Check full logits/IDs at boundaries and tails, restore and C1/C2/C4, then repeated matched PP/TG and memory. AR already exists in LIE; these optimize its execution. |
 | G6 | Reduced checkpoint copying and correct borrowed live frontiers ([#445](https://github.com/gufo-org/gufo/pull/445), [#476](https://github.com/gufo-org/gufo/pull/476)). | Audit equivalent lifetimes in LIE's own cache, then add asynchronous capture/borrowing where useful. Keep DS4-compatible state identity/serialization and optional SSD persistence; test cancellation, restore, eviction and buffer retirement. |
 | G7 | Seeded MTP replay, residual validity and catch-up boundaries ([#330](https://github.com/gufo-org/gufo/pull/330), [#485](https://github.com/gufo-org/gufo/pull/485)). | Extend owned state contracts for valid residuals, rewind and predictor catch-up. Qualify seeded RAM/SSD restart, rejection/rollback and AR/MTP transitions. The current AR-only task run cannot exercise this change. |

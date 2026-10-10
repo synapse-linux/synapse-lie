@@ -413,3 +413,14 @@ gufo_ngram.hpp translates private types and preserves the compatibility join.
 The pinned 8MiB encoded cache remains; main's 128MiB tuning is not imported.
 The provider's model/session/layer controller remains transitional C++/HIP.
 CPU fixture parity does not establish full-model numerical or performance parity.
+
+C17 prepared-row staging
+------------------------
+row_stage.c/.h implement first-party MIT reservation, immutable identity, claim
+and cancellation/retirement policy. The private ngram-reader recipe and
+NgramTable binding expose that owned staging without copying model forward or
+session control. Prepared F32 rows are copied into the pinned upstream staging
+address; existing numerical code and the retained Q2 recipe are unchanged.
+CPU synthetic oracles exercise the real private consumer and independent
+f783fedb control. Automatic core prefetch and GPU/performance acceptance remain
+open; this does not complete ownership of the model/session/executor.
