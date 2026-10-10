@@ -1,0 +1,33 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "run_id": "glm53-index-score-long-component-155-20261010-r1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "256208aeea472c9d0562dc5543051518e7174cf072c536cead6652ae17f16d43",
+  "cpu_limit_celsius": 98,
+  "timeout_seconds": 600,
+  "command": [
+    ".deps/glm53-index-score-long-component-r1/test_glm53_index_wmma_gpu",
+    "--score-long-component"
+  ],
+  "executable_sha256": "8d3f12016586046cc636c8761894c991169ad19a0ee7867a70b082b79b093e2a",
+  "environment": {},
+  "models": {},
+  "host_checks": [],
+  "scope": "Synthetic final 16-query original WMMA index scorer at canonical 128K and 256K shapes; nine device-event rates per shape; no original-model PP/TG",
+  "source": {
+    "cmake/glm53/CMakeLists.txt": "218b32306396a82c8670cc5ca3d8000caa09553c442aab02bfd941edf62877cc",
+    ".deps/glm53-index-score-long-component-r1/CMakeCache.txt": "3489c597df91466707dcf3fc949e86e770c57f8955ea989bc36f822e1c296169",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "src/models/glm53/index_scores_prefill.hip.inc": "3e9942fe00866258a9c888631a4c68fb715b18387a863f494c8ebd0056d2bad6",
+    "src/models/glm53/index_scores_wmma.hip.inc": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "927a20a194c0ee3ebb6bb5c9687494e9c7a470e5f00a7a0364c2be18ee162a8c",
+    "tools/run-glm53-gpu-155.py": "55165e046d734a2951ce47088069291937e65b989f04590b94af24c7b9800677"
+  }
+}
