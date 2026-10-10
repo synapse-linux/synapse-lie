@@ -2,6 +2,35 @@
 
 # Development progress
 
+## Native tool grammar construction and argument fixes — October 10, 2026
+
+G2 now has shared C17 APIs for model-declared envelopes and typed parameter
+blocks. The same schema frontend validates strict requirements, numeric and
+container constraints, string lengths/patterns/formats and finite values.
+Small objects permit any parameter order without duplicates. Larger objects
+retain bounded schema order. Unsupported shapes refuse explicitly; no loose
+schema fallback or HTTP/model-name switch is added.
+
+The delimiter-aware raw string predicate retains the existing Unicode/string
+policy in a fixed 24-byte state. It preserves literal quotes, backslashes and
+controls across token boundaries. A Qwen syntax declaration and an independent
+alternate-format fixture use the same construction code. These APIs are not
+yet selected by `lie_sequence_constrain`: the provider still uses the previous
+JSON tool grammar and guidance. Native output parser alignment for all reserved
+delimiter spellings, root references/unions and the provider's common format
+selection must be completed before changing that path.
+
+Integration fixtures also reproduced two existing output-parser bugs: a literal
+`<tool_call>` inside a string was refused, and a final CR was lost with LF
+framing. Both are corrected in the core, including append-only streamed JSON
+arguments. The original and isolated legacy-parser failures are retained.
+Eight core/schema/HTTP controls and two pristine/fallback provider comparisons
+pass ASan/UBSan/LeakSanitizer; the native test includes 245 injected allocation
+failures and exact value reconstruction at every UTF-8 split. See the
+[host receipt](development/validation/native-tool-grammar-host-2026-10-10.json)
+for actual commands, failures and limits. This is CPU qualification only.
+Original Mini r9 continues on its frozen executable and unmodified harness.
+
 ## Literal prompt content and cache continuation — October 10, 2026
 
 The default C17 Qwen text path now marks literal message, reasoning, tool-result,

@@ -7,6 +7,15 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- Native typed parameters, subset-order construction and envelope policy in
+  schema_frontend.c and grammar_composition.c follow independently fetched MIT
+  Gufo a41e88da229441f31b49cef5ea1cbfc5f2704dc3, json_constraint.cpp (PR441).
+  LIE retains exact supported schema validation and explicit unsupported-shape
+  refusals; the upstream loose/best-effort fallback is not imported. tool_syntax
+  is first-party declarative policy. The raw delimiter predicate independently
+  reuses the already attributed C17 quoted-string/Unicode state machine; it
+  consumes framing in a bounded state rather than copying the new C++ matcher.
+  Provider activation is separate. No DS4 or sibling source is imported.
 - Literal/framing segmentation in src/prompt.c follows EncodeRendered in
   src/models/qwen/chat_template.cpp at independently fetched official Gufo
   a41e88da229441f31b49cef5ea1cbfc5f2704dc3 (MIT). C17 owns range validation and

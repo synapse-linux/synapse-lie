@@ -2,6 +2,7 @@
 #ifndef LIE_GRAMMAR_COMPOSITION_H
 #define LIE_GRAMMAR_COMPOSITION_H
 #include "lie/grammar.h"
+#include "lie/tool_syntax.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -60,6 +61,17 @@ lie_composition_status lie_composition_tools(
   const lie_composition_description *, const lie_grammar_program *base,
   bool plain, const lie_composition_tool *, size_t tool_count,
   bool required, bool parallel, lie_grammar_composition **output);
+/* Native counterpart: arguments are native parameter programs, syntax is
+ * model data copied into the grammar. Names use lie_tool_name_valid. Required
+ * mode allows leading whitespace only; automatic mode permits prose before a
+ * call. After a call only whitespace or, when parallel=true, another complete
+ * call is permitted. Named selection is the caller's filtered tool list.
+ * No schema weakening, tokenization or model-family switch is performed. */
+lie_composition_status lie_composition_native_tools(
+  const lie_composition_description *, const lie_grammar_program *base,
+  bool plain, const lie_composition_tool *, size_t tool_count,
+  bool required, bool parallel, const lie_tool_syntax *,
+  lie_grammar_composition **output);
 /* The view borrows tables/origins until composition release. Its description
  * has no predicates/allocator context: the caller binds imported immutable
  * predicates then creates an independent runtime program. Output is unchanged

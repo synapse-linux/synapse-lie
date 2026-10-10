@@ -827,6 +827,50 @@ Existing engine/sampler/grammar/state/HTTP
 layouts, DS4 framing and reactive worker contracts remain unchanged. See
 [host validation](../development/validation/c17-composition-host-2026-10-06.json).
 
+### Native tool grammar construction
+
+`lie/tool_syntax.h` ABI 1 declares bounded model syntax independently of HTTP
+and provider types. Its eight nonempty delimiters are at most 64 bytes each;
+construction copies their bytes. `lie_qwen_tool_syntax()` supplies Qwen's data.
+The current contract describes one envelope per call; grouped envelopes and
+explicit string/type attributes need a further declaration rather than an
+implicit model-name condition. Native identifiers use the documented 128-byte
+ASCII subset.
+
+`lie_schema_frontend_compile_parameters()` reuses the existing schema validator
+and publication/lifetime contracts. It supports direct closed object roots with
+at most 128 directly typed properties; nested JSON values retain the existing
+schema language. Strict mode still requires every property. Up to ten fields
+permit any order without duplicates; larger objects retain schema order. Root
+references/unions/finite objects and directly untyped/union/reference parameters
+refuse. Raw strings retain Unicode, length, pattern, format and filtered
+enum/const constraints, intersected with the delimiter's representable language.
+Finite strings containing or overlapping the delimiter refuse. Other schemas
+requiring reserved delimiters must remain on a separately validated format;
+this compiler does not promise a general emptiness proof for that intersection.
+The retained prompt describes the original schema, not a replacement chat
+template. A failed construction must be retired; outputs publish atomically.
+
+`lie_lexeme_delimited_create()` adds immutable `LIE_LEXEME_RAW_STRING` without
+changing existing ABI layouts. It retains a quoted-string predicate's policy,
+copies a delimiter, and consumes literal UTF-8 plus the first complete delimiter.
+Its fixed 24-byte state holds the quoted-string state and pending delimiter
+length; quoted escapes are virtual input to the existing policy, never changes
+to argument text. Scalar limits count content only. DFA scratch and work limits
+remain in force. Canonicalization changes copied mask keys only. Predicates may
+outlive compiler/input storage through the existing retained table contract.
+
+`lie_composition_native_tools()` imports these native argument programs and
+model delimiters. Required mode permits only whitespace before a call;
+automatic mode permits preceding prose. After a call, only whitespace or an
+explicitly permitted parallel call is accepted. Filtering the tool list selects
+a named function. The normal reasoning composition wraps the result. Source
+programs/tables remain alive until their lexeme origins are retained; then the
+independent composition owns its tables and the caller owns its bound predicates.
+The existing JSON composition entry point is unchanged. These are construction
+APIs: the transitional provider has not switched its tool-generation mode.
+See [host controls and limits](../development/validation/native-tool-grammar-host-2026-10-10.json).
+
 `lie/grammar_cache.h` adds separate compiled-schema cache ABI 1: copied byte
 keys, bounded entries, opaque retained values and explicit release. Concurrent
 calls serialize internally; retain/copy callbacks run under the lock and release

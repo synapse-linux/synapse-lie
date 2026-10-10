@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 gufo contributors. */
-/* Attributed reasoning/tool composition port from official Gufo f783fedb. */
+/* Attributed reasoning/tool composition port from official Gufo f783fedb.
+ * Native envelope policy also follows independently pinned a41e88da (PR441),
+ * with model-declared syntax and unchanged strict schema validation. */
 #include "lie/grammar_composition.h"
 #include <stdlib.h>
 #include <string.h>
@@ -316,14 +318,33 @@ lie_composition_status lie_composition_reasoning_marker(const lie_composition_de
   }
   return seal(c, root, stop, base, out);
 }
-lie_composition_status lie_composition_tools(const lie_composition_description *d,
+static bool native_name_literal(lie_grammar_composition *c,
+    const lie_composition_tool *tool, const lie_tool_syntax *syntax, uint32_t *out) {
+  uint8_t bytes[LIE_TOOL_NAME_BYTES + 2 * LIE_TOOL_SYNTAX_BYTES];
+  size_t a = strlen(syntax->function_open), b = strlen(syntax->function_name_end);
+  memcpy(bytes, syntax->function_open, a); memcpy(bytes + a, tool->name, tool->name_bytes);
+  memcpy(bytes + a + tool->name_bytes, syntax->function_name_end, b);
+  return literal(c, bytes, a + tool->name_bytes + b, out);
+}
+static bool native_whitespace(lie_grammar_composition *c, uint32_t *out) {
+  uint8_t bits[32] = {0}; const char *ws = " \t\r\n";
+  for (size_t i = 0; ws[i]; ++i) bits[(unsigned char)ws[i] / 8] |= (uint8_t)(1u << (ws[i] % 8));
+  uint32_t symbol, rule_id = new_rule(c);
+  if (rule_id == NONE || !class_bits(c, bits, &symbol)) return false;
+  uint32_t pair[] = {symbol, rule_id};
+  if (!append(c, rule_id, NULL, 0) || !append(c, rule_id, pair, 2)) return false;
+  *out = rule_id; return true;
+}
+static lie_composition_status compose_tools(const lie_composition_description *d,
   const lie_grammar_program *base, bool plain, const lie_composition_tool *tools,
-  size_t count, bool required, bool parallel, lie_grammar_composition **out) {
+  size_t count, bool required, bool parallel, const lie_tool_syntax *syntax,
+  lie_grammar_composition **out) {
   if (!valid(d) || !base || !tools || !count || !out || count > d->max_sequences ||
       count > SIZE_MAX / sizeof(*tools)) return LIE_COMPOSITION_INVALID;
   if (count > d->max_work) return LIE_COMPOSITION_WORK_LIMIT;
   for (size_t i = 0; i < count; ++i)
-    if (!tools[i].arguments || (tools[i].name_bytes && !tools[i].name)) return LIE_COMPOSITION_INVALID;
+    if (!tools[i].arguments || (tools[i].name_bytes && !tools[i].name) ||
+        (syntax && !lie_tool_name_valid(tools[i].name, tools[i].name_bytes))) return LIE_COMPOSITION_INVALID;
   lie_grammar_description bd;
   if (lie_grammar_program_describe(base, &bd) != LIE_GRAMMAR_OK || bd.class_count < 256)
     return LIE_COMPOSITION_INVALID;
@@ -334,27 +355,39 @@ lie_composition_status lie_composition_tools(const lie_composition_description *
   lie_grammar_composition *c = create(d);
   if (!c) return LIE_COMPOSITION_RESOURCE;
   if (!spend(c, count)) goto refused;
-  uint32_t answer = 0, end = 0, prose = NONE, after = NONE, begin = 0;
-  if (!import(c, base, &answer) || !literal(c, (const uint8_t *)"}</tool_call>", 13, &end)) goto refused;
+  uint32_t answer = 0, end = 0, prose = NONE, after = NONE, begin = 0, ws = 0;
+  const char *start = syntax ? syntax->call_open : "<tool_call>";
+  const size_t start_bytes = strlen(start);
+  if (!import(c, base, &answer)) goto refused;
+  if (syntax) {
+    uint8_t close[2 * LIE_TOOL_SYNTAX_BYTES];
+    size_t a = strlen(syntax->function_close), b = strlen(syntax->call_close);
+    memcpy(close, syntax->function_close, a); memcpy(close + a, syntax->call_close, b);
+    if (!literal(c, close, a + b, &end) || !native_whitespace(c, &ws)) goto refused;
+  } else if (!literal(c, (const uint8_t *)"}</tool_call>", 13, &end)) goto refused;
   uint32_t calls = new_rule(c);
   if (calls == NONE) goto refused;
   if (plain) {
-    if (!marker(c, "<tool_call>", 11, calls, true, &prose)) goto refused;
+    if (!marker(c, start, start_bytes, calls, true, &prose)) goto refused;
     after = prose;
-    if (!parallel && !marker(c, "<tool_call>", 11, NONE, true, &after)) goto refused;
-  } else {
+    if (!syntax && !parallel && !marker(c, start, start_bytes, NONE, true, &after)) goto refused;
+  }
+  if (!plain || syntax) {
     after = new_rule(c);
-    if (after == NONE || !append(c, after, NULL, 0)) goto refused;
+    if (after == NONE || !append(c, after, syntax ? &ws : NULL, syntax ? 1 : 0)) goto refused;
     if (parallel) {
-      if (!literal(c, (const uint8_t *)"<tool_call>", 11, &begin)) goto refused;
-      uint32_t v[] = {begin, calls};
-      if (!append(c, after, v, 2)) goto refused;
+      if (!literal(c, (const uint8_t *)start, start_bytes, &begin)) goto refused;
+      uint32_t v[] = {ws, begin, calls};
+      if (!append(c, after, syntax ? v : v + 1, syntax ? 3 : 2)) goto refused;
     }
+  }
+  if (!plain) {
     if (!reserve(c, &c->imports, 1, d->max_rules)) goto refused;
     ((imported *)c->imports.data)[c->imports.count++] = (imported){base, answer};
   }
   for (size_t i = 0; i < count; ++i) {
-    if (!name_literal(c, tools + i, &begin)) goto refused;
+    if (!(syntax ? native_name_literal(c, tools + i, syntax, &begin)
+                 : name_literal(c, tools + i, &begin))) goto refused;
     uint32_t arguments = NONE;
     imported *entries = c->imports.data;
     for (size_t j = 0; j < c->imports.count; ++j) {
@@ -371,16 +404,29 @@ lie_composition_status lie_composition_tools(const lie_composition_description *
   }
   uint32_t root;
   if (plain && !required) begin = prose;
-  else if (!literal(c, (const uint8_t *)"<tool_call>", 11, &begin)) goto refused;
+  else if (!literal(c, (const uint8_t *)start, start_bytes, &begin)) goto refused;
   root = new_rule(c);
   if (root == NONE) goto refused;
   if (!required && !plain && !append(c, root, &answer, 1)) goto refused;
-  uint32_t v[] = {begin, calls};
-  if (!append(c, root, v, plain && !required ? 1 : 2)) goto refused;
+  uint32_t v[] = {ws, begin, calls};
+  if (!append(c, root, plain && !required ? &begin : syntax ? v : v + 1,
+              plain && !required ? 1 : syntax ? 3 : 2)) goto refused;
   return seal(c, root, !plain && !parallel, base, out);
 refused: {
   lie_composition_status rc = c->status; lie_composition_release(c); return rc;
 }}
+lie_composition_status lie_composition_tools(const lie_composition_description *d,
+  const lie_grammar_program *base, bool plain, const lie_composition_tool *tools,
+  size_t count, bool required, bool parallel, lie_grammar_composition **out) {
+  return compose_tools(d, base, plain, tools, count, required, parallel, NULL, out);
+}
+lie_composition_status lie_composition_native_tools(const lie_composition_description *d,
+  const lie_grammar_program *base, bool plain, const lie_composition_tool *tools,
+  size_t count, bool required, bool parallel, const lie_tool_syntax *syntax,
+  lie_grammar_composition **out) {
+  if (!lie_tool_syntax_valid(syntax)) return LIE_COMPOSITION_INVALID;
+  return compose_tools(d, base, plain, tools, count, required, parallel, syntax, out);
+}
 lie_composition_status lie_composition_describe(const lie_grammar_composition *c,
                                                lie_composition_view *out) {
   if (!c || !out || !c->tables) return LIE_COMPOSITION_INVALID;

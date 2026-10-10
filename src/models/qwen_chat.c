@@ -16,6 +16,14 @@ static const char guide[]=
     "<tool_call>{\"name\":\"function_name\",\"arguments\":{...}}</tool_call>. "
     "This replaces the XML function and parameter blocks described above. "
     "Arguments must satisfy the selected function's schema.";
+const lie_tool_syntax *lie_qwen_tool_syntax(void) {
+    static const lie_tool_syntax syntax = {
+        LIE_TOOL_SYNTAX_ABI, sizeof(lie_tool_syntax), "<tool_call>", "</tool_call>",
+        "\n<function=", ">\n", "</function>\n",
+        "<parameter=", ">\n", "\n</parameter>\n"
+    };
+    return &syntax;
+}
 static const char low_reasoning_instruction[] =
     "Reasoning effort is set to low. Keep your thinking brief and focused, "
     "moving directly to the conclusion without unnecessary elaboration.";

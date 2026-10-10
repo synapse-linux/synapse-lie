@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 /* Native orchestration of independently owned C17 schema/grammar modules.
- * Policy/order follows pinned MIT Gufo; no provider types or model forward. */
+ * Policy/order follows pinned MIT Gufo; no provider types or model forward.
+ * Native parameters follow independently pinned a41e88da (PR441), but retain
+ * exact supported constraints and explicit refusals instead of loose schemas. */
 #include "lie/schema_frontend.h"
 #include "lie/schema_body.h"
 #include "lie/schema_number.h"
@@ -17,6 +19,7 @@ struct lie_schema_frontend {
   lie_regex_program *unrestricted;
   const lie_json_value *root;
   bool strict;
+  const lie_tool_syntax *syntax;
   diagnostic *diagnostics;
   size_t error_bytes;
   lie_schema_frontend_error error;
@@ -290,8 +293,145 @@ static lie_schema_status visit(void *p, lie_schema_node n, size_t depth, uint32_
     lie_schema_compiler_builder(f->compiler), n, depth, access, out, &e);
   return rc ? remember(f, rc, e) : rc;
 }
+static lie_schema_status native_builder(lie_schema_frontend *f, lie_builder_status rc) {
+  if (!rc) return LIE_SCHEMA_OK;
+  return remember(f, rc == LIE_BUILDER_RESOURCE ? LIE_SCHEMA_RESOURCE : LIE_SCHEMA_INVALID,
+    (lie_schema_error){.message = "native tool grammar exceeds its construction budget"});
+}
+static const lie_json_value *field(const lie_json_value *v, const char *key) {
+  return lie_json_value_find(v, key, strlen(key));
+}
+static bool string_is(const lie_json_value *v, const char *text) {
+  size_t n = 0; const char *s = lie_json_value_string(v, &n);
+  return s && n == strlen(text) && !memcmp(s, text, n);
+}
+static lie_schema_status native_refuse(lie_schema_frontend *f, const char *message) {
+  return remember(f, LIE_SCHEMA_INVALID, (lie_schema_error){.message = message});
+}
+#define NATIVE_TRY(x) do { lie_schema_status native_rc_ = (x); if (native_rc_) return native_rc_; } while (0)
+static lie_schema_status native_literal(lie_schema_frontend *f, const char *s, size_t n, uint32_t *out) {
+  return native_builder(f, lie_builder_literal(lie_schema_compiler_builder(f->compiler),
+    (const uint8_t *)s, n, out));
+}
+static lie_schema_status native_sequence(lie_schema_frontend *f, const uint32_t *parts,
+    size_t n, uint32_t *out) {
+  return native_builder(f, lie_builder_sequence_make(lie_schema_compiler_builder(f->compiler), parts, n, out));
+}
+static bool ambiguous_value(const char *s, size_t n, const char *close, size_t length) {
+  /* Find the first delimiter in value+delimiter without an allocation. */
+  for (size_t i = 0; i < n; ++i) {
+    if ((uint8_t)s[i] != (uint8_t)close[0]) continue;
+    size_t j = 0;
+    while (j < length && (i + j < n ? s[i + j] : close[i + j - n]) == close[j]) ++j;
+    if (j == length) return true;
+  }
+  return false;
+}
+static lie_schema_status native_string(lie_schema_frontend *f,
+    const lie_json_value *schema, uint32_t *out) {
+  const char *close = f->syntax->parameter_close; const size_t bytes = strlen(close);
+  const lie_json_value *finite = field(schema, "enum"), *constant = field(schema, "const");
+  if (finite || constant) {
+    /* Normal Visit already validated the enum shape/type/budgets. Reuse its
+     * value checker to preserve pattern/length/format and const intersections. */
+    size_t count = finite ? lie_json_value_size(finite) : 1;
+    if (count > SIZE_MAX / sizeof(uint32_t)) return native_refuse(f, "native string enum is too large");
+    uint32_t *ids = count ? f->d.allocator.allocate(f->d.allocator.context, count * sizeof(*ids)) : NULL;
+    if (count && !ids) return remember(f, LIE_SCHEMA_RESOURCE, (lie_schema_error){.message = "native enum allocation failed"});
+    lie_schema_status rc = LIE_SCHEMA_OK; size_t used = 0;
+    for (size_t i = 0; !rc && i < count; ++i) {
+      const lie_json_value *v = finite ? lie_json_value_at(finite, false, i) : constant;
+      size_t n = 0; const char *text = lie_json_value_string(v, &n);
+      if (!text) continue;
+      if (constant) {
+        size_t cn = 0; const char *cs = lie_json_value_string(constant, &cn);
+        if (!cs || cn != n || memcmp(cs, text, n)) continue;
+      }
+      bool accepted = false; rc = accept(f, schema, v, &accepted);
+      if (rc || !accepted) continue;
+      if (ambiguous_value(text, n, close, bytes)) {
+        rc = native_refuse(f, "native tool string contains its reserved delimiter"); break;
+      }
+      uint32_t parts[2];
+      rc = native_literal(f, text, n, parts);
+      if (!rc) rc = native_literal(f, close, bytes, parts + 1);
+      if (!rc) rc = native_sequence(f, parts, 2, ids + used);
+      if (!rc) ++used;
+    }
+    if (!rc) rc = native_builder(f, lie_builder_alternatives(
+      lie_schema_compiler_builder(f->compiler), ids, used, out));
+    if (ids) f->d.allocator.release(f->d.allocator.context, ids);
+    return rc;
+  }
+  lie_grammar_lexeme *quoted = NULL, *raw = NULL;
+  NATIVE_TRY(string_predicate(f, schema, &quoted));
+  lie_schema_status rc = predicate_status(f, lie_lexeme_delimited_create(
+    &f->d.strings.lexeme, quoted, (const uint8_t *)close, bytes, &raw));
+  lie_lexeme_release(quoted);
+  return rc ? rc : register_predicate(f, raw, out);
+}
+static lie_schema_status native_parameters(lie_schema_frontend *f,
+    const lie_json_value *schema, uint32_t *out) {
+  const lie_json_value *properties = field(schema, "properties"), *required = field(schema, "required");
+  if (!string_is(field(schema, "type"), "object") ||
+      (properties && lie_json_value_type(properties) != LIE_JSON_VALUE_OBJECT) || field(schema, "$ref") ||
+      field(schema, "anyOf") || field(schema, "oneOf") || field(schema, "allOf") ||
+      field(schema, "const") || field(schema, "enum"))
+    return native_refuse(f, "native tool parameters require a direct closed object schema");
+  const size_t count = lie_json_value_size(properties);
+  if (count > 128) return native_refuse(f, "native tool parameter limit is 128");
+  uint32_t members[128]; bool mandatory[128] = {0};
+  lie_grammar_builder *b = lie_schema_compiler_builder(f->compiler);
+  for (size_t i = 0; i < count; ++i) {
+    const lie_json_value *property = lie_json_value_at(properties, true, i);
+    size_t bytes = 0; const char *name = lie_json_value_key(property, &bytes);
+    if (!lie_tool_name_valid((const uint8_t *)name, bytes))
+      return native_refuse(f, "native tool parameter name is not representable");
+    const lie_json_value *type = field(property, "type");
+    if (lie_json_value_type(type) != LIE_JSON_VALUE_STRING || field(property, "$ref") ||
+        field(property, "anyOf") || field(property, "oneOf") || field(property, "allOf"))
+      return native_refuse(f, "native tool parameters require directly typed values");
+    for (size_t j = 0; j < lie_json_value_size(required); ++j) {
+      const lie_json_value *value = lie_json_value_at(required, false, j);
+      size_t n = 0; const char *s = lie_json_value_string(value, &n);
+      mandatory[i] |= s && n == bytes && !memcmp(s, name, n);
+    }
+    uint32_t parts[5]; size_t n = 4;
+    NATIVE_TRY(native_literal(f, f->syntax->parameter_open, strlen(f->syntax->parameter_open), parts));
+    NATIVE_TRY(native_literal(f, name, bytes, parts + 1));
+    NATIVE_TRY(native_literal(f, f->syntax->parameter_name_end, strlen(f->syntax->parameter_name_end), parts + 2));
+    if (string_is(type, "string")) NATIVE_TRY(native_string(f, property, parts + 3));
+    else {
+      NATIVE_TRY(visit(f, property, 1, parts + 3));
+      NATIVE_TRY(native_literal(f, f->syntax->parameter_close, strlen(f->syntax->parameter_close), parts + 4));
+      ++n;
+    }
+    NATIVE_TRY(native_sequence(f, parts, n, members + i));
+  }
+  if (count > 10) {
+    for (size_t i = 0; i < count; ++i)
+      if (!mandatory[i]) NATIVE_TRY(native_builder(f, lie_builder_optional(b, members[i], members + i)));
+    return native_sequence(f, members, count, out);
+  }
+  uint32_t suffix[1024]; const unsigned states = 1u << count;
+  for (unsigned used = states; used-- > 0;) {
+    uint32_t pairs[10][2]; lie_builder_sequence choices[11]; size_t n = 0; bool complete = true;
+    for (size_t i = 0; i < count; ++i) {
+      if (used & (1u << i)) continue;
+      complete &= !mandatory[i];
+      pairs[n][0] = members[i]; pairs[n][1] = suffix[used | (1u << i)];
+      choices[n] = (lie_builder_sequence){pairs[n], 2}; ++n;
+    }
+    if (complete) choices[n++] = (lie_builder_sequence){NULL, 0};
+    NATIVE_TRY(native_builder(f, lie_builder_new(b, choices, n, suffix + used)));
+  }
+  *out = suffix[0]; return LIE_SCHEMA_OK;
+}
+#undef NATIVE_TRY
 static lie_schema_status root_visit(void *p, lie_schema_node n, size_t depth, uint32_t *out, lie_schema_error *e) {
   lie_schema_status rc = visit(p, n, depth, out);
+  lie_schema_frontend *f = p;
+  if (!rc && f->syntax) rc = native_parameters(f, n, out);
   if (e) *e = rc ? ((lie_schema_frontend *)p)->error.schema_error : (lie_schema_error){0};
   return rc;
 }
@@ -368,6 +508,16 @@ lie_schema_frontend_status lie_schema_frontend_compile(lie_schema_frontend *f,
   f->phase = LIE_FRONTEND_PUBLISHED;
   if (error) *error = (lie_schema_frontend_error){0};
   return LIE_FRONTEND_OK;
+}
+lie_schema_frontend_status lie_schema_frontend_compile_parameters(lie_schema_frontend *f,
+    const lie_json_value *schema, bool strict, const lie_tool_syntax *syntax,
+    lie_schema_frontend_output *out, lie_schema_frontend_error *error) {
+  if (error) *error = (lie_schema_frontend_error){0};
+  if (!f || !schema || !out || !lie_tool_syntax_valid(syntax)) return LIE_FRONTEND_INVALID;
+  if (f->phase != LIE_FRONTEND_NEW) return LIE_FRONTEND_PHASE;
+  f->syntax = syntax;
+  lie_schema_frontend_status rc = lie_schema_frontend_compile(f, schema, strict, false, out, error);
+  f->syntax = NULL; return rc;
 }
 void lie_schema_frontend_describe(const lie_schema_frontend *f, lie_schema_frontend_info *out) {
   if (!out) return;

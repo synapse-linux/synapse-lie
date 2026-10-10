@@ -3,6 +3,7 @@
 #define LIE_QWEN_CHAT_H
 #include "lie/executor.h"
 #include "lie/prompt.h"
+#include "lie/tool_syntax.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -15,6 +16,9 @@ void lie_qwen_chat_options_init(lie_qwen_chat_options *);
  * tokenize this exact text; the core consumes their complete physical IDs. */
 const char *lie_qwen_reasoning_close_text(void);
 const lie_reasoning_format *lie_qwen_reasoning_format(void);
+/* Declared native syntax for the shared grammar compiler. Publishing it does
+ * not switch the transitional provider's constrained-generation mode. */
+const lie_tool_syntax *lie_qwen_tool_syntax(void);
 /* Native Qwen text rendering with explicit reasoning and history controls.
  * Normalized messages/tools are borrowed, unchanged and bounded independently
  * of transport. System messages are stably hoisted before tool correlation;

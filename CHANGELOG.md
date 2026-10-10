@@ -7,6 +7,12 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Preserve literal tool/function tags inside native arguments and a final CR
+  with LF framing. Complete parsing and streamed argument fragments now agree;
+  the parameter's closing delimiter remains reserved.
+- Add shared C17 construction APIs for model-declared tool envelopes and typed
+  parameters, preserving strict schema validation. Provider activation and
+  original-model qualification remain separate work.
 - Keep literal token spellings in messages, reasoning history and tools separate
   from model control tokens in the default C17 text path. Ordinary prompts keep
   their existing BPE boundaries; no new runtime flag is required.

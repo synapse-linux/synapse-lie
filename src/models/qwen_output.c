@@ -314,6 +314,10 @@ bool lie_output_parse(const lie_output_policy *policy, const char *text,
         if (count >= LIE_CHAT_MAX_ARGUMENTS ||
             !tag(&cursor, "<parameter=", key))
           goto fail;
+        /* tag consumed at most one framing newline. With LF framing, a CR
+         * immediately before the final LF belongs to the literal argument.
+         * Retain historical CRLF trimming for CRLF/unframed openings. */
+        const bool crlf_frame = cursor[-1] != '\n' || cursor[-2] == '\r';
         for (size_t i = 0; i < count; ++i)
           if (!strcmp(keys[i], key))
             goto fail;
@@ -324,7 +328,7 @@ bool lie_output_parse(const lie_output_policy *policy, const char *text,
         size_t n = (size_t)(end - cursor);
         if (n && cursor[n - 1] == '\n') {
           --n;
-          if (n && cursor[n - 1] == '\r')
+          if (crlf_frame && n && cursor[n - 1] == '\r')
             --n;
         }
         char *raw = strndup(cursor, n);
@@ -332,10 +336,8 @@ bool lie_output_parse(const lie_output_policy *policy, const char *text,
           why = "allocation_failed";
           goto fail;
         }
-        if (marker(raw)) {
-          free(raw);
-          goto fail;
-        }
+        /* Inside a parameter, other envelope markers are literal argument
+         * content. Only this parameter's closing delimiter ends the value. */
         const oj_node *s = oj_field(props, key);
         char *value = NULL;
         if (oj_type_is(s, "string") &&
@@ -611,6 +613,7 @@ bool lie_output_preview(const lie_output_policy *p, const char *text,
       char key[129];
       if (count >= LIE_CHAT_MAX_ARGUMENTS || !tag(&cursor, "<parameter=", key))
         break;
+      const bool crlf_frame = cursor[-1] != '\n' || cursor[-2] == '\r';
       bool duplicate = false;
       for (size_t i = 0; i < count; ++i)
         duplicate |= !strcmp(keys[i], key);
@@ -635,9 +638,9 @@ bool lie_output_preview(const lie_output_policy *p, const char *text,
       }
       if (n && cursor[n - 1] == '\n') {
         --n;
-        if (n && cursor[n - 1] == '\r')
+        if (crlf_frame && n && cursor[n - 1] == '\r')
           --n;
-      } else if (!end && n && cursor[n - 1] == '\r')
+      } else if (crlf_frame && !end && n && cursor[n - 1] == '\r')
         --n;
       const oj_node *s = oj_field(props, key);
       bool string = oj_type_is(s, "string"), nullable = oj_type_is(s, "null");

@@ -13,7 +13,10 @@ typedef enum {
   LIE_LEXEME_STRING_PHASE, LIE_LEXEME_STRING_EMPTY_LENGTH,
   LIE_LEXEME_STRING_EMPTY_PATTERN, LIE_LEXEME_SEALED
 } lie_lexeme_status;
-typedef enum { LIE_LEXEME_WHITESPACE, LIE_LEXEME_NUMBER, LIE_LEXEME_STRING } lie_lexeme_kind;
+typedef enum { LIE_LEXEME_WHITESPACE, LIE_LEXEME_NUMBER, LIE_LEXEME_STRING,
+  LIE_LEXEME_RAW_STRING } lie_lexeme_kind;
+#define LIE_LEXEME_DELIMITER_BYTES 64u
+#define LIE_LEXEME_RAW_STATE_BYTES (LIE_STRING_STATE_BYTES + 4u)
 typedef struct lie_grammar_lexeme lie_grammar_lexeme;
 typedef struct lie_lexeme_table lie_lexeme_table;
 typedef struct {
@@ -26,6 +29,18 @@ void lie_lexeme_description_init(lie_lexeme_description *);
 lie_lexeme_status lie_lexeme_whitespace_create(const lie_lexeme_description *, lie_grammar_lexeme **);
 lie_lexeme_status lie_lexeme_number_create(const lie_lexeme_description *, const lie_number_policy *, lie_grammar_lexeme **);
 lie_lexeme_status lie_lexeme_string_create(const lie_lexeme_description *, const lie_string_policy *, lie_grammar_lexeme **);
+/* Raw UTF-8 text followed by an exact, consumed delimiter (1..64 bytes).
+ * Retains the quoted string's immutable policy and copies the delimiter.
+ * Quotes, backslashes and controls in content are literal, never JSON escapes.
+ * The first complete delimiter ends the value. A partial delimiter is held in
+ * the fixed 24-byte state, including across vocabulary-token boundaries;
+ * mismatches return its literal bytes to the SAME Unicode/schema predicate.
+ * Empty values still require the full delimiter. No text-sized allocation;
+ * underlying DFA queries retain their existing scratch/work-budget contract.
+ * Refusals preserve output; incompatible predicates are INVALID. */
+lie_lexeme_status lie_lexeme_delimited_create(const lie_lexeme_description *,
+  const lie_grammar_lexeme *quoted, const uint8_t *delimiter, size_t bytes,
+  lie_grammar_lexeme **);
 bool lie_lexeme_retain(const lie_grammar_lexeme *);
 void lie_lexeme_release(lie_grammar_lexeme *);
 lie_lexeme_kind lie_lexeme_type(const lie_grammar_lexeme *);
