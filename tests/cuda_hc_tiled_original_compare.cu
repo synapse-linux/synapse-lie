@@ -14,8 +14,8 @@
 #include <vector>
 
 namespace {
-// The retained NX37 original cubin has N=320 (verified from PTX stride 6400
-// bytes per ten-group slice); it is the no-inject specialization.
+// The pinned row-1 and row-5 cubins have N=320, no-inject and distinct
+// Triton JIT specializations for M. Both must match the runtime row count.
 constexpr unsigned D=2560,S=4,K=D*S,N=320,KG=K/32,SK=32;
 void runtime(cudaError_t code,const char *where) {
     if(code!=cudaSuccess) {std::fprintf(stderr,"%s: %s\n",where,cudaGetErrorString(code));std::exit(2);}
@@ -83,20 +83,28 @@ int one(CUfunction original,unsigned rows,const char *mode) {
     lie_hc_tiled::down<false,false><<<dim3(1,(N+63)/64,SK),128,0,stream>>>(a,nullptr);
     runtime(cudaGetLastError(),"native launch");runtime(cudaStreamSynchronize(stream),"native completion");
     auto native_normed=download(dn,normed.size());auto native_partial=download(do_,partial.size());
-    runtime(cudaMemcpy(dn,normed.data(),normed.size()*sizeof(normed[0]),cudaMemcpyHostToDevice),"reset NORMED");
-    runtime(cudaMemcpy(do_,partial.data(),partial.size()*sizeof(partial[0]),cudaMemcpyHostToDevice),"reset PARTIAL");
-    runtime(cudaDeviceSynchronize(),"complete reset copies");
     void *none=nullptr,*out=nullptr;unsigned count=rows;float eps=a.epsilon;
     void *args[]={&dh,&dp,&ds,&dn,&dw,&dsc,&db,&out,&do_,&count,&eps,&none,&none};
-    driver(cuLaunchKernel(original,1,(N+63)/64,SK,128,1,1,12800,(CUstream)stream,args,nullptr),"original launch");
-    runtime(cudaStreamSynchronize(stream),"original completion");
-    auto original_normed=download(dn,normed.size());auto original_partial=download(do_,partial.size());
-    if(rows==1 && !std::strcmp(mode,"bias-only"))
-        for(unsigned slice=0;slice<SK;++slice)
-            std::fprintf(stderr,"slice=%u normed=0x%x native_partial=0x%x original_partial=0x%x\n",
-                slice,(unsigned)original_normed[slice*320],native_partial[slice*N],original_partial[slice*N]);
+    std::vector<uint16_t> original_normed;
+    std::vector<uint32_t> original_partial,previous_partial;
+    bool stable=true;
+    for(unsigned repetition=0;repetition<3;++repetition) {
+        runtime(cudaMemcpyAsync(dn,normed.data(),normed.size()*sizeof(normed[0]),
+            cudaMemcpyHostToDevice,stream),"reset NORMED on original stream");
+        runtime(cudaMemcpyAsync(do_,partial.data(),partial.size()*sizeof(partial[0]),
+            cudaMemcpyHostToDevice,stream),"reset PARTIAL on original stream");
+        driver(cuLaunchKernel(original,1,(N+63)/64,SK,128,1,1,12800,(CUstream)stream,args,nullptr),"original launch");
+        runtime(cudaStreamSynchronize(stream),"original completion");
+        original_normed=download(dn,normed.size());original_partial=download(do_,partial.size());
+        unsigned zero=0;for(uint32_t bit:original_partial)zero+=(bit==0);
+        std::fprintf(stderr,"mode=%s rows=%u original repetition=%u zero_partials=%u\n",
+            mode,rows,repetition,zero);
+        if(repetition)stable &= equal(previous_partial,original_partial,"original repeat F32 bits",rows);
+        previous_partial=original_partial;
+    }
     bool ok=equal(native_normed,original_normed,"NORMED BF16",rows) &&
         equal(native_partial,original_partial,"PARTIAL F32 bits",rows);
+    ok &= stable;
     std::printf("mode=%s rows=%u normed=%zu partial=%zu exact=%s\n",mode,rows,normed.size(),partial.size(),ok?"true":"false");
     runtime(cudaStreamDestroy(stream),"destroy stream");
     runtime(cudaFree(dh),"free H");runtime(cudaFree(dp),"free PSS");runtime(cudaFree(ds),"free SCALE");
@@ -105,20 +113,28 @@ int one(CUfunction original,unsigned rows,const char *mode) {
     return ok?0:1;
 }
 }
+CUfunction load_original(const char *path,CUmodule *module,std::string *image) {
+    std::ifstream source(path,std::ios::binary);
+    if(!source) {std::perror(path);std::exit(2);}
+    *image=std::string(std::istreambuf_iterator<char>{source},{});
+    if(image->empty()) {std::fprintf(stderr,"Pinned HC-down cubin is empty: %s\n",path);std::exit(2);}
+    driver(cuModuleLoadDataEx(module,image->data(),0,nullptr,nullptr),"load pinned cubin");
+    CUfunction original;
+    driver(cuModuleGetFunction(&original,*module,"_qmm_hcdown"),"lookup pinned HC down");
+    return original;
+}
 int main(int argc,char **argv) {
-    if(argc!=2) {std::fprintf(stderr,"Usage: %s PINNED_HCDOWN_CUBIN\n",argv[0]);return 2;}
-    std::ifstream source(argv[1],std::ios::binary);
-    if(!source) {std::perror(argv[1]);return 2;}
-    std::string image(std::istreambuf_iterator<char>{source},{});
-    if(image.empty()) {std::fprintf(stderr,"Pinned HC-down cubin is empty\n");return 2;}
+    if(argc!=3) {std::fprintf(stderr,"Usage: %s PINNED_ROW1_CUBIN PINNED_ROW5_CUBIN\n",argv[0]);return 2;}
     runtime(cudaFree(nullptr),"CUDA context");driver(cuInit(0),"driver init");
-    CUmodule module;CUfunction original;
-    driver(cuModuleLoadDataEx(&module,image.data(),0,nullptr,nullptr),"load pinned cubin");
-    driver(cuModuleGetFunction(&original,module,"_qmm_hcdown"),"lookup pinned HC down");
+    CUmodule module1,module5;std::string image1,image5;
+    CUfunction original1=load_original(argv[1],&module1,&image1);
+    CUfunction original5=load_original(argv[2],&module5,&image5);
     int result=0;
     for(const char *mode:{"bias-only","dot-only","combined"}) {
-        result|=one(original,1,mode);
-        result|=one(original,5,mode);
+        result|=one(original1,1,mode);
+        result|=one(original5,5,mode);
     }
-    driver(cuModuleUnload(module),"unload pinned cubin");return result;
+    driver(cuModuleUnload(module1),"unload pinned row-1 cubin");
+    driver(cuModuleUnload(module5),"unload pinned row-5 cubin");
+    return result;
 }
