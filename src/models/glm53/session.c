@@ -20,6 +20,9 @@
 #ifndef LIE_GLM53_BATCH_PREFILL
 #define LIE_GLM53_BATCH_PREFILL 0
 #endif
+#ifndef LIE_GLM53_PREFILL_CHUNK4096
+#define LIE_GLM53_PREFILL_CHUNK4096 0
+#endif
 #ifndef LIE_GLM53_KYOJIN_KDA
 #define LIE_GLM53_KYOJIN_KDA 0
 #endif
@@ -196,7 +199,9 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
     ALLOC(route_logits,288*4);ALLOC(route_ids,8*4);ALLOC(route_weights,8*4);ALLOC(logits,154880*4);
     if(LIE_GLM53_QWEN_PROJECTIONS)ALLOC(qwen_scratch,16384/32*36+4);
 #if LIE_GLM53_BATCH_PREFILL
-    if(status==LIE_OK)status=lie_glm53_batch_plan_make(context,context<2048?context:2048,&s->batch_plan,e);
+    if(status==LIE_OK)status=lie_glm53_batch_plan_make(context,
+        context<(LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u)?context:
+        (LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u),&s->batch_plan,e);
     for(unsigned i=0;status==LIE_OK && i<GB_BUFFERS;++i)
         status=allocate(s,&s->batch[i],s->batch_plan.bytes[i],e);
     if(status==LIE_OK) {

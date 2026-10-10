@@ -3,7 +3,7 @@
 #include <stdio.h>
 lie_status lie_glm53_kda_chunk_make(uint32_t heads,uint32_t tokens,
     lie_glm53_kda_chunk_plan *out,lie_error *e) {
-    if(!out || !heads || heads>64 || !tokens || tokens>2048) {
+    if(!out || !heads || heads>64 || !tokens || tokens>4096) {
         if(e)snprintf(e->message,sizeof(e->message),"Invalid Flash chunk KDA geometry");
         return LIE_INVALID;
     }

@@ -1,0 +1,72 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-prefill-chunk4096.v1",
+  "date": "2026-10-10",
+  "branch": "feature/glm53-dsa-decode-split",
+  "base_commit": "84f3f60b271de4de6db7c62bfbbd0b97033e4db1",
+  "source_pin": "Kyojin 9b43d671640f227277dad68002679f9857aba336",
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "option": {
+    "LIE_GLM53_PREFILL_CHUNK4096": true,
+    "generic_default": false,
+    "dispatch": "outer layer-wise prefill graph capacity 4096; dense MHA prefix remains 2048"
+  },
+  "commands": [
+    {
+      "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/glm53-kyojin-chunk4096-r1 -DCMAKE_BUILD_TYPE=Release -DLIE_GLM53_BENCH=ON -DLIE_GLM53_PREFILL_CHUNK4096=ON",
+      "exit": 0
+    },
+    {
+      "command": "cmake --build /tmp/glm53-kyojin-chunk4096-r1 --target test_glm53_batch_layout synapse-lie-bench -j4",
+      "exit": 2,
+      "result": "Initial configure did not enable BUILD_TESTING, so target test_glm53_batch_layout did not exist."
+    },
+    {
+      "command": "cmake -S cmake/glm53 -B /tmp/glm53-kyojin-chunk4096-r1 -DBUILD_TESTING=ON && cmake --build /tmp/glm53-kyojin-chunk4096-r1 --target test_glm53_batch_layout synapse-lie-bench -j4",
+      "exit": 0,
+      "result": "C17 planner test and full HIP synapse-lie-bench compiled and linked."
+    },
+    {
+      "command": "ctest --test-dir /tmp/glm53-kyojin-chunk4096-r1 -R '^glm53_batch_layout$' --output-on-failure",
+      "exit": 8,
+      "result": "Fixture exposed an obsolete invalid-input assertion at 2049 rows; assertion was updated to reject 4097 rows."
+    },
+    {
+      "command": "cmake --build /tmp/glm53-kyojin-chunk4096-r1 --target test_glm53_batch_layout -j4 && ctest --test-dir /tmp/glm53-kyojin-chunk4096-r1 -R '^glm53_batch_layout$' --output-on-failure",
+      "exit": 0,
+      "result": "1/1 CTest passed; fixture reports 6410 checks, including 4096-row planner and KDA workspace geometry."
+    },
+    {
+      "command": "cmake -S cmake/glm53 -B /tmp/glm53-chunk4096-generic-r1 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DLIE_GLM53_HIP=OFF && cmake --build /tmp/glm53-chunk4096-generic-r1 --target test_glm53_batch_layout -j4 && ctest --test-dir /tmp/glm53-chunk4096-generic-r1 -R '^glm53_batch_layout$' --output-on-failure",
+      "exit": 0,
+      "result": "Generic C-only planner/layout passes 1/1 with 6165 checks; the 1M-context 4096-row case is omitted because untiled score backing exceeds the per-buffer limit."
+    },
+    {
+      "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/glm53-kyojin-chunk4096-off-r1 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DLIE_GLM53_PREFILL_CHUNK4096=OFF && cmake --build /tmp/glm53-kyojin-chunk4096-off-r1 --target synapse-lie-bench -j4",
+      "exit": 0,
+      "result": "Full HIP fallback composition compiles with LIE_GLM53_PREFILL_CHUNK4096=OFF; the generic 2048-row mode remains buildable."
+    },
+    {
+      "command": "ctest --test-dir /tmp/glm53-kyojin-chunk4096-r1 -R 'glm53_(batch_layout|batch_graph|session_lifetime|executor_contract)$' --output-on-failure",
+      "exit": 8,
+      "result": "Batch layout passed; session lifetime and batch graph executables were not built, and executor contract executable was missing."
+    },
+    {
+      "command": "cmake --build /tmp/glm53-kyojin-chunk4096-r1 --target test_glm53_session_lifetime test_glm53_executor_contract test_glm53_batch_graph -j4",
+      "exit": 2,
+      "result": "CPU session fixture link failed on lie_glm53_gpu_hc_fused_prefill, lie_glm53_gpu_hc_apply_fused_prefill and lie_glm53_gpu_dsa_verify_batch; these HIP symbols are not linked by the fixture target."
+    },
+    {
+      "command": "/tmp/glm53-kyojin-chunk4096-r1/synapse-lie-bench --build-info",
+      "exit": 0,
+      "result": "Build identity only. It reports the benchmark's fixed prefill_chunk 2048; no model was opened."
+    }
+  ],
+  "executable_sha256": "bfe9db0041b2bfa6065da268cbbd4660439ca561c90bcfffa4ebd492f62fde77",
+  "fallback_executable_sha256": "dafaa6c10c045b072b9753d9f0785f4db6b398a7330e730fbfd34756fe23fe68",
+  "limitations": [
+    "The direct benchmark loop and build-info remain fixed at 2048 rows; no 4096-row model request has been measured.",
+    "No model was loaded and no GPU kernel was executed.",
+    "No GPU memory-fit, output, quality, or performance evidence exists for a 4096-row request.",
+    "CPU session-lifetime and batch-graph fixture targets omit HIP definitions required by the existing MTP DSA verification path."
+  ]
+}

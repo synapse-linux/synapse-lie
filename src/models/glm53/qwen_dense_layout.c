@@ -6,7 +6,7 @@
 #endif
 lie_status lie_glm53_dense_plan_make(uint32_t k,uint32_t m,uint32_t n,
     lie_glm53_dense_plan *out,lie_error *e) {
-    if(!out || !k || k>16384 || k%32 || !m || m>154880 || m%4 || !n || n>2048) {
+    if(!out || !k || k>16384 || k%32 || !m || m>154880 || m%4 || !n || n>4096) {
         if(e)snprintf(e->message,sizeof(e->message),"Invalid Flash Q8 dense geometry");
         return LIE_INVALID;
     }

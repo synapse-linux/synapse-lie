@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 int lie_glm53_latent_prefill_eligible(uint32_t position,uint32_t tokens) {
-    return tokens>16 && tokens<=2048 && position<=1048576-tokens &&
+    return tokens>16 && tokens<=4096 && position<=1048576-tokens &&
         position+tokens>2048;
 }
 lie_status lie_glm53_latent_prefill_plan_make(uint32_t position,uint32_t tokens,

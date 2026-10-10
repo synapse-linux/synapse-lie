@@ -11,7 +11,7 @@ static size_t reserve(size_t *cursor,size_t bytes) {
 }
 lie_status lie_glm53_routed_plan_make(uint32_t t,uint32_t h,uint32_t f,
     uint32_t e,uint32_t s,lie_glm53_routed_plan *out,lie_error *error) {
-    if(!out || !t || t>2048 || !h || h>16384 || h%256 || !f ||
+    if(!out || !t || t>4096 || !h || h>16384 || h%256 || !f ||
        f>8192 || f%256 || e<2 || e>288 || !s || s>8 || s>e) {
         if(error)snprintf(error->message,sizeof(error->message),
             "Invalid Flash compact expert geometry");

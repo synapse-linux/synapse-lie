@@ -908,3 +908,25 @@ hashes were collected, independent strong closures passed, and the `.155`
 lease was released after each. The first failed control attempt did not start a
 child and is retained but excluded. No `.157` use. See the
 [full result record](../config/glm53-q8-wide-i8-bk4-155-20261010-r1-results.json).
+
+## Kyojin 4096-row outer prefill chunk
+
+Added default-OFF `LIE_GLM53_PREFILL_CHUNK4096`, enabled by the named Kyojin
+candidate. It raises the session's outer batch capacity from 2048 to 4096 and
+widens the C17 workspace, routed/MMQ, dense projection, index, latent-prefill,
+KDA and matrix-launch bounds used by that graph. Dense MHA's 2048-token prefix
+remains a distinct phase and is unchanged. The batch planner fixture exercises
+4096 rows, including routed, score-tile, latent and KDA workspace geometry.
+The generic/default profile still allocates a 2048-row batch.
+
+The full Kyojin HIP benchmark target compiled and linked offline, and the C17
+batch-layout CTest passed with 6,410 checks; the generic C-only planner also
+passes with 6,165 checks, and the full HIP fallback build succeeds with the
+new option OFF. CPU session-lifetime and batch-
+graph fixtures did not link: their fixture targets omit HIP definitions
+referenced by the existing MTP DSA verification path. Build-info and the
+direct benchmark loop still report/use 2048-token chunks, so no 4096-row model
+request has been measured. There is no GPU execution, model output, memory-fit
+proof or performance result. Treat this as a compiled source import only. The
+exact build, binary hash, failed commands and limitations are in
+[`evidence/glm53-kyojin-prefill-chunk4096-r1/build.json`](../evidence/glm53-kyojin-prefill-chunk4096-r1/build.json).

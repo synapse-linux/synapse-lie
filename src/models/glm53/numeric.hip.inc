@@ -199,7 +199,7 @@ extern "C" lie_status lie_glm53_gpu_concat_batch(lie_glm53_gpu *g,
     lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
     size_t row=(size_t)width*4,input=(size_t)tokens*row;
-    if(!width || width>4096 || !tokens || tokens>2048 ||
+    if(!width || width>4096 || !tokens || tokens>4096 ||
        !has(g,out,input*2,true) || !has(g,first,input) || !has(g,second,input) ||
        overlaps(out,first) || overlaps(out,second) || overlaps(first,second))
         return fail(e,LIE_INVALID,"Invalid GLM batched concatenation buffers");
@@ -233,7 +233,7 @@ extern "C" lie_status lie_glm53_gpu_shift_hidden(lie_glm53_gpu *g,
     uint32_t width,uint32_t tokens,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
     size_t bytes=(size_t)tokens*width*4,carry_bytes=(size_t)width*4;
-    if(!width || width>4096 || !tokens || tokens>2048 ||
+    if(!width || width>4096 || !tokens || tokens>4096 ||
        !has(g,out,bytes,true) || !has(g,target,bytes) ||
        !has(g,carry,carry_bytes,true) || overlaps(out,target) ||
        !has(g,pending,carry_bytes,true) || overlaps(out,carry) ||
@@ -277,7 +277,7 @@ __global__ static void round_half_vector(float *x,uint32_t n) {
 extern "C" lie_status lie_glm53_gpu_round_half(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *x,uint32_t elements,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
-    if(!elements || elements>2048u*4096u || !has(g,x,(size_t)elements*4,true))
+    if(!elements || elements>4096u*4096u || !has(g,x,(size_t)elements*4,true))
         return fail(e,LIE_INVALID,"Invalid GLM half-round buffer");
     hipLaunchKernelGGL(round_half_vector,dim3((elements+255)/256),dim3(256),0,
         g->stream,x->data,elements);

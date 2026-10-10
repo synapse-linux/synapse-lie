@@ -7,6 +7,7 @@
  * unnecessary selector rounds at the lower end of the tiled range. */
 #define LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT 262144u
 #define LIE_GLM53_DSA_VERIFY_SPLITS 12u
+#define LIE_GLM53_MAX_BATCH_TOKENS 4096u
 /* One causal suffix, not independent request rows. C17 owns every allocation;
  * no descriptors or device allocations are created while executing layers. */
 enum {

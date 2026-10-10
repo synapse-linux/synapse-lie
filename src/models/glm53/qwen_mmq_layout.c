@@ -29,7 +29,7 @@ lie_status lie_glm53_mmq_plan_make(uint32_t type,uint32_t k,uint32_t m,
     case 16:block=256;block_bytes=66;break;
     default:return fail(e,LIE_UNSUPPORTED,"Unsupported GLM matrix weight format");
     }
-    if(!k || k>16384 || k%256 || !m || m>154880 || !tokens || tokens>2048 ||
+    if(!k || k>16384 || k%256 || !m || m>154880 || !tokens || tokens>4096 ||
        !experts || experts>288 || !slots || slots>8 || slots>experts ||
        unique_inputs>1 || (experts==1 && unique_inputs) ||
        (tile_columns && tile_columns!=16 && tile_columns!=32 &&
@@ -70,7 +70,7 @@ lie_status lie_glm53_mmq_plan_make(uint32_t type,uint32_t k,uint32_t m,
 }
 lie_status lie_glm53_mmq_routes_make(uint32_t t,uint32_t e,uint32_t u,
     lie_glm53_mmq_routes *out,lie_error *error) {
-    if(!out || !t || t>2048 || e<2 || e>288 || !u || u>8 || u>e)
+    if(!out || !t || t>4096 || e<2 || e>288 || !u || u>8 || u>e)
         return fail(error,LIE_INVALID,"Invalid GLM prepared expert map geometry");
     lie_glm53_mmq_routes p={0};p.tokens=t;p.experts=e;p.slots=u;
     p.assignments=t*u;p.id_blocks=(p.assignments+255)/256;
@@ -114,7 +114,7 @@ lie_status lie_glm53_mmq_heads_make(uint32_t type,uint32_t k,uint32_t m,
     if(!out)return fail(e,LIE_INVALID,"Missing Flash per-head matrix plan output");
     if(type!=8)return fail(e,LIE_UNSUPPORTED,"Unsupported Flash per-head matrix format");
     if(!k || k>16384 || k%256 || !m || m>154880 || !heads || heads>64 ||
-       !tokens || tokens>2048 || (tile && tile!=16 && tile!=32 && tile!=64 && tile!=80))
+       !tokens || tokens>4096 || (tile && tile!=16 && tile!=32 && tile!=64 && tile!=80))
         return fail(e,LIE_INVALID,"Invalid Flash per-head matrix geometry");
     const uint32_t padded=(k+511u)/512u*512u;
     const uint64_t input=(uint64_t)tokens*heads*k*4u;

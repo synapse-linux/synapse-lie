@@ -3,7 +3,7 @@
 #include <stdio.h>
 lie_status lie_glm53_index_plan_make(uint32_t context,uint32_t position,
     uint32_t tokens,lie_glm53_index_plan *out,lie_error *e) {
-    if(!out || !context || context>1048576 || !tokens || tokens>2048 ||
+    if(!out || !context || context>1048576 || !tokens || tokens>4096 ||
        position>=context || tokens>context-position) {
         if(e)snprintf(e->message,sizeof(e->message),"Invalid Flash causal selection geometry");
         return LIE_INVALID;

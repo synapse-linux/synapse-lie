@@ -3,7 +3,7 @@
  * reference b527bf3c is reviewed: use its token-major scheduling, retain this
  * graph's BF16 mix projection, F32 activations and RMS reduction association.
  * Its fused normalization changes that tree and is deliberately not copied. */
-static bool batch_count(uint32_t n) {return n && n<=2048;}
+static bool batch_count(uint32_t n) {return n && n<=LIE_GLM53_MAX_BATCH_TOKENS;}
 #include "hc_batch.hip.inc"
 #include "direct_batch.hip.inc"
 extern "C" lie_status lie_glm53_gpu_matrix_batch(lie_glm53_gpu *g,
@@ -51,7 +51,7 @@ extern "C" lie_status lie_glm53_gpu_swiglu_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *a,
     const lie_glm53_gpu_buffer *b,uint32_t elements,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
-    if(!elements || elements>2048u*8*2048 || !has(g,out,(size_t)elements*4,true) ||
+    if(!elements || elements>4096u*8*2048 || !has(g,out,(size_t)elements*4,true) ||
        !has(g,a,(size_t)elements*4) || !has(g,b,(size_t)elements*4) ||
        (out!=a && overlaps(out,a)) || (out!=b && overlaps(out,b)))
         return fail(e,LIE_INVALID,"Invalid Flash batched clipped SwiGLU");

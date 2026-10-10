@@ -235,7 +235,7 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
         }
 #if LIE_GLM53_INDEX_CANDIDATE_DIAG
         if(lie_glm53_latent_prefill_eligible(position,n)) {
-            uint32_t counts[2048];uint64_t passing=0,live=0;
+            uint32_t counts[4096];uint64_t passing=0,live=0;
             uint32_t low=UINT32_MAX,high=0,neg_inf_cut=0,all_passing=0;
             BD(lie_glm53_gpu_read(s->gpu,b[GB_HEADS],counts,(size_t)n*sizeof(*counts),e));
             for(uint32_t t=0;t<n;++t) {

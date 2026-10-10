@@ -339,7 +339,7 @@ extern "C" lie_status lie_glm53_gpu_hc_apply_fused_prefill(lie_glm53_gpu *g,
     const lie_glm53_gpu_buffer *base,const lie_glm53_gpu_buffer *norm,
     uint32_t tokens,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
-    if(!tokens || tokens>2048)
+    if(!tokens || tokens>4096)
         return fail(e,LIE_INVALID,"Invalid fused mHC apply token count");
     uint32_t target=512u/tokens;
     if(!target)target=1;if(target>128)target=128;

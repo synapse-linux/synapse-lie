@@ -15,7 +15,7 @@
 #endif
 lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
     lie_glm53_batch_plan *out,lie_error *e) {
-    if(!out || !context || context>1048576 || !tokens || tokens>2048 || tokens>context) {
+    if(!out || !context || context>1048576 || !tokens || tokens>LIE_GLM53_MAX_BATCH_TOKENS || tokens>context) {
         if(e)snprintf(e->message,sizeof(e->message),"Invalid Flash prefill workspace geometry");
         return LIE_INVALID;
     }
@@ -108,7 +108,7 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
     /* The dense attention window may include a saved prefix larger than the
      * current chunk. Reuse retired low/attended/expert storage, but size it
      * for the whole bounded prefix; token count alone is insufficient. */
-    if(tokens>16) {
+    if(tokens>16 && tokens<=2048) {
         uint32_t prefix=context<2048?context:2048;
         lie_glm53_mha_plan mha;
         status=lie_glm53_mha_plan_make(prefix-tokens,tokens,&mha,e);

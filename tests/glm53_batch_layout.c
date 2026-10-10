@@ -12,13 +12,21 @@
 #include <string.h>
 static unsigned checks;
 #define CHECK(x) do{++checks;if(!(x)){fprintf(stderr,"Batch plan check failed at %d\n",__LINE__);exit(1);}}while(0)
+#ifndef LIE_GLM53_INDEX_SCORE_TILE512
+#define LIE_GLM53_INDEX_SCORE_TILE512 0
+#endif
 int main(void) {
     lie_error e={{0}};lie_glm53_batch_plan p,prior;
     const uint32_t contexts[]={1,3,4,7,2048,4096,131072,131200,
         262143,262144,262272,524288,1048576};
-    const uint32_t tokens[]={1,3,4,7,16,33,2048};
+    const uint32_t tokens[]={1,3,4,7,16,33,2048,4096};
     for(unsigned c=0;c<sizeof(contexts)/sizeof(contexts[0]);++c)
-    for(unsigned t=0;t<7;++t)if(tokens[t]<=contexts[c]) {
+    for(unsigned t=0;t<8;++t)if(tokens[t]<=contexts[c] &&
+        (tokens[t]<4096 || contexts[c]<=524288
+#if LIE_GLM53_INDEX_SCORE_TILE512
+         || contexts[c]>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT
+#endif
+        )) {
         CHECK(lie_glm53_batch_plan_make(contexts[c],tokens[t],&p,&e)==LIE_OK);
         CHECK(p.tokens==tokens[t] && p.context==contexts[c]);
         CHECK(p.bytes[GB_FF_GATE]==(size_t)tokens[t]*8*2048*4);
@@ -34,7 +42,7 @@ int main(void) {
         size_t hc_partials=chunks>1?(size_t)tokens[t]*chunks*25u*4u:0;
         CHECK(p.bytes[GB_SCRATCH]>=hc_partials);
 #endif
-        if(tokens[t]>16) {
+        if(tokens[t]>16 && tokens[t]<=2048) {
             uint32_t prefix=contexts[c]<2048?contexts[c]:2048;
             lie_glm53_mha_plan mha;
             CHECK(lie_glm53_mha_plan_make(prefix-tokens[t],tokens[t],&mha,&e)==LIE_OK);
@@ -96,7 +104,7 @@ int main(void) {
     CHECK(lie_glm53_batch_plan_make(0,1,&p,&e)==LIE_INVALID);
     CHECK(lie_glm53_batch_plan_make(1048577,1,&p,&e)==LIE_INVALID);
     CHECK(lie_glm53_batch_plan_make(2048,0,&p,&e)==LIE_INVALID);
-    CHECK(lie_glm53_batch_plan_make(4096,2049,&p,&e)==LIE_INVALID);
+    CHECK(lie_glm53_batch_plan_make(4096,4097,&p,&e)==LIE_INVALID);
     CHECK(lie_glm53_batch_plan_make(3,4,&p,&e)==LIE_INVALID);
     CHECK(!memcmp(&p,&prior,sizeof(p)));
     CHECK(lie_glm53_batch_plan_make(2048,2048,NULL,&e)==LIE_INVALID);
@@ -151,10 +159,14 @@ int main(void) {
     CHECK(lie_glm53_kda_chunk_make(0,2048,&kda,&e)==LIE_INVALID);
     CHECK(lie_glm53_kda_chunk_make(65,2048,&kda,&e)==LIE_INVALID);
     CHECK(lie_glm53_kda_chunk_make(64,0,&kda,&e)==LIE_INVALID);
-    CHECK(lie_glm53_kda_chunk_make(64,2049,&kda,&e)==LIE_INVALID);
+    CHECK(lie_glm53_kda_chunk_make(64,4097,&kda,&e)==LIE_INVALID);
     CHECK(lie_glm53_kda_chunk_make(UINT32_MAX,UINT32_MAX,&kda,&e)==LIE_INVALID);
     CHECK(lie_glm53_kda_chunk_make(64,2048,NULL,&e)==LIE_INVALID);
     CHECK(!memcmp(&kda,&kda_saved,sizeof(kda)));
+    CHECK(lie_glm53_kda_chunk_make(64,4096,&kda,&e)==LIE_OK);
+    lie_glm53_batch_plan chunk4096;
+    CHECK(lie_glm53_batch_plan_make(131072,4096,&chunk4096,&e)==LIE_OK);
+    CHECK(kda.workspace_bytes<=chunk4096.bytes[GB_EXPERT]);
     /* Exact physical 256K prompt plus TG128, not a 256K-only capacity. */
     lie_glm53_batch_plan full256;
     CHECK(lie_glm53_batch_plan_make(262272,2048,&full256,&e)==LIE_OK);

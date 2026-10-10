@@ -175,7 +175,7 @@ extern "C" lie_status lie_glm53_gpu_kda_prefill(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *state_history,uint32_t heads,uint32_t tokens,
     lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
-    if(!b || !heads || heads>64 || !tokens || tokens>2048)
+    if(!b || !heads || heads>64 || !tokens || tokens>4096)
         return fail(e,LIE_INVALID,"Invalid Flash KDA prefill geometry");
     const size_t p=(size_t)heads*128,a=p*tokens;
     const size_t count[GLM_KDA_BUFFERS]={a,9*p,128*p,a,a,a,a,(size_t)heads*tokens,a,

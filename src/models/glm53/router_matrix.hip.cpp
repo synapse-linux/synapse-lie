@@ -135,7 +135,7 @@ __launch_bounds__(WM*WN*32) __global__ void project(
 }
 extern "C" int lie_glm53_router_matrix_launch(void *opaque,float *out,const void *w,
     const float *x,unsigned k,unsigned m,unsigned n) {
-    if(!opaque || !out || !w || !x || k!=4096 || m!=288 || !n || n>2048)
+    if(!opaque || !out || !w || !x || k!=4096 || m!=288 || !n || n>4096)
         return int(hipErrorInvalidValue);
     auto stream=static_cast<hipStream_t>(opaque);
     hipLaunchKernelGGL((glm53_router_matrix::project<32,64,1,4>),

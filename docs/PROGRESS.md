@@ -9855,3 +9855,20 @@ all exit0; the fixture reports 5,807 checks. No model or GPU execution was
 performed, so this records an imported/compiled path, not a rate or quality
 result. Exact binary hash and commands:
 [`evidence/glm53-kyojin-verify-split-r1/build.json`](../evidence/glm53-kyojin-verify-split-r1/build.json).
+
+## Kyojin 4096-row outer prefill chunk — 2026-10-10 UTC
+
+Imported a default-OFF `LIE_GLM53_PREFILL_CHUNK4096` candidate and enabled it
+in `KyojinCandidate.cmake`. The candidate raises session batch capacity to
+4096 and widens planner, matrix, routed, index, latent-prefill and KDA bounds;
+the dense-MHA 2048 prefix remains unchanged. The full HIP benchmark builds and
+links offline. The candidate C17 batch-layout CTest passes 6,410 checks,
+including the 4096-row KDA workspace bound; generic C-only layout passes 6,165
+checks, and the full HIP fallback build with the option OFF succeeds. The
+candidate session-lifetime/batch-graph CPU
+fixtures do not link because their targets omit HIP definitions referenced by
+the existing MTP DSA verification path. The direct benchmark still fixes its
+chunk loop and build-info at 2048, so this source import has not yet been
+measured on a 4096-row request. No model or GPU execution, memory-fit proof or
+performance claim. Exact commands, binary SHA and failures are retained in
+[`evidence/glm53-kyojin-prefill-chunk4096-r1/build.json`](../evidence/glm53-kyojin-prefill-chunk4096-r1/build.json).
