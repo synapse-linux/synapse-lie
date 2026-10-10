@@ -12,14 +12,17 @@ performance parity remain open. [Long-context receipt](docs/benchmarks/2026-10-0
 [8K/64K receipt](docs/benchmarks/2026-10-09/mlx-current-original-group-464292c4.json)
 and [remaining gates](docs/ALGORITHM-PARITY.md).
 
-Current unbuilt source publishes accepted GDN replay prefix/parity after the
+Current source publishes accepted GDN replay prefix/parity after the
 ordered commit is queued, retaining its GPU fault result until checked
 retirement. A second GDN cycle now owns separate controls, event and table
 loans. After queuing the accepted commit, the collective may start the next
 round on that second cycle while the first result remains owned; two completion
 bridges feed one reactive FD. The active [1:1 roadmap](docs/ALGORITHM-PARITY.md)
-records **36 checked, 22 open** source and qualification items. No new GPU or
-throughput result follows.
+records **39 checked, 21 open** source and qualification items. The current
+selected inference source builds as native CUDA `synapse-lie-bench` on `.158`,
+and five focused HOST ownership tests pass in ordinary and ASan/UBSan builds.
+This build has no new original-weight, GPU fault or throughput result.
+[Current build receipt](benchmarks/2026-10-10/mlx-selected-current-build.json).
 
 The newer `f61688ac` build has one SSD-to-SSD 8K/2048-output correctness
 comparison: every generated ID matches; native/original prefill is 2346/2068

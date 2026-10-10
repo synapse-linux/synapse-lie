@@ -1,0 +1,51 @@
+{
+  "schema": "synapse-lie-selected-build-receipt-v1",
+  "date": "2026-10-10",
+  "branch": "feature/dgx-spark",
+  "source_commit": "2698a2dd",
+  "host": ".158 (dedicated DGX Spark, AArch64)",
+  "configuration": {
+    "target": "synapse-lie-bench",
+    "LIE_TARGET_PLATFORM": "dgx-spark",
+    "LIE_CORE_ONLY": "ON",
+    "LIE_CUDA_KERNELS": "ON",
+    "CMAKE_CUDA_COMPILER": "/usr/local/cuda/bin/nvcc",
+    "CUDA_version": "13.0.88",
+    "CMAKE_CUDA_ARCHITECTURES": "121",
+    "CMAKE_BUILD_TYPE": "Release",
+    "BUILD_TESTING": "ON",
+    "maximum_build_jobs": 2
+  },
+  "supervised_exits": {
+    "stage_r1": 0,
+    "build_r1": 1,
+    "build_r2": 1,
+    "build_r3": 1,
+    "build_r4": 2,
+    "restage_r1": 0,
+    "build_r5": 0
+  },
+  "binary_sha256": "3404634fd79567fe68287189bd566308ab950e63a595336abcff1b0e899df4f5",
+  "build_r5_result_sha256": "3831dd5d7cd2895dbbb12f10b4137c6968b6c5520acc214c5be001c870ff5fb4",
+  "local_evidence_archive": "evidence/mlx-current-20261010-r1/remote-builds.tar",
+  "local_evidence_archive_sha256": "cb334cd49685a469d7a6d46ddaea36d6de499c9a5cb72adff606326e2ea29e2e",
+  "supervisor_closure": {
+    "all_children_absent": true,
+    "all_remaining_owned_identities_zero": true,
+    "all_thermal_violation_counts_zero": true
+  },
+  "focused_host_ctest": {
+    "cases": [
+      "gdn-cycle-owner-cpu",
+      "qwen-gdn-owner-cpu",
+      "qwen-collective-owner-cpu",
+      "qwen-collective-request-round-cpu",
+      "qwen-serial-owner-lifetimes-cpu"
+    ],
+    "ordinary_exit": 0,
+    "asan_ubsan_exit": 0,
+    "asan_options": "detect_leaks=0",
+    "ubsan_options": "halt_on_error=1"
+  },
+  "scope": "Native selected inference build plus inert HOST ownership checks; no original-weight inference, GPU fault qualification, HTTP server or performance measurement."
+}

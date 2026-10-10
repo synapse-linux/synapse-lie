@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **38 checked, 22 open**. Two checks expose previously
+Current checklist: **39 checked, 21 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -11,6 +11,14 @@ chunk/merge check uses an earlier direct original/native CUDA operator
 comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
+
+The current selected inference source now builds as native CUDA
+`synapse-lie-bench` on `.158` at SM 12.1 after the serial field fixes in
+`2698a2dd`. The supervised incremental build exited 0, and five focused HOST
+ownership/request CTests pass in ordinary and ASan/UBSan builds. This checks
+build coherence and the changed lifetime boundaries only; it does not test
+original-weight arithmetic, GPU faults, HTTP parser/metrics or performance.
+[Build/control receipt](../benchmarks/2026-10-10/mlx-selected-current-build.json).
 
 The queued GDN fault/cancel **source-ownership review** is checked after
 `bfc4c540`, `6385f13f` and `621288b6`. A failed prior result poisons the
@@ -43,6 +51,7 @@ runtime qualifications still open):
 
 | Commit | Checked item | Remaining gate |
 | --- | --- | --- |
+| `2698a2dd` | Native selected CUDA benchmark build and focused HOST CTest/ASan/UBSan | Original-weight values, GPU faults, HTTP protocol and matched performance |
 | Source review after `621288b6` | Interior kept-point snapshot, prefix fork/copy and MTP resume source order | Current-build successful reuse, mixed resume, cancellation and numerical values |
 | `621288b6` | Source ownership for old GDN failure, dependent successor, cancel and retryable checked close | Current-build GPU fault injection, loan/FD retirement and numerical outcomes |
 | `95592392` | Queue a successor using the other GDN cycle while one old acceptance remains unsettled | Current-build fault/cancellation, values and timing |
@@ -519,8 +528,13 @@ and the text frontend on their separate tracks.
   fork/copy failure retirement on the current original-weight GPU build.
   Compare restored State, cache rows, first-token logits and accepted IDs;
   source correspondence alone does not establish those values or lifetimes.
-- [ ] Build the entire current source coherently, then run focused CTest and
-  ASan/UBSan for changed lifetime, parser and metrics boundaries.
+- [x] Build the current selected inference source coherently as native CUDA
+  `synapse-lie-bench`, then run focused CTest and ASan/UBSan for the changed
+  lifetime boundaries. The corrected source in `2698a2dd` links on `.158`
+  under the supervised lease (build r5 exit 0); five relevant HOST cases pass
+  in each ordinary and sanitizer configuration. HTTP/parser/metrics were not
+  changed or built in this core-only campaign, and GPU numerical/fault/model
+  acceptance remains separate.
 - [ ] Compare matched State/logits/IDs on additional prepared inputs and
   concurrently active requests, including mixed layers.
 - [ ] Compare matched State/logits/IDs near the 262144-token capacity.

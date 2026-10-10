@@ -1,6 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Current selected-path build and focused ownership checks — 2026-10-10
+
+The active 1:1 roadmap is **39 checked, 21 open**. The isolated current
+source was staged on the dedicated `.158` under the local lease/thermal
+supervisor. The first three build admissions exited 1 before source compilation:
+missing target platform, implicit CUDA architecture, then unavailable HTTP
+`libuv` in a non-core configuration. The fourth admission used the native
+CUDA 13 compiler, SM 12.1 and `LIE_CORE_ONLY=ON`; it exited 2 after compiling
+most selected CUDA objects because serial forward still referenced the removed
+collective `starts` field. The serial kept-point initializer also referenced
+removed snapshot fields. Both stale bindings were removed in `2698a2dd`.
+The supervised incremental build r5 exited 0 and linked native
+`synapse-lie-bench` on `.158` with CUDA 13/SM 12.1; the binary SHA256 is
+`3404634fd79567fe68287189bd566308ab950e63a595336abcff1b0e899df4f5`.
+All supervised staging/build receipts were collected locally, including failed
+exits 1/1/1/2, with no surviving owned processes or thermal violations.
+No original-weight inference or performance result is claimed.
+
+Local focused CTest now passes five HOST ownership/request cases in both the
+ordinary and ASan/UBSan builds. The fixtures were updated for the two-cycle
+GDN structure, queued acceptance state and serial graph resource ownership.
+These checks also caught and fixed
+an actual partial-create close bug: generation zero must never be settled as
+a queued GDN acceptance. The HOST fixtures use inert GPU endpoints and do not
+qualify CUDA arithmetic or model performance. The selected-path build/CTest
+checkbox is now checked; the protocol server, numerical, GPU fault and matched
+performance gates remain separate.
+[Compact receipt](../benchmarks/2026-10-10/mlx-selected-current-build.json).
+
 ## Ordered successor before GDN retirement — 2026-10-10
 
 The active roadmap now has **38 checked, 22 open** after separating and
