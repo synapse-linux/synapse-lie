@@ -51,7 +51,7 @@
     {
       "id": "composite_kda",
       "order": 1,
-      "status": "block16-measured; fused-kda-source-import-pending",
+      "status": "block16-measured; scalar-fused-kda-prototype-source-wired-unbuilt",
       "phase": "prefill",
       "depends_on": [],
       "upstream": [
@@ -68,7 +68,7 @@
         "src/models/glm53/kda_chunk_layout.c"
       ],
       "deliverable": "Preserve the measured block-16 KDA candidate as a control, then fuse diagonal, off-diagonal and triangular chunk preparation without changing the 2048-token outer chunk or decode dispatch.",
-      "present_state": "Connected in original-Q2 prefill for chunks >=512 using the block-16 inverse. Separate decode remains unchanged. Same-host .155 C1 samples show PP +4.27% at 16K and +10.28% at 128K; TG changed -6.79% and -2.56%. Task quality unassessed. The remaining Kyojin source import is a fused diagonal/off-diagonal/triangular chunk operator; LIE currently uses separate intra, inter-off and block-16 inverse kernels.",
+      "present_state": "Connected in original-Q2 prefill for chunks >=512 using the block-16 inverse. Separate decode remains unchanged. Same-host .155 C1 samples show PP +4.27% at 16K and +10.28% at 128K; TG changed -6.79% and -2.56%. Task quality unassessed. An opt-in scalar fusion prototype stages Q/K/gate, computes causal Aqk/lower matrices with per-entry exp2/FMA loops and reuses LDS for block-16 inversion. It replaces the separate intra/inter-off/inverse launches in source, but is not the Kyojin tiled-dot algorithm, is not built or measured, and remains far from a performance-oriented import. The measured block-16 path remains the control and default.",
       "measurement": "config/glm53-kda-block16-155-20261010-r1-results.json; one complete original-model C1 run at each context against same-host, same-input saved matrix+IQ2 controls; not statistical qualification.",
       "evidence": [
         "cmake/glm53/CMakeLists.txt",
@@ -288,17 +288,17 @@
   "previous_decode_experiment": "config/glm53-dsa-decode-split-155-20261010-r1-results.json",
   "next_source_work": {
     "id": "prefill-kda-fusion-and-decode-mtp",
-    "why_next": "Keep the next import phase-specific: fused chunk KDA targets prefill; GLM MTP targets decode. The compact MoE tile-list strategy is already mirrored, so neither next import duplicates that work.",
+    "why_next": "Replace the scalar KDA fusion prototype with Kyojin's staged tiled products for prefill, while continuing the separate embedded GLM MTP predictor import for decode. The compact MoE tile-list strategy is already mirrored, so neither path duplicates that work.",
     "workstreams": {
       "prefill": {
         "source": "exllamav3/vendor/fla/kda_intra_fused.py",
         "lie": "src/models/glm53/kda_chunk.hip.cpp",
         "source_only_sequence": [
-          "Fuse diagonal 16x16 block products, inter-subchunk off-diagonal products and blocked triangular composition for one chunk/head.",
+          "Review the wired scalar prototype, then replace its per-entry exp2/FMA loops with staged tiled dot products modeled on Kyojin's 16x16/32-dimension decomposition; do not count the prototype as a completed source import.",
           "Preserve original antirez projections, 2048-token outer chunk, LIE BF16 Aqk/Akk boundaries, state layout and separate decode path.",
-          "Keep current standalone kernels as a control; after the source bundle is connected, measure the fixed 16K and 128K C1 points."
+          "Keep current standalone kernels as a control; after all selected imports are connected, measure the fixed 16K and 128K C1 points."
         ],
-        "hypotheses": "Up to two launches removed per KDA chunk and less temporary F32 lower-matrix traffic; one chunk/head CTA reduces token-level parallelism and may raise VGPR pressure."
+        "hypotheses": "The prototype replaces three intra/inter-off/inverse launches with one after gate-prefix, saving two launches per KDA operator invocation (the grid already covers all 64-token chunks); it still writes/reloads the F32 lower matrix. Scalar exponentials and reduced token-level parallelism may overwhelm launch savings."
       },
       "decode": {
         "source": "exllamav3/architecture/glm5_next_mtp.py",
@@ -338,7 +338,7 @@
     "kda_fusion": {
       "upstream": "exllamav3/vendor/fla/kda_intra_fused.py",
       "lie": "src/models/glm53/kda_chunk.hip.cpp",
-      "finding": "The pinned fused variant computes diagonal 16x16 blocks, inter-subchunk off-diagonal blocks and blocked triangular composition in one chunk/head program. LIE currently launches intra per token/head, kda_inter_off per chunk/head, and inverse_block16 per chunk/head. A full import could remove two launches per chunk and lower temporary F32 lower-matrix traffic, but trades away token-level parallelism and may increase register pressure.",
+      "finding": "The pinned fused variant computes diagonal 16x16 blocks, inter-subchunk off-diagonal blocks and blocked triangular composition in one chunk/head program using staged tiles. LIE has only an opt-in scalar fusion prototype: it replaces intra, kda_inter_off and inverse_block16 with one CTA per chunk/head but computes each pair with per-dimension scalar exp2/FMA loops, retaining the F32 lower-matrix workspace. It is unbuilt and unmeasured and does not yet port Kyojin's tiled-dot implementation; launch savings may be overwhelmed by duplicated exponentials and lower CTA efficiency.",
       "evidence": "docs/GLM53-KYOJIN-AUDIT.md and docs/GLM53-KDA-BLOCK16.md"
     }
   }

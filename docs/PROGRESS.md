@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM KDA fused-preparation source candidate wired — 2026-10-10 UTC
+
+Added an opt-in `LIE_GLM53_KDA_FUSED_PREP` scalar fusion prototype. It stages
+the existing BF16 Q/K and F32 gate prefix, computes causal Aqk and lower
+matrices with per-entry exp2/FMA loops, then overlays LDS for block-16
+triangular inversion. It replaces three launches with one per KDA operator
+invocation (not per 64-token chunk); the F32 lower workspace and 2048-token
+outer chunk remain unchanged. This is not yet Kyojin's staged tiled-dot
+implementation, is default OFF, and is unbuilt/unmeasured. Scalar exponential
+work may overwhelm launch savings. No integration or GPU tests were run
+before the import bundle is complete.
+
 ## GLM MTP predictor weight views imported — 2026-10-10 UTC
 
 The session previously treated indexed block 45 as the global-weight slot, so

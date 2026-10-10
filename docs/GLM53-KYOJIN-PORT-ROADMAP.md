@@ -190,7 +190,7 @@ wave ON and reproduces the measured executable byte-for-byte.
 | --- | --- | --- |
 | BF16 and F32 router matrices | Matrix paths enabled for prefill; decode uses its existing entries | Preserve these imports in one reproducible candidate profile; select dense tiles by the actual original-weight shapes. |
 | IQ2 gate/up and Q2 down | IQ2 paired gate/up BM256 and opt-in single-matrix Q2-down BM256 are connected. The latter is mixed by context (PP −3.19% at 16K, +1.06% at 128K in one sample). | Complete the routed bundle and choose the context/shape dispatch only after the other prefill imports; decode remains separate. |
-| Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point | Import the fused diagonal/off-diagonal/triangular preparation described below. Keep the standalone kernels as a control and preserve the separate decode route. |
+| Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point | A scalar fusion prototype is source-wired but unbuilt and unmeasured; it does not yet port Kyojin's staged tiled-dot implementation. Keep the standalone kernels as a control and preserve the separate decode route. |
 | DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep score/refinement policies independently selectable; retain split-key as a measured alternative, and compose the default wave scorer with selected prefill imports before final integration/task evaluation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
 | mHC / residual operations | Owned graph and decode numerical ports connected | Fold only remaining demonstrated adjacent work while preserving the original weights and phase policy. |
@@ -207,7 +207,7 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 
 | Order | Deliverable | Concrete source work | Completion evidence |
 | --- | --- | --- | --- |
-| 1 | **Complete the KDA prefill source import** | Preserve the measured block-16 candidate as the control, then fuse diagonal 16x16 products, off-diagonal preparation and triangular composition in the chunk path. Keep the 2048-token outer chunk and decode dispatch unchanged. | The block-16 control is measured at 16K/128K (+4.27%/+10.28% PP in one sample each). This milestone remains open until the fused candidate is connected and gets the fixed 16K and 128K performance points; task quality is separate. |
+| 1 | **Complete the KDA prefill source import** | Preserve the measured block-16 candidate as the control, then port Kyojin's staged 16x16 diagonal/off-diagonal products and blocked triangular composition. Keep the 2048-token outer chunk and decode dispatch unchanged. | The block-16 control is measured at 16K/128K (+4.27%/+10.28% PP in one sample each). A scalar fusion prototype is wired behind `LIE_GLM53_KDA_FUSED_PREP`, but it is not Kyojin's tiled-dot algorithm and is not built or measured. This milestone remains open until the staged tiled import produces the fixed 16K and 128K performance points. Task quality is separate. |
 | 2 | **Complete native MoE tile reuse for original IQ2/Q2** | Adapt `mpw2` scheduling to two output tiles per wave. Change weight addressing, gate/up ownership and the epilogue together; share activation fragments and keep coalesced stores. Carry useful output-row policies into the original Q2 down shape. | IQ2 gate/up BM256 and Q2-down BM256 are connected and measured in complete original-model runs. Down-tile PP is −3.19% at 16K and +1.06% at 128K in one sample each; the combined routed candidate still needs bundle-level attribution and later integrated evaluation. |
 | 3 | **Complete DSA prefill at 128K** | Port the query/key tile reuse and bounded score/top-k slab from `dsa_triton.py` and `mla_attn.py`; integrate scoring, selection and sparse attention as one stage. Reuse the existing QK/PV bodies where already equivalent. | Direct top-k is connected and measured: PP +8.04%, total −7.14% in one 128K sample versus exact F32 refinement, with first output difference at token78. The bounded score slab and final task evaluation remain. |
 | 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination, few-query head-wave indexer and short-row projection policy to original weights. Reuse native I8 Q8 readers and keep prefill/decode dispatch independent. | Split-key has a neutral one-shot TG result (+0.31%); wave scoring has a promising +12.00% one-shot TG result with prefill nearly flat. Compose these with the other selected imports before spending another full-model cycle. |
@@ -352,23 +352,30 @@ used. [Plan, raw timeout, collection and closure](../config/glm53-dsa-direct-top
 ### Prefill: fuse the KDA chunk preparation
 
 The pinned `kda_intra_fused.py` provides a one-program-per-(chunk,head) path
-that computes the diagonal 16x16 blocks, inter-subchunk off-diagonal blocks,
-and triangular composition in one kernel. The current LIE path launches
-`intra`, `kda_inter_off_kernel`, and `inverse_block16` separately after the
-gate-prefix scan. Only the block-16 inverse has been ported from this part of
-the Kyojin algorithm. A full fusion can remove two launches per KDA chunk and
-may avoid storing/reloading the temporary F32 lower matrix; these gains are
-hypotheses because the fused CTA also reduces token-level parallelism and may
-raise VGPR pressure.
+that computes diagonal 16x16 blocks, inter-subchunk off-diagonal blocks, and
+triangular composition in one kernel. LIE now has an opt-in HIP translation,
+`LIE_GLM53_KDA_FUSED_PREP`, that stages original BF16 Q/K and F32 gate rows,
+forms the causal 64x64 matrices with scalar per-dimension exp2/FMA loops, then
+overlays LDS for its block-16 solve. It replaces separate `intra`,
+`kda_inter_off_kernel`, and `inverse_block16` launches after gate-prefix.
+Existing kernels remain the control and default. This prototype has not been
+compiled or measured and does not yet port Kyojin's staged tiled-dot
+implementation. It removes two launches per KDA operator invocation (whose
+grid already covers every 64-token chunk), while retaining the F32 lower
+matrix traffic. Scalar exponentials and reduced token-level parallelism may
+outweigh launch savings. The next source milestone is to reuse Kyojin's
+16x16/32-dimension staging pattern for diagonal and off-diagonal products
+before bundling compile and performance evaluation. The prototype reserves
+exactly 64 KiB of static shared memory, so target/compiler resource limits are
+also a pending compile check.
 
 Keep the original antirez inputs and LIE's BF16 `Aqk`/`Akk` output boundaries.
-Port the blocked diagonal/off-diagonal dependency graph into the existing
-`kda_chunk.hip.cpp` path, with the current standalone kernels retained as a
-control. Do not change the 2048-token outer chunk, recurrent state layout,
-convolution frontier or decode dispatch. This is a source import first; the
-fixed 16K and 128K C1 points are measured after the KDA source bundle is
-connected, not after each algebraic edit. Existing numerical flags and changed
-greedy IDs remain diagnostics, not gates for that performance run.
+Review the tiled source translation as a bundle before compiling it. Keep the
+2048-token outer chunk, recurrent state layout, convolution frontier and decode
+dispatch unchanged. Measure the fixed 16K and 128K C1 points after all selected
+source imports are connected, not after each algebraic edit. Existing numeric
+flags and changed greedy IDs remain diagnostics, not gates for that performance
+run.
 
 The saved `.155` stage profile is old and cannot predict the current fused
 gain. It assigns about 6.5 seconds of a 63-second 16K prefill to all KDA

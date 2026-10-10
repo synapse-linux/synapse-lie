@@ -10,9 +10,26 @@
 #ifndef LIE_GLM53_KDA_BLOCK_INVERSE
 #define LIE_GLM53_KDA_BLOCK_INVERSE 0
 #endif
+#ifndef LIE_GLM53_KDA_FUSED_PREP
+#define LIE_GLM53_KDA_FUSED_PREP 0
+#endif
 namespace glm53_kda_chunk {
 #include "kda-inter-off.inc"
 #include "kda-fused.inc"
+struct KdaPrepShared {
+    uint16_t q[64*128];
+    uint16_t k[64*128];
+    float gate[64*128];
+};
+struct KdaSolveShared {
+    float a[64][65];
+    float b[64][65];
+    float tmp[16][17];
+};
+union alignas(16) KdaFusedShared {
+    KdaPrepShared prep;
+    KdaSolveShared solve;
+};
 __device__ static float sum32(float x) {
     for(unsigned n=16;n;n>>=1)x+=__shfl_down(x,n,32);
     return x;
@@ -151,6 +168,94 @@ __global__ static void inverse_block16(const float *lower,uint16_t *akk,
         akk[((size_t)(first+i)*heads+head)*64+j]=(uint16_t)f2bf(b[i][j]);
     }
 }
+/* Scalar fusion prototype at Kyojin's chunk/head granularity, not its tiled
+ * dot implementation. It stages the original BF16 Q/K rows and F32 gate
+ * prefix, computes causal 64x64 Aqk/lower entries, then reuses LDS for the
+ * blocked inverse. The F32 lower matrix remains in the aliased workspace;
+ * performance is unknown and scalar exp2/FMA work may dominate. */
+__global__ static void fused_intra_inverse(const uint16_t *q,const uint16_t *k,
+    const float *g,const uint16_t *beta,float *lower,uint16_t *aqk,
+    uint16_t *akk,unsigned heads,unsigned tokens) {
+    __shared__ KdaFusedShared smem;
+    const unsigned head=blockIdx.x,first=blockIdx.y*64,tid=threadIdx.x;
+    const unsigned count=min(64u,tokens-first),p=heads*128;
+    for(unsigned at=tid;at<64*128;at+=blockDim.x) {
+        const unsigned row=at/128,d=at%128;
+        if(row<count) {
+            const size_t src=(size_t)(first+row)*p+head*128+d;
+            smem.prep.q[at]=q[src];smem.prep.k[at]=k[src];smem.prep.gate[at]=g[src];
+        } else {
+            smem.prep.q[at]=0;smem.prep.k[at]=0;smem.prep.gate[at]=0;
+        }
+    }
+    __syncthreads();
+    for(unsigned at=tid;at<64*64;at+=blockDim.x) {
+        const unsigned i=at/64,j=at%64;
+        float x=0.0f,y=0.0f,off=0.0f;
+        if(i<count && j<count && j<=i) {
+            const float b=bf2f(beta[(size_t)(first+i)*heads+head]);
+            const bool diagonal=i/16==j/16;
+            for(unsigned d=0;d<128;++d) {
+                const size_t qi=(size_t)i*128+d,qj=(size_t)j*128+d;
+                const float kg=bf2f(smem.prep.k[qj])*
+                    exp2f(smem.prep.gate[qi]-smem.prep.gate[qj]);
+                x=fmaf(bf2f(smem.prep.q[qi]),kg,x);
+                if(j<i) {
+                    const float ki=bf2f(smem.prep.k[qi]);
+                    if(diagonal)y=fmaf(ki*b,kg,y);
+                    else off=fmaf(ki,kg,off);
+                }
+            }
+            if(j<i && !diagonal)y=off*b;
+        }
+        if(i<count) {
+            const size_t dst=((size_t)(first+i)*heads+head)*64+j;
+            aqk[dst]=(uint16_t)f2bf(x);
+            lower[dst]=j<i?y:0.0f;
+        }
+    }
+    __syncthreads();
+    /* Reload the lower matrix into shared memory after its input rows are dead;
+     * all following barriers are CTA-local, matching inverse_block16. */
+    for(unsigned at=tid;at<64*64;at+=blockDim.x) {
+        const unsigned i=at/64,j=at%64;
+        const size_t src=((size_t)(first+i)*heads+head)*64+j;
+        smem.solve.a[i][j]=i<count?lower[src]:0.0f;
+        smem.solve.b[i][j]=0.0f;
+    }
+    __syncthreads();
+    for(unsigned row=0;row<16;++row) {
+        if(tid<64) {
+            const unsigned block=tid/16,col=tid%16;
+            const unsigned i=block*16+row,j=block*16+col;
+            float value=col==row?1.0f:col<row?-smem.solve.a[i][j]:0.0f;
+            if(col<row)
+                for(unsigned n=col+1;n<row;++n)
+                    value-=smem.solve.a[i][block*16+n]*smem.solve.b[block*16+n][j];
+            smem.solve.b[i][j]=value;
+        }
+        __syncthreads();
+    }
+    const unsigned row=tid/16,col=tid%16;
+    for(unsigned bi=1;bi<4;++bi)for(unsigned bj=0;bj<bi;++bj) {
+        float value=0.0f;
+        for(unsigned bk=bj;bk<bi;++bk)for(unsigned n=0;n<16;++n)
+            value+=smem.solve.a[bi*16+row][bk*16+n]*
+                   smem.solve.b[bk*16+n][bj*16+col];
+        smem.solve.tmp[row][col]=-value;
+        __syncthreads();
+        value=0.0f;
+        for(unsigned n=0;n<16;++n)
+            value+=smem.solve.b[bi*16+row][bi*16+n]*smem.solve.tmp[n][col];
+        smem.solve.b[bi*16+row][bj*16+col]=value;
+        __syncthreads();
+    }
+    for(unsigned at=tid;at<count*64;at+=blockDim.x) {
+        const unsigned i=at/64,j=at%64;
+        const size_t dst=((size_t)(first+i)*heads+head)*64+j;
+        akk[dst]=(uint16_t)f2bf(smem.solve.b[i][j]);
+    }
+}
 __global__ static void transpose_state(float *out,const float *in,unsigned heads) {
     unsigned head=blockIdx.x,i=blockIdx.y*256+threadIdx.x;
     if(head<heads)out[(size_t)head*16384+(i%128)*128+i/128]=in[(size_t)head*16384+i];
@@ -199,6 +304,10 @@ extern "C" int lie_glm53_kda_chunk_launch(void *opaque,
         b[GLM_KDA_Q_CONV],b[GLM_KDA_K_CONV],b[GLM_KDA_V_CONV],
         b[GLM_KDA_GATE],b[GLM_KDA_BETA],b[GLM_KDA_A_LOG],b[GLM_KDA_DT_BIAS],p.heads);
     KERNEL(gate_prefix,dim3(p.heads,chunks),dim3(128),g,p.heads,p.tokens);
+#if LIE_GLM53_KDA_FUSED_PREP
+    KERNEL(fused_intra_inverse,dim3(p.heads,chunks),dim3(256),q,k,g,beta,
+        reinterpret_cast<float *>(o),aqk,akk,p.heads,p.tokens);
+#else
     KERNEL(intra,dim3(p.heads,chunks,64),dim3(256),q,k,g,beta,
         reinterpret_cast<float *>(o),aqk,p.heads,p.tokens);
     /* Kyojin loads each head's rows once, then shares gated operands in LDS
@@ -209,6 +318,7 @@ extern "C" int lie_glm53_kda_chunk_launch(void *opaque,
     KERNEL(inverse_block16,dim3(p.heads,chunks),dim3(256),reinterpret_cast<float *>(o),akk,p.heads,p.tokens);
 #else
     KERNEL(inverse,dim3(p.heads,chunks),dim3(64),reinterpret_cast<float *>(o),akk,p.heads,p.tokens);
+#endif
 #endif
     KERNEL(transpose_state,dim3(p.heads,64),dim3(256),h,b[GLM_KDA_STATE],p.heads);
     KERNEL(kda_fused_h_o,dim3(p.heads),dim3(256),q,k,v,g,beta,akk,aqk,o,

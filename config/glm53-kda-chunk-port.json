@@ -44,5 +44,25 @@
   "model_dispatch_option": "LIE_GLM53_KYOJIN_KDA",
   "model_dispatch_default": false,
   "prefill_minimum_tokens": 512,
-  "decode_dispatch_changed": false
+  "decode_dispatch_changed": false,
+  "lie_candidate_variants": {
+    "fused_preparation": {
+      "source": "src/models/glm53/kda_chunk.hip.cpp",
+      "cmake_option": "LIE_GLM53_KDA_FUSED_PREP",
+      "algorithm_source": "exllamav3/vendor/fla/kda_intra_fused.py",
+      "status": "scalar-prototype-source-wired-opt-in-unbuilt-unmeasured",
+      "replaces": ["intra", "kda_inter_off_kernel", "inverse_block16"],
+      "preserves": [
+        "original antirez Q/K projection and gate inputs",
+        "2048-token outer prefill chunks",
+        "BF16 Aqk/Akk boundaries",
+        "F32 lower-matrix workspace",
+        "separate KDA decode dispatch"
+      ],
+      "performance_claim": false,
+      "static_shared_bytes": 65536,
+      "compile_resource_risk": "At the 64 KiB shared-memory boundary; compiler and target limits are not yet checked.",
+      "implementation_gap": "This is not the Kyojin tiled-dot implementation: each output pair performs scalar per-dimension exp2/FMA loops. Replace with staged block products before treating it as a performance-oriented source import."
+    }
+  }
 }
