@@ -57,8 +57,12 @@ ordered CUDA stream without overwriting the prior round's ownership. This
 remains an implementation and measurement task; simply skipping the event is
 not a valid lifetime change.
 
-The current C17 ownership points are concrete. `lie_pending_rows_prepare_accept`
-copies the accepted counts and enters `COMMITTING`; only
+The GDN cycle now stores its mutable ticket, tables, counts, transient loans,
+event and status in one `lie_cuda_gdn_round` (`b1c8023e`). This is internal
+ownership grouping, with one active record and unchanged queue/completion
+behavior. The current C17 ownership points are concrete:
+`lie_pending_rows_prepare_accept` copies the accepted counts and enters
+`COMMITTING`; only
 `lie_pending_rows_finish_accept` publishes the next scratch parity and row
 bases. `lie_cuda_gdn_cycle_accept_seal` records into one event and pinned
 status word, while `accept_poll` retires that round's table loans and settles
@@ -67,12 +71,12 @@ that owner's accepted-row metadata. `lie_cuda_completion_arm` also records a
 bridge event and a notification host function on the compute queue. Calling
 the immediate `lie_pending_rows_accept` or merely setting the collective to
 IDLE at enqueue would expose unverified rows and reuse the single event,
-status and table owner. The next implementation must retain an immutable
-per-round acceptance record (ticket, counts, table loans, fault result and
-completion), publish the logical successor rows in queue order, allow the
-next forward to borrow independent round metadata, and poison all dependent
-rounds if an earlier result fails. FD retirement must release each record
-exactly once. This audit changes no runtime behavior or checklist mark; GPU
+status and table owner. The next implementation must retain multiple immutable
+round records across a successor forward, publish the logical successor rows
+in queue order while keeping each fault result, allow the next forward to
+borrow independent round metadata, and poison all dependent rounds if an
+earlier result fails. FD retirement must release each record exactly once.
+This grouping changes no execution order or checklist mark; GPU
 performance and failure behavior remain unverified.
 
 ## Actual pending-model equality passes; C1 rates measured without causal isolation

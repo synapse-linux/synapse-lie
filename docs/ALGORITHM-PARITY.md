@@ -12,13 +12,13 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest roadmap refinement (`b661fb47`): prompt HOST State publishes at its
-commit enqueue, before first-token sampling, matching pinned `forward.commit`.
-This tightens an existing checked item, so the count did not change. The
-previous checkbox update moved decode HOST position, PLE history and
-pending-kept rows to its accepted commit enqueue. Decode's second checked
-GDN/FD frontier still blocks the next round; current-build values and timing
-remain open.
+Latest roadmap refinement (`b1c8023e`): the GDN cycle's mutable ticket,
+tables, counts, event, status and transient loans now live in an explicit
+per-round owner. Execution remains one round at a time: the pending-row core,
+cycle and FD bridge still block the successor until checked retirement. This
+groups ownership for the remaining overlap conversion; it does not tick a
+box or establish a speedup. The preceding refinement (`b661fb47`) moved
+prompt HOST State to commit enqueue, before first-token sampling.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
@@ -463,9 +463,12 @@ propagation. HOST publication at commit enqueue is complete. Removing the
 event alone would leave borrowed State and pending
 rows without a checked lifetime. These steps are still open and are not a
 measured explanation of the C1 decode gap. The current owner audit identifies
-the exact `pending_rows` COMMITTING phase, single GDN event/status/table owner,
-and replay metadata dependency that the per-round record must replace before
-overlap is enabled. [Ownership detail](INFERENCE-REACTIVE.md).
+the exact `pending_rows` COMMITTING phase and replay metadata dependency.
+The GDN ticket, event, status, tables and transient loans are now grouped in
+one `lie_cuda_gdn_round`, but only one such record is active and the core
+still publishes accepted rows at checked retirement. Independent successor
+ownership and ordered fault settlement are required before overlap is enabled.
+[Ownership detail](INFERENCE-REACTIVE.md).
 
 
 ## Confirmed patched MLX baseline and completion checklist — 2026-10-09

@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Per-round GDN owner grouping — 2026-10-10
+
+The GDN cycle now groups its mutable ticket, pending table view, HOST/DEVICE
+table loans, acceptance counts, event and status word in `lie_cuda_gdn_round`.
+The selected numerical kernels, one-queue order and checked retirement are
+unchanged. This is the ownership boundary needed for a later overlapping
+successor; the pending-row core and completion bridge still admit one round
+at a time. Code checkpoint: `b1c8023e`. The roadmap remains **32 checked,
+21 open**. Build, CTest, sanitizers and GPU/model checks remain deferred as
+requested; there is no new performance claim.
+
 ## Prompt HOST State at commit enqueue — 2026-10-10
 
 The collective now publishes prompt HOST position, PLE history and absorbed
