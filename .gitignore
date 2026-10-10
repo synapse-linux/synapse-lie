@@ -4,6 +4,7 @@
 /evidence/*
 !/evidence/README.md
 !/evidence/glm53-lie-bench-core-chunk-control-r1/
+!/evidence/glm53-kyojin-chunk-capacity-r1/
 __pycache__/
 *.pyc
 /docs/figures/.mpl-cache/

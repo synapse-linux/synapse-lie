@@ -951,6 +951,25 @@ compile and link. Thus the canonical core runner can compare chunk sizes with
 the same model, physical IDs, provider and other flags. No GPU sample or
 memory-fit claim follows from parser/build checks.
 
+The next local audit found and fixed a mismatch in that wiring: model-open and
+model-info had planned the caller's requested chunk, but session creation still
+allocated batch scratch at the build maximum. On the 131,200-token plan this
+meant a 2048 request was reported as 3,018,904,324 bytes while allocating the
+4096 shape of 6,037,795,844 bytes, an avoidable 3,018,891,520-byte (2.81 GiB)
+reservation. The executor now passes its requested capacity to regular and MTP
+session creation; both session allocation and model-info use the same
+context-capped plan. A CPU fixture checks the actual fake-GPU allocation delta
+against the independent planner delta. Candidate ON and fallback OFF planner
+and executor tests pass; the session graph fixture and ASan/UBSan run also
+pass. The sanitizer CTest disables LeakSanitizer because the fixture wrapper
+uses ptrace, which LSan cannot run under. These are host-side allocation and
+contract checks, not a GPU memory-fit or throughput result. The updated
+canonical benchmark builds have SHA256 `b4e0ad8abf0e5c1c6a56e602d7a2357a4b001916c54368097af33a86c02bb848`
+(4096-capable) and `e8bf221ea8693ccfabeddf3b56ad3ccc38eedd2698d316b1dcc1f07bfd60f848`
+(fallback). Reuse these hashes when opening the matched 128K window; the older
+hashes in the initial build-only evidence predate this fix.
+[`Capacity-fix evidence`](../evidence/glm53-kyojin-chunk-capacity-r1/results.json).
+
 Next sample: one matched 128K pair using the frozen131,072-token IDs, capacity
 131,200, C1, TG128, warmups0, repetitions1 and cache RAM0. Compare chunk2048
 with4096 using the same candidate composition, collecting PP/TG, first-token,

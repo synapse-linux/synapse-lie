@@ -3,6 +3,7 @@
  * evaluated and no device is queried. Numerical acceptance is separate. */
 #include "lie/glm53_session.h"
 #include "../src/models/glm53/kda_chunk_internal.h"
+#include "../src/models/glm53/batch_internal.h"
 #include <string.h>
 #include <math.h>
 static lie_status graph_record(const char *);
@@ -128,7 +129,7 @@ lie_status lie_glm53_gpu_qwen_matvecs(lie_glm53_gpu *g,
     const lie_glm53_qwen_projection *p,uint32_t count,lie_error *e) {
     CHECK(scope_active && count==2);
     for(unsigned i=0;i<count;++i) {
-        CHECK(p[i].bank==0 && p[i].rows_per_wave==1);
+        CHECK(p[i].bank==0 && (p[i].rows_per_wave==1 || p[i].rows_per_wave==4));
         WEIGHT(p[i].weights,p[i].type,k,p[i].rows,p[i].banks);
     }
     ++numeric_calls;GO("lie_glm53_gpu_qwen_matvecs");return LIE_OK;
@@ -511,6 +512,29 @@ lie_status lie_glm53_gpu_hc_pre_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out
     GO("hc_pre");if(inject_hc==2)return LIE_BACKEND_FAILED;
     ++hc_pre_calls;return LIE_OK;
 }
+/* Keep the invocation fixture linkable when candidate builds compile the
+ * opt-in fused symbols into session.c; this fixture does not enable these
+ * dispatches or assert their numerical result. */
+lie_status lie_glm53_gpu_hc_fused_prefill(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *split,
+    lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *residual,
+    const lie_glm53_gpu_buffer *fn,const lie_glm53_gpu_buffer *scale,
+    const lie_glm53_gpu_buffer *base,const lie_glm53_gpu_buffer *norm,
+    uint32_t tokens,lie_error *e) {
+    (void)g;(void)out;(void)split;(void)scratch;(void)residual;(void)fn;
+    (void)scale;(void)base;(void)norm;(void)tokens;(void)e;
+    return graph_record("hc_fused_prefill");
+}
+lie_status lie_glm53_gpu_hc_apply_fused_prefill(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *split,
+    const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *block,
+    const lie_glm53_gpu_buffer *fn,const lie_glm53_gpu_buffer *scale,
+    const lie_glm53_gpu_buffer *base,const lie_glm53_gpu_buffer *norm,
+    uint32_t tokens,lie_error *e) {
+    (void)g;(void)out;(void)split;(void)residual;(void)block;(void)fn;
+    (void)scale;(void)base;(void)norm;(void)tokens;(void)e;
+    return graph_record("hc_apply_fused_prefill");
+}
 lie_status lie_glm53_gpu_route_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *ids,
     lie_glm53_gpu_buffer *weights,lie_glm53_gpu_buffer *fault,
     const lie_glm53_gpu_buffer *logits,const lie_glm53_gpu_buffer *bias,
@@ -560,6 +584,16 @@ lie_status lie_glm53_gpu_dsa_batch(lie_glm53_gpu *g,
     remember_state(&persistent.dsa_latent[i],latent);
     remember_state(&persistent.dsa_pool[i],pool);remember_state(&persistent.dsa_tail[i],tail);
     ++dsa_calls;GO("dsa");return LIE_OK;
+}
+lie_status lie_glm53_gpu_dsa_verify_batch(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
+    lie_glm53_gpu_buffer *pool,lie_glm53_gpu_buffer *tail,
+    lie_glm53_gpu_buffer *tail_history,
+    const lie_glm53_gpu_buffer *norm,const lie_glm53_gpu_buffer *bias,
+    const lie_glm53_gpu_buffer *ape,uint32_t p,uint32_t t,uint32_t cap,
+    lie_error *e) {
+    return lie_glm53_gpu_dsa_batch(g,b,latent,pool,tail,tail_history,
+        norm,bias,ape,p,t,cap,e);
 }
 lie_status lie_glm53_gpu_dsa_sparse_batch(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *const b[GB_BUFFERS],lie_glm53_gpu_buffer *latent,
@@ -633,13 +667,33 @@ static void resume_recording(uint32_t position) {
     state_bindings saved=persistent;
     reset_recording(position);persistent=saved;
 }
+static size_t regular_allocated_bytes(void) {
+    size_t total=0;
+    for(lie_glm53_gpu_buffer *b=fixture_gpu->buffers;b;b=b->next)
+        if(!b->mapped_host)total+=b->bytes;
+    return total;
+}
 int main(int argc,char **argv) {
     CHECK(argc==2);lie_error e={{0}};lie_gguf_catalog *catalog=NULL;lie_glm53_model *model=NULL;
     CHECK(lie_gguf_catalog_open(argv[1],&catalog,&e)==LIE_OK);
     CHECK(lie_glm53_model_admit(&catalog,&model,&e)==LIE_OK);
     inventory_catalog=lie_glm53_model_catalog(model);
-    mode=0;lie_glm53_session *s=NULL;
-    CHECK(lie_glm53_session_open(model,8192,&s,&e)==LIE_OK);active=s;
+    lie_glm53_session *s=NULL;
+#if LIE_GLM53_BATCH_PREFILL && LIE_GLM53_PREFILL_CHUNK4096
+    /* Verify the session allocator follows the requested chunk capacity. The
+     * difference must equal the independent batch-plan geometry delta. */
+    size_t bytes2048,bytes4096;
+    CHECK(lie_glm53_session_open_with_prefill_chunk(model,8192,2048,&s,&e)==LIE_OK);
+    bytes2048=regular_allocated_bytes();CHECK(lie_glm53_session_close(&s,&e)==LIE_OK);
+    CHECK(lie_glm53_session_open_with_prefill_chunk(model,8192,4096,&s,&e)==LIE_OK);
+    bytes4096=regular_allocated_bytes();CHECK(lie_glm53_session_close(&s,&e)==LIE_OK);
+    lie_glm53_batch_plan p2048,p4096;
+    CHECK(lie_glm53_batch_plan_make_for_prefill(8192,2048,&p2048,&e)==LIE_OK);
+    CHECK(lie_glm53_batch_plan_make_for_prefill(8192,4096,&p4096,&e)==LIE_OK);
+    CHECK(bytes4096-bytes2048==p4096.total_bytes-p2048.total_bytes);
+#endif
+    mode=0;
+    CHECK(lie_glm53_session_open_with_prefill_chunk(model,8192,2048,&s,&e)==LIE_OK);active=s;
     float *output=malloc(154880*sizeof(float));CHECK(output);
     int32_t *tokens=calloc(4099,sizeof(int32_t));CHECK(tokens);
     reset_recording(0);unsigned handles=live_handles;
@@ -687,7 +741,7 @@ int main(int argc,char **argv) {
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
     /* An irregular chunk can straddle the dense/sparse boundary. The
      * diagnostic must ignore unset thresholds in its dense-window prefix. */
-    CHECK(lie_glm53_session_open(model,4096,&s,&e)==LIE_OK);active=s;
+    CHECK(lie_glm53_session_open_with_prefill_chunk(model,4096,2048,&s,&e)==LIE_OK);active=s;
     reset_recording(0);unsigned boundary_handles=live_handles;
     CHECK(lie_glm53_session_prefill(s,tokens,2040,output,154880,&e)==LIE_OK);
     resume_recording(2040);
@@ -698,7 +752,7 @@ int main(int argc,char **argv) {
     /* Keep every captured recurrent/conv/latent/pool/tail binding across phase
      * changes, including the dense/indexed boundary and a one-token prefill.
      * These are actual C17 invocations with mocked numerical bodies. */
-    CHECK(lie_glm53_session_open(model,4099,&s,&e)==LIE_OK);active=s;
+    CHECK(lie_glm53_session_open_with_prefill_chunk(model,4099,2048,&s,&e)==LIE_OK);active=s;
     reset_recording(0);unsigned phase_handles=live_handles,phase_allocations=allocations;
     const unsigned steps[][3]={
         {LIE_GLM53_PREFILL,2047,2047},{LIE_GLM53_DECODE,1,2048},
@@ -752,7 +806,7 @@ int main(int argc,char **argv) {
     for(unsigned i=0;i<154880;++i)CHECK(output[i]==-123);
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
     if(LIE_GLM53_KYOJIN_KDA) {
-        CHECK(lie_glm53_session_open(model,4096,&s,&e)==LIE_OK);active=s;
+        CHECK(lie_glm53_session_open_with_prefill_chunk(model,4096,2048,&s,&e)==LIE_OK);active=s;
         reset_recording(0);inject_kda_chunk=1;
         for(unsigned i=0;i<154880;++i)output[i]=-123;
         CHECK(lie_glm53_session_prefill(s,tokens,2048,output,154880,&e)==LIE_BACKEND_FAILED);
@@ -764,7 +818,7 @@ int main(int argc,char **argv) {
     }
     /* The new decode selector entry must still drain/poison without publishing
      * a partially changed indexed frontier after a completed 2048 prefill. */
-    CHECK(lie_glm53_session_open(model,4096,&s,&e)==LIE_OK);active=s;
+    CHECK(lie_glm53_session_open_with_prefill_chunk(model,4096,2048,&s,&e)==LIE_OK);active=s;
     reset_recording(0);
     CHECK(lie_glm53_session_prefill(s,tokens,2048,output,154880,&e)==LIE_OK);
     resume_recording(2048);inject_decode_index=1;
@@ -778,7 +832,7 @@ int main(int argc,char **argv) {
     CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
     /* Refuse either mHC branch without publishing partially advanced state. */
     for(unsigned stop=1;stop<=2;++stop) {
-        CHECK(lie_glm53_session_open(model,4096,&s,&e)==LIE_OK);active=s;
+        CHECK(lie_glm53_session_open_with_prefill_chunk(model,4096,2048,&s,&e)==LIE_OK);active=s;
         reset_recording(0);
         CHECK(lie_glm53_session_prefill(s,tokens,2048,output,154880,&e)==LIE_OK);
         resume_recording(2048);inject_hc_decode=stop;
@@ -799,7 +853,7 @@ int main(int argc,char **argv) {
         {"blk.0.kda_f_b.weight","blk.0.kda_g_b.weight"}
     };
     for(unsigned phase=0;phase<2;++phase)for(unsigned pair=0;pair<3;++pair) {
-        CHECK(lie_glm53_session_open(model,8,&s,&e)==LIE_OK);active=s;
+        CHECK(lie_glm53_session_open_with_prefill_chunk(model,8,8,&s,&e)==LIE_OK);active=s;
         reset_recording(0);unsigned before=live_handles,before_allocations=allocations;
         lie_glm53_gpu_buffer *a=fixture_weight(swapped[pair][0]),*b=fixture_weight(swapped[pair][1]);
         CHECK(a!=b && a->bytes==b->bytes && a->mapped_offset!=b->mapped_offset);
@@ -823,7 +877,7 @@ int main(int argc,char **argv) {
      * a concurrent cancel or identity failure after staging is complete.
      * The multiblock suffix must retain its entire public frontier/output. */
     for(unsigned phase=0;phase<2;++phase)for(unsigned action=1;action<=2;++action) {
-        CHECK(lie_glm53_session_open(model,8192,&s,&e)==LIE_OK);active=s;
+        CHECK(lie_glm53_session_open_with_prefill_chunk(model,8192,2048,&s,&e)==LIE_OK);active=s;
         reset_recording(0);unsigned before=live_handles;
         final_identity_action=action;
         for(unsigned i=0;i<154880;++i)output[i]=-123;
@@ -846,7 +900,7 @@ int main(int argc,char **argv) {
     /* Real C17 decode graph, mocked operators: no route D2H, one completed
      * fault/logit boundary, same handles, failures publish no partial output. */
     for(unsigned failure=0;failure<12;++failure) {
-        CHECK(lie_glm53_session_open(model,8,&s,&e)==LIE_OK);active=s;
+        CHECK(lie_glm53_session_open_with_prefill_chunk(model,8,8,&s,&e)==LIE_OK);active=s;
         reset_recording(0);unsigned before=live_handles;
         for(unsigned i=0;i<154880;++i)output[i]=-123;
         if(failure==1)inject_decode=1;
@@ -885,7 +939,7 @@ int main(int argc,char **argv) {
     /* Selected failures after admission must drain and poison without exposing
      * the staging logits or partially advancing the public frontier. */
     for(unsigned failure=0;failure<17;++failure) {
-        CHECK(lie_glm53_session_open(model,8192,&s,&e)==LIE_OK);active=s;reset_recording(0);
+        CHECK(lie_glm53_session_open_with_prefill_chunk(model,8192,2048,&s,&e)==LIE_OK);active=s;reset_recording(0);
         if(failure==0)inject_call=40;
         if(failure==1)injected_fault=1;
         if(failure==2)nonfinite=1;
@@ -913,11 +967,11 @@ int main(int argc,char **argv) {
         CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !live_handles);
     }
     /* Every new workspace allocation failure retires all preceding handles. */
-    fail_after=0;allocations=0;CHECK(lie_glm53_session_open(model,8,&s,&e)==LIE_OK);
+    fail_after=0;allocations=0;CHECK(lie_glm53_session_open_with_prefill_chunk(model,8,8,&s,&e)==LIE_OK);
     unsigned last=allocations;CHECK(lie_glm53_session_close(&s,&e)==LIE_OK);
     for(unsigned i=last-GB_BUFFERS+1;i<=last;++i) {
         allocations=0;fail_after=i;
-        CHECK(lie_glm53_session_open(model,8,&s,&e)==LIE_RESOURCE_LIMIT && !s && !live_handles);
+        CHECK(lie_glm53_session_open_with_prefill_chunk(model,8,8,&s,&e)==LIE_RESOURCE_LIMIT && !s && !live_handles);
     }
     free(output);free(tokens);lie_glm53_model_close(&model);
     printf("CPU Flash batch graph fixture: %u checks pass; no GPU or numerical forward\n",checks);

@@ -9885,3 +9885,19 @@ and no GPU test was performed. The next useful measurement is one matched
 128K/131,072-ID pair at capacity131,200, TG128, cache0, C1, which requires a
 new `.157` admission after Q2 closure.
 [`Canonical core runner evidence`](../evidence/glm53-lie-bench-core-chunk-control-r1/build.json).
+
+The first local session-allocation check then exposed a real chunk-capacity
+bug: executor planning followed `--chunk`, but session creation still allocated
+at the build maximum. At context131,200, a requested2048 chunk described
+3,018,904,324 bytes but selected the4096 workspace of6,037,795,844 bytes,
+reserving an unnecessary3,018,891,520 bytes (2.81 GiB). The executor now
+passes its configured chunk into both AR and MTP session admission, and the
+session planner uses that same context-capped value. Candidate-ON and fallback-
+OFF CTest cover layout and executor contracts; an invocation fixture checks
+that the fake-GPU allocation delta between2048 and4096 equals the independent
+batch-plan delta. The graph fixture passes, including ASan/UBSan with
+LeakSanitizer disabled because its CTest wrapper uses ptrace. HIP benchmark
+targets rebuild in both profiles. No model/GPU execution or memory-fit claim.
+Updated executable hashes are in the
+[`chunk-capacity evidence`](../evidence/glm53-kyojin-chunk-capacity-r1/results.json);
+the planned matched128K pair still needs a fresh `.157` window.

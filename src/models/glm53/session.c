@@ -117,14 +117,18 @@ lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
     free(s);*ptr=NULL;return status;
 }
 static lie_status session_open_mode(const lie_glm53_model *model,uint32_t context,
-    int mtp,lie_glm53_session **out,lie_error *e) {
+    uint32_t prefill_chunk,int mtp,lie_glm53_session **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing GLM session output");
     *out=NULL;
+    if(!context || !prefill_chunk || prefill_chunk>context ||
+       prefill_chunk>(LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u))
+        return fail(e,LIE_INVALID,"Invalid GLM session prefill chunk capacity");
     lie_glm53_state_capacity plan;
     lie_status status=lie_glm53_state_plan(model,context,&plan,e);if(status!=LIE_OK)return status;
     lie_glm53_session *s=calloc(1,sizeof(*s));
     if(!s)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM session");
-    s->owner=pthread_self();s->model=model;s->context=context;s->mtp_enabled=mtp;
+    s->owner=pthread_self();s->model=model;s->context=context;
+    s->mtp_enabled=mtp;
     atomic_init(&s->cancelled,0);
     status=lie_gguf_payload_open(lie_glm53_model_catalog(model),&s->payload,e);
     if(status==LIE_OK)status=lie_glm53_gpu_open(&s->gpu,e);
@@ -199,9 +203,8 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
     ALLOC(route_logits,288*4);ALLOC(route_ids,8*4);ALLOC(route_weights,8*4);ALLOC(logits,154880*4);
     if(LIE_GLM53_QWEN_PROJECTIONS)ALLOC(qwen_scratch,16384/32*36+4);
 #if LIE_GLM53_BATCH_PREFILL
-    if(status==LIE_OK)status=lie_glm53_batch_plan_make(context,
-        context<(LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u)?context:
-        (LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u),&s->batch_plan,e);
+    if(status==LIE_OK)status=lie_glm53_batch_plan_make_for_prefill(context,
+        prefill_chunk,&s->batch_plan,e);
     for(unsigned i=0;status==LIE_OK && i<GB_BUFFERS;++i)
         status=allocate(s,&s->batch[i],s->batch_plan.bytes[i],e);
     if(status==LIE_OK) {
@@ -260,11 +263,23 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
 }
 lie_status lie_glm53_session_open(const lie_glm53_model *model,uint32_t context,
     lie_glm53_session **out,lie_error *e) {
-    return session_open_mode(model,context,0,out,e);
+    const uint32_t chunk=LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u;
+    return session_open_mode(model,context,context<chunk?context:chunk,0,out,e);
+}
+lie_status lie_glm53_session_open_with_prefill_chunk(
+    const lie_glm53_model *model,uint32_t context,uint32_t prefill_chunk,
+    lie_glm53_session **out,lie_error *e) {
+    return session_open_mode(model,context,prefill_chunk,0,out,e);
 }
 lie_status lie_glm53_session_open_mtp(const lie_glm53_model *model,uint32_t context,
     lie_glm53_session **out,lie_error *e) {
-    return session_open_mode(model,context,1,out,e);
+    const uint32_t chunk=LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u;
+    return session_open_mode(model,context,context<chunk?context:chunk,1,out,e);
+}
+lie_status lie_glm53_session_open_mtp_with_prefill_chunk(
+    const lie_glm53_model *model,uint32_t context,uint32_t prefill_chunk,
+    lie_glm53_session **out,lie_error *e) {
+    return session_open_mode(model,context,prefill_chunk,1,out,e);
 }
 #if LIE_GLM53_BATCH_PREFILL
 static lie_status mtp_checkpoint_copy(lie_glm53_session *s,int restore,lie_error *e) {

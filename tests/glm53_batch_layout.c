@@ -108,6 +108,17 @@ int main(void) {
     CHECK(lie_glm53_batch_plan_make(3,4,&p,&e)==LIE_INVALID);
     CHECK(!memcmp(&p,&prior,sizeof(p)));
     CHECK(lie_glm53_batch_plan_make(2048,2048,NULL,&e)==LIE_INVALID);
+    lie_glm53_batch_plan selected2048,selected4096,plan_saved;
+    CHECK(lie_glm53_batch_plan_make_for_prefill(131200,2048,&selected2048,&e)==LIE_OK);
+    CHECK(lie_glm53_batch_plan_make_for_prefill(131200,4096,&selected4096,&e)==LIE_OK);
+    CHECK(selected2048.tokens==2048 && selected4096.tokens==4096);
+    CHECK(selected4096.total_bytes>selected2048.total_bytes);
+    CHECK(lie_glm53_batch_plan_make_for_prefill(2048,4096,&selected4096,&e)==LIE_OK);
+    CHECK(selected4096.tokens==2048);
+    memset(&selected4096,0x5a,sizeof(selected4096));plan_saved=selected4096;
+    CHECK(lie_glm53_batch_plan_make_for_prefill(131200,0,&selected4096,&e)==LIE_INVALID);
+    CHECK(!memcmp(&selected4096,&plan_saved,sizeof(selected4096)));
+    CHECK(lie_glm53_batch_plan_make_for_prefill(0,4096,&selected4096,&e)==LIE_INVALID);
     CHECK(lie_glm53_batch_plan_make(131072,2048,&p,&e)==LIE_OK);
     CHECK(lie_glm53_mha_eligible(0,2048));
     CHECK(lie_glm53_mha_eligible(2031,17));
@@ -188,8 +199,10 @@ int main(void) {
     CHECK(lie_glm53_batch_plan_make(262144,513,&at_tile,&e)==LIE_OK);
     CHECK(at_tile.bytes[GB_SCORES]==UINT64_C(134479872));
 #endif
+    CHECK(lie_glm53_batch_plan_make_for_prefill(131200,4096,&selected4096,&e)==LIE_OK);
     printf("CPU Flash batch resource fixture: %u checks pass; no GPU or numerical forward; "
-        "planned workspace2048/131072=%zu bytes, workspace2048/262272=%zu bytes\n",
-        checks,p.total_bytes,full256.total_bytes);
+        "workspace131200/2048=%zu bytes, workspace131200/4096=%zu bytes, "
+        "workspace262272/2048=%zu bytes\n",checks,selected2048.total_bytes,
+        selected4096.total_bytes,full256.total_bytes);
     return 0;
 }

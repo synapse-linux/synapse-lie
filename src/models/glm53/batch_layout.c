@@ -130,3 +130,12 @@ lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
     }
     *out=p;return LIE_OK;
 }
+lie_status lie_glm53_batch_plan_make_for_prefill(uint32_t context,
+    uint32_t prefill_chunk,lie_glm53_batch_plan *out,lie_error *e) {
+    if(!prefill_chunk) {
+        if(e)snprintf(e->message,sizeof(e->message),"Invalid GLM prefill chunk capacity");
+        return LIE_INVALID;
+    }
+    const uint32_t tokens=context<prefill_chunk?context:prefill_chunk;
+    return lie_glm53_batch_plan_make(context,tokens,out,e);
+}

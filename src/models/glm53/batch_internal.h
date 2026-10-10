@@ -25,4 +25,8 @@ typedef struct lie_glm53_batch_plan {
 } lie_glm53_batch_plan;
 lie_status lie_glm53_batch_plan_make(uint32_t context,uint32_t tokens,
     lie_glm53_batch_plan *,lie_error *);
+/* Plan the scratch capacity for one configured prefill call, capped only when
+ * the request context itself is shorter than the requested chunk. */
+lie_status lie_glm53_batch_plan_make_for_prefill(uint32_t context,
+    uint32_t prefill_chunk,lie_glm53_batch_plan *,lie_error *);
 #endif

@@ -5,12 +5,19 @@
 #include "lie/glm53_session.h"
 #include "lie/glm53_tokenizer.h"
 #include "lie/mtp.h"
+#include "../src/models/glm53/batch_internal.h"
 #include <pthread.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#ifndef LIE_GLM53_BATCH_PREFILL
+#define LIE_GLM53_BATCH_PREFILL 0
+#endif
+#ifndef LIE_GLM53_PREFILL_CHUNK4096
+#define LIE_GLM53_PREFILL_CHUNK4096 0
+#endif
 struct lie_glm53_session {
     unsigned position, cancelled, mtp, predictor_position, pending_valid;
     int32_t pending_token;
@@ -24,6 +31,7 @@ static struct lie_glm53_tokenizer tokenizer;
 static struct lie_gguf_catalog catalog;
 static const lie_glm53_info info={.vocab=8,.all_weights_bytes=123456,.ar_ready=1,.mtp_ready=1};
 static unsigned checks,steps,opens,closes,live_sessions,tokenizer_calls;
+static uint32_t session_open_chunk,mtp_session_open_chunk;
 static unsigned prefill_steps,decode_steps;
 static unsigned greedy_steps,lazy_logit_reads;
 static unsigned prefill_calls;
@@ -79,6 +87,16 @@ lie_status lie_glm53_session_open_mtp(const lie_glm53_model *m,uint32_t context,
     lie_status status=lie_glm53_session_open(m,context,out,e);
     if(status==LIE_OK)(*out)->mtp=1;
     return status;
+}
+lie_status lie_glm53_session_open_with_prefill_chunk(const lie_glm53_model *m,
+    uint32_t context,uint32_t chunk,lie_glm53_session **out,lie_error *e){
+    session_open_chunk=chunk;
+    return lie_glm53_session_open(m,context,out,e);
+}
+lie_status lie_glm53_session_open_mtp_with_prefill_chunk(const lie_glm53_model *m,
+    uint32_t context,uint32_t chunk,lie_glm53_session **out,lie_error *e){
+    mtp_session_open_chunk=chunk;
+    return lie_glm53_session_open_mtp(m,context,out,e);
 }
 lie_status lie_glm53_session_close(lie_glm53_session **s,lie_error *e){
     (void)e;if(!s || !*s)return LIE_OK;free(*s);*s=NULL;++closes;--live_sessions;return LIE_OK;
@@ -207,6 +225,7 @@ static void mtp_prepare(lie_error *e,lie_model **m,lie_sequence **s){
     CHECK(lie_model_mtp_info(*m,&mtp_info,e)==LIE_OK && mtp_info.max_draft_tokens==3 &&
           mtp_info.max_output_tokens==4 && !mtp_info.prefix_state_supported);
     CHECK(lie_sequence_create(*m,s,e)==LIE_OK && *s);
+    CHECK(mtp_session_open_chunk==8);
     int32_t prompt[]={1,2,3};CHECK(lie_sequence_prefill(*s,prompt,3,e)==LIE_OK);
 }
 static void mtp_close(lie_error *e,lie_model **m,lie_sequence **s){
@@ -289,7 +308,9 @@ int main(void){
     m=model(&e,8,3);lie_model_info mi;
     CHECK(lie_model_get_info(m,&mi,&e)==LIE_OK && mi.vocab_tokens==8 && mi.native_batch_capacity==1 && mi.session_bytes==99);
 #if LIE_GLM53_BATCH_PREFILL
-    CHECK(mi.deferred_workspace_bytes>0);
+    lie_glm53_batch_plan expected_workspace;
+    CHECK(lie_glm53_batch_plan_make_for_prefill(8,3,&expected_workspace,&e)==LIE_OK);
+    CHECK(mi.deferred_workspace_bytes==expected_workspace.total_bytes);
 #if LIE_GLM53_ROUTER_MATRIX
     CHECK(!strcmp(lie_backend_name(),"LIE-owned-GLM53-HIP-F32router-prefill-candidate"));
 #elif LIE_GLM53_BF16_MATRIX
@@ -305,6 +326,7 @@ int main(void){
 #endif
     failure=1;CHECK(lie_sequence_create(m,&s,&e)==LIE_RESOURCE_LIMIT && !s && !live_sessions);failure=0;
     CHECK(lie_sequence_create(m,&s,&e)==LIE_OK && s);
+    CHECK(session_open_chunk==3);
     CHECK(lie_sequence_create(m,&second,&e)==LIE_RESOURCE_LIMIT && !second);
     CHECK(lie_model_close(&m,&e)==LIE_INVALID && m);
     float logits[8]={-99};size_t required=0;
@@ -333,6 +355,18 @@ int main(void){
     CHECK(lie_sequence_prefill(s,input,5,&e)==LIE_INVALID);
     CHECK(lie_sequence_close(&s,&e)==LIE_OK && !s && !live_sessions);
     CHECK(lie_model_close(&m,&e)==LIE_OK && !m);
+#if LIE_GLM53_BATCH_PREFILL && LIE_GLM53_PREFILL_CHUNK4096
+    m=model(&e,131200,4096);
+    CHECK(lie_model_get_info(m,&mi,&e)==LIE_OK && mi.prefill_capacity==4096);
+    lie_glm53_batch_plan expected_4096;
+    CHECK(lie_glm53_batch_plan_make_for_prefill(131200,4096,&expected_4096,&e)==LIE_OK);
+    CHECK(mi.deferred_workspace_bytes==expected_4096.total_bytes);
+    CHECK(lie_sequence_create(m,&s,&e)==LIE_OK && s && session_open_chunk==4096);
+    CHECK(lie_sequence_close(&s,&e)==LIE_OK && lie_model_close(&m,&e)==LIE_OK);
+#else
+    lie_model_options unsupported_chunk={LIE_EXECUTOR_ABI,sizeof(unsupported_chunk),131200,4096};
+    CHECK(lie_backend_open("synthetic-only",&unsupported_chunk,&m,&e)==LIE_INVALID && !m);
+#endif
     /* A cumulative prefix adding exactly one token is still prefill. */
     m=model(&e,8,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);
     unsigned pp_before=prefill_steps,tg_before=decode_steps;

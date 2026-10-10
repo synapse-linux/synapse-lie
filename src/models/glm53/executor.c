@@ -22,6 +22,12 @@
 #ifndef LIE_GLM53_GREEDY_DECODE
 #define LIE_GLM53_GREEDY_DECODE 0
 #endif
+#ifndef LIE_GLM53_BATCH_PREFILL
+#define LIE_GLM53_BATCH_PREFILL 0
+#endif
+#ifndef LIE_GLM53_PREFILL_CHUNK4096
+#define LIE_GLM53_PREFILL_CHUNK4096 0
+#endif
 
 struct lie_model {
     lie_glm53_model *weights;
@@ -122,7 +128,9 @@ lie_status lie_backend_open(const char *path, const lie_model_options *o,
     if (!path || !o || o->abi_version != LIE_EXECUTOR_ABI ||
         o->struct_bytes != sizeof(*o) || !o->context_tokens ||
         o->context_tokens > 1048576 || !o->prefill_chunk_tokens ||
-        o->prefill_chunk_tokens > o->context_tokens)
+        o->prefill_chunk_tokens > o->context_tokens ||
+        o->prefill_chunk_tokens >
+            (LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u))
         return fail(e, LIE_INVALID, "Invalid GLM model options");
     lie_model *m = calloc(1, sizeof(*m));
     if (!m) return fail(e, LIE_RESOURCE_LIMIT, "Cannot allocate GLM model");
@@ -135,8 +143,8 @@ lie_status lie_backend_open(const char *path, const lie_model_options *o,
     if (status == LIE_OK) status = lie_glm53_state_plan(m->weights, o->context_tokens, &plan, e);
 #if LIE_GLM53_BATCH_PREFILL
     lie_glm53_batch_plan workspace;
-    if(status==LIE_OK)status=lie_glm53_batch_plan_make(o->context_tokens,
-        o->context_tokens<2048?o->context_tokens:2048,&workspace,e);
+    if(status==LIE_OK)status=lie_glm53_batch_plan_make_for_prefill(
+        o->context_tokens,o->prefill_chunk_tokens,&workspace,e);
 #endif
     lie_gguf_catalog_close(&catalog);
     if (status != LIE_OK) {
@@ -206,8 +214,8 @@ lie_status lie_model_get_info(lie_model *m, lie_model_info *out, lie_error *e) {
         .session_bytes=plan.total_bytes+(m->mtp?mtp_gpu_extra_bytes(m->options.context_tokens):0)};
 #if LIE_GLM53_BATCH_PREFILL
     lie_glm53_batch_plan workspace;
-    status=lie_glm53_batch_plan_make(m->options.context_tokens,
-        m->options.context_tokens<2048?m->options.context_tokens:2048,&workspace,e);
+    status=lie_glm53_batch_plan_make_for_prefill(m->options.context_tokens,
+        m->options.prefill_chunk_tokens,&workspace,e);
     if(status!=LIE_OK)return status;
     out->deferred_workspace_bytes=workspace.total_bytes;
 #endif
@@ -307,8 +315,10 @@ lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
     if(lie_glm53_stack_save(&s->caller_stack)!=0)
         status=fail(e,LIE_BACKEND_FAILED,"Cannot capture GLM caller signal stack");
     else status=m->mtp?
-        lie_glm53_session_open_mtp(m->weights,m->options.context_tokens,&s->session,e):
-        lie_glm53_session_open(m->weights,m->options.context_tokens,&s->session,e);
+        lie_glm53_session_open_mtp_with_prefill_chunk(m->weights,
+            m->options.context_tokens,m->options.prefill_chunk_tokens,&s->session,e):
+        lie_glm53_session_open_with_prefill_chunk(m->weights,
+            m->options.context_tokens,m->options.prefill_chunk_tokens,&s->session,e);
     if(status!=LIE_OK){
         if(lie_glm53_stack_restore(&s->caller_stack)!=0)
             status=fail(e,LIE_BACKEND_FAILED,"Cannot restore GLM caller signal stack");

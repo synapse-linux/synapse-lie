@@ -1,0 +1,64 @@
+{
+  "schema": "synapse-lie.glm53-chunk-capacity-fix.v1",
+  "date": "2026-10-10",
+  "branch": "feature/glm53-dsa-decode-split",
+  "kyojin_source_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "change": {
+    "bug": "The executor planned and reported workspace for the requested prefill chunk, but session creation allocated batch buffers at the build-time maximum.",
+    "fix": "Pass the selected chunk capacity into AR/MTP session admission and use one context-capped batch plan for model info and session allocations.",
+    "context_tokens": 131200,
+    "chunk_2048_workspace_bytes": 3018904324,
+    "chunk_4096_workspace_bytes": 6037795844,
+    "avoidable_bytes_for_2048_request_before_fix": 3018891520,
+    "gpu_or_model_execution": false,
+    "gpu_memory_fit_proven": false
+  },
+  "tests": [
+    {
+      "profile": "Kyojin candidate, PREFILL_CHUNK4096=ON",
+      "build_directory": "/tmp/glm53-kyojin-chunk4096-runner-r1",
+      "targets": ["test_glm53_batch_layout", "test_glm53_executor_contract", "synapse-lie-bench"],
+      "build_exit": 0,
+      "ctest": ["glm53_batch_layout", "glm53_executor_contract"],
+      "ctest_exit": 0,
+      "layout_checks": 6420,
+      "executor_contract_checks": 570,
+      "bench_sha256": "b4e0ad8abf0e5c1c6a56e602d7a2357a4b001916c54368097af33a86c02bb848"
+    },
+    {
+      "profile": "Kyojin candidate with PREFILL_CHUNK4096=OFF",
+      "build_directory": "/tmp/glm53-kyojin-chunk4096-runner-off-r1",
+      "targets": ["test_glm53_batch_layout", "test_glm53_executor_contract", "synapse-lie-bench"],
+      "build_exit": 0,
+      "ctest": ["glm53_batch_layout", "glm53_executor_contract"],
+      "ctest_exit": 0,
+      "layout_checks": 6420,
+      "executor_contract_checks": 556,
+      "bench_sha256": "e8bf221ea8693ccfabeddf3b56ad3ccc38eedd2698d316b1dcc1f07bfd60f848"
+    },
+    {
+      "profile": "Kyojin candidate, chunk4096 ON; fused mHC/DSA verify fixture toggles OFF",
+      "build_directory": "/tmp/glm53-kyojin-session-chunk4096-fixture-r1",
+      "target": "test_glm53_batch_graph",
+      "build_exit": 0,
+      "ctest_exit": 0,
+      "fixture": "CPU fake GPU records session buffer sizes and checks that the 2048-to-4096 allocation delta equals the independent batch-plan workspace delta. It does not evaluate model arithmetic."
+    },
+    {
+      "profile": "Same graph fixture with ASan/UBSan",
+      "build_directory": "/tmp/glm53-kyojin-session-chunk4096-asan-r1",
+      "build_exit": 0,
+      "ctest_command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir /tmp/glm53-kyojin-session-chunk4096-asan-r1 -R '^glm53_batch_graph$' --output-on-failure",
+      "ctest_exit": 0,
+      "limitation": "LeakSanitizer was disabled because the CTest wrapper uses ptrace, under which LSan aborts. AddressSanitizer and UndefinedBehaviorSanitizer remained enabled."
+    }
+  ],
+  "scope": {
+    "gpu_device_used": false,
+    "model_opened": false,
+    "model_hash_or_conversion": false,
+    "remote_host_used": false,
+    "performance_result": false,
+    "next_step": "Use the exact physical 131072-token IDs for a matched 128K chunk2048/chunk4096 pair only after a new .157 admission; capture memory-fit and PP/TG separately."
+  }
+}

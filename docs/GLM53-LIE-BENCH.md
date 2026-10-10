@@ -88,6 +88,11 @@ in a generated build-tree copy. A candidate built with
 fails before model access. The standard `--tokens-file` path is available in
 both builds; the pinned `.deps` source remains unchanged. See the
 [chunk-control evidence](../evidence/glm53-lie-bench-core-chunk-control-r1/build.json).
+The current binaries also pass a local session-allocation contract check: the
+selected workspace follows the requested chunk instead of reserving the build
+maximum. At context131,200, planned workspace is3,018,904,324 bytes for2048
+and6,037,795,844 bytes for4096. This is host-side plan evidence only; the 4096
+GPU memory-fit observation must still be collected during the admitted pair.
 
 The ready 128K comparison uses the exact saved131,072 physical IDs and
 capacity131,200, chunk2048 versus4096, TG128, C1, warmups0, repetitions1 and

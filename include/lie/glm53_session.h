@@ -17,10 +17,18 @@ typedef enum lie_glm53_phase {LIE_GLM53_PREFILL, LIE_GLM53_DECODE} lie_glm53_pha
 #define LIE_GLM53_MTP_MAX_DRAFT 3u
 lie_status lie_glm53_session_open(const lie_glm53_model *, uint32_t context_tokens,
                                 lie_glm53_session **, lie_error *);
+/* Explicit chunk-capacity form used by the serving executor so its planned
+ * scratch and reported deferred workspace match the caller's actual chunk. */
+lie_status lie_glm53_session_open_with_prefill_chunk(const lie_glm53_model *,
+    uint32_t context_tokens,uint32_t prefill_chunk_tokens,
+    lie_glm53_session **,lie_error *);
 /* MTP admission uses the same trunk session plus an independently owned
  * layer-45 DSA frontier. Ordinary AR sessions do not allocate predictor state. */
 lie_status lie_glm53_session_open_mtp(const lie_glm53_model *, uint32_t context_tokens,
                                     lie_glm53_session **, lie_error *);
+lie_status lie_glm53_session_open_mtp_with_prefill_chunk(
+    const lie_glm53_model *,uint32_t context_tokens,uint32_t prefill_chunk_tokens,
+    lie_glm53_session **,lie_error *);
 lie_status lie_glm53_session_close(lie_glm53_session **, lie_error *);
 /* One completed causal token, including all45 trunk layers. No automatic BOS,
  * chat rendering, sampling, MTP or CPU model forward. Full output capacity is
