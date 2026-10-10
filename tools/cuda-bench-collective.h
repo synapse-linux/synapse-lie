@@ -56,6 +56,7 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
             for(uint32_t i=0;i<o->users;++i)active+=admitted[i] && !done[i];
         }
         for(uint32_t i=0;!filling_round && i<o->users;++i)if(!done[i] && !admitted[i]) {
+            if(!bench_user_arrived(o,i,counts[0],done[0]))break;
             if(active==plan->collective.slots)break;
             uint32_t accepted=0;COLLECT(lie_cuda_qwen_collective_admit(*owner,n,o->outputs,slot+i,limits+i,&accepted,&error),"collective request admission");
             if(!accepted){held_request=1;break;}
@@ -202,7 +203,7 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
         }
         for(uint32_t i=0;i<o->users;++i)if(pending_reset[i])COLLECT(lie_cuda_qwen_collective_reset(*owner,slot[i],&error),"completed slot retirement");
         uint32_t waiting=0,ready_slots[BENCH_USERS],joined_live=0;
-        for(uint32_t i=0;i<o->users;++i)waiting+=!done[i] && !admitted[i];
+        for(uint32_t i=0;i<o->users;++i)waiting+=bench_user_arrived(o,i,counts[0],done[0]) && !done[i] && !admitted[i];
         COLLECT(lie_cuda_qwen_collective_decode_select(*owner,ready_slots,BENCH_USERS,&joined_live,&error),"joined live selection");
         COLLECT(lie_prompt_policy_fill_continue(live_n!=0,pieces_n,joined_live!=0,
             waiting,held_request,&filling_round,&error),"original prompt-fill continuation");

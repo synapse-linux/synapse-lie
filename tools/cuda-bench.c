@@ -67,6 +67,7 @@ struct bench_options {
     uint32_t marker_opener_count,marker_assistant_count;
     uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
     uint32_t resident,warmups,repetitions,host_sampling,original_gdn,draft,mtp_copy,logprobs,logprob_top;
+    uint32_t stagger_after_first_output;
     uint64_t budget;
     double decode_share,confidence;
     lie_sampling sampling;
@@ -76,6 +77,16 @@ struct bench_options {
     lie_qwen_draft_selection_kind draft_selection;
     int32_t grammar_think_end;
 };
+/* Benchmark arrival control, shared by both collective clients. A request
+ * held until the first output is not yet in Scheduler.waiting and must not
+ * make MultiDecoder._fill yield before it arrives. */
+#ifdef LIE_CUDA_COLLECTIVE
+static int bench_user_arrived(const struct bench_options *o,uint32_t user,uint32_t first_outputs,uint32_t first_done) {
+    /* A failed or terminal first request cannot emit another token. Release
+     * the remaining queued requests so the bounded trial can retire. */
+    return !o->stagger_after_first_output || user==0 || first_outputs!=0 || first_done!=0;
+}
+#endif
 #ifdef LIE_CUDA_COLLECTIVE
 static lie_status serial_client_storage(const struct bench_options *,const lie_qwen_mlx_config *,uint64_t *,lie_error *);
 #endif
@@ -107,6 +118,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
         if(!strcmp(key,"--prefill-heads")) { o.keep_prefill_logits=1;continue; }
         if(!strcmp(key,"--plan-only")) { o.plan_only=1;continue; }
         if(!strcmp(key,"--ignore-eos")) { o.ignore_eos=1;continue; }
+        if(!strcmp(key,"--stagger-after-first-output")) { o.stagger_after_first_output=1;continue; }
         if(!strcmp(key,"--ple-on-ssd")) { if(ple_storage_explicit && !o.ple_on_ssd)return 0;o.ple_on_ssd=1;ple_storage_explicit=1;continue; }
         if(!strcmp(key,"--ple-on-ram")) { if(ple_storage_explicit && o.ple_on_ssd)return 0;o.ple_on_ssd=0;ple_storage_explicit=1;continue; }
         if(++i==argc)return 0;
@@ -198,7 +210,9 @@ static int options(int argc,char **argv,struct bench_options *out) {
        (o.ple_on_ssd && (!o.original_gdn || o.io_workers!=16)) ||
        !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
        (o.kv_bits!=4 && o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
-       (share_requested && o.original_gdn!=2) || ((o.draft || o.logprobs || o.grammar_enabled) && ((o.original_gdn!=2 && o.original_gdn!=3) || o.host_sampling)) ||
+       (share_requested && o.original_gdn!=2) ||
+       (o.stagger_after_first_output && (o.original_gdn!=2 || o.users<2 || o.outputs<2)) ||
+       ((o.draft || o.logprobs || o.grammar_enabled) && ((o.original_gdn!=2 && o.original_gdn!=3) || o.host_sampling)) ||
        (o.mtp_copy && (o.original_gdn!=2 || o.host_sampling)) || (serial_requested && o.original_gdn!=3) ||
        (o.grammar_enabled && o.logprobs) ||
        (o.original_gdn==3 && (o.users!=1 || o.host_sampling || o.keep_prefill_logits)) ||
@@ -696,6 +710,7 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
     if(r!=LIE_OK) { diagnostic("plan",r,&error);return 2; }
     fprintf(out,"{\"event\":\"plan\",\"schema\":\"%s\",\"engine\":\"lie-owned-cuda\",\"prompt_tokens\":%u,\"output_limit\":%u,\"context\":%u,\"chunk\":%u,\"concurrency\":%u,\"kv_bits\":%u,\"weights_bytes\":%"PRIu64",\"loading_peak_device_bytes\":%"PRIu64",\"loading_staging_bytes\":%"PRIu64",\"session_device_bytes\":%"PRIu64",\"session_pinned_bytes\":%"PRIu64",\"session_host_bytes\":%"PRIu64",\"accounted_bytes\":%"PRIu64",\"memory_budget_bytes\":%"PRIu64",\"io_workers\":%u,\"io_worker_stack_bytes\":%"PRIu64",\"metadata_only\":%s",o->resident?"synapse-lie.cuda-bench.v2":"synapse-lie.cuda-bench.v1",n,o->outputs,o->context,p.session.max_rows,o->users,o->kv_bits,p.resident,p.weights.device_budget_bytes,p.weights.staging_budget_bytes,p.sizes.device_bytes,p.sizes.pinned_bytes,p.sizes.host_bytes,p.accounted,o->budget,p.io.workers,(uint64_t)p.io.workers*LIE_IO_WORKER_STACK_BYTES,o->plan_only?"true":"false");
     fprintf(out,",\"weight_groups\":%u,\"mtp_weight_groups\":%u",lie_qwen_model_weights_groups(host),lie_qwen_model_weights_mtp(host)?1u:0u);
+    fprintf(out,",\"arrival_schedule\":\"%s\"",o->stagger_after_first_output?"after-first-output":"all-at-start");
     fprintf(out,",\"ple_storage\":\"%s\",\"future_lookups_enabled\":%s",ple_storage,o->ple_future?"true":"false");
     fprintf(out,",\"ple_on_ssd_requested\":%s,\"ple_bf16_tables\":%u,\"ple_ssd_tables\":%u",o->ple_on_ssd?"true":"false",bf16_tables,o->original_gdn?ssd_tables:0);
     fprintf(out,",\"ple_fp8_tables\":%u,\"ple_nvfp4_tables\":%u",fp8_tables,nvfp4_tables);
@@ -985,6 +1000,7 @@ static void usage(void) {
           "  --prefix-cache fresh|reuse  Serial kept-prefix policy (default fresh; attention KV remains enabled)\n"
           "  --marker-openers FILE --marker-assistant FILE  Exact original template marker IDs, bounded ASCII\n"
           "  --decode-share N      Original live decode/pass time share (default 0; collective only)\n"
+          "  --stagger-after-first-output  Queue requests 2..N only after request 1 emits its first token (collective only)\n"
           "  --mode ar|mtp         Shared original Stream requests (default ar; collective/device only)\n"
           "  --mtp-confidence N    Original initial/grouped MTP threshold, 0..1 (default 0.7)\n"
           "  --mtp-copy 0|1        Original indexed copy drafts (default 0; TENSORFOLD_MTP_COPY=1 enables)\n"

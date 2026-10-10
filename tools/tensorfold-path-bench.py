@@ -25,6 +25,7 @@ p.add_argument('--engine-version', choices=['v0.6.1', 'v0.3.6.3'], default='v0.6
 p.add_argument('--vision', choices=['on', 'off'], default='on')
 p.add_argument('--source-root')
 p.add_argument('--idle-ms', type=int, default=0)
+p.add_argument('--stagger-after-first-output', action='store_true')
 p.add_argument('--reactive-library')
 p.add_argument('--reactive-credit',type=int,default=8)
 p.add_argument('--reactive-hold-ms',type=int,default=0)
@@ -33,6 +34,8 @@ if a.drafts == 'on' and not 1 <= a.depth <= 15:
     p.error('Drafts require depth from 1 to 15')
 if not 0 <= a.idle_ms <= 60000 or (a.vision == 'on' and a.slots < 2):
     p.error('Invalid complete-path profile or idle interval')
+if a.stagger_after_first_output and (a.workload_plan or a.reactive_library or a.concurrency < 2 or a.output_tokens < 2):
+    p.error('Staggered arrivals require ordinary multi-request trials with at least two outputs')
 if a.source_root and not a.source_root.startswith('/'):
     p.error('Source root must be absolute')
 if not 0<=a.reactive_credit<=64 or not 0<=a.reactive_hold_ms<=60000 or (a.reactive_library and
@@ -83,7 +86,8 @@ with Path(a.output).open('x') as output:
         output.write(json.dumps({'event': 'trial_begin', 'trial': trial, 'warmup': j['warmup'],
                                  'mode': 'python-direct','workload':j['label']}) + '\n')
         output.write(engine.run(j['ids'],j['count'],j['width'],j['temperature'],
-                                a.top_k,a.top_p,j['seed'],a.drafts == 'on') + '\n')
+                                a.top_k,a.top_p,j['seed'],a.drafts == 'on',
+                                stagger_after_first_output=a.stagger_after_first_output) + '\n')
         output.flush()
         print(f'Completed trial {trial}', flush=True)
         if j['idle'] and trial + 1 < len(jobs):

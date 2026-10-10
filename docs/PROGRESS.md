@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## C1 mixed-request comparison control prepared — 2026-10-10
+
+`synapse-lie-bench --stagger-after-first-output` and the pinned Python-engine
+wrapper now apply the same request-arrival boundary to the native collective
+and original-request clients.
+Requests after the first are absent from the scheduler's waiting count until
+the first request emits a token; a first request that ends without a token
+releases them so the trial can retire. The plan JSON records the schedule.
+Both HOST comparison-client objects compile in ordinary and ASan/UBSan builds;
+the focused wrapper-arrival, prompt-policy and benchmark-report CTests pass in
+both configurations.
+No CUDA build or original-weight run was made for this change. The [C1 checklist](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10)
+remains **40 checked, 21 open** pending actual mixed-request admission,
+State/cache and numerical comparison.
+
 ## Roadmap update: all-live grammar failure returns before C1 prompt selection — 2026-10-10
 
 The original-request comparison client previously selected a prompt piece

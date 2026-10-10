@@ -191,6 +191,7 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             for(uint32_t i=0;i<o->users;++i)active+=b->admitted[i] && !b->done[i];
         }
         for(uint32_t i=0;!filling_round && i<o->users;++i)if(!b->done[i] && !b->admitted[i]) {
+            if(!bench_user_arrived(o,i,b->counts[0],b->done[0]))break;
             /* Scheduler._admit leaves requests queued once max_streams is full.
              * Only a failed admit below that limit becomes its held request. */
             if(active==plan->collective.slots)break;
@@ -326,7 +327,7 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
          * after this pass; a held request does not. */
         uint32_t waiting=0,ready_slots[BENCH_USERS],joined_live=0;
         for(uint32_t i=0;i<o->users;++i)if(!b->done[i]) {
-            if(!b->admitted[i])++waiting;
+            if(bench_user_arrived(o,i,b->counts[0],b->done[0]) && !b->admitted[i])++waiting;
         }
         ORIGINAL(lie_cuda_qwen_collective_decode_select(*owner,ready_slots,BENCH_USERS,&joined_live,&error),"original joined live selection");
         ORIGINAL(lie_prompt_policy_fill_continue(live_n!=0,pn,joined_live!=0,

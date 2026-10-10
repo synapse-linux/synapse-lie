@@ -93,6 +93,15 @@ performance gates remain separate. Whenever a box below is checked, update
 this compact view, count, commit reference and `docs/PROGRESS.md` in the same
 commit, then report the change to the owner.
 
+The two C1 benchmark clients and the pinned Python-engine wrapper now accept
+`--stagger-after-first-output`: only the first request is initially available
+to admission, and requests 2..N enter after its first emitted token. Before
+that boundary, the unarrived requests are excluded from `_fill`'s
+foreground-wait test. The native plan JSON and Python trial record the arrival
+schedule. This makes a later mixed
+decode/prefill comparison possible; **no C1 checkbox or 40/21 count changes**
+until original-weight State/cache/pass decisions have been compared.
+
 The current selected inference source now builds as native CUDA
 `synapse-lie-bench` on `.158` at SM 12.1 after the serial field fixes in
 `2698a2dd`. The supervised incremental build exited 0, and five focused HOST

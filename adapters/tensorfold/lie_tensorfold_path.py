@@ -100,13 +100,16 @@ class PathEngine:
                                  'numerical_owner':'complete-upstream'}
         self.header=json.dumps(header,separators=(',',':'))
 
-    def run(self, prompt, count, concurrency, temperature, top_k, top_p, seed, draft):
+    def run(self, prompt, count, concurrency, temperature, top_k, top_p, seed, draft,
+            stagger_after_first_output=False):
         if self.failed:
             raise RuntimeError('Imported engine failed; inference retry is prohibited')
         if not 1 <= concurrency <= self.slots or not prompt or count < 1:
             raise ValueError('Invalid complete-path request geometry')
         if not math.isfinite(temperature) or not math.isfinite(top_p) or not 0 <= top_p <= 1 or top_k < 0:
             raise ValueError('Invalid sampling configuration')
+        if stagger_after_first_output and (concurrency < 2 or count < 2 or self.reactive is not None):
+            raise ValueError('Staggered arrivals require two ordinary requests with at least two outputs')
         sampling = None if temperature <= 0 else self.Sampling(seed, temperature, top_k, top_p)
         if self.reactive is not None:
             try:
@@ -117,18 +120,27 @@ class PathEngine:
             except BaseException:
                 self.failed=True
                 raise
-        barrier = threading.Barrier(concurrency) if concurrency > 1 else None
+        barrier = threading.Barrier(concurrency) if concurrency > 1 and not stagger_after_first_output else None
+        arrival = threading.Event() if stagger_after_first_output else None
         def request(index):
             tokens, notices = [], []
             if barrier:
                 barrier.wait()
+            if arrival is not None and index:
+                arrival.wait()
             start = time.monotonic_ns()
             def emitted(new):
                 now = time.monotonic_ns() - start
                 tokens.extend(new)
                 notices.extend([now] * len(new))
+                if arrival is not None and index == 0 and tokens:
+                    arrival.set()
                 return False
-            stats = self.engine.generate(list(prompt), count, sampling, emitted, draft=bool(draft))
+            try:
+                stats = self.engine.generate(list(prompt), count, sampling, emitted, draft=bool(draft))
+            finally:
+                if arrival is not None and index == 0:
+                    arrival.set()  # A failed first request cannot leave other workers blocked.
             elapsed = time.monotonic_ns() - start
             if not tokens or len(tokens) > count:
                 raise RuntimeError('Invalid completed token sequence')
@@ -146,6 +158,7 @@ class PathEngine:
                 with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency) as pool:
                     rows = list(pool.map(request, range(concurrency)))
             return json.dumps({'event': 'trial', 'concurrency': concurrency, 'draft': bool(draft),
+                               'arrival_schedule': 'after-first-output' if arrival is not None else 'all-at-start',
                                'temperature': temperature, 'top_k': top_k, 'top_p': top_p, 'seed': seed,
                                'wall_ns': time.monotonic_ns() - start, 'requests': rows}, separators=(',', ':'))
         except BaseException:

@@ -35,7 +35,10 @@ multi-request and repeatable performance acceptance remain open.
 [HC transport receipt](benchmarks/2026-10-10/hc-bshared-source-smoke.json).
 Both benchmark clients now use the shared C17 prompt-fill continuation
 decision, checked against seven pinned Python `_fill` boundaries. Mixed-request
-GPU scheduling and timing are still open.
+GPU scheduling and timing are still open. `--stagger-after-first-output`
+prepares the same delayed second-request arrival in the native comparison
+clients and pinned Python wrapper; it has not yet been run against original
+weights.
 [Source receipt](benchmarks/2026-10-10/c1-fill-core-source.json).
 
 The newer `f61688ac` build has one SSD-to-SSD 8K/2048-output correctness
