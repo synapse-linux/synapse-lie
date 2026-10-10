@@ -30,10 +30,11 @@ def output_ids_hash(ids):
     return hashlib.sha256(json.dumps(ids, separators=(",", ":")).encode()).hexdigest()
 
 
-def review(bench, input_file, prompt_tokens, context, output_tokens=128):
-    if (prompt_tokens <= 0 or prompt_tokens % 2048 or
+def review(bench, input_file, prompt_tokens, context, output_tokens=128,
+           chunk_tokens=2048):
+    if (chunk_tokens <= 0 or prompt_tokens <= 0 or prompt_tokens % chunk_tokens or
             context < prompt_tokens + output_tokens or output_tokens != 128):
-        raise ValueError("Invalid 2K/TG128 prompt geometry")
+        raise ValueError("Invalid chunk/TG128 prompt geometry")
     raw = [json.loads(line) for line in bench.read_text().splitlines()]
     if tuple(row.get("event") for row in raw) != EVENTS:
         raise ValueError("Incomplete or unexpected core benchmark event sequence")
@@ -50,7 +51,7 @@ def review(bench, input_file, prompt_tokens, context, output_tokens=128):
             identity.get("synthetic") is not False or
             identity.get("input_kind") != "physical-tokens" or
             identity.get("context_capacity") != context or
-            identity.get("prefill_chunk") != 2048 or
+            identity.get("prefill_chunk") != chunk_tokens or
             identity.get("users") != 1 or identity.get("output_limit") != output_tokens or
             identity.get("warmups") != 0 or identity.get("repetitions") != 1 or
             identity.get("cache_policy") != "off" or
@@ -60,7 +61,7 @@ def review(bench, input_file, prompt_tokens, context, output_tokens=128):
             job.get("rep") != 0 or job.get("warmup") != 0 or job.get("user") != 0 or
             job.get("prompt_tokens") != prompt_tokens or
             job.get("prefill_tokens") != prompt_tokens or
-            job.get("prefill_calls") != prompt_tokens // 2048 or
+            job.get("prefill_calls") != prompt_tokens // chunk_tokens or
             job.get("cached_tokens") != 0 or
             job.get("output_tokens") != output_tokens or
             job.get("decode_calls") != output_tokens or
@@ -87,6 +88,7 @@ def review(bench, input_file, prompt_tokens, context, output_tokens=128):
         "output_ids_sha256": output_ids_hash(job["output_ids"]),
         "prompt_tokens": prompt_tokens,
         "context_capacity": context,
+        "prefill_chunk": chunk_tokens,
         "output_tokens": output_tokens,
         "prefill_ns": prefill_ns,
         "decode_ns": decode_ns,
@@ -101,9 +103,11 @@ def main():
     parser.add_argument("--input-file", type=Path, required=True)
     parser.add_argument("--prompt-tokens", type=int, required=True)
     parser.add_argument("--context", type=int, required=True)
+    parser.add_argument("--chunk", type=int, default=2048)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    result = review(args.bench, args.input_file, args.prompt_tokens, args.context)
+    result = review(args.bench, args.input_file, args.prompt_tokens, args.context,
+                    chunk_tokens=args.chunk)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x") as stream:
         json.dump(result, stream, indent=2)

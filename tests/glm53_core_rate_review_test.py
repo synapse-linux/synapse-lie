@@ -52,6 +52,22 @@ class CoreRateReviewTest(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         REVIEW.review(path, INPUT, 16384, 32768)
 
+    def test_4096_chunk_is_reviewed_without_assuming_2048(self):
+        rows = [json.loads(x) for x in BENCH.read_text().splitlines()]
+        rows[0]["prefill_chunk"] = 4096
+        rows[3]["prefill_calls"] = 4
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bench.jsonl"
+            path.write_text("\n".join(json.dumps(x) for x in rows) + "\n")
+            result = REVIEW.review(path, INPUT, 16384, 32768,
+                                   chunk_tokens=4096)
+            self.assertEqual(result["prefill_chunk"], 4096)
+            self.assertEqual(result["prompt_tokens"], 16384)
+
+    def test_invalid_chunk_geometry_is_rejected(self):
+        with self.assertRaises(ValueError):
+            REVIEW.review(BENCH, INPUT, 16384, 32768, chunk_tokens=3000)
+
 
 if __name__ == "__main__":
     unittest.main()

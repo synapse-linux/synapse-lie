@@ -1030,3 +1030,13 @@ number was produced. The next plan keeps CPU at98 C and, following the
 operator's stated thermal allowance, pins a separate 102 C GPU-edge ceiling;
 no fan, power or clock controls are changed.
 [Stopped-run evidence](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r1-4096/summary.json).
+
+The corrected 4096 retry completed: PP275.266 tok/s, TG9.674 tok/s on the
+canonical 131072-token physical prompt at context131200, C1/TG128/cache-off.
+The independent reviewer had hard-coded a 2048 chunk and falsely rejected the
+record; it now accepts an explicit chunk and verifies the 32 prefill calls.
+Strong closure passes. The earlier 2048 sample used another executable and
+cannot establish a chunk-size gain. Next: one 2048 run on this identical
+`f516f294` binary. The reported 370 tok/s reference remains unreconciled until
+its command and binary are recovered.
+[Completed 4096 record](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r2-4096/summary.json).

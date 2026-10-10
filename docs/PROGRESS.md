@@ -9967,3 +9967,16 @@ rate exists. Because the operator has stated that this host tolerates GPU
 operation above100 C, the next frozen request separates CPU98 C from GPU edge
 102 C. It changes no fan, power or clock controls. Receipt:
 [`thermal-stopped 4096 request`](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r1-4096/summary.json).
+
+The corrected chunk4096 retry completed the exact 128K C1 request (same
+physical IDs, context131200, TG128, cache off) on binary `f516f294` at CPU peak
+95.75 C and GPU edge peak100 C. PP is275.266 tok/s from 131072/476.165 s;
+TG is9.674 tok/s from 128/13.232 s. Total was510.660 s and TTFT495.226 s.
+The separate rate review initially rejected the valid record because its code
+hard-coded chunk2048; after making chunk an explicit review parameter, review
+exit0 confirms 32 prefill calls, zero cached tokens, physical IDs, and timers.
+Strong closure and release both verify. This is above the old pre-fix 2048
+observation, but that is not a causal comparison because its executable differs.
+The user-reported 370 tok/s still lacks its exact command and binary. The next
+single run is chunk2048 on this same `f516f294` executable to form a matched
+pair. [Completed 4096 receipt](../evidence/glm53-kyojin-packed-query-workspace-128k-155-20261011-r2-4096/summary.json).
