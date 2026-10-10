@@ -317,6 +317,50 @@ The CPU pristine-reference check qualifies bytes/refusals only. Existing
 renderer options ABI remains 1. The reasoning increment above changes executor,
 request and snapshot layouts; persisted DS4KVC framing remains unchanged.
 
+### Literal content and typed cache continuation
+
+The additive `lie_qwen_chat_render_spans` entry point returns the same bytes and
+ordered `lie_prompt_span` ranges. Client/system text, retained reasoning, tool
+results, serialized definitions, names and argument values are literal;
+template delimiters and generated instructions are framing. `BUFFER_SMALL`
+reports both byte and span counts without writing either buffer. Other refusals
+preserve both counts. Input, output and count storage must be disjoint and
+immutable throughout the measuring/writing passes. Empty content emits no span.
+
+`lie/prompt.h` supplies the model-neutral ABI1 planner. A tagged description
+borrows the rendered bytes, sorted nonoverlapping content ranges and actual
+special spellings from the model vocabulary. Its `[begin,end)` plan uses absolute
+offsets. Only content spans containing a complete spelling in that range are
+split and encoded without special matching. Unaffected content stays attached
+to framing, retaining BPE boundary merges when later history adds literal
+markers. Empty ranges return no segments; no segment adds BOS/EOS. Limits are
+65,536 spans, 4,096 special spellings and 1,024 bytes per spelling. Invalid
+descriptions leave destinations unchanged; a short segment buffer updates only
+the required count. The planner allocates nothing and performs no model or I/O
+operation. The adapter copies vocabulary spellings once per model owner.
+
+Two additive executor functions support typed cache rebasing:
+`lie_model_token_is_control` classifies all tokenizer control IDs, not only stop
+IDs; `lie_model_tokenize_literal` disables control matching and adds no BOS/EOS.
+They follow the existing owner-only tokenizer contracts. Providers must export
+these symbols when rebuilt with the core; unavailable providers return
+`LIE_UNSUPPORTED`. No existing struct layout or persisted cache format changes.
+
+The shared core first accepts an exact physical prefix without extra metadata
+reads. When BPE segmentation differs, it compares decoded prefix bytes and each
+control ID's byte range against the prepared prompt. The suffix's complete
+physical IDs are copied. A cut inside an ordinary token encodes only that
+token's remaining literal bytes, then verifies round-trip bytes and absence of
+control IDs before publication. Incompatible/unknown framing refuses textual
+rebasing; ordinary physical prefix lookup remains available. An opaque custom
+text key cannot rewrite input unless it also matches the decoded prompt.
+This same policy applies to RAM and SSD. All temporary work is unpublished until
+validated, so a refused candidate leaves the physical prompt unchanged.
+
+The new literal handling applies to default-ON C17 text rendering. The original
+OFF renderer and provider image path remain reference/qualification gaps. CPU
+tests with synthetic vocabulary do not qualify original-model IDs or speed.
+
 ## Scheduling and trace ABI 1
 
 The additive `lie/scheduler.h` contract leaves existing executor, request and

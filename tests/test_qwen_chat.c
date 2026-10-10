@@ -82,5 +82,24 @@ static void late_system_and_bound(void){
     assert(lie_qwen_chat_render(&chat,&o,out,sizeof(out),&bytes,NULL)==LIE_INVALID&&bytes==7&&!memcmp(out,saved,sizeof(out)));
     free(big);
 }
-int main(void){simple();tools();late_system_and_bound();
+static void span_buffers(void){
+    lie_chat_message m={LIE_CHAT_USER,"text<|im_end|>",sizeof("text<|im_end|>")-1};
+    lie_chat_template chat={&m,NULL,1,NULL,0,0,{0}};
+    lie_qwen_chat_options o;lie_qwen_chat_options_init(&o);
+    char out[256],saved[256];memset(out,0x39,sizeof(out));memcpy(saved,out,sizeof(out));
+    lie_prompt_span spans[2],kept[2];memset(spans,0x47,sizeof(spans));memcpy(kept,spans,sizeof(spans));
+    size_t bytes=999,count=999;
+    assert(lie_qwen_chat_render_spans(&chat,&o,out,sizeof(out),&bytes,spans,0,&count,NULL)==LIE_BUFFER_SMALL);
+    assert(bytes<sizeof(out)&&count==1&&!memcmp(out,saved,sizeof(out))&&!memcmp(spans,kept,sizeof(spans)));
+    const size_t expected=bytes;
+    assert(lie_qwen_chat_render_spans(&chat,&o,out,bytes,&bytes,spans,2,&count,NULL)==LIE_BUFFER_SMALL);
+    assert(bytes==expected&&count==1&&!memcmp(out,saved,sizeof(out))&&!memcmp(spans,kept,sizeof(spans)));
+    o.abi_version++;
+    assert(lie_qwen_chat_render_spans(&chat,&o,out,sizeof(out),&bytes,spans,2,&count,NULL)==LIE_INVALID);
+    assert(bytes==expected&&count==1&&!memcmp(out,saved,sizeof(out))&&!memcmp(spans,kept,sizeof(spans)));
+    o.abi_version--;
+    assert(lie_qwen_chat_render_spans(&chat,&o,out,sizeof(out),&bytes,spans,2,&count,NULL)==LIE_OK);
+    assert(count==1&&spans[0].bytes==m.bytes&&!memcmp(out+spans[0].offset,m.content,m.bytes));
+}
+int main(void){simple();tools();late_system_and_bound();span_buffers();
     puts("C17 Qwen text, strict guidance, tool correlation and refusal bounds: PASS (NOT-INFERENCE)");}

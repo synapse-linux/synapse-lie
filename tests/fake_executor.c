@@ -54,6 +54,8 @@ static atomic_uint steering_fault;
 void fake_steering_fault(unsigned value){atomic_store(&steering_fault,value);}
 static atomic_bool merge_tokenizer;
 void fake_tokenizer_merge(bool enabled){atomic_store(&merge_tokenizer,enabled);}
+static atomic_bool control_tokenizer;
+void fake_tokenizer_controls(bool enabled){atomic_store(&control_tokenizer,enabled);}
 void fake_state_padding(unsigned bytes){atomic_store(&state_padding,bytes);}
 void fake_state_fault(unsigned value){atomic_store(&state_fault,value);}
 static const char *reasoning_outputs[] = {
@@ -158,6 +160,14 @@ lie_status lie_model_attention_dispatch_snapshot(lie_model *m,
 lie_status lie_model_close(lie_model **m, lie_error *e) { (void)e; owner(*m); assert(!(*m)->sequences); lie_steering_bank_release(&(*m)->steering_bank); free(*m); *m=NULL; return LIE_OK; }
 lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages, size_t count, int32_t *out, size_t capacity, size_t *required, lie_error *e) {
     owner(m); assert(count && !m->failed);
+    if(atomic_load(&control_tokenizer)){
+        /* Explicit synthetic framing arm, never a production template rule. */
+        if(count==2&&messages[0].role==LIE_CHAT_SYSTEM&&
+           !strcmp(messages[0].content,"FIXTURE-CONTROL-FRAME"))
+            return lie_model_tokenize(m,messages[1].content,messages[1].bytes,out,capacity,required,e);
+        return lie_model_tokenize_literal(m,messages[count-1].content,
+            messages[count-1].bytes,out,capacity,required,e);
+    }
     const char *text=messages[count-1].content;
     int mode=!strcmp(text,"FAULT")?2:!strcmp(text,"LONG-A")?3:!strcmp(text,"LONG-B")?4:
              !strcmp(text,"CONTROL")?10:!strcmp(text,"EMPTY")?6:!strcmp(text,"PREFILL-FAULT")?7:!strcmp(text,"SLOW-PREFILL")?8:
@@ -216,10 +226,28 @@ lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_template *t, in
 }
 lie_status lie_model_tokenize(lie_model *m, const char *s, size_t n, int32_t *out, size_t cap, size_t *needed, lie_error *e) {
     owner(m);bool merged=atomic_load(&merge_tokenizer)&&n>=5&&s[0]=='a'&&s[1]=='b';
+    if(atomic_load(&control_tokenizer)){
+        size_t count=0;for(size_t i=0;i<n;++count){
+            if(i==0&&n>=8&&merged){if(count<cap)out[count]=500;i=2;continue;}
+            bool special=n-i>=5&&!memcmp(s+i,"<ctl>",5);
+            if(count<cap)out[count]=special?600:128+(unsigned char)s[i];
+            i+=special?5:1;
+        }
+        *needed=count;return count>cap?LIE_BUFFER_SMALL:LIE_OK;
+    }
     *needed=n-(merged?1:0);if(*needed>cap)return error(e,LIE_BUFFER_SMALL,"fixture_byte_bound");
     if(merged)out[0]=500;
     for(size_t i=merged?2:0;i<n;++i)out[i-(merged?1:0)]=128+(unsigned char)s[i];
     return LIE_OK;
+}
+lie_status lie_model_tokenize_literal(lie_model *m,const char *s,size_t n,int32_t *out,size_t cap,size_t *needed,lie_error *e){
+    owner(m);*needed=n;if(n>cap)return error(e,LIE_BUFFER_SMALL,"fixture_literal_bound");
+    for(size_t i=0;i<n;++i)out[i]=128+(unsigned char)s[i];
+    return LIE_OK;
+}
+lie_status lie_model_token_is_control(lie_model *m,int32_t token,uint32_t *out,lie_error *e){
+    owner(m);if(!out||token<0||token>=2048)return error(e,LIE_INVALID,"invalid fixture control token");
+    *out=token==600||token==2047;return LIE_OK;
 }
 lie_status lie_model_token_is_stop(lie_model *m, int32_t token, uint32_t *out, lie_error *e) {
     owner(m);
@@ -228,6 +256,7 @@ lie_status lie_model_token_is_stop(lie_model *m, int32_t token, uint32_t *out, l
 }
 lie_status lie_model_token_text(lie_model *m, int32_t token, char *out, size_t capacity, size_t *required, lie_error *e) {
     owner(m); assert(!m->failed); atomic_fetch_add(&text_calls,1);
+    if(token==600){*required=5;if(capacity<5)return LIE_BUFFER_SMALL;memcpy(out,"<ctl>",5);return LIE_OK;}
     if (token==1010 || token==1011) {
         *required=capacity+1;
         if (token==1010) { out[0]='X'; return LIE_OK; } /* Invalid claimed size, not an actual overrun. */

@@ -435,19 +435,85 @@ static const char *lookup_text(lie_job *j,size_t *bytes){
     *bytes=j->request.cache.text_bytes?j->request.cache.text_bytes:j->rendered_bytes;
     return j->request.cache.text_bytes?j->request.cache.text:j->rendered;
 }
+static bool token_control(lie_core *w,int32_t token,bool *control){
+    uint32_t value=2;lie_error e={0};
+    if(lie_model_token_is_control(w->model,token,&value,&e)!=LIE_OK||value>1)return false;
+    *control=value!=0;return true;
+}
+/* Equal text is insufficient: a literal spelling and a framing token decode
+ * to the same bytes. Match every control ID and its byte range before retaining
+ * noncanonical BPE history. The already prepared suffix remains authoritative.
+ * Exact physical prefixes avoid metadata reads and any retokenization. */
+static bool cache_prefix_controls(lie_core *w,lie_job *j,const int32_t *saved,
+                                  size_t count,size_t bytes,size_t *suffix){
+    if(!j->text_complete||!j->text_offsets||bytes>j->rendered_bytes)return false;
+    if(count<=j->tokens&&!memcmp(saved,j->prompt,count*sizeof(*saved))){
+        if(j->text_offsets[count]!=bytes)return false;
+        *suffix=count;return true;
+    }
+    size_t common=0;
+    while(common<count&&common<j->tokens&&saved[common]==j->prompt[common])++common;
+    size_t at=j->text_offsets[common],current=common;
+    if(at>bytes)return false;
+    for(size_t i=common;i<count;++i){
+        char piece[LIE_CORE_TOKEN_BYTES];size_t n=0;bool special=false;lie_error e={0};
+        if(lie_model_token_text(w->model,saved[i],piece,sizeof(piece),&n,&e)!=LIE_OK||
+           !n||n>sizeof(piece)||n>bytes-at||memcmp(piece,j->rendered+at,n)||
+           !token_control(w,saved[i],&special))return false;
+        size_t end=at+n;
+        if(current>=j->tokens)return false;
+        if(special){
+            if(j->text_offsets[current]!=at||j->text_offsets[current+1]!=end||
+               j->prompt[current]!=saved[i])return false;
+            ++current;
+        }else{
+            while(current<j->tokens&&j->text_offsets[current]<end){
+                bool original_control=false;
+                if(j->text_offsets[current+1]<=at||
+                   !token_control(w,j->prompt[current],&original_control)||original_control)return false;
+                if(j->text_offsets[current+1]>end)break;
+                ++current;
+            }
+        }
+        at=end;
+    }
+    if(at!=bytes)return false;
+    *suffix=current;return true;
+}
 static bool rebuild_prompt(lie_core *w,lie_job *j,const lie_state *state,const lie_cache_metadata *m){
     const lie_state_layout *l=lie_state_description(state);
     size_t key_bytes;const char *key=lookup_text(j,&key_bytes);
     if(!j->text_lookup||!m->text_bytes||m->text_bytes>key_bytes||
-       (m->flags&6u)!=(j->request.cache.flags&6u)||memcmp(m->text,key,m->text_bytes)||l->token_count>w->options.context)return false;
+       (m->flags&6u)!=(j->request.cache.flags&6u)||memcmp(m->text,key,m->text_bytes)||l->token_count>w->options.context||
+       !j->text_complete||key_bytes!=j->rendered_bytes||memcmp(key,j->rendered,key_bytes))return false;
+    size_t next=0;
+    if(!cache_prefix_controls(w,j,lie_state_tokens(state),l->token_count,m->text_bytes,&next))return false;
     int32_t *tokens=malloc((size_t)w->options.context*sizeof(*tokens));if(!tokens)return false;
     memcpy(tokens,lie_state_tokens(state),l->token_count*sizeof(*tokens));
-    size_t suffix=0;lie_error error={0};
-    lie_status rc=m->text_bytes==key_bytes?LIE_OK:
-        lie_model_tokenize(w->model,key+m->text_bytes,key_bytes-m->text_bytes,
-                           tokens+l->token_count,w->options.context-l->token_count,&suffix,&error);
-    size_t count=l->token_count+suffix;
-    bool ok=rc==LIE_OK&&count<=w->options.context&&j->output_limit<=w->options.context-count;
+    size_t count=l->token_count;bool ok=true;
+    if(next<j->tokens&&j->text_offsets[next]<m->text_bytes){
+        /* The cache cuts an ordinary token. Encode only that token's remaining
+         * literal bytes, then copy the rest of the canonical typed suffix. */
+        const size_t bytes=j->text_offsets[next+1]-m->text_bytes;
+        size_t n=0;lie_error error={0};
+        ok=lie_model_tokenize_literal(w->model,j->rendered+m->text_bytes,bytes,
+            tokens+count,w->options.context-count,&n,&error)==LIE_OK&&n<=w->options.context-count;
+        size_t verified=0;
+        for(size_t i=0;ok&&i<n;++i){
+            char piece[LIE_CORE_TOKEN_BYTES];size_t used=0;bool control=false;
+            ok=token_control(w,tokens[count+i],&control)&&!control&&
+                lie_model_token_text(w->model,tokens[count+i],piece,sizeof(piece),&used,&error)==LIE_OK&&
+                used&&used<=sizeof(piece)&&used<=bytes-verified&&
+                !memcmp(piece,j->rendered+m->text_bytes+verified,used);
+            if(ok)verified+=used;
+        }
+        ok=ok&&verified==bytes;if(ok)count+=n;
+        ++next;
+    }
+    size_t suffix=j->tokens-next;
+    ok=ok&&suffix<=w->options.context-count;
+    if(ok&&suffix){memcpy(tokens+count,j->prompt+next,suffix*sizeof(*tokens));count+=suffix;}
+    ok=ok&&j->output_limit<=w->options.context-count;
     for(size_t i=0;ok&&i<count;++i)if(tokens[i]<0||(uint32_t)tokens[i]>=w->info.model.vocab_tokens)ok=false;
     if(ok){pthread_mutex_lock(&j->gate);memcpy(j->prompt,tokens,count*sizeof(*tokens));j->tokens=count;j->info.prompt_tokens=(unsigned)count;
         pthread_mutex_unlock(&j->gate);

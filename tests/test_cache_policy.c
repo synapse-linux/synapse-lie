@@ -88,6 +88,56 @@ static void text_prefix_physical_control(void){
     }
     fake_tokenizer_merge(false);
 }
+static void literal_prefix_controls(void){
+    for(unsigned disk=0;disk<2;++disk)for(unsigned mode=0;mode<5;++mode){
+        char cwd[2048],base[2200],path[2300]={0};
+        if(disk){assert(getcwd(cwd,sizeof(cwd)));snprintf(base,sizeof(base),"%s/literal-cache-XXXXXX",cwd);
+            assert(mkdtemp(base));snprintf(path,sizeof(path),"%s/store",base);}
+        fake_tokenizer_controls(mode!=3);fake_tokenizer_merge(mode>=3);
+        lie_core_options o;lie_core_options_init(&o);
+        o.model_path=":fixture:";o.context=128;o.chunk=mode==3?1:4;
+        o.prefix_cache_bytes=disk?0:1024u*1024u;
+        unsigned frontier=mode==2?8:mode==3?1:mode==4?3:4;
+        o.cache_policy=(lie_cache_policy){.enabled=true,.text_prefix=true,
+            .min_tokens=1,.cold_max_tokens=frontier};
+        if(disk)o.ssd=(lie_store_options){path,1024u*1024u,1024u*1024u};
+        lie_core *core=lie_core_create(&o);assert(core);wait_core(core,LIE_READY);
+        for(unsigned step=0;step<2;++step){
+            const char *text=mode==0?(step?"abcd<ctl>x":"abcd"):
+                mode==3?(step?"abcdx":"a"):mode==4?(step?"ab<ctl>x":"ab<ctl>"):
+                (step?"<ctl>abcd":"<ctl>abc");
+            bool framed=(mode==1&&!step)||(mode==2&&step)||mode==4;
+            lie_core_request request;lie_core_request_init(&request);
+            lie_chat_message messages[]={{LIE_CHAT_SYSTEM,"FIXTURE-CONTROL-FRAME",21},
+                {LIE_CHAT_USER,text,strlen(text)}};
+            if(mode==3){request.kind=LIE_INPUT_TEXT;request.text=text;request.text_bytes=strlen(text);}
+            else{request.kind=LIE_INPUT_MESSAGES;request.chat.messages=messages+(framed?0:1);request.chat.count=framed?2:1;}
+            request.max_tokens=1;
+            lie_job *job=NULL;assert(!lie_core_submit(core,&request,&job));drain(job);
+            if(step){
+                int32_t expected[16];size_t n=0;
+                if(mode==2){expected[n++]=600;for(size_t i=5;i<strlen(text);++i)expected[n++]=128+(unsigned char)text[i];}
+                else if(mode==4){expected[n++]=225;expected[n++]=226;expected[n++]=600;expected[n++]=248;}
+                else for(size_t i=0;i<strlen(text);++i)expected[n++]=128+(unsigned char)text[i];
+                assert_prompt(job,expected,n);
+                lie_job_info info;lie_job_snapshot(job,&info);
+                const unsigned reused=mode==0?4:mode==3?1:mode==4?3:0;
+                if(info.cached_tokens!=reused||info.ssd_cached_tokens!=(disk?reused:0))
+                    fprintf(stderr,"literal cache disk=%u mode=%u: cached=%u ssd=%u expected=%u prompt=%u pp=%u\n",
+                        disk,mode,info.cached_tokens,info.ssd_cached_tokens,reused,info.prompt_tokens,info.prefill_tokens);
+                assert(info.cached_tokens==reused&&info.ssd_cached_tokens==(disk?reused:0));
+                assert(info.prefill_tokens==n-reused);
+            }
+            lie_job_release(job);
+            if(disk&&!step){lie_core_stop(core);wait_core(core,LIE_STOPPED);lie_core_destroy(core);
+                core=lie_core_create(&o);assert(core);wait_core(core,LIE_READY);}
+        }
+        lie_core_stop(core);wait_core(core,LIE_STOPPED);lie_core_destroy(core);
+        if(disk){clean(path);assert(!rmdir(base));}
+    }
+    fake_tokenizer_controls(false);fake_tokenizer_merge(false);
+    puts("Literal suffix, bidirectional control mismatch and partial BPE RAM/SSD rebasing PASS (NOT-INFERENCE)");
+}
 int main(void){
     lie_cache_policy policy;lie_cache_policy_init(&policy);
     assert(policy.min_tokens==512&&lie_cache_continued_step(&policy)==10240);
@@ -160,7 +210,7 @@ int main(void){
     assert(lie_model_close(&m,&error)==LIE_OK);
 
     if(LIE_DS4_CACHE_POLICY){
-        text_prefix_physical_control();
+        text_prefix_physical_control();literal_prefix_controls();
         lie_core_options o;lie_core_options_init(&o);o.model_path=":fixture:";o.context=128;o.chunk=4;
         o.cache_policy=(lie_cache_policy){.enabled=true,.capture_finish=true,.min_tokens=4,.cold_max_tokens=8,
             .continued_interval_tokens=4,.boundary_align_tokens=4};

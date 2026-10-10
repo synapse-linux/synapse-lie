@@ -43,6 +43,12 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *p, size_t
   size_t ignored=0; lie_status s=lie_model_tokenize(m,p->content,p->bytes,out,capacity,&ignored,e);
   out[p->bytes]=777; out[p->bytes+1]=888; return s;
 }
+lie_status lie_model_tokenize_literal(lie_model *m,const char *s,size_t bytes,int32_t *p,size_t cap,size_t *n,lie_error *e) {
+  return lie_model_tokenize(m,s,bytes,p,cap,n,e);
+}
+lie_status lie_model_token_is_control(lie_model *m,int32_t token,uint32_t *out,lie_error *e) {
+  (void)m;(void)token;(void)e;if(!out)return LIE_INVALID;*out=0;return LIE_OK;
+}
 lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
   (void)e; *out=calloc(1,sizeof(**out)); if (!*out) return LIE_RESOURCE_LIMIT;
   (*out)->model=m; return LIE_OK;

@@ -7,6 +7,14 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- Literal/framing segmentation in src/prompt.c follows EncodeRendered in
+  src/models/qwen/chat_template.cpp at independently fetched official Gufo
+  a41e88da229441f31b49cef5ea1cbfc5f2704dc3 (MIT). C17 owns range validation and
+  selective splitting; the Qwen C renderer supplies literal spans. LIE also
+  protects serialized definitions/names and validates control identity during
+  RAM/SSD rebasing. The private adapter binds vocabulary and tokenizer calls.
+  The CPU tokenizer fixture uses untouched f783fedb tokenizer sources, with
+  CMake SHA256 verification. No model data or sibling artifacts are imported.
 - Stable model-selected system-message ordering in lie/chat_history.h and the
   Qwen renderer follows official Gufo 05688f94aec4ecae21ea9be0d9eb5c6516e18829
   (PR449), independently reviewed against pinned base f783fedb. Original message

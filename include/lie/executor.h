@@ -202,11 +202,20 @@ lie_status lie_model_attention_dispatch_snapshot(lie_model *,
 lie_status lie_model_close(lie_model **, lie_error *);
 lie_status lie_model_tokenize(lie_model *, const char *utf8, size_t bytes,
                               int32_t *out, size_t capacity, size_t *required, lie_error *);
+/* Literal bytes, with vocabulary-control matching disabled and no BOS/EOS.
+ * Used only to reconstruct a partial ordinary token at a cache byte frontier;
+ * complete canonical suffix IDs are copied without retokenization. */
+lie_status lie_model_tokenize_literal(lie_model *, const char *, size_t,
+    int32_t *, size_t, size_t *, lie_error *);
 lie_status lie_model_token_text(lie_model *, int32_t token, char *out, size_t capacity,
                                 size_t *required, lie_error *);
 /* Owner-only vocabulary metadata; no model forward or sampler mutation.
  * Success copies exactly 0 or 1. Invalid tokens/destinations refuse. */
 lie_status lie_model_token_is_stop(lie_model *, int32_t token, uint32_t *out, lie_error *);
+/* All tokenizer control/special IDs, including non-stop framing tokens.
+ * Exactly 0 or 1 on success, same owner/lifetime rules as is_stop. Unsupported
+ * metadata refuses textual cache rebasing, never guesses from token spelling. */
+lie_status lie_model_token_is_control(lie_model *, int32_t, uint32_t *, lie_error *);
 /* Bounded text-only Qwen rendering; caller owns token buffer.
  * BUFFER_SMALL reports required physical tokens without creating/mutating a
  * session. */

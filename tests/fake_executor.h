@@ -21,4 +21,5 @@ void fake_state_padding(unsigned); /* Extra deterministic bytes; set between req
 fake_calls fake_calls_snapshot(void);
 lie_generation_options fake_generation_snapshot(void);
 void fake_tokenizer_merge(bool);
+void fake_tokenizer_controls(bool);
 #endif

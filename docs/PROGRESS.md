@@ -2,6 +2,31 @@
 
 # Development progress
 
+## Literal prompt content and cache continuation — October 10, 2026
+
+The default C17 Qwen text path now marks literal message, reasoning, tool-result,
+definition and argument content. A shared C17 planner disables special-token
+matching only for spans containing actual vocabulary spellings. Ordinary
+history keeps its existing BPE merges. No hardcoded model-name rule is added to
+the HTTP layer or core scheduler.
+
+Review also found that textual cache rebasing could turn a literal suffix back
+into control tokens. The core now checks cached control IDs and byte positions,
+copies the prepared suffix, and tokenizes only a partial ordinary token when a
+checkpoint ends inside it. Compatible noncanonical BPE prefixes remain reusable;
+incompatible framing falls back to the prepared physical prompt. RAM and SSD
+use the same check. Exact physical prefixes need no extra vocabulary inspection.
+
+Thirteen focused CPU tests pass with ASan/UBSan/LeakSanitizer, including the real
+pinned tokenizer with synthetic vocabulary, 11,796 pristine renderer cases,
+ten RAM/SSD rebase cases, semantic events and HTTP. The previous worker fails
+the new physical-ID regression; its actual failure is retained with initial
+build/fixture corrections in the [receipt](development/validation/literal-prompt-cache-host-2026-10-10.json).
+Both adapter configurations pass syntax checks. This is a local G2 prerequisite,
+not completion of native constrained tool grammars or original-weight validation.
+Image rendering and the legacy OFF renderer are unchanged. Original Mini r9
+continues on its frozen binary; no task runner, GPU job or remote build changes.
+
 ## Correct long reasoning markers in grammar construction — October 10, 2026
 
 The model-format API added at `b1c69c2d` admits 64-byte markers, but its grammar

@@ -189,6 +189,12 @@ Qwen moves late system/developer messages into the leading instruction block,
 preserving their relative order. Tool results remain paired with their calls;
 intervening instructions do not discard pending calls, reasoning or image
 attachments. Other model modules select their own rendering order.
+With the default C17 text renderer, a token spelling such as `<|im_end|>` inside
+a message, reasoning history, tool result or argument remains literal text.
+Only the template's framing becomes control tokens. Ordinary content retains
+its existing tokenization even when a later message contains such a spelling.
+Textual KV reuse preserves that distinction; byte-identical text with different
+control framing is not substituted for the prepared prompt.
 The tokenizer, GGUF template recognition, image-prompt renderer and model
 execution remain in the transitional provider. The new text path passes exact
 byte/refusal comparison against the pinned renderer on CPU; original-weight
@@ -196,7 +202,8 @@ token, cache, continuation and performance gates remain pending. Existing
 recorded GPU results use their separately frozen binaries. The current renderer
 passes 11,796 pristine CPU byte/refusal cases, including normalized late-message
 histories; real-model quality and cost remain
-pending.
+pending. Native constrained tool-argument grammars are the next G2 slice;
+the existing strict-function JSON guidance remains until that path is ready.
 
 ## Directional steering
 

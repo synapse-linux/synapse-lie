@@ -142,6 +142,12 @@ lie_status lie_model_chat_tokens_ex(lie_model *m,const lie_chat_template *t,int3
 lie_status lie_model_tokenize(lie_model *m,const char *s,size_t bytes,int32_t *p,size_t cap,size_t *n,lie_error *e) {
     lie_chat_message message={LIE_CHAT_USER,s,bytes};return lie_model_chat_tokens(m,&message,1,p,cap,n,e);
 }
+lie_status lie_model_tokenize_literal(lie_model *m,const char *s,size_t bytes,int32_t *p,size_t cap,size_t *n,lie_error *e) {
+    return lie_model_tokenize(m,s,bytes,p,cap,n,e);
+}
+lie_status lie_model_token_is_control(lie_model *m,int32_t token,uint32_t *out,lie_error *e) {
+    (void)m;(void)token;(void)e;if(!out)return LIE_INVALID;*out=0;return LIE_OK;
+}
 lie_status lie_model_token_text(lie_model *m,int32_t token,char *out,size_t cap,size_t *n,lie_error *e) {
     (void)e;*n=m->mode==1&&token==255?0:1;if(cap<*n)return LIE_BUFFER_SMALL;if(*n)out[0]=(char)('a'+token%26);return LIE_OK;
 }

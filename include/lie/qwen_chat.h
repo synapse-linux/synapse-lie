@@ -2,6 +2,7 @@
 #ifndef LIE_QWEN_CHAT_H
 #define LIE_QWEN_CHAT_H
 #include "lie/executor.h"
+#include "lie/prompt.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -27,6 +28,17 @@ const lie_reasoning_format *lie_qwen_reasoning_format(void);
 lie_status lie_qwen_chat_render(const lie_chat_template *,
     const lie_qwen_chat_options *, char *output, size_t capacity,
     size_t *required, lie_error *);
+/* Same exact rendered bytes plus ordered literal-content spans. Includes
+ * system/user/assistant text, retained reasoning, tool results, definitions,
+ * names and argument values. Template delimiters/instructions are framing.
+ * BUFFER_SMALL publishes both required sizes without modifying either buffer;
+ * other refusals preserve buffers/counts. Span storage follows the prompt
+ * contract and does not borrow message input. The legacy render call keeps
+ * its byte-only ABI; providers should use this entry point before tokenizing. */
+lie_status lie_qwen_chat_render_spans(const lie_chat_template *,
+    const lie_qwen_chat_options *, char *output, size_t capacity,
+    size_t *required, lie_prompt_span *, size_t span_capacity,
+    size_t *span_required, lie_error *);
 #ifdef __cplusplus
 }
 #endif

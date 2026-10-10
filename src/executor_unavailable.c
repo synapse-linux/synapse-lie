@@ -36,6 +36,8 @@ lie_status lie_gufo_open(const char *p UNUSED, const lie_model_options *o UNUSED
 lie_status lie_model_get_info(lie_model *m UNUSED, lie_model_info *i UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_close(lie_model **m UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_tokenize(lie_model *m UNUSED, const char *s UNUSED, size_t n UNUSED, int32_t *t UNUSED, size_t c UNUSED, size_t *r UNUSED, lie_error *e) { return unavailable(e); }
+lie_status lie_model_tokenize_literal(lie_model *m UNUSED, const char *s UNUSED, size_t n UNUSED, int32_t *t UNUSED, size_t c UNUSED, size_t *r UNUSED, lie_error *e) { return unavailable(e); }
+lie_status lie_model_token_is_control(lie_model *m UNUSED, int32_t t UNUSED, uint32_t *o UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_token_text(lie_model *m UNUSED, int32_t t UNUSED, char *s UNUSED, size_t c UNUSED, size_t *r UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_token_is_stop(lie_model *m UNUSED, int32_t t UNUSED, uint32_t *o UNUSED, lie_error *e) { return unavailable(e); }
 lie_status lie_model_chat_tokens(lie_model *m UNUSED, const lie_chat_message *s UNUSED, size_t n UNUSED, int32_t *t UNUSED, size_t c UNUSED, size_t *r UNUSED, lie_error *e) { return unavailable(e); }

@@ -20,6 +20,7 @@
 #include "lie/steering.h"
 #include "lie/steering_state.h"
 #include "gufo_chat.hpp"
+#include "gufo_prompt.hpp"
 #include "src/models/qwen38_flash_next/engine.hpp"
 #include "src/models/qwen/chat_template.hpp"
 #include "src/core/gguf_reader.hpp"
@@ -68,6 +69,7 @@ struct Runtime {
     struct StateFile { int fd;struct stat stat; };
     std::vector<StateFile> state_files;
     std::shared_ptr<const gufo::sampling::ConstraintVocabulary> vocabulary;
+    std::unique_ptr<lie_gufo::PromptVocabulary> prompt_vocabulary;
 #if defined(LIE_GUFO_STATE_ACCESS) && LIE_C17_SAMPLING
     lie_penalty_options dry_breaker_key{};
     std::shared_ptr<const std::vector<lie_dry_breaker>> dry_breakers;
@@ -483,6 +485,28 @@ extern "C" lie_status lie_model_chat_anchor(lie_model *m,const int32_t *tokens,s
         return LIE_OK;
     });
 }
+extern "C" lie_status lie_model_tokenize_literal(lie_model *m,const char *text,size_t bytes,
+    int32_t *out,size_t capacity,size_t *required,lie_error *e) {
+    if(!m||!text||!required||(!out&&capacity)||bytes>LIE_CHAT_BODY_BYTES)
+        return error(e,LIE_INVALID,"invalid/bounded literal tokenizer input");
+    return guarded(m->runtime,e,[&]{
+        gufo::tokenization::TokenizerOptions options{false,false,false};
+        auto tokens=m->runtime->model->tokenizer().Encode(std::string_view(text,bytes),options);
+        *required=tokens.size();
+        if(tokens.size()>capacity)return error(e,LIE_BUFFER_SMALL,"literal token buffer too small");
+        if(!tokens.empty())std::copy(tokens.begin(),tokens.end(),out);
+        return LIE_OK;
+    });
+}
+extern "C" lie_status lie_model_token_is_control(lie_model *m,int32_t token,uint32_t *out,lie_error *e){
+    if(!m||!out||token<0)return error(e,LIE_INVALID,"invalid token/control destination");
+    return guarded(m->runtime,e,[&]{
+        if(static_cast<uint32_t>(token)>=m->runtime->model->VocabSize())
+            return error(e,LIE_INVALID,"token out of vocabulary");
+        *out=m->runtime->model->tokenizer().IsSpecialToken(static_cast<uint32_t>(token))?1u:0u;
+        return LIE_OK;
+    });
+}
 extern "C" lie_status lie_model_token_text(lie_model *m, int32_t token, char *out, size_t capacity,
     size_t *required, lie_error *e) {
     if (!m || !required || (!out && capacity) || token < 0)
@@ -526,15 +550,20 @@ extern "C" lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_temp
 #if LIE_C17_CHAT_TEMPLATE
         lie_qwen_chat_options native;lie_qwen_chat_options_init(&native);
         native.context_tokens=m->runtime->model->MaxContext();
-        size_t bytes=0;
-        auto rc=lie_qwen_chat_render(input,&native,nullptr,0,&bytes,e);
+        size_t bytes=0,span_count=0;
+        auto rc=lie_qwen_chat_render_spans(input,&native,nullptr,0,&bytes,
+            nullptr,0,&span_count,e);
         if(rc!=LIE_BUFFER_SMALL)return rc;
         std::string rendered(bytes,char{});
-        rc=lie_qwen_chat_render(input,&native,rendered.data(),rendered.size()+1,&bytes,e);
+        std::vector<lie_prompt_span> spans(span_count);
+        rc=lie_qwen_chat_render_spans(input,&native,rendered.data(),rendered.size()+1,&bytes,
+            spans.data(),spans.size(),&span_count,e);
         if(rc!=LIE_OK)return rc;
-        gufo::tokenization::TokenizerOptions tok_options;
-        tok_options.add_bos=false;tok_options.add_eos=false;tok_options.parse_special_tokens=true;
-        auto tokens=std::make_optional(m->runtime->model->tokenizer().Encode(rendered,tok_options));
+        if(!m->runtime->prompt_vocabulary)
+            m->runtime->prompt_vocabulary=std::make_unique<lie_gufo::PromptVocabulary>(
+                m->runtime->model->tokenizer());
+        auto tokens=std::make_optional(lie_gufo::encode_prompt(m->runtime->model->tokenizer(),
+            *m->runtime->prompt_vocabulary,rendered,spans,0,rendered.size()));
         std::string message;
 #else
         auto chat=lie_gufo::translate_chat(*input);

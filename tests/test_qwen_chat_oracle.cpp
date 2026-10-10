@@ -70,6 +70,16 @@ static void compare_one(const lie_chat_template &input, uint32_t context) {
       std::abort();
     }
     assert(output[bytes] == 0);
+    size_t span_count=0,span_bytes=0;
+    assert(lie_qwen_chat_render_spans(&input,&native,nullptr,0,&span_bytes,
+        nullptr,0,&span_count,&error)==LIE_BUFFER_SMALL&&span_bytes==bytes);
+    std::vector<lie_prompt_span> spans(span_count);
+    assert(lie_qwen_chat_render_spans(&input,&native,output.data(),output.size(),&span_bytes,
+        spans.data(),spans.size(),&span_count,&error)==LIE_OK);
+    assert(std::string(output.data(),span_bytes)==*expected);
+    size_t span_end=0;
+    for(auto span:spans){assert(span.bytes&&span.offset>=span_end&&span.offset+span.bytes<=bytes);
+      span_end=span.offset+span.bytes;}
   }
   ++cases;
 }

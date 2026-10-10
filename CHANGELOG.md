@@ -7,6 +7,14 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Keep literal token spellings in messages, reasoning history and tools separate
+  from model control tokens in the default C17 text path. Ordinary prompts keep
+  their existing BPE boundaries; no new runtime flag is required.
+- Preserve typed suffix IDs during RAM/SSD text-prefix reuse and reject cached
+  prefixes whose control framing differs. Compatible BPE history remains
+  reusable, including partial ordinary-token boundaries. Providers must rebuild
+  for the additive literal-tokenization/control-metadata functions; the cache
+  file format is unchanged. CPU regressions pass; model qualification is pending.
 - Add a model-declared C17 reasoning format: opening text, channel-close marker
   and complete forced suffix. Physical accounting and semantic events copy the
   same declaration; inconsistent closing IDs refuse before prefill. The Qwen
