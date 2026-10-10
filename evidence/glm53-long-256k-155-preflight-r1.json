@@ -1,0 +1,51 @@
+{
+  "schema": "synapse-lie.glm53-long-256k-155-preflight.v1",
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-10T00:01:00.670686+00:00",
+  "exit_code": 0,
+  "scope": "Read-only exact-host original-model 256K preflight; no model payload hash or forward",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "original_lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "original_lease_free": true,
+  "registry_sha256": "fdf128e73230f162dce8146a19a857339948284addab986e7a4dde058d9bb49e",
+  "registry_tail": {
+    "event": "release",
+    "run_id": "glm53-long-128k-155-20261010-r1",
+    "at": "2026-10-09T23:58:32.782318+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "lease": {
+      "device": 52,
+      "inode": 110474256
+    },
+    "actual_exit_code": 0,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "collection_sha256": "f6482ec125275404556755b551a3b95b0f198d0f0fb8907a8210d261740ba4e5"
+  },
+  "previous_strong_closure_sha256": "c117440d341cb2c013b06d78e0f9391450f9977d2d47a5f72a01c8e0aac24580",
+  "kfd_clients": [],
+  "cpu_celsius": [
+    50.625
+  ],
+  "mem_available_bytes": 115155750912,
+  "model_path": "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": {
+    "st_dev": 2051,
+    "st_ino": 219741,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1788618853720000000,
+    "st_ctime_ns": 1788618853720000000,
+    "st_atime_ns": 1791587598000000000
+  },
+  "binary_path": "run/glm53-lossless-rate-157-r1/bench-ready/lossless-head64",
+  "binary_sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+  "input_path": "evidence/glm53-existing-bench-input-262144-r1/physical-ids.json",
+  "input_sha256": "857b7d22cb0630597d2def243434ae2191acea8576d87bea323d3a73a7a9a4df",
+  "runner_sha256": "3e540d7400c56723f67f86ee874b27957d6621e7b5a605b30f5f1b1076ebc00f"
+}
