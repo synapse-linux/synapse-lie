@@ -210,6 +210,20 @@ The core and the planned phased corpus-walk probe must use the same timing
 contract. GPU execution remains synchronous until the separate R3 submission/
 completion boundary is qualified.
 
+The internal C17 `work_clock` ledger supplies a tested prerequisite for that
+contract: bounded, domain/serial-tagged active intervals; individual elapsed
+times; and the union of overlapping intervals counted once. Failed and
+cancelled work retain their time, and invalid samples/overflow cannot become
+valid measurements. Read-only snapshots do not advance or reset the ledger.
+An independent unit-cell coverage oracle and serial-throughput parity pass
+[host checks](development/validation/work-clock-host-2026-10-10.json).
+It is not yet called by the inference owner and does not change current API
+PP/TG values. Its wall-time union must **not** replace the serial service-time
+sum in `diagnostics_service`: an I/O interval may span other jobs' compute.
+The owner must publish preparation wait, numerical service and their overlap
+as distinct observations before a model enables the prepared path. This also
+prevents a faster-looking PP value caused only by moving reads outside a call.
+
 The upstream implementation retains blocking `WaitRead()`/`FinishPrefetch()`
 joins. The current LIE `lie_sequence_prefill()` also returns after completion.
 Porting the reader alone can improve overlap inside that call, but the shared

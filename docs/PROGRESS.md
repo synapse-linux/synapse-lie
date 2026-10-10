@@ -2,6 +2,21 @@
 
 # Development progress
 
+## Overlapping preparation timing prerequisite — October 10, 2026
+
+A bounded C17 interval ledger now distinguishes the union of active work from
+the sum of per-request elapsed times. It retains failed/cancelled intervals,
+refuses stale tickets and detects invalid clocks and overflow. An independent
+coverage oracle and serial-throughput controls pass ASan/UBSan/LeakSanitizer;
+the existing worker/API timing contract still passes. See the
+[host receipt](development/validation/work-clock-host-2026-10-10.json).
+
+This is a tested timing primitive, not an activated asynchronous prefill path.
+`worker.c` still uses completed-call clocks. The next integration must expose
+preparation wait and phase overlap separately from owner service, bind row
+completion wakeups and preserve authoritative sequence/restore identities.
+No model inference, GPU test, merge or push was performed for this slice.
+
 ## Original Mini r9 closed at the first failed task — October 10, 2026
 
 Eight original Core-19 tasks passed. The ninth, `headless-terminal`, reached

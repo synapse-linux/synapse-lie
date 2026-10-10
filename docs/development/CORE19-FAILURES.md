@@ -1,6 +1,40 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Core-19 failure analysis
 
+## Original Mini r9: headless-terminal agent deadline — October 10
+
+The unchanged r9 suite stops after eight passes and one failed task; ten tasks
+remain unattempted. `headless-terminal` runs from 11:05:52.655559 to
+14:07:42.211980 UTC. Its agent reaches Harbor's unchanged 10,800-second
+deadline; the task reward is zero. The traceback cancels an outstanding model
+request and is not evidence of an HTTP transport failure by itself. The harness
+command exits zero while the window correctly records the failed task and
+exits one. Independent review and strong closure are complete; no restart.
+
+The native trajectory retains 110 steps and 256,298 completion tokens. Late
+steps repeatedly attempt to recover a terminal described by the agent as
+unresponsive. Actual tool arguments include control characters during those
+recovery attempts. The agent's explanation that an earlier heredoc injected
+XOFF is an unverified hypothesis, not a root-cause finding. Compare the original
+response, parsed keystrokes and terminal observations before attributing this
+to a model/template/escaping bug; do not change the benchmark to make it pass.
+
+Core counters show 69,511 new PP tokens in 72.029 seconds and 260,626 TG tokens
+in 9,471.273 seconds. The 4,328-token difference from native completion usage
+matches the final cancelled, still-open reasoning response. These durations
+are separate completed-call observations, not the task wall time. The decode
+ledger ends with one failed/cancelled call and is invalid for its published
+lifetime rate; a raw token/duration ratio is diagnostic only. Prometheus and
+core counters agree. Six additional thought-only empty completions and three
+loop log records also remain in this task's evidence. The causal replay and
+terminal-state analysis remain open.
+
+Sources retained locally under
+`evidence/halo-original-core19-q2-full-20261010-r9/`: independent review,
+`collected/q2/task-metrics/headless-terminal-audit.json`, the original task
+`result.json` and `agent/trajectory.json`. This frozen runtime is `c9f686f7`;
+later host-only changes are not tested by this run.
+
 ## Local source audit: tool constraints — October 10
 
 The core previously attached tool constraints when a selected tool was strict;

@@ -59,6 +59,9 @@ policy, scheduling, state and metrics contracts.
    and explicit prepared-row consumer also pass CPU checks. Next:
    retain next-chunk plans through sequence changes and consume I/O/GPU
    completion in the shared owner without a blocking join.
+   A [tested interval ledger](development/validation/work-clock-host-2026-10-10.json)
+   is ready to measure overlap; phase wall time must remain separate from
+   owner service time. Its integration and the completion wakeups remain open.
    The inference owner remains one thread. An I/O pool may overlap reads with
    GPU work; forwarding a blocking `WaitRead()` through a future does not complete
    the asynchronous contract. The admitted synchronous path remains a reference.

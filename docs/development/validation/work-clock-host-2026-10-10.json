@@ -1,0 +1,182 @@
+{
+  "schema": "synapse-lie.host-qualification.v1",
+  "classification": "HOST_NOT_INFERENCE",
+  "scope": "C17 overlapping work interval ledger prerequisite",
+  "created_at_utc": "2026-10-10T14:30:11.781389+00:00",
+  "branch": "feature/sampling-penalties",
+  "base_commit": "6abc1c6bf8688574457feafe82ec27782a494251",
+  "host": "cachyos-x8664",
+  "source_file_sha256": {
+    "src/work_clock.h": "6c3e48e017e2548122f0330e877fcabc97aa06721ba04b556d5cd4d5898d76b5",
+    "src/work_clock.c": "ec24227b0cd6f8665292eb20d13a17623d0f0ba63539923c0b846d1b35109765",
+    "tests/test_work_clock.c": "069c9d6d655fdd50d191391a444f7452ac213dc771c829aa6c327944706db9f1",
+    "src/throughput.c": "67bc8deb6106e1e981402c219a6a12e9b7cba0a35e40fe574d07ecd1a35a9c43",
+    "src/throughput.h": "922be8e9b1f44f47ebb7c8834ee324ff4607efe999d9160fbe22554cbb0de9aa",
+    "include/lie/throughput.h": "501fd492c3b705d183fc2a8ce8b5a14d4412a729b163737b8472e6d9a58762b1",
+    "src/worker.c": "ae06421c96891a8d73b75ac5a6059ae8a86e1a0c39d94dcb3344c451887d1344",
+    "src/diagnostics.c": "58fc5f6e77df72d0e6edffe660a1b9e46c9ae96fc4ba4d0ccaf47efc8590c43c",
+    "src/diagnostics.h": "1f6419ae4c913cd2d0b313b24ca4c8142d6440914b8c77def0612328f0b7d78a",
+    "tests/test_worker_timings.c": "34ce5464abc131a5c7d4cc34de6249b559d6a37492ab74ea86ac7702ea024955",
+    "tests/test_throughput.c": "df87dabdd5381d4c82dd57c031e909a567029b34354d3b3e0020fb1b2befb297",
+    "tests/fake_executor.c": "1d4499a8fe2be47ecf65849bcfd92b9fde9f999c2ca716e8b447abab551c0ce2",
+    "CMakeLists.txt": "917c3b9881c619a22fbe9681041ae26d06aca63e13b709f48efb561e022e31fd"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-work-clock",
+        "test-throughput",
+        "test-worker-timings",
+        "-j",
+        "2"
+      ],
+      "child_exit_code": 2,
+      "exit_code": 2,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 43.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 45.375
+      },
+      "elapsed_s": 1.057372273877263,
+      "evidence": "evidence/work-clock-host-20261010/build-01",
+      "log_sha256": "ea174b23594e30be3ba695482b36e705795a2c4a4f14d6a2d0a491e5073b410f",
+      "plan_sha256": "c51ad595325a8a4faa82eacf6fee089cd6758d4f71ba4dde061076c66ba4989d"
+    },
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build-penalties"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 74.875
+      },
+      "elapsed_s": 5.285046799108386,
+      "evidence": "evidence/work-clock-host-20261010/configure-01",
+      "log_sha256": "a21146ddf736c59426541706f6f39023f1b36d6a5bc0295395bfc7474add9ff9",
+      "plan_sha256": "b837f46a832e709e2fc627bd138fd63b19befa68a56e6d510c0a59a39ed5db9b"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-work-clock",
+        "test-throughput",
+        "test-worker-timings",
+        "-j",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.125
+      },
+      "elapsed_s": 1.08498281147331,
+      "evidence": "evidence/work-clock-host-20261010/build-02",
+      "log_sha256": "af2affe09fa47019dcf1bff7c302c31b9a0b141805da4c1d79cbd9109d56b73b",
+      "plan_sha256": "c51ad595325a8a4faa82eacf6fee089cd6758d4f71ba4dde061076c66ba4989d"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^(core-overlapping-work-clock|core-throughput-contract|worker-timings)$",
+        "-V"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 46.125
+      },
+      "elapsed_s": 1.1318057477474213,
+      "evidence": "evidence/work-clock-host-20261010/test-01",
+      "log_sha256": "f746499294285c8ab3940c3e5dee5c702a4dc0f907529875b915a1133e85ba0c",
+      "plan_sha256": "e42ec61c75ac6c34d03aae1fb24222826d2a6aead30cb069b0c2fa431c569f6a"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^worker-timing-contract$",
+        "-V"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 47.0
+      },
+      "elapsed_s": 1.1237006578594446,
+      "evidence": "evidence/work-clock-host-20261010/test-02",
+      "log_sha256": "ad64a2f12333e2cb5126bf81410b035b442f364db32348fcf5f68cea7b2660b2",
+      "plan_sha256": "475155772b89c36ce7fbe2355858083f5809cb86bd3efaa926eeb18fb6fd1caf"
+    }
+  ],
+  "qualification": {
+    "focused_ctest_pass": 3,
+    "asan": true,
+    "ubsan": true,
+    "leak_sanitizer": true,
+    "controls": [
+      "Independent discrete interval-coverage oracle over 2000 interleaved events",
+      "Overlapping request elapsed sums differ from interval union",
+      "Pure live snapshots do not consume or advance timing",
+      "Capacity, invalid outcome, foreign domain and stale/reused ticket refusals preserve state",
+      "Cancellation and failure retain time and retire tickets",
+      "Clock failure, backwards samples, counter overflow and serial exhaustion",
+      "Serial interval union matches existing throughput duration and units",
+      "Existing worker/API timing contract still passes"
+    ]
+  },
+  "initial_failure": "Build target missing before CMake regeneration; exit2 retained. Configure and subsequent build passed.",
+  "thermal": {
+    "cpu_limit_c": 100,
+    "peak_cpu_c": 74.875,
+    "guard_stops": []
+  },
+  "binaries": {
+    "test-work-clock": "00ff3caee7b4f3b97859c97cdba182ec77020be4b1862e17454a7ef0ecb0b378",
+    "test-throughput": "0cd7cf06675ad66dcd820f69e03613bc8e0bc699184fcfb69f91c770cf2ce101",
+    "test-worker-timings": "95b6702bc70c0ca864b379b155b79b8d86df027eaf84b8a4e79afd0656d01930"
+  },
+  "limitations": [
+    "Internal C17 prerequisite, not called by worker.c yet",
+    "Public completed-call PP/TG clocks and rate formulas unchanged",
+    "Phase union is wall time, not serial owner service; do not add to diagnostics_service",
+    "Per-request elapsed sums can overlap; no device-only time inferred",
+    "No original weights, GPU workload, remote build or performance measurement",
+    "Core pending/wakeup, state identity and next-chunk provider binding remain open",
+    "No merge or push"
+  ]
+}

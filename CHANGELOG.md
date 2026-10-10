@@ -11,6 +11,8 @@ stable release is declared. Detailed validation history is in
   exact-row validation and cancellation-safe retirement. The private consumer
   preserves the existing pinned executor address. CPU checks pass; automatic
   core prefetch, timing integration and original-model qualification remain open.
+  An internal interval ledger now supports counting overlapping work once;
+  existing public PP/TG clocks are unchanged.
 
 - Move n-gram row planning, compressed-row caching and bounded asynchronous file
   reads into reusable C17 components. `LIE_C17_ROW_READER` defaults ON; OFF keeps
