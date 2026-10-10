@@ -10,23 +10,25 @@ selects the other cycle and uses the same ordered CUDA stream. A nonblocking
 poll on each live owner entry, including idle `step`, retires the old result;
 one unsettled prior acceptance is the maximum. A failed old result poisons
 the collective and pending core so dependent work cannot be published. Source
-checkpoint: `95592392`; the active roadmap is **36 checked, 22 open**.
+checkpoint: `95592392`; the active roadmap later reaches **37 checked, 22 open**.
 The current source has not been built or tested, and no GPU value, fault-path
 acceptance or throughput benefit is claimed. Build, CTest, sanitizers and
 GPU/model checks remain deferred as requested.
 Close refinement `bfc4c540` handles a prior acceptance whose table retirement
 poisoned its cycle before `accept_poll` could report `done`: after the shared
 stream drain it aborts that generation and continues with the retained bridge
-and cycle owners. This is a partial fix: **no new roadmap box is checked**;
-fault/cancel source review and GPU fault-path qualification remain open.
+and cycle owners. At that checkpoint no new roadmap box was checked;
+fault/cancel source review and GPU fault-path qualification were open.
 The next source fix separates an already-settled GDN result from a completion
 bridge still awaiting retirement. A retry now handles only the bridge, while
 checked close aborts the old generation only if that GDN result is unsettled.
-It remains unbuilt and does not change the **36 checked, 22 open** count.
+It remains unbuilt. The subsequent source-ownership review splits and checks
+the source part of this gate, bringing the roadmap to **37 checked, 22 open**;
+actual GPU fault/cancel qualification stays open.
 Checked close also marks the collective terminal before its first drain: if
 cleanup later fails, the surviving handle can retry close but cannot start a
 new round from partially retired ownership. This too is unbuilt source work;
-the fault/cancel checkbox remains open.
+the GPU fault/cancel checkbox remains open.
 
 ## Distinct acceptance wake owner — 2026-10-10
 

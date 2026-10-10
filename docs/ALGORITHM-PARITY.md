@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **36 checked, 22 open**. Two checks expose previously
+Current checklist: **37 checked, 22 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,27 +12,25 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Status after `bfc4c540` and the subsequent bridge/close source fixes:
-**no additional checkbox is complete**. The first fixes checked close after a
-queued GDN table-retirement failure; the second records that the GDN result
-was already settled if only its completion bridge still needs retirement.
-Checked close now also makes the handle terminal before draining, so a partial
-close cannot admit another round after an old GPU fault.
-The GDN fault/cancel item below remains `[ ]` until the dependent successor,
-both cycle owners and all shared loans are reviewed end to end. The next
+The queued GDN fault/cancel **source-ownership review** is now checked after
+`bfc4c540`, `6385f13f` and `621288b6`. A failed prior result poisons the
+collective, a settled GDN cycle cannot be aborted again if only its completion
+bridge remains, and checked close makes the handle terminal before draining.
+The separate GPU fault and cancellation qualification remains `[ ]`; this
+source review does not prove runtime behavior or performance. The next
 source-conversion items that can advance before the deferred build/GPU tests
-are the cold-load order, C1 multi-request prompt decisions, GDN fault/cancel
-ownership, HC decode specialization and kept-point resume. The remaining
+are the cold-load order, C1 multi-request prompt decisions, HC decode
+specialization and kept-point resume. The remaining
 open items also include installed-byte, numerical, lifecycle, 256K and
 performance acceptance. Do not count a partial fix as a completed item.
 
-Latest checkbox update (`95592392`): the collective now publishes its
+The previous queued-successor update (`95592392`): the collective publishes its
 accepted round after the ordered GDN commit/event is queued, retains that
 cycle's ticket, table loans and fault result, and permits the next cohort to
 use the other cycle on the same CUDA stream. GDN acceptance and the new
 numerical round have separate completion bridges, with one aggregate `epoll`
 FD. Only one prior acceptance may remain unsettled. This is unbuilt source
-control flow; current-build values, fault retirement and any speedup remain
+control flow; current-build values, fault qualification and any speedup remain
 open. The preceding ownership steps (`98597923`, `993bde5a`, `bb902005`)
 provided the two records, selected routing and wake owners.
 The preceding queued-acceptance change (`d96f15aa`) publishes replay metadata
@@ -45,7 +43,8 @@ runtime qualifications still open):
 
 | Commit | Checked item | Remaining gate |
 | --- | --- | --- |
-| `95592392` | Queue a successor using the other GDN cycle while one old acceptance remains unsettled | Source fault/cancellation retirement, current-build values and timing |
+| `621288b6` | Source ownership for old GDN failure, dependent successor, cancel and retryable checked close | Current-build GPU fault injection, loan/FD retirement and numerical outcomes |
+| `95592392` | Queue a successor using the other GDN cycle while one old acceptance remains unsettled | Current-build fault/cancellation, values and timing |
 | `95592392` | Keep old acceptance and new numerical completions independent behind one reactive FD | Current-build wake/fault lifecycle and measured benefit |
 | `98597923` | Reserve independent GDN successor-cycle controls and resource ceilings | Select it in the collective; independent FD/completion, fault handling and current-build values |
 | `d96f15aa` | Publish queued GDN replay prefix/parity while retaining one checked GPU result | Independent successor cycle/FD ownership, fault propagation and current-build values |
@@ -192,15 +191,23 @@ and the text frontend on their separate tracks.
   `epoll` FD. Every nonfailed owner entry and idle `step` poll the prior
   result without a stream-wide wait. Source checkpoints `bb902005` and
   `95592392`; wake/fault behavior remains untested in the current build.
-- [ ] Propagate an earlier GDN GPU failure into a dependent queued successor,
-  then close and cancel both rounds without releasing shared Scratch, State,
-  table or FD loans early. The nonblocking prior poll poisons the collective;
-  drained close now aborts a prior cycle whose table retirement failed before
-  reporting `done` (`bfc4c540`). It also tracks a settled GDN cycle separately
-  from an unretired completion bridge, so a close retry cannot abort that
-  already-settled generation. Checked close poisons its handle before draining,
-  preventing reuse after any partial retirement. Full source-path review and
-  GPU fault tests remain open.
+- [x] Retain and poison the dependent successor at source level when an
+  earlier GDN result fails, and keep the old cycle, new cycle and completion
+  bridges independently owned through cancel and checked close. The old
+  result is polled before each nonfailed progress operation; a failed result
+  makes the collective terminal. `cancel` also makes it terminal, and `close`
+  drains the ordered stream before retiring either cycle, State or Scratch.
+  A table-retirement failure aborts the still-unsettled old generation;
+  a settled GDN result cannot be aborted again when only bridge retirement
+  remains. The later cycle is aborted after drain; shared GDN close handles
+  the newer generation before the older one. Source checkpoints `bfc4c540`,
+  `6385f13f`, `621288b6`; [ownership audit](INFERENCE-REACTIVE.md#queued-gdn-fault-and-cancel-source-ownership).
+  This source mark is unbuilt and does not establish actual GPU fault behavior.
+- [ ] Qualify an earlier GDN GPU failure with a dependent queued successor,
+  plus cancel and checked-close retries, on the current GPU build. Verify
+  fault propagation, State/Scratch/table/FD loan retirement and numerical
+  publication at each frontier. No current-build fault injection or sanitizer
+  result covers the two-round overlap.
 - [x] Preserve one C1 admission/`make_room` decision across consecutive
   standalone fill passes and the first joined decode in the comparison
   benchmark, matching patched `MultiDecoder.round` (`4e886be9`). This closes

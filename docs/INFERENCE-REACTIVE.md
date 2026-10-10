@@ -69,6 +69,25 @@ additional compute stream. Cancellation and fault paths must still be
 qualified, including exact retirement after a dependent forward.
 GPU performance and failure behavior remain unverified.
 
+## Queued GDN fault and cancel source ownership
+
+Source review after `621288b6` covers five cases. A healthy prior acceptance
+retains its own GDN cycle, table loans, generation ticket and completion bridge
+until `retire_queued_gdn` observes both results; the successor uses the other
+cycle on the same stream. A nonzero old GPU status makes
+`lie_pending_rows_settle_queued_accept` fail and poison the dependent core;
+`lie_qcol_owner` makes the collective terminal before further publication.
+If table retirement fails before `accept_poll` reports `done`, checked close
+drains the stream and aborts that unsettled old generation. If the GDN result
+is already settled but bridge retirement fails, its separate settled bit makes
+a close retry handle only the bridge. Cancellation and the first checked-close
+attempt make the collective terminal, including when later cleanup returns an
+error. After drain, close retires or aborts the old result, then aborts a live
+successor, then releases State/Scratch through slots and shared GDN ownership;
+shared GDN close visits the newer generation before the older one. The
+source audit does not claim current-build fault injection, CUDA sanitizer,
+numerical equality or timing evidence; those remain a separate open gate.
+
 ## Actual pending-model equality passes; C1 rates measured without causal isolation
 
 The C17 state/session/execution/shared-generator path now passes the actual
