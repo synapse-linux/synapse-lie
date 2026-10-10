@@ -19,6 +19,7 @@ CANDIDATE_LONG_SCHEMA='synapse-lie.glm53-gpu155-long-dpp-cap256.v1'
 CAP128_LONG_SCHEMA='synapse-lie.glm53-gpu155-long-dpp-cap128.v1'
 CHUNK_COMPARE_SCHEMA='synapse-lie.glm53-gpu155-kyojin-chunk-128k.v1'
 CHUNK_STARTUP_DIAGNOSTIC_SCHEMA='synapse-lie.glm53-gpu155-kyojin-chunk-startup-diagnostic.v1'
+SCORE_TILE128K_SCHEMA='synapse-lie.glm53-gpu155-index-score-tile128k.v1'
 LONG_MODEL='/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf'
 LONG_BINARY_SHA256='039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66'
 CANDIDATE_LONG_EXE='.deps/glm53-index-dpp-cap256-candidate-r1/synapse-lie-bench'
@@ -28,6 +29,8 @@ CAP128_LONG_SHA256='c0a1d1f66293f83f2dd01228bcf84719b843820970b21bbed051bb8f0556
 CHUNK_COMPARE_EXE='.deps/glm53-kyojin-chunk-capacity-r1/synapse-lie-bench'
 CHUNK_COMPARE_SHA256='b4e0ad8abf0e5c1c6a56e602d7a2357a4b001916c54368097af33a86c02bb848'
 CHUNK_STARTUP_DIAGNOSTIC_SHA256='f516f2947bd3cfb4467b8a139f4f5ad9418e32e6f05e5a5c35084d943c9595e4'
+SCORE_TILE128K_EXE='.deps/glm53-index-score-tile128k-kyojin-r1/synapse-lie-bench'
+SCORE_TILE128K_SHA256='492df5910230a084337ffb35c53ef19f43b1570f706ff21be158afe3f48b4d59'
 PROFILE_TOOL='/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so'
 PROFILE_SDK='/opt/rocm/lib/librocprofiler-sdk.so'
 MODEL_FIELDS=('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns','st_atime_ns')
@@ -74,13 +77,19 @@ def validate_command(p):
     assert p['host']=='192.168.5.155'
     command=p['command'];exe=(ROOT/command[0]).resolve()
     if p['schema'] in (LONG_SCHEMA,PROFILE_SCHEMA,CANDIDATE_LONG_SCHEMA,CAP128_LONG_SCHEMA,
-                       CHUNK_COMPARE_SCHEMA,CHUNK_STARTUP_DIAGNOSTIC_SCHEMA):
+                       CHUNK_COMPARE_SCHEMA,CHUNK_STARTUP_DIAGNOSTIC_SCHEMA,
+                       SCORE_TILE128K_SCHEMA):
         assert 1<=p['timeout_seconds']<=3900
         assert p['run_id'] and '/' not in p['run_id'] and p['run_id'] not in ('.','..')
         point=p['prompt_tokens'];assert point in LONG_POINTS
         if p['schema']==CAP128_LONG_SCHEMA:
             assert exe==ROOT/CAP128_LONG_EXE
             assert p['executable_sha256']==CAP128_LONG_SHA256
+        elif p['schema']==SCORE_TILE128K_SCHEMA:
+            assert point==131072
+            assert exe==ROOT/SCORE_TILE128K_EXE
+            assert p['executable_sha256']==SCORE_TILE128K_SHA256
+            assert p.get('chunk_tokens')==2048
         elif p['schema'] in (CHUNK_COMPARE_SCHEMA,CHUNK_STARTUP_DIAGNOSTIC_SCHEMA):
             assert point==131072
             assert exe==ROOT/CHUNK_COMPARE_EXE
@@ -106,7 +115,8 @@ def validate_command(p):
         gpu_limit=p.get('gpu_limit_celsius',p['cpu_limit_celsius'])
         assert type(gpu_limit) is int and 0<gpu_limit<=105
         chunk=(p['chunk_tokens'] if p['schema'] in
-               (CHUNK_COMPARE_SCHEMA,CHUNK_STARTUP_DIAGNOSTIC_SCHEMA) else 2048)
+               (CHUNK_COMPARE_SCHEMA,CHUNK_STARTUP_DIAGNOSTIC_SCHEMA,
+                SCORE_TILE128K_SCHEMA) else 2048)
         expected=[command[0],'--suite','core','--model',LONG_MODEL,
                   '--tokens-file',tokens_file,'--context',str(capacity),
                   '--chunk',str(chunk),'--users','1','--tg','128',

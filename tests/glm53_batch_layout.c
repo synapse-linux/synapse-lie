@@ -194,10 +194,14 @@ int main(void) {
 #endif
 #if LIE_GLM53_INDEX_SCORE_TILE512
     lie_glm53_batch_plan below_tile,at_tile;
-    CHECK(lie_glm53_batch_plan_make(131072,2048,&below_tile,&e)==LIE_OK);
-    CHECK(below_tile.bytes[GB_SCORES]==UINT64_C(268435456));
+    CHECK(lie_glm53_batch_plan_make(131071,2048,&below_tile,&e)==LIE_OK);
+    CHECK(below_tile.bytes[GB_SCORES]==UINT64_C(268427264));
+    CHECK(lie_glm53_batch_plan_make(131072,2048,&at_tile,&e)==LIE_OK);
+    CHECK(at_tile.bytes[GB_SCORES]==UINT64_C(134217728));
+    CHECK(lie_glm53_batch_plan_make(131200,2048,&at_tile,&e)==LIE_OK);
+    CHECK(at_tile.bytes[GB_SCORES]==UINT64_C(134348800));
     CHECK(lie_glm53_batch_plan_make(262143,2048,&below_tile,&e)==LIE_OK);
-    CHECK(below_tile.bytes[GB_SCORES]==UINT64_C(536862720));
+    CHECK(below_tile.bytes[GB_SCORES]==UINT64_C(268431360));
     CHECK(lie_glm53_batch_plan_make(262144,2048,&at_tile,&e)==LIE_OK);
     CHECK(at_tile.bytes[GB_SCORES]==UINT64_C(268435456));
     CHECK(lie_glm53_batch_plan_make(524288,2048,&at_tile,&e)==LIE_OK);

@@ -1,0 +1,57 @@
+{
+  "schema": "synapse-lie.glm53-dsa-score-tile128k-build.v1",
+  "run_id": "glm53-dsa-score-tile128k-155-20261011-r1",
+  "candidate_binary": ".deps/glm53-index-score-tile128k-kyojin-r1/synapse-lie-bench",
+  "candidate_sha256": "492df5910230a084337ffb35c53ef19f43b1570f706ff21be158afe3f48b4d59",
+  "cmake": {
+    "build_type": "Release",
+    "hip_architecture": "gfx1151",
+    "score_tile": "ON",
+    "chunk4096": "ON",
+    "kda_fused_prep": "ON",
+    "q2_down_packed_pipeline": "ON",
+    "mtp": "ON",
+    "batch_prefill": "ON"
+  },
+  "validation": [
+    {
+      "command": "cmake configure, HIP gfx1151, KyojinCandidate with score-tile enabled",
+      "exit_code": 0
+    },
+    {
+      "command": "initial build of synapse-lie-bench and test_glm53_batch_layout targets before BUILD_TESTING was enabled",
+      "exit_code": 2,
+      "result": "benchmark target completed; second target was absent, with make reporting no rule for test_glm53_batch_layout"
+    },
+    {
+      "command": "reconfigure with BUILD_TESTING=ON and build test_glm53_batch_layout",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest -R ^glm53_batch_layout$ --output-on-failure",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tests/glm53_gpu155_long_plan_test.py",
+      "exit_code": 0,
+      "tests": 12
+    }
+  ],
+  "source_sha256": {
+    "src/models/glm53/batch_internal.h": "e5f6f027fa3e3c8b6390108120bbf4ba84d8d0926803f871d2bc211cca7b970f",
+    "src/models/glm53/dsa_batch.hip.inc": "37486cb9027b23c3d51769786c2db5bcc637a4fce1cf5e02324a3c2a5505d8f2",
+    "tests/glm53_batch_layout.c": "990093a8d1afea255d75c5a588e11ca2d525716a046cd34bb3c79af0a13c1c29",
+    "cmake/glm53/KyojinCandidate.cmake": "085ae1a5bf4649bc1aa12a075e17730db2654fabe23dd5465d272babd761c1cc",
+    "cmake/glm53/ExistingBench.cmake": "f28e83e0550fcec7affc3aa81a330fc7ff6a807e8a2cfe4a584925fad91f1afe",
+    "cmake/glm53/PatchFrozenBenchChunk.cmake": "b7aae3a69892de554ed926c08476c32977b36b4a7ab0ad79c0d525d8f1ad05e1",
+    "config/glm53-lie-bench-source.json": "5fb85c59b47ade889335b99d26126154931de9f42206c6c8b7f37e0c57ecf152",
+    "tools/run-glm53-gpu-155.py": "95fa7fda7b8ac651d913c90f67b70532e6dcfa8f967be23710c16c71a15e1e84",
+    "tools/glm53-core-rate-review.py": "8465bb720c919b70eb8b4c7a9d61d07b4e2dfd0564d09639c89ae0729ecada49",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73",
+    "tests/glm53_gpu155_long_plan_test.py": "fcedf6740fc0d42ae9832fc519ed95b94fdccafe43cd05c58188d260ffe68026",
+    "docs/GLM53-INDEX-SCORE-TILING.md": "fa70360ef7140876454ecbd5b70685e13eb34d0773092c7877a9a897211c7178",
+    "docs/PROGRESS.md": "f8f6ceead43425be1db6b4ef3d5620ed9f46246c927d4ebd9b923dcb47ecb471"
+  },
+  "gpu_run_started": false,
+  "quality_gate_used": false
+}

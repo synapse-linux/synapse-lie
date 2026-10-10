@@ -58,6 +58,21 @@ def chunk_compare_plan(chunk):
     return plan
 
 
+def score_tile128k_plan():
+    plan = long_plan(131072)
+    run_id = "glm53-index-score-tile128k-155-test"
+    plan.update({
+        "schema": RUNNER.SCORE_TILE128K_SCHEMA,
+        "run_id": run_id,
+        "chunk_tokens": 2048,
+        "executable_sha256": RUNNER.SCORE_TILE128K_SHA256,
+    })
+    plan["command"][0] = RUNNER.SCORE_TILE128K_EXE
+    plan["command"][-1] = f"evidence/{run_id}/bench.jsonl"
+    plan["gpu_limit_celsius"] = 102
+    return plan
+
+
 class LongPlanTest(unittest.TestCase):
     def test_thermal_reader_collects_cpu_and_all_gpu_inputs(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -181,6 +196,27 @@ class LongPlanTest(unittest.TestCase):
                 bad['prompt_tokens'] = 131072
             else:
                 bad['environment'] = {'HSA_ENABLE_SDMA': '0'}
+            with self.subTest(change=change), self.assertRaises(AssertionError):
+                RUNNER.validate_command(bad)
+
+    def test_score_tile128k_is_exact_single_chunk2048_candidate(self):
+        plan = score_tile128k_plan()
+        self.assertEqual(RUNNER.validate_command(plan).name, "synapse-lie-bench")
+        for change in ("binary", "binary_hash", "point", "chunk", "tokens", "context"):
+            bad = copy.deepcopy(plan)
+            if change == "binary":
+                bad["command"][0] = RUNNER.CHUNK_COMPARE_EXE
+            elif change == "binary_hash":
+                bad["executable_sha256"] = RUNNER.CHUNK_COMPARE_SHA256
+            elif change == "point":
+                bad["prompt_tokens"] = 262144
+            elif change == "chunk":
+                bad["command"][bad["command"].index("--chunk") + 1] = "4096"
+                bad["chunk_tokens"] = 4096
+            elif change == "tokens":
+                bad["command"][bad["command"].index("--tokens-file") + 1] = "other.json"
+            elif change == "context":
+                bad["command"][bad["command"].index("--context") + 1] = "262272"
             with self.subTest(change=change), self.assertRaises(AssertionError):
                 RUNNER.validate_command(bad)
 

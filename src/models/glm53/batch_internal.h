@@ -2,10 +2,9 @@
 #ifndef LIE_GLM53_BATCH_INTERNAL_H
 #define LIE_GLM53_BATCH_INTERNAL_H
 #include "qwen_mmq_internal.h"
-/* Keep full score backing through 128K. Above that, use 1024 query rows
- * until 512K and 512 rows beyond, limiting peak score storage while avoiding
- * unnecessary selector rounds at the lower end of the tiled range. */
-#define LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT 262144u
+/* The opt-in Kyojin composition also tiles at 128K to test whether halving
+ * the score buffer offsets the extra per-tile index launches. */
+#define LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT 131072u
 #define LIE_GLM53_DSA_VERIFY_SPLITS 12u
 #define LIE_GLM53_MAX_BATCH_TOKENS 4096u
 /* One causal suffix, not independent request rows. C17 owns every allocation;

@@ -10005,3 +10005,14 @@ scores/scratch/model weights). The next source review should map intermediate
 buffer lifetimes and test whether sequential stages can safely reuse storage
 to reduce peak allocation and eviction. Keep chunk2048 as the prefill default;
 do not treat the small single-sample decode difference as causal.
+
+A narrower memory candidate is now built for the existing same-input 128K
+comparison: enable the already implemented DSA score-tile path at 128K, where
+the active slab is 1,024 query rows. The planner fixture passes and predicts
+134,348,800 bytes for scores at context131200/chunk2048, versus268,697,600
+bytes in the control (128.125 MiB saved). This adds an estimated4,158 WMMA
+pack/index launches over a full 128K prompt, so it is only a performance
+hypothesis. Candidate binary `492df591`; the original one-shot baseline is
+PP294.438/TG9.328 on the same 131072 IDs, context131200, TG128 and no cache.
+One canonical candidate request is being prepared without a quality gate; a
+slower result will keep score tiling out of the preferred 128K composition.

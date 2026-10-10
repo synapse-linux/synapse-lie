@@ -3,9 +3,9 @@
 
 ## Source status and validation
 
-`LIE_GLM53_INDEX_SCORE_TILE512` now implements a default-OFF source candidate
+`LIE_GLM53_INDEX_SCORE_TILE512` implements a default-OFF source candidate
 for sparse DSA chunks with more than 512 queries at capacities of at least
-256K. Its slab is 1024 query rows below 512K capacity and 512 rows at and
+128K. Its slab is 1024 query rows below 512K capacity and 512 rows at and
 above 512K. It is enabled in `KyojinCandidate.cmake` for the long-context
 composition; generic builds remain OFF. C17 owns the bounded score allocation and per-tile offsets/selector
 policy; HIP reuses the existing numerical kernel bodies. The original WMMA
@@ -33,8 +33,8 @@ These stages consume one query row independently; the full selected-ID output re
 2,051 slots per query and is read later by sparse attention. The existing
 one-token decode score buffer is separate.
 
-A query-tiled prefill path preserves full backing through 128K. From 256K to
-512K capacity it reuses a **1024-row** score allocation; from 512K upward it
+A query-tiled prefill path reuses a **1024-row** score allocation from 128K to
+512K capacity; from 512K upward it
 uses **512 rows**. This halves the score/select rounds at 256K compared with
 a fixed 512-row slab while capping the 1M allocation at 512 MiB. It reuses
 the slab while
@@ -60,12 +60,24 @@ must be computed once at the **original full-chunk horizon** and held outside th
 threshold slots; recomputing it at each tile would change the refinement
 bound and multiply long-pool reads.
 
-| Context capacity | Full 2,048-query scores | 512-query slab when enabled | 256-query tile | Extra WMMA pack and index launches with 512 / 256 tiles over a full-capacity prefill |
-| ---: | ---: | ---: | ---: | ---: |
-| 16K | 32 MiB | 8 MiB | 4 MiB | 1,386 / 3,234 |
-| 128K | 256 MiB | 64 MiB | 32 MiB | 12,474 / 29,106 |
-| 256K | 512 MiB | 128 MiB | 64 MiB | 25,146 / 58,674 |
-| 1M | 2 GiB | 512 MiB | 256 MiB | 101,178 / 236,082 |
+| Context capacity | Full 2,048-query scores | 1,024-query slab | 512-query slab | 256-query tile | Extra WMMA pack/index launches with 1,024 / 512 / 256 rows over a full-capacity prefill |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16K | 32 MiB | 16 MiB* | 8 MiB* | 4 MiB* | 0 / 0 / 0* |
+| 128K | 256 MiB | 128 MiB | 64 MiB | 32 MiB | 4,158 / 12,474 / 29,106 |
+| 256K | 512 MiB | 256 MiB | 128 MiB | 64 MiB | 8,382 / 25,146 / 58,674 |
+| 1M | 2 GiB | 1 GiB* | 512 MiB | 256 MiB | 33,726 / 101,178 / 236,082 |
+
+The named Kyojin composition now uses the 1,024-row slab beginning at 128K.
+This halves the nominal 128K score backing (about 128 MiB saved at the 131,200
+physical context used by the current C1 benchmark), while adding an estimated
+4,158 WMMA pack/index launches for a full 128K prefill. The matched GPU rate
+test is pending; no speedup is assumed. A one-shot 128K C1 control at chunk
+2,048 measured 294.44 PP t/s, 9.33 TG t/s, with 256.25 MiB score backing.
+The candidate will be useful only if the allocation reduction outweighs the
+extra launch and packing work.
+
+Rows marked * are counterfactual slab sizes; the active policy does not select
+them at those capacities.
 
 The launch counts assume eleven DSA layers and every 2,048-token chunk up
 to capacity; the first chunk uses dense MHA. They include one pack and five
