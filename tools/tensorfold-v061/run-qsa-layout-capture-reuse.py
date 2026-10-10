@@ -86,7 +86,7 @@ try:
     ids=[int(word) for word in data.split()];size=64 if a.workload=='prose' else 131072
     if len(ids)!=size:raise RuntimeError('Physical prompt length differs')
     tokens=OUT/'prompt.tokens';tokens.write_bytes(data)
-    record.update(physical_prompt_tokens=size,prompt_file_sha256=hashlib.sha256(data).hexdigest(),output_tokens=256,context_capacity=262144,chunk_limit=2048,kv_bits=8,concurrency=1,native_io_workers=16,drafts=False,sampling_backend='device')
+    record.update(physical_prompt_tokens=size,prompt_file_sha256=hashlib.sha256(data).hexdigest(),output_tokens=256,context_capacity=262144,chunk_limit=2048,kv_bits=8,concurrency=1,native_io_workers=64,drafts=False,sampling_backend='device')
     if a.workload=='prose' and data!=(ROOT/'evidence/native-forward-norm-r1/prose.tokens').read_bytes():raise RuntimeError('Prose input differs from parity capture')
     record['native_executable_sha256']=qualified['artifacts_sha256']['synapse-lie-bench']
     if o.reference_processes():raise RuntimeError('Reference is active')

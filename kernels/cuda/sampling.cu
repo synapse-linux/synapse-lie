@@ -61,14 +61,14 @@ __device__ double sum(const double *a,unsigned n) {
     double s=((lane[0]+lane[1])+(lane[2]+lane[3]))+((lane[4]+lane[5])+(lane[6]+lane[7]));
     for(;i<n;++i)s+=a[i];return s;
 }
-__global__ void finish(const candidate *input,const unsigned *errors,unsigned tiles,unsigned k,lie_sampling s,
+__global__ void finish(const candidate *input,const unsigned *errors,unsigned tiles,unsigned candidates,lie_sampling s,
                        unsigned long long position,lie_cuda_sampling_result *out) {
-    __shared__ candidate warps[8],selected[64];__shared__ unsigned bad;
+    __shared__ candidate warps[8],selected[LIE_CUDA_SAMPLING_CANDIDATES];__shared__ unsigned bad;
     if(!threadIdx.x)bad=0;__syncthreads();
     for(unsigned i=threadIdx.x;i<tiles;i+=256)if(errors[i])atomicOr(&bad,1u);
-    for(unsigned n=0;n<k;++n) {
+    for(unsigned n=0;n<candidates;++n) {
         candidate c={-INFINITY,UINT32_MAX};
-        for(unsigned i=threadIdx.x;i<tiles*k;i+=256) {
+        for(unsigned i=threadIdx.x;i<tiles*candidates;i+=256) {
             candidate v=input[i];bool used=false;
             for(unsigned j=0;j<n;++j)used|=selected[j].id==v.id;
             if(!used && better(v,c))c=v;
@@ -78,14 +78,14 @@ __global__ void finish(const candidate *input,const unsigned *errors,unsigned ti
     if(threadIdx.x)return;
     if(bad || selected[0].value==-INFINITY) { *out={-1,1};return; }
     if(s.temperature<=0) { *out={(int)selected[0].id,0};return; }
-    unsigned count=0;while(count<k && selected[count].value!=-INFINITY)++count;
+    unsigned count=0;while(count<candidates && selected[count].value!=-INFINITY)++count;
+    unsigned keep=s.top_k && s.top_k<count?s.top_k:count;
     double values[64],mass[64],temperature=fmax(s.temperature,1e-6);
-    for(unsigned i=0;i<count;++i)values[i]=(double)selected[i].value/temperature;
-    unsigned keep=count;
+    for(unsigned i=0;i<keep;++i)values[i]=(double)selected[i].value/temperature;
     if(s.top_p>0 && s.top_p<1) {
-        for(unsigned i=0;i<count;++i)mass[i]=exp(values[i]-values[0]);
-        double total=sum(mass,count),cumulative=0;
-        for(unsigned i=0;i<count;++i) { cumulative+=mass[i]/total;if(cumulative>=s.top_p) { keep=i+1;break; } }
+        for(unsigned i=0;i<keep;++i)mass[i]=exp(values[i]-values[0]);
+        double total=sum(mass,keep),cumulative=0;
+        for(unsigned i=0;i<keep;++i) { cumulative+=mass[i]/total;if(cumulative>=s.top_p) { keep=i+1;break; } }
     }
     double best=-INFINITY;unsigned token=selected[0].id;
     for(unsigned i=0;i<keep;++i) {
@@ -97,13 +97,16 @@ __global__ void finish(const candidate *input,const unsigned *errors,unsigned ti
 }
 extern "C" lie_status lie_cuda_sampling_enqueue(const lie_cuda_sampling_args *a,lie_error *e) {
     lie_cuda_sampling_sizes sizes;lie_status r=lie_cuda_sampling_validate(a,&sizes,e);if(r!=LIE_OK)return r;
-    unsigned k=a->sampling.temperature<=0?1:(!a->sampling.top_k || a->sampling.top_k>a->vocab?a->vocab:a->sampling.top_k);
+    unsigned top_k=!a->sampling.top_k || a->sampling.top_k>a->vocab?a->vocab:a->sampling.top_k;
+    unsigned k=a->sampling.temperature<=0?1:top_k;
+    unsigned candidates=a->sampling.temperature<=0 || !a->sampling.top_k?k:
+        (top_k+LIE_CUDA_SAMPLING_MARGIN>a->vocab?a->vocab:top_k+LIE_CUDA_SAMPLING_MARGIN);
     auto *c=static_cast<candidate*>(a->scratch.data);
-    auto *errors=reinterpret_cast<unsigned*>(c+(size_t)sizes.tiles*LIE_CUDA_SAMPLING_TOP_K);
-    rows<<<sizes.tiles,256,0,static_cast<cudaStream_t>(a->stream)>>>(static_cast<const __nv_bfloat16*>(a->logits.data),a->vocab,k,c,errors);
+    auto *errors=reinterpret_cast<unsigned*>(c+(size_t)sizes.tiles*LIE_CUDA_SAMPLING_CANDIDATES);
+    rows<<<sizes.tiles,256,0,static_cast<cudaStream_t>(a->stream)>>>(static_cast<const __nv_bfloat16*>(a->logits.data),a->vocab,candidates,c,errors);
     cudaError_t ce=cudaGetLastError();
     if(ce==cudaSuccess) {
-        finish<<<1,256,0,static_cast<cudaStream_t>(a->stream)>>>(c,errors,sizes.tiles,k,a->sampling,a->position,static_cast<lie_cuda_sampling_result*>(a->output.data));
+        finish<<<1,256,0,static_cast<cudaStream_t>(a->stream)>>>(c,errors,sizes.tiles,candidates,a->sampling,a->position,static_cast<lie_cuda_sampling_result*>(a->output.data));
         ce=cudaGetLastError();
     }
     if(ce==cudaSuccess)return LIE_OK;

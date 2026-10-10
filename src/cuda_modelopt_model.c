@@ -74,7 +74,6 @@ lie_status lie_cuda_modelopt_model_create(const lie_qwen_modelopt_text_weights *
        !memory || !wake || !o || !out || *out ||
        o->abi_version!=LIE_CUDA_MODELOPT_MODEL_ABI || o->struct_bytes!=sizeof(*o) ||
        !o->metadata_budget_bytes || o->resources.depth>15 ||
-       !o->prefill.kept_device_budget_bytes ||
        o->cold.prefill_fp8!=o->resources.prefill_fp8 ||
        !lie_modelopt_sampling_equal(&o->prefill.sampling,&o->decode.sampling) ||
        o->lock_tables>1 ||
@@ -236,14 +235,13 @@ int lie_cuda_modelopt_model_completion_fd(const lie_cuda_modelopt_model *r,
         lie_cuda_completion_fd(r->completion,kind):-1;
 }
 static lie_status warm_prefill_start(lie_cuda_modelopt_model *r,lie_error *e) {
-    uint32_t keep_at=r->warm_rows>1?r->warm_rows-1:1;
-    /* decode.py::warm always samples with None, independently of a later
-     * per-request sampling profile. */
+    /* decode.py::warm performs an ordinary full prompt with greedy sampling;
+     * it does not retain a kept point. */
     const lie_draft_sampling greedy={0};
     lie_status s=lie_cuda_modelopt_prefill_set_sampling(r->prefill,&greedy,e);
     if(s!=LIE_OK)return s;
-    s=lie_cuda_modelopt_prefill_begin_kept(r->prefill,r->warm_tokens,
-        r->warm_rows,keep_at,e);
+    s=lie_cuda_modelopt_prefill_begin(r->prefill,r->warm_tokens,
+        r->warm_rows,e);
     if(s!=LIE_OK)return s;
     r->warm_phase=LIE_MODELOPT_WARM_PREFILL;
     return LIE_OK;
@@ -254,10 +252,9 @@ lie_status lie_cuda_modelopt_model_warm_begin(lie_cuda_modelopt_model *r,
     if(r->phase!=LIE_MODELOPT_MODEL_READY ||
        r->warm_phase!=LIE_MODELOPT_WARM_IDLE ||
        r->decode_borrowed || r->prefill_borrowed || r->serial_borrowed ||
-       !r->decode || !r->prefill || !r->resources || !r->completion ||
-       !r->options.prefill.kept_device_budget_bytes)
-        return fail(e,LIE_INVALID,"ModelOpt synthetic warm needs idle retained-point resources");
-    uint64_t rows=(uint64_t)r->options.resources.prefill_rows+19;
+       !r->decode || !r->prefill || !r->resources || !r->completion)
+        return fail(e,LIE_INVALID,"ModelOpt synthetic warm needs idle resources");
+    uint64_t rows=(uint64_t)r->options.resources.prefill_rows+18;
     if(rows>r->options.resources.capacity)rows=r->options.resources.capacity;
     uint64_t metadata=sizeof(*r)+(uint64_t)r->binding_count*sizeof(*r->bindings);
     if(!rows || rows>UINT32_MAX || rows>SIZE_MAX/sizeof(*r->warm_tokens) ||
@@ -318,8 +315,6 @@ lie_status lie_cuda_modelopt_model_warm_advance(lie_cuda_modelopt_model *r,
         s=lie_cuda_modelopt_prefill_first(r->prefill,&first,e);
         if(s!=LIE_OK)return poison(r,s);
         s=lie_cuda_modelopt_prefill_release(r->prefill,e);
-        if(s!=LIE_OK)return poison(r,s);
-        s=lie_cuda_modelopt_prefill_kept_discard(r->prefill,e);
         if(s!=LIE_OK)return poison(r,s);
         lie_cuda_modelopt_resource_view view;
         s=lie_cuda_modelopt_resources_borrow(r->resources,&view,

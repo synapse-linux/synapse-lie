@@ -85,7 +85,7 @@ try:
     ids=[int(word) for word in data.split()];size=64 if a.workload=='prose' else 131072
     if len(ids)!=size:raise RuntimeError('Physical prompt length differs')
     tokens=OUT/'prompt.tokens';tokens.write_bytes(data)
-    record.update(physical_prompt_tokens=size,prompt_file_sha256=hashlib.sha256(data).hexdigest(),output_tokens=256,context_capacity=262144,chunk_limit=2048,kv_bits=8,concurrency=1,native_io_workers=16,drafts=False,sampling_backend='device')
+    record.update(physical_prompt_tokens=size,prompt_file_sha256=hashlib.sha256(data).hexdigest(),output_tokens=256,context_capacity=262144,chunk_limit=2048,kv_bits=8,concurrency=1,native_io_workers=64,drafts=False,sampling_backend='device')
     if a.workload=='prose' and data!=(ROOT/'evidence/native-forward-norm-r1/prose.tokens').read_bytes():raise RuntimeError('Prose input differs from parity capture')
     executable=BUILD/'synapse-lie-bench';record['native_executable_sha256']=hashlib.sha256(executable.read_bytes()).hexdigest()
     if o.reference_processes():raise RuntimeError('Reference is active')
@@ -94,7 +94,7 @@ try:
     if o.query(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits']).strip():raise RuntimeError('GPU clients already active')
     warmups,repetitions,temp=(1,5,'1') if a.workload=='prose' else (0,1,'0')
     record.update(warmups=warmups,repetitions=repetitions,temperature=float(temp),seed=1234,top_k=20,top_p=.95)
-    native=[str(executable),'--model',str(MODEL),'--tokens',str(tokens),'--output',str(OUT/'native.jsonl'),'--context','262144','--chunk','2048','--output-tokens','256','--concurrency','1','--kv-bits','8','--io-workers','16','--memory-budget-mib','112640','--timeout','1800','--warmups',str(warmups),'--repetitions',str(repetitions),'--temperature',temp,'--top-k','20','--top-p','.95','--seed','1234','--sampling','device']
+    native=[str(executable),'--model',str(MODEL),'--tokens',str(tokens),'--output',str(OUT/'native.jsonl'),'--context','262144','--chunk','2048','--output-tokens','256','--concurrency','1','--kv-bits','8','--io-workers','64','--memory-budget-mib','112640','--timeout','1800','--warmups',str(warmups),'--repetitions',str(repetitions),'--temperature',temp,'--top-k','20','--top-p','.95','--seed','1234','--sampling','device']
     original=['python3','-B',str(CAP/'tools/tensorfold-path-bench.py'),'--root',str(CAP),'--source-root',str(BASE),'--model',str(MODEL),'--tokens',str(tokens),'--output',str(OUT/'original.jsonl'),'--engine-version','v0.6.1','--vision','on','--context','262144','--slots','5','--depth','6','--drafts','off','--concurrency','1','--output-tokens','256','--warmups',str(warmups),'--repetitions',str(repetitions),'--temperature',temp,'--top-k','20','--top-p','.95','--seed','1234']
     mounts=[(str(path),str(path),False) for path in (CAP,BASE,BUILD,MODEL.parents[1])]+[(str(OUT),str(OUT),True),(str(CACHE),str(CACHE),True)]
     env={'LC_ALL':'C','PYTHONDONTWRITEBYTECODE':'1','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','TOKENIZERS_PARALLELISM':'false','TENSORFOLD_PREFILL_ROWS':'2048','TENSORFOLD_MTP_COPY':'1','TENSORFOLD_NO_UPDATE_CHECK':'1','TENSORFOLD_MEMORY_RESERVE_GIB':'2','TENSORFOLD_VISION_WORKSPACE_MIB':'0','TENSORFOLD_IMAGE_TOKENS':'16384','TENSORFOLD_VIDEO_TOKENS':'16384','TORCH_EXTENSIONS_DIR':str(CACHE/'torch'),'TRITON_CACHE_DIR':str(CACHE/'triton'),'MAX_JOBS':'2'}

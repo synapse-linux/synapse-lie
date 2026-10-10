@@ -49,6 +49,25 @@ static lie_cuda_qwen_weights *store=(lie_cuda_qwen_weights*)(uintptr_t)0x1000;
 static lie_cuda_qwen_state state;
 static struct { void *dst;const void *src;size_t bytes; } pending;
 static int fault(void) { return ++calls==fail_at; }
+cudaError_t cudaThreadExchangeStreamCaptureMode(enum cudaStreamCaptureMode *mode) {
+    assert(mode && *mode==cudaStreamCaptureModeRelaxed);return cudaSuccess;
+}
+cudaError_t cudaEventCreateWithFlags(cudaEvent_t *out,unsigned flags) {
+    assert(out && flags==cudaEventDisableTiming);if(fault())return cudaErrorUnknown;
+    *out=malloc(1);assert(*out);return cudaSuccess;
+}
+cudaError_t cudaEventRecord(cudaEvent_t event,cudaStream_t stream) {
+    assert(event && stream);return fault()?cudaErrorUnknown:cudaSuccess;
+}
+cudaError_t cudaEventQuery(cudaEvent_t event) {
+    assert(event);return fault()?cudaErrorUnknown:cudaSuccess;
+}
+cudaError_t cudaEventSynchronize(cudaEvent_t event) {
+    assert(event);return fault()?cudaErrorUnknown:cudaSuccess;
+}
+cudaError_t cudaEventDestroy(cudaEvent_t event) {
+    assert(event);if(fault())return cudaErrorUnknown;free(event);return cudaSuccess;
+}
 void *__real_calloc(size_t,size_t);
 void *__wrap_calloc(size_t n,size_t m) { return fault()?NULL:__real_calloc(n,m); }
 static lie_cuda_span fake(uint64_t n) { if(!n)return (lie_cuda_span){0};address=(address+15)&~(uintptr_t)15;lie_cuda_span s={(void*)address,n};address+=n;return s; }
@@ -56,10 +75,10 @@ static lie_cuda_qwen_matrix matrix(lie_affine4_layout l) { return (lie_cuda_qwen
 static lie_cuda_qwen_hc_weights hc(const lie_qwen_hc_weights *w) { lie_qwen_hc_weight_layout l;assert(lie_qwen_hc_weights_layout(w,&l,NULL)==LIE_OK);return (lie_cuda_qwen_hc_weights){.down=matrix(l.down_frag),.up=matrix(l.up_frag),.scale=fake(l.scale_bytes),.down_tiled=matrix(l.down_tiled),.up_tiled=matrix(l.up_tiled)}; }
 static void weights(const lie_qwen_model_weights *host) {
     catalogue=host;lie_qwen_io_weight_layout l;assert(lie_qwen_io_weights_layout(lie_qwen_model_weights_io(host),&l,NULL)==LIE_OK);
-    global=(lie_cuda_qwen_global_weights){matrix(l.embedding_raw),matrix(l.head_frag),hc(lie_qwen_model_weights_mixer(host))};
+    global=(lie_cuda_qwen_global_weights){.embedding=matrix(l.embedding_raw),.head=matrix(l.head_frag),.mixer=hc(lie_qwen_model_weights_mixer(host))};
     for(unsigned i=0;i<2;++i) {
         const lie_qwen_layer_weights *h=lie_qwen_model_weights_layer(host,i);lie_cuda_qwen_layer_weights *w=&layers[i];w->hc[0]=hc(h->hc[0]);w->hc[1]=hc(h->hc[1]);
-        w->branch=(lie_cuda_qwen_branch_weights){matrix(i?h->attention_layout.input_frag:h->gdn_layout.input_frag),matrix(i?h->attention_layout.output_frag:h->gdn_layout.output_frag),fake(i?h->attention_layout.parameter_bytes:h->gdn_layout.parameter_bytes)};
+        w->branch=(lie_cuda_qwen_branch_weights){.input=matrix(i?h->attention_layout.input_frag:h->gdn_layout.input_frag),.output=matrix(i?h->attention_layout.output_frag:h->gdn_layout.output_frag),.parameters=fake(i?h->attention_layout.parameter_bytes:h->gdn_layout.parameter_bytes)};
         w->router=fake(h->moe_layout.router_bytes);w->gate_up=fake(h->moe_layout.gate_up_expert_bytes*h->moe_layout.experts);w->down=fake(h->moe_layout.down_expert_bytes*h->moe_layout.experts);
     }
     lie_qwen_ple_weight_layout p;assert(lie_qwen_ple_weights_layout(lie_qwen_model_weights_ple(host,0),&p,NULL)==LIE_OK);ple=(lie_cuda_qwen_ple_weights){.key=matrix(p.key_frag),.value=matrix(p.value_frag),.parameters=fake(p.parameter_bytes),.embedding_scale=1.f};
@@ -153,7 +172,8 @@ lie_status lie_cuda_qwen_state_hold(lie_cuda_qwen_state *s,lie_error *e) { (void
 lie_status lie_cuda_qwen_state_release(lie_cuda_qwen_state *s,lie_error *e) { (void)e;assert(s==&state && s->status.holds);if(fault())return LIE_BACKEND_FAILED;--s->status.holds;return LIE_OK; }
 lie_status lie_cuda_qwen_state_cancel(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,lie_error *e) { (void)e;assert(t.owner==s && s==&state);s->status.cancelled=1;return LIE_OK; }
 lie_status lie_cuda_qwen_state_seal(lie_cuda_qwen_state *s,lie_cuda_qwen_state_ticket t,lie_cuda_span flag,lie_error *e) { (void)e;assert(s==&state && t.owner==s && s->status.phase==LIE_QWEN_STATE_ACTIVE);if(fault()) { s->status.phase=LIE_QWEN_STATE_FAILED;return LIE_BACKEND_FAILED; }s->status.phase=LIE_QWEN_STATE_SEALED;if(!flag.data)s->status.cancelled=1;return LIE_OK; }
-static lie_status operation(lie_status validation) { assert(validation==LIE_OK);++submitted;return fault()?LIE_BACKEND_FAILED:LIE_OK; }
+static lie_status operation_named(lie_status validation,const char *caller) { if(validation!=LIE_OK)fprintf(stderr,"Graph validation failed in %s: %u\n",caller,(unsigned)validation);assert(validation==LIE_OK);++submitted;return fault()?LIE_BACKEND_FAILED:LIE_OK; }
+#define operation(validation) operation_named((validation),__func__)
 lie_status lie_cuda_embedding_enqueue(const lie_cuda_embedding_args *a,lie_error *e) { if(multi_decode)assert(table_queued==2);lie_cuda_embedding_sizes z;return operation(lie_cuda_embedding_validate(a,&z,e)); }
 lie_status lie_cuda_linear_layer_guard_enqueue(const lie_cuda_linear_layer_args *a,lie_cuda_span g,lie_error *e) { assert(a->moe.plan.prefill==1);return operation(lie_cuda_linear_layer_guard_validate(a,g,e)); }
 lie_status lie_cuda_attn_layer_guard_enqueue(const lie_cuda_attn_layer_args *a,lie_cuda_span g,lie_error *e) { assert(a->moe.plan.prefill==1);return operation(lie_cuda_attn_layer_guard_validate(a,g,e)); }
@@ -176,7 +196,9 @@ lie_status lie_cuda_attn_layer_deferred_enqueue(const lie_cuda_attn_layer_args *
     const lie_cuda_hc_prompt_profile p[2],uint32_t qualified,lie_cuda_span guard,lie_cuda_hc_writeback_args *out,lie_error *e) {
     assert(!multi_fixture && !multi_decode && a->moe.plan.prefill==1 && !qualified && !p[0].upmix && !p[1].upmix);
     assert(branch_live==(incoming!=NULL));if(incoming)assert(!memcmp(incoming,&branch_loan,sizeof(branch_loan)));
-    lie_status r=operation(lie_cuda_attn_layer_deferred_validate(a,incoming,p,qualified,guard,e));
+    lie_status validation=lie_cuda_attn_layer_deferred_validate(a,incoming,p,qualified,guard,e);
+    if(validation!=LIE_OK)fprintf(stderr,"Attention deferred validation: %s (rows=%u prefill=%u)\n",e->message,a->attention.prep.rows,a->moe.plan.prefill);
+    lie_status r=operation(validation);
     if(r==LIE_OK) { lie_cuda_hc_writeback_args w[3];lie_cuda_attn_layer_writebacks(a,w);*out=branch_loan=w[2];branch_live=1; }return r;
 }
 lie_status lie_cuda_attn_layer_deferred_prefill_storage_enqueue(const lie_cuda_attn_layer_args *a,uint32_t capacity,

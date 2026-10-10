@@ -88,7 +88,10 @@ static lie_qwen_ple_pipeline_result result(lie_qwen_ple_pipeline *p,lie_qwen_ple
 static lie_io *queue(lie_wake *wake) { lie_io *q=NULL;lie_io_options o={4,sizeof(lie_qwen_ple_read),1024*1024,4};assert(lie_io_create_notified(&o,wake,&q)==LIE_IO_OK);return q; }
 static lie_qwen_ple_pipeline *pipeline(const lie_qwen_model_weights *h,lie_io *q,lie_wake *w) {
     lie_qwen_ple_pipeline_options o={7,4,16,UINT64_MAX};lie_qwen_ple_pipeline_sizes z;ok(lie_qwen_ple_pipeline_plan_storage(h,&o,LIE_QWEN_PLE_SSD,0,&z,&error));o.host_budget_bytes=z.total_bytes;
-    assert(z.tables==lie_qwen_model_weights_config(h)->ple_count && z.background_workers==z.tables*17 && z.worker_stack_bytes==(uint64_t)z.background_workers*LIE_IO_WORKER_STACK_BYTES);
+    uint32_t mapped=0,ssd=0;for(uint32_t i=0;i<z.tables;++i)if(lie_qwen_ple_weights_table_bits(lie_qwen_model_weights_ple(h,i))==16)++mapped;else ++ssd;
+    uint32_t helpers=o.gather_workers-1;
+    uint32_t expected_workers=z.tables+mapped*helpers+(ssd?helpers:0);
+    assert(z.tables==lie_qwen_model_weights_config(h)->ple_count && z.background_workers==expected_workers && z.worker_stack_bytes==(uint64_t)z.background_workers*LIE_IO_WORKER_STACK_BYTES);
     lie_qwen_ple_pipeline *refused=NULL;o.host_budget_bytes=z.total_bytes-1;
     assert(lie_qwen_ple_pipeline_create_storage(h,q,w,&o,LIE_QWEN_PLE_SSD,0,&refused,&error)==LIE_RESOURCE_LIMIT && !refused);o.host_budget_bytes=z.total_bytes;
     lie_qwen_ple_pipeline *p=NULL;ok(lie_qwen_ple_pipeline_create_storage(h,q,w,&o,LIE_QWEN_PLE_SSD,0,&p,&error));return p;
@@ -178,15 +181,15 @@ static void generation(const lie_qwen_model_weights *h,lie_cuda_qwen_weights *we
     lie_generator *g=NULL;ok(dynamic?lie_generator_create_admitted(&x,&window,&admission,prompt,18,&go,flow,&g,&error):lie_generator_create_window(&x,&window,prompt,18,&go,flow,&g,&error));
     ok(lie_generator_advance(g,&error));assert(session_test_cache_checks==checks_before);
     assert(lie_generator_read_wake(g)==wake && lie_flow_request(flow,3)==LIE_FLOW_OK);
-    lie_generator_state state={0};uint32_t opened_once=0,delivered=0;trace_columns=info.head_dim;trace_history=mode==0 && !dynamic;
+    lie_generator_state state={0};uint32_t opened_once=0,cancel_sent=0,delivered=0;trace_columns=info.head_dim;trace_history=mode==0 && !dynamic;
     for(uint32_t loops=0;loops<2000;++loops) {
         drain(q,wake);ok(lie_generator_advance(g,&error));ok(lie_generator_snapshot(g,&state,&error));
-        if(!opened_once && state.prefilled==7 && state.phase==LIE_GENERATOR_WAIT_IO) {
+        if(!opened_once && state.phase==LIE_GENERATOR_WAIT_IO) {
             readable(started);uint64_t count;assert(read(started,&count,8)==8 && count==1);
-            assert(snapshot(p).consumers==1 && lie_generator_fd(g,3)==lie_wake_fd(wake,LIE_WAKE_NOTICE));
-            if(mode==1)assert(lie_flow_cancel(flow)==LIE_FLOW_OK);
+            assert(snapshot(p).consumers>=1 && lie_generator_fd(g,3)==lie_wake_fd(wake,LIE_WAKE_NOTICE));
             opened_once=1;open_gate();
         }
+        if(mode==1 && opened_once && !cancel_sent && state.prefilled==7) {assert(lie_flow_cancel(flow)==LIE_FLOW_OK);cancel_sent=1;}
         assert(lie_flow_drain(flow,LIE_FLOW_OUTPUT_READY)==LIE_FLOW_OK);
         for(;;) {
             lie_flow_event out;lie_flow_status r=lie_flow_next(flow,&out);if(r==LIE_FLOW_WOULD_BLOCK)break;assert(r==LIE_FLOW_OK);
@@ -196,11 +199,16 @@ static void generation(const lie_qwen_model_weights *h,lie_cuda_qwen_weights *we
         if(state.phase==LIE_GENERATOR_DONE)break;
         if(state.phase==LIE_GENERATOR_RUNNABLE || state.phase==LIE_GENERATOR_WAIT_CREDIT)continue;
         struct pollfd fds[4];nfds_t n=0;for(unsigned i=0;i<4;++i) { int fd=lie_generator_fd(g,i);if(fd>=0)fds[n++]=(struct pollfd){fd,POLLIN,0}; }
-        assert(n);int r;do { r=poll(fds,n,5000); }while(r<0 && errno==EINTR);assert(r>0);
+        assert(n);int r;do { r=poll(fds,n,5000); }while(r<0 && errno==EINTR);
+        if(r<=0) {lie_qwen_ple_pipeline_state ps=snapshot(p);fprintf(stderr,"generation timeout mode=%u phase=%u prefilled=%u position=%u out=%u finish=%u calls=%u pipe pending/ready/borrowers/consumers=%u/%u/%u/%u error=%s\n",mode,(unsigned)state.phase,state.prefilled,state.position,state.output_tokens,(unsigned)state.finish,atomic_load(&gather_calls),ps.pending,ps.ready,ps.borrowers,ps.consumers,state.error.message);abort();}
     }
     trace_history=0;atomic_store(&track_gate,0);assert(opened_once && state.phase==LIE_GENERATOR_DONE);
     if(mode==0)assert(state.outcome==LIE_OK && delivered==3 && state.prefilled==18 && state.position==20 && snapshot(p).hits==2);
-    else assert(state.outcome==(mode==1?LIE_CANCELLED:LIE_BACKEND_FAILED) && !delivered && state.position==7 && state.prefilled==7);
+    else {
+        if(!(state.outcome==(mode==1?LIE_CANCELLED:LIE_BACKEND_FAILED) && !delivered && state.position==7 && state.prefilled==7))
+            fprintf(stderr,"generation terminal mismatch mode=%u outcome=%u phase=%u position=%u prefilled=%u delivered=%u message=%s\n",mode,(unsigned)state.outcome,(unsigned)state.phase,state.position,state.prefilled,delivered,state.error.message);
+        assert(state.outcome==(mode==1?LIE_CANCELLED:LIE_BACKEND_FAILED) && !delivered && state.position==7 && state.prefilled==7);
+    }
     if(dynamic)assert(session_test_cache_checks==checks_before+(mode==0?2u:1u));
     ok(lie_generator_close(&g,&error));assert(lie_flow_destroy(&flow)==LIE_FLOW_OK);ok(lie_cuda_qwen_execution_close(&owner,&error));assert(!snapshot(p).borrowers && !snapshot(p).consumers);
     close_pipeline(&p,q,wake);close(started);

@@ -18,7 +18,9 @@ static int key(char *dst,size_t cap,const char *stem,const char *suffix) {
     return n>=0 && (size_t)n<cap && (size_t)n<=LIE_WEIGHT_NAME_LIMIT;
 }
 static int scalar(const lie_weight_info *t) {
-    return t && (t->rank==0 || (t->rank==1 && t->shape[0]==1));
+    if(!t)return 0;
+    for(uint32_t i=0;i<t->rank;++i)if(t->shape[i]!=1)return 0;
+    return 1;
 }
 static lie_status component(const lie_weight_index *idx,const char *name,
                             lie_weight_component *out,lie_error *e) {
@@ -38,10 +40,14 @@ static lie_status projection(const lie_weight_index *idx,const char *stem,uint32
         return fail(e,LIE_INVALID,"Expected packed U8 NVFP4 expert codes");
     if(!key(name,sizeof(name),stem,".weight_scale"))return fail(e,LIE_INVALID,"NVFP4 block scale name too long");
     st=component(idx,name,&p.block_scale,e);if(st!=LIE_OK)return st;
-    if((p.block_scale.info->dtype!=LIE_WEIGHT_F8_E4M3 && p.block_scale.info->dtype!=LIE_WEIGHT_U8) ||
+    /* nvfp4/experts.py::pack checks the scale shape, then views its storage
+     * as U8 without checking the original dtype. Preserve every 1-byte source
+     * representation admitted by that operation. */
+    if((p.block_scale.info->dtype!=LIE_WEIGHT_BOOL && p.block_scale.info->dtype!=LIE_WEIGHT_U8 &&
+        p.block_scale.info->dtype!=LIE_WEIGHT_I8 && p.block_scale.info->dtype!=LIE_WEIGHT_F8_E4M3) ||
        p.block_scale.info->rank!=2 || p.block_scale.info->shape[0]!=rows ||
        p.block_scale.info->shape[1]!=columns/16)
-        return fail(e,LIE_INVALID,"Expected E4M3 NVFP4 scales per 16 inputs");
+        return fail(e,LIE_INVALID,"Expected byte-viewable NVFP4 scales per 16 inputs");
     if(!key(name,sizeof(name),stem,".weight_scale_2"))return fail(e,LIE_INVALID,"NVFP4 global scale name too long");
     st=component(idx,name,&p.global_scale,e);if(st!=LIE_OK)return st;
     if(!scalar(p.global_scale.info))return fail(e,LIE_INVALID,"Expected one FP32-convertible NVFP4 global scale");

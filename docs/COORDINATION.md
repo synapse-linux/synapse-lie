@@ -3963,3 +3963,31 @@ observations still preclude universal exclusivity claims. No DS4 change, foreign
 signal, remote build, install, tuning, model conversion, deployment or publication.
 No standing lease or formal DS4 ACK is implied. See
 [REACTIVE-INFERENCE-RESULT.md](REACTIVE-INFERENCE-RESULT.md).
+
+## Current-source direct performance window r7 — 2026-10-10
+
+The explicit performance request authorized a fresh `.158` window for the
+current-source C1 comparison. Run capsule `d25f4c8350d7b4a6` and adapter/profile
+capsule `2d1e75420682f69e` were hash-verified; the native executable was built
+under the existing supervisor from source manifest
+`792b650a38a2fd6211577456e2cdbaee93b19b5ff93a40588afee25b9d3c425a` and has
+SHA-256 `ab6bebca99d72c642c7142e5deb62ae4af8fe9968d7b196400115a96f0791310`.
+The original v0.6.1 engine tree manifest is
+`801f56ba21ff5eba788886b963fb5e091adecf1dbe4c85340adda12fc26ee33f`.
+
+The run acquired the established `.158` EX|NB lock at device 66306/inode
+35395086. Its verified plan selected collective flow and one SSD PLE table.
+Matched 8K, 64K and 128K arms completed on both engines with identical full
+output IDs. At 260095 physical prompt tokens, the original arm was retired by
+the owned firmware-margin supervisor before its first trial completed: fan
+12/12, GPU sample 81°C, hottest sensor 90°C and firmware margin 5°C. The native
+260K arm was not started, and no 260K performance result is claimed.
+
+Final receipt confirms GPU free, owned containers absent, model metadata
+unchanged, the pinned reference stopped with its original ID/image/config
+hash, and the lock reacquired free and released. The actual exit and partial
+thermal evidence are preserved under
+[`evidence/mlx-current-performance-final-read-r7`](../evidence/mlx-current-performance-final-read-r7/);
+the matched rates and ranges are in
+[`evidence/mlx-current-performance-summary-r7`](../evidence/mlx-current-performance-summary-r7/).
+No future GPU grant is implied; another `.158` window requires fresh admission.

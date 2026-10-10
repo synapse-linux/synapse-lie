@@ -6,11 +6,12 @@ import base64
 import fcntl
 import hashlib
 import importlib.util
+import io
 import json
 import os
 import re
-import shutil
 import sys
+import tarfile
 import time
 
 ROOT = Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
@@ -23,19 +24,12 @@ PROMPTS = {
     65536: ('evidence/tensorfold-v061-c-entry-r3/inputs/context_65536_t0.tokens',
             '557ecc3f757d20c7bc82831d9f9fc65fcead63255faa41121b6acced75cb811b'),
 }
-REUSE_SOURCE = ROOT/'capsules/mlx-collective-c1-r1-source'
-REUSE_BUILD = ROOT/'build/mlx-collective-c1-r1'
-REUSE_OUT = ROOT/'evidence/mlx-collective-state-logits-8k-r1'
-REUSE_MANIFEST_SHA = '7ff4205a12291bf0011089cdb8403e4bb7fb7340337aeb16846b101d23ca1646'
-REUSE_BINARY_SHA = 'bbe16a2260d26b38af468e455f0afb1c11279c9630d3b4e62af611abcde57d14'
 MODEL = Path('/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534')
 CACHE = ROOT/'cache/tensorfold-v061-baseline-r1'
 LOCK = ROOT/'coordination/gpu.lock'
 OUT = None
 SOURCE = None
 BUILD = None
-OVERLAY = {'CMakeLists.txt','src/cuda_qwen_collective.c','tools/cuda-bench.c',
-           'tools/cuda-bench-original.h','tools/cuda-bench-collective.h'}
 
 
 def module(name, path):
@@ -84,62 +78,49 @@ def expected_fields():
 
 
 def stage_source(payload):
-    baseline=payload['remote_baseline']
-    paths=[p for name in ('src','include','kernels') for p in (ROOT/name).rglob('*') if p.is_file()]
-    paths.extend(ROOT/name for name in ('CMakeLists.txt','tools/cuda-bench.c',
-                 'tools/cuda-bench-original.h','tools/cuda-bench-collective.h'))
-    current={str(p.relative_to(ROOT)):digest(p) for p in paths}
-    if len(current)!=732 or current!=baseline:
-        raise RuntimeError('Remote source baseline differs from read-only preflight')
+    archive_raw=base64.b64decode(payload['source_archive'],validate=True)
+    manifest=payload['source_manifest']
+    manifest_sha=hashlib.sha256(json.dumps(manifest,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    if hashlib.sha256(archive_raw).hexdigest()!=payload['source_archive_sha256'] or \
+       manifest_sha!=payload['source_manifest_sha256']:
+        raise RuntimeError('Current source archive or manifest hash differs')
     if SOURCE.exists() or BUILD.exists():
-        raise RuntimeError('Owned source/build attempt already exists')
-    SOURCE.mkdir()
-    for name in ('cmake','src','include','kernels','tools'):
-        shutil.copytree(ROOT/name,SOURCE/name,symlinks=False)
-    third='third_party/cpython-f6650f9ad7-json-float'
-    (SOURCE/'third_party').mkdir()
-    shutil.copytree(ROOT/third,SOURCE/third,symlinks=False)
-    (SOURCE/'CMakeLists.txt').write_bytes((ROOT/'CMakeLists.txt').read_bytes())
-    if set(payload['overlay'])!=OVERLAY or set(payload['overlay_sha256'])!=OVERLAY:
-        raise RuntimeError('Source overlay differs from reviewed scope')
-    for name in sorted(OVERLAY):
-        raw=base64.b64decode(payload['overlay'][name],validate=True)
-        if hashlib.sha256(raw).hexdigest()!=payload['overlay_sha256'][name]:
-            raise RuntimeError('Overlay digest differs: '+name)
-        (SOURCE/name).write_bytes(raw)
-    manifest={str(p.relative_to(SOURCE)):digest(p)
-              for p in SOURCE.rglob('*') if p.is_file()}
-    for name in OVERLAY:
-        if manifest[name]!=payload['overlay_sha256'][name]:
-            raise RuntimeError('Staged source changed: '+name)
-    save('compiled-source-manifest.json',manifest)
-    BUILD.mkdir()
+        raise RuntimeError('Owned current-source build already exists')
+    SOURCE.mkdir(parents=True)
+    seen={};total=0
+    with tarfile.open(fileobj=io.BytesIO(archive_raw),mode='r:gz') as archive:
+        members=archive.getmembers()
+        if not members or len(members)!=len(manifest) or len(members)>4096:
+            raise RuntimeError('Current source archive inventory differs')
+        for member in members:
+            relative=Path(member.name)
+            allowed=(member.name=='CMakeLists.txt' or (relative.parts and relative.parts[0] in ('cmake','src','include','kernels','tools')) or
+                     member.name.startswith('third_party/cpython-f6650f9ad7-json-float/'))
+            if not member.isfile() or relative.is_absolute() or '..' in relative.parts or not allowed:
+                raise RuntimeError('Unsupported current source archive member')
+            if member.name in seen or member.name not in manifest or member.size>8*1024*1024:
+                raise RuntimeError('Unexpected or oversized current source archive member')
+            total+=member.size
+            if total>64*1024*1024:
+                raise RuntimeError('Current source archive expands beyond its limit')
+            handle=archive.extractfile(member)
+            if handle is None:
+                raise RuntimeError('Cannot read current source archive member')
+            raw=handle.read()
+            if len(raw)!=member.size or hashlib.sha256(raw).hexdigest()!=manifest[member.name]:
+                raise RuntimeError('Current source member hash differs: '+member.name)
+            target=SOURCE/relative
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(raw)
+            seen[member.name]=manifest[member.name]
+    if seen!=manifest:
+        raise RuntimeError('Current source archive is incomplete')
+    (OUT/'source-archive.tar.gz').write_bytes(archive_raw)
+    (OUT/'compiled-source-manifest.json').write_text(json.dumps(manifest,sort_keys=True,indent=2)+'\n')
+    BUILD.mkdir(parents=True)
     return {'files':len(manifest),'manifest_sha256':digest(OUT/'compiled-source-manifest.json'),
-            'overlay_sha256':payload['overlay_sha256']}
-
-
-def reuse_source(payload):
-    if not REUSE_SOURCE.is_dir() or not REUSE_BUILD.is_dir() or not REUSE_OUT.is_dir():
-        raise RuntimeError('Pinned C1 source/build/evidence is missing')
-    prior=json.loads((REUSE_OUT/'run.json').read_text())
-    if prior['exit_code']!=0 or prior['compiled_source']['manifest_sha256']!=REUSE_MANIFEST_SHA or \
-       prior['native_binary_sha256']!=REUSE_BINARY_SHA or prior['source_commit']!=payload['engine_source_commit']:
-        raise RuntimeError('Pinned C1 model build provenance differs')
-    manifest_file=REUSE_OUT/'compiled-source-manifest.json'
-    if digest(manifest_file)!=REUSE_MANIFEST_SHA or digest(REUSE_BUILD/'synapse-lie-bench')!=REUSE_BINARY_SHA:
-        raise RuntimeError('Pinned C1 source manifest or binary differs')
-    manifest=json.loads(manifest_file.read_text())
-    if len(manifest)!=1070 or set(payload['overlay_sha256'])!=OVERLAY:
-        raise RuntimeError('Pinned C1 compiled-source inventory differs')
-    for name,sha in manifest.items():
-        if digest(REUSE_SOURCE/name)!=sha:
-            raise RuntimeError('Pinned C1 source changed: '+name)
-    for name,sha in payload['overlay_sha256'].items():
-        if manifest[name]!=sha:
-            raise RuntimeError('Current local overlay differs from pinned C1 build: '+name)
-    (OUT/'compiled-source-manifest.json').write_bytes(manifest_file.read_bytes())
-    return {'files':len(manifest),'manifest_sha256':REUSE_MANIFEST_SHA,
-            'overlay_sha256':payload['overlay_sha256'],'reused_build_sha256':REUSE_BINARY_SHA}
+            'source_manifest_sha256':manifest_sha,'source_archive_sha256':payload['source_archive_sha256'],
+            'source_path':str(SOURCE),'build_path':str(BUILD)}
 
 
 BUILD_SCRIPT = r'''
@@ -148,17 +129,16 @@ import json,os,shlex,subprocess,sys
 root=Path(os.environ['LIE_CAPTURE_BUILD_ROOT'])
 build=Path(os.environ['LIE_CAPTURE_BUILD_TREE'])
 out=Path(os.environ['LIE_CAPTURE_BUILD_OUT'])
-reuse=os.environ.get('LIE_CAPTURE_REUSE')=='1'
-commands=([['cmake','-S',str(root),'-B',str(build),'-DLIE_CORE_ONLY=ON',
+commands=[['cmake','-S',str(root),'-B',str(build),'-DLIE_CORE_ONLY=ON',
            '-DLIE_TARGET_PLATFORM=dgx-spark','-DLIE_CUDA_KERNELS=ON',
            '-DCMAKE_CUDA_ARCHITECTURES=121','-DBUILD_TESTING=OFF','-DCMAKE_BUILD_TYPE=Release'],
-          ['cmake','--build',str(build),'--parallel','2','--target','synapse-lie-bench']] if not reuse else [])
+          ['cmake','--build',str(build),'--parallel','2','--target','synapse-lie-bench']]
 commands.append(['cc','-O1','-g','-Wall','-Wextra','-Werror','-std=gnu17','-UNDEBUG',
            '-DLIE_CAPTURE_PROMPT='+os.environ['LIE_CAPTURE_PROMPT'],
            '-I'+str(root/'include'),'-I'+str(root/'src'),'-I/usr/local/cuda/include',
            '-c',str(out/'observer.c'),'-o',str(out/'observer.o')])
 results=[]
-stages=('observer-compile',) if reuse else ('configure','model-build','observer-compile')
+stages=('configure','model-build','observer-compile')
 for stage,argv in zip(stages,commands):
     code=subprocess.run(argv,cwd=build).returncode
     results.append({'stage':stage,'command':argv,'exit_code':code})
@@ -207,10 +187,9 @@ def main():
     if type(prompt)!=int or prompt not in PROMPTS:
         raise RuntimeError('Prompt is outside pinned diagnostic inputs')
     input_path,input_sha=PROMPTS[prompt]
-    reuse=prompt!=8192
     OUT = ROOT/'evidence'/('mlx-collective-state-logits-'+str(prompt//1024)+'k-'+attempt)
-    SOURCE = REUSE_SOURCE if reuse else ROOT/'capsules'/('mlx-collective-c1-'+attempt+'-source')
-    BUILD = REUSE_BUILD if reuse else ROOT/'build'/('mlx-collective-c1-'+attempt)
+    SOURCE = ROOT/'capsules'/('mlx-collective-current-'+attempt+'-source')
+    BUILD = ROOT/'build'/('mlx-collective-current-'+attempt)
     if hashlib.sha256(payload['observer_c'].encode()).hexdigest() != payload['observer_sha256'] or \
        hashlib.sha256(payload['original_capture_py'].encode()).hexdigest() != payload['original_capture_sha256']:
         raise RuntimeError('Diagnostic payload hash differs from reviewed source')
@@ -253,7 +232,7 @@ def main():
             raise RuntimeError('GPU compute client already active')
         stats=model_stats()
         save('model-stat-before.json',stats)
-        record['compiled_source']=reuse_source(payload) if reuse else stage_source(payload)
+        record['compiled_source']=stage_source(payload)
         (OUT/'observer.c').write_text(payload['observer_c'])
         (OUT/'capture-original.py').write_text(payload['original_capture_py'])
         (OUT/'prompt.tokens').write_bytes(input_file.read_bytes())
@@ -262,7 +241,7 @@ def main():
         save('run.json',record)
         mounts=[(str(path),str(path),False) for path in
                 (CAP,BASE,SOURCE,client,MODEL.parents[1])]
-        mounts.extend([(str(BUILD),str(BUILD),not reuse),(str(OUT),str(OUT),True),
+        mounts.extend([(str(BUILD),str(BUILD),True),(str(OUT),str(OUT),True),
                        (str(CACHE),str(CACHE),True)])
         env={'LC_ALL':'C','PYTHONDONTWRITEBYTECODE':'1','HF_HUB_OFFLINE':'1',
              'TRANSFORMERS_OFFLINE':'1','TOKENIZERS_PARALLELISM':'false',
@@ -289,14 +268,14 @@ def main():
         arm('observer-build',['python3','-B','-c',BUILD_SCRIPT],False,4096,3600,
             {'CUDA_VISIBLE_DEVICES':'-1','LIE_CAPTURE_BUILD_ROOT':str(SOURCE),
              'LIE_CAPTURE_BUILD_TREE':str(BUILD),'LIE_CAPTURE_BUILD_OUT':str(OUT),
-             'LIE_CAPTURE_PROMPT':str(prompt),'LIE_CAPTURE_REUSE':'1' if reuse else '0'})
+             'LIE_CAPTURE_PROMPT':str(prompt)})
         observed=OUT/'observed-bench'
         record['native_binary_sha256']=digest(BUILD/'synapse-lie-bench')
         record['observed_binary_sha256']=digest(observed)
         save('run.json',record)
         native=[str(observed),'--model',str(MODEL),'--tokens',str(OUT/'prompt.tokens'),
                 '--output',str(OUT/'native.jsonl'),'--context','262144','--chunk','2048',
-                '--output-tokens','256','--concurrency','1','--kv-bits','8','--io-workers','16',
+                '--output-tokens','256','--concurrency','1','--kv-bits','8','--io-workers','64',
                 '--memory-budget-mib','112640','--temperature','1','--top-k','20','--top-p','.95',
                 '--seed','1234','--sampling','device','--gdn-flow','collective','--mtp-depth','0',
                 '--mtp-copy','0','--mtp-confidence','.6','--mode','ar',

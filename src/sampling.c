@@ -122,12 +122,50 @@ static void compress(sha *s) {
 }
 static void byte(sha *s,unsigned char c) { s->block[s->used++]=c;++s->bytes;if(s->used==64) { compress(s);s->used=0; } }
 static void decimal(sha *s,uint64_t n) { unsigned char d[20];unsigned count=0;do { d[count++]=(unsigned char)('0'+n%10);n/=10; }while(n);while(count)byte(s,d[--count]); }
-lie_status lie_sampling_seed(const int32_t *tokens,size_t count,int64_t salt,uint64_t *out,lie_error *e) {
-    if(!out || count>(UINT64_MAX/8-22)/11 || count>SIZE_MAX/sizeof(*tokens) || (count && !span(tokens,count*sizeof(*tokens),_Alignof(int32_t))))return fail(e,LIE_INVALID,"Invalid prompt seed input");
+static lie_status seed_hash(const int32_t *tokens,size_t count,const char *salt,size_t salt_bytes,uint64_t *out,lie_error *e) {
+    if(!salt || !salt_bytes || !out || salt_bytes>UINT64_MAX/8-1 || count>(UINT64_MAX/8-salt_bytes-1)/11 ||
+       count>SIZE_MAX/sizeof(*tokens) || (count && !span(tokens,count*sizeof(*tokens),_Alignof(int32_t))))
+        return fail(e,LIE_INVALID,"Invalid prompt seed input");
     sha s={.h={0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19}};
     for(size_t i=0;i<count;++i) { if(tokens[i]<0)return fail(e,LIE_INVALID,"Invalid prompt seed token");if(i)byte(&s,',');decimal(&s,(uint32_t)tokens[i]); }
-    byte(&s,'|');if(salt<0)byte(&s,'-');decimal(&s,salt<0?UINT64_C(0)-(uint64_t)salt:(uint64_t)salt);
+    byte(&s,'|');for(size_t i=0;i<salt_bytes;++i)byte(&s,(unsigned char)salt[i]);
     uint64_t bits=s.bytes*8;byte(&s,0x80);while(s.used!=56)byte(&s,0);for(unsigned i=0;i<8;++i)byte(&s,(unsigned char)(bits>>(56-8*i)));
     uint64_t seed=0;for(unsigned i=0;i<8;++i)seed|=(uint64_t)((s.h[i/4]>>(24-8*(i%4)))&255)<<(i*8);
     *out=seed&INT64_MAX;return LIE_OK;
+}
+lie_status lie_sampling_seed(const int32_t *tokens,size_t count,int64_t salt,uint64_t *out,lie_error *e) {
+    char text[32];int n=snprintf(text,sizeof(text),"%lld",(long long)salt);
+    if(n<=0 || (size_t)n>=sizeof(text))return fail(e,LIE_INVALID,"Invalid prompt seed salt");
+    return seed_hash(tokens,count,text,(size_t)n,out,e);
+}
+lie_status lie_sampling_seed_from_environment(const int32_t *tokens,size_t count,uint64_t *out,lie_error *e) {
+    enum { MAX_SALT_DIGITS=4300 };
+    const char *raw=getenv("TENSORFOLD_SEED_SALT");
+    if(!raw)return lie_sampling_seed(tokens,count,0,out,e);
+    size_t bytes=strlen(raw);
+    size_t first=0,last=bytes;
+    while(first<last && (raw[first]==' ' || (raw[first]>='\t' && raw[first]<='\r')))++first;
+    while(last>first && (raw[last-1]==' ' || (raw[last-1]>='\t' && raw[last-1]<='\r')))--last;
+    if(first==last)return lie_sampling_seed(tokens,count,0,out,e);
+    int negative=0;
+    if(raw[first]=='+' || raw[first]=='-') { negative=raw[first]=='-';++first; }
+    char digits[MAX_SALT_DIGITS+1];size_t n=0;
+    for(size_t i=first;i<last;++i) {
+        unsigned char c=(unsigned char)raw[i];
+        if(c>='0' && c<='9') {
+            if(n==MAX_SALT_DIGITS)return fail(e,LIE_INVALID,"TENSORFOLD_SEED_SALT has too many digits");
+            digits[n++]=(char)c;
+        } else if(c=='_' && i>first && i+1<last && raw[i-1]>='0' && raw[i-1]<='9' && raw[i+1]>='0' && raw[i+1]<='9') {
+            continue;
+        } else return fail(e,LIE_INVALID,"TENSORFOLD_SEED_SALT must be an integer");
+    }
+    if(!n)return fail(e,LIE_INVALID,"TENSORFOLD_SEED_SALT must be an integer");
+    size_t zero=0;while(zero+1<n && digits[zero]=='0')++zero;
+    int is_zero=1;for(size_t i=zero;i<n;++i)if(digits[i]!='0') { is_zero=0;break; }
+    const char *salt=digits+zero;size_t salt_bytes=n-zero;
+    if(is_zero) { salt="0";salt_bytes=1;negative=0; }
+    char canonical[MAX_SALT_DIGITS+2];size_t at=0;
+    if(negative)canonical[at++]='-';
+    memcpy(canonical+at,salt,salt_bytes);at+=salt_bytes;
+    return seed_hash(tokens,count,canonical,at,out,e);
 }

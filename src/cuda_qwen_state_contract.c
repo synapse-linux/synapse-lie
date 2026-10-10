@@ -32,7 +32,9 @@ static lie_status layout(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_
                c->index_dim!=128 || c->index_ratio!=4 || c->index_budget!=2048 || c->rotary_dim!=64)return invalid(e);
             if(!dynamic) {
                 l->k=region(&p,(uint64_t)capacity*512*(o->kv_bits?o->kv_bits:16)/8);l->v=region(&p,l->k.bytes);
-                l->k_scales=region(&p,o->kv_bits?(uint64_t)capacity*32:0);l->v_scales=region(&p,l->k_scales.bytes);
+                /* KVCache allocates one zeroed F16 dummy scale per K/V plane
+                 * even for BF16; numerical descriptors keep those hidden. */
+                l->k_scales=region(&p,o->kv_bits?(uint64_t)capacity*32:2);l->v_scales=region(&p,l->k_scales.bytes);
                 l->index_keys=region(&p,(uint64_t)capacity*256);l->pooled=region(&p,((uint64_t)capacity+3)/4*256);
             }
             p.sizes.cache_bytes+=p.sizes.device_bytes-before;++p.sizes.attention_layers;

@@ -26,6 +26,13 @@ static int real(const mj_value *v,double lo,double hi,double *out) {
     *out=v->number;return 1;
 }
 static int boolean(const mj_value *v,unsigned b) { return v && v->kind==MJ_BOOL && v->integer==b; }
+static int falsey(const mj_value *v) {
+    if(!v || v->kind==MJ_NULL)return 1;
+    if(v->kind==MJ_BOOL)return !v->integer;
+    if(v->kind==MJ_NUMBER)return v->number==0.0;
+    if(v->kind==MJ_STRING)return !v->text[0];
+    return !v->count;
+}
 static int optional_uint(const mj_document *d,const mj_value *object,const char *key,
                          uint32_t fallback,uint32_t lo,uint32_t hi,uint32_t *out) {
     const mj_value *v=mj_member(d,object,key);
@@ -38,12 +45,19 @@ static int optional_real(const mj_document *d,const mj_value *object,const char 
     if(!v) {*out=fallback;return 1;}
     return real(v,lo,hi,out);
 }
-static int quant(const mj_document *d,const mj_value *v) {
-    uint32_t n;
-    if (!v || v->kind!=MJ_OBJECT || !uint32(mj_member(d,v,"bits"),4,4,&n) ||
-        !uint32(mj_member(d,v,"group_size"),32,32,&n) || !text(mj_member(d,v,"mode"),"affine")) return 0;
-    const mj_value *method=mj_member(d,v,"quant_method");
-    return !method || text_lower(method,"mlx");
+static int quant(const mj_document *d,const mj_value *v,lie_qwen_mlx_config *c) {
+    if(v && v->kind!=MJ_NULL && v->kind!=MJ_OBJECT)return 0;
+    if(v && v->kind==MJ_OBJECT) {
+        if(!optional_uint(d,v,"bits",4,4,4,&c->bits) ||
+           !optional_uint(d,v,"group_size",32,32,32,&c->group_size))return 0;
+        const mj_value *groups=mj_member(d,v,"config_groups");
+        const mj_value *group0=mj_member(d,groups,"group_0");
+        const mj_value *weights=mj_member(d,group0,"weights");
+        if(!optional_uint(d,weights,"group_size",16,1,256,&c->nvfp4_group))return 0;
+        const mj_value *method=mj_member(d,v,"quant_method");
+        if(!falsey(method) && !text_lower(method,"mlx"))return 0;
+    }
+    return 1;
 }
 static int stops(const mj_document *d,const mj_value *v,lie_qwen_mlx_config *c) {
     if (!v || v->kind==MJ_NULL) return 1;
@@ -176,7 +190,8 @@ lie_status lie_qwen_mlx_config_parse(const void *raw,size_t bytes,const void *ge
     if(!t || t->kind!=MJ_OBJECT || !t->count)t=root;
     const mj_value *quantization=mj_member(&d,root,"quantization");
     const mj_value *quantization_config=mj_member(&d,root,"quantization_config");
-    if(!quantization || quantization->kind!=MJ_OBJECT || !quantization->count)quantization=quantization_config;
+    if(falsey(quantization))quantization=quantization_config;
+    if(falsey(quantization))quantization=NULL;
     const mj_value *method=mj_member(&d,quantization,"quant_method");
     if(text_lower(method,"modelopt")) {
         status=modelopt(&d,generation?&g:NULL,root,t?t:root,
@@ -186,30 +201,37 @@ lie_status lie_qwen_mlx_config_parse(const void *raw,size_t bytes,const void *ge
     const char *field="model type";
 #define REQUIRE(x,label) do { if (!(x)) { field=label;goto invalid; } } while (0)
 #define U(obj,key,member,lo,hi) REQUIRE(uint32(mj_member(&d,obj,key),lo,hi,&c.member),key)
+#define OU(obj,key,member,value,lo,hi) REQUIRE(optional_uint(&d,obj,key,value,lo,hi,&c.member),key)
 #define R(obj,key,member,lo,hi) REQUIRE(real(mj_member(&d,obj,key),lo,hi,&c.member),key)
 #define S(obj,key,expected) REQUIRE(text(mj_member(&d,obj,key),expected),key)
     S(root,"model_type","qwen4_exp");S(t,"model_type","qwen4_exp_text");
     S(t,"dtype","bfloat16");S(t,"mamba_ssm_dtype","float32");S(t,"hidden_act","silu");S(t,"output_gate_type","sigmoid");
     REQUIRE(boolean(mj_member(&d,t,"attention_bias"),0),"attention_bias");
     REQUIRE(boolean(mj_member(&d,t,"tie_word_embeddings"),0),"tie_word_embeddings");
-    v=quantization;const mj_value *other=quantization_config;
-    REQUIRE(quant(&d,v?v:other) && (!other || quant(&d,other)),"affine4/group32 quantization");
     c.bits=4;c.group_size=32;c.nvfp4_group=16;
+    REQUIRE(quant(&d,quantization,&c),"affine4/group32 quantization");
     U(t,"hidden_size",hidden,32,65536);U(t,"num_hidden_layers",layers,1,LIE_QWEN_MLX_LAYERS);
     U(t,"vocab_size",vocab,1,1048576);U(t,"max_position_embeddings",context,1,16777216);
-    U(t,"num_attention_heads",heads,1,512);U(t,"num_key_value_heads",kv_heads,1,512);U(t,"head_dim",head_dim,2,4096);
+    U(t,"num_attention_heads",heads,1,512);U(t,"num_key_value_heads",kv_heads,1,512);
+    v=mj_member(&d,t,"head_dim");
+    if(falsey(v))c.head_dim=c.hidden/c.heads;
+    else REQUIRE(uint32(v,2,4096,&c.head_dim),"head_dim");
     R(t,"rms_norm_eps",rms_epsilon,1e-12,0.01);
     U(t,"linear_num_key_heads",key_heads,1,512);U(t,"linear_num_value_heads",value_heads,1,512);
     U(t,"linear_key_head_dim",key_dim,1,4096);U(t,"linear_value_head_dim",value_dim,1,4096);U(t,"linear_conv_kernel_dim",conv_kernel,1,32);
     U(t,"num_experts",experts,1,4096);U(t,"num_experts_per_tok",top_k,1,c.experts);
     U(t,"moe_intermediate_size",moe_width,32,65536);U(t,"shared_expert_intermediate_size",shared_width,32,65536);
-    U(t,"hc_count",hc_streams,1,64);U(t,"hc_lowrank",hc_lowrank,32,65536);
-    U(t,"indexer_n_heads",index_heads,1,512);U(t,"indexer_kv_heads",index_kv_heads,1,512);
-    U(t,"indexer_head_dim",index_dim,1,4096);U(t,"indexer_budget",index_budget,1,c.context);U(t,"indexer_compress_ratio",index_ratio,1,128);
-    U(t,"ple_embed_dim",ple_dim,32,65536);U(t,"ple_conv_kernel_size",ple_kernel,1,32);
-    U(t,"ngram_size",ngram_size,2,8);U(t,"heads_per_ngram",ngram_heads,1,64);
-    U(t,"ngram_vocab_size_base",ngram_vocab_base,1,UINT32_MAX);U(t,"make_ngram_vocab_size_divisible_by",ngram_divisor,1,65536);
-    U(t,"split_ngram_parts",ngram_shards,1,4096);
+    OU(t,"hc_count",hc_streams,4,1,64);OU(t,"hc_lowrank",hc_lowrank,320,32,65536);
+    OU(t,"indexer_n_heads",index_heads,4,1,512);OU(t,"indexer_kv_heads",index_kv_heads,1,1,512);
+    OU(t,"indexer_head_dim",index_dim,128,1,4096);OU(t,"indexer_budget",index_budget,2048,1,c.context);OU(t,"indexer_compress_ratio",index_ratio,4,1,128);
+    v=mj_member(&d,t,"ple_embed_dim");
+    if(falsey(v))c.ple_dim=c.hidden;
+    else REQUIRE(uint32(v,1,65536,&c.ple_dim),"ple_embed_dim");
+    OU(t,"ple_conv_kernel_size",ple_kernel,4,1,32);
+    OU(t,"ngram_size",ngram_size,3,2,8);OU(t,"heads_per_ngram",ngram_heads,8,1,64);
+    OU(t,"ngram_vocab_size_base",ngram_vocab_base,20000000,1,UINT32_MAX);
+    OU(t,"make_ngram_vocab_size_divisible_by",ngram_divisor,128,1,65536);
+    OU(t,"split_ngram_parts",ngram_shards,128,1,4096);
     c.ngram_seed=1234;v=mj_member(&d,t,"seed");REQUIRE(!v || uint32(v,0,UINT32_MAX,&c.ngram_seed),"seed");
     REQUIRE(c.hidden%32==0 && c.moe_width%32==0 && c.shared_width%32==0 && c.hc_lowrank%32==0 && c.ple_dim%32==0,"affine matrix dimensions");
     REQUIRE(c.heads%c.kv_heads==0 && c.value_heads%c.key_heads==0 && c.index_heads%c.index_kv_heads==0 && c.index_budget%c.index_ratio==0,"head/group ratios");
@@ -220,22 +242,35 @@ lie_status lie_qwen_mlx_config_parse(const void *raw,size_t bytes,const void *ge
         else if (text(kind,"full_attention")) c.layer_types[i]=LIE_QWEN_ATTENTION;
         else REQUIRE(0,"layer_types entry");
     }
-    v=mj_member(&d,t,"ple_layer_ids");REQUIRE(v && v->kind==MJ_ARRAY && v->count<=LIE_QWEN_MLX_PLE_LAYERS,"ple_layer_ids");
+    v=mj_member(&d,t,"ple_layer_ids");
+    REQUIRE(falsey(v) || (v->kind==MJ_ARRAY && v->count<=LIE_QWEN_MLX_LAYERS),"ple_layer_ids");
     unsigned selected[LIE_QWEN_MLX_LAYERS]={0};
-    for (uint32_t i=0;i<v->count;++i) { uint32_t n;REQUIRE(uint32(mj_at(&d,v,i),1,c.layers,&n) && !selected[n-1],"ple_layer_ids entry");selected[n-1]=1; }
-    for (uint32_t i=0;i<c.layers;++i) if (selected[i]) c.ple_layers[c.ple_count++]=i;
-    const mj_value *rope=mj_member(&d,t,"rope_parameters");S(rope,"type","default");
-    R(rope,"rope_theta",rope_theta,1,1e12);R(rope,"partial_rotary_factor",rotary_factor,1e-6,1);
+    if(!falsey(v))for (uint32_t i=0;i<v->count;++i) { uint32_t n;REQUIRE(uint32(mj_at(&d,v,i),1,c.layers,&n),"ple_layer_ids entry");selected[n-1]=1; }
+    for (uint32_t i=0;i<c.layers;++i) if (selected[i]) {
+        REQUIRE(c.ple_count<LIE_QWEN_MLX_PLE_LAYERS,"ple layer count");
+        c.ple_layers[c.ple_count++]=i;
+    }
+    const mj_value *rope=mj_member(&d,t,"rope_parameters");
+    double partial=0.25;v=mj_member(&d,t,"partial_rotary_factor");
+    if(v)REQUIRE(real(v,1e-6,1,&partial),"partial_rotary_factor");
+    v=mj_member(&d,rope,"partial_rotary_factor");
+    c.rotary_factor=partial;if(v)REQUIRE(real(v,1e-6,1,&c.rotary_factor),"rope partial_rotary_factor");
+    c.rope_theta=10000000.0;v=mj_member(&d,rope,"rope_theta");
+    if(v)REQUIRE(real(v,1,1e12,&c.rope_theta),"rope_theta");
     double rotary=c.head_dim*c.rotary_factor;
-    REQUIRE(floor(rotary)==rotary && rotary>=2 && (uint32_t)rotary%2==0,"rotary dimension");c.rotary_dim=(uint32_t)rotary;
-    v=mj_member(&d,t,"partial_rotary_factor");REQUIRE(!v || (v->kind==MJ_NUMBER && v->number==c.rotary_factor),"conflicting rotary factors");
-    v=mj_member(&d,rope,"mrope_interleaved");REQUIRE(v && v->kind==MJ_BOOL,"mrope_interleaved");c.mrope_interleaved=(uint32_t)v->integer;
-    v=mj_member(&d,rope,"mrope_section");REQUIRE(v && v->kind==MJ_ARRAY && v->count==3,"mrope_section");
-    uint32_t sum=0;
-    for (uint32_t i=0;i<3;++i) { REQUIRE(uint32(mj_at(&d,v,i),0,c.rotary_dim/2,&c.mrope_sections[i]),"mrope_section entry");sum+=c.mrope_sections[i]; }
-    REQUIRE(sum==c.rotary_dim/2,"mrope section sum");
-    v=mj_member(&d,t,"eos_token_id");if (v && v->kind==MJ_ARRAY) v=mj_at(&d,v,0);
-    REQUIRE(uint32(v,0,c.vocab-1,&c.ple_eos),"PLE end token");
+    REQUIRE(rotary>=2 && rotary<=4096,"rotary dimension");c.rotary_dim=(uint32_t)rotary;
+    c.mrope_interleaved=1;v=mj_member(&d,rope,"mrope_interleaved");
+    if(v)REQUIRE(v->kind==MJ_BOOL,"mrope_interleaved");
+    if(v)c.mrope_interleaved=(uint32_t)v->integer;
+    v=mj_member(&d,rope,"mrope_section");
+    if(!v) {c.mrope_sections[0]=11;c.mrope_sections[1]=11;c.mrope_sections[2]=10;}
+    else {
+        REQUIRE(v->kind==MJ_ARRAY && v->count==3,"mrope_section");
+        for(uint32_t i=0;i<3;++i)REQUIRE(uint32(mj_at(&d,v,i),0,4096,&c.mrope_sections[i]),"mrope_section entry");
+    }
+    c.ple_eos=0;v=mj_member(&d,t,"eos_token_id");
+    if(v && v->kind==MJ_ARRAY) {REQUIRE(v->count,"empty PLE end-token list");v=mj_at(&d,v,0);}
+    if(v)REQUIRE(uint32(v,0,c.vocab-1,&c.ple_eos),"PLE end token");
     v=mj_member(&d,root,"eos_token_id");REQUIRE(stops(&d,v?v:mj_member(&d,t,"eos_token_id"),&c),"end tokens");
     if (generation) REQUIRE(stops(&g,mj_member(&g,&g.values[0],"eos_token_id"),&c),"generation end tokens");
     REQUIRE(c.eos_count,"empty end tokens");
@@ -266,6 +301,7 @@ done:
     mj_close(&g);mj_close(&d);return status;
 #undef REQUIRE
 #undef U
+#undef OU
 #undef R
 #undef S
 }

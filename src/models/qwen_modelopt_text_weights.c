@@ -160,17 +160,15 @@ static lie_status table(ple_owner *owner,const lie_weight_index *idx,const lie_q
         }
     }
     if(v->rows!=ng->rows)return fail(e,LIE_INVALID,"ModelOpt n-gram rows differ from derived geometry");
-    if(!join(key,sizeof(key),base,".weight_scale"))return fail(e,LIE_INVALID,"ModelOpt table scale name too long");
-    if(lie_weight_index_find(idx,key)!=SIZE_MAX) {
+    if(v->kind==LIE_QWEN_PLE_FP8) {
+        if(!join(key,sizeof(key),base,".weight_scale"))return fail(e,LIE_INVALID,"ModelOpt FP8 table scale name too long");
         lie_status st=component(idx,key,&v->table_scale,e);if(st!=LIE_OK)return st;
-        if(!one_value(v->table_scale.info))return fail(e,LIE_INVALID,"ModelOpt table scale must be scalar");
+        if(!one_value(v->table_scale.info))return fail(e,LIE_INVALID,"ModelOpt FP8 table scale must be scalar");
     }
     if(v->kind==LIE_QWEN_PLE_NVFP4) {
         if(!join(key,sizeof(key),base,".weight_scale_2"))return fail(e,LIE_INVALID,"ModelOpt table scale name too long");
-        if(lie_weight_index_find(idx,key)!=SIZE_MAX) {
-            lie_status st=component(idx,key,&v->table_scale_2,e);if(st!=LIE_OK)return st;
-            if(!one_value(v->table_scale_2.info))return fail(e,LIE_INVALID,"ModelOpt NVFP4 table scale must be scalar");
-        }
+        lie_status st=component(idx,key,&v->table_scale_2,e);if(st!=LIE_OK)return st;
+        if(!one_value(v->table_scale_2.info))return fail(e,LIE_INVALID,"ModelOpt NVFP4 table scale must be scalar");
     }
     return LIE_OK;
 }
@@ -237,15 +235,27 @@ lie_status lie_qwen_modelopt_text_weights_open(const lie_weight_index *idx,const
         st=fail(e,LIE_INVALID,"ModelOpt embedding shape differs from config");goto error;
     }
     if(!join(stem,sizeof(stem),names.outer,"lm_head"))goto bad_name;
-    st=lie_qwen_dense_weight_bind(idx,stem,&w->global.head,e);if(st!=LIE_OK)goto error;
-    if(w->global.head.rows!=c->vocab || w->global.head.columns!=c->hidden) {
-        st=fail(e,LIE_INVALID,"ModelOpt head shape differs from config");goto error;
-    }
+    /* ModelOpt load() selects an FP8 block head only when weight_scale_inv is
+     * present; otherwise weight_bf16() applies _plain's BF16/F16/F32 cast. */
     if(!join(key,sizeof(key),stem,".weight_scale_inv"))goto bad_name;
     w->global.head_block_fp8=lie_weight_index_find(idx,key)!=SIZE_MAX;
-    if((w->global.head_block_fp8 && w->global.head.kind!=LIE_QWEN_DENSE_FP8_BLOCK) ||
-       (!w->global.head_block_fp8 && w->global.head.kind!=LIE_QWEN_DENSE_PLAIN)) {
-        st=fail(e,LIE_INVALID,"ModelOpt head requires plain or block-FP8 storage");goto error;
+    if(w->global.head_block_fp8) {
+        st=lie_qwen_dense_weight_bind(idx,stem,&w->global.head,e);if(st!=LIE_OK)goto error;
+        if(w->global.head.kind!=LIE_QWEN_DENSE_FP8_BLOCK) {
+            st=fail(e,LIE_INVALID,"ModelOpt FP8 block head metadata requires an E4M3 block face");goto error;
+        }
+    } else {
+        st=raw_linear(idx,stem,&w->global.head.weight,e);if(st!=LIE_OK)goto error;
+        lie_weight_dtype dtype=w->global.head.weight.info->dtype;
+        if(dtype!=LIE_WEIGHT_BF16 && dtype!=LIE_WEIGHT_F16 && dtype!=LIE_WEIGHT_F32) {
+            st=fail(e,LIE_UNSUPPORTED,"ModelOpt head without block scales requires BF16/F16/F32");goto error;
+        }
+        w->global.head.kind=LIE_QWEN_DENSE_PLAIN;
+        w->global.head.rows=(uint32_t)w->global.head.weight.info->shape[0];
+        w->global.head.columns=(uint32_t)w->global.head.weight.info->shape[1];
+    }
+    if(w->global.head.rows!=c->vocab || w->global.head.columns!=c->hidden) {
+        st=fail(e,LIE_INVALID,"ModelOpt head shape differs from config");goto error;
     }
     for(uint32_t i=0;i<c->layers;++i) {
         lie_qwen_modelopt_layer_view *l=&w->layer[i];

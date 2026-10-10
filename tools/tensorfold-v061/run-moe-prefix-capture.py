@@ -39,7 +39,7 @@ record={'started_ns':time.time_ns(),'supervisor':o.identity(os.getpid()),'capsul
         'scope':'Read-only selected global-layer35 MoE full2048-row inputs/router/picks/weights/activations/slots and pending writeback in second2048-row chunk; actual4096-token qualified prompt prefix, native ASan/UBSan observer, actual device-selected EOS; no production change or performance gate',
         'exit_code':125,'errors':[],'arms':[],'production_files_changed':0,'compiled_runtime_files_identical':179,
         'physical_prompt_tokens':4096,'context_capacity':262144,'chunk_limit':2048,'output_tokens':1,
-        'drafts':False,'kv_bits':8,'concurrency':1,'native_io_workers':16,'sampling_backend':'device'}
+        'drafts':False,'kv_bits':8,'concurrency':1,'native_io_workers':64,'sampling_backend':'device'}
 before=None
 try:
     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);record['lease']=o.check_lease(fd,ROOT/'coordination/gpu.lock')
@@ -111,7 +111,7 @@ for argv in commands:
     if code:raise RuntimeError('Read-only ASan observer build failed')
     executable=BUILD/'test-cuda-qsa-prefix-capture';record['observer_executable_sha256']=hashlib.sha256(executable.read_bytes()).hexdigest()
     native=[str(executable),'--model',str(MODEL),'--tokens',str(tokens),'--output',str(OUT/'native.jsonl'),'--context','262144','--chunk','2048',
-            '--output-tokens','1','--concurrency','1','--kv-bits','8','--io-workers','16','--memory-budget-mib','112640','--timeout','1800',
+            '--output-tokens','1','--concurrency','1','--kv-bits','8','--io-workers','64','--memory-budget-mib','112640','--timeout','1800',
             '--warmups','0','--repetitions','1','--temperature','0','--top-k','20','--top-p','.95','--seed','1234','--sampling','device']
     original=['python3','-B',str(CAP/'tools/tensorfold-v061/capture-original-qsa-prefix.py'),'--adapter-root',str(COMPILED),
               '--source-root',str(BASE),'--model',str(MODEL),'--output',str(OUT)]

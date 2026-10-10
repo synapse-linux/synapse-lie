@@ -51,7 +51,7 @@ static void parsers(const char *path) {
     ssd[10]="4";assert(!options(11,ssd,&o));ssd[10]="16";
     ssd[8]="eager";assert(!options(11,ssd,&o));
     char *original[]={"bench","--model","model","--tokens","tokens","--plan-only","--gdn-flow","original",NULL};
-    assert(options(8,original,&o) && o.ple_on_ssd && o.io_workers==16);
+    assert(options(8,original,&o) && o.ple_on_ssd && o.io_workers==64);
     char *ram[]={"bench","--model","model","--tokens","tokens","--plan-only","--gdn-flow","original","--ple-on-ram",NULL};
     assert(options(9,ram,&o) && !o.ple_on_ssd);
     char *conflict[]={"bench","--model","model","--tokens","tokens","--plan-only","--gdn-flow","original","--ple-on-ram","--ple-on-ssd",NULL};

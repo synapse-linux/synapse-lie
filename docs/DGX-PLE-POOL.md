@@ -1,8 +1,10 @@
 # Fixed C17 read pool in the original CUDA model
 
 The shared engine now distributes sparse PLE reads over a precreated I/O pool.
-`--io-workers 1..64` controls the CUDA benchmark's pool (default16); the inference
-owner remains one thread. All sessions share that pool. Queue admission,
+`--io-workers 1..64` controls the CUDA benchmark's gather pool (default16 for
+mapped RAM, native 64 for SSD); explicit SSD 16 selects the fallback profile.
+All sessions share the applicable pool; all SSD tables share one native pool.
+The inference owner remains one thread. Queue admission,
 completion notifications, cancellation latches and buffer loans stay in the
 C17 core, outside HTTP. This is not native GPU multisequence batching.
 
@@ -14,10 +16,24 @@ identities after all groups. The weight library creates no threads. Every item
 finishes before batch return, including on failure; the lowest failing item
 index supplies the diagnostic. No running read loses its buffer loan.
 
-The fixed pool is created once per queue. Each worker requests a 512 KiB stack;
-16 workers therefore add 8 MiB, 64 add 32 MiB of requested stack storage. Guard
-pages/TLS/runtime overhead are additional. The benchmark plan and `runs.csv`
-report worker count and stack bytes and include stacks in `accounted_bytes`.
+The fixed pool is created once per queue. The configured participant count
+includes the future-I/O caller; a 16-participant pool creates at most 15 helper
+threads, and a 64-participant pool at most 63. Each helper requests a 512 KiB
+stack, so the gather pool adds at most 7.5 MiB or 31.5 MiB respectively. The
+caller stack is already charged to its future-I/O queue. Guard pages/TLS/runtime
+overhead are additional. The benchmark JSON plan reports participant count,
+helper count and stack bytes and includes the stacks in `accounted_bytes`.
+For SSD reads, the native TensorFold pool counts its calling thread among the
+requested participants and serializes whole batches. LIE's SSD pipeline has the
+same whole-gather serialization. For a batch of `n` runs, the C pool grows to
+`min(n, workers) - 1` persistent helpers before its future-I/O caller starts
+item zero; completed early reads do not suppress helper creation. A batch with
+at least 64 runs therefore uses the caller plus 63 helpers, while every run is
+still processed when the batch is larger than 64. The generic pool retains two
+dispatch lanes for other callers, but SSD gathers enter one at a time. The
+throughput effect remains unmeasured until conversion is complete. This source
+correction is not built or tested; earlier qualification and throughput
+receipts describe the preceding code.
 There is no per-request thread creation, model forward on CPU, page-cache flush,
 FD access-hint change or host tuning. PLE tables remain on disk. Optional SSD
 KV persistence is a different feature.
@@ -73,8 +89,9 @@ excluded from rates. The profiled arm is separate from unprofiled measurements.
 
 The 16-worker observation improves prefill throughput by 11.35% and decode by
 23.92% over the serial control. The 64-worker increment over 16 is only 0.50%
-for prefill and 1.89% for decode here. Keep default16 pending repetitions and
-broader workloads; these single observations do not establish an optimum.
+for prefill and 1.89% for decode here. This single observation does not establish
+an optimum. The later source-parity correction selects 64 for native SSD runs;
+the measured 16-worker arm remains historical and unchanged.
 GPU session allocation remains 5709588232 bytes. Total accounted bytes are
 85232978344 / 85240842664 / 85266008488 for 1 / 16 / 64 workers respectively.
 

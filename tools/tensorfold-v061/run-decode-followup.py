@@ -136,7 +136,7 @@ try:
     if a.trace_frontier:
         (OUT/'native-frontier').mkdir();(OUT/'original-frontier').mkdir()
     native=[str(b/'test-cuda-forward-capture'),'--model',str(MODEL),'--tokens',str(OUT/'prose.tokens'),'--output',str(OUT/'native.jsonl'),
-            '--context','262144','--chunk','2048','--output-tokens',str(selected+1),'--concurrency','1','--kv-bits','8','--io-workers','16','--memory-budget-mib','112640',
+            '--context','262144','--chunk','2048','--output-tokens',str(selected+1),'--concurrency','1','--kv-bits','8','--io-workers','64','--memory-budget-mib','112640',
             '--warmups','0','--repetitions','1','--temperature','1','--top-k','20','--top-p','.95','--seed','1234','--sampling','host']
     original=['python3','-B',str(CAP/'tools/tensorfold-v061/capture-original-decode.py'),'--adapter-root',str(CAP),'--source-root',str(BASE),'--model',str(MODEL),'--output',str(OUT),'--moe','--position',str(a.position),'--recurrent','--all-moe']
     if a.second_state:original.append('--second-state')

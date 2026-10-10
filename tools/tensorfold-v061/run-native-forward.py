@@ -106,7 +106,7 @@ try:
     destination=OUT/'native-activations';destination.mkdir()
     env['LIE_ACTIVATIONS_DIR']=str(destination)
     if a.early_full:env['LIE_CAPTURE_EARLY_FULL']='1'
-    argv=[str(b/'test-cuda-forward-capture'),'--model',str(MODEL),'--tokens',str(OUT/'prose.tokens'),'--output',str(OUT/'native.jsonl'),'--context','262144','--chunk','2048','--output-tokens','1','--concurrency','1','--kv-bits','8','--io-workers','16','--memory-budget-mib','112640','--temperature','1','--top-k','20','--top-p','.95','--seed','1234','--sampling','host']
+    argv=[str(b/'test-cuda-forward-capture'),'--model',str(MODEL),'--tokens',str(OUT/'prose.tokens'),'--output',str(OUT/'native.jsonl'),'--context','262144','--chunk','2048','--output-tokens','1','--concurrency','1','--kv-bits','8','--io-workers','64','--memory-budget-mib','112640','--temperature','1','--top-k','20','--top-p','.95','--seed','1234','--sampling','host']
     proof=OUT/'native';proof.mkdir()
     code=r.run(ROOT,CAP,proof,argv,mounts=mounts,env=env,gpu=True,budget_mib=112640,timeout=1800,lease_fd=fd,thermal_profile='fan-controller-firmware-margin-v1')
     record['arms'].append({'name':'native','exit_code':code});save('result.json',record)

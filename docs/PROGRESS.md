@@ -1,25 +1,548 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Algorithmic parity roadmap — 2026-10-10
+
+`docs/ALGORITHM-PARITY.md` is the single active checklist for the pinned,
+recipe-patched MLX inference path. Its 48/48 source-file and 16/16 source-group
+counts mean coverage only, not completed 1:1 parity. All five ordered
+source-conversion tasks are now closed against the selected pinned path. The
+remaining gates are generated-code, numerical State/logit/token, fault and
+performance acceptance; this source closeout did not run them.
+
+HC decode's logical operand-map task closed on 2026-10-10 from a current-source
+read-through of TensorFold `_qmm_hcdown/_qmm_upmix` and the hash-bound static
+coordinate report in `evidence/hc-bshared-20261010-r1/coordinate-report.json`.
+The selected A/B operand coordinates, ordered ten-group/five-pair math, BF16
+boundaries and ring-reuse dependencies match the source. This closes roadmap
+item 1 only; no build or test was run in this update.
+
+Attention/QSA/KV8's logical layout-map task closed on 2026-10-10 from a direct
+read-through of the pinned `attention.py`, `attn_multi.py` and `kvquant.py`
+against the current native attention, score, selection and KV math sources.
+The selected Q/K/V and KV8 code/scale coordinates, four-row pool, index-head
+score order, stable ascending-ID selection, incomplete tail, sparse attention
+tiles, 512-key chunks and ordered partial merge have no remaining source-level
+layout or operation-order discrepancy. The reference/native source hashes are
+recorded in the fixed roadmap. Older PTX/address receipts were not treated as
+evidence for changed source. This closes roadmap item 2; the separate
+RoPE/normalization item 3 is closed below. No build, test, model run or GPU
+work was done.
+
+RoPE and normalization equations closed on 2026-10-10 by comparing the current
+pinned `_prep_row`/`_pool_block` and MODE0 position path with `attn_prep.cu`,
+`qsa_score.cu`, `rope_math.cuh`, `triton_f32.cuh` and `bf16_vector.cuh`.
+Partner selection, position/frequency mapping, reduction and reciprocal/
+epsilon placement, libdevice-family sine/cosine calls, FMA signs and BF16/F32
+boundaries correspond for the selected text path. Image MODE1/MODE2 stays out
+of scope. This closes roadmap item 3 only; generated-code/FTZ and numerical
+acceptance are still deferred. No build, test, model run or GPU work was done.
+
+The selected caller-to-owner handoff task closed on 2026-10-10 after checking
+the existing source-by-source flow evidence against the current pinned
+`forward.py`, `multi.py`, `decode.py` and `graphs.py`, and the current C17
+collective/forward/request owners. Startup, admission, prompt scheduling,
+read-ahead/staging, mixed/decode/prompt ordering, accepted State frontiers,
+final-row projection, sampling and output align; reactive yields retain the
+resources and frontiers required by the next source operation. The current
+prompt error and commit diffs preserve the mapped boundaries. Hash prefixes
+are in the fixed roadmap. This closed roadmap item 4. No build, test, model run
+or GPU work was done.
+
+## Selected source-algorithm conversion complete — 2026-10-10
+
+Reconciled each reachable operation in the fixed profile with its pinned
+TensorFold caller and current C/CUDA owner, using the existing detailed kernel,
+State, staging, sampling, failure and caller-flow ledgers. The source map covers
+selected dispatch/shape, operation and reduction order, precision boundaries,
+State mutation and caller position; LIE reactive/resource/fault ownership is
+identified separately. No selected operation remains unmapped and no
+source-level algorithm or ordering discrepancy remains. The fixed conversion
+roadmap is 5/5 complete. This closes source-algorithm parity only; it does not
+claim generated-code identity, numerical State/logit/token equality, fault
+qualification or performance. No build, test, model run or GPU work was done.
+
+## Selected Qwen GDN binding source mapping — 2026-10-10
+
+`qwen4_exp/cuda/gdn.cpp`'s `chain` and `replay` bindings map to the C17
+`lie_cuda_gdn` validation/dispatch API. Its admitted BF16/F32 tensor roles,
+head geometries, projection width, recurrent-state extent and row count are
+represented by the native GDN ABI; native validation additionally checks
+device spans and aliasing before dispatch. No selected valid-input operation
+was missing from the binding. No build or test was run.
+
+## Selected Qwen GDN CUDA source mapping — 2026-10-10
+
+`qwen4_exp/cuda/gdn.cu` is represented by `kernels/cuda/gdn_decode.cu` for
+the selected serial chain/replay path. The convolution, BF16 roundings,
+normalization reductions, gate equations, delta update, read-out and output
+sum retain the pinned operation order; LIE adds optional entry guards and a
+sticky non-finite status path around those values. The native build keeps
+`--fmad=false`. No selected numerical-body mismatch remains in this file; no
+build or test was run.
+
+## Selected Qwen GDN I/O binding source mapping — 2026-10-10
+
+`qwen4_exp/cuda/gdn_io.cpp`'s `front`/`back` bindings map to the C17
+`lie_cuda_gdn_io` front/back arguments and enqueue calls implemented by
+`kernels/cuda/gdn_multi_io.cu`. CUDA tensor roles, front window/stream inputs,
+output planes, geometry and back epsilon map to the native spans; C validation
+adds device ownership, loan extent and mutable alias checks before launch. No
+selected binding operation is missing. No build or test was run.
+
+## Selected Qwen GDN multi-stream CUDA source mapping — 2026-10-10
+
+`qwen4_exp/cuda/gdn_io.cu` maps to `kernels/cuda/gdn_multi_io.cu`: it retains
+the per-row stream lookup, four indexed window taps, convolution/SiLU,
+Q/K normalization and gate preparation, plus the back RMSNorm/output/group
+sums. The native C17 launcher adds only validated span dispatch and immutable
+early guards around the source math. The separate `gdn_io.cu` kernel handles
+contiguous single-stream rows and is not the selected indexed-window path. No
+build or test was run.
+
+## Selected Qwen GDN I/O wrapper source mapping — 2026-10-10
+
+`qwen4_exp/cuda/gdn_io.py` maps its optional Q/K/V/G/beta scratch creation,
+returned tuple and `front`/`back` calls to the selected C17 collective owner
+and `lie_cuda_gdn_io` spans. The owner supplies the same row/head extents and
+keeps the wrappers' front-before-chain and back-after-chain order, including
+the interior-cut prefix/suffix path. No selected wrapper operation remains
+unmapped. No build or test was run.
+
+## Selected Qwen multi-stream GDN source mapping — 2026-10-10
+
+`qwen4_exp/cuda/gdn_multi.py` maps `Scratch`, `Tables`, `block` and `keep` to
+the C17 GDN cycle/table owners: Q plus two K/V/G/beta parity banks; per-stream
+SID/window tables and per-layer conv/state pointers; front → pending-row tree
+fold → back; and accepted-prefix row packing with the next parity. The native
+table builder emits the same linear-chain plan used by this caller. No
+selected multi-stream operation remains unmapped. No build or test was run.
+
+## Selected Qwen serial graph source mapping — 2026-10-10
+
+`qwen4_exp/cuda/graphs.py`'s main AR path maps its `(rows, GDN parity,
+context bucket)` key, 8192-based bucket, eager first-use warmup, graph capture,
+replay and over-`max_rows` eager fallback to the C17 serial graph owner. Its
+warm sweep covers every row count at both GDN parities and restores the saved
+bank selector. C owns capture barriers, pool routing and explicit destruction;
+the separate MTP graph methods remain in their assigned worktree. No selected
+main-path mismatch remains. No build or test was run.
+
+## Selected Qwen HC self-check source mapping — 2026-10-10
+
+`qwen4_exp/cuda/hc_check.py` maps both deterministic private checks to the
+native per-device qualification owners: the five HC writeback modes followed
+by norm/output/group-sum byte comparisons, and the seed-2639 Q4 upmix check at
+17/32 rows with and without stored up-projection. The native path retains
+draw order/counts, Philox transforms, pack layouts and SM121 gating, then
+caches the passed/mismatch/fallback decision per device. C adds retained
+scratch and safe failure-drain ownership. No check was run during conversion.
+
+## Selected Qwen fused HC write/norm source mapping — 2026-10-10
+
+`qwen4_exp/cuda/hc_fused.py` maps to `kernels/cuda/hc_write_norm.cu` for the
+selected D2560/S4 prompt path: ordered branch/slot/partial producers, BF16
+boundaries and residual FMA, 256-column PSS reductions, inverse RMS, normalized
+BF16 stores and group32 sums. Native selected constants and generic fallback
+dispatch are both represented; the existing fused-source ledger records the
+lowering details. This closes source correspondence only; no build or test was
+run.
+
+## Mixed end-to-end source flow — 2026-10-10
+
+Compared `MultiDecoder.round`/`compute_mixed` with the native deferred staging
+and collective layer path. Both stage decode first; the C path then performs
+prompt read-ahead, waits for prompt staging reuse, copies prompt IDs and gathers
+PLE before constructing shared GDN/attention tables. Both commit prompt State
+before decode sampling, accept/commit decode rows afterward, then sample prompt
+endings. Reactive waits keep those data dependencies and the component
+precision boundaries intact. The mixed-flow checkbox is closed in [the fixed
+conversion gate](SOURCE-CONVERSION-GATE.md); no build or test was run.
+
+## Selected Qwen HC prefill upmix source mapping — 2026-10-10
+
+`qwen4_exp/cuda/hc_upmix.py` maps to `kernels/cuda/hc_prefill_upmix.cu` for
+the selected BM32/DB128/eight-warp, D2560/K320/S4 prompt path. The ordered
+group-32 BF16 weight FMA/MMA chain, rounded projection conversion, gate/product
+roundings, ascending stream accumulation, mixed BF16 store and grouped sums are
+represented; optional UP storage and generic dispatch remain. Staging and C17
+guard/loan ownership are native lowerings. This is source correspondence only;
+no build or test was run.
+
+## Selected Qwen KV cache source mapping — 2026-10-10
+
+`qwen4_exp/cuda/kvcache.py`'s serving path maps cache dtypes/geometry and
+prefix-preserving resize to the native state contract and ordered C17 cache
+owner; H32 quantize/pack and attention dequantize map to `kv_math.cuh`,
+`attn_prep.cu` and `attention.cu`. The only extra `KVCache.clone` call is
+reachable through `State.clone`, used by TensorFold's A/B test helpers rather
+than inference; it stays in the deferred test-only surface. This closes the
+selected inference operations in this file, not numerical/runtime acceptance.
+No build or test was run. File ledger: **21/48 closed, 27 open**.
+
+## Selected Qwen multi-stream source mapping — 2026-10-10
+
+`qwen4_exp/cuda/multi.py`'s no-draft/no-vision path maps admission, cache
+growth/eviction, prompt pass limits/order, mixed-round dispatch, commit,
+sampling and slot retirement to the shared C17 cache/prompt policies and
+`lie_cuda_qwen_collective` owners. The C API splits `round` into reactive
+begin/step/accept frontiers while retaining the same ordered model work and
+State publication. Static comparison found no remaining operation in this
+selected profile without a native owner. `_draft_all`/`_mtp`/`_picks` and
+vision helpers remain assigned to their separate worktree. This closes source
+correspondence only; mixed-request/runtime acceptance remains open. No build
+or test was run. File ledger: **22/48 closed, 26 open**.
+
+## Selected Qwen QMM source mapping — 2026-10-10
+
+`qwen4_exp/cuda/qmm.py`'s selected model calls map to the affine32 C17 QMM
+contract and CUDA decode/prefill kernels, the C weight pack/stack routines,
+and the paired HC kernels. They preserve group-32 nibble order, `q*s + sum(x)*b`
+accumulation by group, shape-based K slices with ordered reduction, and the
+BF16 output boundary. The tiled HC route is selected only for decode windows
+of at most 16 rows and maps to the specialized HC down/upmix kernels; ordinary
+linears and prompt HC use the fragment route. `untile_words`, dequantization,
+and direct non-HC use of tiled Q4 are not called by the selected forward path.
+No build or test was run. Scope correction: the two NVFP4 modules and
+`bf16.py` previously counted above are optional ModelOpt, not part of the
+confirmed patched MLX profile, so the fixed ledger remains 48 and now reads
+**23/48 closed, 25 open**.
+
+## Selected Qwen State source mapping — 2026-10-10
+
+`qwen4_exp/cuda/state.py`'s text inference State and window-buffer roles map to
+the C17 Qwen buffer/slot and collective owners. Reset preserves
+the source behavior: zero recurrent/convolution/PLE-tail and device frontiers,
+restore EOS-filled PLE history and bank zero, and leave old cache rows
+unreachable rather than clearing them. Kept-point restore copies the committed
+recurrent bank, convolution and PLE tail, then restores history and position;
+the cache prefix remains in place. `State.clone` is test/A-B-only. MTP/head
+cache fields and image RoPE delta are outside this text-only conversion slice
+and remain in their assigned worktree. No build or test was run. File ledger:
+**24/48 closed, 24 open**.
+
+`qwen4_exp/cuda/__init__.py` contains only `DEPTH`, `CONFIDENCE` and
+`CONTEXT` constants. The first two configure the excluded MTP path; `CONTEXT`
+is not consumed by this pinned package path, whose native callers pass cache
+capacity explicitly. It adds no selected inference operation. No build or test
+was run. File ledger: **25/48 closed, 23 open**.
+
+`qwen4_exp/cuda/decode.py`'s text prompt and serial decode map to the C17 Qwen
+prefill and serial owners: ordered prompt chunks/read-ahead, final-row sample,
+full prompt commit, then one forward/sample/commit per pending token. The pinned
+serial warm formula is `min(prefill_rows+18+1,capacity)` with
+`keep_at=max(1,rows-1)`, followed by ordinary full prefill/first-token sample,
+kept-point release and reset. The native serial warm's row count and cut now
+match those source operations. MTP and image paths remain outside this fork. No
+build or test was run. File ledger:
+**26/48 closed, 22 open**.
+
+## Selected Qwen engine source mapping — 2026-10-10
+
+`qwen4_exp/cuda/engine.py`'s selected one-GPU text route uses the five-stream
+`MultiDecoder`/`Scheduler`, capacity and output-limit admission, shared startup
+warm, and per-request callback path. These map to the C17 collective, cache
+policy, warm owner and request/stream controllers; its one-stream serial
+fallback maps to the Qwen serial engine and graph/warm owners. The selected
+five-stream collective warm now matches the pinned `prefill_rows+18+1` length;
+its previous `+18` was one row short and is corrected in `cuda_qwen_warm.c`.
+The one-stream serial warm now also matches the pinned `+19` length and
+one-token-early kept cut. TP2, ModelOpt/NVFP4, EXL3, MTP and vision branches are outside this selected MLX
+conversion. No build or test was run. File ledger: **27/48 closed, 21 open**.
+
+## Selected Qwen weight-construction source mapping — 2026-10-10
+
+`qwen4_exp/cuda/weights.py`'s MLX branch maps config and tensor-name
+selection to the C17 Qwen catalogue, then preserves embedding → decoder layers
+and attached PLE → mixer → head construction order. Affine4 triples, HC
+down/inject stacking, GDN/attention row selection, routed experts plus shared
+expert, norm convention, RoPE frequencies, EOS merging and mapped/SSD PLE
+tables have native catalogue and CUDA loading owners. The Python helper bodies
+for ModelOpt, EXL3, tensor-parallel slicing and MTP stay outside this profile.
+No selected MLX weight-construction operation remains unmapped; this is source
+correspondence only, with no build or test. File ledger: **28/48 closed, 20
+open**.
+
+## Selected Qwen family backend-selection source mapping — 2026-10-10
+
+`qwen4_exp/__init__.py`'s selected CUDA preflight and factory route map MLX
+affine4/group32 and KV dtype checks to the C config/catalogue and cache-format
+admission, then select the one-GPU collective from the configured parallel
+count. `no_drafts` selects depth zero; the separate-drafter rejection, MTP,
+EXL3, ModelOpt, two-rank and vision branches are outside this selected profile.
+The MLX runtime/kernel-fingerprint helpers do not run on this CUDA inference
+path. Static comparison found no selected factory decision without a native
+caller; no build or test was run. File ledger: **29/48 closed, 19 open**.
+
+## Selected Qwen PLE n-gram source mapping — 2026-10-10
+
+`qwen4_exp/cuda/ngram.py` maps SplitMix64 multipliers, per-order prime sizes
+and offsets, divisor-rounded table rows, checkpoint-constant verification,
+EOS-reset history and per-token hash IDs to `src/models/qwen_ngram.c` and the
+PLE weight verifier. C's checked unsigned products match the source's signed
+NumPy products over the selected token/vocabulary bounds; prime enumeration
+and head ordering also match. No selected hashing or history operation remains
+unmapped. Source correspondence only; no build or test was run. File ledger:
+**30/48 closed, 18 open**.
+
+## Selected Qwen KV quantization source mapping — 2026-10-10
+
+`qwen4_exp/cuda/kvquant.py` maps the selected KV8 path to
+`kernels/cuda/kv_math.cuh`, `attn_prep.cu` and `attention.cu`: bit-zero-first
+H32, max-abs plus epsilon, reciprocal and floor-grid int8 codes, FP16 scales,
+then midpoint dequantization to BF16 while values remain in the rotated
+domain. The C path preserves the source operation order and BF16 boundary.
+The optional packed-int4 branch is outside this profile. No selected KV8
+operation remains unmapped; source correspondence only, no build or test.
+File ledger: **31/48 closed, 17 open**.
+
+## Selected Qwen SSD reader binding source mapping — 2026-10-10
+
+`qwen4_exp/cuda/ssd_read.py` only chooses/builds the optional Python extension
+and wraps its `read_rows` call. The selected C route uses the existing SSD
+PLE gather and bounded `pread` reader, preserving the raw row bytes and error
+propagation without a Python/Torch extension loader. Upstream's native
+`threads=64` means at most 64 participants: the future-I/O caller plus 63
+persistent helpers. The SSD C path uses one shared 64-participant fanout across
+all PLE tables and dynamically claims read runs. The SSD pipeline serializes
+whole gathers, matching the upstream singleton. For each batch, C now creates
+the needed `min(run_count, 64) - 1` helpers and queues the complete batch before
+waking workers, so the first `pread` cannot race with helper creation. A batch
+with at least 64 runs uses one caller plus 63 helpers. The generic pool retains two
+dispatch lanes for other callers, but they do not overlap SSD gathers. A source trace also found
+the concrete per-run drag: each C run called `lie_weight_source_read_fd`, which
+performs three file-identity `fstat`s around every `pread`. C now performs the
+same bounded `pread` run directly and checks file identity once before and
+after the gather, retaining ordinary-mutation detection. The bench default
+selects 64 for this SSD profile; explicit 16-worker configuration remains
+available for TensorFold's Python fallback. Local comparison scripts that
+overrode the default now request 64 and record 64 in metadata. Historical
+evidence remains unchanged; neither source correction has a new throughput
+measurement. No build or test was run. File ledger:
+**32/48 closed, 16 open**.
+
+## Selected Qwen SSD table source mapping — 2026-10-10
+
+`qwen4_exp/ssd_table.py` maps first-seen shard/file layout, validated tensor
+spans, sorted unique row IDs, component-major adjacent reads capped at 1 MiB,
+inverse-order duplicate restoration, no-op prefetch and descriptor retirement
+to the C PLE SSD binding, `row_read.c` and the staged SSD pipeline. The native
+TensorFold branch's 64-participant reader atomically claims the next run; C now uses
+the same dynamic run assignment with one shared 64-participant pool across SSD
+tables. C now issues a direct `pread` for each run and checks source identity
+once around the batch instead of doing three `fstat`s per run; the throughput
+effect is not yet measured. The explicit 16-worker fallback configuration
+remains available. No build or test was run.
+File ledger:
+**33/48 closed, 15 open**.
+
+64-participant source correction: patched `SSDTable._gather_native` passes all
+coalesced runs to `ssd_read.cpp::Pool::run`, which serializes batches, grows to
+`min(run_count, 64) - 1` persistent helpers, publishes the complete batch, and
+dynamically claims every run. The C SSD pipeline has the same serialization,
+participant count and publication barrier. Its ceiling never truncates queued
+read items; after the first observed callback error, C abandons unclaimed runs
+and drains callbacks already in flight, matching `Pool::work`'s
+`next_.store(n_)` failure path. Helper stacks are accounted separately from
+the already-counted future caller. Source-only correction; no build, test or benchmark, and earlier
+receipts describe the previous source snapshot.
+
+## Selected Qwen SSD read-ahead source mapping — 2026-10-10
+
+The selected `ReadAhead` portion of `qwen4_exp/host_table.py` maps its
+depth-two keyed lookup cache, duplicate-key suppression, oldest cached-key
+eviction, and matching `gather` consumption to the per-table C17
+`lie_read_ahead` queue and pipeline tickets. The C owner keeps asynchronous
+completion, cancellation and bounded resource retirement; alternate mapped
+HostTable and non-affine table classes in the module are outside this SSD
+baseline. No build or test was run. File ledger: **34/48 closed, 14 open**.
+
+## Selected Qwen shared Q4 pack source mapping — 2026-10-10
+
+`tensorfold/cuda/kernels/qmm.py::pack`, called by the family Qwen group32
+loader, maps its 4096-row chunks, zero padding, eight-nibble lane order and
+scale/bias transpose to the native fragment pack in
+`kernels/cuda/weight_pack.cu` and the C weight-preparation caller. For the
+selected group32 layout the CUDA index map writes the same packed word and
+parameter positions. The family calls shared `matmul` for fragment layouts;
+the selected C17 QMM contract and CUDA decode/prefill kernels own that path.
+`unpack` is used only by conversion/dequantization helpers, not forward. No
+build or test was run. File ledger:
+**35/48 closed, 13 open**.
+
+## Selected Qwen GDN wrapper source mapping — 2026-10-10
+
+`qwen4_exp/cuda/gdn.py` maps its shape calculation, per-window replay scratch,
+`chain` call and accepted-prefix `replay` call to the C17 serial GDN binding and
+the existing decode/replay CUDA kernels. The C owner supplies the same q/k/v,
+gate/beta scratch planes and output/group-sum spans, retains `--fmad=false`,
+and skips replay when the full window is accepted, matching the wrapper's
+caller behavior. The wrapper also derives `C=(2*nk+nv)*128` and
+`PW=C+nv*128+2*nv`, matching the native GDN layout. No wrapper-level
+selected-path mismatch remains. No build or test was run. File ledger:
+**36/48 closed, 12 open**.
+
+## Selected Qwen shared-kernel source mapping — 2026-10-10
+
+`qwen4_exp/cuda/glue.py` is mapped for the selected affine4/KV8 text path:
+token embedding; HC writeback, normalization, activation and mix; attention
+Q/K/index preparation and output gate; and affine4 PLE embedding, gate and
+convolution. The native CUDA owners preserve the selected rounding boundaries,
+reduction order and residual blend documented in the existing HC, attention
+and PLE source records. Static source comparison found no further selected-path
+correction in this file. The selected MODE0/KV8 attention preparation and the
+affine4 PLE dispatch are the counted branches; image RoPE modes, MTP RMSNorm and
+stream addition, TP2 MoE partials, and optional BF16-table dispatch remain
+outside this baseline. No build or test was run. File ledger:
+**37/48 closed, 11 open**.
+
+## Selected Qwen multistream attention source mapping — 2026-10-10
+
+`qwen4_exp/cuda/attn_multi.py` is mapped for the selected text path: per-row
+position/stream lookup, per-stream cache pointers, pooling over complete
+absolute four-key blocks, selection only for streams past the dense threshold,
+shared chunk dispatch and ordered merge. The native table builder and
+`cuda_attn_multi`/`attention.cu`/`qsa_score.cu` owners preserve that sequence.
+Static comparison found no additional dispatch mismatch in this file. Vision
+and MTP table variants remain outside this baseline; numerical/runtime
+acceptance remains open. No build or test was run. File ledger:
+**38/48 closed, 10 open**.
+
+## Selected Qwen attention source mapping — 2026-10-10
+
+`qwen4_exp/cuda/attention.py` is source-mapped for the selected KV8 text path:
+512-key chunked online softmax and rescale, BF16 probability boundary, ordered
+partial merge/H32 output, QSA four-row pooling, ReLU index scores, deterministic
+lower-block tie selection and sparse tail. The existing CUDA owners are
+`kernels/cuda/attention.cu`, `qsa_score.cu` and `qsa_select.cu`; their operand
+and dispatch source records already live in the CUDA attention/QSA source
+documents. Static comparison found no additional selected-path correction in
+this file. Numerical/runtime acceptance remains open; no build or test was run.
+File ledger: **39/48 closed, 9 open**.
+
+## Selected Qwen forward source mapping — 2026-10-10
+
+`qwen4_exp/cuda/forward.py` is closed for the pinned five-stream, one-GPU
+physical-token-ID text path. Its embedding and layer dispatch, deferred MoE
+writeback, decode/prompt mixed ordering, final projection, read-ahead/staging,
+accepted-prefix commit, GDN cut and State snapshot map to the native collective,
+serial and prefix owners. No remaining orchestration mismatch was found in this
+selected path. MTP, vision and optional EXL3/NVFP4/TP2 branches remain outside
+this baseline. This closes source correspondence only; kernel math and runtime
+acceptance remain open. No build or test was run. File ledger:
+**40/48 closed, 8 open**.
+
 ## File-by-file patched source conversion — 2026-10-10
 
 `qwen4_exp/cuda/reader.py` is represented by the native Safetensors reader,
 `src/models/qwen_weight_ahead.c`, and CUDA weight-source preparation. The
 selected MLX path preserves index insertion order for layer read-ahead,
 excludes n-gram table tensors from those queues, and releases pages after the
-layer consumer. This file is source-mapped; no build or test was run.
+layer consumer. Its selected `norms_around_one` path maps the per-layer BF16 to
+F32 mean, HOST classification thresholds and scale/delta selection to the
+CUDA weight-preparation reducer and C17 classifier. The row/group selectors
+used by weight construction are identity slices on the selected world-one
+path; GDN's ordered row selection remains in its dedicated weight mapping.
+No selected-path reader operation remains unmapped. No build or test was run.
+File ledger: **41/48 closed, 7 open**.
 
 `qwen4_exp/cuda/prefixes.py` now has the selected `slot_for` fork fallback
 mapped in `src/cuda_qwen_collective_prefix.c`: after a busy or shorter kept
 prefix cannot be forked, it selects the best idle prefix even with no free
-slot. The earlier C path could reuse the busy State in that case. Source-only
-correction; build and tests remain deferred until conversion is complete.
+slot. `_best`/`_longer` retain longest-prefix selection and same-slot chain
+protection; `remember` retains exact-prefix replacement, oldest-entry eviction
+and returns displaced idle slots to the free pool. The earlier C path could
+reuse the busy State in that case. Draft/MTP resume remains a separately scoped
+branch; build and tests remain deferred until conversion is complete. File
+ledger: **42/48 closed, 6 open**.
 
 `qwen4_exp/cuda/prompt_plan.py` now has both selected functions mapped to the
 existing C17 capacity and prompt-policy owners. `src/prompt_policy.c` applies
 integer truncation before 64-row grouping in `pass_limit`, matching the pinned
 Python order at floating-point boundaries. This is source correspondence only;
 no build, test or GPU run was performed under the owner's conversion freeze.
+`choose` retains the SM12.1/world-one/affine4 shape gate and charges exactly
+2048 additional rows to the serving estimate, with the 4096-row workspace in
+the receipt; C `product()` multiplies the row count by the row-byte geometry.
+File ledger: **43/48 closed, 5 open**.
+
+## File-by-file patched source conversion — 2026-10-10
+
+`qwen4_exp/cuda/weight_types.py` is now mapped to the native Qwen config,
+catalogue, resident-weight and Q4/HC/GDN/attention/MoE/PLE contracts. The C
+config reader preserves `Config.read`'s selected MLX defaults and precedence:
+head-dimension fallback, rotary defaults/overrides, default HC/indexer/PLE and
+n-gram fields, unique sorted PLE layer IDs, table group metadata, PLE EOS and
+ordered de-duplicated stop IDs merged from config and generation sidecar.
+`Config.conv_dim` and `top_blocks` use the existing native geometry/capacity
+formulas. `MTPW`, draft token selection, TP/EXL3 carriers and vision execution
+are outside this no-MTP, world-one text profile; `fast_prefill` and `nbytes`
+have no callers in the pinned inference path. Source correspondence only; no
+build or test was run. File ledger: **44/48 closed, 4 open**.
+
+`tensorfold/cuda/sampling.py` is mapped for the selected world-one, no-MTP
+call paths. Serial `Engine.sample` maps `sample_rows` to the one-stream C
+sampler; `MultiDecoder.round` maps `sample_streams` to the collective
+controller. The selected collective path groups streams by candidate width,
+selects `top_k+8` with the pinned PyTorch CUDA top-k translation, and applies
+`choose_rows` on HOST. The pinned single- and multi-block gather paths retain
+equal-threshold inputs in input-index order; for this world-one profile that
+is the physical token-ID order used by the C tie rule. The direct device
+sampler now follows the same eight-candidate margin before its final `top_k`
+filter. Greedy BF16 argmax, full-vocabulary IDs, absolute State positions,
+and top-k-off one-rank nucleus mass/share/draw with the 1024-candidate
+coverage check and whole-shard retry remain mapped. Tensor-parallel gathers,
+draft `id_map`/probabilities and MTP callers are outside this profile. This
+closes the selected sampling-file source mapping, not the broader runtime
+failure/publication gate. No build or test was run. File ledger:
+**45/48 closed, 3 open**.
+
+The selected TensorFold sampling source gate is now checked: the collective's
+grouped candidate widths, pinned top-k tie membership, host `choose_rows`,
+absolute positions and stream commit/publication order match the selected
+world-one path. Grammar masking and raw logprob capture are LIE extensions,
+not source operations; their failure and retirement branches remain open in
+the failure gate. No build or test was run; the 40/21 runtime/source count is
+unchanged.
+
+`tensorfold/engine/exact_sampling.py` is now source-mapped for its selected
+stochastic rule: `Sampling` normalization and `min_log`; prompt-derived SHA-256
+seed over physical token IDs and salt; keyed SplitMix64 uniforms; binary64
+temperature scaling, ordered top-k/top-p/min-p filtering, Gumbel addition and
+first-maximum choice. The existing C sampler and CUDA candidate/controller
+paths own those operations. The production C worker now derives this prompt
+seed only when a stochastic request omits an explicit seed; explicit seeds,
+greedy requests and direct sequence `-1` entropy behavior stay unchanged.
+MLX-specific candidate and nucleus helper paths are outside the selected CUDA
+caller. Source-only; no build or test was run. File ledger:
+**46/48 closed, 2 open**.
+
+`tensorfold/cuda/scheduler.py` is now source-mapped for the selected concurrent
+request path: `submit` creates per-request stream/output ownership; `_admit`
+fills the live decoder up to its configured stream limit and isolates admission
+errors; `_loop` waits while idle, owns round progression, drains completed
+requests and retires terminal replies. These roles map to `lie_core_submit`,
+the single device-owner worker in `src/worker.c`, the collective's bounded
+per-request State slots and `lie_flow` completion/output queues. LIE keeps
+bounded admission and per-stream demand instead of TensorFold's unbounded
+waiting queue and caller-thread callback queue; shared executor faults and
+request-local failures retain their distinct C owner paths. No selected
+round/admission operation is left without a native owner. Source-only; no build
+or test was run. File ledger: **47/48 closed, 1 open**.
+
+`tensorfold/cuda/streams.py` is now source-mapped for its selected no-MTP
+Qwen path. `Stream`'s immutable prompt/request settings, committed output IDs,
+output limit, configured EOS stop and terminal state map to the C17 job,
+sequence and flow owners. `take`'s FIFO publication of confirmed tokens and
+stop-at-length/EOS decisions map to `lie_flow_commit`; the one-row `accept`
+call in depth-zero rounds maps to sampling and full-row State commit. Per-round
+timing/counters map to job/executor observations with their documented
+executor-time scope. MTP draft/copy fields and multi-row tree acceptance stay
+with the separately assigned MTP path. `PrefixCache` is not called by the
+selected Qwen `MultiDecoder`; its actual prompt-prefix path is the separately
+mapped `MultiDecoder._slot_for/_remember` implementation. No selected
+no-MTP Stream operation remains without a native owner. Source-only; no build
+or test was run. File ledger: **48/48 closed, 0 open**.
 
 ## Selected prompt segment and PLE-plane source ledger — 2026-10-10
 
@@ -1925,6 +2448,7 @@ also identifies `MUFU.SQRT` at `0x2df0` as this attention RMS root, despite
 interleaved trigonometric instructions. No build, GPU/model run or test
 occurred. Current native SASS, exact values and model/performance parity stay
 open.
+
 [Read-only receipt](benchmarks/2026-10-09/attn-normalization-ptx-readonly.json).
 
 ## Patched MLX PLE normalization: PTX versus executed cubin — 2026-10-09
@@ -2407,11 +2931,12 @@ minimum when the requested count is zero.
 ## ModelOpt automatic startup warm — 2026-10-09
 
 The ModelOpt C17 model owner now withholds `ready=1` until the original
-ordered graph warm and synthetic prefill/reset complete. It requires retained
-point storage for the synthetic prompt, keeps consumers inaccessible during
-the warm phase, and reports ready only after the reset completion retires.
-Model ABI is 8. Local strict syntax passes; CUDA build, numerical equality
-and matched throughput remain open.
+ordered graph warm and synthetic prefill/reset complete. It keeps consumers
+inaccessible during the warm phase and reports ready only after reset
+completion retires. The retained-point requirement recorded here was removed
+when the pinned patched `decode.py::warm` source was reconciled below.
+Model ABI is 8. CUDA build, numerical equality and matched throughput remain
+open.
 
 ## ModelOpt graph warm source — 2026-10-09
 
@@ -2426,13 +2951,13 @@ Startup captures only the initial context bucket.
 
 ## ModelOpt synthetic warm — 2026-10-09
 
-The ModelOpt model owner now admits the original synthetic warm prompt when
-its consumers are idle: `min(prefill_rows + 19, capacity)` zero tokens,
-`keep_at=max(1,length-1)`, complete prefill/first-token sampling, retained
-point discard and State reset on the shared CUDA queue. It polls that reset
-through the existing completion bridge before making consumer loans available.
-Model ABI is 5. Source syntax passes locally; graph capture, original-weight
-CUDA execution, numerical parity and matched PP/TG remain unverified.
+The ModelOpt model owner now follows the pinned patched `decode.py::warm`:
+`min(prefill_rows + 18, capacity)` zero tokens, ordinary full prefill and
+first-token sampling, then State reset on the shared CUDA queue. It no longer
+requires or allocates a kept point for warmup. It polls reset through the
+existing completion bridge before consumer loans become available. Source
+syntax, graph capture, original-weight execution and numerical/performance
+parity remain unverified.
 
 ## ModelOpt decode graph source — 2026-10-09
 
@@ -11094,3 +11619,605 @@ candidates, including causal block scoring and repeated host prefix scans,
 without claiming a profile or implementing speculative optimizations. The
 user-requested external comparison research is retained privately in
 `evidence/prefill-research-r1/`; public product documentation stays independent.
+
+## Selected MLX cold-load source mapping — 2026-10-10
+
+Closed the source-conversion gate for `qwen4_exp/cuda/weights.py`'s selected
+world-one MLX path. `_Reader.layer_names`, per-layer `queue/drop/release` and
+`ReadAhead.queue` run grouping map to `lie_qwen_weight_ahead_layer`,
+`lie_weight_runs_build`, `lie_weight_ahead_drop/collect` and `release_pages`;
+both preserve insertion/path order, the 1 MiB gap, 128 MiB run cap, two-layer
+queue window and every-eighth-layer cache release. Decoder/PLE → mixer → head →
+RoPE order, GPU norm means, HC tiled-down/tiled-up/norm/fragment-down/fragment-up
+preparation and affine4 words/scales/bias offsets map to the native loader,
+`lie_cuda_qwen_hc_prepare` and affine4 packers. No selected MLX source mismatch
+remained, so no code edit was needed for this file. Installed-byte and peak
+memory acceptance stays open. No build or test was run.
+
+## Five-stream synthetic warm prompt length — 2026-10-10
+
+`MultiDecoder.warm` uses `prefill_rows + WARM_TAIL + 1` with
+`WARM_TAIL=18`, clipped by `capacity-depth-2`. `cuda_qwen_warm.c` had been
+changed to add only 18; it now retains the final row and uses the pinned +19
+length. The one-stream `decode.warm` uses the same +19 formula clipped by
+capacity and keeps the State at `entry_end(prompt)=max(1,rows-1)`; the serial C
+owner now passes that cut and releases it before reset. Both warm-count source
+steps are corrected. Source inspection closes the startup gate: the selected
+SSD route skips PLE page prefetch/locking and collective graph capture, then
+retires the synthetic request before request admission. The serial facade
+orders page readiness, optional graph warm, synthetic warm/reset and request
+creation before `READY`. The 48/48 source-file correspondence ledger is
+unchanged; remaining algorithmic gates stay open. No build or test was run.
+
+## Selected multi-stream admission source mapping — 2026-10-10
+
+The selected `MultiDecoder.admit/_make_room` decisions map to the C17 cache
+policy and collective prefix owner: clipped output count, LIFO free slot,
+prompt-plus-depth growth, alone-mode admission, longest prefix/fork selection,
+oldest-kept eviction, oldest-first round growth, waiting and newest-stream
+termination. The native caller now calls `lie_stream_fail` when the policy
+reports the ended slot, then retires its State; previously only benchmark-side
+outcome flags changed. This closes the Admission source gate, while prompt,
+grammar and shared-GPU failure correspondence remains open. File ledger stays
+48/48; no build or test was run.
+
+## MultiDecoder round timing boundary — 2026-10-10
+
+In the patched `MultiDecoder.round`, the adaptive timing sample begins after
+grammar filtering and before decode-window construction and `_pieces/_pass_rows`.
+The C collective benchmark previously started it after prompt selection and
+forecast, excluding native scheduling work from the next pass-size estimate.
+The no-grammar timer now starts before request-window preparation, and the
+grammar-enabled extension starts after grammar filtering; both include prompt
+selection and forecast. Static comparison also confirms `_fill` continuation
+and foreground-arrival handling against the selected all-foreground client
+profile. This closes the Prompt scheduling source gate. Background scheduling
+and runtime multi-request acceptance remain separate. No build or test was run;
+the source-file ledger remains 48/48, and the top-level gate is now 6 checked,
+10 open.
+
+## Selected no-draft prompt staging — 2026-10-10
+
+Static comparison of `forward.py::stage` and the collective prompt path closes
+the selected prompt-preparation gate: prompt read-ahead order, IDs upload,
+per-segment SSD PLE gather, HOST plane fill, DEVICE copy order and ending-row
+selection correspond. The upstream `_point/_cuts` branch returns no cuts when
+drafting is disabled; C correctly omits the MTP absorb and kept-point snapshot
+path. MTP cut/snapshot work and the broader GDN/State gates remain open. No
+build or test was run; the source-file ledger remains 48/48, and the top-level
+gate is now 7 checked, 9 open.
+
+## Selected no-draft GDN replay and State publication — 2026-10-10
+
+Static comparison closes the selected GDN source gate. `gdn_multi.py`'s
+`Scratch`, `Tables`, `block` and `keep` correspond to the native two-bank
+F32-Q/K/G/beta, BF16-V scratch, per-stream indexed convolution windows,
+chain plan, selected recurrent-State pointers and front → pending replay/tree
+→ back sequence. Accepted prefixes retain the first `len(path)` rows; native
+acceptance queues the same convolution shift before publishing the pending
+rows and scratch parity for the successor. The recurrent-State bank selector
+remains independent of scratch parity, as in the pinned `State.cur` path.
+Drafting is disabled for this baseline, so `MultiDecoder._point/_cuts` produce
+no prompt cuts or kept-point snapshots. MTP/draft snapshots and queued-fault
+qualification remain outside this source gate. The 48/48 source-file ledger is
+unchanged; the top-level source gate is now 8 checked, 8 open. No build or test
+was run.
+
+## Selected text attention and QSA source operations — 2026-10-10
+
+The `attention.py` attention/QSA operations now close their source-conversion
+gate against the existing native CUDA owners: KV8 Q/K/V preparation,
+four-token pooling and indexer scoring, stable top-512 block selection with
+lower-ID ties and the unfinished tail, 64-key online-softmax tiles within
+512-key chunks, and ordered partial merge with the KV8 H32 output restoration.
+`attn_multi.py` supplies the selected stream-local absolute positions and
+dense/sparse/chunk bounds. This records the already implemented native path;
+no kernel edit was needed in this source review. Generated layout, current
+numerical/fault acceptance and performance remain later gates. The file
+correspondence ledger remains 48/48; the source-conversion gate is now 9
+checked, 7 open. No build or test was run.
+
+## Selected text RoPE source operations — 2026-10-10
+
+Static comparison closes the selected MODE0 RoPE source gate. `glue.py`'s
+attention preparation and `attention.py`'s QSA pool use absolute token
+positions, half-rotation partner channels, an independent partner normalization
+and BF16 rounding boundary, then position/frequency trig and signed partner
+combination. The native attention-prep and QSA-pool paths preserve these
+operations before KV8 H32/quantization or pooled-key publication. Image rotary
+modes remain outside this text profile; compiled trig lowering, FTZ and
+numerical acceptance remain later gates. The file correspondence ledger stays
+48/48; the source-conversion gate is now 10 checked, 6 open. No build or test
+was run.
+
+## Selected HC prefill source operations — 2026-10-10
+
+Static comparison closes the selected HC prefill source gate. `forward.py`
+considers write/norm fusion only for prompt rows above 16 and eligible tiled
+up/mix only for 4-stream D2560/LOW320 batches of at least 512 rows; each path
+uses its separate per-device byte check and falls back to the released kernels
+on failure. The native collective retains these gates. The writeback, norm,
+group32 projection, BF16 gate/product, stream accumulation and grouped-sum
+boundaries map to the existing CUDA bodies. Compiler arithmetic and output
+qualification remain later acceptance; no build or test was run. The file
+correspondence ledger remains 48/48; the source-conversion gate is now 11
+checked, 5 open.
+
+## Selected HC decode source operations — 2026-10-10
+
+Static comparison closes the selected HC decode source gate for
+D2560/S4/LOW320: SK32/GPI2 down and GPI2 up order, normalized BF16 input,
+tiled group32 operand coordinates, affine scale/bias accumulation, activation
+and stream mix map to the native implementation. The native paired async ring
+uses four group entries and the recorded down/up wait allowances; compiler
+register payload and exact scheduled prefetch remain separate acceptance.
+Generated values and performance remain later gates. The file correspondence
+ledger remains 48/48; the source-conversion gate is now 12 checked, 4 open. No
+build or test was run.
+
+## Selected TensorFold MoE routing source mapping — 2026-10-10
+
+`tensorfold/cuda/moe.py` is now checked against the native router, selector,
+grouped experts and HC pending-writeback path. The selected route preserves
+FP32 router logits, lower-ID top-k ties, BF16 normalized routed weights,
+shared-gate BF16 sigmoid, expert/pair order, gate/up-before-down execution,
+and slot-order deferred combination. Existing QMM/expert source review covers
+the selected group32 weight layout, decode/prefill arithmetic and precision
+boundaries. No numerical source change was needed because those operations are
+already present in C/CUDA. This closes one source-conversion gate; it does not
+claim a new file rewrite or runtime qualification. File correspondence stays
+48/48; the operation gate is now **13 checked, 3 open**. No build or test was
+run.
+
+## Accepted-prefix PLE tail commit correction — 2026-10-10
+
+The selected `forward.commit` shifts PLE tail state by the accepted `keep`
+count. Native `commit_role` used the full candidate segment row count for that
+shift, which could retain unaccepted decode suffix rows after early stop. It
+now bounds both the staged `NROW` span and the shift by the segment's validated
+accepted prefix; full prompt commits still use every row. This is a concrete
+source-parity correction in `src/cuda_qwen_collective_forward.c`. No build or
+test was run under the conversion freeze. The broader KV/PLE State gate remains
+open; file correspondence stays 48/48 and operation-gate count stays 13/16.
+
+## `kvcache.py` fixed-state initialization parity — 2026-10-10
+
+The selected serving portion of `qwen4_exp/cuda/kvcache.py` creates zeroed
+K/V arrays and F16 scales; BF16 keeps one dummy scale for each plane. Fixed C
+State previously left its cache arena uninitialized and omitted those dummy
+scales. Its layout now reserves both two-byte scales, and creation zeros K, V,
+scales, index keys and pooled rows; BF16 scale spans remain hidden from
+numerical views. The dynamic owner already zeroes initial/new planes and
+retains only the requested prefix during resize. `clone` and reference
+quantization in this module are test helpers, not serving operations. This
+completes the serving operations of this source file, not the larger State
+commit/rollback/restore group. No build or test was run. File correspondence
+remains 48/48; the operation gate remains 13 checked, 3 open.
+
+## `state.py` selected no-draft lifecycle closeout — 2026-10-10
+
+Compared the selected `qwen4_exp/cuda/state.py` constructor, position,
+`cache_bytes/layer_bytes`, default 8192-row `ensure`, `resize` and `reset` with
+the C17 State, cache-policy and ordered cache-storage owners. Fixed-state cache
+zero initialization now matches the original constructor; growth uses the same
+rounded extent and preserves committed KV/index rows plus `ceil(pos/ratio)`
+pooled blocks; reset retains cache buffers while clearing recurrent,
+convolution and PLE state and restoring EOS history. Source caller checks in
+`multi.py` show `snapshot/restore/copy_prefix` require draft/prefix reuse, so
+they remain outside the selected no-draft slice with MTP. No further source
+edit was needed for this file. Cross-file accepted-prefix commit/rollback and
+PLE-history ordering remain open. No build or test was run; the 48/48 file
+correspondence count and 13 checked/3 open operation-gate count are unchanged.
+
+## `forward.py` accepted-prefix commit closeout — 2026-10-10
+
+Compared the selected no-MTP/no-vision `forward.py` stage, compute dispatch
+and commit path with the C collective owners. Staging/read-ahead, layer and
+final-projection order are covered by the existing per-operation source
+entries. `forward.commit` rejects any `keep` outside `1..R` and requires
+`keep == R` for prompt chunks. Native `commit_role` already used the accepted
+prefix for PLE tail rows; it now also rejects partial prompt commits before
+enqueuing any position/tail mutation. `cut_snapshot` is draft-only and stays
+with MTP. The source file is closed for the selected path; cross-file
+rollback/fault and end-to-end ordering remain open. No build or test was run.
+This source review does not change the historical 48/48 source correspondence
+ledger or the operation gate (13 checked, 3 open).
+
+## Selected `multi.py` no-draft source closeout — 2026-10-10
+
+Closed the selected no-MTP/no-vision text path against the pinned
+`MultiDecoder`: admission and room policy, prompt ordering/fill, standalone and
+mixed prompt passes, ending-row sampling order, accepted decode prefix and
+slot retirement map to the C17 owners. Corrected the C boundary so prompt
+staging failures retire only selected prompt slots after an ordered queue
+drain, preserving staged decode work; prompt-only compute/absorb failures now
+follow the same request-local path. Mixed-forward failures and structural or
+undrainable CUDA faults remain owner-fatal. The original-request and collective
+benchmark clients consume the failed-slot result and reset those States.
+This source review does not change the historical 48/48 source correspondence
+ledger or the operation gate (13 checked, 3 open). No build or test was run
+under the conversion freeze.
+
+## Selected `kvquant.py` KV8 source closeout — 2026-10-10
+
+Compared the pinned `kvquant.py` H32 stages, max-absolute scale plus epsilon,
+round-to-nearest reciprocal, floor-grid int8 code path, FP16 scale storage,
+and midpoint dequantization/BF16 boundary with `kv_math.cuh`,
+`attn_prep.cu` and the attention KV8 reader. The selected operations and
+storage order correspond; no code edit was needed. The optional packed-KV4
+branch is outside this profile. This review does not change the historical
+48/48 source correspondence ledger or the operation gate (13 checked, 3 open).
+No build or test was run.
+
+## Selected `attention.py` source closeout — 2026-10-10
+
+Compared the selected KV8 text path in `attention.py` with `attention.cu`,
+`qsa_score.cu` and `qsa_select.cu`: 512-key chunk bounds, 64-key tiles,
+online-softmax rescaling, BF16 probability rounding, ordered chunk merge and
+H32 restoration match. The QSA path preserves ratio-four pooling, per-head
+ReLU score accumulation, the 512-block stable selection/tie rule, unfinished
+tail order and the small/tiled selection dispatch. No selected operation
+needed a code correction. Optional KV4 and image rotary modes stay outside this
+profile. This review does not change the historical 48/48 source
+correspondence ledger or the operation gate (13 checked, 3 open). No build or
+test was run.
+
+## Selected `attn_multi.py` source closeout — 2026-10-10
+
+Compared the selected no-MTP/no-vision multistream path with
+`cuda_attn_multi.c`, `cuda_attn_multi_contract.c` and the native attention
+multi-dispatch. The per-layer six-pointer table keeps K, V, K/V scales, index
+keys and pooled keys in the same stream order; each row uses its stream-local
+absolute position and cache; QSA selection runs only for streams beyond the
+same ratio-four/top-512 threshold; chunk count uses the maximum cohort end and
+the same sparse cap; chunks and merge retain row-local lengths. The selected
+source mapping already matched, so no code edit was needed. This review does
+not change the historical 48/48 source correspondence ledger or the operation
+gate (13 checked, 3 open). No build or test was run.
+
+## Selected `gdn_multi.py` source closeout — 2026-10-10
+
+Compared `Scratch`, `Tables`, `block` and `keep` with the native GDN cycle,
+table packer and collective acceptance. The two parity banks and their Q/K/V/G/
+beta dtypes and indexing match; the per-stream convolution windows, per-layer
+Conv/State pointers and linear tree plan match; pending rows refer to the prior
+parity bank; and accepted-prefix packing retains the first `kept` rows while
+flipping scratch parity. Native submission preserves front → pending fold/tree
+→ back order. The existing implementation matched, so no code edit was needed.
+This source review does not change the historical 48/48 source correspondence
+ledger or the operation gate (13 checked, 3 open). No build or test was run.
+
+## Selected `decode.py` source closeout — 2026-10-10
+
+Compared the selected single-rank, no-MTP/no-vision serial path with the C17
+prefill, sample/decode and prompt-warm owners. Prompt pieces end at the lesser
+of the configured chunk boundary and next stop, preserve the keep point, and
+request logits only for the final prompt piece; serial decode forwards and
+commits one pending token at `State.pos + 1` per round with the same count/EOS
+termination order. Warm uses `min(prefill_rows + 18 + 1, capacity)`, keeps
+`max(1, rows - 1)`, completes the synthetic prefill/sample, then resets State.
+Those selected operations already matched, so no code edit was needed. Grammar,
+MTP and vision branches remain outside this closeout. File-by-file closeout is
+This source review does not change the historical 48/48 source correspondence
+ledger or the operation gate (13 checked, 3 open). No build or test was run.
+
+## Selected `gdn_io.py` source closeout — 2026-10-10
+
+Compared the wrapper's optional Q/K/V/G/beta allocation, `front` argument
+order, returned scratch tuple and `back` arguments with
+`lie_cuda_gdn_io` and `gdn_multi_io.cu`. The indexed four-tap convolution
+windows, Q/K normalization, gate/beta equations, BF16 V, gated RMSNorm/output
+roundings and FP32 32-channel sums match the selected source path. Native
+owners provide the same scratch roles through validated spans; no code edit was
+needed. This review does not change the historical 48/48 source correspondence
+ledger or the operation gate (13 checked, 3 open). No build or test was run.
+
+## Selected `gdn.py` source closeout — 2026-10-10
+
+Compared the selected serial chain wrapper with `cuda_gdn.c`, the GDN
+contracts and the native decode/prefill kernels. The projection, convolution
+state/weights, recurrent input/output, epsilon, output and FP32 group-sum roles
+map to the same front → chain → back sequence; normalized FP32 Q/K/G/beta and
+BF16 V scratch retain their declared geometry. The serial C entry omits a
+convolution-tail launch because the caller shifts only the accepted prefix at
+commit, preserving the original `forward.commit` order. No selected operation
+needed a code edit. Draft replay remains outside the no-MTP profile.
+This source review does not change the historical 48/48 source correspondence
+ledger or the operation gate (13 checked, 3 open). No build or test was run.
+
+## Selected `glue.py` source closeout — 2026-10-10
+
+Reviewed the selected calls from `forward.py` against the native embedding,
+HC, attention and PLE owners. Token lookup; HC writeback, norm, activation,
+ordered mix and group sums; MODE0/KV8 Q/K/index preparation and attention
+output gating; and affine4 PLE embedding, gate and convolution retain the
+recorded rounding, reduction and residual order. `moe_partial`, MTP RMSNorm/
+stream addition, image RoPE and optional BF16 PLE table dispatch are outside
+this profile. The selected source maps already cover the active calls, so no
+code edit was needed. This review does not change the historical 48/48 source
+correspondence ledger or the operation gate (13 checked, 3 open). No build or
+test was run.
+
+## Algorithmic parity closure roadmap — 2026-10-10
+
+Expanded the remaining KV/PLE State, failure-path and end-to-end source gates
+into file/function-specific tasks in [the existing conversion gate](SOURCE-CONVERSION-GATE.md).
+The historical 48/48 file-correspondence ledger and the 13-checked/3-open
+operation-gate status are unchanged. Source-only work continues; no build or
+test was run under the conversion freeze.
+
+## `decode.py::round` accepted-prefix source parity — 2026-10-10
+
+Compared TensorFold's `cuda.streams.accept` and `MultiDecoder.round` with
+`draft_accept.c`, `cuda_qwen_collective_verify.c`, `cuda_qwen_requests.c` and
+`cuda_qwen_collective_forward.c`. First matching child, EOS and output-room
+stops, `tokens[path[1:]] + terminal`, committed input prefix, full executed-row
+count, accepted position frontier, grammar advance and emission order match.
+The decode-acceptance subtask is checked in `SOURCE-CONVERSION-GATE.md`; the
+broader State transaction stays open. No code change, build or test was needed
+for this source-level comparison.
+
+## `gdn_multi.py::keep` accepted-row parity — 2026-10-10
+
+Compared `gdn_multi.keep`, `Tables` and `block` with the C pending-row and GDN
+cycle owners. Both retain each segment's first accepted row IDs, flip the
+scratch parity, fold the prior bank on the next round, and shift convolution
+windows by the accepted counts. C publishes the host frontier after ordered
+DEVICE enqueue and retains the old cycle/tables through its reactive completion
+boundary. This selected-path item is checked; terminal-stream removal remains
+open. No code edit, build or test was needed for this source comparison.
+
+## `multi.py` grammar-failure boundary parity — 2026-10-10
+
+Compared all three selected `Constraint` failure points with the C request and
+collective owners. `window` errors fail and retire only their Stream before
+staging; `mask` errors escape the pinned round before acceptance, while C
+poisons the owner because forward may have changed recurrent device State;
+`advance` errors occur after prefix commit, preserve that prefix, fail only the
+Stream and suppress its output. These three roadmap items are checked. Shared
+GPU fault cleanup and complete cross-file ordering remain open. No build or
+test was run.
+
+## Prompt/decode/mixed accepted-state publication — 2026-10-10
+
+Compared the pinned `forward.commit`, `MultiDecoder._absorb` and
+`MultiDecoder.round` ordering with `commit_role`, `publish_role`,
+`lie_qcol_commit_prompt` and `lie_qcol_accept_prefix`. Prompt-only commits the
+complete prompt piece; decode-only shifts PLE tail, position and rolling PLE
+history by the accepted input prefix; mixed commits prompt State before decode
+sampling and later accepts the decode prefix. The host history uses exactly the
+same token IDs as the committed rows, and host position publication occurs at
+the same enqueue boundary as upstream `State.set_pos`; queued GDN resources
+remain held through the reactive completion boundary. No source mismatch was
+found, so no code edit was needed. The per-slot publication checkbox is closed
+in [the fixed conversion gate](SOURCE-CONVERSION-GATE.md). This is source
+correspondence only: no build or test was run.
+
+## Terminal State reuse after accepted work — 2026-10-10
+
+Compared `Stream.take`, `MultiDecoder.round/finish`, `_shrink`, `State.reset`
+and `decode.prefill_begin` with request emission, collective retirement,
+cache-policy finish/shrink and new admission. The selected no-MTP/no-vision
+path drops held GDN rows, resets recurrent/convolution/PLE and position
+metadata, and returns an unkept State to the free pool; new admission resets it
+before prompt work. KV storage remains allocated on both sides, but position
+zero excludes old rows until overwritten. C retains queued GDN cycle and table
+loans until its acceptance poll; ordered reset and subsequent work remain on
+the same stream. The terminal State-reuse checkbox is closed in [the fixed
+conversion gate](SOURCE-CONVERSION-GATE.md). No source mismatch or code change
+was needed. This is not runtime evidence; no build or test was run.
+Draft-specific kept-prefix restore remains outside this baseline.
+
+## KV/PLE State transaction source gate — 2026-10-10
+
+Closed the selected no-MTP/no-vision accepted-State transaction after mapping
+prompt-only, decode-only and mixed position/history publication, accepted PLE
+tail and GDN rows, request completion, queued GDN retirement, cache-policy
+release and State reset before reuse. The source mapping and its two child
+closures are recorded in [the fixed conversion gate](SOURCE-CONVERSION-GATE.md)
+and [the algorithm parity ledger](ALGORITHM-PARITY.md). The source-operation
+gate advances from 13/16 to 14/16; shared GPU failure and end-to-end ledgers
+remain open. No build or test was run.
+
+## Shared CUDA/device failure mapping — 2026-10-10
+
+Compared preflight and post-enqueue failures, device completion observation
+and GDN acceptance with the pinned `_pass`/`MultiDecoder.round` exception
+boundaries. C validates selected windows and staging readiness before queue
+submission; recoverable prompt preparation and grammar-window/advance errors
+remain request-local. Errors in a shared forward or after partial device/GDN
+commit poison the owner because accepted device State may already have changed;
+the owner retains tickets and loans through drain/close. This matches the
+source's round-level propagation where the state cannot be rolled back. The
+shared CUDA/device failure checkbox is closed in [the fixed conversion
+gate](SOURCE-CONVERSION-GATE.md). The source-operation gate remains 14/16 with
+cancellation/close and end-to-end mapping open. No build or test was run.
+
+## Cancellation and partial-work close lifecycle — 2026-10-10
+
+Traced prompt PLE cancellation through cancel/observe/release and the drain of
+queued HOST-to-DEVICE copies. Collective close synchronizes its owned CUDA
+stream, settles or retains the queued GDN ticket, retires PLE/completion loans,
+aborts and closes sampler and grammar-mask tickets on their owning queues, then
+releases State slots and shared pins. A PLE result that is not ready or a failed
+drain keeps the owner alive for retry; it does not free a still-borrowed loan.
+This LIE lifecycle has no direct upstream cancellation operation. The
+cancellation/close checkbox is closed in [the fixed conversion
+gate](SOURCE-CONVERSION-GATE.md); the failure-path parent and end-to-end source
+gate remain open. No build or test was run.
+
+## Failure-path source gate — 2026-10-10
+
+Closed the selected failure-path parent after mapping prompt I/O/compute
+recovery, grammar window/mask/advance boundaries, shared CUDA faults and
+partial-work cancellation/close. Request-local failures retire only their
+affected Streams where the pinned source recovers; failures after shared device
+State may have changed poison the collective and retain resources through
+drain. The fixed gate advances from 14/16 to 15/16; only the end-to-end ledger
+remains open. No build or test was run.
+
+## Prompt-only end-to-end source flow — 2026-10-10
+
+Mapped `MultiDecoder._fill/_pass` through PLE read-ahead, staging, `compute`,
+final-row extraction, full prompt commit and `_joined` first-token sampling to
+the collective prompt-read-ahead, `stage`, layer/final-projection, commit and
+request-sampling owners. HOST PLE/ID data is copied to the DEVICE role before
+the staging event; host position/history publishes at commit enqueue, while
+the checked completion gates sample and output. Existing HC, Attention/RoPE,
+QMM and final-projection ledgers carry the BF16/F32 conversion details. The
+reactive waits preserve the source dependencies and do not change operation
+order. The prompt-only flow checkbox is closed in [the fixed conversion
+gate](SOURCE-CONVERSION-GATE.md); no build or test was run.
+
+## Decode-only end-to-end source flow — 2026-10-10
+
+Mapped the pinned `MultiDecoder.round` order—grammar window, one-row no-MTP
+stage, GDN/attention tables, forward, grammar mask, sample, EOS/room acceptance,
+GDN keep, accepted-prefix commit, grammar advance and `Stream.take`—to native
+decode selection, grammar preparation, collective stage/forward, sample,
+`verify_sampled`, accepted State commit and request emission. The accepted
+prefix advances recurrent/convolution, PLE tail/history and position; the
+sampled token is emitted only after request commit/grammar handling. Existing
+operation ledgers cover BF16/F32 and rounding boundaries. Reactive completion
+does not change the dependency order. The decode-only flow checkbox is closed
+in [the fixed conversion gate](SOURCE-CONVERSION-GATE.md); no build or test was
+run.
+
+## Selected-path TensorFold → C/CUDA source crosswalk — 2026-10-10
+
+Added the phase crosswalk to the existing [algorithm parity ledger](ALGORITHM-PARITY.md): pinned selected caller, C/CUDA owner, State/order mapping and the corresponding BF16/F32/quantization ledgers are now indexed together. It explicitly scopes out MTP, vision, TP2/ModelOpt alternatives and HTTP/frontend work, and labels LIE reactive/fault/resource ownership as additions. This closes the final child item under the end-to-end source ledger; its parent sign-off remains the one open top-level item (15/16). Historical 48/48 file correspondence is not an algorithm-parity percentage. Generated-code, numerical, fault-injection and performance acceptance remain unclaimed. No build or test was run.
+
+## Selected patched TensorFold source-conversion gate closed — 2026-10-10
+
+Closed the end-to-end parent after its prompt-only, decode-only, mixed-flow and
+source-crosswalk children were recorded. The fixed source-conversion gate is
+now **16/16 top-level items checked** for its explicitly selected five-stream,
+world-one, affine4/group32, SSD-PLE, KV8, no-MTP/no-vision profile. This is the
+source-operation/caller-order conversion checkpoint; it is not numerical
+acceptance of the current binary. Generated-code/layout inspection, numerical
+State/logit/token comparison, injected-fault qualification and performance
+remain open in [the algorithm parity ledger](ALGORITHM-PARITY.md). The 48/48
+historical file correspondence count is not the completion measure. No build,
+CTest, sanitizer, GPU run or benchmark was run.
+
+## Selected-path numerical-operation and launch/source audit — 2026-10-10
+
+Closed the remaining source-only audit item in the existing algorithm parity
+ledger. The selected caller crosswalk and the 16/16 conversion gate cover
+cold-load/startup, prompt-only, decode-only and mixed execution, selected
+dispatch and launch geometry, State/commit ordering and numerical conversion
+boundaries. A direct comparison of the pinned n-gram and SSD PLE row path with
+the native C owners, plus the PLE embed/gate/convolution kernels, found no
+remaining selected source-operation mismatch. The selected source conversion
+is complete; the matching selected-path source-correspondence checkbox in
+`ALGORITHM-PARITY.md` is now closed. The historical 48/48 count remains file
+mapping coverage, while 16/16 is the operation-level conversion gate.
+Generated-code, installed-artifact, numerical State/logit/token, fault/lifetime
+and performance acceptance are still open. No build, test, sanitizer, GPU run
+or benchmark was run.
+
+## Current-source C1 State/logit harness — 2026-10-10
+
+The recorded five-stream 8K/64K State/logit receipts use an earlier build.
+Read-only hash comparison finds 62 differences across 732 common runtime
+files versus the current source, so those receipts do not qualify this
+worktree. Updated the existing C1 runner to transport and hash the full current
+source, build it afresh for either context, and compare the same 692 State/logit
+fields plus output IDs. Local syntax checks cover the runner, remote controller,
+build script and independent postflight script; no remote build, GPU run or
+benchmark was started. The source conversion gate remains 16/16; no numerical
+parity checkbox is closed by this harness change.
+
+Source review of TensorFold's pinned CUDA `sample_streams/sample_rows` found
+that `top_k=0` reads all vocabulary values, then runs the ordinary host
+`choose_rows` rule in stream-group insertion order. The C collective had sent
+this case through the separate quantized nucleus flow before other groups.
+Sampling grouping and resource admission now represent it as a full-vocabulary
+group, using the existing exact C `choose_rows` path. No roadmap checkbox was
+changed; no build or test was run.
+
+## ModelOpt TP1 head/dense initial audit — superseded, 2026-10-10
+
+The initial read of `weights.py::load` and `dense()` was incomplete and led to
+incorrect head and dense dispatch claims. Those claims and the corresponding
+native change were corrected by the later
+[full source re-read](#modelopt-densehead-dispatch-correction--2026-10-10).
+The final source behavior is recorded there and in the existing ModelOpt
+correspondence ledger. No test or build result came from the initial audit.
+
+## ModelOpt PLE global scale selection source correction — 2026-10-10
+
+Compared `host_table.py::open_table` with the ModelOpt PLE catalogue and load
+caller. The source requires global `weight_scale` for FP8 tables and
+`weight_scale_2` for NVFP4; NVFP4 does not consume global `weight_scale`, and
+BF16/affine4 consume neither. The C catalogue had treated these scalars as
+optional and could pass `weight_scale` through on NVFP4. It now binds the
+format-specific required scalar and leaves unused scale views empty. The
+ModelOpt PLE binding uses identity as the GPU BF16 embedding scale, because
+`stage_ple_rows` has already applied FP8 or NVFP4 scaling before
+`glue.ple_embed_bf16`; the mapped host-table owner reads and applies the
+format-specific scalar. Updated the existing PLE ledger. No build, test or GPU
+run was made.
+
+## ModelOpt dense/head dispatch correction — 2026-10-10
+
+A full read of the pinned `weights.py::dense`, `face`, `weight_bf16` and
+`load` paths corrected the previous source audit. E4M3 dense weights select
+128x128 block FP8 when `.weight_scale_inv` exists; otherwise U8
+`.weight_scale` selects MXFP8. Unscaled dense linears accept only BF16/F16/F32.
+The head follows a separate conditional: block FP8 when its
+`.weight_scale_inv` exists, otherwise `weight_bf16()`'s plain BF16/F16/F32
+cast. Restored those dispatches in the C catalogue and head binder, including
+block-scale geometry validation, and corrected the existing correspondence
+ledger. The earlier ModelOpt dense/head correction text above is superseded.
+No roadmap checkbox is closed by this fix; no build, test or GPU run was made.
+
+The same source pass checked `moe_nvfp4`'s routed checkpoint tensors. The
+source requires U8 expert codes, validates scale-array shapes in the packer,
+then views scale storage as U8 without restricting its original one-byte dtype.
+The C catalogue now admits BOOL, U8, I8 and E4M3 scale bytes while retaining
+the U8-only code check. This preserves the source's byte interpretation; the
+selected checkpoint dtype remains unbound. No roadmap checkbox is closed and
+no build, test or GPU run was made.
+
+## Correction: TensorFold CUDA `top_k=0` sampling branch — 2026-10-10
+
+The preceding `top_k=0` note misread the pinned CUDA caller. In
+`cuda/sampling.py::sample_streams`, positive-temperature streams with
+`top_k=0` are passed to `nucleus_rows` individually, in stream order, before
+the remaining candidate-count groups launch; `sample_rows` selects the same
+nucleus path. Restored `lie_sampling_groups_plan`'s nucleus list for this
+branch. The existing CUDA sampling owner then runs its admitted nucleus mass,
+shares and host draw path before launching the ordinary groups, matching that
+caller order. The existing HOST metadata fixture already expresses this
+contract. The earlier claim that this branch used full-vocabulary
+`choose_rows` was incorrect and is superseded here. No roadmap item changed;
+no build, test or GPU run was made.
+
+## Matched current-source performance window r7 — 2026-10-10
+
+On `.158`, the exact current C/CUDA source build (`synapse-lie-bench`, binary
+SHA-256 `ab6bebca99d72c642c7142e5deb62ae4af8fe9968d7b196400115a96f0791310`)
+was compared directly with the pinned patched TensorFold v0.6.1 engine. The
+native metadata plan confirmed collective flow, KV8, 2048-row prefill and SSD
+PLE. Each completed context used the same physical prompt, one warmup, three
+measured trials and 256 output tokens. Full output IDs matched on all four
+paired warmup/measured trials at 8K, 64K and 128K.
+
+Median native/TensorFold rates were 2597/2284 prefill-to-first-token tok/s and
+32.2/35.6 decode tok/s at 8K; 2384/2552 and 30.7/33.0 at 64K; and 2159/2309
+and 30.4/32.2 at 128K. This is +13.7% prefill at 8K, −6.6% at 64K and −6.5%
+at 128K; decode is −9.4%, −7.2% and −5.8%, respectively. Per-trial timings,
+min/max ranges, output-ID hashes and the chart are in
+[`summary.md`](../evidence/mlx-current-performance-summary-r7/summary.md),
+[`rates.csv`](../evidence/mlx-current-performance-summary-r7/rates.csv) and
+[`throughput.png`](../evidence/mlx-current-performance-summary-r7/throughput.png).
+
+The 260095-token original arm did not complete its first trial: the owned
+thermal supervisor stopped it when GPU firmware margin reached its 5°C guard
+with fans at 12/12 (GPU sample 81°C, hottest sensor 90°C). No 260K throughput
+result or native 260K arm is claimed. The window closed with GPU free, owned
+containers absent, the original reference identity and model metadata
+unchanged, and the lease released. This partial benchmark does not close
+performance parity or qualify HTTP, concurrency, MTP or vision-input behavior;
+the existing parity checklist remains unchanged.

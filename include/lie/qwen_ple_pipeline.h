@@ -13,9 +13,10 @@ typedef struct lie_qwen_ple_pipeline lie_qwen_ple_pipeline;
 typedef enum {LIE_QWEN_PLE_MAPPED=0,LIE_QWEN_PLE_SSD=1} lie_qwen_ple_storage;
 typedef struct { uint32_t max_rows,slots,gather_workers;uint64_t host_budget_bytes; } lie_qwen_ple_pipeline_options;
 /* Additive storage selection; existing constructors/plans keep mapped RAM.
- * Affine4 SSD uses original sixteen-worker buffered reads and two-entry read-ahead;
- * mapped RAM has asynchronous current gathers but no future lookups. Options
- * and existing public structure layouts are unchanged. */
+ * Affine4 SSD uses one shared native 64-worker buffered-read pool and
+ * two-entry per-table read-ahead; mapped RAM keeps per-table gather pools and
+ * asynchronous current gathers. Explicit 16-worker SSD fallback is supported.
+ * Options and existing public structure layouts are unchanged. */
 lie_qwen_ple_storage lie_qwen_ple_pipeline_storage(const lie_qwen_ple_pipeline *);
 /* Effective selection per table: BF16 stays mapped with no future lookup,
  * even if SSD was requested. The aggregate getter returns SSD iff at least
@@ -109,10 +110,12 @@ lie_status lie_qwen_ple_pipeline_startup_lock(lie_qwen_ple_pipeline *,uint64_t b
 lie_status lie_qwen_ple_pipeline_startup_snapshot(lie_qwen_ple_pipeline *,lie_qwen_ple_startup_state *,lie_error *);
 /* Model-wide sparse table futures, never per HTTP request. Metadata-only plan;
  * no payload/hash, GPU or worker. Includes raw result/scratch/key pools, one
- * one-worker future queue and lazy shared gather pool per PLE table, including
- * their admitted 512 KiB worker stacks. queue_bytes describes future queues;
- * own_host_bytes includes separate shared gather-pool metadata. background_workers
- * counts future plus maximum lazy gather workers, excluding the direct queue.
+ * one-worker future queue per PLE table, one shared lazy gather pool for all
+ * SSD tables, and per-table gather pools for mapped tables, including admitted
+ * helper stacks (the dispatch caller is already a future-queue worker).
+ * queue_bytes describes future queues; own_host_bytes
+ * includes gather-pool metadata. background_workers counts future plus unique
+ * maximum lazy gather helpers, excluding the direct queue.
  * Excludes borrowed model/index, direct queue, shared wake and OS overhead. */
 lie_status lie_qwen_ple_pipeline_plan(const lie_qwen_model_weights *,const lie_qwen_ple_pipeline_options *,lie_qwen_ple_pipeline_sizes *,lie_error *);
 /* Matching admission for create_deferred: includes three distinct component

@@ -1,0 +1,11 @@
+[tensorfold] CUDA rank 0 startup estimate 85.18 GiB within 115.47 GiB; native 262144, allocated prompt/reply window 8448, cache slots 8455
+[tensorfold] vision: image and video input, a 0.84 GiB tower with 0.00 GiB of workspace reserved
+[tensorfold] HC fusion self-check on cuda:0: passed; enabled
+[tensorfold] HC upmix self-check on cuda:0: passed; enabled
+[tensorfold] Flash Next on CUDA: 1 to 6 MTP drafts a round, a chain stops before a later draft under 60%; up to 5 streams, each growing to 8448 prompt/reply tokens while memory lasts (34.6 GiB free for their caches, 0.14 GiB for one at the full window), eager; int8 KV cache (fp16 scale per 32 values); n-gram tables read from SSD at each lookup; 0 decode graphs captured; idle prompt pieces 2048 rows; prompt kernels warmed in 2.8s
+Completed trial 0
+Completed trial 1
+Completed trial 2
+Completed trial 3
+W1010 18:03:13.100000 1 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1010 18:03:13.132000 1 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.

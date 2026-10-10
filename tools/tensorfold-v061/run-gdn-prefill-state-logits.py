@@ -79,7 +79,7 @@ try:
     ids=[int(word) for word in data.split()];size=131072
     if len(ids)!=size:raise RuntimeError('Physical prompt length differs')
     tokens=OUT/'prompt.tokens';tokens.write_bytes(data)
-    record.update(physical_prompt_tokens=size,prompt_file_sha256=hashlib.sha256(data).hexdigest(),output_tokens=256,context_capacity=262144,chunk_limit=2048,kv_bits=8,concurrency=1,native_io_workers=16,drafts=False,sampling_backend='device')
+    record.update(physical_prompt_tokens=size,prompt_file_sha256=hashlib.sha256(data).hexdigest(),output_tokens=256,context_capacity=262144,chunk_limit=2048,kv_bits=8,concurrency=1,native_io_workers=64,drafts=False,sampling_backend='device')
     record['native_executable_sha256']=qualified['artifacts_sha256']['synapse-lie-bench']
     if o.reference_processes():raise RuntimeError('Reference is active')
     before=json.loads(o.query(['docker','inspect',o.REFERENCE_CONTAINER]))[0];save('reference-before.json',before)
@@ -125,7 +125,7 @@ for argv in commands:
     record['arms'].append({'name':'observer-build','exit_code':code});save('result.json',record)
     if code:raise RuntimeError('State/logits observer build failed')
     executable=observer_build/'test-cuda-state-logits-capture';record['observer_executable_sha256']=hashlib.sha256(executable.read_bytes()).hexdigest()
-    native=[str(executable),'--model',str(MODEL),'--tokens',str(tokens),'--output',str(OUT/'native.jsonl'),'--context','262144','--chunk','2048','--output-tokens','256','--concurrency','1','--kv-bits','8','--io-workers','16','--memory-budget-mib','112640','--timeout','1800','--warmups','0','--repetitions','1','--temperature','0','--top-k','20','--top-p','.95','--seed','1234','--sampling','device']
+    native=[str(executable),'--model',str(MODEL),'--tokens',str(tokens),'--output',str(OUT/'native.jsonl'),'--context','262144','--chunk','2048','--output-tokens','256','--concurrency','1','--kv-bits','8','--io-workers','64','--memory-budget-mib','112640','--timeout','1800','--warmups','0','--repetitions','1','--temperature','0','--top-k','20','--top-p','.95','--seed','1234','--sampling','device']
     original=['python3','-B',str(CAP/'tools/tensorfold-v061/capture-original-state-logits.py'),'--adapter-root',str(COMPILED),'--source-root',str(BASE),'--model',str(MODEL),'--output',str(OUT)]
     record.update(prefill_state_frontier=131072,decode_input_frontier=131326,decode_cache_frontier=131327,
                   captured_logit_vectors=256,pending_last_recurrent_row_excluded=True,timings_usable=False)

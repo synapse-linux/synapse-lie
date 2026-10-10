@@ -33,7 +33,11 @@ static void check(uint32_t logical,uint32_t reserve,uint32_t minimum,uint32_t ro
     assert(ps.k==as.k && ps.v==as.v && ps.k_scales==as.k_scales && ps.index_keys==qs.keys);
     assert(qs.launch_blocks==(logical+3)/4 && ss.launch_blocks==qs.launch_blocks);
     if(!minimum) {
-        assert(state.layer[0].k.bytes==ps.k && state.layer[0].v.bytes==ps.v && state.layer[0].k_scales.bytes==ps.k_scales);
+        if(state.layer[0].k.bytes!=ps.k || state.layer[0].v.bytes!=ps.v || state.layer[0].k_scales.bytes!=(ps.k_scales?ps.k_scales:2) || state.layer[0].index_keys.bytes!=qs.keys || state.layer[0].pooled.bytes!=qs.pooled)
+            fprintf(stderr,"extent mismatch logical=%u reserve=%u bits=%u state K/V/KS/index/pooled=%llu/%llu/%llu/%llu/%llu ops=%llu/%llu/%llu/%llu\n",logical,reserve,bits,
+                (unsigned long long)state.layer[0].k.bytes,(unsigned long long)state.layer[0].v.bytes,(unsigned long long)state.layer[0].k_scales.bytes,(unsigned long long)state.layer[0].index_keys.bytes,(unsigned long long)state.layer[0].pooled.bytes,
+                (unsigned long long)ps.k,(unsigned long long)ps.v,(unsigned long long)ps.k_scales,(unsigned long long)qs.keys);
+        assert(state.layer[0].k.bytes==ps.k && state.layer[0].v.bytes==ps.v && state.layer[0].k_scales.bytes==(ps.k_scales?ps.k_scales:2));
         assert(state.layer[0].index_keys.bytes==qs.keys && state.layer[0].pooled.bytes==qs.pooled);
     }
     if(emit)printf("{\"logical\":%u,\"reserve\":%u,\"minimum\":%u,\"rows\":%u,\"kv_bits\":%u,\"physical\":%u,\"blocks\":%u,\"scores_bytes\":%"PRIu64",\"index_keys_bytes\":%"PRIu64",\"pooled_bytes\":%"PRIu64",\"native_k_bytes\":%"PRIu64",\"native_k_scale_bytes\":%"PRIu64"}\n",

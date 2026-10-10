@@ -67,10 +67,9 @@ lie_status lie_cuda_modelopt_model_advance(lie_cuda_modelopt_model *,
 int lie_cuda_modelopt_model_completion_fd(const lie_cuda_modelopt_model *,unsigned kind);
 /* Original startup order: Graphs.warm on each row count and both recurrent
  * parities when graphs are enabled, then decode.py::warm synthetic prompt:
- * zeros of length
- * min(prefill_rows+19,capacity), keep_at=max(1,length-1), then discard the
- * retained point and reset State. It uses the existing prefill and CUDA queue
- * and owns no additional thread or stream. A kept-point budget is required.
+ * zeros of length min(prefill_rows+18,capacity), ordinary full prefill and
+ * first-token sample, then reset State. It uses the existing prefill and CUDA
+ * queue and owns no additional thread or stream or kept-point allocation.
  * Caller must advance to DONE and release before requesting a consumer. */
 lie_status lie_cuda_modelopt_model_warm_begin(lie_cuda_modelopt_model *,lie_error *);
 lie_status lie_cuda_modelopt_model_warm_advance(lie_cuda_modelopt_model *,

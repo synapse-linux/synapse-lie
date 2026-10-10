@@ -10,7 +10,9 @@
 static char *source;static size_t length;
 static void reject(const char *raw) {
     lie_qwen_mlx_config out,expected;memset(&out,0xa5,sizeof(out));expected=out;
-    lie_error e={0};assert(lie_qwen_mlx_config_parse(raw,strlen(raw),NULL,0,&out,&e)!=LIE_OK);
+    lie_error e={0};lie_status status=lie_qwen_mlx_config_parse(raw,strlen(raw),NULL,0,&out,&e);
+    if(status==LIE_OK)fprintf(stderr,"Accepted invalid Qwen config mutation: %s\n",raw);
+    assert(status!=LIE_OK);
     assert(!memcmp(&out,&expected,sizeof(out)));
 }
 static char *replace(const char *old,const char *replacement) {
@@ -50,7 +52,10 @@ int main(int argc,char **argv) {
     invalid("\"rms_norm_eps\": 1e-06","\"rms_norm_eps\": 1e999");
     invalid("\"rms_norm_eps\": 1e-06","\"rms_norm_eps\": NaN");
     invalid("\"rms_norm_eps\": 1e-06","\"rms_norm_eps\": 01");
-    invalid("\"partial_rotary_factor\": 0.25","\"partial_rotary_factor\": 0.5");
+    char *rotary=replace("\"partial_rotary_factor\": 0.25","\"partial_rotary_factor\": 0.5");
+    assert(lie_qwen_mlx_config_parse(rotary,strlen(rotary),NULL,0,&out,&e)==LIE_OK && out.rotary_dim==64);free(rotary);
+    rotary=replace("\"partial_rotary_factor\": 0.25,\n      \"rope_theta\": 10000000","\"partial_rotary_factor\": 0.5,\n      \"rope_theta\": 10000000");
+    assert(lie_qwen_mlx_config_parse(rotary,strlen(rotary),NULL,0,&out,&e)==LIE_OK && out.rotary_dim==128);free(rotary);
     invalid("\"mrope_interleaved\": true","\"mrope_interleaved\": 1");
     invalid("\"num_key_value_heads\": 2","\"num_key_value_heads\": 5");
     invalid("\"mtp_num_hidden_layers\": 1","\"mtp_num_hidden_layers\": 2");

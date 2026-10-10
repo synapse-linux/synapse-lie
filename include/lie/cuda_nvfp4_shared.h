@@ -5,6 +5,20 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+/* TensorFold qwen4_exp/cuda/nvfp4.py::make_fp4/stacked_fp4. Contiguous
+ * E2M1 codes [E,N,K/2] and E4M3 scales [E,N,K/16] are permuted to the
+ * shared-matmul tile [E,N/64,K/64,32,64]; scales become [E,K/16,N], and
+ * scalar/per-expert F32 scale2 is expanded to [E,N]. All spans are GPU
+ * loans on the creator-owned queue; this operation performs no dequantization. */
+typedef struct {
+    uint32_t abi_version,struct_bytes,experts,rows,columns,scale2_count;
+    void *stream;
+    lie_cuda_span codes,scales,scale2,tiled_codes,tiled_scales,row_scale2;
+} lie_cuda_nvfp4_shared_pack_args;
+typedef struct {uint64_t codes,scales,scale2,tiled_codes,tiled_scales,row_scale2;} lie_cuda_nvfp4_shared_pack_sizes;
+lie_status lie_cuda_nvfp4_shared_pack_plan(const lie_cuda_nvfp4_shared_pack_args *,lie_cuda_nvfp4_shared_pack_sizes *,lie_error *);
+lie_status lie_cuda_nvfp4_shared_pack_validate(const lie_cuda_nvfp4_shared_pack_args *,lie_cuda_nvfp4_shared_pack_sizes *,lie_error *);
+lie_status lie_cuda_nvfp4_shared_pack_enqueue(const lie_cuda_nvfp4_shared_pack_args *,lie_error *);
 /* CUDA translation of pinned qwen4_exp/cuda/nvfp4.py::_fp4mm. X is BF16
  * [M,K]; W is either packed [N/64,K/64,32,64] U8 or pattern
  * [N/64,K/64,64,64] U16. Scales are [K/16,N] E4M3 U8 or F32, and S2 is

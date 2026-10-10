@@ -12,14 +12,16 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 REMOTE = r'''
 from pathlib import Path
-import fcntl,hashlib,json,os,subprocess,sys
+import fcntl,hashlib,json,os,re,subprocess,sys
 root=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark')
 p=json.load(sys.stdin)
-assert p['attempt'] in ('mlx-collective-state-logits-8k-r1','mlx-collective-state-logits-64k-r1')
+assert re.fullmatch(r'mlx-collective-state-logits-(?:8|64)k-r[1-9][0-9]*',p['attempt'])
 assert os.uname().machine=='aarch64' and os.environ.get('SSH_CONNECTION','').split()[2]=='192.168.5.158'
 out=root/'evidence'/p['attempt']
-source=root/'capsules/mlx-collective-c1-r1-source'
-build=root/'build/mlx-collective-c1-r1'
+run=json.loads((out/'run.json').read_text())
+source=Path(run['compiled_source']['source_path'])
+build=Path(run['compiled_source']['build_path'])
+assert source.resolve().is_relative_to(root.resolve()) and build.resolve().is_relative_to(root.resolve())
 lock=root/'coordination/gpu.lock'
 def sha(path):
     h=hashlib.sha256()
@@ -54,7 +56,7 @@ try:
            for x in model.iterdir() if x.is_file()}
     model_unchanged=stats==p['model_stats']
     manifest=json.loads((out/'compiled-source-manifest.json').read_text())
-    source_unchanged=len(manifest)==1070 and sha(out/'compiled-source-manifest.json')==p['manifest_sha256'] and all(sha(source/name)==value for name,value in manifest.items())
+    source_unchanged=len(manifest)==run['compiled_source']['files'] and sha(out/'compiled-source-manifest.json')==p['manifest_sha256'] and all(sha(source/name)==value for name,value in manifest.items())
     binary_unchanged=sha(build/'synapse-lie-bench')==p['native_binary_sha256'] and sha(out/'observed-bench')==p['observed_binary_sha256']
     result={'schema':'synapse-lie.collective-c1-independent-postflight.v2',
             'attempt':p['attempt'],'own_live':own_live,'groups_live':groups_live,
@@ -84,12 +86,19 @@ name=f'mlx-collective-state-logits-{args.prompt_tokens//1024}k-{args.attempt}'
 out=ROOT/'evidence'/name
 raw=out/'collection/raw'
 receipt=json.loads((out/'collection/read-receipt.json').read_text())
-assert receipt['exit_code']==0 and receipt['files_verified']==26 and receipt['attempt']==name
+assert receipt['exit_code']==0 and receipt['files_verified']>=26 and receipt['attempt']==name
 for relative,value in receipt['files_sha256'].items():
     assert sha(raw/relative)==value,relative
 run=json.loads((raw/'run.json').read_text())
 assert run['exit_code']==0 and not run['errors'] and run['physical_prompt_tokens']==args.prompt_tokens
 assert run['arms']==[{'name':x,'exit_code':0} for x in ('observer-build','native','original')]
+local_manifest=json.loads((out/'source-manifest.json').read_text())
+remote_manifest=json.loads((raw/'compiled-source-manifest.json').read_text())
+transport=json.loads((out/'source-transport.json').read_text())
+canonical=lambda value:json.dumps(value,sort_keys=True,separators=(',',':')).encode()
+assert local_manifest==remote_manifest and len(remote_manifest)==run['compiled_source']['files']
+assert hashlib.sha256(canonical(local_manifest)).hexdigest()==transport['source_manifest_sha256']==run['compiled_source']['source_manifest_sha256']
+assert transport['source_archive_sha256']==run['compiled_source']['source_archive_sha256']
 assert run['fields_compared']==run['exact_fields']==692 and run['all_fields_exact'] and run['output_ids_equal']
 fields=json.loads((raw/'field-comparison.json').read_text())
 assert fields['compared']==fields['exact']==len(fields['fields'])==692 and fields['all_exact'] and fields['timings_usable'] is False
@@ -119,8 +128,8 @@ original=json.loads((raw/'original.json').read_text())['requests'][0]
 assert request['ids']==original['ids'] and len(request['ids'])==256
 assert native_rows[-1]['exit_code']==0 and request['outcome']==0 and original['outputs']==256
 build=json.loads((raw/'build-commands.json').read_text())
-assert [x['stage'] for x in build]==['observer-compile','observer-link'] and all(x['exit_code']==0 for x in build)
-assert '-DLIE_CAPTURE_PROMPT='+str(args.prompt_tokens) in build[0]['command']
+assert [x['stage'] for x in build]==['configure','model-build','observer-compile','observer-link'] and all(x['exit_code']==0 for x in build)
+assert any('-DLIE_CAPTURE_PROMPT='+str(args.prompt_tokens) in x['command'] for x in build)
 identities=[run['supervisor']];groups={run['supervisor']['group']};containers=[];arms={}
 for arm in ('observer-build','native','original'):
     start=json.loads((raw/arm/'start.json').read_text())
@@ -161,10 +170,10 @@ assert remote.returncode==0,remote.stderr
 post=json.loads(remote.stdout)
 (out/'independent-postflight.json').write_text(json.dumps(post,indent=2)+'\n')
 assert post['passed'],post
-review={'schema':'synapse-lie.collective-c1-local-review.v2','scope':f'C1 physical {args.prompt_tokens}/output256, SSD PLE, KV8, chunk2048; instrumented values only, no timing claim',
+review={'schema':'synapse-lie.collective-c1-local-review.v3','scope':f'C1 physical {args.prompt_tokens}/output256, SSD PLE, KV8, chunk2048; current-source rebuild, instrumented values only, no timing claim',
         'source_commit':run['source_commit'],'engine_source_manifest_sha256':run['compiled_source']['manifest_sha256'],
         'matched_fields':692,'exact_logits':256,'matched_output_ids':256,
-        'telemetry_violations':0,'arms':arms,'collection_files_verified':26,
+        'telemetry_violations':0,'arms':arms,'collection_files_verified':receipt['files_verified'],
         'independent_postflight_sha256':sha(out/'independent-postflight.json'),
         'field_comparison_sha256':sha(raw/'field-comparison.json'),
         'run_sha256':sha(raw/'run.json'),'passed':True}

@@ -900,16 +900,17 @@ static void verification_controls(unsigned quiet) {
         verify_owner=p;memset(verify_positions,0,sizeof(verify_positions));memset(verify_shifts,0,sizeof(verify_shifts));
         unsigned arms=completion_arms,drains=syncs,allocations=calls;
         require(lie_cuda_qwen_collective_verify(p,requests,count,&e),&e);
-        assert(p->phase==LIE_QCOL_COMMIT && completion_arms==arms+1 && syncs==drains && calls>allocations);
+        if(!(p->phase==LIE_QCOL_IDLE && completion_arms==arms+1 && syncs==drains && calls>allocations && p->queued_gdn_active))
+            fprintf(stderr,"verify frontier kind=%u count=%u phase=%u completion=%u/%u sync=%u/%u calls=%u/%u cycle=%u queued_gdn=%u error=%s\n",kind,count,(unsigned)p->phase,completion_arms,arms,syncs,drains,calls,allocations,p->cycle_active,p->queued_gdn_active,e.message);
+        assert(p->phase==LIE_QCOL_IDLE && completion_arms==arms+1 && syncs==drains && calls>allocations && p->queued_gdn_active);
         /* Original GDN count-table allocation remains part of acceptance;
          * this new metadata verifier itself adds no allocation or completion. */
         sample_a[0]=0;sample_b[0]=0;eos[0]=0;
         assert(p->decode_published && p->positions[a]==old_a+(uint32_t)p->kept[a] && p->pending_kept[a]==(uint32_t)p->kept[a]);
         if(kind==9)assert(p->positions[b]==old_b && p->pending_kept[b]==pending_b);
         else assert(p->positions[b]==old_b+(uint32_t)p->kept[b] && p->pending_kept[b]==(uint32_t)p->kept[b]);
-        wait_gpu=1;require(lie_cuda_qwen_collective_step(p,&e),&e);assert(p->phase==LIE_QCOL_COMMIT && p->positions[a]==old_a+(uint32_t)p->kept[a]);
-        assert(lie_cuda_qwen_collective_verified_get(p,&results,&n,&e)==LIE_INVALID && n==99);
-        advance(p,LIE_QCOL_IDLE);require(lie_cuda_qwen_collective_verified_get(p,&results,&n,&e),&e);assert(n==count);
+        wait_gpu=1;require(lie_cuda_qwen_collective_step(p,&e),&e);assert(p->phase==LIE_QCOL_IDLE && p->queued_gdn_active && p->positions[a]==old_a+(uint32_t)p->kept[a]);
+        require(lie_cuda_qwen_collective_verified_get(p,&results,&n,&e),&e);assert(n==count && !p->queued_gdn_active);
         lie_pending_rows_status after;require(lie_pending_rows_snapshot(p->view.gdn.core,&after,&e),&e);
         assert(after.current_parity==1-before.current_parity && after.accepted_rounds==before.accepted_rounds+1);
         for(uint32_t i=0;i<count;++i) {
@@ -1109,8 +1110,14 @@ int LIE_QWEN_COLLECTIVE_FIXTURE_MAIN(int argc,char **argv) {
         lie_cuda_qwen_collective_window windows[]={{a,0,1,1,ids},{b,1,256,0,ids}},future={b,1,256,1,ids+256};
         unsigned before=read_order;fail_prefetch=failure;
         lie_status status=lie_cuda_qwen_collective_begin_prefetched(p,windows,2,&future,1,&e);
+        if(failure && !(status==LIE_OK && p->phase==LIE_QCOL_PROMPT_CANCEL && gather_order==before+1))
+            fprintf(stderr,"mixed prompt prefetch failure status=%u phase=%u read=%u gather=%u prefetch=%u error=%s\n",(unsigned)status,(unsigned)p->phase,read_order,gather_order,prefetch_order,e.message);
         assert(prefetch_order==before+2);
-        if(failure)assert(status==LIE_BACKEND_FAILED && p->phase==LIE_QCOL_FAILED && gather_order==before+1);
+        if(failure) {
+            assert(status==LIE_OK && p->phase==LIE_QCOL_PROMPT_CANCEL && gather_order==before+1 && (p->failed_prompt_mask&(1u<<b)));
+            wait_gpu=1;advance(p,LIE_QCOL_READY);require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);
+            assert(p->positions[a]==2 && p->positions[b]==0);
+        }
         else {require(status,&e);assert(gather_order==before+3);advance(p,LIE_QCOL_READY);require(lie_cuda_qwen_collective_accept(p,&e),&e);advance(p,LIE_QCOL_IDLE);}
         fail_prefetch=0;require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&m);assert(!weight_pins && !pipeline_pins && !reads[0].active && !reads[1].active);
     }

@@ -118,7 +118,7 @@ try:
     b=BUILD
     destination=OUT/'native-activations';destination.mkdir();(OUT/'original-activations').mkdir()
     native=[str(b/'test-cuda-forward-capture'),'--model',str(MODEL),'--tokens',str(OUT/'prose.tokens'),'--output',str(OUT/'native.jsonl'),
-            '--context','262144','--chunk','2048','--output-tokens','2','--concurrency','1','--kv-bits','8','--io-workers','16','--memory-budget-mib','112640',
+            '--context','262144','--chunk','2048','--output-tokens','2','--concurrency','1','--kv-bits','8','--io-workers','64','--memory-budget-mib','112640',
             '--warmups','0','--repetitions','1','--temperature','1','--top-k','20','--top-p','.95','--seed','1234','--sampling','host']
     original=['python3','-B',str(CAP/'tools/tensorfold-v061/capture-original-decode.py'),'--adapter-root',str(CAP),'--source-root',str(BASE),'--model',str(MODEL),'--output',str(OUT),'--moe']
     for name,argv,gpu in (('native',native,True),('original-v061',original,True)):

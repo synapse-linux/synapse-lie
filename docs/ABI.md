@@ -1627,10 +1627,15 @@ pass at its preceding checkpoint; source-bound ARM64/GPU/model qualification
 remains required. The additive generic `lie_io_pool` now supplies a borrowed
 `lie_io_batch` shared by two I/O dispatch callers, lazy workers bounded by an
 admitted ceiling and checked caller/worker retirement. It is linked by the
-shared core, with no model/HTTP/device types. Pipeline plan layouts stay intact:
-background_workers now counts future plus maximum lazy gather workers and
-own_host_bytes includes gather-pool metadata. An additive gather snapshot
-reports actual startup/retirement.24 current HOST executions and30 original
+shared core, with no model/HTTP/device types. Pipeline struct layouts are
+unchanged. `background_workers` counts future workers plus maximum gather
+helpers; the configured gather count includes its future-I/O caller, so a
+64-participant SSD gather admits at most 63 helpers and still completes every
+submitted read run. Gather-pool `worker_stack_bytes` accounts helper stacks
+only. `gather_pool_workers` records configured participants and
+`gather_pool_helper_threads` records helpers. The caller stack is included with
+the future queue. `own_host_bytes` includes gather-pool metadata. An additive
+gather snapshot reports actual startup/retirement.24 current HOST executions and30 original
 comparisons qualify those preceding changes. New additive `lie_weight_mapping`,
 `lie_row_gather` and `lie_qwen_ple_host` APIs restore mapped per-file gathering;
 the original-cycle model pipeline selects them without changing existing public

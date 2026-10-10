@@ -30,7 +30,7 @@ static void run(const lie_row_read_source *sources,uint32_t n,uint32_t groups,co
     assert(lie_row_read(sources,n,groups,widths,ids,count,out,z.output_bytes,scratch,z.scratch_bytes,read_bytes,f,&stats,&io,NULL)==LIE_OK);
     assert(stats.rows==count && stats.unique_rows==unique && stats.read_calls==calls && f->count==calls);
     assert(stats.source_bytes==(uint64_t)unique*(widths[0]+widths[1]+widths[2]) && stats.staged_bytes==z.output_bytes);
-    assert(f->batches==(calls<16?calls:16) && f->finished==f->batches);
+    assert(f->batches==(calls<LIE_ROW_READ_WORKERS?calls:LIE_ROW_READ_WORKERS) && f->finished==f->batches);
     for(unsigned k=0;k<3;++k)for(uint32_t i=0;i<count;++i)for(size_t j=0;j<widths[k];++j) {
         const lie_row_read_source *s=sources+ids[i].matrix;
         assert(out[z.plane_offsets[k]+(size_t)i*widths[k]+j]==byte_at(s->group,s->offsets[k]+(uint64_t)ids[i].row*widths[k]+j));
@@ -51,26 +51,33 @@ static void cross_shard(void) {
     void *out=malloc(z.output_bytes),*scratch=malloc(z.scratch_bytes);assert(out && scratch);
     fixture f={0};lie_io_batch io={&f,dispatch};lie_row_read_stats stats;
     assert(lie_row_read(sources,3,2,widths,ids,6,out,z.output_bytes,scratch,z.scratch_bytes,read_bytes,&f,&stats,&io,NULL)==LIE_OK);
-    const read_call expected[]={{0,0,100,16},{1,1,500,4},{2,0,200,8},{3,1,600,2},{4,0,300,8},{5,1,700,2}};
+    const read_call expected[]={{0,0,100,16},{0,1,500,4},{0,0,200,8},{0,1,600,2},{0,0,300,8},{0,1,700,2}};
     assert(f.count==6 && stats.unique_rows==5);
-    for(unsigned i=0;i<6;++i)assert(f.calls[i].batch==expected[i].batch && f.calls[i].group==expected[i].group && f.calls[i].offset==expected[i].offset && f.calls[i].bytes==expected[i].bytes);
+    unsigned char matched[6]={0};
+    for(unsigned i=0;i<6;++i) {
+        unsigned found=0;
+        for(unsigned j=0;j<6;++j)if(!matched[j] && f.calls[j].group==expected[i].group && f.calls[j].offset==expected[i].offset && f.calls[j].bytes==expected[i].bytes) {matched[j]=1;found=1;break;}
+        assert(found);
+    }
     free(out);free(scratch);f=(fixture){0};run(sources,3,2,widths,ids,6,5,6,&f);
 }
 static void limits(void) {
     lie_row_read_source s={0,257,{0,UINT64_C(1)<<32,UINT64_C(2)<<32}};size_t widths[]={4096,2,2};lie_row_ref ids[257];
     for(uint32_t i=0;i<257;++i)ids[i]=(lie_row_ref){0,256-i};
     fixture f={0};run(&s,1,1,widths,ids,257,257,4,&f);
-    /* Forty disjoint rows per component produce 120 jobs, striped over 16 batches. */
+    /* Forty disjoint rows per component produce 120 jobs, claimed by 64 participants. */
     s.rows=80;widths[0]=16;widths[1]=widths[2]=2;
     for(uint32_t i=0;i<40;++i)ids[i]=(lie_row_ref){0,2*(39-i)};
     lie_row_read_sizes z;assert(lie_row_read_plan(1,1,widths,40,&z,NULL)==LIE_OK);
     void *out=malloc(z.output_bytes),*scratch=malloc(z.scratch_bytes);assert(out && scratch);
     f=(fixture){0};lie_io_batch io={&f,dispatch};
     assert(lie_row_read(&s,1,1,widths,ids,40,out,z.output_bytes,scratch,z.scratch_bytes,read_bytes,&f,NULL,&io,NULL)==LIE_OK);
-    assert(f.count==120 && f.batches==16);
-    uint32_t at=0;
-    for(uint32_t batch=0;batch<16;++batch)for(uint32_t job=batch;job<120;job+=16) {
-        unsigned plane=job/40;assert(f.calls[at].batch==batch && f.calls[at].offset==s.offsets[plane]+(job%40)*2*widths[plane] && f.calls[at].bytes==widths[plane]);++at;
+    assert(f.count==120 && f.batches==LIE_ROW_READ_WORKERS);
+    unsigned char found[120]={0};
+    for(uint32_t job=0;job<120;++job) {
+        unsigned plane=job/40;uint64_t offset=s.offsets[plane]+(job%40)*2*widths[plane];unsigned match=0;
+        for(uint32_t i=0;i<120;++i)if(!found[i] && f.calls[i].offset==offset && f.calls[i].bytes==widths[plane]) {found[i]=1;match=1;break;}
+        assert(match);
     }
     free(out);free(scratch);f=(fixture){0};run(&s,1,1,widths,ids,40,40,120,&f);
 }

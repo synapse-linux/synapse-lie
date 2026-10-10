@@ -4,6 +4,7 @@
 #include "lie/cuda_memory_live.h"
 #include "lie/cache_extent.h"
 #include "lie/qwen_draft_weights.h"
+#include "lie/row_read.h"
 #include "lie/token_ids.h"
 #include "lie/original_artifacts.h"
 #include "lie/cuda_qwen_weight_loading.h"
@@ -65,7 +66,7 @@ struct bench_options {
     lie_original_artifacts_view artifacts;
     int32_t *marker_openers_ids,*marker_assistant_ids;
     uint32_t marker_opener_count,marker_assistant_count;
-    uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers;
+    uint32_t context,chunk,outputs,users,kv_bits,timeout,plan_only,ignore_eos,keep_prefill_logits,io_workers,io_workers_explicit;
     uint32_t resident,warmups,repetitions,host_sampling,original_gdn,draft,mtp_copy,logprobs,logprob_top;
     uint32_t stagger_after_first_output;
     uint64_t budget;
@@ -178,7 +179,7 @@ static int options(int argc,char **argv,struct bench_options *out) {
             else if(!strcmp(key,"--output-tokens"))o.outputs=(uint32_t)n;
             else if(!strcmp(key,"--concurrency"))o.users=(uint32_t)n;
             else if(!strcmp(key,"--kv-bits"))o.kv_bits=(uint32_t)n;
-            else if(!strcmp(key,"--io-workers"))o.io_workers=(uint32_t)n;
+            else if(!strcmp(key,"--io-workers")){o.io_workers=(uint32_t)n;o.io_workers_explicit=1;}
             else if(!strcmp(key,"--warmups")) { o.warmups=(uint32_t)n;o.resident=1; }
             else if(!strcmp(key,"--repetitions")) { o.repetitions=(uint32_t)n;o.resident=1; }
             else if(!strcmp(key,"--timeout"))o.timeout=(uint32_t)n;
@@ -192,6 +193,8 @@ static int options(int argc,char **argv,struct bench_options *out) {
     }
     /* Match the patched MLX recipe for every original-flow PLE table. */
     if(!ple_storage_explicit && o.original_gdn)o.ple_on_ssd=1;
+    /* TensorFold's selected native SSDTable reader uses NATIVE_WORKERS=64. */
+    if(o.ple_on_ssd && !o.io_workers_explicit)o.io_workers=64;
     uint32_t chunk_limit=o.context;
 #ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
     if(o.original_gdn==2 || o.original_gdn==3) {
@@ -207,7 +210,8 @@ static int options(int argc,char **argv,struct bench_options *out) {
     if(!o.model || !*o.model || !o.tokens || !*o.tokens || !o.output || !*o.output ||
        !o.repetitions || o.repetitions>BENCH_TRIALS || o.warmups>BENCH_TRIALS-o.repetitions ||
        !o.io_workers || o.io_workers>64 || !o.context || o.context>BENCH_CONTEXT || !o.chunk || o.chunk>chunk_limit ||
-       (o.ple_on_ssd && (!o.original_gdn || o.io_workers!=16)) ||
+       (o.ple_on_ssd && (!o.original_gdn ||
+          (o.io_workers!=LIE_ROW_READ_WORKERS && o.io_workers!=LIE_ROW_READ_FALLBACK_WORKERS))) ||
        !o.outputs || o.outputs>BENCH_OUTPUT || o.outputs>=o.context || !o.users || o.users>BENCH_USERS ||
        (o.kv_bits!=4 && o.kv_bits!=8 && o.kv_bits!=16) || !o.timeout || o.timeout>7200 || (!o.plan_only && !o.budget) ||
        (share_requested && o.original_gdn!=2) ||
@@ -733,9 +737,11 @@ static int execute(const struct bench_options *o,lie_qwen_model_weights *host,co
 #endif
     fprintf(out,",\"cache_policy\":\"%s\",\"cache_initial_positions\":%u,\"cache_growth_positions\":%u,\"cache_admission_extra_positions\":%u",o->original_gdn==3?"original-full-state":o->original_gdn?"native-dynamic":"fixed",o->original_gdn==3?p.cache_capacity:o->original_gdn && p.cache_capacity>256?256:p.cache_capacity,o->original_gdn && o->original_gdn!=3?8192:0,o->original_gdn && o->original_gdn!=3?8:0);
     fprintf(out,",\"memory_policy\":\"%s\",\"compute_queue\":\"%s\",\"memory_metadata_bytes\":%"PRIu64,o->original_gdn?"shared-native-pool":"private-arenas",o->original_gdn?"shared-ordered":"private-per-session",p.memory_metadata);
-    fprintf(out,",\"ple_flow\":\"%s\",\"future_io_queues\":%u,\"future_io_workers\":%u,\"future_io_worker_stack_bytes\":%"PRIu64",\"gather_pool_workers\":%u,\"gather_pool_worker_stack_bytes\":%"PRIu64",\"direct_io_workers\":%u,\"future_host_bytes\":%"PRIu64",\"future_queue_bytes\":%"PRIu64,
+    uint32_t gather_workers=o->io_workers;
+    uint32_t gather_helpers=p.pipeline_sizes.background_workers-p.pipeline_sizes.tables;
+    fprintf(out,",\"ple_flow\":\"%s\",\"future_io_queues\":%u,\"future_io_workers\":%u,\"future_io_worker_stack_bytes\":%"PRIu64",\"gather_pool_workers\":%u,\"gather_pool_helper_threads\":%u,\"gather_pool_worker_stack_bytes\":%"PRIu64",\"direct_io_workers\":%u,\"future_host_bytes\":%"PRIu64",\"future_queue_bytes\":%"PRIu64,
             o->original_gdn?(o->ple_future?"original-read-ahead":"asynchronous-current-window"):"current-window",p.pipeline_sizes.tables,p.pipeline_sizes.tables,(uint64_t)p.pipeline_sizes.tables*LIE_IO_WORKER_STACK_BYTES,
-            p.pipeline_sizes.tables*o->io_workers,(uint64_t)p.pipeline_sizes.tables*o->io_workers*LIE_IO_WORKER_STACK_BYTES,p.io.workers,p.pipeline_sizes.own_host_bytes,p.pipeline_sizes.queue_bytes);
+            gather_workers,gather_helpers,(uint64_t)gather_helpers*LIE_IO_WORKER_STACK_BYTES,p.io.workers,p.pipeline_sizes.own_host_bytes,p.pipeline_sizes.queue_bytes);
     if(o->resident)fprintf(out,",\"warmups\":%u,\"repetitions\":%u,\"state_policy\":\"%s\"",o->warmups,o->repetitions,o->original_gdn==3?"original-serial-engine":o->original_gdn==2?"shared-original-slots":o->original_gdn?"reusable-slot-per-user":"fresh-session-per-trial");
     fputs("}\n",out);
 #ifdef LIE_CUDA_NATIVE_WEIGHT_LOADING
@@ -943,11 +949,15 @@ cleanup:
     if(pipeline) {
         lie_qwen_ple_pipeline_state ps;r=lie_qwen_ple_pipeline_snapshot(pipeline,&ps,&error);
         if(r!=LIE_OK) { diagnostic("PLE pipeline snapshot",r,&error);return 4; }
-        uint32_t threads=0;
+        uint32_t threads=0,ssd_pool_counted=0;
         for(uint32_t i=0;i<p.pipeline_sizes.tables;++i) {
-            lie_io_pool_state pool;r=lie_qwen_ple_pipeline_gather_snapshot(pipeline,i,&pool,&error);if(r!=LIE_OK)return 4;threads+=pool.threads_started;
+            lie_io_pool_state pool;r=lie_qwen_ple_pipeline_gather_snapshot(pipeline,i,&pool,&error);if(r!=LIE_OK)return 4;
+            if(lie_qwen_ple_pipeline_table_storage(pipeline,i)==LIE_QWEN_PLE_SSD) {
+                if(!ssd_pool_counted)threads+=pool.threads_started;
+                ssd_pool_counted=1;
+            } else threads+=pool.threads_started;
         }
-        fprintf(out,"{\"event\":\"ple_gather_workers\",\"started\":%u,\"maximum\":%u,\"direct_workers\":%u,\"future_workers\":%u}\n",threads,p.pipeline_sizes.tables*o->io_workers,p.io.workers,p.pipeline_sizes.tables);
+        fprintf(out,"{\"event\":\"ple_gather_workers\",\"started\":%u,\"maximum\":%u,\"participants_per_pool\":%u,\"direct_workers\":%u,\"future_workers\":%u}\n",threads,gather_helpers,gather_workers,p.io.workers,p.pipeline_sizes.tables);
         fprintf(out,"{\"event\":\"ple_read_ahead\",\"submitted\":%"PRIu64",\"hits\":%"PRIu64",\"misses\":%"PRIu64",\"duplicates\":%"PRIu64",\"evicted\":%"PRIu64",\"source_bytes\":%"PRIu64",\"staged_bytes\":%"PRIu64"}\n",ps.submitted,ps.hits,ps.misses,ps.duplicates,ps.evicted,ps.source_bytes,ps.staged_bytes);
         uint64_t virtual_bytes;r=lie_qwen_ple_pipeline_mapping_snapshot(pipeline,&virtual_bytes,&error);if(r!=LIE_OK)return 4;
         fprintf(out,"{\"event\":\"%s\",\"mapped_virtual_bytes\":%"PRIu64",\"algorithm\":\"%s\",\"source_byte_scope\":\"%s\"}\n",
@@ -983,10 +993,10 @@ static void usage(void) {
           "                        TENSORFOLD_PREFILL_ROWS=256..16384 fixes rows when --chunk is omitted\n"
 #endif
           "  --seed N --temperature N --top-k N --top-p N --ignore-eos --timeout SECONDS\n"
-          "  --io-workers N        Fixed I/O workers, 1..64 (default 16); one inference owner\n"
+          "  --io-workers N        PLE gather participants, 1..64 (caller included)\n"
           "  --ple-on-ssd          SSD n-gram tables (default in original/collective/serial flows)\n"
           "  --ple-on-ram          Select mapped RAM n-gram tables instead\n"
-          "                        SSD requires 16 PLE I/O workers; KV storage and --chunk are independent\n"
+          "                        SSD accepts native 64 or fallback 16 PLE workers; KV storage is independent\n"
           "  --sampling device|host  Device default; host is an explicit comparison control\n"
           "  --mtp-depth N         Original chain depth 0..15 (default 6); 0 omits MTP weights\n"
           "  --draft-vocab default|all|N  Original subset or existing main-head vocabulary\n"

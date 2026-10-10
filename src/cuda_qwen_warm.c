@@ -65,6 +65,8 @@ lie_status lie_cuda_qwen_warm_begin(lie_cuda_qwen_collective *p,const lie_cuda_q
     for(uint32_t i=0;i<p->options.slots;++i)if(p->draft_packet && !same_profile(p->main_sampling[i],p->draft_sampling[i]))
         return fail(e,LIE_INVALID,"Original warmup requires one coherent sampling profile per Stream");
     if((uint64_t)p->options.depth+2>=p->options.capacity)return fail(e,LIE_INVALID,"Original warmup leaves no prompt/output room");
+    /* MultiDecoder.warm uses prefill_rows + WARM_TAIL + 1 (WARM_TAIL=18).
+     * Keep the final row: it creates the partial pass and interior kept cut. */
     uint64_t original=(uint64_t)p->options.prefill_rows+18+1,room=(uint64_t)p->options.capacity-p->options.depth-2;
     uint32_t n=(uint32_t)(original<room?original:room),limit;
     TRY(lie_cache_policy_output_limit(p->options.capacity,n,p->options.depth,2,&limit,e));

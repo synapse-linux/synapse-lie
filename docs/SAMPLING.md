@@ -3,8 +3,9 @@
 `lie_sampling` and `lie_sampler` select a token from a completed host vocabulary
 row. They are shared engine components with no HTTP, model-family or CUDA types.
 The library is available through `lie_core`; the [shared generator](GENERATION.md)
-connects its result to output credits and state acceptance. Production threaded
-worker/HTTP integration remains separate.
+connects its result to output credits and state acceptance. The production C
+worker now derives TensorFold's prompt seed when a stochastic request omits an
+explicit seed; direct sequence callers retain the documented entropy sentinel.
 Sampling is host postprocessing of GPU logits, not a CPU model forward.
 
 The rule follows TensorFold `engine/exact_sampling.py` at
@@ -53,8 +54,13 @@ round to `1.0` in binary64; that produces an infinite winning Gumbel score rathe
 than a hidden clamp. `lie_sampling_seed` separately streams SHA-256 over decimal
 physical IDs joined with commas, then `|` and a signed decimal salt. It returns
 the first eight digest bytes interpreted little-endian and masked to 63 bits,
-without constructing a prompt-sized string. This is a sampling seed, not a
-persisted model identity or a general cryptographic API.
+without constructing a prompt-sized string. The C worker's omitted-seed path
+uses `lie_sampling_seed_from_environment`, which applies integer
+`TENSORFOLD_SEED_SALT` (unset or blank means zero) to physical prompt IDs before
+configuring stochastic generation. Explicit seeds and greedy generation remain
+unchanged; direct sequence callers that pass `-1` still request provider
+entropy. This is a sampling seed, not a persisted model identity or a general
+cryptographic API.
 
 ## Reactive and speculative integration
 
@@ -71,12 +77,13 @@ has not yet been absorbed by the following forward. Sampling alone neither
 accepts a CUDA state window nor commits a `lie_flow` output. A poisoned or
 cancelled window has no eligible row to sample.
 
-The library currently reads a full host vocabulary row. The CUDA session's
-asynchronous BF16 last-row loan can supply it, but GPU top-k candidate extraction,
-batched verification rows and the production dispatcher remain integration work.
-OpenAI frequency/presence penalties, logit bias and returned logprobs also need
-their own shared-core processing; they are not silently added to this reference
-rule or advertised through executor ABI 2.
+The selected Qwen collective groups rows by candidate width, extracts
+`top_k+8` candidates on GPU, then applies the pinned host rule before the
+reactive caller publishes tokens. A separate direct CUDA sampler keeps the
+same margin and performs the keyed draw on GPU. The host `lie_sampler` remains
+the complete-vocabulary reference and fallback. OpenAI frequency/presence
+penalties, logit bias and returned logprobs have separate shared-core paths;
+they do not change this reference rule.
 
 ## Reference scope
 
@@ -89,16 +96,23 @@ cover empty, single/multi-block prompts, extended padding and signed salt extrem
 fixtures include both conversion endpoints.
 
 These compare the canonical host rule on complete vocabulary inputs. The
-upstream CUDA path first selects `top_k+8` candidates with `torch.topk`; a large
-tie at that truncation boundary can select a different subset. No parity with
-that GPU truncation behavior is inferred from host-rule agreement. Binary64
-transcendentals may also differ across math libraries near a decision boundary;
-the qualification proves the recorded vectors on the tested platform, not
-universal cross-platform floating-point identity or original-model quality.
+upstream CUDA path first selects `top_k+8` candidates with `torch.topk`; the
+pinned CUDA gather keeps equal-threshold inputs in input-index order. In the
+world-one text path, column order is physical token-ID order, matching the C
+tie rule before `choose_rows` sorts and trims to `top_k`. The selected
+collective uses that pinned top-k translation; the direct device sampler now
+also retains the eight-candidate margin. Binary64 transcendentals may differ
+across math libraries near a decision boundary; the qualification proves the
+recorded vectors on the tested platform, not universal cross-platform
+floating-point identity or original-model quality.
 
 Original-model generation, sampled-token comparisons, GPU candidate extraction,
 MTP verification and matched performance remain required. Fixture durations are
 not prefill/decode throughput or evidence of a reactive speedup.
+
+The 2026-10-10 worker seed-default connection is a source-only change and has
+not been built or tested. Existing qualification counts below describe the
+earlier sampler source snapshot.
 
 ## Qualification on the dedicated Spark
 

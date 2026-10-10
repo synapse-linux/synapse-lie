@@ -59,7 +59,7 @@ record = {'scope': __doc__, 'started_ns': time.time_ns(), 'supervisor': o.identi
           'gpu_model_forward': False, 'diagnostic_capture_enabled': False,
           'warmups': 1, 'repetitions': 3, 'output_tokens': 256, 'drafts': False,
           'physical_prompt_tokens': 131072, 'context_capacity': 262144,
-          'chunk_limit': 2048, 'kv_bits': 8, 'concurrency': 1, 'native_io_workers': 16,
+          'chunk_limit': 2048, 'kv_bits': 8, 'concurrency': 1, 'native_io_workers': 64,
           'temperature': 0, 'top_k': 20, 'top_p': .95, 'seed': 1234,
           'serial_arm_order': ['native', 'original-v061'],
           'history_control': 'Matched resident trials; filesystem and thermal history not randomized'}
@@ -175,7 +175,7 @@ try:
     native = [str(executable), '--model', str(MODEL), '--tokens', str(OUT / 'prompt.tokens'),
               '--output', str(OUT / 'native.jsonl'), '--gdn-flow', 'original', '--context', '262144',
               '--chunk', '2048', '--output-tokens', '256', '--concurrency', '1', '--kv-bits', '8',
-              '--io-workers', '16', '--memory-budget-mib', '112640', '--timeout', '1800',
+              '--io-workers', '64', '--memory-budget-mib', '112640', '--timeout', '1800',
               '--warmups', '1', '--repetitions', '3', '--temperature', '0', '--top-k', '20',
               '--top-p', '.95', '--seed', '1234', '--sampling', 'device']
     upstream = ['python3', '-B', str(COMPILED / 'tools/tensorfold-path-bench.py'),

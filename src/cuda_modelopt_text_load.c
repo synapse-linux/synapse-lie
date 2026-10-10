@@ -45,7 +45,12 @@ lie_status lie_cuda_modelopt_text_load(lie_cuda_qwen_weight_prepare *scope,
             const lie_qwen_modelopt_ple_view *ple=lie_qwen_modelopt_text_weights_ple(host,ordinal);
             s=lie_cuda_qwen_modelopt_ple_check(scope,ple,e);if(s!=LIE_OK)goto failed;
             s=phase(control,LIE_MODELOPT_LOAD_PLE_MAP,ordinal,e);if(s!=LIE_OK)goto failed;
-            s=lie_cuda_qwen_modelopt_ple_scale(scope,ple,0,out->ple_scale+ordinal,e);if(s!=LIE_OK)goto failed;
+            /* ModelOpt stage_ple_rows materializes FP8/NVFP4 tables as BF16
+             * rows on HOST, including their global table scale. The pinned
+             * glue.ple_embed_bf16 has no scale argument, so the device embed
+             * always receives identity scale. The mapped PLE table owner
+             * reads/applies the source scalar while constructing its table. */
+            out->ple_scale[ordinal]=1.f;
             out->ple_scale_2[ordinal]=1.f;
             if(ple->kind==LIE_QWEN_PLE_NVFP4) {
                 s=lie_cuda_qwen_modelopt_ple_scale(scope,ple,1,out->ple_scale_2+ordinal,e);

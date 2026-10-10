@@ -7,10 +7,10 @@ static lie_status fail(lie_error *e,const char *m) { if(e)snprintf(e->message,si
 lie_status lie_cuda_sampling_plan(uint32_t vocab,lie_cuda_sampling_sizes *out,lie_error *e) {
     if(!vocab || vocab>INT32_MAX || !out)return fail(e,"Invalid CUDA sampling vocabulary");
     uint32_t tiles=(vocab+1023u)/1024u;
-    /* Each tile uses 516 bytes, so odd tile counts need tail padding before
+    /* Each tile uses 580 bytes, so odd tile counts need tail padding before
      * another request's scratch. Kernels retain their original tile offsets;
      * only workspace extent is rounded to the required 8-byte alignment. */
-    uint64_t scratch=(uint64_t)tiles*(LIE_CUDA_SAMPLING_TOP_K*8u+4u);
+    uint64_t scratch=(uint64_t)tiles*(LIE_CUDA_SAMPLING_CANDIDATES*8u+4u);
     scratch=(scratch+7u)&~UINT64_C(7);
     *out=(lie_cuda_sampling_sizes){scratch,sizeof(lie_cuda_sampling_result),tiles};return LIE_OK;
 }

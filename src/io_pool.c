@@ -9,6 +9,7 @@ enum { WORKERS=64, BATCHES=2, ITEMS=64 };
 typedef struct { lie_status status;lie_error error; } item_result;
 typedef struct {
     lie_io_item run;void *context;uint32_t count,done,active;
+    uint32_t aborted;item_result first_error;
     item_result *results;
 } batch;
 typedef struct { uint32_t batch,item; } job;
@@ -18,11 +19,40 @@ struct lie_io_pool {
     lie_wake *notice;lie_io_batch provider;batch batches[BATCHES];job *jobs;
     size_t storage_bytes;uint32_t max_items,queue_capacity;
     uint32_t workers,started,done,joined,head,queued,running,active,stopping,failed;
-    uint64_t idle_credits;
     unsigned char storage[];
 };
 static _Thread_local lie_io_pool *executing;
 static lie_status fail(lie_error *e,lie_status r,const char *s) { if(e)snprintf(e->message,sizeof(e->message),"%s",s);return r; }
+static item_result invoke(lie_io_item run,void *arg,uint32_t index) {
+    item_result result={0};
+    result.status=run(arg,index,&result.error);
+    result.error.message[sizeof(result.error.message)-1]=0;
+    if((unsigned)result.status>(unsigned)LIE_RESOURCE_LIMIT) {
+        result.status=LIE_BACKEND_FAILED;
+        fail(&result.error,result.status,"Invalid shared gather item status");
+    }
+    return result;
+}
+/* Every batch participant, including its caller, claims from the same FIFO.
+ * The callback body is one read run; after it returns the participant can
+ * claim another run, matching the upstream caller-plus-helper work loop. */
+static int claim_locked(lie_io_pool *p,job *out,lie_io_item *run,void **arg) {
+    while(p->queued) {
+        if(p->running>=p->workers)return 0;
+        *out=p->jobs[p->head];p->head=(p->head+1)%p->queue_capacity;--p->queued;
+        batch *b=&p->batches[out->batch];
+        if(b->aborted) { ++b->done;continue; }
+        ++p->running;*run=b->run;*arg=b->context;return 1;
+    }
+    return 0;
+}
+static void execute(lie_io_pool *p,job j,lie_io_item run,void *arg) {
+    item_result result=invoke(run,arg,j.item);
+    pthread_mutex_lock(&p->mutex);batch *b=&p->batches[j.batch];b->results[j.item]=result;
+    if(result.status!=LIE_OK && !b->aborted) { b->aborted=1;b->first_error=result; }
+    ++b->done;--p->running;
+    pthread_cond_broadcast(&p->changed);pthread_mutex_unlock(&p->mutex);
+}
 static lie_status owner(lie_io_pool *p,lie_error *e) {
     if(!p)return fail(e,LIE_INVALID,"Missing shared I/O gather pool");
     return pthread_equal(p->owner,pthread_self())?LIE_OK:fail(e,LIE_WRONG_OWNER,"I/O gather pool belongs to another creator");
@@ -36,13 +66,11 @@ static void *work(void *context) {
             }
             pthread_cond_wait(&p->work,&p->mutex);continue;
         }
-        job j=p->jobs[p->head];p->head=(p->head+1)%p->queue_capacity;--p->queued;++p->running;
-        batch *b=&p->batches[j.batch];lie_io_item run=b->run;void *arg=b->context;
-        pthread_mutex_unlock(&p->mutex);lie_error e={0};lie_status r=run(arg,j.item,&e);e.message[sizeof(e.message)-1]=0;
-        if((unsigned)r>(unsigned)LIE_RESOURCE_LIMIT) { r=LIE_BACKEND_FAILED;fail(&e,r,"Invalid shared gather item status"); }
-        pthread_mutex_lock(&p->mutex);b->results[j.item]=(item_result){r,e};++b->done;--p->running;
-        if(p->idle_credits!=UINT64_MAX)++p->idle_credits;
-        pthread_cond_broadcast(&p->changed);
+        while(p->queued && p->running>=p->workers)pthread_cond_wait(&p->changed,&p->mutex);
+        if(!p->queued)continue;
+        job j;lie_io_item run;void *arg;
+        if(!claim_locked(p,&j,&run,&arg))continue;
+        pthread_mutex_unlock(&p->mutex);execute(p,j,run,arg);pthread_mutex_lock(&p->mutex);
     }
 }
 static lie_status dispatch(void *context,uint32_t count,lie_io_item run,void *arg,lie_error *e) {
@@ -54,27 +82,44 @@ static lie_status dispatch(void *context,uint32_t count,lie_io_item run,void *ar
     if(p->stopping || p->failed) { pthread_mutex_unlock(&p->mutex);return fail(e,LIE_BACKEND_FAILED,"Shared I/O gather pool is stopped"); }
     uint32_t index=0;while(index<BATCHES && p->batches[index].active)++index;
     if(index==BATCHES) { pthread_mutex_unlock(&p->mutex);return fail(e,LIE_RESOURCE_LIMIT,"Shared I/O gather batch slots are occupied"); }
-    batch *b=&p->batches[index];*b=(batch){.run=run,.context=arg,.count=count,.active=1,.results=b->results};++p->active;
-    pthread_mutex_unlock(&p->mutex);
-    for(uint32_t i=0;i<count;++i) {
-        pthread_mutex_lock(&p->mutex);lie_status refusal=LIE_OK;
-        if(p->stopping || p->failed)refusal=LIE_BACKEND_FAILED;
-        else if(p->idle_credits)--p->idle_credits;
-        else if(p->started<p->workers) {
-            if(pthread_create(&p->threads[p->started],&p->attr,work,p)) { p->failed=1;refusal=LIE_BACKEND_FAILED; }
-            else ++p->started;
+    /* TensorFold grows the helper set before publishing a read batch. Keep
+     * these workers behind the mutex until every required helper exists and
+     * every item is queued, so the first pread cannot start during startup. */
+    uint32_t needed=count<p->workers?count:p->workers;
+    uint32_t helpers=needed?needed-1:0;
+    while(p->started<helpers) {
+        if(pthread_create(&p->threads[p->started],&p->attr,work,p)) {
+            p->failed=1;pthread_mutex_unlock(&p->mutex);
+            return fail(e,LIE_BACKEND_FAILED,"Shared gather worker creation failed before batch publication");
         }
-        if(refusal!=LIE_OK) {
-            for(uint32_t k=i;k<count;++k) { b->results[k].status=refusal;fail(&b->results[k].error,refusal,"Shared gather worker creation or submission failed");++b->done; }
-            pthread_cond_broadcast(&p->changed);pthread_mutex_unlock(&p->mutex);break;
-        }
-        if(p->queued>=p->queue_capacity)abort(); /* Both admitted batches fit the planned ring. */
-        p->jobs[(p->head+p->queued)%p->queue_capacity]=(job){index,i};++p->queued;
-        pthread_cond_signal(&p->work);pthread_mutex_unlock(&p->mutex);
+        ++p->started;
     }
+    batch *b=&p->batches[index];*b=(batch){.run=run,.context=arg,.count=count,.active=1,.results=b->results};++p->active;
+    /* The configured count is participating threads, including this caller.
+     * Publish the complete run list before waking helpers. Caller and
+     * persistent helpers then race for every item; no participant is pinned
+     * to a single row while other run sizes differ. */
+    for(uint32_t i=0;i<count;++i) {
+        if(p->queued>=p->queue_capacity)abort();
+        p->jobs[(p->head+p->queued)%p->queue_capacity]=(job){index,i};++p->queued;
+    }
+    pthread_cond_broadcast(&p->work);
+    pthread_mutex_unlock(&p->mutex);
+    /* Match the native reader's caller-side work loop. The dispatcher keeps
+     * claiming queued runs until they are all claimed; helper threads use the
+     * same queue and the shared running limit includes this caller. */
+    lie_io_pool *previous=executing;executing=p;
+    for(;;) {
+        pthread_mutex_lock(&p->mutex);
+        while(p->queued && p->running>=p->workers)pthread_cond_wait(&p->changed,&p->mutex);
+        job j;lie_io_item item_run;void *item_arg;
+        if(!claim_locked(p,&j,&item_run,&item_arg)) { pthread_mutex_unlock(&p->mutex);break; }
+        pthread_mutex_unlock(&p->mutex);execute(p,j,item_run,item_arg);
+    }
+    executing=previous;
     pthread_mutex_lock(&p->mutex);while(b->done<count)pthread_cond_wait(&p->changed,&p->mutex);
-    lie_status result=LIE_OK;
-    for(uint32_t i=0;i<count;++i)if(b->results[i].status!=LIE_OK) { result=b->results[i].status;if(e)*e=b->results[i].error;break; }
+    lie_status result=b->aborted?b->first_error.status:LIE_OK;
+    if(b->aborted && e)*e=b->first_error.error;
     b->active=0;b->context=NULL;b->run=NULL;--p->active;pthread_mutex_unlock(&p->mutex);return result;
 }
 lie_status lie_io_pool_plan_sized(const lie_io_pool_options *o,uint32_t max_items,size_t *out,lie_error *e) {
@@ -109,7 +154,7 @@ lie_status lie_io_pool_create(const lie_io_pool_options *o,lie_wake *notice,lie_
 const lie_io_batch *lie_io_pool_batch(const lie_io_pool *p) { return p?&p->provider:NULL; }
 lie_status lie_io_pool_snapshot(lie_io_pool *p,lie_io_pool_state *out,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;if(!out)return fail(e,LIE_INVALID,"Missing shared gather snapshot");
-    pthread_mutex_lock(&p->mutex);*out=(lie_io_pool_state){p->workers,p->started,p->done,p->active,p->queued,p->running,p->stopping,p->failed,p->storage_bytes,(uint64_t)p->workers*LIE_IO_WORKER_STACK_BYTES};pthread_mutex_unlock(&p->mutex);return LIE_OK;
+    pthread_mutex_lock(&p->mutex);*out=(lie_io_pool_state){p->workers,p->started,p->done,p->active,p->queued,p->running,p->stopping,p->failed,p->storage_bytes,(uint64_t)(p->workers-1)*LIE_IO_WORKER_STACK_BYTES};pthread_mutex_unlock(&p->mutex);return LIE_OK;
 }
 lie_status lie_io_pool_stop(lie_io_pool *p,lie_error *e) {
     lie_status r=owner(p,e);if(r!=LIE_OK)return r;

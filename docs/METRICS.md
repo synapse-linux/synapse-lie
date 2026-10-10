@@ -836,9 +836,12 @@ layout is changed.
 Original-cycle bench planning now reports `ple_flow`, `future_io_queues`,
 `future_io_workers`, `future_io_worker_stack_bytes`, `future_host_bytes` and
 `future_queue_bytes`. One future worker per table is separate from lazy shared
-`gather_pool_workers`/`gather_pool_worker_stack_bytes` and direct `io_workers`/
-`direct_io_workers`. Maximum explicit I/O workers are T×(W+1)+1 for T model
-tables and W configured gather workers; the inference owner remains separate.
+gather helpers and the direct `io_workers`/`direct_io_workers` queue.
+`gather_pool_workers` is the per-pool participant ceiling, including the future
+caller; `gather_pool_helper_threads` and `gather_pool_worker_stack_bytes` report
+the aggregate helper count and stack budget. For the single-table SSD profile,
+64 participants mean one future caller plus at most 63 helpers. The inference
+owner remains separate.
 `ple_gather_workers` reports actually started lazy workers versus the maximum.
 Pipeline buffers/queues/stacks are charged once per model, with existing
 per-session pinned current staging and IDs still charged per session.

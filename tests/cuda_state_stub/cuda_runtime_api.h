@@ -10,6 +10,7 @@ typedef int cudaError_t;
 #define cudaStreamPerThread ((cudaStream_t)2)
 enum { cudaSuccess=0,cudaErrorUnknown=1,cudaErrorNotReady=2,cudaErrorMemoryAllocation=3,cudaStreamNonBlocking=1,cudaEventDisableTiming=2,
        cudaMemcpyHostToDevice=1,cudaMemcpyDeviceToHost=2,cudaMemcpyDeviceToDevice=3,cudaDevAttrIntegrated=5 };
+enum cudaStreamCaptureMode { cudaStreamCaptureModeGlobal=0,cudaStreamCaptureModeThreadLocal=1,cudaStreamCaptureModeRelaxed=2 };
 cudaError_t cudaMemGetInfo(size_t *,size_t *);
 cudaError_t cudaDeviceGetAttribute(int *,int,int);
 cudaError_t cudaGetDevice(int *);
@@ -21,7 +22,9 @@ cudaError_t cudaStreamDestroy(cudaStream_t);
 cudaError_t cudaEventCreateWithFlags(cudaEvent_t *,unsigned);
 cudaError_t cudaEventRecord(cudaEvent_t,cudaStream_t);
 cudaError_t cudaEventQuery(cudaEvent_t);
+cudaError_t cudaEventSynchronize(cudaEvent_t);
 cudaError_t cudaEventDestroy(cudaEvent_t);
+cudaError_t cudaThreadExchangeStreamCaptureMode(enum cudaStreamCaptureMode *);
 cudaError_t cudaMalloc(void **,size_t);
 cudaError_t cudaMallocHost(void **,size_t);
 cudaError_t cudaFree(void *);

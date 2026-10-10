@@ -12,6 +12,8 @@
 #include "lie/qwen_ple_host.h"
 #include "lie/row_read.h"
 #include "qwen_weight_names.h"
+#include <errno.h>
+#include <limits.h>
 #include <pthread.h>
 #include <float.h>
 #include <math.h>
@@ -795,7 +797,20 @@ lie_status lie_qwen_ple_ssd_gather_layout(const lie_qwen_ple_ssd *s,uint32_t cou
 static lie_status ssd_read(void *context,uint32_t group,uint64_t offset,void *out,size_t bytes,lie_error *e) {
     const lie_qwen_ple_ssd *s=context;
     if(group>=s->groups)return fail(e,LIE_INVALID,"SSD read group is outside binding");
-    return lie_weight_source_read_fd(s->files+group,s->fds[group],offset,out,bytes,e);
+    const lie_weight_source *source=s->files+group;
+    if(offset>source->bytes || bytes>source->bytes-offset || (!out && bytes))
+        return fail(e,LIE_INVALID,"SSD checkpoint read exceeds its source extent");
+    uint64_t at=source->offset+offset;unsigned char *dst=out;
+    while(bytes) {
+        size_t count=bytes>(size_t)SSIZE_MAX?(size_t)SSIZE_MAX:bytes;
+        if(at>(uint64_t)INT64_MAX || count>(uint64_t)INT64_MAX-at)
+            return fail(e,LIE_INVALID,"SSD checkpoint read offset overflows");
+        ssize_t n=pread(s->fds[group],dst,count,(off_t)at);
+        if(n<0 && errno==EINTR)continue;
+        if(n<=0)return fail(e,LIE_BACKEND_FAILED,n==0?"SSD checkpoint short read":"SSD checkpoint read failed");
+        dst+=(size_t)n;bytes-=(size_t)n;at+=(uint64_t)n;
+    }
+    return LIE_OK;
 }
 lie_status lie_qwen_ple_ssd_gather(const lie_qwen_ple_ssd *s,const uint64_t *ids,uint32_t count,
     void *out,size_t bytes,void *scratch,size_t scratch_bytes,lie_affine4_gather_stats *stats,const lie_io_batch *io,lie_error *e) {
@@ -814,6 +829,10 @@ lie_status lie_qwen_ple_ssd_gather(const lie_qwen_ple_ssd *s,const uint64_t *ids
         for(unsigned j=0;j<i;++j)if(overlaps(ptrs[i],extents[i],ptrs[j],extents[j]))return fail(e,LIE_INVALID,"SSD PLE spans overlap");
     }
     for(uint32_t i=0;i<count;++i)if(ids[i]>=w->layout.table_rows)return fail(e,LIE_INVALID,"SSD PLE row is outside table");
+    /* The pinned native reader checks the batch around its parallel preads,
+     * not once per run. Keep file identity checks at gather boundaries so the
+     * up-to-64 workers spend their time on I/O rather than repeated fstat. */
+    for(uint32_t g=0;g<s->groups;++g) {r=lie_weight_source_check(s->files+g,e);if(r!=LIE_OK)return r;}
     lie_row_ref *refs=scratch;
     for(uint32_t i=0;i<count;++i) {
         uint32_t lo=0,hi=w->shards;

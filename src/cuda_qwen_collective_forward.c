@@ -474,11 +474,22 @@ lie_status lie_qcol_mtp_compute(lie_cuda_qwen_collective *p,lie_qcol_batch *b,ui
 }
 static lie_status commit_role(lie_cuda_qwen_collective *p,unsigned role,lie_error *e) {
     lie_qcol_batch *b=p->batch+role;
-        for(uint32_t i=0;i<b->count;++i) {lie_qcol_segment s=b->segments[i];
-            if(p->c->ple_count) {uint32_t wide=p->c->hidden*p->c->hc_streams;
-                TRY(shift_one(p,b,s.slot,p->view.layout->state.linear_layers,sub(tensor(b,LIE_QWB_PLE_NROW),(uint64_t)s.at*wide*2,(uint64_t)s.rows*wide*2),s.rows,wide,(p->c->ple_kernel-1)*p->c->ngram_size,wide,e));}
-            TRY(lie_qcol_fill(p->view.states[s.slot].pos,p->positions[s.slot]+(uint32_t)p->kept[s.slot],4,p->stream,e));
+    for(uint32_t i=0;i<b->count;++i) {
+        lie_qcol_segment s=b->segments[i];
+        if(s.slot>=p->options.slots)return LIE_INVALID;
+        int32_t accepted=p->kept[s.slot];
+        if(accepted<=0 || (uint32_t)accepted>s.rows || (role && (uint32_t)accepted!=s.rows))return LIE_INVALID;
+    }
+    for(uint32_t i=0;i<b->count;++i) {
+        lie_qcol_segment s=b->segments[i];uint32_t keep=(uint32_t)p->kept[s.slot];
+        if(p->c->ple_count) {
+            uint32_t wide=p->c->hidden*p->c->hc_streams;
+            TRY(shift_one(p,b,s.slot,p->view.layout->state.linear_layers,
+                sub(tensor(b,LIE_QWB_PLE_NROW),(uint64_t)s.at*wide*2,(uint64_t)keep*wide*2),
+                keep,wide,(p->c->ple_kernel-1)*p->c->ngram_size,wide,e));
         }
+        TRY(lie_qcol_fill(p->view.states[s.slot].pos,p->positions[s.slot]+keep,4,p->stream,e));
+    }
     return LIE_OK;
 }
 lie_status lie_qcol_commit_prompt(lie_cuda_qwen_collective *p,lie_error *e) {

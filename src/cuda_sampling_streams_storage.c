@@ -187,20 +187,19 @@ lie_status lie_cuda_sampling_streams_create(lie_cuda_memory *memory,lie_cuda_com
        !o->max_stream_rows || o->max_stream_rows>65535 || !o->max_rows || o->max_rows>65535 || o->max_stream_rows>o->max_rows ||
        !o->vocabulary || o->vocabulary>INT32_MAX || (uint64_t)o->slots*sizeof(*o->sampling)>UINTPTR_MAX-(uintptr_t)o->sampling)
         return fail(e,LIE_INVALID,"Invalid original stream sampling admission");
-    lie_draft_sampling copied[LIE_DRAFT_MAX_SLOTS];uint32_t counts[LIE_DRAFT_MAX_SLOTS],caps[LIE_DRAFT_MAX_SLOTS]={0},groups=0,nucleus=0;
+    lie_draft_sampling copied[LIE_DRAFT_MAX_SLOTS];uint32_t counts[LIE_DRAFT_MAX_SLOTS],caps[LIE_DRAFT_MAX_SLOTS]={0},groups=0;
     for(uint32_t i=0;i<o->slots;++i) {
         copied[i]=o->sampling[i];const lie_draft_sampling *s=copied+i;
         if(s->present>1 || (s->present && (!isfinite(s->options.temperature) || !isfinite(s->options.top_p) || s->options.top_p<0 || s->options.top_p>1 ||
            !isfinite(s->min_p) || s->min_p<0)))return fail(e,LIE_INVALID,"Invalid original stream sampling policy");
         int greedy=!s->present || s->options.temperature<=0;
-        if(!greedy && !s->options.top_k){nucleus=1;continue;}
-        uint64_t k=greedy?0:(uint64_t)s->options.top_k+8;uint32_t count=k>o->vocabulary?o->vocabulary:(uint32_t)k,g=0;
+        uint64_t k=greedy?0:(!s->options.top_k?o->vocabulary:(uint64_t)s->options.top_k+8);
+        uint32_t count=k>o->vocabulary?o->vocabulary:(uint32_t)k,g=0;
         while(g<groups && counts[g]!=count)++g;
         if(g==groups)counts[groups++]=count;
         caps[g]+=o->max_stream_rows;if(caps[g]>o->max_rows)caps[g]=o->max_rows;
     }
     uint64_t metadata=sizeof(lie_cuda_sampling_streams)+(uint64_t)o->max_rows*12+(uint64_t)o->max_stream_rows*sizeof(lie_nucleus_pick);
-    if(nucleus)metadata+=(uint64_t)o->max_stream_rows*sizeof(lie_ss_nucleus_sdk);
     for(uint32_t g=0;g<groups;++g)if(counts[g] && counts[g]<o->vocabulary)metadata+=(uint64_t)caps[g]*sizeof(lie_cuda_topk_scan_plan);
     if(metadata>SIZE_MAX || metadata>o->metadata_budget_bytes)return fail(e,LIE_RESOURCE_LIMIT,"Sampling control metadata exceeds admission budget");
     int device;TRY(result(cudaGetDevice(&device),e));
@@ -210,11 +209,10 @@ lie_status lie_cuda_sampling_streams_create(lie_cuda_memory *memory,lie_cuda_com
     if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate original stream sampling owner");
     *out=p;p->owner=pthread_self();p->device=device;p->memory=memory;p->completion=completion;p->options=*o;p->options.sampling=p->sampling;
     memcpy(p->sampling,copied,(size_t)o->slots*sizeof(*copied));p->status.phase=LIE_SAMPLE_STREAMS_FAILED;
-    p->sizes=(lie_cuda_sampling_streams_sizes){.metadata_bytes=metadata,.slots=o->slots,.max_stream_rows=o->max_stream_rows,.max_rows=o->max_rows,.vocabulary=o->vocabulary,.groups=groups,.nucleus=nucleus};
+    p->sizes=(lie_cuda_sampling_streams_sizes){.metadata_bytes=metadata,.slots=o->slots,.max_stream_rows=o->max_stream_rows,.max_rows=o->max_rows,.vocabulary=o->vocabulary,.groups=groups};
     char *at=(char *)(p+1);p->positions=(uint64_t *)at;at+=(uint64_t)o->max_rows*8;
     /* Keep the following pointer-bearing SDK arrays naturally aligned. */
     p->nucleus_picks=(lie_nucleus_pick *)at;at+=(uint64_t)o->max_stream_rows*sizeof(lie_nucleus_pick);
-    if(nucleus){p->nucleus_sdk=(lie_ss_nucleus_sdk *)at;at+=(uint64_t)o->max_stream_rows*sizeof(lie_ss_nucleus_sdk);}
     for(uint32_t g=0;g<groups;++g) {
         p->storage[g]=(lie_ss_group_storage){counts[g],caps[g],NULL};
         if(counts[g] && counts[g]<o->vocabulary){p->storage[g].scan=(lie_cuda_topk_scan_plan *)at;at+=(uint64_t)caps[g]*sizeof(lie_cuda_topk_scan_plan);}

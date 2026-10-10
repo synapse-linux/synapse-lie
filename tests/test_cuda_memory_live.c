@@ -17,6 +17,12 @@ static void reset_trace(void) { used=0;trace[0]=0; }
 cudaError_t cudaGetDevice(int *out) { call('D');*out=device;return cudaSuccess; }
 const char *cudaGetErrorString(cudaError_t code) { (void)code;return "Injected memory query failure"; }
 cudaError_t cudaGetLastError(void) { return cudaSuccess; }
+cudaError_t cudaThreadExchangeStreamCaptureMode(enum cudaStreamCaptureMode *mode) { (void)mode;return cudaSuccess; }
+cudaError_t cudaEventSynchronize(cudaEvent_t event) { (void)event;return cudaSuccess; }
+cudaError_t cudaEventCreateWithFlags(cudaEvent_t *out,unsigned flags) { assert(out && flags==cudaEventDisableTiming);*out=(cudaEvent_t)(uintptr_t)0x2000;++events;return cudaSuccess; }
+cudaError_t cudaEventRecord(cudaEvent_t event,cudaStream_t stream) { assert(event==(cudaEvent_t)(uintptr_t)0x2000 && stream==(cudaStream_t)(uintptr_t)0x1000);return cudaSuccess; }
+cudaError_t cudaEventQuery(cudaEvent_t event) { assert(event==(cudaEvent_t)(uintptr_t)0x2000);return cudaSuccess; }
+cudaError_t cudaEventDestroy(cudaEvent_t event) { assert(event==(cudaEvent_t)(uintptr_t)0x2000 && events);--events;return cudaSuccess; }
 cudaError_t cudaMemGetInfo(size_t *free_out,size_t *total) { call('M');if(fail_mem)return cudaErrorUnknown;*free_out=(size_t)free_bytes;*total=(size_t)total_bytes;return cudaSuccess; }
 cudaError_t cudaDeviceGetAttribute(int *out,int attr,int index) { call('I');assert(attr==cudaDevAttrIntegrated && index==0);if(fail_property)return cudaErrorUnknown;*out=integrated;return cudaSuccess; }
 lie_status __wrap_lie_memory_live_read_host(uint64_t *total,uint64_t *available,uint32_t *known,lie_error *e) {

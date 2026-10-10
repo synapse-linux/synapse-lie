@@ -19,8 +19,8 @@ typedef struct {
     uint64_t graph_captures,prefill_chunks,metadata_bytes;
 } lie_cuda_qwen_serial_prompt_warm_status;
 /* Original constructor order: optional Graphs.warm(depth+1), then warm(e):
- * zeros[min(prefill_rows+18+1,capacity)], keep=max(1,len-1), actual prefill/MTP,
- * absent/greedy first sample, drop kept and reset. Owns temporary concrete
+ * zeros[min(prefill_rows+18+1,capacity)], keep_at=max(1,rows-1), prefill/MTP,
+ * absent/greedy first sample, kept release, then reset. Owns temporary concrete
  * prefill/sampler handles; no request grammar/logprobs/cache/decode/profile.
  * No added thread/queue/event or CPU neural forward. Partial failures retain
  * this closable owner and every admitted family reservation. */

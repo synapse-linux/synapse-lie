@@ -90,8 +90,10 @@ remain assigned to the other fork.
 
 The [native PLE read pool](DGX-PLE-POOL.md) now ports the recipe's read
 parallelism into the shared C17 runtime, with bounded scratch and complete
-retirement. Original 8K output IDs match at 1/16/64 workers; default16 observes
-1983.58 prefill / 26.95 decode token/s versus the serial control's 1781.33/21.75.
+retirement. Original 8K output IDs match at 1/16/64 workers; the historical
+16-worker arm observes 1983.58 prefill / 26.95 decode token/s versus the serial
+control's 1781.33/21.75. New native SSD comparisons select 64 to match the
+source configuration.
 The OS/CUDA trace confirms parallel preads and overlap; this remains a single
 comparison, with target parity open. Next-chunk read-ahead, remaining fused
 numerics, native GPU batching and production shared-client binding remain work.

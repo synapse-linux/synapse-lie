@@ -20,6 +20,7 @@ CONTROLLERS += ('collect-gdn-prefill.py', 'run-gdn-prefill-state-logits.py', 'ru
 CONTROLLERS += ('run-gdn-io-build.py',)
 CONTROLLERS += ('run-gdn-multi-qualification.py', 'collect-gdn-multi.py')
 CONTROLLERS += ('run-gdn-cycle-build.py', 'run-window-shift-qualification.py')
+CONTROLLERS += ('run-current-performance.py',)
 CONTROLLERS += ('collect-window-shift.py',)
 CONTROLLERS += ('run-gdn-cycle-qualification.py',)
 CONTROLLERS += ('run-cuda-event-observer.py', 'run-qwen-cycle-model-build.py', 'run-qwen-cycle-model-parity.py', 'run-qwen-cycle-performance.py', 'run-qwen-cycle-model-cpu.py', 'run-gdn-cycle-partitions.py')
@@ -33,6 +34,7 @@ CONTROLLERS += ('run-qwen-dynamic-build.py', 'run-qwen-dynamic-model.py')
 CONTROLLERS += ('run-qwen-dynamic-model-r2.py',)
 CONTROLLERS += ('verify-qwen-dynamic-model.py',)
 CONTROLLERS += ('run-qwen-dynamic-head-build.py', 'run-qwen-dynamic-head-model.py', 'verify-qwen-dynamic-head-model.py', 'run-qwen-dynamic-head-model-r2.py', 'run-qwen-dynamic-head-model-r3.py', 'verify-qwen-dynamic-head-model-r2.py')
+ADAPTER_FILES=('adapters/tensorfold/lie_tensorfold_path.py', 'adapters/tensorfold/profile-v061.json')
 
 # Data arrives as JSON on stdin, never as code or interpolated shell text.
 REMOTE=r'''
@@ -60,14 +62,15 @@ if action=='status':
             'recorded_exit_code':current['exit_code'],'ended_ns':current.get('ended_ns'),'errors':current['errors'],
             'arms':[{'name':v['name'],'exit_code':v.get('exit_code')} for v in current['arms']]}
     if current['arms']:
-        name=owned(current['arms'][-1]['name']);start=root/name/'start.json'
+        name=owned(current['arms'][-1]['name']);job_root=root/'arms'/name;start=job_root/'start.json'
+        if not start.exists():job_root=root/name;start=job_root/'start.json'
         if start.exists():
             proof=json.loads(start.read_text());cid=proof['container']
             assert len(cid)==64 and all(c in '0123456789abcdef' for c in cid)
             inspected=subprocess.run(['docker','inspect',cid],capture_output=True,timeout=10)
             if inspected.returncode==0:
                 data=json.loads(inspected.stdout)[0]
-                assert data['Id']==cid and data['Config']['Labels'].get('org.synapse.lie.job')==str(root/name)
+                assert data['Id']==cid and data['Config']['Labels'].get('org.synapse.lie.job')==str(job_root)
                 logs=subprocess.run(['docker','logs','--tail','40',cid],capture_output=True,timeout=10)
                 raw=logs.stdout+logs.stderr;assert len(raw)<=1024*1024
                 top=subprocess.run(['docker','top',cid,'-eo','pid,ppid,etime,time,pcpu,pmem,args'],capture_output=True,timeout=10)
@@ -75,6 +78,17 @@ if action=='status':
                 packet.update(container=cid,container_state=data['State'],child=identity(proof.get('child')),
                               log_tail=raw.decode(errors='replace'),log_exit_code=logs.returncode,
                               owned_container_processes=top.stdout.decode(errors='replace'),top_exit_code=top.returncode)
+                observations=job_root/'observations.jsonl'
+                if observations.is_file() and not observations.is_symlink() and observations.stat().st_size<=16*1024*1024:
+                    lines=observations.read_text().splitlines()
+                    if lines:
+                        sample=json.loads(lines[-1]);fan=sample.get('fan') or {}
+                        packet['latest_telemetry']={'gpu_c':sample.get('gpu_c'),
+                            'gpu_utilization':sample.get('gpu_utilization'),
+                            'fan_level':fan.get('level'),'fan_maximum':fan.get('maximum'),
+                            'fan_hottest_c':fan.get('hottest_c'),
+                            'gpu_thermal_margin_c':sample.get('gpu_thermal_margin_c'),
+                            'violations':sample.get('violations')}
             else:packet['container_inspect_exit_code']=inspected.returncode
     print(json.dumps(packet))
 elif action=='download':
@@ -109,7 +123,9 @@ elif action=='upload':
     with tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as tf:
         for m in tf.getmembers():
             p=Path(m.name);assert m.isfile() and not p.is_absolute() and '..' not in p.parts and m.name not in members
-            assert m.name in ('source-manifest.json','CMakeLists.txt') or (p.parts[0] in ('tools','tests','kernels','src','include') and p.suffix in ('.py','.c','.h','.cu','.cuh'))
+            assert m.name in ('source-manifest.json','CMakeLists.txt') or \
+                   (p.parts[0] in ('tools','tests','kernels','src','include') and p.suffix in ('.py','.c','.h','.cu','.cuh')) or \
+                   m.name in ('adapters/tensorfold/lie_tensorfold_path.py','adapters/tensorfold/profile-v061.json')
             assert m.size<=1024*1024;members[m.name]=tf.extractfile(m).read()
     assert 2<=len(members)<=25
     manifest=json.loads(members['source-manifest.json']);assert set(manifest)==set(members)-{'source-manifest.json'}
@@ -122,7 +138,7 @@ elif action=='upload':
     print(json.dumps({'exit_code':0,'capsule':name,'verified_files':len(manifest)}))
 elif action=='launch':
     cap=capsule(request['capsule']);attempt=owned(request['attempt']);controller=request['controller']
-    assert controller in ('verify-qwen-dynamic-model.py', 'run-qwen-dynamic-head-build.py', 'run-qwen-dynamic-head-model.py', 'verify-qwen-dynamic-head-model.py', 'run-qwen-dynamic-head-model-r2.py', 'run-qwen-dynamic-head-model-r3.py', 'verify-qwen-dynamic-head-model-r2.py') or controller in ('run-qwen-dynamic-model-r2.py', 'run-qwen-dynamic-model.py', 'run-qwen-dynamic-build.py', 'verify-qwen-prefill-model.py', 'run-original-cache-cuda.py', 'run-qwen-prefill-sdk-repair.py', 'run-qwen-prefill-model.py', 'run-qwen-prefill-build.py', 'run-qwen-path-model.py', 'run-qwen-path-build.py', 'run-qwen-multi-graph-build.py', 'run-qwen-multi-graph-model.py') or controller in ('run-attn-multi-equal-input.py', 'run-attn-multi-build.py', 'run-output-slices-build.py', 'verify-output-slices-build.py', 'run-output-slices-model.py', 'run-qsa-selector.py', 'run-qsa-selector-sdk.py', 'run-qsa-selector-model.py', 'run-qsa-pool-window.py', 'run-qsa-pool-model.py') or controller in ('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-prefill-upmix-qualification.py','run-hc-tiled-loader.py','run-hc-check-rng.py','run-hc-prompt-qualification.py','run-hc-write-norm-qualification.py','run-deferred-flow-qualification.py','run-deferred-flow-state-logits.py','run-deferred-flow-128k-parity.py','run-hc-write-norm-state-logits.py','run-hc-write-norm-128k-parity.py','run-hc-prompt-state-logits.py','run-hc-prompt-128k-parity.py','inspect-hc-rng-source.py','run-hc-tiled-state-logits.py','run-hc-tiled-128k-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-check-rng.py','collect-hc-prompt.py','collect-hc-write-norm.py','collect-deferred-flow.py','collect-hc-tiled-loader.py','collect-hc-tiled-model.py','collect-gdn-tree.py') or controller in ('run-gdn-tree-build.py', 'run-gdn-tree-qualification.py', 'run-gdn-prefill-restore.py', 'collect-gdn-prefill.py', 'run-gdn-prefill-state-logits.py', 'run-gdn-prefill-128k-parity.py', 'collect-gdn-prefill-model.py', 'run-gdn-io-build.py', 'run-gdn-multi-qualification.py', 'collect-gdn-multi.py', 'run-gdn-cycle-build.py', 'run-window-shift-qualification.py', 'collect-window-shift.py', 'run-gdn-cycle-qualification.py', 'run-cuda-event-observer.py', 'run-qwen-cycle-model-build.py', 'run-qwen-cycle-model-parity.py', 'run-qwen-cycle-performance.py', 'run-qwen-cycle-model-cpu.py', 'run-gdn-cycle-partitions.py')
+    assert controller in ('run-current-performance.py',) or controller in ('verify-qwen-dynamic-model.py', 'run-qwen-dynamic-head-build.py', 'run-qwen-dynamic-head-model.py', 'verify-qwen-dynamic-head-model.py', 'run-qwen-dynamic-head-model-r2.py', 'run-qwen-dynamic-head-model-r3.py', 'verify-qwen-dynamic-head-model-r2.py') or controller in ('run-qwen-dynamic-model-r2.py', 'run-qwen-dynamic-model.py', 'run-qwen-dynamic-build.py', 'verify-qwen-prefill-model.py', 'run-original-cache-cuda.py', 'run-qwen-prefill-sdk-repair.py', 'run-qwen-prefill-model.py', 'run-qwen-prefill-build.py', 'run-qwen-path-model.py', 'run-qwen-path-build.py', 'run-qwen-multi-graph-build.py', 'run-qwen-multi-graph-model.py') or controller in ('run-attn-multi-equal-input.py', 'run-attn-multi-build.py', 'run-output-slices-build.py', 'verify-output-slices-build.py', 'run-output-slices-model.py', 'run-qsa-selector.py', 'run-qsa-selector-sdk.py', 'run-qsa-selector-model.py', 'run-qsa-pool-window.py', 'run-qsa-pool-model.py') or controller in ('run-qsa-prefix-capture.py','run-gdn-prefix-capture.py','run-attn-hc-prefix-capture.py','run-moe-prefix-capture.py','run-router-weights.py','run-router-qualification.py','run-router-prefix-parity.py','run-router-128k-capture.py','run-router-128k-parity.py','run-state-logits-parity.py','run-prefill-upmix-qualification.py','run-hc-tiled-loader.py','run-hc-check-rng.py','run-hc-prompt-qualification.py','run-hc-write-norm-qualification.py','run-deferred-flow-qualification.py','run-deferred-flow-state-logits.py','run-deferred-flow-128k-parity.py','run-hc-write-norm-state-logits.py','run-hc-write-norm-128k-parity.py','run-hc-prompt-state-logits.py','run-hc-prompt-128k-parity.py','inspect-hc-rng-source.py','run-hc-tiled-state-logits.py','run-hc-tiled-128k-parity.py','run-gdn-prefetch.py','collect-prefix-parity.py','collect-state-logits.py','collect-prefill-upmix.py','collect-hc-check-rng.py','collect-hc-prompt.py','collect-hc-write-norm.py','collect-deferred-flow.py','collect-hc-tiled-loader.py','collect-hc-tiled-model.py','collect-gdn-tree.py') or controller in ('run-gdn-tree-build.py', 'run-gdn-tree-qualification.py', 'run-gdn-prefill-restore.py', 'collect-gdn-prefill.py', 'run-gdn-prefill-state-logits.py', 'run-gdn-prefill-128k-parity.py', 'collect-gdn-prefill-model.py', 'run-gdn-io-build.py', 'run-gdn-multi-qualification.py', 'collect-gdn-multi.py', 'run-gdn-cycle-build.py', 'run-window-shift-qualification.py', 'collect-window-shift.py', 'run-gdn-cycle-qualification.py', 'run-cuda-event-observer.py', 'run-qwen-cycle-model-build.py', 'run-qwen-cycle-model-parity.py', 'run-qwen-cycle-performance.py', 'run-qwen-cycle-model-cpu.py', 'run-gdn-cycle-partitions.py')
     manifest=json.loads((cap/'source-manifest.json').read_text())
     for p,h in manifest.items():assert hashlib.sha256((cap/p).read_bytes()).hexdigest()==h,p
     filename='tools/tensorfold-v061/'+controller;assert filename in manifest
@@ -160,12 +176,14 @@ if a.action=='upload':
     data={}
     for relative in a.source:
         path=Path(relative)
-        if path.is_absolute() or '..' in path.parts or (relative!='CMakeLists.txt' and (path.parts[0] not in ('tools','tests','kernels','src','include') or path.suffix not in ('.py','.c','.h','.cu','.cuh'))):
+        supported = relative in ADAPTER_FILES or relative=='CMakeLists.txt' or \
+            (path.parts and path.parts[0] in ('tools','tests','kernels','src','include') and path.suffix in ('.py','.c','.h','.cu','.cuh'))
+        if path.is_absolute() or '..' in path.parts or not supported:
             p.error('Unsupported source path')
         source=(HERE/path).resolve()
         if not source.is_relative_to(HERE) or source.is_symlink():p.error('Source must belong to this worktree')
         raw=source.read_bytes()
-        if len(raw)>1024*1024 or b'SPDX-License-Identifier:' not in raw[:1024]:p.error('Expected bounded licensed source')
+        if len(raw)>1024*1024 or (relative!='adapters/tensorfold/profile-v061.json' and b'SPDX-License-Identifier:' not in raw[:1024]):p.error('Expected bounded licensed source')
         data[relative]=raw
     # Explicit __file__ sibling imports must be in the same immutable capsule.
     # This is preparation validation only; runtime/source-root imports remain

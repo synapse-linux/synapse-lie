@@ -208,7 +208,7 @@ def main():
         save('run.json',record)
         native=[str(observed),'--model',str(MODEL),'--tokens',str(OUT/'prompt.tokens'),
                 '--output',str(OUT/'native.jsonl'),'--context','262144','--chunk','2048',
-                '--output-tokens','256','--concurrency','1','--kv-bits','8','--io-workers','16',
+                '--output-tokens','256','--concurrency','1','--kv-bits','8','--io-workers','64',
                 '--memory-budget-mib','112640','--temperature','1','--top-k','20','--top-p','.95',
                 '--seed','1234','--sampling','device','--gdn-flow','serial','--mtp-depth','0',
                 '--mtp-copy','0','--mode','ar','--graphs','1','--prefix-cache','fresh',

@@ -16,8 +16,6 @@ static int name(char *dst,size_t cap,const char *stem,const char *suffix) {
 static int plain(lie_weight_dtype t) {
     return t==LIE_WEIGHT_BF16 || t==LIE_WEIGHT_F16 || t==LIE_WEIGHT_F32;
 }
-static uint64_t ceil128(uint64_t n) { return n/128+(n%128!=0); }
-
 lie_status lie_qwen_dense_weight_bind(const lie_weight_index *idx,const char *stem,
                                       lie_qwen_dense_weight *out,lie_error *e) {
     if(!idx || !stem || !out || !*stem)return fail(e,LIE_INVALID,"Invalid dense weight binding request");
@@ -31,23 +29,29 @@ lie_status lie_qwen_dense_weight_bind(const lie_weight_index *idx,const char *st
     lie_qwen_dense_weight next={0};
     next.rows=(uint32_t)w->shape[0];next.columns=(uint32_t)w->shape[1];
     if(w->dtype==LIE_WEIGHT_F8_E4M3) {
-        if(!name(key,sizeof(key),stem,".weight_scale_inv"))return fail(e,LIE_INVALID,"Dense scale name is too long");
+        /* The pinned dense() checks block-FP8 metadata first. Only without
+         * weight_scale_inv does it inspect weight_scale for MXFP8. */
+        if(!name(key,sizeof(key),stem,".weight_scale_inv"))
+            return fail(e,LIE_INVALID,"Dense scale name is too long");
         size_t si=lie_weight_index_find(idx,key);
         const lie_weight_info *s=lie_weight_index_at(idx,si);
         if(s) {
-            /* Fp8BlockLinear.column_scales uses 128x128 checkpoint blocks,
-             * then repeats each block into 64-input scales for the kernel. */
-            if(next.columns%128 || s->rank!=2 || s->shape[0]!=ceil128(next.rows) ||
+            uint32_t block_rows=next.rows/128+(next.rows%128!=0);
+            if(next.columns%128 || s->rank!=2 || s->shape[0]!=block_rows ||
                s->shape[1]!=next.columns/128)
-                return fail(e,LIE_INVALID,"Invalid FP8 block scale geometry");
+                return fail(e,LIE_INVALID,"Invalid ModelOpt FP8 block scale geometry");
             next.kind=LIE_QWEN_DENSE_FP8_BLOCK;
             lie_status st=lie_weight_index_component(idx,si,&next.scale,e);if(st!=LIE_OK)return st;
         } else {
-            if(!name(key,sizeof(key),stem,".weight_scale"))return fail(e,LIE_INVALID,"Dense scale name is too long");
+            if(!name(key,sizeof(key),stem,".weight_scale"))
+                return fail(e,LIE_INVALID,"Dense scale name is too long");
             si=lie_weight_index_find(idx,key);s=lie_weight_index_at(idx,si);
-            if(!s || s->dtype!=LIE_WEIGHT_U8 || s->rank!=2 ||
-               next.columns%64 || s->shape[0]!=next.rows || s->shape[1]!=next.columns/32)
-                return fail(e,LIE_INVALID,"Expected MXFP8 U8 scales per 32 inputs");
+            if(!s)return fail(e,LIE_INVALID,"Missing ModelOpt MXFP8 weight_scale");
+            if(s->dtype!=LIE_WEIGHT_U8)
+                return fail(e,LIE_INVALID,"FP8 with a per-tensor scale is unsupported by ModelOpt dense");
+            if(s->rank!=2 || next.columns%64 || s->shape[0]!=next.rows ||
+               s->shape[1]!=next.columns/32)
+                return fail(e,LIE_INVALID,"Invalid ModelOpt MXFP8 scale geometry");
             next.kind=LIE_QWEN_DENSE_MXFP8;
             lie_status st=lie_weight_index_component(idx,si,&next.scale,e);if(st!=LIE_OK)return st;
         }

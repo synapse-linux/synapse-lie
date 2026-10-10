@@ -241,6 +241,7 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
         for(uint32_t i=0;i<o->users;++i)if(b->admitted[i] && !b->done[i]) {
             if(admission.capacities[b->slot[i]]>peak_capacity)peak_capacity=admission.capacities[b->slot[i]];
             if(admission.ended_mask&(1u<<b->slot[i])) {
+                ORIGINAL(lie_stream_fail(b->requests[i],&error),"original newest-request memory-pressure failure");
                 b->done[i]=b->request_failed[i]=1;b->finish[i]=3;b->end_ns[i]=now_ns()-b->start;++finished;++memory_ends;
                 ORIGINAL(lie_cuda_qwen_collective_reset(*owner,b->slot[i],&error),"original terminated State retirement");
             }
@@ -250,6 +251,10 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
         lie_cuda_qwen_request decode[BENCH_USERS];
         ORIGINAL(lie_cuda_qwen_collective_decode_select(*owner,live,BENCH_USERS,&live_n,&error),"original live-stream selection");
         uint32_t selected_live=live_n;
+        /* The selected no-grammar path starts MultiDecoder.round's sample
+         * before it constructs the decode windows. Grammar is LIE-only, so
+         * its filtering stays outside the original timing sample. */
+        uint64_t round_start=b->grammar_spec?0:now_ns();
         uint32_t kept_live=0;
         for(uint32_t j=0;j<live_n;++j) {
             uint32_t i=b->user_for_slot[live[j]];if(i>=o->users || b->done[i] || !b->requests[i]){status=3;goto done;}
@@ -269,6 +274,9 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             filling_round=0;
             continue;
         }
+        /* For grammar-enabled requests, keep that LIE-only filter outside the
+         * source timing sample. Both paths include selection and forecast. */
+        if(b->grammar_spec)round_start=now_ns();
         lie_prompt_policy_piece pieces[BENCH_USERS];uint32_t pn;
         ORIGINAL(lie_cuda_qwen_collective_prompt_select(*owner,pieces,BENCH_USERS,&pn,&error),"original prompt selection");
         lie_cuda_qwen_collective_absorb absorb[BENCH_USERS];uint32_t an=0;
@@ -295,7 +303,6 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
         lie_cuda_qwen_collective_window future[BENCH_USERS];uint32_t fn;
         ORIGINAL(lie_cuda_qwen_collective_prompt_forecast(*owner,forecast,BENCH_USERS,&fn,&error),"original read-ahead forecast");
         for(uint32_t j=0;j<fn;++j)future[j]=(lie_cuda_qwen_collective_window){forecast[j].slot,1,forecast[j].rows,forecast[j].logits,ids+forecast[j].start};
-        uint64_t round_start=now_ns();
         if(!live_n && fn)
             ORIGINAL(lie_cuda_qwen_collective_prompt_read_ahead(*owner,windows,wn,future,fn,&error),"original prompt-only read-ahead before staging");
         for(;;) {

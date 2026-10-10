@@ -1,9 +1,12 @@
 /* SPDX-License-Identifier: MIT AND Apache-2.0 */
-/* SSDTable.gather/_reads/_fill, TensorFold 17c73e18; original notices retained
- * in third_party/tensorfold-v061-path/{LICENSE,NOTICE}. Byte transport only.
- * The shared C17 owner supplies bounded storage, dispatch and checked reads. */
+/* SSDTable._gather_native/_runs and ssd_read.cpp, TensorFold
+ * 191188075bca56a7c71074a79375eb4c1cb22e1c; license in
+ * third_party/tensorfold-path/LICENSE. Python fallback provenance and notices
+ * remain in third_party/tensorfold-v061-path/{LICENSE,NOTICE}. Byte transport
+ * only; the shared C17 owner supplies bounded storage and checked reads. */
 #include "lie/row_read.h"
 #include <stdio.h>
+#include <stdatomic.h>
 #include <stdlib.h>
 #include <string.h>
 typedef struct {lie_row_ref ref;uint32_t destination,unique;} item;
@@ -43,18 +46,27 @@ static int compare(const void *left,const void *right) {
     return (a->destination>b->destination)-(a->destination<b->destination);
 }
 typedef struct {
-    const run *runs;uint32_t count,batches;
+    const run *runs;uint32_t count;
     const size_t *widths,*offsets;unsigned char *data;
+    atomic_uint next,failed;
     lie_row_read_fn read;void *context;
 } reads;
 static lie_status fill(void *context,uint32_t batch,lie_error *e) {
-    const reads *r=context;
-    for(uint32_t i=batch;i<r->count;i+=r->batches) {
+    reads *r=context;(void)batch;
+    for(;;) {
+        if(atomic_load_explicit(&r->failed,memory_order_relaxed))return LIE_OK;
+        uint32_t i=atomic_fetch_add_explicit(&r->next,1,memory_order_relaxed);
+        if(i>=r->count)return LIE_OK;
         const run *a=r->runs+i;size_t width=r->widths[a->plane];
         lie_status s=r->read(r->context,a->group,a->offset,r->data+r->offsets[a->plane]+(size_t)a->first*width,(size_t)a->count*width,e);
-        if(s!=LIE_OK)return s;
+        if(s!=LIE_OK) {
+            /* Match the native reader: fail the batch and abandon every
+             * run not already claimed; active reads still retire below. */
+            atomic_store_explicit(&r->next,r->count,memory_order_relaxed);
+            atomic_store_explicit(&r->failed,1,memory_order_relaxed);
+            return s;
+        }
     }
-    return LIE_OK;
 }
 lie_status lie_row_read(const lie_row_read_source *sources,uint32_t source_count,uint32_t groups,const size_t widths[3],
     const lie_row_ref *selected,uint32_t count,void *out,size_t bytes,void *scratch,size_t scratch_bytes,
@@ -97,7 +109,9 @@ lie_status lie_row_read(const lie_row_read_source *sources,uint32_t source_count
         runs[nruns++]=(run){offset,source->group,k,first,end-first};first=end;
     }
     uint32_t batches=nruns<LIE_ROW_READ_WORKERS?nruns:LIE_ROW_READ_WORKERS;
-    reads rd={runs,nruns,batches,widths,p.sizes.plane_offsets,data,read,context};
+    reads rd={.runs=runs,.count=nruns,.widths=widths,.offsets=p.sizes.plane_offsets,
+        .data=data,.read=read,.context=context};
+    atomic_init(&rd.next,0);atomic_init(&rd.failed,0);
     if(batches>1 && io)r=io->run(io->context,batches,fill,&rd,e);
     else for(uint32_t i=0;i<batches;++i) {r=fill(&rd,i,e);if(r!=LIE_OK)break;}
     if(r!=LIE_OK)return r;

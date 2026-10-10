@@ -13,6 +13,37 @@ namespace {
 constexpr int PATTERN_STAGES=3;
 constexpr int REDUCE_TILE=1024,REDUCE_THREADS=128;
 
+__global__ void tile_packed_codes(const uint8_t *src,uint8_t *dst,
+                                  uint32_t experts,uint32_t n,uint32_t k) {
+    const uint64_t at=(uint64_t)blockIdx.x*256+threadIdx.x;
+    const uint64_t count=(uint64_t)experts*n*k/2;
+    if(at>=count)return;
+    uint32_t col=at%64;uint64_t t=at/64;
+    uint32_t byte=t%32;t/=32;
+    uint32_t kb=t%(k/64);t/=k/64;
+    uint32_t nb=t%(n/64),e=t/(n/64);
+    const uint64_t source=((uint64_t)e*n+nb*64+col)*(k/2)+kb*32+byte;
+    dst[at]=src[source];
+}
+
+__global__ void transpose_packed_scales(const uint8_t *src,uint8_t *dst,
+                                        uint32_t experts,uint32_t n,uint32_t k) {
+    const uint64_t at=(uint64_t)blockIdx.x*256+threadIdx.x;
+    const uint64_t count=(uint64_t)experts*n*(k/16);
+    if(at>=count)return;
+    const uint32_t row=at%n,block=(at/n)%(k/16),e=at/((uint64_t)n*(k/16));
+    dst[at]=src[((uint64_t)e*n+row)*(k/16)+block];
+}
+
+__global__ void repeat_tensor_scale(const float *src,float *dst,
+                                    uint32_t experts,uint32_t n,uint32_t count) {
+    const uint64_t at=(uint64_t)blockIdx.x*256+threadIdx.x;
+    const uint64_t total=(uint64_t)experts*n;
+    if(at>=total)return;
+    const uint32_t e=at/n;
+    dst[at]=src[count==1?0:e];
+}
+
 __device__ __forceinline__ void copy16(void *to,const void *from,int bytes) {
     const uint32_t shared=static_cast<uint32_t>(__cvta_generic_to_shared(to));
     asm volatile("cp.async.ca.shared.global [%0], [%1], 16, %2;\n" ::
@@ -280,6 +311,25 @@ extern "C" lie_status lie_cuda_nvfp4_shared_enqueue(const lie_cuda_nvfp4_shared_
         return result(cudaGetLastError(),e);
     }
     return LIE_OK;
+}
+extern "C" lie_status lie_cuda_nvfp4_shared_pack_enqueue(
+        const lie_cuda_nvfp4_shared_pack_args *a,lie_error *e) {
+    lie_cuda_nvfp4_shared_pack_sizes z;
+    lie_status s=lie_cuda_nvfp4_shared_pack_validate(a,&z,e);if(s!=LIE_OK)return s;
+    const uint64_t codes=z.codes,scales=z.scales,rows=z.row_scale2;
+    cudaStream_t stream=static_cast<cudaStream_t>(a->stream);
+    tile_packed_codes<<<static_cast<uint32_t>((codes+255)/256),256,0,stream>>>(
+        static_cast<const uint8_t*>(a->codes.data),static_cast<uint8_t*>(a->tiled_codes.data),
+        a->experts,a->rows,a->columns);
+    lie_status r=result(cudaGetLastError(),e);if(r!=LIE_OK)return r;
+    transpose_packed_scales<<<static_cast<uint32_t>((scales+255)/256),256,0,stream>>>(
+        static_cast<const uint8_t*>(a->scales.data),static_cast<uint8_t*>(a->tiled_scales.data),
+        a->experts,a->rows,a->columns);
+    r=result(cudaGetLastError(),e);if(r!=LIE_OK)return r;
+    repeat_tensor_scale<<<static_cast<uint32_t>((rows/4+255)/256),256,0,stream>>>(
+        static_cast<const float*>(a->scale2.data),static_cast<float*>(a->row_scale2.data),
+        a->experts,a->rows,a->scale2_count);
+    return result(cudaGetLastError(),e);
 }
 extern "C" lie_status lie_cuda_nvfp4_shared_act_enqueue(const lie_cuda_nvfp4_shared_act_args *a,
                                                            lie_error *e) {

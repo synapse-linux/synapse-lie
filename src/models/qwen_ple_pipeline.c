@@ -10,7 +10,7 @@
 #include <string.h>
 typedef struct { void *raw,*scratch;size_t bytes;lie_affine4_gather_stats stats; } rows;
 typedef struct {
-    const lie_qwen_ple_weights *weights;lie_qwen_ple_host *host;lie_qwen_ple_ssd *ssd;lie_io *future;lie_read_ahead *ahead;lie_io_pool *gather;
+    const lie_qwen_ple_weights *weights;lie_qwen_ple_host *host;lie_qwen_ple_ssd *ssd;lie_io *future;lie_read_ahead *ahead;lie_io_pool *gather;uint32_t gather_owned;
     uint32_t heads;lie_qwen_ple_storage storage;size_t raw_bytes,scratch_bytes;rows buffers[256];
     size_t host_bytes;
     struct lie_qwen_ple_pipeline *owner;
@@ -22,6 +22,9 @@ struct lie_qwen_ple_pipeline {
     const lie_qwen_modelopt_text_weights *modelopt;
     lie_io *direct;lie_wake *wake;
     lie_qwen_ple_pipeline_options options;lie_qwen_ple_pipeline_sizes sizes;
+    lie_io_pool *ssd_gather;
+    /* TensorFold's native singleton serializes whole-table read batches. */
+    pthread_mutex_t ssd_gather_mutex;uint32_t ssd_gather_mutex_initialized;
     uint32_t count,borrowers,stopping,deferred;lie_qwen_ple_storage storage;
     atomic_uint_fast64_t source_bytes,staged_bytes;
     lie_qwen_ple_startup_state startup;
@@ -32,7 +35,8 @@ typedef struct {
     size_t raw_bytes[LIE_QWEN_MLX_PLE_LAYERS],scratch_bytes[LIE_QWEN_MLX_PLE_LAYERS];
     size_t raw_offset[LIE_QWEN_MLX_PLE_LAYERS],scratch_offset[LIE_QWEN_MLX_PLE_LAYERS],key_bytes[LIE_QWEN_MLX_PLE_LAYERS];
     uint32_t heads[LIE_QWEN_MLX_PLE_LAYERS],jobs[LIE_QWEN_MLX_PLE_LAYERS];
-    size_t pool_bytes[LIE_QWEN_MLX_PLE_LAYERS],host_bytes[LIE_QWEN_MLX_PLE_LAYERS];
+    size_t pool_bytes[LIE_QWEN_MLX_PLE_LAYERS],host_bytes[LIE_QWEN_MLX_PLE_LAYERS],ssd_pool_bytes;
+    uint32_t ssd_jobs,ssd_tables,mapped_gather_tables;
     uint64_t mapped_virtual_bytes;
 } pipeline_layout;
 static lie_status fail(lie_error *e,lie_status r,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return r; }
@@ -91,30 +95,46 @@ static lie_status layout(const lie_qwen_model_weights *model,
     lie_io_options io={o->slots,lie_read_ahead_argument_bytes(),SIZE_MAX,1};size_t queue_bytes;
     if(lie_io_storage(&io,&queue_bytes)!=LIE_IO_OK)return fail(e,LIE_INVALID,"Invalid PLE future queue plan");
     lie_io_pool_options pool={o->gather_workers,SIZE_MAX};
+    lie_status r=LIE_OK;
     for(uint32_t i=0;i<count;++i) {
         const lie_qwen_ple_weights *w=table_at(model,tables,i);lie_qwen_ngram_info n;
         if(!w || !lie_qwen_ple_weights_ngram(w))return fail(e,LIE_INVALID,"Missing PLE table binding");
         lie_qwen_ple_storage selected=table_storage(w,storage);
-        if(selected==LIE_QWEN_PLE_SSD && o->gather_workers!=LIE_ROW_READ_WORKERS)return fail(e,LIE_INVALID,"SSD PLE requires sixteen gather workers");
-        lie_status r=lie_qwen_ngram_get_info(lie_qwen_ple_weights_ngram(w),&n,e);if(r!=LIE_OK)return r;
+        if(selected==LIE_QWEN_PLE_SSD && o->gather_workers!=LIE_ROW_READ_WORKERS &&
+           o->gather_workers!=LIE_ROW_READ_FALLBACK_WORKERS)
+            return fail(e,LIE_INVALID,"SSD PLE requires the 64-worker native or 16-worker fallback profile");
+        r=lie_qwen_ngram_get_info(lie_qwen_ple_weights_ngram(w),&n,e);if(r!=LIE_OK)return r;
         uint64_t count=(uint64_t)o->max_rows*n.heads;if(count>UINT32_MAX || count>SIZE_MAX/8)return fail(e,LIE_INVALID,"PLE pipeline row count overflows");
         lie_qwen_ple_host_sizes host;r=selected==LIE_QWEN_PLE_SSD?lie_qwen_ple_ssd_plan(w,(uint32_t)count,&host,e):deferred?lie_qwen_ple_host_plan_native(w,(uint32_t)count,o->gather_workers,&host,e):
             lie_qwen_ple_host_plan(w,(uint32_t)count,o->gather_workers,&host,e);if(r!=LIE_OK)return r;
         lie_affine4_layout raw=host.raw;p->scratch_bytes[i]=host.scratch_bytes;p->host_bytes[i]=host.own_host_bytes;p->jobs[i]=host.jobs_capacity;
         p->mapped_virtual_bytes=saturated(p->mapped_virtual_bytes,host.mapped_virtual_bytes);
-        r=lie_io_pool_plan_sized(&pool,p->jobs[i],&p->pool_bytes[i],e);if(r!=LIE_OK)return r;
+        if(selected==LIE_QWEN_PLE_SSD) {
+            ++p->ssd_tables;
+            if(p->jobs[i]>p->ssd_jobs)p->ssd_jobs=p->jobs[i];
+        } else {
+            ++p->mapped_gather_tables;
+            r=lie_io_pool_plan_sized(&pool,p->jobs[i],&p->pool_bytes[i],e);if(r!=LIE_OK)return r;
+            keys=saturated(keys,p->pool_bytes[i]);
+        }
         if(raw.bytes>SIZE_MAX-15 || p->scratch_bytes[i]>SIZE_MAX-15)return fail(e,LIE_INVALID,"PLE pipeline buffer size overflows");
         p->heads[i]=n.heads;p->key_bytes[i]=(size_t)count*8;p->raw_bytes[i]=(raw.bytes+15)&~(size_t)15;p->scratch_bytes[i]=(p->scratch_bytes[i]+15)&~(size_t)15;
         if(p->raw_bytes[i]>SIZE_MAX/o->slots || p->scratch_bytes[i]>SIZE_MAX/o->slots ||
            !reserve(&heap,p->raw_bytes[i]*o->slots,&p->raw_offset[i]) || !reserve(&heap,p->scratch_bytes[i]*o->slots,&p->scratch_offset[i]))
             return fail(e,LIE_INVALID,"PLE pipeline storage overflows");
         lie_read_ahead_options ahead={2,o->slots,p->key_bytes[i],SIZE_MAX};size_t bytes;r=lie_read_ahead_plan(&ahead,&bytes,e);if(r!=LIE_OK)return r;
-        keys=saturated(keys,bytes);keys=saturated(keys,p->pool_bytes[i]);keys=saturated(keys,p->host_bytes[i]);queues=saturated(queues,queue_bytes);
+        keys=saturated(keys,bytes);keys=saturated(keys,p->host_bytes[i]);queues=saturated(queues,queue_bytes);
     }
-    uint64_t stacks=(uint64_t)count*(1+o->gather_workers)*LIE_IO_WORKER_STACK_BYTES;
+    if(p->ssd_tables) {
+        r=lie_io_pool_plan_sized(&pool,p->ssd_jobs,&p->ssd_pool_bytes,e);if(r!=LIE_OK)return r;
+        keys=saturated(keys,p->ssd_pool_bytes);
+    }
+    uint32_t helper_workers=o->gather_workers-1;
+    uint32_t workers=count+p->mapped_gather_tables*helper_workers+(p->ssd_tables?helper_workers:0);
+    uint64_t stacks=(uint64_t)workers*LIE_IO_WORKER_STACK_BYTES;
     uint64_t own=saturated(heap,keys),total=saturated(saturated(own,queues),stacks);
     if(own>=SIZE_MAX || queues>=SIZE_MAX || total>=SIZE_MAX)return fail(e,LIE_INVALID,"PLE pipeline total overflows");
-    p->sizes=(lie_qwen_ple_pipeline_sizes){own,queues,stacks,total,count,count*(1+o->gather_workers)};return LIE_OK;
+    p->sizes=(lie_qwen_ple_pipeline_sizes){own,queues,stacks,total,count,workers};return LIE_OK;
 }
 lie_status lie_qwen_ple_pipeline_plan(const lie_qwen_model_weights *m,const lie_qwen_ple_pipeline_options *o,lie_qwen_ple_pipeline_sizes *out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing PLE pipeline size output");
@@ -151,8 +171,10 @@ static lie_status read_rows(const lie_io_task *task,const void *key,size_t bytes
     lie_status r=ssd?lie_qwen_ple_ssd_gather_layout(t->ssd,(uint32_t)(bytes/8),&shape,e):lie_qwen_ple_host_gather_layout(t->host,(uint32_t)(bytes/8),&shape,e);if(r!=LIE_OK)return r;
     if(shape.raw.bytes>t->raw_bytes || shape.scratch_bytes>t->scratch_bytes)return fail(e,LIE_INVALID,"PLE future exceeds planned buffers");
     const lie_io_batch *shared=ssd || (t->owner->options.gather_workers>1 && bytes/8>=1024)?lie_io_pool_batch(t->gather):NULL;
+    if(ssd && pthread_mutex_lock(&t->owner->ssd_gather_mutex))return fail(e,LIE_BACKEND_FAILED,"Cannot enter shared SSD gather batch");
     r=ssd?lie_qwen_ple_ssd_gather(t->ssd,key,(uint32_t)(bytes/8),b->raw,t->raw_bytes,b->scratch,t->scratch_bytes,&b->stats,shared,e):
         lie_qwen_ple_host_gather(t->host,key,(uint32_t)(bytes/8),b->raw,t->raw_bytes,b->scratch,t->scratch_bytes,&b->stats,shared,e);
+    if(ssd && pthread_mutex_unlock(&t->owner->ssd_gather_mutex))return fail(e,LIE_BACKEND_FAILED,"Cannot leave shared SSD gather batch");
     if(r==LIE_OK) { b->bytes=shape.raw.bytes;account(&t->owner->source_bytes,b->stats.source_bytes);account(&t->owner->staged_bytes,b->stats.staged_bytes); }
     return r;
 }
@@ -172,16 +194,27 @@ static lie_status create(const lie_qwen_model_weights *m,
         lie_read_ahead_options a={2,o->slots,l.key_bytes[i],SIZE_MAX};size_t n;r=lie_read_ahead_plan(&a,&n,e);if(r!=LIE_OK)return r;core_bytes+=n;
         core_bytes+=l.pool_bytes[i]+l.host_bytes[i];
     }
+    core_bytes+=l.ssd_pool_bytes;
     lie_qwen_ple_pipeline *p=calloc(1,(size_t)(l.sizes.own_host_bytes-core_bytes));if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate PLE pipeline buffers");
     p->owner=pthread_self();p->model=m;p->modelopt=modelopt;p->direct=direct;p->wake=wake;p->options=*o;p->sizes=l.sizes;p->count=l.sizes.tables;p->deferred=deferred;p->storage=storage;
     atomic_init(&p->source_bytes,0);atomic_init(&p->staged_bytes,0);*out=p;
+    if(l.ssd_tables) {
+        if(pthread_mutex_init(&p->ssd_gather_mutex,NULL))return fail(e,LIE_BACKEND_FAILED,"Cannot initialize shared SSD gather mutex");
+        p->ssd_gather_mutex_initialized=1;
+        lie_io_pool_options pool={o->gather_workers,l.ssd_pool_bytes};
+        r=lie_io_pool_create_sized(&pool,l.ssd_jobs,wake,&p->ssd_gather,e);if(r!=LIE_OK)return r;
+    }
     for(uint32_t i=0;i<p->count;++i) {
         table *t=&p->tables[i];t->owner=p;t->weights=table_at(m,tables,i);t->heads=l.heads[i];t->raw_bytes=l.raw_bytes[i];t->scratch_bytes=l.scratch_bytes[i];
         t->storage=table_storage(t->weights,storage);
         for(uint32_t j=0;j<o->slots;++j)t->buffers[j]=(rows){.raw=(char*)p+l.raw_offset[i]+j*t->raw_bytes,.scratch=(char*)p+l.scratch_offset[i]+j*t->scratch_bytes};
         t->host_bytes=l.host_bytes[i];
         if(!deferred) {r=t->storage==LIE_QWEN_PLE_SSD?lie_qwen_ple_ssd_create(t->weights,t->host_bytes,&t->ssd,e):lie_qwen_ple_host_create(t->weights,o->gather_workers,t->host_bytes,&t->host,e);if(r!=LIE_OK)return r;}
-        lie_io_pool_options pool={o->gather_workers,l.pool_bytes[i]};r=lie_io_pool_create_sized(&pool,l.jobs[i],wake,&t->gather,e);if(r!=LIE_OK)return r;
+        if(t->storage==LIE_QWEN_PLE_SSD)t->gather=p->ssd_gather;
+        else {
+            lie_io_pool_options pool={o->gather_workers,l.pool_bytes[i]};r=lie_io_pool_create_sized(&pool,l.jobs[i],wake,&t->gather,e);if(r!=LIE_OK)return r;
+            t->gather_owned=1;
+        }
         lie_io_options queue={o->slots,lie_read_ahead_argument_bytes(),SIZE_MAX,1};
         if(lie_io_create_notified(&queue,wake,&t->future)!=LIE_IO_OK)return fail(e,LIE_BACKEND_FAILED,"Cannot create PLE future I/O queue");
         lie_read_ahead_options a={2,o->slots,l.key_bytes[i],SIZE_MAX};r=lie_read_ahead_create_split(t->future,direct,&a,read_rows,t,&t->ahead,e);if(r!=LIE_OK)return r;
@@ -549,14 +582,19 @@ lie_status lie_qwen_ple_pipeline_close(lie_qwen_ple_pipeline **out,lie_error *e)
             lie_io_status ir=lie_io_close(&t->future);if(ir==LIE_IO_BUSY)pending=1;else if(ir!=LIE_IO_OK)return fail(e,LIE_BACKEND_FAILED,"Cannot retire PLE future queue");
         }
         if(!t->ahead && !t->future) {
-            r=lie_io_pool_close(&t->gather,e);if(r==LIE_INVALID)pending=1;else if(r!=LIE_OK)return r;
-            if(!t->gather) {
+            if(t->gather_owned) {
+                r=lie_io_pool_close(&t->gather,e);if(r==LIE_INVALID)pending=1;else if(r!=LIE_OK)return r;
+            }
+            if(!t->gather_owned || !t->gather) {
                 r=lie_qwen_ple_host_close(&t->host,e);if(r!=LIE_OK)return r;
                 r=lie_qwen_ple_ssd_close(&t->ssd,e);if(r!=LIE_OK)return r;
             }
         }
     }
     if(pending)return fail(e,LIE_INVALID,"PLE pipeline is waiting for actual I/O retirement");
+    r=lie_io_pool_close(&p->ssd_gather,e);if(r==LIE_INVALID)return fail(e,LIE_INVALID,"PLE pipeline is waiting for shared SSD gather retirement");if(r!=LIE_OK)return r;
+    for(uint32_t i=0;i<p->count;++i)if(!p->tables[i].gather_owned)p->tables[i].gather=NULL;
+    if(p->ssd_gather_mutex_initialized && pthread_mutex_destroy(&p->ssd_gather_mutex))return fail(e,LIE_BACKEND_FAILED,"Cannot retire shared SSD gather mutex");
     for(uint32_t i=0;i<p->count;++i)free(p->tables[i].page_ranges);
     free(p);*out=NULL;return LIE_OK;
 }

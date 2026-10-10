@@ -88,7 +88,7 @@ try:
     body='import json,subprocess,sys\ncommands='+repr(commands)+'\nfor argv in commands:\n r=subprocess.run(argv)\n print(json.dumps({"command":argv,"exit_code":r.returncode}),flush=True)\n if r.returncode:sys.exit(r.returncode)\n'
     destination=OUT/'native-activations';destination.mkdir()
     native=[str(b/'test-cuda-forward-capture'),'--model',str(MODEL),'--tokens',str(OUT/'prose.tokens'),'--output',str(OUT/'native.jsonl'),
-            '--context','262144','--chunk','2048','--output-tokens','21','--concurrency','1','--kv-bits','8','--io-workers','16','--memory-budget-mib','112640',
+            '--context','262144','--chunk','2048','--output-tokens','21','--concurrency','1','--kv-bits','8','--io-workers','64','--memory-budget-mib','112640',
             '--warmups','0','--repetitions','1','--temperature','1','--top-k','20','--top-p','.95','--seed','1234','--sampling','host']
     original=['python3','-B',str(CAP/'tools/tensorfold-v061/capture-original-logits.py'),'--adapter-root',str(CAP),'--source-root',str(BASE),'--model',str(MODEL),'--output',str(OUT)]
     for name,argv,gpu in (('build',['python3','-B','-c',body],False),('native',native,True),('original-v061',original,True)):

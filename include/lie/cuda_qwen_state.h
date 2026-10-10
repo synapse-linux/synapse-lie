@@ -30,8 +30,8 @@ typedef struct {
 /* Borrowed views, valid only until resolve/close. The caller's same-stream
  * kernels may read current recurrent/conv/PLE banks and write bank 1-current.
  * KV/index/pooled writes are append-only above the committed frontier (pooled:
- * above floor(position/4)); never change the accepted prefix. Unused cache
- * rows are uninitialized in fixed state; dynamic state zeroes new cache planes.
+ * above floor(position/4)); never change the accepted prefix. Cache planes are
+ * zero-initialized at construction; dynamic growth also zeroes new rows.
  * Dynamic cache views also end on successful cache_ensure growth. This is text
  * state, not MTP/vision.
  * With the original cycle constructor, current is PLE parity; decode uses the

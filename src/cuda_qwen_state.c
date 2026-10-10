@@ -113,8 +113,19 @@ static lie_status create(const lie_qwen_mlx_config *c,const lie_cuda_qwen_state_
             r=zero(s,l->recurrent[j],e);if(r!=LIE_OK)return r;r=zero(s,l->convolution[j],e);if(r!=LIE_OK)return r;
         }
 #define MAP(name) v->name=span(s,l->name)
-        MAP(k);MAP(v);MAP(k_scales);MAP(v_scales);MAP(index_keys);MAP(pooled);
+        MAP(k);MAP(v);
+        if(o->kv_bits) { MAP(k_scales);MAP(v_scales); }
+        else { v->k_scales=(lie_cuda_span){0};v->v_scales=(lie_cuda_span){0}; }
+        MAP(index_keys);MAP(pooled);
 #undef MAP
+        if(!dynamic) {
+            r=zero(s,l->k,e);if(r!=LIE_OK)return r;
+            r=zero(s,l->v,e);if(r!=LIE_OK)return r;
+            r=zero(s,l->k_scales,e);if(r!=LIE_OK)return r;
+            r=zero(s,l->v_scales,e);if(r!=LIE_OK)return r;
+            r=zero(s,l->index_keys,e);if(r!=LIE_OK)return r;
+            r=zero(s,l->pooled,e);if(r!=LIE_OK)return r;
+        }
     }
     for(unsigned i=0;i<c->ple_count;++i)for(unsigned j=0;j<2;++j) { s->ple[i].tail[j]=span(s,layout.tail[i][j]);r=zero(s,layout.tail[i][j],e);if(r!=LIE_OK)return r; }
     if(dynamic) { r=cache_create(s,e);if(r!=LIE_OK)return r; }

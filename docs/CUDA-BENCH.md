@@ -25,19 +25,21 @@ showing a performance gap; the 128K reference is thermally interrupted. See
 remains pending. MTP, vision and native GPU batching are not
 enabled. Concurrent requests have independent streams/workspaces and share one
 bounded I/O queue with a fixed read pool. `--io-workers 1..64` selects the
-number of I/O workers (default16), shared by all sessions. The CLI creates no
-inference thread. Pool creation is included in setup time; worker stack bytes
-are reported and accounted separately from queue heap.
+gather-worker limit (default16 for mapped RAM, native 64 for SSD); explicit SSD
+16 selects the fallback profile. The CLI creates no inference thread. Pool
+creation is included in setup time; worker stack bytes are reported and
+accounted separately from queue heap.
 
 `--gdn-flow original` now additionally selects model-wide
 [PLE next-piece read-ahead](READ-AHEAD.md). The default eager flow retains
 current-window reads. Original-flow planning reports future queue/worker,
 stack, HOST buffer and queue bytes separately from direct `io_workers`.
 With T PLE tables and W configured gather workers there are T single-worker
-future queues, T shared lazy gather pools (up to W workers each), and one direct
-dispatch worker: at most T×(W+1)+1 explicit I/O workers. `--io-workers` configures
+future queues, one shared pool for all SSD tables, and per-table pools for
+mapped tables, plus the direct dispatcher. Pure SSD therefore admits at most
+T+W+1 explicit I/O workers; mapped RAM admits T×(W+1)+1. `--io-workers` configures
 W, while `io_workers`/`direct_io_workers` report the actual direct worker count.
-`ple_gather_workers` reports the number actually started. Original per-file
+`ple_gather_workers` reports unique gather workers actually started. Original per-file
 row copying/partition, transfer placement and physical memory still require
 algorithm alignment. The original also copies raw rows into pinned staging.
 The model-wide PLE owner and

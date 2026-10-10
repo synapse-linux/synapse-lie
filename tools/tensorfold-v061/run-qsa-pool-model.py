@@ -75,7 +75,7 @@ try:
  if os.statvfs(ROOT).f_bavail*os.statvfs(ROOT).f_frsize<24*1024**3:raise RuntimeError('Insufficient persistent witness space')
  data=(PRIOR/'131072.tokens').read_bytes();ids=[int(x) for x in data.split()]
  if len(ids)!=131072:raise RuntimeError('Physical prompt differs')
- (OUT/'prompt.tokens').write_bytes(data);record.update(physical_prompt_tokens=131072,output_tokens=256,context_capacity=262144,chunk_limit=2048,kv_bits=8,concurrency=1,io_workers=16,drafts=False,prompt_sha256=hashlib.sha256(data).hexdigest())
+ (OUT/'prompt.tokens').write_bytes(data);record.update(physical_prompt_tokens=131072,output_tokens=256,context_capacity=262144,chunk_limit=2048,kv_bits=8,concurrency=1,io_workers=64,drafts=False,prompt_sha256=hashlib.sha256(data).hexdigest())
  BUILD.mkdir(exist_ok=False)
  for kind in ('native','original'):(OUT/(kind+'-activations')).mkdir()
  mounts=[(str(x),str(x),False) for x in sources]+[(str(CUDA),str(CUDA),False),(str(OLD_CUDA),str(OLD_CUDA),False),(str(MODEL.parents[1]),str(MODEL.parents[1]),False)]
@@ -126,7 +126,7 @@ for argv in commands:
   record['arms'][-1]['exit_code']=code;save('result.json',record)
   if code:raise RuntimeError('Owned model arm failed: '+name)
  arm('observer-build',['python3','-B','-c',body],False);record['observer_executable_sha256']=digest(BUILD/'capture-model')
- argv=[str(BUILD/'capture-model'),'--model',str(MODEL),'--tokens',str(OUT/'prompt.tokens'),'--output',str(OUT/'native.jsonl'),'--gdn-flow','original','--context','262144','--chunk','2048','--output-tokens','256','--concurrency','1','--kv-bits','8','--io-workers','16','--memory-budget-mib','112640','--timeout','1800','--temperature','0','--top-k','20','--top-p','.95','--seed','1234','--sampling','device']
+ argv=[str(BUILD/'capture-model'),'--model',str(MODEL),'--tokens',str(OUT/'prompt.tokens'),'--output',str(OUT/'native.jsonl'),'--gdn-flow','original','--context','262144','--chunk','2048','--output-tokens','256','--concurrency','1','--kv-bits','8','--io-workers','64','--memory-budget-mib','112640','--timeout','1800','--temperature','0','--top-k','20','--top-p','.95','--seed','1234','--sampling','device']
  record['gpu_model_forward']=True;arm('native',argv,True)
  arm('original-v061',['python3','-B',str(CAP/'tools/tensorfold-v061/capture-original-qsa-pool-model.py'),'--adapter-root',str(COMPILED),'--source-root',str(BASE),'--model',str(MODEL),'--output',str(OUT)],True)
  left=OUT/'native-activations';right=OUT/'original-activations';expected={f'logits-{i:03d}.bin' for i in range(256)}

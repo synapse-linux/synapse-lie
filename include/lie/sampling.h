@@ -36,6 +36,9 @@ double lie_sampling_uniform(uint64_t seed,uint64_t position,uint32_t token);
  * signed salt; low 8 digest bytes little-endian, masked to 63 bits. Streaming,
  * no prompt-sized allocation. Output unchanged on invalid inputs. */
 lie_status lie_sampling_seed(const int32_t *,size_t count,int64_t salt,uint64_t *,lie_error *);
+/* TensorFold's default prompt-derived seed, including its optional integer
+ * TENSORFOLD_SEED_SALT environment value (unset/blank means zero). */
+lie_status lie_sampling_seed_from_environment(const int32_t *,size_t count,uint64_t *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

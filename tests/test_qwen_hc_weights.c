@@ -13,7 +13,7 @@ static size_t reads,fail_at;
 ssize_t __real_pread(int,void*,size_t,off_t);
 ssize_t __wrap_pread(int fd,void *p,size_t n,off_t at) { if (++reads==fail_at) { errno=EIO;return -1; }return __real_pread(fd,p,n,at); }
 static char header[16384],index_json[16384];static size_t hlen,ilen,total;static unsigned tensors;
-static size_t lengths[19],norm_offset;
+static size_t lengths[20],norm_offset;
 static const char *stem="language_model.model.layers.0.attn_hyper_connection";
 static void append(char *out,size_t *at,const char *format,...) {
     va_list ap;va_start(ap,format);int n=vsnprintf(out+*at,16384-*at,format,ap);va_end(ap);
@@ -43,6 +43,7 @@ int main(void) {
     }
     norm_offset=total;
     for (unsigned i=0;i<10;++i) { char name[256];snprintf(name,sizeof(name),"language_model.model.layers.%u.attn_hyper_connection.hc_norm.weight",i);tensor(name,"BF16","[2048]",4096); }
+    tensor("language_model.model.embed_tokens.weight","BF16","[1,1]",2);
     append(header,&hlen,"}");append(index_json,&ilen,"}}");
     int shard=openat(fd,"all.safetensors",O_RDWR|O_CREAT|O_EXCL,0600);assert(shard>=0);
     unsigned char prefix[8];for (unsigned i=0;i<8;++i) prefix[i]=(unsigned char)((uint64_t)hlen>>(8*i));write_all(shard,prefix,8);write_all(shard,header,hlen);
@@ -62,7 +63,10 @@ int main(void) {
     filled(raw+l.down_raw.bytes,16,0xa5);free(raw);raw=malloc(l.up_raw.bytes);assert(raw);
     assert(lie_qwen_hc_weights_matrix(w,1,raw,l.up_raw.bytes,&e)==LIE_OK);
     filled(raw,l.up_raw.words_bytes,7);filled(raw+l.up_raw.scales_offset,lengths[7],8);filled(raw+l.up_raw.biases_offset,lengths[8],9);free(raw);
-    lie_qwen_norm_convention detected={0};assert(lie_qwen_norm_detect(idx,&c,&detected,&e)==LIE_OK && detected.mode==LIE_QWEN_NORM_SCALE && detected.payload_bytes==40960 && detected.median==1);
+    lie_qwen_norm_convention detected={0};lie_status detect_status=lie_qwen_norm_detect(idx,&c,&detected,&e);
+    if(detect_status!=LIE_OK || detected.mode!=LIE_QWEN_NORM_SCALE || detected.payload_bytes!=40960 || detected.median!=1)
+        fprintf(stderr,"HC norm status=%u mode=%u bytes=%llu median=%g min=%g max=%g error=%s\n",(unsigned)detect_status,(unsigned)detected.mode,(unsigned long long)detected.payload_bytes,detected.median,detected.minimum_mean,detected.maximum_mean,e.message);
+    assert(detect_status==LIE_OK && detected.mode==LIE_QWEN_NORM_SCALE && detected.payload_bytes==40960 && detected.median==1);
     raw=malloc(l.scale_bytes+2);assert(raw);memset(raw,0xa5,l.scale_bytes+2);
     for (unsigned m=1;m<=2;++m) {
         assert(lie_qwen_hc_weights_scale(w,(lie_qwen_norm_mode)m,raw+1,l.scale_bytes,&e)==LIE_OK);

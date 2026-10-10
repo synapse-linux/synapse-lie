@@ -137,7 +137,7 @@ try:
  if os.statvfs(ROOT).f_bavail*os.statvfs(ROOT).f_frsize<24*1024**3:raise RuntimeError('Insufficient persistent witness space')
  data=(PRIOR/'131072.tokens').read_bytes();ids=[int(x) for x in data.split()]
  if len(ids)!=131072:raise RuntimeError('Physical prompt differs')
- (OUT/'prompt.tokens').write_bytes(data);record.update(physical_prompt_tokens=131072,output_tokens=256,context_capacity=262144,chunk_limit=2048,kv_bits=8,concurrency=1,io_workers=16,drafts=False,prompt_sha256=hashlib.sha256(data).hexdigest())
+ (OUT/'prompt.tokens').write_bytes(data);record.update(physical_prompt_tokens=131072,output_tokens=256,context_capacity=262144,chunk_limit=2048,kv_bits=8,concurrency=1,io_workers=64,drafts=False,prompt_sha256=hashlib.sha256(data).hexdigest())
  BUILD.mkdir(exist_ok=False)
  (OUT/'original-activations').mkdir()
 

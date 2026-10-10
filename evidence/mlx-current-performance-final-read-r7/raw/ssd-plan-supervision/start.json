@@ -1,0 +1,129 @@
+{
+  "argv": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/build/mlx-current-performance-20261010-r2/synapse-lie-bench",
+    "--model",
+    "/home/paperboy/.cache/huggingface/hub/models--Vontra--Qwen3.8-Flash-Next-MLX-4bit-MTP/snapshots/dadefa8066e3be900a0d148d0f5a2f4eb1cf6534",
+    "--tokens",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/tensorfold-v061-c-entry-r3/inputs/context_8192_t0.tokens",
+    "--output",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/evidence/mlx-current-performance-20261010-r7/ssd-plan/plan.jsonl",
+    "--plan-only",
+    "--gdn-flow",
+    "collective",
+    "--ple-on-ssd",
+    "--context",
+    "262144",
+    "--chunk",
+    "2048",
+    "--output-tokens",
+    "256",
+    "--concurrency",
+    "1",
+    "--kv-bits",
+    "8",
+    "--memory-budget-mib",
+    "112640",
+    "--io-workers",
+    "64",
+    "--mtp-depth",
+    "0",
+    "--temperature",
+    "0",
+    "--top-k",
+    "20",
+    "--top-p",
+    ".95",
+    "--seed",
+    "1234",
+    "--sampling",
+    "device"
+  ],
+  "cwd": "/home/paperboy",
+  "supervisor": {
+    "pid": 446158,
+    "start_ticks": 27247710,
+    "group": 446157,
+    "parent": 446157,
+    "state": "R"
+  },
+  "started_ns": 1791655291794485166,
+  "memory_budget_mib": 8192,
+  "exclusive_model": false,
+  "process_tree": true,
+  "scope": "Build or bounded CUDA operators; reference coexistence; NOT PERFORMANCE",
+  "lease": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/dgx-spark/coordination/gpu.lock",
+    "device": 66306,
+    "inode": 35395086
+  },
+  "reference_processes": {},
+  "sensors": [
+    {
+      "name": "acpitz",
+      "path": "/sys/class/hwmon/hwmon0/temp1_input",
+      "limit_c": 85.0,
+      "label": null
+    },
+    {
+      "name": "acpitz",
+      "path": "/sys/class/hwmon/hwmon0/temp2_input",
+      "limit_c": 85.0,
+      "label": null
+    },
+    {
+      "name": "acpitz",
+      "path": "/sys/class/hwmon/hwmon0/temp3_input",
+      "limit_c": 85.0,
+      "label": null
+    },
+    {
+      "name": "acpitz",
+      "path": "/sys/class/hwmon/hwmon0/temp4_input",
+      "limit_c": 85.0,
+      "label": null
+    },
+    {
+      "name": "acpitz",
+      "path": "/sys/class/hwmon/hwmon0/temp5_input",
+      "limit_c": 85.0,
+      "label": null
+    },
+    {
+      "name": "acpitz",
+      "path": "/sys/class/hwmon/hwmon0/temp6_input",
+      "limit_c": 85.0,
+      "label": null
+    },
+    {
+      "name": "acpitz",
+      "path": "/sys/class/hwmon/hwmon0/temp7_input",
+      "limit_c": 85.0,
+      "label": null
+    },
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon1/temp1_input",
+      "limit_c": 82.85,
+      "label": "Composite"
+    },
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon1/temp2_input",
+      "limit_c": 85.0,
+      "label": "Sensor 1"
+    },
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon1/temp3_input",
+      "limit_c": 85.0,
+      "label": "Sensor 2"
+    }
+  ],
+  "child": {
+    "pid": 446191,
+    "start_ticks": 27247764,
+    "group": 446191,
+    "parent": 446158,
+    "state": "R"
+  }
+}

@@ -85,7 +85,7 @@ try:
     ids=[int(word) for word in data.split()];size=64 if a.workload=='prose' else 131072
     if len(ids)!=size:raise RuntimeError('Physical prompt length differs')
     tokens=OUT/'prompt.tokens';tokens.write_bytes(data)
-    record.update(physical_prompt_tokens=size,prompt_file_sha256=hashlib.sha256(data).hexdigest(),output_tokens=256,context_capacity=262144,chunk_limit=2048,kv_bits=8,concurrency=1,native_io_workers=16,drafts=False,sampling_backend='device')
+    record.update(physical_prompt_tokens=size,prompt_file_sha256=hashlib.sha256(data).hexdigest(),output_tokens=256,context_capacity=262144,chunk_limit=2048,kv_bits=8,concurrency=1,native_io_workers=64,drafts=False,sampling_backend='device')
     if a.workload=='prose' and data!=(ROOT/'evidence/native-forward-norm-r1/prose.tokens').read_bytes():raise RuntimeError('Prose input differs from parity capture')
     record['native_executable_sha256']=qualified['artifacts_sha256']['synapse-lie-bench']
     if o.reference_processes():raise RuntimeError('Reference is active')
@@ -129,7 +129,7 @@ for argv in commands:
     record['arms'].append({'name':'observer-build','exit_code':code});save('result.json',record)
     if code:raise RuntimeError('QSA observer build failed')
     executable=observer_build/'test-cuda-qsa-capture';record['observer_executable_sha256']=hashlib.sha256(executable.read_bytes()).hexdigest()
-    native=[str(executable),'--model',str(MODEL),'--tokens',str(tokens),'--output',str(OUT/'native.jsonl'),'--context','262144','--chunk','2048','--output-tokens','1','--concurrency','1','--kv-bits','8','--io-workers','16','--memory-budget-mib','112640','--timeout','1800','--warmups','0','--repetitions','1','--temperature','0','--top-k','20','--top-p','.95','--seed','1234','--sampling','device']
+    native=[str(executable),'--model',str(MODEL),'--tokens',str(tokens),'--output',str(OUT/'native.jsonl'),'--context','262144','--chunk','2048','--output-tokens','1','--concurrency','1','--kv-bits','8','--io-workers','64','--memory-budget-mib','112640','--timeout','1800','--warmups','0','--repetitions','1','--temperature','0','--top-k','20','--top-p','.95','--seed','1234','--sampling','device']
     original=['python3','-B',str(CAP/'tools/tensorfold-v061/capture-original-qsa.py'),'--adapter-root',str(CAP),'--source-root',str(BASE),'--model',str(MODEL),'--output',str(OUT)]
     record.update(output_tokens=1,captured_prompt_position=131071,captured_attention_layers=12)
     for name,argv in (('native',native),('original-v061',original)):

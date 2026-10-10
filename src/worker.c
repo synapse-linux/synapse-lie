@@ -239,13 +239,20 @@ static bool step(lie_core *w, size_t index) {
         for (size_t k=0;k<j->tokens;++k) if (j->prompt[k]<0 || (uint32_t)j->prompt[k]>=wi.model.vocab_tokens) {
             finish_job(w,index,LIE_FINISH_INVALID,"invalid_prompt_token");return true;
         }
+        lie_generation_options generation=r->generation;
+        if(generation.temperature>0.0 && generation.seed<0) {
+            uint64_t keyed_seed=0;
+            rc=lie_sampling_seed_from_environment(j->prompt,j->tokens,&keyed_seed,&error);
+            if(rc!=LIE_OK) { finish_job(w,index,LIE_FINISH_INVALID,error.message);return true; }
+            generation.seed=(int64_t)keyed_seed;
+        }
         lie_sequence *sequence=NULL;
         rc=lie_sequence_create(w->model,&sequence,&error);
         if (rc!=LIE_OK) {
             if (rc==LIE_BACKEND_FAILED) poison(w,&error);
             finish_job(w,index,LIE_FINISH_BACKEND,error.message); return true;
         }
-        rc=lie_sequence_configure(sequence,&j->request.generation,&error);
+        rc=lie_sequence_configure(sequence,&generation,&error);
         if (rc!=LIE_OK) {
             lie_error close_error={0};
             lie_status closed=lie_sequence_close(&sequence,&close_error);

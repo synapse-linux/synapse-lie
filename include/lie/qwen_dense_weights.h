@@ -32,12 +32,14 @@ typedef struct {
 } lie_qwen_dense_face;
 
 /* stem excludes .weight but includes the checkpoint's selected prefix.
- * FP8 block scale_inv takes precedence over weight_scale, exactly as in the
- * original reader. A failed bind leaves out unchanged. */
+ * Match ModelOpt weights.py::dense: E4M3 with `.weight_scale_inv` selects
+ * 128x128 block FP8 first; otherwise U8 `.weight_scale` selects MXFP8. Plain
+ * dense inputs are BF16/F16/F32. A failed bind leaves out unchanged. */
 lie_status lie_qwen_dense_weight_bind(const lie_weight_index *,const char *stem,
                                       lie_qwen_dense_weight *out,lie_error *);
-/* Like weights.py::face, adjacent block/BF16 parts form runs. A stack mixing
- * MXFP8 with either BF16 or block FP8 is rejected. All parts share K. */
+/* Like ModelOpt weights.py::face, adjacent block-FP8/BF16 parts retain ordered
+ * runs; MXFP8 parts concatenate only when all parts are MXFP8. A mixed
+ * MXFP8/BF16 or MXFP8/block-FP8 face is rejected. All parts share K. */
 lie_status lie_qwen_dense_face_bind(const lie_weight_index *,const char *const *stems,
                                     uint32_t count,lie_qwen_dense_face *out,lie_error *);
 #ifdef __cplusplus

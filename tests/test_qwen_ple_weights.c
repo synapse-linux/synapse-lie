@@ -50,6 +50,7 @@ int main(void) {
     const char *pn[]={"norm_key.weight","norm_query.weight","norm_conv.weight","conv1d.weight"};
     for(unsigned j=0;j<4;++j) { snprintf(name,sizeof(name),"%s.%s",stem,pn[j]);params[j]=tensor(name,"BF16",j==3?"1024,4,1":"1024",j==3?8192:2048); }
     for(unsigned j=0;j<2;++j) { snprintf(name,sizeof(name),j?"%s.ple_embedding.ngram_embedding.shards.%u":"%s.ple_embedding.ngram_embedding.shard_%u",stem,j);table[j]=matrix(name,j?29:7,32); }
+    tensor("language_model.model.embed_tokens.weight","BF16","1,1",2);
     snprintf(name,sizeof(name),"%s.ple_embedding.ngram_embedding.weight_scale",stem);size_t scale_at=tensor(name,"F32","1,1",4);
     size_t big=matrix("big",65538,32);append(header,&hlen,"}");append(index_json,&ilen,"}}");
     for(size_t j=0;j<total;++j)payload[j]=(unsigned char)(j*73+j/11);
@@ -61,7 +62,9 @@ int main(void) {
     int shard=openat(fd,"all.safetensors",O_RDWR|O_CREAT|O_EXCL,0600);assert(shard>=0);unsigned char prefix[8];for(unsigned j=0;j<8;++j)prefix[j]=(unsigned char)((uint64_t)hlen>>(8*j));write_all(shard,prefix,8);write_all(shard,header,hlen);write_all(shard,payload,total);
     int map=openat(fd,"model.safetensors.index.json",O_WRONLY|O_CREAT|O_EXCL,0600);assert(map>=0);write_all(map,index_json,ilen);assert(!close(map));
     lie_weight_index *idx=NULL;assert(lie_weight_index_open(dir,&idx,&e)==LIE_OK);lie_qwen_ple_weights *w=NULL;size_t before=reads;
-    assert(lie_qwen_ple_weights_open(idx,&c,0,&w,&e)==LIE_OK && reads==before);
+    lie_status open_status=lie_qwen_ple_weights_open(idx,&c,0,&w,&e);
+    if(open_status!=LIE_OK || reads!=before)fprintf(stderr,"PLE open status=%u reads=%zu before=%zu error=%s\n",(unsigned)open_status,reads,before,e.message);
+    assert(open_status==LIE_OK && reads==before);
     lie_qwen_ple_sources sources;assert(lie_qwen_ple_weights_sources(w,&sources,&e)==LIE_OK && reads==before && sources.table_scale.info && sources.table_scale.info->dtype==LIE_WEIGHT_F32);
     float table_scale=7.f;assert(lie_qwen_ple_weights_scale(w,&table_scale,&e)==LIE_OK && table_scale==-.625f);
     table_scale=7.f;fail_at=reads+1;assert(lie_qwen_ple_weights_scale(w,&table_scale,&e)==LIE_BACKEND_FAILED && table_scale==7.f);fail_at=0;

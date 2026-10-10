@@ -15,6 +15,42 @@ static int overlap(lie_cuda_span a,uint64_t an,lie_cuda_span b,uint64_t bn) {
     uintptr_t x=(uintptr_t)a.data,y=(uintptr_t)b.data;
     return x<=y?y-x<an:x-y<bn;
 }
+lie_status lie_cuda_nvfp4_shared_pack_plan(const lie_cuda_nvfp4_shared_pack_args *a,
+                                          lie_cuda_nvfp4_shared_pack_sizes *out,lie_error *e) {
+    if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
+       !a->experts || a->experts>65535 || !a->rows || a->rows>1048576 ||
+       !a->columns || a->columns>1048576 || a->rows%64 || a->columns%64 ||
+       (a->scale2_count!=1 && a->scale2_count!=a->experts))
+        return fail(e,LIE_INVALID,"Invalid shared NVFP4 packing geometry");
+    uint64_t cells=(uint64_t)a->experts*a->rows*a->columns;
+    uint64_t scales=(uint64_t)a->experts*a->rows*(a->columns/16);
+    uint64_t rows=(uint64_t)a->experts*a->rows;
+    if(cells/2>SIZE_MAX || scales>SIZE_MAX || rows>SIZE_MAX/4 ||
+       (cells/2+255)/256>INT32_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"Shared NVFP4 packing exceeds address space");
+    *out=(lie_cuda_nvfp4_shared_pack_sizes){cells/2,scales,(uint64_t)a->scale2_count*4,
+        cells/2,scales,rows*4};
+    return LIE_OK;
+}
+lie_status lie_cuda_nvfp4_shared_pack_validate(const lie_cuda_nvfp4_shared_pack_args *a,
+                                               lie_cuda_nvfp4_shared_pack_sizes *out,lie_error *e) {
+    lie_cuda_nvfp4_shared_pack_sizes z;lie_status s=lie_cuda_nvfp4_shared_pack_plan(a,&z,e);if(s!=LIE_OK)return s;
+    if(!out || !a->stream || !span(a->codes,z.codes,1) || !span(a->scales,z.scales,1) ||
+       !span(a->scale2,z.scale2,4) || !span(a->tiled_codes,z.tiled_codes,1) ||
+       !span(a->tiled_scales,z.tiled_scales,1) || !span(a->row_scale2,z.row_scale2,4))
+        return fail(e,LIE_INVALID,"Invalid shared NVFP4 packing GPU spans or stream");
+    const lie_cuda_span input[]={a->codes,a->scales,a->scale2};
+    const uint64_t in_bytes[]={z.codes,z.scales,z.scale2};
+    const lie_cuda_span output[]={a->tiled_codes,a->tiled_scales,a->row_scale2};
+    const uint64_t out_bytes[]={z.tiled_codes,z.tiled_scales,z.row_scale2};
+    for(unsigned i=0;i<3;++i)for(unsigned j=0;j<3;++j)
+        if(overlap(input[i],in_bytes[i],output[j],out_bytes[j]))
+            return fail(e,LIE_INVALID,"Shared NVFP4 packing output overlaps input");
+    for(unsigned i=0;i<3;++i)for(unsigned j=i+1;j<3;++j)
+        if(overlap(output[i],out_bytes[i],output[j],out_bytes[j]))
+            return fail(e,LIE_INVALID,"Shared NVFP4 packing outputs overlap");
+    *out=z;return LIE_OK;
+}
 lie_status lie_cuda_nvfp4_shared_plan(const lie_cuda_nvfp4_shared_args *a,
                                       lie_cuda_nvfp4_shared_sizes *out,lie_error *e) {
     if(!a || !out || a->abi_version!=1 || a->struct_bytes!=sizeof(*a) ||
