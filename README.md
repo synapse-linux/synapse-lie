@@ -8,8 +8,9 @@ percentage; earlier results below retain only their recorded scope.
 The selected no-MTP HOST PLE prompt-failure recovery is now wired in the
 C17 core and both benchmark clients. It is source-only and unbuilt under this
 freeze; the complete failure-path and end-to-end import remain open.
-The collective also guards reuse of its pinned staging buffers with the prior
-staging events; callers retry readiness without blocking inside the core.
+The collective also guards reuse of each selected role's pinned staging
+buffers with its prior event; callers retry readiness without blocking inside
+the core.
 Read-ahead ordering and the remaining prompt-preparation source mapping are
 still open.
 

@@ -251,9 +251,9 @@ static lie_status gather(lie_cuda_qwen_collective *p,lie_qcol_batch *b,lie_error
     if(!accepted)return fail(e,LIE_RESOURCE_LIMIT,"Collective PLE read was not admitted");
     b->io_active=1;return LIE_OK;
 }
-static lie_status staged_copies_ready(lie_cuda_qwen_collective *p,uint32_t *ready,lie_error *e) {
+static lie_status staged_copies_ready(lie_cuda_qwen_collective *p,uint32_t roles,uint32_t *ready,lie_error *e) {
     *ready=1;
-    for(unsigned role=0;role<2;++role) {
+    for(unsigned role=0;role<2;++role)if(roles&(1u<<role)) {
         cudaEvent_t event=p->batch[role].b.staged_event;
         if(!event){p->phase=LIE_QCOL_FAILED;return fail(e,LIE_BACKEND_FAILED,"Collective staging event is missing");}
         cudaError_t q=cudaEventQuery(event);
@@ -262,11 +262,11 @@ static lie_status staged_copies_ready(lie_cuda_qwen_collective *p,uint32_t *read
     }
     return LIE_OK;
 }
-lie_status lie_cuda_qwen_collective_stage_ready(lie_cuda_qwen_collective *p,uint32_t *ready,lie_error *e) {
+lie_status lie_cuda_qwen_collective_stage_ready(lie_cuda_qwen_collective *p,uint32_t roles,uint32_t *ready,lie_error *e) {
     TRY(lie_qcol_owner(p,0,e));
-    if(!ready || p->phase!=LIE_QCOL_IDLE || p->failed_prompt_mask || lie_qcol_request_active(p))
+    if(!ready || !roles || roles>3 || p->phase!=LIE_QCOL_IDLE || p->failed_prompt_mask || lie_qcol_request_active(p))
         return fail(e,LIE_INVALID,"Collective staging readiness requires an idle round");
-    return staged_copies_ready(p,ready,e);
+    return staged_copies_ready(p,roles,ready,e);
 }
 /* MultiDecoder._pass/_round fail all selected prompt pieces when their HOST
  * read-ahead/stage fails; a mixed round keeps its already staged decode
@@ -322,7 +322,8 @@ static lie_status begin(lie_cuda_qwen_collective *p,const lie_cuda_qwen_collecti
     /* Python stage synchronizes the previous staged event before it writes
      * pinned ids/PLE planes. Keep that lifetime boundary without blocking
      * the C17 owner; callers observe readiness before invoking begin. */
-    uint32_t staging_ready=0;TRY(staged_copies_ready(p,&staging_ready,e));
+    uint32_t staging_ready=0,staging_roles=(rows[0]?1u:0u)|(rows[1]?2u:0u);
+    TRY(staged_copies_ready(p,staging_roles,&staging_ready,e));
     if(!staging_ready)return fail(e,LIE_RESOURCE_LIMIT,"Previous collective staging copies still borrow HOST buffers");
     /* Everything below can submit ordered copies: uncertain failure poisons. */
     TRY(lie_qcol_replay_prepare(p,windows,count,e));

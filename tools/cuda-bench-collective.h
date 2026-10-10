@@ -108,7 +108,7 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
         uint64_t round_start=now_ns();
         for(;;) {
             uint32_t staging_ready=0;
-            COLLECT(lie_cuda_qwen_collective_stage_ready(*owner,&staging_ready,&error),"collective pinned staging frontier");
+            COLLECT(lie_cuda_qwen_collective_stage_ready(*owner,(role_rows[0]?1u:0u)|(role_rows[1]?2u:0u),&staging_ready,&error),"collective pinned staging frontier");
             if(staging_ready)break;
             if(interrupted || now_ns()-start>(uint64_t)o->timeout*1000000000){status=interrupted?130:124;goto done;}
             struct pollfd fds[2]={{lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0},{lie_cuda_qwen_collective_fd(*owner),POLLIN,0}};

@@ -1,9 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared collective Qwen executor
 
-The additive `lie_cuda_qwen_collective_stage_ready` observes both prior
-decode/prompt staging events. A new `begin` refuses without mutation while
-either prior copy may still read pinned IDs, PLE planes or ending rows. Clients
+The additive `lie_cuda_qwen_collective_stage_ready` observes the prior
+staging event of each role selected by the next cohort. A new `begin` refuses
+without mutation while a selected copy may still read pinned IDs, PLE planes
+or ending rows. An unselected role does not delay the cohort. Clients
 retain their selected windows and retry via the existing reactive wake/poll;
 warmup likewise keeps its fill/decode phase. This matches the pinned staging
 buffer lifetime boundary without a blocking wait inside C17 inference.

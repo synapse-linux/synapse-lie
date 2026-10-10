@@ -7,8 +7,9 @@ Pinned `forward.py::stage` waits for its preceding `Buffers.staged` event
 before overwriting HOST token/PLE/last staging. The collective previously
 copied new token IDs into those same HOST buffers at `begin`, even when an
 earlier accepted GDN commit had returned idle before the GPU reached its
-staging event. The C17 owner now queries both role events before mutation,
-refuses a pending reuse, and exposes nonblocking staging readiness. Both
+staging event. The C17 owner now queries the selected role events before
+mutation, refuses a pending reuse, and exposes nonblocking staging readiness.
+An unselected role does not delay the cohort. Both
 benchmark clients and the synthetic warmup wait/retry at that frontier. The
 [source ledger](STAGING-LIFETIME-SOURCE.md) records the exact boundary.
 
