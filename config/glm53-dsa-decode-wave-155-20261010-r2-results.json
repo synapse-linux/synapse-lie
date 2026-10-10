@@ -1,0 +1,111 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-dsa-decode-performance.v1",
+  "recorded_at": "2026-10-10T10:02:43.531015+00:00",
+  "host": "192.168.5.155",
+  "comparison": "One same-input original-antirez-Q2 C1 128K sample versus the saved direct-DSA-top-k parent; chunk2048, TG128, cache off, greedy AR, one repetition. Separate PP, TG, TTFT and end-to-end timing; no build/reference rerun.",
+  "candidate": {
+    "run_id": "glm53-dsa-decode-wave-core128k-155-20261010-r2",
+    "plan": "config/glm53-dsa-decode-wave-core128k-155-20261010-r2-plan.json",
+    "plan_sha256": "dd72a2e6145d6075c05b43864b0dc5017a82aae4643d02bfddb580db15103a5d",
+    "build_record": "evidence/glm53-dsa-decode-wave-r1-build.json",
+    "build_record_sha256": "833d3aac18f41fa9bfe7d85893056869f7327f13e5490ca98640c5148600fe08",
+    "executable": ".deps/glm53-dsa-decode-wave-r1/synapse-lie-bench",
+    "executable_sha256": "f1296708a046304c7f3027751f7446f4bd5acbdcc74e7b6013551a3d01e7afbf",
+    "dispatch": "Decode index-score wave: eight head waves in a 256-thread block; split-key latent attention is OFF. Prefill profile and all other flags match direct-top-k parent.",
+    "exit_code": 0,
+    "cpu_peak_celsius": 94.25,
+    "metrics": {
+      "prefill_ns": 452485974589,
+      "decode_ns": 14209495977,
+      "first_token_ns": 458238870283,
+      "total_ns": 475111467528,
+      "prefill_tps": 289.6708569123158,
+      "decode_tps": 9.00806053973944,
+      "first_token_s": 458.238870283,
+      "total_s": 475.111467528,
+      "output_tokens": 128,
+      "output_bytes": 594,
+      "finish": "length"
+    }
+  },
+  "parent": {
+    "run_id": "glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1",
+    "plan": "config/glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1-plan.json",
+    "plan_sha256": "e349bce0e2439dc98a1e335254babc066aa4d4f18adfb7ff1991c8b642d3e3e5",
+    "executable_sha256": "289f198f883f4367515e87dbe0b4ff3c2ca3c7f481b0813c324d5a3fb9b962ab",
+    "bench": "evidence/glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1/bench.jsonl",
+    "bench_sha256": "b65a76b3d48608eab9062f05f0d36edcec77c4516a9115ba9686d966c732b398",
+    "exit_code": 0,
+    "metrics": {
+      "prefill_tokens": 131072,
+      "output_tokens": 128,
+      "prefill_ns": 454995201974,
+      "decode_ns": 15914762476,
+      "first_token_ns": 460662878506,
+      "total_ns": 478725964214,
+      "prefill_tps": 288.07336743627883,
+      "decode_tps": 8.042847022883837,
+      "first_token_s": 460.662878506,
+      "total_s": 478.725964214,
+      "finish": "length"
+    }
+  },
+  "change_percent": {
+    "prefill_tps": 0.5545425772100598,
+    "decode_tps": 12.000893640141829,
+    "first_token_s": -0.5262000339296913,
+    "total_s": -0.7550241591626428
+  },
+  "diagnostics": {
+    "physical_ids_sha256": "f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5",
+    "same_physical_ids_as_parent": true,
+    "output_ids_equal_to_parent": true,
+    "output_id_differences": 0,
+    "first_output_difference_zero_based": null,
+    "task_quality": "unassessed",
+    "numerical_diagnostics_binding": false,
+    "performance_requires_numeric_pass": false
+  },
+  "qualification": {
+    "repetitions": 1,
+    "statistical_qualification": false,
+    "interpretation": "Promising one-shot decode result (+12.00% TG); retain as the leading decode profile for later composition. One sample is not statistical qualification; output identity and numerical checks do not determine performance eligibility."
+  },
+  "artifacts": {
+    "bench": "evidence/glm53-dsa-decode-wave-core128k-155-20261010-r2/bench.jsonl",
+    "bench_sha256": "f59c6181f202973869d64301f491dcbb5e35673d21e91412c72e71017ea9d2bd",
+    "collection": "evidence/glm53-dsa-decode-wave-core128k-155-20261010-r2/collection.json",
+    "collection_sha256": "49f65c63bdc6ffff62eb5334790d7d794018e756ca2e7aec6fb7aae5cba0b3b2",
+    "release": "evidence/glm53-dsa-decode-wave-core128k-155-20261010-r2/release.json",
+    "release_sha256": "113fd5de78b8c7c9f1a0bea4560333c20909dff255f9143282acea4e661a9917",
+    "strong_closure": "evidence/glm53-dsa-decode-wave-core128k-155-20261010-r2/strong-closure.json",
+    "strong_closure_file_sha256": "8113980cbefd451f34ef76727ecfde94a8f5ecf14e8226edbbeefcbc328493f8",
+    "strong_closure_release_sha256": "113fd5de78b8c7c9f1a0bea4560333c20909dff255f9143282acea4e661a9917",
+    "attempt_r1": {
+      "file": "evidence/glm53-dsa-decode-wave-r1-preflight-attempt.json",
+      "sha256": "4660782d4c7ba11de2c9af46c4992c46c6982e84669802ba43051356dd1b6d5f",
+      "exit_code": 1,
+      "stage": "sandbox preflight before lease acquisition",
+      "reason": "/dev/kfd was hidden in the sandbox; no benchmark child, GPU lease, model validation or registry update. Frozen r2 ran normally."
+    }
+  },
+  "strong_closure": {
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "model_stats_unchanged": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "coordination": {
+    "performance_host": ".155",
+    "157_used": false,
+    "future_157_grant": false
+  },
+  "task_quality": "unassessed",
+  "statistical_qualification": false,
+  "numerical_diagnostics_binding": false
+}

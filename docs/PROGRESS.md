@@ -9080,7 +9080,7 @@ composite. `.155` closure verified no KFD clients, released lease and unchanged
 model stats; `.157` was not used. Continue with Kyojin's split-key DSA decode,
 which targets the unchanged TG path. [Plan and raw timeout/closure record](../config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json).
 
-## GLM Kyojin port: split-key DSA decode built — 2026-10-10 UTC
+## GLM Kyojin port: split-key DSA decode measured — 2026-10-10 UTC
 
 Added an opt-in decode route that launches 16 selected-key partitions per
 head, computes each warp's dot over contiguous latent dimensions, stores
@@ -9088,6 +9088,24 @@ F32 softmax `(m,l,acc)` partials in 2.1 MiB of session-owned scratch, then
 combines them. The original F16 latent cache, selected IDs, and prefill path
 are unchanged. HIP compilation and the focused session-lifetime CTest pass;
 the ASan/UBSan lifetime test passes with LeakSanitizer disabled because the
-Python wrapper runs under ptrace. The original-Q2 `.155` 128K performance
-screen is frozen against the direct-top-k checkpoint; PP, TG, total and output
-diagnostics are pending. [Build record and plan](../evidence/glm53-dsa-decode-split-r1-build.json).
+Python wrapper runs under ptrace. Against the saved direct-top-k candidate,
+one original-Q2 `.155` 128K sample gives TG +0.31%, PP −0.86%, TTFT +0.87%
+and total time +0.81%. This is effectively flat for that sample; keep the
+split path available for composition but do not claim a decode speedup. The
+75/128 changed output IDs are diagnostics only, and task quality is
+unassessed. [Build and result records](../config/glm53-dsa-decode-split-155-20261010-r1-results.json).
+
+## GLM Kyojin port: wave decode scorer measured — 2026-10-10 UTC
+
+Measured the existing opt-in eight-wave F32 index scorer as a decode-only
+change against the saved direct-top-k parent, with identical 128K physical
+input IDs. One C1 sample gives TG 9.008 versus 8.043 tok/s (+12.00%), PP
++0.55%, TTFT −0.53% and total time −0.76%. All128 sampled output IDs match,
+which is recorded only as a diagnostic; task quality remains unassessed and
+the result is not statistical qualification. Keep wave scoring as the leading
+opt-in decode profile and combine it with selected prefill imports before the
+final integration/task stage. The first sandbox invocation exited 1 before
+lease acquisition because `/dev/kfd` was hidden; the frozen host-level r2
+retry completed and independently closed with KFD empty and the original
+lease free. `.157` was not used. [Build, exact plans, raw timings and
+closures](../config/glm53-dsa-decode-wave-155-20261010-r2-results.json).

@@ -1,0 +1,105 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-dsa-decode-performance.v1",
+  "recorded_at": "2026-10-10T10:02:43.491874+00:00",
+  "host": "192.168.5.155",
+  "comparison": "One same-input original-antirez-Q2 C1 128K sample versus the saved direct-DSA-top-k parent; chunk2048, TG128, cache off, greedy AR, one repetition. Separate PP, TG, TTFT and end-to-end timing; no build/reference rerun.",
+  "candidate": {
+    "run_id": "glm53-dsa-decode-split-core128k-155-20261010-r1",
+    "plan": "config/glm53-dsa-decode-split-core128k-155-20261010-r1-plan.json",
+    "plan_sha256": "bec289e445f8aa537bb7061e647349339715ea02c807fa6395ae1416a2096639",
+    "build_record": "evidence/glm53-dsa-decode-split-r1-build.json",
+    "build_record_sha256": "513f693633f30d05984ad87ed930ce1dea086219b42055951e64d031c472b7b5",
+    "executable": ".deps/glm53-dsa-decode-split-r1/synapse-lie-bench",
+    "executable_sha256": "0cb1084a7633983ab50aa1386ec059a015f21eb346e257ee47a853f095e6aae0",
+    "dispatch": "Split-key latent attention: 16 selected-key partitions per head, coalesced warp-per-key dots, 2.1 MiB session scratch and partial softmax combine. Decode-index scorer stays scalar.",
+    "exit_code": 0,
+    "cpu_peak_celsius": 93.625,
+    "metrics": {
+      "prefill_ns": 458935905019,
+      "decode_ns": 15865526042,
+      "first_token_ns": 464651111034,
+      "total_ns": 482626886055,
+      "prefill_tps": 285.59979414679617,
+      "decode_tps": 8.06780687013794,
+      "first_token_s": 464.651111034,
+      "total_s": 482.626886055,
+      "output_tokens": 128,
+      "output_bytes": 581,
+      "finish": "length"
+    }
+  },
+  "parent": {
+    "run_id": "glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1",
+    "plan": "config/glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1-plan.json",
+    "plan_sha256": "e349bce0e2439dc98a1e335254babc066aa4d4f18adfb7ff1991c8b642d3e3e5",
+    "executable_sha256": "289f198f883f4367515e87dbe0b4ff3c2ca3c7f481b0813c324d5a3fb9b962ab",
+    "bench": "evidence/glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1/bench.jsonl",
+    "bench_sha256": "b65a76b3d48608eab9062f05f0d36edcec77c4516a9115ba9686d966c732b398",
+    "exit_code": 0,
+    "metrics": {
+      "prefill_tokens": 131072,
+      "output_tokens": 128,
+      "prefill_ns": 454995201974,
+      "decode_ns": 15914762476,
+      "first_token_ns": 460662878506,
+      "total_ns": 478725964214,
+      "prefill_tps": 288.07336743627883,
+      "decode_tps": 8.042847022883837,
+      "first_token_s": 460.662878506,
+      "total_s": 478.725964214,
+      "finish": "length"
+    }
+  },
+  "change_percent": {
+    "prefill_tps": -0.8586608722272127,
+    "decode_tps": 0.3103359691299046,
+    "first_token_s": 0.8657594770679955,
+    "total_s": 0.8148548715975368
+  },
+  "diagnostics": {
+    "physical_ids_sha256": "f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5",
+    "same_physical_ids_as_parent": true,
+    "output_ids_equal_to_parent": false,
+    "output_id_differences": 75,
+    "first_output_difference_zero_based": 53,
+    "task_quality": "unassessed",
+    "numerical_diagnostics_binding": false,
+    "performance_requires_numeric_pass": false
+  },
+  "qualification": {
+    "repetitions": 1,
+    "statistical_qualification": false,
+    "interpretation": "Measured as opt-in only. Its single sample did not show a practical TG or total-time gain; keep the implementation available for composition/attribution, not in the default profile."
+  },
+  "artifacts": {
+    "bench": "evidence/glm53-dsa-decode-split-core128k-155-20261010-r1/bench.jsonl",
+    "bench_sha256": "4cba8c54254b5181b425fe7fb421e58a3d2e870965f9b4982c0af2ea5c1dd839",
+    "collection": "evidence/glm53-dsa-decode-split-core128k-155-20261010-r1/collection.json",
+    "collection_sha256": "8c33c327daaa9f2ca72a4465a661122803aa39d2fcf3a94d56fcedc1d51e11b6",
+    "release": "evidence/glm53-dsa-decode-split-core128k-155-20261010-r1/release.json",
+    "release_sha256": "0c80079ae24a3ac70c10f6ca31f222b4c8e58ca157a04a8725a7b2bd83a3fa1b",
+    "strong_closure": "evidence/glm53-dsa-decode-split-core128k-155-20261010-r1/strong-closure.json",
+    "strong_closure_file_sha256": "642f0b8eae1cb5d319f07dd380e65ffce23fe78c05a1802fae5bf2580bf8327d",
+    "strong_closure_release_sha256": "0c80079ae24a3ac70c10f6ca31f222b4c8e58ca157a04a8725a7b2bd83a3fa1b",
+    "attempt_r1": null
+  },
+  "strong_closure": {
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "model_stats_unchanged": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "coordination": {
+    "performance_host": ".155",
+    "157_used": false,
+    "future_157_grant": false
+  },
+  "task_quality": "unassessed",
+  "statistical_qualification": false,
+  "numerical_diagnostics_binding": false
+}

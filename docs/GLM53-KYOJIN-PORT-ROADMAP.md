@@ -156,6 +156,31 @@ The original LIE GGUF, Kyojin EXL3 pack, prompts and speculative mode differ.
 There is no published 16K point in that series. Keep LIE AR and MTP curves
 separate. [Source and measurement comparison](GLM53-LIE-KYOJIN-COMPARISON.md).
 
+## Decode screen: split-key latent attention
+
+The opt-in short-query port assigns selected keys to 16 partitions per head,
+uses coalesced warp-per-key 512-D dot products, and combines per-partition
+F32 softmax state in 2.1 MiB of session-owned scratch. Against the saved
+direct-top-k parent, one same-input C1 128K sample changed TG by +0.31%, PP
+by −0.86%, TTFT by +0.87%, and total time by +0.81%. This does not show a
+practical gain in that sample. Keep it available as a separate decode policy;
+do not make its output differences a rejection rule. Task quality is
+unassessed and the run is not statistical qualification. [Result and
+receipts](../config/glm53-dsa-decode-split-155-20261010-r1-results.json).
+
+## Decode screen: Kyojin few-query head-wave scoring
+
+The existing opt-in wave scorer maps the same F32 index score work across
+eight head waves in a 256-thread block and replaces repeated block barriers
+with lane shuffles. The matched 128K C1 sample against the saved direct-top-k
+parent observed TG 9.008 versus 8.043 tok/s (+12.00%), PP +0.55%, TTFT −0.53%
+and total time −0.76%. All128 output IDs matched in this run, as a diagnostic
+only. This is the strongest decode result so far, but one sample cannot
+separate kernel gain from run variation. Keep the wave path as the leading
+opt-in decode candidate for the next composite; defer statistical repetition,
+full-curve work and task evaluation until the source imports are composed.
+[Result, exact plans, raw sample and closures](../config/glm53-dsa-decode-wave-155-20261010-r2-results.json).
+
 ## What is actually connected
 
 | Execution block | Current measured candidate | Remaining conversion |
@@ -163,7 +188,7 @@ separate. [Source and measurement comparison](GLM53-LIE-KYOJIN-COMPARISON.md).
 | BF16 and F32 router matrices | Matrix paths enabled for prefill; decode uses its existing entries | Preserve these imports in one reproducible candidate profile; select dense tiles by the actual original-weight shapes. |
 | IQ2 gate/up and Q2 down | IQ2 paired gate/up BM256 and opt-in single-matrix Q2-down BM256 are connected. The latter is mixed by context (PP −3.19% at 16K, +1.06% at 128K in one sample). | Complete the routed bundle and choose the context/shape dispatch only after the other prefill imports; decode remains separate. |
 | Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point | Keep it in the composite while importing the native MoE schedule; retain the separate decode route and measure both rates. |
-| DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; first output difference at token index78. | Keep both score/refinement policies opt-in; finish bounded score backing and evaluate task behavior only in the final integration stage. |
+| DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep both score/refinement policies opt-in; retain split-key as a measured alternative, and compose the wave scorer with the selected prefill imports before final integration/task evaluation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
 | mHC / residual operations | Owned graph and decode numerical ports connected | Fold only remaining demonstrated adjacent work while preserving the original weights and phase policy. |
 | GLM MTP | Original embedded layer 45 is catalogued; provider entries return `LIE_UNSUPPORTED` | Predictor, target verification, accepted-prefix state commit and benchmark integration remain to implement. |
@@ -182,7 +207,7 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 | 1 | **One reproducible composite profile, with chunk KDA connected** | Carry the current matrix/IQ2 flags and saved archives into an explicit build profile. Enable KDA only in eligible prefill calls. Use the block-16 diagonal/triangular preparation and keep decode separate. | Measured at 16K and 128K against same-host, same-input saved controls. PP changes +4.27%/+10.28%; raw receipts retained. Single samples; task quality unassessed. |
 | 2 | **Complete native MoE tile reuse for original IQ2/Q2** | Adapt `mpw2` scheduling to two output tiles per wave. Change weight addressing, gate/up ownership and the epilogue together; share activation fragments and keep coalesced stores. Carry useful output-row policies into the original Q2 down shape. | IQ2 gate/up BM256 and Q2-down BM256 are connected and measured in complete original-model runs. Down-tile PP is −3.19% at 16K and +1.06% at 128K in one sample each; the combined routed candidate still needs bundle-level attribution and later integrated evaluation. |
 | 3 | **Complete DSA prefill at 128K** | Port the query/key tile reuse and bounded score/top-k slab from `dsa_triton.py` and `mla_attn.py`; integrate scoring, selection and sparse attention as one stage. Reuse the existing QK/PV bodies where already equivalent. | Direct top-k is connected and measured: PP +8.04%, total −7.14% in one 128K sample versus exact F32 refinement, with first output difference at token78. The bounded score slab and final task evaluation remain. |
-| 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination and short-row projection policy to original weights. Reuse native I8 Q8 readers and compare useful load/shape variants. Keep prefill and decode selection independent. | An explicit AR decode candidate measured against the saved AR reference, with no prefill regression forced by shared dispatch. |
+| 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination, few-query head-wave indexer and short-row projection policy to original weights. Reuse native I8 Q8 readers and keep prefill/decode dispatch independent. | Split-key has a neutral one-shot TG result (+0.31%); wave scoring has a promising +12.00% one-shot TG result with prefill nearly flat. Compose these with the other selected imports before spending another full-model cycle. |
 | 5 | **GLM MTP through the existing LIE ABI** | Connect embedded layer 45, shared embedding/head and hidden-state input. Add per-position target logits and transactional KDA/DSA state; commit the accepted prefix. Then batch verification and avoid unprofitable draft lengths. | Separate AR/MTP rates, accepted/drafted counts, verification width, draft/verify time and memory. A stub or serial draft loop is not completed MTP. |
 | 6 | **One integrated candidate and final evaluation** | Compose the beneficial prefill and decode selections; wire the same provider into existing bench/server paths. Finish integration and task evaluation after the source imports. | Full 2K/8K/16K/32K/64K/128K PP/TG table and graph, plus separately reported task outcomes and MTP results. |
 

@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-preflight-attempt.v1",
+  "recorded_at": "2026-10-10T09:52:42.698242+00:00",
+  "run_id": "glm53-dsa-decode-wave-core128k-155-20261010-r1",
+  "plan": "config/glm53-dsa-decode-wave-core128k-155-20261010-r1-plan.json",
+  "plan_sha256": "a02263a4e84d27cce2d1dcdafd637dc9089053ca0b5888d980b1fdea07da12ce",
+  "command": [
+    "python3",
+    "tools/run-glm53-gpu-155.py",
+    "--plan",
+    "config/glm53-dsa-decode-wave-core128k-155-20261010-r1-plan.json"
+  ],
+  "exit_code": 1,
+  "failure_stage": "initial host probe before lease acquisition",
+  "error": "AssertionError: ROCm KFD device is absent or inaccessible",
+  "benchmark_child_started": false,
+  "gpu_lease_acquired": false,
+  "registry_advanced": false,
+  "output_directory_contents": [],
+  "157_used": false,
+  "interpretation": "The command ran in a device-masked sandbox and exited before model stat validation or benchmark launch. It does not indicate a candidate build, numerical, or model failure."
+}

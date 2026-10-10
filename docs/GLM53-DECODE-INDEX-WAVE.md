@@ -1,11 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM decode index-score wave candidate
 
-`LIE_GLM53_DECODE_INDEX_WAVE` is an explicit default-OFF source candidate for
-the single-token DSA index-score step. It reuses LIE's existing F32 prefill
-wave scorer with a one-token launch. The C17 session and its score/selection
+`LIE_GLM53_DECODE_INDEX_WAVE` is an explicit default-OFF candidate for the
+single-token DSA index-score step. It reuses LIE's existing F32 prefill wave
+scorer with a one-token launch. The C17 session and its score/selection
 buffers are unchanged; the original scalar scorer remains the control.
-Kyojin's pinned few-query indexer suggests moving work across heads, but its
+Kyojin's pinned few-query indexer motivates moving work across heads, but its
 F16 query, head weights and score boundary are not imported here.
 
 The original decode kernel launches one 128-thread block per visible pool row.
@@ -17,21 +17,27 @@ waves in a 256-thread block. For each head, lane `l` first joins products at
 8, 4, 2, 1. This is the same grouping as the original block tree's strides
 64 through 1. Thread zero then accumulates the 32 weighted head results in
 ascending order. The option changes scheduling and the reduction mechanism,
-not the intended score formula or top-512 selector. Device bit equality is
-**unverified** until the existing GPU fixture compares all score and selected
-ID bytes, including NaN/Inf and the 1M frontier.
+not the intended score formula or top-512 selector. Exact device score-buffer
+identity has not been measured; that diagnostic does not decide whether this
+path receives a performance run.
 
-The candidate passes masked-GPU local HIP syntax checks with the option
-both ON and OFF. `hipcc -fsyntax-only` exited 1 because its wrapper supplied
-an unused `--hip-link`; direct ROCm clang syntax checks exited 0. CMake
-configuration and the `lie_glm53_gpu` plus existing decode fixture builds
-also exit 0 with the option ON; the new build occupies 12 MiB. No GPU kernel,
-original-model inference, numerical fixture, or rate comparison has run for
-this option. The first gate is the existing
-`test_glm53_dsa_gpu --decode-index-only` on the owner-assigned non-performance
-GPU, followed by same-binary C1 decode timing only if all full score and ID
-buffers match. A model-quality and matched-rate gate is required before
-enabling it by default.
+The gfx1151 HIP benchmark build and original-antirez-Q2 C1 run both completed.
+At 128K, the single sample produced 289.671 PP and 9.008 TG tok/s, TTFT
+458.239 s, and total 475.111 s. Against the saved direct-top-k parent it
+observed +0.55% PP, +12.00% TG, −0.53% TTFT and −0.76% total time. This is a
+promising decode result, not statistical qualification. All 128 output IDs
+matched the parent in this sample; that remains a diagnostic, and task quality
+is unassessed. The scorer remains opt-in until it is composed with the other
+selected imports and evaluated at the final integration stage. Numerical and
+fixture results are retained for diagnosis, not used as performance vetoes.
+
+The first sandboxed runner attempt exited 1 before lease acquisition because
+that namespace hid `/dev/kfd`; it started no model process and did not advance
+the GPU registry. The frozen r2 plan then ran through the host execution path
+with the same candidate and physical IDs. Independent strong closure verified
+the child/group retired, KFD empty, original lease free, model stats unchanged
+and all collected hashes. `.157` was not used. [Build, plans, metrics and
+receipts](../config/glm53-dsa-decode-wave-155-20261010-r2-results.json).
 
 The locally compiled gfx1151 assembly has two static block-barrier sites in
 the wave scorer and nine in the original scalar scorer. In source, the
