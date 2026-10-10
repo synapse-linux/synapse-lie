@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM bounded-index candidate-count diagnostic
 
+The first original-model 128K `.155` diagnostic and its 26-query GPU fixture
+have now completed. See the [measured candidate distribution and graph](GLM53-INDEX-128K-CANDIDATES.md).
+The preparation status and unrun statements below describe the earlier
+checkpoint before that admitted run.
+
 `LIE_GLM53_INDEX_CANDIDATE_DIAG=ON` is a default-OFF diagnostic build option.
 It requires the bounded WMMA indexer. For each sparse DSA layer, it counts
 the approximate score rows that satisfy the **same** refinement predicate,

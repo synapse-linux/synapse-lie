@@ -1,0 +1,93 @@
+{
+  "GPU_job_started": false,
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "checkpoint": "a81b6a704021750fb15c6bc534cc4983ad361527",
+  "command": [
+    ".deps/glm53-index-candidate-diag-local/synapse-lie-bench",
+    "--suite",
+    "core",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+    "--context",
+    "131200",
+    "--chunk",
+    "2048",
+    "--users",
+    "1",
+    "--tg",
+    "128",
+    "--warmups",
+    "0",
+    "--repetitions",
+    "1",
+    "--timeout-ms",
+    "1190000",
+    "--kv-cache-ram-mb",
+    "0",
+    "--output",
+    "evidence/glm53-index-candidate-count-model128k-155-20261010-r1/bench.jsonl"
+  ],
+  "cpu_limit_celsius": 98,
+  "environment": {
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  },
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "executable_sha256": "52aa2dd205347cda70f22f33e79c9b5c53b802ce991132b8f87a812f4d4706e4",
+  "headline_eligible": false,
+  "host": "192.168.5.155",
+  "host_checks": [
+    "evidence/glm53-index-candidate-count-model128k-155-20261010-r1-build.json",
+    "evidence/glm53-index-candidate-count-model128k-155-20261010-r1-readiness.json"
+  ],
+  "instrumentation": "candidate-count-sync",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_atime_ns": 1791587598000000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_mtime_ns": 1788618853720000000,
+      "st_size": 96505816384
+    }
+  },
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "peer_confirmation_required": false,
+  "previous_registry_sha256": "b12cc00220353ebd5083dfdcc4436383851ae56e893621ce2aede5d3574d0ac4",
+  "previous_run_id": "glm53-index-candidate-count-functional-155-20261010-r2",
+  "previous_strong_closure_sha256": "e79a7f128b23fc0824a3e220f0c5b96bb5adf281745c2c81adff99613a8b895f",
+  "result_contract": {
+    "candidate_records_expected": 693,
+    "compare_output_ids_to": "evidence/glm53-long-128k-155-20261010-r1/review.json",
+    "context_capacity": 131200,
+    "output_tokens": 128,
+    "physical_input_sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "prompt_tokens": 131072
+  },
+  "run_id": "glm53-index-candidate-count-model128k-155-20261010-r1",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "scope": "Diagnostic-only original antirez GLM Q2 128K C1/TG128 candidate-count distribution on owner-reserved .155, exact canonical physical IDs, chunk2048, cache0; timings never canonical; no .157.",
+  "source": {
+    ".deps/glm53-index-candidate-diag-local/CMakeCache.txt": "3289df1493d7cfeda19a0bbec301a1b35fab9f6da7cc5742e54b41e46bb29b2b",
+    "cmake/glm53/CMakeLists.txt": "cf7cce506f629dda7206580a14c8074eb909bf722100e1eabbb82a1999128423",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "evidence/glm53-index-candidate-count-functional-155-20261010-r2/strong-closure.json": "e79a7f128b23fc0824a3e220f0c5b96bb5adf281745c2c81adff99613a8b895f",
+    "evidence/glm53-index-candidate-count-model128k-155-20261010-r1-build.json": "c69bc035a0eb84caefada7b20b5f48de97d58696b335c7ece27bcf3cfa7bdd5b",
+    "evidence/glm53-index-candidate-count-model128k-155-20261010-r1-readiness.json": "814ee90362a9f7541a4e475d5cf19b7c3b87008d286dfee3137ff8a37edd650e",
+    "src/models/glm53/dsa_batch.hip.inc": "33ebb8bad6ef05e06304313805700ccbe64912441a80beb292efd2afe4afd880",
+    "src/models/glm53/index_scores_wmma.hip.inc": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
+    "src/models/glm53/index_select_batch.hip.inc": "99839a8f417ae84615b83f2fce18182ec9bd9bc7fd6da6d779ddb11004f76a29",
+    "src/models/glm53/prefill.inc": "b5168af58a1893d18d8f8d62d42d8989134b0ac0bc2ee14a018897096d42a809",
+    "src/models/glm53/session.c": "78a1b1ea863f3f223b82cc434e46fecd17627776f7c02da67b3cd5f4595d19b7",
+    "tools/run-glm53-gpu-155.py": "c0575327cfa6c6e45abade670f917f89bbdfd2056385b21824aee9078cf3a4e7",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73"
+  },
+  "timeout_seconds": 1200
+}

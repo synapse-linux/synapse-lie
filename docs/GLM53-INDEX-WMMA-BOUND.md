@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM Flash matrix indexer with input-scaled refinement
 
+The later [original-model 128K candidate-count diagnostic](GLM53-INDEX-128K-CANDIDATES.md)
+now measures the previously missing passing-row distribution. It also
+qualifies the counter's GPU predicate and a paired, synthetic 256-CTA grid
+component; the historical pending-diagnostic statements below describe the
+earlier checkpoint.
+
 The opt-in Kyojin-inspired WMMA index scorer previously used a fixed `1e-4`
 margin around the approximate rank-512 score. That margin restored the saved
 original-model output, but it was measured rather than derived from the input

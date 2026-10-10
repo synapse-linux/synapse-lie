@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-10T01:15:45.109347+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "cpu_celsius": [
+    47.375
+  ],
+  "disk_available_bytes": 75255296000,
+  "exit_code": 0,
+  "host": "192.168.5.155",
+  "kfd_clients": [],
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "mem_available_bytes": 115212013568,
+  "model_access": false,
+  "previous_registry_sha256": "3907c5e94a90597196cd6ba7205a27686694bbd6a36b6bc18920008743aea225",
+  "previous_run_id": "glm53-profile-256k-155-20261010-r1",
+  "previous_strong_closure_sha256": "c7d100673bd2b93015ab7cbf6da3be4ad3e051bfaf88c23ce7e4875bad264fc7",
+  "schema": "synapse-lie.glm53-gpu155-readiness.v1",
+  "scope": "Read-only preflight for synthetic candidate-count GPU fixture; fresh runner checks required at admission."
+}

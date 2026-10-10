@@ -1,0 +1,30 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-10T01:17:55.964807+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "cpu_celsius": [
+    53.75
+  ],
+  "disk_available_bytes": 75246247936,
+  "exit_code": 0,
+  "host": "192.168.5.155",
+  "kfd_clients": [],
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "mem_available_bytes": 115195285504,
+  "model_stat": {
+    "st_atime_ns": 1791587598000000000,
+    "st_ctime_ns": 1788618853720000000,
+    "st_dev": 2051,
+    "st_ino": 219741,
+    "st_mtime_ns": 1788618853720000000,
+    "st_size": 96505816384
+  },
+  "previous_registry_sha256": "b12cc00220353ebd5083dfdcc4436383851ae56e893621ce2aede5d3574d0ac4",
+  "previous_run_id": "glm53-index-candidate-count-functional-155-20261010-r2",
+  "previous_strong_closure_sha256": "e79a7f128b23fc0824a3e220f0c5b96bb5adf281745c2c81adff99613a8b895f",
+  "schema": "synapse-lie.glm53-gpu155-readiness.v1",
+  "scope": "Read-only original-model 128K candidate-count preflight; runner rechecks all guarded state at admission."
+}

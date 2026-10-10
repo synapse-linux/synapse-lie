@@ -1,0 +1,51 @@
+{
+  "GPU_job_started": false,
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "checkpoint": "a81b6a704021750fb15c6bc534cc4983ad361527",
+  "command": [
+    ".deps/glm53-index-candidate-diag-local/test_glm53_index_wmma_gpu",
+    "--candidate-count-only"
+  ],
+  "cpu_limit_celsius": 98,
+  "environment": {
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  },
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "executable_sha256": "d50844aec8f23873dcb50e5918a678fc3268569861d894349f11de8022cf8e26",
+  "host": "192.168.5.155",
+  "host_checks": [
+    "evidence/glm53-index-candidate-count-functional-155-20261010-r1-build.json",
+    "evidence/glm53-index-candidate-count-functional-155-20261010-r1-readiness.json"
+  ],
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "models": {},
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "peer_confirmation_required": false,
+  "previous_registry_sha256": "3907c5e94a90597196cd6ba7205a27686694bbd6a36b6bc18920008743aea225",
+  "previous_run_id": "glm53-profile-256k-155-20261010-r1",
+  "previous_strong_closure_sha256": "c7d100673bd2b93015ab7cbf6da3be4ad3e051bfaf88c23ce7e4875bad264fc7",
+  "result_contract": {
+    "candidate_count_queries": 26,
+    "exit_code": 0,
+    "original_weights": false
+  },
+  "run_id": "glm53-index-candidate-count-functional-155-20261010-r1",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "scope": "One synthetic 26-query original-format candidate-count GPU fixture on owner-reserved .155; no GGUF, no performance claim, no .157.",
+  "source": {
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "evidence/glm53-index-candidate-count-functional-155-20261010-r1-build.json": "d1d08abde830c9bd12d0bd394f6d408805f17b7db5d1ca8a26674b47a8a43481",
+    "evidence/glm53-index-candidate-count-functional-155-20261010-r1-readiness.json": "746ab9ec3450e03242277689b65a49fa536349a4ec316e0e62df10d93c5480d5",
+    "evidence/glm53-profile-256k-155-20261010-r1/strong-closure.json": "c7d100673bd2b93015ab7cbf6da3be4ad3e051bfaf88c23ce7e4875bad264fc7",
+    "src/models/glm53/index_scores_prefill.hip.inc": "3e9942fe00866258a9c888631a4c68fb715b18387a863f494c8ebd0056d2bad6",
+    "src/models/glm53/index_scores_wmma.hip.inc": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "b7d3da937ebd4ee3b6028c0da909f46f29638aa885caade9fadb735500948bea",
+    "tools/run-glm53-gpu-155.py": "c0575327cfa6c6e45abade670f917f89bbdfd2056385b21824aee9078cf3a4e7",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73"
+  },
+  "timeout_seconds": 180
+}

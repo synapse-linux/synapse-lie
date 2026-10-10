@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-10T01:16:20.414892+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "cpu_celsius": [
+    47.75
+  ],
+  "disk_available_bytes": 75254771712,
+  "exit_code": 0,
+  "host": "192.168.5.155",
+  "kfd_clients": [],
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "mem_available_bytes": 115203571712,
+  "model_access": false,
+  "previous_registry_sha256": "41805dc63475dd65592d4fabc98a803e471339cf2d4b94b0e800ece60f3d3481",
+  "previous_run_id": "glm53-index-candidate-count-functional-155-20261010-r1",
+  "previous_strong_closure_sha256": "a067937980d865f8dcc4047023a4ff6fe26c53b493aa4b4fbc78dd680e7fbd60",
+  "schema": "synapse-lie.glm53-gpu155-readiness.v1",
+  "scope": "Retry only: r1 exited 2 before GPU kernels because sandbox hid /dev/kfd; r1 independently closed. Escalated device visibility checked read-only."
+}

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # GLM index refinement CTA cap
 
+The [later 128K-shaped paired GPU component](GLM53-INDEX-128K-CANDIDATES.md)
+now measures this default-OFF candidate: cap256 is 11.000% faster than
+cap1024 with 5.658% passing rows, but 18.822% slower in a full-refinement
+fallback. Both F32 outputs are byte-identical. The unrun statements below
+refer to the earlier preparation checkpoint; no original-model cap256 PP/TG
+result has been claimed.
+
 The bounded WMMA sparse indexer launches one 256-thread CTA for eight pooled
 rows. Every wave checks one approximate score and recomputes a passing row in
 the original F32 product, tree and head order. At long context, the current

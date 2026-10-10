@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM original-model 128K candidate counts and paired grid on .155 — 2026-10-10 UTC
+
+The diagnostic-ON bounded indexer completed the exact 128K C1/TG128 physical
+request on `.155`. All 693 candidate-count records passed independent depth
+and geometry checks; all 128 generated IDs match the earlier uninstrumented
+canonical request. Only 5.814% of visible score rows pass the current bound
+overall, falling to 3.539% in the last 16K window. No `-Inf` cutoff occurred.
+A separate synthetic 128K-shaped paired component keeps every F32 score byte
+equal: cap256 reduces mixed-case refinement latency by 11.000%, but increases
+full-fallback latency by 18.822%. This is no model PP/TG improvement; the
+diagnostic run's synchronized timings are ineligible as rates. All GPU scopes
+are independently strongly closed with the original lease free. The initial
+fixture failure from sandbox-hidden `/dev/kfd` is retained. The cap remains
+default OFF pending a larger or fallback-safe benefit.
+[Full result and graph](GLM53-INDEX-128K-CANDIDATES.md),
+[analysis receipt](../evidence/glm53-index-candidates-128k-155-20261010-r1/analysis.json).
+
 ## GLM 256K kernel profile on .155 — 2026-10-10 UTC
 
 The 128K/256K canonical rates are complete, but neither run recorded GPU

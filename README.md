@@ -6,6 +6,10 @@ benchmarks on `.155`: at 128K, **183.666 PP / 8.380 TG tok/s**; at 256K,
 off, not HTTP or numerical-quality results. The separate
 [256K kernel profile and graph](docs/GLM53-256K-PROFILE.md) attributes the
 long-context cost; `.157` was not used for these points.
+The [128K original-model candidate diagnostic](docs/GLM53-INDEX-128K-CANDIDATES.md)
+shows only 5.814% of visible index scores require exact F32 rescoring; its
+paired 256-CTA grid improves one sparse component but regresses the full
+fallback, so the option remains OFF.
 
 The default-OFF GLM bounded-WMMA indexer has a prepared
 [F16 subnormal numerical gate](docs/GLM53-INDEX-WMMA-NUMERIC.md). Its gfx1151

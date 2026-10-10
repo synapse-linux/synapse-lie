@@ -1,0 +1,16 @@
+{
+  "schema": "synapse-lie.glm53-core-rate-review.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "One complete C1 GLM provider core JSONL sample; parent receipt needed for original-model identity; no cross-host parity or statistical claim",
+  "bench_sha256": "363a6f0af4cd281ecbb1dfff5dcf4a6d94329424fa0ff29e413ed57f0e688f0b",
+  "input_file_sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+  "input_ids_sha256": "f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5",
+  "output_ids_sha256": "8e216084c34de336da8e93937a2b4dc0733f0cf26d1491438b47e5e01ef5a24d",
+  "prompt_tokens": 131072,
+  "context_capacity": 131200,
+  "output_tokens": 128,
+  "prefill_ns": 728543929937,
+  "decode_ns": 15651354951,
+  "prefill_tps": 179.90953546388658,
+  "decode_tps": 8.17820568255797
+}

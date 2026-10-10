@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-10T01:17:55.962527+00:00",
+  "cmake_cache_sha256": "3289df1493d7cfeda19a0bbec301a1b35fab9f6da7cc5742e54b41e46bb29b2b",
+  "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-index-candidate-diag-local --target synapse-lie-bench -j 8",
+  "diagnostic_option": "LIE_GLM53_INDEX_CANDIDATE_DIAG=ON",
+  "executable_sha256": "52aa2dd205347cda70f22f33e79c9b5c53b802ce991132b8f87a812f4d4706e4",
+  "exit_code": 0,
+  "schema": "synapse-lie.glm53-candidate-count-model-build.v1",
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "cf7cce506f629dda7206580a14c8074eb909bf722100e1eabbb82a1999128423",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "evidence/glm53-index-candidate-count-functional-155-20261010-r2/strong-closure.json": "e79a7f128b23fc0824a3e220f0c5b96bb5adf281745c2c81adff99613a8b895f",
+    "src/models/glm53/dsa_batch.hip.inc": "33ebb8bad6ef05e06304313805700ccbe64912441a80beb292efd2afe4afd880",
+    "src/models/glm53/index_scores_wmma.hip.inc": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
+    "src/models/glm53/index_select_batch.hip.inc": "99839a8f417ae84615b83f2fce18182ec9bd9bc7fd6da6d779ddb11004f76a29",
+    "src/models/glm53/prefill.inc": "b5168af58a1893d18d8f8d62d42d8989134b0ac0bc2ee14a018897096d42a809",
+    "src/models/glm53/session.c": "78a1b1ea863f3f223b82cc434e46fecd17627776f7c02da67b3cd5f4595d19b7",
+    "tools/run-glm53-gpu-155.py": "c0575327cfa6c6e45abade670f917f89bbdfd2056385b21824aee9078cf3a4e7",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73"
+  }
+}
