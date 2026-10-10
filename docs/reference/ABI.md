@@ -829,9 +829,14 @@ layouts, DS4 framing and reactive worker contracts remain unchanged. See
 
 ### Native tool grammar construction
 
-`lie/tool_syntax.h` ABI 1 declares bounded model syntax independently of HTTP
-and provider types. Its eight nonempty delimiters are at most 64 bytes each;
-construction copies their bytes. `lie_qwen_tool_syntax()` supplies Qwen's data.
+`lie/tool_syntax.h` ABI 2 declares bounded model syntax independently of HTTP
+and provider types. Its eight delimiters and reserved parameter marker are
+nonempty and at most 64 bytes each; construction copies their bytes. Rebuild
+consumers of the earlier declaration. `lie_qwen_tool_syntax()` supplies Qwen's
+data. The reserved marker must occur in the parameter's framing delimiter.
+Raw values exclude that marker, including occurrences crossing into framing.
+Typed JSON values may contain it inside quoted strings; the complete and
+streaming output parsers apply the same quote/escape-aware scan.
 The current contract describes one envelope per call; grouped envelopes and
 explicit string/type attributes need a further declaration rather than an
 implicit model-name condition. Native identifiers use the documented 128-byte
@@ -845,7 +850,7 @@ permit any order without duplicates; larger objects retain schema order. Root
 references/unions/finite objects and directly untyped/union/reference parameters
 refuse. Raw strings retain Unicode, length, pattern, format and filtered
 enum/const constraints, intersected with the delimiter's representable language.
-Finite strings containing or overlapping the delimiter refuse. Other schemas
+Finite strings containing or overlapping a delimiter or reserved marker refuse. Other schemas
 requiring reserved delimiters must remain on a separately validated format;
 this compiler does not promise a general emptiness proof for that intersection.
 The retained prompt describes the original schema, not a replacement chat
@@ -859,6 +864,12 @@ length; quoted escapes are virtual input to the existing policy, never changes
 to argument text. Scalar limits count content only. DFA scratch and work limits
 remain in force. Canonicalization changes copied mask keys only. Predicates may
 outlive compiler/input storage through the existing retained table contract.
+The additive `lie_lexeme_delimited_excluding_create()` also copies an optional
+reserved spelling and packs its partial match into the same 24-byte state.
+Framing is excluded from content limits; a marker beginning in content and
+ending in framing is rejected before publication. The older constructor keeps
+its original delimiter-only behavior. See the
+[reserved-marker regression receipt](../development/validation/native-tool-reserved-markers-host-2026-10-10.json).
 
 `lie_composition_native_tools()` imports these native argument programs and
 model delimiters. Required mode permits only whitespace before a call;

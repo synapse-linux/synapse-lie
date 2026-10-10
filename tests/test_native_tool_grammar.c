@@ -58,6 +58,7 @@ static void parameters(void) {
     "<parameter=n>\n1\n</parameter>\n<parameter=text>\na\n</parameter>\n<parameter=n>\n2\n</parameter>\n",
     "<parameter=extra>\n1\n</parameter>\n<parameter=text>\na\n</parameter>\n",
     "<parameter=n>\n1\n</parameter>\n<parameter=text>\n01234567890123456789012345678901234\n</parameter>\n",
+    "<parameter=n>\n1\n</parameter>\n<parameter=text>\nliteral </parameter> inside\n</parameter>\n",
     "<parameter=n>\n1\n</parameter>\n<parameter=text>\n\xff\n</parameter>\n"};
   for (size_t i = 0; i < sizeof(bad) / sizeof(*bad); ++i) assert(!accepts(out.compilation.program, bad[i]));
   lie_schema_frontend_output_release(&out);
@@ -149,7 +150,7 @@ static void envelopes(void) {
   assert(accepts(p.program, call)); release_composed(&p);
   /* Different model-supplied syntax, same compiler and envelope policy. */
   lie_tool_syntax alternate = {LIE_TOOL_SYNTAX_ABI, sizeof(alternate), "[call]", "[/call]",
-    "fn:", "{", "}", "arg:", "=", ";"};
+    "fn:", "{", "}", "arg:", "=", ";", ";"};
   char delimiter[] = ";"; alternate.parameter_close = delimiter;
   args = compile("{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"x\":{\"type\":\"string\"}},\"required\":[\"x\"]}", true, &alternate);
   delimiter[0] = '!';
@@ -157,7 +158,8 @@ static void envelopes(void) {
   assert(!accepts(args.compilation.program, "arg:x=\"literal\"!"));
   lie_schema_frontend_output_release(&args);
 }
-static lie_grammar_lexeme *raw(uint32_t minimum, uint32_t maximum, const char *close) {
+static lie_grammar_lexeme *raw_excluding(uint32_t minimum, uint32_t maximum,
+                                       const char *close, const char *reserved) {
   const lie_grammar_range classes[] = {{0, 1}, {1, 1}};
   const lie_unicode_range ranges[] = {{0, 0xd7ff}, {0xe000, 0x10ffff}};
   const uint8_t accepting[] = {1}; const uint32_t next[] = {0, 0};
@@ -169,8 +171,12 @@ static lie_grammar_lexeme *raw(uint32_t minimum, uint32_t maximum, const char *c
   policy.regex = regex; policy.scalar_only = true; policy.minimum = minimum; policy.maximum = maximum;
   lie_grammar_lexeme *quoted = NULL, *out = NULL;
   assert(lie_lexeme_string_create(NULL, &policy, &quoted) == LIE_LEXEME_OK);
-  assert(lie_lexeme_delimited_create(NULL, quoted, (const uint8_t *)close, strlen(close), &out) == LIE_LEXEME_OK);
+  assert(lie_lexeme_delimited_excluding_create(NULL, quoted, (const uint8_t *)close,
+    strlen(close), (const uint8_t *)reserved, reserved ? strlen(reserved) : 0, &out) == LIE_LEXEME_OK);
   lie_lexeme_release(quoted); lie_regex_release(regex); return out;
+}
+static lie_grammar_lexeme *raw(uint32_t minimum, uint32_t maximum, const char *close) {
+  return raw_excluding(minimum, maximum, close, NULL);
 }
 static void raw_values(void) {
   lie_grammar_lexeme *p = raw(0, 7, "<end>");
@@ -217,12 +223,41 @@ static void raw_values(void) {
     lie_lexeme_release(p);
   }
 }
+static void reserved_values(void) {
+  /* Exhaust binary strings against independent substring oracles, including
+   * marker/framing overlap. Framing may contain the marker; content may not. */
+  const char *frames[] = {"aba", "baba", "aab"};
+  const char *reserved[] = {"ab", "aba", "aa"};
+  size_t checked = 0;
+  for (size_t f = 0; f < 3; ++f) {
+    lie_grammar_lexeme *p = raw_excluding(0, 7, frames[f], reserved[f]);
+    for (unsigned n = 0; n <= 10; ++n) {
+      for (unsigned bits = 0; bits < (1u << n); ++bits) {
+        char text[11]; for (unsigned j = 0; j < n; ++j) text[j] = bits & (1u << j) ? 'a' : 'b'; text[n] = 0;
+        const char *frame = strstr(text, frames[f]), *marker = strstr(text, reserved[f]);
+        bool expected = frame && frame + strlen(frames[f]) == text + n &&
+          frame - text <= 7 && (!marker || marker >= frame);
+        lie_lexeme_match m;
+        assert(lie_lexeme_check(p, (const uint8_t *)text, n, &m) == LIE_LEXEME_OK);
+        if (m.complete != expected) fprintf(stderr, "reserved mismatch frame=%s marker=%s text=%s\n", frames[f], reserved[f], text);
+        assert(m.complete == expected); ++checked;
+      }
+    }
+    lie_lexeme_release(p);
+  }
+  lie_tool_syntax s = *lie_qwen_tool_syntax(); s.parameter_close = ":aa;"; s.parameter_reserved = "aa";
+  lie_schema_frontend_output o = compile("{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"x\":{\"type\":\"string\",\"const\":\"a\"}},\"required\":[\"x\"]}", true, &s);
+  assert(accepts(o.compilation.program, "<parameter=x>\na:aa;"));
+  lie_schema_frontend_output_release(&o);
+  printf("Reserved marker/framing exhaustive cases: %zu\n", checked);
+}
 static void refusals(void) {
   const char *schemas[] = {
     schema, /* strict requires every optional property too */
     "{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"string\"}},\"required\":[\"x\"]}",
     "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"x\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"x\"]}",
     "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"bad>key\":{\"type\":\"string\"}},\"required\":[\"bad>key\"]}",
+    "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"x\":{\"type\":\"string\",\"const\":\"</parameter>\"}},\"required\":[\"x\"]}",
     "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"x\":{\"type\":\"string\",\"const\":\"a\\n</parameter>\\nb\"}},\"required\":[\"x\"]}"
   };
   for (size_t i = 0; i < sizeof(schemas) / sizeof(*schemas); ++i) {
@@ -331,8 +366,49 @@ static void output_round_trip(void) {
   }
   lie_schema_frontend_output_release(&grammar);
 }
+static void typed_marker_round_trip(void) {
+  const char *schema_text = "{\"type\":\"object\",\"additionalProperties\":false,"
+    "\"properties\":{\"payload\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"payload\"]}";
+  lie_chat_tool tool = {"exec", "Execute", schema_text, NULL};
+  lie_output_policy policy = {&tool, 1, LIE_TOOLS_REQUIRED, false, NULL};
+  lie_schema_frontend_output grammar = compile(schema_text, true, lie_qwen_tool_syntax());
+  const char *values[] = {"[\"</parameter>\",\"<tool_call>\"]", "[\"escaped \\\"</parameter>\"]",
+    "[\"slash \\\\</parameter>\"]", "[\"line\\n</parameter>\"]"};
+  for (size_t i = 0; i < sizeof(values) / sizeof(*values); ++i) {
+    char parameters[256], call[512], error[256];
+    snprintf(parameters, sizeof(parameters), "<parameter=payload>\n%s\n</parameter>\n", values[i]);
+    assert(accepts(grammar.compilation.program, parameters));
+    snprintf(call, sizeof(call), "<tool_call>\n<function=exec>\n%s</function>\n</tool_call>", parameters);
+    lie_output_turn out = {0}; bool ok = lie_output_parse(&policy, call, strlen(call), true, "json-marker", &out, error);
+    if (!ok) fprintf(stderr, "Typed marker case %zu refused: %s\n", i, error);
+    assert(ok && out.count == 1);
+    lie_json_value *decoded = parse(out.calls[0].arguments_json), *expected = parse(values[i]);
+    const lie_json_value *payload = lie_json_value_find(decoded, "payload", 7);
+    assert(lie_json_value_type(payload) == LIE_JSON_VALUE_ARRAY && lie_json_value_size(payload) == lie_json_value_size(expected));
+    for (size_t j = 0; j < lie_json_value_size(expected); ++j) {
+      size_t a = 0, b = 0;
+      const char *x = lie_json_value_string(lie_json_value_at(payload, false, j), &a);
+      const char *y = lie_json_value_string(lie_json_value_at(expected, false, j), &b);
+      assert(x && y && a == b && !memcmp(x, y, a));
+    }
+    lie_json_value_release(decoded); lie_json_value_release(expected);
+    lie_output_turn previous = {0};
+    for (size_t n = 0; n <= strlen(call); ++n) {
+      lie_output_turn current = {0}; assert(lie_output_preview(&policy, call, n, "json-marker", &current));
+      assert(current.count >= previous.count);
+      for (size_t j = 0; j < previous.count; ++j) {
+        assert(current.calls[j].arguments_bytes >= previous.calls[j].arguments_bytes);
+        assert(!memcmp(current.calls[j].arguments_json, previous.calls[j].arguments_json, previous.calls[j].arguments_bytes));
+      }
+      lie_output_turn_clear(&previous); previous = current;
+    }
+    assert(previous.count == 1 && !strcmp(previous.calls[0].arguments_json, out.calls[0].arguments_json));
+    lie_output_turn_clear(&previous); lie_output_turn_clear(&out);
+  }
+  lie_schema_frontend_output_release(&grammar);
+}
 int main(void) {
-  raw_values(); parameters(); envelopes(); refusals(); lifetime_and_limits(); output_round_trip();
+  raw_values(); reserved_values(); parameters(); envelopes(); refusals(); lifetime_and_limits(); output_round_trip(); typed_marker_round_trip();
   puts("Native tool grammar: HOST NOT-INFERENCE; provider activation remains separate");
   return 0;
 }

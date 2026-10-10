@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_TOOL_SYNTAX_ABI 1u
+#define LIE_TOOL_SYNTAX_ABI 2u
 #define LIE_TOOL_SYNTAX_BYTES 64u
 #define LIE_TOOL_NAME_BYTES 128u
 /* Model-declared delimiters, independent of transport and numerical provider.
@@ -21,6 +21,9 @@ typedef struct {
   const char *call_open, *call_close;
   const char *function_open, *function_name_end, *function_close;
   const char *parameter_open, *parameter_name_end, *parameter_close;
+  /* The output parser's unquoted closing marker. It must be contained in
+   * parameter_close. Raw values cannot contain it; typed JSON strings may. */
+  const char *parameter_reserved;
 } lie_tool_syntax;
 bool lie_tool_syntax_valid(const lie_tool_syntax *);
 /* Conservative identifier subset matching the current native output parser:

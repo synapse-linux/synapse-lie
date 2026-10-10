@@ -12,7 +12,7 @@ struct lie_grammar_lexeme {
   size_t max_state_bytes;
   lie_lexeme_kind kind;
   uint8_t alphabet[32];
-  size_t delimiter_bytes;
+  uint8_t delimiter_bytes, reserved_bytes;
   union { const lie_number_policy *number; lie_string_policy string; } policy;
   uint8_t delimiter[];
 };
@@ -64,7 +64,7 @@ static lie_lexeme_status create(const lie_lexeme_description *input,
   if (!out || d.abi_version != LIE_LEXEME_ABI || d.struct_bytes != sizeof(d) ||
       !d.max_state_bytes || !allocator(d.allocator, &a)) return LIE_LEXEME_INVALID;
   lie_grammar_lexeme *p = a.allocate(a.context, sizeof(*p) +
-    (kind == LIE_LEXEME_RAW_STRING ? LIE_LEXEME_DELIMITER_BYTES : 0));
+    (kind == LIE_LEXEME_RAW_STRING ? 2 * LIE_LEXEME_DELIMITER_BYTES : 0));
   if (!p) return LIE_LEXEME_RESOURCE;
   memset(p, 0, sizeof(*p)); atomic_init(&p->references, 1);
   p->allocator = a; p->max_state_bytes = d.max_state_bytes; p->kind = kind;
@@ -104,8 +104,14 @@ lie_lexeme_status lie_lexeme_string_create(const lie_lexeme_description *d,
 lie_lexeme_status lie_lexeme_delimited_create(const lie_lexeme_description *d,
     const lie_grammar_lexeme *quoted, const uint8_t *delimiter, size_t bytes,
     lie_grammar_lexeme **out) {
+  return lie_lexeme_delimited_excluding_create(d, quoted, delimiter, bytes, NULL, 0, out);
+}
+lie_lexeme_status lie_lexeme_delimited_excluding_create(const lie_lexeme_description *d,
+    const lie_grammar_lexeme *quoted, const uint8_t *delimiter, size_t bytes,
+    const uint8_t *reserved, size_t reserved_bytes, lie_grammar_lexeme **out) {
   if (!quoted || quoted->kind != LIE_LEXEME_STRING || !out || !delimiter ||
-      !bytes || bytes > LIE_LEXEME_DELIMITER_BYTES) return LIE_LEXEME_INVALID;
+      !bytes || bytes > LIE_LEXEME_DELIMITER_BYTES || reserved_bytes > LIE_LEXEME_DELIMITER_BYTES ||
+      (reserved_bytes && !reserved)) return LIE_LEXEME_INVALID;
   lie_grammar_lexeme *p = NULL;
   lie_lexeme_status rc = create(d, LIE_LEXEME_RAW_STRING, &p);
   if (rc) return rc;
@@ -113,7 +119,9 @@ lie_lexeme_status lie_lexeme_delimited_create(const lie_lexeme_description *d,
     lie_lexeme_release(p); return LIE_LEXEME_RESOURCE;
   }
   p->policy.string = quoted->policy.string;
-  memcpy(p->delimiter, delimiter, bytes); p->delimiter_bytes = bytes;
+  memcpy(p->delimiter, delimiter, bytes); p->delimiter_bytes = (uint8_t)bytes;
+  if (reserved_bytes) memcpy(p->delimiter + LIE_LEXEME_DELIMITER_BYTES, reserved, reserved_bytes);
+  p->reserved_bytes = (uint8_t)reserved_bytes;
   *out = p; return LIE_LEXEME_OK;
 }
 bool lie_lexeme_retain(const lie_grammar_lexeme *lexeme) {
@@ -141,10 +149,35 @@ bool lie_lexeme_allows(const lie_grammar_lexeme *p, uint8_t b) {
   return p && (p->alphabet[b / 8] & (1u << (b % 8)));
 }
 bool lie_lexeme_cache_transitions(const lie_grammar_lexeme *p) { return p && p->kind != LIE_LEXEME_NUMBER; }
+static uint32_t reserved_next(const lie_grammar_lexeme *p, uint32_t prefix,
+                              uint8_t byte) {
+  const uint8_t *reserved = p->delimiter + LIE_LEXEME_DELIMITER_BYTES;
+  uint8_t candidate[LIE_LEXEME_DELIMITER_BYTES];
+  memcpy(candidate, reserved, prefix); candidate[prefix] = byte;
+  size_t kept = prefix + 1;
+  while (kept && memcmp(candidate + prefix + 1 - kept, reserved, kept)) --kept;
+  return (uint32_t)kept;
+}
+/* A reserved marker may occur inside the framing, but may not start in the
+ * value and finish in that framing: the output parser would truncate it. */
+static bool raw_boundary(const lie_grammar_lexeme *p, uint32_t prefix) {
+  if (!p->reserved_bytes) return true;
+  for (size_t i = 0; i < p->delimiter_bytes && i + 1 < p->reserved_bytes; ++i) {
+    prefix = reserved_next(p, prefix, p->delimiter[i]);
+    if (prefix == p->reserved_bytes) return false;
+  }
+  return true;
+}
 /* Reuse the quoted-string DFA without treating a raw backslash, quote or
  * control byte as syntax. Escaping is bounded to six virtual bytes. */
 static lie_lexeme_status raw_content(const lie_grammar_lexeme *p, uint8_t *state,
-    uint8_t byte, bool *ok) {
+    uint8_t byte, uint32_t *reserved_prefix, bool *ok) {
+  *ok = false;
+  if (p->reserved_bytes) {
+    uint32_t kept = reserved_next(p, *reserved_prefix, byte);
+    if (kept == p->reserved_bytes) return LIE_LEXEME_OK;
+    *reserved_prefix = (uint32_t)kept;
+  }
   uint8_t spelling[6]; size_t count = 1, n = LIE_STRING_STATE_BYTES;
   spelling[0] = byte;
   if (byte == '"' || byte == '\\') {
@@ -154,7 +187,6 @@ static lie_lexeme_status raw_content(const lie_grammar_lexeme *p, uint8_t *state
     memcpy(spelling, "\\u00", 4); spelling[4] = (uint8_t)hex[byte >> 4];
     spelling[5] = (uint8_t)hex[byte & 15]; count = 6;
   }
-  *ok = false;
   for (size_t i = 0; i < count; ++i) {
     lie_string_match m;
     lie_lexeme_status rc = string_status(lie_string_advance(&p->policy.string,
@@ -176,27 +208,30 @@ static lie_lexeme_status raw_advance(const lie_grammar_lexeme *p,
     const uint8_t *input, size_t n, uint8_t byte, uint8_t *output, size_t cap,
     size_t *length, lie_lexeme_match *match) {
   if (n && n != LIE_LEXEME_RAW_STATE_BYTES) return LIE_LEXEME_STRING_STATE;
-  uint8_t state[LIE_LEXEME_RAW_STATE_BYTES] = {0}; uint32_t pending = 0;
+  uint8_t state[LIE_LEXEME_RAW_STATE_BYTES] = {0}; uint32_t packed = 0;
   lie_lexeme_status rc; lie_lexeme_match m = {false, false};
-  if (n) { memcpy(state, input, n); memcpy(&pending, state + LIE_STRING_STATE_BYTES, 4); }
+  if (n) { memcpy(state, input, n); memcpy(&packed, state + LIE_STRING_STATE_BYTES, 4); }
   else {
     size_t size = 0; lie_string_match start;
     rc = string_status(lie_string_advance(&p->policy.string, state, &size,
       LIE_STRING_STATE_BYTES, '"', &start));
     if (rc) return rc;
   }
-  if (pending > p->delimiter_bytes) return LIE_LEXEME_STRING_STATE;
+  uint32_t pending = packed & 255, reserved_prefix = packed >> 8;
+  if (pending > p->delimiter_bytes || reserved_prefix >= (p->reserved_bytes ? p->reserved_bytes : 1u))
+    return LIE_LEXEME_STRING_STATE;
   if (pending == p->delimiter_bytes) goto rejected;
   uint8_t candidate[LIE_LEXEME_DELIMITER_BYTES];
   memcpy(candidate, p->delimiter, pending); candidate[pending] = byte;
   size_t kept = pending + 1;
   while (kept && memcmp(candidate + pending + 1 - kept, p->delimiter, kept)) --kept;
   for (size_t i = 0; i < pending + 1 - kept; ++i) {
-    bool ok; rc = raw_content(p, state, candidate[i], &ok);
+    bool ok; rc = raw_content(p, state, candidate[i], &reserved_prefix, &ok);
     if (rc) return rc;
     if (!ok) goto rejected;
   }
   if (kept == p->delimiter_bytes) {
+    if (!raw_boundary(p, reserved_prefix)) goto rejected;
     rc = raw_complete(p, state, &m.complete); if (rc) return rc;
     if (!m.complete) goto rejected;
   } else {
@@ -204,14 +239,15 @@ static lie_lexeme_status raw_advance(const lie_grammar_lexeme *p,
      * when at least one border can close a valid value, or all held bytes can
      * still extend the string. This prevents min/max/pattern dead prefixes. */
     uint8_t trial[LIE_STRING_STATE_BYTES]; memcpy(trial, state, sizeof(trial));
-    bool possible = false, ok = true;
+    bool possible = false, ok = true; uint32_t trial_reserved = reserved_prefix;
     for (size_t dropped = 0; dropped <= kept; ++dropped) {
       if (dropped == kept) { possible = true; break; }
-      if (!memcmp(p->delimiter + dropped, p->delimiter, kept - dropped)) {
+      if (!memcmp(p->delimiter + dropped, p->delimiter, kept - dropped) &&
+          raw_boundary(p, trial_reserved)) {
         rc = raw_complete(p, trial, &possible); if (rc) return rc;
         if (possible) break;
       }
-      rc = raw_content(p, trial, p->delimiter[dropped], &ok); if (rc) return rc;
+      rc = raw_content(p, trial, p->delimiter[dropped], &trial_reserved, &ok); if (rc) return rc;
       if (!ok) break;
     }
     if (!possible) goto rejected;
@@ -219,7 +255,7 @@ static lie_lexeme_status raw_advance(const lie_grammar_lexeme *p,
   }
   if (sizeof(state) > p->max_state_bytes) return LIE_LEXEME_LIMIT;
   if (sizeof(state) > cap) return LIE_LEXEME_RESOURCE;
-  pending = (uint32_t)kept; memcpy(state + LIE_STRING_STATE_BYTES, &pending, 4);
+  packed = (uint32_t)kept | (reserved_prefix << 8); memcpy(state + LIE_STRING_STATE_BYTES, &packed, 4);
   memcpy(output, state, sizeof(state)); *length = sizeof(state); *match = m;
   return LIE_LEXEME_OK;
 rejected:
@@ -309,8 +345,10 @@ lie_lexeme_status lie_lexeme_canonical(const lie_grammar_lexeme *p, uint8_t *tex
   if (p->kind == LIE_LEXEME_RAW_STRING) {
     if (!n) return LIE_LEXEME_OK;
     if (n != LIE_LEXEME_RAW_STATE_BYTES) return LIE_LEXEME_STRING_STATE;
-    uint32_t pending; memcpy(&pending, text + LIE_STRING_STATE_BYTES, 4);
-    if (pending > p->delimiter_bytes) return LIE_LEXEME_STRING_STATE;
+    uint32_t packed; memcpy(&packed, text + LIE_STRING_STATE_BYTES, 4);
+    uint32_t pending = packed & 255, reserved_prefix = packed >> 8;
+    if (pending > p->delimiter_bytes || reserved_prefix >= (p->reserved_bytes ? p->reserved_bytes : 1u))
+      return LIE_LEXEME_STRING_STATE;
     if (tokens > SIZE_MAX - pending) return LIE_LEXEME_INVALID;
     return string_status(lie_string_canonical(&p->policy.string, text,
       LIE_STRING_STATE_BYTES, tokens + pending));

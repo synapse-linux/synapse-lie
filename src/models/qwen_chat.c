@@ -20,7 +20,7 @@ const lie_tool_syntax *lie_qwen_tool_syntax(void) {
     static const lie_tool_syntax syntax = {
         LIE_TOOL_SYNTAX_ABI, sizeof(lie_tool_syntax), "<tool_call>", "</tool_call>",
         "\n<function=", ">\n", "</function>\n",
-        "<parameter=", ">\n", "\n</parameter>\n"
+        "<parameter=", ">\n", "\n</parameter>\n", "</parameter>"
     };
     return &syntax;
 }

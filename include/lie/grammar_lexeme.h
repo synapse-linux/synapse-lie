@@ -41,6 +41,14 @@ lie_lexeme_status lie_lexeme_string_create(const lie_lexeme_description *, const
 lie_lexeme_status lie_lexeme_delimited_create(const lie_lexeme_description *,
   const lie_grammar_lexeme *quoted, const uint8_t *delimiter, size_t bytes,
   lie_grammar_lexeme **);
+/* Same raw string, excluding a reserved spelling from literal CONTENT. The
+ * framing delimiter is not content and may contain the reserved spelling.
+ * A reserved spelling starting in the value and ending in framing is refused.
+ * Both spellings are copied, bounded to 64 bytes; reserved may be NULL/0.
+ * Pending delimiter/reserved prefixes share the existing fixed 24-byte state. */
+lie_lexeme_status lie_lexeme_delimited_excluding_create(const lie_lexeme_description *,
+  const lie_grammar_lexeme *quoted, const uint8_t *delimiter, size_t bytes,
+  const uint8_t *reserved, size_t reserved_bytes, lie_grammar_lexeme **);
 bool lie_lexeme_retain(const lie_grammar_lexeme *);
 void lie_lexeme_release(lie_grammar_lexeme *);
 lie_lexeme_kind lie_lexeme_type(const lie_grammar_lexeme *);

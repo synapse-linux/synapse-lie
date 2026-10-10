@@ -65,6 +65,20 @@ static bool marker(const char *s) {
          strstr(s, "<function=") || strstr(s, "</function") ||
          strstr(s, "<parameter=") || strstr(s, "</parameter");
 }
+/* A typed JSON value may contain the native closing marker inside a quoted
+ * string. The identical scan is used for complete and incremental output. */
+static const char *parameter_end(const char *s, bool json_value) {
+  bool quoted = false, escaped = false;
+  for (; *s; ++s) {
+    if (json_value && quoted) {
+      if (escaped) escaped = false;
+      else if (*s == '\\') escaped = true;
+      else if (*s == '"') quoted = false;
+    } else if (json_value && *s == '"') quoted = true;
+    else if (!strncmp(s, "</parameter>", 12)) return s;
+  }
+  return NULL;
+}
 static const char *json_end(const char *p) {
   unsigned depth = 0;
   bool string = false, escape = false;
@@ -322,7 +336,9 @@ bool lie_output_parse(const lie_output_policy *policy, const char *text,
           if (!strcmp(keys[i], key))
             goto fail;
         strcpy(keys[count], key);
-        const char *end = strstr(cursor, "</parameter>");
+        const oj_node *s = oj_field(props, key);
+        const bool typed_json = s && !oj_type_is(s, "string");
+        const char *end = parameter_end(cursor, typed_json);
         if (!end)
           goto fail;
         size_t n = (size_t)(end - cursor);
@@ -338,7 +354,6 @@ bool lie_output_parse(const lie_output_policy *policy, const char *text,
         }
         /* Inside a parameter, other envelope markers are literal argument
          * content. Only this parameter's closing delimiter ends the value. */
-        const oj_node *s = oj_field(props, key);
         char *value = NULL;
         if (oj_type_is(s, "string") &&
             !(oj_type_is(s, "null") && !strcmp(raw, "null")))
@@ -626,7 +641,9 @@ bool lie_output_preview(const lie_output_policy *p, const char *text,
       free(qkey);
       if (!ok)
         goto fail;
-      const char *end = strstr(cursor, "</parameter>");
+      const oj_node *s = oj_field(props, key);
+      const bool typed_json = s && !oj_type_is(s, "string");
+      const char *end = parameter_end(cursor, typed_json);
       size_t n = end ? (size_t)(end - cursor) : strlen(cursor);
       if (!end) {
         const char *close = "</parameter>";
@@ -642,7 +659,6 @@ bool lie_output_preview(const lie_output_policy *p, const char *text,
           --n;
       } else if (crlf_frame && !end && n && cursor[n - 1] == '\r')
         --n;
-      const oj_node *s = oj_field(props, key);
       bool string = oj_type_is(s, "string"), nullable = oj_type_is(s, "null");
       char *value = NULL;
       if (end) {

@@ -317,12 +317,15 @@ static lie_schema_status native_sequence(lie_schema_frontend *f, const uint32_t 
     size_t n, uint32_t *out) {
   return native_builder(f, lie_builder_sequence_make(lie_schema_compiler_builder(f->compiler), parts, n, out));
 }
-static bool ambiguous_value(const char *s, size_t n, const char *close, size_t length) {
-  /* Find the first delimiter in value+delimiter without an allocation. */
+static bool ambiguous_value(const char *s, size_t n, const char *close, size_t close_bytes,
+                            const char *marker, size_t length) {
+  /* A marker starting inside the value, including across its framing boundary,
+   * is ambiguous. Compare with the actual framing, not a repeated marker. */
   for (size_t i = 0; i < n; ++i) {
-    if ((uint8_t)s[i] != (uint8_t)close[0]) continue;
+    if ((uint8_t)s[i] != (uint8_t)marker[0]) continue;
     size_t j = 0;
-    while (j < length && (i + j < n ? s[i + j] : close[i + j - n]) == close[j]) ++j;
+    while (j < length && (j < n - i || j - (n - i) < close_bytes) &&
+           (i + j < n ? s[i + j] : close[i + j - n]) == marker[j]) ++j;
     if (j == length) return true;
   }
   return false;
@@ -349,7 +352,9 @@ static lie_schema_status native_string(lie_schema_frontend *f,
       }
       bool accepted = false; rc = accept(f, schema, v, &accepted);
       if (rc || !accepted) continue;
-      if (ambiguous_value(text, n, close, bytes)) {
+      if (ambiguous_value(text, n, close, bytes, close, bytes) ||
+          ambiguous_value(text, n, close, bytes, f->syntax->parameter_reserved,
+                          strlen(f->syntax->parameter_reserved))) {
         rc = native_refuse(f, "native tool string contains its reserved delimiter"); break;
       }
       uint32_t parts[2];
@@ -365,8 +370,9 @@ static lie_schema_status native_string(lie_schema_frontend *f,
   }
   lie_grammar_lexeme *quoted = NULL, *raw = NULL;
   NATIVE_TRY(string_predicate(f, schema, &quoted));
-  lie_schema_status rc = predicate_status(f, lie_lexeme_delimited_create(
-    &f->d.strings.lexeme, quoted, (const uint8_t *)close, bytes, &raw));
+  lie_schema_status rc = predicate_status(f, lie_lexeme_delimited_excluding_create(
+    &f->d.strings.lexeme, quoted, (const uint8_t *)close, bytes,
+    (const uint8_t *)f->syntax->parameter_reserved, strlen(f->syntax->parameter_reserved), &raw));
   lie_lexeme_release(quoted);
   return rc ? rc : register_predicate(f, raw, out);
 }

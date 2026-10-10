@@ -7,6 +7,9 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Preserve closing parameter tags inside quoted JSON tool values, including
+  escaped quotes and streamed fragments. Native tool declarations now specify
+  their reserved marker (tool-syntax ABI 2); raw text refuses ambiguous markers.
 - Preserve literal tool/function tags inside native arguments and a final CR
   with LF framing. Complete parsing and streamed argument fragments now agree;
   the parameter's closing delimiter remains reserved.

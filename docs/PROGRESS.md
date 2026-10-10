@@ -2,6 +2,24 @@
 
 # Development progress
 
+## Align reserved tool markers and JSON output — October 10, 2026
+
+The native parameter compiler and model declaration now distinguish framing
+from the reserved unquoted close marker. Qwen's complete and incremental output
+parsers skip `</parameter>` inside quoted JSON values, respecting escaped quotes
+and backslashes. Raw strings exclude the reserved marker; finite and predicate
+paths agree even when a marker overlaps the value/framing boundary. Tool-syntax
+ABI 2 adds the model-owned marker; the lexical state stays 24 bytes.
+
+Seven focused core/schema/HTTP tests pass with ASan/UBSan/LeakSanitizer. The
+native fixture adds 6,141 exhaustive marker/framing cases, typed values with
+quoted tags and append-only JSON reconstruction at every byte boundary. An
+isolated build with the previous parser reproduces the typed-value failure.
+The [receipt](development/validation/native-tool-reserved-markers-host-2026-10-10.json)
+retains actual commands and exits. These are CPU parser/ownership controls;
+native provider selection, broader schema shapes and model qualification remain
+open. The active original Mini r9 remains on its frozen executable.
+
 ## Native tool grammar construction and argument fixes — October 10, 2026
 
 G2 now has shared C17 APIs for model-declared envelopes and typed parameter
