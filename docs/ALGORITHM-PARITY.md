@@ -369,7 +369,16 @@ and the text frontend on their separate tracks.
   retirement on actual GPU runs before declaring selected-path acceptance.
 - [ ] Compare repeated, storage-matched original/native prefill and decode
   through 256K only after the source and correctness gates; isolate the C1
-  decode gap. A performance ratio is not source parity.
+  decode gap. A performance ratio is not source parity. Source inspection
+  identifies one concrete control-flow difference to isolate: pinned
+  `MultiDecoder.round` reads sampled tokens to HOST, queues `forward.commit`,
+  advances HOST State positions and can enter its next round on the ordered
+  CUDA queue; LIE's `lie_qcol_accept_prefix` instead arms a second completion
+  and `finish_commit` advances HOST positions only after that event and GDN
+  acceptance retire. The extra per-round frontier is a latency hypothesis,
+  not an attributed measurement. Any change must retain the pending GDN
+  table/count loans, fault result and same-queue State ordering until GPU
+  completion; source parity alone cannot justify retiring them early.
 
 
 ## Confirmed patched MLX baseline and completion checklist — 2026-10-09

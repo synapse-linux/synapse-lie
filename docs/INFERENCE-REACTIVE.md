@@ -14,6 +14,15 @@ execution choices to align before further throughput comparisons. Extra LIE
 fault, credit and completion work stays explicit and preserves reactive safety.
 Existing native/original rates cannot isolate its cost or a language effect.
 
+The selected Python `sample_streams` performs a GPU-to-HOST result readback;
+its `MultiDecoder.round` then queues `forward.commit`, updates HOST positions
+and may start the next round on the same ordered CUDA queue. The native
+collective waits for a separate post-commit completion before `finish_commit`
+updates those positions and releases the GDN cycle's table/count loans.
+This is a specific extra latency frontier to measure when the deferred matched
+campaign resumes. Removing it without preserving fault publication and loan
+retirement would break the reactive ownership contract; no speedup is claimed.
+
 ## Actual pending-model equality passes; C1 rates measured without causal isolation
 
 The C17 state/session/execution/shared-generator path now passes the actual
