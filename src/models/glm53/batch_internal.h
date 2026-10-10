@@ -2,9 +2,9 @@
 #ifndef LIE_GLM53_BATCH_INTERNAL_H
 #define LIE_GLM53_BATCH_INTERNAL_H
 #include "qwen_mmq_internal.h"
-/* A 2048-query F32 DSA score slab is 256 MiB at 128K context and 512 MiB
- * at 256K. Keep full backing through 128K to avoid four extra score/select
- * rounds where memory pressure does not justify them. */
+/* Keep full score backing through 128K. Above that, use 1024 query rows
+ * until 512K and 512 rows beyond, limiting peak score storage while avoiding
+ * unnecessary selector rounds at the lower end of the tiled range. */
 #define LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT 262144u
 /* One causal suffix, not independent request rows. C17 owns every allocation;
  * no descriptors or device allocations are created while executing layers. */

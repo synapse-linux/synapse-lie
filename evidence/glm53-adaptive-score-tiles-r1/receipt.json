@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-10",
+  "scope": "C17 DSA score-tile geometry only; no GPU run, model load, or performance sample",
+  "worktree": "worktrees/glm53-flash-antirez",
+  "branch": "feature/glm53-dsa-decode-split",
+  "commands": [
+    {
+      "command": "cmake -S cmake/glm53 -B /tmp/lie-glm53-adaptive-tiles -DBUILD_TESTING=ON -DLIE_GLM53_BATCH_PREFILL=ON -DLIE_GLM53_INDEX_SCORE_TILE512=ON -DLIE_GLM53_HIP=OFF -DCMAKE_BUILD_TYPE=Release",
+      "exit": 1,
+      "result": "Configure guard rejected batch prefill because explicit Qwen MMQ, projections, and GPU scopes were not enabled. No build started."
+    },
+    {
+      "command": "cmake --build /tmp/lie-glm53-adaptive-tiles --target test_glm53_index_plan test_glm53_batch_layout -j4 (first configured run)",
+      "exit": 2,
+      "result": "Compile caught missing declaration of the shared tile-row macro in batch_layout.c; direct index_plan.h include added."
+    },
+    {
+      "command": "ctest --test-dir /tmp/lie-glm53-adaptive-tiles -R 'glm53_(index_plan|batch_layout)$' --output-on-failure (first completed test run)",
+      "exit": 8,
+      "result": "Planner passed; layout fixture retained the old 512-row expectation at 256K. Expected bytes updated for the adaptive 1024-row slab."
+    },
+    {
+      "command": "cmake --build /tmp/lie-glm53-adaptive-tiles --target test_glm53_index_plan test_glm53_batch_layout -j4 && ctest --test-dir /tmp/lie-glm53-adaptive-tiles -R 'glm53_(index_plan|batch_layout)$' --output-on-failure && git diff --check",
+      "exit": 0,
+      "result": "Both focused C17 geometry/layout tests pass; diff whitespace check passes."
+    },
+    {
+      "command": "cmake -S cmake/glm53 -B /tmp/lie-glm53-adaptive-tiles-asan -DBUILD_TESTING=ON -DLIE_SANITIZERS=ON -DLIE_GLM53_BATCH_PREFILL=ON -DLIE_GLM53_INDEX_SCORE_TILE512=ON -DLIE_GLM53_QWEN_MMQ=ON -DLIE_GLM53_QWEN_PROJECTIONS=ON -DLIE_GLM53_GPU_SCOPES=ON -DLIE_GLM53_HIP=OFF -DCMAKE_BUILD_TYPE=Debug && cmake --build /tmp/lie-glm53-adaptive-tiles-asan --target test_glm53_index_plan test_glm53_batch_layout -j4 && ASAN_OPTIONS=detect_leaks=0 ctest --test-dir /tmp/lie-glm53-adaptive-tiles-asan -R 'glm53_(index_plan|batch_layout)$' --output-on-failure",
+      "exit": 0,
+      "result": "Both focused C17 geometry/layout tests pass under ASan/UBSan with leak detection disabled."
+    }
+  ],
+  "policy": "The optional path remains disabled in the composed profile. Planner tests do not establish GPU numerical behavior, model fit, or throughput."
+}

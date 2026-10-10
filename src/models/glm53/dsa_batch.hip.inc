@@ -4,6 +4,7 @@
  * after every group has consumed it. Queries restrict both pooled and latent
  * visibility to position+t+1, even though the suffix has already been stored. */
 #include "dsa_attention_batch.hip.inc"
+#include "index_plan.h"
 #if LIE_GLM53_INDEX_WMMA
 #include "index_scores_wmma.hip.inc"
 static void dsa_launch_index_scores(hipStream_t stream,float *scores,
@@ -186,9 +187,11 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
         LIE_GLM53_INDEX_REFINE_CTA_CAP);
 #endif
 #endif
-    for(unsigned offset=0;offset<tokens;offset+=512) {
+    const unsigned tile_rows=LIE_GLM53_INDEX_SCORE_TILE_ROWS(capacity);
+    for(unsigned offset=0;offset<tokens;offset+=tile_rows) {
         lie_glm53_index_score_tile tile;
-        s=lie_glm53_index_score_tile_make(capacity,position,tokens,offset,&tile,e);
+        s=lie_glm53_index_score_tile_make(capacity,position,tokens,offset,
+            tile_rows,&tile,e);
         if(s!=LIE_OK)return s;
         const unsigned count=tile.tokens;
         const unsigned origin=tile.position;
@@ -297,7 +300,7 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
 #if LIE_GLM53_INDEX_SCORE_TILE512
     if((sparse || mha) &&
        capacity>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT && score_tokens>512)
-        score_tokens=512;
+        score_tokens=LIE_GLM53_INDEX_SCORE_TILE_ROWS(capacity);
 #endif
     const lie_glm53_gpu_buffer *all[]={latent,pool,tail,b[GB_SCORES],b[GB_SELECTED],b[GB_ATTENDED],
         b[GB_KV_NORM],b[GB_INDEX_RAW],b[GB_INDEX_GATE],b[GB_INDEX_Q],

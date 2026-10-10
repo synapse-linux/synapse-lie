@@ -5,6 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+#define LIE_GLM53_INDEX_SCORE_TILE_ROWS(context) ((context)<524288u?1024u:512u)
 /* C17 causal geometry only; no model forward, allocation or GPU query.
  * Scores retain [T,max(1,context/4)]. Selection is [T,2051], in descending
  * score/lower-pool-ID order, expanded to four original tokens plus the tail.
@@ -33,7 +34,8 @@ typedef struct lie_glm53_index_score_tile {
 lie_status lie_glm53_index_plan_make(uint32_t context,uint32_t position,
     uint32_t tokens,lie_glm53_index_plan *,lie_error *);
 lie_status lie_glm53_index_score_tile_make(uint32_t context,uint32_t position,
-    uint32_t tokens,uint32_t offset,lie_glm53_index_score_tile *,lie_error *);
+    uint32_t tokens,uint32_t offset,uint32_t tile_rows,
+    lie_glm53_index_score_tile *,lie_error *);
 #ifdef __cplusplus
 }
 #endif

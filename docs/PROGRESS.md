@@ -9785,12 +9785,17 @@ was used for this profile-selection change.
 ## Bounded DSA score backing threshold
 
 The experimental 512-row score slab now starts at 256K capacity instead of
-128K. The 128K canonical point therefore keeps its full 256 MiB score backing
-and avoids four scorer/selector rounds; the 256K score buffer falls from
-512 MiB to about 128 MiB, and the 1M buffer from 2 GiB to 512 MiB. The slab
-remains disabled in the composed profile, and this workspace change is not a
-performance claim. Release layout tests pass with the option ON (5657 checks)
-and OFF (5651); the ASan/UBSan layout test passes with leak detection disabled
-(5657 checks). Default LeakSanitizer exited8 under this host's ptrace setup;
-both the failure and successful rerun are preserved in
+128K. The tiled planner now uses 1024 query rows from 256K up to (but not
+including) 512K capacity, then 512 rows from 512K upward. This trades a
+256 MiB score backing at 256K for two scorer/selector rounds rather than four;
+at 1M the cap remains 512 MiB instead of 2 GiB. The 128K canonical point keeps
+full backing and avoids tiling. The option remains disabled in the composed
+profile; this source-level memory/launch tradeoff is not a performance claim.
+Focused C17 planner and layout tests pass with the option ON. Failed initial
+configure/build/test attempts and their exit codes are preserved in
+[`evidence/glm53-adaptive-score-tiles-r1/receipt.json`](../evidence/glm53-adaptive-score-tiles-r1/receipt.json).
+Earlier Release layout tests pass with the option ON (5657 checks) and OFF
+(5651); the ASan/UBSan layout test passes with leak detection disabled (5657
+checks). Default LeakSanitizer exited8 under this host's ptrace setup; both
+the failure and successful rerun are preserved in
 [`evidence/glm53-index-score-tile-threshold-r1/receipt.json`](../evidence/glm53-index-score-tile-threshold-r1/receipt.json).

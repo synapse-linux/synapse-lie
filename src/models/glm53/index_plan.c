@@ -22,8 +22,10 @@ lie_status lie_glm53_index_plan_make(uint32_t context,uint32_t position,
     *out=p;return LIE_OK;
 }
 lie_status lie_glm53_index_score_tile_make(uint32_t context,uint32_t position,
-    uint32_t tokens,uint32_t offset,lie_glm53_index_score_tile *out,lie_error *e) {
-    if(!out || offset>=tokens || offset%512) {
+    uint32_t tokens,uint32_t offset,uint32_t tile_rows,
+    lie_glm53_index_score_tile *out,lie_error *e) {
+    if(!out || !tile_rows || tile_rows>2048 || (tile_rows%128) ||
+       offset>=tokens || offset%tile_rows) {
         if(e)snprintf(e->message,sizeof(e->message),"Invalid Flash score tile offset");
         return LIE_INVALID;
     }
@@ -31,7 +33,7 @@ lie_status lie_glm53_index_score_tile_make(uint32_t context,uint32_t position,
     lie_status status=lie_glm53_index_plan_make(context,position,tokens,&full,e);
     if(status!=LIE_OK)return status;
     lie_glm53_index_score_tile tile={0};
-    tile.offset=offset;tile.tokens=tokens-offset<512?tokens-offset:512;
+    tile.offset=offset;tile.tokens=tokens-offset<tile_rows?tokens-offset:tile_rows;
     tile.position=position+offset;tile.score_stride=full.score_stride;
     tile.strategy=full.strategy;tile.full_key_rows=full.last_pools;
     tile.query_f32_offset=(size_t)offset*4096*4;

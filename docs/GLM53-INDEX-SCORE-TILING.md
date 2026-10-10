@@ -5,7 +5,8 @@
 
 `LIE_GLM53_INDEX_SCORE_TILE512` now implements a default-OFF source candidate
 for sparse DSA chunks with more than 512 queries at capacities of at least
-256K. C17 owns the bounded score allocation and per-tile offsets/selector
+256K. Its slab is 1024 query rows below 512K capacity and 512 rows at and
+above 512K. C17 owns the bounded score allocation and per-tile offsets/selector
 policy; HIP reuses the existing numerical kernel bodies. The original WMMA
 candidate and control compile with GPU masked. Focused C17 geometry tests
 pass in normal and ASan/UBSan builds; their device `.text` sections are
@@ -31,10 +32,11 @@ These stages consume one query row independently; the full selected-ID output re
 2,051 slots per query and is read later by sparse attention. The existing
 one-token decode score buffer is separate.
 
-A query-tiled prefill path reuses a **512-row** score allocation from 256K
-capacity upward, preserving full backing at 128K and below to avoid extra
-score/select passes when the 256 MiB allocation is not the limiting resource.
-It reuses the slab while
+A query-tiled prefill path preserves full backing through 128K. From 256K to
+512K capacity it reuses a **1024-row** score allocation; from 512K upward it
+uses **512 rows**. This halves the score/select rounds at 256K compared with
+a fixed 512-row slab while capping the 1M allocation at 512 MiB. It reuses
+the slab while
 keeping that original capacity stride and every numerical kernel body. For
 each tile, it must rebase the query, head-weight and selected-ID views to the
 tile's original token offset, pass `position + offset` as the causal origin,
@@ -76,18 +78,20 @@ full 2,048-query chunk, the grids are:
 | 256K | 134,217,728 | 524,288 |
 | 1M | 536,870,912 | 2,097,152 |
 
-Four 512-query tiles leave these totals unchanged and add launches. The
-256-fold workgroup count does not imply a 256-fold time difference: each WMMA
-workgroup handles a larger tile and the bounded path performs packing,
+Tiled chunks leave these totals unchanged and add launches; at 256K two
+1024-query tiles are used, while 512-query tiles are used at 512K and above.
+The 256-fold workgroup count does not imply a 256-fold time difference: each
+WMMA workgroup handles a larger tile and the bounded path performs packing,
 selection and F32 refinement. It does make the F32 route a memory/numerical
 control rather than a demonstrated high-context throughput solution. The
 WMMA path has a separate exact original-model full-logit witness at 16K and
 one matched PP/TG pair; its 128K/256K quality and rate remain unqualified.
 The 16K table row is hypothetical: the option does not tile that path.
-At 1M the 512-query option removes 1.5 GiB from the nominal score allocation,
-but it does **not** reduce the number of score cells calculated or prove that
-the original model fits 1M. Extra launches and worse cache locality may
-reduce prefill throughput.
+At 1M the 512-query option removes 1.5 GiB from the nominal score allocation;
+at 256K the 1024-query option uses 256 MiB rather than the 128 MiB fixed
+512-row slab. This does **not** reduce the number of score cells calculated or
+prove that the original model fits 1M. Extra launches and worse cache locality
+may reduce prefill throughput.
 
 The [reproducible source/geometry audit](../config/glm53-index-score-tiling-audit.json)
 checks every query's causal position, visible pooled-row count, selected-ID

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* C17 resource geometry only; no original weights or numerical model forward. */
 #include "../src/models/glm53/batch_internal.h"
+#include "../src/models/glm53/index_plan.h"
 #include "../src/models/glm53/qwen_routed_internal.h"
 #include "../src/models/glm53/qwen_dense_internal.h"
 #include "../src/models/glm53/mha_internal.h"
@@ -65,7 +66,7 @@ int main(void) {
         uint32_t score_tokens=tokens[t];
 #if LIE_GLM53_INDEX_SCORE_TILE512
         if(contexts[c]>=LIE_GLM53_INDEX_SCORE_TILE512_MIN_CONTEXT && score_tokens>512)
-            score_tokens=512;
+            score_tokens=LIE_GLM53_INDEX_SCORE_TILE_ROWS(contexts[c]);
 #endif
         CHECK(p.bytes[GB_SCORES]==(size_t)score_tokens*(contexts[c]/4?contexts[c]/4:1)*4);
         size_t total=0;for(unsigned i=0;i<GB_BUFFERS;++i) {
@@ -153,7 +154,7 @@ int main(void) {
     lie_glm53_batch_plan full256;
     CHECK(lie_glm53_batch_plan_make(262272,2048,&full256,&e)==LIE_OK);
 #if LIE_GLM53_INDEX_SCORE_TILE512
-    CHECK(full256.bytes[GB_SCORES]==UINT64_C(134283264));
+    CHECK(full256.bytes[GB_SCORES]==UINT64_C(268566528));
 #else
     CHECK(full256.bytes[GB_SCORES]==UINT64_C(537133056));
 #endif
@@ -164,7 +165,9 @@ int main(void) {
     CHECK(lie_glm53_batch_plan_make(262143,2048,&below_tile,&e)==LIE_OK);
     CHECK(below_tile.bytes[GB_SCORES]==UINT64_C(536862720));
     CHECK(lie_glm53_batch_plan_make(262144,2048,&at_tile,&e)==LIE_OK);
-    CHECK(at_tile.bytes[GB_SCORES]==UINT64_C(134217728));
+    CHECK(at_tile.bytes[GB_SCORES]==UINT64_C(268435456));
+    CHECK(lie_glm53_batch_plan_make(524288,2048,&at_tile,&e)==LIE_OK);
+    CHECK(at_tile.bytes[GB_SCORES]==UINT64_C(268435456));
 #endif
     printf("CPU Flash batch resource fixture: %u checks pass; no GPU or numerical forward; "
         "planned workspace2048/131072=%zu bytes, workspace2048/262272=%zu bytes\n",

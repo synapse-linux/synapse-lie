@@ -82,7 +82,8 @@ static void half_boundaries(void) {
 }
 static void score_tiles(void) {
     const struct {uint32_t cap,pos,tokens;} cases[]={
-        {131072,129024,2048},{1048576,1046528,2048},
+        {131072,129024,2048},{262144,260096,2048},
+        {524288,522240,2048},{1048576,1046528,2048},
         {131072,32760,1000},{1048576,65530,513},
         {1048576,131070,2048},{1048576,2040,513}};
     lie_error e={{0}};
@@ -91,12 +92,13 @@ static void score_tiles(void) {
         CHECK(lie_glm53_index_plan_make(cases[i].cap,cases[i].pos,
             cases[i].tokens,&full,&e)==LIE_OK);
         uint32_t covered=0;
-        for(uint32_t offset=0;offset<cases[i].tokens;offset+=512) {
+        const uint32_t tile_rows=LIE_GLM53_INDEX_SCORE_TILE_ROWS(cases[i].cap);
+        for(uint32_t offset=0;offset<cases[i].tokens;offset+=tile_rows) {
             lie_glm53_index_score_tile tile;
             CHECK(lie_glm53_index_score_tile_make(cases[i].cap,cases[i].pos,
-                cases[i].tokens,offset,&tile,&e)==LIE_OK);
+                cases[i].tokens,offset,tile_rows,&tile,&e)==LIE_OK);
             CHECK(tile.offset==offset && tile.position==cases[i].pos+offset);
-            CHECK(tile.tokens==(cases[i].tokens-offset<512?cases[i].tokens-offset:512));
+            CHECK(tile.tokens==(cases[i].tokens-offset<tile_rows?cases[i].tokens-offset:tile_rows));
             CHECK(tile.score_stride==full.score_stride && tile.strategy==full.strategy);
             CHECK(tile.full_key_rows==full.last_pools);
             CHECK(tile.query_f32_offset==(size_t)offset*4096*4);
@@ -120,12 +122,12 @@ static void score_tiles(void) {
     for(unsigned i=0;i<sizeof(bad_offsets)/sizeof(bad_offsets[0]);++i) {
         memset(&tile,0x5a,sizeof(tile));old=tile;
         CHECK(lie_glm53_index_score_tile_make(131072,129024,1024,
-            bad_offsets[i],&tile,&e)==LIE_INVALID);
+            bad_offsets[i],512,&tile,&e)==LIE_INVALID);
         CHECK(!memcmp(&tile,&old,sizeof(tile)));
     }
     memset(&tile,0x5a,sizeof(tile));old=tile;
-    CHECK(lie_glm53_index_score_tile_make(131072,129024,2048,0,NULL,&e)==LIE_INVALID);
-    CHECK(lie_glm53_index_score_tile_make(131072,131071,2048,0,&tile,&e)==LIE_INVALID);
+    CHECK(lie_glm53_index_score_tile_make(131072,129024,2048,0,512,NULL,&e)==LIE_INVALID);
+    CHECK(lie_glm53_index_score_tile_make(131072,131071,2048,0,512,&tile,&e)==LIE_INVALID);
     CHECK(!memcmp(&tile,&old,sizeof(tile)));
 }
 static void frozen_128k_geometry(void) {
