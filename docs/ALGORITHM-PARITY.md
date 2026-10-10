@@ -19,6 +19,20 @@ It does not close mixed-request or high-context numerical acceptance.
 This status counts verified checklist items, not a percentage of whole-engine
 algorithmic parity.
 
+Recent checkbox changes (newest first; all source-level, with the stated
+runtime qualifications still open):
+
+| Commit | Checked item | Remaining gate |
+| --- | --- | --- |
+| `6d09ea88` | Collective State/KV commit order | Mixed-request and long-context values |
+| `727c5518` | Capacity receipt and idle prompt workspace | Installed allocation and peak memory |
+| `df8e688a` | MoE source-tensor retirement between table concatenations | Actual allocation peak and timing |
+| `ee392ed5` | Canonical selected-layer names in the native cold reader | Installed packed bytes and read-ahead timing |
+
+When another box changes, add its commit and remaining gate here in the same
+work turn and report the change to the owner. A documentation-only status edit
+does not count as a completed conversion step.
+
 This short list is the working gate for the pinned patched MLX model on one
 Spark GPU, physical text IDs, five-stream collective AR, affine4/group32,
 SSD PLE, KV8 and no drafting. The detailed historical receipts below do not
