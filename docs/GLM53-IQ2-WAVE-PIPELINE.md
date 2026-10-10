@@ -64,42 +64,58 @@ limits are in [the canonical comparison](GLM53-MATRIX-IQ2-REOPENED.md).
 Final task scoring remains separate under the
 [corrected quality policy](GLM53-QUALITY-AUDIT.md).
 
-## Next native idea: two weight tiles per wave
+## BM256 × BN80 dispatch correction and performance screen
 
-The pinned `mpw2` body assigns two output tiles to each wave so that one
-activation fragment feeds two matrix products. LIE's paired IQ2 body
-currently uses one tile per wave: four waves produce gate rows and four
-produce the matching up rows. The current wave pipeline changes the staging
-schedule, but does not yet make this second transfer.
+BM256/BN64 is already connected by `LIE_GLM53_IQ2_PAIR_BM256`. Its fetch uses
+`flat_row = tid / 2 + 128 * u`, splits gate/up at `flat_row >= kRows`, and
+addresses `flat_row % kRows`. Each wave loops over both `u` tiles and reuses
+the same activation fragment; the epilogue writes both accumulators through
+its coalesced LDS transpose with the original clamps, F32 SwiGLU and
+narrowing order. This implements Kyojin `mpw2`'s two-output-tile-per-wave
+reuse for the original IQ2 bytes.
 
-A source-only review of a paired BM256/BN64 variant identifies three coupled
-changes. Weight fetch must use `flat_row = tid / 2 + 128 * u`, select gate
-or up with `flat_row >= kRows`, and address `flat_row % kRows`. The current
-paired fetch omits `u` and therefore cannot be generalized by removing its
-BM128 assertion. The matrix loop already has the two-tile accumulator
-dimension. Its activation fragment is outside that dimension, providing the
-intended reuse once both weight tiles are addressed correctly. The paired
-epilogue, however, currently reads only `acc[0]` and joins gate/up across
-four-wave halves; it must change with the fetch layout.
+The one-shot original-model screen measures PP +5.80% at16K and -0.18% at128K
+against the saved BM128 path. BM256 therefore remains a measured
+context-sensitive candidate, not unfinished source work. The active
+composition already selects it.
 
-With two tiles, the same wave can own corresponding gate and up values.
-That makes a register-side SwiGLU followed by a coalesced transpose a useful
-candidate, while retaining the original clamp, F32 expression and narrowing
-order. Direct scattered stores from WMMA registers would lose the existing
-coalesced output layout. This is an implementation proposal, not a compiled
-kernel or a measured gain.
+`LIE_GLM53_IQ2_PAIR80` selects BN80 expert tasks. A source audit caught a
+dispatcher mismatch after the first screen: `pair<BN>` selected BM256 only
+when `BN==64`, so the two earlier BN80 runs used BM128 even though the BM256
+CMake option was enabled. Those samples are retained and relabelled; they do
+not measure BM256/BN80. The dispatcher now admits BN80 to the BM256 branch, and
+the existing two-bank activation pipeline runs for that opt-in geometry.
 
-At fixed BN64/BK2, the current source formulas give 25,856 bytes of LDS for
-BM128 and 35,072 for BM256. Accumulator storage doubles from four to eight
-F32x8 vectors per lane. Actual register allocation, resident workgroups and
-spill behavior need a code-object check; the unchanged 32-bit register width
-does not make this additional live state free. This is a distinct tradeoff
-from expanding the expert-token tile to BN128, whose value depends on the
-observed bucket sizes. Neither experiment requires changing the canonical
-2048-token input chunk or the GGUF quantization.
+The corrected one-shot comparison uses the same canonical physical16K input.
+At canonical16K, BM256/BN64 measures308.592 PP / 10.546 TG tok/s; true
+BM256/BN80 measures277.249 / 10.109 (−10.16% PP, −4.15% TG), while first
+token and total time improve20.33% and16.68%. At canonical128K the same true
+BN80 candidate measures288.921 / 9.151 against the saved BM256/BN64 control's
+264.844 / 7.944 (+9.09% PP, +15.20% TG), with first-token and total time
+improving8.26% and8.35%. The output differs at128K. These are one-shot samples;
+the direction change prevents a general gain claim and output differences are
+diagnostic only.
+
+Keep `PAIR80` experimental and default OFF. The corrected path is context
+sensitive in the two one-shot samples, but BM256/BN80 has the same per-chunk
+geometry at both points; total context is not yet a direct kernel dispatch
+input. The next source candidate is per-expert tile choice from device-side
+compact bounds; Kyojin's CPU-visible expert histogram cannot be copied directly
+without adding a host readback to LIE. Build occupancy partitions on the
+device, keep decode on its short-token geometry, and expose context routing
+explicitly before selecting the long-context candidate.
+
+The exact plans, relabelled earlier samples, corrected source hash, timings,
+pre-admission sandbox failure and strong closures are in the
+[BM256/BN80 comparison record](../config/glm53-iq2-pair80-bm256-wave-155-20261010-r1-results.json).
+The guarded `.155` runs use C1, chunk2048, TG128, cache0, no warmups and one
+repetition. Model identity and lease are unchanged; process groups retired,
+and independent closures verified empty KFD and a free lease. Numerical/task
+diagnostics did not gate performance observation.
 
 Sources: [GLM caller](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/modules/block_sparse_mlp.py#L1701),
 [native grouped GEMM](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu#L710),
 [LIE port](../src/models/glm53/qwen_routed_body.hip.inc),
 [compile/link provenance](../evidence/glm53-iq2-wave-pipeline-local-r2/ready.json),
-[device-function comparison](../evidence/glm53-iq2-wave-pipeline-local-r2/static-diff.json).
+[device-function comparison](../evidence/glm53-iq2-wave-pipeline-local-r2/static-diff.json),
+[BM256 whole-model results](GLM53-KYOJIN-PORT-ROADMAP.md#second-conversion-result-paired-iq2-bm256).

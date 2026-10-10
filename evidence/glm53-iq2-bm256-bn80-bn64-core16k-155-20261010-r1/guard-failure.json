@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-10T17:15:53.239640+00:00",
+  "plan": "config/glm53-iq2-bm256-bn80-bn64-core16k-155-20261010-r1-control-plan.json",
+  "attempt_exit_code": 1,
+  "reason": "Pre-admission probe could not access /dev/kfd in the workspace sandbox. A second invocation was refused because this evidence directory already existed.",
+  "admission_started": false,
+  "lease_acquired": false,
+  "gpu_kernel_started": false,
+  "preserved": true
+}

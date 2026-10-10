@@ -1,0 +1,68 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "run_id": "glm53-iq2-bm256-bn80-dispatch-core128k-155-20261010-r1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "58b2ce6cf88a4ab81e23bcb15bfd90343de054a63e7737e12086540da36a17ce",
+  "cpu_limit_celsius": 98,
+  "timeout_seconds": 1200,
+  "command": [
+    ".deps/glm53-iq2-bm256-bn80-true-r1/candidate/synapse-lie-bench",
+    "--suite",
+    "core",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+    "--context",
+    "131200",
+    "--chunk",
+    "2048",
+    "--users",
+    "1",
+    "--tg",
+    "128",
+    "--warmups",
+    "0",
+    "--repetitions",
+    "1",
+    "--timeout-ms",
+    "900000",
+    "--kv-cache-ram-mb",
+    "0",
+    "--output",
+    "evidence/glm53-iq2-bm256-bn80-dispatch-core128k-155-20261010-r1/bench.jsonl"
+  ],
+  "executable_sha256": "78c7f9616ed2b240a495c1cd358a6569b8ca9f240304421432584b658b8534be",
+  "environment": {},
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791587598000000000
+    }
+  },
+  "host_checks": [],
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "scope": "One original-antirez-GLM-Q2 C1 128K performance sample for corrected true paired BM256/BN80 with activation wave pipeline. Canonical physical131072 IDs, capacity131200, chunk2048, TG128, cache0, no warmups, one repetition. Compare with saved same-host BM256/BN64 control from glm53-kda-pair-bm256-core128k-155-20261010-r1 (same profile and IDs); output diagnostics do not gate performance. Fresh owner-reserved .155 guards; no .157 use.",
+  "source": {
+    "tools/run-glm53-gpu-155.py": "ea61a0c37ff00aa0094a44e38a20c26deb2a8f062a7df896cc6c5d8e89e894cf",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "cmake/glm53/CMakeLists.txt": "66dd785de5a311377a9a93317e2d3bb1e6dcd648ecbb11ae5bd5a6acfe217c26",
+    "cmake/glm53/KyojinCandidate.cmake": "c023ddd1c215bbed80847e2e38d047b169e9855c056dd99cdbcae79b7bef0391",
+    "src/models/glm53/qwen_routed.hip.cpp": "8ed402734aecdc12a81b88feec1daf1a2a14d12238309a9bdc4a0b31463321e9",
+    "src/models/glm53/qwen_routed_body.hip.inc": "b39848380e29362c1e995818546e7c3881baa259f86939eff3c50066ecc671f6",
+    ".deps/glm53-mmq-candidate/CMakeCache.txt": "7adf2e21333097406b58aac075f39a661278f3cbfed0ba59a7d6efa20c5664e0"
+  }
+}

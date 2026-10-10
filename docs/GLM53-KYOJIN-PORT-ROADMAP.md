@@ -368,16 +368,23 @@ measurement. Inspect the emitted body while implementing the complete path,
 without treating a register count as a performance verdict.
 Targets: `kda_chunk.hip.cpp`, `kda_chunk_layout.c`, `prefill.inc`.
 
-For paired IQ2, the current BM128 assertion cannot simply be removed.
-BM256 needs `flat_row = tid / 2 + 128 * u`, gate/up selection from
-`flat_row >= kRows`, and an epilogue that consumes both accumulators. A
-wave can then own matching gate/up values, perform SwiGLU and transpose to
-coalesced output. The existing IQ2 codebook/scales and Q2 affine readers
-remain. The saved BN64 design changes LDS from 25,856 to 35,072 bytes and
-doubles accumulator storage; measure the result instead of inferring speed
-from the bit width. Targets: `qwen_routed_body.hip.inc`,
-`qwen_routed.hip.cpp`, `qwen_routed_layout.c` and the immediate combiner.
-[Detailed two-tile design](GLM53-IQ2-WAVE-PIPELINE.md).
+Paired IQ2 BM256 is already implemented. Its row loader maps
+`flat_row = tid / 2 + 128 * u` to corresponding gate/up output rows; the paired
+epilogue consumes both accumulators through the coalesced LDS transpose. The
+BM256 option reuses the activation fragment across both output projections.
+The measured one-shot PP change is +5.80% at16K and -0.18% at128K versus the
+saved BM128 path, so do not repeat the port. See the [complete BM256 table](#second-conversion-result-paired-iq2-bm256).
+
+An initial BM256 × BN80 screen was mis-dispatched: `pair<BN>` used BM256 only
+for BN64, so the earlier BN80 measurements were BM128 and are retained as such.
+After correcting the dispatcher, matched one-shot samples show BM256/BN80 at
+16K with PP−10.16%/TG−4.15%, and at128K with PP+9.09%/TG+15.20%. The output
+differs at128K; first-token/total timings also move against phase rates at16K.
+Keep BN80 experimental/default OFF. Both contexts use the same 2048-row chunk,
+so explicit context or per-expert dispatch is needed to select the path. Next,
+prototype device-side per-expert occupancy partitions without host count
+readback, with decode retaining its short-token route. Details and receipts are
+in the [IQ2 tile comparison](GLM53-IQ2-WAVE-PIPELINE.md).
 
 Q2 down also uses a BM128 output kernel, but it is a single Q2_K matrix that
 writes the expert hidden-width result rather than a paired projection. Treat

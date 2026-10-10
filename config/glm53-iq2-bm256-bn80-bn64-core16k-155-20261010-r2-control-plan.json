@@ -1,0 +1,68 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "run_id": "glm53-iq2-bm256-bn80-bn64-core16k-155-20261010-r2-control",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "cf3cca96ff261a7e52e9e995d28c2f6e71170ee5a1c8af85b5ebff92ada3002f",
+  "cpu_limit_celsius": 98,
+  "timeout_seconds": 1200,
+  "command": [
+    ".deps/glm53-iq2-bm256-bn80-r1/control/synapse-lie-bench",
+    "--suite",
+    "core",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    ".deps/glm53-source-import-functional-155-r1/physical-ids.json",
+    "--context",
+    "32768",
+    "--chunk",
+    "2048",
+    "--users",
+    "1",
+    "--tg",
+    "128",
+    "--warmups",
+    "0",
+    "--repetitions",
+    "1",
+    "--timeout-ms",
+    "900000",
+    "--kv-cache-ram-mb",
+    "0",
+    "--output",
+    "evidence/glm53-iq2-bm256-bn80-bn64-core16k-155-20261010-r2-control/bench.jsonl"
+  ],
+  "executable_sha256": "712124ded91115ffc890498cf7c137b18f8774c6d8eca214d5b68d40a256bbf9",
+  "environment": {},
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791587598000000000
+    }
+  },
+  "host_checks": [],
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "scope": "Single original-antirez-GLM-Q2 C1 16K control measurement, paired IQ2 BM256 and BN64. Fixed physical IDs, capacity32768, one user, outer chunk2048, TG128, cache off. Matched candidate changes only pair tile to BN80. Record full PP/TG/TTFT/total timing and output diagnostics; output differences do not veto performance. GPU launch only through fresh owner-reserved .155 guards, with unchanged model identity, empty KFD, CPU <=98 C, original lease and current released registry. No .157 use.",
+  "source": {
+    "tools/run-glm53-gpu-155.py": "ea61a0c37ff00aa0094a44e38a20c26deb2a8f062a7df896cc6c5d8e89e894cf",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    ".deps/glm53-source-import-functional-155-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "cmake/glm53/CMakeLists.txt": "66dd785de5a311377a9a93317e2d3bb1e6dcd648ecbb11ae5bd5a6acfe217c26",
+    "cmake/glm53/KyojinCandidate.cmake": "c023ddd1c215bbed80847e2e38d047b169e9855c056dd99cdbcae79b7bef0391",
+    "src/models/glm53/qwen_routed.hip.cpp": "2294b1f061dd1c9456e5885940ad0dc752e667b60eb51d5811e653fe44a705a7",
+    "src/models/glm53/qwen_routed_body.hip.inc": "b9ca3945e9089337fe44fd0cff2d0d507c906b7fec52cfb9bede4139fc9c79e2",
+    ".deps/glm53-mmq-candidate/CMakeCache.txt": "7adf2e21333097406b58aac075f39a661278f3cbfed0ba59a7d6efa20c5664e0"
+  }
+}

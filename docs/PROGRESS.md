@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM IQ2 tile-width dispatch correction — 2026-10-10 UTC
+
+The first BN80 screens were labelled BM256/BN80 from CMake flags, but source
+inspection found the runtime dispatcher selected BM256 only for BN64. The
+preserved BN80 runs therefore used BM128. The dispatcher now admits BN80 to
+BM256. One matched16K sample against BM256/BN64 shows PP−10.16% and TG−4.15%,
+while first-token/total times improve20.33%/16.68%. At128K, a matched one-shot
+reports PP+9.09%, TG+15.20% and total time−8.35%; output IDs differ. The samples
+point in different directions and do not qualify a general gain. At16K all128
+output IDs match. These are diagnostics, not task-quality evidence. BN80 stays
+opt-in and default OFF.
+
+Next, adapt expert tile selection from device-side occupancy while retaining
+compact routing and avoiding host count readback. Plans, corrected geometry,
+measurements, the pre-admission guard failure and closures are retained in the
+[comparison record](../config/glm53-iq2-pair80-bm256-wave-155-20261010-r1-results.json).
+
 ## GLM Q8 decode load scheduling measured on `.157` — 2026-10-10 UTC
 
 Connected a private, phase-specific original-Q8 decode entry inspired by the

@@ -124,9 +124,8 @@ endif()
 if(LIE_GLM53_IQ2_PAIR_BM256 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "IQ2 paired BM256 requires explicit batched prefill")
 endif()
-if(LIE_GLM53_IQ2_PAIR_BM256 AND LIE_GLM53_IQ2_PAIR80)
-  message(FATAL_ERROR "IQ2 paired BM256 and token tile 80 select different GEMM shapes")
-endif()
+# BM256 selects output rows per CTA; PAIR80 selects padded rows per expert
+# task. The combined shape is admitted as an explicit composed candidate.
 if(LIE_GLM53_Q2_DOWN_BM256 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Q2 down BM256 requires explicit batched prefill")
 endif()
