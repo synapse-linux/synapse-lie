@@ -22,7 +22,7 @@ static float *dense_prepared(const lie_glm53_dense_plan *p,const float *input,
         for(unsigned i=0;i<32;++i)maximum=fmaxf(maximum,fabsf(input[(size_t)t*k+b*32+i]));
         float scale=maximum/127.0f,inverse=scale?1.0f/scale:0;
         size_t tile=((size_t)(t/16)*(k/32)+b)*576;
-        if(p->mode==LIE_GLM53_DENSE_I8) {
+        if(p->mode!=LIE_GLM53_DENSE_F16) {
             float got;memcpy(&got,packed+tile+512+(t%16)*4,4);
             if(memcmp(&got,&scale,4))++dense_pack_differences;
         }
@@ -69,8 +69,9 @@ static void dense_map_refusals(const lie_glm53_dense_plan *p,mmq_guard scratch,
 static void dense_case(unsigned k,unsigned m,unsigned n) {
     mmq_new_context();lie_glm53_dense_plan p;
     CHECK(lie_glm53_dense_plan_make(k,m,n,&p,&error)==LIE_OK);
-    fprintf(stderr,"Dense Q8: K%u M%u T%u mode%s\n",k,m,n,
-        p.mode==LIE_GLM53_DENSE_F16?"F16":"I8");
+    const char *mode=p.mode==LIE_GLM53_DENSE_F16?"F16":
+        p.mode==LIE_GLM53_DENSE_I8_BK4?"I8-BK4":"I8";
+    fprintf(stderr,"Dense Q8: K%u M%u T%u mode%s\n",k,m,n,mode);
     size_t prior_outside=dense_outside,prior_pack=dense_pack_differences,prior_dots=dense_dots;
     float *input=malloc(p.input_bytes);CHECK(input);
     for(size_t i=0;i<p.input_bytes/4;++i)
@@ -118,7 +119,7 @@ static void dense_case(unsigned k,unsigned m,unsigned n) {
             const unsigned char *w=host_weights[which]+row*stride(8,k);
             for(unsigned i=0;i<k;++i) {
                 double weight=decode(w,8,i);
-                if(p.mode==LIE_GLM53_DENSE_F16)weight=mmq_test_half_round(weight);
+            if(p.mode==LIE_GLM53_DENSE_F16)weight=mmq_test_half_round(weight);
                 expected+=weight*prepared[t*k+i];
             }
             dense_observe(actual[index],expected);
@@ -130,7 +131,7 @@ static void dense_case(unsigned k,unsigned m,unsigned n) {
     printf("{\"event\":\"dense_q8_case\",\"columns\":%u,\"rows\":%u,\"tokens\":%u,"
         "\"mode\":\"%s\",\"group_single_full_bytes_equal\":true,\"finite_outputs\":true,"
         "\"independent_preparation_differences\":%zu,\"FP64_dots\":%zu,\"FP64_outside\":%zu}\n",
-        k,m,n,p.mode==LIE_GLM53_DENSE_F16?"F16":"I8",dense_pack_differences-prior_pack,
+        k,m,n,mode,dense_pack_differences-prior_pack,
         dense_dots-prior_dots,dense_outside-prior_outside);fflush(stdout);
     free(input);free(prepared);free(packed);mmq_new_context();
 }
@@ -141,6 +142,8 @@ static void dense_comparisons(void) {
     dense_case(32,2052,3);      /* F16 short tile and row/K tails. */
     dense_case(128,2052,97);    /* F16 wide tile and tails. */
     dense_case(4096,4096,2048); /* Actual dense/shared Q8 I8 geometry. */
+    dense_case(4096,8192,2048); /* Kyojin shape-selected I8 BK4 candidate. */
+    dense_case(8192,4096,2048); /* Kyojin shape-selected I8 BK4 candidate. */
     dense_case(128,8192,2048);  /* Actual low-rank F16 geometry. */
     dense_case(1536,16384,2048);/* Actual DSA query F16 geometry. */
 }

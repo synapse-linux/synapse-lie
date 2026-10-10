@@ -128,10 +128,11 @@ at SHA256 `6d9ee278625c97a80c37828bf91a669b3c52360b16ec18774ec16f2452c7c7ba`.
 The candidate now composes original-format Q2 down packed-code/wave-private
 staging and suppression of unused padded activation stores with the existing
 IQ2/Q2 expert path. Both remain opt-in in generic builds and have no integrated
-performance attribution yet. The next source review targets native expert
-computation and dense Q8 at K4096/M8192 and K8192/M4096. A retained historical
-trace puts KDA's off-diagonal body near0.3% of total kernel time, so that body
-cannot close the broad gap.
+performance attribution yet. These dense Q8 shapes now have a Kyojin-inspired,
+default-OFF BK4 plan/kernel dispatch in the candidate profile; its compile and
+geometry gates precede the grouped original-model measurement. A retained
+historical trace puts KDA's off-diagonal body near0.3% of total kernel time,
+so that body cannot close the broad gap.
 Keep the context curve and original-model AR/MTP/task evaluation grouped at
 the end of the import work; the 2K result does not substitute for them.
 

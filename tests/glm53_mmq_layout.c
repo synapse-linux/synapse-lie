@@ -16,6 +16,7 @@ static int dense_layout(void) {
         {128,8192,LIE_GLM53_DENSE_F16},{1536,16384,LIE_GLM53_DENSE_F16},
         {2560,2048,LIE_GLM53_DENSE_F16},{2592,2048,LIE_GLM53_DENSE_I8},
         {2560,2044,LIE_GLM53_DENSE_I8},{4096,128,LIE_GLM53_DENSE_I8},
+        {4096,8192,LIE_GLM53_DENSE_I8},{8192,4096,LIE_GLM53_DENSE_I8},
         {16384,4096,LIE_GLM53_DENSE_I8},
         {4096,154880,LIE_GLM53_DENSE_I8}};
     const unsigned ts[]={1,15,16,17,95,96,97,2048};
@@ -25,6 +26,10 @@ static int dense_layout(void) {
             CHECK(lie_glm53_dense_plan_make(k,m,t,&p,NULL)==LIE_OK);
             unsigned mode=(LIE_GLM53_Q8_WIDE_F16 && k==16384 && m==4096 && t>=96)?
                 LIE_GLM53_DENSE_F16:shapes[i][2];
+#if LIE_GLM53_Q8_DENSE_I8_BK4
+            if(t>=96 && ((k==4096 && m==8192)||(k==8192 && m==4096)))
+                mode=LIE_GLM53_DENSE_I8_BK4;
+#endif
             CHECK(p.mode==mode && p.columns==k && p.rows==m && p.tokens==t);
             CHECK(p.input_bytes==(size_t)k*t*4 && p.output_bytes==(size_t)m*t*4);
             CHECK(p.weight_bytes==(size_t)m*(k/32)*34 && p.scratch_bytes%256==0);
@@ -40,7 +45,7 @@ static int dense_layout(void) {
         CHECK(!memcmp(&p,&prior,sizeof(p)));
     }
     CHECK(lie_glm53_dense_plan_make(128,8192,2048,NULL,NULL)==LIE_INVALID);
-    printf("{\"dense_plans\":72,\"checks\":%u,\"gpu_access\":false,\"pass\":true}\n",checks);
+    printf("{\"dense_plans\":88,\"checks\":%u,\"gpu_access\":false,\"pass\":true}\n",checks);
     return 0;
 }
 static int refusal(uint32_t type,uint32_t k,uint32_t m,uint32_t t,uint32_t e,

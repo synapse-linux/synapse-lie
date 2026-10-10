@@ -2,10 +2,13 @@
 #ifndef LIE_GLM53_QWEN_DENSE_INTERNAL_H
 #define LIE_GLM53_QWEN_DENSE_INTERNAL_H
 #include "lie/executor.h"
+#ifndef LIE_GLM53_Q8_DENSE_I8_BK4
+#define LIE_GLM53_Q8_DENSE_I8_BK4 0
+#endif
 #ifdef __cplusplus
 extern "C" {
 #endif
-enum { LIE_GLM53_DENSE_I8, LIE_GLM53_DENSE_F16 };
+enum { LIE_GLM53_DENSE_I8, LIE_GLM53_DENSE_F16, LIE_GLM53_DENSE_I8_BK4 };
 typedef struct lie_glm53_dense_plan {
     uint32_t columns,rows,tokens,mode;
     size_t input_bytes,output_bytes,weight_bytes,scratch_bytes;

@@ -24,6 +24,7 @@ option(LIE_GLM53_BF16_GROUP8 "Experimental eight-token original-order BF16 group
 option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
 option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill projection" OFF)
 option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the wide GLM Q8 prefill projection" OFF)
+option(LIE_GLM53_Q8_DENSE_I8_BK4 "Experimental shape-selected four-block I8 stage for dense GLM Q8 prefill" OFF)
 option(LIE_GLM53_Q8_DECODE_PIPELINE "Experimental original-Q8 decode with two independent K-group loads" OFF)
 option(LIE_GLM53_IQ2_SCALE_REUSE "Experimental original-IQ2 expert superblock scale reuse" OFF)
 option(LIE_GLM53_IQ2_COMPACT_PREFETCH "Experimental original-IQ2 compact half bytes and raw prefetch" OFF)
@@ -116,6 +117,9 @@ if(LIE_GLM53_Q8_WIDE_F16 AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_Q8_WIDE_I8_BK4 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Wide Q8 I8 BK4 candidate requires explicit batched prefill")
+endif()
+if(LIE_GLM53_Q8_DENSE_I8_BK4 AND NOT LIE_GLM53_BATCH_PREFILL)
+  message(FATAL_ERROR "Shape-selected Q8 I8 BK4 candidate requires explicit batched prefill")
 endif()
 if(LIE_GLM53_Q8_WIDE_I8_BK4 AND LIE_GLM53_Q8_WIDE_F16)
   message(FATAL_ERROR "Choose one wide Q8 GEMM experiment")
@@ -223,6 +227,7 @@ target_compile_definitions(lie_glm53 PUBLIC
   LIE_GLM53_HC_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_FUSED_PREFILL}>
   LIE_GLM53_HC_APPLY_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_APPLY_FUSED_PREFILL}>
   LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
+  LIE_GLM53_Q8_DENSE_I8_BK4=$<BOOL:${LIE_GLM53_Q8_DENSE_I8_BK4}>
   LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>
   LIE_GLM53_IQ2_PAIR_ADAPTIVE=$<BOOL:${LIE_GLM53_IQ2_PAIR_ADAPTIVE}>
   LIE_GLM53_INDEX_SCORE_TILE512=$<BOOL:${LIE_GLM53_INDEX_SCORE_TILE512}>
@@ -366,7 +371,8 @@ if(LIE_GLM53_HIP)
     target_include_directories(lie_glm53_qwen_dense SYSTEM PRIVATE "${glm_dense_port}")
     target_compile_options(lie_glm53_qwen_dense PRIVATE -Wno-unused-function)
     target_compile_definitions(lie_glm53_qwen_dense PRIVATE
-      LIE_GLM53_Q8_WIDE_I8_BK4=$<BOOL:${LIE_GLM53_Q8_WIDE_I8_BK4}>)
+      LIE_GLM53_Q8_WIDE_I8_BK4=$<BOOL:${LIE_GLM53_Q8_WIDE_I8_BK4}>
+      LIE_GLM53_Q8_DENSE_I8_BK4=$<BOOL:${LIE_GLM53_Q8_DENSE_I8_BK4}>)
     target_link_libraries(lie_glm53_qwen_dense PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_dense)
     set_source_files_properties("${LIE_ROOT}/src/models/glm53/bf16_matrix.hip.cpp" PROPERTIES LANGUAGE HIP)
