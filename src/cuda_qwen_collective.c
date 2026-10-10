@@ -563,10 +563,13 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
         lie_status prior=retire_queued_gdn(p,e);
         if(p->queued_gdn_active) {
             if(prior==LIE_OK)return fail(e,LIE_INVALID,"Queued GDN completion has not retired after drain");
+            /* A failed table retirement can poison the cycle before its
+             * acceptance poll sets done. The drained queue lets close abort
+             * that generation and continue checked retirement in one pass. */
             TRY(lie_cuda_gdn_cycle_abort(p->queued_gdn_cycle,p->queued_gdn_ticket,e));
             p->queued_gdn_cycle=NULL;p->queued_gdn_ticket=(lie_pending_rows_ticket){0};p->queued_gdn_active=0;
         }
-        if(prior!=LIE_OK && prior!=LIE_BACKEND_FAILED)return prior;
+        if(prior!=LIE_OK && prior!=LIE_BACKEND_FAILED && prior!=LIE_INVALID)return prior;
     }
     TRY(lie_qcol_prefix_close(p,e));
     TRY(lie_qcol_requests_release(p,e));
