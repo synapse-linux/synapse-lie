@@ -794,11 +794,12 @@ calls after ending the inference scope: fault status, greedy token, and the
 4096-float hidden vector. Each blocking read synchronized the same stream,
 despite all three values being available from the just-completed draft graph.
 The scoped path now enqueues these D2H transfers before one `scope_end` drain;
-the non-scoped path and plain AR path are unchanged. Host buffers remain live
-through the drain, and no value is consumed before it. This removes redundant
-explicit stream synchronizations; pageable destinations mean HIP may still
-stage or block internally, so pinned staging remains a follow-up only if a
-trace shows transfer overhead.
+the non-scoped path and plain AR path are unchanged. The 4096-float hidden
+destination is registered once per MTP session and stays live through GPU
+close/unregister, avoiding pageable staging for the largest readback. Token and
+fault status remain small stack outputs whose lifetimes cover the drain. No
+value is consumed before scope completion. The two small D2H copies may still
+stage internally; measure before adding more pinned state.
 
 The candidate compiles with the complete HIP profile, and the MTP session
 lifetime fixture passes under ASan/UBSan. This is source/build evidence only:

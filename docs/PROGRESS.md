@@ -9723,7 +9723,10 @@ three reads individually. The plain AR and non-scoped paths are unchanged.
 HIP compile/link succeeded for `synapse-lie-bench`; the MTP session lifetime
 fixture passed with ASan/UBSan (`ASAN_OPTIONS=detect_leaks=0` because
 LeakSanitizer cannot run under this test harness's ptrace setup). This does not
-yet establish runtime performance: async copies to pageable destinations may
-still stage or block, and MTP previously lost to AR in the measured screen.
-No model/GPU run was performed; keep the change experimental pending a matched
-MTP/AR run under a fresh coordinated window.
+yet establish runtime performance. Follow-up source review found the large
+hidden readback should use Kyojin-style reusable pinned staging; it is now
+registered once per MTP session and unregistered by GPU close before its host
+allocation is freed. The two small outputs may still stage internally. MTP
+previously lost to AR in the measured screen. No model/GPU run was performed;
+keep the change experimental pending a matched MTP/AR run under a fresh
+coordinated window.

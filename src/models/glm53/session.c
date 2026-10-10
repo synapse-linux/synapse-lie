@@ -44,6 +44,7 @@ struct lie_glm53_session {
     buffer *mtp_latent,*mtp_pool,*mtp_tail,*mtp_predictor_checkpoint_tail,*mtp_carry;
     buffer *mtp_pending_hidden;
     buffer *mtp_argmax;
+    buffer *mtp_step_hidden_mapping;
     float *mtp_step_hidden;
     uint32_t mtp_position,mtp_predictor_checkpoint_position;
     int mtp_predictor_checkpoint_active,mtp_predictor_checkpoint_pending_valid;
@@ -166,6 +167,8 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
             s->mtp_step_hidden=malloc(4096*sizeof(float));
             if(!s->mtp_step_hidden)
                 status=fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM MTP step staging");
+            else status=lie_glm53_gpu_register(s->gpu,s->mtp_step_hidden,
+                4096*sizeof(float),&s->mtp_step_hidden_mapping,e);
         }
     }
     for(unsigned i=0;i<3;++i)ALLOC(hc[i],4*4096*4);
