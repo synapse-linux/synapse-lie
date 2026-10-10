@@ -16,8 +16,11 @@ Latest checkbox update (`98597923`): the shared GDN owner now reserves two
 separate cycle records, each with its own HOST controls, event, binding,
 ticket and table loans, while sharing the fixed numerical Scratch and ordered
 CUDA stream. Source refinement `993bde5a` routes complete consecutive GDN
-rounds alternately through those records. The collective still waits for
-checked retirement before another round, so overlap and speedup remain open.
+rounds alternately through those records. Source refinement `bb902005`
+separates the GDN acceptance bridge from ordinary numerical/sampling
+completion and returns one `epoll` FD covering both notices/watchdogs. The
+collective still waits for checked retirement before another round, so
+overlap and speedup remain open.
 The preceding queued-acceptance change (`d96f15aa`) publishes replay metadata
 before its earlier GPU result is settled.
 This status counts verified checklist items, not a percentage of whole-engine
@@ -162,7 +165,9 @@ and the text frontend on their separate tracks.
 - [ ] Give each in-flight GDN round its own reactive completion ownership and
   wake path; route forward, commit and polling through that round's selected
   cycle instead of the primary-cycle field. Keep the old FD valid until its
-  ticket is retired.
+  ticket is retired. Two bridges and one aggregate FD are reserved and
+  acceptance uses the second bridge (`bb902005`), but no second round can
+  start before the first acceptance retires yet.
 - [ ] Propagate an earlier GDN GPU failure into a dependent queued successor,
   then close and cancel both rounds without releasing shared Scratch, State,
   table or FD loans early. This source fault path precedes GPU fault tests.
@@ -501,10 +506,10 @@ measured explanation of the C1 decode gap. The GDN ticket, event, status,
 tables and transient loans now live in one `lie_cuda_gdn_round`; the core
 publishes the accepted replay metadata at ordered acceptance enqueue and
 settles its one outstanding GPU result later. Two cycle records exist and
-complete rounds use them alternately, but one FD bridge remains in the
-collective. Successor selection before earlier retirement, independent
-completion and ordered fault propagation remain required before overlap is
-enabled.
+complete rounds use them alternately. GDN acceptance now uses a separate
+completion bridge and both bridges feed one aggregate FD, but the collective
+still waits before starting the next round. Successor selection before earlier
+retirement and ordered fault propagation remain required before overlap.
 [Ownership detail](INFERENCE-REACTIVE.md).
 
 

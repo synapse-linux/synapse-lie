@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared collective Qwen executor
 
+Current unbuilt source reserves two GDN cycle records and routes completed
+cohorts alternately through them. GDN acceptance uses a distinct CUDA
+completion bridge; the borrowed reactive FD aggregates both bridges' notice
+and watchdog FDs through Linux `epoll`. The collective still waits for each
+acceptance before another cohort starts. This does not establish overlap,
+numerical equality for the new source, or a performance gain. The active
+[1:1 roadmap](ALGORITHM-PARITY.md) records the remaining source gates.
+
 An additive request completion entry now owns original capture-before-commit,
 checked State bookkeeping, grammar advance, all-stream chaining and emission
 order in C17. Original sampled physical tokens feed MTP; the previous row-index

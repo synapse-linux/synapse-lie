@@ -5,9 +5,12 @@ Shared GDN source ownership update (2026-10-10): the public
 `lie_cuda_qwen_gdn_view` layout and ABI remain unchanged and still expose the
 primary cycle. The shared owner privately retains a second cycle with its own
 round controls, event and tables. The collective selects complete rounds
-alternately through its private slots owner (`993bde5a`), while the public
-view and one completion FD remain unchanged. No new client ABI is active;
-build and lifetime checks for this source increment are deferred.
+alternately through its private slots owner (`993bde5a`). GDN acceptance has
+a separate completion bridge (`bb902005`); `lie_cuda_qwen_collective_fd`
+returns one pollable Linux `epoll` FD aggregating both bridges' notice and
+watchdog FDs. The function signature and public view layout are unchanged;
+the borrowed FD must be polled, not read by clients. Build and lifetime
+checks for this source increment are deferred.
 
 ModelOpt step ABI 5 (2026-10-09) adds `fault_series` for ordinary full-keep
 prompt chunks. `SINGLE` keeps the one-window completion contract. `FIRST` and

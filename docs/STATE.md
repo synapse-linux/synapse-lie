@@ -9,6 +9,10 @@ so State publication and prefix/KV formats retain their current behavior.
 Each record's separate table and
 status loans must remain owned until their own checked completion once
 successor queueing is connected. Build and fault checks are deferred.
+GDN acceptance now uses a private completion bridge, separate from the
+sampling/numerical bridge; both feed one aggregate poll FD. The collective
+still waits for acceptance retirement before starting the next round, so
+persistent State and prefix publication rules are unchanged.
 
 FP8 and NVFP4 table owners retain encoded source mappings by shard. NVFP4
 retains a second mapping for each shard's E4M3 block scales; the host gather

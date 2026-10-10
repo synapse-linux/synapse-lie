@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Distinct acceptance wake owner — 2026-10-10
+
+The collective now reserves a second CUDA completion bridge for GDN acceptance.
+Numerical, sampling and draft frontiers retain the original bridge. Its public
+borrowed FD is a Linux `epoll` descriptor watching both bridges' notice and
+watchdog FDs; no extra worker or compute stream is created. Acceptance arms,
+observes and retires the second bridge, with checked close retaining both
+owners. The fixture now supplies real inert FDs for this source path. Source
+checkpoint: `bb902005`; the active roadmap remains **34 checked, 24 open**.
+The collective still waits for acceptance retirement before another cohort,
+so this is not yet overlapping execution or a performance result. Build,
+CTest, sanitizers and GPU/model checks remain deferred as requested.
+
 ## Selected GDN cycle routing — 2026-10-10
 
 The collective now retains a pointer to its selected GDN cycle for a whole

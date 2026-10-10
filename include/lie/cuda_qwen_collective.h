@@ -269,6 +269,8 @@ lie_status lie_cuda_qwen_collective_sample_join_begin(lie_cuda_qwen_collective *
 /* SAMPLED or checked committed IDLE. Owned picks expire at next begin/reset/
  * make_room/close. Decode picks precede joined prompt picks; no emission. */
 lie_status lie_cuda_qwen_collective_sample_get(lie_cuda_qwen_collective *,const lie_cuda_qwen_collective_sample **,uint32_t *,lie_error *);
+/* Borrowed Linux poll/epoll FD aggregating the numerical/sampling and GDN
+ * acceptance completion notices/watchdogs. Never read or close it directly. */
 int lie_cuda_qwen_collective_fd(const lie_cuda_qwen_collective *);
 /* Accepts the complete windows (AR); numerical prefixes for speculative MTP
  * are intentionally outside this entry. Commit is asynchronous. Continue step
