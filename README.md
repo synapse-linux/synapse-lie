@@ -9,7 +9,8 @@ The core now reconsiders ready decode between prefill chunks; the
 the previous sweep policy and bounded diagnostic traces to direct clients.
 The current numerical backend is an embedded Gufo adapter using C++ and HIP,
 with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md)
-and a [native C17 Qwen text renderer](docs/guides/USAGE.md#chat-template).
+a [native C17 Qwen text renderer](docs/guides/USAGE.md#chat-template), and
+[C17 n-gram row preparation](docs/reference/ABI.md#row-preparation-abi-1).
 Model modules declare their [reasoning format](docs/reference/ABI.md#model-declared-reasoning-format)
 for the shared parser and complete forced-close path. The C17 text path keeps
 literal message content separate from model control tokens, including cache reuse.

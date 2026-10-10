@@ -175,13 +175,22 @@ Original-weight checks are deferred while the frozen Core-19 runtime runs.
 
 ### Next-chunk prefetch in the shared core
 
-**Planned, not implemented by this source audit.** Roadmap
+**Row planning and I/O are implemented locally; core/GPU overlap remains open.** Roadmap
 [G4/G5](BACKEND.md#gufo-improvements-to-integrate) incorporate the next-chunk
 reader and boundary corrections from Gufo
 [#470](https://github.com/gufo-org/gufo/pull/470), at audited main `a41e88da`.
 While the GPU computes prompt chunk N, the reader prepares the n-gram weight
 rows for the already-known prompt chunk N+1. This overlaps independent work;
 it does not require speculative output tokens or CPU model forward.
+
+The local C17 slice now provides immutable n-gram plans, exact BF16/IQ4_NL row
+expansion and a bounded resident reader with demand/prefetch priority, generation
+tickets and eventfd completion. The production binding and independent pristine
+oracle pass [CPU controls](development/validation/ngram-reader-host-2026-10-10.json).
+The held-read fixture proves that another I/O request can complete; it does not
+prove progress of the inference owner. The adapter currently preserves its
+single-gather interface and blocking wait. Live history is committed only by the
+existing call site; no speculative next-chunk plan is submitted yet.
 
 The upstream implementation retains blocking `WaitRead()`/`FinishPrefetch()`
 joins. The current LIE `lie_sequence_prefill()` also returns after completion.
@@ -200,7 +209,10 @@ require completing every model port first and does not by itself complete R3.
 | Cancellation and restore | Invalidate the claim on cancellation, rewind, restore or model replacement. Retain buffers until in-flight reads and device consumers retire; discard stale completions without changing current state. |
 | Budget and fairness | Demand reads take precedence over optional lookahead. Preserve decode progress and runtime chunk changes. A cache hit or changed next chunk must not leave a speculative buffer indefinitely charged. |
 
-Keep the initial reader count at the measured Halo control, **32**, and expose
+The C17 reader retains the pinned baseline default: at most **32** readers,
+bounded by online CPUs, with explicit C API configuration and 8 MiB encoded
+cache. The audited main changes cache capacity to 128 MiB; that tuning is not
+silently imported. For the integrated Halo experiment keep **32**, and expose
 any later tuning as an engine policy shared by direct clients and HTTP. The
 128-reader figure in the original PR prose is superseded by its merged source;
 DGX's separate SSD participant count is not a Halo default. Worker count,

@@ -14,6 +14,12 @@ endif()
 if(NOT DEFINED LIE_DS4_RUNTIME_CACHE)
   set(LIE_DS4_RUNTIME_CACHE ON)
 endif()
+if(NOT DEFINED LIE_C17_ROW_READER)
+  set(LIE_C17_ROW_READER ON)
+endif()
+if(LIE_C17_ROW_READER AND NOT LIE_GUFO_STATE_ACCESS)
+  message(FATAL_ERROR "C17 row reader requires the verified owned source variant")
+endif()
 if(NOT DEFINED LIE_C17_SAMPLING)
   set(LIE_C17_SAMPLING ON)
 endif()
@@ -152,6 +158,7 @@ run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}/cmake/gufo-runt
   -DGUFO_BUILD_TOOLS=OFF -DENGINE_ENABLE_HIP=ON "-DCMAKE_HIP_ARCHITECTURES=${LIE_HIP_ARCHITECTURE}"
   "-DLIE_HIP_ARCHITECTURE=${LIE_HIP_ARCHITECTURE}"
   "-DLIE_C17_SAMPLING=${LIE_C17_SAMPLING}"
+  "-DLIE_C17_ROW_READER=${LIE_C17_ROW_READER}"
   "-DLIE_VISION_WEIGHT_DECODE=${LIE_VISION_WEIGHT_DECODE}"
   "-DLIE_DIRECTIONAL_STEERING=${LIE_DIRECTIONAL_STEERING}"
   "-DLIE_ATTENTION_DISPATCH_STATS=${LIE_ATTENTION_DISPATCH_STATS}"
@@ -192,6 +199,17 @@ if(LIE_VISION_WEIGHT_DECODE)
 else()
   string(JSON receipt SET "${receipt}" vision_weight_decode false)
 endif()
+if(LIE_C17_ROW_READER)
+  string(JSON receipt SET "${receipt}" c17_row_reader true)
+else()
+  string(JSON receipt SET "${receipt}" c17_row_reader false)
+endif()
+set(owned_rows "{}")
+foreach(name IN ITEMS include/lie/prefill.h include/lie/qwen_ngram.h include/lie/row_reader.h src/models/qwen_ngram.c src/row_reader.c adapters/gufo_ngram.hpp adapters/gufo-state/ngram-reader-edits.json)
+  file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
+  string(JSON owned_rows SET "${owned_rows}" "${name}" "\"${hash}\"")
+endforeach()
+string(JSON receipt SET "${receipt}" owned_row_reader_files "${owned_rows}")
 set(owned_weights "{}")
 foreach(name IN ITEMS src/weight_decode.c include/lie/weight_decode.h)
   file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)

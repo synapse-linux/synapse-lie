@@ -13,7 +13,9 @@ static uint16_t read_half(const unsigned char *p) {
 static float half_float(uint16_t h) {
     uint32_t sign = (uint32_t)(h & 0x8000u) << 16;
     uint32_t exponent = (h >> 10) & 31u, fraction = h & 1023u, bits;
-    if (exponent) {
+    if (exponent == 31) {
+        bits = sign | 0x7f800000u | fraction << 13;
+    } else if (exponent) {
         bits = sign | (exponent + 112u) << 23 | fraction << 13;
     } else if (!fraction) {
         bits = sign;
@@ -72,6 +74,45 @@ lie_weight_status lie_weight_decode_bf16(lie_weight_encoding encoding,
                 int value = p[2 + j];
                 if (value >= 128) value -= 256;
                 output[block * 32 + j] = bf16(scale * (float)value);
+            }
+        }
+    }
+    return LIE_WEIGHT_OK;
+}
+
+lie_weight_status lie_weight_row_bytes(lie_weight_encoding format, size_t n, size_t *bytes) {
+    if (!n || !bytes) return LIE_WEIGHT_INVALID;
+    size_t result;
+    if (format == LIE_WEIGHT_BF16 && n <= SIZE_MAX / 2) result = n * 2;
+    else if (format == LIE_WEIGHT_IQ4_NL && n % 32 == 0 && n / 32 <= SIZE_MAX / 18)
+        result = n / 32 * 18;
+    else return LIE_WEIGHT_INVALID;
+    *bytes = result; return LIE_WEIGHT_OK;
+}
+lie_weight_status lie_weight_decode_f32(lie_weight_encoding format, const void *source,
+    size_t bytes, size_t n, float *out, size_t capacity) {
+    size_t expected;
+    if (!source || !out || n > SIZE_MAX / sizeof(*out) ||
+        lie_weight_row_bytes(format, n, &expected) != LIE_WEIGHT_OK || bytes != expected)
+        return LIE_WEIGHT_INVALID;
+    if (capacity < n) return LIE_WEIGHT_BUFFER_SMALL;
+    uintptr_t a = (uintptr_t)source, b = (uintptr_t)out; size_t output_bytes = n * sizeof(*out);
+    if (bytes > UINTPTR_MAX - a || output_bytes > UINTPTR_MAX - b ||
+        (a < b + output_bytes && b < a + bytes)) return LIE_WEIGHT_INVALID;
+    const unsigned char *p = source;
+    if (format == LIE_WEIGHT_BF16) {
+        for (size_t i = 0; i < n; ++i) {
+            uint32_t bits = (uint32_t)read_half(p + i * 2) << 16;
+            memcpy(out + i, &bits, sizeof(bits));
+        }
+    } else {
+        /* GGML IQ4_NL codebook, same order and FP32 multiply as the pinned codec. */
+        static const int8_t values[16] = {-127,-104,-83,-65,-49,-35,-22,-10,1,13,25,38,53,69,89,113};
+        for (size_t block = 0; block < n / 32; ++block) {
+            const unsigned char *q = p + block * 18; float scale = half_float(read_half(q));
+            for (size_t j = 0; j < 16; ++j) {
+                out[block * 32 + j] = scale * (float)values[q[2+j] & 15];
+                out[block * 32 + 16 + j] = scale * (float)values[q[2+j] >> 4];
             }
         }
     }

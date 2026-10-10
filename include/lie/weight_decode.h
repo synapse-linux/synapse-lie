@@ -7,7 +7,8 @@
 extern "C" {
 #endif
 #define LIE_WEIGHT_DECODE_ABI 1u
-typedef enum { LIE_WEIGHT_F16, LIE_WEIGHT_Q8_0 } lie_weight_encoding;
+typedef enum { LIE_WEIGHT_F16, LIE_WEIGHT_Q8_0,
+               LIE_WEIGHT_BF16, LIE_WEIGHT_IQ4_NL } lie_weight_encoding;
 typedef enum {
     LIE_WEIGHT_OK, LIE_WEIGHT_INVALID, LIE_WEIGHT_BUFFER_SMALL,
     LIE_WEIGHT_NONFINITE
@@ -22,6 +23,12 @@ typedef enum {
 lie_weight_status lie_weight_decode_bf16(lie_weight_encoding encoding,
     const void *source, size_t source_bytes, size_t count,
     uint16_t *output, size_t output_capacity);
+/* Exact BF16/IQ4_NL row expansion to F32, including signed zero and IEEE
+ * special values. This is byte preparation, not a CPU model forward.
+ * Lengths are exact; invalid geometry/overlap refuses before output writes. */
+lie_weight_status lie_weight_row_bytes(lie_weight_encoding, size_t elements, size_t *);
+lie_weight_status lie_weight_decode_f32(lie_weight_encoding, const void *, size_t bytes,
+    size_t elements, float *, size_t capacity);
 #ifdef __cplusplus
 }
 #endif

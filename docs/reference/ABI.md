@@ -1,5 +1,55 @@
 # Experimental transitional execution ABI 5
 
+## Row preparation ABI 1
+
+`lie/row_reader.h` is a model-neutral C17 component shared by the core and the
+transitional provider. It owns a reopened regular-file descriptor, encoded-row
+cache, resident I/O pool and at most eight outstanding tickets. The file's
+backing bytes must remain immutable for its lifetime. Defaults are two tickets,
+8 MiB encoded cache, at most 32 readers bounded by online CPUs, 64 MiB owned
+allocations and 128 MiB borrowed output. Owned accounting excludes thread
+stacks and caller allocations. The Qwen binding expands the row/output limits
+to cover the core's complete 32,768-token chunk bound, retaining bounded owned
+metadata. It preserves one outstanding gather at its compatibility boundary.
+
+Submission copies physical row IDs and borrows disjoint F32 output spans.
+Tickets bind reader instance, slot and generation; caller tags identify retained
+plans. Prefetch cannot occupy the last free admission slot. Demand reads take
+priority over queued prefetch; already issued kernel reads are not preempted.
+Small cache hits avoid I/O-pool wakeups. There is no per-request thread creation,
+CPU model forward, network dependency or HTTP-specific policy.
+
+An eventfd signals completion; it is a borrowed descriptor and notifications
+may coalesce. Drain it before scanning authoritative tickets. `collect` never
+waits for I/O; `wait` is an explicitly blocking compatibility join. A successful
+collection returns a completion whose status must also be checked. I/O errors
+include `errno`; partial output is invalid. Pending/stale collection preserves
+the completion struct. Float output may be partially written while pending and
+must not be inspected or reused. Cancellation alone never releases this borrow.
+Collection is exactly once; reused/foreign-reader tickets refuse. Destruction
+requires no concurrent API callers, cancels queued work and joins only owned
+readers before retiring storage. An issued kernel read can delay destruction.
+
+Collection ends only the I/O borrow. A GPU consumer must separately retain its
+buffer until its own completion. This module does not yet bind sequence restore,
+model identity or GPU completion to the core scheduler. Its counters describe
+I/O resources, not PP/TG; the existing completed-work ledger stays authoritative.
+
+`lie/qwen_ngram.h` ABI 1 plans immutable `[token][head]` rows from physical IDs
+and newest-first history. The EOS cut and unsigned 64-bit wrapping hash match
+the pinned Qwen behavior. Planning does not mutate live history; an explicit
+tail output permits later commit. Refusal preserves row and tail outputs.
+BF16/IQ4_NL row expansion is additive to `lie/weight_decode.h` ABI 1; existing
+F16/Q8-to-BF16 entry points retain their finite-input contract.
+
+`LIE_C17_ROW_READER=ON` selects the C implementation in the private provider.
+OFF preserves the independent original path. Private `NgramTable` layout changes;
+rebuild all provider and consumer archives together. Build receipts bind this
+selection and every owned input; the Gufo reference requires an OFF row reader
+and OFF sampler. Execution/request/event ABIs and persisted KV bytes do not
+change. [CPU qualification](../development/validation/ngram-reader-host-2026-10-10.json)
+is separate from original-weight and performance acceptance.
+
 ## Model-declared reasoning format
 
 `lie/reasoning_format.h` ABI **1** declares three bounded UTF-8 strings:

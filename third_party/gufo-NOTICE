@@ -396,3 +396,20 @@ This does not complete model/controller/kernel ownership or remove C++/HIP.
 No DS4 or sibling CachyOS/peer artifact is imported. Source and written fixtures
 are unverified pending the owner-requested final qualification phase; earlier
 HOST/GPU receipts do not qualify this increment or establish performance gains.
+
+C17 n-gram row preparation (CPU-qualified, model gate pending)
+------------------------------------------------------------
+The physical hash/EOS rules and BF16/IQ4_NL byte interpretation follow the
+independently fetched official Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e
+ngram.cpp/ngram.hpp and core/quant/ggml_dequant.cpp/.hpp, under the upstream MIT
+notice above. The IQ4_NL codebook retains its original order. The selective
+wake policy was also checked against independently fetched official main
+a41e88da229441f31b49cef5ea1cbfc5f2704dc3 (PR470); the source audit is retained
+under evidence/gufo-main-gap-audit-20261010. No model data or sibling/DS4 code
+is imported. LIE owns the C17 immutable planner, bounded request/resource policy,
+I/O lifetime, instance/generation tickets and completion events. The guarded
+ngram-reader-edits.json recipe changes only the two n-gram source files;
+gufo_ngram.hpp translates private types and preserves the compatibility join.
+The pinned 8MiB encoded cache remains; main's 128MiB tuning is not imported.
+The provider's model/session/layer controller remains transitional C++/HIP.
+CPU fixture parity does not establish full-model numerical or performance parity.

@@ -76,7 +76,7 @@ build; the source fetcher refuses to replace an existing source directory.
 cmake -P cmake/provider/Fetch.cmake
 lie_target_arch=gfx1151 # Strix Halo; use gfx1150 for Strix Point.
 cmake -DLABEL=qwen-hip -DLIE_HIP_ARCHITECTURE="$lie_target_arch" -P cmake/provider/Build.cmake
-cmake -DLABEL=qwen-reference-hip -DLIE_C17_SAMPLING=OFF \
+cmake -DLABEL=qwen-reference-hip -DLIE_C17_SAMPLING=OFF -DLIE_C17_ROW_READER=OFF \
   -DLIE_HIP_ARCHITECTURE="$lie_target_arch" -P cmake/provider/Build.cmake
 cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release \
   -DBUILD_TESTING=OFF -DLIE_GUFO_RUNTIME=ON -DLIE_GUFO_STATE_ACCESS=ON \
@@ -175,6 +175,8 @@ cmake --build build/core -j2
 | `LIE_GUFO_STATE_ACCESS` | `OFF` | Enable the verified provider state-access variant. |
 | `LIE_UNICODE_ICU` | `ON` | Build `lie_grammar_unicode`, using public ICU C APIs. OFF omits it for a minimal core; C17 provider sampling requires ON. ICU remains a third-party dependency. |
 | `LIE_C17_SAMPLING` | `ON` | Use owned C selection/history, speculative probabilities, grammar runtimes, regex syntax/assertion/expression/derivative/DFA construction and Unicode-set/input handling; OFF selects the provider control. Provider and application builds must agree. |
+| `LIE_C17_ROW_READER` | `ON` | Use the shared C17 n-gram row planner and bounded I/O pool. OFF selects the original provider path; provider and application builds must agree. Model/performance qualification is pending. |
+| `LIE_ROW_READER_ORACLE` | `OFF` | Build CPU-only comparisons against independently pinned pristine Gufo. Requires the recorded source; uses synthetic rows, not model weights or a GPU. |
 | `LIE_C17_CHAT_TEMPLATE` | `ON` | Select the shared C17 Qwen text renderer in the adapter. OFF retains the previous text-rendering control. Tokenization and multimodal rendering stay in the provider; this consumer option does not alter numerical provider archives. |
 | `LIE_CHAT_TEMPLATE_ORACLE` | `OFF` | Development-only CPU byte/refusal comparison against verified pristine Gufo text-renderer sources under `GUFO_SOURCE`; requires C++20 and ICU `uc`, and opens no model or GPU. |
 | `LIE_VISION_WEIGHT_DECODE` | `ON` | Decode F16/Q8_0 projector weights once for the BF16 GPU encoder. OFF accepts BF16 dense weights only; provider and application builds must agree. |

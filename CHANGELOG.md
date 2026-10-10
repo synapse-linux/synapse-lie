@@ -7,6 +7,12 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Move n-gram row planning, compressed-row caching and bounded asynchronous file
+  reads into reusable C17 components. `LIE_C17_ROW_READER` defaults ON; OFF keeps
+  the original provider path. CPU parity and lifetime checks pass. Rebuild the
+  provider and consumers together; core/GPU prefetch and model qualification
+  remain pending.
+
 - Share tool-format selection between core admission, prompt rendering and the
   sampler. Supported strict schemas use native calls; remaining strict schemas
   retain full JSON constraints. Required/named non-strict calls now constrain

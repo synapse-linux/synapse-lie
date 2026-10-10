@@ -2,6 +2,31 @@
 
 # Development progress
 
+## C17 n-gram planning and bounded row I/O — October 10, 2026
+
+The transitional provider now calls a C17 physical-row planner and a reusable
+C17 row reader. Hashing preserves EOS/history boundaries and chunk partitions.
+The reader owns bounded tickets, compressed-row caching, deduplication, demand
+priority, selective pool wakeups and eventfd completion. Cancelling an issued
+read retains its output borrow until collection; shutdown joins its own readers.
+BF16/IQ4_NL expansion preserves the pinned F32 bytes without model forward.
+
+The production binding and independently pinned original path pass CPU oracles:
+666,144 physical row IDs, all 65,536 BF16 patterns, every F16 scale with all
+IQ4_NL codes, and synthetic cached/direct-I/O gathers. Delayed reads, allocation
+and I/O failures, priority, stale tickets and retirement pass sanitizers. The
+[host receipt](development/validation/ngram-reader-host-2026-10-10.json)
+retains commands and the initial compiler failure. The new build option
+`LIE_C17_ROW_READER` defaults ON; OFF retains the original provider path.
+Matching provider and consumers must rebuild together. The complete optimized
+Q2 numerical recipe is unchanged.
+
+This completes the local row-preparation prerequisite, not the core's pending
+GPU execution contract. The compatibility `WaitRead()` still blocks; next-chunk
+staging, sequence/restore identity checks, GPU lifetime and actual core wakeup
+integration remain in G4/R2/R3. No original-model or performance claim is made.
+Original Mini r9 continues on its frozen executable and unchanged harness.
+
 ## Shared tool format reaches request execution — October 10, 2026
 
 The core, Qwen renderer and transitional sampler now use one C17 tool policy.
