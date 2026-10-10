@@ -4,6 +4,7 @@
 #define _XOPEN_SOURCE 700
 #include "lie/glm53_session.h"
 #include "lie/glm53_tokenizer.h"
+#include "lie/mtp.h"
 #include "thread_stack.h"
 #include "batch_internal.h"
 #include <math.h>
@@ -12,6 +13,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
+#ifndef LIE_GLM53_BATCH_PREFILL
+#define LIE_GLM53_BATCH_PREFILL 0
+#endif
+#define GLM53_VOCAB 154880u
+#define GLM53_HIDDEN 4096u
 
 struct lie_model {
     lie_glm53_model *weights;
@@ -19,6 +26,8 @@ struct lie_model {
     lie_model_options options;
     pthread_t owner;
     unsigned sequences;
+    uint32_t mtp_drafts;
+    int mtp;
     int failed;
 };
 struct lie_sequence {
@@ -26,6 +35,8 @@ struct lie_sequence {
     lie_glm53_session *session;
     int32_t *prefix;
     float *logits;
+    float *mtp_step_logits,*mtp_step_hidden;
+    float *mtp_target_logits,*mtp_target_hidden;
     size_t tokens;
     atomic_bool cancelled;
     lie_glm53_stack_guard caller_stack;
@@ -34,6 +45,21 @@ struct lie_sequence {
 static lie_status fail(lie_error *e, lie_status status, const char *message) {
     if (e) snprintf(e->message, sizeof(e->message), "%s", message);
     return status;
+}
+static int32_t greedy_token(const float *logits,uint32_t vocab) {
+    int32_t best=0;
+    for(uint32_t i=1;i<vocab;++i)if(logits[i]>logits[best])best=(int32_t)i;
+    return best;
+}
+static uint64_t mtp_gpu_extra_bytes(uint32_t context) {
+    const uint64_t target_checkpoints=34u*(9u*8192u*4u+64u*128u*128u*4u)+
+        11u*(2u*4u*128u*4u);
+    const uint64_t target_rows=(uint64_t)LIE_GLM53_MTP_MAX_DRAFT*
+        (GLM53_VOCAB+GLM53_HIDDEN)*sizeof(float);
+    const uint64_t predictor=(uint64_t)context*512u*2u+
+        (uint64_t)(context/4u?context/4u:1u)*128u*2u+2u*4u*128u*4u+
+        2u*4096u*4u;
+    return target_checkpoints+target_rows+predictor;
 }
 static lie_status owner(lie_model *m, lie_error *e) {
     if (!m) return fail(e, LIE_INVALID, "Missing GLM model");
@@ -120,6 +146,40 @@ lie_status lie_backend_open_batch(const char *p, const lie_model_options *o,
                                "GLM provider currently admits C1 only");
     return lie_backend_open(p, o, out, e);
 }
+lie_status lie_backend_open_mtp(const char *path,const lie_model_options *o,
+    uint32_t width,const char *predictor,uint32_t drafts,lie_model **out,
+    lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing GLM MTP model output");
+    *out=NULL;
+#if !LIE_GLM53_BATCH_PREFILL
+    (void)path;(void)o;(void)width;(void)predictor;(void)drafts;
+    return fail(e,LIE_UNSUPPORTED,"GLM MTP requires the imported batched target path");
+#else
+    if(width!=1)return fail(e,width?LIE_UNSUPPORTED:LIE_INVALID,
+        "GLM MTP currently admits C1 only");
+    if(!path || !predictor || !*predictor)
+        return fail(e,LIE_INVALID,"GLM MTP requires an explicit embedded predictor path");
+    struct stat target_stat,predictor_stat;
+    if(stat(path,&target_stat)!=0 || stat(predictor,&predictor_stat)!=0 ||
+       !S_ISREG(target_stat.st_mode) || !S_ISREG(predictor_stat.st_mode) ||
+       target_stat.st_dev!=predictor_stat.st_dev || target_stat.st_ino!=predictor_stat.st_ino)
+        return fail(e,LIE_INVALID,"GLM layer-45 predictor must resolve to the admitted target GGUF");
+    const uint32_t max_drafts=drafts?drafts:LIE_GLM53_MTP_MAX_DRAFT;
+    if(max_drafts>LIE_GLM53_MTP_MAX_DRAFT || !max_drafts ||
+       max_drafts+1u>LIE_MTP_MAX_OUTPUT)
+        return fail(e,LIE_INVALID,"GLM MTP draft count exceeds the embedded predictor bound");
+    lie_status status=lie_backend_open(path,o,out,e);
+    if(status!=LIE_OK)return status;
+    const lie_glm53_info *info=lie_glm53_model_info((*out)->weights);
+    if(!info || !info->mtp_ready) {
+        lie_model_close(out,NULL);
+        return fail(e,LIE_UNSUPPORTED,"Admitted GLM GGUF has no ready embedded layer-45 predictor");
+    }
+    (*out)->mtp=1;
+    (*out)->mtp_drafts=max_drafts;
+    return LIE_OK;
+#endif
+}
 lie_status lie_gufo_open(const char *p, const lie_model_options *o,
                          lie_model **out, lie_error *e) {
     (void)p; (void)o; if (out) *out = NULL;
@@ -135,7 +195,9 @@ lie_status lie_model_get_info(lie_model *m, lie_model_info *out, lie_error *e) {
     *out = (lie_model_info){.abi_version=LIE_EXECUTOR_ABI,
         .context_tokens=m->options.context_tokens, .vocab_tokens=info->vocab,
         .prefill_capacity=m->options.prefill_chunk_tokens, .native_batch_capacity=1,
-        .weights_bytes=info->all_weights_bytes, .session_bytes=plan.total_bytes};
+        .speculative_supported=(uint32_t)m->mtp,
+        .weights_bytes=info->all_weights_bytes,
+        .session_bytes=plan.total_bytes+(m->mtp?mtp_gpu_extra_bytes(m->options.context_tokens):0)};
 #if LIE_GLM53_BATCH_PREFILL
     lie_glm53_batch_plan workspace;
     status=lie_glm53_batch_plan_make(m->options.context_tokens,
@@ -143,9 +205,10 @@ lie_status lie_model_get_info(lie_model *m, lie_model_info *out, lie_error *e) {
     if(status!=LIE_OK)return status;
     out->deferred_workspace_bytes=workspace.total_bytes;
 #endif
-    /* session_bytes is the persistent-state estimate. The explicit batched
-     * composition also reports its exact owned device workspace reserved at
-     * sequence creation; registration/HIP overhead and host staging are separate. */
+    /* session_bytes includes base AR state and, only for explicit MTP
+     * admission, its predictor frontier, rollback snapshots and target rows.
+     * Batched workspace is separately reported; registration/HIP overhead and
+     * all host staging are separate. */
     return LIE_OK;
 }
 lie_status lie_model_close(lie_model **out, lie_error *e) {
@@ -225,15 +288,29 @@ lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
     s->model=m; atomic_init(&s->cancelled,0);
     s->prefix=malloc((size_t)m->options.context_tokens*sizeof(*s->prefix));
     s->logits=malloc((size_t)lie_glm53_model_info(m->weights)->vocab*sizeof(*s->logits));
-    if(!s->prefix || !s->logits){free(s->prefix);free(s->logits);free(s);return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM sequence buffers");}
+    if(m->mtp) {
+        s->mtp_step_logits=malloc((size_t)GLM53_VOCAB*sizeof(*s->mtp_step_logits));
+        s->mtp_step_hidden=malloc((size_t)GLM53_HIDDEN*sizeof(*s->mtp_step_hidden));
+        s->mtp_target_logits=malloc((size_t)LIE_GLM53_MTP_MAX_DRAFT*GLM53_VOCAB*sizeof(*s->mtp_target_logits));
+        s->mtp_target_hidden=malloc((size_t)(LIE_GLM53_MTP_MAX_DRAFT+1u)*GLM53_HIDDEN*sizeof(*s->mtp_target_hidden));
+    }
+    if(!s->prefix || !s->logits || (m->mtp&&(!s->mtp_step_logits||!s->mtp_step_hidden||
+       !s->mtp_target_logits||!s->mtp_target_hidden))) {
+        free(s->prefix);free(s->logits);free(s->mtp_step_logits);free(s->mtp_step_hidden);
+        free(s->mtp_target_logits);free(s->mtp_target_hidden);free(s);
+        return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM sequence buffers");
+    }
     if(lie_glm53_stack_save(&s->caller_stack)!=0)
         status=fail(e,LIE_BACKEND_FAILED,"Cannot capture GLM caller signal stack");
-    else status=lie_glm53_session_open(m->weights,m->options.context_tokens,&s->session,e);
+    else status=m->mtp?
+        lie_glm53_session_open_mtp(m->weights,m->options.context_tokens,&s->session,e):
+        lie_glm53_session_open(m->weights,m->options.context_tokens,&s->session,e);
     if(status!=LIE_OK){
         if(lie_glm53_stack_restore(&s->caller_stack)!=0)
             status=fail(e,LIE_BACKEND_FAILED,"Cannot restore GLM caller signal stack");
         if(status==LIE_BACKEND_FAILED)m->failed=1;
-        free(s->prefix);free(s->logits);free(s);return status;
+        free(s->prefix);free(s->logits);free(s->mtp_step_logits);free(s->mtp_step_hidden);
+        free(s->mtp_target_logits);free(s->mtp_target_hidden);free(s);return status;
     }
     ++m->sequences; *out=s; return LIE_OK;
 }
@@ -244,7 +321,9 @@ lie_status lie_sequence_close(lie_sequence **out, lie_error *e) {
     if(lie_glm53_stack_restore(&s->caller_stack)!=0)
         status=fail(e,LIE_BACKEND_FAILED,"Cannot restore GLM caller signal stack");
     if(status!=LIE_OK)s->model->failed=1;
-    --s->model->sequences; free(s->prefix);free(s->logits);free(s);*out=NULL;return status;
+    --s->model->sequences; free(s->prefix);free(s->logits);free(s->mtp_step_logits);
+    free(s->mtp_step_hidden);free(s->mtp_target_logits);free(s->mtp_target_hidden);
+    free(s);*out=NULL;return status;
 }
 static lie_status completed(lie_sequence *s,lie_status status,const int32_t *tokens,size_t count,lie_error *e) {
     if(status!=LIE_OK){s->frontier=0;if(status!=LIE_CANCELLED)s->model->failed=1;return status==LIE_CANCELLED?status:LIE_BACKEND_FAILED;}
@@ -280,9 +359,135 @@ lie_status lie_sequence_logits(lie_sequence *s,float *out,size_t capacity,size_t
     if(capacity<*required)return fail(e,LIE_BUFFER_SMALL,"GLM logits output is too small");
     memcpy(out,s->logits,*required*sizeof(*out));return LIE_OK;
 }
+static lie_status sequence_decode_mtp_burst(lie_sequence *s,uint32_t limit,
+    lie_mtp_outcome *out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing GLM MTP decode output");
+    *out=(lie_mtp_outcome){.status=LIE_INVALID};
+    lie_status status=active(s,e);
+    if(status!=LIE_OK){out->status=status;return status;}
+    if(!s->model->mtp)return fail(e,LIE_UNSUPPORTED,"GLM model was not admitted for MTP");
+    if(!s->frontier || !s->tokens)
+        return fail(e,LIE_INVALID,"GLM MTP sequence has no target frontier");
+    if(!limit || limit>s->model->mtp_drafts+1u || limit>LIE_MTP_MAX_OUTPUT)
+        return fail(e,LIE_INVALID,"GLM MTP output reservation exceeds admission");
+    const uint32_t vocab=lie_glm53_model_info(s->model->weights)->vocab;
+    const int32_t frontier_best=greedy_token(s->logits,vocab);
+    if(s->stopped || lie_glm53_is_stop(s->model->weights,(uint32_t)frontier_best)) {
+        s->decoding=1;s->stopped=1;
+        *out=(lie_mtp_outcome){.status=LIE_OK,.stop=1,.position=(uint32_t)s->tokens};
+        return LIE_OK;
+    }
+    const size_t remaining=s->model->options.context_tokens-s->tokens;
+    if(!remaining || limit>remaining)
+        return fail(e,LIE_RESOURCE_LIMIT,"GLM MTP output reservation exceeds context");
+
+    const uint32_t draft_limit=limit>1u?
+        (limit-1u<s->model->mtp_drafts?limit-1u:s->model->mtp_drafts):0u;
+    uint32_t draft_count=0;
+    int32_t proposals[LIE_GLM53_MTP_MAX_DRAFT]={0};
+    lie_mtp_outcome result={.status=LIE_OK};
+    status=lie_glm53_session_mtp_draft_begin(s->session,e);
+    if(status!=LIE_OK)goto failed;
+    for(uint32_t i=0;i<draft_limit;++i) {
+        const int32_t input_token=i?proposals[i-1]:s->prefix[s->tokens-1];
+        const float *input_hidden=i?s->mtp_step_hidden:NULL;
+        status=lie_glm53_session_mtp_step(s->session,input_token,input_hidden,
+            input_hidden?GLM53_HIDDEN:0,s->mtp_step_logits,GLM53_VOCAB,
+            s->mtp_step_hidden,GLM53_HIDDEN,e);
+        if(status!=LIE_OK)goto failed;
+        proposals[i]=greedy_token(s->mtp_step_logits,vocab);
+        draft_count=i+1u;
+        if(lie_glm53_is_stop(s->model->weights,(uint32_t)proposals[i]))break;
+    }
+
+    if(draft_count) {
+        status=lie_glm53_session_prefill_mtp_capture(s->session,proposals,draft_count,
+            s->mtp_target_logits,(size_t)draft_count*vocab,s->mtp_target_hidden,
+            (size_t)draft_count*GLM53_HIDDEN,e);
+        if(status!=LIE_OK)goto failed;
+        result.drafted=draft_count;
+    }
+
+    uint32_t accepted=0;
+    int32_t extra_token=-1;
+    int stop=0;
+    int mismatch=0;
+    if(draft_count) {
+        for(uint32_t i=0;i<draft_count;++i) {
+            const float *target_logits=i?
+                s->mtp_target_logits+(size_t)(i-1u)*vocab:s->logits;
+            const int32_t target_best=greedy_token(target_logits,vocab);
+            if(target_best!=proposals[i]) {
+                extra_token=target_best;mismatch=1;
+                if(lie_glm53_is_stop(s->model->weights,(uint32_t)target_best))stop=1;
+                break;
+            }
+            if(lie_glm53_is_stop(s->model->weights,(uint32_t)target_best)) {
+                stop=1;break;
+            }
+            result.tokens[result.emitted++]=target_best;
+            ++accepted;
+        }
+    }
+    if(!mismatch && !stop && accepted==draft_count) {
+        const float *bonus_logits=draft_count?
+            s->mtp_target_logits+(size_t)(draft_count-1u)*vocab:s->logits;
+        extra_token=greedy_token(bonus_logits,vocab);
+        if(lie_glm53_is_stop(s->model->weights,(uint32_t)extra_token))stop=1;
+    }
+    result.accepted=accepted;
+
+    if(draft_count) {
+        status=lie_glm53_session_mtp_commit_prefix(s->session,accepted,e);
+        if(status!=LIE_OK) {
+            if(status==LIE_CANCELLED)
+                (void)lie_glm53_session_mtp_reconcile_verified(s->session,NULL,0,NULL,0,NULL);
+            goto failed;
+        }
+        if(accepted)memcpy(s->logits,
+            s->mtp_target_logits+(size_t)(accepted-1u)*vocab,
+            (size_t)vocab*sizeof(*s->logits));
+    }
+
+    if(extra_token>=0 && !stop) {
+        status=lie_glm53_session_prefill_mtp_capture(s->session,&extra_token,1,
+            s->mtp_step_logits,vocab,s->mtp_target_hidden+(size_t)accepted*GLM53_HIDDEN,
+            (size_t)(LIE_GLM53_MTP_MAX_DRAFT+1u-accepted)*GLM53_HIDDEN,e);
+        if(status==LIE_OK)status=lie_glm53_session_mtp_commit_prefix(s->session,1,e);
+        if(status!=LIE_OK)goto failed;
+        memcpy(s->logits,s->mtp_step_logits,(size_t)vocab*sizeof(*s->logits));
+        result.tokens[result.emitted++]=extra_token;
+    }
+    result.stop=(uint32_t)stop;
+    status=lie_glm53_session_mtp_reconcile_verified(s->session,result.tokens,
+        result.emitted,s->mtp_target_hidden,(size_t)result.emitted*GLM53_HIDDEN,e);
+    if(status!=LIE_OK)goto failed;
+    if(atomic_load_explicit(&s->cancelled,memory_order_acquire)) {
+        status=fail(e,LIE_CANCELLED,"GLM MTP result suppressed after cancellation");
+        goto failed;
+    }
+    memmove(s->prefix+s->tokens,result.tokens,(size_t)result.emitted*sizeof(*result.tokens));
+    s->tokens+=result.emitted;s->frontier=1;s->decoding=1;s->stopped=stop;
+    result.position=(uint32_t)s->tokens;
+    *out=result;
+    return LIE_OK;
+
+failed:
+    s->frontier=0;
+    if(status!=LIE_CANCELLED)s->model->failed=1;
+    *out=(lie_mtp_outcome){.status=status};
+    return status;
+}
 lie_status lie_sequence_decode(lie_sequence *s,lie_decode_result *out,lie_error *e) {
     lie_status status=active(s,e);if(status!=LIE_OK)return status;
     if(!out || !s->frontier)return fail(e,LIE_INVALID,"Missing GLM decode frontier or output");
+    if(s->model->mtp) {
+        lie_mtp_outcome burst={0};
+        status=sequence_decode_mtp_burst(s,1,&burst,e);
+        if(status==LIE_OK)*out=(lie_decode_result){.token=burst.emitted?burst.tokens[0]:-1,
+            .emitted=burst.emitted,.stop=burst.stop,.position=burst.position};
+        return status;
+    }
     uint32_t vocab=lie_glm53_model_info(s->model->weights)->vocab;
     int32_t best=0;for(uint32_t i=1;i<vocab;++i)if(s->logits[i]>s->logits[best])best=(int32_t)i;
     if(s->stopped || lie_glm53_is_stop(s->model->weights,(uint32_t)best)){
@@ -296,6 +501,29 @@ lie_status lie_sequences_decode(lie_sequence *const *seq,size_t count,lie_decode
     if(!seq || !out || count!=1 || !seq[0])return fail(e,count>1?LIE_UNSUPPORTED:LIE_INVALID,"GLM decode admits one row only");
     lie_decode_result result={0};lie_status status=lie_sequence_decode(seq[0],&result,e);
     *out=(lie_decode_outcome){.status=status,.result=result};return status;
+}
+lie_status lie_sequences_decode_mtp(lie_sequence *const *seq,const uint32_t *limits,
+    size_t count,lie_mtp_outcome *out,lie_error *e) {
+    if(!seq || !limits || !out || !count || count>LIE_DECODE_MAX_ROWS)
+        return fail(e,LIE_INVALID,"Invalid GLM MTP decode batch");
+    for(size_t i=0;i<count;++i)out[i]=(lie_mtp_outcome){.status=LIE_INVALID};
+    if(count!=1) {
+        for(size_t i=0;i<count;++i)out[i].status=LIE_UNSUPPORTED;
+        return fail(e,LIE_UNSUPPORTED,"GLM MTP currently decodes one C1 row");
+    }
+    if(!seq[0])return fail(e,LIE_INVALID,"Missing GLM MTP sequence");
+    lie_status status=sequence_decode_mtp_burst(seq[0],limits[0],&out[0],e);
+    if(status!=LIE_OK && status!=LIE_CANCELLED)out[0].status=status;
+    return status==LIE_CANCELLED?LIE_OK:status;
+}
+lie_status lie_model_mtp_info(lie_model *m,lie_mtp_info *out,lie_error *e) {
+    lie_status status=ready(m,e);if(status!=LIE_OK)return status;
+    if(!out)return fail(e,LIE_INVALID,"Missing GLM MTP info output");
+    if(!m->mtp)return fail(e,LIE_UNSUPPORTED,"GLM predictor was not explicitly admitted");
+    *out=(lie_mtp_info){.abi_version=LIE_MTP_ABI,.struct_bytes=sizeof(*out),
+        .max_draft_tokens=m->mtp_drafts,.max_output_tokens=m->mtp_drafts+1u,
+        .prefix_state_supported=0};
+    return LIE_OK;
 }
 void lie_sequence_cancel(lie_sequence *s) {
     if(s){atomic_store_explicit(&s->cancelled,1,memory_order_release);lie_glm53_session_cancel(s->session);}

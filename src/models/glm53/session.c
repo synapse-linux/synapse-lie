@@ -663,6 +663,103 @@ lie_status lie_glm53_session_mtp_commit_input_prefix(lie_glm53_session *s,
     if(status!=LIE_OK && status!=LIE_CANCELLED)s->failed=1;
     return status;
 }
+lie_status lie_glm53_session_mtp_reconcile_verified(lie_glm53_session *s,
+    const int32_t *tokens,size_t count,const float *target_hidden_after,
+    size_t hidden_count,lie_error *e) {
+    if(!s)return fail(e,LIE_INVALID,"Missing GLM MTP session");
+    if(!pthread_equal(s->owner,pthread_self()))
+        return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
+    if(s->failed)return fail(e,LIE_BACKEND_FAILED,"GLM session is poisoned");
+    if(!s->mtp_enabled || !s->mtp_predictor_checkpoint_active)
+        return fail(e,LIE_INVALID,"GLM MTP predictor has no pending draft");
+    if(s->mtp_checkpoint_active)
+        return fail(e,LIE_INVALID,"GLM MTP target-verification decision is pending");
+    if(count>LIE_GLM53_MTP_MAX_DRAFT+1u || (count && (!tokens || !target_hidden_after)))
+        return fail(e,LIE_INVALID,"Invalid GLM MTP verified output rows");
+    if(count>SIZE_MAX/4096 || hidden_count<count*4096)
+        return fail(e,LIE_BUFFER_SMALL,"GLM MTP verified hidden rows are too small");
+    if(!s->mtp_predictor_checkpoint_pending_valid ||
+       s->mtp_predictor_checkpoint_position>=s->context ||
+       s->mtp_predictor_checkpoint_position+1u+count!=s->position)
+        return fail(e,LIE_INVALID,"GLM MTP target and predictor frontiers do not reconcile");
+    if(count>s->context-s->mtp_predictor_checkpoint_position)
+        return fail(e,LIE_RESOURCE_LIMIT,"GLM MTP verified output exceeds predictor context");
+    for(size_t i=0;i<count;++i) {
+        if(tokens[i]<0 || tokens[i]>=154880)
+            return fail(e,LIE_INVALID,"Invalid GLM MTP verified token");
+    }
+    for(size_t i=0;i<count*4096;++i)if(!isfinite(target_hidden_after[i]))
+        return fail(e,LIE_INVALID,"GLM MTP verified hidden state is non-finite");
+    if(atomic_load_explicit(&s->cancelled,memory_order_acquire)) {
+        lie_status cancelled=lie_gguf_payload_check_identity(s->payload,e);
+        if(cancelled==LIE_OK)cancelled=mtp_predictor_checkpoint_restore(s,e);
+        if(cancelled==LIE_OK)cancelled=lie_gguf_payload_check_identity(s->payload,e);
+        if(cancelled!=LIE_OK) {s->failed=1;return cancelled;}
+        s->mtp_predictor_checkpoint_active=0;
+        return fail(e,LIE_CANCELLED,"GLM MTP burst cancelled before reconciliation");
+    }
+#if !LIE_GLM53_BATCH_PREFILL
+    (void)tokens;(void)target_hidden_after;(void)hidden_count;
+    return fail(e,LIE_UNSUPPORTED,"GLM MTP reconciliation requires batched projection support");
+#else
+    if(!count) {
+        lie_status status=lie_gguf_payload_check_identity(s->payload,e);
+        if(status==LIE_OK)status=mtp_predictor_checkpoint_restore(s,e);
+        if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
+        if(status!=LIE_OK) {s->failed=1;return status;}
+        s->mtp_predictor_checkpoint_active=0;
+        if(atomic_load_explicit(&s->cancelled,memory_order_acquire))
+            return fail(e,LIE_CANCELLED,"GLM MTP burst cancelled before reconciliation");
+        return LIE_OK;
+    }
+    const size_t bytes=4096*sizeof(float);
+    float *rows=malloc((count+1)*4096*sizeof(*rows));
+    if(!rows)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GLM MTP reconciliation rows");
+    lie_status status=lie_gguf_payload_check_identity(s->payload,e);
+    if(status==LIE_OK)status=lie_glm53_gpu_read(s->gpu,s->mtp_pending_hidden,rows,bytes,e);
+    if(status==LIE_OK)
+        status=lie_glm53_gpu_read(s->gpu,s->mtp_carry,rows+4096,bytes,e);
+    for(size_t i=2;status==LIE_OK && i<count;++i)
+        memcpy(rows+i*4096,target_hidden_after+(i-2)*4096,bytes);
+    if(status!=LIE_OK) {free(rows);s->failed=1;return status;}
+
+    status=mtp_predictor_checkpoint_restore(s,e);
+    if(status!=LIE_OK) {free(rows);s->failed=1;return status;}
+    s->mtp_predictor_checkpoint_active=0;
+    if(count) {
+        int32_t replay[LIE_GLM53_MTP_MAX_DRAFT+1u];
+        replay[0]=s->mtp_pending_token;
+        if(count>1)memcpy(replay+1,tokens,(count-1)*sizeof(*tokens));
+        s->mtp_pending_valid=0;
+        size_t done=0;
+        while(status==LIE_OK && done<count) {
+            size_t chunk=count-done;
+            if(chunk>s->batch_plan.tokens)chunk=s->batch_plan.tokens;
+            status=lie_glm53_session_mtp_prime(s,replay+done,chunk,
+                rows+done*4096,chunk*4096,e);
+            if(status==LIE_OK)done+=chunk;
+        }
+        if(status==LIE_OK) {
+            const float *pending_hidden=count==1?rows+4096:target_hidden_after+(count-2)*4096;
+            status=lie_gguf_payload_check_identity(s->payload,e);
+            if(status==LIE_OK)status=lie_glm53_gpu_write(s->gpu,s->mtp_pending_hidden,
+                pending_hidden,bytes,e);
+            if(status==LIE_OK)status=lie_glm53_gpu_write(s->gpu,s->mtp_carry,
+                target_hidden_after+(count-1)*4096,bytes,e);
+            if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
+            if(status==LIE_OK && atomic_load_explicit(&s->cancelled,memory_order_acquire))
+                status=fail(e,LIE_CANCELLED,"GLM MTP burst cancelled before reconciliation publication");
+            if(status==LIE_OK) {
+                s->mtp_pending_token=tokens[count-1];
+                s->mtp_pending_valid=1;
+            }
+        }
+    }
+    free(rows);
+    if(status!=LIE_OK)s->failed=1;
+    return status;
+#endif
+}
 uint32_t lie_glm53_session_position(const lie_glm53_session *s) {return s?s->position:0;}
 void lie_glm53_session_cancel(lie_glm53_session *s) {if(s)atomic_store_explicit(&s->cancelled,1,memory_order_release);}
 static lie_status step_token(lie_glm53_session *s,lie_glm53_phase phase,

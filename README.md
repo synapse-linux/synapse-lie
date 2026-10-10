@@ -7,8 +7,10 @@ Source review finds Kyojin's compact MoE tile-list dispatch already mirrored
 in LIE. An opt-in staged KDA fusion candidate now combines intra/off-diagonal
 preparation and block-16 inversion in one CTA; it remains unbuilt and
 unmeasured, with scalar float4 accumulation instead of WMMA/MFMA. The decode
-import is the embedded GLM MTP predictor and accepted-prefix verifier.
-Integration and task evaluation stay at the end of the imports.
+import is the embedded GLM MTP predictor and accepted-prefix verifier. Its C17
+provider path is now source-connected with explicit same-GGUF admission and
+greedy correction/bonus handling; it remains uncompiled and unqualified. Grouped
+integration and task evaluation stay at the end of the imports.
 The saved 371/331 tok/s candidate still has Kyojin KDA disabled; the build
 and link audit records this explicitly. Numerical mismatches are diagnostic
 and do not veto candidate performance runs. Integration and task evaluation

@@ -157,6 +157,10 @@ lie_status lie_glm53_model_admit(lie_gguf_catalog **catalog, lie_glm53_model **o
     if (status == LIE_OK && bound != lie_gguf_catalog_info(*catalog)->tensor_count)
         status = invalid(error,"unexpected/unbound tensor");
     if (status != LIE_OK) { free(m); return status; }
+    /* Admission has bound the full trunk and embedded layer-45 tensor sets.
+     * These flags describe schema/weight availability only, never execution. */
+    m->info.ar_ready = 1;
+    m->info.mtp_ready = 1;
     m->catalog = *catalog;
     *catalog = NULL;
     *out = m;

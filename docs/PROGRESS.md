@@ -9197,3 +9197,24 @@ staging; these are source-size sums, not fit or bandwidth measurements.
 No compile, integration, model or GPU tests were run during this source-import
 bundle, per the request to group integration at the end. `git diff --check`
 and `jq empty config/glm53-kyojin-port-roadmap.json` both exit0.
+
+
+## GLM MTP provider source connected — 2026-10-10 UTC
+
+Connected the imported layer-45 session path to the existing C17 MTP ABI. MTP
+admission is explicit, C1-only, requires the predictor path to resolve to the
+same GGUF as the target, and reports up to three drafts/four output tokens.
+The provider drafts greedily, checks each proposal against the matching target
+frontier, commits only the accepted target prefix, then captures a target
+correction or bonus token when appropriate. Stop tokens are not emitted. The
+single-token decode path uses the same target-hidden reconciliation so it does
+not leave the predictor frontier stale. Added GPU memory is reported in model
+info: 297,233,408 bytes at128K over ordinary session allocations. Host staging
+is 5,103,616 persistent bytes across session and provider buffers, plus up to
+81,920 bytes of temporary reconciliation rows; this host cost has no ABI field.
+Prefix-state transfer remains unsupported.
+
+This is a source checkpoint, not a qualification: no build, integration test,
+model test or GPU run was performed. The next stage remains the grouped final
+build/integration bundle after the remaining source imports, with task checks
+reported separately from performance and never used as a performance veto.

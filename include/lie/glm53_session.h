@@ -79,6 +79,14 @@ lie_status lie_glm53_session_mtp_draft_begin(lie_glm53_session *,lie_error *);
 lie_status lie_glm53_session_mtp_commit_input_prefix(lie_glm53_session *,
     const int32_t *tokens,size_t count,const float *input_hidden,
     size_t hidden_count,lie_error *);
+/* Reconcile after target verification. `tokens` are the emitted target tokens
+ * and `target_hidden_after` contains the target hidden row after each token.
+ * Restore the predictor checkpoint, replay the prior pending row plus all but
+ * the final emitted token with target-derived hidden inputs, and leave that
+ * final token pending for the next draft step. */
+lie_status lie_glm53_session_mtp_reconcile_verified(lie_glm53_session *,
+    const int32_t *tokens,size_t count,const float *target_hidden_after,
+    size_t hidden_count,lie_error *);
 /* Discard all predictor cache writes made by the current draft burst. */
 lie_status lie_glm53_session_mtp_abort_draft(lie_glm53_session *,lie_error *);
 /* One embedded layer-45 predictor position. Consumes the token embedding and
