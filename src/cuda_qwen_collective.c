@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Original collective forward ownership. No CPU model arithmetic. */
 #include "cuda_qwen_collective_internal.h"
+#include "cuda_qwen_gdn_internal.h"
 #include <cuda_runtime_api.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -154,8 +155,12 @@ lie_status lie_qcol_tables(lie_cuda_qwen_collective *p,lie_error *e) {
         p->attn_segments[i]=(lie_row_tables_segment){p->positions[s.slot],s.rows,{p->cache[i],(uint64_t)na*6*sizeof(lie_row_pointer_loan)},{0}};
         p->attn_positions[i]=st->pos;p->attn_capacities[i]=p->capacities[s.slot];
     }
+    /* Consecutive cohorts use independent round-control records. The
+     * collective still retires each acceptance before starting another. */
+    p->active_gdn_cycle=p->next_gdn_cycle?p->slots->gdn->secondary_cycle:p->view.gdn.cycle;
+    if(!p->active_gdn_cycle)return fail(e,LIE_BACKEND_FAILED,"Original shared GDN has no selected cycle");
     TRY(lie_pending_rows_begin(p->view.gdn.core,inputs,b->count,&p->ticket,e));p->cycle_active=1;
-    TRY(lie_cuda_gdn_cycle_begin(p->view.gdn.cycle,p->ticket,(lie_cuda_span){p->gdn_states,(uint64_t)b->count*sizeof(*p->gdn_states)},e));
+    TRY(lie_cuda_gdn_cycle_begin(p->active_gdn_cycle,p->ticket,(lie_cuda_span){p->gdn_states,(uint64_t)b->count*sizeof(*p->gdn_states)},e));
     if(!na)return LIE_OK;
     p->attn_tables=(lie_row_tables_args){1,sizeof(p->attn_tables),b->count,na,6,0,16,{p->attn_segments,(uint64_t)b->count*sizeof(lie_row_tables_segment)}};
     TRY(lie_row_tables_layout(&p->attn_tables,&p->attn_info,e));uint64_t ptr_at=128+aligned(p->attn_info.i32_bytes+(uint64_t)b->count*4);
@@ -376,7 +381,8 @@ static lie_status finish_commit(lie_cuda_qwen_collective *p,lie_error *e) {
     TRY(lie_qcol_checkpoints_remember(p,e));
     TRY(lie_qcol_retire(p,&p->attn_ints,e));TRY(lie_qcol_retire(p,&p->attn_ptrs,e));TRY(lie_qcol_retire(p,&p->attn_caps,e));
     p->verify_valid=p->verify_pending;p->verify_pending=0;
-    p->cycle_active=0;p->phase=LIE_QCOL_IDLE;++p->rounds;return LIE_OK;
+    if(p->cycle_active)p->next_gdn_cycle^=1u;
+    p->cycle_active=0;p->active_gdn_cycle=NULL;p->phase=LIE_QCOL_IDLE;++p->rounds;return LIE_OK;
 }
 static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
     if(p->phase==LIE_QCOL_RESUME_STAGE || p->phase==LIE_QCOL_RESUME_DEVICE)return lie_qcol_resume_step(p,e);
@@ -405,12 +411,12 @@ static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
              * Sampling still waits for the checked DEVICE frontier below. */
             publish_role(p,1);p->prompt_published=1;
         }
-        if(p->cycle_active)TRY(lie_cuda_gdn_cycle_seal(p->view.gdn.cycle,p->ticket,final_status(p),LIE_PENDING_EXECUTED,e));
+        if(p->cycle_active)TRY(lie_cuda_gdn_cycle_seal(p->active_gdn_cycle,p->ticket,final_status(p),LIE_PENDING_EXECUTED,e));
         TRY(arm(p,e));p->phase=LIE_QCOL_DEVICE;return LIE_OK;
     }
     if(p->phase==LIE_QCOL_DEVICE || p->phase==LIE_QCOL_COMMIT) {
         uint32_t done=0;TRY(lie_cuda_completion_observe(p->completion,p->completion_ticket,&done,e));if(!done)return LIE_OK;
-        if(p->cycle_active) {done=0;TRY(p->phase==LIE_QCOL_COMMIT?lie_cuda_gdn_cycle_accept_poll(p->view.gdn.cycle,p->ticket,&done,e):lie_cuda_gdn_cycle_poll(p->view.gdn.cycle,p->ticket,&done,e));if(!done)return LIE_OK;}
+        if(p->cycle_active) {done=0;TRY(p->phase==LIE_QCOL_COMMIT?lie_cuda_gdn_cycle_accept_poll(p->active_gdn_cycle,p->ticket,&done,e):lie_cuda_gdn_cycle_poll(p->active_gdn_cycle,p->ticket,&done,e));if(!done)return LIE_OK;}
         TRY(lie_cuda_completion_retire(p->completion,p->completion_ticket,e));p->completion_ticket=(lie_cuda_completion_ticket){0};
         if(!p->cycle_active && *(uint32_t *)p->pinned.data)
             return fail(e,LIE_BACKEND_FAILED,"Collective numerical validation failed");
@@ -429,12 +435,12 @@ lie_status lie_qcol_accept_prefix(lie_cuda_qwen_collective *p,lie_error *e) {
     if(!p->batch[0].count && p->prompt_committed && !p->cycle_active)
         return finish_commit(p,e);
     if(p->cycle_active) {int32_t counts[LIE_QCOL_SLOTS];for(uint32_t i=0;i<p->batch[0].count;++i)counts[i]=p->kept[p->batch[0].segments[i].slot];
-        lie_cuda_gdn_cycle_commit commit;TRY(lie_cuda_gdn_cycle_accept_begin(p->view.gdn.cycle,p->ticket,counts,p->batch[0].count,&commit,e));TRY(lie_cuda_gdn_cycle_accept_convolution(p->view.gdn.cycle,p->ticket,e));}
+        lie_cuda_gdn_cycle_commit commit;TRY(lie_cuda_gdn_cycle_accept_begin(p->active_gdn_cycle,p->ticket,counts,p->batch[0].count,&commit,e));TRY(lie_cuda_gdn_cycle_accept_convolution(p->active_gdn_cycle,p->ticket,e));}
     TRY(lie_qcol_commit(p,e));
     /* The pinned round advances HOST State in forward.commit immediately
      * after queueing the ordered DEVICE work, before its next draft/pass. */
     publish_role(p,0);p->decode_published=1;
-    if(p->cycle_active)TRY(lie_cuda_gdn_cycle_accept_seal(p->view.gdn.cycle,p->ticket,final_status(p),e));
+    if(p->cycle_active)TRY(lie_cuda_gdn_cycle_accept_seal(p->active_gdn_cycle,p->ticket,final_status(p),e));
     TRY(arm(p,e));p->phase=LIE_QCOL_COMMIT;return LIE_OK;
 }
 lie_status lie_cuda_qwen_collective_accept(lie_cuda_qwen_collective *p,lie_error *e) {
@@ -533,9 +539,9 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     /* Failed numerical work cannot reuse a pending context. The cycle's
      * failure/retirement machinery must drain it before States are freed. */
     if(p->cycle_active) {lie_pending_rows_status s;TRY(lie_pending_rows_snapshot(p->view.gdn.core,&s,e));
-        if(s.phase==LIE_PENDING_READY)TRY(lie_cuda_gdn_cycle_discard(p->view.gdn.cycle,p->ticket,e));
-        else if(s.phase!=LIE_PENDING_IDLE)TRY(lie_cuda_gdn_cycle_abort(p->view.gdn.cycle,p->ticket,e));
-        p->cycle_active=0;}
+        if(s.phase==LIE_PENDING_READY)TRY(lie_cuda_gdn_cycle_discard(p->active_gdn_cycle,p->ticket,e));
+        else if(s.phase!=LIE_PENDING_IDLE)TRY(lie_cuda_gdn_cycle_abort(p->active_gdn_cycle,p->ticket,e));
+        p->cycle_active=0;p->active_gdn_cycle=NULL;}
     TRY(lie_qcol_replay_close(p,e));
     for(unsigned j=0;j<6;++j)TRY(lie_qcol_retire(p,p->temporary+j,e));
     for(uint32_t j=0;j<p->options.slots;++j)TRY(lie_qcol_retire(p,p->prompt_lasts+j,e));

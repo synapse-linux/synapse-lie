@@ -156,7 +156,8 @@ struct lie_cuda_qwen_collective {
     uint32_t layer,linear,embedded,head_rows[2],commit_queued;
     uint64_t rounds,mixed_layers,moe_launches;
     lie_pending_rows_ticket ticket;
-    uint32_t cycle_active;
+    lie_cuda_gdn_cycle *active_gdn_cycle;
+    uint32_t cycle_active,next_gdn_cycle;
     /* Original forward.compute is shared by Python Engine and MultiDecoder.
      * A dedicated serial controller binds State-only resources here; it never
      * constructs/starts a collective scheduler or pending-tree Scratch. */

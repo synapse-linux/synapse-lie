@@ -181,9 +181,9 @@ static lie_status linear(lie_cuda_qwen_collective *p,lie_qcol_batch *b,const lie
          * and FP32 sums in this same sticky guard before the next GPU launch. */
     }
     else {
-        lie_cuda_gdn_round_args round;TRY(lie_cuda_gdn_cycle_layer(p->view.gdn.cycle,p->ticket,p->linear,&weights,&round,e));
+        lie_cuda_gdn_round_args round;TRY(lie_cuda_gdn_cycle_layer(p->active_gdn_cycle,p->ticket,p->linear,&weights,&round,e));
         if(round.front.buffers[LIE_GDN_IO_P].data!=proj.data)return LIE_INVALID;
-        TRY(lie_cuda_gdn_cycle_enqueue(p->view.gdn.cycle,p->ticket,p->linear,&round,guard(b),e));
+        TRY(lie_cuda_gdn_cycle_enqueue(p->active_gdn_cycle,p->ticket,p->linear,&round,guard(b),e));
         const lie_cuda_span *states=round.tree.state_loans.data;
         for(uint32_t at=0;at<b->count;) {uint32_t n=b->count-at;if(n>16)n=16;uint32_t types[16]={0};TRY(lie_qcol_finite(states+at,types,n,guard(b),p->stream,e));at+=n;}
         const lie_cuda_span checked[]={sub(tensor(b,LIE_QWB_GOUT),0,(uint64_t)b->rows*nv*256),sub(tensor(b,LIE_QWB_GXS),0,(uint64_t)b->rows*nv*16)};const uint32_t types[]={1,0};
