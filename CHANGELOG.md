@@ -7,6 +7,10 @@ stable release is declared. Detailed validation history is in
 
 ## Unreleased
 
+- Complete the provider-declared reasoning close sequence before resuming
+  ordinary decoding, including separators after the close marker. Qwen shares
+  its renderer's full close text with the provider. Forced separators count as
+  answer output; CPU regressions cover cache, credits, cancellation and MTP.
 - Add optional repeat and DRY penalties in the C17 sampler, with llama.cpp CLI
   spellings, shared-core defaults and Chat/Responses overrides. Defaults preserve
   existing sampling; original-model quality and cost remain unqualified.

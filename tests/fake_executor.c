@@ -17,6 +17,7 @@
 #include <string.h>
 #include <time.h>
 struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state;
+  bool reasoning_suffix;
   lie_steering_bank *steering_bank;
   lie_steering_settings steering_defaults;
 };
@@ -123,10 +124,11 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,uint64_t
     id->bytes[21]^=(unsigned char)m->vision;*domain=m->domain;return LIE_OK;
 }
 lie_status lie_gufo_open(const char *path, const lie_model_options *o, lie_model **out, lie_error *e) {
-    if ((strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")) || o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
+    if ((strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")&&strcmp(path,":fixture-reasoning-suffix:")) || o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
     lie_model *m=calloc(1,sizeof(*m)); assert(m);
     m->domain=atomic_fetch_add(&domain_counter,1);m->owner=pthread_self(); m->width=1; m->context=o->context_tokens; m->chunk=o->prefill_chunk_tokens;
     if(!strcmp(path,":fixture-prefill-limit:")&&m->chunk>8)m->chunk=8;
+    m->reasoning_suffix = !strcmp(path, ":fixture-reasoning-suffix:");
     *out=m; return LIE_OK;
 }
 lie_status lie_model_get_info(lie_model *m, lie_model_info *out, lie_error *e) {
@@ -419,9 +421,11 @@ lie_status lie_sequence_constrain(lie_sequence *s,
 }
 lie_status lie_model_reasoning_close_tokens(lie_model *m, int32_t *p,
     size_t capacity, size_t *required, lie_error *e) {
-  owner(m); *required = 8;
-  if (capacity < 8) return error(e, LIE_BUFFER_SMALL, "fixture close capacity");
-  for (size_t i = 0; i < 8; ++i) p[i] = 128 + "</think>"[i];
+  owner(m);
+  const char *close = m->reasoning_suffix ? "\n</think>\n\n" : "</think>";
+  *required = strlen(close);
+  if (capacity < *required) return error(e, LIE_BUFFER_SMALL, "fixture close capacity");
+  for (size_t i = 0; i < *required; ++i) p[i] = 128 + close[i];
   return LIE_OK;
 }
 lie_status lie_sequence_force_next_token(lie_sequence *s, int32_t token, lie_error *e) {

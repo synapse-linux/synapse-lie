@@ -35,7 +35,9 @@ Thought-only means STOP with reasoning tokens and no answer bytes passing the
 stop filter. LENGTH is classified by whether the reasoning frame remains open.
 These physical retirement counts precede final semantic tool/schema validation;
 they are not quality scores or replacements for `output_validation_errors`.
-Forced-close tokens are a subset of existing output/reasoning counts. API,
+Forced-close tokens are a subset of existing output counts. Tokens after the
+reasoning close marker belong to the answer even when they are forced model
+separators; they do not inflate reasoning usage. API,
 Prometheus's periodic projection and human `--debug-timings` lines read the
 same core counters; samples at different times can differ. Chat `lie_timings`
 also exposes per-job `reasoning_token_limit` and `forced_reasoning_tokens`.

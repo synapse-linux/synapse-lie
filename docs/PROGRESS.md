@@ -1,6 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Complete model-declared reasoning close — October 10, 2026
+
+The core used to stop forcing as soon as its byte parser saw `</think>`, even
+when the provider declared trailing separator tokens. It now completes every
+declared physical ID on the existing reactive decode path, one accepted token
+per dispatch, before resuming MTP. Consumer credits, cancellation and other
+active jobs retain their normal behavior. The Qwen provider obtains
+`\n</think>\n\n` from the owned C17 chat renderer; the scheduler has no
+model-specific close IDs. Output/forced counts include the entire sequence,
+while post-close separators belong to answer usage.
+
+A new regression fails on the previous core and passes after this change.
+Four focused CTest checks pass under ASan/UBSan/LeakSanitizer, covering AR and
+synthetic MTP, cold/hot cache, minimum budget, natural early close, logprobs,
+JSON whitespace, cancellation at the marker, paused tail credits and peer
+progress. The pristine Gufo oracle passes 11,028 renderer byte/refusal cases;
+normal prompts remain byte-identical. Its stale reasoning-options initializer
+is also corrected. Adapter syntax checks cover the C17 and fallback renderers.
+The [receipt](development/validation/reasoning-suffix-host-2026-10-10.json)
+retains baseline failure, initial build refusal/failure and source hashes.
+
+This is a proven core contract repair with CPU fixtures. No model, GPU, remote
+build or active Core-19 profile is changed. Original-weight forced-close
+quality/cost, early-EOS empty responses, prompt-only JSON failures and C2
+numerical drift remain separate qualification or diagnosis tasks.
+
 ## Shared-core repetition/DRY controls — October 10, 2026
 
 The optional C17 DRY sampler and repetition controls now reach the provider

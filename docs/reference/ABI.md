@@ -139,11 +139,18 @@ there is no HTTP-specific marker injection. On the existing reactive owner,
 `lie_sequence_force_next_token` replaces only the next draw. A forced dispatch
 has a one-token budget and advances actual inference, grammar, sampler history
 and KV/state. The core verifies the accepted ID before publication. MTP bursts
-are bounded before the close and resume after it. Cancellation and consumer
+are bounded before the close and resume after the entire declared sequence,
+including any answer separator after `</think>`. The parser closing the
+reasoning frame does not discard the remaining forced IDs. The Qwen provider
+tokenizes the owned renderer's `\n</think>\n\n` sequence; the core contains no
+Qwen-specific token IDs. Cancellation and consumer
 credits retain their normal contracts; no extra worker is created.
 
-Forced tokens count once within output/reasoning and throughput, and additionally
-in `forced_reasoning_tokens`. Their constrained logprob is zero. Job
+Forced tokens count once within output and throughput, and additionally in
+`forced_reasoning_tokens`. Only tokens accepted while the reasoning frame is
+open also count toward reasoning; post-close separators belong to the answer.
+The cap reserves the complete sequence, so the reasoning count can finish below
+the cap by the number of post-close tokens. Their constrained logprob is zero. Job
 `reasoning_token_limit` reports the resolved cap, zero when disabled.
 The disabled path makes neither provider call. Natural EOS before the cap
 still ends the response; budgeting does not guarantee a valid answer.

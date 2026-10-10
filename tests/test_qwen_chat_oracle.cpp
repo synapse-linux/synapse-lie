@@ -66,7 +66,7 @@ static void compare(const lie_chat_template &source, uint32_t context = 4096) {
          {LIE_REASONING_LOW, LIE_REASONING_MEDIUM, LIE_REASONING_XHIGH})
       for (unsigned discard : {0u, 1u}) {
         auto input = source;
-        input.reasoning = {mode, effort, discard};
+        input.reasoning = {mode, effort, discard, 0, 0};
         compare_one(input, context);
       }
 }

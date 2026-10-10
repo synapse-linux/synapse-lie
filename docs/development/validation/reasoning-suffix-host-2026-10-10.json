@@ -1,0 +1,387 @@
+{
+  "schema": "synapse-lie.reasoning-suffix-host.v1",
+  "at_utc": "2026-10-10T06:23:33.137833+00:00",
+  "branch": "feature/sampling-penalties",
+  "base_commit": "482cc6ce58fbd8e23f8b1b78d63f3a13b250fc89",
+  "scope": "C17 core and owned Qwen close sequence; CPU fixtures and adapter syntax only. No model payload, GPU, remote build, lease or benchmark modification.",
+  "bug": "Core stopped forcing when the byte parser closed reasoning, dropping any provider-declared answer separator.",
+  "repair": "Accept every declared closing ID with one-token reactive decode dispatches; Qwen provider tokenizes the renderer-owned full close text. Natural prompt rendering remains byte-identical.",
+  "previous_worker_sha256": "83c410b3578d939e3bbbd3aced656c77ed0c97a583136f3d3c383fe69e362ef2",
+  "source_sha256": {
+    "adapters/gufo.cpp": "0724f0fd60df523a25d812543e27449a0acf9035615c102d3c280f1de93c5101",
+    "include/lie/core.h": "dedfc59d9823a33e66ab948fcbb62e72c111eb7ec761c803ddc258f32d8b68cc",
+    "include/lie/executor.h": "ebbc9426494006498dfe55a9988bf1f486bb3af4adb30345e6af1e745d19a173",
+    "include/lie/qwen_chat.h": "b79e610f75a11cc0f87e9428cf3b0a982bbef1e428eeeb0ab05e2f38b480150f",
+    "src/models/qwen_chat.c": "990be506b961ec4ca74fb5b30e19dedfdb6bc59ef300a46dd85e94b1737a4789",
+    "src/worker.c": "3658066b4c2fdc48c4b9c74949d0161a510ee7782655f602117459f4d7fd7396",
+    "tests/fake_executor.c": "0730fae24f0860f8951c4d728a93ece8e56208ba863dca47bb5a5594766a2f0e",
+    "tests/test_reasoning.c": "0ea93877584964007231b29c062f4838d5aa7923334050e849686c3a59a9c35c",
+    "tests/test_qwen_chat_oracle.cpp": "d786e8bd4bcd69f0d0f6b95a8d8bde40c7bf57bb217df147abb9044323a753b6"
+  },
+  "validation": {
+    "baseline_regression_exit": 8,
+    "after_sanitized_ctest_count": 4,
+    "oracle_sanitized_ctest_count": 1,
+    "renderer_pristine_parity_cases": 11028,
+    "adapter_syntax_c17_and_fallback": true,
+    "synthetic_scope": [
+      "AR and MTP",
+      "cold and hot prefix cache",
+      "physical closing IDs and zero constrained logprobs",
+      "reasoning/answer accounting",
+      "minimum budget and natural early close",
+      "structured JSON leading whitespace",
+      "cancel exactly after marker",
+      "no-credit pause before suffix and peer slot progress"
+    ],
+    "initial_oracle_build_failure": "Stale initializer omitted reasoning budget fields under -Werror; fixed to initialize both zero.",
+    "initial_guard_refusals": "Five local CPU preflight refusals at the former guard threshold; no compilation launched. Subsequent tests pass. Owner later raises next-run CPU ceiling to100C."
+  },
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-reasoning",
+        "test-qwen-chat",
+        "test-core",
+        "test-openai-core",
+        "-j1"
+      ],
+      "actual_exit_code": 0,
+      "guard_reason": null,
+      "peak_cpu_c": 71.5,
+      "seconds": 4.612048340961337,
+      "at_utc": "2026-10-10T06:11:21.627825+00:00",
+      "scope": "local CPU fixture; no GPU/model",
+      "receipt_path": "evidence/sampling-penalties/reasoning-suffix-build-after-01.json",
+      "receipt_sha256": "fd5381e9305cfa532d0b30ab18729d60050dfee8b1e0df7738ca612604ef592c",
+      "log_sha256": "5decb06fdaced9cdde63cd0eee1ee5e5cee5f082d4e821269d23742d65f70821"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-reasoning",
+        "-j2"
+      ],
+      "actual_exit_code": null,
+      "guard_reason": "preflight CPU temperature",
+      "peak_cpu_c": 95.5,
+      "seconds": 9.373482316732407e-05,
+      "at_utc": "2026-10-10T06:03:46.380859+00:00",
+      "scope": "local CPU fixture; no GPU/model",
+      "receipt_path": "evidence/sampling-penalties/reasoning-suffix-build-before-01.json",
+      "receipt_sha256": "523cd7fcb2b1bad241ad53d25b993594c7586928823a9eb0a3a1b12827e98b84",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-reasoning",
+        "-j1"
+      ],
+      "actual_exit_code": null,
+      "guard_reason": "preflight CPU temperature",
+      "peak_cpu_c": 95.5,
+      "seconds": 0.0001486772671341896,
+      "at_utc": "2026-10-10T06:04:23.050467+00:00",
+      "scope": "local CPU fixture; no GPU/model",
+      "receipt_path": "evidence/sampling-penalties/reasoning-suffix-build-before-02.json",
+      "receipt_sha256": "a974e31d59d717d3756bfb7e82001be34946130c99ab30235cceefe9a4b2e595",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-reasoning",
+        "-j1"
+      ],
+      "actual_exit_code": null,
+      "guard_reason": "preflight CPU temperature",
+      "peak_cpu_c": 94.75,
+      "seconds": 0.00012599583715200424,
+      "at_utc": "2026-10-10T06:05:27.691400+00:00",
+      "scope": "local CPU fixture; no GPU/model",
+      "receipt_path": "evidence/sampling-penalties/reasoning-suffix-build-before-03.json",
+      "receipt_sha256": "809834cb6eccf9049bbc385bdbe6f63ac8863d5992c95129a1493b629ba7e20c",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-reasoning",
+        "-j1"
+      ],
+      "actual_exit_code": null,
+      "guard_reason": "preflight CPU temperature",
+      "peak_cpu_c": 93.0,
+      "seconds": 0.00019325222820043564,
+      "at_utc": "2026-10-10T06:08:27.280102+00:00",
+      "scope": "local CPU fixture; no GPU/model",
+      "receipt_path": "evidence/sampling-penalties/reasoning-suffix-build-before-04.json",
+      "receipt_sha256": "e1ad86dea4b14bbff66ba6d310b6f8f3a5b6e32d3fa58ed0bf04c364d1ff8892",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-reasoning",
+        "-j1"
+      ],
+      "actual_exit_code": null,
+      "guard_reason": "preflight CPU temperature",
+      "peak_cpu_c": 93.125,
+      "seconds": 0.00014333799481391907,
+      "at_utc": "2026-10-10T06:08:45.268588+00:00",
+      "scope": "local CPU fixture; no GPU/model",
+      "receipt_path": "evidence/sampling-penalties/reasoning-suffix-build-before-05.json",
+      "receipt_sha256": "ddd0879035fc5eeb0b085306cd2b6900a0304bda939eeaabd2bb38167b2d84cb",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-reasoning",
+        "-j1"
+      ],
+      "actual_exit_code": 0,
+      "guard_reason": null,
+      "peak_cpu_c": 69.5,
+      "seconds": 0.7025954658165574,
+      "at_utc": "2026-10-10T06:09:53.137837+00:00",
+      "scope": "local CPU fixture; no GPU/model",
+      "receipt_path": "evidence/sampling-penalties/reasoning-suffix-build-before-06.json",
+      "receipt_sha256": "66a33440c782e432378236d0449b47c954e0b0d351a6c066c2f12cad29b7125f",
+      "log_sha256": "9ed3ce6d9986aa1d4865c7fd3b253527e2b863f029b317c210982eab34efe899"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-qwen-chat-oracle",
+        "-j1"
+      ],
+      "actual_exit_code": 2,
+      "guard_reason": null,
+      "peak_cpu_c": 64.625,
+      "seconds": 1.3029092345386744,
+      "at_utc": "2026-10-10T06:14:51.571916+00:00",
+      "scope": "local CPU fixture; no GPU/model",
+      "receipt_path": "evidence/sampling-penalties/reasoning-suffix-oracle-build-01.json",
+      "receipt_sha256": "3cac28ce2ec750eef37aa9569320a93f9a071880382b7af9fa66c80f21fdd666",
+      "log_sha256": "bf138c0f24138618f55a320d77084a01f21c337cbbe237e336cc8d6f517c5346"
+    },
+    {
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build-penalties",
+        "-DLIE_CHAT_TEMPLATE_ORACLE=ON",
+        "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/.deps/gufo-f783fedb"
+      ],
+      "actual_exit_code": 0,
+      "guard_reason": null,
+      "peak_cpu_c": 52.375,
+      "seconds": 0.30092220939695835,
+      "at_utc": "2026-10-10T06:13:09.374299+00:00",
+      "scope": "local CPU fixture; no GPU/model",
+      "receipt_path": "evidence/sampling-penalties/reasoning-suffix-oracle-config-01.json",
+      "receipt_sha256": "cd0b9930d261519d5f9b993a87159e614cb483916ef935af6b4eaed71de2c2ac",
+      "log_sha256": "3e5c8040cb613ca3e487878faccdb6305702940d0e3c9ca908020540b9dbf5e9"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^core-reasoning-channel-history$",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 8,
+      "guard_reason": null,
+      "peak_cpu_c": 54.75,
+      "seconds": 1.0028109373524785,
+      "at_utc": "2026-10-10T06:10:28.186621+00:00",
+      "scope": "local CPU fixture; no GPU/model",
+      "receipt_path": "evidence/sampling-penalties/reasoning-suffix-test-before-01.json",
+      "receipt_sha256": "0a708f31f80e93290e386df60917db51d7a0e79c5e3353f902c1cf75f99763f9",
+      "log_sha256": "be47184e5c45e1c4bedeaaba73b4e859af33e0a66835310e0ab25bfd6a17fd8e"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^(core-reasoning-channel-history|c17-qwen-chat-rendering|core-headless-lifecycle|openai-headless-controls-state)$",
+        "--output-on-failure"
+      ],
+      "actual_exit_code": 0,
+      "guard_reason": null,
+      "peak_cpu_c": 56.75,
+      "seconds": 10.032984493300319,
+      "at_utc": "2026-10-10T06:12:11.884867+00:00",
+      "scope": "local CPU fixture; no GPU/model",
+      "receipt_path": "evidence/sampling-penalties/reasoning-suffix-tests-after-01.json",
+      "receipt_sha256": "4f329f7b8331d93e9762ddabe1e7ddbe9028a84bf4fdcb1056046755ca32e5e4",
+      "log_sha256": "e034eb0fe4f9ec61f68b0a8ca3c5ba84b2f47867c9b636c5c53a2b28469dcee9"
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        "build-penalties",
+        "--target",
+        "test-qwen-chat-oracle",
+        "-j1"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 66.75
+      },
+      "elapsed_s": 3.2127385726198554,
+      "receipt_path": "evidence/reasoning-suffix/oracle-build/result.json",
+      "receipt_sha256": "150dcba7f7e4fffe45486bfdbeb1059d4216a7b3e56222b9f88a328f4dc0e536",
+      "log_sha256": "3d182967f7d7dcb24aad281a4bfa60b2b58cd54eefd600fd2dbd683cf539cf39"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build-penalties",
+        "-R",
+        "^c17-qwen-chat-pristine-oracle$",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 52.125
+      },
+      "elapsed_s": 1.162861892953515,
+      "receipt_path": "evidence/reasoning-suffix/oracle-test/result.json",
+      "receipt_sha256": "cb2c9443d4e361ddc1acbcdb807fe8c316e0d9383b7b74cc3ca06133b64aca5c",
+      "log_sha256": "9af24c824052e4710b8f773afccde4835d29bff5b481752c5ec525962c4091fd"
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-fsyntax-only",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-DLIE_C17_SAMPLING=1",
+        "-DLIE_GUFO_STATE_ACCESS=1",
+        "-DLIE_DS4_RUNTIME_CACHE=1",
+        "-DLIE_DIRECTIONAL_STEERING=1",
+        "-DLIE_MTP=1",
+        "-DLIE_VISION=1",
+        "-I",
+        "/opt/rocm/include",
+        "-I",
+        "include",
+        "-I",
+        "adapters",
+        "-I",
+        "build-penalties-host/variant",
+        "-I",
+        ".deps/gufo-f783fedb",
+        "adapters/gufo.cpp"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 59.25
+      },
+      "elapsed_s": 2.1019153026863933,
+      "receipt_path": "evidence/reasoning-suffix/adapter-syntax/result.json",
+      "receipt_sha256": "17204b955f3a96a8791617bf189bbf1bfb084090ba9f301657bd398ed72f2335",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-fsyntax-only",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-DLIE_C17_CHAT_TEMPLATE=1",
+        "-DLIE_C17_SAMPLING=1",
+        "-DLIE_GUFO_STATE_ACCESS=1",
+        "-DLIE_DS4_RUNTIME_CACHE=1",
+        "-DLIE_DIRECTIONAL_STEERING=1",
+        "-DLIE_MTP=1",
+        "-DLIE_VISION=1",
+        "-I",
+        "/opt/rocm/include",
+        "-I",
+        "include",
+        "-I",
+        "adapters",
+        "-I",
+        "build-penalties-host/variant",
+        "-I",
+        ".deps/gufo-f783fedb",
+        "adapters/gufo.cpp"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.75
+      },
+      "elapsed_s": 1.1254118587821722,
+      "receipt_path": "evidence/reasoning-suffix/adapter-syntax-c17/result.json",
+      "receipt_sha256": "54baee2880795e13474fcefab6aeb073b06f3cbcf6369f7ae937334bf0bcb973",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "pending": [
+    "Original-weight forced-suffix semantics and quality",
+    "GPU cost and actual MTP/cache qualification",
+    "Early natural EOS and prompt-only JSON failures",
+    "C2 numerical drift"
+  ],
+  "abi": "Additive Qwen close-text function; executor5/event3 unchanged; generation/request/policy4/11/3 inherited from482cc6ce."
+}

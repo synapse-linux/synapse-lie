@@ -286,18 +286,22 @@ static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool 
                 (span){d->reasoning_content, strlen(d->reasoning_content)});
             put(s, thought.p, thought.n);
           }
-          text(s, "\n</think>\n\n");
+          text(s, lie_qwen_reasoning_close_text());
         }
         put(s, c.p, c.n);
         if(m->role==LIE_CHAT_ASSISTANT&&d&&d->call_count){if(c.n)text(s,"\n\n");calls(s,d);}
         text(s,"<|im_end|>\n");
     }
-    text(s, thinking ? "<|im_start|>assistant\n<think>\n"
-                     : "<|im_start|>assistant\n<think>\n\n</think>\n\n");
+    text(s, "<|im_start|>assistant\n<think>\n");
+    if (!thinking)
+      text(s, lie_qwen_reasoning_close_text());
     return s->valid;
 }
 void lie_qwen_chat_options_init(lie_qwen_chat_options *o){
     if(o)*o=(lie_qwen_chat_options){LIE_QWEN_CHAT_ABI,sizeof(*o),4096};
+}
+const char *lie_qwen_reasoning_close_text(void) {
+    return "\n</think>\n\n";
 }
 lie_status lie_qwen_chat_render(const lie_chat_template *in,const lie_qwen_chat_options *o,
     char *output,size_t capacity,size_t *required,lie_error *e){

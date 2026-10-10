@@ -79,8 +79,11 @@ typedef struct {
   uint32_t budget_tokens; /* Includes closing tokens; zero disables the cap. */
   uint32_t budget_set; /* Request override; zero inherits the core policy. */
 } lie_reasoning_options;
-/* Model-declared close sequence, never guessed by the scheduler. Read-only on
- * the device owner; unsupported models must refuse. No numerical forward. */
+/* Complete model-declared close sequence, including any answer separator
+ * after the close marker; never guessed by the scheduler. Read-only on the
+ * device owner; unsupported models must refuse. No numerical forward. Once
+ * forcing starts, every ID is accepted through decode, subject to ordinary
+ * cancellation, stop and total-output limits. */
 #define LIE_REASONING_CLOSE_MAX 32u
 lie_status lie_model_reasoning_close_tokens(lie_model *, int32_t *, size_t,
                                              size_t *, lie_error *);

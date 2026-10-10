@@ -851,14 +851,15 @@ extern "C" lie_status lie_model_reasoning_close_tokens(lie_model *m,
   if (!m || !required || (!out && capacity))
     return error(e, LIE_INVALID, "invalid reasoning close destination");
   return guarded(m->runtime, e, [&] {
-    auto tokens = m->runtime->model->Tokenize("</think>");
+    const char *close = lie_qwen_reasoning_close_text();
+    auto tokens = m->runtime->model->Tokenize(close);
     std::string text;
     for (auto token : tokens) {
       if (m->runtime->model->IsStopToken(token))
         return error(e, LIE_UNSUPPORTED, "reasoning close is a stop token");
       text += m->runtime->model->TokenText(token);
     }
-    if (text != "</think>" || tokens.empty() || tokens.size() > LIE_REASONING_CLOSE_MAX)
+    if (text != close || tokens.empty() || tokens.size() > LIE_REASONING_CLOSE_MAX)
       return error(e, LIE_UNSUPPORTED, "model has no supported reasoning close sequence");
     *required = tokens.size();
     if (capacity < tokens.size()) return error(e, LIE_BUFFER_SMALL, "reasoning close destination too small");

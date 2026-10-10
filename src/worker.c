@@ -1289,7 +1289,8 @@ static bool decode_ready(lie_core *w) {
                   : 1};
       uint64_t boundary=steering_boundary(j);
       if(boundary-j->position<rows[n].step_tokens)rows[n].step_tokens=(uint32_t)(boundary-j->position);
-      if (j->reasoning_close_count && j->reasoning.active) {
+      if (j->reasoning_close_count && j->reasoning.active &&
+          !j->forcing_reasoning) {
         unsigned close_at = j->request.chat.reasoning.budget_tokens -
                             (unsigned)j->reasoning_close_count;
         if (j->info.reasoning_tokens >= close_at) {
@@ -1298,6 +1299,10 @@ static bool decode_ready(lie_core *w) {
         } else if (rows[n].step_tokens > close_at - j->info.reasoning_tokens)
           rows[n].step_tokens = close_at - j->info.reasoning_tokens;
       }
+      /* The close marker may precede a provider-declared answer separator.
+       * Complete every accepted ID before resuming speculative decoding. */
+      if (j->forcing_reasoning)
+        rows[n].step_tokens = 1;
       ++n;
     }
   }
@@ -1313,7 +1318,7 @@ static bool decode_ready(lie_core *w) {
     for (size_t i = 0; i < n && rc == LIE_OK; ++i) {
       if (rows[i].selected) {
         lie_job *j = w->jobs[indices[i]];
-        if (j->forcing_reasoning && j->reasoning.active) {
+        if (j->forcing_reasoning) {
           if (j->reasoning_close_offset >= j->reasoning_close_count) {
             rc = LIE_BACKEND_FAILED;
             snprintf(error.message, sizeof(error.message), "reasoning_close_did_not_close_frame");
@@ -1565,6 +1570,9 @@ static bool decode_ready(lie_core *w) {
     if (forced) {
       ++j->reasoning_close_offset;
       ++j->info.forced_reasoning_tokens;
+      if (j->reasoning_close_offset == j->reasoning_close_count &&
+          !j->reasoning.active)
+        j->forcing_reasoning = false;
     }
     j->has_answer |= answer_bytes[i] != 0;
     bool end = d.stop || j->info.output_tokens >= j->output_limit;

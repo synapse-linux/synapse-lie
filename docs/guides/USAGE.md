@@ -305,8 +305,11 @@ top-level `"reasoning_budget":4096` to a Chat/Responses request. The default is
 zero (disabled); explicit request zero overrides a server cap. The cap includes
 the model's closing tokens and must leave at least one token under the resolved
 total-output limit. Too-small caps and thinking-OFF combinations are refused.
-The shared core evaluates the closing tokens through inference before moving
-to the answer. This does not guarantee a complete/valid answer or prevent an
+The shared core evaluates the complete closing sequence through inference,
+including the model's answer separator after `</think>`. Qwen uses the same
+`\n</think>\n\n` text as its chat renderer. Post-close separator tokens count
+as output, not reasoning, so reasoning usage can finish below the cap.
+This does not guarantee a complete/valid answer or prevent an
 earlier natural EOS. CPU contracts are checked; model quality/performance with
 this option still needs GPU qualification. `reasoning_effort` remains a separate
 template control, not a numeric cap.

@@ -73,7 +73,8 @@ Repeated reasoning and empty answers remain under
 [diagnostics](docs/guides/USAGE.md#token-loop-diagnostics) report exact repeated
 token periods, completion state and prefill call shapes.
 An optional shared-core [reasoning budget](docs/guides/USAGE.md#thinking-and-output-limits)
-now bounds the thought phase; its original-weight quality test is pending.
+bounds the thought phase and evaluates the model's complete closing separator;
+original-weight qualification of the full separator remains pending.
 
 [Build](docs/guides/BUILD.md) · [Usage](docs/guides/USAGE.md) ·
 [Benchmarks and graphs](docs/benchmarks/README.md) · [Changelog](CHANGELOG.md)

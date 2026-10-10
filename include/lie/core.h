@@ -141,7 +141,8 @@ typedef struct {
         generated_reasoning_tokens; /* Subset of confirmed generated_tokens. */
     uint64_t output_validation_errors; /* Semantic output; executor counts stay physical. */
     uint64_t reasoning_only_stops, length_in_reasoning, length_in_answer;
-    uint64_t forced_reasoning_tokens; /* Included in generated/reasoning totals. */
+    uint64_t forced_reasoning_tokens; /* Complete forced sequence, within output
+                                      * totals; post-close suffix is answer. */
     uint64_t mtp_drafted, mtp_accepted;
     lie_prefix_cache_info cache;
     lie_cache_policy cache_policy;
