@@ -12,6 +12,16 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
+Status after `bfc4c540`: **no additional checkbox is complete**. That commit
+fixes one checked-close branch after a queued GDN table-retirement failure;
+the GDN fault/cancel item below remains `[ ]` until the dependent successor,
+both cycle owners and all shared loans are reviewed end to end. The next
+source-conversion items that can advance before the deferred build/GPU tests
+are the cold-load order, C1 multi-request prompt decisions, GDN fault/cancel
+ownership, HC decode specialization and kept-point resume. The remaining
+open items also include installed-byte, numerical, lifecycle, 256K and
+performance acceptance. Do not count a partial fix as a completed item.
+
 Latest checkbox update (`95592392`): the collective now publishes its
 accepted round after the ordered GDN commit/event is queued, retains that
 cycle's ticket, table loans and fault result, and permits the next cohort to

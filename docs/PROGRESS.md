@@ -17,7 +17,8 @@ GPU/model checks remain deferred as requested.
 Close refinement `bfc4c540` handles a prior acceptance whose table retirement
 poisoned its cycle before `accept_poll` could report `done`: after the shared
 stream drain it aborts that generation and continues with the retained bridge
-and cycle owners. Fault-path qualification remains open.
+and cycle owners. This is a partial fix: **no new roadmap box is checked**;
+fault/cancel source review and GPU fault-path qualification remain open.
 
 ## Distinct acceptance wake owner — 2026-10-10
 
