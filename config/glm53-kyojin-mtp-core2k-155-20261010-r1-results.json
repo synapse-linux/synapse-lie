@@ -81,5 +81,14 @@
       "exit_code": 1,
       "reason": "Stale LIE_GLM53_IQ2_PAIR_ADAPTIVE=ON required BN80 kernel support; rerun in same build tree with that stale flag forced OFF before compilation."
     }
-  ]
+  ],
+  "source_review_finding": {
+    "observed_in_source": [
+      "prefill_mtp_capture evaluates the full proposed draft batch before acceptance is known",
+      "mtp_commit_prefix restores the trunk checkpoint and reruns the accepted prefix on partial acceptance",
+      "mtp_reconcile_verified restores and rebuilds the predictor frontier"
+    ],
+    "timing_attribution": "unmeasured; the current benchmark has no timers for these phases",
+    "next_candidate": "Investigate frontier retirement for appended DSA cache state and bounded snapshots for compact KDA recurrent state, then benchmark one changed MTP candidate against retained AR."
+  }
 }

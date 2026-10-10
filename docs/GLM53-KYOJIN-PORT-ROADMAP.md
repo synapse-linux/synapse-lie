@@ -55,8 +55,16 @@ from26.10 to42.03s. This is a single MTP screen against the saved AR run, not an
 interleaved/statistical pair, but it gives no evidence of an MTP speedup and
 does not belong in the performance composition yet. Different greedy output
 IDs remain a diagnostic only; they did not gate rate collection. The next MTP
-work is source-level cost attribution and reducing speculative verify/replay
-work before another model run. [Raw run, plan, closure and derived rates](../config/glm53-kyojin-mtp-core2k-155-20261010-r1-results.json).
+work is the accepted-prefix transaction: `prefill_mtp_capture` evaluates all
+draft rows, then `mtp_commit_prefix` restores the trunk checkpoint and runs the
+accepted prefix again whenever acceptance is partial. `mtp_reconcile_verified`
+also restores and rebuilds the predictor frontier. These are concrete extra
+execution paths visible in source, but the current run has no phase timers, so
+their time share is not known. Review whether DSA append state can be retired
+by frontier while only compact KDA recurrent state is snapshotted; add bounded
+per-proposal state only if its memory fits. Change this transaction before
+another MTP model run, and keep the measured AR path as the baseline.
+[Raw run, plan, closure and derived rates](../config/glm53-kyojin-mtp-core2k-155-20261010-r1-results.json).
 
 Reproduce the current candidate with the existing pinned dependencies:
 
