@@ -2,6 +2,18 @@
 
 # Development progress
 
+## Original Mini r9 started with the qualified correction — October 10, 2026
+
+R9 is admitted on `.157` at **08:00:40 UTC** after all three exact peer
+declarations, with all five original FDs acquired before staging. It reuses the
+existing original Mini/Harbor installation. The API probe and doctor pass;
+`break-filter-js-from-html` starts as task 1/19. C1, RAM4096, output16384 and
+reasoning8192 match r8; repetition/DRY remain neutral. CPU ceiling is explicitly
+100 C. The independent observer reports each task and collects/closes/releases
+the window after completion or the first failure. This is a
+[start receipt](development/validation/core19-q2-r9-start-2026-10-10.json),
+not a completed-suite result.
+
 ## Q2 corrections checked on the Halo GPU — October 10, 2026
 
 Source `c9f686f7` passes the admitted `.157` C1 core/cache/state checks and seven

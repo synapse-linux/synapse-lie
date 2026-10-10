@@ -1,0 +1,243 @@
+{
+  "schema": "synapse-lie.original-mini-start.v1",
+  "at_utc": "2026-10-10T08:03:16.411384+00:00",
+  "window": "halo-original-core19-q2-full-20261010-r9",
+  "manifest_sha256": "a1f094bedff89daa897522d8588cb3e040ae169e4483fd6b24672417192d649c",
+  "source_commit": "c9f686f7fdb143220a141cbf2c3f4486a73b9b68",
+  "server": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-original-core19-q2-full-20261010-r9/synapse-lie-server",
+    "bytes": 51651136,
+    "sha256": "23031196a49dfcbbe1532ed06dfd4c5205a6d137be20995f9661f58d946d229d"
+  },
+  "admitted_at_utc": "2026-10-10T08:00:40.680860+00:00",
+  "supervisor": {
+    "pid": 579179,
+    "state": "R",
+    "group": 579179,
+    "session": 579179,
+    "start_ticks": 17887325
+  },
+  "original_five_fds": [
+    {
+      "fd": 3,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+      "device": 53,
+      "inode": 4486194
+    },
+    {
+      "fd": 4,
+      "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+      "device": 53,
+      "inode": 3232146
+    },
+    {
+      "fd": 5,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+      "device": 53,
+      "inode": 3206482
+    },
+    {
+      "fd": 6,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+      "device": 53,
+      "inode": 3228451
+    },
+    {
+      "fd": 7,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+      "device": 53,
+      "inode": 5078770
+    }
+  ],
+  "stage_after_five_original_fds": true,
+  "three_exact_peer_declarations_read_and_acknowledged": true,
+  "start_notifications_sent": 3,
+  "reference": {
+    "revision": "07034484346dc724d0e2c47c821fd196add1d6fb",
+    "original_source_files": 232,
+    "original_harbor_unchanged": true,
+    "existing_installation_reused": true,
+    "extra_container_install_precheck": false
+  },
+  "profile": {
+    "context": 262144,
+    "chunk": 2048,
+    "concurrency": 1,
+    "ram_mb": 4096,
+    "ssd": false,
+    "mtp": false,
+    "greedy": true,
+    "output_cap": 16384,
+    "reasoning_budget": 8192,
+    "repeat_penalty": 1,
+    "dry_multiplier": 0,
+    "cpu_limit_c": 100,
+    "gpu_temperature_observation_only": true
+  },
+  "evaluation": {
+    "suite": "core19",
+    "tasks_per_model": 19,
+    "concurrency": 1,
+    "attempts": 1,
+    "conditional_second_attempt": false,
+    "agent_timeout_seconds": 10800,
+    "harness": "Harbor0.20.0/Terminus-2v2.0.0",
+    "native_function_calls_exercised": false,
+    "max_output_tokens_server_cap": 16384,
+    "truncate_and_infrastructure_errors_preserved": true,
+    "diagnostic_subset_not_full_score": false,
+    "harness_interleaved_thinking": false,
+    "harness_history_policy_note": "Original Harbor/Terminus defaults unchanged. Reasoning budget8192 is a LIE server default; explicit client budget overrides it. No client profile/JSON/schema/history recovery shim.",
+    "whole_window_seconds": 216000,
+    "selected_tasks": [
+      "break-filter-js-from-html",
+      "fix-ocaml-gc",
+      "pypi-server",
+      "nginx-request-logging",
+      "git-leak-recovery",
+      "fix-git",
+      "cobol-modernization",
+      "regex-log",
+      "headless-terminal",
+      "mailman",
+      "sqlite-with-gcov",
+      "sparql-university",
+      "llm-inference-batching-scheduler",
+      "configure-git-webserver",
+      "build-cython-ext",
+      "extract-elf",
+      "openssl-selfsigned-cert",
+      "overfull-hbox",
+      "mteb-retrieve"
+    ],
+    "stop_at_first_failure": true,
+    "order_note": "Previously failing first task, then fix-ocaml-gc, then the other17 pinned tasks; full19 re-run with one attempt.",
+    "jobs": [
+      {
+        "task": "break-filter-js-from-html",
+        "job_name": "lie-original-q2-r9-01-break-filter-js-from-html"
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "job_name": "lie-original-q2-r9-02-fix-ocaml-gc"
+      },
+      {
+        "task": "pypi-server",
+        "job_name": "lie-original-q2-r9-03-pypi-server"
+      },
+      {
+        "task": "nginx-request-logging",
+        "job_name": "lie-original-q2-r9-04-nginx-request-logging"
+      },
+      {
+        "task": "git-leak-recovery",
+        "job_name": "lie-original-q2-r9-05-git-leak-recovery"
+      },
+      {
+        "task": "fix-git",
+        "job_name": "lie-original-q2-r9-06-fix-git"
+      },
+      {
+        "task": "cobol-modernization",
+        "job_name": "lie-original-q2-r9-07-cobol-modernization"
+      },
+      {
+        "task": "regex-log",
+        "job_name": "lie-original-q2-r9-08-regex-log"
+      },
+      {
+        "task": "headless-terminal",
+        "job_name": "lie-original-q2-r9-09-headless-terminal"
+      },
+      {
+        "task": "mailman",
+        "job_name": "lie-original-q2-r9-10-mailman"
+      },
+      {
+        "task": "sqlite-with-gcov",
+        "job_name": "lie-original-q2-r9-11-sqlite-with-gcov"
+      },
+      {
+        "task": "sparql-university",
+        "job_name": "lie-original-q2-r9-12-sparql-university"
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "job_name": "lie-original-q2-r9-13-llm-inference-batching-scheduler"
+      },
+      {
+        "task": "configure-git-webserver",
+        "job_name": "lie-original-q2-r9-14-configure-git-webserver"
+      },
+      {
+        "task": "build-cython-ext",
+        "job_name": "lie-original-q2-r9-15-build-cython-ext"
+      },
+      {
+        "task": "extract-elf",
+        "job_name": "lie-original-q2-r9-16-extract-elf"
+      },
+      {
+        "task": "openssl-selfsigned-cert",
+        "job_name": "lie-original-q2-r9-17-openssl-selfsigned-cert"
+      },
+      {
+        "task": "overfull-hbox",
+        "job_name": "lie-original-q2-r9-18-overfull-hbox"
+      },
+      {
+        "task": "mteb-retrieve",
+        "job_name": "lie-original-q2-r9-19-mteb-retrieve"
+      }
+    ],
+    "per_task_synchronous_audit": true,
+    "server_default_reasoning_budget": 8192
+  },
+  "prior_correction_qualification": {
+    "manifest_sha256": "6580454a96ff3581f7942f6f003317f2b660f06ede3b4c04bf6321c3c0859a75",
+    "review_sha256": "56cb0d1b7eb879d651a11ab69b2d9f90a59ace9480529996cd7ff06a08d567df",
+    "receipt_sha256": "b9c04d50c7903b8f36a6245b3b7fe0138bd3b769e1a312496315582b69b543e0"
+  },
+  "observed": {
+    "session_state": "RUNNER-01",
+    "ready_at": "2026-10-10T08:00:53.521657+00:00",
+    "commands": [
+      {
+        "name": "harbor-original-version",
+        "actual_exit_code": 0,
+        "started_at": "2026-10-10T08:00:40.747192+00:00"
+      },
+      {
+        "name": "reasoning-probe",
+        "actual_exit_code": 0,
+        "started_at": "2026-10-10T08:00:53.525198+00:00"
+      },
+      {
+        "name": "doctor",
+        "actual_exit_code": 0,
+        "started_at": "2026-10-10T08:01:09.801911+00:00"
+      },
+      {
+        "name": "runner-01",
+        "actual_exit_code": null,
+        "started_at": "2026-10-10T08:01:10.571261+00:00"
+      }
+    ],
+    "task_results": []
+  },
+  "background_watcher": {
+    "pid": 417945,
+    "start_ticks": 506096980,
+    "at_utc": "2026-10-10T08:00:40.613931+00:00",
+    "manifest_sha256": "a1f094bedff89daa897522d8588cb3e040ae169e4483fd6b24672417192d649c",
+    "scope": "Read-only current-window monitoring, independent collection/review, exact-scope closure and final notices; no GPU restart or lease waiter"
+  },
+  "closure_pending": true,
+  "future_grant": false,
+  "raw_archive": {
+    "path": "raw/core19-q2-r9-start-2026-10-10.tar.gz",
+    "sha256": "2b0eb5ec6da1743cbb04daf209a2984fa14f1e5ea84799c66abf207478f29ff5",
+    "bytes": 62368,
+    "verified_members": 34
+  }
+}
