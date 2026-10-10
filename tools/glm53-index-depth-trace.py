@@ -67,6 +67,8 @@ def classify(name):
         ("index_pack_query_halves(", "query_pack"),
         ("index_scores_wmma16(", "wmma_score"),
         ("index_refine_key_max(", "key_max"),
+        ("index_refine_key_max_parts(", "key_max"),
+        ("index_refine_key_max_merge(", "key_max"),
         ("index_refine_threshold_bound(", "threshold"),
         ("index_refine_scores(", "exact_refine"),
         ("glm53_qwen_latent::latent_qk_stats(", "sparse_qk"),
@@ -117,6 +119,11 @@ def analyze(path, prompt_tokens, chunk, layers):
     for phase in selectors:
         selectors[phase] = sorted(x for x in selectors[phase] if x[0] < decode_start)
     expected = {phase: layers * chunks for phase in INDEX_PHASES}
+    # High-context prefill splits key-maximum into a parts kernel and a
+    # merge kernel once the chunk's final pool count reaches 8192.
+    expected["key_max"] = layers * sum(
+        2 if (i + 2) * chunk >= 32768 else 1 for i in range(chunks)
+    )
     expected.update({phase: layers * chunks * (chunk // 64)
                      for phase in ("sparse_qk", "sparse_pv")})
     for phase, count in expected.items():
@@ -124,14 +131,19 @@ def analyze(path, prompt_tokens, chunk, layers):
             raise ValueError(f"{phase}: expected {count} calls, found {len(grouped[phase])}")
     table = []
     by_selector_mode = {}
+    phase_offsets = {phase: 0 for phase in PHASES}
     for i in range(chunks):
         depth = (i + 2) * chunk
         expected_mode = expected_topk_mode(depth)
         by_phase = {}
         for phase in PHASES:
-            per_chunk = layers * (chunk // 64 if phase.startswith("sparse_") else 1)
+            calls_per_layer = (chunk // 64 if phase.startswith("sparse_") else
+                               2 if phase == "key_max" and depth >= 32768 else 1)
+            per_chunk = layers * calls_per_layer
+            start = phase_offsets[phase]
             by_phase[phase] = sum(duration for _, duration in
-                                  grouped[phase][i * per_chunk:(i + 1) * per_chunk])
+                                  grouped[phase][start:start + per_chunk])
+            phase_offsets[phase] += per_chunk
         by_phase["index_total"] = sum(by_phase[phase] for phase in INDEX_PHASES)
         for phase in selectors:
             selected = selectors[phase][i * layers:(i + 1) * layers]
@@ -147,6 +159,8 @@ def analyze(path, prompt_tokens, chunk, layers):
             entry[phase + "_ns"] += sum(duration for _, _, duration in selected)
         table.append({"prompt_depth_tokens": depth,
                       "selector_mode": expected_mode, "duration_ns": by_phase})
+    if any(phase_offsets[phase] != len(grouped[phase]) for phase in PHASES):
+        raise ValueError("Chunk phase offsets did not consume the complete trace")
     by_layer = []
     for slot in range(layers):
         by_phase = {}

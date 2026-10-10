@@ -35,6 +35,9 @@ def names_for_depth(depth):
     names = list(INDEX_NAMES)
     names[2] = f"glm53_index::partial_topk<{rows}u, {threads}u, {resident}, true>"
     names[6] = f"glm53_index::partial_topk<{rows}u, {threads}u, {resident}, false>"
+    if depth >= 32768:
+        names[3:4] = ["index_refine_key_max_parts(float*)",
+                      "index_refine_key_max_merge(float*)"]
     return names
 
 
@@ -85,6 +88,7 @@ class IndexDepthTraceTest(unittest.TestCase):
             self.assertEqual(result["by_prompt_depth"][-1]["prompt_depth_tokens"],
                              262144)
             self.assertEqual(result["expected_calls"]["exact_refine"], 127)
+            self.assertEqual(result["expected_calls"]["key_max"], 240)
             self.assertEqual(result["expected_calls"]["sparse_pv"], 4064)
             self.assertEqual(result["by_prompt_depth"][62]["selector_mode"],
                              "resident-32768")

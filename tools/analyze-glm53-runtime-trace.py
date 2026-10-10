@@ -59,7 +59,9 @@ def category(name):
         return 'DSA index WMMA scores'
     if name.startswith('index_refine_threshold('):
         return 'DSA index refinement threshold'
-    if name.startswith('index_refine_key_max('):
+    if name.startswith(('index_refine_key_max(',
+                        'index_refine_key_max_parts(',
+                        'index_refine_key_max_merge(')):
         return 'DSA index refinement key maximum'
     if name.startswith('index_refine_threshold_bound('):
         return 'DSA index refinement bounded threshold'

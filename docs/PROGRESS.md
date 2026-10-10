@@ -11,8 +11,15 @@ kernel-trace CSV output; profiled rates are ineligible as canonical PP/TG.
 Focused local plan tests pass for both canonical points, the strict profile
 environment, the historical short plan and negative workload substitutions.
 The initial negative-test setup error (exit 1) and corrected suite (exit 0)
-are retained. No profile GPU job has started under this schema.
-[Runner validation](../evidence/glm53-256k-profiler-runner-local-r1/receipt.json).
+are retained. A separately frozen diagnostic plan then admitted the exact
+256K profile on `.155` at 00:40:00 UTC; its result is pending. The kernel-only
+reader and updated depth reader pass seven focused offline checks and replay a
+retained original-model 16K trace. The depth reader now accounts for the
+parts-plus-merge key-maximum dispatch after 32K, which the old one-kernel
+count would incorrectly reject.
+[Runner validation](../evidence/glm53-256k-profiler-runner-local-r1/receipt.json),
+[profile plan](../config/glm53-profile-256k-155-20261010-r1-plan.json),
+[reader validation](../evidence/glm53-profile-reader-local-r1/receipt.json).
 
 ## GLM original-model 128K and 256K rates on .155 — 2026-10-10 UTC
 
