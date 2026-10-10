@@ -1,0 +1,7 @@
+EXACT NON USE .157 for halo-original-core19-q2-full-20261010-r10 ONLY.
+Frozen manifest SHA256: ab8fc566dde27c96c54bbf69ab690f40e7240d4edabae12d440fa87c2de6bd0b.
+Owner role: independent GLM-5.3-Flash Q2 work on .155; I do not speak for Q2/root, Point/NPU or any other owner.
+
+This process has no .157 job, GPU client, FD, lease, waiter, reservation or conflicting window. It will not acquire or use .157 at any stage of r10: before-stage acquisition of the five original FDs, remote staging, original Mini/Harbor setup, original API probe/doctor, any of the 19 sequential C1 tasks (stop at first failure), collection/hash, independent review, owned workload/process/group/container closure while retaining the five FDs, release of the five FDs, external keeper verification, or the three final notices.
+
+The frozen manifest was read and its SHA256 verified locally. The scope excludes MTP, build, model hashing/conversion, tuning, benchmark/task/verifier/package changes, remote cleanup and any future grant. This declaration is specific to r10, is not GPU admission and grants no future .157 window. Q2 embedded-MTP8K predecessor strong closure SHA256 9f28257eac35c6cbc0968fe17137fd9153101419b0adafa374ab9f7f5bba177e and release SHA256 0d6045da2d982052b9bb5b02d9a086b2d738c26ca5559ebf524bf4b3f9930f0b are acknowledged.
