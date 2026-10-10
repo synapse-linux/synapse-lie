@@ -26,8 +26,9 @@ the 20 aligned frontiers, RMSE is **0.2807**, mean total-variation distance is
 **0.0299**, and maximum total-variation distance is **0.1482**. At the first
 different choice, the control and candidate top-token margins are both near
 0.1 (0.1041 and 0.1007). No threshold was applied and no task-quality oracle
-was run: different IDs are a numerical qualification failure, not by
-themselves proof of worse task quality.
+was run: different IDs fail byte equivalence on this prompt, but do not by
+themselves establish worse task quality. The candidate remains eligible for
+the [reopened quality evaluation](GLM53-QUALITY-AUDIT.md).
 
 The old instrumented +11.789% 16K prefill result belongs to the divergent
 Kyojin parent and cannot be transferred to this lossless configuration. This

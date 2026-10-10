@@ -1,0 +1,41 @@
+{
+  "aligned_frontiers": 1,
+  "assessment_scope": "numerical_comparison_on_shared_generated_prefix_only",
+  "candidate_output_tokens": 128,
+  "classification": "output_divergence",
+  "control_output_tokens": 128,
+  "distribution_temperature": 1.0,
+  "excluded_after_prefix_divergence": 256,
+  "first_different_output_index": 0,
+  "frontiers": [
+    {
+      "argmax_changed": true,
+      "byte_equal": false,
+      "candidate_argmax_id": 7984,
+      "candidate_argmax_margin": 0.10233688354492188,
+      "control_argmax_id": 785,
+      "control_argmax_margin": 0.617279052734375,
+      "decode_step": 0,
+      "kl_control_to_candidate_nats": 0.099684643348587,
+      "max_abs": 1.8173866271972656,
+      "max_rel_floor_1e_6": 4919.6952872821175,
+      "phase": "prefill",
+      "rmse": 0.36092390145050046,
+      "total_variation": 0.17510258359610514
+    }
+  ],
+  "max_abs": 1.8173866271972656,
+  "max_kl_control_to_candidate_nats": 0.099684643348587,
+  "max_rel_floor_1e_6": 4919.6952872821175,
+  "max_total_variation": 0.17510258359610514,
+  "mean_kl_control_to_candidate_nats": 0.099684643348587,
+  "mean_total_variation": 0.17510258359610514,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "prompt_tokens": 16384,
+  "quality_threshold_applied": false,
+  "rmse": 0.36092390145050046,
+  "same_output_ids": false,
+  "schema": "synapse-lie.glm53-quality-comparison.v1",
+  "task_quality_assessed": false,
+  "task_quality_verdict": "unassessed"
+}

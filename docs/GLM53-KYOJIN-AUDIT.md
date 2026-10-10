@@ -56,7 +56,9 @@ An additional source-led [paired expert SwiGLU candidate](GLM53-ROUTED-FAST-SWIG
 adapted Kyojin's fast sigmoid exponential to the original IQ2 path. It
 removed 221 static BN64 instructions, but an original-weight .157 comparison
 changed the first greedy token 785→7984 for only +0.228% one-shot prefill.
-The variant is rejected for quality-preserving promotion and remains OFF.
+The variant remains OFF with task quality unassessed and no repeatable speedup.
+The [quality audit](GLM53-QUALITY-AUDIT.md) withdraws the earlier rejection
+based only on this greedy divergence.
 The strongest measured Kyojin-style candidate remains the default-OFF
 [input-scaled index WMMA scorer](GLM53-INDEX-WMMA-BOUND.md): a fresh matched
 `.157` 16K run measures 258.441→268.623 prefill tokens/s (+3.94%), with all

@@ -82,10 +82,14 @@ establish a repeatable speedup. The [exact-ID full-logit witness](GLM53-QUALITY-
 also changes the **first greedy output token**. Its prefill logits differ by
 up to 1.8174 F32 units (RMSE 0.3609), and the control argmax margin is
 0.6173. Only this first frontier is comparable: later frontiers condition on
-different output tokens. The candidate is **rejected for quality-preserving
-promotion** and remains default OFF. This is an original-weight model result;
-it does not establish task-quality scores or a general accuracy threshold.
-[Machine-readable decision and full window hashes](../config/glm53-kyojin-fast-swiglu-trial.json).
+different output tokens. The candidate remains default OFF, with **task quality
+unassessed** and no repeatable performance gain established. The earlier
+quality rejection based only on this token change is withdrawn in the
+[quality audit](GLM53-QUALITY-AUDIT.md). This is an original-weight numerical
+result; it does not establish task-quality scores or an accuracy threshold.
+The [historical decision and full window hashes](../config/glm53-kyojin-fast-swiglu-trial.json)
+are preserved; the [new audit record](../config/glm53-quality-audit-20261010-r1.json)
+supersedes that decision's interpretation, not its measurements.
 The two 76.2 MiB F32 witness files remain in persistent `run/` storage locally
 and on `.157`; the compact report, JSONL, actual command exits and closure
 receipts are retained in `evidence/`.

@@ -38,6 +38,12 @@ measured 194.931 PP and 8.549 TG tokens/s; at 256K its two PP samples were
 with slower TG. These facts do not justify promoting another small scorer
 change as a step toward matching Kyojin.
 
+The [quality audit](GLM53-QUALITY-AUDIT.md) reopens BF16 matrix and F32 router
+evaluation. Their changed continuations are not task-quality rejections.
+Together their old paths account for 21.67% of this trace; their existing
+imports deserve performance screening on the current parent, while final
+task scoring and matched-history analysis establish quality separately.
+
 The [cap128 original-model screen](GLM53-INDEX-REFINE-CAP128-155.md) did
 not improve prefill, despite faster synthetic refinement. The
 [F32 router group8 test](GLM53-DIRECT-F32-GROUP8.md) lost its apparent

@@ -7,6 +7,10 @@ parent (+7.996%). Its 336 router projections fall from 6.527653 to 0.712319
 seconds. This is one cold, instrumented .155 run. It does not qualify model
 quality, canonical .157 performance or a context curve.
 
+The [2026-10-10 quality audit](GLM53-QUALITY-AUDIT.md) keeps this candidate
+eligible for isolation on the current parent and final task-quality scoring.
+The changed greedy continuation is not evidence of a task-quality regression.
+
 ## Implementation and boundary
 
 Kyojin's [wide GEMM selection](https://github.com/Yamz-Labs/kyojin/blob/9b43d671640f227277dad68002679f9857aba336/exllamav3/exllamav3_ext/hgemm.cu)

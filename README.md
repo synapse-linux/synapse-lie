@@ -197,8 +197,10 @@ GLM-5.3-Flash Q2 weights on `.157` at fixed 16K/TG128. A default-OFF
 paired-IQ2 fast-exponential candidate reduces the compiled BN64 expert body
 by 221 static instructions, but changes the first greedy token (785→7984).
 Its one-shot prefill result is 262.600→263.199 tok/s (+0.228%) and decode
-11.819→11.813 tok/s. It is rejected for quality-preserving promotion and
-remains disabled. Both GPU windows closed with verified releases; no future
+11.819→11.813 tok/s. Its task quality remains unassessed and it stays disabled;
+the [quality audit](docs/GLM53-QUALITY-AUDIT.md) withdraws the earlier rejection
+based only on greedy divergence and reopens the BF16/router/KDA candidates.
+Both GPU windows closed with verified releases; no future
 GPU admission is implied.
 [Raw comparison and decision](docs/GLM53-ROUTED-FAST-SWIGLU.md).
 

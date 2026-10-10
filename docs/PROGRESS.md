@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM quality verdicts corrected after offline audit — 2026-10-10 UTC
+
+The `glm-quality` suite compares numerical behavior, not task quality. Its
+shared-prefix frontier alignment is correct, but treating a greedy token flip
+as sufficient reason to reject an arithmetic alternative was too strict.
+Fast-exp's earlier quality verdict is withdrawn; BF16 matrix, F32 router and
+block-16 KDA remain candidates with task quality unassessed. Existing aggregate
+FP64 failures in the compact IQ2 original baseline also prevent attributing
+those counts to a new candidate. They are not automatically declared false.
+The analyzer now reports probability distances, token margins and explicit
+unassessed task quality. Analytic CPU cases and the saved sanitizer input
+reader pass focused CTest 2/2 in each build. Existing raw witnesses are
+reanalyzed offline without rerunning inference, rebuilding controls or using
+`.157`. Original measurements and exits are preserved.
+[Audit, candidate reassessment and remaining checks](GLM53-QUALITY-AUDIT.md).
+
 ## GLM index-score LDS key tile screened offline — 2026-10-10 UTC
 
 The 256K index WMMA scorer costs 86.098 GPU seconds in the saved trace.
@@ -1748,7 +1764,9 @@ all four child commands exited0. Control/candidate prefill was
 262.600/263.199 tok/s (+0.228% one-shot), decode 11.819/11.813 tok/s
 (−0.050%). The first output token changed 785→7984, and prefill logits
 had maximum absolute difference 1.8174. The fast-exp option stays default
-OFF and is rejected for quality-preserving promotion. Both windows have
+OFF. The original quality rejection is superseded by the
+[2026-10-10 audit](GLM53-QUALITY-AUDIT.md): task quality was not assessed.
+Both windows have
 hash-verified collection, actual exits, release and independent strong
 closure; the full F32 files remain in persistent `run/` storage and the
 compact raw evidence is tracked. No GLM job, lease, FD, waiter or future

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Compare exact-ID GLM frontier witnesses without treating token drift as aligned logits."""
+"""Compare aligned GLM logits; numerical differences are not task-quality verdicts."""
 
 import argparse
 import array
@@ -44,6 +44,13 @@ def read_witness(report_path, binary_path):
     prompt = identity.get("prompt_tokens")
     if type(prompt) is not int or type(capacity) is not int or not 0 < prompt <= capacity:
         raise ValueError("invalid context")
+    chunk, limit = identity.get("prefill_chunk"), identity.get("output_limit")
+    if (type(chunk) is not int or not 1 <= chunk <= 2048 or
+            type(limit) is not int or not 1 <= limit <= 256 or prompt + limit > capacity):
+        raise ValueError("invalid execution settings")
+    if (type(complete.get("stopped")) is not bool or len(outputs) > limit or
+            (len(outputs) < limit and not complete["stopped"])):
+        raise ValueError("inconsistent completion length")
     for field in ("file_sha256", "physical_ids_sha256"):
         value = identity.get(field)
         if not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
@@ -66,6 +73,8 @@ def read_witness(report_path, binary_path):
                 raise ValueError(f"missing or corrupt binary frontier {index}")
             values = array.array("f")
             values.frombytes(data)
+            if sys.byteorder != "little":
+                values.byteswap()
             if any(not math.isfinite(value) for value in values):
                 raise ValueError(f"non-finite frontier {index}")
             best = max(range(vocab), key=values.__getitem__)
@@ -77,6 +86,31 @@ def read_witness(report_path, binary_path):
         if stream.read(1):
             raise ValueError("unexpected trailing binary data")
     return identity, outputs, frontiers, chunks
+
+
+def distribution_difference(control, candidate):
+    """Temperature-one distributions; the saved control is not a quality oracle.
+
+    Compute log probabilities before exponentiation so an underflowed candidate
+    probability cannot turn a finite KL into a spurious infinity. Center first:
+    a constant logit offset changes neither distribution nor these metrics.
+    """
+    def normalized(values):
+        maximum = max(values)
+        centered = [value - maximum for value in values]
+        log_total = math.log(math.fsum(math.exp(value) for value in centered))
+        logs = [value - log_total for value in centered]
+        return logs, [math.exp(value) for value in logs]
+
+    a_log, a_prob = normalized(control)
+    b_log, b_prob = normalized(candidate)
+    tv = 0.5 * math.fsum(abs(x - y) for x, y in zip(a_prob, b_prob))
+    kl = math.fsum(p * (x - y) for p, x, y in zip(a_prob, a_log, b_log))
+    return {"total_variation": tv, "kl_control_to_candidate_nats": max(0.0, kl)}
+
+
+def argmax_margin(values, best):
+    return values[best] - max(value for index, value in enumerate(values) if index != best)
 
 
 def compare(control, candidate):
@@ -120,10 +154,13 @@ def compare(control, candidate):
             "control_argmax_id": a_rows[index]["argmax_id"],
             "candidate_argmax_id": b_rows[index]["argmax_id"],
             "argmax_changed": a_rows[index]["argmax_id"] != b_rows[index]["argmax_id"],
+            "control_argmax_margin": argmax_margin(av, a_rows[index]["argmax_id"]),
+            "candidate_argmax_margin": argmax_margin(bv, b_rows[index]["argmax_id"]),
             "max_abs": max_abs,
             "max_rel_floor_1e_6": max_rel,
             "rmse": math.sqrt(squared / len(av)),
             "byte_equal": a_rows[index]["sha256"] == b_rows[index]["sha256"],
+            **distribution_difference(av, bv),
         })
     exact = same_ids and len(a_rows) == len(b_rows) and all(d["byte_equal"] for d in details)
     return {
@@ -141,7 +178,17 @@ def compare(control, candidate):
         "rmse": math.sqrt(total_squared / total_values),
         "classification": "byte_exact" if exact else (
             "output_divergence" if not same_ids else "numeric_difference_same_ids"),
+        "assessment_scope": "numerical_comparison_on_shared_generated_prefix_only",
+        "task_quality_assessed": False,
+        "task_quality_verdict": "unassessed",
         "quality_threshold_applied": False,
+        "mean_total_variation": math.fsum(d["total_variation"] for d in details) / aligned,
+        "max_total_variation": max(d["total_variation"] for d in details),
+        "mean_kl_control_to_candidate_nats": math.fsum(
+            d["kl_control_to_candidate_nats"] for d in details) / aligned,
+        "max_kl_control_to_candidate_nats": max(
+            d["kl_control_to_candidate_nats"] for d in details),
+        "distribution_temperature": 1.0,
         "frontiers": details,
     }
 

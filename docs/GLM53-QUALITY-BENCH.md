@@ -76,9 +76,16 @@ maximum absolute logit difference `1.8173866271972656`, RMSE
 The output diverges at generated token zero, so 256 later frontiers are
 excluded from cross-arm numerical comparison: they depend on different
 generated prefixes. The independent canonical core run reproduced the same
-first-token difference. This is enough to reject fast-exp promotion under
-the quality-preservation requirement, without inventing a logit threshold.
-Task-quality scoring and recurrent-state comparison remain open.
+first-token difference. This establishes a numerical change, not worse task
+quality. The earlier interpretation that this alone was enough to reject the
+candidate for quality preservation is withdrawn. Task-quality scoring and
+recurrent-state comparison remain open; fast-exp remains default OFF.
+
+The [2026-10-10 quality audit](GLM53-QUALITY-AUDIT.md) adds probability
+distances and argmax margins to the analyzer and explicitly marks task quality
+as unassessed. Only shared-history frontiers contribute; a greedy flip is not
+an automatic rejection. The saved control is an equivalence reference, not an
+independent task-quality oracle. Original comparison files remain unchanged.
 
 An initial read-only `.155` reachability preflight was refused on SSH port22
 after bypassing the local SSH configuration problem; it acquired no lease,
