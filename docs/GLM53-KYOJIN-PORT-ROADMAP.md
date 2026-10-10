@@ -46,6 +46,18 @@ reproduces the old exit2 and the corrected MTP exit0; ordinary AR remains AR.
 No GPU/model arithmetic occurs in this check. The embedded predictor still
 requires a separate original-model measurement in the grouped final suite.
 
+The first original-model MTP screen is now complete on `.155` with the current
+composed Kyojin profile, canonical 2K IDs, C1, TG128 and cache off. It emitted
+all128 tokens with three draft slots, 157 drafted and75 accepted. The observed
+rates were PP246.15/TG5.033, versus the retained same-composition AR sample at
+PP362.91/TG10.431; first-token latency rose from11.11 to14.49s and total time
+from26.10 to42.03s. This is a single MTP screen against the saved AR run, not an
+interleaved/statistical pair, but it gives no evidence of an MTP speedup and
+does not belong in the performance composition yet. Different greedy output
+IDs remain a diagnostic only; they did not gate rate collection. The next MTP
+work is source-level cost attribution and reducing speculative verify/replay
+work before another model run. [Raw run, plan, closure and derived rates](../config/glm53-kyojin-mtp-core2k-155-20261010-r1-results.json).
+
 Reproduce the current candidate with the existing pinned dependencies:
 
 ```sh
@@ -328,7 +340,7 @@ wave ON and reproduces the measured executable byte-for-byte.
 | DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep score/refinement policies independently selectable; retain split-key as a measured alternative, and compose the default wave scorer with selected prefill imports before final integration/task evaluation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
 | mHC / residual operations | Owned graph and decode numerical ports connected | Fold only remaining demonstrated adjacent work while preserving the original weights and phase policy. |
-| GLM MTP | Original embedded layer45, target capture/replay, GPU-side shifted-prompt cache priming, one-position predictor forward, verified greedy burst/correction/bonus and predictor reconciliation are source-connected to the existing ABI | C1 only; prefix-state transfer unsupported. Host provider/session fixtures pass, and the C17 executor plus linked HIP static libraries compile locally. Fake GPU tests cover session allocation/cleanup, not checkpoint/replay. Device integration, performance and task evaluation remain. |
+| GLM MTP | Original embedded layer45, target capture/replay, GPU-side shifted-prompt cache priming, one-position predictor forward, verified greedy burst/correction/bonus and predictor reconciliation are source-connected to the existing ABI | First original-model C1 screen completed at2K: PP−32.17%, TG−51.75%, total time+61.05% versus the saved same-composition AR sample. One shot only; no speedup demonstrated. Keep opt-in and profile verify/replay work before spending another model run. |
 
 The starting KDA finding is verified from the **actual saved build and link
 commands**: the pre-KDA combined candidate uses the BF16/router session compiled with

@@ -9541,3 +9541,21 @@ OFF; its source remains available for later integrated measurement if other
 changes shift the decode bottleneck. Initial restricted
 preflight and first buffer-alias failure are preserved with their actual exit
 codes. See the [full plans, timing and closures](../config/glm53-kyojin-kda-decode-group-core16k-155-20261010-r1-results.json).
+
+
+### GLM Kyojin MTP first original-model screen — 2026-10-10 UTC
+
+The embedded GLM predictor is now measured on the original Q2 weights using
+the current composed candidate profile, canonical 2K physical IDs, C1, TG128
+and cache off. The run emitted all128 tokens and exited0; MTP counters recorded
+157 drafted and75 accepted tokens over53 decode calls. Observed PP/TG were
+246.15/5.033 tok/s, compared with the saved same-composition AR sample at
+362.91/10.431 tok/s. First-token time was14.49s versus11.11s and total time
+42.03s versus26.10s. This single screen demonstrates no performance gain; MTP
+stays opt-in and out of the promoted composition. Different output IDs are a
+nonbinding diagnostic, not a veto. The source review now focuses on batched
+target verification and accepted-prefix state replay before another GPU cycle.
+Strong closure passed on `.155`; `.157` was not used. The initial CMake
+configure exposed a stale adaptive-tile cache flag, forced off before rebuilding
+in the existing directory; an initial AR-only review-command invocation used
+the wrong CLI form and read no data. [Plan, raw run, closure and rates](../config/glm53-kyojin-mtp-core2k-155-20261010-r1-results.json).
