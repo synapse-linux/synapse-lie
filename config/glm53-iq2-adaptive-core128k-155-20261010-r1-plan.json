@@ -1,0 +1,69 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "run_id": "glm53-iq2-adaptive-core128k-155-20261010-r1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "beaf9fa925af7791b0402b3045578d1841da6fdf4462c1b15ece8d66a5617928",
+  "cpu_limit_celsius": 98,
+  "timeout_seconds": 1200,
+  "command": [
+    ".deps/glm53-iq2-adaptive-r1/synapse-lie-bench",
+    "--suite",
+    "core",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+    "--context",
+    "131200",
+    "--chunk",
+    "2048",
+    "--users",
+    "1",
+    "--tg",
+    "128",
+    "--warmups",
+    "0",
+    "--repetitions",
+    "1",
+    "--timeout-ms",
+    "900000",
+    "--kv-cache-ram-mb",
+    "0",
+    "--output",
+    "evidence/glm53-iq2-adaptive-core128k-155-20261010-r1/bench.jsonl"
+  ],
+  "executable_sha256": "223cf7c352d6f76ef52393ace34d0d18042b6ad3e1932c575162d3eb23fb0797",
+  "environment": {},
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791587598000000000
+    }
+  },
+  "host_checks": [],
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "scope": "One original-antirez-GLM-Q2 C1 128K diagnostic of the opt-in device-side per-expert IQ2 tile selector. Exact canonical physical IDs, capacity131200, chunk2048, TG128, cache0, warmups0/repetitions1. Compare with saved same-host BM256/BN64 control. The 16K sample did not improve PP/TG; this point checks whether long-context expert occupancy changes that result. Output IDs are diagnostics only. No .157 use.",
+  "source": {
+    "tools/run-glm53-gpu-155.py": "ea61a0c37ff00aa0094a44e38a20c26deb2a8f062a7df896cc6c5d8e89e894cf",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    ".deps/glm53-mmq-candidate/CMakeCache.txt": "837857c5c7a396e5495ac6eed093482fdebadf92a3156cea1877262ae7245cab",
+    "cmake/glm53/CMakeLists.txt": "34dd44effd670ff5883deb06342ccfd0566cd725877848dde4fe6c2352d9aa8c",
+    "src/models/glm53/qwen_routed.hip.cpp": "39daf90d00e4cba7d934efb1b86f4207e63f5e6a456ba432e026f93ae9bb4ae7",
+    "src/models/glm53/qwen_routed_body.hip.inc": "199e80e089e3d041588df54b6a60c759e1fd7e24c21f8c35eea5685176d95b96",
+    "src/models/glm53/qwen_routed_layout.c": "7410dddbbbe2c0f25489de44c17c86d4db46ab64083e697f9028cff9f5ae13b2",
+    "src/models/glm53/qwen_routed_internal.h": "b25f94da6c0d0f9c94f4fc66a3acf1f2818e6014170c2d39f78bab4f7c336c29"
+  }
+}

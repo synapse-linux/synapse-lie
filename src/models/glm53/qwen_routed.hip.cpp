@@ -12,6 +12,9 @@
 #ifndef LIE_GLM53_IQ2_PAIR_BM256
 #define LIE_GLM53_IQ2_PAIR_BM256 0
 #endif
+#ifndef LIE_GLM53_IQ2_PAIR_ADAPTIVE
+#define LIE_GLM53_IQ2_PAIR_ADAPTIVE 0
+#endif
 #ifndef LIE_GLM53_Q2_DOWN_BM256
 #define LIE_GLM53_Q2_DOWN_BM256 0
 #endif
@@ -37,13 +40,25 @@ __device__ __forceinline__ float SiluF(float x) {return x*SigmoidF(x);}
  * before numerical work. A single device scan avoids a host count wait. */
 __global__ void compact_bounds(const int32_t *bounds,int32_t *padded,
     int32_t *pair,int32_t *down,uint32_t experts,uint32_t pair_rows,uint32_t down_rows) {
+#if LIE_GLM53_IQ2_PAIR_ADAPTIVE
+    (void)pair_rows;
+#endif
     if(threadIdx.x)return;
     int32_t start=0;uint32_t pi=0,di=0;
     for(uint32_t e=0;e<experts;++e) {
         const uint32_t rows=uint32_t(bounds[e+1]-bounds[e]);
         const uint32_t n=(rows+15u)/16u*16u;
         padded[e]=start;start+=int32_t(n);
+#if LIE_GLM53_IQ2_PAIR_ADAPTIVE
+        const uint32_t n64=(n+63u)/64u;
+        const uint32_t n80=(n+79u)/80u;
+        const bool use80=n80<n64;
+        const uint32_t tile_rows=use80?80u:64u;
+        for(uint32_t j=0;j<(n+tile_rows-1)/tile_rows;++j)
+            pair[pi++]=int32_t(e|(j<<16)|(use80?0x8000u:0u));
+#else
         for(uint32_t j=0;j<(n+pair_rows-1)/pair_rows;++j)pair[pi++]=int32_t(e|(j<<16));
+#endif
         for(uint32_t j=0;j<(n+down_rows-1)/down_rows;++j)down[di++]=int32_t(e|(j<<16));
     }
     padded[experts]=start;
@@ -143,6 +158,9 @@ extern "C" int lie_glm53_qwen_routed_projections_launch(void *opaque,
     for(unsigned i=0;i<2;++i) {
         if(p.pair_tile==16)separate<16>(stream,p,w[i],prepared,out[i]);
         else if(p.pair_tile==48)separate<48>(stream,p,w[i],prepared,out[i]);
+#if LIE_GLM53_IQ2_PAIR_ADAPTIVE
+        else if(p.pair_tile==64)separate<80>(stream,p,w[i],prepared,out[i]);
+#endif
 #if LIE_GLM53_IQ2_PAIR80
         else if(p.pair_tile==80)separate<80>(stream,p,w[i],prepared,out[i]);
 #endif
@@ -177,6 +195,9 @@ extern "C" int lie_glm53_qwen_routed_launch(void *opaque,const lie_glm53_routed_
     if(rc!=hipSuccess)return int(rc);
     if(p.pair_tile==16)pair<16>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
     else if(p.pair_tile==48)pair<48>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+#if LIE_GLM53_IQ2_PAIR_ADAPTIVE
+    else if(p.pair_tile==64)pair<80>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
+#endif
 #if LIE_GLM53_IQ2_PAIR80
     else if(p.pair_tile==80)pair<80>(stream,p,gate,up,half_input,pt,bounds,tokens,slots,mid);
 #endif

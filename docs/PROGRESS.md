@@ -9468,3 +9468,22 @@ MTP with KDA fusion disabled, then compose only measured contributors.
 
 Plans, exact IDs, raw one-shot samples, build provenance and closure hashes:
 [`glm53-kda-fused-prep-155-20261010-r1-results.json`](../config/glm53-kda-fused-prep-155-20261010-r1-results.json).
+
+## GLM IQ2 adaptive expert-tile screen — 2026-10-10 UTC
+
+Added an opt-in device-side descriptor policy that chooses IQ2 BN64/BN80 per
+expert from compacted row counts while keeping one BM256/BN80 kernel launch
+and avoiding host count readback. The two canonical `.155` C1 observations
+remain mixed: PP/TG change by −18.04%/−4.47% at16K and −1.54%/+16.41% at128K;
+total request time changes by −3.61% and +1.96%, respectively. The candidate
+is available but default OFF. Its TG changes are not attributed to the
+prefill-only selector. Output IDs match at16K and differ at128K; neither result
+is a task-quality decision. Both runs and independent closures completed, the
+KFD is empty, and the original lease is free. No `.157` use occurred.
+
+The universal BN80 kernel retains BN80-sized LDS for BN64 descriptors, so the
+selector does not recover the narrow kernel's resource footprint. The next
+source audit moves to original-Q8 W8A8 prefill tile/staging code, beginning
+with the existing BK4 variant and the two frequent shapes. The
+[IQ2 screen record](../config/glm53-iq2-adaptive-155-20261010-r1-results.json)
+contains the exact plans, rates and closure hashes.

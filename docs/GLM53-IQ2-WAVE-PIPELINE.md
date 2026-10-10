@@ -99,11 +99,27 @@ diagnostic only.
 Keep `PAIR80` experimental and default OFF. The corrected path is context
 sensitive in the two one-shot samples, but BM256/BN80 has the same per-chunk
 geometry at both points; total context is not yet a direct kernel dispatch
-input. The next source candidate is per-expert tile choice from device-side
-compact bounds; Kyojin's CPU-visible expert histogram cannot be copied directly
-without adding a host readback to LIE. Build occupancy partitions on the
-device, keep decode on its short-token geometry, and expose context routing
-explicitly before selecting the long-context candidate.
+input.
+
+The first device-side per-expert tile selector is now implemented as a separate
+`LIE_GLM53_IQ2_PAIR_ADAPTIVE` option, also default OFF. It assigns BN80 only
+when that reduces the number of expert CTAs and consumes both widths through a
+single BM256/BN80 kernel, with no host count readback. The matched one-shot
+screen does not show a stable improvement: at16K PP/TG are −18.04%/−4.47% and
+total time is −3.61%; at128K PP is −1.54%, TG is +16.41% and total time is
+1.96% slower. Decode-rate shifts are observed only; this prefill selector does
+not alter decode dispatch. Output IDs match at16K and differ at128K, as a
+diagnostic only. Keep the implementation available, but do not select it in
+the default profile. The 128K sample does not recover the fixed BN80 PP gain.
+Exact plans, timings and strong closures are in the
+[adaptive comparison record](../config/glm53-iq2-adaptive-155-20261010-r1-results.json).
+
+The next source priority is the original-Q8 W8A8 prefill schedule on the two
+frequent shapes, beginning with an audit of existing wide-tile and BK4
+variants. Q8 already uses native integer WMMA, so the candidate must reduce
+repeated packed-weight/activation delivery or produce a measured tile-shape
+gain; changing arithmetic libraries or retuning tiles without source evidence
+does not meet this bar. Keep decode on its independent short-token policy.
 
 The exact plans, relabelled earlier samples, corrected source hash, timings,
 pre-admission sandbox failure and strong closures are in the

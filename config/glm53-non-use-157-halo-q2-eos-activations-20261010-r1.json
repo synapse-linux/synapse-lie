@@ -1,0 +1,11 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-non-use-157.v1",
+  "declaration": "EXACT NON USE .157 for halo-q2-eos-activations-20261010-r1 ONLY. Frozen manifest SHA256 ba1fdd35a59a1e0f7445dca444dca44d065c5eafc8929b2744e91fa4acc1aff0. Owner role: isolated Synapse LIE GLM-5.3-Flash Q2 process on .155, thread 01a1173b-a1f8-7012-a112-37039d798596; I do not speak for root/Q2 main or Point. I have no .157 stage, job, GPU client, FD, lease, waiter, reservation or conflicting window. I will not use .157 during this EOS diagnostic window, including remote stage, two C1 activation arms, collection/hash, independent review, owned process/group/container strong closure, custody/release of five original FDs, external keeper retirement and three final notices. This declaration applies only to r1 and grants no future window. Prior EOS diagnostic strong closure SHA256 554a99395cc760b733529f7947337061965485a77382e1a8e8d023292b7d270a and release SHA256 9b901cab2b3cd95ff048da1ec1664cb0af370f381b5fff5716d39c1f7a599133 acknowledged.",
+  "plan_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/evidence/halo-q2-eos-activations-20261010-r1/manifest.json",
+  "plan_sha256": "ba1fdd35a59a1e0f7445dca444dca44d065c5eafc8929b2744e91fa4acc1aff0",
+  "owner_thread": "01a1173b-a1f8-7012-a112-37039d798596",
+  "owner_role": "isolated Synapse LIE GLM-5.3-Flash Q2 process on .155",
+  "scope": "halo-q2-eos-activations-20261010-r1 only",
+  "no_future_grant": true
+}

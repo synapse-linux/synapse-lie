@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 #include "qwen_routed_internal.h"
 #include <stdio.h>
+#ifndef LIE_GLM53_IQ2_PAIR_ADAPTIVE
+#define LIE_GLM53_IQ2_PAIR_ADAPTIVE 0
+#endif
 
 static size_t reserve(size_t *cursor,size_t bytes) {
     const size_t offset=(*cursor+255u)&~(size_t)255u;
@@ -18,7 +21,9 @@ lie_status lie_glm53_routed_plan_make(uint32_t t,uint32_t h,uint32_t f,
     p.tokens=t;p.hidden=h;p.ff=f;p.experts=e;p.slots=s;p.assignments=t*s;
     p.compact_rows=p.assignments+15*e;
     p.down_tile=p.assignments>=16*e?48:16;
-#if LIE_GLM53_IQ2_PAIR80
+#if LIE_GLM53_IQ2_PAIR_ADAPTIVE
+    const uint32_t wide_pair_tile=64;
+#elif LIE_GLM53_IQ2_PAIR80
     const uint32_t wide_pair_tile=80;
 #else
     const uint32_t wide_pair_tile=64;

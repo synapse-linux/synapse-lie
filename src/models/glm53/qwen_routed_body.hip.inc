@@ -188,12 +188,18 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
 
   const std::int32_t tile = tiles[blockIdx.y];
   if (tile < 0) return;  // Bounded device-built list; no host count transfer.
-  const int expert = tile & 0xFFFF;
-  const int t_local = (tile >> 16) * BN;
+  constexpr bool kAdaptivePair =
+      LIE_GLM53_IQ2_PAIR_ADAPTIVE && kIQ2 && BN == 80;
+  const bool use_wide_task = kAdaptivePair && (tile & 0x8000);
+  const int task_rows = kAdaptivePair ? (use_wide_task ? 80 : 64) : BN;
+  const int expert = tile & (kAdaptivePair ? 0x7FFF : 0xFFFF);
+  const int t_local = (tile >> 16) * task_rows;
   const int bucket_begin = pad_bounds[expert];
   const int bucket_rows = pad_bounds[expert + 1] - bucket_begin;
-  const int live_tok_tiles =
+  int live_tok_tiles =
       std::min(kTokTiles, (bucket_rows - t_local + 15) / 16);
+  if constexpr (kAdaptivePair)
+    live_tok_tiles = std::min(live_tok_tiles, task_rows / 16);
   const int num_kb = static_cast<int>(k / 32);
   const int m_i = static_cast<int>(m);
   const std::size_t row_bytes = RoutedF16RowBytes<kType>(k);
@@ -269,7 +275,8 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
     const int t = chunk / (BK * 4);
     const int sub = chunk % (BK * 4);
     const int c_row = t_local + t;
-    const std::int32_t src = (chunk < kActChunks && c_row < bucket_rows)
+    const std::int32_t src = (chunk < kActChunks && t < task_rows &&
+                              c_row < bucket_rows)
                                  ? rows_in[bucket_begin + c_row]
                                  : -1;
     a_src[i] = src >= 0 ? x + (static_cast<std::size_t>(src) * k) + (sub * 8)
@@ -848,6 +855,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
     float* base = reinterpret_cast<float*>(lds);
 #pragma unroll
     for (int j = 0; j < kTokTiles; ++j) {
+      if (j >= live_tok_tiles) continue;
 #pragma unroll
       for (int u = 0; u < kWaveRowTiles; ++u) {
         float* scratch = base + (u * projection_row_tiles + wave_id) * plane;

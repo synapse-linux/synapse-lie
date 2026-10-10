@@ -381,10 +381,17 @@ After correcting the dispatcher, matched one-shot samples show BM256/BN80 at
 16K with PP−10.16%/TG−4.15%, and at128K with PP+9.09%/TG+15.20%. The output
 differs at128K; first-token/total timings also move against phase rates at16K.
 Keep BN80 experimental/default OFF. Both contexts use the same 2048-row chunk,
-so explicit context or per-expert dispatch is needed to select the path. Next,
-prototype device-side per-expert occupancy partitions without host count
-readback, with decode retaining its short-token route. Details and receipts are
-in the [IQ2 tile comparison](GLM53-IQ2-WAVE-PIPELINE.md).
+so explicit context or per-expert dispatch is needed to select the path. The
+device-side per-expert prototype is now measured at16K and128K without host
+count readback; its mixed PP/TG/total results do not support promotion. The
+universal BN80 kernel retains wide LDS for narrow descriptors, which is the
+first concrete cost to remove if this policy is revisited. Details and
+receipts are in the [IQ2 tile comparison](GLM53-IQ2-WAVE-PIPELINE.md).
+
+Next source work moves to the original-Q8 dense I8 path: screen the already
+implemented BK4 stage on K16384/M4096, keeping its Q8_0/Q8_1 arithmetic and
+decode dispatch unchanged. Require build provenance and compare against a
+same-profile control before claiming a model gain.
 
 Q2 down also uses a BM128 output kernel, but it is a single Q2_K matrix that
 writes the expert hidden-width result rather than a paired projection. Treat
