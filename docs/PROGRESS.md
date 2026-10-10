@@ -8998,3 +8998,18 @@ the candidate has no 256K model result. All commands exited 0, independent
 review and strong closures passed, KFD is empty and the original lease is
 free. .157 was not used. The option remains experimental and default OFF.
 [Complete result and evidence](GLM53-INDEX-DPP-CAP256-155.md).
+
+## GLM Kyojin port: block-16 KDA connected — 2026-10-10 UTC
+
+Ported Kyojin's block-16 triangular inverse into the existing GLM chunk-KDA
+prefill operator and measured it with the original antirez Q2 weights on
+.155. Against same-host, same-input matrix+IQ2 controls, prefill rises from
+274.63 to 286.35 tok/s at 16K (+4.27%) and from 240.60 to 265.32 tok/s at
+128K (+10.28%). Total time falls 2.07%/8.88%; TG changes −6.79%/−2.56% in
+these single samples. Decode dispatch is unchanged. Greedy output differs at
+positions 19/47; task quality is unassessed and this diagnostic did not block
+the performance run. Full C1 timings, raw samples, exact build options and
+strong closure receipts are retained in the
+[KDA result record](../config/glm53-kda-block16-155-20261010-r1-results.json).
+The next port is Kyojin's two-output-tile routed MoE schedule adapted to the
+original IQ2/Q2 weight readers. `.157` remains under exact Q2 r9 NON USE.

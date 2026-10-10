@@ -23,9 +23,39 @@ These are the completed `.157` single-sample comparisons: identical physical
 IDs, original weights, C1, full 2048-token chunks, TG128 and cache off. The
 current candidate is executable SHA256
 `7920241125382e8119a75627a4d0c458d288a22c0241571ac4e981257520d1f3`.
-It becomes the saved performance reference for new imports; its earlier
-parent and all timings remain available. No reference rebuild is required.
+It remains the `.157` target reference. The new `.155` KDA candidate below is
+the same-host porting checkpoint for the next imports. Its earlier parent and
+all timings remain available; no reference rebuild is required.
 [Exact results](../config/glm53-matrix-iq2-157-20261010-r1-results.json).
+
+## First conversion result: block-16 KDA
+
+The first new source milestone is connected and measured on `.155`, using the
+original Q2 GGUF and the same saved matrix+IQ2 binary and physical IDs at each
+context. The candidate enables `LIE_GLM53_KYOJIN_KDA` and
+`LIE_GLM53_KDA_BLOCK_INVERSE`; this dispatch runs only in prefill chunks of at
+least 512 tokens. The decode route remains unchanged. Each row is one complete
+C1 run with chunk 2048, TG128 and cache off.
+
+| Context | Saved PP | KDA PP | PP change | Saved TG | KDA TG | TG change | KDA total time | Total change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 16K | 274.63 | 286.35 | +4.27% | 10.30 | 9.60 | −6.79% | 78.65 s | −2.07% |
+| 128K | 240.60 | 265.32 | +10.28% | 8.23 | 8.02 | −2.56% | 517.92 s | −8.88% |
+
+The 128K result supports retaining this prefill path for the next composite:
+its PP gain is larger at context, and total time fell by 50.50 seconds in this
+single sample. The two samples are not statistical qualification, and task
+quality was not assessed. The first different greedy token was position 19 at
+16K and 47 at 128K; this is retained as a diagnostic, not a performance veto.
+The executable, build flags, full raw outputs, timing derivations, release and
+independent strong-closure receipts are in the
+[KDA result record](../config/glm53-kda-block16-155-20261010-r1-results.json).
+
+The first attempted runner invocation exited 1 before inference because the
+isolated shell had no `/dev/kfd` or `/dev/dri` nodes. That failure is retained.
+The `.155` runner now checks both accessible device nodes before it acquires
+the workload lease; the successful runs used the host execution path. `.157`
+was not used.
 
 The published Kyojin series reports PP 634/637/613/589 tok/s at
 8K/32K/64K/128K and speculative TG around 30–32 tok/s. These describe the
@@ -40,14 +70,14 @@ separate. [Source and measurement comparison](GLM53-LIE-KYOJIN-COMPARISON.md).
 | --- | --- | --- |
 | BF16 and F32 router matrices | Matrix paths enabled for prefill; decode uses its existing entries | Preserve these imports in one reproducible candidate profile; select dense tiles by the actual original-weight shapes. |
 | IQ2 gate/up and Q2 down | Compact GPU expert groups, paired IQ2, compact prefetch and activation double buffering connected | Kyojin's two output tiles per wave and complete producer/consumer layout are not ported. |
-| Kyojin chunk KDA | Source exists, but **disabled in the measured candidate** | Connect it, finish diagonal preparation and blocked solve, and reconcile native recurrence resources. |
+| Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point | Keep it in the composite while importing the native MoE schedule; retain the separate decode route and measure both rates. |
 | DSA attention | Dense first-block path and sparse two-pass QK/PV with shared values connected | Finish the larger score tile and bounded score/top-k pipeline; retain a separate short-query decode implementation. |
 | Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected | Adapt useful shape, load and multi-projection policies; no missing basic ROCm arithmetic API. |
 | mHC / residual operations | Owned graph and decode numerical ports connected | Fold only remaining demonstrated adjacent work while preserving the original weights and phase policy. |
 | GLM MTP | Original embedded layer 45 is catalogued; provider entries return `LIE_UNSUPPORTED` | Predictor, target verification, accepted-prefix state commit and benchmark integration remain to implement. |
 
-The KDA finding is verified from the **actual saved build and link commands**:
-the combined candidate uses the BF16/router session compiled with
+The starting KDA finding is verified from the **actual saved build and link
+commands**: the pre-KDA combined candidate uses the BF16/router session compiled with
 `-DLIE_GLM53_KYOJIN_KDA=0`. Its session object references
 `lie_glm53_gpu_kda_prefill`, not `lie_glm53_gpu_kda_chunk`.
 This is stronger evidence than the presence of a source file or a default
@@ -57,7 +87,7 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 
 | Order | Deliverable | Concrete source work | Completion evidence |
 | --- | --- | --- | --- |
-| 1 | **One reproducible composite profile, with chunk KDA connected** | Carry the current matrix/IQ2 flags and saved archives into an explicit build profile. Enable KDA only in eligible prefill calls. Reuse its existing port, then finish the 16-row diagonal/triangular preparation from Kyojin instead of keeping the serial inverse. Keep decode separate. | A retained executable/build receipt identifies every selected path; the original-model trace reaches the intended KDA body. Compare the new composite with the saved current reference. |
+| 1 | **One reproducible composite profile, with chunk KDA connected** | Carry the current matrix/IQ2 flags and saved archives into an explicit build profile. Enable KDA only in eligible prefill calls. Use the block-16 diagonal/triangular preparation and keep decode separate. | Measured at 16K and 128K against same-host, same-input saved controls. PP changes +4.27%/+10.28%; raw receipts retained. Single samples; task quality unassessed. |
 | 2 | **Complete native MoE tile reuse for original IQ2/Q2** | Adapt `mpw2` scheduling to two output tiles per wave. Change weight addressing, gate/up ownership and the epilogue together; share activation fragments and keep coalesced stores. Carry the useful schedule into the Q2 down shape where it reduces actual work. | A connected routed path over all 288 experts/top-8, both full chunks and real tails; whole-model PP/TG, not just a smaller code object. |
 | 3 | **Complete DSA prefill at 128K** | Port the query/key tile reuse and bounded score/top-k slab from `dsa_triton.py` and `mla_attn.py`; integrate scoring, selection and sparse attention as one stage. Reuse the existing QK/PV bodies where already equivalent. | Same 128K IDs and 64 full chunks, bounded scratch, complete PP/TG. Report score/selection work once for the completed bundle. |
 | 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination and short-row projection policy to original weights. Reuse native I8 Q8 readers and compare useful load/shape variants. Keep prefill and decode selection independent. | An explicit AR decode candidate measured against the saved AR reference, with no prefill regression forced by shared dispatch. |
@@ -158,8 +188,10 @@ chosen median. MTP has its own labelled series. Existing lifetime/parser
 tests still run when those components change; their results do not turn
 an arithmetic disagreement into a task-quality verdict.
 
-This roadmap performs no model run. `.157` is covered by GLM's scoped NON USE
-for the Q2 owner's current window; local source work continues on `.155`.
-The [machine-readable roadmap](../config/glm53-kyojin-port-roadmap.json)
-records source-to-LIE mappings, dependencies and the nonbinding diagnostic
-policy. Its stages are planned, not claims of completed imports or new rates.
+The block-16 KDA milestone is implemented and measured; the native MoE tile
+conversion is next. The KDA numbers remain single-sample performance evidence,
+not statistical qualification or a task-quality result. GLM declared exact
+NON USE of `.157` for Q2/main's `halo-original-core19-q2-full-20261010-r9`
+only; this grants no future access. The
+[machine-readable roadmap](../config/glm53-kyojin-port-roadmap.json) records
+source-to-LIE mappings, dependencies and the nonbinding diagnostic policy.

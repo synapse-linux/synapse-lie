@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import signal
+import stat
 import subprocess
 import time
 ROOT=Path(__file__).resolve().parents[1]
@@ -111,12 +112,18 @@ def main():
     def probe():
         boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip()
         assert boot==p['boot'],'Wrong .155 boot'
+        kfd=Path('/dev/kfd')
+        render_dir=Path('/dev/dri')
+        render_nodes=sorted(render_dir.glob('renderD*')) if render_dir.is_dir() else []
+        assert kfd.exists() and stat.S_ISCHR(kfd.stat().st_mode) and os.access(kfd,os.R_OK|os.W_OK), 'ROCm KFD device is absent or inaccessible'
+        accessible_render=[str(node) for node in render_nodes if node.is_char_device() and os.access(node,os.R_OK|os.W_OK)]
+        assert accessible_render, 'DRM render device is absent or inaccessible'
         owners=sorted(int(x) for x in os.listdir('/sys/class/kfd/kfd/proc'))
         temps=[]
         for d in Path('/sys/class/hwmon').glob('hwmon*'):
             if (d/'name').read_text().strip()=='k10temp':temps += [int(t.read_text())/1000 for t in d.glob('temp*_input')]
         assert temps and max(temps)<=p['cpu_limit_celsius'],('Thermal guard',temps)
-        return dict(at=now(),boot=boot,kfd_clients=owners,cpu_celsius=temps)
+        return dict(at=now(),boot=boot,kfd_device=str(kfd),render_devices=accessible_render,kfd_clients=owners,cpu_celsius=temps)
     pre=probe();save('preflight.json',pre);assert not pre['kfd_clients']
     for name,h in p['source'].items():assert digest(ROOT/name)==h,name
     for name,h in p.get('external_source',{}).items():assert digest(Path(name))==h,name

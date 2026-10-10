@@ -7,6 +7,9 @@
 #include <hip/hip_runtime.h>
 #include <cmath>
 #include <cstdint>
+#ifndef LIE_GLM53_KDA_BLOCK_INVERSE
+#define LIE_GLM53_KDA_BLOCK_INVERSE 0
+#endif
 namespace glm53_kda_chunk {
 #include "kda-inter-off.inc"
 #include "kda-fused.inc"
@@ -99,6 +102,55 @@ __global__ static void inverse(const float *lower,uint16_t *akk,unsigned heads,u
         akk[((size_t)(first+i)*heads+head)*64+j]=(uint16_t)f2bf(sum);
     }
 }
+/* Kyojin solves four 16-row diagonal blocks before composing the six lower
+ * blocks. Keep the existing F32 lower matrix and BF16 output representation;
+ * the opt-in changes only this prefill preparation body. */
+__global__ static void inverse_block16(const float *lower,uint16_t *akk,
+    unsigned heads,unsigned tokens) {
+    unsigned head=blockIdx.x,first=blockIdx.y*64,tid=threadIdx.x;
+    unsigned count=min(64u,tokens-first);
+    __shared__ float a[64][65],b[64][65],tmp[16][17];
+    for(unsigned at=tid;at<4096;at+=256) {
+        unsigned i=at/64,j=at%64;
+        a[i][j]=i<count?lower[((size_t)(first+i)*heads+head)*64+j]:0;
+        b[i][j]=0;
+    }
+    __syncthreads();
+    /* The four diagonal inverses are independent. */
+    for(unsigned row=0;row<16;++row) {
+        if(tid<64) {
+            unsigned block=tid/16,col=tid%16;
+            unsigned i=block*16+row,j=block*16+col;
+            float value=col==row?1.0f:col<row?-a[i][j]:0.0f;
+            if(col<row)
+                for(unsigned n=col+1;n<row;++n)
+                    value-=a[i][block*16+n]*b[block*16+n][j];
+            b[i][j]=value;
+        }
+        __syncthreads();
+    }
+    /* B_ij = -D_i * sum(A_ik * B_kj), preserving the block dependencies. */
+    unsigned row=tid/16,col=tid%16;
+    for(unsigned bi=1;bi<4;++bi) {
+        for(unsigned bj=0;bj<bi;++bj) {
+            float value=0;
+            for(unsigned bk=bj;bk<bi;++bk)
+                for(unsigned q=0;q<16;++q)
+                    value+=a[bi*16+row][bk*16+q]*b[bk*16+q][bj*16+col];
+            tmp[row][col]=-value;
+            __syncthreads();
+            value=0;
+            for(unsigned q=0;q<16;++q)
+                value+=b[bi*16+row][bi*16+q]*tmp[q][col];
+            b[bi*16+row][bj*16+col]=value;
+            __syncthreads();
+        }
+    }
+    for(unsigned at=tid;at<count*64;at+=256) {
+        unsigned i=at/64,j=at%64;
+        akk[((size_t)(first+i)*heads+head)*64+j]=(uint16_t)f2bf(b[i][j]);
+    }
+}
 __global__ static void transpose_state(float *out,const float *in,unsigned heads) {
     unsigned head=blockIdx.x,i=blockIdx.y*256+threadIdx.x;
     if(head<heads)out[(size_t)head*16384+(i%128)*128+i/128]=in[(size_t)head*16384+i];
@@ -153,7 +205,11 @@ extern "C" int lie_glm53_kda_chunk_launch(void *opaque,
      * across the six off-diagonal blocks. Heads are the fastest grid axis. */
     KERNEL(kda_inter_off_kernel,dim3(p.heads,chunks,1),dim3(256),q,k,g,beta,
         aqk,reinterpret_cast<float *>(o),1.0f,int(p.tokens),int(p.heads),int(p.heads));
+#if LIE_GLM53_KDA_BLOCK_INVERSE
+    KERNEL(inverse_block16,dim3(p.heads,chunks),dim3(256),reinterpret_cast<float *>(o),akk,p.heads,p.tokens);
+#else
     KERNEL(inverse,dim3(p.heads,chunks),dim3(64),reinterpret_cast<float *>(o),akk,p.heads,p.tokens);
+#endif
     KERNEL(transpose_state,dim3(p.heads,64),dim3(256),h,b[GLM_KDA_STATE],p.heads);
     KERNEL(kda_fused_h_o,dim3(p.heads),dim3(256),q,k,v,g,beta,akk,aqk,o,
         h,h,1.0f,int(p.tokens),int(p.heads),int(p.heads),nullptr,-1,nullptr,-1);

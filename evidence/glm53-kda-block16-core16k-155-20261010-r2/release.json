@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-kda-block16-core16k-155-20261010-r2",
+  "at": "2026-10-10T07:50:00.830844+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "64d76b9549db5636491e5b492574b95073ed182133caf00809f275bf4b1e4518"
+}

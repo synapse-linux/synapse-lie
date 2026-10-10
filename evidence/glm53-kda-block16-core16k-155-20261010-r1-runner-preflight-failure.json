@@ -1,0 +1,18 @@
+{
+  "schema": "synapse-lie.glm53-runner-preflight-failure.v1",
+  "run_id": "glm53-kda-block16-core16k-155-20261010-r1",
+  "attempt": 1,
+  "command": [
+    "python3",
+    "tools/run-glm53-gpu-155.py",
+    "--plan",
+    "config/glm53-kda-block16-core16k-155-20261010-r1-plan.json"
+  ],
+  "exit_code": 1,
+  "failure": "runner asserted output evidence directory must not already exist",
+  "traceback_location": "tools/run-glm53-gpu-155.py:106",
+  "gpu_preflight_started": false,
+  "gpu_command_started": false,
+  "lease_acquired": false,
+  "preserved_build_record": "evidence/glm53-kda-block16-core16k-155-20261010-r1-build.json"
+}

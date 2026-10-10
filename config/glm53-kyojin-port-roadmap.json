@@ -2,7 +2,7 @@
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
   "created_at": "2026-10-10T07:27:28.549666+00:00",
-  "status": "roadmap-recorded-implementation-pending",
+  "status": "kda-block16-measured-next-native-moe",
   "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
   "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
   "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
@@ -51,7 +51,7 @@
     {
       "id": "composite_kda",
       "order": 1,
-      "status": "planned",
+      "status": "measured-performance-single-sample",
       "phase": "prefill",
       "depends_on": [],
       "upstream": [
@@ -68,8 +68,14 @@
         "src/models/glm53/kda_chunk_layout.c"
       ],
       "deliverable": "Reproducible composite profile with prefill chunk KDA connected and completed blocked diagonal/inverse preparation.",
-      "present_state": "KDA source imported; measured candidate compiles its dispatch out.",
-      "measurement": "New composite versus saved current executable at fixed 16K; reachability witness and complete PP/TG."
+      "present_state": "Connected in original-Q2 prefill for chunks >=512 using the block-16 inverse. Separate decode remains unchanged. Same-host .155 C1 samples show PP +4.27% at 16K and +10.28% at 128K; TG changed -6.79% and -2.56%. Task quality unassessed.",
+      "measurement": "config/glm53-kda-block16-155-20261010-r1-results.json; one complete original-model C1 run at each context against same-host, same-input saved matrix+IQ2 controls; not statistical qualification.",
+      "evidence": [
+        "cmake/glm53/CMakeLists.txt",
+        "src/models/glm53/kda_chunk.hip.cpp",
+        "evidence/glm53-kda-block16-core16k-155-20261010-r1-build.json",
+        "config/glm53-kda-block16-155-20261010-r1-results.json"
+      ]
     },
     {
       "id": "native_moe",
@@ -202,9 +208,41 @@
   ],
   "source_audit": "evidence/glm53-kyojin-port-roadmap-r1/dispatch-audit.json",
   "coordination": {
-    "no_157_use": "halo-q2-corrections-qual-20261010-r1",
-    "gpu_window_started": false
+    "no_157_use": "halo-original-core19-q2-full-20261010-r9",
+    "no_157_use_declaration": "evidence/coordination/halo-original-core19-q2-full-20261010-r9-glm-exact-non-use.txt",
+    "performance_host": ".155",
+    "performance_runs": [
+      "glm53-kda-block16-core16k-155-20261010-r2",
+      "glm53-kda-block16-core128k-155-20261010-r1"
+    ],
+    "performance_windows_strongly_closed": true,
+    "future_157_grant": false
   },
-  "new_inference_code": false,
-  "new_gpu_result": false
+  "new_inference_code": true,
+  "new_gpu_result": true,
+  "latest_result": "config/glm53-kda-block16-155-20261010-r1-results.json",
+  "same_host_porting_checkpoint": {
+    "host": ".155",
+    "candidate_binary_sha256": "666d7fcb0f66f455d9e26a24c61c0716ddba40520ecaa4d7d4d724ad03ee4fc2",
+    "result": "config/glm53-kda-block16-155-20261010-r1-results.json",
+    "context_tokens": [
+      16384,
+      131072
+    ],
+    "pp_tokens_per_second": [
+      286.3494989414391,
+      265.3216855043081
+    ],
+    "tg_tokens_per_second": [
+      9.600782378556909,
+      8.020934072453251
+    ],
+    "chunk_tokens": 2048,
+    "concurrency": 1,
+    "tg_tokens": 128,
+    "cache_reuse": false,
+    "repetitions": 1,
+    "statistical_qualification": false,
+    "task_quality": "unassessed"
+  }
 }
