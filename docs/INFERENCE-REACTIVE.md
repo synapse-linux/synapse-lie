@@ -17,18 +17,16 @@ Existing native/original rates cannot isolate its cost or a language effect.
 The selected Python `sample_streams` performs a GPU-to-HOST result readback;
 its `MultiDecoder.round` then queues `forward.commit`, updates HOST positions
 and may start the next round on the same ordered CUDA queue. The native
-collective now updates HOST positions at commit enqueue, but waits for a
-separate post-commit completion before releasing the GDN cycle's table/count
-loans and admitting another round.
-This is a specific extra latency frontier to measure when the deferred matched
-campaign resumes. Removing it without preserving fault publication and loan
-retirement would break the reactive ownership contract; no speedup is claimed.
+collective now updates HOST positions at commit enqueue and may admit another
+round on that queue while a separate post-commit completion retains the old
+GDN cycle's table/count loans. The removed pre-round wait is a latency
+hypothesis for the deferred matched campaign; no speedup is claimed.
 The GDN-active path now avoids one duplicate four-byte status readback at each
 numerical and acceptance frontier: the GDN owner already copies and validates
 that same sticky status, while the completion bridge still records its event
 and signals its FD. Prompt-only/no-cycle work keeps its own readback. This is
-source-level removal of redundant transfer, not removal of the second frontier
-or a measured decode improvement.
+source-level removal of redundant transfer, not removal of the retained
+fault/completion result or a measured decode improvement.
 
 The selected collective now gives each GDN/PLE State window and its accepted
 prefix directly to the existing guarded CUDA shift body. This removes three
@@ -48,14 +46,11 @@ redundant prompt-only reactive frontier at source level; latency is unmeasured.
 
 For decode, the pinned Python round can queue its successor after submitting
 commit and advancing HOST State. The C collective now publishes HOST position
-and PLE history at that enqueue point, but waits for its second checked
-completion and GDN acceptance retirement before the next round starts.
-To preserve reactive fault handling while matching the original queueing,
-each outstanding round needs its own GDN ticket, pending table/count loans and
-fault result until the FD-driven retirement. The next round may then reuse the
-ordered CUDA stream without overwriting the prior round's ownership. This
-remains an implementation and measurement task; simply skipping the event is
-not a valid lifetime change.
+and PLE history at that enqueue point, then may start the next round on the
+same queue while retaining the earlier ticket, table/count loans and fault
+result until FD-driven retirement. This source change still needs current-
+build fault, cancellation, numerical and timing qualification; simply
+skipping the event would not preserve those lifetimes.
 
 The GDN cycle stores its mutable ticket, tables, counts, transient loans,
 event and status in one `lie_cuda_gdn_round` (`b1c8023e`). The pending core
@@ -68,10 +63,10 @@ settles that result; failure poisons dependent work. The shared owner now
 retains two cycle records (`98597923`), and the collective routes complete
 cohorts through them alternately (`993bde5a`). GDN acceptance now arms its
 own completion bridge, while an `epoll` FD aggregates both bridges' notice
-and watchdog FDs (`bb902005`). The collective still waits for acceptance
-before the next round. The remaining implementation must retain distinct
-cycle/completion tickets across a successor forward and retire each exactly
-once, including cancellation and fault paths.
+and watchdog FDs (`bb902005`). The collective retains the old acceptance
+ticket while the next cohort selects the other cycle (`95592392`), with no
+additional compute stream. Cancellation and fault paths must still be
+qualified, including exact retirement after a dependent forward.
 GPU performance and failure behavior remain unverified.
 
 ## Actual pending-model equality passes; C1 rates measured without causal isolation

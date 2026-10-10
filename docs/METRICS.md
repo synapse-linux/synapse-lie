@@ -4,11 +4,15 @@
 Shared GDN source admission (2026-10-10) now budgets two concurrent DEVICE
 round-table sets, two pinned cycle controls and three cached HOST table blocks
 per power-of-two size bin. These are planned upper bounds, not observed GPU
-allocations or throughput. The collective alternates complete rounds between
+allocations or throughput. The collective alternates successive rounds between
 two cycles and now accounts for two completion bridges. One Linux `epoll` FD
 aggregates their notice/watchdog FDs; this adds descriptors, not inference
 threads or a runtime throughput counter. Build and resource checks
 are deferred.
+Source-level acceptance now retains one old round's cycle/tables/status while
+the next round uses the other cycle. The two-table admission is therefore a
+possible concurrent ownership bound, not a measured peak or speedup. No new
+latency series is attributed until the deferred matched GPU comparison.
 
 The ModelOpt benchmark plan JSONL records `prefill_fp8` as `0` or `1` and
 `kv_bits` as external `16`, `8` or `4`. With FP8 selected, the estimated weight

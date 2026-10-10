@@ -273,8 +273,11 @@ lie_status lie_cuda_qwen_collective_sample_get(lie_cuda_qwen_collective *,const 
  * acceptance completion notices/watchdogs. Never read or close it directly. */
 int lie_cuda_qwen_collective_fd(const lie_cuda_qwen_collective *);
 /* Accepts the complete windows (AR); numerical prefixes for speculative MTP
- * are intentionally outside this entry. Commit is asynchronous. Continue step
- * until IDLE before reuse/reset/close. Failure poisons, never rolls back state. */
+ * are intentionally outside this entry. Commit is asynchronous. A GDN round
+ * can return in IDLE after its ordered commit is queued while its old GPU
+ * result/tables remain owned. step (including in IDLE), later owner calls and
+ * checked close retire that result; a successor uses the other cycle on the
+ * same queue. Failure poisons, never rolls back State. */
 lie_status lie_cuda_qwen_collective_accept(lie_cuda_qwen_collective *,lie_error *);
 typedef struct {
     uint32_t slot,rows,remaining_outputs,eos_count;

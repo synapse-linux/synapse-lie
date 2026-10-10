@@ -11,6 +11,12 @@ returns one pollable Linux `epoll` FD aggregating both bridges' notice and
 watchdog FDs. The function signature and public view layout are unchanged;
 the borrowed FD must be polled, not read by clients. Build and lifetime
 checks for this source increment are deferred.
+The collective's `accept`/sampled verification may return in IDLE after the
+ordered GDN commit is queued, before its GPU result retires. Its private
+queued ticket and tables remain owned; another cohort can begin on the other
+cycle. `step` also reaps an old result in IDLE, and every nonfailed owner entry
+checks it before more work. A later failure poisons the collective. This
+source-level sequencing is unbuilt and does not change public layouts.
 
 ModelOpt step ABI 5 (2026-10-09) adds `fault_series` for ordinary full-keep
 prompt chunks. `SINGLE` keeps the one-window completion contract. `FIRST` and
@@ -1723,9 +1729,10 @@ structure layouts or existing enum values. The opaque owner retains at most
 one unresolved accepted generation while its current phase may be IDLE or a
 successor cohort. A failed GPU result poisons that cohort and any dependent
 work. The selected GDN cycle calls these operations after ordered commit
-enqueue and at checked completion respectively; the collective still waits
-for completion before another round because its cycle/FD owner is singular.
-Source and fixture changes are not current-build GPU qualification.
+enqueue and at checked completion respectively. At that earlier checkpoint
+the collective still waited for completion because its cycle/FD owner was
+singular; the newer private dual-cycle path is described above. Source and
+fixture changes are not current-build GPU qualification.
 
 The additive [pending-row ABI1](PENDING-ROWS.md) has opaque shared-core and
 CUDA metadata owners, creator-thread tickets and copied/immutable HOST views.

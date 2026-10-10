@@ -73,9 +73,10 @@ charged by the group. Pinned admission includes private count/status controls
 and a conservative cache ceiling of three blocks per power-of-two bin through
 the maximum table size. Two separate cycle controls and two simultaneous
 DEVICE table sets are admitted for an old queued result and its successor.
-The collective now alternates complete rounds between the two cycle records,
-but waits for each acceptance before the next round. This is a resource bound
-and source ownership step, not overlap or a physical-fit result.
+The collective now alternates successive rounds between the two cycle records
+and may submit the next cohort while the old acceptance result remains owned.
+This is a resource bound and source ownership step, not measured overlap or a
+physical-fit result.
 The private event/status controls and bounded C17 packing metadata remain LIE
 auxiliary storage. Holds preserve all resources; close refuses active/ready
 frontiers before waiting and retains partial drain/free/unpin failures. Group

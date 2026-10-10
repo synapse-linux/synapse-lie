@@ -3,7 +3,7 @@
 
 ## Active 1:1 conversion roadmap — 2026-10-10
 
-Current checklist: **34 checked, 24 open**. Two checks expose previously
+Current checklist: **36 checked, 22 open**. Two checks expose previously
 committed benchmark-client control-flow fixes (`4e886be9`, `f686b78e`);
 the final-row, sampler, HC prompt-dispatch, router/MoE and text
 attention-preparation checks below are source reviews. The attention
@@ -12,15 +12,15 @@ comparison as well as source correspondence; it does not qualify the full
 model's mixed-request KV transitions.
 These do not change whole-engine parity acceptance.
 
-Latest checkbox update (`98597923`): the shared GDN owner now reserves two
-separate cycle records, each with its own HOST controls, event, binding,
-ticket and table loans, while sharing the fixed numerical Scratch and ordered
-CUDA stream. Source refinement `993bde5a` routes complete consecutive GDN
-rounds alternately through those records. Source refinement `bb902005`
-separates the GDN acceptance bridge from ordinary numerical/sampling
-completion and returns one `epoll` FD covering both notices/watchdogs. The
-collective still waits for checked retirement before another round, so
-overlap and speedup remain open.
+Latest checkbox update (`95592392`): the collective now publishes its
+accepted round after the ordered GDN commit/event is queued, retains that
+cycle's ticket, table loans and fault result, and permits the next cohort to
+use the other cycle on the same CUDA stream. GDN acceptance and the new
+numerical round have separate completion bridges, with one aggregate `epoll`
+FD. Only one prior acceptance may remain unsettled. This is unbuilt source
+control flow; current-build values, fault retirement and any speedup remain
+open. The preceding ownership steps (`98597923`, `993bde5a`, `bb902005`)
+provided the two records, selected routing and wake owners.
 The preceding queued-acceptance change (`d96f15aa`) publishes replay metadata
 before its earlier GPU result is settled.
 This status counts verified checklist items, not a percentage of whole-engine
@@ -31,6 +31,8 @@ runtime qualifications still open):
 
 | Commit | Checked item | Remaining gate |
 | --- | --- | --- |
+| `95592392` | Queue a successor using the other GDN cycle while one old acceptance remains unsettled | Source fault/cancellation retirement, current-build values and timing |
+| `95592392` | Keep old acceptance and new numerical completions independent behind one reactive FD | Current-build wake/fault lifecycle and measured benefit |
 | `98597923` | Reserve independent GDN successor-cycle controls and resource ceilings | Select it in the collective; independent FD/completion, fault handling and current-build values |
 | `d96f15aa` | Publish queued GDN replay prefix/parity while retaining one checked GPU result | Independent successor cycle/FD ownership, fault propagation and current-build values |
 | `c15ebf05` | Publish decode HOST State at accepted commit enqueue, once per round | Current-build values/faults; per-round GDN ownership to overlap the next round |
@@ -134,8 +136,8 @@ and the text frontend on their separate tracks.
   position, history and pending-kept rows immediately after a successful
   ordered GPU commit submission. `finish_commit` does not advance them twice.
   The second checked GDN acceptance completion still owns the tables, counts
-  and fault result, so the next round cannot start early. The HOST fixture
-  records COMMIT-stage State; current-build values, cancellation and
+  and fault result while the next round may begin on the ordered queue.
+  The historical HOST fixture records COMMIT-stage State; current-build values, cancellation and
   overlap/throughput remain unqualified.
 - [x] Publish frozen GDN replay prefix/parity for the ordered successor while
   retaining the prior commit's GPU fault and table loans. Pinned
@@ -145,10 +147,10 @@ and the text frontend on their separate tracks.
   generation ticket remains unsettled until `accept_poll` checks the GPU
   status and retires the loans. The core admits a successor with that
   tentative prefix, refuses a second acceptance until the first settles,
-  and poisons all dependent work on failure. The current collective still
-  waits for the old cycle/FD completion before starting the successor, so
-  concurrent round queueing, fault-path execution and numerical values are
-  open. Commit `d96f15aa` checks this source-level metadata boundary only.
+  and poisons all dependent work on failure. The collective now routes the
+  successor through a separate cycle (`95592392`); fault-path execution and
+  numerical values remain open. Commit `d96f15aa` checked only the earlier
+  source-level metadata boundary.
 - [x] Reserve a second GDN cycle with an independent ticket, HOST control,
   CUDA event, binding and round-table loans. Both cycles share the fixed
   numerical Scratch and the same ordered CUDA stream. The shared admission
@@ -158,16 +160,24 @@ and the text frontend on their separate tracks.
   completed rounds alternately through the two records (`993bde5a`), but it
   does not yet enqueue a successor while the previous result is unsettled.
   Commit `98597923` established the two records and their resource budget.
-- [ ] Select the free GDN cycle for the next cohort after queued acceptance,
+- [x] Select the free GDN cycle for the next cohort after queued acceptance,
   retain the earlier ticket and table loans until checked retirement, and
   prevent a second unsettled acceptance. Preserve original same-stream
-  ordering while the two rounds share fixed numerical Scratch.
-- [ ] Give each in-flight GDN round its own reactive completion ownership and
+  ordering while the two rounds share fixed numerical Scratch. Native
+  `lie_qcol_accept_prefix` now advances to IDLE after queuing the commit,
+  stores the prior cycle/ticket separately, and selects the alternate cycle
+  for the next cohort. The pending core rejects another queued acceptance
+  until the prior result settles; the collective also refuses it. Source
+  checkpoint `95592392`, unbuilt and without a numerical overlap witness.
+- [x] Give each in-flight GDN round its own reactive completion ownership and
   wake path; route forward, commit and polling through that round's selected
   cycle instead of the primary-cycle field. Keep the old FD valid until its
-  ticket is retired. Two bridges and one aggregate FD are reserved and
-  acceptance uses the second bridge (`bb902005`), but no second round can
-  start before the first acceptance retires yet.
+  ticket is retired. The prior acceptance retains `gdn_completion_ticket`
+  and its GDN cycle; the next forward uses the ordinary completion bridge
+  and the other cycle. Both notice/watchdog pairs feed one borrowed Linux
+  `epoll` FD. Every nonfailed owner entry and idle `step` poll the prior
+  result without a stream-wide wait. Source checkpoints `bb902005` and
+  `95592392`; wake/fault behavior remains untested in the current build.
 - [ ] Propagate an earlier GDN GPU failure into a dependent queued successor,
   then close and cancel both rounds without releasing shared Scratch, State,
   table or FD loans early. This source fault path precedes GPU fault tests.
@@ -483,33 +493,32 @@ and the text frontend on their separate tracks.
   identifies one remaining control-flow difference to isolate: pinned
   `MultiDecoder.round` can enter its next round after queuing
   `forward.commit` and advancing HOST State on the ordered CUDA queue. LIE
-  now advances HOST State at that enqueue point, but retains a second checked
-  GDN/FD completion before another round can borrow its selected cycle and
-  buffers. The extra per-round frontier is a latency hypothesis,
-  not an attributed measurement. Any change must retain the pending GDN
-  table/count loans, fault result and same-queue State ordering until GPU
-  completion; source parity alone cannot justify retiring them early. GDN-active
+  now advances HOST State at that enqueue point and can queue the next round
+  while the earlier GDN/FD result remains owned. The removed pre-round wait
+  is a latency hypothesis, not an attributed measurement. The pending GDN
+  table/count loans and fault result remain owned until GPU completion, and
+  State submissions stay on the same ordered queue. Source parity alone
+  cannot justify retiring those resources early. GDN-active
   rounds now avoid the duplicate sticky-status D2H copy at each completion,
   using the GDN owner's checked pinned result while retaining the bridge's
-  event/FD wake and the post-commit frontier. Current-build and timing effects
+  event/FD wake and the retained post-commit result. Current-build and timing effects
   remain unmeasured.
 
-For that decode frontier, the next implementation steps are explicit: retain
-each submitted round's GDN ticket, pending table/count loans and fault result
-independently of the next round's buffers; allow the next round to use the
-same CUDA queue while the previous commit is pending; then retire each round
-through the existing reactive completion/FD and prove cancellation and fault
+For that decode frontier, the current source retains the submitted round's
+GDN ticket, pending table/count loans and fault result independently of the
+next round's buffers, and allows the next round onto the same CUDA queue.
+The remaining gate is to prove cancellation and fault
 propagation. HOST publication at commit enqueue is complete. Removing the
-event alone would leave borrowed State and pending
-rows without a checked lifetime. These steps are still open and are not a
-measured explanation of the C1 decode gap. The GDN ticket, event, status,
+event alone would leave borrowed State and pending rows without a checked
+lifetime. The source change is not a measured explanation of the C1 decode
+gap. The GDN ticket, event, status,
 tables and transient loans now live in one `lie_cuda_gdn_round`; the core
 publishes the accepted replay metadata at ordered acceptance enqueue and
 settles its one outstanding GPU result later. Two cycle records exist and
-complete rounds use them alternately. GDN acceptance now uses a separate
-completion bridge and both bridges feed one aggregate FD, but the collective
-still waits before starting the next round. Successor selection before earlier
-retirement and ordered fault propagation remain required before overlap.
+successive GDN cohorts use them alternately. GDN acceptance uses a separate
+completion bridge and both bridges feed one aggregate FD. The collective now
+admits a successor before the old acceptance retires; ordered fault
+propagation, current-build values and measured overlap remain open.
 [Ownership detail](INFERENCE-REACTIVE.md).
 
 
