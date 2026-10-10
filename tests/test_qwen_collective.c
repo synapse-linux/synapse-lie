@@ -538,12 +538,12 @@ static void mtp_absorb_controls(void) {
         assert(stage_queries==1 && !stage_records && !p->completion_ticket.owner && completion_arms==arms && syncs==drains && trace_count==3 && heads==head_before+1+mixed);
         unsigned pending=queued;
         require(lie_cuda_qwen_collective_step(p,&e),&e);
-        assert(p->phase==LIE_QCOL_DEVICE && p->absorb_complete && p->prompt_committed && heads==head_before+1+mixed && queued>pending && syncs==drains);
+        assert(p->phase==LIE_QCOL_DEVICE && p->absorb_complete && p->prompt_committed && p->prompt_published && heads==head_before+1+mixed && queued>pending && syncs==drains);
         assert(stage_queries==2 && stage_records==1 && mtp_norms==2 && mtp_adds==1 && mtp_readouts==1 && mtp_mm_count==4 && !mtp_f32 && !mtp_selections);
         assert(p->absorb.rows==4 && p->absorb.segments[0].rows==2 && p->absorb.segments[1].at==2);
         assert(((int32_t*)p->absorb.b.tensors[LIE_QWB_IDS_HOST].data)[0]==11 && ((int32_t*)p->absorb.b.tensors[LIE_QWB_IDS_HOST].data)[3]==22);
         assert(((int32_t*)p->absorb.b.tensors[LIE_QWB_LAST_HOST].data)[0]==1 && ((int32_t*)p->absorb.b.tensors[LIE_QWB_LAST_HOST].data)[1]==3);
-        assert(!p->positions[a] && !p->mtp_positions[a] && !p->positions[b] && !p->mtp_positions[b]);
+        assert(p->positions[a]==2 && p->mtp_positions[a]==2 && p->positions[b]==3 && p->mtp_positions[b]==2 && p->positions[c]==1);
         int32_t *staged_ids=p->absorb.b.tensors[LIE_QWB_IDS_HOST].data,*staged_last=p->absorb.b.tensors[LIE_QWB_LAST_HOST].data;
         assert(clone_count==3 && source_count==2 && position_count==2);
         printf("{\"kind\":\"mtp-absorb-host\",\"kv_bits\":%u,\"mixed\":%u,\"tokens\":[%d,%d,%d,%d],\"last\":[%d,%d],\"sources\":[%u,%u],\"clones\":[%u,%u,%u],\"mtp_positions\":[%u,%u],\"events\":[",o.kv_bits,mixed,staged_ids[0],staged_ids[1],staged_ids[2],staged_ids[3],staged_last[0],staged_last[1],trace_sources[0],trace_sources[1],trace_clones[0],trace_clones[1],trace_clones[2],trace_positions[0],trace_positions[1]);

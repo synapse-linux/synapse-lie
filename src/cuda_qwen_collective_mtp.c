@@ -118,7 +118,7 @@ lie_status lie_qcol_absorb_finish(lie_cuda_qwen_collective *p,uint32_t *ready,li
     }
     TRY(lie_qcol_mtp_compute(p,b,1,0,e));
     /* Original set_mtp_len queues each device fill before the main commit.
-     * The checked first DEVICE frontier publishes its HOST counterpart. */
+     * The collective publishes its HOST counterpart at prompt commit enqueue. */
     for(uint32_t i=0;i<b->count;++i) {uint32_t slot=b->segments[i].slot;
         TRY(lie_qcol_fill(p->view.states[slot].mtp_pos,p->absorb_next[slot],4,p->stream,e));
     }

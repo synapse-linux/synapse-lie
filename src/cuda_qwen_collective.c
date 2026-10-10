@@ -399,7 +399,12 @@ static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
         uint32_t absorbed;TRY(lie_qcol_absorb_finish(p,&absorbed,e));if(!absorbed)return LIE_OK;
         /* MultiDecoder._absorb commits every prompt piece before _joined
          * samples its ending row, including the no-drafting text path. */
-        if(p->batch[1].count && !p->prompt_committed)TRY(lie_qcol_commit_prompt(p,e));
+        if(p->batch[1].count && !p->prompt_committed) {
+            TRY(lie_qcol_commit_prompt(p,e));
+            /* Patched forward.commit advances HOST metadata at enqueue.
+             * Sampling still waits for the checked DEVICE frontier below. */
+            publish_role(p,1);p->prompt_published=1;
+        }
         if(p->cycle_active)TRY(lie_cuda_gdn_cycle_seal(p->view.gdn.cycle,p->ticket,final_status(p),LIE_PENDING_EXECUTED,e));
         TRY(arm(p,e));p->phase=LIE_QCOL_DEVICE;return LIE_OK;
     }
@@ -410,11 +415,6 @@ static lie_status step(lie_cuda_qwen_collective *p,lie_error *e) {
         if(!p->cycle_active && *(uint32_t *)p->pinned.data)
             return fail(e,LIE_BACKEND_FAILED,"Collective numerical validation failed");
         if(p->phase==LIE_QCOL_COMMIT)return finish_commit(p,e);
-        /* The pinned _absorb publishes prompt State before _joined samples.
-         * This checked DEVICE frontier covers the already queued GPU commit. */
-        if(p->batch[1].count && p->prompt_committed && !p->prompt_published) {
-            publish_role(p,1);p->prompt_published=1;
-        }
         p->phase=LIE_QCOL_READY;return LIE_OK;
     }
     return LIE_OK;
