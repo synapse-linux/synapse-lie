@@ -244,6 +244,10 @@ lie_status lie_cuda_qwen_collective_prefetch(lie_cuda_qwen_collective *,const li
 lie_status lie_cuda_qwen_collective_step(lie_cuda_qwen_collective *,lie_error *);
 lie_status lie_cuda_qwen_collective_snapshot(lie_cuda_qwen_collective *,lie_cuda_qwen_collective_status *,lie_error *);
 lie_status lie_cuda_qwen_collective_prompt_failure_snapshot(lie_cuda_qwen_collective *,lie_cuda_qwen_collective_prompt_failure *,lie_error *);
+/* Before beginning another cohort, observe both previous staged-copy events.
+ * ready=0 changes no batch/State and never waits for the whole forward.
+ * The caller retains window inputs and retries after its reactive wake/poll. */
+lie_status lie_cuda_qwen_collective_stage_ready(lie_cuda_qwen_collective *,uint32_t *ready,lie_error *);
 /* READY logits use original absolute sampling positions, independent of
  * output ordinals. role0 is each DECODE row; role1 is each selected PREFILL
  * ending. Refusal preserves *position; no model mutation or device copy. */

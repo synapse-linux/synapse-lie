@@ -105,7 +105,17 @@ static int run_collective_host_trial(const struct bench_options *o,const struct 
             lie_prompt_policy_piece piece=pieces[j];
             future[j]=(lie_cuda_qwen_collective_window){piece.slot,1,piece.rows,piece.logits,ids+piece.start};
         }
-        uint64_t round_start=now_ns();COLLECT(lie_cuda_qwen_collective_begin_prefetched(*owner,windows,wn,future,fn,&error),"collective begin with original read-ahead");
+        uint64_t round_start=now_ns();
+        for(;;) {
+            uint32_t staging_ready=0;
+            COLLECT(lie_cuda_qwen_collective_stage_ready(*owner,&staging_ready,&error),"collective pinned staging frontier");
+            if(staging_ready)break;
+            if(interrupted || now_ns()-start>(uint64_t)o->timeout*1000000000){status=interrupted?130:124;goto done;}
+            struct pollfd fds[2]={{lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0},{lie_cuda_qwen_collective_fd(*owner),POLLIN,0}};
+            if(wait_for(fds,2,10)<0){status=3;goto done;}
+            lie_wake_events events;COLLECT(lie_wake_drain(notice,&events,&error),"collective staging wake");
+        }
+        COLLECT(lie_cuda_qwen_collective_begin_prefetched(*owner,windows,wn,future,fn,&error),"collective begin with original read-ahead");
         lie_cuda_qwen_collective_prompt_failure prompt_failure={0};
         for(;;) {
             COLLECT(lie_cuda_qwen_collective_step(*owner,&error),"collective forward");COLLECT(lie_cuda_qwen_collective_snapshot(*owner,&snapshot,&error),"collective progress");

@@ -103,7 +103,8 @@ static lie_status original_warm_drive(lie_cuda_qwen_collective *p,lie_wake *noti
         if(interrupted || now_ns()>deadline){if(e)snprintf(e->message,sizeof(e->message),"Original warm deadline or interruption");return LIE_CANCELLED;}
         uint32_t done;lie_status r=lie_cuda_qwen_warm_step(p,now_ns(),&done,e);if(r!=LIE_OK || done)return r;
         lie_cuda_qwen_warm_status s;r=lie_cuda_qwen_warm_snapshot(p,&s,e);if(r!=LIE_OK)return r;
-        if(s.collective_phase==LIE_QCOL_IO || s.collective_phase==LIE_QCOL_DEVICE || s.collective_phase==LIE_QCOL_COMMIT ||
+        if(s.phase==LIE_QWARM_FILL || s.phase==LIE_QWARM_DECODE ||
+           s.collective_phase==LIE_QCOL_IO || s.collective_phase==LIE_QCOL_DEVICE || s.collective_phase==LIE_QCOL_COMMIT ||
            s.collective_phase==LIE_QCOL_SAMPLING || s.collective_phase==LIE_QCOL_DRAFT_DEVICE) {
             struct pollfd fds[2]={{lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0},{lie_cuda_qwen_collective_fd(p),POLLIN,0}};
             if(wait_for(fds,2,10)<0)return LIE_BACKEND_FAILED;
@@ -294,6 +295,15 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
         ORIGINAL(lie_cuda_qwen_collective_prompt_forecast(*owner,pieces,BENCH_USERS,&fn,&error),"original read-ahead forecast");
         for(uint32_t j=0;j<fn;++j)future[j]=(lie_cuda_qwen_collective_window){pieces[j].slot,1,pieces[j].rows,pieces[j].logits,ids+pieces[j].start};
         uint64_t round_start=now_ns();
+        for(;;) {
+            uint32_t staging_ready=0;
+            ORIGINAL(lie_cuda_qwen_collective_stage_ready(*owner,&staging_ready,&error),"original pinned staging frontier");
+            if(staging_ready)break;
+            if(interrupted || now_ns()>b->deadline){status=interrupted?130:124;goto done;}
+            struct pollfd fds[2]={{lie_wake_fd(notice,LIE_WAKE_NOTICE),POLLIN,0},{lie_cuda_qwen_collective_fd(*owner),POLLIN,0}};
+            if(wait_for(fds,2,10)<0){status=3;goto done;}
+            lie_wake_events events;ORIGINAL(lie_wake_drain(notice,&events,&error),"original staging wake");
+        }
         if(o->draft)ORIGINAL(lie_cuda_qwen_collective_begin_absorbing(*owner,windows,wn,future,fn,absorb,an,&error),"original prompt MTP absorption");
         else ORIGINAL(lie_cuda_qwen_collective_begin_prefetched(*owner,windows,wn,future,fn,&error),"original collective read-ahead");
         ORIGINAL(original_drive(*owner,b,notice,0,LIE_QCOL_READY,&error),"original collective forward");

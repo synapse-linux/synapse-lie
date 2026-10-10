@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Isolated OpenAI reactive API increment
 
+## Collective pinned staging reuse boundary — 2026-10-10
+
+Pinned `forward.py::stage` waits for its preceding `Buffers.staged` event
+before overwriting HOST token/PLE/last staging. The collective previously
+copied new token IDs into those same HOST buffers at `begin`, even when an
+earlier accepted GDN commit had returned idle before the GPU reached its
+staging event. The C17 owner now queries both role events before mutation,
+refuses a pending reuse, and exposes nonblocking staging readiness. Both
+benchmark clients and the synthetic warmup wait/retry at that frontier. The
+[source ledger](STAGING-LIFETIME-SOURCE.md) records the exact boundary.
+
+The corresponding prompt-preparation source substep is checked in the
+[source-conversion gate](SOURCE-CONVERSION-GATE.md). Read-ahead ordering,
+remaining prompt preparation, full 1:1 import and runtime acceptance are
+open. **No build or test was run** under the owner's conversion freeze.
+
 ## Selected prompt PLE HOST failure recovery — 2026-10-10
 
 The pinned `MultiDecoder` fails all selected prompt pieces on a HOST

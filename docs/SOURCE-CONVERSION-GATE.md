@@ -38,6 +38,13 @@ recorded. Update `ALGORITHM-PARITY.md` and `PROGRESS.md` whenever a box changes.
 - [ ] Prompt preparation: map original read-ahead, per-segment SSD PLE gathers,
   HOST plane fills, DEVICE copies, IDs upload, cuts and ending-row selection
   to the native mixed and prompt-only paths; correct source mismatches.
+  - [x] Before a new cohort overwrites pinned token/PLE/last staging, observe
+    the prior decode and prompt staging events. The C17 owner now refuses
+    `begin` without mutation while either copy is pending; benchmark clients
+    and warmup retry through the reactive wait. Source-only
+    [lifetime ledger](STAGING-LIFETIME-SOURCE.md); unbuilt and untested.
+  - [ ] Align read-ahead submission relative to the staging frontier, and
+    finish the segment, plane, cut and ending-row operation ledger.
 - [ ] GDN: map decode chain/replay and prompt cuts, intermediate precision,
   bank/snapshot order and queued successor to native kernels and State
   publication; correct source mismatches.

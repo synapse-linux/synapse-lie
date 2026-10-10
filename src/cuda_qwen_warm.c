@@ -133,6 +133,7 @@ static lie_status progress(lie_cuda_qwen_collective *p,uint64_t now,lie_error *e
     switch(w->status.phase) {
     case LIE_QWARM_FILL:
         if(!w->admission_timed){TRY(lie_stream_prefill(w->request,(double)now/1e9-(double)w->status.started_ns/1e9,0,e));w->admission_timed=1;}
+        {uint32_t staging_ready=0;TRY(lie_cuda_qwen_collective_stage_ready(p,&staging_ready,e));if(!staging_ready)return LIE_OK;}
         w->prefill_started=now;return fill(p,e);
     case LIE_QWARM_FORWARD:
         if(p->phase!=LIE_QCOL_READY)return lie_cuda_qwen_collective_step(p,e);
@@ -156,7 +157,9 @@ static lie_status progress(lie_cuda_qwen_collective *p,uint64_t now,lie_error *e
             if(w->status.phase==LIE_QWARM_JOIN)w->status.phase=LIE_QWARM_DECODE;
             else {++w->status.decode_rounds;TRY(lie_cuda_qwen_collective_prompt_timed(p,now-w->decode_started,e));w->status.phase=LIE_QWARM_RETIRE;}
             return LIE_OK;}
-    case LIE_QWARM_DECODE:return decode(p,now,e);
+    case LIE_QWARM_DECODE:
+        {uint32_t staging_ready=0;TRY(lie_cuda_qwen_collective_stage_ready(p,&staging_ready,e));if(!staging_ready)return LIE_OK;}
+        return decode(p,now,e);
     case LIE_QWARM_RETIRE:return retire(p,now,e);
     case LIE_QWARM_DONE:return LIE_OK;
     default:return fail(e,LIE_BACKEND_FAILED,"Original warmup is poisoned");

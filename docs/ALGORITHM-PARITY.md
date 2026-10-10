@@ -12,6 +12,9 @@ The final-projection **source caller** box is now checked in the separate
 source-only checklist, with its [operation ledger](FINAL-PROJECTION-SOURCE.md).
 The selected no-MTP HOST PLE prompt-failure **source substep** is also checked
 in that checklist, with its [failure ledger](PROMPT-FAILURE-SOURCE-DELTA.md).
+The prompt-preparation pinned-staging lifetime **source substep** is checked
+with its [frontier ledger](STAGING-LIFETIME-SOURCE.md); read-ahead and the
+remainder of prompt preparation stay open.
 The code is unbuilt and untested under the conversion freeze; the complete
 failure-path source box and mixed 40/21 acceptance count remain open.
 The mixed 40/21 acceptance count is unchanged.

@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared collective Qwen executor
 
+The additive `lie_cuda_qwen_collective_stage_ready` observes both prior
+decode/prompt staging events. A new `begin` refuses without mutation while
+either prior copy may still read pinned IDs, PLE planes or ending rows. Clients
+retain their selected windows and retry via the existing reactive wake/poll;
+warmup likewise keeps its fill/decode phase. This matches the pinned staging
+buffer lifetime boundary without a blocking wait inside C17 inference.
+[Source correspondence and open read-ahead ordering](STAGING-LIFETIME-SOURCE.md).
+This source is unbuilt and untested under the conversion freeze.
+
 The selected no-MTP HOST PLE failure path now has two C17 reactive phases:
 `PROMPT_CANCEL` retires the current PLE loan and `PROMPT_DRAIN` waits for
 already submitted copies on the existing queue. The additive
