@@ -457,7 +457,10 @@ through the existing reactive completion/FD and prove cancellation and fault
 propagation. HOST publication at commit enqueue is complete. Removing the
 event alone would leave borrowed State and pending
 rows without a checked lifetime. These steps are still open and are not a
-measured explanation of the C1 decode gap.
+measured explanation of the C1 decode gap. The current owner audit identifies
+the exact `pending_rows` COMMITTING phase, single GDN event/status/table owner,
+and replay metadata dependency that the per-round record must replace before
+overlap is enabled. [Ownership detail](INFERENCE-REACTIVE.md).
 
 
 ## Confirmed patched MLX baseline and completion checklist — 2026-10-09

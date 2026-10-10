@@ -17,8 +17,9 @@ Existing native/original rates cannot isolate its cost or a language effect.
 The selected Python `sample_streams` performs a GPU-to-HOST result readback;
 its `MultiDecoder.round` then queues `forward.commit`, updates HOST positions
 and may start the next round on the same ordered CUDA queue. The native
-collective waits for a separate post-commit completion before `finish_commit`
-updates those positions and releases the GDN cycle's table/count loans.
+collective now updates HOST positions at commit enqueue, but waits for a
+separate post-commit completion before releasing the GDN cycle's table/count
+loans and admitting another round.
 This is a specific extra latency frontier to measure when the deferred matched
 campaign resumes. Removing it without preserving fault publication and loan
 retirement would break the reactive ownership contract; no speedup is claimed.
@@ -54,6 +55,24 @@ fault result until the FD-driven retirement. The next round may then reuse the
 ordered CUDA stream without overwriting the prior round's ownership. This
 remains an implementation and measurement task; simply skipping the event is
 not a valid lifetime change.
+
+The current C17 ownership points are concrete. `lie_pending_rows_prepare_accept`
+copies the accepted counts and enters `COMMITTING`; only
+`lie_pending_rows_finish_accept` publishes the next scratch parity and row
+bases. `lie_cuda_gdn_cycle_accept_seal` records into one event and pinned
+status word, while `accept_poll` retires that round's table loans and settles
+the same pending owner. The collective's next `lie_qcol_replay_prepare` reads
+that owner's accepted-row metadata. `lie_cuda_completion_arm` also records a
+bridge event and a notification host function on the compute queue. Calling
+the immediate `lie_pending_rows_accept` or merely setting the collective to
+IDLE at enqueue would expose unverified rows and reuse the single event,
+status and table owner. The next implementation must retain an immutable
+per-round acceptance record (ticket, counts, table loans, fault result and
+completion), publish the logical successor rows in queue order, allow the
+next forward to borrow independent round metadata, and poison all dependent
+rounds if an earlier result fails. FD retirement must release each record
+exactly once. This audit changes no runtime behavior or checklist mark; GPU
+performance and failure behavior remain unverified.
 
 ## Actual pending-model equality passes; C1 rates measured without causal isolation
 
