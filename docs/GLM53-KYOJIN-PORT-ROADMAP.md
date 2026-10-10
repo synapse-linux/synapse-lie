@@ -569,6 +569,16 @@ candidate as the composite. Strong closure on `.155` passed, KFD was empty,
 the original lease is free, and model stats did not change. `.157` was not
 used. [Plan, raw timeout, collection and closure](../config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json).
 
+A subsequent source audit of the exact candidate hash found that its direct
+WMMA top-k branch invoked the destructive radix selector twice per query slab.
+The first invocation marks selected score entries `-infinity`; the second
+therefore replaced the selected top-k with the next-ranked pools and added a
+second full selection pass. That defect is present in the timed executable, so
+its timeout remains valid for that binary but does not qualify the intended
+single-select slab design. The duplicate call is removed in the current source
+and fixed candidate build; the option stays out of the composed profile until
+the corrected candidate is screened.
+
 ## Connected source candidates awaiting device evaluation
 
 ### Prefill: fuse the KDA chunk preparation

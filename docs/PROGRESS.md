@@ -9654,3 +9654,25 @@ numeric fixture link and batch-layout CTest pass. The pair is staged locally
 for the next `.155` preflight, but that host still refuses SSH, so no GPU test
 or model request has run. Binary/cache hashes and the exact refused preflight
 are retained in [the build-pair audit](../evidence/glm53-hc-apply-fusion-build-pair-r1/build-audit.json).
+
+### DSA score-slab source correction — 2026-10-10
+
+Reviewing the exact timed score512 source SHA
+`df9dd1c60b3a1b20747eef7f5155ceba4996587ab34086368eead8e0bcdf0376` found a
+duplicate direct top-k call in `dsa_index_score_tiles`. The WMMA direct branch
+already selected once; control then fell through to another selector call.
+Because selection marks winners as `-infinity`, that second call returned the
+next-ranked pools and doubled selector work for each 512-query slab. The
+original 128K run remains a valid result for its saved defective binary, but
+does not measure the intended one-select design.
+
+The direct WMMA branch now defers its sole destructive selection to the
+common final selector site. A corrected HIP `synapse-lie-bench` candidate was
+built with the same score512 profile; its SHA256 is
+`9896d8d9e346817c202fbc44ed8dd852ea0a6ab2f5bafcfb2d5b0180053916d8`. The
+original executable was preserved at its historical path with its old hash,
+and also copied to the local evidence bundle. The generic `KyojinCandidate`
+profile keeps score512 disabled pending a corrected `.155` screen. No new GPU
+run occurred; the `.155` host was last confirmed to refuse SSH, and `.157` was
+not used. Source diff and executable hashes are in the local DSA correction
+audit.

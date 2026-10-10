@@ -220,9 +220,7 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
             origin,tile.score_stride,count,key_rows);
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
 #if LIE_GLM53_INDEX_WMMA_DIRECT_TOPK
-        s=index_select_batch_checked(g,&selected,b[GB_SCORES],origin,capacity,
-            count,false,false,static_cast<int>(tile.strategy),e);
-        if(s!=LIE_OK)return s;
+        /* Defer the one destructive selection to the common call below. */
 #else
         s=index_select_batch_checked(g,&selected,b[GB_SCORES],origin,capacity,
             count,false,true,static_cast<int>(tile.strategy),e);
@@ -257,6 +255,8 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
             origin,tile.score_stride);
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
 #endif
+        /* Sole destructive selector for direct/scalar paths; final refined
+         * selector when WMMA preview/refinement is enabled. */
         s=index_select_batch_checked(g,&selected,b[GB_SCORES],origin,capacity,
             count,false,false,static_cast<int>(tile.strategy),e);
         if(s!=LIE_OK)return s;
