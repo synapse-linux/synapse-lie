@@ -9874,3 +9874,14 @@ ON candidate reports 4096; the OFF build reports 2048. This enables a matched
 request, but none has run. No model or GPU execution, memory-fit proof or
 performance claim. Exact commands, binary SHA and failures are retained in
 [`evidence/glm53-kyojin-prefill-chunk4096-r1/build.json`](../evidence/glm53-kyojin-prefill-chunk4096-r1/build.json).
+
+The follow-up now wires the same chunk control into canonical
+`synapse-lie-bench --suite core`, which accepts the saved physical-ID input.
+Generated `core-bench.c` defaults to4096 and accepts2048/4096 in the candidate;
+the fallback defaults to2048 and rejects4096 before model access (exit2). Both
+candidate/fallback builds compile and link, and explicit 2048 build-info works
+for each. Frozen `.deps` source hashes remain unchanged. No model was loaded
+and no GPU test was performed. The next useful measurement is one matched
+128K/131,072-ID pair at capacity131,200, TG128, cache0, C1, which requires a
+new `.157` admission after Q2 closure.
+[`Canonical core runner evidence`](../evidence/glm53-lie-bench-core-chunk-control-r1/build.json).

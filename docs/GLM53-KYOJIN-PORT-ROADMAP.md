@@ -933,3 +933,29 @@ is no GPU execution, model output, memory-fit proof or performance result.
 Treat this as a compiled source import only. The exact build, binary hash,
 failed commands and limitations are in
 [`evidence/glm53-kyojin-prefill-chunk4096-r1/build.json`](../evidence/glm53-kyojin-prefill-chunk4096-r1/build.json).
+
+## Canonical core-suite control for the Kyojin chunk
+
+The first `--chunk 4096` wiring changed only the older direct runner, which
+cannot consume the frozen physical-ID file required for this comparison. The
+generated build-tree copy of pinned `core-bench.c` now has a profile-gated
+chunk maximum and profile-specific default. The `.deps` sources remain
+byte-identical: `core-bench.c` SHA256
+`061c5eeae854536076cfc61797e38cba79195a38a5eacd44628c7223d115211c` and
+`lie-bench.c` SHA256
+`6cd6dc9bf03bd60936c87f7ea398fb9f9f864961c1478ade1d610ee750412b93`.
+
+The candidate profile defaults to4096 and accepts2048/4096; the fallback
+defaults to2048 and rejects4096 at parsing (exit2, before model access). Both
+compile and link. Thus the canonical core runner can compare chunk sizes with
+the same model, physical IDs, provider and other flags. No GPU sample or
+memory-fit claim follows from parser/build checks.
+
+Next sample: one matched 128K pair using the frozen131,072-token IDs, capacity
+131,200, C1, TG128, warmups0, repetitions1 and cache RAM0. Compare chunk2048
+with4096 using the same candidate composition, collecting PP/TG, first-token,
+total-time and memory observations. Keep output-ID differences as diagnostics,
+not eligibility gates. The recent Q2 closure does not admit this GLM pair; it
+needs a fresh `.157` window.
+[`Core runner evidence`](../evidence/glm53-lie-bench-core-chunk-control-r1/build.json),
+[frozen 128K IDs](../evidence/glm53-existing-bench-input-131072-r1/physical-ids.json).

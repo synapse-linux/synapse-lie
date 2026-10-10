@@ -81,6 +81,20 @@ synapse-lie-bench --suite core --model ORIGINAL-GLM-Q2.gguf \
   --output NEW-JSONL --graphs NEW-GRAPH-DIRECTORY
 ```
 
+For GLM Kyojin chunk comparisons, the pinned `core-bench.c` is patched only
+in a generated build-tree copy. A candidate built with
+`LIE_GLM53_PREFILL_CHUNK4096=ON` defaults to4096 and accepts `--chunk 2048` or
+`--chunk 4096`. With the option OFF, default and maximum remain2048, so 4096
+fails before model access. The standard `--tokens-file` path is available in
+both builds; the pinned `.deps` source remains unchanged. See the
+[chunk-control evidence](../evidence/glm53-lie-bench-core-chunk-control-r1/build.json).
+
+The ready 128K comparison uses the exact saved131,072 physical IDs and
+capacity131,200, chunk2048 versus4096, TG128, C1, warmups0, repetitions1 and
+`--kv-cache-ram-mb 0`. Match every other binary/profile setting. The 4096 arm
+needs a fresh GPU admission and a separate memory-fit observation; parser
+acceptance does not prove runtime allocation fits.
+
 The physical IDs must come from real text rendered/tokenized by the checked GLM
 template/tokenizer, with the text and ID hashes recorded. No synthetic token
 padding, forced stop suppression or retry changes are added. For the baseline,

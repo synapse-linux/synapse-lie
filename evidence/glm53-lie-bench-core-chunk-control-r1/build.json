@@ -1,0 +1,90 @@
+{
+  "schema": "synapse-lie.glm53-core-chunk-control.v1",
+  "date": "2026-10-10",
+  "branch": "feature/glm53-dsa-decode-split",
+  "source_pin": "Kyojin 9b43d671640f227277dad68002679f9857aba336",
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "purpose": "Expose matched 2048-vs-4096 chunk control on canonical synapse-lie-bench --suite core using saved physical IDs.",
+  "frozen_sources": {
+    "manifest": "config/glm53-lie-bench-source.json",
+    "lie-bench.c_sha256": "6cd6dc9bf03bd60936c87f7ea398fb9f9f864961c1478ade1d610ee750412b93",
+    "core-bench.c_sha256": "061c5eeae854536076cfc61797e38cba79195a38a5eacd44628c7223d115211c",
+    "benchmark_source_changed": false,
+    "generated_copy_sha256": "6fedd44a6bb5a100f7fd2a426026d41348229fe38a9c77bab199d0220d0eef31"
+  },
+  "builds": [
+    {
+      "name": "candidate",
+      "directory": "/tmp/glm53-kyojin-chunk4096-runner-r1",
+      "option": "LIE_GLM53_PREFILL_CHUNK4096=ON",
+      "build_type": "Release",
+      "hip_architecture": "gfx1151",
+      "compile_and_link_exit": 0,
+      "executable": "synapse-lie-bench",
+      "executable_sha256": "3150fd8be361931afe8a159bb8de6795ea44ce1a895f18cdb8bb9610d210ae71",
+      "core_suite_build_info_exit": 0,
+      "default_chunk": 4096,
+      "explicit_chunk_2048_exit": 0,
+      "explicit_chunk_4096_exit": 0
+    },
+    {
+      "name": "fallback",
+      "directory": "/tmp/glm53-kyojin-chunk4096-runner-off-r1",
+      "option": "LIE_GLM53_PREFILL_CHUNK4096=OFF",
+      "build_type": "Release",
+      "hip_architecture": "gfx1151",
+      "compile_and_link_exit": 0,
+      "executable": "synapse-lie-bench",
+      "executable_sha256": "99da1ae3d53274ee536e69db52c98bcd817a1d4179ac7881470d97308e104414",
+      "core_suite_build_info_exit": 0,
+      "default_chunk": 2048,
+      "explicit_chunk_2048_exit": 0,
+      "explicit_chunk_4096_exit": 2,
+      "explicit_chunk_4096_result": "Rejected during CLI validation before model access."
+    }
+  ],
+  "failed_attempt": {
+    "result": "The first generated core-runner build omitted the frozen tools include directory and failed to locate native/bench_native.h; the include path was added, then both candidate and fallback builds completed.",
+    "source_or_model_run": false
+  },
+  "ready_128k_input": {
+    "path": "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+    "sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "physical_tokens": 131072,
+    "planned_context_capacity": 131200,
+    "planned_chunk_values": [2048, 4096],
+    "planned_tg": 128,
+    "planned_users": 1,
+    "planned_warmups": 0,
+    "planned_repetitions": 1,
+    "planned_kv_cache_ram_mb": 0
+  },
+  "parser_preflights": [
+    {
+      "binary": "/tmp/glm53-kyojin-chunk4096-runner-r1/synapse-lie-bench",
+      "command_contract": "--suite core --model /nonexistent/GLM-5.3-Flash-Q2.gguf --tokens-file evidence/glm53-existing-bench-input-131072-r1/physical-ids.json --context 131200 --chunk 4096 --users 1 --tg 128 --warmups 0 --repetitions 1 --timeout-ms 900000 --kv-cache-ram-mb 0",
+      "exit": 1,
+      "result": "Accepted and parsed the frozen 131072-ID file and recorded capacity131200, chunk4096, C1, TG128, cache off; stopped at expected model-readiness failure because the path does not exist. No GGUF was opened and no GPU work started.",
+      "raw_output": "candidate-128k-chunk4096-preflight.jsonl",
+      "raw_output_sha256": "1a2f71d95e9c89de0b5e16fd909415d1be75fea5150cbfed252ca99fdbf8e514"
+    },
+    {
+      "binary": "/tmp/glm53-kyojin-chunk4096-runner-off-r1/synapse-lie-bench",
+      "same_command_contract": true,
+      "exit": 2,
+      "stderr": "Invalid core benchmark arguments; use --suite core --help",
+      "output_created": false,
+      "result": "Fallback correctly rejects chunk4096 during CLI validation before processing the input or model."
+    }
+  ],
+  "model_run": false,
+  "gpu_run": false,
+  "performance_qualified": false,
+  "memory_fit_qualified": false,
+  "output_or_quality_result": null,
+  "limitations": [
+    "A fresh coordinated .157 window is required before either model request.",
+    "CLI acceptance and build success do not demonstrate that 4096-row scratch fits at 128K context.",
+    "The comparison must use matched candidate composition and exact physical IDs; output-ID equality is diagnostic and must not gate performance collection."
+  ]
+}

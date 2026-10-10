@@ -33,3 +33,22 @@ function(lie_glm53_patch_frozen_bench_chunk source_path output_path)
   file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/generated")
   file(WRITE "${output_path}" "${source}")
 endfunction()
+
+function(lie_glm53_patch_frozen_core_chunk source_path output_path)
+  file(READ "${source_path}" source)
+  macro(replace_core_exact old new)
+    string(FIND "${source}" "${old}" found_at)
+    if(found_at LESS 0)
+      message(FATAL_ERROR "Frozen core benchmark chunk patch no longer matches: ${old}")
+    endif()
+    string(REPLACE "${old}" "${new}" source "${source}")
+  endmacro()
+  replace_core_exact("unsigned context=4096,chunk=2048,users=1"
+    "unsigned context=4096,chunk=LIE_GLM53_PREFILL_CHUNK4096?4096u:2048u,users=1")
+  replace_core_exact("[--chunk 2048]"
+    "[--chunk N (up to 4096 in the Kyojin chunk build)]")
+  replace_core_exact("integer(value,1,2048,&chunk)"
+    "integer(value,1,LIE_GLM53_PREFILL_CHUNK4096?4096:2048,&chunk)")
+  file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/generated")
+  file(WRITE "${output_path}" "${source}")
+endfunction()
