@@ -6,6 +6,19 @@
 #include "dsa_attention_batch.hip.inc"
 #if LIE_GLM53_INDEX_WMMA
 #include "index_scores_wmma.hip.inc"
+static void dsa_launch_index_scores(hipStream_t stream,float *scores,
+    const __half *pool,const __half *query,const float *weights,
+    unsigned position,unsigned score_stride,unsigned tokens,unsigned key_rows) {
+#if LIE_GLM53_INDEX_WMMA_M64N128
+    hipLaunchKernelGGL(index_scores_wmma64x128,
+        dim3((key_rows+127U)/128U,(tokens+63U)/64U),dim3(256),0,stream,
+        scores,pool,query,weights,position,score_stride,tokens);
+#else
+    hipLaunchKernelGGL(index_scores_wmma16,
+        dim3((key_rows+15U)/16U,(tokens+15U)/16U),dim3(32),0,stream,
+        scores,pool,query,weights,position,score_stride,tokens);
+#endif
+}
 #endif
 extern "C" lie_status lie_glm53_gpu_latent_prefill(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *query,
@@ -110,7 +123,6 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
         reinterpret_cast<const __half *>(pool->data),key_rows);
     s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
 
-    const unsigned scorer_x=(key_rows+15)/16;
     const unsigned refine_x=std::min<unsigned>((key_rows+7)/8,
         LIE_GLM53_INDEX_REFINE_CTA_CAP);
 #endif
@@ -142,11 +154,10 @@ static lie_status dsa_index_score_tiles(lie_glm53_gpu *g,
             dim3(256),0,g->stream,query,
             reinterpret_cast<__half *>(b[GB_EXPERT]->data),query_count);
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
-        hipLaunchKernelGGL(index_scores_wmma16,
-            dim3(scorer_x,(count+15)/16),dim3(32),0,g->stream,
+        dsa_launch_index_scores(g->stream,
             b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
             reinterpret_cast<const __half *>(b[GB_EXPERT]->data),weights,
-            origin,tile.score_stride,count);
+            origin,tile.score_stride,count,key_rows);
         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
         s=index_select_batch_checked(g,&selected,b[GB_SCORES],origin,capacity,
             count,false,true,static_cast<int>(tile.strategy),e);
@@ -291,11 +302,11 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
                 dim3(256),0,g->stream,b[GB_INDEX_Q]->data,
                 reinterpret_cast<__half *>(b[GB_EXPERT]->data),query_count);
             s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
-            hipLaunchKernelGGL(index_scores_wmma16,
-                dim3(((position+tokens)/4+15)/16,(tokens+15)/16),dim3(32),0,g->stream,
+            dsa_launch_index_scores(g->stream,
                 b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
                 reinterpret_cast<const __half *>(b[GB_EXPERT]->data),
-                b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows,tokens);
+                b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows,tokens,
+                (position+tokens)/4);
         } else
 #endif
 #if LIE_GLM53_INDEX_ROW4

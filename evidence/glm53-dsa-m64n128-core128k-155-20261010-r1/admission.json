@@ -1,0 +1,29 @@
+{
+  "event": "admit",
+  "run_id": "glm53-dsa-m64n128-core128k-155-20261010-r1",
+  "at": "2026-10-10T08:49:27.043719+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 443262,
+    "start": 506389623,
+    "group": 443262,
+    "state": "R"
+  },
+  "plan_sha256": "fcabc9b23c6fd9a4ee7611d8f1b2a9d0c77275cbbeabb0904351c16267cacb10",
+  "preflight": {
+    "at": "2026-10-10T08:49:27.043712+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_device": "/dev/kfd",
+    "render_devices": [
+      "/dev/dri/renderD128"
+    ],
+    "kfd_clients": [],
+    "cpu_celsius": [
+      47.25
+    ]
+  }
+}

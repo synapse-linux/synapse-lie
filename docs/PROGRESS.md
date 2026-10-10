@@ -9040,3 +9040,16 @@ to it. All128 sampled output IDs match the parent as diagnostics, not as a
 gate. Task quality remains unassessed; no statistical qualification. Keep the
 option off in the default composite and continue with Kyojin's DSA long-context
 score/select pipeline. [Plans, build, raw timings and closures](../config/glm53-q2down-bm256-155-20261010-r1-results.json).
+
+## GLM Kyojin port: DSA score tile64x128 measured — 2026-10-10 UTC
+
+Connected the pinned indexer's 64-query/128-key reuse geometry to the
+original-format WMMA score path. Eight warps own 16-key stripes and reuse each
+key fragment across four query subtiles; LIE's high/low query representation,
+F32 scores, preview and exact F32 refinement remain. A single same-input C1
+128K run on `.155` gives PP +0.68%, TTFT -0.68%, and total time -0.70%
+versus the saved KDA+IQ2 gate/up BM256 parent. Decode source did not change, so
+TG +1.97% is observational only. All128 output IDs match, as a diagnostic;
+task quality is unassessed and the sample is not statistically qualified.
+The next DSA candidate screens Kyojin's one-pass approximate top-k policy
+against LIE's preview/refinement sequence. [Full result and receipts](../config/glm53-dsa-m64n128-155-20261010-r1-results.json).

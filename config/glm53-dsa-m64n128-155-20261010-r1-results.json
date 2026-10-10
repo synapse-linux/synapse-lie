@@ -1,0 +1,98 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-dsa-tile64x128-performance.v1",
+  "recorded_at": "2026-10-10T08:59:00+00:00",
+  "host": "192.168.5.155",
+  "comparison": "One same-host, same-input original-Q2 C1 sample at128K comparing a Kyojin-shaped 64-query x128-key original-format DSA WMMA score tile with the saved KDA+IQ2 gate/up BM256 candidate. Exact F32 refinement and final selection are unchanged; correctness diagnostics do not veto performance.",
+  "candidate": {
+    "build_record": "evidence/glm53-dsa-tile64x128-r1-build.json",
+    "executable": ".deps/glm53-kyojin-kda-pair-bm256-r1/synapse-lie-bench",
+    "executable_sha256": "27025e617d180663629483efc316bd7e2f03ae94a5ccf1476e072aed3422092d",
+    "cmake": {
+      "LIE_GLM53_KYOJIN_KDA": "ON",
+      "LIE_GLM53_KDA_BLOCK_INVERSE": "ON",
+      "LIE_GLM53_IQ2_PAIR_BM256": "ON",
+      "LIE_GLM53_Q2_DOWN_BM256": "OFF",
+      "LIE_GLM53_INDEX_WMMA": "ON",
+      "LIE_GLM53_INDEX_WMMA_M64N128": "ON",
+      "LIE_GLM53_INDEX_WMMA_BOUND": "ON",
+      "LIE_GLM53_INDEX_REFINE_DPP": "ON"
+    },
+    "dispatch": "64 query rows x128 pooled-key rows per CTA, eight independent 16-key warps and four query subtiles per warp; original high/low F16 query packing, F32 scores, preview selector and exact F32 refinement retained."
+  },
+  "runs": [
+    {
+      "context_tokens": 131072,
+      "context_capacity": 131200,
+      "users": 1,
+      "chunk_tokens": 2048,
+      "tg_tokens": 128,
+      "cache": "off",
+      "sampling": "greedy AR",
+      "repetitions": 1,
+      "base": {
+        "run_id": "glm53-kda-pair-bm256-core128k-155-20261010-r1",
+        "binary_sha256": "639e97ab70c3184638bee93488d9af65fb177ab8cdb54708723a353b330cea2b",
+        "plan": "config/glm53-kda-pair-bm256-core128k-155-20261010-r1-plan.json",
+        "plan_sha256": "577f0ce5b891adfa2b7ba429fe6b6f251581e879877ee464e571ea002975438a",
+        "bench": "evidence/glm53-kda-pair-bm256-core128k-155-20261010-r1/bench.jsonl",
+        "bench_sha256": "6d8ce4407a14432fd4d2fe5b201960b5a11576ead73906293be36a89274e9cf7",
+        "metrics": {
+          "prefill_tokens": 131072,
+          "output_tokens": 128,
+          "prefill_ns": 494902141496,
+          "decode_ns": 16113453203,
+          "first_token_ns": 500554075402,
+          "total_ns": 519211651022,
+          "prefill_tps": 264.8442773025652,
+          "decode_tps": 7.943672804794504,
+          "first_token_s": 500.554075402,
+          "total_s": 519.211651022,
+          "finish": "length"
+        }
+      },
+      "candidate": {
+        "run_id": "glm53-dsa-m64n128-core128k-155-20261010-r1",
+        "binary_sha256": "27025e617d180663629483efc316bd7e2f03ae94a5ccf1476e072aed3422092d",
+        "plan": "config/glm53-dsa-m64n128-core128k-155-20261010-r1-plan.json",
+        "plan_sha256": "fcabc9b23c6fd9a4ee7611d8f1b2a9d0c77275cbbeabb0904351c16267cacb10",
+        "bench": "evidence/glm53-dsa-m64n128-core128k-155-20261010-r1/bench.jsonl",
+        "bench_sha256": "3cc99d72f7b7b36b868377dce660e8f6285d37f7e02e62009a91231df8af8b36",
+        "exit_code": 0,
+        "cpu_peak_celsius": 94.5,
+        "release_file_sha256": "dbac629f7c5d7e43c9b47beda2b47937320c2a8c744e356575d17b8d03297320",
+        "collection_sha256": "5ffc79c768e7b2fc5a7f66eec8b7d80a7e0c8c7855ffa48e714b1faf86bd033f",
+        "strong_closure_file_sha256": "3c1db7ab6e8e016c36b4b5a75338001fe4dc7464c6396dba9660ba3b490c4df4",
+        "strong_closure_release_sha256": "dbac629f7c5d7e43c9b47beda2b47937320c2a8c744e356575d17b8d03297320",
+        "metrics": {
+          "prefill_tokens": 131072,
+          "output_tokens": 128,
+          "prefill_ns": 491581266425,
+          "decode_ns": 15802825528,
+          "first_token_ns": 497161439518,
+          "total_ns": 515551475579,
+          "prefill_tps": 266.6334316464387,
+          "decode_tps": 8.099817325275477,
+          "first_token_s": 497.161439518,
+          "total_s": 515.551475579,
+          "finish": "length"
+        }
+      },
+      "change_percent": {
+        "prefill_tps": 0.6755495576857395,
+        "decode_tps": 1.9656464247461258,
+        "first_token_s": -0.6777760986713233,
+        "total_s": -0.7049486342988187
+      },
+      "first_output_difference_zero_based": null,
+      "output_tokens_each": 128
+    }
+  ],
+  "task_quality": "unassessed",
+  "statistical_qualification": false,
+  "quality_diagnostics": {
+    "output_ids_equal_to_parent": true,
+    "diagnostic_is_performance_gate": false,
+    "decode_dispatch_changed": false
+  }
+}

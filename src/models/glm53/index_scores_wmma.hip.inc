@@ -19,7 +19,7 @@ __global__ static void index_pack_query_halves(const float *q,__half *packed,
     packed[count+i]=__float2half_rn(v-__half2float(high));
 }
 
-__launch_bounds__(32) __global__ static void index_scores_wmma16(
+[[maybe_unused]] __launch_bounds__(32) __global__ static void index_scores_wmma16(
     float *scores,const __half *pool,const __half *query,const float *weights,
     unsigned position,unsigned score_stride,unsigned tokens) {
     unsigned lane=threadIdx.x,sub=lane&15,half=lane>>4;
@@ -67,6 +67,71 @@ __launch_bounds__(32) __global__ static void index_scores_wmma16(
             scores[(size_t)t*score_stride+row]=score[i];
     }
 }
+
+#if LIE_GLM53_INDEX_WMMA_M64N128
+/* Kyojin groups a 64-query by 128-key score tile. Keep LIE's original
+ * F32-to-two-F16 query split, F16 pooled keys, F32 head weights and F32 score
+ * stores. Eight warps own disjoint 16-key stripes; each stripe retains its
+ * key fragments while it visits four 16-query subtiles. This reduces key
+ * fragment reloads and CTA count without adopting Kyojin's F16 score/top-k
+ * contract or removing LIE's exact F32 refinement. */
+__launch_bounds__(256) __global__ static void index_scores_wmma64x128(
+    float *scores,const __half *pool,const __half *query,const float *weights,
+    unsigned position,unsigned score_stride,unsigned tokens) {
+    const unsigned lane=threadIdx.x&31U;
+    const unsigned sub=lane&15U;
+    const unsigned half=lane>>4U;
+    const unsigned wave=threadIdx.x>>5U;
+    const unsigned query_base=blockIdx.y*64U;
+    const unsigned key_base=blockIdx.x*128U+wave*16U;
+    const unsigned max_t=query_base+63U<tokens?query_base+63U:tokens-1U;
+    if(position+max_t+1U<=2048U || key_base>=(position+max_t+1U)/4U)return;
+    const size_t query_count=(size_t)tokens*4096U;
+    index_v16h key[8];
+#pragma unroll
+    for(unsigned d=0;d<8;++d) {
+        const unsigned row=key_base+sub;
+        key[d]=index_v16h{};
+        if(row<(position+tokens)/4U)
+            __builtin_memcpy(&key[d],pool+(size_t)row*128U+d*16U,sizeof(index_v16h));
+    }
+#pragma unroll
+    for(unsigned m=0;m<4;++m) {
+        const unsigned t0=query_base+m*16U;
+        float score[8]={};
+#pragma clang loop unroll(disable)
+        for(unsigned h=0;h<32;++h) {
+            index_v8f high={},low={};
+#pragma unroll
+            for(unsigned d=0;d<8;++d) {
+                index_v16h qhi={},qlo={};
+                const unsigned t=t0+sub;
+                if(t<tokens) {
+                    const size_t at=(size_t)t*4096U+h*128U+d*16U;
+                    __builtin_memcpy(&qhi,query+at,sizeof(index_v16h));
+                    __builtin_memcpy(&qlo,query+query_count+at,sizeof(index_v16h));
+                }
+                high=__builtin_amdgcn_wmma_f32_16x16x16_f16_w32(qhi,key[d],high);
+                low=__builtin_amdgcn_wmma_f32_16x16x16_f16_w32(qlo,key[d],low);
+            }
+#pragma unroll
+            for(unsigned i=0;i<8;++i) {
+                const unsigned t=t0+2U*i+half;
+                if(t<tokens) {
+                    const float dot=high[i]+low[i];
+                    score[i]+=fmaxf(dot/64.0f,0.0f)*weights[(size_t)t*32U+h];
+                }
+            }
+        }
+#pragma unroll
+        for(unsigned i=0;i<8;++i) {
+            const unsigned t=t0+2U*i+half,row=key_base+sub;
+            if(t<tokens && row<(position+t+1U)/4U && position+t+1U>2048U)
+                scores[(size_t)t*score_stride+row]=score[i];
+        }
+    }
+}
+#endif
 
 /* The preview selector does not change scores. Snapshot its rank-512 score
  * before any exact scorer writes the score matrix. A non-finite preview uses

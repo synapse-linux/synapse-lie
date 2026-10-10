@@ -27,6 +27,7 @@ option(LIE_GLM53_Q2_HALF_OUTPUT "Experimental F16 routed Q2 output and ordered c
 option(LIE_GLM53_ROUTED_SKIP_PADDED_ACT "Experimental omission of unused routed activation LDS stores" OFF)
 option(LIE_GLM53_ROUTED_FAST_SWIGLU "Experimental fast exponential in routed paired SwiGLU" OFF)
 option(LIE_GLM53_INDEX_WMMA "Experimental Kyojin-style matrix DSA index scorer" OFF)
+option(LIE_GLM53_INDEX_WMMA_M64N128 "Experimental 64-query by 128-key original-format DSA tile" OFF)
 option(LIE_GLM53_INDEX_WMMA_BOUND "Conservative input-scaled F32 refinement threshold" OFF)
 option(LIE_GLM53_INDEX_CANDIDATE_DIAG "Count bound-passing DSA index rows; diagnostic timing only" OFF)
 option(LIE_GLM53_INDEX_REFINE_DPP "Experimental DPP row shifts in exact DSA index refinement" OFF)
@@ -71,6 +72,9 @@ if(LIE_GLM53_INDEX_SCORE_TILE512 AND LIE_GLM53_INDEX_WMMA AND
 endif()
 if(LIE_GLM53_INDEX_WMMA AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Matrix DSA index scorer requires explicit batched prefill")
+endif()
+if(LIE_GLM53_INDEX_WMMA_M64N128 AND NOT LIE_GLM53_INDEX_WMMA)
+  message(FATAL_ERROR "64x128 DSA matrix tile requires the matrix index scorer")
 endif()
 if(LIE_GLM53_INDEX_ROW4 AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Four-row DSA index scorer requires explicit batched prefill")
@@ -221,6 +225,7 @@ if(LIE_GLM53_HIP)
     LIE_GLM53_BF16_GROUP8=$<BOOL:${LIE_GLM53_BF16_GROUP8}>
     LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
     LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>
+    LIE_GLM53_INDEX_WMMA_M64N128=$<BOOL:${LIE_GLM53_INDEX_WMMA_M64N128}>
     LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
     LIE_GLM53_INDEX_CANDIDATE_DIAG=$<BOOL:${LIE_GLM53_INDEX_CANDIDATE_DIAG}>
     LIE_GLM53_INDEX_REFINE_DPP=$<BOOL:${LIE_GLM53_INDEX_REFINE_DPP}>

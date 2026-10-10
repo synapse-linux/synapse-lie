@@ -2,7 +2,7 @@
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
   "created_at": "2026-10-10T07:27:28.549666+00:00",
-  "status": "kda-iq2-bm256-q2down-bm256-measured-next-dsa",
+  "status": "kda-moe-dsa-score-tile-measured-next-direct-topk",
   "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
   "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
   "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
@@ -108,7 +108,7 @@
     {
       "id": "long_context_dsa",
       "order": 3,
-      "status": "planned",
+      "status": "partial-measured-single-sample",
       "phase": "prefill",
       "depends_on": [
         "composite_kda",
@@ -126,8 +126,16 @@
         "src/models/glm53/qwen_latent_prefill.hip.cpp"
       ],
       "deliverable": "Larger reusable query/key score tile and bounded score/select/attention pipeline for fixed 128K.",
-      "present_state": "Dense first-block and sparse QK/PV connected; small WMMA score tile plus exact refinement remain.",
-      "measurement": "Fixed 16K and 128K complete PP/TG; scratch and executed score/selection accounting; numeric diagnostics do not veto."
+      "present_state": "An original-format 64-query x128-key WMMA scorer now reuses each warp-owned key stripe over four query subtiles. It retains the F32 score buffer, preview/final selectors and exact F32 refinement. On .155, one 128K C1 sample gives PP +0.68%, TTFT -0.68% and total time -0.70% versus the saved KDA+IQ2 gate/up BM256 candidate; decode source is unchanged. Output-ID equality is diagnostic only; task quality unassessed.",
+      "measurement": "config/glm53-dsa-m64n128-155-20261010-r1-results.json; one complete original-model C1 sample at128K against the saved same-host/same-input KDA+IQ2 gate/up BM256 candidate; not statistical qualification.",
+      "evidence": [
+        "cmake/glm53/CMakeLists.txt",
+        "src/models/glm53/index_scores_wmma.hip.inc",
+        "src/models/glm53/dsa_batch.hip.inc",
+        "evidence/glm53-dsa-tile64x128-r1-build.json",
+        "evidence/glm53-dsa-tile64x128-build-attempt1.json",
+        "config/glm53-dsa-m64n128-155-20261010-r1-results.json"
+      ]
     },
     {
       "id": "decode_verify_kernels",
@@ -221,29 +229,27 @@
       "glm53-kda-block16-core16k-155-20261010-r2",
       "glm53-kda-block16-core128k-155-20261010-r1",
       "glm53-q2down-bm256-core16k-155-20261010-r1",
-      "glm53-q2down-bm256-core128k-155-20261010-r1"
+      "glm53-q2down-bm256-core128k-155-20261010-r1",
+      "glm53-dsa-m64n128-core128k-155-20261010-r1"
     ],
     "performance_windows_strongly_closed": true,
     "future_157_grant": false
   },
   "new_inference_code": true,
   "new_gpu_result": true,
-  "latest_result": "config/glm53-q2down-bm256-155-20261010-r1-results.json",
+  "latest_result": "config/glm53-dsa-m64n128-155-20261010-r1-results.json",
   "same_host_porting_checkpoint": {
     "host": ".155",
-    "candidate_binary_sha256": "72dc7fcce43d58f5e633f5aae3d33ebe8b0b4bc3769a8bbe1ab0c3d4e1d6b516",
-    "result": "config/glm53-q2down-bm256-155-20261010-r1-results.json",
+    "candidate_binary_sha256": "27025e617d180663629483efc316bd7e2f03ae94a5ccf1476e072aed3422092d",
+    "result": "config/glm53-dsa-m64n128-155-20261010-r1-results.json",
     "context_tokens": [
-      16384,
       131072
     ],
     "pp_tokens_per_second": [
-      293.28745412531794,
-      267.6479451310842
+      266.6334316464387
     ],
     "tg_tokens_per_second": [
-      10.003292421146918,
-      7.69930610198043
+      8.099817325275477
     ],
     "chunk_tokens": 2048,
     "concurrency": 1,
