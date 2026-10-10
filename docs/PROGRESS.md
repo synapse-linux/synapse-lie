@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## GLM MTP predictor weight views imported — 2026-10-10 UTC
+
+The session previously treated indexed block 45 as the global-weight slot, so
+the catalogued MTP predictor had no device views. Session setup now maps all
+46 indexed blocks to their own views and maps global tensors separately. Both
+use offsets into the existing registered read-only GGUF mapping; no predictor
+copy or AR forward-path change is introduced. An explicit MTP session-open
+entry allocates separate predictor latent/pool/tail state without adding that
+allocation to ordinary AR sessions. No provider calls it yet; predictor
+forward, per-position verification and accepted-prefix publication remain.
+No integration or GPU tests were run during the source-import bundle; those
+remain grouped after the imports.
+
 ## GLM Kyojin source-roadmap resumption — 2026-10-10 UTC
 
 The pinned MoE source review shows that Kyojin and LIE both compact expert

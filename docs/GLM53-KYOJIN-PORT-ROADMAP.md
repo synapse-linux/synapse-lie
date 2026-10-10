@@ -389,22 +389,25 @@ shifts that state against prompt tokens, and verifies proposed tokens using
 per-position target logits. The published speculative rate depends on this
 whole loop, not just on the predictor GEMM.
 
-LIE already catalogs the predictor's original weights. `lie_glm53_model_admit`
-binds regular DSA/MoE roles for `blk.45` and the four `nextn.*` roles, and the
-GGUF mapping includes them without a second model copy. The execution session
-does not yet consume them: its open loop routes index 45 to the global-weight
-array, its graph iterates only `0..44`, and provider MTP entry points return
-`LIE_UNSUPPORTED`. The batched trunk prefill also computes/downloads only the
-final vocabulary logits and mutates all suffix state before publishing it.
-These are the concrete import boundaries; tensor formats are already covered
-by the existing Q8, IQ2, Q2 and BF16 readers.
+LIE catalogs the predictor's original weights. `lie_glm53_model_admit` binds
+regular DSA/MoE roles for `blk.45` and the four `nextn.*` roles. The session now
+maps all 46 indexed blocks to their own views over the already registered GGUF
+mapping, with global tensors in a separate sentinel slot; this adds no weight
+copy. An explicit MTP session-open entry also allocates independent layer-45
+DSA latent/pool/tail state; ordinary AR sessions do not pay that allocation.
+The MTP provider does not call this entry yet, the trunk graph still iterates
+only `0..44`, and provider MTP entry points return `LIE_UNSUPPORTED`. Batched
+trunk prefill also computes only final vocabulary logits and mutates the
+complete suffix state before publishing it. These are the remaining import
+boundaries; tensor formats are already covered by the existing Q8, IQ2, Q2 and
+BF16 readers.
 
 The implementation should proceed as one source bundle, without inserting
 full-model integration tests between these edits:
 
-1. Add a separate predictor weight view for layer 45 and its DSA
-   latent/pool/tail state. Reuse the mapped GGUF; do not copy the 2.12-GiB
-   predictor slice. Its DSA state is a separate frontier from trunk layer 43.
+1. Connect MTP admission to the new layer-45 views and MTP-only session state.
+   Do not copy the 2.12-GiB predictor slice. Its DSA frontier is separate from
+   trunk layer 43; expose its memory cost in MTP admission before runtime use.
 2. Import the one-position MTP forward: normalized token embedding plus target
    hidden concatenation, `eh_proj`, plain residual DSA/MoE, shared-head norm,
    and the already shared output head. Keep plain AR decode as the fallback.

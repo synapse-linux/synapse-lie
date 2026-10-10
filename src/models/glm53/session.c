@@ -37,6 +37,7 @@ struct lie_glm53_session {
     buffer *mapping,*weights[LIE_GLM53_LAYERS][LIE_GLM53_ROLE_COUNT],*global[LIE_GLM53_ROLE_COUNT];
     buffer *conv[LIE_GLM53_TRUNK],*recurrent[LIE_GLM53_TRUNK];
     buffer *latent[LIE_GLM53_TRUNK],*pool[LIE_GLM53_TRUNK],*tail[LIE_GLM53_TRUNK];
+    buffer *mtp_latent,*mtp_pool,*mtp_tail;
     buffer *hc[3],*flat,*mix,*split,*collapsed,*norm,*attention,*ffn,*zero;
     buffer *q,*k,*v,*gate,*beta,*out_gate,*kda_out,*lowrank;
     buffer *q_rank,*q_rank_norm,*dsa_q,*kv,*kv_norm,*q_low,*attended,*heads;
@@ -73,7 +74,8 @@ lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
 #endif
     free(s);*ptr=NULL;return status;
 }
-lie_status lie_glm53_session_open(const lie_glm53_model *model,uint32_t context,lie_glm53_session **out,lie_error *e) {
+static lie_status session_open_mode(const lie_glm53_model *model,uint32_t context,
+    int mtp,lie_glm53_session **out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing GLM session output");
     *out=NULL;
     lie_glm53_state_capacity plan;
@@ -85,20 +87,42 @@ lie_status lie_glm53_session_open(const lie_glm53_model *model,uint32_t context,
     if(status==LIE_OK)status=lie_glm53_gpu_open(&s->gpu,e);
     size_t map_bytes=0;const void *map=lie_gguf_payload_data(s->payload,&map_bytes);
     if(status==LIE_OK)status=lie_glm53_gpu_register(s->gpu,map,map_bytes,&s->mapping,e);
-    for(uint32_t layer=0;status==LIE_OK && layer<=LIE_GLM53_TRUNK;++layer) {
+    /* The model catalog has 46 indexed blocks: trunk 0..44 and the embedded
+     * MTP predictor at 45. Bind every block to its own view. Global tensors
+     * occupy a separate sentinel slot and must not alias block 45. All views
+     * share the registered read-only GGUF mapping; this adds no weight copy. */
+    for(uint32_t layer=0;status==LIE_OK && layer<LIE_GLM53_LAYERS;++layer) {
         for(unsigned role=0;status==LIE_OK && role<LIE_GLM53_ROLE_COUNT;++role) {
-            const lie_gguf_tensor *t=lie_glm53_weight(model,layer==LIE_GLM53_TRUNK?LIE_GLM53_GLOBAL_LAYER:layer,(lie_glm53_role)role);
+            const lie_gguf_tensor *t=lie_glm53_weight(model,layer,(lie_glm53_role)role);
             if(!t)continue;
             const void *data=NULL;size_t bytes=0;
             status=lie_gguf_payload_tensor(s->payload,t->name,&data,&bytes,e);
-            buffer **target=layer==LIE_GLM53_TRUNK?&s->global[role]:&s->weights[layer][role];
-            if(status==LIE_OK)status=lie_glm53_gpu_view(s->gpu,s->mapping,(size_t)((const unsigned char *)data-(const unsigned char *)map),bytes,target,e);
+            if(status==LIE_OK)status=lie_glm53_gpu_view(s->gpu,s->mapping,
+                (size_t)((const unsigned char *)data-(const unsigned char *)map),
+                bytes,&s->weights[layer][role],e);
         }
+    }
+    for(unsigned role=0;status==LIE_OK && role<LIE_GLM53_ROLE_COUNT;++role) {
+        const lie_gguf_tensor *t=lie_glm53_weight(model,LIE_GLM53_GLOBAL_LAYER,
+            (lie_glm53_role)role);
+        if(!t)continue;
+        const void *data=NULL;size_t bytes=0;
+        status=lie_gguf_payload_tensor(s->payload,t->name,&data,&bytes,e);
+        if(status==LIE_OK)status=lie_glm53_gpu_view(s->gpu,s->mapping,
+            (size_t)((const unsigned char *)data-(const unsigned char *)map),
+            bytes,&s->global[role],e);
     }
 #define ALLOC(field,bytes) do { if(status==LIE_OK)status=allocate(s,&s->field,(size_t)(bytes),e); } while(0)
     for(unsigned layer=0;layer<LIE_GLM53_TRUNK;++layer) {
         if(layer%4!=3) {ALLOC(conv[layer],9*8192*4);ALLOC(recurrent[layer],64*128*128*4);}
         else {ALLOC(latent[layer],(uint64_t)context*512*2);ALLOC(pool[layer],(uint64_t)(context/4?context/4:1)*128*2);ALLOC(tail[layer],2*4*128*4);}
+    }
+    if(mtp) {
+        /* Layer 45 is an independent DSA predictor. Keep its rolling state
+         * separate from trunk layer 43; allocate it only for MTP admission. */
+        ALLOC(mtp_latent,(uint64_t)context*512*2);
+        ALLOC(mtp_pool,(uint64_t)(context/4?context/4:1)*128*2);
+        ALLOC(mtp_tail,2*4*128*4);
     }
     for(unsigned i=0;i<3;++i)ALLOC(hc[i],4*4096*4);
     ALLOC(flat,4*4096*4);ALLOC(mix,24*4);ALLOC(split,24*4);ALLOC(collapsed,4096*4);ALLOC(norm,4096*4);
@@ -127,6 +151,14 @@ lie_status lie_glm53_session_open(const lie_glm53_model *model,uint32_t context,
     if(status==LIE_OK)status=lie_gguf_payload_check_identity(s->payload,e);
     if(status!=LIE_OK) {lie_glm53_session_close(&s,NULL);return status;}
     *out=s;return LIE_OK;
+}
+lie_status lie_glm53_session_open(const lie_glm53_model *model,uint32_t context,
+    lie_glm53_session **out,lie_error *e) {
+    return session_open_mode(model,context,0,out,e);
+}
+lie_status lie_glm53_session_open_mtp(const lie_glm53_model *model,uint32_t context,
+    lie_glm53_session **out,lie_error *e) {
+    return session_open_mode(model,context,1,out,e);
 }
 static lie_status matrix(lie_glm53_session *s,unsigned layer,lie_glm53_role role,buffer *out,const buffer *x,unsigned bank,lie_error *e) {
     const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);

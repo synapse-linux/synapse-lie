@@ -191,7 +191,7 @@
         "src/models/glm53/executor.c"
       ],
       "deliverable": "Embedded original layer-45 predictor, per-position verification, accepted-prefix state commit and existing MTP ABI.",
-      "present_state": "The pinned Kyojin predictor has one embedded GLM block, defaults to three draft tokens, consumes target hidden state plus the previous token embedding, and shares the target output head. LIE catalogs blk.45 DSA/MoE plus nextn.* weights, but session execution binds only trunk layers0-44 and the MTP ABI entry points remain unsupported. Target verification needs per-position logits and transactional accepted-prefix state; the source import is split into layer-45 binding/state, predictor forward, verifier logits, and commit.",
+      "present_state": "The pinned Kyojin predictor has one embedded GLM block, defaults to three draft tokens, consumes target hidden state plus the previous token embedding, and shares the target output head. LIE maps blk.45 and nextn.* weights into separate views over the registered GGUF mapping, with no weight copy, and an explicit MTP session-open entry allocates an independent layer-45 DSA latent/pool/tail frontier only for MTP sessions. No provider calls that entry yet; execution remains layers0-44 and MTP ABI entries remain unsupported. Target verification needs per-position logits and transactional accepted-prefix state; the remaining import is provider admission, predictor forward, verifier logits, and commit.",
       "measurement": "After source connection, report plain AR and MTP as separate series with drafted/accepted counts, burst width, target/predictor time and additional memory. Run full integration and task evaluation after the imports; mismatches remain diagnostic and do not veto performance."
     },
     {
@@ -333,7 +333,7 @@
         "src/models/glm53/prefill.inc",
         "src/models/glm53/capabilities.c"
       ],
-      "finding": "Model admission binds blk.45 DSA/MoE roles and nextn.* weights, while session setup routes the trunk endpoint to globals and executes only layers0-44. Batched prefill publishes only the final logits; transactional target verification is therefore not implemented."
+      "finding": "Model admission binds blk.45 DSA/MoE roles and nextn.* weights; session setup maps all 46 indexed blocks separately from globals. MTP-only session open allocates its own layer-45 DSA latent/pool/tail state, but no provider invokes it and execution still iterates only layers0-44. Batched prefill publishes only final logits, so transactional target verification is not implemented."
     },
     "kda_fusion": {
       "upstream": "exllamav3/vendor/fla/kda_intra_fused.py",
