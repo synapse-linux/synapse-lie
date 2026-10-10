@@ -32,6 +32,11 @@ lie_status lie_prompt_policy_select(const lie_prompt_policy_options *,const lie_
  * consuming scheduling credits. Caller omits prompts without ngram history. */
 lie_status lie_prompt_policy_forecast(uint32_t rows,const lie_prompt_policy_request *,uint32_t requests,const lie_prompt_policy_piece *,uint32_t selected,lie_prompt_policy_piece *,uint32_t capacity,uint32_t *count,lie_error *);
 lie_status lie_prompt_policy_timed(lie_prompt_policy_timing *,double seconds,uint32_t prompt_rows,lie_error *);
+/* Pinned converged MultiDecoder.round returns after grammar preparation if
+ * every previously live decode stream failed. The next round owns make_room
+ * and any new prompt selection. */
+lie_status lie_prompt_policy_after_grammar(uint32_t selected_live,uint32_t ready_live,
+    uint32_t *return_round,lie_error *);
 /* Pinned converged C1 MultiDecoder.round/_fill continuation after one pass.
  * The scheduler counts foreground requests waiting for admission, including
  * its one held NoRoom request. Only a new queued foreground request makes

@@ -87,6 +87,13 @@ lie_status lie_prompt_policy_timed(lie_prompt_policy_timing *t,double seconds,ui
     } else {next.round_seconds=t->has_round?0.7*t->round_seconds+0.3*seconds:seconds;next.has_round=1;}
     *t=next;return LIE_OK;
 }
+lie_status lie_prompt_policy_after_grammar(uint32_t selected_live,uint32_t ready_live,
+    uint32_t *return_round,lie_error *e) {
+    if(!return_round || selected_live>LIE_PROMPT_POLICY_MAX || ready_live>selected_live)
+        return fail(e,"Invalid post-grammar live stream counts");
+    *return_round=selected_live && !ready_live;
+    return LIE_OK;
+}
 lie_status lie_prompt_policy_fill_continue(uint32_t live_before,uint32_t selected_pieces,
     uint32_t live_after,uint32_t waiting_foreground,uint32_t held_foreground,
     uint32_t *continue_round,lie_error *e) {

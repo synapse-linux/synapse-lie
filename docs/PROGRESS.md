@@ -6,10 +6,11 @@
 The original-request comparison client previously selected a prompt piece
 after grammar preparation failed every live decode stream. Pinned
 `MultiDecoder.round` returns those failed streams immediately; the next call
-runs `_make_room` before another prompt choice. The client now follows that
-control boundary. The source substep is checked in the
+runs `_make_room` before another prompt choice. The decision now lives in the
+shared C17 prompt policy and the client calls it. The source substep is checked in the
 [active C1 roadmap](ALGORITHM-PARITY.md#active-11-conversion-roadmap--2026-10-10).
-The focused client object compiles in normal and ASan/UBSan builds. No
+The two focused CTests and client object compile in normal and ASan/UBSan builds
+(`ASAN_OPTIONS=detect_leaks=0` locally). No
 original-weight mixed-request run was made; admission/State parity and the
 top-level **40 checked, 21 open** count remain unchanged.
 [Source receipt](../benchmarks/2026-10-10/c1-grammar-empty-source.json).

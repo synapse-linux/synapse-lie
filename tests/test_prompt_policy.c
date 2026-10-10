@@ -57,6 +57,12 @@ int main(int argc,char **argv) {
         if(dump)printf("{\"timed\":%u,\"seconds\":%.17g,\"rows\":%u,\"round_seconds\":%.17g,\"row_seconds\":%.17g}\n",i,seconds[i],rows[i],t.round_seconds,t.row_seconds);
     }
     lie_prompt_policy_timing saved=t;assert(lie_prompt_policy_timed(&t,NAN,0,&e)==LIE_INVALID && !memcmp(&t,&saved,sizeof(t)));
+    uint32_t return_round=99;
+    assert(lie_prompt_policy_after_grammar(2,0,&return_round,&e)==LIE_OK && return_round==1);
+    assert(lie_prompt_policy_after_grammar(2,1,&return_round,&e)==LIE_OK && return_round==0);
+    assert(lie_prompt_policy_after_grammar(0,0,&return_round,&e)==LIE_OK && return_round==0);
+    return_round=99;
+    assert(lie_prompt_policy_after_grammar(1,2,&return_round,&e)==LIE_INVALID && return_round==99);
     uint32_t again=99;
     assert(lie_prompt_policy_fill_continue(0,1,0,0,0,&again,&e)==LIE_OK && again==1);
     assert(lie_prompt_policy_fill_continue(0,1,1,0,0,&again,&e)==LIE_OK && again==1);

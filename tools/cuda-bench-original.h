@@ -248,10 +248,10 @@ static int run_collective_trial(const struct bench_options *o,const struct bench
             windows[wn++]=window;decode[kept_live++]=(lie_cuda_qwen_request){.slot=live[j],.stream=b->requests[i]};
         }
         live_n=kept_live;
-        if(selected_live && !live_n) {
-            /* Pinned MultiDecoder.round returns failed streams when grammar
-             * preparation removes every live decoder. It does not select a
-             * prompt pass until the next round has run _make_room again. */
+        uint32_t return_round=0;
+        ORIGINAL(lie_prompt_policy_after_grammar(selected_live,live_n,&return_round,&error),
+            "original post-grammar round boundary");
+        if(return_round) {
             filling_round=0;
             continue;
         }
