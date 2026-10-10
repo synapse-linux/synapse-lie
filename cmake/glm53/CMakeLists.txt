@@ -13,6 +13,7 @@ option(LIE_GLM53_GPU_SCOPES "Explicit completed-token GPU submission scope candi
 option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical candidate" OFF)
 option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
 option(LIE_GLM53_HC_FUSED_PREFILL "Experimental Kyojin fused original-BF16 mHC prefill" OFF)
+option(LIE_GLM53_HC_APPLY_FUSED_PREFILL "Fuse attention mHC apply with following FFN mHC prefill" OFF)
 option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
 option(LIE_GLM53_KYOJIN_KDA_DECODE_GROUP "Group original-Q8 KDA decode input projections under one prepared activation" OFF)
 option(LIE_GLM53_KDA_BLOCK_INVERSE "Experimental Kyojin-style block-16 KDA triangular solve" OFF)
@@ -59,6 +60,9 @@ if(LIE_GLM53_BF16_GROUP8 AND NOT LIE_GLM53_BATCH_PREFILL)
 endif()
 if(LIE_GLM53_HC_FUSED_PREFILL AND NOT LIE_GLM53_BATCH_PREFILL)
   message(FATAL_ERROR "Fused mHC prefill requires explicit batched prefill")
+endif()
+if(LIE_GLM53_HC_APPLY_FUSED_PREFILL AND NOT LIE_GLM53_HC_FUSED_PREFILL)
+  message(FATAL_ERROR "Attention-to-FFN mHC fusion requires fused mHC prefill")
 endif()
 if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
   message(FATAL_ERROR "Input-scaled index refinement requires matrix scorer")
@@ -216,6 +220,7 @@ add_library(lie_glm53 STATIC
 target_include_directories(lie_glm53 PUBLIC "${LIE_ROOT}/include")
 target_compile_definitions(lie_glm53 PUBLIC
   LIE_GLM53_HC_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_FUSED_PREFILL}>
+  LIE_GLM53_HC_APPLY_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_APPLY_FUSED_PREFILL}>
   LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
   LIE_GLM53_IQ2_PAIR80=$<BOOL:${LIE_GLM53_IQ2_PAIR80}>
   LIE_GLM53_IQ2_PAIR_ADAPTIVE=$<BOOL:${LIE_GLM53_IQ2_PAIR_ADAPTIVE}>
@@ -261,6 +266,7 @@ if(LIE_GLM53_HIP)
   target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
   target_compile_definitions(lie_glm53_gpu PRIVATE
     LIE_GLM53_HC_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_FUSED_PREFILL}>
+    LIE_GLM53_HC_APPLY_FUSED_PREFILL=$<BOOL:${LIE_GLM53_HC_APPLY_FUSED_PREFILL}>
     LIE_GLM53_Q8_DECODE_PIPELINE=$<BOOL:${LIE_GLM53_Q8_DECODE_PIPELINE}>
     LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>
     LIE_GLM53_BF16_GROUP8=$<BOOL:${LIE_GLM53_BF16_GROUP8}>

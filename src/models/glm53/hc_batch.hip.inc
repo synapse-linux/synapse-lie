@@ -196,6 +196,7 @@ __global__ static void hc_fused_onepass(float *out,float *split,const float *res
         out[(size_t)token*4096+d]=v*inv_norm*norm[d];
     }
 }
+#if LIE_GLM53_HC_APPLY_FUSED_PREFILL
 /* Kyojin's single-chunk apply+next-mix fusion. The previous attention split
  * is copied to shared memory before the same per-token split row is replaced
  * by the FFN mHC coefficients. Expanded streams are computed on demand, so
@@ -291,6 +292,7 @@ __global__ static void hc_apply_fused_onepass(float *out,float *split,
         out[(size_t)token*4096+d]=collapsed*inv_norm*norm[d];
     }
 }
+#endif
 __global__ static void hc_fused_finalize(float *out,float *split,const float *residual,
     const float *partials,uint32_t chunks,const float *scale,const float *base,
     const float *norm) {
@@ -329,7 +331,7 @@ __global__ static void hc_fused_finalize(float *out,float *split,const float *re
         y[d]=v*inv_norm*norm[d];
     }
 }
-#if LIE_GLM53_HC_FUSED_PREFILL
+#if LIE_GLM53_HC_APPLY_FUSED_PREFILL
 extern "C" lie_status lie_glm53_gpu_hc_apply_fused_prefill(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *split,
     const lie_glm53_gpu_buffer *residual,const lie_glm53_gpu_buffer *block,

@@ -36,6 +36,9 @@ collapse and consumer RMS. It avoids materializing and rereading the expanded
 whole-sequence A/B fixture is prepared; it reports timing and output deltas,
 with no numerical pass threshold. Neither synthetic nor original-model GPU
 execution has yet been recorded for this inter-site path.
+The inter-site path has its own `LIE_GLM53_HC_APPLY_FUSED_PREFILL` switch,
+independent of the existing single-site mHC fusion. This allows a matched
+profile pair without perturbing any other prefill or decode option.
 
 ## Current composed checkpoint: 2K on localhost `.155`
 

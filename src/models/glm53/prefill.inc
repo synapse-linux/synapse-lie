@@ -355,7 +355,7 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
                 batch_dsa(s,layer,position,n,capture_state_history,e):
                 batch_kda(s,layer,n,capture_state_history,e);
             int fused_attention_ffn=0;
-#if LIE_GLM53_HC_FUSED_PREFILL
+#if LIE_GLM53_HC_APPLY_FUSED_PREFILL
             if(status==LIE_OK && n>=257) {
                 status=lie_glm53_gpu_hc_apply_fused_prefill(s->gpu,b[GB_NORM],b[GB_SPLIT],
                     b[GB_HC0],b[GB_ATTN],

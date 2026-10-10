@@ -55,6 +55,7 @@ static void hc_fused_case(unsigned tokens) {
     CHECK(!nonfinite);
     free(x);free(control);free(candidate);free(fn);free(scale);free(base);free(norm);
 }
+#if LIE_GLM53_HC_APPLY_FUSED_PREFILL
 /* Compare the former attention-expand + FFN mix/norm graph with Kyojin's
  * inter-site fusion. Deltas are diagnostic only; the performance result is
  * useful even if different reduction association changes output bits. */
@@ -109,10 +110,13 @@ static void hc_apply_fused_case(unsigned tokens) {
         tokens,reference,fused,reference/fused,changed,peak_delta,nonfinite);fflush(stdout);
     CHECK(!nonfinite);
 }
+#endif
 static int hc_fused_prefill_diagnostic(void) {
     CHECK(lie_glm53_gpu_open(&gpu,&error)==LIE_OK);
     hc_fused_case(1);hc_fused_case(5);hc_fused_case(17);hc_fused_case(2048);
+#if LIE_GLM53_HC_APPLY_FUSED_PREFILL
     hc_apply_fused_case(2048);
+#endif
     CHECK(lie_glm53_gpu_close(&gpu,&error)==LIE_OK);
     printf("{\"event\":\"HC_fused_prefill_summary\",\"checks\":%zu}\n",checks);
     return 0;

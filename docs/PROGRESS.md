@@ -9645,3 +9645,12 @@ link pass after wiring. No GPU execution or original-model performance claim
 is recorded: `.155` was unreachable in the last read-only probe, and `.157` is
 outside this GLM work window. The combined fixture and the canonical 2K C1
 performance request remain for an admitted `.155` run.
+
+The inter-site path now has a separate `LIE_GLM53_HC_APPLY_FUSED_PREFILL`
+option, independent of the established single-site HC fusion. Local CMake
+profiles and `synapse-lie-bench` binaries were built for control (OFF) and
+candidate (ON); their cache diff contains only this option. Candidate build,
+numeric fixture link and batch-layout CTest pass. The pair is staged locally
+for the next `.155` preflight, but that host still refuses SSH, so no GPU test
+or model request has run. Binary/cache hashes and the exact refused preflight
+are retained in [the build-pair audit](../evidence/glm53-hc-apply-fusion-build-pair-r1/build-audit.json).
