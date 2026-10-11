@@ -29,6 +29,7 @@ typedef struct {
     const char *model,*tokens,*output;
     uint32_t context,chunk,outputs,warmups,repetitions,kv_bits,timeout;
     uint64_t memory_budget,host_budget;
+    uint32_t plan_only;
 } options;
 
 static void usage(FILE *out) {
@@ -41,6 +42,7 @@ static void usage(FILE *out) {
           "  --host-budget-mib N     Host metadata/staging bound (default: observed available host memory)\n"
           "  --warmups N --repetitions N  Resident-weight trials (default 1 and 3)\n"
           "  --timeout N             Per-trial deadline in seconds (default 3600)\n"
+          "  --plan-only             Print validated memory plan without loading weights\n"
           "  --output FILE           Exclusive JSONL output (default stdout)\n"
           "Input is whitespace-separated physical token IDs; no tokenizer or MTP.\n",out);
 }
@@ -60,6 +62,7 @@ static int options_parse(int argc,char **argv,options *out) {
     for(int i=1;i<argc;++i) {
         const char *key=argv[i];if(!strcmp(key,"--backend")) {if(++i>=argc||strcmp(argv[i],"antirez-q2"))return 0;continue;}
         if(!strcmp(key,"--help"))return 0;
+        if(!strcmp(key,"--plan-only")){o.plan_only=1;continue;}
         if(i+1>=argc)return 0;
         const char *v=argv[++i];uint64_t n=0;
         if(!strcmp(key,"--model"))o.model=v;
@@ -287,8 +290,9 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     if(!accounted||device_accounted>budget||host_accounted>host_budget) {
         fputs("Complete known weight/state/graph/staging estimate exceeds the admitted memory budget\n",stderr);result=2;goto done;
     }
-    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"engine\":\"lie-owned-c17-cuda\",\"sampling\":\"greedy-gpu-argmax-bf16\",\"context\":%u,\"prompt_tokens\":%u,\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,\"weight_bytes\":%"PRIu64",\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64",\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64",\"known_host_bytes\":%"PRIu64",\"ple_file_bytes\":%"PRIu64",\"device_budget_bytes\":%"PRIu64",\"host_budget_bytes\":%"PRIu64",\"mtp\":false}\n",o.context,prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,sz.device_bytes,gz.storage.device_bytes,device_accounted,budget-device_accounted,host_accounted,pz.table_file_bytes,budget,host_budget);
+    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"engine\":\"lie-owned-c17-cuda\",\"sampling\":\"greedy-gpu-argmax-bf16\",\"context\":%u,\"prompt_tokens\":%u,\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,\"weight_bytes\":%"PRIu64",\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64",\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64",\"known_host_bytes\":%"PRIu64",\"ple_file_bytes\":%"PRIu64",\"device_budget_bytes\":%"PRIu64",\"host_budget_bytes\":%"PRIu64",\"mtp\":false,\"plan_only\":%s}\n",o.context,prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,sz.device_bytes,gz.storage.device_bytes,device_accounted,budget-device_accounted,host_accounted,pz.table_file_bytes,budget,host_budget,o.plan_only?"true":"false");
     if(fflush(out)){goto done;}
+    if(o.plan_only){result=0;goto done;}
     s=lie_cuda_memory_create(&mo,&memory,&e);if(s==LIE_OK)s=lie_cuda_direct_reader_create(memory,reader_budget,&reader,&e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_create(model,lie_cuda_direct_reader_reader(reader),memory,&wo,&weights,&e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_load(weights,&e);
