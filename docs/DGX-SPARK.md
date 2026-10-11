@@ -156,11 +156,14 @@ when the user omits explicit caps. The Spark plan-only runner returned exit 0,
 but an SSH timeout during artifact collection leaves its
 numeric JSON pending. No weights were loaded. On 2026-10-11 the first
 exclusive-model performance trial attempted 2K physical prefill and 32 output
-tokens at context 4096, but the supervised child exited 3 after 2.27 seconds.
-Its process group was retired and its lease released; SSH then timed out on both
-host interfaces before the benchmark JSONL and stderr could be recovered. The
-failure stage is unresolved and no full-model forward or valid PP/TG result is
-confirmed. See the [attempt receipt](../evidence/qwen38-antirez-dgxspark/qwen38-model-perf-smoke-20261011-r1/summary.txt).
+tokens at context 4096. Its memory plan passed, but resident weight startup
+exited 3 because a borrowed, length-delimited GGUF tensor name reached a
+NUL-terminated lookup. The lookup now recognizes its own catalogue pointer, and
+a focused CTest passes locally in normal and ASan/UBSan builds; Spark rebuild and
+the repeated model run remain pending. The supervisor retired the process group
+and released its lease. Postflight was 39 C, 0% GPU utilization, no compute
+clients, fans at step 0/12. No trial record or valid PP/TG result was produced.
+See the [attempt receipt](../evidence/qwen38-antirez-dgxspark/qwen38-model-perf-smoke-20261011-r1/summary.txt).
 The generation loop drives this runtime in source, with input tokenization
 external. Greedy sampling
 no longer copies vocabulary logits to the host; decode includes the GPU reduction

@@ -29,12 +29,15 @@ runtime and Reader barrier pass strict C17 syntax against a temporary CUDA
 declaration stub. The Spark engine and benchmark binary now build, and the Q2
 checkpoint passes the header-only profile and 256K memory-plan gates. A first
 exclusive-model trial on `.158` (2K prefill, 32 output tokens, context 4096)
-exited 3 after 2.27 seconds. The supervisor reports the child group absent and
-the lease released, but SSH timed out on both host interfaces before the JSONL
-and stderr could be collected. No completed forward or valid PP/TG measurement
-is confirmed; the failing stage remains unresolved. The isolated HC-fusion GPU
-test below is an operator test and does not load the model. A CUDA-disabled
-CMake configure also passes. See the [failed-run receipt](../evidence/qwen38-antirez-dgxspark/qwen38-model-perf-smoke-20261011-r1/summary.txt).
+validated 46.78 GB of known integrated memory and left 47.59 GB of planned
+workspace, then failed during resident weight startup: GGUF's borrowed,
+length-delimited tensor name was passed to a NUL-terminated lookup. I fixed the
+lookup to recognize its own borrowed catalogue pointer; the new focused CTest
+passes locally in normal and ASan/UBSan builds. The original run exited 3 after
+2.27 seconds and produced no trial record. Its supervisor retired the process
+group and released the lease; GPU postflight was 39 C, 0% utilization, no compute
+clients, fans at step 0/12. Spark rebuild and the repeated model run remain
+pending. See the [run receipt](../evidence/qwen38-antirez-dgxspark/qwen38-model-perf-smoke-20261011-r1/summary.txt).
 
 The small-row HC fusion from the reference engine is now adapted to Antirez's
 original dense encodings. For rows<=16 with Q8_0 down/up and optional F16

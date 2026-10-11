@@ -56,6 +56,8 @@ lie_status lie_gguf_file_check(const lie_gguf_file *, lie_error *);
 lie_status lie_gguf_file_stats(const lie_gguf_file *, lie_gguf_stats *, lie_error *);
 size_t lie_gguf_tensor_count(const lie_gguf_file *);
 const lie_gguf_tensor_info *lie_gguf_tensor_at(const lie_gguf_file *, size_t);
+/* Accepts a NUL-terminated name or the exact borrowed name pointer returned by
+ * lie_gguf_tensor_at; GGUF names themselves are length-delimited. */
 size_t lie_gguf_tensor_find(const lie_gguf_file *, const char *);
 lie_status lie_gguf_tensor_read(const lie_gguf_file *, size_t tensor,
                                 uint64_t offset, void *out, size_t bytes,

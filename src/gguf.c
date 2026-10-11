@@ -506,6 +506,10 @@ const lie_gguf_tensor_info *lie_gguf_tensor_at(const lie_gguf_file *f, size_t i)
 
 size_t lie_gguf_tensor_find(const lie_gguf_file *f, const char *name) {
     if (!f || !name) return SIZE_MAX;
+    /* Tensor info names borrow length-delimited bytes from the GGUF header,
+     * so recognize the catalogue pointer before attempting strlen(). */
+    for (size_t i = 0; i < f->tensor_count; ++i)
+        if (f->tensors[i].info.name == name) return i;
     size_t n = strlen(name);
     for (size_t i = 0; i < f->tensor_count; ++i)
         if (same_bytes((const unsigned char *)f->tensors[i].info.name,
