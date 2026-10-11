@@ -267,6 +267,10 @@ ctest --preset dgx-spark-core
 The protocol preset additionally requires the existing libuv/json-c/llhttp/curl
 and crypto development packages. Native headless core checks now pass on `.158`,
 including ASan/UBSan; the protocol preset has not been exercised there.
+For the model-specific grouped-expert CUDA check without configuring unrelated
+OpenSSL-backed tests, set `BUILD_TESTING=OFF` and
+`LIE_QWEN4EXP_GPU_TESTS=ON`, then build `synapse-lie-bench` and
+`test-qwen4exp-q2-grouped` and run the registered grouped-prefill CTest.
 These qualify synthetic contracts only. `make spark` configures and compiles the
 native CUDA Qwen engine for SM 12.1 using the existing CUDA 13 compiler, with at
 most two build jobs. It builds the headless physical-token client and does not

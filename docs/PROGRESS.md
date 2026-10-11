@@ -9288,3 +9288,12 @@ the full-run path to carry auto-observed device and host budgets into runtime
 creation; otherwise the default plan succeeded but runtime startup would reject
 the still-zero option fields. The focused host CTest passes; no model payload
 was read and no GPU or performance run was performed.
+
+The first `.158` qualification attempt for this change used the full testing
+profile and stopped at configure (exit 1) because the host lacks OpenSSL
+development files; compilation and GPU tests did not start. Its archive hash,
+command logs, observations and owned-process closure are retained in
+`evidence/qwen38-antirez-dgxspark/qwen38-shared-memory-admission-20261011-r1/`.
+Added `LIE_QWEN4EXP_GPU_TESTS` to build/register only the model-specific grouped
+expert test with general `BUILD_TESTING` disabled, avoiding unrelated package
+requirements without installing dependencies.
