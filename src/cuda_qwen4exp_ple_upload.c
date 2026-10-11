@@ -21,7 +21,7 @@ static lie_status cuda_failure(lie_error *e,cudaError_t code,const char *what) {
     if(e)snprintf(e->message,sizeof(e->message),"%s: %s",what,cudaGetErrorString(code));
     return LIE_BACKEND_FAILED;
 }
-static int pointer_type(const void *pointer,cudaMemoryType expected) {
+static int pointer_type(const void *pointer,enum cudaMemoryType expected) {
     cudaPointerAttributes attributes;
     cudaError_t code=cudaPointerGetAttributes(&attributes,pointer);
     if(code!=cudaSuccess)return 0;
