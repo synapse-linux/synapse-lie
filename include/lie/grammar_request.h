@@ -1,7 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef LIE_GRAMMAR_REQUEST_H
 #define LIE_GRAMMAR_REQUEST_H
-#include "lie/grammar.h"
+#include "lie/executor.h"
+#include "lie/grammar_spec.h"
 #ifdef __cplusplus
 extern "C" {
 #endif

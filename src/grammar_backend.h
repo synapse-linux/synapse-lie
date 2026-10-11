@@ -2,7 +2,8 @@
 /* Private exception-safe C ABI. Only this adapter sees original C++ types. */
 #ifndef LIE_GRAMMAR_BACKEND_H
 #define LIE_GRAMMAR_BACKEND_H
-#include "lie/grammar.h"
+#include "lie/executor.h"
+#include "lie/grammar_spec.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
