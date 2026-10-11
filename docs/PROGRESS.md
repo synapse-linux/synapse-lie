@@ -39,6 +39,20 @@ group and released the lease; GPU postflight was 39 C, 0% utilization, no comput
 clients, fans at step 0/12. Spark rebuild and the repeated model run remain
 pending. See the [run receipt](../evidence/qwen38-antirez-dgxspark/qwen38-model-perf-smoke-20261011-r1/summary.txt).
 
+The repaired run `qwen38-model-perf-smoke-20261011-r2` passed the GGUF
+catalogue and memory plan, then stopped before any trial at the GDN weight
+binder: it assumed the checkpoint stored the recurrent convolution and norm
+already as BF16. TensorFold's loader casts recurrent convolution, recurrent
+norm and PLE convolution tensors to BF16 at load time, so GGUF source storage
+must be kept distinct from the runtime view. The weight owner now plans and
+accounts a derived BF16 arena, decodes original F32/F16/BF16/Q8_0 bytes with
+round-to-nearest-even, and binds that runtime view while retaining the original
+GGUF spans. Focused CPU contracts cover the casts and mixed source formats in
+transactional binding. This addresses the observed startup failure; it does
+not establish CUDA compilation, full-model correctness or performance. The r2
+run exited 3 after 7.62 seconds, with no trial record; its owned group and lease
+were retired and GPU postflight was idle. See the [run receipt](../evidence/qwen38-antirez-dgxspark/qwen38-model-perf-smoke-20261011-r2/summary.txt).
+
 The small-row HC fusion from the reference engine is now adapted to Antirez's
 original dense encodings. For rows<=16 with Q8_0 down/up and optional F16
 injection, norm/down writes the same BF16 normalized row and F32 logits, then
@@ -175,11 +189,12 @@ sources pass strict syntax; CUDA compilation and Spark execution remain pending.
 
 The newest increment adds a transactional binder for all 48 preallocated
 recurrent/QSA operation descriptors. It maps resident GGUF views into both HC
-readouts, GDN or QSA projections, the routed/shared MoE, PLE Q8_0 key/value
-projections and the original BF16 convolution weight. It checks the metadata
-schedule and each tensor's original type/shape/extent before changing any
-descriptor. Ordinary dense projections and all five active QSA projections
-remain Q8_0; GDN convolution/norm are BF16 and recurrent vectors F32. HC
+readouts, GDN or QSA projections, the routed/shared MoE and PLE Q8_0 key/value
+projections. It checks the metadata schedule and each tensor's original
+type/shape/extent before changing any descriptor. Ordinary dense projections
+and all five active QSA projections remain Q8_0; recurrent vectors remain in
+their F32 source encoding, while GDN convolution/norm and PLE convolution use
+TensorFold-compatible derived BF16 runtime views. HC
 mixers and float router/scale controls keep their source formats. Only routed
 gate/up IQ2_XXS and down Q2_K use Q2. The loader now owns TensorFold cscale
 classification and gamma binding; operator workspaces remain caller setup. The six binder/composition CTests pass normally and with

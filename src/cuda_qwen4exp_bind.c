@@ -88,9 +88,15 @@ static lie_status stage_source(const lie_cuda_qwen4exp_weights *weights,
                             "Qwen4Exp hyper-connection injection must retain F16 encoding");
             break;
         case BIND_BF16:
+            s=lie_cuda_qwen4exp_weights_bf16_view(weights,source->tensor,&view,e);
+            if(s!=LIE_OK)return s;
+            if(view.rank!=info->rank ||
+               memcmp(view.dimensions,info->dimensions,sizeof(view.dimensions))!=0)
+                return fail(e,LIE_BACKEND_FAILED,
+                            "Qwen4Exp BF16 cast view dimensions differ from its GGUF source");
             if (view.type!=LIE_GGUF_BF16)
                 return fail(e,LIE_UNSUPPORTED,
-                            "Qwen4Exp tensor must retain original BF16 encoding");
+                            "Qwen4Exp tensor must provide TensorFold's BF16 runtime view");
             break;
         case BIND_F32:
             if (view.type!=LIE_GGUF_F32)

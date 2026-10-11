@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_CUDA_QWEN4EXP_WEIGHTS_ABI 2u
+#define LIE_CUDA_QWEN4EXP_WEIGHTS_ABI 3u
 typedef struct lie_cuda_qwen4exp_weights lie_cuda_qwen4exp_weights;
 /* Encoded device bytes plus their validated GGUF interpretation. CUDA kernels
  * dispatch on type/rank/dimensions; callers never infer format from byte size. */
@@ -21,16 +21,19 @@ typedef struct {
 } lie_cuda_qwen4exp_weights_options;
 typedef struct {
     uint32_t tensor_count,resident_tensor_count;
-    uint32_t cscale_tensor_count,reserved;
+    uint32_t cscale_tensor_count,bf16_tensor_count;
     /* source_bytes are original device tensors; cscale_bytes are derived F32
-     * gamma storage; resident_bytes is their admitted sum. */
-    uint64_t source_bytes,cscale_bytes,resident_bytes,ple_file_bytes,metadata_bytes,max_tensor_bytes;
+     * gammas; bf16_view_bytes count only extra storage for non-BF16 sources.
+     * bf16_tensor_count covers all GDN/PLE runtime views. */
+    uint64_t source_bytes,cscale_bytes,bf16_view_bytes,resident_bytes;
+    uint64_t ple_file_bytes,metadata_bytes,max_tensor_bytes;
 } lie_cuda_qwen4exp_weights_sizes;
 typedef struct {
     uint32_t loaded,failed,loaded_tensors,resident_tensors;
-    uint32_t cscale_ready,cscale_mode,cscale_tensors,reserved;
-    /* loaded_bytes includes original device tensors and derived cscale gamma. */
-    uint64_t resident_bytes,loaded_bytes,cscale_bytes,ple_file_bytes;
+    uint32_t cscale_ready,cscale_mode,cscale_tensors,bf16_tensors;
+    uint32_t bf16_views_ready,reserved0,reserved1,reserved2;
+    /* loaded_bytes includes original tensors and both derived arenas. */
+    uint64_t resident_bytes,loaded_bytes,cscale_bytes,bf16_view_bytes,ple_file_bytes;
 } lie_cuda_qwen4exp_weights_state;
 /* Metadata-only plan for the 48-layer AR working set. The original BF16 PLE
  * remains file-backed; the separate MTP block is not loaded by this AR owner.
@@ -39,11 +42,11 @@ lie_status lie_cuda_qwen4exp_weights_plan(const lie_qwen4exp_gguf *,
     const lie_cuda_qwen4exp_weights_options *,lie_cuda_qwen4exp_weights_sizes *,lie_error *);
 /* Creator/device-only blocking startup. Reads each admitted original tensor
  * through the shared direct-reader/O_DIRECT fallback and detaches its raw bytes
- * into the shared CUDA allocator. It then reads only small norm tensors to
- * reproduce TensorFold cscale detection and creates a derived F32 gamma arena;
- * original encoded tensors remain unchanged. A partial handle is returned for
- * checked close on failure. No CPU forward or PLE preload occurs. Model, reader
- * and memory outlive this owner. */
+ * into the shared CUDA allocator. It reads small norm/control tensors to
+ * reproduce TensorFold cscale detection and the BF16 casts used for GDN and
+ * PLE convolutions, retaining both derived arenas and all original GGUF
+ * encodings. A partial handle is returned for checked close on failure. No CPU
+ * forward or PLE preload occurs. Model, reader and memory outlive this owner. */
 lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *,
     lie_direct_reader *,lie_cuda_memory *,const lie_cuda_qwen4exp_weights_options *,
     lie_cuda_qwen4exp_weights **,lie_error *);
@@ -59,6 +62,11 @@ lie_status lie_cuda_qwen4exp_weights_view(const lie_cuda_qwen4exp_weights *,
  * remains separately available through weights_view; original bytes are never
  * changed. */
 lie_status lie_cuda_qwen4exp_weights_norm_view(const lie_cuda_qwen4exp_weights *,
+    const lie_qwen4exp_tensor *,lie_cuda_qwen4exp_tensor_view *,lie_error *);
+/* TensorFold-compatible BF16 runtime view for GDN and PLE convolutions: an
+ * original BF16 source is reused, while other supported source types get a
+ * derived cast. The original GGUF view remains available through weights_view. */
+lie_status lie_cuda_qwen4exp_weights_bf16_view(const lie_cuda_qwen4exp_weights *,
     const lie_qwen4exp_tensor *,lie_cuda_qwen4exp_tensor_view *,lie_error *);
 lie_status lie_cuda_qwen4exp_weights_snapshot(const lie_cuda_qwen4exp_weights *,
     lie_cuda_qwen4exp_weights_state *,lie_error *);

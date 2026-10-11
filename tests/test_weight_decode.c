@@ -9,6 +9,10 @@
 static void half_bytes(unsigned char *p, uint16_t h) {
     p[0] = (unsigned char)h; p[1] = (unsigned char)(h >> 8);
 }
+static void word_bytes(unsigned char *p, uint32_t w) {
+    p[0] = (unsigned char)w; p[1] = (unsigned char)(w >> 8);
+    p[2] = (unsigned char)(w >> 16); p[3] = (unsigned char)(w >> 24);
+}
 /* Independent arithmetic reference; no bit-level half expansion or BF16
  * integer-rounding implementation is shared with the converter. */
 static double half_value(uint16_t h) {
@@ -30,6 +34,26 @@ static uint16_t expected_bf16(double value) {
 int main(void) {
     assert(fesetround(FE_TONEAREST) == 0);
     unsigned char data[272]; uint16_t out[258];
+    unsigned char f32[16];
+    const uint32_t f32_bits[] = {0x3f800000u,0x3f808000u,0x3f818000u,0xbf808000u};
+    for (size_t i = 0; i < sizeof(f32_bits) / sizeof(f32_bits[0]); ++i)
+        word_bytes(f32 + i * 4, f32_bits[i]);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F32,f32,sizeof(f32),4,out,4)==LIE_WEIGHT_OK);
+    assert(out[0]==0x3f80u && out[1]==0x3f80u && out[2]==0x3f82u && out[3]==0xbf80u);
+    uint16_t source_bf16[]={0x3f80u,0xbf80u,0x0001u,0x7f7fu};
+    unsigned char bf16[sizeof(source_bf16)];
+    for(size_t i=0;i<sizeof(source_bf16)/sizeof(source_bf16[0]);++i)
+        half_bytes(bf16+i*2,source_bf16[i]);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_BF16,bf16,sizeof(bf16),4,out,4)==LIE_WEIGHT_OK);
+    assert(memcmp(out,source_bf16,sizeof(source_bf16))==0);
+    out[0]=out[1]=out[2]=out[3]=0xdead;
+    word_bytes(f32+8,0x7fc00000u);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F32,f32,sizeof(f32),4,out,4)==LIE_WEIGHT_NONFINITE);
+    for(size_t i=0;i<4;++i)assert(out[i]==0xdeadu);
+    half_bytes(bf16+2,0x7f80u);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_BF16,bf16,sizeof(bf16),4,out,4)==LIE_WEIGHT_NONFINITE);
+    for(size_t i=0;i<4;++i)assert(out[i]==0xdeadu);
+    half_bytes(bf16+2,source_bf16[1]);
     size_t checked = 0;
     for (unsigned h = 0; h <= UINT16_MAX; ++h) {
         half_bytes(data, (uint16_t)h); out[0] = 0xdead;
@@ -75,6 +99,10 @@ int main(void) {
     assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F16, NULL, 2, 1, out, 1) == LIE_WEIGHT_INVALID);
     assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F16, data, 2, 1, NULL, 1) == LIE_WEIGHT_INVALID);
     assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F16, data, 0, 0, out, 258) == LIE_WEIGHT_INVALID);
-    printf("Weight decode: %zu finite F16 values, %zu Q8 values, atomic refusals PASS (NOT-INFERENCE)\n", checked, quantized);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F32,f32,15,4,out,4)==LIE_WEIGHT_INVALID);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F32,f32,sizeof(f32),4,out,3)==LIE_WEIGHT_BUFFER_SMALL);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F32,f32,sizeof(f32),SIZE_MAX,out,258)==LIE_WEIGHT_INVALID);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_BF16,bf16,7,4,out,4)==LIE_WEIGHT_INVALID);
+    printf("Weight decode: %zu finite F16 values, %zu Q8 values, F32/BF16 casts, atomic refusals PASS (NOT-INFERENCE)\n", checked, quantized);
     return 0;
 }

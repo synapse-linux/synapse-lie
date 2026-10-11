@@ -11,6 +11,7 @@ static lie_qwen4exp_layer profile[LAYERS];
 static lie_gguf_tensor_info info[LAYERS][TENSORS_PER_LAYER];
 static uint32_t next_tensor[LAYERS];
 static int model_marker,weights_marker;
+static uint32_t bf16_view_calls;
 static lie_cuda_qwen4exp_recurrent_layer_args recurrent[LAYERS];
 static lie_cuda_qwen4exp_attention_layer_args attention[LAYERS];
 
@@ -29,6 +30,30 @@ lie_status lie_cuda_qwen4exp_weights_view(const lie_cuda_qwen4exp_weights *w,
         .encoded={(void *)(uintptr_t)(t->index+0x10000u),t->info->data_bytes},
         .type=t->info->type,.rank=t->info->rank
     };
+    memcpy(v->dimensions,t->info->dimensions,sizeof(v->dimensions));
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_weights_bf16_view(const lie_cuda_qwen4exp_weights *w,
+    const lie_qwen4exp_tensor *t,lie_cuda_qwen4exp_tensor_view *v,lie_error *e) {
+    (void)e;
+    if(w!=(const lie_cuda_qwen4exp_weights *)&weights_marker||!t||!t->info||!v)
+        return LIE_INVALID;
+    if(t->info->type!=LIE_GGUF_F32 && t->info->type!=LIE_GGUF_F16 &&
+       t->info->type!=LIE_GGUF_BF16 && t->info->type!=LIE_GGUF_Q8_0)
+        return LIE_UNSUPPORTED;
+    ++bf16_view_calls;
+    if(t->info->type==LIE_GGUF_BF16) {
+        *v=(lie_cuda_qwen4exp_tensor_view){
+            .encoded={(void *)(uintptr_t)(t->index+0x10000u),t->info->data_bytes},
+            .type=LIE_GGUF_BF16,.rank=t->info->rank};
+        memcpy(v->dimensions,t->info->dimensions,sizeof(v->dimensions));
+        return LIE_OK;
+    }
+    uint64_t elements=1;
+    for(uint32_t i=0;i<t->info->rank;++i)elements*=t->info->dimensions[i];
+    *v=(lie_cuda_qwen4exp_tensor_view){
+        .encoded={(void *)(uintptr_t)(t->index+0x30000u),elements*sizeof(uint16_t)},
+        .type=LIE_GGUF_BF16,.rank=t->info->rank};
     memcpy(v->dimensions,t->info->dimensions,sizeof(v->dimensions));
     return LIE_OK;
 }
@@ -64,7 +89,8 @@ static void tensor_as_hc_norm(lie_qwen4exp_tensor *tensor) {
 
 static void build_profile(void) {
     config=(lie_qwen4exp_config){.stored_layers=LAYERS+1,.trunk_layers=LAYERS,
-        .predictor_layers=1,.ple_layer=17,.full_attention_layers=12};
+        .predictor_layers=1,.ple_layer=17,.full_attention_layers=12,
+        .recurrent_layers=LAYERS-12};
     for(uint32_t i=0;i<LAYERS;++i) {
         lie_qwen4exp_layer *p=&profile[i];
         p->kind=(i%4u==3u)?LIE_QWEN4EXP_QSA_ATTENTION:LIE_QWEN4EXP_RECURRENT;
@@ -87,12 +113,12 @@ static void build_profile(void) {
         if(p->kind==LIE_QWEN4EXP_RECURRENT) {
             tensor_ref(i,&p->recurrent[0],LIE_GGUF_Q8_0);
             tensor_ref(i,&p->recurrent[1],LIE_GGUF_Q8_0);
-            tensor_ref(i,&p->recurrent[2],LIE_GGUF_BF16);
+            tensor_ref(i,&p->recurrent[2],i%8u==0u?LIE_GGUF_BF16:LIE_GGUF_F32);
             tensor_ref(i,&p->recurrent[3],LIE_GGUF_F32);
             tensor_ref(i,&p->recurrent[4],LIE_GGUF_F32);
             tensor_ref(i,&p->recurrent[5],LIE_GGUF_Q8_0);
             tensor_ref(i,&p->recurrent[6],LIE_GGUF_Q8_0);
-            tensor_ref(i,&p->recurrent[7],LIE_GGUF_BF16);
+            tensor_ref(i,&p->recurrent[7],i%8u==1u?LIE_GGUF_BF16:LIE_GGUF_F16);
             tensor_ref(i,&p->recurrent[8],LIE_GGUF_Q8_0);
         } else {
             for(uint32_t j=0;j<10;++j) {
@@ -114,10 +140,10 @@ static void build_profile(void) {
             tensor_ref(i,&p->ple[4],LIE_GGUF_F32);
             tensor_as_hc_norm(&p->ple[2]);tensor_as_hc_norm(&p->ple[3]);
             tensor_as_hc_norm(&p->ple[4]);
-            tensor_ref(i,&p->ple[5],LIE_GGUF_BF16);
+            tensor_ref(i,&p->ple[5],LIE_GGUF_F32);
             info[i][next_tensor[i]-1u].dimensions[0]=4;
             info[i][next_tensor[i]-1u].dimensions[1]=10240;
-            info[i][next_tensor[i]-1u].data_bytes=4u*10240u*2u;
+            info[i][next_tensor[i]-1u].data_bytes=4u*10240u*4u;
         }
     }
 }
@@ -143,6 +169,21 @@ static void assert_view(lie_cuda_qwen4exp_tensor_view view,
     assert(view.encoded.data==(void *)(uintptr_t)(source->index+0x10000u));
     assert(view.encoded.bytes==source->info->data_bytes);
     assert(view.type==type&&view.type==source->info->type);
+}
+
+static void assert_bf16_view(lie_cuda_qwen4exp_tensor_view view,
+                             const lie_qwen4exp_tensor *source) {
+    uint64_t elements=1;
+    for(uint32_t i=0;i<source->info->rank;++i)elements*=source->info->dimensions[i];
+    if(source->info->type==LIE_GGUF_BF16) {
+        assert(view.encoded.data==(void *)(uintptr_t)(source->index+0x10000u));
+        assert(view.encoded.bytes==source->info->data_bytes);
+    } else {
+        assert(view.encoded.data==(void *)(uintptr_t)(source->index+0x30000u));
+        assert(view.encoded.bytes==elements*sizeof(uint16_t));
+    }
+    assert(view.type==LIE_GGUF_BF16&&view.rank==source->info->rank);
+    assert(memcmp(view.dimensions,source->info->dimensions,sizeof(view.dimensions))==0);
 }
 
 static void assert_norm_view(lie_cuda_qwen4exp_tensor_view view,
@@ -185,7 +226,7 @@ int main(void) {
 
     lie_gguf_tensor_info *bad_gdn_conv=(lie_gguf_tensor_info *)
         profile[0].recurrent[2].info;
-    bad_gdn_conv->type=LIE_GGUF_F32;
+    bad_gdn_conv->type=LIE_GGUF_IQ2_XXS;
     assert(lie_cuda_qwen4exp_decoder_bind_weights(
         (const lie_qwen4exp_gguf *)&model_marker,
         (const lie_cuda_qwen4exp_weights *)&weights_marker,layers,LAYERS,&ple,&error)
@@ -195,18 +236,20 @@ int main(void) {
 
     lie_gguf_tensor_info *bad_ple_conv=(lie_gguf_tensor_info *)
         profile[config.ple_layer].ple[5].info;
-    bad_ple_conv->type=LIE_GGUF_F32;
+    bad_ple_conv->type=LIE_GGUF_Q2_K;
     assert(lie_cuda_qwen4exp_decoder_bind_weights(
         (const lie_qwen4exp_gguf *)&model_marker,
         (const lie_cuda_qwen4exp_weights *)&weights_marker,layers,LAYERS,&ple,&error)
         ==LIE_UNSUPPORTED);
     assert(recurrent[0].recurrent.qkv.encoded.data==NULL);
-    bad_ple_conv->type=LIE_GGUF_BF16;
+    bad_ple_conv->type=LIE_GGUF_F32;
 
+    uint32_t casts_before=bf16_view_calls;
     assert(lie_cuda_qwen4exp_decoder_bind_weights(
         (const lie_qwen4exp_gguf *)&model_marker,
         (const lie_cuda_qwen4exp_weights *)&weights_marker,layers,LAYERS,&ple,&error)
         ==LIE_OK);
+    assert(bf16_view_calls-casts_before==2u*config.recurrent_layers+1u);
     for(uint32_t i=0;i<LAYERS;++i) {
         lie_cuda_qwen4exp_ffn_args *ffn=profile[i].kind==LIE_QWEN4EXP_RECURRENT?
             &recurrent[i].ffn:&attention[i].ffn;
@@ -232,12 +275,12 @@ int main(void) {
             assert_view(recurrent[i].attention_readout.down,&profile[i].attn_down,LIE_GGUF_F16);
             assert_view(recurrent[i].recurrent.qkv,&profile[i].recurrent[0],LIE_GGUF_Q8_0);
             assert_view(recurrent[i].recurrent.gate,&profile[i].recurrent[1],LIE_GGUF_Q8_0);
-            assert_view(recurrent[i].recurrent.convolution,&profile[i].recurrent[2],LIE_GGUF_BF16);
+            assert_bf16_view(recurrent[i].recurrent.convolution,&profile[i].recurrent[2]);
             assert_view(recurrent[i].recurrent.dt_bias,&profile[i].recurrent[3],LIE_GGUF_F32);
             assert_view(recurrent[i].recurrent.a_log,&profile[i].recurrent[4],LIE_GGUF_F32);
             assert_view(recurrent[i].recurrent.beta,&profile[i].recurrent[5],LIE_GGUF_Q8_0);
             assert_view(recurrent[i].recurrent.alpha,&profile[i].recurrent[6],LIE_GGUF_Q8_0);
-            assert_view(recurrent[i].recurrent.norm,&profile[i].recurrent[7],LIE_GGUF_BF16);
+            assert_bf16_view(recurrent[i].recurrent.norm,&profile[i].recurrent[7]);
             assert_view(recurrent[i].recurrent.output,&profile[i].recurrent[8],LIE_GGUF_Q8_0);
         } else {
             assert_view(attention[i].attention_readout.down,&profile[i].attn_down,LIE_GGUF_F16);
@@ -261,7 +304,7 @@ int main(void) {
     assert_view(ple.key_weight,&profile[config.ple_layer].ple[0],LIE_GGUF_Q8_0);
     assert_view(ple.value_weight,&profile[config.ple_layer].ple[1],LIE_GGUF_Q8_0);
     assert(ple.ple.buffers[LIE_PLE_CW].data==
-           (void *)(uintptr_t)(profile[config.ple_layer].ple[5].index+0x10000u));
+           (void *)(uintptr_t)(profile[config.ple_layer].ple[5].index+0x30000u));
     assert(ple.ple.buffers[LIE_PLE_CW].bytes==4u*10240u*2u);
     for(uint32_t i=0;i<3;++i) {
         size_t index=profile[config.ple_layer].ple[2+i].index;
