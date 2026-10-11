@@ -93,11 +93,22 @@ headroom. It stopped before a trial because the model catalogue and graph
 planner correctly validate a 48-layer trunk plus one predictor
 (`stored_layers=49`), while decoder validation incorrectly required 48 stored
 layers. The JSONL contains only the plan event; model stats are unchanged and
-the supervisor retired all 203 owned process identities. Decoder validation
-now requires the same 48+1 profile, and the CPU schedule fixture covers both
-the accepted profile and malformed layer counts. Focused CTest passes normally
-and under ASan/UBSan (1/1 each). A new Spark smoke must confirm the forward now
-proceeds; there is still no model inference or PP/TG result.
+the supervisor retired all 203 owned process identities. Commit `4c4ef50f`
+aligns decoder validation to the accepted 48+1 profile; the CPU schedule
+fixture covers that profile and rejects malformed layer counts. Focused CTest
+passes normally and under ASan/UBSan (1/1 each). The next Spark run passed the
+profile gate and exposed the missing GDN scratch bindings below.
+
+The Spark `qwen38-decoder-profile-smoke-20261011-r1` rebuilt successfully and
+accepted the corrected profile, then failed forward validation with
+`Invalid DeltaNet buffer capacity or alignment`. The workspace planner/binder
+had omitted the base GDN temporary spans: K/V/G/BETA/SUMS and prefill-only Q/Y.
+They now use byte extents from `lie_cuda_gdn_layout`; the focused workspace
+fixture checks every prefill span and verifies decode omits Q/Y. Normal and
+ASan/UBSan CTest both pass (1/1). The JSONL still has only a plan event, the
+checkpoint stats match, and all 226 owned process identities retired. The next
+Spark smoke must verify the kernel buffers; there is no model inference or
+PP/TG result yet.
 
 The small-row HC fusion from the reference engine is now adapted to Antirez's
 original dense encodings. For rows<=16 with Q8_0 down/up and optional F16

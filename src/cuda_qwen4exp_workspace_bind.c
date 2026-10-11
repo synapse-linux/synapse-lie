@@ -15,7 +15,13 @@ enum {
     RO_NORMED,RO_DOWN_LOGITS,RO_INJECT_LOGITS,RO_ACTIVATIONS,
     RO_UP_OUTPUT,RO_MIXED,RO_INJECTION,RO_SLOT_COUNT
 };
-enum { GDN_PROJECTED,GDN_PACKED,GDN_VALUE,GDN_BRANCH,GDN_SLOT_COUNT };
+enum {
+    GDN_PROJECTED,GDN_PACKED,GDN_VALUE,GDN_BRANCH,
+    GDN_CORE_SUMS,GDN_CORE_Q,GDN_CORE_K,GDN_CORE_V,
+    GDN_CORE_G,GDN_CORE_BETA,GDN_CORE_Y,GDN_SLOT_COUNT
+};
+static const uint32_t gdn_core_fields[]={LIE_GDN_SUMS,LIE_GDN_Q,LIE_GDN_K,
+    LIE_GDN_V,LIE_GDN_G,LIE_GDN_BETA,LIE_GDN_Y};
 enum {
     MOE_ROUTER_LOGITS,MOE_SHARED_LOGIT,MOE_LOGITS,MOE_EXPERT_IDS,
     MOE_ROUTE_WEIGHTS,MOE_ROUTED_ACTIVATIONS,MOE_SHARED_GATE_LOGITS,
@@ -117,13 +123,18 @@ static lie_status plan_recurrent(const lie_cuda_qwen4exp_recurrent_layer_args *a
         return fail(e,LIE_INVALID,"Qwen4Exp recurrent workspace lifetimes require one stream per layer");
     lie_cuda_qwen4exp_hc_readout_sizes readout;
     lie_cuda_qwen4exp_gdn_sizes gdn;
+    lie_cuda_gdn_sizes core;
     lie_cuda_qwen4exp_moe_sizes moe;
     lie_status s=lie_cuda_qwen4exp_hc_readout_plan(&a->attention_readout,&readout,e);
     if(s!=LIE_OK)return s;
     s=add_readout(r,n,FAMILY_REC_ATTN,&readout,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_gdn_plan(&a->recurrent,&gdn,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_gdn_layout(&a->recurrent.gdn,&core,e);if(s!=LIE_OK)return s;
     const uint64_t gdn_bytes[GDN_SLOT_COUNT]={gdn.projected_bytes,
-        gdn.packed_projection_bytes,gdn.value_output_bytes,gdn.branch_output_bytes};
+        gdn.packed_projection_bytes,gdn.value_output_bytes,gdn.branch_output_bytes,
+        core.bytes[LIE_GDN_SUMS],core.bytes[LIE_GDN_Q],core.bytes[LIE_GDN_K],
+        core.bytes[LIE_GDN_V],core.bytes[LIE_GDN_G],core.bytes[LIE_GDN_BETA],
+        core.bytes[LIE_GDN_Y]};
     for(uint32_t i=0;i<GDN_SLOT_COUNT;++i) {
         s=add_max(r,n,FAMILY_REC_GDN,i,gdn_bytes[i],e);if(s!=LIE_OK)return s;
     }
@@ -347,12 +358,17 @@ static lie_status bind_recurrent(const lie_cuda_qwen4exp_workspace *w,
     lie_cuda_qwen4exp_recurrent_layer_args *a,lie_error *e) {
     lie_cuda_qwen4exp_gdn_sizes z;
     lie_status s=lie_cuda_qwen4exp_gdn_plan(&a->recurrent,&z,e);if(s!=LIE_OK)return s;
+    lie_cuda_gdn_sizes core;
+    s=lie_cuda_gdn_layout(&a->recurrent.gdn,&core,e);if(s!=LIE_OK)return s;
     lie_cuda_span *targets[]={&a->recurrent.projected,&a->recurrent.packed_projection,
         &a->recurrent.value_output,&a->recurrent.branch_output};
-    const uint64_t bytes[GDN_SLOT_COUNT]={z.projected_bytes,z.packed_projection_bytes,
+    const uint64_t bytes[4]={z.projected_bytes,z.packed_projection_bytes,
         z.value_output_bytes,z.branch_output_bytes};
     for(uint32_t i=0;i<GDN_SLOT_COUNT;++i) {
-        s=span_for(w,FAMILY_REC_GDN,i,bytes[i],targets[i],e);if(s!=LIE_OK)return s;
+        const uint64_t n=i<4u?bytes[i]:core.bytes[gdn_core_fields[i-4u]];
+        lie_cuda_span *target=i<4u?targets[i]:
+            &a->recurrent.gdn.buffers[gdn_core_fields[i-4u]];
+        s=span_for(w,FAMILY_REC_GDN,i,n,target,e);if(s!=LIE_OK)return s;
     }
     a->recurrent.x=a->attention_readout.mixed;
     a->attention_writeback.branch=a->recurrent.branch_output;

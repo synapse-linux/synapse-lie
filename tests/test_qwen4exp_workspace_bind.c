@@ -92,7 +92,12 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
             recurrent[i].attention_readout.rows=ROWS;
             recurrent[i].attention_readout.stream=model;
             recurrent[i].recurrent.stream=model;
-            recurrent[i].recurrent.gdn.stream=model;
+            recurrent[i].recurrent.gdn=(lie_cuda_gdn_args){
+                .abi_version=LIE_CUDA_GDN_ABI,.struct_bytes=sizeof(lie_cuda_gdn_args),
+                .mode=LIE_GDN_PREFILL,.rows=ROWS,.nk=16,.nv=48,.epsilon=1e-6f,
+                .launch={.abi_version=LIE_CUDA_GDN_ABI,
+                    .struct_bytes=sizeof(lie_cuda_gdn_launch),.sms=1,.device=0},
+                .stream=model};
             recurrent[i].attention_writeback.stream=model;
             recurrent[i].ffn.readout.rows=ROWS;recurrent[i].ffn.readout.stream=model;
             recurrent[i].ffn.moe.rows=ROWS;recurrent[i].ffn.moe.stream=model;
@@ -139,6 +144,13 @@ int main(void) {
     lie_cuda_qwen4exp_workspace_layout layout;lie_error error={0};
     assert(lie_cuda_qwen4exp_workspace_decoder_plan(&decoder,&layout,&error)==LIE_OK);
     assert(layout.entry_count>40&&layout.entry_count<128);
+    const uint64_t recurrent_bytes[]={32,32,16,16,2304,24576,24576,36864,576,576,36864};
+    for(uint32_t slot=0;slot<sizeof(recurrent_bytes)/sizeof(recurrent_bytes[0]);++slot) {
+        const lie_cuda_qwen4exp_workspace_entry *entry=NULL;
+        for(uint32_t i=0;i<layout.entry_count;++i)
+            if(layout.entries[i].request.id==2u*32u+slot)entry=&layout.entries[i];
+        assert(entry&&entry->request.bytes==recurrent_bytes[slot]);
+    }
     const lie_cuda_qwen4exp_workspace_entry *words=NULL;
     for(uint32_t i=0;i<layout.entry_count;++i)
         if(layout.entries[i].request.id==10u*32u)words=&layout.entries[i];
@@ -174,6 +186,13 @@ int main(void) {
     assert(ple.ple.buffers[LIE_PLE_NQ].data==(void *)(uintptr_t)0x4000);
     assert(ple.ple.buffers[LIE_PLE_NC].data==(void *)(uintptr_t)0x5000);
     assert(ple.ple.buffers[LIE_PLE_CW].data==(void *)(uintptr_t)0x6000);
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_SUMS].bytes==2304);
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_Q].bytes==24576);
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_K].bytes==24576);
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_V].bytes==36864);
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_G].bytes==576);
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_BETA].bytes==576);
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_Y].bytes==36864);
     assert(attention[LAYERS-1].attention.q_projection.data==
         attention[LAYERS-2].attention.q_projection.data);
     assert(recurrent[0].ffn.moe.x.data==recurrent[0].ffn.readout.mixed.data);
@@ -188,6 +207,27 @@ int main(void) {
     assert(ple.ple.buffers[LIE_PLE_X].data&&ple.ple.buffers[LIE_PLE_H].data==(void *)(uintptr_t)0x2000);
     assert(ple.ple.buffers[LIE_PLE_WORDS].data&&
         ple.ple.buffers[LIE_PLE_WORDS].bytes==(uint64_t)ROWS*64u*160u*2u);
+    assert(lie_cuda_qwen4exp_workspace_close(&owner,&error)==LIE_OK);
+    assert(memory.pins==0);
+
+    /* Decode keeps K/V/G/BETA/SUMS but omits prefill-only Q and Y. */
+    init_descriptors(layers,&ple,&stream_marker);
+    for(uint32_t i=0;i<LAYERS-12u;++i)
+        recurrent[i].recurrent.gdn.mode=LIE_GDN_DECODE;
+    decoder.layers=layers;decoder.ple=&ple;
+    assert(lie_cuda_qwen4exp_workspace_decoder_plan(&decoder,&layout,&error)==LIE_OK);
+    for(uint32_t i=0;i<layout.entry_count;++i) {
+        assert(layout.entries[i].request.id!=2u*32u+5u);
+        assert(layout.entries[i].request.id!=2u*32u+10u);
+    }
+    assert(lie_cuda_qwen4exp_workspace_create(&memory,&layout,&owner,&error)==LIE_OK);
+    assert(lie_cuda_qwen4exp_workspace_decoder_bind(&decoder,&ple,owner,&error)==LIE_OK);
+    assert(!recurrent[0].recurrent.gdn.buffers[LIE_GDN_Q].data&&
+        !recurrent[0].recurrent.gdn.buffers[LIE_GDN_Q].bytes);
+    assert(!recurrent[0].recurrent.gdn.buffers[LIE_GDN_Y].data&&
+        !recurrent[0].recurrent.gdn.buffers[LIE_GDN_Y].bytes);
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_K].bytes==24576);
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_Y].bytes==0);
     assert(lie_cuda_qwen4exp_workspace_close(&owner,&error)==LIE_OK);
     assert(memory.pins==0);
 

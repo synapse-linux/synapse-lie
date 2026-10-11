@@ -735,7 +735,7 @@ if(BUILD_TESTING)
   set_tests_properties(qwen4exp-workspace-arena-contract-cpu PROPERTIES TIMEOUT 20)
   add_executable(test-qwen4exp-workspace-bind
     tests/test_qwen4exp_workspace_bind.c src/cuda_qwen4exp_workspace.c
-    src/cuda_qwen4exp_workspace_bind.c)
+    src/cuda_qwen4exp_workspace_bind.c src/cuda_gdn_contract.c)
   target_include_directories(test-qwen4exp-workspace-bind PRIVATE include)
   target_compile_features(test-qwen4exp-workspace-bind PRIVATE c_std_17)
   target_compile_options(test-qwen4exp-workspace-bind PRIVATE -UNDEBUG)
