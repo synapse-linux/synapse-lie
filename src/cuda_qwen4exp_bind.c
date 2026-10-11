@@ -169,7 +169,7 @@ static lie_status collect_layer_sources(const lie_qwen4exp_layer *profile,
     }
     if (profile->kind==LIE_QWEN4EXP_RECURRENT) {
         const bind_encoding encoding[]={BIND_Q8,BIND_Q8,BIND_BF16,BIND_F32,
-            BIND_F32,BIND_Q8,BIND_Q8,BIND_BF16,BIND_Q8};
+            BIND_F32,BIND_NATIVE,BIND_NATIVE,BIND_BF16,BIND_Q8};
         for (uint32_t i=0;i<9;++i) {
             lie_status s=add_source(sources,count,&profile->recurrent[i],encoding[i],e);
             if (s!=LIE_OK) return s;

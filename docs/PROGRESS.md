@@ -53,17 +53,19 @@ not establish CUDA compilation, full-model correctness or performance. The r2
 run exited 3 after 7.62 seconds, with no trial record; its owned group and lease
 were retired and GPU postflight was idle. See the [run receipt](../evidence/qwen38-antirez-dgxspark/qwen38-model-perf-smoke-20261011-r2/summary.txt).
 
-The next exclusive-model smoke completed the memory plan and then exposed a
-third startup gate: a tensor assigned to the Q8-only dense operator is not
-stored as Q8_0 in the checkpoint. The run exited 3 before any inference trial;
-the supervisor retired its process tree and released the lease. The rejection
-now records the exact GGUF tensor name and source type, while continuing to
-refuse implicit requantization. A focused strict-C17 binding test verifies this
-diagnostic and passes in normal and ASan/UBSan builds. This evidence narrows the
-next change to correcting the model-to-operator mapping or adding an explicit
-native-format kernel path for that tensor. No performance result exists yet.
-See the [r3 receipt](../evidence/qwen38-antirez-dgxspark/qwen38-model-perf-smoke-20261011-r3/summary.txt)
-and [diagnostic test](../evidence/qwen38-antirez-dgxspark/qwen38-bind-source-diagnostic-20261011-r1/summary.txt).
+The next exclusive-model smoke completed the memory plan and exposed a dense
+binding mismatch. The instrumented rerun identified
+`blk.0.ssm_beta.weight` as GGUF type 0 (F32). The GDN plan and dense dispatcher
+already support the original F32 projection format; the binder had incorrectly
+required Q8_0. Beta and alpha now bind their native GGUF views, while the
+Q8_0 matrices remain Q8_0. The CPU fixture covers F32 beta/alpha, and the
+focused strict-C17 test passes normally and under ASan/UBSan. The smoke rebuilt
+and linked the CUDA client, but exited 3 at this gate before any inference
+trial; its before/after model stats match. The supervisor retired 219 recorded
+process identities, reports no remaining owned process or reference client,
+and closed the lease. Peak observation was 44 C and 16% GPU utilization during
+startup. There is still no PP/TG result. See the [smoke receipt](../evidence/qwen38-antirez-dgxspark/qwen38-dense-source-type-smoke-20261011-r1/summary.txt)
+and [binding test](../evidence/qwen38-antirez-dgxspark/qwen38-gdn-native-dense-bind-20261011-r1/summary.txt).
 
 The small-row HC fusion from the reference engine is now adapted to Antirez's
 original dense encodings. For rows<=16 with Q8_0 down/up and optional F16

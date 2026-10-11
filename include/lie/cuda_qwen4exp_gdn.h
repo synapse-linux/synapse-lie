@@ -32,9 +32,10 @@ typedef struct {
     uint64_t value_output_bytes,branch_output_bytes;
 } lie_cuda_qwen4exp_gdn_sizes;
 
-/* The 36 recurrent Qwen4Exp layers keep four Q8_0 dense projections in their
- * original GGUF encoding, produce the BF16 GDN row, run LIE's existing
- * TensorFold-derived GDN CUDA chain, then apply the original output projection.
+/* The 36 recurrent Qwen4Exp layers keep each dense projection in its original
+ * GGUF encoding (Q8_0 matrices and supported F32/F16/BF16 parameters), produce
+ * the BF16 GDN row, run LIE's existing TensorFold-derived GDN CUDA chain, then
+ * apply the original output projection.
  * Caller owns all buffers, recurrent state banks, sticky status and stream
  * until completion. Standalone callers zero status before each window; the
  * full-forward composer resets every GDN status before submitting model work.

@@ -116,8 +116,8 @@ static void build_profile(void) {
             tensor_ref(i,&p->recurrent[2],i%8u==0u?LIE_GGUF_BF16:LIE_GGUF_F32);
             tensor_ref(i,&p->recurrent[3],LIE_GGUF_F32);
             tensor_ref(i,&p->recurrent[4],LIE_GGUF_F32);
-            tensor_ref(i,&p->recurrent[5],LIE_GGUF_Q8_0);
-            tensor_ref(i,&p->recurrent[6],LIE_GGUF_Q8_0);
+            tensor_ref(i,&p->recurrent[5],LIE_GGUF_F32);
+            tensor_ref(i,&p->recurrent[6],LIE_GGUF_F32);
             tensor_ref(i,&p->recurrent[7],i%8u==1u?LIE_GGUF_BF16:LIE_GGUF_F16);
             tensor_ref(i,&p->recurrent[8],LIE_GGUF_Q8_0);
         } else {
@@ -282,8 +282,8 @@ int main(void) {
             assert_bf16_view(recurrent[i].recurrent.convolution,&profile[i].recurrent[2]);
             assert_view(recurrent[i].recurrent.dt_bias,&profile[i].recurrent[3],LIE_GGUF_F32);
             assert_view(recurrent[i].recurrent.a_log,&profile[i].recurrent[4],LIE_GGUF_F32);
-            assert_view(recurrent[i].recurrent.beta,&profile[i].recurrent[5],LIE_GGUF_Q8_0);
-            assert_view(recurrent[i].recurrent.alpha,&profile[i].recurrent[6],LIE_GGUF_Q8_0);
+            assert_view(recurrent[i].recurrent.beta,&profile[i].recurrent[5],LIE_GGUF_F32);
+            assert_view(recurrent[i].recurrent.alpha,&profile[i].recurrent[6],LIE_GGUF_F32);
             assert_bf16_view(recurrent[i].recurrent.norm,&profile[i].recurrent[7]);
             assert_view(recurrent[i].recurrent.output,&profile[i].recurrent[8],LIE_GGUF_Q8_0);
         } else {
