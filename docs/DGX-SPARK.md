@@ -61,9 +61,11 @@ reduces launch-grid rows fourfold without repacking the original expert bytes.
 For multi-row prefill, a grouped route map is now shared by the IQ2_XXS gate/up
 and Q2_K down kernels; each CTA reuses a decoded weight across four routes and
 restores their original route positions. Single-row decode keeps the direct
-path. Host contracts cover route-map scratch and launch geometry, but the CUDA
-candidate has not been compiled or numerically checked on Spark, so no speedup
-is claimed. The readout consumes original
+path. Host contracts cover route-map scratch and launch geometry. The CUDA
+candidate is included in the successfully compiled Spark runtime closure, but
+has not been numerically checked on Spark; a dedicated grouped-versus-direct
+Q2_K down-projection GPU test is now registered and awaits a reachable target.
+No speedup is claimed. The readout consumes original
 source encodings; the grouped path retains all 11 BF16 down outputs and applies
 TensorFold's BF16 rounding boundaries for routed sum, shared sigmoid/product,
 branch, injection product and residual add before producing ordered PSS groups.

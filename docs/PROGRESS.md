@@ -42,6 +42,14 @@ Q8_0/F16 path exactly. This establishes synthetic operator parity only, not
 full-model numerical qualification or performance. No Antirez Q2 prefill/decode
 performance benchmark has run yet.
 
+The grouped Q2_K prefill candidate now has an explicit Spark GPU qualification
+test: it builds the grouped route map, compares every BF16 down output to the
+direct operator, and checks the expected 640-column sum and shared-route zeros.
+Its strict C17 host syntax check passes. The focused CPU contracts pass 5/5 in
+Debug and ASan/UBSan. The GPU test is registered but has not run because the
+fresh SSH preflight to the dedicated `.158` timed out; this adds no GPU or
+model-inference result.
+
 A C17 interval-colored workspace layout and checked CUDA owner now bind the
 decoder's planned GDN, QSA, MoE and PLE temporaries into one contiguous arena.
 Same-stream serial layer families share their slots; KV/index caches, recurrent
