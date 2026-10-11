@@ -55,16 +55,8 @@ static lie_status cuda_fail(cudaError_t code,lie_error *e) {
 static lie_status cuda_ok(cudaError_t code,lie_error *e) {
     return code==cudaSuccess?LIE_OK:cuda_fail(code,e);
 }
-static int add_u64(uint64_t a,uint64_t b,uint64_t *out) {
-    if(b>UINT64_MAX-a)return 0;
-    *out=a+b;return 1;
-}
 static int mul_u64(uint64_t a,uint64_t b,uint64_t *out) {
     if(a&&b>UINT64_MAX/a)return 0;
-    *out=a*b;return 1;
-}
-static int mul_size(size_t a,size_t b,size_t *out) {
-    if(a&&b>SIZE_MAX/a)return 0;
     *out=a*b;return 1;
 }
 static int round_up(size_t value,size_t alignment,size_t *out) {
