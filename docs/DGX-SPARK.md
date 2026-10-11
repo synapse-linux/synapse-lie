@@ -36,9 +36,10 @@ path and selects a sixteen-row tile for M>=16 to reuse decoded weights across
 larger prefill batches; this candidate has only host geometry coverage so far.
 Small-row HC decode now has its own Qwen path: it fuses norm/down and up/mix
 while reading dense Q8_0 weights in place and retaining optional F16 injection.
-Other valid HC formats and larger row windows keep the separate operators. A
-synthetic exact-output GPU comparison is registered but has not been built or
-run on Spark, so this source candidate is not yet numerically qualified.
+Other valid HC formats and larger row windows keep the separate operators. Its
+isolated CUDA test now builds and passes on Spark (NVCC 13.0.88, SM 12.1), with
+exact synthetic output parity for injected and no-injection cases. This does
+not qualify full-model numerics or performance.
 The shared
 state/cache implementation now accepts the validated 48-layer schedule and
 256K context through model-specific planning and create calls, including
@@ -136,10 +137,10 @@ unqualified on Spark. The physical-token benchmark's generation loop now
 drives this runtime in source; its input tokenization remains external. Greedy
 sampling no longer copies vocabulary logits to the host; decode includes the
 GPU reduction and synchronization needed to fetch one token ID. HTTP integration
-is also incomplete. The
-grouped prefill candidate still needs CUDA compilation,
-numerical validation and model-scale throughput measurement. The new CUDA
-sources have not been built or run on Spark. CPU contract tests
+is also incomplete. The grouped prefill candidate still needs CUDA compilation,
+numerical validation and model-scale throughput measurement. Aside from the
+isolated HC-fusion test, the new CUDA sources have not been built or run on
+Spark. CPU contract tests
 cover the scheduler, embedding formats, no-injection HC readout, head binding,
 forward submission order and four-row Q2 launch geometry; they establish no
 CUDA numerical parity. The PLE

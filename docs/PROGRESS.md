@@ -26,18 +26,21 @@ prefill logits are discarded without a host copy. The runtime selects greedy
 tokens with the original BF16 GPU argmax and copies back only its I64 index; the
 benchmark includes that reduction and per-token synchronization. The client,
 runtime and Reader barrier pass strict C17 syntax against a temporary CUDA
-declaration stub, but no CUDA build, model inference or PP/TG benchmark has run;
-the stub does not validate kernel compilation, numerical correctness or
-performance. A CUDA-disabled CMake configure also passes.
+declaration stub. A full engine build, model inference and PP/TG benchmark have
+not run; the stub does not validate them. The isolated HC-fusion GPU test below
+is the exception: it compiles only the operator dependency set and does not
+build the engine or load the model. A CUDA-disabled CMake configure also passes.
 
 The small-row HC fusion from the reference engine is now adapted to Antirez's
 original dense encodings. For rows<=16 with Q8_0 down/up and optional F16
 injection, norm/down writes the same BF16 normalized row and F32 logits, then
 up/mix consumes the activations without materializing `up_output`; unsupported
-formats/shapes retain the existing five-stage path. A GPU test compares every
-observable intermediate/output against the separate Q8_0/F16 path for injected
-and no-injection cases. This candidate has only a host eligibility contract so
-far; CUDA compilation and numerical/performance qualification remain open.
+formats/shapes retain the existing five-stage path. On DGX Spark (NVCC 13.0.88,
+SM 12.1), an isolated CUDA build and CTest pass (1/1); both injected and
+no-injection cases match every observable intermediate/output of the separate
+Q8_0/F16 path exactly. This establishes synthetic operator parity only, not
+full-model numerical qualification or performance. No Antirez Q2 prefill/decode
+performance benchmark has run yet.
 
 A C17 interval-colored workspace layout and checked CUDA owner now bind the
 decoder's planned GDN, QSA, MoE and PLE temporaries into one contiguous arena.
