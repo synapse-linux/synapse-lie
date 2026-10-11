@@ -31,6 +31,12 @@ int main(void) {
     assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_OK);
     assert(!sizes.inject_weight_bytes&&!sizes.inject_logits_bytes&&!sizes.injection_bytes&&
            !sizes.up_output_bytes);
+    a.norm.rank=1;a.norm.dimensions[0]=10240;a.norm.dimensions[1]=0;
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_OK);
+    assert(sizes.norm_weight_bytes==20480);
+    a.norm.dimensions[0]=10239;
+    assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_INVALID);
+    a=base();
     a.injection=s(0x870000,8);
     assert(lie_cuda_qwen4exp_hc_readout_validate(&a,&sizes,&error)==LIE_INVALID);
 

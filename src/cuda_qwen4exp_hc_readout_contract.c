@@ -39,6 +39,18 @@ static int view_bytes(const lie_cuda_qwen4exp_tensor_view *v, uint32_t k,
             return 0;
     }
 }
+static int norm_view_bytes(const lie_cuda_qwen4exp_tensor_view *v,
+                           uint64_t *bytes, unsigned *alignment) {
+    if (!v) return 0;
+    if (v->rank == 1 && v->dimensions[0] == WIDE) {
+        lie_cuda_qwen4exp_tensor_view grouped = *v;
+        grouped.rank = 2;
+        grouped.dimensions[0] = HIDDEN;
+        grouped.dimensions[1] = STREAMS;
+        return view_bytes(&grouped, HIDDEN, STREAMS, bytes, alignment);
+    }
+    return view_bytes(v, HIDDEN, STREAMS, bytes, alignment);
+}
 static int empty_view(const lie_cuda_qwen4exp_tensor_view *v) {
     if(!v)return 1;
     if(v->encoded.data||v->encoded.bytes||v->type||v->rank)return 0;
@@ -79,8 +91,9 @@ lie_status lie_cuda_qwen4exp_hc_readout_plan(
     const uint64_t norm_dims[2] = {HIDDEN, STREAMS};
     const uint64_t down_dims[2] = {WIDE, LOW};
     const uint64_t up_dims[2] = {LOW, WIDE};
-    if (a->norm.rank != 2 || a->norm.dimensions[0] != norm_dims[0] ||
-        a->norm.dimensions[1] != norm_dims[1] ||
+    if (!((a->norm.rank == 1 && a->norm.dimensions[0] == WIDE) ||
+          (a->norm.rank == 2 && a->norm.dimensions[0] == norm_dims[0] &&
+           a->norm.dimensions[1] == norm_dims[1])) ||
         (!a->has_inject&&!empty_view(&a->inject_weight)))
         return invalid(e, "Qwen4Exp HC norm or optional inject tensor view differs from the profile");
     if(a->has_inject && (a->inject_weight.type!=LIE_GGUF_F16 ||
@@ -89,7 +102,7 @@ lie_status lie_cuda_qwen4exp_hc_readout_plan(
         return invalid(e,"Qwen4Exp layer inject tensor view differs from Antirez F16 profile");
     uint64_t norm_bytes, down_bytes, up_bytes, inject_bytes;
     unsigned norm_alignment, down_alignment, up_alignment, inject_alignment;
-    if (!view_bytes(&a->norm, HIDDEN, STREAMS, &norm_bytes, &norm_alignment) ||
+    if (!norm_view_bytes(&a->norm, &norm_bytes, &norm_alignment) ||
         !view_bytes(&a->down, WIDE, LOW, &down_bytes, &down_alignment) ||
         !view_bytes(&a->up, LOW, WIDE, &up_bytes, &up_alignment) ||
         (a->has_inject&&!view_bytes(&a->inject_weight,WIDE,STREAMS,
@@ -130,7 +143,7 @@ lie_status lie_cuda_qwen4exp_hc_readout_validate(
     uint64_t norm_bytes=0, down_bytes=0, up_bytes=0, inject_bytes=0;
     unsigned norm_alignment=2u, down_alignment=2u, up_alignment=2u,
              inject_alignment=2u;
-    if(!view_bytes(&a->norm,HIDDEN,STREAMS,&norm_bytes,&norm_alignment) ||
+    if(!norm_view_bytes(&a->norm,&norm_bytes,&norm_alignment) ||
        !view_bytes(&a->down,WIDE,LOW,&down_bytes,&down_alignment) ||
        !view_bytes(&a->up,LOW,WIDE,&up_bytes,&up_alignment) ||
        (a->has_inject&&!view_bytes(&a->inject_weight,WIDE,STREAMS,

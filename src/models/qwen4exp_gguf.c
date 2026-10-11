@@ -93,6 +93,25 @@ static int shape_or_fail(const lie_qwen4exp_tensor *t, uint32_t rank,
            (fail(e, LIE_INVALID, message), 0);
 }
 
+/* TensorFold stores grouped HC norm scales as a flat [hidden * streams]
+ * vector. GGUF also permits the equivalent [hidden, streams] view used by
+ * earlier fixtures; both layouts have the same contiguous element order. */
+static int hc_norm_shape(const lie_qwen4exp_tensor *t,
+                         const lie_qwen4exp_config *c) {
+    if (!t || !t->info || !c || !c->hidden || !c->hc_streams) return 0;
+    const uint64_t wide = (uint64_t)c->hidden * c->hc_streams;
+    if (t->info->rank == 1)
+        return t->info->dimensions[0] == wide;
+    const uint64_t dims[2] = {c->hidden, c->hc_streams};
+    return shape_is(t, 2, dims);
+}
+
+static int hc_norm_shape_or_fail(const lie_qwen4exp_tensor *t,
+                                 const lie_qwen4exp_config *c,
+                                 lie_error *e, const char *message) {
+    return hc_norm_shape(t, c) ? 1 : (fail(e, LIE_INVALID, message), 0);
+}
+
 /* Dense operands retain the GGUF representation used by the checkpoint.
  * Q8_0 is the quantized dense-matrix format in the Antirez Q2 model; the
  * other accepted types cover unquantized control/vector tensors and the
@@ -282,7 +301,6 @@ static lie_status bind_global(const lie_gguf_file *f, lie_qwen4exp_gguf *m,
     if (s != LIE_OK) return s;
     const uint64_t embedding_dims[2] = {m->config.hidden, m->config.vocabulary};
     const uint64_t ple_dims[2] = {m->config.ple_dimension, m->config.ple_rows};
-    const uint64_t hc_norm_dims[2] = {m->config.hidden, m->config.hc_streams};
     const uint64_t hc_down_dims[2] = {
         (uint64_t)m->config.hidden * m->config.hc_streams, m->config.hc_low_rank
     };
@@ -293,7 +311,7 @@ static lie_status bind_global(const lie_gguf_file *f, lie_qwen4exp_gguf *m,
                        "Qwen4Exp embedding dimensions differ from metadata") ||
         !shape_or_fail(&g->output, 2, embedding_dims, e,
                        "Qwen4Exp output dimensions differ from metadata") ||
-        !shape_or_fail(&g->hc_head_norm, 2, hc_norm_dims, e,
+        !hc_norm_shape_or_fail(&g->hc_head_norm, &m->config, e,
                        "Qwen4Exp final HC norm dimensions differ") ||
         !shape_or_fail(&g->hc_head_down, 2, hc_down_dims, e,
                        "Qwen4Exp final HC down dimensions differ") ||
@@ -334,20 +352,19 @@ static lie_status bind_hc(const lie_gguf_file *f, uint32_t i,
     };
     lie_status s = dense_tensors_supported(dense, sizeof(dense) / sizeof(dense[0]), e);
     if (s != LIE_OK) return s;
-    const uint64_t norm_dims[2] = {c->hidden, c->hc_streams};
     const uint64_t down_dims[2] = {
         (uint64_t)c->hidden * c->hc_streams, c->hc_low_rank
     };
     const uint64_t up_dims[2] = {
         c->hc_low_rank, (uint64_t)c->hidden * c->hc_streams
     };
-    if (!shape_or_fail(&l->attn_norm, 2, norm_dims, e,
+    if (!hc_norm_shape_or_fail(&l->attn_norm, c, e,
                        "Qwen4Exp attention HC norm dimensions differ") ||
         !shape_or_fail(&l->attn_down, 2, down_dims, e,
                        "Qwen4Exp attention HC down dimensions differ") ||
         !shape_or_fail(&l->attn_up, 2, up_dims, e,
                        "Qwen4Exp attention HC up dimensions differ") ||
-        !shape_or_fail(&l->ffn_norm, 2, norm_dims, e,
+        !hc_norm_shape_or_fail(&l->ffn_norm, c, e,
                        "Qwen4Exp FFN HC norm dimensions differ") ||
         !shape_or_fail(&l->ffn_down, 2, down_dims, e,
                        "Qwen4Exp FFN HC down dimensions differ") ||
@@ -540,17 +557,16 @@ static lie_status bind_ple(const lie_gguf_file *f, uint32_t i,
     const uint64_t hc_dim = (uint64_t)c->hidden * c->hc_streams;
     const uint64_t key_dims[2] = {c->hidden, hc_dim};
     const uint64_t value_dims[2] = {c->hidden, c->hidden};
-    const uint64_t norm_dims[2] = {c->hidden, c->hc_streams};
     const uint64_t conv_dims[2] = {c->ple_kernel, hc_dim};
     if (!shape_or_fail(&l->ple[0], 2, key_dims, e,
                        "Qwen4Exp PLE key dimensions differ") ||
         !shape_or_fail(&l->ple[1], 2, value_dims, e,
                        "Qwen4Exp PLE value dimensions differ") ||
-        !shape_or_fail(&l->ple[2], 2, norm_dims, e,
+        !hc_norm_shape_or_fail(&l->ple[2], c, e,
                        "Qwen4Exp PLE key norm dimensions differ") ||
-        !shape_or_fail(&l->ple[3], 2, norm_dims, e,
+        !hc_norm_shape_or_fail(&l->ple[3], c, e,
                        "Qwen4Exp PLE query norm dimensions differ") ||
-        !shape_or_fail(&l->ple[4], 2, norm_dims, e,
+        !hc_norm_shape_or_fail(&l->ple[4], c, e,
                        "Qwen4Exp PLE conv norm dimensions differ") ||
         !shape_or_fail(&l->ple[5], 2, conv_dims, e,
                        "Qwen4Exp PLE convolution dimensions differ"))

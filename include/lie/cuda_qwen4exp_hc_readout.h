@@ -27,7 +27,8 @@ typedef struct {
 int lie_cuda_qwen4exp_hc_readout_fused_eligible(
     const lie_cuda_qwen4exp_hc_readout_args *);
 
-/* Qwen4Exp hyper-connection readout for D=2560/S=4/LOW=320. It preserves
+/* Qwen4Exp hyper-connection readout for D=2560/S=4/LOW=320. Norm weights may
+ * use the source flat [D*S] vector or the equivalent [D,S] view. It preserves
  * source tensor encodings: Q8_0 dense projections use the direct Q8 operator;
  * F16/BF16/F32 views remain in their source representation. The split F16
  * inject projection is combined with down activation when has_inject is set;

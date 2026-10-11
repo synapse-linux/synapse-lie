@@ -56,17 +56,23 @@ static void tensor_ref(uint32_t layer,lie_qwen4exp_tensor *out,uint32_t type) {
     *out=(lie_qwen4exp_tensor){.index=(size_t)layer*TENSORS_PER_LAYER+n,.info=t};
 }
 
+static void tensor_as_hc_norm(lie_qwen4exp_tensor *tensor) {
+    lie_gguf_tensor_info *t=(lie_gguf_tensor_info *)tensor->info;
+    t->rank=1;t->dimensions[0]=10240;t->dimensions[1]=0;
+    t->data_bytes=10240u*4u;
+}
+
 static void build_profile(void) {
     config=(lie_qwen4exp_config){.stored_layers=LAYERS+1,.trunk_layers=LAYERS,
         .predictor_layers=1,.ple_layer=17,.full_attention_layers=12};
     for(uint32_t i=0;i<LAYERS;++i) {
         lie_qwen4exp_layer *p=&profile[i];
         p->kind=(i%4u==3u)?LIE_QWEN4EXP_QSA_ATTENTION:LIE_QWEN4EXP_RECURRENT;
-        tensor_ref(i,&p->attn_norm,LIE_GGUF_F32);
+        tensor_ref(i,&p->attn_norm,LIE_GGUF_F32);tensor_as_hc_norm(&p->attn_norm);
         tensor_ref(i,&p->attn_down,LIE_GGUF_F16);
         tensor_ref(i,&p->attn_up,LIE_GGUF_F16);
         tensor_ref(i,&p->attn_inject,LIE_GGUF_F16);
-        tensor_ref(i,&p->ffn_norm,LIE_GGUF_F32);
+        tensor_ref(i,&p->ffn_norm,LIE_GGUF_F32);tensor_as_hc_norm(&p->ffn_norm);
         tensor_ref(i,&p->ffn_down,LIE_GGUF_Q8_0);
         tensor_ref(i,&p->ffn_up,LIE_GGUF_Q8_0);
         tensor_ref(i,&p->ffn_inject,LIE_GGUF_F16);
@@ -106,6 +112,8 @@ static void build_profile(void) {
             tensor_ref(i,&p->ple[2],LIE_GGUF_F32);
             tensor_ref(i,&p->ple[3],LIE_GGUF_F32);
             tensor_ref(i,&p->ple[4],LIE_GGUF_F32);
+            tensor_as_hc_norm(&p->ple[2]);tensor_as_hc_norm(&p->ple[3]);
+            tensor_as_hc_norm(&p->ple[4]);
             tensor_ref(i,&p->ple[5],LIE_GGUF_BF16);
             info[i][next_tensor[i]-1u].dimensions[0]=4;
             info[i][next_tensor[i]-1u].dimensions[1]=10240;
