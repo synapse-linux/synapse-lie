@@ -9493,3 +9493,22 @@ are gone, the model file stats are unchanged, and postflight was 49.9 C with
 fans at step 3/12. The archive and actual command exits are retained in
 `evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r6/`. The fixed
 full forward and PP/TG measurements are still pending.
+
+## 2026-10-11: bind per-tile QSA positions through tile control
+
+r7 advanced past the attention-buffer extent check and then rejected the QSA
+stage loans. Source comparison identified that the state binder left score,
+selection and attention positions attached to the static state cursor, while
+the tiled path requires those three stage descriptors to read the first U32
+of the mutable tile-control word. Preparation and whole-cache pooling must
+keep the real state cursor. The workspace binder now reconnects only the three
+per-tile positions to tile control and leaves preparation position intact.
+
+The workspace-binding CTest passes 1/1 in Debug and under ASan/UBSan, with the
+fixture starting from a stale state-position alias and verifying the retarget.
+r7 built and passed its memory plan but exited 3 during stage-loan validation,
+before any inference trial. Its supervisor reports no remaining owned process;
+the model file stats are unchanged, and postflight was 50.1 C with fans at
+step 3/12. The r7 receipt and logs are under
+`evidence/qwen38-antirez-dgxspark/qwen38-forward-smoke-20261011-r7/`. Full
+forward and PP/TG measurements remain open.

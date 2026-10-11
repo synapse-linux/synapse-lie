@@ -141,6 +141,12 @@ static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
             attention[i].attention.tile_rows=1;
             attention[i].attention.tile_control=(lie_cuda_span){
                 (void *)(uintptr_t)(0x71000u+i*16u),8};
+            lie_cuda_span state_position={
+                (void *)(uintptr_t)(0x90000u+i*16u),sizeof(uint32_t)};
+            attention[i].attention.prep.position=state_position;
+            attention[i].attention.index.position=state_position;
+            attention[i].attention.selection.position=state_position;
+            attention[i].attention.attention.position=state_position;
             attention[i].attention.gate.rows=ROWS;
             attention[i].attention.gate.status=(lie_cuda_span){
                 (void *)(uintptr_t)(0x10000u+i*16u),4};
@@ -260,6 +266,14 @@ int main(void) {
         (uint64_t)ROWS*6144u*2u);
     assert(attention[LAYERS-1].attention.attention.out.bytes==
         (uint64_t)ROWS*6144u*2u);
+    assert(attention[LAYERS-1].attention.prep.position.data!=
+        attention[LAYERS-1].attention.tile_control.data);
+    assert(attention[LAYERS-1].attention.index.position.data==
+        attention[LAYERS-1].attention.tile_control.data);
+    assert(attention[LAYERS-1].attention.selection.position.data==
+        attention[LAYERS-1].attention.tile_control.data);
+    assert(attention[LAYERS-1].attention.attention.position.data==
+        attention[LAYERS-1].attention.tile_control.data);
     assert(attention[LAYERS-1].attention_writeback.fault.data==
         attention[LAYERS-1].attention.gate.status.data &&
         attention[LAYERS-1].attention_writeback.fault.bytes==4);

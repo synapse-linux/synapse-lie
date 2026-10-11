@@ -184,6 +184,15 @@ extent; each attention tile writes into its own window. The focused decoder
 workspace test passes in Debug and ASan/UBSan. r6 itself predates this fix and
 is retained as a diagnostic failure, not a performance measurement. A new
 full-forward smoke is still required before measuring PP/TG.
+
+r7 confirms the full-row output fix passes validation and exposes the next
+descriptor gap: tiled QSA score, selection and attention positions still
+pointed at the static state cursor rather than tile control. The workspace
+binder now retargets those per-tile stage positions while keeping preparation
+and whole-cache pooling on the true state cursor. Debug and ASan/UBSan
+workspace-binding tests pass; r7 stopped before inference output, so this is
+not a performance result. The next full-forward smoke determines whether the
+QSA branch now composes through the gate.
 The generation loop drives this runtime in source, with input tokenization
 external. Greedy sampling
 no longer copies vocabulary logits to the host; decode includes the GPU reduction

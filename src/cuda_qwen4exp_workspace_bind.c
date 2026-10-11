@@ -350,6 +350,13 @@ static lie_status bind_attention(const lie_cuda_qwen4exp_workspace *w,
     a->attention.attention.ids=a->attention.selection.ids;
     a->attention.attention.counts=a->attention.selection.counts;
     a->attention.attention.sparse=a->attention.selection.sparse;
+    if(a->attention.tile_rows) {
+        lie_cuda_span tile_position={
+            a->attention.tile_control.data,sizeof(uint32_t)};
+        a->attention.index.position=tile_position;
+        a->attention.selection.position=tile_position;
+        a->attention.attention.position=tile_position;
+    }
     a->attention.gate.input=a->attention.attention.out;
     a->attention.gate.projected=a->attention.prep.projected;
     a->attention.gate.upstream_status=a->attention.tile_rows?
