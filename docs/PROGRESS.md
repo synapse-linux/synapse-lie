@@ -10040,3 +10040,192 @@ The planned allocation savings are not yet GPU peak measurements, so keep the
 alias as an opt-in memory-footprint candidate. No quality gate was used; run
 exit0, rate review exit0, model metadata unchanged, KFD empty and strong
 closure verified. Receipt: [flat/HC2 alias comparison](../evidence/glm53-flat-hc2-alias-gpu-155-20261011-r1/summary.json).
+
+### Kyojin composite 2K C1 attempt stopped on user request — 2026-10-11
+
+A single run was started on the user-reserved `.155` host for the latest built
+candidate (`92a3f9f7`), using the canonical 2,048 physical IDs, context 4,096,
+chunk 2,048, C1/TG128 and cache off. This binary included the fused mHC
+prefill/apply paths, fused KDA preparation and the FLAT/HC2 buffer alias. The
+run reached `core_ready` but produced no PP/TG event while remaining active for
+more than six minutes. The user asked to stop it. SIGTERM did not retire the
+verified owned child, so SIGKILL was sent only to its recorded process group.
+The runner then recorded exit `-9`; the independent closure verifier exited 0,
+confirmed the supervisor, child and group retired, KFD empty, original lease
+free, and model metadata unchanged. This yields no performance rate and is not
+a valid comparison. The full plan, raw partial JSONL, command result, release
+and hashes are retained in
+[`glm53-kyojin-composite-core2k-155-20261011-r1`](../evidence/glm53-kyojin-composite-core2k-155-20261011-r1/summary.json).
+
+For subsequent GLM performance runs, use `.157` whenever that GPU is free. Do
+not schedule another run there during the active Q2/Core-19 ownership window;
+continue source and build work offline until it is released. The stopped `.155`
+attempt must not be restarted as a duplicate.
+
+### Bounded `.157` rerun plan prepared after Q2 r10 closure — 2026-10-11
+
+The Q2 owner reported strong closure `a4d7de09…` and five-FD release
+`222c7e69…` for r10. A fresh read-only SSH probe reached the expected `.157`
+boot `be3e89fd-955b-47a4-a385-11c3ad98bb78`; `/dev/kfd` had no visible client,
+the model metadata still matched the recorded original, and the registry tail
+was the r10 release. No benchmark or stage was started by that probe.
+
+A fresh, single-command plan now targets the same candidate binary
+`92a3f9f7` and canonical physical 2K input as the stopped `.155` attempt,
+with context4096/chunk2048/TG128/cache0 and a 90-second command cap. The plan
+SHA256 is `9aad0d248feb1056acda8dbada76947d5846eeeeda626c4603721023dcf8dcef`.
+Its runner acquires the five original FDs before staging, records/hash-checks
+the candidate and input, runs an input-only masked preflight, performs one
+original-Q2 request, reviews PP/TG from the completed raw event stream, and
+retains the FDs through two retirement scans and strong closure. Python syntax
+and all frozen local input/source pins pass. Three exact NON USE requests were
+queued to the Q2, Qwen and Point owners; the Codex MCP relay was unavailable,
+so the local `codex queue` fallback accepted them. Strix Point returned an
+exact declaration for this plan; its retained JSON SHA256 is
+`96234d5c790db83bcc743c85775b1ccf1e0816ff9c76e2642ceb4fe0cc34e138` and it is
+now recorded in the local coordination manifest. Exact Q2 and Qwen declarations
+are not present in their current session logs. No remote stage, lease
+acquisition or workload has started.
+
+### Offline Kyojin source-to-binary audit — 2026-10-11
+
+The candidate already links Kyojin's MHA-form dense prefill: its build cache
+has `LIE_GLM53_QWEN_MMQ`, `LIE_GLM53_BATCH_PREFILL`, and
+`LIE_GLM53_DSA_VERIFY_SPLIT` enabled; `nm` finds both
+`lie_glm53_gpu_dsa_mha_batch` and `lie_glm53_qwen_mha_launch`, and
+`batch_dsa` dispatches inside the initial 2K dense window. The candidate also
+links the multi-query DSA verification kernel, though neither that MTP path
+nor the dense-MHA contribution has an original-model rate yet.
+
+Two apparent Kyojin deltas are already covered or representation-specific:
+pool expansion/tail append is fused into LIE's top-k selector, while
+`EXL3_VERIFY_FUSE` folds EXL3 Hadamard transforms into its EXL3 low-row GEMV;
+LIE's original-BF16 MTP projections instead use `bf16_group<4>` to share each
+weight across proposal rows. The exact source-path comparison is in the
+[Kyojin port roadmap](GLM53-KYOJIN-PORT-ROADMAP.md). No source kernel was
+changed and no GPU job was started during this audit.
+
+The stopped 2K candidate also had both `LIE_GLM53_HC_FUSED_PREFILL` and
+`LIE_GLM53_HC_APPLY_FUSED_PREFILL` enabled. Its retained event stream ends at
+`core_ready`, so it contains no layer timing and does not identify either mHC
+kernel as the cause of the long request. The fused mHC path is already a direct
+original-BF16 translation of Kyojin's one-pass/two-pass and apply-plus-next-mix
+schedule; changing it based on this incomplete run would be guesswork. The
+candidate's focused `glm53_batch_layout` CTest passes (1/1).
+
+### Canonical 2K request completed on `.157` — 2026-10-11
+
+After the user clarified that the two absent peer declarations belonged to
+workloads not using `.157` and explicitly directed this test to proceed, the
+single-request scope was frozen as r3 (plan SHA256
+`9aa45924409e593cb26edfb3bcceddadebec81a6baf4ff3cb203aac73489aa16`). The
+runner acquired all five original FDs before staging, found KFD empty, ran the
+masked input preflight, then executed exactly one C1 request using candidate
+`92a3f9f7`, the physical 2048-token input, context4096/chunk2048/TG128, cache
+off. The request, preflight, independent timer review and closure passed. PP
+was 482.206 tok/s and TG 12.240 tok/s. Against the existing `.155` sample at
+368.614/10.139 tok/s, same physical input file and geometry, those PP/TG timers
+are +30.8%/+20.7%. This remains a cross-host, unpaired comparison. Current
+`total_ns` was 73.964 s and `first_token_ns` 62.806 s, versus26.330/11.038 s
+in the reference; current wall output rate is1.731 versus4.861 tok/s. Source
+inspection shows `prefill_ns` times only `lie_sequence_prefill()` and
+`decode_ns` only `lie_inference_run()`. The job wall/first-token timers start
+before submit and include worker preparation, scheduling, token text conversion
+and flow/event delivery. The timed calls sum to14.705 s, leaving59.259 s
+outside those executor timers. A source-path audit narrows the leading setup
+candidate: the wall timer starts before `lie_core_submit`, while the first
+executor timer begins only after request preparation and `lie_sequence_create`.
+For GLM, sequence creation opens a session, reopens the GGUF payload mapping,
+registers the full mapped weight payload with HIP, constructs per-layer views,
+and allocates/zeros per-session buffers; each GPU allocation currently ends
+with a stream synchronization. All of this is outside `prefill_ns` and
+`decode_ns`. This is a concrete unmeasured setup path, not a measured
+attribution for the58.56 s before first output. I added an opt-in JSON timing
+record in `session.c`: set `LIE_GLM53_PHASE_TRACE=1` to split state planning,
+payload open, HIP context open, full weight registration, tensor views,
+per-layer state allocation, operator allocation, batch workspace and identity
+check. It writes only to stderr, leaving the frozen benchmark event stream and
+PP/TG timers untouched; it is disabled by default. The incremental HIP target
+build passes locally. The next admitted original-model run should capture this
+record alongside the existing wall and first-token timers. If session setup
+dominates, share immutable payload registration and weight views across
+sequential C1 requests before attempting more kernel changes. Keep the existing
+PP/TG numbers as executor-only rates and use first-token/wall rates to judge
+serving behavior.
+
+Strong closure SHA256 is `e86439813d43215a07ccd9f984aa8cc57e0a0eebee7433b8a5928406ac0a83a2`;
+release receipt SHA256 is
+`65e4082832b8446e32e5c586a5bbb9f049c4600bbc627201a4d3e5df1a6facfd` and
+collection SHA256 is
+`0141d7c3a370261b0b52b013bf3fc81153dbef66ac690a412ca24795f52306b0`. The
+five FDs were released at00:04:55.128 UTC after two owned-process scans; KFD
+was empty and the receipt grants no future use. Full local result and artifact
+hashes: [`r3 result`](../evidence/glm53-kyojin-core2k-157-20261011-r3/result.json).
+An earlier SSH-blocked invocation remains preserved under the r2 directory;
+neither failed attempt contacted `.157`.
+
+For decode, the measured positive contributors are now composed in the
+opt-in `cmake/glm53/KyojinCandidate.cmake` profile: eight-wave DSA index
+scoring, the Q8 independent K-group load pipeline, and split-key attention.
+Split-key changes only the single-token decode dispatch; the prefill profile
+stays fixed. The grouped-KDA decode experiment remains disabled because its
+matched TG sample was 1.16% slower. The three positive observations came from
+different contexts and single runs, so their gains are not additive. Next
+measurement must compare the composed profile with the same-input parent and
+report PP, TG, first-token and total time together. The composed profile has
+been rebuilt locally as `synapse-lie-bench` (SHA256
+`bfd93d2f4736494b6b3c29025e47bbc336befa6680b6a1e9557e0754cc843b4c`); the
+CMake cache confirms wave/Q8/split-key ON and grouped-KDA decode OFF. The
+batch graph, batch layout and session-lifetime CTests pass (3/3). The graph
+fixture now records fused BF16 mHC projections and checks the split-key decode
+dispatch. That check exposed and led to correction of a fourfold oversized
+output-buffer minimum in both fused mHC prefill kernels: they write one 4096
+element output row per token, while the old guard required 16384. No model was
+loaded and no GPU workload ran. The earlier frozen session-trace plan cannot
+be used for this binary; a new exact plan is staged locally and waiting on
+three plan-bound owner NON USE declarations before remote staging.
+
+### Composite decode profile: repaired pre-stage harness identity — 2026-10-11
+
+The composed decode candidate has local build SHA256
+`bfd93d2f4736494b6b3c29025e47bbc336befa6680b6a1e9557e0754cc843b4c` with
+wave DSA scoring, the Q8 decode pipeline and split-key attention enabled; the
+slower grouped-KDA decode remains disabled. Focused batch layout, graph and
+session-lifetime tests pass 3/3. The host-only graph mock checks the split-key
+dispatch and exposes the fused mHC prefill extent fix, but does not establish
+numerical GPU behavior or rates.
+
+Before any remote stage, bundle inspection found that the initial new-runner
+file still named the closed r3 plan/run ID. This is a harness identity defect,
+not an inference result. It was corrected locally, cross-checked against the
+new plan and coordination file, and the old queued owner requests were marked
+stale. The corrected one-request performance plan has SHA256
+`768d7759e7163872f050dbc084b21ccd489499ed5c54b7f05fb6056be9a1503f`; its
+runner SHA256 is
+`6da59b7c72353dc9b47a60f0cf77685d8843f5dcf1c9d245bb84892b627f6dae`.
+Three fresh plan-bound NON USE requests were queued. No remote stage, lease,
+model load or GPU request has begun. The sole pending outcome is a canonical
+2K C1 performance sample on `.157`, to report PP/TG together with first-token
+and total time against the retained same-input r3 observation; differences in
+token output remain diagnostic and do not veto a performance result.
+
+The focused graph and session-lifetime tests now also pass under ASan/UBSan
+with the exact candidate profile ON and with the relevant dispatch OFF. The
+first OFF sanitizer build exited2 because the graph fixture's 4096-only byte
+counter was not conditionally compiled; it is now guarded by the same feature
+condition as its only caller. Release CTest passes3/3 and the ON/OFF sanitizer
+CTest pairs each pass2/2 (`detect_leaks=0` for the ptrace-based fixture). The
+initial compiler failure and the passing reruns are retained in
+[`asan-validation.json`](../evidence/glm53-kyojin-decode-composite-20261011-r1/asan-validation.json).
+
+A review of the exact `.157` runner then found the previous coordination gate
+only checked the user's authorization and did not actually require peer
+NON USE declarations. The runner now pins the three expected peer thread IDs
+in the plan and validates all three unique plan-bound replies before local SSH;
+the remote supervisor repeats this validation before it creates the stage or
+writes admission. `python3 tests/glm53_coordination_gate.py` passes the empty,
+stale-hash, duplicate-owner and exact-three-owner cases. The plan was refrozen
+as `768d7759e7163872f050dbc084b21ccd489499ed5c54b7f05fb6056be9a1503f`, and
+all three declaration requests were requeued. No SSH, remote stage, lease or
+GPU job has started.
+[Gate test and evidence](../evidence/glm53-kyojin-decode-composite-20261011-r1/coordination-gate-validation.json).

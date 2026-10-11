@@ -34,6 +34,7 @@ static unsigned router_matrix_calls;
 static unsigned direct_q8_calls,direct_router_calls;
 static unsigned decode_groups,decode_resets;
 static unsigned decode_kda_calls,decode_dsa_calls,decode_pool_calls,decode_index_calls,decode_attention_calls;
+static unsigned decode_split_attention_calls;
 static unsigned scalar_index_calls;
 static int inject_decode_index;
 static unsigned decode_heads_k,decode_heads_v,scalar_heads;
@@ -221,6 +222,15 @@ lie_status lie_glm53_gpu_latent_attention(lie_glm53_gpu *g,lie_glm53_gpu_buffer 
     CHECK(scope_active && visible==expected_position+1 && visible<=capacity);
     CHECK(cache==persistent.dsa_latent[i] && out->bytes==64*512*4 && q->bytes==64*512*4);
     ++decode_attention_calls;++numeric_calls;GO("lie_glm53_gpu_latent_attention");return LIE_OK;
+}
+lie_status lie_glm53_gpu_latent_attention_split(lie_glm53_gpu *g,
+    lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *q,
+    const lie_glm53_gpu_buffer *cache,const lie_glm53_gpu_buffer *ids,
+    lie_glm53_gpu_buffer *scratch,uint32_t visible,uint32_t capacity,
+    lie_error *e) {
+    CHECK(scratch && scratch->bytes>=LIE_GLM53_DSA_DECODE_SCRATCH_BYTES);
+    ++decode_split_attention_calls;
+    return lie_glm53_gpu_latent_attention(g,out,q,cache,ids,visible,capacity,e);
 }
 lie_status lie_glm53_gpu_project_heads(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,
     const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,
@@ -512,18 +522,26 @@ lie_status lie_glm53_gpu_hc_pre_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *out
     GO("hc_pre");if(inject_hc==2)return LIE_BACKEND_FAILED;
     ++hc_pre_calls;return LIE_OK;
 }
-/* Keep the invocation fixture linkable when candidate builds compile the
- * opt-in fused symbols into session.c; this fixture does not enable these
- * dispatches or assert their numerical result. */
+/* Mirror fused mHC projection binding and extents in the host-only graph
+ * fixture; numerical arithmetic remains outside this test. */
 lie_status lie_glm53_gpu_hc_fused_prefill(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *split,
     lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *residual,
     const lie_glm53_gpu_buffer *fn,const lie_glm53_gpu_buffer *scale,
     const lie_glm53_gpu_buffer *base,const lie_glm53_gpu_buffer *norm,
     uint32_t tokens,lie_error *e) {
-    (void)g;(void)out;(void)split;(void)scratch;(void)residual;(void)fn;
-    (void)scale;(void)base;(void)norm;(void)tokens;(void)e;
-    return graph_record("hc_fused_prefill");
+    CHECK(scope_active && tokens==block_tokens && out->bytes>=(size_t)tokens*4096u*4u &&
+        out!=split && out!=residual &&
+        out!=fn && out!=scratch && split!=residual && fn->bytes==24u*16384u*2u &&
+        scale->bytes==12 && base->bytes==96 && norm->bytes==4096u*4u);
+    lie_status status=inventory_record(g,fn,30,16384,24,1,
+        "lie_glm53_gpu_bf16_batch",e);
+    if(status!=LIE_OK)return status;
+    ++hc_mix_calls;++hc_pre_calls;
+    status=graph_record("hc_fused_prefill");
+    if(status==LIE_OK && (inject_hc==1 || inject_hc==2))
+        return LIE_BACKEND_FAILED;
+    return status;
 }
 lie_status lie_glm53_gpu_hc_apply_fused_prefill(lie_glm53_gpu *g,
     lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *split,
@@ -531,9 +549,26 @@ lie_status lie_glm53_gpu_hc_apply_fused_prefill(lie_glm53_gpu *g,
     const lie_glm53_gpu_buffer *fn,const lie_glm53_gpu_buffer *scale,
     const lie_glm53_gpu_buffer *base,const lie_glm53_gpu_buffer *norm,
     uint32_t tokens,lie_error *e) {
-    (void)g;(void)out;(void)split;(void)residual;(void)block;(void)fn;
-    (void)scale;(void)base;(void)norm;(void)tokens;(void)e;
-    return graph_record("hc_apply_fused_prefill");
+    if(!(scope_active && tokens==block_tokens && out->bytes>=(size_t)tokens*4096u*4u &&
+        out!=split && out!=residual && out!=block && out!=fn &&
+        block->bytes>=(size_t)tokens*4096u*4u &&
+        fn->bytes==24u*16384u*2u && scale->bytes==12 && base->bytes==96 &&
+        norm->bytes==4096u*4u))
+        fprintf(stderr,"bad fused apply mock: scope=%d tokens=%u/%u out=%zu split=%zu residual=%zu block=%zu fn=%zu scale=%zu base=%zu norm=%zu\n",
+            scope_active,tokens,block_tokens,out->bytes,split->bytes,residual->bytes,
+            block->bytes,fn->bytes,scale->bytes,base->bytes,norm->bytes);
+    CHECK(scope_active && tokens==block_tokens && out->bytes>=(size_t)tokens*4096u*4u &&
+        out!=split && out!=residual && out!=block && out!=fn &&
+        block->bytes>=(size_t)tokens*4096u*4u &&
+        fn->bytes==24u*16384u*2u && scale->bytes==12 && base->bytes==96 &&
+        norm->bytes==4096u*4u);
+    lie_status status=inventory_record(g,fn,30,16384,24,1,
+        "lie_glm53_gpu_bf16_batch",e);
+    if(status!=LIE_OK)return status;
+    ++hc_mix_calls;++hc_pre_calls;++hc_expand_calls;
+    status=graph_record("hc_apply_fused_prefill");
+    if(status==LIE_OK && inject_hc==3)return LIE_BACKEND_FAILED;
+    return status;
 }
 lie_status lie_glm53_gpu_route_batch(lie_glm53_gpu *g,lie_glm53_gpu_buffer *ids,
     lie_glm53_gpu_buffer *weights,lie_glm53_gpu_buffer *fault,
@@ -640,6 +675,7 @@ static void reset_recording(uint32_t position) {
     decode_heads_k=decode_heads_v=scalar_heads=0;inject_decode_heads=0;
     decode_lowrank_calls=scalar_lowrank_calls=inject_lowrank=0;
     decode_kda_calls=decode_dsa_calls=decode_pool_calls=decode_index_calls=decode_attention_calls=0;
+    decode_split_attention_calls=0;
     scalar_index_calls=0;inject_decode_index=0;
     inject_decode=late_cancel=failed_read=failed_drain=0;
     graph_calls=blocks=block_tokens=kda_calls=dsa_calls=route_calls=routed_calls=unique_calls=head_calls=0;
@@ -667,12 +703,14 @@ static void resume_recording(uint32_t position) {
     state_bindings saved=persistent;
     reset_recording(position);persistent=saved;
 }
+#if LIE_GLM53_BATCH_PREFILL && LIE_GLM53_PREFILL_CHUNK4096
 static size_t regular_allocated_bytes(void) {
     size_t total=0;
     for(lie_glm53_gpu_buffer *b=fixture_gpu->buffers;b;b=b->next)
         if(!b->mapped_host)total+=b->bytes;
     return total;
 }
+#endif
 int main(int argc,char **argv) {
     CHECK(argc==2);lie_error e={{0}};lie_gguf_catalog *catalog=NULL;lie_glm53_model *model=NULL;
     CHECK(lie_gguf_catalog_open(argv[1],&catalog,&e)==LIE_OK);
@@ -712,7 +750,8 @@ int main(int argc,char **argv) {
     CHECK(sparse_calls==11);
     CHECK(hc_mix_calls==90*3 && hc_pre_calls==90*3 && hc_expand_calls==90*3);
     CHECK(bf16_indexer_calls==22+44+44);
-    CHECK(bf16_matrix_calls==(LIE_GLM53_BF16_MATRIX?246u:0u));
+    CHECK(bf16_matrix_calls==(LIE_GLM53_BF16_MATRIX?
+        (LIE_GLM53_HC_FUSED_PREFILL?66u:246u):0u));
     CHECK(router_matrix_calls==(LIE_GLM53_ROUTER_MATRIX?84u:0u));
     CHECK(!direct_q8_calls && direct_router_calls==42*3 && dense_pairs==45*3);
     CHECK(route_calls==42*3 && routed_calls==42*3*3 && unique_calls==42*3);
@@ -773,7 +812,8 @@ int main(int argc,char **argv) {
         if(prefill) {
             CHECK(router_matrix_calls==((LIE_GLM53_ROUTER_MATRIX && steps[step][1]>=32)?42u:0u));
             CHECK(bf16_matrix_calls==((LIE_GLM53_BF16_MATRIX && steps[step][1]>=32)?
-                (steps[step][2]>2048?134u:112u):0u));
+                ((steps[step][2]>2048?134u:112u)-
+                 (LIE_GLM53_HC_FUSED_PREFILL?90u:0u)):0u));
             CHECK(kda_chunk_calls==((LIE_GLM53_KYOJIN_KDA && steps[step][1]>=512)?34u:0u));
             CHECK(!hc_decode_calls);
             CHECK(blocks==1 && block_tokens==steps[step][1] && kda_calls==34 && dsa_calls==11);
@@ -789,6 +829,7 @@ int main(int argc,char **argv) {
             CHECK(!blocks && !kda_calls && !dsa_calls && !map_begins && !map_ends);
             CHECK(decode_kda_calls==34 && decode_dsa_calls==11 && decode_pool_calls==11 &&
                 decode_index_calls==11 && !scalar_index_calls && decode_attention_calls==11);
+            CHECK(decode_split_attention_calls==(LIE_GLM53_DSA_DECODE_SPLIT?11u:0u));
             CHECK(decode_groups==42 && decode_resets==1);
             CHECK(decode_heads_k==11 && decode_heads_v==11 && !scalar_heads);
             CHECK(decode_lowrank_calls==68 && !scalar_lowrank_calls);

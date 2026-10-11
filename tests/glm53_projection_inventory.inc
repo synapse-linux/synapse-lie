@@ -115,8 +115,20 @@ static lie_status inventory_record(lie_glm53_gpu *g,
     if(!weight_matches(g,w,t,type,k,m,banks) || (head && projection_heads) ||
        strcmp(path,inventory_path(t,head))) {
         ++projection_failures;
+        const char *actual_name="unmapped tensor";
+        if(g && w && g->mapped_host && w->mapped_host==g->mapped_host) {
+            const lie_gguf_info *info=lie_gguf_catalog_info(inventory_catalog);
+            uint64_t offset=w->mapped_offset>=info->data_offset?
+                w->mapped_offset-info->data_offset:UINT64_MAX;
+            for(uint32_t i=0;i<info->tensor_count;++i) {
+                const lie_gguf_tensor *candidate=lie_gguf_tensor_at(inventory_catalog,i);
+                if(candidate->offset==offset) {actual_name=candidate->name;break;}
+            }
+        }
         if(e)snprintf(e->message,sizeof(e->message),
-            "Unexpected mock projection binding; expected %.180s",t?t->name:"missing");
+            "Unexpected mock projection binding at %u/%u: got %.55s via %.30s; expected %.55s via %.30s",
+            projection_cursor,projection_count,actual_name,
+            path,t?t->name:"missing",t?inventory_path(t,head):"missing");
         return LIE_BACKEND_FAILED;
     }
     if(head)++projection_heads;else ++projection_cursor;

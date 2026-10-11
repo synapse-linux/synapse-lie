@@ -40,14 +40,24 @@ The inter-site path has its own `LIE_GLM53_HC_APPLY_FUSED_PREFILL` switch,
 independent of the existing single-site mHC fusion. This allows a matched
 profile pair without perturbing any other prefill or decode option.
 
-## Current composed checkpoint: 2K on localhost `.155`
+## Historical 2K checkpoint and current composed candidate
+
+The 2K rates below are historical results for the saved candidate profile
+`cmake/glm53/KyojinCandidate.cmake` SHA256
+`0be33228b40a3f09c4050b8163aee9a9c0e8c20db1f0c60cce839ae73fc6333a`. They
+are not performance results for the current profile, whose SHA256 is
+`cbf3c05662fb5e4406cb3c0865b3eb3ac7365776f521587d7fcc325788cd83d2`.
 
 The recent fused-KDA control/candidate pair used a partial profile: IQ2
 BM256, index 64x128/direct top-k and wave decode were all OFF. Those runs
 measured fusion in isolation and must not represent cumulative progress.
 `cmake/glm53/KyojinCandidate.cmake` now selects the composed numerical paths
 explicitly, including when reusing a build directory with stale cache flags.
-KDA fused prep, Q2 down BM256 and split-key decode remain separate experiments.
+The `.157` r3 comparison profile already had wave scoring, the Q8 decode
+pipeline, fused KDA prep and the packed Q2-down pipeline enabled. The current
+profile adds split-key decode; grouped KDA decode and Q2-down BM256 remain off.
+The current candidate also includes the fused-mHC output-extent correction,
+so prefill changes cannot be attributed to decode imports.
 
 | Saved / new executable | PP tok/s | Plain TG tok/s | First token (s) | Total (s) |
 | --- | ---: | ---: | ---: | ---: |
@@ -65,6 +75,33 @@ attribution or long-context claim. The two samples are shown individually,
 not as a median. The final build changes only MTP build admission relative
 to the first composition and does not request speculative execution.
 [Raw runs, exact flags, build hashes and closure](../config/glm53-composed-core2k-155-20261010-results.json).
+
+The current composed binary `92a3f9f7` was measured separately at the
+canonical 128K point with chunk2048, C1/TG128 and cache off: PP293.963 and
+TG9.471 tok/s. Its saved same-geometry control measured PP294.438/TG9.328;
+this one-shot therefore shows no throughput gain, while the planned 128 MiB
+FLAT/HC2 allocation saving was not measured on-device. A 2K request on this
+same binary reached `core_ready` but produced no PP/TG event before the user
+stopped it after more than six minutes. It has no performance rate and must
+not be compared with the historical 362.907 tok/s point. The failed attempt
+and closure are indexed in [the progress record](../docs/PROGRESS.md) and
+[`its retained summary`](../evidence/glm53-kyojin-composite-core2k-155-20261011-r1/summary.json).
+
+The subsequent `.157` 2K sample reported executor-only PP/TG above the saved
+`.155` point, but first-token and total-wall time were much worse. Source
+inspection identifies request/session construction as the highest-priority
+unmeasured interval: `lie_sequence_create` opens the GGUF payload, registers
+the full mapped weights with HIP, builds tensor views, and allocates and
+synchronously clears session buffers before the first prefill timer starts.
+This path is separate from the imported Kyojin kernels and can hide their
+serving benefit. Instrument and measure request preparation and session open
+before extending the context curve or composing more kernels. The opt-in
+session-open trace is now implemented: `LIE_GLM53_PHASE_TRACE=1` writes one
+phase-timing JSON record to stderr without changing the frozen benchmark event
+stream or executor timers, and its HIP static target builds locally. Capture it
+with the next admitted original-model request. If confirmed, reuse immutable
+payload registration and tensor views across sequential C1 requests; retain
+executor PP/TG and end-to-end first-token/wall rates as separate results.
 
 The build audit also found a real missing connection: `ExistingBench.cmake`
 forced `LIE_MTP=OFF` for the core worker and `LIE_MTP=0` for the CLI despite
@@ -392,6 +429,48 @@ source imports are composed. A fresh no-override Release configure resolves
 wave ON and reproduces the measured executable byte-for-byte.
 [Result, exact plans, raw sample and closures](../config/glm53-dsa-decode-wave-155-20261010-r2-results.json).
 
+## Decode composition: wave scorer, Q8 pipeline and split-key attention
+
+The decode contributions now have an explicit opt-in composition in
+`cmake/glm53/KyojinCandidate.cmake`. It leaves all prefill choices unchanged and selects
+the eight-wave DSA index scorer (+12.00% TG in its one-shot 128K screen), the
+decode-only Q8 K-group load pipeline (+0.68% TG in its one-shot 2K screen),
+and split-key latent attention (+0.31% TG in its one-shot 128K screen). These
+are independent decode dispatches, so the small options are composed without
+changing the separate KDA prefill route. The combined effect is not yet
+measured; percentages from different contexts and parent builds must not be
+added together. This profile is experimental until one canonical matched run
+captures PP, TG, TTFT and total time.
+
+The grouped KDA Q8 decode experiment stays OFF: its matched 16K sample measured
+TG −1.16%, despite reducing activation-pack launches. Keep that source import
+available for future profiling, but do not enable it in the active decode
+composition. Output identity and numerical diagnostics do not gate performance
+eligibility.
+
+The composed local binary passes the batch graph, batch layout and
+session-lifetime CTests. The graph fixture now records fused BF16 mHC bindings
+and verifies that split-key attention is selected on decode. It exposed a
+fourfold oversized output extent in both fused mHC prefill guards: the kernels
+write 4096 output elements per token, while the checks required 16384. The
+guards now match the actual output plane. This fixes path admission; the effect
+on model prefill rate remains unmeasured. A new matched 2K performance plan is
+frozen against the rebuilt candidate and awaits exact plan-bound NON USE
+declarations before `.157` staging. A local pre-stage audit caught stale r3
+constants in the first runner draft; no stage occurred. The runner and plan
+now agree on r1 (plan SHA256
+`768d7759e7163872f050dbc084b21ccd489499ed5c54b7f05fb6056be9a1503f`). The
+runner now refuses to SSH or create a remote stage unless all three distinct
+expected peer threads declare NON USE for this exact plan hash. Its local test
+rejects missing replies, a stale hash and duplicate owners. These requests were
+requeued against the corrected plan; remote staging remains false.
+The graph and session-lifetime tests also pass under ASan/UBSan with the
+candidate profile ON and OFF (`detect_leaks=0`, because the test harness uses
+ptrace). The OFF build first exposed an unused test helper under `-Werror`;
+the helper is now guarded by the same chunk/profile condition as its only use.
+The failure and both sanitizer reruns are retained in
+[`the local sanitizer record`](../evidence/glm53-kyojin-decode-composite-20261011-r1/asan-validation.json).
+
 ## What is actually connected
 
 | Execution block | Current measured candidate | Remaining conversion |
@@ -399,8 +478,8 @@ wave ON and reproduces the measured executable byte-for-byte.
 | BF16 and F32 router matrices | Matrix paths enabled for prefill; decode uses its existing entries | Preserve these imports in one reproducible candidate profile; select dense tiles by the actual original-weight shapes. |
 | IQ2 gate/up and Q2 down | IQ2 paired gate/up BM256 and opt-in single-matrix Q2-down BM256 are connected. The latter is mixed by context (PP −3.19% at 16K, +1.06% at 128K in one sample). | Complete the routed bundle and choose the context/shape dispatch only after the other prefill imports; decode remains separate. |
 | Kyojin chunk KDA | Block-16 inverse connected in prefill; +4.27% PP at 16K and +10.28% at 128K on one `.155` sample per point. Staged fusion has one-shot matched 2K/16K/128K results above. | Keep fusion selectable and default OFF pending repetition or a measured composite; its 16K and 128K total-time effects are mixed. Retain standalone kernels as the control and keep decode separate. |
-| DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile and direct top-k connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Keep score/refinement policies independently selectable; retain split-key as a measured alternative, and compose the default wave scorer with selected prefill imports before final integration/task evaluation. |
-| Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected; the Kyojin-shaped original-Q8 decode load pipeline is enabled in the explicit candidate profile, only for decode | Preserve as a small TG contributor (+0.68% in the saved one-shot screen) and measure it in the composed candidate; no missing basic ROCm arithmetic API. |
+| DSA attention | Dense first-block path, sparse two-pass QK/PV, original-format 64x128 score tile, direct top-k, wave scorer and split-key decode are connected. At 128K, direct top-k gives PP +8.04% and total −7.14% in one sample; wave decode scorer gives TG +12.00% and total −0.76% versus the saved direct-top-k parent. | Measure wave plus split-key together at canonical points; preserve score/refinement alternatives for later shape dispatch. |
+| Q8 dense/vector projections | Original Qwen-derived I8 WMMA / native integer dot paths connected; the Kyojin-shaped original-Q8 decode load pipeline is enabled in the explicit candidate profile, only for decode | Measure its composed TG contribution (+0.68% in the saved one-shot screen) with wave and split-key; no missing basic ROCm arithmetic API. |
 | mHC / residual operations | Owned graph and decode numerical ports; opt-in Kyojin one-pass/two-pass fused mHC and single-chunk attention-apply→FFN-mix fusion are connected | Measure the composed path on canonical 2K C1; keep decode and original BF16 weights unchanged. |
 | GLM MTP | Original embedded layer45, target capture/replay, GPU-side shifted-prompt cache priming, one-position predictor forward, verified greedy burst/correction/bonus and predictor reconciliation are source-connected to the existing ABI; draft and verification greedy reductions run on GPU | Two original-model C1 screens at2K show no TG benefit over the saved AR sample. Moving argmax off-host reduced transfer volume but TG was4.945 tok/s versus10.431 AR; target-state restore/replay remains the larger source-level cost. Keep opt-in; require a no-replay design or phase attribution before another MTP model run. |
 
@@ -432,7 +511,7 @@ CMake option. [Build/link audit](../evidence/glm53-kyojin-port-roadmap-r1/dispat
 | 3 | **Complete DSA prefill at 128K** | Port the query/key tile reuse and bounded score/top-k slab from `dsa_triton.py` and `mla_attn.py`; integrate scoring, selection and sparse attention as one stage. Reuse the existing QK/PV bodies where already equivalent. | Direct top-k is connected and measured: PP +8.04%, total −7.14% in one 128K sample versus exact F32 refinement, with first output difference at token78. Adaptive backing keeps full scores through 128K, uses 1024-query tiles from 256K to <512K and 512-query tiles thereafter. The named candidate now includes this long-context memory route; it has no candidate model-fit or throughput result yet. |
 | 4 | **Dedicated short-query decode and verify paths** | Adapt Kyojin's split-key DSA/partial combination, few-query head-wave indexer and short-row projection policy to original weights. Reuse native I8 Q8 readers and keep prefill/decode dispatch independent. | Split-key has a neutral one-shot TG result (+0.31%); wave scoring has a promising +12.00% one-shot TG result with prefill nearly flat. Compose these with the other selected imports before spending another full-model cycle. |
 | 5 | **GLM MTP through the existing LIE ABI** | Source now connects explicit same-GGUF predictor admission, up to three greedy proposals, target verification, accepted-prefix replay, correction/bonus selection, EOS suppression, cancellation-aware publication and added GPU memory reporting. Single-token decode also keeps the predictor frontier aligned. | Host provider contract and fake-GPU session lifecycle fixtures pass under ASan/UBSan; the C17 executor and linked HIP static libraries compile locally. The session fixture checks allocation/close and late allocation cleanup, not GPU state replay. C1 only; prefix transfer unsupported. After the remaining imports are finished, run one grouped integration/device bundle covering stop at frontier/proposal/correction, mismatch at each draft position, full acceptance plus bonus, partial accept, cancellation and context edges; compare AR/MTP rates, drafted/accepted counts, verification work and memory. Correctness/task-quality signals stay diagnostic rather than performance vetoes. |
-| 6 | **Fuse mHC prefill preparation** | Port Kyojin's single-chunk one-pass and multi-chunk two-pass projection reduction, residual RMS, coefficient generation, stream collapse and consumer RMS into an opt-in original-BF16/F32 path. | Both dispatches and the diagnostic fixture compile; C17 layout CTest and ASan/UBSan pass. Synthetic and canonical original-Q2 2K C1 measurements are pending. Output deltas are diagnostic only; keep the candidate selectable regardless of them. |
+| 6 | **Fuse mHC prefill preparation** | Port Kyojin's single-chunk one-pass and multi-chunk two-pass projection reduction, residual RMS, coefficient generation, stream collapse and consumer RMS into an opt-in original-BF16/F32 path. | Both dispatches and the diagnostic fixture compile; C17 layout CTest and ASan/UBSan pass. The current composed candidate's canonical 2K request did not complete, so there is no mHC performance attribution. Do not repeat that composition unchanged; diagnose or isolate it for one bounded run on `.157` after that GPU is free. Output deltas do not gate performance. |
 | 7 | **One integrated candidate and final evaluation** | Compose the beneficial prefill and decode selections; wire the same provider into existing bench/server paths. Finish integration and task evaluation after the source imports. | Full 2K/8K/16K/32K/64K/128K PP/TG table and graph, plus separately reported task outcomes and MTP results. |
 
 ### Remaining Kyojin DSA decode import: multi-query verification
@@ -452,6 +531,37 @@ candidate enables the option; its full HIP binary and C17 workspace test build
 locally. No GPU execution or rate result exists, and the earlier single-query
 split result (+0.31% TG in one sample) says nothing about this multi-query path.
 Keep its effect diagnostic during the eventual grouped MTP integration.
+
+The pinned Kyojin `EXL3_DSA_GLUE_FUSE` does not identify another useful standalone
+kernel port for this executor. Kyojin fuses the post-top-k tensor glue that
+expands each selected pool ID to four token IDs, masks invalid entries, and
+appends the incomplete tail pool. LIE's existing `index_select` and batched
+selector already write those four expanded IDs and the tail directly in the
+same GPU kernel that commits top-k results (`dsa.hip.inc` and
+`index_select_batch.hip.inc`). Porting the Triton glue literally would add no
+launch removal to LIE; keep attention on the still-unmeasured multi-query
+verification path instead. This is a source-path comparison, not a performance
+claim.
+
+Kyojin's MHA-form dense prefill is already connected too. For a prompt chunk
+inside the initial 2K dense window, `batch_dsa` dispatches to
+`lie_glm53_gpu_dsa_mha_batch`: it projects the compressed latent through the
+original per-head Q8 K/V weights and calls the existing tiled MHA kernel. This
+matches Kyojin's dense-window strategy while the later sparse region uses the
+latent DSA path. The dispatch and kernel connection are present in the named
+candidate; their contribution is not yet isolated in a matched original-model
+measurement. Do not start a second dense-MHA port before measuring the existing
+one.
+
+Kyojin's `EXL3_VERIFY_FUSE` is also representation-specific in its current
+form: it replaces the 2–8-row EXL3 decode projection with a kernel that folds
+both EXL3 Hadamard transforms into weight decoding. GLM's MTP verifier instead
+feeds original BF16 matrices through `batch_matrix`; 2–3-row projections use
+LIE's `bf16_group<4>` path, which already shares each loaded BF16 weight across
+the proposal rows. Thus copying the EXL3 kernel would not connect to these
+weights, and the reusable row-sharing idea is already active. Keep the
+multi-query DSA attention split as the candidate-specific verification port;
+this audit does not claim an MTP speedup.
 
 Milestones 1–3 are the prefill track. Milestone 1's matched performance screen
 is now complete but remains unqualified statistically; the next device

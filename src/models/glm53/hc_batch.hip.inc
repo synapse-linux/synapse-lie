@@ -348,7 +348,7 @@ extern "C" lie_status lie_glm53_gpu_hc_apply_fused_prefill(lie_glm53_gpu *g,
     uint32_t chunks=(16384u+chunk_cols-1)/chunk_cols;
     if(chunks!=1)return fail(e,LIE_UNSUPPORTED,"Fused mHC apply requires one projection chunk");
     const lie_glm53_gpu_buffer *b[]={out,split,residual,block,fn,scale,base,norm};
-    const size_t bytes[]={tokens*16384ull,tokens*96ull,tokens*65536ull,
+    const size_t bytes[]={tokens*4096ull,tokens*96ull,tokens*65536ull,
         tokens*16384ull,24ull*16384ull*2ull,12ull,96ull,4096ull*4ull};
     for(unsigned i=0;i<8;++i) {
         const uintptr_t alignment=(i==0 || i==2 || i==3)?15u:(i==4?7u:3u);
@@ -400,7 +400,7 @@ extern "C" lie_status lie_glm53_gpu_hc_fused_prefill(lie_glm53_gpu *g,
     uint32_t chunks=(16384u+chunk_cols-1)/chunk_cols;
     const size_t partial_bytes=(size_t)tokens*chunks*25u*4u;
     const lie_glm53_gpu_buffer *b[]={out,split,residual,fn,scale,base,norm};
-    const size_t bytes[]={tokens*16384ull,tokens*96ull,tokens*65536ull,
+    const size_t bytes[]={tokens*4096ull,tokens*96ull,tokens*65536ull,
         24ull*16384ull*2ull,12ull,96ull,4096ull*4ull};
     for(unsigned i=0;i<7;++i) {
         const uintptr_t alignment=(i==0 || i==2)?15u:(i==3?7u:3u);

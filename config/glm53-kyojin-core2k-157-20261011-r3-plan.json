@@ -1,0 +1,131 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-kyojin-core2k-157-plan.v1",
+  "run_id": "glm53-kyojin-core2k-157-20261011-r3",
+  "host": "192.168.5.157",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-kyojin-core2k-157-20261011-r3",
+  "scope": "One canonical original-antirez-GLM-Q2 C1 request on .157 using the same candidate binary and physical 2048-token input as the incomplete .155 attempt. Capacity4096, chunk2048, TG128, cache0, warmups0/repetitions1. Performance-only; output and numerical differences do not gate collection. Stop this command after 90 seconds. No build, install, tuning, quality test, model conversion or future grant. Explicit user authorization for this one run; Q2 and Qwen processes are confirmed by the user not to use .157. Admission still requires exclusive acquisition of all five original FDs and empty KFD before staging.",
+  "previous_registry_sha256": "97d458528534488ddf99fd62be49357b7cf74180cd9c4cb2afc1c97645322a61",
+  "predecessor": {
+    "label": "halo-original-core19-q2-full-20261010-r10",
+    "strong_closure_sha256": "a4d7de0938769feb8bd2c33a9deedf7e7ddaa53eca64b9d6488fa5061c980f03",
+    "release_sha256": "222c7e69dac901934e4e71140edbb760c5806c907ae2d98e776fd0a40685339d"
+  },
+  "cpu_limit_celsius": 98,
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": {
+    "st_dev": 53,
+    "st_ino": 786094,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1787989371366313995,
+    "st_ctime_ns": 1787989421761133727,
+    "st_atime_ns": 1787939182094821252
+  },
+  "runner": "tools/glm53-kyojin-core2k-157-20261011-r3-window.py",
+  "runner_sha256": "b594cbaf6014c187dc0a4e8ad4f06579f3a543472cc22221ba790b6596e099fb",
+  "reviewer": "tools/review-glm53-kyojin-core2k-157.py",
+  "reviewer_sha256": "c566c06d518702b2f46cab8c037fc45d7dbfec4c15f0622cf5aa9ff312754b01",
+  "coordination_file": "config/glm53-kyojin-core2k-157-20261011-r3-coordination.json",
+  "leases": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+      "identity": [
+        53,
+        4486194
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+      "identity": [
+        53,
+        3232146
+      ]
+    },
+    {
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+      "identity": [
+        53,
+        3206482
+      ]
+    },
+    {
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+      "identity": [
+        53,
+        3228451
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+      "identity": [
+        53,
+        5078770
+      ]
+    }
+  ],
+  "binaries": {
+    "candidate": {
+      "path": ".deps/glm53-flat-hc2-alias-kyojin-r1/synapse-lie-bench",
+      "staged_path": "candidate/synapse-lie-bench",
+      "sha256": "92a3f9f7b9b129c8ce5282cef47e77e5281e421c767416ebc912f9a0f60429dc"
+    }
+  },
+  "inputs": {
+    "core2k": {
+      "path": "evidence/glm53-existing-bench-input-2048-r1/physical-ids.json",
+      "staged_path": "physical-ids.json",
+      "sha256": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5"
+    }
+  },
+  "source_pins": {
+    "cmake/glm53/KyojinCandidate.cmake": "6d2bbd3606cfd5bae3fa05cc543f110e51253be091f1e743ab0965f1b5ab149e",
+    "evidence/glm53-flat-hc2-alias-build-20261011-r1/build.json": "baa25b571905d35cb347d2aea0f9f604e241d23d21a3a04b0943d046c48022f3"
+  },
+  "input_preflights": [
+    {
+      "tag": "preflight",
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tag": "candidate",
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "4096",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "90000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/bench.jsonl"
+      ]
+    }
+  ],
+  "command_timeout_seconds_each": 90,
+  "no_quality_gate": true,
+  "future_grant": false
+}
