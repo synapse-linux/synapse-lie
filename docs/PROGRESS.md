@@ -9197,3 +9197,12 @@ CUDA PLE-table target. The correct dependency is the shared CPU table owner
 No model load or forward ran. The runner released the lease and the postflight
 observed 0% GPU utilization with the fan controller at 0/12. The run receipt
 and full linker log are retained in `evidence/qwen38-antirez-dgxspark/`.
+
+The next isolated build also compiled the complete model runtime and both
+benchmark source files, then failed at link (build exit 2):
+`cuda_qwen4exp_state_bind.c` calls `lie_cuda_qwen4exp_compute_enqueue`, but the
+static target graph did not order the compute archive after the state binder.
+The `lie_cuda_qwen4exp_state -> lie_cuda_qwen4exp_compute` usage dependency is
+now explicit after both CMake targets are declared. No inference ran; the
+lease was released and the recorded postflight shows 0% GPU utilization. The
+full log and receipt remain in the run evidence directory.

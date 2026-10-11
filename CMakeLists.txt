@@ -1751,6 +1751,10 @@ if(LIE_CUDA_KERNELS)
   target_compile_features(lie_cuda_qwen4exp_compute PUBLIC c_std_17)
   target_include_directories(lie_cuda_qwen4exp_compute PUBLIC include)
   target_link_libraries(lie_cuda_qwen4exp_compute PUBLIC lie_cuda_qwen4exp_embedding lie_cuda_qwen4exp_decoder lie_cuda_qwen4exp_head lie_cuda_qwen4exp_bind lie_cuda_qwen4exp_status lie_cuda_qwen4exp_workspace CUDA::cudart)
+  # State-window submission binds model state and then queues the compute graph.
+  # Declare this after both targets exist so static-link order includes compute
+  # after the state binder that calls it.
+  target_link_libraries(lie_cuda_qwen4exp_state PUBLIC lie_cuda_qwen4exp_compute)
   add_library(lie_cuda_qwen4exp_runtime STATIC src/cuda_qwen4exp_runtime.c)
   target_compile_features(lie_cuda_qwen4exp_runtime PUBLIC c_std_17)
   target_include_directories(lie_cuda_qwen4exp_runtime PUBLIC include)
