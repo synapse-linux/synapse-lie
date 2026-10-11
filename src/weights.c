@@ -370,6 +370,40 @@ void lie_weight_close(lie_weight_file **p) {
     for (size_t i=0;i<f->count;++i) free((void *)f->tensors[i].info.name);
     free(f->tensors); free(f);
 }
+lie_status lie_weight_file_reference_fd(int fd,lie_weight_file **out,lie_error *e) {
+    if(fd<0 || !out || *out)return fail(e,LIE_INVALID,"Invalid raw weight source descriptor or destination");
+    if(sizeof(off_t)<8)return fail(e,LIE_UNSUPPORTED,"Raw weight sources require 64-bit file offsets");
+    int flags=fcntl(fd,F_GETFL);
+    if(flags<0 || (flags&O_ACCMODE)==O_WRONLY
+#ifdef O_PATH
+       || (flags&O_PATH)
+#endif
+       )return fail(e,LIE_INVALID,"Raw weight source descriptor is not readable");
+    struct stat identity;
+    if(fstat(fd,&identity)!=0 || !S_ISREG(identity.st_mode) || identity.st_size<=0)
+        return fail(e,LIE_INVALID,"Raw weight source is not a positive regular file");
+    int owned=fcntl(fd,F_DUPFD_CLOEXEC,0);
+    if(owned<0)return fail(e,LIE_BACKEND_FAILED,"Cannot duplicate raw weight source descriptor");
+    struct stat pinned;
+    if(fstat(owned,&pinned)!=0 || pinned.st_dev!=identity.st_dev || pinned.st_ino!=identity.st_ino ||
+       pinned.st_size!=identity.st_size || pinned.st_mtim.tv_sec!=identity.st_mtim.tv_sec ||
+       pinned.st_mtim.tv_nsec!=identity.st_mtim.tv_nsec || pinned.st_ctim.tv_sec!=identity.st_ctim.tv_sec ||
+       pinned.st_ctim.tv_nsec!=identity.st_ctim.tv_nsec) {
+        close(owned);
+        return fail(e,LIE_BACKEND_FAILED,"Raw weight source changed while pinning its descriptor");
+    }
+    lie_weight_file *f=calloc(1,sizeof(*f));
+    if(!f) {close(owned);return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate raw weight source owner");}
+    f->fd=owned;f->identity=pinned;*out=f;return LIE_OK;
+}
+lie_status lie_weight_source_range(const lie_weight_file *f,uint64_t offset,uint64_t bytes,
+                                   lie_weight_source *out,lie_error *e) {
+    if(!f || !out || offset>(uint64_t)f->identity.st_size ||
+       bytes>(uint64_t)f->identity.st_size-offset)
+        return fail(e,LIE_INVALID,"Raw weight source range exceeds its pinned file");
+    lie_weight_source s={f,offset,bytes};
+    lie_status r=lie_weight_source_check(&s,e);if(r==LIE_OK)*out=s;return r;
+}
 static lie_status open_shard(int directory, const char *path, uint64_t *budget,
                             lie_weight_file **out, lie_error *e) {
     if (!out || *out || !path || !*path) return fail(e,LIE_INVALID,"Expected an empty shard handle and a path");

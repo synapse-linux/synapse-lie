@@ -2,6 +2,7 @@
 #ifndef LIE_CUDA_WEIGHT_SOURCE_H
 #define LIE_CUDA_WEIGHT_SOURCE_H
 #include "lie/cuda_memory.h"
+#include "lie/qwen4exp_gguf.h"
 #include "lie/cuda_weight_pack.h"
 #include "lie/weight_ahead.h"
 #ifdef __cplusplus
@@ -27,6 +28,12 @@ typedef struct {
  * Partial creation can return an owner for checked close, without payload I/O. */
 lie_status lie_cuda_weight_source_plan(const lie_cuda_weight_source_options *,uint64_t *,lie_error *);
 lie_status lie_cuda_weight_source_create(const lie_weight_index *,lie_direct_reader *,lie_weight_ahead *,
+    lie_cuda_memory *,const lie_cuda_weight_source_options *,lie_cuda_weight_source **,lie_error *);
+/* Same device allocator/direct-reader ownership for the validated Antirez
+ * Q2 GGUF catalogue. ReadAhead remains optional and is currently supported
+ * only for Safetensors indexes; the original GGUF ranges retain their file
+ * identity and use the shared two-slot direct-reader path. */
+lie_status lie_cuda_weight_source_create_gguf(const lie_qwen4exp_gguf *,lie_direct_reader *,
     lie_cuda_memory *,const lie_cuda_weight_source_options *,lie_cuda_weight_source **,lie_error *);
 /* Optional creator-only shard observer, installed before the first get. Called
  * after successful named upload/source validation, before loan publication.

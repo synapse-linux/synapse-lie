@@ -81,6 +81,22 @@ static void limits(void) {
     }
     free(out);free(scratch);f=(fixture){0};run(&s,1,1,widths,ids,40,40,120,&f);
 }
+static void single_plane(void) {
+    const lie_row_read_source source={0,4,{100,0,0}};
+    const size_t widths[]={2,0,0};
+    const lie_row_ref ids[]={{0,3},{0,1},{0,3},{0,0}};
+    lie_row_read_sizes z;assert(lie_row_read_plan(1,1,widths,4,&z,NULL)==LIE_OK);
+    unsigned char *out=malloc(z.output_bytes);void *scratch=malloc(z.scratch_bytes);assert(out && scratch);
+    fixture f={0};lie_io_batch io={&f,dispatch};lie_row_read_stats stats={0};
+    assert(lie_row_read(&source,1,1,widths,ids,4,out,z.output_bytes,scratch,z.scratch_bytes,
+                        read_bytes,&f,&stats,&io,NULL)==LIE_OK);
+    assert(z.output_bytes==8 && stats.rows==4 && stats.unique_rows==3 && stats.read_calls==2);
+    assert(stats.source_bytes==6 && stats.staged_bytes==8 && f.count==2);
+    for(uint32_t i=0;i<4;++i)for(size_t j=0;j<2;++j)
+        assert(out[(size_t)i*2+j]==byte_at(0,100+(uint64_t)ids[i].row*2+j));
+    assert(lie_row_read_plan(1,1,(const size_t[]){0,0,0},4,&z,NULL)==LIE_INVALID);
+    free(out);free(scratch);
+}
 int main(void) {
-    cross_shard();limits();puts("SSD row reads: unique/order restoration, cross-shard runs, 1 MiB bound, 16 batches and failed-read drain PASS (HOST ONLY)");return 0;
+    cross_shard();limits();single_plane();puts("SSD row reads: unique/order restoration, cross-shard and single-plane runs, 1 MiB bound, 16 batches and failed-read drain PASS (HOST ONLY)");return 0;
 }

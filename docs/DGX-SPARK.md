@@ -1,16 +1,160 @@
 # DGX Spark engine port
 
-`feature/dgx-spark` starts from `develop` and incorporates qualified checkpoint
-`07427b1`. The owned C17/CUDA text engine executes all 48 original layers
-through the shared session/generation/physical-token benchmark path. The
+The reference branch `feature/dgx-spark` starts from `develop` and incorporates
+qualified checkpoint `07427b1`. Its owned C17/CUDA text engine executes all 48
+original layers through the shared session/generation/physical-token benchmark
+path. The
 [latest complete-model comparison](DGX-HC-FUSION.md) qualifies small-row HC
 fusion but establishes no throughput gain. GPU sampling, graph replay, native
 batching and tokenizer/production HTTP binding remain; HTTP still uses the
 transitional Gufo provider. This engine is the implementation reference for the
-Qwen3.8 Spark path; its ModelOpt weight binding is not yet adapted to the
-Antirez Q2 checkpoint in this branch. MTP/vision belong to another fork. Source,
-builds and evidence remain in persistent linked worktree and isolated remote
-capsules.
+Qwen3.8 Spark path. This branch now has a bounded read-only C17 GGUF header and
+tensor reader plus a Q2 profile catalogue for the 48 autoregressive layers.
+The catalogue checks the Antirez Q2 metadata, layer schedule, hyper-connection
+inject tensors, routed IQ2_XXS/Q2_K geometries, QSA/GDN roles and PLE descriptor
+while leaving payloads encoded and the 102 GB BF16 PLE table file-backed. It
+also validates the 256K context, RMS epsilon and RoPE base. It exposes typed
+device views carrying each tensor's GGUF format and dimensions through LIE's
+shared pinned source/direct-reader path. The CUDA weight owner plans and uploads
+selected AR tensors in their original encodings through the existing two-slot
+O_DIRECT/fallback flow. Dense Q8_0 matrices remain Q8_0; F32/F16/BF16 auxiliary
+tensors and HC injection remain in their source formats. Q2 applies only to the
+routed IQ2_XXS/Q2_K experts, and the binder rejects those expert formats on
+dense operands. A transactional binder maps resident views into all 48
+preallocated HC/GDN/QSA/MoE descriptors and PLE Q8_0 key/value projections plus
+its BF16 convolution weight only after the whole schedule and encoding map
+validates. GDN convolution/norm are bound as BF16 and recurrent vectors as
+F32, matching the existing GDN validator. HC mixer formats remain
+model-declared exceptions; all five active QSA projections require Q8_0.
+The weight owner now classifies TensorFold cscale from all 48 attention HC
+norms and uploads the resulting F32 gamma values in a separately budgeted arena.
+The binder supplies derived HC/head/QSA/PLE gamma views while retaining original
+encoded weights. Workspaces remain caller setup. A direct Q8_0 CUDA
+matmul and a typed Q8_0/BF16 projection bridge now consume the resident bytes
+without affine4/Q2 repacking. The Q8_0 kernel now retains its four-row small-M
+path and selects a sixteen-row tile for M>=16 to reuse decoded weights across
+larger prefill batches; this candidate has only host geometry coverage so far.
+The shared
+state/cache implementation now accepts the validated 48-layer schedule and
+256K context through model-specific planning and create calls, including
+dynamic attention-cache growth. A direct Q2 expert projection primitive now
+reads original IQ2_XXS/Q2_K block bytes through a typed tensor view; its C17
+contract checks extents, spans, and aliasing, and its CUDA path flags invalid
+expert IDs before results can be published. The IQ2 codebook is from the
+hash-verified upstream GGML file recorded in `third_party/gufo-source.json`.
+The dense bridge also dispatches F16/F32 auxiliaries directly in their source
+formats and accepts rank-one vectors such as the separate shared router. The
+router path projects the 512 routed logits and separate shared logit, packs
+them in model order, and invokes LIE's deterministic top-10 plus shared-sigmoid
+selector through a dedicated CUDA target. The Qwen4Exp FFN subgraph now
+composes typed HC norm/down/inject/up/mix readout, Q8_0 routing and shared
+projections, fused routed IQ2_XXS gate/up plus BF16 SwiGLU, per-route Q2_K down,
+shared-slot packing and grouped HC write-back. Routed gate/up and down now
+compute four output rows per CTA while reusing the input activation; this
+reduces launch-grid rows fourfold without repacking the original expert bytes.
+For multi-row prefill, a grouped route map is now shared by the IQ2_XXS gate/up
+and Q2_K down kernels; each CTA reuses a decoded weight across four routes and
+restores their original route positions. Single-row decode keeps the direct
+path. Host contracts cover route-map scratch and launch geometry, but the CUDA
+candidate has not been compiled or numerically checked on Spark, so no speedup
+is claimed. The readout consumes original
+source encodings; the grouped path retains all 11 BF16 down outputs and applies
+TensorFold's BF16 rounding boundaries for routed sum, shared sigmoid/product,
+branch, injection product and residual add before producing ordered PSS groups.
+The C17 enqueue path uses caller-owned workspaces with checked cross-stage
+aliases on one stream. A recurrent GDN
+subgraph now binds the four separate dense projections, packs their BF16 rows into the
+TensorFold GDN input layout, runs the existing CUDA GDN chain, and applies the
+source-typed output projection. The dense Q8_0 weights remain encoded Q8_0;
+the subgraph accepts only the BF16 convolution/norm and F32 recurrent vectors
+consumed by the existing GDN kernels. A state-window binder now attaches the
+active shared-state ticket's recurrent/conv ping-pong banks, sparse KV/index
+cache planes and PLE tail banks to the 48-layer descriptors, and sets context,
+row count and GDN decode/prefill mode for that window. The binding is staged
+and commits only after the ticket, state geometry and every cache extent pass.
+A single-branch HC write-back now applies the same
+BF16 injection/residual boundaries and ordered PSS sums to recurrent or
+attention outputs. A C17 recurrent-layer entry point now composes attention HC
+readout, GDN, single-branch write-back and the complete FFN subgraph for the
+36-layer recurrent schedule. A QSA attention branch now projects the five
+separate Q8_0 matrices, packs their BF16 rows into TensorFold's 13,952-column
+layout, and composes preparation, block pooling/scoring, selection, attention,
+gate and the Q8_0 output projection. Long prompts use the retained 256-row QSA
+windows and compact attention partials from the Spark path. A C17 layer wrapper
+now composes HC readout -> QSA attention -> guarded single-branch HC write-back
+-> the full FFN/MoE subgraph, carrying the attention gate fault as sticky status
+through both HC write-backs. A C17 decoder scheduler now validates and enqueues
+the 36 recurrent and 12 QSA layer compositions in metadata order on one stream,
+inserting the PLE subgraph before its metadata-declared layer. It enforces one
+shared mutable H/PSS pair across all layers. The host contract fixture checks
+layer order, PLE position and rejection of schedule, stream or PSS mismatches;
+the original-weight binding fixture verifies all 48 recurrent/QSA mappings,
+the Q8/Q2 split, exact GDN/PLE source formats and transactional refusal. These fixtures do
+not run model math. A direct token lookup now reads Q8_0, F16, BF16 or
+F32 rows in place and emits the BF16 four-stream activation without repacking
+the table. The final HC readout reuses the same kernels with injection disabled,
+then projects through the typed vocabulary matrix. A C17 forward composer binds
+embedding and head weights from the loaded owner and submits embedding -> 48
+layers/PLE -> finish; prefill may select the final row explicitly. A new C17
+static graph initializer constructs the validated 36 recurrent + 12 QSA
+per-layer descriptors and sizes persistent per-window storage. The device owner
+still supplies launch geometry and binds weights, active state and transient
+scratch through their existing owners.
+The graph-storage owner now allocates the persistent device spans from one
+shared CUDA arena, provides pinned host rows for the SSD PLE gather, and loads
+the 32 RoPE frequencies using the original F64 power then F32 conversion.
+Caller-owned pinned host buffers remain required for the PLE stage. The device
+WORDS plane comes from the workspace arena with a lifetime spanning upload to
+the scheduled PLE layer.
+The state-bound helper plans physical IDs and submits the bounded SSD gather,
+then binds a successful result to the forward descriptor only when its state
+generation and row geometry match. The forward now queues
+an OR of embedding, PLE, per-layer recurrent GDN, all MoE statuses and the
+separate QSA gate statuses into one completion word for state sealing (98
+sources for this profile). QSA gate status stays separate because the later
+MoE kernel resets its own sticky word. Within each MoE, routed Q2 down now
+accumulates faults into the gate/up sticky word instead of clearing it. The
+state-bound submit binds/enqueues
+and seals that result, or seals failed bind/enqueue attempts as cancelled work.
+Its nonblocking poll discards failed windows and drives accepted state/cache
+commit through completion. The recurrent GDN wrapper now ORs nonfinite
+candidate recurrent state, convolution state, and the final output row into a
+sticky word; the full-forward composer resets each recurrent status in stream
+order before any model work. Host contracts cover reset ordering, but this
+CUDA status kernel remains uncompiled/unqualified on Spark. Output publication,
+sampling, session/runtime and HTTP connection remain incomplete. The grouped
+prefill candidate still needs CUDA compilation, numerical validation and
+model-scale throughput measurement. The new CUDA sources have not been built
+or run on Spark. CPU contract tests
+cover the scheduler, embedding formats, no-injection HC readout, head binding,
+forward submission order and four-row Q2 launch geometry; they establish no
+CUDA numerical parity. The PLE
+table remains
+file-backed, and its CUDA subgraph accepts gathered BF16 table rows, applies the
+original Q8_0 key/value projections, PLE gate and dilated convolution, then
+writes a separate candidate tail. A C17 active-window stage now derives the
+physical PLE row IDs from state history and submits one bounded asynchronous SSD
+gather; the forward composer queues its pinned-host H2D copy before embedding.
+Overlapped multi-slot gather/H2D remains open; PLE tail publication follows
+the accepted state commit.
+The separate MTP predictor is excluded. The metadata layout follows the
+[GGUF specification](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md),
+the tensor names follow the [official Qwen4Exp mapping](https://github.com/ggml-org/llama.cpp/blob/master/gguf-py/gguf/tensor_mapping.py),
+and block sizes follow [ggml's definitions](https://github.com/ggml-org/llama.cpp/blob/master/ggml/src/ggml-common.h).
+MTP/vision belong to another fork. Source, builds and evidence remain in
+persistent linked worktree and isolated remote capsules.
+
+The [DS4 GPU interface](https://github.com/antirez/ds4/blob/main/ds4_gpu.h)
+is a read-only architecture reference: its C ABI uses opaque device tensors and
+file-range descriptors, keeping activations, KV state and scratch under GPU
+ownership across inference commands. LIE follows that boundary with C17-owned
+contracts and lifecycle plus CUDA-compiled numerical operators; no DS4 runtime
+code is imported. DS4's [Qwen3.8 notes](https://github.com/antirez/ds4/blob/main/docs/QWEN38_FLASH_NEXT.md)
+also describe the Q2 resident-weight and SSD-backed n-gram split that this
+profile needs to preserve. Its [Qwen GGUF conversion recipe](https://github.com/antirez/ds4/blob/main/gguf-tools/README.md#qwen38-flash-next)
+keeps ordinary dense projections at Q8_0 by default, exposes explicit HC and
+indexer types, and selects Q2 only for routed experts. This Spark Q2 execution
+path requires the Q8_0 indexer variant supported by that recipe.
 
 The [TensorFold extraction](TENSORFOLD-EXTRACTION.md), [C17 shard/affine4 loading](WEIGHTS.md)
 and [numerical qualification](CUDA-QMM.md) document earlier stages. The platform

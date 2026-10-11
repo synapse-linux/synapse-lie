@@ -2,6 +2,241 @@
 
 # Development progress
 
+## DGX Spark Antirez Qwen3.8 path — October 11, 2026
+
+A C17 interval-colored workspace layout and checked CUDA owner now bind the
+decoder's planned GDN, QSA, MoE and PLE temporaries into one contiguous arena.
+Same-stream serial layer families share their slots; KV/index caches, recurrent
+state/candidates, H/PSS, pinned PLE host staging and sticky statuses remain
+caller-owned. The device PLE WORDS plane now has a dedicated extended-lifetime
+arena slot spanning its initial H2D upload through the scheduled PLE layer, so
+it cannot alias temporaries from earlier layers. Binding stages all 48 mutable
+layer descriptors before committing them, checks that owner request capacities
+cover each active operator plan, reconnects the
+QSA/FFN aliases, and requires every nested operation plus the decoder and PLE
+to share the same ordered CUDA queue. QSA tile position/status storage remains
+caller-owned and must be supplied before planning. Host contract coverage checks
+placement, alignment, alias rules, short arenas, retryable retirement/unpin
+failures, transactional binding, stream mismatch refusal, and tile-control
+ownership. The focused workspace suites pass normally and under ASan/UBSan;
+strict host syntax checks pass. State-bound submit combines active-state
+binding, full-forward enqueue and state completion sealing. Its nonblocking
+completion poll rejects and discards cancelled or numerically failed windows,
+and waits through asynchronous state commit before reporting publication ready.
+CUDA compilation, full decoder validation
+against a real model, inference, and performance remain unverified.
+
+The active-window state adapter now connects each of the 36 GDN layers to the
+current/candidate recurrent and convolution banks, and each of the 12 QSA layers
+to the state owner's physical KV, scale, index-key and pooled-cache planes. It
+sets each sparse-attention context to the admitted window end, selects DECODE
+for one row and PREFILL for multiple rows, and binds the PLE tail ping-pong
+banks. The complete-forward binder also connects the active state IDs and row
+count to embedding and decoder, then chooses either all H/PSS rows or the final
+prefill row for the vocabulary head. It validates the active state ticket,
+model/state geometry, shared H/PSS aliases and cache extents before committing
+staged descriptors. Host fixtures cover quantized-cache binding, prefill and
+decode mode selection, tail-bank parity, both head-row selections, stale tickets
+and all-or-nothing refusal; this is contract coverage, not model math. The
+active-state PLE stage now derives exact physical table IDs from the current
+token/history window and the model's explicit GGUF n-gram vocabularies, offsets
+and hash multipliers, then submits the gather in the same call. The caller
+controls when to start the stage and owns its row-ID, pinned-output and scratch
+buffers. SSD gathering runs nonblocking on an existing bounded LIE I/O queue.
+Its callback uses the queue's admitted row-read helper batch by default, with a
+ticket retaining the table owner until the result and any H2D loan are
+released. After a successful `take_ticket`, the stage result binder verifies the
+I/O request, model row geometry and active state generation before attaching
+the pinned output to the forward descriptor. The forward composer
+validates the gathered BF16 host span and queues a pinned-host-to-device copy
+into the PLE WORDS plane on the shared compute stream before token embedding.
+Logits remain caller-owned. Five focused host contracts pass normally and under
+ASan/UBSan, covering exact planned IDs, active-generation pairing, queue
+pressure, pre-submit buffer/alias refusal, ticket/owner retirement and upload
+ordering. These checks do not execute model math; the CUDA upload path has not
+been compiled or run on Spark.
+
+The multi-row MoE candidate now builds one expert-sorted route map per prefill
+batch and reuses it for original IQ2_XXS gate/up and Q2_K down. Grouped CTAs
+reuse a decoded weight across four routes and scatter results to original route
+positions; single-row decode retains the direct kernel. C17 contracts expose
+and validate route-map scratch, with host tests for grouped geometry and scratch
+sizing. Strict host compilation and focused fixtures pass. CUDA compilation,
+numerical comparison and GPU benchmarks have not run, so no performance gain
+is claimed.
+
+The direct dense Q8_0 kernel now uses a sixteen-row tile for M>=16, reusing each
+decoded source weight across a larger prefill row group; M<16 keeps the existing
+four-row decode/small-batch tile. Its C17 geometry contract and focused CTest
+pass. This remains an uncompiled CUDA candidate with no numerical or throughput
+measurement.
+
+TensorFold `cscale` is now connected to Qwen4Exp model startup and binding. The
+loader decodes original F32/F16/BF16/Q8_0 norm bytes, classifies storage from
+the pinned 48-layer mean/median thresholds, and prepares one planned F32 gamma
+arena, adding `1.0f` only for centered weights. The raw GGUF tensors remain
+unchanged. HC, final-head, four QSA scales per attention layer and all three PLE
+scales bind through derived gamma views; arena bytes are included in resident
+admission and retired with the weight owner. Focused CTest passes 4/4 and strict
+host syntax checks pass. CUDA compilation, numerical comparison and GPU
+benchmarks have not run, so end-to-end parity and performance remain open.
+
+On `feature/qwen38-antirez-dgxspark`, the C17 GGUF/Q2 catalogue and raw CUDA
+weight owner preserve source encodings, keep PLE file-backed and exclude MTP.
+The latest increment completes a C17 forward submission chain: direct lookup
+from original Q8_0/F16/BF16/F32 embedding rows into four BF16 streams, the
+metadata-ordered 48-layer GDN/QSA scheduler with PLE inserted at its declared
+layer, then the final no-injection HC readout and typed vocabulary projection.
+The forward composer binds embedding/head weights from the model catalogue and
+loaded owner, enforces shared H/PSS and stream loans, and supports either all
+rows or the final prefill row. It now queues a device-side OR of embedding, PLE,
+all 48 MoE statuses and the 12 separate QSA gate statuses into
+`completion_status`, which the session owner can pass to state seal after the
+forward. The QSA gate status stays separate because the following MoE kernel
+resets its sticky word; otherwise an attention fault could be lost before
+commit. Within each MoE, gate/up clears its sticky word once and routed Q2 down
+now accumulates faults into that same word without clearing it, so neither
+kernel can erase the other's fault before the final OR. The host composition
+fixture checks that continuation order. This profile aggregates 98 sources. The composer now clears each of the
+36 recurrent GDN status words in stream order before submitting any model work;
+the GDN wrapper then scans candidate recurrent/convolution state and the final
+output row for nonfinite values. A focused C17 contract verifies the exact 98
+status sources and reset-before-upload order. The operation/workspace
+descriptors remain caller-prepared; the active PLE stage plans and submits the
+SSD gather into caller-owned pinned buffers. State/cache commit, sampling and
+publication remain open. These CPU tests do not run model math. Changed C17
+sources pass strict syntax; CUDA compilation and Spark execution remain pending.
+
+The newest increment adds a transactional binder for all 48 preallocated
+recurrent/QSA operation descriptors. It maps resident GGUF views into both HC
+readouts, GDN or QSA projections, the routed/shared MoE, PLE Q8_0 key/value
+projections and the original BF16 convolution weight. It checks the metadata
+schedule and each tensor's original type/shape/extent before changing any
+descriptor. Ordinary dense projections and all five active QSA projections
+remain Q8_0; GDN convolution/norm are BF16 and recurrent vectors F32. HC
+mixers and float router/scale controls keep their source formats. Only routed
+gate/up IQ2_XXS and down Q2_K use Q2. The loader now owns TensorFold cscale
+classification and gamma binding; operator workspaces remain caller setup. The six binder/composition CTests pass normally and with
+ASan/UBSan. The additional Q2 tile-geometry CTest passes normally and its
+standalone fixture passes ASan/UBSan;
+LeakSanitizer is disabled for the sandbox rerun because its ptrace restriction
+caused the initial invocation to fail before tests started. These are CPU
+contracts, not CUDA or model-inference evidence.
+
+The routed IQ2_XXS gate/up and Q2_K down kernels now compute four adjacent
+output rows per CTA. Each tile reuses the loaded activation across its output
+rows and reduces the launch grid by four for the current 640/2560-wide layers.
+The C17 plan reports tiled grid dimensions and CPU tests cover model geometry
+plus a partial final tile. The grouped-prefill candidate reuses each decoded
+weight across four routes. Neither optimization has been compiled or measured
+on Spark, and no throughput gain is claimed.
+
+This increment adds a direct Q8_0 CUDA matmul, a typed Q8_0/BF16 projection
+bridge, and a mapper from the validated 48-layer schedule to the shared Qwen
+state/cache contract, with profile-specific dynamic-state plan/create wrappers.
+The projection bridge also dispatches BF16 matrices to the shared tensor-core
+operator and F16/F32 auxiliaries to direct source-format CUDA loads. Dense
+Q8_0 bytes are never repacked to Q2 or affine4.
+
+This increment adds a typed direct CUDA projection over the original IQ2_XXS
+and Q2_K expert blocks, with a separate C17 buffer/geometry contract and
+device status for invalid routed expert IDs. The IQ2 codebook is extracted only
+from the hash-verified upstream GGML file recorded by the source manifest.
+The operator has a per-route input mode for Q2_K down. A fused IQ2_XXS gate/up
+operator now consumes the ten selected experts and emits BF16 SwiGLU
+activations, writing zero for the separate shared-expert slot. The router
+projects the 512 routed logits and separate shared logit, packs them, and
+calls LIE's deterministic top-10 plus shared-sigmoid selector through its own
+CUDA target. A C17 MoE enqueue path now composes that routing with the fused
+routed gate/up, Q8_0 shared gate/up/down and Q2_K routed down. It preserves all
+11 BF16 per-route down outputs plus route weights and logits for the following
+grouped hyper-connection write-back, matching the Qwen4Exp source flow rather
+than reducing routes early. It requires caller-owned disjoint workspaces on
+one stream and leaves outputs unpublished when device status is nonzero. The
+FFN C17 subgraph now adds typed HC norm/down/inject/up/mix readout before MoE,
+then applies grouped HC write-back with TensorFold's BF16 rounding boundaries
+and ordered PSS groups. It consumes Q8_0 and original floating auxiliary
+formats without Q2 repacking. The caller zeros device status and retains all
+loans through completion. This closes the standalone FFN subgraph; attention/
+QSA, recurrent GDN, attention-side HC, PLE, embeddings/head, full model graph
+and serving remain open. Grouped/prefill tiling is now wired into the multi-row
+MoE candidate; CUDA build, numerical parity and model-scale throughput remain
+unverified. The new CUDA sources have not been built or run on Spark. GPU
+qualification remains gated by the host lease protocol.
+
+The recurrent GDN branch is now represented by a C17 composition over four
+source-typed dense projections, a BF16 projection-row pack, the shared CUDA
+GDN chain and the typed output projection. It preserves Q8_0 inputs in place
+and delegates convolution/recurrent state ownership to the caller. The branch
+supports the existing GDN prefill and decode modes; state commit/replay remains
+with the state owner. A single-branch HC write-back now applies the same BF16
+injection/residual boundaries and ordered PSS sums used by the routed MoE
+write-back. A C17 recurrent-layer entry point now composes attention HC
+readout, GDN, single-branch write-back and the full FFN subgraph. QSA attention,
+PLE, embeddings/head, layer scheduling/state commit and the full model executor
+remain to be connected.
+
+The QSA attention branch is now composed for the 12 attention layers. Five
+separate Q8_0 projections (Q/gate, K, V, index query and index key) write
+caller-owned BF16 workspaces, then a CUDA pack kernel restores TensorFold's
+13,952-column row layout. The C17 path preflights all projections and the
+existing QSA preparation, pooling/scoring, selection, attention and gate
+contracts before enqueueing; it applies the Q8_0 output projection last and
+leaves candidate publication to the caller's completion/status check. The
+long-prompt path pools once, then scores/selects/attends in bounded windows of
+up to 256 rows using compact attention partials and a sticky tile status. A
+preceding sticky status guards all five projections, packing and preparation;
+the final gate status guards the output projection. The caller supplies
+preprocessed F32 normalization scales, RoPE/cache loans and all scratch. The
+QSA arm is now composed as a full attention decoder layer: HC readout, QSA
+attention, single-branch HC write-back and the existing FFN/MoE subgraph. Its
+C17 wrapper verifies shared rows, stream, H/PSS, injection and branch loans,
+keeps live HC state clear of QSA scratch, and carries the attention gate fault
+as sticky status through both HC write-backs and FFN MoE. The 48-layer decoder
+scheduler now invokes this arm in metadata order, and the forward composer
+submits it with the recurrent arm and the scheduled PLE stage. Dense weights
+stay in their source encodings; the Antirez dense
+quantized matrices remain Q8_0, while Q2 formats remain confined to routed
+expert tensors. A strict C17 syntax check (`-Wall -Wextra -Werror`) passes for
+the Qwen4Exp catalog, CUDA-facing C contracts, state/weight owners and GGUF
+reader. It found and removed one provably redundant overflow comparison in the
+GDN extent plan. CUDA kernel compilation and Spark execution are still pending;
+this host check establishes neither CUDA compilation nor numerical parity.
+
+The validated Qwen4Exp PLE metadata now translates into LIE's shared physical
+n-gram planner, preserving the source order, multipliers, head vocabularies and
+offsets, plus EOS. A PLE table owner now keeps the single 320,001,536-row BF16
+GGUF tensor on SSD and gathers selected rows through the shared Spark SSD row
+reader: unique rows, adjacent runs up to 1 MiB, bounded parallel dispatch and
+inverse restoration to TensorFold's original selection order. Its plans
+admit per-window output/scratch before opening a random descriptor; it creates
+no worker and does not map or preload the table. The reader and one-plane
+extension build as C17, and the host row-read fixture passes normally and under
+ASan/UBSan. The CUDA PLE composition now accepts the gathered BF16 rows,
+applies the original Q8_0 key and value projections through the guarded dense
+path, reuses LIE's PLE gate and dilated convolution, and writes its output tail
+to a separate candidate loan. Its C17 contract rejects non-Q8 dense projection
+weights and requires the legacy packed-QMM descriptors to be empty. The PLE
+table remains SSD-backed; this composition neither reads the full table into
+host memory nor changes dense model-weight encoding. The asynchronous
+two-slot/future pipeline, pinned BF16 device staging, tail state commit and
+insertion before the scheduled layer remain open. CUDA compilation and Spark
+execution are still pending.
+
+The import had replaced the shared MLX n-gram object API with the Antirez
+explicit-vocabulary planner. Both now coexist in `lie_qwen_ngram`; Antirez's
+64-head constants are separate from the shared 448-head bound. The existing
+Qwen n-gram golden test now also checks explicit Antirez row IDs, EOS history
+and no-write-on-refusal. It passes normally and under ASan/UBSan. Decoder
+encoding enum names are now namespaced so they do not collide with
+Safetensors' `lie_weight_dtype` values. The targeted Qwen metadata/PLE table
+libraries build, and changed C17 sources pass strict syntax checks. The full
+portable all-target build still exits 1 in the legacy CUDA serial contract:
+its public headers lack the `lie_sampling`, cache-policy and grammar runtime
+types consumed there. The command and compiler output are retained under
+`evidence/qwen38-antirez-dgxspark/host-core-build-2026-10-11.*`. This host is
+x86_64 and has no `nvcc`, so it cannot compile the Spark CUDA target here.
+
 ## EOS and headless-terminal investigation — October 10, 2026
 
 The owner prioritizes premature EOS and the C1 terminal failure; C2/C4 and
@@ -8832,6 +9067,63 @@ GPU window, runtime replacement, push or gh-pages publication is performed.
 Added `make spark` for a local ARM64/CUDA build at SM 12.1. It retains the
 recorded build receipt and artifacts under `evidence/spark-build` and `build/spark`;
 `make strix-halo` and `make strix-point` keep their HIP provider path. The Spark
-target compiles the headless CUDA inference client only. The Antirez Q2 weight
-binding and HTTP backend connection remain open. No build, test or model run was
-started while algorithmic conversion is frozen.
+target compiles the headless CUDA inference client, a bounded C17 GGUF reader,
+and a Q2 profile catalogue. The catalogue describes the 48 autoregressive
+layers, validates the IQ2_XXS gate/up and physically padded Q2_K down tensors,
+preserves F16 hyper-connection injects and binds the BF16 PLE by file range;
+the MTP predictor remains outside the AR profile. GGUF tensor ranges now enter
+the shared pinned source and two-slot O_DIRECT/fallback upload owner. A model
+owner now preflights the AR resident-byte budget, uploads unique original
+tensor encodings and exposes device views carrying their GGUF type and
+dimensions; the profile also validates the 256K context, RMS epsilon and RoPE
+base. The BF16 PLE remains file-backed. Q2 numerical operators, model
+graph/forward and HTTP integration remain. Dense F32/F16/BF16/Q8_0 payloads
+remain encoded as stored; only routed experts use IQ2_XXS/Q2_K. No build, test
+or model run was started while algorithmic conversion is frozen.
+
+## 2026-10-11: recurrent GDN numerical status reaches the full forward
+
+Each recurrent layer now carries its caller-owned sticky U32 status word. The
+full-forward composer clears all 36 words in stream order before model work;
+standalone GDN callers remain responsible for clearing their word. The wrapper
+passes that word through the existing guarded chain and queues a
+CUDA check of candidate F32 recurrent state, candidate BF16 convolution state,
+and the final BF16 output row; nonfinite values set the forward-fault bit. The
+full-forward OR now includes both GDN and MoE status for each of the 36
+recurrent layers and MoE status for each of the 12 QSA layers, plus embedding
+and PLE. The CPU composition fixture verifies this exact 86-source order and
+the state binder preserves each GDN status descriptor.
+
+Focused host tests pass 7/7 in normal and ASan/UBSan configurations; a further
+reset-order fixture passes 3/3 in both. Strict C17 syntax and `git diff --check`
+pass. These checks validate descriptor routing, not CUDA arithmetic or device
+compilation. The status kernel, full model forward, and PP/TG performance
+benchmark have not run on Spark. The finite check samples the final output row
+while scanning full candidate recurrent/convolution state; CUDA numerical
+validation and complete-model performance remain open.
+# 2026-10-11: Antirez Qwen4Exp graph descriptor bootstrap
+
+Added a C17 static graph initializer for the validated Antirez Q2 profile. It
+builds descriptors for the 36 recurrent and 12 QSA layers, PLE, completion
+status, and persistent row storage. The decoder workspace now gives PLE's PSS
+scratch its own interval-colored slot instead of aliasing the global PSS.
+Focused host contracts pass 19/19; the new graph-init and workspace-binding
+contracts also pass 2/2 under ASan/UBSan. Strict C17 syntax and `git diff --check`
+pass. No CUDA translation unit was compiled (`nvcc` is unavailable on
+this host), and no model inference or performance benchmark was run. A complete
+runtime owner/generation loop and output-token path still need integration
+before PP/TG measurements; GPU build and execution remain subject to the
+`.158` coordination lease.
+
+## 2026-10-11: persistent storage owner for the Antirez graph
+
+Added a C17 owner for the graph's persistent H, PSS, logits, RoPE, tile-control
+and status buffers. It allocates one 256-byte-aligned device arena through the
+shared CUDA memory owner, pins PLE gather rows in host memory, and initializes
+the original 32 RoPE frequencies with F64 power followed by F32 conversion.
+Its pure layout contract rejects budget overruns, aliasing and malformed
+offsets. The Qwen host-contract suite passes 20/20; graph bootstrap, storage
+layout and workspace binding pass 3/3 under ASan/UBSan; strict C17 syntax and
+`git diff --check` pass. CUDA compilation and model execution remain unverified
+here; the storage owner is not yet wired into a full runtime/token-generation
+loop, so there is still no PP/TG performance result.

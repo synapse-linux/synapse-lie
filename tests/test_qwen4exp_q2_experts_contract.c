@@ -1,0 +1,65 @@
+/* SPDX-License-Identifier: MIT */
+/* Host-only launch geometry checks for the Qwen4Exp tiled Q2 operators. */
+#include "lie/cuda_qwen4exp_q2_experts.h"
+#include <assert.h>
+
+int main(void) {
+    lie_error error={0};
+    lie_cuda_qwen4exp_expert_args down={
+        .abi_version=LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI,
+        .struct_bytes=sizeof(down),.rows=1,.output_rows=2560,
+        .physical_k=768,.logical_k=640,.input_stride=640,.experts=512,
+        .top_k=11,.weight_type=LIE_CUDA_QWEN4EXP_EXPERT_Q2_K,
+        .shared_expert_id=512,.input_per_route=1,.output_bf16=1};
+    lie_cuda_qwen4exp_expert_sizes down_sizes;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
+    assert(down_sizes.grid_rows==11);
+    assert(down_sizes.grid_output==640);
+    assert(down_sizes.output_bytes==(uint64_t)11*2560*2);
+
+    /* Grouped prefill bounds each expert item to 16 routes and launches four
+     * route groups per item while retaining the original ID extent. */
+    int32_t grouped_ids[22] = {0};
+    lie_cuda_expert_plan grouped_plan={
+        .abi_version=LIE_CUDA_EXPERT_ABI,.struct_bytes=sizeof(grouped_plan),
+        .rows=2,.slots=11,.experts=513,.prefill=1,.stream=&grouped_plan,
+        .picks={grouped_ids,sizeof(grouped_ids)},.route_tile=16};
+    down.rows=2;down.grouped_prefill=1;down.stream=&grouped_plan;
+    down.expert_ids=grouped_plan.picks;down.route_plan=grouped_plan;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
+    assert(down_sizes.grid_groups==92);
+    assert(down_sizes.route_plan.max_items==23);
+
+    lie_cuda_qwen4exp_gate_up_args gate_up={
+        .abi_version=LIE_CUDA_QWEN4EXP_GATE_UP_ABI,
+        .struct_bytes=sizeof(gate_up),.rows=2,.output_rows=640,
+        .physical_k=2560,.input_stride=2560,.experts=512,.top_k=11,
+        .shared_expert_id=512,.swiglu_limit=7.0f};
+    gate_up.stream=&gate_up;
+    grouped_plan.stream=&gate_up;
+    lie_cuda_qwen4exp_gate_up_sizes gate_up_sizes;
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
+    assert(gate_up_sizes.grid_rows==22);
+    assert(gate_up_sizes.grid_output==160);
+    assert(gate_up_sizes.output_bytes==(uint64_t)22*640*2);
+
+    gate_up.grouped_prefill=1;gate_up.expert_ids=grouped_plan.picks;
+    gate_up.route_plan=grouped_plan;
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
+    assert(gate_up_sizes.grid_groups==92);
+    assert(gate_up_sizes.route_plan.max_items==23);
+
+    grouped_plan.route_tile=64;
+    gate_up.route_plan=grouped_plan;
+    assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_INVALID);
+
+    /* The tiled launch must cover a short last output tile without overrun. */
+    down.rows=1;down.output_rows=5;down.physical_k=256;down.logical_k=250;
+    down.input_stride=250;down.experts=8;down.top_k=4;
+    down.weight_type=LIE_CUDA_QWEN4EXP_EXPERT_Q2_K;
+    down.shared_expert_id=8;down.grouped_prefill=0;
+    assert(lie_cuda_qwen4exp_expert_plan(&down,&down_sizes,&error)==LIE_OK);
+    assert(down_sizes.grid_output==2);
+    assert(down_sizes.output_bytes==(uint64_t)4*5*2);
+    return 0;
+}

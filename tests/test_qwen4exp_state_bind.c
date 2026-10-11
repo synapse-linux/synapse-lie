@@ -1,0 +1,440 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/cuda_qwen4exp_state.h"
+#include <assert.h>
+#include <stdint.h>
+#include <string.h>
+
+enum { LAYERS=LIE_QWEN4EXP_Q2_LAYERS,RECURRENT=36,ROWS=7,CAPACITY=2048 };
+struct lie_qwen4exp_gguf { uint32_t marker; };
+struct lie_cuda_qwen_state {
+    lie_cuda_qwen_state_status status;
+    lie_cuda_qwen_state_view view;
+    lie_qwen_mlx_config config;
+    lie_cuda_qwen_state_options options;
+    uint32_t cache_capacity;
+};
+static lie_qwen4exp_config model_config;
+static lie_qwen4exp_layer model_layers[LAYERS];
+static lie_qwen_mlx_config state_config;
+static lie_cuda_qwen_layer_state state_layers[LAYERS];
+static lie_cuda_qwen_ple_state state_ple[1];
+static lie_cuda_qwen_state state;
+static lie_cuda_qwen4exp_recurrent_layer_args recurrent[LAYERS];
+static lie_cuda_qwen4exp_attention_layer_args attention[LAYERS];
+static lie_status mock_enqueue_status;
+static uint32_t mock_enqueue_calls,mock_seal_calls;
+static lie_cuda_span mock_sealed_status;
+static uint32_t mock_event_pending_polls,mock_commit_pending_polls;
+static uint32_t mock_async_commit,mock_accept_calls,mock_discard_calls;
+
+const lie_qwen4exp_config *lie_qwen4exp_gguf_config(const lie_qwen4exp_gguf *m) {
+    return m?&model_config:NULL;
+}
+const lie_qwen4exp_layer *lie_qwen4exp_gguf_layer(const lie_qwen4exp_gguf *m,
+    uint32_t i) { return m&&i<LAYERS?&model_layers[i]:NULL; }
+lie_status lie_qwen4exp_state_config(const lie_qwen4exp_gguf *m,
+    lie_qwen_mlx_config *out,lie_error *e) {
+    (void)e;if(!m||!out)return LIE_INVALID;*out=state_config;return LIE_OK;
+}
+lie_status lie_cuda_qwen_state_configuration(lie_cuda_qwen_state *s,
+    const lie_qwen_mlx_config **c,const lie_cuda_qwen_state_options **o,
+    lie_error *e) {
+    (void)e;if(!s||!c||!o)return LIE_INVALID;*c=&s->config;*o=&s->options;return LIE_OK;
+}
+lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *s,
+    lie_cuda_qwen_state_status *out,lie_error *e) {
+    (void)e;if(!s||!out)return LIE_INVALID;*out=s->status;return LIE_OK;
+}
+lie_status lie_cuda_qwen_state_borrow(lie_cuda_qwen_state *s,
+    lie_cuda_qwen_state_view *out,lie_error *e) {
+    (void)e;if(!s||!out)return LIE_INVALID;*out=s->view;return LIE_OK;
+}
+lie_status lie_cuda_qwen_state_cache_capacity(lie_cuda_qwen_state *s,
+    uint32_t *out,lie_error *e) {
+    (void)e;if(!s||!out)return LIE_INVALID;*out=s->cache_capacity;return LIE_OK;
+}
+lie_status lie_cuda_qwen_state_seal(lie_cuda_qwen_state *s,
+    lie_cuda_qwen_state_ticket ticket,lie_cuda_span status,lie_error *e) {
+    (void)e;if(!s||ticket.owner!=s||ticket.generation!=s->status.generation||
+       s->status.phase!=LIE_QWEN_STATE_ACTIVE)return LIE_INVALID;
+    if(status.data?status.bytes!=sizeof(uint32_t):status.bytes!=0)return LIE_INVALID;
+    ++mock_seal_calls;mock_sealed_status=status;
+    s->status.cancelled=!status.data;s->status.phase=LIE_QWEN_STATE_SEALED;
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_compute_enqueue(
+    const lie_cuda_qwen4exp_compute_args *a,lie_error *e) {
+    if(!a)return LIE_INVALID;
+    ++mock_enqueue_calls;
+    if(mock_enqueue_status!=LIE_OK&&e)
+        memcpy(e->message,"mock enqueue failure",sizeof("mock enqueue failure"));
+    return mock_enqueue_status;
+}
+lie_status lie_cuda_qwen_state_poll(lie_cuda_qwen_state *s,
+    lie_cuda_qwen_state_ticket ticket,uint32_t *done,lie_error *e) {
+    (void)e;if(!s||!done||ticket.owner!=s||ticket.generation!=s->status.generation)
+        return LIE_INVALID;
+    if(s->status.phase==LIE_QWEN_STATE_SEALED) {
+        if(mock_event_pending_polls) {--mock_event_pending_polls;*done=0;return LIE_OK;}
+        s->status.phase=LIE_QWEN_STATE_READY;*done=1;return LIE_OK;
+    }
+    if(s->status.phase==LIE_QWEN_STATE_READY) {*done=1;return LIE_OK;}
+    if(s->status.phase==LIE_QWEN_STATE_COMMITTING) {
+        if(mock_commit_pending_polls) {--mock_commit_pending_polls;*done=0;return LIE_OK;}
+        s->status.position+=s->status.rows;s->status.current^=1u;
+        s->status.rows=0;s->status.phase=LIE_QWEN_STATE_IDLE;*done=1;return LIE_OK;
+    }
+    return LIE_INVALID;
+}
+lie_status lie_cuda_qwen_state_resolve(lie_cuda_qwen_state *s,
+    lie_cuda_qwen_state_ticket ticket,uint32_t accept,lie_error *e) {
+    (void)e;if(!s||ticket.owner!=s||ticket.generation!=s->status.generation||
+       s->status.phase!=LIE_QWEN_STATE_READY||accept>1u)return LIE_INVALID;
+    if(!accept) {
+        ++mock_discard_calls;s->status.rows=0;s->status.phase=LIE_QWEN_STATE_IDLE;
+        return LIE_OK;
+    }
+    ++mock_accept_calls;
+    if(mock_async_commit) {s->status.phase=LIE_QWEN_STATE_COMMITTING;return LIE_OK;}
+    s->status.position+=s->status.rows;s->status.current^=1u;
+    s->status.rows=0;s->status.phase=LIE_QWEN_STATE_IDLE;return LIE_OK;
+}
+
+static lie_cuda_span span(uintptr_t p,uint64_t bytes) {
+    return (lie_cuda_span){(void *)p,bytes};
+}
+static void init_descriptors(lie_cuda_qwen4exp_decoder_layer *layers,
+    lie_cuda_qwen4exp_ple_args *ple,void *stream,uint32_t kv_bits) {
+    memset(model_layers,0,sizeof(model_layers));
+    memset(state_layers,0,sizeof(state_layers));
+    memset(state_ple,0,sizeof(state_ple));
+    memset(recurrent,0,sizeof(recurrent));memset(attention,0,sizeof(attention));
+    const uint64_t recurrent_bytes=UINT64_C(48)*128u*128u*4u;
+    const uint64_t convolution_bytes=UINT64_C(3)*(2u*16u+48u)*128u*2u;
+    const uint64_t kv_row_bytes=kv_bits?UINT64_C(512)*kv_bits/8u:UINT64_C(1024);
+    const uint64_t kv_bytes=(uint64_t)CAPACITY*kv_row_bytes;
+    const uint64_t scale_bytes=kv_bits?(uint64_t)CAPACITY*32u:2u;
+    const uint64_t index_bytes=(uint64_t)CAPACITY*256u;
+    const uint64_t pooled_bytes=(uint64_t)(CAPACITY/4u)*256u;
+    const uint64_t h_row=(uint64_t)model_config.hidden*model_config.hc_streams*2u;
+    const uint64_t pss_row=(uint64_t)(model_config.hc_low_rank/32u)*
+        model_config.hc_streams*sizeof(float);
+    const lie_cuda_span shared_h=span((uintptr_t)0x60000000u,h_row*ROWS);
+    const lie_cuda_span shared_pss=span((uintptr_t)0x61000000u,pss_row*ROWS);
+    for(uint32_t i=0;i<LAYERS;++i) {
+        uintptr_t base=(uintptr_t)UINT64_C(0x100000000)+(uintptr_t)i*UINT64_C(0x2000000);
+        model_layers[i].kind=i<RECURRENT?LIE_QWEN4EXP_RECURRENT:LIE_QWEN4EXP_QSA_ATTENTION;
+        if(i<RECURRENT) {
+            state_layers[i].recurrent[0]=span(base+0x1000u,recurrent_bytes);
+            state_layers[i].recurrent[1]=span(base+0x310000u,recurrent_bytes);
+            state_layers[i].convolution[0]=span(base+0x620000u,convolution_bytes);
+            state_layers[i].convolution[1]=span(base+0x640000u,convolution_bytes);
+            recurrent[i].abi_version=LIE_CUDA_QWEN4EXP_RECURRENT_LAYER_ABI;
+            recurrent[i].struct_bytes=sizeof(recurrent[i]);
+            recurrent[i].attention_readout.abi_version=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI;
+            recurrent[i].attention_readout.struct_bytes=sizeof(recurrent[i].attention_readout);
+            recurrent[i].attention_readout.stream=stream;
+            recurrent[i].attention_readout.h=shared_h;
+            recurrent[i].attention_readout.pss=shared_pss;
+            recurrent[i].recurrent.stream=stream;
+            recurrent[i].recurrent.gdn.stream=stream;
+            recurrent[i].attention_writeback.stream=stream;
+            recurrent[i].ffn.readout.stream=stream;
+            recurrent[i].ffn.moe.stream=stream;
+            recurrent[i].ffn.grouped_writeback.stream=stream;
+            recurrent[i].recurrent.status=span(base+0x650000u,sizeof(uint32_t));
+            recurrent[i].recurrent.gdn.buffers[LIE_GDN_STATE_IN]=span(0xdead0000u,4);
+            layers[i]=(lie_cuda_qwen4exp_decoder_layer){
+                .abi_version=LIE_CUDA_QWEN4EXP_DECODER_ABI,
+                .struct_bytes=sizeof(layers[i]),.kind=model_layers[i].kind,
+                .operation.recurrent=&recurrent[i]};
+        } else {
+            state_layers[i].k=span(base+0x100000u,kv_bytes);
+            state_layers[i].v=span(base+0x220000u,kv_bytes);
+            state_layers[i].k_scales=span(base+0x340000u,scale_bytes);
+            state_layers[i].v_scales=span(base+0x360000u,scale_bytes);
+            state_layers[i].index_keys=span(base+0x380000u,index_bytes);
+            state_layers[i].pooled=span(base+0x400000u,pooled_bytes);
+            attention[i].abi_version=LIE_CUDA_QWEN4EXP_ATTENTION_LAYER_ABI;
+            attention[i].struct_bytes=sizeof(attention[i]);
+            attention[i].attention_readout.abi_version=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI;
+            attention[i].attention_readout.struct_bytes=sizeof(attention[i].attention_readout);
+            attention[i].attention_readout.stream=stream;
+            attention[i].attention_readout.h=shared_h;
+            attention[i].attention_readout.pss=shared_pss;
+            attention[i].attention.stream=stream;attention[i].attention.rows=64;
+            attention[i].attention.prep.stream=stream;attention[i].attention.prep.bits=kv_bits;
+            attention[i].attention.index.stream=stream;
+            attention[i].attention.selection.stream=stream;
+            attention[i].attention.attention.stream=stream;
+            attention[i].attention.attention.bits=kv_bits;
+            attention[i].attention.gate.stream=stream;
+            attention[i].attention.tile_rows=4;
+            attention[i].attention.tile_control=span(base+0x500000u,8);
+            attention[i].attention_writeback.stream=stream;
+            attention[i].ffn.readout.stream=stream;attention[i].ffn.moe.stream=stream;
+            attention[i].ffn.grouped_writeback.stream=stream;
+            layers[i]=(lie_cuda_qwen4exp_decoder_layer){
+                .abi_version=LIE_CUDA_QWEN4EXP_DECODER_ABI,
+                .struct_bytes=sizeof(layers[i]),.kind=model_layers[i].kind,
+                .operation.attention=&attention[i]};
+        }
+    }
+    const uint64_t tail_bytes=(uint64_t)3u*3u*4u*2560u*2u;
+    state_ple[0].tail[0]=span(0x70000000u,tail_bytes);
+    state_ple[0].tail[1]=span(0x71000000u,tail_bytes);
+    state=(lie_cuda_qwen_state){
+        .status={.position=1024,.rows=ROWS,.current=1,.generation=42,
+            .phase=LIE_QWEN_STATE_ACTIVE},
+        .view={.stream=stream,.position=span(0x80000000u,4),
+            .ids=span(0x80001000u,256),.layers=state_layers,.ple=state_ple,
+            .rows=ROWS,.current=1},
+        .config=state_config,
+        .options={.capacity=262144,.max_rows=64,.kv_bits=kv_bits},
+        .cache_capacity=CAPACITY};
+    *ple=(lie_cuda_qwen4exp_ple_args){
+        .abi_version=LIE_CUDA_QWEN4EXP_PLE_ABI,.struct_bytes=sizeof(*ple),
+        .ple={.abi_version=LIE_CUDA_PLE_ABI,.struct_bytes=sizeof(ple->ple),
+            .rows=64,.stream=stream},
+        .tail_candidate=span((uintptr_t)0x90002000u,tail_bytes)};
+    ple->ple.buffers[LIE_PLE_H]=shared_h;
+    ple->ple.buffers[LIE_PLE_OUT]=shared_h;
+    ple->ple.buffers[LIE_PLE_TAIL]=span((uintptr_t)0x90001000u,tail_bytes);
+}
+
+static void init_config(void) {
+    model_config=(lie_qwen4exp_config){.hidden=2560,.vocabulary=320000,
+        .context_length=262144,.stored_layers=49,.trunk_layers=LAYERS,
+        .predictor_layers=1,.experts=512,.experts_used=10,.expert_width=2560,
+        .shared_expert_width=10240,.hc_streams=4,.hc_low_rank=320,
+        .attention_heads=24,.attention_kv_heads=2,.attention_key_length=256,
+        .attention_value_length=256,.rope_dimension=64,.ssm_conv_kernel=4,
+        .ssm_state_size=128,.ssm_group_count=16,.ssm_time_step_rank=48,
+        .qsa_heads=4,.qsa_key_length=128,.qsa_top_k=2048,
+        .full_attention_layers=12,.recurrent_layers=36,.rms_epsilon=1e-6,
+        .rope_freq_base=1000000,.ple_layer=17,.ple_dimension=160,.ple_kernel=4,
+        .ple_ngram_size=3,.ple_heads_per_ngram=8,.ple_heads=16,.ple_eos=2};
+    state_config=(lie_qwen_mlx_config){
+        .hidden=2560,.layers=LAYERS,.vocab=320000,.context=262144,
+        .heads=24,.kv_heads=2,.head_dim=256,.rotary_dim=64,
+        .rms_epsilon=1e-6,.rope_theta=1000000,.key_heads=16,.value_heads=48,
+        .key_dim=128,.value_dim=128,.conv_kernel=4,.experts=512,.top_k=10,
+        .moe_width=2560,.shared_width=10240,.hc_streams=4,.hc_lowrank=320,
+        .index_heads=4,.index_kv_heads=1,.index_dim=128,.index_budget=2048,
+        .index_ratio=4,.ple_count=1,.ple_layers={17},.ple_dim=160,.ple_kernel=4,
+        .ngram_size=3,.ngram_heads=8,.ple_eos=2};
+    for(uint32_t i=0;i<LAYERS;++i) {
+        model_layers[i].kind=i<RECURRENT?LIE_QWEN4EXP_RECURRENT:LIE_QWEN4EXP_QSA_ATTENTION;
+        state_config.layer_types[i]=i<RECURRENT?LIE_QWEN_LINEAR:LIE_QWEN_ATTENTION;
+    }
+}
+
+int main(void) {
+    init_config();struct lie_qwen4exp_gguf model={0};int stream_marker;
+    lie_cuda_qwen4exp_decoder_layer layers[LAYERS];lie_cuda_qwen4exp_ple_args ple;
+    init_descriptors(layers,&ple,&stream_marker,8);
+    assert(lie_cuda_qwen4exp_decoder_bind_state(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_OK);
+    assert(recurrent[0].attention_readout.rows==ROWS);
+    assert(recurrent[0].recurrent.rows==ROWS&&
+        recurrent[0].recurrent.gdn.mode==LIE_GDN_PREFILL);
+    assert(recurrent[0].recurrent.status.data==(void *)(uintptr_t)0x100650000u&&
+        recurrent[0].recurrent.status.bytes==sizeof(uint32_t));
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_STATE_IN].data==
+        state_layers[0].recurrent[1].data);
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_STATE_OUT].data==
+        state_layers[0].recurrent[0].data);
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_CONV_IN].data==
+        state_layers[0].convolution[1].data);
+    const uint32_t qi=LAYERS-1u;lie_cuda_qwen4exp_attention_args *q=&attention[qi].attention;
+    assert(q->prep.position.data==state.view.position.data&&q->index.position.data==state.view.position.data);
+    assert(q->selection.position.data==state.view.position.data&&q->attention.position.data==state.view.position.data);
+    assert(q->prep.k.data==state_layers[qi].k.data&&q->attention.v.data==state_layers[qi].v.data);
+    assert(q->prep.k_scales.data==state_layers[qi].k_scales.data&&
+        q->attention.v_scales.data==state_layers[qi].v_scales.data);
+    assert(q->index.keys.data==state_layers[qi].index_keys.data&&
+        q->index.pooled.data==state_layers[qi].pooled.data);
+    assert(q->prep.capacity==CAPACITY&&q->index.capacity==CAPACITY&&
+        q->selection.capacity==CAPACITY&&q->attention.capacity==CAPACITY);
+    assert(q->prep.context==1024u+ROWS&&q->index.context==1024u+ROWS&&
+        q->selection.context==1024u+ROWS&&q->attention.context==1024u+ROWS);
+    assert(q->prep.rows==ROWS&&q->index.rows==4&&q->selection.rows==4&&
+        q->attention.rows==4&&q->gate.rows==ROWS);
+    assert(ple.ple.rows==ROWS&&ple.keep==ROWS&&
+        ple.ple.buffers[LIE_PLE_TAIL].data==state_ple[0].tail[1].data&&
+        ple.tail_candidate.data==state_ple[0].tail[0].data);
+
+    init_descriptors(layers,&ple,&stream_marker,8);
+    const uint64_t h_row=(uint64_t)model_config.hidden*model_config.hc_streams*2u;
+    const uint64_t pss_row=(uint64_t)(model_config.hc_low_rank/32u)*
+        model_config.hc_streams*sizeof(float);
+    lie_cuda_qwen4exp_compute_args compute={
+        .abi_version=LIE_CUDA_QWEN4EXP_COMPUTE_ABI,
+        .struct_bytes=sizeof(compute),.model=&model,
+        .weights=(const lie_cuda_qwen4exp_weights *)(uintptr_t)0x12345000u,
+        .embedding={.abi_version=LIE_CUDA_QWEN4EXP_EMBEDDING_ABI,
+            .struct_bytes=sizeof(compute.embedding),
+            .output=span((uintptr_t)0x60000000u,h_row*ROWS)},
+        .decoder={.abi_version=LIE_CUDA_QWEN4EXP_DECODER_ABI,
+            .struct_bytes=sizeof(compute.decoder)},
+        .head={.abi_version=LIE_CUDA_QWEN4EXP_HEAD_ABI,
+            .struct_bytes=sizeof(compute.head),
+            .mixer={.abi_version=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI,
+                .struct_bytes=sizeof(compute.head.mixer),.rows=1}}
+    };
+    assert(lie_cuda_qwen4exp_compute_bind_state(&compute,&state,
+        (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_OK);
+    assert(compute.embedding.rows==ROWS&&compute.embedding.vocabulary==320000u&&
+        compute.embedding.hidden==2560u&&compute.embedding.copies==4u&&
+        compute.embedding.ids.data==state.view.ids.data&&
+        compute.embedding.stream==state.view.stream);
+    assert(compute.decoder.rows==ROWS&&compute.decoder.layer_count==LAYERS&&
+        compute.decoder.layers==layers&&compute.decoder.ple==&ple);
+    assert(compute.head.mixer.rows==1u&&compute.head.mixer.stream==state.view.stream&&
+        compute.head.mixer.h.data==(void *)((uintptr_t)0x60000000u+
+            (ROWS-1u)*h_row)&&compute.head.mixer.h.bytes==h_row&&
+        compute.head.mixer.pss.data==(void *)((uintptr_t)0x61000000u+
+            (ROWS-1u)*pss_row)&&compute.head.mixer.pss.bytes==pss_row);
+
+    init_descriptors(layers,&ple,&stream_marker,8);
+    compute.embedding.ids=(lie_cuda_span){0};compute.embedding.rows=0;
+    compute.decoder.rows=0;compute.head.mixer.rows=ROWS;
+    assert(lie_cuda_qwen4exp_compute_bind_state(&compute,&state,
+        (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_OK);
+    assert(compute.head.mixer.rows==ROWS&&
+        compute.head.mixer.h.data==(void *)(uintptr_t)0x60000000u&&
+        compute.head.mixer.h.bytes==h_row*ROWS&&
+        compute.head.mixer.pss.data==(void *)(uintptr_t)0x61000000u&&
+        compute.head.mixer.pss.bytes==pss_row*ROWS);
+
+    init_descriptors(layers,&ple,&stream_marker,8);
+    compute.embedding.ids=(lie_cuda_span){0};compute.embedding.rows=0;
+    compute.decoder.rows=0;compute.head.mixer.rows=1;
+    compute.embedding.output.bytes--;
+    lie_cuda_span prior_state_in=recurrent[0].recurrent.gdn.buffers[LIE_GDN_STATE_IN];
+    assert(lie_cuda_qwen4exp_compute_bind_state(&compute,&state,
+        (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_INVALID);
+    assert(!compute.embedding.ids.data&&compute.embedding.rows==0&&
+        compute.decoder.rows==0&&
+        recurrent[0].recurrent.gdn.buffers[LIE_GDN_STATE_IN].data==prior_state_in.data);
+
+    init_descriptors(layers,&ple,&stream_marker,8);
+    state.status.rows=1;state.view.rows=1;
+    assert(lie_cuda_qwen4exp_decoder_bind_state(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_OK);
+    assert(recurrent[0].recurrent.gdn.mode==LIE_GDN_DECODE&&
+        recurrent[0].recurrent.rows==1);
+    assert(attention[LAYERS-1u].attention.tile_rows==1&&
+        attention[LAYERS-1u].attention.selection.rows==1);
+
+    init_descriptors(layers,&ple,&stream_marker,0);
+    assert(lie_cuda_qwen4exp_decoder_bind_state(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_OK);
+    assert(attention[LAYERS-1u].attention.prep.k_scales.data==NULL&&
+        attention[LAYERS-1u].attention.attention.v_scales.data==NULL);
+
+    init_descriptors(layers,&ple,&stream_marker,8);
+    lie_cuda_span old_state_in=recurrent[0].recurrent.gdn.buffers[LIE_GDN_STATE_IN];
+    lie_cuda_span old_ple_tail=ple.ple.buffers[LIE_PLE_TAIL];
+    state_layers[LAYERS-1u].pooled.bytes--;
+    assert(lie_cuda_qwen4exp_decoder_bind_state(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,42},layers,LAYERS,&ple,NULL)==LIE_INVALID);
+    assert(recurrent[0].recurrent.gdn.buffers[LIE_GDN_STATE_IN].data==old_state_in.data);
+    assert(ple.ple.buffers[LIE_PLE_TAIL].data==old_ple_tail.data);
+    state_layers[LAYERS-1u].pooled.bytes++;
+    assert(lie_cuda_qwen4exp_decoder_bind_state(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,41},layers,LAYERS,&ple,NULL)==LIE_INVALID);
+
+    /* Submit seals work; nonblocking poll commits only a successful window. */
+    const lie_cuda_qwen_state_ticket ticket={&state,42};
+    lie_error submit_error={0};
+    init_descriptors(layers,&ple,&stream_marker,8);
+    state.status=(lie_cuda_qwen_state_status){.position=1024,.rows=ROWS,
+        .current=1,.generation=42,.phase=LIE_QWEN_STATE_ACTIVE};
+    state.view.rows=ROWS;state.view.current=1;
+    compute=(lie_cuda_qwen4exp_compute_args){
+        .abi_version=LIE_CUDA_QWEN4EXP_COMPUTE_ABI,.struct_bytes=sizeof(compute),
+        .model=&model,.weights=(const lie_cuda_qwen4exp_weights *)(uintptr_t)0x12345000u,
+        .embedding={.abi_version=LIE_CUDA_QWEN4EXP_EMBEDDING_ABI,
+            .struct_bytes=sizeof(compute.embedding),
+            .output=span((uintptr_t)0x60000000u,h_row*ROWS)},
+        .decoder={.abi_version=LIE_CUDA_QWEN4EXP_DECODER_ABI,
+            .struct_bytes=sizeof(compute.decoder)},
+        .head={.abi_version=LIE_CUDA_QWEN4EXP_HEAD_ABI,
+            .struct_bytes=sizeof(compute.head),
+            .mixer={.abi_version=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI,
+                .struct_bytes=sizeof(compute.head.mixer),.rows=1}},
+        .completion_status=span((uintptr_t)0xa0000000u,4)};
+    mock_enqueue_status=LIE_OK;mock_enqueue_calls=mock_seal_calls=0;
+    mock_sealed_status=(lie_cuda_span){0};
+    assert(lie_cuda_qwen4exp_compute_submit(&compute,&state,ticket,layers,
+        LAYERS,&ple,&submit_error)==LIE_OK);
+    assert(mock_enqueue_calls==1&&mock_seal_calls==1&&
+        mock_sealed_status.data==compute.completion_status.data&&
+        state.status.phase==LIE_QWEN_STATE_SEALED&&!state.status.cancelled);
+    uint32_t done=0,committed=0;
+    mock_event_pending_polls=1;mock_commit_pending_polls=1;
+    mock_async_commit=1;mock_accept_calls=mock_discard_calls=0;
+    assert(lie_cuda_qwen4exp_compute_poll(&state,ticket,&done,&committed,
+        &submit_error)==LIE_OK&&!done&&!committed);
+    assert(lie_cuda_qwen4exp_compute_poll(&state,ticket,&done,&committed,
+        &submit_error)==LIE_OK&&!done&&!committed);
+    assert(state.status.phase==LIE_QWEN_STATE_COMMITTING&&mock_accept_calls==1);
+    assert(lie_cuda_qwen4exp_compute_poll(&state,ticket,&done,&committed,
+        &submit_error)==LIE_OK&&done&&committed);
+    assert(state.status.phase==LIE_QWEN_STATE_IDLE&&state.status.position==1031u);
+
+    state.status=(lie_cuda_qwen_state_status){.position=900,.rows=2,
+        .current=0,.generation=44,.phase=LIE_QWEN_STATE_READY};
+    const lie_cuda_qwen_state_ticket eager_ticket={&state,44};
+    mock_async_commit=0;
+    assert(lie_cuda_qwen4exp_compute_poll(&state,eager_ticket,&done,
+        &committed,&submit_error)==LIE_OK&&done&&committed);
+    assert(state.status.phase==LIE_QWEN_STATE_IDLE&&state.status.position==902u);
+
+    init_descriptors(layers,&ple,&stream_marker,8);
+    state.status=(lie_cuda_qwen_state_status){.position=1024,.rows=ROWS,
+        .current=1,.generation=42,.phase=LIE_QWEN_STATE_ACTIVE};
+    state.view.rows=ROWS;state.view.current=1;
+    compute.embedding.ids=(lie_cuda_span){0};compute.embedding.rows=0;
+    compute.decoder.rows=0;compute.head.mixer.rows=1;
+    compute.embedding.output.bytes--;
+    mock_enqueue_status=LIE_OK;mock_enqueue_calls=mock_seal_calls=0;
+    mock_sealed_status=(lie_cuda_span){0};submit_error=(lie_error){0};
+    assert(lie_cuda_qwen4exp_compute_submit(&compute,&state,ticket,layers,
+        LAYERS,&ple,&submit_error)==LIE_INVALID);
+    assert(mock_enqueue_calls==0&&mock_seal_calls==1&&!mock_sealed_status.data&&
+        state.status.phase==LIE_QWEN_STATE_SEALED&&state.status.cancelled&&
+        submit_error.message[0]);
+    mock_async_commit=0;mock_event_pending_polls=0;
+    assert(lie_cuda_qwen4exp_compute_poll(&state,ticket,&done,&committed,
+        &submit_error)==LIE_CANCELLED&&done&&!committed);
+    assert(state.status.phase==LIE_QWEN_STATE_IDLE&&mock_discard_calls==1);
+    compute.embedding.output.bytes++;
+
+    init_descriptors(layers,&ple,&stream_marker,8);
+    state.status=(lie_cuda_qwen_state_status){.position=1024,.rows=ROWS,
+        .current=1,.generation=42,.phase=LIE_QWEN_STATE_ACTIVE};
+    state.view.rows=ROWS;state.view.current=1;
+    compute.embedding.ids=(lie_cuda_span){0};compute.embedding.rows=0;
+    compute.decoder.rows=0;compute.head.mixer.rows=1;
+    mock_enqueue_status=LIE_BACKEND_FAILED;mock_enqueue_calls=mock_seal_calls=0;
+    mock_sealed_status=(lie_cuda_span){0};submit_error=(lie_error){0};
+    assert(lie_cuda_qwen4exp_compute_submit(&compute,&state,ticket,layers,
+        LAYERS,&ple,&submit_error)==LIE_BACKEND_FAILED);
+    assert(mock_enqueue_calls==1&&mock_seal_calls==1&&!mock_sealed_status.data&&
+        state.status.phase==LIE_QWEN_STATE_SEALED&&state.status.cancelled&&
+        !strcmp(submit_error.message,"mock enqueue failure"));
+    assert(lie_cuda_qwen4exp_compute_poll(&state,ticket,&done,&committed,
+        &submit_error)==LIE_CANCELLED&&done&&!committed);
+    assert(state.status.phase==LIE_QWEN_STATE_IDLE&&mock_discard_calls==2);
+
+    state.status=(lie_cuda_qwen_state_status){.position=1024,.rows=ROWS,
+        .current=1,.generation=43,.phase=LIE_QWEN_STATE_READY,
+        .numerical_status=0x80000000u};
+    const lie_cuda_qwen_state_ticket numerical_ticket={&state,43};
+    assert(lie_cuda_qwen4exp_compute_poll(&state,numerical_ticket,&done,
+        &committed,&submit_error)==LIE_BACKEND_FAILED&&done&&!committed);
+    assert(state.status.phase==LIE_QWEN_STATE_IDLE&&mock_discard_calls==3);
+    return 0;
+}

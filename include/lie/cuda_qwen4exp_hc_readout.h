@@ -1,0 +1,42 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_QWEN4EXP_HC_READOUT_H
+#define LIE_CUDA_QWEN4EXP_HC_READOUT_H
+#include "lie/cuda_qwen4exp_weights.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define LIE_CUDA_QWEN4EXP_HC_READOUT_ABI 2u
+typedef struct {
+    uint32_t abi_version, struct_bytes, rows, has_inject;
+    float epsilon;
+    void *stream;
+    lie_cuda_qwen4exp_tensor_view norm, down, up, inject_weight;
+    lie_cuda_span h, pss, normed, down_logits, inject_logits;
+    lie_cuda_span activations, up_output, mixed, injection;
+} lie_cuda_qwen4exp_hc_readout_args;
+typedef struct {
+    uint64_t norm_weight_bytes, down_weight_bytes, up_weight_bytes, inject_weight_bytes;
+    uint64_t h_bytes, pss_bytes, normed_bytes, down_logits_bytes, inject_logits_bytes;
+    uint64_t activation_bytes, up_output_bytes, mixed_bytes, injection_bytes;
+} lie_cuda_qwen4exp_hc_readout_sizes;
+
+/* Qwen4Exp hyper-connection readout for D=2560/S=4/LOW=320. It preserves
+ * source tensor encodings: Q8_0 dense projections use the direct Q8 operator;
+ * F16/BF16/F32 views remain in their source representation. The split F16
+ * inject projection is combined with down activation when has_inject is set;
+ * the final HC mixer leaves it clear and uses only down/up. Up/mix produces
+ * BF16 block input and, when enabled, BF16 per-stream gates. Optional injection
+ * weights/logits/output must be fully empty when disabled. All workspaces are
+ * caller-owned, disjoint, and remain borrowed through completion on the stream. */
+lie_status lie_cuda_qwen4exp_hc_readout_plan(
+    const lie_cuda_qwen4exp_hc_readout_args *, lie_cuda_qwen4exp_hc_readout_sizes *, lie_error *);
+lie_status lie_cuda_qwen4exp_hc_readout_validate(
+    const lie_cuda_qwen4exp_hc_readout_args *, lie_cuda_qwen4exp_hc_readout_sizes *, lie_error *);
+lie_status lie_cuda_qwen4exp_hc_readout_enqueue(
+    const lie_cuda_qwen4exp_hc_readout_args *, lie_error *);
+
+#ifdef __cplusplus
+}
+#endif
+#endif

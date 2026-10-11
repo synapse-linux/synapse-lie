@@ -20,12 +20,15 @@ static int overlaps(const void *a,size_t n,const void *b,size_t m) {uintptr_t x=
 static lie_status plan(uint32_t sources,uint32_t groups,const size_t widths[3],uint32_t count,layout *out,lie_error *e) {
     if(!sources || sources>4096 || !groups || groups>sources || !span(widths,3*sizeof(*widths),_Alignof(size_t)) || !count || count>1048576)
         return fail(e,LIE_INVALID,"Invalid SSD row-read shape");
-    layout p={0};uint64_t bytes=0;
+    layout p={0};uint64_t bytes=0;uint32_t active=0;
     for(unsigned k=0;k<3;++k) {
-        if(!widths[k] || widths[k]>LIE_ROW_READ_MAX_BYTES)return fail(e,LIE_INVALID,"Invalid SSD row width");
+        if(widths[k]>LIE_ROW_READ_MAX_BYTES)return fail(e,LIE_INVALID,"Invalid SSD row width");
+        if(!widths[k])continue;
+        ++active;
         p.sizes.plane_offsets[k]=(size_t)bytes;bytes+=(uint64_t)widths[k]*count;
         if(bytes>SIZE_MAX)return fail(e,LIE_RESOURCE_LIMIT,"SSD output size overflows");
     }
+    if(!active)return fail(e,LIE_INVALID,"SSD row read has no active planes");
     p.sizes.output_bytes=(size_t)bytes;
     uint64_t n=(uint64_t)count*sizeof(item);p.unique_offset=(size_t)n;
     n+=(uint64_t)count*sizeof(lie_row_ref);p.runs_offset=(size_t)n;
@@ -96,7 +99,7 @@ lie_status lie_row_read(const lie_row_read_source *sources,uint32_t source_count
     }
     /* Each component gets its own MAX_READ row bound, and adjacent runs may
      * cross shard boundaries when their file and actual byte offsets agree. */
-    for(unsigned k=0;k<3;++k)for(uint32_t first=0;first<n;) {
+    for(unsigned k=0;k<3;++k)if(widths[k])for(uint32_t first=0;first<n;) {
         lie_row_ref ref=unique[first];const lie_row_read_source *source=sources+ref.matrix;
         uint64_t offset=source->offsets[k]+(uint64_t)ref.row*widths[k];uint32_t end=first+1;
         uint32_t maximum=(uint32_t)(LIE_ROW_READ_MAX_BYTES/widths[k]);
@@ -116,7 +119,7 @@ lie_status lie_row_read(const lie_row_read_source *sources,uint32_t source_count
     else for(uint32_t i=0;i<batches;++i) {r=fill(&rd,i,e);if(r!=LIE_OK)break;}
     if(r!=LIE_OK)return r;
     /* All reads finish before inverse gather, including duplicate destinations. */
-    for(unsigned k=0;k<3;++k)for(uint32_t i=0;i<count;++i)
+    for(unsigned k=0;k<3;++k)if(widths[k])for(uint32_t i=0;i<count;++i)
         memcpy((char *)out+p.sizes.plane_offsets[k]+(size_t)items[i].destination*widths[k],data+p.sizes.plane_offsets[k]+(size_t)items[i].unique*widths[k],widths[k]);
     uint64_t source_bytes=(uint64_t)n*(widths[0]+widths[1]+widths[2]);
     if(stats)*stats=(lie_row_read_stats){count,n,nruns,source_bytes,p.sizes.output_bytes};

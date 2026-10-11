@@ -108,22 +108,22 @@ static void codec() {
         for (unsigned j = 0; j < 16; ++j)
             block[2 + j] = static_cast<unsigned char>(j | ((15 - j) << 4));
         gufo::quant::DequantizeIQ4_NL(block.data(), expected.data(), 32);
-        assert(lie_weight_decode_f32(LIE_WEIGHT_IQ4_NL, block.data(), block.size(), 32,
+        assert(lie_weight_decode_f32(LIE_WEIGHT_ENCODING_IQ4_NL, block.data(), block.size(), 32,
                                      actual.data(), 32) == LIE_WEIGHT_OK);
         assert(!std::memcmp(actual.data(), expected.data(), sizeof(actual)));
         unsigned char bf[]{static_cast<unsigned char>(scale),
                            static_cast<unsigned char>(scale >> 8)};
-        assert(lie_weight_decode_f32(LIE_WEIGHT_BF16, bf, 2, 1, actual.data(), 32) ==
+        assert(lie_weight_decode_f32(LIE_WEIGHT_ENCODING_BF16, bf, 2, 1, actual.data(), 32) ==
                LIE_WEIGHT_OK);
         assert(std::bit_cast<uint32_t>(actual[0]) == scale << 16);
     }
     std::fill(actual.begin(), actual.end(), 91.0f);
     expected = actual;
-    assert(lie_weight_decode_f32(LIE_WEIGHT_IQ4_NL, block.data(), 17, 32, actual.data(), 32) ==
+    assert(lie_weight_decode_f32(LIE_WEIGHT_ENCODING_IQ4_NL, block.data(), 17, 32, actual.data(), 32) ==
            LIE_WEIGHT_INVALID);
-    assert(lie_weight_decode_f32(LIE_WEIGHT_IQ4_NL, block.data(), 18, 32, actual.data(), 31) ==
+    assert(lie_weight_decode_f32(LIE_WEIGHT_ENCODING_IQ4_NL, block.data(), 18, 32, actual.data(), 31) ==
            LIE_WEIGHT_BUFFER_SMALL);
-    assert(lie_weight_decode_f32(LIE_WEIGHT_BF16, actual.data(), 2, 1, actual.data(), 32) ==
+    assert(lie_weight_decode_f32(LIE_WEIGHT_ENCODING_BF16, actual.data(), 2, 1, actual.data(), 32) ==
            LIE_WEIGHT_INVALID);
     assert(actual == expected);
     std::puts("BF16 all65536 bit patterns and IQ4_NL all65536 F16 scales/all16 codes: byte-exact");
@@ -299,7 +299,7 @@ static void tables(lie_weight_encoding encoding, gufo::core::GgmlType type) {
             assert(!std::memcmp(actual.data(), expected.data(), actual.size() * sizeof(float)));
         for (size_t i = 0; i < count; ++i) {
             auto src = bytes.data() + base + ids[i] * width;
-            if (encoding == LIE_WEIGHT_IQ4_NL)
+            if (encoding == LIE_WEIGHT_ENCODING_IQ4_NL)
                 gufo::quant::DequantizeIQ4_NL(src, decoded.data(), dim);
             else
                 for (size_t j = 0; j < dim; ++j) {
@@ -319,13 +319,13 @@ static void tables(lie_weight_encoding encoding, gufo::core::GgmlType type) {
     lie_row_reader_destroy(reader);
     std::printf("%s: bound reopen, empty/cached/deduplicated large gathers, direct tail and "
                 "rejection pass\n",
-                encoding == LIE_WEIGHT_BF16 ? "BF16" : "IQ4_NL");
+                encoding == LIE_WEIGHT_ENCODING_BF16 ? "BF16" : "IQ4_NL");
 }
 int main() {
     planner();
     codec();
-    tables(LIE_WEIGHT_BF16, gufo::core::GgmlType::kBF16);
-    tables(LIE_WEIGHT_IQ4_NL, gufo::core::GgmlType::kIQ4_NL);
+    tables(LIE_WEIGHT_ENCODING_BF16, gufo::core::GgmlType::kBF16);
+    tables(LIE_WEIGHT_ENCODING_IQ4_NL, gufo::core::GgmlType::kIQ4_NL);
     std::printf("row oracle mode LIE_C17_ROW_READER=%d; CPU synthetic preparation only\n",
                 LIE_C17_ROW_READER);
 }

@@ -1,0 +1,88 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/cuda_qwen4exp_moe.h"
+#include "cuda_qwen4exp_moe_internal.h"
+
+lie_status lie_cuda_qwen4exp_moe_enqueue(
+    const lie_cuda_qwen4exp_moe_args *a, lie_error *e) {
+    lie_cuda_qwen4exp_moe_sizes sizes;
+    lie_status st = lie_cuda_qwen4exp_moe_validate(a, &sizes, e);
+    if (st != LIE_OK) return st;
+
+    lie_cuda_qwen4exp_router_args router = {
+        .abi_version = LIE_CUDA_QWEN4EXP_ROUTER_ABI,
+        .struct_bytes = sizeof(router), .rows = a->rows, .hidden = 2560u,
+        .stream = a->stream, .router = a->router, .shared_router = a->shared_router,
+        .x = a->x, .router_logits = a->router_logits,
+        .shared_logit = a->shared_logit, .logits = a->logits,
+        .expert_ids = a->expert_ids, .weights = a->route_weights
+    };
+    st = lie_cuda_qwen4exp_router_enqueue(&router, e);
+    if (st != LIE_OK) return st;
+
+    const uint32_t grouped_prefill = a->rows > 1u;
+    lie_cuda_expert_plan route_plan = {0};
+    if (grouped_prefill) {
+        route_plan = (lie_cuda_expert_plan){
+            .abi_version = LIE_CUDA_EXPERT_ABI,
+            .struct_bytes = sizeof(route_plan),
+            .rows = a->rows,
+            .slots = 11u,
+            .experts = 513u,
+            .prefill = 1u,
+            .stream = a->stream,
+            .picks = a->expert_ids,
+            .members = a->route_members,
+            .items = a->route_items,
+            .counts = a->route_counts,
+            .rank = a->route_rank,
+            .hist = a->route_hist,
+            .route_tile = 16u
+        };
+        st = lie_cuda_experts_route_enqueue(&route_plan, e);
+        if (st != LIE_OK) return st;
+    }
+
+    lie_cuda_qwen4exp_gate_up_args gate_up = {
+        .abi_version = LIE_CUDA_QWEN4EXP_GATE_UP_ABI,
+        .struct_bytes = sizeof(gate_up), .rows = a->rows, .output_rows = 640u,
+        .physical_k = 2560u, .input_stride = a->input_stride,
+        .experts = 512u, .top_k = 11u, .shared_expert_id = 512u,
+        .grouped_prefill = grouped_prefill,
+        .swiglu_limit = a->swiglu_limit, .stream = a->stream, .x = a->x,
+        .expert_ids = a->expert_ids, .output = a->routed_activations,
+        .status = a->status, .route_plan = route_plan
+    };
+    st = lie_cuda_qwen4exp_gate_up_enqueue_views(
+        &a->gate_experts, &a->up_experts, &gate_up, e);
+    if (st != LIE_OK) return st;
+
+    st = lie_cuda_qwen4exp_dense_mm_enqueue(&a->shared_gate, a->rows, a->input_stride,
+        a->x, a->shared_gate_logits, 1u, a->stream, e);
+    if (st != LIE_OK) return st;
+    st = lie_cuda_qwen4exp_dense_mm_enqueue(&a->shared_up, a->rows, a->input_stride,
+        a->x, a->shared_up_logits, 1u, a->stream, e);
+    if (st != LIE_OK) return st;
+    st = lie_cuda_qwen4exp_moe_swiglu_enqueue(a->shared_gate_logits,
+        a->shared_up_logits, a->shared_activations, a->rows, 640u,
+        a->swiglu_limit, a->stream, e);
+    if (st != LIE_OK) return st;
+
+    lie_cuda_qwen4exp_expert_args down = {
+        .abi_version = LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI,
+        .struct_bytes = sizeof(down), .rows = a->rows, .output_rows = 2560u,
+        .physical_k = 768u, .logical_k = 640u, .input_stride = 640u,
+        .experts = 512u, .top_k = 11u, .shared_expert_id = 512u,
+        .input_per_route = 1u, .output_bf16 = 1u,
+        .grouped_prefill = grouped_prefill, .stream = a->stream,
+        .x = a->routed_activations, .expert_ids = a->expert_ids,
+        .output = a->expert_outputs, .status = a->status,
+        .route_plan = route_plan
+    };
+    st = lie_cuda_qwen4exp_expert_enqueue_view_sticky(&a->down_experts, &down, e);
+    if (st != LIE_OK) return st;
+    st = lie_cuda_qwen4exp_dense_mm_enqueue(&a->shared_down, a->rows, 640u,
+        a->shared_activations, a->shared_down_output, 0u, a->stream, e);
+    if (st != LIE_OK) return st;
+    return lie_cuda_qwen4exp_moe_pack_shared_enqueue(a->shared_down_output,
+        a->expert_outputs, a->rows, a->stream, e);
+}

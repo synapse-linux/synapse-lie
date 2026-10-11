@@ -42,9 +42,9 @@ lie_weight_status lie_weight_decode_bf16(lie_weight_encoding encoding,
     if (!source || !output || !count || count > SIZE_MAX / sizeof(*output))
         return LIE_WEIGHT_INVALID;
     size_t bytes;
-    if (encoding == LIE_WEIGHT_F16) {
+    if (encoding == LIE_WEIGHT_ENCODING_F16) {
         bytes = count * 2;
-    } else if (encoding == LIE_WEIGHT_Q8_0) {
+    } else if (encoding == LIE_WEIGHT_ENCODING_Q8_0) {
         if (count % 32 || count / 32 > SIZE_MAX / 34)
             return LIE_WEIGHT_INVALID;
         bytes = count / 32 * 34;
@@ -59,11 +59,11 @@ lie_weight_status lie_weight_decode_bf16(lie_weight_encoding encoding,
         (begin < end + output_bytes && end < begin + bytes))
         return LIE_WEIGHT_INVALID;
     const unsigned char *input = source;
-    size_t stride = encoding == LIE_WEIGHT_F16 ? 2 : 34;
+    size_t stride = encoding == LIE_WEIGHT_ENCODING_F16 ? 2 : 34;
     for (size_t offset = 0; offset < bytes; offset += stride)
         if ((read_half(input + offset) & 0x7c00u) == 0x7c00u)
             return LIE_WEIGHT_NONFINITE;
-    if (encoding == LIE_WEIGHT_F16) {
+    if (encoding == LIE_WEIGHT_ENCODING_F16) {
         for (size_t i = 0; i < count; ++i)
             output[i] = bf16(half_float(read_half(input + i * 2)));
     } else {
@@ -83,8 +83,11 @@ lie_weight_status lie_weight_decode_bf16(lie_weight_encoding encoding,
 lie_weight_status lie_weight_row_bytes(lie_weight_encoding format, size_t n, size_t *bytes) {
     if (!n || !bytes) return LIE_WEIGHT_INVALID;
     size_t result;
-    if (format == LIE_WEIGHT_BF16 && n <= SIZE_MAX / 2) result = n * 2;
-    else if (format == LIE_WEIGHT_IQ4_NL && n % 32 == 0 && n / 32 <= SIZE_MAX / 18)
+    if ((format == LIE_WEIGHT_ENCODING_BF16 || format == LIE_WEIGHT_ENCODING_F16) && n <= SIZE_MAX / 2) result = n * 2;
+    else if (format == LIE_WEIGHT_ENCODING_F32 && n <= SIZE_MAX / 4) result = n * 4;
+    else if (format == LIE_WEIGHT_ENCODING_Q8_0 && n % 32 == 0 && n / 32 <= SIZE_MAX / 34)
+        result = n / 32 * 34;
+    else if (format == LIE_WEIGHT_ENCODING_IQ4_NL && n % 32 == 0 && n / 32 <= SIZE_MAX / 18)
         result = n / 32 * 18;
     else return LIE_WEIGHT_INVALID;
     *bytes = result; return LIE_WEIGHT_OK;
@@ -100,7 +103,26 @@ lie_weight_status lie_weight_decode_f32(lie_weight_encoding format, const void *
     if (bytes > UINTPTR_MAX - a || output_bytes > UINTPTR_MAX - b ||
         (a < b + output_bytes && b < a + bytes)) return LIE_WEIGHT_INVALID;
     const unsigned char *p = source;
-    if (format == LIE_WEIGHT_BF16) {
+    if (format == LIE_WEIGHT_ENCODING_F32) {
+        for (size_t i = 0; i < n; ++i) {
+            uint32_t bits = (uint32_t)p[i * 4] | (uint32_t)p[i * 4 + 1] << 8 |
+                (uint32_t)p[i * 4 + 2] << 16 | (uint32_t)p[i * 4 + 3] << 24;
+            memcpy(out + i, &bits, sizeof(bits));
+        }
+    } else if (format == LIE_WEIGHT_ENCODING_F16) {
+        for (size_t i = 0; i < n; ++i)
+            out[i] = half_float(read_half(p + i * 2));
+    } else if (format == LIE_WEIGHT_ENCODING_Q8_0) {
+        for (size_t block = 0; block < n / 32; ++block) {
+            const unsigned char *q = p + block * 34;
+            float scale = half_float(read_half(q));
+            for (size_t j = 0; j < 32; ++j) {
+                int value = q[2 + j];
+                if (value >= 128) value -= 256;
+                out[block * 32 + j] = scale * (float)value;
+            }
+        }
+    } else if (format == LIE_WEIGHT_ENCODING_BF16) {
         for (size_t i = 0; i < n; ++i) {
             uint32_t bits = (uint32_t)read_half(p + i * 2) << 16;
             memcpy(out + i, &bits, sizeof(bits));

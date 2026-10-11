@@ -1,0 +1,51 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/cuda_qwen4exp_moe.h"
+#include <assert.h>
+
+static int token;
+
+static lie_cuda_qwen4exp_tensor_view view(uint32_t type, uint32_t rank,
+                                           uint64_t d0, uint64_t d1,
+                                           uint64_t d2) {
+    lie_cuda_qwen4exp_tensor_view v = {.encoded = {.data = &token}, .type = type, .rank = rank};
+    v.dimensions[0] = d0;
+    if (rank > 1u) v.dimensions[1] = d1;
+    if (rank > 2u) v.dimensions[2] = d2;
+    return v;
+}
+
+int main(void) {
+    lie_cuda_qwen4exp_moe_args args = {
+        .abi_version = LIE_CUDA_QWEN4EXP_MOE_ABI,
+        .struct_bytes = sizeof(args),
+        .rows = 2,
+        .input_stride = 2560,
+        .swiglu_limit = 7.0f,
+        .stream = &args,
+        .router = view(LIE_GGUF_Q8_0, 2, 2560, 512, 0),
+        .shared_router = view(LIE_GGUF_Q8_0, 1, 2560, 0, 0),
+        .gate_experts = view(LIE_GGUF_IQ2_XXS, 3, 2560, 640, 512),
+        .up_experts = view(LIE_GGUF_IQ2_XXS, 3, 2560, 640, 512),
+        .down_experts = view(LIE_GGUF_Q2_K, 3, 768, 2560, 512),
+        .shared_gate = view(LIE_GGUF_Q8_0, 2, 2560, 640, 0),
+        .shared_up = view(LIE_GGUF_Q8_0, 2, 2560, 640, 0),
+        .shared_down = view(LIE_GGUF_Q8_0, 2, 640, 2560, 0)
+    };
+    lie_cuda_qwen4exp_moe_sizes sizes;
+    lie_error error = {0};
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.route_plan.pairs == 22u);
+    assert(sizes.route_plan.max_items == 23u);
+    assert(sizes.route_plan.tile == 16u);
+    assert(sizes.route_plan.members_bytes == 22u * 4u);
+    assert(sizes.route_plan.items_bytes == 23u * 12u);
+    assert(sizes.route_plan.counts_bytes == 12u);
+    assert(sizes.route_plan.rank_bytes == 0u);
+    assert(sizes.route_plan.hist_bytes == 0u);
+
+    args.rows = 1u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.route_plan.pairs == 0u);
+    assert(sizes.route_plan.members_bytes == 0u);
+    return 0;
+}

@@ -17,7 +17,9 @@ typedef lie_status (*lie_row_read_fn)(void *,uint32_t group,uint64_t offset,void
 /* TensorFold SSDTable byte flow: sorted unique global rows (matrix order),
  * component-major adjacent runs <=1 MiB, up to 64 participants (caller and
  * helpers) claim run indices dynamically, then inverse gather in original
- * selection order. No conversion,
+ * selection order. A zero plane width omits that component; at least one
+ * plane must remain active. This also supports single-plane BF16 table rows.
+ * No conversion,
  * mapping, worker creation, cache, allocation or device access. File ownership
  * and identity are the reader's contract. Caller scratch/output stay exclusive
  * until every dispatched batch retires, including after a read failure. */

@@ -175,8 +175,36 @@ its programs are in `build/strix-point/`. The command fetches the pinned provide
 source, builds the HIP backend and LIE, and reuses a verified provider on repeat
 builds. It does not download model weights. See [build instructions](docs/guides/BUILD.md)
 for dependencies, advanced options, the Gufo comparison control and CPU tests.
-On DGX Spark, `make spark` compiles the headless CUDA inference client for SM
-12.1 into `build/spark/`; it does not run a model or build the HTTP server.
+On DGX Spark, `make spark` compiles the headless CUDA inference client and the
+Antirez Q2 GGUF/operator path for SM 12.1 into `build/spark/`. The model's FFN
+subgraph includes typed HC readout, routed/shared MoE and grouped HC write-back;
+the original IQ2_XXS gate/up and Q2_K down kernels each compute four output
+rows per CTA while reusing the input activation across the tile;
+the recurrent GDN branch binds source-typed projections around the shared CUDA
+GDN chain, and a single-branch HC write-back is available for recurrent outputs.
+The recurrent layer entry point composes HC, GDN, write-back and FFN for the 36
+recurrent layers. The QSA branch composes five original Q8_0 projections,
+BF16 row packing, bounded prompt windows, compact attention partials and the
+Q8_0 output projection for the 12 attention layers. Its C17 layer entry point
+adds HC readout, guarded attention HC write-back and the complete FFN subgraph
+under one sticky device status. The metadata-ordered 48-layer scheduler now
+inserts PLE at its declared layer; the C17 forward composition performs direct
+Q8_0/F16/BF16/F32 embedding lookup, decoder submission and final no-injection
+HC/vocabulary projection. It still requires pre-bound per-layer workspaces and
+caller-owned row-ID, pinned-output and scratch buffers for the active-state PLE
+stage, which plans physical IDs and submits the bounded SSD gather. Its result
+binder checks the active state generation before connecting staged rows to the
+forward descriptor. The workspace arena reserves the device WORDS plane through
+PLE consumption. A transactional binder maps original typed GGUF views into all
+48 HC/GDN/QSA/MoE descriptors plus PLE Q8_0 key/value and BF16
+convolution weights before submission. The forward queues an OR of the existing
+embedding, PLE and per-layer MoE/QSA status words into one completion word;
+recurrent GDN still lacks a numerical-fault word. Model startup now classifies
+TensorFold cscale and binds derived F32 gamma values for HC, QSA and PLE while
+retaining raw GGUF weights. CUDA compilation and numerical parity remain
+unverified; QSA/PLE workspaces, state commit, sampling, session/runtime and HTTP
+remain open. `make spark`
+compiles targets only; it does not run a model or build the HTTP server.
 
 ## Run
 

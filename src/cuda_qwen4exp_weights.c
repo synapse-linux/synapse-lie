@@ -1,0 +1,480 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/cuda_qwen4exp_weights.h"
+#include "lie/cuda_memory.h"
+#include "lie/gguf_source.h"
+#include <cuda_runtime_api.h>
+#include <pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define LIE_QWEN4EXP_CSCALE_LIMIT 148u
+
+typedef struct {
+    uint32_t tensor_index,rank;
+    uint64_t elements,offset,bytes;
+} cscale_entry;
+
+typedef struct {
+    cscale_entry entries[LIE_QWEN4EXP_CSCALE_LIMIT];
+    uint32_t count;
+    uint64_t bytes,max_source_bytes;
+} cscale_plan;
+
+struct lie_cuda_qwen4exp_weights {
+    pthread_t owner;
+    const lie_qwen4exp_gguf *model;
+    lie_direct_reader *reader;
+    lie_cuda_memory *memory;
+    lie_cuda_weight_source *source;
+    lie_cuda_weight_tensor *pending;
+    lie_cuda_span *spans;
+    uint32_t *order;
+    cscale_entry *cscales;
+    lie_cuda_span cscale_arena;
+    uint32_t tensor_count,resident_count,loaded_count,loaded,failed;
+    uint32_t cscale_count,cscale_ready,cscale_mode;
+    uint64_t source_bytes,cscale_bytes,resident_bytes,loaded_bytes,ple_file_bytes,metadata_bytes;
+};
+
+typedef struct {
+    const lie_gguf_file *file;
+    uint8_t *seen;
+    uint32_t *order,count;
+    uint64_t bytes;
+    size_t ple_index;
+} collect_state;
+
+static lie_status fail(lie_error *e,lie_status s,const char *message) {
+    if(e)snprintf(e->message,sizeof(e->message),"%s",message);
+    return s;
+}
+static int owner(const lie_cuda_qwen4exp_weights *w) {
+    return w && pthread_equal(w->owner,pthread_self());
+}
+static int add_bytes(uint64_t *total,uint64_t bytes) {
+    if(bytes>UINT64_MAX-*total)return 0;
+    *total+=bytes;return 1;
+}
+static lie_status collect_tensor(collect_state *s,const lie_qwen4exp_tensor *t,lie_error *e) {
+    if(!t || t->index==SIZE_MAX || !t->info)
+        return fail(e,LIE_INVALID,"Qwen4Exp AR profile contains an unbound tensor");
+    if(t->index>=lie_gguf_tensor_count(s->file) ||
+       lie_gguf_tensor_at(s->file,t->index)!=t->info)
+        return fail(e,LIE_INVALID,"Qwen4Exp tensor descriptor is outside its pinned GGUF");
+    if(t->index==s->ple_index || s->seen[t->index])return LIE_OK;
+    if(s->count==lie_gguf_tensor_count(s->file) || !add_bytes(&s->bytes,t->info->data_bytes))
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp resident tensor plan overflows");
+    s->seen[t->index]=1;s->order[s->count++]=(uint32_t)t->index;return LIE_OK;
+}
+static lie_status collect_all(const lie_qwen4exp_gguf *model,uint8_t *seen,
+    uint32_t *order,collect_state *state,lie_error *e) {
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(model);
+    const lie_qwen4exp_config *c=lie_qwen4exp_gguf_config(model);
+    const lie_qwen4exp_global *g=lie_qwen4exp_gguf_global(model);
+    if(!file || !c || !g)return fail(e,LIE_INVALID,"Missing validated Qwen4Exp model catalogue");
+    *state=(collect_state){.file=file,.seen=seen,.order=order,.ple_index=g->ple_table.index};
+    lie_status s;
+#define ADD(t) do { s=collect_tensor(state,&(t),e);if(s!=LIE_OK)return s; } while(0)
+    ADD(g->embedding);ADD(g->output);ADD(g->hc_head_norm);ADD(g->hc_head_down);ADD(g->hc_head_up);
+    for(uint32_t i=0;i<c->trunk_layers;++i) {
+        const lie_qwen4exp_layer *l=lie_qwen4exp_gguf_layer(model,i);
+        if(!l)return fail(e,LIE_INVALID,"Qwen4Exp AR layer catalogue is incomplete");
+        ADD(l->attn_norm);ADD(l->attn_down);ADD(l->attn_up);ADD(l->attn_inject);
+        ADD(l->ffn_norm);ADD(l->ffn_down);ADD(l->ffn_up);ADD(l->ffn_inject);
+        ADD(l->router);ADD(l->gate_experts);ADD(l->up_experts);ADD(l->down_experts);
+        ADD(l->shared_router);ADD(l->shared_gate);ADD(l->shared_up);ADD(l->shared_down);
+        if(l->kind==LIE_QWEN4EXP_RECURRENT) {
+            for(size_t j=0;j<sizeof(l->recurrent)/sizeof(l->recurrent[0]);++j)ADD(l->recurrent[j]);
+        } else if(l->kind==LIE_QWEN4EXP_QSA_ATTENTION) {
+            for(size_t j=0;j<sizeof(l->attention)/sizeof(l->attention[0]);++j)ADD(l->attention[j]);
+        } else return fail(e,LIE_INVALID,"Qwen4Exp layer has an unknown attention kind");
+        if(i==c->ple_layer)for(size_t j=0;j<sizeof(l->ple)/sizeof(l->ple[0]);++j)ADD(l->ple[j]);
+    }
+#undef ADD
+    return LIE_OK;
+}
+
+static int tensor_elements(const lie_gguf_tensor_info *info,uint64_t *out) {
+    if(!info || !out || !info->rank || info->rank>LIE_GGUF_RANK_LIMIT)return 0;
+    uint64_t n=1;
+    for(uint32_t i=0;i<info->rank;++i) {
+        if(!info->dimensions[i] || info->dimensions[i]>UINT64_MAX/n)return 0;
+        n*=info->dimensions[i];
+    }
+    *out=n;return 1;
+}
+
+static int cscale_source_bytes(const lie_gguf_tensor_info *info,uint64_t elements,
+                               uint64_t *out) {
+    if(info->type==LIE_GGUF_F32) {
+        if(elements>UINT64_MAX/4u)return 0;
+        *out=elements*4u;return 1;
+    }
+    if(info->type==LIE_GGUF_F16 || info->type==LIE_GGUF_BF16) {
+        if(elements>UINT64_MAX/2u)return 0;
+        *out=elements*2u;return 1;
+    }
+    if(info->type==LIE_GGUF_Q8_0 && elements%32u==0 && elements/32u<=UINT64_MAX/34u) {
+        *out=elements/32u*34u;return 1;
+    }
+    return 0;
+}
+
+static lie_status add_cscale(cscale_plan *plan,const lie_gguf_file *file,
+    const lie_qwen4exp_tensor *tensor,lie_error *e) {
+    if(!plan || !file || !tensor || !tensor->info ||
+       tensor->index>=lie_gguf_tensor_count(file) ||
+       lie_gguf_tensor_at(file,tensor->index)!=tensor->info)
+        return fail(e,LIE_INVALID,"Qwen4Exp cscale descriptor is outside its pinned GGUF");
+    for(uint32_t i=0;i<plan->count;++i)
+        if(plan->entries[i].tensor_index==tensor->index)return LIE_OK;
+    if(plan->count>=LIE_QWEN4EXP_CSCALE_LIMIT)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp cscale tensor count exceeds its fixed profile bound");
+    const lie_gguf_tensor_info *info=tensor->info;
+    uint64_t elements,source_bytes,gamma_bytes;
+    if((info->rank!=1 && info->rank!=2) || !tensor_elements(info,&elements) ||
+       !cscale_source_bytes(info,elements,&source_bytes) ||
+       source_bytes!=info->data_bytes || info->data_bytes>SIZE_MAX ||
+       elements>UINT64_MAX/sizeof(float) || elements>SIZE_MAX/sizeof(float))
+        return fail(e,LIE_UNSUPPORTED,"Qwen4Exp cscale tensor has an unsupported source encoding or shape");
+    gamma_bytes=elements*sizeof(float);
+    if(gamma_bytes>UINT64_MAX-plan->bytes)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp cscale arena size overflows");
+    plan->entries[plan->count++]=(cscale_entry){.tensor_index=(uint32_t)tensor->index,
+        .rank=info->rank,.elements=elements,.offset=plan->bytes,.bytes=gamma_bytes};
+    plan->bytes+=gamma_bytes;
+    if(source_bytes>plan->max_source_bytes)plan->max_source_bytes=source_bytes;
+    return LIE_OK;
+}
+
+static lie_status collect_cscales(const lie_qwen4exp_gguf *model,
+    cscale_plan *plan,lie_error *e) {
+    if(!model || !plan)return fail(e,LIE_INVALID,"Invalid Qwen4Exp cscale plan request");
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(model);
+    const lie_qwen4exp_config *config=lie_qwen4exp_gguf_config(model);
+    const lie_qwen4exp_global *global=lie_qwen4exp_gguf_global(model);
+    if(!file || !config || !global || config->trunk_layers!=LIE_QWEN4EXP_Q2_LAYERS)
+        return fail(e,LIE_INVALID,"Qwen4Exp cscale plan requires the validated 48-layer model");
+    memset(plan,0,sizeof(*plan));
+    lie_status s=add_cscale(plan,file,&global->hc_head_norm,e);if(s!=LIE_OK)return s;
+    for(uint32_t i=0;i<config->trunk_layers;++i) {
+        const lie_qwen4exp_layer *layer=lie_qwen4exp_gguf_layer(model,i);
+        if(!layer)return fail(e,LIE_INVALID,"Qwen4Exp cscale layer catalogue is incomplete");
+        s=add_cscale(plan,file,&layer->attn_norm,e);if(s!=LIE_OK)return s;
+        s=add_cscale(plan,file,&layer->ffn_norm,e);if(s!=LIE_OK)return s;
+        if(layer->kind==LIE_QWEN4EXP_QSA_ATTENTION) {
+            const uint32_t which[]={4,5,8,9};
+            for(size_t j=0;j<sizeof(which)/sizeof(which[0]);++j) {
+                s=add_cscale(plan,file,&layer->attention[which[j]],e);
+                if(s!=LIE_OK)return s;
+            }
+        } else if(layer->kind!=LIE_QWEN4EXP_RECURRENT) {
+            return fail(e,LIE_INVALID,"Qwen4Exp cscale layer has an unknown schedule kind");
+        }
+        if(i==config->ple_layer) {
+            for(uint32_t j=2;j<=4;++j) {
+                s=add_cscale(plan,file,&layer->ple[j],e);if(s!=LIE_OK)return s;
+            }
+        }
+    }
+    if(plan->count!=1u+2u*LIE_QWEN4EXP_Q2_LAYERS+4u*config->full_attention_layers+3u)
+        return fail(e,LIE_INVALID,"Qwen4Exp cscale profile has an unexpected tensor count");
+    return LIE_OK;
+}
+
+static cscale_entry *find_cscale(cscale_entry *entries,uint32_t count,uint32_t index) {
+    for(uint32_t i=0;i<count;++i)
+        if(entries[i].tensor_index==index)return &entries[i];
+    return NULL;
+}
+static lie_status plan_internal(const lie_qwen4exp_gguf *model,
+    const lie_cuda_qwen4exp_weights_options *o,lie_cuda_qwen4exp_weights_sizes *out,
+    uint32_t enforce_budget,lie_error *e) {
+    if(!model || !o || !out || o->abi_version!=LIE_CUDA_QWEN4EXP_WEIGHTS_ABI ||
+       o->struct_bytes!=sizeof(*o) || !o->resident_budget_bytes || !o->metadata_budget_bytes)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp CUDA weight plan request");
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(model);
+    lie_status s=lie_gguf_file_check(file,e);if(s!=LIE_OK)return s;
+    size_t n=lie_gguf_tensor_count(file);
+    if(!n || n>LIE_GGUF_TENSOR_LIMIT || n>UINT32_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp GGUF tensor count exceeds the CUDA catalogue bound");
+    uint8_t *seen=calloc(n,1);uint32_t *order=calloc(n,sizeof(*order));
+    if(!seen || !order) {free(seen);free(order);return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp weight planning scratch");}
+    collect_state cs={0};s=collect_all(model,seen,order,&cs,e);
+    if(s!=LIE_OK) {free(seen);free(order);return s;}
+    cscale_plan scales={0};s=collect_cscales(model,&scales,e);
+    if(s!=LIE_OK) {free(seen);free(order);return s;}
+    uint64_t metadata=sizeof(lie_cuda_qwen4exp_weights),source_metadata;
+    if((uint64_t)n>UINT64_MAX/sizeof(lie_cuda_span) ||
+       !add_bytes(&metadata,(uint64_t)n*sizeof(lie_cuda_span)) ||
+       !add_bytes(&metadata,(uint64_t)cs.count*sizeof(uint32_t)) ||
+       !add_bytes(&metadata,(uint64_t)scales.count*sizeof(cscale_entry)) ||
+       !add_bytes(&metadata,scales.bytes) ||
+       !add_bytes(&metadata,scales.max_source_bytes)) {
+        free(seen);free(order);
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp CUDA weight or cscale staging plan overflows");
+    }
+    uint64_t ple_bytes=0;const lie_qwen4exp_global *g=lie_qwen4exp_gguf_global(model);
+    if(g->ple_table.index>=n || !g->ple_table.info ||
+       lie_gguf_tensor_at(file,g->ple_table.index)!=g->ple_table.info ||
+       g->ple_table.info->type!=LIE_GGUF_BF16)
+        { free(seen);free(order);return fail(e,LIE_INVALID,"Qwen4Exp PLE source descriptor is invalid"); }
+    ple_bytes=g->ple_table.info->data_bytes;
+    uint64_t max_tensor_bytes=0;
+    for(uint32_t i=0;i<cs.count;++i) {
+        const lie_gguf_tensor_info *t=lie_gguf_tensor_at(file,order[i]);
+        if(t->data_bytes>max_tensor_bytes)max_tensor_bytes=t->data_bytes;
+    }
+    s=lie_cuda_weight_source_plan(&(lie_cuda_weight_source_options){
+        .max_loans=2,.metadata_budget_bytes=UINT64_MAX},&source_metadata,e);
+    if(s!=LIE_OK) {free(seen);free(order);return s;}
+    if(!add_bytes(&metadata,source_metadata)) {
+        free(seen);free(order);return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp CUDA weight metadata plan overflows");
+    }
+    free(seen);free(order);
+    uint64_t resident_bytes=cs.bytes;
+    if(!add_bytes(&resident_bytes,scales.bytes))
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp total resident weight plan overflows");
+    if(scales.bytes>SIZE_MAX || scales.max_source_bytes>SIZE_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp cscale preparation exceeds the host address space");
+    if(enforce_budget && resident_bytes>o->resident_budget_bytes)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp AR weights exceed the admitted resident budget");
+    if(metadata>o->metadata_budget_bytes)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp CUDA weight metadata exceeds its budget");
+    lie_cuda_qwen4exp_weights_sizes result={.tensor_count=(uint32_t)n,
+        .resident_tensor_count=cs.count,.cscale_tensor_count=scales.count,
+        .source_bytes=cs.bytes,.cscale_bytes=scales.bytes,.resident_bytes=resident_bytes,
+        .ple_file_bytes=ple_bytes,
+        .metadata_bytes=metadata,.max_tensor_bytes=max_tensor_bytes};
+    *out=result;return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_weights_plan(const lie_qwen4exp_gguf *model,
+    const lie_cuda_qwen4exp_weights_options *o,lie_cuda_qwen4exp_weights_sizes *out,lie_error *e) {
+    return plan_internal(model,o,out,1,e);
+}
+lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
+    lie_direct_reader *reader,lie_cuda_memory *memory,const lie_cuda_qwen4exp_weights_options *o,
+    lie_cuda_qwen4exp_weights **out,lie_error *e) {
+    if(!out || *out || !reader || !memory)return fail(e,LIE_INVALID,"Invalid Qwen4Exp CUDA weight owner destination");
+    lie_cuda_qwen4exp_weights_sizes z;lie_status s=plan_internal(model,o,&z,1,e);if(s!=LIE_OK)return s;
+    lie_cuda_qwen4exp_weights *w=calloc(1,sizeof(*w));
+    if(!w)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp CUDA weight owner");
+    w->owner=pthread_self();w->model=model;w->reader=reader;w->memory=memory;
+    w->tensor_count=z.tensor_count;w->resident_count=z.resident_tensor_count;
+    w->cscale_count=z.cscale_tensor_count;w->source_bytes=z.source_bytes;
+    w->cscale_bytes=z.cscale_bytes;w->resident_bytes=z.resident_bytes;
+    w->ple_file_bytes=z.ple_file_bytes;w->metadata_bytes=z.metadata_bytes;
+    w->spans=calloc(w->tensor_count,sizeof(*w->spans));w->order=calloc(w->resident_count,sizeof(*w->order));
+    w->cscales=calloc(w->cscale_count,sizeof(*w->cscales));
+    uint8_t *seen=calloc(w->tensor_count,1);
+    if(!w->spans || !w->order || !w->cscales || !seen) {
+        free(seen);free(w->spans);free(w->order);free(w->cscales);free(w);
+        return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp resident tensor catalogue");
+    }
+    collect_state cs={0};s=collect_all(model,seen,w->order,&cs,e);free(seen);
+    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w);return s;}
+    cscale_plan scales={0};s=collect_cscales(model,&scales,e);
+    if(s!=LIE_OK) {free(w->spans);free(w->order);free(w->cscales);free(w);return s;}
+    if(cs.count!=w->resident_count || cs.bytes!=w->source_bytes ||
+       scales.count!=w->cscale_count || scales.bytes!=w->cscale_bytes) {
+        free(w->spans);free(w->order);free(w->cscales);free(w);
+        return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp resident plan changed while creating its owner");
+    }
+    memcpy(w->cscales,scales.entries,(size_t)scales.count*sizeof(*w->cscales));
+    lie_cuda_weight_source_options source_options={.max_loans=2,
+        .metadata_budget_bytes=o->metadata_budget_bytes};
+    *out=w;
+    s=lie_cuda_weight_source_create_gguf(model,reader,memory,&source_options,&w->source,e);
+    if(s!=LIE_OK) {w->failed=1;return s;}
+    return LIE_OK;
+}
+
+static lie_status prepare_cscales(lie_cuda_qwen4exp_weights *w,lie_error *e) {
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
+    const lie_qwen4exp_config *config=lie_qwen4exp_gguf_config(w->model);
+    if(!file || !config || !w->cscales || !w->cscale_count ||
+       !w->cscale_bytes || w->cscale_ready)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp cscale preparation state");
+    uint64_t max_source=0;
+    for(uint32_t i=0;i<w->cscale_count;++i) {
+        const lie_gguf_tensor_info *info=lie_gguf_tensor_at(file,w->cscales[i].tensor_index);
+        if(!info || info->data_bytes>SIZE_MAX)
+            return fail(e,LIE_INVALID,"Qwen4Exp cscale source disappeared from its GGUF");
+        if(info->data_bytes>max_source)max_source=info->data_bytes;
+    }
+    if(!max_source || max_source>SIZE_MAX)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp cscale source scratch exceeds the host address space");
+    float *staging=malloc((size_t)w->cscale_bytes);
+    unsigned char *encoded=malloc((size_t)max_source);
+    if(!staging || !encoded) {
+        free(staging);free(encoded);
+        return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate bounded Qwen4Exp cscale staging");
+    }
+    for(uint32_t i=0;i<w->cscale_count;++i) {
+        cscale_entry *entry=&w->cscales[i];
+        const lie_gguf_tensor_info *info=lie_gguf_tensor_at(file,entry->tensor_index);
+        lie_status s=lie_gguf_tensor_read(file,entry->tensor_index,0,encoded,
+            (size_t)info->data_bytes,e);
+        if(s!=LIE_OK) {free(staging);free(encoded);return s;}
+        s=lie_qwen4exp_norm_decode(info->type,encoded,(size_t)info->data_bytes,
+            (size_t)entry->elements,staging+(size_t)(entry->offset/sizeof(float)),
+            (size_t)entry->elements,e);
+        if(s!=LIE_OK) {free(staging);free(encoded);return s;}
+    }
+    free(encoded);
+    float means[LIE_QWEN4EXP_NORM_SAMPLE_LAYERS];
+    for(uint32_t i=0;i<config->trunk_layers;++i) {
+        const lie_qwen4exp_layer *layer=lie_qwen4exp_gguf_layer(w->model,i);
+        cscale_entry *entry=layer?find_cscale(w->cscales,w->cscale_count,
+            (uint32_t)layer->attn_norm.index):NULL;
+        if(!entry) {
+            free(staging);
+            return fail(e,LIE_INVALID,"Qwen4Exp attention HC norm is missing from the cscale plan");
+        }
+        lie_status mean_status=lie_qwen4exp_norm_mean(
+            staging+(size_t)(entry->offset/sizeof(float)),(size_t)entry->elements,
+            &means[i],e);
+        if(mean_status!=LIE_OK) {free(staging);return mean_status;}
+    }
+    lie_qwen4exp_norm_mode mode;
+    lie_status s=lie_qwen4exp_norm_classify(means,&mode,e);
+    if(s!=LIE_OK) {free(staging);return s;}
+    for(uint32_t i=0;i<w->cscale_count;++i) {
+        cscale_entry *entry=&w->cscales[i];
+        float *values=staging+(size_t)(entry->offset/sizeof(float));
+        s=lie_qwen4exp_norm_prepare(values,(size_t)entry->elements,mode,
+            values,(size_t)entry->elements,e);
+        if(s!=LIE_OK) {free(staging);return s;}
+    }
+    void *device=NULL;
+    s=lie_cuda_memory_allocate(w->memory,w->cscale_bytes,&device,e);
+    if(s!=LIE_OK) {free(staging);return s;}
+    if(!device) {
+        free(staging);
+        return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp cscale allocator returned an empty device span");
+    }
+    w->cscale_arena=(lie_cuda_span){device,w->cscale_bytes};
+    cudaError_t code=cudaMemcpy(device,staging,(size_t)w->cscale_bytes,cudaMemcpyHostToDevice);
+    free(staging);
+    if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    w->cscale_mode=(uint32_t)mode;
+    w->cscale_ready=1;
+    if(!add_bytes(&w->loaded_bytes,w->cscale_bytes))
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp loaded cscale byte accounting overflows");
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error *e) {
+    if(!owner(w))return fail(e,w?LIE_WRONG_OWNER:LIE_INVALID,"Qwen4Exp CUDA weights belong to another creator");
+    if(w->failed || w->loaded || !w->source)return fail(e,LIE_INVALID,"Qwen4Exp CUDA weights are failed, loaded or unbound");
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
+    for(uint32_t i=0;i<w->resident_count;++i) {
+        uint32_t index=w->order[i];const lie_gguf_tensor_info *info=lie_gguf_tensor_at(file,index);
+        lie_cuda_weight_tensor *loan=NULL;lie_cuda_span span={0};
+        lie_status s=lie_cuda_weight_source_take(w->source,info->name,&loan,e);
+        if(s!=LIE_OK) {w->failed=1;return s;}
+        w->pending=loan;
+        s=lie_cuda_weight_tensor_detach(&w->pending,&span,e);
+        if(s!=LIE_OK) {w->failed=1;return s;}
+        if(!span.data || span.bytes!=info->data_bytes) {
+            w->failed=1;
+            if(span.data)w->spans[index]=span;
+            return fail(e,LIE_BACKEND_FAILED,"Uploaded Qwen4Exp tensor extent differs from the GGUF catalogue");
+        }
+        w->spans[index]=span;++w->loaded_count;
+        if(!add_bytes(&w->loaded_bytes,span.bytes)) {w->failed=1;return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp uploaded byte accounting overflows");}
+    }
+    lie_status s=lie_gguf_file_check(file,e);if(s!=LIE_OK) {w->failed=1;return s;}
+    if(w->loaded_bytes!=w->source_bytes || w->loaded_count!=w->resident_count) {
+        w->failed=1;return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp source upload does not match its admitted plan");
+    }
+    s=prepare_cscales(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
+    if(w->loaded_bytes!=w->resident_bytes) {
+        w->failed=1;return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp resident upload does not match its admitted plan");
+    }
+    w->loaded=1;return LIE_OK;
+}
+lie_cuda_span lie_cuda_qwen4exp_weights_span(const lie_cuda_qwen4exp_weights *w,
+    const lie_qwen4exp_tensor *t) {
+    lie_cuda_qwen4exp_tensor_view view={0};
+    return lie_cuda_qwen4exp_weights_view(w,t,&view,NULL)==LIE_OK?view.encoded:(lie_cuda_span){0};
+}
+lie_status lie_cuda_qwen4exp_weights_view(const lie_cuda_qwen4exp_weights *w,
+    const lie_qwen4exp_tensor *t,lie_cuda_qwen4exp_tensor_view *out,lie_error *e) {
+    if(!w || !t || !t->info || !out || t->index>=w->tensor_count)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp CUDA tensor view request");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp CUDA weights belong to another creator");
+    if(!w->loaded)return fail(e,LIE_INVALID,"Qwen4Exp CUDA tensor view requires a completed load");
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
+    const lie_gguf_tensor_info *info=lie_gguf_tensor_at(file,t->index);
+    if(info!=t->info)return fail(e,LIE_INVALID,"Qwen4Exp tensor view belongs to another model catalogue");
+    const lie_qwen4exp_global *global=lie_qwen4exp_gguf_global(w->model);
+    if(t->index==global->ple_table.index)
+        return fail(e,LIE_UNSUPPORTED,"Qwen4Exp PLE table is file-backed and has no resident CUDA span");
+    lie_cuda_span encoded=w->spans[t->index];
+    if(!encoded.data || encoded.bytes!=info->data_bytes)
+        return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp resident tensor span differs from its GGUF descriptor");
+    lie_cuda_qwen4exp_tensor_view value={.encoded=encoded,.type=info->type,.rank=info->rank};
+    memcpy(value.dimensions,info->dimensions,sizeof(value.dimensions));
+    *out=value;return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_weights_norm_view(const lie_cuda_qwen4exp_weights *w,
+    const lie_qwen4exp_tensor *t,lie_cuda_qwen4exp_tensor_view *out,lie_error *e) {
+    if(!w || !t || !t->info || !out || t->index>=w->tensor_count)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp cscale view request");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp cscale arena belongs to another creator");
+    if(!w->loaded || !w->cscale_ready || !w->cscale_arena.data)
+        return fail(e,LIE_INVALID,"Qwen4Exp cscale view requires completed norm preparation");
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
+    const lie_gguf_tensor_info *info=lie_gguf_tensor_at(file,t->index);
+    if(info!=t->info)
+        return fail(e,LIE_INVALID,"Qwen4Exp cscale view belongs to another model catalogue");
+    cscale_entry *entry=find_cscale(w->cscales,w->cscale_count,(uint32_t)t->index);
+    if(!entry)
+        return fail(e,LIE_UNSUPPORTED,"Qwen4Exp tensor has no prepared TensorFold cscale gamma");
+    if(entry->offset>w->cscale_arena.bytes || entry->bytes>w->cscale_arena.bytes-entry->offset ||
+       entry->offset>SIZE_MAX || !entry->bytes || entry->bytes!=entry->elements*sizeof(float))
+        return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp cscale view exceeds its retained gamma arena");
+    lie_cuda_qwen4exp_tensor_view value={
+        .encoded={(unsigned char *)w->cscale_arena.data+(size_t)entry->offset,entry->bytes},
+        .type=LIE_GGUF_F32,.rank=entry->rank};
+    memcpy(value.dimensions,info->dimensions,sizeof(value.dimensions));
+    *out=value;return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_weights_snapshot(const lie_cuda_qwen4exp_weights *w,
+    lie_cuda_qwen4exp_weights_state *out,lie_error *e) {
+    if(!w || !out)return fail(e,LIE_INVALID,"Invalid Qwen4Exp CUDA weight snapshot");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp CUDA weights belong to another creator");
+    *out=(lie_cuda_qwen4exp_weights_state){.loaded=w->loaded,.failed=w->failed,
+        .cscale_ready=w->cscale_ready,.cscale_mode=w->cscale_mode,
+        .cscale_tensors=w->cscale_count,.cscale_bytes=w->cscale_bytes,
+        .loaded_tensors=w->loaded_count,.resident_tensors=w->resident_count,
+        .resident_bytes=w->resident_bytes,.loaded_bytes=w->loaded_bytes,
+        .ple_file_bytes=w->ple_file_bytes};
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_error *e) {
+    if(!out)return fail(e,LIE_INVALID,"Missing Qwen4Exp CUDA weight close handle");
+    lie_cuda_qwen4exp_weights *w=*out;if(!w)return LIE_OK;
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp CUDA weights belong to another creator");
+    if(w->pending) {
+        lie_status s=lie_cuda_weight_tensor_retire(&w->pending,e);if(s!=LIE_OK)return s;
+    }
+    for(uint32_t i=0;i<w->resident_count;++i) {
+        uint32_t index=w->order[i];lie_cuda_span *span=&w->spans[index];
+        if(!span->data)continue;
+        lie_status s=lie_cuda_memory_retire(w->memory,(lie_cache_buffer){span->data,span->bytes},e);
+        if(s!=LIE_OK)return s;
+        *span=(lie_cuda_span){0};
+    }
+    if(w->cscale_arena.data) {
+        lie_status s=lie_cuda_memory_retire(w->memory,
+            (lie_cache_buffer){w->cscale_arena.data,w->cscale_arena.bytes},e);
+        if(s!=LIE_OK)return s;
+        w->cscale_arena=(lie_cuda_span){0};
+    }
+    lie_status s=lie_cuda_weight_source_close(&w->source,e);if(s!=LIE_OK)return s;
+    free(w->spans);free(w->order);free(w->cscales);free(w);*out=NULL;return LIE_OK;
+}

@@ -4,6 +4,7 @@
  * in third_party/tensorfold-v061-path/{LICENSE,NOTICE,LICENSES}.
  * Bounded C17 metadata, admission and explicit ownership are LIE-owned. */
 #include "lie/cuda_weight_source.h"
+#include "lie/gguf_source.h"
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,6 +18,7 @@ struct lie_cuda_weight_tensor {
 struct lie_cuda_weight_source {
     pthread_t owner;
     const lie_weight_index *index;
+    const lie_qwen4exp_gguf *qwen4exp;
     lie_direct_reader *reader;
     lie_weight_ahead *ahead;
     lie_cuda_memory *memory;
@@ -67,6 +69,23 @@ lie_status lie_cuda_weight_source_create(const lie_weight_index *index,lie_direc
     s=lie_direct_reader_pin(reader,e);if(s!=LIE_OK)return s;p->reader_pin=1;
     p->state.failed=0;return LIE_OK;
 }
+lie_status lie_cuda_weight_source_create_gguf(const lie_qwen4exp_gguf *model,lie_direct_reader *reader,
+    lie_cuda_memory *memory,const lie_cuda_weight_source_options *o,lie_cuda_weight_source **out,lie_error *e) {
+    if(!model || !lie_qwen4exp_gguf_file(model) || !reader || !memory || !out || *out)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp CUDA source parents or destination");
+    uint64_t bytes;lie_status s=lie_cuda_weight_source_plan(o,&bytes,e);if(s!=LIE_OK)return s;
+    lie_cuda_memory_status state;s=lie_cuda_memory_snapshot(memory,&state,e);if(s!=LIE_OK)return s;
+    if(state.failed)return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp CUDA source memory parent is poisoned");
+    s=lie_gguf_file_check(lie_qwen4exp_gguf_file(model),e);if(s!=LIE_OK)return s;
+    lie_cuda_weight_source *p=calloc(1,(size_t)bytes);
+    if(!p)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp CUDA source metadata");
+    p->owner=pthread_self();p->qwen4exp=model;p->reader=reader;p->memory=memory;
+    p->max_loans=o->max_loans;p->free_head=0;p->state.metadata_bytes=bytes;p->state.failed=1;*out=p;
+    for(uint32_t i=0;i<p->max_loans;++i) {p->slots[i].owner=p;p->slots[i].next=i+1;}
+    s=lie_cuda_memory_pin(memory,&p->stream,e);if(s!=LIE_OK)return s;p->memory_pin=1;
+    s=lie_direct_reader_pin(reader,e);if(s!=LIE_OK)return s;p->reader_pin=1;
+    p->state.failed=0;return LIE_OK;
+}
 lie_status lie_cuda_weight_source_observe(lie_cuda_weight_source *p,void *context,
     lie_status (*touch)(void *,const lie_weight_file *,lie_error *),lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
@@ -95,34 +114,44 @@ static lie_status retire(lie_cuda_weight_tensor *t,lie_error *e) {
 lie_status lie_cuda_weight_source_take(lie_cuda_weight_source *p,const char *name,lie_cuda_weight_tensor **out,lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
     if(!name || !out || *out)return fail(e,LIE_INVALID,"Invalid CUDA weight tensor destination");
-    size_t key=lie_weight_index_find(p->index,name);lie_weight_component component;
-    s=lie_weight_index_component(p->index,key,&component,e);if(s!=LIE_OK)return s;
-    if(!component.tensor.bytes || component.tensor.bytes>SIZE_MAX)
+    lie_weight_component component={0};lie_weight_source range={0};size_t key=SIZE_MAX;
+    if(p->index) {
+        key=lie_weight_index_find(p->index,name);
+        s=lie_weight_index_component(p->index,key,&component,e);if(s!=LIE_OK)return s;
+        range=component.tensor;
+    } else if(p->qwen4exp) {
+        const lie_gguf_file *file=lie_qwen4exp_gguf_file(p->qwen4exp);
+        key=lie_gguf_tensor_find(file,name);
+        const lie_gguf_tensor_info *info=lie_gguf_tensor_at(file,key);
+        if(!info)return fail(e,LIE_INVALID,"Named tensor is absent from the Qwen4Exp GGUF catalogue");
+        s=lie_gguf_tensor_weight_source(file,key,0,info->data_bytes,&range,e);if(s!=LIE_OK)return s;
+    } else return fail(e,LIE_INVALID,"CUDA weight source has no model catalogue");
+    if(!range.bytes || range.bytes>SIZE_MAX)
         return fail(e,LIE_INVALID,"CUDA weight source requires a nonempty addressable tensor");
     if(p->free_head>=p->max_loans)return fail(e,LIE_RESOURCE_LIMIT,"CUDA weight tensor loan slots exhausted");
-    if(component.tensor.bytes>UINT64_MAX-p->state.source_bytes)
+    if(range.bytes>UINT64_MAX-p->state.source_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"CUDA weight source accounting overflows");
     lie_cuda_weight_tensor *t=p->slots+p->free_head;p->free_head=t->next;
     t->state=SLOT_RETAINED;++p->state.retained;uint32_t present=0;
-    if(p->ahead)s=lie_weight_ahead_take(p->ahead,key,&t->ahead,&present,e);
+    if(p->ahead && p->index)s=lie_weight_ahead_take(p->ahead,key,&t->ahead,&present,e);
     if(s!=LIE_OK)goto failed;
     if(present) {
         if(!t->ahead) {s=fail(e,LIE_BACKEND_FAILED,"Named ReadAhead take returned no tensor loan");goto failed;}
         t->span=(lie_cuda_span){(void*)lie_weight_tensor_data(t->ahead),lie_weight_tensor_bytes(t->ahead)};
-        if(!t->span.data || t->span.bytes!=component.tensor.bytes) {
+        if(!t->span.data || t->span.bytes!=range.bytes) {
             s=fail(e,LIE_BACKEND_FAILED,"Named ReadAhead tensor differs from checkpoint metadata");goto failed;
         }
         ++p->state.ahead_tensors;
     } else {
-        t->span.bytes=component.tensor.bytes;
+        t->span.bytes=range.bytes;
         s=lie_cuda_memory_allocate(p->memory,t->span.bytes,&t->span.data,e);if(s!=LIE_OK)goto failed;
-        s=lie_direct_reader_device(p->reader,&component.tensor,t->span.data,(size_t)t->span.bytes,e);if(s!=LIE_OK)goto failed;
+        s=lie_direct_reader_device(p->reader,&range,t->span.data,(size_t)t->span.bytes,e);if(s!=LIE_OK)goto failed;
         ++p->state.direct_tensors;
     }
-    s=lie_weight_source_check(&component.tensor,e);if(s!=LIE_OK)goto failed;
-    if(p->touch) {s=p->touch(p->touch_context,component.tensor.file,e);if(s!=LIE_OK)goto failed;}
+    s=lie_weight_source_check(&range,e);if(s!=LIE_OK)goto failed;
+    if(p->touch && range.file) {s=p->touch(p->touch_context,range.file,e);if(s!=LIE_OK)goto failed;}
     --p->state.retained;++p->state.loans;t->state=SLOT_LOAN;
-    p->state.source_bytes+=component.tensor.bytes;*out=t;return LIE_OK;
+    p->state.source_bytes+=range.bytes;*out=t;return LIE_OK;
 failed:
     p->state.failed=1;return s;
 }
@@ -146,7 +175,7 @@ lie_status lie_cuda_weight_tensor_detach(lie_cuda_weight_tensor **out,lie_cuda_s
 lie_status lie_cuda_weight_source_component(lie_cuda_weight_source *p,const lie_weight_component *c,
     lie_cuda_weight_tensor **out,lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
-    if(!c || !c->info)return fail(e,LIE_INVALID,"Missing borrowed CUDA weight checkpoint component");
+    if(!p->index || !c || !c->info)return fail(e,LIE_INVALID,"Missing borrowed Safetensors CUDA weight checkpoint component");
     lie_weight_component actual;s=lie_weight_index_component(p->index,lie_weight_index_find(p->index,c->info->name),&actual,e);
     if(s!=LIE_OK)return s;
     if(c->info!=actual.info || c->tensor.file!=actual.tensor.file || c->tensor.offset!=actual.tensor.offset || c->tensor.bytes!=actual.tensor.bytes)
@@ -163,7 +192,7 @@ lie_status lie_cuda_weight_tensor_retire(lie_cuda_weight_tensor **out,lie_error 
 lie_status lie_cuda_weight_source_affine(lie_cuda_weight_source *p,const lie_affine4 *a,
     lie_cuda_weight_tensor *loans[3],lie_cuda_weight_stack_part *out,lie_error *e) {
     lie_status s=check(p,0,e);if(s!=LIE_OK)return s;
-    if(!a || !loans || !out || loans[0] || loans[1] || loans[2])
+    if(!p->index || !a || !loans || !out || loans[0] || loans[1] || loans[2])
         return fail(e,LIE_INVALID,"Invalid CUDA affine source destinations");
     lie_affine4_component component[3];s=lie_affine4_components(a,component,e);if(s!=LIE_OK)return s;
     lie_cuda_span plane[3];

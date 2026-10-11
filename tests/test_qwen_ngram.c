@@ -55,5 +55,25 @@ int main(void) {
     c.ngram_size=1;assert(lie_qwen_ngram_create(&c,0,&p,&e)==LIE_INVALID && !p);c.ngram_size=8;
     c.ngram_heads=65;assert(lie_qwen_ngram_create(&c,0,&p,&e)==LIE_INVALID && !p);c.ngram_heads=2;
     c.ngram_vocab_base=UINT32_MAX;assert(lie_qwen_ngram_create(&c,0,&p,&e)==LIE_UNSUPPORTED && !p);
-    puts("N-gram golden vectors, EOS, accepted prefixes and input validation: PASS (CPU ONLY)");return 0;
+    /* Antirez's explicit vocab/offset table coexists with the shared MLX
+     * object API and keeps its own 64-head geometry. */
+    lie_qwen_ngram_options explicit={0};lie_qwen_ngram_options_init(&explicit);
+    explicit.order=3;explicit.heads_per_order=2;explicit.eos_token=99;
+    explicit.multipliers[0]=1;explicit.multipliers[1]=3;explicit.multipliers[2]=5;
+    explicit.vocab[0]=10;explicit.vocab[1]=20;explicit.vocab[2]=30;explicit.vocab[3]=40;
+    explicit.offsets[0]=0;explicit.offsets[1]=10;explicit.offsets[2]=20;explicit.offsets[3]=30;
+    int32_t explicit_history[]={2,1},explicit_tokens[]={4,99,6},explicit_tail[2];
+    uint32_t explicit_rows[12];const uint32_t expected_rows[]={2,12,27,37,1,21,31,51,3,13,32,62};
+    assert(lie_qwen_ngram_plan(&explicit,explicit_history,2,explicit_tokens,3,
+                               explicit_rows,12,explicit_tail,2));
+    assert(!memcmp(explicit_rows,expected_rows,sizeof(expected_rows)));
+    assert(explicit_tail[0]==6 && explicit_tail[1]==99);
+    uint32_t preserved_rows[12];int32_t preserved_tail[2];
+    memcpy(preserved_rows,explicit_rows,sizeof(preserved_rows));
+    memcpy(preserved_tail,explicit_tail,sizeof(preserved_tail));explicit_tokens[2]=-1;
+    assert(!lie_qwen_ngram_plan(&explicit,explicit_history,2,explicit_tokens,3,
+                                explicit_rows,12,explicit_tail,2));
+    assert(!memcmp(explicit_rows,preserved_rows,sizeof(preserved_rows)) &&
+           !memcmp(explicit_tail,preserved_tail,sizeof(preserved_tail)));
+    puts("N-gram golden vectors, explicit Antirez rows, EOS, prefixes and validation: PASS (CPU ONLY)");return 0;
 }

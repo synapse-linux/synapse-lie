@@ -92,7 +92,7 @@ void lie_row_reader_options_init(lie_row_reader_options *o) {
                                       .struct_bytes = sizeof(*o),
                                       .descriptor = -1,
                                       .requests = 2,
-                                      .encoding = LIE_WEIGHT_BF16,
+                                      .encoding = LIE_WEIGHT_ENCODING_BF16,
                                       .cache_bytes = 8u * 1024u * 1024u,
                                       .max_rows = 262144,
                                       .max_owned_bytes = 64u * 1024u * 1024u,

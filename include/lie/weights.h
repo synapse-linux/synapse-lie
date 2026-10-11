@@ -30,6 +30,10 @@ typedef struct {
     uint64_t shape[LIE_WEIGHT_RANK_LIMIT], bytes;
 } lie_weight_info;
 lie_status lie_weight_open(const char *, lie_weight_file **, lie_error *);
+/* Duplicate a caller-owned regular-file descriptor into a raw immutable source
+ * owner. The result has no tensor catalogue; use lie_weight_source_range to
+ * create bounded ranges. The caller may close its descriptor independently. */
+lie_status lie_weight_file_reference_fd(int fd,lie_weight_file **,lie_error *);
 void lie_weight_close(lie_weight_file **);
 size_t lie_weight_count(const lie_weight_file *);
 const lie_weight_info *lie_weight_at(const lie_weight_file *, size_t);
@@ -42,6 +46,9 @@ lie_status lie_weight_read(const lie_weight_file *, size_t index, uint64_t offse
  * read-only opens of the pinned inode, never a reopening of the current path.
  * Only EINVAL refuses O_DIRECT; every other error is an actual failure. */
 typedef struct {const lie_weight_file *file;uint64_t offset,bytes;} lie_weight_source;
+/* File-absolute byte range for formats whose tensor catalogue is external to
+ * Safetensors. Source and file owner remain borrowed through every read/upload. */
+lie_status lie_weight_source_range(const lie_weight_file *,uint64_t offset,uint64_t bytes,lie_weight_source *,lie_error *);
 lie_status lie_weight_source_tensor(const lie_weight_file *,size_t,uint64_t offset,size_t bytes,lie_weight_source *,lie_error *);
 lie_status lie_weight_source_check(const lie_weight_source *,lie_error *);
 /* Original Reader.release: whole pinned shard DONTNEED advice. Best effort;

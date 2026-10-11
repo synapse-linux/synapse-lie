@@ -34,7 +34,7 @@ int main(void) {
     for (unsigned h = 0; h <= UINT16_MAX; ++h) {
         half_bytes(data, (uint16_t)h); out[0] = 0xdead;
         lie_weight_status status = lie_weight_decode_bf16(
-            LIE_WEIGHT_F16, data, 2, 1, out, 1);
+            LIE_WEIGHT_ENCODING_F16, data, 2, 1, out, 1);
         if ((h & 0x7c00) == 0x7c00) {
             assert(status == LIE_WEIGHT_NONFINITE && out[0] == 0xdead);
         } else {
@@ -52,7 +52,7 @@ int main(void) {
                 data[b * 34 + 2 + j] = (unsigned char)(b * 32 + j);
         }
         out[0] = out[257] = 0xbeef;
-        assert(lie_weight_decode_bf16(LIE_WEIGHT_Q8_0, data, sizeof(data),
+        assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_Q8_0, data, sizeof(data),
             256, out + 1, 256) == LIE_WEIGHT_OK);
         assert(out[0] == 0xbeef && out[257] == 0xbeef);
         for (unsigned q = 0; q < 256; ++q) {
@@ -63,18 +63,18 @@ int main(void) {
     }
     memset(out, 0x55, sizeof(out));
     half_bytes(data + 7 * 34, 0x7c01);
-    assert(lie_weight_decode_bf16(LIE_WEIGHT_Q8_0, data, sizeof(data),
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_Q8_0, data, sizeof(data),
         256, out + 1, 256) == LIE_WEIGHT_NONFINITE);
     for (unsigned i = 0; i < 258; ++i) assert(out[i] == 0x5555);
-    assert(lie_weight_decode_bf16(LIE_WEIGHT_Q8_0, data, 271, 256, out, 258) == LIE_WEIGHT_INVALID);
-    assert(lie_weight_decode_bf16(LIE_WEIGHT_Q8_0, data, 272, 255, out, 258) == LIE_WEIGHT_INVALID);
-    assert(lie_weight_decode_bf16(LIE_WEIGHT_Q8_0, data, 272, 256, out, 255) == LIE_WEIGHT_BUFFER_SMALL);
-    assert(lie_weight_decode_bf16(LIE_WEIGHT_F16, data, 2, 1, (uint16_t *)data, 1) == LIE_WEIGHT_INVALID);
-    assert(lie_weight_decode_bf16(LIE_WEIGHT_F16, data, 2, SIZE_MAX, out, 258) == LIE_WEIGHT_INVALID);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_Q8_0, data, 271, 256, out, 258) == LIE_WEIGHT_INVALID);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_Q8_0, data, 272, 255, out, 258) == LIE_WEIGHT_INVALID);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_Q8_0, data, 272, 256, out, 255) == LIE_WEIGHT_BUFFER_SMALL);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F16, data, 2, 1, (uint16_t *)data, 1) == LIE_WEIGHT_INVALID);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F16, data, 2, SIZE_MAX, out, 258) == LIE_WEIGHT_INVALID);
     assert(lie_weight_decode_bf16((lie_weight_encoding)99, data, 2, 1, out, 1) == LIE_WEIGHT_INVALID);
-    assert(lie_weight_decode_bf16(LIE_WEIGHT_F16, NULL, 2, 1, out, 1) == LIE_WEIGHT_INVALID);
-    assert(lie_weight_decode_bf16(LIE_WEIGHT_F16, data, 2, 1, NULL, 1) == LIE_WEIGHT_INVALID);
-    assert(lie_weight_decode_bf16(LIE_WEIGHT_F16, data, 0, 0, out, 258) == LIE_WEIGHT_INVALID);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F16, NULL, 2, 1, out, 1) == LIE_WEIGHT_INVALID);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F16, data, 2, 1, NULL, 1) == LIE_WEIGHT_INVALID);
+    assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F16, data, 0, 0, out, 258) == LIE_WEIGHT_INVALID);
     printf("Weight decode: %zu finite F16 values, %zu Q8 values, atomic refusals PASS (NOT-INFERENCE)\n", checked, quantized);
     return 0;
 }

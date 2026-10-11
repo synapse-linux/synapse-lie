@@ -1,0 +1,67 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_QWEN4EXP_STATE_H
+#define LIE_CUDA_QWEN4EXP_STATE_H
+#include "lie/cuda_qwen4exp_compute.h"
+#include "lie/cuda_qwen_state.h"
+#include "lie/qwen4exp_gguf.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Adapts the validated Qwen4Exp autoregressive schedule to LIE's shared
+ * dynamic state/cache implementation. Capacity cannot exceed model context;
+ * this does not create model weights or an inference graph. */
+lie_status lie_cuda_qwen4exp_state_plan(const lie_qwen4exp_gguf *,
+    const lie_cuda_qwen_state_options *,uint32_t reserve_positions,
+    lie_cuda_qwen_state_sizes *,lie_error *);
+lie_status lie_cuda_qwen4exp_state_create(const lie_qwen4exp_gguf *,
+    const lie_cuda_qwen_state_options *,uint32_t reserve_positions,
+    lie_cuda_qwen_state **,lie_error *);
+lie_status lie_cuda_qwen4exp_state_create_shared(const lie_qwen4exp_gguf *,
+    const lie_cuda_qwen_state_options *,uint32_t reserve_positions,
+    lie_cuda_memory *,lie_cuda_qwen_state **,lie_error *);
+
+/* Bind one ACTIVE Qwen state window to the already weighted 48-layer graph.
+ * The ticket must identify the current ACTIVE generation. This transaction
+ * connects GDN state/conv ping-pong banks, QSA KV/index caches and position,
+ * and PLE tail banks, and specializes row/context extents for this window.
+ * Token IDs remain in the state owner for the embedding caller to bind to its
+ * `ids` span. Caller first binds weights, then state and planned scratch, and
+ * retains the state/workspace owners through completion, seal and resolve. */
+lie_status lie_cuda_qwen4exp_decoder_bind_state(
+    const lie_qwen4exp_gguf *,lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,
+    lie_cuda_qwen4exp_decoder_layer *,uint32_t layer_count,
+    lie_cuda_qwen4exp_ple_args *,lie_error *);
+
+/* Bind an ACTIVE state window into the complete forward descriptor. In
+ * addition to the decoder/cache banks, this connects IDs/row count/queue to
+ * embedding, specializes decoder rows, and selects the head's all-row or
+ * final-row H/PSS view. Existing model/weight ownership and output/workspace
+ * spans are preserved. The operation preflights the forward aliases, then
+ * commits the graph and compute descriptor together. */
+lie_status lie_cuda_qwen4exp_compute_bind_state(
+    lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *,
+    lie_cuda_qwen_state_ticket,lie_cuda_qwen4exp_decoder_layer *,
+    uint32_t layer_count,lie_cuda_qwen4exp_ple_args *,lie_error *);
+
+/* Bind and enqueue one active forward window, then seal its completion status
+ * on the state queue. If binding or enqueue fails, seal an empty cancelled
+ * completion so already submitted work remains fenced. In either case, the
+ * caller must retain every loan and drive lie_cuda_qwen4exp_compute_poll until
+ * the ticket is done. */
+lie_status lie_cuda_qwen4exp_compute_submit(
+    lie_cuda_qwen4exp_compute_args *,lie_cuda_qwen_state *,
+    lie_cuda_qwen_state_ticket,lie_cuda_qwen4exp_decoder_layer *,
+    uint32_t layer_count,lie_cuda_qwen4exp_ple_args *,lie_error *);
+
+/* Nonblocking completion/commit step for a submitted ticket. `done` becomes
+ * true after accepted metadata commits or a rejected window is discarded;
+ * `committed` is true only after successful state publication. Cancellation
+ * and nonzero aggregated numerical status are discarded and returned as
+ * errors. The output owner may publish logits only after committed is true. */
+lie_status lie_cuda_qwen4exp_compute_poll(
+    lie_cuda_qwen_state *,lie_cuda_qwen_state_ticket,uint32_t *done,
+    uint32_t *committed,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#endif

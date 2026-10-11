@@ -1,0 +1,442 @@
+/* SPDX-License-Identifier: MIT */
+/* Bind active shared Qwen state/cache loans into the TensorFold layer graph. */
+#include "lie/cuda_qwen4exp_state.h"
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef union {
+    lie_cuda_qwen4exp_recurrent_layer_args recurrent;
+    lie_cuda_qwen4exp_attention_layer_args attention;
+} staged_layer;
+
+static lie_status fail(lie_error *e,lie_status s,const char *message) {
+    if(e)snprintf(e->message,sizeof(e->message),"%s",message);
+    return s;
+}
+static int span_has(lie_cuda_span s,uint64_t bytes) {
+    uintptr_t p=(uintptr_t)s.data;
+    return p&&bytes<=s.bytes&&bytes<=UINTPTR_MAX-p;
+}
+static int streams_match(void *expected,const void *const *streams,uint32_t count) {
+    if(!expected)return 0;
+    for(uint32_t i=0;i<count;++i)if(streams[i]!=expected)return 0;
+    return 1;
+}
+static int same_state_config(const lie_qwen_mlx_config *a,
+    const lie_qwen_mlx_config *b) {
+    if(a->hidden!=b->hidden||a->layers!=b->layers||a->vocab!=b->vocab||
+       a->context!=b->context||a->heads!=b->heads||a->kv_heads!=b->kv_heads||
+       a->head_dim!=b->head_dim||a->rotary_dim!=b->rotary_dim||
+       a->rms_epsilon!=b->rms_epsilon||a->rope_theta!=b->rope_theta||
+       a->key_heads!=b->key_heads||a->value_heads!=b->value_heads||
+       a->key_dim!=b->key_dim||a->value_dim!=b->value_dim||
+       a->conv_kernel!=b->conv_kernel||a->hc_streams!=b->hc_streams||
+       a->experts!=b->experts||a->top_k!=b->top_k||
+       a->moe_width!=b->moe_width||a->shared_width!=b->shared_width||
+       a->hc_lowrank!=b->hc_lowrank||
+       a->index_heads!=b->index_heads||a->index_kv_heads!=b->index_kv_heads||
+       a->index_dim!=b->index_dim||a->index_budget!=b->index_budget||
+       a->index_ratio!=b->index_ratio||a->ple_count!=b->ple_count||
+       a->ple_dim!=b->ple_dim||a->ple_kernel!=b->ple_kernel||
+       a->ngram_size!=b->ngram_size||a->ngram_heads!=b->ngram_heads||
+       a->ple_eos!=b->ple_eos)return 0;
+    for(uint32_t i=0;i<a->layers;++i)if(a->layer_types[i]!=b->layer_types[i])return 0;
+    for(uint32_t i=0;i<a->ple_count;++i)if(a->ple_layers[i]!=b->ple_layers[i])return 0;
+    return 1;
+}
+static int mul_u64(uint64_t a,uint64_t b,uint64_t *out) {
+    if(a&&b>UINT64_MAX/a)return 0;
+    *out=a*b;return 1;
+}
+static int cache_geometry(const lie_cuda_qwen_layer_state *s,uint32_t bits,
+    uint32_t capacity) {
+    const uint64_t row=bits?UINT64_C(512)*bits/8u:UINT64_C(1024);
+    uint64_t kv,index,pooled,scales;
+    if(!mul_u64(capacity,row,&kv)||!mul_u64(capacity,256u,&index)||
+       !mul_u64(((uint64_t)capacity+3u)/4u,256u,&pooled)||
+       !mul_u64(capacity,32u,&scales))return 0;
+    return s->k.data&&s->v.data&&s->k.bytes==kv&&s->v.bytes==kv&&
+        s->index_keys.data&&s->index_keys.bytes==index&&s->pooled.data&&
+        s->pooled.bytes==pooled&&(!bits||
+        (s->k_scales.data&&s->k_scales.bytes==scales&&s->v_scales.data&&
+         s->v_scales.bytes==scales));
+}
+static int empty_span(lie_cuda_span s) { return !s.data&&!s.bytes; }
+static int empty_tensor(const lie_cuda_qwen4exp_tensor_view *v) {
+    if(!v)return 1;
+    if(v->encoded.data||v->encoded.bytes||v->type||v->rank)return 0;
+    for(uint32_t i=0;i<LIE_GGUF_RANK_LIMIT;++i)if(v->dimensions[i])return 0;
+    return 1;
+}
+static const lie_cuda_qwen4exp_hc_readout_args *readout_for_layer(
+    const lie_cuda_qwen4exp_decoder_layer *layer,uint32_t kind) {
+    if(!layer||layer->abi_version!=LIE_CUDA_QWEN4EXP_DECODER_ABI||
+       layer->struct_bytes!=sizeof(*layer)||layer->kind!=kind)return NULL;
+    if(kind==LIE_QWEN4EXP_RECURRENT) {
+        const lie_cuda_qwen4exp_recurrent_layer_args *op=layer->operation.recurrent;
+        if(!op||op->abi_version!=LIE_CUDA_QWEN4EXP_RECURRENT_LAYER_ABI||
+           op->struct_bytes!=sizeof(*op))return NULL;
+        return &op->attention_readout;
+    }
+    if(kind==LIE_QWEN4EXP_QSA_ATTENTION) {
+        const lie_cuda_qwen4exp_attention_layer_args *op=layer->operation.attention;
+        if(!op||op->abi_version!=LIE_CUDA_QWEN4EXP_ATTENTION_LAYER_ABI||
+           op->struct_bytes!=sizeof(*op))return NULL;
+        return &op->attention_readout;
+    }
+    return NULL;
+}
+static int slice(lie_cuda_span source,uint64_t offset,uint64_t bytes,
+    lie_cuda_span *out) {
+    uintptr_t base=(uintptr_t)source.data;
+    if(!out||!base||offset>source.bytes||bytes>source.bytes-offset||
+       offset>UINTPTR_MAX-base)return 0;
+    *out=(lie_cuda_span){(void *)(base+(uintptr_t)offset),bytes};return 1;
+}
+
+lie_status lie_cuda_qwen4exp_decoder_bind_state(
+    const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *state,
+    lie_cuda_qwen_state_ticket ticket,lie_cuda_qwen4exp_decoder_layer *layers,
+    uint32_t layer_count,lie_cuda_qwen4exp_ple_args *ple,lie_error *e) {
+    if(!model||!state||!layers||!ple||layer_count!=LIE_QWEN4EXP_Q2_LAYERS||
+       ticket.owner!=state||!ticket.generation||
+       ple->abi_version!=LIE_CUDA_QWEN4EXP_PLE_ABI||
+       ple->struct_bytes!=sizeof(*ple))
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp active state binding arguments");
+    const lie_qwen4exp_config *profile=lie_qwen4exp_gguf_config(model);
+    lie_qwen_mlx_config expected;
+    lie_status s=lie_qwen4exp_state_config(model,&expected,e);if(s!=LIE_OK)return s;
+    const lie_qwen_mlx_config *state_config=NULL;
+    const lie_cuda_qwen_state_options *options=NULL;
+    s=lie_cuda_qwen_state_configuration(state,&state_config,&options,e);if(s!=LIE_OK)return s;
+    if(!profile||!state_config||!same_state_config(state_config,&expected)||!options||
+       options->capacity>profile->context_length||!options->max_rows||
+       options->rope_axes||profile->trunk_layers!=layer_count||
+       profile->ple_layer>=layer_count||expected.ple_count!=1u)
+        return fail(e,LIE_INVALID,"Qwen4Exp state owner does not match the validated AR model geometry");
+    lie_cuda_qwen_state_status status;
+    s=lie_cuda_qwen_state_snapshot(state,&status,e);if(s!=LIE_OK)return s;
+    if(status.phase!=LIE_QWEN_STATE_ACTIVE||status.generation!=ticket.generation||
+       !status.rows||status.rows>options->max_rows||status.current>1u||
+       status.position>profile->context_length||
+       status.rows>profile->context_length-status.position||
+       status.position>UINT32_MAX-status.rows)
+        return fail(e,LIE_INVALID,"Qwen4Exp state ticket is not the active model window");
+    lie_cuda_qwen_state_view view;
+    s=lie_cuda_qwen_state_borrow(state,&view,e);if(s!=LIE_OK)return s;
+    uint64_t ids_bytes=(uint64_t)status.rows*sizeof(int32_t);
+    if(!view.stream||view.current!=status.current||view.rows!=status.rows||
+       !view.layers||!view.ple||!span_has(view.position,sizeof(uint32_t))||
+       !span_has(view.ids,ids_bytes)||options->capacity<status.position+status.rows)
+        return fail(e,LIE_INVALID,"Qwen4Exp state view does not cover the active token window");
+    uint32_t cache_capacity=0;
+    s=lie_cuda_qwen_state_cache_capacity(state,&cache_capacity,e);if(s!=LIE_OK)return s;
+    if(cache_capacity<status.position+status.rows)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp attention cache was not admitted for the active window");
+
+    const uint64_t recurrent_bytes=(uint64_t)expected.value_heads*expected.key_dim*
+        expected.value_dim*sizeof(float);
+    const uint64_t convolution_bytes=(uint64_t)3u*(2u*expected.key_heads+
+        expected.value_heads)*expected.key_dim*sizeof(uint16_t);
+    const uint64_t ple_tail_bytes=(uint64_t)(expected.ple_kernel-1u)*
+        expected.ngram_size*expected.hc_streams*expected.hidden*sizeof(uint16_t);
+    staged_layer *staged=calloc(layer_count,sizeof(*staged));
+    if(!staged)return fail(e,LIE_RESOURCE_LIMIT,"Cannot stage Qwen4Exp active state bindings");
+    lie_cuda_qwen4exp_ple_args staged_ple=*ple;
+    const uint32_t context=status.position+status.rows;
+    for(uint32_t i=0;i<layer_count;++i) {
+        const lie_qwen4exp_layer *fact=lie_qwen4exp_gguf_layer(model,i);
+        if(!fact||layers[i].abi_version!=LIE_CUDA_QWEN4EXP_DECODER_ABI||
+           layers[i].struct_bytes!=sizeof(layers[i])||layers[i].kind!=fact->kind) {
+            s=fail(e,LIE_INVALID,"Qwen4Exp state binding differs from the model layer schedule");goto done;
+        }
+        const lie_cuda_qwen_layer_state *state_layer=&view.layers[i];
+        if(fact->kind==LIE_QWEN4EXP_RECURRENT) {
+            lie_cuda_qwen4exp_recurrent_layer_args *op=layers[i].operation.recurrent;
+            const void *streams[]={op?op->attention_readout.stream:NULL,
+                op?op->recurrent.stream:NULL,op?op->recurrent.gdn.stream:NULL,
+                op?op->attention_writeback.stream:NULL,op?op->ffn.readout.stream:NULL,
+                op?op->ffn.moe.stream:NULL,op?op->ffn.grouped_writeback.stream:NULL};
+            if(!op||op->abi_version!=LIE_CUDA_QWEN4EXP_RECURRENT_LAYER_ABI||
+               op->struct_bytes!=sizeof(*op)||!streams_match(view.stream,streams,
+                   (uint32_t)(sizeof(streams)/sizeof(streams[0])))||
+               !span_has(state_layer->recurrent[0],recurrent_bytes)||
+               !span_has(state_layer->recurrent[1],recurrent_bytes)||
+               !span_has(state_layer->convolution[0],convolution_bytes)||
+               !span_has(state_layer->convolution[1],convolution_bytes)) {
+                s=fail(e,LIE_INVALID,"Qwen4Exp recurrent layer or state banks are incompatible");goto done;
+            }
+            staged[i].recurrent=*op;
+            lie_cuda_qwen4exp_recurrent_layer_args *r=&staged[i].recurrent;
+            r->attention_readout.rows=status.rows;r->recurrent.rows=status.rows;
+            r->recurrent.gdn.mode=status.rows==1u?LIE_GDN_DECODE:LIE_GDN_PREFILL;
+            r->attention_writeback.rows=status.rows;r->ffn.readout.rows=status.rows;
+            r->ffn.moe.rows=status.rows;r->ffn.grouped_writeback.rows=status.rows;
+            lie_cuda_gdn_args *g=&r->recurrent.gdn;
+            g->buffers[LIE_GDN_STATE_IN]=state_layer->recurrent[status.current];
+            g->buffers[LIE_GDN_STATE_OUT]=state_layer->recurrent[1u-status.current];
+            g->buffers[LIE_GDN_CONV_IN]=state_layer->convolution[status.current];
+            g->buffers[LIE_GDN_CONV_OUT]=state_layer->convolution[1u-status.current];
+        } else if(fact->kind==LIE_QWEN4EXP_QSA_ATTENTION) {
+            lie_cuda_qwen4exp_attention_layer_args *op=layers[i].operation.attention;
+            const void *streams[]={op?op->attention_readout.stream:NULL,
+                op?op->attention.stream:NULL,op?op->attention.prep.stream:NULL,
+                op?op->attention.index.stream:NULL,op?op->attention.selection.stream:NULL,
+                op?op->attention.attention.stream:NULL,op?op->attention.gate.stream:NULL,
+                op?op->attention_writeback.stream:NULL,op?op->ffn.readout.stream:NULL,
+                op?op->ffn.moe.stream:NULL,op?op->ffn.grouped_writeback.stream:NULL};
+            if(!op||op->abi_version!=LIE_CUDA_QWEN4EXP_ATTENTION_LAYER_ABI||
+               op->struct_bytes!=sizeof(*op)||!streams_match(view.stream,streams,
+                   (uint32_t)(sizeof(streams)/sizeof(streams[0])))||
+               op->attention.prep.bits!=options->kv_bits||
+               op->attention.attention.bits!=options->kv_bits||
+               !cache_geometry(state_layer,options->kv_bits,cache_capacity)) {
+                s=fail(e,LIE_INVALID,"Qwen4Exp QSA layer or KV/index cache is incompatible");goto done;
+            }
+            staged[i].attention=*op;
+            lie_cuda_qwen4exp_attention_layer_args *q=&staged[i].attention;
+            q->attention_readout.rows=status.rows;q->attention.rows=status.rows;
+            q->attention_writeback.rows=status.rows;q->ffn.readout.rows=status.rows;
+            q->ffn.moe.rows=status.rows;q->ffn.grouped_writeback.rows=status.rows;
+            lie_cuda_qwen4exp_attention_args *a=&q->attention;
+            a->prep.rows=status.rows;a->prep.capacity=cache_capacity;
+            a->prep.context=context;a->prep.position=view.position;
+            if(a->tile_rows>status.rows)a->tile_rows=status.rows;
+            a->prep.k=state_layer->k;a->prep.v=state_layer->v;
+            a->prep.index_keys=state_layer->index_keys;
+            a->index.capacity=cache_capacity;a->index.context=context;
+            a->index.position=view.position;a->index.keys=state_layer->index_keys;
+            a->index.pooled=state_layer->pooled;
+            a->selection.capacity=cache_capacity;a->selection.context=context;
+            a->selection.position=view.position;
+            a->attention.capacity=cache_capacity;a->attention.context=context;
+            a->attention.position=view.position;a->attention.k=state_layer->k;
+            a->attention.v=state_layer->v;
+            a->gate.rows=status.rows;
+            if(options->kv_bits) {
+                a->prep.k_scales=state_layer->k_scales;
+                a->prep.v_scales=state_layer->v_scales;
+                a->attention.k_scales=state_layer->k_scales;
+                a->attention.v_scales=state_layer->v_scales;
+            } else {
+                a->prep.k_scales=(lie_cuda_span){0};
+                a->prep.v_scales=(lie_cuda_span){0};
+                a->attention.k_scales=(lie_cuda_span){0};
+                a->attention.v_scales=(lie_cuda_span){0};
+            }
+            if(a->tile_rows) {
+                a->index.rows=a->tile_rows;a->selection.rows=a->tile_rows;
+                a->attention.rows=a->tile_rows;
+            } else {
+                a->index.rows=status.rows;a->selection.rows=status.rows;
+                a->attention.rows=status.rows;
+            }
+        } else {s=fail(e,LIE_INVALID,"Unsupported Qwen4Exp state layer kind");goto done;}
+    }
+    if(ple->ple.abi_version!=LIE_CUDA_PLE_ABI||
+       ple->ple.struct_bytes!=sizeof(ple->ple)||ple->ple.stream!=view.stream||
+       !span_has(view.ple[0].tail[status.current],ple_tail_bytes)||
+       !span_has(view.ple[0].tail[1u-status.current],ple_tail_bytes)) {
+        s=fail(e,LIE_INVALID,"Qwen4Exp PLE state banks or active rows are incompatible");goto done;
+    }
+    staged_ple.keep=status.rows;
+    staged_ple.ple.rows=status.rows;
+    staged_ple.ple.buffers[LIE_PLE_TAIL]=view.ple[0].tail[status.current];
+    staged_ple.tail_candidate=view.ple[0].tail[1u-status.current];
+    for(uint32_t i=0;i<layer_count;++i) {
+        if(layers[i].kind==LIE_QWEN4EXP_RECURRENT)
+            *layers[i].operation.recurrent=staged[i].recurrent;
+        else *layers[i].operation.attention=staged[i].attention;
+    }
+    *ple=staged_ple;
+    s=LIE_OK;
+done:
+    free(staged);return s;
+}
+
+lie_status lie_cuda_qwen4exp_compute_bind_state(
+    lie_cuda_qwen4exp_compute_args *compute,lie_cuda_qwen_state *state,
+    lie_cuda_qwen_state_ticket ticket,lie_cuda_qwen4exp_decoder_layer *layers,
+    uint32_t layer_count,lie_cuda_qwen4exp_ple_args *ple,lie_error *e) {
+    if(!compute||compute->abi_version!=LIE_CUDA_QWEN4EXP_COMPUTE_ABI||
+       compute->struct_bytes!=sizeof(*compute)||!compute->model||!compute->weights||
+       !state||!layers||!ple||layer_count!=LIE_QWEN4EXP_Q2_LAYERS)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp forward state binding arguments");
+    const lie_qwen4exp_config *profile=lie_qwen4exp_gguf_config(compute->model);
+    if(!profile)return fail(e,LIE_INVALID,"Qwen4Exp state binding has no model profile");
+    lie_cuda_qwen4exp_compute_args staged=*compute;
+    lie_cuda_qwen4exp_embedding_args *embedding=&staged.embedding;
+    lie_cuda_qwen4exp_decoder_args *decoder=&staged.decoder;
+    lie_cuda_qwen4exp_head_args *head=&staged.head;
+    if(embedding->abi_version!=LIE_CUDA_QWEN4EXP_EMBEDDING_ABI||
+       embedding->struct_bytes!=sizeof(*embedding)||!empty_tensor(&embedding->table)||
+       (embedding->vocabulary&&embedding->vocabulary!=profile->vocabulary)||
+       (embedding->hidden&&embedding->hidden!=profile->hidden)||
+       (embedding->copies&&embedding->copies!=profile->hc_streams))
+        return fail(e,LIE_INVALID,"Qwen4Exp embedding descriptor cannot bind this state window");
+    if(decoder->abi_version!=LIE_CUDA_QWEN4EXP_DECODER_ABI||
+       decoder->struct_bytes!=sizeof(*decoder)||
+       (decoder->model&&decoder->model!=compute->model)||
+       (decoder->layers&&decoder->layers!=layers)||
+       (decoder->ple&&decoder->ple!=ple)||
+       (decoder->layer_count&&decoder->layer_count!=layer_count))
+        return fail(e,LIE_INVALID,"Qwen4Exp decoder descriptor references another graph");
+    if(head->abi_version!=LIE_CUDA_QWEN4EXP_HEAD_ABI||
+       head->struct_bytes!=sizeof(*head)||head->output_f32>1u||
+       (head->model&&head->model!=compute->model)||
+       (head->weights&&head->weights!=compute->weights)||
+       head->mixer.abi_version!=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI||
+       head->mixer.struct_bytes!=sizeof(head->mixer)||head->mixer.has_inject||
+       !empty_tensor(&head->mixer.inject_weight)||
+       !empty_span(head->mixer.inject_logits)||!empty_span(head->mixer.injection))
+        return fail(e,LIE_INVALID,"Qwen4Exp final head descriptor is not the no-injection model head");
+    const float epsilon=(float)profile->rms_epsilon;
+    if(head->mixer.epsilon!=0.f&&head->mixer.epsilon!=epsilon)
+        return fail(e,LIE_INVALID,"Qwen4Exp final head epsilon differs from model metadata");
+    if(embedding->stream&&head->mixer.stream&&embedding->stream!=head->mixer.stream)
+        return fail(e,LIE_INVALID,"Qwen4Exp embedding and final head use different queues");
+
+    lie_cuda_qwen_state_status status;
+    lie_status s=lie_cuda_qwen_state_snapshot(state,&status,e);if(s!=LIE_OK)return s;
+    if(ticket.owner!=state||!ticket.generation||status.phase!=LIE_QWEN_STATE_ACTIVE||
+       status.generation!=ticket.generation||!status.rows)
+        return fail(e,LIE_INVALID,"Qwen4Exp forward state ticket is not the active window");
+    lie_cuda_qwen_state_view view;
+    s=lie_cuda_qwen_state_borrow(state,&view,e);if(s!=LIE_OK)return s;
+    if(!view.stream||view.rows!=status.rows||!span_has(view.ids,
+       (uint64_t)status.rows*sizeof(int32_t)))
+        return fail(e,LIE_INVALID,"Qwen4Exp forward state has no active IDs or queue");
+
+    const uint32_t selected=head->mixer.rows?head->mixer.rows:1u;
+    if((selected!=1u&&selected!=status.rows)||!profile->hc_streams||
+       !profile->hc_low_rank||profile->hc_low_rank%32u)
+        return fail(e,LIE_INVALID,"Qwen4Exp final head row selection is invalid");
+    uint64_t h_row,pss_row,h_total,pss_total,h_offset,pss_offset;
+    if(!mul_u64(profile->hidden,profile->hc_streams,&h_row)||
+       !mul_u64(h_row,2u,&h_row)||
+       !mul_u64(profile->hc_low_rank/32u,profile->hc_streams,&pss_row)||
+       !mul_u64(pss_row,sizeof(float),&pss_row)||
+       !mul_u64(h_row,status.rows,&h_total)||
+       !mul_u64(pss_row,status.rows,&pss_total))
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp active H/PSS extent overflows");
+    const lie_qwen4exp_layer *first_profile=lie_qwen4exp_gguf_layer(compute->model,0);
+    const lie_cuda_qwen4exp_hc_readout_args *first=first_profile?
+        readout_for_layer(&layers[0],first_profile->kind):NULL;
+    if(!first||first->abi_version!=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI||
+       first->struct_bytes!=sizeof(*first)||
+       !span_has(first->h,h_total)||!span_has(first->pss,pss_total)||
+       embedding->output.data!=first->h.data||!span_has(embedding->output,h_total)||
+       ple->ple.abi_version!=LIE_CUDA_PLE_ABI||
+       ple->ple.struct_bytes!=sizeof(ple->ple)||
+       ple->ple.buffers[LIE_PLE_H].data!=first->h.data||
+       ple->ple.buffers[LIE_PLE_OUT].data!=first->h.data)
+        return fail(e,LIE_INVALID,"Qwen4Exp active forward does not share the full H/PSS state spans");
+    for(uint32_t i=0;i<layer_count;++i) {
+        const lie_qwen4exp_layer *fact=lie_qwen4exp_gguf_layer(compute->model,i);
+        const lie_cuda_qwen4exp_hc_readout_args *r=fact?
+            readout_for_layer(&layers[i],fact->kind):NULL;
+        if(!r||r->abi_version!=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI||
+           r->struct_bytes!=sizeof(*r)||r->h.data!=first->h.data||
+           r->pss.data!=first->pss.data||
+           !span_has(r->h,h_total)||!span_has(r->pss,pss_total))
+            return fail(e,LIE_INVALID,"Qwen4Exp layer graph does not share the active H/PSS buffers");
+    }
+    if(!mul_u64(status.rows-selected,h_row,&h_offset)||
+       !mul_u64(status.rows-selected,pss_row,&pss_offset)||
+       !slice(first->h,h_offset,h_row*selected,&head->mixer.h)||
+       !slice(first->pss,pss_offset,pss_row*selected,&head->mixer.pss))
+        return fail(e,LIE_INVALID,"Qwen4Exp final head row slice exceeds active H/PSS storage");
+
+    /* All remaining assignments are infallible. The decoder binder itself
+     * stages every layer and PLE descriptor and commits only after validation. */
+    s=lie_cuda_qwen4exp_decoder_bind_state(compute->model,state,ticket,layers,
+        layer_count,ple,e);if(s!=LIE_OK)return s;
+    embedding->rows=status.rows;embedding->vocabulary=profile->vocabulary;
+    embedding->hidden=profile->hidden;embedding->copies=profile->hc_streams;
+    embedding->stream=view.stream;embedding->ids=view.ids;
+    decoder->model=compute->model;decoder->rows=status.rows;
+    decoder->layer_count=layer_count;decoder->layers=layers;decoder->ple=ple;
+    head->model=compute->model;head->weights=compute->weights;
+    head->mixer.rows=selected;head->mixer.stream=view.stream;
+    head->mixer.epsilon=epsilon;
+    *compute=staged;return LIE_OK;
+}
+
+static lie_status seal_cancelled_window(lie_cuda_qwen_state *state,
+    lie_cuda_qwen_state_ticket ticket,lie_status original,lie_error *e) {
+    lie_error original_error={0},seal_error={0};
+    if(e)original_error=*e;
+    lie_status s=lie_cuda_qwen_state_seal(state,ticket,(lie_cuda_span){0},&seal_error);
+    if(s!=LIE_OK) {
+        if(e)*e=seal_error;
+        return s;
+    }
+    if(e)*e=original_error;
+    return original;
+}
+
+lie_status lie_cuda_qwen4exp_compute_submit(
+    lie_cuda_qwen4exp_compute_args *compute,lie_cuda_qwen_state *state,
+    lie_cuda_qwen_state_ticket ticket,lie_cuda_qwen4exp_decoder_layer *layers,
+    uint32_t layer_count,lie_cuda_qwen4exp_ple_args *ple,lie_error *e) {
+    if(!state||ticket.owner!=state||!ticket.generation)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp active state ticket for submit");
+    if(!compute) {
+        lie_status s=fail(e,LIE_INVALID,"Missing Qwen4Exp forward descriptor");
+        return seal_cancelled_window(state,ticket,s,e);
+    }
+    lie_status s=lie_cuda_qwen4exp_compute_bind_state(compute,state,ticket,
+        layers,layer_count,ple,e);
+    if(s!=LIE_OK)return seal_cancelled_window(state,ticket,s,e);
+    s=lie_cuda_qwen4exp_compute_enqueue(compute,e);
+    if(s!=LIE_OK)return seal_cancelled_window(state,ticket,s,e);
+    return lie_cuda_qwen_state_seal(state,ticket,compute->completion_status,e);
+}
+
+lie_status lie_cuda_qwen4exp_compute_poll(lie_cuda_qwen_state *state,
+    lie_cuda_qwen_state_ticket ticket,uint32_t *done,uint32_t *committed,
+    lie_error *e) {
+    if(!state||ticket.owner!=state||!ticket.generation||!done||!committed)
+        return fail(e,LIE_INVALID,"Invalid Qwen4Exp completion poll arguments");
+    *done=0;*committed=0;
+    lie_cuda_qwen_state_status before;
+    lie_status s=lie_cuda_qwen_state_snapshot(state,&before,e);if(s!=LIE_OK)return s;
+    if(before.generation!=ticket.generation)
+        return fail(e,LIE_INVALID,"Qwen4Exp completion poll ticket is stale");
+
+    uint32_t event_done=0;
+    s=lie_cuda_qwen_state_poll(state,ticket,&event_done,e);if(s!=LIE_OK)return s;
+    if(!event_done)return LIE_OK;
+    lie_cuda_qwen_state_status current;
+    s=lie_cuda_qwen_state_snapshot(state,&current,e);if(s!=LIE_OK)return s;
+    if(before.phase==LIE_QWEN_STATE_COMMITTING) {
+        if(current.phase!=LIE_QWEN_STATE_IDLE)
+            return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp accepted state commit ended in an invalid phase");
+        *done=1;*committed=1;return LIE_OK;
+    }
+    if(current.phase!=LIE_QWEN_STATE_READY)
+        return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp forward completion did not become READY");
+    if(current.cancelled||current.numerical_status) {
+        const lie_status rejected=current.cancelled?LIE_CANCELLED:LIE_BACKEND_FAILED;
+        s=lie_cuda_qwen_state_resolve(state,ticket,0,e);if(s!=LIE_OK)return s;
+        *done=1;
+        return fail(e,rejected,current.cancelled?
+            "Qwen4Exp forward window was cancelled":
+            "Qwen4Exp forward reported a numerical fault; state was discarded");
+    }
+    s=lie_cuda_qwen_state_resolve(state,ticket,1,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_qwen_state_snapshot(state,&current,e);if(s!=LIE_OK)return s;
+    if(current.phase==LIE_QWEN_STATE_IDLE) {
+        *done=1;*committed=1;return LIE_OK;
+    }
+    if(current.phase!=LIE_QWEN_STATE_COMMITTING)
+        return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp state resolve ended in an invalid phase");
+    event_done=0;
+    s=lie_cuda_qwen_state_poll(state,ticket,&event_done,e);if(s!=LIE_OK)return s;
+    if(!event_done)return LIE_OK;
+    s=lie_cuda_qwen_state_snapshot(state,&current,e);if(s!=LIE_OK)return s;
+    if(current.phase!=LIE_QWEN_STATE_IDLE)
+        return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp asynchronous state commit did not retire");
+    *done=1;*committed=1;return LIE_OK;
+}
