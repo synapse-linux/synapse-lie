@@ -127,14 +127,15 @@ lie_status lie_cuda_qwen4exp_hc_readout_validate(
     lie_cuda_qwen4exp_hc_readout_sizes s;
     lie_status st = lie_cuda_qwen4exp_hc_readout_plan(a, &s, e);
     if (st != LIE_OK) return st;
-    uint64_t norm_bytes, down_bytes, up_bytes, inject_bytes;
-    unsigned norm_alignment, down_alignment, up_alignment, inject_alignment;
-    (void)view_bytes(&a->norm, HIDDEN, STREAMS, &norm_bytes, &norm_alignment);
-    (void)view_bytes(&a->down, WIDE, LOW, &down_bytes, &down_alignment);
-    (void)view_bytes(&a->up, LOW, WIDE, &up_bytes, &up_alignment);
-    if(a->has_inject)
-        (void)view_bytes(&a->inject_weight,WIDE,STREAMS,&inject_bytes,&inject_alignment);
-    else { inject_bytes=0;inject_alignment=2u; }
+    uint64_t norm_bytes=0, down_bytes=0, up_bytes=0, inject_bytes=0;
+    unsigned norm_alignment=2u, down_alignment=2u, up_alignment=2u,
+             inject_alignment=2u;
+    if(!view_bytes(&a->norm,HIDDEN,STREAMS,&norm_bytes,&norm_alignment) ||
+       !view_bytes(&a->down,WIDE,LOW,&down_bytes,&down_alignment) ||
+       !view_bytes(&a->up,LOW,WIDE,&up_bytes,&up_alignment) ||
+       (a->has_inject&&!view_bytes(&a->inject_weight,WIDE,STREAMS,
+                                   &inject_bytes,&inject_alignment)))
+        return invalid(e,"Qwen4Exp HC readout tensor views changed after planning");
     const lie_cuda_span spans[] = {a->norm.encoded, a->down.encoded,
         a->up.encoded, a->inject_weight.encoded, a->h, a->pss, a->normed,
         a->down_logits, a->inject_logits, a->activations, a->up_output,
