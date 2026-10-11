@@ -1923,7 +1923,7 @@ if(LIE_CUDA_KERNELS)
   target_compile_features(synapse-lie-bench PRIVATE c_std_17)
   target_link_libraries(synapse-lie-bench PRIVATE
     lie_qwen4exp_gguf lie_gguf lie_io lie_cuda_memory lie_cuda_direct_reader
-    lie_cuda_memory_live lie_cuda_qwen4exp_ple_table lie_cuda_qwen4exp_weights
+    lie_cuda_memory_live lie_qwen4exp_ple_table lie_cuda_qwen4exp_weights
     lie_cuda_qwen4exp_embedding lie_cuda_qwen4exp_linear lie_cuda_qwen4exp_runtime
     lie_cuda_reduce lie_cuda_gdn)
   if(BUILD_TESTING)

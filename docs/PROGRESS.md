@@ -9188,3 +9188,12 @@ model forward executed, or PP/TG measurement taken. The Spark
 `synapse-lie-bench` target is now isolated to the Antirez Q2 physical-token
 runner, removing unrelated generic grammar/draft link dependencies; its
 executable link still needs a Spark build before the benchmark can start.
+
+The first isolated-client build attempt configured successfully and compiled
+the runtime plus all required model kernels through 100%, but its executable
+link failed (build exit 2) because the CMake dependency list named a nonexistent
+CUDA PLE-table target. The correct dependency is the shared CPU table owner
+`lie_qwen4exp_ple_table`; the target reference is corrected for the next build.
+No model load or forward ran. The runner released the lease and the postflight
+observed 0% GPU utilization with the fan controller at 0/12. The run receipt
+and full linker log are retained in `evidence/qwen38-antirez-dgxspark/`.
