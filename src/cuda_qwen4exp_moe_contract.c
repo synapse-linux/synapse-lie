@@ -37,10 +37,38 @@ static int view_shape(const lie_cuda_qwen4exp_tensor_view *v, uint32_t rank,
         if (v->dimensions[i] != dims[i]) return 0;
     return 1;
 }
+static int native_dense_type(uint32_t type) {
+    return type==LIE_GGUF_Q8_0||type==LIE_GGUF_F32||
+           type==LIE_GGUF_F16||type==LIE_GGUF_BF16;
+}
+static unsigned native_dense_alignment(uint32_t type) {
+    return type==LIE_GGUF_F32?4u:2u;
+}
+static int native_dense_shape(const lie_cuda_qwen4exp_tensor_view *v,
+    uint32_t rank,const uint64_t *dims) {
+    if(!v||!v->encoded.data||v->rank!=rank||!native_dense_type(v->type))return 0;
+    for(uint32_t i=0;i<rank;++i)if(v->dimensions[i]!=dims[i])return 0;
+    return 1;
+}
 static int q8_bytes(uint32_t k, uint32_t n, uint64_t *bytes) {
     uint64_t row;
     return k && n && k % 32u == 0 && mul_u64(k / 32u, 34u, &row) &&
            mul_u64(row, n, bytes);
+}
+static int native_dense_bytes(const lie_cuda_qwen4exp_tensor_view *v,
+    uint32_t k,uint32_t n,uint64_t *bytes) {
+    uint64_t elements;
+    if(!v||!bytes||!mul_u64(k,n,&elements))return 0;
+    if(v->type==LIE_GGUF_Q8_0)return q8_bytes(k,n,bytes);
+    if(v->type==LIE_GGUF_F32) {
+        if(elements>UINT64_MAX/4u)return 0;
+        *bytes=elements*4u;return 1;
+    }
+    if(v->type==LIE_GGUF_F16||v->type==LIE_GGUF_BF16) {
+        if(elements>UINT64_MAX/2u)return 0;
+        *bytes=elements*2u;return 1;
+    }
+    return 0;
 }
 static int iq2_bytes(uint32_t k, uint32_t n, uint32_t experts, uint64_t *bytes) {
     uint64_t blocks, rows;
@@ -70,30 +98,32 @@ lie_status lie_cuda_qwen4exp_moe_plan(
     const uint64_t down_dims[3] = {DOWN_K, HIDDEN, ROUTED};
     const uint64_t shared_gate_dims[2] = {HIDDEN, WIDTH};
     const uint64_t shared_down_dims[2] = {WIDTH, HIDDEN};
-    if (!view_shape(&a->router, 2, LIE_GGUF_Q8_0, router_dims) ||
-        !view_shape(&a->shared_router, 1, LIE_GGUF_Q8_0, shared_router_dims) ||
+    if (!native_dense_shape(&a->router, 2, router_dims) ||
+        !native_dense_shape(&a->shared_router, 1, shared_router_dims) ||
         !view_shape(&a->gate_experts, 3, LIE_GGUF_IQ2_XXS, gate_dims) ||
         !view_shape(&a->up_experts, 3, LIE_GGUF_IQ2_XXS, gate_dims) ||
         !view_shape(&a->down_experts, 3, LIE_GGUF_Q2_K, down_dims) ||
-        !view_shape(&a->shared_gate, 2, LIE_GGUF_Q8_0, shared_gate_dims) ||
-        !view_shape(&a->shared_up, 2, LIE_GGUF_Q8_0, shared_gate_dims) ||
-        !view_shape(&a->shared_down, 2, LIE_GGUF_Q8_0, shared_down_dims))
-        return invalid(e, "Qwen4Exp MoE tensor views differ from the Q8_0/IQ2_XXS/Q2_K source profile");
+        !native_dense_shape(&a->shared_gate, 2, shared_gate_dims) ||
+        !native_dense_shape(&a->shared_up, 2, shared_gate_dims) ||
+        !native_dense_shape(&a->shared_down, 2, shared_down_dims))
+        return invalid(e, "Qwen4Exp MoE dense or routed tensor views differ from the source profile");
 
     uint64_t id_rows, input_elements, router_bytes, shared_router_bytes;
-    uint64_t iq2_weight_bytes, down_weight_bytes, shared_gate_bytes, shared_down_bytes;
+    uint64_t iq2_weight_bytes, down_weight_bytes, shared_gate_bytes, shared_up_bytes,
+             shared_down_bytes;
     uint64_t input_bytes, routed_logits_bytes, packed_logits_bytes, route_bytes;
     uint64_t activation_elements, shared_elements, routed_down_elements;
     if (!mul_u64(a->rows, ROUTES, &id_rows) ||
         !mul_u64(a->rows - 1u, a->input_stride, &input_elements) ||
         !add_u64(input_elements, HIDDEN, &input_elements) ||
         input_elements > UINT64_MAX / 2u ||
-        !q8_bytes(HIDDEN, ROUTED, &router_bytes) ||
-        !q8_bytes(HIDDEN, 1u, &shared_router_bytes) ||
+        !native_dense_bytes(&a->router,HIDDEN,ROUTED,&router_bytes) ||
+        !native_dense_bytes(&a->shared_router,HIDDEN,1u,&shared_router_bytes) ||
         !iq2_bytes(HIDDEN, WIDTH, ROUTED, &iq2_weight_bytes) ||
         !q2k_bytes(DOWN_K, HIDDEN, ROUTED, &down_weight_bytes) ||
-        !q8_bytes(HIDDEN, WIDTH, &shared_gate_bytes) ||
-        !q8_bytes(WIDTH, HIDDEN, &shared_down_bytes) ||
+        !native_dense_bytes(&a->shared_gate,HIDDEN,WIDTH,&shared_gate_bytes) ||
+        !native_dense_bytes(&a->shared_up,HIDDEN,WIDTH,&shared_up_bytes) ||
+        !native_dense_bytes(&a->shared_down,WIDTH,HIDDEN,&shared_down_bytes) ||
         !mul_u64(a->rows, ROUTED, &routed_logits_bytes) ||
         !mul_u64(routed_logits_bytes, 4u, &routed_logits_bytes) ||
         !mul_u64(a->rows, ROUTES, &route_bytes) ||
@@ -140,7 +170,7 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         .up_weight_bytes = iq2_weight_bytes,
         .down_weight_bytes = down_weight_bytes,
         .shared_gate_weight_bytes = shared_gate_bytes,
-        .shared_up_weight_bytes = shared_gate_bytes,
+        .shared_up_weight_bytes = shared_up_bytes,
         .shared_down_weight_bytes = shared_down_bytes,
         .router_logits_bytes = routed_logits_bytes,
         .shared_logit_bytes = (uint64_t)a->rows * 4u,
@@ -183,7 +213,11 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         s.shared_down_bytes, s.expert_output_bytes, s.status_bytes
     };
     const unsigned alignment[] = {
-        2u, 2u, 2u, 2u, 2u, 2u, 2u, 2u, 2u,
+        2u, native_dense_alignment(a->router.type),
+        native_dense_alignment(a->shared_router.type),
+        2u, 2u, 2u, native_dense_alignment(a->shared_gate.type),
+        native_dense_alignment(a->shared_up.type),
+        native_dense_alignment(a->shared_down.type),
         4u, 4u, 4u, 4u, 4u, 2u, 4u, 4u, 2u, 2u, 2u, 4u
     };
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i) {

@@ -22,8 +22,8 @@ int main(void) {
         .input_stride = 2560,
         .swiglu_limit = 7.0f,
         .stream = &args,
-        .router = view(LIE_GGUF_Q8_0, 2, 2560, 512, 0),
-        .shared_router = view(LIE_GGUF_Q8_0, 1, 2560, 0, 0),
+        .router = view(LIE_GGUF_F32, 2, 2560, 512, 0),
+        .shared_router = view(LIE_GGUF_F32, 1, 2560, 0, 0),
         .gate_experts = view(LIE_GGUF_IQ2_XXS, 3, 2560, 640, 512),
         .up_experts = view(LIE_GGUF_IQ2_XXS, 3, 2560, 640, 512),
         .down_experts = view(LIE_GGUF_Q2_K, 3, 768, 2560, 512),
@@ -42,8 +42,19 @@ int main(void) {
     assert(sizes.route_plan.counts_bytes == 12u);
     assert(sizes.route_plan.rank_bytes == 0u);
     assert(sizes.route_plan.hist_bytes == 0u);
+    assert(sizes.router_weight_bytes == 2560u * 512u * 4u);
+    assert(sizes.shared_router_weight_bytes == 2560u * 4u);
+    assert(sizes.shared_gate_weight_bytes == 2560u * 640u / 32u * 34u);
+
+    args.router.type=LIE_GGUF_Q8_0;
+    args.shared_router.type=LIE_GGUF_Q8_0;
+    args.shared_gate.type=LIE_GGUF_F16;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.router_weight_bytes==2560u*512u/32u*34u);
+    assert(sizes.shared_gate_weight_bytes==2560u*640u*2u);
 
     args.rows = 1u;
+    args.shared_gate.type=LIE_GGUF_Q8_0;
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
     assert(sizes.route_plan.pairs == 0u);
     assert(sizes.route_plan.members_bytes == 0u);

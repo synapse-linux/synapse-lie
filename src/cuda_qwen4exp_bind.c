@@ -161,7 +161,7 @@ static lie_status collect_layer_sources(const lie_qwen4exp_layer *profile,
     };
     const bind_encoding moe_encoding[]={
         BIND_NATIVE,BIND_IQ2,BIND_IQ2,BIND_Q2K,
-        BIND_NATIVE,BIND_Q8,BIND_Q8,BIND_Q8
+        BIND_NATIVE,BIND_NATIVE,BIND_NATIVE,BIND_NATIVE
     };
     for (uint32_t i=0;i<8;++i) {
         lie_status s=add_source(sources,count,moe[i],moe_encoding[i],e);

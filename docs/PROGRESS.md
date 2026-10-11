@@ -67,6 +67,17 @@ and closed the lease. Peak observation was 44 C and 16% GPU utilization during
 startup. There is still no PP/TG result. See the [smoke receipt](../evidence/qwen38-antirez-dgxspark/qwen38-dense-source-type-smoke-20261011-r1/summary.txt)
 and [binding test](../evidence/qwen38-antirez-dgxspark/qwen38-gdn-native-dense-bind-20261011-r1/summary.txt).
 
+After retaining F32 GDN projections, the first forward reached the MoE
+contract and found a second inconsistency: the standalone router contract
+already accepts source Q8_0/F32/F16/BF16, while the enclosing MoE planner
+incorrectly required Q8_0 for every dense router/shared view. The MoE binding
+and planner now preserve all four native formats and account their encoded
+byte sizes and alignment. Routed experts remain original IQ2_XXS/Q2_K; no
+requantization was added. Focused binder and MoE planner tests pass in strict
+C17 normal and ASan/UBSan builds, including F32 routers and F16 shared weights.
+The Spark smoke still needs to be rebuilt and rerun against this correction;
+no complete forward or performance result is established yet.
+
 The small-row HC fusion from the reference engine is now adapted to Antirez's
 original dense encodings. For rows<=16 with Q8_0 down/up and optional F16
 injection, norm/down writes the same BF16 normalized row and F32 logits, then

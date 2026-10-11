@@ -38,8 +38,9 @@ typedef struct {
 } lie_cuda_qwen4exp_moe_sizes;
 
 /* Plans and executes the Qwen4Exp feed-forward MoE branch on one caller-owned
- * stream. Dense router/shared matrices must remain Q8_0; routed gate/up use
- * original IQ2_XXS and routed down uses original Q2_K. All buffers are
+ * stream. Router and shared dense matrices retain their original supported
+ * GGUF encoding (Q8_0/F32/F16/BF16); routed gate/up use original IQ2_XXS and
+ * routed down uses original Q2_K. All buffers are
  * caller-owned, no allocation or synchronization occurs, and every loan must
  * remain alive through stream completion. `expert_outputs` is BF16
  * [rows,11,2560], including the separate shared expert in slot 10;
