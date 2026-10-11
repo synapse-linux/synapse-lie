@@ -134,9 +134,11 @@ sticky word; the full-forward composer resets each recurrent status in stream
 order before any model work. Host contracts cover reset ordering, workspace
 growth, and queue backpressure. On 2026-10-11 the Spark runtime target and its
 complete CUDA dependency closure compiled successfully; this is compile
-evidence only. The physical-token benchmark's generation loop drives this
-runtime in source; its input tokenization remains external. Greedy sampling no
-longer copies vocabulary logits to the host; decode includes the GPU reduction
+evidence only. The isolated physical-token `synapse-lie-bench
+--backend antirez-q2` executable now builds on Spark and its CLI help passes;
+it has not opened the checkpoint. Its generation loop drives this runtime in
+source, with input tokenization external. Greedy sampling no longer copies
+vocabulary logits to the host; decode includes the GPU reduction
 and synchronization needed to fetch one token ID. HTTP integration is also
 incomplete. The grouped prefill candidate still needs numerical validation and
 model-scale throughput measurement. Aside from the separate HC-fusion test, no

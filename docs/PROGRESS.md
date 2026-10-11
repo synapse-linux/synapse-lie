@@ -9206,3 +9206,15 @@ The `lie_cuda_qwen4exp_state -> lie_cuda_qwen4exp_compute` usage dependency is
 now explicit after both CMake targets are declared. No inference ran; the
 lease was released and the recorded postflight shows 0% GPU utilization. The
 full log and receipt remain in the run evidence directory.
+
+## 2026-10-11: isolated Spark Qwen benchmark client linked
+
+After correcting the PLE table target and declaring the state-submit-to-compute
+archive dependency, `.158` built and linked `synapse-lie-bench` from commit
+`2bc81f7d`. Configure, build, `--help`, binary inspection and postflight all
+exited 0. The completed run receipt, command exit ledger, source archive and
+hash manifest are under
+`evidence/qwen38-antirez-dgxspark/qwen38-bench-build-20261011-r5/`. This
+verifies the client link and CLI only: it did not open the model or execute
+inference, so there are still no full-model prefill/decode performance
+measurements.
