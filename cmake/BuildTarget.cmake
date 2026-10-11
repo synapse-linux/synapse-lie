@@ -102,7 +102,8 @@ if(LIE_BUILD_TARGET STREQUAL "spark")
     -DLIE_TARGET_PLATFORM=dgx-spark -DLIE_CUDA_KERNELS=ON
     -DCMAKE_CUDA_ARCHITECTURES=121 -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc
     -DLIE_GUFO_RUNTIME=OFF -DLIE_GUFO_HEADER_CHECK=OFF
-    -DLIE_TENSORFOLD_PATH=OFF -DLIE_XGRAMMAR=OFF)
+    -DLIE_TENSORFOLD_PATH=OFF -DLIE_XGRAMMAR=OFF
+    -DLIE_UNICODE_ICU=OFF)
   run_recorded(products "${CMAKE_COMMAND}" --build "${build}" --parallel "${LIE_BUILD_JOBS}"
     --target synapse-lie-bench)
   string(JSON receipt SET "${receipt}" state "\"BUILT_NOT_EXECUTED\"")
