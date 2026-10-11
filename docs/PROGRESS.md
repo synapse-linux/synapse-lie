@@ -9175,3 +9175,16 @@ reference in `draft_sampling.c`. Configure on `.158` exits 0, build exits 2;
 no checkpoint load, inference or PP/TG measurement occurred. The GPU stayed
 idle, the lease was released, and the complete failed-run receipt/logs are
 retained under `evidence/qwen38-antirez-dgxspark/`.
+
+## 2026-10-11: Spark Qwen4Exp runtime CUDA build
+
+The lease-guarded `lie_cuda_qwen4exp_runtime` build on `.158` compiled and
+linked its complete CUDA dependency closure, reaching 100% with the target
+artifact present. The build command exited 0. Its runner then hit an
+unconditional `exit 79` left after the target step, so the run receipt records
+`run_exit=79`; that orchestration failure is retained rather than rewritten.
+The GPU remained idle and the lease was released. No checkpoint was opened,
+model forward executed, or PP/TG measurement taken. The Spark
+`synapse-lie-bench` target is now isolated to the Antirez Q2 physical-token
+runner, removing unrelated generic grammar/draft link dependencies; its
+executable link still needs a Spark build before the benchmark can start.

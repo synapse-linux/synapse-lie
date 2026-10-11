@@ -1916,13 +1916,16 @@ if(LIE_CUDA_KERNELS)
   add_library(lie_cuda_qwen_execution STATIC src/cuda_qwen_execution.c)
   target_include_directories(lie_cuda_qwen_execution PUBLIC include)
   target_link_libraries(lie_cuda_qwen_execution PUBLIC lie_cuda_qwen_session lie_generation)
-  add_executable(synapse-lie-bench tools/cuda-bench.c tools/cuda-bench-modelopt.c tools/cuda-bench-qwen4exp.c)
+  # The Spark product is the Antirez Q2 model path. Keep its benchmark client
+  # independent of the transitional generic Qwen grammar/draft stack so this
+  # headless target can be built without unrelated backend symbols.
+  add_executable(synapse-lie-bench tools/cuda-bench-qwen4exp-main.c tools/cuda-bench-qwen4exp.c)
   target_compile_features(synapse-lie-bench PRIVATE c_std_17)
-  target_compile_definitions(synapse-lie-bench PRIVATE LIE_CUDA_COLLECTIVE=1 LIE_CUDA_NATIVE_WEIGHT_LOADING=1 LIE_MODELOPT_BENCH=1 LIE_ANTIREZ_Q2_BENCH=1)
-  target_link_libraries(synapse-lie-bench PRIVATE lie_qwen4exp_gguf lie_gguf lie_io lie_cuda_memory lie_qwen4exp_ple_table lie_cuda_qwen4exp_weights lie_cuda_qwen4exp_embedding lie_cuda_qwen4exp_linear lie_cuda_qwen4exp_q2_experts lie_cuda_qwen4exp_router lie_cuda_qwen4exp_moe lie_cuda_qwen4exp_hc lie_cuda_qwen4exp_hc_readout lie_cuda_qwen4exp_ffn lie_cuda_qwen4exp_gdn lie_cuda_qwen4exp_attention lie_cuda_qwen4exp_recurrent_layer lie_cuda_qwen4exp_attention_layer lie_cuda_qwen4exp_decoder lie_cuda_qwen4exp_bind lie_cuda_qwen4exp_head lie_cuda_qwen4exp_compute lie_cuda_qwen4exp_ple lie_cuda_qwen4exp_state lie_cuda_qwen4exp_runtime)
-  target_link_libraries(synapse-lie-bench PRIVATE lie_cuda_qwen_execution lie_qwen_mlx_config lie_cuda_memory_live lie_cuda_qwen_collective lie_cuda_qwen_serial lie_cuda_qwen_serial_engine_contract lie_grammar_request)
-  target_link_libraries(synapse-lie-bench PRIVATE lie_qwen_capacity lie_original_artifacts)
-  target_link_libraries(synapse-lie-bench PRIVATE lie_cuda_modelopt_runtime lie_cuda_direct_reader lie_cuda_weight_ahead lie_cuda_weight_source lie_cuda_completion)
+  target_link_libraries(synapse-lie-bench PRIVATE
+    lie_qwen4exp_gguf lie_gguf lie_io lie_cuda_memory lie_cuda_direct_reader
+    lie_cuda_memory_live lie_cuda_qwen4exp_ple_table lie_cuda_qwen4exp_weights
+    lie_cuda_qwen4exp_embedding lie_cuda_qwen4exp_linear lie_cuda_qwen4exp_runtime
+    lie_cuda_reduce lie_cuda_gdn)
   if(BUILD_TESTING)
     add_executable(test-qwen4exp-hc-fused tests/test_qwen4exp_hc_fused.c)
     target_include_directories(test-qwen4exp-hc-fused PRIVATE src)
