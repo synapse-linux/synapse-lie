@@ -9218,3 +9218,19 @@ hash manifest are under
 verifies the client link and CLI only: it did not open the model or execute
 inference, so there are still no full-model prefill/decode performance
 measurements.
+
+## 2026-10-11: candidate GGUF metadata gate
+
+The newly linked client performed a header-only Q2-profile check on
+`Qwen3.8-Flash-Next-Q2.gguf`, with `/dev/null` as the intentionally empty token
+input. It rejected the checkpoint because `output_hc_norm.weight` dimensions
+do not match the current profile. The command exited 2 and the runner exited
+73 before memory planning or weight loading; GPU inference remained at 0% and
+the lease was released. Full logs and model file stats are in
+`evidence/qwen38-antirez-dgxspark/qwen38-model-metadata-20261011-r1/`.
+
+The second local Qwen GGUF candidate includes an IQ2/MTP variant, but its
+header-only probe did not start: SSH timed out (exit 255) after the host had
+passed preflight. The staged runner is retained in the r2 evidence folder; no
+remote receipt, model access or inference exists for that attempt. Thus the
+model-compatible profile and all PP/TG measurements remain open.
