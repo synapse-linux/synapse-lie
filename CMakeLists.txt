@@ -1748,7 +1748,7 @@ if(LIE_CUDA_KERNELS)
   target_link_libraries(lie_cuda_qwen4exp_runtime PUBLIC
     lie_cuda_qwen4exp_compute lie_cuda_qwen4exp_state lie_cuda_qwen4exp_weights
     lie_qwen4exp_ple_table lie_cuda_qwen4exp_workspace lie_cuda_memory
-    lie_io CUDA::cudart Threads::Threads)
+    lie_cuda_reduce lie_io CUDA::cudart Threads::Threads)
   add_library(lie_cuda_modelopt_gdn STATIC src/cuda_modelopt_gdn.c)
   target_include_directories(lie_cuda_modelopt_gdn PUBLIC include)
   target_link_libraries(lie_cuda_modelopt_gdn PUBLIC lie_cuda_modelopt_face lie_cuda_gdn lie_cuda_window_shift)

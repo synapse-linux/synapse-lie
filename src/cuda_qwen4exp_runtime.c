@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* C17 owner for the complete original-weight Antirez Qwen4Exp AR window. */
 #include "lie/cuda_qwen4exp_runtime.h"
+#include "lie/cuda_reduce.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdint.h>
@@ -25,6 +26,11 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen4exp_attention_layer_args attention[LIE_QWEN4EXP_Q2_LAYERS];
     lie_cuda_qwen4exp_ple_args ple;
     lie_cuda_qwen4exp_compute_args compute;
+    lie_cuda_row_reduce_device argmax_device;
+    lie_cuda_reduce_sizes argmax_sizes;
+    lie_cuda_span argmax_indices,argmax_scratch;
+    void *stream;
+    int64_t *argmax_host;
     uint32_t *row_ids;
     size_t row_id_capacity,ple_scratch_bytes;
     void *ple_scratch;
@@ -34,7 +40,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen4exp_runtime_phase phase;
     lie_status pending_error,last_error;
     lie_error pending_diagnostic;
-    uint32_t has_ple_ticket,compute_done,committed,vocabulary;
+    uint32_t has_ple_ticket,compute_done,committed,vocabulary,memory_pinned;
     uint64_t workspace_bytes,generation;
 };
 
@@ -164,9 +170,12 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     size_t ple_output=0,ple_scratch=0;
     s=lie_qwen4exp_ple_table_gather_layout(table,(uint32_t)id_count,
         &ple_output,&ple_scratch,e);if(s!=LIE_OK)return s;
-    if(ple_output>ple_host_bytes||ple_scratch>o->host_scratch_budget_bytes||
+    uint64_t sample_host_bytes=(!o->output_f32&&config->vocabulary>1u)?
+        sizeof(int64_t):0u;
+    if(ple_output>ple_host_bytes||sample_host_bytes>o->host_scratch_budget_bytes||
+       ple_scratch>o->host_scratch_budget_bytes-sample_host_bytes||
        ple_scratch>SIZE_MAX||id_bytes>SIZE_MAX-ple_scratch)
-        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp runtime PLE scratch exceeds its admitted host budget");
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp runtime PLE and sampling staging exceed their admitted host budget");
     size_t metadata=sizeof(lie_cuda_qwen4exp_runtime);
     if(id_bytes>SIZE_MAX-metadata||ple_scratch>SIZE_MAX-metadata-(size_t)id_bytes||
        metadata+(size_t)id_bytes+ple_scratch>o->metadata_budget_bytes)
@@ -212,6 +221,33 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     s=cuda_ok(cudaGetDevice(&r->device),e);if(s!=LIE_OK)return s;
     if(r->device!=o->gdn_launch.device)
         return fail(e,LIE_INVALID,"Qwen4Exp runtime launch belongs to another CUDA device");
+    int sms=0,threads=0;
+    s=cuda_ok(cudaDeviceGetAttribute(&sms,cudaDevAttrMultiProcessorCount,r->device),e);
+    if(s!=LIE_OK)return s;
+    s=cuda_ok(cudaDeviceGetAttribute(&threads,cudaDevAttrMaxThreadsPerMultiProcessor,r->device),e);
+    if(s!=LIE_OK)return s;
+    if(sms<=0||threads<=0||(uint32_t)sms!=o->gdn_launch.sms)
+        return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp runtime reduction device attributes differ from its launch profile");
+    r->argmax_device=(lie_cuda_row_reduce_device){(uint32_t)sms,(uint32_t)threads};
+    s=lie_cuda_memory_pin(memory,&r->stream,e);if(s!=LIE_OK)return s;
+    r->memory_pinned=1;
+    if(!o->output_f32&&r->vocabulary>1u) {
+        s=lie_cuda_reduce_plan(LIE_CUDA_REDUCE_ARGMAX_BF16,1,r->vocabulary,
+            &r->argmax_device,&r->argmax_sizes,e);if(s!=LIE_OK)return s;
+        void *indices=NULL,*scratch=NULL;
+        s=lie_cuda_memory_allocate(memory,r->argmax_sizes.indices_bytes,&indices,e);
+        r->argmax_indices=(lie_cuda_span){indices,indices?r->argmax_sizes.indices_bytes:0};
+        if(s!=LIE_OK)return s;
+        if(!r->argmax_sizes.indices_bytes)
+            return fail(e,LIE_INVALID,"Qwen4Exp GPU argmax plan omitted its index output");
+        if(r->argmax_sizes.scratch_bytes) {
+            s=lie_cuda_memory_allocate(memory,r->argmax_sizes.scratch_bytes,&scratch,e);
+            r->argmax_scratch=(lie_cuda_span){scratch,scratch?r->argmax_sizes.scratch_bytes:0};
+            if(s!=LIE_OK)return s;
+        }
+        s=cuda_ok(cudaHostAlloc((void **)&r->argmax_host,sizeof(*r->argmax_host),
+            cudaHostAllocPortable),e);if(s!=LIE_OK)return s;
+    }
     r->row_ids=malloc((size_t)id_bytes);
     if(!r->row_ids)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp runtime PLE row IDs");
     size_t scratch_alloc=0;
@@ -227,6 +263,8 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     lie_cuda_qwen4exp_graph_init_options graph;
     s=lie_cuda_qwen4exp_graph_storage_options_get(r->storage,&graph,e);
     if(s!=LIE_OK)return s;
+    if(graph.stream!=r->stream)
+        return fail(e,LIE_INVALID,"Qwen4Exp reduction and model graph do not share the ordered CUDA queue");
     s=lie_cuda_qwen4exp_graph_init(model,weights,&graph,r->layers,r->recurrent,
         r->attention,&r->ple,&r->compute,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_decoder_bind_weights(model,weights,r->layers,
@@ -400,6 +438,36 @@ lie_status lie_cuda_qwen4exp_runtime_logits_discard(
     return LIE_OK;
 }
 
+lie_status lie_cuda_qwen4exp_runtime_argmax(
+    lie_cuda_qwen4exp_runtime *r,int32_t *token,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!token||
+       (uintptr_t)token%_Alignof(int32_t))
+        return fail(e,LIE_INVALID,"Qwen4Exp GPU argmax requires a committed row and aligned token output");
+    if(r->compute.head.output_f32)
+        return fail(e,LIE_UNSUPPORTED,"Qwen4Exp GPU argmax currently accepts BF16 logits only");
+    int32_t selected=0;
+    if(r->vocabulary>1u) {
+        lie_cuda_reduce_args args={
+            .abi_version=LIE_CUDA_REDUCE_ABI,.struct_bytes=sizeof(args),
+            .op=LIE_CUDA_REDUCE_ARGMAX_BF16,.rows=1,.columns=r->vocabulary,
+            .device=r->argmax_device,.stream=r->stream,
+            .input=r->compute.head.logits,.indices=r->argmax_indices,
+            .scratch=r->argmax_scratch};
+        s=lie_cuda_reduce_enqueue(&args,e);if(s!=LIE_OK)return s;
+        s=cuda_ok(cudaMemcpyAsync(r->argmax_host,r->argmax_indices.data,
+            sizeof(*r->argmax_host),cudaMemcpyDeviceToHost,r->stream),e);
+        if(s!=LIE_OK)return s;
+        s=cuda_ok(cudaStreamSynchronize(r->stream),e);if(s!=LIE_OK)return s;
+        if(*r->argmax_host<0||(uint64_t)*r->argmax_host>=r->vocabulary||
+           (uint64_t)*r->argmax_host>INT32_MAX)
+            return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp GPU argmax returned an index outside the vocabulary");
+        selected=(int32_t)*r->argmax_host;
+    }
+    *token=selected;r->phase=LIE_QWEN4EXP_RUNTIME_IDLE;
+    r->committed=0;r->compute_done=0;return LIE_OK;
+}
+
 lie_status lie_cuda_qwen4exp_runtime_snapshot(
     lie_cuda_qwen4exp_runtime *r,lie_cuda_qwen4exp_runtime_status *out,
     lie_error *e) {
@@ -424,9 +492,24 @@ lie_status lie_cuda_qwen4exp_runtime_close(
        r->phase==LIE_QWEN4EXP_RUNTIME_PLE_IO||
        r->phase==LIE_QWEN4EXP_RUNTIME_FORWARD||r->has_ple_ticket)
         return fail(e,LIE_INVALID,"Qwen4Exp runtime still has active SSD or GPU work");
+    if(r->stream) {s=cuda_ok(cudaStreamSynchronize(r->stream),e);if(s!=LIE_OK)return s;}
+    if(r->argmax_scratch.data) {
+        s=lie_cuda_memory_retire(r->memory,
+            (lie_cache_buffer){r->argmax_scratch.data,r->argmax_scratch.bytes},e);
+        if(s!=LIE_OK)return s;
+        r->argmax_scratch=(lie_cuda_span){0};
+    }
+    if(r->argmax_indices.data) {
+        s=lie_cuda_memory_retire(r->memory,
+            (lie_cache_buffer){r->argmax_indices.data,r->argmax_indices.bytes},e);
+        if(s!=LIE_OK)return s;
+        r->argmax_indices=(lie_cuda_span){0};
+    }
+    if(r->argmax_host) {s=cuda_ok(cudaFreeHost(r->argmax_host),e);if(s!=LIE_OK)return s;r->argmax_host=NULL;}
     if(r->workspace) {s=lie_cuda_qwen4exp_workspace_close(&r->workspace,e);if(s!=LIE_OK)return s;}
     if(r->state) {s=lie_cuda_qwen_state_close(&r->state,e);if(s!=LIE_OK)return s;}
     if(r->storage) {s=lie_cuda_qwen4exp_graph_storage_close(&r->storage,e);if(s!=LIE_OK)return s;}
+    if(r->memory_pinned) {s=lie_cuda_memory_unpin(r->memory,e);if(s!=LIE_OK)return s;r->memory_pinned=0;}
     free(r->row_ids);r->row_ids=NULL;
     free(r->ple_scratch);r->ple_scratch=NULL;
     free(r);*handle=NULL;return LIE_OK;

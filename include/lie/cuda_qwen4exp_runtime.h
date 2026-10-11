@@ -71,6 +71,11 @@ lie_status lie_cuda_qwen4exp_runtime_logits_copy(lie_cuda_qwen4exp_runtime *,
  * prefill chunks whose logits are superseded by the next chunk. */
 lie_status lie_cuda_qwen4exp_runtime_logits_discard(
     lie_cuda_qwen4exp_runtime *,lie_error *);
+/* Selects the committed final row with the original BF16 GPU argmax and copies
+ * only the winning I64 index to pinned host staging. Consumes READY on success.
+ * F32-output runtimes are not supported by this sampler entry. */
+lie_status lie_cuda_qwen4exp_runtime_argmax(
+    lie_cuda_qwen4exp_runtime *,int32_t *physical_token_id,lie_error *);
 lie_status lie_cuda_qwen4exp_runtime_snapshot(
     lie_cuda_qwen4exp_runtime *,lie_cuda_qwen4exp_runtime_status *,lie_error *);
 /* Close only after the active window has reached READY/FAILED/IDLE. Externally

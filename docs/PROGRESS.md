@@ -22,12 +22,13 @@ the bounded direct Reader and SSD-backed PLE path, and reports physical-ID
 prefill, TTFT and fixed-budget greedy decode as JSONL. It preplans the known
 weight/state/graph and host-staging footprint and leaves the bounded shared
 allocator to enforce the remaining scratch/workspace headroom. Intermediate
-prefill logits are discarded without a host copy. The client, runtime and Reader
-barrier pass strict C17 syntax against a temporary CUDA declaration stub, but
-no CUDA build, model inference or PP/TG benchmark has run; the stub does not
-validate kernel compilation, numerical correctness or performance. A
-CUDA-disabled CMake configure also passes. Decode timings include logits D2H
-and CPU argmax.
+prefill logits are discarded without a host copy. The runtime selects greedy
+tokens with the original BF16 GPU argmax and copies back only its I64 index; the
+benchmark includes that reduction and per-token synchronization. The client,
+runtime and Reader barrier pass strict C17 syntax against a temporary CUDA
+declaration stub, but no CUDA build, model inference or PP/TG benchmark has run;
+the stub does not validate kernel compilation, numerical correctness or
+performance. A CUDA-disabled CMake configure also passes.
 
 A C17 interval-colored workspace layout and checked CUDA owner now bind the
 decoder's planned GDN, QSA, MoE and PLE temporaries into one contiguous arena.

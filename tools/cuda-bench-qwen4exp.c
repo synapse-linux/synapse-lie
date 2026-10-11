@@ -4,6 +4,7 @@
 #include "lie/cuda_direct_reader.h"
 #include "lie/cuda_gdn.h"
 #include "lie/cuda_memory_live.h"
+#include "lie/cuda_reduce.h"
 #include "lie/cuda_qwen4exp_runtime.h"
 #include "lie/cuda_qwen4exp_weights.h"
 #include "lie/gguf.h"
@@ -117,15 +118,6 @@ static int drive(lie_cuda_qwen4exp_runtime *runtime,uint64_t deadline,lie_error 
         struct timespec pause={0,200000};nanosleep(&pause,NULL);
     }
 }
-static float logit_at(const void *logits,uint32_t f32,uint32_t index) {
-    if(f32)return ((const float *)logits)[index];
-    uint32_t bits=(uint32_t)((const uint16_t *)logits)[index]<<16;float value;memcpy(&value,&bits,sizeof(value));return value;
-}
-static uint32_t argmax(const void *logits,uint32_t f32,uint32_t vocabulary) {
-    uint32_t best=0;float score=logit_at(logits,f32,0);
-    for(uint32_t i=1;i<vocabulary;++i){float v=logit_at(logits,f32,i);if(v>score){score=v;best=i;}}
-    return best;
-}
 static int runtime_create(const lie_qwen4exp_gguf *model,
     lie_cuda_qwen4exp_weights *weights,lie_qwen4exp_ple_table *table,
     lie_io *io,lie_cuda_memory *memory,const options *o,int device,int sms,
@@ -147,38 +139,35 @@ static int runtime_create(const lie_qwen4exp_gguf *model,
 }
 static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
     lie_cuda_qwen4exp_weights *weights,lie_qwen4exp_ple_table *table,
-    lie_io *io,lie_cuda_memory *memory,uint32_t vocabulary,int device,int sms,
+    lie_io *io,lie_cuda_memory *memory,int device,int sms,
     const lie_cuda_gdn_launch *launch,const int32_t *prompt,
     uint32_t prompt_count,uint32_t trial,FILE *out,
     lie_error *e) {
     lie_cuda_qwen4exp_runtime *runtime=NULL;int status=runtime_create(model,weights,
         table,io,memory,o,device,sms,launch,&runtime,e);
     if(status!=LIE_OK){diagnostic("runtime startup",(lie_status)status,e);if(runtime&&lie_cuda_qwen4exp_runtime_close(&runtime,e)!=LIE_OK)return 4;return 3;}
-    size_t logit_bytes=(size_t)vocabulary*sizeof(uint16_t);
-    void *logits=malloc(logit_bytes);int32_t *reply=malloc((size_t)o->outputs*sizeof(*reply));
-    if(!logits||!reply){free(logits);free(reply);return lie_cuda_qwen4exp_runtime_close(&runtime,e)==LIE_OK?3:4;}
+    int32_t *reply=malloc((size_t)o->outputs*sizeof(*reply));
+    if(!reply)return lie_cuda_qwen4exp_runtime_close(&runtime,e)==LIE_OK?3:4;
     uint64_t start=now_ns(),deadline=start+(uint64_t)o->timeout*UINT64_C(1000000000);
-    uint32_t cursor=0;lie_status s=LIE_OK;uint32_t out_f32=0,reported_vocab=0;
+    uint32_t cursor=0;lie_status s=LIE_OK;
     while(cursor<prompt_count) {
         uint32_t rows=prompt_count-cursor;if(rows>o->chunk)rows=o->chunk;
         s=lie_cuda_qwen4exp_runtime_begin(runtime,prompt+cursor,rows,e);if(s!=LIE_OK)break;
         status=drive(runtime,deadline,e);if(status){s=(lie_status)status;break;}
         cursor+=rows;
         if(cursor<prompt_count)s=lie_cuda_qwen4exp_runtime_logits_discard(runtime,e);
-        else s=lie_cuda_qwen4exp_runtime_logits_copy(runtime,logits,logit_bytes,&reported_vocab,&out_f32,e);
         if(s!=LIE_OK)break;
     }
     uint64_t prefill_done=now_ns(),first=0;uint32_t emitted=0;
-    if(s==LIE_OK&&reported_vocab==vocabulary)reply[emitted++]=(int32_t)argmax(logits,out_f32,vocabulary);
-    else if(s==LIE_OK)s=LIE_BACKEND_FAILED;
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_argmax(runtime,&reply[0],e);
+    if(s==LIE_OK)emitted=1;
     first=now_ns();uint64_t decode_start=first;
     while(s==LIE_OK&&emitted<o->outputs) {
         int32_t token=reply[emitted-1];s=lie_cuda_qwen4exp_runtime_begin(runtime,&token,1,e);if(s!=LIE_OK)break;
         status=drive(runtime,deadline,e);if(status){s=(lie_status)status;break;}
-        s=lie_cuda_qwen4exp_runtime_logits_copy(runtime,logits,logit_bytes,&reported_vocab,&out_f32,e);
+        s=lie_cuda_qwen4exp_runtime_argmax(runtime,&reply[emitted],e);
         if(s!=LIE_OK)break;
-        if(reported_vocab!=vocabulary){s=LIE_BACKEND_FAILED;break;}
-        reply[emitted++]=(int32_t)argmax(logits,out_f32,vocabulary);
+        ++emitted;
     }
     uint64_t finish=now_ns();
     if(s!=LIE_OK)diagnostic("forward",s,e);
@@ -188,7 +177,7 @@ static int run_trial(const options *o,const lie_qwen4exp_gguf *model,
         for(uint32_t i=0;i<emitted;++i)fprintf(out,"%s%d",i?",":"",reply[i]);
         fputs("]}\n",out);if(fflush(out))s=LIE_BACKEND_FAILED;
     }
-    free(logits);free(reply);
+    free(reply);
     if(s==LIE_OK) {lie_status close=lie_cuda_qwen4exp_runtime_close(&runtime,e);if(close!=LIE_OK){diagnostic("runtime retirement",close,e);return 4;}}
     else {
         /* Keep borrowed model/queue owners alive when a failed window has not
@@ -257,10 +246,18 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     size_t io_bytes=0;if(lie_io_storage(&io_options,&io_bytes)!=LIE_IO_OK){fputs("Cannot size bounded PLE I/O queue\n",stderr);result=2;goto done;}io_options.memory_budget_bytes=io_bytes;
     lie_cuda_memory_options mo={LIE_CUDA_MEMORY_ABI,sizeof(mo),{LIE_CACHE_POOL_ABI,sizeof(lie_cache_pool_options),8192,8192,budget},UINT64_MAX};
     uint64_t mem_metadata=0;s=lie_cuda_memory_plan(&mo,&mem_metadata,&e);if(s!=LIE_OK){diagnostic("CUDA allocator plan",s,&e);result=2;goto done;}mo.metadata_budget_bytes=mem_metadata;
-    int device=-1,sms=0;cudaError_t ce=cudaGetDevice(&device);if(ce==cudaSuccess)ce=cudaDeviceGetAttribute(&sms,cudaDevAttrMultiProcessorCount,device);
+    int device=-1,sms=0,threads=0;cudaError_t ce=cudaGetDevice(&device);if(ce==cudaSuccess)ce=cudaDeviceGetAttribute(&sms,cudaDevAttrMultiProcessorCount,device);
+    if(ce==cudaSuccess)ce=cudaDeviceGetAttribute(&threads,cudaDevAttrMaxThreadsPerMultiProcessor,device);
     if(ce!=cudaSuccess){fprintf(stderr,"CUDA device query failed: %s\n",cudaGetErrorString(ce));goto done;}
     lie_cuda_gdn_launch launch={0};s=lie_cuda_gdn_prepare(&launch,&e);if(s!=LIE_OK){diagnostic("GDN launch preparation",s,&e);goto done;}
     if(launch.device!=device||launch.sms!=(uint32_t)sms){fputs("GDN launch belongs to a different CUDA device\n",stderr);goto done;}
+    lie_cuda_row_reduce_device reduce_device={(uint32_t)sms,(uint32_t)threads};
+    lie_cuda_reduce_sizes reduce_sizes={0};
+    if(cfg->vocabulary>1u) {
+        s=lie_cuda_reduce_plan(LIE_CUDA_REDUCE_ARGMAX_BF16,1,cfg->vocabulary,
+            &reduce_device,&reduce_sizes,&e);
+        if(s!=LIE_OK){diagnostic("GPU argmax plan",s,&e);result=2;goto done;}
+    }
     lie_cuda_qwen4exp_graph_storage_options go={
         .abi_version=LIE_CUDA_QWEN4EXP_GRAPH_STORAGE_ABI,.struct_bytes=sizeof(go),
         .graph={.abi_version=LIE_CUDA_QWEN4EXP_GRAPH_INIT_ABI,
@@ -279,16 +276,18 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         dr.pinned_bytes,pz.metadata_bytes,pz.scratch_bytes,runtime_ids,
         sz.pinned_bytes,sz.metadata_bytes,gz.storage.pinned_bytes,gz.metadata_bytes,
         mem_metadata,(uint64_t)io_bytes,(uint64_t)io_options.workers*LIE_IO_WORKER_STACK_BYTES,
-        (uint64_t)prompt_count*sizeof(int32_t),(uint64_t)cfg->vocabulary*sizeof(uint16_t),
+        (uint64_t)prompt_count*sizeof(int32_t),sizeof(int64_t),
         (uint64_t)o.outputs*sizeof(int32_t),UINT64_C(2)*MIB};
     int accounted=account_bytes(&device_accounted,sz.device_bytes)&&
-        account_bytes(&device_accounted,gz.storage.device_bytes);
+        account_bytes(&device_accounted,gz.storage.device_bytes)&&
+        account_bytes(&device_accounted,reduce_sizes.indices_bytes)&&
+        account_bytes(&device_accounted,reduce_sizes.scratch_bytes);
     for(size_t i=0;i<sizeof(host_parts)/sizeof(host_parts[0]);++i)
         accounted=accounted&&account_bytes(&host_accounted,host_parts[i]);
     if(!accounted||device_accounted>budget||host_accounted>host_budget) {
         fputs("Complete known weight/state/graph/staging estimate exceeds the admitted memory budget\n",stderr);result=2;goto done;
     }
-    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"engine\":\"lie-owned-c17-cuda\",\"context\":%u,\"prompt_tokens\":%u,\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,\"weight_bytes\":%"PRIu64",\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64",\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64",\"known_host_bytes\":%"PRIu64",\"ple_file_bytes\":%"PRIu64",\"device_budget_bytes\":%"PRIu64",\"host_budget_bytes\":%"PRIu64",\"mtp\":false}\n",o.context,prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,sz.device_bytes,gz.storage.device_bytes,device_accounted,budget-device_accounted,host_accounted,pz.table_file_bytes,budget,host_budget);
+    fprintf(out,"{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\",\"engine\":\"lie-owned-c17-cuda\",\"sampling\":\"greedy-gpu-argmax-bf16\",\"context\":%u,\"prompt_tokens\":%u,\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,\"weight_bytes\":%"PRIu64",\"state_device_bytes\":%"PRIu64",\"graph_device_bytes\":%"PRIu64",\"known_device_bytes\":%"PRIu64",\"workspace_headroom_bytes\":%"PRIu64",\"known_host_bytes\":%"PRIu64",\"ple_file_bytes\":%"PRIu64",\"device_budget_bytes\":%"PRIu64",\"host_budget_bytes\":%"PRIu64",\"mtp\":false}\n",o.context,prompt_count,o.outputs,o.chunk,o.kv_bits,wz.resident_bytes,sz.device_bytes,gz.storage.device_bytes,device_accounted,budget-device_accounted,host_accounted,pz.table_file_bytes,budget,host_budget);
     if(fflush(out)){goto done;}
     s=lie_cuda_memory_create(&mo,&memory,&e);if(s==LIE_OK)s=lie_cuda_direct_reader_create(memory,reader_budget,&reader,&e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_create(model,lie_cuda_direct_reader_reader(reader),memory,&wo,&weights,&e);
@@ -298,7 +297,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     if(s==LIE_OK&&lie_io_create(&io_options,&io)!=LIE_IO_OK)s=LIE_BACKEND_FAILED;
     if(s!=LIE_OK){diagnostic("resident model startup",s,&e);goto done;}
     for(uint32_t trial=0;trial<o.warmups+o.repetitions;++trial) {
-        int rc=run_trial(&o,model,weights,table,io,memory,cfg->vocabulary,device,sms,&launch,prompt,prompt_count,trial,out,&e);
+        int rc=run_trial(&o,model,weights,table,io,memory,device,sms,&launch,prompt,prompt_count,trial,out,&e);
         if(rc){result=rc;goto done;}
     }
     result=0;

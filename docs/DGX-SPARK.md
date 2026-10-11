@@ -119,17 +119,19 @@ and seals that result, or seals failed bind/enqueue attempts as cancelled work.
 Its nonblocking poll discards failed windows and drives accepted state/cache
 commit through completion. A C17 runtime owner now ties together dynamic state,
 the graph-storage and workspace owners, asynchronous PLE gather, complete
-forward and state commit; only a committed final-logit row can be copied to the
-caller. It retries only when the bounded PLE queue reports explicit
-backpressure and preserves SSD callback errors. The recurrent GDN wrapper now ORs nonfinite
+forward and state commit. It exposes committed final logits or performs the
+original BF16 GPU argmax and reads back only the winning index. It retries only
+when the bounded PLE queue reports explicit backpressure and preserves SSD
+callback errors. The recurrent GDN wrapper now ORs nonfinite
 candidate recurrent state, convolution state, and the final output row into a
 sticky word; the full-forward composer resets each recurrent status in stream
 order before any model work. Host contracts cover reset ordering, workspace
 growth, and queue backpressure, but these CUDA paths remain uncompiled and
 unqualified on Spark. The physical-token benchmark's generation loop now
-drives this runtime in source; its input tokenization remains external and its
-greedy argmax currently copies logits to the host for selection, so decode
-throughput includes that cost. HTTP integration is also incomplete. The
+drives this runtime in source; its input tokenization remains external. Greedy
+sampling no longer copies vocabulary logits to the host; decode includes the
+GPU reduction and synchronization needed to fetch one token ID. HTTP integration
+is also incomplete. The
 grouped prefill candidate still needs CUDA compilation,
 numerical validation and model-scale throughput measurement. The new CUDA
 sources have not been built or run on Spark. CPU contract tests
