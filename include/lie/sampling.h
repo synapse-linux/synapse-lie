@@ -3,6 +3,7 @@
 #ifndef LIE_SAMPLING_H
 #define LIE_SAMPLING_H
 #include "lie/dry.h"
+#include "lie/executor.h"
 #include <stddef.h>
 #include <stdint.h>
 #ifdef __cplusplus
@@ -44,6 +45,20 @@ typedef struct {
   double temperature, top_p;
   uint32_t top_k;
 } lie_sampling;
+/* Compatibility owner for original CUDA-client host comparison and fallback
+ * sampling. This preserves TensorFold's keyed full-row contract; new core
+ * clients should use the dense row API below or their selected device sampler. */
+typedef struct lie_sampler lie_sampler;
+lie_status lie_sampler_plan(uint32_t vocabulary, const lie_sampling *, size_t *,
+                            lie_error *);
+lie_status lie_sampler_create(uint32_t vocabulary, const lie_sampling *,
+                              size_t memory_budget_bytes, lie_sampler **,
+                              lie_error *);
+lie_status lie_sampler_bf16(lie_sampler *, const uint16_t *, size_t,
+                            uint64_t position, int32_t *, lie_error *);
+lie_status lie_sampler_f32(lie_sampler *, const float *, size_t,
+                           uint64_t position, int32_t *, lie_error *);
+void lie_sampler_destroy(lie_sampler **);
 typedef struct {
   const float *logits;
   size_t count;
