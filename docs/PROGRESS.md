@@ -9234,3 +9234,33 @@ header-only probe did not start: SSH timed out (exit 255) after the host had
 passed preflight. The staged runner is retained in the r2 evidence folder; no
 remote receipt, model access or inference exists for that attempt. Thus the
 model-compatible profile and all PP/TG measurements remain open.
+
+## 2026-10-11: Q2 profile gate and safe memory planning
+
+Commit `ba30e514` corrects the HC norm shape contract: TensorFold stores these
+scales as flat `[hidden*streams]` vectors, while the earlier GGUF binder only
+accepted the equivalent two-dimensional view. The CUDA HC readout contract now
+accepts both contiguous forms. Focused host CTests pass 2/2; the same tests pass
+under ASan/UBSan with LeakSanitizer disabled. LSan itself exits 8 in this
+container with its ptrace fatal error. Results and the failed LSan attempt are
+retained in `evidence/qwen38-antirez-dgxspark/qwen38-hc-norm-flat-test-20261011-r1/`.
+
+On `.158`, commit `ba30e514` builds and links the isolated CUDA benchmark client
+(configure/build/help/binary inspection all exit 0). Its header-only check
+accepts `Qwen3.8-Flash-Next-Q2.gguf` at context 262144/chunk 2048; the bench
+exits 2 only because `/dev/null` contains no physical tokens. The runner exits
+0, reports `Q2_PROFILE_ACCEPTED_HEADER_ONLY`, and records no weight-payload
+read, model load or inference. Full receipt and logs are in
+`evidence/qwen38-antirez-dgxspark/qwen38-bench-build-20261011-r6/`.
+
+Commit `95b2a532` adds `--plan-only`, which exits after the client validates
+the actual device/host, state, graph, weight and SSD PLE memory estimates, before
+creating the weight loader or reading weight payloads. The `.158` r1 runner's
+SSH session exited 0, so its build and plan-only check passed. Artifact
+collection then timed out over both tried management addresses; the JSONL and
+numeric plan are not yet locally available. The session identity and transport
+failures are recorded in
+`evidence/qwen38-antirez-dgxspark/qwen38-bench-plan-20261011-r1/`. No
+full-model forward or PP/TG performance benchmark has run. The next GPU step
+waits for a fresh `.158` preflight and artifact recovery; a performance result
+cannot be inferred from the build or plan-only exit.

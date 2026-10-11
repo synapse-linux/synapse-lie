@@ -136,13 +136,18 @@ growth, and queue backpressure. On 2026-10-11 the Spark runtime target and its
 complete CUDA dependency closure compiled successfully; this is compile
 evidence only. The isolated physical-token `synapse-lie-bench
 --backend antirez-q2` executable now builds on Spark and its CLI help passes;
-it has not opened the checkpoint. Its generation loop drives this runtime in
-source, with input tokenization external. Greedy sampling no longer copies
-vocabulary logits to the host; decode includes the GPU reduction
+the Q2 checkpoint now passes the client's header-only profile gate at 256K.
+The HC norm binder accepts TensorFold's flat `[hidden*streams]` source vector
+as well as the equivalent grouped shape. A `--plan-only` mode emits the
+validated memory plan and exits before reading weight payloads; the Spark
+runner returned exit 0, but an SSH timeout during artifact collection leaves
+the numeric plan JSON pending. No weights were loaded. Its generation loop
+drives this runtime in source, with input tokenization external. Greedy sampling
+no longer copies vocabulary logits to the host; decode includes the GPU reduction
 and synchronization needed to fetch one token ID. HTTP integration is also
 incomplete. The grouped prefill candidate still needs numerical validation and
 model-scale throughput measurement. Aside from the separate HC-fusion test, no
-full-model CUDA execution, inference or PP/TG benchmark has run on Spark. CPU
+full-model CUDA forward, inference or PP/TG benchmark has run on Spark. CPU
 contract tests
 cover the scheduler, embedding formats, no-injection HC readout, head binding,
 forward submission order and four-row Q2 launch geometry; they establish no

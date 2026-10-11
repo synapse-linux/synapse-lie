@@ -208,9 +208,12 @@ runtime with pre-tokenized physical IDs, defaults to 256K context, 2K prefill
 chunks and 256 greedy outputs, and writes PP/TTFT/decode measurements as JSONL.
 It has no tokenizer, MTP or vision; greedy sampling uses the original BF16 GPU
 argmax and reads back only its winning index. Strict host syntax and CMake
-configuration pass, but CUDA compilation, numerical parity, model inference and performance remain
-unverified; HTTP integration also remains open. `make spark` compiles targets
-only; it does not run a model or build the HTTP server.
+configuration pass. The CUDA client now builds on DGX Spark and accepts the
+Q2 checkpoint's header metadata; its `--plan-only` mode validates memory
+geometry without loading weight payloads. Full-model numerical parity,
+inference and PP/TG performance remain unverified; HTTP integration also
+remains open. `make spark` compiles targets only; it does not run a model or
+build the HTTP server.
 
 ## Run
 
