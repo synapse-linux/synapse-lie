@@ -2,19 +2,19 @@
   "SPDX-License-Identifier": "MIT",
   "declaration_requests": [
     {
-      "message_id": "01a129b2-5a5b-73f0-9246-374705d728ae",
+      "message_id": "01a129b7-708f-78f3-b20b-39e48b54f9f6",
       "owner": "Q2/main",
       "state": "queued_exact_plan_bound_NON_USE",
       "thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
     },
     {
-      "message_id": "01a129b2-6433-7320-bc51-eff58ea209d9",
+      "message_id": "01a129b7-82bf-7510-aff1-7d5c7453ca2a",
       "owner": "Qwen",
       "state": "queued_exact_plan_bound_NON_USE",
       "thread_id": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
     },
     {
-      "message_id": "01a129b2-6c10-7a51-a648-1d1f810fe014",
+      "message_id": "01a129b7-8d8d-7d13-9fd7-e6d9340b6c42",
       "owner": "Point",
       "state": "queued_exact_plan_bound_NON_USE",
       "thread_id": "01a0fb73-1367-7313-b771-6e721a4155bc"
@@ -22,6 +22,19 @@
   ],
   "declarations": [],
   "gpu_lease_acquired": false,
+  "peer_observations": [
+    {
+      "classification": "response to superseded initial plan; not accepted as current-plan declaration",
+      "observed_current_plan_sha256": "768d7759e7163872f050dbc084b21ccd489499ed5c54b7f05fb6056be9a1503f",
+      "owner": "Q2/main",
+      "reply_message_id": "01a129b6-358f-7463-8ef2-a6413a1efbb2",
+      "requested_sha256": "67bc4df49eb4705369a3109afeee8d1e681e57a118952c6afb58873cb1da3f9e",
+      "response": "NON USE .157; no matching-plan ACK; no stage/job/GPU/FD/lease/waiter/reservation; no future grant.",
+      "retained_evidence_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/evidence/coordination/glm53-kyojin-decode-composite-core2k-157-20261011-r1-root-plan-mismatch.json",
+      "retained_evidence_sha256": "0a8386b4ac0fa6cdb65fa196eb2568176294d5eda58a026e1e213740fb332fa4",
+      "thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+    }
+  ],
   "plan_sha256": "768d7759e7163872f050dbc084b21ccd489499ed5c54b7f05fb6056be9a1503f",
   "remote_stage_started": false,
   "reused_peer_declarations": [],
