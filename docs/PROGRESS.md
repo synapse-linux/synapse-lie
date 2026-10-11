@@ -48,9 +48,11 @@ Q2_K down output to the direct operators, and checks independent expected
 outputs including shared-route zeros. Its strict C17 host syntax check passes.
 The CPU MoE composer now also checks C1 direct decode against multi-row prefill
 dispatch, including one shared route map passed to both projections. The
-focused CPU contracts pass 5/5 in Debug and ASan/UBSan. The GPU test is
-registered but has not run because the fresh SSH preflight to dedicated `.158`
-timed out; this adds no GPU or model-inference result.
+focused CPU contracts pass 5/5 in Debug and ASan/UBSan. On `.158`, the
+dedicated grouped-vs-direct CUDA test now passes 1/1: synthetic IQ2_XXS gate/up
+and Q2_K down outputs match the direct operators bit-for-bit, including the
+shared-route expected outputs. This is isolated-kernel correctness, not a full
+model forward or throughput result.
 
 A C17 interval-colored workspace layout and checked CUDA owner now bind the
 decoder's planned GDN, QSA, MoE and PLE temporaries into one contiguous arena.

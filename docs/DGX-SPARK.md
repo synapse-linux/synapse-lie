@@ -62,10 +62,11 @@ For multi-row prefill, a grouped route map is now shared by the IQ2_XXS gate/up
 and Q2_K down kernels; each CTA reuses a decoded weight across four routes and
 restores their original route positions. Single-row decode keeps the direct
 path. Host contracts cover route-map scratch and launch geometry. The CUDA
-candidate is included in the successfully compiled Spark runtime closure, but
-has not been numerically checked on Spark; a dedicated grouped-versus-direct
-GPU test for IQ2_XXS gate/up and Q2_K down prefill is now registered and awaits
-a reachable target. No speedup is claimed. The readout consumes original
+candidate is included in the successfully compiled Spark runtime closure. Its
+dedicated grouped-versus-direct GPU test now passes on `.158` (1/1), with
+bit-identical synthetic IQ2_XXS gate/up and Q2_K down outputs. This checks
+isolated operators, not a full model forward, and claims no speedup. The readout
+consumes original
 source encodings; the grouped path retains all 11 BF16 down outputs and applies
 TensorFold's BF16 rounding boundaries for routed sum, shared sigmoid/product,
 branch, injection product and residual add before producing ordered PSS groups.
@@ -154,9 +155,10 @@ numeric JSON pending. No weights were loaded. Its generation loop
 drives this runtime in source, with input tokenization external. Greedy sampling
 no longer copies vocabulary logits to the host; decode includes the GPU reduction
 and synchronization needed to fetch one token ID. HTTP integration is also
-incomplete. The grouped prefill candidate still needs numerical validation and
-model-scale throughput measurement. Aside from the separate HC-fusion test, no
-full-model CUDA forward, inference or PP/TG benchmark has run on Spark. CPU
+incomplete. The grouped prefill operators have synthetic GPU numerical parity,
+but full-model numerical validation and model-scale throughput measurement
+remain open. Aside from the separate HC-fusion test, no full-model CUDA forward,
+inference or PP/TG benchmark has run on Spark. CPU
 contract tests
 cover the scheduler, embedding formats, no-injection HC readout, head binding,
 forward submission order and four-row Q2 launch geometry; they establish no
