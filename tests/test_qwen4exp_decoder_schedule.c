@@ -82,8 +82,8 @@ lie_status lie_cuda_qwen4exp_ple_enqueue(const lie_cuda_qwen4exp_ple_args *a,
 }
 
 static void init(void) {
-    model_config=(lie_qwen4exp_config){.stored_layers=LAYERS,
-        .trunk_layers=LAYERS,.ple_layer=PLE_AT};
+    model_config=(lie_qwen4exp_config){.stored_layers=LAYERS+1u,
+        .trunk_layers=LAYERS,.predictor_layers=1u,.ple_layer=PLE_AT};
     for(uint32_t i=0;i<LAYERS;++i) {
         model_layers[i].kind=(i%4u==1u)?LIE_QWEN4EXP_QSA_ATTENTION:LIE_QWEN4EXP_RECURRENT;
         if(model_layers[i].kind==LIE_QWEN4EXP_RECURRENT) {
@@ -122,6 +122,12 @@ int main(void) {
     lie_error error={0};lie_cuda_qwen4exp_decoder_sizes sizes;
     assert(lie_cuda_qwen4exp_decoder_validate(&args,&sizes,&error)==LIE_OK);
     assert(sizes.layer_count==LAYERS&&sizes.ple_layer==PLE_AT);
+    model_config.stored_layers=LAYERS;
+    assert(lie_cuda_qwen4exp_decoder_validate(&args,&sizes,&error)==LIE_INVALID);
+    model_config.stored_layers=LAYERS+1u;
+    model_config.predictor_layers=0u;
+    assert(lie_cuda_qwen4exp_decoder_validate(&args,&sizes,&error)==LIE_INVALID);
+    model_config.predictor_layers=1u;
     assert(lie_cuda_qwen4exp_decoder_enqueue(&args,&error)==LIE_OK);
     assert(call_count==LAYERS+1&&ple_calls==1);
     size_t at=0;

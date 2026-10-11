@@ -51,9 +51,10 @@ lie_status lie_cuda_qwen4exp_decoder_validate(
         return invalid(e,"Invalid Qwen4Exp 48-layer decoder descriptor");
     const lie_qwen4exp_config *config=lie_qwen4exp_gguf_config(a->model);
     if(!config||config->trunk_layers!=LIE_QWEN4EXP_Q2_LAYERS||
-       config->stored_layers!=LIE_QWEN4EXP_Q2_LAYERS||
+       config->predictor_layers!=1u||
+       config->stored_layers!=LIE_QWEN4EXP_Q2_LAYERS+1u||
        config->ple_layer>=config->trunk_layers||!a->ple)
-        return invalid(e,"Qwen4Exp decoder requires its validated 48-layer profile and PLE");
+        return invalid(e,"Qwen4Exp decoder requires its validated 48-layer plus predictor profile and PLE");
     lie_cuda_qwen4exp_decoder_sizes z={.rows=a->rows,
         .layer_count=a->layer_count,.ple_layer=config->ple_layer};
     void *stream=NULL;lie_cuda_span residual={0},pss={0};

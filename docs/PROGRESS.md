@@ -83,9 +83,21 @@ bug: the PLE workspace planner treated `NK/NQ/NC/CW`, already-bound model
 weights, as scratch slots and replaced their spans with arena storage. The
 planner and binder now skip those four weight slots; a focused fixture asserts
 all four spans survive arena binding. Strict C17, ASan/UBSan and the focused
-CTest pass (1/1). This is host contract coverage only; the Spark rebuild and
-startup smoke must confirm the full forward can proceed. No model inference or
-performance result is established.
+CTest pass (1/1). Commit `4489edf5` records this fix. The subsequent Spark build
+completed, passed the original-Q2 memory plan and reached the forward runtime,
+where it exposed the decoder profile mismatch described next.
+
+The Spark `qwen38-ple-workspace-smoke-20261011-r2` rebuilt the CUDA benchmark
+for SM 12.1 and admitted the 43.295 GB weights with 47.583 GB planned workspace
+headroom. It stopped before a trial because the model catalogue and graph
+planner correctly validate a 48-layer trunk plus one predictor
+(`stored_layers=49`), while decoder validation incorrectly required 48 stored
+layers. The JSONL contains only the plan event; model stats are unchanged and
+the supervisor retired all 203 owned process identities. Decoder validation
+now requires the same 48+1 profile, and the CPU schedule fixture covers both
+the accepted profile and malformed layer counts. Focused CTest passes normally
+and under ASan/UBSan (1/1 each). A new Spark smoke must confirm the forward now
+proceeds; there is still no model inference or PP/TG result.
 
 The small-row HC fusion from the reference engine is now adapted to Antirez's
 original dense encodings. For rows<=16 with Q8_0 down/up and optional F16
